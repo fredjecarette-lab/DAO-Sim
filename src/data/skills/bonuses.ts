@@ -59,29 +59,39 @@ export function skillLevelOf(state: Pick<GameState, "skillXp">, skill: IdleSkill
   return levelForXp(state.skillXp?.[skill] ?? 0);
 }
 
+/**
+ * Where a share of the life bonuses comes from (for the "what speeds you up" lists). `collectLifeBonuses`
+ * reports each source it adds through this when asked, so the lists never drift from the real numbers.
+ */
+export type BonusTrace = (source: string, e: BuffEffects | undefined) => void;
+
 /** Every global bonus from life skills, as of `now`. */
-export function collectLifeBonuses(state: GameState, now = Date.now()): LifeBonuses {
+export function collectLifeBonuses(state: GameState, now = Date.now(), trace?: BonusTrace): LifeBonuses {
   const out: LifeBonuses = { ...ZERO };
   const ls = state.lifeSkills;
   if (!ls) return out;
+  const put = (source: string, e: BuffEffects | undefined) => {
+    add(out, e);
+    trace?.(source, e);
+  };
 
   ls.buffs.forEach((b) => {
-    if (b.endsAt > now) add(out, b.effects);
+    if (b.endsAt > now) put("Meals, pills and talismans", b.effects);
   });
   // The Fate Ledger: permanent effects of your story choices.
-  ledgerEffects(state.storyFlags ?? []).forEach((e) => add(out, e));
-  patronageEffects(state).forEach((e) => add(out, e));
+  ledgerEffects(state.storyFlags ?? []).forEach((e) => put("Your story choices", e));
+  patronageEffects(state).forEach((e) => put("Patronage", e));
   // Bond Ladder: each companion's signature perk, growing with her milestone scenes.
-  bondLadderEffects(state).forEach((e) => add(out, e));
+  bondLadderEffects(state).forEach((e) => put("Companions’ gifts", e));
   // Regional specialties: each one written at least once keeps a small bonus for good.
-  specialtyPermanentEffects(state.specialtiesMade).forEach((e) => add(out, e));
-  ls.activeBlessings.forEach((id) => add(out, BLESSINGS.find((b) => b.id === id)?.effects));
+  specialtyPermanentEffects(state.specialtiesMade).forEach((e) => put("Regional talismans", e));
+  ls.activeBlessings.forEach((id) => put("Blessings", BLESSINGS.find((b) => b.id === id)?.effects));
   const spot = getMeditationSpot(ls.meditationSpot);
-  add(out, spot.effects);
+  put("Meditation spot", spot.effects);
   if (spot.masteryMult) out.masteryMult = spot.masteryMult;
-  ls.pets.forEach((id) => add(out, SPIRIT_PETS.find((p) => p.id === id)?.effects));
+  ls.pets.forEach((id) => put("Spirit pets", SPIRIT_PETS.find((p) => p.id === id)?.effects));
   (Object.keys(SKILL_DEFS) as IdleSkillId[]).forEach((s) => {
-    if (skillLevelOf(state, s) >= T.maxLevel) add(out, DAO_SEALS[s].global);
+    if (skillLevelOf(state, s) >= T.maxLevel) put("Dao Seals", DAO_SEALS[s].global);
   });
 
   const med = skillLevelOf(state, "meditation");
@@ -94,10 +104,13 @@ export function collectLifeBonuses(state: GameState, now = Date.now()): LifeBonu
   out.gatherSpeed += realmSpeed + ch.gatherSpeed;
   out.craftSpeed += realmSpeed + ch.craftSpeed;
   out.skillXp += ch.skillXp;
+  trace?.("Your realm", { gatherSpeed: realmSpeed, craftSpeed: realmSpeed });
+  trace?.("Open meridians", { gatherSpeed: ch.gatherSpeed, craftSpeed: ch.craftSpeed, skillXp: ch.skillXp });
   // Dao Tree: Hundred Arts Accord and Keystone VII.
   const tree = computeSkillBonuses(state.skills ?? {}, 0);
   out.gatherSpeed += tree.lifeSkillBonus;
   out.craftSpeed += tree.lifeSkillBonus;
+  trace?.("Dao Tree", { gatherSpeed: tree.lifeSkillBonus, craftSpeed: tree.lifeSkillBonus });
   out.skillXp += tree.lifeSkillXpBonus;
 
   // Skill Mastery checkpoints of the combat skills help every hunt.
@@ -115,19 +128,24 @@ export function collectLifeBonuses(state: GameState, now = Date.now()): LifeBonu
   return out;
 }
 
+/** The parts of the speed bonus that applies to ONE skill, each named (the UI hides the zero ones). */
+export function skillOwnSpeedParts(state: GameState, skill: IdleSkillId): { source: string; value: number }[] {
+  const def = SKILL_DEFS[skill];
+  const parts: { source: string; value: number }[] = [];
+  if (def.buildingId) parts.push({ source: "Sect building", value: (state.buildings?.[def.buildingId] ?? 0) * T.buildingSkillBonusPerLevel });
+  const pet = SPIRIT_PETS.find((p) => p.skill === skill);
+  if (pet && state.lifeSkills?.pets.includes(pet.id)) parts.push({ source: pet.name, value: pet.skillSpeed });
+  if (skillLevelOf(state, skill) >= T.maxLevel) parts.push({ source: "Dao Seal", value: SEAL_SKILL_BONUS });
+  // Phase 8: a matching spirit root (e.g. Metal → Mining / Forging).
+  parts.push({ source: "Spirit root", value: rootSkillSpeed(state.cultivation?.roots ?? [], skill) });
+  // Skill Mastery checkpoints reached in this skill.
+  parts.push({ source: "Skill mastery perks", value: masteryTotals(state, skill).speed });
+  return parts;
+}
+
 /** Speed bonus that applies to ONE skill: its Sect building, pet and Dao Seal. (Fraction, 0.1 = +10%.) */
 export function skillOwnSpeed(state: GameState, skill: IdleSkillId): number {
-  const def = SKILL_DEFS[skill];
-  let bonus = 0;
-  if (def.buildingId) bonus += (state.buildings?.[def.buildingId] ?? 0) * T.buildingSkillBonusPerLevel;
-  const pet = SPIRIT_PETS.find((p) => p.skill === skill);
-  if (pet && state.lifeSkills?.pets.includes(pet.id)) bonus += pet.skillSpeed;
-  if (skillLevelOf(state, skill) >= T.maxLevel) bonus += SEAL_SKILL_BONUS;
-  // Phase 8: a matching spirit root (e.g. Metal → Mining / Forging).
-  bonus += rootSkillSpeed(state.cultivation?.roots ?? [], skill);
-  // Skill Mastery checkpoints reached in this skill.
-  bonus += masteryTotals(state, skill).speed;
-  return bonus;
+  return skillOwnSpeedParts(state, skill).reduce((sum, p) => sum + p.value, 0);
 }
 
 /** Extra XP multiplier for one skill (Dao Seal +10%, meditation buffs). */

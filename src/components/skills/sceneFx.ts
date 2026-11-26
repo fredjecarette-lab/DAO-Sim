@@ -194,8 +194,10 @@ export function dropItems(
     );
     // A glint on the ground, then it flies off to the reward box.
     window.setTimeout(() => {
+      // The scene may be gone by now (you left the page while the find was still bouncing).
+      if (!rig.world || !el.isConnected) return;
       const r = el.getBoundingClientRect();
-      const wb = rig.world!.getBoundingClientRect();
+      const wb = rig.world.getBoundingClientRect();
       const g = spawn(fx, "gs-glint", r.left - wb.left + r.width * 0.7, r.top - wb.top + r.height * 0.2);
       if (g) removeOnEnd(g.animate([{ opacity: 0, transform: "translate(-50%,-50%) scale(0.2) rotate(0deg)" }, { opacity: 1, transform: "translate(-50%,-50%) scale(1) rotate(45deg)", offset: 0.4 }, { opacity: 0, transform: "translate(-50%,-50%) scale(0.3) rotate(90deg)" }], { duration: 520 }), g);
     }, 900 + i * 120 + 60);

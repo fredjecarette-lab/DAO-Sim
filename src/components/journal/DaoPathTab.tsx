@@ -105,11 +105,11 @@ export const DaoPathTab: React.FC<DaoPathTabProps> = ({
           the Journal keeps a tile for it and the way into the Chronicle. */}
       <div className="space-y-2">
         <StoryTile data-tutorial="story-panel" game={game} playerPower={playerPower} onOpen={onOpenStory} />
-        {(game.storyChapterIndex > 0 || game.storyBeatIndex > 0) && (
-          <Button variant="ghost" block onClick={onOpenChronicle}>
-            Read the Chronicle
-          </Button>
-        )}
+        {/* The whole story read like a book, straight from here (it used to wait behind the story scroll,
+            and only after the first scene: playtest). */}
+        <Button variant="ghost" block onClick={onOpenChronicle}>
+          The story so far
+        </Button>
       </div>
 
       <Panel>

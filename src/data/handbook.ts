@@ -471,7 +471,7 @@ export const HANDBOOK: HandbookChapter[] = [
         items: [
           "Each companion has **Affection**, **Trust** and **Awe** (and Corruption, Jealousy). Hearts (0–10) sum them up, capped by how far her personal quest has gone.",
           "**Daily**: one new conversation every 12 hours, two gifts per sect day (loved gifts count most), and one “spend the day” activity.",
-          "Bond scenes (milestones) unlock with Affection, Trust and quest progress; the fifth crowns a **formal rank**.",
+          "Bond scenes (milestones) unlock with Affection, Trust and quest progress; the fifth crowns a **formal rank**. They set the pace of a romance: the first kiss and the first night happen in her bond scenes, and talks, Free talk and quiet days with her follow where they have led.",
           "A strained bond can be mended with gifts, talks and gatherings, then amends.",
           "Conversations show choices by tone only. The numbers each choice changes are hidden; turn on **Show choice effects** in Settings to see them.",
         ],

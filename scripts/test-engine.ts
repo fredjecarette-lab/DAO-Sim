@@ -6,7 +6,7 @@
 import { huntProfile, fightPreview, idleEndurance, monsterStats, setHuntCompanion } from "../src/game/martialEngine";
 import { HUNT_PERKS, huntPerks } from "../src/data/martial/huntCompanions";
 import assert from "node:assert/strict";
-import { addFreeTalk, allowedMoods, clampMood, freeTalkIllustration, buildFreeTalkPrompt, FREE_TALK_KEEP, FREE_TALK_WINDOW, needsSummary, storySoFar, unsummarised } from "../src/ai/freeTalk";
+import { addFreeTalk, allowedMoods, romanceLevel, clampMood, freeTalkIllustration, buildFreeTalkPrompt, FREE_TALK_KEEP, FREE_TALK_WINDOW, needsSummary, storySoFar, unsummarised } from "../src/ai/freeTalk";
 import { generateQuick, isModelMissing, pickModel, rankModels, withModel } from "../src/ai/models";
 import { addGroupTalk, buildGroupTalkPrompt, groupKey, parseGroupReply } from "../src/ai/groupTalk";
 import { companionChat, companionGathering, encounterGenerate, type AiClient } from "../src/ai/handlers";
@@ -1163,11 +1163,38 @@ test("the next bond step reads as a checklist with where you stand", () => {
   s.companionQuests = { ...(s.companionQuests ?? {}), linyue: 1 };
   const g = bondGate(c, s);
   assert.equal(g.title, "Flirting");
-  assert.deepEqual(g.needs.map((n) => [n.label, n.need, n.met]), [["Hearts", 3, false], ["Trust", 24, false], ["Her tale", 1, true]]);
-  assert.equal(bondGateText(g), "Next: Flirting · 3 hearts · Trust 24 · Her tale, step 1");
-  Object.assign(c, { affection: 95, trust: 90, awe: 90, kissCount: 0 });
+  assert.deepEqual(g.needs.map((n) => [n.label, n.need, n.met]), [["Affection", 28, true], ["Trust", 24, false], ["Her tale", 1, true]]);
+  assert.equal(bondGateText(g), "Next: Flirting · Affection 28 · Trust 24 · Her tale, step 1");
+  Object.assign(c, { affection: 95, trust: 90, awe: 90, kissCount: 0, completedMilestones: ["linyue_m1"] });
   s.companionQuests = { ...s.companionQuests, linyue: 4 };
   assert.equal(bondGate(c, s).note, "Ready: share your first kiss");
+});
+
+test("the bond line, Free talk and the bond scenes agree on the romance stages", () => {
+  const s = fresh();
+  const c = s.companions.find((x) => x.id === "linyue")!;
+  Object.assign(c, { recruited: true, affection: 95, trust: 90, awe: 90, kissCount: 3, completedMilestones: ["linyue_m1"] });
+  s.companionQuests = { ...(s.companionQuests ?? {}), linyue: 5 };
+  // High stats and kisses counted elsewhere don't open the night: the bond scenes do.
+  assert.equal(romanceLevel(c, s), "flirt");
+  c.completedMilestones = ["linyue_m1", "linyue_m2", "linyue_m3"];
+  assert.equal(romanceLevel(c, s), "kiss");
+  assert.equal(bondGate(c, s).title, "A night together");
+  c.completedMilestones.push("linyue_m4");
+  assert.equal(romanceLevel(c, s), "night");
+  assert.equal(bondGate(c, s).title, "Concubine or Dao Partner");
+  assert.notEqual(bondGate(c, s).title, "Her heart is wholly yours", "not complete while a scene waits");
+  c.completedMilestones.push("linyue_m5");
+  assert.equal(bondGate(c, s).title, "Her heart is wholly yours");
+  // A sworn brother: his own words, and the sworn-brother step from his elevation scene.
+  const t = s.companions.find((x) => x.id === "tieshan")!;
+  Object.assign(t, { recruited: true, affection: 40, trust: 30, completedMilestones: ["tieshan_m1"] });
+  s.companionQuests = { ...s.companionQuests, tieshan: 2 };
+  const tg = bondGate(t, s);
+  assert.equal(tg.title, "Moonlit blade spar");
+  assert.ok(tg.needs.some((n) => n.label === "Brotherhood") && !tg.needs.some((n) => n.label === "Affection"));
+  t.completedMilestones = ["tieshan_m1", "tieshan_m2", "tieshan_m3"];
+  assert.equal(bondGate(t, s).title, "Sworn brother");
 });
 
 // ----------------------------------------------------------------------------- gathering: second spots

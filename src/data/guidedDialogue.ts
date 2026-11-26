@@ -2599,7 +2599,7 @@ export function evaluateTailoredGift(
     replyText = `*${companion.name} accepts the ${item.name} with a pleased smile.* “This ${item.shortName} carries rich spirit energy. Thank you for thinking of me today.”`;
     innerThought = "His steady kindness is impossible to ignore.";
   } else {
-    replyText = `*${companion.name} nods in appreciation as she receives the ${item.name}.* “A thoughtful token for my cultivation. Thank you, Sovereign.”`;
+    replyText = `*${companion.name} nods in appreciation as ${companion.gender === "male" ? "he" : "she"} receives the ${item.name}.* “A thoughtful token for my cultivation. Thank you, Sovereign.”`;
     innerThought = "Even a small gesture from him warms the day.";
   }
 
@@ -2665,25 +2665,43 @@ export interface BondGate {
 }
 
 export function bondGate(companion: Companion, state?: GameState): BondGate {
-  const r = bondReadiness(companion, state);
-  const male = !r.isFemale;
+  // Follows her (his) real bond scenes, the same ones the History tab plays, so this line never promises a
+  // step the scenes don't open, nor calls the bond complete while a scene is still waiting (review).
+  const male = companion.gender !== "female";
+  const questStage = state?.companionQuests?.[companion.id] ?? 0;
   const need = (label: string, have: number, n: number): BondGateNeed => ({ label, have: Math.floor(have), need: n, met: have >= n });
-  const hearts = (n: number) => need("Hearts", r.hearts, n);
-  const aff = (n: number) => need(male ? "Brotherhood" : "Affection", companion.affection, n);
-  const trust = (n: number) => need("Trust", companion.trust, n);
-  const tale = (n: number) => need(male ? "His tale" : "Her tale", r.questStage, n);
-  if (male) {
-    if (r.questStage < 1) return { title: "Deeper brotherhood", needs: [tale(1)] };
-    if (r.questStage < 2 || r.hearts < 5) return { title: "Moonlit blade spar", needs: [hearts(5), aff(48), trust(38), tale(2)] };
-    if (r.questStage < 4 || r.hearts < 8) return { title: "Sworn brother", needs: [hearts(8), aff(76), trust(62), tale(4)] };
-    return { title: "Sworn brothers for life", needs: [] };
+  const done = new Set(companion.completedMilestones ?? []);
+  const ms = getCompanionMilestones(companion);
+  const pending = ms.filter((m) => !done.has(m.id) && !(m.elevationRank && companion.formalRank));
+  if (!pending.length) return { title: male ? "Sworn brothers for life" : "Her heart is wholly yours", needs: [] };
+  const titleOf = (m: MilestoneSceneDef) => {
+    const i = ms.indexOf(m);
+    if (male) return m.kind === "elevation" ? "Sworn brother" : i === 0 ? "Deeper brotherhood" : i === 1 ? "Moonlit blade spar" : m.title;
+    if (m.kind === "kiss") return "First kiss";
+    if (m.kind === "elevation") return "Concubine or Dao Partner";
+    if (m.isFadeToBlack) return "A night together";
+    return i === 0 ? "Flirting" : m.title;
+  };
+  const needsOf = (m: MilestoneSceneDef): BondGateNeed[] => [
+    need(male ? "Brotherhood" : "Affection", companion.affection, m.reqAffection),
+    need("Trust", companion.trust, m.reqTrust),
+    ...(m.reqQuestStage ? [need(male ? "His tale" : "Her tale", questStage, m.reqQuestStage)] : []),
+    ...(m.reqAwe !== undefined ? [need("Awe", companion.awe, m.reqAwe)] : []),
+  ];
+  const talkHeard = (m: MilestoneSceneDef) =>
+    !m.reqTalk || (state?.companionStoryProgress?.[companion.id]?.completedEpisodes ?? []).includes(m.reqTalk);
+  // A scene she is ready for comes first: say so plainly.
+  const ready = pending.find((m) => needsOf(m).every((n) => n.met) && talkHeard(m));
+  if (ready) {
+    const t = titleOf(ready);
+    const note =
+      t === "First kiss" ? "Ready: share your first kiss" : t === "A night together" ? "Ready: a night together awaits" : `Ready: ${t.toLowerCase()} awaits`;
+    return { title: t, needs: [], note };
   }
-  if (!r.flirtUnlocked) return { title: "Flirting", needs: [hearts(3), trust(24), tale(1)] };
-  if (!r.kissUnlocked) return { title: "First kiss", needs: [hearts(5), aff(48), trust(38), tale(2)] };
-  if (!r.hasSharedFirstKiss) return { title: "First kiss", needs: [], note: "Ready: share your first kiss" };
-  if (!r.trystUnlocked) return { title: "A night together", needs: [hearts(7), aff(68), trust(52), tale(3)] };
-  if (!r.elevationUnlocked) return { title: "Concubine or Dao Partner", needs: [hearts(8), aff(76), trust(62), tale(4)] };
-  return { title: "Her heart is wholly yours", needs: [] };
+  const next = pending[0];
+  const needs = needsOf(next);
+  if (needs.every((n) => n.met)) return { title: titleOf(next), needs: [], note: "Ready after your next talk" };
+  return { title: titleOf(next), needs };
 }
 
 /** Loved gifts the player has discovered by giving them (only those are named; giftKnowledge.ts). */

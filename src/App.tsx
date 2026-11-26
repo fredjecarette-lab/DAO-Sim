@@ -127,6 +127,7 @@ import { StoryScroll } from "./components/story/StoryScroll";
 import { Chronicle } from "./components/story/Chronicle";
 import { ChapterCard } from "./components/story/ChapterCard";
 import { chapterArt, sceneCompanions } from "./components/story/storyShared";
+import { bondSceneDone } from "./ai/freeTalk";
 
 
 /**
@@ -2614,6 +2615,8 @@ export default function App() {
               costumeName: economy.costume.name,
               day: game.day,
               questStage: game.companionQuests?.[companionId] ?? 0,
+              kissDone: bondSceneDone(comp, "kiss"),
+              nightDone: bondSceneDone(comp, "night"),
               righteous: game.righteous,
               demon: game.demon,
               renown: game.fame.renown,
@@ -2741,7 +2744,7 @@ export default function App() {
 
     const d = milestone.deltas;
     const parts: string[] = [];
-    if (d.affection) parts.push(`+${d.affection} Affection`);
+    if (d.affection) parts.push(`+${d.affection} ${comp.gender === "male" ? "Brotherhood" : "Affection"}`);
     if (d.trust) parts.push(`+${d.trust} Trust`);
     if (d.awe) parts.push(`+${d.awe} Awe`);
     if (d.jealousy) parts.push(`${d.jealousy} Jealousy`);

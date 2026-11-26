@@ -71,15 +71,24 @@ export const plain = (s: string) => s.replace(/\s+/g, " ").trim();
 
 type RomanceLevel = "brother" | "guarded" | "flirt" | "kiss" | "night";
 
-/** How far the romance has gone, as the scripted story allows it (mirrors server.ts). */
+/** Has her bond story played this scene yet (the first kiss, or the first night: the fade-to-black one)? */
+export function bondSceneDone(c: Companion, kind: "kiss" | "night"): boolean {
+  const ms = getCompanionMilestones(c).filter((m) => (kind === "kiss" ? m.kind === "kiss" : m.kind === "intimate"));
+  const m = kind === "night" ? ms.find((x) => x.isFadeToBlack) ?? ms[ms.length - 1] : ms[0];
+  return Boolean(m && c.completedMilestones?.includes(m.id));
+}
+
+/** How far the romance has gone, as the scripted story allows it: the kiss and the night open only once her
+ *  bond scenes have played them, so Free talk never runs ahead of the story (review). */
 export function romanceLevel(c: Companion, state: GameState): RomanceLevel {
   if (c.gender === "male") return "brother";
   const questStage = state.companionQuests?.[c.id] ?? 0;
   const weighted = Math.round(c.affection * 0.58 + c.trust * 0.28 + c.awe * 0.14);
   const cap = questStage <= 0 ? 3 : questStage === 1 ? 5 : questStage === 2 ? 7 : questStage === 3 ? 8 : 10;
   const hearts = Math.min(Math.max(0, Math.min(10, Math.floor(weighted / 9.8))), cap);
-  if (hearts >= 7 && c.affection >= 68 && c.trust >= 52 && questStage >= 3 && (c.kissCount ?? 0) > 0) return "night";
-  if (hearts >= 5 && c.affection >= 48 && c.trust >= 38 && questStage >= 2) return "kiss";
+  const kissed = bondSceneDone(c, "kiss");
+  if (kissed && bondSceneDone(c, "night")) return "night";
+  if (kissed) return "kiss";
   if (hearts >= 3 && c.trust >= 24 && questStage >= 1) return "flirt";
   return "guarded";
 }

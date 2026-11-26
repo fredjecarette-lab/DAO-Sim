@@ -2793,5 +2793,5 @@ export function campaignStance(
   const choice = beat?.choices?.[last!.choice!];
   if (!choice) return null;
   const verdict = choice.type === "right" ? "help" : choice.type === "demon" ? "destroy" : "takeover";
-  return { verdict, label: beat!.title };
+  return { verdict, label: `the choice you made in “${beat!.title}”` };
 }

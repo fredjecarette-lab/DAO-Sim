@@ -1,4 +1,5 @@
 import React from "react";
+import { CAMPAIGN_FAITH } from "../../data/campaignFaith";
 import type { CombatState, Companion, RealmTarget, ScrollKey, SecretGroveDef } from "../../types/game";
 import { CombatArenaStage } from "../CombatArenaStage";
 import { Button, Panel, Reveal, Seal, cx, ItemIcon } from "../ui";
@@ -318,8 +319,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
           <p className="text-[12.5px] leading-relaxed text-ink-2">{target.miniStory}</p>
           {stance && (
             <p className="text-[12px] italic text-ink-3">
-              In “{stance.label}” you made your choice. The verdict that keeps faith with it is marked; you may still choose
-              another.
+              The verdict that keeps faith with {stance.label} is marked; you may still choose another.
             </p>
           )}
           {[...VERDICTS].sort((a, b) => Number(b.id === stance?.verdict) - Number(a.id === stance?.verdict)).map((v) => {
@@ -345,7 +345,11 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
                   <span className="block text-[13px] font-bold text-ink">
                     {verb}: {title}
                   </span>
-                  {stance?.verdict === v.id && <span className="mt-0.5 block text-[11px] font-bold text-[#8a6418]">As you chose in the story</span>}
+                  {stance?.verdict === v.id && (
+                    <span className="mt-0.5 block text-[11.5px] italic leading-snug text-[#8a6418]">
+                      {CAMPAIGN_FAITH[target.id]?.[v.id] ?? "True to the path you have walked."}
+                    </span>
+                  )}
                   <span className="mt-0.5 block text-[12px] leading-snug text-ink-2">{summary}</span>
                   <span
                     className={cx(

@@ -1,5 +1,10 @@
 import { SecretRealms, type ExpeditionActions } from "./world/SecretRealms";
 import { campaignStance } from "../data/storyQuests";
+import { getAlignment } from "../data/gameData";
+
+/** Without a choice in the chapter yet, the path you have walked decides which verdict keeps faith. */
+const pathStance = (t: string) =>
+  t === "neutral" ? null : { verdict: (t === "right" ? "help" : t === "demon" ? "destroy" : "takeover") as "help" | "destroy" | "takeover", label: "your path" };
 import { getMartial } from "../game/martialEngine";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { HuntingGrounds } from "./world/HuntingGrounds";
@@ -378,7 +383,11 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                 combatStyle={getMartial(gameState).style}
                 combat={activeCombat}
                 patrol={Boolean(activeTarget && conqueredRealms.includes(activeTarget.id))}
-                stance={activeTarget ? campaignStance(gameState, activeTarget.minChapter ?? 2) : null}
+                stance={
+                  activeTarget
+                    ? campaignStance(gameState, activeTarget.minChapter ?? 2) ?? pathStance(getAlignment(gameState.righteous, gameState.demon).type)
+                    : null
+                }
                 target={activeTarget}
                 grove={activeGrove}
                 protagonistName={protagonistName}

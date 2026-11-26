@@ -104,12 +104,12 @@ export function effectsText(e: BuffEffects): string {
     .join(", ");
 }
 
-/** What a specialty is written from: the main material of each craft's spot in the region (2 each) and
- *  the region's hunting trophy (3). */
+/** What a specialty is written from: the main material of each craft's main spot in the region (2 each),
+ *  of each second spot (1 each) and the region's hunting trophy (3). */
 export function specialtyMaterials(s: RegionSpecialty): Partial<Record<ResourceKey, number>> {
   const zi = ZONES.findIndex((z) => z.id === s.regionId);
   const out: Partial<Record<ResourceKey, number>> = {};
-  for (const n of gatheringInRegion(zi)) out[n.primaryDrop.key] = (out[n.primaryDrop.key] ?? 0) + 2;
+  for (const n of gatheringInRegion(zi)) out[n.primaryDrop.key] = (out[n.primaryDrop.key] ?? 0) + (n.secondSpot ? 1 : 2);
   const trophy = ZONES[zi]?.material;
   if (trophy) out[trophy] = (out[trophy] ?? 0) + 3;
   return out;

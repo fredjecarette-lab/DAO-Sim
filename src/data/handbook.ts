@@ -371,8 +371,9 @@ export const HANDBOOK: HandbookChapter[] = [
         heading: "Gathering",
         items: [
           "**One activity at a time** (hunting shares the slot), running offline too.",
-          "Each skill has 14 locations, one in each of the world's **14 regions** (the hunting grounds of World › Hunt); deeper regions need both skill level and realm. Open a hunting ground to see what every craft gathers there.",
-          "Every region has a **specialty**: a talisman written at the Talisman Desk from what all five crafts gather there and the region's hunting trophy. Using one gives a strong buff for an hour; the first one you write of each kind adds a small bonus for good (14 to collect).",
+          "Each skill has 28 locations, **two in each of the world's 14 regions** (the hunting grounds of World › Hunt): the region's main spot, and a second one a few levels later with a material of its own. Deeper regions need both skill level and realm. Open a hunting ground to see what every craft gathers there.",
+          "The second spots' materials are wanted at home: a region's gem goes into its jewellery, its second wood into wards, greaves and boots, its beast part into crowns, mantles and bracers, and its herb and fish into dishes and pills of that level. All of them go into the region's specialty talisman.",
+          "Every region has a **specialty**: a talisman written at the Talisman Desk from what all five crafts gather there (both spots) and the region's hunting trophy. Using one gives a strong buff for an hour; the first one you write of each kind adds a small bonus for good (14 to collect).",
           "Working one location builds its **mastery** (faster, more double drops).",
           "**Tools** from the Forge add up to +75% speed. Win the gathering minigame for an instant bundle of actions.",
           "Each gathering page lists its materials **by region** or as **all materials** (one list, in the order they open, with the level each needs), and shows the tool **in your hand**, your total speed and double-find chance; open **Where your speed comes from** to see every source (tool, spot mastery, the skill’s building, pet and root, meals and blessings, companions, cultivation, and the bonuses shared by all gathering crafts).",

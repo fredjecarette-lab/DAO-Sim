@@ -193,10 +193,18 @@ export function afterBreakthroughFailure(state: GameState, heart?: "win" | "shak
 // Closed-door Seclusion
 // -----------------------------------------------------------------------------
 
-/** Seclusion Qi multiplier for `hours` (the Dao Tree's Closed-Door Patience raises it). */
-export function seclusionMult(hours: number, state?: GameState): number {
-  const base = T.seclusionMultBase + T.seclusionMultPerHour * (hours - 1);
-  return base * (1 + (state ? daoTreeCultivation(state).seclusionBonus : 0));
+/** Hours of seclusion begun in the last day (chained sessions give less). */
+export function recentSeclusionHours(state: GameState, now = Date.now()): number {
+  return (state.cultivation?.recentSeclusions ?? []).filter((r) => r.at > now - 24 * 3600_000).reduce((a, r) => a + r.hours, 0);
+}
+
+/** Seclusion Qi multiplier for `hours` (the Dao Tree's Closed-Door Patience raises it). Sessions chained one
+ *  after another give less: the bonus above ×1 shrinks with the hours already secluded in the last day (review:
+ *  chaining 8-hour seclusions cut the story from about 91 days to 30). */
+export function seclusionMult(hours: number, state?: GameState, now = Date.now()): number {
+  const base = (T.seclusionMultBase + T.seclusionMultPerHour * (hours - 1)) * (1 + (state ? daoTreeCultivation(state).seclusionBonus : 0));
+  const fatigue = state ? 1 / (1 + recentSeclusionHours(state, now) / T.seclusionFatigueHours) : 1;
+  return 1 + (base - 1) * fatigue;
 }
 
 export function seclusionRisk(state: GameState, hours: number, guardId: string | undefined, wards: string[]) {
@@ -270,7 +278,7 @@ export function startSeclusion(
       startedAt: now,
       endsAt: now + h * 3600_000,
       hours: h,
-      mult: seclusionMult(h, state),
+      mult: seclusionMult(h, state, now),
       risk,
       guardId,
       wards: usable,
@@ -279,13 +287,14 @@ export function startSeclusion(
       layerAtStart: layerOf(state.realmIndex, state.qi),
     },
     lastSeclusion: null,
+    recentSeclusions: [...(state.cultivation.recentSeclusions ?? []).filter((r) => r.at > now - 24 * 3600_000), { at: now, hours: h }],
   });
   return {
     ...next,
     log: log(
       next.log,
       next.day,
-      `Entered Closed-door Seclusion for ${h}h${guard ? ` with ${guard.name} standing guard` : ""} (×${seclusionMult(h, state).toFixed(1)} Qi).`
+      `Entered Closed-door Seclusion for ${h}h${guard ? ` with ${guard.name} standing guard` : ""} (×${seclusionMult(h, state, now).toFixed(1)} Qi).`
     ),
   };
 }

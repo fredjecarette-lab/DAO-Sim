@@ -116,6 +116,8 @@ export const CULTIVATION_TUNING = {
   /** Qi multiplier = base + perHour × (hours − 1). 8h ≈ ×3. */
   seclusionMultBase: 2,
   seclusionMultPerHour: 0.15,
+  /** Chained seclusions: the bonus above ×1 shrinks by 1 / (1 + hours secluded in the last day / this). */
+  seclusionFatigueHours: 8,
   /** Meditation XP multiplier while secluded. */
   seclusionMeditationXp: 1.5,
   /** Deviation risk = base + perHour × hours, minus reductions, at least `riskMin`. */

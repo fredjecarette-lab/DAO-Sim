@@ -232,7 +232,7 @@ export const HANDBOOK: HandbookChapter[] = [
       {
         heading: "Closed-door seclusion (from Qi Condensation I)",
         items: [
-          "Shut yourself away for 1–8 hours for **×2 to ×3 Qi**.",
+          "Shut yourself away for 1–8 hours for **×2 to ×3 Qi**. Sessions chained one after another give less: the bonus shrinks with the hours already secluded in the last day, and comes back in full after a day's rest.",
           "There is a **deviation risk** (about 5% for an hour, 12% for eight), lowered by Dao Heart, Meditation level, foundation, an Earth root, talismans and a companion standing guard.",
           "A deviation costs part of the bonus Qi, a short injury and Dao Heart; a clean run adds +1 Dao Heart.",
           "While secluded you cannot meditate, hunt, travel or fight, and your own gathering pauses (overseers keep working).",

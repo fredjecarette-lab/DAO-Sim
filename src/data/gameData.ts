@@ -1,4 +1,5 @@
 import { PAIR_ARCS_A } from "./companions/pairArcsA";
+import { marksBonuses } from "../game/daoMarks";
 import { bondEconomy } from "../game/bondLadder";
 import { PAIR_ARCS_B } from "./companions/pairArcsB";
 import { defaultMartial, findMonster } from "../game/martialEngine";
@@ -2732,9 +2733,11 @@ export function calculateEconomyRates(state: GameState) {
     state.inventoryGear ?? []
   );
   const compendiumBonus = getCompendiumMilestones(compendiumCount(state.discoveredIds ?? []));
-  const samsaraQiMult = 1 + (state.daoMarks ?? 0) * 0.2;
-  const samsaraPowerMult = 1 + (state.daoMarks ?? 0) * 0.15;
-  const samsaraGatherBonus = (state.daoMarks ?? 0) * 0.12;
+  // Dao Marks, with diminishing returns past the first few (game/daoMarks.ts).
+  const marks = marksBonuses(state.daoMarks ?? 0);
+  const samsaraQiMult = marks.qiMult;
+  const samsaraPowerMult = marks.powerMult;
+  const samsaraGatherBonus = marks.gather;
 
   const partyCompanions = state.companions.filter((c) =>
     state.partyIds.includes(c.id)

@@ -570,8 +570,8 @@ export const HANDBOOK: HandbookChapter[] = [
       {
         heading: "Samsara (rebirth)",
         items: [
-          "From Soul Transformation on, you can be reborn for **Dao Marks** (more the higher you reached). Each mark: +20% Qi, +15% Power, +12% gathering, permanently.",
-          "You keep life-skill levels, roots, Comprehension, half your Dao Heart, attuned spots, one heirloom gear piece and your discoveries. Everything else starts over.",
+          "From Soul Transformation on, you can be reborn for **Dao Marks**: 1 at Soul Transformation and 1 more per realm beyond, 1 per three story chapters lived, and 5 for each ending you reach for the first time. Each of your first five Marks gives +20% Qi, +15% Power and +12% gathering, permanently; later Marks give half that, and past fifteen a quarter.",
+          "You keep life-skill levels, roots, Comprehension, half your Dao Heart, attuned spots, one heirloom gear piece, your discoveries, tamed pets and every look earned. Everything else starts over, and your companions remember the life before in echoes.",
           "From Foundation Establishment, Your Path shows glimpses of the sealed Wheel before it opens.",
         ],
       },

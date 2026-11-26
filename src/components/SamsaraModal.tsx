@@ -12,6 +12,8 @@ import {
   getIdleSkillLevel,
 } from "../data/craftingData";
 import { GameState, GearInstance } from "../types/game";
+import { MARKS_TUNING, computeMarks, marksBonuses } from "../game/daoMarks";
+import { endingFlag } from "../game/consequences";
 
 interface SamsaraModalProps {
   game: GameState;
@@ -30,11 +32,13 @@ export const SamsaraModal: React.FC<SamsaraModalProps> = ({
   onConfirmRebirth,
   onClose,
 }) => {
-  const canSamsara = game.realmIndex >= 7; // Soul Transformation (Realm 8) or higher
+  const canSamsara = game.realmIndex >= MARKS_TUNING.minRealm; // Soul Transformation or higher
   const currentCycle = (game.samsaraCount ?? 0) + 1;
   const nextCycle = currentCycle + 1;
   const currentMarks = game.daoMarks ?? 0;
-  const marksEarned = canSamsara ? Math.max(1, game.realmIndex - 6) : 1;
+  const breakdown = computeMarks(game);
+  const marksEarned = breakdown.total;
+  const ended = Boolean(endingFlag(game.storyFlags));
   const projectedMarks = currentMarks + marksEarned;
   const startingInsight = 3 + marksEarned;
 
@@ -69,22 +73,24 @@ export const SamsaraModal: React.FC<SamsaraModalProps> = ({
   const currentRealm = REALMS[game.realmIndex] ?? REALMS[0];
   const unlockRealm = REALMS[7];
 
-  const skillSummary = useMemo(() => {
+  const skillLevels = useMemo(() => {
     const sx = game.skillXp ?? {};
-    return [
-      { label: "Mining", lv: getIdleSkillLevel(sx.mining ?? 0) },
-      { label: "Logging", lv: getIdleSkillLevel(sx.logging ?? 0) },
-      { label: "Hunting", lv: getIdleSkillLevel(sx.hunting ?? 0) },
-      { label: "Forging", lv: getIdleSkillLevel(sx.forging ?? 0) },
-      { label: "Scribing", lv: getIdleSkillLevel(sx.scribing ?? 0) },
-    ];
+    const lv = Object.values(sx).map((x) => getIdleSkillLevel(x ?? 0));
+    return { count: lv.filter((x) => x > 1).length, total: lv.reduce((a, b) => a + b, 0) };
   }, [game.skillXp]);
 
+  const now = marksBonuses(currentMarks);
+  const next = marksBonuses(projectedMarks);
   const marksRows = [
-    { label: "Idle & active Qi", from: currentMarks * 20, to: projectedMarks * 20 },
-    { label: "Party combat power", from: currentMarks * 15, to: projectedMarks * 15 },
-    { label: "Gathering speed", from: currentMarks * 12, to: projectedMarks * 12 },
+    { label: "Idle & active Qi", from: now.qiPct, to: next.qiPct },
+    { label: "Party combat power", from: now.powerPct, to: next.powerPct },
+    { label: "Gathering speed", from: now.gatherPct, to: next.gatherPct },
   ];
+  const earnedParts = [
+    `${breakdown.realm} for your realm`,
+    breakdown.story ? `${breakdown.story} for the story you lived` : "",
+    breakdown.ending ? `${breakdown.ending} for an ending reached for the first time` : "",
+  ].filter(Boolean);
 
   return (
     <ParchmentDialog
@@ -108,7 +114,13 @@ export const SamsaraModal: React.FC<SamsaraModalProps> = ({
         ) : (
           <div className="anim-unroll">
             <p className="mb-2 text-[12.5px] leading-snug text-ink-2">
-              <b className="text-vermilion">Commit to Cycle {nextCycle}?</b> You restart at Qi Condensation with{" "}
+              {!ended && (
+                <span className="mb-1.5 block rounded-md bg-vermilion/10 px-2 py-1.5 text-[12px] text-vermilion">
+                  Your story has no ending yet. A life lived to its ending is worth {MARKS_TUNING.newEnding} more Marks, and its
+                  epilogue.
+                </span>
+              )}
+              <b className="text-vermilion">Commit to Cycle {nextCycle}?</b> You restart as a mortal with{" "}
               <b>{projectedMarks} Dao Marks</b>, <b>{startingInsight} Insight</b>
               {selectedHeirloom ? (
                 <>
@@ -162,7 +174,7 @@ export const SamsaraModal: React.FC<SamsaraModalProps> = ({
         <p className="mt-2.5 max-w-[34ch] text-[12.5px] leading-relaxed text-ink-2">
           {canSamsara
             ? `At ${currentRealm.name} you may be reborn with +${marksEarned} Dao Mark${marksEarned > 1 ? "s" : ""} and one heirloom.`
-            : `Reach ${unlockRealm?.name ?? "Soul Transformation"} (Realm 8) to be reborn. Higher realms give more Dao Marks.`}
+            : `Reach ${unlockRealm?.name ?? "Soul Transformation"} to be reborn. Higher realms, the story you live and a new ending give more Dao Marks.`}
         </p>
       </div>
 
@@ -184,14 +196,16 @@ export const SamsaraModal: React.FC<SamsaraModalProps> = ({
             <span className="font-bold tabular-nums text-[#593b8b]">+{startingInsight}</span>
           </li>
         </ul>
-        <p className="mt-1 text-[11.5px] text-ink-3">1 Mark at Realm 8, +1 for each realm beyond it.</p>
+        <p className="mt-1 text-[11.5px] text-ink-3">
+          {canSamsara ? `This life: ${earnedParts.join(", ")}. ` : ""}Marks past the first {MARKS_TUNING.fullUntil} give a little less each.
+        </p>
       </section>
 
       <section className="mt-4">
         <ScrollHeader title="Heirloom" level={4} meta={sortedGear.length > 0 ? "carry one" : undefined} />
         {sortedGear.length === 0 ? (
           <p className="text-[12.5px] text-ink-3">
-            No gear yet. Forge weapons, armor or treasures before rebirth to carry one into Cycle {nextCycle}.
+            No gear yet. Forge weapons, armour or treasures before rebirth to carry one into Cycle {nextCycle}.
           </p>
         ) : (
           <ul role="radiogroup" aria-label="Heirloom" className="divide-y divide-[color:var(--hairline)]">
@@ -265,8 +279,10 @@ export const SamsaraModal: React.FC<SamsaraModalProps> = ({
         <ul className="space-y-1 text-[12.5px] text-ink-2">
           <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-jade" /><span><b>{projectedMarks} Dao Marks</b> and <b>{startingInsight} Insight</b></span></li>
           <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-jade" /><span>Heirloom: <b>{selectedHeirloom ? selectedHeirloom.name : "none"}</b></span></li>
-          <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-jade" /><span>Skill XP ({skillSummary.map((x) => `${x.label} ${x.lv}`).join(", ")})</span></li>
-          <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-jade" /><span>Compendium ({compendiumCount(game.discoveredIds)}/{TOTAL_COMPENDIUM_TARGETS}) and wardrobe</span></li>
+          <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-jade" /><span>Every life skill’s level ({skillLevels.count} trained, {skillLevels.total} levels in all)</span></li>
+          <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-jade" /><span>Compendium ({compendiumCount(game.discoveredIds)}/{TOTAL_COMPENDIUM_TARGETS}), the wardrobe (with every look earned this life) and tamed pets</span></li>
+          <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-jade" /><span>Spirit roots, Comprehension, half your Dao Heart and attuned spots</span></li>
+          <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-jade" /><span>The memory of this life (its ending and who stood by you): your companions will echo it</span></li>
         </ul>
       </section>
 
@@ -274,7 +290,7 @@ export const SamsaraModal: React.FC<SamsaraModalProps> = ({
         <ScrollHeader title="Reset" level={4} />
         <ul className="space-y-1 text-[12.5px] text-ink-2">
           {[
-            "Realm returns to Qi Condensation (0 Qi)",
+            "Realm returns to Mortal Body (0 Qi)",
             "Sect buildings, garden plots and stewards",
             "Stones, herbs, pills, materials and scrolls",
             "All gear except the heirloom",

@@ -52,6 +52,8 @@ import { stepLifeSkills } from "../src/game/skillsEngine";
 import type { DialogueTone, GameState } from "../src/types/game";
 import { COMPANION_TALKS, REACH_OUTS, loadCompanionTalks } from "../src/data/companions";
 import { buildBlocker, getNextSteps } from "../src/components/shell/nextStep";
+import { computeMarks, effectiveMarks, marksBonuses } from "../src/game/daoMarks";
+import { rebirthState } from "../src/hooks/useCultivationActions";
 import { BUILDINGS } from "../src/data/gameData";
 import { bondGate, bondGateText, flagClosed, nextAuthoredTalk, openOptions } from "../src/data/guidedDialogue";
 import { namedCompanions } from "../src/data/companions/costars";
@@ -1285,6 +1287,48 @@ test("the next-step card only offers builds that can start, below the story", ()
   s.buildingMasters = { ...(s.buildingMasters ?? {}), [b.id]: { companionId: "linyue", mode: "asked" } } as typeof s.buildingMasters;
   assert.equal(buildBlocker(s, b.id), null);
   assert.ok(getNextSteps(s).some((x) => x.id === "build"));
+});
+
+test("Dao Marks: the story and a first ending count, and later Marks give less", () => {
+  const s = fresh();
+  s.realmIndex = 7;
+  s.storyChapterIndex = 5;
+  assert.deepEqual([computeMarks(s).realm, computeMarks(s).story, computeMarks(s).ending], [1, 1, 0]);
+  s.realmIndex = 13;
+  s.storyChapterIndex = 12;
+  s.storyFlags = [...s.storyFlags, "ending_pen_kept"];
+  const done = computeMarks(s);
+  assert.equal(done.total, 7 + 4 + 5, "finishing is worth far more than looping at Soul Transformation");
+  s.endingsSeen = ["ending_pen_kept"];
+  assert.equal(computeMarks(s).ending, 0, "an ending pays once");
+  assert.equal(effectiveMarks(5), 5);
+  assert.equal(effectiveMarks(15), 10);
+  assert.equal(effectiveMarks(19), 11);
+  assert.ok(marksBonuses(20).qiMult < 1 + 20 * 0.2);
+});
+
+test("rebirth keeps what the soul should keep", () => {
+  const s = fresh();
+  assert.equal(rebirthState(s), null, "the Wheel opens at Soul Transformation");
+  s.realmIndex = 13;
+  s.storyChapterIndex = 12;
+  s.storyFlags = [...s.storyFlags, "ending_pen_broken"];
+  s.daoMarks = 2;
+  s.seenArt = ["a"];
+  s.seenDiscoveries = ["d"];
+  s.aiFreshProse = true;
+  s.lifeSkills = { ...s.lifeSkills, pets: ["fox"] };
+  s.companions = s.companions.map((c) => (c.id === "linyue" ? { ...c, recruited: true, affection: 80 } : c));
+  const n = rebirthState(s)!;
+  assert.equal(n.realmIndex, 0);
+  assert.equal(n.daoMarks, 2 + 7 + 4 + 5);
+  assert.deepEqual(n.endingsSeen, ["ending_pen_broken"]);
+  assert.deepEqual(n.lifeSkills.pets, ["fox"]);
+  assert.deepEqual([n.seenArt, n.seenDiscoveries, n.aiFreshProse], [["a"], ["d"], true]);
+  const life = n.pastLives!.at(-1)!;
+  assert.equal(life.ending, "ending_pen_broken");
+  assert.equal(life.endingTiers?.linyue, "bonded");
+  assert.ok(!n.storyFlags.includes("ending_pen_broken"), "the new life starts its own story");
 });
 
 test("the ending leads to the epilogue", () => {

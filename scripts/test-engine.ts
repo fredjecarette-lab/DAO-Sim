@@ -54,7 +54,7 @@ import { COMPANION_TALKS, REACH_OUTS, loadCompanionTalks } from "../src/data/com
 import { buildBlocker, getNextSteps } from "../src/components/shell/nextStep";
 import { computeMarks, effectiveMarks, marksBonuses } from "../src/game/daoMarks";
 import { rebirthState } from "../src/hooks/useCultivationActions";
-import { BREAKTHROUGH_FAIL_LOSS, afterBreakthroughFailure } from "../src/game/cultivationEngine";
+import { BREAKTHROUGH_FAIL_LOSS, afterBreakthroughFailure, inscriptionCost, writeInscription } from "../src/game/cultivationEngine";
 import { qiAtLayerStart, realmQiTotal } from "../src/data/cultivation/layers";
 import { BREAKTHROUGH_TUNING, finalBreakthroughChance, rawBreakthroughChance } from "../src/data/breakthrough";
 import { BUILDINGS } from "../src/data/gameData";
@@ -1347,6 +1347,24 @@ test("breakthrough stakes: bounded loss, a cap on eaten bonuses, flawless surplu
   assert.equal(afterBreakthroughFailure(s, null).qi, qiAtLayerStart(11, 7));
   assert.equal(rawBreakthroughChance(100, 3, 0, false), 118);
   assert.equal(finalBreakthroughChance(100, 3, 0, false), BREAKTHROUGH_TUNING.maxChance);
+});
+
+test("at the top of the path, Qi writes pages of the Unwritten", () => {
+  const s = fresh();
+  s.realmIndex = 12;
+  assert.equal(inscriptionCost(s), null, "only in the last realm");
+  s.realmIndex = 13;
+  const cost = inscriptionCost(s)!;
+  assert.ok(cost > 0);
+  s.qi = qiAtLayerStart(13, 9);
+  assert.equal(writeInscription(s), null, "the peak must be full");
+  s.qi = realmQiTotal(13);
+  s.cultivation = { ...s.cultivation, reserve: cost };
+  const n = writeInscription(s)!;
+  assert.equal(n.cultivation.inscriptions, 1);
+  assert.equal(n.cultivation.reserve, 0, "the reserve pays first");
+  assert.ok(inscriptionCost(n)! > cost, "each page costs a little more");
+  assert.ok(calculateEconomyRates(n).playerPower > calculateEconomyRates(s).playerPower);
 });
 
 test("the ending leads to the epilogue", () => {

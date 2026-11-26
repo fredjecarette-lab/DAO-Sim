@@ -2,6 +2,7 @@
 // Runs every tick and for offline catch-up (stepCultivation), plus player actions.
 // Tunables: src/data/cultivation/tuning.ts.
 
+import { INSCRIPTION_LINES, INSCRIPTION_TUNING } from "../data/cultivation/inscriptions";
 import { REALMS, calculateEconomyRates } from "../data/gameData";
 import { CULTIVATION_TUNING as T } from "../data/cultivation/tuning";
 import { layerKey, layerLabel, layerOf, layerProgress, qiAtLayerStart, realmQiTotal } from "../data/cultivation/layers";
@@ -400,6 +401,24 @@ export function canOpenAcupoint(state: GameState, id: string): { ok: boolean; re
 export function spendableLayerQi(state: GameState): number {
   const lp = layerProgress(state.realmIndex, state.qi);
   return Math.floor(lp.into + (lp.peakFull ? state.cultivation.reserve : 0));
+}
+
+/** Qi the next page of the Unwritten costs, or null when no page can be written (not at the top, or all done). */
+export function inscriptionCost(state: GameState): number | null {
+  const n = state.cultivation.inscriptions ?? 0;
+  if (state.realmIndex < T.realmQi.length - 1 || n >= INSCRIPTION_TUNING.max) return null;
+  return Math.round(realmQiTotal(state.realmIndex) * INSCRIPTION_TUNING.costOfRealm * (1 + n * INSCRIPTION_TUNING.costGrowth));
+}
+
+/** Writes a page of the Unwritten at the peak of the last realm (null if it can't be paid yet). */
+export function writeInscription(state: GameState): GameState | null {
+  const cost = inscriptionCost(state);
+  if (cost === null || !layerProgress(state.realmIndex, state.qi).peakFull) return null;
+  const paid = spendLayerQi(state, cost);
+  if (!paid) return null;
+  const n = (state.cultivation.inscriptions ?? 0) + 1;
+  const next = withCult(paid, { inscriptions: n });
+  return { ...next, log: log(next.log, next.day, INSCRIPTION_LINES[n - 1] ?? "Another page of the Unwritten.") };
 }
 
 /** Spends Qi from the current layer (reserve first at the peak). Returns null if not enough. */

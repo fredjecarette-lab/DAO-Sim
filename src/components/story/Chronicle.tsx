@@ -7,17 +7,19 @@ import { FullScreenPage } from "../ui";
 import { sceneText } from "../ui/SceneText";
 import { chapterArt, chronicleScenes, roman, sceneCompanions } from "./storyShared";
 import { SceneCast } from "./SceneCast";
+import { endingFlag } from "../../game/consequences";
 
 /**
  * The Chronicle: every scene of the main story you've lived, chapter by chapter, with the choices
  * you made and what came of them, to read like a novella. Opens at the chapter you're in.
  */
-export const Chronicle: React.FC<{ open: boolean; onClose: () => void; game: GameState; onOpenCurrent: () => void }> = ({
-  open,
-  onClose,
-  game,
-  onOpenCurrent,
-}) => {
+export const Chronicle: React.FC<{
+  open: boolean;
+  onClose: () => void;
+  game: GameState;
+  onOpenCurrent: () => void;
+  onOpenEpilogue?: () => void;
+}> = ({ open, onClose, game, onOpenCurrent, onOpenEpilogue }) => {
   const bodyRef = useRef<HTMLDivElement>(null);
   const scenes = open ? chronicleScenes(game) : [];
   const chapters = MAIN_STORY_CHAPTERS.filter((c) => scenes.some((s) => s.chapter.id === c.id));
@@ -110,6 +112,19 @@ export const Chronicle: React.FC<{ open: boolean; onClose: () => void; game: Gam
               className="pressable mt-2 inline-flex min-h-[44px] items-center px-3 text-[13px] font-semibold text-vermilion"
             >
               Read the current scene ›
+            </button>
+          </div>
+        )}
+        {endingFlag(game.storyFlags) && onOpenEpilogue && (
+          <div className="mt-4 rounded-lg border border-gold/50 bg-paper-4 px-4 py-3 text-center">
+            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-vermilion">The end</p>
+            <p className="mt-1 font-heading text-[17px] text-ink">What became of them</p>
+            <button
+              type="button"
+              onClick={onOpenEpilogue}
+              className="pressable mt-2 inline-flex min-h-[44px] items-center px-3 text-[13px] font-semibold text-vermilion"
+            >
+              Read the epilogue ›
             </button>
           </div>
         )}

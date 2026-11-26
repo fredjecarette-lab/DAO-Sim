@@ -90,7 +90,7 @@ import { loadCompanionTalks } from "./data/companions";
 import { setPlayerName } from "./game/playerName";
 import { onArtSeen, seedSeenArt } from "./game/artSeen";
 import { useMartialActions } from "./hooks/useMartialActions";
-import { addMendProgress, applyChoiceConsequence, mendBond } from "./game/consequences";
+import { addMendProgress, applyChoiceConsequence, ENDING_FLAGS, endingFlag, mendBond } from "./game/consequences";
 import { useDomainActions } from "./hooks/useDomainActions";
 import { useWorldActions } from "./hooks/useWorldActions";
 import { useCompanionActions } from "./hooks/useCompanionActions";
@@ -126,7 +126,8 @@ import { artFor, artUrls } from "./data/artRegistry";
 import { StoryScroll } from "./components/story/StoryScroll";
 import { Chronicle } from "./components/story/Chronicle";
 import { ChapterCard } from "./components/story/ChapterCard";
-import { chapterArt, sceneCompanions } from "./components/story/storyShared";
+import { chapterArt, roman, sceneCompanions } from "./components/story/storyShared";
+import { EpilogueScene } from "./components/story/EpilogueScene";
 import { bondSceneDone } from "./ai/freeTalk";
 
 
@@ -543,6 +544,13 @@ export default function App() {
 
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [samsaraOpen, setSamsaraOpen] = useState(false);
+  // The epilogue scene: opens after the ending's outcome scene closes, and from the story scroll / Chronicle.
+  const [epilogueOpen, setEpilogueOpen] = useState(false);
+  const epilogueNext = useRef(false);
+  const openEpilogue = () => {
+    setEpilogueOpen(true);
+    setGame((prev) => (prev.epilogueSeen ? prev : { ...prev, epilogueSeen: true }));
+  };
   const [creatorTab, setCreatorTab] = useState<"identity" | "wardrobe">("identity");
   const [creatorOpen, setCreatorOpen] = useState<boolean>(
     () => !game.protagonist.customized
@@ -3026,8 +3034,8 @@ export default function App() {
       }
 
       const summaryMsg = chosen
-        ? `Story Saga [${ch.title}: ${bt.title}]: ${chosen.outcomeText} (+${bt.rewardInsight} Dao Insight, +${bt.rewardStones} Stones)`
-        : `Story Stage Complete [${bt.title}]: +${bt.rewardInsight} Dao Insight, +${bt.rewardStones} Stones.`;
+        ? `${bt.title}: ${chosen.outcomeText} (+${bt.rewardInsight} Dao Insight, +${bt.rewardStones} Stones)`
+        : `${bt.title}, written into your story. +${bt.rewardInsight} Dao Insight, +${bt.rewardStones} Stones.`;
 
       queueRewardBurst("stones", bt.rewardStones, 0);
       queueRewardBurst("insight", bt.rewardInsight, 110);
@@ -3061,12 +3069,16 @@ export default function App() {
     });
 
     if (chosen) {
+      const isEnding = Boolean(chosen.setFlag && (ENDING_FLAGS as string[]).includes(chosen.setFlag));
+      const shortTitle = chapter.title.replace(/^Chapter [IVXLC]+ · /, "");
+      if (isEnding) epilogueNext.current = true;
       setPivotalScene({
         id: `story_${beat.id}_${Date.now()}`,
         kind: "breakthrough",
-        title: isChapterEnd ? `${chapter.title} Complete` : chapter.title,
+        title: isEnding ? "Your ending" : shortTitle,
         subtitle: beat.title,
-        backdropUrl: SCENE_BACKDROPS.dragon,
+        // The chapter's own painting, not a stock backdrop.
+        backdropUrl: chapterArt(chapter.id),
         protagonistPortrait: protagonistPortraitUrl,
         protagonistFilter: economy.costume.portraitFilter,
         protagonistName: game.protagonist.name,
@@ -3074,9 +3086,11 @@ export default function App() {
         statLine: `+${beat.rewardInsight} Dao Insight · +${beat.rewardStones} Spirit Stones${
           chosen.setFlag ? ` · Remembered: ${getFlagDisplayName(chosen.setFlag)}` : ""
         }`,
-        sealText: isChapterEnd
-          ? `Chapter ${chapter.chapterNum} Complete`
-          : `Chapter ${chapter.chapterNum} · Stage ${game.storyBeatIndex + 1}`,
+        sealText: isEnding
+          ? `${getFlagDisplayName(chosen.setFlag!).replace(/^Ending: /, "")}, written`
+          : isChapterEnd
+          ? `${shortTitle}, written`
+          : `Chapter ${roman(chapter.chapterNum)}`,
       });
     }
   };
@@ -3634,6 +3648,7 @@ export default function App() {
           onBreakthrough={handleBreakthrough}
           onOpenLatestDispatch={openLatestDispatch}
           onOpenSettings={() => setSettingsOpen(true)}
+          onOpenEpilogue={openEpilogue}
         />
       )}
       <DiscoveryCard discovery={discovery} onClose={closeDiscovery} onGo={followDiscovery} />
@@ -4191,7 +4206,22 @@ export default function App() {
 
       <PivotalSceneModal
         scene={pivotalScene}
-        onClose={() => setPivotalScene(null)}
+        onClose={() => {
+          setPivotalScene(null);
+          if (epilogueNext.current) {
+            epilogueNext.current = false;
+            openEpilogue();
+          }
+        }}
+      />
+      <EpilogueScene
+        open={epilogueOpen}
+        onClose={() => setEpilogueOpen(false)}
+        game={game}
+        onOpenSamsara={() => {
+          setEpilogueOpen(false);
+          setSamsaraOpen(true);
+        }}
       />
 
       <StoryScroll
@@ -4207,12 +4237,20 @@ export default function App() {
           setStoryOpen(false);
           setChronicleOpen(true);
         }}
+        onOpenEpilogue={() => {
+          setStoryOpen(false);
+          openEpilogue();
+        }}
       />
       <Chronicle
         open={chronicleOpen}
         onClose={() => setChronicleOpen(false)}
         game={game}
         onOpenCurrent={() => setStoryOpen(true)}
+        onOpenEpilogue={() => {
+          setChronicleOpen(false);
+          openEpilogue();
+        }}
       />
       {chapterCardIdx !== null && !pivotalScene && MAIN_STORY_CHAPTERS[chapterCardIdx] && (
         <ChapterCard chapter={MAIN_STORY_CHAPTERS[chapterCardIdx]} onDone={() => setChapterCardIdx(null)} />

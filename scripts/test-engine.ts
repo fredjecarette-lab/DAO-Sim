@@ -51,6 +51,7 @@ import { startHunt, stepHunt, zoneCreatures } from "../src/game/martialEngine";
 import { stepLifeSkills } from "../src/game/skillsEngine";
 import type { DialogueTone, GameState } from "../src/types/game";
 import { COMPANION_TALKS, REACH_OUTS, loadCompanionTalks } from "../src/data/companions";
+import { getNextSteps } from "../src/components/shell/nextStep";
 import { bondGate, bondGateText, flagClosed, nextAuthoredTalk, openOptions } from "../src/data/guidedDialogue";
 import { namedCompanions } from "../src/data/companions/costars";
 import { reforgeCost, rerollGear, upgradeGear } from "../src/game/reforge";
@@ -500,6 +501,12 @@ test("funding a venture costs stones, needs affection, and adds its bonus", () =
 // ----------------------------------------------------------------------------- who's in a scene
 async function costarTests() {
   await loadCompanionTalks();
+  test("the last life talks wait for the ending they answer", () => {
+    // A talk that answers the ending (its replies keyed to the ending flags) never opens before one exists.
+    const life10 = Object.values(COMPANION_TALKS).flat().filter((t) => JSON.stringify(t).includes('"ending_'));
+    assert.ok(life10.length >= 15);
+    for (const t of life10) assert.ok((t.unlock.minChapter ?? 0) > 12, `${t.id} waits for the ending`);
+  });
   test("talks never bring in a companion who hasn't joined, and never stall because of one", () => {
     const base = fresh();
     for (const self of base.companions.filter((c) => !c.staysInDomain).slice(0, 12)) {
@@ -1260,6 +1267,15 @@ test("an Immortal piece is a masterwork with a stable name and lore; legendaries
   assert.equal(createGearInstance(r, "Heaven").masterLore, undefined);
   const leg = FORGE_RECIPES.find((x) => x.legendary)!;
   assert.equal(asMasterwork({ ...createGearInstance(leg, "Legendary"), rarity: "Immortal" }).masterLore, undefined);
+});
+
+test("the ending leads to the epilogue", () => {
+  const s = fresh();
+  assert.ok(!getNextSteps(s).some((x) => x.id === "epilogue"));
+  s.storyFlags = [...s.storyFlags, "ending_pen_broken"];
+  assert.equal(getNextSteps(s)[0].id, "epilogue", "the epilogue comes first once the ending is written");
+  s.epilogueSeen = true;
+  assert.ok(!getNextSteps(s).some((x) => x.id === "epilogue"));
 });
 
 test("Seek Fate draws: three, spent one at a time, one back every few hours", () => {

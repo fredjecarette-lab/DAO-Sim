@@ -7,6 +7,7 @@ import { StoryScene } from "./StoryScene";
 import { chapterArt, currentStory, roman } from "./storyShared";
 import { MAIN_STORY_CHAPTERS } from "../../data/storyQuests";
 import { preloadImages } from "../../game/imagePreload";
+import { endingFlag } from "../../game/consequences";
 
 /**
  * The story scroll: the current scene to read, and where it goes on. A scene without a choice turns
@@ -19,7 +20,8 @@ export const StoryScroll: React.FC<{
   playerPower: number;
   onClaim: (choiceIndex?: number) => void;
   onOpenChronicle: () => void;
-}> = ({ open, onClose, game, playerPower, onClaim, onOpenChronicle }) => {
+  onOpenEpilogue?: () => void;
+}> = ({ open, onClose, game, playerPower, onClaim, onOpenChronicle, onOpenEpilogue }) => {
   const story = currentStory(game, playerPower);
   const painting = chapterArt(story ? story.chapter.id : "ch12_pen_of_heaven");
   // The next chapter's picture, ready before its title card opens.
@@ -61,9 +63,16 @@ export const StoryScroll: React.FC<{
           />
         </div>
       ) : (
-        <p className="text-[14px] leading-relaxed text-ink-2">
-          You have written your own ending across all twelve chapters. The whole tale waits in the Chronicle.
-        </p>
+        <div>
+          <p className="text-[14px] leading-relaxed text-ink-2">
+            You have written your own ending across all twelve chapters. The whole tale waits in the Chronicle.
+          </p>
+          {endingFlag(game.storyFlags) && onOpenEpilogue && (
+            <Button variant="gold" block fx="shimmer" className="mt-3" onClick={onOpenEpilogue}>
+              Read what became of them
+            </Button>
+          )}
+        </div>
       )}
     </ParchmentDialog>
   );

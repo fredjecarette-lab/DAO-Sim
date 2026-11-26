@@ -2984,7 +2984,8 @@ export function talkLockHint(t: CompanionTalk, c: Companion, state: GameState, d
   const u = t.unlock;
   if (c.strained) return "once you have made amends";
   if (u.recruited !== false && !c.recruited) return "after they join your sect";
-  if (u.minChapter && state.storyChapterIndex + 1 < u.minChapter) return `when the story reaches Chapter ${u.minChapter}`;
+  if (u.minChapter && state.storyChapterIndex + 1 < u.minChapter)
+    return u.minChapter > MAIN_STORY_CHAPTERS.length ? "once you have written your ending" : `when the story reaches Chapter ${u.minChapter}`;
   if (u.afterTalk && !done.has(u.afterTalk)) return "after an earlier conversation";
   if (u.minAffection && c.affection < u.minAffection) return `at ${u.minAffection} ${c.gender === "male" ? "Brotherhood" : "Affection"}`;
   if (u.minTrust && c.trust < u.minTrust) return `at ${u.minTrust} Trust`;

@@ -301,7 +301,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "moqing_life10",
       "A Chart for After",
-      { afterTalk: "moqing_life09", restHours: 48, minChapter: 12 },
+      { afterTalk: "moqing_life09", restHours: 48, minChapter: 13 },
       "Two brothers drew a chart of the years to come on Cloudpeak's ridge, badly, with improvements. The oracle has finally stopped being the last of anything.",
       [
         [
@@ -578,7 +578,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "huaqing_life10",
       "Twelve Is Still Better",
-      { afterTalk: "huaqing_life09", restHours: 48, minChapter: 12, recruited: false },
+      { afterTalk: "huaqing_life09", restHours: 48, minChapter: 13, recruited: false },
       "The Empress has been asked, at last, how marriage suits her, and answered in full. She has signed the next three thousand years in advance.",
       [
         [
@@ -860,7 +860,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "xinglan_life10",
       "The Next Three Lines",
-      { afterTalk: "xinglan_life09", restHours: 48, minChapter: 12, recruited: false },
+      { afterTalk: "xinglan_life09", restHours: 48, minChapter: 13, recruited: false },
       "Xing Lan's vow was three lines long, because anything longer is a draft. She has written the next three, and they are not a draft either.",
       [
         [
@@ -1144,7 +1144,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "chiyue_life10",
       "What Comes After Spite",
-      { afterTalk: "chiyue_life09", restHours: 48, minChapter: 12, recruited: false },
+      { afterTalk: "chiyue_life09", restHours: 48, minChapter: 13, recruited: false },
       "Thirty thousand years of spite, and the oldest rebel in the world has found what comes after it. She has said 'mine, boy' again. She intends to say it as often as she pleases.",
       [
         [

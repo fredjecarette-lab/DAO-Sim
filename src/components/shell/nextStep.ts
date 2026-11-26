@@ -15,12 +15,14 @@ import { breakthroughStage } from "../../data/breakthrough";
 import { readyBountyCount } from "../../game/bounties";
 import { expeditionDef } from "../../game/expeditions";
 import type { GameState, JumpTarget } from "../../types/game";
+import { ENDING_FLAGS } from "../../game/consequences";
 
 export type NextStepAction =
   | { kind: "jump"; tab: JumpTarget; sub?: string }
   | { kind: "dispatch" }
   | { kind: "breakthrough" }
-  | { kind: "settings" };
+  | { kind: "settings" }
+  | { kind: "epilogue" };
 
 export interface NextStep {
   id: string;
@@ -68,6 +70,18 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       sub: game.pendingDispatches[0]?.title ?? "Open the dispatch",
       cta: "Open",
       action: { kind: "dispatch" },
+    });
+  }
+  // The ending is written: point to the epilogue until it has been read.
+  if (!game.epilogueSeen && ENDING_FLAGS.some((f) => game.storyFlags.includes(f))) {
+    out.push({
+      id: "epilogue",
+      glyph: "終",
+      tone: "vermilion",
+      title: "What became of them",
+      sub: "Your ending is written · read the epilogue",
+      cta: "Read",
+      action: { kind: "epilogue" },
     });
   }
   if (status?.met && beat) {

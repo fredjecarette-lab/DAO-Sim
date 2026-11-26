@@ -311,7 +311,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "yemo_life10",
       "The Last Mark",
-      { afterTalk: "yemo_life09", restHours: 48, recruited: false, minChapter: 12 },
+      { afterTalk: "yemo_life09", restHours: 48, recruited: false, minChapter: 13 },
       "The Empress read her own page in the library beyond the sky and laughed at it. The second ivory tablet is full now, and she has decided what happens at the end of this one too.",
       [
         [
@@ -594,7 +594,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "shenyi_life10",
       "The Thread She Cut",
-      { afterTalk: "shenyi_life09", restHours: 48, minChapter: 12 },
+      { afterTalk: "shenyi_life09", restHours: 48, minChapter: 13 },
       "Shen Yi read the last line Heaven wrote for her and delivered a verdict on it. Then she wrote one more rite, which she says is the last, and which has no forms at all.",
       [
         [
@@ -880,7 +880,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "qingmo_life10",
       "The Last Entry",
-      { afterTalk: "qingmo_life09", restHours: 48, minChapter: 12 },
+      { afterTalk: "qingmo_life09", restHours: 48, minChapter: 13 },
       "In the library beyond the sky, the Chronicler found Heaven's own master copy, and her page in it. She has written the last entry of one age and the first of the next.",
       [
         [
@@ -1166,7 +1166,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "lingxiao_life10",
       "Why",
-      { afterTalk: "lingxiao_life09", restHours: 48, minChapter: 12 },
+      { afterTalk: "lingxiao_life09", restHours: 48, minChapter: 13 },
       "Ling Xiao asked Heaven his one question at the desk beyond the sky, and got an answer. Then he came home and set up the board.",
       [
         [

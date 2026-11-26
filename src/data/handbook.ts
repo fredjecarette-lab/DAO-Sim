@@ -528,6 +528,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "Twelve chapters against the Sons of Destiny, from the ashes of Cloudpeak to the Pen of Heaven. The **story tile** on the Abode (Cultivate) shows the scene you're in and what it asks of you: a realm, a hall, a companion, a craft.",
           "When the objective is met the tile glows. Tap it to open the **story scroll**: read the scene, then go on, or choose your stance when the scene asks (Immortal 仙, Demon 魔 or Balance 衡). Choices are remembered by the story and by the people who were there.",
           "A new chapter opens with its own title card. Every scene you've lived, with the choices you made and what came of them, gathers in **the Chronicle** (from the story scroll, or Dao Journal › Dao Path).",
+          "Your choice at the Pen of Heaven writes your **ending**. The **epilogue** follows at once: what became of your court, the ten realms and everyone your choices touched. Read it again from the story scroll or the Chronicle; then the wheel of Samsara waits. A few last talks with your companions open only once the ending is written.",
         ],
       },
       {

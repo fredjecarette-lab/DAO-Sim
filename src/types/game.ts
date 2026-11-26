@@ -1285,6 +1285,8 @@ export interface GameState {
   skillXp: Record<IdleSkillId, number>;
   activeTask: ActiveIdleTask | null;
   /** Seek Fate draws left and when they were last counted (game/fateCharges.ts). */
+  /** The epilogue has been opened (after an ending); until then the next-step card points to it. */
+  epilogueSeen?: boolean;
   fateCharge?: { have: number; at: number };
   /** Sect day each conquered realm was last patrolled (a return campaign: once a day, stones only). */
   patrolDays?: Record<string, number>;

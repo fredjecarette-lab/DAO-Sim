@@ -9,6 +9,7 @@ interface NextStepSlipProps {
   onBreakthrough: () => void;
   onOpenLatestDispatch: () => void;
   onOpenSettings?: () => void;
+  onOpenEpilogue?: () => void;
 }
 
 /**
@@ -21,12 +22,14 @@ export const NextStepSlip: React.FC<NextStepSlipProps> = ({
   onBreakthrough,
   onOpenLatestDispatch,
   onOpenSettings,
+  onOpenEpilogue,
 }) => {
   const step = getNextSteps(game)[0];
   if (!step) return null;
   const run = () => {
     if (step.action.kind === "dispatch") onOpenLatestDispatch();
     else if (step.action.kind === "settings") onOpenSettings?.();
+    else if (step.action.kind === "epilogue") onOpenEpilogue?.();
     else if (step.action.kind === "breakthrough") {
       onJump("cultivate", "abode");
       onBreakthrough();

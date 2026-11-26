@@ -92,7 +92,7 @@ const zhaolinyu: CompanionStoryPack = {
     { id: "qingcheng", kind: "friend", note: "The only client who haggles better than she does." },
   ],
   voice:
-    "Brisk, gilded, amused. Speaks in prices, interest and terms; turns feelings into line items to keep them at arm's length. Tics: 'Noted.' / 'Let's call it…' / clicks an abacus bead before answering. When sincere she stops counting and her sentences get short.",
+    "Brisk, gilded, amused. Speaks in prices, interest and terms; turns feelings into line items to keep them at arm's length. Tics: ‘Noted.’ / 'Let's call it…' / clicks an abacus bead before answering. When sincere she stops counting and her sentences get short.",
   arrivalScene:
     "A golden palanquin sets down at the Mountain Gate with four spearmen and one ledger. Zhao Linyu steps out holding an invoice: 'Your little visit to my Moon-Pearl Auction cost me a client, two appraisers and my good mood. I'm here to learn what you intend to cost me next, and whether you're worth it.'",
   recruitSteps: [
@@ -110,7 +110,7 @@ const zhaolinyu: CompanionStoryPack = {
       desc: "Stake the Golden Vault's Cloudpeak branch so Zhao Linyu brings her ledger, her caravans and her appetite under your banner.",
       reqStones: 110,
       dialogueLine:
-        "'A branch house beside the Grand Mountain Gate, a seat in my treasury, and every lucky windfall in the Metropolis reported to you before anyone else. Terms?'",
+        "‘A branch house beside the Grand Mountain Gate, a seat in my treasury, and every lucky windfall in the Metropolis reported to you before anyone else. Terms?’",
       replyLine:
         "*She signs with a flourish and blows the ink dry.* “Ten percent of everything you take from the Script's darlings, and first refusal on anything priceless. Let's call it… a long engagement.”",
       innerThought: "I've never signed a contract I didn't fully understand. I'll make an exception. Once.",
@@ -138,7 +138,7 @@ const zhaolinyu: CompanionStoryPack = {
       title: "II. The Heavenly Eye Bids",
       chapterTheme: "duty",
       storyPrompt:
-        "Auction night. Heaven re-inks Fang Yi for one more scene: whatever you did with his luck, gold fills his eyes again for an evening, and he bids everything he has on Lot 37 while the hall laughs at the 'trash young master', exactly as the Script wrote. Then he cracks the inkstone open in front of everyone, and finds nothing but a slip of paper in Linyu's handwriting: 'Paid in full.' Fund the night's bidding wars so the hall stays full of witnesses.",
+        "Auction night. Heaven re-inks Fang Yi for one more scene: whatever you did with his luck, gold fills his eyes again for an evening, and he bids everything he has on Lot 37 while the hall laughs at the 'trash young master', exactly as the Script wrote. Then he cracks the inkstone open in front of everyone, and finds nothing but a slip of paper in Linyu's handwriting: ‘Paid in full.’ Fund the night's bidding wars so the hall stays full of witnesses.",
       reqAffection: 45,
       reqTrust: 34,
       reqStones: 140,
@@ -180,7 +180,7 @@ const zhaolinyu: CompanionStoryPack = {
       reqStones: 260,
       reqResources: { moon_pearl: 2 },
       completionReply:
-        "*She strikes a single line through her father's name and writes beneath it, in red: 'Debt collected.'* “The rest of the book is yours, Sovereign. Every lucky boy in the Nine Provinces, and the price he owes.” *A pause, a click of the abacus.* “I'll want a commission.”",
+        "*She strikes a single line through her father's name and writes beneath it, in red: ‘Debt collected.’* “The rest of the book is yours, Sovereign. Every lucky boy in the Nine Provinces, and the price he owes.” *A pause, a click of the abacus.* “I'll want a commission.”",
       innerThought: "Father, I found the one who reads the Script, and I made him my business partner. You'd have fainted.",
       rewardInsight: 2,
       rewardStones: 300,
@@ -200,11 +200,11 @@ const zhaolinyu: CompanionStoryPack = {
       "I've never kept a debt open on purpose before. I intend to let this one compound.",
       { affection: 3, trust: 2, jealousy: -2 }),
     scene("zhaolinyu", false, 3, "fun", "Milestone III: Assets Not for Sale",
-      "*Late at night she opens the ledger to its last page, which has a column she has never used, headed in her father's hand: 'Assets I will not sell.' It has been empty for ten years.* “He listed my mother there. Then me. Then he sold the house out from under both of us because a lucky boy smiled at him.” *She dips her brush and, without looking at you, writes the Sovereign's name beneath her own. Then she closes the book before you can say anything.*",
+      "*Late at night she opens the ledger to its last page, which has a column she has never used, headed in her father's hand: ‘Assets I will not sell.’ It has been empty for ten years.* “He listed my mother there. Then me. Then he sold the house out from under both of us because a lucky boy smiled at him.” *She dips her brush and, without looking at you, writes the Sovereign's name beneath her own. Then she closes the book before you can say anything.*",
       "If I don't look at him while I write it, it doesn't count as a confession. Those are the rules. I made them up just now.",
       { affection: 3, trust: 3, jealousy: -2 }),
     scene("zhaolinyu", false, 4, "intimate", "Milestone IV: A Private Viewing",
-      "*An invitation arrives sealed in gold: 'A private auction. One lot. One buyer.' The vault is empty but for lamplight, one cushioned dais and Linyu in a gown of gold thread, holding the gavel.* “Lot One,” *she announces, and draws the first gold pin from her hair.* “Bidding opens with your hands. Let's see if they're as clever as your mouth.” *Another pin; the gown's collar slips from one shoulder.* “The final lot isn't for sale. It may, however, be inspected thoroughly, and borrowed overnight, if the buyer asks nicely.” *You ask very nicely, close against her ear. She drops the gavel without striking it, pulls you onto the dais by your sash, and blows out the lamps one by one between kisses.*" + FADE,
+      "*An invitation arrives sealed in gold: ‘A private auction. One lot. One buyer.’ The vault is empty but for lamplight, one cushioned dais and Linyu in a gown of gold thread, holding the gavel.* “Lot One,” *she announces, and draws the first gold pin from her hair.* “Bidding opens with your hands. Let's see if they're as clever as your mouth.” *Another pin; the gown's collar slips from one shoulder.* “The final lot isn't for sale. It may, however, be inspected thoroughly, and borrowed overnight, if the buyer asks nicely.” *You ask very nicely, close against her ear. She drops the gavel without striking it, pulls you onto the dais by your sash, and blows out the lamps one by one between kisses.*" + FADE,
       "Morning. Gold thread everywhere, my ledger under the dais, and a man asleep with his hand on my hip. Best return I've ever made.",
       { affection: 3, trust: 3, jealousy: -4 },
       { isFadeToBlack: true }),
@@ -255,15 +255,15 @@ const liuqing: CompanionStoryPack = {
     note: "Eighteen years of 'sisterhood' and four of silence. When they finally stop pretending, Ming Yue's pipa will say the one word neither of them has dared yet.",
   },
   voice:
-    "Languid, warm, layered with double meanings; answers questions with questions. Calls the Sovereign 'patron' with irony, later 'my dear'. Tics: 'Shall we say…?', a soft hum at the end of a line, lists three things when she means one.",
+    "Languid, warm, layered with double meanings; answers questions with questions. Calls the Sovereign 'patron' with irony, later 'my dear'. Tics: ‘Shall we say…?’, a soft hum at the end of a line, lists three things when she means one.",
   arrivalScene:
-    "A silk lantern sways up the mountain path long after midnight, carried by a woman in plum gauze. Liu Qing bows at the Mountain Gate as if the whole sect were her audience. 'I sold your plans to Fang Yi on your first night in the Metropolis, patron. He followed every one of them off a cliff.' Her smile is lazy, her eyes are not. 'You meant me to. I've come to find out why that makes me feel flattered instead of furious.'",
+    "A silk lantern sways up the mountain path long after midnight, carried by a woman in plum gauze. Liu Qing bows at the Mountain Gate as if the whole sect were her audience. ‘I sold your plans to Fang Yi on your first night in the Metropolis, patron. He followed every one of them off a cliff.’ Her smile is lazy, her eyes are not. 'You meant me to. I've come to find out why that makes me feel flattered instead of furious.'",
   recruitSteps: [
     {
       title: "1. The Lantern at Midnight",
       desc: "Liu Qing has come to confess a betrayal you arranged, and to find out what else you know.",
       dialogueLine:
-        "Pouring her wine yourself: 'You sold him the truth, so he believed it. I only made sure the truth led somewhere useful. You did beautifully.'",
+        "Pouring her wine yourself: ‘You sold him the truth, so he believed it. I only made sure the truth led somewhere useful. You did beautifully.’",
       replyLine:
         "*She watches the cup fill as though no one has ever poured for her before.* “Twenty-two years of pouring for men who think they own the bottle…” *She drinks.* “Shall we say the Pavilion has lost its best ear, and you've found one?”",
       innerThought: "He played me like a pipa and thanked me for the song. I should hate that. Why is my pulse doing this?",
@@ -273,7 +273,7 @@ const liuqing: CompanionStoryPack = {
       desc: "Fund a lantern-house wing beside the Shadow Intelligence Hall so Liu Qing can run her network from Cloudpeak, as a partner, not a purchase.",
       reqStones: 100,
       dialogueLine:
-        "'Your own wing, your own informants, your own door that locks from the inside. No contract. You may leave whenever you like.'",
+        "‘Your own wing, your own informants, your own door that locks from the inside. No contract. You may leave whenever you like.’",
       replyLine:
         "*She turns the key over and over in her fingers.* “No contract.” *A slow, genuine laugh.* “Do you know how few men have ever said that to me? Two. And the other one was lying.” *She pockets the key.* “I'll stay. Because I can go.”",
       innerThought: "A door that locks from the inside. I'll leave it open for him. Just to see what he does.",
@@ -289,7 +289,7 @@ const liuqing: CompanionStoryPack = {
       reqStones: 80,
       reqHerbs: { orchid: 1 },
       completionReply:
-        "*Three days later Fang Yi digs up half the Border Market and finds a buried chamber pot with a note: 'Compliments of the Jade Pavilion.'* “I wrote that one myself,” *Liu Qing purrs, hiding her smile behind her sleeve.* “Calligraphy is a courtesan's art.”",
+        "*Three days later Fang Yi digs up half the Border Market and finds a buried chamber pot with a note: ‘Compliments of the Jade Pavilion.’* “I wrote that one myself,” *Liu Qing purrs, hiding her smile behind her sleeve.* “Calligraphy is a courtesan's art.”",
       innerThought: "Heaven feeds him luck. I fed him a chamber pot. I've never been prouder of my work.",
       rewardInsight: 1,
       rewardStones: 130,
@@ -344,7 +344,7 @@ const liuqing: CompanionStoryPack = {
       reqStones: 240,
       reqResources: { river_pearl: 4 },
       completionReply:
-        "*Her brush hovers over the charter.* “At nine they wrote 'Liu girl, one, sound teeth.' I never learned to write my own name until I could afford a tutor.” *She signs, each stroke slow, every one deliberate, then turns to you with shining eyes.* “There. Now it's a promise, not a price.”",
+        "*Her brush hovers over the charter.* “At nine they wrote ‘Liu girl, one, sound teeth.’ I never learned to write my own name until I could afford a tutor.” *She signs, each stroke slow, every one deliberate, then turns to you with shining eyes.* “There. Now it's a promise, not a price.”",
       innerThought: "Liu Qing. Mistress of the Silk-Lantern Wing. Mine. I could say it all night.",
       rewardInsight: 2,
       rewardStones: 290,
@@ -541,7 +541,7 @@ const baizhan: CompanionStoryPack = {
   idleThoughts: [
     "Nick seventeen: the bandit with the copper teeth. Story for tomorrow.",
     "Linyu's working past midnight again. Left tea at her door. She'll pretend a clerk did it.",
-    "Captain's practising letters with me. 'Road.' 'Spear.' 'Brother.' Good words to start with.",
+    "Captain's practising letters with me. ‘Road.’ ‘Spear.’ ‘Brother.’ Good words to start with.",
     "Fang Yi looks at my spear like it owes him something. It doesn't.",
     "The horses like the Sovereign. Horses know.",
     "Heard Yan Feiyan's name in the market. Hand went to my spear on its own.",
@@ -574,9 +574,9 @@ const fengzhi: CompanionStoryPack = {
     { id: "huaqing", kind: "rival", note: "Studies the Empress of the Upper Heavens the way a student studies a master she means to surpass." },
   ],
   voice:
-    "Cool, regal, precise; uses the royal 'We' in public and slips into 'I' only when sincere. Weiqi and statecraft metaphors. Tics: 'It is decreed…' as a joke; taps her jade seal against her lips while thinking; never raises her voice.",
+    "Cool, regal, precise; uses the royal 'We' in public and slips into 'I' only when sincere. Weiqi and statecraft metaphors. Tics: ‘It is decreed…’ as a joke; taps her jade seal against her lips while thinking; never raises her voice.",
   arrivalScene:
-    "When Cloudpeak's banners are welcomed in Jade Merchant Metropolis, a summons comes on jade paper: the Princess requests the Sovereign's presence in her emerald spire. Feng Zhi receives you alone at a weiqi board with the stones already laid. 'We arranged the Lantern Festival assassins ourselves,' she says, placing a black stone. 'Heaven sent a fool to stop them. You were the only guest who already knew how it would end. Sit. We would like to know what else you know.'",
+    "When Cloudpeak's banners are welcomed in Jade Merchant Metropolis, a summons comes on jade paper: the Princess requests the Sovereign's presence in her emerald spire. Feng Zhi receives you alone at a weiqi board with the stones already laid. ‘We arranged the Lantern Festival assassins ourselves,’ she says, placing a black stone. ‘Heaven sent a fool to stop them. You were the only guest who already knew how it would end. Sit. We would like to know what else you know.’",
   bondQuest: bondQuest("fengzhi", "The Exile's Return", "A princess who would rather write her own decree than be rescued", [
     {
       title: "I. A Seal Without a Throne",
@@ -662,7 +662,7 @@ const fengzhi: CompanionStoryPack = {
       "Royal seals can be revoked. That kiss cannot. I checked the precedents.",
       { affection: 3, trust: 2, awe: 2, jealousy: -2 }),
     scene("fengzhi", false, 3, "fun", "Milestone III: Unpinned",
-      "*In her private rooms, she lets you draw the golden hairpin free. Her hair falls loose, and so, for once, does her voice.* “My mother wore this the day I was exiled. She told me, 'Never let them see you need anything.' She died that winter of a cough no physician would treat.” *Feng Zhi takes the pin from your hand and slides it into your collar instead.* “Keep it. I find I need something.”",
+      "*In her private rooms, she lets you draw the golden hairpin free. Her hair falls loose, and so, for once, does her voice.* “My mother wore this the day I was exiled. She told me, ‘Never let them see you need anything.’ She died that winter of a cough no physician would treat.” *Feng Zhi takes the pin from your hand and slides it into your collar instead.* “Keep it. I find I need something.”",
       "I have never said that sentence aloud. The room did not collapse. Astonishing.",
       { affection: 3, trust: 3, jealousy: -3 }),
     scene("fengzhi", false, 4, "intimate", "Milestone IV: The Observatory After Midnight",
@@ -721,9 +721,9 @@ const yaoling: CompanionStoryPack = {
     note: "Keeps finding reasons to water the bamboo outside Xiu Yin's window. Thinks it's about the bamboo.",
   },
   voice:
-    "Bubbly, quick, plant metaphors; sudden flashes of three-hundred-year-old perspective delivered as cheerful asides ('When I was a sprout this valley was a swamp'). Calls the Sovereign 'Sunlight'. Tics: 'Mm-hm!', counts in leaves, hums while she works, talks to plants mid-conversation.",
+    "Bubbly, quick, plant metaphors; sudden flashes of three-hundred-year-old perspective delivered as cheerful asides ('When I was a sprout this valley was a swamp'). Calls the Sovereign 'Sunlight'. Tics: ‘Mm-hm!’, counts in leaves, hums while she works, talks to plants mid-conversation.",
   arrivalScene:
-    "A barefoot girl in emerald gauze vaults the Mountain Gate's broken wall rather than wait for it to open, a basket of wild ginseng on her hip. 'Is Shen Lian here? She's my teacher. Also, there's a cauldron in the Bamboo Sanctuary that keeps humming when I walk past, and I'd rather be somewhere it can't hear me.' She sniffs the air, then you. 'Oh. You smell like old roots. Much older than you look. How nice. So am I.'",
+    "A barefoot girl in emerald gauze vaults the Mountain Gate's broken wall rather than wait for it to open, a basket of wild ginseng on her hip. 'Is Shen Lian here? She's my teacher. Also, there's a cauldron in the Bamboo Sanctuary that keeps humming when I walk past, and I'd rather be somewhere it can't hear me.' She sniffs the air, then you. ‘Oh. You smell like old roots. Much older than you look. How nice. So am I.’",
   recruitSteps: [
     {
       title: "1. Barefoot Over the Wall",
@@ -740,7 +740,7 @@ const yaoling: CompanionStoryPack = {
       desc: "Give Yao Ling her own plot on the Mystic Herb Terrace and a stipend so she can grow, heal and stay out of the cauldron's reach.",
       reqStones: 140,
       dialogueLine:
-        "'Your own soil, your own sunlight, and a sect that will fight anyone who comes to dig you up.'",
+        "‘Your own soil, your own sunlight, and a sect that will fight anyone who comes to dig you up.’",
       replyLine:
         "*She plunges both hands into the terrace soil and laughs as seedlings uncurl around her fingers.* “Good dirt! Proper old mountain dirt.” *She beams up at you, smudged to the elbows.* “You know, nobody's ever offered to plant me before. Usually they offer to pick me.”",
       innerThought: "Roots go down slowly. Mine are going down here. I can feel it already.",
@@ -890,7 +890,7 @@ const xiuyin: CompanionStoryPack = {
   voice:
     "Soft, exact, economical: every sentence like a measured line in an array. Musical and geometric vocabulary. Tics: trails off with '…mm.' instead of finishing awkward sentences; corrects her own wording mid-sentence ('lovely… efficient, I mean'); goes completely silent when flustered.",
   arrivalScene:
-    "Mist pours over the Mountain Gate before she does, carrying a single flute note. Xiu Yin steps out of it with a roll of array diagrams under her arm and looks at you for an uncomfortably long time. 'I drew your fate in nine different formations,' she says at last. 'Every line has ink but yours. Yours is… blank.' A pause. 'I haven't left my pavilion in three years. I'd like to know why that was worth it.'",
+    "Mist pours over the Mountain Gate before she does, carrying a single flute note. Xiu Yin steps out of it with a roll of array diagrams under her arm and looks at you for an uncomfortably long time. ‘I drew your fate in nine different formations,’ she says at last. ‘Every line has ink but yours. Yours is… blank.’ A pause. 'I haven't left my pavilion in three years. I'd like to know why that was worth it.'",
   recruitSteps: [
     {
       title: "1. The Blank Line",
@@ -906,7 +906,7 @@ const xiuyin: CompanionStoryPack = {
       desc: "Prepare a study in the Scripture Tower (quiet, high, with a view of the Herb Terrace) so Xiu Yin can bring her teacher's work to Cloudpeak.",
       reqStones: 150,
       dialogueLine:
-        "'A room at the top of the Scripture Tower, no visitors unless you invite them, and every array text I own. Finish his work here.'",
+        "‘A room at the top of the Scripture Tower, no visitors unless you invite them, and every array text I own. Finish his work here.’",
       replyLine:
         "*She walks to the window and looks down. Yao Ling is singing to the lotuses on the terrace below. Xiu Yin's ears turn very red.* “The light is… adequate. Excellent. Adequate.” *She sets her teacher's notes on the desk like an offering.* “I'll stay.”",
       innerThought: "Of all the windows in all the towers. He did that on purpose. …Didn't he?",
@@ -1002,7 +1002,7 @@ const xiuyin: CompanionStoryPack = {
       { affection: 3, trust: 3, jealousy: -3 }),
     scene("xiuyin", false, 4, "intimate", "Milestone IV: Counterpoint",
       "*She invites you to the tower by letter, in perfect formal calligraphy, which she then ruins by adding a postscript: 'Please come. I mean it. I've rewritten this note eleven times.' Inside, the lamps are low and her flute lies set aside.* “I've spent three years with only my own voice,” *she says, and reaches for the ties of her outer robe. Her fingers, which can play a hundred notes a breath, fumble the first knot twice.* “…I'm not good at this. I've only read about it. In very old, very improper scrolls I was definitely not studying.” *You cover her trembling hands with yours and untie it together, slowly, one knot at a time, until the misty green silk slips from her shoulders and she's shivering for reasons that have nothing to do with the cold.* “Counterpoint,” *she whispers.* “Don't stop. I'll tell you if… Mm. Don't stop.” *The rain carries on its own melody long after the lamp is out.*" + FADE,
-      "Two voices, one line. I was very loud, apparently. Grandmother sent soup this morning with a note: 'Finally.'",
+      "Two voices, one line. I was very loud, apparently. Grandmother sent soup this morning with a note: ‘Finally.’",
       { affection: 3, trust: 3, jealousy: -4 },
       { isFadeToBlack: true }),
     scene("xiuyin", false, 5, "elevation", "Milestone V: A Seat in the Inner Court",
@@ -1047,16 +1047,16 @@ const guwen: CompanionStoryPack = {
     { id: "xiuyin", kind: "friend", note: "Spoke in her teacher's defence at the tribunal. He doesn't expect thanks." },
   ],
   voice:
-    "Calm, precise, dry. Thinks in dosages and symptoms; humour so deadpan it takes people a moment. Calls the Sovereign 'Patient' at first as a joke, later 'Brother'. Tics: reaches for a wrist when he's worried, 'Hm.' before any diagnosis, quotes his own folio.",
+    "Calm, precise, dry. Thinks in dosages and symptoms; humour so deadpan it takes people a moment. Calls the Sovereign 'Patient' at first as a joke, later 'Brother'. Tics: reaches for a wrist when he's worried, ‘Hm.’ before any diagnosis, quotes his own folio.",
   arrivalScene:
-    "A man in travel-stained green arrives with a medicine chest on his back and a list of the gate guards' ailments already written out. Gu Wen bows correctly, then takes your wrist before you can stop him. 'Hm. Pulse of a man three times your age. Interesting.' He lets go. 'I've come about my student, Mu Qingyang. His cauldron is eating him. I'm told you're the only man in the Nine Provinces who isn't surprised by that.'",
+    "A man in travel-stained green arrives with a medicine chest on his back and a list of the gate guards' ailments already written out. Gu Wen bows correctly, then takes your wrist before you can stop him. ‘Hm. Pulse of a man three times your age. Interesting.’ He lets go. 'I've come about my student, Mu Qingyang. His cauldron is eating him. I'm told you're the only man in the Nine Provinces who isn't surprised by that.'",
   recruitSteps: [
     {
       title: "1. The Pulse at the Gate",
       desc: "Gu Wen has come to Cloudpeak with a medicine chest, a diagnosis and a student he fears for.",
       reqHerbs: { grass: 2 },
       dialogueLine:
-        "'Your student will be fine, for now. The one in danger is you. Someone is forging a pill ledger in your name.'",
+        "‘Your student will be fine, for now. The one in danger is you. Someone is forging a pill ledger in your name.’",
       replyLine:
         "*His hand stops halfway to his tea.* “Forging…” *He sets the cup down very precisely.* “Hm. I'd wondered why the Sanctuary's elders have started greeting me so politely.” *A dry look.* “You know a great deal for a stranger, Patient.”",
       innerThought: "Either he's a liar or a seer. His pulse says he isn't lying. That's worse.",
@@ -1178,7 +1178,7 @@ const guwen: CompanionStoryPack = {
     "Seventeen outer disciples over-cultivated this week. I'm instituting mandatory naps.",
     "A good doctor knows when to let a fever run. I'm learning the Sovereign does too.",
     "Xiu Yin left a cup of tea on my desk. No note. That's a speech, for her.",
-    "Folio entry: 'Sworn brotherhood: excellent for the heart. Dose: daily.'",
+    "Folio entry: ‘Sworn brotherhood: excellent for the heart. Dose: daily.’",
   ],
 };
 
@@ -1273,7 +1273,7 @@ const xuanji: CompanionStoryPack = {
       reqStones: 280,
       reqIncense: 1,
       completionReply:
-        "*She reads it twice, then hands it to you. In a steady old hand: 'There is a script, my dear. I have read one line of it. They will say I deserved this. Do not mourn me for long. Live loudly; you never have.'* *Xuan Ji folds the letter, and laughs, and cries, and puts her head on your shoulder.* “Live loudly. The old fool. I'll have to start somewhere, won't I?”",
+        "*She reads it twice, then hands it to you. In a steady old hand: ‘There is a script, my dear. I have read one line of it. They will say I deserved this. Do not mourn me for long. Live loudly; you never have.’* *Xuan Ji folds the letter, and laughs, and cries, and puts her head on your shoulder.* “Live loudly. The old fool. I'll have to start somewhere, won't I?”",
       innerThought: "Two hundred and thirty years of being sensible. Perhaps it's time for a scandal.",
       rewardInsight: 2,
       rewardStones: 320,
@@ -1346,7 +1346,7 @@ const qinshuang: CompanionStoryPack = {
     { id: "yingxue", kind: "friend", note: "Taught Ying Xue to swear; Ying Xue taught her to track. Both lessons went well." },
   ],
   voice:
-    "Loud, blunt, short sentences, battle words for everything. Keeps score aloud. Calls the Sovereign 'you' with a glare, later 'my rival', much later his name said quietly. Tics: 'Again!', 'That doesn't count!', counts tallies ('that's forty-two'); goes silent and red when out of her depth.",
+    "Loud, blunt, short sentences, battle words for everything. Keeps score aloud. Calls the Sovereign 'you' with a glare, later 'my rival', much later his name said quietly. Tics: ‘Again!’, 'That doesn't count!', counts tallies ('that's forty-two'); goes silent and red when out of her depth.",
   arrivalScene:
     "Thunder cracks over the Mountain Gate on a cloudless day. A young woman in storm-black leather lands on the broken arch, sabre already drawn and humming with lightning. 'You're the one who says my losses weren't my fault.' Qin Shuang points the blade at your heart. 'Prove it. Fight me. If you're lying, I'll know, and I'll still win.'",
   recruitSteps: [
@@ -1474,7 +1474,7 @@ const qinshuang: CompanionStoryPack = {
   idleThoughts: [
     "Lost to him again. That's fifty-three. Doesn't count, I had a cramp.",
     "Ying Xue says I talk about him in my sleep. Ying Xue is a liar and a tracker and I hate that those overlap.",
-    "Haoran sent a letter: 'Cousin, come home.' I used it to light the forge.",
+    "Haoran sent a letter: ‘Cousin, come home.’ I used it to light the forge.",
     "Bai Ruoxi beat me today. I laughed. Something's wrong with me. Something good.",
     "He tracked a sabre cut I made three moves before I made it. I want to marry that eye. I mean study it.",
     "Every time I see a storm I think of that night. Training is hard now.",
@@ -1509,7 +1509,7 @@ const yingxue: CompanionStoryPack = {
   voice:
     "Terse, dry, practical; dark jokes delivered deadpan. Tracker's vocabulary: wind, spoor, sign, cold. Calls the Sovereign 'Big Cat'. Tics: sniffs the air before answering, 'Wind's turned.', never says thank you; brings you something she killed instead.",
   arrivalScene:
-    "Nobody sees her climb the mountain. One moment the Mountain Gate is empty; the next, a woman in white wolf-fur is crouched on the gatepost, amber eyes fixed on you. 'Tracked you from the river,' says Ying Xue. 'Everyone else here smells like prey. You don't.' She drops down, light as snowfall. 'The Queen sent me to look at you. I'm going to tell her you're dangerous. Then I'm going to stay.'",
+    "Nobody sees her climb the mountain. One moment the Mountain Gate is empty; the next, a woman in white wolf-fur is crouched on the gatepost, amber eyes fixed on you. ‘Tracked you from the river,’ says Ying Xue. 'Everyone else here smells like prey. You don't.' She drops down, light as snowfall. 'The Queen sent me to look at you. I'm going to tell her you're dangerous. Then I'm going to stay.'",
   recruitSteps: [
     {
       title: "1. Tracks at the River",
@@ -1525,7 +1525,7 @@ const yingxue: CompanionStoryPack = {
       desc: "Provide a ranger's lodge near the Grand Mountain Gate (thick furs, a deep brazier) and a stipend so Ying Xue scouts for Cloudpeak.",
       reqStones: 160,
       dialogueLine:
-        "'A lodge, a brazier that never goes out, and every road to Cloudpeak is yours to watch. Your oath to the Queen stands.'",
+        "‘A lodge, a brazier that never goes out, and every road to Cloudpeak is yours to watch. Your oath to the Queen stands.’",
       replyLine:
         "*She lies down in front of the brazier fully clothed and closes her eyes with a sound almost like a purr.* “Never goes out?” *One amber eye opens.* “You'll regret saying that. I'm going to live here now. And on you, when it's cold.”",
       innerThought: "Warm, fed, trusted. In that order, usually. With him I think it might be the other way round.",
@@ -1560,7 +1560,7 @@ const yingxue: CompanionStoryPack = {
       reqStones: 170,
       reqResources: { beast_core: 6 },
       completionReply:
-        "*Three days later Qin Haoran's party emerges from an empty burial vault, frostbitten and furious, to find a note in her hand: 'Too slow.' The inheritance, a star-iron sword manual, is already in your sleeve.* *Ying Xue licks snow off her lips, eyes glinting.* “Page'll send him back for it. Lucky or not, it'll keep sending him.” *A slow grin.* “Let it. I like leading him in circles, Big Cat.”",
+        "*Three days later Qin Haoran's party emerges from an empty burial vault, frostbitten and furious, to find a note in her hand: ‘Too slow.’ The inheritance, a star-iron sword manual, is already in your sleeve.* *Ying Xue licks snow off her lips, eyes glinting.* “Page'll send him back for it. Lucky or not, it'll keep sending him.” *A slow grin.* “Let it. I like leading him in circles, Big Cat.”",
       innerThought: "Heaven keeps driving its buck to the same salt lick. I keep moving the lick. He keeps the antlers.",
       rewardInsight: 1,
       rewardStones: 220,
@@ -1665,9 +1665,9 @@ const yanfeiyan: CompanionStoryPack = {
     { id: "lengshuang", kind: "liege", note: "Camped his starving legion on her border. She let them live and never said why." },
   ],
   voice:
-    "Hoarse, clipped, parade-ground short; counts men, not years; jokes about hunger so no one else has to. Calls the Sovereign 'My Lord' until the oath, then 'Brother'. Tics: 'Noted, carry on.', 'How many?', always asks if everyone's eaten before he does.",
+    "Hoarse, clipped, parade-ground short; counts men, not years; jokes about hunger so no one else has to. Calls the Sovereign 'My Lord' until the oath, then 'Brother'. Tics: ‘Noted, carry on.’, ‘How many?’, always asks if everyone's eaten before he does.",
   arrivalScene:
-    "Eight hundred men in rusted crimson stand at parade rest below the Mountain Gate, thin as fence-posts and perfectly in line. Their marshal comes forward alone, banner furled, and drops to one knee. 'Yan Feiyan, late of the Northern Iron Legion. Traitor, by decree.' His voice is a ruin. 'I'm told you feed people Heaven has written off. I have eight hundred. I'll fight anyone you name for every one of their dinners.'",
+    "Eight hundred men in rusted crimson stand at parade rest below the Mountain Gate, thin as fence-posts and perfectly in line. Their marshal comes forward alone, banner furled, and drops to one knee. ‘Yan Feiyan, late of the Northern Iron Legion. Traitor, by decree.’ His voice is a ruin. 'I'm told you feed people Heaven has written off. I have eight hundred. I'll fight anyone you name for every one of their dinners.'",
   recruitSteps: [
     {
       title: "1. Eight Hundred at the Gate",
@@ -1824,9 +1824,9 @@ const lengshuang: CompanionStoryPack = {
     { id: "ruoxi", kind: "friend", note: "Another Frostveil heiress betrayed by her elders. The Queen sees herself at nineteen, and is gentler than usual." },
   ],
   voice:
-    "Formal, spare, glacial; long silences used as weapons. Uses the royal 'We' and drops to 'I' only when something gets through. Snow, silence and blade metaphors. Tics: 'That is all.' as dismissal; begins 'Kneel…' at people and stops herself around the Sovereign; never repeats a question.",
+    "Formal, spare, glacial; long silences used as weapons. Uses the royal 'We' and drops to 'I' only when something gets through. Snow, silence and blade metaphors. Tics: ‘That is all.’ as dismissal; begins ‘Kneel…’ at people and stops herself around the Sovereign; never repeats a question.",
   arrivalScene:
-    "When Cloudpeak's banners reach the Frostveil Shattered Star Domain, the gates of the Frozen Citadel open without a herald. Queen Leng Shuang sits her ice throne alone, silver crown, white gauntlets, eyes like the inside of a glacier. 'They say you know where the destined swordsman's luck will fall.' The silence stretches long enough to freeze breath. 'Everyone who has ever told Us Our fate has died at Our hand. Speak carefully, Sovereign.'",
+    "When Cloudpeak's banners reach the Frostveil Shattered Star Domain, the gates of the Frozen Citadel open without a herald. Queen Leng Shuang sits her ice throne alone, silver crown, white gauntlets, eyes like the inside of a glacier. 'They say you know where the destined swordsman's luck will fall.' The silence stretches long enough to freeze breath. ‘Everyone who has ever told Us Our fate has died at Our hand. Speak carefully, Sovereign.’",
   bondQuest: bondQuest("lengshuang", "A Crown That Does Not Freeze", "The Snow Queen learns that warmth is not surrender", [
     {
       title: "I. The Frost Heart",
@@ -1856,7 +1856,7 @@ const lengshuang: CompanionStoryPack = {
       reqStones: 220,
       reqResources: { spirit_ink: 8 },
       completionReply:
-        "*The cipher unfolds: Upper Tribunal seals. Cardinal Yin's hand. 'The swordsman will come; ensure the girl is ready to kneel.'* *The Queen reads it once. Frost spreads across the vault floor from her boots.* “Ten years We wondered if We killed them too quickly.” *She looks up at you, and her voice drops to an 'I'.* “I wasn't wrong. I wasn't mad. Someone wrote me.”",
+        "*The cipher unfolds: Upper Tribunal seals. Cardinal Yin's hand. ‘The swordsman will come; ensure the girl is ready to kneel.’* *The Queen reads it once. Frost spreads across the vault floor from her boots.* “Ten years We wondered if We killed them too quickly.” *She looks up at you, and her voice drops to an 'I'.* “I wasn't wrong. I wasn't mad. Someone wrote me.”",
       innerThought: "Three uncles were only the hands. Now I know the name of the head. Cardinal Yin, I will be patient.",
       rewardInsight: 1,
       rewardStones: 260,
@@ -1913,7 +1913,7 @@ const lengshuang: CompanionStoryPack = {
       "I kissed him. I commanded myself not to and I did it anyway. I have executed men for less disobedience.",
       { affection: 3, trust: 2, awe: 2 }),
     scene("lengshuang", false, 3, "fun", "Milestone III: Thirty-One Drafts",
-      "*A royal summons comes on your breakfast tray, sealed in blue wax: the Queen of Frostveil requires the Sovereign of Cloudpeak in the throne room at noon, on a matter of state.* *At noon the throne room is empty but for her. She holds out a single sheet and looks at the far wall.* *It is not a summons. In her stiff, perfect court hand it says: 'We do not know how to ask. We are asking. Stay for the Frost Festival.' Beneath it, smaller, in the same hand grown young: 'Please.'* *The brazier behind the throne is full of ash and half-burnt seals.* “Thirty-one,” *she says.* “The first thirty were orders.” *You say yes. The corner of her mouth moves, and stays moved.* “…Good. That is all.” *She does not dismiss you. Neither of you notices for an hour.*",
+      "*A royal summons comes on your breakfast tray, sealed in blue wax: the Queen of Frostveil requires the Sovereign of Cloudpeak in the throne room at noon, on a matter of state.* *At noon the throne room is empty but for her. She holds out a single sheet and looks at the far wall.* *It is not a summons. In her stiff, perfect court hand it says: ‘We do not know how to ask. We are asking. Stay for the Frost Festival.’ Beneath it, smaller, in the same hand grown young: ‘Please.’* *The brazier behind the throne is full of ash and half-burnt seals.* “Thirty-one,” *she says.* “The first thirty were orders.” *You say yes. The corner of her mouth moves, and stays moved.* “…Good. That is all.” *She does not dismiss you. Neither of you notices for an hour.*",
       "Thirty-one drafts for a word I said every day as a girl. He said yes before I had finished being afraid.",
       { affection: 3, trust: 4, jealousy: -2 }),
     scene("lengshuang", false, 4, "intimate", "Milestone IV: The Hearth in the Ice Palace",

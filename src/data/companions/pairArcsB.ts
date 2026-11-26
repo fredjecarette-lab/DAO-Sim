@@ -24,7 +24,7 @@ export const PAIR_ARCS_B: PairArc[] = [
           {
             label: "Deliver it faithfully, seal unbroken.",
             outcome:
-              "Feng Ling tears it open on the spot and laughs so hard she has to sit down. “'Your banners look like laundry.' Ha! She's improved.” She writes her answer on the back of it and hands it straight back to you, and somewhere above, a window frosts over with something very like satisfaction.",
+              "Feng Ling tears it open on the spot and laughs so hard she has to sit down. “‘Your banners look like laundry.’ Ha! She's improved.” She writes her answer on the back of it and hands it straight back to you, and somewhere above, a window frosts over with something very like satisfaction.",
             aTrust: 3,
             bTrust: 4,
             righteous: 1,
@@ -32,7 +32,7 @@ export const PAIR_ARCS_B: PairArc[] = [
           {
             label: "Read it first. Courier's privilege.",
             outcome:
-              "Under the insults, in smaller characters, the Snow Queen has written: 'The pass road is flooding. Move your eastern camp before it drowns. This is not concern. It is tidiness.' You reseal it perfectly. Feng Ling moves the camp that afternoon and never asks how you looked so innocent.",
+              "Under the insults, in smaller characters, the Snow Queen has written: ‘The pass road is flooding. Move your eastern camp before it drowns. This is not concern. It is tidiness.’ You reseal it perfectly. Feng Ling moves the camp that afternoon and never asks how you looked so innocent.",
             aAff: 2,
             bTrust: -1,
             setFlag: "b_fl_ls_letters",
@@ -157,7 +157,7 @@ export const PAIR_ARCS_B: PairArc[] = [
         title: "The Scripted Surrender",
         hook: "Heaven corrects the queens. Red fate threads have looped round both their wrists, and in a dream-fog their legions are marching toward Duan Lie's camp to kneel.",
         scene:
-          "*At dawn the two queens stand back to back on the border ridge as fog pours over the valley, and their soldiers walk into it with empty eyes.* “Heaven wants Us on Our knees before that boy,” says Leng Shuang, and the thread on her wrist pulls like a leash. “Kneel…” *She stops herself, horrified that the word came out of her own mouth.* *Feng Ling's sabre is out and shaking.* “It's in my head too, pretty one. 'Surrender to the war-god. He is fated.'” *She spits.* “I'd rather marry the fog.” *Through Fate Sight you can see the two threads plainly: both run down into Duan Lie's camp, and they cross once, in the middle of the valley.*",
+          "*At dawn the two queens stand back to back on the border ridge as fog pours over the valley, and their soldiers walk into it with empty eyes.* “Heaven wants Us on Our knees before that boy,” says Leng Shuang, and the thread on her wrist pulls like a leash. “Kneel…” *She stops herself, horrified that the word came out of her own mouth.* *Feng Ling's sabre is out and shaking.* “It's in my head too, pretty one. ‘Surrender to the war-god. He is fated.’” *She spits.* “I'd rather marry the fog.” *Through Fate Sight you can see the two threads plainly: both run down into Duan Lie's camp, and they cross once, in the middle of the valley.*",
         restHours: 36,
         choices: [
           {
@@ -440,7 +440,7 @@ export const PAIR_ARCS_B: PairArc[] = [
         title: "Dated Next Spring",
         hook: "A letter in Qing Mo's hand has reached Xing Lan, dated next spring. Qing Mo has not written it. Her ink, it seems, has started writing ahead of her.",
         scene:
-          "*Xing Lan holds the letter at arm's length, as she holds most things.* “'Dearest reader of the stars.' She has never once called me dearest. She calls me 'esteemed correspondent' and, in footnotes, 'that impossible girl.'” *Qing Mo has gone the colour of fresh paper.* “Strictly speaking, I did not write that. I will not write that. The record will show…” “The record,” says Xing Lan, cutting her off, “is in my hand, with your seal on it.” *She turns to you, and for once she has not already read the ending.* “Well. Do we open the rest?”",
+          "*Xing Lan holds the letter at arm's length, as she holds most things.* “‘Dearest reader of the stars.’ She has never once called me dearest. She calls me 'esteemed correspondent' and, in footnotes, 'that impossible girl.'” *Qing Mo has gone the colour of fresh paper.* “Strictly speaking, I did not write that. I will not write that. The record will show…” “The record,” says Xing Lan, cutting her off, “is in my hand, with your seal on it.” *She turns to you, and for once she has not already read the ending.* “Well. Do we open the rest?”",
         choices: [
           {
             label: "“Seal it. You'll read it in spring, like you're meant to.”",
@@ -473,7 +473,7 @@ export const PAIR_ARCS_B: PairArc[] = [
         title: "Annotations",
         hook: "Qing Mo, in a quiet panic, is rewriting three hundred years of letters into proper chronicle form, footnoted, so that nothing in them can be misread. Xing Lan wants them left alone. Bring spirit ink.",
         scene:
-          "*The archive looks as if a storm of paper has gone through it, and Qing Mo kneels in the middle with ink to the wrists.* “Letter one hundred and twelve. 'Your handwriting has improved.' Annotation: this is a remark about handwriting.” *Xing Lan stands over her, arms folded.* “It was not a remark about handwriting. I'd watched you learn the new script for nine years. I was proud of you.” *Qing Mo's brush stops dead.* “...That is not in the record.” “It is in the margin,” says Xing Lan. “Where I've always written the true things. You never read the margins.”",
+          "*The archive looks as if a storm of paper has gone through it, and Qing Mo kneels in the middle with ink to the wrists.* “Letter one hundred and twelve. ‘Your handwriting has improved.’ Annotation: this is a remark about handwriting.” *Xing Lan stands over her, arms folded.* “It was not a remark about handwriting. I'd watched you learn the new script for nine years. I was proud of you.” *Qing Mo's brush stops dead.* “...That is not in the record.” “It is in the margin,” says Xing Lan. “Where I've always written the true things. You never read the margins.”",
         req: { resources: { spirit_ink: 10 } },
         restHours: 24,
         choices: [
@@ -497,7 +497,7 @@ export const PAIR_ARCS_B: PairArc[] = [
           {
             label: "Quote the future letter's last line aloud.",
             outcome:
-              "You say it quietly: 'I have been in love with your margins for two hundred years.' Qing Mo drops the inkstone. Xing Lan does not look away from her for a long, long time. “That,” she says at last, “has not been written yet.” “Then I suppose I shall have to write it,” says Qing Mo, faintly.",
+              "You say it quietly: ‘I have been in love with your margins for two hundred years.’ Qing Mo drops the inkstone. Xing Lan does not look away from her for a long, long time. “That,” she says at last, “has not been written yet.” “Then I suppose I shall have to write it,” says Qing Mo, faintly.",
             aAff: 4,
             bAff: 4,
             romance: "deepen",
@@ -756,7 +756,7 @@ export const PAIR_ARCS_B: PairArc[] = [
           {
             label: "Ask Yan Luo what he's writing.",
             outcome:
-              "He turns the ledger round. It is a new column, headed 'Mercies', and the first entry reads: 'Spared by the wall at Cloudpeak gate. Owed.' Tie Shan reads it and pretends to have something in his eye. The second entry is your name.",
+              "He turns the ledger round. It is a new column, headed 'Mercies', and the first entry reads: ‘Spared by the wall at Cloudpeak gate. Owed.’ Tie Shan reads it and pretends to have something in his eye. The second entry is your name.",
             aTrust: 2,
             bAff: 3,
             bTrust: 4,
@@ -1220,7 +1220,7 @@ export const PAIR_ARCS_B: PairArc[] = [
         restHours: 20,
         choices: [
           {
-            label: "“Write 'Paid in full.' Close the book.”",
+            label: "“Write ‘Paid in full.’ Close the book.”",
             outcome:
               "She writes it in her finest hand and closes the ledger. Hua Qing exhales, a sound nobody in the Upper Heavens has ever heard. The two of them drink a single cup of wine together, standing, like generals after a war, and part as something not quite friends and no longer enemies.",
             aTrust: 4,
@@ -1399,7 +1399,7 @@ export const PAIR_ARCS_B: PairArc[] = [
           {
             label: "Fish the gifts out of the spring, one by one.",
             outcome:
-              "You wade in to your waist and start pulling them out. Chi Lian watches you, then sighs theatrically, then gets in to help, and somewhere around the coral sword she starts reading the little cards attached. They are all in the same hand. Every one says 'I remembered.'",
+              "You wade in to your waist and start pulling them out. Chi Lian watches you, then sighs theatrically, then gets in to help, and somewhere around the coral sword she starts reading the little cards attached. They are all in the same hand. Every one says ‘I remembered.’",
             aTrust: 3,
             bTrust: 4,
             righteous: 1,
@@ -1775,7 +1775,7 @@ export const PAIR_ARCS_B: PairArc[] = [
           {
             label: "Ask Yan Luo to show her the ledger's first page.",
             outcome:
-              "His first entry, three hundred years old, is a man who stole bread. Beside it, in a younger hand, is written: 'I did not want to.' Shen Yi reads it, and then, carefully, writes beneath it in her own perfect hand: 'Neither do I. That is why we must be careful.' Yan Luo looks away for a long time.",
+              "His first entry, three hundred years old, is a man who stole bread. Beside it, in a younger hand, is written: ‘I did not want to.’ Shen Yi reads it, and then, carefully, writes beneath it in her own perfect hand: ‘Neither do I. That is why we must be careful.’ Yan Luo looks away for a long time.",
             aTrust: 4,
             bTrust: 4,
             righteous: 2,

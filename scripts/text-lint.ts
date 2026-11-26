@@ -207,6 +207,14 @@ const CHECKS: Check[] = [
     test: (s) => (/\S\s?—\s?\S/.test(s) ? s.slice(Math.max(0, s.indexOf("—") - 30), s.indexOf("—") + 30) : null),
   },
   {
+    id: "straight-quote",
+    about: "Dialogue quoted with straight single quotes (the house style uses curly ‘ ’ inside “ ”)",
+    test: (s) => {
+      const m = s.match(/(?:^|[\s*(“])'([A-Z][^'\n]{1,160}?[,.!?…])'(?=[\s*”),.;:!?]|$)/);
+      return m ? m[0].trim() : null;
+    },
+  },
+  {
     id: "game-lingo",
     about: "Menu talk instead of in-world wording (“Req 5♥”, “Quest Ch. II”, “Your turn”): say “at 5♥, after the second chapter of her tale”",
     test: (s) => {

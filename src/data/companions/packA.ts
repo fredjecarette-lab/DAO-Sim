@@ -797,7 +797,7 @@ const QINGXUE: CompanionStoryPack = {
       subtitle: "She has been recording your suspicious behaviour. All of it.",
       kind: "fun",
       sceneText:
-        "*You find her notebook on the Scripture Tower steps. Entry one: 'Rose before dawn. Suspicious.' Entry nine: 'Fed a stray cat. Possibly a demonic familiar.' Entry twenty: 'Smiled at me. Reason unknown. Do not let it happen again.' Qingxue snatches it back, crimson to the ears.* “That is an official Azure Peak document.” *A pause.* “The cat is not a demonic familiar. I checked. Twice. It likes me. That proves nothing about you.”",
+        "*You find her notebook on the Scripture Tower steps. Entry one: ‘Rose before dawn. Suspicious.’ Entry nine: ‘Fed a stray cat. Possibly a demonic familiar.’ Entry twenty: ‘Smiled at me. Reason unknown. Do not let it happen again.’ Qingxue snatches it back, crimson to the ears.* “That is an official Azure Peak document.” *A pause.* “The cat is not a demonic familiar. I checked. Twice. It likes me. That proves nothing about you.”",
       innerThought: "Twenty entries and not one wrongdoing. I refuse to start a second notebook for the things I like about him.",
       deltas: { affection: 2, trust: 2, awe: 1 },
     },
@@ -888,7 +888,7 @@ const LUCHEN: CompanionStoryPack = {
     { id: "huaqian", kind: "rival", note: "Keeps trying to 'redeem' the assassin. She keeps leaving dead flies in his boots." },
   ],
   voice:
-    "Loud, earnest, exclamation marks. Calls the player 'Big Brother {surname}' with total sincerity. Quotes his late master ('Master always said...'). Never sarcastic; when hurt he turns formal and stiff.",
+    "Loud, earnest, exclamation marks. Calls the player 'Big Brother {surname}' with total sincerity. Quotes his late master (‘Master always said...’). Never sarcastic; when hurt he turns formal and stiff.",
   arrivalScene:
     "A young swordsman in a patched blue robe kneels at your gate, sword laid flat before him, and refuses to rise. “I saw you shelter Miss Lin Yue when Azure Peak would not! Master always said a true hero needs no audience. Please, Senior, let me carry your banner!” His thread is honest grey, except for one red strand leading toward Lin Feng. You remember other young disciples who knelt like this. You remember how they ended.",
   recruitSteps: [
@@ -1094,7 +1094,7 @@ const HANFENG: CompanionStoryPack = {
     { id: "ruoxi", kind: "friend", note: "Bai Ruoxi spars with him daily and loses less every week. He's proud enough to burst." },
   ],
   voice:
-    "Drawling, rough, warm. Calls the player 'kid' until it stops fitting, then 'Sect Master', and in grave moments 'Commander'. Old soldier's sayings ('a full belly holds the line'). Ends jokes with 'Heh.'",
+    "Drawling, rough, warm. Calls the player 'kid' until it stops fitting, then 'Sect Master', and in grave moments 'Commander'. Old soldier's sayings ('a full belly holds the line'). Ends jokes with ‘Heh.’",
   arrivalScene:
     "A big man with a wine gourd and a broken imperial badge pinned upside down on his coat sits on your gate steps, eating your only chicken. “Relax, kid, I'll pay for the bird.” He squints up at you, and the drunkenness leaves his eyes for one breath. “You've got commander's eyes. Seen men die for you, haven't you? ...Huh. Thought so. Got a spare room for an old guard?”",
   recruitSteps: [
@@ -1627,7 +1627,7 @@ const SHENLIAN: CompanionStoryPack = {
       subtitle: "One sheet survived the burning. She has never read it twice.",
       kind: "fun",
       sceneText:
-        "*The night the retrievers fled, she unpicks a seam in her emerald sash and draws out a single page, soft as cloth from twenty years of folding.* “When they burned my notes, I put my hand in the fire and took one. I didn't look which.” *She holds it out to you without unfolding it.* “It's Ling Su's hand. I read it once, the night of the trial, and I've never been able to read it again.” *You unfold it. It isn't a formula. It's a note in a small, fierce hand, once pinned to a furnace door: 'Lian. Bank the fire low, go to bed, and stop letting old men make you small. The pill will keep. So will I.'* *You read it to her aloud. She listens with her eyes shut, sitting very straight.* “...She wrote that the week before she died.” *A long breath.* “Read it again, child. Slower. I'm old enough to have earned it, and I'd like to be told to go to bed.”",
+        "*The night the retrievers fled, she unpicks a seam in her emerald sash and draws out a single page, soft as cloth from twenty years of folding.* “When they burned my notes, I put my hand in the fire and took one. I didn't look which.” *She holds it out to you without unfolding it.* “It's Ling Su's hand. I read it once, the night of the trial, and I've never been able to read it again.” *You unfold it. It isn't a formula. It's a note in a small, fierce hand, once pinned to a furnace door: ‘Lian. Bank the fire low, go to bed, and stop letting old men make you small. The pill will keep. So will I.’* *You read it to her aloud. She listens with her eyes shut, sitting very straight.* “...She wrote that the week before she died.” *A long breath.* “Read it again, child. Slower. I'm old enough to have earned it, and I'd like to be told to go to bed.”",
       innerThought: "Twenty years I carried it without reading it. He read it in her rhythm, as if he'd heard her voice. The pill kept. She didn't. I'm going to bed.",
       deltas: { affection: 3, trust: 4, awe: 2 },
     },
@@ -1697,7 +1697,7 @@ const RUOXI: CompanionStoryPack = {
     { id: "hanfeng", kind: "friend", note: "Spars with the old guard daily; pushed him back a full step last month." },
   ],
   voice:
-    "Short, blunt sentences. Counts things ('Three exchanges.' 'Forty-seven losses.'). Martial vocabulary for everything, including feelings. No compliments, ever, until she gives one and it lands like a blow. Proud and reluctant: early scenes are rivalry, sparks and grudging respect; warmth is earned late.",
+    "Short, blunt sentences. Counts things (‘Three exchanges.’ ‘Forty-seven losses.’). Martial vocabulary for everything, including feelings. No compliments, ever, until she gives one and it lands like a blow. Proud and reluctant: early scenes are rivalry, sparks and grudging respect; warmth is earned late.",
   arrivalScene:
     "A woman in sleeveless northern combat silks walks into your new Martial Arena, plants a frost glaive in the flagstones hard enough to crack them, and says to no one in particular: “Who is the master of this ring?” When you step forward she looks you over once, unimpressed. “Three exchanges. If you are weak, I take the arena. If you are strong, I stay until I am stronger.”",
   recruitSteps: [
@@ -1791,7 +1791,7 @@ const RUOXI: CompanionStoryPack = {
         storyPrompt:
           "Ruoxi will not beg for her clan's art back. She will write a better one, built from every loss to you, and forge a glaive to match. Supply Spirit Crystal and Ironwood for the forge and an Insight Scroll for the manual.",
         completionReply:
-          "*The new manual's cover reads: 'Unbowed Frost'. The first page reads: 'Lesson one: lose to someone stronger. Learn. Do not stop.'* “They gave away my grandmother's art. Let Qin Haoran keep it. When I meet him, he will be using the past, and I will be using what comes after.” *She hands you the manual.* “You are in it. Page nine. Do not read page nine in front of me.”",
+          "*The new manual's cover reads: 'Unbowed Frost'. The first page reads: ‘Lesson one: lose to someone stronger. Learn. Do not stop.’* “They gave away my grandmother's art. Let Qin Haoran keep it. When I meet him, he will be using the past, and I will be using what comes after.” *She hands you the manual.* “You are in it. Page nine. Do not read page nine in front of me.”",
         innerThought: "Page nine is not about swordplay. I am a coward after all. Only about this.",
         reqAffection: 75,
         reqTrust: 55,
@@ -2119,7 +2119,7 @@ const HUAQIAN: CompanionStoryPack = {
     { id: "shenlian", kind: "friend", note: "The only alchemist who can slow the Blood-Lotus poison. Hua Qian brings her rare herbs and says nothing." },
   ],
   voice:
-    "Sparse. Whispers. Two to six words where possible. No exclamations, no questions she doesn't need. Counts her attempts ('Attempt nine.'). Cold until thawed; once thawed, wicked, dry and shamelessly forward, still in very few words.",
+    "Sparse. Whispers. Two to six words where possible. No exclamations, no questions she doesn't need. Counts her attempts (‘Attempt nine.’). Cold until thawed; once thawed, wicked, dry and shamelessly forward, still in very few words.",
   arrivalScene:
     "There is no arrival. One night the candle by your desk goes out without a breath of wind, and a blade shaped like a crimson petal is resting against your throat. “Contract,” a woman's voice whispers behind you. “Nothing personal.” You catch the blade between two fingers without turning around. “Would you like some tea first?” A long silence. Then, very quietly: “...Yes.”",
   recruitSteps: [
@@ -2328,7 +2328,7 @@ const XIEWUYOU: CompanionStoryPack = {
     { id: "huaqian", kind: "friend", note: "Wary allies. He decodes her ciphers; she lets him live. He finds her delightful." },
   ],
   voice:
-    "Elegant, quiet, courtly; weiqi metaphors and invented classical quotations ('The Annals of Ash say...'). Calls the player 'my lord' with absolute and slightly frightening sincerity. Smiles at the worst moments. A habit, not a quirk: he never sits with his back to a door, except, eventually, in the player's presence.",
+    "Elegant, quiet, courtly; weiqi metaphors and invented classical quotations (‘The Annals of Ash say...’). Calls the player 'my lord' with absolute and slightly frightening sincerity. Smiles at the worst moments. A habit, not a quirk: he never sits with his back to a door, except, eventually, in the player's presence.",
   arrivalScene:
     "A thin scholar in faded ministerial black is waiting inside your locked study when you return, playing both sides of a weiqi board against himself. “Forgive the intrusion, Sect Master. Your locks are excellent; I am simply better.” He places a stone. “You rebuilt a sect the Script ruined, sheltered the girl it marked for death, and smiled at Azure Peak while they thanked you for it.” He looks up, and his eyes are very bright. “I have waited twelve years for someone else to see the board. Will you let me play on your side?”",
   recruitSteps: [
@@ -2456,7 +2456,7 @@ const XIEWUYOU: CompanionStoryPack = {
       subtitle: "He stages a fake coup to test you. You were three moves ahead.",
       kind: "fun",
       sceneText:
-        "*Xie Wuyou arranges a 'mutiny' of outer disciples, a forged letter and a poisoned cup, all to see how you respond. You respond by sending him a note before it begins: 'The cup is in the second cabinet. The letter has the wrong seal year. Lu Chen will refuse to mutiny and you will have to pay him in dumplings.'* *He reads the note three times, then sits on the floor of his study and laughs until Wan'er comes in to see whether he has died.*",
+        "*Xie Wuyou arranges a 'mutiny' of outer disciples, a forged letter and a poisoned cup, all to see how you respond. You respond by sending him a note before it begins: ‘The cup is in the second cabinet. The letter has the wrong seal year. Lu Chen will refuse to mutiny and you will have to pay him in dumplings.’* *He reads the note three times, then sits on the floor of his study and laughs until Wan'er comes in to see whether he has died.*",
       innerThought: "He saw my whole scheme. And let me finish it, so I could enjoy watching it fail. What a generous god.",
       deltas: { affection: 3, trust: 2, awe: 3 },
     },
@@ -2778,7 +2778,7 @@ const QINGCHENG: CompanionStoryPack = {
         title: "II. The Oldest Entry",
         chapterTheme: "duty",
         storyPrompt:
-          "Deep in the oldest ledger, copied forward through ten thousand years of clerks, Qingcheng finds the entry: 'Cloudpeak: Corrected.' The cost recorded beside it is larger than any other in the book. Supply Runic Sand and an Insight Scroll to restore the faded page, and be in the room when she reads it aloud.",
+          "Deep in the oldest ledger, copied forward through ten thousand years of clerks, Qingcheng finds the entry: ‘Cloudpeak: Corrected.’ The cost recorded beside it is larger than any other in the book. Supply Runic Sand and an Insight Scroll to restore the faded page, and be in the room when she reads it aloud.",
         completionReply:
           "*She reads the entry, then the restored line beneath it: the name of the Sovereign who was Corrected.* *She looks at you. You do not look away.* “...My lord.” *She closes the ledger very gently.* “Ten thousand years. And they're still afraid enough of you to have sent me here to watch.” *A slow, dangerous smile.* “They sent the wrong woman.”",
         innerThought: "I've been investing in a ghost the whole of Heaven fears. Best decision I have ever made. I will burn the Tribunal down to keep it.",
@@ -2866,7 +2866,7 @@ const QINGCHENG: CompanionStoryPack = {
       subtitle: "Her birthday, which she has told no one about in eighteen years.",
       kind: "fun",
       sceneText:
-        "*The harbour has stopped burning. She finds you on the Mountain Gate wall and stands beside you a long while before she speaks.* “Tomorrow is my birthday, my lord. I haven't told anyone in eighteen years.” *Her voice is ledger-flat.* “The Empress presented me to the Patriarch the morning after my sixteenth. She called it my coming of age. I spent the birthday itself being fitted for the ribbon.” *She looks out at the dark.* “A girl who was given away on her birthday learns to distrust presents.” *You don't offer her one. You ask what she wanted that year, before the ribbon. She is quiet so long you think she won't answer.* “...A day off,” *she says at last, and laughs at herself.* “One day with nobody's accounts in it.” *In the morning her desk is bare: no reports, no ledgers, no seals. A single line in your hand is pinned to the door of the Shadow Hall: 'Closed for the day, by order of the Sovereign. Lady Gu is not available.'* *She reads it twice. Then she walks the ridge until noon with her hands empty, and does not once reach for a brush.*",
+        "*The harbour has stopped burning. She finds you on the Mountain Gate wall and stands beside you a long while before she speaks.* “Tomorrow is my birthday, my lord. I haven't told anyone in eighteen years.” *Her voice is ledger-flat.* “The Empress presented me to the Patriarch the morning after my sixteenth. She called it my coming of age. I spent the birthday itself being fitted for the ribbon.” *She looks out at the dark.* “A girl who was given away on her birthday learns to distrust presents.” *You don't offer her one. You ask what she wanted that year, before the ribbon. She is quiet so long you think she won't answer.* “...A day off,” *she says at last, and laughs at herself.* “One day with nobody's accounts in it.” *In the morning her desk is bare: no reports, no ledgers, no seals. A single line in your hand is pinned to the door of the Shadow Hall: ‘Closed for the day, by order of the Sovereign. Lady Gu is not available.’* *She reads it twice. Then she walks the ridge until noon with her hands empty, and does not once reach for a brush.*",
       innerThought: "He gave me nothing and called it nothing: an empty desk and a closed door. Eighteen birthdays, and this is the first one I'll remember.",
       deltas: { affection: 3, trust: 4 },
     },
@@ -2890,7 +2890,7 @@ const QINGCHENG: CompanionStoryPack = {
       kind: "elevation",
       elevationRank: "Dao Partner",
       sceneText:
-        "*The court expects a concubine's ribbon. She sends it back with a note: 'I walked out of one palace that called me a concubine. I will not walk into another.'* *Instead she meets you in the Shadow Hall with a single contract, two seals and a brazier.* “Dao Partner. Equal shares, equal votes, equal risk.” *She presses her seal beside yours and smiles, regal and terrifying.* “And if Heaven tries to Correct you a second time, my lord, it will find I've already bought every page it plans to write on.”",
+        "*The court expects a concubine's ribbon. She sends it back with a note: ‘I walked out of one palace that called me a concubine. I will not walk into another.’* *Instead she meets you in the Shadow Hall with a single contract, two seals and a brazier.* “Dao Partner. Equal shares, equal votes, equal risk.” *She presses her seal beside yours and smiles, regal and terrifying.* “And if Heaven tries to Correct you a second time, my lord, it will find I've already bought every page it plans to write on.”",
       innerThought: "The Empress gave me away to one ruler of Heaven. I chose a man who'll overthrow it. Hua Qing will hate that. Wonderful.",
       deltas: { affection: 4, trust: 4, awe: 4 },
     },
@@ -2900,7 +2900,7 @@ const QINGCHENG: CompanionStoryPack = {
     "Wan'er asked whether I'm in love. I told her I'm invested. She laughed so hard she fell off the couch.",
     "Xie Wuyou says my cipher is the second-best in the Nine Provinces. I will find out whose is first and destroy them.",
     "Hua Qing sent a letter. I've filed it under 'receivables'.",
-    "'Cloudpeak: Corrected.' Ten thousand years of clerks copied that line forward and none of them asked why. I did.",
+    "‘Cloudpeak: Corrected.’ Ten thousand years of clerks copied that line forward and none of them asked why. I did.",
     "Clause three is non-negotiable. I've informed the Inner Court. In writing.",
     "He overpays for everything I sell him. On purpose. I've never been courted so expensively.",
     "Nobody owns me. I chose him anyway. That's the most expensive thing I've ever given away.",

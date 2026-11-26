@@ -1714,7 +1714,7 @@ The Queen, who killed three treacherous uncles to keep her throne, has reportedl
         qi: 70,
         stones: 60,
         fame: 9,
-        msg: "Her reply was one line, in frost-script: 'Agreed. Come and say it to my court.' (+9 Renown).",
+        msg: "Her reply was one line, in frost-script: ‘Agreed. Come and say it to my court.’ (+9 Renown).",
       },
       {
         tag: "[Fated Villain] Send Qin Haoran a congratulatory gift, and a tailor's bill",
@@ -1857,7 +1857,7 @@ The herald clearly expects you to tremble. Your disciples have seen you smile li
         msg: "He left with a gift and no idea how much he had told you about the Saint-Son's habits (+180 Stones).",
       },
       {
-        tag: "[Heavenly Demon] Send the herald back with a message: 'Come down yourself.'",
+        tag: "[Heavenly Demon] Send the herald back with a message: ‘Come down yourself.’",
         type: "demon",
         r: 0,
         d: 10,
@@ -1906,7 +1906,7 @@ The herald clearly expects you to tremble. Your disciples have seen you smile li
         d: 4,
         qi: 200,
         stones: 180,
-        msg: "In the morning, beneath your line, someone had written: 'Cheeky.' (+180 Stones).",
+        msg: "In the morning, beneath your line, someone had written: ‘Cheeky.’ (+180 Stones).",
       },
     ],
   },

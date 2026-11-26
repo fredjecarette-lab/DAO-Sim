@@ -601,7 +601,7 @@ export const JOINT_SCENES: JointScene[] = [
     guestId: "yingxue",
     title: "The Rematch",
     invitation:
-      "Qin Shuang has booked the Celestial Martial Arena for the whole night and posted a challenge on the gate: 'REMATCH. Two against one. Sovereign must attend.' Ying Xue has signed underneath.",
+      "Qin Shuang has booked the Celestial Martial Arena for the whole night and posted a challenge on the gate: ‘REMATCH. Two against one. Sovereign must attend.’ Ying Xue has signed underneath.",
     hostLine:
       "You said the lodge didn't count. I SAID the lodge didn't count. So we're doing it again. Properly. With rules. And I'm keeping score!",
     guestLine:
@@ -643,7 +643,7 @@ export const JOINT_SCENES: JointScene[] = [
     guestId: "qingxue",
     title: "First Snow Spar",
     invitation:
-      "Bai Ruoxi leaves three words on your door: 'Stream. First snow.' Below them, in a different hand, Su Qingxue has added: 'She means tonight. I will be there. You will be there.'",
+      "Bai Ruoxi leaves three words on your door: ‘Stream. First snow.’ Below them, in a different hand, Su Qingxue has added: ‘She means tonight. I will be there. You will be there.’",
     hostLine:
       "Two swords. Two hours. She never flatters me. You never flatter me. Tonight nobody talks. Come.",
     guestLine:
@@ -655,7 +655,7 @@ export const JOINT_SCENES: JointScene[] = [
     repeats: [
       {
         invitation:
-          "Spring has come. The stream below the Mountain Gate has thawed, and Bai Ruoxi says the waterfall above it is perfect for cooling down after a spar. Su Qingxue has added a note: 'She means skinny-dipping. I have agreed.'",
+          "Spring has come. The stream below the Mountain Gate has thawed, and Bai Ruoxi says the waterfall above it is perfect for cooling down after a spar. Su Qingxue has added a note: ‘She means skinny-dipping. I have agreed.’",
         hostLine:
           "Spar. Then waterfall. Water is cold. Good for the muscles. That is the reason. That is the only reason.",
         guestLine:
@@ -737,7 +737,7 @@ export const JOINT_SCENES: JointScene[] = [
     repeats: [
       {
         invitation:
-          "Feng Ling has spent the evening copying the names of the latest dead into her ledger, letter by letter. When she's finished she sends for you and Yan Ming. The message says only: 'Come. No drums tonight.'",
+          "Feng Ling has spent the evening copying the names of the latest dead into her ledger, letter by letter. When she's finished she sends for you and Yan Ming. The message says only: ‘Come. No drums tonight.’",
         hostLine:
           "*Feng Ling, quieter than you have ever heard her.* Eleven names. My hand's slow. Sit with me while the ink dries, Sovereign. Then don't let me be alone.",
         guestLine:

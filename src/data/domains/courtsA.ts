@@ -1177,7 +1177,7 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
       {
         id: "xuanji_n_loudly",
         title: "Live Loudly",
-        text: "Xuan Ji has had a single line carved over the spring gate, traced from Song Heng's last letter in his own hand: 'Live loudly.' Visitors take it for a sect motto. The Sanctuary knows better. The Matron touches it every morning on her way to the pavilion, and every morning she is humming.",
+        text: "Xuan Ji has had a single line carved over the spring gate, traced from Song Heng's last letter in his own hand: ‘Live loudly.’ Visitors take it for a sect motto. The Sanctuary knows better. The Matron touches it every morning on her way to the pavilion, and every morning she is humming.",
         minStage: "wed",
       },
     ],
@@ -1654,7 +1654,7 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
           },
           {
             label: "Suggest the Queen write to Ruoxi herself.",
-            outcome: "She looks at you a long time. That night she writes a letter of nine lines and burns four drafts; the ninth line reads 'I should have stopped them.' Ruoxi's reply arrives a month later. Two words: 'Spar me.' The Queen reads it and, very nearly, smiles.",
+            outcome: "She looks at you a long time. That night she writes a letter of nine lines and burns four drafts; the ninth line reads ‘I should have stopped them.’ Ruoxi's reply arrives a month later. Two words: ‘Spar me.’ The Queen reads it and, very nearly, smiles.",
             affection: 7,
             trust: 6,
             req: { minAffection: 70 },
@@ -1700,7 +1700,7 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
         options: [
           {
             label: "Advise her to refuse. Let Feng Ling's banners freeze waiting.",
-            outcome: "The Queen sends back a single line: 'We do not duel fishwives.' Feng Ling's banners wait on the pass for a month and go home with frostbite. The Queen permits herself a very small, very satisfied silence.",
+            outcome: "The Queen sends back a single line: ‘We do not duel fishwives.’ Feng Ling's banners wait on the pass for a month and go home with frostbite. The Queen permits herself a very small, very satisfied silence.",
             affection: 2,
             trust: 4,
             righteous: 2,
@@ -1733,7 +1733,7 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
       {
         id: "lengshuang_p_stars",
         title: "What the Stars Read Now",
-        text: "Your star-readers bring their first honest reading in years. Where the Script once wrote 'the Frost Crown melts for a destined swordsman', the stars over Frostveil now read 'the Frost Crown chooses'. And beneath it, in a small star-shaped hand, someone has added a note: 'This one is not where she was written either.' The Queen reads it in silence, then reaches for your hand without looking.",
+        text: "Your star-readers bring their first honest reading in years. Where the Script once wrote 'the Frost Crown melts for a destined swordsman', the stars over Frostveil now read 'the Frost Crown chooses'. And beneath it, in a small star-shaped hand, someone has added a note: ‘This one is not where she was written either.’ The Queen reads it in silence, then reaches for your hand without looking.",
         minStage: "pact",
         flag: "frostveil_readers_yours",
         options: [

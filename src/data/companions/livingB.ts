@@ -50,7 +50,7 @@ const QINGCHENG: LivingTogetherPack = {
           "noble",
           "Ask which turn they used most often",
           "Which turn did you use most, in those years?",
-          "*She turns the cup three-quarters and leaves it there.* “'I am still here.' We said it to each other every evening, across the hall, so that no one would vanish without being noticed.” *Her voice is perfectly level.* “Some of us still did.”",
+          "*She turns the cup three-quarters and leaves it there.* ““I am still here.” We said it to each other every evening, across the hall, so that no one would vanish without being noticed.” *Her voice is perfectly level.* “Some of us still did.”",
           "He asked the one question that wasn't about tactics. I answered it before I'd priced it.",
           { affection: 3, trust: 2 }
         ),
@@ -58,7 +58,7 @@ const QINGCHENG: LivingTogetherPack = {
           "charm",
           "Turn your own cup and ask her to translate",
           "*You turn your cup a careful quarter, then a half, then back.* Well? What did I say?",
-          "*She studies it, and her mouth twitches.* “You said, 'I am listening, he is lying, I am listening.'” *She sips.* “Which is the most accurate thing anyone has ever said about you in that language. Again. Slower.”",
+          "*She studies it, and her mouth twitches.* “You said, ‘I am listening, he is lying, I am listening.’” *She sips.* “Which is the most accurate thing anyone has ever said about you in that language. Again. Slower.”",
           "First lesson, and he's already lying fluently in a dead court's sign language. Delightful.",
           { affection: 2, awe: 1 }
         ),
@@ -282,7 +282,7 @@ const QINGCHENG: LivingTogetherPack = {
   ],
   firstNight: c(
     "A Rider at Midnight",
-    "*Near midnight Qingcheng sets a single fresh page on your pillow, sealed in red wax, and stands back with her arms folded while you read.* *'Rider: the party of the second part does not leave before morning. The council may wonder. The council may wait.'* “That night, my lord, I sent you off to your council at dawn so they'd wonder why you were late.” *Her voice is lighter than her eyes.* “I've revised. I'd like to wake and find you still here. Sign, or counter.”",
+    "*Near midnight Qingcheng sets a single fresh page on your pillow, sealed in red wax, and stands back with her arms folded while you read.* *‘Rider: the party of the second part does not leave before morning. The council may wonder. The council may wait.’* “That night, my lord, I sent you off to your council at dawn so they'd wonder why you were late.” *Her voice is lighter than her eyes.* “I've revised. I'd like to wake and find you still here. Sign, or counter.”",
     [
       o(
         "noble",

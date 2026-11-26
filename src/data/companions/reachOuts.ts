@@ -765,7 +765,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 60,
       text: "“That cauldron in the Sanctuary hums at me like a hungry man looks at a meal. I've been too polite to say anything. I'm saying it to you. I don't want to be a pill, Sunlight.”",
-      thought: "'The most beautiful sacrifice of the era.' I'd rather be the most annoying survivor.",
+      thought: "‘The most beautiful sacrifice of the era.’ I'd rather be the most annoying survivor.",
       minChapter: 5,
     },
     {
@@ -1121,7 +1121,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 45,
-      text: "“Feng Ling sulked at me again about the war-crown. 'Win the first one properly,' I told her. She threw a goblet. Missed on purpose. That's love, in the Wastes.”",
+      text: "“Feng Ling sulked at me again about the war-crown. ‘Win the first one properly,’ I told her. She threw a goblet. Missed on purpose. That's love, in the Wastes.”",
       thought: "Forged her crown. Won't forge her a second. She needs to earn the first.",
     },
     {
@@ -1628,7 +1628,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 60,
-      text: "“'And the villain refused.' One line in the margin of a burned page. I read it every night for five hundred years. Then you walked into my court. I hadn't prepared for the footnote to be handsome.”",
+      text: "“‘And the villain refused.’ One line in the margin of a burned page. I read it every night for five hundred years. Then you walked into my court. I hadn't prepared for the footnote to be handsome.”",
       thought: "I stopped saving people. Three friends Corrected. He makes me want to try again. Dangerous.",
       minChapter: 10,
     },

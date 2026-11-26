@@ -1050,7 +1050,7 @@ export const ENCOUNTER_DECK: Encounter[] = [
         qi: 88,
         stones: 58,
         infamy: 14,
-        msg: "His straw hat split in two. He bowed low. 'Not gentle at all,' he said, delighted.",
+        msg: "His straw hat split in two. He bowed low. ‘Not gentle at all,’ he said, delighted.",
       },
       {
         tag: "[Neutral] Offer him aged spirit wine instead",

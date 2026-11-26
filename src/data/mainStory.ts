@@ -382,7 +382,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
             infamy: 8,
             setFlag: "hua_qian_bound",
             outcomeText:
-              "'Kill for me and no one will ever sell you again.' She laughs, then realises you mean it. From that night on, your enemies begin to die in their sleep.",
+              "‘Kill for me and no one will ever sell you again.’ She laughs, then realises you mean it. From that night on, your enemies begin to die in their sleep.",
           },
           {
             label: "[Fated Villain] Pay her double to report you dead",
@@ -533,7 +533,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
             infamy: 10,
             setFlag: "mirror_claimed",
             outcomeText:
-              "'Four coppers,' you say. The room laughs at the eccentric guest, then stops, as the rust falls away in your hands and Fang Yi turns the colour of ash.",
+              "‘Four coppers,’ you say. The room laughs at the eccentric guest, then stops, as the rust falls away in your hands and Fang Yi turns the colour of ash.",
           },
           {
             label: "[Fated Villain] Let him buy it, after you swap it for a fake",
@@ -1575,7 +1575,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
             fame: 22,
             setFlag: "chiyue_pact_free",
             outcomeText:
-              "'Fool,' she says, almost fondly. “I made the same promise once.” She opens the road. Chi Lian takes her grandmother's hand for the first time in three centuries.",
+              "“Fool,” she says, almost fondly. “I made the same promise once.” She opens the road. Chi Lian takes her grandmother's hand for the first time in three centuries.",
           },
           {
             label: "[Heavenly Demon] Promise her a share of the Scribe's remains",

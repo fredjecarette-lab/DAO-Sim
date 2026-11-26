@@ -1601,6 +1601,18 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         ],
       },
       {
+        id: "ch11_b3h",
+        title: "The Road Up the Wound",
+        narrator:
+          "The road Chi Yue opens does not go up so much as inward: a stair of cooled red lightning that climbs through the wound in the sky, where every step is a page the Script tore out and threw away. You climb it for days. Chi Yue walks ahead and does not look back; Chi Lian walks beside her grandmother and pretends not to be holding her sleeve. On the third night, at a landing made of discarded endings, the old Matriarch finally speaks. “I tore this sky open to reach the Scribe,” she says, “and when I got here I had forgotten what I meant to say.” She looks at you. “Don't forget yours.” Somewhere above, the half-step to immortality waits like the last stair in the dark.",
+        objectiveLabel: "Break through to Half-Step Immortal",
+        objectiveType: "realm",
+        target: 11,
+        rewardInsight: 3,
+        rewardStones: 8300,
+        rewardPills: { tribulationPill: 1 },
+      },
+      {
         id: "ch11_b4",
         title: "The Echo War",
         narrator:
@@ -1612,6 +1624,18 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         rewardInsight: 3,
         rewardStones: 8600,
         rewardPills: { daoFruitPill: 2 },
+      },
+      {
+        id: "ch11_b4h",
+        title: "The Night Before the Last Sentence",
+        narrator:
+          "The Echoes are broken but one, and the last of them is gathering itself out past the edge of the Abyss, where you can feel it the way you feel weather. Your court makes camp on the red stone anyway, because they are your court, and nobody fights the Script's finest sentence on an empty stomach. Lin Yue has brought tea that tastes of the herb terrace. Su Qingxue sharpens her sword for the ninth time and admits she is not nervous. Chi Lian sits with her grandmother and they do not talk, which for them is a great deal of talking. Late in the night someone asks what you will do with the pen, and you find that you know, and that you are not going to say it yet. In the morning the Hero of Ten Thousand Fates is waiting.",
+        objectiveLabel: "Reach Half-Step Immortal, Layer 5",
+        objectiveType: "layer",
+        target: 104,
+        rewardInsight: 3,
+        rewardStones: 8900,
+        rewardResources: { demon_core: 10 },
       },
       {
         id: "ch11_b5",

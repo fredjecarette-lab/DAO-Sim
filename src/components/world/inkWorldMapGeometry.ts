@@ -2,8 +2,8 @@
  * Geometry for InkWorldMap: where every place sits on the 1000 × 2600 painting, the road
  * network between them, and helpers to measure / walk along those roads.
  *
- * Geography reads bottom → top: Cloudpeak Sect at the foot of the map, the four cities
- * around it, then the ten conquerable realms climbing northward in order of difficulty
+ * Geography reads bottom → top: Cloudpeak Sect at the foot of the map, the four first cities
+ * around it (two more frontier cities further north), then the ten conquerable realms climbing northward in order of difficulty
  * (zig-zagging left/right so their plaques never collide), ending in the Crimson Eclipse
  * Abyss at the very top.
  */
@@ -26,8 +26,10 @@ export const PLACE_POS: Record<string, Pt> = {
   emerald_bamboo_sanctuary: [725, 1310],
   frostveil_domain: [280, 1160],
   ashen_blade_wastes: [725, 1010],
+  ashfall_waystation: [215, 1010],
   velvet_abyss_citadel: [275, 860],
   immortal_citadel: [715, 710],
+  cloudsea_market: [790, 575],
   starfall_celestial_court: [290, 545],
   crimson_eclipse_abyss: [530, 270],
 };
@@ -52,6 +54,10 @@ export const ROADS: readonly (readonly [string, string, readonly Pt[]])[] = [
   ["velvet_abyss_citadel", "immortal_citadel", [[430, 840], [590, 735]]],
   ["immortal_citadel", "starfall_celestial_court", [[590, 665], [420, 590]]],
   ["starfall_celestial_court", "crimson_eclipse_abyss", [[330, 420], [430, 320]]],
+  ["frostveil_domain", "ashfall_waystation", [[200, 1090]]],
+  ["ashfall_waystation", "velvet_abyss_citadel", [[200, 930]]],
+  ["immortal_citadel", "cloudsea_market", [[790, 650]]],
+  ["cloudsea_market", "starfall_celestial_court", [[700, 520], [470, 520]]],
 ];
 
 /* ------------------------------------------------------------------ curves */

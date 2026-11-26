@@ -261,7 +261,7 @@ export const HANDBOOK: HandbookChapter[] = [
       {
         heading: "Techniques (Character › Arts)",
         items: [
-          "Your cultivation art sets your Qi multiplier, meditation strength, Power and breakthrough bonus. New arts unlock with realm and the Archive Pavilion level; four are taught only in cities.",
+          "Your cultivation art sets your Qi multiplier, meditation strength, Power and breakthrough bonus. New arts unlock with realm and the Archive Pavilion level; six are taught only in cities (the frontier Ashfall Waystation opens at Mountain Gate Lv.6, the Cloud-Sea Floating Market at Lv.8).",
           "**Mastery** (1–10) grows while you cultivate with an art (about 5.4 hours to Lv 10): Lv 4 +3% breakthrough, Lv 7 counts as a root of its element, Lv 10 cleaner pills and +5% Power.",
           "An art on your alignment’s path (righteous or demonic) gives +10% Qi; the opposite path −10%.",
           "Its element also shapes duels: Metal crits, Water drains life, Fire palms, Wood regenerates, Earth blocks.",

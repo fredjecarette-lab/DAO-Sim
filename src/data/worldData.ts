@@ -423,6 +423,121 @@ const BASE_CITIES: CityDef[] = [
       },
     ],
   },
+  // Two cities for the second half of the journey (review: the map stopped growing after the fourth).
+  {
+    id: "ashfall_waystation",
+    name: "Ashfall Waystation",
+    subtitle: "Frontier Caravanserai · Void Essence, Fiend Cores & War Rumours",
+    travelSec: 34,
+    minGateLevel: 6,
+    accentColor: "#8a3a22",
+    desc: "A walled caravanserai on the black road between the Ashen Blade Wastes and the Velvet Abyss, roofed with old shields and lit by braziers that never go out. Mercenaries, smugglers and deserters from three legions trade here, and nobody asks where anything came from.",
+    descLater: [
+      { minChapter: 9, text: "A walled caravanserai on the black road north, roofed with old shields. Since the war-god's legion broke, the deserters have become caravan guards, and the braziers burn for travellers instead of armies. They call the road the Cloudpeak road now, and grumble that it's too safe." },
+    ],
+    exclusiveRecipeId: "ashfall_cinder_greaves",
+    exclusiveRecipeCost: 900,
+    exclusiveTechniqueId: "ashfall_cinder_canon",
+    exclusiveTechniqueCost: 1200,
+    merchantName: "Quartermaster Ruan",
+    merchantGreeting:
+      "Everything here fell off a cart, Sovereign, and the carts were all heading somewhere worse. Void Essence, fiend cores, dragon scale, tribulation pills. No receipts. No questions. Fair prices, for the frontier.",
+    merchantStock: [
+      { id: "aw_void", kind: "resource", itemKey: "void_essence", name: "Void Crystal Essence", qty: 2, costStones: 640, desc: "Late-realm essence for high-tier gear and halls." },
+      { id: "aw_core", kind: "resource", itemKey: "demon_core", name: "Abyssal Fiend Cores", qty: 3, costStones: 560, desc: "Cores pried from the Wastes' fiends. Talismans, gear and the Shadow Hall." },
+      { id: "aw_scale", kind: "resource", itemKey: "dragon_scale", name: "Dragon Scales", qty: 2, costStones: 720, desc: "Scales shed in the wyrm trench, for armour and arenas." },
+      { id: "aw_obsidian", kind: "resource", itemKey: "ash_obsidian", name: "Ash Obsidian", qty: 4, costStones: 520, desc: "Battlefield glass from the Wastes, for war gear." },
+      { id: "aw_trib", kind: "pill", itemKey: "tribulationPill", name: "Heaven-Defying Pill", qty: 1, costStones: 980, desc: "+50% on your next breakthrough (within the +50 cap)." },
+      { id: "aw_ward", kind: "scroll", itemKey: "breakTalisman", name: "Heaven-Stabilising Ward", qty: 1, costStones: 420, desc: "A breakthrough offering from Golden Core on." },
+    ],
+    npcs: [
+      {
+        id: "npc_ashfall_deserter",
+        name: "Sergeant Mo Dan",
+        title: "Deserter of the Iron Legion",
+        greeting:
+          "Don't look at the brand on my arm, Sovereign. Everyone here has one. I marched for the war-god for nine years and never once saw him lose. That's how you know a thing's been written.",
+        lore: "The Waystation was a fortress once, built by a sect that held this road against the Abyss for a thousand years. When it fell, the caravans moved in, and the walls have been more useful as a market than they ever were as a wall.",
+        rumor:
+          "Frontier word: Ye Xuan's patron sends his letters up this road, always sealed in black wax, always to the same Upper Realm address. Break his blood altars before the coronation and his demon blood runs cold.",
+        rumorRealmId: "velvet_abyss_citadel",
+        quest: {
+          id: "sq_ashfall_braziers",
+          npcName: "Sergeant Mo Dan",
+          title: "Keep the Braziers Burning",
+          prompt: "Bring 4 Ash Obsidian and 2 Abyssal Fiend Cores so the night watch can relight the outer braziers.",
+          reqResources: { ash_obsidian: 4, demon_core: 2 },
+          rewardStones: 1600,
+          rewardInsight: 2,
+          rewardRenown: 20,
+          completionLine:
+            "“Lit, all of them. The caravans will see this road from three valleys off.” *He hesitates.* “The legion never thanked anyone. Thank you, Sovereign.”",
+        },
+      },
+    ],
+  },
+  {
+    id: "cloudsea_market",
+    name: "Cloud-Sea Floating Market",
+    subtitle: "Isles Adrift above the Clouds · Skystone, Ambergris & Star Relics",
+    travelSec: 42,
+    minGateLevel: 8,
+    accentColor: "#3f7fa8",
+    desc: "A raft of floating isles tethered together by rope bridges above an endless sea of cloud, where kite-fishers haul up cloud mantas and merchants from the Upper Realm sell skystone, whale ambergris and relics that fell from the stars.",
+    descLater: [
+      { minChapter: 12, text: "A raft of floating isles above an endless sea of cloud. The merchants have started carving a new figure on the market's prow beside the old gods: a young master from the south, with a teacup in one hand and, the carvers insist, a pen in the other." },
+    ],
+    exclusiveRecipeId: "cloudsea_skywhale_mantle",
+    exclusiveRecipeCost: 2400,
+    exclusiveTechniqueId: "cloudsea_drifting_sutra",
+    exclusiveTechniqueCost: 3200,
+    merchantName: "Kite-Mistress Lan",
+    merchantGreeting:
+      "Mind the gap between the isles, Sovereign; it's a long way down and the clouds don't catch. Skystone, ambergris, star sapphire, Dao Fruit if you're lucky. Everything up here is rare. So are customers.",
+    merchantStock: [
+      { id: "cs_skystone", kind: "resource", itemKey: "skystone", name: "Cloud-Sea Skystone", qty: 4, costStones: 1700, desc: "Stone that floats, from the isles' undersides. Late gear and halls." },
+      { id: "cs_amber", kind: "resource", itemKey: "cloud_ambergris", name: "Cloud-Whale Ambergris", qty: 2, costStones: 2300, desc: "Sweet, rare and precious. Incense, pills and gear." },
+      { id: "cs_jade", kind: "resource", itemKey: "heaven_jade", name: "Nine-Heavens Jade", qty: 3, costStones: 1600, desc: "The jade every late hall and blade asks for." },
+      { id: "cs_sapphire", kind: "resource", itemKey: "star_sapphire", name: "Star Sapphire", qty: 2, costStones: 2700, desc: "A fallen star's heart, cut small." },
+      { id: "cs_fruit", kind: "pill", itemKey: "daoFruitPill", name: "Dao Fruit Ascension Pill", qty: 1, costStones: 3600, desc: "The rarest pill in the south, sold here by the one." },
+      { id: "cs_ward", kind: "scroll", itemKey: "thunderWard", name: "Thunder-Warding Seal", qty: 1, costStones: 1900, desc: "A ward against tribulation lightning." },
+    ],
+    npcs: [
+      {
+        id: "npc_cloudsea_kitefisher",
+        name: "Old Hu",
+        title: "Kite-Fisher of the Outer Isle",
+        greeting:
+          "Sixty years I've fished the cloud sea, Sovereign. Caught a manta, a whale's tooth, a falling star once. Never caught a hero. They fall past too fast to net.",
+        lore: "The isles drift a little further north every year. The merchants say it's the wind. The old fishers say the Upper Realm is pulling them up, one isle at a time, and that someday the market will simply be part of Heaven and nobody will notice.",
+        rumor:
+          "Cloud word: the Tribunal's guard drills on the Verdict Stair every dawn, and they read the old verdict-ledgers aloud for courage. Read them louder, and see whose courage breaks first.",
+        rumorRealmId: "immortal_citadel",
+        quest: {
+          id: "sq_cloudsea_kites",
+          npcName: "Old Hu",
+          title: "Mend the Kite Lines",
+          prompt: "Bring 4 Cloud-Sea Skystone and 2 Cloud-Whale Ambergris to weight the fishers' kite lines before the storm season.",
+          reqResources: { skystone: 4, cloud_ambergris: 2 },
+          rewardStones: 4800,
+          rewardInsight: 3,
+          rewardRenown: 30,
+          completionLine:
+            "“The kites will hold through the storms now.” *He squints at you.* “You know, I did net a falling star once. It looked a bit like you. Probably the light.”",
+        },
+      },
+      {
+        id: "npc_cloudsea_cartographer",
+        name: "Cartographer Wei",
+        title: "Mapmaker of the Drifting Isles",
+        greeting: "Every map of the cloud sea is wrong by morning. I sell them anyway. People like to hold something that was true once.",
+        lore: "The Starfall Celestial Court floats at the edge of the sky, past the last isle. On clear nights you can see its observatory, and a single lamp in the highest window that never goes out.",
+        rumor:
+          "Starfall word: the Grand Astrologer binds his charts to the astrolabes with a meridian seal. Loose the charts with the right pill, and he reads an empty sky.",
+        rumorRealmId: "starfall_celestial_court",
+      },
+    ],
+  },
 ];
 
 // --- Phase 7: life-skill wares (tools and gathering materials) added to each city merchant ---

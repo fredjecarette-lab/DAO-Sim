@@ -1,4 +1,4 @@
-# Gemini brief: two cities and five shared evenings (7 paintings)
+# Gemini brief: two cities, five shared evenings, two blueprints, two arts (11 pictures)
 
 Hello Gemini! Everything you need is in this zip. Please send the paintings back as a zip with the folder
 layout under “What to deliver”.
@@ -48,6 +48,23 @@ A high terrace above the clouds at night, the whole Upper Realm silver below. Em
 and regal, kisses the startled Saintess Xing Lan (ink on her fingers) slowly. Indigo night, silver cloud, a
 few stars.
 
+## Blueprint icons (`gear/recipe/<id>.webp`), **1024 × 1024**, like `references/gear/`
+A single item on a soft parchment ground, painted like the other gear icons, no background scene.
+### `gear/recipe/ashfall_cinder_greaves.webp` · Ashfall Cinder Greaves
+Legion leg-armour reforged in black battlefield glass, still glowing faintly orange in the seams, old shield
+rivets, a strip of red war-banner cloth tied at the knee.
+### `gear/recipe/cloudsea_skywhale_mantle.webp` · Skywhale Mantle of the Cloud Sea
+A pale blue-and-pearl mantle that floats a hand's width off the ground, woven with golden ambergris thread,
+the hem dissolving into a wisp of cloud, a small whale embroidered at the collar.
+
+## Cultivation arts (`techniques/<id>.webp`), **1024 × 1024**, like `references/techniques/`
+### `techniques/ashfall_cinder_canon.webp` · Cinder-Road Canon (Fire)
+A lone cultivator walking a black road through falling embers, a trail of glowing cinders behind each step,
+a brazier-lit caravanserai far behind. Ember orange and ash grey.
+### `techniques/cloudsea_drifting_sutra.webp` · Cloud-Sea Drifting Sutra (Water)
+A cultivator seated cross-legged on a floating isle above a sea of cloud, Qi drifting up like mist and falling
+like fine rain, a kite line rising into the sky. Pearl, soft blue and silver.
+
 ## What to deliver
 ```
 new-art-batch-1.zip
@@ -58,4 +75,8 @@ new-art-batch-1.zip
   joint/terms_agreed.webp
   joint/the_hearth_no_one_sees.webp
   joint/a_question_first.webp
+  gear/recipe/ashfall_cinder_greaves.webp
+  gear/recipe/cloudsea_skywhale_mantle.webp
+  techniques/ashfall_cinder_canon.webp
+  techniques/cloudsea_drifting_sutra.webp
 ```

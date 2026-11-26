@@ -3209,8 +3209,17 @@ export function nextAuthoredTalk(companion: Companion, state: GameState, complet
 }
 
 /** How fast a woman lets the romance run, from her temperament: eager, a slow burn, or neither. */
+/** Hand-set paces where her tags read misleadingly (a proud siren who plays games, a shy scholar…). */
+const PACE_OVERRIDES: Record<string, "eager" | "slow" | "even"> = {
+  chilian: "eager",
+  xiuyin: "slow",
+  fengling: "eager",
+  chiyue: "eager",
+};
+
 export function bondPace(c: Companion): "eager" | "slow" | "even" {
   if (c.gender !== "female") return "even";
+  if (PACE_OVERRIDES[c.id]) return PACE_OVERRIDES[c.id];
   const tags = (c.personalityTags ?? []).join(" ");
   if (/Proud|Reluctant|Slow to|Thaw|Cold|Glacial|Untameable|Patience|Bored/i.test(tags)) return "slow";
   if (/Flirt|Teaser|Villainess|Possessive|Charmer|Shameless|Chatterbox|Sunlit/i.test(tags)) return "eager";

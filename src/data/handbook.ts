@@ -375,7 +375,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "Every region has a **specialty**: a talisman written at the Talisman Desk from what all five crafts gather there and the region's hunting trophy. Using one gives a strong buff for an hour; the first one you write of each kind adds a small bonus for good (14 to collect).",
           "Working one location builds its **mastery** (faster, more double drops).",
           "**Tools** from the Forge add up to +75% speed. Win the gathering minigame for an instant bundle of actions.",
-          "Each gathering page shows the tool **in your hand**, your total speed and double-find chance; open **Where your speed comes from** to see every source (tool, spot mastery, the skill’s building, pet and root, meals and blessings, companions, cultivation, and the bonuses shared by all gathering crafts).",
+          "Each gathering page lists its materials **by region** or as **all materials** (one list, in the order they open, with the level each needs), and shows the tool **in your hand**, your total speed and double-find chance; open **Where your speed comes from** to see every source (tool, spot mastery, the skill’s building, pet and root, meals and blessings, companions, cultivation, and the bonuses shared by all gathering crafts).",
           "Assign a companion as **overseer** of a skill: they gather at 25–50% of your speed alongside you (materials only, no XP).",
         ],
       },

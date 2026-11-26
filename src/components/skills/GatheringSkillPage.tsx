@@ -21,7 +21,7 @@ import { GatheredHere } from "../world/GatheredHere";
 import { artFor } from "../../data/artRegistry";
 import { ZONES } from "../../data/martial/zones";
 import { regionIndexOf } from "../../data/regions";
-import { Button, FoldToggle, EmptyState, InkIcon, ItemIcon, Panel, ProgressBar, CycleBar, ScrollHeader, ArtSeal, Seal, Stagger, cx } from "../ui";
+import { Button, FilterChips, FoldToggle, EmptyState, InkIcon, ItemIcon, Panel, ProgressBar, CycleBar, ScrollHeader, ArtSeal, Seal, Stagger, cx } from "../ui";
 import { MetaLine, fmtSec } from "./skillUi";
 import { GatherStage } from "./GatherStage";
 
@@ -220,6 +220,22 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
   const level = skillLevel(game, skill);
   const activeNode = nodes.find((n) => n.id === gatherNodeId(game.activeTask)) ?? null;
   const otherActive = game.activeTask && !activeNode ? (gatherNodeId(game.activeTask) ?? "hunt") : null;
+  // By region (with the paintings and lore) or one plain list of every material and when it opens.
+  const [view, setView] = useState<"regions" | "list">(() => {
+    try {
+      return localStorage.getItem("dao_gather_view") === "list" ? "list" : "regions";
+    } catch {
+      return "regions";
+    }
+  });
+  const chooseView = (v: "regions" | "list") => {
+    setView(v);
+    try {
+      localStorage.setItem("dao_gather_view", v);
+    } catch {
+      /* a convenience only */
+    }
+  };
   const [openRegion, setOpenRegion] = useState<number>(() => {
     if (activeNode) return regionIndexOf(activeNode);
     return nodes.reduce((best, n) => (canUseNode(game, n) ? Math.max(best, regionIndexOf(n)) : best), 0);
@@ -361,8 +377,73 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
 
       <EdgePanel game={game} skill={skill} node={activeNode} rates={rates} onShowTools={onShowTools} />
 
-      <ScrollHeader title="Regions" meta={`${nodes.filter((n) => canUseNode(game, n)).length}/${nodes.length} open`} className="mb-0 mt-1" />
-      {regions.map(({ zone, zi, list }) => {
+      <ScrollHeader
+        title={view === "list" ? "All materials" : "Regions"}
+        meta={`${nodes.filter((n) => canUseNode(game, n)).length}/${nodes.length} open`}
+        className="mb-0 mt-1"
+      />
+      <FilterChips<"regions" | "list">
+        label="Show materials"
+        value={view}
+        onChange={chooseView}
+        options={[
+          { id: "regions", label: "By region" },
+          { id: "list", label: "All materials" },
+        ]}
+        className="mb-0"
+      />
+      {view === "list" && (
+        <Panel padding="sm">
+          <ul className="divide-y divide-[color:var(--hairline)]">
+            {[...nodes]
+              .sort((a, b) => a.reqLevel - b.reqLevel)
+              .map((node, i, all) => {
+                const open = canUseNode(game, node);
+                const isActive = activeNode?.id === node.id;
+                const realmLocked = game.realmIndex < (node.reqRealm ?? 0);
+                const isNext = !open && all.findIndex((n) => !canUseNode(game, n)) === i;
+                const sp = speedOf(node);
+                return (
+                  <li key={node.id} className={cx("flex items-center gap-3 py-2.5 first:pt-1 last:pb-1", !open && !isNext && "opacity-60")}>
+                    <span className={cx("shrink-0", !open && "grayscale-[0.6]")}>
+                      <ItemIcon kind="resource" itemKey={node.primaryDrop.key} size={40} />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-baseline gap-2">
+                        <span className="min-w-0 truncate text-[13.5px] font-bold leading-tight text-ink">{nodeItemName(node)}</span>
+                        {isActive && <span className="shrink-0 text-[11px] font-bold text-vermilion">Active</span>}
+                        {isNext && <span className="shrink-0 text-[11px] font-bold text-gold">Next</span>}
+                      </div>
+                      <div className="truncate text-[11.5px] leading-snug text-ink-3">
+                        {node.name} · {ZONES[regionIndexOf(node)]?.name}
+                      </div>
+                      <div className="text-[11.5px] tabular-nums text-ink-3">
+                        {fmtSec(node.durationMs / sp.mult)} · +{node.xp} XP
+                      </div>
+                    </div>
+                    {open ? (
+                      isActive ? (
+                        <Button variant="ghost" size="sm" onClick={actions.stopGather}>
+                          Stop
+                        </Button>
+                      ) : (
+                        <Button variant="jade" size="sm" onClick={() => actions.startGather(node.id)}>
+                          Start
+                        </Button>
+                      )
+                    ) : (
+                      <span className="shrink-0 text-right text-[11.5px] font-semibold leading-tight text-ink-2">
+                        Lv.{node.reqLevel}
+                        {realmLocked && <span className="block text-[10.5px] font-medium text-vermilion">{REALMS[node.reqRealm ?? 0]?.name}</span>}
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
+          </ul>
+        </Panel>
+      )}
+      {view === "regions" && regions.map(({ zone, zi, list }) => {
         const open = list.some((n) => canUseNode(game, n));
         if (!open && zi > highestOpenRegion + 1) return null; // like the hunting grounds: only the next locked region shows
         const expanded = open && openRegion === zi;

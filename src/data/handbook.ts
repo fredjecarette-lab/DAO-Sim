@@ -173,7 +173,7 @@ export const HANDBOOK: HandbookChapter[] = [
         heading: "Your chance",
         items: [
           "Starts at **80%** (never above 95% or below 10%), minus 4 points per realm after the third.",
-          "**Raised by**: a good foundation (up to +10), Dao Heart (+1 per 20), golden core grade, breakthrough pills and talismans (a ward gives +16%), technique, Dao Tree, gear, Dao Rites “Heaven’s Favour”.",
+          "**Raised by**: a good foundation (up to +10), Dao Heart (+1 per 20), golden core grade, breakthrough pills and talismans (a ward gives +16%; all you eat and burn together add at most +50), technique, Dao Tree, gear, Dao Rites “Heaven’s Favour”, and +6 for each failed attempt since your last success (up to +18).",
           "**Lowered by** pill toxicity (up to −12).",
           "**Tribulation**: block the lightning bolts (+6 each, −12 for each miss); letting fate decide costs −10.",
           "**Heart Demon** trials before some realms: a clear win adds +8 and raises your Dao Heart.",
@@ -182,8 +182,8 @@ export const HANDBOOK: HandbookChapter[] = [
       {
         heading: "Success and failure",
         items: [
-          "**Success**: the next realm, +2 Insight, Renown and Influence, every companion’s Awe rises, and your dantian reserve pours in.",
-          "**Failure**: Qi falls back to about 60% of the realm, you are **injured** for a while (all Qi gain halved) and your foundation drops a point. Items and pill bonuses are kept.",
+          "**Success**: the next realm, +2 Insight, Renown and Influence, every companion’s Awe rises, and your dantian reserve pours in. Finish 15 points past the 95% cap (a strong start and a clean tribulation) and it is **flawless**: +2 Insight more.",
+          "**Failure**: you lose 15% of the realm’s Qi (never below layer 7), you are **injured** for a while (all Qi gain halved) and your foundation drops a point. Items and pill bonuses are kept, and the next attempt is steadier.",
         ],
         tip: "If your chance is low, brew a breakthrough pill or scribe a ward first; a failure costs far more time than the pill.",
       },

@@ -72,6 +72,10 @@ export interface BreakthroughOutcome {
   heart?: HeartOutcome | null;
   coreGrade?: number;
   failLayer?: number;
+  /** Share of the realm's Qi the failure cost, a flawless success, and the steadiness the next attempt gains. */
+  qiLostPct?: number;
+  flawless?: boolean;
+  pityNext?: number;
 }
 
 interface BreakthroughModalProps {
@@ -155,6 +159,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
     { label: "Golden Core", value: cb.breakParts.core },
     { label: "Meridians, roots & mastery", value: cb.breakParts.channels + cb.breakParts.roots + cb.breakParts.mastery },
     { label: "Realm difficulty", value: -realmDrop },
+    { label: "Steadied by past failures", value: game.breakPity ?? 0 },
   ].filter((r) => r.value !== 0);
   const prepOwned = PREP_ITEMS.map((it) => {
     const have =
@@ -322,6 +327,12 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
                 <span className="text-[13px] text-[#b6b3aa]">Base success chance</span>
                 <span className="font-heading text-[22px] font-bold tabular-nums text-gold-2">{baseChance}%</span>
               </div>
+              {baseChance > BREAKTHROUGH_TUNING.maxChance && (
+                <p className="mt-1 text-[11.5px] leading-snug text-[#b6b3aa]">
+                  No breakthrough is ever surer than {BREAKTHROUGH_TUNING.maxChance}%. Finish {BREAKTHROUGH_TUNING.flawlessMargin} points
+                  past it and the breakthrough is <b className="text-gold-2">flawless</b> (+{BREAKTHROUGH_TUNING.flawlessInsight} Dao Insight).
+                </p>
+              )}
               {modRows.length > 0 && (
                 <ul className="mt-1.5 grid grid-cols-1 gap-x-3 text-[12px] min-[380px]:grid-cols-2">
                   {modRows.map((r) => (
@@ -343,8 +354,9 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
                 <Seal glyph={trib.glyph} tone="vermilion" size={30} />
                 <p className="min-w-0 flex-1 text-[12px] leading-relaxed text-[#b6b3aa]">
                   {trib.howTo} Each one withstood <b className="text-[#8fd6b4]">+{BREAKTHROUGH_TUNING.perBoltBlocked}%</b>, each one
-                  missed <b className="text-[#f0a3a0]">−{Math.abs(BREAKTHROUGH_TUNING.perBoltMissed)}%</b>. A failure drops you back to{" "}
-                  {layerLabel(CULTIVATION_TUNING.failLayer)} and injures you for a while.
+                  missed <b className="text-[#f0a3a0]">−{Math.abs(BREAKTHROUGH_TUNING.perBoltMissed)}%</b>. A failure costs{" "}
+                  {Math.round(BREAKTHROUGH_TUNING.failLossPct * 100)}% of the realm’s Qi (never below {layerLabel(CULTIVATION_TUNING.failLayer)}),
+                  injures you for a while and steadies your next attempt.
                 </p>
               </div>
               {needsHeart && (
@@ -526,7 +538,9 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
               <>
                 <div className="flex flex-col items-center pt-3 text-center">
                   <Seal glyph="成" tone="vermilion" size={68} stamp label="Breakthrough success" />
-                  <p className="mt-3 text-[11px] font-bold uppercase tracking-[0.22em] text-[#8fd6b4]">Breakthrough success</p>
+                  <p className="mt-3 text-[11px] font-bold uppercase tracking-[0.22em] text-[#8fd6b4]">
+                    {outcome.flawless ? `A flawless breakthrough · +${BREAKTHROUGH_TUNING.flawlessInsight} Dao Insight` : "Breakthrough success"}
+                  </p>
                   <h2 className="anim-unroll mt-1 font-heading text-[28px] font-bold leading-tight text-gold-2">
                     {gains.realm.name}
                   </h2>
@@ -590,7 +604,12 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
                 <DarkPanel>
                   <DarkHeader title="Setback" />
                   <ul className="space-y-1.5 text-[13px]">
-                    <li>Your cultivation falls back to {layerLabel(outcome.failLayer ?? CULTIVATION_TUNING.failLayer)}.</li>
+                    <li>
+                      {outcome.qiLostPct !== undefined
+                        ? `You lose ${outcome.qiLostPct}% of the realm’s Qi.`
+                        : `Your cultivation falls back to ${layerLabel(outcome.failLayer ?? CULTIVATION_TUNING.failLayer)}.`}
+                    </li>
+                    {outcome.pityNext ? <li>The lesson stays with you: +{outcome.pityNext}% on your next attempt.</li> : null}
                     <li>Injured for {formatDuration(outcome.injuryMs)}: Qi gain is halved until you heal.</li>
                     {check.items.some((i) => i.consumed) && <li>Your pills and wards were kept for the next attempt.</li>}
                   </ul>

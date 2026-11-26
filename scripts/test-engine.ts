@@ -54,6 +54,9 @@ import { COMPANION_TALKS, REACH_OUTS, loadCompanionTalks } from "../src/data/com
 import { buildBlocker, getNextSteps } from "../src/components/shell/nextStep";
 import { computeMarks, effectiveMarks, marksBonuses } from "../src/game/daoMarks";
 import { rebirthState } from "../src/hooks/useCultivationActions";
+import { BREAKTHROUGH_FAIL_LOSS, afterBreakthroughFailure } from "../src/game/cultivationEngine";
+import { qiAtLayerStart, realmQiTotal } from "../src/data/cultivation/layers";
+import { BREAKTHROUGH_TUNING, finalBreakthroughChance, rawBreakthroughChance } from "../src/data/breakthrough";
 import { BUILDINGS } from "../src/data/gameData";
 import { bondGate, bondGateText, flagClosed, nextAuthoredTalk, openOptions } from "../src/data/guidedDialogue";
 import { namedCompanions } from "../src/data/companions/costars";
@@ -1329,6 +1332,21 @@ test("rebirth keeps what the soul should keep", () => {
   assert.equal(life.ending, "ending_pen_broken");
   assert.equal(life.endingTiers?.linyue, "bonded");
   assert.ok(!n.storyFlags.includes("ending_pen_broken"), "the new life starts its own story");
+});
+
+test("breakthrough stakes: bounded loss, a cap on eaten bonuses, flawless surplus", () => {
+  assert.equal(BREAKTHROUGH_FAIL_LOSS, BREAKTHROUGH_TUNING.failLossPct);
+  const s = fresh();
+  s.realmIndex = 11;
+  s.qi = realmQiTotal(11);
+  const after = afterBreakthroughFailure(s, null);
+  const lost = (s.qi - after.qi) / realmQiTotal(11);
+  assert.ok(Math.abs(lost - 0.15) < 0.01, `a failure costs 15% of the realm, not ${Math.round(lost * 100)}%`);
+  // With little Qi past layer 7, the loss stops there.
+  s.qi = qiAtLayerStart(11, 7) + 10;
+  assert.equal(afterBreakthroughFailure(s, null).qi, qiAtLayerStart(11, 7));
+  assert.equal(rawBreakthroughChance(100, 3, 0, false), 118);
+  assert.equal(finalBreakthroughChance(100, 3, 0, false), BREAKTHROUGH_TUNING.maxChance);
 });
 
 test("the ending leads to the epilogue", () => {

@@ -4,7 +4,7 @@
 
 import { REALMS, calculateEconomyRates } from "../data/gameData";
 import { CULTIVATION_TUNING as T } from "../data/cultivation/tuning";
-import { layerKey, layerLabel, layerOf, layerProgress, qiAtLayerStart } from "../data/cultivation/layers";
+import { layerKey, layerLabel, layerOf, layerProgress, qiAtLayerStart, realmQiTotal } from "../data/cultivation/layers";
 import { ACUPOINT_COUNT, CHANNELS, acupointCost, acupointId, nextFreeAcupoints, parseAcupoint } from "../data/cultivation/meridians";
 import { ELEMENTS, MAX_PURITY, PURITY_NAMES, purifyCost } from "../data/cultivation/roots";
 import { daoTreeCultivation, effectiveDaoHeart, foundationGrade, foundationScore, pillEffectiveness } from "../data/cultivation/bonuses";
@@ -171,7 +171,10 @@ export function afterBreakthroughSuccess(
   return next;
 }
 
-/** A failed breakthrough drops you back to the start of the fail layer. */
+/** Share of the realm's Qi a failed breakthrough costs (mirrors BREAKTHROUGH_TUNING.failLossPct). */
+export const BREAKTHROUGH_FAIL_LOSS = 0.15;
+
+/** A failed breakthrough costs a share of the realm's Qi, never below the start of the fail layer. */
 export function afterBreakthroughFailure(state: GameState, heart?: "win" | "shaken" | "fall" | null): GameState {
   const c = state.cultivation;
   const daoHeart = heart === "fall" ? c.daoHeart + T.heartDemonDaoHeartFall : heart === "win" ? c.daoHeart + 1 : c.daoHeart;
@@ -179,7 +182,9 @@ export function afterBreakthroughFailure(state: GameState, heart?: "win" | "shak
   const target = state.realmIndex + 1;
   const heartDemonsPassed = heart && heart !== "fall" && !c.heartDemonsPassed.includes(target) ? [...c.heartDemonsPassed, target] : c.heartDemonsPassed;
   return withCult(
-    { ...state, qi: Math.min(state.qi, qiAtLayerStart(state.realmIndex, T.failLayer)) },
+    // A bounded loss: a share of the realm's Qi, never below the fail layer (it used to drop straight to it,
+    // about 40% of the realm, days of idle Qi late on).
+    { ...state, qi: Math.min(state.qi, Math.max(qiAtLayerStart(state.realmIndex, T.failLayer), state.qi - BREAKTHROUGH_FAIL_LOSS * realmQiTotal(state.realmIndex))) },
     { foundationEvents: Math.max(-30, c.foundationEvents - 1), daoHeart: Math.max(0, Math.min(100, daoHeart)), heartDemonsPassed }
   );
 }

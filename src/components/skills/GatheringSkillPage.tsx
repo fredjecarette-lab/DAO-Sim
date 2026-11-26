@@ -21,6 +21,7 @@ import { GatheredHere } from "../world/GatheredHere";
 import { artFor } from "../../data/artRegistry";
 import { ZONES } from "../../data/martial/zones";
 import { regionIndexOf } from "../../data/regions";
+import { REGION_GATHERING } from "../../data/skills/secondSpots";
 import { Button, FilterChips, FoldToggle, EmptyState, InkIcon, ItemIcon, Panel, ProgressBar, CycleBar, ScrollHeader, ArtSeal, Seal, Stagger, cx } from "../ui";
 import { MetaLine, fmtSec } from "./skillUi";
 import { GatherStage } from "./GatherStage";
@@ -268,6 +269,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline justify-between gap-2">
                       <span className="min-w-0 text-[14px] font-bold leading-tight text-ink">{nodeItemName(node)}</span>
+                      {node.hiddenSpot && !isActive && <span className="shrink-0 text-[11px] font-bold text-gold">Hidden</span>}
                       {isActive && <span className="shrink-0 text-[11px] font-bold text-vermilion">Active</span>}
                     </div>
                     <MetaLine parts={[`Lv.${node.reqLevel}`, fmtSec(node.durationMs / sp.mult), `+${node.xp} XP`]} />
@@ -412,7 +414,8 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
                       <div className="flex items-baseline gap-2">
                         <span className="min-w-0 truncate text-[13.5px] font-bold leading-tight text-ink">{nodeItemName(node)}</span>
                         {isActive && <span className="shrink-0 text-[11px] font-bold text-vermilion">Active</span>}
-                        {isNext && <span className="shrink-0 text-[11px] font-bold text-gold">Next</span>}
+                        {node.hiddenSpot && !isActive && <span className="shrink-0 text-[11px] font-bold text-gold">Hidden</span>}
+                        {isNext && !node.hiddenSpot && <span className="shrink-0 text-[11px] font-bold text-gold">Next</span>}
                       </div>
                       <div className="truncate text-[11.5px] leading-snug text-ink-3">
                         {node.name} · {ZONES[regionIndexOf(node)]?.name}
@@ -470,7 +473,8 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
             </button>
             {expanded && (
               <div className="anim-unroll mt-2">
-                <PlaceBanner src={artFor("zones", zone.id)} className="mb-2.5 h-[110px] w-full" />
+                <PlaceBanner src={artFor("zones", zone.id)} className="mb-2 h-[110px] w-full" />
+                {REGION_GATHERING[zi]?.lore && <p className="mb-2.5 text-[12px] italic leading-snug text-ink-2">{REGION_GATHERING[zi].lore}</p>}
                 <ul className="divide-y divide-[color:var(--hairline)]">{list.map(renderNode)}</ul>
                 <GatheredHere zi={zi} exclude={skill} title="Also in this region" game={game} onOpenSkill={onOpenSkill} />
               </div>

@@ -56,7 +56,7 @@ const FLOW_STEPS = [
   {
     step: "Scroll VI",
     title: "Master the Hundred Life Skills",
-    desc: "Character › Life holds 17 skills that level 1–99. Meditation grows while you cultivate; Body Tempering and Dao Rites (shrine offerings and blessings) strengthen you. Run one gathering action (mining, woodcutting, foraging, fishing or trapping; two spots per craft in each of the 14 regions) even while away, work it by hand (a short minigame) for bonus hauls, and turn materials into pills, gear, tools, talismans and spirit dishes. Every location has Mastery, every skill opens four Mastery perks (Lv 15/35/60/90), and Lv.99 earns a Dao Seal.",
+    desc: "Character › Life holds 17 skills that level 1–99. Meditation grows while you cultivate; Body Tempering and Dao Rites (shrine offerings and blessings) strengthen you. Run one gathering action (mining, woodcutting, foraging, fishing or trapping; one to three spots per craft in each of the 14 regions, by what its land holds, and a few hidden ones) even while away, work it by hand (a short minigame) for bonus hauls, and turn materials into pills, gear, tools, talismans and spirit dishes. Every location has Mastery, every skill opens four Mastery perks (Lv 15/35/60/90), and Lv.99 earns a Dao Seal.",
     sceneUrl: "/src/assets/images/spirit_herb_garden_1794843101433.webp",
     icon: Hammer,
     tone: "text-gold",

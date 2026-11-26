@@ -31,7 +31,7 @@ import { EPILOGUE_TEXT } from "../src/data/consequences/epilogue";
 import { REALM_TARGETS, PILLS } from "../src/data/gameData";
 import { GATHERING_NODES, FORGE_RECIPES } from "../src/data/craftingData";
 import { DISHES } from "../src/data/skills/recipes";
-import { SECOND_SPOTS, SECOND_SPOT_LEVELS } from "../src/data/skills/secondSpots";
+import { EXTRA_MATERIALS } from "../src/data/skills/secondSpots";
 import { regionIndexOf } from "../src/data/regions";
 import {
   ENDING_FLAGS,
@@ -1167,14 +1167,19 @@ test("the next bond step reads as a checklist with where you stand", () => {
 });
 
 // ----------------------------------------------------------------------------- gathering: second spots
-test("every region has two spots per craft, and each second material is wanted and reachable", () => {
-  assert.equal(GATHERING_NODES.length, 140);
+test("every region has its main spot per craft, extras by its land, and each extra material is wanted and reachable", () => {
+  // 70 main spots, 62 extra, 6 hidden.
+  assert.equal(GATHERING_NODES.length, 138);
+  const counts = new Set<number>();
   for (const skill of ["mining", "logging", "foraging", "fishing", "hunting"] as const) {
     for (let zi = 0; zi < 14; zi++) {
-      const here = GATHERING_NODES.filter((n) => n.skill === skill && regionIndexOf(n) === zi);
-      assert.equal(here.length, 2, `${skill} region ${zi} has ${here.length} spots`);
+      const here = GATHERING_NODES.filter((n) => n.skill === skill && regionIndexOf(n) === zi && !n.hiddenSpot);
+      assert.ok(here.length >= 1 && here.length <= 3, `${skill} region ${zi} has ${here.length} spots`);
+      assert.equal(here.filter((n) => !n.secondSpot).length, 1, `${skill} region ${zi} has one main spot`);
+      counts.add(here.length);
     }
   }
+  assert.deepEqual([...counts].sort(), [1, 2, 3], "regions differ in how much they yield");
   // Where each material is needed, and the level of the recipe that needs it.
   const needs = new Map<string, number[]>();
   const add = (mats: Record<string, number> | undefined, level: number) =>
@@ -1183,14 +1188,14 @@ test("every region has two spots per craft, and each second material is wanted a
   SCROLL_RECIPES.forEach((r) => add(r.materials as Record<string, number>, r.reqSkillLevel));
   PILLS.forEach((p) => add((p as { materials?: Record<string, number> }).materials, p.reqSkillLevel));
   DISHES.forEach((d) => add(d.materials as Record<string, number>, d.reqLevel));
-  SECOND_SPOTS.forEach((region, zi) =>
-    Object.values(region).forEach((m) => {
-      const lv = needs.get(m.key) ?? [];
-      assert.ok(lv.length >= 2, `${m.key} is used ${lv.length} time(s)`);
-      // A recipe may ask for it a few levels before it opens (a reason to level the craft), never far before.
-      assert.ok(Math.min(...lv) >= SECOND_SPOT_LEVELS[zi] - 6, `${m.key} is needed at Lv.${Math.min(...lv)}, opens at Lv.${SECOND_SPOT_LEVELS[zi]}`);
-    })
-  );
+  for (const e of EXTRA_MATERIALS) {
+    const lv = needs.get(e.material.key) ?? [];
+    const opens = GATHERING_NODES.find((n) => n.primaryDrop.key === e.material.key)?.reqLevel ?? 0;
+    assert.ok(lv.length >= 2, `${e.material.key} is used ${lv.length} time(s)`);
+    // A recipe may ask for it a few levels before it opens (a reason to level the craft), never far before.
+    assert.ok(Math.min(...lv) >= opens - 6, `${e.material.key} is needed at Lv.${Math.min(...lv)}, opens at Lv.${opens}`);
+    assert.ok(GATHERING_NODES.some((n) => n.primaryDrop.key === e.material.key), `${e.material.key} has a spot`);
+  }
 });
 
 // ----------------------------------------------------------------------------- report

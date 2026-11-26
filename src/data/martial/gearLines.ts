@@ -6,7 +6,7 @@ import type { EquipSlot, ForgeRecipeDef, GearStats, ResourceKey } from "../../ty
 import type { CombatStyle } from "../../types/martial";
 import { MARTIAL_TUNING as M } from "./tuning";
 import { ZONES } from "./zones";
-import { SECOND_SPOTS } from "../skills/secondSpots";
+import { REGION_GATHERING } from "../skills/secondSpots";
 
 /** Share of a line's budget per slot: Power, hunting stats and cultivation extras. */
 const SLOT_SHAPE: Record<EquipSlot, { power: number; atk?: number; def?: number; hp?: number; mats: number; noun: string }> = {
@@ -103,9 +103,18 @@ function lineName(zi: number, slot: EquipSlot, style?: CombatStyle): string {
 function lineMaterials(zi: number, slot: EquipSlot): Partial<Record<ResourceKey, number>> {
   const sh = SLOT_SHAPE[slot];
   const out: Partial<Record<ResourceKey, number>> = { [ZONES[zi].material]: sh.mats, [SECONDARY[zi]]: Math.max(1, Math.round(sh.mats / 2)) };
+  const region = REGION_GATHERING[zi];
+  // The craft's extra materials take turns over its pieces (two gems: pendant and sash take one, the ring the other).
   const craft = SECOND_FOR_SLOT[slot];
-  const extra = craft ? (SECOND_SPOTS[zi]?.[craft].key as ResourceKey | undefined) : undefined;
-  if (extra) out[extra] = (out[extra] ?? 0) + Math.max(1, Math.round(sh.mats / 2));
+  const extras = craft ? region?.extra[craft] ?? [] : [];
+  if (craft && extras.length) {
+    const group = (Object.keys(SECOND_FOR_SLOT) as EquipSlot[]).filter((s) => SECOND_FOR_SLOT[s] === craft);
+    const key = extras[group.indexOf(slot) % extras.length].key as ResourceKey;
+    out[key] = (out[key] ?? 0) + Math.max(1, Math.round(sh.mats / 2));
+  }
+  // A region's hidden treasure (if it is ore, wood, a beast part or a pearl) goes into its weapons, one each.
+  const hidden = region?.hidden;
+  if (slot === "weapon" && hidden && hidden.skill !== "foraging") out[hidden.material.key as ResourceKey] = 1;
   return out;
 }
 

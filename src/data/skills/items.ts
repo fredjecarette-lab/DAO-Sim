@@ -3,7 +3,7 @@
 
 import type { CropKey, PillKey, ResourceDef, ResourceKey, ScrollKey } from "../../types/game";
 import { CROP_DEFS } from "./farming";
-import { SECOND_SPOTS, SECOND_SPOT_TIERS } from "./secondSpots";
+import { EXTRA_MATERIALS, SECOND_SPOT_TIERS } from "./secondSpots";
 
 type NewDef = Omit<ResourceDef, "key"> & {
   /** Placeholder glyph until illustrated art exists. */
@@ -112,14 +112,12 @@ export const NEW_RESOURCE_DEFS: Partial<Record<ResourceKey, NewDef>> = {
   hundun_heart: { name: "Hundun Heart", category: "Monster", tier: 8, color: "#4a3a5a", glyph: "沌", desc: "The heart of a faceless chaos beast. It beats in no rhythm anyone has written.", uses: "Pills, tempering" },
   thunder_haunch: { name: "Thunder-Beast Haunch", category: "Meat", tier: 6, color: "#8a4a3a", glyph: "膀", desc: "Dense meat that crackles on the grill. Hunters say it makes the arm stronger for a day.", uses: "Cooking" },
   celestial_venison: { name: "Celestial Venison", category: "Meat", tier: 7, color: "#b06a5a", glyph: "鹿", desc: "Meat of a star-born beast, rich enough to feed an immortal's banquet.", uses: "Cooking" },
-  // --- Second gathering spots: one material per craft per region (skills/secondSpots.ts) ---
+  // --- Extra and hidden gathering spots, by region (skills/secondSpots.ts); hidden treasures one tier up ---
   ...Object.fromEntries(
-    SECOND_SPOTS.flatMap((region, zi) =>
-      Object.values(region).map((m) => [
-        m.key,
-        { name: m.name, category: m.category, tier: SECOND_SPOT_TIERS[zi], color: m.color, glyph: m.glyph, desc: m.desc, uses: m.uses },
-      ])
-    )
+    EXTRA_MATERIALS.map(({ region, hidden, material: m }) => [
+      m.key,
+      { name: m.name, category: m.category, tier: Math.min(8, SECOND_SPOT_TIERS[region] + (hidden ? 1 : 0)), color: m.color, glyph: m.glyph, desc: m.desc, uses: m.uses },
+    ])
   ),
 };
 

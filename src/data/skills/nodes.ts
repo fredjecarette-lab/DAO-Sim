@@ -7,7 +7,7 @@
 // The original 40 locations keep their ids (tiers 0-7) so old saves keep running.
 
 import type { GatheringNodeDef, GatheringSkillId, ResourceKey } from "../../types/game";
-import { SECOND_SPOTS, SECOND_SPOT_LEVELS } from "./secondSpots";
+import { EARLY_SPOT_LEVELS, HIDDEN_SPOT_LEVELS, REGION_GATHERING, SECOND_SPOT_LEVELS, THIRD_SPOT_LEVELS, type SecondMaterial } from "./secondSpots";
 
 /** Standard pacing per tier (index 0 = first location). Tweak a single node below to override. */
 export const NODE_TIER_LEVELS = [1, 7, 14, 21, 28, 35, 42, 49, 56, 63, 70, 77, 84, 91];
@@ -312,20 +312,23 @@ const MAIN_NODES: GatheringNodeDef[] = [
   }),
 ];
 
-// Each region's second spot per craft (skills/secondSpots.ts): opens halfway to the next tier, with time and
-// XP halfway too, in the same realm; a small chance of the region's main material keeps the two linked.
-const half = (arr: number[], t: number, step: number) => (t + 1 < arr.length ? (arr[t] + arr[t + 1]) / 2 : arr[t] + step / 2);
-function secondNode(skill: GatheringSkillId, t: number): GatheringNodeDef {
-  const m = SECOND_SPOTS[t][skill];
+// Each region's extra spots per craft and its hidden spot (skills/secondSpots.ts). The first extra opens
+// halfway to the next tier (two: at the tier + 2 and + 5), with time and XP to match. Both have a small chance
+// of the region's main material, so the spots stay linked. A hidden spot is slow and yields one treasure.
+const lerp = (arr: number[], t: number, step: number, f: number) => (t + 1 < arr.length ? arr[t] + (arr[t + 1] - arr[t]) * f : arr[t] + step * f);
+function extraNode(skill: GatheringSkillId, t: number, m: SecondMaterial, index: number, of: number): GatheringNodeDef {
   const main = MAIN_NODES.find((n) => n.skill === skill && n.reqLevel === NODE_TIER_LEVELS[t]);
+  const reqLevel = of === 1 ? SECOND_SPOT_LEVELS[t] : index === 0 ? EARLY_SPOT_LEVELS[t] : THIRD_SPOT_LEVELS[t];
+  // Time and XP sit between this tier and the next, as far along as the level is.
+  const f = Math.min(1, (reqLevel - NODE_TIER_LEVELS[t]) / 7);
   return {
     id: m.spot.id,
     skill,
     name: m.spot.name,
-    reqLevel: SECOND_SPOT_LEVELS[t],
+    reqLevel,
     reqRealm: REALM[t] || undefined,
-    durationMs: Math.round(half(DUR, t, 400) / 100) * 100,
-    xp: Math.round(half(XP, t, 16)),
+    durationMs: Math.round(lerp(DUR, t, 400, f) / 100) * 100,
+    xp: Math.round(lerp(XP, t, 16, f)),
     primaryDrop: { key: m.key as ResourceKey, min: 1, max: t % 3 === 2 ? 1 : 2 },
     bonusDrop: main ? b(main.primaryDrop.key, 0.15) : undefined,
     // Trapping still turns up meat for the kitchen, as the main grounds do.
@@ -335,13 +338,34 @@ function secondNode(skill: GatheringSkillId, t: number): GatheringNodeDef {
     secondSpot: true,
   };
 }
+function hiddenNode(skill: GatheringSkillId, t: number, m: SecondMaterial): GatheringNodeDef {
+  return {
+    id: m.spot.id,
+    skill,
+    name: m.spot.name,
+    reqLevel: HIDDEN_SPOT_LEVELS[t],
+    reqRealm: REALM[t] || undefined,
+    durationMs: DUR[t] * 2,
+    xp: Math.round(XP[t] * 2.2),
+    primaryDrop: { key: m.key as ResourceKey, min: 1, max: 1 },
+    rareChance: RARE[t] * 2,
+    desc: m.spot.desc,
+    secondSpot: true,
+    hiddenSpot: true,
+  };
+}
 
 const SKILL_ORDER: GatheringSkillId[] = ["mining", "logging", "foraging", "fishing", "hunting"];
-/** Every gathering spot: per craft, each region's main spot followed by its second. */
+/** Every gathering spot: per craft and region, the main spot, then its extra spots, then a hidden one. */
 export const GATHERING_NODES: GatheringNodeDef[] = SKILL_ORDER.flatMap((skill) =>
   MAIN_NODES.filter((n) => n.skill === skill).flatMap((n) => {
     const t = NODE_TIER_LEVELS.indexOf(n.reqLevel);
-    return t >= 0 && SECOND_SPOTS[t] ? [n, secondNode(skill, t)] : [n];
+    const region = REGION_GATHERING[t];
+    if (t < 0 || !region) return [n];
+    const list = region.extra[skill] ?? [];
+    const extras = list.map((m, i) => extraNode(skill, t, m, i, list.length));
+    const hidden = region.hidden?.skill === skill ? [hiddenNode(skill, t, region.hidden.material)] : [];
+    return [n, ...extras, ...hidden];
   })
 );
 

@@ -177,8 +177,8 @@ const BEAST: ResourceKey[] = ["beast_hide", "beast_hide", "beast_core", "dragon_
 /** Two material lines per building. Each line has one material per tier (Lv.2-4, 5-7, 8-10, 11+). */
 const UPGRADE_MATERIALS: Record<string, MatLine[]> = {
   spirit_vein: [{ res: ORE, base: 3 }, { res: ["spirit_quartz", "spirit_quartz", "runic_sand", "void_essence"], base: 1 }],
-  herb_terrace: [{ res: WOOD, base: 3 }, { herb: ["grass", "grass", "lotus", "lotus"], base: 2 }],
-  alchemy_hall: [{ res: ORE, base: 2 }, { herb: ["grass", "lotus", "orchid", "lotus"], base: 2 }],
+  herb_terrace: [{ res: WOOD, base: 3 }, { herb: ["grass", "lotus", "ginseng", "dewflower"], base: 2 }],
+  alchemy_hall: [{ res: ORE, base: 2 }, { herb: ["grass", "lotus", "orchid", "flameberry"], base: 2 }],
   scripture_tower: [{ res: WOOD, base: 3 }, { res: ARCANE, base: 2 }],
   martial_arena: [{ res: WOOD, base: 3 }, { res: BEAST, base: 2 }],
   jade_pavilion: [{ res: WOOD, base: 3 }, { res: ["spirit_quartz", "spirit_quartz", "heaven_jade", "heaven_jade"], base: 1 }],
@@ -200,8 +200,10 @@ export function getBuildingUpgradeCost(buildingId: string, currentLevel: number)
   const step = 1 + ((target - 2) % 3);
   const resources: Partial<Record<ResourceKey, number>> = {};
   const herbs: Partial<Record<CropKey, number>> = {};
+  // Each band of three levels asks for more as well as for better (review: it topped out at 9 units).
+  const band = 1 + Math.floor((target - 2) / 3);
   (UPGRADE_MATERIALS[buildingId] ?? []).forEach((line) => {
-    const amount = line.base * step;
+    const amount = line.base * step * band;
     if (line.res) {
       const k = line.res[tier];
       resources[k] = (resources[k] ?? 0) + amount;

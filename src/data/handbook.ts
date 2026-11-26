@@ -30,7 +30,7 @@ export const HANDBOOK: HandbookChapter[] = [
     sections: [
       {
         paras: [
-          "Everything grows from two things: **Qi** (your cultivation, which raises your realm) and **Spirit Stones** (the money that builds your sect and buys almost everything). Both trickle in every second, even while the game is closed (up to 8 hours away).",
+          "Everything grows from two things: **Qi** (your cultivation, which raises your realm) and **Spirit Stones** (the money that builds your sect and buys almost everything). Both trickle in every second, even while the game is closed (up to 12 hours away).",
         ],
       },
       {
@@ -300,7 +300,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "You recover 5% health between fights. **Pack food**: auto-eat uses dishes below your threshold. Without food, you fall back when health runs low and the hunt stops.",
           "Killing 100 and 1,000 of a creature adds damage against it and reveals its lore.",
           "**A hunting companion**: one companion can hunt beside you (the companion row under your food). Each brings two effects of their own: Vanguards fight with you, Tacticians find openings and slow the foe, Supports mend, shield and stretch your food, and every one adds a second gift from their signature skill (a bane of one kind of creature, a style they fight in step with, spoils, XP…). The row shows what they change in your hunt (kills and XP per hour, how long you last). Their effects grow with their level, which rises as they hunt with you, and your bond. Guardian and grove duels take your hunting companion too (campaigns use your party). A companion away on a mission or expedition can't hunt meanwhile.",
-          "Each creature's sheet shows its drops with their chances, kills and XP per hour, and an **idle badge**: **Safe to idle** (lasts 8 hours or more on your health and Auto-eat food), **Risky** (1–8 hours) or **Won't last** (under an hour). Turn on Auto-eat so your food counts.",
+          "Each creature's sheet shows its drops with their chances, kills and XP per hour, and an **idle badge**: **Safe to idle** (lasts 12 hours or more on your health and Auto-eat food), **Risky** (1–12 hours) or **Won't last** (under an hour). Turn on Auto-eat so your food counts.",
         ],
       },
       {
@@ -318,6 +318,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "**Every item wears its rarity as a frame**: plain for Common, then jade (Spirit), blue (Earth), violet (Heaven), crimson (Immortal) and shimmering gold (Legendary); Heaven and up glow. Materials, herbs, pills, talismans, dishes and tools take theirs from how rare and advanced they are; the item's sheet names it.",
           "Wearing pieces from **one zone’s line** gives set bonuses at 2, 4 and 6 pieces.",
           "**Temper** to +10 (+12% stats per level), **re-forge** for better rolls or rarity, **salvage** spare pieces into Refining Essence.",
+          "A piece that comes out **Immortal** (forged, dropped, or re-forged up to it) is a **masterwork**: it takes a name of its own and a line of lore, and the forge announces it. Guardians' legendaries keep their own names.",
           "A weapon of another style works at only 25% of its attack.",
         ],
       },
@@ -373,6 +374,9 @@ export const HANDBOOK: HandbookChapter[] = [
           "**One activity at a time** (hunting shares the slot), running offline too.",
           "Every craft has a **main spot in each of the world's 14 regions** (the hunting grounds of World › Hunt), and the land decides the rest: the Cold-Iron Caverns are thick with ore but grow no trees, the Sea of Clouds teems with fish but holds little stone, and the Unwritten Edge has barely been written at all. A region can have up to three spots for a craft, opening a few levels apart. Deeper regions need both skill level and realm; each region's page says what its land holds.",
           "Six regions hide a **rare spot** (marked Hidden): it opens late in the region, works slowly and yields one treasure at a time, and that region's best weapons (or, for the Blood-Lotus Heart, the Bastion Pill) need it.",
+          "**Gatherer’s notes**: every region keeps three pieces of its lore, opened by **region mastery** (every spot’s mastery in the region, in any craft, added up: 5, 20 and 45). They show on the region’s panel and in the Archive Pavilion; the third is always a revelation.",
+          "Once per region, **something happens** while you gather there (after a little mastery): a short scene, often with a companion whose story belongs to that land. It brings a handful of what you were gathering, +15% skill XP for 30 minutes and, if she has joined you, a little affection.",
+          "A craft’s **overseer** shows in its scene: working beside you at the same spot, or alone while you are elsewhere.",
           "The extra spots' materials are wanted at home: a region's gems go into its jewellery, its extra woods into wards, greaves and boots, its beast parts into crowns, mantles and bracers, and its herbs and fish into dishes and pills of that level. All of them go into the region's specialty talisman.",
           "Every region has a **specialty**: a talisman written at the Talisman Desk from what all five crafts gather there (every spot) and the region's hunting trophy. Using one gives a strong buff for an hour; the first one you write of each kind adds a small bonus for good (14 to collect).",
           "Working one location builds its **mastery** (faster, more double drops).",
@@ -548,7 +552,7 @@ export const HANDBOOK: HandbookChapter[] = [
       {
         heading: "While you are away",
         items: [
-          "Stones, Qi, gathering, hunting, overseers, outposts, meditation and blessings keep running for **up to 8 hours**. Come back at least once every 8 hours to lose nothing.",
+          "Stones, Qi, gathering, hunting, overseers, outposts, meditation and blessings keep running for **up to 12 hours**. Come back at least once every 12 hours to lose nothing.",
           "Timed jobs, builds and travel finish no matter how long you are gone.",
         ],
       },

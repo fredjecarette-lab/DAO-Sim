@@ -22,6 +22,8 @@ import { artFor } from "../../data/artRegistry";
 import { ZONES } from "../../data/martial/zones";
 import { regionIndexOf } from "../../data/regions";
 import { REGION_GATHERING } from "../../data/skills/secondSpots";
+import { regionMastery, regionNotes } from "../../game/gatheringLore";
+import { personalize } from "../../game/playerName";
 import { Button, FilterChips, FoldToggle, EmptyState, InkIcon, ItemIcon, Panel, ProgressBar, CycleBar, ScrollHeader, ArtSeal, Seal, Stagger, cx } from "../ui";
 import { MetaLine, fmtSec } from "./skillUi";
 import { GatherStage } from "./GatherStage";
@@ -207,6 +209,42 @@ const HANDS_ON_LABEL: Record<GatheringSkillId, string> = {
   hunting: "Set the snares yourself",
 };
 
+/**
+ * A region's Gatherer's notes: three pieces of its lore that open as you master its spots (every craft counts),
+ * the way the Bestiary opens a creature's lore with kills.
+ */
+const GathererNotes: React.FC<{ game: GameState; zi: number }> = ({ game, zi }) => {
+  const notes = regionNotes(game, zi);
+  if (!notes.length) return null;
+  const have = regionMastery(game, zi);
+  const open = notes.filter((n) => n.open).length;
+  return (
+    <div className="mb-3 rounded-md border border-[color:var(--thread)] bg-paper-4/60 px-3 py-2">
+      <div className="flex items-baseline justify-between gap-2">
+        <span className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-gold">Gatherer’s notes</span>
+        <span className="text-[11px] tabular-nums text-ink-3">{open}/{notes.length}</span>
+      </div>
+      <ul className="mt-1 space-y-1.5">
+        {notes.map(({ note, open: isOpen, need }, i) => (
+          <li key={i} className="text-[12px] leading-snug">
+            {isOpen ? (
+              <>
+                <span className="font-bold text-ink">{note.title}.</span> <span className="text-ink-2">{personalize(note.text)}</span>
+              </>
+            ) : (
+              <span className="flex items-center gap-1.5 text-ink-3">
+                <InkIcon name="lock" size={11} />
+                Region mastery {Math.min(have, need)}/{need}
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+      {open < notes.length && <p className="mt-1.5 text-[11px] leading-snug text-ink-3">Mastery at any spot here, in any craft, counts.</p>}
+    </div>
+  );
+};
+
 export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions, onPlayLive, onOpenSkill, heroPortrait, onShowTools }) => {
   const def = SKILL_DEFS[skill];
   // Re-sync the smooth progress bar with the game when the app comes back to the foreground.
@@ -246,6 +284,11 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
   if (tab === "overseer") return <OverseerTab game={game} skill={skill} actions={actions} />;
 
   const speedOf = (node: GatheringNodeDef) => gatherSpeedBreakdown(game, skill, node.id, rates.gatherSpeedMult, rates.lifeBonuses);
+  // This craft's overseer, shown working in the scene (beside you at the same spot, or alone while you are elsewhere).
+  const overseerSlot = game.lifeSkills.overseers?.[skill];
+  const overseer = overseerSlot ? game.companions.find((c) => c.id === overseerSlot.companionId && c.recruited) ?? null : null;
+  const overseerNode = overseerSlot ? nodes.find((n) => n.id === overseerSlot.nodeId) ?? null : null;
+  const overseerFigure = overseer ? artFor("figures/companions", overseer.id) : undefined;
   const active = activeNode ? speedOf(activeNode) : null;
   const activeMs = activeNode && active ? Math.max(600, activeNode.durationMs / active.mult) : 0;
   // Where the current action stands, read when the bar mounts (it then runs on its own).
@@ -327,6 +370,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
             heroPortrait={heroPortrait}
             backdrop={artFor("zones", ZONES[regionIndexOf(activeNode)]?.id ?? "")}
             region={ZONES[regionIndexOf(activeNode)]?.id}
+            worker={overseer && overseerFigure && overseerNode?.id === activeNode.id ? { figure: overseerFigure, name: overseer.name, alone: false } : undefined}
           />
           <div className="flex items-center gap-3">
             {/* The scene above shows what you gather; no icon repeating it here. */}
@@ -362,6 +406,27 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
           <p className="mt-1.5 text-center text-[11px] text-ink-3">
             Gather by your own hand: done well, it brings in {SKILL_TUNING.liveBaseActions}–
             {SKILL_TUNING.liveBaseActions + SKILL_TUNING.liveQualityActions} rounds of gathering at once.
+          </p>
+        </Panel>
+      ) : overseer && overseerNode && overseerFigure && overseerSlot ? (
+        <Panel animate>
+          <GatherStage
+            className="mb-3"
+            game={game}
+            node={overseerNode}
+            actionMs={Math.max(600, overseerNode.durationMs / (speedOf(overseerNode).mult * overseerSpeed(overseer.level)))}
+            elapsedMs={overseerSlot.progressMs}
+            backdrop={artFor("zones", ZONES[regionIndexOf(overseerNode)]?.id ?? "")}
+            region={ZONES[regionIndexOf(overseerNode)]?.id}
+            worker={{ figure: overseerFigure, name: overseer.name, alone: true }}
+          />
+          <div className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-gold">Overseer</div>
+          <div className="truncate text-[15px] font-bold leading-tight text-ink">
+            {overseer.name} · {nodeItemName(overseerNode)}
+          </div>
+          <p className="text-[11.5px] leading-snug text-ink-3">
+            {overseer.name} works {overseerNode.name} for the sect while you are elsewhere
+            {otherActive ? (otherActive === "hunt" ? " (you are out hunting)" : " (you are gathering somewhere else)") : ""}. Pick a material below to work beside them or on your own.
           </p>
         </Panel>
       ) : (
@@ -475,6 +540,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
               <div className="anim-unroll mt-2">
                 <PlaceBanner src={artFor("zones", zone.id)} className="mb-2 h-[110px] w-full" />
                 {REGION_GATHERING[zi]?.lore && <p className="mb-2.5 text-[12px] italic leading-snug text-ink-2">{REGION_GATHERING[zi].lore}</p>}
+                <GathererNotes game={game} zi={zi} />
                 <ul className="divide-y divide-[color:var(--hairline)]">{list.map(renderNode)}</ul>
                 <GatheredHere zi={zi} exclude={skill} title="Also in this region" game={game} onOpenSkill={onOpenSkill} />
               </div>

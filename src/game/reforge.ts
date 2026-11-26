@@ -3,6 +3,7 @@
 // tier, so old gear is cheap to perfect and endgame gear stays a long-term project.
 
 import type { GameState, GearInstance, GearRarity, ResourceKey } from "../types/game";
+import { asMasterwork } from "../data/masterworks";
 import { FORGE_RECIPES, RARITY_MULT, rollAffixes } from "../data/craftingData";
 import { ZONES } from "../data/martial/zones";
 import { MARTIAL_TUNING as MT } from "../data/martial/tuning";
@@ -128,7 +129,9 @@ export function upgradeGear(state: GameState, uid: string): GameState {
   const next = pay(state, cost);
   return {
     ...next,
-    inventoryGear: next.inventoryGear.map((x) => (x.uid === uid ? { ...x, rarity: to, stats, affixes } : x)),
+    // Raised to Immortal, it becomes a masterwork with a name of its own (data/masterworks.ts).
+    inventoryGear: next.inventoryGear.map((x) => (x.uid === uid ? asMasterwork({ ...x, rarity: to, stats, affixes }) : x)),
     log: logLine(state, `Re-forged ${g.name} into ${to} quality!`),
+    ...(to === "Immortal" && !g.legendary && !state.pendingMoment ? { pendingMoment: { kind: "masterwork" as const, gearUid: uid } } : {}),
   };
 }

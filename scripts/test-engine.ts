@@ -32,6 +32,9 @@ import { REALM_TARGETS, PILLS } from "../src/data/gameData";
 import { GATHERING_NODES, FORGE_RECIPES } from "../src/data/craftingData";
 import { DISHES } from "../src/data/skills/recipes";
 import { EXTRA_MATERIALS } from "../src/data/skills/secondSpots";
+import { GATHERER_NOTES, GATHERING_MOMENTS } from "../src/data/gatheringLore";
+import { regionNotes, resolveMoment, rollGatheringMoment } from "../src/game/gatheringLore";
+import { asMasterwork, masterworkOf } from "../src/data/masterworks";
 import { regionIndexOf } from "../src/data/regions";
 import {
   ENDING_FLAGS,
@@ -1196,6 +1199,39 @@ test("every region has its main spot per craft, extras by its land, and each ext
     assert.ok(Math.min(...lv) >= opens - 6, `${e.material.key} is needed at Lv.${Math.min(...lv)}, opens at Lv.${opens}`);
     assert.ok(GATHERING_NODES.some((n) => n.primaryDrop.key === e.material.key), `${e.material.key} has a spot`);
   }
+});
+
+test("gatherer's notes open with region mastery, and each region's moment happens once and pays", () => {
+  assert.equal(GATHERER_NOTES.length, 14);
+  assert.ok(GATHERER_NOTES.every((r) => r.length === 3));
+  assert.equal(GATHERING_MOMENTS.length, 14);
+  const s0 = defaultState();
+  for (const m of GATHERING_MOMENTS) if (m.companionId) assert.ok(s0.companions.some((c) => c.id === m.companionId), `${m.companionId} exists`);
+  assert.equal(regionNotes(s0, 0).filter((n) => n.open).length, 0);
+  // One spot mastered to the top (mastery 20 = 19 above 1) opens the first note only.
+  const s1 = { ...s0, lifeSkills: { ...s0.lifeSkills, mastery: { ...s0.lifeSkills.mastery, mine_copper: 1e9 } } };
+  assert.deepEqual(regionNotes(s1, 0).map((n) => n.open), [true, false, false]);
+  const node = GATHERING_NODES.find((n) => n.id === "mine_copper")!;
+  const rolled = rollGatheringMoment(s1, node, 10, () => 0);
+  assert.deepEqual(rolled.pendingMoment, { kind: "gather", region: 0, nodeId: "mine_copper" });
+  const before = rolled.resources.copper_ore ?? 0;
+  const done = resolveMoment(rolled);
+  assert.equal(done.pendingMoment, undefined);
+  assert.deepEqual(done.gatherMomentsSeen, [0]);
+  assert.equal(done.resources.copper_ore, before + 5);
+  assert.ok(done.lifeSkills.buffs.some((b) => b.itemId === "moment_0"));
+  // Never twice.
+  assert.equal(rollGatheringMoment(done, node, 10, () => 0).pendingMoment, undefined);
+});
+
+test("an Immortal piece is a masterwork with a stable name and lore; legendaries and lesser pieces are not", () => {
+  const r = FORGE_RECIPES.find((x) => x.id === "line_bamboo_hollows_weapon_blade")!;
+  const g = createGearInstance(r, "Immortal");
+  assert.ok(g.masterLore && g.baseName === r.name && g.name !== r.name);
+  assert.deepEqual(masterworkOf(g), { name: g.name, lore: g.masterLore });
+  assert.equal(createGearInstance(r, "Heaven").masterLore, undefined);
+  const leg = FORGE_RECIPES.find((x) => x.legendary)!;
+  assert.equal(asMasterwork({ ...createGearInstance(leg, "Legendary"), rarity: "Immortal" }).masterLore, undefined);
 });
 
 // ----------------------------------------------------------------------------- report

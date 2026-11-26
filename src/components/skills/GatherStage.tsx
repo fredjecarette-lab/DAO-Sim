@@ -85,6 +85,9 @@ export interface GatherStageProps {
   backdrop?: string;
   /** The region (its weather drifts through the scene). */
   region?: string;
+  /** A companion working here too (the craft's overseer, in their painted cut-out); `alone`: they work it
+   *  in your place, while you are elsewhere. */
+  worker?: { figure: string; name: string; alone: boolean };
   className?: string;
 }
 
@@ -109,7 +112,7 @@ function useReducedMotion(): boolean {
 
 // ---------------------------------------------------------------------------------- the scene
 
-export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, elapsedMs, heroPortrait, backdrop, region, className }) => {
+export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, elapsedMs, heroPortrait, backdrop, region, worker, className }) => {
   const skill = node.skill;
   const key = node.primaryDrop.key;
   const reduced = useReducedMotion();
@@ -138,8 +141,9 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
   const picked = useRef(0);
 
   const [poseIdA, poseIdB] = POSES[skill];
-  const poseA = artFor("figures/gather", poseIdA);
-  const poseB = artFor("figures/gather", poseIdB);
+  // The painted poses are yours; an overseer working alone stands in their own cut-out instead.
+  const poseA = worker?.alone ? undefined : artFor("figures/gather", poseIdA);
+  const poseB = worker?.alone ? undefined : artFor("figures/gather", poseIdB);
   const paintedRod = skill === "fishing" && !!poseA;
 
   // Fishing with the painted poses: the line runs from the rod tip in whichever pose shows to the float,
@@ -440,6 +444,19 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
           </svg>
         )}
 
+        {/* The overseer working beside you (behind, a step back) */}
+        {worker && !worker.alone && (
+          <div
+            className="pointer-events-none absolute z-[1]"
+            style={{ left: skill === "fishing" || skill === "hunting" ? `calc(${HERO_LEFT[skill]} + 74px)` : `calc(${HERO_LEFT[skill]} - 58px)`, bottom: 14 }}
+          >
+            <div className="hs-shadow" style={{ width: 52 }} />
+            <div className="hs-idle" style={{ animationDelay: "-1.1s" }}>
+              <img src={worker.figure} alt={worker.name} decoding="async" className="object-contain object-bottom" style={{ height: 100, width: 80 }} />
+            </div>
+          </div>
+        )}
+
         {/* You */}
         <div className="absolute z-[2]" style={{ left: HERO_LEFT[skill], bottom: 8 }}>
           <div className="hs-shadow" style={{ width: 70 }} />
@@ -449,6 +466,10 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
                 <div className="relative" style={{ height: 124, width: 124 * 0.8 }}>
                   <img ref={(el) => void (rig.poseA = el)} src={poseA} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom" />
                   {poseB && <img ref={(el) => void (rig.poseB = el)} src={poseB} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom opacity-0" />}
+                </div>
+              ) : worker?.alone ? (
+                <div className="relative" style={{ height: 120, width: 120 * 0.8 }}>
+                  <img src={worker.figure} alt={worker.name} decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom" />
                 </div>
               ) : (
                 <div className="hs-vignette relative" style={{ width: 80, height: 112 }}>

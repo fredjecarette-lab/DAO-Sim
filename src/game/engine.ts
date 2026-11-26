@@ -318,8 +318,12 @@ function finishClassicJob(prev: GameState, job: TimedJob, focusNote: string): Ga
       log: appendLog(
         prev.log,
         prev.day,
-        `Forged [${item.rarity}] ${item.name} (+${item.stats.power} Power)${focusNote}!`
+        item.masterLore
+          ? `A masterwork: forged “${item.name}” (${item.baseName}, Immortal, +${item.stats.power} Power)${focusNote}!`
+          : `Forged [${item.rarity}] ${item.name} (+${item.stats.power} Power)${focusNote}!`
       ),
+      // A masterwork is shown as a moment of its own (MomentDialog).
+      ...(item.masterLore && !prev.pendingMoment ? { pendingMoment: { kind: "masterwork" as const, gearUid: item.uid } } : {}),
     };
   }
   if (job.station === "scribe") {

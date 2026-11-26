@@ -3,7 +3,7 @@ import { findDuelTarget, findMonster, getMartial } from "./game/martialEngine";
 import { SKILL_TUNING } from "./data/skills/tuning";
 import { CreatureArt } from "./components/world/HuntStage";
 import { gatherNodeId } from "./data/skills/state";
-import { BUILDINGS, CROPS, ENCOUNTERS, ORIGINS, REALMS, REALM_TARGETS, requestPersistentStorage, SAVE_STORAGE_KEY, TECHNIQUES, TRAITS, calculateEconomyRates, checkOptionRequirements, computeRomanceStage, defaultState, generateProactiveReachOut, generateSectPulseEvent, getAlignment, getCompanionArrivalInfo, getCompanionCourtingProfile, getCompanionRecruitSteps, getFlagDisplayName, getProtagonistPortraitUrl, getPublicFameTitle, PROTAGONIST_POSES, loadState, milestoneFlag, withFreshCompanionText, saveState, trimChatHistory } from "./data/gameData";
+import { BUILDINGS, CROPS, ENCOUNTERS, PILLS, ORIGINS, REALMS, REALM_TARGETS, requestPersistentStorage, SAVE_STORAGE_KEY, TECHNIQUES, TRAITS, calculateEconomyRates, checkOptionRequirements, computeRomanceStage, defaultState, generateProactiveReachOut, generateSectPulseEvent, getAlignment, getCompanionArrivalInfo, getCompanionCourtingProfile, getCompanionRecruitSteps, getFlagDisplayName, getProtagonistPortraitUrl, getPublicFameTitle, PROTAGONIST_POSES, loadState, milestoneFlag, withFreshCompanionText, saveState, trimChatHistory } from "./data/gameData";
 import { getBuildingStageArt } from "./data/buildingIllustrations";
 import { worldScreenArt } from "./components/world/art";
 import { buildLocalGatheringTurn } from "./data/companionsRoster";
@@ -17,7 +17,7 @@ import {
   resolveJointSceneCg,
   resolveMilestoneIllustration,
 } from "./data/companionIllustrations";
-import { GATHERING_NODES, RESOURCES, SECRET_GROVES } from "./data/craftingData";
+import { GATHERING_NODES, RESOURCES, SCROLL_RECIPES, SECRET_GROVES } from "./data/craftingData";
 import { CITIES, REALM_OUTPOSTS, SECT_HOME_TRAVEL_SEC, getLocationDisplayName } from "./data/worldData";
 import { ChatMessage, CombatState, Companion, CropKey, DialogueOption, DialogueTone, GameState, GatheringOccasion, JumpTarget, MilestoneSceneDef, PillKey, ResourceKey, ScrollKey, StoryDispatchEvent, TabId } from "./types/game";
 import { sound } from "./utils/sound";
@@ -130,6 +130,8 @@ import { ChapterCard } from "./components/story/ChapterCard";
 import { chapterArt, roman, sceneCompanions } from "./components/story/storyShared";
 import { EpilogueScene } from "./components/story/EpilogueScene";
 import { bondSceneDone } from "./ai/freeTalk";
+import { getCompanionPack } from "./data/companions";
+import { personalize } from "./game/playerName";
 
 
 /**
@@ -2630,7 +2632,7 @@ export default function App() {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            companion: comp,
+            companion: { ...comp, voice: personalize(getCompanionPack(comp.id)?.voice ?? "") },
             otherCompanions: otherComps,
             tone: option.tone,
             guidedBeat: {
@@ -2995,6 +2997,16 @@ export default function App() {
   };
 
   // --- Main Story Saga, Companion Bond Questlines & Pop-Up Dispatches ---
+  /** The extra spoils of a story scene (pills, herbs, seeds, materials, scrolls), named. */
+  const storyExtras = (bt: (typeof MAIN_STORY_CHAPTERS)[number]["beats"][number]): string =>
+    [
+      ...Object.entries(bt.rewardPills ?? {}).map(([k, n]) => `${n} ${PILLS.find((p) => p.key === k)?.name ?? k}`),
+      ...Object.entries(bt.rewardHerbs ?? {}).map(([k, n]) => `${n} ${CROPS[k as CropKey]?.name ?? k}`),
+      ...Object.entries(bt.rewardSeeds ?? {}).map(([k, n]) => `${n} ${CROPS[k as CropKey]?.name ?? k} seeds`),
+      ...Object.entries(bt.rewardResources ?? {}).map(([k, n]) => `${n} ${RESOURCES[k as ResourceKey]?.name ?? k}`),
+      ...Object.entries(bt.rewardScrolls ?? {}).map(([k, n]) => `${n} ${SCROLL_RECIPES.find((r) => r.key === k)?.name ?? k}`),
+    ].join(", ");
+
   const handleClaimStoryBeat = (choiceIndex?: number) => {
     const chapter = MAIN_STORY_CHAPTERS[game.storyChapterIndex];
     if (!chapter) return;
@@ -3057,9 +3069,10 @@ export default function App() {
         nextBeatIdx = 0;
       }
 
+      const extras = storyExtras(bt);
       const summaryMsg = chosen
-        ? `${bt.title}: ${chosen.outcomeText} (+${bt.rewardInsight} Dao Insight, +${bt.rewardStones} Stones)`
-        : `${bt.title}, written into your story. +${bt.rewardInsight} Dao Insight, +${bt.rewardStones} Stones.`;
+        ? `${bt.title}: ${chosen.outcomeText} (+${bt.rewardInsight} Dao Insight, +${bt.rewardStones} Stones${extras ? `, ${extras}` : ""})`
+        : `${bt.title}, written into your story. +${bt.rewardInsight} Dao Insight, +${bt.rewardStones} Stones${extras ? `, ${extras}` : ""}.`;
 
       queueRewardBurst("stones", bt.rewardStones, 0);
       queueRewardBurst("insight", bt.rewardInsight, 110);
@@ -3108,8 +3121,8 @@ export default function App() {
         protagonistName: game.protagonist.name,
         narrative: `${beat.narrator}\n\n${chosen.outcomeText}`,
         statLine: `+${beat.rewardInsight} Dao Insight · +${beat.rewardStones} Spirit Stones${
-          chosen.setFlag ? ` · Remembered: ${getFlagDisplayName(chosen.setFlag)}` : ""
-        }`,
+          storyExtras(beat) ? ` · ${storyExtras(beat)}` : ""
+        }${chosen.setFlag ? ` · Remembered: ${getFlagDisplayName(chosen.setFlag)}` : ""}`,
         sealText: isEnding
           ? `${getFlagDisplayName(chosen.setFlag!).replace(/^Ending: /, "")}, written`
           : isChapterEnd
@@ -4341,8 +4354,11 @@ export default function App() {
         onClose={() => setRootOpen(false)}
         onConfirm={(roots) => {
           deepActions.chooseRoots(roots);
+          setGame((prev) => ({ ...prev, rootRoll: undefined }));
           setRootOpen(false);
         }}
+        savedRoll={game.rootRoll}
+        onRoll={(roots) => setGame((prev) => ({ ...prev, rootRoll: roots }))}
       />
 
       <TutorialOverlay

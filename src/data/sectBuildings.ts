@@ -177,8 +177,8 @@ const BEAST: ResourceKey[] = ["beast_hide", "beast_hide", "beast_core", "dragon_
 /** Two material lines per building. Each line has one material per tier (Lv.2-4, 5-7, 8-10, 11+). */
 const UPGRADE_MATERIALS: Record<string, MatLine[]> = {
   spirit_vein: [{ res: ORE, base: 3 }, { res: ["spirit_quartz", "spirit_quartz", "runic_sand", "void_essence"], base: 1 }],
-  herb_terrace: [{ res: WOOD, base: 3 }, { herb: ["grass", "grass", "lotus", "lotus"], base: 2 }],
-  alchemy_hall: [{ res: ORE, base: 2 }, { herb: ["grass", "lotus", "orchid", "lotus"], base: 2 }],
+  herb_terrace: [{ res: WOOD, base: 3 }, { herb: ["grass", "lotus", "ginseng", "dewflower"], base: 2 }],
+  alchemy_hall: [{ res: ORE, base: 2 }, { herb: ["grass", "lotus", "orchid", "flameberry"], base: 2 }],
   scripture_tower: [{ res: WOOD, base: 3 }, { res: ARCANE, base: 2 }],
   martial_arena: [{ res: WOOD, base: 3 }, { res: BEAST, base: 2 }],
   jade_pavilion: [{ res: WOOD, base: 3 }, { res: ["spirit_quartz", "spirit_quartz", "heaven_jade", "heaven_jade"], base: 1 }],
@@ -200,8 +200,10 @@ export function getBuildingUpgradeCost(buildingId: string, currentLevel: number)
   const step = 1 + ((target - 2) % 3);
   const resources: Partial<Record<ResourceKey, number>> = {};
   const herbs: Partial<Record<CropKey, number>> = {};
+  // Each band of three levels asks for more as well as for better (review: it topped out at 9 units).
+  const band = 1 + Math.floor((target - 2) / 3);
   (UPGRADE_MATERIALS[buildingId] ?? []).forEach((line) => {
-    const amount = line.base * step;
+    const amount = line.base * step * band;
     if (line.res) {
       const k = line.res[tier];
       resources[k] = (resources[k] ?? 0) + amount;
@@ -527,6 +529,9 @@ const HALL_SIGNATURE_COMPANIONS: Record<string, { tierS: string[]; tierA: string
   },
 };
 
+/** Bounds on what Hall Masters add: companion levels counted, the summed Qi bonus and stones per second. */
+export const HALL_MASTER_CAPS = { levelTerm: 20, qiPct: 150, stonesPerSec: 12 };
+
 export function getCompanionHallFit(
   companion: Companion,
   buildingId: string,
@@ -559,7 +564,8 @@ export function getCompanionHallFit(
       : Math.max(companion.affection, companion.trust);
   const scale =
     tierMult *
-    (1 + Math.max(0, companion.level - 1) * 0.14 + bondStat * 0.005) *
+    // Companion levels count up to a point (review: levels have no cap, so the hall bonus ran to ×23).
+    (1 + Math.min(HALL_MASTER_CAPS.levelTerm, Math.max(0, companion.level - 1)) * 0.14 + bondStat * 0.005) *
     (1 + Math.max(0, buildingLevel - 1) * 0.06);
 
   // Ordered by Sovereign Decree gives +20% raw Hall output; Asked Kindly grants extra Harmonious Qi
@@ -679,8 +685,8 @@ export function computeAllHallMasterBonuses(state: GameState): {
   }
 
   return {
-    qiMult: 1 + totalQiPct / 100,
-    stonesPerSec: totalStones,
+    qiMult: 1 + Math.min(HALL_MASTER_CAPS.qiPct, totalQiPct) / 100,
+    stonesPerSec: Math.min(HALL_MASTER_CAPS.stonesPerSec, totalStones),
     powerBonus: totalPower,
     growSpeedBonus: Math.min(0.35, totalGrowPct / 100),
     gatherSpeedBonus: totalGatherPct / 100,

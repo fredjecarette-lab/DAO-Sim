@@ -279,7 +279,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
               {rStatus === "allied" && <Tag tone="jade">Allied</Tag>}
               {rStatus === "destroyed" && <Tag tone="vermilion">Ruins</Tag>}
               {questDef && !courtP.pact && (
-                <Tag tone="violet">{questStage >= 3 ? "Sworn to you" : `Quest ${questStage}/3`}</Tag>
+                <Tag tone="violet">{questStage >= 3 ? "Sworn to you" : `Tale ${["I", "II", "III"][Math.min(2, questStage)]} of III`}</Tag>
               )}
               {courtP.wed ? <Tag tone="vermilion">Wed · you rule</Tag> : courtP.pact ? <Tag tone="jade">Pact bound</Tag> : null}
               {localsLeft > 0 && <Tag>{localsLeft} to recruit</Tag>}
@@ -315,7 +315,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
             </p>
             <div className="mt-2 grid grid-cols-2 gap-2">
               <Button variant="ghost" size="sm" onClick={() => onVisitDomain(rulerComp.id)}>
-                {questDef && questStage < 3 ? `Talk · quest ${questStage}/3` : `Talk to ${shortName(rulerComp.name)}`}
+                {questDef && questStage < 3 ? `Talk · her tale, ${questStage}/3` : `Talk to ${shortName(rulerComp.name)}`}
               </Button>
               <Button
                 variant="jade"

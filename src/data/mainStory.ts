@@ -382,7 +382,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
             infamy: 8,
             setFlag: "hua_qian_bound",
             outcomeText:
-              "'Kill for me and no one will ever sell you again.' She laughs, then realises you mean it. From that night on, your enemies begin to die in their sleep.",
+              "‘Kill for me and no one will ever sell you again.’ She laughs, then realises you mean it. From that night on, your enemies begin to die in their sleep.",
           },
           {
             label: "[Fated Villain] Pay her double to report you dead",
@@ -533,7 +533,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
             infamy: 10,
             setFlag: "mirror_claimed",
             outcomeText:
-              "'Four coppers,' you say. The room laughs at the eccentric guest, then stops, as the rust falls away in your hands and Fang Yi turns the colour of ash.",
+              "‘Four coppers,’ you say. The room laughs at the eccentric guest, then stops, as the rust falls away in your hands and Fang Yi turns the colour of ash.",
           },
           {
             label: "[Fated Villain] Let him buy it, after you swap it for a fake",
@@ -1222,10 +1222,9 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         title: "The Void Tribulation",
         narrator:
           "The Void Tribulation comes for you while the Abyss is still smoking, and it is the first one Heaven has bothered to write in person. Nine strokes of lightning fall, and each is a sentence: your crimes, your name, your end. Through the storm you glimpse Cardinal Yin's crack in the sky closing, and beyond it a citadel of white jade floating over the clouds: the Upper Realm, where an old man has been buying years with other people's stories. Mei Ying and Shu Yao guard your seclusion door and let no one through, Heaven included.",
-        objectiveLabel: "Reach Void Tribulation and overcome 2 Heart Demons",
+        objectiveLabel: "Reach Void Tribulation",
         objectiveType: "realm",
         target: 8,
-        also: [{ objectiveType: "heart_demons", target: 2 }],
         rewardInsight: 3,
         rewardStones: 3500,
         rewardScrolls: { breakTalisman: 2 },
@@ -1576,7 +1575,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
             fame: 22,
             setFlag: "chiyue_pact_free",
             outcomeText:
-              "'Fool,' she says, almost fondly. “I made the same promise once.” She opens the road. Chi Lian takes her grandmother's hand for the first time in three centuries.",
+              "“Fool,” she says, almost fondly. “I made the same promise once.” She opens the road. Chi Lian takes her grandmother's hand for the first time in three centuries.",
           },
           {
             label: "[Heavenly Demon] Promise her a share of the Scribe's remains",
@@ -1723,11 +1722,10 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch12_b2",
         title: "Your Book",
         narrator:
-          "On a lectern at the centre of the library lies a book with a scraped cover. Inside, the first page is blank; the last page is fresh, the ink still wet: “And the villain, having come at last to the Pen's door, fell there, and was written.” Your final Heart Demon rises out of the paper wearing every face you have defeated, then your own old face, then young Cang's with the torch. It asks whether you are certain you are not the villain. You answer it.",
-        objectiveLabel: "Overcome 3 Heart Demons and reach True Immortal, Layer 6",
-        objectiveType: "heart_demons",
-        target: 3,
-        also: [{ objectiveType: "layer", target: 114 }],
+          "On a lectern at the centre of the library lies a book with a scraped cover. Inside, the first page is blank; the last page is fresh, the ink still wet: “And the villain, having come at last to the Pen's door, fell there, and was written.” A Heart Demon that belongs to no threshold rises out of the paper wearing every face you have defeated, then your own old face, then young Cang's with the torch. It asks whether you are certain you are not the villain. You answer it.",
+        objectiveLabel: "Reach True Immortal, Layer 6",
+        objectiveType: "layer",
+        target: 114,
         rewardInsight: 3,
         rewardStones: 11000,
         rewardPills: { purifyPill: 2, daoFruitPill: 1 },

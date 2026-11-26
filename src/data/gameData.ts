@@ -338,6 +338,11 @@ export function getProtagonistPortraitUrl(
   return costume.posePortraits?.[validPose] ?? costume.portraitUrl;
 }
 
+/** Extra Affection (Brotherhood) per gift from the Inner Pavilion: +1 every three levels. */
+export function pavilionGiftBonus(state: Pick<GameState, "buildings">): number {
+  return Math.floor((state.buildings.jade_pavilion ?? 0) / 3);
+}
+
 export function isCostumeEligible(costumeId: string, state: GameState): boolean {
   if (costumeId === "novice_jade") return true;
   if (costumeId.startsWith("wardrobe_")) return wardrobeEligible(costumeId, state);
@@ -644,7 +649,7 @@ const BASE_PILLS: Omit<PillDef, "xp">[] = [
   {
     key: "qiPill",
     name: "Spirit Qi Pill",
-    desc: "Condensed spirit grass. Gives 45% of the realm's Qi (max 90 min of idle Qi); heals 45% HP in battle. Toxicity 6.",
+    desc: "Condensed spirit grass. Gives up to 90 min of idle Qi at once (never more than 45% of the realm); heals 45% HP in battle. Toxicity 6.",
     recipe: { grass: 2 },
     minAlchemyLevel: 0,
     reqSkillLevel: 1,
@@ -662,7 +667,7 @@ const BASE_PILLS: Omit<PillDef, "xp">[] = [
   {
     key: "demonPill",
     name: "Blood-Marrow Pill",
-    desc: "Bone marrow and blood orchid boiled black. Gives 85% of the realm's Qi (max 170 min of idle Qi); +5 Demon. Toxicity 14.",
+    desc: "Bone marrow and blood orchid boiled black. Gives up to 170 min of idle Qi at once (never more than 85% of the realm); +5 Demon. Toxicity 14.",
     recipe: { orchid: 1, grass: 1 },
     minAlchemyLevel: 0,
     reqSkillLevel: 1,
@@ -689,7 +694,7 @@ const BASE_PILLS: Omit<PillDef, "xp">[] = [
   {
     key: "tribulationPill",
     name: "Heaven-Defying Pill",
-    desc: "Brewed to defy heaven's lightning. +50% on your next breakthrough and 20% of the realm's Qi (max 40 min idle). Toxicity 16.",
+    desc: "Brewed to defy heaven's lightning. +50% on your next breakthrough and up to 40 min of idle Qi (never more than 20% of the realm). Toxicity 16.",
     recipe: { lotus: 2, orchid: 1, grass: 2 },
     minAlchemyLevel: 3,
     reqSkillLevel: 12,
@@ -721,7 +726,7 @@ const BASE_PILLS: Omit<PillDef, "xp">[] = [
   {
     key: "ginsengPill",
     name: "Thousand-Year Ginseng Pill",
-    desc: "A thousand years of ginseng in one pill. Gives 60% of the realm's Qi (max 2 h of idle Qi) and +8% next breakthrough. Toxicity 10.",
+    desc: "A thousand years of ginseng in one pill. Gives up to 2 h of idle Qi at once (never more than 60% of the realm) and +8% next breakthrough. Toxicity 10.",
     recipe: { lotus: 1 },
     materials: { spirit_ginseng: 2 },
     minAlchemyLevel: 2,
@@ -765,7 +770,7 @@ const BASE_PILLS: Omit<PillDef, "xp">[] = [
   {
     key: "bloodvineElixir",
     name: "Nether Bloodvine Elixir",
-    desc: "Bloodvine and a fiend's core, drunk hot. Gives 100% of the realm's Qi (max 200 min of idle Qi); +6 Demon. Toxicity 18.",
+    desc: "Bloodvine and a fiend's core, drunk hot. Gives up to 200 min of idle Qi at once (never more than 100% of the realm); +6 Demon. Toxicity 18.",
     recipe: { orchid: 2 },
     materials: { bloodvine: 2, demon_core: 1 },
     minAlchemyLevel: 5,
@@ -889,7 +894,7 @@ const BASE_PILLS: Omit<PillDef, "xp">[] = [
   {
     key: "pantaoPill",
     name: "Peach of Immortality Pill",
-    desc: "A peach of immortality folded around Kun fry and nine-leaf grass. Heals injuries, gives 60% of the realm's Qi and +40% on your next breakthrough. Toxicity 12.",
+    desc: "A peach of immortality folded around Kun fry and nine-leaf grass. Heals injuries, gives up to 2 h of idle Qi at once (never more than 60% of the realm) and +40% on your next breakthrough. Toxicity 12.",
     recipe: { pantao: 1, lotus: 2 },
     materials: { nine_leaf_grass: 1, lingxiao_vine: 1, kun_fry: 1 },
     minAlchemyLevel: 7,
@@ -1747,7 +1752,7 @@ export function createDailyQuests(day = 1): DailyQuest[] {
     {
       id: "q_expedition",
       title: "Sect Vanguard Authority",
-      desc: "Complete a training mission, secret grove, or realm raid.",
+      desc: "Finish a quick patrol, a Secret Grove duel or a campaign battle.",
       action: "combat",
       target: 1,
       progress: 0,
@@ -1759,7 +1764,7 @@ export function createDailyQuests(day = 1): DailyQuest[] {
     {
       id: "q_gather",
       title: "Nine-Peaks Resource Stockpile",
-      desc: "Complete 6 resource gathering cycles in Mining, Logging, or Hunting.",
+      desc: "Complete 6 gathering cycles in Mining, Woodcutting or Hunting.",
       action: "gather",
       target: 6,
       progress: 0,
@@ -1843,7 +1848,7 @@ export function createDailyQuests(day = 1): DailyQuest[] {
     {
       id: "q_combat_double",
       title: "Pacify the Outer Ridges",
-      desc: "Triumph in 2 martial expeditions, Secret Groves, or Realm battles.",
+      desc: "Defeat 2 foes on the hunt, in a Secret Grove or on campaign.",
       action: "combat",
       target: 2,
       progress: 0,
@@ -2708,7 +2713,9 @@ export function calculateEconomyRates(state: GameState) {
 
   const totalAffection = state.companions.reduce((acc, c) => acc + c.affection, 0);
   const harmonyBonus =
-    tech.id === "taiyi_harmony" ? 1 + totalAffection * 0.004 : 1 + jadePavilionLvl * 0.08;
+    // The Inner Pavilion's aura adds to the Taiyi method instead of being replaced by it (review: for Taiyi
+    // users, every Pavilion level did nothing).
+    1 + jadePavilionLvl * 0.08 + (tech.id === "taiyi_harmony" ? totalAffection * 0.004 : 0);
 
   const formalRankCounts = state.companions.reduce(
     (acc, c) => {

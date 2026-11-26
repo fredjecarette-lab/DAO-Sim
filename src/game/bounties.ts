@@ -9,7 +9,7 @@
 import type { GameState } from "../types/game";
 import { BOUNTY_POOL, type BountyDraft } from "../data/bounties";
 import { FORGE_RECIPES, RESOURCES } from "../data/craftingData";
-import { CROPS, PILLS, REALMS } from "../data/gameData";
+import { CROPS, PILLS, REALMS, calculateEconomyRates } from "../data/gameData";
 import { DISHES } from "../data/skills/recipes";
 import { findMonster, getMartial, zoneUnlocked } from "./martialEngine";
 import { dateKey } from "./socialClock";
@@ -86,12 +86,25 @@ export function bountyProgress(state: GameState, slot: ActiveBounty): { done: nu
   return { done: Math.min(done, need), need, ready: done >= need };
 }
 
-export function bountyReward(b: BountyDraft): { stones: number; renown: number } {
+export const BOUNTY_TUNING = { incomeMinutes: 25, insightEvery: 5, giverAffection: 3 };
+
+/** What a bounty pays: stones worth about 25 minutes of your passive income (never less than the old flat
+ *  price, so it stays worth doing late on; review: it shrank to a minute or two), Renown, a Dao Insight on
+ *  every fifth one, and Affection with the companion who asked. */
+export function bountyReward(
+  b: BountyDraft,
+  state?: Pick<GameState, "bounties"> & Parameters<typeof calculateEconomyRates>[0]
+): { stones: number; renown: number; insight: number; affection: number } {
   const tier = b.minRealm + 1;
   const kindMult = b.kind === "slay" ? 1 : b.kind === "gather" ? 1 : b.kind === "craft" ? 1.35 : 1.2;
+  const flat = (40 + 22 * Math.pow(tier, 1.8)) * kindMult;
+  const income = state ? calculateEconomyRates(state).stonesPerSec * 60 * BOUNTY_TUNING.incomeMinutes * kindMult : 0;
+  const done = state?.bounties?.completed ?? 0;
   return {
-    stones: Math.round((40 + 22 * Math.pow(tier, 1.8)) * kindMult / 5) * 5,
+    stones: Math.round(Math.max(flat, income) / 5) * 5,
     renown: 2 + b.minRealm * 2,
+    insight: (done + 1) % BOUNTY_TUNING.insightEvery === 0 ? 1 : 0,
+    affection: b.giver !== "sect" ? BOUNTY_TUNING.giverAffection : 0,
   };
 }
 
@@ -158,10 +171,14 @@ export function claimBounty(state: GameState, index: number, now = Date.now()): 
       next.inventoryGear = next.inventoryGear.filter((g) => !give.has(g.uid));
     }
   }
-  const reward = bountyReward(b);
+  const reward = bountyReward(b, state);
   next = {
     ...next,
     stones: next.stones + reward.stones,
+    insightPoints: next.insightPoints + reward.insight,
+    companions: reward.affection
+      ? next.companions.map((c) => (c.id === b.giver && c.recruited ? { ...c, affection: Math.min(100, c.affection + reward.affection) } : c))
+      : next.companions,
     fame: { ...next.fame, renown: next.fame.renown + reward.renown },
     bounties: {
       ...bs,

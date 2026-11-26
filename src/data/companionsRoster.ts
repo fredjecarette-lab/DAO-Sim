@@ -110,7 +110,7 @@ function baseCompanionRoster(): Companion[] {
           title: "1. Sanctuary at the Mountain Gate",
           desc: "Lin Yue waits softly beneath the gate lanterns, clutching a bruised wrist after fleeing her brother's arrogant rivals.",
           dialogueLine:
-            "Stepping out to meet her calmly: 'You may rest inside Cloudpeak Sect. Tell me who dared pursue you up my mountain.'",
+            "Stepping out to meet her calmly: ‘You may rest inside Cloudpeak Sect. Tell me who dared pursue you up my mountain.’",
           replyLine:
             "*She blinks up in stunned relief, lowering her veil.* 'You'd truly shelter an outer stranger without asking for tribute first? Thank you, Senior Brother...'",
           innerThought: "Everyone warned me sect prodigies were cold, yet his voice feels safer than home.",
@@ -121,7 +121,7 @@ function baseCompanionRoster(): Companion[] {
           reqHerbs: { grass: 1 },
           reqStones: 15,
           dialogueLine:
-            "Pouring steaming Spirit Grass tea: 'Take this courtyard room beside the herb terraces. Stay, and cultivate beside me.'",
+            "Pouring steaming Spirit Grass tea: ‘Take this courtyard room beside the herb terraces. Stay, and cultivate beside me.’",
           replyLine:
             "*Her cheeks tint warm pink as she clasps the jade token with both hands.* 'I'll mend every wound you suffer. Just don't abandon me like the others.'",
           innerThought: "From this night forward, my Gentle Dew meridian belongs to his pavilion alone.",
@@ -180,7 +180,7 @@ function baseCompanionRoster(): Companion[] {
           desc: "Provide Crimson travelling funds (or Blood Orchid essence) to bring her Velvet Nightmare arts into your sect.",
           reqStones: 25,
           dialogueLine:
-            "Tossing her a pouch of Spirit Stones: 'Settle into the east courtyard and keep your eyes on every hypocrite elder.'",
+            "Tossing her a pouch of Spirit Stones: ‘Settle into the east courtyard and keep your eyes on every hypocrite elder.’",
           replyLine:
             "*She catches the stones and leans close enough for spiced wine to brush your lips.* 'Consider every secret in the Nine Provinces yours by dawn~'",
           innerThought: "Let's see how deliciously wicked this 'saint' really becomes.",
@@ -229,9 +229,9 @@ function baseCompanionRoster(): Companion[] {
           title: "1. Frost Sword Inspection",
           desc: "Su Qingxue arrives from Azure Peak to inspect your newly raised Scripture Tower, frost sword resting on her palm.",
           dialogueLine:
-            "Inviting her inside calmly: 'Examine my scriptures as long as you wish, Saintess. A true Dao fears no scrutiny.'",
+            "Inviting her inside calmly: ‘Examine my scriptures as long as you wish, Saintess. A true Dao fears no scrutiny.’",
           replyLine:
-            "*Her frost-blue eyes narrow thoughtfully as she lowers her hilt an inch.* 'Most outer prodigies stammer before me. Very well. Prove your foundation matches your composure.'",
+            "*Her frost-blue eyes narrow thoughtfully as she lowers her hilt an inch.* ‘Most outer prodigies stammer before me. Very well. Prove your foundation matches your composure.’",
           innerThought: "He didn't hide a single scroll... Why does his calm gaze unsettle me more than any blade?",
         },
         {
@@ -241,7 +241,7 @@ function baseCompanionRoster(): Companion[] {
           dialogueLine:
             "Extending an engraved jade sect waist-tally: 'Trade Azure Peak's stale lectures for a seat beside my sword pavilion.'",
           replyLine:
-            "*Her fingers brush yours cleanly as she accepts the cold jade.* 'Do not mistake my staying for blind trust... I will be watching every move you make.'",
+            "*Her fingers brush yours cleanly as she accepts the cold jade.* ‘Do not mistake my staying for blind trust... I will be watching every move you make.’",
           innerThought: "And yet, why am I reluctant to leave his side already?",
         },
       ],
@@ -287,9 +287,9 @@ function baseCompanionRoster(): Companion[] {
           title: "1. Scent of the Nine-Tripod Flame",
           desc: "Drawn by rising pill aroma, elder apothecary Shen Lian visits your courtyard carrying jade reagent vials.",
           dialogueLine:
-            "Bowing respectfully yet stepping close: 'My cauldron awaits a true Grand Alchemist, Elder Shen. Stay and refine beside me.'",
+            "Bowing respectfully yet stepping close: ‘My cauldron awaits a true Grand Alchemist, Elder Shen. Stay and refine beside me.’",
           replyLine:
-            "*A warm flush touches her cheek near the brazier light.* 'Bold invitation... Most disciples fear my dual-essence formulas.'",
+            "*A warm flush touches her cheek near the brazier light.* ‘Bold invitation... Most disciples fear my dual-essence formulas.’",
           innerThought: "Sixty years alone by cold furnaces, and his steady gaze already warms my pulse.",
         },
         {
@@ -298,9 +298,9 @@ function baseCompanionRoster(): Companion[] {
           reqHerbs: { grass: 2 },
           reqStones: 40,
           dialogueLine:
-            "Placing fresh dew-kissed herbs in her palm: 'Use anything in my garden. From tonight, this hall is yours.'",
+            "Placing fresh dew-kissed herbs in her palm: ‘Use anything in my garden. From tonight, this hall is yours.’",
           replyLine:
-            "*Her fingers linger gently over your wrist as she tests your pulse.* 'Your meridians run deep... Let me brew elixirs only the two of us will share.'",
+            "*Her fingers linger gently over your wrist as she tests your pulse.* ‘Your meridians run deep... Let me brew elixirs only the two of us will share.’",
           innerThought: "Let the orthodox elders gossip; I'm staying right here.",
         },
       ],
@@ -347,9 +347,9 @@ function baseCompanionRoster(): Companion[] {
           desc: "Bai Ruoxi steps onto your Martial Arena stones with her frost glaive shouldered, demanding a test of strength.",
           reqPower: 115,
           dialogueLine:
-            "Stepping into the ring unarmed: 'Three exchanges, Lady Ruoxi. If you force me back one step, I bow.'",
+            "Stepping into the ring unarmed: ‘Three exchanges, Lady Ruoxi. If you force me back one step, I bow.’",
           replyLine:
-            "*Your palm deflects her glaive flat cleanly; she exhales hard, eyes blazing.* 'Solid bone-tempering! You actually fight instead of hiding behind elders!'",
+            "*Your palm deflects her glaive flat cleanly; she exhales hard, eyes blazing.* ‘Solid bone-tempering! You actually fight instead of hiding behind elders!’",
           innerThought: "Not bad at all... I finally found someone worth crossing blades with daily.",
         },
         {
@@ -357,7 +357,7 @@ function baseCompanionRoster(): Companion[] {
           desc: "Outfit her weapon rack and sparring banner so she joins your vanguard.",
           reqStones: 45,
           dialogueLine:
-            "Tossing a crimson-tasseled banner to her: 'Guard my left flank when we march beyond the mountain.'",
+            "Tossing a crimson-tasseled banner to her: ‘Guard my left flank when we march beyond the mountain.’",
           replyLine:
             "*She catches the banner with a fierce grin.* 'Deal. Point your spear at any arrogant clan; I'll break their front gate first.'",
           innerThought: "And if he beats me again tomorrow... maybe I'll let him pour the wine.",
@@ -405,7 +405,7 @@ function baseCompanionRoster(): Companion[] {
           title: "1. Velvet Negotiator at Sunset",
           desc: "Phoenix Pavilion Matriarch Gu Qingcheng arrives in silk robes, dangling a cipher ledger of rival elders.",
           dialogueLine:
-            "Pouring amber wine calmly: 'You came to trade secrets, Matriarch, or to see whether I am worth backing?'",
+            "Pouring amber wine calmly: ‘You came to trade secrets, Matriarch, or to see whether I am worth backing?’",
           replyLine:
             "*She tilts her chin, golden hairpin chimes chiming softly.* 'Clever tongue. Half the Upper Court underestimates you; let's see what you build from the shadows.'",
           innerThought: "Such dangerous poise in a young master... I must keep him close.",
@@ -415,9 +415,9 @@ function baseCompanionRoster(): Companion[] {
           desc: "Provide 55 Spirit Stones to establish her Phoenix Intelligence wing inside your sect.",
           reqStones: 55,
           dialogueLine:
-            "Handing over a sovereign seal: 'Take the upper lantern wing. No rival moves across the Nine Provinces without our knowing.'",
+            "Handing over a sovereign seal: ‘Take the upper lantern wing. No rival moves across the Nine Provinces without our knowing.’",
           replyLine:
-            "*She presses two warm fingers against your collarbone with a slow smile.* 'Partner in intrigue, and whatever else tonight demands.'",
+            "*She presses two warm fingers against your collarbone with a slow smile.* ‘Partner in intrigue, and whatever else tonight demands.’",
           innerThought: "Finally, a throne partner who won't bore me before autumn.",
         },
       ],

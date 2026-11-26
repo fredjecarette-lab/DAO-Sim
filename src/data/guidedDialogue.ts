@@ -1050,7 +1050,7 @@ export const ENCOUNTER_DECK: Encounter[] = [
         qi: 88,
         stones: 58,
         infamy: 14,
-        msg: "His straw hat split in two. He bowed low. 'Not gentle at all,' he said, delighted.",
+        msg: "His straw hat split in two. He bowed low. ‘Not gentle at all,’ he said, delighted.",
       },
       {
         tag: "[Neutral] Offer him aged spirit wine instead",
@@ -2471,6 +2471,11 @@ export function getCompanionCourtingProfile(
     pacingHint = `Martial brotherhood · Tale ${questStage}/${maxQuestStages}`;
   }
 
+  // Her own tastes first: what she loves follows her favourite things, so two companions of the same type
+  // no longer love the same gifts (review: 14 women shared one profile). The type's lists fill the rest.
+  const own = personalTastes(companion, [...lovedGifts, ...likedGifts]);
+  lovedGifts = own.loved;
+  likedGifts = own.liked;
   const lovedGiftNames = lovedGifts.map(
     (k) => COMPANION_GIFT_CATALOG.find((g) => g.key === k)?.shortName ?? k
   );
@@ -2606,10 +2611,31 @@ export function evaluateTailoredGift(
   // Her own words for gifts she loves or likes (Bond Ladder content), in place of the templates.
   const own = bondEntry(companion.id);
   const ownReply = own && (isLoved ? own.lovedGiftReply : isLiked ? own.likedGiftReply : null);
-  if (ownReply) {
+  // A gift a day gets old if the words never change: her own reply alternates with a few that draw on her
+  // favourite things, and once the bond runs deep she says so (review: one fixed reply per companion).
+  const male = companion.gender === "male";
+  const fav = (companion.favoriteThings ?? [])[((state?.day ?? 0) + item.key.length) % Math.max(1, (companion.favoriteThings ?? []).length)];
+  const turn = ((state?.day ?? 0) + (state?.giftsTried?.[companion.id]?.length ?? 0)) % 3;
+  if (ownReply && turn === 0) {
     replyText = ownReply.text.replace(/\{gift\}/g, item.name);
     innerThought = ownReply.thought.replace(/\{gift\}/g, item.name);
+  } else if (fav && (isLoved || isLiked)) {
+    const lines = isLoved
+      ? [
+          `*${companion.name} turns the ${item.name} over in ${male ? "his" : "her"} hands, then laughs.* “This is nearly as good as ${fav.charAt(0).toLowerCase() + fav.slice(1)}. Nearly.”`,
+          `*${companion.name} goes very still, then tucks the ${item.shortName} away as if someone might take it.* “You keep remembering what I like. It's becoming a problem.”`,
+        ]
+      : [
+          `*${companion.name} weighs the ${item.shortName} with an approving nod.* “Good quality. You're learning.”`,
+          `*${companion.name} smiles and sets the ${item.shortName} somewhere ${male ? "he" : "she"} will see it.* “Thank you. Truly.”`,
+        ];
+    replyText = lines[turn % lines.length];
+    innerThought = male ? "He notices the small things. That's rarer than courage." : "He notices the small things. I didn't expect that.";
   }
+  if ((companion.completedMilestones?.length ?? 0) >= 3 && isLoved) {
+    replyText += male ? ` *Later you see him show it off to anyone who will stand still.*` : ` *She keeps it close the rest of the day.*`;
+  }
+
 
   return {
     taste,
@@ -2621,6 +2647,30 @@ export function evaluateTailoredGift(
     replyText,
     innerThought,
   };
+}
+
+/** Words in a companion's favourite things that point to each gift. */
+const TASTE_WORDS: Record<TailoredGiftKey, RegExp> = {
+  lotusIncense: /incense|perfume|silk|lantern|ribbon|embroider/i,
+  lotus: /\blotus(?!.*incense)|snow|jasmine|jade/i,
+  orchid: /orchid|blood|crimson|black|blackmail|poison|secret/i,
+  ginseng: /stew|ribs|mutton|granary|cakes|meat|feeds|fistfight|spar|steel/i,
+  flameberry: /spic|wine|liquor|sorghum|ale\b|fire|molten|furnace|fold|flame/i,
+  dewflower: /moon|dew|mist|star|meteor|rain|bells|ink|rooftop|eclipse|cloud/i,
+  qiPill: /pill|elixir|nectar|folio|scripture|ledger|primary sources/i,
+  grass: /tea|herb|flowers|oolong|bamboo|garden/i,
+};
+
+/** Loved (2) and liked (3) gifts from her favourite things, filled from her type's lists. */
+function personalTastes(c: Companion, fallback: TailoredGiftKey[]): { loved: TailoredGiftKey[]; liked: TailoredGiftKey[] } {
+  const text = (c.favoriteThings ?? []).join(" · ");
+  const scored = (Object.keys(TASTE_WORDS) as TailoredGiftKey[])
+    .map((k) => ({ k, n: (text.match(new RegExp(TASTE_WORDS[k].source, "gi")) ?? []).length }))
+    .filter((x) => x.n > 0)
+    .sort((a, b) => b.n - a.n)
+    .map((x) => x.k);
+  const order = [...new Set([...scored, ...fallback])];
+  return { loved: order.slice(0, 2), liked: order.slice(2, 5) };
 }
 
 /** How close a companion is to each step of the romance (or brotherhood): hearts, and what each step needs. */

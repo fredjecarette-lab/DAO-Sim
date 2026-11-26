@@ -355,7 +355,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
       { companionId: "qingcheng", affection: 4, line: "“Asset seized, debtor left with his life and his debts. Efficient, Sect Master.”" },
       { companionId: "fengzhi", affection: 3, line: "“We have watched that eye price Our city since the night it opened. We are not sorry to see it closed.”" },
       { companionId: "zhaolinyu", affection: 1, line: "“The man the Script said would own me now owns nothing. Let's call it... even.”" },
-      { companionId: "baizhan", affection: -3, line: "“'Left him the rest.' Generous word for it, Captain.”" },
+      { companionId: "baizhan", affection: -3, line: "“‘Left him the rest.’ Generous word for it, Captain.”" },
     ],
   },
   {
@@ -571,7 +571,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     flag: "dugu_xue_tempered",
     title: "A Sword That Protects",
     ledger:
-      "You fought Dugu Xue until dawn and never once struck to kill. The last blade of the Dugu Tomb has taken a new vow: 'Again tomorrow.'",
+      "You fought Dugu Xue until dawn and never once struck to kill. The last blade of the Dugu Tomb has taken a new vow: ‘Again tomorrow.’",
     effects: { huntDefense: 0.04, heartWard: 0.02 },
     effectText: "+4% hunting defence, +2% Heart Demon ward",
     reactions: [

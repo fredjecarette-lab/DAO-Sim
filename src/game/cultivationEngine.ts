@@ -607,11 +607,17 @@ export function dualCandidates(state: GameState) {
   return state.companions.filter((c) => c.recruited && c.gender === "female" && (T.dualStages as string[]).includes(c.romanceStage));
 }
 
+const formatQiShort = (n: number) => (n >= 1e9 ? `${(n / 1e9).toFixed(1)}B` : n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${(n / 1e3).toFixed(1)}K` : `${n}`);
+
 export function dualCultivate(state: GameState, companionId: string, now = Date.now()): GameState | null {
   const comp = dualCandidates(state).find((c) => c.id === companionId);
   if (!comp || inSeclusion(state, now)) return null;
   if ((state.cultivation.dualCooldowns[companionId] ?? 0) > now) return null;
-  const next = withCult(
+  // A payoff that suits an idle game (review: 45 minutes of +25% Qi, lost if the app closed): an hour and a half
+  // of idle Qi at once, and a steadier Dao Heart, besides the harmony that follows.
+  const idle = calculateEconomyRates(state).qiPerSec;
+  const instant = Math.round(idle * 60 * T.dualInstantMinutes);
+  let next = withCult(
     {
       ...state,
       companions: state.companions.map((c) => (c.id === companionId ? { ...c, affection: Math.min(100, c.affection + T.dualAffection) } : c)),
@@ -620,9 +626,18 @@ export function dualCultivate(state: GameState, companionId: string, now = Date.
       dualUntil: now + T.dualMinutes * 60_000,
       dualMult: T.dualQiMult,
       dualCooldowns: { ...state.cultivation.dualCooldowns, [companionId]: now + T.dualCooldownHours * 3600_000 },
+      daoHeart: Math.min(100, state.cultivation.daoHeart + 1),
     }
   );
-  return { ...next, log: log(next.log, next.day, `Cultivated in harmony with ${comp.name}: +${Math.round(T.dualQiMult * 100)}% idle Qi for ${T.dualMinutes} minutes.`) };
+  next = gainQi(next, instant);
+  return {
+    ...next,
+    log: log(
+      next.log,
+      next.day,
+      `Cultivated in harmony with ${comp.name}: +${formatQiShort(instant)} Qi at once, +1 Dao Heart, and +${Math.round(T.dualQiMult * 100)}% idle Qi for ${T.dualMinutes} minutes.`
+    ),
+  };
 }
 
 // Re-exported for screens.

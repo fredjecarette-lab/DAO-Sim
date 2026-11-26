@@ -49,7 +49,14 @@ export const MOMENT_BLESSING = { skillXp: 0.15, minutes: 30 };
 export function resolveMoment(state: GameState, now = Date.now()): GameState {
   const p = state.pendingMoment;
   if (!p) return state;
-  const cleared = { ...state, pendingMoment: undefined };
+  // The next hall memory waiting, if any, takes its place.
+  const [nextHall, ...restHalls] = state.hallMemoryQueue ?? [];
+  const cleared: GameState = {
+    ...state,
+    pendingMoment: nextHall ? { kind: "hall", buildingId: nextHall } : undefined,
+    hallMemoryQueue: nextHall ? restHalls : state.hallMemoryQueue,
+  };
+  if (p.kind === "hall") return { ...cleared, insightPoints: cleared.insightPoints + 1 };
   if (p.kind !== "gather") return cleared;
   const moment = GATHERING_MOMENTS[p.region];
   const node = GATHERING_NODES.find((n) => n.id === p.nodeId);

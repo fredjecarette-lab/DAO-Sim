@@ -11,6 +11,7 @@ import {
   evaluateTailoredGift,
   generateSectPulseEvent,
   trimChatHistory,
+  pavilionGiftBonus,
 } from "../data/gameData";
 import { ChatMessage, CropKey, SectPulseChoice, SectPulseEvent } from "../types/game";
 import type { Companion, InterRomanceLink, ResourceKey } from "../types/game";
@@ -369,7 +370,8 @@ export function useCompanionActions(
 
       sound.harvest();
       const result = evaluateTailoredGift(target, giftKey, prev);
-      const affGain = result.affGain;
+      // The Inner Pavilion's gift bond: given within its walls, a gift means a little more.
+      const affGain = result.affGain + pavilionGiftBonus(prev);
       const affLabel = target.gender === "male" ? "Brotherhood" : "Affection";
 
       const now = Date.now();

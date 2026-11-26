@@ -301,7 +301,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
   const petition = game.activeHallPetition ?? null;
   const petitionCompanion = petition ? companions.find((c) => c.id === petition.companionId) ?? null : null;
   const petitionFit =
-    petition && petitionCompanion ? getCompanionHallFit(petitionCompanion, petition.buildingId, "asked") : null;
+    petition && petitionCompanion ? getCompanionHallFit(petitionCompanion, petition.buildingId, "asked", Math.max(1, game.buildings[petition.buildingId] ?? 0)) : null;
   // "Hear petition" sits in the Halls list, far below where the petition appears (top of the page): bring
   // it into view, or the tap seemed to do nothing while the list jumped.
   const petitionRef = useRef<HTMLDivElement>(null);
@@ -628,7 +628,7 @@ const BuildingScreen: React.FC<
   const recruited = companions.filter((c) => c.recruited && !c.staysInDomain);
   const masterSlot = game.buildingMasters?.[buildingId] ?? null;
   const masterComp = masterSlot ? companions.find((c) => c.id === masterSlot.companionId && c.recruited) ?? null : null;
-  const masterFit = masterComp && masterSlot ? getCompanionHallFit(masterComp, buildingId, masterSlot.mode) : null;
+  const masterFit = masterComp && masterSlot ? getCompanionHallFit(masterComp, buildingId, masterSlot.mode, Math.max(1, game.buildings[buildingId] ?? 0)) : null;
 
   const stationCard = (station: JobStation, idleHint: string) => (
     <JobProgressCard

@@ -401,7 +401,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "fengling_n_ledger",
         title: "The Widows' Ledger",
-        text: `Every soldier who dies under the twelve banners is copied into the War-Queen's ledger in her own slow hand, letter by letter, and silver goes to their families each season without fail. Soldiers from other armies desert to the Wastes for the ledger alone. 'A queen who counts her dead,' they say, 'won't spend you cheap.'`,
+        text: `Every soldier who dies under the twelve banners is copied into the War-Queen's ledger in her own slow hand, letter by letter, and silver goes to their families each season without fail. Soldiers from other armies desert to the Wastes for the ledger alone. ‘A queen who counts her dead,’ they say, 'won't spend you cheap.'`,
       },
       {
         id: "fengling_n_banners",
@@ -443,7 +443,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "fengling_n_thirteenth",
         title: "The Thirteenth Banner Flies",
-        text: `The crooked thirteenth banner, your sigil beside hers, now flies above the war tent. Recruits come from as far as the Jade Metropolis to march under it, and every one of them is told the same thing at the gate: 'She sewed it herself. You will not mention the stitching.' Two who mentioned the stitching are now cooks.`,
+        text: `The crooked thirteenth banner, your sigil beside hers, now flies above the war tent. Recruits come from as far as the Jade Metropolis to march under it, and every one of them is told the same thing at the gate: ‘She sewed it herself. You will not mention the stitching.’ Two who mentioned the stitching are now cooks.`,
         minStage: "pact",
       },
       {
@@ -782,7 +782,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "huaqing_n_flight",
         title: "The Hall of Stopped Clocks",
-        text: `The hall of stopped clocks where Patriarch Cang received the Sovereign has been sealed by the Empress's order, every clock left at the hour it stopped, whatever has become of the man who wound them. A letter from Saintess Xing Lan arrived the same week, addressed to the Empress and containing a single line: 'You were right about him. You always were.'`,
+        text: `The hall of stopped clocks where Patriarch Cang received the Sovereign has been sealed by the Empress's order, every clock left at the hour it stopped, whatever has become of the man who wound them. A letter from Saintess Xing Lan arrived the same week, addressed to the Empress and containing a single line: ‘You were right about him. You always were.’`,
         minChapter: 10,
       },
       {
@@ -1078,7 +1078,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
     ],
     farewells: [
       `“You'll say goodbye, I'll say 'until next time', you'll look back once at the bottom of the stair.” *She folds her arms.* “...Look back twice. Ruin the prediction. For me.”`,
-      `*She presses a slip of paper into your hand: a single line in her neat script. 'The next page is yours.'* “Don't read it till you're gone,” she says, and goes pink when you read it immediately.`,
+      `*She presses a slip of paper into your hand: a single line in her neat script. ‘The next page is yours.’* “Don't read it till you're gone,” she says, and goes pink when you read it immediately.`,
       `*She doesn't predict your farewell. She asks you not to tell her what it will be.* “Surprise me. I'm getting rather addicted to it.”`,
       `*She walks you to the edge of the terraces and stops where the starlight ends.* “Mo Qing says I've started smiling when you leave, because I know you'll come back.” *She frowns.* “Slander. I've merely stopped frowning.”`,
     ],
@@ -1091,7 +1091,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "xinglan_n_charts",
         title: "The Mandate Charts",
-        text: `For ten thousand years the mandate charts told the Nine Provinces what Heaven willed: which sects would rise, which bloodlines would flower, who would be a hero. Since your victory the great charts no longer speak for Heaven, and astrologers from a hundred sects arrive daily to stare at them in horror. The Saintess has had chairs set out for them. 'Let them sit,' she says. 'It takes a while.'`,
+        text: `For ten thousand years the mandate charts told the Nine Provinces what Heaven willed: which sects would rise, which bloodlines would flower, who would be a hero. Since your victory the great charts no longer speak for Heaven, and astrologers from a hundred sects arrive daily to stare at them in horror. The Saintess has had chairs set out for them. ‘Let them sit,’ she says. ‘It takes a while.’`,
       },
       {
         id: "xinglan_n_heng",
@@ -1101,7 +1101,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "xinglan_n_starsteel",
         title: "Starsteel Nights",
-        text: `Meteors fall over the Court every night, and the extractors on the outer terraces harvest astral starsteel from the craters by morning. Astral Archivist Lian reports that the Court's starsteel and void crystal now go to Cloudpeak's forges first, by the Saintess's decree. 'He keeps his blades sharp,' she wrote in the margin. 'I keep the stars falling.'`,
+        text: `Meteors fall over the Court every night, and the extractors on the outer terraces harvest astral starsteel from the craters by morning. Astral Archivist Lian reports that the Court's starsteel and void crystal now go to Cloudpeak's forges first, by the Saintess's decree. ‘He keeps his blades sharp,’ she wrote in the margin. ‘I keep the stars falling.’`,
       },
       {
         id: "xinglan_n_moqing",
@@ -1111,7 +1111,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "xinglan_n_qingmo",
         title: "Three Hundred Years of Letters",
-        text: `The chronicler Qing Mo writes to Xing Lan every month, as she has for three centuries; the two women who read fate keep each other sane by post. Qing Mo's latest letter asked, directly, whether the Saintess is happy. Xing Lan's reply, the star-maidens report, was: 'The record is ambiguous.' She then wrote three more pages about you.`,
+        text: `The chronicler Qing Mo writes to Xing Lan every month, as she has for three centuries; the two women who read fate keep each other sane by post. Qing Mo's latest letter asked, directly, whether the Saintess is happy. Xing Lan's reply, the star-maidens report, was: ‘The record is ambiguous.’ She then wrote three more pages about you.`,
       },
       {
         id: "xinglan_n_margin",
@@ -1122,7 +1122,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "xinglan_n_signature",
         title: "The Signature in the Sky",
-        text: `Every chart in the Starfall Court lit at once last night and showed the same mark in the corner: a signature in characters older than the charts themselves. Four astrologers fainted. Xing Lan, who has met that hand in every margin for five hundred years, only looked up at it a long time, then said, 'So now everyone can see it,' and went back to her tea with steady hands.`,
+        text: `Every chart in the Starfall Court lit at once last night and showed the same mark in the corner: a signature in characters older than the charts themselves. Four astrologers fainted. Xing Lan, who has met that hand in every margin for five hundred years, only looked up at it a long time, then said, ‘So now everyone can see it,’ and went back to her tea with steady hands.`,
         minChapter: 10,
       },
       {
@@ -1182,7 +1182,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "xinglan_p_suitor",
         title: "A Hero at the Stair",
-        text: `A radiant young genius from the Nine Provinces arrives at the foot of the stair, gold thread blazing, to claim Heaven's Daughter as his destined bride. He is the nineteenth this century. Xing Lan sighs. “He'll say 'Fairy, the stars have sent me to you.' Then he'll draw his sword. Then he'll lose. Must we?”`,
+        text: `A radiant young genius from the Nine Provinces arrives at the foot of the stair, gold thread blazing, to claim Heaven's Daughter as his destined bride. He is the nineteenth this century. Xing Lan sighs. “He'll say ‘Fairy, the stars have sent me to you.’ Then he'll draw his sword. Then he'll lose. Must we?”`,
         options: [
           {
             label: "Let her answer him with his own lines, a heartbeat before he says them",
@@ -1260,7 +1260,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
           },
           {
             label: "Let her rewrite the scene herself",
-            outcome: `She sits at her desk all night, crossing out, revising, muttering. In the morning the page reads: 'The villain did not die. He was late for breakfast. The Saintess was annoyed.' She hands it to you, red-eyed and fierce. “Heaven can edit that if it dares.”`,
+            outcome: `She sits at her desk all night, crossing out, revising, muttering. In the morning the page reads: ‘The villain did not die. He was late for breakfast. The Saintess was annoyed.’ She hands it to you, red-eyed and fierce. “Heaven can edit that if it dares.”`,
             affection: 6,
             trust: 4,
           },
@@ -1321,7 +1321,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
         options: [
           {
             label: "Send it back to the Eclipse, ribbon and all",
-            outcome: `The mountain sails back over the sky with a polite note in Xing Lan's hand: 'Returned, with thanks. Too small.' Matriarch Chi Yue's reply is a single word, 'Ha', and a slightly larger mountain. Xing Lan is delighted. “This is the most fun I've had with a rival in centuries.”`,
+            outcome: `The mountain sails back over the sky with a polite note in Xing Lan's hand: ‘Returned, with thanks. Too small.’ Matriarch Chi Yue's reply is a single word, 'Ha', and a slightly larger mountain. Xing Lan is delighted. “This is the most fun I've had with a rival in centuries.”`,
             affection: 4,
             awe: 3,
             demon: 1,
@@ -1474,7 +1474,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "chiyue_n_desk",
         title: "The Desk Beyond the Sky",
-        text: `Through the widening tear, on clear nights, the whole Abyss can now see a figure bent over an endless desk, writing. The Scribe of Ten Thousand Fates has not looked up once in thirty thousand years. Chi Yue stands at the edge every night now, watching it with her wine. 'Not yet,' she says, when anyone asks. 'Soon. I want him to be there.'`,
+        text: `Through the widening tear, on clear nights, the whole Abyss can now see a figure bent over an endless desk, writing. The Scribe of Ten Thousand Fates has not looked up once in thirty thousand years. Chi Yue stands at the edge every night now, watching it with her wine. ‘Not yet,’ she says, when anyone asks. ‘Soon. I want him to be there.’`,
         minChapter: 12,
       },
     ],
@@ -1629,7 +1629,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
           },
           {
             label: "Go yourself, and carry her message",
-            outcome: `You clear the Gorge and bring back Chi Lian's answer: 'Tell her the springs are warm.' Chi Yue reads more into those five words than most scholars read into a classic. “Warm,” she repeats, very softly. “She said warm.”`,
+            outcome: `You clear the Gorge and bring back Chi Lian's answer: ‘Tell her the springs are warm.’ Chi Yue reads more into those five words than most scholars read into a classic. “Warm,” she repeats, very softly. “She said warm.”`,
             trust: 4,
             affection: 4,
             awe: 2,

@@ -176,7 +176,7 @@ const WANER: LivingTogetherPack = {
       "*On the terrace Wan'er pours your tea and stops the stream exactly at the halfway mark, watching you over the spout.* “In my father's house every pour was a message, my saint. Brimming meant 'leave now'. A finger short meant 'I am watching you'. Half meant…” *she sets the pot down, smiling* “…well. Guess~”",
       [
         o("noble", "Guess honestly: half means stay", "Half means stay.", "*Her smile falters for one heartbeat, then returns, softer.* “Half means stay. I poured that cup once, at fourteen, and nobody understood it.” *She nudges the cup toward you.* “Drink it all, darling. Then I'll pour you another half.”", "He read a cup nobody in that house could read. I have never wanted to be understood so badly, or been so frightened of it.", { affection: 3, trust: 2 }),
-        o("charm", "Answer by pouring hers a finger short", "*You take the pot and pour her cup a finger short of the brim.*", "*She laughs, delighted, and turns the cup in her fingers.* “'I am watching you.' Oh, you wicked man. You learn languages faster than spies do.” *She drinks it slowly, holding your gaze the whole time.*", "He answered in the language of a house that never wanted me, and made it sound like a love letter.", { affection: 3, awe: 1 }),
+        o("charm", "Answer by pouring hers a finger short", "*You take the pot and pour her cup a finger short of the brim.*", "*She laughs, delighted, and turns the cup in her fingers.* “‘I am watching you.’ Oh, you wicked man. You learn languages faster than spies do.” *She drinks it slowly, holding your gaze the whole time.*", "He answered in the language of a house that never wanted me, and made it sound like a love letter.", { affection: 3, awe: 1 }),
         o("villain", "Fill her cup to the brim, and smile", "*You fill her cup until it trembles at the brim, and smile your gentlest smile.*", "*Her eyes go wide, then glitter, and she drains it without spilling a drop and sets it down upside down.* “Leave? Now? Too bad, darling. I've already paid for the whole season.”", "He told me to leave in the most elegant way possible. It was a test. He knows I never walk out of a good play.", { affection: 2, awe: 2 }),
       ]
     ),
@@ -404,7 +404,7 @@ const QINGXUE: LivingTogetherPack = {
   ],
   firstNight: close(
     "A Letter in Nine Points",
-    "*After the night bell Su Qingxue arrives at your chamber with a sealed letter, presses it into your hands, and stands at attention while you read.* *Nine numbered points in her strictest calligraphy: that the night her sword lay on the far side of the room was not an exception; that she would like it to become the rule; that she has risen before the dawn bell every day of her life. Point nine says only: 'I would like to stay until morning. All of it. I will not be practising at the window. I have no further points.'* *When you look up, her hands are clasped so tightly the knuckles are white.*",
+    "*After the night bell Su Qingxue arrives at your chamber with a sealed letter, presses it into your hands, and stands at attention while you read.* *Nine numbered points in her strictest calligraphy: that the night her sword lay on the far side of the room was not an exception; that she would like it to become the rule; that she has risen before the dawn bell every day of her life. Point nine says only: ‘I would like to stay until morning. All of it. I will not be practising at the window. I have no further points.’* *When you look up, her hands are clasped so tightly the knuckles are white.*",
     [
       o("noble", "Answer her point by point, formally", "*You fold the letter and answer formally:* Point one, received. Point two, agreed. Point nine... accepted, with all my heart.", "*Her breath leaves her in a rush, and her composure goes with it.* “You numbered it,” *she says, half laughing, half something else.* “You actually numbered it.” *She unbuckles her sword, lays it on the far side of the room without being asked, and you close the door behind her.*", "He answered in my own form. I came prepared for anything except being understood so exactly.", { affection: 3, trust: 2 }),
       o("charm", "Ask how many drafts it took", "How many drafts?", "*Her chin lifts.* “Fourteen.” *Then, much more quietly:* “The first thirteen tried to explain why. This is what was left when I removed everything that was not true.” *She reaches for the ties of her outer robe, and the candle gutters.* *At dawn the bell rings, and she does not move.*", "Fourteen drafts. I told him. I am finished hiding things from him, and I slept through the dawn bell to prove it.", { affection: 3, awe: 1 }),
@@ -555,7 +555,7 @@ const SHENLIAN: LivingTogetherPack = {
     v(
       "Strictly Academic",
       "*You wake to the scratch of a brush.* *Shen Lian is sitting up against the headboard in nothing but your inner shirt, writing rapidly in a small notebook she slaps shut the moment you stir.* “Research,” *she says primly.* “Circulation, sleep posture, rate of recovery. Strictly academic.” *She will not, under any circumstances, let you read it.*",
-      "Page one: 'He smiles in his sleep.' Not academic. He's never seeing it."
+      "Page one: ‘He smiles in his sleep.’ Not academic. He's never seeing it."
     ),
     v(
       "Cold Feet",

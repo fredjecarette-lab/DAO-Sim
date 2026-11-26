@@ -504,7 +504,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     storyQuote:
       "“Ten realms lie beyond these peaks, and the Script has written a part for each of their rulers: a bride for some fated hero, a throne for him to take, a crown for him to win. Ally with them, subdue them, or plunder them. Then travel to their courts.”",
     body:
-      "The World tab holds the map: cities and merchants, Campaigns against the 10 Outer Realms, Groves and Training. Once a realm is yours, travel there and open Her Court to hold court, judge petitions, swear a pact, and one day wed its ruler.",
+      "The World tab holds the map with its cities and merchants, Campaigns against the 10 Outer Realms, the Hunt, and Expeditions into secret realms. Once a realm is yours, travel there and open Her Court to hold court, judge petitions, swear a pact, and one day wed its ruler.",
     nav: { tab: "expeditions", sub: "raids" },
     targets: [{ id: "exp-tabs" }],
     buttonLabel: "Continue",

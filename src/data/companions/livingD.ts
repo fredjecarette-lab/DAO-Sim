@@ -163,7 +163,7 @@ const LIUQING: LivingTogetherPack = {
   ),
   kisses: [
     v("Turn Around",
-      "*She brushes past you in the corridor and you feel a folded note slide into your sleeve. It says only: 'Turn around.'* *You do, and she's there, and the kiss is quick and warm and tastes of plum wine.* “Shall we say that was the intelligence?”",
+      "*She brushes past you in the corridor and you feel a folded note slide into your sleeve. It says only: ‘Turn around.’* *You do, and she's there, and the kiss is quick and warm and tastes of plum wine.* “Shall we say that was the intelligence?”",
       "Half my notes are intelligence. The other half are excuses to stand this close."),
     v("Three, Counted",
       "*She kisses you three times: once on the brow, once on the cheek, and once on the mouth, which lingers.* “Three, my dear. One for the council, one for the gossips, and one I meant.” *A soft hum.* “You know which.”",

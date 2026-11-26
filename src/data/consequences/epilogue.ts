@@ -139,7 +139,7 @@ export const EPILOGUE_TEXT: EpilogueText = {
     yanfeiyan_life_abyss_recruits:
       "The grey regiment the Cardinal left starving behind his palace became the Blood Banner's Grey Company. They still eat slowly, as if the bowl might not be refilled, and their marshal still eats last.",
     yanfeiyan_life_no_lists:
-      "No order with a list of the dead on it ever reached Yan Feiyan's desk again. When asked how the Blood Banner held so many passes without one, he said only: 'Another plan. Every time.'",
+      "No order with a list of the dead on it ever reached Yan Feiyan's desk again. When asked how the Blood Banner held so many passes without one, he said only: ‘Another plan. Every time.’",
     lengshuang_bowed:
       "Frostveil's annals record exactly one man who knelt to the Snow Queen at his first audience without being told to, and smiled while he did it. She had the page bound in white silk.",
     lengshuang_life_cousin_pardoned:
@@ -202,7 +202,7 @@ export const EPILOGUE_TEXT: EpilogueText = {
     cang_devoured:
       "Ten millennia of stolen time settled in your soul like silt. In long seclusions you sometimes catch yourself remembering a life you never lived, and an old man's apology in a hall of stopped clocks. Cardinal Yin, who saw what became of his master, confessed to everything before anyone asked, and was sent to the Abyss to answer to Empress Ye Mo.",
     cang_kept:
-      "Cang sat his throne for centuries more, serving his new author with the same quiet diligence. Every year his report on the Tribunal's affairs reaches your desk, and every year it ends the same way: 'Thank you, Master.' Cardinal Yin copies it out for him on a lower stool, and has learned to hide your initial in the first stroke of every order.",
+      "Cang sat his throne for centuries more, serving his new author with the same quiet diligence. Every year his report on the Tribunal's affairs reaches your desk, and every year it ends the same way: ‘Thank you, Master.’ Cardinal Yin copies it out for him on a lower stool, and has learned to hide your initial in the first stroke of every order.",
 
     // ── Chapter X · The Starfall Oracle ───────────────────────────────────────
     xing_lan_unbound:
@@ -302,7 +302,7 @@ export const EPILOGUE_TEXT: EpilogueText = {
     qingcheng_life_room_kept:
       "The Tribunal's old copying room has a lacquered door with a phoenix on it, and three thousand, two hundred and eighty-one marks on the wall. Clerks still wait outside it. Most of them read the marks while they wait.",
     qingcheng_life_room_burned:
-      "Where the Tribunal's copying room stood there is a blank wall of new plaster. Gu Qingcheng had two words carved above it, small enough that you have to look: 'Nothing owed.'",
+      "Where the Tribunal's copying room stood there is a blank wall of new plaster. Gu Qingcheng had two words carved above it, small enough that you have to look: ‘Nothing owed.’",
     waner_life_marquis_owned:
       "The ninth girl's daughter took her father's house within the year, gracefully and completely. At the Crimson Moon's New Year feast there is still an empty chair beside the seal, and every sibling bows to it first.",
     waner_life_marquis_refused:
@@ -332,9 +332,9 @@ export const EPILOGUE_TEXT: EpilogueText = {
     qingxue_life_mercy:
       "Elder Ning of Azure Peak went home with his life and his debt paid in full. He never came to Cloudpeak again. He kept a frost blade on his wall that he never drew, and told his disciples it was a gift.",
     qingxue_life_frost_judgment:
-      "Azure Peak still tells of the morning its Saintess cut an elder's beard before forty swordsmen. The lock of white hair hangs in the Unwritten Sword's hall, labelled in a precise hand: 'Debt paid.'",
+      "Azure Peak still tells of the morning its Saintess cut an elder's beard before forty swordsmen. The lock of white hair hangs in the Unwritten Sword's hall, labelled in a precise hand: ‘Debt paid.’",
     qingxue_life_order:
-      "The Unwritten Sword outlived its first terrible recruits, and their students, and theirs. Its first rule is still written larger than the others: 'We protect those no story protects.'",
+      "The Unwritten Sword outlived its first terrible recruits, and their students, and theirs. Its first rule is still written larger than the others: ‘We protect those no story protects.’",
     qingxue_life_waner:
       "Su Qingxue courted Ye Wan'er the only way she knew how, in numbered points and dawn duels. The two of them still argue at every meal, and nobody on the mountain believes a word of it.",
 
@@ -353,7 +353,7 @@ export const EPILOGUE_TEXT: EpilogueText = {
     yemo_life_kept_name:
       "The girl who came to the Abyss in a cage labelled 'Night Ink' kept the name and made it the most feared in the deep places. A-Ning rests. Ye Mo rules, and calls it the best bargain she ever struck.",
     yemo_life_rules_on:
-      "Ye Mo answered Chi Yue's question about an heir in one line and never named one. She rules still, and the old Matriarch's reply hangs framed in her chambers. It says 'Liar.'",
+      "Ye Mo answered Chi Yue's question about an heir in one line and never named one. She rules still, and the old Matriarch's reply hangs framed in her chambers. It says ‘Liar.’",
     yemo_life_heir_named:
       "Somewhere in Yan Luo's keeping is a sealed scroll with the name of Ye Mo's heir. The Velvet court has spent years trying to guess it and is terrified of everyone. The Empress says it is the best law she ever passed.",
     xuanji_letter_urged:
@@ -452,7 +452,7 @@ export const EPILOGUE_TEXT: EpilogueText = {
       "Cardinal Yin lived out his years in a white-jade cell, waiting for a blade that never came. Hua Qian never went back. She says not coming was the cruellest thing she ever did, and the only one she is proud of.",
 
     xiewuyou_fire_refused:
-      "The Azure Peak granary near Qingyun still stands. It is Cloudpeak's now, and every spring it sells rice to the three villages at cost, under a sign Xie Wuyou wrote himself: 'Outbid.'",
+      "The Azure Peak granary near Qingyun still stands. It is Cloudpeak's now, and every spring it sells rice to the three villages at cost, under a sign Xie Wuyou wrote himself: ‘Outbid.’",
     xiewuyou_column_redirected:
       "The last column of the Ledger of Fortunate Men is headed 'Redirected', and it is the longest. Half the courts of the Nine Provinces owe Cloudpeak something, and Xie Wuyou still knows exactly what.",
     xiewuyou_life_evening_plots:
@@ -523,7 +523,7 @@ export const EPILOGUE_TEXT: EpilogueText = {
     guwen_life_cosigned:
       "The forbidden formula went out under two names, Shen Lian's and Gu Wen's, and the signature that once condemned her now vouches for her. A dried mushroom wrapped in silk sits framed in his clinic, and nobody is allowed to ask about it.",
     guwen_life_refused_sign:
-      "Gu Wen never signed Shen Lian's formula. She published it anyway, under her own name alone, and it saved a great many lives without him. He keeps a copy on his desk, annotated in the margin: 'Correct. I was too proud to say so.'",
+      "Gu Wen never signed Shen Lian's formula. She published it anyway, under her own name alone, and it saved a great many lives without him. He keeps a copy on his desk, annotated in the margin: ‘Correct. I was too proud to say so.’",
     guwen_life_ledger_kept:
       "Mu Qingyang never learned that a forged ledger once named his teacher a thief. The key to the drawer that holds it hangs on Gu Wen's belt to the end, and he never decided whether keeping it was kindness or a lie.",
     guwen_life_recipe_burned:

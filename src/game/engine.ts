@@ -1,6 +1,7 @@
 // Pure game-logic helpers shared by the action hooks and App.
 // Moved out of App.tsx unchanged.
 
+import { HALL_MEMORIES } from "../data/hallMemories";
 import { BUILDINGS, CROPS, PILLS, calculateEconomyRates, computeRomanceStage } from "../data/gameData";
 import { admitGateVisitors } from "../data/companionsRoster";
 import { FORGE_RECIPES, GATHERING_NODES, SCROLL_RECIPES, createGearInstance, getIdleSkillLevel, rollGearRarity } from "../data/craftingData";
@@ -423,8 +424,15 @@ function finishClassicJob(prev: GameState, job: TimedJob, focusNote: string): Ga
     if (!def) return prev;
     const lvl = prev.buildings[def.id] ?? 0;
     const nextLvl = Math.min(def.maxLevel, lvl + 1);
+    // The first restoration brings back a memory of what the hall was (data/hallMemories.ts).
+    const memory = lvl === 0 && HALL_MEMORIES[def.id];
     return {
       ...prev,
+      ...(memory
+        ? prev.pendingMoment
+          ? { hallMemoryQueue: [...(prev.hallMemoryQueue ?? []), def.id] }
+          : { pendingMoment: { kind: "hall" as const, buildingId: def.id } }
+        : {}),
       buildings: { ...prev.buildings, [def.id]: nextLvl },
       fame: { ...prev.fame, influence: prev.fame.influence + 4 },
       log: appendLog(prev.log, prev.day, `${def.name} ${lvl === 0 ? "constructed" : "upgraded"} to Lv.${nextLvl}${focusNote}.`),

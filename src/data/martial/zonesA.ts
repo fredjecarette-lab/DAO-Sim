@@ -312,7 +312,7 @@ export const ZONES_A: ZoneDef[] = [
       lore: [
         "A stone guardian lion that stepped down from a ruined roadside shrine and never went back. It moves with a grinding slowness that turns suddenly fast. Swords only chip it; spellcraft cracks the seal-script that animates it.",
         "There were once two lions, male and female. The female still sits on her plinth, broken in half. The male patrols in widening circles around her and lets no one near the shrine, where travellers once left offerings of jade antler and spirit quartz.",
-        "The shrine was Cloudpeak's last waystation before Azure Mist, and the lion's seal-script still carries the sect's founding command: 'Admit the weary, refuse the wicked.' It refuses everyone now, because the Script rewrote what 'wicked' means. When you finally break it, a whisper rises from the dust: 'Welcome home, Sect Master.'",
+        "The shrine was Cloudpeak's last waystation before Azure Mist, and the lion's seal-script still carries the sect's founding command: ‘Admit the weary, refuse the wicked.’ It refuses everyone now, because the Script rewrote what 'wicked' means. When you finally break it, a whisper rises from the dust: ‘Welcome home, Sect Master.’",
       ],
       drops: [d("jade_stag_antler", 1, 2, 0.5), d("spirit_quartz", 1, 2, 0.4), d("beast_core", 1, 1, 0.25), d("stones", 8, 20, 0.6)],
     },
@@ -717,7 +717,7 @@ export const ZONES_A: ZoneDef[] = [
         lore: [
           "A crab-like creature with a shell of spirit quartz, scuttling along the cavern walls. It pinches hard and hides in crevices. Beneath the quartz its joints are soft, and a blade finds them.",
           "Crawlers graze on the Qi that seeps from cold-iron veins and grow quartz like coral on their backs. They pick through the rubble of fallen golems for heartstone fragments, which they eat. Their shells are sold as cheap spirit quartz.",
-          "Crawlers that have eaten enough heartstone begin to move in formation, as if following old golem drill. The pattern they trace, seen from above, is a single seal-character: 'Hold.' It was the last order ever given to the guardians of these caverns.",
+          "Crawlers that have eaten enough heartstone begin to move in formation, as if following old golem drill. The pattern they trace, seen from above, is a single seal-character: ‘Hold.’ It was the last order ever given to the guardians of these caverns.",
         ],
         drops: [d("golem_heartstone", 1, 1, 0.2), d("spirit_quartz", 1, 2, 0.35), d("cold_iron", 1, 1, 0.15)],
       },
@@ -806,7 +806,7 @@ export const ZONES_A: ZoneDef[] = [
         lore: [
           "A golem of cold iron and quartz, taller than a gate, which stands motionless until something crosses its line. Then it does not stop. Blades only notch it; spellcraft cracks the seal-script around its heartstone.",
           "Each sentry guards a single doorway and carries its own heartstone, which smugglers pry out of the fallen. Their recognition-pulse once admitted the quarry's workers and no one else. The script carved on their shoulders is in a style no Alliance scholar has ever translated.",
-          "The script on their shoulders is the private hand of Cloudpeak's first Sect Master, the one you used to sign orders. You can read it. You remember writing it. The order on every shoulder is the same: 'Let no one take what is kept here, until I return.'",
+          "The script on their shoulders is the private hand of Cloudpeak's first Sect Master, the one you used to sign orders. You can read it. You remember writing it. The order on every shoulder is the same: ‘Let no one take what is kept here, until I return.’",
         ],
         drops: [d("golem_heartstone", 1, 1, 0.35), d("cold_iron", 1, 2, 0.3), d("spirit_crystal", 1, 1, 0.12)],
       },
@@ -837,7 +837,7 @@ export const ZONES_A: ZoneDef[] = [
       lore: [
         "The great guardian of the caverns, a golem of cold iron and quartz rimed in permanent frost, raised as a sentry by the old sect. It still obeys orders no one remembers. It meets every intruder alone, and none has passed it.",
         "Its frost armour turns blades and freezes the hands that hold them; spellcraft is the only reliable way to crack the seal-script around its heartstone. It moves slowly but never tires. Its heartstone is the size of a man's head and hums loud enough to be heard three halls away.",
-        "Its maker's last command was to guard the iron of Cloudpeak until he returned. When you defeat it, it does not fall. It kneels, the frost on its armour melts all at once, and the heartstone in its chest says, in a voice you used to use: 'Order fulfilled.'",
+        "Its maker's last command was to guard the iron of Cloudpeak until he returned. When you defeat it, it does not fall. It kneels, the frost on its armour melts all at once, and the heartstone in its chest says, in a voice you used to use: ‘Order fulfilled.’",
       ],
       drops: [d("golem_heartstone", 2, 4, 1), d("cold_iron", 2, 4, 1), d("spirit_crystal", 1, 3, 0.85), d("earth_marrow", 1, 1, 0.15)],
     },

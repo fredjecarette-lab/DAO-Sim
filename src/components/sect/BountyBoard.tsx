@@ -76,7 +76,7 @@ export const BountyBoard: React.FC<{ game: GameState; actions: BountyActions }> 
           if (!b) return null;
           const k = KIND[b.kind];
           const p = bountyProgress(game, slot);
-          const reward = bountyReward(b);
+          const reward = bountyReward(b, game);
           const giver = b.giver !== "sect" ? comps.get(b.giver) : undefined;
           const giverKnown = giver && giver.recruited;
           return (
@@ -110,7 +110,7 @@ export const BountyBoard: React.FC<{ game: GameState; actions: BountyActions }> 
                       {b.kind === "slay" ? `${p.done} / ${p.need} slain` : `${p.done} / ${p.need} in stores`}
                     </span>
                     <span className="font-semibold text-[#8a6418]">
-                      +{reward.stones.toLocaleString()} stones · +{reward.renown} renown
+                      +{reward.stones.toLocaleString()} stones · +{reward.renown} renown{reward.insight ? " · +1 Dao Insight" : ""}{reward.affection && giverKnown ? ` · +${reward.affection} ${giver.gender === "male" ? "Brotherhood" : "Affection"}` : ""}
                     </span>
                   </div>
                 </div>

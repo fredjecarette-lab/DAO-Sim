@@ -689,7 +689,7 @@ const BASE_SCROLL_RECIPES: ScrollDef[] = [
     xp: 62,
     materials: { ironwood: 2, spirit_quartz: 2, runic_sand: 2 },
     costStones: 70,
-    desc: "A pocket array on ironwood rods. Use: 40% of the realm's Qi (max 80 min idle) and +1 Dao Insight. Seclusion: −3% risk, +10% density.",
+    desc: "A pocket array on ironwood rods. Use: up to 80 min of idle Qi (never more than 40% of the realm) and +1 Dao Insight. Seclusion: −3% risk, +10% density.",
   },
   {
     key: "companionManual",
@@ -1129,7 +1129,9 @@ export function compendiumCount(discoveredIds: string[]): number {
     if (prefix === "res" || prefix === "recipe" || prefix === "scroll" || prefix === "pill") {
       return LEGACY_COMPENDIUM_IDS.has(id);
     }
-    return prefix !== "tool" && prefix !== "dish" && prefix !== "pet";
+    // Only the counted set: the legacy items above and the Secret Groves (review: every hunted creature
+    // counted too, so the bonus filled from hunting alone and the screen read "160/53").
+    return prefix === "grove";
   }).length;
 }
 

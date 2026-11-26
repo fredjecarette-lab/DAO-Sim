@@ -1026,6 +1026,10 @@ export interface GearInstance {
   line?: number;
   affixes?: GearAffix[];
   legendary?: boolean;
+  /** A masterwork (data/masterworks.ts): its own name is `name`; this is the recipe's plain name. */
+  baseName?: string;
+  /** A masterwork's line of lore. */
+  masterLore?: string;
 }
 
 export interface ForgeRecipeDef {
@@ -1235,6 +1239,9 @@ export interface TutorialState {
   fromOldSave: boolean;
 }
 
+/** A story moment waiting to be shown: a region's gathering moment, or a masterwork just forged. */
+export type PendingMoment = { kind: "gather"; region: number; nodeId: string } | { kind: "masterwork"; gearUid: string };
+
 export interface GameState {
   realmIndex: number;
   qi: number;
@@ -1277,6 +1284,10 @@ export interface GameState {
   specialtiesMade?: string[];
   skillXp: Record<IdleSkillId, number>;
   activeTask: ActiveIdleTask | null;
+  /** Regions whose gathering moment has happened (data/gatheringLore.ts). */
+  gatherMomentsSeen?: number[];
+  /** A moment waiting to be shown (game/gatheringLore.ts, data/masterworks.ts). */
+  pendingMoment?: PendingMoment;
   inventoryGear: GearInstance[];
   protagonistGear: Partial<Record<EquipPos, string>>;
   companionGear: Record<string, Partial<Record<EquipSlot, string>>>;

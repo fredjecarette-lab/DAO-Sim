@@ -13,6 +13,9 @@ import { RESOURCES, SECRET_GROVES, createGearInstance, rollGearRarity } from "..
 import { SET_BONUS, gearDropRecipe } from "../data/martial/gearLines";
 import { addSkillXp } from "./skillsEngine";
 import { collectLifeBonuses } from "../data/skills/bonuses";
+import { SKILL_TUNING } from "../data/skills/tuning";
+
+const OFFLINE_HOURS = SKILL_TUNING.offlineCapHours;
 import { huntPerks } from "../data/martial/huntCompanions";
 import type { Companion } from "../types/game";
 
@@ -346,7 +349,8 @@ export function idleEndurance(state: GameState, p: HuntProfile, fp: FightPreview
   const foodHp =
     (m.autoEat ? foodQueue(state).reduce((sum, d) => sum + (owned[d.id] ?? 0) * d.heal * p.maxHp, 0) : 0) / (1 - (p.foodSave ?? 0));
   const hours = (p.maxHp + foodHp) / (netPerFight * fp.killsPerHour);
-  return { hours, verdict: hours >= 8 ? "safe" : hours >= 1 ? "risky" : "short" };
+  // Safe = lasts the whole offline window (SKILL_TUNING.offlineCapHours).
+  return { hours, verdict: hours >= OFFLINE_HOURS ? "safe" : hours >= 1 ? "risky" : "short" };
 }
 
 // ----------------------------------------------------------------------------- food

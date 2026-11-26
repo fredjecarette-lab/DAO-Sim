@@ -214,6 +214,12 @@ export const BagTab: React.FC<BagTabProps> = ({
           g.temperLevel < 10 && (game.resources.refining_essence ?? 0) >= cost.essence && game.stones >= cost.stones;
         return (
           <>
+            {g.masterLore && (
+              <div className="mb-2.5 rounded-md border border-gold/40 bg-gold/10 px-3 py-2">
+                <div className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#8a6418]">Masterwork · {g.baseName}</div>
+                <p className="mt-0.5 text-[12.5px] italic leading-snug text-ink-2">{g.masterLore}</p>
+              </div>
+            )}
             <p className="text-[12.5px] font-semibold text-jade">{gearStatLine(g)}</p>
             <p className="mt-1 text-[12px] text-ink-3">
               {holder ? `Worn by ${holder.holder}.` : "Not equipped."} Tempered +{g.temperLevel}/10 · Refining Essence{" "}

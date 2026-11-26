@@ -70,7 +70,7 @@ export function settleLayers(state: GameState, now = Date.now()): GameState {
 }
 
 // -----------------------------------------------------------------------------
-// The tick (1s online, up to 8h offline)
+// The tick (1s online, up to SKILL_TUNING.offlineCapHours offline)
 // -----------------------------------------------------------------------------
 
 /**

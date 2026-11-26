@@ -1,4 +1,5 @@
 import { GEAR_LINE_RECIPES, LEGENDARY_RECIPES } from "./martial/gearLines";
+import { asMasterwork } from "./masterworks";
 import {
   Companion,
   EquipPos,
@@ -897,7 +898,8 @@ export function createGearInstance(
   rarity: GearRarity
 ): GearInstance {
   const mult = RARITY_MULT[rarity];
-  return {
+  // An Immortal piece is a masterwork with a name and lore of its own (data/masterworks.ts).
+  return asMasterwork({
     uid: `gear_${recipe.id}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
     recipeId: recipe.id,
     name: recipe.name,
@@ -923,7 +925,7 @@ export function createGearInstance(
     ...(recipe.line !== undefined ? { line: recipe.line } : {}),
     ...(recipe.legendary ? { legendary: true } : {}),
     affixes: rollAffixes(recipe, rarity),
-  };
+  });
 }
 
 /** How many random bonus stats each rarity rolls. */

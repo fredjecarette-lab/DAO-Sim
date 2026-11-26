@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { findDuelTarget, findMonster, getMartial } from "./game/martialEngine";
+import { SKILL_TUNING } from "./data/skills/tuning";
 import { CreatureArt } from "./components/world/HuntStage";
 import { gatherNodeId } from "./data/skills/state";
 import { BUILDINGS, CROPS, ENCOUNTERS, ORIGINS, REALMS, REALM_TARGETS, requestPersistentStorage, SAVE_STORAGE_KEY, TECHNIQUES, TRAITS, calculateEconomyRates, checkOptionRequirements, computeRomanceStage, defaultState, generateProactiveReachOut, generateSectPulseEvent, getAlignment, getCompanionArrivalInfo, getCompanionCourtingProfile, getCompanionRecruitSteps, getFlagDisplayName, getProtagonistPortraitUrl, getPublicFameTitle, PROTAGONIST_POSES, loadState, milestoneFlag, withFreshCompanionText, saveState, trimChatHistory } from "./data/gameData";
@@ -54,6 +55,8 @@ import { SkillScreen } from "./components/skills/LifeSkillsView";
 import { Sheet } from "./components/ui";
 import { NextStepSlip } from "./components/shell/NextStepSlip";
 import { DiscoveryCard } from "./components/shell/DiscoveryCard";
+import { MomentDialog } from "./components/shell/MomentDialog";
+import { resolveMoment } from "./game/gatheringLore";
 import { VisitCard } from "./components/companions/VisitCard";
 import { FreeTalkScreen } from "./components/companions/FreeTalkScreen";
 import { CompanionWordCard, CompanionWordModal } from "./components/cultivate/CompanionWord";
@@ -126,7 +129,7 @@ import { chapterArt, sceneCompanions } from "./components/story/storyShared";
 
 
 /**
- * Applies the time since `prev.lastTickAt` (capped at 8 h): stones, technique mastery, life skills,
+ * Applies the time since `prev.lastTickAt` (capped at SKILL_TUNING.offlineCapHours): stones, technique mastery, life skills,
  * cultivation, background auto-battle, finished jobs, travel and gate arrivals. Returns the away
  * report when the player was gone for a minute or more (or a battle moved).
  */
@@ -141,7 +144,7 @@ function catchUpTimeAway(
     // Timed actions that finished while the app was closed
     return { next: stepTravel(completeFinishedJobs(prev, now), now), summary: null };
   }
-  const cappedSec = Math.min(elapsedSec, 8 * 3600);
+  const cappedSec = Math.min(elapsedSec, SKILL_TUNING.offlineCapHours * 3600);
   const rates = calculateEconomyRates(prev);
   const rawStones = Math.floor(rates.stonesPerSec * cappedSec);
   const mins = Math.floor(cappedSec / 60);
@@ -3355,14 +3358,23 @@ export default function App() {
       prev.companionWord && !prev.companionWord.seen ? { ...prev, companionWord: { ...prev.companionWord, seen: true } } : prev
     );
   };
+  // A gathering moment or a masterwork (game.pendingMoment) shows once nothing bigger is open; it may sit over
+  // a skill page, since that is where you gather and forge.
+  const momentBlocked =
+    journalOpen || menuOpen || breakthroughOpen || Boolean(minigame) || settingsOpen || samsaraOpen || creatorOpen ||
+    guideOpen || Boolean(pivotalScene) || rootOpen || Boolean(activeChatId) || Boolean(activeDispatch) || Boolean(gateGreetId) ||
+    Boolean(freeTalkId) || storyOpen || chronicleOpen || chapterCardIdx !== null || Boolean(discovery) || wordShown ||
+    game.tutorial?.status === "active";
+  const momentOpen = Boolean(game.pendingMoment) && !momentBlocked;
+  const closeMoment = () => setGame((prev) => resolveMoment(prev));
   useEffect(() => {
-    if (discovery || somethingOpen || wordShown) return;
+    if (discovery || somethingOpen || wordShown || momentOpen) return;
     const t = window.setInterval(() => {
       const d = nextDiscovery(latestGame.current);
       if (d) setDiscovery(d);
     }, 4000);
     return () => window.clearInterval(t);
-  }, [discovery, somethingOpen, wordShown]);
+  }, [discovery, somethingOpen, wordShown, momentOpen]);
   const closeDiscovery = () => {
     if (discovery) setGame((prev) => markDiscoverySeen(prev, discovery.id));
     setDiscovery(null);
@@ -3601,6 +3613,7 @@ export default function App() {
         />
       )}
       <DiscoveryCard discovery={discovery} onClose={closeDiscovery} onGo={followDiscovery} />
+      <MomentDialog game={game} open={momentOpen} onClose={closeMoment} />
       {/* The Abode shows the seclusion itself, and the story tile glows when the story can go on. */}
       {combatSlip}
       {jobsStrip}

@@ -1,5 +1,8 @@
 import { hasMetCompanion as metById } from "./companions/costars";
 import { artFor } from "./artRegistry";
+import { regionMastery, regionNotes } from "../game/gatheringLore";
+import { NOTE_THRESHOLDS } from "./gatheringLore";
+import { REGION_GATHERING } from "./skills/secondSpots";
 import { groveCreatureArt } from "./groveCreatures";
 import { installNameVariables } from "../game/playerName";
 import { artKey } from "../game/artSeen";
@@ -627,6 +630,29 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       spoilsOrEffects: `Blueprint, Secret Technique Manual & ${city.npcs.length} Local Encounters`,
       imageUrl: cityImg,
       accentColor: "amber",
+    });
+  });
+
+  // Gatherer's notes: each region's three, opened by mastering its gathering spots (game/gatheringLore.ts).
+  ZONES.forEach((zone, zi) => {
+    const notes = regionNotes(state, zi);
+    const open = notes.filter((n) => n.open);
+    entries.push({
+      id: `world_gatherer_${zone.id}`,
+      category: "world",
+      subCategory: "Gatherer's Notes",
+      title: zone.name,
+      subtitle: `Gatherer’s notes · ${open.length}/${notes.length}`,
+      regionOrOrigin: REGION_GATHERING[zi]?.lore ?? zone.name,
+      threatOrTier: `Region mastery ${regionMastery(state, zi)}`,
+      unlocked: open.length > 0,
+      unlockHint: `Master the gathering spots of ${zone.name} (mastery ${NOTE_THRESHOLDS[0]})`,
+      summary: REGION_GATHERING[zi]?.lore ?? "",
+      loreText: open.map((n) => `${n.note.title}. ${n.note.text}`).join("\n\n"),
+      traitsOrSpecs: notes.map((n) => (n.open ? n.note.title : `Locked · region mastery ${n.need}`)),
+      spoilsOrEffects: "Every spot in the region counts, in every craft.",
+      imageUrl: artFor("zones", zone.id) ?? SCENE_BACKDROPS.garden,
+      accentColor: "jade",
     });
   });
 

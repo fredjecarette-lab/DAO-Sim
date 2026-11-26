@@ -50,6 +50,7 @@ import {
   skillOwnXpBonus,
 } from "../data/skills/bonuses";
 import { RARE_FIND } from "../data/skills/nodes";
+import { rollGatheringMoment } from "./gatheringLore";
 import { CROP_DEFS, cropUnlocked, farmingHarvestXp } from "../data/skills/farming";
 import { BLESSINGS, MEDITATION_SPOTS, getMeditationSpot } from "../data/skills/inner";
 import { milestoneReward, petForSkill } from "../data/skills/milestones";
@@ -359,7 +360,7 @@ export function applyLiveGather(state: GameState, quality: number, now = Date.no
 // The tick: gathering task, overseers, meditation, blessings, buffs
 // -----------------------------------------------------------------------------
 
-/** Advances every life-skill activity by `elapsedMs` (works for 1s ticks and 8h offline). */
+/** Advances every life-skill activity by `elapsedMs` (works for 1s ticks and the 12h offline catch-up). */
 export function stepLifeSkills(prev: GameState, elapsedMs: number, now = Date.now()): GameState {
   let state = prev;
   if (!state.lifeSkills || elapsedMs <= 0) return state;
@@ -392,6 +393,8 @@ export function stepLifeSkills(prev: GameState, elapsedMs: number, now = Date.no
             lastGather: { at: now, nodeId: node.id, actions: cycles, resources: g.resources, herbs: g.herbs, seeds: g.seeds, stones: g.stones },
           },
         };
+        // Once per region, something happens while you gather there (game/gatheringLore.ts).
+        state = rollGatheringMoment(state, node, cycles);
       }
       state = { ...state, activeTask: state.activeTask ? { ...state.activeTask, progressMs: Math.max(0, rem) } : null };
     } else {

@@ -15,7 +15,7 @@ export const SKILL_TUNING = {
 
   // --- Offline -------------------------------------------------------------
   /** Max hours of offline progress (gathering, meditation, overseers…). */
-  offlineCapHours: 8,
+  offlineCapHours: 12,
 
   // --- Mastery (per gathering location, levels 1-20) ------------------------
   masteryMaxLevel: 20,

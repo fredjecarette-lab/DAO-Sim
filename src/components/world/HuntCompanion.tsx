@@ -3,6 +3,7 @@
 // shown as compact lines and as what they change in your hunt (kills and XP per hour, how long you last).
 
 import React, { useMemo, useState } from "react";
+import { SKILL_TUNING } from "../../data/skills/tuning";
 import type { Companion, GameState } from "../../types/game";
 import type { MonsterDef, MonsterStats } from "../../types/martial";
 import { fightPreview, huntCompanion, huntCompanionChoices, huntProfile, idleEndurance, getMartial } from "../../game/martialEngine";
@@ -43,7 +44,7 @@ export const PerkLines: React.FC<{ c: Companion; className?: string }> = ({ c, c
 );
 
 const pctDiff = (a: number, b: number) => (b > 0 ? Math.round((a / b - 1) * 100) : 0);
-const fmtHours = (h: number) => (h === Infinity || h >= 8 ? "8 h+" : h >= 1 ? `${h.toFixed(1)} h` : `${Math.max(1, Math.round(h * 60))} min`);
+const fmtHours = (h: number) => (h === Infinity || h >= SKILL_TUNING.offlineCapHours ? `${SKILL_TUNING.offlineCapHours} h+` : h >= 1 ? `${h.toFixed(1)} h` : `${Math.max(1, Math.round(h * 60))} min`);
 
 /** What a companion changes in this hunt, compared with hunting alone. */
 function impact(game: GameState, ref: HuntRef, companionId: string | null) {

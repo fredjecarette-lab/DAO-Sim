@@ -37,6 +37,8 @@ interface CombatPanelProps {
   onResolveVictory: (verdict: "help" | "takeover" | "destroy") => void;
   /** A return campaign on a conquered realm: no verdict, just the patrol's spoils. */
   patrol?: boolean;
+  /** The stance you took in this campaign's chapter (data/storyQuests.ts campaignStance). */
+  stance?: { verdict: "help" | "takeover" | "destroy"; label: string } | null;
   onResolveGroveVictory: () => void;
   onHuntGroveAgain?: (groveId: string) => void;
 }
@@ -92,6 +94,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
   onToggleAutoScrolls,
   onResolveVictory,
   patrol,
+  stance,
   onResolveGroveVictory,
   onHuntGroveAgain,
 }) => {
@@ -313,7 +316,13 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
             </div>
           </div>
           <p className="text-[12.5px] leading-relaxed text-ink-2">{target.miniStory}</p>
-          {VERDICTS.map((v) => {
+          {stance && (
+            <p className="text-[12px] italic text-ink-3">
+              In “{stance.label}” you made your choice. The verdict that keeps faith with it is marked; you may still choose
+              another.
+            </p>
+          )}
+          {[...VERDICTS].sort((a, b) => Number(b.id === stance?.verdict) - Number(a.id === stance?.verdict)).map((v) => {
             const o = target.outcomes;
             const title = v.id === "help" ? o.help.title : v.id === "takeover" ? o.takeover.title : o.destroy.title;
             const summary = v.id === "help" ? o.help.summary : v.id === "takeover" ? o.takeover.summary : o.destroy.summary;
@@ -336,6 +345,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
                   <span className="block text-[13px] font-bold text-ink">
                     {verb}: {title}
                   </span>
+                  {stance?.verdict === v.id && <span className="mt-0.5 block text-[11px] font-bold text-[#8a6418]">As you chose in the story</span>}
                   <span className="mt-0.5 block text-[12px] leading-snug text-ink-2">{summary}</span>
                   <span
                     className={cx(

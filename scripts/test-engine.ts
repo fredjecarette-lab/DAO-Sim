@@ -54,6 +54,7 @@ import { stepLifeSkills } from "../src/game/skillsEngine";
 import type { DialogueTone, GameState } from "../src/types/game";
 import { COMPANION_TALKS, REACH_OUTS, loadCompanionTalks } from "../src/data/companions";
 import { buildBlocker, getNextSteps } from "../src/components/shell/nextStep";
+import { campaignStance } from "../src/data/storyQuests";
 import { computeMarks, effectiveMarks, marksBonuses } from "../src/game/daoMarks";
 import { rebirthState } from "../src/hooks/useCultivationActions";
 import { BREAKTHROUGH_FAIL_LOSS, afterBreakthroughFailure, inscriptionCost, writeInscription } from "../src/game/cultivationEngine";
@@ -1410,6 +1411,16 @@ test("a hall restored for the first time brings back a memory, one after another
   assert.deepEqual(s.pendingMoment, { kind: "hall", buildingId: "artifact_forge" });
   s = resolveMoment(s);
   assert.equal(s.pendingMoment, undefined);
+});
+
+test("the verdict screen knows the stance you took in the campaign's chapter", () => {
+  const s = fresh();
+  const ch = MAIN_STORY_CHAPTERS[1];
+  const beat = ch.beats.find((b) => b.choices?.some((c) => c.type === "demon"))!;
+  const idx = beat.choices!.findIndex((c) => c.type === "demon");
+  assert.equal(campaignStance(s, 2), null);
+  s.storyLog = [{ beatId: beat.id, choice: idx, at: 1 }];
+  assert.equal(campaignStance(s, 2)?.verdict, "destroy");
 });
 
 test("the ending leads to the epilogue", () => {

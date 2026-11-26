@@ -7,6 +7,7 @@
 // The original 40 locations keep their ids (tiers 0-7) so old saves keep running.
 
 import type { GatheringNodeDef, GatheringSkillId, ResourceKey } from "../../types/game";
+import { SECOND_SPOTS, SECOND_SPOT_LEVELS } from "./secondSpots";
 
 /** Standard pacing per tier (index 0 = first location). Tweak a single node below to override. */
 export const NODE_TIER_LEVELS = [1, 7, 14, 21, 28, 35, 42, 49, 56, 63, 70, 77, 84, 91];
@@ -54,7 +55,8 @@ function node(
 
 const b = (key: ResourceKey, chance: number, min = 1, max = 1) => ({ key, chance, min, max });
 
-export const GATHERING_NODES: GatheringNodeDef[] = [
+/** The main spot of each craft in each region (one per tier). */
+const MAIN_NODES: GatheringNodeDef[] = [
   // ---------------------------------------------------------------- Mining
   node("mining", 0, "mine_copper", "Spirit Copper Seam", ["copper_ore", 1, 2], "A shallow cliffside seam of Spirit Copper, flecked with quartz.", {
     bonusDrop: b("spirit_quartz", 0.2),
@@ -309,6 +311,39 @@ export const GATHERING_NODES: GatheringNodeDef[] = [
     extraDrops: [{ key: "celestial_venison", min: 1, max: 1, chance: 0.5 }],
   }),
 ];
+
+// Each region's second spot per craft (skills/secondSpots.ts): opens halfway to the next tier, with time and
+// XP halfway too, in the same realm; a small chance of the region's main material keeps the two linked.
+const half = (arr: number[], t: number, step: number) => (t + 1 < arr.length ? (arr[t] + arr[t + 1]) / 2 : arr[t] + step / 2);
+function secondNode(skill: GatheringSkillId, t: number): GatheringNodeDef {
+  const m = SECOND_SPOTS[t][skill];
+  const main = MAIN_NODES.find((n) => n.skill === skill && n.reqLevel === NODE_TIER_LEVELS[t]);
+  return {
+    id: m.spot.id,
+    skill,
+    name: m.spot.name,
+    reqLevel: SECOND_SPOT_LEVELS[t],
+    reqRealm: REALM[t] || undefined,
+    durationMs: Math.round(half(DUR, t, 400) / 100) * 100,
+    xp: Math.round(half(XP, t, 16)),
+    primaryDrop: { key: m.key as ResourceKey, min: 1, max: t % 3 === 2 ? 1 : 2 },
+    bonusDrop: main ? b(main.primaryDrop.key, 0.15) : undefined,
+    // Trapping still turns up meat for the kitchen, as the main grounds do.
+    extraDrops: skill === "hunting" ? [{ key: t < 4 ? "game_meat" : t < 10 ? "wyrm_meat" : "celestial_venison", min: 1, max: 1, chance: 0.4 }] : undefined,
+    rareChance: RARE[t],
+    desc: m.spot.desc,
+    secondSpot: true,
+  };
+}
+
+const SKILL_ORDER: GatheringSkillId[] = ["mining", "logging", "foraging", "fishing", "hunting"];
+/** Every gathering spot: per craft, each region's main spot followed by its second. */
+export const GATHERING_NODES: GatheringNodeDef[] = SKILL_ORDER.flatMap((skill) =>
+  MAIN_NODES.filter((n) => n.skill === skill).flatMap((n) => {
+    const t = NODE_TIER_LEVELS.indexOf(n.reqLevel);
+    return t >= 0 && SECOND_SPOTS[t] ? [n, secondNode(skill, t)] : [n];
+  })
+);
 
 export function nodesForSkill(skill: GatheringSkillId): GatheringNodeDef[] {
   return GATHERING_NODES.filter((n) => n.skill === skill);

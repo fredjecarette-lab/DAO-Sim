@@ -45,6 +45,21 @@ export const ROCKS: Record<string, RockProfile> = {
   astral_gold: { kind: "ore", tint: t("#e6b84e", "#fff2b8", "#8a5d14"), stone: WARM, sparkle: true },
   profound_iron: { kind: "ore", tint: t("#d9a53c", "#ffe2a0", "#6a4a14"), stone: ["#6a6e78", "#3e424c", "#1c1e24"] },
   origin_stone: { kind: "stone", tint: t("#2a2620", "#5a544a", "#0e0c0a"), stone: ["#e8e2d4", "#c4bcaa", "#8a8274"] },
+  // Second spots (skills/secondSpots.ts): gems and minerals.
+  mist_jade: { kind: "jade", tint: t("#9cc9b0", "#e2f6ea", "#4a7a62"), stone: GREY },
+  fog_agate: { kind: "stone", tint: t("#b8b0c4", "#ece8f2", "#6a6278"), stone: COOL },
+  saltpetre: { kind: "crystal", tint: t("#e6e0d0", "#ffffff", "#9a927e"), stone: WARM },
+  bog_iron: { kind: "ore", tint: t("#9a5a3a", "#e0a07a", "#4a2414"), stone: WARM },
+  cave_sulphur: { kind: "crystal", tint: t("#e0c84a", "#fff4a8", "#8a7414"), stone: GREY },
+  frost_opal: { kind: "crystal", tint: t("#cfe6f2", "#ffffff", "#6a98b8"), stone: COOL, sparkle: true },
+  ash_obsidian: { kind: "stone", tint: t("#2a2628", "#6a6268", "#0a0808"), stone: ["#8a8480", "#5a5450", "#2a2624"] },
+  wyrm_ruby: { kind: "crystal", tint: t("#c41a2a", "#ff7a6a", "#5a0810"), stone: WARM, sparkle: true },
+  abyss_onyx: { kind: "stone", tint: t("#2a2430", "#6a5e78", "#0c0a10"), stone: DUSK },
+  thunder_garnet: { kind: "crystal", tint: t("#8a2a4a", "#e07aa0", "#3a0a1a"), stone: COOL, sparkle: true },
+  cloud_crystal: { kind: "crystal", tint: t("#e8f0ff", "#ffffff", "#9ab0d0"), stone: ["#c9d5e2", "#98a8ba", "#5e6e82"], sparkle: true },
+  meteor_iron: { kind: "ore", tint: t("#6a7088", "#c8d0e8", "#2a2e40"), stone: DUSK, sparkle: true },
+  seal_bronze: { kind: "ore", tint: t("#a8783a", "#e8c07a", "#4a3414"), stone: GREY },
+  blank_jade: { kind: "jade", tint: t("#f4f0e8", "#ffffff", "#b8b0a0"), stone: ["#e8e2d4", "#c4bcaa", "#8a8274"] },
 };
 
 export const TREES: Record<string, TreeProfile> = {
@@ -62,6 +77,21 @@ export const TREES: Record<string, TreeProfile> = {
   moon_osmanthus: { kind: "broad", bark: "#5a4a3a", leaf: "#3f5c4a", accent: "#f4d470" },
   fusang_wood: { kind: "broad", bark: "#6a3426", leaf: "#c0542c", accent: "#ffd25e" },
   jianmu_wood: { kind: "broad", bark: "#7a6a40", leaf: "#8e8c3c", accent: "#f0c850" },
+  // Second spots: second woods.
+  purple_bamboo: { kind: "bamboo", bark: "#7a5a8a", leaf: "#5a7a5e", accent: "#c8a8e0" },
+  camphor_wood: { kind: "broad", bark: "#5a4a3a", leaf: "#4a6a4e", accent: "#c8e0b8" },
+  ravine_oak: { kind: "broad", bark: "#4a3a2a", leaf: "#4a5a3a" },
+  mangrove_wood: { kind: "willow", bark: "#7a2a26", leaf: "#3e5a40", accent: "#c44a3a" },
+  petrified_wood: { kind: "broad", bark: "#7a7470", leaf: "#8a8a84", accent: "#c8c4bc" },
+  snow_birch: { kind: "broad", bark: "#e8e4dc", leaf: "#a8b8a8", accent: "#ffffff" },
+  ash_charwood: { kind: "broad", bark: "#2a2624", leaf: "#4a4440", accent: "#e8602a" },
+  dragonblood_resin: { kind: "broad", bark: "#5a4a3a", leaf: "#3a5a3a", accent: "#a81a1a" },
+  shadow_bamboo: { kind: "bamboo", bark: "#2a3232", leaf: "#2e3a38", accent: "#6a8a8a" },
+  bolt_ash: { kind: "broad", bark: "#6a6458", leaf: "#4e6050", accent: "#d8e8ff" },
+  cloud_mulberry: { kind: "broad", bark: "#a8a090", leaf: "#7a9a7a", accent: "#ffffff" },
+  star_willow: { kind: "willow", bark: "#6a6e7a", leaf: "#a8b8c8", accent: "#f0f4ff" },
+  relic_sandalwood: { kind: "broad", bark: "#6a4a32", leaf: "#4a5e3e", accent: "#e0b870" },
+  script_reed: { kind: "bamboo", bark: "#b8a87a", leaf: "#a89a6a", accent: "#2a2620" },
 };
 
 export const PLANTS: Record<string, PlantProfile> = {
@@ -79,12 +109,31 @@ export const PLANTS: Record<string, PlantProfile> = {
   star_grass: { kind: "grass", leaf: "#4a6a7a", tint: t("#ffe8a0", "#fffbe0", "#c09a3a") },
   nine_leaf_grass: { kind: "leafy", leaf: "#3f8a5a", tint: t("#e8c050", "#fff0b0", "#8a6414") },
   blank_blossom: { kind: "flower", leaf: "#5a5a54", tint: t("#f4efe2", "#ffffff", "#2a2620") },
+  // Second spots: herbs.
+  fox_clover: { kind: "leafy", leaf: "#4a8a4a", tint: t("#e8e0c8", "#ffffff", "#8a8a5a") },
+  mist_mint: { kind: "leafy", leaf: "#5aa080", tint: t("#d8f4e8", "#ffffff", "#6aa88a") },
+  ravine_lichen: { kind: "moss", leaf: "#8a9a72", tint: t("#d8dcc8", "#ffffff", "#8a9078") },
+  lotus_seedpod: { kind: "fruit", leaf: "#5a6a4a", tint: t("#9a5a4a", "#d89a7a", "#4a2418") },
+  glowcap: { kind: "mushroom", leaf: "#3a4a4a", tint: t("#9ad0c0", "#e0fff8", "#3a8a7a") },
+  frost_thyme: { kind: "grass", leaf: "#5a7a72", tint: t("#c8d8e8", "#ffffff", "#7a90a8") },
+  ember_thistle: { kind: "flower", leaf: "#4a5a3a", tint: t("#e0502a", "#ffb04a", "#7a1a0a") },
+  dragon_whisker: { kind: "leafy", leaf: "#6a5a2a", tint: t("#c89a3a", "#f4d47a", "#6a4a14") },
+  ghost_lantern: { kind: "flower", leaf: "#4a5048", tint: t("#e8d87a", "#fff8c8", "#8a7a2a") },
+  edelweiss: { kind: "flower", leaf: "#7a8a7a", tint: t("#f2efe2", "#ffffff", "#a8a490") },
+  heaven_dew_lily: { kind: "lotus", leaf: "#6a8a7a", tint: t("#f4ecf4", "#ffffff", "#b8a0b8") },
+  moonflower: { kind: "flower", leaf: "#4a5a6a", tint: t("#eeeefa", "#ffffff", "#9a9ac0") },
+  lingxiao_vine: { kind: "vine", leaf: "#3f6a3a", tint: t("#e87a3a", "#ffc08a", "#8a3a0a") },
+  inkwell_lily: { kind: "lotus", leaf: "#3a4a42", tint: t("#2a2a3a", "#6a6a80", "#0a0a14") },
 };
 
 export const FISH_TINT: Record<string, string> = {
   silver_minnow: "#c9d2da", jade_carp: "#4fae84", mist_eel: "#6a7a6e", thunder_sturgeon: "#6a7a8a", frostfin: "#bfe0f0",
   dragon_koi: "#e0702a", star_ray: "#4a5a8a", void_angler: "#4a3a6a", lanternfish: "#e6c050", storm_salmon: "#d06a4a",
   cloud_jelly: "#e0e8f4", star_carp: "#f0d070", kun_fry: "#2a3a5a", ink_koi: "#1a1a1a",
+  // Second spots: fish.
+  mud_loach: "#8a7a5a", thicket_crayfish: "#b0503a", iron_catfish: "#5a5e66", marsh_snakehead: "#4a5a3a", blind_cavefish: "#e8d8d0",
+  ice_whitefish: "#dfe6ea", cinder_crab: "#a83a2a", magma_eel: "#d0602a", abyss_shrimp: "#b8c8d8", thunder_trout: "#6a7aa0",
+  cloud_manta: "#a8b8d0", star_squid: "#5a5aa0", golden_arowana: "#e0b040", paper_carp: "#e8e0d0",
 };
 
 const fallbackRock: RockProfile = { kind: "ore", tint: t("#c9a24a", "#f4dc96", "#6a4e1a"), stone: GREY };

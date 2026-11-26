@@ -6,6 +6,7 @@ import type { EquipSlot, ForgeRecipeDef, GearStats, ResourceKey } from "../../ty
 import type { CombatStyle } from "../../types/martial";
 import { MARTIAL_TUNING as M } from "./tuning";
 import { ZONES } from "./zones";
+import { SECOND_SPOTS } from "../skills/secondSpots";
 
 /** Share of a line's budget per slot: Power, hunting stats and cultivation extras. */
 const SLOT_SHAPE: Record<EquipSlot, { power: number; atk?: number; def?: number; hp?: number; mats: number; noun: string }> = {
@@ -43,6 +44,20 @@ export const SECONDARY: ResourceKey[] = [
   "fusang_wood", // tier 12 woodcutting
   "origin_stone", // tier 13 mining
 ];
+/** Pieces that also take the region's second-spot material (skills/secondSpots.ts): its gem for jewellery,
+ *  its second wood for wards, greaves and boots, its beast part for crowns, mantles and bracers. Weapons and
+ *  robes keep their two materials. */
+const SECOND_FOR_SLOT: Partial<Record<EquipSlot, "mining" | "logging" | "hunting">> = {
+  treasure: "mining",
+  ring: "mining",
+  belt: "mining",
+  offhand: "logging",
+  legs: "logging",
+  feet: "logging",
+  head: "hunting",
+  cape: "hunting",
+  hands: "hunting",
+};
 /** Forging level needed for each zone's line, and the Artifact Forge hall level. */
 export const LINE_FORGING_LEVEL = [1, 7, 14, 21, 28, 35, 42, 49, 56, 63, 70, 77, 84, 91];
 const lineForgeHall = (zi: number) => Math.min(10, 1 + Math.floor(zi * 0.7));
@@ -85,6 +100,15 @@ function lineName(zi: number, slot: EquipSlot, style?: CombatStyle): string {
   return `${prefix} ${noun}`;
 }
 
+function lineMaterials(zi: number, slot: EquipSlot): Partial<Record<ResourceKey, number>> {
+  const sh = SLOT_SHAPE[slot];
+  const out: Partial<Record<ResourceKey, number>> = { [ZONES[zi].material]: sh.mats, [SECONDARY[zi]]: Math.max(1, Math.round(sh.mats / 2)) };
+  const craft = SECOND_FOR_SLOT[slot];
+  const extra = craft ? (SECOND_SPOTS[zi]?.[craft].key as ResourceKey | undefined) : undefined;
+  if (extra) out[extra] = (out[extra] ?? 0) + Math.max(1, Math.round(sh.mats / 2));
+  return out;
+}
+
 function recipe(zi: number, slot: EquipSlot, style?: CombatStyle): ForgeRecipeDef {
   const zone = ZONES[zi];
   const sh = SLOT_SHAPE[slot];
@@ -98,7 +122,7 @@ function recipe(zi: number, slot: EquipSlot, style?: CombatStyle): ForgeRecipeDe
     reqSkillLevel: LINE_FORGING_LEVEL[zi],
     xp: 0,
     costStones: Math.round(M.refPower[zi] * 0.25 * sh.power),
-    materials: { [zone.material]: sh.mats, [SECONDARY[zi]]: Math.max(1, Math.round(sh.mats / 2)) },
+    materials: lineMaterials(zi, slot),
     baseStats: lineStats(zi, slot),
     affinityTag: slot === "weapon" && style ? STYLE_TAG[style] : slot === "armor" || slot === "cape" ? "robe" : "jade",
     desc: zone.gear?.desc ?? `Forged from ${zone.name}'s spoils. Wear several pieces of this line for its set bonus.`,

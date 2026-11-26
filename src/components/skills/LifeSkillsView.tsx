@@ -226,6 +226,7 @@ export const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; i
         onPlayLive={props.onPlayLive}
         onOpenSkill={(s) => onOpenSkill(s)}
         heroPortrait={props.heroPortrait}
+        onShowTools={() => setTab("tools")}
       />
     );
   else if (SKILL_DEFS[skill].group === "combat") content = <CombatSkillPage game={game} skill={skill} onGoHunt={props.onGoHunt} />;

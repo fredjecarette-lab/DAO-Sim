@@ -3,11 +3,12 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { gatherNodeId } from "../../data/skills/state";
 import type { GameState, GatheringNodeDef, GatheringSkillId, IdleSkillId, ResourceKey } from "../../types/game";
-import { REALMS, calculateEconomyRates } from "../../data/gameData";
+import { BUILDINGS, REALMS, calculateEconomyRates } from "../../data/gameData";
 import { RESOURCES } from "../../data/craftingData";
 import { CROPS } from "../../data/gameData";
 import { nodesForSkill, RARE_FIND } from "../../data/skills/nodes";
-import { gatherSpeedBreakdown } from "../../data/skills/bonuses";
+import { collectLifeBonuses, gatherSpeedBreakdown, skillOwnSpeedParts } from "../../data/skills/bonuses";
+import { masteryTotals } from "../../data/skills/mastery";
 import { masteryProgress } from "../../data/skills/xp";
 import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import { SKILL_TUNING } from "../../data/skills/tuning";
@@ -36,9 +37,121 @@ interface Props {
   onOpenSkill: (skill: IdleSkillId) => void;
   /** Your portrait, standing in the gathering scene until the painted poses exist. */
   heroPortrait?: string;
+  /** Switch this skill's page to its Tools tab. */
+  onShowTools?: () => void;
 }
 
 const pct = (n: number) => `${Math.round(n * 100)}%`;
+
+/**
+ * The tool in your hand and everything that speeds this craft up or doubles its finds, each source named
+ * (playtest: "no way to know what tool is currently equipped"). Numbers come from the same functions the
+ * engine uses (gatherSpeedBreakdown, collectLifeBonuses' trace, the economy's named sect parts).
+ */
+const EdgePanel: React.FC<{
+  game: GameState;
+  skill: GatheringSkillId;
+  node: GatheringNodeDef | null;
+  rates: ReturnType<typeof calculateEconomyRates>;
+  onShowTools?: () => void;
+}> = ({ game, skill, node, rates, onShowTools }) => {
+  const [open, setOpen] = useState(false);
+  const sp = gatherSpeedBreakdown(game, skill, node?.id ?? "", rates.gatherSpeedMult, rates.lifeBonuses);
+  const tool = sp.tool;
+  const lifeSpeed = new Map<string, number>();
+  const lifeDouble = new Map<string, number>();
+  collectLifeBonuses(game, Date.now(), (source, e) => {
+    if (e?.gatherSpeed) lifeSpeed.set(source, (lifeSpeed.get(source) ?? 0) + e.gatherSpeed);
+    if (e?.doubleDrop) lifeDouble.set(source, (lifeDouble.get(source) ?? 0) + e.doubleDrop);
+  });
+  const craft: { source: string; value: number }[] = [
+    { source: tool ? tool.name : "Tool", value: sp.toolSpeed },
+    { source: node ? `Mastery of ${node.name}` : "Spot mastery", value: sp.masterySpeed },
+    ...skillOwnSpeedParts(game, skill).map((p) => {
+      // Name the building and its level ("Spirit Vein Lv.2") instead of "Sect building".
+      const bid = SKILL_DEFS[skill].buildingId;
+      const b = p.source === "Sect building" && bid ? BUILDINGS.find((x) => x.id === bid) : undefined;
+      return b ? { ...p, source: `${b.name} Lv.${game.buildings?.[bid!] ?? 0}` } : p;
+    }),
+    ...[...lifeSpeed].map(([source, value]) => ({ source, value })),
+  ].filter((p) => Math.abs(p.value) >= 0.005);
+  const sect = (rates.gatherSpeedParts ?? []).filter((p) => Math.abs(p.value) >= 0.005);
+  const doubles: { source: string; value: number }[] = [
+    { source: tool ? tool.name : "Tool", value: tool?.doubleChance ?? 0 },
+    { source: node ? `Mastery of ${node.name}` : "Spot mastery", value: (sp.masteryLevel - 1) * SKILL_TUNING.masteryDoublePerLevel },
+    { source: "Skill mastery perks", value: masteryTotals(game, skill).double },
+    ...[...lifeDouble].map(([source, value]) => ({ source, value })),
+  ].filter((p) => Math.abs(p.value) >= 0.005);
+  const Line: React.FC<{ source: string; value: string }> = ({ source, value }) => (
+    <li className="flex items-baseline justify-between gap-2 py-0.5 text-[12px]">
+      <span className="min-w-0 truncate text-ink-2">{source}</span>
+      <span className="shrink-0 font-semibold tabular-nums text-jade">{value}</span>
+    </li>
+  );
+  return (
+    <Panel padding="sm">
+      <div className="flex items-center gap-3">
+        {tool ? (
+          <ItemIcon kind="tool" itemKey={tool.id} size={44} />
+        ) : (
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-dashed border-ink-2/35 text-ink-3">
+            <InkIcon name="lock" size={14} />
+          </span>
+        )}
+        <div className="min-w-0 flex-1">
+          <div className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-gold">In your hand</div>
+          <div className="truncate text-[14px] font-bold leading-tight text-ink">{tool ? tool.name : "No tool yet"}</div>
+          <div className="text-[11.5px] tabular-nums text-ink-3">
+            Speed ×{sp.mult.toFixed(2)} · {pct(sp.doubleChance)} double finds
+          </div>
+        </div>
+        {onShowTools && (
+          <Button variant="ghost" size="sm" onClick={onShowTools}>
+            Tools ›
+          </Button>
+        )}
+      </div>
+      <button
+        type="button"
+        className="pressable mt-2 flex w-full items-center justify-between gap-2 border-t border-[color:var(--hairline)] pt-2 text-left text-[12px] font-semibold text-ink-2"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+      >
+        Where your speed comes from
+        <FoldToggle open={open} />
+      </button>
+      {open && (
+        <div className="anim-unroll mt-1.5 space-y-2">
+          <div>
+            <div className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-ink-3">This craft (added together)</div>
+            <ul>
+              {craft.length ? craft.map((p) => <Line key={p.source} source={p.source} value={`+${pct(p.value)}`} />) : <Line source="Nothing yet" value="+0%" />}
+            </ul>
+          </div>
+          {sect.length > 0 && (
+            <div>
+              <div className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-ink-3">
+                Every gathering craft (×{rates.gatherSpeedMult.toFixed(2)})
+              </div>
+              <ul>
+                {sect.map((p) => (
+                  <Line key={p.source} source={p.source} value={`+${pct(p.value)}`} />
+                ))}
+              </ul>
+            </div>
+          )}
+          <div>
+            <div className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-ink-3">Double finds ({pct(sp.doubleChance)})</div>
+            <ul>
+              {doubles.length ? doubles.map((p) => <Line key={p.source} source={p.source} value={`+${pct(p.value)}`} />) : <Line source="Nothing yet" value="+0%" />}
+            </ul>
+          </div>
+          {!node && <p className="text-[11px] leading-snug text-ink-3">Each spot adds its own mastery once you gather there.</p>}
+        </div>
+      )}
+    </Panel>
+  );
+};
 
 /** Small drop icons with chances. */
 const DropRow: React.FC<{ node: GatheringNodeDef }> = ({ node }) => {
@@ -93,7 +206,7 @@ const HANDS_ON_LABEL: Record<GatheringSkillId, string> = {
   hunting: "Set the snares yourself",
 };
 
-export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions, onPlayLive, onOpenSkill, heroPortrait }) => {
+export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions, onPlayLive, onOpenSkill, heroPortrait, onShowTools }) => {
   const def = SKILL_DEFS[skill];
   // Re-sync the smooth progress bar with the game when the app comes back to the foreground.
   const [syncKey, setSyncKey] = useState(0);
@@ -245,6 +358,8 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
           </p>
         </Panel>
       )}
+
+      <EdgePanel game={game} skill={skill} node={activeNode} rates={rates} onShowTools={onShowTools} />
 
       <ScrollHeader title="Regions" meta={`${nodes.filter((n) => canUseNode(game, n)).length}/${nodes.length} open`} className="mb-0 mt-1" />
       {regions.map(({ zone, zi, list }) => {

@@ -2882,17 +2882,19 @@ export function calculateEconomyRates(state: GameState) {
     0
   );
   /** Global gathering speed (each location adds its own tool / mastery / building bonus on top). */
-  const gatherSpeedMult =
-    1 +
-    (workshopSteward ? 0.2 : 0) +
-    compendiumBonus.gatherSpeedBonus +
-    samsaraGatherBonus +
-    skillBonuses.gatherSpeedBonus +
-    hallMasterBonuses.gatherSpeedBonus +
-    Math.min(
-      SKILL_TUNING.globalGatherMax,
-      (gatheringLevelSum - GATHERING_SKILLS.length) * SKILL_TUNING.globalGatherPerLevel
-    );
+  // Each part named, for the gathering page's "what speeds you up" list (the multiplier is 1 + their sum).
+  const gatherSpeedParts: { source: string; value: number }[] = [
+    { source: "Workshop steward", value: workshopSteward ? 0.2 : 0 },
+    { source: "Archive records", value: compendiumBonus.gatherSpeedBonus },
+    { source: "Samsara marks", value: samsaraGatherBonus },
+    { source: "Dao Tree", value: skillBonuses.gatherSpeedBonus },
+    { source: "Hall overseers", value: hallMasterBonuses.gatherSpeedBonus },
+    {
+      source: "All your gathering crafts",
+      value: Math.min(SKILL_TUNING.globalGatherMax, (gatheringLevelSum - GATHERING_SKILLS.length) * SKILL_TUNING.globalGatherPerLevel),
+    },
+  ];
+  const gatherSpeedMult = 1 + gatherSpeedParts.reduce((sum, p) => sum + p.value, 0);
 
   return {
     qiPerSec,
@@ -2907,6 +2909,7 @@ export function calculateEconomyRates(state: GameState) {
     growTimeMult,
     missionTimeMult,
     gatherSpeedMult,
+    gatherSpeedParts,
     lifeBonuses,
     playerMaxHp,
     protoGearBonus,

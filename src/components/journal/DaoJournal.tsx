@@ -67,7 +67,7 @@ export const DaoJournal: React.FC<DaoJournalProps> = ({
       open={open}
       onClose={onClose}
       title="Dao Journal"
-      subtitle="Story · Mandates · Unlocks · Chronicle"
+      subtitle="Story · Mandates · Unlocks · Annals"
       tutorialHost
       bodyRef={bodyRef}
       toolbar={
@@ -80,7 +80,7 @@ export const DaoJournal: React.FC<DaoJournalProps> = ({
             { id: "path", label: "Dao Path", badge: counts.story + counts.dispatches },
             { id: "mandates", label: "Mandates", badge: counts.mandates },
             { id: "unlocks", label: "Unlocks" },
-            { id: "chronicle", label: "Chronicle" },
+            { id: "chronicle", label: "Annals" },
           ]}
         />
       }

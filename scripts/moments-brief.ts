@@ -19,6 +19,24 @@ const have = existingArt().get("moments") ?? new Set<string>();
 const roster = new Map(createFullCompanionRoster().map((c) => [c.id, c]));
 const plain = (s: string) => s.replace(/\{fullName\}|\{name\}|\{surname\}/g, "the Sovereign").replace(/\|/g, "/");
 
+/** Art direction per moment (by zone id): the shot, her pose and expression, light and mood. */
+const SHOT: Record<string, string> = {
+  bamboo_hollows: "Close and low among towering bamboo, morning light slanting through. Lin Yue kneels with her fingertips on the highest notch carved into a thick old stalk, laughing and teary at once. The Sovereign’s hand rests on the stalk at the frame edge. Bamboo leaves drift down. Soft greens, warm gold.",
+  misty_thickets: "A band of fog parting like a curtain. Behind it, faint ghostly figures of disciples run down a lantern-lit path with fire on the ridge. Fairy Yun Xi in the foreground, one hand raised as if touching the fog, glancing sidelong at the viewer, knowing. Cool blue-green, lantern-gold accents.",
+  ironback_ravine: "Tall, vertical composition deep in the ravine. A perfectly straight sword cut runs through the rock face into darkness, faintly glowing. Su Qingxue lays her palm flat on it, frost spreading from her hand across the stone, and turns her head toward the viewer with a frown of recognition. Lamplight from below.",
+  lotus_marshes: "Dusk over a field of red lotus. Hua Qian tucks an old pressed blood-lotus behind her ear with a dangerous, teasing smile, a knife at her hip, her reflection in the dark water. Crimson, black and gold.",
+  coldiron_caverns: "A dark gallery lit by one lantern. In the rock wall, a perfect cauldron-shaped hollow, every ridge sharp. Yan Ming, sleeves rolled up, grins over her shoulder at the viewer while her thumb traces the mould. Warm forge-orange light against cold blue stone.",
+  frostveil_steppe: "Wide shot of the snowy steppe. A herd of steaming wild yaks has stopped in a ring. In the middle, Ying Xue crouches in her fur hood beside fresh tracks and looks up at the Sovereign (seen from behind). Wind-blown snow, a pale gold sun low on the horizon.",
+  ashen_wastes: "Black obsidian ground cracking open, ash swirling up. A sword hilt rises out of the glass. Dugu Xue lunges in close, eyes bright and fierce, her hand hovering just short of the hilt. A red-brown sky over the wastes.",
+  wyrm_trench: "The trench wall blazes: every gem in the rock flares at once while the ground heaves. Chi Lian, pale beneath her paint, stares down into the glowing rock, hair lifted by the heat. Deep reds and molten orange.",
+  abyss_underways: "A black river in a vast cavern. A glowing lantern flower drifts on the water, ringed by the pale light of tiny shrimp. Shu Yao, translucent, in her ghost-bride robes, stands at the water’s edge with folded hands, looking back over her shoulder. Melancholy blue with soft gold.",
+  roc_peaks: "From above, storm clouds tear open around one enormous roc eye that fills half the frame. On a narrow ledge, Qing Mo shields her scroll with her sleeve, brush raised, robes whipping in the wind. A storm-blue crown plume falls toward her.",
+  cloud_sea: "The edge of a floating isle above an endless sea of cloud. A great chunk of pale stone falls silently past, far below. Kite fishermen on the next isle. Gu Qingcheng holds a cipher ledger open, counting, with a cool, knowing smile at the viewer. Soft pastel sky.",
+  starfall_ruins: "Night in a ruined moon garden carpeted with open white moonflowers. Saintess Xing Lan sits in the middle doing nothing at all, patting the moss beside her without looking up. Above, a clear starry sky with no fate threads anywhere. Serene silver and indigo.",
+  relic_ruins: "An overgrown garden below a broken pagoda, dappled sunlight. One perfectly straight row of herbs leans toward the viewer. Yao Ling kneels in the soil holding a lingzhi, looking up with bright, earnest eyes. Lush greens and gold.",
+  unwritten_edge: "A blank white landscape like an unfinished ink sketch: hills and trees in outline only. A stone with one half-carved character. The Sovereign, seen from behind, finishes the last stroke with a fingertip; where the stroke ends, the stone turns grey and solid and real. Far above, the faint shape of a vast eye in the white sky.",
+};
+
 const rows = GATHERING_MOMENTS.map((m, zi) => ({ m, zone: ZONES[zi] })).filter(({ zone }) => zone && !have.has(zone.id));
 
 const md = `# Gemini brief: gathering moments (${rows.length} event paintings)
@@ -31,6 +49,12 @@ with the folder layout under “What to deliver”.
 ## What they are for
 While the player gathers in one of the world's fourteen regions, once, a short scene happens there, mostly with a
 companion whose story belongs to that land. The painting heads the scene's window, above its text.
+
+## Make each one a full scene, not a pose
+Each painting is **a full illustrated scene of the moment itself**, like a story CG: a real composition with
+depth, movement and light, the companion **doing** what the moment says, with her own expression and body
+language. **Not** a standing figure pasted on a landscape, not a portrait, not a character sheet. Every
+painting should feel different from the others: its own camera angle, framing and palette (see “Shot” below).
 
 ## Style
 - The same hand-painted Chinese ink-and-watercolour (guofeng) look as the region paintings in \`references/regions/\`
@@ -46,14 +70,18 @@ companion whose story belongs to that land. The painting heads the scene's windo
 at the sides on narrow phones).
 
 ## The moments
-| File | Region · spot | Companion | What happens |
-|---|---|---|---|
 ${rows
   .map(({ m, zone }) => {
     const c = m.companionId ? roster.get(m.companionId) : undefined;
-    return `| \`moments/${zone.id}.webp\` | ${zone.name} | ${c ? c.name : "none (the Sovereign alone)"} | ${plain(m.text)} ${m.withCompanion ? plain(m.withCompanion) : plain(m.alone ?? "")} |`;
+    return [
+      `### \`moments/${zone.id}.webp\` · ${m.title}`,
+      `- **Where:** ${zone.name}`,
+      `- **Who:** ${c ? `${c.name} (references/companions/${c.id}_portrait.webp and _figure.webp)` : "the Sovereign alone, seen from behind"}`,
+      `- **Shot:** ${SHOT[zone.id] ?? ""}`,
+      `- **The moment (story text):** ${plain(m.text)} ${m.withCompanion ? plain(m.withCompanion) : plain(m.alone ?? "")}`,
+    ].join("\n");
   })
-  .join("\n")}
+  .join("\n\n")}
 
 ## What to deliver
 \`\`\`

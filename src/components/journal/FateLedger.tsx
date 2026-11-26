@@ -6,6 +6,7 @@ import { sceneText } from "../ui/SceneText";
 import type { GameState } from "../../types/game";
 import { REALM_TARGETS } from "../../data/gameData";
 import { EPILOGUE_TEXT } from "../../data/consequences/epilogue";
+import { COMPANION_ENDINGS } from "../../data/consequences/endings";
 import { DOMAIN_COURTS } from "../../data/domains";
 import { companionEnding, endingFlag, endingTier, fateLedger } from "../../game/consequences";
 import { Button, Panel, ScrollHeader, Seal, cx } from "../ui";
@@ -196,5 +197,74 @@ export const EpiloguePanel: React.FC<{ game: GameState; onOpenSamsara?: () => vo
         )}
       </Panel>
     </div>
+  );
+};
+
+const ENDING_NAME: Record<string, string> = {
+  ending_pen_broken: "The Pen Broken",
+  ending_script_devoured: "The New Dao",
+  ending_pen_kept: "The Hidden Author",
+};
+
+/** Lives before this one: how far each went, its ending, and (for a finished life) its epilogue to re-read. */
+export const PastLivesPanel: React.FC<{ game: GameState }> = ({ game }) => {
+  const lives = [...(game.pastLives ?? [])].reverse();
+  if (!lives.length) return null;
+  const nameOf = (id: string) => game.companions.find((c) => c.id === id)?.name ?? id;
+  const portraitOf = (id: string) => game.companions.find((c) => c.id === id)?.portraitUrl;
+  const order: Record<string, number> = { devoted: 0, bonded: 1, friend: 2, strained: 3, absent: 4 };
+  const seen = game.endingsSeen ?? [];
+  return (
+    <Panel>
+      <ScrollHeader title="Past lives" meta={`${lives.length} · endings ${seen.length}/3`} />
+      <ul className="divide-y divide-[color:var(--hairline)]">
+        {lives.map((life) => {
+          const close = Object.entries(life.bonds)
+            .filter(([, b]) => b.wed || b.elevated)
+            .map(([id]) => nameOf(id));
+          const tiers = Object.entries(life.endingTiers ?? {}).sort((a, b) => (order[a[1]] ?? 9) - (order[b[1]] ?? 9));
+          return (
+            <li key={life.cycle} className="py-2.5">
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="font-heading text-[15px] text-ink">Cycle {life.cycle}</span>
+                <span className="text-[11.5px] font-semibold text-[#8a6418]">
+                  {life.ending ? ENDING_NAME[life.ending] ?? "An ending" : `Chapter ${Math.min(12, life.chapter)}, unfinished`}
+                </span>
+              </div>
+              {close.length > 0 && <p className="mt-0.5 text-[12px] text-ink-3">Closest: {close.slice(0, 6).join(", ")}</p>}
+              {life.ending && (
+                <details className="group mt-1.5">
+                  <summary className="cursor-pointer list-none text-[12.5px] font-bold text-vermilion">
+                    <span className="group-open:hidden">Read that life’s epilogue ›</span>
+                    <span className="hidden group-open:inline">That life’s epilogue</span>
+                  </summary>
+                  <div className="mt-2 space-y-3">
+                    <Prose text={EPILOGUE_TEXT.pathIntro[life.ending as keyof typeof EPILOGUE_TEXT.pathIntro] || ""} />
+                    <ul className="divide-y divide-[color:var(--hairline)]">
+                      {tiers.map(([id, tier]) => {
+                        const text = COMPANION_ENDINGS.find((x) => x.companionId === id)?.endings[tier as keyof typeof TIER_LABEL];
+                        if (!text) return null;
+                        return (
+                          <li key={id} className="flex gap-2.5 py-2">
+                            {portraitOf(id) && <img decoding="async" src={portraitOf(id)} alt="" className="h-10 w-10 shrink-0 rounded-full object-cover object-top" />}
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-baseline gap-2">
+                                <span className="text-[13px] font-bold text-ink">{nameOf(id)}</span>
+                                <span className="text-[11px] font-semibold text-[#8a6418]">{TIER_LABEL[tier as keyof typeof TIER_LABEL]}</span>
+                              </div>
+                              <Prose text={text} className="mt-0.5" />
+                            </div>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                </details>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </Panel>
   );
 };

@@ -457,9 +457,8 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
                     >
                       <span className="min-w-0">
                         <span className="block text-[13.5px] font-semibold text-[#f1eee6]">{c.label}</span>
-                        <span className="block text-[11.5px] text-[#8f8c86]">{c.hint}</span>
+                        {c.hint && <span className="block text-[11.5px] text-[#8f8c86]">{c.hint}</span>}
                       </span>
-                      <span className="shrink-0 text-[12px] font-bold tabular-nums text-gold-2">{Math.round(c.winChance * 100)}%</span>
                     </button>
                   </li>
                 ))}

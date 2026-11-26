@@ -50,6 +50,16 @@ export interface BreakthroughRequirement {
  * gear is a check only ("wear an artifact of at least this tier").
  * Garden -> Alchemy / Workshop / Forge -> Breakthrough.
  */
+const LATE_OFFERING: Record<number, BreakthroughRequirement> = {
+  7: { kind: "herb", key: "orchid", need: 2 },
+  8: { kind: "herb", key: "ginseng", need: 2 },
+  9: { kind: "herb", key: "dewflower", need: 2 },
+  10: { kind: "herb", key: "flameberry", need: 2 },
+  11: { kind: "herb", key: "flameberry", need: 3 },
+  12: { kind: "herb", key: "goldmillet", need: 2 },
+  13: { kind: "herb", key: "goldmillet", need: 3 },
+};
+
 export function getBreakthroughRequirements(targetRealmIndex: number): BreakthroughRequirement[] {
   const t = targetRealmIndex;
   if (t <= 1) return [];
@@ -79,7 +89,9 @@ export function getBreakthroughRequirements(targetRealmIndex: number): Breakthro
     { kind: "pill", key: "breakPill", need: 1 },
     { kind: "pill", key: "tribulationPill", need: 1 },
     { kind: "scroll", key: "breakTalisman", need: 1 },
-    { kind: "herb", key: t % 2 === 0 ? "lotus" : "orchid", need: 2 + Math.floor((t - 7) / 2) },
+    // A different garden offering for each late realm (they were the same starter herbs every time), from
+    // crops a gardener reaches without a high Farming level, so no realm waits on a far-off skill.
+    LATE_OFFERING[t] ?? { kind: "herb", key: "orchid", need: 2 },
     // Artifact tier rises every two realms: T2 at 7-8, T3 at 9-10, T4 at 11-12, T5 at 13.
     { kind: "gear", key: "gear", need: Math.min(5, 2 + Math.floor((t - 7) / 2)) },
   ];

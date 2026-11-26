@@ -164,7 +164,7 @@ export const HANDBOOK: HandbookChapter[] = [
         heading: "What you need",
         items: [
           "A **full Qi bar** for the realm.",
-          "**Items**: into Qi Condensation I, nothing; into II, a Qi Pill and 2 Spirit Grass; into III, a Qi Pill and a Jade Lotus; into Foundation Establishment, a Breakthrough Elixir, 2 Jade Lotus and an **equipped artifact**; from Golden Core on, Meridian Pills and Heaven-Stabilising Wards join in, and from Soul Transformation Heaven-Defying Pills and ever stronger artifacts. The breakthrough screen lists what is missing.",
+          "**Items**: into Qi Condensation I, nothing; into II, a Qi Pill and 2 Spirit Grass; into III, a Qi Pill and a Jade Lotus; into Foundation Establishment, a Breakthrough Elixir, 2 Jade Lotus and an **equipped artifact**; from Golden Core on, Meridian Pills and Heaven-Stabilising Wards join in, and from Soul Transformation Heaven-Defying Pills, ever stronger artifacts and a garden offering that changes with each realm (Blood Orchid, then Golden Dragon Ginseng, Moonlight Dewflower, Phoenix Flameberry and Golden Spirit Millet). The breakthrough screen lists what is missing.",
           "Items are only used up if you succeed. Gear is only checked, never consumed.",
           "“**Breakthrough Ready**” only lights up when the Qi bar *and* every item are in hand. With a full bar but something missing you see a calm “**Prepare for Breakthrough**” that names what is missing.",
         ],

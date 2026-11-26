@@ -51,7 +51,8 @@ import { startHunt, stepHunt, zoneCreatures } from "../src/game/martialEngine";
 import { stepLifeSkills } from "../src/game/skillsEngine";
 import type { DialogueTone, GameState } from "../src/types/game";
 import { COMPANION_TALKS, REACH_OUTS, loadCompanionTalks } from "../src/data/companions";
-import { getNextSteps } from "../src/components/shell/nextStep";
+import { buildBlocker, getNextSteps } from "../src/components/shell/nextStep";
+import { BUILDINGS } from "../src/data/gameData";
 import { bondGate, bondGateText, flagClosed, nextAuthoredTalk, openOptions } from "../src/data/guidedDialogue";
 import { namedCompanions } from "../src/data/companions/costars";
 import { reforgeCost, rerollGear, upgradeGear } from "../src/game/reforge";
@@ -1267,6 +1268,23 @@ test("an Immortal piece is a masterwork with a stable name and lore; legendaries
   assert.equal(createGearInstance(r, "Heaven").masterLore, undefined);
   const leg = FORGE_RECIPES.find((x) => x.legendary)!;
   assert.equal(asMasterwork({ ...createGearInstance(leg, "Legendary"), rarity: "Immortal" }).masterLore, undefined);
+});
+
+test("the next-step card only offers builds that can start, below the story", () => {
+  const s = fresh();
+  s.tutorial = { ...s.tutorial, status: "done" };
+  s.stones = 1e9;
+  s.resources = Object.fromEntries(Object.keys(s.resources).map((k) => [k, 1e6])) as typeof s.resources;
+  s.herbs = Object.fromEntries(Object.keys(s.herbs).map((k) => [k, 1e6])) as typeof s.herbs;
+  s.companions = s.companions.map((c) => (c.id === "linyue" ? { ...c, recruited: true } : c));
+  const ids = getNextSteps(s).map((x) => x.id);
+  assert.ok(!ids.includes("build"), "no build offered without a Hall Master");
+  assert.ok(ids.includes("hall_master"), "it asks for a Hall Master instead");
+  if (ids.includes("story")) assert.ok(ids.indexOf("story") < ids.indexOf("hall_master"));
+  const b = BUILDINGS[0];
+  s.buildingMasters = { ...(s.buildingMasters ?? {}), [b.id]: { companionId: "linyue", mode: "asked" } } as typeof s.buildingMasters;
+  assert.equal(buildBlocker(s, b.id), null);
+  assert.ok(getNextSteps(s).some((x) => x.id === "build"));
 });
 
 test("the ending leads to the epilogue", () => {

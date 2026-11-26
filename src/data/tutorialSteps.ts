@@ -542,9 +542,10 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
       { id: "life-start-mine_copper", hint: "Tap Start on Spirit Copper Seam." },
       { id: "life-card-mining", hint: "Tap the Mining card." },
     ],
-    explainIf: (g) => Boolean(g.activeTask),
-    isDone: (g) => Boolean(g.activeTask),
-    doneText: "The pick rings on spirit copper. Gathering continues even while you sleep.",
+    // Only gathering counts (a hunt left running from the last scroll shares the same slot).
+    explainIf: (g) => g.activeTask?.kind === "gather",
+    isDone: (g) => g.activeTask?.kind === "gather",
+    doneText: "The pick rings on spirit copper. Gathering continues even while you sleep. One idle art runs at a time: starting another (a hunt, a craft) takes its place.",
   },
   {
     id: "seclusion",

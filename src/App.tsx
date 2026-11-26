@@ -152,6 +152,8 @@ function catchUpTimeAway(
   const rawStones = Math.floor(rates.stonesPerSec * cappedSec);
   const mins = Math.floor(cappedSec / 60);
   const elapsedText = mins >= 60 ? `${Math.floor(mins / 60)}h ${mins % 60}m` : mins > 0 ? `${mins}m` : `${cappedSec}s`;
+  // Say so when the time away ran past the cap (it used to be silently cut).
+  const overCap = elapsedSec > cappedSec + 60;
 
   let next: GameState = {
     ...prev,
@@ -183,7 +185,8 @@ function catchUpTimeAway(
     }
   }
   const finalState = stepGateVisitors(stepTravel(completeFinishedJobs(next, now), now), now);
-  const summary = elapsedSec >= 60 || combatSummary ? buildAwaySummary(prev, finalState, elapsedText, now, combatSummary) : null;
+  const built = elapsedSec >= 60 || combatSummary ? buildAwaySummary(prev, finalState, elapsedText, now, combatSummary) : null;
+  const summary = built && overCap ? { ...built, capHours: SKILL_TUNING.offlineCapHours } : built;
   return { next: finalState, summary };
 }
 

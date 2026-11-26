@@ -601,6 +601,9 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
               </p>
               <p className="mt-1 text-xs leading-relaxed text-[#55555c]">
                 You can replay the Cloudpeak Initiation any time from the menu (☰) in the top bar.
+                {!game.tutorial.rewarded && !game.tutorial.replay
+                  ? ` The elders’ gift of ${TUTORIAL_REWARD_STONES} Spirit Stones is only for finishing it.`
+                  : ""}
               </p>
               <div className="mt-3 grid grid-cols-2 gap-2">
                 <button

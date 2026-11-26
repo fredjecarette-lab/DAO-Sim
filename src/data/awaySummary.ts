@@ -13,6 +13,8 @@ import { parseAcupoint } from "./cultivation/meridians";
 
 export interface AwaySummary {
   elapsedText: string;
+  /** Set when the time away ran past the offline cap (only this many hours counted). */
+  capHours?: number;
   qiGained: number;
   stonesGained: number;
   /** Finished timed jobs, e.g. "Spirit Qi Pill (Alchemy)". */

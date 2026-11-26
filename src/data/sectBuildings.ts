@@ -527,6 +527,9 @@ const HALL_SIGNATURE_COMPANIONS: Record<string, { tierS: string[]; tierA: string
   },
 };
 
+/** Bounds on what Hall Masters add: companion levels counted, the summed Qi bonus and stones per second. */
+export const HALL_MASTER_CAPS = { levelTerm: 20, qiPct: 150, stonesPerSec: 12 };
+
 export function getCompanionHallFit(
   companion: Companion,
   buildingId: string,
@@ -559,7 +562,8 @@ export function getCompanionHallFit(
       : Math.max(companion.affection, companion.trust);
   const scale =
     tierMult *
-    (1 + Math.max(0, companion.level - 1) * 0.14 + bondStat * 0.005) *
+    // Companion levels count up to a point (review: levels have no cap, so the hall bonus ran to ×23).
+    (1 + Math.min(HALL_MASTER_CAPS.levelTerm, Math.max(0, companion.level - 1)) * 0.14 + bondStat * 0.005) *
     (1 + Math.max(0, buildingLevel - 1) * 0.06);
 
   // Ordered by Sovereign Decree gives +20% raw Hall output; Asked Kindly grants extra Harmonious Qi
@@ -679,8 +683,8 @@ export function computeAllHallMasterBonuses(state: GameState): {
   }
 
   return {
-    qiMult: 1 + totalQiPct / 100,
-    stonesPerSec: totalStones,
+    qiMult: 1 + Math.min(HALL_MASTER_CAPS.qiPct, totalQiPct) / 100,
+    stonesPerSec: Math.min(HALL_MASTER_CAPS.stonesPerSec, totalStones),
     powerBonus: totalPower,
     growSpeedBonus: Math.min(0.35, totalGrowPct / 100),
     gatherSpeedBonus: totalGatherPct / 100,

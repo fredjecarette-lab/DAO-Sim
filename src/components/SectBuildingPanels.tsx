@@ -2,7 +2,7 @@
 // the Library, the Training Grounds, the Inner Pavilion, the Shadow Hall and the art header.
 
 import React, { useState } from "react";
-import { BUILDINGS } from "../data/gameData";
+import { BUILDINGS, pavilionGiftBonus } from "../data/gameData";
 import { MAX_SOIL_LEVEL, getSoilUpgrade, plotGrade } from "../data/garden";
 import {
   BUILDING_ACTIVITY,
@@ -95,7 +95,7 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
     : null;
   const assignedFit =
     assignedCompanion && assignedMasterSlot
-      ? getCompanionHallFit(assignedCompanion, buildingId, assignedMasterSlot.mode)
+      ? getCompanionHallFit(assignedCompanion, buildingId, assignedMasterSlot.mode, Math.max(1, level))
       : null;
 
   const needsMasterToRestore =
@@ -106,8 +106,8 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
 
   const rank = { S: 3, A: 2, B: 1 } as const;
   const sortedCandidates = [...recruitedCompanions].sort((a, b) => {
-    const fitA = getCompanionHallFit(a, buildingId, "asked");
-    const fitB = getCompanionHallFit(b, buildingId, "asked");
+    const fitA = getCompanionHallFit(a, buildingId, "asked", Math.max(1, level));
+    const fitB = getCompanionHallFit(b, buildingId, "asked", Math.max(1, level));
     if (rank[fitB.tier] !== rank[fitA.tier]) return rank[fitB.tier] - rank[fitA.tier];
     return b.level - a.level;
   });
@@ -234,8 +234,8 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
             <SubHeading className="mt-1">Candidates</SubHeading>
             <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
               {sortedCandidates.map((comp) => {
-                const fitAsked = getCompanionHallFit(comp, buildingId, "asked");
-                const fitOrdered = getCompanionHallFit(comp, buildingId, "ordered");
+                const fitAsked = getCompanionHallFit(comp, buildingId, "asked", Math.max(1, level));
+                const fitOrdered = getCompanionHallFit(comp, buildingId, "ordered", Math.max(1, level));
                 const isCurrent = assignedCompanion?.id === comp.id;
                 const currentMode = isCurrent ? assignedMasterSlot?.mode : null;
                 const otherHallId = Object.entries(game.buildingMasters ?? {}).find(
@@ -626,7 +626,7 @@ export const InnerPavilionPanel: React.FC<{
   const level = game.buildings.jade_pavilion ?? 0;
   const residents = game.companions.filter((c) => c.recruited && !c.staysInDomain);
   const incenseCount = game.pills.lotusIncense ?? 0;
-  const romanceBonus = Math.floor(level * 1.5);
+  const romanceBonus = pavilionGiftBonus(game);
   const auraPct = level * 8;
 
   return (

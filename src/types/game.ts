@@ -1572,6 +1572,8 @@ export interface CampaignChoiceOutcome {
   reqPill?: PillKey;
   reqScroll?: ScrollKey;
   reqPowerRatio?: number;
+  /** Influence spent on this choice (the court favours a Sovereign can call in). */
+  reqInfluence?: number;
   hpDeltaPct?: number;
   bossAtkWeakenPct?: number;
   bossHpDamagePct?: number;

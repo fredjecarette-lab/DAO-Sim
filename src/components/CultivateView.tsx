@@ -1,4 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { INSCRIPTION_TUNING, inscriptionBonus } from "../data/cultivation/inscriptions";
+import { inscriptionCost, spendableLayerQi } from "../game/cultivationEngine";
 import { realmStageLabel } from "../data/cultivation/names";
 import { Check, Compass, Sparkles, X } from "lucide-react";
 import { REALMS, TECHNIQUES } from "../data/gameData";
@@ -61,6 +63,8 @@ interface CultivateViewProps {
   domainPowerBonus?: number;
   onMeditate: () => void;
   onBreakthrough: () => void;
+  /** At the peak of the last realm: write a page of the Unwritten (the capstone). */
+  onInscribe?: () => void;
   /** Phase 7: Meditation skill strip + running gathering action. */
   lifeStrip?: {
     meditationLevel: number;
@@ -130,6 +134,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
   domainPowerBonus = 0,
   onMeditate,
   onBreakthrough,
+  onInscribe,
   lifeStrip,
   cult,
   onSeekFate,
@@ -361,7 +366,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="text-[12px] font-semibold uppercase leading-snug tracking-[0.06em] text-ink-3">
-                      {lp.peakFull ? "Ready to ascend" : layerLabel(lp.layer)}
+                      {lp.peakFull ? (isMaxRealm ? "The peak of the path" : "Ready to ascend") : layerLabel(lp.layer)}
                     </p>
                     <p className="truncate text-[17px] font-bold leading-tight text-jade tabular-nums">
                       +{formatRate(qiPerSec)} Qi/s
@@ -585,7 +590,55 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                 right={canBreak && allReady ? <Seal glyph="備" tone="jade" size={24} stamp label="Ready" /> : undefined}
               />
               {isMaxRealm || !check ? (
-                <p className="text-[13px] text-ink-2">Peak realm reached. Nothing above but the Heavens.</p>
+                (() => {
+                  const pages = gameState.cultivation.inscriptions ?? 0;
+                  const cost = inscriptionCost(gameState);
+                  const have = spendableLayerQi(gameState);
+                  const bonus = inscriptionBonus(pages);
+                  return (
+                    <div>
+                      <p className="text-[13px] leading-relaxed text-ink-2">
+                        No realm is left above you. At the peak, the Qi you gather writes <b>pages of the Unwritten</b> instead: each one
+                        a small, permanent gain.
+                      </p>
+                      <dl className="mt-2 divide-y divide-[color:var(--hairline)] text-[13px]">
+                        <div className="flex items-center justify-between gap-3 py-1.5">
+                          <dt className="text-ink-3">Pages written</dt>
+                          <dd className="font-bold tabular-nums text-ink">
+                            {pages}/{INSCRIPTION_TUNING.max}
+                          </dd>
+                        </div>
+                        <div className="flex items-center justify-between gap-3 py-1.5">
+                          <dt className="text-ink-3">Their gift</dt>
+                          <dd className="font-bold tabular-nums text-jade">
+                            +{Math.round((bonus.qiMult - 1) * 100)}% Qi · +{Math.round((bonus.powerMult - 1) * 100)}% Power
+                          </dd>
+                        </div>
+                        {cost !== null && (
+                          <div className="flex items-center justify-between gap-3 py-1.5">
+                            <dt className="text-ink-3">Next page</dt>
+                            <dd className="font-bold tabular-nums text-ink">
+                              {formatQi(Math.min(have, cost))} / {formatQi(cost)} Qi
+                            </dd>
+                          </div>
+                        )}
+                      </dl>
+                      {cost !== null && onInscribe ? (
+                        <Button
+                          variant={lp.peakFull && have >= cost ? "gold" : "ghost"}
+                          block
+                          className="mt-2"
+                          disabled={!lp.peakFull || have < cost}
+                          onClick={onInscribe}
+                        >
+                          {lp.peakFull ? (have >= cost ? "Write a page" : "Gather more Qi at the peak") : "Reach the peak (Layer 9) first"}
+                        </Button>
+                      ) : cost === null ? (
+                        <p className="mt-2 text-[12.5px] italic text-ink-3">The book is full. The last page reads: “And then…”</p>
+                      ) : null}
+                    </div>
+                  );
+                })()
               ) : (
                 <>
                   <dl className="divide-y divide-[color:var(--hairline)] text-[13px]">

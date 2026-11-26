@@ -166,6 +166,131 @@ const SCENES: HeartDemonScene[] = [
   },
 ];
 
+/**
+ * One vision per Heart Demon threshold, keyed to where the story stands (review: one vision repeated five
+ * times and ignored the canon). The Script pushes hardest at a breakthrough, so each vision is a page of
+ * the life it wrote for you. The answer true to your path changes with your path.
+ */
+interface RealmVision {
+  title: string;
+  text: string;
+  /** "True to your path", by path. */
+  embrace: Record<AlignmentType, string>;
+  deny: string;
+  sever: string;
+  win: string;
+  shaken: string;
+  fall: string;
+}
+
+const REALM_VISIONS: Record<number, RealmVision> = {
+  4: {
+    title: "The Night Cloudpeak Burned",
+    text: "You stand on the old stair again, ten thousand years ago. Torches climb toward you, carried by disciples you taught to hold a sword. The roofs of Cloudpeak are already burning. “You could have played your part,” says the Script, in your own voice. “Look what refusing cost them.”",
+    embrace: {
+      right: "“I refused so no one else would burn for a story.”",
+      demon: "“Then I will take back every flame, with interest.”",
+      villain: "“A good villain learns from his first ending.”",
+      neutral: "“It cost me. I would still refuse.”",
+    },
+    deny: "Tell yourself it was all their fault",
+    sever: "Close your eyes until the smoke clears",
+    win: "The torches gutter one by one. What is left is the stair, and you, climbing it again by choice.",
+    shaken: "The fire goes out, but you can still hear the roof beams falling.",
+    fall: "You run down the stair to stop them, and the stair has no end.",
+  },
+  5: {
+    title: "Every Thread You Cut",
+    text: "Every black thread you have cut from someone's fate drifts down around you, and each one ties itself to your wrist. “A life saved from the Script is a debt,” the Script says mildly. “Someone pays it. Shall it be you, or her?” Through the mist you see the girl from the broken stair, laughing on a herb terrace.",
+    embrace: {
+      right: "“Then put it on my account. All of it.”",
+      demon: "“Debts are for those who can't devour their creditor.”",
+      villain: "“Send the bill to the hero. He can afford it.”",
+      neutral: "“I cut them. I'll carry them.”",
+    },
+    deny: "Pretend you never cut a single thread",
+    sever: "Burn the threads with Fate Sight",
+    win: "The threads loosen and fall away, grey and harmless. She keeps laughing; she never knew.",
+    shaken: "Most of the threads fall away. One stays knotted at your wrist, and you let it.",
+    fall: "The threads pull tight, and for a heartbeat you cannot tell which life is yours.",
+  },
+  6: {
+    title: "The Name on the Stele",
+    text: "A stone stele rises from the dark with your name carved on it, and a patient chisel is scraping it away, stroke by stroke. As each stroke goes, faces you love look through you as if you were mist. “No one remembers a villain,” the Script says. “Why should they remember you?”",
+    embrace: {
+      right: "“Let them forget me. Let them live.”",
+      demon: "“Then I will carve it into Heaven instead.”",
+      villain: "“A name no one knows is the best mask there is.”",
+      neutral: "“I know my name. That is enough.”",
+    },
+    deny: "Shout your name until they hear it",
+    sever: "Let the chisel work and breathe through it",
+    win: "The chisel stops. Your name is still there, crooked and plain, and someone has written it back in by hand.",
+    shaken: "Your name stays, though a few strokes of it look fainter than before.",
+    fall: "You forget, for a moment, what your name was, and your Qi forgets with you.",
+  },
+  8: {
+    title: "The Boy with the Torch",
+    text: "A boy of fourteen kneels at your feet with an unlit torch in his hands and an old man's eyes. He is your first disciple, on the night before. “Master,” he whispers, “the Script has offered me a long life if I light this. Tell me what to do.” You know what he did. You know what he became.",
+    embrace: {
+      right: "Tell him to choose freely, and that you will forgive him either way",
+      demon: "Take the torch, and the long life with it",
+      villain: "Tell him to light it, and remember who taught him how",
+      neutral: "Tell him the truth: that you would rather he didn't",
+    },
+    deny: "Tell him you never loved him as a son",
+    sever: "Turn away before he answers",
+    win: "The boy looks at you for a long time, then sets the torch down unlit. The vision ends before you learn whether that changes anything.",
+    shaken: "He lights it anyway. This time you watch without looking away.",
+    fall: "The torch catches, and so does something in your chest.",
+  },
+  10: {
+    title: "The Court of Empty Chairs",
+    text: "Your court's hall is laid for a feast, every chair carved with a name you love, every chair empty. On each plate lies a single page of the Script, and every page ends the same way: “…and died, as was written, for the villain's sake.” “This is what your court is for,” the Script says. “I only finish what you started.”",
+    embrace: {
+      right: "Tear the pages up: “They died for no one. They live.”",
+      demon: "“Then let Heaven try to take them from me.”",
+      villain: "Rewrite each last line in your own hand",
+      neutral: "Sit down, and wait for them to come home",
+    },
+    deny: "Tell yourself you never needed them",
+    sever: "Blow out the lanterns one by one",
+    win: "Someone pulls out a chair beside you, laughing at how serious you look. Then another, and another.",
+    shaken: "The chairs fill, slowly. One stays empty a while longer than you like.",
+    fall: "You read every page, and every page is true until you finish it.",
+  },
+  12: {
+    title: "The Scribe's Kindest Offer",
+    text: "A quiet scholar sets a fresh page before you, the ink still wet. On it is a life where you never refused: a beloved hero, a sect that never burned, disciples who wept at your funeral. “I can write it now,” says the Scribe gently. “Every life after yours would be smaller. You would never know.”",
+    embrace: {
+      right: "“A kindness that costs everyone else is no kindness.”",
+      demon: "“I don't take gifts from my prey.”",
+      villain: "“Lovely work. I'll keep the draft, and decline the ending.”",
+      neutral: "“That isn't me. Write it for someone who wants it.”",
+    },
+    deny: "Take the page, just to read it",
+    sever: "Let the ink dry until it means nothing",
+    win: "The Scribe nods, almost relieved, and lets the page blow away into the stacks.",
+    shaken: "You decline, but your eyes stay on the page a moment too long.",
+    fall: "You read the first line, and the second, and lose your place in your own life.",
+  },
+  13: {
+    title: "The Hand That Reached",
+    text: "Ten thousand years ago a younger you reaches for the Script's last page, hungry and certain, and you can see everything that will follow from it. You could catch his wrist. You could let him reach. “Choose,” says no one at all. For the first time, the Script has nothing to say.",
+    embrace: {
+      right: "Let him reach: every life you saved began there",
+      demon: "Reach with him, and pull harder",
+      villain: "Smile, and guide his hand to the right line",
+      neutral: "Let him go, and keep your own hand empty",
+    },
+    deny: "Catch his wrist and undo it all",
+    sever: "Close the book between you",
+    win: "He reaches, and you reach, and for a moment the two hands are the same hand. Then there is only one of you.",
+    shaken: "He reaches. You are not sure, afterwards, whether you nodded.",
+    fall: "You catch his wrist, and the whole long road tears like paper.",
+  },
+};
+
 export interface HeartDemonContext {
   alignment: AlignmentType;
   targetRealm: number;
@@ -185,9 +310,31 @@ export interface PreparedHeartScene {
   choices: (HeartDemonChoice & { winChance: number })[];
 }
 
+const rotate = <T,>(xs: T[], n: number): T[] => xs.map((_, i) => xs[(i + n) % xs.length]);
+
 export function prepareHeartDemon(ctx: HeartDemonContext): PreparedHeartScene {
   const pool = SCENES.filter((s) => s.alignment === ctx.alignment);
-  const scene = pool[ctx.targetRealm % pool.length] ?? SCENES[SCENES.length - 1];
+  const v = REALM_VISIONS[ctx.targetRealm];
+  const scene: HeartDemonScene = v
+    ? {
+        id: `realm_${ctx.targetRealm}`,
+        alignment: ctx.alignment,
+        title: v.title,
+        text: v.text,
+        // No labels that give the answer away, and not always in the same order: listen to the vision.
+        choices: rotate(
+          [
+            { kind: "embrace", label: v.embrace[ctx.alignment], hint: "", edge: 0.2 },
+            { kind: "deny", label: v.deny, hint: "", edge: -0.15 },
+            { kind: "sever", label: v.sever, hint: "Relies on your Dao Heart", edge: 0 },
+          ],
+          ctx.targetRealm
+        ),
+        win: v.win,
+        shaken: v.shaken,
+        fall: v.fall,
+      }
+    : pool[ctx.targetRealm % pool.length] ?? SCENES[SCENES.length - 1];
   let text = scene.text
     .replace(/\{name\}/g, ctx.name || "Sovereign")
     .replace(/\{deaths\}/g, ctx.samsaraCount > 0 ? `${ctx.samsaraCount + 1}` : "One")

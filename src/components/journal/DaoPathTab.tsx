@@ -11,7 +11,7 @@ import type {
   StoryDispatchEvent,
 } from "../../types/game";
 import { DaoImg } from "../DaoImg";
-import { CourtReactions, EpiloguePanel, FateLedgerPanel } from "./FateLedger";
+import { CourtReactions, EpiloguePanel, FateLedgerPanel, PastLivesPanel } from "./FateLedger";
 import { StoryTile } from "../story/StoryTile";
 import { Button, Panel, ScrollHeader, Seal } from "../ui";
 
@@ -101,6 +101,7 @@ export const DaoPathTab: React.FC<DaoPathTabProps> = ({
     <div className="space-y-4">
       {onDismissReactions && <CourtReactions game={game} onDismiss={onDismissReactions} onOpenCompanion={onOpenCompanionPage ?? onOpenCompanionChat} />}
       <EpiloguePanel game={game} onOpenSamsara={onOpenSamsara} />
+      <PastLivesPanel game={game} />
       {/* The main story now lives on its own scroll (also tapped from the Cultivate screen);
           the Journal keeps a tile for it and the way into the Chronicle. */}
       <div className="space-y-2">

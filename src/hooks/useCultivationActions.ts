@@ -537,6 +537,7 @@ export function useCultivationActions(
       const rates = calculateEconomyRates(prev);
       if (ch.reqPill && (prev.pills[ch.reqPill] ?? 0) <= 0) return prev;
       if (ch.reqScroll && (prev.scrolls[ch.reqScroll] ?? 0) <= 0) return prev;
+      if (ch.reqInfluence && prev.fame.influence < ch.reqInfluence) return prev;
       if (ch.reqPowerRatio && rates.playerPower < target.recommendedPower * ch.reqPowerRatio) {
         return prev;
       }
@@ -560,6 +561,7 @@ export function useCultivationActions(
           ...prev.fame,
           renown: prev.fame.renown + (ch.fame ?? 0),
           dread: prev.fame.dread + (ch.dread ?? 0),
+          influence: prev.fame.influence - (ch.reqInfluence ?? 0),
         },
         activeCampaign: {
           ...camp,

@@ -164,7 +164,7 @@ export const HANDBOOK: HandbookChapter[] = [
         heading: "What you need",
         items: [
           "A **full Qi bar** for the realm.",
-          "**Items**: into Qi Condensation I, nothing; into II, a Qi Pill and 2 Spirit Grass; into III, a Qi Pill and a Jade Lotus; into Foundation Establishment, a Breakthrough Elixir, 2 Jade Lotus and an **equipped artifact**; from Golden Core on, Meridian Pills and Heaven-Stabilising Wards join in, and from Soul Transformation Heaven-Defying Pills and ever stronger artifacts. The breakthrough screen lists what is missing.",
+          "**Items**: into Qi Condensation I, nothing; into II, a Qi Pill and 2 Spirit Grass; into III, a Qi Pill and a Jade Lotus; into Foundation Establishment, a Breakthrough Elixir, 2 Jade Lotus and an **equipped artifact**; from Golden Core on, Meridian Pills and Heaven-Stabilising Wards join in, and from Soul Transformation Heaven-Defying Pills, ever stronger artifacts and a garden offering that changes with each realm (Blood Orchid, then Golden Dragon Ginseng, Moonlight Dewflower, Phoenix Flameberry and Golden Spirit Millet). The breakthrough screen lists what is missing.",
           "Items are only used up if you succeed. Gear is only checked, never consumed.",
           "“**Breakthrough Ready**” only lights up when the Qi bar *and* every item are in hand. With a full bar but something missing you see a calm “**Prepare for Breakthrough**” that names what is missing.",
         ],
@@ -308,6 +308,7 @@ export const HANDBOOK: HandbookChapter[] = [
         items: [
           "Turn-based: Strike; Palm (50 Spirit, heavy); Guard (40 Spirit, heals and shields); Dodge (gains Spirit and sets up a counter). Auto-battle is available.",
           "Qi Pills, Shield Talismans and your provision dish are used automatically when health is low.",
+          "**Campaigns** march in two stages before the last duel. Each stage offers a few ways forward: an item or enough Power, a choice that only that realm offers (what the city rumours hint at), and in the first stage **court favours**: spend **Influence** to turn the Son of Destiny's backers. The boss is a real fight for a party near the recommended Power, so what you choose on the march counts.",
         ],
       },
       {
@@ -573,6 +574,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "From Soul Transformation on, you can be reborn for **Dao Marks**: 1 at Soul Transformation and 1 more per realm beyond, 1 per three story chapters lived, and 5 for each ending you reach for the first time. Each of your first five Marks gives +20% Qi, +15% Power and +12% gathering, permanently; later Marks give half that, and past fifteen a quarter.",
           "You keep life-skill levels, roots, Comprehension, half your Dao Heart, attuned spots, one heirloom gear piece, your discoveries, tamed pets and every look earned. Everything else starts over, and your companions remember the life before in echoes.",
           "From Foundation Establishment, Your Path shows glimpses of the sealed Wheel before it opens.",
+          "At the peak of **Eternal Dao Monarch** no realm is left: the Qi you gather there, and your dantian reserve, write **pages of the Unwritten** instead (Abode › Breakthrough). Each page gives +3% Qi and +2% Power for good, up to twenty pages, and each costs a little more than the last.",
         ],
       },
     ],

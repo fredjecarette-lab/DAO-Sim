@@ -55,6 +55,8 @@ export interface CultivationState {
   version: 1;
   /** Dantian reserve: Qi stored past the peak layer, poured into the next realm after a breakthrough. */
   reserve: number;
+  /** Pages of the Unwritten written at the peak of the last realm (data/cultivation/inscriptions.ts). */
+  inscriptions?: number;
   /** Realm*10 + layer the player has seen (drives the layer-up seal stamp). */
   layerSeen: number;
   /** Your spirit roots; empty while the one-time choice is pending. */

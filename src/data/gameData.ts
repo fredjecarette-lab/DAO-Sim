@@ -1,6 +1,7 @@
 import { PAIR_ARCS_A } from "./companions/pairArcsA";
 import { MARTIAL_TUNING } from "./martial/tuning";
 import { marksBonuses } from "../game/daoMarks";
+import { inscriptionBonus } from "./cultivation/inscriptions";
 import { bondEconomy } from "../game/bondLadder";
 import { PAIR_ARCS_B } from "./companions/pairArcsB";
 import { defaultMartial, findMonster } from "../game/martialEngine";
@@ -2751,8 +2752,10 @@ export function calculateEconomyRates(state: GameState) {
   const compendiumBonus = getCompendiumMilestones(compendiumCount(state.discoveredIds ?? []));
   // Dao Marks, with diminishing returns past the first few (game/daoMarks.ts).
   const marks = marksBonuses(state.daoMarks ?? 0);
-  const samsaraQiMult = marks.qiMult;
-  const samsaraPowerMult = marks.powerMult;
+  // Pages of the Unwritten (the capstone of the last realm) stack on the Marks.
+  const pages = inscriptionBonus(state.cultivation?.inscriptions);
+  const samsaraQiMult = marks.qiMult * pages.qiMult;
+  const samsaraPowerMult = marks.powerMult * pages.powerMult;
   const samsaraGatherBonus = marks.gather;
 
   const partyCompanions = state.companions.filter((c) =>

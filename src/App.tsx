@@ -109,7 +109,7 @@ import { RootChoiceSheet } from "./components/cultivation/RootChoiceSheet";
 import { comprehendReady, inSeclusion, recordPerfectMeditation, spendLayerQi } from "./game/cultivationEngine";
 import { travelPlan } from "./data/worldTravel";
 import { formatQi } from "./components/cultivation/format";
-import { afterBreakthroughFailure, afterBreakthroughSuccess, cultivationBreakModifier, gainQi, qiFromPct, qiGainFields, stepCultivation } from "./game/cultivationEngine";
+import { writeInscription, afterBreakthroughFailure, afterBreakthroughSuccess, cultivationBreakModifier, gainQi, qiFromPct, qiGainFields, stepCultivation } from "./game/cultivationEngine";
 import { realmQiTotal } from "./data/cultivation/layers";
 import { heartOutcomeChance } from "./data/cultivation/tribulations";
 import { foundationScore } from "./data/cultivation/bonuses";
@@ -3819,6 +3819,10 @@ export default function App() {
             onChangeSubView={setCultivateSubView}
             onMeditate={handleMeditate}
             onBreakthrough={handleBreakthrough}
+            onInscribe={() => {
+              sound.breakthrough();
+              setGame((prev) => writeInscription(prev) ?? prev);
+            }}
             lifeStrip={(() => {
               const mp = levelProgress(game.skillXp.meditation ?? 0);
               const node = game.activeTask ? GATHERING_NODES.find((n) => n.id === gatherNodeId(game.activeTask)) : null;

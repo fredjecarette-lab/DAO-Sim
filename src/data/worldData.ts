@@ -1,4 +1,5 @@
 import {
+  CampaignChoiceOutcome,
   CampaignPrepSpec,
   CampaignStageDef,
   CityDef,
@@ -657,6 +658,102 @@ const CAMPAIGN_STAGE_FLAVOR: Record<string, { s1Sub: string; s1: string; s2Sub: 
   },
 };
 
+/** One choice per realm that cashes in what its rumours promise (review: all ten shared the same six). */
+const CAMPAIGN_BESPOKE: Record<string, (t: RealmTarget) => CampaignChoiceOutcome> = {
+  azure_mist_valley: (t) => ({
+    label: "Let the ring's whisper break on a Jade Bell",
+    hint: "Uses 1 Jade Bell Shield · foe −15% ATK, +5% HP",
+    tone: "mystic",
+    reqScroll: "shieldTalisman",
+    bossAtkWeakenPct: 15,
+    hpDeltaPct: 5,
+    resultText: `${t.enemyName} waits for his ring's perfect moment, and the moment lands on your ward instead. He looks, for the first time, unsure.`,
+  }),
+  crimson_lotus_gorge: () => ({
+    label: "Brew antidotes for the poisoned hairpins",
+    hint: "Uses 1 Spirit Qi Pill · +15% HP, +6% ATK",
+    tone: "tactical",
+    reqPill: "qiPill",
+    hpDeltaPct: 15,
+    heroAtkBuffPct: 6,
+    resultText: "His admirers' hairpins find skin and do nothing at all. They stare at their own weapons as you walk past.",
+  }),
+  jade_merchant_city: (t) => ({
+    label: "Break the heiress's caravan formation",
+    hint: "Needs 90% of the recommended Power · foe −15% HP",
+    tone: "martial",
+    reqPowerRatio: 0.9,
+    bossHpDamagePct: 15,
+    resultText: `The caravan guards scatter like spilled coins, and ${t.enemyName} is left alone with his good eyes and nobody to point them at.`,
+  }),
+  emerald_bamboo_sanctuary: (t) => ({
+    label: "Choke the cauldron with a Breakthrough Elixir",
+    hint: "Uses 1 Jade Breakthrough Elixir · foe −20% HP, −10% ATK",
+    tone: "mystic",
+    reqPill: "breakPill",
+    bossHpDamagePct: 20,
+    bossAtkWeakenPct: 10,
+    resultText: `The heavenly cauldron gulps the elixir, overheats and spits fire at its own master. ${t.enemyName} comes to the duel with singed sleeves.`,
+  }),
+  frostveil_domain: (t) => ({
+    label: "Topple the star-readers' relay pylons",
+    hint: "Uses 1 Nine-Lightning Scroll · foe −18% ATK",
+    tone: "mystic",
+    reqScroll: "lightningScroll",
+    bossAtkWeakenPct: 18,
+    resultText: `The pylons fall one after another, and the timetable ${t.enemyName} duels by goes blank. The stars have nothing to say.`,
+  }),
+  ashen_blade_wastes: (t) => ({
+    label: "Crack the legion's iron plate with lightning",
+    hint: "Uses 1 Nine-Lightning Scroll · foe −15% HP, +10% ATK",
+    tone: "martial",
+    reqScroll: "lightningScroll",
+    bossHpDamagePct: 15,
+    heroAtkBuffPct: 10,
+    resultText: `Lightning runs down the legion's iron like water. ${t.enemyName}'s front rank kneels without meaning to.`,
+  }),
+  velvet_abyss_citadel: (t) => ({
+    label: "Shatter the blood altars",
+    hint: "Uses 1 Heaven-Stabilising Ward · foe −20% ATK",
+    tone: "mystic",
+    reqScroll: "breakTalisman",
+    bossAtkWeakenPct: 20,
+    resultText: `The altars his patron built crack one by one, and the demon blood in ${t.enemyName}'s veins runs slow and cold.`,
+  }),
+  immortal_citadel: () => ({
+    label: "Read the Tribunal's ledgers aloud on the Stair",
+    hint: "Needs 90% of the recommended Power · foe −12% ATK, +Renown",
+    tone: "tactical",
+    reqPowerRatio: 0.9,
+    bossAtkWeakenPct: 12,
+    fame: 12,
+    resultText: "You read out what the Tribunal paid for each hero it planted. Halfway down the list, its guards stop meeting each other's eyes.",
+  }),
+  starfall_celestial_court: (t) => ({
+    label: "Loose the Saintess's charts from the astrolabes",
+    hint: "Uses 1 Nine-Star Meridian Pill · foe −15% HP, −10% ATK",
+    tone: "mystic",
+    reqPill: "meridianPill",
+    bossHpDamagePct: 15,
+    bossAtkWeakenPct: 10,
+    resultText: `The charts slip free and drift up to their own stars. ${t.enemyName} reaches for a destiny to read and finds an empty sky.`,
+  }),
+  crimson_eclipse_abyss: () => ({
+    label: "Call the echoes of your court to your banner",
+    hint: "Needs 95% of the recommended Power · +18% ATK, +10% HP",
+    tone: "martial",
+    reqPowerRatio: 0.95,
+    heroAtkBuffPct: 18,
+    hpDeltaPct: 10,
+    resultText: "Every life your court remembers stands up behind you in the red light, and the Echo Legion, for once, hesitates.",
+  }),
+};
+
+/** The favours a Sovereign can call in before a campaign: Influence spent to turn the Son's backers. */
+export function campaignInfluenceCost(target: RealmTarget): number {
+  return 10 + (target.minChapter ?? 2) * 8;
+}
+
 export function getCampaignStages(target: RealmTarget): [CampaignStageDef, CampaignStageDef] {
   const flavor = CAMPAIGN_STAGE_FLAVOR[target.id];
   const stage1: CampaignStageDef = {
@@ -668,8 +765,17 @@ export function getCampaignStages(target: RealmTarget): [CampaignStageDef, Campa
       `Your banner reaches the borders of ${target.name}. ${target.enemyName}'s forward sentries guard the pass while ${target.rulerName}'s scouts signal from the ridge.`,
     choices: [
       {
+        label: `Turn ${target.enemyName}'s backers with court favours`,
+        hint: `Spends ${campaignInfluenceCost(target)} Influence · foe −12% ATK, −8% HP`,
+        tone: "tactical",
+        reqInfluence: campaignInfluenceCost(target),
+        bossAtkWeakenPct: 12,
+        bossHpDamagePct: 8,
+        resultText: `A few quiet letters, a few old debts called in, and the families who backed ${target.enemyName} discover urgent business elsewhere.`,
+      },
+      {
         label: "Deploy Jade Shield & Breach Cleanly",
-        hint: "Uses 1 Jade Bell Shield · Preserves squad HP & weakens boss formation",
+        hint: "Uses 1 Jade Bell Shield · +5% HP, foe −10% ATK, +Stones",
         tone: "tactical",
         reqScroll: "shieldTalisman",
         hpDeltaPct: 5,
@@ -679,7 +785,7 @@ export function getCampaignStages(target: RealmTarget): [CampaignStageDef, Campa
       },
       {
         label: "Shadow-Flank with Cultivation Technique",
-        hint: "Relies on squad Power >= 95% Rec · Gain Morale ATK +12%",
+        hint: "Needs 95% of the recommended Power · +12% ATK",
         tone: "martial",
         reqPowerRatio: 0.95,
         heroAtkBuffPct: 12,
@@ -688,7 +794,7 @@ export function getCampaignStages(target: RealmTarget): [CampaignStageDef, Campa
       },
       {
         label: "Storm the Frontier Gate Head-On",
-        hint: "Always available · Direct clash (-12% HP, +8% Morale ATK, +Stones)",
+        hint: "Always open · −12% HP, +8% ATK, +Stones",
         tone: "risky",
         hpDeltaPct: -12,
         heroAtkBuffPct: 8,
@@ -707,9 +813,10 @@ export function getCampaignStages(target: RealmTarget): [CampaignStageDef, Campa
       flavor?.s2 ??
       `Deeper inside ${target.name}, ${target.enemyName} (${target.enemyTitle}) is draining spirit arrays to corner ${target.rulerName}. One decisive move before the final hall shapes the duel ahead.`,
     choices: [
+      ...(CAMPAIGN_BESPOKE[target.id] ? [CAMPAIGN_BESPOKE[target.id](target)] : []),
       {
         label: "Unleash Nine-Lightning Scroll on Array Core",
-        hint: "Uses 1 Lightning Scroll · Boss starts at -18% HP & -12% ATK",
+        hint: "Uses 1 Nine-Lightning Scroll · foe −18% HP, −12% ATK",
         tone: "mystic",
         reqScroll: "lightningScroll",
         bossHpDamagePct: 18,
@@ -718,7 +825,7 @@ export function getCampaignStages(target: RealmTarget): [CampaignStageDef, Campa
       },
       {
         label: "Share a Spirit Qi Pill with Wounded Scouts",
-        hint: "Uses 1 Spirit Qi Pill · Restore +18% HP, +10% Hero ATK & +Renown",
+        hint: "Uses 1 Spirit Qi Pill · +18% HP, +10% ATK, +Renown",
         tone: "tactical",
         reqPill: "qiPill",
         hpDeltaPct: 18,
@@ -728,7 +835,7 @@ export function getCampaignStages(target: RealmTarget): [CampaignStageDef, Campa
       },
       {
         label: "Cut the Enemy Supply Caravan",
-        hint: "No items required · Boss -8% HP, gain loot (-10% HP)",
+        hint: "Always open · foe −8% HP, −10% HP, +Stones",
         tone: "risky",
         hpDeltaPct: -10,
         bossHpDamagePct: 8,

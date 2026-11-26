@@ -41,6 +41,8 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   data by `npx tsx scripts/places-brief.ts`; re-run it after an art batch so it lists only what's still missing.
   A painted webp/png wins over an SVG sketch with the same id (`artRegistry.ts`). Item icons still missing (dishes, tools, materials, talismans, pills; an item that only borrows an older picture
   shared by several counts as missing): `docs/gemini-content/ITEMS_BRIEF.md`, from `npx tsx scripts/items-brief.ts --zip <out>`.
+  Gathering moments' event paintings (one per region, `moments/<zone id>`; until one exists the moment shows the region
+  painting with the companion's cut-out): `MOMENTS_BRIEF.md`, from `npx tsx scripts/moments-brief.ts --zip <out>`.
 
 ## Writing (text-lint enforces most of it)
 - British spelling (colour, honour, armour), curly quotes (“ ” ‘ ’), no em dashes.

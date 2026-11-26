@@ -75,6 +75,8 @@ export function buildCatalogue(): Record<string, string[]> {
     "figures/gather": FIGURE_GATHER_POSES,
     milestones: uniq(roster.flatMap((c) => getCompanionMilestones(c).map((m) => m.id))),
     joint: uniq(JOINT_SCENES.map((j) => j.id)),
+    // Gathering moments (data/gatheringLore.ts): one event painting per region, by zone id (16:9).
+    moments: ZONES.map((z) => z.id),
     "gear/slot": uniq(FORGE_RECIPES.map((r) => r.slot)),
     "gear/type": WEAPON_TYPES,
     "gear/recipe": uniq(FORGE_RECIPES.map((r) => r.id)),

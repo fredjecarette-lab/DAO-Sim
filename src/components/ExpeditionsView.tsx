@@ -1,4 +1,5 @@
 import { SecretRealms, type ExpeditionActions } from "./world/SecretRealms";
+import { campaignStance } from "../data/storyQuests";
 import { getMartial } from "../game/martialEngine";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { HuntingGrounds } from "./world/HuntingGrounds";
@@ -377,6 +378,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                 combatStyle={getMartial(gameState).style}
                 combat={activeCombat}
                 patrol={Boolean(activeTarget && conqueredRealms.includes(activeTarget.id))}
+                stance={activeTarget ? campaignStance(gameState, activeTarget.minChapter ?? 2) : null}
                 target={activeTarget}
                 grove={activeGrove}
                 protagonistName={protagonistName}

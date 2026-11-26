@@ -55,6 +55,8 @@ const SHORT_NAMES: Record<string, string> = {
   jade_harbor: "Jade Harbour",
   cinnabar_valley: "Cinnabar Valley",
   starfall_citadel: "Starfall Citadel",
+  ashfall_waystation: "Ashfall Waystation",
+  cloudsea_market: "Cloud-Sea Market",
 };
 
 export function cityShortName(cityId: string, name: string): string {

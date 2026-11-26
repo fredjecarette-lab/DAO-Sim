@@ -261,7 +261,7 @@ export const HANDBOOK: HandbookChapter[] = [
       {
         heading: "Techniques (Character › Arts)",
         items: [
-          "Your cultivation art sets your Qi multiplier, meditation strength, Power and breakthrough bonus. New arts unlock with realm and the Archive Pavilion level; four are taught only in cities.",
+          "Your cultivation art sets your Qi multiplier, meditation strength, Power and breakthrough bonus. New arts unlock with realm and the Archive Pavilion level; six are taught only in cities (the frontier Ashfall Waystation opens at Mountain Gate Lv.6, the Cloud-Sea Floating Market at Lv.8).",
           "**Mastery** (1–10) grows while you cultivate with an art (about 5.4 hours to Lv 10): Lv 4 +3% breakthrough, Lv 7 counts as a root of its element, Lv 10 cleaner pills and +5% Power.",
           "An art on your alignment’s path (righteous or demonic) gives +10% Qi; the opposite path −10%.",
           "Its element also shapes duels: Metal crits, Water drains life, Fire palms, Wood regenerates, Earth blocks.",
@@ -278,6 +278,7 @@ export const HANDBOOK: HandbookChapter[] = [
       {
         heading: "Power",
         paras: [
+          "**Renown and Dread standings** (Character › Hero): at 200, 500 and 1,000, a title and a lasting bonus. Renown brings Spirit Stones and Qi (up to +15% and +6%), Dread brings Power and Spirit Stones (up to +15% and +8%).",
           "Power is your overall strength. It sets your **health in fights** and your **hunting attack and defence**, gates quick patrols, and is compared with the recommended Power of campaigns and groves.",
           "It comes from your realm and layer, acupoints (+15 each), technique, the Training Grounds (+45 per level), equipped gear, your party companions, formal ranks, won domains (+55 each) and many smaller bonuses.",
         ],
@@ -430,7 +431,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "**Alchemy Hall**, **Forge**, **Talisman Workshop**, **Spirit Kitchen**: faster jobs, bigger batches, more queue slots, rarer gear (Forge), material refunds (Workshop).",
           "**Archive Pavilion**: stronger meditation, studies, new techniques, and the sect’s records: the Archive (lore), the Bestiary, your Collection of found items and the Gallery.",
           "**Training Grounds**: +45 Power per level, drills and tempering.",
-          "**Inner Pavilion**: the companion Qi aura and Pavilion Gatherings.",
+          "**Inner Pavilion**: the companion Qi aura (it adds to the Taiyi method), +1 Affection per gift every three levels, and Pavilion Gatherings: 3 seats, one more every four levels (up to 5), and +4% to every bond a gathering builds per level.",
           "**Shadow Hall**: bigger raid spoils and rumours.",
           "**Mountain Gate**: opens campaigns, cities, groves and new visitors from distant realms.",
         ],
@@ -473,7 +474,7 @@ export const HANDBOOK: HandbookChapter[] = [
         items: [
           "Each companion has **Affection**, **Trust** and **Awe** (and Corruption, Jealousy). Hearts (0–10) sum them up, capped by how far her personal quest has gone.",
           "**Daily**: one new conversation every 12 hours, two gifts per sect day (loved gifts count most), and one “spend the day” activity.",
-          "Bond scenes (milestones) unlock with Affection, Trust and quest progress; the fifth crowns a **formal rank**. They set the pace of a romance: the first kiss and the first night happen in her bond scenes, and talks, Free talk and quiet days with her follow where they have led.",
+          "Bond scenes (milestones) unlock with Affection, Trust and quest progress; the fifth crowns a **formal rank**. They set the pace of a romance: the first kiss and the first night happen in her bond scenes, and talks, Free talk and quiet days with her follow where they have led. Some women are quick to warm and some are a slow burn (her page says which): their first three scenes open a little sooner or later; the first night and the crown ask the same of everyone.",
           "A strained bond can be mended with gifts, talks and gatherings, then amends.",
           "Conversations show choices by tone only. The numbers each choice changes are hidden; turn on **Show choice effects** in Settings to see them.",
         ],

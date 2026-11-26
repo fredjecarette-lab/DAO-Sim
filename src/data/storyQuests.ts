@@ -14,6 +14,7 @@ import { levelForXp } from "./skills/xp";
 
 // The main story (12 chapters) lives in ./mainStory; re-exported here for existing imports.
 export { MAIN_STORY_CHAPTERS } from "./mainStory";
+import { MAIN_STORY_CHAPTERS as STORY_CHAPTERS_FOR_STANCE } from "./mainStory";
 
 // The original 12 hand-written bond quests were superseded by the story packs (every companion
 // now has an authored bondQuest), so they were removed. getCompanionBondQuest keeps a generic
@@ -2772,4 +2773,25 @@ export function getActiveBondCommissions(
 /** An outcome, or its later version once its flag is set (`outcomeAfter` / `msgAfter`, Session 7). */
 export function laterText(text: string, after: { flag: string; text: string } | undefined, flags: string[]): string {
   return after && flags.includes(after.flag) ? after.text : text;
+}
+
+
+/**
+ * Where you stood in a campaign's own chapter: the last story choice you made there, as the verdict it fits
+ * (Immortal → support, Fated Villain → take over, Heavenly Demon → destroy). The verdict screen names it, so a
+ * verdict never silently contradicts the stance you took in the story (review).
+ */
+export function campaignStance(
+  state: Pick<GameState, "storyLog" | "storyFlags">,
+  minChapter: number
+): { verdict: "help" | "takeover" | "destroy"; label: string } | null {
+  const chapter = STORY_CHAPTERS_FOR_STANCE[minChapter - 1];
+  if (!chapter) return null;
+  const ids = new Set(chapter.beats.map((b) => b.id));
+  const last = [...(state.storyLog ?? [])].reverse().find((e) => ids.has(e.beatId) && e.choice !== undefined);
+  const beat = last ? chapter.beats.find((b) => b.id === last.beatId) : undefined;
+  const choice = beat?.choices?.[last!.choice!];
+  if (!choice) return null;
+  const verdict = choice.type === "right" ? "help" : choice.type === "demon" ? "destroy" : "takeover";
+  return { verdict, label: beat!.title };
 }

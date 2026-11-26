@@ -8,6 +8,7 @@ import { CHOICE_CONSEQUENCES } from "../data/consequences/choices";
 import { MEND_SCENES } from "../data/consequences/mends";
 import { COMPANION_ENDINGS } from "../data/consequences/endings";
 import { dateKey } from "./socialClock";
+import { MAIN_STORY_CHAPTERS } from "../data/mainStory";
 
 export const CONSEQUENCE_BY_FLAG = new Map(CHOICE_CONSEQUENCES.map((c) => [c.flag, c]));
 
@@ -153,8 +154,20 @@ export function endingFlag(flags: string[]): EndingFlag | null {
 }
 
 /** How close you ended with her (picks her epilogue). */
+/** Is this companion named in the main story's own text? Then the story met her, recruited or not. */
+const namedInStory = new Map<string, boolean>();
+function storyNames(name: string): boolean {
+  if (!namedInStory.has(name)) {
+    const text = MAIN_STORY_CHAPTERS.flatMap((ch) => ch.beats.flatMap((b) => [b.narrator, ...(b.choices ?? []).map((o) => o.outcomeText)])).join(" ");
+    namedInStory.set(name, text.includes(name));
+  }
+  return namedInStory.get(name)!;
+}
+
 export function endingTier(state: GameState, c: Companion): EndingTier {
-  if (!c.recruited) return "absent";
+  // Someone the main story itself brought to your side (a scene names her) parted as a companion, not a
+  // stranger, even if she never joined the sect (review: her "absent" ending said you never met).
+  if (!c.recruited) return storyNames(c.name) ? "friend" : "absent";
   if (c.strained) return "strained";
   const devoted = (c.completedMilestones?.length ?? 0) >= 5 || state.storyFlags.includes(`wed_${c.id}`);
   if (devoted) return "devoted";

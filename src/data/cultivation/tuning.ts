@@ -16,11 +16,11 @@ export const CULTIVATION_TUNING = {
   realmQi: [
     150, // Mortal Body (tutorial: a couple of minutes)
     7_000, // Qi Condensation I
-    35_000, // Qi Condensation II
-    180_000, // Qi Condensation III
-    2_900_000, // Foundation Establishment
-    50_000_000, // Golden Core
-    540_000_000, // Nascent Soul (story realms shortened Nov 2026: ×0.9 … ×0.55 through True Immortal)
+    50_000, // Qi Condensation II
+    380_000, // Qi Condensation III
+    5_800_000, // Foundation Establishment
+    68_000_000, // Golden Core (smoothed Nov 2026: each realm about ×2–3 the last instead of jumps of ×4–7)
+    415_000_000, // Nascent Soul (story realms shortened Nov 2026: ×0.9 … ×0.55 through True Immortal)
     3_230_000_000, // Soul Transformation
     16_800_000_000, // Void Tribulation
     59_000_000_000, // Dao Sovereign

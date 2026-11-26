@@ -611,6 +611,8 @@ const GLYPHS: Record<string, (uid: string) => React.ReactNode> = {
   jade_harbor: () => <HarborGlyph />,
   cinnabar_valley: (uid) => <CinnabarGlyph uid={uid} />,
   starfall_citadel: (uid) => <StarCitadelGlyph uid={uid} />,
+  ashfall_waystation: () => <MarketGlyph />,
+  cloudsea_market: () => <HarborGlyph />,
   azure_mist_valley: (uid) => <AzureGlyph uid={uid} />,
   crimson_lotus_gorge: (uid) => <LotusGlyph uid={uid} />,
   jade_merchant_city: () => <JadeCityGlyph />,

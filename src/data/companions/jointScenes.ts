@@ -924,6 +924,104 @@ export const JOINT_SCENES: JointScene[] = [
     minChapter: 10,
     requires: "close",
   },
+  // ===================================================================
+  // Five women who had no shared evening (review, Nov 2026)
+  // ===================================================================
+  {
+    id: "terrace_lesson",
+    hostId: "yunxi",
+    guestId: "qingxue",
+    title: "The Terrace Where She Learned",
+    invitation:
+      "Fairy Yun Xi asks you to her misted terrace above the lotus springs. Su Qingxue will be there: the girl she once taught to hold a sword, who has not visited in years.",
+    hostLine:
+      "Young Master {surname}, I taught her every form she knows on these stones, and never once told her she was good. I would like to, tonight. I would like you there, so she believes me.",
+    guestLine:
+      "*Su Qingxue, very straight, very formal.* One. I am not here for praise. Two. I came anyway. Three. Sect Master, stand where I can see you.",
+    scene:
+      "*The mist lies on the terrace like milk, and Yun Xi walks Qingxue through the old forms one by one, correcting a wrist, a shoulder, the angle of her chin, as she did when the saintess was nine.* *At the last form Yun Xi stops correcting and simply watches, and says, in her long unhurried way, that there is nothing left to teach, that there has not been for years, and that she is so very proud.* *Qingxue's sword lowers. Her points run out. She steps into her old teacher's arms and stays there, and the frost in her finally melts in a sound like a laugh caught halfway.* *Then both of them turn to you, the mist cool, their hands warm, and Yun Xi murmurs that some lessons are better taught to two.* *Sashes come loose on the wet stones; the lotus springs keep their quiet counsel, as they always have.*",
+    declineText:
+      "You bow and leave teacher and student their evening on the terrace. Yun Xi smiles over Qingxue's shoulder. “Wise, Young Master. She would have counted you as a distraction. Next time.”",
+    minAffection: 82,
+    minChapter: 6,
+    requires: "close",
+  },
+  {
+    id: "two_knives",
+    hostId: "huaqian",
+    guestId: "waner",
+    title: "Two Knives at the Lantern Festival",
+    invitation:
+      "On the night of the lantern festival, a note under your door in a hand you know: “Roof. Festival. Bring nothing.” Ye Wan'er has received an identical note, and has decided to be curious.",
+    hostLine:
+      "*Hua Qian, on the ridge of the roof.* Attempt one. Not to kill you. Something harder.",
+    guestLine:
+      "*Ye Wan'er, settling beside her with a jar of plum wine.* An assassin hosting a party~ This is the best play I've seen all year, my saint. Sit. We're the audience tonight.",
+    scene:
+      "*The whole valley is lanterns below, a slow river of light, and the three of you sit on the ridge of the roof above it while Wan'er narrates the crowd like a theatre: the jealous husband, the runaway heiress, the boy too shy to give his lantern away.* *Hua Qian says almost nothing, which for her is a speech, and at the end of it takes the shy boy's lantern out of the air with one flick of a knife and sends it, perfectly, to the girl he meant it for.* *Wan'er laughs so hard she nearly falls off the roof, and Hua Qian catches her by the sash without looking, and does not let go.* *“Attempt one,” the assassin whispers against your ear, “succeeded,” and draws you down between them onto the warm tiles.* *Two knives clatter down the roof and into the gutter, and nobody goes to fetch them.*",
+    declineText:
+      "You tip your cup to both of them and leave them the roof. Hua Qian nods once. Wan'er sighs theatrically. “An exit before the second act. Cruel, my saint. We'll save you a seat.”",
+    minAffection: 82,
+    minChapter: 4,
+    requires: "close",
+  },
+  {
+    id: "terms_agreed",
+    hostId: "zhaolinyu",
+    guestId: "qingcheng",
+    title: "Terms Agreed",
+    invitation:
+      "Heiress Zhao Linyu has closed the Grand Auction House for one night, a thing that has not happened in eighty years. The only lot on the block is a bottle of vintage amber wine. The only other bidder is Gu Qingcheng.",
+    hostLine:
+      "*An abacus bead clicks.* Let's call it a private sale. Two bidders, one lot, and one very expensive Sect Master to settle the dispute. Noted?",
+    guestLine:
+      "*Gu Qingcheng, unfolding a red-silk ledger.* Terms first, Heiress. Collateral, interest, a clause on breach. My lord, you'll witness. Witnesses are always paid in kind.",
+    scene:
+      "*The empty auction hall echoes, every gilded lamp lit for an audience of three, and the heiress and the spymaster bid on the amber wine in murmurs, raising each other a favour at a time until the stakes are entirely improper.* *At the final bid Zhao Linyu stops counting, which you have seen her do perhaps twice, and says the wine was never the lot.* *Qingcheng closes her ledger without writing anything down, which you have never seen her do at all, and kisses her across the auctioneer's table.* *“Terms agreed,” the spymaster says, and turns, and holds out her hand to you with precise courtesy, and the heiress laughs and calls it the best deal of her life.* *The amber wine is opened on the auction block, the gilded lamps burn down one by one, and nobody records the final price.*",
+    declineText:
+      "You decline to witness and leave them the hall. Zhao Linyu clicks a bead. “Noted. Interest accrues.” Qingcheng smiles over the wine. “It always does, my lord. We'll send the invoice.”",
+    minAffection: 82,
+    minChapter: 4,
+    requires: "close",
+  },
+  {
+    id: "the_hearth_no_one_sees",
+    hostId: "lengshuang",
+    guestId: "ruoxi",
+    title: "The Hearth No One Sees",
+    invitation:
+      "Queen Leng Shuang sends a single line on frosted paper: a summons to a hidden room behind her throne in Frostveil. Bai Ruoxi has been summoned too, and has come armed, out of habit.",
+    hostLine:
+      "*The Queen, standing by a small hearth no court has ever seen.* We do not entertain. ...I do. Sit, both of you. That is all.",
+    guestLine:
+      "*Bai Ruoxi, unbuckling her sword after a long pause.* Three people. One fire. No spar. ...Fine. Sect Master. Sit by me.",
+    scene:
+      "*The room is small and warm and entirely unlike the ice palace around it: a hearth, three cushions, a kettle, a shelf of very old, very ordinary books.* *Leng Shuang pours the tea herself and drops the royal ‘We’ by the second cup; Ruoxi keeps count of something under her breath and stops by the third.* *They talk of storms over the ice and rematches never fought, and then of nothing, and the silence that follows is not a weapon at all.* *“Kneel…” the Queen begins, out of habit, at no one, and stops, and laughs, a sound like spring breaking on a frozen river, and Ruoxi kisses her before she can take it back.* *The fire burns low and golden, and two women made of frost discover between them, and with you, that they are very warm indeed.*",
+    declineText:
+      "You bow, take one cup of tea by the hearth and leave them to the fire. Ruoxi nods. “Sensible.” The Queen looks into the flames. “...Come back. That is a request, not a decree.”",
+    minAffection: 82,
+    minChapter: 6,
+    requires: "close",
+  },
+  {
+    id: "a_question_first",
+    hostId: "xinglan",
+    guestId: "huaqing",
+    title: "A Question First",
+    invitation:
+      "Saintess Xing Lan invites you to the highest terrace of the Upper Citadel. Empress Hua Qing will be there: the only ruler who ever asked the Saintess's opinion before her prophecy.",
+    hostLine:
+      "*Xing Lan, ink on her fingers as always.* Three hundred years ago she asked me what I thought. Not what was written. What I thought. I've been drafting my answer since. Tonight I'd like you to hear it, {name}.",
+    guestLine:
+      "*Empress Hua Qing, straight-faced.* Three hundred years for one answer. I have waited longer for treaties. Sit down, Sovereign. If it's a long one, I intend to be comfortable.",
+    scene:
+      "*The terrace hangs above the clouds, the whole Upper Realm dark and silver below, and the Saintess who knows every ending stands in front of the Empress and does not know how to begin.* *She cuts herself off twice, a habit, and the third time Hua Qing simply waits, with three thousand years of patience and a perfectly straight face, until Xing Lan says something entirely unplanned and goes very quiet.* *The Empress, who never says what she feels, says what she will do about it, and does it: she kisses the Saintess, slowly, as if signing something she has meant to sign for centuries.* *Then both of them look at you, and Hua Qing remarks drily that an answer this long deserves a witness, and a witness this close deserves more than the view.* *Silk rustles on the cold stone, the clouds drift by below, and for once nothing anywhere is written down.*",
+    declineText:
+      "You leave the two of them the terrace and the answer. Xing Lan sighs. “I didn't predict that.” Hua Qing almost smiles. “Restraint. Rare in a Sovereign. Noted, and resented.”",
+    minAffection: 85,
+    minChapter: 10,
+    requires: "close",
+  },
   {
     id: "only_chairs",
     hostId: "chiyue",

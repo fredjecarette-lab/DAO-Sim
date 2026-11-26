@@ -2471,6 +2471,9 @@ export function getCompanionCourtingProfile(
     pacingHint = `Martial brotherhood · Tale ${questStage}/${maxQuestStages}`;
   }
 
+  // Her pace, said plainly at the front of the line (bondPace).
+  const paceWord = bondPace(companion);
+  if (paceWord !== "even") pacingHint = `${paceWord === "slow" ? "A slow burn" : "Quick to warm"} · ${pacingHint}`;
   // Her own tastes first: what she loves follows her favourite things, so two companions of the same type
   // no longer love the same gifts (review: 14 women shared one profile). The type's lists fill the rest.
   const own = personalTastes(companion, [...lovedGifts, ...likedGifts]);
@@ -3205,6 +3208,15 @@ export function nextAuthoredTalk(companion: Companion, state: GameState, complet
   return (COMPANION_TALKS[companion.id] ?? []).find((t) => !done.has(t.id) && isTalkUnlocked(t, companion, state, done)) ?? null;
 }
 
+/** How fast a woman lets the romance run, from her temperament: eager, a slow burn, or neither. */
+export function bondPace(c: Companion): "eager" | "slow" | "even" {
+  if (c.gender !== "female") return "even";
+  const tags = (c.personalityTags ?? []).join(" ");
+  if (/Proud|Reluctant|Slow to|Thaw|Cold|Glacial|Untameable|Patience|Bored/i.test(tags)) return "slow";
+  if (/Flirt|Teaser|Villainess|Possessive|Charmer|Shameless|Chatterbox|Sunlit/i.test(tags)) return "eager";
+  return "even";
+}
+
 export function getCompanionMilestones(c: Companion): MilestoneSceneDef[] {
   // Authored milestone scenes from the companion's story pack come first.
   const pack = getCompanionPack(c.id);
@@ -3212,7 +3224,14 @@ export function getCompanionMilestones(c: Companion): MilestoneSceneDef[] {
   if (authored && authored.length > 0) {
     // Never ask for more bond-quest steps than the companion's quest has.
     const steps = pack.bondQuest.steps.length;
-    return authored.map((m) => (m.reqQuestStage && m.reqQuestStage > steps ? { ...m, reqQuestStage: steps } : m));
+    // Her temperament sets the pace of the early scenes (bible §2: some eager, some a slow burn); the first
+    // night and the crown keep the same gates for everyone.
+    const pace = bondPace(c);
+    const shift = pace === "slow" ? 4 : pace === "eager" ? -4 : 0;
+    return authored.map((m, i) => {
+      const capped = m.reqQuestStage && m.reqQuestStage > steps ? { ...m, reqQuestStage: steps } : m;
+      return shift && i < 3 ? { ...capped, reqAffection: capped.reqAffection + shift, reqTrust: Math.max(0, capped.reqTrust + shift) } : capped;
+    });
   }
   return genericMilestones(c);
 }

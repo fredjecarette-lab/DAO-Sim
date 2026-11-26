@@ -1,4 +1,5 @@
 import { formatQi } from "../cultivation/format";
+import { fameStanding } from "../../data/fameRanks";
 import React, { useState } from "react";
 import { TOOL_KIND, getTool, type ToolSkill } from "../../data/skills/tools";
 import { SKILL_DEFS } from "../../data/skills/skillDefs";
@@ -340,8 +341,27 @@ export const HeroTab: React.FC<HeroTabProps> = ({
           <StatTile label="Dread" value={game.fame.dread} tone="vermilion" />
           <StatTile label="Influence" value={game.fame.influence} tone="gold" />
         </div>
+        {(() => {
+          const st = fameStanding(game.fame);
+          const row = (label: string, cur: typeof st.renown, next: typeof st.nextRenown, have: number) => (
+            <li className="flex items-baseline justify-between gap-2 py-1">
+              <span className="min-w-0 text-[12.5px] text-ink-2">
+                <b className="text-ink">{cur ? cur.title : label}</b>
+                {cur ? <span className="text-ink-3"> · {cur.text}</span> : null}
+              </span>
+              <span className="shrink-0 text-[11.5px] tabular-nums text-ink-3">{next ? `${Math.floor(have)}/${next.at}` : "highest"}</span>
+            </li>
+          );
+          return (
+            <ul className="mt-2 divide-y divide-[color:var(--hairline)]">
+              {row("Renown standing: none yet", st.renown, st.nextRenown, game.fame.renown)}
+              {row("Dread standing: none yet", st.dread, st.nextDread, game.fame.dread)}
+            </ul>
+          );
+        })()}
         <p className="mt-2 text-[11.5px] leading-relaxed text-ink-3">
-          Renown grows with heroic deeds, Dread with ruthless raids, Influence with sect diplomacy.
+          Renown grows with heroic deeds, Dread with ruthless raids, Influence with sect diplomacy. Standings at 200, 500
+          and 1,000 Renown or Dread bring lasting bonuses; Influence buys court favours on campaign.
         </p>
       </Panel>
     </div>

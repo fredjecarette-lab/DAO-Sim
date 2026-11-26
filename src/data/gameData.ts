@@ -2,6 +2,7 @@ import { PAIR_ARCS_A } from "./companions/pairArcsA";
 import { MARTIAL_TUNING } from "./martial/tuning";
 import { marksBonuses } from "../game/daoMarks";
 import { inscriptionBonus } from "./cultivation/inscriptions";
+import { fameBonuses } from "./fameRanks";
 import { bondEconomy } from "../game/bondLadder";
 import { PAIR_ARCS_B } from "./companions/pairArcsB";
 import { defaultMartial, findMonster } from "../game/martialEngine";
@@ -343,6 +344,15 @@ export function pavilionGiftBonus(state: Pick<GameState, "buildings">): number {
   return Math.floor((state.buildings.jade_pavilion ?? 0) / 3);
 }
 
+/** Pavilion Gatherings grow with the hall: seats (3, +1 every four levels, up to 5) and warmer evenings
+ *  (+4% Affection per level). Review: Gatherings ignored the hall entirely. */
+export function pavilionGatheringSeats(state: Pick<GameState, "buildings">): number {
+  return Math.min(5, 3 + Math.floor((state.buildings.jade_pavilion ?? 0) / 4));
+}
+export function pavilionGatheringWarmth(state: Pick<GameState, "buildings">): number {
+  return 1 + (state.buildings.jade_pavilion ?? 0) * 0.04;
+}
+
 export function isCostumeEligible(costumeId: string, state: GameState): boolean {
   if (costumeId === "novice_jade") return true;
   if (costumeId.startsWith("wardrobe_")) return wardrobeEligible(costumeId, state);
@@ -504,6 +514,34 @@ export const TECHNIQUES: TechniqueDef[] = [
     tapMult: 1.9,
     powerBonus: 360,
     breakBonus: 13,
+  },
+  {
+    id: "ashfall_cinder_canon",
+    name: "Cinder-Road Canon",
+    path: "neutral",
+    element: "Fire",
+    desc: "A deserters' scripture from the Ashfall Waystation: march through fire and keep the embers. Fire arts empower your Martial Arts.",
+    unlockRealm: 7,
+    unlockTowerLevel: 0,
+    cityExclusive: "ashfall_waystation",
+    qiPerSecMult: 3.45,
+    tapMult: 2.9,
+    powerBonus: 440,
+    breakBonus: 9,
+  },
+  {
+    id: "cloudsea_drifting_sutra",
+    name: "Cloud-Sea Drifting Sutra",
+    path: "right",
+    element: "Water",
+    desc: "The kite-fishers' old breathing art, taught on the floating isles: let the Qi drift like cloud and settle like rain. Water arts heal you as you strike.",
+    unlockRealm: 10,
+    unlockTowerLevel: 0,
+    cityExclusive: "cloudsea_market",
+    qiPerSecMult: 4.95,
+    tapMult: 4.0,
+    powerBonus: 600,
+    breakBonus: 11,
   },
   // Phase 8: more arts per element and path (data/cultivation/techniques.ts).
   ...PHASE8_TECHNIQUES,
@@ -2761,8 +2799,10 @@ export function calculateEconomyRates(state: GameState) {
   const marks = marksBonuses(state.daoMarks ?? 0);
   // Pages of the Unwritten (the capstone of the last realm) stack on the Marks.
   const pages = inscriptionBonus(state.cultivation?.inscriptions);
-  const samsaraQiMult = marks.qiMult * pages.qiMult;
-  const samsaraPowerMult = marks.powerMult * pages.powerMult;
+  // A great name (Renown and Dread standings, data/fameRanks.ts) rides along with the Marks.
+  const fameB = fameBonuses(state.fame);
+  const samsaraQiMult = marks.qiMult * pages.qiMult * fameB.qiMult;
+  const samsaraPowerMult = marks.powerMult * pages.powerMult * fameB.powerMult;
   const samsaraGatherBonus = marks.gather;
 
   const partyCompanions = state.companions.filter((c) =>
@@ -2853,7 +2893,8 @@ export function calculateEconomyRates(state: GameState) {
       formalStonesPerSec +
       favoriteStonesPerSec +
       hallMasterBonuses.stonesPerSec) *
-    skillBonuses.stonesMult;
+    skillBonuses.stonesMult *
+    fameBonuses(state.fame).stonesMult;
 
   const rawCompanionPower = partyCompanions.reduce((sum, c) => {
     const cGear = computeCompanionGearStats(

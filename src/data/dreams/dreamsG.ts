@@ -916,4 +916,461 @@ export const DREAMS_G: Record<string, Dream> = {
       "“Ten years no one touched Our hands.” *She holds them out, bare, before the whole Snow Guard.* “Now you have warmed them in front of the court so often that the ministers have stopped fainting. It is a great loss to Us.” *A pause.* “Do it again.”",
     ],
   },
+
+  // =============================================================================================
+  // WAR-QUEEN FENG LING: barked commands, camp jokes, belly laughs; imperial “we” when angry or playful;
+  // “villain”, “pretty one”. Her tale ended with the crooked thirteenth banner's first march. Her dream:
+  // a town on the black glass, and a ledger of the living to stand beside her ledger of the dead.
+  // =============================================================================================
+  fengling: {
+    title: "The Ledger of the Living",
+    goal: "To build a town on the black glass where her soldiers can grow old and their children learn to write, and to fill a ledger with the living instead of the dead.",
+    opening:
+      "*Three nights after the thirteenth banner's first march, Feng Ling drops a new book on the map table between the wine and your elbow: blank, bound in red leather, the twin of the widows' ledger.* “Eighteen years I've written down my dead. Every name, every stroke, wrong ones and all.” *She raps the cover.* “I'm sick of it, villain. I want one for the living.” *She unrolls a map. Below the fortress, where the ash fields slope down to the old river bed, she has drawn a lopsided square in charcoal.* “Ash is good soil once you break it. A town. Houses for the widows instead of silver. Fields for soldiers too old to march. A school.” *She scowls at the word.* “Every brat born under my banners learns to write their own name, so nobody has to copy it out for them after.” *Then, gruffly:* “Help me build it. I've never built anything I didn't take.”",
+    steps: [
+      {
+        title: "The Charter Read Aloud",
+        ask: "Come to the war tent and read my charter to the twelve banners. I wrote it. The long words are yours.",
+        need: { kind: "court" },
+        scene:
+          "*The twelve banner captains crowd into the war tent expecting a campaign. What they get is the Sovereign at the map table with a sheet of paper in the War-Queen's handwriting: huge, crooked, three words crossed out and written again larger.* *She stands behind you with her arms folded, glaring at anyone who smirks.* “Read it. All of it. Slow.” *So you read. A town below the fortress, on the ash fields. A house for every widow in the ledger who wants one. A field for every soldier who has marched twenty years. A school, where every child born under the banners learns to write.* *At ‘school’, the captain of the Gold Crows laughs.* *Feng Ling's sabre goes into the map table a finger's width from his hand.* “Something funny?” *Nothing is funny.* *Then the captain of the Iron Mothers, the banner founded by widows, rises and strikes her shield once, and her officers strike theirs, and then the Black Sand Riders, and then, sulkily, the Gold Crows.* *Afterwards Feng Ling drains half a wineskin in one pull.* “You read it like a decree,” *she says.* “I wrote it like a shopping list.” *A grin.* “Sounded better your way.”",
+      },
+      {
+        title: "Iron for Ploughs",
+        ask: "Spirit iron, or jade ore if you've got it. The ash fields break bronze, and I'm not melting a single sabre.",
+        need: { kind: "materials", category: "Ore" },
+        scene:
+          "*Forgemaster Gang, who has made nothing but blades for thirty years, holds up the first ploughshare from your ore and looks at it as if it might bite him.* “It's very... blunt, Majesty.” “It's meant to be blunt!” *Feng Ling snatches it, hefts it, and marches out to the ash fields with half the camp trailing behind to watch.* *The oxen refuse the black glass. So the War-Queen of the Twelve Banners straps herself into the harness, plants her boots, and pulls.* *The share bites. The ash cracks open, grey on top, dark and rich beneath, and a long, crooked furrow runs out behind her across the field.* *She makes forty paces before she trips over a buried helmet and goes face-first into the furrow.* *The camp holds its breath. She sits up, black from crown to collar, and roars with laughter.* “Crooked!” *She points at the furrow.* “Like the banner! Nobody mention it!” *Nobody does. By sunset the Iron Mothers have cut three more, every one of them crooked on purpose.*",
+      },
+      {
+        title: "Seed Grain and Masons",
+        ask: "Masons don't work for glory, and seed grain won't grow on threats. I need spirit stones, villain. A lot of them.",
+        need: { kind: "stones" },
+        scene:
+          "*Masons from the Jade Metropolis arrive by caravan, very nervous, expecting to be paid in threats. Feng Ling pays them in your spirit stones, counted out on the map table in front of everyone, and then pays them a bonus for looking so frightened.* *Seed grain comes up the river road in two hundred sacks. She slits one open herself and lets the grain run through her fingers like coin.* “Never bought anything in my life,” *she tells you.* “Took it, mostly. Buying feels strange. Slower.” *She thinks about it.* “Cleaner.” *The first houses rise below the fortress within a month: low, thick-walled, black glass and timber. The officers expect the first ones. Feng Ling gives the first twelve to the oldest widows in the ledger, and stands at each door to hand over the key, and reads aloud the name of the soldier the house is for.* *When the last widow has gone in, she stands in the new street, very quiet for her.* “Eighteen years of silver,” *she says.* “I never once saw where it went.” *She looks at the lit windows.* “Now I can see.”",
+      },
+      {
+        title: "Primers for the School",
+        ask: "The school needs primers, hundreds of them, simple ones. Your Scripture Tower has copyists who can make them.",
+        need: { kind: "building", id: "scripture_tower" },
+        scene:
+          "*The primers come down from Cloudpeak's Scripture Tower in crates: hundreds of them, plain and sturdy, the characters big enough to read by firelight.* *The school is one long room with a slate floor. On its first morning there are forty children of the banners on its benches, a retired quartermaster at the front with a pointer, and, in the back row, knees up round her ears on a bench built for a ten-year-old, the War-Queen.* “Don't look at me,” *she hisses when you come in.* “I'm learning.” *She copies every stroke the quartermaster draws, tongue between her teeth, gets a third of them wrong, and does not care.* *At the end of the lesson each child writes their own name on a slate. A small boy at the front writes ‘Sun’, carefully, with the right heart.* *Feng Ling goes very still. Then she opens the red ledger and copies his name onto its first page in her own crooked hand, correctly, stroke by stroke.* “There,” *she says, hoarse.* “One I got right.” *She doesn't explain. You don't ask. She takes your hand under the bench like a schoolgirl and does not let go until the quartermaster coughs.*",
+      },
+      {
+        title: "The First Born in the Town",
+        ask: "There's a baby coming in the new town, the first. Be at my court when it's born, villain. I'm not pacing alone.",
+        need: { kind: "court" },
+        scene:
+          "*The first child born in the new town comes in the middle of the night, in the third house on the widows' street, to a Black Sand Rider and his wife, and the War-Queen of the Twelve Banners spends the whole labour pacing outside the door like a recruit before his first battle.* “Why's it taking so long? Is that normal? You've seen everything, villain. Is that normal?” *It is normal. You make her sit down. She stands up again.* *At dawn an Iron Mother midwife opens the door on a thin, furious cry, and Feng Ling sits down on the step very suddenly, as if her legs have been cut.* *The father comes out with the baby and asks her, shyly, to name it.* *She shakes her head.* “No. You name her. That's the whole point.” *He names her Xiao Que, Little Sparrow, after the birds that came back to the ash fields this spring.* *Feng Ling opens the red ledger on her knee and writes it, slowly, letter by letter, under the date. Then she holds out the brush to you.* “Witness,” *she says.* “Sign it. Properly. You can write.”",
+      },
+    ],
+    celebration: {
+      title: "The Town Beneath the Thirteenth Banner",
+      scene:
+        "*On founding day the twelve banners march down from the fortress, and plant their poles not in a ring round the war tent but along the edges of the new town, one at each road, facing outward.* “A fortress has walls,” *Feng Ling tells the crowd, at parade-ground volume.* “A town has us.” *The crooked thirteenth banner goes up over the school.* *There are no priests in the Wastes, and no speeches either, because she has forbidden them. Instead every child in the town, forty-three of them now, lines up at a trestle table in the square where the red ledger lies open, and writes their own name in it in their own hand, while mothers and fathers and the widows of the widows' street look on.* *Some of the names are very crooked. Feng Ling, sitting beside the ledger with her chin on her fist, does not correct a single one.* *Then the Iron Mothers raise the children on their shields, and carry them three times round the square while the drums thunder and every soldier in the Wastes bellows insults for luck.* *The town votes, by shouting, to call itself Fengtian: Feng's Field. The War-Queen protests, loudly, for the first time in her life, that it's too much honour. She is outvoted. She looks delighted.* *At sunset she shows you the widows' ledger, closed on the table beside the new one.* “First day in eighteen years I haven't opened it,” *she says.* *Then she runs a calloused thumb down forty-three names in the red one.* “Look at that, villain. A whole page, and nobody had to die to get on it.”",
+      glyph: "生",
+      boon: "power",
+      boonLabel: "Soldiers with a home to fight for",
+      painting:
+        "War-Queen Feng Ling in gilded war-silks at a trestle table in the square of a new black-glass town, a red ledger open before her as children line up to write their own names, the twelve banners standing at the town's edges and a crooked thirteenth banner above the school, the Sovereign beside her.",
+    },
+    beats: [
+      {
+        stage: 0,
+        title: "Charcoal on the Map",
+        scene:
+          "*Feng Ling is redrawing her town on the map table for the fifth time, scrubbing out charcoal with her sleeve.* *Every version looks like a siege camp.* “Streets go straight, don't they, villain? Not in zigzags for archers?” *She glares at it.* “And where does a school even go? I've never been in one.”",
+        options: [
+          {
+            tone: "noble",
+            label: "Put the school in the middle",
+            prompt: "In the middle. Everything else gets built around it.",
+            reply:
+              "*She stares at the map, then draws a square in the dead centre, very firmly.* “Middle. Where the war tent would go.” *She sits back.* “Huh. Feels like treason.” *A grin.* “Good treason.”",
+            thought: "School where the war tent goes. Eighteen years ago I'd have laughed. Now I want to cry a bit. Not in front of him.",
+          },
+          {
+            tone: "charm",
+            label: "Put a tavern next door",
+            prompt: "Next to a tavern. The teachers will need it.",
+            reply:
+              "*She roars with laughter and draws a tavern so large it eats half the street.* “Teachers drink. Soldiers drink. Widows drink, the Iron Mothers most of all.” *She stabs the charcoal down.* “There. Now it looks like a town I'd live in.”",
+            thought: "Tavern next to the school. He understands how people actually live. Better than any city clerk.",
+          },
+          {
+            tone: "villain",
+            label: "Keep the zigzags",
+            prompt: "Keep the zigzags. A town on the black glass will be raided sooner or later. Let the streets fight for you.",
+            reply:
+              "*She looks at you sideways, delighted.* “You'd turn a school into a killing ground.” *She redraws a street, crooked on purpose.* “Fine. Pretty on top, murder underneath. Like you.” *She plants a kiss on your cheek as loud as a drum.*",
+            thought: "He keeps the zigzags. A town with teeth. My kind of town. My kind of man.",
+          },
+        ],
+      },
+      {
+        stage: 1,
+        title: "Practising the Charter",
+        scene:
+          "*You come back to the war tent early and find Feng Ling alone at the map table with her charter, reading it aloud to the empty tent with one finger under each character.* “Ad... admin... administer.” *She sees you and goes red to the ears.* “I was checking the spelling. Get out. No. Get in. What's this one?”",
+        options: [
+          {
+            tone: "noble",
+            label: "Read it through with her",
+            prompt: "Sit beside her and go through it together, one word at a time.",
+            reply:
+              "*She makes you explain ‘administer’ with a war, so you do: a quartermaster, a siege, forty barrels.* “Oh!” *She jabs the page.* “That's just bossing people about with paper.” *She reads the line again, perfectly.* “I can do that.”",
+            thought: "Bossing people about with paper. That's all administering is. Eighteen years I've been afraid of that word.",
+          },
+          {
+            tone: "charm",
+            label: "Applaud from the tent flap",
+            prompt: "Applaud, slowly, from the tent flap.",
+            reply:
+              "*She throws a wineskin at you. It's full. You catch it.* “You heard all of it.” *She sits down, scowling, then can't hold it.* “...Was it good?” *You tell her it was very good.* *She turns away to roll up the charter and stays turned a while.* “Good,” *she says gruffly.* “You still read it to them. You've got the voice.”",
+            thought: "He clapped. For me, reading. Nobody's ever... Wine. I need wine.",
+          },
+          {
+            tone: "intimate",
+            label: "Trace the strokes with her",
+            prompt: "Take her hand in yours and trace the hard word with her, stroke by stroke.",
+            reply:
+              "*She goes still and lets you guide the brush.* “Warm hands, for a villain,” *she mutters.* *You finish the word. She doesn't let go.* “Again,” *she says.* “Didn't learn it. Slower.” *She learned it the first time. You both know it.*",
+            thought: "Learned that word the first time. I'd have pretended for a week if he kept holding my hand like that.",
+          },
+        ],
+      },
+      {
+        stage: 2,
+        title: "Black to the Elbows",
+        scene:
+          "*After the ploughing, Feng Ling wades into the old river in her undershirt to wash off the ash, and comes up black-streaked and grinning.* “Coming in, villain? Or are pretty ones afraid of a bit of river?” *She flicks water at you.* “The Iron Mothers have a bet on.”",
+        options: [
+          {
+            tone: "charm",
+            label: "Wade in, boots and all",
+            prompt: "Walk straight into the river without taking your boots off.",
+            reply:
+              "*She whoops. Half the Iron Mothers on the bank whoop with her, and money changes hands.* *She grabs your collar and hauls you under, and comes up laughing.* “You've won them a cask,” *she says, wiping ash off your face with a wet thumb.* “I bet against you. Worth it.”",
+            thought: "Boots and all. Like a soldier. Like a lunatic. Lost a cask on him. Best cask I ever lost.",
+          },
+          {
+            tone: "noble",
+            label: "Wash the ash from her back",
+            prompt: "Wade in and scrub the ash from her shoulders, where she can't reach.",
+            reply:
+              "*She goes quiet, which for her is a long silence of about four breaths.* “Scars there,” *she says.* “From the baggage train. Before the first banner.” *You keep scrubbing, gently.* *She leans back into your hands.* “Nobody's washed my back since my mother.”",
+            thought: "Told him about the baggage-train scars. Didn't mean to. The river does that. So does he.",
+          },
+          {
+            tone: "villain",
+            label: "Collect the winnings first",
+            prompt: "Stroll over to the bank, collect the wager on her behalf, then go in.",
+            reply:
+              "*The Iron Mothers pay up, outraged and impressed.* *Feng Ling watches you wade in with her purse in your teeth and laughs so hard she sits down in the river.* “You robbed my own banner! In front of me!” *She snatches the purse.* “Half. Fair division of labour.”",
+            thought: "He robbed my own soldiers and gave me half. If I wasn't keeping him already I'd recruit him.",
+          },
+        ],
+      },
+      {
+        stage: 2,
+        title: "Loser Pours, Winner Keeps",
+        scene:
+          "*Feng Ling is sharpening her sabre very loudly when you come into the tent.* “Heard {other} had you to herself a whole week,” *she says, not looking up.* “A week, villain. I get four days and a plough.” *Scrape. Scrape.* “Next time she's near the Wastes I'm challenging her to arm-wrestle for you. Loser pours. Winner keeps.”",
+        options: [
+          {
+            tone: "charm",
+            label: "Offer to referee",
+            prompt: "I'll referee. I'll even let you cheat.",
+            reply:
+              "*She stops sharpening.* “You'd let me cheat.” *A slow grin.* “Against her.” *She sheathes the sabre with a satisfied snap.* “That's the nicest thing anyone's ever said to me. Sit. I'm not cross any more. Pour.”",
+            thought: "He'll let me cheat for him. That's love, in the Wastes. She can have her week. I'll have the cheating.",
+          },
+          {
+            tone: "noble",
+            label: "Say the plough days were the best",
+            prompt: "Those four days and that plough were the best I've had all season.",
+            reply:
+              "*Scrape.* *She stops.* “The plough.” *She looks at you sidelong.* “You liked the plough.” *She sets the whetstone down.* “...Fine. Best four days. I'll allow it. She can have her week.” *Then, gruff:* “Stay five this time.”",
+            thought: "He liked the plough days best. Mud and ash and me flat on my face. I'll never understand him. Don't want to.",
+          },
+          {
+            tone: "intimate",
+            label: "Pull her close by the collar",
+            prompt: "Take her by the collar, the way she always takes you, and pull her close.",
+            reply:
+              "*The whetstone hits the carpet.* *She lets herself be pulled, eyes wide and then narrowing, delighted.* “Oh. Stealing my moves.” *She doesn't resist at all.* “Fine. You can make it up to me. Start now. Take a week.”",
+            thought: "He grabbed my collar. Nobody grabs my collar. I'm going to let him do it again tomorrow.",
+          },
+        ],
+      },
+      {
+        stage: 3,
+        wed: true,
+        title: "Under a Roof",
+        scene:
+          "*The masons have built one house above the widows' street that nobody was told about: small, thick-walled, with a door that locks.* *Feng Ling kicks it open and stands in the doorway, unusually shy.* “Ours,” *she says.* “Never slept under a roof I didn't conquer, husband. Thought I'd try one I paid for.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Carry her over the threshold",
+            prompt: "Sweep her off her feet and carry her through the door.",
+            reply:
+              "*She yells with outrage and laughter all the way in, and then you kick the door shut and she stops yelling.* “No drums,” *she whispers, listening.* “No banners. Just walls.” *Her hands go to your sash.* “I'm going to be very loud. Somebody has to make some noise in here.”",
+            thought: "Carried over a threshold like a bride. Me. I let him. I'll kill anyone who heard. Nobody heard. Walls.",
+          },
+          {
+            tone: "charm",
+            label: "Inspect the walls for a siege",
+            prompt: "Walk the walls, knock on them, and pronounce them inadequate for a siege.",
+            reply:
+              "*She folds her arms.* “Inadequate.” *You point out that you could breach that wall in an hour.* *She steps close, very close.* “Try it,” *she says.* “Siege me. I've got all night and a door that locks.”",
+            thought: "He critiqued my walls on our first night under a roof. I had him on the floor in a minute. Good walls.",
+          },
+          {
+            tone: "noble",
+            label: "Ask why she wanted a house",
+            prompt: "Why a house, Ling? You've always slept in the tent.",
+            reply:
+              "*She sits on the bare floor, armour clanking.* “The tent's a war,” *she says.* “Always has been. Pitched wherever the fight is.” *She pats the boards.* “This doesn't move. I wanted one thing that doesn't move.” *She looks up.* “Two. Sit down.”",
+            thought: "One thing that doesn't move. Two, with him. Never said that out loud. The floor's comfortable.",
+          },
+        ],
+      },
+      {
+        stage: 4,
+        title: "Homework",
+        scene:
+          "*Feng Ling is at the map table at midnight with a primer and a slate, writing the same character over and over and swearing at it in three dialects.* “Quartermaster says ten of these by morning.” *She shoves the slate at you.* “Check them. If you laugh, I'll have you flogged. Lovingly.”",
+        options: [
+          {
+            tone: "noble",
+            label: "Check them like a battle report",
+            prompt: "Go through all ten as seriously as a battle report.",
+            reply:
+              "*You mark seven right and three wrong, and show her where.* *She fixes them without a word, scowling, tongue between her teeth.* *Then she looks at the slate: ten clean characters in a row.* “Huh.” *Very quiet.* “That's the word for ‘home’. Didn't know, when I started.”",
+            thought: "Ten homes on a slate, in my own hand. The quartermaster set it. I didn't know. He did.",
+          },
+          {
+            tone: "charm",
+            label: "Slip a rude word in to copy",
+            prompt: "Write a rude word in the corner of the slate and see if she notices.",
+            reply:
+              "*She copies it beautifully, three times, before she realises.* *Then she laughs so loudly the sentries look in.* “You taught me a filthy word in my own homework!” *She wipes it off, then writes it again, perfectly, from memory.* “That's one I'll never forget.”",
+            thought: "He made me laugh over homework at midnight. Learned a filthy word in perfect script. Best lesson yet.",
+          },
+          {
+            tone: "villain",
+            label: "Ask why a queen bothers",
+            prompt: "You're a queen. A scribe could do this for you. Why bother?",
+            reply:
+              "*She puts down the brush.* “Because every name in that ledger, I couldn't write myself.” *Her voice is flat.* “Eleven, the first night. Somebody else's hand, every stroke.” *She picks the brush up again.* “I'll have scribes for letters. Not for names.”",
+            thought: "He asked why I bother. Fair question. Good answer. He wanted to hear me say it. Sly villain.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 0,
+        title: "The Morning After Founding Day",
+        scene:
+          "*The morning after founding day, Feng Ling is face-down on the tiger pelt in the war tent with her boots still on.* “Did I really protest?” *Muffled.* “In front of the whole town? I never protest. I conquer.” *She lifts her head an inch.* “Tell me I didn't protest.”",
+        options: [
+          {
+            tone: "charm",
+            label: "Say she protested magnificently",
+            prompt: "You protested magnificently. At length. Standing on a table.",
+            reply:
+              "*She groans into the pelt.* “On a table.” *You confirm the table.* *She rolls over, glaring at the tent roof, and then the grin breaks through.* “And they still outvoted me.” *She sounds thrilled.* “Fengtian. My own people outvoted me. That's never happened.”",
+            thought: "Outvoted by my own town. In the Wastes that's called respect. I'm going to protest every year.",
+          },
+          {
+            tone: "noble",
+            label: "Bring water and a cold cloth",
+            prompt: "Bring her water and lay a cold cloth on the back of her neck.",
+            reply:
+              "*She drinks the whole jug and sighs like a dying horse.* “You're a good man,” *she mumbles.* “Terrible villain. Good man.” *She catches your sleeve before you can go.* “Forty-three names, villain. Did you see? Forty-three.” *Her eyes close.* “Stay till I'm human.”",
+            thought: "Forty-three names on the first page. Dreamt of them all night. Every one alive.",
+          },
+          {
+            tone: "intimate",
+            label: "Lie down beside her, boots on",
+            prompt: "Lie down on the pelt beside her without taking your boots off either.",
+            reply:
+              "*She wriggles over until her head is on your chest.* “Boots on,” *she approves.* “Proper soldier.” *She's quiet a while.* “I've had a lot of good days, villain. Won a lot of battles.” *She yawns.* “That was the best day of my life, and nobody died.”",
+            thought: "Best day of my life, and nobody died. I keep saying it in my head. It sounds like a joke. It isn't.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 3,
+        title: "Brats in the War Tent",
+        scene:
+          "*Three days after founding day half the school has crept into the war tent to see the War-Queen, and you find Feng Ling on the carpet teaching six of them to arm-wrestle.* *She's cheating. So are they.* “Look at this one!” *She points at a girl with ash on her nose.* “Hooked my stool! Six years old! Villain, she's a genius!”",
+        options: [
+          {
+            tone: "charm",
+            label: "Take on the girl, and lose",
+            prompt: "Sit down across from the girl and lose to her, honestly.",
+            reply:
+              "*The girl hooks your stool. You go over.* *The tent erupts.* *Feng Ling swings the child onto her shoulders and parades her round the map table.* “She beat the villain! Captain! Captain of the brats!” *From the floor, you are informed that you will pour.*",
+            thought: "My brats beat him. He went over like a felled tree. Pour, villain. Forever.",
+          },
+          {
+            tone: "noble",
+            label: "Ask what they learned at school",
+            prompt: "Ask the children what they learned at school today.",
+            reply:
+              "*Six hands go up at once. They learned to write ‘water’, ‘bread’ and ‘Feng Ling’, which the quartermaster added specially.* *The War-Queen goes red to the ears.* “He did not.” *Six slates are produced. He did.* *She looks at them a long time and does not say anything clever at all.*",
+            thought: "My name. On six slates. In six crooked hands. I'm going to need a minute. Or a year.",
+          },
+          {
+            tone: "villain",
+            label: "Teach them a better cheat",
+            prompt: "Show the children a better cheat than the stool hook.",
+            reply:
+              "*You show them the elbow slide. Six children try it on the War-Queen one after another, until she has lost six times.* “Traitor!” *She's laughing too hard to be angry.* “You've armed my own brats against me!” *She pulls the smallest into her lap.* “Teach me too. I've got a war to win at supper.”",
+            thought: "He taught them to cheat better than me. Raising a generation of liars. Proud. So proud.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 7,
+        wed: true,
+        title: "The Hook by the Door",
+        scene:
+          "*A week after founding day you come home to the little house above the widows' street and find a new iron hook by the door, with Feng Ling's gold pauldron hanging on it, neatly.* *She is sitting on the bed in her red undershirt, looking very pleased with herself.* “In a town, husband, armour goes on a hook.” *She crooks a finger.* “I've decided. Come and help me with the rest. Neatly.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Help her, neatly",
+            prompt: "Unbuckle the rest of her armour one piece at a time, and hang every piece up.",
+            reply:
+              "*She watches you hang each bracer and greave with exaggerated care, growing visibly less patient.* “Very neat,” *she says at the last buckle, her voice gone low.* “Lovely. Domestic.” *She hauls you onto the bed by your collar.* “That's enough neat for one night.”",
+            thought: "He hung every piece on the hook like a proper husband. Took forever. I nearly died. Worth it.",
+          },
+          {
+            tone: "charm",
+            label: "Drop a bracer on the floor",
+            prompt: "Unbuckle her bracer and drop it on the floor with a clang, out of habit.",
+            reply:
+              "*She gasps, scandalised.* “Hook! There's a hook!” *You drop the other one.* *She stares, then laughs, and kicks the pauldron off its hook herself.* “Fine. Floor. It's tradition.” *She pulls you down.* “We'll be civilised tomorrow.”",
+            thought: "One night of the hook. Back to the floor. Some traditions are worth keeping.",
+          },
+          {
+            tone: "noble",
+            label: "Tell her the house suits her",
+            prompt: "This place suits you, Ling. You've been smiling since you came through the door.",
+            reply:
+              "*She considers it.* “Have I?” *She touches her face as if to check.* “Huh.” *She tugs you down beside her and lies back, looking at the ceiling, an actual ceiling.* “Never had one to look at. It's nice. You can't see the stars, but you can't see the next war either.”",
+            thought: "Smiling since the door. I have been. Never noticed. He notices everything about me. I like being noticed.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 14,
+        title: "Two Ledgers",
+        scene:
+          "*Two weeks after founding day Feng Ling has both ledgers open on the map table side by side: the old one, brown and heavy with eighteen years of the dead, and the red one.* *She runs a finger down the red one.* “Four weddings. Two births. A widow who married a baker.” *She turns to the old one and doesn't turn a page.* “Nothing new in here this season, villain. I keep checking.”",
+        options: [
+          {
+            tone: "noble",
+            label: "Close the old one for her",
+            prompt: "Close the old ledger, gently, and set it beside the red one.",
+            reply:
+              "*She watches you do it and doesn't stop you.* “Not forever,” *she says.* “There'll be wars.” *She lays her hand flat on its cover.* “But today it's closed.” *She pulls the red one closer.* “Read me the baker's wedding. Out loud. You read properly.”",
+            thought: "He closed it like it was sleeping. It is. Let it sleep a long time.",
+          },
+          {
+            tone: "charm",
+            label: "Ask which baker",
+            prompt: "Wait. A widow married a baker? Which baker? The one who burns everything?",
+            reply:
+              "*She bursts out laughing.* “That's the one! Burns everything! Widow Tan says she's never been happier; she likes it crispy.” *She writes in the margin of the red ledger, slowly: ‘Likes it crispy.’* “There. That's history now.”",
+            thought: "History. In my ledger. A baker who burns bread and a widow who likes it. Best page I've ever written.",
+          },
+          {
+            tone: "intimate",
+            label: "Kiss her across the ledgers",
+            prompt: "Lean across both ledgers and kiss her.",
+            reply:
+              "*She grabs your collar and kisses you back hard enough to knock over the inkstone.* *Ink runs across the map table and stops a finger short of the red ledger.* *She looks at it, breathing hard.* “Close,” *she says.* “Write us in it, villain. Under ‘living’. Before I get ideas about this table.”",
+            thought: "Him and me in the red ledger, in his hand and mine. Living. Took me eighteen years to want that page.",
+          },
+        ],
+      },
+    ],
+    notes: [
+      {
+        stage: 0,
+        text: "*A letter on rough camp paper, the characters huge and crooked, sealed with a red thumbprint:* “Wrote the charter. Took four nights. Come and read it to the banners, villain, before I lose my nerve, which I haven't got, so hurry.”",
+        thought: "Four nights on a charter. Took a banner in one. Writing's harder than war. Don't tell anyone.",
+      },
+      {
+        stage: 0,
+        text: "*A letter in a quartermaster's tidy hand, with a postscript in a much larger one:* “The War-Queen requests the Sovereign's presence at the next muster.” *Below, crooked:* “Means come. Means I miss you. Burn this.”",
+        thought: "Quartermaster wrote the top. I wrote the bottom. The bottom's the true part.",
+      },
+      {
+        stage: 1,
+        text: "*A letter sealed with a red thumbprint and a smear of ash:* “The banners say yes to the town. Now I need iron that won't snap on black glass: spirit iron, villain, or jade ore, and plenty. I'm not melting a single sabre for ploughs; I might need them to guard the ploughs.”",
+        thought: "Swords to guard the ploughs. That's the Wastes for you. Still. Ploughs.",
+      },
+      {
+        stage: 1,
+        text: "*A letter in crooked characters, one word scratched out and rewritten three times:* “The Gold Crows' captain apologised for laughing at ‘school’. I let him. Then I made him haul stones for it. Charter law.”",
+        thought: "He laughed at the school. Now he's building it. Best law I ever made.",
+      },
+      {
+        stage: 2,
+        text: "*A letter on rough camp paper, smelling of turned earth:* “Twelve furrows, all crooked. Masons won't come for glory and seed won't grow on threats, so I need spirit stones, villain. Lots.”",
+        thought: "Asking for silver. Me. Usually I just take it. Strange, asking him. Good, him saying yes.",
+      },
+      {
+        stage: 2,
+        text: "*A letter sealed with a red thumbprint:* “The ash comes up green if you shout at it. The Iron Mothers swear by it. So do I.”",
+        thought: "Green. In the Wastes. I sat in a furrow and stared at it for an hour like an idiot.",
+      },
+      {
+        stage: 3,
+        text: "*A letter in the War-Queen's crooked hand, the quartermaster's corrections in the margin crossed out again:* “Twelve houses, twelve widows. Now the school: I've got benches, a quartermaster with a pointer and forty brats, and no books. Your Scripture Tower has copyists; make them copy small words.”",
+        thought: "Small words for small brats. And one big brat at the back who can't spell. Me.",
+      },
+      {
+        stage: 3,
+        text: "*A letter sealed with a red thumbprint, a soup stain on one corner:* “The oldest widow on the street made me soup, in a pot, in a kitchen, and I sat at a table, villain, like a person.”",
+        thought: "Sat at a table. Ate with a spoon. Didn't once reach for a sabre. Who am I.",
+      },
+      {
+        stage: 4,
+        text: "*A letter sealed with a red thumbprint, the characters smaller and straighter than usual:* “There's a baby coming in the third house on the widows' street. First one born in the town. Be here, villain. I'm not pacing alone.”",
+        thought: "Seen a thousand men die and I'm frightened of a baby. Get here, villain.",
+      },
+      {
+        stage: 4,
+        text: "*A letter in careful, enormous characters, every stroke correct:* “I wrote this with no help. Count the mistakes. There aren't any. Ha.”",
+        thought: "Not one stroke wrong. He'll check anyway. Let him. He'll find nothing. Ha.",
+      },
+      {
+        stage: 5,
+        text: "*A letter on rough camp paper, the seal a thumbprint in red wax:* “Fengtian has a well, a school, a bakery that burns everything and a town council that outvotes me. Never been happier. Don't tell the banners.”",
+        thought: "Outvoted every week. Terrible queen now. Good... whatever this is.",
+      },
+      {
+        stage: 5,
+        text: "*A letter sealed with a red thumbprint, the characters steady:* “Four new names in the red ledger this season. None in the old one. I keep checking, villain. I keep checking.”",
+        thought: "None in the old book. I keep opening it to check it's still empty. It is. Every time.",
+      },
+    ],
+    courtGreetings: [
+      "*She's at the map table with a stick of charcoal, redrawing something for the fifth time, and doesn't look up until she's done.* “Husband. Sit. Tell me if this looks like a street or a siege line.” *She squints at it.* “Everything I draw looks like a siege line.”",
+      "*A gang of banner brats is clinging to her legs as she crosses the black glass to meet you, and she wades through them like a war-horse through a river.* “Off! Off, you vermin! The Banner-Lord's here!” *They cheer. She grins.* “They like you better than me. Traitors. I'll make them all captains.”",
+      "“Husband!” *A wineskin hits you in the chest.* “The Iron Mothers want to know when you're coming to dinner. So do the Gold Crows. So do I.” *She hooks your belt.* “I win. I always win. Tent first.”",
+      "*She's sitting on an upturned shield outside the war tent with the widows' ledger open on one knee, copying slowly, and she doesn't stop when you sit beside her.* “You read the hard ones.” *She leans her shoulder into yours.* “Then the tiger pelt. Then the rest of the day. All of it's yours.”",
+      "*Twelve banners crack in the hot wind as she strides out across the glass in her red undershirt and half her armour.* “You're late. I was going to conquer something without you.” *She hauls you in by the collar and kisses you hard.* “Didn't. Saved it for you.”",
+      "*She's teaching a camp child to arm-wrestle on the map table when you come in, and cheating, and the child is cheating back.* “Husband! Look! She hooked my stool!” *The War-Queen of the Twelve Banners has never looked prouder.* “Tomorrow's war is cancelled. I'm busy.”",
+    ],
+  },
 };

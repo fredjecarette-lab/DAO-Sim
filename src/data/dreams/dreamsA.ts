@@ -1341,4 +1341,450 @@ export const DREAMS_A: Record<string, Dream> = {
       },
     ],
   },
+  // ===================================================================================
+  // SHEN LIAN: a lineage of her own, with her master's name at the head of its tablet
+  // ===================================================================================
+  shenlian: {
+    title: "The Lineage of the Twin Furnace",
+    goal: "She dreams of founding a lineage of her own at Cloudpeak, with disciples from the border villages and her master's forgotten name at the head of its tablet.",
+    opening:
+      "*Shen Lian is sitting on the rim of the new twin cauldron at midnight, swinging one foot, which is not how a woman of a hundred and forty is meant to sit.* “When I die, child, everything Ling Su knew dies with me. For twenty years I told myself that was fine. Nobody deserved it.” *She turns a finished pill between ink-stained fingers.* “It isn't fine. In the border villages, while I wandered, there were children who could smell a fever before the patient felt it. I patted their heads and walked on. Who would teach them?” *She sets the pill down on the rim.* “I have a hall now. I want a lineage, little Sovereign. Disciples who learn the furnace without shame, and a tablet with her name at the top, where everyone can read it.” *Her voice drops, dry and not quite steady.* “Help me be a teacher. I never got to finish being a student.”",
+    steps: [
+      {
+        title: "Children of the Border Villages",
+        ask: "“Three children with hands worth teaching: their travel, their keep, rice for their families. That costs stones, child.”",
+        need: { kind: "stones" },
+        scene:
+          "*She comes back up the mountain after a month with three children trailing behind her emerald silk like ducklings, and she is pretending very hard not to be nervous.* *Pearl is twelve, a fisherman's daughter who smelled her own mother's fever three days early. Ox is fourteen, a woodcutter's boy with hands like shovels who handles herbs like baby birds. Quail is ten and has not stopped asking why since the second village.* “Their families have rice for three years,” *Shen Lian tells you, low.* “I promised them their children would come home able to save a village. I've never promised anyone anything, darling. It's horrifying.” *Pearl, meanwhile, has walked straight up to you and is sniffing your sleeve with professional interest.* “Teacher,” *she says doubtfully,* “this one smells... old. Very old. Like a temple.” *Shen Lian stares at the girl, then at you, and bursts into delighted laughter.* “Oh, she's good. She's very good.” *She ruffles Pearl's hair.* “He looks barely twenty, sweetheart. Never trust what a cultivator looks like.” *Over the girl's head her eyes meet yours, glittering.* “Trust your nose,” *she murmurs.* “Mine's never been wrong about him either.”",
+      },
+      {
+        title: "Herbs to Ruin",
+        ask: "“Beginners ruin a hundred herbs before one pill rises. Bring me herbs, little Sovereign, a great many, and don't watch.”",
+        need: { kind: "materials", category: "Herb" },
+        scene:
+          "*You watch anyway, from the doorway of the Alchemy Hall.* *Ox has scorched his third batch. Quail has put the orchid in before the ginseng because she wanted to see what would happen. Pearl's cauldron has just spat a cloud of purple smoke across the ceiling.* *Shen Lian, who once made an elder cry for bruising a single lotus, stands in the middle of it with her hands folded and a smile carved onto her face like a temple mask.* “Good,” *she says, in a voice of terrible calm.* “Now you know what happens. Again.” *Later, when the children have gone to bed, she sits on the floor of the herb store among the ruins of a week's supply and lets out a breath she has been holding for six days.* “Forty Blood Orchids,” *she says.* “I didn't scream once.” *She leans her head back against the shelf.* “Ling Su let me ruin forty jade lotuses my first winter. I thought she simply had a lot of lotuses.” *A long, unsteady laugh.* “She didn't. She had me. I only understood today what that cost her.” *She holds out her hand for the new herbs you've brought, and keeps your hand with them.*",
+      },
+      {
+        title: "Six Furnaces in a Row",
+        ask: "“Student furnaces and a teaching bench. The Alchemy Hall must grow, or they'll learn on my cauldron, over my body.”",
+        need: { kind: "building", id: "alchemy_hall" },
+        scene:
+          "*The new teaching wing of the Alchemy Hall has six small furnaces in a row, each with a brass plate above it, and a long scarred bench at the front where Shen Lian can stand and despair at all of them at once.* *She has painted the names on the plates herself, in her atrocious calligraphy: Pearl, Ox, Quail.* *The other three are blank.* “For whoever comes next,” *she says, when you look.* “Someone always comes up a mountain when there's a fire on it.” *She lights the three named furnaces herself, one by one, with a twist of her fingers, and the room fills with the low, steady sound of banked fire, like three small creatures breathing in their sleep.* *Above the door she has pinned a note in a small, fierce hand that is not hers: ‘Bank the fire low, go to bed, and stop letting old men make you small.’* “Ling Su's,” *she says, quite unnecessarily.* “The children think it's a rule of the lineage.” *She tilts her head at it.* “It is now.” *Then, briskly, because she cannot bear to be looked at like that for long:* “Stop smiling at me, child. You'll make me sentimental, and I'm terrible at it.”",
+      },
+      {
+        title: "The Patient Who Talks Back",
+        ask: "“Their first pulse examination needs a living patient with an interesting heart. Lie down, child. All afternoon.”",
+        need: { kind: "time" },
+        scene:
+          "*You spend an afternoon lying on the teaching bench in your inner shirt while three solemn children take turns pressing two fingers to your wrist, your throat and, at Quail's insistence, the inside of your ankle.* *Shen Lian prowls behind them with her hands clasped.* “Well? Report.” *Pearl frowns hard.* “Teacher, his pulse is very slow. Like a tortoise. Like a mountain.” *Quail adds:* “Why is he so calm? Is he dead? Can people be dead and talk?” *Ox, who has been quietly counting, raises his hand.* “Teacher, it gets faster when you come close. Every time. I counted.” *Silence falls over the teaching wing.* *Shen Lian, who has said things in this hall that would make a courtesan blush, turns a slow and spectacular scarlet.* “That,” *she says,* “is called a confounding variable. Write it down. Then go and wash your hands. All of you. Now.” *When they have fled she stands over you, arms folded, still pink.* “Faster every time,” *she repeats.* *She slides two fingers under your collar, the old way, and waits.* “...The boy has a future,” *she says at last, very softly, and doesn't take her hand away.*",
+      },
+      {
+        title: "A Tablet of Green Jade",
+        ask: "“A lineage tablet is cut from jade ore, with my master's name at the top. Bring me the stone. I'll find the courage.”",
+        need: { kind: "materials", category: "Ore" },
+        scene:
+          "*The jade is green as a spring pool. She has the carver rough out the tablet, and then she sends him away.* “I'll cut the names myself. It's my lineage. My mistakes.” *By lamplight in the empty teaching wing she sets the chisel to the top of the tablet for the first stroke of Ling Su's name, and stops.* *Her hand, which has held a furnace steady through six-hour refinings, is shaking.* “Twenty years nobody has said her name aloud but me,” *she says.* “If I carve it badly, child, it will be badly forever.” *You come and stand behind her, and close your hand over hers on the chisel, not guiding, only holding.* *The first stroke goes in clean.* *After that she does not need you. She cuts the rest alone, quick and sure: ‘Ling Su, Grandmaster of the Nine-Phoenix Furnace.’ Below it, smaller: ‘Shen Lian, her eleventh disciple.’ Below that, three lines, left smooth.* “They'll carve their own when they've earned it,” *she says.* *Then she sets the chisel down and cries, quite briskly, for about as long as it takes a pill to cool, with her face pressed against your chest.* “Don't you dare tell anyone,” *she says into your shirt.* “I'm a scandalous woman. I have a reputation.”",
+      },
+    ],
+    celebration: {
+      title: "The Tablet Is Raised",
+      scene:
+        "*At dawn on the first day of the new year, the jade tablet is raised on the wall of the Alchemy Hall above the twin cauldron, and the whole hall is full: alchemists, kitchen staff, curious disciples, and the three families from the border villages, brought up the mountain at the Sovereign's expense and stiff with awe in their best clothes.* *A disapproving letter of congratulation has arrived from Bamboo Sanctuary, in a hand Shen Lian pretends not to recognise. She has pinned it to the wall beside the tablet, where it can see everything.* *Pearl, Ox and Quail kneel before her in new green robes and offer the discipleship tea, three cups held up in both hands, exactly as she drilled them.* *Shen Lian drinks all three without a single word.* *Then Pearl lifts the lid of her own small cauldron, set on the bench beside the tea, and a single pill rises from it, round and gold and perfect, her first.* *Pearl's mother makes a sound and covers her face. Ox's father weeps openly.* *Shen Lian looks at the pill for a long moment. Then she turns to the hall, chin up, emerald silk blazing.* “The Lineage of the Twin Furnace has three rules,” *she says.* “One: nothing we do here is shameful. Two: never waste a herb, unless you're learning. Three:” *her voice catches, very slightly,* “bank the fire low, go to bed, and don't let anyone make you small.” *She points at the tablet.* “Her rules. Mine now. Yours.” *The hall bursts into applause.* *She comes to stand beside you as it goes on and on, and slips her hand into yours where no one can see.* “Look at them, child,” *she murmurs.* “I'm somebody's teacher. Ling Su would laugh herself sick.” *A wet, wicked smile.* “Then she'd tell me to go to bed. I won't. I'll be up all night. With you.”",
+      glyph: "傳",
+      boon: "qi",
+      boonLabel: "Her disciples' first pills",
+      painting:
+        "Shen Lian in emerald silk in the Alchemy Hall at dawn, beneath a newly raised green jade lineage tablet, as three young disciples in green robes kneel with tea and a single gold pill rises from a small cauldron.",
+    },
+    beats: [
+      {
+        stage: 0,
+        title: "Teacher Is a Terrible Word",
+        scene:
+          "*Shen Lian is pacing the Alchemy Hall, trying the word out loud.* “Teacher. Teacher Shen. Shen Shifu.” *She shudders elegantly.* “I sound like an old woman. Say it, child. I need to hear how it sounds from someone else's mouth.”",
+        options: [
+          {
+            tone: "charm",
+            label: "Say it, in your most respectful voice",
+            prompt: "*You bow deeply, hands folded.* Teacher Shen. This disciple begs your guidance.",
+            reply:
+              "*She stops dead and looks at you for a long, dangerous moment.* “Oh, that's a terrible idea,” *she says.* “Never say that to me in that voice again.” *A pause.* “Unless the door's locked. Then say it twice.”",
+            thought: "I asked him to help me feel like a teacher. Now I can't stop thinking about the wrong kind of lesson. This is going to be a long year.",
+          },
+          {
+            tone: "noble",
+            label: "Tell her it sounds like someone they'll love",
+            prompt: "It sounds like the person they'll still talk about when they're old. The way you talk about her.",
+            reply:
+              "*She stops pacing.* “The way I talk about Ling Su.” *She sits on the edge of the bench, abruptly, as if her knees had decided for her.* “That's a heavy thing to say to a woman before breakfast, little Sovereign.” *She doesn't argue with it.*",
+            thought: "He's right, and I hate it, and I'll be trying to deserve it for the rest of my life. Ling Su, you old witch. I understand now.",
+          },
+          {
+            tone: "villain",
+            label: "Point out she's been teaching you for years",
+            prompt: "You've been teaching me since the day you walked into this hall and called my fire too hot. You're already a teacher.",
+            reply:
+              "*She narrows her eyes.* “Teaching you? You corrected my fire with my own master's breath on the first day.” *She jabs a finger at your chest.* “You've been teaching me, you insufferable boy. I'm only now catching up.” *She smiles despite herself.*",
+            thought: "He let me believe I was the teacher for years. The arrogance. The gallantry. I'm going to make him pay for it nightly.",
+          },
+        ],
+      },
+      {
+        stage: 1,
+        title: "Candied Ginger in Her Sleeve",
+        scene:
+          "*You catch Shen Lian in the kitchen corridor stuffing a twist of candied ginger into her sleeve, then another, then a third.* *She freezes.* “It's medicinal. For digestion. My digestion. I'm very old.”",
+        options: [
+          {
+            tone: "charm",
+            label: "Ask which child gets the biggest piece",
+            prompt: "And which of the three gets the biggest piece?",
+            reply:
+              "*She holds your gaze for one heroic breath, then deflates.* “Quail. She cries when she burns things and then pretends she didn't.” *She pushes the twists deeper into her sleeve.* “If you tell them, I'll put bitterroot in your tea for a month. I'm a strict teacher. I have a reputation.”",
+            thought: "Caught smuggling sweets like a grandmother. I am a grandmother, technically, by about three generations. I refuse to feel it.",
+          },
+          {
+            tone: "noble",
+            label: "Add a twist of your own to her sleeve",
+            prompt: "*You take another twist of ginger from the jar and tuck it into her sleeve with the others.* For Ox. He's too shy to ask.",
+            reply:
+              "*She looks at the sleeve, then at you.* “You noticed Ox doesn't ask for things.” *Her voice goes softer than she means it to.* “Neither did I, at his age. Ling Su used to leave things on my bench.” *She pats the sleeve.* “I'll leave it on his.”",
+            thought: "He noticed the shy one. Of course he did. He notices everyone I'm afraid of failing.",
+          },
+          {
+            tone: "villain",
+            label: "Confiscate one piece as a toll",
+            prompt: "*You pluck one twist back out of her sleeve and eat it.* Toll for silence.",
+            reply:
+              "*She watches you chew with deep offence.* “That was Pearl's.” *She takes another from the jar, then pauses, and puts a fourth in her sleeve.* “And that's yours. For later. If you're good.” *She sweeps off down the corridor.* “You won't be.”",
+            thought: "Now I'm smuggling sweets for four. One of them is the Sovereign of Cloudpeak. My life has become very strange and very sweet.",
+          },
+        ],
+      },
+      {
+        stage: 2,
+        title: "Deep Breaths in the Herb Store",
+        scene:
+          "*You find Shen Lian in the herb store with her eyes closed, breathing slowly in through the nose and out through the mouth, while through the wall comes the sound of a cauldron lid hitting the floor.* “Don't speak,” *she says.* “I am practising patience. It's a very difficult technique. I've never needed it before.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Breathe with her, palm to palm",
+            prompt: "*You take her hands, palm to palm the way you sat across the twin cauldron, and match her breath.*",
+            reply:
+              "*Her eyes open. She doesn't let go.* “That's cheating,” *she murmurs.* “You can't lie to someone whose breath is in time with yours.” *Another lid hits the floor next door. She doesn't even flinch.* “Mm. It works, though. Stay here until the children are thirty.”",
+            thought: "Six hours across a furnace once. Now six breaths in a cupboard, and it's the same. His calm goes straight into my meridians. Indecent. Useful.",
+          },
+          {
+            tone: "charm",
+            label: "Offer to hold her back if she charges in",
+            prompt: "If you charge in there, I'll hold you back. Shall I stand in the doorway?",
+            reply:
+              "*She laughs despite herself.* “Hold me back? Child, I'd go through you.” *She straightens her sleeves.* “But yes. Stand in the doorway. Look disapproving. Your face is very disapproving when you try.” *She sweeps out, almost calm.*",
+            thought: "I went back in with him in the doorway and didn't shout. They looked at him and behaved. Cheating, again. I'll take it.",
+          },
+          {
+            tone: "noble",
+            label: "Remind her what Ling Su let her ruin",
+            prompt: "Forty jade lotuses, your first winter. Somebody once stood exactly where you're standing and breathed exactly like that.",
+            reply:
+              "*She opens her eyes slowly.* “Forty lotuses.” *A dry, rueful smile.* “She used to go and stand in the herb store too. I thought she was counting stock.” *She lets out the last breath.* “She was doing this. The old fraud.” *She goes back to the children, and when she reaches them her voice is gentle.*",
+            thought: "Ling Su in the herb store, breathing. I never knew. He made me see her there. I'll never be able to stop seeing her now.",
+          },
+        ],
+      },
+      {
+        stage: 2,
+        title: "Eleven Grey Hairs",
+        scene:
+          "*Shen Lian is at her mirror with tweezers, and is not pleased.* “{other} came by today for a complexion tonic. Twenty-three years old, child, and skin that's never seen a furnace.” *She plucks a hair and glares at it.* “I counted eleven of these this morning. Eleven. I'm not jealous. I'm medically observant.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Take the tweezers away and kiss her temple",
+            prompt: "*You take the tweezers from her hand, set them down, and kiss the place at her temple where the grey shows most.*",
+            reply:
+              "*She goes still under your mouth.* “That's the worst spot,” *she says, not moving away.* “The very worst.” *You kiss it again.* *She closes her eyes.* “...Fine. Eleven. I'll let them stay. But if you kiss each one, we'll be here all night, little Sovereign.”",
+            thought: "He kissed the grey. On purpose. Twenty years of being called indecent, and the most indecent thing anyone's done to me is find me beautiful exactly as I am.",
+          },
+          {
+            tone: "charm",
+            label: "Tell her you're ten thousand years older",
+            prompt: "You're worried about eleven grey hairs. Consider who you're talking to.",
+            reply:
+              "*She turns on her stool, considering you with sudden interest.* “Ten thousand years.” *She looks you up and down.* “You don't have a single one, you smug creature.” *She sets the tweezers down.* “All right. I'm the young one in this house. I'm going to milk that for decades.”",
+            thought: "I'm the young one. I've never been the young one in my life. I'm going to call him ‘old man’ at the worst possible moments.",
+          },
+          {
+            tone: "noble",
+            label: "Ask her what she'd tell a patient who said that",
+            prompt: "If a patient came to you counting her grey hairs and comparing herself to a girl, what would you tell her?",
+            reply:
+              "*She opens her mouth, shuts it, and scowls at her reflection.* “I'd tell her to stop being a fool and eat something.” *A sigh.* “And that the girl will have grey hair too, and hopefully someone as patient as you to fuss over it.” *She puts the tweezers in the drawer.* “Don't be wise at me, child. It's unattractive. It isn't.”",
+            thought: "He made me be my own physician. The diagnosis was ‘fool’. The treatment was him. I'll take the full course.",
+          },
+        ],
+      },
+      {
+        stage: 3,
+        wed: true,
+        title: "Teacher's Hands, After Hours",
+        scene:
+          "*It is near midnight and Shen Lian is slumped against the warm side of the twin cauldron, flexing her fingers, which are cramped from a day of correcting three children's grips.* “A hundred and forty years,” *she says,* “and I've never been so tired. Come here, husband. I need a physician, and you're the only one I trust with my hands.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Work the cramp out of her hands, slowly",
+            prompt: "*You sit beside her and take her hands, working the cramp out of each finger with your thumbs, slowly.*",
+            reply:
+              "*She makes a low, shameless sound and lets her head fall back against the cauldron.* “Oh. Oh, you've been paying attention all these years.” *By the third finger her breathing has changed.* “That's not where the cramp is,” *she murmurs.* “Keep going anyway. Doctor's orders.”",
+            thought: "My husband learned my own techniques by having them used on him. Now he uses them on me. Ling Su always said the best students steal.",
+          },
+          {
+            tone: "charm",
+            label: "Prescribe bed, with a very strict physician",
+            prompt: "The physician prescribes bed. Immediately. Under supervision.",
+            reply:
+              "*She opens one eye.* “Supervision.” *She holds out her arms like a child to be lifted.* “I'm told the Sovereign's supervision is very thorough.” *As you lift her she adds, against your neck:* “I'm not tired any more. That was a misdiagnosis.”",
+            thought: "Bank the fire low, go to bed. Ling Su never said with whom. I've decided it was implied.",
+          },
+          {
+            tone: "noble",
+            label: "Tell her how good she was with them today",
+            prompt: "Quail held her ladle correctly for the first time today. She looked over at you before anyone else. You did that.",
+            reply:
+              "*She is quiet for a moment, flexing her fingers.* “She looked at me.” *Her voice goes rough.* “I didn't see. I was scolding Ox.” *She leans her head on your shoulder.* “Tell me again. Slower. I'm old and I want to enjoy it.”",
+            thought: "She looked at me first. I'll never know what my face did when Ling Su looked at me like that. Now I know what hers did.",
+          },
+        ],
+      },
+      {
+        stage: 4,
+        title: "She Made Quail Cry",
+        scene:
+          "*Shen Lian is scrubbing a cauldron that is already clean.* “Quail wasted a Jade Lotus. I told her that a woman who can't follow a recipe has no business near a furnace.” *Scrub.* “She cried. Don't look at me like that, child. Ling Su was far harder on me. It's how one learns.”",
+        options: [
+          {
+            tone: "noble",
+            label: "Remind her what Ling Su really wrote to her",
+            prompt: "Ling Su was hard on your hands. But the last thing she wrote you was ‘stop letting old men make you small’. Not ‘follow the recipe’.",
+            reply:
+              "*The scrubbing stops.* *For a long moment she stands with her back to you.* “...That's a low blow, little Sovereign.” *She puts the brush down.* “Quail puts things in early because she wants to know why. So did I. Ling Su let me.” *She wipes her hands.* “I'm going to go and apologise. Don't watch. It'll be undignified.”",
+            thought: "He used her own words. He was right. I've been making a little girl small because someone once made me small. Never again.",
+          },
+          {
+            tone: "charm",
+            label: "Ask what she wasted at Quail's age",
+            prompt: "What did you waste at ten? Be honest.",
+            reply:
+              "*She scrubs harder.* “Nothing.” *You wait.* “...A whole cauldron. Ling Su's second-best. I melted it. I wanted to see what would happen at triple heat.” *Her mouth twitches.* “It exploded. I lost my eyebrows for a season.” *She puts the brush down.* “Fine. I'll go and tell her. She'll love that story.”",
+            thought: "I told the eyebrow story. Quail laughed until she hiccupped, then hugged me. I'm a terrible teacher and a slightly better one than yesterday.",
+          },
+          {
+            tone: "villain",
+            label: "Agree she was right, and watch her argue the other side",
+            prompt: "You were right. Hard teaching makes hard alchemists. She'll toughen up.",
+            reply:
+              "*She whirls round.* “Toughen up? She's ten! She was asking why the lotus goes in last, which is an excellent question, and I...” *She stops, hearing herself.* *A long, narrow look.* “You wretched, manipulative boy.” *She throws the brush at you.* “I'm going. Don't follow me.”",
+            thought: "He agreed with me so I'd hear how wrong I sounded. A century and a half old and I fell for it like a first-year. I'll get him back. Later. After Quail.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 0,
+        title: "Wine Before the Tablet",
+        scene:
+          "*Long after the hall has emptied, you find Shen Lian sitting cross-legged on the floor before the jade tablet with a jar of plum wine and two cups, one of them full and untouched.* “I'm having a drink with my teacher,” *she says.* “She's being very rude and not drinking hers. Sit down, child. You can have it.”",
+        options: [
+          {
+            tone: "noble",
+            label: "Bow to the tablet before you drink",
+            prompt: "*You kneel, bow three times to Ling Su's name, and only then take the cup.*",
+            reply:
+              "*She watches you bow, and her face does something complicated.* “Three times. The full courtesy.” *She refills her own cup.* “Twenty years nobody bowed to that name. Today forty people did, and you did it twice.” *She clinks her cup against yours.* “She'd have liked you. She'd have hated that I ended up with a man who bows properly.”",
+            thought: "He bowed to her like a disciple. I'll never tell him I cried into the wine. He knows. He drank it anyway.",
+          },
+          {
+            tone: "charm",
+            label: "Tell the tablet what her student got up to",
+            prompt: "*You raise the cup to the tablet.* Grandmaster. Your eleventh disciple has been extremely indecent in your absence.",
+            reply:
+              "*Shen Lian chokes on her wine and laughs until she has to lean on you.* “Don't tell her that! She'll haunt us!” *She wipes her eyes.* “Although she'd want details. She was worse than me, you know. Who do you think taught me?”",
+            thought: "Ling Su, scandalous. I've never told anyone. I'll tell him the stories, all of them. She'd want someone to know.",
+          },
+          {
+            tone: "intimate",
+            label: "Sit behind her and let her lean back",
+            prompt: "*You sit down behind her and draw her back against your chest, wrapping your arms around her and the wine.*",
+            reply:
+              "*She settles against you with a long sigh.* “I keep looking at the three blank lines,” *she says.* “One day they'll carve their names. One day someone will carve mine above theirs, when I'm gone.” *She turns her face into your neck.* “Not for a long time, child. You'll see to that.”",
+            thought: "I spoke about my own death and it didn't frighten me. A name on a tablet, under hers, above theirs. That's not dying. That's being kept.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 3,
+        title: "Pearl Diagnoses the Sovereign",
+        scene:
+          "*Pearl has appointed herself your personal physician. Every morning she appears at your door, takes your pulse with enormous gravity, and reports to Shen Lian.* *Today Shen Lian is waiting in the corridor with folded arms.* “That,” *she says,* “is my job. She's twelve. I'm going to have to fight a twelve-year-old.”",
+        options: [
+          {
+            tone: "charm",
+            label: "Suggest a second opinion, from the senior physician",
+            prompt: "I think I need a second opinion. From the senior physician. Privately.",
+            reply:
+              "*She steps in close and slides two fingers under your collar.* “Mm. The junior physician says ‘slow, like a mountain’.” *She waits.* “The senior physician says ‘climbing’.” *She smiles, slow and wicked.* “Second opinions are always more accurate, child.”",
+            thought: "My student diagnosed him at dawn. I diagnosed him in the corridor. My findings were more thorough. The girl has a great deal to learn.",
+          },
+          {
+            tone: "noble",
+            label: "Point out Pearl is copying her teacher",
+            prompt: "She's copying you. Every gesture. Even the way she holds her head when she counts.",
+            reply:
+              "*Shen Lian opens her mouth to object and closes it.* “She tilts her head,” *she says slowly.* “To the left.” *She touches her own neck, where her head tilts when she counts.* “Oh. She does.” *A long, soft breath.* “Fine. She can have mornings. I keep nights.”",
+            thought: "My student tilts her head like me. Someday someone will tilt their head like her and never know why. That's a lineage.",
+          },
+          {
+            tone: "villain",
+            label: "Tell Pearl your pulse speeds up near her teacher",
+            prompt: "*Next morning you tell Pearl, gravely:* Be sure to note that it climbs whenever your teacher walks in.",
+            reply:
+              "*Pearl writes this down with enormous seriousness and reports it at morning lessons in front of everyone.* *Shen Lian stands frozen at the teaching bench, scarlet, while three children look at her expectantly.* *That evening she corners you.* “You,” *she says,* “are a menace.” *She kisses you hard.* “Do it again tomorrow.”",
+            thought: "My own disciples, solemnly recording that the Sovereign's heart races for me. In front of the whole hall. I've never been so mortified or so smug.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 7,
+        wed: true,
+        title: "The Twelfth Grey Hair",
+        scene:
+          "*You wake to Shen Lian propped on one elbow beside you, holding up a single silver hair between finger and thumb in the morning light.* “Twelve,” *she announces.* “And whose fault is it, husband? Three children and you. I used to have a perfectly black head of hair and no responsibilities.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Wind the silver hair around your finger and kiss her",
+            prompt: "*You take the hair from her fingers, wind it round your own ring finger, and pull her down to kiss her.*",
+            reply:
+              "*She laughs against your mouth.* “That's a hair, not a ring, you sentimental fool.” *She doesn't stop kissing you.* “Keep it, then. I'll give you the thirteenth for the other hand.” *Her fingers slide under the quilt.* “And if you want the fourteenth, you'll have to earn it.”",
+            thought: "He wore my grey hair like a wedding band. I'm a hundred and forty and I'm giggling in bed. Ling Su, avert your eyes.",
+          },
+          {
+            tone: "charm",
+            label: "Confess the blame is all yours",
+            prompt: "Entirely my fault. I accept full responsibility and the full penalty.",
+            reply:
+              "*She narrows her eyes.* “The full penalty.” *She considers.* “Breakfast in bed. A foot rub. And you take the children for their afternoon tasting so I can nap like a respectable old woman.” *She lies back, satisfied.* “I'll grow another just to make you do it again.”",
+            thought: "Breakfast, a foot rub and a nap. My penalties used to be poisons. Married life has softened me terribly. I don't care.",
+          },
+          {
+            tone: "noble",
+            label: "Tell her each one is a disciple's name",
+            prompt: "Then each one is a child you taught. Pearl's, Ox's, Quail's. The other nine are mine.",
+            reply:
+              "*She lowers the hair slowly and looks at it differently.* “Three for them. Nine for you.” *A dry laugh, a little thick.* “That's very unfair arithmetic, little Sovereign. You've been far more trouble than nine.” *She tucks the hair into the book on her nightstand like a pressed flower.* “Keeping that one.”",
+            thought: "Grey hairs as a ledger of love. Only he would make it sound like that. Only I would let him.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 14,
+        title: "A Name for the Fourth Furnace",
+        scene:
+          "*A boy of nine is standing at the gate of Cloudpeak with a letter from a border village and a bundle of herbs tied with string, every one of them picked correctly.* *Shen Lian looks at the herbs, then at the boy, then at you, with the face of a woman pretending she has to think about it.* “Well, child,” *she says.* “I suppose someone has to paint the fourth plate.”",
+        options: [
+          {
+            tone: "noble",
+            label: "Bow to the boy as you would to a new disciple",
+            prompt: "*You bow to the boy, gravely, as to a disciple of a great lineage.* Welcome to the Lineage of the Twin Furnace.",
+            reply:
+              "*The boy goes wide-eyed and bows so low he nearly topples.* *Shen Lian takes his bundle of herbs and turns it over in her hands.* “You picked these at dawn,” *she tells him.* “Before the dew dried. Who taught you that?” *He shakes his head.* “Nobody? Good. You'll be impossible.” *She takes his hand.*",
+            thought: "Nobody taught him and he got it right. He's going to argue with me for years. I can't wait.",
+          },
+          {
+            tone: "charm",
+            label: "Ask if her calligraphy is up to a fourth plate",
+            prompt: "Can your calligraphy survive a fourth plate? The first three are already a scandal.",
+            reply:
+              "*She swats your arm without looking away from the boy.* “My calligraphy is distinctive.” *To the boy:* “Can you write?” *He nods.* “Then you'll paint your own plate. Your handwriting can't possibly be worse than mine.” *She leads him in by the shoulder.* “Pearl will hate you. Wonderful.”",
+            thought: "Four plates. Two blank. The hall is filling up the way Ling Su's did. I'm going to need a bigger tablet in a hundred years.",
+          },
+          {
+            tone: "intimate",
+            label: "Take her hand as she looks back at you",
+            prompt: "*As she turns to lead the boy in, you catch her hand and hold it for one moment.*",
+            reply:
+              "*She stops and looks back at you over her shoulder, the boy waiting.* “Someone always comes up a mountain when there's a fire on it,” *she says quietly.* “You were the first fire, child. Don't forget it.” *She squeezes your hand once, hard, and goes in to paint the plate.*",
+            thought: "Four disciples. One husband. One tablet. Twenty years ago I had ash and a single page. I'd like to go back and tell her. She wouldn't believe me.",
+          },
+        ],
+      },
+    ],
+    notes: [
+      {
+        stage: 0,
+        text: "I've written to three border villages. My handwriting is atrocious, so they'll know it's really me.",
+        thought: "Three villages, three children I remember. If even one says yes, I'll have to become respectable. Horrifying.",
+      },
+      {
+        stage: 0,
+        text: "If I'm to be someone's teacher, I'll have to stop calling you ‘child’ in front of them. I won't. But I'll consider it.",
+        thought: "I considered it for one breath. No.",
+      },
+      {
+        stage: 1,
+        text: "Pearl smelled a fever on the cook before he knew he had one. I gave her a sweet and told her nothing. Ling Su did exactly that to me.",
+        thought: "Praise makes them careless. Sweets make them come back. Ling Su was right about everything except my calligraphy.",
+      },
+      {
+        stage: 1,
+        text: "Ox has hands like shovels and touches herbs like baby birds. I may weep. Not in front of him.",
+        thought: "Gentle hands are the rarest gift in alchemy. He doesn't know he has them. I'll tell him when he's earned it. Next week.",
+      },
+      {
+        stage: 2,
+        text: "They ruined forty Blood Orchids this week. I didn't scream once. Come and admire my restraint, darling. Bring wine.",
+        thought: "Restraint is exhausting. I've decided he's my reward for it.",
+      },
+      {
+        stage: 2,
+        text: "Quail asked why the twin-furnace pills need two people. I told her ‘when you're older’. Ling Su would laugh at me forever.",
+        thought: "Expelled for indecency, and now I'm the one saying ‘when you're older’. The universe has a filthy sense of humour.",
+      },
+      {
+        stage: 3,
+        text: "Six furnaces in a row, three of them lit. The hall sounds like breathing now.",
+        thought: "I stood in the doorway at midnight and listened for a long time. I've never had a hall that breathed.",
+      },
+      {
+        stage: 3,
+        text: "Pearl asked whether the note over the door is a rule. I said yes. It is now. Go to bed, little Sovereign. That's an order from the lineage.",
+        thought: "He won't. He'll come to the Alchemy Hall instead. I'll pretend to scold him.",
+      },
+      {
+        stage: 4,
+        text: "The children have written up your case notes: ‘Patient: ancient. Pulse: a mountain. Responds strongly to Teacher.’ I'm having it framed.",
+        thought: "Ancient. Pearl's nose is never wrong. Neither was mine, the day I walked into his hall.",
+      },
+      {
+        stage: 4,
+        text: "I carved her name tonight. My hand shook on the first stroke and not after. You know why.",
+        thought: "His hand on mine, not guiding. Just there. That was all I needed for twenty years.",
+      },
+      {
+        stage: 5,
+        text: "Pearl's second pill rose gold. Mine didn't, at her age. I'm so proud I could spit.",
+        thought: "She'll be better than me. I'll pretend to hate it. I'll tell everyone.",
+      },
+      {
+        stage: 5,
+        text: "Teacher, elder, scandal. Of the three, the first one makes me blush. Isn't that ridiculous, little Sovereign?",
+        thought: "A hundred and forty years and the word that undoes me is ‘Teacher’, from a ten-year-old with soot on her nose.",
+      },
+    ],
+  },
 };

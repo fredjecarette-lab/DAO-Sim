@@ -446,4 +446,448 @@ export const DREAMS_D: Record<string, Dream> = {
       },
     ],
   },
+  // ------------------------------------------------------------------ Qin Shuang (thunder sabre; loud, blunt, keeps score)
+  qinshuang: {
+    title: "The Tower That Catches Thunder",
+    goal: "To raise a lightning tower on Cloudpeak's highest crag and catch Heaven's thunder herself, so the storms that marked her temper the sect's blades instead.",
+    opening:
+      "*The night after Forty-Two, a storm rolls in from the north-west and Qin Shuang is on the roof of the Martial Arena before the first drop falls. You climb up after her. She doesn't look round.* “I was seven, practising in the yard. It came down out of a clear sky and hit me, and when I woke up I had this.” *She touches the back of her neck, where the scar begins.* “I used to think one day I'd beat it. You can't beat lightning. I checked.” *Thunder rolls. Her grin flashes white.* “But you can catch it. A rod on the high crag. A tower under it. Every bolt Heaven throws, down into the forge, and every blade on this mountain tempered in it.” *She looks at you at last, scarlet.* “Heaven's thrown thunder at me my whole life. I want to keep some. You're helping. That's not a question.” *A beat.* “…It's a little bit a question.”",
+    steps: [
+      {
+        title: "A Rod to Scrape the Clouds",
+        ask: "Spirit iron or other hard ore for the lightning rod: the tallest, straightest bar she can beat into shape herself.",
+        need: { kind: "materials", category: "Ore" },
+        scene:
+          "*She insists on forging it herself, which is how you come to spend three days holding the tongs while Qin Shuang beats a bar of glowing ore with the same fury she brings to a duel and roughly the same technique.* “Don't say anything.” *Clang.* “I know it's bent.” *Clang.* “It's bent less than yesterday. That counts.” *The smiths have stopped pretending not to watch. On the second day she burns off the end of her braid and doesn't notice until you smother it with your sleeve. On the third, the bar comes out of the quench long and dark and, against all odds, true.* *She sights down it like a sabre, then at you over the end of it.* “Straight.” *Her voice cracks on the word.* *You carry it up the high crag together at dusk, her in front, refusing help on every ledge but the last, and plant it in a cleft of the summit rock.* *It stands there humming faintly in the wind, the highest thing on Cloudpeak.* “There,” *she says, breathless and fierce.* “Come and get it, Heaven. I dare you.”",
+      },
+      {
+        title: "Counting Storms",
+        ask: "Every storm this month, she wants you on the crag beside her, counting where the lightning lands.",
+        need: { kind: "time" },
+        scene:
+          "*Nine storms come over Cloudpeak that month, and you sit through every one of them on the summit with her, wrapped in an oiled cloak, while she keeps a new tally in the back of her notebook.* *Not wins. Strikes. Where they land, how long the thunder takes to follow the flash, which way the wind leans just before.* “North-west,” *she shouts over the gale on the fourth night.* “They come up the valley from the north-west! Every time!” *She is soaked to the skin and happier than you have ever seen her.* *On the sixth night she tells you about Frostveil storms, the ones she climbed the sabre hall roof for as a girl, alone, while the rest of the clan slept.* *On the ninth she falls asleep against your shoulder between flashes, and you finish the tally for her in your own hand.* *She wakes at dawn and finds it.* “You wrote in my book.” *A long, dangerous pause.* “Your sevens are terrible.” *She doesn't cross them out. She draws a little box round them, the way she marks a win.*",
+      },
+      {
+        title: "Thunder in the Forge",
+        ask: "The Artifact Forge must be raised high enough to hold stored thunder without melting its own anvils.",
+        need: { kind: "building", id: "artifact_forge" },
+        scene:
+          "*The new chamber goes in beneath the old forge: coils of copper as thick as your wrist, jars of storm-glass lined up like soldiers, a quenching trough cut from a single block of black stone.* *Qin Shuang supervises the way she fights: loudly, and from very close.* “Thicker! Thunder doesn't knock!” *The first catch is a small one, a stray bolt off the edge of a passing squall, but it runs down the rod from the crag and into the coils with a crack that shakes dust from every rafter, and one jar begins to glow a living blue.* *Nobody breathes.* *Then Qin Shuang draws her sabre, the one reforged for her when her tale began, and plunges it into the trough beside the jar.* *Steam explodes. When it clears her blade is singing, one high clean note, faint blue light crawling along the edge.* *She stares at it. Then she turns to you, steam still curling off her hair, and grins so wide it must hurt.* “That's one! That's ONE!” *She tackles you into the coal heap, and the smiths will talk about it for a year.*",
+      },
+      {
+        title: "Granite for the Tower",
+        ask: "Stones for granite, masons and a stair cut up the crag: the rod needs a proper tower to stand on.",
+        need: { kind: "stones" },
+        scene:
+          "*The masons come up from the valley with carts of grey granite, and within a day Qin Shuang has decided that carrying blocks up the crag is the finest training ever devised.* *Within two days half the outer disciples agree with her, mostly because she races them.* “Last one up carries two!” *By the end of the week there is a stair cut into the rock and a tower rising round the rod, course by course, with sweating disciples cheering every block.* *On the keystone she carves two names, then stops you with a hand flat on your chest before you can look.* “Same size. I measured. Don't check.” *You check. Hers is very slightly bigger.* “That doesn't count, the chisel slipped.” *Beneath the names, small, she has carved a number: forty-two.* *That night she sits on the unfinished parapet with her legs hanging over a thousand feet of nothing and looks north toward Frostveil.* “I'm going to invite them,” *she says.* “The clan. The elders. All of them.” *Quietly:* “I want them to see what their whetstone built.”",
+      },
+      {
+        title: "Hold the Rod With Me",
+        ask: "The great storm of the year is coming. She wants you strong enough to stand atop the tower with her when it strikes.",
+        need: { kind: "realm" },
+        scene:
+          "*A trial strike in early autumn threw her clean off the parapet; you caught her by the belt, and she has not stopped thinking about it since.* “When the big one comes, I'm holding the rod,” *she told you.* “You're holding me. And neither of us falls.” *So when you come out of seclusion, your new strength still settling in your bones, she is waiting in the arena with her sabre drawn and no warning at all.* *She hits you with everything: full power, thunder crackling down the blade, the hardest strike you have ever seen from her.* *You take it on your forearm and don't give a step.* *She stares at your arm, then at your face, breathing hard.* “…Good.” *She sheathes the sabre with a snap.* “Now you won't fall off my tower.” *She is trying very hard to make it sound like tactics.* *It isn't, and she can't keep it up; she steps in and presses her forehead to your shoulder, just for a breath.* “The almanac says three days. The wind says two. I trust the wind.” *Her fingers close on your sleeve.* “Stand next to me. Equal. Got it?”",
+      },
+    ],
+    celebration: {
+      title: "The Night She Caught the Thunder",
+      scene:
+        "*The storm comes up the valley from the north-west, exactly as her tally said, the biggest in twenty years. The whole sect crowds the terraces in oiled cloaks. Down from Frostveil, because she wrote and asked, have come the Qin clan's elders, grim in their furs, the same men who once called her the whetstone and meant it kindly.* *Qin Shuang climbs the tower stair with you behind her, sabre on her back, and on the last flight her hand reaches back for yours without being asked.* *At the top she grips the rod. You grip her.* *The sky goes white.* *The bolt comes down out of the dark like Heaven's own sabre, and this time it does not find a seven-year-old in a practice yard. It finds iron she beat straight with her own hands and granite her disciples carried, and it runs down through the tower into the forge with a roar that shakes the whole mountain, and every jar in the deep chamber blazes blue at once.* *Qin Shuang stands in the heart of it, hair lifting, unhurt, laughing up into the rain.* “THAT'S ONE!” *she bellows at the sky.* “Throw another! I'm keeping count now!” *On the terraces nobody makes a sound. Then the eldest of the Qin elders, the one who first called her a whetstone, lowers his hood and begins to clap, slowly, alone, until one by one the others join him.* *She comes down the stair soaked, singed and shining, walks straight past every elder of her clan, and kisses you in front of them all, exactly as she did after Forty-Two.* *This time she doesn't shove you away afterwards.* “That wasn't the victory,” *she says against your mouth.* “That was just you.”",
+      glyph: "雷",
+      boon: "power",
+      boonLabel: "Thunder-tempered blades",
+      painting:
+        "At night atop a granite tower on Cloudpeak's highest crag, Qin Shuang in storm-black leather laughs with her hair lifting as a great bolt of lightning strikes the iron rod she grips, the Sovereign holding her steady, while the sect and Frostveil's fur-clad elders watch from the rain-swept terraces below.",
+    },
+    beats: [
+      {
+        stage: 0,
+        title: "Drawn in the Tally Book",
+        scene:
+          "*Qin Shuang is sitting cross-legged on the arena bench with her notebook, tongue between her teeth, drawing. When you look over her shoulder she slams it shut.* “It's a tower.” *She opens it a crack.* “It's a good tower. Don't laugh.” *It looks like a carrot that has been struck by lightning.*",
+        options: [
+          {
+            tone: "charm",
+            label: "Call it the most fearsome carrot you've seen",
+            prompt: "That's the most fearsome carrot I've ever seen.",
+            reply:
+              "“It's NOT a…” *She looks at it again.* *Her shoulders start to shake.* “…It's a bit of a carrot.” *She draws a sabre beside it, very fiercely, as if that settles the matter.* “There. Now it's an armed carrot. Shut up.”",
+            thought: "He called my tower a carrot. It is a carrot. I laughed so hard a disciple asked if I'd been hit on the head.",
+          },
+          {
+            tone: "noble",
+            label: "Ask where the rod goes, and draw it in with her",
+            prompt: "Where does the rod go? Show me.",
+            reply:
+              "*She hesitates, then hands you the brush.* “Top. Higher. No, higher than that, it has to scrape the clouds.” *You draw it together, her hand pushing yours up the page until the rod runs off the edge.* “Good,” *she says, satisfied.* “Now it's a tower.”",
+            thought: "We drew it together. The rod goes off the page. That's right. That's how high.",
+          },
+          {
+            tone: "villain",
+            label: "Point out the base would topple in a gale",
+            prompt: "Base is too narrow. It'll fall over in the first gale.",
+            reply:
+              "*She glares at the drawing, at you, back at the drawing.* “It will NOT…” *She measures with her thumb. It will.* *She goes red and silent and draws a much wider base, pressing so hard the brush splays.* “There. Happy? That's strategy. I was going to do that.”",
+            thought: "He's right. He's always right about bases. I'm going to build the widest base in the Nine Provinces to spite him.",
+          },
+        ],
+      },
+      {
+        stage: 1,
+        title: "Singed",
+        scene:
+          "*Qin Shuang comes to dinner straight from the forge with soot on her nose, the end of her braid burned to a frizzled stump, and no idea of either.* *Three disciples at the next table stop eating to stare.* “What?” *She looks round, sabre hand twitching.* “What's everyone looking at?”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Brush the soot off her nose with your thumb",
+            prompt: "Lean over and brush the soot off her nose with your thumb.",
+            reply:
+              "*She goes completely still while you do it.* “…Oh.” *She looks at your thumb, then at the whole staring table, and turns slowly scarlet.* “You can't just… in the hall.” *She doesn't move away until you've finished.* “Is it gone? Check again.”",
+            thought: "He wiped my nose in front of everyone. And I asked him to check again. What is wrong with me.",
+          },
+          {
+            tone: "charm",
+            label: "Admire her fierce new hairstyle",
+            prompt: "I like the new style. Very fierce. Very thunder.",
+            reply:
+              "*She grabs the end of her braid, sees it, and makes a noise like a kettle.* “My HAIR.” *A beat.* “…It does look fierce.” *She sits down and unbraids it with enormous dignity.* “It was a sacrifice. To the rod. That counts as a battle wound.”",
+            thought: "A battle wound. I'm keeping it short. It's fierce. He said so.",
+          },
+          {
+            tone: "noble",
+            label: "Pass her a handkerchief under the table",
+            prompt: "Hand her a handkerchief under the table without a word.",
+            reply:
+              "*She takes it, baffled, then catches her reflection in her soup.* *She scrubs her face fast and furious and slides the handkerchief back, then snatches it back again.* “Forge rag,” *she mutters.* “Mine now. Don't ask for it.”",
+            thought: "He didn't laugh. He just handed it to me. I'm keeping it with the sabre halves.",
+          },
+        ],
+      },
+      {
+        stage: 2,
+        title: "Weather-Wise",
+        scene:
+          "*Since the month on the crag, Qin Shuang has become unbearable about weather. At breakfast she sniffs the air, glances at the sky and announces,* “Rain by the fourth bell. Wind from the north-west. Bring a cloak,” *to an outer disciple who did not ask.* *She notices you watching.* “What? I'm right.”",
+        options: [
+          {
+            tone: "charm",
+            label: "Bet her a skewer it stays dry",
+            prompt: "A skewer says it stays dry all day.",
+            reply:
+              "“DONE.” *She slaps the table.* *At the fourth bell the heavens open. She is waiting for you on the steps holding two skewers, soaked and beaming.* “Rain. Fourth bell. North-west.” *She hands you the spicier one.* “I'm buying, so it still counts as me winning twice.”",
+            thought: "Fourth bell exactly. He bet against me on purpose so he could watch me win. I know it. I don't care.",
+          },
+          {
+            tone: "noble",
+            label: "Ask her to teach the disciples to read the sky",
+            prompt: "You should teach them. Half of them get caught on the paths every storm.",
+            reply:
+              "*She opens her mouth to refuse, then closes it.* “…Teach them.” *She looks at the outer disciple, who is clutching his cloak like a lifeline.* “Fine. Dawn. On the crag. Anyone late gets rained on.” *She tries to look stern. It doesn't stick.*",
+            thought: "Teach them. Me. Like a master. I'm going to be so strict. I'm going to be so good at it.",
+          },
+          {
+            tone: "villain",
+            label: "Call weather-reading a farmer's trick",
+            prompt: "Reading the weather's a farmer's trick, not a duellist's.",
+            reply:
+              "*Her eyes narrow to slits.* “A farmer's trick.” *She stands.* “Arena. Now. I'll show you what a farmer's trick does with the wind at my back.” *She does, twice, and you end up flat in the wet sand while she stands over you with rain dripping off her nose.* “Farmer,” *she says, very satisfied.*",
+            thought: "He insulted my weather so I'd fight him. I fought him. I won. He planned it. I still won.",
+          },
+        ],
+      },
+      {
+        stage: 2,
+        title: "Somebody Else on My Crag",
+        scene:
+          "*Qin Shuang has found out that {other} climbed the high crag with you last night to watch the lightning. She says nothing at training. She says nothing at lunch. At dusk she corners you by the forge, arms folded, jaw set.* “That's MY crag. Storms are mine.” *A furious pause.* “…Did she at least not flinch?”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Tell her nobody sits in her spot",
+            prompt: "She sat on the lower ledge. Nobody sits in your spot.",
+            reply:
+              "*Her arms uncross by slow degrees.* “The lower ledge.” *She thinks about it.* “That's a fine ledge. For guests.” *She steps in and bumps her forehead against your chest, hard.* “Next storm, you're on the top ledge. With me. And I'm counting.”",
+            thought: "Lower ledge. Guests' ledge. Mine's the top. I'm being ridiculous. I'm right, though.",
+          },
+          {
+            tone: "noble",
+            label: "Suggest she take her up herself next storm",
+            prompt: "Take her up yourself next time. Show her how it's done.",
+            reply:
+              "*She scowls. Then the scowl turns thoughtful.* “Show her the north-west.” *Grudging:* “She'd need a cloak. And a rope. People fall.” *An enormous sigh.* “Fine. Next storm. I'll teach her. But I'm standing in front.”",
+            thought: "Me, teaching her my storms. Fine. Equal. I said equal. I just meant me equal first.",
+          },
+          {
+            tone: "charm",
+            label: "Admit she flinched, twice",
+            prompt: "She flinched. Twice. I counted for you.",
+            reply:
+              "*Her whole face lights up; she tries to hide it and fails.* “Twice!” *She punches your arm.* “You counted. For me.” *She is still grinning when she walks off, then turns back.* “Two-nil to me. Doesn't matter. It counts.”",
+            thought: "Twice. He counted. I'm a terrible person. I'm a very happy terrible person.",
+          },
+        ],
+      },
+      {
+        stage: 3,
+        wed: true,
+        title: "A Storm She Didn't Count",
+        scene:
+          "*A storm rolls over Cloudpeak in the middle of the night, the kind she would usually be out on the crag for. Instead you wake to find Qin Shuang lying beside you with her eyes open, listening to the thunder through the shutters, her notebook untouched on the floor.* “I'm not counting it,” *she whispers.* “I'm busy.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Ask what's keeping her busy",
+            prompt: "Busy with what?",
+            reply:
+              "*She rolls over and pins your wrists to the pillow, eyes bright in the next flash.* “You.” *Her face is burning, but her voice doesn't shake.* “I'm keeping you busy. That's tactics.” *The thunder rolls on unrecorded for the rest of the night.*",
+            thought: "First storm I haven't counted since I was seven. I counted something else instead. Lost track of that too.",
+          },
+          {
+            tone: "charm",
+            label: "Offer to count it for her",
+            prompt: "I'll count it for you. One. Two…",
+            reply:
+              "*She clamps a hand over your mouth.* “Don't you dare.” *She's laughing.* “If you count, I'll have to get up and check you're right, and then I'll be on the crag and you'll be in here.” *She takes her hand away and kisses you instead.* “Bad trade. I'm not making it.”",
+            thought: "He tried to count my storm. I stopped him with my mouth. Good tactic. Repeatable.",
+          },
+          {
+            tone: "noble",
+            label: "Pull her close and listen to it with her",
+            prompt: "Pull her into your arms and just listen.",
+            reply:
+              "*She settles against you, the scar warm under your palm where it runs down her spine.* “It used to sound like Heaven yelling at me,” *she murmurs.* *Thunder.* “Now it sounds like… weather. Just weather.” *She is asleep before the next flash.*",
+            thought: "Just weather. Thunder's only weather, with him. Nobody ever told me it could be.",
+          },
+        ],
+      },
+      {
+        stage: 4,
+        title: "What If It Hits Me Again",
+        scene:
+          "*The tower is finished. You find Qin Shuang at the top of it at midnight, sitting very still with her back against the rod, which she never does.* *She doesn't look round.* “Don't tell anyone.” *A long breath.* “What if it hits me again? Not the rod. Me. Like when I was seven.”",
+        options: [
+          {
+            tone: "noble",
+            label: "Remind her she was seven then, and alone",
+            prompt: "You were seven and alone, and nobody saw it coming. Now you've got a tower, a tally and me.",
+            reply:
+              "*She is quiet for a long time.* “A tower, a tally and you.” *She counts them on her fingers, as if checking odds.* “That's three. It was none, last time.” *She leans her head back against the rod.* “Three's good odds. Three's very good odds.”",
+            thought: "Three. I counted. It was none when I was seven. I'll take three against anything.",
+          },
+          {
+            tone: "intimate",
+            label: "Sit down beside her, back to the rod",
+            prompt: "Sit down beside her, back to the rod, shoulder to shoulder.",
+            reply:
+              "*She leans into you all at once, as if she has been holding herself up by force.* “I'm not scared,” *she says into your collar.* “I'm… assessing.” *Her hand finds yours and grips it like a sabre hilt.* “Stay. Just till I've finished assessing.” *She takes until dawn.*",
+            thought: "Assessing. I assessed all night. He knew it was fear. He let me call it assessing.",
+          },
+          {
+            tone: "villain",
+            label: "Tell her Heaven should be the one afraid",
+            prompt: "If it hits you again, it'll find out what it made. It should be the one afraid.",
+            reply:
+              "*Her head comes up slowly, and something in her eyes catches like flint.* “Afraid of me.” *She gets to her feet and lays a hand on the rod, looking up at the clear sky.* “Hear that? Come and try.” *She looks down at you, fierce again.* “…Thanks. I needed someone to say it rude.”",
+            thought: "Heaven should be afraid. He said it like it was obvious. I'm going to believe it till the storm comes.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 0,
+        title: "Static",
+        scene:
+          "*The morning after the great storm, Qin Shuang's hair is still standing out from her head in every direction, crackling faintly whenever she moves. She has tried water, oil and a comb, and broken the comb.* “It won't go down!” *She glares at you.* “Don't. Don't say anything.”",
+        options: [
+          {
+            tone: "charm",
+            label: "Say nothing, and touch one strand",
+            prompt: "Say nothing. Reach out and touch one strand.",
+            reply:
+              "*It sparks. You both yelp.* *She stares at your finger, then bursts out laughing.* “It bit you! My hair bit you!” *She shakes her head, scattering little cracks of light.* “Fine. It's staying. It's a weapon now.”",
+            thought: "My hair shocked him. Second-best morning of my life. The storm was first. He was there for both.",
+          },
+          {
+            tone: "noble",
+            label: "Tell her to leave it: she caught lightning",
+            prompt: "You look like a woman who caught lightning. Because you did. Leave it.",
+            reply:
+              "*She stops fighting it.* *She looks at herself in a polished shield on the wall for a long moment, hair standing out like a crown.* “…I did, didn't I.” *She turns and walks into the dining hall exactly like that, chin up, and nobody laughs.*",
+            thought: "I walked in with my hair standing up and nobody laughed. They looked at me like I was the storm.",
+          },
+          {
+            tone: "intimate",
+            label: "Sit her down and smooth it with your hands",
+            prompt: "Come here. Let me.",
+            reply:
+              "*She sits between your knees, grumbling, while you smooth it down strand by strand; each one snaps at your palms.* *Halfway through, she stops grumbling.* *By the end she is leaning back against you with her eyes closed.* “It's still up,” *she murmurs.* “Do it again anyway.”",
+            thought: "He did my hair. It didn't work. I asked him to do it again. I'll ask every morning.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 3,
+        title: "Heaven's Down Six",
+        scene:
+          "*Qin Shuang has painted a column of marks on the inside of the tower door: one for every bolt the rod has caught since the great storm. There are six. She stands back to admire them with a paint pot in one hand and her sabre in the other, for no clear reason.* “Six,” *she says.* “Heaven's down six to nothing.”",
+        options: [
+          {
+            tone: "charm",
+            label: "Say Heaven's being rather generous",
+            prompt: "Six in three days. Heaven's being rather generous with you.",
+            reply:
+              "*She narrows her eyes at the sky.* “Generous.” *She considers.* “No. It's trying to fill the jars so I get bored.” *She jabs the brush at the clouds.* “Won't work. I don't get bored of winning.”",
+            thought: "Heaven's trying to bore me. It doesn't know me. Nothing bores me. Except clan meetings.",
+          },
+          {
+            tone: "noble",
+            label: "Ask how many blades she's tempered",
+            prompt: "And how many blades have you tempered with them?",
+            reply:
+              "*Her face changes, prouder than the tally.* “Thirty-one.” *She ticks them off.* “Every outer disciple who asked. The cook's cleaver. The cook cried.” *She grins.* “That one's my favourite.”",
+            thought: "Thirty-one blades. The cook cried. I didn't beat anyone. It feels like winning anyway.",
+          },
+          {
+            tone: "villain",
+            label: "Suggest she sell thunder-steel to other sects",
+            prompt: "Other sects would pay a fortune for thunder-tempered steel.",
+            reply:
+              "*She stares at you, horrified and delighted.* “Sell it.” *You can see her thinking of the Frostveil elders, and what they'd pay.* “…To my clan. Double.” *A slow grin.* “Triple. And they have to say thank you in writing.”",
+            thought: "Triple, and a thank-you in writing. He's a monster. My monster. Good.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 7,
+        wed: true,
+        title: "Spark",
+        scene:
+          "*Since the great storm, a little of the thunder seems to have stayed in Qin Shuang. When she kisses you goodnight there is a tiny crackle and a jolt all the way down your spine.* *She pulls back, eyes wide.* “Did you feel that?” *She sounds far too pleased.*",
+        options: [
+          {
+            tone: "intimate",
+            label: "Kiss her again, slower",
+            prompt: "Again. Slower. I want to be sure.",
+            reply:
+              "*She kisses you again, slower, and this time the spark runs all the way down.* *You both shiver.* “That's…” *Her voice is unsteady.* “That's not fair. That's my thunder.” *She pushes you back onto the bed by the shoulders.* “I'm going to need to test this. Thoroughly. All night.”",
+            thought: "My own thunder, in his mouth. I'm never sleeping again. I don't need to.",
+          },
+          {
+            tone: "charm",
+            label: "Claim you felt nothing at all",
+            prompt: "Felt what? Nothing. Must have been your imagination.",
+            reply:
+              "“LIAR.” *She kisses you again, harder, and the crackle snaps between you like a whip.* *You flinch.* “HA! That counts!” *She's laughing too hard to stay upright and collapses onto you.* “Liar. One to me.”",
+            thought: "He pretended he felt nothing so I'd try harder. I tried harder. It worked. On both of us.",
+          },
+          {
+            tone: "villain",
+            label: "Hold her wrists and tell her to do it on purpose",
+            prompt: "Do it on purpose. Show me you can control it.",
+            reply:
+              "*Her breath catches as you hold her wrists above her head.* “On purpose,” *she repeats.* *She concentrates, scowling, and kisses you with exactly the right amount of thunder, a slow fizz that leaves you both gasping.* “Controlled,” *she breathes.* “Told you I train hard.”",
+            thought: "On purpose, with control. Best technique I've ever learned. Not teaching it to anyone.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 14,
+        title: "A Letter Under the Qin Seal",
+        scene:
+          "*A letter arrives from Frostveil under the Qin clan seal. Qin Shuang reads it standing, reads it again sitting down, then hands it to you without a word.* *The elders would like a tower of their own on the sabre hall roof, and ask, most respectfully, whether the clan's daughter would come home and show them how.*",
+        options: [
+          {
+            tone: "noble",
+            label: "Tell her to go, and that you'll carry the tongs",
+            prompt: "Go and build it. I'll carry the tongs.",
+            reply:
+              "*She looks at the letter, then at you.* “‘The clan's daughter.’” *She traces the words with her thumb.* “Not whetstone. Daughter.” *She folds it carefully into her notebook.* “Spring. You carry the tongs. I'll shout at the elders. They'll love it.”",
+            thought: "Daughter. Fourteen years a whetstone, one tower, and now I'm a daughter. I'll build them the best one in the north.",
+          },
+          {
+            tone: "charm",
+            label: "Ask if the elders will race the granite up",
+            prompt: "Will the elders be racing the blocks up the stairs?",
+            reply:
+              "*She bursts out laughing.* “Oh, they will.” *She is already planning.* “Last one up carries two. The eldest is eighty-three.” *A pause.* “…He gets a cart. I'm not a monster. He still has to push it.”",
+            thought: "Making the elders haul stone up the sabre hall. I've wanted that for fourteen years and didn't know.",
+          },
+          {
+            tone: "villain",
+            label: "Suggest she make them write twice",
+            prompt: "Make them wait. Let them write a second letter.",
+            reply:
+              "*She considers it, tapping the paper against her chin.* “A second letter.” *A slow, wicked smile.* “Signed by all of them. Each one.” *Then she sighs.* “…One week. Then I go. I want to build it too much.” *She glares at you.* “Don't tell them that.”",
+            thought: "One week of them waiting. That's fair. They made me wait fourteen years. I'm generous.",
+          },
+        ],
+      },
+    ],
+    notes: [
+      {
+        stage: 0,
+        text: "Drew the tower. Don't look in my notebook. If you looked, it's not a carrot.",
+        thought: "He's going to look. I left it open on his desk. That's not on purpose. It's a bit on purpose.",
+      },
+      {
+        stage: 0,
+        text: "Found the highest crag on the mountain. Climbed it twice to check. It's the one. Bring the tongs tomorrow; you're my striker.",
+        thought: "I've never asked anyone to help me make anything. He'll say yes. I hate that I know that.",
+      },
+      {
+        stage: 1,
+        text: "The rod's up. It hummed all night. I couldn't sleep. That's its fault, not yours.",
+        thought: "Lay awake listening to the rod. Thought about him carrying it up behind me. Both. Mostly him.",
+      },
+      {
+        stage: 1,
+        text: "Storm coming. Three days, north-west. Be on the crag. Bring a cloak. Bring two, I always forget mine.",
+        thought: "I didn't forget mine. I want to wear his.",
+      },
+      {
+        stage: 2,
+        text: "Nine storms. Nine strikes on the rod. You fell asleep twice, so that's two to me.",
+        thought: "He fell asleep once. I fell asleep once. I'm not counting mine.",
+      },
+      {
+        stage: 2,
+        text: "The smiths say the forge can't hold a full bolt yet. The smiths say a lot of things. Can you make it hold?",
+        thought: "I asked him. Not told him. Asked. I'm getting soft. Don't tell Frostveil.",
+      },
+      {
+        stage: 3,
+        text: "One jar. Glowing. My sabre sings now. You should hear it. Come and hear it. Now.",
+        thought: "It sings. Best sound I've ever heard. Second best. His laugh in the coal heap was first.",
+      },
+      {
+        stage: 3,
+        text: "The tower needs granite. A lot. Disciples are already fighting over who carries. I'm winning.",
+        thought: "They call it the Qin Punishment. They queue for it. Is that a school? Don't think about it.",
+      },
+      {
+        stage: 4,
+        text: "Wrote to Frostveil. Invited them all. If they don't come, that's their loss, and I'm fine.",
+        thought: "Please come. I want them to see. I want them to see me.",
+      },
+      {
+        stage: 4,
+        text: "The almanac says a big storm by the month's end. I believe the almanac when it agrees with me. Get stronger. That's an order, from your equal.",
+        thought: "Equals can give orders. I checked the rules. There aren't any. I made one.",
+      },
+      {
+        stage: 5,
+        text: "Six bolts caught. Heaven's still sending them. Either it's stupid or it likes me now.",
+        thought: "Maybe it isn't losing. Maybe it's just weather. Weather that comes to my tower.",
+      },
+      {
+        stage: 5,
+        text: "The clan wants a tower. I said yes. You're coming. That's not a question this time either.",
+        thought: "Going home with him to build them something, then coming back. Home is here. First time I've thought that without arguing.",
+      },
+    ],
+  },
 };

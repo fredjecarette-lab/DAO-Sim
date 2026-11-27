@@ -110,7 +110,10 @@ export function dreamNeed(state: GameState, id: string, i: number, now = Date.no
     parts.push({ label: `${out.stones.toLocaleString()} Stones`, met: state.stones >= out.stones });
   } else if (need.kind === "materials") {
     const maxTier = Math.min(8, Math.max(1, 1 + Math.floor(r * 0.6)));
-    const ofCat = RESOURCE_LIST.filter((x) => x.category === need.category && x.tier <= maxTier);
+    const all = RESOURCE_LIST.filter((x) => x.category === need.category);
+    // A category that only starts at a high tier (Treasure) asks for its lowest tier instead of nothing.
+    const lowest = Math.min(...all.map((x) => x.tier));
+    const ofCat = all.filter((x) => x.tier <= Math.max(maxTier, lowest));
     let pool = ofCat.filter((x) => x.tier >= maxTier - 2);
     if (pool.length < 2) pool = [...ofCat].sort((a, b) => b.tier - a.tier).slice(0, 4);
     pool = [...pool].sort((a, b) => a.key.localeCompare(b.key));

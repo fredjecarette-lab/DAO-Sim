@@ -1366,4 +1366,459 @@ export const DREAMS_H: Record<string, Dream> = {
       "*The dome is open and she's sitting on the edge of the great astrolabe, legs swinging over the void.* “The Script is quiet tonight. It usually is, now.” *She pats the brass beside her.* “Come and sit. I want to watch a sky that isn't telling anyone what to do, husband, and I want to watch it with you.”",
     ],
   },
+
+  // ===================================================================================
+  // MATRIARCH CHI YUE · the Crimson Eclipse: ground, vines and a young wine
+  // ===================================================================================
+  chiyue: {
+    title: "The First Vintage Beyond the Sky",
+    goal: "To pull the drifting rubble at the edge of the torn sky into solid ground and plant a vineyard on it, so her exiles can drink a wine they made themselves, on land of their own.",
+    opening:
+      "*She pours you eclipse-wine on the scarlet throne, then holds her own cup up to the crimson light and frowns at it.* “Older than the Nine Provinces, this cask. So is every cask in my vault.” *She sips.* “Thirty thousand years, boy, and I've been drinking the same cellar. Nobody beyond the sky has ever made a new one.” *She gestures at the rubble-islands drifting over nothing, her exiles dicing and duelling on them.* “Look at them. Demons who refused the Script, heroes' cast-off rivals, things that should have died. Not one has ever planted anything. You can't plant on a rock that won't stay put.” *Her eyes go crimson and thoughtful.* “I've ruled a wound in the sky since before your sect had a name. I'd like to grow something on it. Ground. Vines. A wine younger than any of us.” *A slow, wicked smile.* “And you'll help, because I'm the only woman alive who remembers you blushing.”",
+    steps: [
+      {
+        title: "Anchor-Stone",
+        ask: "Bring ore heavy enough to pin floating rubble together. Thirty thousand years of drift wants an anchor.",
+        need: { kind: "materials", category: "Ore" },
+        scene:
+          "*At the height of the eclipse she stands at the edge of the scar, reaches out with both hands and pulls. Six rubble-islands that have drifted apart for thirty thousand years grind slowly toward each other across the void, groaning like old ships.* *“Now, boy,” she says, through her teeth.* *You drive your ore down into the seams where the islands meet: dense, dark, heavier than anything that has ever floated beyond the sky. It sinks in like nails into wood, and the islands shudder, and hold.* *The exiles have stopped duelling to watch.* *Where the six islands meet, there is ground: cracked, red, dusty, perfectly still.* *Chi Yue steps onto it. Then she does something you have never seen her do. She kicks off her scarlet slippers and stands barefoot on the dirt, curling her toes into it.* “It doesn't move.” *She sounds almost shy.* “The last time I stood on ground that didn't move, I was a girl in a village below the sky, and I hadn't read anything yet.” *She looks at you, ancient and amused and faintly astonished.* “Well. Don't stand there gawping. Take your boots off. It's warm.”",
+      },
+      {
+        title: "Ground Is Not a Cage",
+        ask: "Come to the Scarlet Throne. My exiles think ground means settling, and settling means tamed. They need to see you.",
+        need: { kind: "court" },
+        scene:
+          "*Her exiles gather at her table that night, every seat won by duel, and the mood is ugly.* *A tall duellist with three eras of scars stands up.* “Ground, Matriarch? Vines? We are the ones Heaven couldn't kill. We don't dig.” *A rumble of agreement around the rubble.* *Chi Yue swirls her wine and lets the silence stretch.* “Heaven wrote every one of us to die rootless,” she says at last. “Never to stay anywhere long enough to see a harvest. That was the Correction. Not the lightning. The drifting.” *She sets down her cup.* “This isn't settling, children. This is spite. The best kind. The slow kind.” *The duellist hesitates.* *It is you who stands, then, picks up a spade from beside the throne and walks out onto the new red ground in full view of the whole court.* *You dig the first row.* *Marshal Tu follows. Then the duellist, scowling. Then a dozen. Then everyone.* *Chi Yue doesn't get up. She watches from the throne with her chin on her hand.* “Thirty thousand years,” she murmurs when you come back filthy, “and you still lead by example like a schoolboy.” *She hands you her wine.* “It's insufferable. Drink.”",
+      },
+      {
+        title: "Rootstock From Below",
+        ask: "Vines won't grow from spite alone. Bring hardy herbs and rootstock from below the sky, the toughest you can find.",
+        need: { kind: "materials", category: "Herb" },
+        scene:
+          "*You bring her the hardiest things that grow below the sky: mountain roots that split stone, herbs that live through frost and fire, vine cuttings from a slope where nothing else survives.* *She turns a cutting over in her crimson-nailed fingers, sceptical.* “This? It looks like a dead twig with ambitions.” *“So did you, once,” you say.* *She laughs so loudly a rubble-island wobbles.* *The exiles plant all day under her direction, which is imperious, contradictory and mostly wrong. At dusk only one cutting is left, and she carries it herself to the far edge of the new ground, where the small grey cairn stands, the only thing in her domain that isn't scarlet.* *She kneels, digs with her bare hands, and plants it beside the stones, next to the flame lily she leaves there.* *She doesn't say anything for a while.* “Chi Hua liked growing things,” she says at last. “She had a window box. I thought it was a waste of time.” *She pats the soil flat around the cutting, very gently.* “I was wrong. Don't you dare mention it.” *She lets you help her up, and keeps hold of your hand all the way back to the throne.*",
+      },
+      {
+        title: "One Season",
+        ask: "The vines are in. Now we wait a season, and I need you here to stop me tearing them up to check on them.",
+        need: { kind: "time" },
+        scene:
+          "*Chi Yue has torn the sky, outlived three Immortal Monarchs and held the rim against every hero Heaven ever wrote. She cannot wait for a grape.* *Every night she walks the rows. Every morning she asks the exiles whether anything has happened. Twice you catch her with her fingers in the soil, about to pull a vine up to look at the roots, and twice you take her wrist and lead her back to the throne.* “Thirty thousand years,” she says, outraged, “and a twig is defying me.” *So you stay. You sit with her on the edge of the new ground through the long violet evenings, drinking the old wine, telling her about the world below: about rain, and seasons, and how farmers wait.* *She listens with her head on your shoulder, grumbling.* *On the fortieth night she sits up so suddenly she spills her cup.* *There, on the vine by the cairn: one green bud, smaller than a fingernail.* *She stares at it for a full minute.* “Well,” she says, very softly. “Look at that.” *Then, clearing her throat:* “About time. I was going to have it executed.”",
+      },
+      {
+        title: "The Treading",
+        ask: "Harvest. Come to court barefoot, boy. By my new law, the Lord of the Torn Sky treads the first grapes.",
+        need: { kind: "court" },
+        scene:
+          "*The grapes are small, dark and absurdly sweet, and there are not very many of them. The exiles have picked every single one by hand, competing for the honour by duel.* *They are heaped in a great stone trough carved from a piece of the old throne, and the whole court of the Crimson Eclipse has gathered around it.* *“By the law I wrote this morning,” Chi Yue announces, “the Lord of the Torn Sky treads first.”* *You step in. The grapes burst cold between your toes. The court roars.* *Then the Matriarch of the Crimson Eclipse, who has never once in thirty thousand years done anything undignified in public, hitches her scarlet silks up to her knees and steps into the trough beside you.* *She treads like she fights: with total commitment and no regard for anyone's safety. Juice flies. Marshal Tu is drenched. Within minutes she is purple to the knees and laughing so hard she has to hold your shoulders to stay upright.* “Look at us,” she gasps. “Look at the state of us, boy. If the three Monarchs could see this...” *She wipes her eyes with a purple hand.* “They'd die again. Of envy.”",
+      },
+    ],
+    celebration: {
+      title: "The First Vintage",
+      scene:
+        "*The first casks are opened at the ninety-ninth-day eclipse, when the whole Abyss turns red and the exiles feast until it passes.* *There is not much of it, a few small barrels from a few short rows, and every exile beyond the sky has come to the new ground for a taste: the duellist with three eras of scars, the demons and the cast-off rivals, Marshal Tu with his hair still faintly purple at the ends. The Scarlet Vault Steward has brought the oldest cask in the vault for comparison and is looking at it with sudden pity.* *Chi Yue draws the first cup herself. The wine is dark, young, rough, a little too sweet. It is younger than every person present by several thousand years.* *She does not drink it. She walks to the edge of the vineyard and pours it, very slowly, onto the soil beside the grey cairn, where the first vine has grown thick and tangled over the stones.* *She draws the second cup and pours it into the void, toward the three drifting tombs of the Immortal Monarchs.* “Here's what you missed,” *she tells them.* *The third cup she gives to you.* *Then she fills her own and raises it, and every exile on the new ground raises theirs, and nobody breaks the one law, because nobody pities her. They simply drink, and some of them weep, and pretend it's the wine.* *Late in the night a small jar arrives through the sky from the Gorge, sealed with lotus wax. Inside is hot-spring tea and no note at all. Chi Yue holds it for a very long time.* “In my family,” she says, “that's a speech.” *She leans against you on the warm red ground, purple-lipped and laughing softly, the eclipse burning overhead.* “Thirty thousand years, boy. I finally made something that isn't a scar.”",
+      glyph: "釀",
+      boon: "power",
+      boonLabel: "The Matriarch's young vintage",
+      painting:
+        "Matriarch Chi Yue pours the first cup of a young, dark wine onto a small grey cairn overgrown with vines at the edge of a red vineyard floating over the void, her exiles raising cups behind her under a blood-red eclipse.",
+    },
+    beats: [
+      {
+        stage: 0,
+        title: "The Same Cellar",
+        scene:
+          "*She has had every cask in the Scarlet Vault brought up and lined along the rubble in order of age, and is walking the line with a cup, tasting.* “Old,” she says at one. “Older,” at the next. “Ancient. Ancient. Prehistoric.” *She turns to you, exasperated.* “Boy. What does young wine taste like? I genuinely can't remember.”",
+        options: [
+          {
+            tone: "charm",
+            label: "Say it tastes like a mistake you'd make again.",
+            prompt: "Like a mistake you'd happily make twice. Rough, sweet, bad for you, and over far too quickly.",
+            reply:
+              "*She regards you over her cup for a long moment.* “That,” she says, “is a description of you at your first visit.” *Her eyes glitter.* “Ten thousand years ago. You were rough, sweet, bad for me and over far too quickly.” *She drinks.* “I've waited a long time for a second taste.”",
+            thought: "He described young wine and described himself. He's not wrong. I want a cellar full of both.",
+          },
+          {
+            tone: "noble",
+            label: "Promise she'll taste it soon.",
+            prompt: "I can't describe it properly. You'll have to taste it. We'll make some. Then you'll know.",
+            reply:
+              "*She looks out over the rubble, the drifting islands, the red void.* “We'll make some.” *She says it as if testing whether the words hold her weight.* “Here.” *A slow nod.* “Yes. All right, boy. I'll hold you to that. I always do.”",
+            thought: "‘We'll make some.’ Nobody has ever said ‘we’ about making anything beyond the sky. I liked the sound.",
+          },
+          {
+            tone: "villain",
+            label: "Tell her it tastes like victory over Heaven.",
+            prompt: "It tastes like the one thing Heaven never let you have. Something new, that you made, that it didn't write.",
+            reply:
+              "*Her eyes go crimson and very interested.* “Oh, I like that.” *She sets her cup down on the oldest cask.* “Heaven wrote every vintage in this vault. Every one was looted from somewhere it allowed.” *Her smile is slow and wicked.* “Let's make it something it never saw coming.”",
+            thought: "Wine as a war on Heaven. He knows exactly how to make me want something. I'm going to want this very badly.",
+          },
+        ],
+      },
+      {
+        stage: 1,
+        title: "Dirt Between Her Toes",
+        scene:
+          "*She has taken to walking the new ground barefoot every morning, slowly, as if afraid it might vanish.* *Her ankles are red with dust. Her exiles find this deeply unsettling.* *She catches you watching and lifts one foot, examining the dirt on her sole with great interest.* “Do you know, boy, I'd forgotten what this felt like. Feet. Ground. It's very common.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Take your boots off and walk with her.",
+            prompt: "Then walk it with me. Every morning. I'll take my boots off.",
+            reply:
+              "*She watches you pull them off with open amusement.* “Ten thousand years ago you wouldn't remove your outer robe in my presence.” *She takes your arm and you walk the red ground together, barefoot, slowly.* “Better,” she says. “Far better. Don't tell the disciples. They'll want to come.”",
+            thought: "Barefoot with him on my own ground. The exiles stared. I let them. I'd let them stare at this forever.",
+          },
+          {
+            tone: "charm",
+            label: "Tell her she has very elegant feet.",
+            prompt: "Very common indeed. But I'll say this for your feet, Matriarch. They're the most elegant in the void.",
+            reply:
+              "*She laughs, delighted, and wiggles her red-dusted toes at you.* “Flattery. From the righteous boy.” *She sits down on the dirt right there, imperiously, and holds out one foot.* “Prove it. Clean them. Then you may flatter them properly.”",
+            thought: "He complimented my feet. I made him wash them. A Matriarch must keep her standards, even in the mud.",
+          },
+          {
+            tone: "noble",
+            label: "Ask about the village she grew up in.",
+            prompt: "The village you were born in. Before you read anything. What was it like?",
+            reply:
+              "*She is quiet a long time, curling her toes into the dust.* “Mud. Millet. A well with a frog in it that everyone was afraid of.” *A short, astonished laugh.* “I haven't thought of that frog in thirty thousand years.” *She looks at you.* “Ask me more, boy. I seem to remember more when I'm standing on something.”",
+            thought: "A frog in a well. Thirty thousand years and it came back to me with dirt between my toes. He asked. Nobody ever asks.",
+          },
+        ],
+      },
+      {
+        stage: 2,
+        title: "Champion of the Spade",
+        scene:
+          "*Two of her exiles are fighting a duel on the edge of the vineyard, swords flashing in the eclipse light, while the whole court cheers.* *Chi Yue leans over to you, enormously pleased.* “They're duelling for the right to dig the next row. The winner gets the spade.” *She sips her wine.* “I've never been so proud of them. What should the loser get?”",
+        options: [
+          {
+            tone: "villain",
+            label: "The loser carries the manure.",
+            prompt: "The loser carries the manure. All of it. For a week.",
+            reply:
+              "*She chokes on her wine and has to set the cup down.* “Manure.” *She announces it to the court at once. The duel becomes noticeably more ferocious.* “Look at them,” she says, wiping her eyes. “Heaven sent lightning and they laughed. You mention manure and they fight for their lives.”",
+            thought: "He found the one thing my exiles fear more than Heaven. I'll be using it for the rest of eternity.",
+          },
+          {
+            tone: "noble",
+            label: "Let both dig. There's room.",
+            prompt: "Give them both a spade. There's a whole vineyard to dig, and plenty of rows.",
+            reply:
+              "*She looks at you with an expression of pained fondness.* “Still righteous.” *She calls the duel off and hands out two spades.* *Both exiles look faintly disappointed, then dig side by side all afternoon, arguing.* “Look,” she murmurs. “They're becoming friends. I'll never forgive you.”",
+            thought: "Two duellists digging side by side, bickering. That's not exile. That's a village. He's building me a village.",
+          },
+          {
+            tone: "charm",
+            label: "Challenge the winner yourself.",
+            prompt: "The loser gets nothing. The winner gets to duel me for the spade.",
+            reply:
+              "*Her eyes go crimson with delight.* “Oh, yes.” *The winner pales.* *You win in three moves, and dig the row yourself, and she sits on the edge of the vineyard the whole time watching you work with frank appreciation.* “I've had emperors,” she says to no one in particular. “None of them could dig.”",
+            thought: "I watched him dig a row for an hour. It was better than any eclipse. Don't tell anyone.",
+          },
+        ],
+      },
+      {
+        stage: 2,
+        wed: true,
+        title: "Mud in the Scarlet Pool",
+        scene:
+          "*After a day of planting she is red to the elbows with soil, and she wades straight into the scarlet bathing pool at the edge of the scar without bothering to take off her robe.* *The water clouds around her.* *She looks back at you over one bare shoulder, hair floating like ink.* “You're filthy too, husband. Come here. That's not a request.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Wade in after her, robe and all.",
+            prompt: "Robe and all, then. Just like you.",
+            reply:
+              "*She laughs as you wade in, and pulls you close by the sodden collar.* “Look at us. Muddy as farmers.” *Her hands are slow on your sash, and very warm.* “Thirty thousand years and I've never once been this dirty and this pleased about it.” *The eclipse holds, as it tends to.*",
+            thought: "Mud and a scarlet pool and my husband. I've had decadence before. This is better. This is earned.",
+          },
+          {
+            tone: "charm",
+            label: "Undress slowly. Make her wait.",
+            prompt: "Not robe and all. You told me once to take my time. I intend to.",
+            reply:
+              "*She sinks back against the rim of the pool, eyes heavy and wicked, and watches every moment of it with frank, unhurried appreciation.* “Insolent,” she purrs. “Using my own words.” *When you finally step in she pulls you down into the water with her.* “I take it back. Hurry now.”",
+            thought: "He made me wait with my own words. I'll pretend to be outraged later. Much later.",
+          },
+          {
+            tone: "villain",
+            label: "Splash her for calling you filthy.",
+            prompt: "Filthy? You're the one who's turned the pool brown. Here, let me help you rinse.",
+            reply:
+              "*The splash catches her full in the face.* *For one heartbeat the Matriarch of the Crimson Eclipse is utterly still.* *Then she lunges, and there is a great deal of water, and a great deal of laughter, and eventually she has you pinned against the rim.* “I win,” she breathes. “Always. Now pay up.”",
+            thought: "He splashed me. Nobody has splashed me in thirty thousand years. I won, of course. He wanted me to.",
+          },
+        ],
+      },
+      {
+        stage: 3,
+        title: "A Gift for the Vines",
+        scene:
+          "*A cask has arrived at the vineyard: a fine old vintage from below the sky, with a pleasant note from {other}, who heard about the vines and thought the Matriarch might enjoy something to drink while she waits.* *Chi Yue is looking at it the way she looks at an Echo.* “Wine,” she says. “To my vineyard. Thoughtful. Generous.” *She taps a crimson nail on the wood.* “I'm deciding whether to drink it or throw it in the scar.”",
+        options: [
+          {
+            tone: "charm",
+            label: "Tell her she's jealous of a barrel.",
+            prompt: "You're jealous. Of a barrel. Thirty thousand years old and a cask has undone you.",
+            reply:
+              "*She narrows her eyes at you.* “I am not jealous. I am thirty thousand years old. I'm territorial.” *A pause.* “...It's a very good vintage.” *She sighs, broaches it, and pours two cups.* “Fine. We'll drink hers while we wait for mine. Mine will be better. Tell her so.”",
+            thought: "Jealous of a barrel. He laughed. I laughed. The wine was excellent, curse her. Mine will be better.",
+          },
+          {
+            tone: "noble",
+            label: "Suggest she write and thank her.",
+            prompt: "It's a kind gift. Write and thank her. Then send her the first bottle of yours, when it's ready.",
+            reply:
+              "*She looks at you for a long moment, then at the cask, then sighs.* “That's annoyingly gracious.” *She takes up a brush.* *Her thank-you note is short, dry and surprisingly warm, and ends: ‘You'll have a bottle of mine. You'll find it rough. That's the point.’* “There,” she says. “Now we're civil. Horrible.”",
+            thought: "He made me be gracious to a rival. I was. It was horrible. She'll get a bottle. A small one.",
+          },
+          {
+            tone: "intimate",
+            label: "Tell her only hers matters to you.",
+            prompt: "Drink it or don't. The only wine I care about is the one growing out there, that you planted.",
+            reply:
+              "*She is quiet, and then the tension in her shoulders eases.* “The one I planted.” *She leaves the cask where it is and takes your arm.* “Walk the rows with me, then.” *Halfway down the first row she says, not looking at you,* “I'll drink hers later. After you've gone to sleep. It is a very good vintage.”",
+            thought: "He chose my twig over a perfect cask. I'll drink the cask anyway. Privately. With a smile.",
+          },
+        ],
+      },
+      {
+        stage: 4,
+        title: "Forcing the Vines",
+        scene:
+          "*You find her at the edge of the vineyard at midnight with the eclipse gathered crimson in both hands, about to pour it into the soil.* *The vines are flowering, slowly, too slowly.* “I can make them ripen tonight,” she says without turning. “One eclipse, boy. It would take one eclipse. Don't look at me like that.”",
+        options: [
+          {
+            tone: "noble",
+            label: "Tell her that's what Heaven does: forces things.",
+            prompt: "Forcing things to happen before their time. Making them ripen because you want them to. Who does that remind you of?",
+            reply:
+              "*Her hands go still, the crimson light flickering.* *For a long moment she glares at you with real anger.* *Then the light goes out of her hands.* “That was low,” she says. “Comparing me to the Scribe.” *She sits down heavily in the dirt.* “...Correct, but low.” *She pats the ground beside her.* “Sit. Wait with me, then. It's your fault I'm waiting.”",
+            thought: "He compared me to Heaven and he was right and I wanted to throw him off the rim. Then I sat down. Growth, at thirty thousand.",
+          },
+          {
+            tone: "intimate",
+            label: "Take her hands and fold the light away.",
+            prompt: "Give me your hands. Let it go. I want to taste a wine that took its time. Like we did.",
+            reply:
+              "*She hesitates, then lets you fold her fingers closed over the crimson light, one by one, until it fades.* “Like we did,” she repeats. *Ten thousand years between a refusal and an acceptance.* *She leans her forehead against yours.* “Fine, boy. I'll wait. But you'll wait with me. Every night.”",
+            thought: "He closed my hands over the eclipse. Ten thousand years I waited for him. I can wait a season for a grape.",
+          },
+          {
+            tone: "villain",
+            label: "Tell her to go ahead. See if it tastes right.",
+            prompt: "Go on, then. Ripen them. Then taste it and tell me whether it tastes like something you made, or something you took.",
+            reply:
+              "*She looks at the light in her hands, then at the vines, then at you.* *She tips a single drop of eclipse onto a single grape. It swells, ripens, splits.* *She tastes it.* *Her face changes.* “Hollow,” she says quietly. “Sweet, and hollow.” *She shakes the light from her hands into the void.* “You knew.”",
+            thought: "He let me try it. It tasted like Heaven's work. I'll never force them again. He knew I had to find out myself.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 0,
+        title: "Her First Hangover",
+        scene:
+          "*The morning after the vintage, the Matriarch of the Crimson Eclipse is lying across the scarlet throne with one arm over her eyes.* “Boy,” she says, very quietly. “I have drunk wine older than dynasties every night for thirty thousand years. I have never once had a headache.” *A pause.* “Young wine is a monster. Why did nobody tell me?”",
+        options: [
+          {
+            tone: "charm",
+            label: "Tell her that's how she knows it's young.",
+            prompt: "That's how you know it's young. Old wine is polite. Young wine wants you to remember it.",
+            reply:
+              "*She lifts her arm and squints at you.* “Remember it.” *She lets her arm fall again.* “I'll remember it. I'll remember it for ten thousand years.” *A faint, pained smile.* “It's the best thing I've ever drunk. Bring water. And don't talk loudly about it.”",
+            thought: "My first hangover in thirty thousand years. From wine I grew. He's being smug about it. I'll get him back. Later.",
+          },
+          {
+            tone: "intimate",
+            label: "Bring water and let her rest on you.",
+            prompt: "Here. Water, then sleep. Put your head here.",
+            reply:
+              "*She drinks the water in slow sips and settles her head in your lap without a word of protest, which tells you how bad it is.* *You stroke her hair until she sleeps.* *When she wakes at dusk, she looks up at you and says, hoarse,* “I'd do it again. All of it. Even this.”",
+            thought: "Head in his lap, sick from my own wine, and perfectly happy. Thirty thousand years and I've only just learned to be cared for.",
+          },
+          {
+            tone: "villain",
+            label: "Tell her the exiles are all ill too.",
+            prompt: "If it helps, every exile beyond the sky is in exactly the same state. Marshal Tu is lying in a vine row.",
+            reply:
+              "*She laughs, which hurts, and groans.* “All of them?” *She sounds enormously pleased.* “Heaven threw lightning at them for millennia and couldn't do that.” *She settles back.* “My vineyard has done what the Scribe never could. Laid my whole court flat.” *A pause.* “Tell Tu to stay there. I'll want to see it.”",
+            thought: "My whole court flattened by my own vintage. I've never been so proud of anything I've made.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 3,
+        title: "The Founder Treads Badly",
+        scene:
+          "*Your disciples have come up through the sky again to hear her stories, and today they are rapt.* *You arrive just in time to hear her say,* “…and then your founder, the Sovereign of Cloudpeak, the terror of Heaven, slipped in the grape trough and sat down in it.” *The disciples gasp in delight.* *She sees you and doesn't miss a beat.* “Ah. Here he is. Still slightly purple.”",
+        options: [
+          {
+            tone: "charm",
+            label: "Correct the record: she pushed you.",
+            prompt: "For the record, disciples, I did not slip. The Matriarch pushed me. She was losing.",
+            reply:
+              "*She turns to the disciples with perfect gravity.* “He slipped.” *To you, very sweetly:* “Prove otherwise, boy.” *The disciples look from one to the other, enchanted.* *That evening the story at Cloudpeak has two versions, and both are told with great enthusiasm.*",
+            thought: "I pushed him. He knows. The disciples will argue about it for a thousand years. Perfect.",
+          },
+          {
+            tone: "noble",
+            label: "Sit and let her tell it.",
+            prompt: "Go on. Tell them the rest. I'll sit here and blush. That's my role in these.",
+            reply:
+              "*She pats the arm of the throne, and you sit, and she tells them the whole thing, with improvements.* *The disciples laugh until they cry.* *When they've gone she leans against you.* “You let me tell it.” *A pause.* “You always let me tell it. I've never had a man who let me have the good stories.”",
+            thought: "He sat and blushed and let me have the story. Thirty thousand years of telling tales and he's the first audience who's also the punchline.",
+          },
+          {
+            tone: "villain",
+            label: "Tell them how she trod the grapes herself.",
+            prompt: "Did she mention that she was purple to the knees and laughing so hard she couldn't stand? The Matriarch, disciples. In public.",
+            reply:
+              "*She stops, mid-gesture.* *The disciples turn to her, eyes enormous.* *For one long moment she looks at you with crimson-eyed outrage.* *Then she shrugs, magnificent.* “Purple to the knees,” she agrees. “And I'd do it again.” *She leans forward.* “Shall I tell you what happened to Marshal Tu?”",
+            thought: "He told on me. I simply told it better. The disciples will remember me purple and laughing. I find I don't mind.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 7,
+        wed: true,
+        title: "Wine-Dark",
+        scene:
+          "*Evening on the scarlet throne, the eclipse fading, a cup of the young wine in her hand.* *She takes a sip, then leans over and kisses you, slow and deliberate, so that you taste it on her lips.* “Rough,” she murmurs. “Sweet. Too young.” *Her eyes are heavy and wicked.* “Just like you, husband. Ten thousand years ago. I've decided I like it better now.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Take the cup and return the kiss.",
+            prompt: "Then taste it again. Properly. Slowly.",
+            reply:
+              "*You take the cup from her hand, drink, and kiss her back.* *She sighs into it, unhurried, and her rings click one by one onto the stone of the throne.* “The vintage improves,” she murmurs, pulling you down. “With patience. I've learned patience.” *She has not. But she pretends beautifully, for a while.*",
+            thought: "Wine I grew, a husband I waited for, and a throne at the edge of nothing. This is the decadent life I always meant to have.",
+          },
+          {
+            tone: "charm",
+            label: "Tell her the wine's improving. So is she.",
+            prompt: "The wine improves every week. You've improved too. You were very rough when I met you.",
+            reply:
+              "*She laughs, low and delighted, and pulls you onto the throne by your sash.* “Rough.” *She sets the cup down very carefully.* “I'll show you rough, boy.” *She does. The throne, already cracked down the middle, acquires a second crack.*",
+            thought: "He called me rough and I proved it. The throne will need repairs. The eclipse will need an explanation.",
+          },
+          {
+            tone: "villain",
+            label: "Say it needs more time. Like her patience.",
+            prompt: "Too young indeed. It needs more time. Shall we see how long you can wait, Matriarch?",
+            reply:
+              "*Her eyes go crimson.* “A challenge.” *She leans back on the throne, takes a slow sip and watches you over the rim.* *She lasts nearly a full minute before she drags you down by the collar.* “Lost,” she breathes against your mouth. “Gladly. Don't gloat.” *You gloat. She makes you pay for it, thoroughly.*",
+            thought: "He challenged me to wait and I lasted a minute. Thirty thousand years of patience, undone by a cup and a man.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 14,
+        title: "A Name for the Vineyard",
+        scene:
+          "*She is standing at the far edge of the vineyard where the first vine has grown over the grey cairn, watching her exiles prune the rows.* *Someone has asked what the vineyard is called. She doesn't know.* *She turns to you.* “Name it, boy. Not after me. I've had enough things named after me, mostly curses.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Name it after her daughter.",
+            prompt: "Chi Hua's Field. She liked growing things. You told me.",
+            reply:
+              "*She doesn't speak for a long time.* *She looks at the vine on the cairn, at the rows, at the exiles working.* “Chi Hua's Field,” she says at last, very quietly. *She doesn't cry. Thirty thousand years have worn that out of her.* *But she holds your hand so hard it hurts, and doesn't let go until the eclipse comes.*",
+            thought: "My daughter's name, on something growing. Not on a grave. He gave me that. I never could have said it myself.",
+          },
+          {
+            tone: "charm",
+            label: "Name it the Second Cellar.",
+            prompt: "The Second Cellar. Because thirty thousand years is long enough to drink from one.",
+            reply:
+              "*She laughs, warm and rough.* “The Second Cellar.” *She tries it out.* “Practical. Wicked. Slightly smug.” *She nods.* “Like you, boy. Done.” *She has it carved on a slab of the old throne, and the exiles toast it every eclipse.*",
+            thought: "The Second Cellar. I'll be drinking from it for thirty thousand years more. With him.",
+          },
+          {
+            tone: "noble",
+            label: "Let the exiles name it.",
+            prompt: "Let the exiles name it. They dug it. It's theirs as much as yours.",
+            reply:
+              "*She considers, then calls it to the court.* *After three duels, two arguments and one surprisingly moving speech from Marshal Tu, the exiles name it: The Place We Stayed.* *Chi Yue repeats it quietly.* “The Place We Stayed.” *She looks at you.* “That's better than anything either of us would have chosen. Don't tell them I said so.”",
+            thought: "The Place We Stayed. My exiles named their home. Thirty thousand years of drifting, ended with three words.",
+          },
+        ],
+      },
+    ],
+    notes: [
+      {
+        stage: 0,
+        text: "*A letter on scarlet paper, the seal pressed with a crimson thumbprint:* “I've been measuring rubble. Thirty thousand years, and I've only now noticed it's all drifting apart. Bring something heavy, boy.”",
+        thought: "I've never measured anything beyond the sky. I tore it, I didn't survey it. Now I want to build on it. Strange age.",
+      },
+      {
+        stage: 0,
+        text: "*A letter on scarlet paper, carried through the sky by an exile with a fresh scar:* “My exiles think I've gone mad. Talking about ground and vines. Come and prove I haven't. Or prove I have, and enjoy it.”",
+        thought: "Mad, they say. They said that about the sky too. They're usually right. It usually works.",
+      },
+      {
+        stage: 1,
+        text: "*A letter on scarlet paper, with a pinch of red earth folded inside:* “That's ground. Real ground. It doesn't move. I've been standing on it barefoot every morning. Don't laugh.”",
+        thought: "Red dirt in an envelope, sent to a Sovereign. I'd have killed anyone else for knowing I was this sentimental.",
+      },
+      {
+        stage: 1,
+        text: "*A letter on scarlet paper, the seal half-melted:* “My exiles have formed a council against digging. I've told them the Lord of the Torn Sky will address them personally. Come and be persuasive.”",
+        thought: "I could make them dig. I want them to want to. That needs him. Things that need him are multiplying.",
+      },
+      {
+        stage: 2,
+        text: "*A letter on scarlet paper, smelling of turned soil:* “They're duelling for spades now. Marshal Tu won twice. I need vine cuttings and roots from below the sky. Tough ones. Like you.”",
+        thought: "My exiles fight to dig. I'm sending for twigs. Thirty thousand years of war and I'm writing shopping lists.",
+      },
+      {
+        stage: 2,
+        text: "*A letter on scarlet paper, carried by Marshal Tu himself, very muddy:* “The first row is dug. I watched them all day. I didn't say a word. I'm told that's called being proud.”",
+        thought: "Proud of them, and quiet about it. Like a grandmother. Heaven help us all.",
+      },
+      {
+        stage: 3,
+        text: "*A letter on scarlet paper, the seal pressed slightly crooked:* “The vines are planted. Now we wait, they say. I don't wait. I've never waited. Come and stop me doing something foolish.”",
+        thought: "Thirty thousand years and I'm about to be defeated by a twig. I need him here to keep me from tearing them up.",
+      },
+      {
+        stage: 3,
+        text: "*A letter on scarlet paper, with a small dried flame lily pressed inside:* “I planted the last cutting by the cairn. I'm not discussing it. I wanted you to know.”",
+        thought: "Chi Hua's window box. I said it was a waste of time. I'm growing her a vine. He'll understand. He always does.",
+      },
+      {
+        stage: 4,
+        text: "*A letter on scarlet paper, the writing unusually large:* “A BUD. One. Green. On the vine by the cairn. I didn't execute anyone. Come and look at it.”",
+        thought: "A bud the size of a fingernail. I've seen stars born. I've never been this excited about anything this small.",
+      },
+      {
+        stage: 4,
+        text: "*A letter on scarlet paper, smelling faintly of crushed grapes:* “Harvest is coming. I've written a new law: the Lord of the Torn Sky treads first. Bring clean feet. I won't.”",
+        thought: "A law about grape-treading. Thirty thousand years of one law, and now I'm writing laws about feet. Delicious.",
+      },
+      {
+        stage: 5,
+        text: "*A letter on scarlet paper, the seal stained purple:* “The vintage is resting in casks. My exiles visit it like a newborn. One of them sang to it. I didn't stop him.”",
+        thought: "Exiles singing to barrels. My court of the damned has become a village of winemakers. I've never been happier. Don't tell them.",
+      },
+      {
+        stage: 5,
+        text: "*A letter on scarlet paper, the thumbprint seal faintly purple:* “The exiles want to plant an orchard next. I said yes before thinking. Come home and help me regret it.”",
+        thought: "Orchards, now. Thirty thousand years of tearing things down, and I can't stop growing things. It's his fault. Entirely.",
+      },
+    ],
+    courtGreetings: [
+      "*She hauls you onto the scarlet throne beside her before you've finished your bow.* “Husband. Ten thousand years ago you bowed and left. Now you sit and stay.” *She hands you her cup.* “I prefer the new arrangement. Drink.”",
+      "*She is standing barefoot at the edge of the rubble, looking out over the void with a cup in her hand, and doesn't turn when you come.* “Do you know what I've started liking, boy? Things that grow slowly.” *She turns, and her smile is wicked and warm.* “You, for instance. Took ten thousand years. Worth it.”",
+      "*Her exiles cheer as you climb the floating rubble; she lets them.* “They like you,” she says, unimpressed. “They think you're good for my temper.” *She pulls you close by the sash.* “You aren't. You're terrible for it. That's why I keep you, husband.”",
+      "*She is telling three exiles a story about your first visit ten thousand years ago, and how you lectured her for an hour.* “…and then… ah. There he is.” *She waves them off.* “Go away, children. My husband has come to be mortified in person.”",
+      "*She greets you with a kiss on the brow, as a grandmother might, then lets her lips drift lower and lingers, as a grandmother very much would not.* “You taste of the road below the sky.” *She settles back on the throne and pats your knee.* “Stay a while, boy. I'm in the mood to be argued with.”",
+      "*The eclipse is turning the whole Abyss red as you arrive, and she watches it with her chin on her hand.* “Every ninety-nine days. Thirty thousand years of them.” *She holds out a hand to you without looking.* “I used to count them to stay angry. Now I count them because you're usually here for them. Sit, husband.”",
+    ],
+  },
 };

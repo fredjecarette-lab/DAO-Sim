@@ -265,6 +265,9 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
       ),
     [filteredEntries]
   );
+  const artWeddingEntries = useMemo(() => filteredEntries.filter((e) => e.subCategory === "Weddings"), [filteredEntries]);
+  const artDreamEntries = useMemo(() => filteredEntries.filter((e) => e.subCategory === "Dreams Come True"), [filteredEntries]);
+  const artStoryEntries = useMemo(() => filteredEntries.filter((e) => e.subCategory === "Story Paintings"), [filteredEntries]);
   const artItemEntries = useMemo(
     () =>
       filteredEntries.filter((e) => e.subCategory === "Items, Alchemy & Relics"),
@@ -294,7 +297,9 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
                 sub={entry.subtitle}
                 aspect={aspect}
                 filter={entry.imageFilter}
-                onOpen={() => openPlateInGalleryLightbox(entry.imageUrl!, entry.title)}
+                onOpen={() =>
+                  (entry.galleryImages?.length ?? 0) > 1 ? openEntryLightbox(entry) : openPlateInGalleryLightbox(entry.imageUrl!, entry.title)
+                }
               />
             ) : null
           )}
@@ -403,6 +408,9 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
               </Panel>
             )}
             {gallerySection("Milestone scenes", artMilestoneEntries, "scenes", "grid grid-cols-1 gap-2.5 sm:grid-cols-2", "aspect-video")}
+            {gallerySection("Weddings", artWeddingEntries, "brides", "grid grid-cols-2 gap-2.5 sm:grid-cols-3", "aspect-[4/5]")}
+            {gallerySection("Dreams come true", artDreamEntries, "dreams", "grid grid-cols-2 gap-2.5 sm:grid-cols-3", "aspect-[4/5]")}
+            {gallerySection("Story paintings", artStoryEntries, "paintings", "grid grid-cols-1 gap-2.5 sm:grid-cols-2", "aspect-video")}
 
             {artCompanionEntries.some((e) => e.unlocked) && (
               <Panel>

@@ -26,6 +26,7 @@ export const EpilogueScene: React.FC<{
       onClose={onClose}
       width="lg"
       z={58}
+      fullscreen
       title="What became of them"
       subtitle={name}
       leading={<Seal glyph="終" tone="vermilion" size={32} />}

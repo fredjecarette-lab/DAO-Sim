@@ -69,12 +69,13 @@ export const GateMeetingModal: React.FC<GateMeetingModalProps> = (p) => {
       placement="center"
       width="lg"
       z={60}
+      fullscreen
       bare
       title={`${c.name} at the Mountain Gate`}
       hero={
-        <div className="relative h-[46dvh] max-h-[460px] min-h-[260px] w-full overflow-hidden bg-[#17181d]">
+        <div className="relative h-[54dvh] min-h-[300px] w-full overflow-hidden bg-[#17181d]">
           <DaoImg src={c.portraitUrl} alt={c.name} className="h-full w-full object-cover object-top" />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#14151a]/90 via-transparent to-transparent" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#14151a]/90 via-transparent to-[#14151a]/45" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 px-4 pb-3">
             <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-gold-2">A visitor at the gate</p>
             <h2 className="font-heading text-[24px] leading-tight text-[#fbfaf6]">{c.name}</h2>
@@ -84,7 +85,7 @@ export const GateMeetingModal: React.FC<GateMeetingModalProps> = (p) => {
             type="button"
             onClick={p.onClose}
             aria-label="Close"
-            className="pressable absolute right-2 top-2 grid h-11 w-11 place-items-center rounded-lg bg-[#14151a]/80 text-[#f1eee6]"
+            className="pressable absolute right-2 top-[calc(var(--hero-top,0px)+8px)] grid h-11 w-11 place-items-center rounded-lg bg-[#14151a]/80 text-[#f1eee6]"
           >
             ✕
           </button>

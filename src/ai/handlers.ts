@@ -360,6 +360,8 @@ Rules:
 2. CRITICAL ROMANCE RULE: Female companions are strictly devoted/attracted ONLY to the protagonist, NEVER write romantic sparks between a female companion and a male companion. Male guests act strictly as sworn martial brothers and war tacticians.
 3. Do NOT invent off-script world events, random characters, or extreme stat leaps, keep reactions grounded in the occasion, story flags, and guest bonds.
 4. Produce 1 beat per invited guest (using exact speakerId & speakerName from the guest list). Keep each beat 1-3 vivid sentences with optional *italicized* action. No emojis.
+4b. ANSWER THE PROTAGONIST FIRST: the first beat must answer exactly what he just said or did (his words, his question, his gesture), and the second must pick up that answer. Only after that may guests turn to each other. Never drift to a toast or topic he did not raise.
+4c. NO REPETITION: never reuse a line, image, joke or turn of phrase from the previous scene, and never give two guests the same idea in one turn.
 5. If Occasion is "tryst" or the guided choice initiates curtain intimacy beyond kissing, keep kisses vivid and romantic, then draw the crimson silk curtains with a classy "narratorNote" fading to black (no explicit descriptions).
 6. Return a short "narratorNote", "beats" array, per-guest "deltas" array, and 3 guided "followUpChoices" consistent with their relationship stages.`;
 
@@ -374,7 +376,7 @@ Rules:
             .join("\n")
         : "";
       const canonNote = canon
-        ? `\n\nWRITTEN VERSION OF THIS TURN (CRITICAL): re-voice these lines in fresh, vivid wording. Keep the same speakers in the same order, the same meaning, mood and feelings (warmth, jealousy, teasing, rivalry). Do not add new events or change how anyone feels:\n${canon}`
+        ? `\n\nWRITTEN VERSION OF THIS TURN (CRITICAL): re-voice these lines in fresh, vivid wording that fits what the protagonist just said. Keep the same speakers in the same order, the same meaning, mood and feelings (warmth, jealousy, teasing, rivalry). Do not add new events or change how anyone feels:\n${canon}`
         : "";
       const promptContent = (playerLine
         ? `Previous scene:\n${recentScene || "Guests just arrived."}\n\nProtagonist acts/speaks: "${String(playerLine)}"`

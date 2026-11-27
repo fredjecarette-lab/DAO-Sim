@@ -10,6 +10,7 @@ import {
 import { COURT_SCENES, JOINT_SCENES, getCompanionPack } from "./companions";
 import { missingCostars } from "./companions/costars";
 import { GATHERING_LINES, GATHERING_NARRATION, GATHERING_REPLIES, GATHERING_THOUGHTS, pickLine, type LineCase } from "./companions/gatheringLines";
+import { REPLY_REACTIONS, intentOfPrompt } from "./companions/gatheringReactions";
 
 const IMG = {
   // 6 Early Sect Arrivals (Unified 3:4 Gufeng Ink-Brush & Watercolor Style)
@@ -2700,6 +2701,10 @@ export function buildLocalGatheringTurn(
   const used = new Set(history);
   const usedThoughts = new Set(history);
   const seed = Date.now() + turnIndex * 7;
+  // What you just said decides how the turn opens: the first guest answers it, a second picks it up, and
+  // only then do the others turn to each other (review: guests spoke past your words).
+  const intent = intentOfPrompt(GATHERING_REPLIES, isTryst ? "tryst" : occasion, playerLine);
+  const reaction = intent ? REPLY_REACTIONS[intent] : null;
 
   const beats: GatheringBeat[] = invited.slice(0, 4).map((c, idx) => {
     const other = invited[(idx + 1) % invited.length];
@@ -2739,7 +2744,10 @@ export function buildLocalGatheringTurn(
     const others = male
       ? []
       : (["neutral", "likes", "first"] as LineCase[]).flatMap((k) => pools[k] ?? []);
+    const reactLines = reaction ? (male ? reaction.male : idx === 0 ? reaction.lead : idx === 1 ? reaction.echo : undefined) : undefined;
+    const reacted = reactLines ? pickLine(reactLines, used, vars, s0, idx === 0) : null;
     const text =
+      reacted ??
       pickLine(pools[lineCase], used, vars, s0, false) ??
       (male ? null : pickLine(pools.neutral, used, vars, s0, false)) ??
       pickLine(others, used, vars, s0, false) ??

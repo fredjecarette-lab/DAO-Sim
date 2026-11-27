@@ -9,7 +9,9 @@ import { artKey } from "../game/artSeen";
 import { ZONES } from "./martial/zones";
 import type { ResourceKey } from "../types/game";
 import { bestiaryTier, monsterStats, zoneCreatures } from "../game/martialEngine";
-import { DOMAIN_STAGE_LABEL, courtProgress, domainStage, getDomainCourt } from "./domains";
+import { DOMAIN_COURTS, DOMAIN_STAGE_LABEL, courtProgress, domainStage, getDomainCourt } from "./domains";
+import { DREAMS } from "./dreams";
+import { MAIN_STORY_CHAPTERS } from "./mainStory";
 import {
   CROPS,
   PILLS,
@@ -291,9 +293,49 @@ function galleryPoses(comp: GameState["companions"][number]): { url: string; lab
   return [...everyday, ...silk.map((url, n) => ({ url, label: silk.length > 1 ? `Candlelit Silk ${["I", "II", "III", "IV"][n] ?? n + 1}` : "Candlelit Silk" }))];
 }
 
+const WEDDING_STAGES = [
+  ["proposal", "The proposal"],
+  ["wedding", "The wedding"],
+  ["night", "The wedding night"],
+  ["morning", "The morning after"],
+] as const;
+
+/** Her four wedding paintings that exist (a realm sovereign's proposal is her pact). */
+export function weddingPlates(id: string): { url: string; label: string }[] {
+  const sovereign = DOMAIN_COURTS.some((d) => d.companionId === id);
+  return WEDDING_STAGES.map(([stage, label]) => ({
+    url: artFor("weddings", `${id}_${stage}`) ?? "",
+    label: stage === "proposal" && sovereign ? "The pact" : label,
+  })).filter((p) => p.url);
+}
+
+/** Her dream's paintings that exist: the telling, the five chapters, the day it comes true. */
+export function dreamPlates(id: string): { url: string; label: string }[] {
+  const d = DREAMS[id];
+  if (!d) return [];
+  return [
+    { url: artFor("dreams", `${id}_told`) ?? "", label: "She tells you" },
+    ...d.steps.map((st, i) => ({ url: artFor("dreams", `${id}_ch${i + 1}`) ?? "", label: st.title })),
+    { url: artFor("dreams", id) ?? "", label: d.celebration.title },
+  ].filter((p) => p.url);
+}
+
+/** Story paintings outside the companions: the chapters of the tale and the regions' gathering moments. */
+function storyPlates(): { id: string; url: string; title: string; subtitle: string }[] {
+  return [
+    ...MAIN_STORY_CHAPTERS.map((c) => ({ id: `art_chapter_${c.id}`, url: artFor("chapters", c.id) ?? "", title: c.title, subtitle: "A chapter of the tale" })),
+    ...ZONES.map((z) => ({ id: `art_moment_${z.id}`, url: artFor("moments", z.id) ?? "", title: z.name, subtitle: "A rare gathering moment" })),
+  ].filter((p) => p.url);
+}
+
 /** Every picture the gallery can hold (artSeen records only these). */
 export function galleryUniverse(): string[] {
+  const women = Object.keys(COMPANION_ART_SETS);
   return [
+    ...women.flatMap((id) => [...weddingPlates(id), ...dreamPlates(id)].map((p) => p.url)),
+    ...Object.keys(DREAMS).flatMap((id) => dreamPlates(id).map((p) => p.url)),
+    ...DOMAIN_COURTS.flatMap((d) => weddingPlates(d.companionId).map((p) => p.url)),
+    ...storyPlates().map((p) => p.url),
     ...Object.values(COMPANION_ART_SETS).flat(),
     ...Object.values(COMPANION_LINGERIE).flat(),
     ...MILESTONE_CG_GALLERY.map((p) => p.imageUrl),
@@ -1195,6 +1237,62 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       galleryImages,
       accentColor: comp.gender === "female" ? "amethyst" : "jade",
       companionRef: comp,
+    });
+  }
+
+  // Her wedding and her dream: one plate set each, filling in as the scenes are seen.
+  for (const comp of state.companions) {
+    if (comp.gender !== "female" || !hasMetCompanion(state, comp)) continue;
+    const sets = [
+      { key: "wed", sub: "Weddings", title: `${comp.name}: the wedding`, plates: weddingPlates(comp.id), hint: "Appears once you have wed her" },
+      { key: "dream", sub: "Dreams Come True", title: `${comp.name}: ${DREAMS[comp.id]?.title ?? "her dream"}`, plates: dreamPlates(comp.id), hint: "Appears as her dream unfolds" },
+    ];
+    for (const set of sets) {
+      if (!set.plates.length) continue;
+      const seen = set.plates.filter((p) => seenPlate(p.url));
+      entries.push({
+        id: `art_${set.key}_${comp.id}`,
+        category: "art_gallery",
+        subCategory: set.sub,
+        title: set.title,
+        subtitle: `${seen.length}/${set.plates.length} seen`,
+        regionOrOrigin: comp.staysInDomain ? "Realm Sovereign" : "Inner Pavilion",
+        threatOrTier: set.sub,
+        unlocked: seen.length > 0,
+        unlockHint: set.hint,
+        galleryTotal: set.plates.length,
+        summary: set.key === "dream" ? DREAMS[comp.id]?.goal ?? comp.bio : comp.bio,
+        loreText: set.key === "dream" ? DREAMS[comp.id]?.goal ?? comp.bio : comp.bio,
+        traitsOrSpecs: seen.map((p, i) => `Plate ${i + 1}: ${p.label}`),
+        spoilsOrEffects: `${seen.length} painting${seen.length === 1 ? "" : "s"}`,
+        imageUrl: seen[0]?.url,
+        galleryImages: seen.map((p) => ({ label: p.label, imageUrl: p.url, caption: `${comp.name} · ${p.label}` })),
+        accentColor: "amethyst",
+        companionRef: comp,
+      });
+    }
+  }
+
+  // The tale's chapter paintings and the regions' rare gathering moments.
+  for (const plate of storyPlates()) {
+    const seen = seenPlate(plate.url);
+    entries.push({
+      id: plate.id,
+      category: "art_gallery",
+      subCategory: "Story Paintings",
+      title: plate.title,
+      subtitle: plate.subtitle,
+      regionOrOrigin: "The Nine Provinces",
+      threatOrTier: "Painting",
+      traitsOrSpecs: [],
+      spoilsOrEffects: "1 painting",
+      unlocked: seen,
+      unlockHint: "Appears here once you have seen it in the game",
+      galleryTotal: 1,
+      summary: plate.subtitle,
+      loreText: plate.subtitle,
+      imageUrl: plate.url,
+      galleryImages: [{ label: plate.title, imageUrl: plate.url, caption: plate.subtitle }],
     });
   }
 

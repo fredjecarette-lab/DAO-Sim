@@ -169,7 +169,7 @@ export const DREAMS_E: Record<string, Dream> = {
           },
           {
             tone: "charm",
-            label: "That vow said 'no soot in the marriage bed'.",
+            label: "That vow said ‘no soot in the marriage bed’.",
             prompt: "I distinctly remember the vow said no soot in the marriage bed. Scrub first. Then we'll negotiate.",
             reply:
               "*She bursts out laughing and splashes you, robe and all.* “Liar! You've slept in soot every night since the wedding and complained once.” *She stands up out of the water, gleaming and entirely unbothered.* “Well? Negotiate.”",
@@ -857,7 +857,7 @@ export const DREAMS_E: Record<string, Dream> = {
       {
         stage: 2,
         text: "The hall is too small for the sect and the valley both, and I refuse to choose. Raise it, please. Prettily.",
-        thought: "I said please. In writing. Ye Mo would faint.",
+        thought: "I said please. In writing. An empress I once robbed would faint.",
       },
       {
         stage: 3,
@@ -1812,7 +1812,7 @@ export const DREAMS_E: Record<string, Dream> = {
       },
       {
         title: "Paper for Ten Thousand",
-        ask: "Paper, binders, carts and carvers' wages. Ten thousand copies is a great deal of paper, Sovereign, and a great many stones.",
+        ask: "Paper, binders, carts and carvers' wages. Ten thousand copies is a great deal of paper, and a great many stones.",
         need: { kind: "stones" },
         scene:
           "*She keeps the accounts in a ledger of her own design, every stone recorded to the copper, and argues with the paper merchants in the formal cadences of the Upper Court until they lower their prices out of sheer exhaustion.* *The carvers are paid weekly, in advance, which they find deeply suspicious until the third week.* *The price of the History, she decides, is nothing: free to every schoolroom, every temple and every village headman who asks.* *Then the binding begins.* *Disciples come up to the east wing in the evenings to help, more of them every night, and the whole floor fills with the hush of needles through paper.* *You sit beside her stitching spines until your fingers ache.* *Near midnight she pulls one finished copy from the pile, opens it to the first leaf, and writes something on it with her reed pen, shielding the page with her arm.* “The dedication,” *she says.* “You're not allowed to read it.” *You ask when.* “When it's printed. Strictly speaking, primary sources shouldn't see their own citations in draft.” *She closes the book.* *You notice she has gone pink to the tips of her ears, and that she keeps her hand flat on the cover for a long time.*",
@@ -1822,13 +1822,13 @@ export const DREAMS_E: Record<string, Dream> = {
         ask: "The first copies go to a valley schoolroom. I'll read the opening chapter aloud. Sit at the back where I can see you.",
         need: { kind: "time" },
         scene:
-          "*The schoolroom in the valley holds thirty children on mats and a schoolmaster who keeps bowing to her.* *Qing Mo stands at the front in her scholar's robes and reads the first chapter exactly as written, every footnote included.* *By the second page a boy is asleep. By the third, two girls are plaiting each other's hair.* *She falters. You see her glance at you.* *Then she closes the book.* “Strictly speaking,” *she says to the room,* “I'm doing this wrong.” *And she tells it instead: the mountain, the sect that burned, the founder who was bad at tea, the Chronicler who spilled nothing, a name under a blot.* *Her voice changes. She gestures. She forgets to be precise.* *The boy wakes up. The girls stop plaiting.* *At the end a small girl at the front puts up her hand.* “Is it true?” *Qing Mo, who for six centuries made things true by writing them, stands very still.* “I can't make you believe it,” *she says at last.* “I can only tell you I was there for some of it, and he was there for the rest.* *She nods at you.* *The girl looks at you, and back at her, and shrugs.* “I believe you.” *Qing Mo has to sit down on the schoolmaster's stool, very suddenly.*",
+          "*The schoolroom in the valley holds thirty children on mats and a schoolmaster who keeps bowing to her.* *Qing Mo stands at the front in her scholar's robes and reads the first chapter exactly as written, every footnote included.* *By the second page a boy is asleep. By the third, two girls are plaiting each other's hair.* *She falters. You see her glance at you.* *Then she closes the book.* “Strictly speaking,” *she says to the room,* “I'm doing this wrong.” *And she tells it instead: the mountain, the sect that burned, the founder who was bad at tea, the Chronicler who spilled nothing, a name under a blot.* *Her voice changes. She gestures. She forgets to be precise.* *The boy wakes up. The girls stop plaiting.* *At the end a small girl at the front puts up her hand.* “Is it true?” *Qing Mo, who for six centuries made things true by writing them, stands very still.* “I can't make you believe it,” *she says at last.* “I can only tell you I was there for some of it, and he was there for the rest.” *She nods at you.* *The girl looks at you, and back at her, and shrugs.* “I believe you.” *Qing Mo has to sit down on the schoolmaster's stool, very suddenly.*",
       },
     ],
     celebration: {
       title: "The Day the History Went Out",
       scene:
-        "*On the first morning of spring the carts stand in a long line at Cloudpeak's Mountain Gate, each stacked to the rails with copies of A History of Cloudpeak, As Witnessed, bound in plain blue cloth.* *Valley schoolmasters have come to collect them in person. The three carvers stand by their carts as proud as generals. An old ink-seller from the Citadel's lower terraces has made the whole long journey down, grumbling, to buy a copy, and is furious to be told it's free.* *Qing Mo stands at the gate in ink-stained robes and hands the first copy, with both hands, to the schoolmaster from the valley.* *She does not make a speech. She has written one, and it's in her sleeve, and she forgets it.* *By noon the square below the gate is full of people reading.* *They read in clusters on the steps, aloud, to one another. They argue. A farmer disputes the date of the second fire with great heat, and three others tell him he's wrong, and he points to a footnote, and they read the footnote, and he was right.* *Qing Mo watches this from the gate with her hands pressed together so hard her knuckles are white.* “He's citing me,” *she whispers.* “A farmer is citing me. Against his neighbours.* *She has made the whole world believe things for six hundred years.* *She has never once been believed.* *Then a girl on the bottom step laughs out loud at the founder who was bad at tea, and reads it again to her brother, and he laughs too.* *Qing Mo turns away from the square, and puts her ink-stained hands over her face, and you hold her while the square goes on reading.* “Nothing binds them,” *she says into your shoulder.* “Nothing at all. And they believe it anyway.” *She lifts her head, eyes wet and blazing.* “Strictly speaking, Sovereign, that's the best review in the history of history.”",
+        "*On the first morning of spring the carts stand in a long line at Cloudpeak's Mountain Gate, each stacked to the rails with copies of A History of Cloudpeak, As Witnessed, bound in plain blue cloth.* *Valley schoolmasters have come to collect them in person. The three carvers stand by their carts as proud as generals. An old ink-seller from the Citadel's lower terraces has come all the way down, grumbling, to buy a copy, and is furious to be told it's free.* *Qing Mo stands at the gate in ink-stained robes and hands the first copy, with both hands, to the schoolmaster from the valley.* *She has written a speech. It stays in her sleeve.* *By noon the square below the gate is full of people reading.* *They read in clusters on the steps, aloud, to one another. They argue. A farmer disputes the date of the second fire with great heat, and three others tell him he's wrong, and he points to a footnote, and they read the footnote, and he was right.* *Qing Mo watches this from the gate with her hands pressed together so hard her knuckles are white.* “He's citing me,” *she whispers.* “A farmer is citing me. Against his neighbours.” *She has made the whole world believe things for six hundred years.* *She has never once been believed.* *Then a girl on the bottom step laughs out loud at the founder who was bad at tea, and reads it again to her brother, and he laughs too.* *Qing Mo turns away from the square, and puts her ink-stained hands over her face, and you hold her while the square goes on reading.* “Nothing binds them,” *she says into your shoulder.* “Nothing at all. And they believe it anyway.” *She lifts her head, eyes wet and blazing.* “Strictly speaking, Sovereign, that's the best review in the history of history.”",
       glyph: "史",
       boon: "qi",
       boonLabel: "Lessons from her History",
@@ -2075,7 +2075,7 @@ export const DREAMS_E: Record<string, Dream> = {
             label: "Read it, then put the book down gently.",
             prompt: "Read it in silence. Then close the book, set it aside very gently, and hold out your hand to her.",
             reply:
-              "*The dedication is one line: For the man who was bad at tea ten thousand years ago, and still is, and who taught me that a history is only worth writing if there are people in it.* *When you hold out your hand she takes it without a word, and lets you draw her down.* “I nearly wrote three pages,” *she whispers against your mouth.* “I cut it to one line.* “It's the best editing I've ever done.”",
+              "*The dedication is one line: For the man who was bad at tea ten thousand years ago, and still is, and who taught me that a history is only worth writing if there are people in it.* *When you hold out your hand she takes it without a word, and lets you draw her down.* “I nearly wrote three pages,” *she whispers against your mouth.* “I cut it to one line. It's the best editing I've ever done.”",
             thought: "One line, after three pages of drafts. He read it in silence and held out his hand. That was the review I wanted.",
           },
           {

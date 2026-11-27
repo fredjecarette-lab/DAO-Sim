@@ -38,6 +38,8 @@ import type {
 import { getCompanionPack } from "../../data/companions";
 import { getArrivalScene } from "../../data/guidedDialogue";
 import { JourneyPanel } from "./JourneyPanel";
+import { DreamPanel } from "./DreamPanel";
+import { dreamNeed, dreamProgress, dreamReady } from "../../game/dreams";
 import { hasMetCompanion } from "../../data/companions/costars";
 import { knownTastes } from "../../game/giftKnowledge";
 import { MEND_TUNING, mendReady, mendSceneFor } from "../../game/consequences";
@@ -110,6 +112,8 @@ export interface CompanionPageProps {
   onReapDomainBenefit: (realmId: string) => void;
   onAdvanceMaidenQuest: (companionId: string) => void;
   onAdvanceCompanionBondQuest?: (companionId: string) => void;
+  /** Her dream (game/dreams.ts). */
+  dreams?: { onTell: (id: string) => void; onAdvance: (id: string) => void };
   onEquipCompanionGear?: (companionId: string, slot: EquipSlot, uid: string | null) => void;
   /** Equip her strongest weapon, robe and pendant from gear nobody else wears. */
   onAutoEquipCompanion?: (companionId: string) => void;
@@ -235,7 +239,14 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
   // The Quests tab lights up only when a step can be done right now (playtest: it glowed while the
   // requirements were still unmet, which read as a false alarm).
   const bondStep = personalBondQuest && bondStage < personalBondQuest.steps.length ? personalBondQuest.steps[bondStage] : null;
+  // Her dream (game/dreams.ts): she is ready to tell it, or a chapter can be done now.
+  const dreamP = dreamProgress(gameState, c.id);
+  const dreamActionable =
+    Boolean(p.dreams) &&
+    c.recruited &&
+    ((!dreamP.told && dreamReady(gameState, c)) || (Boolean(dreamP.told) && !dreamP.done && Boolean(dreamNeed(gameState, c.id, dreamP.step)?.ok)));
   const questActionable =
+    dreamActionable ||
     (!c.recruited && !c.staysInDomain && arrivalInfo.arrived && Boolean(currentRecruitStep) && canAdvanceRecruit) ||
     Boolean(c.staysInDomain && questDef && domainOpen && activeQuestStep && canAffordQuest) ||
     Boolean(bondStep && p.onAdvanceCompanionBondQuest && bondReqsFor(bondStep).every((r) => r.met));
@@ -663,6 +674,8 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
           )}
         </Panel>
       )}
+
+      {p.dreams && c.recruited && <DreamPanel game={gameState} c={c} now={Date.now()} onTell={p.dreams.onTell} onAdvance={p.dreams.onAdvance} />}
 
       {bondQuestPanel}
 

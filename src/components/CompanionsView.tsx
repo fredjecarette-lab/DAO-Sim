@@ -94,6 +94,8 @@ interface CompanionsViewProps {
     onTakeConsort: (id: string) => void;
     onSeeMoment: () => void;
   };
+  /** Her dream (game/dreams.ts): she tells it; you help with the next chapter. */
+  dreams?: { onTell: (id: string) => void; onAdvance: (id: string) => void };
   /** Pin / unpin a companion in your Inner Circle. */
   onToggleInnerCircle?: (companionId: string) => void;
   onGiftItem?: (companionId: string, giftKey: TailoredGiftKey) => void;
@@ -153,6 +155,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   onReplayMilestone,
   onToggleFavoriteCompanion,
   household,
+  dreams,
   onToggleInnerCircle,
   onGiftItem,
   requestedPageTab,
@@ -567,6 +570,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
       onReapDomainBenefit={onReapDomainBenefit}
       onAdvanceMaidenQuest={onAdvanceMaidenQuest}
       onAdvanceCompanionBondQuest={onAdvanceCompanionBondQuest}
+      dreams={dreams}
       onEquipCompanionGear={onEquipCompanionGear}
       onAutoEquipCompanion={onAutoEquipCompanion}
       onMendBond={onMendBond}

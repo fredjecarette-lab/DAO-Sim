@@ -11,6 +11,8 @@ import {
   MilestoneSceneDef,
 } from "../types/game";
 import { getCompanionBondQuest } from "./storyQuests";
+import { installDreams } from "./dreams";
+import { dreamBeatById, dreamProgress, dreamReady, getDream, nextDreamBeat } from "../game/dreams";
 import { COMPANION_MOMENTS, COMPANION_TALKS, ECHO_ARRIVALS, JOINT_SCENES, PAIR_ARCS, REACH_OUTS, getCompanionPack } from "./companions";
 import { missingCostars } from "./companions/costars";
 import { nextTalkIn, talkedRecently } from "../game/socialClock";
@@ -2830,7 +2832,7 @@ export function getDynamicConversationBeat(
   if (talkedRecently(state, companion.id)) {
     const lastId = progress?.completedEpisodes?.[(progress?.completedEpisodes?.length ?? 0) - 1];
     const talk = (COMPANION_TALKS[companion.id] ?? []).find((t) => t.id === lastId);
-    const moment = (COMPANION_MOMENTS[companion.id] ?? []).find((m) => m.id === lastId);
+    const moment = (COMPANION_MOMENTS[companion.id] ?? []).find((m) => m.id === lastId) ?? (lastId ? dreamBeatById(state, companion.id, lastId) ?? undefined : undefined);
     const title = talk?.title ?? moment?.title;
     const ending = talk?.conclusion ?? (moment ? `A quiet moment with ${companion.name}.` : null);
     if (beatStep > 0 && title && ending) {
@@ -2868,6 +2870,21 @@ export function getDynamicConversationBeat(
   if (!activeEpisode) {
     const next = nextTalkToShow(COMPANION_TALKS[companion.id] ?? [], companion, state, completedSet);
     const when = next ? talkLockHint(next, companion, state, completedSet) : null;
+    if (dreamReady(state, companion) && !dreamProgress(state, companion.id).told) {
+      return restBeat(
+        companion,
+        `*${companion.name} keeps almost saying something, then laughing it off.* There is something she wants to tell you, about what comes next for her. (Her page: her dream.)`,
+        nextGoalHint
+      );
+    }
+    const dreamStep = dreamProgress(state, companion.id);
+    if (dreamStep.told && !dreamStep.done) {
+      const d = getDream(companion.id);
+      const step = d?.steps[dreamStep.step];
+      if (d && step) {
+        return restBeat(companion, `*Her mind is on ${d.title.replace(/^The /, "the ")}.* ${step.ask}`, nextGoalHint);
+      }
+    }
     return restBeat(
       companion,
       `*You've caught up with ${companion.name} for now.*${when ? ` Your next real conversation opens ${when}.` : ""} Gifts, gatherings and time together still bring you closer.`,
@@ -2991,7 +3008,9 @@ export function nextMoment(companion: Companion, state: GameState, completed: Se
         (m.minAffection ?? 0) <= companion.affection &&
         (m.minChapter ?? 0) <= state.storyChapterIndex + 1 &&
         (!m.minMilestones || milestonesDone(companion, state) >= m.minMilestones)
-    ) ?? null
+    ) ??
+    // Then the everyday life you share as her dream grows (game/dreams.ts).
+    nextDreamBeat(state, companion, completed)
   );
 }
 
@@ -3575,6 +3594,7 @@ export function generateProactiveReachOut(state: GameState): {
   affectionDelta: number;
   trustDelta: number;
 } | null {
+  installDreams();
   const recruited = state.companions.filter((c) => c.recruited);
   if (recruited.length === 0) return null;
 
@@ -3628,7 +3648,10 @@ export function generateProactiveReachOut(state: GameState): {
       !missingCostars(`note:${n.text.slice(0, 60)}`, n.text, state.companions, [chosen.id])
   );
   if (notes.length > 0) {
-    const top = notes.sort((a, b) => b.minAffection - a.minAffection).slice(0, 3);
+    // Her dream's messages (data/dreams) come first while they are open; otherwise the closest affection bands.
+    const dream = notes.filter((n) => n.priority);
+    const bands = notes.filter((n) => !n.priority).sort((a, b) => b.minAffection - a.minAffection).slice(0, 3);
+    const top = dream.length && (!bands.length || Math.random() < 0.7) ? dream : bands;
     const note = top[Math.floor(Math.random() * top.length)];
     return {
       companionId: chosen.id,

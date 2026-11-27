@@ -69,3 +69,13 @@ export const HOUSEHOLD_MOMENTS: Record<"likes" | "dislikes" | "neutral", string[
     `You find {principal} and {consort} on the same bench in the garden, reading separate books in companionable silence.`,
   ],
 };
+
+/** The opening of a consort's rite, by how the Principal Consort took it ({principal}, {bride}). Her own vow follows. */
+export const CONSORT_RITE: Record<"bless" | "grudging" | "object", string> = {
+  bless:
+    "A smaller rite than the first, and no less meant: red lanterns on the inner stair, the household gathered close, incense curling up into the cold mountain air. {principal} herself comes forward with the consort's hairpin and sets it into {bride}'s hair, steadying it with two fingers, and murmurs something that makes {bride} laugh and blink hard at once. Then the hall goes quiet, and {bride} turns to you.",
+  grudging:
+    "A smaller rite than the first: red lanterns on the inner stair, the household gathered close. {principal} brings the consort's hairpin as custom asks, and pins it into {bride}'s hair a shade more firmly than custom requires. *Their eyes meet; something is agreed without a word.* Then {principal} steps back to your side, and {bride} turns to you.",
+  object:
+    "A smaller rite than the first: red lanterns on the inner stair, a household that keeps glancing at one empty seat. {principal} has not come. {bride} sets the consort's hairpin in her own hair, lifts her chin as if daring the empty seat to say something, and only her hands give her away. Then she turns to you, and for a moment there is no one else in the hall.",
+};

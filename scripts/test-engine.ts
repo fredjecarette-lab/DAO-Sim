@@ -56,6 +56,9 @@ import { COMPANION_TALKS, REACH_OUTS, loadCompanionTalks } from "../src/data/com
 import { buildBlocker, getNextSteps } from "../src/components/shell/nextStep";
 import { campaignStance } from "../src/data/storyQuests";
 import { WEDDING_LINES } from "../src/data/household";
+import { DREAMS, installDreams } from "../src/data/dreams";
+import { advanceDream, dreamNeed, dreamProgress, dreamReady, nextDreamBeat, tellDream } from "../src/game/dreams";
+import { getDomainCourtByCompanion } from "../src/data/domains";
 import { consortReaction, courtReactions, eligibleBrides, getHousehold, holdWedding, prepare, propose, takeConsort } from "../src/game/household";
 import { REPLY_REACTIONS } from "../src/data/companions/gatheringReactions";
 import { GATHERING_REPLIES } from "../src/data/companions/gatheringLines";
@@ -73,7 +76,7 @@ import { VENTURES } from "../src/data/patronage/ventures";
 import { collectLifeBonuses } from "../src/data/skills/bonuses";
 import { REGION_SPECIALTIES } from "../src/data/regionSpecialties";
 import { gatheringInRegion } from "../src/data/regions";
-import { RESOURCES, SCROLL_RECIPES } from "../src/data/craftingData";
+import { RESOURCES, RESOURCE_LIST, SCROLL_RECIPES } from "../src/data/craftingData";
 import { DISCOVERIES, DISCOVERY_COOLDOWN_MS, markDiscoverySeen, nextDiscovery } from "../src/data/discoveries";
 import { buildLocalGatheringTurn, generateSectPulseEvent } from "../src/data/companionsRoster";
 import type { SectPulseEvent } from "../src/types/game";
@@ -1467,6 +1470,82 @@ test("the household: a Principal Consort's wedding, then consorts with her bless
   assert.deepEqual(getHousehold(s).consorts, ["waner"]);
   assert.ok(["bless", "grudging", "object"].includes(r));
   assert.ok(!eligibleBrides(s).some((c) => c.id === "waner" || c.id === "linyue"));
+});
+
+test("her dream: every dream is whole, and one plays from telling to the celebration", () => {
+  const roster = new Map(fresh().companions.map((c) => [c.id, c]));
+  const ids = Object.keys(DREAMS);
+  assert.equal(ids.length, 31, "all 31 women have a dream");
+  for (const id of ids) {
+    const d = DREAMS[id];
+    const realm = getDomainCourtByCompanion(id);
+    assert.equal(roster.get(id)?.gender, "female", `${id} is a woman of the roster`);
+    assert.equal(d.steps.length, 5, `${id}: five chapters`);
+    assert.deepEqual(d.beats.map((b) => b.stage), [0, 1, 2, 2, 3, 4, 5, 5, 5, 5], `${id}: beats in stage order`);
+    assert.deepEqual(d.beats.filter((b) => b.stage === 5).map((b) => b.daysAfter ?? 0), [0, 3, 7, 14], `${id}: life after the dream`);
+    assert.deepEqual(d.notes.map((n) => n.stage), [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5], `${id}: two notes per stage`);
+    for (const b of d.beats) {
+      assert.equal(b.options.length, 3, `${id} "${b.title}": three replies`);
+      assert.equal(new Set(b.options.map((o) => o.tone)).size, 3, `${id} "${b.title}": three tones`);
+    }
+    const courts = d.steps.filter((x) => x.need.kind === "court").length;
+    if (realm) {
+      assert.equal(courts, 2, `${id}: a sovereign's dream needs her court twice`);
+      assert.equal(d.courtGreetings?.length, 6, `${id}: six court greetings`);
+    } else assert.equal(courts, 0, `${id}: a sect woman has no court`);
+    assert.ok(["qi", "power", "gather"].includes(d.celebration.boon), `${id}: a known boon`);
+    for (let i = 0; i < 5; i++) {
+      const st = d.steps[i];
+      if (st.need.kind === "materials") assert.ok(RESOURCE_LIST.some((r) => r.category === (st.need as { category: string }).category), `${id}: materials exist`);
+    }
+  }
+
+  const play = (id: string) => {
+    let s = fresh();
+    const realm = getDomainCourtByCompanion(id);
+    s.companions = s.companions.map((c) =>
+      c.id === id ? { ...c, recruited: true, affection: 95, trust: 90, completedMilestones: getCompanionMilestones(c).map((m) => m.id) } : c
+    );
+    const her = () => s.companions.find((c) => c.id === id)!;
+    assert.equal(dreamReady(s, her()), false, `${id}: not before her tale is told`);
+    s.storyFlags = [...s.storyFlags, `bond_${id}_complete`];
+    assert.ok(dreamReady(s, her()), `${id}: ready once the tale is told`);
+    let t = 1_000_000;
+    s = tellDream(s, id, t)!;
+    assert.ok(nextDreamBeat(s, her(), new Set(), t), `${id}: a first everyday beat`);
+    const rich = (x: GameState): GameState => ({
+      ...x,
+      stones: 1e12,
+      realmIndex: 13,
+      resources: Object.fromEntries(RESOURCE_LIST.map((r) => [r.key, 9999])) as GameState["resources"],
+      buildings: Object.fromEntries(Object.keys(x.buildings).map((k) => [k, 12])),
+      currentLocationId: realm?.realmId ?? x.currentLocationId,
+    });
+    s = rich(s);
+    assert.ok(dreamNeed(s, id, 0, t)?.ok, `${id}: the first chapter can be done at once`);
+    for (let i = 0; i < 5; i++) {
+      if (i > 0) assert.equal(advanceDream(s, id, t + 3600_000), null, `${id}: chapters are days apart`);
+      t += i > 0 ? 41 * 3600_000 : 0;
+      s = rich(advanceDream(s, id, t)!);
+      assert.equal(dreamProgress(s, id).step, i + 1);
+    }
+    assert.ok(dreamProgress(s, id).done, `${id}: it comes true`);
+    assert.ok(s.storyFlags.includes(`dream_${id}_done`));
+    const before = calculateEconomyRates({ ...s, dreams: {} });
+    const after = calculateEconomyRates(s);
+    const b = DREAMS[id].celebration.boon;
+    if (b === "qi") assert.ok(after.qiPerSec > before.qiPerSec, `${id}: the gift raises Qi`);
+    if (b === "power") assert.ok(after.playerPower > before.playerPower, `${id}: the gift raises Power`);
+    const done = new Set(DREAMS[id].beats.slice(0, 7).map((_, k) => `${id}_dream_b${k}`));
+    assert.equal(nextDreamBeat(s, her(), done, t + 3600_000), null, `${id}: the next beat waits three days`);
+    assert.ok(nextDreamBeat(s, her(), done, t + 4 * 86400_000), `${id}: ...and then comes`);
+  };
+  play(ids.find((id) => !getDomainCourtByCompanion(id))!);
+  play(ids.find((id) => getDomainCourtByCompanion(id))!);
+
+  installDreams();
+  const someId = ids[0];
+  assert.ok((REACH_OUTS[someId] ?? []).some((n) => n.priority && n.flag === `dream_${someId}_told`), "her messages follow the dream");
 });
 
 test("the ending leads to the epilogue", () => {

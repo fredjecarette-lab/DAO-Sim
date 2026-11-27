@@ -458,6 +458,38 @@ export const DREAMS_G: Record<string, Dream> = {
       "“The aunties have a new name for me, husband.” *She pours.* “Not ‘the poor widow’. ‘That woman’. As in ‘Did you hear what that woman did now?’” *She looks delighted.* “Two hundred years to earn it. Sit, and help me keep it.”",
       "*She meets you halfway down the grove path, which she never used to do, and Song Heng's bamboo leans aside to let you both through.* “Mm. Even the arrays like you.” *She tucks her arm into yours.* “Come home, husband. The tea's steeping, and so am I.”",
     ],
+    homeNotes: [
+      {
+        stage: 0,
+        text: "*A note tucked under your teacup, in the Matron's unhurried hand:* “I've written to Lu about the festival, young man, and he's written back eleven reasons it can't be done. I'd like to tell the villages myself, at the Sunken Spring, with you beside me. Pack something you don't mind getting muddy.”",
+        thought: "I could tell them by letter. But a widow who sends her good news on paper isn't living loudly. She's hiding behind it.",
+      },
+      {
+        stage: 1,
+        text: "*A note left on your herb terrace, weighted with a trowel:* “Lu writes that the villages bring him their bitter water in jars, as if he could cure it by looking; herbs can. Mm. I've marked the hardiest rows on your terraces, husband, and if you ask nicely I won't dig them up myself.”",
+        thought: "His herb terrace is beautifully kept. It would be a shame to ruin it. I'm going to anyway, and he's going to help.",
+      },
+      {
+        stage: 2,
+        text: "*A note folded into your robe, smelling of mud and tea:* “The herb rings have taken, Lu writes, and the shallow springs taste of medicine instead of grief. The deep ones want something stronger to push against. Your Spirit Vein hums under my feet every night here; raise it, and my springs will lean on it from all this way off.”",
+        thought: "I lie awake listening to his mountain breathe. It's a deep, steady sound. My springs would like it. So do I.",
+      },
+      {
+        stage: 3,
+        text: "*A note under your teacup, the brush as unhurried as ever:* “Three deep springs are running, Lu says, and only the oldest is left, in Song Heng's grove. It won't answer to herbs or veins, only to patience and company. I'd like to go down and sit beside it for nine days, and I'd like you to come and be bored with me.”",
+        thought: "That grove. Of course it's that grove. I can go back to it now, if he walks in beside me.",
+      },
+      {
+        stage: 4,
+        text: "*A note pinned to your door with a thread of red silk:* “The aunties write that my festival dress is sewn, and it's red, and I'm not permitted to argue. The festival eve is coming, husband. Tell your elders you'll be away, and tell them it's my fault; I'd like the credit.”",
+        thought: "Red, at my age, in front of every village. I tried it on in his mirror to be sure. I'm sure.",
+      },
+      {
+        stage: 5,
+        text: "*A note left beside two cups, one already poured:* “Lu writes that the apprentices taste the springs every morning now, and argue, and nobody needs me. A woman came all the way from the Jade Metropolis to ask when the next festival is. Mm. Next year, husband, and drink your tea before it steeps too long.”",
+        thought: "The springs don't need me. He does, every morning, before his tea goes bitter. That's a much better reason to get up.",
+      },
+    ],
   },
 
   // =============================================================================================
@@ -915,6 +947,38 @@ export const DREAMS_G: Record<string, Dream> = {
       "*She meets you in the snow garden by the three unmarked stones, and does not mention them.* “I come here less,” *she says.* “There is more to do in the living parts of the kingdom.” *She takes your arm.* “Most of it involves you.”",
       "“Ten years no one touched Our hands.” *She holds them out, bare, before the whole Snow Guard.* “Now you have warmed them in front of the court so often that the ministers have stopped fainting. It is a great loss to Us.” *A pause.* “Do it again.”",
     ],
+    homeNotes: [
+      {
+        stage: 0,
+        text: "*A note in a stiff, perfect court hand, left folded on your pillow:* “We have drafted the proclamation of the hearths eleven times at your desk. It must be spoken from the Frost Crown, before the silent court, with you at Our right hand, so We will ride north for the next audience. That is all.”",
+        thought: "A proclamation read by a rider is a rumour. Read by the Queen, with him beside her, it is law.",
+      },
+      {
+        stage: 1,
+        text: "*A note left by the hearth in your rooms, beside a split log:* “Glacier Quartermaster Han writes that Frostveil's pines are glass to the heart and will not burn through a night. Yours burn very well; We have been testing them. The holds need southern timber, Sovereign, a great deal of it.”",
+        thought: "I have sat by his fire every evening for a month and called it research. It is research. It is also the warmest I have ever been.",
+      },
+      {
+        stage: 2,
+        text: "*A note sealed in frost-blue wax, slipped under your door:* “Two hundred holds have fuel, Han writes; the rest must wait for the hearth-array, and the array needs two of matched strength. Go into seclusion, husband. We will keep the door, and We will not knock.”",
+        thought: "I will knock. Once, at midnight, very softly, only to hear him answer.",
+      },
+      {
+        stage: 3,
+        text: "*A note in frost-blue ink, left on your forge bench:* “Nine hundred starsteel braziers, one to catch the warmth in every hold. Your forge burns hotter than Ours. We have told your forge-master so Ourselves, and he has gone quite pale.”",
+        thought: "I only looked at him. In Frostveil that is considered courteous. Here, apparently, it is alarming.",
+      },
+      {
+        stage: 4,
+        text: "*A note sealed in frost-blue wax, the seal pressed twice:* “The holds are sending petitioners to the citadel, the first of Our reign, and Captain Ruan writes that they do not mean to complain. We do not know what else petitioners do. Take Us north to receive them; I would like you to see it.”",
+        thought: "Petitioners who do not complain. I do not know how to receive gratitude. He does. I will watch him, and learn.",
+      },
+      {
+        stage: 5,
+        text: "*A note tucked under your teacup, a tuft of grey wool caught in the fold:* “A letter from the holds: on the longest night every chimney in Frostveil smoked, and an elder counted them from the citadel wall and found none missing. We read it here, by your fire, and did not need to count. That is all.”",
+        thought: "That is not all. I wept on his sleeve, and he pretended to be asleep so that I could.",
+      },
+    ],
   },
 
   // =============================================================================================
@@ -1371,6 +1435,38 @@ export const DREAMS_G: Record<string, Dream> = {
       "*She's sitting on an upturned shield outside the war tent with the widows' ledger open on one knee, copying slowly, and she doesn't stop when you sit beside her.* “You read the hard ones.” *She leans her shoulder into yours.* “Then the tiger pelt. Then the rest of the day. All of it's yours.”",
       "*Twelve banners crack in the hot wind as she strides out across the glass in her red undershirt and half her armour.* “You're late. I was going to conquer something without you.” *She hauls you in by the collar and kisses you hard.* “Didn't. Saved it for you.”",
       "*She's teaching a camp child to arm-wrestle on the map table when you come in, and cheating, and the child is cheating back.* “Husband! Look! She hooked my stool!” *The War-Queen of the Twelve Banners has never looked prouder.* “Tomorrow's war is cancelled. I'm busy.”",
+    ],
+    homeNotes: [
+      {
+        stage: 0,
+        text: "*A note on rough camp paper, stuck to your door with a knife:* “Wrote a charter for a town. Four nights at your desk, all your ink. Now it's got to be read to the banners in the war tent, villain, and the long words are yours, so pack.”",
+        thought: "Banners don't take orders from riders. They take them from me, standing in front of them. And him, reading.",
+      },
+      {
+        stage: 1,
+        text: "*A note scrawled on the back of a requisition slip, sealed with a red thumbprint:* “Captain Bao writes the banners said yes and the Gold Crows already regret laughing. Now iron, villain: spirit iron or jade ore, a mountain of it. You've got a mountain; I checked.”",
+        thought: "I've walked every slope of his mountain looking for ore. Told his disciples it was a patrol. They saluted.",
+      },
+      {
+        stage: 2,
+        text: "*A note left on your training post, weighted with a rock:* “Twelve crooked furrows on the ash, Bao says, but masons won't come for glory and seed won't grow on threats. I need spirit stones. This is me asking nicely.”",
+        thought: "Asking. Me. In writing. Left it on a post so I didn't have to watch him read it.",
+      },
+      {
+        stage: 3,
+        text: "*A note in crooked characters, the quartermaster's corrections crossed out:* “Twelve houses for twelve widows, Bao writes, and forty brats on benches with no books. Your Scripture Tower's copyists sit about all day, so make them copy small words. Not too small; I'm learning off them too.”",
+        thought: "Forty brats learning their letters, and one War-Queen at the back. Nobody needs to know I've been practising on his scrap paper.",
+      },
+      {
+        stage: 4,
+        text: "*A note in huge, careful characters, pinned to your pillow:* “First baby in the new town's due next month, third house on the widows' street. Take me back to the Wastes for it, villain. I'm not pacing alone, and I'm not pacing your floors, they're too polished.”",
+        thought: "Seen a thousand men die and I'm frightened of a baby. Need him there. Need the black glass under my boots too.",
+      },
+      {
+        stage: 5,
+        text: "*A note in small, straight characters, every stroke correct, tucked under your teacup:* “Bao writes Fengtian outvoted me again, and I wasn't even there to lose: four new names in the red ledger this season, none in the old one. Wrote this with no help. Count the mistakes, ha.”",
+        thought: "Outvoted from a mountain away. My town doesn't need its War-Queen. Best thing I ever built.",
+      },
     ],
   },
 };

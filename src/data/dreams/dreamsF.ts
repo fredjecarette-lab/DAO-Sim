@@ -424,6 +424,38 @@ export const DREAMS_F: Record<string, Dream> = {
       "*She is asleep on the pavilion cushions in the middle of the afternoon, a petition scroll open on her chest, and wakes only when you sit beside her.* “Oh. You are here.” *A slow, unembarrassed smile.* “Do not tell anyone. Actually, tell everyone. I like being caught.”",
       "“Husband.” *She steps into your arms on the top terrace in full view of the valley.* “When I was alone up here, I watched the road. Now I watch the road for you.” *Her mist closes around you both.* “It is a much better use of a guardian.”",
     ],
+    homeNotes: [
+      {
+        stage: 0,
+        text: "*A note tucked under your teacup, in her careful hand:* I have written to the terrace families that their guardian means to walk down the stair, family by family, and bring her lord. Granny Wen has already replied that she will boil eggs. We must go to Azure Mist soon, Sect Master, before she boils them all.",
+        thought: "I live on his mountain now and still I wrote ‘their guardian’. The valley does not stop being mine because I sleep somewhere else.",
+      },
+      {
+        stage: 1,
+        text: "*A note folded around a chip of spirit quartz, left on your desk:* Elder Sister Qing writes that every family keeps asking when the lamps will come. I cut a heart from the quartz on your windowsill to practise, and it leans towards your chair. I will need a great many more stones, and I am not blaming the quartz.",
+        thought: "I set the practice lamp on the far side of the room. By evening it had drifted to the edge nearest him. I have stopped pretending to be surprised.",
+      },
+      {
+        stage: 2,
+        text: "*A sheet of paper left on your pillow, half its characters struck out:* The lamps are lit in the valley, Elder Sister Qing writes, and every one of them leans north, as if looking for me. Now I am writing the mist-step for farmers and children, and your Archive Pavilion is so quiet that I may simply move in.",
+        thought: "A hundred and eight lamps leaning towards a mountain I can see from my window. The valley misses me. I find I can bear it, which is new.",
+      },
+      {
+        stage: 3,
+        text: "*A note left beside your meditation cushion:* A grandmother on the forty-second terrace has made her first mist, Sect Master; the whole valley wrote to tell me, in eleven different hands. The ward must root through you now, and a hundred and eight hearts are heavy; go and grow stronger, and I will bring tea to your door and pretend I was passing.",
+        thought: "Eleven letters about one dropped ladle. I have read them all twice and laughed at every one. I was never told the valley could be funny.",
+      },
+      {
+        stage: 4,
+        text: "*A note in frost-blue ink, tucked into your sleeve:* At the new moon the valley holds the mist without me for one whole night. I should like to spend it at the valley mouth with you, and I should like you to hold my hand when it reaches for the mist, because it will reach. Please plan the journey.",
+        thought: "I could feel the valley from here if I tried. I am trying very hard not to try. He will have to hold that hand too.",
+      },
+      {
+        stage: 5,
+        text: "*A note on your teacup, wrapped around a pressed blue lotus:* Elder Sister Qing writes that the lamps were lit again last night, from the bottom terrace up, and no one looked to the top at all. I slept through it here, beside you, and did not wake once. Shall we go down for the next festival, husband, as guests?",
+        thought: "Guests in my own valley. A century ago that would have broken my heart. This morning it made me laugh into my pillow.",
+      },
+    ],
   },
 
   /* ================================================================ Demoness Chi Lian · Crimson Lotus Gorge */
@@ -847,6 +879,38 @@ export const DREAMS_F: Record<string, Dream> = {
       "*She doesn't look up from the cup she is turning in her fingers, but her other hand reaches out without looking and finds yours.* “The old foreman's lungs were bad again this week. I sent him to soak in my own spring, and the court gossiped for two days.” *Her grip tightens.* “Don't say anything. Just sit here and be home.”",
       "“Husband.” *She drapes herself across your chest the moment you wade in and sighs into your neck.* “Three hundred years I made everyone come to me. Now I count the days until you do.” *A bite at your jaw, not gentle.* “Don't tell a soul.”",
     ],
+    homeNotes: [
+      {
+        stage: 0,
+        text: "*A note pinned under your wine cup with a red lotus hairpin:* I haven't told the Gorge yet, boy, and I'm not doing it by letter like a coward: we're going down, and you're getting into the throne spring beside me when I say it. Pack light; you won't be wearing much.",
+        thought: "Hong could read it aloud for me. I want to see their faces. And I want his hand under the water when I do.",
+      },
+      {
+        stage: 1,
+        text: "*A note left on the rim of the bathhouse spring, a little damp:* Captain Hong writes that half the court thinks I've gone mad and the foremen want cold iron and cinnabar for the channels under the scar. They're right on both counts. Bring me ore, darling, the kind the earth-fire can't eat.",
+        thought: "Mad. Of course I'm mad. I've been mad since I followed him up a mountain. The Gorge may as well get some use out of it.",
+      },
+      {
+        stage: 2,
+        text: "*A note slid under your study door, the brush suspiciously neat:* I've sent six invitations to the rim sects with no threats folded inside. Now I wait, a month's ride from the post, and if you don't come and distract me I'll start writing threats after all.",
+        thought: "I've opened every letter from the Gorge before I'd finished breaking the seal. None from the sects yet. He's very good at distracting. I'll need all of it.",
+      },
+      {
+        stage: 3,
+        text: "*A note tucked into your sleeve, smelling of incense:* All six said yes, boy, all six, and Hong writes that the guards are frightened because the Gorge is smiling and I'm not there to explain it. The vein under the scar won't open for anyone weaker than the sky, so go and grow; I'll keep your bath warm.",
+        thought: "All six, and I wasn't even there to glare at them. They said yes to the Gorge. Not to fear of me. I had a little cry in his bath about it.",
+      },
+      {
+        stage: 4,
+        text: "*A note on your pillow, the paper torn where the brush pressed:* The channels are dug and the new spring is filling, Hong writes, and all that's left is a door in my palace I haven't opened in three hundred years. Take me down there soon. Don't make me ask twice.",
+        thought: "Asking once is hard enough. I've written it on paper so I can't take it back.",
+      },
+      {
+        stage: 5,
+        text: "*A note on red paper, warm as if she had carried it close:* The Gorge writes that a girl who ran off to the Willow Knife came home last week, and the priestess let her into the Spring of Return first, by my rule. I'm up here on your mountain and they're keeping my rule without me. Take me down for the next moonless night, husband; I want to point at the sky.",
+        thought: "My rule, kept without me. Every Chi woman leaves. Now every one of them has somewhere to come back to, and so do I.",
+      },
+    ],
   },
 
   /* ================================================================ Princess Feng Zhi · Jade Merchant Metropolis */
@@ -1269,6 +1333,38 @@ export const DREAMS_F: Record<string, Dream> = {
       "“The guilds have begun asking whether the Lord Protector will attend their meetings.” *She sets down a stone with a click.* “We told them you have more important business.” *A cool glance, warming.* “We meant Us.”",
       "*Her golden hairpin lies on the star maps beside the board. She has not put it back. She simply looks at you, and waits, and when you pick it up she bows her head so you can set it in her hair.* “There,” *she says softly.* “Now I am properly dressed for a husband.”",
       "“It is decreed,” *she murmurs as you reach the top of the ninety-nine stairs,* “that the Lord Protector will not leave this spire before dawn.” *She takes your hand.* “That was a joke. Mostly.” *Then, in the softest 'I':* “Stay.”",
+    ],
+    homeNotes: [
+      {
+        stage: 0,
+        text: "*A note on jade paper, left on the weiqi board in your study, sealed with her thumb:* We have written the first article nine times at your desk, where no guild-master can watch Us cross things out. The city must hear it from Our own mouth, on Our own ninety-nine stairs. When you can spare a fortnight, We are going down to frighten them, and you are coming.",
+        thought: "I rule it by letter, and letters govern well enough. They do not frighten. For that the guilds must see my face, and his beside it.",
+      },
+      {
+        stage: 1,
+        text: "*A note on jade paper, slipped beneath your inkstone:* Stewardess Ling writes that the guilds have stopped laughing and started asking for copies. Every ward must hold the draft in its own hand, and Our scribes are slow; your Scribe Workshop is not. We would be grateful; I would be more than grateful.",
+        thought: "‘We’ for the request, ‘I’ for the gratitude. He'll notice which is which. He always does.",
+      },
+      {
+        stage: 2,
+        text: "*A note on jade paper with a scrap of margin folded inside:* Ling forwards a thousand notes from the wards; the Lower Ward wants drains, spelled four ways, and a boy wrote ‘What if the Princess is wrong?’, which We have made Article Nine. Now the physicians' halls, Sovereign. A clause without a treasury is a poem.",
+        thought: "I read all thousand by his lamp until the fourth hour. He woke once, saw me smiling at a misspelling, and went back to sleep. That is a husband.",
+      },
+      {
+        stage: 3,
+        text: "*A note on plain grey paper, without a seal, left on your pillow:* Ling writes that the first physician's hall is open, and a coughing boy was seen at once and paid nothing. I read it at your window and had to sit down. The stele wants a treasure for every ward next; help me find the brightest for the Lower Ward.",
+        thought: "No seal. I wrote it as myself, from his mountain, about my mother's city. She would have liked him.",
+      },
+      {
+        stage: 4,
+        text: "*A note on jade paper, the seal pressed twice:* The wards vote at the new moon, and by Our own charter We may not lift a finger that night. We could stay here and learn the result by letter, like a sensible queen. Take Us down to the spire instead, Sovereign, and hold Our hands.",
+        thought: "Sensible would be to stay away. I have been sensible my whole life. I want to be there, and I want him holding my hands so I keep them still.",
+      },
+      {
+        stage: 5,
+        text: "*A note on jade paper, signed with a single character and tucked into your sleeve:* A courier from Ling: the council keeps a chair empty for Us at every session, whether We sit in it or not, and the Lower Ward has petitioned for cats. My city governs itself without me better than I ever governed it from the spire. Come and lose a game to me, husband; I have time now.",
+        thought: "An empty chair that is still mine. They chose me, and then they let me go. No throne ever gave me that.",
+      },
     ],
   },
 };

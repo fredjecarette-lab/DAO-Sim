@@ -7,6 +7,8 @@
 
 import fs from "node:fs";
 import path from "node:path";
+// The game data first: the roster and the dreams reach it through a cycle that only resolves in this order.
+import "../src/data/gameData";
 import { createFullCompanionRoster } from "../src/data/companionsRoster";
 import { getCompanionMilestones } from "../src/data/guidedDialogue";
 import { JOINT_SCENES } from "../src/data/companions/jointScenes";

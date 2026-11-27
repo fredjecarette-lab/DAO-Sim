@@ -48,7 +48,7 @@ export const DREAMS_C: Record<string, Dream> = {
     celebration: {
       title: "The Naming on the Ledge",
       scene:
-        "*Dawn, late in the winter, and every one of the nine plum saplings on the ledge has bloomed at once, white and pink against the bare rock. Half the sect has climbed the goat-path to see it: Shadow Hall watchers in black, the cook with a basket of buns, disciples crowded along the new railing.* *The nine children stand before their trees. They do not stand in a line.* *Hua Qian holds the scorched page from the ashes. She reads the first number aloud, then tears it from the page and drops it into a brazier at her feet.* “Sixty-Three.” *The eldest boy steps forward.* “Qingshan. Green Mountain. Doesn't move. Doesn't fall.” *He touches his sapling and says the name back to her, twice, as if he is afraid it will be taken.* *Seventy becomes Wanxia, Evening Clouds. Seventy-Four becomes Zhiyuan. Number by number the page grows smaller and the brazier brighter, until there is one scrap left.* “Eighty-Eight.” *The smallest girl walks up with her chipped cup still in her hand.* “Chuyue. First Moon.” *Hua Qian's voice goes very quiet.* “Moon over the roof. The night I didn't kill him.” *Chuyue looks at her for a long time.* “What's yours? Your family name?” *“Don't have one.”* *The children confer in whispers. Then Qingshan speaks for all of them.* “Then we're Hua. All of us. You're first.” *For the first time in front of anyone, Hua Qian pulls her mask all the way down. She doesn't speak. She can't. She looks for you over the children's heads and finds you already there, and the last scrap of the stock book burns away with nobody watching it.*",
+        "*Dawn, late in the winter, and every one of the nine plum saplings on the ledge has bloomed at once, white and pink against the bare rock. Half the sect has climbed the goat-path to see it: Shadow Hall watchers in black, the cook with a basket of buns, disciples crowded along the new railing.* *The nine children stand before their trees. They do not stand in a line.* *Hua Qian holds the scorched page from the ashes. She reads the first number aloud, then tears it from the page and drops it into a brazier at her feet.* “Sixty-Three.” *The eldest boy steps forward.* “Qingshan. Green Mountain. Doesn't move. Doesn't fall.” *He touches his sapling and says the name back to her, twice, as if he is afraid it will be taken.* *Seventy becomes Wanxia, Evening Clouds. Seventy-Four becomes Zhiyuan. Number by number the page grows smaller and the brazier brighter, until there is one scrap left.* “Eighty-Eight.” *The smallest girl walks up with her chipped cup still in her hand.* “Chuyue. First Moon.” *Hua Qian's voice goes very quiet.* “Moon over the roof. The night I didn't kill him.” *Chuyue looks at her for a long time.* “What's yours? Your family name?” *Hua Qian shakes her head.* “Don't have one.” *The children confer in whispers. Then Qingshan speaks for all of them.* “Then we're Hua. All of us. You're first.” *For the first time in front of anyone, Hua Qian pulls her mask all the way down. She doesn't speak. She can't. She looks for you over the children's heads and finds you already there, and the last scrap of the stock book burns away with nobody watching it.*",
       glyph: "名",
       boon: "power",
       boonLabel: "The Plum Ledge watch",
@@ -60,7 +60,7 @@ export const DREAMS_C: Record<string, Dream> = {
         stage: 0,
         title: "Names Out Loud",
         scene:
-          "*You find her on the roof with a borrowed book of poems open on her knee, reading under her breath and frowning.* “Most of them are flowers.” *She snaps the book shut.* “Too soft? Children from the yard. Flowers.” *She looks at you sideways.* “You pick names well. Picked mine back to me. Every night.”",
+          "*You find her on the roof with a borrowed book of poems open on her knee, reading under her breath and frowning.* “Most of them are flowers.” *She snaps the book shut.* “Too soft? Children from the yard. Flowers.” *She looks at you sideways.* “You say mine right. Every time. Nobody did, before.”",
         options: [
           {
             tone: "noble",
@@ -147,14 +147,14 @@ export const DREAMS_C: Record<string, Dream> = {
         stage: 2,
         title: "Her Seat at Tea",
         scene:
-          "*At the evening tea Chuyue, the smallest, the one who was Eighty-Eight, has climbed into your lap and fallen asleep there with a bun in her fist. Hua Qian sits across the table with her arms folded.* “My seat.” *Flat.* “Was my seat. Your knee.” *She glares at the sleeping child, who is seven.* “Usurper.”",
+          "*At the evening tea Eighty-Eight, the smallest, has climbed into your lap and fallen asleep there with a bun in her fist. Hua Qian sits across the table with her arms folded.* “My seat.” *Flat.* “Was my seat. Your knee.” *She glares at the sleeping child, who is seven.* “Usurper.”",
         options: [
           {
             tone: "charm",
             label: "Offer her the other knee",
             prompt: "I have two knees. The other one's been waiting all evening.",
-            reply: "*She looks at the other knee. Looks at you. Looks at the sleeping child.* “...Fair.” *She comes around the table and sits, very carefully, so as not to wake Chuyue, and leans her head on your shoulder.* “Still my seat,” *she mutters.* “She's borrowing.”",
-            thought: "Jealous of a seven-year-old. Over a knee. Shen Lian would laugh. Don't care. Good knee.",
+            reply: "*She looks at the other knee. Looks at you. Looks at the sleeping child.* “...Fair.” *She comes around the table and sits, very carefully, so as not to wake the child, and leans her head on your shoulder.* “Still my seat,” *she mutters.* “She's borrowing.”",
+            thought: "Jealous of a seven-year-old. Over a knee. Whole mountain would laugh. Don't care. Good knee.",
           },
           {
             tone: "noble",
@@ -219,7 +219,7 @@ export const DREAMS_C: Record<string, Dream> = {
             tone: "noble",
             label: "Point out the children learned to eat from her",
             prompt: "Look who they're carrying hers to. They're saving yours for last.",
-            reply: "*She looks. Chuyue is quietly filling her pockets from the burnt tray, the way children hide the food that matters most.* *Hua Qian's face does something complicated.* “...Saving mine.” *She turns back to the oven.* “Next batch. Rounder. For them.”",
+            reply: "*She looks. Eighty-Eight is quietly filling her pockets from the burnt tray, the way children hide the food that matters most.* *Hua Qian's face does something complicated.* “...Saving mine.” *She turns back to the oven.* “Next batch. Rounder. For them.”",
             thought: "They save mine. Like the yard taught: hide the food you love. They love mine. Burnt. Still.",
           },
           {
@@ -274,7 +274,7 @@ export const DREAMS_C: Record<string, Dream> = {
             label: "Tell her she can have both",
             prompt: "You can be both. Hua for them, {surname} for me. Nobody's counting.",
             reply: "*She tries it under her breath, as if testing an edge.* “{surname} Hua Qian.” *Then again, slower.* *Her ears are pink.* “Long.” *She leans down and kisses you on the forehead.* “Keeping it. Both. Greedy.”",
-            thought: "Two family names. Had none for twenty-eight years. Now I'm rich. Don't tell the Vault woman.",
+            thought: "Two family names. Had none for twenty-eight years. Now I'm rich.",
           },
           {
             tone: "charm",

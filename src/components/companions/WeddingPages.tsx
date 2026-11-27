@@ -1,0 +1,94 @@
+// A bride's great moments as full-screen pages over the phone's top bar: one painting per page (weddingArt), the
+// prose beneath, and a button to turn to the next. Shared by the household wedding and the realm sovereigns' pact
+// and wedding (DomainCourtPanel).
+import React, { useState } from "react";
+import type { Companion } from "../../types/game";
+import { ParchmentDialog } from "../cultivate/ParchmentDialog";
+import { Button, Seal } from "../ui";
+import { sceneText } from "../ui/SceneText";
+import { DaoImg } from "../DaoImg";
+import { weddingArt, type WeddingStage } from "./weddingArt";
+
+export interface WeddingPage {
+  title: string;
+  stage: WeddingStage;
+  text: string;
+}
+
+export const WeddingProse: React.FC<{ text: string }> = ({ text }) => (
+  <div className="space-y-2.5">
+    {text.split(/\n\n+/).map((p, i) => (
+      <p key={i} className="text-[14px] leading-relaxed text-ink">
+        {sceneText(p, "text-ink-3")}
+      </p>
+    ))}
+  </div>
+);
+
+/** The full-screen frame: the painting for `stage` on top, `children` beneath, `footer` pinned. */
+export const WeddingFrame: React.FC<{
+  c: Companion;
+  stage: WeddingStage;
+  title: string;
+  onClose: () => void;
+  footer?: React.ReactNode;
+  children: React.ReactNode;
+}> = ({ c, stage, title, onClose, footer, children }) => (
+  <ParchmentDialog
+    open
+    onClose={onClose}
+    fullscreen
+    z={60}
+    bare
+    title={title}
+    hero={
+      <div className="relative h-[calc(46dvh+var(--hero-top,0px))] w-full overflow-hidden bg-[#17181d]">
+        <DaoImg key={stage} src={weddingArt(c.id, stage, c.portraitUrl) ?? c.portraitUrl} alt={c.name} className="h-full w-full object-cover object-top" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#14151a]/90 via-transparent to-[#14151a]/40" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end gap-2.5 px-4 pb-3">
+          <Seal glyph={stage === "proposal" ? "緣" : "囍"} tone="vermilion" size={36} />
+          <h2 className="font-heading text-[22px] leading-tight text-[#fbfaf6]">{title}</h2>
+        </div>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close"
+          className="pressable absolute right-2 top-[calc(var(--hero-top,0px)+8px)] grid h-11 w-11 place-items-center rounded-lg bg-[#14151a]/80 text-[#f1eee6]"
+        >
+          ✕
+        </button>
+      </div>
+    }
+    footer={footer}
+  >
+    {children}
+  </ParchmentDialog>
+);
+
+/** Several pages in a row; the last button closes. */
+export const WeddingPages: React.FC<{ c: Companion; pages: WeddingPage[]; onClose: () => void; doneLabel?: string }> = ({
+  c,
+  pages,
+  onClose,
+  doneLabel = "Begin your life together",
+}) => {
+  const [i, setI] = useState(0);
+  const page = pages[Math.min(i, pages.length - 1)];
+  if (!page) return null;
+  const last = i >= pages.length - 1;
+  return (
+    <WeddingFrame
+      c={c}
+      stage={page.stage}
+      title={page.title}
+      onClose={onClose}
+      footer={
+        <Button variant="gold" fx={last ? "shimmer" : undefined} block onClick={() => (last ? onClose() : setI(i + 1))}>
+          {last ? doneLabel : pages[i + 1].title}
+        </Button>
+      }
+    >
+      <WeddingProse key={i} text={page.text} />
+    </WeddingFrame>
+  );
+};

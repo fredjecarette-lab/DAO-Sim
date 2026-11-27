@@ -30,7 +30,7 @@ export const DREAMS_G: Record<string, Dream> = {
       },
       {
         title: "A Vein to Lean On",
-        ask: "The deep springs need a stronger vein to push against. Raise Cloudpeak's Spirit Vein, and the Spring Heart can lean on it.",
+        ask: "The deep springs need a stronger vein to push against. Raise Cloudpeak's Spirit Vein; the Spring Heart will lean on it.",
         need: { kind: "building", id: "spirit_vein" },
         scene:
           "*Beneath the Sunken Spring Pavilion the Spring Heart beats in its cradle of living stone, slower than it should, like an old woman climbing stairs.* *Xuan Ji kneels beside it with her palms flat on the rock.* “Two hundred years it has pushed water uphill alone,” *she says.* “Tonight it has something to lean on.” *Far to the north Cloudpeak's Spirit Vein answers, and you feel it through the soles of your feet: a long, deep pull, like a breath drawn by a mountain.* *The Spring Heart flares green. Somewhere above, in the groves, three of the deepest springs cough, gurgle and begin to run.* *The Matron does not get up at once. When she does, she sways, and you catch her elbow, and for once she does not tell you she isn't fragile.* “Mm. That was heavier than it looked.” *She leans on you all the way up the steps.* “Two old veins holding each other up. Don't you dare say anything, young man.” *You don't. At the top she says it for you.* “It's rather romantic.”",
@@ -457,6 +457,463 @@ export const DREAMS_G: Record<string, Dream> = {
       "*The petitioners on the pavilion steps rise and bow to you all together, and the Matron looks enormously pleased with herself.* “I've told them the lord of the springs hears petitions after tea.” *Mm.* “And after me. Tea first, husband. Then me. Then them.”",
       "“The aunties have a new name for me, husband.” *She pours.* “Not ‘the poor widow’. ‘That woman’. As in ‘Did you hear what that woman did now?’” *She looks delighted.* “Two hundred years to earn it. Sit, and help me keep it.”",
       "*She meets you halfway down the grove path, which she never used to do, and Song Heng's bamboo leans aside to let you both through.* “Mm. Even the arrays like you.” *She tucks her arm into yours.* “Come home, husband. The tea's steeping, and so am I.”",
+    ],
+  },
+
+  // =============================================================================================
+  // QUEEN LENG SHUANG: formal, spare, glacial; royal “We”, dropping to “I” when something gets through;
+  // “That is all.”; “Kneel…” stopped short. Her tale ended by the hearth, warm hands, “I chose.”
+  // Her dream: a hearth in every hold of Frostveil, so no one freezes alone as she once did.
+  // =============================================================================================
+  lengshuang: {
+    title: "A Hearth in Every Hold",
+    goal: "To light a hearth in every hold of Frostveil, so that no one in her kingdom ever again freezes alone, as she once did.",
+    opening:
+      "*Three nights after the rite, the Queen takes you up to the highest battlement of the Frozen Citadel with her hands bare, and points out across the glacier.* *Scattered over the white for a hundred li lie the highland holds: stone huts, and a thread of smoke from perhaps one in ten.* “Every winter We lose a hold or two. A family runs out of fuel in the ninth snowfall, and is found in spring.” *Her breath falls as crystals.* “For ten years I sat beside the one warm hearth in this citadel and told no one it was there.” *She turns her hand over in the starlight: warm, alive.* “No more. We will light a hearth in every hold of Frostveil. It will take years.” *A pause, and then the ‘I’:* “I would like you beside me for all of it. That is all.” *It is not all. Her fingers have found yours.*",
+    steps: [
+      {
+        title: "Before the Silent Court",
+        ask: "Stand at Our right hand when We tell the court where the starsteel tithe goes now. They will not argue with two of Us.",
+        need: { kind: "court" },
+        scene:
+          "*The court of Frostveil assembles in perfect silence, as it has for ten years. The Queen sits the ice throne; you stand at its right hand, where no one has ever stood.* “The starsteel tithe,” *she says,* “goes to hearths. Not walls. Fuel for every hold, a brazier for every hearth, an array beneath this citadel to carry warmth along the glacier veins.” *The Minister of the Treasury, who has not spoken out of turn in a decade, does so now.* “Majesty, the star-beasts...” *Frost begins to creep from her boots. Then she glances at you, and it stops.* “The star-beasts kill a few of Our people each winter,” *she says.* “The cold kills more. I know. I have been cold.” *The ‘I’ drops into the throne room like a stone into a still lake.* *Snow Guard Captain Ruan, of the old highland clans, is the first to kneel. Then the treasury minister, slowly. Then all of them.* *Afterwards, in the warm room, she sits down very suddenly.* “I said ‘I’ before the court.” *She stares at her hands.* “They did not die of it. Neither did I.”",
+      },
+      {
+        title: "Wood That Burns Long",
+        ask: "Frostveil's pines are glass to the heart. The holds need timber from the south, the kind that burns through a night.",
+        need: { kind: "materials", category: "Timber" },
+        scene:
+          "*The first timber wagons grind up the north pass in a blizzard, and the Queen rides out to meet them at the nearest hold, which no monarch of Frostveil has visited in living memory.* *The hold elder, a woman older than the citadel's oldest minister, does not know where to put herself. The Queen settles that by taking off her gauntlets and kneeling at the cold hearth.* “Show Us how,” *she says.* *The old woman, after a terrified pause, does.* *It takes the Queen of Frostveil four tries to light a fire. You do not help. She would never forgive you.* *On the fourth the kindling catches, and the hut fills with smoke and warmth, and three children who have been hiding behind a curtain creep out to hold their hands to it.* *Leng Shuang watches them with an expression you have seen only once before, by the hearth in the warm room, the morning after the rite.* “Ten years I have only ever made things colder,” *she says quietly on the ride home.* “That was the first fire I have lit in my life.” *A long silence.* “We shall need a great deal more wood.”",
+      },
+      {
+        title: "Matched Strength",
+        ask: "Lighting the hearth-array takes two cultivators of matched strength. Climb higher, Sovereign. We will not do it alone.",
+        need: { kind: "realm" },
+        scene:
+          "*When word of your breakthrough reaches Frostveil, the Queen does not write. She is waiting on the ice terrace of the Frozen Citadel when you arrive, blade drawn.* “Prove it.” *The spar lasts until the terrace is cracked in nine places and you are both breathing hard and laughing, and only one of you will admit to laughing.* *Then she takes you down, deep beneath the throne room, to the array the masons have cut into the glacier's root: rings within rings of starsteel, cold and dark, running out through the ice toward the holds.* *She takes both your hands. It is the rite again, turned outward: her cold and your warmth circling between you, and then, as she lets go of something she has held for ten years, out into the rings.* *The starsteel glows a dull red. Somewhere above, water runs down the citadel walls for the first time in a century.* *She does not let go of your hands.* “It held,” *she says, very low.* “You are strong enough. We are.” *A breath.* “I wanted you to be.”",
+      },
+      {
+        title: "Nine Hundred Braziers",
+        ask: "Every hold needs a starsteel brazier to catch the warmth. Only a forge hotter than Ours can work that much starsteel.",
+        need: { kind: "building", id: "artifact_forge" },
+        scene:
+          "*The braziers come north from Cloudpeak's forge on sledges: nine hundred of them, squat and black and gleaming, each stamped not with the Frost Crown but with the name of the hold it is meant for.* “Our crest would frighten them,” *the Queen says, when Glacier Quartermaster Han asks why.* “Their own name will not.” *She inspects every one. It takes four days. She finds a single flaw in all nine hundred, a hairline crack in the bowl meant for the hold of Three Wolves, and sends it back with a note to your forge that makes the smith go pale and then, oddly, frame it.* *On the fifth day Snow Guard sledges carry them out across the glacier in long lines, and the Queen watches from the battlement until the last line is a smudge on the white.* “I used to watch from here for star-beasts,” *she says.* *Then, without looking at you, she leans her shoulder into yours in full view of the battlement guard.* “This is better. That is all.”",
+      },
+      {
+        title: "Petitioners From the Holds",
+        ask: "The holds are sending petitioners to the citadel for the first time in Our reign. Be at Our side when We receive them.",
+        need: { kind: "court" },
+        scene:
+          "*For the first time in her reign, the petitioners who climb to the Frozen Citadel are not nobles. They are hold elders in patched furs, forty of them, with snow on their boots and their hats in their hands, and they have not come to complain.* *The old woman from the first hold speaks for them. She has brought a gift wrapped in sackcloth: a pair of mittens, grey wool, a little lopsided, knitted by the children of nine hundred holds, one row each.* “For the Queen's hands,” *she says.* “We heard they were cold once.” *The court does not breathe. The Queen looks at the mittens for a very long time. Then she takes off her starsteel gauntlets, both of them, sets them on the arm of the ice throne, and puts on the mittens before her whole court.* “Thank them,” *she says, and her voice is not steady.* “Thank every one of them. That is...” *She stops. She does not say ‘all’.* *Later the elders ask whether the Queen will come out to the holds on the longest night, when every hearth will be lit at once. She looks at you. You nod.* “We will come,” *she says.* “We both will.”",
+      },
+    ],
+    celebration: {
+      title: "The Longest Night of Frostveil",
+      scene:
+        "*On the longest night of the year all of Frostveil waits in the dark.* *The Queen stands on the frozen lake below the citadel, where the stars once wrote her wedding to another man, in white and silver and a pair of lopsided grey mittens. The Snow Guard ring the ice with unlit torches. The star-readers, recalled from the outer passes for one night, stand with their charts rolled under their arms and nothing to read.* *At midnight she pulls off one mitten, kneels and lays her bare palm on the ice, and you lay yours beside it.* *The array beneath the citadel wakes. Warmth runs out along the glacier veins in long red threads, and one by one, then ten by ten, then all at once, nine hundred hearths kindle across the white, until the whole glacier is scattered with light like a second sky laid on the ground.* *The eldest star-reader drops his charts in the snow.* “Majesty,” *he says,* “there are more stars below than above.” *Captain Ruan is weeping openly at his post, and nobody will ever mention it.* *Then the Queen of Frostveil does what no monarch of the domain has done in three hundred years: she rides out into the holds on the longest night, sits on a stool at a hold fire, and eats mutton stew from a wooden bowl with her mittens on, while three children argue over who gets to sit next to her.* *On the ride back, under both skies, she laughs aloud, once, for no reason at all.* “Everyone said I would melt,” *she says.* “I did not melt.” *She looks back at the glittering glacier.* “I lit it.”",
+      glyph: "爐",
+      boon: "qi",
+      boonLabel: "The hearth-array beneath the glacier",
+      painting:
+        "Queen Leng Shuang in white and silver and lopsided grey wool mittens, kneeling beside the Sovereign on a frozen lake at midnight with their bare palms on the ice, as hundreds of hearth-fires kindle across the dark glacier beyond like a second starry sky.",
+    },
+    beats: [
+      {
+        stage: 0,
+        title: "The Map of Holds",
+        scene:
+          "*In the warm room behind the throne the Queen has spread a map of the glacier across the furs, and is marking holds with a fine brush: nine hundred and four of them by her count, each a dot of ink.* *Some dots she rings in red.* “The ones We lost,” *she says, without looking up.* “I know every name.”",
+        options: [
+          {
+            tone: "noble",
+            label: "Kneel and help her mark them",
+            prompt: "Kneel beside her and take up a second brush. Read me the names; I'll mark them.",
+            reply:
+              "*She reads; you mark. It takes until the fire burns low, and she does not once say ‘We’.* *At the end she sits back on her heels and looks at the map, dense with ink.* “Nine hundred and four,” *she says.* “It is not so many, with two.”",
+            thought: "He knelt on my furs and marked my holds as if they were his. They will be. Ours.",
+          },
+          {
+            tone: "charm",
+            label: "Ask which hold she'd visit first",
+            prompt: "If you could ride to one of them tomorrow, which would it be?",
+            reply:
+              "*She considers it with great seriousness, then touches a dot far out on the glacier near the north pass.* “Three Wolves. Their hold elder once sent Us a complaint about the tithe, in verse.” *A pause.* “It was very bad verse. We have kept it ten years.”",
+            thought: "He asked which hold I would visit, as though I could simply go. I can. I keep forgetting that I can.",
+          },
+          {
+            tone: "villain",
+            label: "Point out what warmth will buy her",
+            prompt: "Warm holds don't rebel, Shuang. This will bind the highland clans to the crown for a century.",
+            reply:
+              "*She looks at you a long moment.* “Yes.” *She dips the brush.* “We had thought of that. It is not why We are doing it.” *Another dot.* “But We are not so warm that We cannot see it. That is all.”",
+            thought: "He sees the policy inside the kindness. So do I. I am glad one of us said it aloud.",
+          },
+        ],
+      },
+      {
+        stage: 1,
+        title: "A Page of Crossed-Out Words",
+        scene:
+          "*In her study you find the Queen bent over a proclamation for the holds. Every ‘We’ in it has been crossed out and replaced with ‘I’; then half of those have been crossed out again.* *The page looks like a battlefield.* “Do not laugh,” *she says, without turning.* “I am being very brave.”",
+        options: [
+          {
+            tone: "noble",
+            label: "Tell her both words are hers",
+            prompt: "Write whichever is true. Both of them are you.",
+            reply:
+              "*She sits back.* “Both.” *She looks at the page a long while, then takes a fresh sheet and writes it through once, cleanly: ‘We’ for the crown's decrees, and ‘I’ only once, at the very end: ‘I will come to you.’* “There,” *she says.* “That is the truth.”",
+            thought: "We for the crown, I for the promise. He made it simple. He makes everything simple, and it never is.",
+          },
+          {
+            tone: "charm",
+            label: "Offer to cross out a few",
+            prompt: "Give it here. I'm an expert at crossing out your ‘We’. I've been doing it for months.",
+            reply:
+              "*Frost blooms on the inkstone.* “You have been doing nothing of the sort.” *A pause.* “...You have.” *She hands you the brush with enormous dignity.* “Carry on, then. You are evidently skilled.”",
+            thought: "He has been crossing out my ‘We’ for months, one smile at a time. I am the last to know. Typical.",
+          },
+          {
+            tone: "intimate",
+            label: "Kiss the ink off her fingers",
+            prompt: "Take her hand, black with ink to the knuckle, and kiss the ink away.",
+            reply:
+              "*She goes very still.* “That is ink, Sovereign.” *You agree that it is.* *A long silence.* “...There is more on the other hand,” *she says, holding it out, and does not look at you, and her ears are pink.*",
+            thought: "Ink on his lips now. The proclamation can wait. The whole kingdom can wait.",
+          },
+        ],
+      },
+      {
+        stage: 2,
+        title: "Smoke in Her Hair",
+        scene:
+          "*Back from the first hold, the Queen has refused to let her maids wash her hair.* *She sits by the hearth with it loose about her shoulders, and every so often lifts a strand and breathes in.* “Woodsmoke,” *she says, as if reporting on the border.* “From a hold fire. One that I lit.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Breathe it in with her",
+            prompt: "Bury your face in her hair and breathe it in.",
+            reply:
+              "*She leans back into you at once, as though she has been waiting.* “It smells of the hold,” *she murmurs.* “Of the children. Of three failed tries.” *Her bare hand finds yours.* “I want to smell like this every winter of my life.”",
+            thought: "Smoke, and him. The two warmest things in Frostveil. I shall never wash my hair again. The maids will resign.",
+          },
+          {
+            tone: "charm",
+            label: "Remind her it took four tries",
+            prompt: "It took you four tries, you know.",
+            reply:
+              "*Frost spreads across the hearthstone.* “It took Us three.” *You hold up four fingers.* *A very long silence.* “The first was a rehearsal,” *she says icily, and then the corner of her mouth goes, and goes further, and she has to look into the fire.*",
+            thought: "Four. He counted. Of course he counted. I nearly laughed in front of the hearth guard.",
+          },
+          {
+            tone: "noble",
+            label: "Ask what the hold elder told her",
+            prompt: "What did the old woman say to you at the end, when I was outside with the horses?",
+            reply:
+              "*She is quiet.* “She said her mother told her the queen in the citadel was made of ice and had no hands.” *She turns her bare hands in the firelight.* “I told her that was nearly true, for ten years.” *A pause.* “She gave Us bread.”",
+            thought: "Ice with no hands. That is what my people were told of me. Next winter they will be told something else.",
+          },
+        ],
+      },
+      {
+        stage: 2,
+        title: "Not in This Blizzard",
+        scene:
+          "*A blizzard has shut the north pass, and the Queen is in the courtyard in full furs, ordering the timber sledges loaded anyway.* “Three Wolves has two days' fuel. We will take it Ourselves.” *Frost cracks under her boots when she sees your face.* “Do not tell Us to wait, Sovereign. We have waited ten years.”",
+        options: [
+          {
+            tone: "noble",
+            label: "Call it foolish, and go with her",
+            prompt: "It's foolish, and you know it. So I'm coming with you.",
+            reply:
+              "*She stares at you, and the frost stops spreading.* “You think it foolish.” *You tell her yes.* *A long pause.* “...And you are coming anyway.” *She turns to the sledges.* “Then We are two fools. That is acceptable. Ride on the left.” *She has put herself on the windward side, and does not mention it.*",
+            thought: "He called me foolish to my face and came anyway. That is what an equal does. I had forgotten I had one.",
+          },
+          {
+            tone: "villain",
+            label: "Order the Snow Guard to stand down",
+            prompt: "Captain Ruan. The sledges stay until the storm breaks. Your Queen may be angry with me.",
+            reply:
+              "*The courtyard goes silent. Frost races across the flagstones to your boots and stops there.* “You give orders in Our citadel.” *Captain Ruan, very wisely, does nothing at all.* *The Queen stares at you through the snow for a long, terrible moment.* “...The storm breaks tomorrow,” *she says at last.* “We ride at dawn.” *Then, low:* “I shall be cold to you for one hour. Then I shall forgive you. Do not do it again.”",
+            thought: "He countermanded me before the Snow Guard, and he was right, and I hate it. One hour of cold. Perhaps half.",
+          },
+          {
+            tone: "charm",
+            label: "Point out she'd make a poor statue",
+            prompt: "The holds are getting a hearth this winter. They'd like a queen to go with it, not a statue in the pass.",
+            reply:
+              "*She opens her mouth to freeze you, and closes it.* *Snow settles on her lashes.* “...A statue,” *she repeats.* “Of ice. In a pass.” *She lets out a breath that is very nearly a laugh.* “The bards would adore it.” *To the Snow Guard:* “First light. Not before.” *Then, to you alone:* “Come and keep me from going before first light.”",
+            thought: "He made me laugh in a blizzard I meant to ride into. I am glad I am not riding, which is infuriating.",
+          },
+        ],
+      },
+      {
+        stage: 3,
+        wed: true,
+        title: "Still Ours",
+        scene:
+          "*Since the array woke, water runs down the citadel walls and every hall is warm enough to go without furs.* *The Queen has brought you to the hidden warm room anyway, and stands at its hearth unlacing her silver mantle with slow fingers.* “It is no longer the only warm room in the citadel,” *she says.* “It is still the only one that is ours.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Lock the door behind you",
+            prompt: "Close the door and turn the lock, very deliberately.",
+            reply:
+              "*She hears the lock turn and does not look round.* “Good.” *The mantle falls.* “The whole citadel is warm now, husband.” *She turns, bare-shouldered in the firelight.* “I find I want the heat in here to be... excessive.” *The frost on the window, out of habit, tries to form, and gives up.*",
+            thought: "The whole kingdom has warmth now. This room has more. That is a queen's prerogative.",
+          },
+          {
+            tone: "charm",
+            label: "Suggest giving it to the court",
+            prompt: "Now the whole citadel's warm, we could give this room to the court.",
+            reply:
+              "*She turns very slowly.* “Give Our room. To the court.” *The temperature drops a full degree, which in this room is remarkable.* “You are teasing Us.” *You are.* *She crosses to you and seizes your collar.* “Then you will be punished in it. At length.”",
+            thought: "Give it to the court. I nearly froze him where he stood. Then I did something far worse to him. He deserved both.",
+          },
+          {
+            tone: "noble",
+            label: "Ask what it was like here alone",
+            prompt: "Tell me what it was like here, the years you came alone.",
+            reply:
+              "*She sits on the furs and is silent so long you think she will not answer.* “I came to feel my fingers,” *she says at last.* “Once a month. For an hour. Then I put the gauntlets back on and went out and was cold.” *She draws you down beside her.* “Stay longer than an hour, husband. Stay until I forget how long an hour was.”",
+            thought: "He asked about the lonely years. No one ever has. I told him, and it did not hurt. Only the remembering did, and then he was there.",
+          },
+        ],
+      },
+      {
+        stage: 4,
+        title: "Counting Smoke",
+        scene:
+          "*Every dawn now the Queen climbs to the highest battlement before her court rises and counts the threads of smoke on the glacier.* *You find her there with frost on her lashes and her lips moving.* “Four hundred and twelve on the western glacier,” *she says.* “Do not interrupt; I shall have to start again.”",
+        options: [
+          {
+            tone: "noble",
+            label: "Count the eastern holds for her",
+            prompt: "Stand beside her and count the eastern glacier, in silence.",
+            reply:
+              "*At the end you give her your number. She adds it to hers twice, to be sure.* “Six hundred and three.” *She stands very still.* “Six hundred and three families are warm this morning.” *Her gauntleted hand finds yours on the battlement.* “I used to count star-beasts from here.”",
+            thought: "Six hundred and three. He counted without being asked and did not get it wrong. Few things are so romantic.",
+          },
+          {
+            tone: "charm",
+            label: "Interrupt her, on purpose",
+            prompt: "Kiss her cheek at three hundred and something.",
+            reply:
+              "*She stops dead.* “Three hundred and...” *She turns her head and regards you with glacial reproach.* “I shall have to start again.” *She does. You let her reach four hundred, and do it again.* *She starts a third time, and does not tell you to stop.*",
+            thought: "I have never counted so badly in my life. I did not reach the end once. I may come up again tomorrow.",
+          },
+          {
+            tone: "villain",
+            label: "Ask about the holds with no smoke",
+            prompt: "And the holds with no smoke: cold, or saving fuel, or hiding something from the crown?",
+            reply:
+              "*Her eyes sharpen.* “Cold, some. Saving, most.” *She points.* “Black Ridge has smoked every dawn this month but the days the tithe-collectors called.” *A thin, satisfied smile.* “We have always suspected. Now We can see it from the battlement. Warmth is very informative.”",
+            thought: "He sees the dark ones. I see them too. We will warm them, and watch them, both.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 0,
+        title: "Under Both Skies",
+        scene:
+          "*In the small hours after the longest night, the Queen cannot sleep.* *You find her out on the frozen lake in her furs and mittens, alone, looking from the glacier's scattered hearth-lights to the broken stars overhead and back again.* “I keep checking that they are still lit,” *she says.* “They are. Every time.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Wrap her inside your cloak",
+            prompt: "Open your cloak and draw her inside it, her back to your chest.",
+            reply:
+              "*She leans into you without a word, and you stand like that a long time, between two skies.* “Ten years I stood on this lake alone,” *she murmurs.* “The ninth snowfall. The stones. The swordsman.” *Her mittened hands cover yours.* “It is a different lake now.”",
+            thought: "Two skies and his heartbeat at my back. If the stars want to write something, let them write that.",
+          },
+          {
+            tone: "charm",
+            label: "Ask if she's counting again",
+            prompt: "Counting again?",
+            reply:
+              "*A pause.* “Eight hundred and ninety-one,” *she says, with dignity.* “Thirteen are behind the ridge. I have assumed them.” *She turns her head.* “Do not smile. A queen must know her kingdom.” *She is smiling.*",
+            thought: "He caught me counting. I counted to the end this time. He let me.",
+          },
+          {
+            tone: "noble",
+            label: "Tell her she did this",
+            prompt: "You did this, Shuang. The kingdom will remember it.",
+            reply:
+              "*She is silent.* “We did it,” *she corrects, very quietly.* “Two of matched strength. The rite says so.” *She looks back at the lights.* “But I will let the kingdom remember it as mine. You may remember it as ours.”",
+            thought: "He gave me the credit. I gave half of it back. That is the first treaty I have ever enjoyed negotiating.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 3,
+        wed: true,
+        title: "Mittens",
+        scene:
+          "*Three nights after the longest night, you come into the warm room to find the Queen of Frostveil on the furs in a white silk under-robe, reading a hold elder's letter, and wearing the lopsided grey mittens.* *She does not look up.* “They are warm,” *she says, daring you to comment.*",
+        options: [
+          {
+            tone: "charm",
+            label: "Say nothing, loudly",
+            prompt: "Say nothing at all, very loudly, with your face.",
+            reply:
+              "*She lowers the letter.* “You are laughing at Our mittens.” *You deny it.* *She studies you, then holds out a mittened hand, regal as a sceptre.* “Then you will take them off Us. One at a time. With respect.” *You do. It takes much longer than mittens should.*",
+            thought: "He laughed at my mittens. Then he took them off as though they were a crown. The court must never know either thing.",
+          },
+          {
+            tone: "intimate",
+            label: "Kiss her wrist above the wool",
+            prompt: "Take her mittened hand and kiss the bare wrist above the wool.",
+            reply:
+              "*Her breath stops.* “Husband.” *The letter slides off her knee, forgotten.* “Ten years no one touched my wrists without starsteel between.” *She draws you down onto the furs by your collar, one mitten on, one off.* “Do not stop at the wrist.”",
+            thought: "One mitten on, one off, and a letter from Three Wolves lost somewhere under the furs. I will answer it tomorrow. Perhaps the day after.",
+          },
+          {
+            tone: "noble",
+            label: "Ask what the letter says",
+            prompt: "What does the hold say?",
+            reply:
+              "*She hands it to you.* *In a careful, labouring hand: ‘Majesty. Our hearth has not gone out once. My grandson asks if the Queen is warm too.’* *She takes it back and folds it.* “I am going to write back,” *she says.* “I am going to say yes.” *She leans against your shoulder, mittens and all.* “It has taken Us nine drafts so far.”",
+            thought: "Yes, I am warm. One word. Ten drafts, I expect. He will sit with me through all of them.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 7,
+        title: "A Petitioner of Six",
+        scene:
+          "*A week after the longest night, a child from one of the holds walks into the throne room in the middle of the tariff hearing, having apparently followed the timber sledges all the way to the citadel.* *The court freezes in horror.* *The Queen looks down at the small figure in patched furs, and then at you.*",
+        options: [
+          {
+            tone: "noble",
+            label: "Let the child come up",
+            prompt: "Let her come up. She's walked a long way.",
+            reply:
+              "*The Queen holds out a bare hand. The child climbs the throne steps and takes it, and announces that her grandmother says the Queen has warm hands now and she wanted to check.* *She checks. They are.* *Leng Shuang lets her sit on the step by the throne for the rest of the hearing, and the tariff minister, for the first time in ten years, keeps it short.*",
+            thought: "She checked my hands. I passed. It is the only verdict I have ever been nervous of.",
+          },
+          {
+            tone: "charm",
+            label: "Call her as a petitioner",
+            prompt: "We should hear from the holds on the timber tariff, Majesty. A petitioner.",
+            reply:
+              "*The court gasps. The Queen does not.* “Approach,” *she says gravely.* *The child gives her opinion on the timber tariff, which is that it should be free, because wood is for being warm.* “So ruled,” *says the Queen of Frostveil, to the tariff minister's despair, and something in her face is very nearly a laugh.*",
+            thought: "The timber tariff, abolished by a child of six and her Queen. The treasury will weep. I will not.",
+          },
+          {
+            tone: "villain",
+            label: "Warn her the court is watching",
+            prompt: "Careful. The whole court is watching to see whether the Snow Queen has gone soft.",
+            reply:
+              "*She knows.* *She looks at the court, one face at a time, until every one of them is studying the floor.* *Then she lifts the child onto the arm of the ice throne.* “We have not gone soft,” *she tells the room.* “We have gone warm. Learn the difference, or count snowflakes in the outer passes until you do.”",
+            thought: "Soft. Let them think it, and see how long they keep their seats. Warm is not soft. He knows. Now they do.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 14,
+        title: "No Longer Counting Decades",
+        scene:
+          "*Two weeks after the longest night, the Queen's physicians come before the court to report on her meridians, as they have every season for ten years with long faces.* *This time they are smiling.* *Afterwards she finds you on the battlement.* “They used to give Us decades,” *she says.* “Now they cannot tell Us when. I have never not known before.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Promise to spend them all with her",
+            prompt: "Then we'll spend all of them. However many there are.",
+            reply:
+              "*She looks out over the glacier for a long time.* “For ten years I counted what I had left.” *Her bare fingers lace through yours on the frozen stone.* “Now I count holds, and smoke, and how long you stay.” *A pause.* “That last number is too small. Mend it.”",
+            thought: "No end to count down to. Only him, and the kingdom, and the warmth. I am almost afraid of so much time. Almost.",
+          },
+          {
+            tone: "noble",
+            label: "Ask what she'll do with the time",
+            prompt: "What will you do, with that much time?",
+            reply:
+              "*She thinks about it as she thinks about everything: gravely, completely.* “The array could reach the outer passes. The star-readers' outposts. The tomb country in the far north, where no one has lit a fire in a thousand years.” *She looks at you.* “An empire of cold to warm. It will take the rest of my life.” *A pause.* “Good.”",
+            thought: "The rest of my life. I used to say it like a sentence. Now it sounds like a plan.",
+          },
+          {
+            tone: "charm",
+            label: "Point out she's stuck with you",
+            prompt: "That means you'll be putting up with me for centuries.",
+            reply:
+              "*She gives you a long, cold look.* “Centuries.” *She weighs it as though it were a border dispute.* “That is a very long time to endure an impertinent man.” *Her mouth moves.* “We accept the terms. That is all.” *It is not all. She kisses you on the battlement in front of the dawn guard.*",
+            thought: "Centuries of him. I accepted at once. I should have negotiated. I did not want to.",
+          },
+        ],
+      },
+    ],
+    notes: [
+      {
+        stage: 0,
+        text: "*A letter sealed in frost-blue wax, in a stiff and perfect court hand:* “We have drafted the proclamation of the hearths eleven times. The court will hear it at the next audience. Stand at Our right hand. That is all.”",
+        thought: "Eleven drafts. Fewer than thirty-one. I am improving.",
+      },
+      {
+        stage: 0,
+        text: "*A letter sealed in frost-blue wax, carried by a Snow Guard rider who will not say how hard he rode:* “Captain Ruan asked which hold will have the first fire. We told him his own. He has not stopped standing very straight.”",
+        thought: "Ruan's family lost a grandmother to the ninth snowfall when he was a boy. I read the records. He does not know I know.",
+      },
+      {
+        stage: 1,
+        text: "*A letter sealed in frost-blue wax:* “The court has survived the word ‘I’, and two ministers have taken to using it themselves, badly. Frostveil's pines are glass to the heart, Sovereign; the holds need southern timber, the kind that burns through a night.”",
+        thought: "Ministers saying ‘I’. It is like watching oxen learn to dance. I enjoy it more than I should.",
+      },
+      {
+        stage: 1,
+        text: "*A letter sealed in frost-blue wax, a single line beneath the seal:* “Glacier Quartermaster Han calculates that a hold burns four cords a winter. We have asked him to calculate again, with more.”",
+        thought: "Han counts cold the way a miser counts coins. I want him to count warmth like a fool.",
+      },
+      {
+        stage: 2,
+        text: "*A letter sealed in frost-blue wax, smelling faintly of woodsmoke:* “Two hundred holds have fuel; the rest must wait for the array, and the array must wait for you. It needs two of matched strength, and We will not light it with anyone else.”",
+        thought: "Matched strength. Not a stronger man, not a weaker one. Only him.",
+      },
+      {
+        stage: 2,
+        text: "*A letter sealed in frost-blue wax:* “The hold elder sent Us a bundle of kindling with a note: ‘For practice.’ We are told this is a joke. We have kept the kindling.”",
+        thought: "My people are making jokes about their queen. For ten years they would not say my name aloud.",
+      },
+      {
+        stage: 3,
+        text: "*A letter sealed in frost-blue wax, the paper damp at one corner:* “Water runs on the citadel walls; the ministers call it an omen, and We call it plumbing. The holds need nine hundred starsteel braziers to catch the warmth, and only your forge burns hot enough to make them.”",
+        thought: "I wrote ‘plumbing’ in a royal letter. He will laugh. I wanted him to laugh.",
+      },
+      {
+        stage: 3,
+        text: "*A letter sealed in frost-blue wax:* “I sleep with the window open now. Do not tell the court.”",
+        thought: "The window open, snow drifting in, and I am not cold. I lie awake enjoying it.",
+      },
+      {
+        stage: 4,
+        text: "*A letter sealed in frost-blue wax, in a hand less perfect than usual:* “The braziers are lit, and the holds are sending petitioners to the citadel: not to complain, Captain Ruan says. We do not know what else petitioners do. Come and find out with Us.”",
+        thought: "Petitioners who do not complain. I do not know how to receive gratitude. He does. He always has.",
+      },
+      {
+        stage: 4,
+        text: "*A letter sealed in frost-blue wax:* “Four hundred and twelve threads of smoke on the western glacier at dawn. I counted twice.”",
+        thought: "Tomorrow there will be more. I have started looking forward to dawn.",
+      },
+      {
+        stage: 5,
+        text: "*A letter sealed in frost-blue wax, a tuft of grey wool caught under the seal:* “The holds have asked that the longest night be kept as a feast every year. We have decreed it. We did not decree that We should look forward to it.”",
+        thought: "A feast, every year. I decreed it in my coldest voice so that no one would see how much I want it.",
+      },
+      {
+        stage: 5,
+        text: "*A letter sealed in frost-blue wax:* “The physicians report that Our meridians are those of a woman who will live a very long time. I have decided to spend it. Come soon.”",
+        thought: "I used to count the decades left. Now I don't count at all. It is the strangest freedom.",
+      },
+    ],
+    courtGreetings: [
+      "*Smoke rises from every chimney of the citadel as you cross the glacier, and the Queen is waiting at the gate with her gauntlets tucked into her belt.* “Husband. Our chimneys are smoking. The ministers find it unseemly.” *Her bare fingers lace through yours.* “I have stopped caring what is seemly. That is all.”",
+      "“Kneel…” *She stops, as always, and the court waits.* “...beside Us. At the hearth. The petitions can be heard from there.” *She does not let go of your hand while she hears them.*",
+      "*The throne room is full of hold elders in patched furs, and the Queen is hearing every one of them.* *She sees you, and her voice warms a single degree.* “Lord of the Frost Crown. Sit at Our right hand. These people have walked three days. We will hear them first, and you last, and longest.”",
+      "*A hold child is sitting on the steps of the ice throne eating a honey cake, and no one in the court has dared remove her.* “She was cold,” *the Queen says, without apology.* “Come here, husband. We are warm enough for three.”",
+      "*She meets you in the snow garden by the three unmarked stones, and does not mention them.* “I come here less,” *she says.* “There is more to do in the living parts of the kingdom.” *She takes your arm.* “Most of it involves you.”",
+      "“Ten years no one touched Our hands.” *She holds them out, bare, before the whole Snow Guard.* “Now you have warmed them in front of the court so often that the ministers have stopped fainting. It is a great loss to Us.” *A pause.* “Do it again.”",
     ],
   },
 };

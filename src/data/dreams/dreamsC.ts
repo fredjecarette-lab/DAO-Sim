@@ -226,7 +226,7 @@ export const DREAMS_C: Record<string, Dream> = {
             tone: "villain",
             label: "Suggest she poison the next round with sugar",
             prompt: "Attempt thirteen was sugar in my tea. You could do the same to her basket.",
-            reply: "*The ghost of a smile.* “Three spoons.” *She glances at {other}, considering, then shakes her head.* “No. She's kind to them.” *A sigh.* “Annoying. Can't hate kind.” *She hands you a burnt bun.* “Eat. Loyalty test.”",
+            reply: "*The ghost of a smile.* “Three spoons.” *She glances across the kitchen, considering, then shakes her head.* “No. She's kind to them.” *A sigh.* “Annoying. Can't hate kind.” *She hands you a burnt bun.* “Eat. Loyalty test.”",
             thought: "Could have sugared her. Didn't. Getting soft. He likes soft. Fine.",
           },
         ],
@@ -913,7 +913,7 @@ export const DREAMS_C: Record<string, Dream> = {
         stage: 3,
         title: "A Secret Not for Sale",
         scene:
-          "*She drops a heavy purse on your desk, unopened.* “A gentleman from the Upper Tribunal's friends offered me this, patron, for one detail of your sleeping habits.” *She examines her nails.* “I sent him back with directions to a very interesting bear cave.” *A hum.* “I thought you'd like to know what you're worth to them.”",
+          "*She drops a heavy purse on your desk, unopened.* “A gentleman acting for the Upper Tribunal offered me this, patron, for one detail of your sleeping habits.” *She examines her nails.* “I sent him back with directions to a very interesting bear cave.” *A hum.* “I thought you'd like to know what you're worth to them.”",
         options: [
           {
             tone: "villain",
@@ -1103,6 +1103,374 @@ export const DREAMS_C: Record<string, Dream> = {
       { stage: 4, text: "“We have our first regulars: three old boatmen who come for the tea and stay for the arguments. Nobody owns anybody. It's chaos. I adore it.”", thought: "Chaos is what freedom sounds like before everyone learns the tune. I'll teach it to them." },
       { stage: 5, text: "“Freely Given made her first profit today, split twelve ways. My share bought one jar of plum wine. I'm saving it for you.”", thought: "The smallest sum I've ever earned. The only money I've ever been proud of." },
       { stage: 5, text: "“I slept aboard last night, in the hold, where I slept at nine. I slept beautifully. I wanted you to know.”", thought: "No marks on the plank this time. Nothing to count. Just morning, and the river, and a note to him." },
+    ],
+  },
+
+  // ===================================================================================== YAO LING
+  yaoling: {
+    title: "The Wood Where Nothing Is Picked",
+    goal: "To grow a wild spirit wood on Cloudpeak's far slope where nothing is ever picked, so that herbs may live long enough to wake, as she once did.",
+    opening:
+      "*The morning after her grove takes root, Yao Ling sits among the three little lingzhi she saved from a market stall, very quiet for her.* “Sunlight. Do you know why I woke up?” *She doesn't wait.* “Two hundred years. That's how long a spirit herb has to be left alone to wake. Nobody's left alone that long. Everyone gets picked.” *She pats the soil round the smallest sprout.* “I was lucky. I grew on a cliff nobody could reach.” *She turns to you, eyes enormous.* “I want a wood. On the far slope, where the mist sits. A whole wild wood where nothing is ever picked, not one leaf, not ever, so herbs can grow old enough to wake up and find someone waiting.” *A leaf in her hair twitches.* “It'll take centuries. Mm-hm. But your qi's in the soil now, and the smallest one's already listening. I can feel it.” *She beams.* “Start it with me?”",
+    steps: [
+      {
+        title: "Seeds for the First Ring",
+        ask: "“Seeds and cuttings for the first ring, Sunlight! Any spirit herbs at all. The ordinary ones matter most.”",
+        need: { kind: "materials", category: "Herb" },
+        scene:
+          "*The far slope is all rock and thin grass and drifting mist, and Yao Ling walks it barefoot, muttering, pacing out a great circle with her toes.* “Here. And here. Not there, there's a grumpy root under there, he wants to be left alone.” *You dig. She plants. She talks to every single seed as it goes into the ground, and to the cuttings, and to a beetle that wanders past, and once, absently, to you as though you were a cutting.* “There you go, settle in, you'll be lovely when you're bigger.” *You point this out. She goes pink to the ears and keeps planting.* *She saves the humblest herbs for last: dew grass, cloudcap, the plain green things every forager tramples on the way to something rarer.* “Nobody ever lets these get old,” *she says, patting the soil over them.* “They're picked by the armful because they're cheap. So they never wake up.” *She sits back on her heels, mud to the elbows, and looks at the ring.* “Mm-hm. These ones will. Three hundred years from now someone's going to wake up in this circle and say ‘where am I’, and the answer will be: home.”",
+      },
+      {
+        title: "Mist Channels",
+        ask: "“The far slope's too dry, Sunlight. Raise the Herb Terrace so its mist channels reach across. Please? Please?”",
+        need: { kind: "building", id: "herb_terrace" },
+        scene:
+          "*The Mystic Herb Terrace climbs another level, and its stone channels, the old ones that carry the mountain mist down over the furrows, are carried on across the gully on bamboo trestles to the far slope.* *On the morning the sluice opens, Yao Ling stands in the middle of the first ring with her arms spread wide and her eyes shut.* *The mist comes slowly, rolling down the channels and spilling over the edge in soft white tongues, and settles over the new seedlings like a blanket.* *She laughs out loud. Then she is dancing, barefoot and soaked, spinning in the mist with her emerald gauze clinging and leaves bursting out in her hair, while two terrace disciples watch open-mouthed from the trestle.* *She stops when she sees them, breathless.* “Mm-hm! Good morning! New rule!” *She points at the ring.* “Nothing in here is ever picked. Not a leaf, not a flower, not if you're dying, not if my own teacher begs.” *She catches herself, and grins.* “Especially not then. If you need an herb, ask me, and I'll grow you one somewhere else.” *Then she grabs your hands and pulls you into the mist with her.* “Dance, Sunlight! The wood's breathing!”",
+      },
+      {
+        title: "Listening at Dawn",
+        ask: "“The wood's gone quiet, Sunlight. Sit with me there at dawn and listen. Seeds can tell when someone's waiting.”",
+        need: { kind: "time" },
+        scene:
+          "*Every dawn for nine days you climb to the far slope with her and sit in the first ring with your boots off, because she insists, and listen.* “Not with your ears,” *she whispers.* “With your feet. With the bit of you that knew this valley was a swamp.” *For six days you hear nothing but birds and her humming. On the seventh, you feel it: a faint stirring beneath the soil, slow as breathing, a thousand roots finding their way in the dark.* *She watches your face change and claps both hands over her mouth to keep from squealing.* *On the ninth dawn she brings the three little siblings in their pot and sets them in the centre of the ring, and you say good morning to them, as you have every day.* *The smallest lingzhi turns its cap, very slowly, toward your voice.* *Yao Ling goes completely still.* “It knows you,” *she breathes.* “It turned. It's never turned for anyone. Not even me.” *Tears spill down her cheeks, and she is grinning through them.* “It knows your voice, Sunlight. It's waking up for you.”",
+      },
+      {
+        title: "Deep Roots",
+        ask: "“The heartwood drinks more qi than the mountain gives. Grow stronger, Sunlight. It wants to drink from you.”",
+        need: { kind: "realm" },
+        scene:
+          "*The night after your breakthrough, she leads you to the heartwood sapling at the heart of her grove and sits you down with your back against its trunk.* “Just rest here. Let it drink.” *She sounds worried.* “Only a little. Tell me if it takes too much.” *You feel it at once: a slow, steady pull through your spine, your new strength flowing down into the roots and out along them, under the gully, all the way to the far slope.* *She sits facing you with her hands round yours, watching your face like a healer.* *Once, in a terrible week, you held her stem so tightly the hand that pulled at her could not take her. Tonight she holds yours.* *By dawn you are tired to the bone. And the far slope has turned green overnight: seedlings knee-high, saplings that were not there yesterday, the first ring thick and wild and humming.* *Yao Ling looks at it, then at you, and her face crumples.* “You gave it so much.” *She pulls your head into her lap and smooths your hair.* “Silly Sunlight. Generous, silly, wonderful.” *She hums until you sleep, and every leaf on the mountain hums with her.*",
+      },
+      {
+        title: "A Ward Without Walls",
+        ask: "“Spirit Stones for a ward round the edge, so no forager wanders in with a basket. Not a wall, Sunlight. A hush.”",
+        need: { kind: "stones" },
+        scene:
+          "*You set the stones together, one every ten paces round the edge of the wood, and she sings each one into the ground. The ward they make is not a wall: walk toward the wood with a basket and a sickle, and you simply find you'd rather go somewhere else.* *The valley foragers come to see, curious and a little wary. Yao Ling meets them at the edge and asks each of them, very seriously, to promise. They do.* *The last of them is an old man with a bent back who will not meet her eyes.* “I sold lingzhi at the Sanctuary market,” *he says.* “Forty years. Three of them, the year before you bought them. Little ones.” *He looks at the pot in her arms.* “Those ones.” *She goes very quiet. Every leaf in her hair is still.* *Then she holds the pot out to him.* “Say hello to them,” *she says.* “They don't remember you. They remember being sold. Show them something better.” *The old man kneels in the dirt and, awkwardly, says hello.* *He comes back the next day, and the next. By the end of the month he is the wood's keeper, and he has never once carried a basket inside it.*",
+      },
+    ],
+    celebration: {
+      title: "The First One Wakes",
+      scene:
+        "*Spring on the far slope. The wood that was a ring of seeds is waist-deep and wild now, green upon green, mist lying in its hollows, and the whole of it humming so softly you feel it more than hear it.* *They have come to watch at dawn: the terrace disciples, the valley foragers who promised, children from the village with their shoes in their hands because Yao Ling made them take them off, and the old keeper, standing a little apart with his hat against his chest.* *In the centre of the first ring, the three little lingzhi sit in the soil where she planted them. The smallest has grown a cap like a red-brown parasol, and all morning it has been trembling.* *Yao Ling kneels before it in the wet grass and does not breathe.* *The cap lifts. Beneath it, small as a thumb, a face blinks open: two eyes like dewdrops, a mouth that does not yet know what it is for.* *It looks at Yao Ling. Then past her, at you.* “...Sunlight,” *it says, in a voice like rain on leaves.* *A ripple of wonder runs through everyone watching.* *Yao Ling bursts into tears and laughter at the same time.* “I said it every morning,” *she sobs.* “Every morning, ‘good morning, Sunlight’, and you learned the wrong word first!” *The tiny spirit considers her gravely. Then it reaches out one leaf-thin hand and touches her finger.* “...Ling.” *She cradles it in both palms and turns to you, radiant, wet-faced, three centuries old and newborn all at once.* “Two hundred years, it takes,” *she whispers.* “Two hundred years, alone on a cliff. He did it in a spring.” *She leans into your side.* “Because someone was waiting. That's all it ever needed.” *Around the slope, every bud in the wood opens at once.*",
+      glyph: "醒",
+      boon: "qi",
+      boonLabel: "The Unpicked Wood's breath",
+      painting:
+        "Dawn mist in a young wild wood on a mountain slope: barefoot Yao Ling kneels in the wet grass cradling a thumb-sized lingzhi spirit with dewdrop eyes, the Sovereign beside her, village children, foragers and an old keeper watching as every bud around them opens.",
+    },
+    beats: [
+      {
+        stage: 0,
+        title: "Counting in Leaves",
+        scene:
+          "*She is sitting on the edge of the herb terrace with a slate, counting on her fingers and then on her toes, frowning.* “The first ring needs about four hundred leaves of seed, Sunlight. That's a lot of leaves.” *She looks up.* “Do humans count in leaves? I've never asked. You always look confused when I do it.”",
+        options: [
+          {
+            tone: "charm",
+            label: "Say you'll count in leaves from now on",
+            prompt: "We do now. How many leaves is a kiss?",
+            reply: "*She considers this with enormous seriousness.* “A small one is one leaf. A long one is a whole branch.” *She sets down the slate.* “Shall I show you a branch?” *She does. Then she picks the slate back up, flushed and pleased.* “Four hundred leaves and one branch. I'm writing that down.”",
+            thought: "He wants to count in leaves. Mm-hm! I'm going to teach him every measure. The whole tree.",
+          },
+          {
+            tone: "noble",
+            label: "Ask her to teach you properly",
+            prompt: "Teach me properly. If the wood's going to be ours, I should be able to count it.",
+            reply: "*She lights up like a lamp.* “Really? Oh, good!” *She grabs your hand and spreads your fingers.* “A leaf is a handful. A branch is a basket. A tree is a season.” *She beams.* “And a wood is forever. You're very good at this, Sunlight.”",
+            thought: "Nobody's ever wanted to learn how I count. I think he'd learn to speak to beetles if I asked.",
+          },
+          {
+            tone: "intimate",
+            label: "Ask how many leaves she counted waiting on her cliff",
+            prompt: "On your cliff, before you woke. How many leaves did you count, waiting?",
+            reply: "*Her fingers stop moving.* “All of them,” *she says, quietly.* “Every leaf that ever fell past me. Two hundred years of them.” *She leans against your shoulder.* “I didn't know what I was waiting for. I do now.” *A small smile.* “This wood won't have to count so long.”",
+            thought: "He asked about the cliff. Nobody asks about the cliff. That's where I learned to be patient. That's why I want the wood.",
+          },
+        ],
+      },
+      {
+        stage: 1,
+        title: "No Boots in the Wood",
+        scene:
+          "*You arrive at the edge of the first ring in your boots. Yao Ling stands in your way with her hands on her hips, all five feet of her.* “Sunlight.” *She points at your feet.* “The seedlings can feel leather. It frightens them. It sounds like a forager.” *She holds out her hand.* “Boots. Now. Mm-hm.”",
+        options: [
+          {
+            tone: "charm",
+            label: "Take them off and hand them over solemnly",
+            prompt: "*You take off your boots and hand them to her with a deep bow.* Confiscated, I assume?",
+            reply: "*She takes them very seriously and hangs them on a branch outside the ring.* “Confiscated until sunset.” *She grins and wiggles her toes in the soil next to yours.* “Look! Your feet are pale as roots. That's terribly sad, Sunlight. We'll fix it.”",
+            thought: "The Sovereign of Cloudpeak, barefoot in my wood. Everything that grows here is going to know his feet.",
+          },
+          {
+            tone: "villain",
+            label: "Point out she made the village children do it too",
+            prompt: "Is this why half the village children have stopped wearing shoes?",
+            reply: "*She looks guilty for exactly one breath.* “...Maybe.” *Then defiant.* “Their feet are happier!” *A pause.* “Their mothers are less happy. One of them came to the terrace and shouted.” *She takes your boots.* “You'll have to talk to her. You're very good at mothers.”",
+            thought: "He found out about the children. He'll smooth it over. He smooths everything. I'll grow him something nice.",
+          },
+          {
+            tone: "intimate",
+            label: "Ask her to take them off for you",
+            prompt: "Then take them off for me.",
+            reply: "*She blinks.* *Then she kneels in the grass and unlaces your boots one at a time, very carefully, ears going steadily pinker.* “There,” *she says, still kneeling, your bare foot in her hands.* “Mm. Old roots. You always smell like old roots.” *She looks up at you.* “I like it very much.”",
+            thought: "Kneeling in my own wood with his foot in my hands. The forbidden diagrams did not cover this either. I'm learning.",
+          },
+        ],
+      },
+      {
+        stage: 2,
+        title: "A Patch With His Name",
+        scene:
+          "*In the middle of the wood, where the mist pools thickest, a little patch of dew grass grows greener than all the rest. Yao Ling has put a small painted stick in it.* *You lean down to read it. It says your name.* “I named it after you,” *she says.* “The plainest herb in the wood. Don't be offended.”",
+        options: [
+          {
+            tone: "noble",
+            label: "Say you're honoured",
+            prompt: "Offended? The plainest herb is the one you said matters most. I'm honoured.",
+            reply: "*She beams so hard her leaves rustle.* “You remembered!” *She kneels and pats the patch.* “Everybody tramples dew grass. Everybody needs it. Nobody notices it until it's not there.” *She looks up at you.* “That's you, a bit. Not the trampling. The rest.”",
+            thought: "He was honoured. He always understands what I mean, even when I say it backwards.",
+          },
+          {
+            tone: "charm",
+            label: "Ask what she named after herself",
+            prompt: "And what did you name after yourself?",
+            reply: "*She points, very innocently, at a patch of wild mint right next to yours, its stems curling around the dew grass.* “That one.” *A pause.* “It's a coincidence that they're growing into each other.” *Another pause.* “It's not a coincidence.”",
+            thought: "Planted mine right next to his. Their roots are already tangled. Mm-hm. Like ours.",
+          },
+          {
+            tone: "intimate",
+            label: "Lie down in the patch",
+            prompt: "*You lie down in the grass that has your name, and hold out your hand to her.*",
+            reply: "*She gasps.* “You can't lie on it! It's you!” *Then she giggles, and lies down beside you, and the dew grass springs up around both of you, damp and cool.* “...Actually, it likes it,” *she whispers.* “It thinks you're very funny.” *She rolls over and rests her chin on your chest.*",
+            thought: "He lay in his own name and the grass laughed. I'll never be able to walk past that patch without smiling.",
+          },
+        ],
+      },
+      {
+        stage: 2,
+        wed: true,
+        title: "Mist at Night",
+        scene:
+          "*She wakes you after midnight with a hand on your cheek.* “Husband. Come and see.” *She leads you barefoot to the far slope, where the mist has come down silver under the moon and the whole wood is luminous.* “Night-blooming,” *she whispers, and lets her emerald gauze slip to the moss.* “It's our wood. I want it to know we're married.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Lay her down in the moss",
+            prompt: "*You draw her down with you into the soft moss among the pale flowers.*",
+            reply: "*Vines curl up her arms and over your shoulders as she pulls you close, and every small white flower in the ring opens around you, one by one.* *Much later she lies with her head on your chest, petals in her hair.* “The whole first ring bloomed,” *she murmurs, delighted.* “The keeper's going to have questions in the morning.”",
+            thought: "The wood knows we're married now. Every root of it. I'll never be shy about the moss again.",
+          },
+          {
+            tone: "charm",
+            label: "Ask if the seedlings should be watching",
+            prompt: "Are you quite sure the seedlings are old enough for this?",
+            reply: "*She stifles a giggle against your shoulder.* “They're a few months old, Sunlight. They have no eyes.” *A pause.* “The beetles do.” *Another pause.* “I've asked the beetles to look away.” *She tugs your sash loose.* “They're very polite beetles.”",
+            thought: "He made me laugh in the middle of the most romantic night of my three centuries. That's my husband. Mm-hm.",
+          },
+          {
+            tone: "noble",
+            label: "Tell her the wood is lucky to have her",
+            prompt: "This wood is lucky. It has a mother who'll wait for it as long as it takes.",
+            reply: "*She stops, gauze half-slipped, and stares at you.* “A mother.” *Her eyes fill.* “I've never been anyone's anything. I was a mushroom.” *She takes your face in both hands.* “And you're its father, then. So stay with me tonight, and grow it with me.”",
+            thought: "Mother of a wood. Three hundred years old and I've only just found out what I'm for.",
+          },
+        ],
+      },
+      {
+        stage: 3,
+        title: "It Likes You Better",
+        scene:
+          "*The smallest lingzhi has turned its cap toward you again the moment you sat down. Yao Ling, who has talked to it every hour of every day for a month, glares at it.* “I'm not jealous,” *she announces.* “I'm three hundred years old. I'm far too mature to be jealous of a mushroom.” *A pause.* “It never turns for me.”",
+        options: [
+          {
+            tone: "noble",
+            label: "Tell her it turns toward warmth, and she taught it that",
+            prompt: "It turns to me because you taught it what a warm voice sounds like. Every hour, every day.",
+            reply: "*She thinks about it.* *Then she leans down to the sprout and says, very softly,* “Good morning.” *Nothing.* *She sighs, and then the cap tilts, just a hair, toward her.* *Her mouth falls open.* “It moved! Sunlight, it moved for me!” *She bursts into happy tears.* “Mm-hm. Mm-hm. I'm perfectly calm.”",
+            thought: "It turned for me. A hair's breadth. He said I taught it warmth. I'm going to talk to it all night now.",
+          },
+          {
+            tone: "charm",
+            label: "Whisper to the sprout to turn to her",
+            prompt: "*You lean down and whisper loudly to the sprout.* Turn to her, or she'll put you in a soup.",
+            reply: "*Yao Ling gasps and covers the sprout with both hands.* “Sunlight! Don't threaten the baby!” *She glares at you through her giggles.* *When she lifts her hands, the cap is turned firmly toward her.* “...It worked.” *A pause.* “That was very wicked. Don't do it again. It worked very well.”",
+            thought: "He threatened my sibling with soup and it worked. I'm torn between scolding him and kissing him. I'll do both.",
+          },
+          {
+            tone: "intimate",
+            label: "Pull her into your lap, so you both face it",
+            prompt: "*You pull her into your lap so that you both face the sprout together.* Now it can't choose.",
+            reply: "*She settles back against your chest, pleased.* *The sprout's cap hesitates, then settles between you, facing both.* “Oh,” *she says softly.* “Look. It's facing us. Both of us.” *She laces her fingers through yours.* “Like a family. Mm-hm. Like a proper family.”",
+            thought: "He made us one direction for it to turn to. I'm not jealous. I'm something much warmer.",
+          },
+        ],
+      },
+      {
+        stage: 4,
+        title: "Somebody Picked a Flower",
+        scene:
+          "*You find Yao Ling standing very still at the edge of the wood. {other} has just walked past with a white wood-blossom tucked behind her ear, picked from the first ring, smiling, meaning nothing by it at all.* *Every leaf in Yao Ling's hair has gone stiff.* “She picked it,” *she says, very small.* “From the wood. She didn't even ask.”",
+        options: [
+          {
+            tone: "noble",
+            label: "Say the woman didn't know the rule",
+            prompt: "She didn't know. Nobody's told her. It's not unkindness, Ling. It's not knowing.",
+            reply: "*Yao Ling breathes out slowly.* “...I know.” *She rubs the pale scar on her arm without seeming to notice.* “It's only, everyone always thinks a flower's for picking.” *She straightens.* “I'll tell her. Nicely. And I'll grow her one in a pot, so she can wear it and it can live.”",
+            thought: "He was right. She didn't know. I'll grow her a pot of them. Then she'll know without me shouting.",
+          },
+          {
+            tone: "intimate",
+            label: "Hold her until the leaves soften",
+            prompt: "*You put your arms around her and hold her until the leaves in her hair soften.*",
+            reply: "*She stays stiff for a long moment, then melts against you.* “It's silly,” *she mumbles into your chest.* “It's one flower.” *You tell her it isn't silly.* *She sniffs.* “It grew back already. I checked. The wood's very forgiving.” *A pause.* “I'm trying to be like the wood.”",
+            thought: "He didn't tell me I was being silly. He let me be silly in his arms until I wasn't. Best cure.",
+          },
+          {
+            tone: "charm",
+            label: "Point out the flower looks very happy where it is",
+            prompt: "In fairness, it looks very pleased with itself behind her ear.",
+            reply: "*Yao Ling squints after the departing flower.* “...It does, a bit.” *A grudging pause.* “It's showing off.” *She sighs.* “Fine. One flower, for being pretty. But if she picks another one, she's sleeping in the compost shed.” *She takes your hand.* “And you're coming with me to tell her the rule.”",
+            thought: "He made me laugh about it. Now I can't stay cross. That's very unfair of him and I love him for it.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 0,
+        title: "Too Excited to Sleep",
+        scene:
+          "*Long past midnight you find her sitting up in bed with the tiny woken spirit cupped in her hands, the two of them whispering.* “Sunlight!” *She beams at you.* “He wants to know what a Sunlight is. I've been explaining for an hour. He's got more questions.” *The thumb-sized face peers up at you, very gravely.*",
+        options: [
+          {
+            tone: "charm",
+            label: "Introduce yourself formally",
+            prompt: "*You bow very low to the little spirit.* I'm the Sunlight. At your service.",
+            reply: "*The spirit looks at you for a long time. Then it bows back, so deeply it nearly falls out of her hands.* *Yao Ling squeals and catches it.* “He bowed! He's got manners already!” *She looks at you, glowing.* “You're going to be such a good Sunlight to him. You already are.”",
+            thought: "He bowed to a spirit the size of my thumb. With all his heart. I'm going to cry again. I've cried all day.",
+          },
+          {
+            tone: "intimate",
+            label: "Lie down and let her tell you both a story",
+            prompt: "*You lie down beside them.* Tell us both a story. About a cliff and a girl who waited.",
+            reply: "*She settles back against you with the spirit on her chest.* *She tells it in a whisper: two hundred years of leaves falling, and a valley that was a swamp, and a man who smelled of old roots.* *Halfway through, the spirit falls asleep.* *She keeps telling it anyway, just to you, until she falls asleep too.*",
+            thought: "Told him our whole story. Both of them. The little one slept through the best part. Sunlight didn't.",
+          },
+          {
+            tone: "noble",
+            label: "Tell her she should rest for him",
+            prompt: "He'll still be here in the morning, Ling. You can sleep. Nobody's going to pick him.",
+            reply: "*She looks at you, and something old and frightened in her eyes eases.* “...Nobody's going to pick him,” *she repeats.* *She sets the spirit gently in a nest of moss on the pillow between you.* “Will you watch him? Just until I'm asleep?” *You do, all night.*",
+            thought: "Nobody's going to pick him. I needed to hear someone say it out loud. Of course it was him.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 3,
+        wed: true,
+        title: "A New Leaf on the Vine",
+        scene:
+          "*In the morning light she lifts your wrist and hers, where the living vine from your wedding still winds round both.* “Look, husband.” *There is a new leaf on it, pale green, unfurled overnight.* “It grows when we're happy. I didn't tell you that part.” *She grins.* “It's grown eleven leaves since the wood woke.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Give it reason to grow another",
+            prompt: "*You pull her close.* Then let's give it a twelfth before breakfast.",
+            reply: "*She giggles as you tumble her back into the quilt.* *Some time later, flushed and tousled, she lifts your joined wrists again and gasps.* “Twelve! And a little flower bud!” *She collapses on your chest, laughing.* “The diagrams definitely don't cover this.”",
+            thought: "Twelve leaves and a bud. I'm going to have a vine down to my ankles by midsummer at this rate.",
+          },
+          {
+            tone: "charm",
+            label: "Ask what happens if you quarrel",
+            prompt: "And what does it do if we ever quarrel?",
+            reply: "*She considers, frowning at the vine.* “Wilts a bit, probably.” *A pause.* “Then I'd water it and make you say sorry to it.” *She holds up her wrist.* “It's very sensitive. Don't be cross with me near it.” *She kisses your knuckles.* “Or ever. Mm-hm.”",
+            thought: "He asked what happens if we fight. We won't. Not really. The vine knows. It's never once drooped.",
+          },
+          {
+            tone: "noble",
+            label: "Say it'll be long when she's three thousand",
+            prompt: "By the time you're three thousand, it'll reach from here to the far slope.",
+            reply: "*Her smile softens.* “Only if you keep cultivating, Sunlight.” *She rests her cheek on your wrist, on the vine.* “I'll outlive you, probably. So you have to keep growing. For it. For me.” *She looks up.* “Promise the vine. Not me. It'll know if you're lying.”",
+            thought: "He talks about three thousand years as if he means to see them. Good. I'm holding him to it.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 7,
+        title: "Little Dew's Questions",
+        scene:
+          "*The small spirit has chosen its own name, Little Dew, and now rides everywhere on Yao Ling's shoulder, asking questions in its rain voice.* *Today it is looking at your feet.* “Why does Sunlight wear shoes?” *Yao Ling turns to you with enormous, innocent eyes.* “Yes, Sunlight. Why?”",
+        options: [
+          {
+            tone: "charm",
+            label: "Take your shoes off at once",
+            prompt: "*You take off your shoes and hand them to Little Dew, gravely.* I have no idea.",
+            reply: "*Little Dew stares at the shoes, which are many times its size, with awe.* *Yao Ling laughs so hard she has to sit down.* “He's going to tell every seedling in the wood,” *she gasps.* “‘Sunlight gave me his shoes.’ It'll be a legend by spring.”",
+            thought: "Every herb in the wood will grow up hearing that the Sunlight gave away his shoes. Good. Let that be their first story.",
+          },
+          {
+            tone: "noble",
+            label: "Explain honestly",
+            prompt: "Because humans are soft-footed, Little Dew, and the world has thorns. Not everyone is as tough as an herb.",
+            reply: "*Little Dew thinks about this very seriously.* “...Poor humans,” *it says at last.* *Yao Ling beams at you.* “That's exactly right. And so kind.” *She strokes its cap.* “But Sunlight's feet are getting tougher. I've been training them.”",
+            thought: "He told him the truth, gently. Humans are soft. Little Dew pities them now. He'll be a kind spirit.",
+          },
+          {
+            tone: "villain",
+            label: "Blame Yao Ling",
+            prompt: "Because Yao Ling keeps hiding my boots and I have to buy new ones.",
+            reply: "*Yao Ling gasps, scandalised.* “Sunlight!” *Little Dew turns its cap slowly toward her, accusing.* “...Is it true?” *She opens her mouth, closes it, and goes pink.* “It's for his own good,” *she tells the spirit, very dignified.* *Little Dew looks at your feet, then at her, and solemnly takes her side.*",
+            thought: "He told on me to the baby. The baby took my side. That's how I know I'm his mother.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 14,
+        wed: true,
+        title: "Three Hundred and One Springs",
+        scene:
+          "*You wake to find her already up on one elbow, studying your face as if she were memorising a leaf.* “I'm counting your springs, husband.” *She touches the corner of your eye, very lightly.* “I've had three hundred and one. I want to know how many you'll have.” *Her voice is cheerful, and her eyes are not quite.*",
+        options: [
+          {
+            tone: "noble",
+            label: "Promise to keep cultivating",
+            prompt: "As many as you have. I'll keep cultivating until I've caught up with you.",
+            reply: "*She holds your gaze a long while.* “Promise?” *You promise.* *She lets out a breath and lies down against you.* “All right. Mm-hm. Then I'll stop counting.” *She tucks her head under your chin.* “The wood will count for us. It's very good at waiting.”",
+            thought: "He promised. He keeps his promises. I'll believe him. I'll make him the best tonics anyone ever drank, just in case.",
+          },
+          {
+            tone: "intimate",
+            label: "Kiss away the worry",
+            prompt: "*You kiss the corner of her eye, where she touched yours.* Then let's not waste this one.",
+            reply: "*She sighs, and the worry melts out of her shoulders.* *She pulls the quilt over both your heads, giggling, and for a long, warm while she counts nothing at all.* *Afterwards, sleepy:* “That was a good spring, Sunlight. One of the very best.”",
+            thought: "He made me forget to count. Three hundred and one springs and this morning is the one I'll remember.",
+          },
+          {
+            tone: "charm",
+            label: "Point out she's counting in springs, not leaves",
+            prompt: "Springs, now? I'd only just learned leaves.",
+            reply: "*She laughs, surprised out of her worry.* “Springs are for big things. Leaves are for small ones.” *She pokes your chest.* “You're a springs-sized thing, Sunlight. That's a compliment.” *She snuggles closer.* “Don't let it go to your head. You're still terribly young.”",
+            thought: "He made me laugh instead of fret. He'll do that every spring, I think. However many there are.",
+          },
+        ],
+      },
+    ],
+    notes: [
+      { stage: 0, text: "“Sunlight! I've counted how many seeds the first ring needs. About four hundred leaves' worth. That's a lot of leaves. Mm-hm!”", thought: "He won't understand leaves. He'll bring a sack anyway. He always brings a sack." },
+      { stage: 0, text: "“The smallest sibling turned toward the far slope this morning. I think it heard me talking about the wood. Or it wanted the sun. Probably both!”", thought: "It's listening already. It knows something's coming. So do I." },
+      { stage: 1, text: "“First ring planted! I told every seed your name so they'd know who to thank. Some of them are very shy about it.”", thought: "Four hundred little roots, all knowing his name. He'll be the most famous man on the far slope." },
+      { stage: 1, text: "“A rabbit ate three seedlings. I've had a long talk with it. It's agreed to eat only the weeds. We'll see.”", thought: "It's a liar. I can tell. I like it anyway. I'll plant extra." },
+      { stage: 2, text: "“Mist on the far slope this morning, Sunlight! Our mist! I danced in it. Nobody saw. Two disciples saw.”", thought: "They saw everything. They clapped. I curtsied. I'm a terribly bad sect elder." },
+      { stage: 2, text: "“I painted the wood's rule on a board: Nothing Picked. Then I pulled a weed by accident and had to apologise to the whole slope.”", thought: "The slope forgave me. It's a very kind slope. I think it learned that from him." },
+      { stage: 3, text: "“The little one knows your voice now. It turns when you speak. It doesn't turn for me. I'm not jealous. I'm three hundred years old. Mm-hm.”", thought: "I'm a bit jealous. Only a leaf's worth. Maybe a branch." },
+      { stage: 3, text: "“Listening at dawn makes me sleepy all afternoon. I napped in the Herb Hall on a sack of ginseng. It was very comfortable for both of us.”", thought: "The ginseng said it didn't mind. Ginseng always says that." },
+      { stage: 4, text: "“The heartwood grew a whole span overnight after your breakthrough, Sunlight. It's very pleased with you. So am I. We had a long talk about it.”", thought: "It said he tastes of old roots and sunshine. I told it I already knew." },
+      { stage: 4, text: "“You gave it so much. Come and lie in the moss. I'll rub salve on your shoulders. For medical reasons.”", thought: "Very important medical reasons. I'll chatter about bark density the whole time so he doesn't notice how long it takes." },
+      { stage: 5, text: "“The little one asked me today why you're so tall. I told him you were watered a lot as a child. He believed me.”", thought: "He'll ask Sunlight next. Sunlight will go along with it. Sunlight always goes along with it." },
+      { stage: 5, text: "“The first ring has started seeding the second all by itself, Sunlight. It doesn't need us any more. It just likes us.”", thought: "That's the best thing a wood can do, and the best thing a child can do. Mm-hm. I'm so proud I could bloom." },
     ],
   },
 };

@@ -135,7 +135,7 @@ export const DREAMS_B: Record<string, Dream> = {
             prompt: "Two hundred and six. Did you count the cup too, or only the breaths?",
             reply:
               "*Her ears go red.* “The cup was eleven sips.” *She hears herself and scowls harder.* “I count everything. You know that. It is not jealousy. It is arithmetic.” *She jabs the glaive butt lightly into your chest.* “Spar. I will be calmer after I hit you.”",
-            thought: "Eleven sips. I counted his sips. I am a duellist, not a jealous wife. Mostly. He laughed and took the spar anyway.",
+            thought: "Eleven sips. I counted his sips. I am a duellist, not a jealous girl. Mostly. He laughed and took the spar anyway.",
           },
           {
             tone: "noble",
@@ -231,7 +231,7 @@ export const DREAMS_B: Record<string, Dream> = {
             prompt: "Then put up the one you lost yesterday. About the bathhouse door.",
             reply:
               "*She freezes.* “That was not an argument. That was a negotiation.” *You wait.* *She chalks a very small mark under her own column, with enormous reluctance.* “The wall does not lie.” *She glares at it.* “I hate this wall. I love this wall. It is very inconvenient.”",
-            thought: "My own rule, used against me, at midnight, about a door. He is the only person who has ever out-ruled me on my own wall. I married him anyway.",
+            thought: "My own rule, used against me, at midnight, about a door. He is the only person who has ever out-ruled me on my own wall. I love him anyway.",
           },
           {
             tone: "noble",
@@ -364,7 +364,7 @@ export const DREAMS_B: Record<string, Dream> = {
             prompt: "*You climb up and sit beside her on the wall, shoulder to shoulder, and say nothing at all.*",
             reply:
               "*After a long time she leans into you, very slightly, the way she did on the arena steps long ago.* “You did not say anything.” *She watches a stranger fall well and get up.* “That was the right thing.” *She takes your hand, which she almost never does in daylight.* “Stay. Just this morning. Then we spar.”",
-            thought: "A morning with no glaive, on my own wall, holding my husband's hand in daylight. Two years ago I would have challenged anyone who suggested it.",
+            thought: "A morning with no glaive, on my own wall, holding his hand in daylight. Two years ago I would have challenged anyone who suggested it.",
           },
           {
             tone: "noble",
@@ -388,7 +388,7 @@ export const DREAMS_B: Record<string, Dream> = {
     notes: [
       { stage: 0, text: "Thirty paces. I counted again. Thirty-one with your stride. We use mine.", thought: "I paced it four times after he left. Thirty every time. I do not trust thirty. I trust him to argue about it." },
       { stage: 0, text: "Bring iron. Not today. Soon. I am impatient. That is a fact, not a complaint.", thought: "I have never wanted to build anything. Only to break things. This is a new hunger. It does not sit still." },
-      { stage: 1, text: "The rim held. My shoulder is purple. Come and look. You will not believe the size of it.", thought: "I am inviting my husband to admire a bruise. My grandmother would be appalled. Then she would ask to see it too." },
+      { stage: 1, text: "The rim held. My shoulder is purple. Come and look. You will not believe the size of it.", thought: "I am inviting the Sovereign to admire a bruise. My grandmother would be appalled. Then she would ask to see it too." },
       { stage: 1, text: "Measured the terraces. Too small. Everything is too small now. I blame you.", thought: "Since the iron went in I keep seeing the crowd that is not there yet. I want them. I want them watching." },
       { stage: 2, text: "Sat in every seat again. Two hundred and eleven. All good. Seat forty is still yours.", thought: "I checked seat forty twice. It has the best view of the ring and of me. That is not a coincidence. He does not need to know that." },
       { stage: 2, text: "Wrote a notice. Eleven words. Do not add any.", thought: "He will add one. It will be a good one. I will scowl and keep it. That is how we write things now." },
@@ -704,7 +704,7 @@ export const DREAMS_B: Record<string, Dream> = {
             prompt: "You're doing a voice. You think it's neutral. It isn't.",
             reply:
               "*She lowers the letter.* “My voice is perfectly neutral.” *She picks up the next one and reads it in a tone of icy detachment, and her eyes fill halfway through, and she has to stop.* “...That one is from the salt merchant's girl. She's getting married. To someone she chose.” *She glares at you.* “This is your fault. You made breakfast emotional.”",
-            thought: "I couldn't finish a letter at breakfast. In front of him. He didn't laugh. He passed me a napkin with a straight face. I nearly married him again on the spot.",
+            thought: "I couldn't finish a letter at breakfast. In front of him. He didn't laugh. He passed me a napkin with a straight face. I nearly drew up a new contract on the spot.",
           },
           {
             tone: "villain",
@@ -796,6 +796,404 @@ export const DREAMS_B: Record<string, Dream> = {
       { stage: 4, text: "I've written him an eleven-page speech. I suspect I won't need it. I'm keeping it anyway, for the archive of things I was ready to say.", thought: "An archive of speeches I never gave. Most of them are about the Empress. One is about him. That one I'll give eventually. Not yet." },
       { stage: 5, text: "The charter hangs above my bed now. You'll have to explain to visitors why my bedchamber has a legal document framed in it. I shan't.", thought: "Gu Qingcheng belongs to no one. Thirty-one witnesses and his name. I read it every night before I sleep. It's better than any poem." },
       { stage: 5, text: "Miss Xiu has caught her first embezzler. She signed the report with her own name, my lord, and no one's leave.", thought: "No one's leave. When I was her age I signed nothing but other men's ledgers. The world has moved one clause forward. We moved it." },
+    ],
+  },
+  // ===================================================================================
+  // SU TANG: a house by the gate for foundlings, and a family name she chooses herself
+  // ===================================================================================
+  sutang: {
+    title: "The House of Found Names",
+    goal: "To build a house by Cloudpeak's gate for children left on doorsteps, under a family name she chooses herself, so no foundling grows up as nobody.",
+    opening:
+      "*Su Tang brings your tea at the usual hour, pours it, and doesn't say one word about anybody, which has never once happened.* “A baby was left on the steps of one of my teahouses last night. Qingyun. A girl. No note.” *Short. Flat.* “At least I had a note.” *Then it all comes out at once.* “And the girls will mind her, of course they will, but then what? She grows up in a kitchen being furniture, and nobody gives her anything, not even a family name, and I know exactly how that goes, I've done it, it's horrible...” *She takes a breath.* “I want a house. Here, by the gate. For every baby anybody leaves on any step in the Nine Provinces. Beds. Letters. A kitchen. And a family name, a real one, that they all share.” *She looks at the teapot, not at you.* “I'll choose it myself. You said a name is something you choose.”",
+    steps: [
+      {
+        title: "A Roof by the Gate",
+        ask: "Timber, bamboo or ironwood: twenty beds' worth of house by the gate, and a roof that never leaks on anyone.",
+        need: { kind: "materials", category: "Timber" },
+        scene:
+          "*The house goes up beside the gate kitchen, where her tea station first stood: a long low hall of pale timber with twenty beds along one wall and a hearth at the end.* *Su Tang is no use with a hammer. She hits her thumb twice, says three words the porters have never heard from a lady, and appoints herself foreman instead.* “Straighter. No, straighter. A baby could roll off that. Do you want a baby to roll off that?” *When you raise the ridge beam yourself, she climbs the ladder after you and ties a ribbon to it, an absurd puce one, in a bow so big it droops.* “For luck. And so everyone knows whose house it is.” *She sits on the beam beside you, legs swinging, looking down at the empty beds.* “At the tea house I slept under the drying racks. Seven years. Wet leaves dripping on me every night.” *Short. Flat.* “Nobody checked the roof.” *Then, brightly:* “So I'm checking this one personally, every time it rains, and if it drips on anybody I'm taking it out of the carpenters' tips. Ten cups a drip.” *The Qingyun baby is carried in that evening. The girls call her Pebble, for now.* “No real name yet,” *Su Tang says firmly.* “Not till I've chosen the family one.”",
+      },
+      {
+        title: "Rice, Quilts and Somebody Kind",
+        ask: "Spirit Stones for quilts, rice and a nurse who is actually kind. She has turned away eleven so far.",
+        need: { kind: "stones" },
+        scene:
+          "*She reports on the interviews over tea, counting them off on her fingers.* “Number three called the babies ‘it’. Gone. Number six asked what the wages were before she asked their names. Gone. Number nine was lovely but she's terrified of crying, which, in this job, Sect Master...” *Number twelve was Auntie Pei, a ferryman's widow who sang to a weeping porter in the kitchen yard until he stopped, and who has never been interviewed for anything in her life.* “Hired. Double wages. She cried. I didn't. Much.” *With your stones the quilts arrive: twenty of them, in colours that should not exist together, peach and violet and a green like a startled frog.* “Nobody bought me a quilt,” *Su Tang says, smoothing one onto a bed.* *Short.* “They're getting the loudest ones in the Nine Provinces.” *By the end of the week the network has sent four more: a boy found at a ferry landing, twins from a laundry step, a girl of six who walked up the mountain on her own because a porter told her there was a gate that opened.* *Su Tang watches the girl eat her third bowl of rice.* “Between you and me,” *she says quietly,* “that's the best gossip I ever spread.”",
+      },
+      {
+        title: "A Kitchen That Feeds Twenty",
+        ask: "Raise the Spirit Kitchen: twenty small mouths every morning, and nobody in her house is fed lukewarm anything.",
+        need: { kind: "building", id: "spirit_kitchen" },
+        scene:
+          "*The new kitchen has a low hearth and a row of little stools, and Su Tang is teaching six children to carry trays.* “Elbows in. Eyes on the cups, not on your feet. A good pourer is invisible.” *She hears herself and stops.* “No. Forget that. A good pourer is whatever she likes.” *The girl of six, carrying her first full teapot, trips on a stool, and the pot smashes across the flagstones.* *She freezes. She puts her arms over her head.* *Su Tang is on her knees beside her before you have moved.* “Hey. Hey.” *She takes the girl's hands down gently and turns her own wrists over, so the old burn scars show.* “See these? I dropped a pot when I was your age. The mistress held my hands on the stove so I'd remember. A friend stitched them for me after.” *Short. Very flat.* “In this kitchen, nobody gets hit. Nobody gets burned. We just make more tea.” *She stands and puts the kettle on again, humming, and after a long moment the girl starts picking up the pieces.* *Later Su Tang leans against you in the doorway.* “I didn't cry,” *she says.* “You didn't see me cry. That's the official record.”",
+      },
+      {
+        title: "Twenty Names in Teacups",
+        ask: "Only your evenings: she is choosing the family name, and needs someone to say each one aloud, slowly.",
+        need: { kind: "time" },
+        scene:
+          "*Every evening for a week she brings you a tray of upturned teacups, each with a name brushed inside it.* “Say it. Slowly. Like you're calling a child in for supper.” *You say them.* *She rejects every one.* “Too grand. That's a magistrate's name.” “That one sounds like a sneeze.” “That's what Azure Peak calls its pigs, I'm almost sure.” *On the seventh evening the tray holds a single cup, and in it, instead of a name, a scrap of yellowed paper.* *You know it. The note from her swaddling. ‘Tang’, in a nice hand.* *She doesn't say anything for a long time.* “It's the only thing anyone ever gave me for free.” *Her voice is very small.* “I always thought it was nothing. One word. Not even a family name.” *She takes the scrap out of the cup and holds it up to the lamp.* “So I'm giving it away. To all of them. Every child in that house will be a Tang.” *She looks at you, and the chatter comes back all at once.* “That's how you know a thing's worth something, Sect Master, when you can give it away and still have it, and between you and me I've been thinking about this since I was nine.”",
+      },
+      {
+        title: "A Name Nobody Can Strike Out",
+        ask: "Grow a great realm stronger: a family register is only as safe as whoever stands behind it.",
+        need: { kind: "realm" },
+        scene:
+          "*A clan steward came to the gate last month asking about one of her boys: some lord's son, left by a maid, now suddenly wanted back as a spare heir. Su Tang sent him off with a cup of tea and a very precise list of the lord's debts.* “He'll be back,” *she told you then. Short. Flat.* “With more men. A register's only a register if nobody can tear a page out of it.” *He comes back the week after your breakthrough, with twelve men and a writ.* *You walk down to the gate. You do not speak. The air around you grows heavy enough that the steward's writ curls in his hand, and his twelve men discover urgent business elsewhere.* *He bows, very low, and leaves without a word.* *Su Tang stands beside you at the gate with the boy holding her skirt.* “That's what I needed.” *She looks up at you.* “Not for me. Nobody ever wanted me back, which, I'll be honest, was very convenient.” *She ruffles the boy's hair.* “For the book. So every name in it stays in it.” *She lets out a long breath, then grins.* “And now every clan steward in three provinces is going to hear about this by supper. I'll make sure of it. Free of charge.”",
+      },
+    ],
+    celebration: {
+      title: "The First Page of the Tang Register",
+      scene:
+        "*Naming day. A long table runs from the new house to the gate, and everybody comes: porters and ferrymen, tea-girls from forty teahouses, laundry women, three aunties from Qingyun carrying embroidered cushions, Auntie Pei in her best jacket, and the gate guard, who has learned a poem for the occasion and recites it very badly to enormous applause.* *Su Tang sits at the head of the table in silk and eleven ribbons, with a new book bound in plain grey and a brush in her hand.* *One by one the children come up. The ones old enough choose their own names. The boy from the ferry landing chooses Dumpling and will not be talked out of it. The twins choose Kettle and Ladle. The girl of six thinks very hard and chooses Lantern, because a lantern is a thing people look for.* *For the babies Su Tang chooses, slowly, saying each one aloud. Pebble becomes Tang Pebble, which she says is perfect, because pebbles are the steps of mountains.* *Twenty-three names. Each written in her best hand. Each with the same family name before it.* *Then she turns to a fresh line and writes her own: ‘Tang, called Su Tang. Founder. Left on a step. Chose a name.’* *She turns the book to you.* “Witness, please, Sovereign. In ink. So Heaven can't pretend it didn't happen.” *You sign.* *The table roars.* *And then little Lantern climbs onto the bench beside her with a teapot far too big for her, and pours Su Tang a cup, the first anyone at the table has poured for her all day.* *It is lukewarm.* *Su Tang drinks every drop, eyes streaming.* “Best cup I've ever had,” *she announces to the whole table.* “You didn't hear it from me.”",
+      glyph: "名",
+      boon: "gather",
+      boonLabel: "The Tang children's errands",
+      painting:
+        "Su Tang in ribboned silk at the head of a long table by Cloudpeak's mountain gate, tears on her cheeks, drinking from a cup that a small girl has just poured her, with a grey family register open before her and porters, tea-girls and children crowding round.",
+    },
+    beats: [
+      {
+        stage: 0,
+        title: "Gossip Hour, Suspended",
+        scene:
+          "*She rings the little brass bell for gossip hour as usual, then reads from her ledger.* “Item one: cots, twenty, bamboo. Item two: quilts, how many is too many, discuss. Item three: does a baby need a pillow or is that a myth.” *She stops and puts the bell down.* “I'm boring now. I've gone boring. Say something.”",
+        options: [
+          {
+            tone: "noble",
+            label: "Tell her it's the best gossip hour yet",
+            prompt: "That's the best gossip hour you've ever held. It's about people who'll matter.",
+            reply:
+              "*She looks at the ledger, then at you.* “People who'll matter.” *She rings the bell again, softly.* “Item four, then: the Sect Master says cots are better gossip than adultery.” *She writes it down.* “I'm putting that in the records. Some day a Tang child is going to read it and know you said it.”",
+            thought: "Cots are better than adultery. He said it with a straight face. I'll tell the first Tang child that story when she's old enough to appreciate how strange it is.",
+          },
+          {
+            tone: "charm",
+            label: "Offer a real scandal to liven it up",
+            prompt: "Item four: I happen to know who's been leaving rice cakes on the founder's shrine.",
+            reply:
+              "*She drops the ledger.* “You WHAT.” *She leans across the table.* “I've been trying to find that out for a year. A year, Sect Master. How much?” *You name your price: one evening helping her choose quilts.* “Done. Done. Who is it?” *You tell her. She sits back, devastated.* “...The gate guard. The poetry one. Of course it is.”",
+            thought: "The gate guard leaves rice cakes on a shrine. I paid a whole evening of quilts for it and I'd pay again. Gossip hour is saved.",
+          },
+          {
+            tone: "villain",
+            label: "Tell her the cots are leverage too",
+            prompt: "Not boring. Every child under your roof is a family owing you. In twenty years you'll own half the valley's loyalty.",
+            reply:
+              "*She tilts her head.* “Loyalty.” *She thinks about it.* “No. I don't want them owing me. That's how the tea house raised me. Everything was a debt.” *She closes the ledger.* “They'll owe me nothing. And they'll still come back. That's the trick, Sect Master. I learned it from you.”",
+            thought: "He offered me twenty years of leverage. I turned it down. He smiled like that was the answer he wanted. Maybe it was a test. Maybe I passed.",
+          },
+        ],
+      },
+      {
+        stage: 1,
+        title: "Checking the Roof",
+        scene:
+          "*It is raining hard after midnight when Su Tang knocks on your door with a lantern and a bucket.* “The roof. It's raining. I have to check the roof.” *She is already halfway down the corridor.* “Pebble's in there. If it drips on Pebble I'll die. I'll actually die.”",
+        options: [
+          {
+            tone: "charm",
+            label: "Take the bucket and go with her",
+            prompt: "*You take the bucket from her.* After you, foreman.",
+            reply:
+              "*You inspect the whole roof by lantern light, every beam, while Pebble sleeps under a quilt the colour of a startled frog.* *Not one drop.* *Su Tang stands in the middle of the hall, dripping from the walk over, and laughs very quietly so as not to wake anyone.* “Dry. Completely dry.” *She looks at the bucket.* “I'm keeping this by the door anyway. For emotional reasons.”",
+            thought: "Not one drip. I stood in a dry house in the rain at midnight and felt rich. Seven years under the racks. I'll never sleep through a storm again. I don't mind.",
+          },
+          {
+            tone: "noble",
+            label: "Tell her you'll sit up in the house until dawn",
+            prompt: "Go back to bed. I'll sit up in the house till the rain stops and watch the roof myself.",
+            reply:
+              "*She stares at you.* “The Sovereign. Sitting up all night watching a roof.” *She doesn't go back to bed. She sits down beside you on the end of an empty cot instead, and falls asleep on your shoulder before the second bell.* *In the morning she wakes up and says, with enormous dignity:* “I was checking the roof with my eyes closed.”",
+            thought: "I meant to stay awake. I slept on his shoulder in my own house with the rain outside. Somebody watched the roof for me. Nobody ever did, at the tea house.",
+          },
+          {
+            tone: "intimate",
+            label: "Pull her back in out of the rain first",
+            prompt: "*You catch her wrist and pull her back inside, out of the cold, before she reaches the door.*",
+            reply:
+              "*She bumps into your chest, wet hair and lantern and all.* “The roof...” *You tell her you checked it before bed. Twice.* *She goes very still.* “...You checked my roof?” *She sets the lantern down very carefully.* “Without telling me.” *Her arms go round your neck.* “That's the most romantic thing anyone's ever done. Don't tell anyone. Well. Tell everyone.”",
+            thought: "He checked the roof before I even thought to. Twice. I'm going to brag about this to the whole outer court. Quietly. With details.",
+          },
+        ],
+      },
+      {
+        stage: 2,
+        title: "Like a Teapot",
+        scene:
+          "*Auntie Pei has informed Su Tang, in front of everyone, that she holds babies like teapots.* *Su Tang corners you outside the house, holding Pebble at arm's length, very level, spout first.* “Is this wrong? Be honest. Is this a teapot hold?”",
+        options: [
+          {
+            tone: "noble",
+            label: "Show her gently how to hold the baby",
+            prompt: "*You take Pebble and settle her against your shoulder, one hand under her, one on her back.* Like this. Close. She wants to hear a heartbeat.",
+            reply:
+              "*Su Tang watches very carefully, as if memorising a spy's route.* *Then she takes Pebble back and copies you exactly, stiff as a post.* *Pebble yawns and falls asleep against her neck.* *Su Tang does not breathe for a while.* “...Oh,” *she whispers.* “Oh. She likes my heartbeat.” *Short.* “Nobody ever held me like this. I didn't know it was a thing you could learn.”",
+            thought: "Pebble fell asleep on me. On my heartbeat. I learned it from him in one go. Some things you can pick up in a minute and they still change your whole life.",
+          },
+          {
+            tone: "charm",
+            label: "Tell her it's an excellent teapot hold",
+            prompt: "It's a perfect teapot hold. If she were a teapot, she'd be honoured.",
+            reply:
+              "*She glares.* “That's not helpful.” *Pebble chooses that moment to dribble on her sleeve.* *Su Tang looks at the sleeve.* “She's leaking. Teapots leak.” *She pulls Pebble in close in sheer self-defence, and the baby settles at once.* *She stares at you.* “Did you do that on purpose? You did that on purpose.”",
+            thought: "He made me laugh until I held her properly by accident. That's a dirty trick. It's the kind I use. I fell for a man who steals my tactics.",
+          },
+          {
+            tone: "villain",
+            label: "Tell her to ignore Auntie Pei; her house, her hold",
+            prompt: "It's your house. Hold her however you like and let Auntie Pei mutter.",
+            reply:
+              "*She looks tempted. Then she looks at Pebble, who is starting to fuss.* “...No. Auntie Pei's right.” *She grimaces.* “Don't tell her I said that.” *She tucks Pebble in close.* “It's my house. That means I have to be good at this, not just in charge of it. That's different. I hate that it's different.”",
+            thought: "He gave me permission to be stubborn. I didn't take it. A Lady who runs a house has to learn from the nurse. That's new. I'm learning a lot of new things.",
+          },
+        ],
+      },
+      {
+        stage: 2,
+        wed: true,
+        title: "Who Pours for Whom",
+        scene:
+          "*Late in your chamber, she is curled against the pillows with the house ledger, yawning, and reaches for the teapot out of habit.* *You take it before she can.* *She stares at you as if you had drawn a sword.* “What are you doing? That's my pot.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Pour for her, and serve it to her in bed",
+            prompt: "*You pour, badly, and hand her the cup.* Tonight somebody pours for you.",
+            reply:
+              "*She takes the cup in both hands.* *She sips.* “It's lukewarm.” *She sips again.* “And too strong. And you slopped it.” *She drinks all of it.* “Best cup I've had all year.” *She sets the cup down, takes the ledger out of her own lap and drops it on the floor.* “Now come here. You've earned a tip.”",
+            thought: "My husband poured me tea in bed. Badly. I've poured for a thousand men and none of them ever thought to pour back. I tipped him very generously.",
+          },
+          {
+            tone: "charm",
+            label: "Ask her to grade your pouring",
+            prompt: "Grade me. Honestly. As a professional.",
+            reply:
+              "*She sits up, all business.* “Grip: weak. Angle: criminal. You poured from the side like a drunk inner disciple.” *She takes your hands and arranges them on the pot.* “Elbow in. Lift. Slowly.” *Her hands stay on yours longer than the lesson needs.* “...Better. Again. We'll practise every night until you're good.” *A pause.* “This may take years.”",
+            thought: "I've found a way to hold his hands every night under cover of instruction. Years of lessons. I'll make sure he never quite gets it right.",
+          },
+          {
+            tone: "noble",
+            label: "Tell her she has poured enough for one lifetime",
+            prompt: "You've poured for other people since you could walk. In this room, you don't have to.",
+            reply:
+              "*She looks at the teapot in your hand for a long time.* “In this room.” *Very quietly.* “I don't know how to be in a room and not pour.” *She leans back into the pillows.* “Teach me, then. Husband. Pour, and I'll practise just sitting.” *She lasts almost a whole cup before her fingers twitch toward the pot. She laughs at herself and doesn't take it.*",
+            thought: "Just sitting, while someone pours. I nearly couldn't. My hands didn't know what to do. He held one of them. That helped.",
+          },
+        ],
+      },
+      {
+        stage: 3,
+        title: "Lukewarm, on Purpose",
+        scene:
+          "*Little Kettle, four years old and serious as a magistrate, carries you a cup of tea across the whole kitchen with both hands.* *It is visibly lukewarm.* *Behind her, Su Tang is standing very still, mouthing a single word at you over the child's head, with great intensity: “Drink.”*",
+        options: [
+          {
+            tone: "noble",
+            label: "Drink every drop and thank her gravely",
+            prompt: "*You drink it all, slowly, and bow to the child.* Thank you. That's the finest cup I've had today.",
+            reply:
+              "*Kettle glows like a lantern and runs off to tell everyone.* *Su Tang lets out the breath she has been holding.* “You drank it.” *She comes over and takes the empty cup.* “Lukewarm. You hate lukewarm. Everyone knows. I've told the whole mountain.” *Quietly:* “Thank you. She'll remember that her whole life.”",
+            thought: "He drank lukewarm tea for a four-year-old and bowed. I've been lecturing that whole kitchen about temperature for a year and I've never been so glad to see it ignored.",
+          },
+          {
+            tone: "charm",
+            label: "Ask Kettle for a second cup, warmer",
+            prompt: "*You drink it and hold out the cup.* Excellent. Could I have another, a little warmer?",
+            reply:
+              "*Kettle takes this as a sacred commission.* *She marches back to the hearth, consults with Su Tang in a fierce whisper, and returns a full quarter of an hour later with a second cup.* *It is scalding.* *Su Tang, behind her, is shaking with silent laughter.* “Professional standards,” *she mouths.* *You drink it anyway.*",
+            thought: "Hot as the sun, on her second try. She's going to be the best pourer in the Nine Provinces. Possibly the most dangerous. Both are fine with me.",
+          },
+          {
+            tone: "villain",
+            label: "Tease Su Tang by grimacing, then drink it anyway",
+            prompt: "*You catch Su Tang's eye, wince theatrically at the first sip, then drain the cup with a straight face for the child.*",
+            reply:
+              "*Kettle notices nothing and beams.* *Su Tang notices everything.* *That evening your own tea, served by her own hand, is precisely lukewarm.* “Professional courtesy,” *she says sweetly.* “I hear you're very fond of it now.” *It is lukewarm for three days. On the fourth it is perfect, and comes with a kiss.*",
+            thought: "He made a face at my best pourer. I punished him for three days with exactly the right temperature of wrong. Then I forgave him. I always do. He knows.",
+          },
+        ],
+      },
+      {
+        stage: 4,
+        title: "One Bag of Sugar Plums",
+        scene:
+          "*{other} visited the house this afternoon with a bag of sugar plums, and every child in it is still talking about her.* *Su Tang is pouring tea in your study with unnecessary force.* “I'm there every single day. Every day, Sect Master. I've mopped up things I won't describe.” *Slop.* “One bag of sugar plums.”",
+        options: [
+          {
+            tone: "charm",
+            label: "Offer to buy her an even bigger bag of sugar plums",
+            prompt: "I'll buy you a bigger bag. Two bags. You'll crush her in the sugar-plum war.",
+            reply:
+              "*She tries very hard to stay cross.* “That's bribery.” *She lasts three breaths.* “...Three bags. And honeyed osmanthus cakes, because those are mine.” *She sits down with a huff and steals your cup.* “I'm not jealous. I'm competitive. It's a professional difference.”",
+            thought: "I'm not jealous. I'm competitive. I'll arrive tomorrow with three bags and cakes and watch them forget her name. Then I'll feel guilty and invite her back.",
+          },
+          {
+            tone: "noble",
+            label: "Tell her the children run to her when they are frightened",
+            prompt: "They ran to her for sugar plums. Who do they run to when they've had a nightmare?",
+            reply:
+              "*She stops pouring.* “...Me.” *She sets the pot down.* “Lantern came and found me at the third bell last night. Not Auntie Pei. Me.” *She sits, slowly.* “I suppose sweets are for visitors.” *A small smile.* “Nightmares are for family.”",
+            thought: "Nightmares are for family. I said it out loud and it was true. I'm somebody's family. Twenty-three somebodies. Let her have the sugar plums.",
+          },
+          {
+            tone: "villain",
+            label: "Tell her to put {other} on the rota, then",
+            prompt: "If they love her so much, put her on the mopping rota.",
+            reply:
+              "*Her eyes light up wickedly.* “The mopping rota.” *She is already reaching for her ledger.* “Tuesdays. Mornings. After the porridge.” *She writes it in with relish, then pauses.* “...She'll probably do it, you know. And be good at it. And then they'll love her even more.” *She sighs.* “I'll give her Thursdays. Thursdays are easier.”",
+            thought: "I meant to punish her with Tuesdays. I gave her Thursdays. I'm getting soft. Being a mother is very bad for my villainy.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 0,
+        wed: true,
+        title: "Say It Again, Slower",
+        scene:
+          "*That night, in your bed, she can't stop tracing characters on your palm with one finger, over and over.* *It takes you a while to understand: it is her name, as she wrote it in the register.* “Tang, called Su Tang. Founder.” *She looks up at you.* “Say it. The whole thing.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Say it slowly, against her ear",
+            prompt: "*You say it against her ear, slowly, the whole line.*",
+            reply:
+              "*She shivers.* “Again. Slower.” *You say it again, slower.* *She turns her face into your neck.* “Nobody's ever said my whole name. I didn't have one.” *Her fingers slide from your palm to your sash.* “Keep saying it. Don't stop when I get distracted.” *You don't. She gets very distracted.*",
+            thought: "My whole name, in my husband's voice, in the dark. Founder. Left on a step. Chose a name. Chose him. I'll hear it every time I fall asleep from now on.",
+          },
+          {
+            tone: "noble",
+            label: "Tell her the name means something now",
+            prompt: "Tang. Twenty-three children carry it now. It means something.",
+            reply:
+              "*She is quiet for a long time.* “It means something.” *She traces it on your palm once more.* “When I was little I thought it was a mistake. Like someone started writing my name and got called away.” *Her voice wobbles.* “Maybe they just got it right the first time. One word. Enough for everyone.”",
+            thought: "One word, enough for twenty-four. The woman with the nice hand didn't leave me nothing. She left me a family name and the room to grow into it.",
+          },
+          {
+            tone: "charm",
+            label: "Ask whether you get one too",
+            prompt: "And me? Do I get to be a Tang?",
+            reply:
+              "*She sits up, scandalised.* “You? You've got a name. A whole famous one.” *She considers you.* “...Honorary. Third class. You'd have to pass the kitchen test.” *She lies back down on your chest.* “Lukewarm tea, from a four-year-old, with a smile. Oh wait. You passed that.” *A pause.* “Fine. Honorary, first class. Don't tell the children, they'll want ribbons for you.”",
+            thought: "An honorary Tang. The Sovereign of Cloudpeak in my family register, in the margin, in my own hand. I might actually do it. Small letters.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 3,
+        title: "Dumpling's Appeal",
+        scene:
+          "*Tang Dumpling, aged seven, has come to your study with Su Tang to lodge a formal appeal.* *He wishes to change his name to General.* *Su Tang stands behind him with her arms folded and a face of iron.* “It's in the register now, in ink. But the Sovereign is the witness, so the Sovereign decides.”",
+        options: [
+          {
+            tone: "noble",
+            label: "Rule that a chosen name can be chosen again, once",
+            prompt: "A name is something you choose. That means you can choose again, once, when you're older. Keep Dumpling until you're ten, then decide.",
+            reply:
+              "*Dumpling considers this with enormous gravity, then bows.* “Ten. Then General.” *He marches out.* *Su Tang looks at you, half exasperated, half something softer.* “Once. When they're older.” *She writes it in the front of the register: ‘Every Tang may choose again, once.’* “That's a good rule. I'd have wanted that rule.”",
+            thought: "Every Tang may choose again. I chose my name once, at twenty. They'll get to choose twice. That's double what I had. Double, like the wages.",
+          },
+          {
+            tone: "charm",
+            label: "Offer a compromise: General Dumpling",
+            prompt: "What about General Dumpling? A title and a name. Very distinguished.",
+            reply:
+              "*Dumpling's eyes go round.* “General Dumpling.” *He tries it out loud three times, each more pleased.* “Yes.” *He bows and runs to tell the twins.* *Su Tang covers her face.* “He's going to make everyone call him that for the rest of his life.” *Through her fingers:* “It's perfect. I hate you. It's perfect.”",
+            thought: "General Dumpling. I'll hear it shouted across the yard for the next sixty years. The Sovereign gave a foundling a rank on his third day as a Tang. Typical.",
+          },
+          {
+            tone: "villain",
+            label: "Rule that ink is ink, and the name stands",
+            prompt: "Ink is ink. You chose Dumpling in front of the whole valley. A man stands by his word.",
+            reply:
+              "*Dumpling's lip trembles, then sets.* “A man stands by his word.” *He straightens.* “Then I'll be a Dumpling so frightening nobody laughs.” *He marches out like a soldier.* *Su Tang watches him go.* “That was harsh.” *A pause.* “He'll be terrifying by twelve. Everyone will whisper ‘that's Tang Dumpling’ the way they whisper your name.”",
+            thought: "He held the boy to his word and the boy rose to it. I don't always like the way he teaches. I always like who comes out the other side.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 7,
+        title: "The Other Gossip Hour",
+        scene:
+          "*You pass the house and hear a little brass bell. Inside, the twins are seated on a bench before an audience of eight children, holding gossip hour.* “Item one,” *Ladle announces.* “The gate guard leaves rice cakes on the shrine. Item two: the Sovereign cannot whistle.” *Behind you, Su Tang makes a sound like a kettle boiling over.* “I never told them that. I never sold that one. Not ever.”",
+        options: [
+          {
+            tone: "charm",
+            label: "Whistle, badly, from the doorway",
+            prompt: "*You lean into the doorway and attempt to whistle.*",
+            reply:
+              "*Nothing comes out but air.* *Ten small faces turn to look at you in total silence.* *Then Kettle rings the bell solemnly.* “Item two: confirmed.” *The room dissolves.* *Su Tang is laughing so hard she has to hold the door frame.* “They worked it out themselves,” *she gasps.* “They're mine. They're really mine.”",
+            thought: "They found his secret on their own, and he confirmed it for them in person. My children. My terrible, wonderful, nosy children. I've never been prouder.",
+          },
+          {
+            tone: "noble",
+            label: "Tell her you're proud of them, and of her",
+            prompt: "They listened, they noticed, and they reported. You raised good ears. I'm proud of them. And of you.",
+            reply:
+              "*She stops being outraged mid-breath.* “Good ears.” *She looks through the doorway at the twins, who are now debating whether the gate guard's rice cakes are a romance.* “I raised good ears.” *Her eyes go bright.* “Nobody's going to pour tea in front of these and think they're furniture.” *She takes your arm.* “Come away before they notice us. They'll want a statement.”",
+            thought: "Nobody will ever think these children are furniture. That was the whole point. I didn't know it would look like a bench and a bell and my own secrets.",
+          },
+          {
+            tone: "villain",
+            label: "Ask her how much she'd charge to keep it from spreading",
+            prompt: "What's your fee to keep item two inside this house?",
+            reply:
+              "*She turns to you with the old broker's gleam.* “For this? From the Sovereign? Ten cups a day. For life.” *She considers the twins.* “And I'll have to pay them off, too. Sweets. A great many sweets.” *She shakes your hand.* “Pleasure doing business. Between you and me, it's already all over the outer court, but I'll take the cups anyway.”",
+            thought: "Ten cups a day for a secret that's already out. He paid without blinking. He likes paying me. I like being paid. It's a very good arrangement.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 14,
+        title: "A Note in a Nice Hand",
+        scene:
+          "*A porter brings a new baby up the mountain at dawn, a boy found on a temple step.* *Tucked into his swaddling is a scrap of paper with a single character on it, in a careful, loving hand.* *Su Tang holds the note for a long time.* *Short. Flat.* “Someone wanted him to have something.”",
+        options: [
+          {
+            tone: "noble",
+            label: "Suggest she write a note for every child who comes without one",
+            prompt: "Then the ones who come with nothing should get a note too. In your hand.",
+            reply:
+              "*She looks up.* “A note. For each of them.” *She thinks.* “I'd write... their name. And something true. ‘You were wanted here.’” *She tucks the boy's own note back into his blanket, very carefully.* “I'll write Pebble's tonight. And Lantern's. And all of them.” *Her voice cracks.* “I'd have given anything for one more line on mine.”",
+            thought: "Twenty-four notes, in my own hand. ‘You were wanted here.’ I'll write them all tonight. I'll write slowly, so the hand is nice.",
+          },
+          {
+            tone: "intimate",
+            label: "Hold her while she holds the baby",
+            prompt: "*You put your arms around her from behind as she holds the baby, and say nothing.*",
+            reply:
+              "*She leans back into you.* *The baby yawns.* “He's got a name already,” *she whispers.* “Half of one. Like me.” *She is crying quietly, and she lets you see it, which she almost never does.* “Tang will be the other half. He'll have a whole name before he can walk.” *She turns her head and presses her wet cheek to yours.* “Stay a minute. I'm not done crying.”",
+            thought: "I let him see me cry over a note that wasn't mine. It was mine, though. All of them are mine. He held on until I was done. He always does.",
+          },
+          {
+            tone: "charm",
+            label: "Ask what the character on the note is",
+            prompt: "What does it say?",
+            reply:
+              "*She shows you, and laughs through her tears.* “Peach. It says Peach. Somebody named a baby boy Peach.” *She wipes her eyes on her sleeve.* “General Dumpling's going to be unbearable about it.” *She lifts the boy up to look at him.* “Tang Peach. Welcome home, little fruit. You're going to need a very loud quilt.”",
+            thought: "Tang Peach. The house is turning into a market stall. I wouldn't change one of them. I'll make the loudest quilt in the Nine Provinces tonight.",
+          },
+        ],
+      },
+    ],
+    notes: [
+      { stage: 0, text: "They say nine babies are left on doorsteps in the Nine Provinces every single night. I don't know who ‘they’ are. It's me. I counted.", thought: "I asked every girl in every teahouse. Nine a night. I was one of them once. I can't stop doing the sum." },
+      { stage: 0, text: "Bought a ledger just for the house. The first page says ‘Beds: 0’. I hate that number.", thought: "Zero beds. I'm going to cross it out the day the first one's made, with the biggest brush on the mountain." },
+      { stage: 1, text: "The roof's up and it doesn't leak, I checked in the rain, and you didn't hear it from me but I slept there all night.", thought: "I slept in an empty bed in a dry house and listened to the rain on a roof I'd checked myself. Best night's sleep of my life." },
+      { stage: 1, text: "Pebble has a tooth. One tooth! Come and see it, it's the best tooth in Cloudpeak, I'd price it at a hundred cups.", thought: "I've never been so excited about anything that wasn't a secret. A tooth. One tooth. I'm ruined." },
+      { stage: 2, text: "Auntie Pei sings to them at night. Some old ferry song. I stood outside the door for an hour like an idiot.", thought: "Nobody sang to me. I stood in the dark and let her sing to me too, a little, through the door. Don't tell anyone." },
+      { stage: 2, text: "The quilts cost twice what I budgeted. I paid. Don't look at the ledger. Especially page four.", thought: "Page four says ‘quilts: worth it’ in letters so big they go off the edge. I'm a terrible bookkeeper now. Lady Gu would weep." },
+      { stage: 3, text: "The kitchen fed twenty-two this morning. Nobody's tea was lukewarm. Mine was, but a three-year-old poured it, so it counts.", thought: "Lukewarm, from a three-year-old, and I drank it all and said thank you. A year ago I'd have sent it back. I'm changing. It's alarming." },
+      { stage: 3, text: "Between you and me, the twins have started their own gossip ring. They're four. I'm so proud I could burst.", thought: "Four years old and already trading secrets for sweets. Heaven didn't write any of them either. Heaven's going to regret that." },
+      { stage: 4, text: "I've decided on the name. I'm not telling anyone but you. Come tonight. Bring your ears.", thought: "One word, from a scrap of paper I've kept in my sleeve since I was nine. I'm going to say it out loud to him and then I'm going to cry. In that order." },
+      { stage: 4, text: "A clan steward came sniffing about one of my boys. I sent him off. He'll be back. Hurry up getting stronger, please, Sect Master.", thought: "I can scare off a steward with a list of debts. I can't scare off twelve men with a writ. He can. I hate needing it. I'm glad I've got it." },
+      { stage: 5, text: "Twenty-three Tangs in the register. Every one with a name somebody chose. Twenty-four, counting me.", thought: "Twenty-four, counting me. I've never been counted in anything before. Now I'm the first line of a whole book." },
+      { stage: 5, text: "Another baby came today, from a ferry landing. She's a Tang already. That's the fastest anybody in the Nine Provinces ever got a family.", thought: "Up the mountain at noon, a family name by supper, a quilt by bedtime. It took me twenty years. It took her half a day. Good." },
     ],
   },
 };

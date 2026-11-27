@@ -1336,4 +1336,449 @@ export const DREAMS_E: Record<string, Dream> = {
       },
     ],
   },
+
+  // ------------------------------------------------------------------ Shen Yi (sword fairy, "Sovereign", "this one")
+  shenyi: {
+    title: "The School by Li Dahe's Field",
+    goal: "To found a sword school in the farmer's village for children no Pavilion would ever take, teaching a sword that asks before it strikes.",
+    opening:
+      "*A month after the cloud-steps, Shen Yi requests an audience by formal letter, although you share a breakfast table.* *She bows by the rites and unrolls a scroll across your desk.* “This one has drafted a proposal. When she knelt in Li Dahe's field, his sons watched from the doorway. The elder is eleven now. Last week he sent a letter asking whether she would teach him the sword, so that the next time a blade comes down from the sky, he can stop it.” *Her finger rests on the scroll.* “The Pavilion takes foundlings and saints. It has never taken a farmer's son. This one would like to teach the children no Pavilion would take, in his village, and teach them the third form first: the one that hesitates.” *Then the composure cracks, scarlet to the ears.* “I do not know how to speak to children. I have never been one. I would like you there.”",
+    steps: [
+      {
+        title: "A Barn by the Field",
+        ask: "The village will sell us its old threshing barn for a hall. This one insists on paying a fair price, and then some.",
+        need: { kind: "stones" },
+        scene:
+          "*The negotiation in the headman's house is the strangest you have ever witnessed.* *The village elders, mortified to be paid at all by a lady from the clouds, name a low price. Shen Yi, by the rites of fair dealing, names a higher one. They name a lower. She names a higher.* *It goes on for an hour, with great courtesy on all sides, the price climbing and falling like a crane on the wind, until Li Dahe's widow, who has said nothing, sets down her tea.* “Pay what's fair, girl. Then come to dinner.” *Shen Yi goes very still. Then she bows, lower than the rites require, and pays exactly what is fair.* *The barn smells of old rice straw and swallows. She walks it end to end, measuring with her strides, and marks the training floor on the beaten earth with the point of her scabbard.* *You sweep. She lets you, and then corrects your sweeping, and then takes the broom.* *At the widow's table that night she eats very carefully and says almost nothing, and when the widow refills her bowl without asking, Shen Yi has to look at the ceiling for a while.*",
+      },
+      {
+        title: "Forty Wooden Swords",
+        ask: "Children begin with wood. Bring spirit timber for forty practice swords that will not splinter in small hands.",
+        need: { kind: "materials", category: "Timber" },
+        scene:
+          "*You carve them together on the cloud-terrace over many evenings, the cranes watching from the balustrade.* *She has the widow's list of names and ages, and she measures each sword to a child's arm by the list, frowning at every length as if it were a verdict.* “This one was given a steel sword at five. It was too heavy. She was told the weight was a lesson.” *She sets down a finished blade, light as a reed.* “It was not a lesson. It was only heavy.” *On the guard of every sword she carves a single character, with a fine knife and enormous care: 問. Ask.* “Before the first form, the second, any form at all, a sword must ask. Who is in front of me? What has he done? Do I know, or have I been told?” *Her knife pauses.* “No one asked those questions over Li Dahe. Not even this one.” *She blows the shavings from the character.* “These children will ask them before they learn to hold the hilt properly.” *She hands you the fortieth sword to sand.* “You will ask them too, Sovereign. Every morning. This one will check.”",
+      },
+      {
+        title: "The First Lesson",
+        ask: "Forty children arrive tomorrow. This one has drilled saints and is terrified. Please stand at the back of the barn.",
+        need: { kind: "time" },
+        scene:
+          "*The first morning is chaos.* *Forty children, two goats and a great deal of noise. Shen Yi stands at the front in immaculate white and opens with the Pavilion's salute, and forty children copy it, badly, and giggle.* *By the second hour she has lost three swords to a game of tag and a ribbon to the goat.* *Then a small girl at the front puts up her hand.* “Have you ever killed anybody?” *The barn goes silent.* *You see Shen Yi's hand tighten on her sleeve.* “Yes,” *she says.* “A farmer. From this village. His name was Li Dahe.” *Every head turns to two boys near the back.* *The elder stands up, eleven years old and white to the lips.* *Shen Yi kneels on the beaten earth, as she knelt in his father's field.* *For a long moment nobody breathes.* *Then the boy says, voice shaking,* “Mother says you knelt in the mud and said his name.” *He holds out his wooden sword, hilt first.* “Teach me the part where you stop.” *She takes it with both hands. It is a while before she can stand. When she does, she teaches the third form first, and the barn is very quiet, and nobody giggles at all.*",
+      },
+      {
+        title: "A Season on the Arena",
+        ask: "The eldest want a summer at Cloudpeak. Raise the Martial Arena so farm children may train where saints once did.",
+        need: { kind: "building", id: "martial_arena" },
+        scene:
+          "*Eight of them come up the mountain at midsummer, in straw sandals, staring at the raised arena's sword-scarred flagstones as if they were a temple.* *Some of the outer disciples do not hide their amusement.* *On the third day one of them, a tall boy with a good family and a bad attitude, challenges the smallest of Shen Yi's pupils, a farm girl of twelve, to an exchange of three.* *Shen Yi does not intervene. Her hand is very still on her sleeve.* *The girl loses the first exchange, and the second.* *In the third she opens with the hesitating form, and the disciple, who has never seen it, overcommits into the pause, and her wooden blade comes to rest a hair's breadth from his throat.* *She holds it there. She does not strike.* “Do you yield?” *she asks, exactly as she was taught.* *He yields. Then, red-faced, he asks her to show him how she did it.* *Shen Yi turns away to the balustrade so that no one will see her face, and you join her there.* “She hesitated,” *she whispers,* “and she won. The Pavilion called that a crack in the blade.” *Her voice breaks.* “It is the blade.”",
+      },
+      {
+        title: "A Master of Standing",
+        ask: "By the oldest rites a school needs a patron of high realm. This one could cheat the rite. She would rather you rose.",
+        need: { kind: "realm" },
+        scene:
+          "*When your realm settles she is waiting on the cloud-terrace with the charter already drafted, in forty-one revisions, the final one tied with a red ribbon.* “By the rites of the Nine Heavens, a school of the sword may be chartered only under the seal of a master of standing.” *She unties the ribbon.* “The rites were written so that no farmer could ever found one. This one considered forging a seal.” *A pause.* “She decided that if the school began with a lie, she would have built a small Tribunal.” *The charter names three: you, as patron. Herself, as master. And Li Dahe's widow, as witness for the village, who has signed with a careful cross.* *There is a fourth line, empty.* “For the first pupil to surpass this one,” *she says.* “It may take some years. It may not.” *She sets her brush beside yours and you sign together, her characters exact, yours too heavy, as always.* *She looks at the two names side by side for a long moment.* “No master's name above mine,” *she says quietly.* “Only a partner's beside it.” *She rolls the charter and holds it to her chest like a sword.* “Now no one can say it was not done properly.”",
+      },
+    ],
+    celebration: {
+      title: "The Hesitating Form",
+      scene:
+        "*The school's founding day comes at harvest, and the whole village is in the field where Li Dahe once worked: farmers with sickles in their belts, the headman in his good hat, and the widow in the front row with her two sons, the elder in a new white practice robe.* *A herald of the Cloud Throne has come down to read the charter aloud, and at the edge of the field, half hidden among the rice, stand three sword-maidens of the Pavilion of Nine Heavens who came without leave and will not say so.* *Shen Yi stands before the forty children in white, with a single red ribbon at her wrist.* *Before she draws, she says the name she says every morning.* “Li Dahe.” *And forty children, without being told, say it after her.* *The widow puts her hand over her mouth.* *Then they perform the forms for the village: the first, the second, and at last the third, forty wooden swords stopping in the same breath, a hair's breadth from nothing, held in the air while the wind moves through the rice.* *When it is done Shen Yi goes down the line and ties a red ribbon at every child's wrist, the colour the Pavilion forbade its saintesses.* “Item one,” *she tells them, very formally.* “A colour. It is yours now. The rites require that I have a witness.” *Her eyes find yours across the field.* *Then the widow asks that the school be named for her husband, and the herald writes it down: Dahe Hall.* *Shen Yi bows to the widow by every rite she knows, and then, against all of them, takes her hands and holds on.* *Afterwards, in the old barn, her composure is entirely gone.* “Forty of them, {name}. Forty swords that ask first.” *She laughs, wet.* “The Pavilion will hear of it by nightfall. I hope it is furious.”",
+      glyph: "問",
+      boon: "power",
+      boonLabel: "Dahe Hall's honest blades",
+      painting:
+        "In a golden rice field beside a village barn, Shen Yi in white with a red ribbon at her wrist leads forty farm children holding wooden swords in the hesitating third form, while the Sovereign, the villagers and a widow with her two sons look on.",
+    },
+    beats: [
+      {
+        stage: 0,
+        title: "The Rite for Addressing a Child",
+        scene:
+          "*You find Shen Yi in your study with a fresh draft and an air of grim determination.* “This one has drafted the rite for addressing a child.” *She looks at you.* “It requires testing. You will be the child, Sovereign. Kneel, please; you are far too tall.”",
+        options: [
+          {
+            tone: "charm",
+            label: "Kneel, and ask a child's question.",
+            prompt: "Kneel, look up at her very seriously, and ask why her ribbons float.",
+            reply:
+              "*She opens her mouth, consults the draft, and finds no answer in it.* “...That is not a question the rite anticipates.” *She thinks very hard.* “They float because this one is a cultivator.” *You ask why. She stares at you.* “Is this what they will do? Ask why after every answer?” *You nod.* *She sits down on the floor beside you, defeated.* “This one will need a much longer rite.”",
+            thought: "Two questions and my rite collapsed. Forty children will demolish me. He knew. He asked anyway. Good.",
+          },
+          {
+            tone: "noble",
+            label: "Tell her children only want to be heard.",
+            prompt: "I'll kneel. But I think the rite only needs one line: listen to them as if they matter, because they do.",
+            reply:
+              "*She looks at the long draft in her hands, then at you.* “One line.” *She lays the scroll down slowly.* “The Pavilion never listened to this one as a child. She was told what she was for.” *She picks up her brush and writes a single line on a clean sheet.* “Rite forty-six. Listen.” *She considers it.* “It is the shortest rite I have ever written. I think it may be the most difficult.”",
+            thought: "Listen to them as if they matter. No one did that for the foundling on the steps. I will do it forty times a morning.",
+          },
+          {
+            tone: "intimate",
+            label: "Kneel, and tell her she'll be loved.",
+            prompt: "I'll kneel. And as the child, I'll tell you something: they're going to love you, and you won't know what to do about it.",
+            reply:
+              "*The draft sags in her hands.* “That is not in the rite either.” *Her voice is not entirely steady.* *She kneels too, so that you are face to face on the study floor.* “If they do,” *she says quietly,* “what does one do about it?” *You tell her she'll work it out. She is a quick study.* “...This one apologises in advance,” *she says, and kisses you, and does not finish the apology.*",
+            thought: "They will love you, he said. I have never been loved by anyone small. I do not know the forms. I will learn them.",
+          },
+        ],
+      },
+      {
+        stage: 1,
+        title: "Splinters",
+        scene:
+          "*It is past midnight on the cloud-terrace and Shen Yi is still carving, her fine white hands full of splinters she has been ignoring for hours.* *She holds out the latest sword for your inspection without looking up.* “Twenty-two. This one estimates eighteen more by the full moon.” *A drop of blood runs from her palm onto the wood. She does not notice.*",
+        options: [
+          {
+            tone: "intimate",
+            label: "Take her hands and pull the splinters out.",
+            prompt: "Give me your hands. Every splinter. You can carve again after.",
+            reply:
+              "*She surrenders them with visible reluctance.* *You draw the splinters out one by one, and with each one she says, quite formally,* “Thank you,” *and then, by the twelfth,* “...This one did not realise there were so many.” *When you're done she leaves her hands in yours a long time.* “The Pavilion taught that pain was a lesson,” *she says.* “It was only pain.”",
+            thought: "Twelve splinters. Twelve thank-yous. I counted. He was very gentle. The Pavilion was not.",
+          },
+          {
+            tone: "noble",
+            label: "Take a knife and carve beside her.",
+            prompt: "Pass me a knife. We'll do eighteen by the full moon together, and you'll stop bleeding on the children's swords.",
+            reply:
+              "*She looks at the blood on the wood, startled, then at you.* “...That would have been inauspicious.” *She hands you a knife and a blank.* *You carve side by side until dawn, and she corrects every one of your characters, and keeps every one of them.* “Yours look as though they are shouting,” *she says.* “The children will like them best.”",
+            thought: "He carved beside me until dawn. His characters shout. Some child will love the loud one most. I hope so.",
+          },
+          {
+            tone: "villain",
+            label: "Confiscate the knife until morning.",
+            prompt: "I'm confiscating the knife. You can file a grievance in the morning.",
+            reply:
+              "*She stares at the empty space where the knife was.* “That is an abuse of authority.” *You agree.* *She folds her bleeding hands in her lap with tremendous dignity.* “This one will be filing a grievance.” *A pause.* “...After she has slept. And after you have seen to her hands. In that order.”",
+            thought: "He took my knife like a tyrant. I'll file the grievance. I'll also let him bandage me. Both things are true.",
+          },
+        ],
+      },
+      {
+        stage: 2,
+        title: "Questions, in Order of Difficulty",
+        scene:
+          "*Shen Yi comes back from the village at dusk with a sheet of paper and a haunted expression.* “The children were permitted questions. This one has written them down, in order of difficulty.” *She reads.* “Why is your ribbon red. Can the Sovereign fly. Are you married to him. Is it nice. Why don't you smile.” *She lowers the sheet.* “This one answered the first two.”",
+        options: [
+          {
+            tone: "charm",
+            label: "Offer to answer the rest, in person.",
+            prompt: "I'll come down tomorrow and answer the rest myself. Especially ‘is it nice’.",
+            reply:
+              "*She goes scarlet to the ears.* “You will not.” *A pause.* “...What would you say?” *You tell her.* *She folds the sheet very small, puts it in her sleeve, and refuses to look at you for the rest of the evening.* *At breakfast you notice she is smiling at her rice for no reason.*",
+            thought: "He told me what he would say to them. I am not repeating it. I am going to think about it at every meal.",
+          },
+          {
+            tone: "noble",
+            label: "Ask her the last question, gently.",
+            prompt: "Why don't you smile? I'd like to hear your answer too.",
+            reply:
+              "*She is quiet a long time.* “The Pavilion taught that a sword-saint's face should give nothing away. This one practised until it gave nothing.” *She looks at the sheet.* “A child noticed in one morning.” *Very slowly, she tries.* *It comes out crooked and real.* “...Was that correct?” *You tell her it was perfect.* “Then this one will practise the other way.”",
+            thought: "He asked the hardest question kindly, and I answered it. Then I smiled. It felt like loosening a ribbon.",
+          },
+          {
+            tone: "intimate",
+            label: "Answer the fourth question for her.",
+            prompt: "Tell them yes. Tell them it's very nice. And that you smile at home.",
+            reply:
+              "*She looks at you with her mouth slightly open.* *Then, quite deliberately, she smiles, the small, astonished one from the cloud-steps.* “This one smiles at home,” *she repeats.* “That is accurate. It is not suitable for children.” *She steps closer.* “It is suitable for you.”",
+            thought: "Is it nice, they asked. It is very nice. I will tell them so, with a straight face, and they will know I'm lying about the face.",
+          },
+        ],
+      },
+      {
+        stage: 2,
+        wed: true,
+        title: "Item Twenty-Three",
+        scene:
+          "*She is sitting up in bed with the list of forty-one on her knee and a fine brush in her hand, very straight.* “Husband. Item twenty-three has been outstanding for some time.” *She does not read it aloud.* *She holds the list out to you, finger on the line, and waits, scarlet to the collarbone and utterly composed about it.*",
+        options: [
+          {
+            tone: "intimate",
+            label: "Read it, and set the list aside.",
+            prompt: "Read it in silence. Then take the brush out of her hand and set the list on the floor.",
+            reply:
+              "*She watches you read it, and does not breathe.* *When you set the list down she lets go of the brush without protest.* “This one apologises in advance for...” *She does not finish.* *She never has.* *Much later, flushed and tangled in the covers, she reaches over the edge of the bed for the list and ticks the box with great precision.* “Satisfactorily concluded.”",
+            thought: "Twenty-three, ticked. Eighteen to go. I am in no hurry. I would like it to take years.",
+          },
+          {
+            tone: "charm",
+            label: "Ask her to read it aloud, by the rites.",
+            prompt: "The rites require that an item be read aloud before a witness. I'm the witness.",
+            reply:
+              "*She opens her mouth, closes it, and turns a deeper red than you knew was possible.* “The rites do not require that.” *You wait.* *She reads it aloud, very fast, in the voice she uses for Tribunal records.* *Then she drops the list and pulls the covers over both your heads.* “Do not ever make this one do that again,” *she says, from under them.* “...Unless she asks.”",
+            thought: "I read it aloud. In my judging voice. He laughed, and then he stopped laughing. Item twenty-three: concluded.",
+          },
+          {
+            tone: "noble",
+            label: "Ask if it's item twenty-three she wants, or him.",
+            prompt: "Is this for the list, or for you? I'd like to know which one I'm answering.",
+            reply:
+              "*She looks at the list, then at you, and slowly lowers it.* “...For me.” *Her composure cracks clean through.* “The list is only so this one can ask without asking. You knew that.” *She sets it aside.* “For me, {name}. It has been for me since item two.”",
+            thought: "He asked whether it was the list or me. Nobody ever asked whether I wanted something. Only whether it was permitted.",
+          },
+        ],
+      },
+      {
+        stage: 3,
+        title: "A Formal Grievance",
+        scene:
+          "*Shen Yi sets a folded document on your desk with immaculate form.* “A formal grievance.” *You read it.* *It concerns the Sovereign of Cloudpeak, who visited Dahe Hall on a hot afternoon and permitted forty pupils to abandon the third form and go swimming in the river.* “They were in the middle of a lesson,” *she says.* “You undermined the master's authority. In front of a goat.”",
+        options: [
+          {
+            tone: "noble",
+            label: "Apologise properly, and mean it.",
+            prompt: "You're right. It was your lesson and your school. I'm sorry; I'll ask you first next time.",
+            reply:
+              "*She blinks, as if she had prepared for a longer trial.* “...Accepted.” *She picks up the grievance, then puts it down again.* “The children enjoyed the river,” *she admits.* “Some of them could not swim. Now three of them can.” *She lifts her chin.* “Next time, ask. This one may well say yes. She would like to be asked.”",
+            thought: "He apologised without arguing. I had prepared three rebuttals. I will save them for something that matters less.",
+          },
+          {
+            tone: "charm",
+            label: "Point out she went in too, eventually.",
+            prompt: "I'll plead guilty, but the record should show that the master herself was in the river within the hour.",
+            reply:
+              "*She goes very still, and then very pink.* “The master went in to supervise.” *You note that the master was supervising from underneath a water fight.* “...The record will reflect that the master was ambushed.” *She tears the grievance neatly in half.* “By forty children. And her husband. Who will be doing extra forms tomorrow.”",
+            thought: "I was in the river. I was laughing. He saw. The grievance is withdrawn. The forms are not.",
+          },
+          {
+            tone: "villain",
+            label: "Defend it: they needed to be children.",
+            prompt: "They're children, not Pavilion saints. One afternoon of being children won't hurt the third form.",
+            reply:
+              "*Her jaw tightens.* “This one knows they are not saints. She was one.” *A long pause.* “...And no one ever let her go swimming.” *She looks at the grievance differently.* “You may be right. This one dislikes it.” *She refolds it carefully.* “Grievance amended. Swimming on the last day of every month. With the master's permission. Which she grants.”",
+            thought: "He argued and he was right. I was angry for the foundling who never swam. Now forty children will, every month.",
+          },
+        ],
+      },
+      {
+        stage: 4,
+        title: "Practising a Signature",
+        scene:
+          "*You find Shen Yi at her desk late at night, a stack of ruined sheets at her elbow, practising her own signature.* *Every one is perfect. She has discarded every one.* “This one has only ever signed beneath a master's name,” *she says, not looking up.* “It looks wrong on its own. As if it were missing something above it.”",
+        options: [
+          {
+            tone: "noble",
+            label: "Sign yours beside it. Nothing above.",
+            prompt: "Then let me sign mine beside it, not above, so it doesn't look alone.",
+            reply:
+              "*She slides a fresh sheet across.* *You sign next to her name, too heavy, as always.* *She looks at the two signatures side by side for a long time.* “It does not look missing any more,” *she says quietly.* “It looks accompanied.” *She keeps that sheet, and throws out every perfect one.*",
+            thought: "Accompanied, not ruled. Two names, one line. It is the shape of the life I chose.",
+          },
+          {
+            tone: "intimate",
+            label: "Take her hand and sign it with her.",
+            prompt: "Let me hold your hand while you write it. Not to guide it. Just so you're not alone with it.",
+            reply:
+              "*She lets you fold your hand over hers.* *The brush moves, steady, and her name appears on the page, exact and alone and perfectly fine.* “...It is only a name,” *she says, surprised.* “This one's own name.” *She turns her hand under yours, palm to palm.* “Thank you for not guiding it.”",
+            thought: "His hand on mine, not steering. I wrote my name and nothing above it. It held.",
+          },
+          {
+            tone: "charm",
+            label: "Draw a tiny crane above it instead.",
+            prompt: "If it needs something above it, add a crane. A small one. The Pavilion can't object to a crane.",
+            reply:
+              "*She stares at you.* “A crane.” *Then, quite seriously, she dips her brush and draws a very small, very correct crane above her name.* *She considers it.* “It is irregular.” *A pause.* “The children will like it.” *She signs the next sheet with a crane too, and the next, and you realise with alarm that the charter will have one.*",
+            thought: "A crane above my name instead of a master. He's ridiculous. The charter will be ridiculous. I approve.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 0,
+        title: "Forty Red Ribbons, Less One",
+        scene:
+          "*The morning after the founding day you find Shen Yi sitting on the barn step at sunrise with her needle and a length of red silk.* “Thirty-nine were tied. One child was hiding behind the goat.” *She bites the thread.* “This one will deliver it personally. The rites require it.” *She holds up the ribbon to the light, and her mouth is doing something soft that she hasn't noticed.*",
+        options: [
+          {
+            tone: "noble",
+            label: "Go with her to find the child.",
+            prompt: "Let's find the child together. And the goat, since it's clearly involved.",
+            reply:
+              "*The child is found behind the same goat, chewing a straw.* *Shen Yi kneels and ties the ribbon at the small wrist with the same care she gave the herald's charter.* “Item one,” *she says solemnly.* “A colour.” *The child looks at it, and then throws both arms around her neck.* *Shen Yi goes rigid, then very slowly hugs back.* “...This one was not prepared for that,” *she says to you, over the child's head.*",
+            thought: "A child hugged me. No rite covers it. I did it anyway, badly. The child did not seem to mind.",
+          },
+          {
+            tone: "charm",
+            label: "Suggest one for the goat as well.",
+            prompt: "Make one more. The goat has clearly been part of the school since the first lesson.",
+            reply:
+              "*She looks at you, then at the goat across the field.* “The goat stole a ribbon on the first day. It has not been returned.” *She considers.* “...But it has attended every lesson.” *She sighs and cuts another length.* “This one will be the only sword master in the Nine Provinces with a goat on the register. You are a terrible influence.”",
+            thought: "The goat has a ribbon. The charter has a crane. My school is absurd. I love it beyond any rite.",
+          },
+          {
+            tone: "intimate",
+            label: "Sit beside her and watch the sunrise.",
+            prompt: "Sit with her on the barn step, shoulder to shoulder, and watch the sun come up over his field.",
+            reply:
+              "*She leans against you without a word.* *The light comes gold across the rice, and somewhere in the barn the swallows wake.* “Every morning, this one will say his name here,” *she says.* “And forty children will say it after.” *She threads the needle without looking.* “He will be the most remembered farmer in the Nine Provinces. That is a verdict too.”",
+            thought: "His field at sunrise, his name in forty mouths, my husband beside me. I have no rite for this. I need none.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 3,
+        title: "A Visiting Teacher",
+        scene:
+          "*{other} came down to Dahe Hall yesterday and taught the children a game, and today all forty of them can talk of nothing else.* *Shen Yi relays this to you over dinner with perfect composure, in great detail, three times.* “This one is not jealous,” *she says.* “This one is observing. The children laughed a great deal. They do not laugh that much at the third form.”",
+        options: [
+          {
+            tone: "charm",
+            label: "Teach the children a game yourself, then.",
+            prompt: "Then you'll have to teach them a game too. I'll help you invent one. With rules. Many rules.",
+            reply:
+              "*Her eyes light up despite herself.* “A game with rules.” *She is already reaching for a brush.* “Forty-one rules. One for each item.” *She pauses.* “...Item thirty-eight could be a forfeit.” *She looks at you sideways.* “You will be required to play. You will lose. They will laugh at that a great deal.”",
+            thought: "Jealous of a game. I will out-game her with rules. He will lose spectacularly. The children will adore him. And me.",
+          },
+          {
+            tone: "noble",
+            label: "Remind her whose name they say each morning.",
+            prompt: "They laughed at a game. They say Li Dahe's name every morning because of you. Those are different things.",
+            reply:
+              "*She sets down her chopsticks.* “...Different things.” *She thinks about it, very seriously.* “Yes. A game is a game. The morning is the morning.” *She lets out a long breath, and her shoulders come down.* “This one was being foolish. Please do not record it.”",
+            thought: "He reminded me what I gave them. It was not small. I was being small. I will stop.",
+          },
+          {
+            tone: "intimate",
+            label: "Tell her you only watch one teacher.",
+            prompt: "I watched the whole lesson last month. I can't tell you a thing about the children. I was watching the teacher.",
+            reply:
+              "*She goes still, chopsticks halfway to her mouth.* “That is irrelevant to the observation.” *Pink creeps up from her collar.* “...Entirely irrelevant.” *She eats in silence for a while.* *Then, very quietly:* “What were you watching, exactly?” *You tell her. She does not finish dinner.*",
+            thought: "He was watching me, not the lesson. I forgot every observation I had made. All three times.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 7,
+        wed: true,
+        title: "No Rite for Lying In",
+        scene:
+          "*The dawn bell rings, and for the first time since you have known her, Shen Yi does not get up.* *She lies with her head on your chest, her hair loose across both of you, and watches the light come in.* “The school has a master of the morning forms now,” *she says.* “The widow's elder son. He asked to lead them.” *A pause.* “This one has no rite for lying in, husband. She is drafting one now.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Help her draft it. Very slowly.",
+            prompt: "Then let's draft it together. Clause by clause. There's no hurry at all.",
+            reply:
+              "*She turns her face into your chest to hide a smile that isn't hidden at all.* “Clause one,” *she murmurs, as your hand moves down her spine.* “The husband is not to... ah.” *A pause.* “...Strike clause one.” *The rite is never written down. It is observed, at length, until the sun is high, and she does not apologise once.*",
+            thought: "The first morning I did not rise at the bell. My pupil leads the forms. My husband leads the rest. I have no complaints to file.",
+          },
+          {
+            tone: "charm",
+            label: "Propose a one-line rite: stay.",
+            prompt: "I'll propose the rite: ‘Stay.’ Seconded. Passed. No appeal.",
+            reply:
+              "*She lifts her head and narrows her eyes at you.* “That is not how rites are passed. There must be a reading, a witness, a sword...” *You pull the covers up over both your heads.* *From underneath, muffled and indignant:* “...Passed. Provisionally. Pending further mornings.”",
+            thought: "One word, passed without a reading. The Pavilion would faint. I will invoke it every week.",
+          },
+          {
+            tone: "noble",
+            label: "Tell her the boy leading forms is her verdict.",
+            prompt: "Li Dahe's son is leading your forms this morning. That's your verdict on everything the Tribunal did, walking around in a white robe.",
+            reply:
+              "*She is quiet a long time, listening to the faint calls drifting up from the arena.* “His son,” *she says.* “Leading the third form, at dawn.” *Her hand finds yours on the blanket.* “This one did not think of it that way.” *She closes her eyes.* “She will lie in, then. The verdict does not need her this morning.”",
+            thought: "My verdict, walking about in a white robe and calling the forms. Better than any sentence I ever passed.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 14,
+        title: "A Letter in a Child's Hand",
+        scene:
+          "*A letter has come up from the village in enormous characters, and Shen Yi reads it on the cloud-terrace three times before she hands it to you.* *A pupil of nine writes that a bigger boy took her little brother's rice cake, and she drew her wooden sword, and asked him who he was and what he'd done, and he gave the cake back.* *At the bottom: I did not hit him. I asked first.*",
+        options: [
+          {
+            tone: "noble",
+            label: "Ask her to read it aloud to the whole sect.",
+            prompt: "That should be read aloud at the next sect assembly, and pinned on the arena wall.",
+            reply:
+              "*She looks at you, startled, then at the letter.* “Before the elders?” *She pictures it, and slowly straightens.* “Yes.” *She reads the last line again, quietly.* “‘I asked first.’ This one has studied the sword for twenty years and never wrote anything better.” *She folds it with great care.* “It will hang above the arena gate.”",
+            thought: "A nine-year-old wrote the whole of my school in four words. The elders will hear it. Some will understand.",
+          },
+          {
+            tone: "intimate",
+            label: "Hold her as she reads it a fourth time.",
+            prompt: "Put your arm around her, and let her read it again as many times as she needs.",
+            reply:
+              "*She leans into you and reads it a fourth time, and a fifth, her lips moving on the last line.* *When she finally looks up her eyes are wet and she is not, for once, apologising for it.* “The farmer's sword hand,” *she says.* “The black thread you saw on mine. Is it still there?” *You look, with your Fate Sight. You tell her the truth: you can't see it at all.*",
+            thought: "Gone. He looked and said it was gone. A child asked first, and the thread let go of me.",
+          },
+          {
+            tone: "charm",
+            label: "Point out the rice cake was never mentioned again.",
+            prompt: "I notice the letter doesn't say who ended up eating the rice cake. A thorough judge would want to know.",
+            reply:
+              "*She looks at the letter again, then at you, and her mouth twitches.* “...An omission.” *She takes up a brush.* “This one will write back and request the full record.” *She drafts a reply, and you read over her shoulder: Excellent. Who ate the rice cake? Your master is very proud.* “The rites require thoroughness,” *she says, and smiles.*",
+            thought: "He made me laugh over the best letter I've ever received. I wrote back about a rice cake. I'm a teacher now, truly.",
+          },
+        ],
+      },
+    ],
+    notes: [
+      {
+        stage: 0,
+        text: "This one requests that you stop leaving honey cakes on her desk while she drafts. She has eaten four. The proposal has crumbs on it.",
+        thought: "He will keep leaving them. I will keep eating them. The proposal will be presented with crumbs. Li Dahe's son will not mind.",
+      },
+      {
+        stage: 0,
+        text: "The elder boy wrote again. He asks if the Sovereign will come too. This one has told him yes, on your behalf, without consultation. A grievance may be filed.",
+        thought: "I answered for him. I have never answered for anyone. It felt like holding his hand in a letter.",
+      },
+      {
+        stage: 1,
+        text: "The barn is ours. It smells of straw and swallows. The widow has asked us to dinner every seventh day. This one could not refuse. She did not wish to.",
+        thought: "Her table. Every seventh day. I killed her husband and she feeds me rice. I do not know the rite for this either.",
+      },
+      {
+        stage: 1,
+        text: "Children's arms are much shorter than this one supposed. The practice swords must be lighter. Please bring timber that remembers being a reed.",
+        thought: "Forty small arms. I was handed a steel sword at five. These will be given something they can lift.",
+      },
+      {
+        stage: 2,
+        text: "Forty swords, each carved with ‘ask’. Yours shout. This one has placed them at the front of the rack.",
+        thought: "His shouting characters, first on the rack. Some child will choose one. I hope it is a loud child.",
+      },
+      {
+        stage: 2,
+        text: "First lesson tomorrow. This one has slept two hours and drafted four rites for addressing children. All four are inadequate. Stand at the back, please. Where I can see you.",
+        thought: "Where I can see him. That was the only line I didn't revise.",
+      },
+      {
+        stage: 3,
+        text: "Li Dahe's son leads the warm-up forms now. He asked. This one said yes. She had to leave the barn for a moment afterwards.",
+        thought: "His son, calling the forms in my school. I stood behind the barn and could not breathe for joy.",
+      },
+      {
+        stage: 3,
+        text: "The eldest would like to see the mountain. They have never seen a flagstone that was not a threshing floor. The arena will need room for eight more, if it please you.",
+        thought: "Eight farm children on the arena where saints trained. Let the old stones see what a sword is for.",
+      },
+      {
+        stage: 4,
+        text: "The charter is drafted. Forty-one revisions. The rite requires a master of standing. This one could forge a seal. She would rather wait for you.",
+        thought: "I would rather wait for him than lie for him. That is a sentence the Pavilion never taught me to mean.",
+      },
+      {
+        stage: 4,
+        text: "A farm girl beat a disciple of good family on the arena today, with the hesitating form. He has asked her for lessons. She has said she will think about it. This one is very proud.",
+        thought: "She will think about it. Twelve years old and already judging properly. I could weep.",
+      },
+      {
+        stage: 5,
+        text: "Three letters from the Pavilion this week. One furious, one formal, one unsigned, asking how to apply. This one has replied to the unsigned one first.",
+        thought: "A sword-maiden of the Pavilion wants to learn to ask first. The crack is spreading. Good.",
+      },
+      {
+        stage: 5,
+        text: "Item forty-one was ticked long ago. This one has begun a second list. The first item is ‘teach his children the third form’. The rest are private.",
+        thought: "His children. I wrote it. I did not cross it out. He will read it twice, and then come and find me.",
+      },
+    ],
+  },
 };

@@ -805,10 +805,12 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
           <div
             key="chat-tab"
             ref={feedRef}
-            className={`smooth-scroll relative z-10 flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-3 pb-3 pt-6 ${
+            className={`smooth-scroll relative z-10 flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-3 pt-6 ${
               isResponseOpen || isGiftDrawerOpen ? "mt-[8dvh]" : "mt-[26dvh]"
             }`}
             style={{
+              // The last note keeps clear of the gesture bar and the screen's rounded corners (playtest).
+              paddingBottom: isResponseOpen || isGiftDrawerOpen ? 12 : "calc(var(--safe-bottom-ui) + 22px)",
               WebkitMaskImage: "linear-gradient(to bottom, transparent 0, #000 42px)",
               maskImage: "linear-gradient(to bottom, transparent 0, #000 42px)",
             }}
@@ -963,7 +965,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
           <div
             className="anim-sheet-up relative z-10 rounded-t-2xl border-t border-[color:var(--thread)] bg-paper-2 px-3 pt-2.5 shadow-[0_-10px_28px_rgba(40,25,10,0.22)]"
             style={{
-              paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 10px)",
+              paddingBottom: "calc(var(--safe-bottom-ui) + 14px)",
               backgroundImage: "var(--paper-noise)",
             }}
           >

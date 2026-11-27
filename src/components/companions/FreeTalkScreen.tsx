@@ -293,7 +293,7 @@ export const FreeTalkScreen: React.FC<Props> = ({ companion, game, alignmentLabe
       {picking && (
         <div className="absolute inset-0 z-30 flex items-end bg-[#14151a]/50" onClick={() => setPicking(false)}>
           <div
-            className="max-h-[70dvh] w-full overflow-y-auto rounded-t-2xl bg-paper-2 px-3 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3"
+            className="max-h-[70dvh] w-full overflow-y-auto rounded-t-2xl bg-paper-2 px-3 pb-[calc(var(--safe-bottom-ui)+12px)] pt-3"
             onClick={(e) => e.stopPropagation()}
           >
             <p className="px-1 pb-2 font-heading text-[16px] text-ink">Who joins you?</p>
@@ -379,7 +379,7 @@ export const FreeTalkScreen: React.FC<Props> = ({ companion, game, alignmentLabe
       {artOnly && <ArtView images={artImages} onClose={() => setArtOnly(false)} />}
 
       {/* Writing. */}
-      <div className="relative z-10 border-t border-[color:var(--thread)] bg-paper-2/96 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-6px_18px_rgba(40,25,10,0.12)]">
+      <div className="relative z-10 border-t border-[color:var(--thread)] bg-paper-2/96 px-3 pb-[calc(var(--safe-bottom-ui)+10px)] pt-2 shadow-[0_-6px_18px_rgba(40,25,10,0.12)]">
         {/* Who's here (guests can be sent off again). */}
         {isGroup && (
           <div className="no-scrollbar -mx-1 mb-2 flex gap-1.5 overflow-x-auto px-1">

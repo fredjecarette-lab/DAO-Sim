@@ -366,7 +366,7 @@ export const SkillTreeCanvas: React.FC<SkillTreeCanvasProps> = ({
       }
       style={
         isFullscreen
-          ? { paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 12px)" }
+          ? { paddingBottom: "calc(var(--safe-bottom-ui) + 12px)" }
           : undefined
       }
     >

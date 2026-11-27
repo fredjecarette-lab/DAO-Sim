@@ -130,6 +130,7 @@ import { ChapterCard } from "./components/story/ChapterCard";
 import { chapterArt, roman, sceneCompanions } from "./components/story/storyShared";
 import { EpilogueScene } from "./components/story/EpilogueScene";
 import { bondSceneDone } from "./ai/freeTalk";
+import { holdWedding, markMomentSeen, prepare, propose, takeConsort } from "./game/household";
 import { getCompanionPack } from "./data/companions";
 import { personalize } from "./game/playerName";
 
@@ -4135,6 +4136,13 @@ export default function App() {
             onRequestedPageTabUsed={() => setCompanionPageTabReq(null)}
             onTriggerMilestone={handleTriggerMilestone}
             onReplayMilestone={handleReplayMilestone}
+            household={{
+              onPropose: (id) => { sound.breakthrough(); setGame((prev) => propose(prev, id) ?? prev); },
+              onPrepare: () => setGame((prev) => prepare(prev) ?? prev),
+              onHoldWedding: (vow) => { sound.breakthrough(); setGame((prev) => holdWedding(prev, vow) ?? prev); },
+              onTakeConsort: (id) => setGame((prev) => takeConsort(prev, id) ?? prev),
+              onSeeMoment: () => setGame((prev) => markMomentSeen(prev)),
+            }}
             onToggleFavoriteCompanion={handleToggleFavoriteCompanion}
             onToggleInnerCircle={(cid) => setGame((prev) => toggleInnerCircle(prev, cid) ?? prev)}
             onGiftItem={handleGiftTailoredItem}

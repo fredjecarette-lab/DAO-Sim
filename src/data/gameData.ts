@@ -3,6 +3,7 @@ import { MARTIAL_TUNING } from "./martial/tuning";
 import { marksBonuses } from "../game/daoMarks";
 import { inscriptionBonus } from "./cultivation/inscriptions";
 import { fameBonuses } from "./fameRanks";
+import { householdBonuses } from "../game/household";
 import { bondEconomy } from "../game/bondLadder";
 import { PAIR_ARCS_B } from "./companions/pairArcsB";
 import { defaultMartial, findMonster } from "../game/martialEngine";
@@ -2801,7 +2802,9 @@ export function calculateEconomyRates(state: GameState) {
   const pages = inscriptionBonus(state.cultivation?.inscriptions);
   // A great name (Renown and Dread standings, data/fameRanks.ts) rides along with the Marks.
   const fameB = fameBonuses(state.fame);
-  const samsaraQiMult = marks.qiMult * pages.qiMult * fameB.qiMult;
+  // The household: a Principal Consort and her consorts (game/household.ts).
+  const homeB = householdBonuses(state);
+  const samsaraQiMult = marks.qiMult * pages.qiMult * fameB.qiMult * homeB.qiMult;
   const samsaraPowerMult = marks.powerMult * pages.powerMult * fameB.powerMult;
   const samsaraGatherBonus = marks.gather;
 
@@ -2926,6 +2929,7 @@ export function calculateEconomyRates(state: GameState) {
     (realm.basePower * cultivation.layerPowerMult +
       cultivation.flatPower +
       tech.powerBonus +
+      homeB.power +
       martialLvl * 45 +
       origin.powerBonus +
       blessing.powerBonus +

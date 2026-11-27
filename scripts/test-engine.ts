@@ -55,6 +55,8 @@ import type { DialogueTone, GameState } from "../src/types/game";
 import { COMPANION_TALKS, REACH_OUTS, loadCompanionTalks } from "../src/data/companions";
 import { buildBlocker, getNextSteps } from "../src/components/shell/nextStep";
 import { campaignStance } from "../src/data/storyQuests";
+import { WEDDING_LINES } from "../src/data/household";
+import { consortReaction, courtReactions, eligibleBrides, getHousehold, holdWedding, prepare, propose, takeConsort } from "../src/game/household";
 import { REPLY_REACTIONS } from "../src/data/companions/gatheringReactions";
 import { GATHERING_REPLIES } from "../src/data/companions/gatheringLines";
 import { computeMarks, effectiveMarks, marksBonuses } from "../src/game/daoMarks";
@@ -63,7 +65,7 @@ import { BREAKTHROUGH_FAIL_LOSS, afterBreakthroughFailure, inscriptionCost, writ
 import { qiAtLayerStart, realmQiTotal } from "../src/data/cultivation/layers";
 import { BREAKTHROUGH_TUNING, finalBreakthroughChance, rawBreakthroughChance } from "../src/data/breakthrough";
 import { BUILDINGS } from "../src/data/gameData";
-import { bondGate, bondGateText, flagClosed, nextAuthoredTalk, openOptions } from "../src/data/guidedDialogue";
+import { bondGate, bondGateText, flagClosed, getCompanionMilestones, nextAuthoredTalk, openOptions } from "../src/data/guidedDialogue";
 import { namedCompanions } from "../src/data/companions/costars";
 import { reforgeCost, rerollGear, upgradeGear } from "../src/game/reforge";
 import { PATRONAGE_RULES, fundVenture, patronageEffects } from "../src/game/patronage";
@@ -1434,6 +1436,37 @@ test("at a gathering, the first guest answers what you said", () => {
   assert.ok(leads.some((l) => t.turn.beats[0].text.replace(new RegExp(guests[1].name, "g"), "").startsWith(l.slice(0, 30))), "the lead answers the secret game");
   const echoes = REPLY_REACTIONS.secrets.echo.map((l) => l.slice(0, 12));
   assert.ok(echoes.some((e) => t.turn.beats[1].text.startsWith(e)), "the second guest picks it up");
+});
+
+test("the household: a Principal Consort's wedding, then consorts with her blessing", () => {
+  let s = fresh();
+  const allMs = (id: string) => getCompanionMilestones(s.companions.find((c) => c.id === id)!).map((m) => m.id);
+  s.companions = s.companions.map((c) =>
+    ["linyue", "waner", "sutang"].includes(c.id) ? { ...c, recruited: true, affection: 95, trust: 90, completedMilestones: allMs(c.id) } : c
+  );
+  for (const id of Object.keys(WEDDING_LINES)) {
+    const l = WEDDING_LINES[id];
+    assert.ok(l.proposal && l.vow && l.night && l.morning && l.consortVow, `${id} has every line`);
+    for (const k of ["bless", "grudging", "object"] as const) assert.ok(l.blessing[k].includes("{consort}"), `${id} ${k} names the consort`);
+  }
+  assert.deepEqual(eligibleBrides(s).map((c) => c.id).sort(), ["linyue", "sutang", "waner"]);
+  s = propose(s, "linyue")!;
+  assert.equal(getHousehold(s).wedding?.step, "proposed");
+  assert.equal(prepare(s), null, "the preparations must be paid");
+  s = { ...s, stones: 1e7, herbs: { ...s.herbs, lotus: 10 }, pills: { ...s.pills, lotusIncense: 5 } };
+  s = prepare(s, 1000)!;
+  assert.equal(holdWedding(s, 0, 2000), null, "the sect needs its hours");
+  assert.ok(courtReactions(s, "linyue").length > 0);
+  s = holdWedding(s, 0, 1000 + 7 * 3600_000)!;
+  assert.equal(getHousehold(s).principalId, "linyue");
+  assert.ok(s.storyFlags.includes("wed_linyue"));
+  const before = calculateEconomyRates({ ...s, household: undefined }).qiPerSec;
+  assert.ok(calculateEconomyRates(s).qiPerSec > before, "the Principal Consort raises Qi");
+  const r = consortReaction(s, "waner");
+  s = takeConsort(s, "waner")!;
+  assert.deepEqual(getHousehold(s).consorts, ["waner"]);
+  assert.ok(["bless", "grudging", "object"].includes(r));
+  assert.ok(!eligibleBrides(s).some((c) => c.id === "waner" || c.id === "linyue"));
 });
 
 test("the ending leads to the epilogue", () => {

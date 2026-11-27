@@ -1290,6 +1290,8 @@ export interface GameState {
   /** Seek Fate draws left and when they were last counted (game/fateCharges.ts). */
   /** The epilogue has been opened (after an ending); until then the next-step card points to it. */
   epilogueSeen?: boolean;
+  /** The Sovereign's household: Principal Consort, Imperial Concubines, a wedding under way (game/household.ts). */
+  household?: import("../game/household").HouseholdState;
   /** Times a companion sought you out (answered visit cards), newest last; kept out of her conversation. */
   visitLog?: Record<string, { text: string; thought?: string; at: number }[]>;
   /** A spirit-root roll made but not yet accepted (fate's answer is final, even across a restart). */

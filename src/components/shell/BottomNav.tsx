@@ -34,7 +34,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ current, onSelect, badges 
     aria-label="Mobile Navigation"
     data-app-bottomnav=""
     className="ui-lacquer fixed inset-x-0 bottom-0 z-30 border-t-2 border-gold shadow-[0_-6px_18px_-8px_rgba(15,11,8,0.5)]"
-    style={{ paddingBottom: "var(--safe-bottom)", background: "linear-gradient(#25262d,#1a130e)" }}
+    style={{ paddingBottom: "max(var(--safe-bottom), 8px)", background: "linear-gradient(#25262d,#1a130e)" }}
   >
     <div className="mx-auto grid h-[var(--nav-h)] w-full max-w-3xl grid-cols-5">
       {ITEMS.map((item) => {

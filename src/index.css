@@ -51,8 +51,12 @@
   --topbar-h: 56px;
   --qibar-h: 4px;
   --nav-h: 62px;
-  --safe-top: env(safe-area-inset-top, 0px);
-  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  /* Safe areas: the larger of Capacitor's injected insets (Android, capacitor.config.ts SystemBars) and the
+     browser's own, so the camera cutout and the gesture bar are always cleared. */
+  --safe-top: max(var(--safe-area-inset-top, 0px), env(safe-area-inset-top, 0px));
+  --safe-bottom: max(var(--safe-area-inset-bottom, 0px), env(safe-area-inset-bottom, 0px));
+  /* Bottom UI keeps clear of the display's rounded corners even when the gesture bar is thin. */
+  --safe-bottom-ui: max(var(--safe-bottom), 14px);
 
   /* Rice-paper fibre noise: the original turbulence texture, baked to an image (scripts/bake-art.mjs). */
   --paper-noise: image-set(url("./art/paper-noise.webp") 1.5x);
@@ -1642,7 +1646,7 @@ img[data-dao-img="in"] {
 .startup-screen,
 #boot-splash {
   background:
-    radial-gradient(70% 45% at 50% 42%, rgba(168, 133, 58, 0.16) 0%, rgba(168, 133, 58, 0) 70%),
+    radial-gradient(70% 45% at 50% 50%, rgba(168, 133, 58, 0.16) 0%, rgba(168, 133, 58, 0) 70%),
     var(--stardust),
     linear-gradient(#1d1e24, #121317);
 }
@@ -1650,7 +1654,8 @@ img[data-dao-img="in"] {
   /* public/boot-seal.png: the 56 px seal with its glow, in a 96 px box centred on the same spot. */
   position: absolute;
   left: 50%;
-  top: 42%;
+  /* The screen's centre, where Android's own launch splash puts the icon, so nothing jumps on the hand-over. */
+  top: 50%;
   width: 96px;
   height: 96px;
   margin: -48px 0 0 -48px;

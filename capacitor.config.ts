@@ -13,6 +13,15 @@ const config: CapacitorConfig = {
   android: {
     backgroundColor: "#121317",
   },
+  plugins: {
+    // The game draws edge to edge (viewport-fit=cover). Saying so from the start stops the layout jumping
+    // once Android's insets arrive (the start-up seal used to shift), and the CSS variables carry the true
+    // safe areas (camera cutout, gesture bar) on every WebView version (index.css --safe-top/--safe-bottom).
+    SystemBars: {
+      insetsHandling: "css",
+      initialViewportFitValueHint: "cover",
+    },
+  },
 };
 
 export default config;

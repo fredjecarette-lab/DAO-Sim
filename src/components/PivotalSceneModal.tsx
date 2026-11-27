@@ -67,12 +67,14 @@ const PivotalSceneBody: React.FC<{
       placement="center"
       width="lg"
       z={60}
+      fullscreen
       bare
       title={scene.title}
       hero={
         <div
           className={`relative w-full overflow-hidden bg-[#17181d] ${
-            isEventCg ? "aspect-[16/9] max-h-[54dvh]" : "h-64 sm:h-96"
+            // Full screen: the art runs up under the status bar, so it gets that much more height.
+            isEventCg ? "h-[calc(56.25vw+var(--hero-top,0px))] max-h-[62dvh]" : "h-[calc(46dvh+var(--hero-top,0px))]"
           }`}
         >
           <DaoImg
@@ -191,7 +193,7 @@ const PivotalSceneBody: React.FC<{
             </div>
           )}
 
-          <div className="absolute right-2 top-2 flex items-center gap-1">
+          <div className="absolute right-2 top-[calc(var(--hero-top,0px)+8px)] flex items-center gap-1">
             <button
               type="button"
               onClick={() => setEnlarged(true)}

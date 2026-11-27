@@ -20,6 +20,8 @@ const config: CapacitorConfig = {
     SystemBars: {
       insetsHandling: "css",
       initialViewportFitValueHint: "cover",
+      // Light status-bar icons: the top bar is dark lacquer and full-screen scenes are dark art.
+      style: "DARK",
     },
   },
 };

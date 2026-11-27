@@ -27,6 +27,9 @@ export interface ParchmentDialogProps {
   width?: "md" | "lg";
   /** Stack above other dialogs (e.g. a scene that opens over the Journal). */
   z?: number;
+  /** A story scene filling the whole phone, its art running up under the status bar like the dialogue
+   *  screen (the hero can place controls below the cutout with `top: calc(var(--hero-top) + 8px)`). */
+  fullscreen?: boolean;
   className?: string;
   bodyClassName?: string;
   children: React.ReactNode;
@@ -75,12 +78,13 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
   placement = "sheet",
   width = "md",
   z = 50,
+  fullscreen = false,
   className,
   bodyClassName,
   children,
   titleId,
 }) => {
-  const center = placement === "center";
+  const center = placement === "center" || fullscreen;
   const panelRef = useRef<HTMLDivElement>(null);
   // The page dims at once (the tap is felt); the card arrives when its pictures and lettering are ready.
   const ready = useWindowReady(panelRef);
@@ -97,14 +101,14 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
     <motion.div
       className={cx(
         "fixed inset-0 flex justify-center",
-        center ? "items-center p-3" : "items-end sm:items-center sm:p-4"
+        fullscreen ? "items-stretch" : center ? "items-center p-3" : "items-end sm:items-center sm:p-4"
       )}
       style={{
         zIndex: z,
         // A window opens under the top bar; a scene covers it but keeps clear of the camera cutout and the
         // gesture bar (it used to reach the status bar on tall phones).
-        paddingTop: windowed ? `calc(var(--topbar-bottom, 0px) + ${center ? 10 : 0}px)` : `calc(var(--safe-top) + ${center ? 10 : 0}px)`,
-        paddingBottom: center ? "calc(var(--safe-bottom-ui) + 6px)" : undefined,
+        paddingTop: fullscreen ? 0 : windowed ? `calc(var(--topbar-bottom, 0px) + ${center ? 10 : 0}px)` : `calc(var(--safe-top) + ${center ? 10 : 0}px)`,
+        paddingBottom: fullscreen ? 0 : center ? "calc(var(--safe-bottom-ui) + 6px)" : undefined,
       }}
       initial={{ opacity: 1 }}
       animate={{ opacity: 1 }}
@@ -122,7 +126,7 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
         exit={{ opacity: 0 }}
         transition={{ duration: 0.26, ease: EASE_INK }}
       />
-      <div ref={wrapRef} className={cx("relative flex w-full justify-center", width === "lg" ? "max-w-[640px]" : "max-w-[520px]")}>
+      <div ref={wrapRef} className={cx("relative flex w-full justify-center", fullscreen ? "h-full" : width === "lg" ? "max-w-[640px]" : "max-w-[520px]")}>
       <motion.div
         ref={panelRef}
         role="dialog"
@@ -130,8 +134,8 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
         aria-labelledby={titleId}
         className={cx(
           "relative flex w-full flex-col overflow-hidden bg-paper-2 shadow-[0_-8px_30px_rgba(10,10,16,0.35)]",
-          center ? "max-h-[92dvh] rounded-2xl" : "max-h-[90dvh] rounded-t-2xl sm:rounded-2xl",
-          width === "lg" ? "max-w-[640px]" : "max-w-[520px]",
+          fullscreen ? "h-full" : center ? "max-h-[92dvh] rounded-2xl" : "max-h-[90dvh] rounded-t-2xl sm:rounded-2xl",
+          fullscreen ? "" : width === "lg" ? "max-w-[640px]" : "max-w-[520px]",
           className
         )}
         style={{
@@ -139,7 +143,10 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
           // Its own layer from the start (see Sheet): painted before it moves, never black for a frame.
           willChange: center ? "transform, opacity" : "transform",
           backfaceVisibility: "hidden",
-          maxHeight: windowed
+          ["--hero-top" as string]: fullscreen ? "var(--safe-top)" : "0px",
+          maxHeight: fullscreen
+            ? "none"
+            : windowed
             ? `min(${center ? 92 : 90}dvh, calc(100dvh - var(--topbar-bottom, 0px) - ${center ? 20 : 10}px - ${center ? "var(--safe-bottom-ui)" : "0px"}))`
             : `calc(100dvh - var(--safe-top) - ${center ? "var(--safe-bottom-ui) - 26px" : "10px"})`,
         }}
@@ -166,12 +173,15 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
         {!center && !hero && (
           <div aria-hidden="true" className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-ink-3/40 sm:hidden" />
         )}
+        {/* Full screen with a paper header: a lacquer strip behind the status bar keeps its light icons legible. */}
+        {fullscreen && !bare && <div aria-hidden="true" className="shrink-0 bg-lacquer" style={{ height: "var(--safe-top)" }} />}
         {!bare && (
           <div
             className={cx(
               "flex shrink-0 items-center gap-3 border-b border-[color:var(--hairline)] px-4 pb-2.5",
               !center && !hero ? "pt-2" : "pt-2.5"
             )}
+
           >
             {leading}
             <div className="min-w-0 flex-1">
@@ -203,12 +213,12 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
         {footer ? (
           <div
             className="shrink-0 border-t border-[color:var(--hairline)] px-4 pt-3"
-            style={{ paddingBottom: center ? 12 : "calc(12px + var(--safe-bottom-ui))" }}
+            style={{ paddingBottom: center && !fullscreen ? 12 : "calc(12px + var(--safe-bottom-ui))" }}
           >
             {footer}
           </div>
         ) : (
-          !center && <div className="shrink-0" style={{ height: "var(--safe-bottom-ui)" }} />
+          (!center || fullscreen) && <div className="shrink-0" style={{ height: "var(--safe-bottom-ui)" }} />
         )}
       </motion.div>
       </div>

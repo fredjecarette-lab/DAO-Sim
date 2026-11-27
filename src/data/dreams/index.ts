@@ -27,10 +27,16 @@ export function installDreams() {
   installed = true;
   for (const [id, d] of Object.entries(DREAMS)) {
     const notes = (REACH_OUTS[id] ??= []);
-    for (const n of d.notes) {
+    const sovereign = Boolean(getDomainCourtByCompanion(id));
+    const messages = [
+      ...d.notes.map((n) => ({ n, residence: sovereign ? ("domain" as const) : undefined })),
+      ...(d.homeNotes ?? []).map((n) => ({ n, residence: "sect" as const })),
+    ];
+    for (const { n, residence } of messages) {
       const note = {
         minAffection: 0,
         priority: true,
+        residence,
         text: n.text,
         thought: n.thought,
         flag: dreamFlag(id, n.stage),

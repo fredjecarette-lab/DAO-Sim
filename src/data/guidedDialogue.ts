@@ -3644,6 +3644,7 @@ export function generateProactiveReachOut(state: GameState): {
       (!n.maxChapter || state.storyChapterIndex + 1 <= n.maxChapter) &&
       (!n.flag || state.storyFlags.includes(n.flag)) &&
       (!n.notFlag || !state.storyFlags.includes(n.notFlag)) &&
+      (!n.residence || (n.residence === "domain") === Boolean(chosen.staysInDomain)) &&
       !recentTexts.has(n.text.trim()) &&
       !missingCostars(`note:${n.text.slice(0, 60)}`, n.text, state.companions, [chosen.id])
   );

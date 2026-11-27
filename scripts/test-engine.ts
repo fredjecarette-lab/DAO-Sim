@@ -1492,6 +1492,8 @@ test("her dream: every dream is whole, and one plays from telling to the celebra
     if (realm) {
       assert.equal(courts, 2, `${id}: a sovereign's dream needs her court twice`);
       assert.equal(d.courtGreetings?.length, 6, `${id}: six court greetings`);
+      assert.deepEqual(d.homeNotes?.map((n) => n.stage), [0, 1, 2, 3, 4, 5], `${id}: notes for when she lives at Cloudpeak`);
+      assert.ok((realm.wedding.morning ?? "").length > 300, `${id}: a written morning after the wedding`);
     } else assert.equal(courts, 0, `${id}: a sect woman has no court`);
     assert.ok(["qi", "power", "gather"].includes(d.celebration.boon), `${id}: a known boon`);
     for (let i = 0; i < 5; i++) {

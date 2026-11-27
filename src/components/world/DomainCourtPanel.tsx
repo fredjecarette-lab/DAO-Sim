@@ -25,6 +25,7 @@ import { Collapse, ReqChip } from "../companions/shared";
 import { formatDuration } from "../../data/timedActions";
 import { WeddingPages, type WeddingPage } from "../companions/WeddingPages";
 import { DreamPanel } from "../companions/DreamPanel";
+import { courtReactions } from "../../game/household";
 import { personalize } from "../../game/playerName";
 import { quoteLine } from "../../hooks/useDomainActions";
 
@@ -85,9 +86,33 @@ export const DomainCourtPanel: React.FC<{
     { title: court.pact.name, stage: "proposal", text: personalize(`${court.pact.scene}\n\n${quoteLine(court.pact.vowLine)}`) },
   ];
   const weddingPages = (residence: "domain" | "sect"): WeddingPage[] => [
-    { title: court.wedding.name, stage: "wedding", text: personalize(court.wedding.ceremony) },
+    {
+      title: court.wedding.name,
+      stage: "wedding",
+      text: personalize(court.wedding.ceremony),
+      extra: (() => {
+        // Your court finds the bride, as at a household wedding (game/household.ts).
+        const r = courtReactions(game, her.id);
+        return r.length ? (
+          <div className="mt-4 space-y-2">
+            {r.map((x) => (
+              <div key={x.id} className="rounded-md bg-paper-4 px-3 py-2">
+                <p className="text-[12px] font-bold text-gold">{x.name}</p>
+                <p className="text-[13.5px] leading-relaxed text-ink">{sceneText(personalize(x.text), "text-ink-3")}</p>
+              </div>
+            ))}
+          </div>
+        ) : null;
+      })(),
+    },
     { title: "The wedding night", stage: "night", text: personalize(court.wedding.night) },
-    { title: "The morning after", stage: "morning", text: personalize(quoteLine(residence === "domain" ? court.wedding.stayLine : court.wedding.comeHomeLine)) },
+    {
+      title: "The morning after",
+      stage: "morning",
+      text: personalize(
+        [court.wedding.morning, quoteLine(residence === "domain" ? court.wedding.stayLine : court.wedding.comeHomeLine)].filter(Boolean).join("\n\n"),
+      ),
+    },
   ];
 
   const reqChips = (r: {

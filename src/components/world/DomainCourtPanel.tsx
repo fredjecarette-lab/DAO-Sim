@@ -1,7 +1,7 @@
 // "Her Court": what you do when you travel to a domain maiden's realm. Hold court for tribute
 // and news, judge a petition beside her, swear a pact, wed her and rule her domain.
 
-import React from "react";
+import React, { useState } from "react";
 import { sceneText } from "../ui/SceneText";
 import type { GameState, PillKey, ResourceKey } from "../../types/game";
 import type { DomainStage } from "../../types/companionStory";
@@ -23,6 +23,9 @@ import {
 import { Button, EmptyState, Panel, ScrollHeader, Seal, cx } from "../ui";
 import { Collapse, ReqChip } from "../companions/shared";
 import { formatDuration } from "../../data/timedActions";
+import { WeddingPages, type WeddingPage } from "../companions/WeddingPages";
+import { personalize } from "../../game/playerName";
+import { quoteLine } from "../../hooks/useDomainActions";
 
 export interface DomainActions {
   handleHoldCourt: (realmId: string) => void;
@@ -53,6 +56,7 @@ export const DomainCourtPanel: React.FC<{
   actions: DomainActions;
   onTalk: (companionId: string) => void;
 }> = ({ game, realmId, now, actions, onTalk }) => {
+  const [pages, setPages] = useState<WeddingPage[] | null>(null);
   const court = getDomainCourt(realmId);
   const stage = domainStage(game, realmId);
   if (!court) return null;
@@ -74,6 +78,14 @@ export const DomainCourtPanel: React.FC<{
   const resName = (k: string) => RESOURCES[k as ResourceKey]?.name ?? k;
   const pillName = (k: string) => PILLS.find((x) => x.key === k)?.name ?? k;
   const atCourt = her.staysInDomain;
+  const pactPages = (): WeddingPage[] => [
+    { title: court.pact.name, stage: "proposal", text: personalize(`${court.pact.scene}\n\n${quoteLine(court.pact.vowLine)}`) },
+  ];
+  const weddingPages = (residence: "domain" | "sect"): WeddingPage[] => [
+    { title: court.wedding.name, stage: "wedding", text: personalize(court.wedding.ceremony) },
+    { title: "The wedding night", stage: "night", text: personalize(court.wedding.night) },
+    { title: "The morning after", stage: "morning", text: personalize(quoteLine(residence === "domain" ? court.wedding.stayLine : court.wedding.comeHomeLine)) },
+  ];
 
   const reqChips = (r: {
     affection: number;
@@ -197,7 +209,7 @@ export const DomainCourtPanel: React.FC<{
                   <ReqChip key={c.label} label={c.label} met={c.met} />
                 ))}
               </div>
-              <Button fx="shimmer" variant="gold" block size="sm" className="mt-3" disabled={!ok} onClick={() => actions.handleSwearPact(realmId)}>
+              <Button fx="shimmer" variant="gold" block size="sm" className="mt-3" disabled={!ok} onClick={() => { actions.handleSwearPact(realmId); setPages(pactPages()); }}>
                 {ok ? "Swear the pact" : "Requirements not met"}
               </Button>
             </Panel>
@@ -218,10 +230,10 @@ export const DomainCourtPanel: React.FC<{
               </div>
               <p className="mt-2 text-[11.5px] text-ink-3">After the vows, choose where she lives. You can change it whenever you visit.</p>
               <div className="mt-2 grid grid-cols-2 gap-2">
-                <Button fx="ascend" variant="primary" size="sm" disabled={!ok} onClick={() => actions.handleWedDomain(realmId, "domain")}>
+                <Button fx="ascend" variant="primary" size="sm" disabled={!ok} onClick={() => { actions.handleWedDomain(realmId, "domain"); setPages(weddingPages("domain")); }}>
                   Wed · she rules here
                 </Button>
-                <Button fx="ascend" variant="gold" size="sm" disabled={!ok} onClick={() => actions.handleWedDomain(realmId, "sect")}>
+                <Button fx="ascend" variant="gold" size="sm" disabled={!ok} onClick={() => { actions.handleWedDomain(realmId, "sect"); setPages(weddingPages("sect")); }}>
                   Wed · bring her home
                 </Button>
               </div>
@@ -240,6 +252,14 @@ export const DomainCourtPanel: React.FC<{
           <Button variant="ghost" block size="sm" className="mt-2" onClick={() => actions.handleSetDomainResidence(realmId, atCourt ? "sect" : "domain")}>
             {atCourt ? "Bring her home to Cloudpeak" : `Let her rule ${court.courtName} again`}
           </Button>
+          <div className="mt-2 grid grid-cols-2 gap-2">
+            <Button variant="quiet" size="sm" onClick={() => setPages(pactPages())}>
+              Relive the pact
+            </Button>
+            <Button variant="quiet" size="sm" onClick={() => setPages(weddingPages(atCourt ? "domain" : "sect"))}>
+              Relive the wedding
+            </Button>
+          </div>
         </Panel>
       )}
 
@@ -260,6 +280,7 @@ export const DomainCourtPanel: React.FC<{
           </Collapse>
         </Panel>
       )}
+      {pages && <WeddingPages c={her} pages={pages} onClose={() => setPages(null)} doneLabel={pages.length > 1 ? "Begin your life together" : "Go on"} />}
     </div>
   );
 };

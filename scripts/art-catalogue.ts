@@ -16,6 +16,8 @@ import { RESOURCES, FORGE_RECIPES, SCROLL_RECIPES } from "../src/data/craftingDa
 import { SKILL_DEFS } from "../src/data/skills/skillDefs";
 import { CROP_DEFS } from "../src/data/skills/farming";
 import { SPIRIT_PETS } from "../src/data/skills/milestones";
+import { WEDDING_LINES } from "../src/data/household";
+import { DOMAIN_COURTS } from "../src/data/domains";
 import { DISHES } from "../src/data/skills/recipes";
 import { TOOLS } from "../src/data/skills/tools";
 import { MEDITATION_SPOTS, BLESSINGS } from "../src/data/skills/inner";
@@ -75,6 +77,11 @@ export function buildCatalogue(): Record<string, string[]> {
     "figures/gather": FIGURE_GATHER_POSES,
     milestones: uniq(roster.flatMap((c) => getCompanionMilestones(c).map((m) => m.id))),
     joint: uniq(JOINT_SCENES.map((j) => j.id)),
+    // A bride's four great moments (docs/gemini-content/WEDDINGS_BRIEF.md): proposal (a realm sovereign's pact),
+    // wedding, wedding night, morning after; 4:5 portrait.
+    weddings: uniq([...Object.keys(WEDDING_LINES), ...DOMAIN_COURTS.map((d) => d.companionId)]).flatMap((id) =>
+      ["proposal", "wedding", "night", "morning"].map((s) => `${id}_${s}`),
+    ),
     // Gathering moments (data/gatheringLore.ts): one event painting per region, by zone id (16:9).
     moments: ZONES.map((z) => z.id),
     "gear/slot": uniq(FORGE_RECIPES.map((r) => r.slot)),

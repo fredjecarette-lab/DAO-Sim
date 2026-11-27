@@ -3,13 +3,11 @@
 // consort rite with the Principal's blessing or objection, and a daily moment from the household.
 import React, { useState } from "react";
 import type { Companion, GameState } from "../../types/game";
-import { ParchmentDialog } from "../cultivate/ParchmentDialog";
-import { Button, Panel, ScrollHeader, Seal } from "../ui";
+import { Button, Panel, ScrollHeader } from "../ui";
 import { sceneText } from "../ui/SceneText";
 import { Portrait, ReqChip } from "./shared";
-import { DaoImg } from "../DaoImg";
-import { artFor } from "../../data/artRegistry";
-import { COMPANION_ART_SETS } from "../../data/companionIllustrations";
+import { WeddingFrame, WeddingPages, WeddingProse as Prose } from "./WeddingPages";
+import type { WeddingStage } from "./weddingArt";
 import { WEDDING_LINES } from "../../data/household";
 import { personalize } from "../../game/playerName";
 import {
@@ -25,9 +23,6 @@ import {
   prepCost,
 } from "../../game/household";
 
-/** Her wedding painting (art/gemini/weddings/<id>), else her crowning portrait, else her portrait. */
-export const weddingArt = (c: Companion) => artFor("weddings", c.id) ?? COMPANION_ART_SETS[c.id]?.at(-1) ?? c.portraitUrl;
-
 type Scene =
   | { kind: "proposal"; c: Companion }
   | { kind: "court"; c: Companion }
@@ -37,15 +32,6 @@ type Scene =
   | { kind: "moment"; text: string; c: Companion };
 
 const fill = (s: string, vars: Record<string, string>) => personalize(Object.entries(vars).reduce((t, [k, v]) => t.split(`{${k}}`).join(v), s));
-const Prose: React.FC<{ text: string }> = ({ text }) => (
-  <div className="space-y-2.5">
-    {text.split(/\n\n+/).map((p, i) => (
-      <p key={i} className="text-[14px] leading-relaxed text-ink">
-        {sceneText(p, "text-ink-3")}
-      </p>
-    ))}
-  </div>
-);
 
 export const HouseholdPanel: React.FC<{
   game: GameState;
@@ -86,11 +72,21 @@ export const HouseholdPanel: React.FC<{
       <ScrollHeader title="The Sovereign's household" meta={principal ? `${1 + consorts.length + realmBrides.length}` : undefined} />
 
       {principal ? (
-        <ul className="divide-y divide-[color:var(--hairline)]">
+        <>
+          <ul className="divide-y divide-[color:var(--hairline)]">
           {row(principal, `Principal Consort · +${Math.round(HOUSEHOLD_TUNING.principalQi * 100)}% Qi, +${HOUSEHOLD_TUNING.principalPower} Power`)}
           {consorts.map((c) => row(c, `Imperial Concubine · +${Math.round(HOUSEHOLD_TUNING.consortQi * 100)}% Qi`))}
           {realmBrides.map((c) => row(c, "Wed in her own realm"))}
-        </ul>
+          </ul>
+          <Button
+            variant="quiet"
+            size="sm"
+            className="mt-1"
+            onClick={() => setScene({ kind: "ceremony", c: principal, vow: Math.max(0, SOVEREIGN_VOWS.findIndex((v) => game.storyFlags.includes(`household_vow_${v.path}`))) })}
+          >
+            Relive the wedding
+          </Button>
+        </>
       ) : bride ? (
         <div className="rounded-md bg-paper-4 p-3">
           <div className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-vermilion">A wedding is coming</div>
@@ -228,10 +224,18 @@ const HouseholdScene: React.FC<{
       </div>
     );
   } else if (scene.kind === "ceremony" && lines) {
-    title = `The wedding of ${c.name}`;
     const yours = fill(SOVEREIGN_VOWS[scene.vow]?.vow ?? "", { bride: c.name });
-    body = <Prose text={personalize(`${yours}\n\n${lines.vow}\n\n${lines.night}\n\n${lines.morning}`)} />;
-    footer = <Button variant="gold" block onClick={onClose}>Begin your life together</Button>;
+    return (
+      <WeddingPages
+        c={c}
+        onClose={onClose}
+        pages={[
+          { title: `The wedding of ${c.name}`, stage: "wedding", text: personalize(`${yours}\n\n${lines.vow}`) },
+          { title: "The wedding night", stage: "night", text: personalize(lines.night) },
+          { title: "The morning after", stage: "morning", text: personalize(lines.morning) },
+        ]}
+      />
+    );
   } else if (scene.kind === "consort" && lines) {
     title = `${c.name} joins the household`;
     const reaction = consortReaction(game, c.id);
@@ -267,30 +271,10 @@ const HouseholdScene: React.FC<{
     footer = <Button variant="primary" block onClick={onClose}>Go on</Button>;
   }
 
+  const stage: WeddingStage = scene.kind === "proposal" ? "proposal" : scene.kind === "moment" ? "morning" : "wedding";
   return (
-    <ParchmentDialog
-      open
-      onClose={onClose}
-      fullscreen
-      z={60}
-      bare
-      title={title}
-      hero={
-        <div className="relative h-[calc(46dvh+var(--hero-top,0px))] w-full overflow-hidden bg-[#17181d]">
-          <DaoImg src={weddingArt(c)} alt={c.name} className="h-full w-full object-cover object-top" />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#14151a]/90 via-transparent to-[#14151a]/40" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end gap-2.5 px-4 pb-3">
-            <Seal glyph="囍" tone="vermilion" size={36} />
-            <h2 className="font-heading text-[22px] leading-tight text-[#fbfaf6]">{title}</h2>
-          </div>
-          <button type="button" onClick={onClose} aria-label="Close" className="pressable absolute right-2 top-[calc(var(--hero-top,0px)+8px)] grid h-11 w-11 place-items-center rounded-lg bg-[#14151a]/80 text-[#f1eee6]">
-            ✕
-          </button>
-        </div>
-      }
-      footer={footer}
-    >
+    <WeddingFrame c={c} stage={stage} title={title} onClose={onClose} footer={footer}>
       {body}
-    </ParchmentDialog>
+    </WeddingFrame>
   );
 };

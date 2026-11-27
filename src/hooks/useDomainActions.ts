@@ -38,6 +38,10 @@ function updateCompanion(list: Companion[], id: string, fn: (c: Companion) => Co
   });
 }
 
+
+/** A spoken line in curly quotes, unless it already opens with a quote or an *action*. */
+export const quoteLine = (line: string) => (/^[“*]/.test(line.trim()) ? line : `“${line.replace(/^"|"$/g, "")}”`);
+
 export function useDomainActions(game: GameState, setGame: Dispatch<SetStateAction<GameState>>) {
   void game;
 
@@ -157,7 +161,7 @@ export function useDomainActions(game: GameState, setGame: Dispatch<SetStateActi
         })),
         domainCourts: patchCourt(prev, realmId, {
           pact: true,
-          lastScene: { title: court.pact.name, text: `${court.pact.scene}\n\n"${court.pact.vowLine.replace(/^"|"$/g, "")}"` },
+          lastScene: { title: court.pact.name, text: `${court.pact.scene}\n\n${quoteLine(court.pact.vowLine)}` },
         }),
         log: appendLog(prev.log, prev.day, `Swore the ${court.pact.name} with ${her.name}. Her realm's tribute rises.`),
       };
@@ -203,7 +207,7 @@ export function useDomainActions(game: GameState, setGame: Dispatch<SetStateActi
           wed: true,
           lastScene: {
             title: court.wedding.name,
-            text: `${court.wedding.ceremony}\n\n${court.wedding.night}\n\n${/^[“*]/.test(line) ? line : `“${line}”`}`,
+            text: `${court.wedding.ceremony}\n\n${court.wedding.night}\n\n${quoteLine(line)}`,
           },
         }),
         log: appendLog(prev.log, prev.day, `Wed ${her.name}. You are now ${court.playerTitle}.`),

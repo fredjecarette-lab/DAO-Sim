@@ -1196,4 +1196,402 @@ export const DREAMS_B: Record<string, Dream> = {
       { stage: 5, text: "Another baby came today, from a ferry landing. She's a Tang already. That's the fastest anybody in the Nine Provinces ever got a family.", thought: "Up the mountain at noon, a family name by supper, a quilt by bedtime. It took me twenty years. It took her half a day. Good." },
     ],
   },
+  // ===================================================================================
+  // MING YUE: a suite of her own, nobody's commission, played out loud from the gate
+  // ===================================================================================
+  mingyue: {
+    title: "A Song Played Out Loud",
+    goal: "To compose a whole suite of her own, nobody's commission and nobody's charm, and play it from Cloudpeak's gate for the whole valley to hear.",
+    opening:
+      "*Ming Yue isn't playing tonight. She sits on the rooftop rail with the pipa across her knees and a sheaf of blank music paper weighted down by her wine cup.* “Do you know, darling, I've never written anything for myself? Songs for patrons. Songs for banquets. Songs I wrote and locked in a box.” *She plucks one string and lets it die away.* “Every note I've ever played in public, somebody paid for.” *She turns to you, and her voice goes quiet and plain.* “I want to write a whole suite. Mine. Five movements, no one's commission. And I want to play it out loud, from the gate where I first played for you, loud enough that every farmer in the valley puts down his hoe.” *A small crooked smile.* “It frightens me silly. That's how I know it's the right song. Will you be my first listener? You close your eyes. Most people don't.”",
+    steps: [
+      {
+        title: "First Movement: Wood",
+        ask: "Spirit wood, thunder-peach or mulberry: the suite needs a zither, two flutes and a drum that sing true.",
+        need: { kind: "materials", category: "Timber" },
+        scene:
+          "*The carving shed smells of sap and lacquer, and Ming Yue has been in it since dawn, tapping every plank you brought with one knuckle and listening with her eyes shut.* “Dull.” *Tap.* “Pretty, but shallow, like a tenor at a wedding.” *Tap.* “Sour, darling. This one's been lying to the tree.” *The carver has stopped arguing with her. He simply sets aside whatever she rejects.* *At the bottom of the pile is a heavy length of thunder-peach wood, dark and close-grained. She taps it once, and goes very still.* *She taps it again. Then she looks at you.* “That's you.” *She presses her palm flat to the wood as if feeling for a pulse.* “Low. Steady. Something underneath I can't reach.” *She hands it to the carver.* “The drum. Make the drum from this one.” *That night on the rooftop she writes the first movement in a single sitting, the pipa silent beside her, the brush moving faster than you've ever seen.* *It begins with one deep note, held for a long time.* “It's about a mountain,” *she says, not looking up.* “Any resemblance is entirely deliberate.”",
+      },
+      {
+        title: "Second Movement: The Players",
+        ask: "Spirit Stones to bring up her players: singers from the springs and the river, paid before they play a note.",
+        need: { kind: "stones" },
+        scene:
+          "*They come up the mountain road in a hired cart: a zither girl from the hot springs of the Crimson Gorge, thin and watchful; two flute sisters from a river pleasure boat who hold hands without noticing; and a drummer from the docks, a big laughing woman with forearms like a blacksmith's, who looks at the thunder-peach drum and whistles.* *Before anyone unpacks, Ming Yue hands each of them a purse.* “Your fee. All of it.” *The zither girl stares at it.* “Before we've played?” “Before. Always before.” *Her voice is light, but it doesn't bend.* “Nobody plays for me on credit. I did that for twenty years, darling, and it's horrible.” *One of the flute sisters sits down in the corridor with the purse in her lap and doesn't speak for some time.* *Later Ming Yue shows you the programme she has written out for the concert. Five names, each in characters exactly the same size as her own.* “On every bill I ever played, I was ‘the songstress’. Small, at the bottom, under the wine.” *She traces the drummer's name with a fingertip.* “Not on mine.” *Then she grins.* “Now come and be stared at. They've heard all about you, and I've told them only half of it is true.”",
+      },
+      {
+        title: "Third Movement: The Listener",
+        ask: "Only your evenings, eyes closed. She plays each new phrase for you before anyone else hears it.",
+        need: { kind: "time" },
+        scene:
+          "*For nine evenings you lie on the rooftop cushions with your eyes closed while she plays you the third movement a phrase at a time, stopping, scratching it out, playing it again.* *She never says what it's about. You don't ask.* *On the ninth evening she plays it all the way through without stopping, and it is plainer than anything you've heard from her: no flourish, no tease, a melody that walks forward and then stops, as if someone had turned away on a dock and not looked back.* *When the last note fades, it is very quiet.* *You open your eyes. She is sitting with the pipa in her lap, tears running down her face, and she is laughing.* “Not one sour note.” *She wipes her eyes with the back of her wrist.* “I've played lies so beautifully, darling. For kings. For drunks. For a demoness who paid in pearls. This is the first honest thing I've ever written for an audience.” *She sets the pipa down.* “It's about the thing I said, the time I was most afraid. And the thing I meant instead.” *She lies down beside you, her head on your chest.* “Thank you for keeping your eyes closed. I couldn't have played it to an open face.”",
+      },
+      {
+        title: "Fourth Movement: Deeper",
+        ask: "Rise a great realm. The fourth movement is tuned to your note, and it wants to go lower than your note goes now.",
+        need: { kind: "realm" },
+        scene:
+          "*She meets you at the foot of the rooftop stair the day you come out of seclusion, which she never does, and doesn't say a word. She just takes your hand, leads you up, sits you down and lays her ear flat against your chest.* *She listens for a long time.* *Then she sits up, and her eyes are enormous.* “Darling. It dropped.” *She plucks the lowest string of the pipa and listens to it against you, shaking her head.* “It's gone lower. Like hearing a well get deeper while you're leaning over it.” *She seizes her brush.* *All night she writes, and the fourth movement goes down and down the page until it reaches a line so low the pipa can't play it at all.* *In the morning the drummer reads it over and says something about her wrists that cannot be repeated in the Inner Court.* *Ming Yue only laughs, lazily delighted, curled against your side.* “That's the line under everything,” *she tells the drummer.* “You'll feel it more than hear it. So will they.” *She tilts her head up at you.* “I've never written anything I couldn't play myself, darling. It's yours. I'm only lending it a melody.”",
+      },
+      {
+        title: "Fifth Movement: The Gate",
+        ask: "Raise the Grand Gate: its arch will be her stage, and its stone must carry the music down to the valley.",
+        need: { kind: "building", id: "grand_gate" },
+        scene:
+          "*The new arch of the Grand Gate rises above the old one, its stone curved like a cupped hand. At dusk Ming Yue climbs onto the platform beneath it with her pipa and stands exactly where she stood the first night, when she climbed the mountain path in star-silk and played one chord at your gate to find out what you were.* “Here,” *she says.* “Just here.” *She plays a single chord.* *The stone takes it and throws it outwards, and below, all the way down the slope, the lanterns of the valley sway on their strings.* *A farmer on the terraces far below straightens up and looks around for the sound.* *Ming Yue lowers the pipa and doesn't speak for a while.* “The first night,” *she says at last,* “I played one chord at your gate to hear what you were. A bell, they said. I came to tune by it.” *She runs a hand along the cool stone of the arch.* “Now I'm going to play a whole suite from it, to hear what I am.” *Her voice drops, plain.* “I'm terrified, darling. Stay where I can see you. Seat at the front. Eyes closed, if you can manage it. I'll know.”",
+      },
+    ],
+    celebration: {
+      title: "The Night the Valley Listened",
+      scene:
+        "*By dusk the slopes below the gate are crowded: farmers with their hoes laid down, outer disciples on the walls, tea-girls and porters, the miller's family on a borrowed cart, a party of hot-spring singers from the Crimson Gorge who walked three days to hear one of their own.* *The arch of the Grand Gate is hung with lanterns. Under it stand five women: a zither girl, two flute sisters, a drummer behind a dark thunder-peach drum, and Ming Yue in star-silk, pipa on her hip, looking out over the valley as though it were one enormous listener.* *She doesn't announce anything. She plays.* *The first movement is a mountain. The second is a cart full of strangers climbing a road. The third is so plain and so honest that the miller's wife starts crying and doesn't know why.* *The fourth begins with the drum, and the line under it is so low that the whole valley feels it through the soles of their feet, like a heartbeat under the earth.* *The fifth is the gate itself: every note she has ever played to you, the deep one at last with a melody laid over it, climbing.* *When the last chord dies there is no sound at all from the slopes. Not one cough.* *Ming Yue lowers the pipa and listens to the silence, head tilted.* “Not one sour note,” *she says softly, to no one.* “A whole valley, and not one.* *Then the slopes erupt.* *She waits until they quiet, then speaks, plain and clear, so the arch carries every word.* “That one was mine. Nobody paid for it.” *A pause, and the old lazy smile.* “That's a lie, darling. Someone did. Every evening, with his eyes closed.”",
+      glyph: "曲",
+      boon: "qi",
+      boonLabel: "Her suite's lingering notes",
+      painting:
+        "Ming Yue in star-silk beneath the lantern-hung arch of Cloudpeak's mountain gate at dusk, pipa raised mid-chord, four women musicians and a dark drum beside her, the whole valley crowded on the slopes below in rapt silence.",
+    },
+    beats: [
+      {
+        stage: 0,
+        title: "Blank Paper",
+        scene:
+          "*She has been staring at the same blank sheet for an hour, brush in hand, while the ink dries on its tip.* *She sighs, long and musical, and lets her head fall back against your shoulder.* “Hum something, darling. Anything. I need a first note that isn't somebody else's.”",
+        options: [
+          {
+            tone: "noble",
+            label: "Hum the chord she played at your gate the first night",
+            prompt: "*You hum, as well as you can, the single chord she played at your gate the night she arrived.*",
+            reply:
+              "*She sits up very slowly.* “You remembered that.” *She plucks it on the pipa, the same chord, and listens to it fade.* “That was the first thing I ever played that I didn't have to.” *She dips her brush and writes it at the top of the page.* “There. Not somebody else's. Ours. That will do for a beginning.”",
+            thought: "He remembered my first chord at his gate. Years later, and he hummed it nearly in tune. The suite starts where we did. Of course it does.",
+          },
+          {
+            tone: "charm",
+            label: "Hum something deliberately terrible",
+            prompt: "*You hum a tune so far off key that a passing crow changes direction.*",
+            reply:
+              "*She stares at you in horror.* “Darling. What was that.” *You tell her it was a love song.* *She laughs so hard she drops her brush.* “That was a crime against the pentatonic scale.” *Still laughing, she picks the brush up and writes something quickly.* “I'm going to correct it. Out of spite. That's my first bar.”",
+            thought: "He hummed so badly I had to fix it, and fixing it gave me a melody. Spite is a perfectly good muse. Nobody tells you that at the conservatory.",
+          },
+          {
+            tone: "villain",
+            label: "Tell her to write the sourest note she ever heard",
+            prompt: "Don't wait for a pretty note. Write the sourest one you ever heard. Then write what you'd have played instead.",
+            reply:
+              "*Her eyes narrow, thoughtful, then very bright.* “The sourest note I ever heard.” *She writes it at once: a cloying, honeyed chord.* “Peach blossoms. A pretty boy.” *Beneath it she writes another, low and clean.* “And the answer.” *She looks at you sidelong.* “You're wicked, darling. That's a much better beginning than the one I was waiting for.”",
+            thought: "He made me start with the lie and then answer it. That's what my whole life's been. Now it's what my suite is. He hears structure like a composer. Annoying.",
+          },
+        ],
+      },
+      {
+        stage: 1,
+        title: "Shavings in Her Hair",
+        scene:
+          "*She comes down from the carving shed at dusk with curls of pale wood caught all through her hair, and flops across your lap as though you were a couch.* “Don't laugh, darling. I've been listening to planks all day. I'm exhausted. I'm covered in tree.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Pick the shavings out of her hair, one by one",
+            prompt: "*You begin picking the shavings out of her hair, one at a time, very slowly.*",
+            reply:
+              "*She closes her eyes and hums, low, under her breath.* *It takes a long time. Neither of you hurries.* *When the last curl is gone she doesn't move.* “There are more,” *she murmurs.* *There aren't.* “Look again. Very carefully.” *You look again, very carefully, and she hums the whole while, a phrase that ends up in the first movement.*",
+            thought: "Thirty-one shavings. I counted the way Bai counts, just to see how it feels. I pretended there were more. He pretended to find them. I wrote a phrase about it.",
+          },
+          {
+            tone: "charm",
+            label: "Tell her she smells of thunder-peach",
+            prompt: "You smell like a thunder-peach orchard. It suits you.",
+            reply:
+              "*She opens one eye.* “Thunder-peach.” *She sniffs her own sleeve.* “I smell like your drum, darling.” *She settles more comfortably.* “I'm going to smell like you all week. The carver says it takes days to wash out.” *A lazy smile.* “I shan't wash very hard.”",
+            thought: "I smell of the wood that sounds like him. That's far too poetic to say aloud. I said it anyway. He looked pleased. Men are easy, sometimes. This one only sometimes.",
+          },
+          {
+            tone: "noble",
+            label: "Offer to sit in the shed with her tomorrow",
+            prompt: "Tomorrow I'll come and sit in the shed with you. You can tell me what every plank says.",
+            reply:
+              "*She looks up at you, surprised.* “You'd sit in a shed all day while I tap wood.” *You would.* *She is quiet a moment.* “Nobody ever wanted to hear how I listen. Only what I play.” *She shuts her eyes again.* “Bring wine. And a cushion. The carver's stools are dreadful.”",
+            thought: "He wants to hear how I listen. Not the song: the listening. Nobody ever cared about the part before the music. He's going to sit in a shed for it.",
+          },
+        ],
+      },
+      {
+        stage: 2,
+        title: "A Song Commissioned",
+        scene:
+          "*{other} has asked Ming Yue to write a love song she can give you as a present, and has offered to pay handsomely.* *Ming Yue tells you this on the rooftop in a voice of perfect sweetness, tuning a string far tighter than it needs.* “In a key that flatters her, darling. She was very specific.”",
+        options: [
+          {
+            tone: "charm",
+            label: "Ask what key that would be",
+            prompt: "And what key flatters her, in your professional opinion?",
+            reply:
+              "*She plucks the over-tightened string, which twangs alarmingly.* “That one.” *Then she laughs, unwillingly.* “No, that's unkind. She's a perfectly nice third.” *She loosens the string.* “I'll write it. And I'll make it lovely, because I'm a professional.” *A sideways glance.* “But yours will always have one more grace note. That's not jealousy. It's craft.”",
+            thought: "One more grace note in his. Always. It's petty and tiny and nobody will ever hear the difference but me. And him. He'll hear it. That's the point.",
+          },
+          {
+            tone: "noble",
+            label: "Tell her she's free to turn down the commission",
+            prompt: "You don't have to write it. You're writing your own songs now. You can say no.",
+            reply:
+              "*Her fingers stop on the string.* “I can say no.” *She looks out at the dark.* “Twenty years, darling, I never once turned down a commission.” *A slow breath.* “I'll write it, I think. For her. But I'll tell her the fee is a cup of pear wine, not silver.” *She smiles.* “And I'll tell her I chose to.”",
+            thought: "I could say no. I chose yes, for a cup of wine. That's the difference between a songbird and a musician. He reminded me which one I am.",
+          },
+          {
+            tone: "villain",
+            label: "Suggest she write it perfectly, and slightly in the wrong key",
+            prompt: "Write it beautifully. And a quarter-tone flat, where only you and I will hear.",
+            reply:
+              "*She bursts out laughing.* “Darling. That's monstrous.” *She plays a phrase, sweet as honey, with something very faintly off underneath.* “Like that?” *She listens to it fade.* *Then, softer:* “No. I won't. She'd never know, and I would.” *She plays it again, true.* “But I loved that you suggested it.”",
+            thought: "He offered me a perfect little revenge, and I didn't take it. I'm a better musician than I am a rival. He knew I'd refuse. He just wanted me to laugh. I did.",
+          },
+        ],
+      },
+      {
+        stage: 2,
+        title: "Paid Before",
+        scene:
+          "*The drummer has come to the rooftop with half her fee in her fist, trying to give it back.* “It's too much, and you paid it before we'd even played, and nobody pays first, it's not right.” *Ming Yue looks at you with an expression of comic despair.* “Help me, darling. She's stronger than me.”",
+        options: [
+          {
+            tone: "noble",
+            label: "Tell the drummer the fee is for what she is, not what she's done",
+            prompt: "It's not payment for what you've done. It's what your hands are worth. Keep it.",
+            reply:
+              "*The drummer looks at her own hands as if she had never seen them before.* *Then she puts the purse away, slowly.* *When she has gone, Ming Yue leans her head on your shoulder.* “What her hands are worth.” *She lifts her own and spreads her fingers in the lamplight.* “I'm going to say that to myself for a while. I think I need it as much as she did.”",
+            thought: "What your hands are worth. Not what you've played, not what you're owed. I wish someone had said that to a girl of nine on a boat. Somebody has now. Late. It still counts.",
+          },
+          {
+            tone: "charm",
+            label: "Tell her she can return it by drumming twice as loud",
+            prompt: "If you want to pay it back, drum twice as loud on the night. That's the only refund we accept.",
+            reply:
+              "*The drummer roars with laughter.* “Twice as loud!” *She claps you on the back hard enough to rattle your teeth and stomps off down the stairs, still laughing.* *Ming Yue winces.* “Darling, you've doomed us. She was already the loudest woman in the Crimson Gorge.” *She considers.* “I'll have to rewrite the fourth movement. Thank you. It's better.”",
+            thought: "He turned her pride into volume. Now she'll drum the valley flat. I'll need to write around her. Lovely. A problem worth having.",
+          },
+          {
+            tone: "villain",
+            label: "Take the money and drop it in her drum",
+            prompt: "*You take the purse, walk to her drum, and drop it inside through the sound-hole.*",
+            reply:
+              "*The drummer stares at the drum.* “That's... it's inside. I can't get it out without cutting the skin.” *Ming Yue is laughing so hard she has to sit down.* “Then it's yours, darling,” *she gasps.* “It'll rattle every time you play. Every beat, you'll hear what you're worth.” *The drummer looks at you with deep respect and some fear.*",
+            thought: "He fed her fee to her drum. It'll rattle on the night like coins in a temple box. I'll write that into the score. He's a terrible man and a wonderful arranger.",
+          },
+        ],
+      },
+      {
+        stage: 3,
+        wed: true,
+        title: "Notation on Your Back",
+        scene:
+          "*Late, in your bed, you feel her fingertip moving slowly across your bare back, in short careful strokes.* *It takes you a while to realise she is writing music on you.* “Don't move, darling,” *she murmurs.* “I haven't got any paper, and this phrase won't wait.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Ask her to play it back on you",
+            prompt: "Play it back to me, then. The way you wrote it.",
+            reply:
+              "*She laughs, low and pleased, and plays it back down your spine with her fingertips, slow, like frets.* “Like that. Then it climbs.” *Her hand climbs.* “Then a grace note.” *Her mouth finds the back of your neck.* “Then I lose the thread entirely, and we'll have to start again from the top.” *You start again from the top. Several times.*",
+            thought: "I wrote a phrase on my husband's back and then played it on him until I forgot every note. I'll never get it down on paper now. I don't care at all.",
+          },
+          {
+            tone: "charm",
+            label: "Guess the phrase aloud",
+            prompt: "Let me guess. Something about a mountain, held for a long time.",
+            reply:
+              "*Her finger stops.* “That's cheating.” *She writes a few more strokes.* “Guess again.” *You guess. You're wrong. She laughs into your shoulder.* “It's a lullaby, darling. For when you're old and grumpy and can't sleep.” *Her voice softens.* “I'm planning for very far ahead, you see.”",
+            thought: "A lullaby for when he's old. I've never once written for a future. I didn't think I'd get one. I'm writing for one now, on his skin.",
+          },
+          {
+            tone: "noble",
+            label: "Lie still and let her finish",
+            prompt: "*You lie perfectly still and let her finish the phrase.*",
+            reply:
+              "*She writes for a long time, sometimes stopping to rub a passage out with her palm and start again.* *At last her hand rests flat between your shoulders.* “Done.” *She lays her cheek where her hand was.* “You're the only instrument I've ever had that holds still for me, darling. And keeps the music warm.”",
+            thought: "I wrote a whole phrase on him and he didn't move once. I'll copy it out in the morning from memory. The warmth I can't copy. I'll just keep that.",
+          },
+        ],
+      },
+      {
+        stage: 4,
+        title: "The Heavier String",
+        scene:
+          "*She has restrung the pipa with a new lowest string, thick as a bowstring, and holds the instrument out to you.* “Pluck it, darling. That one. Go on.” *Her eyes are dancing.* “I want to see your face.”",
+        options: [
+          {
+            tone: "charm",
+            label: "Pluck it, and pretend to be knocked backwards",
+            prompt: "*You pluck it, and stagger back a step as though struck.*",
+            reply:
+              "*She bursts out laughing.* “Idiot.” *But she plucks it herself, and the note is so low the rooftop tiles buzz faintly.* “It's your note. The new one. After you went up.” *She lays her hand flat over the string to still it.* “I had to go to three string-makers. The third one thought I was building a siege weapon.”",
+            thought: "A string thick enough to play him. Three string-makers. I'd have gone to thirty. He pretended to fall over. I laughed so much I forgot to be proud of it.",
+          },
+          {
+            tone: "noble",
+            label: "Pluck it gently and listen",
+            prompt: "*You pluck it gently, and listen to it fade, eyes closed.*",
+            reply:
+              "*She watches you listen, the way she always does.* “You closed your eyes.” *Quietly:* “Nobody else ever does, for one note.” *She takes the pipa back and holds it against her chest.* “That's you, now. After the breakthrough. A whole tone lower.” *A small smile.* “I'll have to keep restringing as you grow, won't I? I don't mind. I'll keep up.”",
+            thought: "I'll keep restringing as he deepens. A lifetime of heavier strings. That's a strange sort of promise. It's the best one I know how to make.",
+          },
+          {
+            tone: "villain",
+            label: "Pluck it hard enough to break it",
+            prompt: "*You pluck it hard, much harder than she meant, and feel it strain.*",
+            reply:
+              "*It holds, just, groaning.* *She snatches the pipa back, outraged.* “Darling! That cost me a month!” *She checks the string, then looks at you sidelong, a little breathless.* “...It held, though. Under you. At full strength.” *She runs her thumb along it.* “Good. I needed to know it would. On the night, the drummer won't be gentle either.”",
+            thought: "He tested it to breaking, and it held. I was furious for exactly one breath. Then I was thrilled. A string that holds under him will hold under anything.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 0,
+        wed: true,
+        title: "Hoarse",
+        scene:
+          "*That night she lies across your bed in her star-silk, too tired to take it off, her voice gone to a thread from singing over the last movement.* *She tries to speak and only croaks.* *She points at you, then at her own throat, then mimes playing a pipa, then gives up and simply pulls you down beside her.*",
+        options: [
+          {
+            tone: "intimate",
+            label: "Hum to her, low, until she sleeps",
+            prompt: "*You hum to her, low, the deep line from the fourth movement, as close to her ear as you can.*",
+            reply:
+              "*She goes still, listening, and her fingers drift up to rest on your throat to feel the note.* *After a while she stops listening and starts to kiss you instead, slowly, without a word, which is the only way she can tonight.* *She doesn't need words. She never did, with you.* *The lamp goes out on a held note.*",
+            thought: "No voice at all, after the best night of my life. He hummed my own music back to me in bed. I said everything I needed to without a single word.",
+          },
+          {
+            tone: "noble",
+            label: "Fetch honey and warm water for her throat",
+            prompt: "*You fetch warm water with honey and hold the cup while she drinks.*",
+            reply:
+              "*She drinks it all, then lies back and looks at you with enormous tired eyes.* *She takes your hand and, with one fingertip on your palm, writes a single character: thank you.* *Then a second, slower: husband.* *Then she falls asleep holding your hand, with honey on her lips and a smile she doesn't bother to hide.*",
+            thought: "Honey and warm water. He nursed my voice like it was the most precious thing in the Nine Provinces. To him it is. I wrote him the word on his palm. I'll say it aloud when I can.",
+          },
+          {
+            tone: "charm",
+            label: "Tell her the silence is the best review she'll ever get",
+            prompt: "Do you know what the best review is? A songstress who can't speak. You left everything on that stage.",
+            reply:
+              "*She tries to laugh and croaks, which makes her laugh harder, silently, shoulders shaking.* *She takes up a brush from the bedside and writes on the back of your hand:* ‘Encore tomorrow?’ *You take the brush and write beneath:* ‘Rest first.’ *She scowls magnificently and writes:* ‘Tyrant.’ *Then she curls into you and is asleep in moments.*",
+            thought: "He called my silence the best review. Then he forbade an encore. Tyrant. Correct, though. I'd have sung until I bled. He knows me.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 3,
+        title: "The Miller's Whistle",
+        scene:
+          "*You walk with her down the valley road, and from the mill comes a whistle: the third movement, unmistakably, and two notes flat in the middle.* *Ming Yue stops dead in the road and puts both hands over her mouth.*",
+        options: [
+          {
+            tone: "noble",
+            label: "Tell her that's what she wanted: the valley singing it",
+            prompt: "You wanted the whole valley to hear it. Now they're singing it back to you.",
+            reply:
+              "*She lowers her hands. Her eyes are wet.* “They're singing it back.” *She listens to the miller go flat again, and laughs.* “Wrong, and all theirs.” *She doesn't correct him. She just stands in the road and listens until he stops.* “That's what a song is, darling. Not the version I play. The one people carry home.”",
+            thought: "The miller whistled my most honest song two notes flat while he ground his corn. I've had kings weep at my playing. This was better.",
+          },
+          {
+            tone: "charm",
+            label: "Dare her to go and correct him",
+            prompt: "Two notes flat. Go on, I dare you. Go and correct him.",
+            reply:
+              "*She marches straight up to the mill door.* *The miller, flour to the elbows, sees who it is and goes white.* *Ming Yue whistles the phrase for him, correctly, twice.* *He tries it. Still flat.* *She whistles it again, and he gets it, and his whole face lights up.* *She comes back to you glowing.* “I gave my first lesson to a miller. Fee: one sack of flour. Paid before.”",
+            thought: "My first student was a miller covered in flour. I didn't charge him. He gave me a sack anyway. Paid before. My own rule, coming back round.",
+          },
+          {
+            tone: "villain",
+            label: "Suggest she let it spread wrong and claim the wrong version later",
+            prompt: "Let it spread wrong. In ten years, play the true version, and they'll all realise they've been singing it flat.",
+            reply:
+              "*She looks at you with delight.* “Darling. That's ten years of patience for one devastating encore.” *She thinks about it.* “I love it.” *She listens to the miller.* “But no. Let them keep their flat. It's theirs.” *She takes your arm.* “I'll play it true every year at the gate. They can choose which one to sing.”",
+            thought: "Ten years of letting them get it wrong, for one perfect correction. He thinks in long games. I think in songs. Songs win: I'll just play it true every year.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 7,
+        title: "Too Easily Said",
+        scene:
+          "*An invitation has come from the Jade Metropolis: they want the suite, all five movements, at a festival two months away.* *When she tells you, you say at once that she should go.* *She goes quiet. She heard it, and it was true, and somehow that stings.* “No sour note at all, darling. You'd be perfectly fine without me.”",
+        options: [
+          {
+            tone: "noble",
+            label: "Tell her the truth under it: fine, but not happy",
+            prompt: "Fine, yes. Happy, no. I'd count the days. But it's your suite, and I want the whole world to hear it.",
+            reply:
+              "*She listens, head tilted, the way she listened at the gate the first night.* *Slowly her shoulders come down.* “That one rang all the way to the bottom.” *She leans into you.* “Fine but not happy.” *A small sigh.* “That's the right chord. I just needed to hear both notes.” *She taps your chest.* “Come with me, then. To the festival. Front row, eyes closed. I'll play better.”",
+            thought: "Fine, but not happy. Both notes, both true. I'd only heard the top one. He gave me the one underneath. He always has one underneath.",
+          },
+          {
+            tone: "charm",
+            label: "Tell her you'll be fine like a drum without its skin",
+            prompt: "Fine the way a drum's fine without its skin. Technically intact. Utterly useless.",
+            reply:
+              "*She tries very hard not to laugh.* “That's ridiculous.” *She listens.* “And true. Annoyingly.” *She sighs and puts her head on your shoulder.* “I was being silly. A quarter-tone silly.” *A pause.* “I'll go. And you'll come and sit in the front row being useless, and I'll play straight to you, and the Metropolis will wonder who the tall man is with his eyes shut.”",
+            thought: "A drum without its skin. That's him without me, he says. Silly, and true, and it fixed the sour feeling in one breath. He knows exactly which string to pluck.",
+          },
+          {
+            tone: "intimate",
+            label: "Draw her close and let her hear your heartbeat instead",
+            prompt: "*You draw her in and lay her ear against your chest.* Listen, then. Tell me what you hear.",
+            reply:
+              "*She listens a long time.* “It skipped,” *she says at last, quietly.* “When I said I'd be gone two months.” *She doesn't lift her head.* “You said go, and meant it. And your heart said stay, and meant that too.” *She lets out a long breath against you.* “All right. I'll go. And I'll come back early. Two grace notes early.”",
+            thought: "His mouth said go and his heart skipped. Both honest. That's the man: he'd never cage me, and he'd miss me terribly. I'll take both. I'll come home early.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 14,
+        title: "In Someone Else's Mouth",
+        scene:
+          "*In the kitchen court a scullery maid is scrubbing pots and humming, quite unaware of anyone, the opening of the first movement.* *Ming Yue stops in the doorway, so still that you stop too.* *She whispers.* “That's mine, darling. In someone else's mouth.”",
+        options: [
+          {
+            tone: "noble",
+            label: "Tell her that's how she knows it's truly hers",
+            prompt: "That's how you know it's yours. When someone sings it without knowing whose it is.",
+            reply:
+              "*She watches the maid for a long moment.* “When it isn't mine any more.” *She laughs very softly.* “Every song I ever sang belonged to somebody else. Now one of mine belongs to a girl scrubbing pots, and she has no idea.” *She takes your arm and draws you away so as not to interrupt.* “That's the best fee I've ever been paid.”",
+            thought: "A maid humming my first movement over the pots. Twenty years of songs that were never mine, and now mine's become someone else's. That's the right way round at last.",
+          },
+          {
+            tone: "charm",
+            label: "Suggest she join in, in harmony",
+            prompt: "Join in. Harmony. See how long it takes her to notice.",
+            reply:
+              "*Her eyes light up.* *She hums along, softly, a third above.* *The maid keeps scrubbing, humming, then slowly frowns, then turns around.* *She sees who it is and drops the pot.* *Ming Yue laughs and helps her pick it up, still humming.* “Keep going, darling. You were lovely. Second bar, from the top.” *They finish it together, the maid scarlet and beaming.*",
+            thought: "A duet with a scullery maid. Better than any banquet. She'll tell everyone in the kitchen. I hope she does. I want every pot on the mountain to know it.",
+          },
+          {
+            tone: "villain",
+            label: "Tell her she should start charging for it",
+            prompt: "Every kitchen in the valley's humming it. You should be charging a fee per hum.",
+            reply:
+              "*She looks at you, scandalised and delighted.* “A fee per hum. Darling, you're a monster.” *She considers the maid.* “No. Nobody pays for this one. Not ever.” *She leans against the doorframe and listens.* “Everything I sang for twenty years had a price. This is the first song I've given away.” *A slow smile.* “I like it far too much to sell it.”",
+            thought: "He offered to sell my suite back to the kitchens. I refused. The first thing I ever made that I won't take money for. He knew I would. He just wanted me to say it aloud.",
+          },
+        ],
+      },
+    ],
+    notes: [
+      { stage: 0, text: "Darling, I've filled one page. It has a single note on it. It's yours, so I suppose it's a start.", thought: "One note, held for a whole page. Most composers would call that a failure. I call it the foundations." },
+      { stage: 0, text: "I keep starting the first bar in someone else's key. Habit. Twenty years of playing what I'm paid for.", thought: "My hands reach for the patron's key before my head does. I'll have to unlearn it, bar by bar. It's going to take a while. I've got the time now." },
+      { stage: 1, text: "The drum is drying. When I tap it, it hums back in your note. The carver thinks I'm mad. The carver is right.", thought: "I've tapped it a hundred times today just to hear it answer. It's only wood. It's the most romantic wood I've ever met." },
+      { stage: 1, text: "First movement finished. It's about a mountain that doesn't know how deep it goes. Any resemblance is entirely deliberate.", thought: "I wrote him a whole movement and called it geology. He'll know. He always knows. I hope he blushes. He never blushes." },
+      { stage: 2, text: "My players have arrived. One laughs like a gong. I adore her already. Come and be stared at; they've heard about you.", thought: "Four women from the boats and springs, in my rooms, laughing. It sounds like the good nights on the river, the few there were. I'm so happy it frightens me." },
+      { stage: 2, text: "Paid them all before the first rehearsal. One sat down in the corridor and couldn't speak. I know the feeling, darling.", thought: "The first time anyone paid me before I played, it was him, on the rooftop, with a stipend. I sat down too. Later, alone. Nobody saw." },
+      { stage: 3, text: "The third movement is the most honest thing I've ever written. I can't play it in daylight yet. Come tonight.", thought: "In daylight I'd see his face. At night I can hear him listening. That's braver than I am in daylight. For now." },
+      { stage: 3, text: "I played it to the roof tiles at dawn and not one of them sounded sour. Neither did I.", thought: "I've heard lies in every voice I ever met. This morning I heard none in mine. I didn't know that was possible." },
+      { stage: 4, text: "Darling, I need you deeper. That sounds terribly improper. It's purely musical. Mostly.", thought: "Ninety parts music, ten parts improper. I'll let him guess which part I meant. He'll guess right." },
+      { stage: 4, text: "The fourth movement stops at the bottom of the page because I've run out of note. Grow, and I'll write the rest.", thought: "The first time a song of mine has waited on someone else's strength. I'd hate that from anyone else. From him it feels like a duet." },
+      { stage: 5, text: "The valley's still humming it. I heard the miller's boy at noon, two notes flat. I nearly wept with joy.", thought: "Two notes flat, and his. Not mine any more. I spent my whole life singing other people's songs; now the valley sings mine. Wrong. Perfect." },
+      { stage: 5, text: "Nobody paid for that suite but you, darling, in evenings. I'm told that's a fortune. I agree.", thought: "Hundreds of evenings with his eyes closed. I never put a price on them. If I had, nobody in the Nine Provinces could afford him. I got him for nothing. Best bargain of my life." },
+    ],
+  },
 };

@@ -2,11 +2,19 @@
 // her messages join the reach-outs (gated by how far the dream has come) and a realm sovereign's court greetings
 // grow once you are wed. Engine: src/game/dreams.ts.
 import type { Dream } from "./types";
+import { DREAMS_A } from "./dreamsA";
+import { DREAMS_B } from "./dreamsB";
+import { DREAMS_C } from "./dreamsC";
+import { DREAMS_D } from "./dreamsD";
+import { DREAMS_E } from "./dreamsE";
+import { DREAMS_F } from "./dreamsF";
+import { DREAMS_G } from "./dreamsG";
+import { DREAMS_H } from "./dreamsH";
 import { REACH_OUTS } from "../companions";
 import { getDomainCourtByCompanion } from "../domains";
 import { installNameVariables } from "../../game/playerName";
 
-export const DREAMS: Record<string, Dream> = {};
+export const DREAMS: Record<string, Dream> = { ...DREAMS_A, ...DREAMS_B, ...DREAMS_C, ...DREAMS_D, ...DREAMS_E, ...DREAMS_F, ...DREAMS_G, ...DREAMS_H };
 
 /** The story flag set when the dream reaches `stage` (0 = told; 1–5 = chapters done, 5 = fulfilled). */
 export const dreamFlag = (id: string, stage: number) => (stage === 0 ? `dream_${id}_told` : `dream_${id}_${stage}`);

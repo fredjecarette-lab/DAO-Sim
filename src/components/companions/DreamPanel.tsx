@@ -9,7 +9,7 @@ import { sceneText } from "../ui/SceneText";
 import { WeddingPages, type WeddingPage } from "./WeddingPages";
 import { artFor } from "../../data/artRegistry";
 import { COMPANION_ART_SETS } from "../../data/companionIllustrations";
-import { BUILDINGS } from "../../data/gameData";
+import { BUILDINGS, REALMS } from "../../data/gameData";
 import { DREAM_TOASTS } from "../../data/dreams/court";
 import { personalize } from "../../game/playerName";
 import { formatDuration } from "../../data/timedActions";
@@ -17,6 +17,7 @@ import { boonText, dreamLockHint, dreamNeed, dreamProgress, dreamReady, getDream
 import type { Dream } from "../../data/dreams/types";
 
 const BUILDING_NAMES = Object.fromEntries(BUILDINGS.map((b) => [b.id, b.name]));
+const REALM_NAMES = REALMS.map((r) => r.name);
 
 /** The painting of the day her dream comes true (art/gemini/dreams/<id>), else her fifth bond scene. */
 export const dreamArt = (c: Companion) =>
@@ -130,7 +131,7 @@ export const DreamPanel: React.FC<{
 
   const i = p.step;
   const step = d.steps[i];
-  const need = dreamNeed(game, c.id, i, now, BUILDING_NAMES);
+  const need = dreamNeed(game, c.id, i, now, BUILDING_NAMES, REALM_NAMES);
   return (
     <Panel animate>
       <ScrollHeader title={d.title} meta={`${i}/5`} />

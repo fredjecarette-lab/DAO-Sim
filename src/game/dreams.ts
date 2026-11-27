@@ -95,7 +95,14 @@ export interface NeedCheck {
 }
 
 /** The concrete requirement of chapter `i` (0-based) for this player now. */
-export function dreamNeed(state: GameState, id: string, i: number, now = Date.now(), buildingNames: Record<string, string> = {}): NeedCheck | null {
+export function dreamNeed(
+  state: GameState,
+  id: string,
+  i: number,
+  now = Date.now(),
+  buildingNames: Record<string, string> = {},
+  realmNames: string[] = [],
+): NeedCheck | null {
   const d = DREAMS[id];
   const step = d?.steps[i];
   if (!d || !step) return null;
@@ -129,7 +136,7 @@ export function dreamNeed(state: GameState, id: string, i: number, now = Date.no
     parts.push({ label: `${buildingNames[need.id] ?? need.id} Lv.${level}`, met: have >= level });
   } else if (need.kind === "realm") {
     out.realm = Math.min(T.lastRealm, (p.realmAt ?? r) + 1);
-    parts.push({ label: `Realm ${out.realm + 1}`, met: r >= out.realm });
+    parts.push({ label: realmNames[out.realm] ?? `Realm ${out.realm + 1}`, met: r >= out.realm });
   } else if (need.kind === "court") {
     const court = getDomainCourtByCompanion(id);
     out.realmId = court?.realmId;

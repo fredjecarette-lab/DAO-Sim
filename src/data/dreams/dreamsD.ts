@@ -48,7 +48,7 @@ export const DREAMS_D: Record<string, Dream> = {
     celebration: {
       title: "The First Dawn Song",
       scene:
-        "*The whole sect is on the terraces before first light, wrapped in cloaks and yawning, because Xiu Yin asked, and she has never asked anyone for anything. Envoys from the Bamboo Sanctuary stand by the Spirit Vein Pavilion in their misty green. A pot of soup arrived at the tower at midnight, still hot, with a note in an old woman's hand: ‘Eat first.’ And at the back, alone, stands the Alliance envoy who struck the verdict against Song Heng, who came a thousand li to listen.* *Xiu Yin does not play. She stands beside you with the flute held loosely at her side, and waits.* *The sun touches the eastern ridge. Light runs into the vein, the vein breathes out through the pipes, and Cloudpeak begins to sing.* *It starts with one note, the note of a door opening, and grows: chord upon chord climbing the ridges, the nine nodes taking it up one after another, a long rising phrase that a dead man hid in the margins of a book they burned. In the east it asks its question and leaves it hanging in the air. Then every voice of the mountain comes home at once, to a keynote that has no ink at all.* *Somewhere below, a child hums it back. A Sanctuary elder is weeping openly. The Alliance envoy has bowed his head and does not lift it.* *Only then does Xiu Yin raise her flute and play, softly, in counterpoint, until the last echo fades from the peaks.* *She turns to the crowd and speaks without a single stammer.* “This is the grammar my teacher was killed for. It is only a song. You may keep it.” *Then, to you alone, almost too quiet to hear:* “…Mm. I said all of it. And you were standing where I could see you.”",
+        "*The whole sect is on the terraces before first light, wrapped in cloaks and yawning, because Xiu Yin asked, and she has never asked anyone for anything. Envoys from the Bamboo Sanctuary stand by the Spirit Vein Pavilion in their misty green. A pot of soup arrived at the tower at midnight, still hot, with a note in an old woman's hand: ‘Eat first.’ And at the back, alone, stands one of the Alliance envoys who struck Song Heng's verdict from the record, come a thousand li to listen.* *Xiu Yin does not play. She stands beside you with the flute held loosely at her side, and waits.* *The sun touches the eastern ridge. Light runs into the vein, the vein breathes out through the pipes, and Cloudpeak begins to sing.* *It starts with one note, the note of a door opening, and grows: chord upon chord climbing the ridges, the nine nodes taking it up one after another, a long rising phrase that a dead man hid in the margins of a book they burned. In the east it asks its question and leaves it hanging in the air. Then every voice of the mountain comes home at once, to a keynote that has no ink at all.* *Somewhere below, a child hums it back. A Sanctuary elder is weeping openly. The Alliance envoy has bowed his head and does not lift it.* *Only then does Xiu Yin raise her flute and play, softly, in counterpoint, until the last echo fades from the peaks.* *She turns to the crowd and speaks without a single stammer.* “This is the grammar my teacher was killed for. It is only a song. You may keep it.” *Then, to you alone, almost too quiet to hear:* “…Mm. I said all of it. And you were standing where I could see you.”",
       glyph: "音",
       boon: "qi",
       boonLabel: "The mountain's dawn song",
@@ -492,7 +492,7 @@ export const DREAMS_D: Record<string, Dream> = {
     celebration: {
       title: "The Night She Caught the Thunder",
       scene:
-        "*The storm comes up the valley from the north-west, exactly as her tally said, the biggest in twenty years. The whole sect crowds the terraces in oiled cloaks. Down from Frostveil, because she wrote and asked, have come the Qin clan's elders, grim in their furs, the same men who once called her the whetstone and meant it kindly.* *Qin Shuang climbs the tower stair with you behind her, sabre on her back, and on the last flight her hand reaches back for yours without being asked.* *At the top she grips the rod. You grip her.* *The sky goes white.* *The bolt comes down out of the dark like Heaven's own sabre, and this time it does not find a seven-year-old in a practice yard. It finds iron she beat straight with her own hands and granite her disciples carried, and it runs down through the tower into the forge with a roar that shakes the whole mountain, and every jar in the deep chamber blazes blue at once.* *Qin Shuang stands in the heart of it, hair lifting, unhurt, laughing up into the rain.* “THAT'S ONE!” *she bellows at the sky.* “Throw another! I'm keeping count now!” *On the terraces nobody makes a sound. Then the eldest of the Qin elders, the one who first called her a whetstone, lowers his hood and begins to clap, slowly, alone, until one by one the others join him.* *She comes down the stair soaked, singed and shining, walks straight past every elder of her clan, and kisses you in front of them all, exactly as she did after Forty-Two.* *This time she doesn't shove you away afterwards.* “That wasn't the victory,” *she says against your mouth.* “That was just you.”",
+        "*The storm comes up the valley from the north-west, exactly as her tally said, the biggest in twenty years. The whole sect crowds the terraces in oiled cloaks. Down from Frostveil, because she wrote and asked, have come the Qin clan's elders, grim in their furs, the same men who once called her the whetstone and meant it kindly.* *Qin Shuang climbs the tower stair with you behind her, sabre on her back, and on the last flight her hand reaches back for yours without being asked.* *At the top she grips the rod. You grip her.* *The sky goes white.* *The bolt comes down out of the dark like Heaven's own sabre, and this time it does not find a seven-year-old in a practice yard. It finds iron she beat straight with her own hands and granite her disciples carried, and it runs down through the tower into the forge with a roar that shakes the whole mountain, and every jar in the deep chamber blazes blue at once.* *Qin Shuang stands in the heart of it, hair lifting, unhurt, laughing up into the rain.* “THAT'S ONE!” *she bellows at the sky.* “Throw another! I'm keeping count now!” *On the terraces nobody makes a sound. Then the oldest of the elders, the one who first called her a whetstone, lowers his hood and begins to clap, slowly, alone, until one by one the others join him.* *She comes down the stair soaked, singed and shining, walks straight past every elder of her clan, and kisses you in front of them all, exactly as she did after Forty-Two.* *This time she doesn't shove you away afterwards.* “That wasn't the victory,” *she says against your mouth.* “That was just you.”",
       glyph: "雷",
       boon: "power",
       boonLabel: "Thunder-tempered blades",
@@ -1331,6 +1331,451 @@ export const DREAMS_D: Record<string, Dream> = {
         stage: 5,
         text: "Caravan from the north reached the Gate. Brought you a stag. From me. Don't say it.",
         thought: "He'll say thank you. I'll pretend I didn't hear. That's how it goes. That's us.",
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ Dugu Xue (Tomb survivor; short, hard, laughs, "Sovereign")
+  duguxue: {
+    title: "Ninety-Nine Trees in the Ash",
+    goal: "To plant a living orchard among the hundred graves of the Dugu Sword Tomb, so the ground that was meant to grow a war-god's blade grows fruit instead.",
+    opening:
+      "*The day after the graves have their names, Dugu Xue sits on the Arena wall eating sour plums from a paper twist and spitting the stones into the dust. On the ninth stone she stops and turns it over in her fingers.* “Ninety-nine graves out there, Sovereign, and nothing grows. Not a weed. The Tomb drank it all: ash and sword-rust and whatever a hundred children leave behind.” *She bounces the stone on her palm.* “I want trees. One by every name. Plums. The sour kind.” *She grins, but her eyes don't.* “Don't call it a memorial. I'll stab you. It's a fight. The Tomb wanted to grow a blade. It's getting fruit instead.” *She flicks the stone at your chest.* “I've never kept anything alive in my life. Teach me. Or learn with me. I don't care which, so long as you're slower at it than me.”",
+    steps: [
+      {
+        title: "Three Dead Saplings",
+        ask: "The Herb Terrace must grow, so she has room to learn to keep a sapling alive before she tries the Wastes.",
+        need: { kind: "building", id: "herb_terrace" },
+        scene:
+          "*She kills the first sapling in two days by watering it four times an hour.* *She kills the second by moving it into the sun, then the shade, then the sun again, because it ‘looked like it was losing’.* *The third she simply glares at until it gives up.* *The herb keeper on the new terrace, a small stern woman who has grown spirit ginseng for forty years, finally takes the watering can out of her hands.* “You're fighting it, Lady Dugu. You can't beat a plant. You can only wait for it.” *Dugu Xue looks at her as if she has spoken in tongues.* *So you sit with her on the terrace steps beside the fourth sapling, and every time her hand reaches for the can you put yours over it, and she swears, and laughs, and swears.* *On the eighth morning the fourth sapling puts out a leaf no bigger than a fingernail.* *She stares at it for a long time.* “It won,” *she says hoarsely.* “It won, and I didn't do anything.” *She sounds like a woman who has just been shown a new sword form she doesn't understand, and is furious, and wants to learn it properly.*",
+      },
+      {
+        title: "Feeding the Ash",
+        ask: "Herbs to dig into the Tomb's ash: dead ground needs spirit herbs and living roots before anything will take.",
+        need: { kind: "materials", category: "Herb" },
+        scene:
+          "*You carry the herbs to the Wastes in sacks and spend three days on your knees among the hundred graves with her, digging them into the grey.* *She digs with her nameless sword. You point out that it is a sword. She points out that it's hers, and it can be whatever she says.* *The ash is fine as flour and bitter on the tongue; it gets into your hair and your teeth and the creases of her scars. She works without stopping, grave to grave, and at every stone she says the name on it, flatly, like a roll call.* “Dugu Ping. Dugu Yan. Dugu Shu.” *At one stone near the end she stays longer, and hums four notes under her breath before moving on.* *On the third evening you find a single green shoot pushing up through the grey at the foot of the hundredth stone, the blank one: some weed seed carried in with the herbs.* *She crouches over it, very still.* “That's mine,” *she says.* “That's not even supposed to be there.” *Her laugh cracks in the middle.* “Typical. Leave it. It's got guts.”",
+      },
+      {
+        title: "The Swords in the Ground",
+        ask: "The Tomb's old killing intent still lies in the soil and cuts every root. She needs you stronger to draw it out.",
+        need: { kind: "realm" },
+        scene:
+          "*The shoots die in the first week, all but the weed on the blank stone.* *Dugu Xue digs one up and shows you the root, sliced clean as if by a blade.* “The ground's still fighting,” *she says.* “A hundred swords bled into it every generation for two hundred years. It doesn't know the trial's over.” *She looks at you.* “I can't cut that. You might pull it out. Not as you are. Bigger.” *So when you come out of seclusion, your new strength still burning in your meridians, she walks you into the middle of the graves at midnight and steps back.* *You reach down into the ground and call.* *It comes up like a storm of invisible blades: two centuries of killing intent, children's terror and elders' cold purpose, howling round you both until the ash lifts in a grey whirlwind.* *She doesn't draw. She stands at your back, her shoulder against yours, and hums four notes, over and over.* *The storm thins, and thins, and is gone.* *In the silence the ground is only ground.* “Huh,” *she says.* *Her voice is not steady.* “It was tired. It just wanted someone to tell it to stop.”",
+      },
+      {
+        title: "Ninety-Nine Saplings",
+        ask: "Stones for ninety-nine plum saplings, carts and good southern soil, hauled all the way into the Wastes.",
+        need: { kind: "stones" },
+        scene:
+          "*The saplings come up from the south in four ox-carts, roots balled in sacking, with a cart of black soil behind them and a cart of water barrels behind that.* *The carters take one look at the Sword Tomb and refuse to go closer than the ridge, so Dugu Xue carries the first one down herself, in her arms, like a child.* *By noon Wastes villagers from the nearest settlement have drifted over to watch, then to help, because nobody can watch a woman in torn crimson silks dig ninety-nine holes alone without picking up a spade.* *A few of the older ones are Dugu: clan cousins, a widow who lost a son to the trial forty years ago. Nobody speaks of that. They dig.* *You plant the last sapling together at dusk, at the end of the row.* *She tamps the soil round it with her boot, then crouches and very carefully straightens a bent twig.* “There,” *she tells it.* “Now don't die. That's an order.” *She looks down the long row of thin grey sticks among the graves.* “Ninety-nine.” *She swallows.* “Looks like nothing.” *You tell her that is what everything looks like at the start.* *She laughs, leans against you, and for once doesn't argue.*",
+      },
+      {
+        title: "Waiting for Spring",
+        ask: "Nothing is left to fight. She has to wait for spring, and she'd like you to wait with her. She's terrible at it.",
+        need: { kind: "time" },
+        scene:
+          "*Winter. There is nothing to do but wait, and Dugu Xue is very bad at it.* *She goes out to the Wastes every few days and you go with her, and at first she paces the rows like a general before a battle that won't begin.* *Then, because the waiting has to be filled with something, she starts reading the names aloud. All of them. Every visit.* *The first time it takes her a long while and she stumbles. By midwinter she no longer needs the stones.* *One grey afternoon she sits cross-legged at the end of the row and recites all ninety-nine without stopping, eyes closed, and when she opens them she looks almost frightened.* “I know them,” *she says.* “All of them. I used to know thirty-one.” *She looks at the bare sticks, then at you.* “Is this what waiting's for? I thought it was just losing slowly.” *You sit with her until the light goes. On the walk back she takes your hand, which she never does in the open, and holds it the whole way.* *A week later, on the nearest sapling, there is a bud.* *She sees it, sits down in the ash, and laughs until she cries.*",
+      },
+    ],
+    celebration: {
+      title: "Blossom at the Sword Tomb",
+      scene:
+        "*Spring comes to the Ashen Wastes late and grudging, and then all at once.* *By the time you arrive, word has spread: Wastes villagers in their dusty best, Dugu clansfolk in grey who have not come near the Tomb in years, and a gaggle of children who have heard there is something white in the ash and want to see it.* *Ninety-nine plum trees stand among the graves, thin as spears, every one of them in flower.* *The blossom is white, almost painfully white against the grey, and the wind off the Wastes lifts it in drifts that settle on the stones and catch in people's hair. Somebody's grandmother is weeping. A Dugu elder stands at the edge of the orchard with his hand over his mouth.* *Dugu Xue walks the row without a word, touching every trunk as she passes, saying every name under her breath. At the end she stops at the hundredth stone, the blank one, where the stubborn weed from the autumn is now a waist-high tangle of green.* *She plants her nameless sword in the ash beside it.* *Then you kneel and set a hundredth sapling into the ground by her stone, the one she didn't ask for.* *She stares at it.* “That's for later,” *she says roughly.* “Much later.” *You tell her that's exactly why you planted it now: by then it will be enormous.* *She laughs, the loud startled laugh that scattered the arena cranes the day you met, and blossom shakes loose all down the row.* *A small boy tugs at her sleeve and asks what the trees are for.* *She looks down at him.* “Plums,” *she says.* “Sour ones. Come back in summer. Bring your friends.” *She watches him run off between the graves, laughing, where a hundred children once went in and one came out.* *Then she leans into your shoulder and hums, softly: five notes, the fifth one right.*",
+      glyph: "梅",
+      boon: "qi",
+      boonLabel: "The Tomb orchard's blossom",
+      painting:
+        "In spring among ninety-nine gravestones before the Dugu Sword Tomb in the grey Ashen Wastes, Dugu Xue in torn crimson-black silks laughs beneath white-blossoming plum trees, her plain sword planted in the ash, while the Sovereign kneels to plant a sapling beside a blank stone and villagers and children watch.",
+    },
+    beats: [
+      {
+        stage: 0,
+        title: "The Plum Stone",
+        scene:
+          "*Dugu Xue has been carrying the plum stone for three days. She rolls it across her knuckles like a coin while she talks, while she spars, while she drinks; once you catch her holding it to her ear as if it might say something.* *She sees you looking.* “What. It's a seed. I'm getting to know it.”",
+        options: [
+          {
+            tone: "charm",
+            label: "Ask what it's told her so far",
+            prompt: "And? What's it told you?",
+            reply:
+              "*She holds it up and squints at it.* “That it's a coward. Won't fight. Won't talk.” *She tucks it inside her collar, against her skin.* “Fine. I'll keep it warm till it's ready. Like a blade you don't draw until you mean it.”",
+            thought: "I'm keeping a plum stone warm against my chest. The Tomb would laugh itself to pieces. Let it.",
+          },
+          {
+            tone: "noble",
+            label: "Tell her growing things like to be left alone",
+            prompt: "Things grow best when they're left alone. Might be worth knowing.",
+            reply:
+              "*She frowns at the stone, then at you.* “Left alone.” *She sets it on the windowsill, very deliberately, and takes her hand away.* *Her fingers twitch toward it twice in the next minute.* “This is the worst training you've ever given me.”",
+            thought: "Left alone. I can hold a stance for a thousand breaths. I can't leave a seed on a sill. Interesting.",
+          },
+          {
+            tone: "villain",
+            label: "Tell her it'll grow because she orders it to",
+            prompt: "It'll grow. You'll make it. Nothing has ever dared refuse you.",
+            reply:
+              "*Her grin spreads slowly.* “Nothing has.” *She holds the stone up to her face, nose to nose.* “Hear that? Grow.” *Then, much quieter, almost shy:* “…Please.” *She glances at you.* “That was for backup. Don't tell anyone.”",
+            thought: "I gave a seed an order and then said please. He heard both. He liked the second better.",
+          },
+        ],
+      },
+      {
+        stage: 1,
+        title: "Threatening the Sapling",
+        scene:
+          "*You find Dugu Xue on the Herb Terrace at dawn, crouched nose to nose with the fourth sapling, which has two leaves now.* “Listen,” *she is telling it.* “I killed three of your brothers. Didn't mean to. Sorry. You're doing well. If you die I'll take it personally.”",
+        options: [
+          {
+            tone: "charm",
+            label: "Crouch beside her and back up the threat",
+            prompt: "Crouch beside her. Tell the sapling she means it.",
+            reply:
+              "*She snorts.* “He's right. I do.” *Then she elbows you.* “Don't scare it. It's small.” *She shields it from you with her body, scowling.* “You can't threaten it. Only I can threaten it.”",
+            thought: "I just defended a twig from the Sovereign. My whole life has gone very strange.",
+          },
+          {
+            tone: "noble",
+            label: "Tell her it can tell she's sorry",
+            prompt: "It can probably tell you're sorry. That counts for something.",
+            reply:
+              "*She looks at the leaves a long moment.* “Sorry counts?” *She sounds doubtful.* “In the Tomb nothing counted but who was still standing.” *She brushes a speck of soil off one leaf with a fingertip, very gently.* “…Fine. Then I'm sorry. Every morning. It can keep count.”",
+            thought: "Sorry counts here. Nobody told me. A plant taught me. Him and a plant.",
+          },
+          {
+            tone: "intimate",
+            label: "Wrap your cloak round her against the dawn cold",
+            prompt: "Put your cloak round her shoulders and stay with her.",
+            reply:
+              "*She doesn't look up, but she leans back into the warmth.* “It's cold for it,” *she says.* “Should I put a cloak on it?” *You tell her no. She nods, solemn.* “Right. You've got the cloak. It's got the sun.” *She stays, shoulders against you, until the sun clears the terrace.*",
+            thought: "He wrapped me up like I'm the one who needs keeping alive. Maybe I am. Maybe that's allowed.",
+          },
+        ],
+      },
+      {
+        stage: 2,
+        wed: true,
+        title: "Ash in Everything",
+        scene:
+          "*Three days of digging in the Wastes, and Dugu Xue comes back to Cloudpeak with ash in her hair, her ears and the creases of every scar, and no intention whatsoever of washing it off alone.* *She drags you into the bathhouse by your sash and kicks the door shut behind her.* “Your orchard too,” *she says.* “You scrub.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Scrub her back, slowly, scar by scar",
+            prompt: "Turn around. I'll start with your back.",
+            reply:
+              "*She turns, sinks to her shoulders in the hot water and lets you work the ash out of the old scars one by one.* *Halfway down her spine she stops talking.* *By the time you reach the last one she has turned round in the water and pulled you in after her, clothes and all.* “Sloppy guard,” *she murmurs against your mouth.* “Again.”",
+            thought: "He washed every scar. Didn't flinch. Didn't make a speech of it. I pulled him in. Best fight of the week.",
+          },
+          {
+            tone: "charm",
+            label: "Point out the ash in her eyebrows",
+            prompt: "You've got ash in your eyebrows. Both of them. It's very fierce.",
+            reply:
+              "*She scowls and rubs at them, making it worse.* *You laugh; she grabs you by the collar and hauls you into the water fully dressed.* “Now you've got ash everywhere too,” *she says, very satisfied, and kisses you to prove it.*",
+            thought: "He laughed at my eyebrows. I drowned him. Then kissed him. Good tactics.",
+          },
+          {
+            tone: "villain",
+            label: "Tell her she isn't getting clean just yet",
+            prompt: "You're not getting clean yet. I haven't finished getting you dirty.",
+            reply:
+              "*Her breath catches, then her grin goes crooked and hungry.* “Finally. Some honesty.” *She hooks a leg round yours and pulls you down with her, and the bath water goes cold long before either of you notices.*",
+            thought: "He said exactly what he meant. No polite small talk. I married the right man.",
+          },
+        ],
+      },
+      {
+        stage: 2,
+        title: "The Seedling You Pulled",
+        scene:
+          "*Dugu Xue storms into your study holding a small limp green thing in her fist.* “You weeded my terrace.” *Her voice is very quiet, which is worse than loud.* “This was a seedling. A plum. I planted it from the stone. It had its first leaf yesterday.” *She sets it on your desk like a body.* “You pulled it up.”",
+        options: [
+          {
+            tone: "noble",
+            label: "Apologise plainly and ask how to make it right",
+            prompt: "I'm sorry, Xue. I thought it was a weed. Tell me how to fix it.",
+            reply:
+              "*She glares at you for a long breath. Then her shoulders drop.* “You didn't know.” *She looks at the limp thing.* “I didn't know either, three weeks ago. I'd have pulled it myself.” *She picks it up.* “We replant it. Now. If it dies, you owe me a duel. If it lives, I owe you one.”",
+            thought: "He said sorry straight, no excuses. I couldn't stay angry. The Tomb never taught me what to do with that.",
+          },
+          {
+            tone: "intimate",
+            label: "Replant it with her, on your knees, right now",
+            prompt: "Come on. We replant it together. Right now.",
+            reply:
+              "*She follows you out without a word, still scowling.* *You replant it by lamplight, both of you kneeling in the soil, your hands round hers round the stem.* *It droops. Then, very slightly, it doesn't.* *She sits back on her heels.* “If it lives,” *she says,* “I'm naming it after you. If it dies, I'm also naming it after you.”",
+            thought: "We knelt in the dirt at midnight for a seedling. It's standing up. So am I.",
+          },
+          {
+            tone: "charm",
+            label: "Plead that it looked exactly like a weed",
+            prompt: "In my defence, it looked exactly like every other weed.",
+            reply:
+              "*Her eyes narrow to slits.* “It did NOT.” *She holds it up to your face.* *It did.* *She stares at it, then at you, and her mouth twitches against her will.* “…It did a bit.” *She shoves it into your hands.* “You're replanting it. I'm supervising. With my sword.”",
+            thought: "It did look like a weed. I'll never admit it again. He'll replant it. I'll stand over him. That's fair.",
+          },
+        ],
+      },
+      {
+        stage: 3,
+        title: "A Month Without Breaking",
+        scene:
+          "*Dugu Xue stops in the middle of the Arena with a practice sword in her hand and a strange look on her face.* “I haven't broken a blade in a month.” *She says it like a diagnosis.* “Not one. My smith's going to think I'm dying.” *She looks at the sword as if it has betrayed her.*",
+        options: [
+          {
+            tone: "charm",
+            label: "Hand her a fresh one and tell her to catch up",
+            prompt: "Here. You've got a lot of catching up to do.",
+            reply:
+              "*She grins and snaps both swords on your guard in four exchanges.* “Better,” *she says, breathing hard, looking at the splinters.* *Then her face changes.* “…No. Felt wrong. Like snapping a twig.” *She drops the hilts.* “Ugh. The orchard's got into me.”",
+            thought: "Broke two swords and it felt bad. A month of keeping things alive and now breaking them feels like cheating.",
+          },
+          {
+            tone: "noble",
+            label: "Tell her she's been holding things with more care",
+            prompt: "You've been holding things more carefully. It shows in your grip.",
+            reply:
+              "*She looks at her hand on the hilt.* “Carefully.” *She tests the grip, loosens it, tightens it.* “I'm not gentle. Don't say gentle.” *A pause.* “…But you're right. I'm holding it like it's alive.” *She sets it in the rack very precisely.* “Huh.”",
+            thought: "Careful, not gentle. There's a difference. He knew to say the right one.",
+          },
+          {
+            tone: "villain",
+            label: "Tell her to break one on you, full strength",
+            prompt: "Break one on me, then. Full strength. I won't hold back.",
+            reply:
+              "*Her eyes light like a struck match.* “Full strength.” *She comes at you with everything, and it is glorious; the practice sword shatters on your forearm at the twentieth exchange.* *She laughs, breathless, holding the stump.* “THERE. Still got it.” *She points the stump at you.* “Thanks. I was getting worried.”",
+            thought: "He let me break one on him. Real force. He knows what I need, and it's never what anyone else would give.",
+          },
+        ],
+      },
+      {
+        stage: 4,
+        title: "Ninety-Nine Labels",
+        scene:
+          "*Dugu Xue is at your desk at midnight, hunched over ninety-nine wooden tags with a brush, writing a name on each in characters so heavy and crooked they look cut with an axe.* *She doesn't look up when you come in.* “Don't offer. I know your hand's better. They're mine.”",
+        options: [
+          {
+            tone: "noble",
+            label: "Sit beside her and grind the ink",
+            prompt: "Sit down beside her and grind fresh ink, without a word.",
+            reply:
+              "*She works through the stack in silence, and you keep the inkstone full.* *Near the end she stops at one tag and holds the brush over it a long time.* “This one hummed,” *she says.* *She writes the name very slowly, more carefully than any of the others.* *Then she finishes the rest and lets you blow on them to dry.*",
+            thought: "He ground the ink. Didn't touch the brush. Knew which help I'd take. The humming one's the best I've ever written.",
+          },
+          {
+            tone: "charm",
+            label: "Admire the axe-work",
+            prompt: "Fine calligraphy. Very martial. I can feel every stroke cutting me.",
+            reply:
+              "*She snorts.* “Good. They should cut.” *She holds one up to the lamp, critically.* “That one's sloppy.” *She looks at you.* “Sloppy guard. Again.” *She writes it out again, worse, and is entirely satisfied.*",
+            thought: "Worst handwriting in the Nine Provinces. Ninety-nine names in it. Mine. He thinks it's fine. It is fine.",
+          },
+          {
+            tone: "intimate",
+            label: "Read each name aloud as she finishes it",
+            prompt: "Stand behind her, chin on her shoulder, and read each name as she writes it.",
+            reply:
+              "*She lets you stand behind her, which she allows nobody else alive.* *Every name she finishes, you read aloud, softly.* *Around the fortieth she starts saying them with you.* *By the end your voices go together, and she has to stop and wipe her eyes on her sleeve.* “Ash,” *she says.* “Still in my eyes from the Wastes.”",
+            thought: "He said them with me. Ninety-nine. Two voices. The Tomb only ever let one out.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 0,
+        wed: true,
+        title: "Blossom on the Pillow",
+        scene:
+          "*The morning after the blossoming, you wake to a weight on your chest and something soft falling on your face. Dugu Xue is sitting astride you, grinning, dropping white plum petals over you one at a time.* “Woke up first,” *she says.* “I always win that one.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Pull her down into the petals",
+            prompt: "Pull her down into the petals with you.",
+            reply:
+              "*She comes down laughing, petals everywhere: in her hair, between the sheets, stuck to the scars on her shoulders.* “Rough kiss,” *she demands, and gets one, and grades it against your mouth:* “Better guard. Much better.” *Breakfast is very late.*",
+            thought: "Petals in the bed. Blossom from the Tomb. I'll be finding them in my clothes for weeks. Good.",
+          },
+          {
+            tone: "charm",
+            label: "Ask if she stripped a whole tree for this",
+            prompt: "Tell me you didn't strip a tree for this.",
+            reply:
+              "*She looks offended.* “Picked them off the ground. One handful from under each of the ninety-nine.” *She tips the last of them onto your nose.* “That's every name. On you.” *She looks pleased with herself.* “Morning roll call.”",
+            thought: "Every name, a petal each, on him. He'll never know how hard that was to say lightly.",
+          },
+          {
+            tone: "villain",
+            label: "Flip her over and pin her in the petals",
+            prompt: "Flip her and pin her wrists among the petals.",
+            reply:
+              "*She lets you, which is the only way you could, and laughs up at you.* “Oh, the Sovereign wants a rematch.” *She hooks a heel behind your knee.* “Before breakfast. Good.” *The petals end up everywhere.*",
+            thought: "Pinned in blossom. First time anyone's held me down and I didn't want to break their arm. Married life.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 3,
+        title: "Gentle",
+        scene:
+          "*An outer disciple, misguidedly brave, told Dugu Xue at training that she'd grown ‘gentler’ since the orchard. She has been stalking round the Arena for an hour since, slicing practice posts in half.* “Gentle.” *Thwack.* “Gentle.” *Thwack.* *She spots you.* “Do I look gentle to you, Sovereign?”",
+        options: [
+          {
+            tone: "villain",
+            label: "Tell her no, and step into the ring to prove it",
+            prompt: "Not at all. Come and show me how gentle you aren't.",
+            reply:
+              "*She grins with every tooth she has.* *Five exchanges later you are both in the sand and she is laughing too hard to finish the pin.* “Not gentle,” *she pants.* *She lies back, still laughing.* “…But I checked you weren't hurt before I laughed. Don't tell anyone.”",
+            thought: "I checked if he was hurt first. Mid-fight. That's gentle. Nobody can ever know.",
+          },
+          {
+            tone: "charm",
+            label: "Say she looks like a woman who threatens trees",
+            prompt: "You look like a woman who talks to trees. And threatens them.",
+            reply:
+              "*She points her sword at you.* “That's different. That's discipline.” *Thwack.* *A pause.* “They like it. Two new leaves on the eastern row.” *She sheathes the sword, smug.* “See? Threatening works.”",
+            thought: "He knows about the trees. Of course he does. Threatening works. I'm sticking to that.",
+          },
+          {
+            tone: "noble",
+            label: "Tell her careful isn't gentle, and the boy's wrong",
+            prompt: "You're careful now. That's not gentle. He doesn't know the difference.",
+            reply:
+              "*She stops mid-swing.* “Careful.” *She thinks about it, then nods, sharp.* “Careful. Right.” *She finds the disciple at the edge of the yard and points her sword at him.* “Careful. Not gentle. Say it.” *He says it. She seems much happier.*",
+            thought: "Careful. He gave me the word again. I'll use it till it wears out.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 7,
+        wed: true,
+        title: "Hands That Smell of Earth",
+        scene:
+          "*Late at night Dugu Xue climbs into bed beside you smelling of soap and, underneath it, faintly, of earth, which no bath will get out of her hands any more. She lifts them to your face.* “Smell.” *Very serious.* “That's ash, gone green. I've decided I like it.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Kiss her palms, one and then the other",
+            prompt: "Take her hands and kiss each palm.",
+            reply:
+              "*She goes still.* *Then she lays her hands on your chest and leaves them there, rough and warm and smelling of soil.* “Sword hands,” *she murmurs.* “Growing hands too, now.” *She lets you pull her close.* “Both. Keep both.” *Her kiss is slow for once, and she doesn't grade it.*",
+            thought: "He kissed the hands that drove a sword through a two-hundred-year tablet. Like they're precious. They are, now.",
+          },
+          {
+            tone: "charm",
+            label: "Tell her she smells like a gardener",
+            prompt: "You smell like a gardener. Should I be worried?",
+            reply:
+              "*She bites your shoulder, not lightly.* “Worried.” *She considers.* “Yes. I'm going to dig you up and replant you somewhere sunny.” *She settles across your chest like a conquered banner.* “Here. Here's sunny.”",
+            thought: "He called me a gardener. I bit him. He liked it. I'm a gardener who bites. Fine.",
+          },
+          {
+            tone: "noble",
+            label: "Ask what her hands will grow next",
+            prompt: "And next? What will these hands grow next?",
+            reply:
+              "*She thinks about it for so long you think she has fallen asleep.* “The Tomb,” *she says finally.* “Inside. Where the door was.” *A breath.* “Light gets in now. Something might grow.” *She turns her face into your shoulder.* “Don't answer. Just think about it with me.”",
+            thought: "Something growing inside the Tomb. I said it aloud. Now it's real. He'll help. He always helps.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 14,
+        title: "A Letter From the Wastes",
+        scene:
+          "*A letter arrives from the Wastes in a child's careful hand, misspelt and smudged with ash. Dugu Xue reads it in the doorway, reads it again, then sits down on the step very suddenly and hands it to you.* *The village children go to play in the orchard every day now. They have named the biggest tree ‘the Lady's tree’. Could she come in summer to see the plums?*",
+        options: [
+          {
+            tone: "noble",
+            label: "Tell her they're playing where no one dared to walk",
+            prompt: "They're playing at the Tomb, Xue. Where nobody dared to walk.",
+            reply:
+              "*She stares at the letter.* “Playing,” *she says.* “At the Tomb.” *For a long time she says nothing.* *Then she laughs, low, and wipes her face with the heel of her hand.* “That's the win. That's the whole fight, right there.” *She folds the letter inside her collar, against her skin, where she used to keep the plum stone.*",
+            thought: "Children playing where a hundred went in. I thought the trees were the win. It's this. It was always this.",
+          },
+          {
+            tone: "charm",
+            label: "Ask which tree is winning",
+            prompt: "Which one's the biggest? I want to know who's winning.",
+            reply:
+              "*She snorts and wipes her eyes.* “Seventh row, third. Dugu Shu's. He was the biggest boy that year too.” *She grins.* “Always shoving to the front.” *She stands, brisk.* “Summer. We're going. I'm bringing a sword and you're bringing a basket.”",
+            thought: "Shu's tree is winning. Of course it is. I remembered that he shoved. I remember all of them now.",
+          },
+          {
+            tone: "intimate",
+            label: "Sit down beside her on the step",
+            prompt: "Sit down beside her on the step and wait for her to speak.",
+            reply:
+              "*She leans against you all at once.* “The Lady's tree,” *she says, muffled.* “They named a tree after me. A tree.” *Her voice cracks on a laugh.* “Nobody's ever named anything after me. Except Heaven, and it named me a blade.” *She takes your hand and holds it hard.* “I like the tree better.”",
+            thought: "The Lady's tree. Not a blade. A tree kids climb. I'll take that over every title in the Wastes.",
+          },
+        ],
+      },
+    ],
+    notes: [
+      {
+        stage: 0,
+        text: "Ate the rest of the plums. Kept nine stones. Don't ask.",
+        thought: "Nine stones on my windowsill, in a row, like a guard. I'm going soft. Shut up.",
+      },
+      {
+        stage: 0,
+        text: "The herb keeper says I need a terrace before I touch the Wastes. Get me a terrace, Sovereign. I'll stab the first weed I see.",
+        thought: "I asked for a garden. Me. The Tomb's last blade asked for a garden. It didn't hurt to ask. Strange.",
+      },
+      {
+        stage: 1,
+        text: "Fourth sapling's alive. I didn't touch it. Hardest week of my life, and I've fought a war-god.",
+        thought: "Waiting is a stance. Learning a new stance at thirty. Ha.",
+      },
+      {
+        stage: 1,
+        text: "Going to the Wastes in three days. Bring a spade. I'm bringing my sword. Same thing.",
+        thought: "Haven't been back since the names. Want him next to me when I see it grey again.",
+      },
+      {
+        stage: 2,
+        text: "Herbs are in. One weed came up on my stone. I'm letting it live. It's got nerve.",
+        thought: "Something growing on my grave already. Good. Means I've got time.",
+      },
+      {
+        stage: 2,
+        text: "The shoots are dying. The ground's still cutting them. I can't fight that. You can. Get bigger.",
+        thought: "Never asked anyone to be stronger than me. Asked him to be stronger for me. Different. Better.",
+      },
+      {
+        stage: 3,
+        text: "The ground's quiet now. I went back alone and it didn't flinch at me. First time.",
+        thought: "The Tomb stopped fighting. So did I, for a breath. It was nice. Don't tell anyone.",
+      },
+      {
+        stage: 3,
+        text: "Ninety-nine saplings are waiting in the south, and the carters want paying before they'll go near the Tomb. Bring stones, Sovereign.",
+        thought: "I'll plant every one myself if the villagers won't help. They'll help. He'll make them want to.",
+      },
+      {
+        stage: 4,
+        text: "Ninety-nine sticks in the ash. Looks like nothing. You said that's how everything starts. I'm holding you to it.",
+        thought: "If they die I'll pretend I don't care. He'll know. He always knows.",
+      },
+      {
+        stage: 4,
+        text: "Sixty names by heart now. The rest by spring. Come with me in three days.",
+        thought: "Sixty. He sits in the ash with me while I say them, and says nothing. That's the right amount.",
+      },
+      {
+        stage: 5,
+        text: "Blossom's still falling. Found a petal in my sword sheath. Leaving it there.",
+        thought: "A petal in the sheath. Steel and blossom. That's me now. I'm fine with it.",
+      },
+      {
+        stage: 5,
+        text: "The village children keep sending drawings of the trees. Terrible drawings. Pinned them all on the Arena wall. Anyone who laughs, spars me.",
+        thought: "A wall full of children's drawings, where I used to dent it with my head. Better wall.",
       },
     ],
   },

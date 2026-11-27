@@ -1290,6 +1290,8 @@ export interface GameState {
   /** Seek Fate draws left and when they were last counted (game/fateCharges.ts). */
   /** The epilogue has been opened (after an ending); until then the next-step card points to it. */
   epilogueSeen?: boolean;
+  /** Times a companion sought you out (answered visit cards), newest last; kept out of her conversation. */
+  visitLog?: Record<string, { text: string; thought?: string; at: number }[]>;
   /** A spirit-root roll made but not yet accepted (fate's answer is final, even across a restart). */
   rootRoll?: import("./cultivation").SpiritRoot[];
   /** Halls restored while another moment was waiting: their memories come next. */
@@ -1358,7 +1360,16 @@ export interface GameState {
   /** Gift keys tried with each companion: her loved / liked gifts show only once tried (giftKnowledge.ts). */
   giftsTried?: Record<string, string[]>;
   /** Completed scripted story episodes and last completed sect day per companion. */
-  companionStoryProgress?: Record<string, { lastCompletedEpisodeDay: number; lastCompletedAt?: number; completedEpisodes: string[] }>;
+  companionStoryProgress?: Record<
+    string,
+    {
+      lastCompletedEpisodeDay: number;
+      lastCompletedAt?: number;
+      completedEpisodes: string[];
+      /** A talk left half-way: which one, how many of its parts are answered, and the replies used. */
+      inEpisode?: { id: string; step: number; used: string[] };
+    }
+  >;
   /** Entwined Fates: questlines between two companions (arc id → progress). */
   pairArcs?: Record<string, PairArcProgress>;
   /** Gallery pictures shown to the player at least once (paths; see src/game/artSeen.ts). */

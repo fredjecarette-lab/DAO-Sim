@@ -118,8 +118,15 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
   const [lastTurnFade, setLastTurnFade] = useState(false);
   /** The illustration on its own, conversation hidden (picture button in the header). */
   const [artOnly, setArtOnly] = useState(false);
-  const [usedOptionIds, setUsedOptionIds] = useState<string[]>([]);
-  const [episodeBeatStep, setEpisodeBeatStep] = useState(0);
+  // A talk left half-way picks up where it stopped (saved in companionStoryProgress.inEpisode), as long as
+  // it is still the talk she has for you now.
+  const savedPlace = () => {
+    const saved = gameState.companionStoryProgress?.[companion.id]?.inEpisode;
+    if (!saved) return null;
+    return getDynamicConversationBeat(companion, gameState, [], 0).episodeId === saved.id ? saved : null;
+  };
+  const [usedOptionIds, setUsedOptionIds] = useState<string[]>(() => savedPlace()?.used ?? []);
+  const [episodeBeatStep, setEpisodeBeatStep] = useState(() => savedPlace()?.step ?? 0);
   const [activeChatTab, setActiveChatTab] = useState<"chat" | "details">("chat");
 
   // Reading-first: choices drawer starts collapsed so the player can read the conversation clearly first,
@@ -128,8 +135,9 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
   const [isGiftDrawerOpen, setIsGiftDrawerOpen] = useState(false);
 
   useEffect(() => {
-    setEpisodeBeatStep(0);
-    setUsedOptionIds([]);
+    const place = savedPlace();
+    setEpisodeBeatStep(place?.step ?? 0);
+    setUsedOptionIds(place?.used ?? []);
     setLastTurnMoodTone(null);
     setLastTurnFade(false);
     setActiveChatTab("chat");
@@ -389,12 +397,8 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
         .map((b) => ({ ...b, chips: b.chips.filter((c) => !isStatDelta(c.label)) }))
         .filter((b) => b.chips.length > 0);
 
-  const displayMessages = messages.filter((msg, idx, arr) => {
-    if (!msg.isProactive) return true;
-    const next = arr[idx + 1];
-    if (next?.isProactive) return false;
-    return true;
-  });
+  // Visits ("sought you out") live in her History, not in the conversation (older saves filed them here).
+  const displayMessages = messages.filter((msg) => !msg.isProactive);
 
   // Earlier days fold into "▸ Day" dividers so the screen stays tidy while every scene stays re-readable.
   // The most recent day with messages stays open (even if that was yesterday).

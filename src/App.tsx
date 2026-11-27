@@ -2703,6 +2703,9 @@ export default function App() {
         lastCompletedEpisodeDay: 0,
         completedEpisodes: [],
       };
+      // A talk's place is saved as it goes, so leaving half-way (to answer a visit, say) and coming back
+      // carries on from the same part instead of starting the talk over (playtest).
+      const inEp = prevProg.inEpisode?.id === episodeMeta?.episodeId ? prevProg.inEpisode : undefined;
       const nextStoryProgress = episodeMeta?.isFinalBeat
         ? {
             ...(prev.companionStoryProgress ?? {}),
@@ -2712,6 +2715,19 @@ export default function App() {
               completedEpisodes: prevProg.completedEpisodes.includes(episodeMeta.episodeId)
                 ? prevProg.completedEpisodes
                 : [...prevProg.completedEpisodes, episodeMeta.episodeId],
+              inEpisode: undefined,
+            },
+          }
+        : episodeMeta
+        ? {
+            ...(prev.companionStoryProgress ?? {}),
+            [companionId]: {
+              ...prevProg,
+              inEpisode: {
+                id: episodeMeta.episodeId,
+                step: (inEp?.step ?? 0) + 1,
+                used: [...(inEp?.used ?? []), ...(option.id ? [option.id] : [])],
+              },
             },
           }
         : prev.companionStoryProgress;
@@ -3514,20 +3530,14 @@ export default function App() {
     setGame((prev) => {
       if (!prev.pendingVisit) return prev;
       const pv = prev.pendingVisit;
-      const msg: ChatMessage = {
-        id: `proactive_${pv.at}`,
-        role: "companion",
-        text: pv.text,
-        innerThought: pv.thought,
-        timestamp: pv.at,
-        isProactive: true,
-      };
+      // Filed under her visits (Companion page › History), not into her conversation, so a talk left
+      // half-way reads on cleanly (playtest).
       return {
         ...prev,
         pendingVisit: null,
-        chatHistory: {
-          ...prev.chatHistory,
-          [pv.companionId]: trimChatHistory([...(prev.chatHistory[pv.companionId] ?? []), msg]),
+        visitLog: {
+          ...(prev.visitLog ?? {}),
+          [pv.companionId]: [...(prev.visitLog?.[pv.companionId] ?? []), { text: pv.text, thought: pv.thought, at: pv.at }].slice(-20),
         },
       };
     });

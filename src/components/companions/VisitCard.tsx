@@ -15,7 +15,7 @@ export interface PendingVisit {
 
 /**
  * "Seeks you out": a companion's spontaneous visit arrives as its own card instead of landing in
- * the chat log mid-scene. Either answer files it into her history.
+ * the chat log mid-scene. Either answer files it under her History tab (Companion page), never in the chat.
  */
 export const VisitCard: React.FC<{
   visit: PendingVisit | null;

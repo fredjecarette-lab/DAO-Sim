@@ -1,4 +1,5 @@
 import { bondEntry } from "../game/bondLadder";
+import { composeGiftReply } from "./giftReplies";
 import {
   AlignmentType,
   Companion,
@@ -2614,26 +2615,32 @@ export function evaluateTailoredGift(
   // Her own words for gifts she loves or likes (Bond Ladder content), in place of the templates.
   const own = bondEntry(companion.id);
   const ownReply = own && (isLoved ? own.lovedGiftReply : isLiked ? own.likedGiftReply : null);
-  // A gift a day gets old if the words never change: her own reply alternates with a few that draw on her
-  // favourite things, and once the bond runs deep she says so (review: one fixed reply per companion).
+  // A reply made of the gift itself, her temperament and her taste, so it differs by what you give and by who
+  // she is; her own authored reply comes back every so often (playtest: replies felt the same every time).
   const male = companion.gender === "male";
-  const fav = (companion.favoriteThings ?? [])[((state?.day ?? 0) + item.key.length) % Math.max(1, (companion.favoriteThings ?? []).length)];
-  const turn = ((state?.day ?? 0) + (state?.giftsTried?.[companion.id]?.length ?? 0)) % 3;
-  if (ownReply && turn === 0) {
+  const favs = companion.favoriteThings ?? [];
+  const given = state?.giftsTried?.[companion.id]?.length ?? 0;
+  const seed = (state?.day ?? 0) * 7 + given * 3 + item.key.length;
+  const useOwn = Boolean(ownReply) && seed % (isLoved ? 2 : 3) === 0;
+  if (useOwn && ownReply) {
     replyText = ownReply.text.replace(/\{gift\}/g, item.name);
     innerThought = ownReply.thought.replace(/\{gift\}/g, item.name);
-  } else if (fav && (isLoved || isLiked)) {
-    const lines = isLoved
-      ? [
-          `*${companion.name} turns the ${item.name} over in ${male ? "his" : "her"} hands, then laughs.* “This is nearly as good as ${fav.charAt(0).toLowerCase() + fav.slice(1)}. Nearly.”`,
-          `*${companion.name} goes very still, then tucks the ${item.shortName} away as if someone might take it.* “You keep remembering what I like. It's becoming a problem.”`,
-        ]
-      : [
-          `*${companion.name} weighs the ${item.shortName} with an approving nod.* “Good quality. You're learning.”`,
-          `*${companion.name} smiles and sets the ${item.shortName} somewhere ${male ? "he" : "she"} will see it.* “Thank you. Truly.”`,
-        ];
-    replyText = lines[turn % lines.length];
-    innerThought = male ? "He notices the small things. That's rarer than courage." : "He notices the small things. I didn't expect that.";
+  } else {
+    const composed = composeGiftReply(
+      {
+        name: companion.name,
+        male,
+        pace: bondPace(companion),
+        taste,
+        gift: giftKey,
+        giftName: item.name,
+        short: item.shortName,
+        fav: favs.length ? favs[seed % favs.length] : undefined,
+      },
+      seed
+    );
+    replyText = composed.text;
+    innerThought = composed.thought;
   }
   if ((companion.completedMilestones?.length ?? 0) >= 3 && isLoved) {
     replyText += male ? ` *Later you see him show it off to anyone who will stand still.*` : ` *She keeps it close the rest of the day.*`;

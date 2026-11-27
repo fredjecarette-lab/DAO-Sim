@@ -10,7 +10,7 @@ import {
 import { COURT_SCENES, JOINT_SCENES, getCompanionPack } from "./companions";
 import { missingCostars } from "./companions/costars";
 import { GATHERING_LINES, GATHERING_NARRATION, GATHERING_REPLIES, GATHERING_THOUGHTS, pickLine, type LineCase } from "./companions/gatheringLines";
-import { REPLY_REACTIONS, intentOfPrompt } from "./companions/gatheringReactions";
+import { INTERPLAY, REPLY_REACTIONS, SOLEMN_INTENTS, intentOfPrompt } from "./companions/gatheringReactions";
 
 const IMG = {
   // 6 Early Sect Arrivals (Unified 3:4 Gufeng Ink-Brush & Watercolor Style)
@@ -2707,7 +2707,8 @@ export function buildLocalGatheringTurn(
   const reaction = intent ? REPLY_REACTIONS[intent] : null;
 
   const beats: GatheringBeat[] = invited.slice(0, 4).map((c, idx) => {
-    const other = invited[(idx + 1) % invited.length];
+    // The first guest turns to the next; everyone after her answers the guest who spoke just before.
+    const other = idx === 0 ? invited[(idx + 1) % invited.length] : invited[idx - 1];
     const dislikesOther = other && c.dislikes.includes(other.id);
     const likesOther =
       other &&
@@ -2745,7 +2746,19 @@ export function buildLocalGatheringTurn(
       ? []
       : (["neutral", "likes", "first"] as LineCase[]).flatMap((k) => pools[k] ?? []);
     const reactLines = reaction ? (male ? reaction.male : idx === 0 ? reaction.lead : idx === 1 ? reaction.echo : undefined) : undefined;
-    const reacted = reactLines ? pickLine(reactLines, used, vars, s0, idx === 0) : null;
+    // After the opening reply, guests play off the one before them: warm, sharp or curious, by how they
+    // feel about her (the general pools below only when every such line is used tonight).
+    const interplay = () =>
+      idx >= 1 && (playerLine || idx >= 2) && other && other.id !== c.id
+        ? pickLine(
+            INTERPLAY[male ? "male" : intent && SOLEMN_INTENTS.has(intent) ? "solemn" : dislikesOther ? "dislikes" : likesOther ? "likes" : "neutral"],
+            used,
+            vars,
+            s0 + 7,
+            false
+          )
+        : null;
+    const reacted = (reactLines ? pickLine(reactLines, used, vars, s0, idx === 0) : null) ?? interplay();
     const text =
       reacted ??
       pickLine(pools[lineCase], used, vars, s0, false) ??

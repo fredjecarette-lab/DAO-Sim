@@ -361,6 +361,7 @@ Rules:
 3. Do NOT invent off-script world events, random characters, or extreme stat leaps, keep reactions grounded in the occasion, story flags, and guest bonds.
 4. Produce 1 beat per invited guest (using exact speakerId & speakerName from the guest list). Keep each beat 1-3 vivid sentences with optional *italicized* action. No emojis.
 4b. ANSWER THE PROTAGONIST FIRST: the first beat must answer exactly what he just said or did (his words, his question, his gesture), and the second must pick up that answer. Only after that may guests turn to each other. Never drift to a toast or topic he did not raise.
+4d. PLAY OFF EACH OTHER: from the third beat on, each guest answers the guest who spoke just before her, by name (agreeing, teasing, needling a rival, finishing her thought), so the table is a conversation, not a row of separate remarks.
 4c. NO REPETITION: never reuse a line, image, joke or turn of phrase from the previous scene, and never give two guests the same idea in one turn.
 5. If Occasion is "tryst" or the guided choice initiates curtain intimacy beyond kissing, keep kisses vivid and romantic, then draw the crimson silk curtains with a classy "narratorNote" fading to black (no explicit descriptions).
 6. Return a short "narratorNote", "beats" array, per-guest "deltas" array, and 3 guided "followUpChoices" consistent with their relationship stages.`;

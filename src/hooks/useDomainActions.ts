@@ -210,7 +210,7 @@ export function useDomainActions(game: GameState, setGame: Dispatch<SetStateActi
           wed: true,
           lastScene: {
             title: court.wedding.name,
-            text: `${court.wedding.ceremony}\n\n${court.wedding.night}\n\n${quoteLine(line)}`,
+            text: [court.wedding.ceremony, court.wedding.night, court.wedding.morning, quoteLine(line)].filter(Boolean).join("\n\n"),
           },
         }),
         log: appendLog(prev.log, prev.day, `Wed ${her.name}. You are now ${court.playerTitle}.`),

@@ -455,6 +455,38 @@ export const DREAMS_H: Record<string, Dream> = {
       "*The ghost lanterns drift from their pillars as you enter and settle about your shoulders, and she watches them do it.* “Even the dead in this hall prefer you. I've stopped being offended.” *She holds out her hand.* “Come up here, husband, and let them light us both. The court likes to see where the light goes.”",
       "*She dismisses the court with a flick, then pulls you down beside her on the throne's broad cushions.* “Do you know what the children in the lower city call you? ‘The Empress's husband, who bows to cooks.’” *Her voice is low and fond.* “I had a minister look into it. You do. I've decided to allow it.”",
     ],
+    homeNotes: [
+      {
+        stage: 0,
+        text: "*A note in violet ink, left on your pillow with a sprig of black orchid:* “I've drawn the gate four times on your good paper, villain, and every drawing came out as a cage. Gold is for cages. Bring me black iron and raw jade, and let's build something shocking.”",
+        thought: "Twelve centuries I ruled from the Obsidian Throne. It turns out I can scheme just as well from his bed. Better, even.",
+      },
+      {
+        stage: 1,
+        text: "*A note sealed in violet wax, tucked into your belt while you weren't looking:* “My smiths write that the gate-iron is forged. Now the road: raise your Shadow Hall, husband, and set your owls over the violet road, so that no one reaches my gate in chains.”",
+        thought: "His owls over my road. I used to keep everything I needed inside my own walls. Now I'm asking for half of it from his mountain, and I don't mind.",
+      },
+      {
+        stage: 2,
+        text: "*A note in poisoned ink, the envelope marked ‘Gloves, villain’:* “Your owls report the violet road is quiet, and so is my court, which means they suspect. I'm telling them in person. Take me back to the Obsidian Throne next week and watch them faint with me.”",
+        thought: "I could send a decree. A decree they would merely obey. I want them to see me say it, with him at my side, smiling.",
+      },
+      {
+        stage: 3,
+        text: "*A note in violet ink, left on the hilt of your sword:* “Two righteous sects write that the gate is an invasion and they'll burn it before it opens. I could poison them from here; I'd rather they heard your name and lost their nerve. Go and become more frightening, husband; I'll wait, gloriously.”",
+        thought: "From here they can't see me, which is a pity, but they can see him, which is better. Let them look up and lose heart.",
+      },
+      {
+        stage: 4,
+        text: "*A note on your desk, a dozen crumpled drafts beneath it:* “The gate is finished except for the words over it. I've written twelve lines of welcome at your desk this week, and every one of them reads like a threat. Come back to the Abyss with me and sit beside me until one doesn't.”",
+        thought: "Ten thousand decrees, and one welcome defeats me. I don't mind being defeated. Not if he's there to watch.",
+      },
+      {
+        stage: 5,
+        text: "*A note sealed in violet wax, smelling of black orchid:* “My steward writes that forty more came through the Velvet Gate this week, by choice, and the court greeted every one with a lantern instead of a knife. They're doing it without me, and I'm appalled, and I'm delighted. Take me to see it, villain.”",
+        thought: "My city welcomes strangers while its Empress lounges on another man's mountain. Twelve centuries of fear, and this is the reign they'll remember. Good.",
+      },
+    ],
   },
 
   // ===================================================================================
@@ -909,6 +941,38 @@ export const DREAMS_H: Record<string, Dream> = {
       "*One word empties the Cloud Hall to its farthest pillar.* *She lifts off the crown, sets it on the arm of the throne and lets out a long breath.* “Three thousand years I let no one see me tired.” *She leans back against your shoulder.* “Now there's you. It's very bad for discipline. Stay all week.”",
       "*She is correcting a minister's calligraphy as you arrive and does not stop.* “Your downstrokes are timid, Minister. Like your budget.” *She hands back the scroll, then turns to you with the faintest softening at the corners of her mouth.* “Husband. Yours are worse. I've set aside an hour this evening to correct them. Personally.”",
       "*The clouds between the pillars drift toward you as you cross the hall, the way they drift toward her.* *She watches them with a long-suffering look.* “They've decided you live here.” *Very dry:* “So have I. Sit. Tell me something true. The rest of the court only tells me useful things.”",
+    ],
+    homeNotes: [
+      {
+        stage: 0,
+        text: "*A scroll left on your desk, weighted with a plain clay cup:* “The decree of the Open Stair is drafted: eleven words. Grand Chancellor Lü writes that he has prepared fourteen pages of objection. I shall read it from the Cloud Throne, villain, and you will stand where the ministers can see you; arrange your week accordingly.”",
+        thought: "I could seal it here and have a crane read it aloud. Eleven words that undo three thousand years ought to be spoken by the one who built the stair.",
+      },
+      {
+        stage: 1,
+        text: "*A scroll in pale silk, tucked into your sleeve:* “The masons write that the first verdict has come off the bottom step. Every new step goes in blank, and I want the jade from your mountain, not from my treasury: plain, raw, uncarved. Prove your seams are as good as you claim.”",
+        thought: "My treasury holds more jade than his whole sect. I want his. That is sentiment. I am told it suits me.",
+      },
+      {
+        stage: 2,
+        text: "*A scroll sealed in cloud-white wax, left on your pillow:* “The Chancellor objected again; I graded it a C by return crane. Every archive Cang ever kept is to be copied, and one copy comes here. Raise your Scripture Tower, villain, with good shelves; I shall inspect them.”",
+        thought: "Grading the Chancellor from another man's bed. My predecessors would be horrified. I have never governed better.",
+      },
+      {
+        stage: 3,
+        text: "*A scroll delivered by a breathless crane, which she then hands to you herself:* “A woman is climbing the stair before it is finished, and I have told the guards to let her. I should like to be at the top when she arrives, and so should you. We leave tonight.”",
+        thought: "The first petitioner of the Open Stair, and I nearly read about her in a letter. No. I will be there.",
+      },
+      {
+        stage: 4,
+        text: "*A scroll in pale silk, the seal smudged:* “The hall at the top of the stair is finished, and its lintel is bare. I know whose name it ought to bear. Give me an evening here, villain, and your patience, and do not help.”",
+        thought: "His name. I have carried it a thousand years. I would rather lay it down on his mountain, with him in the room, than alone under my own roof.",
+      },
+      {
+        stage: 5,
+        text: "*A scroll sealed with the imperial cloud seal, left beside your morning tea:* “Lü writes, in person and at length, that six hundred climbed the stair yesterday and a goat was ruled a person in my absence. The hall answered every question without me. That is precisely what I built it for; take me up to watch it some day, husband, and don't preen.”",
+        thought: "A hall that tells the truth without its Empress in the room. Three thousand years I thought I had to be everywhere. I only had to be honest once.",
+      },
     ],
   },
 
@@ -1365,6 +1429,38 @@ export const DREAMS_H: Record<string, Dream> = {
       "*She meets you at the top of the stair and touches your face with cold, clever fingers, as if checking it against a chart.* “You've got older,” she says. “So have I.” *She sounds immensely pleased.* “A little. Every time you come back. I want to notice all of it.”",
       "*The dome is open and she's sitting on the edge of the great astrolabe, legs swinging over the void.* “The Script is quiet tonight. It usually is, now.” *She pats the brass beside her.* “Come and sit. I want to watch a sky that isn't telling anyone what to do, husband, and I want to watch it with you.”",
     ],
+    homeNotes: [
+      {
+        stage: 0,
+        text: "*A note folded into a paper star, left on your windowsill:* “I want to write an almanac of ordinary days for every village in the Nine Provinces. It has to be cut in wood, not written in stars, and your mountain has lovely pear trees. I didn't predict that; I went and looked.”",
+        thought: "Living here, I can look at the trees I want instead of reading about them in a chart. I keep forgetting that's allowed.",
+      },
+      {
+        stage: 1,
+        text: "*A note on star-chart paper, tucked into your book where you'd stopped reading:* “Star-Maiden Rou writes that the printers carved the first block and spelled ‘likely’ wrong; I've asked her to keep it for me. Now I have to tell three hundred astrologers they'll be counting frosts. Come with me and stand where they can see you; they'll be less rude, slightly.”",
+        thought: "I could write to them. They'd argue by return courier for a year. In person, with him beside me, they'll only argue for a month.",
+      },
+      {
+        stage: 2,
+        text: "*A note folded into a paper star, left in your teacup, which was luckily empty:* “Rou writes that forty astrologers can now name six kinds of barley, but the Court's maps only show where heroes would be born; everywhere else is blank. I need couriers and carts and paper for every village, which is to say spirit stones, please.”",
+        thought: "One please. I'm saving the second for something bigger. I've started budgeting my pleases, which is the most ordinary thing I've ever done.",
+      },
+      {
+        stage: 3,
+        text: "*A note on star-chart paper, slightly damp:* “I read the almanac proofs in your garden and it rained, and every frost date ran into every tide. Farmers read in the rain, and your Talisman Workshop knows inks that survive floods. That's two pleases.”",
+        thought: "Rain I didn't see coming, on his mountain, ruining my proofs. I stood in it laughing until he came out with a cloak.",
+      },
+      {
+        stage: 4,
+        text: "*A note folded into a paper star, the handwriting a little shaky:* “Rou writes that the presses are ready and ten thousand almanacs wait blank on the first page. I'd like to write the preface where they're printed, with you beside me. Also I've caught your disciples' cold, and I'm thrilled.”",
+        thought: "A preface no one has drafted, and a cold no one foretold. I want his name under mine on the first page. And soup.",
+      },
+      {
+        stage: 5,
+        text: "*A note on star-chart paper, left on your pillow with a pressed ear of barley:* “A letter from my village, forwarded by the Court: the frost came the night the almanac said, and they brought the barley in a day early. I didn't predict that; I printed it, which is better. Come up on the roof tonight; there might be meteors, and I'm probably wrong.”",
+        thought: "My village read my almanac and saved their barley. They don't know I'm the one who wrote it. I don't need them to. He knows.",
+      },
+    ],
   },
 
   // ===================================================================================
@@ -1819,6 +1915,38 @@ export const DREAMS_H: Record<string, Dream> = {
       "*She is dicing with two exiles on a floating rubble-island, and losing, loudly.* “Husband. Sit. Lend me your luck. They've taken three of my rings.” *You win them back. She kisses each one as she slides it on.* “Ten thousand years ago you'd have lectured me on gambling. Now you cheat for me.” *Delighted:* “Marriage.”",
       "*Marshal Tu's wardens are sweeping the rubble-islands as you arrive, and she watches them from the throne over her wine.* “They tidy now. Thirty thousand years of exiles who never owned a broom, and look at them.” *She pats the arm of the throne.* “Something has them thinking they'll still be here tomorrow. Sit, husband. I suspect it's you.”",
       "*The eclipse is turning the whole Abyss red as you arrive, and she watches it with her chin on her hand.* “Every ninety-nine days. Thirty thousand years of them.” *She holds out a hand to you without looking.* “I used to count them to stay angry. Now I count them because you're usually here for them. Sit, husband.”",
+    ],
+    homeNotes: [
+      {
+        stage: 0,
+        text: "*A note on scarlet paper, pinned to your bedpost with a hairpin:* “I've been measuring your mountain, boy. It doesn't drift. Nothing beyond the sky stays put long enough to plant, so bring me ore heavy enough to pin rubble together and I'll give my exiles some ground.”",
+        thought: "Ten thousand years I wouldn't set foot below the sky. Ten days on his mountain watching things sit still, and I've caught ideas like a fever.",
+      },
+      {
+        stage: 1,
+        text: "*A note on scarlet paper with a pinch of red earth folded inside:* “Marshal Tu writes that the anchor holds and the ground doesn't move, and that my exiles have formed a council against it. They think ground means tamed. Come back up with me and be persuasive, husband; I'll be decorative.”",
+        thought: "I could tell them from here. They'd think the old woman's gone soft below the sky. They need to see him, and they need to see me with my claws on.",
+      },
+      {
+        stage: 2,
+        text: "*A note left in your herb garden, beside a very obvious hole:* “They're duelling for spades now, Tu says, and I need rootstock from below the sky, the toughest you've got. I've started with yours; don't look at the hole.”",
+        thought: "His herbs are stubborn things. Mountain-grown, frost-bitten, roots like fists. Exactly what my sky needs.",
+      },
+      {
+        stage: 3,
+        text: "*A note on scarlet paper, the seal pressed crooked:* “The vines are in, and now we wait a season. I don't wait; I've never waited. Take me up there and hold my hands if I try to dig them up to check.”",
+        thought: "I've sent Tu nine letters asking about the vines. He's answered four. I'll forgive him. Eventually.",
+      },
+      {
+        stage: 4,
+        text: "*A note on scarlet paper, smelling faintly of crushed grapes:* “Tu writes that the grapes are black and heavy and the exiles are guarding them with swords. Harvest, boy. By my new law the Lord of the Torn Sky treads first, so wash your feet and come barefoot.”",
+        thought: "Thirty thousand years of one law, and now I'm writing laws about feet. From his bed. Delicious.",
+      },
+      {
+        stage: 5,
+        text: "*A note on scarlet paper, the thumbprint seal stained purple, left beside a small dusty bottle:* “The first vintage, carried down through the sky by Tu himself, who wept. It's terrible, and it's the best thing I've drunk in thirty thousand years. Drink it with me tonight, husband, and then let's go up and plant an orchard.”",
+        thought: "A young wine, made by my exiles on ground of their own, and I drank it on his mountain. I've never tasted anything that wasn't older than me before.",
+      },
     ],
   },
 };

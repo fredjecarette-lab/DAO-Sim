@@ -104,4 +104,7 @@ export interface Dream {
   notes: DreamNote[];
   /** Realm sovereigns only: six greetings at her court once wed, the dream showing through. */
   courtGreetings?: string[];
+  /** Realm sovereigns only: six notes (one per stage 0–5) for when she lives at Cloudpeak with you instead of
+   *  ruling in person; her `notes` (letters from her court) arrive only while she rules there. */
+  homeNotes?: DreamNote[];
 }

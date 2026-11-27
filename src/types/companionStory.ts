@@ -254,6 +254,9 @@ export interface ReachOutNote {
   notFlag?: string;
   /** Her dream's messages (data/dreams): preferred over the affection bands while they are open. */
   priority?: boolean;
+  /** A realm sovereign's: only while she rules in her realm ("domain", letters from her court) or lives at
+   *  Cloudpeak with you ("sect"). */
+  residence?: "domain" | "sect";
 }
 
 /**
@@ -406,6 +409,9 @@ export interface DomainCourtDef {
     ceremony: string;
     /** The wedding night (4–6 sentences, steamy, cut away at the explicit moment). */
     night: string;
+    /** The morning after (110–170 words): it ends on the question of where you will live, so her stay or
+     *  come-home line follows it. */
+    morning?: string;
     /** Her line if you choose to rule beside her in her domain. */
     stayLine: string;
     /** Her line if you bring her home to Cloudpeak. */

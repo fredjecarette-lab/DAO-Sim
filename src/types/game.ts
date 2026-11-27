@@ -1292,6 +1292,8 @@ export interface GameState {
   epilogueSeen?: boolean;
   /** The Sovereign's household: Principal Consort, Imperial Concubines, a wedding under way (game/household.ts). */
   household?: import("../game/household").HouseholdState;
+  /** Each woman's dream, the life after max affection (game/dreams.ts), by companion id. */
+  dreams?: Record<string, import("../game/dreams").DreamProgress>;
   /** Times a companion sought you out (answered visit cards), newest last; kept out of her conversation. */
   visitLog?: Record<string, { text: string; thought?: string; at: number }[]>;
   /** A spirit-root roll made but not yet accepted (fate's answer is final, even across a restart). */

@@ -4,6 +4,7 @@ import { marksBonuses } from "../game/daoMarks";
 import { inscriptionBonus } from "./cultivation/inscriptions";
 import { fameBonuses } from "./fameRanks";
 import { householdBonuses } from "../game/household";
+import { dreamBonuses } from "../game/dreams";
 import { bondEconomy } from "../game/bondLadder";
 import { PAIR_ARCS_B } from "./companions/pairArcsB";
 import { defaultMartial, findMonster } from "../game/martialEngine";
@@ -2804,9 +2805,11 @@ export function calculateEconomyRates(state: GameState) {
   const fameB = fameBonuses(state.fame);
   // The household: a Principal Consort and her consorts (game/household.ts).
   const homeB = householdBonuses(state);
-  const samsaraQiMult = marks.qiMult * pages.qiMult * fameB.qiMult * homeB.qiMult;
+  // Dreams come true (game/dreams.ts): each leaves a lasting gift.
+  const dreamB = dreamBonuses(state);
+  const samsaraQiMult = marks.qiMult * pages.qiMult * fameB.qiMult * homeB.qiMult * dreamB.qiMult;
   const samsaraPowerMult = marks.powerMult * pages.powerMult * fameB.powerMult;
-  const samsaraGatherBonus = marks.gather;
+  const samsaraGatherBonus = marks.gather + dreamB.gather;
 
   const partyCompanions = state.companions.filter((c) =>
     state.partyIds.includes(c.id)
@@ -2930,6 +2933,7 @@ export function calculateEconomyRates(state: GameState) {
       cultivation.flatPower +
       tech.powerBonus +
       homeB.power +
+      dreamB.power +
       martialLvl * 45 +
       origin.powerBonus +
       blessing.powerBonus +

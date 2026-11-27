@@ -252,6 +252,8 @@ export interface ReachOutNote {
   flag?: string;
   /** Optional: only while this story flag is not set. */
   notFlag?: string;
+  /** Her dream's messages (data/dreams): preferred over the affection bands while they are open. */
+  priority?: boolean;
 }
 
 /**

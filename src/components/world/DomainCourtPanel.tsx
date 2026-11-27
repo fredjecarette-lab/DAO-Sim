@@ -24,6 +24,7 @@ import { Button, EmptyState, Panel, ScrollHeader, Seal, cx } from "../ui";
 import { Collapse, ReqChip } from "../companions/shared";
 import { formatDuration } from "../../data/timedActions";
 import { WeddingPages, type WeddingPage } from "../companions/WeddingPages";
+import { DreamPanel } from "../companions/DreamPanel";
 import { personalize } from "../../game/playerName";
 import { quoteLine } from "../../hooks/useDomainActions";
 
@@ -34,6 +35,8 @@ export interface DomainActions {
   handleWedDomain: (realmId: string, residence: "domain" | "sect") => void;
   handleSetDomainResidence: (realmId: string, residence: "domain" | "sect") => void;
   handleDismissCourtScene: (realmId: string) => void;
+  handleTellDream: (companionId: string) => void;
+  handleAdvanceDream: (companionId: string) => void;
 }
 
 const STAGE_GLYPH: Record<DomainStage, string> = { aligned: "盟", sworn: "誓", pact: "契", wed: "囍" };
@@ -262,6 +265,9 @@ export const DomainCourtPanel: React.FC<{
           </div>
         </Panel>
       )}
+
+      {/* Her dream (game/dreams.ts): two of a sovereign's chapters need you here, at her court. */}
+      {her.recruited && <DreamPanel game={game} c={her} now={now} onTell={actions.handleTellDream} onAdvance={actions.handleAdvanceDream} atCourt />}
 
       {/* Chronicle */}
       {p.newsRead.length > 0 && (

@@ -13,6 +13,11 @@ export interface WeddingPage {
   title: string;
   stage: WeddingStage;
   text: string;
+  /** A painting other than the stage's (dream scenes). */
+  art?: string;
+  glyph?: string;
+  /** Shown under the prose (e.g. the court's toasts). */
+  extra?: React.ReactNode;
 }
 
 export const WeddingProse: React.FC<{ text: string }> = ({ text }) => (
@@ -33,7 +38,9 @@ export const WeddingFrame: React.FC<{
   onClose: () => void;
   footer?: React.ReactNode;
   children: React.ReactNode;
-}> = ({ c, stage, title, onClose, footer, children }) => (
+  art?: string;
+  glyph?: string;
+}> = ({ c, stage, title, onClose, footer, children, art, glyph }) => (
   <ParchmentDialog
     open
     onClose={onClose}
@@ -43,10 +50,10 @@ export const WeddingFrame: React.FC<{
     title={title}
     hero={
       <div className="relative h-[calc(46dvh+var(--hero-top,0px))] w-full overflow-hidden bg-[#17181d]">
-        <DaoImg key={stage} src={weddingArt(c.id, stage, c.portraitUrl) ?? c.portraitUrl} alt={c.name} className="h-full w-full object-cover object-top" />
+        <DaoImg key={art ?? stage} src={art ?? weddingArt(c.id, stage, c.portraitUrl) ?? c.portraitUrl} alt={c.name} className="h-full w-full object-cover object-top" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#14151a]/90 via-transparent to-[#14151a]/40" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end gap-2.5 px-4 pb-3">
-          <Seal glyph={stage === "proposal" ? "緣" : "囍"} tone="vermilion" size={36} />
+          <Seal glyph={glyph ?? (stage === "proposal" ? "緣" : "囍")} tone="vermilion" size={36} />
           <h2 className="font-heading text-[22px] leading-tight text-[#fbfaf6]">{title}</h2>
         </div>
         <button
@@ -80,6 +87,8 @@ export const WeddingPages: React.FC<{ c: Companion; pages: WeddingPage[]; onClos
     <WeddingFrame
       c={c}
       stage={page.stage}
+      art={page.art}
+      glyph={page.glyph}
       title={page.title}
       onClose={onClose}
       footer={
@@ -89,6 +98,7 @@ export const WeddingPages: React.FC<{ c: Companion; pages: WeddingPage[]; onClos
       }
     >
       <WeddingProse key={i} text={page.text} />
+      {page.extra}
     </WeddingFrame>
   );
 };

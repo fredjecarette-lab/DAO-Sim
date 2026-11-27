@@ -2,6 +2,8 @@
 // swear a pact, and wed a domain maiden to rule her realm. You must be in her realm.
 
 import { laterText } from "../data/storyQuests";
+import { installDreams } from "../data/dreams";
+import { advanceDream, dreamProgress, getDream, tellDream } from "../game/dreams";
 import type { Dispatch, SetStateAction } from "react";
 import type { Companion, DomainCourtProgress, GameState, PillKey, ResourceKey } from "../types/game";
 import { computeRomanceStage } from "../data/gameData";
@@ -63,6 +65,7 @@ export function useDomainActions(game: GameState, setGame: Dispatch<SetStateActi
       const missedYou = p.lastVisitAt > 0 && now - p.lastVisitAt >= 8 * 3_600_000;
       // A greeting that notices how far the Sovereign has come plays once, before the usual ones.
       const growth = nextGrowthGreeting(prev, court, p.growthSeen);
+      installDreams();
       const greeting = growth?.text ?? pick(court.greetings[stage], p.visits + prev.day) ?? "";
 
       const parts = [
@@ -246,7 +249,36 @@ export function useDomainActions(game: GameState, setGame: Dispatch<SetStateActi
     setGame((prev) => ({ ...prev, domainCourts: patchCourt(prev, realmId, { lastScene: null }) }));
   };
 
+  /** She tells you her dream (game/dreams.ts). */
+  const handleTellDream = (companionId: string) => {
+    setGame((prev) => {
+      const next = tellDream(prev, companionId);
+      if (!next) return prev;
+      const her = prev.companions.find((c) => c.id === companionId);
+      const d = getDream(companionId);
+      return { ...next, log: appendLog(next.log, prev.day, `${her?.name ?? "She"} told you her dream: ${d?.title ?? ""}.`) };
+    });
+  };
+
+  /** You help with the next chapter of her dream; the fifth makes it come true. */
+  const handleAdvanceDream = (companionId: string) => {
+    setGame((prev) => {
+      const next = advanceDream(prev, companionId);
+      if (!next) return prev;
+      const p = dreamProgress(next, companionId);
+      const d = getDream(companionId);
+      const her = prev.companions.find((c) => c.id === companionId);
+      if (p.done) sound.breakthrough();
+      else sound.harvest();
+      const whose = her ? `${her.name}'s` : "Her";
+      const what = p.done ? `${whose} dream came true: ${d?.celebration.title ?? ""}.` : `${d?.steps[p.step - 1]?.title ?? "A chapter"} (${whose} dream, ${p.step}/5).`;
+      return { ...next, log: appendLog(next.log, prev.day, what) };
+    });
+  };
+
   return {
+    handleTellDream,
+    handleAdvanceDream,
     handleHoldCourt,
     handleResolveDomainPetition,
     handleSwearPact,

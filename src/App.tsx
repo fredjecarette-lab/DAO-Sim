@@ -4143,6 +4143,7 @@ export default function App() {
               onTakeConsort: (id) => setGame((prev) => takeConsort(prev, id) ?? prev),
               onSeeMoment: () => setGame((prev) => markMomentSeen(prev)),
             }}
+            dreams={{ onTell: domainActions.handleTellDream, onAdvance: domainActions.handleAdvanceDream }}
             onToggleFavoriteCompanion={handleToggleFavoriteCompanion}
             onToggleInnerCircle={(cid) => setGame((prev) => toggleInnerCircle(prev, cid) ?? prev)}
             onGiftItem={handleGiftTailoredItem}

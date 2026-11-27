@@ -35,6 +35,14 @@ const PAIR_TONE: Record<string, string> = {
 /** Living Pulse: autonomous courtyard scenes, court bonds and recorded story flags. */
 export const PulseTab: React.FC<PulseTabProps> = ({ gameState, events, pairs, compMap, onGenerate, onResolve, onAdvanceArc }) => {
   const waiting = events.filter((e) => !e.resolved).length;
+  // A scene you just answered stays open in place, showing how it turned out, until you leave the tab
+  // (it used to fold away at once, so the outcome had to be dug out of "Earlier scenes").
+  const [justAnswered, setJustAnswered] = useState<string[]>([]);
+  const resolve = (id: string, choice: SectPulseChoice) => {
+    setJustAnswered((prev) => [...prev, id]);
+    onResolve(id, choice);
+  };
+  const isOpen = (e: (typeof events)[number]) => !e.resolved || justAnswered.includes(e.id);
   // If Observe finds nothing new, say so instead of silently doing nothing.
   const [quiet, setQuiet] = useState<false | "quiet" | "waiting">(false);
   const pending = useRef<string | null>(null);
@@ -80,23 +88,21 @@ export const PulseTab: React.FC<PulseTabProps> = ({ gameState, events, pairs, co
         ) : (
           <>
             {/* Waiting scenes up front; answered ones fold away so the feed never grows long. */}
-            {events.some((e) => !e.resolved) ? (
+            {events.some(isOpen) ? (
               <div className="divide-y divide-[color:var(--hairline)]">
-                {events
-                  .filter((e) => !e.resolved)
-                  .map((ev) => (
-                    <PulseEventView key={ev.id} ev={ev} compMap={compMap} onResolve={onResolve} />
-                  ))}
+                {events.filter(isOpen).map((ev) => (
+                  <PulseEventView key={ev.id} ev={ev} compMap={compMap} onResolve={resolve} />
+                ))}
               </div>
             ) : (
               <p className="text-[12.5px] leading-relaxed text-ink-3">Nothing waiting. Tap Observe to look around the courtyard.</p>
             )}
-            {events.some((e) => e.resolved) && (
+            {events.some((e) => e.resolved && !justAnswered.includes(e.id)) && (
               <div className="mt-3 border-t border-[color:var(--hairline)] pt-2">
-                <Collapse title="Earlier scenes" meta={events.filter((e) => e.resolved).length}>
+                <Collapse title="Earlier scenes" meta={events.filter((e) => e.resolved && !justAnswered.includes(e.id)).length}>
                   <div className="divide-y divide-[color:var(--hairline)]">
                     {events
-                      .filter((e) => e.resolved)
+                      .filter((e) => e.resolved && !justAnswered.includes(e.id))
                       .map((ev) => (
                         <PulseEventView key={ev.id} ev={ev} compMap={compMap} onResolve={onResolve} />
                       ))}

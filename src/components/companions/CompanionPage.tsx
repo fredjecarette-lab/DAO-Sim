@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from "react";
+import { sceneText } from "../ui/SceneText";
+import { personalize } from "../../game/playerName";
 import { Check, Crown, Heart, MessageSquare, Moon, Shield, Flame, Sparkles, Gift, Lock } from "lucide-react";
 import {
   COMPANION_GIFT_CATALOG,
@@ -745,8 +747,29 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
     : [];
 
   /* ---------- history */
+  // Times she sought you out: answered visit cards, plus the ones older saves filed in her chat.
+  const visits = [
+    ...(gameState.chatHistory?.[c.id] ?? []).filter((m) => m.isProactive).map((m) => ({ text: m.text, thought: m.innerThought, at: m.timestamp })),
+    ...(gameState.visitLog?.[c.id] ?? []),
+  ]
+    .sort((a, b) => b.at - a.at)
+    .slice(0, 12);
   const historyTab = (
     <div className="space-y-4">
+      {visits.length > 0 && (
+        <Panel>
+          <ScrollHeader title={`When ${c.gender === "male" ? "he" : "she"} sought you out`} meta={`${visits.length}`} />
+          <ul className="divide-y divide-[color:var(--hairline)]">
+            {visits.map((v) => (
+              <li key={v.at} className="py-2">
+                <p className="text-[11px] text-ink-3">{new Date(v.at).toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" })}</p>
+                <p className="mt-0.5 text-[13px] leading-relaxed text-ink-2">{sceneText(personalize(v.text), "text-ink-3")}</p>
+                {v.thought && <p className="mt-1 text-[12px] italic text-[#6a4a8a]">{personalize(v.thought)}</p>}
+              </li>
+            ))}
+          </ul>
+        </Panel>
+      )}
       <Panel>
         <ScrollHeader title="Bond scenes" meta={`${done.length}/${milestones.length}`} />
         {nextScene && canTalk && (

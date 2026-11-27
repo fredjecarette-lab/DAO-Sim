@@ -1781,4 +1781,449 @@ export const DREAMS_E: Record<string, Dream> = {
       },
     ],
   },
+
+  // ------------------------------------------------------------------ Qing Mo (chronicler, "Sovereign", "Sect Master")
+  qingmo: {
+    title: "A History Anyone May Read",
+    goal: "To write the true history of Cloudpeak in plain ink that binds nothing and print it for every village schoolroom, to learn whether her words alone can make anyone believe.",
+    opening:
+      "*Some weeks after the blot lifted, Qing Mo sets a single sheet before you, written with the cheap reed pen she has used ever since.* “A confession, Sovereign.” *She folds her hands.* “For six hundred years my ink made the world believe me. I never had to write well. I only had to write.” *She taps the sheet.* “The Annals hold your name now. Perhaps three people alive can read the Annals, and two of them are me.” *A dry pause.* “I should like to write your history. Cloudpeak's, from the first stone to last week, in plain ink, for anyone. Print it. Send it to every village with a schoolroom. And find out whether I can make one farmer believe a single word without star-dust.” *She looks away, faintly pink.* “Strictly speaking, it's vanity. I've never had a reader who wasn't the Tribunal. You'll be my primary source. It will take weeks, and I shall be insufferable.”",
+    steps: [
+      {
+        title: "Interviewing the Primary Source",
+        ask: "Evenings, Sovereign. I have ten thousand years of primary source to interview, and I mean to footnote all of it.",
+        need: { kind: "time" },
+        scene:
+          "*Every evening for a month you sit in the east wing while the lamps burn down and Qing Mo questions you with the relentless courtesy of a magistrate.* *The founding of Cloudpeak. The first disciples. The night it burned.* *She writes it all with the reed pen, fast and small, and stops you every third sentence for a date, a name, a corroborating source.* “There are no corroborating sources,” *you point out.* “They were all erased.” *She looks up.* “Then I'll footnote that.” *On the twelfth night you mention, in passing, that the founder of Cloudpeak was very bad at tea and drank it anyway.* *She stops writing.* *Then she writes it down, and crosses it out, and sits looking at it.* “That isn't history,” *she says.* “It's only a man who was bad at tea.” *A long silence.* *She writes it back in, very carefully, beside the crossing-out.* “The Tribunal's histories never had a single person in them who was bad at anything,” *she says quietly.* “That's how you could tell they were lies.” *She dips the pen.* “Tell me what else he was bad at. All of it. Slowly.”",
+      },
+      {
+        title: "Ink That Binds Nothing",
+        ask: "Printing wants ink that binds nothing and lasts. Bring spirit ink or runic sand; I'll grind the rest myself.",
+        need: { kind: "materials", category: "Arcane" },
+        scene:
+          "*She grinds it herself in a stone trough in the east wing, sleeves tied back, the whole floor smelling of pine soot and wet stone.* *No star-dust. Not a grain.* *When the first batch is ready she hands you the brush.* “Write something untrue. Something large.” *You write: The sky over Cloudpeak is green.* *You both go to the window.* *The sky is blue. It remains blue. A crane flies across it, entirely unaffected.* *Qing Mo lets out a breath she seems to have been holding for six centuries, and then, astonishingly, laughs, a real laugh that she does not cover with her sleeve.* “It does nothing.” *She takes the brush and writes, faster and faster: The Patriarch was a good man. The Tribunal was just. Qing Mo has no personal history of note.* *Nothing happens to any of it.* *She stares at the page.* “It just sits there. Being wrong.” *She turns to you, eyes bright.* “Do you understand? If anyone believes my history, it will be because I wrote it well enough. Not because they must.” *She hands back the brush.* “Write something true, now. I want to see what that looks like in ink that can't make it so.”",
+      },
+      {
+        title: "A Press in the Scripture Tower",
+        ask: "The east wing will hold a press if the Tower is raised: carvers, blocks, drying lines. The whole floor, please.",
+        need: { kind: "building", id: "scripture_tower" },
+        scene:
+          "*The raised Tower gives her an entire floor, and within a week it is full: three carvers from the valley cutting pear-wood blocks, a press she designed herself from an Upper Court diagram, and long lines of printed sheets drying under the rafters like laundry.* *Qing Mo walks among them with a red brush, reading proofs aloud to herself.* *Then she stops dead under the eleventh line.* *There is an error. Hers. A misplaced comma on page forty that turns ‘the Sovereign, who refused’ into ‘the Sovereign who refused’, which is a different man entirely.* *She stares at it.* “For six hundred years the ink corrected itself when I erred in Heaven's favour,” *she says.* “I have never once had to fix my own mistake by hand.” *The carvers, nervous, offer to recut the block.* *She shakes her head, takes a knife, and recuts the comma herself, very slowly, with her sleeve in the way.* *It takes an hour.* *When it's done she holds up the block, black to the wrists.* “The most expensive correction of my life,” *she announces.* “A comma.” *She sounds happier than you have ever heard her.*",
+      },
+      {
+        title: "Paper for Ten Thousand",
+        ask: "Paper, binders, carts and carvers' wages. Ten thousand copies is a great deal of paper, Sovereign, and a great many stones.",
+        need: { kind: "stones" },
+        scene:
+          "*She keeps the accounts in a ledger of her own design, every stone recorded to the copper, and argues with the paper merchants in the formal cadences of the Upper Court until they lower their prices out of sheer exhaustion.* *The carvers are paid weekly, in advance, which they find deeply suspicious until the third week.* *The price of the History, she decides, is nothing: free to every schoolroom, every temple and every village headman who asks.* *Then the binding begins.* *Disciples come up to the east wing in the evenings to help, more of them every night, and the whole floor fills with the hush of needles through paper.* *You sit beside her stitching spines until your fingers ache.* *Near midnight she pulls one finished copy from the pile, opens it to the first leaf, and writes something on it with her reed pen, shielding the page with her arm.* “The dedication,” *she says.* “You're not allowed to read it.” *You ask when.* “When it's printed. Strictly speaking, primary sources shouldn't see their own citations in draft.” *She closes the book.* *You notice she has gone pink to the tips of her ears, and that she keeps her hand flat on the cover for a long time.*",
+      },
+      {
+        title: "The First Reading",
+        ask: "The first copies go to a valley schoolroom. I'll read the opening chapter aloud. Sit at the back where I can see you.",
+        need: { kind: "time" },
+        scene:
+          "*The schoolroom in the valley holds thirty children on mats and a schoolmaster who keeps bowing to her.* *Qing Mo stands at the front in her scholar's robes and reads the first chapter exactly as written, every footnote included.* *By the second page a boy is asleep. By the third, two girls are plaiting each other's hair.* *She falters. You see her glance at you.* *Then she closes the book.* “Strictly speaking,” *she says to the room,* “I'm doing this wrong.” *And she tells it instead: the mountain, the sect that burned, the founder who was bad at tea, the Chronicler who spilled nothing, a name under a blot.* *Her voice changes. She gestures. She forgets to be precise.* *The boy wakes up. The girls stop plaiting.* *At the end a small girl at the front puts up her hand.* “Is it true?” *Qing Mo, who for six centuries made things true by writing them, stands very still.* “I can't make you believe it,” *she says at last.* “I can only tell you I was there for some of it, and he was there for the rest.* *She nods at you.* *The girl looks at you, and back at her, and shrugs.* “I believe you.” *Qing Mo has to sit down on the schoolmaster's stool, very suddenly.*",
+      },
+    ],
+    celebration: {
+      title: "The Day the History Went Out",
+      scene:
+        "*On the first morning of spring the carts stand in a long line at Cloudpeak's Mountain Gate, each stacked to the rails with copies of A History of Cloudpeak, As Witnessed, bound in plain blue cloth.* *Valley schoolmasters have come to collect them in person. The three carvers stand by their carts as proud as generals. An old ink-seller from the Citadel's lower terraces has made the whole long journey down, grumbling, to buy a copy, and is furious to be told it's free.* *Qing Mo stands at the gate in ink-stained robes and hands the first copy, with both hands, to the schoolmaster from the valley.* *She does not make a speech. She has written one, and it's in her sleeve, and she forgets it.* *By noon the square below the gate is full of people reading.* *They read in clusters on the steps, aloud, to one another. They argue. A farmer disputes the date of the second fire with great heat, and three others tell him he's wrong, and he points to a footnote, and they read the footnote, and he was right.* *Qing Mo watches this from the gate with her hands pressed together so hard her knuckles are white.* “He's citing me,” *she whispers.* “A farmer is citing me. Against his neighbours.* *She has made the whole world believe things for six hundred years.* *She has never once been believed.* *Then a girl on the bottom step laughs out loud at the founder who was bad at tea, and reads it again to her brother, and he laughs too.* *Qing Mo turns away from the square, and puts her ink-stained hands over her face, and you hold her while the square goes on reading.* “Nothing binds them,” *she says into your shoulder.* “Nothing at all. And they believe it anyway.” *She lifts her head, eyes wet and blazing.* “Strictly speaking, Sovereign, that's the best review in the history of history.”",
+      glyph: "史",
+      boon: "qi",
+      boonLabel: "Lessons from her History",
+      painting:
+        "At Cloudpeak's Mountain Gate on a spring morning, Qing Mo in ink-stained scholar's robes hands the first blue-bound copy of her history to a village schoolmaster beside carts piled with books, while valley folk read aloud on the steps below and the Sovereign stands at her shoulder.",
+    },
+    beats: [
+      {
+        stage: 0,
+        title: "Forty Candidate Titles",
+        scene:
+          "*Qing Mo hands you a list.* “Candidate titles. In order of preference. Strike the ones you can't bear.” *There are forty. Number one is A Chronicle of the Sect of Cloudpeak, With Critical Apparatus. Number forty, in much smaller characters, is What I Saw When I Looked At Him.* *She is watching you with extreme casualness.*",
+        options: [
+          {
+            tone: "charm",
+            label: "Point at number forty.",
+            prompt: "Number forty. Obviously. It's the only one I'd buy.",
+            reply:
+              "*She snatches the list back.* “That was included for completeness.” *She studies it as though it had betrayed her.* “It's not a scholarly title. It's barely a sentence.” *Pause.* “...It will be the title of the private edition. Of which there will be one copy. Which you will not be shown.”",
+            thought: "He went straight to the bottom of the page. He always does. Primary sources should not be that perceptive.",
+          },
+          {
+            tone: "noble",
+            label: "Choose the plainest one, for the children.",
+            prompt: "Choose the one a child could read on the cover. If it's for schoolrooms, the title should be for them.",
+            reply:
+              "*She looks at the list again with new eyes.* “For a child.” *She goes down it slowly, striking out one after another.* *She stops at number nineteen: A History of Cloudpeak, As Witnessed.* “Plain. True. A child could say it.” *She circles it.* “You're right. I was writing titles for the Tribunal. Six hundred years of habit.”",
+            thought: "As Witnessed. Plain enough for a child, true enough for me. He found it in my own list.",
+          },
+          {
+            tone: "villain",
+            label: "Propose a forty-first: scandalous.",
+            prompt: "None of these. Call it The Things the Tribunal Made Me Write, and What Actually Happened. It'll sell out in a day.",
+            reply:
+              "*Her eyes go very bright.* “That's not a title. That's an indictment.” *She writes it at the bottom anyway, as number forty-one.* “The Citadel would burn every copy.” *A slow, cool smile.* “Which is why it will be the subtitle of the second volume. Strictly speaking, revenge is a legitimate historical method.”",
+            thought: "He wants the book to be a weapon. Some of it will be. He's right about that, and I'm enjoying it.",
+          },
+        ],
+      },
+      {
+        stage: 1,
+        title: "Not for Publication",
+        scene:
+          "*Late in an interview, the lamp guttering, Qing Mo sets down her pen and asks a question that isn't about Cloudpeak at all.* “When I stepped out of the carriage at your gate, with the brush still wet. What did you think?” *She picks the pen up again at once.* “For the record. Not for publication. I'm marking it ‘not for publication’ in the margin.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Tell her the truth, exactly.",
+            prompt: "I thought: there's a woman who's been lied to for six hundred years and still looks for the truth. And then I thought your hand was beautiful.",
+            reply:
+              "*The pen moves, then stops.* *She looks at what she's written.* “My hand.” *She looks up.* “My handwriting, or my...” *You tell her: both.* *She writes something very small in the margin and covers it with her sleeve.* “Not for publication,” *she says, faintly.* “Not for anyone. Not even the Annals.”",
+            thought: "Both, he said. I wrote ‘both’ in the margin and underlined it twice. I'm a disgrace to my line.",
+          },
+          {
+            tone: "charm",
+            label: "Claim you thought she'd bite.",
+            prompt: "I thought, ‘That woman is going to footnote me to death,’ and I was right.",
+            reply:
+              "*She looks at you over the pen with cool disdain.* “That's not what you thought.” *A pause.* “...It's accurate, but it's not what you thought.” *She writes it down anyway, then adds a footnote to it.* “Source unreliable. Evasive under questioning. Charming, which is not evidence.”",
+            thought: "He dodged and I let him. Charming, I wrote. In the margin, where I'll see it every time.",
+          },
+          {
+            tone: "noble",
+            label: "Ask her the same question back.",
+            prompt: "I'll answer if you do. What did you think, when you saw me at the gate?",
+            reply:
+              "*She is silent for a long time.* *Then she turns her own page so you can read it, an old sheet she has evidently kept, dated the day she arrived.* *In her finest hand it says: The Sect Master is impossible. I should like to know him for a very long time.* *She turns it back.* “Primary source,” *she says.* “I've never shown it to anyone.”",
+            thought: "I showed him the page from my first day. My hand, before I knew him. It was right even then.",
+          },
+        ],
+      },
+      {
+        stage: 2,
+        title: "Writing Lies for Fun",
+        scene:
+          "*You come up to the east wing to find Qing Mo with a stack of test sheets in the plain ink, writing outrageous things and checking the window after each one.* *‘Qing Mo is six feet tall.’ ‘The Sovereign enjoys being footnoted.’ ‘The moon is a very large dumpling.’* *She looks up, flushed and gleeful.* “None of it happens. I've written forty lies this morning and the world hasn't moved an inch.”",
+        options: [
+          {
+            tone: "charm",
+            label: "Take a sheet and write one of your own.",
+            prompt: "Give me a sheet. ‘The Chronicler of the Upper Court is famous for her cooking.’",
+            reply:
+              "*She reads it and laughs, then looks hopefully at the kitchen door as if something might change.* *Nothing does.* “Pity,” *she says.* “That one I'd have kept.” *She takes the brush.* ‘The Sovereign is an excellent judge of character.’ *She studies it.* “That one's true. It's very irritating that it doesn't count.”",
+            thought: "Forty lies and one truth, and he made me write the truth. The ink didn't care. I did.",
+          },
+          {
+            tone: "noble",
+            label: "Ask how it feels, writing without weight.",
+            prompt: "How does it feel? Six hundred years of every word having weight, and now none.",
+            reply:
+              "*She sets down the brush and thinks about it seriously.* “Light,” *she says.* “Terrifyingly light. Like walking out of a prison and finding there's no floor.” *She looks at the forty lies.* “But I can write anything now, and none of it hurts anyone. I've never been able to say that about a single sentence.”",
+            thought: "No floor. That's the feeling. He asked, and I found the words. They don't bind anything. They're still mine.",
+          },
+          {
+            tone: "villain",
+            label: "Write one about the Patriarch. A cruel one.",
+            prompt: "Write one about the Patriarch. Something petty and humiliating, since it can't come true anyway.",
+            reply:
+              "*Her eyes glitter.* *She writes, very neatly: The Patriarch was afraid of geese.* *She considers it.* “It's not true. As far as I know.” *Then she adds a footnote: Source: the Chronicler, who would have liked it to be.* “There. A lie, honestly labelled. That's the whole of my new method.”",
+            thought: "A petty lie with an honest footnote. He brings out my worst instincts and then I make them scholarly.",
+          },
+        ],
+      },
+      {
+        stage: 2,
+        wed: true,
+        title: "Page Numbers",
+        scene:
+          "*It is very late and Qing Mo is sitting astride your hips in the lamplight with a brush and a pot of the plain ink, painting tiny characters down your ribs.* “Page numbers,” *she says, without looking up.* “You're a primary source. Primary sources should be properly paginated.” *She has reached page fourteen and is still going lower.*",
+        options: [
+          {
+            tone: "intimate",
+            label: "Ask what's written on page twenty.",
+            prompt: "What's on page twenty? I'd like to know before you get there.",
+            reply:
+              "*She pauses, brush poised.* “Page twenty,” *she murmurs,* “is not for publication.” *She sets the brush down very precisely on the inkstone and leans down until her loose hair falls around you both.* “I'll read it to you instead. Slowly. Strictly from memory.” *The lamp gutters, and she lets it.*",
+            thought: "Page twenty was never written. I was always going to read it to him. Some things are better in person than in ink.",
+          },
+          {
+            tone: "charm",
+            label: "Complain the ink binds nothing.",
+            prompt: "This ink binds nothing, you said. So I'm not actually obliged to lie still.",
+            reply:
+              "*She narrows her eyes.* “Strictly speaking, no.” *She dips the brush with great deliberation.* “But you'll smudge the pagination, and then I'll have to start again from page one.” *A slow, cool smile.* “All the way from page one, husband.” *You lie very still.*",
+            thought: "He's not obliged. He stays anyway. That's the whole of marriage, in plain ink.",
+          },
+          {
+            tone: "noble",
+            label: "Ask her to sign the last page.",
+            prompt: "When you reach the last page, sign it. Every proper volume has the author's name at the end.",
+            reply:
+              "*She goes still, brush halfway.* “The author's name.” *She looks at you, and her composure softens all at once.* *She signs it low on your hip, small and exact: Qing Mo. Then, after a moment's thought, she adds: Of her own will.* “Every proper volume,” *she agrees, very quietly, and blows on the ink.*",
+            thought: "Of her own will. I signed it on him. It washes off. It doesn't matter. It's still true.",
+          },
+        ],
+      },
+      {
+        stage: 3,
+        title: "Cut the Chapter",
+        scene:
+          "*You've read the proofs, and you've asked her to cut chapter nine: the one where you stand alone at Cloudpeak's gate against Heaven's first correction. It flatters you.* *She looks at you across the press as if you have suggested burning the Annals.* “No.” *Very cool.* “I've cut six hundred years of truths because powerful men asked me to. I'm not starting again with you.”",
+        options: [
+          {
+            tone: "noble",
+            label: "Concede. It's her book.",
+            prompt: "You're right. It's your book and your record. I shouldn't have asked.",
+            reply:
+              "*She studies you for a long moment, and then the cool goes out of her.* “Thank you.” *She turns a page of proofs.* “I did soften one adjective. You'll never find it.” *A faint, dry smile.* “That's not a correction. That's editing. Editors are allowed to be kind.”",
+            thought: "He backed down the instant I named it. No powerful man ever did. That's why I softened the adjective.",
+          },
+          {
+            tone: "villain",
+            label: "Insist. It makes you look like a legend.",
+            prompt: "Legends get used. Heroes get Scripts written about them. I don't want to be a legend in a schoolroom.",
+            reply:
+              "*She pauses, and the argument changes shape.* “...That's a better objection than vanity.” *She reads the chapter again, frowning.* “The facts stay. All of them.” *She picks up the red brush.* “But I'll add what you were afraid of, that night. Legends aren't afraid. You were. The children should know.”",
+            thought: "He wasn't being modest. He was afraid of being made into a Son of Destiny. I'll write the fear in. That's the truth too.",
+          },
+          {
+            tone: "charm",
+            label: "Bribe her with tea. Badly made tea.",
+            prompt: "What if I made you tea? Terrible tea, like the founder's. Would that buy one cut?",
+            reply:
+              "*She looks at you with total contempt for three full seconds.* *Then her mouth twitches.* “Terrible tea.” *She considers.* “It would not buy a cut.” *She dips her pen.* “It would buy a footnote, in which the author records that the subject attempted bribery with tea of historically poor quality.” *A pause.* “Make it anyway.”",
+            thought: "He tried to bribe me with bad tea. It almost worked. The footnote is the most affectionate thing in the book.",
+          },
+        ],
+      },
+      {
+        stage: 4,
+        title: "Printer's Hands",
+        scene:
+          "*Qing Mo comes down to dinner straight from the press, black to the wrists with printer's ink that won't wash out, a smudge across one aristocratic cheekbone.* *She sits, and looks at her hands, and holds them up to you with an expression of pure, undignified delight.* “Look. Six hundred years of perfect sleeves.” *She turns them over.* “Ruined. Entirely. I've never been so pleased with anything.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Kiss the inked knuckles.",
+            prompt: "Take her inked hands and kiss each knuckle, ink and all.",
+            reply:
+              "*She watches you do it with her lips slightly parted.* *When you look up there is ink on your mouth.* “Hm,” *she says, faintly.* “Now there's evidence.” *She doesn't take her hands back.* “I'll have to annotate you after dinner. Extensively.”",
+            thought: "Ink on his mouth, from my hands, from my press, from my book. A chain of custody I approve of entirely.",
+          },
+          {
+            tone: "charm",
+            label: "Tell her she looks like a common printer.",
+            prompt: "You look like a common printer from the lower terraces. The Upper Court would faint.",
+            reply:
+              "*She lifts her chin with immense hauteur.* “I am a common printer.” *She reaches for the rice with a black hand.* “A very uncommon one, in point of fact. Strictly speaking, the only one in the Nine Provinces with a press of her own design and a husband who can't stitch a spine.”",
+            thought: "A common printer. He meant it as a tease and I took it as a title. I'll have it put on my door.",
+          },
+          {
+            tone: "noble",
+            label: "Ask how many pages today.",
+            prompt: "How many pages today?",
+            reply:
+              "*She doesn't need to check.* “Two thousand, one hundred and forty.” *She says it the way she once said eleven thousand, four hundred and six, and then hears herself.* *A long pause.* “I used to keep a count of the things I erased,” *she says quietly.* “Now I'm counting pages people will read.” *She looks at her black hands.* “It's a much better number.”",
+            thought: "I counted corrections for six hundred years. Now I count pages printed. The same habit, finally put to good use.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 0,
+        title: "A Reader Writes",
+        scene:
+          "*The morning after the carts went out, a letter arrives at the east wing in a schoolmaster's careful hand.* *Qing Mo reads it, then reads it again, then holds it up to you with both hands as if it were a relic.* “He disputes the date of the second burning,” *she says, transfixed.* “He has sources. A temple bell inscription. He's wrong.” *She clutches it.* “He's wonderfully, beautifully wrong, and he cared enough to write.”",
+        options: [
+          {
+            tone: "charm",
+            label: "Ask how many pages her reply will be.",
+            prompt: "How long is your reply going to be? I'll fetch more paper.",
+            reply:
+              "*She is already writing.* “Eleven pages.” *She thinks.* “Twelve. I want to include a diagram of the bell.” *She looks up, radiant.* “He'll write back. He'll have new sources. We'll argue for years.” *She bends to the page.* “I have a correspondent, Sovereign. A reader who argues.”",
+            thought: "A reader who disagrees with me. Six hundred years and no one dared. He's going to be my favourite person after the Sovereign.",
+          },
+          {
+            tone: "noble",
+            label: "Remind her: that's what it was for.",
+            prompt: "That's what it was for. Not to be believed, but to be argued with.",
+            reply:
+              "*She lowers the letter slowly.* “To be argued with.” *She thinks about it as if it were a new theorem.* “The Annals were never argued with. They were only obeyed.” *She smooths the letter flat on the desk with great care.* “This is the first time my work has been treated as a book.” *Softly:* “Thank you for the press. And the paper. And everything else.”",
+            thought: "Argued with, not obeyed. He saw what I wanted before I did. He always reads the footnote first.",
+          },
+          {
+            tone: "intimate",
+            label: "Hold her while she rereads it.",
+            prompt: "Come here. Read it again, out loud, from the top. I want to hear you enjoy it.",
+            reply:
+              "*She sits on your knee without hesitation and reads it aloud, every disputed date, every carefully copied inscription, her voice getting warmer with each line.* *At the end she folds it and holds it against her chest.* “Someone read every page,” *she says, very quietly.* “Closely enough to be wrong about page eighty.” *She leans into you.* “I didn't know that would feel like being held.”",
+            thought: "A stranger read me closely enough to be wrong. And my husband held me while I found out. Two kinds of being read.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 3,
+        wed: true,
+        title: "The Dedication",
+        scene:
+          "*She has kept the dedication leaf hidden from you through every proof and every binding.* *Tonight she places a single copy on your pillow, open to the first page, and stands at the foot of the bed with her hands folded and her face perfectly composed.* “Strictly speaking, primary sources may now see their citations.” *Her ears are scarlet.*",
+        options: [
+          {
+            tone: "intimate",
+            label: "Read it, then put the book down gently.",
+            prompt: "Read it in silence. Then close the book, set it aside very gently, and hold out your hand to her.",
+            reply:
+              "*The dedication is one line: For the man who was bad at tea ten thousand years ago, and still is, and who taught me that a history is only worth writing if there are people in it.* *When you hold out your hand she takes it without a word, and lets you draw her down.* “I nearly wrote three pages,” *she whispers against your mouth.* “I cut it to one line.* “It's the best editing I've ever done.”",
+            thought: "One line, after three pages of drafts. He read it in silence and held out his hand. That was the review I wanted.",
+          },
+          {
+            tone: "charm",
+            label: "Read it aloud. With dramatic pauses.",
+            prompt: "Read it aloud, with feeling, pausing for effect after every clause.",
+            reply:
+              "*You get as far as ‘bad at tea’ before she lunges onto the bed and puts her hand over your mouth.* “That's not for performance!” *You keep reading, muffled.* *She gives up and starts laughing into your shoulder.* “I'm never dedicating anything to you again,” *she says.* *Then, much more quietly:* “I'll dedicate the second volume to you too. Don't read that one aloud either.”",
+            thought: "He read it aloud, badly, with feeling. I wanted to die. I'll write him a dedication in every book I ever write.",
+          },
+          {
+            tone: "noble",
+            label: "Ask if you may write a reply in it.",
+            prompt: "May I write a reply, underneath? The author's allowed one, surely, in his own copy.",
+            reply:
+              "*She hands you her reed pen without a word.* *You write beneath her line, too heavily, as always.* *She reads it upside down, and her composure goes entirely.* “That's not a reply,” *she says unsteadily.* “That's a second dedication.” *She takes the book and holds it to her chest.* “This copy is now an annotated edition. It's the only one. It's mine.”",
+            thought: "He answered my dedication in his own hand. The only annotated copy. I'll be buried with it, in six hundred years.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 7,
+        title: "Read Aloud, Wrongly",
+        scene:
+          "*You've been sitting in the garden with {other}, who has been reading the History aloud to you, with feeling.* *Qing Mo appears at the edge of the path, very upright, a fresh proof under her arm.* “She's stressing the wrong syllables,” *she says, to you, without preamble.* “It's my sentence. I know where the stress goes.” *She sits down on your other side, very close.* “Strictly speaking, I'm not jealous. I'm defending the text.”",
+        options: [
+          {
+            tone: "charm",
+            label: "Ask the author for a correct reading.",
+            prompt: "Then the author had better read it properly. I'd hate to have learned it wrong.",
+            reply:
+              "*She takes the book, finds the page without looking, and reads it, every stress exactly placed, her voice cool and lovely.* *She closes the book.* “That's how it goes.” *She doesn't move from your side.* “I'll be available for corrected readings every evening. You may find the author more reliable than secondary performers.”",
+            thought: "Jealous of someone reading my own book to him. Unscholarly. I read it better. I made sure he noticed.",
+          },
+          {
+            tone: "intimate",
+            label: "Tell her you only hear her voice in it anyway.",
+            prompt: "Whoever reads it, I hear your voice. I sat through every one of those sentences being written.",
+            reply:
+              "*She goes very still.* “...Every one.” *She looks down at the proof under her arm.* “You did. Every night for a month.” *Her shoulder settles against yours.* “Then it doesn't matter who stresses what.” *A pause.* “It still matters a little. But much less.”",
+            thought: "He hears my voice in my sentences. That's what a book is for. I'd forgotten in my indignation.",
+          },
+          {
+            tone: "noble",
+            label: "Point out: someone loves her book.",
+            prompt: "Someone you don't know loved your book enough to read it aloud in a garden. Isn't that what you wanted?",
+            reply:
+              "*She opens her mouth, and closes it.* “...Yes.” *She looks at the book in the other's hands differently.* “Yes, it is.” *She lets out a slow breath and sits back.* “I'm being territorial about my own success. That's absurd.” *A dry pause.* “Do go on reading. I'll only correct you twice.”",
+            thought: "Someone loved my book enough to read it aloud. I was jealous of a reader. I'll footnote that as a lesson.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 14,
+        title: "No Personal History of Note",
+        scene:
+          "*You find Qing Mo at her desk in the east wing with a fresh, thin notebook bound in plain blue cloth, the same as the History.* *On its cover, in her finest hand: Qing Mo. A Personal History. Disputed.* *She doesn't hide it.* “The Annals said I had none of note,” *she says.* “I've decided to find out. You're cited on most pages. I'll need you for corroboration.”",
+        options: [
+          {
+            tone: "noble",
+            label: "Offer to be her first interview.",
+            prompt: "Then interview me. Every evening, the way you did for Cloudpeak. I've been taking notes on you since the gate.",
+            reply:
+              "*She looks up with a startled, delighted face.* “You've been taking notes.” *She pulls a fresh sheet toward her.* “Primary source. Excellent.” *She dips the pen.* “Begin with the gate. Leave nothing out. I'll be checking against my own records, which are extremely thorough.”",
+            thought: "He's been keeping notes on me. Someone has been recording me, all this time. A personal history after all.",
+          },
+          {
+            tone: "intimate",
+            label: "Ask what the first line is.",
+            prompt: "What's the first line? I'd like to hear it before anyone else.",
+            reply:
+              "*She opens the notebook. The first page has a single line.* *She reads it aloud, very quietly:* “‘For six hundred years she wrote what she was told. Then a man asked her to write something true, and the first true thing she wrote was about him.’” *She closes it.* “The second line is about me. I'm still working on it.”",
+            thought: "The first line is him. The second will be me. That's the right order. It took me six hundred years to learn it.",
+          },
+          {
+            tone: "charm",
+            label: "Demand to be credited as co-author.",
+            prompt: "If I'm on most pages, I want to be credited as co-author. On the spine. In large characters.",
+            reply:
+              "*She looks at you over the notebook with exquisite disdain.* “Co-author.” *She writes something on the inside cover and turns it to show you: With contributions from a source who talks too much.* “There. Credited.” *A slow smile.* “It's the only book in the world you'll ever appear in under a pseudonym.”",
+            thought: "He wanted his name on my spine. He has it, in a footnote, as ‘a source who talks too much’. He'll treasure it.",
+          },
+        ],
+      },
+    ],
+    notes: [
+      {
+        stage: 0,
+        text: "I have begun a list of questions for the primary source. There are three hundred and twelve. Footnote: you may not decline any of them. Footnote to the footnote: you may decline number ninety.",
+        thought: "Number ninety is about the night after the blot. I'll ask it last, if I'm brave.",
+      },
+      {
+        stage: 0,
+        text: "The Annals rewrote ‘Sovereign’ before your name again this morning. Plain ink won't. If I want the reader to call you that, I'll have to earn it in prose. How novel.",
+        thought: "I've never had to earn a reader's agreement. Terrifying. Delicious.",
+      },
+      {
+        stage: 1,
+        text: "Page one hundred and six. You were bad at tea ten thousand years ago. You're bad at it now. I've written both down. The continuity is very moving.",
+        thought: "I laughed out loud alone in the east wing. The guards came to check. I've never been checked on for laughing.",
+      },
+      {
+        stage: 1,
+        text: "My ink is still star-dust. It can't print a word of this book. I need something plainer, Sovereign. Something that binds nothing. I never imagined asking for that.",
+        thought: "Asking for powerless ink. My mother would have died of shame. I'm not ashamed at all.",
+      },
+      {
+        stage: 2,
+        text: "The sky stayed blue. I wrote that it was green eleven times. It stayed blue all eleven. I may write a monograph on the experience.",
+        thought: "Eleven lies, and nothing happened. I've never felt so free. I wrote that down too. It stayed true.",
+      },
+      {
+        stage: 2,
+        text: "A press needs a floor, carvers, blocks and a great deal of patience. I have the patience. The Tower needs the rest.",
+        thought: "I asked for a whole floor. He'll give me two. I've learned that about him.",
+      },
+      {
+        stage: 3,
+        text: "Found an error on page forty. Mine. Recut the block by hand. It took an hour and ruined a sleeve. Strictly speaking, I've never been happier.",
+        thought: "A comma, cut by my own hand. No one corrected me but me. That's what a writer is.",
+      },
+      {
+        stage: 3,
+        text: "Ten thousand copies, I've said to the paper merchants. They laughed. Then they saw the ledger. They stopped laughing.",
+        thought: "Ten thousand. One for every schoolroom I can find. I've never been greedy before. It suits me.",
+      },
+      {
+        stage: 4,
+        text: "The dedication is written. You will not see it until the book is bound. Don't try. I've hidden it in the one place you'd never look: the footnotes.",
+        thought: "It's under the inkstone. He'll find it in a day. I'll pretend to be furious.",
+      },
+      {
+        stage: 4,
+        text: "The valley schoolmaster has asked me to read to his pupils. I have read to emperors and Tribunals. I've never been so nervous. Sit at the back.",
+        thought: "Thirty children. One husband at the back. If he's there, I can read to anyone.",
+      },
+      {
+        stage: 5,
+        text: "A second printing. The first ran out in nine days. Nine days, Sovereign. The Annals have never once run out of anything.",
+        thought: "Nine days. I said it aloud to the carvers. They cheered. I let them see me smile.",
+      },
+      {
+        stage: 5,
+        text: "Volume two is begun. It's about the years since you came. Most of it is footnotes about you. The rest is footnotes about me. Read it later, privately.",
+        thought: "It's the first history I've written where I'm in it. He'll read it twice. Then he'll come and dispute every page.",
+      },
+    ],
+  },
 };

@@ -890,4 +890,448 @@ export const DREAMS_D: Record<string, Dream> = {
       },
     ],
   },
+  // ------------------------------------------------------------------ Ying Xue (tomb tracker; terse, dry, sniffs, "Big Cat")
+  yingxue: {
+    title: "Lu's Road",
+    goal: "To lay a road of waystations across the frozen north, a hut and a brazier at every day's walk, so that no one else freezes in the dark the way her brother did.",
+    opening:
+      "*The night after Lu is laid under the snow lotus, Ying Xue doesn't sleep. You find her in her lodge by the Gate, crouched at the brazier, feeding it one stick at a time.* “Lu died cold.” *Flat.* “Seven years in the dark. No fire.” *She sniffs and turns a stick in the coals.* “Gate to the third tomb's eleven days' walk. Eleven nights. People die on four through nine. Not beasts. Cold. They lie down in the snow, it feels warm, they don't get up.” *She looks at you, amber eyes steady.* “You said my brazier never goes out. Want eleven more. One every day's walk, all the way north. A hut, a fire, a rope to the next.” *A pause.* “Lu's Road.” *She goes back to the coals.* “Big job. Needs a Big Cat.”",
+    steps: [
+      {
+        title: "Walking the First Stages",
+        ask: "Walk north with her through the snow while she reads the ground and marks where every fire should stand.",
+        need: { kind: "time" },
+        scene:
+          "*Six days north on foot, through snow to the knee, with only what you can carry.* *Ying Xue reads the land the way other people read a letter: a drift that means a hollow beneath, a raven circling where something froze, a lip of rock that turns the wind.* “Here,” *she says the first evening, and kicks a cairn together under an overhang.* “Water downhill. Wind goes over, not in. Day's walk from the Gate for a fit man. Less for a child.” *She cuts a sign into the rock with her knife: a little boot.* *You ask. She doesn't answer until the fire is lit.* “Lu hid my boots in the snow every morning. Till I could track them.” *Sniff.* “Boot means: someone's looking out for you here.” *Each evening she finds another place, and each night you share one pelt in a snow hollow while she tells you, in short flat sentences, which of her old band died where, and how far they were from warmth.* *On the sixth night she says nothing at all. She just puts her cold feet on your stomach and goes to sleep, and in the morning there are six boots cut into six rocks behind you.*",
+      },
+      {
+        title: "Iron That Won't Crack",
+        ask: "Spirit iron or other hard ore for braziers that won't split in a tundra frost.",
+        need: { kind: "materials", category: "Ore" },
+        scene:
+          "*The braziers come out of the forge squat and black and heavy as sleeping bears, and Ying Xue doesn't trust a single one of them.* *She carries the first out to the snowfield behind the Gate, builds a fire in it till the iron glows, then empties a bucket of meltwater over it.* *It screams. It holds.* *She grunts, and does the same to the next. And the next.* *The ninth cracks clean in two with a sound like a frozen lake breaking.* *She stares at it a long time.* “That one'd have killed someone.” *Flat.* “Night six. Storm. Fire goes out. Nobody wakes.” *She kicks the halves aside and looks at you.* “Need another.” *The second casting holds. All eleven stand steaming in a row in the snow, and she walks the line, cutting a small boot into each rim with her knife.* *At the last one she stops and runs her thumb along the cut.* “Lu would've laughed at this. Big sister fussing over pots.” *A sniff that might be the cold.* “Let him.”",
+      },
+      {
+        title: "The Mother Fire",
+        ask: "The Grand Mountain Gate must be raised to house a waystation: where the road begins and every traveller reports in.",
+        need: { kind: "building", id: "grand_gate" },
+        scene:
+          "*The new Gate goes up with a ranger's lodge built into its northern tower: thick walls, bunks for twenty, a board for messages and, in the middle of the floor, a brazier as wide as a cart wheel.* “Mother fire,” *Ying Xue says.* “Every fire on the road gets lit from this one. One goes out, somebody walks it back here.” *She lights it herself, kneeling, cupping the first flame like something alive.* *Disciples drift in and hold out their hands to it.* *That same evening a fur trader staggers through the Gate half-frozen, his eyebrows white with rime, and she has him out of his wet boots, wrapped in a pelt and holding mulled wine before he has finished saying his name.* “Idiot,” *she tells him, quite kindly.* “Travelling alone. In this.” *He mumbles that there was nowhere to stop on the way.* *Ying Xue looks at you over his head.* *Neither of you says anything. She just sniffs, and goes to cut a twelfth boot into the lintel above the door.*",
+      },
+      {
+        title: "Past the Star-Tombs",
+        ask: "The last stages pass the star-tombs, where beasts smell weakness. Your scent must be strong enough to keep them off.",
+        need: { kind: "realm" },
+        scene:
+          "“Beasts read sign,” *she said, the day she asked.* “Past the third tomb, things live that'd eat a caravan and lick the bowl. Fires won't scare them. You might.” *So when you come out of seclusion stronger, she takes you north to the last stretch without a word: the black mouths of the star-tombs and the long white silence between them.* *For two days you walk the road she has marked. Things watch you from the drifts. None of them come closer.* *On the third night something huge circles your camp in the dark, sniffs the wind, and leaves.* *Ying Xue laughs out loud, a rare low sound.* “Smelled you. Changed its mind.” *In the morning she takes the white cloak she made you from the pack leader's pelt, her very first gift, and rubs it on every post and cairn and doorframe of the last four stages.* “There,” *she says, satisfied.* “Whole road smells of Big Cat now.” *She buries her nose in the fur at your collar, briefly.* “Best ward in the north.”",
+      },
+      {
+        title: "Keepers for the Fires",
+        ask: "Stones to pay the tundra rangers who will keep the fires lit all winter, stage by stage.",
+        need: { kind: "stones" },
+        scene:
+          "*The rangers come in from the tundra bands in ones and twos, lean and wary and smelling of smoke, and some of them know exactly who Ying Xue is: the girl who sealed a door on her own brother.* *She knows they know. She meets them at the mother fire with her knives laid out on the table and the purse beside them.* “Fires stay lit. All winter. Stage you take is yours.” *She names a wage. It is nearly double what any band would pay.* *An old ranger with one ear asks why.* *Ying Xue is quiet for a long breath.* “Because nobody gets left in the cold.” *She doesn't look at you. She doesn't need to.* “And the stones aren't mine. Big Cat's paying.” *The old ranger looks at you, at her, at the boots cut into the lintel, then spits into his palm and holds it out.* *She takes it.* *By nightfall eleven stages have keepers, and every one has sworn on the road the ranger way, with a knife-cut and a drink.* *That night she sits by the mother fire long after they've gone, and lets you hold her hand in the open, where anyone could walk in.*",
+      },
+    ],
+    celebration: {
+      title: "The Night the North Was Lit",
+      scene:
+        "*First dusk of winter. Snow is falling on the Grand Mountain Gate, soft and steady, and half the sect has climbed the walls in furs to watch. The keepers went north days ago, one to each stage; tonight they wait in the dark beside cold braziers, watching south.* *Ying Xue went to Lu's grave first. She doesn't say what she told him. She comes back with snow on her shoulders and goes straight to the mother fire.* *She lights a torch from it, climbs to the top of the northern tower, and holds it high.* *For a long breath, nothing.* *Then, far out on the white, a spark: the first stage, a day's walk off, flaring up to answer. Then another beyond it. Then another, and another, a chain of small gold lights running away across the dark tundra faster than any rider, until the last of them, eleven days off at the mouth of the third tomb, is a pinprick at the edge of the world.* *On the walls nobody speaks. Below the Gate a caravan of fur traders, their children bundled in the carts, stands looking north at the road they will walk tomorrow without fearing the night.* *Ying Xue lowers the torch. She sniffs, once, hard.* “Lu,” *she says to the snow.* “Road's lit.” *She doesn't cry. She stands there until her hands start to shake with cold, and then she turns and walks into your arms and stays there, wrapped in your fur, under the whole sky.* “Warmest spot in the north,” *she says into your collar.* “Still mine.” *A pause.* “New rule. Nobody walks it cold again.”",
+      glyph: "火",
+      boon: "gather",
+      boonLabel: "Lu's Road waystations",
+      painting:
+        "At dusk on the snow-covered northern tower of the Grand Mountain Gate, Ying Xue in white wolf-fur holds a torch aloft as a chain of beacon fires lights one after another across the dark frozen tundra, the Sovereign at her side and a caravan of fur traders with lanterns watching from below.",
+    },
+    beats: [
+      {
+        stage: 0,
+        title: "Charcoal on the Desk",
+        scene:
+          "*You come back to your study to find Ying Xue crouched barefoot on your desk, drawing the frozen north in charcoal straight onto your papers. Your reports. Your letters. A trade agreement.* *She doesn't look up.* “Desk's flat. Good for maps.” *Sniff.* “Night four's here. On your seal.”",
+        options: [
+          {
+            tone: "charm",
+            label: "Point out that was a trade agreement",
+            prompt: "That was a trade agreement.",
+            reply:
+              "*She looks down at it.* “Was.” *She blows charcoal dust off a mountain range.* “Better now. Has a river.” *She hands it to you, very serious.* “Send it. Tell them it's a map of where they'll be buried if they cheat.”",
+            thought: "Ruined his agreement. Improved it. He laughed. He'll send it like that. I know him.",
+          },
+          {
+            tone: "noble",
+            label: "Move it to the floor and draw it bigger with her",
+            prompt: "Move it to the floor. Use the whole room.",
+            reply:
+              "*She stares at you, then slides off the desk.* *You spend the evening on your knees with her, the whole north spreading across every sheet of paper you own, until she sits back on her heels with charcoal to the elbows.* “Eleven nights,” *she says.* “Never seen it all at once before.”",
+            thought: "Whole north on his floor. Eleven fires on paper. Never seen it before. Now I can't stop seeing it.",
+          },
+          {
+            tone: "intimate",
+            label: "Lift her off the desk by the waist",
+            prompt: "Lift her off the desk by the waist and set her down in front of you.",
+            reply:
+              "*She lets you, which she would allow nobody else on the mountain.* *Then she reaches up and draws a little boot on your cheek in charcoal.* “Marked,” *she says.* “Stage one. Day's walk from my bed.”",
+            thought: "Drew on his face. Stage one. He wore it to dinner. Didn't wipe it off. Big Cat.",
+          },
+        ],
+      },
+      {
+        stage: 1,
+        title: "Tundra Feet",
+        scene:
+          "*Back from the walk north, Ying Xue has apparently decided that the arrangements of the snow hollow will continue indoors. She climbs into your bed without a word and plants two ice-cold feet against your legs.* “Tundra feet,” *she says, unrepentant.* “Take a week to thaw. Your problem now.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Take her feet in your hands to warm them",
+            prompt: "Give them here.",
+            reply:
+              "*She watches you chafe her feet between your palms with the face of a wolf being scratched behind the ears and refusing to enjoy it.* *A long pause.* “…Don't stop,” *she says eventually.* “Ranger survival.” *She is asleep in minutes, toes still in your hands.*",
+            thought: "Warmed my feet. Asked nothing back. Slept like a pup. Not telling anyone.",
+          },
+          {
+            tone: "charm",
+            label: "Yelp and flee to the far edge of the bed",
+            prompt: "Yelp and roll to the far edge of the bed.",
+            reply:
+              "*She follows, relentless, feet first.* “Nowhere to run, Big Cat.” *She hooks a cold ankle round yours and drags you back to the middle.* “Rule five. No squirming.” *She is grinning against your shoulder.* “Rule six. No escaping.”",
+            thought: "He ran. I tracked him. Two paces. Easiest hunt of my life.",
+          },
+          {
+            tone: "villain",
+            label: "Tell her cold feet in your bed carry a price",
+            prompt: "Cold feet in my bed. That'll cost you.",
+            reply:
+              "*One amber eye opens.* “Cost.” *Sniff.* “Name it.” *You do.* *She considers it, then rolls onto you, all cold limbs and warm mouth.* “Paying,” *she murmurs.* “Ranger's honour.”",
+            thought: "Paid in full. Going to keep coming to his bed with cold feet. Running up a debt.",
+          },
+        ],
+      },
+      {
+        stage: 2,
+        title: "Find Your Boots",
+        scene:
+          "*You wake at dawn and your boots are gone. Ying Xue is sitting by the brazier with a cup of mulled wine, perfectly innocent.* “Snowed last night.” *Sniff.* “Good tracking weather.” *There are faint marks leading out of the door.*",
+        options: [
+          {
+            tone: "noble",
+            label: "Go out barefoot and track them properly",
+            prompt: "Go out barefoot, read the snow, and track them.",
+            reply:
+              "*It takes you most of the morning. They are under a drift by the herb terrace, one inside the other.* *When you come back with blue toes and both boots, she is waiting at the door with a warm pelt and something in her face you have never seen.* “Took Lu's little sister a whole winter,” *she says.* “You did it in a morning.” *Sniff.* “Show-off.”",
+            thought: "Hid his boots. Like Lu hid mine. He found them. Had to go outside so he wouldn't see my face.",
+          },
+          {
+            tone: "charm",
+            label: "Promise to hide hers tomorrow",
+            prompt: "Fine. Tomorrow I'm hiding yours.",
+            reply:
+              "*She snorts.* “Try.” *The next morning her boots are gone. She finds them in nine breaths, on the roof, and comes down looking deeply insulted.* “Nine breaths.” *She throws them at you.* “Hide them properly. Practise. I'll teach you.”",
+            thought: "He hid my boots. Badly. Nine breaths. I'll teach him. He'll get better. I'll get slower at finding them, on purpose.",
+          },
+          {
+            tone: "intimate",
+            label: "Carry her out with you to look",
+            prompt: "Pick her up, wine and all, and carry her out to look with you.",
+            reply:
+              "*She doesn't spill a drop.* “This is cheating,” *she says, perfectly comfortable in your arms.* *She doesn't help. She sips her wine, sniffs, and twice says “Colder,” when you are getting warmer.* *You find them anyway. She seems very pleased with the whole business.*",
+            thought: "He carried me on his own hunt. I lied about colder. He knew. Found them anyway. Good cat.",
+          },
+        ],
+      },
+      {
+        stage: 2,
+        title: "The Middle Spot",
+        scene:
+          "*You come into the Gate lodge to find {other} sitting in the middle of the brazier furs, the warmest spot, chatting with you about nothing in particular. Ying Xue is crouched in the doorway behind her, very still, watching the back of her head the way she watches a fresh track.* *When {other} leaves, Ying Xue walks straight to the middle and lies down in it.* “Smells wrong now.” *Sniff.* “Fixing it.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Lie down beside her: the middle is hers",
+            prompt: "Lie down next to her. The middle's yours. Always was.",
+            reply:
+              "*She shifts over exactly enough to let you in, and not a finger more.* “Always.” *She settles her head on your chest.* “Said it out loud. Can't take it back.” *Her voice is lazy, but her hand is fisted in your robe.* “Rule six. Nobody else in the middle.”",
+            thought: "The middle's mine. He said always. I'll lie here till the furs smell right. Might take years.",
+          },
+          {
+            tone: "charm",
+            label: "Point out that she's growling",
+            prompt: "You're growling. Did you know you were growling?",
+            reply:
+              "*She stops. She looks offended.* “Wasn't.” *She starts again, quieter.* *You laugh; she throws a fur at your head.* “Fine. Growling.” *A pause.* “She can have second spot. Second's good. Second's warm.” *Grudging:* “Smells fine, really. Just not middle-fine.”",
+            thought: "I was growling. Didn't notice. He noticed. Laughed. Letting her have second. Big of me.",
+          },
+          {
+            tone: "noble",
+            label: "Remind her the lodge is for anyone who's cold",
+            prompt: "It's a waystation, Xue. It's for anyone who's cold. That's the whole point.",
+            reply:
+              "*She opens her mouth to argue, then shuts it.* *She looks at the boots cut over the door.* “…Anyone cold.” *Sniff.* “Right.” *She shifts to one side of the furs, deliberately, leaving room.* “Lodge is for anyone. Middle's still mine. Different rule.”",
+            thought: "He used my own road on me. Fair. Anyone cold. But the middle's earned.",
+          },
+        ],
+      },
+      {
+        stage: 3,
+        title: "Mittens",
+        scene:
+          "*A trader's caravan came through the Gate lodge today, and among the carts was a girl of six or so with chapped red hands. Ying Xue watched her all through supper.* *Now the girl is asleep in the bunk by the mother fire, wearing a pair of white fur mittens far too big for her, and Ying Xue sits at the brazier with bare hands, pretending not to notice you noticing.*",
+        options: [
+          {
+            tone: "noble",
+            label: "Sit beside her and say nothing",
+            prompt: "Sit down beside her and hold your hands out to the fire, saying nothing.",
+            reply:
+              "*After a long while she speaks, low.* “Six. Same as I was.” *Sniff.* “Lu gave me his, my first winter out. Too big.” *She looks at the sleeping girl.* “Grew into them.”",
+            thought: "Gave away Lu's mittens. Kid's six. She'll grow into them. Good.",
+          },
+          {
+            tone: "charm",
+            label: "Offer her yours, which are also too big",
+            prompt: "Here. Mine are too big for you as well. Call it a family tradition.",
+            reply:
+              "*She looks at your mittens. At you.* *Then she puts them on, flapping hugely at the ends of her arms.* “Ridiculous.” *She holds them up.* “Keeping them.” *She does not take them off all evening, even to drink.*",
+            thought: "Wearing his mittens. Huge. Ridiculous. Warm. Not giving them back.",
+          },
+          {
+            tone: "intimate",
+            label: "Take her bare hands between yours",
+            prompt: "Take her cold hands between yours and hold them.",
+            reply:
+              "*She lets you, and leans her shoulder into yours.* “Those were Lu's,” *she says, so quietly it's nearly lost under the crackle of the coals.* *She watches the girl sleep.* “Right place for them. Right place for me.” *Her fingers tighten on yours.*",
+            thought: "Told him whose they were. Didn't plan to. His hands were warm. It came out.",
+          },
+        ],
+      },
+      {
+        stage: 4,
+        wed: true,
+        title: "The Furthest Fire",
+        scene:
+          "*The last waystation, at the mouth of the third tomb, is a stone hut with one bunk, one brazier and one window on the endless white. Ying Xue bars the door, banks the fire and shrugs out of her furs with a ranger's total lack of ceremony.* “Furthest fire on the road.” *Amber eyes in the firelight.* “Wife tests it first. Ranger survival.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Pull her down into the furs",
+            prompt: "Pull her down into the furs with you.",
+            reply:
+              "*She comes willingly, cold hands sliding under your robe, laughing low in her throat when you shiver.* “Body heat,” *she murmurs against your neck.* *Outside, the wind howls over the tombs where her brother waited seven years in the dark.* *Inside, the fire holds all night, and so does she.*",
+            thought: "Furthest fire on the road. Warmest night of my life. Lu would cover his eyes. Then laugh.",
+          },
+          {
+            tone: "charm",
+            label: "Ask whether the bunk was built for two",
+            prompt: "Was that bunk built for two?",
+            reply:
+              "*She looks at it, then at you, and shrugs.* “Find out.” *It wasn't, quite. You find that out together, a while later, when one leg gives way and tips you both onto the floor furs.* *She laughs until she can't breathe.* “New rule,” *she gasps.* “Sturdier bunks.”",
+            thought: "Broke the bunk at the furthest stage. Keepers'll find it and wonder. Let them wonder.",
+          },
+          {
+            tone: "villain",
+            label: "Tell her to test it properly, until dawn",
+            prompt: "Then test it properly. All of it. Until dawn.",
+            reply:
+              "*Her grin is all teeth.* “Until dawn.” *She pushes you down onto the furs and climbs over you like a cat claiming a sunbeam, unhurried and merciless.* “Ranger's honour,” *she breathes.* “Always finish the hunt.” *She does. Twice.*",
+            thought: "Finished the hunt. Twice. He told me to. Best order he ever gave.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 0,
+        title: "Slept Past Dawn",
+        scene:
+          "*The morning after the north was lit, Ying Xue sleeps past dawn for the first time since you have known her. You wake to find her sprawled across most of the bed with her face in your shoulder, snoring faintly, and a keeper's runner waiting outside the door with the first report from the road.*",
+        options: [
+          {
+            tone: "noble",
+            label: "Take the report quietly and let her sleep",
+            prompt: "Take the report at the door, quietly, and let her sleep.",
+            reply:
+              "*It's short: all eleven fires lit through the night, the caravan safe at stage one.* *When she finally wakes near noon you hand it to her without a word.* *She reads it twice, puts it under her pillow and rolls back over.* “More sleep,” *she mutters.* “Road's working. Hound's off duty.”",
+            thought: "Slept past dawn. First time since I was a girl. The road kept watch for me. So did he.",
+          },
+          {
+            tone: "charm",
+            label: "Read it to her in a terrible ranger voice",
+            prompt: "Read the report aloud in your very worst ranger voice.",
+            reply:
+              "“‘Fires lit,’” *you growl.* “‘Wind's turned. Sniff.’” *One amber eye opens, murderous.* *Then she starts laughing into the pillow.* “Don't sniff like that. Nobody sniffs like that.” *A pause.* “…Read it again. Properly.”",
+            thought: "He did my voice. Badly. I laughed before I was awake. Road's lit. All eleven.",
+          },
+          {
+            tone: "intimate",
+            label: "Send the runner off and stay in the furs",
+            prompt: "Send the runner away and pull the furs back over both of you.",
+            reply:
+              "*She doesn't wake properly; she only shifts closer and sighs into your neck.* “Report?” *she mumbles.* *You tell her: all eleven lit.* *She smiles without opening her eyes.* “Good.” *Her hand finds your chest and stays there.* “Nothing to hunt, then. Stay.”",
+            thought: "Nothing to hunt this morning. Just him. Stayed in the den. That's allowed now.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 3,
+        title: "Nobody, This Week",
+        scene:
+          "*The weekly runner comes in from the road, and Ying Xue reads his report by the mother fire while you eat. Then she sets it down and picks up her cup.* “Nobody died this week.” *She says it like weather.* *Her hand, on the cup, is not quite steady.*",
+        options: [
+          {
+            tone: "intimate",
+            label: "Cover her hand with yours",
+            prompt: "Put your hand over hers on the cup.",
+            reply:
+              "*She doesn't look at you.* “Every winter I can remember,” *she says,* “somebody froze on that road.” *Sniff.* *She turns her hand over under yours and holds on.* “Going to say it every week now. Get used to it.”",
+            thought: "Nobody. Every week I'll say it. Every week he'll hold my hand when I do.",
+          },
+          {
+            tone: "noble",
+            label: "Ask her to read it to the families at the Gate",
+            prompt: "Read that to the families at the Gate. They'll want to hear it.",
+            reply:
+              "*She considers that.* “Out loud.” *She doesn't like out loud.* *But that evening she stands up in the lodge before the traders and the keepers' wives and reads it, short and flat, and when she sits down a woman she has never met kisses her on both cheeks.* *She looks scandalised all night.*",
+            thought: "Kissed by a stranger. On both cheeks. For a report. Big Cat set me up. I'll get him back.",
+          },
+          {
+            tone: "charm",
+            label: "Raise a cup of mulled wine to it",
+            prompt: "Then that's worth a toast. Mulled. Hot.",
+            reply:
+              "*She snorts and holds out her cup.* “Ranger toast.” *She knocks it against yours hard enough to slop it.* “To nobody.” *She drinks the whole thing in one go and holds it out again.* “Again. Nobody's very thirsty.”",
+            thought: "To nobody. Best toast I ever drank. Twice.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 7,
+        wed: true,
+        title: "Den Rules",
+        scene:
+          "*Ying Xue has carved the rules of the brazier into the beam above your bed in ranger-sign, one under another. You count eight. There is room for a ninth, and she is sitting cross-legged on the quilt with her knife, considering it.* “Wife gets a rule. This one's yours, Big Cat. Pick.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Rule nine: when it's cold, she sleeps on you",
+            prompt: "Rule nine: when it's cold, you sleep on me. When it isn't, too.",
+            reply:
+              "*She carves it, slow and careful, then sets the knife down out of reach and comes to collect.* “Fair rule,” *she murmurs, settling the whole warm weight of herself over you.* “Strict, though. Have to enforce it.” *She enforces it thoroughly, until the lamp burns down.*",
+            thought: "Rule nine. Already did it. Now it's law. Good law.",
+          },
+          {
+            tone: "charm",
+            label: "Rule nine: no dead animals on the pillow",
+            prompt: "Rule nine: no dead animals on the pillow.",
+            reply:
+              "*She looks at you as if you've proposed abolishing the sun.* “No.” *She carves something else entirely: a hare, crudely, at the pillow end of the beam.* “Rule nine. Breakfast on the pillow.” *She looks extremely pleased with herself.* “Wife's privilege.”",
+            thought: "He tried to ban the hare. Overruled. Carved it. It's law now. He'll find one tomorrow.",
+          },
+          {
+            tone: "noble",
+            label: "Rule nine: when she's tired of watching, you watch",
+            prompt: "Rule nine: when you're tired of watching the door, you tell me, and I watch it.",
+            reply:
+              "*She goes still with the knife against the wood.* *Then she carves it, very carefully, every stroke deep.* “Hardest one,” *she says, not looking at you.* “Never said that to anyone.” *She lies down beside you, and after a while, very low:* “Tired tonight.” *You watch the door till morning.*",
+            thought: "Said it. Tired. He watched. Slept with my back to the door. First time since the tomb.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 14,
+        title: "Embers for Lu",
+        scene:
+          "*At dawn you find Ying Xue at Lu's grave under the snow lotus, kneeling, a little iron pot cradled in her lap with coals from the road's first brazier still glowing in it.* *She sets it on the stone.* “Brought him some of the road.” *Sniff.* “He'd want to see it. Too far to walk.”",
+        options: [
+          {
+            tone: "noble",
+            label: "Kneel and sweep the snow off his name",
+            prompt: "Kneel beside her and brush the fresh snow off his name.",
+            reply:
+              "*She watches you do it and says nothing for a long time.* “Told him it's lit,” *she says at last.* “All eleven. Told him about the boots.” *A sound almost like a laugh.* “Told him you found yours in a morning. He'd have hated that.”",
+            thought: "Big Cat swept Lu's stone. Lu would've liked him. Hated him a bit. Liked him.",
+          },
+          {
+            tone: "intimate",
+            label: "Put your arm round her and stay",
+            prompt: "Put your arm round her shoulders and stay as long as she does.",
+            reply:
+              "*She leans into you with the whole weight of seven years.* *The coals tick in the cold.* “Seven years he waited in the dark,” *she says.* “Now there's fire all the way to his door.” *She doesn't cry. She just stays, shoulder to yours, until the pot goes cold, and a while after.*",
+            thought: "Fire all the way to his door. Took me too long. Got there. Not alone.",
+          },
+          {
+            tone: "charm",
+            label: "Tell Lu you'd have let him hide your boots once",
+            prompt: "Tell Lu I'd have let him hide my boots. Once.",
+            reply:
+              "*She snorts so suddenly she has to wipe her nose.* “Once.” *She pats the stone.* “Hear that? Big Cat says once.” *Sniff.* “He'd have done it every day. And you'd have found them. And he'd have fallen in a drift laughing.” *She's smiling at the stone.* “Would've liked you.”",
+            thought: "Big Cat talked to my brother. Made me laugh at his grave. That's allowed. Lu would allow it.",
+          },
+        ],
+      },
+    ],
+    notes: [
+      {
+        stage: 0,
+        text: "Eleven nights to the third tomb. Counted again. Still eleven. Pack light. We walk in three days.",
+        thought: "He'll say yes before I finish. Already packed his bag. Didn't ask.",
+      },
+      {
+        stage: 0,
+        text: "Wind's turned north. Good walking. Bring the cloak I made you, not the pretty one.",
+        thought: "Pretty one doesn't smell of him yet. Mine does.",
+      },
+      {
+        stage: 1,
+        text: "Six boots cut. Six rocks. Five stages left. Your feet held up. Surprised.",
+        thought: "Not surprised. Wanted to say something nice. That was it.",
+      },
+      {
+        stage: 1,
+        text: "Forge says braziers in a week. Told them three days. They'll take five. Wake me if they finish early.",
+        thought: "Won't sleep anyway. Never sleep before a new fire.",
+      },
+      {
+        stage: 2,
+        text: "Eleven braziers. One cracked, recast. Every rim has a boot. Come and see.",
+        thought: "Want him to see the boots. He knows what they mean. Only one who does.",
+      },
+      {
+        stage: 2,
+        text: "Gate needs a lodge. Big one. Fire in the middle the size of a cart wheel. Don't argue, Big Cat.",
+        thought: "He won't argue. Said don't so he'd laugh. He laughs at my letters. Can hear it from here.",
+      },
+      {
+        stage: 3,
+        text: "Mother fire's lit. Trader came through frozen. He's fine now. Idiot.",
+        thought: "Twelve fires. One for every stage and one for the door. Could've used one at nineteen.",
+      },
+      {
+        stage: 3,
+        text: "Past the tombs, things move at night. Fires won't stop them. You would. Get bigger.",
+        thought: "Never asked anyone to be stronger for me. Asked him. Easy.",
+      },
+      {
+        stage: 4,
+        text: "Road smells of you to the third tomb now. Beasts keep off. Rangers ask what the smell is. I tell them: cat.",
+        thought: "Rubbed his cloak on forty posts. Worth every one.",
+      },
+      {
+        stage: 4,
+        text: "Rangers coming in for the keepers' oath. Some of them called me kinslayer once. Paying them double. Your stones.",
+        thought: "Paying the bands that turned their backs on me to keep fires burning. Lu'd laugh. Or cry. Both.",
+      },
+      {
+        stage: 5,
+        text: "Nobody froze on the road this week. Going to write that every week.",
+        thought: "Nobody. Best word I know now.",
+      },
+      {
+        stage: 5,
+        text: "Caravan from the north reached the Gate. Brought you a stag. From me. Don't say it.",
+        thought: "He'll say thank you. I'll pretend I didn't hear. That's how it goes. That's us.",
+      },
+    ],
+  },
 };

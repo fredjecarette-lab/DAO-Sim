@@ -1244,7 +1244,7 @@ export const DREAMS_B: Record<string, Dream> = {
     celebration: {
       title: "The Night the Valley Listened",
       scene:
-        "*By dusk the slopes below the gate are crowded: farmers with their hoes laid down, outer disciples on the walls, tea-girls and porters, the miller's family on a borrowed cart, a party of hot-spring singers from the Crimson Gorge who walked three days to hear one of their own.* *The arch of the Grand Gate is hung with lanterns. Under it stand five women: a zither girl, two flute sisters, a drummer behind a dark thunder-peach drum, and Ming Yue in star-silk, pipa on her hip, looking out over the valley as though it were one enormous listener.* *She doesn't announce anything. She plays.* *The first movement is a mountain. The second is a cart full of strangers climbing a road. The third is so plain and so honest that the miller's wife starts crying and doesn't know why.* *The fourth begins with the drum, and the line under it is so low that the whole valley feels it through the soles of their feet, like a heartbeat under the earth.* *The fifth is the gate itself: every note she has ever played to you, the deep one at last with a melody laid over it, climbing.* *When the last chord dies there is no sound at all from the slopes. Not one cough.* *Ming Yue lowers the pipa and listens to the silence, head tilted.* “Not one sour note,” *she says softly, to no one.* “A whole valley, and not one.* *Then the slopes erupt.* *She waits until they quiet, then speaks, plain and clear, so the arch carries every word.* “That one was mine. Nobody paid for it.” *A pause, and the old lazy smile.* “That's a lie, darling. Someone did. Every evening, with his eyes closed.”",
+        "*By dusk the slopes below the gate are crowded: farmers with their hoes laid down, outer disciples on the walls, tea-girls and porters, the miller's family on a borrowed cart, a party of hot-spring singers from the Crimson Gorge who walked three days to hear one of their own.* *The arch of the Grand Gate is hung with lanterns. Under it stand five women: a zither girl, two flute sisters, a drummer behind a dark thunder-peach drum, and Ming Yue in star-silk, pipa on her hip, looking out over the valley as though it were one enormous listener.* *She doesn't announce anything. She plays.* *The first movement is a mountain. The second is a cart full of strangers climbing a road. The third is so plain and so honest that the miller's wife starts crying and doesn't know why.* *The fourth begins with the drum, and the line under it is so low that the whole valley feels it through the soles of their feet, like a heartbeat under the earth.* *The fifth is the gate itself: every note she has ever played to you, the deep one at last with a melody laid over it, climbing.* *When the last chord dies there is no sound at all from the slopes. Not one cough.* *Ming Yue lowers the pipa and listens to the silence, head tilted.* “Not one sour note,” *she says softly, to no one.* “A whole valley, and not one.” *Then the slopes erupt.* *She waits until they quiet, then speaks, plain and clear, so the arch carries every word.* “That one was mine. Nobody paid for it.” *A pause, and the old lazy smile.* “That's a lie, darling. Someone did. Every evening, with his eyes closed.”",
       glyph: "曲",
       boon: "qi",
       boonLabel: "Her suite's lingering notes",
@@ -1272,7 +1272,7 @@ export const DREAMS_B: Record<string, Dream> = {
             prompt: "*You hum a tune so far off key that a passing crow changes direction.*",
             reply:
               "*She stares at you in horror.* “Darling. What was that.” *You tell her it was a love song.* *She laughs so hard she drops her brush.* “That was a crime against the pentatonic scale.” *Still laughing, she picks the brush up and writes something quickly.* “I'm going to correct it. Out of spite. That's my first bar.”",
-            thought: "He hummed so badly I had to fix it, and fixing it gave me a melody. Spite is a perfectly good muse. Nobody tells you that at the conservatory.",
+            thought: "He hummed so badly I had to fix it, and fixing it gave me a melody. Spite is a perfectly good muse. Nobody tells you that on the boats.",
           },
           {
             tone: "villain",
@@ -1296,7 +1296,7 @@ export const DREAMS_B: Record<string, Dream> = {
             prompt: "*You begin picking the shavings out of her hair, one at a time, very slowly.*",
             reply:
               "*She closes her eyes and hums, low, under her breath.* *It takes a long time. Neither of you hurries.* *When the last curl is gone she doesn't move.* “There are more,” *she murmurs.* *There aren't.* “Look again. Very carefully.” *You look again, very carefully, and she hums the whole while, a phrase that ends up in the first movement.*",
-            thought: "Thirty-one shavings. I counted the way Bai counts, just to see how it feels. I pretended there were more. He pretended to find them. I wrote a phrase about it.",
+            thought: "Thirty-one shavings. I counted every one, just to make it last. I pretended there were more. He pretended to find them. I wrote a phrase about it.",
           },
           {
             tone: "charm",

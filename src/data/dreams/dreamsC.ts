@@ -369,4 +369,740 @@ export const DREAMS_C: Record<string, Dream> = {
       { stage: 5, text: "“Chuyue drew you. Big head. Teacup. Very good likeness. Framed it.”", thought: "Hung it where I can see it from the rafters. Don't tell him which rafter." },
     ],
   },
+
+  // ===================================================================================== ZHAO LINYU
+  zhaolinyu: {
+    title: "The Mended Bowl",
+    goal: "To reopen her father's first market stall under his old brass seal, as a counter that lends to the people luck forgot.",
+    opening:
+      "*A week after she drew the red line through her father's name, Zhao Linyu comes to your study without her abacus. She sets two things on your desk: the worn brass seal from his first stall, and a cheap clay bowl broken cleanly into three pieces.* “His last unfinished job. He meant to mend it with gold lacquer the week the luck started.” *She fits the pieces together. They hold for a breath, then fall apart.* “The Vault lends to princes and sects. Nobody lends to a widow with one bad harvest, or a smith whose forge has cracked, except men who take their houses for it.” *Click: she has found a stray abacus bead in her sleeve after all.* “I want Father's stall back. Old Bowl Lane, two paces wide. A counter for the people Heaven never smiles on, at a rate that lets them mend.” *Her sentences go short.* “Not the Vault. Mine. With you.”",
+    steps: [
+      {
+        title: "The Lease on Old Bowl Lane",
+        ask: "“The lease on Father's old stall is for sale. Seed capital, Sovereign, and no haggling on my behalf.”",
+        need: { kind: "stones" },
+        scene:
+          "*Old Bowl Lane is narrower than she remembers and smells of fish, because a fishmonger has held the stall for ten years. He names his price for the lease. You watch Zhao Linyu's hand drift toward her abacus, out of a lifetime's habit.* *Then it stops.* “Done,” *she says.* “Full price.” *The fishmonger nearly drops his cleaver. In the whole Metropolis no one has ever heard of the Golden Vault's heiress paying full price for anything.* *She counts your stones onto his board herself, very neatly, and while she counts, a bent old woman at the dumpling stall next door squints across at her and drops her ladle.* “Little Stamp?” *Linyu goes scarlet to the ears.* “Auntie Pan.” *The old woman is round the counter in a moment, flour-handed, holding Linyu's face.* “Little Stamp who stamped my cat! Look at you, all in gold!” *Linyu turns to you, helpless, a grown woman being patted like a child in front of her business partner.* “Not one word, Sovereign,” *she says.* “Not one. I'm warning you. It's in the contract.”",
+      },
+      {
+        title: "Honest Scales",
+        ask: "“Honest scales need honest metal. Spirit iron or jade ore, Sovereign, nothing that's ever passed through a lucky hand.”",
+        need: { kind: "materials", category: "Ore" },
+        scene:
+          "*You cast the scales together in the Artifact Forge, late at night, because she will not let a smith she has not audited touch them. She works the bellows with her sleeves tied back and soot on her nose, and tells you about her father's scales: honest for twenty years, until a lucky young man bought a cracked cup off them for a copper and sold it on for a city.* “They weren't wrong. They weighed the cup. They just couldn't weigh Heaven's thumb on the pan.” *When the metal cools she sets the beam on its post and tests it: a copper, a hairpin, a grain of rice. It settles true every time, and stays.* “There,” *she says, and her voice catches.* *You put a folded note in one pan. She frowns and reads it: it is your first letter to her, the one about the ledger. It outweighs her hairpin.* “That's not a measure of anything,” *she says, and doesn't take it out of the pan. Later you find it in the strongbox, the only thing in there.*",
+      },
+      {
+        title: "Market Day, and Nobody Comes",
+        ask: "“Sit behind the counter with me on market days. No one trusts a new lender. They'll trust a patient one.”",
+        need: { kind: "time" },
+        scene:
+          "*The first market day, nobody comes. Nor the second. Folk pass the little stall in Old Bowl Lane, read the sign, and hurry on, because in their experience a lender's sign is a trap with paint on it.* *So you sit with her. You mend secondhand bowls with gold lacquer, a craft she learned at four and has not touched in twenty-five years, and she teaches it to you badly, impatiently, and then very patiently indeed.* *On the fifth market day a thin woman from the ridge stops at the counter. You know her: she sold the sect's kitchen its dear ginger.* “The bad frost took my rows,” *she says.* “I need seed. I've nothing to put up.” *Linyu reaches for the paper, writes three lines in plain words, no figures hidden, and turns it round so the woman can read it.* “Can you read it? Good. Then you know exactly what you owe and when. If the frost comes again, you come and tell me before you tell anyone else.” *When the woman has gone she sits very still.* “First one,” *she says.* “Father would have stamped it twice.”",
+      },
+      {
+        title: "A Counter at the Gate",
+        ask: "“Mountain folk won't walk to the Metropolis to borrow. Raise the Mountain Gate higher and I'll set a counter beside it.”",
+        need: { kind: "building", id: "grand_gate" },
+        scene:
+          "*The Grand Mountain Gate rises higher, and beside it, in a little lacquered booth, stands the second counter of the Mended Bowl: the same honest scales in miniature, the same three-line contracts, and a clerk Linyu has made to promise, in writing, never to use a word a farmer would not know.* *The valley comes slowly, then all at once. A charcoal burner. Two sisters who weave. A smith whose forge split in the cold.* *On the tenth day an old farmer climbs up to the counter with a sack on his shoulder and sets it down.* “My loan. Paid early. It's millet. I've no silver.” *The clerk looks at Linyu in panic. Linyu looks at the sack.* *Then she opens the ledger and, in her finest hand, writes a new column heading: Repaid in Millet.* “Weigh it on the scales,” *she tells the clerk.* “Pay him the market rate against his debt, and the difference in coin.” *The farmer walks away jingling. She closes the book and catches you smiling.* “Don't,” *she says.* “It's sound practice. It's not sentiment.” *She is smiling too.*",
+      },
+      {
+        title: "Gold for the Cracks",
+        ask: "“Father's bowl is still in three pieces. Something precious to grind into the lacquer: pearls, or rarer. Nothing cheap.”",
+        need: { kind: "materials", category: "Treasure" },
+        scene:
+          "*She grinds the pearls herself, at the counter in Old Bowl Lane after the lamps are out, until the powder is fine as smoke. Then she mixes it into the gold lacquer and lays out her father's broken bowl on a square of silk.* “I've mended two hundred bowls this season,” *she says.* “I've been practising on them. For this.” *Her hands are not quite steady, so you hold the pieces while she paints the seams, slowly, the way he showed a four-year-old girl who only wanted to stamp things.* *Three pieces. Two seams. A long silence while the lacquer takes.* *When you let go, it holds. The cracks shine across the plain clay like two rivers of light.* “He said a mended bowl is worth more than a new one,” *she whispers.* “I thought he was a terrible businessman.” *She turns it in the lamplight, gilded fingerprints all over the rim.* “He was. He was also right.” *Then she sets it down, very carefully, and puts her face against your shoulder, and the Golden Vault's heiress weeps for her father in a two-pace stall that smells faintly of fish.*",
+      },
+    ],
+    celebration: {
+      title: "The Mended Bowl Opens Its Doors",
+      scene:
+        "*Old Bowl Lane has never been so crowded. Lanterns hang from every awning, Auntie Pan has made dumplings enough for a garrison, and the Vault's own spearmen stand guard, faintly bewildered, over a stall two paces wide.* *Over the counter hangs a new board, carved by the smith whose forge the Mended Bowl paid to fix: a bowl, with two gold cracks.* *They come with their papers in their hands. The widow from the ridge, in ginger and silver. The two weaving sisters. The old farmer with another sack of millet, because he has decided he likes paying in millet. A charcoal burner, a cobbler, a boy who borrowed for a fishing net and caught a carp the size of his arm and has brought it to show.* *Each one sets a repaid contract on the counter. Each time, Zhao Linyu inks her father's brass seal, presses it firmly, and says the same two words in the same voice:* “Paid. Thank you.” *Her clerks have never seen her thank a borrower. One of them has to sit down.* *At the end of the day she lifts the mended bowl from its place on the counter, fills it with wine, and holds it up so the whole lane can see the gold seams catch the lantern light.* “My father lost everything to luck,” *she says.* “This stall lends to people who never had any. If you're broken, come here. We mend.” *The lane roars. Auntie Pan cries into her apron.* *Linyu drinks, then hands the bowl to you, and under the noise she says it short and plain, with no figures at all:* “Thank you. For sitting with me while nobody came.”",
+      glyph: "繕",
+      boon: "gather",
+      boonLabel: "The Mended Bowl's repayments in kind",
+      painting:
+        "A lantern-hung market lane in the Jade Metropolis at dusk: Zhao Linyu in gold silk raises a plain clay bowl seamed with gold behind a tiny wooden stall, the Sovereign beside her, farmers, weavers, an old dumpling seller and a boy with a huge carp crowding the counter.",
+    },
+    beats: [
+      {
+        stage: 0,
+        title: "A Column Headed ‘Losses’",
+        scene:
+          "*She is drafting the stall's first ledger at your desk, frowning.* “Every account needs a column for losses, Sovereign. Bad debts. Frost. Fire.” *She writes it, then pauses, brush lifted, and adds beneath it in smaller characters:* Losses I Expect to Enjoy. *She looks up.* “That's a joke. Probably.”",
+        options: [
+          {
+            tone: "charm",
+            label: "Ask to be entered in that column",
+            prompt: "Put me in it. Market days spent sitting with you, for no return at all.",
+            reply: "*She considers you, brush poised.* “The Sovereign's time. Valued at…” *Click, from somewhere.* “I can't value it. I never could.” *She writes your name in the column anyway.* “Entered. At a loss I fully expect to enjoy. Don't make me regret it.”",
+            thought: "He asked to be a loss. A man asked to cost me. I'll frame this page next to the receipt.",
+          },
+          {
+            tone: "noble",
+            label: "Say a lender who expects losses is an honest one",
+            prompt: "A lender who plans for losses is planning to be kind. That's not a joke.",
+            reply: "*She looks at the column for a long time.* “Father never had one. He thought he'd never need it.” *She underlines it, once.* “All right. Not a joke. A budget for mercy.” *A pause.* “Don't tell my clerks I said ‘mercy’. They'll want raises.”",
+            thought: "A budget for mercy. I'm going to write that on the stall's wall in very small characters.",
+          },
+          {
+            tone: "villain",
+            label: "Suggest charging the lucky boys double to cover it",
+            prompt: "Cover it by charging every lucky young master in the Metropolis double.",
+            reply: "*Her eyes light.* “Oh, Sovereign.” *She writes in the margin with relish.* “A luck surcharge. Payable by anyone Heaven has ever smiled on.” *Click, click.* “It's petty, vindictive and entirely sound. I'm adding it to the Vault's rates tomorrow.”",
+            thought: "Make Heaven's darlings pay for the widows. I've never loved a man's wickedness so much.",
+          },
+        ],
+      },
+      {
+        stage: 1,
+        title: "Little Stamp",
+        scene:
+          "*Auntie Pan's voice carries the whole length of Old Bowl Lane.* “Little Stamp! Your young man's here!” *Zhao Linyu, mid-negotiation with a carpenter, closes her eyes.* *When she opens them you are standing at the counter, smiling.* “Don't,” *she says.* “I know exactly what you're about to call me.”",
+        options: [
+          {
+            tone: "charm",
+            label: "Call her Little Stamp",
+            prompt: "Good morning, Little Stamp.",
+            reply: "*She reaches under the counter, inks her father's seal, takes your hand and stamps it firmly on the back.* “There.” *She inspects her work.* “Property of the Mended Bowl. Insolent. Kept anyway.” *Her ears are pink.* “Every time you say it, you get stamped. Choose your words.”",
+            thought: "He'll say it again tomorrow just to get stamped. I'm counting on it.",
+          },
+          {
+            tone: "noble",
+            label: "Bow to Auntie Pan instead",
+            prompt: "*You turn and bow to Auntie Pan, gravely.* Thank you for looking after her stall's neighbours all these years.",
+            reply: "*Auntie Pan beams and hands you a dumpling.* *Linyu watches, arms folded.* “You've just bought the loyalty of every gossip in the lane with one bow.” *A grudging click.* “That's my technique. I'm charging you for it.”",
+            thought: "He was kind to the old woman who remembers Father. That's a better gift than anything in gold.",
+          },
+          {
+            tone: "intimate",
+            label: "Ask her what her father called her",
+            prompt: "Little Stamp was Auntie Pan's. What did your father call you?",
+            reply: "*The carpenter has gone. The lane is noisy around you.* “Partner,” *she says, after a moment.* “From four years old. ‘Partner, the receipts.’” *She looks down at the counter.* “Nobody's called me that since.” *Her fingers brush yours.* “Except, lately, you.”",
+            thought: "Partner. I signed that contract with him before I knew what the word was going to cost me. Worth it.",
+          },
+        ],
+      },
+      {
+        stage: 2,
+        wed: true,
+        title: "Gold on Her Fingers",
+        scene:
+          "*She comes home from the stall with gold lacquer still on her fingertips, and doesn't wash it off.* *She stops in the doorway of your chamber, considering you.* “Husband. The lacquer takes an hour to set.” *She holds up her gilded hands.* “Whatever I touch in that hour, I mark. That's simply the terms.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Untie your collar for her",
+            prompt: "*You untie your collar.* Then you'd better not waste the hour.",
+            reply: "*She crosses the room and lays one gilded hand flat over your heart, then draws it slowly down, inspecting the mark.* “Excellent provenance,” *she murmurs.* *In the morning there are gold fingerprints on your shoulders, your ribs, the small of your back, and one perfect thumbprint just under your jaw.* “Itemised,” *she says, smug, from the pillow.* “Every one.”",
+            thought: "Marked my husband in gold. Every lot accounted for. The best inventory I've ever taken.",
+          },
+          {
+            tone: "charm",
+            label: "Ask what she'd value the result at",
+            prompt: "And when you've marked everything, what would you say I'm worth?",
+            reply: "*She presses one gold fingertip to your lower lip.* “Mended goods are worth more than new.” *She tilts her head.* “You're not broken. That's a problem for my valuation.” *She smiles slowly.* “I'll have to keep checking. Very thoroughly. For cracks.”",
+            thought: "No price. There's still no price. Ten years in the trade and I've married the one thing I can't appraise.",
+          },
+          {
+            tone: "noble",
+            label: "Kiss her gilded fingertips one by one",
+            prompt: "*You take her hands and kiss each gilded fingertip in turn.*",
+            reply: "*She goes very still.* *When you look up, your mouth is gold at the corner and her eyes are wet.* “Father used to kiss my hands when they were all ink from the receipts,” *she says.* “I'd forgotten.” *She wipes the gold from your lip with her thumb, which only spreads it.* “Hopeless. Come here.”",
+            thought: "He did what Father did, and didn't know. I'll tell him one day. Not tonight.",
+          },
+        ],
+      },
+      {
+        stage: 2,
+        title: "A Debt Gone Bad",
+        scene:
+          "*She's at the counter with a loan paper in front of her, and her mouth is tight.* “The cobbler. Missed two payments. No word.” *Click.* “Terms are terms, Sovereign. If I forgive one, every debtor in the lane hears of it by dusk.” *She glances at you.* “You think I should forgive him. I can see it on your face.”",
+        options: [
+          {
+            tone: "noble",
+            label: "Go and ask the cobbler why first",
+            prompt: "Neither. Let's walk down and ask him why before we decide anything.",
+            reply: "*She hesitates, then picks up her shawl.* *The cobbler's daughter has had a fever for a month; every copper has gone to the physician.* *On the way back Linyu is quiet.* “I'd have sent a clerk with a demand.” *She writes a note on the paper: Payments paused until the child is well.* “Terms,” *she says,* “should have a clause for daughters.”",
+            thought: "Father had no one to walk down the lane and ask. I do. I'll always go and ask now.",
+          },
+          {
+            tone: "charm",
+            label: "Offer to pay it off in kisses on his behalf",
+            prompt: "Then I'll pay his arrears myself. In your usual currency.",
+            reply: "*She narrows her eyes.* “That's fraud.” *You tell her it's charity.* *A long pause.* “It's also very bad precedent.” *She leans over the counter.* “Two payments. Itemised.” *She collects them right there in the stall, and then, short and plain:* “I'll still go and see him. You're right. You usually are. It's insufferable.”",
+            thought: "He paid a cobbler's debt with his mouth and then let me be the one to go and be kind. Clever man.",
+          },
+          {
+            tone: "villain",
+            label: "Tell her to hold the terms; mercy can come later",
+            prompt: "Hold the terms. Mercy that comes too easily won't be trusted. Find out first, then decide.",
+            reply: "*She looks at you in surprise.* “You agree with me?” *A slow nod.* “Hard first, soft after. So they know the soft is real.” *She folds the paper.* “All right. I'll go myself, though.” *She pauses at the curtain.* “I hate it when you're as cold as I am. It's very attractive.”",
+            thought: "I expected him to argue for softness. He argued for doing it properly. Then let me be soft myself.",
+          },
+        ],
+      },
+      {
+        stage: 3,
+        title: "Losing to Auntie Pan",
+        scene:
+          "*At the dumpling stall Zhao Linyu, who once broke a guild's prices in three days, is haggling with Auntie Pan over a basket of steamed buns and losing badly.* “Six coppers,” *says Auntie Pan.* “Five,” *says Linyu.* “Seven,” *says Auntie Pan.* *Linyu turns to you with a look of genuine wonder.* “She's raising it. I've never seen anyone do that.”",
+        options: [
+          {
+            tone: "charm",
+            label: "Offer eight before Linyu can stop you",
+            prompt: "Eight coppers, Auntie. And a bun for Little Stamp.",
+            reply: "*Auntie Pan cackles and hands over the basket.* *Linyu stares at you, scandalised.* “You overpaid by three coppers. Deliberately. In front of witnesses.” *She takes a bun anyway.* “My reputation in this lane is finished.” *She eats it with her eyes closed.* “...Worth it.”",
+            thought: "He lost a negotiation on purpose to make an old woman laugh. I'm learning so much from him. Most of it is terrible business.",
+          },
+          {
+            tone: "noble",
+            label: "Ask Auntie Pan what Linyu's father paid",
+            prompt: "What did her father pay you for buns, Auntie, back when he had the stall?",
+            reply: "*Auntie Pan's face softens.* “Nothing, mostly. He mended my bowls. I fed his girl.” *Linyu goes quiet.* *Then she sets down five coppers, takes the basket, and says:* “And I'll mend your bowls, Auntie. Every one. That was the old rate, so that's the new one.”",
+            thought: "Father bartered. Bowls for buns. He never told me. I'm keeping the rate.",
+          },
+          {
+            tone: "intimate",
+            label: "Whisper that he likes watching her lose",
+            prompt: "*You lean close to her ear.* I like watching you lose. You don't get to do it often.",
+            reply: "*She shivers, very slightly.* “I never lose.” *Auntie Pan says,* “Nine.” *Linyu shuts her eyes.* “...I'm losing.” *She pays nine coppers without a fight, turns, and kisses you right there in the lane.* “Your fault. Entirely.”",
+            thought: "He likes me losing. I've spent ten years making sure I never did. Turns out it's rather nice, with him there.",
+          },
+        ],
+      },
+      {
+        stage: 4,
+        title: "An Itemised Comparison",
+        scene:
+          "*A neat sheet of paper waits on your desk in Zhao Linyu's hand: on the left, the gift you gave {other} last week; on the right, the gift you gave Linyu the month before. Market values. Sentimental values. A column of very small figures.* *She is sitting in your chair, not quite meeting your eyes.* “Purely an audit.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Point out what isn't on the sheet",
+            prompt: "You've left off the stall. And every market day. And the bowl.",
+            reply: "*She looks at the sheet. Looks at you.* *Then she picks up a brush, adds three lines to her own column, and the figures there stop being figures.* “...Withdrawn,” *she says, quietly, and tears it in half.* “I'm sorry. I was keeping score. Old habit.” *She takes your hand.* “I know what I've got.”",
+            thought: "Jealous over a gift. Of all the absurd things. I own half a stall and his whole heart. Noted. Stop it, Linyu.",
+          },
+          {
+            tone: "charm",
+            label: "Offer to balance the account immediately",
+            prompt: "Then the account's in arrears. Shall I settle it now?",
+            reply: "*Click.* “In what currency?” *You show her. Some time later, slightly breathless, she pulls the sheet back across the desk and amends the total.* “Balanced,” *she says.* “With interest.” *She doesn't tear it up. She files it.*",
+            thought: "Filed under ‘Disputes, resolved favourably’. I'll start a new one next month. On purpose.",
+          },
+          {
+            tone: "noble",
+            label: "Tell her you won't be audited on love",
+            prompt: "I won't have love audited in this house, Linyu. Not mine for you, not mine for her.",
+            reply: "*She stiffens, then lets out a long breath.* “No. You're right. That's not a ledger I want to keep.” *She folds the sheet and puts it in the brazier.* “Father priced everything. Even me, in the end.” *She watches it burn.* “I won't. Not you. Thank you for stopping me.”",
+            thought: "He drew the line I couldn't. Some columns shouldn't exist. I know that. I just needed to hear it.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 0,
+        title: "Ledger Closed Before Midnight",
+        scene:
+          "*The night of the opening, you find her in the stall after everyone has gone, the lamp still lit.* *The ledger lies closed on the counter, and her hands are folded on top of it.* “I closed it before midnight,” *she says.* “First time in ten years. I didn't even total the day.” *She looks up.* “Walk with me?”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Offer her your arm and walk the lanterns home",
+            prompt: "*You offer her your arm.* All the way home. The long way.",
+            reply: "*She takes it.* *You walk the long way, past every lantern in the lane and then past the Vault, dark and enormous.* *She doesn't look at the Vault once.* “It's not the biggest thing I own any more,” *she says.* “The biggest thing is two paces wide.” *She tightens her arm in yours.* “Three, counting you.”",
+            thought: "Didn't total the day. It totals itself. Everything I wanted, in one lane, and him beside me.",
+          },
+          {
+            tone: "charm",
+            label: "Ask whether she's ill",
+            prompt: "Not totalled? Shall I send for a physician?",
+            reply: "*She laughs, properly, the sound bouncing down the empty lane.* “Terminal, I'm afraid. A rare disease of the heart. Contracted from a client.” *She takes your hand.* “No cure. The prognosis is a very long life.” *She blows out the lamp.* “Let's go.”",
+            thought: "He made a joke and I laughed out loud in the street at midnight. Ten years ago I'd have fined myself.",
+          },
+          {
+            tone: "noble",
+            label: "Tell her her father would be proud",
+            prompt: "Your father would have stood right here tonight and not totalled the day either.",
+            reply: "*She is quiet a long time.* *Then she reaches under the counter, takes out the brass seal, and presses it once, gently, onto the closed cover of the ledger.* “For you, Father. Paid.” *She stands.* “Now we walk.”",
+            thought: "Stamped the book shut for him. He'd have liked that. He'd have liked the man beside me more.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 3,
+        wed: true,
+        title: "Interest, Compounded Nightly",
+        scene:
+          "*She meets you at the chamber door with her abacus in one hand and a slip of paper in the other.* “Husband. I've reviewed our accounts.” *Click.* “The interest on that first kiss on the Vault roof has been compounding nightly since. I've run the figures.” *She holds up the paper. The total does not fit on it.*",
+        options: [
+          {
+            tone: "intimate",
+            label: "Ask to begin repayment now",
+            prompt: "Then let's not let it compound any further. Begin collecting.",
+            reply: "*She drops the abacus on the bed and draws you in by your sash.* “Instalment one,” *she murmurs against your mouth.* “Two. Three.” *She is counting aloud and then she is not counting at all, and the slip of paper ends up somewhere under the bed with the abacus.* *In the morning:* “We've barely touched the principal. This will take years.”",
+            thought: "Years. Decades, at this rate. I've never been so glad to hold a debt I can't recover.",
+          },
+          {
+            tone: "charm",
+            label: "Declare bankruptcy",
+            prompt: "I'm afraid I'll have to declare myself bankrupt. Total insolvency. You'll have to take everything.",
+            reply: "*Her eyes glitter.* “Everything.” *She circles you, appraising.* “The house, the mountain, the sect.” *She stops in front of you.* “I'll take you. Repossession, in full.” *She does, thoroughly, and is very smug about it at breakfast.*",
+            thought: "He went bankrupt on purpose so I'd repossess him. Best acquisition of my career.",
+          },
+          {
+            tone: "noble",
+            label: "Tell her to forgive the whole debt",
+            prompt: "Forgive it, wife. All of it. Start a new account tonight, from nothing.",
+            reply: "*Click. Her hand stops on the frame.* “Forgive it.” *A long silence.* *Then she tears the slip in two and lets it fall.* “From nothing.” *She steps close.* “I've never opened an account at zero. It's frightening.” *She kisses you once, very softly.* “First entry. No interest.”",
+            thought: "Forgave it all. Started again with him. The best ledgers are the ones that begin with nothing owed.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 7,
+        title: "The Stall Cat",
+        scene:
+          "*A one-eyed orange cat has moved into the Mended Bowl and sleeps on the scales, which ruins every weighing.* *You arrive to find Zhao Linyu holding the cat at arm's length and her father's seal in her other hand, considering.* “Sovereign. I'm about to do something I last did at four years old.”",
+        options: [
+          {
+            tone: "charm",
+            label: "Hold the cat still for her",
+            prompt: "*You take the cat and hold it steady.* For the receipts.",
+            reply: "*She inks the seal and stamps the cat, very gently, on its rump.* *The cat looks deeply offended. Linyu looks happier than you have ever seen her.* “Property of the Mended Bowl,” *she says.* “Mouser, junior grade.” *She bursts out laughing.* “Father, I've done it again.”",
+            thought: "Stamped a cat at twenty-nine. Laughed so hard I cried. He held the cat. Perfect partner.",
+          },
+          {
+            tone: "noble",
+            label: "Suggest the cat earns its keep with a wage",
+            prompt: "If it stays, it should be on the books properly. A wage of one fish a day.",
+            reply: "*She considers this with complete seriousness.* “Mice caught against fish paid. A performance contract.” *She opens the ledger and writes, beneath Repaid in Millet:* Staff: Cat, one. *She looks up.* “If it shirks, I'm docking its fish.” *The cat yawns.* “Noted,” *she tells it.*",
+            thought: "My first employee in the stall is a cat. Father's first was me. The family business continues.",
+          },
+          {
+            tone: "intimate",
+            label: "Ask what she stamped after the cat",
+            prompt: "And after the cat, at four, what did you stamp next?",
+            reply: "*She hesitates.* “Father's forehead. While he was asleep.” *She looks at you, and then at the seal in her hand, and her smile turns slow.* *You bend your head. She stamps your brow, gently, exactly in the centre.* “There.” *Her voice is unsteady.* “Now you're both mine.”",
+            thought: "Stamped him where I stamped Father. Same seal. Same feeling. I didn't know I'd ever feel it again.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 14,
+        wed: true,
+        title: "A Morning, Off the Market",
+        scene:
+          "*Gold thread across the quilt, the morning light, and Zhao Linyu propped on one elbow watching you wake, the way she did the first morning she was your wife.* “I told you once a morning-after wasn't on the market,” *she says.* “I've been thinking. It's not on the market because it's permanent stock now. I'm keeping all of them.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Pull her down and keep this one longer",
+            prompt: "*You pull her down beside you.* Then let's keep this one a while longer.",
+            reply: "*She comes willingly, gold thread and bare shoulders, and settles against your chest.* “The stall opens in an hour,” *she murmurs.* *An hour passes. Neither of you moves.* “The clerk can open,” *she decides.* “I trained him. He'll be terrified. Good for him.”",
+            thought: "Late to my own stall. For a man. In bed. Father would have called it ‘sound investment in the principal partner’.",
+          },
+          {
+            tone: "charm",
+            label: "Ask what she paid for this one",
+            prompt: "And what did this morning cost you?",
+            reply: "*She thinks.* “One stall, two counters, a broken bowl, three months of market days, and a man who never haggles.” *Click, from the abacus on the bedside table, which she has nudged without looking.* “Bargain of the century.” *She kisses your shoulder.* “Don't tell anyone I underpaid.”",
+            thought: "I've never once said ‘bargain’ about myself. I'm saying it about us. Noted.",
+          },
+          {
+            tone: "noble",
+            label: "Tell her she's the one thing you'd never sell",
+            prompt: "You're in my column, Linyu. Assets I will not sell.",
+            reply: "*Her breath catches.* *For a moment she can't speak at all.* *Then, short and plain, every figure gone:* “Same column. Same page. Both of us.” *She lays her head down over your heart.* “Father would have liked you. He'd have made you stamp the receipts.”",
+            thought: "He put me in the column. Father's column. And this time, nobody's going to sell anything.",
+          },
+        ],
+      },
+    ],
+    notes: [
+      { stage: 0, text: "*An invoice on Golden Vault paper:* “To the Sovereign. For one dream, disclosed in confidence. Amount: to be determined. Terms: generous, for once.”", thought: "First invoice I've ever written that I don't want paid. I want it kept open." },
+      { stage: 0, text: "“There's a fishmonger on Father's stall. I've smelled worse deals, Sovereign. Not many, but some.”", thought: "I walked past it three times today. Fish everywhere. Still the most beautiful plot in the Metropolis." },
+      { stage: 1, text: "“Auntie Pan still calls me Little Stamp. In front of my clerks. I've lowered her rent to nothing, which is entirely unrelated.”", thought: "It's entirely related. She fed me when Father forgot to. I owe her more than rent." },
+      { stage: 1, text: "“Swept the stall myself. Found a bead from my first abacus under the boards. Father must have kept it there for luck.”", thought: "For luck. He believed in it. I believe in a man who reads it. Better odds." },
+      { stage: 2, text: "“The scales balance true to a grain. I tested them with a hairpin, three coppers and your letter. Your letter still weighs more.”", thought: "That's not physics. I've checked the physics. I'm choosing not to investigate further." },
+      { stage: 2, text: "“A spirit-iron strongbox, Sovereign, and nothing in it but one letter. My clerks think I've gone mad. Noted.”", thought: "The emptiest strongbox I've ever owned, and the only one I'd defend with my life." },
+      { stage: 3, text: "“Four borrowers this week. One paid back early, in eggs. I've opened a column for eggs.”", thought: "Repaid in Eggs. Repaid in Millet. Father would have had a column for kittens." },
+      { stage: 3, text: "“Our market days are the least profitable hours of my week. Book me more of them.”", thought: "I mended eleven bowls while he talked. I don't remember a word. I remember his hands." },
+      { stage: 4, text: "“The Gate counter lent to eleven farmers today. Not one lucky boy among them. Noted, and celebrated.”", thought: "Heaven's never once looked at those eleven. I looked at every one. So did he." },
+      { stage: 4, text: "“I've found pearls fit for the lacquer. I'm not telling you what I paid. Sentiment is a terrible accountant.”", thought: "Three times market rate. I didn't haggle. Two months ago I'd have died first." },
+      { stage: 5, text: "“The bowl holds water. I filled it three times to be sure, then drank from it. Don't tell the clerks I cried in the ledger room.”", thought: "They know. They're too frightened to say. Good staff." },
+      { stage: 5, text: "“The widow from the ridge paid back in full today, in ginger and silver. I stamped her receipt with Father's seal. She asked why my hands were shaking.”", thought: "I told her the truth: it was the first debt I've ever been glad to see closed." },
+    ],
+  },
+
+  // ===================================================================================== LIU QING
+  liuqing: {
+    title: "Her Own Boat on the Crimson",
+    goal: "To buy the pleasure boat she was sold onto at nine and relaunch it as a lantern teahouse owned by the women who work it.",
+    opening:
+      "*A week after the charter is signed she walks with you along the cliff path at dusk, then draws a broadsheet from her sleeve.* “News, patron. Free of charge, which ought to alarm you.” *A creditors' notice: the goods of Madam Rong, late of the Jade Pavilion, to be sold at auction. Item nine: one pleasure boat, the Peony, moored on the Crimson river.* “I was sold onto that boat at nine.” *A soft hum, with no music in it.* “Eleven women still work her. Rong's creditors will sell their papers on with the timber, unless someone buys the lot.” *She folds the notice very small.* “I'd like to buy her, my dear. Rename her. Give every woman aboard a share and a charter in her own name, and let them pour for whom they please, or for no one.” *Her lazy smile slips.* “Shall we say I'd like to own the floor I used to scrub? With you.”",
+    steps: [
+      {
+        title: "Item Nine",
+        ask: "“Madam Rong's boat goes under the creditors' hammer. Shall we say I'd like to hold the winning paddle?”",
+        need: { kind: "stones" },
+        scene:
+          "*The auction hall is half empty; nobody respectable bids on a burned madam's leavings. Only one other bidder wants item nine: a river brothel-keeper with a jade ring on every finger, who smiles at Liu Qing as though he already owns her.* *She bids with your stones and a fan held lazily before her face. He raises. She raises. He raises again, and she leans across the aisle and murmurs something behind the fan.* *He goes grey, and does not bid again.* “What did you tell him?” *you ask, on the way to the dock.* “Three things, my dear. His wife's name, his creditor's name, and the name of the girl he keeps on the far bank.” *A hum.* “I only meant one of them.” *The Peony rides low at her mooring, paint peeling. Eleven women stand on deck in a row, waiting for the new madam.* *Liu Qing climbs aboard, looks at them, and cannot speak. A grey old woman at the galley door squints at her, then sets down her ladle.* “Little Liu. You came back.” *Liu Qing takes the old cook's hands.* “Aunt Bao. I bought the boat.” *A breath.* “Nobody on it belongs to anyone any more. Including me.”",
+      },
+      {
+        title: "New Planks",
+        ask: "“Her hull is rotten in three places, my dear. Good timber, please, and nothing that remembers her old trade.”",
+        need: { kind: "materials", category: "Timber" },
+        scene:
+          "*The shipwrights take out the rot. The women take out everything else: the painted screens, the curtained alcoves, the little brass bells that rang when a guest wanted something. They burn them on the shingle in a great crackling heap, and Aunt Bao roasts chestnuts in the embers.* *You and Liu Qing pull up the last planks of the hold yourselves, where the youngest girls used to sleep. On the underside of one, near the hull, someone has scratched a long tally of tiny marks, row on row, in a child's unsteady hand.* *Liu Qing goes very still.* “Days,” *she says.* “I couldn't write. So I counted.” *She runs her fingers along the rows.* “I stopped at a thousand. I thought if I got there, someone would come.” *Nobody came. You both know it.* *She lifts the plank out whole and holds it against her chest the way she once held a child's pipa out of a fire.* “Shall we say I'm keeping this one?” *The new cedar goes in where it lay, sweet-smelling and pale, and when the hold is done it smells of nothing at all but wood and river.*",
+      },
+      {
+        title: "Signing Lessons",
+        ask: "“Eleven women want to sign the charter themselves. Lend me the Scribe Workshop, my dear, and better brushes.”",
+        need: { kind: "building", id: "talisman_pavilion" },
+        scene:
+          "*The Scribe and Talisman Workshop has never seen pupils like these: eleven women from a river boat, sleeves rolled, faces fierce, bent over the rune tables with brushes that cost more than their old contracts.* *Liu Qing walks between them, correcting a stroke here, steadying a wrist there.* “Slower. The brush knows if you're afraid of it.” *She learned to write her own name late, from a tutor she paid in secrets, and she teaches them the way she wishes someone had taught her: as though there were all the time in the world.* *Little Jin, the youngest, seventeen and fierce, writes her name and bursts into tears at the sight of it. Aunt Bao, whose hands shake, cannot hold the brush steady; so you sit beside her and cup your hand around hers, and together you draw the three strokes of Bao, slowly, while she laughs and laughs.* *At dusk the charter lies on the long table with eleven names on it, some wobbling, all their own.* *Liu Qing signs last, below the rest, in a small plain hand.* “There,” *she says.* “Twelve partners. And not one price among us.”",
+      },
+      {
+        title: "The First Guest",
+        ask: "“Our first night afloat, I need a guest who pays, asks for nothing, and is patient while we're clumsy.”",
+        need: { kind: "time" },
+        scene:
+          "*It is the strangest evening of your life: the Sovereign of Cloudpeak, alone at a low table on a refitted pleasure boat, being served by eleven nervous women who are no longer anyone's property and have no idea how to behave.* *Tea is spilled twice. A dish arrives cold. Someone forgets the cups altogether and runs back for them in a panic. You wait, and thank them, and wait some more.* *Then Little Jin comes to pour your wine, and stops, the jug in her hands.* “I don't want to,” *she says, and goes white at her own words.* *The whole boat holds its breath.* *You take the jug from her, gently, and pour for yourself, and then for her, and ask her to sit.* *From the stair, where she has been watching all night, Liu Qing lets out a breath she seems to have been holding for twenty-two years.* “Did you see that?” *she whispers later, on deck, gripping your sleeve.* “She said no. To the Sovereign. And the sky didn't fall.” *She laughs, and it cracks in the middle.* “That was the whole dream, my dear. That one moment. Everything else is just a boat.”",
+      },
+      {
+        title: "A Feast From the River",
+        ask: "“A teahouse on the river should serve the river. Fresh spirit fish for the launch feast, the best you can catch.”",
+        need: { kind: "materials", category: "Fish" },
+        scene:
+          "*At dawn you sit on the Peony's stern with two lines in the water and Liu Qing beside you, wrapped in your outer robe, holding a rod as though it were a dangerous foreign instrument.* “Half my life on this river and I've never once fished it,” *she admits.* “Guests didn't come for fish. Shall we say I had other things on the line?” *She catches nothing for an hour, talks the whole time, and is happier than you have ever seen her.* *Then her line jerks, and she shrieks, and the two of you haul in a spirit carp the length of her arm, flapping silver all over the deck.* *Aunt Bao appears from the galley at once, cleaver in hand, delighted.* *Liu Qing sits back against you, soaked and laughing.* “I've decided what to call her,” *she says.* “Not the Peony. Peonies are for sale in every market.” *She looks up at you.* “I've been sold and bought and sold again, and never once given away. So I'm naming her for the first thing I ever did freely.” *A soft hum.* “Freely Given. Do you like it?”",
+      },
+    ],
+    celebration: {
+      title: "The Launch of Freely Given",
+      scene:
+        "*Dusk on the Crimson river, and the whole waterfront has come to watch: boatmen and fishwives, dockhands, Silk-Lantern informants pretending to be idlers, and a crowd of women from the other pleasure boats along the bank, who stand very quietly at the edge of the dock and miss nothing.* *The new name is painted on the prow in twelve hands, each woman one stroke: Freely Given.* *Aunt Bao has cooked the spirit carp with ginger, except for one portion without, which she sets aside for Liu Qing without a word.* *At the prow hangs a single lantern, lit bright, in the place where a dark lantern once told the river that a girl was not receiving.* *Liu Qing reads the charter aloud. Every partner owns a share. Every partner pours for whom she pleases. Every partner may walk off the gangplank on any night of the year and owe no one anything.* *Then she gives each woman a small carved token of cedar, cut from the new hull, and when she comes to Little Jin the girl hugs her so hard her hairpins fall out.* *Last of all she takes up the old plank with its thousand tiny marks and fixes it to the wall of the main room, where every guest will see it.* “I counted these days hoping someone would come,” *she tells the crowd.* “Someone did, in the end. It just took me a long time to notice he'd been standing on the dock the whole while.” *She finds you in the crowd, and her smile is not lazy at all.* *The mooring lines come free. The boat drifts out into the red evening current, every lantern lit, and from the bank the women of the other boats begin, softly, to applaud.*",
+      glyph: "舟",
+      boon: "power",
+      boonLabel: "Whispers off the river boat",
+      painting:
+        "Dusk on a red-tinged river: a refitted pleasure boat named Freely Given drifts from the dock with every lantern lit, Liu Qing in plain grey silk at the prow beside one bright lantern, eleven women on deck and the Sovereign watching from the crowded waterfront.",
+    },
+    beats: [
+      {
+        stage: 0,
+        title: "Three Things, Meaning One",
+        scene:
+          "*She is curled on the window seat of the Silk-Lantern Wing with the creditors' notice in her lap, reading it for what must be the twentieth time.* “I want three things, patron. The boat. The women's papers in the fire. And Madam Rong's face when she hears who bought it.” *A soft hum.* “Guess which one I mean.”",
+        options: [
+          {
+            tone: "charm",
+            label: "Guess Madam Rong's face",
+            prompt: "Madam Rong's face. Obviously. The other two are just the price of seeing it.",
+            reply: "*She laughs, low and delighted.* “Wicked man. You know me far too well.” *She folds the notice.* “It's the papers, my dear. It's always the papers.” *A pause.* “But I'd be lying if I said I hadn't rehearsed the face.”",
+            thought: "He guessed the petty one on purpose so I could tell him the true one. Clever, clever man.",
+          },
+          {
+            tone: "noble",
+            label: "Say it's the papers",
+            prompt: "The papers. Everything else is only wood and pride.",
+            reply: "*She looks at you for a long moment.* “Most men guess the boat. They think a woman wants a thing she can own.” *She leans her head back against the window.* “I want eleven women to wake up one morning and not be for sale. That's all. That's everything.”",
+            thought: "He went straight to the heart of it. He always does. It's very bad for my mystique.",
+          },
+          {
+            tone: "intimate",
+            label: "Guess that it's a fourth thing",
+            prompt: "None of those. You mean the fourth thing you didn't say: to go back there with someone beside you.",
+            reply: "*Her hum stops.* *She doesn't answer for a while.* “...I've never told you I was afraid to go back.” *You tell her she didn't need to.* *She reaches for your hand without looking.* “Four things, then. And I meant that one most.”",
+            thought: "He heard the thing under the three. Twenty-two years I've lived by hearing what people don't say. He does it to me."
+          },
+        ],
+      },
+      {
+        stage: 1,
+        title: "Aunt Bao Tells Stories",
+        scene:
+          "*In the Peony's galley Aunt Bao has fed you three bowls of noodles and is now, to Liu Qing's visible horror, telling stories.* “Nine years old and she ran the whole boat. Bossed the cook. Bossed the madam. Hid the little ones in the rice barrels.” *Liu Qing, in the doorway:* “Aunt Bao. Please.”",
+        options: [
+          {
+            tone: "charm",
+            label: "Ask Aunt Bao for more",
+            prompt: "Tell me about the rice barrels, Aunt Bao. Leave nothing out.",
+            reply: "*Aunt Bao settles in happily.* *Liu Qing covers her face with her sleeve.* “Twenty years building a reputation as the most mysterious woman in the Metropolis,” *she says through it,* “undone by noodles.” *She sits beside you anyway, and steals from your bowl.*",
+            thought: "He'll know everything now. Every scraped knee. Somehow I don't mind. Somehow I'm glad.",
+          },
+          {
+            tone: "noble",
+            label: "Thank Aunt Bao for looking after her",
+            prompt: "Thank you for looking after her, Aunt Bao, when no one else did.",
+            reply: "*The old woman goes quiet, and wipes her hands on her apron.* “I didn't do enough.” *Liu Qing crosses the galley and kneels by her stool.* “You kept back the ginger,” *she says.* “Every single day. I noticed.” *Aunt Bao pats her head like a child's, and neither of them says anything more for a while.*",
+            thought: "He thanked her for me. I never did. Not properly. I've done it now. Because of him.",
+          },
+          {
+            tone: "intimate",
+            label: "Ask Liu Qing who hid her",
+            prompt: "And who hid you, when you were hiding the little ones?",
+            reply: "*Liu Qing's smile falters.* “No one, patron.” *Aunt Bao looks at her bowl.* *Liu Qing comes to sit beside you, and after a moment leans her head on your shoulder in front of the cook.* “It's all right,” *she says softly.* “I'm being hidden now. Very thoroughly.”",
+            thought: "Nobody hid me. I've never said it aloud. Saying it in front of Aunt Bao, with his arm round me, it didn't hurt at all.",
+          },
+        ],
+      },
+      {
+        stage: 2,
+        title: "The Counting Plank",
+        scene:
+          "*The old plank from the hold now leans against the wall of her room, its thousand tiny marks catching the lamplight.* *Liu Qing sits cross-legged before it with a brush and a pot of gold ink.* “I've decided to finish it, my dear. One more mark.” *She looks up at you.* “But I can't decide which day to count.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Suggest the night you first poured for her",
+            prompt: "The night I poured your wine. The first one you didn't pour yourself.",
+            reply: "*She smiles slowly.* “The night I spilled plum wine into an elder's lap.” *She dips the brush and makes the mark, in gold, at the very end of the last row.* “One thousand and one.” *She sets the brush down and reaches for you.* “Someone came.”",
+            thought: "A thousand days I waited for someone. The thousand and first, he poured me wine. I'll count that one forever.",
+          },
+          {
+            tone: "noble",
+            label: "Say she should count the day she freed herself",
+            prompt: "Count the day you bought your own contract. You came for yourself. Nobody else did.",
+            reply: "*The brush stops above the plank.* “I've always thought of that day as a quarrel on a dock.” *A long silence.* *Then she makes the mark, in gold.* “No. You're right. It was the day I came for myself.” *She looks at it.* “I'd like to be proud of it. Help me.”",
+            thought: "He gave me back the day I'd buried. Four years I called it the worst day of my life. It was the first day of it.",
+          },
+          {
+            tone: "charm",
+            label: "Suggest today, because she's smiling",
+            prompt: "Today. You're smiling. Count the day you started smiling at that plank.",
+            reply: "*She laughs, surprised.* “I am, aren't I?” *She makes the mark, gold and a little crooked.* “There. The day I stopped being sad at a piece of wood.” *She lifts an eyebrow.* “Shall we say you owe me a thousand more like it?”",
+            thought: "A crooked gold mark for a day I was happy. I'll paint a hundred more. A thousand. I'll run out of plank.",
+          },
+        ],
+      },
+      {
+        stage: 2,
+        wed: true,
+        title: "A Wife's Door",
+        scene:
+          "*Her door stands open, as it always does for you now, but tonight there is something new at the threshold: no lantern at all, dark or bright.* *She is lying across the bed in red gauze, chin in her hand.* “A courtesan's door needs a sign, husband. A wife's door doesn't.” *A slow, wicked hum.* “Come in and close it. Or don't. I'm not particular.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Close the door behind you",
+            prompt: "*You step inside and close the door behind you.*",
+            reply: "*She watches you cross the room with half-lidded eyes.* “Three things I'd like,” *she murmurs, drawing you down by your sash.* “Your mouth. Your hands. The whole night.” *A soft laugh against your throat.* “And for once in my life, I mean all three.” *The lamp goes out a long while later, and not by anyone's choice.*",
+            thought: "All three. Every one of them. I've never meant every word I said in bed before. I do now.",
+          },
+          {
+            tone: "charm",
+            label: "Leave the door open and dare her",
+            prompt: "*You leave the door open and lean in the frame.* I'm not particular either.",
+            reply: "*Her eyes glitter.* “Oh, you wretch.” *She rises, slow as smoke, crosses the room, and pulls you in by the collar.* *Behind you, her foot sends the door shut.* “I'm particular,” *she breathes.* “I've just decided.”",
+            thought: "He made me get up and close it myself. My choice. Always my choice. He knows exactly what he's doing.",
+          },
+          {
+            tone: "noble",
+            label: "Ask if she misses the lantern",
+            prompt: "Do you miss it? The lantern. Choosing when the door was closed.",
+            reply: "*She considers, rolling onto her back.* “I chose it once. That night. It was the first choice I ever made with that door.” *She holds out her hand.* “Now I choose every night, by leaving it open.” *A soft hum.* “It's a much better choice. Come and see.”",
+            thought: "He asked if I missed my own freedom. I don't need the lantern now. I've got something better than a sign.",
+          },
+        ],
+      },
+      {
+        stage: 3,
+        title: "A Secret Not for Sale",
+        scene:
+          "*She drops a heavy purse on your desk, unopened.* “A gentleman from the Upper Tribunal's friends offered me this, patron, for one detail of your sleeping habits.” *She examines her nails.* “I sent him back with directions to a very interesting bear cave.” *A hum.* “I thought you'd like to know what you're worth to them.”",
+        options: [
+          {
+            tone: "villain",
+            label: "Ask her to sell him a false one",
+            prompt: "Take his money next time. Sell him something false and very expensive to check.",
+            reply: "*Her eyes light up.* “Oh, my dear.” *She pockets the purse after all.* “I'll tell him you sleep with a sword under your pillow and talk in your sleep about a hidden vault beneath the Herb Terrace.” *She smiles.* “He'll dig for a month. I'll sell him a shovel.”",
+            thought: "He wants me to keep playing. Good. I've been missing the game. Now I play it for him.",
+          },
+          {
+            tone: "noble",
+            label: "Tell her you trust her more than any purse",
+            prompt: "I never doubted it. You've kept every secret of mine since the night I told you about the Script.",
+            reply: "*She goes still.* “That one most of all.” *She pushes the purse away.* “Do you know, I sold secrets for twenty years and never once kept one I could have sold?” *A soft laugh.* “Now I keep a whole cabinet of yours. It's the richest I've ever been.”",
+            thought: "A broker who keeps secrets. The trade would laugh. Let them. I've never been so rich.",
+          },
+          {
+            tone: "charm",
+            label: "Ask what she would have charged",
+            prompt: "Out of professional interest: what would you have charged for my sleeping habits?",
+            reply: "*She leans over the desk, very close.* “Your sleeping habits, my dear? You steal the quilt, you talk to someone called Heaven in an insulting tone, and you sleep with one hand on my hip.” *She taps your nose.* “Priceless. Not for sale. Ever.”",
+            thought: "I know how he sleeps. Nobody else alive knows. That's the most valuable secret I've ever held.",
+          },
+        ],
+      },
+      {
+        stage: 4,
+        title: "Somebody Poured First",
+        scene:
+          "*At the sect banquet you look up to find {other} filling your cup before Liu Qing can reach the jug. Liu Qing stops halfway across the hall, smiles beautifully, and sits down somewhere else.* *Later she finds you on the terrace.* “In this house, my dear, nobody pours for anyone without asking.” *A hum, a fraction too sharp.* “She didn't ask.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Admit you'd rather she'd poured",
+            prompt: "No, she didn't. And I'd rather it had been you.",
+            reply: "*The sharpness goes out of her shoulders.* “Would you.” *She takes the jug from the terrace table and fills your cup, very slowly.* “There.” *She sips from it herself, then hands it back.* “That's the one that counts. Shall we say the other one was a rehearsal?”",
+            thought: "Jealous over a cup of wine. Me. After everything. Still, he said it. That's the one that counts.",
+          },
+          {
+            tone: "charm",
+            label: "Tease her for being jealous",
+            prompt: "Liu Qing. Are you jealous over a wine jug?",
+            reply: "*She opens her mouth to deny it, and closes it.* “Three things,” *she says.* “I'm not jealous. I'm a little jealous. I'm very jealous.” *A rueful hum.* “Guess which one I mean.” *You guess the third. She laughs and kisses you, hard, by the balustrade.*",
+            thought: "He guessed right. Of course he did. It was the third. It's always been the third, with him.",
+          },
+          {
+            tone: "noble",
+            label: "Say she taught the house that rule",
+            prompt: "That rule's yours. She'll learn it. You learned it the hard way so everyone else could learn it easy.",
+            reply: "*She looks out over the dark valley.* “I did, didn't I.” *A slow breath.* “She meant it kindly. I know that.” *She lays her hand over yours on the balustrade.* “I'll tell her the rule myself, nicely. And then I'll pour for her, and ask first.”",
+            thought: "He made me be the woman who wrote the rule instead of the one sulking at it. Better woman. Harder work."
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 0,
+        title: "The Hour After",
+        scene:
+          "*Long after the launch, when the last guest has gone ashore and the women are asleep below, you find her alone on the deck of Freely Given, barefoot, a cup of plum wine in her hand.* “My favourite hour, patron. The candles low, the floor sticky.” *She holds out the cup.* “And for the first time, the floor is mine.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Sit with her and share the cup",
+            prompt: "*You sit down beside her on the deck and drink from the same cup.*",
+            reply: "*She leans against you and watches the dark water slide by.* “Do you know what I hear, my dear?” *A soft hum.* “Nothing. No one bargaining. No one weeping behind a screen. Just the river.” *She closes her eyes.* “I've never heard this boat be quiet before.”",
+            thought: "Silence on the Peony. Freely Given. My boat. Our boat. His shoulder. I could sleep here forever.",
+          },
+          {
+            tone: "charm",
+            label: "Offer to help clear the cups",
+            prompt: "Then the Sovereign will help clear the cups, as is traditional.",
+            reply: "*She laughs.* “Traditional since when?” *Since the first banquet you ever helped her clean, you tell her.* *She hands you a tray.* “Very well. But the forgotten hairpins are mine. One must have perks.” *She finds three, and a love poem, and reads it to you aloud.*",
+            thought: "He helped me clear up, again. Twenty-two years, nobody helped. Now it's a tradition. Ours.",
+          },
+          {
+            tone: "noble",
+            label: "Tell her nine-year-old Liu would be amazed",
+            prompt: "The girl who scratched those marks in the hold would never believe this.",
+            reply: "*She is quiet a long time.* “She would, actually.” *She looks down at the deck, where somewhere below the plank hangs on the wall.* “She believed someone would come. Every day, a mark. She was very stubborn.” *A soft smile.* “I'm rather proud of her.”",
+            thought: "I've never once been proud of that little girl. Tonight I am. He did that.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 3,
+        wed: true,
+        title: "A Note in His Sleeve",
+        scene:
+          "*At the morning council a warm folded note slides into your sleeve. You glance down. Elegant calligraphy: three lines about the river's news, and below them, two more lines describing in some detail what your wife intends to do with you after council.* *Across the table Liu Qing is listening to an elder with perfect, innocent attention.*",
+        options: [
+          {
+            tone: "charm",
+            label: "Read the river news aloud, very carefully",
+            prompt: "*You clear your throat and read the first three lines aloud, very carefully, and stop.*",
+            reply: "*Liu Qing's lips twitch.* “And the rest, my dear?” *The whole council waits.* *You tell them the rest is classified.* *She hums softly into her teacup.* *After council she catches you in the corridor.* “Classified,” *she murmurs, pulling you into an empty room.* “Let's declassify it.”",
+            thought: "Twenty years I've slipped notes into men's sleeves. He's the first who stopped at exactly the right line.",
+          },
+          {
+            tone: "intimate",
+            label: "Write a reply on the back and slide it over",
+            prompt: "*You turn the note over, write two lines of your own, and slide it back under the table.*",
+            reply: "*She reads it. Her cup stops halfway to her mouth.* *For the rest of council the most composed woman in the Nine Provinces cannot follow a single word an elder says, and is pink to the ears.* *She is waiting in your chambers before the bell has finished.* “You,” *she says,* “are a terrible influence.”",
+            thought: "He wrote back. In better calligraphy than I expected and worse intentions. I didn't hear one word of council. Worth it.",
+          },
+          {
+            tone: "noble",
+            label: "Act on the river news first",
+            prompt: "*You calmly raise the river news with the council and settle it, then fold the note into your robe.*",
+            reply: "*She watches you handle it with frank admiration.* *As the elders file out, she lingers.* “Business first,” *she says.* “I've always liked that about you.” *She steps close.* “Business is finished, husband.” *A soft hum.* “Shall we?”",
+            thought: "He did the work before the pleasure. Trust that, from a man. I do. Then the pleasure. Oh, the pleasure.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 7,
+        title: "No, Thank You",
+        scene:
+          "*A rich river merchant has written to you, outraged: a woman on Freely Given refused to sit with him, and he wants the Sovereign's justice.* *Liu Qing reads the letter over your shoulder, delighted.* “It was Jin, my dear. He pinched. She poured his tea in his lap and said, ‘No, thank you.’” *A hum.* “How shall we reply?”",
+        options: [
+          {
+            tone: "villain",
+            label: "Reply with a bill for the tea",
+            prompt: "Send him a bill. For the tea, the cup, and Jin's time.",
+            reply: "*She laughs until she has to hold on to the desk.* “Itemised?” *Itemised, you tell her.* *She sits on the edge of your desk and drafts it with you, in her best calligraphy, line by vicious line.* “I'll deliver it myself,” *she says,* “to his wife.”",
+            thought: "The Sovereign of Cloudpeak billed a merchant for a pinch. I'll have this framed beside the plank.",
+          },
+          {
+            tone: "noble",
+            label: "Reply that the boat's rules are the boat's",
+            prompt: "Tell him the boat belongs to its women. Their rules. Their no. My justice agrees with hers.",
+            reply: "*She watches you write it, very quietly.* “My justice agrees with hers.” *She reads it twice.* “Do you know what that will mean, along the whole river, when it gets about?” *She kisses the top of your head.* “It will mean that no is a word that holds.”",
+            thought: "He put the Sovereign's seal under a girl's no. Every boat on the Crimson will hear of it by the new moon.",
+          },
+          {
+            tone: "charm",
+            label: "Ask to go and congratulate Jin",
+            prompt: "Never mind him. Let's go and congratulate Jin.",
+            reply: "*Her eyes shine.* “Oh, she'll die of embarrassment.” *She takes your arm.* “Let's.” *Jin very nearly does die, then hugs you, then hugs Liu Qing, then pours you both tea and only spills half of it.* “Practice,” *Liu Qing tells her fondly.* “On the right people.”",
+            thought: "He went to praise her before he went to answer him. That's the order of things. That's the whole lesson.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 14,
+        wed: true,
+        title: "Nothing Hanging at the Door",
+        scene:
+          "*You wake on the boat, in the cabin she keeps aboard, with the river slapping softly at the hull. Liu Qing is lying with her head on your chest, tracing idle characters on your skin with one fingertip.* “Guess what I'm writing, husband.” *A lazy hum.* “Three guesses. I'll only mean one.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Guess your name",
+            prompt: "My name.",
+            reply: "*She smiles against your chest.* “Close.” *She traces it again, slower, so you can feel each stroke.* “Mine. Next to yours.” *She stretches, warm and unhurried.* “I learned to write it late, my dear. I've been practising ever since. It's never looked so well as it does on you.”",
+            thought: "My own name, on my husband's skin, on my own boat. Twenty-two years ago I couldn't have dreamed a single piece of it.",
+          },
+          {
+            tone: "charm",
+            label: "Guess something indecent",
+            prompt: "Something extremely indecent that you'll make me read aloud at council.",
+            reply: "*She laughs, low and pleased.* “You know me too well.” *Her finger keeps moving, slowly lower.* “But no. This one is only for reading here.” *She lifts her head and looks at you.* “Shall we say I'll teach you to read it? It's a long lesson.”",
+            thought: "He guessed wrong on purpose so I'd have to show him. I'm going to marry this man again every morning.",
+          },
+          {
+            tone: "noble",
+            label: "Guess ‘free’",
+            prompt: "Free.",
+            reply: "*Her finger stops.* *For a long moment she says nothing.* “How did you know?” *You tell her she writes it everywhere: on the charter, on the plank, on the boat's prow.* *She traces it again, over your heart.* “Free,” *she whispers.* “And here, by choice. Both at once. I didn't know you could be.”",
+            thought: "He read the one word I'm always writing. He always reads me. I used to hate being read. Now I'm an open book on his chest.",
+          },
+        ],
+      },
+    ],
+    notes: [
+      { stage: 0, text: "*A warm folded note slipped into your sleeve:* “Item nine, the Peony. Reserve: insulting. Bidders: two. One of them is me, my dear. The other sweats.”", thought: "He'll pay whatever I ask. I'm going to ask very little, and win anyway. That's the art." },
+      { stage: 0, text: "“I've walked down to that dock four times this week and not gone aboard. Shall we say I'm working up to it?”", thought: "I can walk into a room of armed envoys smiling. One old boat, and my knees forget their job." },
+      { stage: 1, text: "“Aunt Bao is still cooking on the Peony. She remembered I hate ginger. Twenty-two years, and she remembered.”", thought: "Somebody kept something of me all that time. A dislike of ginger. I could weep. I did." },
+      { stage: 1, text: "“The women asked what the shares will cost them. I said nothing, and a signature. They didn't believe me. Neither would I have, at nine.”", thought: "They'll believe it when the paper's in the fire. I'll strike the match myself." },
+      { stage: 2, text: "“New planks in. She smells of cedar instead of old perfume. I stood in the hold and simply breathed for a quarter of an hour.”", thought: "The hold used to smell of fear and cheap scent. Now it smells of a forest. Small miracles are my favourite kind." },
+      { stage: 2, text: "“I kept one rotten plank, my dear. Don't ask. Actually, do ask. I'd like to tell you about it.”", thought: "I've never asked anyone to ask me something. He'll ask tonight. I'll tell him all thousand days." },
+      { stage: 3, text: "“Eleven names, written by eleven hands. Some of them wobble. They're the most beautiful characters in the Nine Provinces.”", thought: "I watched them sign and remembered my tutor's face when I first wrote mine. I'd paid him in a duke's secret. Worth it." },
+      { stage: 3, text: "“Little Jin has written her name eighty times on the back of a menu. Aunt Bao is furious. I've framed the menu.”", thought: "Eighty times. I did a hundred and twelve, my first night. Don't tell her she has competition." },
+      { stage: 4, text: "“A guest tried to buy Jin's evening outright. She said no. He tried me. I said no louder. We're having a lovely week.”", thought: "No, said aloud on that boat, twice in a night, and nobody sold for it. The river's changing." },
+      { stage: 4, text: "“We have our first regulars: three old boatmen who come for the tea and stay for the arguments. Nobody owns anybody. It's chaos. I adore it.”", thought: "Chaos is what freedom sounds like before everyone learns the tune. I'll teach it to them." },
+      { stage: 5, text: "“Freely Given made her first profit today, split twelve ways. My share bought one jar of plum wine. I'm saving it for you.”", thought: "The smallest sum I've ever earned. The only money I've ever been proud of." },
+      { stage: 5, text: "“I slept aboard last night, in the hold, where I slept at nine. I slept beautifully. I wanted you to know.”", thought: "No marks on the plank this time. Nothing to count. Just morning, and the river, and a note to him." },
+    ],
+  },
 };

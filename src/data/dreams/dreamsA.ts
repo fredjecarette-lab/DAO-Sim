@@ -449,4 +449,896 @@ export const DREAMS_A: Record<string, Dream> = {
       },
     ],
   },
+  // ===================================================================================
+  // YE WAN'ER: a company of the women Heaven wrote as cautionary tales
+  // ===================================================================================
+  waner: {
+    title: "A Company of Wicked Women",
+    goal: "She dreams of finding every woman Heaven wrote as a cautionary tale and giving each of them a better part than the one she was cast in.",
+    opening:
+      "*Wan'er arrives at your desk at midnight with her fan closed and a list unrolled across your papers, long enough to spill onto the floor.* “I've been thinking, which you know is dangerous~” *She taps the first name.* “A courtesan on the Qingyun river boats, written as a fox-demon so some passing hero can exorcise her and feel holy. A marquis's daughter written to cancel her engagement and be slapped for it in front of the whole hall. A junior sister written to be jealous, frame the heroine, and be expelled in the rain.” *Her voice goes quiet, the dangerous quiet.* “Heaven writes us by the dozen, {name}. Cheap villainesses. One scene and a moral.” *She leans across the list, close enough to smell of plum wine.* “You can see their threads. I can see what they could be. I want a company of wicked women, darling. Not saved. Saving is dull. Recast.”",
+    steps: [
+      {
+        title: "The Fox on the River Boat",
+        ask: "“A courtesan's contract costs more than any hero ever pays. Buy hers, darling, and I'll do the rest beautifully~”",
+        need: { kind: "stones" },
+        scene:
+          "*The madam of the Velvet Lantern boat counts your stones twice, and Wan'er lets her, smiling the smile that makes merchants check their purses.* *The courtesan they call Lantern is nineteen, with painted fox-eyes and a laugh like a dropped cup. Your Fate Sight shows her thread black and very short.* “You've been cast as a fox-demon, sweetling,” *Wan'er tells her, perched on the table.* “Next spring a righteous young Daoist will come aboard, expose you, burn you with a talisman, and write a very bad poem about it.” *Lantern stares at her, then at you.* “...Then I'd like a better poem.” *Wan'er's fan stops.* *She takes the contract from the madam, holds it over the river lamp, and lets Lantern watch it burn.* *Afterwards, on the dark jetty, she is quiet for a long time.* “Did you see her face when it caught? That's the face I made the night you told me about my page.” *She hooks her arm through yours.* “I wanted to see it from the outside. It's even better than I remembered~”",
+      },
+      {
+        title: "A Purse of Her Own",
+        ask: "“Rare finds for their hems, darling. A woman with her own treasure is never anyone's lesson again.”",
+        need: { kind: "materials", category: "Treasure" },
+        scene:
+          "*You find Wan'er by lamplight in the east courtyard with three new robes across her knees, sewing your rare finds into the hems one by one, a needle between her teeth.* “Every girl in my company gets a hem like this. Sewn in. No pocket to pick, no chest a husband can lock.” *She knots a thread and bites it off.* “My mother was a marquis's favourite for nine years. When he tired of her, she owned exactly one hairpin. She sold it for my winter coat.” *She says it lightly, the way she says everything that matters.* “I swore no one would ever be able to put me out of a house with nothing in my hands.” *She shakes out the finished robe; it hangs heavy and perfect, and no one would ever guess.* “So. A purse she wears. If she leaves, it leaves with her.” *She glances up at you, and the fan is nowhere in sight.* “You never asked what it was for. You just brought them. Do you know how rare that is, my saint?” *She pricks her finger, swears beautifully, and lets you kiss it better.*",
+      },
+      {
+        title: "A House With Many Doors",
+        ask: "“My company needs locked doors, hidden stairs and one very good mirror. Raise the Shadow Hall for us, my saint~”",
+        need: { kind: "building", id: "shadow_hall" },
+        scene:
+          "*The new wing of the Shadow Hall has fourteen doors, and Wan'er has a rule about them.* “No room in my house has only one way out. A woman should never be cornered where she sleeps.” *In the long rehearsal room with the very good mirror, her company is learning to refuse a hero.* *The fox courtesan practises saying ‘No, thank you, I have read your poem’ until it sounds like a door closing. The junior sister, a sullen girl called Fen, practises tearing up a forged letter with a smile instead of tears.* *Then Wan'er claps her hands.* “Now, with a real villain. Darling, you're the hero. Be insufferable.” *You give them a hero: radiant, earnest, certain of his destiny.* *Fen refuses you so coldly that a guard outside drops his spear.* *Wan'er laughs until she has to hold the doorframe.* “Oh, you were awful. Perfectly awful.” *She lowers her voice for you alone.* “Look at them. Last month they were footnotes. Now they're arguing about their blocking.” *A pause, very soft.* “This is the best thing I've ever stolen.”",
+      },
+      {
+        title: "The Engagement That Wasn't Cancelled",
+        ask: "“A proud girl is written to be slapped by a boy Heaven loves. Grow strong enough that Heaven blinks first, darling.”",
+        need: { kind: "realm" },
+        scene:
+          "*The betrothal hall of the Qiao family is packed for the scene the Script has promised: the proud Miss Qiao will cancel her engagement to a ‘useless’ young master, and he will reveal his hidden strength and humiliate her before all her kin.* *The boy arrives on cue, glowing with borrowed luck. Then he feels you, standing quietly behind Miss Qiao's chair, and the glow stutters like a candle in a draught. Your new realm sits on the hall like weather.* *Miss Qiao rises before he can speak.* “Young Master, I release you, with my family's warmest wishes for your future.” *She returns his token wrapped in silk.* “I'm told you're destined for greatness. I'd hate to stand in its way.” *His speech, the one Heaven wrote for him, has nobody left to land on. He stands there holding it like a dropped tray.* *From the gallery comes slow, delighted applause: one pair of hands, then a whole row of masked women.* *Wan'er finds you outside afterwards and takes your face in both hands.* “He looked at you, and his luck flinched. I felt it in my teeth.” *She kisses you hard.* “Do that again sometime. For me~”",
+      },
+      {
+        title: "Opening Night Nerves",
+        ask: "“Tomorrow my company chooses their own names. Stay with me tonight. I'm not nervous. Stay anyway.”",
+        need: { kind: "time" },
+        scene:
+          "*You find her on the roof of the Shadow Hall after midnight, without her fan, without the purr, knees drawn up under crimson silk.* “I'm not nervous,” *she says at once.* “Directors don't get nervous. They get thoughtful.” *You sit beside her. The tiles are cold. She leans into you by a degree, then another.* “Tomorrow they stand up one by one and say who they've chosen to be. Not the name Heaven gave them. Not the name I'd give them.” *She picks at a thread.* “What if they don't need me after? A good director makes herself unnecessary. I've always hated that rule.” *You stay. You say very little. Somewhere near the fourth watch she falls asleep against your shoulder, and wakes at dawn with the imprint of your collar on her cheek.* *She looks out at the courtyard, where the company's masks are laid out in rows for the evening.* “If they don't need me,” *she says slowly,* “then I did it right.” *A small, wicked smile returns.* “And I'll still have the best seat in the house. Next to you. Don't move, I'm comfortable~”",
+      },
+    ],
+    celebration: {
+      title: "The Company Takes a Bow",
+      scene:
+        "*The courtyard of the Shadow Hall is hung with crimson lanterns, and every elder of Cloudpeak who was invited has come, mostly to make sure nothing catches fire.* *Twelve women in masks stand in a line on the little stage, the river breeze tugging at hems heavy with treasure.* *One by one they step forward, drop their masks, and say the name they have chosen and the part they mean to play.* *The fox courtesan has bought her own boat and calls herself Mistress Lantern, and she will be the one who writes the poems now.* *Miss Qiao keeps her father's ledgers, and three suitors have already learned to fear her abacus.* *Fen, who was written to be expelled in the rain, has chosen the name Rain, and forges seals so well that the sect's archivist has asked to be her student.* *When the last mask falls, the company does not bow to the elders. They turn, all twelve of them, and bow to Wan'er.* *And then they applaud her.* *Wan'er, who has sat in a hundred audiences and judged every one of them, stands frozen at the side of the stage with her fan half open, as if someone has struck her.* *Nobody has ever clapped for her. Not her father. Not his house. Not Heaven, which wrote her one scene and a sword.* *She turns to you, eyes very bright, and says in the quiet, dangerous voice:* “Don't you dare look at me like that.” *Then she seizes your sleeve and drags you up onto the stage beside her.* “The villain takes a bow with his leading lady,” *she announces to the courtyard,* “or nobody goes home.” *You bow together, and the company roars.* *Later, much later, she will tell you it was the best review she has ever received. Right now she only holds your hand very tightly and does not let go.*",
+      glyph: "戲",
+      boon: "gather",
+      boonLabel: "Her company's light fingers",
+      painting:
+        "Ye Wan'er in crimson silk on a lantern-lit stage in the Shadow Hall courtyard, frozen with her fan half open as twelve unmasked women bow and applaud her, the Sovereign at her side.",
+    },
+    beats: [
+      {
+        stage: 0,
+        title: "Casting Notes",
+        scene:
+          "*Wan'er is lying across your bed on her stomach, the list spread in front of her, chewing the end of a brush.* “Rate them for me, darling. Whose page is the most insulting? The fox, the fiancée or the jealous little sister?” *She kicks her heels idly.* “Be honest. I'm deciding whom to steal first.”",
+        options: [
+          {
+            tone: "villain",
+            label: "The fiancée: Heaven humiliates her for having taste",
+            prompt: "The fiancée. Heaven punishes her for refusing a boy who looked useless. Her only crime was having eyes.",
+            reply:
+              "*She rolls onto her back, delighted.* “Yes! Punished for good judgement. It's practically a crime against criticism.” *She circles the name twice.* “I'll save her for when you're stronger. Her scene needs a villain behind her chair.”",
+            thought: "He picked the one I'd have picked, for the reason I'd have picked it. I hate how much I like that.",
+          },
+          {
+            tone: "noble",
+            label: "The fox: she's the closest to the blade",
+            prompt: "The fox. Her scene comes first, next spring. Start where the blade falls soonest.",
+            reply:
+              "*She sits up, and the play goes out of her face for a moment.* “Closest to the blade.” *She looks at the name.* “That's very sensible, my saint. Annoyingly kind.” *She rolls the list up.* “Fine. The fox first. But I'll make it stylish.”",
+            thought: "He thinks in deadlines and blades. I think in costumes. Between us we might actually save someone. Recast. I mean recast.",
+          },
+          {
+            tone: "charm",
+            label: "Say the worst page was hers, and look how that went",
+            prompt: "The worst page was yours. Look what happened to it.",
+            reply:
+              "*She goes still, then laughs low in her throat.* “Flatterer.” *She pulls you down onto the bed by your sash, list crumpling under you both.* “It's true, though. Mine was the worst. And I tore it out with my teeth~”",
+            thought: "He reminded me I'm the proof. Every girl on this list is going to look at me and see it can be done.",
+          },
+        ],
+      },
+      {
+        stage: 1,
+        title: "The Fox Asked About You",
+        scene:
+          "*Wan'er drapes herself over the back of your chair and steals your tea.* “Lantern asked me today whether the Sovereign of Cloudpeak is truly a villain.” *She sips.* “I told her you're the worst one alive. I said it with enormous pride. I thought you'd want to know~”",
+        options: [
+          {
+            tone: "charm",
+            label: "Ask what else she said about you",
+            prompt: "And what else did you tell her? You never stop at one line.",
+            reply:
+              "*She hums, considering.* “That you're patient, terrifying and very good with your hands.” *A sly look.* “She asked which hands. I said both. She went quite pink. I've ruined her already, darling. Isn't it wonderful?”",
+            thought: "I bragged about him to a courtesan for an hour. I've become one of those women. I don't care at all.",
+          },
+          {
+            tone: "villain",
+            label: "Correct her: tell the fox you're worse than that",
+            prompt: "Tell her she was misinformed. I'm considerably worse.",
+            reply:
+              "*She shivers theatrically, delighted.* “Oh, don't. I'll have to sit down.” *She slides into your lap instead of the chair.* “I'll tell her. She'll be terrified. Then she'll see you carry my sewing basket and won't know what to believe.”",
+            thought: "Worse than the worst alive. He said it with a straight face. I'm going to repeat it to everyone I meet.",
+          },
+          {
+            tone: "intimate",
+            label: "Ask what she wanted to say instead",
+            prompt: "And what did you want to tell her, before you chose the funny answer?",
+            reply:
+              "*She is quiet for a moment, cup halfway to her lips.* “That you're the only man who ever told me the truth for free.” *She sets the cup down.* “I didn't say that one. It's mine. I don't share it with the company.”",
+            thought: "He always hears the line I cut. Every time. I've stopped trying to cut them.",
+          },
+        ],
+      },
+      {
+        stage: 2,
+        title: "Eleven Pricked Fingers",
+        scene:
+          "*Wan'er is sucking her finger and glaring at a hem.* “I have poisoned men with a hairpin, darling. I have forged a marquis's seal blindfolded. And this needle,” *she holds it up,* “has drawn blood eleven times. It's personal now.”",
+        options: [
+          {
+            tone: "noble",
+            label: "Thread the needle for her and hold the hem",
+            prompt: "*You sit, take the hem across your knees, and thread the needle for her.* I'll hold. You sew.",
+            reply:
+              "*She looks at the Sovereign of Cloudpeak holding a hem like a maid, and something in her face goes soft and unguarded.* “...Don't tell anyone,” *she says, sewing.* “Not that you held it. That I liked watching you hold it.”",
+            thought: "He held the hem steady for an hour and asked nothing. My mother sewed alone. I wish she could have seen this.",
+          },
+          {
+            tone: "charm",
+            label: "Suggest the needle is a rival enchantress",
+            prompt: "Clearly the needle is a rival. Small, sharp, and keeps getting under your skin. You two have a lot in common.",
+            reply:
+              "*She points the needle at you.* “Careful, my saint. I know where your soft spots are.” *She jabs the hem with renewed malice and, for once, hits it.* “There. Defeated. Villainess, one. Needle, eleven. I'm catching up~”",
+            thought: "He made it a duel and I won the twelfth round. I'll never admit he did that on purpose.",
+          },
+          {
+            tone: "intimate",
+            label: "Kiss each pricked fingertip",
+            prompt: "*You take her hand and kiss each pricked fingertip in turn, slowly.*",
+            reply:
+              "*By the fourth finger she has stopped pretending to be annoyed.* “That's only eight, darling. I said eleven.” *She offers the other hand.* “I've been very brave. I'll need the rest. And possibly a lie-down.”",
+            thought: "Eleven wounds, eleven kisses, and the hem never got finished. I'll prick myself on purpose tomorrow.",
+          },
+        ],
+      },
+      {
+        stage: 2,
+        title: "A Hand on His Sleeve",
+        scene:
+          "*At dinner {other} laid a hand on your sleeve while she laughed. Wan'er watched it with a smile that made a servant drop a tray.* *Now she is sitting on your desk, swinging one foot.* “I'm not jealous, darling. I'm reviewing. Her performance was adequate. The hand lingered half a beat too long. A director notices these things~”",
+        options: [
+          {
+            tone: "charm",
+            label: "Ask for the full review",
+            prompt: "Go on. The full review. Don't spare her.",
+            reply:
+              "*She brightens dangerously.* “Act one: competent. Act two: the sleeve. Amateurish. Act three: she'll find a plum blossom on her pillow and wonder all week whether it's poisoned.” *She leans down and kisses you.* “It won't be. Probably. I'm in a good mood~”",
+            thought: "He asked for the review instead of telling me to stop. That's why I'll leave the blossom unpoisoned. Mostly.",
+          },
+          {
+            tone: "intimate",
+            label: "Put her hand on your sleeve, and keep it there",
+            prompt: "*You take her hand and lay it on your sleeve, and cover it with your own.*",
+            reply:
+              "*The swinging foot stops.* “Oh, that's unfair.” *She doesn't move her hand.* “You're supposed to argue so I can win.” *A long breath, and the smile turns real.* “Fine. Recast. She's an extra. I'm the lead. Keep holding it.”",
+            thought: "One touch and the knife in my sleeve went back to sleep. He knows exactly which scene to rewrite.",
+          },
+          {
+            tone: "noble",
+            label: "Tell her she has nothing to fear from anyone",
+            prompt: "You saw through me on the first night when no one else did. Nobody gets to take that seat.",
+            reply:
+              "*She looks at you for a long moment, very quiet.* “The front row,” *she says.* “Mine.” *She slides off the desk into your lap.* “Good. Then I'll be gracious. I'll even compliment her shoes tomorrow. Watch me be gracious, darling. It'll be terrifying.”",
+            thought: "The first night on the wall. He remembers it the way I do. Let her touch his sleeve. She'll never have the wall.",
+          },
+        ],
+      },
+      {
+        stage: 3,
+        wed: true,
+        title: "Rehearsal for Two",
+        scene:
+          "*In your chamber Wan'er has pushed the furniture against the walls and set one lamp on the floor like footlights.* “The company needs to see refusal done properly. So I'm rehearsing.” *She hands you a paper sword.* “You're the righteous hero who's come to slay the seductress. I'm the seductress. Try to slay me, husband. Badly.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Play the hero, and lose beautifully",
+            prompt: "*You raise the paper sword, declaim a terrible heroic line, and let her disarm you with one finger.*",
+            reply:
+              "*The sword flutters to the floor. She walks you backwards to the bed, one step per word.* “The hero. Hesitates. Fatally.” *She pushes you down and straddles you, unbinding her sash.* “And this is the part where the seductress refuses to die on schedule~” *The lamp on the floor is kicked over somewhere in act two.*",
+            thought: "I've rehearsed this scene in my head since I was fifteen. It never once ended with me laughing into my husband's mouth.",
+          },
+          {
+            tone: "villain",
+            label: "Refuse the role and play the villain instead",
+            prompt: "*You drop the paper sword.* No. I'll play what I am. You play the woman who chose him.",
+            reply:
+              "*Her breath catches.* “Oh, that's a much better script.” *She steps into your arms, and her voice drops to the quiet that sends elders home.* “The villain, and the woman who chose him on the first night.” *She kisses you slowly.* “No rehearsal needed. We've been performing it for years.”",
+            thought: "He rewrote my rehearsal in one line. Again. I'm going to marry him again just to make the point.",
+          },
+          {
+            tone: "charm",
+            label: "Overact the hero so badly she can't go on",
+            prompt: "*You clutch your chest and denounce her in the most pompous voice you own.* Demoness! Heaven itself has sent me!",
+            reply:
+              "*She lasts three lines before she collapses on the bed in helpless laughter.* “Stop! Stop, you're too good at it! That's exactly how they sound!” *She wipes her eyes.* “I'm stealing all of it for the company. Do it again. Slower. I need to take notes.”",
+            thought: "My husband does a perfect insufferable hero. I'm going to make him perform it at every wedding we attend.",
+          },
+        ],
+      },
+      {
+        stage: 4,
+        title: "She Wanted to Ruin Him",
+        scene:
+          "*Wan'er paces your study, fan snapping open and shut.* “He walked out of that hall with his pride bruised and his destiny intact. That's not an ending, it's an intermission.” *She stops.* “Let me finish him, darling. Something slow and elegant. He was going to slap that girl in front of her grandmother.”",
+        options: [
+          {
+            tone: "noble",
+            label: "Tell her the girl's victory is cleaner without it",
+            prompt: "If you ruin him, the story becomes about him again. Leave him bruised. Let the night belong to her.",
+            reply:
+              "*She stops pacing and glares at you.* “That's annoyingly correct.” *The fan closes.* “If I ruin him, the gossips talk about the boy. If I don't, they talk about the girl who made a hero look foolish with one sentence.” *She sighs.* “Fine. Her night. But I'm writing down his name.”",
+            thought: "He was right, and I was cross for a whole cup of wine. Then I wasn't. That's new. I used to stay cross for years.",
+          },
+          {
+            tone: "villain",
+            label: "Allow it, tastefully: one small ruin",
+            prompt: "One small ruin. Something he'll never trace. Then he goes back to being a footnote.",
+            reply:
+              "*Her smile could cut glass.* “One small ruin. Tasteful.” *She considers.* “His tailor will discover he owes three times what he thinks. Nothing more. He'll spend a season in ugly robes.” *She kisses your cheek.* “You understand me so well it's indecent~”",
+            thought: "He gave me a little blood instead of none. That's how I know he's mine and not a saint.",
+          },
+          {
+            tone: "charm",
+            label: "Suggest a crueller fate: leave him wondering",
+            prompt: "Crueller to do nothing. He'll spend his whole life wondering why Heaven's favourite scene went wrong.",
+            reply:
+              "*She stops dead, and slowly begins to smile.* “Oh. Oh, that's vicious.” *She sinks into the chair opposite you.* “Every night, staring at the ceiling, replaying it. And nobody to blame.” *She sighs happily.* “Fine. You win. That's the best revenge I've ever been talked out of.”",
+            thought: "He talked me out of it by making it worse. I married a poet of cruelty. I'll sleep well tonight.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 0,
+        title: "Among the Dropped Masks",
+        scene:
+          "*Long after the lanterns have burned down you find her alone on the little stage, sitting among the dropped masks, picking one up and turning it over in her hands.* “Twelve women clapped for me tonight,” *she says, without looking up.* “I didn't know what to do with my face. I've had a face for everything, darling. Not for that.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Sit beside her and say nothing",
+            prompt: "*You sit down on the edge of the stage beside her, close, and wait.*",
+            reply:
+              "*After a while she sets the mask aside and leans into you.* “My father never clapped. Not once. I was the most entertaining child in the house and he never once clapped.” *Her voice is very small.* “Twelve of them. All at once. I think I'll be hearing it for years.”",
+            thought: "I told him about my father on the stage, among the masks. It didn't hurt the way it used to. It just sounded old.",
+          },
+          {
+            tone: "charm",
+            label: "Applaud her, slowly, alone",
+            prompt: "*You stand, step off the stage into the empty courtyard, and applaud her. Slowly. Alone.*",
+            reply:
+              "*She stares at you, then laughs, then has to hide her face behind the mask she was holding.* “You absurd man.” *She peeks over it.* “Encore,” *she says, unsteadily.* “I didn't get to enjoy it properly the first time. I was too busy panicking.”",
+            thought: "An audience of one, in an empty courtyard. The only review I ever wanted, given twice.",
+          },
+          {
+            tone: "noble",
+            label: "Tell her it was earned, not given",
+            prompt: "That wasn't flattery. You gave twelve women a second act. They paid you in the only coin you'd accept.",
+            reply:
+              "*She turns the mask over again.* “Earned.” *The word sounds strange in her mouth.* “Everything I ever had, I stole or charmed out of someone.” *She sets the mask down, face up.* “This one I earned. I think I'll keep it on the wall.”",
+            thought: "Earned. Nobody's ever used that word about me. I'll have it engraved on something. Something sharp.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 3,
+        title: "Fan Lessons",
+        scene:
+          "*In the rehearsal room six women are learning how to use a fan, and you have been volunteered as the target.* “Flick, snap, and the eyes do the rest,” *Wan'er instructs, circling.* “A fan is a curtain. Open it to reveal. Close it to dismiss.” *She smiles at you sweetly.* “Stand still, darling. They need to practise dismissing a Sovereign.”",
+        options: [
+          {
+            tone: "charm",
+            label: "Refuse to be dismissed by any of them",
+            prompt: "*You smile pleasantly through every snap of every fan and stay exactly where you are.*",
+            reply:
+              "*By the sixth failed dismissal the women are giggling helplessly.* “You see the problem,” *Wan'er sighs.* “Some men can't be dismissed. You simply have to keep them.” *She snaps her own fan shut under your chin.* “Lesson over. Out, all of you~”",
+            thought: "Six fans and he didn't blink. Then he blinked for mine. They all saw. Good. Let them learn what the lead looks like.",
+          },
+          {
+            tone: "noble",
+            label: "Teach them how to read a man who can't be dismissed",
+            prompt: "When the fan doesn't work, watch his feet. A man who means harm shifts his weight before he speaks.",
+            reply:
+              "*The room goes silent. Six women look at your feet, then at Wan'er.* “Well,” *she says, eyes shining,* “the villain has notes.” *She steps aside and gives you the floor.* “Go on, darling. Teach them something useful. I'll stand here and be insufferably proud.”",
+            thought: "He taught my girls how to see a knife coming. That's not a lesson. That's a gift I'll never be able to repay.",
+          },
+          {
+            tone: "villain",
+            label: "Steal a fan and dismiss Wan'er instead",
+            prompt: "*You pluck the nearest fan from a startled hand, snap it open, and dismiss Wan'er with one perfect flick.*",
+            reply:
+              "*The room gasps. Wan'er's eyebrows rise slowly.* “Oh, you wretch.” *She does not leave. She walks straight into your space and takes the fan from your hand.* “That,” *she tells her company, without looking away from you,* “is how it's done. Notes, everyone. Notes.”",
+            thought: "He dismissed me in front of my own company, perfectly. I've never been more insulted or more attracted. Same thing, really.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 7,
+        wed: true,
+        title: "Breakfast, Possibly Poisoned",
+        scene:
+          "*You wake to Wan'er sitting on the edge of the bed in nothing but your outer robe, holding a breakfast tray with great ceremony.* “Congee, plum wine, and a spiced egg,” *she announces.* “One of them is poisoned. A wife has to keep her husband interested~”",
+        options: [
+          {
+            tone: "villain",
+            label: "Eat all three without hesitation",
+            prompt: "*You eat the egg, drink the wine and finish the congee, holding her gaze the whole time.*",
+            reply:
+              "*She watches every spoonful with growing delight.* “Not even a flutter. Not even a sniff.” *She sets the tray on the floor and climbs into your lap.* “None of them were poisoned, of course. I just wanted to watch you trust me.” *She kisses the plum wine off your mouth.* “Delicious~”",
+            thought: "He ate it all without a glance. A villain trusting a villainess with his breakfast. That's the most romantic thing in the Nine Provinces.",
+          },
+          {
+            tone: "charm",
+            label: "Insist she taste each one first",
+            prompt: "A loyal wife tastes the food first. All three. I'll wait.",
+            reply:
+              "*She narrows her eyes, then takes a sip of wine, a bite of egg, a spoon of congee, very slowly, making a performance of each.* “Satisfied?” *She leans in.* “If one was poisoned, we'll die together. Very romantic. Now feed me the rest, husband. I've earned it.”",
+            thought: "He made me taste my own breakfast like a court food-taster. I've never enjoyed being suspected so much.",
+          },
+          {
+            tone: "intimate",
+            label: "Set the tray aside; breakfast can wait",
+            prompt: "*You take the tray from her hands and set it on the floor.* Breakfast can wait.",
+            reply:
+              "*Her smile turns slow.* “The congee will go cold.” *She lets the robe slide off one shoulder.* “I suppose I'll have to make another one.” *She pulls the quilt over both your heads.* “Possibly poisoned. You'll never know~”",
+            thought: "Cold congee and a warm husband. The best breakfast I've ever ruined.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 14,
+        title: "Letters From the Company",
+        scene:
+          "*Wan'er is reading letters on your desk with elaborate boredom: one from a river boat, one in a ledger-keeper's tidy hand, one with a seal forged so perfectly it is clearly a joke.* “They write to me every week, darling. About nothing. The weather. Their suitors. Whether plum wine goes with fish.” *She is holding the letters very carefully, as if they might break.* “Like I'm somebody's... I don't even know the word.”",
+        options: [
+          {
+            tone: "noble",
+            label: "Give her the word: elder sister",
+            prompt: "Elder sister. That's the word. You've become someone's elder sister. Twelve someones.",
+            reply:
+              "*She opens her mouth to mock it, and can't.* “Elder sister.” *She looks down at the letters.* “In my father's house there were a hundred of us, and not one ever wrote to another.” *She folds them carefully into her sleeve.* “I'll answer all of them. Tonight. Don't wait up. Wait up.”",
+            thought: "Elder sister. I'll pretend I hate it. I'll write it on every letter until the ink runs out.",
+          },
+          {
+            tone: "charm",
+            label: "Suggest ‘patroness of the arts’",
+            prompt: "Patroness of the arts. Very grand. They'll carve you over a theatre door one day.",
+            reply:
+              "*She preens.* “Patroness. Yes. That's much more dignified than whatever I was feeling.” *She taps the forged seal.* “Rain wants my opinion on her new forgery. I'll tell her it's adequate.” *She smiles to herself.* “It's magnificent. I'll tell her that in a year.”",
+            thought: "He gave me a grand word to hide behind. I'll use it in public. The other word is for when I'm alone with the letters.",
+          },
+          {
+            tone: "villain",
+            label: "Point out she's now responsible for twelve women",
+            prompt: "Do you realise what you've done? Twelve women who'll write to you until you're old. You're responsible now. Forever.",
+            reply:
+              "*She stares at you in genuine horror, then laughs until she has to lean on the desk.* “Responsible. Me.” *She wipes her eyes.* “You did this on purpose. You let me collect them knowing they'd collect me back.” *She kisses you hard.* “Villain. I'll make you answer half.”",
+            thought: "Responsible for twelve women forever. The cruellest trap anyone ever set for me, and I walked in smiling.",
+          },
+        ],
+      },
+    ],
+    notes: [
+      {
+        stage: 0,
+        text: "I've crossed three names off the list and added five. Heaven writes faster than I can steal, darling~",
+        thought: "Five new girls with one scene each. Heaven is a hack. I've never had so much material.",
+      },
+      {
+        stage: 0,
+        text: "If you see a black thread on a woman with a sharp tongue, tell me first. Before any hero gets near her.",
+        thought: "He'll tell me. He always tells me. That still surprises me every time.",
+      },
+      {
+        stage: 1,
+        text: "Lantern burned the madam's ledger as well. I didn't tell her to. I may cry. I won't.",
+        thought: "She took the match out of my hand and lit the second one herself. That's the whole play, right there.",
+      },
+      {
+        stage: 1,
+        text: "The fox asked what she owes me. I said ‘a better ending than mine was going to be’. She said that isn't a price. It is.",
+        thought: "It's the only price I've ever charged that I'd pay myself.",
+      },
+      {
+        stage: 2,
+        text: "I've pricked my finger again. Do not send a physician, my saint. Send yourself.",
+        thought: "He'll come. He'll pretend it's about the finger. We both know it isn't.",
+      },
+      {
+        stage: 2,
+        text: "Fen forged my handwriting perfectly on her first try. I'm so proud I could poison someone.",
+        thought: "I won't poison anyone. I'll buy her a better brush. Same feeling.",
+      },
+      {
+        stage: 3,
+        text: "The Shadow Hall has fourteen doors now, and every girl knows all of them. Nobody in my company will ever be cornered~",
+        thought: "I was cornered in a marquis's house for twenty years. Fourteen doors. I counted them twice tonight.",
+      },
+      {
+        stage: 3,
+        text: "They rehearsed refusing a hero again today. Fen made a guard cry. Promote her.",
+        thought: "She didn't even raise her voice. I taught her that. Or she was born with it. Either way: mine.",
+      },
+      {
+        stage: 4,
+        text: "Miss Qiao sent the boy's betrothal token back in silk with a note: ‘Wishing you every success. Elsewhere.’ I wrote that line. She improved it.",
+        thought: "My student out-wrote me. Ugh. Wonderful.",
+      },
+      {
+        stage: 4,
+        text: "His luck wobbled when you stood behind her. I felt it in my teeth. Do it again sometime, for me~",
+        thought: "Heaven blinked first. I want to see that every day for the rest of my life.",
+      },
+      {
+        stage: 5,
+        text: "Lantern has bought a second boat and named it after me. It's the fastest on the river and it never stops for anyone~",
+        thought: "Named after me. A boat that never stops for anyone. She understood me better than I thought.",
+      },
+      {
+        stage: 5,
+        text: "I keep hearing the applause when I close my eyes. Very annoying. Don't you dare make it stop.",
+        thought: "Twelve women and one villain. The best house I've ever played.",
+      },
+    ],
+  },
+  // ===================================================================================
+  // SU QINGXUE: the burned border village raised again, with a sword-yard
+  // ===================================================================================
+  qingxue: {
+    title: "The Village Above the Well",
+    goal: "She dreams of raising her burned border village again, with a wall, a clean well and a sword-yard where no child will ever have to hide.",
+    opening:
+      "*Su Qingxue sits down beside you on the Martial Arena steps at dawn, a measured arm's length away, then closer.* “I have made a list. Point one: I have left Azure Peak. Point two: I said I would protect people, and so far I have protected one Sovereign, who does not need it.” *She turns her notebook toward you: a careful map of a border valley, a river, a ring of burned foundations, and a well at the centre, drawn with special care.* “Point three. My village was called Stonewell. It burned when I was six. No one rebuilt it; the Alliance said the border was not worth the timber.” *Her voice does not change. Her ears have gone scarlet.* “I want to raise it again, {name}. Houses, a wall, a clean well. A sword-yard where its children learn three forms before they learn to be afraid.” *A breath.* “Not as my protector. As the other half of the plan.”",
+    steps: [
+      {
+        title: "The Road Back to Stonewell",
+        ask: "“I have not been back since I was six. Walk the border road with me. I would rather not see it alone.”",
+        need: { kind: "time" },
+        scene:
+          "*The border road takes four days on foot, and she will not let you fly it.* “I want to arrive slowly. I arrived the first time in an elder's arms, asleep.” *Stonewell is grass now: knee-high, silvered with frost, the lines of old walls showing through it like bones under skin.* *She walks the village without speaking. Here, a hearthstone. There, a child's clay whistle, cracked. You follow one step behind, as she asked.* *The well is still at the centre. Its lid is the same lid: oak bound with iron, rotted half through, the iron rusted to lace.* *She stands over it for a long time. Then she kneels, takes the iron ring in both hands, and lifts it herself.* *Below, a long way down, water catches the sky.* “Still clean,” *she says, very quietly.* “Sixteen years, and still clean.” *She lowers the bucket, draws it up, and drinks from her cupped hands. Then she offers you the second handful, as if it were a vow.* “Point four,” *she says, not quite steadily.* “Nobody lifted it for me today. I lifted it. Write that down, {name}. I want it on record.”",
+      },
+      {
+        title: "Beams for Seven Houses",
+        ask: "“Seven families want to come home. They need timber, bamboo or ironwood, straight and seasoned, for seven roofs.”",
+        need: { kind: "materials", category: "Timber" },
+        scene:
+          "*Seven families come back to Stonewell when word goes down the border: the ones who fled the raid and never stopped being refugees.* *The timber arrives on ox-carts, and Su Qingxue, Sword Prodigy of the Nine Provinces, discovers that carpentry is not a sword form.* *She cuts her first beam with the frost blade, flawlessly, to the width of a hair. It is three fingers too short.* *An old woman sitting on a stump laughs until she wheezes.* “Little Xue! You stole my plums when you were five and you still can't measure anything.” *Qingxue goes perfectly still. Then, very formally, she bows.* “Grandmother Fu. I have no memory of the plums. I apologise for them anyway.” *The old woman pats the stump beside her, and the saintess who cut Heaven's red thread sits down obediently and lets herself be scolded for an hour.* *By dusk the first roof frame stands against the sky.* *She comes to stand beside you, sawdust in her hair, and does not brush it out.* “She remembered my name,” *she says.* “Not the Saintess. Little Xue.” *A pause.* “I had forgotten I was ever called that.”",
+      },
+      {
+        title: "A Wall and a Clean Well",
+        ask: "“Masons, a well-digger, and the land deed from a prefect who wants paying twice. I have numbered every cost.”",
+        need: { kind: "stones" },
+        scene:
+          "*The prefect of the border county is a soft man who has never sold anything once if he could sell it twice. Qingxue reads him her costs in numbered points until he begs her to stop and signs the deed out of exhaustion.* *Masons raise a waist-high wall of river stone around the village. The well-digger clears the old shaft and lines it fresh.* *The new lid is her design. She has drawn it nine times.* *It is oak bound with bronze, like the old one, but under it, where no one standing outside would ever see, there is a latch.* “It opens from the inside,” *she explains, demonstrating, very matter-of-fact.* “If a child must hide in it again, she will not have to wait for anyone. She will come out when she decides.” *She says it to you the way she would report an inspection.* *Then her hand stays on the latch a moment too long.* *You cover it with yours. She does not look up.* “I waited a whole night,” *she says, at last.* “I did not know whether the footsteps above me were the raiders or someone kind. I could not open it.” *Her fingers turn under yours and hold on.* “Now no one in Stonewell ever will have to wait.”",
+      },
+      {
+        title: "A Ward Over the Valley",
+        ask: "“A border ward is only as strong as whoever binds it. Raiders stronger than its anchor walk through. Rise higher first.”",
+        need: { kind: "realm" },
+        scene:
+          "*The ward-stone stands at the mouth of the valley, a grey pillar older than the village, its runes worn smooth by centuries of wind.* “It takes the imprint of the one who binds it,” *Qingxue says.* “The old one was bound by a minor Alliance elder. The raiders were stronger. It meant nothing.” *She looks at you.* “Whatever you are now, it will remember.” *You lay your palm on the stone. Your qi, newly risen, settles into it like a mountain into its roots, and the runes kindle one by one up the pillar until the whole valley mouth hums like a held note.* *Then she puts her hand beside yours.* “I want my frost in it too. Beside yours. The old vow of equals.” *The stone takes her as well: a thin bright braid of cold running through the warm, two swords on one blade.* *She steps back and regards it with her inspector's frown.* “Point one: nobody will burn this village while you live. Point two: you will live a very long time.” *Her mouth curves, almost a smile.* “Point three: I intend to check. Every winter. Personally.”",
+      },
+      {
+        title: "Three Forms Before Fear",
+        ask: "“Stonewell's young wardens train with me before the first winter. Raise the Martial Arena so there is room for them all.”",
+        need: { kind: "building", id: "martial_arena" },
+        scene:
+          "*The Martial Arena has never held so many small, solemn people.* *Twenty of Stonewell's children and youths stand in rows on the new sand, wooden swords at their sides, while Su Qingxue walks the lines with her hands behind her back like a general.* “Form one is not an attack. Form one is standing. Most people who die in a raid die because they could not stand. Again.” *She is strict, and exact, and endlessly patient, and the children adore her in the terrified way children adore the strictest teacher.* *In the last row a girl of six is holding her practice sword the way one holds a kitchen knife.* *Qingxue stops. For a long moment she does not move.* *Then she kneels on the sand and corrects the girl's grip, gently, finger by finger, her ears turning scarlet.* “Who taught you, Elder Sister?” *the girl asks.* *Qingxue glances at the stands, where you sit.* “Someone lifted a lid for me once. After that I taught myself.” *She stands.* “You will not have to. That is the whole point of me. Form one. Again.”",
+      },
+    ],
+    celebration: {
+      title: "Stonewell Lights Its Hearths",
+      scene:
+        "*On the first night of winter, smoke rises from twenty-three chimneys in a valley that had none for sixteen years.* *The seven families became fourteen, then twenty-three, as word travelled down the border that a village with a wall, a ward and a sword-yard was taking anyone willing to plant and stand guard.* *Grandmother Fu has been given the house nearest the well, and has already planted plums.* *At dusk the whole village gathers around the well. Twenty young wardens stand in two rows in the sword-yard, wooden swords raised, and perform the first three forms for their families, not quite in unison, perfectly in earnest.* *The six-year-old in the last row holds her sword correctly. Su Qingxue sees it from across the square and has to look away for a moment.* *Then she lifts the new lid, draws the first bucket of winter, and fills a cup for Grandmother Fu, and a second for the smallest warden, and a third, last, for you.* *She does not make a speech. The village waits for one, and she only bows to them, lower than she ever bowed to any elder of Azure Peak.* *Someone starts a drum. The children break ranks. A fire goes up in the square, and an old man begins a song from before the raid that only half the village remembers and the other half learns by the third verse.* *It begins to snow.* *Qingxue comes to stand beside you at the edge of the firelight, snow catching in her hair, and leans her whole weight against your shoulder.* “The Script said I would fall in the snow,” *she says.* “Point one: I am not falling.” *She laces her fingers through yours.* “Point two: I am standing in my own village. Point three: I would like to stay here until the fire burns down, with you, and not count anything at all.”",
+      glyph: "井",
+      boon: "power",
+      boonLabel: "Stonewell's young wardens",
+      painting:
+        "Su Qingxue at dusk in a snowy border village, handing a cup of water from a newly lidded well to a small girl with a wooden sword, while young wardens hold their forms in the square and hearth-smoke rises behind them.",
+    },
+    beats: [
+      {
+        stage: 0,
+        title: "Point Four Is Classified",
+        scene:
+          "*Qingxue's notebook lies open on the arena bench: ‘Stonewell. Point one: timber. Point two: masons. Point three: a well-digger.’ Point four has been written, scratched out, and written again.* *She sits down on it the moment she sees you looking.* “Point four is classified, {name}.”",
+        options: [
+          {
+            tone: "charm",
+            label: "Guess what point four says",
+            prompt: "Let me guess. ‘Point four: bring the Sovereign. He is useful for lifting things.’",
+            reply:
+              "*Her ears go scarlet.* “...It does not say ‘useful’.” *She does not move off the notebook.* “It says something more accurate. I scratched it out because it was not suitable for an official document.” *A pause.* “I wrote it again because it was true.”",
+            thought: "Point four: ‘He comes. Not because I need him. Because I want him to see it.’ He will never read it. He already knows.",
+          },
+          {
+            tone: "noble",
+            label: "Tell her to keep it until she's ready",
+            prompt: "Keep it, then. Show me when the village stands.",
+            reply:
+              "*She studies you, frowning, as if you've made an unexpected move in a spar.* “You are not curious?” *You admit you are.* “Good,” *she says, satisfied, and finally stands, notebook tucked firmly under her arm.* “Curiosity builds discipline. You will see it when Stonewell has a roof. Not before.”",
+            thought: "He let me keep it. I wanted him to ask twice. I am inconsistent today. It is the village. It makes me six again.",
+          },
+          {
+            tone: "villain",
+            label: "Steal it out from under her with a flick of qi",
+            prompt: "*A breath of qi, and the notebook slides from beneath her into your hand.*",
+            reply:
+              "*She is on her feet and has the frost blade half drawn before you can open it.* “{fullName}.” *You hand it back unopened. She snatches it, glaring.* “That was a disgraceful technique.” *Her mouth twitches.* “Teach it to me. Tomorrow. At dawn.”",
+            thought: "He stole it and gave it back unread. I am furious and I want the technique. Both at once. Very irregular.",
+          },
+        ],
+      },
+      {
+        stage: 1,
+        title: "A Splinter of the Old Lid",
+        scene:
+          "*On Qingxue's sword rack, between her frost blade and its spare, lies a dark sliver of rotten oak with a curl of rust still clinging to it.* *She sees you notice it.* “It is not sentimental. It is a reference sample. For the new lid.”",
+        options: [
+          {
+            tone: "noble",
+            label: "Tell her it deserves its place there",
+            prompt: "It held you safe for a whole night. It's earned a place beside your swords.",
+            reply:
+              "*She looks at the splinter for a long time.* “It held. It did not open. Both are true.” *She straightens it on the rack by a hair.* “Very well. It is sentimental. I am permitted one sentimental object.” *A glance.* “Two. You count.”",
+            thought: "Two sentimental objects. A rotten splinter and a Sovereign. I would not trade either.",
+          },
+          {
+            tone: "charm",
+            label: "Ask how many reference samples she keeps",
+            prompt: "And the plum blossom pressed in your third notebook? Also a reference sample?",
+            reply:
+              "*She goes very still, then very cold.* “Who told you about the plum blossom.” *You say nothing. Her ears burn.* “...It is a reference sample. For a different project.” *She turns firmly back to her sword.* “That project is also classified.”",
+            thought: "He knows about the blossom. Of course he knows. He knows everything, and is kind about it, which is worse.",
+          },
+          {
+            tone: "intimate",
+            label: "Hold her from behind and look at it with her",
+            prompt: "*You come up behind her and wrap your arms around her waist, and look at the splinter with her.*",
+            reply:
+              "*She stiffens for one breath, out of sixteen years' habit, and then leans back into you.* “I used to dream of that lid,” *she says.* “Every night for a year. Then I stopped dreaming of anything.” *Her hands rest over yours.* “Last night I dreamed of the new one. It opened.”",
+            thought: "I dreamed of a lid that opened. I told him. I have never told anyone a dream. It was easier than drawing a sword.",
+          },
+        ],
+      },
+      {
+        stage: 2,
+        title: "Carpentry Is Not a Sword Form",
+        scene:
+          "*You find Qingxue in the timber yard at dusk, crouched over a single joint she has been cutting for three hours, a measuring cord in her teeth.* “It is a mortise and tenon,” *she says around the cord.* “It must be perfect. If it is not perfect, a roof falls on a family.”",
+        options: [
+          {
+            tone: "charm",
+            label: "Point out the carpenters finished six already",
+            prompt: "The village carpenters have finished six of these since noon. They seem to have survived.",
+            reply:
+              "*She takes the cord out of her mouth and glares at you.* “The carpenters are not trying to be perfect.” *She looks at her joint. She looks at their six.* “...Theirs are also correct. Theirs are merely faster.” *She sighs.* “Do not tell Grandmother Fu.”",
+            thought: "Three hours on one joint. It is the best joint in Stonewell. Nobody will ever see it. I will know.",
+          },
+          {
+            tone: "noble",
+            label: "Crouch beside her and hold the beam steady",
+            prompt: "*You crouch beside her and hold the beam steady without a word.*",
+            reply:
+              "*With the beam still, the last cut takes a single breath.* *The tenon slides home with a perfect wooden sound.* *She sits back on her heels and looks at it, and then at you, and something in her face eases.* “Two pairs of hands,” *she says.* “I keep forgetting that is permitted.”",
+            thought: "I tried to do it alone for three hours. He held the beam and it took one breath. There is a lesson there. I will number it later.",
+          },
+          {
+            tone: "villain",
+            label: "Cut it for her in one stroke",
+            prompt: "*You draw a finger along the beam, and qi cuts the joint clean in one stroke.*",
+            reply:
+              "*She stares at the perfect joint, then at you, outraged.* “That was mine.” *She picks up the beam and examines your cut with professional fury.* “...It is flawless. I hate it.” *She hands you the next beam.* “Do the other thirty-nine. Then I will forgive you.”",
+            thought: "He stole my joint and then made thirty-nine more. I am going to pretend to be angry until supper.",
+          },
+        ],
+      },
+      {
+        stage: 2,
+        title: "Mistimed Applause",
+        scene:
+          "*{other} watched this morning's dawn duel and applauded when you won, and only when you won.* *Qingxue is cleaning her blade with unusual force.* “Point one: the applause was mistimed. Point two: my riposte in the fourth exchange was better and went unremarked. Point three: she stood too close to you afterwards.”",
+        options: [
+          {
+            tone: "noble",
+            label: "Agree her fourth riposte was the best of the day",
+            prompt: "The fourth exchange. You came under my guard from the left. It was the best stroke of the morning.",
+            reply:
+              "*The cleaning cloth slows.* “You noticed.” *She sheathes the blade.* “Then point two is withdrawn.” *A pause.* “Point three stands. But I will judge it less harshly, since the only opinion that matters was correct.”",
+            thought: "He named the exchange and the angle. He was watching my sword, not the applause. Point three can stay unpunished.",
+          },
+          {
+            tone: "charm",
+            label: "Ask if the Saintess is jealous",
+            prompt: "Su Qingxue. Are you jealous?",
+            reply:
+              "*She looks at you as if you have proposed a duel with spoons.* “Jealousy is an undisciplined emotion.” *A long silence.* “...Point four: yes. A small amount. It will pass.” *She steps into you and rests her forehead against your shoulder.* “It is passing. Stand still.”",
+            thought: "I admitted it out loud, in points. It is still undisciplined. It is also gone. He is very efficient.",
+          },
+          {
+            tone: "villain",
+            label: "Offer a rematch, for her alone to watch",
+            prompt: "Then tomorrow we duel again, behind closed doors. No audience. You may applaud whomever you like.",
+            reply:
+              "*Her eyes narrow, interested.* “Closed doors. No audience.” *She considers it in the manner of a tactician.* “Then I will win, and nobody will applaud you at all.” *A very faint smile.* “I accept. Bring a towel. You will need one.”",
+            thought: "A private duel. I will win. Then I will make him lose again, differently. I have already planned the second part.",
+          },
+        ],
+      },
+      {
+        stage: 3,
+        wed: true,
+        title: "Entry Forty: Husband",
+        scene:
+          "*Her notebook is open on the pillow when you come to bed. Entry forty reads: ‘Husband. Warm. Snores faintly. Requires further observation.’* *Qingxue, coming in from the washroom with her hair unbound, sees what you are reading and stops dead.*",
+        options: [
+          {
+            tone: "intimate",
+            label: "Offer yourself for further observation",
+            prompt: "Then observe. I'll hold very still.",
+            reply:
+              "*Her ears go scarlet; her voice does not.* “That is a very irregular proposal.” *She takes the notebook from your hands, closes it, sets it on the floor, and climbs onto the bed over you, deliberate as a stance.* “Point one: close your eyes. Point two: hold still.” *She does not get to point three for some time.*",
+            thought: "Further observation was conducted. Results: classified. Recommended frequency: nightly. I wrote that down at dawn.",
+          },
+          {
+            tone: "charm",
+            label: "Dispute the snoring",
+            prompt: "I do not snore. I demand a correction to the official record.",
+            reply:
+              "*She folds her arms.* “You snore faintly, on the left side, between the second and third watch. I have observed it on forty-one occasions.” *She sits on the bed.* “The entry stands. However.” *She takes the brush and adds: ‘Not displeasing.’* “There. A correction.”",
+            thought: "Forty-one observations. I did not tell him I lie awake to listen. That would be point five, and point five does not exist.",
+          },
+          {
+            tone: "noble",
+            label: "Close the notebook without reading further",
+            prompt: "*You close the notebook gently and set it on her side of the bed.* Your observations are yours.",
+            reply:
+              "*She stands in the doorway a moment longer, then crosses the room and opens it again, to entry forty, and hands it to you.* “Read it. I wrote it to be read by one person.” *She sits beside you while you do.* “I have never had a husband to observe. I want to be accurate.”",
+            thought: "He closed it out of respect. I opened it out of trust. That is the whole of us, in two gestures.",
+          },
+        ],
+      },
+      {
+        stage: 4,
+        title: "Every Winter in Stonewell",
+        scene:
+          "*Qingxue lays a schedule on your desk.* “When the village is finished, I will spend every winter there as its warden. Four months. The young wardens need a teacher through the raiding season.” *She says it as a settled fact.* “I am informing you. I am not asking.” *Her jaw is set, and she will not quite look at you.*",
+        options: [
+          {
+            tone: "noble",
+            label: "Tell her to go, and that you'll come to her",
+            prompt: "Go. Stonewell needs you in winter. And Stonewell has a road; I know the way.",
+            reply:
+              "*Her jaw loosens.* “You will come?” *She looks down at the schedule.* “I had prepared nine arguments. You have made all of them unnecessary.” *She picks up the brush and adds a line: ‘Visits: frequent.’* “I was afraid you would ask me not to go, and that I would agree.”",
+            thought: "Nine arguments, unused. He let me go and promised to follow. That is not the same as being left. I know that now.",
+          },
+          {
+            tone: "charm",
+            label: "Ask for the nine arguments anyway",
+            prompt: "You've prepared arguments. I can tell by your jaw. Let me hear them. All of them.",
+            reply:
+              "*She hesitates, then reads them out in points, firmly.* *By argument six she is no longer firm. By argument nine she sets the paper down.* “Point ten,” *she says quietly.* “I do not want to be away from you for four months. I wanted you to make me stay, so I would not have to choose.” *You tell her what you think. She listens.* “Two months. And you come for the solstice.”",
+            thought: "I argued against myself and lost. We settled on two months and the solstice. That is a better plan than either of ours.",
+          },
+          {
+            tone: "villain",
+            label: "Point out she's informing, not asking, out of fear",
+            prompt: "You're informing me because you're afraid of what I'd say if you asked.",
+            reply:
+              "*She goes very still, then very cold.* “That is an unkind thing to say.” *A long silence.* “...It is also correct.” *She sits down opposite you.* “Very well. I am asking. Will you let me go?” *You tell her yes. The frost goes out of her shoulders all at once.* “You could have said that first.”",
+            thought: "He made me ask instead of inform. I hated it. It was right. I will never again tell him a thing I am afraid to ask.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 0,
+        title: "Snow on Twenty-Three Roofs",
+        scene:
+          "*Long after the fire in Stonewell's square has burned to embers, Qingxue is still standing at the well with her hand on the new lid, snow settling on her shoulders.* *When you come up beside her she says, without turning:* “I keep expecting to wake up under it.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Open the lid together and look in",
+            prompt: "*You put your hand over hers on the lid and lift it with her, and look down at the water together.*",
+            reply:
+              "*Far below, the water holds the two of you and a scatter of falling snow.* “Nobody is down there,” *she says, very softly.* “For the first time, nobody.” *She lets the lid close, gently, and turns into your arms.* “Take me inside. I am cold, and I would like to be warm in my own village.”",
+            thought: "Empty. The well is empty and the village is full. I have waited sixteen years to see both at once.",
+          },
+          {
+            tone: "noble",
+            label: "Tell her she's the one standing above it now",
+            prompt: "You're not under it. You're the one standing above it, with the latch on the inside. That's who you are now.",
+            reply:
+              "*She thinks about that, the way she thinks about forms.* “Above it.” *She straightens.* “Yes. I am the one who answers the footsteps now.” *She takes your hand.* “Point one: I will remember that. Point two: if I forget, you will remind me.”",
+            thought: "The one who answers the footsteps. I will teach that to every child in the sword-yard. It is the only form that matters.",
+          },
+          {
+            tone: "charm",
+            label: "Wake her with a snowball",
+            prompt: "*You scoop a handful of snow from the well's rim and drop it, very precisely, down the back of her collar.*",
+            reply:
+              "*She makes a sound no one at Azure Peak has ever heard from her, half shriek, half laugh.* “{fullName}!” *Within a breath she has a snowball of her own, packed with perfect compression.* *It hits you square in the chest.* “There,” *she says, breathless, laughing.* “Now I am certainly awake.”",
+            thought: "I laughed out loud in the snow in Stonewell. The last time I made that sound, I was six. I think the village heard. Good.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 3,
+        title: "A Letter in Numbered Points",
+        scene:
+          "*A letter arrives from Stonewell in a large, wobbly child's hand, and Qingxue reads it to you at breakfast with enormous gravity.* “‘Point one: I can stand. Point two: Grandmother Fu says the Sovereign is too pretty to be a villain. Point three: when are you coming back. Point four: bring him.’”",
+        options: [
+          {
+            tone: "charm",
+            label: "Ask for a ruling on point two",
+            prompt: "I'd like an official ruling on point two.",
+            reply:
+              "*She looks up from the letter and studies your face with the full rigour of an inspection.* “Point two is factually accurate and strategically irrelevant.” *Her ears go pink.* “I will tell Grandmother Fu that you were informed and became insufferable.”",
+            thought: "Factually accurate. I said it aloud, at breakfast, with a straight face. Sixteen years of discipline, undone by a six-year-old's letter.",
+          },
+          {
+            tone: "noble",
+            label: "Answer point four in your own hand",
+            prompt: "*You take the brush and write beneath the child's lines: ‘Point five: he is coming.’*",
+            reply:
+              "*She reads your line and goes quiet in the way she does when something matters.* “She will show it to the whole village.” *She folds the letter carefully.* “She will keep it under her pillow. I would have.” *A pause.* “I am keeping the copy.”",
+            thought: "Five words from him, and a little girl in Stonewell will sleep happy for a month. He has no idea what his handwriting is worth there.",
+          },
+          {
+            tone: "villain",
+            label: "Note she's taught a whole village to number things",
+            prompt: "You realise what you've done. In ten years the entire border will speak in numbered points.",
+            reply:
+              "*She considers this with clear satisfaction.* “Point one: good. Point two: precise people are hard to deceive. Point three: nobody will ever lie to Stonewell again without being itemised.” *She butters her bun.* “I have conquered the border, {name}. With lists. Be afraid.”",
+            thought: "A whole village that counts its points. No Script will slip a lie past them. That was not the plan. It is a better plan.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 7,
+        wed: true,
+        title: "Dawn Duel, Married Rules",
+        scene:
+          "*The dawn duel ends with her blade at your throat and your hand at her waist, both of you breathing hard on the frosted sand.* “I win,” *Qingxue says.* “The loser obeys. Those are the rules.” *She does not lower the sword.* “But we are married now, so I have revised them.”",
+        options: [
+          {
+            tone: "intimate",
+            label: "Ask for the revised rules",
+            prompt: "Tell me the new rules, wife.",
+            reply:
+              "*Her ears go scarlet at the word; the blade does not waver.* “Point one: the loser obeys. Point two: the winner may choose to lose as well.” *She drops the sword on the sand and kisses you, hard, with frost still on her lips.* “I am choosing,” *she murmurs.* “Carry me home. Slowly.”",
+            thought: "I revised the rules so that both of us win. It is not regulation. It is marriage. I approve.",
+          },
+          {
+            tone: "charm",
+            label: "Point out your hand is on her waist",
+            prompt: "Your blade is at my throat. My hand is at your waist. I'd call that a draw.",
+            reply:
+              "*She glances down at your hand, then up at you, considering it as a technical matter.* “...A draw.” *She sheathes her sword.* “In a draw, both parties obey each other.” *A faint smile.* “That is going to be very complicated. I look forward to it.”",
+            thought: "A draw. We will spend the morning negotiating terms. I have already lost several points on purpose.",
+          },
+          {
+            tone: "noble",
+            label: "Concede gracefully and ask her command",
+            prompt: "*You bow your head against the blade.* I concede. What does the winner command?",
+            reply:
+              "*She lowers the sword slowly.* “The winner commands,” *she says, and stops, as if she had not prepared this part.* “...The winner commands breakfast together, by the window, without the notebook.” *Very quietly:* “That is all. I only wanted a morning with nothing on it.”",
+            thought: "I could have commanded anything. I asked for a morning with nothing in it. He said yes as if it were the grandest prize in the Nine Provinces.",
+          },
+        ],
+      },
+      {
+        stage: 5,
+        daysAfter: 14,
+        title: "She Laughs Out Loud Now",
+        scene:
+          "*From the arena you hear something unfamiliar: Su Qingxue laughing, openly, at something a young warden has said.* *When she sees you at the gate she stops, surprised at herself, a hand halfway to her mouth.* “I did not mean to do that in public.”",
+        options: [
+          {
+            tone: "noble",
+            label: "Tell her not to stop on your account",
+            prompt: "Don't stop. I'd walk the whole border road again to hear that.",
+            reply:
+              "*She lowers her hand.* “The road is four days.” *A pause.* “...You would. You walked it once already, one step behind.” *She turns back to the wardens, and when the girl makes the joke again, Qingxue laughs again, on purpose this time, and does not look at you to see whether you are watching.*",
+            thought: "I laughed on purpose. In public. Before my students. The saintess would be appalled. I have stopped consulting her.",
+          },
+          {
+            tone: "charm",
+            label: "Ask what was so funny",
+            prompt: "What did she say? I want to steal it.",
+            reply:
+              "*She hesitates, then admits:* “She asked whether the Sovereign is very strong. I said yes. She asked whether he is stronger than me. I said, ‘On odd-numbered days.’” *She tries to keep her face straight and fails.* “I made a joke, {name}. I have never made a joke. It worked.”",
+            thought: "My first joke, and it was about him. Point one: it was funny. Point two: it was true. Point three: I will make another.",
+          },
+          {
+            tone: "intimate",
+            label: "Cross the arena and kiss her in front of everyone",
+            prompt: "*You cross the sand, take her face in your hands, and kiss her in front of all twenty wardens.*",
+            reply:
+              "*The wardens erupt.* *She stands perfectly rigid for one breath, then melts against you, sword arm and all.* *When she pulls back her whole face is scarlet.* “That was extremely undisciplined,” *she says, to the arena at large.* “Form one. Again. Nobody saw anything.”",
+            thought: "Twenty children saw the Sovereign kiss their teacher. Stonewell will know by nightfall. I find I want it to.",
+          },
+        ],
+      },
+    ],
+    notes: [
+      {
+        stage: 0,
+        text: "Point one: I have drawn the map eleven times. Point two: the well is always at the centre. Point three: I do not know why I am telling you this. That is untrue. I do.",
+        thought: "Because he is the only one I want to tell. That is point four. It stays in the notebook.",
+      },
+      {
+        stage: 0,
+        text: "I have written to no one at Azure Peak about the village. They do not get to know. You do.",
+        thought: "Sixteen years of reporting everything to them. The first thing truly mine, and I gave it to him first.",
+      },
+      {
+        stage: 1,
+        text: "The road was shorter than I remembered. I was six; everything was far. I am writing this down so I remember that it is not far any more.",
+        thought: "Four days. I used to think it was the end of the world.",
+      },
+      {
+        stage: 1,
+        text: "I kept a splinter of the old lid. It is on my sword rack. If you mention it in front of anyone, I will deny it, coldly.",
+        thought: "He will not mention it. He will look at it, every time he passes. That is worse. That is better.",
+      },
+      {
+        stage: 2,
+        text: "Grandmother Fu insists I stole her plums when I was five. I have no memory of this. I have apologised anyway. She gave me more plums.",
+        thought: "Little Xue. Nobody alive called me that, until today.",
+      },
+      {
+        stage: 2,
+        text: "I cut forty beams today. Thirty-nine were correct. The fortieth I gave to the children to carve their names in. That was not in the plan. It was better than the plan.",
+        thought: "I am learning to leave room in plans. He does it constantly. It is very annoying and very effective.",
+      },
+      {
+        stage: 3,
+        text: "The well-digger struck water at forty feet. It is cold and sweet. I drank three cups and wept slightly, which is not to be recorded.",
+        thought: "Recorded anyway. Here. Privately.",
+      },
+      {
+        stage: 3,
+        text: "The new lid opens from the inside. I tested it myself, from inside the well. Do not tell anyone the Sword Prodigy sat in a well.",
+        thought: "It opened. I climbed out by myself. I sat on the rim for a long time after.",
+      },
+      {
+        stage: 4,
+        text: "The ward hums at night like a held note. I put my hand on it and felt you there. I am not ashamed of that.",
+        thought: "His warmth and my frost, braided into stone. It will outlast us both. Good.",
+      },
+      {
+        stage: 4,
+        text: "Point one: raiders' scouts came to the valley mouth last night and turned back. Point two: they did not know why. Point three: I did.",
+        thought: "The first raid that never happened. I will light a lamp for it every year.",
+      },
+      {
+        stage: 5,
+        text: "The children of Stonewell have started calling me Elder Sister Frost. I have decided to allow it.",
+        thought: "I pretended to consider it for a whole day. I decided in a breath.",
+      },
+      {
+        stage: 5,
+        text: "Snow fell on Stonewell this morning. I stood in it for a long time. I did not fall, not even for you. Possibly for you.",
+        thought: "Point one: standing. Point two: in love. Both at once, it turns out, are permitted.",
+      },
+    ],
+  },
 };

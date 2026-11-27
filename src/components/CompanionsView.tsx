@@ -29,6 +29,7 @@ import { CompanionPage, type CompanionPageTab } from "./companions/CompanionPage
 import { GateMeetingModal } from "./companions/GateMeetingModal";
 import { getArrivalScene } from "../data/guidedDialogue";
 import { InnerCourtPanel } from "./companions/InnerCourtPanel";
+import { HouseholdPanel } from "./companions/HouseholdPanel";
 import { PulseTab, type CourtPair } from "./companions/PulseTab";
 import { isMilestoneMet } from "./companions/shared";
 
@@ -85,6 +86,14 @@ interface CompanionsViewProps {
   onTriggerMilestone?: (companionId: string, milestone: MilestoneSceneDef) => void;
   onReplayMilestone?: (companionId: string, milestone: MilestoneSceneDef) => void;
   onToggleFavoriteCompanion?: (companionId: string) => void;
+  /** The Sovereign's household (game/household.ts): propose, prepare, wed, take a consort, look in. */
+  household?: {
+    onPropose: (id: string) => void;
+    onPrepare: () => void;
+    onHoldWedding: (vowIndex: number) => void;
+    onTakeConsort: (id: string) => void;
+    onSeeMoment: () => void;
+  };
   /** Pin / unpin a companion in your Inner Circle. */
   onToggleInnerCircle?: (companionId: string) => void;
   onGiftItem?: (companionId: string, giftKey: TailoredGiftKey) => void;
@@ -143,6 +152,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   onTriggerMilestone,
   onReplayMilestone,
   onToggleFavoriteCompanion,
+  household,
   onToggleInnerCircle,
   onGiftItem,
   requestedPageTab,
@@ -377,6 +387,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
           onOpenPulse={() => setSubTab("pulse")}
         />
       )}
+      {household && <HouseholdPanel game={gameState} {...household} />}
 
       <div className="flex items-center gap-1">
         <div className="min-w-0 flex-1 [&>div]:mb-0">

@@ -366,6 +366,9 @@ export const REPLY_REACTIONS: Record<ReplyIntent, { lead: string[]; echo: string
   },
 };
 
+/** Intents where the room turns quiet and gentle (no sharp jabs between rivals). */
+export const SOLEMN_INTENTS = new Set<ReplyIntent>(["story", "memorial", "mercy", "reflect", "rest", "trust", "promise"]);
+
 /** Which intent a spoken reply carries (matched by its prompt), if any. */
 export function intentOfPrompt(
   replies: Record<GatheringOccasion, { label: string; prompt: string }[]>,
@@ -376,3 +379,54 @@ export function intentOfPrompt(
   const r = replies[occ]?.find((x) => x.prompt === prompt) ?? Object.values(replies).flat().find((x) => x.prompt === prompt);
   return r ? REPLY_INTENT[r.label] ?? null : null;
 }
+
+/**
+ * A guest answering the guest who spoke just before her ({other}), by how she feels about her: so a table of
+ * three or four plays off each other instead of each saying something similar (playtest).
+ */
+export const INTERPLAY: Record<"likes" | "dislikes" | "neutral" | "male" | "solemn", string[]> = {
+  // For quiet moments (a story, the lost, mercy, rest): rivals set their knives down too.
+  solemn: [
+    `*She reaches across and rests her hand on {other}'s.* “...Yes.”`,
+    `*She says nothing for a moment, then nods to {other}.* “I didn't know. Thank you for saying it.”`,
+    `*She looks at {other} differently than she did an hour ago.*`,
+    `*She refills {other}'s cup without being asked, gently.*`,
+    `*Her voice is quieter than usual.* “{other} is right. Some things you only say once.”`,
+    `*She leans her head briefly on {other}'s shoulder, and lets it stay.*`,
+  ],
+  likes: [
+    `*She bumps {other}'s shoulder with hers.* “Listen to her. She's been rehearsing that all week.”`,
+    `*She laughs and leans on {other}.* “That's the nicest thing she's said all year. Don't let it go to your head, Sovereign.”`,
+    `*She steals a sip from {other}'s cup.* “She's right, and she knows it, which is unbearable.”`,
+    `*She finishes {other}'s sentence for her, and they both laugh.* “...and then he pretended he'd planned it all along.”`,
+    `*She squeezes {other}'s hand under the table.* “Say the rest. He should hear it.”`,
+    `*She grins at {other}.* “I'll back you. Whatever you just said, I'll swear to it.”`,
+    `*She tucks a loose strand behind {other}'s ear without thinking.* “You're blushing. It suits you.”`,
+    `*She raises her cup to {other}.* “To the only one here with any sense. Present company included.”`,
+  ],
+  dislikes: [
+    `*She rolls her eyes at {other}.* “Of course you'd say that. You'd say anything to sit closer.”`,
+    `*She smiles at {other} with perfect, poisonous sweetness.* “How brave. I'd never have the nerve to be so obvious.”`,
+    `*She sets her cup down with a click.* “{other} means well. That's the kindest thing I can say about it.”`,
+    `*She doesn't look at {other} when she answers.* “Some of us don't need to make a speech of it.”`,
+    `*She arches a brow.* “Was that a toast, {other}, or an audition?”`,
+    `*She shifts an inch closer to you, and an inch away from {other}.* “Go on, then. Top that.”`,
+    `*She laughs, just a little too late.* “Oh, you were serious. How charming.”`,
+  ],
+  neutral: [
+    `*She glances at {other}, considering.* “She isn't wrong. For once I'll agree out loud.”`,
+    `*She tilts her head at {other}.* “Is that true? You never told me that.”`,
+    `*She laughs at {other}'s answer despite herself.* “All right, that was good. I'll give you that one.”`,
+    `*She picks up the thread {other} left hanging.* “And the part she didn't say is the best part.”`,
+    `*She looks from {other} to you.* “Well? You can't just let that sit there, Sovereign.”`,
+    `*She nudges {other}.* “Ask him the same thing. I want to hear his answer.”`,
+    `*She smiles at {other}, surprised to find she means it.* “I like you better tonight. Don't ruin it.”`,
+    `*She leans toward {other}.* “Say it again, slower. I want to remember it.”`,
+  ],
+  male: [
+    `*He raises his cup to {other}.* “Well said! Someone write that down before the wine takes it.”`,
+    `*He laughs, loud enough to rattle the cups.* “{other} has the right of it. Brother, you've been outmanoeuvred.”`,
+    `*He nods slowly at {other}.* “I'd follow that plan. Into a fire, even.”`,
+    `*He grins at {other}.* “Spoken like someone who's never lost a bet to me. Yet.”`,
+  ],
+};

@@ -80,8 +80,9 @@ export function buildCatalogue(): Record<string, string[]> {
     joint: uniq(JOINT_SCENES.map((j) => j.id)),
     // A bride's four great moments (docs/gemini-content/WEDDINGS_BRIEF.md): proposal (a realm sovereign's pact),
     // wedding, wedding night, morning after; 4:5 portrait.
-    // The day a woman's dream comes true (data/dreams, docs/gemini-content/DREAMS_BRIEF.md); 4:5 portrait.
-    dreams: Object.keys(DREAMS),
+    // A woman's dream (data/dreams, docs/gemini-content/DREAMS_BRIEF.md), 4:5 portrait: <id> the day it comes
+    // true, <id>_told the evening she tells it, <id>_ch1…5 its chapters.
+    dreams: Object.keys(DREAMS).flatMap((id) => [id, `${id}_told`, ...[1, 2, 3, 4, 5].map((n) => `${id}_ch${n}`)]),
     weddings: uniq([...Object.keys(WEDDING_LINES), ...DOMAIN_COURTS.map((d) => d.companionId)]).flatMap((id) =>
       ["proposal", "wedding", "night", "morning"].map((s) => `${id}_${s}`),
     ),

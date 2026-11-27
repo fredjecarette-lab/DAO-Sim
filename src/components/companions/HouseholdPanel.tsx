@@ -13,6 +13,7 @@ import { personalize } from "../../game/playerName";
 import {
   HOUSEHOLD_TUNING,
   SOVEREIGN_VOWS,
+  CONSORT_RITE,
   consortReaction,
   courtReactions,
   domainBrides,
@@ -29,6 +30,7 @@ type Scene =
   | { kind: "vow"; c: Companion }
   | { kind: "ceremony"; c: Companion; vow: number }
   | { kind: "consort"; c: Companion }
+  | { kind: "rite"; c: Companion; reaction: "bless" | "grudging" | "object" }
   | { kind: "moment"; text: string; c: Companion };
 
 const fill = (s: string, vars: Record<string, string>) => personalize(Object.entries(vars).reduce((t, [k, v]) => t.split(`{${k}}`).join(v), s));
@@ -78,14 +80,21 @@ export const HouseholdPanel: React.FC<{
           {consorts.map((c) => row(c, `Imperial Concubine · +${Math.round(HOUSEHOLD_TUNING.consortQi * 100)}% Qi`))}
           {realmBrides.map((c) => row(c, "Wed in her own realm"))}
           </ul>
-          <Button
-            variant="quiet"
-            size="sm"
-            className="mt-1"
-            onClick={() => setScene({ kind: "ceremony", c: principal, vow: Math.max(0, SOVEREIGN_VOWS.findIndex((v) => game.storyFlags.includes(`household_vow_${v.path}`))) })}
-          >
-            Relive the wedding
-          </Button>
+          <p className="mt-2 text-[11px] font-semibold uppercase tracking-wide text-ink-3">Relive a wedding</p>
+          <div className="mt-1 flex flex-wrap gap-1.5">
+            <Button
+              variant="quiet"
+              size="sm"
+              onClick={() => setScene({ kind: "ceremony", c: principal, vow: Math.max(0, SOVEREIGN_VOWS.findIndex((v) => game.storyFlags.includes(`household_vow_${v.path}`))) })}
+            >
+              {principal.name}
+            </Button>
+            {consorts.map((c) => (
+              <Button key={c.id} variant="quiet" size="sm" onClick={() => setScene({ kind: "rite", c, reaction: h.rites?.[c.id] ?? "bless" })}>
+                {c.name}
+              </Button>
+            ))}
+          </div>
         </>
       ) : bride ? (
         <div className="rounded-md bg-paper-4 p-3">
@@ -236,6 +245,19 @@ const HouseholdScene: React.FC<{
         ]}
       />
     );
+  } else if (scene.kind === "rite" && lines) {
+    const opening = fill(CONSORT_RITE[scene.reaction], { principal: principal?.name ?? "The Principal Consort", bride: c.name });
+    return (
+      <WeddingPages
+        c={c}
+        onClose={onClose}
+        pages={[
+          { title: `${c.name} joins the household`, stage: "wedding", text: personalize(`${opening}\n\n${lines.vow}`) },
+          { title: "The wedding night", stage: "night", text: personalize(lines.night) },
+          { title: "The morning after", stage: "morning", text: personalize(lines.morning) },
+        ]}
+      />
+    );
   } else if (scene.kind === "consort" && lines) {
     title = `${c.name} joins the household`;
     const reaction = consortReaction(game, c.id);
@@ -260,7 +282,7 @@ const HouseholdScene: React.FC<{
     footer = (
       <div className="flex gap-2">
         <Button variant="ghost" onClick={onClose}>Not now</Button>
-        <Button variant="gold" className="flex-1" onClick={() => { onTakeConsort(c.id); onClose(); }}>
+        <Button variant="gold" className="flex-1" onClick={() => { onTakeConsort(c.id); onNext({ kind: "rite", c, reaction }); }}>
           {reaction === "object" ? "Take her as consort anyway" : "Take her as consort"}
         </Button>
       </div>
@@ -271,7 +293,7 @@ const HouseholdScene: React.FC<{
     footer = <Button variant="primary" block onClick={onClose}>Go on</Button>;
   }
 
-  const stage: WeddingStage = scene.kind === "proposal" ? "proposal" : scene.kind === "moment" ? "morning" : "wedding";
+  const stage: WeddingStage = scene.kind === "proposal" || scene.kind === "consort" ? "proposal" : scene.kind === "moment" ? "morning" : "wedding";
   return (
     <WeddingFrame c={c} stage={stage} title={title} onClose={onClose} footer={footer}>
       {body}

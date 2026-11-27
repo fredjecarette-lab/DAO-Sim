@@ -14,6 +14,8 @@ export interface HouseholdState {
   wedding?: { brideId: string; step: "proposed" | "prepared"; readyAt?: number };
   /** The day (dateKey) the last household moment was looked in on. */
   momentDay?: string;
+  /** How the Principal Consort took each consort (her rite is replayed that way). */
+  rites?: Record<string, "bless" | "grudging" | "object">;
 }
 
 export const HOUSEHOLD_TUNING = {
@@ -162,7 +164,7 @@ export function takeConsort(state: GameState, id: string): GameState | null {
   return {
     ...state,
     storyFlags: flags,
-    household: { ...h, consorts: [...h.consorts, id] },
+    household: { ...h, consorts: [...h.consorts, id], rites: { ...(h.rites ?? {}), [id]: reaction } },
     companions: state.companions.map((x) => {
       if (x.id === id) return bump(x, { affection: 8, trust: 5 });
       if (x.id === h.principalId)
@@ -203,3 +205,4 @@ export function householdBonuses(state: Pick<GameState, "household" | "storyFlag
 }
 
 export { SOVEREIGN_VOWS };
+export { CONSORT_RITE } from "../data/household/court";

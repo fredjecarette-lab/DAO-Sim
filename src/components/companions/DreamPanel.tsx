@@ -21,9 +21,13 @@ const BUILDING_NAMES = Object.fromEntries(BUILDINGS.map((b) => [b.id, b.name]));
 /** The painting of the day her dream comes true (art/gemini/dreams/<id>), else her fifth bond scene. */
 export const dreamArt = (c: Companion) =>
   artFor("dreams", c.id) ?? artFor("milestones", `${c.id}_m5`) ?? COMPANION_ART_SETS[c.id]?.at(-1) ?? c.portraitUrl;
-/** A chapter's picture: her bond scenes in turn. */
-const chapterArt = (c: Companion, i: number) =>
+/** Her bond scenes in turn (until the dream's own paintings exist). */
+const bondArt = (c: Companion, i: number) =>
   artFor("milestones", `${c.id}_m${(i % 5) + 1}`) ?? COMPANION_ART_SETS[c.id]?.[i % Math.max(1, COMPANION_ART_SETS[c.id]?.length ?? 1)] ?? c.portraitUrl;
+/** A chapter's painting (art/gemini/dreams/<id>_ch1…5), else one of her bond scenes. */
+const chapterArt = (c: Companion, i: number) => artFor("dreams", `${c.id}_ch${i + 1}`) ?? bondArt(c, i);
+/** The evening she tells you her dream (art/gemini/dreams/<id>_told). */
+const toldArt = (c: Companion) => artFor("dreams", `${c.id}_told`) ?? bondArt(c, 4);
 
 function toasts(game: GameState, c: Companion) {
   const others = game.companions
@@ -98,7 +102,7 @@ export const DreamPanel: React.FC<{
           className="mt-3"
           onClick={() => {
             onTell(c.id);
-            setPages({ list: [{ title: d.title, stage: "proposal", art: chapterArt(c, 4), glyph: "夢", text: personalize(d.opening) }], done: "Then let's begin" });
+            setPages({ list: [{ title: d.title, stage: "proposal", art: toldArt(c), glyph: "夢", text: personalize(d.opening) }], done: "Then let's begin" });
           }}
         >
           Listen

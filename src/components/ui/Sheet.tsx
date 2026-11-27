@@ -214,11 +214,11 @@ const SheetLayer: React.FC<Omit<SheetProps, "open"> & { titleId: string }> = ({
         </div>
         <div className="smooth-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5 pt-4">{children}</div>
         {footer && (
-          <div className="ui-sheet-foot shrink-0 px-5 pt-3" style={{ paddingBottom: "calc(12px + var(--safe-bottom))" }}>
+          <div className="ui-sheet-foot shrink-0 px-5 pt-3" style={{ paddingBottom: "calc(12px + var(--safe-bottom-ui))" }}>
             {footer}
           </div>
         )}
-        {!footer && <div className="shrink-0" style={{ height: "var(--safe-bottom)" }} />}
+        {!footer && <div className="shrink-0" style={{ height: "var(--safe-bottom-ui)" }} />}
       </motion.div>
       </div>
     </motion.div>

@@ -16,6 +16,9 @@
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="android:background">@null</item>
+        <!-- The start-up lacquer behind the WebView while it paints (it flashed black between the splash and
+             the game's own start-up screen). -->
+        <item name="android:windowBackground">#121317</item>
     </style>
 
 

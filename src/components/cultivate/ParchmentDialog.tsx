@@ -99,7 +99,13 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
         "fixed inset-0 flex justify-center",
         center ? "items-center p-3" : "items-end sm:items-center sm:p-4"
       )}
-      style={{ zIndex: z, paddingTop: windowed ? `calc(var(--topbar-bottom, 0px) + ${center ? 10 : 0}px)` : undefined }}
+      style={{
+        zIndex: z,
+        // A window opens under the top bar; a scene covers it but keeps clear of the camera cutout and the
+        // gesture bar (it used to reach the status bar on tall phones).
+        paddingTop: windowed ? `calc(var(--topbar-bottom, 0px) + ${center ? 10 : 0}px)` : `calc(var(--safe-top) + ${center ? 10 : 0}px)`,
+        paddingBottom: center ? "calc(var(--safe-bottom-ui) + 6px)" : undefined,
+      }}
       initial={{ opacity: 1 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 1, pointerEvents: "none" }}
@@ -133,7 +139,9 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
           // Its own layer from the start (see Sheet): painted before it moves, never black for a frame.
           willChange: center ? "transform, opacity" : "transform",
           backfaceVisibility: "hidden",
-          maxHeight: windowed ? `min(${center ? 92 : 90}dvh, calc(100dvh - var(--topbar-bottom, 0px) - ${center ? 20 : 10}px))` : undefined,
+          maxHeight: windowed
+            ? `min(${center ? 92 : 90}dvh, calc(100dvh - var(--topbar-bottom, 0px) - ${center ? 20 : 10}px - ${center ? "var(--safe-bottom-ui)" : "0px"}))`
+            : `calc(100dvh - var(--safe-top) - ${center ? "var(--safe-bottom-ui) - 26px" : "10px"})`,
         }}
         // Solid from its first visible frame: a half-transparent card over the page reads as a flicker
         // (text on text). Sheets slide up from below; centred cards grow slightly into place. Both
@@ -195,12 +203,12 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
         {footer ? (
           <div
             className="shrink-0 border-t border-[color:var(--hairline)] px-4 pt-3"
-            style={{ paddingBottom: center ? 12 : "calc(12px + var(--safe-bottom))" }}
+            style={{ paddingBottom: center ? 12 : "calc(12px + var(--safe-bottom-ui))" }}
           >
             {footer}
           </div>
         ) : (
-          !center && <div className="shrink-0" style={{ height: "var(--safe-bottom)" }} />
+          !center && <div className="shrink-0" style={{ height: "var(--safe-bottom-ui)" }} />
         )}
       </motion.div>
       </div>

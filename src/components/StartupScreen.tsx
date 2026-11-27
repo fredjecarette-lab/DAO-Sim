@@ -26,7 +26,7 @@ export const StartupScreen: React.FC<{ done: number; total: number; leaving: boo
       {/* The same seal picture as the splash in index.html (public/boot-seal.png, scripts/boot-art.cjs),
           so it never changes font or shape while the app starts. */}
       <img className="startup-seal" src="/boot-seal.png" alt="" width={96} height={96} aria-hidden="true" />
-      <div className="absolute inset-x-0 flex flex-col items-center px-6 text-center" style={{ top: "calc(42% + 52px)" }}>
+      <div className="absolute inset-x-0 flex flex-col items-center px-6 text-center" style={{ top: "calc(50% + 52px)" }}>
         <h1 className="startup-rise font-heading text-[26px] leading-tight text-[#e9d7a6]">Sovereign of the Fated Dao</h1>
         <div className="startup-rise relative mt-6 h-[3px] w-[220px] max-w-[70vw] rounded-full bg-[#e9d7a6]/15" style={{ animationDelay: "120ms" }}>
           <div

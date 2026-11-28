@@ -184,8 +184,10 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
       lastTurnMoodTone,
     isFadeToBlack: lastTurnFade,
   });
-  // A turning-point talk's own CG (art/gemini/talks/<talk id>, 4:5) fills the screen while it plays.
-  const talkCg = artFor("talks", dynamicBeat.episodeId);
+  // A turning-point talk's own CG (art/gemini/talks/<talk id>, 4:5) fills the screen while it plays; once the
+  // talk has ended (its closing line showing) her mood portraits come back at once, without leaving the
+  // conversation (playtest: the CG stayed until the conversation was reopened).
+  const talkCg = dynamicBeat.episodeConcluded ? undefined : artFor("talks", dynamicBeat.episodeId);
   const art = talkCg ? { ...moodArt, portraitUrl: talkCg, imageClassName: "object-cover object-top", imageFilter: undefined } : moodArt;
   const artKey = `${art.portraitUrl}_${art.mood}`;
   const firstArtKey = useRef(artKey);

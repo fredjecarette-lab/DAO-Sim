@@ -108,6 +108,9 @@ interface ExpeditionsViewProps {
   onClaimMission: (missionIndex: number) => void;
   onVisitDomain: (companionId: string) => void;
   domainActions?: import("./world/DomainCourtPanel").DomainActions;
+  /** Open this realm's court (from a companion's Next up): inside if you are there, else its place on the map. */
+  openCourt?: string | null;
+  onCourtOpened?: () => void;
   onReapDomainBenefit: (realmId: string) => void;
   gameState: GameState;
   onStartTravel: (targetId: string, kind: "sect" | "city" | "realm") => void;
@@ -174,6 +177,8 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
   onClaimMission,
   onVisitDomain,
   domainActions,
+  openCourt,
+  onCourtOpened,
   onReapDomainBenefit,
   gameState,
   onStartTravel,
@@ -373,6 +378,8 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
             onToggleRealmOutpost={onToggleRealmOutpost}
             onVisitDomain={onVisitDomain}
             domainActions={domainActions}
+            openCourt={openCourt}
+            onCourtOpened={onCourtOpened}
           />
         )}
 

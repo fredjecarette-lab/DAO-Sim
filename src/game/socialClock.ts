@@ -4,8 +4,9 @@
 import type { GameState } from "../types/game";
 
 export const SOCIAL_PACING = {
-  /** A new conversation with each companion at most this often (two check-ins a day). */
-  conversationEveryMs: 12 * 3600 * 1000,
+  /** A new conversation with each companion at most this often: two check-ins a day even when the times
+   *  drift (a morning and an evening session never miss one). */
+  conversationEveryMs: 10 * 3600 * 1000,
   /** Court whispers that appear on their own each real day. */
   autoWhispersPerDay: 2,
   /** …and how many more the player can find by tapping Observe. */
@@ -83,4 +84,15 @@ export function nextTalkIn(state: GameState, companionId: string, now = Date.now
   if (left <= 0) return "now";
   const h = Math.ceil(left / 3600_000);
   return h <= 1 ? "within the hour" : `in about ${h} hours`;
+}
+
+/**
+ * The real rest a talk asks after the previous one (its authored `restHours`), paced for one session a day:
+ * "a day" is 20 hours (so playing at the same time tomorrow, a little earlier, still finds it), and no rest is
+ * longer than 36 hours (a 72-hour wait read as the story stalling). The rest only starts when you finish a talk,
+ * so leaving her alone pauses her story; nothing queues up.
+ */
+export function talkRestMs(restHours: number): number {
+  const h = restHours <= 24 ? Math.min(restHours, 20) : Math.min(36, restHours * 0.6);
+  return h * 3600 * 1000;
 }

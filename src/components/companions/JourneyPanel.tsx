@@ -82,7 +82,7 @@ export const JourneyPanel: React.FC<{ c: Companion; gameState: GameState; names:
               : nextOpen
               ? <>Ready: <b className="text-ink">{next.title}</b>. Talk to {c.gender === "male" ? "him" : "her"} today.</>
               : <>Next talk unlocks {lockHint(next, c, gameState, done)}.</>}
-            <span className="mt-0.5 block text-[11px] text-ink-3">One new conversation per day.</span>
+            <span className="mt-0.5 block text-[11px] text-ink-3">A new conversation every 10 hours or so.</span>
           </InfoRow>
         )}
         {court && (

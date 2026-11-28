@@ -12,6 +12,7 @@ import {
 } from "../types/game";
 import { getCompanionBondQuest } from "./storyQuests";
 import { installDreams } from "./dreams";
+import { talkRestMs } from "../game/socialClock";
 import { dreamBeatById, dreamProgress, dreamReady, getDream, nextDreamBeat } from "../game/dreams";
 import { COMPANION_MOMENTS, COMPANION_TALKS, ECHO_ARRIVALS, JOINT_SCENES, PAIR_ARCS, REACH_OUTS, getCompanionPack } from "./companions";
 import { missingCostars } from "./companions/costars";
@@ -3074,7 +3075,7 @@ export function talkLockHint(t: CompanionTalk, c: Companion, state: GameState, d
     return u.minMilestones >= 5 ? "after your final bond scene together" : `after bond scene ${u.minMilestones}`;
   if (u.restHours) {
     const last = state.companionStoryProgress?.[c.id]?.lastCompletedAt ?? 0;
-    const left = last + u.restHours * 3_600_000 - Date.now();
+    const left = last + talkRestMs(u.restHours) - Date.now();
     if (last && left > 0) return `in about ${Math.ceil(left / 3_600_000)}h`;
   }
   if (u.pastLife && !pastLifeBond(c.id, state, u.pastLife)) return "only in a life after Samsara";
@@ -3178,7 +3179,7 @@ export function isTalkUnlocked(
   if (u.minMilestones && milestonesDone(companion, state) < u.minMilestones) return false;
   if (u.restHours) {
     const last = state.companionStoryProgress?.[companion.id]?.lastCompletedAt ?? 0;
-    if (last && Date.now() - last < u.restHours * 3_600_000) return false;
+    if (last && Date.now() - last < talkRestMs(u.restHours)) return false;
   }
   if (u.pastLife && !pastLifeBond(companion.id, state, u.pastLife)) return false;
   if (u.pastFlag && !(state.pastLives?.[state.pastLives.length - 1]?.flags ?? []).includes(u.pastFlag)) return false;

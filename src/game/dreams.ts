@@ -26,8 +26,9 @@ export interface DreamProgress {
 }
 
 export const DREAM_TUNING = {
-  /** Real hours between chapters. */
-  restHours: 40,
+  /** Real hours between chapters: one per daily session (20, not 24, so tomorrow's session a little earlier
+   *  still finds it). The wait starts when a chapter is done, so leaving her dream alone pauses it. */
+  restHours: 20,
   /** Spirit Stones: base × (realm + 1) × (1 + chapter × 0.5). */
   stonesBase: 1200,
   /** Each of the two materials: base + chapter × perStep. */

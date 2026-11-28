@@ -66,6 +66,9 @@ interface WorldTravelViewProps {
   domainActions?: DomainActions;
   /** Phase 7: sell surplus items to the city merchant. */
   onSellItem?: (kind: OfferKind, key: string, qty: number) => void;
+  /** Open this realm's court: inside if you are there, else its place on the map (travel from its sheet). */
+  openCourt?: string | null;
+  onCourtOpened?: () => void;
 }
 
 type CityTab = "merchant" | "sell" | "guild" | "npcs";
@@ -113,6 +116,8 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
   onToggleRealmOutpost,
   onVisitDomain,
   domainActions,
+  openCourt,
+  onCourtOpened,
 }) => {
   const [inside, setInside] = useState(false);
   const [cityTab, setCityTab] = useState<CityTab>("merchant");
@@ -146,6 +151,19 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
   useEffect(() => {
     setInside(false);
   }, [here]);
+
+  // A companion's Next up asked for her court.
+  useEffect(() => {
+    if (!openCourt) return;
+    if (here === openCourt) {
+      setInside(true);
+      setRealmTab("court");
+    } else {
+      setSelectedPlace(openCourt);
+    }
+    onCourtOpened?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [openCourt]);
 
   useEffect(() => {
     if (!focusId) return;

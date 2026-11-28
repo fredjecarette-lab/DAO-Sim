@@ -8,6 +8,7 @@ import { BREAKTHROUGH_NOTES, COMPANION_LIVING, REACTION_NOTES, getCompanionPack 
 import { REALM_NAMES_SHORT } from "../data/cultivation/names";
 import { getCompanionCourtingProfile } from "../data/gameData";
 import { dateKey } from "./socialClock";
+import { missingCostars } from "../data/companions/costars";
 
 export const HANGOUTS: { id: HangoutId; name: string; glyph: string; blurb: string }[] = [
   { id: "tea", name: "Tea", glyph: "茶", blurb: "On the terrace" },
@@ -209,8 +210,13 @@ function freshBreakthroughNote(state: GameState, id: string): { text: string; th
   const fresh = (BREAKTHROUGH_NOTES[id] ?? [])
     .filter((n) => n.band === band)
     .map((n) => ({ text: n.text.replace(/\{realm\}/g, realmName), thought: n.thought.replace(/\{realm\}/g, realmName) }))
-    .filter((n) => !said.has(n.text));
+    .filter((n) => !said.has(n.text) && !namesSomeoneUnmet(state, id, n.text));
   return fresh.length ? fresh[Math.floor(Math.random() * fresh.length)] : null;
+}
+
+/** A note that names a companion who hasn't joined yet waits (playtest: notes about people not yet met). */
+function namesSomeoneUnmet(state: GameState, id: string, text: string): boolean {
+  return missingCostars(`word:${id}:${text.slice(0, 60)}`, text, state.companions, [id]);
 }
 
 /**
@@ -221,7 +227,7 @@ function freshReactionNote(state: GameState, id: string, event: ReactionEvent): 
   const said = alreadySaid(state, id);
   const own = livingPack(id)?.reactions?.[event];
   const options = [...(own ? [own] : []), ...(REACTION_NOTES[id] ?? []).filter((n) => n.event === event)];
-  const fresh = options.filter((n) => !said.has(n.text));
+  const fresh = options.filter((n) => !said.has(n.text) && !namesSomeoneUnmet(state, id, n.text));
   return fresh.length ? fresh[Math.floor(Math.random() * fresh.length)] : null;
 }
 
@@ -254,10 +260,19 @@ export function queueReactions(state: GameState, event: ReactionEvent, now = Dat
     const i = Math.max(0, left.findIndex((c) => (r -= weight(c)) <= 0));
     who.push(left.splice(i, 1)[0]);
   }
-  const pick = (s: GameState, id: string) =>
-    (event === "breakthrough" ? freshBreakthroughNote(s, id) : freshReactionNote(s, id, event)) || livingPack(id)!.reactions[event];
+  const pick = (s: GameState, id: string) => {
+    const fresh = event === "breakthrough" ? freshBreakthroughNote(s, id) : freshReactionNote(s, id, event);
+    if (fresh) return fresh;
+    // Her pack's own line again, unless it names someone not yet met (then she stays quiet this time).
+    const own = livingPack(id)!.reactions[event];
+    return namesSomeoneUnmet(s, id, own.text) ? null : own;
+  };
 
-  const notes = who.map((c) => ({ companionId: c.id, ...pick(state, c.id) }));
+  const notes = who
+    .map((c) => ({ c, note: pick(state, c.id) }))
+    .filter((x): x is { c: (typeof who)[number]; note: { text: string; thought: string } } => Boolean(x.note))
+    .map(({ c, note }) => ({ companionId: c.id, ...note }));
+  if (notes.length === 0) return state;
   const saidNotes = { ...(state.saidNotes ?? {}) };
   for (const n of notes) saidNotes[n.companionId] = [...(saidNotes[n.companionId] ?? []), n.text].slice(-40);
   // Word not yet read keeps its place; the new notes join it (one per companion).

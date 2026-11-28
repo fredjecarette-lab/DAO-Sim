@@ -1278,6 +1278,8 @@ export interface GameState {
   companionArtRotation: Record<string, number>;
   buildings: Record<string, number>;
   selectedSeed: CropKey;
+  /** The Herb Terrace master's mandate: seeds she replants, also while you are away (game/gardenMandate.ts). */
+  gardenMandate?: { seeds: CropKey[] };
   seeds: Record<CropKey, number>;
   herbs: Record<CropKey, number>;
   pills: Record<PillKey, number>;

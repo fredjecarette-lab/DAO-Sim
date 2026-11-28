@@ -7,72 +7,81 @@ import { AwaySummary } from "../data/awaySummary";
 interface AwaySummaryCardProps {
   summary: AwaySummary;
   onDismiss: () => void;
-  onHarvest: () => void;
+  /** Kept for callers; ripe plots are no longer offered here. */
+  onHarvest?: () => void;
   onCollectMissions: () => void;
 }
 
-/** One card that tells the player everything that happened while the app was closed. */
-export const AwaySummaryCard: React.FC<AwaySummaryCardProps> = ({
-  summary,
-  onDismiss,
-  onHarvest,
-  onCollectMissions,
-}) => {
-  const lines: string[] = [];
-  if (summary.qiGained > 0) lines.push(`+${formatQi(summary.qiGained)} Qi refined`);
-  (summary.cultivation ?? []).forEach((l) => lines.push(l));
-  if (summary.stonesGained > 0)
-    lines.push(`+${formatNum(summary.stonesGained)} Spirit Stones`);
-  summary.finished.forEach((f) => lines.push(`Finished: ${f}`));
-  (summary.skillLevels ?? []).forEach((l) => lines.push(l));
-  (summary.skillXp ?? []).slice(0, 3).forEach((l) => lines.push(l));
-  summary.gains.slice(0, 6).forEach((g) => lines.push(g));
-  if (summary.gains.length > 6) lines.push(`…and ${summary.gains.length - 6} more`);
-  if (summary.combatSummary) lines.push(summary.combatSummary);
-  if (summary.arrivedAt) lines.push(`Arrived at ${summary.arrivedAt}`);
-  if (summary.injuryHealed) lines.push("Your breakthrough injury has healed");
-  if (summary.blessingsFaded) lines.push("Your shrine blessings faded (out of Devotion)");
+/**
+ * One small card for what happened while the app was closed (playtest: it grew long). Up top, the headline
+ * gains as chips (Qi, stones, skills that levelled); the rest folds behind "More". Ripe herb plots are not
+ * repeated here (the Herb Terrace and the next-step slip say so); missions to collect keep their button.
+ */
+export const AwaySummaryCard: React.FC<AwaySummaryCardProps> = ({ summary, onDismiss, onCollectMissions }) => {
+  const [open, setOpen] = React.useState(false);
+  const chips: { text: string; tone: string }[] = [];
+  if (summary.qiGained > 0) chips.push({ text: `+${formatQi(summary.qiGained)} Qi`, tone: "text-jade" });
+  if (summary.stonesGained > 0) chips.push({ text: `+${formatNum(summary.stonesGained)} Stones`, tone: "text-gold" });
+  (summary.skillLevels ?? []).forEach((l) => chips.push({ text: l, tone: "text-vermilion" }));
+
+  const more: string[] = [];
+  (summary.cultivation ?? []).forEach((l) => more.push(l));
+  summary.finished.forEach((f) => more.push(`Finished: ${f}`));
+  (summary.skillXp ?? []).slice(0, 3).forEach((l) => more.push(l));
+  summary.gains.slice(0, 8).forEach((g) => more.push(g));
+  if (summary.gains.length > 8) more.push(`…and ${summary.gains.length - 8} more`);
+  if (summary.combatSummary) more.push(summary.combatSummary);
+  if (summary.arrivedAt) more.push(`Arrived at ${summary.arrivedAt}`);
+  if (summary.injuryHealed) more.push("Your breakthrough injury has healed");
+  if (summary.blessingsFaded) more.push("Your shrine blessings faded (out of Devotion)");
 
   return (
-    <Panel aria-label="While you were away" className="mb-3" animate>
-      <div className="flex items-start gap-2.5">
-        <Seal glyph="月" tone="jade" size={28} />
-        <div className="min-w-0 flex-1">
-          <h3 className="font-heading text-[15px] font-bold text-ink">While you were away</h3>
-          <p className="text-[11.5px] text-ink-3">
-            {summary.elapsedText} of quiet cultivation
-            {summary.capHours ? ", the most that ripens unwatched. Look in more often to lose nothing." : ""}
-          </p>
-        </div>
+    <Panel aria-label="While you were away" className="mb-3" padding="sm" animate>
+      <div className="flex items-center gap-2">
+        <Seal glyph="月" tone="jade" size={24} />
+        <p className="min-w-0 flex-1 truncate text-[13px] text-ink-2">
+          <span className="font-heading text-[14px] font-bold text-ink">While you were away</span> · {summary.elapsedText}
+          {summary.capHours ? <span className="text-ink-3"> (the most that ripens)</span> : null}
+        </p>
         <button
           type="button"
           onClick={onDismiss}
           aria-label="Dismiss summary"
-          className="pressable -mr-2 -mt-2 grid h-11 w-11 shrink-0 place-items-center text-ink-3"
+          className="pressable -my-2 -mr-1.5 grid h-10 w-10 shrink-0 place-items-center text-ink-3"
         >
-          <InkIcon name="close" size={16} />
+          <InkIcon name="close" size={15} />
         </button>
       </div>
-      {lines.length > 0 && (
-        <ul className="mt-2 space-y-0.5 text-[12.5px] tabular-nums text-ink-2">
-          {lines.map((l) => (
-            <li key={l}>· {l}</li>
+      {(chips.length > 0 || more.length > 0 || summary.readyMissions > 0) && (
+        <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+          {chips.map((c) => (
+            <span key={c.text} className={`rounded-full bg-paper-4 px-2.5 py-0.5 text-[12px] font-semibold tabular-nums ${c.tone}`}>
+              {c.text}
+            </span>
           ))}
-        </ul>
-      )}
-      {(summary.readyHerbs > 0 || summary.readyMissions > 0) && (
-        <div className="mt-2.5 flex flex-wrap gap-2">
-          {summary.readyHerbs > 0 && (
-            <Button variant="jade" size="sm" onClick={onHarvest}>
-              Harvest {summary.readyHerbs} plot{summary.readyHerbs > 1 ? "s" : ""}
-            </Button>
+          {more.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setOpen((o) => !o)}
+              aria-expanded={open}
+              className="pressable rounded-full px-2 py-0.5 text-[12px] font-semibold text-vermilion"
+            >
+              {open ? "Less" : `More (${more.length})`}
+            </button>
           )}
           {summary.readyMissions > 0 && (
-            <Button fx="shimmer" variant="gold" size="sm" onClick={onCollectMissions}>
+            <Button fx="shimmer" variant="gold" size="sm" className="ml-auto" onClick={onCollectMissions}>
               Collect {summary.readyMissions} mission{summary.readyMissions > 1 ? "s" : ""}
             </Button>
           )}
         </div>
+      )}
+      {open && (
+        <ul className="mt-1.5 space-y-0.5 border-t border-[color:var(--hairline)] pt-1.5 text-[12px] tabular-nums text-ink-2">
+          {more.map((l) => (
+            <li key={l}>· {l}</li>
+          ))}
+        </ul>
       )}
     </Panel>
   );

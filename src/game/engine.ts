@@ -10,6 +10,7 @@ import { REALM_OUTPOSTS, getLocationDisplayName } from "../data/worldData";
 import { CropKey, DailyQuest, GameState, QuestActionType, ResourceKey } from "../types/game";
 import { RewardBurstKind, captureRewardOrigin, emitRewardBurst, noteIncomingReward } from "../components/RewardFlyOverlay";
 import { GARDEN_TUNING, emptyPlot, harvestPlot, plotOpen } from "../data/garden";
+import { mandateStatus, tendGardenMandate } from "./gardenMandate";
 import { LIBRARY_STUDIES, TRAINING_DRILLS } from "../data/sectBuildings";
 import { TimedJob, jobUnitsDue } from "../data/timedActions";
 import { afterClassicCraftUnit, finishLifeCraftUnit, gainFarmingHarvest, stepLifeSkills } from "./skillsEngine";
@@ -90,12 +91,31 @@ export function stepGatheringAndStewards(
 
   // Garden Steward harvests train Farming (at the steward's share); applied to the result below.
   const stewardHarvests: { crop: CropKey; grade?: string }[] = [];
+  // The garden mandate (S-rank Herb Terrace master): harvests and replants from her seed list, online on the
+  // pulse and over the time away (elapsedMs is the capped gap then). It replaces the steward's garden round.
+  const mandateOn = Boolean(prev.gardenMandate?.seeds.length) && mandateStatus(prev).ok;
+  if (mandateOn && (runStewardPulse || elapsedMs > 10_000)) {
+    const now = Date.now();
+    const terrace = prev.buildings.herb_terrace ?? 0;
+    const doubleChance = Math.min(0.95, 0.25 + terrace * 0.12 + rates.skillBonuses.doubleHarvestBonus);
+    const r = tendGardenMandate(prev, now, now - elapsedMs, rates.growTimeMult, doubleChance);
+    if (r) {
+      nextPlots = r.plots;
+      nextHerbs = r.herbs;
+      nextSeeds = r.seeds;
+      stewardHarvests.push(...r.harvests);
+      if (r.plotsHarvested > 0) {
+        nextCounters = { ...nextCounters, harvested: (nextCounters?.harvested ?? 0) + r.plotsHarvested };
+        nextDailyQuests = advanceQuestProgress(nextDailyQuests, "harvest", r.plotsHarvested);
+      }
+    }
+  }
   if (runStewardPulse) {
     const now = Date.now();
     const stewardBonus = rates.skillBonuses.stewardBonusRank ?? 0;
 
     // Garden Steward: auto-harvest ripe plots & auto-replant/water
-    if (prev.stewards?.garden) {
+    if (prev.stewards?.garden && !mandateOn) {
       let harvestedAny = 0;
       let harvestedPlots = 0;
       const updatedHerbs = { ...nextHerbs };

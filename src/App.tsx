@@ -3988,6 +3988,7 @@ export default function App() {
             subView={sectSubView}
             onChangeSubView={setSectSubView}
             innerReq={sectInnerReq}
+            onSetGardenMandate={(seeds) => setGame((prev) => ({ ...prev, gardenMandate: { seeds } }))}
             onInnerReqUsed={() => setSectInnerReq(null)}
             jobs={game.jobs ?? []}
             onFocusJob={openStationFocus}

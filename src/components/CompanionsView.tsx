@@ -164,7 +164,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   const [internalOpenId, setInternalOpenId] = useState<string | null>(null);
   const openId = controlledOpenId !== undefined ? controlledOpenId : internalOpenId;
   const setOpenId = onOpenCompanion ?? setInternalOpenId;
-  const [pageTab, setPageTab] = useState<CompanionPageTab>("stats");
+  const [pageTab, setPageTab] = useState<CompanionPageTab>("quests");
   // The gate visitor being met in the gate pop-up (closes once the oath is sealed).
   const [greetId, setGreetId] = useState<string | null>(null);
   const greetCompanion = greetId ? companions.find((c) => c.id === greetId && !c.recruited) ?? null : null;
@@ -253,7 +253,9 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
       setPageTab(requestedPageTab);
       onRequestedPageTabUsed?.();
     } else if (pageOpenedRef.current !== openId) {
-      setPageTab(talkable ? "stats" : "quests");
+      // Her story first (playtest: story and quests matter most, bond numbers and the day's pastimes less).
+      void talkable;
+      setPageTab("quests");
     }
     pageOpenedRef.current = openId;
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -321,6 +321,15 @@ export function dreamPlates(id: string): { url: string; label: string }[] {
   ].filter((p) => p.url);
 }
 
+/** The CGs of her turning-point talks that exist (art/gemini/talks/<id>_t01|t05|t10). */
+export function talkPlates(id: string): { url: string; label: string }[] {
+  return [
+    ["t01", "Her first real talk"],
+    ["t05", "The middle of her story"],
+    ["t10", "Her last talk"],
+  ].map(([t, label]) => ({ url: artFor("talks", `${id}_${t}`) ?? "", label })).filter((p) => p.url);
+}
+
 /** Her tale's chapter paintings that exist (art/gemini/tale/<id>_1…4). */
 export function talePlates(id: string, titles: string[] = []): { url: string; label: string }[] {
   return [1, 2, 3, 4].map((n) => ({ url: artFor("tale", `${id}_${n}`) ?? "", label: titles[n - 1] ?? `Chapter ${n}` })).filter((p) => p.url);
@@ -341,7 +350,7 @@ function storyPlates(): { id: string; url: string; title: string; subtitle: stri
 export function galleryUniverse(): string[] {
   const women = Object.keys(COMPANION_ART_SETS);
   return [
-    ...women.flatMap((id) => [...weddingPlates(id), ...dreamPlates(id), ...talePlates(id)].map((p) => p.url)),
+    ...women.flatMap((id) => [...weddingPlates(id), ...dreamPlates(id), ...talePlates(id), ...talkPlates(id)].map((p) => p.url)),
     ...Object.keys(DREAMS).flatMap((id) => dreamPlates(id).map((p) => p.url)),
     ...DOMAIN_COURTS.flatMap((d) => weddingPlates(d.companionId).map((p) => p.url)),
     ...storyPlates().map((p) => p.url),
@@ -1254,6 +1263,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
     if (!hasMetCompanion(state, comp)) continue;
     const taleTitles = (getCompanionPack(comp.id)?.bondQuest?.steps ?? []).map((st) => st.title);
     const sets = [
+      { key: "talk", sub: "Tales", title: `${comp.name}: turning points`, plates: talkPlates(comp.id), hint: "Appears as you talk" },
       { key: "tale", sub: "Tales", title: `${comp.name}: ${comp.gender === "male" ? "his" : "her"} tale`, plates: talePlates(comp.id, taleTitles), hint: "Appears as their tale unfolds" },
       ...(comp.gender !== "female" ? [] : [
       { key: "wed", sub: "Weddings", title: `${comp.name}: the wedding`, plates: weddingPlates(comp.id), hint: "Appears once you have wed her" },

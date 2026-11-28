@@ -52,7 +52,7 @@ export const MomentDialog: React.FC<{ game: GameState; open: boolean; onClose: (
       <ParchmentDialog
         hero={
           art ? (
-            <div className="relative h-48 overflow-hidden">
+            <div className="relative h-[38dvh] overflow-hidden">
               <img src={art} alt="" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[var(--paper-2)] to-transparent" />
             </div>
@@ -60,7 +60,9 @@ export const MomentDialog: React.FC<{ game: GameState; open: boolean; onClose: (
         }
         open={open}
         onClose={onClose}
-        placement="center"
+        // A painted moment: full screen like every story moment (consistency pass).
+        fullscreen
+        z={56}
         closeLabel="Go on"
         title={mem.title}
         subtitle={`${hall?.name ?? "A hall"} · restored`}
@@ -92,7 +94,7 @@ export const MomentDialog: React.FC<{ game: GameState; open: boolean; onClose: (
   const painting = artFor("moments", zoneId);
   const backdrop = painting ?? artFor("zones", zoneId);
   const hero = backdrop ? (
-    <div className="relative h-52 overflow-hidden">
+    <div className="relative h-[42dvh] overflow-hidden">
       <img src={backdrop} alt="" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
       {!painting && <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(250,246,236,0.05),rgba(250,246,236,0.15)_55%,var(--paper-2))]" />}
       {!painting && figure && (
@@ -106,7 +108,9 @@ export const MomentDialog: React.FC<{ game: GameState; open: boolean; onClose: (
       hero={hero}
       open={open}
       onClose={onClose}
-      placement="center"
+      // A painted moment: full screen like every story moment (consistency pass).
+      fullscreen
+      z={56}
       closeLabel="Go on"
       title={m.title}
       subtitle={`${node?.name ?? "Gathering"} · ${ZONES[p.region]?.name ?? ""}`}

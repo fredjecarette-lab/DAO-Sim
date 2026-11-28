@@ -50,7 +50,10 @@ export const StoryDispatchModal: React.FC<StoryDispatchModalProps> = ({
     <ParchmentDialog
       open={Boolean(dispatch)}
       onClose={onDefer}
-      z={55}
+      // A story event: full screen like every story moment (consistency pass; it was a pull-up sheet).
+      fullscreen
+      width="lg"
+      z={56}
       title={d?.title ?? ""}
       subtitle={d?.subtitle}
       closeLabel="Save dispatch for later"

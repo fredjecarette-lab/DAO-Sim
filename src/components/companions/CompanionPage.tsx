@@ -39,6 +39,7 @@ import { getCompanionPack } from "../../data/companions";
 import { getArrivalScene } from "../../data/guidedDialogue";
 import { JourneyPanel } from "./JourneyPanel";
 import { DreamPanel } from "./DreamPanel";
+import { WEDDING_BOND_SCENES, domainStage, getDomainCourtByCompanion } from "../../data/domains";
 import { dreamNeed, dreamProgress, dreamReady, getDream } from "../../game/dreams";
 import { hasMetCompanion } from "../../data/companions/costars";
 import { knownTastes } from "../../game/giftKnowledge";
@@ -112,6 +113,8 @@ export interface CompanionPageProps {
   onReapDomainBenefit: (realmId: string) => void;
   onAdvanceMaidenQuest: (companionId: string) => void;
   onAdvanceCompanionBondQuest?: (companionId: string) => void;
+  /** Open a realm's court (World › her realm › Her Court). */
+  onGoToCourt?: (realmId: string) => void;
   /** Replay a finished chapter of her tale (its full-screen scene). */
   onReplayTale?: (companionId: string, stepIndex: number) => void;
   /** Her dream (game/dreams.ts). */
@@ -926,6 +929,27 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
       return { text: `Gate questline: ${currentRecruitStep.title}`, cta: "Go on", act: toStory };
     if (c.staysInDomain && questDef && domainOpen && activeQuestStep && canAffordQuest)
       return { text: `${questDef.title}: ${activeQuestStep.title}`, cta: "Go on", act: toStory };
+    // A realm sovereign: her pact or wedding is ready at her court, or her dream needs you there in person.
+    const court = getDomainCourtByCompanion(c.id);
+    if (court && p.onGoToCourt) {
+      const stage = domainStage(gameState, court.realmId);
+      const goCourt = () => p.onGoToCourt?.(court.realmId);
+      const ready = (r: { affection: number; trust: number; stones: number; resources?: Partial<Record<string, number>>; pills?: Partial<Record<string, number>> }, scenes = 0) =>
+        (c.completedMilestones?.length ?? 0) >= scenes &&
+        c.affection >= r.affection &&
+        c.trust >= r.trust &&
+        gameState.stones >= r.stones &&
+        Object.entries(r.resources ?? {}).every(([k, n]) => ((gameState.resources as Record<string, number>)[k] ?? 0) >= (n ?? 0)) &&
+        Object.entries(r.pills ?? {}).every(([k, n]) => ((gameState.pills as Record<string, number>)[k] ?? 0) >= (n ?? 0));
+      if (stage === "sworn" && ready(court.pact.req)) return { text: `${court.courtName}: the pact can be sworn`, cta: "Her court", act: goCourt };
+      if (stage === "pact" && ready(court.wedding.req, WEDDING_BOND_SCENES)) return { text: `${court.courtName}: the wedding is ready`, cta: "Her court", act: goCourt };
+      if (dreamP.told && !dreamP.done && c.recruited) {
+        const n = dreamNeed(gameState, c.id, dreamP.step);
+        const step = getDream(c.id)?.steps[dreamP.step];
+        if (n && step && n.kind === "court" && n.waitMs === 0 && !n.ok)
+          return { text: `${step.title}: she needs you at ${court.courtName}`, cta: "Her court", act: goCourt };
+      }
+    }
     if (dreamActionable) {
       const d = getDream(c.id);
       return {

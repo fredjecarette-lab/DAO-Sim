@@ -607,6 +607,8 @@ export default function App() {
   const [companionPageId, setCompanionPageId] = useState<string | null>(null);
   /** Which tab a companion page should open on, when a link asks for one (e.g. "quests"). */
   const [companionPageTabReq, setCompanionPageTabReq] = useState<CompanionPageTab | null>(null);
+  // A realm whose court a companion's Next up asked to open (World › that realm › Her Court).
+  const [courtReq, setCourtReq] = useState<string | null>(null);
 
   // Reset open companion page when switching away from the Companions tab so returning lands on the roster.
   useEffect(() => {
@@ -988,6 +990,9 @@ export default function App() {
       }
     } else if (tab === "sect" && sub) {
       setSectSubView(sub as SectSubView);
+    } else if (tab === "expeditions" && sub?.startsWith("court:")) {
+      setExpSubView("world");
+      setCourtReq(sub.slice(6));
     } else if (tab === "expeditions" && sub) {
       setExpSubView(sub as ExpSubView);
     } else if (tab === "companions") {
@@ -4080,6 +4085,8 @@ export default function App() {
             onClaimMission={handleClaimMission}
             onVisitDomain={handleVisitDomain}
             domainActions={domainActions}
+            openCourt={courtReq}
+            onCourtOpened={() => setCourtReq(null)}
             onReapDomainBenefit={handleReapDomainBenefit}
             gameState={game}
             onStartTravel={handleStartTravel}
@@ -4157,6 +4164,7 @@ export default function App() {
               onSeeMoment: () => setGame((prev) => markMomentSeen(prev)),
             }}
             dreams={{ onTell: domainActions.handleTellDream, onAdvance: domainActions.handleAdvanceDream }}
+            onGoToCourt={(realmId) => handleActionJump("expeditions", `court:${realmId}`)}
             onReplayTale={(cid, i) => {
               const comp = game.companions.find((x) => x.id === cid);
               if (comp) showTaleScene(comp, i, true);

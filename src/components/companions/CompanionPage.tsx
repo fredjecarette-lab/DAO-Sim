@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { sceneText } from "../ui/SceneText";
 import { personalize } from "../../game/playerName";
 import { Check, Crown, Heart, MessageSquare, Moon, Shield, Flame, Sparkles, Gift, Lock } from "lucide-react";
@@ -36,9 +36,11 @@ import type {
   ScrollKey,
 } from "../../types/game";
 import { getCompanionPack } from "../../data/companions";
-import { getArrivalScene } from "../../data/guidedDialogue";
+import { bondReadiness, getArrivalScene } from "../../data/guidedDialogue";
 import { JourneyPanel } from "./JourneyPanel";
 import { DreamPanel } from "./DreamPanel";
+import { XP_TABLE } from "../../data/skills/xp";
+import { dateKey } from "../../game/socialClock";
 import { WEDDING_BOND_SCENES, domainStage, getDomainCourtByCompanion } from "../../data/domains";
 import { HALL_SIGNATURE_COMPANIONS, getCompanionHallFit } from "../../data/sectBuildings";
 import { BUILDINGS } from "../../data/gameData";
@@ -53,7 +55,6 @@ import { bondEntry } from "../../game/bondLadder";
 import { INNER_CIRCLE_MAX } from "../../game/innerCircle";
 import type { HangoutId } from "../../types/companionStory";
 import type { ClosenessKind } from "../../game/livingTogether";
-import { dateKey } from "../../game/socialClock";
 import { Prose } from "../journal/FateLedger";
 import {
   Button,
@@ -144,6 +145,27 @@ const SLOT_ICON: Partial<Record<EquipSlot, "weapon" | "robe" | "treasure">> = { 
 export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
   const { c, gameState, alignment, compMap, realmStatus, stones, herbs, playerPower, qiPillCount, incenseCount } = p;
   const [gearSlot, setGearSlot] = useState<EquipSlot | null>(null);
+  // What a gift, a pastime, incense or training just gave (playtest: there was no way of knowing): a chip under
+  // her stats for a moment whenever they change while her page is open.
+  const prevStats = useRef<{ id: string; affection: number; trust: number; awe: number; level: number } | null>(null);
+  const [statDelta, setStatDelta] = useState<{ text: string; key: number } | null>(null);
+  useEffect(() => {
+    const cur = { id: c.id, affection: c.affection, trust: c.trust, awe: c.awe, level: c.level };
+    const before = prevStats.current;
+    prevStats.current = cur;
+    if (!before || before.id !== c.id) return;
+    const sign = (n: number) => (n > 0 ? `+${n}` : `${n}`);
+    const parts = [
+      cur.affection !== before.affection ? `${sign(cur.affection - before.affection)} ${c.gender === "male" ? "Brotherhood" : "Affection"}` : "",
+      cur.trust !== before.trust ? `${sign(cur.trust - before.trust)} Trust` : "",
+      cur.awe !== before.awe ? `${sign(cur.awe - before.awe)} Awe` : "",
+      cur.level !== before.level ? `Lv.${cur.level}` : "",
+    ].filter(Boolean);
+    if (!parts.length) return;
+    setStatDelta({ text: parts.join(" · "), key: Date.now() });
+    const t = window.setTimeout(() => setStatDelta(null), 2800);
+    return () => window.clearTimeout(t);
+  }, [c.id, c.affection, c.trust, c.awe, c.level, c.gender]);
 
   const court = getCompanionCourtingProfile(c, gameState);
   const art = getDynamicCompanionOverviewArt(c, gameState.chatHistory?.[c.id] ?? []);
@@ -457,6 +479,9 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
   const giftsUsedToday = giftQuota && giftQuota.day === gameState.day ? giftQuota.count : 0;
   const giftLimitReached = giftsUsedToday >= DAILY_GIFT_LIMIT;
   const mentorReady = p.realmIndex >= 2 || c.awe >= 40;
+  const readiness = bondReadiness(c, gameState);
+  // One Train / Corrupt session a day each (it was free and unlimited).
+  const trainedToday = gameState.trainedOn?.[c.id] === dateKey();
   const cooldownSec = Math.max(0, Math.ceil(((p.domainBenefitCooldowns[c.homeRealmId] ?? 0) - p.now) / 1000));
 
   const giftsTab =
@@ -537,16 +562,16 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
             <Button
               variant="ghost"
               size="sm"
-              disabled={!mentorReady}
+              disabled={!mentorReady || trainedToday}
               onClick={() => p.onMentorCompanion(c.id, "train")}
               icon={<Shield className="h-4 w-4 text-jade" />}
             >
-              Train
+              {trainedToday ? "Trained today" : "Train"}
             </Button>
             <Button
               variant="ghost"
               size="sm"
-              disabled={!mentorReady}
+              disabled={!mentorReady || trainedToday}
               onClick={() => p.onMentorCompanion(c.id, "corrupt")}
               icon={<Flame className="h-4 w-4 text-vermilion" />}
             >
@@ -805,7 +830,37 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
   const worn = wornByMap(gameState);
   const gearSlots = gameState.companionGear?.[c.id] ?? {};
   const gearBonuses = computeCompanionGearStats(c, gameState.companionGear ?? {}, gameState.inventoryGear ?? []);
+  // How she grows (playtest: levels were hard to follow): her level, the bar of hunting XP to the next one,
+  // what a level does and every way to raise one.
+  const xpNow = c.combatXp ?? 0;
+  const xpFrom = XP_TABLE[Math.min(c.level, XP_TABLE.length - 1)] ?? 0;
+  const xpTo = XP_TABLE[Math.min(c.level + 1, XP_TABLE.length - 1)] ?? xpFrom;
+  // Levels from training, expeditions or manuals can run ahead of her hunting XP; hunting then needs her XP to
+  // reach the next level's mark, so the bar counts from zero in that case.
+  const xpPct = xpTo <= 0 ? 1 : xpNow >= xpFrom && xpTo > xpFrom ? Math.min(1, (xpNow - xpFrom) / (xpTo - xpFrom)) : Math.min(1, xpNow / xpTo);
+  const manuals = gameState.scrolls?.companionManual ?? 0;
+  const growthPanel = (
+    <Panel>
+      <ScrollHeader title={`Level ${c.level}`} meta={`+${c.level * 28} Power`} />
+      <ProgressBar value={xpPct} tone="jade" size="sm" label={`${c.name}'s hunting XP`} />
+      <p className="mt-1 text-[11px] tabular-nums text-ink-3">
+        {`${Math.max(0, xpTo - xpNow).toLocaleString()} hunting XP to Lv.${c.level + 1}`}
+      </p>
+      <ul className="mt-2 space-y-1 text-[12px] leading-snug text-ink-2">
+        <li><b className="text-ink">Hunt with {c.gender === "male" ? "him" : "her"}</b> in your party: XP from every kill.</li>
+        <li><b className="text-ink">Train</b> (Together tab): one level a day{trainedToday ? " (done today)" : ""}.</li>
+        <li><b className="text-ink">Expeditions</b>: a level for everyone who returns.</li>
+        <li><b className="text-ink">Martial Arena</b> sessions: one to three levels for pills and materials.</li>
+        <li><b className="text-ink">Companion Manual</b> (Talisman Workshop): one level each{manuals ? ` · you have ${manuals}` : ""}.</li>
+      </ul>
+      <p className="mt-2 border-t border-[color:var(--hairline)] pt-2 text-[11px] leading-snug text-ink-3">
+        Each level: +28 Power, +14% to {c.gender === "male" ? "his" : "her"} Hall Master bonus (up to Lv.21) and faster overseeing (up to Lv.25).
+      </p>
+    </Panel>
+  );
   const gearTab = (
+    <div className="space-y-4">
+    {growthPanel}
     <Panel>
       <ScrollHeader
         title="Gear"
@@ -863,6 +918,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
         </Button>
       )}
     </Panel>
+    </div>
   );
 
   const gearCandidates = gearSlot
@@ -1096,6 +1152,13 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
             <p className="mt-1 line-clamp-2 text-[11.5px] leading-snug text-ink-2">
               {court.archetypeLabel}: <span className="font-semibold text-ink">{court.dispositionStage}</span>
             </p>
+            {/* Hearts wait on her tale (3 before it, 5/7/8 after each chapter, 10 once told): say so when that is
+                what holds them back, or 95 Affection beside 3/10 hearts reads as a contradiction (playtest). */}
+            {readiness.rawHearts > readiness.hearts && (
+              <p className="mt-0.5 text-[11px] leading-snug text-ink-3">
+                {c.gender === "male" ? "His" : "Her"} tale holds the next {readiness.rawHearts - readiness.hearts === 1 ? "heart" : "hearts"} · Tale {["I", "II", "III", "IV", "V"][Math.min(4, readiness.questStage)]}
+              </p>
+            )}
           </div>
         </div>
 
@@ -1107,6 +1170,13 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
               <StatTile label="Awe" value={c.awe} tone="gold" />
               {c.gender === "female" && <StatTile label="Jealousy" value={c.jealousy} />}
             </div>
+            {statDelta && (
+              <div className="pointer-events-none relative h-0">
+                <span key={statDelta.key} className="stat-delta absolute left-1/2 top-1 z-10 -translate-x-1/2 whitespace-nowrap rounded-full bg-jade px-3 py-1 text-[12px] font-bold text-white shadow-[0_3px_10px_rgba(20,40,30,0.3)]">
+                  {statDelta.text}
+                </span>
+              </div>
+            )}
             {/* Talk (used most) and Free talk side by side. */}
             <div className="flex gap-2 p-3.5 pt-3">
               <Button

@@ -1296,6 +1296,9 @@ export interface GameState {
   dreams?: Record<string, import("../game/dreams").DreamProgress>;
   /** Times a companion sought you out (answered visit cards), newest last; kept out of her conversation. */
   visitLog?: Record<string, { text: string; thought?: string; at: number }[]>;
+  /** The day (dateKey) each companion last had her Train / Corrupt session: once a day (it was free and
+   *  unlimited: endless levels, Trust and Awe). */
+  trainedOn?: Record<string, string>;
   /** Journal › Messages (game/inbox.ts): dream notes, court letters, newly unlocked things. */
   inbox?: import("../game/inbox").InboxItem[];
   /** A spirit-root roll made but not yet accepted (fate's answer is final, even across a restart). */

@@ -58,6 +58,12 @@ function useSmoothArc(layer: number, frac: number, peakFull: boolean): Shown {
     // Steps glide linearly across the whole second, so the arc never pauses between ticks (even early
     // on, when one tick is a large share of a layer). Only a huge jump or Qi going down eases instead.
     const big = target - prev.target > 0.35 || target < prev.target;
+    // A step too small to see (later layers take minutes) is set at once: gliding it repainted the ring on
+    // every frame, all the time, for no visible change (playtest: the phone ran warm).
+    if (!big && Math.abs(target - prev.target) < 0.004) {
+      setShown({ v: target, ms: 0, ease: "linear" });
+      return;
+    }
     setShown({ v: target, ms: big ? 500 : GLIDE_MS, ease: big ? "ease-out" : "linear" });
   }, [layer, target, peakFull]);
   return shown;

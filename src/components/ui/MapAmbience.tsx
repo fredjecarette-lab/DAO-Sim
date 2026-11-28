@@ -2,6 +2,7 @@
 // spirit motes rising like sparks from incense. Sits between the painting and the buttons, never
 // takes a touch, and moves only transform/opacity (compositor-only, cheap on phones). Off under
 // prefers-reduced-motion. Suggested at the playtest of 22 November ("make the maps feel magical").
+// Counts halved after the playtest of 28 November (the phone ran warm): each one is its own layer.
 
 import React, { useMemo } from "react";
 
@@ -55,15 +56,15 @@ export const MapAmbience: React.FC<Props> = React.memo(({ variant }) => {
       delay: -r() * 140,
       o: 0.45 + r() * 0.35,
     }));
-    const dust = Array.from({ length: tall ? 46 : 28 }, () => ({
+    const dust = Array.from({ length: tall ? 24 : 14 }, () => ({
       x: r() * 100,
       y: r() * 100,
       s: 2 + r() * 2.5,
       dur: 2.4 + r() * 3.2,
       delay: -r() * 5,
     }));
-    const glints = Array.from({ length: tall ? 14 : 8 }, () => ({ x: 6 + r() * 88, y: 4 + r() * 92, dur: 5 + r() * 6, delay: -r() * 11 }));
-    const motes = Array.from({ length: tall ? 30 : 18 }, () => ({
+    const glints = Array.from({ length: tall ? 8 : 5 }, () => ({ x: 6 + r() * 88, y: 4 + r() * 92, dur: 5 + r() * 6, delay: -r() * 11 }));
+    const motes = Array.from({ length: tall ? 16 : 10 }, () => ({
       x: r() * 100,
       y: 10 + r() * 88,
       dur: 5 + r() * 5,

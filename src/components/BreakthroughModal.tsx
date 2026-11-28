@@ -111,6 +111,15 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
   onClose,
 }) => {
   const [stage, setStage] = useState<Stage>("requirements");
+  // Escape and Android's back button close it before the attempt or once the result shows, never in the
+  // middle of the attempt itself (the stability pass found back did nothing here).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && (stage === "requirements" || stage === "result")) onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [stage, onClose]);
   const [buildLine, setBuildLine] = useState(0);
   const [outcome, setOutcome] = useState<BreakthroughOutcome | null>(null);
   const [perf, setPerf] = useState<BreakthroughPerformance | null>(null);

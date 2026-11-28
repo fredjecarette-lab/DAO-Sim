@@ -60,6 +60,19 @@ export const FreeTalkScreen: React.FC<Props> = ({ companion, game, alignmentLabe
   // Re-render when the key is added in Settings.
   usePref("geminiKey");
   const ready = freeTalkAvailable();
+  // Escape, and Android's back button (utils/nativeApp.ts sends it as Escape): close what is on top first
+  // (the whole-picture view handles its own), then the screen (the stability pass found it ignored back).
+  React.useEffect(() => {
+    if (!companion) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || artOnly) return;
+      if (picking) setPicking(false);
+      else if (confirmAfresh) setConfirmAfresh(false);
+      else onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [companion, artOnly, picking, confirmAfresh, onClose]);
   const c = companion;
   const members = c
     ? [c, ...guestIds.map((id) => game.companions.find((x) => x.id === id)).filter((x): x is Companion => Boolean(x))]

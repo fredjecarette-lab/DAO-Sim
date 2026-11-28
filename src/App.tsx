@@ -289,10 +289,13 @@ export default function App() {
     // Done here, every later opening is as quick as a second one. Skipped during the tutorial.
     const nextFrame = () => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
     const sleep = (ms: number) => new Promise<void>((r) => timers.push(window.setTimeout(r, ms)));
+    // Set when the warm-up runs out of time: it must stop switching screens before the start-up screen
+    // fades (playtest: on a slower phone it was still flipping to the World map as the game appeared).
+    let stopWarm = false;
     const warmScreens = async () => {
       if (latestGame.current.tutorial?.status === "active") return;
       for (const tab of ["sect", "expeditions"] as TabId[]) {
-        if (cancelled) return;
+        if (cancelled || stopWarm) return;
         setCurrentTab(tab);
         await nextFrame();
         await sleep(120); // the page-turn swap
@@ -300,8 +303,6 @@ export default function App() {
         await Promise.race([Promise.all(imgs.map((i) => i.decode().catch(() => undefined))), sleep(1500)]);
         await nextFrame();
       }
-      if (!cancelled) setCurrentTab("cultivate");
-      await nextFrame();
     };
     // The pictures load while the Sect and World screens are opened behind the start-up screen: a
     // picture's decode waits for it to arrive anyway, so the two run side by side (they took turns,
@@ -310,6 +311,15 @@ export default function App() {
       Promise.race([work, new Promise((r) => timers.push(window.setTimeout(r, 15000)))]),
       Promise.race([warmScreens(), sleep(4000)]),
     ])
+      // Whatever the warm-up got through, it stops here and the home screen is shown and painted (two
+      // frames) before the start-up screen starts to fade, so no other screen can flash past.
+      .then(async () => {
+        stopWarm = true;
+        if (cancelled) return;
+        setCurrentTab("cultivate");
+        await nextFrame();
+        await nextFrame();
+      })
       .then(() => {
       if (cancelled) return;
       const wait = Math.max(0, 900 - (performance.now() - started));

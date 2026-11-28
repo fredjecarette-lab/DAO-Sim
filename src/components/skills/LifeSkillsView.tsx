@@ -224,6 +224,7 @@ export const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; i
   else if (isGatheringSkill(skill))
     content = (
       <GatheringSkillPage
+        part="list"
         game={game}
         skill={skill}
         tab={current as GatherTab}
@@ -247,6 +248,7 @@ export const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; i
   else if (station)
     content = (
       <ProductionStation
+        part="body"
         game={game}
         station={station}
         playerPower={props.playerPower}
@@ -291,6 +293,36 @@ export const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; i
           </p>
         )}
       </Panel>
+      {/* What you are doing now, under the level and above the tabs, on every tab (playtest): the tool in your
+          hand and the scene at work for a gathering craft, the running job and its scene at a station. */}
+      {isGatheringSkill(skill) && (
+        <GatheringSkillPage
+          part="top"
+          game={game}
+          skill={skill}
+          tab="locations"
+          actions={props.actions}
+          onPlayLive={props.onPlayLive}
+          onOpenSkill={(s) => onOpenSkill(s)}
+          heroPortrait={props.heroPortrait}
+          onShowTools={() => setTab("tools")}
+        />
+      )}
+      {station && !isGatheringSkill(skill) && SKILL_DEFS[skill].group !== "combat" && skill !== "farming" && skill !== "meditation" && skill !== "rites" && (
+        <ProductionStation
+          part="top"
+          game={game}
+          station={station}
+          playerPower={props.playerPower}
+          actions={props.actions}
+          onFocusJob={props.onFocusJob}
+          onConsumePill={props.onConsumePill}
+          onUseUtilityScroll={props.onUseUtilityScroll}
+          onDeliverCommission={props.onDeliverCommission}
+          onManageGear={props.onManageGear}
+          heroPortrait={props.heroPortrait}
+        />
+      )}
       <RibbonTabs<AnyTab>
         label={`${def.name} sections`}
         tabs={tabs}

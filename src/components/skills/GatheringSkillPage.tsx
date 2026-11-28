@@ -42,6 +42,9 @@ interface Props {
   heroPortrait?: string;
   /** Switch this skill's page to its Tools tab. */
   onShowTools?: () => void;
+  /** "top": the tool in your hand and the scene at work (above the tabs, under the level, on every tab);
+   *  "list": the regions and materials (the Materials tab). Left out: both. */
+  part?: "top" | "list";
 }
 
 const pct = (n: number) => `${Math.round(n * 100)}%`;
@@ -245,7 +248,7 @@ const GathererNotes: React.FC<{ game: GameState; zi: number }> = ({ game, zi }) 
   );
 };
 
-export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions, onPlayLive, onOpenSkill, heroPortrait, onShowTools }) => {
+export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions, onPlayLive, onOpenSkill, heroPortrait, onShowTools, part }) => {
   const def = SKILL_DEFS[skill];
   // Re-sync the smooth progress bar with the game when the app comes back to the foreground.
   const [syncKey, setSyncKey] = useState(0);
@@ -280,8 +283,8 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
     return nodes.reduce((best, n) => (canUseNode(game, n) ? Math.max(best, regionIndexOf(n)) : best), 0);
   });
 
-  if (tab === "tools") return <ToolsTab game={game} skill={skill} actions={actions} onOpenForge={() => onOpenSkill("forging")} />;
-  if (tab === "overseer") return <OverseerTab game={game} skill={skill} actions={actions} />;
+  if (part !== "top" && tab === "tools") return <ToolsTab game={game} skill={skill} actions={actions} onOpenForge={() => onOpenSkill("forging")} />;
+  if (part !== "top" && tab === "overseer") return <OverseerTab game={game} skill={skill} actions={actions} />;
 
   const speedOf = (node: GatheringNodeDef) => gatherSpeedBreakdown(game, skill, node.id, rates.gatherSpeedMult, rates.lifeBonuses);
   // This craft's overseer, shown working in the scene (beside you at the same spot, or alone while you are elsewhere).
@@ -357,8 +360,10 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
             );
   };
 
-  return (
-    <div className="space-y-4">
+  // The top block: the tool in your hand, then the scene at work (or the overseer working, or a hint).
+  const top = (
+    <>
+      <EdgePanel game={game} skill={skill} node={activeNode} rates={rates} onShowTools={onShowTools} />
       {activeNode && active ? (
         <Panel animate data-tutorial="life-active-node">
           <GatherStage
@@ -441,8 +446,13 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
           </p>
         </Panel>
       )}
+    </>
+  );
+  if (part === "top") return <div className="space-y-4">{top}</div>;
 
-      <EdgePanel game={game} skill={skill} node={activeNode} rates={rates} onShowTools={onShowTools} />
+  return (
+    <div className="space-y-4">
+      {part !== "list" && top}
 
       <ScrollHeader
         title={view === "list" ? "All materials" : "Regions"}

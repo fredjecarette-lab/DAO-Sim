@@ -662,7 +662,7 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
             return (
               <li key={recipe.key} className="py-3 last:pb-0">
                 <div className={cx("flex items-start gap-3", !(houseOk && skillOk) && "opacity-70")}>
-                  <ItemIcon kind="scroll" itemKey={recipe.key} size={50} count={count} />
+                  <ItemIcon kind="scroll" itemKey={recipe.key} size={50} />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline gap-2">
                       <span className="min-w-0 text-[14px] font-bold leading-tight text-ink">{recipe.name}</span>

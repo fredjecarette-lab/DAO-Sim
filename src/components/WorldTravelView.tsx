@@ -484,7 +484,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
             <Panel>
               <ScrollHeader title={currentRealmOutpost.outpostName} meta={`${activeOutpostCount}/${MAX_ACTIVE_OUTPOSTS} active`} />
               <div className="flex items-center gap-3">
-                <ItemIcon kind="resource" itemKey={currentRealmOutpost.primaryDrop.key} size={48} count={currentRealmOutpost.primaryDrop.qty} />
+                <ItemIcon kind="resource" itemKey={currentRealmOutpost.primaryDrop.key} size={48} />
                 <p className="min-w-0 flex-1 text-[12.5px] leading-snug text-ink-2">
                   <b className="text-ink">
                     +{currentRealmOutpost.primaryDrop.qty} {primaryRes.name}
@@ -826,7 +826,7 @@ const SellPanel: React.FC<{
             const price = itemSellPrice(r.kind, r.key);
             return (
               <li key={`${r.kind}-${r.key}`} className="flex items-center gap-2.5 py-2 first:pt-0 last:pb-0">
-                <ItemIcon kind={r.icon} itemKey={r.key} size={38} count={r.have} />
+                <ItemIcon kind={r.icon} itemKey={r.key} size={38} />
                 <div className="min-w-0 flex-1">
                   <div className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">{r.name}</div>
                   <div className="text-[11px] tabular-nums text-ink-3">

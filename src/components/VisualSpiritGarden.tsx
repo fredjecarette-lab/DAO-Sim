@@ -383,11 +383,11 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
             const owned = seeds[key] ?? 0;
             return (
               <li key={key} className={cx("flex items-center gap-3 py-3 first:pt-0 last:pb-0", !unlocked && "opacity-60 grayscale")}>
-                <ItemIcon kind="crop" itemKey={key} size={52} count={owned} />
+                <ItemIcon kind="crop" itemKey={key} size={52} />
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-[14px] font-bold leading-tight text-ink">{crop.name}</div>
                   <div className="text-[11.5px] tabular-nums text-ink-3">
-                    {formatDuration(crop.time * growTimeMult)} · +{farmingHarvestXp(key)} XP · own {owned}
+                    {formatDuration(crop.time * growTimeMult)} · +{farmingHarvestXp(key)} XP · own {formatNum(owned)}
                   </div>
                   <p className="line-clamp-2 text-[11.5px] leading-snug text-ink-3">{crop.desc}</p>
                   <p className="truncate text-[11px] leading-snug text-jade">{crop.uses}</p>

@@ -232,7 +232,14 @@ export const ItemIcon: React.FC<ItemIconProps> = ({
       )}
       {count != null && count > 1 && (
         // Inside a rarity frame it sits above the coloured bottom edge, never on it.
-        <span className={cx("absolute rounded bg-paper-2/90 px-1 text-[10.5px] font-bold leading-tight tabular-nums text-ink shadow-[0_0_0_1px_rgba(21,21,26,0.08)]", framed ? "bottom-[5px] right-[3px]" : "bottom-0.5 right-0.5")}>
+        <span
+          className={cx(
+            "absolute max-w-[calc(100%-4px)] overflow-hidden rounded bg-paper-2/90 px-[3px] font-bold leading-tight tabular-nums text-ink shadow-[0_0_0_1px_rgba(21,21,26,0.08)]",
+            // A long figure ("6.41K") gets a smaller face on a small icon instead of running off it.
+            compactCount(count).length >= 4 || (size ?? 48) < 44 ? "text-[9px]" : "text-[10.5px]",
+            framed ? "bottom-[5px] right-[3px]" : "bottom-0.5 right-0.5"
+          )}
+        >
           {compactCount(count)}
         </span>
       )}

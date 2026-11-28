@@ -623,10 +623,10 @@ const FoodSheet: React.FC<{
           {owned.map((d) => (
             <li key={d.id}>
               <button type="button" className="pressable flex w-full items-center gap-2.5 py-2 text-left" onClick={() => { onPick(d.id); onClose(); }}>
-                <ItemIcon kind="dish" itemKey={d.id} size={36} count={game.lifeSkills.dishes[d.id]} />
+                <ItemIcon kind="dish" itemKey={d.id} size={36} />
                 <span className="min-w-0 flex-1">
                   <span className="block text-[13px] font-bold text-ink">{d.name}</span>
-                  <span className="block text-[11.5px] text-ink-3">Heals {Math.round(d.heal * 100)}% of your health</span>
+                  <span className="block text-[11.5px] text-ink-3">Heals {Math.round(d.heal * 100)}% of your health · ×{formatNum(game.lifeSkills.dishes[d.id] ?? 0)}</span>
                 </span>
                 {current === d.id && <Seal glyph="選" tone="jade" size={24} />}
               </button>

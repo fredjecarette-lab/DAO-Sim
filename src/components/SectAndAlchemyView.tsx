@@ -5,6 +5,8 @@ import { getCompanionArrivalInfo } from "../data/companionsRoster";
 import { ProductionStation } from "./skills/ProductionStation";
 import type { LifeSkillActions } from "../hooks/useLifeSkillActions";
 import type { IdleSkillId } from "../types/game";
+import { SKILL_DEFS } from "../data/skills/skillDefs";
+import { RitesPage } from "./skills/InnerArtsPages";
 import { levelForXp } from "../data/skills/xp";
 import {
   BUILDING_SHORT_NAME,
@@ -131,9 +133,16 @@ const SCREEN_TABS: Record<string, { id: string; label: string }[]> = {
     { id: "collection", label: "Collection" },
     { id: "gallery", label: "Gallery" },
   ],
-  martial_arena: [{ id: "train", label: "Train" }],
+  martial_arena: [
+    { id: "train", label: "Train" },
+    { id: "temper", label: "Temper" },
+  ],
   spirit_vein: [{ id: "gather", label: "Gather" }],
-  grand_gate: [{ id: "gate", label: "Gate" }],
+  grand_gate: [
+    { id: "gate", label: "Gate" },
+    { id: "offer", label: "Shrine" },
+    { id: "blessings", label: "Blessings" },
+  ],
   jade_pavilion: [{ id: "sanctuary", label: "Sanctuary" }],
   shadow_hall: [{ id: "network", label: "Network" }],
   spirit_kitchen: [{ id: "cook", label: "Cook" }],
@@ -171,6 +180,9 @@ interface SectAndAlchemyViewProps {
   growTimeMult: number;
   gatherSpeedMult: number;
   subView?: SectSubView;
+  /** Open the hall on this tab or skill once ("temper", "mining"…), from a jump like "training:temper". */
+  innerReq?: string | null;
+  onInnerReqUsed?: () => void;
   onChangeSubView?: (view: SectSubView) => void;
   /** Running timed actions (brew / forge / scribe / build). */
   jobs: TimedJob[];
@@ -594,6 +606,8 @@ const BuildingScreen: React.FC<
   buildingId,
   initialTab,
   onBack,
+  innerReq,
+  onInnerReqUsed,
 }) => {
   const level = buildings[buildingId] ?? 0;
   const def = BUILDINGS.find((b) => b.id === buildingId);
@@ -601,6 +615,7 @@ const BuildingScreen: React.FC<
   const [hallSkill, setHallSkill] = useState<IdleSkillId | null>(null);
   useEffect(() => setHallSkill(null), [buildingId]);
   const openHallSkill = (skill: IdleSkillId) => (lifeView ? setHallSkill(skill) : onOpenLifeSkill(skill));
+  // A jump to one of this hall's skills or tabs (Character › Life's "To the Spirit Vein", the Bag's links…).
   const canUpgrade =
     Boolean(def) &&
     level < (def?.maxLevel ?? 0) &&
@@ -608,6 +623,16 @@ const BuildingScreen: React.FC<
     canPay(game, getBuildingUpgradeCost(buildingId, level));
   const tabs = [...(SCREEN_TABS[buildingId] ?? []), { id: "upgrades", label: "Upgrades", badge: canUpgrade }];
   const [tab, setTab] = useState<string>(initialTab ?? tabs[0].id);
+  useEffect(() => {
+    if (!innerReq) return;
+    if (tabs.some((t) => t.id === innerReq)) setTab(innerReq);
+    else if (innerReq in SKILL_DEFS && lifeView) {
+      setTab(tabs[0].id);
+      setHallSkill(innerReq as IdleSkillId);
+    }
+    onInnerReqUsed?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [innerReq, buildingId]);
   const tabIndex = Math.max(0, tabs.findIndex((t) => t.id === tab));
   const prevTabRef = useRef(tab);
   useEffect(() => {
@@ -766,6 +791,8 @@ const BuildingScreen: React.FC<
           />
         );
       case "martial_arena":
+        // Body Tempering sessions run here (Character › Life keeps the skill's record).
+        if (tab === "temper") return productionStation("tempering");
         return (
           <TrainingGroundsPanel
             game={game}
@@ -776,6 +803,8 @@ const BuildingScreen: React.FC<
           />
         );
       case "grand_gate": {
+        // The Ancestral Shrine by the gate: Dao Rites (offerings for Devotion, the Blessings it keeps burning).
+        if (tab === "offer" || tab === "blessings") return <RitesPage game={game} tab={tab} actions={lifeActions} />;
         // Gate visitors are welcomed here, at the gate itself (their recruit story opens on their page).
         const visitors = companions.filter(
           (c) => getCompanionArrivalInfo(c, game.buildings, game.realmIndex, game.realmStatus, game.gateArrivals ?? {}).arrived

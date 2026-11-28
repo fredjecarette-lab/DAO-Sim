@@ -3,7 +3,8 @@
 import { SEAL_SET_REWARDS } from "../../data/skills/milestones";
 import React, { useEffect, useState } from "react";
 import { gatherNodeId } from "../../data/skills/state";
-import type { GameState, GatheringSkillId, IdleSkillId, PillKey, ScrollKey } from "../../types/game";
+import type { GameState, GatheringSkillId, IdleSkillId, JumpTarget, PillKey, ScrollKey } from "../../types/game";
+import { SKILL_PLACE } from "./skillPlaces";
 import type { JobStation } from "../../data/timedActions";
 import { GATHERING_NODES } from "../../data/craftingData";
 import { GROUP_LABEL, SKILL_DEFS, SKILL_ORDER, SkillGroup, isGatheringSkill } from "../../data/skills/skillDefs";
@@ -40,6 +41,11 @@ export interface LifeSkillsViewProps {
   onGoHunt?: () => void;
   /** Label of the back button on a skill screen (inside a Sect building it returns to the hall). */
   backLabel?: string;
+  /** Character › Life: each skill's record (level, what each level opens, mastery) and the way to the place
+   *  where it is worked; the work itself happens there (skillPlaces.ts). Off inside a hall. */
+  record?: boolean;
+  /** Go to a skill's place (the jump routes). */
+  onJump?: (tab: JumpTarget, sub?: string) => void;
   /** Your portrait (the gathering scene). */
   heroPortrait?: string;
 }
@@ -220,6 +226,8 @@ export const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; i
   const activity = currentActivity(game, skill);
   const station = SKILL_STATION[skill];
 
+  if (props.record) return <SkillRecord {...props} />;
+
   let content: React.ReactNode = null;
   if (current === "milestones") content = <MilestonesList game={game} skill={skill} />;
   else if (isGatheringSkill(skill))
@@ -240,7 +248,7 @@ export const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; i
   else if (skill === "farming")
     content =
       current === "tools" ? (
-        <ToolsTab game={game} skill="farming" actions={props.actions} onOpenForge={() => onOpenSkill("forging")} />
+        <ToolsTab game={game} skill="farming" actions={props.actions} onOpenForge={() => (props.onJump ? props.onJump("sect", "forge") : onOpenSkill("forging"))} />
       ) : (
         <FarmingPage game={game} />
       );
@@ -323,6 +331,54 @@ export const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; i
       <FadeSwitch switchKey={`${skill}-${current}`} index={tabs.findIndex((t) => t.id === current)}>
         {content}
       </FadeSwitch>
+    </div>
+  );
+};
+
+/**
+ * Character › Life: one skill's record. Its level and what it is doing now, the way to the place where it is
+ * worked, then what each level opens and its mastery (MilestonesList). Combat arts add how they grow.
+ */
+const SkillRecord: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; inSheet?: boolean }> = (props) => {
+  const { game, skill, onOpenSkill, inSheet } = props;
+  const def = SKILL_DEFS[skill];
+  const activity = currentActivity(game, skill);
+  const place = SKILL_PLACE[skill];
+  const combat = def.group === "combat";
+  const go = () => {
+    if (combat && props.onGoHunt) props.onGoHunt();
+    else props.onJump?.(place.tab, place.sub);
+  };
+  return (
+    <div className="space-y-4">
+      {!inSheet && <BackLink label={props.backLabel ?? "All skills"} onClick={() => onOpenSkill(null)} data-tutorial="life-back" />}
+      <Panel animate>
+        <div className="flex items-start gap-3">
+          <SkillSeal skill={skill} size={48} />
+          <div className="min-w-0 flex-1">
+            <h2 className="font-heading text-[20px] font-extrabold leading-tight text-ink">{def.name}</h2>
+            <p className="text-[12px] leading-snug text-ink-2">{def.blurb}</p>
+          </div>
+        </div>
+        <SkillXpStrip className="mt-2.5" xp={game.skillXp[skill] ?? 0} />
+        {activity && (
+          <p className="mt-1.5 truncate text-[12px] font-semibold text-jade">
+            {def.verb}: {activity}
+          </p>
+        )}
+        {(props.onJump || (combat && props.onGoHunt)) && (
+          <div className="mt-3 flex items-center gap-2.5 border-t border-[color:var(--hairline)] pt-2.5">
+            <p className="min-w-0 flex-1 text-[12px] leading-snug text-ink-2">
+              Worked at <span className="font-semibold text-ink">{place.place}</span>
+            </p>
+            <Button variant="primary" size="sm" className="shrink-0" onClick={go} data-tutorial={`life-go-${skill}`}>
+              {place.cta} ›
+            </Button>
+          </div>
+        )}
+      </Panel>
+      {combat && <CombatSkillPage game={game} skill={skill} />}
+      <MilestonesList game={game} skill={skill} />
     </div>
   );
 };

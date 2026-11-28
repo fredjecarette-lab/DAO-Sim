@@ -536,12 +536,9 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     storyQuote:
       "“In your first life you never needed to swing a pick. This life starts from nothing: learn every art, and each will feed your cultivation.”",
     body:
-      "Character › Life holds 17 skills that level to 99: four combat arts, Meditation, Tempering and Rites, six gathering skills and four crafts. Start one gathering action; it keeps working while you're away.",
-    nav: { tab: "character", sub: "life" },
-    targets: [
-      { id: "life-start-mine_copper", hint: "Tap Start on Spirit Copper Seam." },
-      { id: "life-card-mining", hint: "Tap the Mining card." },
-    ],
+      "You have 17 skills that level to 99: four combat arts, Meditation, Tempering and Rites, six gathering skills and four crafts. Each is worked at its own place: gathering here at the Spirit Vein, the crafts in their halls. Character › Life keeps their records and what each level opens. Start one gathering action; it keeps working while you're away.",
+    nav: { tab: "sect", sub: "gather:mining" },
+    targets: [{ id: "life-start-mine_copper", hint: "Tap Start on Spirit Copper Seam." }],
     // Only gathering counts (a hunt left running from the last scroll shares the same slot).
     explainIf: (g) => g.activeTask?.kind === "gather",
     isDone: (g) => g.activeTask?.kind === "gather",

@@ -64,6 +64,42 @@ export const MilestonesList: React.FC<{ game: GameState; skill: IdleSkillId }> =
 
   return (
     <div className="space-y-4">
+      {/* What each level opens comes first (playtest: the Life tab is where you look this up). */}
+      <Panel>
+        <ScrollHeader title="Level by level" meta={`Lv.${lvl}`} />
+        <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
+          {levels.map((l) => {
+            const reward = MILESTONE_REWARDS.find((r) => r.level === l);
+            const reached = lvl >= l;
+            const lines = unlocks.get(l) ?? [];
+            return (
+              <li key={l} className={cx("flex items-start gap-3 py-2 first:pt-0 last:pb-0", !reached && "opacity-75")}>
+                <span
+                  className={cx(
+                    "grid h-9 w-9 shrink-0 place-items-center rounded-md text-[12px] font-bold tabular-nums",
+                    reached ? "bg-jade text-[#eafaf2]" : "bg-paper-4 text-ink-3"
+                  )}
+                >
+                  {l}
+                </span>
+                <div className="min-w-0 flex-1 text-[12.5px] leading-snug">
+                  {lines.map((t) => (
+                    <div key={t} className={reached ? "text-ink" : "text-ink-2"}>
+                      {t}
+                    </div>
+                  ))}
+                  {reward && (
+                    <div className="font-semibold text-gold">
+                      +{reward.stones.toLocaleString()} Stones{reward.insight ? ` · +${reward.insight} Insight` : ""}
+                    </div>
+                  )}
+                  {l === SKILL_TUNING.maxLevel && <div className="font-semibold text-vermilion">Dao Seal of Mastery</div>}
+                </div>
+              </li>
+            );
+          })}
+        </Stagger>
+      </Panel>
       {mastery.length > 0 && (
         <Panel>
           <ScrollHeader title="Mastery" meta={`${mastery.filter((m) => lvl >= m.level).length}/${mastery.length}`} />
@@ -117,41 +153,6 @@ export const MilestonesList: React.FC<{ game: GameState; skill: IdleSkillId }> =
             </div>
           </div>
         )}
-      </Panel>
-      <Panel>
-        <ScrollHeader title="Milestones" meta={`Lv.${lvl}`} />
-        <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
-          {levels.map((l) => {
-            const reward = MILESTONE_REWARDS.find((r) => r.level === l);
-            const reached = lvl >= l;
-            const lines = unlocks.get(l) ?? [];
-            return (
-              <li key={l} className={cx("flex items-start gap-3 py-2 first:pt-0 last:pb-0", !reached && "opacity-75")}>
-                <span
-                  className={cx(
-                    "grid h-9 w-9 shrink-0 place-items-center rounded-md text-[12px] font-bold tabular-nums",
-                    reached ? "bg-jade text-[#eafaf2]" : "bg-paper-4 text-ink-3"
-                  )}
-                >
-                  {l}
-                </span>
-                <div className="min-w-0 flex-1 text-[12.5px] leading-snug">
-                  {lines.map((t) => (
-                    <div key={t} className={reached ? "text-ink" : "text-ink-2"}>
-                      {t}
-                    </div>
-                  ))}
-                  {reward && (
-                    <div className="font-semibold text-gold">
-                      +{reward.stones.toLocaleString()} Stones{reward.insight ? ` · +${reward.insight} Insight` : ""}
-                    </div>
-                  )}
-                  {l === SKILL_TUNING.maxLevel && <div className="font-semibold text-vermilion">Dao Seal of Mastery</div>}
-                </div>
-              </li>
-            );
-          })}
-        </Stagger>
       </Panel>
     </div>
   );

@@ -357,7 +357,7 @@ export const HANDBOOK: HandbookChapter[] = [
     sections: [
       {
         paras: [
-          "Character › Life is the overview of your **17 skills**, levelled 1–99. A hall's own skills open right inside the hall, and shortcuts elsewhere (the Cultivate screen, level-up notes) open a skill's page where you are: **Combat** (Blade Arts, Flying Sword, Spellcraft, Iron Body), **Inner Arts** (Meditation, Body Tempering, Dao Rites), **Gathering** (Mining, Woodcutting, Herb Foraging, Spirit Fishing, Beast Trapping, Farming) and **Production** (Alchemy, Forging, Scribing, Cooking).",
+          "Character › Life keeps the record of your **17 skills**, levelled 1–99: each one's level, what every level opens and its mastery, with a button to the place where it is worked: **Combat** (Blade Arts, Flying Sword, Spellcraft, Iron Body) on the hunting grounds, **Inner Arts** (Meditation in your Cave Abode, Body Tempering at the Training Grounds, Dao Rites at the Ancestral Shrine by the Mountain Gate), **Gathering** (Mining, Woodcutting, Herb Foraging and Beast Trapping at the Spirit Vein, Spirit Fishing by the Spirit Kitchen's pond, Farming on the Herb Terrace) and **Production** (Alchemy, Forging, Scribing and Cooking, each in its hall).",
         ],
       },
       {
@@ -367,7 +367,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "A one-time stone (and sometimes Insight) reward at each milestone level.",
           "Level 99 grants a **Dao Seal**: +10% to that skill and a small bonus to everything.",
           "Rarely (about once per 70 hours of activity) a **spirit pet** joins: +5% speed in its skill. Secret-Realm Expeditions can also bring one home.",
-          "**Skill Mastery** (each skill's Milestones tab): four permanent perks at Lv 15, 35, 60 and 90. They add to that skill's speed and XP, double and rare finds for gathering, and hunting attack, health or spoils for the combat skills.",
+          "**Skill Mastery** (on each skill's record in Character › Life): four permanent perks at Lv 15, 35, 60 and 90. They add to that skill's speed and XP, double and rare finds for gathering, and hunting attack, health or spoils for the combat skills.",
           "Each level of a skill’s linked building adds +3% speed and XP.",
         ],
       },

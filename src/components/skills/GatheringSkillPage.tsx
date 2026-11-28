@@ -1,5 +1,6 @@
 // A gathering skill: locations (idle action + live minigame), tools, overseer.
 
+import { useGameNav } from "../shell/navContext";
 import React, { useEffect, useMemo, useState } from "react";
 import { gatherNodeId } from "../../data/skills/state";
 import type { GameState, GatheringNodeDef, GatheringSkillId, IdleSkillId, ResourceKey } from "../../types/game";
@@ -278,12 +279,14 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
       /* a convenience only */
     }
   };
+  const nav = useGameNav();
   const [openRegion, setOpenRegion] = useState<number>(() => {
     if (activeNode) return regionIndexOf(activeNode);
     return nodes.reduce((best, n) => (canUseNode(game, n) ? Math.max(best, regionIndexOf(n)) : best), 0);
   });
 
-  if (part !== "top" && tab === "tools") return <ToolsTab game={game} skill={skill} actions={actions} onOpenForge={() => onOpenSkill("forging")} />;
+  // Tools are forged at the Artifact Forge (playtest: this opened Character › Life's Forging).
+  if (part !== "top" && tab === "tools") return <ToolsTab game={game} skill={skill} actions={actions} onOpenForge={() => (nav ? nav.jump("sect", "forge") : onOpenSkill("forging"))} />;
   if (part !== "top" && tab === "overseer") return <OverseerTab game={game} skill={skill} actions={actions} />;
 
   const speedOf = (node: GatheringNodeDef) => gatherSpeedBreakdown(game, skill, node.id, rates.gatherSpeedMult, rates.lifeBonuses);

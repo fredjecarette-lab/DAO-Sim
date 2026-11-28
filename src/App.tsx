@@ -38,7 +38,8 @@ import { SOCIAL_PACING, canAutoWhisper, canMessage, canRumor, countSocial } from
 import { encounterFits, getArrivalScene } from "./data/guidedDialogue";
 import { fundVenture } from "./game/patronage";
 import { SamsaraModal } from "./components/SamsaraModal";
-import { RewardFlyOverlay, useAnimatedNumber } from "./components/RewardFlyOverlay";
+import { RewardFlyOverlay, setLootCountResolver, useAnimatedNumber } from "./components/RewardFlyOverlay";
+import { heldCountByName } from "./game/heldCount";
 import { CharacterCreatorModal } from "./components/CharacterCreatorModal";
 import { FullscreenDialogueModal } from "./components/FullscreenDialogueModal";
 import { PivotalSceneModal } from "./components/PivotalSceneModal";
@@ -761,6 +762,11 @@ export default function App() {
 
   const latestGameRef = useRef(game);
   latestGameRef.current = game;
+  // The loot feed shows how many of an item you now hold.
+  useEffect(() => {
+    setLootCountResolver((name) => heldCountByName(latestGameRef.current, name));
+    return () => setLootCountResolver(null);
+  }, []);
   const lastSaveAtRef = useRef(0);
   useEffect(() => {
     const now = Date.now();
@@ -3831,8 +3837,6 @@ export default function App() {
           setCreatorOpen(true);
         }}
       />
-      {/* Anchor for the floating "+N" reward box (RewardFlyOverlay), just under the top bar. */}
-      <div id="reward-hud-slot" aria-hidden="true" className="pointer-events-none fixed left-4 top-[calc(var(--safe-top)+66px)] h-[34px] w-px" />
 
       <main
         className="relative z-10 mx-auto w-full max-w-3xl flex-1 px-4 pt-3"

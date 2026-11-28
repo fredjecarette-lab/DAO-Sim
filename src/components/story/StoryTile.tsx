@@ -1,7 +1,7 @@
 import React from "react";
 import type { GameState } from "../../types/game";
 import { ProgressBar, Seal, cx } from "../ui";
-import { chapterName, currentStory, recruitWait, sceneCompanions } from "./storyShared";
+import { chapterName, currentStory, extraConditions, recruitWait, sceneCompanions } from "./storyShared";
 import { SceneCast } from "./SceneCast";
 
 /**
@@ -17,6 +17,21 @@ export const StoryTile: React.FC<{
 }> = ({ game, playerPower, onOpen, className, ...rest }) => {
   const story = currentStory(game, playerPower);
   const ready = Boolean(story?.progress.met);
+  // Every condition of the scene (the main one and its "also"s): a ✓ for each one done, so "57/57" beside a full
+  // bar no longer hides the part still open (playtest: "Reach Nascent Soul … and recruit 7 co…" read as done).
+  const parts = story && !ready
+    ? [
+        { current: story.progress.current, target: story.progress.target },
+        ...extraConditions(story.beat, game, playerPower).map((e) => ({ current: e.current, target: e.target })),
+      ]
+    : [];
+  const partsLabel = parts.map((x, i) => (
+    <React.Fragment key={i}>
+      {i > 0 && " · "}
+      {x.current >= x.target ? <span className="font-bold text-jade">✓</span> : `${Math.min(x.current, x.target)}/${x.target}`}
+    </React.Fragment>
+  ));
+  const partsFrac = parts.length ? parts.reduce((sum, x) => sum + Math.min(1, x.current / Math.max(1, x.target)), 0) / parts.length : 0;
   return (
     <button
       type="button"
@@ -41,11 +56,9 @@ export const StoryTile: React.FC<{
           <span className="block text-[12px] font-semibold text-[#8a6418]">The story continues · read on</span>
         )}
         {story && !ready && (
-          <span className="mt-0.5 flex items-center gap-2">
-            <span className="min-w-0 flex-1 truncate text-[12px] text-ink-3">{story.beat.objectiveLabel}</span>
-            <span className="shrink-0 text-[11px] tabular-nums text-ink-3">
-              {Math.min(story.progress.current, story.progress.target)}/{story.progress.target}
-            </span>
+          <span className="mt-0.5 flex items-start gap-2">
+            <span className="min-w-0 flex-1 line-clamp-2 text-[12px] leading-snug text-ink-3">{story.beat.objectiveLabel}</span>
+            <span className="shrink-0 pt-px text-[11px] tabular-nums text-ink-3">{partsLabel}</span>
           </span>
         )}
         {story && !ready && (
@@ -53,7 +66,7 @@ export const StoryTile: React.FC<{
             size="sm"
             tone="gold"
             className="mt-1"
-            value={story.progress.current / Math.max(1, story.progress.target)}
+            value={partsFrac}
             label="Story objective"
           />
         )}

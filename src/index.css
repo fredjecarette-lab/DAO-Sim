@@ -1149,7 +1149,7 @@ button:not(:disabled):active {
 }
 @keyframes daoCounterGlow {
   0% { box-shadow: 0 0 0 0 rgba(242, 193, 82, 0); }
-  25% { box-shadow: 0 0 0 3px rgba(242, 193, 82, 0.45), 0 0 16px rgba(242, 193, 82, 0.55); }
+  25% { box-shadow: 0 0 0 3px var(--reward-glow, rgba(242, 193, 82, 0.45)), 0 0 16px var(--reward-glow, rgba(242, 193, 82, 0.55)); }
   100% { box-shadow: 0 0 0 0 rgba(242, 193, 82, 0); }
 }
 
@@ -1869,16 +1869,35 @@ img[data-dao-img="in"] {
   .tools-expand { animation: none; }
 }
 
-/* A companion's stats just changed on her page (CompanionPage): the chip rises, holds, fades. */
-.stat-delta {
-  animation: statDelta 2.8s ease-out forwards;
+/* Loot feed rows (RewardFlyOverlay): glide into place, fade in and out; the count pops when a piece lands. */
+.loot-row {
+  transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 260ms ease-out;
+  will-change: transform, opacity;
 }
-@keyframes statDelta {
-  0% { opacity: 0; transform: translate(-50%, 6px); }
-  10% { opacity: 1; transform: translate(-50%, 0); }
-  80% { opacity: 1; transform: translate(-50%, 0); }
-  100% { opacity: 0; transform: translate(-50%, -6px); }
+.loot-count {
+  display: inline-block;
+  animation: lootCount 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes lootCount {
+  0% { transform: scale(1.45); filter: brightness(1.5); }
+  100% { transform: none; filter: none; }
+}
+/* A companion's gain rising from what you tapped (RewardFlyOverlay floaters). */
+.stat-float {
+  opacity: 0;
+  transform: translate(-50%, 0);
+  animation: statFloat 1500ms cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+@keyframes statFloat {
+  0% { opacity: 0; transform: translate(-50%, 8px) scale(0.85); }
+  14% { opacity: 1; transform: translate(-50%, -6px) scale(1.06); }
+  24% { transform: translate(-50%, -10px) scale(1); }
+  72% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -38px) scale(1); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .stat-delta { animation: none; }
+  .loot-row { transition: none; }
+  .loot-count { animation: none; }
+  .stat-float { animation: statFloatStill 1500ms linear forwards; }
+  @keyframes statFloatStill { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
 }

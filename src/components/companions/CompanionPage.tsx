@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { emitStatBurst, noteIncomingReward, useAnimatedNumber, type StatBurstKey } from "../RewardFlyOverlay";
 import { sceneText } from "../ui/SceneText";
 import { personalize } from "../../game/playerName";
 import { Check, Crown, Heart, MessageSquare, Moon, Shield, Flame, Sparkles, Gift, Lock } from "lucide-react";
@@ -145,27 +146,30 @@ const SLOT_ICON: Partial<Record<EquipSlot, "weapon" | "robe" | "treasure">> = { 
 export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
   const { c, gameState, alignment, compMap, realmStatus, stones, herbs, playerPower, qiPillCount, incenseCount } = p;
   const [gearSlot, setGearSlot] = useState<EquipSlot | null>(null);
-  // What a gift, a pastime, incense or training just gave (playtest: there was no way of knowing): a chip under
-  // her stats for a moment whenever they change while her page is open.
+  // What a gift, a pastime, incense or training just gave (playtest: there was no way of knowing): the gain
+  // rises from what you tapped ("+3 ♥ Affection") while motes of its colour stream into her stat well, which
+  // pops and counts up as they land (RewardFlyOverlay). It replaced a chip that sat over her stats.
   const prevStats = useRef<{ id: string; affection: number; trust: number; awe: number; level: number } | null>(null);
-  const [statDelta, setStatDelta] = useState<{ text: string; key: number } | null>(null);
   useEffect(() => {
     const cur = { id: c.id, affection: c.affection, trust: c.trust, awe: c.awe, level: c.level };
     const before = prevStats.current;
     prevStats.current = cur;
     if (!before || before.id !== c.id) return;
-    const sign = (n: number) => (n > 0 ? `+${n}` : `${n}`);
-    const parts = [
-      cur.affection !== before.affection ? `${sign(cur.affection - before.affection)} ${c.gender === "male" ? "Brotherhood" : "Affection"}` : "",
-      cur.trust !== before.trust ? `${sign(cur.trust - before.trust)} Trust` : "",
-      cur.awe !== before.awe ? `${sign(cur.awe - before.awe)} Awe` : "",
-      cur.level !== before.level ? `Lv.${cur.level}` : "",
-    ].filter(Boolean);
-    if (!parts.length) return;
-    setStatDelta({ text: parts.join(" · "), key: Date.now() });
-    const t = window.setTimeout(() => setStatDelta(null), 2800);
-    return () => window.clearTimeout(t);
+    const stats: { key: StatBurstKey; amount: number; label: string }[] = [];
+    if (cur.affection !== before.affection) stats.push({ key: "affection", amount: cur.affection - before.affection, label: c.gender === "male" ? "Brotherhood" : "Affection" });
+    if (cur.trust !== before.trust) stats.push({ key: "trust", amount: cur.trust - before.trust, label: "Trust" });
+    if (cur.awe !== before.awe) stats.push({ key: "awe", amount: cur.awe - before.awe, label: "Awe" });
+    if (cur.level > before.level) stats.push({ key: "level", amount: cur.level - before.level, label: `Lv.${cur.level}` });
+    if (!stats.length) return;
+    // Her stat wells wait for the motes before counting up (only when they are on screen to receive them).
+    stats.forEach((s, i) => {
+      if (s.key !== "level" && s.amount > 0 && document.querySelector(`[data-reward-target="stat-${s.key}"]`)) noteIncomingReward(s.key, 120 + i * 140);
+    });
+    emitStatBurst(stats);
   }, [c.id, c.affection, c.trust, c.awe, c.level, c.gender]);
+  const shownAffection = useAnimatedNumber(c.affection, 520, "affection");
+  const shownTrust = useAnimatedNumber(c.trust, 520, "trust");
+  const shownAwe = useAnimatedNumber(c.awe, 520, "awe");
 
   const court = getCompanionCourtingProfile(c, gameState);
   const art = getDynamicCompanionOverviewArt(c, gameState.chatHistory?.[c.id] ?? []);
@@ -1165,18 +1169,11 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
         {canTalk && (
           <>
             <div className={cx("grid gap-1.5 px-3.5", c.gender === "female" ? "grid-cols-4" : "grid-cols-3")}>
-              <StatTile label={affLabel} value={c.affection} tone="vermilion" />
-              <StatTile label="Trust" value={c.trust} tone="jade" />
-              <StatTile label="Awe" value={c.awe} tone="gold" />
+              <StatTile label={affLabel} value={shownAffection} tone="vermilion" rootProps={{ "data-reward-target": "stat-affection" }} />
+              <StatTile label="Trust" value={shownTrust} tone="jade" rootProps={{ "data-reward-target": "stat-trust" }} />
+              <StatTile label="Awe" value={shownAwe} tone="gold" rootProps={{ "data-reward-target": "stat-awe" }} />
               {c.gender === "female" && <StatTile label="Jealousy" value={c.jealousy} />}
             </div>
-            {statDelta && (
-              <div className="pointer-events-none relative h-0">
-                <span key={statDelta.key} className="stat-delta absolute left-1/2 top-1 z-10 -translate-x-1/2 whitespace-nowrap rounded-full bg-jade px-3 py-1 text-[12px] font-bold text-white shadow-[0_3px_10px_rgba(20,40,30,0.3)]">
-                  {statDelta.text}
-                </span>
-              </div>
-            )}
             {/* Talk (used most) and Free talk side by side. */}
             <div className="flex gap-2 p-3.5 pt-3">
               <Button

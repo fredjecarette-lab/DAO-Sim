@@ -111,7 +111,7 @@ export const CommissionsPanel: React.FC<{
   if (commissions.length === 0) return null;
   return (
     <Panel animate>
-      <ScrollHeader title="Commissions" meta={commissions.length} />
+      <ScrollHeader title="Commissions" meta={`${commissions.length} waiting`} />
       <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
         {commissions.map((cm) => (
           <li key={cm.companionId} className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0">

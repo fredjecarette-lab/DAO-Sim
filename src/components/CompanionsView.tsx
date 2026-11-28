@@ -379,9 +379,13 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
     setGenderFilter("all");
   };
 
+  // One household block: the Sovereign's household sits inside the Inner Court panel when both show (playtest).
+  const showCourt = recruitedLadies.length > 0 || unreadIds.length > 0;
+  const householdPanel = household ? <HouseholdPanel game={gameState} embedded={showCourt} {...household} /> : null;
+
   const rosterList = (
     <div className="space-y-4">
-      {(recruitedLadies.length > 0 || unreadIds.length > 0) && (
+      {showCourt ? (
         <InnerCourtPanel
           ladiesCount={recruitedLadies.length}
           favorite={favoriteComp}
@@ -394,9 +398,12 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
             setSubTab("pulse");
           }}
           onOpenPulse={() => setSubTab("pulse")}
-        />
+        >
+          {householdPanel}
+        </InnerCourtPanel>
+      ) : (
+        householdPanel
       )}
-      {household && <HouseholdPanel game={gameState} {...household} />}
 
       <div className="flex items-center gap-1">
         <div className="min-w-0 flex-1 [&>div]:mb-0">

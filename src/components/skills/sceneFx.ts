@@ -1,6 +1,6 @@
 // Shared effects for the work scenes (gathering: GatherStage, crafting: CraftStage): bits thrown by a blow
 // that fall and bounce, spark streaks, motes, drops and dust, rings on water, a drifting leaf, the arc of a
-// swing, and the yield breaking out of the spot to land, glint and fly to the reward box. Each makes its
+// swing, and the yield breaking out of the spot to land, glint and fly into the loot feed. Each makes its
 // own short-lived element in the scene's fx layer and animates it with the Web Animations API.
 
 import { emitItemBurst } from "../RewardFlyOverlay";
@@ -150,7 +150,7 @@ export function ring(fx: HTMLDivElement | null, x: number, y: number) {
   removeOnEnd(a, el);
 }
 
-/** The yield: each item breaks out of the spot, lands with a bounce and a glint, then flies to the reward box. */
+/** The yield: each item breaks out of the spot, lands with a bounce and a glint, then flies into the loot feed. */
 export function dropItems(
   rig: { fx: HTMLDivElement | null; world: HTMLDivElement | null },
   items: { src?: string; name: string; qty: number }[],
@@ -192,7 +192,7 @@ export function dropItems(
       ],
       { duration: 900, delay: i * 120, fill: "forwards" }
     );
-    // A glint on the ground, then it flies off to the reward box.
+    // A glint on the ground, then it flies off to the loot feed.
     window.setTimeout(() => {
       // The scene may be gone by now (you left the page while the find was still bouncing).
       if (!rig.world || !el.isConnected) return;

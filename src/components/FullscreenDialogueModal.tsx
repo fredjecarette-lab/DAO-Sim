@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { artFor } from "../data/artRegistry";
 import { sceneText } from "./ui/SceneText";
 import { hasMetCompanion } from "../data/companions/costars";
 import { knownTastes } from "../game/giftKnowledge";
@@ -167,7 +168,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
   const detailsRef = useRef<HTMLDivElement | null>(null);
   const chatSettledRef = useRef(false);
 
-  const art = resolveConversationMoodIllustration(companion, {
+  const moodArt = resolveConversationMoodIllustration(companion, {
     beatTitle: dynamicBeat.sceneTitle,
     beatNarrative: dynamicBeat.sceneNarrative,
     beatTheme: dynamicBeat.episodeId,
@@ -176,6 +177,9 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
       lastTurnMoodTone,
     isFadeToBlack: lastTurnFade,
   });
+  // A turning-point talk's own CG (art/gemini/talks/<talk id>, 4:5) fills the screen while it plays.
+  const talkCg = artFor("talks", dynamicBeat.episodeId);
+  const art = talkCg ? { ...moodArt, portraitUrl: talkCg, imageClassName: "object-cover object-top", imageFilter: undefined } : moodArt;
   const artKey = `${art.portraitUrl}_${art.mood}`;
   const firstArtKey = useRef(artKey);
 

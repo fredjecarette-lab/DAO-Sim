@@ -518,6 +518,12 @@ test("funding a venture costs stones, needs affection, and adds its bonus", () =
 // ----------------------------------------------------------------------------- who's in a scene
 async function costarTests() {
   await loadCompanionTalks();
+  test("every turning-point talk CG slot names a real talk", () => {
+    const ids = new Set(Object.values(COMPANION_TALKS).flat().map((t) => t.id));
+    const slots = buildCatalogue().talks;
+    assert.ok(slots.length >= 120);
+    for (const id of slots) assert.ok(ids.has(id), `${id} is a talk`);
+  });
   test("the last life talks wait for the ending they answer", () => {
     // A talk that answers the ending (its replies keyed to the ending flags) never opens before one exists.
     const life10 = Object.values(COMPANION_TALKS).flat().filter((t) => JSON.stringify(t).includes('"ending_'));

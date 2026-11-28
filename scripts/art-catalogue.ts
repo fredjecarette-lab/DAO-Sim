@@ -58,6 +58,8 @@ export const FIGURE_GATHER_POSES = [
   // The Herb Terrace (components/sect/GardenStage.tsx) when you tend the beds yourself.
   "farming_tend",
 ];
+/** Which of each companion's ten main talks get a CG (components/FullscreenDialogueModal.tsx). */
+export const KEY_TALKS = ["t01", "t05", "t10"];
 export const WARDROBE_STANCES = ["sovereign", "blade", "ascend", "tea", "ease"];
 
 const uniq = (xs: string[]) => [...new Set(xs.filter(Boolean))];
@@ -89,6 +91,8 @@ export function buildCatalogue(): Record<string, string[]> {
     "figures/gather": FIGURE_GATHER_POSES,
     milestones: uniq(roster.flatMap((c) => getCompanionMilestones(c).map((m) => m.id))),
     // Her tale's four chapters (components/companions/taleArt.ts): <id>_1…4, 16:9 like the bond scenes.
+    // The turning-point talks in the dialogue screen (her first real talk, the middle one, the last), 4:5.
+    talks: roster.flatMap((c) => KEY_TALKS.map((t) => `${c.id}_${t}`)),
     tale: roster.flatMap((c) => (getCompanionPack(c.id)?.bondQuest?.steps ?? []).map((_, i) => `${c.id}_${i + 1}`)),
     joint: uniq(JOINT_SCENES.map((j) => j.id)),
     // A bride's four great moments (docs/gemini-content/WEDDINGS_BRIEF.md): proposal (a realm sovereign's pact),

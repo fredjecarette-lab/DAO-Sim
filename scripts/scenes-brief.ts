@@ -12,8 +12,10 @@ import "../src/data/gameData";
 import { MAIN_STORY_CHAPTERS } from "../src/data/mainStory";
 import { createFullCompanionRoster } from "../src/data/companionsRoster";
 import { sceneCompanions } from "../src/components/story/storyShared";
-import { getCompanionPack } from "../src/data/companions";
+import { COMPANION_TALKS, getCompanionPack, loadCompanionTalks } from "../src/data/companions";
 import { buildCatalogue, existingArt } from "./art-catalogue";
+
+await loadCompanionTalks();
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const OUT = path.join(ROOT, "docs/gemini-content/SCENES_BRIEF.md");
@@ -76,6 +78,25 @@ for (const c of roster) {
 }
 const taleCount = cat.tale.filter((id) => missing("tale", id)).length;
 
+// Part D: the turning-point talks (dialogue screen).
+const talkIds = new Set(cat.talks);
+const talkRows: string[] = [];
+for (const c of roster) {
+  const talks = (COMPANION_TALKS[c.id] ?? []).filter((t) => talkIds.has(t.id) && missing("talks", t.id));
+  if (!talks.length) continue;
+  talkRows.push(
+    [
+      `### ${c.name}`,
+      `Face, hair and colours: \`${path.basename(c.portraitUrl)}\`.`,
+      ...talks.map((t) => {
+        const which = t.id.endsWith("_t01") ? "her first real talk" : t.id.endsWith("_t10") ? "the last talk of her story" : "the middle of her story";
+        return `- \`talks/${t.id}.webp\` · **${plain(t.title)}** (${c.gender === "male" ? which.replace("her ", "his ") : which})\n  - **The scene:** ${excerpt(t.stages[0]?.narrative ?? "", 360)}`;
+      }),
+    ].join("\n"),
+  );
+}
+const talkCount = cat.talks.filter((id) => missing("talks", id)).length;
+
 // Part B: the crafting poses.
 const POSES: Record<string, string> = {
   cooking_stir: "Spirit cooking: standing at a clay stove on the right, stirring a wok with long chopsticks, sleeves tied back.",
@@ -94,9 +115,9 @@ const poseRows = Object.entries(POSES)
   .filter(([id]) => missing("figures/gather", id))
   .map(([id, d]) => `| \`figures/gather/${id}.webp\` | ${d} |`);
 
-const md = `# Gemini brief: the tale's key moments, the companions' tales, and the crafting poses (${storyCount + taleCount + poseRows.length} pictures)
+const md = `# Gemini brief: the tale's key moments, the companions' stories, and the crafting poses (${storyCount + taleCount + talkCount + poseRows.length} pictures)
 
-Hello Gemini! Three parts this time. You already have all the game's art: wherever this brief names an earlier
+Hello Gemini! Four parts this time. You already have all the game's art: wherever this brief names an earlier
 picture, please look it up and match it (faces, clothes, colours, style). Send your work back as zips with the
 folder layout under “What to deliver”; batches of any size are welcome.
 
@@ -141,17 +162,31 @@ until now it showed two framed portraits on a stock background. Each chapter now
 
 ${taleRows.join("\n\n")}
 
+## Part D: each companion's turning-point talks (${talkCount})
+Talks with a companion play in the dialogue screen over a painting that fills the phone: the text sits in a card at
+the bottom, so the **top two thirds of the painting are what shows**. Three talks per companion (their first real
+talk, the middle one and the last) now get their own painting instead of the usual portrait.
+
+- **1080 × 1350 px** (portrait 4:5), the same style as the portraits; the companion large, in the scene the text
+  describes (the Sovereign may be at the edge or implied, as if you sit across from them).
+- Faces in the **upper-middle** of the picture, below the top 10% (the phone's bar) and above the bottom third
+  (the dialogue card covers it).
+- Not intimate or revealing: these are conversations; the mood follows the text.
+
+${talkRows.join("\n\n")}
+
 ## What to deliver
 \`\`\`
 scenes-batch-N.zip
   story/<beat id>.webp          (Part A)
   tale/<id>_<1-4>.webp          (Part C)
+  talks/<talk id>.webp          (Part D, portrait 4:5)
   figures/gather/<id>.webp      (Part B, transparent)
 \`\`\`
 Use the file names above exactly.
 `;
 fs.writeFileSync(OUT, md);
-console.log(`Wrote ${path.relative(ROOT, OUT)}: ${storyCount} story CGs, ${taleCount} tale CGs, ${poseRows.length} poses.`);
+console.log(`Wrote ${path.relative(ROOT, OUT)}: ${storyCount} story CGs, ${taleCount} tale CGs, ${talkCount} talk CGs, ${poseRows.length} poses.`);
 
 const zi = process.argv.indexOf("--zip");
 if (zi > 0 && process.argv[zi + 1]) {

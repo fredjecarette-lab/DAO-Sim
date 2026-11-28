@@ -176,10 +176,11 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
           <div aria-hidden="true" className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-ink-3/40 sm:hidden" />
         )}
         {/* Full screen with a paper header: a lacquer strip behind the status bar keeps its light icons legible. */}
-        {fullscreen && !bare && <div aria-hidden="true" className="shrink-0 bg-lacquer" style={{ height: "var(--safe-top)" }} />}
+        {fullscreen && !bare && <div aria-hidden="true" className="ui-lacquer shrink-0" style={{ height: "var(--safe-top)" }} />}
         {/* Full screen with a painting: it starts below the status bar and the camera, on a dark band, so the
-            phone's icons never sit on a face and the whole picture shows (playtest). */}
-        {fullscreen && bare && <div aria-hidden="true" className="shrink-0 bg-[#0f1013]" style={{ height: "var(--safe-top)" }} />}
+            phone's icons never sit on a face and the whole picture shows (playtest); the top bar's lacquer and gold
+            stardust, so it matches the app's header and the start-up screen. */}
+        {fullscreen && bare && <div aria-hidden="true" className="ui-lacquer shrink-0" style={{ height: "var(--safe-top)" }} />}
         {!bare && (
           <div
             className={cx(

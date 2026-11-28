@@ -193,37 +193,16 @@ const PivotalSceneBody: React.FC<{
             </div>
           )}
 
-          <div className="absolute right-2 top-[calc(var(--hero-top,0px)+8px)] flex items-center gap-1">
-            <button
-              type="button"
-              onClick={() => setEnlarged(true)}
-              aria-label="Enlarge the illustration"
-              title="Enlarge"
-              className="pressable grid h-11 w-11 place-items-center rounded-lg bg-[#14151a]/80 text-gold-2 hover:bg-[#14151a]"
-            >
-              <Maximize2 className="h-4 w-4" />
-            </button>
-            {hasPortraits && (
-              <button
-                type="button"
-                onClick={() => setShowPortraits((v) => !v)}
-                aria-label={showPortraits ? "View pure event CG" : "Show character portraits"}
-                title={showPortraits ? "Hide portraits to admire full scene" : "Show portraits"}
-                className="pressable flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-lg bg-[#14151a]/80 px-2.5 text-[11px] font-semibold text-gold-2 hover:bg-[#14151a]"
-              >
-                {showPortraits ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
-                <span className="hidden sm:inline">{showPortraits ? "Full CG" : "Portraits"}</span>
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close pivotal scene illustration"
-              className="pressable grid h-11 w-11 place-items-center rounded-lg bg-[#14151a]/80 text-[#f1eee6] hover:bg-[#14151a]"
-            >
-              <InkIcon name="close" size={18} />
-            </button>
-          </div>
+          {/* Only the close button sits on the painting (playtest: the enlarge and portrait buttons covered faces);
+              tap the painting to enlarge it, and the portrait toggle lives under it with the title. */}
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close pivotal scene illustration"
+            className="pressable absolute right-1.5 top-[calc(var(--hero-top,0px)+6px)] grid h-10 w-10 place-items-center rounded-full bg-[#14151a]/55 text-[#f1eee6] backdrop-blur-[2px] hover:bg-[#14151a]/80"
+          >
+            <InkIcon name="close" size={16} />
+          </button>
 
         </div>
 
@@ -241,13 +220,37 @@ const PivotalSceneBody: React.FC<{
         </div>
       }
     >
-      <p className="flex items-start gap-1.5 text-[11px] font-bold uppercase leading-snug tracking-[0.1em] text-vermilion">
-        <KindIcon className="mt-[1px] h-3.5 w-3.5 shrink-0" />
-        <span>
-          {scene.sealText ? `${scene.sealText} · ` : ""}
-          {scene.subtitle}
-        </span>
-      </p>
+      <div className="flex items-start gap-2">
+        <p className="flex min-w-0 flex-1 items-start gap-1.5 text-[11px] font-bold uppercase leading-snug tracking-[0.1em] text-vermilion">
+          <KindIcon className="mt-[1px] h-3.5 w-3.5 shrink-0" />
+          <span>
+            {scene.sealText && !scene.subtitle?.includes(scene.sealText) ? `${scene.sealText} · ` : ""}
+            {scene.subtitle}
+          </span>
+        </p>
+        <div className="-mt-1 flex shrink-0 items-center gap-0.5">
+          <button
+            type="button"
+            onClick={() => setEnlarged(true)}
+            aria-label="Enlarge the illustration"
+            title="Enlarge"
+            className="pressable grid h-8 w-8 place-items-center rounded-md text-ink-3 hover:bg-paper-4"
+          >
+            <Maximize2 className="h-4 w-4" />
+          </button>
+          {hasPortraits && (
+            <button
+              type="button"
+              onClick={() => setShowPortraits((v) => !v)}
+              aria-label={showPortraits ? "View pure event CG" : "Show character portraits"}
+              title={showPortraits ? "Hide portraits" : "Show portraits"}
+              className="pressable grid h-8 w-8 place-items-center rounded-md text-ink-3 hover:bg-paper-4"
+            >
+              {showPortraits ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </button>
+          )}
+        </div>
+      </div>
       <h2 id="pivotal-scene-title" className="mt-0.5 font-heading text-[19px] font-bold leading-snug text-ink">
         {scene.title}
       </h2>

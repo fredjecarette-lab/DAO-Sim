@@ -39,7 +39,7 @@ import { getCompanionPack } from "../../data/companions";
 import { getArrivalScene } from "../../data/guidedDialogue";
 import { JourneyPanel } from "./JourneyPanel";
 import { DreamPanel } from "./DreamPanel";
-import { dreamNeed, dreamProgress, dreamReady } from "../../game/dreams";
+import { dreamNeed, dreamProgress, dreamReady, getDream } from "../../game/dreams";
 import { hasMetCompanion } from "../../data/companions/costars";
 import { knownTastes } from "../../game/giftKnowledge";
 import { MEND_TUNING, mendReady, mendSceneFor } from "../../game/consequences";
@@ -262,12 +262,14 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
 
   const showGearTab = c.recruited && !c.staysInDomain && Boolean(p.onEquipCompanionGear);
 
+  // Story first, then time together, the bond's numbers, gear and the record (playtest: the page felt messy,
+  // with bond scenes under History and the day's pastimes above everything).
   const tabs: { id: CompanionPageTab; label: string; badge?: boolean }[] = [
+    { id: "quests", label: "Story", badge: questActionable || (canTalk && milestoneReady) },
+    { id: "gifts", label: "Together" },
     { id: "stats", label: "Bond" },
-    { id: "gifts", label: "Gifts" },
-    { id: "quests", label: c.gender === "male" ? "His tale" : "Her tale", badge: questActionable },
     ...(showGearTab ? [{ id: "gear" as const, label: "Gear" }] : []),
-    { id: "history", label: "History", badge: canTalk && milestoneReady },
+    { id: "history", label: "History" },
   ];
   const tab = !showGearTab && p.tab === "gear" ? "stats" : p.tab;
   const tabIndex = tabs.findIndex((t) => t.id === tab);
@@ -323,7 +325,6 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
     </Panel>
   ) : (
     <div className="space-y-4">
-      <BondLadderPanel c={c} />
       <Panel>
         <ScrollHeader title="Bond" />
         {c.gender === "male" && (
@@ -366,7 +367,12 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
           {court.dispositionDesc}
         </p>
         <p className="mt-1.5 text-[12px] font-medium text-jade">{court.pacingHint}</p>
-        <ul className="mt-2.5 divide-y divide-[color:var(--hairline)] border-t border-[color:var(--hairline)]">
+        <Collapse
+          className="mt-1.5 border-t border-[color:var(--hairline)]"
+          title={<span className="text-[13px]">What each rank opens</span>}
+          meta={`${court.activePerks.filter((x) => x.unlocked).length}/${court.activePerks.length}`}
+        >
+        <ul className="divide-y divide-[color:var(--hairline)]">
           {court.activePerks.map((perk) => (
             <li
               key={perk.rank}
@@ -384,6 +390,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
             </li>
           ))}
         </ul>
+        </Collapse>
       </Panel>
     </div>
   );
@@ -401,6 +408,9 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
       notJoined
     ) : (
       <div className="space-y-4">
+        {p.onSpendTime && p.onCloseness && (
+          <LivingPanel c={c} game={gameState} onSpendTime={p.onSpendTime} onCloseness={p.onCloseness} />
+        )}
         {p.onGiftItem && (
           <Panel>
             <ScrollHeader
@@ -448,7 +458,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
         )}
 
         <Panel>
-          <ScrollHeader title="Time together" />
+          <ScrollHeader title={`Tend ${c.gender === "male" ? "his" : "her"} cultivation`} />
           <div className="grid grid-cols-2 gap-2">
             <Button
               variant="jade"
@@ -565,6 +575,29 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
     );
   })();
 
+  // Her bond scenes, one list; once every scene is shared it folds away below her dream and tale.
+  const bondScenesAllShared = !nextScene && milestones.length > 0 && done.length >= milestones.length;
+  const bondScenesPanel = (
+    <BondLadderPanel
+          c={c}
+          folded={bondScenesAllShared}
+          scenes={milestones}
+          onReplay={p.onReplayMilestone ? (ms) => p.onReplayMilestone?.(c.id, ms) : undefined}
+          next={
+            nextScene
+              ? {
+                  id: nextScene.id,
+                  met: isMilestoneMet(nextScene, c, gameState, alignment),
+                  gaps: getMilestoneGaps(nextScene, c, gameState, alignment),
+                  label: nextScene.elevationRank ? `Share the moment & crown ${nextScene.elevationRank}` : "Share the moment",
+                  ascend: Boolean(nextScene.elevationRank),
+                  onShare: p.onTriggerMilestone ? () => p.onTriggerMilestone?.(c.id, nextScene) : undefined,
+                }
+              : null
+          }
+        />
+  );
+
   const questsTab = (
     <div className="space-y-4">
       {!c.recruited && !c.staysInDomain && !arrivalInfo.arrived && (
@@ -675,9 +708,13 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
         </Panel>
       )}
 
+      {canTalk && !bondScenesAllShared && bondScenesPanel}
+
       {p.dreams && c.recruited && <DreamPanel game={gameState} c={c} now={Date.now()} onTell={p.dreams.onTell} onAdvance={p.dreams.onAdvance} />}
 
       {bondQuestPanel}
+
+      {canTalk && bondScenesAllShared && bondScenesPanel}
 
       {!hasAnyQuest && (arrivalInfo.arrived || c.recruited || c.staysInDomain) && !(c.staysInDomain && questDef) && !bondQuestPanel && (
         <Panel>
@@ -771,7 +808,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
     <div className="space-y-4">
       {visits.length > 0 && (
         <Panel>
-          <ScrollHeader title={`When ${c.gender === "male" ? "he" : "she"} sought you out`} meta={`${visits.length}`} />
+          <ScrollHeader title={`When ${c.gender === "male" ? "he" : "she"} sought you out`} meta={`${visits.length} · ${(gameState.chatHistory[c.id] ?? []).length} messages`} />
           <ul className="divide-y divide-[color:var(--hairline)]">
             {visits.map((v) => (
               <li key={v.at} className="py-2">
@@ -783,62 +820,6 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
           </ul>
         </Panel>
       )}
-      <Panel>
-        <ScrollHeader title="Bond scenes" meta={`${done.length}/${milestones.length}`} />
-        {nextScene && canTalk && (
-          <div className="rounded-md bg-paper-4 p-3">
-            <div className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-vermilion">
-              Next · Stage {nextScene.stageNum}/{milestones.length}
-            </div>
-            <div className="mt-0.5 font-heading text-[15px] font-bold text-ink">{nextScene.title}</div>
-            {isMilestoneMet(nextScene, c, gameState, alignment) ? (
-              p.onTriggerMilestone && (
-                <Button fx={nextScene.elevationRank ? "ascend" : "shimmer"}
-                  variant="primary"
-                  size="sm"
-                  block
-                  className="mt-2.5"
-                  onClick={() => p.onTriggerMilestone?.(c.id, nextScene)}
-                >
-                  {nextScene.elevationRank ? `Share the moment & crown ${nextScene.elevationRank}` : "Share the moment"}
-                </Button>
-              )
-            ) : (
-              <div className="mt-2 flex flex-wrap gap-1">
-                {getMilestoneGaps(nextScene, c, gameState, alignment).map((g) => (
-                  <ReqChip key={g} label={g} met={false} />
-                ))}
-              </div>
-            )}
-          </div>
-        )}
-        {done.length > 0 && (
-          <ul className="mt-1 divide-y divide-[color:var(--hairline)]">
-            {done.map((ms) => (
-              <li key={ms.id} className="flex items-center gap-2 py-1">
-                <Check className="h-4 w-4 shrink-0 text-jade" aria-hidden="true" />
-                <span className="min-w-0 flex-1 line-clamp-2 text-[13px] font-semibold leading-snug text-ink">{ms.title}</span>
-                {p.onReplayMilestone && (
-                  <Button variant="quiet" size="sm" onClick={() => p.onReplayMilestone?.(c.id, ms)}>
-                    Replay
-                  </Button>
-                )}
-              </li>
-            ))}
-          </ul>
-        )}
-        {!nextScene && done.length === milestones.length && milestones.length > 0 && (
-          <p className="mt-2 flex items-center gap-1.5 text-[12px] font-semibold text-jade">
-            <Crown className="h-4 w-4" /> Every bond scene unlocked.
-          </p>
-        )}
-        {done.length === 0 && !(nextScene && canTalk) && (
-          <p className="text-[12.5px] text-ink-3">Bond scenes unlock once you can talk with {c.name}.</p>
-        )}
-        <p className="mt-2 text-[11.5px] tabular-nums text-ink-3">
-          {(gameState.chatHistory[c.id] ?? []).length} messages exchanged
-        </p>
-      </Panel>
 
       <Panel>
         <Collapse title={`About ${c.name}`}>
@@ -915,6 +896,28 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
     </div>
   );
 
+  // The one thing to do with her now, first come first: a bond scene, a questline step, her dream, her tale.
+  const toStory = () => p.onTab("quests");
+  const nextWithHer: { text: string; cta: string; act: () => void } | null = (() => {
+    if (canTalk && nextScene && isMilestoneMet(nextScene, c, gameState, alignment) && p.onTriggerMilestone)
+      return { text: `${nextScene.title}: a bond scene is ready`, cta: "Share it", act: () => p.onTriggerMilestone?.(c.id, nextScene) };
+    if (!c.recruited && !c.staysInDomain && arrivalInfo.arrived && currentRecruitStep && canAdvanceRecruit)
+      return { text: `Gate questline: ${currentRecruitStep.title}`, cta: "Go on", act: toStory };
+    if (c.staysInDomain && questDef && domainOpen && activeQuestStep && canAffordQuest)
+      return { text: `${questDef.title}: ${activeQuestStep.title}`, cta: "Go on", act: toStory };
+    if (dreamActionable) {
+      const d = getDream(c.id);
+      return {
+        text: dreamP.told ? `${d?.title ?? "Her dream"}: the next chapter can begin` : `${c.name} has something to tell you`,
+        cta: dreamP.told ? "Help her" : "Listen",
+        act: toStory,
+      };
+    }
+    if (bondStep && p.onAdvanceCompanionBondQuest && bondReqsFor(bondStep).every((r) => r.met))
+      return { text: `${c.gender === "male" ? "His" : "Her"} tale: ${bondStep.title}`, cta: "Go on", act: toStory };
+    return null;
+  })();
+
   const body =
     tab === "stats"
       ? statsTab
@@ -941,9 +944,47 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
             className="h-[128px] w-[96px] border border-[color:var(--thread)] bg-paper-4 shadow-[0_3px_10px_rgba(20,20,30,0.25)]"
           />
           <div className="min-w-0 flex-1">
-            <div className="flex items-start gap-1.5">
+            <div className="flex items-start gap-1">
               <h2 className="min-w-0 flex-1 font-heading text-[20px] font-extrabold leading-tight text-ink">{c.name}</h2>
-              {isFavorite && <Seal glyph="后" size={24} label="Crowned Favourite" stamp />}
+              {/* Pin and Crown as small toggles by her name (they used to fill a row of their own). */}
+              {canTalk && p.onToggleInnerCircle && c.recruited && (
+                <button
+                  type="button"
+                  onClick={() => p.onToggleInnerCircle?.(c.id)}
+                  disabled={!pinned && circleFull}
+                  aria-pressed={pinned}
+                  aria-label={pinned ? "In your Inner Circle (tap to unpin)" : "Pin to your Inner Circle"}
+                  title={
+                    pinned
+                      ? "In your Inner Circle: first to seek you out, write to you and raise a badge"
+                      : circleFull
+                      ? `Your Inner Circle is full (${INNER_CIRCLE_MAX})`
+                      : "Pin to your Inner Circle (up to 5)"
+                  }
+                  className={cx(
+                    "pressable -mt-1 grid h-9 w-9 shrink-0 place-items-center rounded-full disabled:opacity-40",
+                    pinned ? "bg-jade/15 text-jade" : "text-ink-3 hover:bg-paper-4"
+                  )}
+                >
+                  <Heart className={cx("h-[18px] w-[18px]", pinned && "fill-current")} />
+                </button>
+              )}
+              {canTalk && c.gender === "female" && p.onToggleFavoriteCompanion && (
+                <button
+                  type="button"
+                  onClick={() => p.onToggleFavoriteCompanion?.(c.id)}
+                  aria-pressed={isFavorite}
+                  aria-label={isFavorite ? "Your crowned favourite (tap to uncrown)" : "Crown as your favourite"}
+                  title="Crown as your First Favourite Consort (+16% Passive Qi, +85 Power, +0.8 Stones/s)"
+                  className={cx(
+                    "pressable -mt-1 grid h-9 w-9 shrink-0 place-items-center rounded-full",
+                    isFavorite ? "bg-gold/20 text-[#8a6418]" : "text-ink-3 hover:bg-paper-4"
+                  )}
+                >
+                  <Crown className="h-[18px] w-[18px]" />
+                </button>
+              )}
+              {!canTalk && isFavorite && <Seal glyph="后" size={24} label="Crowned Favourite" stamp />}
             </div>
             <p className="mt-1 line-clamp-2 text-[12.5px] font-semibold leading-snug text-gold">{c.title}</p>
             <p className="mt-0.5 text-[11.5px] leading-snug text-ink-3">
@@ -969,8 +1010,21 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
               <StatTile label="Awe" value={c.awe} tone="gold" />
               {c.gender === "female" && <StatTile label="Jealousy" value={c.jealousy} />}
             </div>
-            {/* Free talk beside Pin and Crown; the story Talk (used most) is the large red button below. */}
-            <div className="flex gap-2 px-3.5 pt-3.5">
+            {/* Talk (used most) and Free talk side by side. */}
+            <div className="flex gap-2 p-3.5 pt-3">
+              <Button
+                variant="primary"
+                size="md"
+                className="flex-[2]"
+                data-tutorial={`companion-talk-${c.id}`}
+                onClick={() => p.onOpenChat(c.id)}
+                icon={<MessageSquare className="h-4 w-4" />}
+              >
+                {c.staysInDomain ? "Visit & Talk" : "Talk"}
+                {milestoneReady && (
+                  <span className="rounded-full bg-[#fffaf2] px-2 py-0.5 text-[10px] font-bold text-vermilion">Scene ready</span>
+                )}
+              </Button>
               {p.onOpenFreeTalk && (
                 <Button
                   variant="ghost"
@@ -983,64 +1037,27 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
                   Free talk
                 </Button>
               )}
-              {p.onToggleInnerCircle && c.recruited && (
-                <Button
-                  className={p.onOpenFreeTalk ? undefined : "flex-1"}
-                  variant={pinned ? "jade" : "ghost"}
-                  size="md"
-                  disabled={!pinned && circleFull}
-                  onClick={() => p.onToggleInnerCircle?.(c.id)}
-                  title={
-                    pinned
-                      ? "In your Inner Circle: first to seek you out, write to you and raise a badge"
-                      : circleFull
-                      ? `Your Inner Circle is full (${INNER_CIRCLE_MAX})`
-                      : "Pin to your Inner Circle (up to 5)"
-                  }
-                  aria-pressed={pinned}
-                  icon={<Heart className={cx("h-4 w-4", pinned && "fill-current")} />}
-                >
-                  {pinned ? "Circle" : "Pin"}
-                </Button>
-              )}
-              {c.gender === "female" && p.onToggleFavoriteCompanion && (
-                <Button
-                  variant={isFavorite ? "gold" : "ghost"}
-                  size="md"
-                  onClick={() => p.onToggleFavoriteCompanion?.(c.id)}
-                  title="Crown as your First Favourite Consort (+16% Passive Qi, +85 Power, +0.8 Stones/s)"
-                  aria-pressed={isFavorite}
-                  icon={<Crown className="h-4 w-4" />}
-                >
-                  {isFavorite ? "Crowned" : "Crown"}
-                </Button>
-              )}
-            </div>
-            <div className="p-3.5 pt-2">
-              <Button
-                variant="primary"
-                size="md"
-                block
-                data-tutorial={`companion-talk-${c.id}`}
-                onClick={() => p.onOpenChat(c.id)}
-                icon={<MessageSquare className="h-4 w-4" />}
-              >
-                {c.staysInDomain ? "Visit & Talk" : "Talk"}
-                {milestoneReady && (
-                  <span className="rounded-full bg-[#fffaf2] px-2 py-0.5 text-[10px] font-bold text-vermilion">Scene ready</span>
-                )}
-              </Button>
             </div>
           </>
         )}
         {!canTalk && <div className="h-0.5" />}
       </Panel>
 
-      {c.strained && p.onMendBond && <MendBanner c={c} day={gameState.day} onMend={(i) => p.onMendBond?.(c.id, i)} />}
-
-      {p.onSpendTime && p.onCloseness && (
-        <LivingPanel c={c} game={gameState} onSpendTime={p.onSpendTime} onCloseness={p.onCloseness} />
+      {nextWithHer && (
+        <Panel animate className="border-l-4 border-gold">
+          <div className="flex items-center gap-3">
+            <div className="min-w-0 flex-1">
+              <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-gold">Next with {c.gender === "male" ? "him" : "her"}</p>
+              <p className="mt-0.5 text-[13px] font-semibold leading-snug text-ink">{nextWithHer.text}</p>
+            </div>
+            <Button variant="gold" size="sm" className="shrink-0" fx="shimmer" onClick={nextWithHer.act}>
+              {nextWithHer.cta}
+            </Button>
+          </div>
+        </Panel>
       )}
+
+      {c.strained && p.onMendBond && <MendBanner c={c} day={gameState.day} onMend={(i) => p.onMendBond?.(c.id, i)} />}
 
       <RibbonTabs<CompanionPageTab>
         tabs={tabs}

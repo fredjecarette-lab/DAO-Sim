@@ -92,6 +92,7 @@ import { onArtSeen, seedSeenArt } from "./game/artSeen";
 import { useMartialActions } from "./hooks/useMartialActions";
 import { addMendProgress, applyChoiceConsequence, ENDING_FLAGS, endingFlag, mendBond } from "./game/consequences";
 import { useDomainActions } from "./hooks/useDomainActions";
+import { addToInbox, markInboxRead } from "./game/inbox";
 import { useWorldActions } from "./hooks/useWorldActions";
 import { useCompanionActions } from "./hooks/useCompanionActions";
 import { autoEatProvision, canPlantCrop, gainFarmingHarvest, meditationTapXp } from "./game/skillsEngine";
@@ -127,7 +128,7 @@ import { artFor, artUrls } from "./data/artRegistry";
 import { StoryScroll } from "./components/story/StoryScroll";
 import { Chronicle } from "./components/story/Chronicle";
 import { ChapterCard } from "./components/story/ChapterCard";
-import { chapterArt, roman, sceneCompanions } from "./components/story/storyShared";
+import { chapterArt, hasStoryArt, roman, sceneCompanions, storyArt } from "./components/story/storyShared";
 import { EpilogueScene } from "./components/story/EpilogueScene";
 import { bondSceneDone } from "./ai/freeTalk";
 import { holdWedding, markMomentSeen, prepare, propose, takeConsort } from "./game/household";
@@ -830,6 +831,15 @@ export default function App() {
         if (reach.companionId === activeChatRef.current) return prev;
         const comp = prev.companions.find((c) => c.id === reach.companionId);
         if (!comp) return prev;
+        // Her dream's notes and a sovereign's letters wait in Journal › Messages (and on her page), not as a pop-up.
+        if (reach.dream) {
+          const filed = {
+            ...countSocial(prev, "message", now),
+            lastReachOutAt: now,
+            visitLog: { ...(prev.visitLog ?? {}), [reach.companionId]: [...(prev.visitLog?.[reach.companionId] ?? []), { text: reach.text, thought: reach.innerThought, at: now }].slice(-30) },
+          };
+          return addToInbox(filed, { kind: reach.dream, companionId: reach.companionId, text: reach.text, thought: reach.innerThought, at: now });
+        }
         // The visit arrives as its own card (VisitCard), not inside her chat log; answering
         // the card files it into her history.
         sound.message();
@@ -3131,8 +3141,9 @@ export default function App() {
         kind: "breakthrough",
         title: isEnding ? "Your ending" : shortTitle,
         subtitle: beat.title,
-        // The chapter's own painting, not a stock backdrop.
-        backdropUrl: chapterArt(chapter.id),
+        // The moment's own CG (or the chapter's painting), shown whole when it is painted.
+        backdropUrl: storyArt(chapter.id, beat.id),
+        isFullEventCg: hasStoryArt(beat.id),
         protagonistPortrait: protagonistPortraitUrl,
         protagonistFilter: economy.costume.portraitFilter,
         protagonistName: game.protagonist.name,
@@ -3441,8 +3452,8 @@ export default function App() {
     Boolean(lifeSkillOpen) || Boolean(skillSheet) || Boolean(gateGreetId) || Boolean(freeTalkId) ||
     storyOpen || chronicleOpen || chapterCardIdx !== null;
   // The breakthrough word pops up by itself once (after the breakthrough screen closes).
-  const wordAuto =
-    Boolean(game.companionWord && !game.companionWord.seen) && !somethingOpen && !discovery && game.tutorial?.status !== "active";
+  // It no longer pops up by itself (playtest: too many pop-ups): it waits in Journal › Messages.
+  const wordAuto = false;
   const wordShown = wordOpen || wordAuto;
   const closeWord = () => {
     setWordOpen(false);
@@ -3461,9 +3472,10 @@ export default function App() {
   const closeMoment = () => setGame((prev) => resolveMoment(prev));
   useEffect(() => {
     if (discovery || somethingOpen || wordShown || momentOpen) return;
+    // Something newly unlocked waits in Journal › Messages instead of popping up.
     const t = window.setInterval(() => {
       const d = nextDiscovery(latestGame.current);
-      if (d) setDiscovery(d);
+      if (d) setGame((prev) => markDiscoverySeen(addToInbox(prev, { kind: "discovery", discoveryId: d.id, at: Date.now() }), d.id));
     }, 4000);
     return () => window.clearInterval(t);
   }, [discovery, somethingOpen, wordShown, momentOpen]);
@@ -3675,14 +3687,6 @@ export default function App() {
   const cultivateHeader = (
     <>
       {awayCard}
-      {game.companionWord?.seen && (
-        <CompanionWordCard
-          word={game.companionWord}
-          companions={game.companions}
-          onOpen={() => setWordOpen(true)}
-          onPutAway={() => setGame((prev) => ({ ...prev, companionWord: null }))}
-        />
-      )}
       {game.tutorial.fromOldSave && game.tutorial.status !== "active" && (
         <GuidedTourCard
           game={game}
@@ -3788,6 +3792,8 @@ export default function App() {
             "journal",
             journalCounts.story + journalCounts.dispatches > 0
               ? "path"
+              : journalCounts.messages > 0
+              ? "messages"
               : journalCounts.mandates > 0
               ? "mandates"
               : journalTab
@@ -3817,7 +3823,7 @@ export default function App() {
 
         {currentTab !== "cultivate" && notices}
 
-        {currentTab !== "cultivate" && awayCard && <div className="mb-3">{awayCard}</div>}
+        {/* The away report shows on Cultivate only (playtest: it sat on top of every screen). */}
         <FadeSwitch switchKey={currentTab} index={TAB_ORDER.indexOf(currentTab)}>
         {currentTab === "cultivate" && (
           <CultivateView
@@ -4177,6 +4183,9 @@ export default function App() {
         onOpenCompanionPage={openCompanion}
         onOpenSamsara={() => setSamsaraOpen(true)}
         onJump={handleActionJump}
+        onMarkMessagesRead={() => setGame((prev) => markInboxRead(prev))}
+        onOpenWord={() => setWordOpen(true)}
+        onOpenDiscovery={(d) => setDiscovery(d)}
       />
 
       <MenuSheet

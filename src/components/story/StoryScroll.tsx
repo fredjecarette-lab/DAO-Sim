@@ -4,7 +4,7 @@ import { ParchmentDialog } from "../cultivate/ParchmentDialog";
 import { DaoImg } from "../DaoImg";
 import { Button, Seal } from "../ui";
 import { StoryScene } from "./StoryScene";
-import { chapterArt, currentStory, roman } from "./storyShared";
+import { chapterArt, currentStory, roman, storyArt } from "./storyShared";
 import { MAIN_STORY_CHAPTERS } from "../../data/storyQuests";
 import { preloadImages } from "../../game/imagePreload";
 import { endingFlag } from "../../game/consequences";
@@ -23,7 +23,8 @@ export const StoryScroll: React.FC<{
   onOpenEpilogue?: () => void;
 }> = ({ open, onClose, game, playerPower, onClaim, onOpenChronicle, onOpenEpilogue }) => {
   const story = currentStory(game, playerPower);
-  const painting = chapterArt(story ? story.chapter.id : "ch12_pen_of_heaven");
+  // The scene's own CG at a key moment, else the chapter's painting.
+  const painting = story ? storyArt(story.chapter.id, story.beat.id) : chapterArt("ch12_pen_of_heaven");
   // The next chapter's picture, ready before its title card opens.
   const nextChapter = MAIN_STORY_CHAPTERS[game.storyChapterIndex + 1];
   useEffect(() => {
@@ -37,9 +38,12 @@ export const StoryScroll: React.FC<{
       subtitle={story ? `Chapter ${roman(story.chapter.chapterNum)} · ${story.chapter.realmTheme}` : undefined}
       leading={<Seal glyph="章" tone="vermilion" size={30} />}
       width="lg"
+      // Full screen over the phone's bar, like the other story moments (the painting runs up under it).
+      fullscreen
+      z={56}
       hero={
-        <div className="relative h-40 w-full overflow-hidden">
-          <DaoImg src={painting} alt="" className="h-full w-full object-cover" />
+        <div className="relative h-[calc(34dvh+var(--hero-top,0px))] w-full overflow-hidden">
+          <DaoImg key={painting} src={painting} alt="" className="h-full w-full object-cover" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[var(--paper-2)] to-transparent" />
         </div>
       }

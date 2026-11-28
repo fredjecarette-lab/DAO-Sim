@@ -3593,6 +3593,8 @@ export function generateProactiveReachOut(state: GameState): {
   innerThought: string;
   affectionDelta: number;
   trustDelta: number;
+  /** One of her dream's messages (it goes to the Messages inbox, not a pop-up); "letter" from a sovereign's court. */
+  dream?: "letter" | "note";
 } | null {
   installDreams();
   const recruited = state.companions.filter((c) => c.recruited);
@@ -3661,6 +3663,7 @@ export function generateProactiveReachOut(state: GameState): {
       innerThought: note.thought,
       affectionDelta: 1,
       trustDelta: 1,
+      dream: note.priority ? (note.residence === "domain" ? "letter" : "note") : undefined,
     };
   }
 

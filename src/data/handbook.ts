@@ -477,16 +477,16 @@ export const HANDBOOK: HandbookChapter[] = [
           "Bond scenes (milestones) unlock with Affection, Trust and quest progress; the fifth crowns a **formal rank**. They set the pace of a romance: the first kiss and the first night happen in her bond scenes, and talks, Free talk and quiet days with her follow where they have led. Some women are quick to warm and some are a slow burn (her page says which): their first three scenes open a little sooner or later; the first night and the crown ask the same of everyone.",
           "A strained bond can be mended with gifts, talks and gatherings, then amends.",
           "**The Sovereign's household** (Companions › My Sect): a woman who has shared all five bond scenes with you can be asked to be your **Principal Consort**. The wedding is a storyline of its own: her answer, the preparations (stones, Jade Lotus, Lotus Incense, and a few hours for the sect to make ready), the court's reactions, your vow (by your path), the ceremony, the night and the morning. Afterwards others may join as **Imperial Concubines**, with the Principal's blessing, on terms, or over her objection (which costs her goodwill). Principal +10% Qi and +60 Power; each concubine +3% Qi (up to four). A sovereign wed in her own realm counts as part of the household, and each day brings a small household moment.",
-          "**Her dream** (her page › Her tale): once a woman's tale is told and you have shared all five bond scenes (a wedding in her realm counts), she tells you what she dreams of building with you. Five chapters follow, a day or two apart in real time, each asking something real: Spirit Stones, materials, a sect building raised, your next great realm, or simply your company; a realm sovereign's dream needs you at her court, in person, twice. As it grows, new everyday moments open in your talks and her messages follow it (a sovereign's arrive as letters from her court). When it comes true there is a celebration with its own painting and a lasting gift to the sect (+4% Qi, +40 Power or +4% gathering).",
+          "**Her dream** (her page › Story): once a woman's tale is told and you have shared all five bond scenes (a wedding in her realm counts), she tells you what she dreams of building with you. Five chapters follow, a day or two apart in real time, each asking something real: Spirit Stones, materials, a sect building raised, your next great realm, or simply your company; a realm sovereign's dream needs you at her court, in person, twice. As it grows, new everyday moments open in your talks and her messages follow it (a sovereign's arrive as letters from her court). When it comes true there is a celebration with its own painting and a lasting gift to the sect (+4% Qi, +40 Power or +4% gathering).",
           "Conversations show choices by tone only. The numbers each choice changes are hidden; turn on **Show choice effects** in Settings to see them.",
         ],
       },
       {
         heading: "The Bond Ladder",
         items: [
-          "Her five bond scenes are the five **rungs** (her page › Bond). Locked rungs show a hint of what is to come.",
+          "Her five bond scenes are the five **rungs** (her page › Story, where you share and replay them; her page opens on Story, with a “Next with her” line for the one thing to do, and Spend the day and gifts under Together). Locked rungs show a hint of what is to come.",
           "From the second rung, each companion gives a **signature gift** that grows with every rung: more Qi, crafting or gathering speed, breakthrough chance, stone income, Renown, hunting strength… The label says exactly what it does.",
-          "At the fifth rung she gives you her **keepsake**. Her Gifts tab hints at what she loves, and loved gifts get her own reply.",
+          "At the fifth rung she gives you her **keepsake**. Her gifts (her page › Together) hint at what she loves, and loved gifts get her own reply.",
         ],
       },
       {
@@ -567,6 +567,7 @@ export const HANDBOOK: HandbookChapter[] = [
         items: [
           "**Story events** (rumours and dispatches): one waits at a time, and at most one arrives by itself each real day; seeking one yourself is always allowed.",
           "**Mandates**: once per real day (Dao Journal › Mandates). Receiving them also moves the **sect day** forward.",
+          "**Messages** (Dao Journal › Messages): what arrives quietly instead of popping up. Your court's word after a breakthrough, the notes a woman sends as her dream grows (a realm sovereign's come as letters from her court) and news of something newly open to you. Their count joins the journal's badge. Only story moments, visitors at the gate and a companion seeking you out still pop up.",
           "**Gift quotas** reset when the sect day changes (mandates and breakthroughs advance it), not at midnight.",
           "Conversations every 12 hours; the absorb-stones price and social events each real day.",
           "Cooldowns: Comprehension 15 min, Reap Benefit 90 s, Hold Court 1 h, dual cultivation 8 h.",

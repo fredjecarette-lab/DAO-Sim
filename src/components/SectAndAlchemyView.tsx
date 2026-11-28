@@ -691,7 +691,7 @@ const BuildingScreen: React.FC<
             onHarvestAll={onHarvestAll}
             onBuySeed={onBuySeed}
             heroPortrait={lifeView?.heroPortrait}
-            tenderFigure={[masterComp?.id, game.stewards.garden].map((id) => id && artFor("figures/companions", id)).find(Boolean) || artFor("figures/hero", "walk")}
+            tenderFigure={[masterComp?.id, game.stewards.garden].map((id) => id && artFor("figures/companions", id)).find(Boolean) || artFor("figures/gather", "farming_tend") || artFor("figures/hero", "walk")}
           />
         );
       case "alchemy_hall":

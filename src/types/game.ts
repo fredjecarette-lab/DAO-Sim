@@ -1296,6 +1296,8 @@ export interface GameState {
   dreams?: Record<string, import("../game/dreams").DreamProgress>;
   /** Times a companion sought you out (answered visit cards), newest last; kept out of her conversation. */
   visitLog?: Record<string, { text: string; thought?: string; at: number }[]>;
+  /** Journal › Messages (game/inbox.ts): dream notes, court letters, newly unlocked things. */
+  inbox?: import("../game/inbox").InboxItem[];
   /** A spirit-root roll made but not yet accepted (fate's answer is final, even across a restart). */
   rootRoll?: import("./cultivation").SpiritRoot[];
   /** Halls restored while another moment was waiting: their memories come next. */

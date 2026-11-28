@@ -823,8 +823,11 @@ export function useAnimatedNumber(target: number, durationMs = 460, kind?: Rewar
   useEffect(() => {
     const from = displayRef.current;
     const diff = target - from;
-    // Small steps update at once, unless a reward is flying to this counter (then it waits and counts).
-    if (Math.abs(diff) < 3 && !(kind && diff > 0 && msUntilRewardLands(kind) > 0)) {
+    // A counter tied to a reward kind only counts up when a reward is flying to it; the idle tick's
+    // steady gains update at once (counting every second kept the screen re-rendering ~30 times a second,
+    // all the time: the phone ran warm). Other counters still count steps of 3 or more.
+    const inFlight = Boolean(kind && diff > 0 && msUntilRewardLands(kind) > 0);
+    if (kind ? !inFlight : Math.abs(diff) < 3) {
       displayRef.current = target;
       setDisplay(target);
       return;

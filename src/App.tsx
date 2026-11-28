@@ -38,7 +38,7 @@ import { SOCIAL_PACING, canAutoWhisper, canMessage, canRumor, countSocial, talke
 import { encounterFits, getArrivalScene, nextAuthoredTalk } from "./data/guidedDialogue";
 import { fundVenture } from "./game/patronage";
 import { SamsaraModal } from "./components/SamsaraModal";
-import { RewardFlyOverlay, setLootCountResolver, useAnimatedNumber } from "./components/RewardFlyOverlay";
+import { RewardFlyOverlay, setLootCountResolver } from "./components/RewardFlyOverlay";
 import { heldCountByName } from "./game/heldCount";
 import { SKILL_PLACE } from "./components/skills/skillPlaces";
 import { CharacterCreatorModal } from "./components/CharacterCreatorModal";
@@ -731,6 +731,8 @@ export default function App() {
   useEffect(() => {
     let secCount = 0;
     const id = window.setInterval(() => {
+      // In the background nothing needs drawing: skip the tick (the time is caught up on return).
+      if (document.hidden) return;
       secCount += 1;
       const runSteward = secCount % 10 === 0;
       const tickNow = Date.now();
@@ -912,7 +914,7 @@ export default function App() {
   );
   const publicTitle = useMemo(() => getPublicFameTitle(game), [game]);
   const economy = useMemo(() => calculateEconomyRates(game), [game]);
-  const animatedHeaderStones = useAnimatedNumber(Math.floor(game.stones), 460, "stones");
+
   const protagonistPortraitUrl = getProtagonistPortraitUrl(
     economy.costume.id,
     game.protagonist.poseId
@@ -3821,7 +3823,7 @@ export default function App() {
             ? "Fated Villain"
             : "Unaligned"
         }
-        stones={animatedHeaderStones}
+        stones={game.stones}
         qi={game.qi}
         maxQi={realm.maxQi}
         journalCount={journalCounts.total}

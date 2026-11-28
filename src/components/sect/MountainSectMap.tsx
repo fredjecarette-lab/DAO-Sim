@@ -79,6 +79,8 @@ const SCOPED_CSS = `
 @keyframes msmPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
 @keyframes msmHalo { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
 .msm-twinkle { animation: msmTwinkle 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.msm-twinkle-group { animation: msmTwinkleGroup 3.4s ease-in-out infinite; will-change: opacity; }
+@keyframes msmTwinkleGroup { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
 .msm-pulse { animation: msmPulse 1.8s ease-in-out infinite; }
 .msm-halo { animation: msmHalo 4.8s ease-in-out infinite; }
 .msm-btn .msm-medal { transition: transform 180ms cubic-bezier(.2,.9,.3,1.2); }
@@ -89,7 +91,7 @@ const SCOPED_CSS = `
 .msm-mist-a { animation: msmMistA 46s ease-in-out infinite alternate; }
 .msm-mist-b { animation: msmMistB 62s ease-in-out infinite alternate; }
 @media (prefers-reduced-motion: reduce) {
-  .msm-twinkle, .msm-pulse, .msm-halo, .msm-mist-a, .msm-mist-b { animation: none !important; }
+  .msm-twinkle, .msm-twinkle-group, .msm-pulse, .msm-halo, .msm-mist-a, .msm-mist-b { animation: none !important; }
   .msm-btn .msm-medal, .msm-btn:hover .msm-medal { transition: none !important; transform: none !important; }
 }
 `;
@@ -199,7 +201,8 @@ const StardustHalo: React.FC = () => {
             "radial-gradient(circle closest-side, rgba(214,188,124,0.55) 0%, rgba(214,188,124,0.28) 55%, rgba(214,188,124,0) 100%)",
         }}
       />
-      <svg viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
+      {/* The stars twinkle together as one layer (an animation on each SVG star repainted the map every frame). */}
+      <svg viewBox="0 0 100 100" className="msm-twinkle-group pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
         {stars.map((st, i) => {
           const x = 50 + st.r * Math.cos((st.a * Math.PI) / 180);
           const y = 50 + st.r * Math.sin((st.a * Math.PI) / 180);
@@ -207,8 +210,7 @@ const StardustHalo: React.FC = () => {
           return (
             <path
               key={i}
-              className="msm-twinkle"
-              style={{ fill: "var(--gold, #a8853a)", animationDelay: `${st.d}s` }}
+              style={{ fill: "var(--gold, #a8853a)" }}
               d={`M ${x} ${y - k} Q ${x + k * 0.18} ${y - k * 0.18} ${x + k} ${y} Q ${x + k * 0.18} ${y + k * 0.18} ${x} ${
                 y + k
               } Q ${x - k * 0.18} ${y + k * 0.18} ${x - k} ${y} Q ${x - k * 0.18} ${y - k * 0.18} ${x} ${y - k} Z`}

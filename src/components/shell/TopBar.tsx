@@ -7,6 +7,7 @@ import type { WardrobeAnnouncement } from "../character/useWardrobeNews";
 import type { LevelUpAnnouncement } from "../skills/LevelUpToast";
 import { SkillSeal } from "../skills/skillUi";
 import { DaoImg } from "../DaoImg";
+import { useAnimatedNumber } from "../RewardFlyOverlay";
 import { InkIcon, ItemIcon, cx } from "../ui";
 
 /** The idle action that is running (gathering or hunting), shown as a small button in the top bar. */
@@ -177,6 +178,8 @@ export const TopBar: React.FC<TopBarProps> = ({
   onOpenWardrobe,
 }) => {
   const qiPct = Math.max(0, Math.min(100, (qi / Math.max(1, maxQi)) * 100));
+  // The stones counter counts up here (when a reward flies to it), so only the bar redraws while it does.
+  const shownStones = useAnimatedNumber(Math.floor(stones), 460, "stones");
   // Windows open below the bar (--topbar-bottom), so it keeps its height known to them.
   const ref = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
@@ -254,7 +257,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           className="flex h-8 shrink-0 items-center gap-1 rounded-full border border-gold-2/50 bg-gold-2/15 px-2.5 text-[12px] font-bold tabular-nums text-[#f6dfa4]"
         >
           <InkIcon name="stones" size={14} />
-          <span aria-label={`${Math.floor(stones).toLocaleString()} Spirit Stones`}>{formatStones(stones)}</span>
+          <span aria-label={`${Math.floor(stones).toLocaleString()} Spirit Stones`}>{formatStones(shownStones)}</span>
         </span>
 
         <button

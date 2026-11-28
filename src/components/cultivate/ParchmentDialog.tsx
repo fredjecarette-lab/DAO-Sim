@@ -28,7 +28,8 @@ export interface ParchmentDialogProps {
   /** Stack above other dialogs (e.g. a scene that opens over the Journal). */
   z?: number;
   /** A story scene filling the whole phone, its art running up under the status bar like the dialogue
-   *  screen (the hero can place controls below the cutout with `top: calc(var(--hero-top) + 8px)`). */
+   *  screen; a dark band now clears the status bar above the painting, so `--hero-top` is 0 and heroes keep
+   *  using `top: calc(var(--hero-top) + 8px)` unchanged). */
   fullscreen?: boolean;
   className?: string;
   bodyClassName?: string;
@@ -143,7 +144,8 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
           // Its own layer from the start (see Sheet): painted before it moves, never black for a frame.
           willChange: center ? "transform, opacity" : "transform",
           backfaceVisibility: "hidden",
-          ["--hero-top" as string]: fullscreen ? "var(--safe-top)" : "0px",
+          // The band (or the paper header's strip) already clears the status bar, so heroes start at 0.
+          ["--hero-top" as string]: "0px",
           maxHeight: fullscreen
             ? "none"
             : windowed
@@ -175,6 +177,9 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
         )}
         {/* Full screen with a paper header: a lacquer strip behind the status bar keeps its light icons legible. */}
         {fullscreen && !bare && <div aria-hidden="true" className="shrink-0 bg-lacquer" style={{ height: "var(--safe-top)" }} />}
+        {/* Full screen with a painting: it starts below the status bar and the camera, on a dark band, so the
+            phone's icons never sit on a face and the whole picture shows (playtest). */}
+        {fullscreen && bare && <div aria-hidden="true" className="shrink-0 bg-[#0f1013]" style={{ height: "var(--safe-top)" }} />}
         {!bare && (
           <div
             className={cx(

@@ -80,6 +80,9 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   you are on, and the system windows (menu, a place on the map, gear/gift/seed pickers, a skill, spots, Settings,
   Guide, Samsara); **small centred card** for a short notice that asks one thing (a companion seeking you out, your
   court's word, something newly unlocked, a masterwork received).
+- Skills: Character › Life is each skill's record (level, what each level opens, mastery) with a button to where it is
+  worked; the work happens at that place (halls, Spirit Vein, Training Grounds, the Shrine at the Mountain Gate, the Abode,
+  the hunting grounds): `src/components/skills/skillPlaces.ts`. Link "go do X" buttons to the place, not to Life.
 - The player's guide: `src/data/handbook.ts` and `src/components/GameplayGuideModal.tsx`; update them when
   a system changes.
 - Ideas for later: `docs/BACKLOG.md`.

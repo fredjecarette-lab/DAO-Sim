@@ -40,6 +40,7 @@ import { fundVenture } from "./game/patronage";
 import { SamsaraModal } from "./components/SamsaraModal";
 import { RewardFlyOverlay, setLootCountResolver, useAnimatedNumber } from "./components/RewardFlyOverlay";
 import { heldCountByName } from "./game/heldCount";
+import { SKILL_PLACE } from "./components/skills/skillPlaces";
 import { CharacterCreatorModal } from "./components/CharacterCreatorModal";
 import { FullscreenDialogueModal } from "./components/FullscreenDialogueModal";
 import { PivotalSceneModal } from "./components/PivotalSceneModal";
@@ -535,6 +536,7 @@ export default function App() {
   const [cultivateSubView, setCultivateSubView] =
     useState<CultivateSubView>("abode");
   const [sectSubView, setSectSubView] = useState<SectSubView>("city");
+  const [sectInnerReq, setSectInnerReq] = useState<string | null>(null);
   const [characterSubView, setCharacterSubView] =
     useState<CharacterSubView>("hero");
   /** Character › Life: which skill screen is open (null = the skill grid). */
@@ -1005,7 +1007,10 @@ export default function App() {
         setLifeSkillOpen(skill && SKILL_DEFS[skill] ? skill : null);
       }
     } else if (tab === "sect" && sub) {
-      setSectSubView(sub as SectSubView);
+      // "gather:mining", "training:temper": a hall opened on one of its skills or tabs (skillPlaces.ts).
+      const [view, inner] = sub.split(":");
+      setSectSubView(view as SectSubView);
+      setSectInnerReq(inner ?? null);
     } else if (tab === "expeditions" && sub?.startsWith("court:")) {
       setExpSubView("world");
       setCourtReq(sub.slice(6));
@@ -3768,8 +3773,8 @@ export default function App() {
     const id = gatherNodeId(game.activeTask);
     return id ? GATHERING_NODES.find((n) => n.id === id) ?? null : null;
   })();
-  const onOwnGatherPage =
-    currentTab === "character" && characterSubView === "life" && lifeSkillOpen === activeGatherNode?.skill;
+  // Gathering is worked at the Spirit Vein (fishing at the Kitchen pond): no top-bar reminder while there.
+  const onOwnGatherPage = currentTab === "sect" && (sectSubView === "gather" || sectSubView === "kitchen");
   // The running hunt, too: it carries on in the background, so it shows in the top bar like gathering
   // (playtest: "I was hunting in the background and I had no idea"). Hidden on the Hunt tab itself.
   const huntTask = game.activeTask?.kind === "hunt" ? game.activeTask : null;
@@ -3792,7 +3797,8 @@ export default function App() {
           itemKey: activeGatherNode.primaryDrop.key,
           label: `${SKILL_DEFS[activeGatherNode.skill]?.name ?? "Gathering"} · ${RESOURCES[activeGatherNode.primaryDrop.key]?.name ?? activeGatherNode.name}`,
           owned: game.resources?.[activeGatherNode.primaryDrop.key] ?? 0,
-          onOpen: () => handleActionJump("character", `life:${activeGatherNode.skill}`),
+          // To where it is gathered (the Spirit Vein, or the Kitchen pond for fishing).
+          onOpen: () => handleActionJump(SKILL_PLACE[activeGatherNode.skill].tab, SKILL_PLACE[activeGatherNode.skill].sub),
         }
       : null);
 
@@ -3977,6 +3983,8 @@ export default function App() {
             gatherSpeedMult={economy.gatherSpeedMult}
             subView={sectSubView}
             onChangeSubView={setSectSubView}
+            innerReq={sectInnerReq}
+            onInnerReqUsed={() => setSectInnerReq(null)}
             jobs={game.jobs ?? []}
             onFocusJob={openStationFocus}
             onChangeSectStyle={handleChangeSectStyle}
@@ -4438,7 +4446,7 @@ export default function App() {
         subtitle="Life skill"
       >
         {skillSheet && (
-          <SkillScreen {...lifeViewProps} openSkill={skillSheet} skill={skillSheet} onOpenSkill={(sk) => setSkillSheet(sk)} inSheet />
+          <SkillScreen {...lifeViewProps} openSkill={skillSheet} skill={skillSheet} onOpenSkill={(sk) => setSkillSheet(sk)} inSheet record onJump={handleActionJump} />
         )}
       </Sheet>
       <GateMeetingModal

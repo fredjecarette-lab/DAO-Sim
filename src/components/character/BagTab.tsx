@@ -1,3 +1,4 @@
+import { SKILL_PLACE } from "../skills/skillPlaces";
 import React, { useMemo, useRef, useState } from "react";
 import { CROPS, PILLS } from "../../data/gameData";
 import { RESOURCE_LIST, SCROLL_RECIPES, getGearSalvageEssence } from "../../data/craftingData";
@@ -154,9 +155,9 @@ const MATERIAL_SOURCE: Record<ResourceDef["category"], { text: string; tab: Jump
   Timber: { text: "Logged by gatherers at the Spirit Vein.", tab: "sect", sub: "gather", cta: "Go gathering" },
   Monster: { text: "Dropped by beasts in the Secret Groves.", tab: "expeditions", sub: "groves", cta: "Hunt in the Groves" },
   Arcane: { text: "Gathered or won from groves and campaigns.", tab: "sect", sub: "gather", cta: "Go gathering" },
-  Herb: { text: "Foraged in the wild (Herb Foraging).", tab: "character", sub: "life:foraging", cta: "Go foraging" },
-  Fish: { text: "Caught with Spirit Fishing.", tab: "character", sub: "life:fishing", cta: "Go fishing" },
-  Meat: { text: "Caught with Beast Trapping.", tab: "character", sub: "life:hunting", cta: "Go trapping" },
+  Herb: { text: "Foraged in the wild (Herb Foraging).", tab: SKILL_PLACE.foraging.tab, sub: SKILL_PLACE.foraging.sub, cta: "Go foraging" },
+  Fish: { text: "Caught with Spirit Fishing.", tab: SKILL_PLACE.fishing.tab, sub: SKILL_PLACE.fishing.sub, cta: "Go fishing" },
+  Meat: { text: "Caught with Beast Trapping.", tab: SKILL_PLACE.hunting.tab, sub: SKILL_PLACE.hunting.sub, cta: "Go trapping" },
   Treasure: { text: "A rare find from gathering skills.", tab: "character", sub: "life", cta: "Open Life Skills" },
 };
 
@@ -344,11 +345,11 @@ export const BagTab: React.FC<BagTabProps> = ({
               Also: offer it at the Ancestral Shrine (Dao Rites) or sell it to a city merchant for {itemSellPrice("resource", it.key)} stones each.
             </p>
             <div className="mt-3 grid grid-cols-2 gap-2">
-              <Button variant="ghost" size="sm" onClick={() => go("character", "life:rites")}>
+              <Button variant="ghost" size="sm" onClick={() => go(SKILL_PLACE.rites.tab, SKILL_PLACE.rites.sub)}>
                 Offer it ›
               </Button>
               {skill ? (
-                <Button variant="ghost" size="sm" onClick={() => go("character", `life:${skill}`)}>
+                <Button variant="ghost" size="sm" onClick={() => go(SKILL_PLACE[skill].tab, SKILL_PLACE[skill].sub)}>
                   Gather more ›
                 </Button>
               ) : src.cta ? (
@@ -404,7 +405,7 @@ export const BagTab: React.FC<BagTabProps> = ({
               <Button variant="jade" size="sm" disabled={equipped} onClick={() => lifeActions?.equipTool(t.id)}>
                 {equipped ? "Equipped" : "Equip"}
               </Button>
-              <Button variant="ghost" size="sm" onClick={() => go("character", `life:${t.skill}`)}>
+              <Button variant="ghost" size="sm" onClick={() => go(SKILL_PLACE[t.skill].tab, SKILL_PLACE[t.skill].sub)}>
                 {SKILL_DEFS[t.skill].name} ›
               </Button>
             </div>

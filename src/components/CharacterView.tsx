@@ -154,7 +154,7 @@ export const CharacterView: React.FC<CharacterViewProps> = (props) => {
           lifeActions={props.life.actions}
         />
       )}
-      {subView === "life" && <LifeSkillsView {...props.life} />}
+      {subView === "life" && <LifeSkillsView {...props.life} record onJump={props.onJump} />}
       {subView === "skills" && <SkillsTab {...props} />}
       {subView === "arts" && <ArtsTab {...props} />}
       </FadeSwitch>

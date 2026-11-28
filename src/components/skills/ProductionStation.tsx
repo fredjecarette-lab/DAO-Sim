@@ -3,6 +3,7 @@
 
 import { ZONES } from "../../data/martial/zones";
 import { zoneUnlocked } from "../../game/martialEngine";
+import { scrollToWork } from "../../utils/scrollToWork";
 import React, { useState } from "react";
 import type { CropKey, GameState, PillKey, ResourceKey, ScrollKey } from "../../types/game";
 import { CROPS } from "../../data/gameData";
@@ -56,11 +57,15 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
   const busy = stationFull(game, station);
   const max = stationBatchMax(station, game);
   const count = Math.min(batch, max);
-  const craft = (id: string) => actions.craft(station, id, count);
+  const craft = (id: string) => {
+    actions.craft(station, id, count);
+    scrollToWork();
+  };
   const commissions = getActiveBondCommissions(game, props.playerPower);
   const commissionsFor = (cat: string) => commissions.filter((c) => c.category === cat);
 
   const jobCard = (
+    <div data-work-top="">
       <JobProgressCard
         station={station}
         job={jobs[0] ?? null}
@@ -71,6 +76,7 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
         onCancel={actions.cancelJob}
         scene={jobs[0] && SCENE_STATIONS.includes(station) ? <CraftStage game={game} job={jobs[0]} heroPortrait={props.heroPortrait} /> : undefined}
       />
+    </div>
   );
   if (props.part === "top") return jobCard;
 

@@ -1,5 +1,6 @@
 // A gathering skill: locations (idle action + live minigame), tools, overseer.
 
+import { scrollToWork } from "../../utils/scrollToWork";
 import { useGameNav } from "../shell/navContext";
 import React, { useEffect, useMemo, useState } from "react";
 import { gatherNodeId } from "../../data/skills/state";
@@ -347,7 +348,10 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
                         Stop
                       </Button>
                     ) : (
-                      <Button variant="jade" size="sm" onClick={() => actions.startGather(node.id)} data-tutorial={`life-start-${node.id}`}>
+                      <Button variant="jade" size="sm" onClick={() => {
+                        actions.startGather(node.id);
+                        scrollToWork();
+                      }} data-tutorial={`life-start-${node.id}`}>
                         Start
                       </Button>
                     )}
@@ -451,11 +455,11 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
       )}
     </>
   );
-  if (part === "top") return <div className="space-y-4">{top}</div>;
+  if (part === "top") return <div className="space-y-4" data-work-top="">{top}</div>;
 
   return (
     <div className="space-y-4">
-      {part !== "list" && top}
+      {part !== "list" && <div className="space-y-4" data-work-top="">{top}</div>}
 
       <ScrollHeader
         title={view === "list" ? "All materials" : "Regions"}
@@ -508,7 +512,10 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
                           Stop
                         </Button>
                       ) : (
-                        <Button variant="jade" size="sm" onClick={() => actions.startGather(node.id)}>
+                        <Button variant="jade" size="sm" onClick={() => {
+                        actions.startGather(node.id);
+                        scrollToWork();
+                      }}>
                           Start
                         </Button>
                       )

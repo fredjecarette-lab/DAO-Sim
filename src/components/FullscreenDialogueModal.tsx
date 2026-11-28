@@ -508,7 +508,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
           <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#120e0a]/80 via-[#120e0a]/30 to-transparent" />
         </div>
 
-        {/* ===== Header: back, name & affection, gift / crown / thoughts, Dialogue|About ===== */}
+        {/* ===== Header, one row: back, name & affection, gift, about, thoughts, the whole picture ===== */}
         <header className="relative z-10 px-3 pb-1" style={{ paddingTop: "calc(var(--safe-top) + 8px)" }}>
           <div className="flex items-center gap-2">
             <button type="button" onClick={onClose} aria-label="Close conversation" className={headerBtn}>
@@ -555,32 +555,21 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                 <span className="text-[12px] font-bold tabular-nums">{totalOwnedGifts}</span>
               </button>
             )}
-            {companion.gender === "female" &&
-              (companion.recruited || companion.staysInDomain) &&
-              onToggleFavorite && (
-                <button
-                  type="button"
-                  onClick={() => onToggleFavorite(companion.id)}
-                  aria-label={
-                    gameState.favoriteCompanionId === companion.id
-                      ? "Uncrown Favourite Consort"
-                      : "Crown as Favourite Consort"
-                  }
-                  aria-pressed={gameState.favoriteCompanionId === companion.id}
-                  title={
-                    gameState.favoriteCompanionId === companion.id
-                      ? "Crowned Favourite Consort (+16% Qi, +85 Power)"
-                      : "Crown as Favourite Consort (+16% Qi, +85 Power)"
-                  }
-                  className={`${headerShell} grid h-11 w-11 ${
-                    gameState.favoriteCompanionId === companion.id
-                      ? "border-gold-2 bg-vermilion text-[#f4d58d]"
-                      : headerIdle
-                  }`}
-                >
-                  <Crown className="h-[18px] w-[18px]" />
-                </button>
-              )}
+            {/* About (her state, background, desires) as one toggle in the row (it used to be a second row over her face). */}
+            <button
+              type="button"
+              onClick={() => {
+                setIsGiftDrawerOpen(false);
+                setIsResponseOpen(false);
+                setActiveChatTab(activeChatTab === "details" ? "chat" : "details");
+              }}
+              aria-label={activeChatTab === "details" ? "Back to the dialogue" : `About ${companion.name}`}
+              aria-pressed={activeChatTab === "details"}
+              title={activeChatTab === "details" ? "Back to the dialogue" : "About her"}
+              className={`${headerShell} grid h-11 w-11 ${activeChatTab === "details" ? "border-gold-2 bg-gold-2 text-[#16171c]" : headerIdle}`}
+            >
+              <BookOpen className="h-[18px] w-[18px]" />
+            </button>
             <button
               type="button"
               onClick={() => setShowThoughts((v) => !v)}
@@ -602,37 +591,6 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
             </button>
           </div>
 
-          {/* Dialogue / About switcher */}
-          <div
-            role="tablist"
-            aria-label="Companion conversation view"
-            className="mt-2 inline-grid grid-cols-2 gap-0.5 rounded-full border border-gold-2/30 bg-[#18191e]/86 p-0.5 shadow-[0_2px_8px_rgba(0,0,0,0.3)]"
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeChatTab === "chat"}
-              onClick={() => setActiveChatTab("chat")}
-              className={segBtn(activeChatTab === "chat", true)}
-            >
-              <MessageSquare className="h-3.5 w-3.5" />
-              <span>Dialogue</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeChatTab === "details"}
-              onClick={() => {
-                setIsGiftDrawerOpen(false);
-                setIsResponseOpen(false);
-                setActiveChatTab("details");
-              }}
-              className={segBtn(activeChatTab === "details", true)}
-            >
-              <BookOpen className="h-3.5 w-3.5" />
-              <span>About</span>
-            </button>
-          </div>
         </header>
 
         {/* ===== Floating stat notifications (Affection, Trust, Awe, Affinity Rank) ===== */}

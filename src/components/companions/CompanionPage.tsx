@@ -112,6 +112,8 @@ export interface CompanionPageProps {
   onReapDomainBenefit: (realmId: string) => void;
   onAdvanceMaidenQuest: (companionId: string) => void;
   onAdvanceCompanionBondQuest?: (companionId: string) => void;
+  /** Replay a finished chapter of her tale (its full-screen scene). */
+  onReplayTale?: (companionId: string, stepIndex: number) => void;
   /** Her dream (game/dreams.ts). */
   dreams?: { onTell: (id: string) => void; onAdvance: (id: string) => void };
   onEquipCompanionGear?: (companionId: string, slot: EquipSlot, uid: string | null) => void;
@@ -521,6 +523,23 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
     const bondDef = getCompanionBondQuest(c, gameState);
     const total = bondDef.steps.length;
     const step = bondStage < total ? bondDef.steps[bondStage] : null;
+    // The chapters already lived, to replay (their scene is no longer copied into her chat).
+    const lived =
+      bondStage > 0 && p.onReplayTale ? (
+        <Collapse className="mt-2 border-t border-[color:var(--hairline)]" title={<span className="text-[13px]">Chapters so far</span>} meta={`${Math.min(bondStage, total)}`}>
+          <ul className="divide-y divide-[color:var(--hairline)]">
+            {bondDef.steps.slice(0, bondStage).map((st, i) => (
+              <li key={st.id} className="flex items-center gap-2 py-1">
+                <Check className="h-4 w-4 shrink-0 text-jade" aria-hidden="true" />
+                <span className="min-w-0 flex-1 line-clamp-2 text-[13px] font-semibold leading-snug text-ink">{st.title}</span>
+                <Button variant="quiet" size="sm" onClick={() => p.onReplayTale?.(c.id, i)}>
+                  Replay
+                </Button>
+              </li>
+            ))}
+          </ul>
+        </Collapse>
+      ) : null;
     if (!step) {
       return (
         <Panel>
@@ -528,6 +547,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
           <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-jade">
             <Check className="h-4 w-4" /> Personal saga complete
           </p>
+          {lived}
         </Panel>
       );
     }
@@ -571,6 +591,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
         >
           {canComplete ? `Complete Chapter ${bondStage + 1}/${total}` : "Requirements not met"}
         </Button>
+        {lived}
       </Panel>
     );
   })();

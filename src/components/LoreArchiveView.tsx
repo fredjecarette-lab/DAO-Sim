@@ -265,6 +265,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
       ),
     [filteredEntries]
   );
+  const artTaleEntries = useMemo(() => filteredEntries.filter((e) => e.subCategory === "Tales"), [filteredEntries]);
   const artWeddingEntries = useMemo(() => filteredEntries.filter((e) => e.subCategory === "Weddings"), [filteredEntries]);
   const artDreamEntries = useMemo(() => filteredEntries.filter((e) => e.subCategory === "Dreams Come True"), [filteredEntries]);
   const artStoryEntries = useMemo(() => filteredEntries.filter((e) => e.subCategory === "Story Paintings"), [filteredEntries]);
@@ -408,6 +409,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
               </Panel>
             )}
             {gallerySection("Milestone scenes", artMilestoneEntries, "scenes", "grid grid-cols-1 gap-2.5 sm:grid-cols-2", "aspect-video")}
+            {gallerySection("Tales", artTaleEntries, "tales", "grid grid-cols-1 gap-2.5 sm:grid-cols-2", "aspect-video")}
             {gallerySection("Weddings", artWeddingEntries, "brides", "grid grid-cols-2 gap-2.5 sm:grid-cols-3", "aspect-[4/5]")}
             {gallerySection("Dreams come true", artDreamEntries, "dreams", "grid grid-cols-2 gap-2.5 sm:grid-cols-3", "aspect-[4/5]")}
             {gallerySection("Story paintings", artStoryEntries, "paintings", "grid grid-cols-1 gap-2.5 sm:grid-cols-2", "aspect-video")}

@@ -93,6 +93,7 @@ import { useMartialActions } from "./hooks/useMartialActions";
 import { addMendProgress, applyChoiceConsequence, ENDING_FLAGS, endingFlag, mendBond } from "./game/consequences";
 import { useDomainActions } from "./hooks/useDomainActions";
 import { addToInbox, markInboxRead } from "./game/inbox";
+import { taleArt } from "./components/companions/taleArt";
 import { useWorldActions } from "./hooks/useWorldActions";
 import { useCompanionActions } from "./hooks/useCompanionActions";
 import { autoEatProvision, canPlantCrop, gainFarmingHarvest, meditationTapXp } from "./game/skillsEngine";
@@ -2852,10 +2853,8 @@ export default function App() {
         return next;
       }),
       dailyQuests: advanceQuestProgress(prev.dailyQuests, "chat", 1),
-      chatHistory: {
-        ...prev.chatHistory,
-        [companionId]: trimChatHistory([...(prev.chatHistory[companionId] ?? []), sceneMsg]),
-      },
+      // The scene plays as its own pop-up and is replayed from her page (Story); it no longer repeats in her chat.
+      chatHistory: prev.chatHistory,
       log: appendLog(prev.log, prev.day, logMsg),
     }));
 
@@ -3160,6 +3159,37 @@ export default function App() {
     }
   };
 
+  /** A chapter of her tale as a full-screen scene (also replayed from her page): her own painting, never cards. */
+  const showTaleScene = (comp: Companion, stepIndex: number, replay = false, stonesPaid?: number) => {
+    const questDef = getCompanionBondQuest(comp, game);
+    const step = questDef.steps[stepIndex];
+    if (!step) return;
+    const totalStages = questDef.steps.length;
+    const stageNum = stepIndex + 1;
+    const painted = taleArt(comp, stageNum);
+    setPivotalScene({
+      id: `bond_scene_${comp.id}_${stepIndex}_${Date.now()}`,
+      kind: stageNum >= totalStages ? "elevation" : "recruit",
+      title: `${comp.name} · ${step.title}`,
+      subtitle: `${questDef.title} (${stageNum}/${totalStages})`,
+      backdropUrl: painted ?? SCENE_BACKDROPS.pavilion,
+      isFullEventCg: Boolean(painted),
+      companionId: comp.id,
+      companionName: comp.name,
+      // Bond-quest steps never show lingerie (pose 4): the first night belongs to milestone 4.
+      companionPortrait: getCompanionArtByStage(comp, Math.min(3, Math.max(0, stageNum - 1))),
+      protagonistPortrait: protagonistPortraitUrl,
+      protagonistFilter: economy.costume.portraitFilter,
+      protagonistName: game.protagonist.name,
+      narrative: step.completionReply,
+      innerThought: step.innerThought,
+      statLine: replay
+        ? undefined
+        : `+${step.rewardInsight} Dao Insight · +${stonesPaid ?? step.rewardStones} Stones · +${step.affGain} ${comp.gender === "male" ? "Brotherhood" : "Affection"}`,
+      sealText: replay ? "Memory Scroll" : stageNum >= totalStages ? "Covenant Fulfilled" : `Chapter ${stageNum}/${totalStages}`,
+    });
+  };
+
   const handleAdvanceCompanionBondQuest = (companionId: string) => {
     const comp = game.companions.find((c) => c.id === companionId);
     if (!comp || !comp.recruited) return;
@@ -3284,10 +3314,8 @@ export default function App() {
           next.romanceStage = computeRomanceStage(next);
           return next;
         }),
-        chatHistory: {
-          ...prev.chatHistory,
-          [companionId]: trimChatHistory([...(prev.chatHistory[companionId] ?? []), sceneMsg]),
-        },
+        // The chapter plays as its own pop-up and is replayed from her page (Story); not repeated in her chat.
+        chatHistory: prev.chatHistory,
         log: appendLog(
           prev.log,
           prev.day,
@@ -3296,28 +3324,7 @@ export default function App() {
       };
     });
 
-    setPivotalScene({
-      id: `bond_scene_${companionId}_${Date.now()}`,
-      kind: nextStage >= totalStages ? "elevation" : "recruit",
-      title: `${comp.name} · ${step.title}`,
-      subtitle: `${questDef.title} (${nextStage}/${totalStages})`,
-      backdropUrl:
-        nextStage >= 4 && comp.gender === "female"
-          ? MILESTONE_SCENE_CGS.lanternTerrace
-          : SCENE_BACKDROPS.pavilion,
-      isFullEventCg: nextStage >= 4 && comp.gender === "female",
-      companionId: comp.id,
-      companionName: comp.name,
-      // Bond-quest steps never show lingerie (pose 4): the first night belongs to milestone 4.
-      companionPortrait: getCompanionArtByStage(comp, Math.min(3, Math.max(0, nextStage - 1))),
-      protagonistPortrait: protagonistPortraitUrl,
-      protagonistFilter: economy.costume.portraitFilter,
-      protagonistName: game.protagonist.name,
-      narrative: step.completionReply,
-      innerThought: step.innerThought,
-      statLine: `+${step.rewardInsight} Dao Insight · +${stonesReward} Stones · +${step.affGain} ${comp.gender === "male" ? "Brotherhood" : "Affection"}`,
-      sealText: nextStage >= totalStages ? "Covenant Fulfilled" : `Chapter ${nextStage}/${totalStages}`,
-    });
+    showTaleScene(comp, nextStage - 1, false, stonesReward);
   };
 
   const handleResolveDispatch = (dispatchId: string, choiceIndex: number) => {
@@ -4150,6 +4157,10 @@ export default function App() {
               onSeeMoment: () => setGame((prev) => markMomentSeen(prev)),
             }}
             dreams={{ onTell: domainActions.handleTellDream, onAdvance: domainActions.handleAdvanceDream }}
+            onReplayTale={(cid, i) => {
+              const comp = game.companions.find((x) => x.id === cid);
+              if (comp) showTaleScene(comp, i, true);
+            }}
             onToggleFavoriteCompanion={handleToggleFavoriteCompanion}
             onToggleInnerCircle={(cid) => setGame((prev) => toggleInnerCircle(prev, cid) ?? prev)}
             onGiftItem={handleGiftTailoredItem}

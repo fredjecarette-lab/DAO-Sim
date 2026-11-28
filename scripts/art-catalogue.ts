@@ -78,6 +78,9 @@ export function buildCatalogue(): Record<string, string[]> {
     domains: REALM_TARGETS.map((r) => r.id),
     // The main story: one painting per chapter (story scroll, chapter title card, Chronicle).
     chapters: MAIN_STORY_CHAPTERS.map((c) => c.id),
+    // Key moments of the tale (components/story/storyShared.ts storyArt): every scene with a stance choice and
+    // each chapter's finale, 16:9.
+    story: MAIN_STORY_CHAPTERS.flatMap((c) => c.beats.filter((b, i) => b.choices?.length || i === c.beats.length - 1).map((b) => b.id)),
     // Cut-out figures for the hunting and gathering scenes (docs/gemini-content/FIGURES_BRIEF.md): full
     // figures on a transparent background, side view, all on one 4:5 canvas with the feet on one line.
     "figures/hero": FIGURE_HERO_POSES,

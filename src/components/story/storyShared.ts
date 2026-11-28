@@ -199,3 +199,10 @@ export function sceneCompanions(beat: MainStoryBeatDef, companions: Companion[])
   }
   return ids.map((id) => companions.find((c) => c.id === id)).filter((c): c is Companion => Boolean(c));
 }
+
+/** A key moment's own CG (art/gemini/story/<beat id>: every scene with a stance choice and each chapter's
+ *  finale), else the chapter's painting. */
+export function storyArt(chapterId: string, beatId?: string): string {
+  return (beatId ? artFor("story", beatId) : undefined) ?? chapterArt(chapterId);
+}
+export const hasStoryArt = (beatId?: string) => Boolean(beatId && artFor("story", beatId));

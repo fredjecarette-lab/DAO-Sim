@@ -128,7 +128,7 @@ import { artFor, artUrls } from "./data/artRegistry";
 import { StoryScroll } from "./components/story/StoryScroll";
 import { Chronicle } from "./components/story/Chronicle";
 import { ChapterCard } from "./components/story/ChapterCard";
-import { chapterArt, roman, sceneCompanions } from "./components/story/storyShared";
+import { chapterArt, hasStoryArt, roman, sceneCompanions, storyArt } from "./components/story/storyShared";
 import { EpilogueScene } from "./components/story/EpilogueScene";
 import { bondSceneDone } from "./ai/freeTalk";
 import { holdWedding, markMomentSeen, prepare, propose, takeConsort } from "./game/household";
@@ -3141,8 +3141,9 @@ export default function App() {
         kind: "breakthrough",
         title: isEnding ? "Your ending" : shortTitle,
         subtitle: beat.title,
-        // The chapter's own painting, not a stock backdrop.
-        backdropUrl: chapterArt(chapter.id),
+        // The moment's own CG (or the chapter's painting), shown whole when it is painted.
+        backdropUrl: storyArt(chapter.id, beat.id),
+        isFullEventCg: hasStoryArt(beat.id),
         protagonistPortrait: protagonistPortraitUrl,
         protagonistFilter: economy.costume.portraitFilter,
         protagonistName: game.protagonist.name,

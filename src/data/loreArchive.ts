@@ -324,6 +324,9 @@ export function dreamPlates(id: string): { url: string; label: string }[] {
 function storyPlates(): { id: string; url: string; title: string; subtitle: string }[] {
   return [
     ...MAIN_STORY_CHAPTERS.map((c) => ({ id: `art_chapter_${c.id}`, url: artFor("chapters", c.id) ?? "", title: c.title, subtitle: "A chapter of the tale" })),
+    ...MAIN_STORY_CHAPTERS.flatMap((c) =>
+      c.beats.map((b) => ({ id: `art_story_${b.id}`, url: artFor("story", b.id) ?? "", title: b.title, subtitle: c.title.replace(/^Chapter [IVXLC]+ · /, "") })),
+    ),
     ...ZONES.map((z) => ({ id: `art_moment_${z.id}`, url: artFor("moments", z.id) ?? "", title: z.name, subtitle: "A rare gathering moment" })),
   ].filter((p) => p.url);
 }

@@ -46,7 +46,7 @@ export const GardenMandatePanel: React.FC<{ game: GameState; onSetMandate: (seed
         <>
           <p className="-mt-1 text-[12px] leading-snug text-ink-2">
             {st.master?.name} tends the terraces: ripe plots are harvested and replanted from these seeds (up to {GARDEN_MANDATE.maxSeeds}, shared
-            among the plots), also while you are away. Tap a seed to add or remove it; keep {her} stocked with seeds.
+            among the plots), also while you are away. Tap a seed to add or remove it. When a seed runs out, {st.master?.gender === "male" ? "he" : "she"} buys more with your stones.
           </p>
           <ul className="mt-2 grid grid-cols-4 gap-1.5">
             {CROP_ORDER.filter((k) => CROPS[k].reqLevel <= farming).map((k) => {
@@ -65,7 +65,7 @@ export const GardenMandatePanel: React.FC<{ game: GameState; onSetMandate: (seed
                   >
                     <ItemIcon kind="crop" itemKey={k} size={36} />
                     <span className="line-clamp-2 text-[10.5px] font-semibold leading-tight text-ink">{CROPS[k].name}</span>
-                    <span className={cx("text-[10px] tabular-nums", have > 0 ? "text-ink-3" : "text-vermilion")}>{formatNum(have)} seeds</span>
+                    <span className="text-[10px] tabular-nums text-ink-3">{formatNum(have)} seeds · {CROPS[k].cost}◆</span>
                   </button>
                 </li>
               );

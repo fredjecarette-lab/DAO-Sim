@@ -103,6 +103,7 @@ export function stepGatheringAndStewards(
       nextPlots = r.plots;
       nextHerbs = r.herbs;
       nextSeeds = r.seeds;
+      nextStones = r.stones;
       stewardHarvests.push(...r.harvests);
       if (r.plotsHarvested > 0) {
         nextCounters = { ...nextCounters, harvested: (nextCounters?.harvested ?? 0) + r.plotsHarvested };

@@ -1619,6 +1619,10 @@ test("garden mandate: an S-rank master close to you harvests and replants, also 
   s = stepGatheringAndStewards(s, 12 * 3600_000, false);
   assert.ok((s.herbs.grass ?? 0) > before, "herbs harvested");
   assert.ok(s.plots.some((p) => p.crop === "grass" && p.endTime > Date.now() - 1000), "replanted");
+  // Out of seeds: she buys them with stones.
+  const broke = stepGatheringAndStewards({ ...s, seeds: { ...s.seeds, grass: 0 }, plots: s.plots.map((p) => ({ ...p, crop: null, endTime: 0 })), stones: 1000 }, 60_000, true);
+  assert.ok(broke.stones < 1000, "bought seeds with stones");
+  assert.ok(broke.plots.some((p) => p.crop === "grass" && p.endTime > Date.now()), "replanted from bought seeds");
   // Without the S-rank master nothing is tended.
   const off = { ...s, buildingMasters: {} };
   assert.equal(mandateStatus(off).ok, false);

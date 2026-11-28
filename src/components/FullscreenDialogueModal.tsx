@@ -23,6 +23,8 @@ import {
   User,
   ChevronLeft,
   ChevronRight,
+  MoreHorizontal,
+  X as XIcon,
 } from "lucide-react";
 import {
   AlignmentInfo,
@@ -519,12 +521,13 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
 
         {/* ===== Header, one row: back, name & affection, gift, about, thoughts, the whole picture ===== */}
         <header className="relative z-10 px-3 pb-1" style={{ paddingTop: "calc(var(--safe-top) + 8px)" }}>
-          <div className="flex items-center gap-2">
+          <div className="relative flex items-center gap-2">
             <button type="button" onClick={onClose} aria-label="Close conversation" className={headerBtn}>
               <InkIcon name="back" size={22} />
             </button>
 
-            <div className="min-w-0 flex-1 drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)]">
+            {/* Her name gives way to the tools while they are out (playtest: they ran into it). */}
+            <div className={`min-w-0 flex-1 drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)] ${toolsOpen ? "invisible" : ""}`}>
               <h2
                 id="companion-chat-name"
                 className="truncate font-heading text-[19px] font-extrabold leading-tight text-[#fcfbf8]"
@@ -546,7 +549,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
             </div>
 
             {toolsOpen && (
-              <div className="tools-expand flex items-center gap-2">
+              <div className="tools-expand absolute inset-y-0 right-[3.25rem] flex items-center gap-2">
             {onGiftItem && (
               <button
                 type="button"
@@ -610,7 +613,8 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
               title={toolsOpen ? "Fold away" : "Gifts, about, thoughts, the whole picture"}
               className={headerBtn}
             >
-              {toolsOpen ? <ChevronRight className="h-5 w-5" /> : <ChevronLeft className="h-5 w-5" />}
+              {/* ⋯ to open, ✕ to fold away: never the back button's chevron. */}
+              {toolsOpen ? <XIcon className="h-5 w-5" /> : <MoreHorizontal className="h-5 w-5" />}
             </button>
           </div>
 

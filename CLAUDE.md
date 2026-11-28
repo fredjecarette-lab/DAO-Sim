@@ -73,6 +73,13 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
 - Windows vs scenes (`src/utils/windowNav.ts`): sheets, dialogs and full-screen pages open under the top bar, which
   stays usable and closes them when tapped; scenes and story moments (dialogue, Free talk, minigames, breakthrough,
   pivotal choices) cover it. Keep new overlays in one of the two layers (z 40-50 windows, top bar 52, scenes 55+).
+  Which kind for what (keep similar things alike): **full screen with ✕** for anything that plays out in the story
+  or shows a painting (story scroll and choices, bond scenes, tales, dreams, weddings, the gate greeting, Mountain
+  Rumours, gathering moments, hall memories, epilogue, dialogue, Free talk, breakthrough, minigames); **full page**
+  for big records you browse (Dao Journal, Chronicle); **pull-down sheet** for details and choices about the screen
+  you are on, and the system windows (menu, a place on the map, gear/gift/seed pickers, a skill, spots, Settings,
+  Guide, Samsara); **small centred card** for a short notice that asks one thing (a companion seeking you out, your
+  court's word, something newly unlocked, a masterwork received).
 - The player's guide: `src/data/handbook.ts` and `src/components/GameplayGuideModal.tsx`; update them when
   a system changes.
 - Ideas for later: `docs/BACKLOG.md`.

@@ -106,7 +106,7 @@ export const CompanionCard: React.FC<CompanionCardProps> = ({
       <div className="mt-3.5 grid grid-cols-2 gap-2.5">
         {canTalk ? (
           <Button
-            variant="gold"
+            variant="primary"
             size="sm"
             data-tutorial={`companion-talk-${c.id}`}
             onClick={onTalk}

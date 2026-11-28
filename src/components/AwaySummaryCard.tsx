@@ -40,7 +40,7 @@ export const AwaySummaryCard: React.FC<AwaySummaryCardProps> = ({
           <h3 className="font-heading text-[15px] font-bold text-ink">While you were away</h3>
           <p className="text-[11.5px] text-ink-3">
             {summary.elapsedText} of quiet cultivation
-            {summary.capHours ? `, the most that ripens unwatched (${summary.capHours} hours). Look in more often to lose nothing.` : ""}
+            {summary.capHours ? ", the most that ripens unwatched. Look in more often to lose nothing." : ""}
           </p>
         </div>
         <button

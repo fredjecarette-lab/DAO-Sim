@@ -223,7 +223,7 @@ const PivotalSceneBody: React.FC<{
       <div className="flex items-start gap-2">
         <p className="flex min-w-0 flex-1 items-start gap-1.5 text-[11px] font-bold uppercase leading-snug tracking-[0.1em] text-vermilion">
           <KindIcon className="mt-[1px] h-3.5 w-3.5 shrink-0" />
-          <span>
+          <span className="line-clamp-2">
             {scene.sealText && !scene.subtitle?.includes(scene.sealText) ? `${scene.sealText} · ` : ""}
             {scene.subtitle}
           </span>

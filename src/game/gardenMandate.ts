@@ -3,6 +3,7 @@
 // can hand her a list of seeds. She harvests ripe plots and replants them from that list, sharing the plots
 // among the chosen seeds, and keeps doing it while you are away (up to the offline cap). Without the mandate,
 // a Garden Steward still harvests and replants the one seed you have selected, while the app is open.
+// When a chosen seed runs out she buys more with your stones at the shop price.
 import type { Companion, CropKey, GameState, PlotState } from "../types/game";
 import { CROPS, getCompanionCourtingProfile } from "../data/gameData";
 import { getCompanionHallFit } from "../data/sectBuildings";
@@ -47,6 +48,9 @@ export interface MandateResult {
   harvests: { crop: CropKey; grade?: string }[];
   herbsGained: number;
   plotsHarvested: number;
+  /** Stones after buying seeds she ran out of (the shop price). */
+  stones: number;
+  seedsBought: number;
 }
 
 /**
@@ -69,10 +73,24 @@ export function tendGardenMandate(
   const harvests: MandateResult["harvests"] = [];
   let herbsGained = 0;
   let plotsHarvested = 0;
+  let stones = state.stones;
+  let seedsBought = 0;
   const pickSeed = (i: number): CropKey | null => {
     for (let k = 0; k < chosen.length; k += 1) {
       const key = chosen[(i + k) % chosen.length];
       if ((seeds[key] ?? 0) > 0) return key;
+    }
+    // Out of every chosen seed: she buys this plot's seed with your stones (the shop price), so the
+    // terraces never stand empty (playtest).
+    for (let k = 0; k < chosen.length; k += 1) {
+      const key = chosen[(i + k) % chosen.length];
+      const cost = CROPS[key].cost;
+      if (stones >= cost) {
+        stones -= cost;
+        seeds[key] = (seeds[key] ?? 0) + 1;
+        seedsBought += 1;
+        return key;
+      }
     }
     return null;
   };
@@ -111,5 +129,5 @@ export function tendGardenMandate(
     }
     return p;
   });
-  return { plots, herbs, seeds, harvests, herbsGained, plotsHarvested };
+  return { plots, herbs, seeds, harvests, herbsGained, plotsHarvested, stones, seedsBought };
 }

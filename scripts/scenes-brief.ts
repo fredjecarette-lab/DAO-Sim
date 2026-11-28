@@ -5,6 +5,7 @@
 //
 //   npx tsx scripts/scenes-brief.ts                 (writes the brief)
 //   npx tsx scripts/scenes-brief.ts --zip <out.zip> (also packs it on its own, ready to send)
+//   npx tsx scripts/scenes-brief.ts --only D --zip <out.zip> (only Part D: a follow-up when Gemini has the rest)
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -185,13 +186,34 @@ scenes-batch-N.zip
 \`\`\`
 Use the file names above exactly.
 `;
-fs.writeFileSync(OUT, md);
-console.log(`Wrote ${path.relative(ROOT, OUT)}: ${storyCount} story CGs, ${taleCount} tale CGs, ${talkCount} talk CGs, ${poseRows.length} poses.`);
+// --only D (or A,C…): just those parts, for when Gemini already has the earlier ones (a follow-up brief).
+const oi = process.argv.indexOf("--only");
+const only = oi > 0 ? (process.argv[oi + 1] ?? "").toUpperCase().split(/[,\s]+/).filter(Boolean) : [];
+const PART_COUNT: Record<string, number> = { A: storyCount, B: poseRows.length, C: taleCount, D: talkCount };
+let text = md;
+let outFile = OUT;
+if (only.length) {
+  const blocks = md.split(/\n(?=## )/);
+  const keep = blocks.slice(1).filter((b) => {
+    const part = /^## Part ([A-Z])/.exec(b)?.[1];
+    return part ? only.includes(part) : true;
+  });
+  const deliver = (b: string) =>
+    b.startsWith("## What to deliver") ? b.split("\n").filter((l) => !/\(Part [A-Z]/.test(l) || only.some((x) => l.includes(`(Part ${x}`))).join("\n") : b;
+  const count = only.reduce((n, x) => n + (PART_COUNT[x] ?? 0), 0);
+  const intro = blocks[0]
+    .replace(/^# .*$/m, `# Gemini brief, follow-up: ${count} more pictures`)
+    .replace("Four parts this time.", `A follow-up to the earlier scenes brief: only what is new (Part ${only.join(", ")}); the rest you already have.`);
+  text = [intro, ...keep.map(deliver)].join("\n");
+  outFile = OUT.replace(/\.md$/, `_${only.join("")}.md`);
+}
+fs.writeFileSync(outFile, text);
+console.log(`Wrote ${path.relative(ROOT, outFile)}: ${only.length ? only.map((x) => `Part ${x} (${PART_COUNT[x]})`).join(", ") : `${storyCount} story CGs, ${taleCount} tale CGs, ${talkCount} talk CGs, ${poseRows.length} poses`}.`);
 
 const zi = process.argv.indexOf("--zip");
 if (zi > 0 && process.argv[zi + 1]) {
   const out = path.resolve(process.argv[zi + 1]);
   if (fs.existsSync(out)) fs.rmSync(out);
-  execFileSync("zip", ["-qj", out, OUT]);
+  execFileSync("zip", ["-qj", out, outFile]);
   console.log(`Packed ${out}`);
 }

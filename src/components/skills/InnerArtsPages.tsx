@@ -221,7 +221,7 @@ export const RitesPage: React.FC<{ game: GameState; tab: "offer" | "blessings"; 
           <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
             {rows.map((r) => (
               <li key={`${r.kind}-${r.key}`} className="flex items-center gap-2.5 py-2 first:pt-0 last:pb-0">
-                <ItemIcon kind={r.icon} itemKey={r.key} size={38} count={r.have} />
+                <ItemIcon kind={r.icon} itemKey={r.key} size={38} />
                 <div className="min-w-0 flex-1">
                   <div className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">{r.name}</div>
                   <div className="text-[11px] tabular-nums text-ink-3">

@@ -221,7 +221,7 @@ const CookingList: React.FC<{ game: GameState; busy: boolean; onCook: (id: strin
           return (
             <li key={d.id} className="py-3 last:pb-0">
               <div className={cx("flex items-start gap-3", !unlocked && "opacity-70")}>
-                <ItemIcon kind="dish" itemKey={d.id} size={50} count={owned} />
+                <ItemIcon kind="dish" itemKey={d.id} size={50} />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline gap-2">
                     <span className="min-w-0 truncate text-[14px] font-bold leading-tight text-ink">{d.name}</span>

@@ -1,6 +1,7 @@
 // Character › Life: the skill grid (all 12 skills) and each skill's own screen.
 
 import { SEAL_SET_REWARDS } from "../../data/skills/milestones";
+import { formatNum } from "../../utils/formatNum";
 import React, { useEffect, useState } from "react";
 import { gatherNodeId } from "../../data/skills/state";
 import type { GameState, GatheringSkillId, IdleSkillId, JumpTarget, PillKey, ScrollKey } from "../../types/game";
@@ -401,14 +402,14 @@ const FarmingPage: React.FC<{ game: GameState }> = ({ game }) => {
           const open = lvl >= c.reqLevel;
           return (
             <li key={k} className={cx("flex items-start gap-3 py-2.5 last:pb-0", !open && "opacity-60 grayscale")}>
-              <ItemIcon kind="crop" itemKey={k} size={44} count={game.herbs[k] ?? 0} />
+              <ItemIcon kind="crop" itemKey={k} size={44} />
               <div className="min-w-0 flex-1">
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="truncate text-[13.5px] font-bold text-ink">{c.name}</span>
                   <span className={cx("shrink-0 text-[11.5px] font-bold tabular-nums", open ? "text-jade" : "text-ink-3")}>Lv.{c.reqLevel}</span>
                 </div>
                 <div className="text-[11.5px] tabular-nums text-ink-3">
-                  {formatDuration(c.time * growMult)} · +{farmingHarvestXp(k)} XP · seed {c.cost} stones · {game.seeds[k] ?? 0} seeds
+                  {formatDuration(c.time * growMult)} · +{farmingHarvestXp(k)} XP · seed {c.cost} stones · {formatNum(game.seeds[k] ?? 0)} seeds · {formatNum(game.herbs[k] ?? 0)} in store
                 </div>
                 <p className="text-[11.5px] leading-snug text-jade">{c.uses}</p>
               </div>

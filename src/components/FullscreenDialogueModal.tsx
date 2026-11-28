@@ -322,20 +322,47 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
     const el = feedRef.current;
     if (!el) return;
     if (!chatSettledRef.current) {
-      el.scrollTop = el.scrollHeight;
+      el.scrollTo({ top: el.scrollHeight, behavior: "instant" });
       chatSettledRef.current = true;
     }
   }, [activeChatTab, companion.id]);
+
+  // Playtest: opening the answers made the feed jump up and down (a smooth scroll aimed at a target that moved
+  // while the answer sheet slid up). Now: (1) only new content scrolls, smoothly; (2) while the feed resizes
+  // (a sheet opening or closing, a card growing), it stays pinned to the latest line instantly, frame by frame,
+  // as long as you were at the bottom; scrolled up to reread, it leaves you where you are.
+  const stickRef = useRef(true);
+  useEffect(() => {
+    const el = feedRef.current;
+    if (!el || activeChatTab !== "chat") return;
+    const onScroll = () => {
+      stickRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 56;
+    };
+    el.addEventListener("scroll", onScroll, { passive: true });
+    const ro = typeof ResizeObserver !== "undefined"
+      ? new ResizeObserver(() => {
+          // "instant": the feed's .smooth-scroll would otherwise animate this and lag behind the layout.
+          if (stickRef.current) el.scrollTo({ top: el.scrollHeight, behavior: "instant" });
+        })
+      : null;
+    ro?.observe(el);
+    for (const child of Array.from(el.children)) ro?.observe(child);
+    return () => {
+      el.removeEventListener("scroll", onScroll);
+      ro?.disconnect();
+    };
+  }, [activeChatTab, companion.id, messages.length]);
 
   useEffect(() => {
     if (activeChatTab !== "chat" || !chatSettledRef.current) return;
     const el = feedRef.current;
     if (!el) return;
+    stickRef.current = true;
     const raf = window.requestAnimationFrame(() => {
       el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
     });
     return () => window.cancelAnimationFrame(raf);
-  }, [activeChatTab, messages.length, isSendingChat, chatError, isResponseOpen, isGiftDrawerOpen]);
+  }, [activeChatTab, messages.length, isSendingChat, chatError]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

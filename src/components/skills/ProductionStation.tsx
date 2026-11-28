@@ -35,6 +35,9 @@ export interface ProductionStationProps {
   onOpenUpgrades?: () => void;
   /** Your portrait, at work in the crafting scene. */
   heroPortrait?: string;
+  /** On a skill page: "top" is the running job and its scene (shown above the tabs, under the level),
+   *  "body" everything else. Left out (the Sect screens), both, as before. */
+  part?: "top" | "body";
 }
 
 const IDLE_HINT: Partial<Record<JobStation, string>> = {
@@ -57,8 +60,7 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
   const commissions = getActiveBondCommissions(game, props.playerPower);
   const commissionsFor = (cat: string) => commissions.filter((c) => c.category === cat);
 
-  return (
-    <div className="space-y-4">
+  const jobCard = (
       <JobProgressCard
         station={station}
         job={jobs[0] ?? null}
@@ -69,6 +71,12 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
         onCancel={actions.cancelJob}
         scene={jobs[0] && SCENE_STATIONS.includes(station) ? <CraftStage game={game} job={jobs[0]} heroPortrait={props.heroPortrait} /> : undefined}
       />
+  );
+  if (props.part === "top") return jobCard;
+
+  return (
+    <div className="space-y-4">
+      {props.part !== "body" && jobCard}
       <Panel padding="sm">
         <BatchPicker value={count} max={max} onChange={setBatch} />
         <p className="mt-0.5 px-0.5 text-[11.5px] leading-snug text-ink-3">

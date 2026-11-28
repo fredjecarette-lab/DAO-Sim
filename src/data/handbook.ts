@@ -484,7 +484,7 @@ export const HANDBOOK: HandbookChapter[] = [
       {
         heading: "The Bond Ladder",
         items: [
-          "Her five bond scenes are the five **rungs** (her page › Story, where you share and replay them; her page opens on Story, with a “Next with her” line for the one thing to do, and Spend the day and gifts under Together). Locked rungs show a hint of what is to come.",
+          "Her five bond scenes are the five **rungs** (her page › Story, where you share and replay them; her page opens on Story, with a “Next up” line for the one thing to do, and Spend the day and gifts under Together). Locked rungs show a hint of what is to come.",
           "From the second rung, each companion gives a **signature gift** that grows with every rung: more Qi, crafting or gathering speed, breakthrough chance, stone income, Renown, hunting strength… The label says exactly what it does.",
           "At the fifth rung she gives you her **keepsake**. Her gifts (her page › Together) hint at what she loves, and loved gifts get her own reply.",
         ],

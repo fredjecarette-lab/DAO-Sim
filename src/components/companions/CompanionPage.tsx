@@ -1068,7 +1068,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
         <Panel animate className="border-l-4 border-gold">
           <div className="flex items-center gap-3">
             <div className="min-w-0 flex-1">
-              <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-gold">Next with {c.gender === "male" ? "him" : "her"}</p>
+              <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-gold">Next up</p>
               <p className="mt-0.5 text-[13px] font-semibold leading-snug text-ink">{nextWithHer.text}</p>
             </div>
             <Button variant="gold" size="sm" className="shrink-0" fx="shimmer" onClick={nextWithHer.act}>

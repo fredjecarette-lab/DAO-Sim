@@ -1085,7 +1085,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                           <span className="font-semibold text-ink">{gate.note}</span>
                         ) : gate.needs.length ? (
                           <span>
-                            Next with {companion.name}: <span className="font-semibold text-ink">{gate.title}</span>
+                            Next up: <span className="font-semibold text-ink">{gate.title}</span>
                           </span>
                         ) : (
                           <span className="font-semibold text-ink">{gate.title}</span>

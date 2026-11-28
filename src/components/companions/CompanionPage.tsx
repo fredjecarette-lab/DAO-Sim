@@ -438,8 +438,6 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
         )}
       </Panel>
 
-      {p.onFundVenture && <PatronagePanel c={c} game={gameState} onFund={p.onFundVenture} />}
-
       <Panel>
         <ScrollHeader title={`Affinity Rank ${court.confidantRoman}`} meta={court.arcanaTitle} />
         <p className="text-[12.5px] leading-relaxed text-ink-2">
@@ -601,6 +599,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
       </div>
     );
 
+  const taleTold = Boolean(personalBondQuest && bondStage >= personalBondQuest.steps.length);
   const bondQuestPanel = (() => {
     if (!(c.recruited && p.onAdvanceCompanionBondQuest)) return null;
     const bondDef = getCompanionBondQuest(c, gameState);
@@ -812,13 +811,17 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
         </Panel>
       )}
 
-      {canTalk && !bondScenesAllShared && bondScenesPanel}
+      {/* Story first (playtest): her tale's chapters, then her dream and her venture, then the bond scenes;
+          a tale told in full drops below them. */}
+      {!taleTold && bondQuestPanel}
 
       {p.dreams && c.recruited && <DreamPanel game={gameState} c={c} now={Date.now()} onTell={p.dreams.onTell} onAdvance={p.dreams.onAdvance} />}
 
-      {bondQuestPanel}
+      {p.onFundVenture && c.recruited && <PatronagePanel c={c} game={gameState} onFund={p.onFundVenture} />}
 
-      {canTalk && bondScenesAllShared && bondScenesPanel}
+      {canTalk && bondScenesPanel}
+
+      {taleTold && bondQuestPanel}
 
       {!hasAnyQuest && (arrivalInfo.arrived || c.recruited || c.staysInDomain) && !(c.staysInDomain && questDef) && !bondQuestPanel && (
         <Panel>

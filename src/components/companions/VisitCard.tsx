@@ -20,9 +20,11 @@ export interface PendingVisit {
 export const VisitCard: React.FC<{
   visit: PendingVisit | null;
   companion: Companion | null;
+  /** A talk with her is ready: the button opens her conversation; otherwise her page (Story). */
+  talkReady?: boolean;
   onLater: () => void;
   onGo: () => void;
-}> = ({ visit, companion, onLater, onGo }) => (
+}> = ({ visit, companion, talkReady, onLater, onGo }) => (
   <ParchmentDialog
     open={Boolean(visit && companion)}
     onClose={onLater}
@@ -43,7 +45,7 @@ export const VisitCard: React.FC<{
           Later
         </Button>
         <Button variant="gold" fx="shimmer" onClick={onGo}>
-          {companion?.gender === "male" ? "Go to him" : "Go to her"}
+          {talkReady ? (companion?.gender === "male" ? "Talk with him" : "Talk with her") : companion?.gender === "male" ? "Go to him" : "Go to her"}
         </Button>
       </div>
     }

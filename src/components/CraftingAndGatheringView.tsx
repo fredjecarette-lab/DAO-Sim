@@ -1,6 +1,6 @@
 import { tierRarity } from "../data/itemRarity";
 import { ZONES } from "../data/martial/zones";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { SLOT_NAMES } from "../data/martial/slots";
 import {
   FORGE_RECIPES,
@@ -25,7 +25,7 @@ import {
   StewardStationId,
 } from "../types/game";
 import { LoreArchiveView } from "./LoreArchiveView";
-import { TOOLS } from "../data/skills/tools";
+import { TOOLS, TOOL_KIND } from "../data/skills/tools";
 import { GATHERING_SKILLS, SKILL_DEFS } from "../data/skills/skillDefs";
 import { currentActivity } from "../game/skillsEngine";
 import { LoreCategoryId } from "../data/loreArchive";
@@ -315,6 +315,58 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
   const filterIndex = Math.max(0, filterOptions.findIndex((o) => o.id === slotFilter));
   const lineZone = slotFilter.startsWith("line:") ? ZONES[Number(slotFilter.slice(5))] : null;
 
+  // A second row narrows the list by kind (playtest: "only swords", "only pickaxes" instead of a long list),
+  // plus "Ready": what you can forge right now.
+  const [kind, setKind] = useState<string>("all");
+  useEffect(() => setKind("all"), [slotFilter]);
+  const forgingLevel = forgingProg.level;
+  const recipeReady = (r: (typeof FORGE_RECIPES)[number]) =>
+    (!r.cityExclusive || unlockedRecipes.includes(r.id)) &&
+    forgeBuildingLevel >= r.minForgeLevel &&
+    forgingLevel >= r.reqSkillLevel &&
+    stones >= r.costStones &&
+    Object.entries(r.materials).every(([k, amt]) => (resources[k as ResourceKey] ?? 0) >= (amt ?? 0));
+  const toolReady = (t: (typeof TOOLS)[number]) =>
+    !toolsOwned.includes(t.id) &&
+    forgingLevel >= t.reqForging &&
+    stones >= t.stones &&
+    Object.entries(t.materials).every(([k, amt]) => (resources[k as ResourceKey] ?? 0) >= (amt ?? 0));
+  const gearKind = (r: (typeof FORGE_RECIPES)[number]) => (r.slot === "weapon" ? `w:${r.style ?? "blade"}` : r.slot);
+  const GEAR_KIND_LABEL: Record<string, string> = {
+    "w:blade": "Blades",
+    "w:flyingsword": "Flying swords",
+    "w:spellcraft": "Foci",
+    offhand: "Off-hands",
+    head: "Crowns",
+    armor: "Robes",
+    cape: "Mantles",
+    hands: "Bracers",
+    belt: "Sashes",
+    legs: "Greaves",
+    feet: "Boots",
+    ring: "Rings",
+    treasure: "Pendants",
+  };
+  const kindOptions = (() => {
+    if (slotFilter === "tools") {
+      const kinds = Array.from(new Set(TOOLS.map((t) => t.skill)));
+      return [
+        { id: "all", label: "All", count: TOOLS.length },
+        { id: "ready", label: "Ready", count: TOOLS.filter(toolReady).length },
+        ...kinds.map((k) => ({ id: k as string, label: `${TOOL_KIND[k].noun}s`, count: TOOLS.filter((t) => t.skill === k).length })),
+      ];
+    }
+    const order = Object.keys(GEAR_KIND_LABEL);
+    const kinds = Array.from(new Set(filteredRecipes.map(gearKind))).sort((a, b) => order.indexOf(a) - order.indexOf(b));
+    return [
+      { id: "all", label: "All", count: filteredRecipes.length },
+      { id: "ready", label: "Ready", count: filteredRecipes.filter(recipeReady).length },
+      ...kinds.map((k) => ({ id: k, label: GEAR_KIND_LABEL[k] ?? k, count: filteredRecipes.filter((r) => gearKind(r) === k).length })),
+    ];
+  })();
+  const shownRecipes = filteredRecipes.filter((r) => (kind === "all" ? true : kind === "ready" ? recipeReady(r) : gearKind(r) === kind));
+  const shownTools = TOOLS.filter((t) => (kind === "all" ? true : kind === "ready" ? toolReady(t) : t.skill === kind));
+
   return (
     <div className="space-y-4">
       {/* Gear lives in Character: a neat paper slip */}
@@ -361,9 +413,11 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
             pieces worn.
           </p>
         )}
+        <FilterChips className="mt-0.5" label="Kind" value={kind} onChange={setKind} options={kindOptions} />
         <FadeSwitch switchKey={slotFilter} index={filterIndex}>
           {slotFilter === "tools" && (
             <ToolRecipeList
+              tools={shownTools}
               forgingLevel={forgingProg.level}
               stones={stones}
               resources={resources}
@@ -373,7 +427,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
             />
           )}
           <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
-            {filteredRecipes.map((recipe) => {
+            {shownRecipes.map((recipe) => {
               const blueprintCity = recipe.cityExclusive
                 ? CITIES.find((c) => c.id === recipe.cityExclusive)?.name ?? "City Guild"
                 : null;
@@ -429,6 +483,9 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
               );
             })}
           </Stagger>
+          {slotFilter !== "tools" && shownRecipes.length === 0 && (
+            <p className="py-3 text-[12.5px] text-ink-3">{kind === "ready" ? "Nothing here can be forged with what you have yet." : "No blueprints of this kind here."}</p>
+          )}
           {slotFilter === "classic" && (
             <BlueprintTeaser
               cityLocked={FORGE_RECIPES.filter((r) => r.cityExclusive && !unlockedRecipes.includes(r.id)).length}
@@ -483,15 +540,17 @@ const BlueprintTeaser: React.FC<{ cityLocked: number; linesLocked: number; legen
 
 /** Forge › Tools: pickaxes, hatchets, sickles, rods and bows for the gathering skills. */
 const ToolRecipeList: React.FC<{
+  tools: typeof TOOLS;
   forgingLevel: number;
   stones: number;
   resources: Record<ResourceKey, number>;
   toolsOwned: string[];
   busy: boolean;
   onForge: (toolId: string) => void;
-}> = ({ forgingLevel, stones, resources, toolsOwned, busy, onForge }) => (
+}> = ({ tools, forgingLevel, stones, resources, toolsOwned, busy, onForge }) => (
   <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
-    {TOOLS.map((tool) => {
+    {tools.length === 0 && <li className="py-3 text-[12.5px] text-ink-3">Nothing of this kind can be forged yet.</li>}
+    {tools.map((tool) => {
       const owned = toolsOwned.includes(tool.id);
       const skillOk = forgingLevel >= tool.reqForging;
       const matsOk = Object.entries(tool.materials).every(([k, amt]) => (resources[k as ResourceKey] ?? 0) >= (amt ?? 0));

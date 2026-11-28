@@ -471,7 +471,7 @@ export interface CompanionHallFit {
   gatherSpeedPct: number;
 }
 
-const HALL_SIGNATURE_COMPANIONS: Record<string, { tierS: string[]; tierA: string[]; title: string }> = {
+export const HALL_SIGNATURE_COMPANIONS: Record<string, { tierS: string[]; tierA: string[]; title: string }> = {
   spirit_kitchen: {
     tierS: ["linyue", "waner", "yunxi"],
     tierA: ["shenlian", "fengzhi"],

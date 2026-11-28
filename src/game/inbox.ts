@@ -28,6 +28,29 @@ export function unreadMessages(state: Pick<GameState, "inbox" | "companionWord">
   return (state.inbox ?? []).filter((m) => !m.read).length + (state.companionWord && !state.companionWord.seen ? 1 : 0);
 }
 
+const DAY = 24 * 3600 * 1000;
+/** How long a message stays once read: a note about something newly open, a day; the court's word, three
+ *  days; letters and notes, a week (they are kept for good on her page, History). Unread ones always stay. */
+export const INBOX_KEEP = { discovery: DAY, word: 3 * DAY, letter: 7 * DAY, note: 7 * DAY };
+
+/** Drops what has been read long enough (on opening Messages). */
+export function pruneInbox(state: GameState, now = Date.now()): GameState {
+  const inbox = (state.inbox ?? []).filter((m) => !m.read || now - m.at < INBOX_KEEP[m.kind]);
+  const w = state.companionWord;
+  const word = w && w.seen && now - w.at >= INBOX_KEEP.word ? null : w;
+  if (inbox.length === (state.inbox ?? []).length && word === w) return state;
+  return { ...state, inbox, companionWord: word };
+}
+
+/** Clear read: everything already read goes at once. */
+export function clearReadInbox(state: GameState): GameState {
+  return {
+    ...state,
+    inbox: (state.inbox ?? []).filter((m) => !m.read),
+    companionWord: state.companionWord && state.companionWord.seen ? null : state.companionWord,
+  };
+}
+
 /** Everything in the inbox read (on opening Messages). */
 export function markInboxRead(state: GameState): GameState {
   const anyUnread = (state.inbox ?? []).some((m) => !m.read) || (state.companionWord && !state.companionWord.seen);

@@ -10,6 +10,7 @@ import type {
   ScrollKey,
   StoryDispatchEvent,
 } from "../../types/game";
+import { roman } from "../story/storyShared";
 import { DaoImg } from "../DaoImg";
 import { CourtReactions, EpiloguePanel, FateLedgerPanel, PastLivesPanel } from "./FateLedger";
 import { StoryTile } from "../story/StoryTile";
@@ -148,60 +149,68 @@ export const DaoPathTab: React.FC<DaoPathTabProps> = ({
       </Panel>
 
       <Panel>
-        <ScrollHeader title="Bond Questlines" meta={bonds.length > 0 ? `${bonds.length} arcs` : undefined} />
+        <ScrollHeader title="Companions' tales" meta={bonds.length > 0 ? `${bonds.filter((b) => b.step).length} under way` : undefined} />
         {bonds.length === 0 ? (
           <p className="text-[12.5px] leading-relaxed text-ink-3">
-            Recruit companions at the Mountain Gate to unlock their personal five-chapter arcs.
+            Recruit companions at the Mountain Gate to open their personal tales.
           </p>
         ) : (
-          <ul className="divide-y divide-[color:var(--hairline)]">
-            {bonds.map(({ quest, comp, stage, step, canComplete, reqs }) => (
-              <li key={comp.id} className="py-2.5 first:pt-0 last:pb-0">
+          (() => {
+            // Compact (playtest: the list grows long): the ones you can finish now first, then the rest; each row
+            // shows only what it still needs, with the chapter's story folded behind Read. Finished tales fold away.
+            const open = bonds.filter((b) => b.step).sort((a, b) => Number(b.canComplete) - Number(a.canComplete));
+            const done = bonds.filter((b) => !b.step);
+            const row = ({ quest, comp, stage, step, canComplete, reqs }: (typeof bonds)[number]) => (
+              <li key={comp.id} className="py-2 first:pt-0 last:pb-0">
                 <div className="flex items-center gap-2.5">
-                  <DaoImg
-                    src={comp.portraitUrl}
-                    alt=""
-                    className="h-10 w-10 shrink-0 rounded-md object-cover object-top shadow-[0_0_0_1px_var(--thread)]"
-                  />
-                  <div className="min-w-0 flex-1">
-                    <div className="text-[13px] font-semibold leading-snug text-ink">{comp.name}</div>
-                    <div className="text-[12px] font-medium leading-snug text-gold">{quest.title}</div>
-                    <div className="mt-0.5 text-[11.5px] leading-snug text-ink-3">
-                      {step
-                        ? `Chapter ${stage + 1} of ${quest.steps.length} · ${step.title.replace(/^[IVXL]+\.\s*/, "")}`
-                        : `All ${quest.steps.length} chapters complete`}
-                    </div>
-                  </div>
-                  <Button
-                    variant="quiet"
-                    size="sm"
+                  <button
+                    type="button"
                     onClick={() => (nav ? nav.jump("companions", `quest:${comp.id}`) : onOpenCompanionChat(comp.id))}
+                    aria-label={`Open ${comp.name}'s page`}
+                    className="pressable shrink-0"
                   >
-                    Open ›
-                  </Button>
+                    <DaoImg src={comp.portraitUrl} alt="" className="h-10 w-10 rounded-md object-cover object-top shadow-[0_0_0_1px_var(--thread)]" />
+                  </button>
+                  <div className="min-w-0 flex-1">
+                    <div className="truncate text-[13px] font-semibold leading-snug text-ink">
+                      {comp.name} <span className="font-normal text-ink-3">· Tale {roman(stage + 1)}</span>
+                    </div>
+                    <div className="truncate text-[12px] font-medium leading-snug text-gold">{step ? step.title.replace(/^[IVXL]+\.\s*/, "") : quest.title}</div>
+                    {!canComplete && <div className="mt-0.5 text-[11px] leading-snug tabular-nums text-ink-3">Needs: {reqs}</div>}
+                  </div>
+                  {canComplete && (
+                    <Button fx="shimmer" variant="primary" size="sm" className="shrink-0" onClick={() => onAdvanceCompanionBondQuest(comp.id)}>
+                      Complete
+                    </Button>
+                  )}
                 </div>
                 {step && (
-                  <div className="mt-1.5 pl-[50px]">
-                    <p className="text-[12px] leading-relaxed text-ink-2">{step.storyPrompt}</p>
-                    <p className="mt-1 text-[11px] tabular-nums text-ink-3">Needs: {reqs}</p>
-                    <div className="mt-1.5 flex items-center justify-between gap-2">
-                      <span className="min-w-0 truncate text-[11px] font-semibold text-jade">
-                        +{step.rewardInsight} Insight · +{step.rewardStones} Stones
-                      </span>
-                      <Button fx={canComplete ? "shimmer" : undefined}
-                        variant={canComplete ? "primary" : "ghost"}
-                        size="sm"
-                        disabled={!canComplete}
-                        onClick={() => onAdvanceCompanionBondQuest(comp.id)}
-                      >
-                        {canComplete ? "Complete" : "Pending"}
-                      </Button>
-                    </div>
-                  </div>
+                  <details className="group mt-1 pl-[50px]">
+                    <summary className="pressable inline-flex cursor-pointer list-none items-center gap-1 text-[11.5px] font-semibold text-vermilion [&::-webkit-details-marker]:hidden">
+                      Read <span className="transition-transform group-open:rotate-90">›</span>
+                    </summary>
+                    <p className="mt-1 text-[12px] leading-relaxed text-ink-2">{step.storyPrompt}</p>
+                    <p className="mt-1 text-[11px] font-semibold text-jade">
+                      +{step.rewardInsight} Insight · +{step.rewardStones} Stones
+                    </p>
+                  </details>
                 )}
               </li>
-            ))}
-          </ul>
+            );
+            return (
+              <>
+                <ul className="divide-y divide-[color:var(--hairline)]">{open.map(row)}</ul>
+                {done.length > 0 && (
+                  <details className="group mt-2 border-t border-[color:var(--hairline)] pt-2">
+                    <summary className="pressable cursor-pointer list-none text-[12px] font-semibold text-ink-3 [&::-webkit-details-marker]:hidden">
+                      Told in full ({done.length}) <span className="inline-block transition-transform group-open:rotate-90">›</span>
+                    </summary>
+                    <p className="mt-1 text-[12px] leading-relaxed text-ink-2">{done.map((b) => `${b.comp.name}: ${b.quest.title}`).join(" · ")}</p>
+                  </details>
+                )}
+              </>
+            );
+          })()
         )}
       </Panel>
       <FateLedgerPanel game={game} />

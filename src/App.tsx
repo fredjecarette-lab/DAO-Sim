@@ -92,7 +92,7 @@ import { onArtSeen, seedSeenArt } from "./game/artSeen";
 import { useMartialActions } from "./hooks/useMartialActions";
 import { addMendProgress, applyChoiceConsequence, ENDING_FLAGS, endingFlag, mendBond } from "./game/consequences";
 import { useDomainActions } from "./hooks/useDomainActions";
-import { addToInbox, markInboxRead } from "./game/inbox";
+import { addToInbox, clearReadInbox, markInboxRead, pruneInbox } from "./game/inbox";
 import { taleArt } from "./components/companions/taleArt";
 import { useWorldActions } from "./hooks/useWorldActions";
 import { useCompanionActions } from "./hooks/useCompanionActions";
@@ -4212,9 +4212,8 @@ export default function App() {
         onOpenCompanionPage={openCompanion}
         onOpenSamsara={() => setSamsaraOpen(true)}
         onJump={handleActionJump}
-        onMarkMessagesRead={() => setGame((prev) => markInboxRead(prev))}
-        onOpenWord={() => setWordOpen(true)}
-        onOpenDiscovery={(d) => setDiscovery(d)}
+        onMarkMessagesRead={() => setGame((prev) => markInboxRead(pruneInbox(prev)))}
+        onClearReadMessages={() => setGame((prev) => clearReadInbox(prev))}
       />
 
       <MenuSheet

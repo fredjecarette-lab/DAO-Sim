@@ -80,7 +80,7 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
       <Panel padding="sm">
         <BatchPicker value={count} max={max} onChange={setBatch} />
         <p className="mt-0.5 px-0.5 text-[11.5px] leading-snug text-ink-3">
-          Each order makes up to {max} (upgrade the building for more). Materials are paid up front; cancel refunds what isn't made yet.
+          Up to {max} per order; a higher hall makes more. Materials are paid up front; cancelling refunds what isn’t made yet.
         </p>
       </Panel>
 

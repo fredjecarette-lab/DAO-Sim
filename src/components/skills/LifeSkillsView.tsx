@@ -12,7 +12,7 @@ import { SKILL_TUNING } from "../../data/skills/tuning";
 import { levelProgress } from "../../data/skills/xp";
 import { currentActivity, skillLevel, totalSkillLevel } from "../../game/skillsEngine";
 import type { LifeSkillActions } from "../../hooks/useLifeSkillActions";
-import { Button, FadeSwitch, InkIcon, ItemIcon, Panel, ProgressBar, RibbonTabs, ScrollHeader, Stagger, cx } from "../ui";
+import { BackLink, Button, FadeSwitch, InkIcon, ItemIcon, Panel, ProgressBar, RibbonTabs, ScrollHeader, Stagger, cx } from "../ui";
 import { MARTIAL_TUNING } from "../../data/martial/tuning";
 import { CROPS, calculateEconomyRates } from "../../data/gameData";
 import { CROP_ORDER, farmingGrowBonus, farmingHarvestXp } from "../../data/skills/farming";
@@ -155,7 +155,7 @@ const SkillCard: React.FC<{ game: GameState; skill: IdleSkillId; onOpen: () => v
       onClick={onOpen}
       data-tutorial={`life-card-${skill}`}
       aria-label={`${def.name}, level ${p.level}`}
-      className="ui-panel pressable flex min-h-[112px] w-full min-w-0 flex-col p-2.5 text-left"
+      className="ui-panel pressable flex min-h-[84px] w-full min-w-0 flex-col p-2.5 text-left"
     >
       <span className="flex w-full items-center gap-2">
         <SkillSeal skill={skill} size={34} />
@@ -167,13 +167,14 @@ const SkillCard: React.FC<{ game: GameState; skill: IdleSkillId; onOpen: () => v
           </span>
         </span>
       </span>
-      <ProgressBar className="mt-2 w-full" size="sm" tone={max ? "gold" : "jade"} value={p.pct / 100} label={`${def.name} XP`} />
-      <span className="mt-1 block w-full truncate text-[10.5px] tabular-nums text-ink-3">
-        {max ? "Dao Seal earned" : `${fmtNum(p.toNext)} XP to Lv.${p.level + 1}`}
-      </span>
-      <span className={cx("mt-0.5 block w-full truncate text-[11px] font-semibold", activity ? "text-jade" : "text-ink-3")}>
-        {activity ?? "Resting"}
-      </span>
+      {/* The bar carries the XP; a line below only while the skill is at work (every card said "Resting"; playtest). */}
+      <ProgressBar className="mt-2 w-full" size="sm" tone={max ? "gold" : "jade"} value={p.pct / 100} label={max ? `${def.name}: Dao Seal earned` : `${def.name}: ${fmtNum(p.toNext)} XP to Lv.${p.level + 1}`} />
+      {activity && (
+        <span className="mt-1 flex w-full min-w-0 items-center gap-1.5 text-[11px] font-semibold text-jade">
+          <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-jade" aria-hidden="true" />
+          <span className="truncate">{activity}</span>
+        </span>
+      )}
     </button>
   );
 };
@@ -265,18 +266,7 @@ export const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; i
   return (
     <div className="space-y-4">
       {!inSheet && (
-        <div className="flex items-center justify-between gap-2">
-          <Button
-            variant="quiet"
-            size="sm"
-            onClick={() => onOpenSkill(null)}
-            icon={<InkIcon name="back" size={16} />}
-            className="-ml-1 text-ink-2"
-            data-tutorial="life-back"
-          >
-            {props.backLabel ?? "All skills"}
-          </Button>
-        </div>
+        <BackLink label={props.backLabel ?? "All skills"} onClick={() => onOpenSkill(null)} data-tutorial="life-back" />
       )}
       <Panel animate>
         <div className="flex items-start gap-3">

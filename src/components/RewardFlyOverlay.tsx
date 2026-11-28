@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Flame, Gem, Leaf, Sparkles } from "lucide-react";
+import { Flame, Gem, Heart, Leaf, Shield, Sparkles } from "lucide-react";
 
-export type RewardBurstKind = "stones" | "qi" | "insight" | "herbs" | "item";
+export type RewardBurstKind = "stones" | "qi" | "insight" | "herbs" | "item" | "affection" | "trust" | "awe";
 
 interface BurstDetail {
   kind: RewardBurstKind;
@@ -31,17 +31,6 @@ interface FlyingParticle {
   swirlPhase: number;
   /** An item's own illustration (drops and gathered resources). */
   img?: string;
-}
-
-interface TopLeftRewardEntry {
-  kind: RewardBurstKind;
-  amount: number;
-  customLabel?: string;
-  /** For items: the item's name and its illustration. */
-  itemName?: string;
-  img?: string;
-  updatedAt: number;
-  pulseKey: number;
 }
 
 interface TapRipple {
@@ -210,126 +199,150 @@ export function emitRewardBurst(
   );
 }
 
-/**
- * Where a reward lands. Qi flows into the green Qi bar under the top bar, at the edge of its fill
- * (where your Qi actually is), not the middle of a screen-wide line; stones land on the gem counter.
- */
-function getLandingPoint(kind: RewardBurstKind): { x: number; y: number; alongBar: boolean } | null {
-  if (kind === "qi") {
-    const bar = document.querySelector('[data-reward-target="qi"]');
-    const fill = bar?.querySelector("[data-qi-fill]");
-    if (bar && fill) {
-      const b = bar.getBoundingClientRect();
-      const f = fill.getBoundingClientRect();
-      if (b.width > 0) {
-        const edge = Math.min(b.right - 10, Math.max(b.left + 18, f.right));
-        return { x: edge, y: b.top + b.height / 2, alongBar: true };
-      }
-    }
-  }
-  const rect = getTargetRect(kind);
-  return rect ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2, alongBar: false } : null;
-}
+/** Where each kind lands, when it has a home on screen (a counter, the Qi bar, a companion's stat). */
+const TARGETS: Record<RewardBurstKind, string[]> = {
+  stones: ['[data-reward-target="stones"]'],
+  qi: ['[data-reward-target="qi"]', '[data-reward-target="stones"]'],
+  insight: ['[data-reward-target="insight"]'],
+  herbs: ['[data-reward-target="herbs"]'],
+  item: [],
+  affection: ['[data-reward-target="stat-affection"]'],
+  trust: ['[data-reward-target="stat-trust"]'],
+  awe: ['[data-reward-target="stat-awe"]'],
+};
 
-function getTargetRect(kind: RewardBurstKind): DOMRect | null {
-  const selectorOrder =
-    kind === "stones"
-      ? ['[data-reward-target="stones"]']
-      : kind === "qi"
-      ? ['[data-reward-target="qi"]', '[data-reward-target="stones"]']
-      : kind === "insight"
-      ? ['[data-reward-target="insight"]', '[data-reward-target="stones"]']
-      : ['[data-reward-target="herbs"]', '[data-reward-target="stones"]'];
-
-  for (const sel of selectorOrder) {
-    const el = document.querySelector(sel);
-    if (el) {
-      const rect = el.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0) return rect;
+/** The first visible target of this kind (inside the viewport), or null. */
+function findTarget(kind: RewardBurstKind): HTMLElement | null {
+  for (const sel of TARGETS[kind]) {
+    for (const el of Array.from(document.querySelectorAll(sel))) {
+      const r = el.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight) return el as HTMLElement;
     }
   }
   return null;
 }
 
-function getTopLeftSlotPosition(): { left: number; top: number } {
-  if (typeof window === "undefined") return { left: 220, top: 8 };
-  const slotEl = document.getElementById("reward-hud-slot");
-  if (slotEl) {
-    const rect = slotEl.getBoundingClientRect();
-    if (rect.left > 0) {
-      return {
-        left: Math.round(rect.left),
-        top: Math.max(7, Math.round(rect.top + (rect.height - 34) / 2)),
-      };
+/**
+ * Where a reward lands. Qi flows into the green Qi bar under the top bar, at the edge of its fill
+ * (where your Qi actually is), not the middle of a screen-wide line; stones land on the gem counter.
+ */
+function getLandingPoint(kind: RewardBurstKind): { x: number; y: number; alongBar: boolean; el: HTMLElement } | null {
+  const el = findTarget(kind);
+  if (!el) return null;
+  const b = el.getBoundingClientRect();
+  if (kind === "qi") {
+    const fill = el.querySelector("[data-qi-fill]");
+    if (fill) {
+      const f = fill.getBoundingClientRect();
+      const edge = Math.min(b.right - 10, Math.max(b.left + 18, f.right));
+      return { x: edge, y: b.top + b.height / 2, alongBar: true, el };
     }
   }
-  return {
-    left: window.innerWidth < 640 ? 112 : 245,
-    top: 9,
-  };
+  return { x: b.left + b.width / 2, y: b.top + b.height / 2, alongBar: false, el };
 }
 
-function pulseTargetElement(kind: RewardBurstKind) {
-  const sel =
-    kind === "qi" && document.querySelector('[data-reward-target="qi"]')
-      ? '[data-reward-target="qi"]'
-      : kind === "insight" && document.querySelector('[data-reward-target="insight"]')
-      ? '[data-reward-target="insight"]'
-      : '[data-reward-target="stones"]';
-  const el = document.querySelector(sel);
-  if (!(el instanceof HTMLElement)) return;
-  // The Qi bar: a glint runs through the filled part. Counters: a pop with a soft glow.
-  const cls = sel.includes('"qi"') ? "anim-qibar-surge" : "anim-counter-pop";
+function pulseElement(el: HTMLElement, glow: string) {
+  // The Qi bar: a glint runs through the filled part. Counters and stat wells: a pop with a soft glow.
+  const cls = el.matches('[data-reward-target="qi"]') ? "anim-qibar-surge" : "anim-counter-pop";
   el.classList.remove(cls);
   void el.offsetWidth;
   el.classList.add(cls);
   if (cls === "anim-counter-pop") {
+    el.style.setProperty("--reward-glow", glow);
     el.classList.remove("anim-counter-glow");
     void el.offsetWidth;
     el.classList.add("anim-counter-glow");
   }
 }
 
-const KIND_STYLE: Record<
-  RewardBurstKind,
-  { color: string; glow: string; dust: string; chipCls: string; unit: string }
-> = {
-  stones: {
-    color: "#f2c152",
-    glow: "rgba(232, 185, 84, 0.88)",
-    dust: "#ffebb5",
-    chipCls: "text-[#8a570b] bg-[#fff8e6] border-[#d8ad4c]",
-    unit: "Stones",
-  },
-  qi: {
-    color: "#36c993",
-    glow: "rgba(54, 201, 147, 0.88)",
-    dust: "#a7f5d6",
-    chipCls: "text-[#145c42] bg-[#e9f9f2] border-[#66bfa0]",
-    unit: "Qi",
-  },
-  insight: {
-    color: "#a78bfa",
-    glow: "rgba(167, 139, 250, 0.9)",
-    dust: "#e4dcff",
-    chipCls: "text-[#492f75] bg-[#f4effe] border-[#bfa8f5]",
-    unit: "Insight",
-  },
-  herbs: {
-    color: "#43b579",
-    glow: "rgba(67, 181, 121, 0.88)",
-    dust: "#b8f2d0",
-    chipCls: "text-[#145c42] bg-[#e9f9f2] border-[#78c599]",
-    unit: "Herbs",
-  },
-  item: {
-    color: "#e2b85c",
-    glow: "rgba(232, 185, 84, 0.75)",
-    dust: "#ffebb5",
-    chipCls: "text-[#5c4413] bg-[#fff8e6] border-[#d8ad4c]",
-    unit: "",
-  },
+const KIND_STYLE: Record<RewardBurstKind, { color: string; glow: string; dust: string; unit: string }> = {
+  stones: { color: "#f2c152", glow: "rgba(232, 185, 84, 0.88)", dust: "#ffebb5", unit: "Stones" },
+  qi: { color: "#36c993", glow: "rgba(54, 201, 147, 0.88)", dust: "#a7f5d6", unit: "Qi" },
+  insight: { color: "#a78bfa", glow: "rgba(167, 139, 250, 0.9)", dust: "#e4dcff", unit: "Insight" },
+  herbs: { color: "#43b579", glow: "rgba(67, 181, 121, 0.88)", dust: "#b8f2d0", unit: "Herbs" },
+  item: { color: "#e2b85c", glow: "rgba(232, 185, 84, 0.75)", dust: "#ffebb5", unit: "" },
+  affection: { color: "#ff7a93", glow: "rgba(240, 96, 128, 0.85)", dust: "#ffd3dc", unit: "Affection" },
+  trust: { color: "#3fcf9a", glow: "rgba(54, 190, 140, 0.85)", dust: "#bff3dd", unit: "Trust" },
+  awe: { color: "#f2c152", glow: "rgba(232, 185, 84, 0.85)", dust: "#ffebb5", unit: "Awe" },
 };
+
+// ── The loot feed ──────────────────────────────────────────────────────────────────────────────────────
+// Things without a counter of their own (gathered and crafted items, hunting spoils, herbs, Insight when no
+// Insight well is on screen) land in a slim column of rows at the lower left, just above the bottom bar:
+// the item's picture, "+2", its name and how many you now hold. A row appears the moment its first piece
+// lands, a repeat find bumps the same row, and each row slips away on its own a few seconds later. It
+// replaced a box under the top bar that covered the tabs, wrapped long names and showed stones twice.
+
+const FEED_W = 214;
+const ROW_H = 36;
+const ROW_GAP = 6;
+const FEED_LEFT = 12;
+const FEED_MAX = 4;
+const ROW_LIFE_MS = 2800;
+const ROW_FADE_MS = 320;
+
+interface FeedRow {
+  id: number;
+  /** Rows merge by this (the item's name, or the kind for herbs/Insight). */
+  key: string;
+  kind: RewardBurstKind;
+  name: string;
+  amount: number;
+  img?: string;
+  /** How many you now hold (items, looked up by name when the piece lands). */
+  total?: number;
+  /** Hidden until the first piece lands. */
+  arriving: boolean;
+  leaving: boolean;
+  until: number;
+  pulse: number;
+}
+
+/** How many of a named item you hold now; App registers the lookup (game/heldCount.ts). */
+let heldCount: ((name: string) => number | undefined) | null = null;
+export function setLootCountResolver(fn: ((name: string) => number | undefined) | null): void {
+  heldCount = fn;
+}
+
+/** The feed's bottom edge: just above the bottom bar (or the screen's foot when it is hidden). */
+function feedBase(): number {
+  const nav = document.querySelector("[data-app-bottomnav]");
+  const r = nav?.getBoundingClientRect();
+  return r && r.height > 0 && r.top < window.innerHeight ? r.top - 10 : window.innerHeight - 16;
+}
+/** Centre of a row's picture, row 0 being the lowest. */
+function feedIconPoint(index: number): { x: number; y: number } {
+  const top = feedBase() - (index + 1) * ROW_H - index * ROW_GAP;
+  return { x: FEED_LEFT + 4 + 14, y: top + ROW_H / 2 };
+}
+
+// ── Floating stat numbers ─────────────────────────────────────────────────────────────────────────────
+// A companion's stats change (a gift, a pastime, incense, training): "+3 Affection" rises from what you
+// tapped and fades, while a few motes of its colour stream into her stat well, which pops and counts up.
+
+export type StatBurstKey = "affection" | "trust" | "awe" | "level";
+interface StatBurstDetail {
+  stats: { key: StatBurstKey; amount: number; label: string }[];
+  originX: number;
+  originY: number;
+}
+interface Floater {
+  id: number;
+  text: string;
+  color: string;
+  glyph?: string;
+  x: number;
+  y: number;
+  delayMs: number;
+}
+const STAT_EVENT = "dao:stat-burst";
+
+/** Shows what a companion just gained, rising from the button you tapped (or `origin`). */
+export function emitStatBurst(stats: StatBurstDetail["stats"], origin?: { x: number; y: number }): void {
+  if (typeof window === "undefined" || stats.length === 0) return;
+  const o = origin ?? captureRewardOrigin() ?? { x: window.innerWidth / 2, y: window.innerHeight * 0.45 };
+  window.dispatchEvent(new CustomEvent<StatBurstDetail>(STAT_EVENT, { detail: { stats, originX: o.x, originY: o.y } }));
+}
 
 const ITEM_EVENT = "dao:item-burst";
 interface ItemBurstDetail {
@@ -346,94 +359,123 @@ interface ItemBurstDetail {
 
 /**
  * Items (hunting drops, gathered resources) pop out of where they were won, each as its own small
- * illustration, and arc up to the reward box with a trail of gold grains; the box lists what came in.
+ * illustration, and arc down into the loot feed with a trail of gold grains.
  */
 export function emitItemBurst(
   items: ItemBurstDetail["items"],
   origin: { x: number; y: number },
   opts: { lift?: number; size?: number; placed?: boolean } = {}
 ): void {
-  if (typeof window === "undefined" || items.length === 0 || prefersReducedMotion()) return;
+  if (typeof window === "undefined" || items.length === 0) return;
   window.dispatchEvent(new CustomEvent<ItemBurstDetail>(ITEM_EVENT, { detail: { items: items.slice(0, 4), originX: origin.x, originY: origin.y, ...opts } }));
 }
 
 export const RewardFlyOverlay: React.FC = () => {
   const [particles, setParticles] = useState<FlyingParticle[]>([]);
-  const [hudEntries, setHudEntries] = useState<TopLeftRewardEntry[]>([]);
+  const [feed, setFeed] = useState<FeedRow[]>([]);
+  const feedRef = useRef<FeedRow[]>([]);
+  feedRef.current = feed;
+  const [floaters, setFloaters] = useState<Floater[]>([]);
   const [ripples, setRipples] = useState<TapRipple[]>([]);
-  const [hudPos, setHudPos] = useState<{ left: number; top: number }>({ left: 240, top: 9 });
   const nextIdRef = useRef(1);
   const timersRef = useRef<number[]>([]);
-  const entryTimersRef = useRef<Record<string, number>>({});
+
+  // Rows slip away once their time is up (one timer for the soonest).
+  useEffect(() => {
+    const live = feed.filter((r) => !r.leaving && !r.arriving);
+    const gone = feed.filter((r) => r.leaving);
+    if (!live.length && !gone.length) return;
+    const now = Date.now();
+    const soonest = live.length ? Math.min(...live.map((r) => r.until)) : Infinity;
+    const t1 = window.setTimeout(() => {
+      const t = Date.now();
+      setFeed((prev) => prev.map((r) => (!r.leaving && !r.arriving && r.until <= t ? { ...r, leaving: true } : r)));
+    }, Math.max(0, Math.min(soonest - now, 60_000)));
+    const t2 = gone.length ? window.setTimeout(() => setFeed((prev) => prev.filter((r) => !r.leaving)), ROW_FADE_MS) : 0;
+    return () => {
+      window.clearTimeout(t1);
+      if (t2) window.clearTimeout(t2);
+    };
+  }, [feed]);
 
   useEffect(() => {
     ensurePointerTracker();
+    const later = (fn: () => void, ms: number) => timersRef.current.push(window.setTimeout(fn, ms));
 
-    const handleRipple = (e: Event) => {
-      const detail = (
-        e as CustomEvent<{ x: number; y: number; ringColor: string; glowColor: string }>
-      ).detail;
-      if (!detail) return;
+    const ringAt = (x: number, y: number, ringColor: string, glowColor: string) => {
       const id = nextIdRef.current++;
-      setRipples((prev) => [
-        ...prev.slice(-7),
-        {
-          id,
-          x: detail.x,
-          y: detail.y,
-          ringColor: detail.ringColor,
-          glowColor: detail.glowColor,
-        },
-      ]);
-      const clearRipple = window.setTimeout(() => {
-        setRipples((prev) => prev.filter((r) => r.id !== id));
-      }, 480);
-      timersRef.current.push(clearRipple);
+      setRipples((prev) => [...prev.slice(-7), { id, x, y, ringColor, glowColor }]);
+      later(() => setRipples((prev) => prev.filter((r) => r.id !== id)), 480);
     };
 
-    const handleBurst = (e: Event) => {
-      const detail = (e as CustomEvent<BurstDetail>).detail;
-      if (!detail) return;
-      setHudPos(getTopLeftSlotPosition());
+    const handleRipple = (e: Event) => {
+      const d = (e as CustomEvent<{ x: number; y: number; ringColor: string; glowColor: string }>).detail;
+      if (d) ringAt(d.x, d.y, d.ringColor, d.glowColor);
+    };
 
-      const land = getLandingPoint(detail.kind);
-      const endX = land ? land.x : window.innerWidth - 96;
-      const endY = land ? land.y : 28;
-      const startX = detail.originX ?? window.innerWidth * 0.5;
-      const startY = detail.originY ?? window.innerHeight * 0.55;
+    /**
+     * A row for this key: the existing one (it stays where it is), or a new hidden one at the bottom that
+     * shows when its first piece lands. Returns its index (0 = lowest) for the flight to aim at.
+     */
+    const claimRow = (key: string, init: Omit<FeedRow, "id" | "key" | "amount" | "arriving" | "leaving" | "until" | "pulse">, landInMs: number): number => {
+      const rows = feedRef.current.filter((r) => !r.leaving);
+      const at = rows.findIndex((r) => r.key === key);
+      const until = Date.now() + landInMs + ROW_LIFE_MS;
+      if (at >= 0) {
+        feedRef.current = feedRef.current.map((r) => (r.key === key && !r.leaving ? { ...r, until: Math.max(r.until, until) } : r));
+        setFeed(feedRef.current);
+        return at;
+      }
+      const row: FeedRow = { id: nextIdRef.current++, key, amount: 0, arriving: true, leaving: false, until, pulse: 0, ...init };
+      // Newest at the bottom; beyond FEED_MAX the oldest slips away at once.
+      let next = [row, ...feedRef.current];
+      const visible = next.filter((r) => !r.leaving);
+      if (visible.length > FEED_MAX) {
+        const drop = new Set(visible.slice(FEED_MAX).map((r) => r.id));
+        next = next.map((r) => (drop.has(r.id) ? { ...r, leaving: true } : r));
+      }
+      feedRef.current = next;
+      setFeed(next);
+      return 0;
+    };
+    /** A piece lands on its row: it shows (first time) and its count goes up. */
+    const landOnRow = (key: string, qty: number, total?: number) => {
+      setFeed((prev) =>
+        prev.map((r) =>
+          r.key === key && !r.leaving
+            ? { ...r, arriving: false, amount: r.amount + qty, total: total ?? r.total, pulse: nextIdRef.current++, until: Math.max(r.until, Date.now() + ROW_LIFE_MS) }
+            : r
+        )
+      );
+    };
 
-      // Grains of light like sand, mostly tiny with a few bigger motes, swirling as they pour into the
-      // bar (Qi) or the counter (stones, with a few small gem icons carried in the swirl).
-      const stream = detail.kind === "qi";
-      const scaleCount = Math.log10(detail.amount + 10);
+    /** The swirling ribbon of grains (and a few icons) from a point to a point. */
+    const pour = (kind: RewardBurstKind, amount: number, startX: number, startY: number, endX: number, endY: number, alongBar: boolean, dust = 0) => {
+      const stream = kind === "qi";
+      const scaleCount = Math.log10(amount + 10);
       const iconCount = stream ? 0 : Math.min(3, Math.max(2, Math.ceil(scaleCount)));
-      const dustCount = Math.min(60, Math.max(40, Math.ceil(scaleCount * 14)));
+      const dustCount = dust || Math.min(60, Math.max(40, Math.ceil(scaleCount * 14)));
       const created: FlyingParticle[] = [];
-
-      // One shared arc (bowing out to the side, then up into the target), so the grains flow as a
-      // ribbon of light with the swirl around it, not a scattered cloud.
+      // One shared arc (bowing out to the side, then into the target), so the grains flow as a ribbon of
+      // light with the swirl around it, not a scattered cloud.
       const bow = (startX > endX ? 1 : -1) * Math.min(90, 40 + Math.abs(startY - endY) * 0.12);
       const arcX = (startX + endX) / 2 + bow;
       const arcY = Math.min(startY, endY) + Math.abs(startY - endY) * 0.25;
       for (let i = 0; i < iconCount + dustCount; i += 1) {
         const isDust = i >= iconCount;
         const k = isDust ? i - iconCount : i;
-        const midX = arcX + (Math.random() - 0.5) * 22;
-        const midY = arcY + (Math.random() - 0.5) * 22;
-        // Along the bar the grains are absorbed just behind the edge of the fill.
-        const landX = land?.alongBar ? endX - Math.random() * 34 : endX + (Math.random() - 0.5) * 6;
         const big = isDust && Math.random() < 0.16;
-
         created.push({
           id: nextIdRef.current++,
-          kind: detail.kind,
+          kind,
           isDust,
           startX: startX + (Math.random() - 0.5) * 30,
           startY: startY + (Math.random() - 0.5) * 20,
-          ctrlX: midX,
-          ctrlY: Math.max(16, midY),
-          endX: landX,
-          endY: endY + (land?.alongBar ? 0 : (Math.random() - 0.5) * 4),
+          ctrlX: arcX + (Math.random() - 0.5) * 22,
+          ctrlY: Math.max(16, arcY + (Math.random() - 0.5) * 22),
+          // Along the bar the grains are absorbed just behind the edge of the fill.
+          endX: alongBar ? endX - Math.random() * 34 : endX + (Math.random() - 0.5) * 6,
+          endY: endY + (alongBar ? 0 : (Math.random() - 0.5) * 4),
           delayMs: isDust ? k * 13 + Math.random() * 30 : i * 110,
           durationMs: isDust ? ICON_FLIGHT_MS + Math.random() * 160 : ICON_FLIGHT_MS + 80,
           size: isDust ? (big ? 4.5 + Math.random() * 2 : 2 + Math.random() * 1.5) : 12,
@@ -443,80 +485,55 @@ export const RewardFlyOverlay: React.FC = () => {
           swirlPhase: Math.random() * Math.PI * 2,
         });
       }
-
-      setParticles((prev) => [...prev.slice(-120), ...created]);
-
-      // Update the single clear Top-Left Numeric Reward Box (accumulating same-kind gains smoothly)
-      const nowTs = Date.now();
-      const pulseKey = nextIdRef.current++;
-      setHudEntries((prev) => {
-        const existing = prev.find((item) => item.kind === detail.kind);
-        if (existing) {
-          return prev.map((item) =>
-            item.kind === detail.kind
-              ? {
-                  ...item,
-                  amount: item.amount + Math.round(detail.amount),
-                  customLabel: detail.label,
-                  updatedAt: nowTs,
-                  pulseKey,
-                }
-              : item
-          );
-        }
-        return [
-          ...prev.slice(-2),
-          {
-            kind: detail.kind,
-            amount: Math.round(detail.amount),
-            customLabel: detail.label,
-            updatedAt: nowTs,
-            pulseKey,
-          },
-        ];
-      });
-
-      if (entryTimersRef.current[detail.kind]) {
-        window.clearTimeout(entryTimersRef.current[detail.kind]);
-      }
-      entryTimersRef.current[detail.kind] = window.setTimeout(() => {
-        setHudEntries((prev) => prev.filter((item) => item.kind !== detail.kind));
-        delete entryTimersRef.current[detail.kind];
-      }, 1550);
-
-      // Pulse the counter (or run a glint through the Qi bar) the moment the first one lands, with a
-      // small ring where it lands; the counter starts ticking then too.
-      const st = KIND_STYLE[detail.kind];
-      const impactTimer = window.setTimeout(() => {
-        pulseTargetElement(detail.kind);
-        const id = nextIdRef.current++;
-        setRipples((prev) => [...prev.slice(-7), { id, x: endX, y: endY, ringColor: st.color, glowColor: st.glow }]);
-        timersRef.current.push(window.setTimeout(() => setRipples((prev) => prev.filter((r) => r.id !== id)), 480));
-      }, FIRST_LAND_MS);
-
+      setParticles((prev) => [...prev.slice(-140), ...created]);
       const lastLand = created.reduce((m, c) => Math.max(m, c.delayMs + c.durationMs), 0);
-      const cleanupTimer = window.setTimeout(() => {
-        const ids = new Set(created.map((c) => c.id));
-        setParticles((prev) => prev.filter((p) => !ids.has(p.id)));
-      }, lastLand + 60);
-
-      timersRef.current.push(impactTimer, cleanupTimer);
+      const ids = new Set(created.map((c) => c.id));
+      later(() => setParticles((prev) => prev.filter((p) => !ids.has(p.id))), lastLand + 60);
     };
 
-    window.addEventListener(RIPPLE_EVENT, handleRipple);
+    const handleBurst = (e: Event) => {
+      const detail = (e as CustomEvent<BurstDetail>).detail;
+      if (!detail) return;
+      const st = KIND_STYLE[detail.kind];
+      const startX = detail.originX ?? window.innerWidth * 0.5;
+      const startY = detail.originY ?? window.innerHeight * 0.55;
+      const land = getLandingPoint(detail.kind);
+      if (land) {
+        // It has a home on screen: the grains pour into it, and it pops (and starts counting) as they land.
+        pour(detail.kind, detail.amount, startX, startY, land.x, land.y, land.alongBar);
+        later(() => {
+          if (land.el.isConnected) pulseElement(land.el, st.glow);
+          ringAt(land.x, land.y, st.color, st.glow);
+        }, FIRST_LAND_MS);
+        return;
+      }
+      if (detail.kind === "affection" || detail.kind === "trust" || detail.kind === "awe") return;
+      // No counter on screen (herbs, or Insight away from its well): it lands in the loot feed instead.
+      const idx = claimRow(detail.kind, { kind: detail.kind, name: st.unit }, FIRST_LAND_MS);
+      const p = feedIconPoint(idx);
+      pour(detail.kind, detail.amount, startX, startY, p.x, p.y, false, 28);
+      later(() => landOnRow(detail.kind, Math.round(detail.amount)), FIRST_LAND_MS);
+    };
+
     const handleItems = (e: Event) => {
       const detail = (e as CustomEvent<ItemBurstDetail>).detail;
       if (!detail) return;
-      const hud = getTopLeftSlotPosition();
-      setHudPos(hud);
-      const endX = hud.left + 56;
-      const endY = hud.top + 17;
+      const reduced = prefersReducedMotion();
+      const flight = ICON_FLIGHT_MS + 260;
       const created: FlyingParticle[] = [];
+      // Claim every row first (a new row joins at the bottom and lifts the others), then aim each flight.
+      const landInOf = (idx: number) => (reduced ? 0 : (detail.placed ? 0 : idx * 160) + flight);
+      detail.items.forEach((it, idx) => claimRow(it.name, { kind: "item", name: it.name, img: it.src }, landInOf(idx)));
+      const order = feedRef.current.filter((r) => !r.leaving).map((r) => r.key);
       detail.items.forEach((it, idx) => {
         const delay = detail.placed ? 0 : idx * 160;
+        const landIn = landInOf(idx);
+        later(() => landOnRow(it.name, it.qty, heldCount?.(it.name)), landIn);
+        if (reduced) return;
+        const end = feedIconPoint(Math.max(0, order.indexOf(it.name)));
         const sx = detail.placed ? detail.originX : detail.originX + (idx - (detail.items.length - 1) / 2) * 22;
         const lift = detail.lift ?? 120;
-        // The item itself: pops up out of the spot, then arcs over to the reward box.
+        // The item itself: pops up out of the spot, then arcs over into its row.
         created.push({
           id: nextIdRef.current++,
           kind: "item",
@@ -525,10 +542,10 @@ export const RewardFlyOverlay: React.FC = () => {
           startY: detail.originY,
           ctrlX: sx + (Math.random() - 0.5) * 40,
           ctrlY: Math.max(16, detail.originY - lift - Math.random() * 40),
-          endX,
-          endY,
+          endX: end.x,
+          endY: end.y,
           delayMs: delay,
-          durationMs: ICON_FLIGHT_MS + 260,
+          durationMs: flight,
           size: detail.size ?? 26,
           spinDeg: (Math.random() - 0.5) * 60,
           swirlAmp: 0,
@@ -546,10 +563,10 @@ export const RewardFlyOverlay: React.FC = () => {
             startY: detail.originY + (Math.random() - 0.5) * 10,
             ctrlX: sx + (Math.random() - 0.5) * 50,
             ctrlY: Math.max(16, detail.originY - lift + 10 - Math.random() * 50),
-            endX: endX + (Math.random() - 0.5) * 8,
-            endY,
+            endX: end.x + (Math.random() - 0.5) * 8,
+            endY: end.y,
             delayMs: delay + 40 + k * 18,
-            durationMs: ICON_FLIGHT_MS + 200 + Math.random() * 140,
+            durationMs: flight - 60 + Math.random() * 140,
             size: 2 + Math.random() * 1.8,
             spinDeg: 0,
             swirlAmp: 6 + Math.random() * 10,
@@ -558,53 +575,74 @@ export const RewardFlyOverlay: React.FC = () => {
           });
         }
       });
-      setParticles((prev) => [...prev.slice(-120), ...created]);
-      // The reward box: one chip per item (accumulating while the box is up).
-      const nowTs = Date.now();
-      window.setTimeout(() => {
-        setHudEntries((prev) => {
-          let next = [...prev];
-          for (const it of detail.items) {
-            const pulseKey = nextIdRef.current++;
-            const ex = next.find((x) => x.kind === "item" && x.itemName === it.name);
-            next = ex
-              ? next.map((x) => (x === ex ? { ...x, amount: x.amount + it.qty, updatedAt: nowTs, pulseKey } : x))
-              : [...next, { kind: "item" as const, amount: it.qty, itemName: it.name, img: it.src, updatedAt: nowTs, pulseKey }];
-          }
-          return next.slice(-3);
-        });
-        if (entryTimersRef.current.item) window.clearTimeout(entryTimersRef.current.item);
-        entryTimersRef.current.item = window.setTimeout(() => {
-          setHudEntries((prev) => prev.filter((x) => x.kind !== "item"));
-          delete entryTimersRef.current.item;
-        }, 1900);
-      }, ICON_FLIGHT_MS + 200);
+      if (!created.length) return;
+      setParticles((prev) => [...prev.slice(-140), ...created]);
       const lastLand = created.reduce((m, c) => Math.max(m, c.delayMs + c.durationMs), 0);
       const ids = new Set(created.map((c) => c.id));
-      timersRef.current.push(window.setTimeout(() => setParticles((prev) => prev.filter((p) => !ids.has(p.id))), lastLand + 60));
+      later(() => setParticles((prev) => prev.filter((p) => !ids.has(p.id))), lastLand + 60);
     };
 
+    const handleStats = (e: Event) => {
+      const detail = (e as CustomEvent<StatBurstDetail>).detail;
+      if (!detail) return;
+      const reduced = prefersReducedMotion();
+      // The numbers rise from what you tapped, one line each, kept on screen.
+      const x = Math.min(window.innerWidth - 90, Math.max(90, detail.originX));
+      const made: Floater[] = detail.stats.map((s, i) => {
+        const tone = s.key === "level" ? KIND_STYLE.awe : KIND_STYLE[s.key];
+        return {
+          id: nextIdRef.current++,
+          text: s.key === "level" ? s.label : `${s.amount > 0 ? "+" : "−"}${Math.abs(s.amount)} ${s.label}`,
+          color: s.amount < 0 ? "#d9cfc0" : tone.color,
+          glyph: s.key === "affection" && s.amount > 0 ? "♥" : undefined,
+          x,
+          // Just above the button (the origin is its centre), one pill per line.
+          y: detail.originY - 52 - i * 32,
+          delayMs: i * 140,
+        };
+      });
+      setFloaters((prev) => [...prev.slice(-6), ...made]);
+      const ids = new Set(made.map((f) => f.id));
+      later(() => setFloaters((prev) => prev.filter((f) => !ids.has(f.id))), 1700 + made.length * 140);
+      if (reduced) return;
+      // Motes of each gain stream into her stat well when it is on screen.
+      detail.stats.forEach((s, i) => {
+        if (s.amount <= 0 || s.key === "level") return;
+        const land = getLandingPoint(s.key);
+        if (!land) return;
+        const st = KIND_STYLE[s.key];
+        later(() => {
+          pour(s.key as RewardBurstKind, s.amount, detail.originX, detail.originY, land.x, land.y, false, 22);
+          later(() => {
+            if (land.el.isConnected) pulseElement(land.el, st.glow);
+            ringAt(land.x, land.y, st.color, st.glow);
+          }, FIRST_LAND_MS);
+        }, 120 + i * 140);
+      });
+    };
+
+    window.addEventListener(RIPPLE_EVENT, handleRipple);
     window.addEventListener(ITEM_EVENT, handleItems);
     window.addEventListener(BURST_EVENT, handleBurst);
+    window.addEventListener(STAT_EVENT, handleStats);
     return () => {
       window.removeEventListener(RIPPLE_EVENT, handleRipple);
       window.removeEventListener(BURST_EVENT, handleBurst);
       window.removeEventListener(ITEM_EVENT, handleItems);
+      window.removeEventListener(STAT_EVENT, handleStats);
       timersRef.current.forEach((t) => window.clearTimeout(t));
-      Object.values(entryTimersRef.current).forEach((t) => window.clearTimeout(t));
     };
   }, []);
 
-  if (particles.length === 0 && hudEntries.length === 0 && ripples.length === 0) {
+  if (particles.length === 0 && feed.length === 0 && ripples.length === 0 && floaters.length === 0) {
     return null;
   }
 
+  // Row positions: index 0 is the lowest; rows glide when one is added or leaves.
+  const base = feed.length ? feedBase() : 0;
+  let slot = 0;
   return (
-    <div
-      className="pointer-events-none fixed inset-0 z-[90] overflow-hidden"
-      aria-hidden="true"
-    >
-      {/* Tactile Qi Tap Ripples */}
+    <div className="pointer-events-none fixed inset-0 z-[90] overflow-hidden" aria-hidden="true">
       {ripples.map((r) => (
         <span
           key={r.id}
@@ -620,53 +658,74 @@ export const RewardFlyOverlay: React.FC = () => {
         />
       ))}
 
-      {/* Flying Spirit-Motes & Icons (uncluttered canvas!) */}
       {particles.map((p) => (
         <FlyingParticleNode key={p.id} particle={p} />
       ))}
 
-      {/* Single Clear Top-Left Numeric Reward Box (between App Name and Qi counter) */}
-      {hudEntries.length > 0 && (
-        <div
-          style={{ left: `${hudPos.left}px`, top: `${hudPos.top}px` }}
-          className="fixed flex items-center gap-1.5 rounded-xl border border-[#c4c0b7] bg-[#fbfaf6]/97 px-2.5 py-1 shadow-md transition-opacity duration-150"
+      {feed.map((row) => {
+        const index = row.leaving ? -1 : slot++;
+        const top = base - (Math.max(0, index) + 1) * ROW_H - Math.max(0, index) * ROW_GAP;
+        const st = KIND_STYLE[row.kind];
+        return (
+          <div
+            key={row.id}
+            className="loot-row fixed flex items-center gap-2 rounded-full pl-1 pr-3"
+            style={{
+              left: FEED_LEFT,
+              top: 0,
+              maxWidth: FEED_W,
+              height: ROW_H,
+              transform: `translate3d(${row.leaving ? -10 : 0}px, ${top}px, 0)`,
+              opacity: row.arriving || row.leaving ? 0 : 1,
+              background: "linear-gradient(100deg, rgba(37,38,45,0.94), rgba(26,19,14,0.9))",
+              boxShadow: "0 0 0 1px rgba(216,173,76,0.45), 0 6px 16px -6px rgba(0,0,0,0.6)",
+            }}
+          >
+            <span
+              className="grid h-7 w-7 shrink-0 place-items-center rounded-full"
+              style={{ background: `radial-gradient(circle, ${st.glow.replace(/[\d.]+\)$/, "0.35)")} 0%, transparent 72%)` }}
+            >
+              {row.img ? (
+                <img src={row.img} alt="" draggable={false} className="h-6 w-6 object-contain" />
+              ) : (
+                <ParticleIcon kind={row.kind} color={st.color} />
+              )}
+            </span>
+            <span key={row.pulse} className="loot-count shrink-0 text-[13px] font-bold tabular-nums" style={{ color: "#f3cf7a" }}>
+              +{row.amount.toLocaleString()}
+            </span>
+            <span className="min-w-0 flex-1 truncate text-[12.5px] font-semibold" style={{ color: "#f1eee6" }}>
+              {row.name}
+            </span>
+            {row.total != null && (
+              <span className="shrink-0 text-[11.5px] tabular-nums" style={{ color: "#cdb98f" }}>
+                {row.total.toLocaleString()}
+              </span>
+            )}
+          </div>
+        );
+      })}
+
+      {floaters.map((f) => (
+        <span
+          key={f.id}
+          className="stat-float fixed whitespace-nowrap rounded-full px-3 py-[3px] text-[14px] font-bold"
+          style={{
+            left: f.x,
+            top: f.y,
+            color: f.color,
+            animationDelay: `${f.delayMs}ms`,
+            background: "linear-gradient(100deg, rgba(37,38,45,0.92), rgba(26,19,14,0.88))",
+            boxShadow: `0 0 0 1px ${f.color}66, 0 6px 14px -6px rgba(0,0,0,0.6)`,
+          }}
         >
-          {hudEntries.map((entry) => {
-            const st = KIND_STYLE[entry.kind];
-            return (
-              <div
-                key={`${entry.kind}-${entry.pulseKey}`}
-                className={`anim-counter-pop flex items-center gap-1 rounded-lg border px-2 py-0.5 text-xs font-bold tabular-nums shadow-xs ${st.chipCls}`}
-              >
-                {entry.kind === "item" ? (
-                  entry.img ? (
-                    <img src={entry.img} alt="" className="h-4 w-4 shrink-0 object-contain" />
-                  ) : (
-                    <Sparkles className="h-3.5 w-3.5 shrink-0" style={{ color: st.color }} />
-                  )
-                ) : entry.kind === "stones" ? (
-                  <Gem className="h-3.5 w-3.5 shrink-0" style={{ color: st.color }} />
-                ) : entry.kind === "qi" ? (
-                  <Flame className="h-3.5 w-3.5 shrink-0" style={{ color: st.color }} />
-                ) : entry.kind === "insight" ? (
-                  <Sparkles className="h-3.5 w-3.5 shrink-0" style={{ color: st.color }} />
-                ) : (
-                  <Leaf className="h-3.5 w-3.5 shrink-0" style={{ color: st.color }} />
-                )}
-                <span>
-                  {entry.kind === "item"
-                    ? `+${entry.amount.toLocaleString()} ${entry.itemName ?? ""}`
-                    : entry.customLabel ?? `+${entry.amount.toLocaleString()} ${st.unit}`}
-                </span>
-              </div>
-            );
-          })}
-        </div>
-      )}
+          {f.glyph && <span className="mr-1">{f.glyph}</span>}
+          {f.text}
+        </span>
+      ))}
     </div>
   );
 };
-
 /** Position along the flight at raw time 0..1 (quadratic Bézier, eased: quick launch, pulled in at the end). */
 function flightFrame(p: FlyingParticle, rawT: number) {
   // Ease-out launch blended into an ease-in pull: the mote leaps off the button, hangs, then is drawn in.
@@ -747,7 +806,7 @@ const FlyingParticleNode: React.FC<{ particle: FlyingParticle }> = ({ particle }
 };
 
 const ParticleIcon: React.FC<{ kind: RewardBurstKind; color: string }> = ({ kind, color }) => {
-  const Icon = kind === "stones" ? Gem : kind === "qi" ? Flame : kind === "insight" ? Sparkles : Leaf;
+  const Icon = kind === "stones" ? Gem : kind === "qi" ? Flame : kind === "insight" || kind === "awe" ? Sparkles : kind === "affection" ? Heart : kind === "trust" ? Shield : Leaf;
   return <Icon className="relative h-3 w-3" style={{ color }} />;
 };
 
@@ -763,7 +822,8 @@ export function useAnimatedNumber(target: number, durationMs = 460, kind?: Rewar
   useEffect(() => {
     const from = displayRef.current;
     const diff = target - from;
-    if (Math.abs(diff) < 3) {
+    // Small steps update at once, unless a reward is flying to this counter (then it waits and counts).
+    if (Math.abs(diff) < 3 && !(kind && diff > 0 && msUntilRewardLands(kind) > 0)) {
       displayRef.current = target;
       setDisplay(target);
       return;

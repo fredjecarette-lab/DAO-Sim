@@ -1012,7 +1012,7 @@ const STYLES = `
 .iwm-plaque::before, .iwm-plaque::after { content: ""; position: absolute; top: -3px; bottom: -3px; width: 3px; border-radius: 2px; background: ${C.ink}; }
 .iwm-plaque::before { left: -2px; } .iwm-plaque::after { right: -2px; }
 .iwm-sub { display: inline-flex; align-items: center; gap: .25em; margin-top: .14em; font-family: var(--font-body, sans-serif); font-weight: 600; font-size: .74em; letter-spacing: .02em; color: ${C.ink3}; white-space: nowrap; }
-.iwm-lock { flex: none; width: 1.05em; height: 1.05em; }
+.iwm-lock { flex: none; width: 1.55em; height: 1.55em; color: ${C.ink2}; }
 .iwm-seal { position: absolute; top: -.62em; display: grid; place-items: center; width: 1.35em; height: 1.35em; border-radius: 2px; font-family: var(--font-seal, serif); font-weight: 400; font-size: .92em; line-height: 1; color: ${C.paper4}; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3), 0 1px 2px rgba(21,21,26,.25); }
 .iwm-seal-l { left: -.75em; transform: rotate(-8deg); }
 .iwm-seal-r { right: -.75em; transform: rotate(7deg); }
@@ -1128,7 +1128,9 @@ export const InkWorldMap: React.FC<InkWorldMapProps> = React.memo(function InkWo
       {known.map((n) => {
         const [x, y] = PLACE_POS[n.id];
         const selected = selectedId === n.id;
-        const sub = n.here ? "You are here" : n.destination ? "Travelling here" : n.locked ? n.lockReason || "Locked" : undefined;
+        // A locked place shows just a lock; what opens it is in its sheet (every plaque said "Win its campaign"; playtest).
+        const sub = n.here ? "You are here" : n.destination ? "Travelling here" : undefined;
+        const lockOnly = n.locked && !sub;
         const seal = n.kind === "realm" && n.status ? STATUS_SEAL[n.status] : null;
         return (
           <button
@@ -1160,10 +1162,10 @@ export const InkWorldMap: React.FC<InkWorldMapProps> = React.memo(function InkWo
                 </span>
               )}
               <span>{n.short}</span>
-              {sub && (
+              {sub && <span className="iwm-sub">{sub}</span>}
+              {lockOnly && (
                 <span className="iwm-sub">
-                  {n.locked && !n.here && !n.destination && <InkIcon name="lock" size={10} className="iwm-lock" />}
-                  {sub}
+                  <InkIcon name="lock" size={12} className="iwm-lock" />
                 </span>
               )}
             </span>

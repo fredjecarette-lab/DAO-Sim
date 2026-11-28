@@ -25,11 +25,12 @@ export const ScrollHeader: React.FC<ScrollHeaderProps> = ({
   return (
     <div className={cx("mb-3 flex min-h-[28px] items-center gap-2", className)}>
       <div className="ui-brush flex min-w-0 flex-1 items-center gap-2">
-        <H className="min-w-0 font-heading text-[16px] font-extrabold leading-snug text-ink [text-wrap:balance]">
+        {/* Title and meta share a baseline (centred, a lone "3" sat high like a footnote mark). */}
+        <H className="min-w-0 self-baseline font-heading text-[16px] font-extrabold leading-snug text-ink [text-wrap:balance]">
           {title}
         </H>
         {meta != null && (
-          <span className="shrink-0 text-[11px] font-medium tabular-nums text-ink-3">{meta}</span>
+          <span className="shrink-0 self-baseline text-[11px] font-medium tabular-nums text-ink-3">{meta}</span>
         )}
       </div>
       {right && <div className="shrink-0">{right}</div>}

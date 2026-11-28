@@ -319,7 +319,7 @@ const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfil
     const strikeId = prof.style === "blade" ? "blade_strike" : prof.style === "flyingsword" ? "flyingsword_cast" : "spellcraft_cast";
     return { ready, strike: artFor("figures/hero", strikeId) };
   }, [prof.style]);
-  // Each kill's spoils pop out of the fallen creature, each as its own illustration, and fly to the reward box.
+  // Each kill's spoils pop out of the fallen creature, each as its own illustration, and fly into the loot feed.
   const lastSpoilsAt = useRef(m.lastSpoils?.at ?? 0);
   useEffect(() => {
     const sp = m.lastSpoils;

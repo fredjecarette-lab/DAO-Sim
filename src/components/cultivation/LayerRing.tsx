@@ -112,7 +112,8 @@ export const LayerRing: React.FC<LayerRingProps> = ({ layer, frac, peakFull, siz
       <text x={c} y={c - 3} textAnchor="middle" className="font-heading" fontSize="24" fontWeight="700" fill="var(--ink)">
         {layer}
       </text>
-      <text x={c} y={c + 14} textAnchor="middle" fontSize="9" fontWeight="600" letterSpacing="1" fill="var(--ink-3)">
+      {/* ink-2 with a paper halo: reads on the jade core in both themes (ink-3 vanished in the dark theme). */}
+      <text x={c} y={c + 14} textAnchor="middle" fontSize="9" fontWeight="700" letterSpacing="1" fill="var(--ink-2)" stroke="var(--paper-2)" strokeOpacity="0.55" strokeWidth="2" paintOrder="stroke">
         {peakFull ? "PEAK" : "LAYER"}
       </text>
       {beads.map((b) => {

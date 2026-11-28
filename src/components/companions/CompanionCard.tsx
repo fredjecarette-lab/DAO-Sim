@@ -95,7 +95,7 @@ export const CompanionCard: React.FC<CompanionCardProps> = ({
           {thought && <p className="mt-1 text-[11.5px] italic leading-snug text-ink-3">“{thought}”</p>}
           {showStats && (
             <div className="mt-2 flex flex-wrap gap-1.5">
-              <StatChip label={c.gender === "male" ? "Bond" : "♥"} value={c.affection} tone="vermilion" />
+              <StatChip label={c.gender === "male" ? "Bond" : "Aff"} value={c.affection} tone="vermilion" />
               <StatChip label="Trust" value={c.trust} tone="jade" />
               <StatChip label="Awe" value={c.awe} tone="gold" />
             </div>

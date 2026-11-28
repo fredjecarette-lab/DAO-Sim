@@ -12,6 +12,8 @@ interface InnerCourtPanelProps {
   onOpenChat: (companionId: string) => void;
   onListenIn: () => void;
   onOpenPulse: () => void;
+  /** The Sovereign's household, drawn as the panel's last section. */
+  children?: React.ReactNode;
 }
 
 /** Roster header: Crowned Favorite, companions seeking you, and the latest overheard court scene. */
@@ -24,6 +26,7 @@ export const InnerCourtPanel: React.FC<InnerCourtPanelProps> = ({
   onOpenChat,
   onListenIn,
   onOpenPulse,
+  children,
 }) => (
   <Panel animate>
     <ScrollHeader
@@ -110,5 +113,7 @@ export const InnerCourtPanel: React.FC<InnerCourtPanelProps> = ({
         <InkIcon name="chevronRight" size={18} className="shrink-0 text-ink-3" />
       </button>
     )}
+
+    {children}
   </Panel>
 );

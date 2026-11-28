@@ -32,7 +32,7 @@ import { Companion, GameState } from "../types/game";
 import { JobProgressCard } from "./JobProgressCard";
 import { DaoImg } from "./DaoImg";
 import { getAllBuildingStages, getBuildingStageIndex } from "../data/buildingIllustrations";
-import { Button, InkIcon, Panel, ScrollHeader, Seal, StatTile, Stagger, cx } from "./ui";
+import { BackLink, Button, InkIcon, Panel, ScrollHeader, Seal, StatTile, Stagger, cx } from "./ui";
 import { AboutNote, BuildFirstNotice, CostChipRow, LockNote, SubHeading } from "./sect/SectParts";
 
 /** Compact "have / need" chips with item art for a cost. Red when short. (Also used by Expeditions.) */
@@ -729,6 +729,9 @@ export const BuildingHeader: React.FC<{
   const usable = level > 0 || BUILDING_WORKS_UNBUILT.has(buildingId);
   const fallback = <div className="h-full w-full bg-[linear-gradient(135deg,#e6e3dc,#c4b493)]" />;
   return (
+    <>
+    {/* Back sits above the art like every page's back link (skills, places), not as a pill on the painting. */}
+    <BackLink label="Sect" onClick={onBack} aria-label="Back to Sect map" />
     <Panel padding="none" animate>
       <div className="relative h-40 w-full bg-lacquer">
         {imageSrc ? (
@@ -743,16 +746,6 @@ export const BuildingHeader: React.FC<{
           fallback
         )}
         <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(28,20,14,0.92)_0%,rgba(28,20,14,0.35)_55%,rgba(28,20,14,0.1)_100%)]" />
-        <button
-          type="button"
-          onClick={onBack}
-          aria-label="Back to Sect map"
-          className="pressable absolute left-2 top-2 flex min-h-[44px] items-center px-0.5"
-        >
-          <span className="flex h-9 items-center gap-1 rounded-full bg-[#16171c]/75 pl-2 pr-3 text-[12.5px] font-semibold text-[#f1eee6] shadow-[0_0_0_1px_rgba(217,180,101,0.6)]">
-            <InkIcon name="back" size={16} /> Sect
-          </span>
-        </button>
         {stageLabel && (
           <span className="absolute right-2.5 top-3.5 max-w-[50%] truncate rounded-full bg-[#16171c]/75 px-2.5 py-1 text-[11px] font-semibold text-gold-2 shadow-[0_0_0_1px_rgba(217,180,101,0.45)]">
             {stageLabel}
@@ -777,5 +770,6 @@ export const BuildingHeader: React.FC<{
       </div>
       {children}
     </Panel>
+    </>
   );
 };

@@ -6,7 +6,7 @@
 //   Desk:    a talisman on the desk; your brush lays the vermilion script stroke by stroke.
 // Each unit the job delivers (job count / duration) comes out as its own illustration: the dish leaps from
 // the wok, the pill rises out of the cauldron in a column of light, the piece lifts from the anvil in a hiss
-// of steam, the finished talisman flares; it lands, glints, and flies to the reward box.
+// of steam, the finished talisman flares; it lands, glints, and flies into the loot feed.
 // Everything runs on the Web Animations API and CSS loops against refs (transform and opacity only).
 
 import React, { useEffect, useRef } from "react";
@@ -525,7 +525,7 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
     }
   };
 
-  /** A unit is done: it comes out of the station and flies to the reward box. */
+  /** A unit is done: it comes out of the station and flies into the loot feed. */
   const deliver = () => {
     const w = world.current;
     if (!w || windowOpen() || document.hidden) return;

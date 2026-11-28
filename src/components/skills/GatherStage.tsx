@@ -7,7 +7,7 @@
 // leaves drift down; the herbs sway and glow as you reach for one; the float dips and rings spread; the
 // bush by the snare rustles. When the game completes an action (lifeSkills.lastGather) the spot gives up
 // what it really yielded: each item breaks out as its own illustration, lands with a bounce and a glint,
-// then flies to the reward box. The rock's cracks then close, the notch heals, a plucked bud regrows.
+// then flies into the loot feed. The rock's cracks then close, the notch heals, a plucked bud regrows.
 //
 // Like HuntStage, nothing re-renders per frame: everything runs on the Web Animations API against refs,
 // transform and opacity (and the cracks' dash offset) only.

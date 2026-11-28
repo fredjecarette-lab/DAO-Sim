@@ -3,7 +3,7 @@
 // consort rite with the Principal's blessing or objection, and a daily moment from the household.
 import React, { useState } from "react";
 import type { Companion, GameState } from "../../types/game";
-import { Button, Panel, ScrollHeader } from "../ui";
+import { Button, Panel, ScrollHeader, cx } from "../ui";
 import { sceneText } from "../ui/SceneText";
 import { Portrait, ReqChip } from "./shared";
 import { WeddingFrame, WeddingPages, WeddingProse as Prose } from "./WeddingPages";
@@ -42,7 +42,9 @@ export const HouseholdPanel: React.FC<{
   onHoldWedding: (vowIndex: number) => void;
   onTakeConsort: (id: string) => void;
   onSeeMoment: () => void;
-}> = ({ game, onPropose, onPrepare, onHoldWedding, onTakeConsort, onSeeMoment }) => {
+  /** Drawn as a section inside the Inner Court panel (the roster shows one household block, not two). */
+  embedded?: boolean;
+}> = ({ game, onPropose, onPrepare, onHoldWedding, onTakeConsort, onSeeMoment, embedded }) => {
   const [scene, setScene] = useState<Scene | null>(null);
   const h = getHousehold(game);
   const byId = (id?: string) => game.companions.find((c) => c.id === id);
@@ -69,9 +71,25 @@ export const HouseholdPanel: React.FC<{
     </li>
   );
 
-  return (
-    <Panel animate>
-      <ScrollHeader title="The Sovereign's household" meta={principal ? `${1 + consorts.length + realmBrides.length}` : undefined} />
+  const title = "The Sovereign’s household";
+  const meta = principal ? `${1 + consorts.length + realmBrides.length} wed` : undefined;
+  // Before anyone is wed and while someone can be asked, the chips below say it all: the long explanation
+  // folds into one line (the roster read as two stacked panels; playtest).
+  const askable = !principal && !bride && eligible.length > 0;
+  // A plain function, not a component: a component made during render would remount the open wedding scene.
+  const wrap = (children: React.ReactNode) =>
+    embedded ? <div className="mt-3 border-t border-[color:var(--hairline)] pt-3">{children}</div> : <Panel animate>{children}</Panel>;
+
+  return wrap(
+    <>
+      {embedded ? (
+        <div className="mb-2 flex items-baseline gap-2">
+          <h4 className="min-w-0 font-heading text-[15px] font-bold leading-snug text-ink">{title}</h4>
+          {meta && <span className="shrink-0 text-[11px] font-medium tabular-nums text-ink-3">{meta}</span>}
+        </div>
+      ) : (
+        <ScrollHeader title={title} meta={meta} />
+      )}
 
       {principal ? (
         <>
@@ -129,7 +147,7 @@ export const HouseholdPanel: React.FC<{
             </p>
           )}
         </div>
-      ) : (
+      ) : askable ? null : (
         <p className="text-[12.5px] leading-relaxed text-ink-2">
           A woman who has shared all five bond scenes with you may be asked to be your <b>Principal Consort</b>: the first
           wife, who presides over your household.
@@ -137,10 +155,13 @@ export const HouseholdPanel: React.FC<{
       )}
 
       {!h.wedding && eligible.length > 0 && (
-        <div className="mt-3 border-t border-[color:var(--hairline)] pt-2.5">
+        <div className={cx(!askable && "mt-3 border-t border-[color:var(--hairline)] pt-2.5")}>
           <div className="mb-1.5 text-[10.5px] font-bold uppercase tracking-[0.1em] text-gold">
             {principal ? "Take as an Imperial Concubine" : "Ask to be your Principal Consort"}
           </div>
+          {askable && (
+            <p className="-mt-1 mb-1.5 text-[11.5px] leading-snug text-ink-3">The first wife, who presides over your household (all five bond scenes shared).</p>
+          )}
           <div className="flex flex-wrap gap-1.5">
             {eligible.map((c) => (
               <button
@@ -172,7 +193,7 @@ export const HouseholdPanel: React.FC<{
       )}
 
       {scene && <HouseholdScene scene={scene} game={game} principal={principal} onClose={close} onNext={setScene} onPropose={onPropose} onHoldWedding={onHoldWedding} onTakeConsort={onTakeConsort} />}
-    </Panel>
+    </>
   );
 };
 

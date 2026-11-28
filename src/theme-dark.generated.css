@@ -11,7 +11,6 @@
 :root[data-theme="dark"] .bg-\[\#e6f0e6\]\/96 { background-color: hsl(120 15% 16% / 0.96); }
 :root[data-theme="dark"] .bg-\[\#e8f0fa\] { background-color: hsl(213 39% 15%); }
 :root[data-theme="dark"] .bg-\[\#e9d7a6\]\/15 { background-color: hsl(44 36% 23% / 0.15); }
-:root[data-theme="dark"] .bg-\[\#e9f9f2\] { background-color: hsl(154 34% 15%); }
 :root[data-theme="dark"] .bg-\[\#ece6d6\]\/35 { background-color: hsl(44 22% 18% / 0.35); }
 :root[data-theme="dark"] .bg-\[\#ece6d6\]\/45 { background-color: hsl(44 22% 18% / 0.45); }
 :root[data-theme="dark"] .bg-\[\#eeece6\] { background-color: hsl(45 11% 16%); }
@@ -24,7 +23,6 @@
 :root[data-theme="dark"] .bg-\[\#f1eee6\] { background-color: hsl(44 17% 16%); }
 :root[data-theme="dark"] .bg-\[\#f3dc9c\] { background-color: hsl(44 40% 23%); }
 :root[data-theme="dark"] .bg-\[\#f4ecdb\] { background-color: hsl(41 32% 17%); }
-:root[data-theme="dark"] .bg-\[\#f4effe\] { background-color: hsl(260 40% 14%); }
 :root[data-theme="dark"] .bg-\[\#f6f3eb\] { background-color: hsl(44 23% 15%); }
 :root[data-theme="dark"] .bg-\[\#f6f3ec\] { background-color: hsl(42 21% 15%); }
 :root[data-theme="dark"] .bg-\[\#f8e4e0\] { background-color: hsl(10 38% 16%); }
@@ -37,9 +35,7 @@
 :root[data-theme="dark"] .bg-\[\#faeaee\] { background-color: hsl(345 37% 15%); }
 :root[data-theme="dark"] .bg-\[\#faf5ea\] { background-color: hsl(41 37% 15%); }
 :root[data-theme="dark"] .bg-\[\#fbfaf6\] { background-color: hsl(48 23% 13%); }
-:root[data-theme="dark"] .bg-\[\#fbfaf6\]\/97 { background-color: hsl(48 23% 13% / 0.97); }
 :root[data-theme="dark"] .bg-\[\#fff6dc\]\/70 { background-color: hsl(45 40% 15% / 0.7); }
-:root[data-theme="dark"] .bg-\[\#fff8e6\] { background-color: hsl(43 40% 14%); }
 :root[data-theme="dark"] .bg-\[\#fffaf0\] { background-color: hsl(40 40% 13%); }
 :root[data-theme="dark"] .bg-\[\#fffaf0\]\/97 { background-color: hsl(40 40% 13% / 0.97); }
 :root[data-theme="dark"] .bg-\[\#fffaf2\] { background-color: hsl(37 40% 13%); }
@@ -48,7 +44,6 @@
 :root[data-theme="dark"] .border-\[\#9ecdb9\] { border-color: hsl(154 32% 32%); }
 :root[data-theme="dark"] .border-\[\#a9c4e6\] { border-color: hsl(213 50% 30%); }
 :root[data-theme="dark"] .border-\[\#b9a0de\]\/75 { border-color: hsl(264 48% 31% / 0.75); }
-:root[data-theme="dark"] .border-\[\#bfa8f5\] { border-color: hsl(258 50% 29%); }
 :root[data-theme="dark"] .border-\[\#c3b1e6\] { border-color: hsl(260 50% 29%); }
 :root[data-theme="dark"] .border-\[\#c4c0b7\] { border-color: hsl(42 10% 31%); }
 :root[data-theme="dark"] .border-\[\#c8b5e3\] { border-color: hsl(265 45% 29%); }
@@ -89,7 +84,6 @@
 :root[data-theme="dark"] .text-\[\#55555c\] { color: hsl(240 3% 74%); }
 :root[data-theme="dark"] .text-\[\#593b8b\] { color: hsl(263 34% 73%); }
 :root[data-theme="dark"] .text-\[\#5a3d0c\] { color: hsl(38 65% 81%); }
-:root[data-theme="dark"] .text-\[\#5c4413\] { color: hsl(40 56% 80%); }
 :root[data-theme="dark"] .text-\[\#5c5243\] { color: hsl(36 13% 76%); }
 :root[data-theme="dark"] .text-\[\#611521\] { color: hsl(351 55% 80%); }
 :root[data-theme="dark"] .text-\[\#6a4a8a\] { color: hsl(270 26% 71%); }
@@ -99,7 +93,6 @@
 :root[data-theme="dark"] .text-\[\#7c6f5c\] { color: hsl(36 13% 71%); }
 :root[data-theme="dark"] .text-\[\#7f1833\] { color: hsl(344 58% 77%); }
 :root[data-theme="dark"] .text-\[\#851c29\] { color: hsl(353 55% 76%); }
-:root[data-theme="dark"] .text-\[\#8a570b\] { color: hsl(36 72% 77%); }
 :root[data-theme="dark"] .text-\[\#8a6418\] { color: hsl(40 60% 76%); }
 :root[data-theme="dark"] .text-\[\#8a6d2c\] { color: hsl(41 44% 74%); }
 :root[data-theme="dark"] .text-\[\#9a4f0a\] { color: hsl(29 75% 76%); }

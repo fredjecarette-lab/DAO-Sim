@@ -3,7 +3,7 @@
 // the crop's colour, then the ripe herb itself, swaying and glowing). You walk the rows with a watering can,
 // stopping at the beds that are growing and pouring water on them. When you tend the garden every growing
 // bed darkens with water and sparkles; when a herb is harvested it springs out of its bed as its own
-// illustration, lands with a glint and flies to the reward box.
+// illustration, lands with a glint and flies into the loot feed.
 // The scene re-renders with the game (about once a second); its own motion is CSS and the Web Animations API.
 
 import React, { useEffect, useRef, useState } from "react";

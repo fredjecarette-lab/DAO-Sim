@@ -24,6 +24,7 @@ export { RibbonTabs, ribbonTapJustHappened } from "./RibbonTabs";
 export { tapThen } from "./tapThen";
 export type { RibbonTab } from "./RibbonTabs";
 export { Button } from "./Button";
+export { BackLink } from "./BackLink";
 export type { ButtonVariant } from "./Button";
 export { Seal } from "./Seal";
 export { ArtSeal } from "./ArtSeal";

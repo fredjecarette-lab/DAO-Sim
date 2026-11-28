@@ -91,7 +91,8 @@ export const MomentDialog: React.FC<{ game: GameState; open: boolean; onClose: (
   // The scene: the moment's own painting when Gemini has made one (art/gemini/moments/<zone id>), otherwise the
   // region's painting with her cut-out standing in it.
   const zoneId = ZONES[p.region]?.id ?? "";
-  const painting = artFor("moments", zoneId);
+  // The painting shows her: only once she has joined (playtest: a moment showed a companion not yet met).
+  const painting = !m.companionId || comp ? artFor("moments", zoneId) : undefined;
   const backdrop = painting ?? artFor("zones", zoneId);
   const hero = backdrop ? (
     <div className="relative h-[42dvh] overflow-hidden">

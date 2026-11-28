@@ -402,7 +402,7 @@ export const HANDBOOK: HandbookChapter[] = [
       {
         heading: "Farming and the Inner Arts",
         items: [
-          "**Farming** (Sect › Garden): 4 plots in the ruins, one more per Herb Terrace level (9 at Lv 5). Crops take 10 minutes (Spirit Grass) to 16 hours (Chaos Lotus); a won tending minigame raises the harvest one grade. Watering speeds growth; better care and soil give higher grades (more herbs, seeds back). A companion **Garden Steward** harvests and replants for you.",
+          "**Farming** (Sect › Garden): 4 plots in the ruins, one more per Herb Terrace level (9 at Lv 5). Crops take 10 minutes (Spirit Grass) to 16 hours (Chaos Lotus); a won tending minigame raises the harvest one grade. Watering speeds growth; better care and soil give higher grades (more herbs, seeds back). A companion **Garden Steward** (Spirit Vein › Stewards) harvests and replants your selected seed while the game is open. Later, the **garden mandate**: with a Herb Terrace Hall Master born for the garden (S), 6♥ with her and the Terrace at Lv 8, hand her up to 4 seeds; she harvests and replants them, shared among the plots, also while you are away.",
           "**Meditation** grows by itself at your spot, adds idle Qi and opens new spots.",
           "**Dao Rites**: offer items at the shrine for Devotion, which keeps **blessings** burning (more Qi, gathering, Power, breakthrough chance…). If Devotion runs dry, every blessing stops.",
         ],

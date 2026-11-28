@@ -9,6 +9,7 @@ import {
 } from "../types/game";
 import { getIdleSkillLevel } from "./craftingData";
 import { getCompanionPack } from "./companions";
+import { missingCostars } from "./companions/costars";
 import { layerOf } from "./cultivation/layers";
 import { levelForXp } from "./skills/xp";
 
@@ -2470,12 +2471,18 @@ export function pickEligibleDispatch(state: GameState): StoryDispatchEvent | nul
     (state.pendingDispatches ?? []).map((d) => d.defId)
   );
 
+  // Nobody in a rumour you haven't met: its speaker has joined, and it names no one who hasn't.
+  const castOk = (t: (typeof DISPATCH_TEMPLATES)[number]) => {
+    const sp = t.speakerId ? state.companions.find((c) => c.id === t.speakerId) : undefined;
+    if (sp && !sp.recruited && !sp.staysInDomain) return false;
+    return !missingCostars(`disp:${t.id}`, `${t.title}\n${t.subtitle}\n${t.text(state)}`, state.companions, t.speakerId ? [t.speakerId] : []);
+  };
   // Prefer unseen eligible events first
   const unseen = DISPATCH_TEMPLATES.filter(
-    (t) => !seen.has(t.id) && !pendingDefIds.has(t.id) && t.condition(state)
+    (t) => !seen.has(t.id) && !pendingDefIds.has(t.id) && t.condition(state) && castOk(t)
   );
   const repeatable = DISPATCH_TEMPLATES.filter(
-    (t) => t.repeatable && !pendingDefIds.has(t.id) && t.condition(state)
+    (t) => t.repeatable && !pendingDefIds.has(t.id) && t.condition(state) && castOk(t)
   );
   // Repeats: skip the last few you saw, unless nothing else is left.
   const recent = new Set((state.seenDispatchIds ?? []).slice(-5));

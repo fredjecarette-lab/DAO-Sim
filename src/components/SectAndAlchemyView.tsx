@@ -7,6 +7,7 @@ import type { LifeSkillActions } from "../hooks/useLifeSkillActions";
 import type { IdleSkillId } from "../types/game";
 import { SKILL_DEFS } from "../data/skills/skillDefs";
 import { RitesPage } from "./skills/InnerArtsPages";
+import { GardenMandatePanel } from "./sect/GardenMandatePanel";
 import { levelForXp } from "../data/skills/xp";
 import {
   BUILDING_SHORT_NAME,
@@ -180,6 +181,8 @@ interface SectAndAlchemyViewProps {
   growTimeMult: number;
   gatherSpeedMult: number;
   subView?: SectSubView;
+  /** The Herb Terrace master's seed list (game/gardenMandate.ts). */
+  onSetGardenMandate?: (seeds: CropKey[]) => void;
   /** Open the hall on this tab or skill once ("temper", "mining"…), from a jump like "training:temper". */
   innerReq?: string | null;
   onInnerReqUsed?: () => void;
@@ -608,6 +611,7 @@ const BuildingScreen: React.FC<
   onBack,
   innerReq,
   onInnerReqUsed,
+  onSetGardenMandate,
 }) => {
   const level = buildings[buildingId] ?? 0;
   const def = BUILDINGS.find((b) => b.id === buildingId);
@@ -700,6 +704,7 @@ const BuildingScreen: React.FC<
     switch (buildingId) {
       case "herb_terrace":
         return (
+          <div className="space-y-4">
           <VisualSpiritGarden
             section={tab === "seeds" ? "seeds" : "plots"}
             herbTerraceLevel={buildings.herb_terrace ?? 0}
@@ -718,6 +723,8 @@ const BuildingScreen: React.FC<
             heroPortrait={lifeView?.heroPortrait}
             tenderFigure={[masterComp?.id, game.stewards.garden].map((id) => id && artFor("figures/companions", id)).find(Boolean) || artFor("figures/gather", "farming_tend") || artFor("figures/hero", "walk")}
           />
+            {tab !== "seeds" && onSetGardenMandate && <GardenMandatePanel game={game} onSetMandate={onSetGardenMandate} />}
+          </div>
         );
       case "alchemy_hall":
         return productionStation("alchemy");

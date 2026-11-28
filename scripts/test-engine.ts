@@ -36,7 +36,9 @@ import { DISHES } from "../src/data/skills/recipes";
 import { EXTRA_MATERIALS } from "../src/data/skills/secondSpots";
 import { GATHERER_NOTES, GATHERING_MOMENTS } from "../src/data/gatheringLore";
 import { regionNotes, resolveMoment, rollGatheringMoment } from "../src/game/gatheringLore";
-import { completeFinishedJobs } from "../src/game/engine";
+import { HALL_SIGNATURE_COMPANIONS } from "../src/data/sectBuildings";
+import { completeFinishedJobs, stepGatheringAndStewards } from "../src/game/engine";
+import { GARDEN_MANDATE, mandateStatus } from "../src/game/gardenMandate";
 import { createJob } from "../src/data/timedActions";
 import { asMasterwork, masterworkOf } from "../src/data/masterworks";
 import { FATE_TUNING, fateCharges, spendFate } from "../src/game/fateCharges";
@@ -1594,6 +1596,32 @@ test("numbers in the UI: plain under 1,000, compact from there, never rounding u
   assert.equal(formatNum(3_100_000_000), "3.1B");
   assert.equal(formatNum(1200, { fixed: true }), "1.20K");
   assert.equal(formatNum(-1500), "-1.5K");
+});
+
+test("garden mandate: an S-rank master close to you harvests and replants, also over time away", () => {
+  const s0 = defaultState();
+  const sig = HALL_SIGNATURE_COMPANIONS.herb_terrace;
+  const id = sig.tierS[0];
+  const comps = s0.companions.map((c) => (c.id === id ? { ...c, recruited: true, affection: 100, trust: 100, awe: 100 } : c));
+  const plots = s0.plots.map((p) => ({ ...p, crop: "grass" as const, endTime: 1, watered: true }));
+  let s: GameState = {
+    ...s0,
+    companions: comps,
+    companionQuests: { ...(s0.companionQuests ?? {}), [id]: 5 },
+    buildings: { ...s0.buildings, herb_terrace: GARDEN_MANDATE.minTerrace },
+    buildingMasters: { herb_terrace: { companionId: id, mode: "asked" as const, assignedDay: 1 } },
+    seeds: { ...s0.seeds, grass: 500 },
+    plots,
+    gardenMandate: { seeds: ["grass"] },
+  };
+  assert.equal(mandateStatus(s).ok, true, JSON.stringify(mandateStatus(s).needs));
+  const before = s.herbs.grass ?? 0;
+  s = stepGatheringAndStewards(s, 12 * 3600_000, false);
+  assert.ok((s.herbs.grass ?? 0) > before, "herbs harvested");
+  assert.ok(s.plots.some((p) => p.crop === "grass" && p.endTime > Date.now() - 1000), "replanted");
+  // Without the S-rank master nothing is tended.
+  const off = { ...s, buildingMasters: {} };
+  assert.equal(mandateStatus(off).ok, false);
 });
 
 // ----------------------------------------------------------------------------- report

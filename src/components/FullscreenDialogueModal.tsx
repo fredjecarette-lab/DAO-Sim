@@ -21,6 +21,8 @@ import {
   Moon,
   Sparkles,
   User,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import {
   AlignmentInfo,
@@ -157,6 +159,9 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
   const [portraitFailed, setPortraitFailed] = useState(false);
   const [backdropFailed, setBackdropFailed] = useState(false);
   const [showThoughts, setShowThoughts] = useState(true);
+  // The header's tools (gift, about, thoughts, the whole picture) fold behind one button so the illustration
+  // keeps the room (playtest); they slide out to the left when it is tapped.
+  const [toolsOpen, setToolsOpen] = useState(false);
   // Stat changes ("+3 Affection") only when the player asked for them in Settings.
   const showChoiceEffects = usePref("showChoiceEffects");
   const [sceneExpanded, setSceneExpanded] = useState(false);
@@ -540,6 +545,8 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
               </span>
             </div>
 
+            {toolsOpen && (
+              <div className="tools-expand flex items-center gap-2">
             {onGiftItem && (
               <button
                 type="button"
@@ -592,6 +599,18 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
               className={headerBtn}
             >
               <ImageIcon className="h-[18px] w-[18px]" />
+            </button>
+              </div>
+            )}
+            <button
+              type="button"
+              onClick={() => setToolsOpen((v) => !v)}
+              aria-expanded={toolsOpen}
+              aria-label={toolsOpen ? "Fold the tools away" : "Show the tools: gifts, about, thoughts, the whole picture"}
+              title={toolsOpen ? "Fold away" : "Gifts, about, thoughts, the whole picture"}
+              className={headerBtn}
+            >
+              {toolsOpen ? <ChevronRight className="h-5 w-5" /> : <ChevronLeft className="h-5 w-5" />}
             </button>
           </div>
 

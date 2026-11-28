@@ -2191,7 +2191,7 @@ export default function App() {
       id: `verdict_${target.id}_${Date.now()}`,
       kind: "verdict",
       title: verdictTitle,
-      subtitle: `${target.name} · Sovereign Verdict`,
+      subtitle: target.name,
       backdropUrl: SCENE_BACKDROPS.dragon,
       companionId: rulerComp?.id,
       companionName: target.rulerName,
@@ -2325,7 +2325,7 @@ export default function App() {
         id: `recruit_${comp.id}_${Date.now()}`,
         kind: "recruit",
         title: `${comp.name} Enters Cloudpeak Sect`,
-        subtitle: `${comp.title} · Mountain Gate Oath`,
+        subtitle: comp.name,
         backdropUrl: SCENE_BACKDROPS.village,
         companionId: comp.id,
         companionName: comp.name,
@@ -2896,7 +2896,8 @@ export default function App() {
         ? "kiss"
         : "recruit",
       title: milestone.title,
-      subtitle: `${comp.name} · ${milestone.subtitle}`,
+      // A short eyebrow (playtest: the scene's whole summary sat here in capitals, three lines long).
+      subtitle: comp.name,
       backdropUrl: resolvedVisual.backdropUrl,
       isFullEventCg: resolvedVisual.isFullEventCg,
       sceneBadge: resolvedVisual.sceneBadge,
@@ -2915,7 +2916,7 @@ export default function App() {
         ? "Crimson Curtain"
         : milestone.kind === "kiss"
         ? "Stolen Kiss"
-        : "Milestone",
+        : "Bond scene",
       isFadeToBlack: milestone.isFadeToBlack,
     });
   };
@@ -2937,7 +2938,7 @@ export default function App() {
         ? "kiss"
         : "recruit",
       title: milestone.title,
-      subtitle: `${comp.name} · Memory Scroll`,
+      subtitle: comp.name,
       backdropUrl: resolvedVisual.backdropUrl,
       isFullEventCg: resolvedVisual.isFullEventCg,
       sceneBadge: resolvedVisual.sceneBadge,
@@ -3196,8 +3197,9 @@ export default function App() {
     setPivotalScene({
       id: `bond_scene_${comp.id}_${stepIndex}_${Date.now()}`,
       kind: stageNum >= totalStages ? "elevation" : "recruit",
-      title: `${comp.name} · ${step.title}`,
-      subtitle: `${questDef.title} (${stageNum}/${totalStages})`,
+      // "TALE II · LIN YUE" above the chapter's own title (it read "Chapter 1/4 · … (1/4)" before).
+      title: step.title.replace(/^[IVXL]+\.\s*/, ""),
+      subtitle: replay ? `${comp.name} · Tale ${roman(stageNum)}` : comp.name,
       backdropUrl: painted ?? SCENE_BACKDROPS.pavilion,
       isFullEventCg: Boolean(painted),
       companionId: comp.id,
@@ -3212,7 +3214,7 @@ export default function App() {
       statLine: replay
         ? undefined
         : `+${step.rewardInsight} Dao Insight · +${stonesPaid ?? step.rewardStones} Stones · +${step.affGain} ${comp.gender === "male" ? "Brotherhood" : "Affection"}`,
-      sealText: replay ? "Memory Scroll" : stageNum >= totalStages ? "Covenant Fulfilled" : `Chapter ${stageNum}/${totalStages}`,
+      sealText: replay ? "Memory Scroll" : stageNum >= totalStages ? "Covenant Fulfilled" : `Tale ${roman(stageNum)}`,
     });
   };
 

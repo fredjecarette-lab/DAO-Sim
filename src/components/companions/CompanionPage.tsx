@@ -661,14 +661,14 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
           {step.trustGain} Trust
         </p>
         <Button fx={canComplete ? "shimmer" : undefined}
-          variant="gold"
+          variant={canComplete ? "gold" : "ghost"}
           size="md"
           block
           className="mt-3"
           disabled={!canComplete}
           onClick={() => p.onAdvanceCompanionBondQuest?.(c.id)}
         >
-          {canComplete ? `Complete Chapter ${bondStage + 1}/${total}` : "Requirements not met"}
+          {canComplete ? `Complete Chapter ${bondStage + 1}/${total}` : "Not ready yet"}
         </Button>
         {lived}
       </Panel>
@@ -790,14 +790,14 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
               </div>
               <p className="mt-2 text-[11.5px] font-medium text-jade">Reward: {activeQuestStep.rewardText}</p>
               <Button fx={canAffordQuest ? "shimmer" : undefined}
-                variant="primary"
+                variant={canAffordQuest ? "primary" : "ghost"}
                 size="md"
                 block
                 className="mt-3"
                 disabled={!canAffordQuest}
                 onClick={() => p.onAdvanceMaidenQuest(c.id)}
               >
-                {canAffordQuest ? `Complete Stage ${questStage + 1}/3` : "Requirements not met"}
+                {canAffordQuest ? `Complete Stage ${questStage + 1}/3` : "Not ready yet"}
               </Button>
             </>
           ) : (

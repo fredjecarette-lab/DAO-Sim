@@ -121,7 +121,7 @@ const SkillGrid: React.FC<{ game: GameState; onOpenSkill: (s: IdleSkillId) => vo
         >
           <InkIcon name="wheel" size={18} className={cx("shrink-0", activeNode ? "text-jade" : "text-ink-3")} />
           <span className="min-w-0 flex-1 line-clamp-2 text-[12.5px] font-semibold leading-snug text-ink">
-            {activeNode ? `${SKILL_DEFS[activeNode.skill].verb}: ${activeNode.name}` : "No gathering action running"}
+            {activeNode ? `${SKILL_DEFS[activeNode.skill].verb}: ${activeNode.name}` : "Not gathering right now"}
           </span>
           {activeNode && <InkIcon name="chevronRight" size={16} className="shrink-0 text-vermilion" />}
         </button>

@@ -294,7 +294,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
   const readyPlots = game.plots.filter((p) => p.crop && now >= p.endTime).length;
 
   const restoredCount = BUILDINGS.filter((b) => (buildings[b.id] ?? 0) > 0).length;
-  const totalLevels = BUILDINGS.reduce((sum, b) => sum + (buildings[b.id] ?? 0), 0);
+  const totalLevels = BUILDINGS.reduce((sum, b) => sum + Math.min(b.maxLevel, buildings[b.id] ?? 0), 0);
   const maxTotalLevels = BUILDINGS.reduce((sum, b) => sum + b.maxLevel, 0);
   const hallBonuses = computeAllHallMasterBonuses(game);
   const recruitedCompanions = companions.filter((c) => c.recruited && !c.staysInDomain);

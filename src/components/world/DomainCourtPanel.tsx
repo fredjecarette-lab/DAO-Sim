@@ -238,7 +238,7 @@ export const DomainCourtPanel: React.FC<{
                 ))}
               </div>
               <Button fx="shimmer" variant="gold" block size="sm" className="mt-3" disabled={!ok} onClick={() => { actions.handleSwearPact(realmId); setPages(pactPages()); }}>
-                {ok ? "Swear the pact" : "Requirements not met"}
+                {ok ? "Swear the pact" : "Not ready yet"}
               </Button>
             </Panel>
           );

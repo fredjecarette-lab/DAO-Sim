@@ -58,21 +58,22 @@ function bondQuestRows(game: GameState, playerPower: number) {
       (Object.entries(step.reqScrolls ?? {}) as [ScrollKey, number][]).forEach(([k, n]) => {
         if ((game.scrolls?.[k] ?? 0) < n) met = false;
       });
+      // Only what is still missing (playtest: "Affection 95/30 · Trust 90/22" listed what was long done).
       const reqs = [
-        `${comp.gender === "male" ? "Brotherhood" : "Affection"} ${comp.affection}/${step.reqAffection}`,
-        step.reqTrust ? `Trust ${comp.trust}/${step.reqTrust}` : "",
-        step.reqStones ? `${step.reqStones.toLocaleString()} Stones` : "",
-        step.reqPower ? `${step.reqPower.toLocaleString()} Power` : "",
-        step.reqPills ? `${step.reqPills} Qi Pill` : "",
-        step.reqIncense ? `${step.reqIncense} Incense` : "",
-        step.reqForgedCount ? `${step.reqForgedCount}+ artifacts forged` : "",
-        ...(Object.entries(step.reqHerbs ?? {}) as [CropKey, number][]).map(([k, n]) => `${n} ${CROPS[k].name}`),
-        ...(Object.entries(step.reqResources ?? {}) as [ResourceKey, number][]).map(
-          ([k, n]) => `${n} ${RESOURCES[k].name}`
-        ),
-        ...(Object.entries(step.reqScrolls ?? {}) as [ScrollKey, number][]).map(
-          ([k, n]) => `${n} ${SCROLL_RECIPES.find((r) => r.key === k)?.name ?? k}`
-        ),
+        comp.affection < step.reqAffection ? `${comp.gender === "male" ? "Brotherhood" : "Affection"} ${comp.affection}/${step.reqAffection}` : "",
+        step.reqTrust && comp.trust < step.reqTrust ? `Trust ${comp.trust}/${step.reqTrust}` : "",
+        step.reqStones && game.stones < step.reqStones ? `${step.reqStones.toLocaleString()} Stones` : "",
+        step.reqPower && playerPower < step.reqPower ? `${step.reqPower.toLocaleString()} Power` : "",
+        step.reqPills && (game.pills.qiPill ?? 0) < step.reqPills ? `${step.reqPills} Qi Pill` : "",
+        step.reqIncense && (game.pills.lotusIncense ?? 0) < step.reqIncense ? `${step.reqIncense} Incense` : "",
+        step.reqForgedCount && Math.max(game.counters?.forged ?? 0, game.inventoryGear.length) < step.reqForgedCount ? `${step.reqForgedCount}+ artifacts forged` : "",
+        ...(Object.entries(step.reqHerbs ?? {}) as [CropKey, number][]).filter(([k, n]) => (game.herbs[k] ?? 0) < n).map(([k, n]) => `${n} ${CROPS[k].name}`),
+        ...(Object.entries(step.reqResources ?? {}) as [ResourceKey, number][])
+          .filter(([k, n]) => (game.resources?.[k] ?? 0) < n)
+          .map(([k, n]) => `${n} ${RESOURCES[k].name}`),
+        ...(Object.entries(step.reqScrolls ?? {}) as [ScrollKey, number][])
+          .filter(([k, n]) => (game.scrolls?.[k] ?? 0) < n)
+          .map(([k, n]) => `${n} ${SCROLL_RECIPES.find((r) => r.key === k)?.name ?? k}`),
       ]
         .filter(Boolean)
         .join(" · ");

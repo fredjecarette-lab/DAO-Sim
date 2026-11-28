@@ -57,6 +57,22 @@ export function RibbonTabs<T extends string>({
   tabTutorialPrefix,
 }: RibbonTabsProps<T>) {
   const rowRef = useRef<HTMLDivElement | null>(null);
+  // A row wider than the screen fades at its right edge while there is more to scroll to (playtest sweep:
+  // "Annals" and other tabs were cut off with no hint that the row scrolls).
+  const [moreRight, setMoreRight] = useState(false);
+  useEffect(() => {
+    const row = rowRef.current;
+    if (!row) return;
+    const check = () => setMoreRight(row.scrollWidth > row.clientWidth + 2 && row.scrollLeft + row.clientWidth < row.scrollWidth - 6);
+    check();
+    row.addEventListener("scroll", check, { passive: true });
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(check) : null;
+    ro?.observe(row);
+    return () => {
+      row.removeEventListener("scroll", check);
+      ro?.disconnect();
+    };
+  }, [tabs.length]);
   const [bar, setBar] = useState<{ x: number; w: number } | null>(null);
   const tabsKey = tabs.map((t) => `${t.id}:${t.label}`).join("|");
 
@@ -110,6 +126,7 @@ export function RibbonTabs<T extends string>({
         "no-scrollbar smooth-scroll relative -mx-1 mb-3 flex snap-x snap-mandatory gap-1.5 overflow-x-auto px-1",
         className
       )}
+      style={moreRight ? { WebkitMaskImage: "linear-gradient(to right, #000 82%, transparent)", maskImage: "linear-gradient(to right, #000 82%, transparent)" } : undefined}
     >
       {tabs.map((tab) => {
         const active = tab.id === value;

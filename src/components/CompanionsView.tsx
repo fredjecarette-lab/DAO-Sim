@@ -370,7 +370,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
 
   const filterOptions: { id: RosterFilter; label: string; count: number }[] = [
     { id: "active", label: "My Sect", count: activeCompanions.length },
-    { id: "upcoming", label: "Coming Soon", count: upcomingCompanions.length },
+    { id: "upcoming", label: "Yet to meet", count: upcomingCompanions.length },
     { id: "domains", label: "Sovereigns", count: domainCompanions.length },
   ];
   const refined = realmFilter !== "all" || genderFilter !== "all";
@@ -430,7 +430,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
               action={
                 <div className="flex flex-wrap justify-center gap-2">
                   <Button variant="ghost" size="sm" onClick={() => setFilter("upcoming")}>
-                    Coming Soon ({upcomingCompanions.length})
+                    Yet to meet ({upcomingCompanions.length})
                   </Button>
                 </div>
               }
@@ -450,7 +450,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                       resetRefine();
                     }}
                   >
-                    Coming Soon
+                    Yet to meet
                   </Button>
                 </div>
               }

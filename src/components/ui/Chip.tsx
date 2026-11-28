@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { cx } from "./cx";
 
 export interface ChipProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -40,11 +40,29 @@ export interface FilterChipsProps<T extends string> {
 
 /** Horizontally scrolling row of single-select Chips. */
 export function FilterChips<T extends string>({ options, value, onChange, label, className }: FilterChipsProps<T>) {
+  // Fades at the right edge while more chips lie beyond it (sweep: "Materials (" was cut off with no hint).
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [moreRight, setMoreRight] = useState(false);
+  useEffect(() => {
+    const row = ref.current;
+    if (!row) return;
+    const check = () => setMoreRight(row.scrollWidth > row.clientWidth + 2 && row.scrollLeft + row.clientWidth < row.scrollWidth - 6);
+    check();
+    row.addEventListener("scroll", check, { passive: true });
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(check) : null;
+    ro?.observe(row);
+    return () => {
+      row.removeEventListener("scroll", check);
+      ro?.disconnect();
+    };
+  }, [options.length]);
   return (
     <div
+      ref={ref}
       role="group"
       aria-label={label}
       className={cx("no-scrollbar smooth-scroll -mx-1 mb-2 flex snap-x gap-1 overflow-x-auto px-1", className)}
+      style={moreRight ? { WebkitMaskImage: "linear-gradient(to right, #000 84%, transparent)", maskImage: "linear-gradient(to right, #000 84%, transparent)" } : undefined}
     >
       {options.map((o) => (
         <Chip key={o.id} selected={o.id === value} count={o.count} onClick={() => onChange(o.id)}>

@@ -87,7 +87,7 @@ export const JobProgressCard: React.FC<JobProgressCardProps> = ({
       <Panel padding="sm" className="flex items-center gap-3">
         <Seal glyph={STATION_GLYPH[station]} tone="muted" size={30} />
         <div className="min-w-0 flex-1">
-          <div className="text-[13.5px] font-semibold text-ink">{STATION_LABELS[station]} idle</div>
+          <div className="text-[13.5px] font-semibold text-ink">{STATION_LABELS[station]} waits</div>
           <div className="text-[11.5px] leading-snug text-ink-3">{idleHint}</div>
         </div>
         {capacity > 1 && (

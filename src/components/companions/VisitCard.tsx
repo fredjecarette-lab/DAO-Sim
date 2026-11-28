@@ -20,7 +20,7 @@ export interface PendingVisit {
 export const VisitCard: React.FC<{
   visit: PendingVisit | null;
   companion: Companion | null;
-  /** A talk with her is ready: the button opens her conversation; otherwise her page (Story). */
+  /** A talk with her is ready: offer to go to it; otherwise the visit is just a hello with one button. */
   talkReady?: boolean;
   onLater: () => void;
   onGo: () => void;
@@ -40,14 +40,22 @@ export const VisitCard: React.FC<{
       ) : undefined
     }
     footer={
-      <div className="grid grid-cols-2 gap-2.5">
-        <Button variant="ghost" onClick={onLater}>
-          Later
+      // A talk waiting with her: go to her or later. Just a hello (playtest: "Go to her" led nowhere new):
+      // one button, since there is nothing more to go to.
+      talkReady ? (
+        <div className="grid grid-cols-2 gap-2.5">
+          <Button variant="ghost" onClick={onLater}>
+            Later
+          </Button>
+          <Button variant="gold" fx="shimmer" onClick={onGo}>
+            {companion?.gender === "male" ? "Talk with him" : "Talk with her"}
+          </Button>
+        </div>
+      ) : (
+        <Button variant="gold" block onClick={onLater}>
+          Until later
         </Button>
-        <Button variant="gold" fx="shimmer" onClick={onGo}>
-          {talkReady ? (companion?.gender === "male" ? "Talk with him" : "Talk with her") : companion?.gender === "male" ? "Go to him" : "Go to her"}
-        </Button>
-      </div>
+      )
     }
   >
     {visit && (
@@ -58,7 +66,7 @@ export const VisitCard: React.FC<{
             {personalize(visit.thought)}
           </p>
         )}
-        <p className="text-[11px] text-ink-3">Either way, this stays in your history with {companion?.name}.</p>
+        <p className="text-[11px] text-ink-3">This stays in your history with {companion?.name}.</p>
       </div>
     )}
   </ParchmentDialog>

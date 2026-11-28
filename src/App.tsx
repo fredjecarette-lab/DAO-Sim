@@ -3582,11 +3582,8 @@ export default function App() {
         },
       };
     });
-    if (!go) return;
-    // Go where something waits (playtest: "Go to her" opened a chat with nothing new in it): a talk that is
-    // ready opens her conversation; otherwise her page, Story first (her tale, dream and bond scenes).
-    if (visitTalkReady) openCompanionChat(v.companionId);
-    else handleActionJump("companions", `quest:${v.companionId}`);
+    // Only offered when a talk is ready (VisitCard); a plain hello has just the one button.
+    if (go) openCompanionChat(v.companionId);
   };
   const visitComp = game.pendingVisit ? game.companions.find((c) => c.id === game.pendingVisit!.companionId) ?? null : null;
   const visitTalkReady = Boolean(visitComp && nextAuthoredTalk(visitComp, game) && !talkedRecently(game, visitComp.id));

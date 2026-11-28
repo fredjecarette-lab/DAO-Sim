@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { formatNum } from "../../utils/formatNum";
 import type { GameState } from "../../types/game";
 import { BOUNTY_SLOTS, bountyAmount, bountyDef, bountyProgress, bountyReward, canSwapBounty, getBounties } from "../../game/bounties";
 import { findMonster } from "../../game/martialEngine";
@@ -110,7 +111,7 @@ export const BountyBoard: React.FC<{ game: GameState; actions: BountyActions }> 
                       {b.kind === "slay" ? `${p.done} / ${p.need} slain` : `${p.done} / ${p.need} in stores`}
                     </span>
                     <span className="font-semibold text-[#8a6418]">
-                      +{reward.stones.toLocaleString()} stones · +{reward.renown} renown{reward.insight ? " · +1 Dao Insight" : ""}{reward.affection && giverKnown ? ` · +${reward.affection} ${giver.gender === "male" ? "Brotherhood" : "Affection"}` : ""}
+                      +{formatNum(reward.stones)} stones · +{reward.renown} renown{reward.insight ? " · +1 Dao Insight" : ""}{reward.affection && giverKnown ? ` · +${reward.affection} ${giver.gender === "male" ? "Brotherhood" : "Affection"}` : ""}
                     </span>
                   </div>
                 </div>

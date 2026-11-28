@@ -2,6 +2,7 @@
 // Used by the Sect building screens AND the Life Skills screens, so both always match.
 
 import { ZONES } from "../../data/martial/zones";
+import { formatNum } from "../../utils/formatNum";
 import { zoneUnlocked } from "../../game/martialEngine";
 import { scrollToWork } from "../../utils/scrollToWork";
 import React, { useState } from "react";
@@ -224,7 +225,7 @@ const CookingList: React.FC<{ game: GameState; busy: boolean; onCook: (id: strin
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline gap-2">
                     <span className="min-w-0 truncate text-[14px] font-bold leading-tight text-ink">{d.name}</span>
-                    <span className="shrink-0 text-[11.5px] tabular-nums text-ink-3">×{owned}</span>
+                    <span className="shrink-0 text-[11.5px] tabular-nums text-ink-3">×{formatNum(owned)}</span>
                   </div>
                   <MetaLine parts={[`Heals ${Math.round(d.heal * 100)}%`, fmtSec(plan?.unitMs ?? dishDurationSec(d) * 1000), `+${plan?.xp ?? 0} XP`]} />
                   {d.effect && <p className="text-[11.5px] font-medium text-jade">{effectText(d.effect)}</p>}

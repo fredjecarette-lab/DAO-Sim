@@ -1,4 +1,5 @@
 import { SecretRealms, type ExpeditionActions } from "./world/SecretRealms";
+import { formatNum } from "../utils/formatNum";
 import { campaignStance } from "../data/storyQuests";
 import { getAlignment } from "../data/gameData";
 
@@ -470,7 +471,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                     rows={lockedRealms.map((t) => ({
                       id: t.id,
                       name: t.name,
-                      sub: `${t.realmTier} · Rec. ${t.recommendedPower.toLocaleString()}`,
+                      sub: `${t.realmTier} · Rec. ${formatNum(t.recommendedPower)}`,
                       req: grandGateLevel < t.minGateLevel ? `Gate Lv.${t.minGateLevel}` : `Chapter ${t.minChapter}`,
                     }))}
                   />
@@ -523,7 +524,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                     rows={lockedGroves.map((g) => ({
                       id: g.id,
                       name: g.name,
-                      sub: `${g.tierLabel} · Rec. ${g.recommendedPower.toLocaleString()}`,
+                      sub: `${g.tierLabel} · Rec. ${formatNum(g.recommendedPower)}`,
                       req: `Gate Lv.${g.minGateLevel}`,
                     }))}
                   />

@@ -10,6 +10,7 @@
 // it exists, an ink seal stands in.
 
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { formatNum } from "../../utils/formatNum";
 import type { CombatStyle, MonsterDef } from "../../types/martial";
 import { artFor } from "../../data/artRegistry";
 import inkMountains from "../../art/ink-mountains.webp";
@@ -158,8 +159,8 @@ const DUST = [
 const tileX = (i: number) => `translate3d(${(-i * 100) / 3}%, 0, 0)`;
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 const jitter = (v: number, spread = 0.14) => v * (1 - spread + Math.random() * spread * 2);
-const fmtDmg = (v: number) => Math.max(1, Math.round(v)).toLocaleString();
-const fmtHp = (v: number) => Math.max(0, Math.ceil(v)).toLocaleString();
+const fmtDmg = (v: number) => formatNum(Math.max(1, Math.round(v)));
+const fmtHp = (v: number) => formatNum(Math.max(0, Math.ceil(v)));
 
 function useReducedMotion(): boolean {
   const [reduced, setReduced] = useState(() => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);

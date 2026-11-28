@@ -2,6 +2,7 @@
 // the hunt running in your activity slot, then the fourteen zones with their creatures.
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { formatNum } from "../../utils/formatNum";
 import type { GameState, IdleSkillId, ResourceKey } from "../../types/game";
 import type { CombatStyle, MonsterDef, ZoneDef } from "../../types/martial";
 import { ZONES } from "../../data/martial/zones";
@@ -84,7 +85,7 @@ const IdleBadge: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfile
 };
 
 const fmtSec = (ms: number) => (ms < 60000 ? `${Math.round(ms / 1000)}s` : `${(ms / 60000).toFixed(1)}m`);
-const n = (v: number) => (v >= 10000 ? `${(v / 1000).toFixed(v >= 100000 ? 0 : 1)}K` : Math.round(v).toLocaleString());
+const n = (v: number) => formatNum(Math.round(v));
 
 export const HuntingGrounds: React.FC<{
   game: GameState;
@@ -186,9 +187,9 @@ export const HuntingGrounds: React.FC<{
               <div className="truncate text-[13px] font-bold text-ink">{dish ? dish.name : "No food chosen"}</div>
               <div className="text-[11.5px] text-ink-3">
                 {/* The count sits in the line, not on the picture (it covered the dish). */}
-                {dish ? `Heals ${Math.round(dish.heal * 100)}% · ${dishCount.toLocaleString()} left` : ""}
+                {dish ? `Heals ${Math.round(dish.heal * 100)}% · ${formatNum(dishCount)} left` : ""}
                 {!dish || totalFood !== dishCount
-                  ? `${dish ? " · " : ""}${totalFood.toLocaleString()} ${totalFood === 1 ? "dish" : "dishes"} in the bag`
+                  ? `${dish ? " · " : ""}${formatNum(totalFood)} ${totalFood === 1 ? "dish" : "dishes"} in the bag`
                   : ""}
               </div>
             </div>
@@ -253,7 +254,7 @@ export const HuntingGrounds: React.FC<{
               <span className="min-w-0 flex-1">
                 <span className="block font-heading text-[15.5px] leading-snug text-ink">{zone.name}</span>
                 <span className="block text-[11.5px] leading-snug text-ink-3">
-                  Lv {first}–{last} · {open ? `${zoneKills(game, zone).toLocaleString()} slain` : lock}
+                  Lv {first}–{last} · {open ? `${formatNum(zoneKills(game, zone))} slain` : lock}
                 </span>
               </span>
               {open && <FoldToggle open={expanded} />}
@@ -356,7 +357,7 @@ const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfil
           <div className="truncate text-[11px] font-bold uppercase tracking-[0.1em] text-vermilion">Hunting · {zone.name}</div>
           <div className="truncate font-heading text-[16.5px] leading-snug text-ink">{mon.name}</div>
           <div className="text-[11.5px] tabular-nums text-ink-3">
-            Lv {ms.level} · {(m.kills[mon.id] ?? 0).toLocaleString()} slain · ~{Math.round(fp.killsPerHour)}/h · {fmtSec(cycle)} each
+            Lv {ms.level} · {formatNum((m.kills[mon.id] ?? 0))} slain · ~{Math.round(fp.killsPerHour)}/h · {fmtSec(cycle)} each
           </div>
         </div>
         <Button variant="ghost" size="sm" onClick={onStop}>
@@ -554,7 +555,7 @@ const MonsterSheet: React.FC<{
                   </p>
                 ) : (
                   <p key={i} className="text-[12px] italic text-ink-3">
-                    Slay {T.loreKills[i].toLocaleString()} to learn more.
+                    Slay {formatNum(T.loreKills[i])} to learn more.
                   </p>
                 )
               )}

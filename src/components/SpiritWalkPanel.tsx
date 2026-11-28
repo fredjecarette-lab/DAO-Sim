@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { formatNum } from "../utils/formatNum";
 import { Footprints, Pause, Play } from "lucide-react";
 import { getProtagonistPortraitUrl } from "../data/gameData";
 import { Companion, CostumeDef, ProtagonistPoseId, SpiritWalkEncounter } from "../types/game";
@@ -162,7 +163,7 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
             <p className="whitespace-nowrap text-[10.5px] font-semibold uppercase leading-[14px] tracking-[0.12em] text-[#43434b]">
               Cloudpeak ridge <span aria-hidden="true">·</span>{" "}
               <span className="font-bold normal-case tracking-normal tabular-nums text-[#15151a]">
-                {walkSteps.toLocaleString()} li
+                {formatNum(walkSteps)} li
               </span>
               {autoStroll && !activeEncounter && (
                 <span className="ml-1.5 font-semibold normal-case tracking-normal text-jade">· strolling</span>

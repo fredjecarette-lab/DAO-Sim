@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import { formatNum } from "../../utils/formatNum";
 import type { DaoSkillDef, GameState } from "../../types/game";
 import { REALMS } from "../../data/gameData";
 import {
@@ -163,7 +164,7 @@ export const DaoTreeView: React.FC<DaoTreeViewProps> = ({ game, onUpgradeSkill, 
           </ul>
         </details>
         <Button variant="gold" size="sm" block className="mt-2" disabled={game.stones < refineCost} onClick={onRefineInsight}>
-          Refine +1 Insight · {refineCost.toLocaleString()} stones
+          Refine +1 Insight · {formatNum(refineCost)} stones
         </Button>
       </Panel>
 

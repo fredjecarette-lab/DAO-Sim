@@ -1,5 +1,6 @@
 // Small shared pieces for the Sect screens (map, building screens, crafting rows).
 import React from "react";
+import { formatNum } from "../../utils/formatNum";
 import { useGameNav } from "../shell/navContext";
 import type { CostLine } from "../../data/sectBuildings";
 import type { ActiveBondCommission } from "../../data/storyQuests";
@@ -67,7 +68,7 @@ export const NeedChip: React.FC<{
       )}
       {showName && <span className="min-w-0 truncate font-medium text-ink-2">{label}</span>}
       <span className="shrink-0">
-        {stones ? need.toLocaleString() : `${Math.min(have, 99999).toLocaleString()}/${need.toLocaleString()}`}
+        {stones ? formatNum(need) : `${formatNum(have)}/${formatNum(need)}`}
       </span>
     </span>
   );

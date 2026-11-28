@@ -1,4 +1,5 @@
 import React from "react";
+import { formatNum } from "../utils/formatNum";
 import { realmStageLabel } from "../data/cultivation/names";
 import { Shirt, Hammer } from "lucide-react";
 import { getProtagonistPortraitUrl } from "../data/gameData";
@@ -114,7 +115,7 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({
               <span className="shrink-0 text-[11px] text-[#5c5243]">
                 Power{" "}
                 <span className="font-mono font-semibold tabular-nums text-[#221d18]">
-                  {playerPower.toLocaleString()}
+                  {formatNum(playerPower)}
                 </span>
               </span>
             </div>
@@ -126,7 +127,7 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({
                 />
               </div>
               <span className="shrink-0 font-mono text-[10.5px] tabular-nums text-[#5c5243]">
-                {displayQi.toLocaleString()}/{realm.maxQi.toLocaleString()} Qi (+
+                {formatNum(displayQi)}/{formatNum(realm.maxQi)} Qi (+
                 {qiPerSec.toFixed(1)}/s)
               </span>
             </div>
@@ -187,13 +188,13 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({
           <div>
             <p className="text-[11px] text-[#5c5243]">Combat Power</p>
             <p className="font-mono text-sm font-semibold tabular-nums text-[#221d18]">
-              {playerPower.toLocaleString()}
+              {formatNum(playerPower)}
             </p>
           </div>
           <div>
             <p className="text-[11px] text-[#5c5243]">Spirit Stones</p>
             <p className="font-mono text-base font-semibold tabular-nums text-[#a46a10]">
-              {displayStones.toLocaleString()}
+              {formatNum(displayStones)}
               {stonesPerSec > 0 && (
                 <span className="ml-1 text-[11px] font-normal text-[#1b7a58]">
                   +{stonesPerSec.toFixed(1)}/s
@@ -234,7 +235,7 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({
             </span>
           </span>
           <span className="font-mono font-medium tabular-nums text-[#221d18]">
-            {displayQi.toLocaleString()} / {realm.maxQi.toLocaleString()}
+            {formatNum(displayQi)} / {formatNum(realm.maxQi)}
           </span>
         </div>
         <div className="dao-progress-track h-2.5 w-full overflow-hidden rounded-full">

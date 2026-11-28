@@ -1,4 +1,5 @@
 import React from "react";
+import { formatNum } from "../../utils/formatNum";
 import type { GameState } from "../../types/game";
 import { EXPEDITIONS } from "../../data/expeditions";
 import { RESOURCES, FORGE_RECIPES } from "../../data/craftingData";
@@ -56,7 +57,7 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
             {Object.entries(ex.report.loot).map(([k, n]) => (
               <span key={k} className="inline-flex items-center gap-1 rounded-full bg-paper-4 px-2 py-0.5 text-[11.5px] font-semibold text-ink-2">
                 <ItemIcon kind="resource" itemKey={k} size={18} />
-                {RESOURCES[k as keyof typeof RESOURCES]?.name ?? k} ×{n}
+                {RESOURCES[k as keyof typeof RESOURCES]?.name ?? k} ×{formatNum(Number(n))}
               </span>
             ))}
           </div>
@@ -167,7 +168,7 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
                     {busy ? "Squad away" : (
                       <>
                         <InkIcon name="stones" size={12} />
-                        {cost.toLocaleString()}
+                        {formatNum(cost)}
                       </>
                     )}
                   </Button>

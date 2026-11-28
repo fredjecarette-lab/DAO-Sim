@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { formatNum } from "../utils/formatNum";
 import { createPortal } from "react-dom";
 import { Check, X } from "lucide-react";
 import { Button, InkIcon, Seal, Stagger, motion } from "./ui";
@@ -390,7 +391,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
                   {prepOwned.map((it) => (
                     <li key={`${it.kind}_${it.key}`} className="flex min-h-[44px] items-center justify-between gap-2 py-1 text-[13px]">
                       <span className="min-w-0 truncate">
-                        {it.name} <span className="text-[#8f8c86]">×{it.have}</span>
+                        {it.name} <span className="text-[#8f8c86]">×{formatNum(it.have)}</span>
                       </span>
                       <button
                         type="button"

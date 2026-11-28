@@ -2,6 +2,7 @@
 // and news, judge a petition beside her, swear a pact, wed her and rule her domain.
 
 import React, { useState } from "react";
+import { formatNum } from "../../utils/formatNum";
 import { sceneText } from "../ui/SceneText";
 import type { GameState, PillKey, ResourceKey } from "../../types/game";
 import type { DomainStage } from "../../types/companionStory";
@@ -126,7 +127,7 @@ export const DomainCourtPanel: React.FC<{
       ...(bondScenes ? [{ label: `Bond scene ${bondScenes}`, met: (her.completedMilestones?.length ?? 0) >= bondScenes }] : []),
       { label: `Affection ${r.affection}`, met: her.affection >= r.affection },
       { label: `Trust ${r.trust}`, met: her.trust >= r.trust },
-      { label: `${r.stones.toLocaleString()} Stones`, met: game.stones >= r.stones },
+      { label: `${formatNum(r.stones)} Stones`, met: game.stones >= r.stones },
       ...Object.entries(r.resources ?? {}).map(([k, n]) => ({
         label: `${n} ${resName(k)}`,
         met: (game.resources[k as ResourceKey] ?? 0) >= (n ?? 0),

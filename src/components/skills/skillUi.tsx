@@ -1,5 +1,6 @@
 // Small shared pieces for the Life Skills screens.
 import React from "react";
+import { formatNum } from "../../utils/formatNum";
 import type { IdleSkillId } from "../../types/game";
 import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import { levelProgress } from "../../data/skills/xp";
@@ -8,9 +9,7 @@ import { Chip, ProgressBar, ArtSeal, Seal, cx } from "../ui";
 import type { SealTone } from "../ui";
 
 export function fmtNum(n: number): string {
-  if (n >= 1e6) return `${(n / 1e6).toFixed(n >= 1e7 ? 0 : 1)}M`;
-  if (n >= 1e4) return `${Math.round(n / 1e3)}k`;
-  return Math.round(n).toLocaleString();
+  return formatNum(Math.round(n));
 }
 
 export function fmtSec(ms: number): string {

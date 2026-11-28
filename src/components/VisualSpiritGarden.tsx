@@ -1,4 +1,5 @@
 import React, { useEffect, useId, useState } from "react";
+import { formatNum } from "../utils/formatNum";
 import { CROPS } from "../data/gameData";
 import { CROP_ORDER, farmingHarvestXp } from "../data/skills/farming";
 import { CropKey, PlotState } from "../types/game";
@@ -367,7 +368,7 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
           meta={
             <span className="inline-flex items-center gap-1">
               <StoneCoin size={14} />
-              {Math.floor(stones).toLocaleString()}
+              {formatNum(Math.floor(stones))}
             </span>
           }
         />

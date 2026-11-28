@@ -1,4 +1,5 @@
 import React, { useRef } from "react";
+import { formatNum } from "../../utils/formatNum";
 import { AnimatePresence, motion } from "motion/react";
 import { useAnimatedNumber } from "../RewardFlyOverlay";
 
@@ -93,7 +94,7 @@ export const Stagger: React.FC<StaggerProps> = ({ as: Tag = "div", className, ch
 export const TickNumber: React.FC<{ value: number; durationMs?: number; format?: (n: number) => string }> = ({
   value,
   durationMs = 450,
-  format = (n) => n.toLocaleString(),
+  format = (n) => formatNum(n),
 }) => {
   const shown = useAnimatedNumber(Math.floor(value), durationMs);
   return <span className="tabular-nums">{format(shown)}</span>;

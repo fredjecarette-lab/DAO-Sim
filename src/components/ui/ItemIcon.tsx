@@ -1,4 +1,5 @@
 import React from "react";
+import { formatNum } from "../../utils/formatNum";
 import { itemRarity } from "../../data/itemRarity";
 import type { GearRarity } from "../../types/game";
 import { artFor } from "../../data/artRegistry";
@@ -161,10 +162,7 @@ export interface ItemIconProps {
  */
 /** A stack count short enough for an icon's corner: 999 · 1.2K · 12K · 1.2M (a long number covered the picture). */
 export function compactCount(n: number): string {
-  if (n < 1000) return String(n);
-  if (n < 10_000) return `${(Math.floor(n / 100) / 10).toString()}K`;
-  if (n < 1_000_000) return `${Math.floor(n / 1000)}K`;
-  return `${(Math.floor(n / 100_000) / 10).toString()}M`;
+  return formatNum(n);
 }
 
 export const ItemIcon: React.FC<ItemIconProps> = ({

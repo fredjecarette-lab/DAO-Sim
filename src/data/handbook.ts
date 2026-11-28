@@ -567,6 +567,7 @@ export const HANDBOOK: HandbookChapter[] = [
         items: [
           "**Story events** (rumours and dispatches): one waits at a time, and at most one arrives by itself each real day; seeking one yourself is always allowed.",
           "**Mandates**: once per real day (Dao Journal › Mandates). Receiving them also moves the **sect day** forward.",
+          "**Where things go.** What happens in the story plays as a full-screen scene (chapters and choices, bond scenes, a companion's tale, her dream, weddings, breakthroughs). Her conversation screen holds only what the two of you say (her talks and moments, gift replies, answering when she seeks you out, Free talk). Everything already lived waits to be looked back on: on her page (Story: bond scenes, tale chapters, her dream and weddings to replay; History: her visits, letters and notes), in the Journal (Messages, the Chronicle) and in the gallery.",
           "**Messages** (Dao Journal › Messages): what arrives quietly instead of popping up. Your court's word after a breakthrough, the notes a woman sends as her dream grows (a realm sovereign's come as letters from her court) and news of something newly open to you. Their count joins the journal's badge. Only story moments, visitors at the gate and a companion seeking you out still pop up.",
           "**Gift quotas** reset when the sect day changes (mandates and breakthroughs advance it), not at midnight.",
           "Conversations every 12 hours; the absorb-stones price and social events each real day.",

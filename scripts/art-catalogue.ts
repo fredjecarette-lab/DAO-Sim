@@ -21,6 +21,7 @@ import { SPIRIT_PETS } from "../src/data/skills/milestones";
 import { WEDDING_LINES } from "../src/data/household";
 import { DOMAIN_COURTS } from "../src/data/domains";
 import { DREAMS } from "../src/data/dreams";
+import { getCompanionPack } from "../src/data/companions";
 import { DISHES } from "../src/data/skills/recipes";
 import { TOOLS } from "../src/data/skills/tools";
 import { MEDITATION_SPOTS, BLESSINGS } from "../src/data/skills/inner";
@@ -87,6 +88,8 @@ export function buildCatalogue(): Record<string, string[]> {
     "figures/companions": roster.map((c) => c.id),
     "figures/gather": FIGURE_GATHER_POSES,
     milestones: uniq(roster.flatMap((c) => getCompanionMilestones(c).map((m) => m.id))),
+    // Her tale's four chapters (components/companions/taleArt.ts): <id>_1…4, 16:9 like the bond scenes.
+    tale: roster.flatMap((c) => (getCompanionPack(c.id)?.bondQuest?.steps ?? []).map((_, i) => `${c.id}_${i + 1}`)),
     joint: uniq(JOINT_SCENES.map((j) => j.id)),
     // A bride's four great moments (docs/gemini-content/WEDDINGS_BRIEF.md): proposal (a realm sovereign's pact),
     // wedding, wedding night, morning after; 4:5 portrait.

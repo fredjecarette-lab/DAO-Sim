@@ -1,3 +1,4 @@
+import { spawnSync } from "node:child_process";
 // Engine tests: save loading, story consequences and mending, epilogue coverage, hunting and
 // offline progress. No browser needed.
 //
@@ -1548,6 +1549,11 @@ test("her dream: every dream is whole, and one plays from telling to the celebra
   installDreams();
   const someId = ids[0];
   assert.ok((REACH_OUTS[someId] ?? []).some((n) => n.priority && n.flag === `dream_${someId}_told`), "her messages follow the dream");
+});
+
+test("the dark theme covers every hard-coded colour class", () => {
+  const r = spawnSync("npx", ["tsx", "scripts/dark-theme.ts", "--check"], { encoding: "utf8" });
+  assert.equal(r.status, 0, `${r.stderr || r.stdout}`.trim());
 });
 
 test("the ending leads to the epilogue", () => {

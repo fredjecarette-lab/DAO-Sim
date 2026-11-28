@@ -12,6 +12,7 @@ import "../src/data/gameData";
 import { MAIN_STORY_CHAPTERS } from "../src/data/mainStory";
 import { createFullCompanionRoster } from "../src/data/companionsRoster";
 import { sceneCompanions } from "../src/components/story/storyShared";
+import { getCompanionPack } from "../src/data/companions";
 import { buildCatalogue, existingArt } from "./art-catalogue";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
@@ -54,6 +55,27 @@ for (const ch of MAIN_STORY_CHAPTERS) {
 }
 const storyCount = cat.story.filter((id) => missing("story", id)).length;
 
+// Part C: her (his) tale, four chapters each.
+const taleRows: string[] = [];
+for (const c of roster) {
+  const steps = getCompanionPack(c.id)?.bondQuest?.steps ?? [];
+  const todo = steps.map((st, i) => ({ st, id: `${c.id}_${i + 1}` })).filter((x) => missing("tale", x.id));
+  if (!todo.length) continue;
+  const ms = [1, 2, 3, 4, 5].map((n) => `milestones/${c.id}_m${n}.webp`).filter((f) => fs.existsSync(path.join(ROOT, "src/art/gemini", f)));
+  const quest = getCompanionPack(c.id)?.bondQuest;
+  taleRows.push(
+    [
+      `### ${c.name}${quest ? `: “${plain(quest.title)}”` : ""}`,
+      `Face, hair and colours: \`${path.basename(c.portraitUrl)}\`${ms.length ? `; bond scenes ${ms.map((f) => `\`${f}\``).join(", ")}` : ""}.`,
+      ...todo.map(
+        ({ st, id }) =>
+          `- \`tale/${id}.webp\` · **${plain(st.title)}**\n  - **What happens:** ${excerpt(st.storyPrompt, 320)}\n  - **How it ends (paint this moment):** ${excerpt(st.completionReply, 320)}`,
+      ),
+    ].join("\n"),
+  );
+}
+const taleCount = cat.tale.filter((id) => missing("tale", id)).length;
+
 // Part B: the crafting poses.
 const POSES: Record<string, string> = {
   cooking_stir: "Spirit cooking: standing at a clay stove on the right, stirring a wok with long chopsticks, sleeves tied back.",
@@ -72,9 +94,9 @@ const poseRows = Object.entries(POSES)
   .filter(([id]) => missing("figures/gather", id))
   .map(([id, d]) => `| \`figures/gather/${id}.webp\` | ${d} |`);
 
-const md = `# Gemini brief: the tale's key moments, and the crafting poses (${storyCount + poseRows.length} pictures)
+const md = `# Gemini brief: the tale's key moments, the companions' tales, and the crafting poses (${storyCount + taleCount + poseRows.length} pictures)
 
-Hello Gemini! Two parts this time. You already have all the game's art: wherever this brief names an earlier
+Hello Gemini! Three parts this time. You already have all the game's art: wherever this brief names an earlier
 picture, please look it up and match it (faces, clothes, colours, style). Send your work back as zips with the
 folder layout under “What to deliver”; batches of any size are welcome.
 
@@ -108,16 +130,28 @@ only the figure and what is in his hands.
 |---|---|
 ${poseRows.join("\n")}
 
+## Part C: each companion's tale (${taleCount})
+Every companion has a personal tale of four chapters. When a chapter is done it plays as a full-screen scene, and
+until now it showed two framed portraits on a stock background. Each chapter now gets **its own CG of that moment**.
+
+- **1920 × 1080 px** (16:9), exactly like their bond scenes in \`milestones/\` (same style; keep the faces as there).
+- Faces and the key action in the **middle band** (the top 10% sits behind the status bar).
+- The companion leads; the Sovereign (as in \`hero/hero_*.webp\`) is often with them, from the side or behind.
+  **Not intimate or revealing** (the tale is their story, not a night scene); the mood follows the text.
+
+${taleRows.join("\n\n")}
+
 ## What to deliver
 \`\`\`
 scenes-batch-N.zip
   story/<beat id>.webp          (Part A)
+  tale/<id>_<1-4>.webp          (Part C)
   figures/gather/<id>.webp      (Part B, transparent)
 \`\`\`
 Use the file names above exactly.
 `;
 fs.writeFileSync(OUT, md);
-console.log(`Wrote ${path.relative(ROOT, OUT)}: ${storyCount} story CGs, ${poseRows.length} poses.`);
+console.log(`Wrote ${path.relative(ROOT, OUT)}: ${storyCount} story CGs, ${taleCount} tale CGs, ${poseRows.length} poses.`);
 
 const zi = process.argv.indexOf("--zip");
 if (zi > 0 && process.argv[zi + 1]) {

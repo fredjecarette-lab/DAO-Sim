@@ -8,9 +8,12 @@
 export const SKILL_TUNING = {
   // --- XP curve -------------------------------------------------------------
   /** XP needed to go from level L to L+1 = round(xpBase * L^xpPower * xpGrowth^L). */
-  xpBase: 55,
-  xpPower: 1.5,
-  xpGrowth: 1.058,
+  // Smoothed (playtest: "I want to reach 99 at one point"): the first levels pace as before (Lv.13 in about
+  // two hours), but each level grows 3.5% instead of 5.8%, so 99 takes ~555 h of gathering at base speed
+  // (~3,960 h before), roughly 200-250 h with tools, hall and mastery: weeks of play per skill, not months.
+  xpBase: 70,
+  xpPower: 1.4,
+  xpGrowth: 1.035,
   maxLevel: 99,
 
   // --- Offline -------------------------------------------------------------

@@ -40,6 +40,8 @@ import { getArrivalScene } from "../../data/guidedDialogue";
 import { JourneyPanel } from "./JourneyPanel";
 import { DreamPanel } from "./DreamPanel";
 import { WEDDING_BOND_SCENES, domainStage, getDomainCourtByCompanion } from "../../data/domains";
+import { HALL_SIGNATURE_COMPANIONS, getCompanionHallFit } from "../../data/sectBuildings";
+import { BUILDINGS } from "../../data/gameData";
 import { dreamNeed, dreamProgress, dreamReady, getDream } from "../../game/dreams";
 import { hasMetCompanion } from "../../data/companions/costars";
 import { knownTastes } from "../../game/giftKnowledge";
@@ -279,6 +281,26 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
   const tab = !showGearTab && p.tab === "gear" ? "stats" : p.tab;
   const tabIndex = tabs.findIndex((t) => t.id === tab);
 
+  // Her best sect hall at a glance (the header line), e.g. "Alchemy Hall S".
+  const bestHall = (() => {
+    if (!c.recruited || c.staysInDomain) return null;
+    const fits = BUILDINGS.map((b) => ({ b, tier: getCompanionHallFit(c, b.id).tier }));
+    const top = fits.find((x) => x.tier === "S") ?? fits.find((x) => x.tier === "A");
+    const SHORT: Record<string, string> = {
+      spirit_vein: "Spirit Vein",
+      herb_terrace: "Herb Terrace",
+      alchemy_hall: "Alchemy Hall",
+      scripture_tower: "Scripture Tower",
+      martial_arena: "Martial Arena",
+      jade_pavilion: "Inner Pavilion",
+      shadow_hall: "Shadow Hall",
+      grand_gate: "Mountain Gate",
+      artifact_forge: "Forge",
+      talisman_pavilion: "Talisman Workshop",
+      spirit_kitchen: "Spirit Kitchen",
+    };
+    return top ? `${SHORT[top.b.id] ?? top.b.name} ${top.tier}` : null;
+  })();
   const pinned = (gameState.innerCircle ?? []).includes(c.id);
   const circleFull = (gameState.innerCircle ?? []).length >= INNER_CIRCLE_MAX;
   const pack = getCompanionPack(c.id);
@@ -330,6 +352,35 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
     </Panel>
   ) : (
     <div className="space-y-4">
+      {/* Which sect halls she suits as Hall Master (playtest: it was only visible inside each hall). */}
+      {c.recruited && !c.staysInDomain && (() => {
+        const fits = BUILDINGS.map((b) => ({ b, tier: getCompanionHallFit(c, b.id).tier, title: HALL_SIGNATURE_COMPANIONS[b.id]?.title }))
+          .filter((x) => x.tier !== "B")
+          .sort((a, b) => (a.tier === b.tier ? 0 : a.tier === "S" ? -1 : 1));
+        const now = Object.entries(gameState.buildingMasters ?? {}).find(([, slot]) => slot?.companionId === c.id)?.[0];
+        const nowName = now ? BUILDINGS.find((b) => b.id === now)?.name : undefined;
+        return (
+          <Panel>
+            <ScrollHeader title="In the sect" meta={nowName ? `Oversees ${nowName}` : undefined} />
+            {fits.length ? (
+              <ul className="space-y-1">
+                {fits.map((x) => (
+                  <li key={x.b.id} className="flex items-center gap-2 text-[12.5px]">
+                    <span className={cx("grid h-6 w-6 shrink-0 place-items-center rounded font-heading text-[12px] font-bold", x.tier === "S" ? "bg-gold/25 text-[#8a6418]" : "bg-jade/15 text-jade")}>
+                      {x.tier}
+                    </span>
+                    <span className="min-w-0 flex-1 font-semibold text-ink">{x.b.name}</span>
+                    {x.tier === "S" && x.title && <span className="shrink-0 text-[11px] italic text-ink-3">{x.title}</span>}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-[12.5px] text-ink-3">{c.name} works any hall steadily, with no special gift for one.</p>
+            )}
+            <p className="mt-2 text-[11px] leading-snug text-ink-3">S: born for it (+55% as Hall Master) · A: good at it (+25%). Assign {c.gender === "male" ? "him" : "her"} in the hall itself.</p>
+          </Panel>
+        );
+      })()}
       <Panel>
         <ScrollHeader title="Bond" />
         {c.gender === "male" && (
@@ -1034,6 +1085,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
             <p className="mt-1 line-clamp-2 text-[12.5px] font-semibold leading-snug text-gold">{c.title}</p>
             <p className="mt-0.5 text-[11.5px] leading-snug text-ink-3">
               Lv.{c.level} · {c.combatRole}
+              {bestHall ? <span className="font-semibold text-[#8a6418]"> · {bestHall}</span> : null}
               {c.formalRank ? <span className="font-semibold text-jade"> · {c.formalRank}</span> : null}
             </p>
             <div className="mt-2 flex items-center gap-1.5">

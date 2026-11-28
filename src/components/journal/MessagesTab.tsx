@@ -1,12 +1,13 @@
 // Journal › Messages (game/inbox.ts): what arrives quietly instead of popping up. The court's word after a
 // breakthrough, her dream's notes and a sovereign's letters from court, and the cards about something newly
 // unlocked. Opening the tab marks everything read; what was new when you came in stays marked for this visit.
+// What has been read leaves on its own after a while (game/inbox.ts INBOX_KEEP), or at once with Clear read.
 import React, { useEffect, useState } from "react";
 import type { GameState } from "../../types/game";
 import { EmptyState, Panel, ScrollHeader, Button, Seal, cx } from "../ui";
 import { sceneText } from "../ui/SceneText";
 import { personalize } from "../../game/playerName";
-import { DISCOVERIES, type Discovery } from "../../data/discoveries";
+import { DISCOVERIES } from "../../data/discoveries";
 import { Portrait } from "../companions/shared";
 
 const when = (t: number) => new Date(t).toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" });
@@ -15,9 +16,8 @@ export const MessagesTab: React.FC<{
   game: GameState;
   onMarkRead: () => void;
   onOpenCompanionPage?: (companionId: string) => void;
-  onOpenWord: () => void;
-  onOpenDiscovery: (d: Discovery) => void;
-}> = ({ game, onMarkRead, onOpenCompanionPage, onOpenWord, onOpenDiscovery }) => {
+  onClearRead: () => void;
+}> = ({ game, onMarkRead, onOpenCompanionPage, onClearRead }) => {
   // What was unread when the tab opened stays highlighted while you read.
   const [fresh] = useState(() => new Set((game.inbox ?? []).filter((m) => !m.read).map((m) => m.id)));
   const [wordFresh] = useState(() => Boolean(game.companionWord && !game.companionWord.seen));
@@ -53,20 +53,37 @@ export const MessagesTab: React.FC<{
               : "victory over the guardian"}
             .
           </p>
-          <div className="mt-2 flex -space-x-2">
-            {word.notes.slice(0, 6).map((n) => {
+          {/* What each of them wrote, right here (it is only a message: no button to open it). */}
+          <ul className="mt-2 divide-y divide-[color:var(--hairline)]">
+            {word.notes.map((n) => {
               const c = byId(n.companionId);
-              return c ? <Portrait key={n.companionId} c={c} src={c.portraitUrl} alt={c.name} className="h-9 w-9 rounded-full border-2 border-paper-2" /> : null;
+              return (
+                <li key={n.companionId} className="flex gap-2.5 py-2">
+                  {c && <Portrait c={c} src={c.portraitUrl} alt={c.name} className="h-9 w-9 shrink-0 rounded-full" />}
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[12.5px] font-bold text-ink">{c?.name ?? ""}</p>
+                    <p className="text-[13px] leading-relaxed text-ink-2">{sceneText(personalize(n.text), "text-ink-3")}</p>
+                    {n.thought && <p className="mt-0.5 text-[12px] italic text-[#6a4a8a]">{personalize(n.thought)}</p>}
+                  </div>
+                </li>
+              );
             })}
-          </div>
-          <Button variant="gold" size="sm" block className="mt-2.5" onClick={onOpenWord}>
-            Read what they wrote
-          </Button>
+          </ul>
         </Panel>
       )}
 
       <Panel>
-        <ScrollHeader title="Messages" meta={`${items.length}`} />
+        <ScrollHeader
+          title="Messages"
+          meta={`${items.length}`}
+          right={
+            items.some((m) => m.read || !fresh.has(m.id)) || (word && !wordFresh) ? (
+              <Button variant="quiet" size="sm" onClick={onClearRead}>
+                Clear read
+              </Button>
+            ) : undefined
+          }
+        />
         <ul className="divide-y divide-[color:var(--hairline)]">
           {items.map((m) => {
             const c = byId(m.companionId);
@@ -96,11 +113,6 @@ export const MessagesTab: React.FC<{
                   {c && onOpenCompanionPage && (
                     <Button variant="quiet" size="sm" className="-ml-2 mt-0.5" onClick={() => onOpenCompanionPage(c.id)}>
                       Go to {c.gender === "male" ? "him" : "her"}
-                    </Button>
-                  )}
-                  {d && (
-                    <Button variant="quiet" size="sm" className="-ml-2 mt-0.5" onClick={() => onOpenDiscovery(d)}>
-                      {d.cta?.label ?? "Read more"}
                     </Button>
                   )}
                 </div>

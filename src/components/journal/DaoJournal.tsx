@@ -7,7 +7,6 @@ import { getJournalCounts } from "../shell/nextStep";
 import { DaoPathTab } from "./DaoPathTab";
 import { MandatesTab } from "./MandatesTab";
 import { MessagesTab } from "./MessagesTab";
-import type { Discovery } from "../../data/discoveries";
 
 // The Bestiary, the Collection and the Lore live in the Archive Pavilion in the Sect (one home each).
 export type JournalTab = "path" | "messages" | "mandates" | "unlocks" | "chronicle";
@@ -34,8 +33,7 @@ interface DaoJournalProps {
   onJump: (tab: JumpTarget, sub?: string) => void;
   /** Journal › Messages. */
   onMarkMessagesRead: () => void;
-  onOpenWord: () => void;
-  onOpenDiscovery: (d: Discovery) => void;
+  onClearReadMessages: () => void;
 }
 
 /** The Dao Journal: story, mandates, unlocks and the chronicle (the Bestiary, Collection and Lore are in the Archive Pavilion). */
@@ -59,8 +57,7 @@ export const DaoJournal: React.FC<DaoJournalProps> = ({
   onOpenSamsara,
   onJump,
   onMarkMessagesRead,
-  onOpenWord,
-  onOpenDiscovery,
+  onClearReadMessages,
 }) => {
   const bodyRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
@@ -116,8 +113,7 @@ export const DaoJournal: React.FC<DaoJournalProps> = ({
           game={game}
           onMarkRead={onMarkMessagesRead}
           onOpenCompanionPage={onOpenCompanionPage}
-          onOpenWord={onOpenWord}
-          onOpenDiscovery={onOpenDiscovery}
+          onClearRead={onClearReadMessages}
         />
       )}
       {tab === "mandates" && (

@@ -34,8 +34,8 @@ import { SettingsModal } from "./components/SettingsModal";
 import { rerollGear, upgradeGear } from "./game/reforge";
 import { pickFresh, remember } from "./game/freshPick";
 import { queueReactions, shareCloseness, spendTime } from "./game/livingTogether";
-import { SOCIAL_PACING, canAutoWhisper, canMessage, canRumor, countSocial } from "./game/socialClock";
-import { encounterFits, getArrivalScene } from "./data/guidedDialogue";
+import { SOCIAL_PACING, canAutoWhisper, canMessage, canRumor, countSocial, talkedRecently } from "./game/socialClock";
+import { encounterFits, getArrivalScene, nextAuthoredTalk } from "./data/guidedDialogue";
 import { fundVenture } from "./game/patronage";
 import { SamsaraModal } from "./components/SamsaraModal";
 import { RewardFlyOverlay, setLootCountResolver, useAnimatedNumber } from "./components/RewardFlyOverlay";
@@ -3582,8 +3582,14 @@ export default function App() {
         },
       };
     });
-    if (go) openCompanionChat(v.companionId);
+    if (!go) return;
+    // Go where something waits (playtest: "Go to her" opened a chat with nothing new in it): a talk that is
+    // ready opens her conversation; otherwise her page, Story first (her tale, dream and bond scenes).
+    if (visitTalkReady) openCompanionChat(v.companionId);
+    else handleActionJump("companions", `quest:${v.companionId}`);
   };
+  const visitComp = game.pendingVisit ? game.companions.find((c) => c.id === game.pendingVisit!.companionId) ?? null : null;
+  const visitTalkReady = Boolean(visitComp && nextAuthoredTalk(visitComp, game) && !talkedRecently(game, visitComp.id));
 
   const activeDialogueCompanion =
     game.companions.find((c) => c.id === activeChatId) ?? null;
@@ -4453,7 +4459,8 @@ export default function App() {
       />
       <VisitCard
         visit={!somethingOpen && !discovery && !wordShown && game.tutorial?.status !== "active" ? game.pendingVisit ?? null : null}
-        companion={game.pendingVisit ? game.companions.find((c) => c.id === game.pendingVisit!.companionId) ?? null : null}
+        companion={visitComp}
+        talkReady={visitTalkReady}
         onLater={() => answerVisit(false)}
         onGo={() => answerVisit(true)}
       />

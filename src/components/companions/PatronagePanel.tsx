@@ -5,7 +5,8 @@ import React, { useState } from "react";
 import type { Companion, GameState } from "../../types/game";
 import { PATRONAGE_RULES, canSponsor, nextPatronageCost, patronageTier, ventureFor } from "../../game/patronage";
 import { Prose } from "../journal/FateLedger";
-import { Button, Panel, ScrollHeader, Sheet, cx } from "../ui";
+import { Button, Panel, ScrollHeader, cx } from "../ui";
+import { WeddingFrame } from "./WeddingPages";
 
 const fmt = (v: number) => (v >= 1e6 ? `${(v / 1e6).toFixed(1)}M` : `${Math.round(v / 1000)}K`);
 
@@ -23,7 +24,7 @@ export const PatronagePanel: React.FC<{ c: Companion; game: GameState; onFund: (
   };
   return (
     <Panel>
-      <ScrollHeader title="Patronage" meta={`${tier}/3 funded`} />
+      <ScrollHeader title={`${c.gender === "male" ? "His" : "Her"} venture`} meta={`${tier}/3 funded`} />
       <div className="font-heading text-[16px] leading-snug text-ink">{v.name}</div>
       <Prose text={v.pitch} className="mt-1" />
       <ol className="mt-2.5 space-y-1.5">
@@ -69,14 +70,14 @@ export const PatronagePanel: React.FC<{ c: Companion; game: GameState; onFund: (
           )}
         </>
       )}
-      <Sheet open={scene !== null} onClose={() => setScene(null)} title={scene !== null ? v.tiers[scene].title : ""} subtitle={v.name}>
-        {scene !== null && (
-          <>
-            <Prose text={v.tiers[scene].scene} />
-            <p className="mt-3 text-[12px] font-semibold text-jade">{v.tiers[scene].effectText} · for the rest of this life</p>
-          </>
-        )}
-      </Sheet>
+      {/* Each funded tier plays as a full-screen scene (a story moment, like her tale and dream). */}
+      {scene !== null && (
+        <WeddingFrame c={c} stage="proposal" art={c.portraitUrl} glyph="業" title={v.tiers[scene].title} onClose={() => setScene(null)}>
+          <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.1em] text-gold">{v.name}</p>
+          <Prose text={v.tiers[scene].scene} />
+          <p className="mt-3 text-[12px] font-semibold text-jade">{v.tiers[scene].effectText} · for the rest of this life</p>
+        </WeddingFrame>
+      )}
     </Panel>
   );
 };

@@ -494,7 +494,7 @@ export const HANDBOOK: HandbookChapter[] = [
         heading: "Your Inner Circle, visits and notes",
         items: [
           "**Pin** up to five companions to your **Inner Circle** (the heart button on her page). They come first: most spontaneous visits and notes come from them, and only they raise a badge. Everyone else stays content and still writes now and then, into their history.",
-          "When a companion **seeks you out**, her visit arrives as its own card. “Later” or “Go to her”: either way it is kept in her history.",
+          "When a companion **seeks you out**, her visit arrives as its own card. “Later”, or go to her: “Talk with her” when a talk is ready, otherwise “Go to her” opens her page on Story. Either way the visit is kept in her history.",
           "After big moments (a breakthrough, a failed one, coming home after days away, a guardian beaten) one to three companions write to you, each at most once a day. These notes arrive as their own pop-up with her portrait, then wait on the Cultivate dashboard until you put them away; the chat is kept for talks you answer.",
         ],
       },

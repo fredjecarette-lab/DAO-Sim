@@ -40,6 +40,17 @@ const GATHER: Record<string, string> = {
   fishing_reel: "Spirit fishing: leaning back, the rod bent, pulling something in from the right.",
   hunting_set: "Beast trapping: crouched low, setting a snare on the ground to the right, looking around warily.",
   hunting_wait: "Beast trapping: half hidden behind a tuft of grass, watching to the right, a coil of rope in hand.",
+  cooking_stir: "Spirit cooking: standing at a clay stove on the right, stirring a wok with long chopsticks, sleeves tied back.",
+  cooking_toss: "Spirit cooking: tossing the wok, the pan lifted and tilted up to the right (the food itself is drawn by the game).",
+  alchemy_channel: "Alchemy: standing before a cauldron on the right, the right palm held out towards it streaming qi (a soft glow at the palm), left hand behind the back.",
+  alchemy_tend: "Alchemy: leaning in to the cauldron on the right, lifting its lid a crack with one hand and peering in, the other hand fanning the fire.",
+  forging_raise: "Forging: a smith's hammer raised high over the right shoulder, tongs in the left hand holding something on an anvil to the right.",
+  forging_strike: "Forging: the hammer brought down onto the anvil to the right, the body leaning into the blow.",
+  scribing_dip: "Talisman scribing: seated at a low desk on the right, dipping a brush into vermilion ink, the left hand holding back the sleeve.",
+  scribing_write: "Talisman scribing: seated, the brush laying a stroke on a talisman paper on the desk to the right, absorbed.",
+  tempering_stance: "Body tempering: a deep horse stance, fists at the hips, breathing out, sweat and resolve.",
+  tempering_strike: "Body tempering: a palm strike or punch thrust forward to the right from the stance, the robe snapping.",
+  farming_tend: "Spirit farming: crouched by a herb bed on the right, a watering gourd tilted over the plants, sleeves rolled up, a contented look.",
 };
 
 const roster = createFullCompanionRoster();
@@ -54,7 +65,7 @@ const compRows = roster
 const gatherRows = FIGURE_GATHER_POSES.filter((id) => missing("figures/gather", id)).map((id) => [`\`figures/gather/${id}.webp\``, GATHER[id] ?? id]);
 const count = heroRows.length + compRows.length + gatherRows.length;
 
-const md = `# Gemini brief: cut-out figures for the hunting and gathering scenes
+const md = `# Gemini brief: cut-out figures for the hunting, gathering and crafting scenes
 
 Hello Gemini! This is a standalone brief: everything you need is in this zip. Please send your work back as
 zips with the folder layout under “What to deliver”. There are **${count} pictures**; they can come over several

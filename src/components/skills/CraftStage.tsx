@@ -25,6 +25,17 @@ import "./gatherStage.css";
 import "./craftStage.css";
 import { GOLD } from "./gatherArt";
 import { Grain } from "./grain";
+import { artFor } from "../../data/artRegistry";
+
+/** Gemini's cut-out poses at each station (figures/gather/<id>): the wind-up and the action, swapped on every
+ *  beat as in the gathering scene. Until they are painted, your portrait stands in its vignette. */
+const CRAFT_POSES: Partial<Record<JobStation, [string, string]>> = {
+  cooking: ["cooking_stir", "cooking_toss"],
+  alchemy: ["alchemy_channel", "alchemy_tend"],
+  forge: ["forging_raise", "forging_strike"],
+  scribe: ["scribing_dip", "scribing_write"],
+  tempering: ["tempering_stance", "tempering_strike"],
+};
 
 export const SCENE_STATIONS: JobStation[] = ["cooking", "alchemy", "forge", "scribe", "tempering"];
 
@@ -400,6 +411,8 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
   const fx = useRef<HTMLDivElement>(null);
   const hero = useRef<HTMLDivElement>(null);
   const tool = useRef<HTMLDivElement>(null);
+  const poseRefA = useRef<HTMLImageElement>(null);
+  const poseRefB = useRef<HTMLImageElement>(null);
   const spot = useRef<HTMLDivElement>(null);
   const wok = useRef<SVGGElement | null>(null);
   const food = useRef<(SVGGElement | null)[]>([]);
@@ -425,6 +438,11 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
   const beat = (k: number) => {
     const w = world.current;
     if (!w) return;
+    // The painted poses: the action pose shows through the middle of the beat.
+    if (poseRefA.current && poseRefB.current && !reduced) {
+      play(poseRefB.current, [{ opacity: 0 }, { opacity: 0, offset: 0.25 }, { opacity: 1, offset: 0.32 }, { opacity: 1, offset: 0.75 }, { opacity: 0, offset: 0.82 }], { duration: 1000 });
+      play(poseRefA.current, [{ opacity: 1 }, { opacity: 1, offset: 0.25 }, { opacity: 0, offset: 0.32 }, { opacity: 0, offset: 0.75 }, { opacity: 1, offset: 0.82 }], { duration: 1000 });
+    }
     const sp = boxIn(spot.current, w);
     if (station === "cooking") {
       if (!reduced) {
@@ -585,7 +603,11 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [station]);
 
-  const handTool = station === "forge" ? HAMMER : station === "scribe" ? BRUSH : null;
+  const poseIds = CRAFT_POSES[station];
+  const poseA = poseIds ? artFor("figures/gather", poseIds[0]) : undefined;
+  const poseB = poseIds ? artFor("figures/gather", poseIds[1]) : undefined;
+  // The painted poses hold their own hammer and brush.
+  const handTool = poseA ? null : station === "forge" ? HAMMER : station === "scribe" ? BRUSH : null;
   const SPOT: Record<string, React.CSSProperties> = {
     cooking: { right: "10%", bottom: 6, width: 126, height: 106 },
     alchemy: { right: "12%", bottom: 6, width: 116, height: 108 },
@@ -637,16 +659,24 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
           <div className="hs-shadow" style={{ width: 70 }} />
           <div ref={hero} style={{ transformOrigin: "50% 100%" }}>
             <div className="hs-idle">
-              <div className="hs-vignette relative" style={{ width: 80, height: 112 }}>
-                {heroPortrait ? (
-                  <img src={heroPortrait} alt="" decoding="async" className="h-full w-full object-cover" />
-                ) : (
-                  <div className="grid h-full w-full place-items-center">
-                    <Seal glyph="主" tone="vermilion" size={38} />
-                  </div>
-                )}
-                {station === "tempering" && <div ref={(el) => void (temper.current.aura = el)} className="tm-aura absolute inset-0" />}
-              </div>
+              {poseA ? (
+                <div className="relative" style={{ height: 124, width: 124 * 0.8 }}>
+                  <img ref={poseRefA} src={poseA} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom" />
+                  {poseB && <img ref={poseRefB} src={poseB} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom opacity-0" />}
+                  {station === "tempering" && <div ref={(el) => void (temper.current.aura = el)} className="tm-aura absolute inset-0" />}
+                </div>
+              ) : (
+                <div className="hs-vignette relative" style={{ width: 80, height: 112 }}>
+                  {heroPortrait ? (
+                    <img src={heroPortrait} alt="" decoding="async" className="h-full w-full object-cover" />
+                  ) : (
+                    <div className="grid h-full w-full place-items-center">
+                      <Seal glyph="主" tone="vermilion" size={38} />
+                    </div>
+                  )}
+                  {station === "tempering" && <div ref={(el) => void (temper.current.aura = el)} className="tm-aura absolute inset-0" />}
+                </div>
+              )}
             </div>
           </div>
           {handTool && (

@@ -51,6 +51,11 @@ export const FIGURE_HERO_POSES = ["ready", "walk", "hurt", "blade_strike", "flyi
 export const FIGURE_GATHER_POSES = [
   "mining_raise", "mining_strike", "logging_raise", "logging_strike", "foraging_reach", "foraging_gather",
   "fishing_cast", "fishing_reel", "hunting_set", "hunting_wait",
+  // The crafting scenes (components/skills/CraftStage.tsx): wind-up and the action at each station.
+  "cooking_stir", "cooking_toss", "alchemy_channel", "alchemy_tend", "forging_raise", "forging_strike",
+  "scribing_dip", "scribing_write", "tempering_stance", "tempering_strike",
+  // The Herb Terrace (components/sect/GardenStage.tsx) when you tend the beds yourself.
+  "farming_tend",
 ];
 export const WARDROBE_STANCES = ["sovereign", "blade", "ascend", "tea", "ease"];
 

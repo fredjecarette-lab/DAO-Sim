@@ -1,0 +1,114 @@
+// Journal › Messages (game/inbox.ts): what arrives quietly instead of popping up. The court's word after a
+// breakthrough, her dream's notes and a sovereign's letters from court, and the cards about something newly
+// unlocked. Opening the tab marks everything read; what was new when you came in stays marked for this visit.
+import React, { useEffect, useState } from "react";
+import type { GameState } from "../../types/game";
+import { EmptyState, Panel, ScrollHeader, Button, Seal, cx } from "../ui";
+import { sceneText } from "../ui/SceneText";
+import { personalize } from "../../game/playerName";
+import { DISCOVERIES, type Discovery } from "../../data/discoveries";
+import { Portrait } from "../companions/shared";
+
+const when = (t: number) => new Date(t).toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" });
+
+export const MessagesTab: React.FC<{
+  game: GameState;
+  onMarkRead: () => void;
+  onOpenCompanionPage?: (companionId: string) => void;
+  onOpenWord: () => void;
+  onOpenDiscovery: (d: Discovery) => void;
+}> = ({ game, onMarkRead, onOpenCompanionPage, onOpenWord, onOpenDiscovery }) => {
+  // What was unread when the tab opened stays highlighted while you read.
+  const [fresh] = useState(() => new Set((game.inbox ?? []).filter((m) => !m.read).map((m) => m.id)));
+  const [wordFresh] = useState(() => Boolean(game.companionWord && !game.companionWord.seen));
+  useEffect(() => {
+    onMarkRead();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const byId = (id?: string) => game.companions.find((c) => c.id === id);
+  const items = game.inbox ?? [];
+  const word = game.companionWord;
+
+  if (!items.length && !word) {
+    return (
+      <Panel>
+        <EmptyState glyph="信" title="No messages" body="Notes from the women of your court, letters from distant realms and news of what opens to you will wait here." />
+      </Panel>
+    );
+  }
+
+  return (
+    <div className="space-y-4">
+      {word && (
+        <Panel className={cx(wordFresh && "border-l-4 border-vermilion")}>
+          <ScrollHeader title="Your court's word" meta={when(word.at)} />
+          <p className="text-[12.5px] leading-relaxed text-ink-2">
+            {word.notes.length} {word.notes.length === 1 ? "companion wrote" : "companions wrote"} to you after your{" "}
+            {word.event === "breakthrough"
+              ? `breakthrough to ${word.realm}`
+              : word.event === "breakthroughFailed"
+              ? "attempt at a breakthrough"
+              : word.event === "welcomeBack"
+              ? "return"
+              : "victory over the guardian"}
+            .
+          </p>
+          <div className="mt-2 flex -space-x-2">
+            {word.notes.slice(0, 6).map((n) => {
+              const c = byId(n.companionId);
+              return c ? <Portrait key={n.companionId} c={c} src={c.portraitUrl} alt={c.name} className="h-9 w-9 rounded-full border-2 border-paper-2" /> : null;
+            })}
+          </div>
+          <Button variant="gold" size="sm" block className="mt-2.5" onClick={onOpenWord}>
+            Read what they wrote
+          </Button>
+        </Panel>
+      )}
+
+      <Panel>
+        <ScrollHeader title="Messages" meta={`${items.length}`} />
+        <ul className="divide-y divide-[color:var(--hairline)]">
+          {items.map((m) => {
+            const c = byId(m.companionId);
+            const d = m.discoveryId ? DISCOVERIES.find((x) => x.id === m.discoveryId) : undefined;
+            const isNew = fresh.has(m.id);
+            return (
+              <li key={m.id} className={cx("flex gap-2.5 py-2.5", isNew && "-mx-2 rounded-md bg-vermilion/5 px-2")}>
+                {c ? (
+                  <Portrait c={c} src={c.portraitUrl} alt={c.name} className="h-11 w-11 shrink-0 rounded-full" />
+                ) : (
+                  <Seal glyph={d?.glyph ?? "新"} tone={d?.tone ?? "gold"} size={40} />
+                )}
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-baseline gap-2">
+                    <p className="min-w-0 flex-1 truncate text-[13px] font-bold text-ink">
+                      {c ? c.name : d?.title ?? "Something new"}
+                      {isNew && <span className="ml-1.5 text-[10px] font-bold uppercase tracking-wide text-vermilion">New</span>}
+                    </p>
+                    <span className="shrink-0 text-[11px] text-ink-3">{when(m.at)}</span>
+                  </div>
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-gold">
+                    {m.kind === "letter" ? "A letter from her court" : m.kind === "note" ? "A note" : "Newly open to you"}
+                  </p>
+                  {m.text && <p className="mt-0.5 text-[13px] leading-relaxed text-ink-2">{sceneText(personalize(m.text), "text-ink-3")}</p>}
+                  {!m.text && d && <p className="mt-0.5 text-[13px] leading-relaxed text-ink-2">{d.body}</p>}
+                  {m.thought && <p className="mt-1 text-[12px] italic text-[#6a4a8a]">{personalize(m.thought)}</p>}
+                  {c && onOpenCompanionPage && (
+                    <Button variant="quiet" size="sm" className="-ml-2 mt-0.5" onClick={() => onOpenCompanionPage(c.id)}>
+                      Go to {c.gender === "male" ? "him" : "her"}
+                    </Button>
+                  )}
+                  {d && (
+                    <Button variant="quiet" size="sm" className="-ml-2 mt-0.5" onClick={() => onOpenDiscovery(d)}>
+                      {d.cta?.label ?? "Read more"}
+                    </Button>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </Panel>
+    </div>
+  );
+};

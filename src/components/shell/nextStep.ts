@@ -1,6 +1,7 @@
 // "What should I do next?" — one prioritised suggestion for the Next-step slip,
 // plus the Journal badge count. (Priority logic carried over from the old
 // ActionCompassStrip chip row.)
+import { unreadMessages } from "../../game/inbox";
 import {
   BUILDINGS,
   REALMS,
@@ -52,7 +53,9 @@ export function getJournalCounts(game: GameState) {
   const story = status?.met ? 1 : 0;
   const mandates = game.dailyQuests.filter((q) => !q.claimed && q.progress >= q.target).length;
   const dispatches = game.pendingDispatches?.length ?? 0;
-  return { story, mandates, dispatches, total: story + mandates + dispatches };
+  // Journal › Messages (game/inbox.ts): what used to pop up by itself.
+  const messages = unreadMessages(game);
+  return { story, mandates, dispatches, messages, total: story + mandates + dispatches + messages };
 }
 
 /** Where a story goal is worked on. */

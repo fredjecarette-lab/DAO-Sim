@@ -2,6 +2,7 @@
 // the level-99 Dao Seal of Mastery, and the skill's spirit pet.
 
 import { ZONES } from "../../data/martial/zones";
+import { formatNum } from "../../utils/formatNum";
 import { LINE_FORGING_LEVEL } from "../../data/martial/gearLines";
 import React from "react";
 import { MASTERY, masteryLabel } from "../../data/skills/mastery";
@@ -90,7 +91,7 @@ export const MilestonesList: React.FC<{ game: GameState; skill: IdleSkillId }> =
                   ))}
                   {reward && (
                     <div className="font-semibold text-gold">
-                      +{reward.stones.toLocaleString()} Stones{reward.insight ? ` · +${reward.insight} Insight` : ""}
+                      +{formatNum(reward.stones)} Stones{reward.insight ? ` · +${reward.insight} Insight` : ""}
                     </div>
                   )}
                   {l === SKILL_TUNING.maxLevel && <div className="font-semibold text-vermilion">Dao Seal of Mastery</div>}

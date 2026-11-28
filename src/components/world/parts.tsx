@@ -1,4 +1,5 @@
 import React from "react";
+import { formatNum } from "../../utils/formatNum";
 import type { CostLine } from "../../data/sectBuildings";
 import { DaoImg } from "../DaoImg";
 import { InkIcon, ItemIcon, cx } from "../ui";
@@ -10,9 +11,9 @@ export const PowerCheck: React.FC<{ rec: number; yours: number; className?: stri
   const tone = ratio >= 1 ? "text-jade" : ratio >= 0.8 ? "text-gold" : "text-vermilion";
   return (
     <span className={cx("text-[11.5px] tabular-nums text-ink-3", className)}>
-      Rec. <b className="font-semibold text-ink-2">{rec.toLocaleString()}</b>
+      Rec. <b className="font-semibold text-ink-2">{formatNum(rec)}</b>
       <span aria-hidden="true"> · </span>
-      <span className={cx("font-semibold", tone)}>You {yours.toLocaleString()}</span>
+      <span className={cx("font-semibold", tone)}>You {formatNum(yours)}</span>
     </span>
   );
 };
@@ -116,7 +117,7 @@ export const SupplyChips: React.FC<{ lines: CostLine[] }> = ({ lines }) => (
         >
           {icon && <ItemIcon kind={icon.kind} itemKey={icon.key} size={20} className="rounded-full" />}
           <span>{l.label}</span>
-          {Math.min(l.have, 99999).toLocaleString()}/{l.need.toLocaleString()}
+          {formatNum(l.have)}/{formatNum(l.need)}
         </span>
       );
     })}

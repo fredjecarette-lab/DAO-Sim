@@ -2,6 +2,7 @@
 // (proposal → preparations → the court's reactions → your vow → the ceremony, the night, the morning), the
 // consort rite with the Principal's blessing or objection, and a daily moment from the household.
 import React, { useState } from "react";
+import { formatNum } from "../../utils/formatNum";
 import type { Companion, GameState } from "../../types/game";
 import { Button, Panel, ScrollHeader, cx } from "../ui";
 import { sceneText } from "../ui/SceneText";
@@ -122,7 +123,7 @@ export const HouseholdPanel: React.FC<{
             <>
               <p className="mt-1 text-[12.5px] text-ink-2">Prepare the wedding: red silk, lotus for the altar, incense for the hall.</p>
               <div className="mt-2 flex flex-wrap gap-1">
-                <ReqChip label={`${cost.stones.toLocaleString()} Stones`} met={game.stones >= cost.stones} />
+                <ReqChip label={`${formatNum(cost.stones)} Stones`} met={game.stones >= cost.stones} />
                 <ReqChip label={`${cost.lotus} Jade Lotus`} met={(game.herbs.lotus ?? 0) >= cost.lotus} />
                 <ReqChip label={`${cost.incense} Lotus Incense`} met={(game.pills.lotusIncense ?? 0) >= cost.incense} />
               </div>

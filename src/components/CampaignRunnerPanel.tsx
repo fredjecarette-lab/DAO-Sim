@@ -1,4 +1,5 @@
 import React, { useRef } from "react";
+import { formatNum } from "../utils/formatNum";
 import {
   CampaignChoiceOutcome,
   CampaignState,
@@ -41,7 +42,7 @@ export const CampaignPrepCard: React.FC<CampaignPrepCardProps> = ({
   const checks = [
     {
       label: "Power",
-      value: `${playerPower.toLocaleString()} / ${t.recommendedPower.toLocaleString()}`,
+      value: `${formatNum(playerPower)} / ${formatNum(t.recommendedPower)}`,
       ok: report.powerOk,
       tip: "Bring allies, forge gear or temper meridians.",
     },

@@ -4,6 +4,7 @@ import { spawnSync } from "node:child_process";
 //
 //   npm test        (or: npx tsx scripts/test-engine.ts)
 
+import { formatNum } from "../src/utils/formatNum";
 import { huntProfile, fightPreview, idleEndurance, monsterStats, setHuntCompanion } from "../src/game/martialEngine";
 import { HUNT_PERKS, huntPerks } from "../src/data/martial/huntCompanions";
 import assert from "node:assert/strict";
@@ -1581,6 +1582,18 @@ test("Seek Fate draws: three, spent one at a time, one back every few hours", ()
   const back = t0 + FATE_TUNING.regenHours * 3600_000;
   assert.equal(fateCharges(s, back).have, 1);
   assert.equal(fateCharges(s, t0 + 10 * FATE_TUNING.regenHours * 3600_000).have, FATE_TUNING.max, "capped");
+});
+
+test("numbers in the UI: plain under 1,000, compact from there, never rounding up", () => {
+  assert.equal(formatNum(999), "999");
+  assert.equal(formatNum(1000), "1K");
+  assert.equal(formatNum(1234), "1.23K");
+  assert.equal(formatNum(12_560), "12.5K");
+  assert.equal(formatNum(999_999), "999K");
+  assert.equal(formatNum(1_250_000), "1.25M");
+  assert.equal(formatNum(3_100_000_000), "3.1B");
+  assert.equal(formatNum(1200, { fixed: true }), "1.20K");
+  assert.equal(formatNum(-1500), "-1.5K");
 });
 
 // ----------------------------------------------------------------------------- report

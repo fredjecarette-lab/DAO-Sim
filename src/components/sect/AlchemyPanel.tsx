@@ -1,5 +1,6 @@
 // Alchemy Hall › Brew: pill formulas as clean rows (inputs as item icons), detail sheet per pill.
 import React, { useState } from "react";
+import { formatNum } from "../../utils/formatNum";
 import { CROPS, PILLS } from "../../data/gameData";
 import type { ActiveBondCommission } from "../../data/storyQuests";
 import type { CropKey, PillKey, ResourceKey } from "../../types/game";
@@ -92,7 +93,7 @@ export const AlchemyPanel: React.FC<AlchemyPanelProps> = ({
                   <span className="min-w-0 flex-1">
                     <span className="flex items-baseline gap-2">
                       <span className="min-w-0 truncate text-[14px] font-bold leading-tight text-ink">{pill.name}</span>
-                      <span className="shrink-0 text-[11.5px] tabular-nums text-ink-3">×{owned}</span>
+                      <span className="shrink-0 text-[11.5px] tabular-nums text-ink-3">×{formatNum(owned)}</span>
                     </span>
                     <span className="line-clamp-2 block text-[11.5px] leading-snug text-ink-3">{pill.desc}</span>
                     <span className="block text-[11px] font-semibold text-gold">+{pill.xp} Alchemy XP</span>

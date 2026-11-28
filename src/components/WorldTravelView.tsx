@@ -1,4 +1,5 @@
 import { offerableRows } from "./skills/InnerArtsPages";
+import { formatNum } from "../utils/formatNum";
 import { itemSellPrice } from "../game/skillsEngine";
 import type { OfferKind } from "../game/skillsEngine";
 import React, { useEffect, useRef, useState } from "react";
@@ -396,7 +397,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
                       disabled={hasRecipe || game.stones < city.exclusiveRecipeCost}
                       onClick={() => onBuyCityRecipe(city.id)}
                     >
-                      {hasRecipe ? "Learned · craft in the Forge" : `Buy blueprint · ${city.exclusiveRecipeCost.toLocaleString()} ◆`}
+                      {hasRecipe ? "Learned · craft in the Forge" : `Buy blueprint · ${formatNum(city.exclusiveRecipeCost)} ◆`}
                     </Button>
                   </li>
                 )}
@@ -425,7 +426,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
                         ? "Learned · select in Character"
                         : game.realmIndex < cityTech.unlockRealm
                         ? `Needs realm tier ${cityTech.unlockRealm + 1}`
-                        : `Study sutra · ${city.exclusiveTechniqueCost.toLocaleString()} ◆`}
+                        : `Study sutra · ${formatNum(city.exclusiveTechniqueCost)} ◆`}
                     </Button>
                   </li>
                 )}
@@ -829,7 +830,7 @@ const SellPanel: React.FC<{
                 <div className="min-w-0 flex-1">
                   <div className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">{r.name}</div>
                   <div className="text-[11px] tabular-nums text-ink-3">
-                    ×{r.have.toLocaleString()} · {price} stones each
+                    ×{formatNum(r.have)} · {price} stones each
                   </div>
                 </div>
                 <Button variant="ghost" size="sm" onClick={() => onSell?.(r.kind, r.key, 1)} aria-label={`Sell one ${r.name}`}>

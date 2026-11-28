@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { formatNum } from "../../utils/formatNum";
 import { emitStatBurst, noteIncomingReward, useAnimatedNumber, type StatBurstKey } from "../RewardFlyOverlay";
 import { sceneText } from "../ui/SceneText";
 import { personalize } from "../../game/playerName";
@@ -550,7 +551,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
               onClick={() => p.onGiftPill(c.id)}
               icon={<Gift className="h-4 w-4" />}
             >
-              {giftLimitReached ? "Limit reached" : `Qi Pill ×${qiPillCount}`}
+              {giftLimitReached ? "Limit reached" : `Qi Pill ×${formatNum(qiPillCount)}`}
             </Button>
             <Button
               variant="ghost"
@@ -559,7 +560,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
               onClick={() => p.onUseIncense(c.id)}
               icon={<Sparkles className="h-4 w-4 text-[#593b8b]" />}
             >
-              Incense ×{incenseCount}
+              Incense ×{formatNum(incenseCount)}
             </Button>
             <Button
               variant="ghost"
@@ -851,7 +852,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
       <ScrollHeader title={`Level ${c.level}`} meta={`+${c.level * 28} Power`} />
       <ProgressBar value={xpPct} tone="jade" size="sm" label={`${c.name}'s hunting XP`} />
       <p className="mt-1 text-[11px] tabular-nums text-ink-3">
-        {`${Math.max(0, xpTo - xpNow).toLocaleString()} hunting XP to Lv.${c.level + 1}`}
+        {`${formatNum(Math.max(0, xpTo - xpNow))} hunting XP to Lv.${c.level + 1}`}
       </p>
       <ul className="mt-2 space-y-1 text-[12px] leading-snug text-ink-2">
         <li><b className="text-ink">Hunt with {c.gender === "male" ? "him" : "her"}</b> in your party: XP from every kill.</li>

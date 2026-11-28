@@ -1,4 +1,5 @@
 import { SKILL_PLACE } from "../skills/skillPlaces";
+import { formatNum } from "../../utils/formatNum";
 import React, { useMemo, useRef, useState } from "react";
 import { CROPS, PILLS } from "../../data/gameData";
 import { RESOURCE_LIST, SCROLL_RECIPES, getGearSalvageEssence } from "../../data/craftingData";
@@ -293,7 +294,7 @@ export const BagTab: React.FC<BagTabProps> = ({
             <div className="mt-3 grid grid-cols-2 gap-2">
               {SELF_USE_PILLS.includes(it.key) ? (
                 <Button variant="jade" size="sm" onClick={() => onConsumePill(it.key)}>
-                  Use · {it.count} left
+                  Use · {formatNum(it.count)} left
                 </Button>
               ) : (
                 <Button variant="jade" size="sm" onClick={() => go("companions", "active")}>
@@ -379,7 +380,7 @@ export const BagTab: React.FC<BagTabProps> = ({
             <div className="mt-3 grid grid-cols-2 gap-2">
               {d.effect ? (
                 <Button variant="jade" size="sm" onClick={() => lifeActions?.eatDish(d.id)}>
-                  Eat · {it.count} left
+                  Eat · {formatNum(it.count)} left
                 </Button>
               ) : (
                 <span />
@@ -439,7 +440,7 @@ export const BagTab: React.FC<BagTabProps> = ({
               </div>
             ) : (
               <Button variant="jade" size="sm" block className="mt-3" onClick={() => onUseScroll(k)}>
-                Use · {it.count} left
+                Use · {formatNum(it.count)} left
               </Button>
             )}
             <p className="mt-2 text-[11.5px] text-ink-3">Comes from: the Talisman Pavilion (scribing) and story rewards.</p>
@@ -561,7 +562,7 @@ export const BagTab: React.FC<BagTabProps> = ({
   );
 };
 
-const fmtStones = (v: number) => (v >= 1e6 ? `${(v / 1e6).toFixed(1)}M` : v >= 1e4 ? `${Math.round(v / 1000)}K` : v.toLocaleString());
+const fmtStones = (v: number) => formatNum(v);
 
 /** Re-forging: new bonus stats for this piece, or one rarity step up. */
 const ReforgePanel: React.FC<{ game: GameState; g: GearInstance; onReforge: (uid: string, mode: "reroll" | "upgrade") => void }> = ({

@@ -1,4 +1,5 @@
 import { formatQi } from "./cultivation/format";
+import { formatNum } from "../utils/formatNum";
 import React from "react";
 import { Button, InkIcon, Panel, Seal } from "./ui";
 import { AwaySummary } from "../data/awaySummary";
@@ -21,7 +22,7 @@ export const AwaySummaryCard: React.FC<AwaySummaryCardProps> = ({
   if (summary.qiGained > 0) lines.push(`+${formatQi(summary.qiGained)} Qi refined`);
   (summary.cultivation ?? []).forEach((l) => lines.push(l));
   if (summary.stonesGained > 0)
-    lines.push(`+${summary.stonesGained.toLocaleString()} Spirit Stones`);
+    lines.push(`+${formatNum(summary.stonesGained)} Spirit Stones`);
   summary.finished.forEach((f) => lines.push(`Finished: ${f}`));
   (summary.skillLevels ?? []).forEach((l) => lines.push(l));
   (summary.skillXp ?? []).slice(0, 3).forEach((l) => lines.push(l));

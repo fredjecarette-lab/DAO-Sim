@@ -2,6 +2,7 @@
 // moment, with a gold sheen sweeping across it, then settles back (TopBar renders it). Inspired by the way
 // a good idle game marks the moment without a pop-up in the way.
 import { useEffect, useRef, useState } from "react";
+import { formatNum } from "../../utils/formatNum";
 import type { GameState, IdleSkillId } from "../../types/game";
 import { milestoneReward } from "../../data/skills/milestones";
 
@@ -31,7 +32,7 @@ export function useLevelUpAnnouncement(game: GameState): LevelUpAnnouncement | n
       key: top.at,
       skill: top.skill,
       level: top.level,
-      reward: r ? `+${r.stones.toLocaleString()} Stones${r.insight ? ` · +${r.insight} Insight` : ""}` : undefined,
+      reward: r ? `+${formatNum(r.stones)} Stones${r.insight ? ` · +${r.insight} Insight` : ""}` : undefined,
     });
     const t = window.setTimeout(() => setNews(null), ANNOUNCE_MS);
     return () => window.clearTimeout(t);

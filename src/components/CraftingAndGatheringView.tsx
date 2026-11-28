@@ -1,4 +1,5 @@
 import { tierRarity } from "../data/itemRarity";
+import { formatNum } from "../utils/formatNum";
 import { ZONES } from "../data/martial/zones";
 import React, { useEffect, useState } from "react";
 import { SLOT_NAMES } from "../data/martial/slots";
@@ -665,7 +666,7 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline gap-2">
                       <span className="min-w-0 text-[14px] font-bold leading-tight text-ink">{recipe.name}</span>
-                      <span className="shrink-0 text-[11.5px] tabular-nums text-ink-3">×{count}</span>
+                      <span className="shrink-0 text-[11.5px] tabular-nums text-ink-3">×{formatNum(count)}</span>
                     </div>
                     <div className="text-[11.5px] font-semibold text-[#593b8b]">
                       {SCROLL_KIND_LABEL[recipe.kind] ?? recipe.kind}

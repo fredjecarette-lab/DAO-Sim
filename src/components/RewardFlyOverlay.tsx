@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { formatNum } from "../utils/formatNum";
 import { Flame, Gem, Heart, Leaf, Shield, Sparkles } from "lucide-react";
 
 export type RewardBurstKind = "stones" | "qi" | "insight" | "herbs" | "item" | "affection" | "trust" | "awe";
@@ -692,14 +693,14 @@ export const RewardFlyOverlay: React.FC = () => {
               )}
             </span>
             <span key={row.pulse} className="loot-count shrink-0 text-[13px] font-bold tabular-nums" style={{ color: "#f3cf7a" }}>
-              +{row.amount.toLocaleString()}
+              +{formatNum(row.amount)}
             </span>
             <span className="min-w-0 flex-1 truncate text-[12.5px] font-semibold" style={{ color: "#f1eee6" }}>
               {row.name}
             </span>
             {row.total != null && (
               <span className="shrink-0 text-[11.5px] tabular-nums" style={{ color: "#cdb98f" }}>
-                {row.total.toLocaleString()}
+                {formatNum(row.total)}
               </span>
             )}
           </div>

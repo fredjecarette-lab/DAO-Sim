@@ -1,4 +1,5 @@
 import React from "react";
+import { formatNum } from "../../utils/formatNum";
 import { useGameNav } from "../shell/navContext";
 import { CROPS } from "../../data/gameData";
 import { RESOURCES, SCROLL_RECIPES } from "../../data/craftingData";
@@ -62,8 +63,8 @@ function bondQuestRows(game: GameState, playerPower: number) {
       const reqs = [
         comp.affection < step.reqAffection ? `${comp.gender === "male" ? "Brotherhood" : "Affection"} ${comp.affection}/${step.reqAffection}` : "",
         step.reqTrust && comp.trust < step.reqTrust ? `Trust ${comp.trust}/${step.reqTrust}` : "",
-        step.reqStones && game.stones < step.reqStones ? `${step.reqStones.toLocaleString()} Stones` : "",
-        step.reqPower && playerPower < step.reqPower ? `${step.reqPower.toLocaleString()} Power` : "",
+        step.reqStones && game.stones < step.reqStones ? `${formatNum(step.reqStones)} Stones` : "",
+        step.reqPower && playerPower < step.reqPower ? `${formatNum(step.reqPower)} Power` : "",
         step.reqPills && (game.pills.qiPill ?? 0) < step.reqPills ? `${step.reqPills} Qi Pill` : "",
         step.reqIncense && (game.pills.lotusIncense ?? 0) < step.reqIncense ? `${step.reqIncense} Incense` : "",
         step.reqForgedCount && Math.max(game.counters?.forged ?? 0, game.inventoryGear.length) < step.reqForgedCount ? `${step.reqForgedCount}+ artifacts forged` : "",

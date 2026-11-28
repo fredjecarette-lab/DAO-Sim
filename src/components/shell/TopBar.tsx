@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { formatNum } from "../../utils/formatNum";
 import { closeWindows } from "../../utils/windowNav";
 import type { IdleSkillId } from "../../types/game";
 import { SKILL_DEFS } from "../../data/skills/skillDefs";
@@ -66,10 +67,7 @@ const GatherChip: React.FC<{ info: ActiveGatherInfo }> = ({ info }) => {
 
 /** 77,235 · 1.24M · 3.1B — keeps the stones chip narrow on phones. */
 export function formatStones(n: number): string {
-  const v = Math.floor(n);
-  if (v >= 1e9) return `${(v / 1e9).toFixed(v >= 1e10 ? 1 : 2)}B`;
-  if (v >= 1e6) return `${(v / 1e6).toFixed(v >= 1e7 ? 1 : 2)}M`;
-  return v.toLocaleString();
+  return formatNum(Math.floor(n), { fixed: true });
 }
 
 interface TopBarProps {

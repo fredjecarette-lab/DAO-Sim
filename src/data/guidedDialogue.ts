@@ -2687,7 +2687,7 @@ function personalTastes(c: Companion, fallback: TailoredGiftKey[]): { loved: Tai
 }
 
 /** How close a companion is to each step of the romance (or brotherhood): hearts, and what each step needs. */
-function bondReadiness(companion: Companion, state?: GameState) {
+export function bondReadiness(companion: Companion, state?: GameState) {
   const questStage = state?.companionQuests?.[companion.id] ?? 0;
   const maxQuestStages = 5;
   // 0..10 hearts from weighted Affection + Trust + Awe, capped by how far their tale (personal quest) has

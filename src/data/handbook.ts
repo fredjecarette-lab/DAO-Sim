@@ -473,6 +473,7 @@ export const HANDBOOK: HandbookChapter[] = [
         heading: "Bonds",
         items: [
           "Each companion has **Affection**, **Trust** and **Awe** (and Corruption, Jealousy). Hearts (0–10) sum them up, capped by how far her personal quest has gone.",
+          "**How companions grow** (her page › Gear): hunting with you in your party earns them XP toward the next level; **Train** or Corrupt (Together tab) gives one level a day; every expedition, Martial Arena session and Companion Manual adds more. Each level brings +28 Power and a stronger Hall Master bonus. Whatever a gift, pastime or training gives shows for a moment under her stats.",
           "**Daily**: one new conversation every 10 hours, two gifts per sect day (loved gifts count most), and one “spend the day” activity.",
           "Bond scenes (milestones) unlock with Affection, Trust and quest progress; the fifth crowns a **formal rank**. They set the pace of a romance: the first kiss and the first night happen in her bond scenes, and talks, Free talk and quiet days with her follow where they have led. Some women are quick to warm and some are a slow burn (her page says which): their first three scenes open a little sooner or later; the first night and the crown ask the same of everyone.",
           "A strained bond can be mended with gifts, talks and gatherings, then amends.",

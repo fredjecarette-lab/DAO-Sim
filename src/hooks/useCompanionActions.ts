@@ -2,7 +2,7 @@
 
 import { laterText } from "../data/storyQuests";
 import { rememberGift } from "../game/giftKnowledge";
-import { SOCIAL_PACING, canObserve, countSocial } from "../game/socialClock";
+import { SOCIAL_PACING, canObserve, countSocial, dateKey } from "../game/socialClock";
 import {
   COMPANION_GIFT_CATALOG,
   TailoredGiftKey,
@@ -74,6 +74,8 @@ export function useCompanionActions(
     setGame((prev) => {
       const target = prev.companions.find((c) => c.id === companionId);
       if (!target) return prev;
+      // Once a day per companion (it was free and unlimited: endless levels, Trust and Awe).
+      if (prev.trainedOn?.[companionId] === dateKey()) return prev;
       const affGain = 2;
 
       const nextCompanions = prev.companions.map((c) => {
@@ -103,6 +105,7 @@ export function useCompanionActions(
         righteous: prev.righteous + (mode === "train" ? 4 : 0),
         demon: prev.demon + (mode === "corrupt" ? 5 : 0),
         companions: nextCompanions,
+        trainedOn: { ...(prev.trainedOn ?? {}), [companionId]: dateKey() },
         log: appendLog(
           prev.log,
           prev.day,

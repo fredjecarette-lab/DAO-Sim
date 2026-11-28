@@ -73,7 +73,6 @@ export const DaoJournal: React.FC<DaoJournalProps> = ({
       open={open}
       onClose={onClose}
       title="Dao Journal"
-      subtitle="Story · Messages · Mandates · Unlocks · Annals"
       tutorialHost
       bodyRef={bodyRef}
       toolbar={

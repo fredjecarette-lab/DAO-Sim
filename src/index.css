@@ -1868,3 +1868,17 @@ img[data-dao-img="in"] {
 @media (prefers-reduced-motion: reduce) {
   .tools-expand { animation: none; }
 }
+
+/* A companion's stats just changed on her page (CompanionPage): the chip rises, holds, fades. */
+.stat-delta {
+  animation: statDelta 2.8s ease-out forwards;
+}
+@keyframes statDelta {
+  0% { opacity: 0; transform: translate(-50%, 6px); }
+  10% { opacity: 1; transform: translate(-50%, 0); }
+  80% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, -6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stat-delta { animation: none; }
+}

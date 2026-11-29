@@ -648,8 +648,9 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
       <Panel>
         <ScrollHeader title={bondDef.title} meta={`${bondStage}/${total}`} />
         <ProgressBar value={bondStage / total} tone="gold" size="sm" label={`Chapter ${bondStage} of ${total}`} />
+        {/* Only the chapter's title and what it needs: its story plays in full in the scene once it is done
+            (playtest: reading it here first split the chapter in two). */}
         <h4 className="mt-3 font-heading text-[15px] font-bold text-ink">{step.title}</h4>
-        <p className="mt-1 text-[12.5px] leading-relaxed text-ink-2">{step.storyPrompt}</p>
         <div className="mt-2 flex flex-wrap gap-1">
           {reqs.map((r) => (
             <ReqChip key={r.label} {...r} />

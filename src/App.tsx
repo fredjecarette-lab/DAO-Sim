@@ -6,7 +6,7 @@ import { gatherNodeId } from "./data/skills/state";
 import { BUILDINGS, CROPS, ENCOUNTERS, PILLS, pavilionGatheringWarmth, pavilionGatheringSeats, ORIGINS, REALMS, REALM_TARGETS, requestPersistentStorage, SAVE_STORAGE_KEY, TECHNIQUES, TRAITS, calculateEconomyRates, checkOptionRequirements, computeRomanceStage, defaultState, generateProactiveReachOut, generateSectPulseEvent, getAlignment, getCompanionArrivalInfo, getCompanionCourtingProfile, getCompanionRecruitSteps, getFlagDisplayName, getProtagonistPortraitUrl, getPublicFameTitle, PROTAGONIST_POSES, loadState, milestoneFlag, withFreshCompanionText, saveState, trimChatHistory } from "./data/gameData";
 import { getBuildingStageArt } from "./data/buildingIllustrations";
 import { worldScreenArt } from "./components/world/art";
-import { buildLocalGatheringTurn } from "./data/companionsRoster";
+import { buildLocalGatheringTurn, companionGateReady } from "./data/companionsRoster";
 import { MAIN_STORY_CHAPTERS, evaluateStoryObjective, getCompanionBondQuest, pickEligibleDispatch, laterText } from "./data/storyQuests";
 import {
   SCENE_BACKDROPS,
@@ -41,6 +41,7 @@ import { SamsaraModal } from "./components/SamsaraModal";
 import { RewardFlyOverlay, setLootCountResolver } from "./components/RewardFlyOverlay";
 import { heldCountByName } from "./game/heldCount";
 import { SKILL_PLACE } from "./components/skills/skillPlaces";
+import { emitCraftLoot } from "./components/skills/craftLoot";
 import { CharacterCreatorModal } from "./components/CharacterCreatorModal";
 import { FullscreenDialogueModal } from "./components/FullscreenDialogueModal";
 import { PivotalSceneModal } from "./components/PivotalSceneModal";
@@ -106,7 +107,7 @@ import { getMeditationSpot } from "./data/skills/inner";
 import { useLevelUpAnnouncement } from "./components/skills/LevelUpToast";
 import { claimableLooks, useWardrobeAnnouncement } from "./components/character/useWardrobeNews";
 import type { GatheringSkillId, IdleSkillId } from "./types/game";
-import { stepGateVisitors } from "./game/engine";
+import { setCraftLootListener, stepGateVisitors } from "./game/engine";
 import { addTechniqueMastery, clampStat, appendLog, advanceQuestProgress, stepGatheringAndStewards, stepTravel, completeFinishedJobs, queueRewardBurst } from "./game/engine";
 import { useDeepCultivationActions } from "./hooks/useDeepCultivationActions";
 import { RootChoiceSheet } from "./components/cultivation/RootChoiceSheet";
@@ -727,6 +728,31 @@ export default function App() {
     return () => document.removeEventListener("visibilitychange", onVisible);
   }, []);
 
+  // The story calls its people (playtest: Chapter II tells of Lu Chen and Han Feng climbing the mountain, and
+  // nobody was at the gate): when the current scene names companions whose arrival is already open, they reach
+  // the Mountain Gate now instead of waiting their turn on the visitor timer.
+  useEffect(() => {
+    setGame((prev) => {
+      const beat = MAIN_STORY_CHAPTERS[prev.storyChapterIndex]?.beats[prev.storyBeatIndex];
+      if (!beat || !prev.protagonist.customized || prev.tutorial?.status === "active") return prev;
+      const arrivals = prev.gateArrivals ?? {};
+      const now = Date.now();
+      const come = sceneCompanions(beat, prev.companions).filter(
+        (c) =>
+          !c.recruited &&
+          !c.staysInDomain &&
+          arrivals[c.id] == null &&
+          companionGateReady(c, prev.buildings, prev.realmIndex, prev.realmStatus, prev.storyChapterIndex + 1).arrived
+      );
+      if (come.length === 0) return prev;
+      return {
+        ...prev,
+        gateArrivals: { ...arrivals, ...Object.fromEntries(come.map((c, i) => [c.id, now + i])) },
+        log: come.reduce((log, c) => appendLog(log, prev.day, `${c.name} has arrived at the Mountain Gate.`), prev.log),
+      };
+    });
+  }, [game.storyChapterIndex, game.storyBeatIndex, game.realmIndex]);
+
   // Real-time 1-second Idle Tick (Qi, Stones, Gathering Progress & 10s Steward Pulse)
   useEffect(() => {
     let secCount = 0;
@@ -766,10 +792,14 @@ export default function App() {
 
   const latestGameRef = useRef(game);
   latestGameRef.current = game;
-  // The loot feed shows how many of an item you now hold.
+  // The loot feed shows how many of an item you now hold, and finished crafts fly into it.
   useEffect(() => {
     setLootCountResolver((name) => heldCountByName(latestGameRef.current, name));
-    return () => setLootCountResolver(null);
+    setCraftLootListener((job, qty) => emitCraftLoot(job, qty));
+    return () => {
+      setLootCountResolver(null);
+      setCraftLootListener(null);
+    };
   }, []);
   const lastSaveAtRef = useRef(0);
   useEffect(() => {
@@ -3211,7 +3241,8 @@ export default function App() {
       protagonistPortrait: protagonistPortraitUrl,
       protagonistFilter: economy.costume.portraitFilter,
       protagonistName: game.protagonist.name,
-      narrative: step.completionReply,
+      // The whole chapter in one place: how it began, then how it ends (the tale's page shows only its needs).
+      narrative: `${step.storyPrompt}\n\n${step.completionReply}`,
       innerThought: step.innerThought,
       statLine: replay
         ? undefined

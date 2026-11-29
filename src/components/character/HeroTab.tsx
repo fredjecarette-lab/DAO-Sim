@@ -15,6 +15,7 @@ import { getMartial } from "../../game/martialEngine";
 import { DaoImg } from "../DaoImg";
 import { Button, EmptyState, InkIcon, ItemIcon, Panel, ProgressBar, ScrollHeader, Stagger, StatTile, TickNumber, cx } from "../ui";
 import { gearStatLine, rarityColor, wornByMap } from "./gear";
+import { AboutScriptLink } from "../story/AboutScriptLink";
 
 export interface HeroStats {
   power: number;
@@ -315,7 +316,7 @@ export const HeroTab: React.FC<HeroTabProps> = ({
       </Panel>
 
       <Panel>
-        <ScrollHeader title="Path of the Heart" />
+        <ScrollHeader title="Path of the Heart" right={<AboutScriptLink />} />
         <p className="-mt-1 mb-2.5 text-[12.5px] font-semibold text-ink-2">{alignment.label}</p>
         <div className="grid grid-cols-2 gap-3">
           <div>

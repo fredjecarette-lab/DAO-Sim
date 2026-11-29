@@ -9,6 +9,7 @@ import { MAIN_STORY_CHAPTERS } from "../../data/storyQuests";
 import { preloadImages } from "../../game/imagePreload";
 import { endingFlag } from "../../game/consequences";
 import { useGameNav } from "../shell/navContext";
+import { AboutScriptLink } from "./AboutScriptLink";
 
 /**
  * The story scroll: the current scene to read, and where it goes on. A scene without a choice turns
@@ -50,9 +51,12 @@ export const StoryScroll: React.FC<{
         </div>
       }
       footer={
-        <Button variant="ghost" block onClick={onOpenChronicle}>
-          The story so far
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button variant="ghost" className="flex-1" onClick={onOpenChronicle}>
+            The story so far
+          </Button>
+          <AboutScriptLink className="shrink-0 px-2" />
+        </div>
       }
     >
       {story ? (

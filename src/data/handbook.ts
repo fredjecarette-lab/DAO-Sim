@@ -23,6 +23,66 @@ export interface HandbookChapter {
 
 export const HANDBOOK: HandbookChapter[] = [
   {
+    id: "script",
+    glyph: "天",
+    title: "The Heavenly Script",
+    summary: "Why you are the villain, what your threads mean, and how your path is chosen",
+    sections: [
+      {
+        paras: [
+          "Heaven writes a story for every era: the **Heavenly Script** (天書). Ten thousand years ago you were the first cultivator to see it: the Sovereign who founded Cloudpeak on this ridge, and who read the page that cast him as a villain.",
+        ],
+      },
+      {
+        heading: "Sons of Destiny",
+        paras: [
+          "In each era the Script chooses its heroes, the **Sons of Destiny** (天命之子): young geniuses showered with luck, from ancient spirits in rings to hidden bloodlines and treasures that fall from the sky. Their rise is fed by **villains**, people written to humiliate them, oppose them and finally die at their feet.",
+        ],
+      },
+      {
+        heading: "Why you are the villain",
+        paras: [
+          "You refused your role. The Script answered with a **Correction**: your disciples were turned against you, Cloudpeak burned and your name was scraped from every record. Now you wake again among the ruins in a weak mortal body, and this era’s Script has cast you as the villain once more.",
+          "Whenever you stray from it, Heaven pushes back: strange coincidences, envoys, “accidents”. Breakthroughs are where it pushes hardest, which is why your tribulations strike harder than they should and why your **Heart Demons** sound like someone reading aloud.",
+        ],
+      },
+      {
+        heading: "Fate Sight and the threads",
+        paras: ["Your one gift from the old life: you see a **fate thread** trailing from every person, and its colour tells you what Heaven intends for them."],
+        items: [
+          "**Gold:** favoured by Heaven, usually a Son of Destiny himself.",
+          "**Red:** bound to a Son of Destiny’s story, as his prize, his helper or his stepping stone.",
+          "**Grey:** ordinary, free and unwritten.",
+          "**Black:** marked for Correction. Someone the Script means to remove.",
+        ],
+        tip: "Many of the people who come to your gate arrive with a red or black thread. Taking them in pulls them out of someone else’s story.",
+      },
+      {
+        heading: "The three paths",
+        paras: ["What will you do with the Script? Every story choice and many words to your companions lean one way or the other: the **Immortal** and **Heavenly Demon** bars on Character › Hero keep count."],
+        items: [
+          "**Immortal Path** (Immortal 15 or more ahead): prove a “villain” can protect what heroes abandon, and free people from their written fates.",
+          "**Heavenly Demon** (Heavenly Demon 15 or more ahead): harvest the Sons of Destiny’s luck and devour Heaven.",
+          "**Fated Villain** (both at 25 or more): wear the saint’s mask and play the Script better than its author.",
+          "**Unaligned:** neither side has pulled ahead yet (or you have only just begun). Your path is still being written.",
+        ],
+        tip: "All three are worthy paths. Your path changes how scenes play out and how companions react, never whether the story makes sense; some companions warm to one path more than another.",
+      },
+      {
+        heading: "Fate Harvest",
+        paras: [
+          "When a Son of Destiny is defeated, outwitted or redeemed, part of the luck Heaven lent him snaps free. You decide where it goes: **harvest** it into yourself (Heavenly Demon), **release** it back to the world (Immortal), or **redirect** it to an ally (Fated Villain). It is why the sect’s fortunes leap after a campaign.",
+        ],
+      },
+      {
+        heading: "Entwined fates",
+        paras: [
+          "Your companions’ threads also cross each other’s. **Entwined fates** are the small stories that weave between two of them: rivalries, friendships and romances. They open as you grow close to both, move on a step at a time, and are shown on each companion’s page and in the Inner Court.",
+        ],
+      },
+    ],
+  },
+  {
     id: "start",
     glyph: "始",
     title: "Start here: how to play well",
@@ -588,3 +648,9 @@ export const HANDBOOK: HandbookChapter[] = [
     ],
   },
 ];
+
+/** Open the Guide at one Handbook chapter (App listens and opens GameplayGuideModal there). */
+export function openGuide(chapter: string): void {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(new CustomEvent("dao:open-guide", { detail: { chapter } }));
+}

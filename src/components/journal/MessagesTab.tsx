@@ -9,6 +9,7 @@ import { EmptyState, Panel, ScrollHeader, Button, Seal, cx } from "../ui";
 import { sceneText } from "../ui/SceneText";
 import { personalize } from "../../game/playerName";
 import { DISCOVERIES } from "../../data/discoveries";
+import { openGuide } from "../../data/handbook";
 import { Portrait } from "../companions/shared";
 
 const when = (t: number) => new Date(t).toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" });
@@ -112,6 +113,11 @@ export const MessagesTab: React.FC<{
                   {m.text && <p className="mt-0.5 text-[13px] leading-relaxed text-ink-2">{sceneText(personalize(m.text), "text-ink-3")}</p>}
                   {!m.text && d && <p className="mt-0.5 text-[13px] leading-relaxed text-ink-2">{d.body}</p>}
                   {m.thought && <p className="mt-1 text-[12px] italic text-[#6a4a8a]">{personalize(m.thought)}</p>}
+                  {d?.cta?.guide && (
+                    <Button variant="quiet" size="sm" className="-ml-2 mt-0.5" onClick={() => openGuide(d.cta!.guide!)}>
+                      {d.cta.label} ›
+                    </Button>
+                  )}
                   {c && onOpenCompanionPage && (
                     <Button variant="quiet" size="sm" className="-ml-2 mt-0.5" onClick={() => onOpenCompanionPage(c.id)}>
                       Go to {c.gender === "male" ? "him" : "her"}

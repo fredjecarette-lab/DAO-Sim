@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Flame, Castle, Users, Hammer, Swords, ChevronDown } from "lucide-react";
 import { RibbonTabs, Seal, Stagger, cx } from "./ui";
 import { HANDBOOK, type HandbookChapter } from "../data/handbook";
@@ -8,6 +8,10 @@ import { DaoImg } from "./DaoImg";
 interface GameplayGuideModalProps {
   isOpen: boolean;
   onClose: () => void;
+  /** Open on the Handbook at this chapter (e.g. "script" from an “About the Script” link). */
+  chapter?: string | null;
+  /** Above story scenes when opened from one (they sit at z 55+). */
+  z?: number;
 }
 
 const FLOW_STEPS = [
@@ -156,13 +160,19 @@ const HandbookChapterRow: React.FC<{ chapter: HandbookChapter; open: boolean; on
   </li>
 );
 
-export const GameplayGuideModal: React.FC<GameplayGuideModalProps> = ({ isOpen, onClose }) => {
+export const GameplayGuideModal: React.FC<GameplayGuideModalProps> = ({ isOpen, onClose, chapter, z }) => {
   const [tab, setTab] = useState<GuideTab>("overview");
   const [openChapter, setOpenChapter] = useState<string | null>("start");
+  useEffect(() => {
+    if (!isOpen || !chapter) return;
+    setTab("handbook");
+    setOpenChapter(chapter);
+  }, [isOpen, chapter]);
   return (
   <ParchmentDialog
     open={isOpen}
     onClose={onClose}
+    z={z}
     title="Cultivator’s Handbook"
     subtitle="How everything works, and how to play well"
     closeLabel="Close gameplay guide"

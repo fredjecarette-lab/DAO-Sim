@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { findDuelTarget, findMonster, getMartial } from "./game/martialEngine";
 import { SKILL_TUNING } from "./data/skills/tuning";
+import { openGuide } from "./data/handbook";
 import { CreatureArt } from "./components/world/HuntStage";
 import { gatherNodeId } from "./data/skills/state";
 import { BUILDINGS, CROPS, ENCOUNTERS, PILLS, pavilionGatheringWarmth, pavilionGatheringSeats, ORIGINS, REALMS, REALM_TARGETS, requestPersistentStorage, SAVE_STORAGE_KEY, TECHNIQUES, TRAITS, calculateEconomyRates, checkOptionRequirements, computeRomanceStage, defaultState, generateProactiveReachOut, generateSectPulseEvent, getAlignment, getCompanionArrivalInfo, getCompanionCourtingProfile, getCompanionRecruitSteps, getFlagDisplayName, getProtagonistPortraitUrl, getPublicFameTitle, PROTAGONIST_POSES, loadState, milestoneFlag, withFreshCompanionText, saveState, trimChatHistory } from "./data/gameData";
@@ -580,6 +581,16 @@ export default function App() {
     () => !game.protagonist.customized
   );
   const [guideOpen, setGuideOpen] = useState(false);
+  // “About the Script ›” and other links open the Guide at one chapter (handbook.ts openGuide), above any scene.
+  const [guideChapter, setGuideChapter] = useState<string | null>(null);
+  useEffect(() => {
+    const on = (e: Event) => {
+      setGuideChapter((e as CustomEvent<{ chapter: string }>).detail.chapter);
+      setGuideOpen(true);
+    };
+    window.addEventListener("dao:open-guide", on);
+    return () => window.removeEventListener("dao:open-guide", on);
+  }, []);
   // Phase 8: one-time spirit root awakening (new characters after creation; old saves on load).
 
   const [pivotalScene, setPivotalScene] = useState<PivotalSceneData | null>(null);
@@ -3557,6 +3568,8 @@ export default function App() {
     const companionId = d.cta?.companion?.(game);
     if (companionId) {
       openCompanion(companionId);
+    } else if (d.cta?.guide) {
+      openGuide(d.cta.guide);
     } else if (d.cta?.tab) {
       handleActionJump(d.cta.tab, d.cta.sub);
     }
@@ -4416,7 +4429,12 @@ export default function App() {
 
       <GameplayGuideModal
         isOpen={guideOpen}
-        onClose={() => setGuideOpen(false)}
+        onClose={() => {
+          setGuideOpen(false);
+          setGuideChapter(null);
+        }}
+        chapter={guideChapter}
+        z={guideChapter ? 60 : undefined}
       />
 
       <SettingsModal

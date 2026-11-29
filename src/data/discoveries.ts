@@ -21,7 +21,7 @@ export interface Discovery {
   body: string;
   when: (g: GameState) => boolean;
   /** Where "Show me" goes; a companion id opens her page. */
-  cta?: { label: string; tab?: JumpTarget; sub?: string; companion?: (g: GameState) => string | undefined };
+  cta?: { label: string; tab?: JumpTarget; sub?: string; companion?: (g: GameState) => string | undefined; /** A Guide chapter to open. */ guide?: string };
 }
 
 /** Minimum time between two discovery cards. */
@@ -31,6 +31,17 @@ const consequenceFlags = new Set(CHOICE_CONSEQUENCES.map((c) => c.flag));
 const recruited = (g: GameState) => g.companions.filter((c) => c.recruited);
 
 export const DISCOVERIES: Discovery[] = [
+  {
+    // After the prologue's first choice: the story speaks of threads, villains and Sons of Destiny from the start.
+    id: "fate_sight",
+    glyph: "天",
+    tone: "gold",
+    title: "Fate Sight: what you see",
+    quote: "“Every life trails a thread. Heaven chose the colours. You don’t have to keep them.”",
+    body: "The threads you see show what Heaven’s Script intends: gold for its favoured heroes, the Sons of Destiny; red for those bound to their stories; grey for the free; black for those marked for Correction. The Script has cast you as this era’s villain, and every choice you make leans you toward a path. The Guide’s first chapter tells the whole of it.",
+    when: (g) => g.storyChapterIndex > 0 || (g.storyLog ?? []).some((e) => e.choice !== undefined),
+    cta: { label: "About the Script", guide: "script" },
+  },
   {
     id: "choices",
     glyph: "業",

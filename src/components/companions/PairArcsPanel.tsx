@@ -10,6 +10,7 @@ import { REALMS } from "../../data/gameData";
 import { formatDuration } from "../../data/timedActions";
 import { Button, Panel, ScrollHeader } from "../ui";
 import { Collapse, PortraitPair, ReqChip } from "./shared";
+import { AboutScriptLink } from "../story/AboutScriptLink";
 
 const KIND_LABEL: Record<PairArc["kind"], string> = {
   rivals: "Rivals",
@@ -48,7 +49,7 @@ export const PairArcsPanel: React.FC<{
 
   return (
     <Panel>
-      <ScrollHeader title="Entwined fates" meta={open.length > 0 ? `${open.length} unfolding` : undefined} />
+      <ScrollHeader title="Entwined fates" meta={open.length > 0 ? `${open.length} unfolding` : undefined} right={<AboutScriptLink />} />
       {open.length === 0 && (
         <p className="text-[12.5px] text-ink-3">No story is weaving between your companions right now. Grow closer to them and new ones will begin.</p>
       )}

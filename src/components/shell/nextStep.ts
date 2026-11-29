@@ -1,6 +1,5 @@
-// "What should I do next?" — one prioritised suggestion for the Next-step slip,
-// plus the Journal badge count. (Priority logic carried over from the old
-// ActionCompassStrip chip row.)
+// "What should I do next?": one prioritised suggestion for the Next-step slip,
+// plus the Journal badge count.
 import { unreadMessages } from "../../game/inbox";
 import {
   BUILDINGS,
@@ -25,7 +24,8 @@ export type NextStepAction =
   | { kind: "dispatch" }
   | { kind: "breakthrough" }
   | { kind: "settings" }
-  | { kind: "epilogue" };
+  | { kind: "epilogue" }
+  | { kind: "story" };
 
 export interface NextStep {
   id: string;
@@ -127,12 +127,13 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
   if (status?.met && beat) {
     out.push({
       id: "story_ready",
-      glyph: "道",
+      glyph: "章",
       tone: "vermilion",
-      title: "Story stage complete",
-      sub: `${beat.title} · claim your reward`,
-      cta: "Claim",
-      action: { kind: "jump", tab: "journal", sub: "path" },
+      title: "The story goes on",
+      sub: beat.title,
+      cta: "Read",
+      // Opens the story scroll itself (it used to send you to the Journal). The Abode's Chronicle tile shows it already.
+      action: { kind: "story" },
     });
   }
   if (breakStage.stage === "ready") {

@@ -26,7 +26,9 @@
   --night-stars: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><g fill='%23f4ecd6'><circle cx='14' cy='22' r='.55' opacity='.55'/><circle cx='61' cy='9' r='.4' opacity='.4'/><circle cx='104' cy='48' r='.7' opacity='.6'/><circle cx='162' cy='18' r='.45' opacity='.45'/><circle cx='221' cy='41' r='.6' opacity='.5'/><circle cx='246' cy='97' r='.4' opacity='.4'/><circle cx='189' cy='122' r='.55' opacity='.5'/><circle cx='131' cy='149' r='.4' opacity='.35'/><circle cx='72' cy='111' r='.5' opacity='.45'/><circle cx='27' cy='171' r='.6' opacity='.5'/><circle cx='93' cy='214' r='.45' opacity='.4'/><circle cx='158' cy='236' r='.55' opacity='.5'/><circle cx='214' cy='196' r='.4' opacity='.4'/><circle cx='49' cy='247' r='.4' opacity='.35'/></g><g fill='%23fff6dc'><circle cx='138' cy='86' r='1.05' opacity='.75'/><circle cx='232' cy='158' r='.95' opacity='.65'/><circle cx='38' cy='72' r='.9' opacity='.6'/></g></svg>");
   /* Panels and windows: a very faint marble with a few long, soft gold seams (no short strokes: they read as
      scratches, playtest); the light theme has paper grain. */
-  --gold-veins: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='900' height='640'><g fill='none' stroke='%23d0ab5c' stroke-linecap='round'><path d='M-20 84 C 92 58, 150 146, 262 122 S 434 38, 620 92 S 820 150, 920 120' stroke-width='2.4' opacity='0.030'/><path d='M-20 84 C 92 58, 150 146, 262 122 S 434 38, 620 92 S 820 150, 920 120' stroke-width='.7' opacity='0.085'/><path d='M-14 316 C 118 290, 204 352, 322 332 S 502 260, 614 300 S 800 360, 920 330' stroke-width='2.4' opacity='0.025'/><path d='M-14 316 C 118 290, 204 352, 322 332 S 502 260, 614 300 S 800 360, 920 330' stroke-width='.7' opacity='0.070'/><path d='M640 -10 C 660 120, 760 200, 820 300 S 880 420, 920 470' stroke-width='2.4' opacity='0.021'/><path d='M640 -10 C 660 120, 760 200, 820 300 S 880 420, 920 470' stroke-width='.7' opacity='0.060'/><path d='M-20 520 C 80 500, 140 560, 250 540 S 420 470, 560 520 S 760 600, 920 560' stroke-width='2.4' opacity='0.026'/><path d='M-20 520 C 80 500, 140 560, 250 540 S 420 470, 560 520 S 760 600, 920 560' stroke-width='.7' opacity='0.075'/></g></svg>");
+  --gold-veins: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 640' preserveAspectRatio='none'><g fill='none' stroke='%23d0ab5c' stroke-linecap='round'><path d='M-20 84 C 92 58, 150 146, 262 122 S 434 38, 620 92 S 820 150, 920 120' stroke-width='2.4' opacity='0.030' vector-effect='non-scaling-stroke'/><path d='M-20 84 C 92 58, 150 146, 262 122 S 434 38, 620 92 S 820 150, 920 120' stroke-width='.7' opacity='0.085' vector-effect='non-scaling-stroke'/><path d='M-14 316 C 118 290, 204 352, 322 332 S 502 260, 614 300 S 800 360, 920 330' stroke-width='2.4' opacity='0.025' vector-effect='non-scaling-stroke'/><path d='M-14 316 C 118 290, 204 352, 322 332 S 502 260, 614 300 S 800 360, 920 330' stroke-width='.7' opacity='0.070' vector-effect='non-scaling-stroke'/><path d='M640 -10 C 660 120, 760 200, 820 300 S 880 420, 920 470' stroke-width='2.4' opacity='0.021' vector-effect='non-scaling-stroke'/><path d='M640 -10 C 660 120, 760 200, 820 300 S 880 420, 920 470' stroke-width='.7' opacity='0.060' vector-effect='non-scaling-stroke'/><path d='M-20 520 C 80 500, 140 560, 250 540 S 420 470, 560 520 S 760 600, 920 560' stroke-width='2.4' opacity='0.026' vector-effect='non-scaling-stroke'/><path d='M-20 520 C 80 500, 140 560, 250 540 S 420 470, 560 520 S 760 600, 920 560' stroke-width='.7' opacity='0.075' vector-effect='non-scaling-stroke'/></g></svg>");
+  /* The light theme's paper fibres read as scratches on the dark lacquer: no grain in the dark. */
+  --grain: none;
 }
 
 :root[data-theme="dark"] body {
@@ -48,13 +50,14 @@
 :root[data-theme="dark"] .ui-panel {
   /* Faint marble: soft lighter clouds in the stone and thin gold seams. */
   background:
-    var(--gold-veins) var(--vein-pos, 0 0) / 900px 640px,
+    var(--gold-veins) var(--vein-pos, 30% 40%) / 170% 170% no-repeat,
     radial-gradient(90% 60% at 18% 8%, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0) 70%),
     radial-gradient(70% 50% at 92% 88%, rgba(208, 171, 92, 0.03), rgba(208, 171, 92, 0) 70%),
     linear-gradient(var(--paper-2), #1b1c21);
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 2px 10px rgba(0, 0, 0, 0.45);
 }
-/* Each panel shows a different part of the marble: Panel sets --vein-pos from its own id. */
+/* The marble is sized to each panel (170%), so even a small one shows long seams running through it, not a
+   short piece like a scratch; Panel sets --vein-pos (a % offset) from its own id, so no two look alike. */
 :root[data-theme="dark"] .ui-scrollcard {
   background: linear-gradient(90deg, #1a1b20, #23242a 12%, #23242a 88%, #1a1b20);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
@@ -91,7 +94,7 @@
 
 :root[data-theme="dark"] .ui-sheet {
   background:
-    var(--gold-veins) -260px -40px / 900px 640px,
+    var(--gold-veins) 35% 20% / 160% 160% no-repeat,
     radial-gradient(90% 50% at 20% 0%, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0) 70%),
     linear-gradient(var(--paper-2), var(--paper));
 }

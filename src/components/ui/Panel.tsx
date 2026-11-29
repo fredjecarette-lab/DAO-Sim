@@ -35,7 +35,7 @@ export const Panel: React.FC<PanelProps> = ({
     h ^= h >>> 13;
     h = Math.imul(h, 0xc2b2ae35);
     h = (h ^ (h >>> 16)) >>> 0;
-    return `-${h % 620}px -${(h >>> 10) % 430}px`;
+    return `${h % 101}% ${(h >>> 10) % 101}%`;
   }, [id]);
   return (
     <Tag

@@ -183,8 +183,9 @@ export function claimExpedition(state: GameState, now = Date.now()): GameState |
     unlockedRecipes: blueprint ? [...state.unlockedRecipes, blueprint] : state.unlockedRecipes,
     inventoryGear: [...state.inventoryGear, ...gear],
     lifeSkills: pet ? { ...state.lifeSkills, pets: [...state.lifeSkills.pets, pet] } : state.lifeSkills,
-    // A shared journey brings the squad a little closer.
-    companions: state.companions.map((c) => (a.squad.includes(c.id) ? { ...c, affection: Math.min(100, c.affection + 2) } : c)),
+    // A shared journey brings the squad a little closer, and each of them comes home a level stronger (as the
+    // companion page promises: "Expeditions: a level for everyone who returns").
+    companions: state.companions.map((c) => (a.squad.includes(c.id) ? { ...c, affection: Math.min(100, c.affection + 2), level: Math.min(99, c.level + 1) } : c)),
     expeditions: {
       active: null,
       runs: { ...ex.runs, [e.id]: (ex.runs[e.id] ?? 0) + 1 },

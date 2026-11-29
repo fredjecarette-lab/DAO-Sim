@@ -69,6 +69,11 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
         <Panel animate className="ring-2 ring-gold/60">
           <ScrollHeader title="The squad returns" meta={expeditionDef(ex.report.id)?.name} />
           <p className="text-[13px] leading-relaxed text-ink-2">{sceneText(ex.report.tale)}</p>
+          {ex.report.squad.length > 0 && (
+            <p className="mt-1.5 text-[12px] font-semibold text-jade">
+              {ex.report.squad.map((id) => comps.get(id)?.name).filter(Boolean).join(", ")}: +1 level and +2 {ex.report.squad.length > 1 ? "bond each" : "bond"}
+            </p>
+          )}
           <div className="mt-2.5 flex flex-wrap gap-1.5">
             {Object.entries(ex.report.loot).map(([k, n]) => (
               <span key={k} className="inline-flex items-center gap-1 rounded-full bg-paper-4 px-2 py-0.5 text-[11.5px] font-semibold text-ink-2">
@@ -128,7 +133,10 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
       <Panel>
         <ScrollHeader title="Secret realms" meta={`${open.length}/${EXPEDITIONS.length}`} />
         <About label="How it works" className="-mt-2">
-          <p>One expedition at a time. Pay its way in Spirit Stones; a squad that suits the realm brings home more, and the rarer finds.</p>
+          <p>
+            One expedition at a time. Pay its way in Spirit Stones; a squad that suits the realm brings home more materials and better odds at
+            its blueprint, legendary piece and spirit pet. Everyone who goes comes back a level stronger and a little closer to you.
+          </p>
         </About>
         <ul className="divide-y divide-[color:var(--hairline)]">
           {list.map((e) => {

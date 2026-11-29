@@ -10,8 +10,9 @@ export function scrollToWork(): void {
       const bar = document.querySelector("[data-app-topbar]")?.getBoundingClientRect().bottom ?? 72;
       const r = el?.getBoundingClientRect();
       if (!r || r.top >= bar - 4) return; // already in view
-      const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-      window.scrollTo({ top: Math.max(0, window.scrollY + r.top - bar - 12), behavior: reduced ? "auto" : "smooth" });
+      // A jump, not a smooth scroll: a long smooth scroll while the new scene starts animating stuttered
+      // (playtest). The work block sits at the top of the page, so the jump lands right on it.
+      window.scrollTo({ top: Math.max(0, window.scrollY + r.top - bar - 12), behavior: "auto" });
     })
   );
 }

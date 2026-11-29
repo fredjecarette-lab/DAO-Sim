@@ -2517,6 +2517,16 @@ export interface ActiveBondCommission {
   canComplete: boolean;
   rewardText: string;
   category: "forge" | "scrolls" | "alchemy" | "other";
+  /** What the step asks for, with what you have (the hall's Commissions list shows these, so you need not check
+   *  her page). Items carry their kind and key (names are looked up by the list). */
+  needs: CommissionNeed[];
+}
+
+export interface CommissionNeed {
+  kind: "resource" | "crop" | "pill" | "scroll" | "forged" | "stones" | "power" | "affection" | "trust";
+  key?: string;
+  have: number;
+  need: number;
 }
 
 const HALL_DISPLAY_NAMES: Record<string, string> = {
@@ -2759,7 +2769,20 @@ export function getActiveBondCommissions(
       category = "alchemy";
     }
 
+    const needs: CommissionNeed[] = [];
+    (Object.entries(step.reqResources ?? {}) as [string, number][]).forEach(([k, n]) => needs.push({ kind: "resource", key: k, have: (state.resources as Record<string, number>)?.[k] ?? 0, need: n }));
+    (Object.entries(step.reqHerbs ?? {}) as [string, number][]).forEach(([k, n]) => needs.push({ kind: "crop", key: k, have: (state.herbs as Record<string, number>)[k] ?? 0, need: n }));
+    (Object.entries(step.reqScrolls ?? {}) as [string, number][]).forEach(([k, n]) => needs.push({ kind: "scroll", key: k, have: (state.scrolls as Record<string, number>)?.[k] ?? 0, need: n }));
+    if (step.reqPills) needs.push({ kind: "pill", key: "qiPill", have: state.pills.qiPill ?? 0, need: step.reqPills });
+    if (step.reqIncense) needs.push({ kind: "pill", key: "lotusIncense", have: state.pills.lotusIncense ?? 0, need: step.reqIncense });
+    if (step.reqForgedCount) needs.push({ kind: "forged", have: forgedCount, need: step.reqForgedCount });
+    if (step.reqStones) needs.push({ kind: "stones", have: state.stones, need: step.reqStones });
+    if (step.reqPower) needs.push({ kind: "power", have: playerPower, need: step.reqPower });
+    needs.push({ kind: "affection", have: comp.affection, need: step.reqAffection });
+    if (step.reqTrust !== undefined) needs.push({ kind: "trust", have: comp.trust, need: step.reqTrust });
+
     results.push({
+      needs,
       companionId: comp.id,
       companionName: comp.name,
       portraitUrl: comp.portraitUrl,

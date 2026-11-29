@@ -93,15 +93,15 @@ export const SeclusionSheet: React.FC<SeclusionSheetProps> = ({ open, onClose, g
           </div>
           <dl className="mt-2 grid grid-cols-3 gap-1.5 text-center">
             <div className="rounded-md bg-paper-4 py-1.5">
-              <dt className="text-[10.5px] text-ink-3">Qi rate</dt>
+              <dt className="text-[11px] text-ink-3">Qi rate</dt>
               <dd className="text-[15px] font-bold tabular-nums text-jade">×{mult.toFixed(2)}</dd>
             </div>
             <div className="rounded-md bg-paper-4 py-1.5">
-              <dt className="text-[10.5px] text-ink-3">Expected Qi</dt>
+              <dt className="text-[11px] text-ink-3">Expected Qi</dt>
               <dd className="text-[15px] font-bold tabular-nums text-ink">{formatQi(estQi)}</dd>
             </div>
             <div className="rounded-md bg-paper-4 py-1.5">
-              <dt className="text-[10.5px] text-ink-3">Deviation risk</dt>
+              <dt className="text-[11px] text-ink-3">Deviation risk</dt>
               <dd className={cx("text-[15px] font-bold tabular-nums", risk.total > 0.06 ? "text-vermilion" : "text-gold")}>
                 {(risk.total * 100).toFixed(1)}%
               </dd>

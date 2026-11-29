@@ -8,6 +8,7 @@ import { chapterArt, currentStory, roman, storyArt } from "./storyShared";
 import { MAIN_STORY_CHAPTERS } from "../../data/storyQuests";
 import { preloadImages } from "../../game/imagePreload";
 import { endingFlag } from "../../game/consequences";
+import { useGameNav } from "../shell/navContext";
 
 /**
  * The story scroll: the current scene to read, and where it goes on. A scene without a choice turns
@@ -22,6 +23,7 @@ export const StoryScroll: React.FC<{
   onOpenChronicle: () => void;
   onOpenEpilogue?: () => void;
 }> = ({ open, onClose, game, playerPower, onClaim, onOpenChronicle, onOpenEpilogue }) => {
+  const nav = useGameNav();
   const story = currentStory(game, playerPower);
   // The scene's own CG at a key moment, else the chapter's painting.
   const painting = story ? storyArt(story.chapter.id, story.beat.id) : chapterArt("ch12_pen_of_heaven");
@@ -59,6 +61,14 @@ export const StoryScroll: React.FC<{
             game={game}
             playerPower={playerPower}
             story={story}
+            onGreetAtGate={
+              nav
+                ? () => {
+                    onClose();
+                    nav.jump("sect", "gate");
+                  }
+                : undefined
+            }
             onClaim={(i) => {
               onClaim(i);
               // A choice has its own outcome scene; close the scroll so it can play.

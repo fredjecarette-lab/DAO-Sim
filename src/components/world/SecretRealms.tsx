@@ -17,7 +17,8 @@ import { formatDuration } from "../../data/timedActions";
 import { REALMS } from "../../data/gameData";
 import { Button, InkIcon, ItemIcon, Panel, ProgressBar, ScrollHeader, Seal, cx } from "../ui";
 import { DaoImg } from "../DaoImg";
-import { PlaceBanner } from "./parts";
+import { About, PlaceBanner } from "./parts";
+import { Lock } from "lucide-react";
 import { artFor } from "../../data/artRegistry";
 import { sceneText } from "../ui/SceneText";
 
@@ -111,9 +112,9 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
 
       <Panel>
         <ScrollHeader title="Secret realms" meta={`${open.length}/${EXPEDITIONS.length}`} />
-        <p className="-mt-1 mb-2 text-[11.5px] leading-snug text-ink-3">
-          One expedition at a time. Pay its way in Spirit Stones; a squad that suits the realm brings home more, and the rarer finds.
-        </p>
+        <About label="How it works" className="-mt-2">
+          <p>One expedition at a time. Pay its way in Spirit Stones; a squad that suits the realm brings home more, and the rarer finds.</p>
+        </About>
         <ul className="divide-y divide-[color:var(--hairline)]">
           {list.map((e) => {
             const cost = expeditionCost(e);
@@ -144,13 +145,13 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
                     </span>
                   ))}
                   {prizes.learnable && (
-                    <span className="rounded-full bg-gold/15 px-2 py-0.5 text-[10.5px] font-bold text-[#8a6418]">Blueprint: {prizes.learnable.name}</span>
+                    <span className="rounded-full bg-gold/15 px-2 py-0.5 text-[11px] font-bold text-[#8a6418]">Blueprint: {prizes.learnable.name}</span>
                   )}
                   {!prizes.learnable && prizes.legendary && (
-                    <span className="rounded-full bg-vermilion/10 px-2 py-0.5 text-[10.5px] font-bold text-vermilion">Legendary: rare</span>
+                    <span className="rounded-full bg-vermilion/10 px-2 py-0.5 text-[11px] font-bold text-vermilion">Legendary: rare</span>
                   )}
                   {prizes.pet && (
-                    <span className="rounded-full bg-jade/12 px-2 py-0.5 text-[10.5px] font-bold text-jade">Spirit pet: {prizes.pet.name}</span>
+                    <span className="rounded-full bg-jade/12 px-2 py-0.5 text-[11px] font-bold text-jade">Spirit pet: {prizes.pet.name}</span>
                   )}
                 </div>
                 <div className="mt-1.5 flex items-center gap-2">
@@ -164,7 +165,7 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
                       {squad.length ? fitWord(fit) : "No one free: you go alone"}
                     </span>
                   </div>
-                  <Button variant={afford && !busy ? "jade" : "ghost"} size="sm" disabled={busy || !afford} onClick={() => actions.start(e.id)} className="shrink-0">
+                  <Button variant={afford && !busy ? "primary" : "ghost"} size="sm" disabled={busy || !afford} onClick={() => actions.start(e.id)} className="shrink-0">
                     {busy ? "Squad away" : (
                       <>
                         <InkIcon name="stones" size={12} />
@@ -179,7 +180,8 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
           })}
         </ul>
         {nextLocked && (
-          <p className="mt-3 border-t border-[color:var(--hairline)] pt-2 text-[11.5px] text-ink-3">
+          <p className="mt-3 flex items-center gap-1.5 border-t border-[color:var(--hairline)] pt-2 text-[11.5px] text-ink-3">
+            <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             Next realm opens at {REALMS[nextLocked.minRealm]?.name}: {nextLocked.name}.
           </p>
         )}

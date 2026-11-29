@@ -68,7 +68,7 @@ import { GateMeetingModal } from "./components/companions/GateMeetingModal";
 import { toggleInnerCircle } from "./game/innerCircle";
 import { claimExpedition, dismissExpeditionReport, startExpedition } from "./game/expeditions";
 import { Discovery, markDiscoverySeen, nextDiscovery } from "./data/discoveries";
-import { getJournalCounts } from "./components/shell/nextStep";
+import { getJournalCounts, journalTabFor } from "./components/shell/nextStep";
 import { DaoJournal, JOURNAL_TABS, JournalTab } from "./components/journal/DaoJournal";
 import { FadeSwitch, InkIcon, Seal } from "./components/ui";
 
@@ -105,7 +105,7 @@ import { SKILL_DEFS } from "./data/skills/skillDefs";
 import { levelForXp, levelProgress } from "./data/skills/xp";
 import { getMeditationSpot } from "./data/skills/inner";
 import { useLevelUpAnnouncement } from "./components/skills/LevelUpToast";
-import { claimableLooks, useWardrobeAnnouncement } from "./components/character/useWardrobeNews";
+import { claimableLooks, freshLooks, useWardrobeAnnouncement } from "./components/character/useWardrobeNews";
 import type { GatheringSkillId, IdleSkillId } from "./types/game";
 import { setCraftLootListener, stepGateVisitors } from "./game/engine";
 import { addTechniqueMastery, clampStat, appendLog, advanceQuestProgress, stepGatheringAndStewards, stepTravel, completeFinishedJobs, queueRewardBurst } from "./game/engine";
@@ -3757,7 +3757,8 @@ export default function App() {
 
   const cultivateHeader = (
     <>
-      {awayCard}
+      {/* The away report belongs to the Abode only (not Path, Meridians or Walk). */}
+      {cultivateSubView === "abode" && awayCard}
       {game.tutorial.fromOldSave && game.tutorial.status !== "active" && (
         <GuidedTourCard
           game={game}
@@ -3768,6 +3769,8 @@ export default function App() {
       {compassVisible && game.tutorial.status !== "active" && (
         <NextStepSlip
           game={game}
+          // The Abode shows these itself (the hero breakthrough button, the mandate slip).
+          skip={cultivateSubView === "abode" ? ["breakthrough", "mandates"] : undefined}
           onJump={handleActionJump}
           onBreakthrough={handleBreakthrough}
           onOpenLatestDispatch={openLatestDispatch}
@@ -3786,6 +3789,11 @@ export default function App() {
   // A skill levels up: the top bar announces it for a moment (TopBar).
   const levelUpNews = useLevelUpAnnouncement(game);
   const wardrobeNews = useWardrobeAnnouncement(game, setGame, boot.phase === "done");
+  // Looks already earned when the game opens are announced quietly (the log and the Wardrobe badge): the
+  // banner covered the top bar for seconds after every launch. Only vestments that arrive in play get it.
+  const launchLooks = useRef<Set<string> | null>(null);
+  if (boot.phase === "done" && !launchLooks.current) launchLooks.current = new Set(freshLooks(game));
+  const shownWardrobeNews = wardrobeNews && !launchLooks.current?.has(wardrobeNews.costumeId) ? wardrobeNews : null;
 
   // Life-skill screens (Character › Life), also shown inside a Sect building (Spirit Vein, Kitchen).
   const lifeViewProps: Omit<LifeSkillsViewProps, "openSkill" | "onOpenSkill"> = {
@@ -3859,23 +3867,12 @@ export default function App() {
         maxQi={realm.maxQi}
         journalCount={journalCounts.total}
         onOpenCharacter={() => handleActionJump("character", "hero")}
-        onOpenJournal={() =>
-          handleActionJump(
-            "journal",
-            journalCounts.story + journalCounts.dispatches > 0
-              ? "path"
-              : journalCounts.messages > 0
-              ? "messages"
-              : journalCounts.mandates > 0
-              ? "mandates"
-              : journalTab
-          )
-        }
+        onOpenJournal={() => handleActionJump("journal", journalTabFor(journalCounts))}
         onOpenMenu={() => setMenuOpen(true)}
         activeGather={activeGatherInfo}
         levelUp={game.tutorial?.status !== "active" && game.protagonist.customized ? levelUpNews : null}
         onOpenLevelUp={(skill) => openSkillInPlace(skill)}
-        wardrobeNews={game.tutorial?.status !== "active" ? wardrobeNews : null}
+        wardrobeNews={game.tutorial?.status !== "active" ? shownWardrobeNews : null}
         onOpenWardrobe={() => {
           setCreatorTab("wardrobe");
           setCreatorOpen(true);
@@ -3904,6 +3901,7 @@ export default function App() {
             realm={realm}
             realmIndex={game.realmIndex}
             onOpenStory={() => setStoryOpen(true)}
+            onOpenMandates={() => handleActionJump("journal", "mandates")}
             totalRealms={REALMS.length}
             qi={game.qi}
             tapQi={economy.tapQi}
@@ -4416,7 +4414,6 @@ export default function App() {
       <GameplayGuideModal
         isOpen={guideOpen}
         onClose={() => setGuideOpen(false)}
-        onReplayTutorial={handleReplayTutorial}
       />
 
       <SettingsModal
@@ -4425,7 +4422,8 @@ export default function App() {
         onClose={() => setSettingsOpen(false)}
         onImportSave={handleImportSave}
         onResetSave={handleResetSave}
-        onReplayTutorial={handleReplayTutorial}
+        muted={muted}
+        onToggleSound={toggleSound}
       />
 
       {creatorOpen && (

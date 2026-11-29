@@ -22,6 +22,7 @@ import {
   BuildingUpgradesPanel,
   InnerPavilionPanel,
   LibraryPanel,
+  HallMasterPicker,
   ShadowHallPanel,
   SoilUpgradesSection,
   TierBadge,
@@ -31,6 +32,7 @@ import { getActiveBondCommissions } from "../data/storyQuests";
 import {
   Companion,
   CropKey,
+  EquipPos,
   GameState,
   PillKey,
   PlotState,
@@ -54,6 +56,7 @@ import {
   Button,
   EmptyState,
   FadeSwitch,
+  FilterChips,
   InkIcon,
   Panel,
   RibbonTabs,
@@ -127,12 +130,10 @@ const SCREEN_TABS: Record<string, { id: string; label: string }[]> = {
   alchemy_hall: [{ id: "brew", label: "Brew" }],
   artifact_forge: [{ id: "forge", label: "Forge" }],
   talisman_pavilion: [{ id: "scribe", label: "Scribe" }],
+  // The records (Archive, Bestiary, Collection, Gallery) share one Codex tab, picked with chips inside it.
   scripture_tower: [
     { id: "study", label: "Study" },
-    { id: "codex", label: "Archive" },
-    { id: "bestiary", label: "Bestiary" },
-    { id: "collection", label: "Collection" },
-    { id: "gallery", label: "Gallery" },
+    { id: "codex", label: "Codex" },
   ],
   martial_arena: [
     { id: "train", label: "Train" },
@@ -148,6 +149,16 @@ const SCREEN_TABS: Record<string, { id: string; label: string }[]> = {
   shadow_hall: [{ id: "network", label: "Network" }],
   spirit_kitchen: [{ id: "cook", label: "Cook" }],
 };
+
+/** The Archive Pavilion's Codex: one tab, four kinds of record (old tab ids still open the right one). */
+type CodexSub = "codex" | "bestiary" | "collection" | "gallery";
+const CODEX_SUBS: { id: CodexSub; label: string }[] = [
+  { id: "codex", label: "Archive" },
+  { id: "bestiary", label: "Bestiary" },
+  { id: "collection", label: "Collection" },
+  { id: "gallery", label: "Gallery" },
+];
+const isCodexSub = (id: string | null | undefined): id is CodexSub => CODEX_SUBS.some((c) => c.id === id);
 
 /** Station that runs inside each building (for the "working" state on the hall list). */
 const STATION_OF: Record<string, JobStation> = {
@@ -212,6 +223,9 @@ interface SectAndAlchemyViewProps {
   onStopGather: () => void;
   onAssignSteward: (station: StewardStationId, companionId: string | null) => void;
   onForgeItem: (recipeId: string) => void;
+  /** Wear a piece of gear (the Forge offers "Equip" on a piece just forged). Optional: without it the
+   *  Forge links to Character › Hero instead. App passes handleEquipProtagonist. */
+  onEquipGear?: (slot: EquipPos, uid: string) => void;
   /** Opens Character › Hero (equipment moved out of the Forge). */
   onManageGear: () => void;
   onScribeScroll: (key: ScrollKey) => void;
@@ -593,6 +607,7 @@ const BuildingScreen: React.FC<
   onStopGather,
   onAssignSteward,
   onForgeItem,
+  onEquipGear,
   onManageGear,
   onScribeScroll,
   onUseUtilityScroll,
@@ -626,10 +641,15 @@ const BuildingScreen: React.FC<
     !jobs.some((j) => j.station === "build") &&
     canPay(game, getBuildingUpgradeCost(buildingId, level));
   const tabs = [...(SCREEN_TABS[buildingId] ?? []), { id: "upgrades", label: "Upgrades", badge: canUpgrade }];
-  const [tab, setTab] = useState<string>(initialTab ?? tabs[0].id);
+  const [tab, setTab] = useState<string>(isCodexSub(initialTab) ? "codex" : initialTab ?? tabs[0].id);
+  const [codexSub, setCodexSub] = useState<CodexSub>(isCodexSub(initialTab) ? initialTab : "codex");
+  const [pickerOpen, setPickerOpen] = useState(false);
   useEffect(() => {
     if (!innerReq) return;
-    if (tabs.some((t) => t.id === innerReq)) setTab(innerReq);
+    if (buildingId === "scripture_tower" && isCodexSub(innerReq)) {
+      setTab("codex");
+      setCodexSub(innerReq);
+    } else if (tabs.some((t) => t.id === innerReq)) setTab(innerReq);
     else if (innerReq in SKILL_DEFS && lifeView) {
       setTab(tabs[0].id);
       setHallSkill(innerReq as IdleSkillId);
@@ -681,6 +701,7 @@ const BuildingScreen: React.FC<
       onUseUtilityScroll={onUseUtilityScroll}
       onDeliverCommission={onAdvanceCompanionBondQuest}
       onManageGear={onManageGear}
+      onEquipGear={onEquipGear}
       onOpenUpgrades={openUpgrades}
       heroPortrait={lifeView?.heroPortrait}
     />
@@ -696,6 +717,7 @@ const BuildingScreen: React.FC<
           onUpgrade={onUpgradeBuilding}
           onFocusJob={onFocusJob}
           onAssignMaster={onAssignBuildingMaster}
+          onChooseMaster={() => setPickerOpen(true)}
         >
           {buildingId === "herb_terrace" && <SoilUpgradesSection game={game} onUpgradeSoil={onUpgradeSoil} />}
         </BuildingUpgradesPanel>
@@ -724,13 +746,12 @@ const BuildingScreen: React.FC<
             tenderFigure={[masterComp?.id, game.stewards.garden].map((id) => id && artFor("figures/companions", id)).find(Boolean) || artFor("figures/gather", "farming_tend") || artFor("figures/hero", "walk")}
           />
             {tab !== "seeds" && onSetGardenMandate && <GardenMandatePanel game={game} onSetMandate={onSetGardenMandate} />}
+            {tab !== "seeds" && <GardenKeeperPanel game={game} onAssignSteward={onAssignSteward} />}
           </div>
         );
       case "alchemy_hall":
         return productionStation("alchemy");
       case "spirit_vein":
-        if (hallSkill && lifeView)
-          return <LifeSkillsView {...lifeView} openSkill={hallSkill} onOpenSkill={(sk) => setHallSkill(sk)} backLabel={def?.name ?? "Back"} />;
         return (
           <GatherPanel
             skillXp={game.skillXp}
@@ -753,20 +774,24 @@ const BuildingScreen: React.FC<
       case "talisman_pavilion":
         return productionStation("scribe");
       case "spirit_kitchen":
-        if (hallSkill && lifeView)
-          return <LifeSkillsView {...lifeView} openSkill={hallSkill} onOpenSkill={(sk) => setHallSkill(sk)} backLabel={def?.name ?? "Back"} />;
         return (
           <div className="space-y-4">
-            <Panel padding="sm" className="flex items-center gap-3">
-              <Seal glyph="漁" tone="ink" size={30} />
-              <p className="min-w-0 flex-1 text-[12px] leading-snug text-ink-2">
-                Each Kitchen level speeds Cooking and Spirit Fishing. Catch fish here, by the kitchen's pond.
-              </p>
-              <Button variant="quiet" size="sm" onClick={() => openHallSkill("fishing")}>
-                Fish ›
-              </Button>
-            </Panel>
             {productionStation("cooking")}
+            {/* Spirit Fishing is worked by the kitchen's pond: one slim row to its page. */}
+            <button
+              type="button"
+              onClick={() => openHallSkill("fishing")}
+              className="ui-panel pressable flex min-h-[52px] w-full items-center gap-3 px-3 py-2 text-left"
+            >
+              <Seal glyph="漁" tone="ink" size={28} />
+              <span className="min-w-0 flex-1">
+                <span className="block text-[13px] font-bold text-ink">
+                  Spirit Fishing <span className="tabular-nums text-gold">Lv.{levelForXp(game.skillXp.fishing ?? 0)}</span>
+                </span>
+                <span className="block truncate text-[11.5px] text-ink-3">By the kitchen’s pond · each Kitchen level speeds it</span>
+              </span>
+              <span className="shrink-0 text-[13px] font-semibold text-vermilion">Fish ›</span>
+            </button>
           </div>
         );
       case "scripture_tower":
@@ -781,21 +806,32 @@ const BuildingScreen: React.FC<
             />
           );
         }
-        // The Collection (items you've found) is open before the Archive is restored, as it always was.
-        if (tab === "collection") return <CollectionTab game={game} />;
-        return level === 0 ? (
-          <BuildFirstNotice name="The Archive" onOpenUpgrades={openUpgrades} />
-        ) : (
-          <CompendiumAndSamsaraPanel
-            key={tab}
-            game={game}
-            initialCategory={tab === "gallery" ? "art_gallery" : tab === "bestiary" ? "bestiary" : undefined}
-            categories={
-              tab === "gallery" ? ["art_gallery"] : tab === "bestiary" ? ["bestiary"] : ["companions", "world", "alchemy_relics", "chronicles"]
-            }
-            onOpenSamsara={onOpenSamsara}
-            onOpenCompanionChat={onOpenCompanionChat}
-          />
+        // Codex: the four kinds of record as chips. The Collection (items you've found) is open before the
+        // Archive is restored, as it always was.
+        return (
+          <div className="space-y-3">
+            <FilterChips<CodexSub> label="Records" value={codexSub} onChange={setCodexSub} options={CODEX_SUBS} className="mb-0" />
+            {codexSub === "collection" ? (
+              <CollectionTab game={game} />
+            ) : level === 0 ? (
+              <BuildFirstNotice name="The Archive" onOpenUpgrades={openUpgrades} />
+            ) : (
+              <CompendiumAndSamsaraPanel
+                key={codexSub}
+                game={game}
+                initialCategory={codexSub === "gallery" ? "art_gallery" : codexSub === "bestiary" ? "bestiary" : undefined}
+                categories={
+                  codexSub === "gallery"
+                    ? ["art_gallery"]
+                    : codexSub === "bestiary"
+                    ? ["bestiary"]
+                    : ["companions", "world", "alchemy_relics", "chronicles"]
+                }
+                onOpenSamsara={onOpenSamsara}
+                onOpenCompanionChat={onOpenCompanionChat}
+              />
+            )}
+          </div>
         );
       case "martial_arena":
         // Body Tempering sessions run here (Character › Life keeps the skill's record).
@@ -866,6 +902,24 @@ const BuildingScreen: React.FC<
     }
   })();
 
+  // A skill opened inside this hall (Spirit Vein › Mining, the Kitchen's fishing) is a page of its own: one
+  // back link to the hall, no hall header above it, so its work is on the first screen.
+  if (hallSkill && lifeView) {
+    return (
+      <LifeSkillsView
+        {...lifeView}
+        openSkill={hallSkill}
+        onOpenSkill={(sk) => setHallSkill(sk)}
+        backLabel={BUILDING_SHORT_NAME[buildingId] ?? def?.name ?? "Back"}
+        inHall
+      />
+    );
+  }
+
+  const station = STATION_OF[buildingId];
+  const working = Boolean(station && jobs.some((j) => j.station === station));
+  const masterLabel = masterFit?.specialtyTitle ?? "Hall Master";
+
   return (
     <div className="space-y-4">
       <BuildingHeader
@@ -876,9 +930,15 @@ const BuildingScreen: React.FC<
         imageFilter={stageArt.imageFilter}
         stageLabel={stageArt.stageLabel}
         onBack={onBack}
+        compact={working}
       >
         {(masterComp || recruited.length > 0) && (
-          <div className="flex min-h-[52px] items-center gap-2.5 px-3.5 py-1.5">
+          <button
+            type="button"
+            onClick={() => setPickerOpen(true)}
+            className="pressable flex min-h-[48px] w-full items-center gap-2.5 px-3.5 py-1.5 text-left"
+            aria-label={masterComp ? `Hall Master ${masterComp.name}: change` : "Choose a Hall Master"}
+          >
             {masterComp && masterFit ? (
               <>
                 <DaoImg
@@ -891,21 +951,20 @@ const BuildingScreen: React.FC<
                     <span className="truncate">{masterComp.name}</span>
                     <TierBadge tier={masterFit.tier} />
                   </span>
-                  <span className="block truncate text-[11.5px] text-jade">{masterFit.effectLabel}</span>
+                  <span className="block truncate text-[11.5px] text-jade" title={masterLabel}>
+                    {masterFit.effectLabel}
+                  </span>
                 </span>
+                <span className="shrink-0 text-[12.5px] font-semibold text-vermilion">Change ›</span>
               </>
             ) : (
               <>
                 <Seal glyph="監" tone="muted" size={26} />
-                <span className="min-w-0 flex-1 text-[12.5px] text-ink-3">No overseer</span>
+                <span className="min-w-0 flex-1 text-[12.5px] text-ink-3">No Hall Master</span>
+                <span className="shrink-0 text-[12.5px] font-semibold text-vermilion">Choose ›</span>
               </>
             )}
-            {tab !== "upgrades" && (
-              <Button variant="quiet" size="sm" onClick={openUpgrades}>
-                {masterComp ? "Change" : "Assign"} ›
-              </Button>
-            )}
-          </div>
+          </button>
         )}
       </BuildingHeader>
 
@@ -920,6 +979,65 @@ const BuildingScreen: React.FC<
       <FadeSwitch switchKey={tab} index={tabIndex}>
         {content}
       </FadeSwitch>
+
+      <HallMasterPicker
+        open={pickerOpen}
+        onClose={() => setPickerOpen(false)}
+        buildingId={buildingId}
+        game={game}
+        onAssignMaster={onAssignBuildingMaster}
+      />
     </div>
+  );
+};
+
+/**
+ * Herb Terrace › the Garden Keeper: a companion who harvests ripe plots, replants your chosen seed and tends
+ * the beds every cycle (it was a steward post on the Spirit Vein page, far from the garden).
+ */
+const GardenKeeperPanel: React.FC<{
+  game: GameState;
+  onAssignSteward: (station: StewardStationId, companionId: string | null) => void;
+}> = ({ game, onAssignSteward }) => {
+  const keeperId = game.stewards.garden ?? "";
+  const onMission = new Set(game.activeMissions.flatMap((m) => m.companionIds));
+  const choices = game.companions.filter(
+    (c) =>
+      c.id === keeperId ||
+      (c.recruited &&
+        !c.staysInDomain &&
+        !game.partyIds.includes(c.id) &&
+        !onMission.has(c.id) &&
+        !Object.entries(game.stewards).some(([k, v]) => k !== "garden" && v === c.id))
+  );
+  const keeper = game.companions.find((c) => c.id === keeperId) ?? null;
+  if (!keeper && choices.length === 0) return null;
+  return (
+    <Panel padding="sm">
+      <div className="flex items-center gap-3">
+        {keeper ? (
+          <DaoImg src={keeper.portraitUrl} alt="" className="h-9 w-9 shrink-0 rounded-full border border-gold object-cover object-top" />
+        ) : (
+          <Seal glyph="園" tone="muted" size={30} />
+        )}
+        <span className="min-w-0 flex-1">
+          <span className="block text-[13px] font-semibold text-ink">Garden Keeper</span>
+          <span className="block text-[11.5px] leading-snug text-ink-3">Harvests ripe plots, replants your chosen seed and tends each cycle.</span>
+        </span>
+      </div>
+      <select
+        aria-label="Garden Keeper"
+        value={keeperId}
+        onChange={(e) => onAssignSteward("garden", e.target.value ? e.target.value : null)}
+        className="mt-2 min-h-[44px] w-full rounded-lg border border-ink-2/25 bg-paper-4 px-2.5 text-[13px] font-medium text-ink"
+      >
+        <option value="">No keeper</option>
+        {choices.map((c) => (
+          <option key={c.id} value={c.id}>
+            {c.name} (Lv.{c.level})
+          </option>
+        ))}
+      </select>
+    </Panel>
   );
 };

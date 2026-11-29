@@ -39,12 +39,19 @@ import { HuntCompanionBlock, type HuntRef } from "./HuntCompanion";
 import { huntPerks } from "../../data/martial/huntCompanions";
 import { emitItemBurst } from "../RewardFlyOverlay";
 import { windowOpen } from "../../utils/windowNav";
+import { Toggle } from "../ui/Toggle";
+import { Segmented } from "../ui/Segmented";
+import { shortName } from "../../data/domains";
+import { Lock } from "lucide-react";
 
 const STYLE_META: Record<CombatStyle, { name: string; glyph: string; tone: SealTone; blurb: string }> = {
   blade: { name: "Blade Arts", glyph: "劍", tone: "vermilion", blurb: "Steady strikes. Beasts and armoured foes fear it." },
   flyingsword: { name: "Flying Sword", glyph: "飛", tone: "jade", blurb: "Fast, light, often critical. Swift and winged things fall to it." },
   spellcraft: { name: "Spellcraft", glyph: "符", tone: "gold", blurb: "Slow, heavy talismans. Spirits, ghosts and constructs break under it." },
 };
+
+const STYLE_SHORT: Record<CombatStyle, string> = { blade: "Blade", flyingsword: "Flying Sword", spellcraft: "Spellcraft" };
+const SETUP_KEY = "fated-dao:hunt-setup-open";
 
 const RISK: Record<string, { label: string; cls: string }> = {
   trivial: { label: "Trivial", cls: "text-ink-3" },
@@ -117,11 +124,30 @@ export const HuntingGrounds: React.FC<{
   useEffect(() => () => window.clearTimeout(closeTimer.current), []);
   const [sheet, setSheet] = useState<{ zi: number; monster: MonsterDef } | null>(null);
   const [foodOpen, setFoodOpen] = useState(false);
+  // The setup (style, food, companion) folds into one line; whether it is open is remembered on this phone.
+  const [setupOpen, setSetupOpen] = useState(() => {
+    try {
+      return localStorage.getItem(SETUP_KEY) === "1";
+    } catch {
+      return false;
+    }
+  });
+  const setSetup = (open: boolean) => {
+    setSetupOpen(open);
+    try {
+      localStorage.setItem(SETUP_KEY, open ? "1" : "0");
+    } catch {
+      /* private mode: just not remembered */
+    }
+  };
 
   const dish = getDish(game.lifeSkills?.provisionDishId);
   const dishCount = dish ? game.lifeSkills.dishes[dish.id] ?? 0 : 0;
   const totalFood = Object.values(game.lifeSkills?.dishes ?? {}).reduce((s, v) => s + (v ?? 0), 0);
   const sets = Object.entries(rates.protoGearBonus.sets).filter(([, c]) => c >= 2);
+  const foodLabel = totalFood === 0 ? "No food" : dish ? `${dish.name} ×${formatNum(dishCount)}` : `${formatNum(totalFood)} ${totalFood === 1 ? "dish" : "dishes"}`;
+  const huntMate = huntCompanion(game);
+  const companionLabel = huntMate ? `with ${shortName(huntMate.name)}` : "Alone";
   // What a companion's effects are measured against: the creature you hunt, or the first of your best open region.
   const refHunt = useMemo<HuntRef | null>(() => {
     const zi = huntZone >= 0 ? huntZone : highestOpen;
@@ -134,99 +160,104 @@ export const HuntingGrounds: React.FC<{
 
   return (
     <div className="space-y-4">
-      {/* ------------------------------------------------ your hunting stats */}
-      <Panel>
-        <ScrollHeader title="The Martial Path" meta={`Combat Lv ${combatLevel(game)}`} />
-        <div className="grid grid-cols-3 gap-1.5" role="radiogroup" aria-label="Fighting style">
-          {(Object.keys(STYLE_META) as CombatStyle[]).map((s) => {
-            const meta = STYLE_META[s];
-            const lp = levelProgress((game.skillXp as Record<string, number>)[s] ?? 0);
-            const on = m.style === s;
-            return (
-              <button
-                key={s}
-                type="button"
-                role="radio"
-                aria-checked={on}
-                onClick={() => actions.setStyle(s)}
-                className={cx(
-                  "pressable flex flex-col items-center gap-1 rounded-lg border px-1 py-2 text-center",
-                  on ? "border-gold bg-paper-4 shadow-[0_0_0_1px_var(--gold)]" : "border-ink/15 bg-paper-2/60"
-                )}
-              >
-                <Seal glyph={meta.glyph} tone={on ? meta.tone : "muted"} size={26} />
-                <span className={cx("text-[11.5px] font-bold leading-tight", on ? "text-ink" : "text-ink-3")}>{meta.name}</span>
-                <span className="text-[11px] tabular-nums text-ink-3">Lv {lp.level}</span>
-              </button>
-            );
-          })}
-        </div>
-        <p className="mt-2 text-[11.5px] leading-snug text-ink-3">
-          {STYLE_META[m.style].blurb} Each style keeps its own gear loadout.
-        </p>
-        <div className="mt-2.5 grid grid-cols-4 gap-1.5">
-          <StatTile label="Attack" value={n(prof.atk)} tone="vermilion" />
-          <StatTile label="Defence" value={n(prof.def)} tone="jade" />
-          <StatTile label="Health" value={n(prof.maxHp)} tone="gold" />
-          <StatTile label="Crit" value={`${Math.round(prof.crit * 100)}%`} />
-        </div>
-        {sets.length > 0 && (
-          <p className="mt-2 text-[11.5px] leading-snug text-[#593b8b]">
-            {sets.map(([line, c]) => `${ZONES[Number(line)]?.gear?.setName ?? ZONES[Number(line)]?.name} ×${c}`).join(" · ")} ·{" "}
-            {SET_BONUS.filter((b) => sets.some(([, c]) => c >= b.pieces)).map((b) => b.text).join(" · ")}
-          </p>
-        )}
-
-        {/* Food */}
-        <div className="mt-3 rounded-md border border-ink/10 bg-paper-2/70 p-2.5">
-          <div className="flex items-center gap-2.5">
-            <button type="button" className="pressable shrink-0" onClick={() => setFoodOpen(true)} aria-label="Choose food">
-              {dish ? <ItemIcon kind="dish" itemKey={dish.id} size={40} /> : <Seal glyph="食" tone="muted" size={40} />}
-            </button>
-            <div className="min-w-0 flex-1">
-              <div className="truncate text-[13px] font-bold text-ink">{dish ? dish.name : "No food chosen"}</div>
-              <div className="text-[11.5px] text-ink-3">
-                {/* The count sits in the line, not on the picture (it covered the dish). */}
-                {dish ? `Heals ${Math.round(dish.heal * 100)}% · ${formatNum(dishCount)} left` : ""}
-                {!dish || totalFood !== dishCount
-                  ? `${dish ? " · " : ""}${formatNum(totalFood)} ${totalFood === 1 ? "dish" : "dishes"} in the bag`
-                  : ""}
-              </div>
-            </div>
-            <Button variant={m.autoEat ? "jade" : "ghost"} size="sm" onClick={actions.toggleAutoEat}>
-              Auto-eat {m.autoEat ? "on" : "off"}
-            </Button>
-          </div>
-          {m.autoEat && (
-            <label className="mt-2 flex items-center gap-2 text-[12px] text-ink-2">
-              <span className="shrink-0">Eat below</span>
-              <input
-                type="range"
-                min={20}
-                max={90}
-                step={5}
-                value={Math.round(m.eatAt * 100)}
-                onChange={(e) => actions.setEatAt(Number(e.target.value) / 100)}
-                className="h-2 min-w-0 flex-1 accent-[var(--jade)]"
-                aria-label="Eat when health falls below"
-              />
-              <span className="w-9 shrink-0 text-right font-bold tabular-nums text-jade">{Math.round(m.eatAt * 100)}%</span>
-            </label>
-          )}
-          {totalFood === 0 && (
-            <p className="mt-1.5 text-[11.5px] leading-snug text-vermilion">
-              No food: you will fall back when your health runs low.{" "}
-              {onOpenCooking && (
-                <button type="button" className="font-bold underline underline-offset-2" onClick={onOpenCooking}>
-                  Cook something
-                </button>
-              )}
+      {/* ------------------------------------------------ your hunting setup: one line that opens it */}
+      <Panel padding="sm">
+        <button
+          type="button"
+          className="pressable flex w-full items-center gap-3 text-left"
+          onClick={() => setSetup(!setupOpen)}
+          aria-expanded={setupOpen}
+        >
+          <Seal glyph={STYLE_META[m.style].glyph} tone={STYLE_META[m.style].tone} size={30} />
+          <span className="min-w-0 flex-1">
+            <span className="flex items-baseline gap-2">
+              <span className="font-heading text-[15.5px] leading-snug text-ink">The Martial Path</span>
+              <span className="shrink-0 text-[11.5px] tabular-nums text-ink-3">Combat Lv {combatLevel(game)}</span>
+            </span>
+            <span className="block truncate text-[12px] font-semibold leading-snug text-ink-2">
+              {STYLE_SHORT[m.style]} · <span className={cx(totalFood === 0 && "text-vermilion")}>{foodLabel}</span> · {companionLabel}
+            </span>
+          </span>
+          <FoldToggle open={setupOpen} />
+        </button>
+        {setupOpen && (
+          <div className="anim-unroll pt-3">
+            <Segmented<CombatStyle>
+              label="Fighting style"
+              value={m.style}
+              onChange={(s) => actions.setStyle(s)}
+              options={(Object.keys(STYLE_META) as CombatStyle[]).map((s) => ({
+                id: s,
+                label: STYLE_META[s].name,
+                sub: `Lv ${levelProgress((game.skillXp as Record<string, number>)[s] ?? 0).level}`,
+              }))}
+            />
+            <p className="mt-2 text-[11.5px] leading-snug text-ink-3">
+              {STYLE_META[m.style].blurb} Each style keeps its own gear loadout.
             </p>
-          )}
-        </div>
+            <div className="mt-2.5 grid grid-cols-4 gap-1.5">
+              <StatTile label="Attack" value={n(prof.atk)} tone="vermilion" />
+              <StatTile label="Defence" value={n(prof.def)} tone="jade" />
+              <StatTile label="Health" value={n(prof.maxHp)} tone="gold" />
+              <StatTile label="Crit" value={`${Math.round(prof.crit * 100)}%`} />
+            </div>
+            {sets.length > 0 && (
+              <p className="mt-2 text-[11.5px] leading-snug text-[#593b8b]">
+                {sets.map(([line, c]) => `${ZONES[Number(line)]?.gear?.setName ?? ZONES[Number(line)]?.name} ×${c}`).join(" · ")} ·{" "}
+                {SET_BONUS.filter((b) => sets.some(([, c]) => c >= b.pieces)).map((b) => b.text).join(" · ")}
+              </p>
+            )}
 
-        {/* The companion hunting beside you (one at most). */}
-        <HuntCompanionBlock game={game} refHunt={refHunt} onPick={actions.setCompanion} />
+            {/* Food */}
+            <div className="mt-3 rounded-md border border-ink/10 bg-paper-2/70 p-2.5">
+              <div className="flex items-center gap-2.5">
+                <button type="button" className="pressable shrink-0" onClick={() => setFoodOpen(true)} aria-label="Choose food">
+                  {dish ? <ItemIcon kind="dish" itemKey={dish.id} size={40} /> : <Seal glyph="食" tone="muted" size={40} />}
+                </button>
+                <div className="min-w-0 flex-1">
+                  <div className="truncate text-[13px] font-bold text-ink">{dish ? dish.name : "No food chosen"}</div>
+                  <div className="text-[11.5px] text-ink-3">
+                    {/* The count sits in the line, not on the picture (it covered the dish). */}
+                    {dish ? `Heals ${Math.round(dish.heal * 100)}% · ${formatNum(dishCount)} left` : ""}
+                    {!dish || totalFood !== dishCount
+                      ? `${dish ? " · " : ""}${formatNum(totalFood)} ${totalFood === 1 ? "dish" : "dishes"} in the bag`
+                      : ""}
+                  </div>
+                </div>
+              </div>
+              <Toggle on={m.autoEat} onChange={() => actions.toggleAutoEat()} label="Auto-eat" className="mt-1.5 w-full" />
+              {m.autoEat && (
+                <label className="mt-1 flex items-center gap-2 text-[12px] text-ink-2">
+                  <span className="shrink-0">Eat below</span>
+                  <input
+                    type="range"
+                    min={20}
+                    max={90}
+                    step={5}
+                    value={Math.round(m.eatAt * 100)}
+                    onChange={(e) => actions.setEatAt(Number(e.target.value) / 100)}
+                    className="h-2 min-w-0 flex-1 accent-[var(--jade)]"
+                    aria-label="Eat when health falls below"
+                  />
+                  <span className="w-9 shrink-0 text-right font-bold tabular-nums text-jade">{Math.round(m.eatAt * 100)}%</span>
+                </label>
+              )}
+              {totalFood === 0 && (
+                <p className="mt-1.5 text-[11.5px] leading-snug text-vermilion">
+                  No food: you will fall back when your health runs low.{" "}
+                  {onOpenCooking && (
+                    <button type="button" className="font-bold underline underline-offset-2" onClick={onOpenCooking}>
+                      Cook something
+                    </button>
+                  )}
+                </p>
+              )}
+            </div>
+
+            {/* The companion hunting beside you (one at most). */}
+            <HuntCompanionBlock game={game} refHunt={refHunt} onPick={actions.setCompanion} />
+          </div>
+        )}
       </Panel>
 
       {/* ------------------------------------------------ the hunt in progress */}
@@ -250,7 +281,13 @@ export const HuntingGrounds: React.FC<{
               aria-expanded={expanded}
               disabled={!open}
             >
-              <Seal glyph={open ? String(zi + 1) : "鎖"} tone={huntZone === zi ? "vermilion" : open ? "ink" : "muted"} size={30} />
+              {open ? (
+                <Seal glyph={String(zi + 1)} tone={huntZone === zi ? "vermilion" : "ink"} size={30} />
+              ) : (
+                <span className="grid h-[30px] w-[30px] shrink-0 place-items-center text-ink-3" aria-hidden="true">
+                  <Lock className="h-[18px] w-[18px]" />
+                </span>
+              )}
               <span className="min-w-0 flex-1">
                 <span className="block font-heading text-[15.5px] leading-snug text-ink">{zone.name}</span>
                 <span className="block text-[11.5px] leading-snug text-ink-3">
@@ -447,8 +484,8 @@ const MonsterRow: React.FC<{
             <span className={cx("truncate text-[13.5px] font-bold", unlocked ? "text-ink" : "text-ink-3")}>
               {unlocked || known ? monster.name : isBoss ? "The Guardian" : "Something stirs…"}
             </span>
-            {isBoss && <span className="shrink-0 text-[10.5px] font-bold uppercase tracking-wider text-[#8a6418]">Guardian</span>}
-            {isElite && <span className="shrink-0 text-[10.5px] font-bold uppercase tracking-wider text-jade">Elite</span>}
+            {isBoss && <span className="shrink-0 text-[11px] font-bold uppercase tracking-wider text-[#8a6418]">Guardian</span>}
+            {isElite && <span className="shrink-0 text-[11px] font-bold uppercase tracking-wider text-jade">Elite</span>}
           </span>
           <span className="block text-[11.5px] tabular-nums text-ink-3">
             {unlocked
@@ -466,7 +503,7 @@ const MonsterRow: React.FC<{
             )}
           </span>
         )}
-        {hunting && <span className="shrink-0 rounded-full bg-vermilion px-2 py-0.5 text-[10px] font-bold text-white">Hunting</span>}
+        {hunting && <span className="shrink-0 rounded-full bg-vermilion px-2 py-0.5 text-[11px] font-bold text-white">Hunting</span>}
       </button>
     </li>
   );

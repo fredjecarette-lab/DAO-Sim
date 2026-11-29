@@ -1,8 +1,9 @@
 import React from "react";
 import type { GameState } from "../../types/game";
 import { ProgressBar, Seal, cx } from "../ui";
-import { chapterName, currentStory, extraConditions, recruitWait, sceneCompanions } from "./storyShared";
+import { chapterName, currentStory, extraConditions, recruitHint, sceneCompanions } from "./storyShared";
 import { SceneCast } from "./SceneCast";
+import { useGameNav } from "../shell/navContext";
 
 /**
  * The main story on the Cultivate screen (and the Journal): the scene you're in and what it asks;
@@ -15,8 +16,10 @@ export const StoryTile: React.FC<{
   className?: string;
   "data-tutorial"?: string;
 }> = ({ game, playerPower, onOpen, className, ...rest }) => {
+  const nav = useGameNav();
   const story = currentStory(game, playerPower);
   const ready = Boolean(story?.progress.met);
+  const wait = story && !ready ? recruitHint(story.beat, game, playerPower) : null;
   // Every condition of the scene (the main one and its "also"s): a ✓ for each one done, so "57/57" beside a full
   // bar no longer hides the part still open (playtest: "Reach Nascent Soul … and recruit 7 co…" read as done).
   const parts = story && !ready
@@ -33,9 +36,16 @@ export const StoryTile: React.FC<{
   ));
   const partsFrac = parts.length ? parts.reduce((sum, x) => sum + Math.min(1, x.current / Math.max(1, x.target)), 0) / parts.length : 0;
   return (
-    <button
-      type="button"
+    // A div acting as the button, so the “Greet at the Gate ›” link inside it can be a real button of its own.
+    <div
+      role="button"
+      tabIndex={0}
       onClick={onOpen}
+      onKeyDown={(e) => {
+        if (e.target !== e.currentTarget || (e.key !== "Enter" && e.key !== " ")) return;
+        e.preventDefault();
+        onOpen();
+      }}
       data-tutorial={rest["data-tutorial"]}
       aria-label={story ? `The Chronicle, ${chapterName(story.chapter)}: ${story.beat.title}${ready ? ", the story continues" : ""}` : "The Chronicle"}
       className={cx(
@@ -46,7 +56,7 @@ export const StoryTile: React.FC<{
     >
       <Seal glyph="章" tone={ready ? "gold" : "vermilion"} size={34} stamp={ready} />
       <span className="min-w-0 flex-1">
-        <span className="block text-[10.5px] font-bold uppercase tracking-[0.12em] text-vermilion">
+        <span className="block text-[11px] font-bold uppercase tracking-[0.12em] text-vermilion">
           The Chronicle
         </span>
         <span className="block truncate font-heading text-[16.5px] leading-snug text-ink">
@@ -70,9 +80,21 @@ export const StoryTile: React.FC<{
             label="Story objective"
           />
         )}
-        {story && !ready && recruitWait(story.beat, game, playerPower) && (
-          <span className="mt-1 block text-[11.5px] italic text-ink-3">{recruitWait(story.beat, game, playerPower)}</span>
-        )}
+        {wait &&
+          (wait.atGate && nav ? (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                nav.jump("sect", "gate");
+              }}
+              className="pressable mt-0.5 block min-h-[32px] text-left text-[12.5px] font-semibold text-vermilion"
+            >
+              A guest waits · Greet at the Gate ›
+            </button>
+          ) : (
+            <span className="mt-1 block text-[11.5px] italic text-ink-3">{wait.text}</span>
+          ))}
         {!story && (
           <span className={cx("block text-[12px]", !game.epilogueSeen && game.storyFlags.some((f) => f.startsWith("ending_")) ? "font-semibold text-[#8a6418]" : "text-ink-3")}>
             {!game.epilogueSeen && game.storyFlags.some((f) => f.startsWith("ending_")) ? "Your ending is written · read what became of them" : "Read the story you wrote"}
@@ -83,6 +105,6 @@ export const StoryTile: React.FC<{
       <span aria-hidden="true" className="shrink-0 pl-1 text-[18px] text-vermilion">
         ›
       </span>
-    </button>
+    </div>
   );
 };

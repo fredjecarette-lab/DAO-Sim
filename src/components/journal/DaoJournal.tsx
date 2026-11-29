@@ -76,10 +76,14 @@ export const DaoJournal: React.FC<DaoJournalProps> = ({
       tutorialHost
       bodyRef={bodyRef}
       toolbar={
+        // A solid strip under the mountain art (the labels were faint on the painting); the five tabs
+        // share the width so none is cut off or scrolls out of sight.
+        <div className="sticky top-0 z-10 -mx-1 mb-3 rounded-xl border border-[color:var(--hairline)] bg-paper-2 px-1 shadow-sm">
         <RibbonTabs<JournalTab>
           label="Journal sections"
           value={tab}
           onChange={onChangeTab}
+          className="mx-0! mb-0! px-0! [&>button]:min-w-0 [&>button]:shrink [&>button]:basis-auto [&>button]:gap-1 [&>button]:px-1 [&>button]:text-[12.5px]"
           tabTutorialPrefix="journal-tab"
           tabs={[
             { id: "path", label: "Dao Path", badge: counts.story + counts.dispatches },
@@ -89,6 +93,7 @@ export const DaoJournal: React.FC<DaoJournalProps> = ({
             { id: "chronicle", label: "Annals" },
           ]}
         />
+        </div>
       }
     >
       <FadeSwitch switchKey={tab} index={JOURNAL_TABS.indexOf(tab)}>

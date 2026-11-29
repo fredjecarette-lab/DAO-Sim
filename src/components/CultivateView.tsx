@@ -2,7 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { INSCRIPTION_TUNING, inscriptionBonus } from "../data/cultivation/inscriptions";
 import { inscriptionCost, spendableLayerQi } from "../game/cultivationEngine";
 import { realmStageLabel } from "../data/cultivation/names";
-import { Check, Compass, Sparkles, X } from "lucide-react";
+import { Check, Compass, Lock, Sparkles, X } from "lucide-react";
 import { REALMS, TECHNIQUES } from "../data/gameData";
 import { MAIN_STORY_CHAPTERS } from "../data/storyQuests";
 import { checkBreakthrough } from "../data/breakthrough";
@@ -93,6 +93,8 @@ interface CultivateViewProps {
   onOpenCompanionChat: (companionId: string) => void;
   /** Opens the main-story scroll (the story tile on the Abode page). */
   onOpenStory?: () => void;
+  /** Journal › Mandates (the “Mandate fulfilled” slip under the story tile). */
+  onOpenMandates?: () => void;
 }
 
 /** One status line inside the Abode panel (injury, favourite, domain). */
@@ -111,6 +113,32 @@ const StatusRow: React.FC<{
     </div>
     {right}
   </li>
+);
+
+/** One of the Abode's smaller actions: a parchment tablet with its name and a short line under it. */
+const SmallAction: React.FC<{
+  label: React.ReactNode;
+  sub?: React.ReactNode;
+  icon?: React.ReactNode;
+  locked?: boolean;
+  disabled?: boolean;
+  onClick: () => void;
+  title?: string;
+  "aria-label"?: string;
+  "data-tutorial"?: string;
+}> = ({ label, sub, icon, locked, ...rest }) => (
+  <Button variant="ghost" size="sm" className="min-w-0 flex-col !gap-0 !px-1.5 py-1" {...rest}>
+    <span className="flex max-w-full items-center gap-1 truncate">
+      {icon}
+      {label}
+    </span>
+    {sub && (
+      <span className="flex max-w-full items-center gap-0.5 truncate text-[11px] font-semibold tabular-nums text-ink-3">
+        {locked && <Lock className="h-3 w-3 shrink-0" aria-hidden="true" />}
+        <span className="truncate">{sub}</span>
+      </span>
+    )}
+  </Button>
 );
 
 export const CultivateView: React.FC<CultivateViewProps> = ({
@@ -145,6 +173,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
   onResolveWalkEncounter,
   onOpenCompanionChat,
   onOpenStory,
+  onOpenMandates,
 }) => {
   const [internalSubView, setInternalSubView] = useState<CultivateSubView>("abode");
   const subView = controlledSubView ?? internalSubView;
@@ -234,6 +263,32 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
   const nextRealm = REALMS[realmIndex + 1];
 
   const fateBusy = Boolean(activeEvent) || isGeneratingFate;
+  // The Abode's one hero action: the breakthrough once Qi and every offering are ready, else Meditate.
+  const heroBreak = canBreak && allReady;
+  const meditateButton = (hero: boolean) =>
+    hero ? (
+      <Button
+        variant="primary"
+        size="lg"
+        block
+        data-tutorial="meditate"
+        disabled={secluded}
+        onClick={onMeditate}
+        icon={<InkIcon name="cultivate" size={20} />}
+      >
+        {secluded ? "Sealed in seclusion" : "Meditate"}
+        {!secluded && <span className="font-semibold tabular-nums text-[#ffd9c9]">+{formatQi(tapQi)} Qi</span>}
+      </Button>
+    ) : (
+      <SmallAction
+        label="Meditate"
+        sub={secluded ? "Sealed" : `+${formatQi(tapQi)} Qi`}
+        data-tutorial="meditate"
+        disabled={secluded}
+        onClick={onMeditate}
+      />
+    );
+  const fulfilledMandates = gameState.dailyQuests.filter((q) => !q.claimed && q.progress >= q.target).length;
   const statusRows: React.ReactNode[] = [];
   if (injuryLeftMs > 0)
     statusRows.push(
@@ -330,6 +385,20 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
 
             {onOpenStory && <StoryTile data-tutorial="story-tile" game={gameState} playerPower={playerPower} onOpen={onOpenStory} />}
 
+            {onOpenMandates && fulfilledMandates > 0 && (
+              <button
+                type="button"
+                onClick={onOpenMandates}
+                className="pressable anim-unroll -mt-2 flex min-h-[48px] w-full items-center gap-2.5 rounded-[2px_8px_8px_2px] border-l-4 border-jade bg-paper-4 px-3 py-2 text-left shadow-[0_1px_3px_rgba(20,20,30,0.15)]"
+              >
+                <Seal glyph="令" tone="jade" size={26} stamp />
+                <span className="min-w-0 flex-1 truncate text-[13.5px] font-bold text-ink">
+                  {fulfilledMandates > 1 ? `${fulfilledMandates} mandates fulfilled` : "Mandate fulfilled"}
+                </span>
+                <span className="shrink-0 whitespace-nowrap pl-1 text-[13px] font-bold text-vermilion">Claim ›</span>
+              </button>
+            )}
+
             {/* Abode: illustration, idle Qi, one main action, two quiet ones */}
             <Panel padding="none" animate>
               <div className="relative h-44 w-full bg-lacquer-2">
@@ -345,7 +414,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#16171c]/90 via-[#16171c]/25 to-transparent" />
                 <div className="absolute inset-x-3.5 bottom-3">
-                  <p className="text-[10.5px] font-semibold uppercase leading-snug tracking-[0.1em] text-gold-2">
+                  <p className="text-[11px] font-semibold uppercase leading-snug tracking-[0.1em] text-gold-2">
                     Method · {activeTech.name}
                   </p>
                   <h2 className="font-heading text-[22px] font-bold leading-tight text-[#faf3e3]">
@@ -471,8 +540,10 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                   </div>
                 )}
 
+                {/* One hero action (the breakthrough once every offering is in hand, else Meditate), then the
+                    rest as one even row of small tablets. */}
                 <div className="mt-3.5 space-y-2.5">
-                  {canBreak && allReady && (
+                  {heroBreak ? (
                     <Button
                       variant="gold"
                       size="lg"
@@ -483,93 +554,58 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                       className="anim-unroll"
                       icon={<Seal glyph="破" tone="vermilion" size={24} stamp />}
                     >
-                      Attempt Breakthrough
-                    </Button>
-                  )}
-                  {/* At the peak, preparing is the main thing to do: a gilded button with its seal
-                      beside the text (it used to be a plain outline with the seal stacked on top). */}
-                  {canBreak && !allReady && (
-                    <Button
-                      variant="gold"
-                      size="lg"
-                      block
-                      data-tutorial="breakthrough"
-                      onClick={onBreakthrough}
-                      className="anim-unroll"
-                      icon={<Seal glyph="備" tone="vermilion" size={26} />}
-                    >
                       <span className="flex min-w-0 flex-col items-start leading-tight">
-                        <span>Prepare for Breakthrough</span>
+                        <span>Attempt Breakthrough</span>
                         <span className="max-w-full truncate text-[11.5px] font-semibold text-[#fff1d6]/90">
-                          Still needed: {missingNames.join(", ")}
+                          {nextRealm ? `To ${nextRealm.name} · ` : ""}every offering ready
                         </span>
                       </span>
                     </Button>
+                  ) : (
+                    meditateButton(true)
                   )}
-                  <Button
-                    variant={canBreak ? "ghost" : "primary"}
-                    size={canBreak ? "md" : "lg"}
-                    block
-                    data-tutorial="meditate"
-                    disabled={secluded}
-                    onClick={onMeditate}
-                    icon={<InkIcon name="cultivate" size={20} />}
-                  >
-                    {secluded ? "Sealed in seclusion" : "Meditate"}
-                    {!secluded && (
-                      <span className={cx("font-semibold tabular-nums", canBreak ? "text-ink-3" : "text-[#ffd9c9]")}>
-                        +{formatQi(tapQi)} Qi
-                      </span>
-                    )}
-                  </Button>
                   <div className="grid grid-cols-3 gap-2" data-tutorial="cultivate-more">
-                    <Button variant="ghost" size="sm" disabled={secluded} onClick={cult.onBreathe} title="Breathing rhythm: bonus Qi">
-                      Breathe
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="sm"
+                    {heroBreak && meditateButton(false)}
+                    <SmallAction label="Breathe" sub="Bonus Qi" disabled={secluded} onClick={cult.onBreathe} title="Breathing rhythm: bonus Qi" />
+                    <SmallAction
+                      label="Absorb"
+                      sub={`${formatQi(absorb.cost)} stones`}
                       disabled={secluded || gameState.stones < absorb.cost}
                       onClick={cult.actions.absorb}
                       title={`Absorb ${absorb.cost} Spirit Stones for ${formatQi(absorb.qi)} Qi`}
-                      className="flex-col !gap-0"
-                    >
-                      <span>Absorb</span>
-                      <span className="text-[10.5px] font-semibold tabular-nums text-ink-3">{formatQi(absorb.cost)} stones</span>
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="sm"
+                    />
+                    <SmallAction
+                      label="Seclusion"
+                      sub={realmIndex < CULTIVATION_TUNING.seclusionMinRealm ? `Needs ${REALMS[CULTIVATION_TUNING.seclusionMinRealm]?.name ?? "a higher realm"}` : "1–8 hours"}
+                      locked={realmIndex < CULTIVATION_TUNING.seclusionMinRealm}
                       data-tutorial="seclusion"
                       disabled={secluded || realmIndex < CULTIVATION_TUNING.seclusionMinRealm}
                       onClick={() => setSeclusionOpen(true)}
-                    >
-                      Seclusion
-                    </Button>
-                  </div>
-                  <div className={cx("grid gap-2.5", aiReady() ? "grid-cols-2" : "grid-cols-1")}>
-                    <Button
-                      variant="ghost"
-                      size="sm"
+                    />
+                    <SmallAction
+                      label="Seek Fate"
+                      icon={<Compass className="h-3.5 w-3.5 text-gold" />}
+                      sub={
+                        fateCharges && fateCharges.have <= 0
+                          ? `Back in ${Math.max(1, Math.ceil(fateCharges.nextInMs / 3600_000))}h`
+                          : fateCharges
+                          ? `${fateCharges.have} left`
+                          : "A chance meeting"
+                      }
                       disabled={fateBusy || (fateCharges ? fateCharges.have <= 0 : false)}
                       onClick={onSeekFate}
-                      icon={<Compass className="h-4 w-4 text-gold" />}
-                    >
-                      {fateCharges && fateCharges.have <= 0
-                        ? `Fate returns in ${Math.max(1, Math.ceil(fateCharges.nextInMs / 3600_000))}h`
-                        : `Seek Fate${fateCharges ? ` · ${fateCharges.have}` : ""}`}
-                    </Button>
-                    {aiReady() && <Button
-                      variant="ghost"
-                      size="sm"
-                      disabled={fateBusy || (fateCharges ? fateCharges.have <= 0 : false)}
-                      onClick={onWeaveDynamicFate}
-                      title="Dynamic Encounter: a fate woven just for you"
-                      aria-label="Dynamic Encounter"
-                      icon={<Sparkles className={cx("h-4 w-4 text-[#6d4fa3]", isGeneratingFate && "animate-pulse")} />}
-                    >
-                      {isGeneratingFate ? "Weaving…" : "Encounter"}
-                    </Button>}
+                    />
+                    {aiReady() && (
+                      <SmallAction
+                        label={isGeneratingFate ? "Weaving…" : "Encounter"}
+                        icon={<Sparkles className={cx("h-3.5 w-3.5 text-[#6d4fa3]", isGeneratingFate && "animate-pulse")} />}
+                        sub="Woven for you"
+                        disabled={fateBusy || (fateCharges ? fateCharges.have <= 0 : false)}
+                        onClick={onWeaveDynamicFate}
+                        title="Dynamic Encounter: a fate woven just for you"
+                        aria-label="Dynamic Encounter"
+                      />
+                    )}
                   </div>
                   {fateError && <p className="text-[12px] leading-snug text-vermilion">{fateError}</p>}
                 </div>
@@ -582,12 +618,24 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
               </div>
             </Panel>
 
-            {/* Breakthrough readiness */}
+            {/* Breakthrough readiness (folded into the hero button once everything is ready) */}
+            {!(heroBreak && check) && (
             <Panel animate>
               <ScrollHeader
                 title="Breakthrough"
                 meta={realmStageLabel(realmIndex)}
-                right={canBreak && allReady ? <Seal glyph="備" tone="jade" size={24} stamp label="Ready" /> : undefined}
+                right={
+                  canBreak && !allReady ? (
+                    <button
+                      type="button"
+                      data-tutorial="breakthrough"
+                      onClick={onBreakthrough}
+                      className="pressable min-h-[36px] whitespace-nowrap text-[13px] font-bold text-vermilion"
+                    >
+                      Prepare ›
+                    </button>
+                  ) : undefined
+                }
               />
               {isMaxRealm || !check ? (
                 (() => {
@@ -676,14 +724,15 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                       </li>
                     ))}
                   </ul>
-                  {!canBreak && (
-                    <p className="mt-2.5 text-[12px] text-ink-3">
-                      Reach the peak (Layer 9) and fill it to attempt the breakthrough. Missing offerings can be made in the Sect.
-                    </p>
-                  )}
+                  <p className="mt-2.5 text-[12px] text-ink-3">
+                    {canBreak
+                      ? `Your Qi is full. Still needed: ${missingNames.join(", ")}, made in the Sect.`
+                      : "Reach the peak (Layer 9) and fill it to attempt the breakthrough. Missing offerings can be made in the Sect."}
+                  </p>
                 </>
               )}
             </Panel>
+            )}
           </div>
         )}
 

@@ -7,7 +7,7 @@ import type { CropKey, PillKey, ResourceKey } from "../../types/game";
 import { RESOURCES } from "../../data/craftingData";
 import { CROP_ORDER } from "../../data/skills/farming";
 import { Button, ItemIcon, Panel, ScrollHeader, Sheet, Stagger, cx } from "../ui";
-import { CommissionsPanel, LockNote, NeedChip, SubHeading } from "./SectParts";
+import { CommissionsPanel, LaterFold, LockNote, NeedChip, SkillLink, SubHeading, splitSoon } from "./SectParts";
 
 /** Where each pill is needed (progression loop), shown in the pill's detail sheet. */
 const PILL_USES: Partial<Record<PillKey, string>> = {
@@ -32,6 +32,12 @@ interface AlchemyPanelProps {
   /** Station queue is full. */
   busy: boolean;
   commissions: ActiveBondCommission[];
+  /** Alchemy XP (the level links to the skill's record). */
+  xp?: number;
+  /** The cauldron's state ("Cauldron · idle · 0/5"), in the list's header. */
+  status?: React.ReactNode;
+  /** The batch picker, under the header. */
+  toolbar?: React.ReactNode;
   onBrewPill: (key: PillKey) => void;
   onConsumePill: (key: PillKey) => void;
   onDeliver: (companionId: string) => void;
@@ -41,23 +47,90 @@ export const AlchemyPanel: React.FC<AlchemyPanelProps> = ({
   pills,
   herbs,
   resources,
-  alchemyLevel,
   skillLevel,
   busy,
   commissions,
+  xp,
+  status,
+  toolbar,
   onBrewPill,
   onConsumePill,
   onDeliver,
 }) => {
   const [detail, setDetail] = useState<PillKey | null>(null);
   const detailPill = detail ? PILLS.find((p) => p.key === detail) ?? null : null;
+  // The formulas you can brew and the next two stay in view; the rest fold under "Opens later".
+  const { now, later } = splitSoon(PILLS, (p) => skillLevel >= p.reqSkillLevel);
+
+  const row = (pill: (typeof PILLS)[number]) => {
+    const owned = pills[pill.key] ?? 0;
+    const unlocked = skillLevel >= pill.reqSkillLevel;
+    const recipe = Object.entries(pill.recipe) as [CropKey, number][];
+    const mats = Object.entries(pill.materials ?? {}) as [ResourceKey, number][];
+    const hasHerbs = recipe.every(([k, n]) => (herbs[k] ?? 0) >= n) && mats.every(([k, n]) => (resources[k] ?? 0) >= n);
+    const canBrew = unlocked && !busy && hasHerbs;
+    return (
+      <li key={pill.key} className="py-3 last:pb-0">
+        <button
+          type="button"
+          onClick={() => setDetail(pill.key)}
+          className={cx("pressable flex w-full items-start gap-3 text-left", !unlocked && "opacity-70")}
+          aria-label={`${pill.name} details`}
+        >
+          <ItemIcon kind="pill" itemKey={pill.key} size={50} />
+          <span className="min-w-0 flex-1">
+            <span className="flex items-baseline gap-2">
+              <span className="min-w-0 truncate text-[14px] font-bold leading-tight text-ink">{pill.name}</span>
+              <span className="shrink-0 text-[11.5px] tabular-nums text-ink-3">×{formatNum(owned)}</span>
+            </span>
+            <span className="block text-[11.5px] font-semibold text-gold">+{pill.xp} Alchemy XP</span>
+            {/* One line here; the pill's sheet (tap the row) has it in full. */}
+            <span className="line-clamp-1 block text-[11.5px] leading-snug text-ink-3">{pill.desc}</span>
+          </span>
+        </button>
+        <div className="mt-2 flex items-center gap-2">
+          <div className="flex min-w-0 flex-1 flex-wrap gap-1">
+            {recipe.map(([k, n]) => (
+              <NeedChip key={k} kind="crop" itemKey={k} label={CROPS[k].name} have={herbs[k] ?? 0} need={n} />
+            ))}
+            {mats.map(([k, n]) => (
+              <NeedChip key={k} kind="resource" itemKey={k} label={RESOURCES[k]?.name ?? k} have={resources[k] ?? 0} need={n} />
+            ))}
+          </div>
+          {pill.key !== "lotusIncense" && owned > 0 && (
+            <Button variant="ghost" size="sm" onClick={() => onConsumePill(pill.key)}>
+              Use
+            </Button>
+          )}
+          {unlocked ? (
+            <Button
+              variant={canBrew ? "primary" : "ghost"}
+              size="sm"
+              disabled={!canBrew}
+              data-tutorial={`brew-${pill.key}`}
+              onClick={() => onBrewPill(pill.key)}
+            >
+              {busy ? "Queue full" : "Brew"}
+            </Button>
+          ) : (
+            <LockNote>Alchemy Lv.{pill.reqSkillLevel}</LockNote>
+          )}
+        </div>
+      </li>
+    );
+  };
 
   return (
     <div className="space-y-4">
       <CommissionsPanel commissions={commissions} deliverLabel="Deliver" onDeliver={onDeliver} />
 
       <Panel>
-        <ScrollHeader title="Formulas" meta={`Alchemy Lv.${skillLevel} · Hall Lv.${alchemyLevel}`} />
+        <ScrollHeader
+          title="Formulas"
+          meta={status}
+          right={xp != null ? <SkillLink skill="alchemy" xp={xp} /> : <span className="text-[12px] font-semibold text-gold">Alchemy Lv.{skillLevel}</span>}
+        />
+        {toolbar}
         <SubHeading
           right={
             <span className="flex flex-wrap items-center justify-end gap-x-2 gap-y-1">
@@ -73,64 +146,9 @@ export const AlchemyPanel: React.FC<AlchemyPanelProps> = ({
           Herbs
         </SubHeading>
         <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
-          {PILLS.map((pill) => {
-            const owned = pills[pill.key] ?? 0;
-            const unlocked = skillLevel >= pill.reqSkillLevel;
-            const recipe = Object.entries(pill.recipe) as [CropKey, number][];
-            const mats = Object.entries(pill.materials ?? {}) as [ResourceKey, number][];
-            const hasHerbs =
-              recipe.every(([k, n]) => (herbs[k] ?? 0) >= n) && mats.every(([k, n]) => (resources[k] ?? 0) >= n);
-            const canBrew = unlocked && !busy && hasHerbs;
-            return (
-              <li key={pill.key} className="py-3 last:pb-0">
-                <button
-                  type="button"
-                  onClick={() => setDetail(pill.key)}
-                  className={cx("pressable flex w-full items-start gap-3 text-left", !unlocked && "opacity-70")}
-                  aria-label={`${pill.name} details`}
-                >
-                  <ItemIcon kind="pill" itemKey={pill.key} size={50} />
-                  <span className="min-w-0 flex-1">
-                    <span className="flex items-baseline gap-2">
-                      <span className="min-w-0 truncate text-[14px] font-bold leading-tight text-ink">{pill.name}</span>
-                      <span className="shrink-0 text-[11.5px] tabular-nums text-ink-3">×{formatNum(owned)}</span>
-                    </span>
-                    <span className="line-clamp-2 block text-[11.5px] leading-snug text-ink-3">{pill.desc}</span>
-                    <span className="block text-[11px] font-semibold text-gold">+{pill.xp} Alchemy XP</span>
-                  </span>
-                </button>
-                <div className="mt-2 flex items-center gap-2">
-                  <div className="flex min-w-0 flex-1 flex-wrap gap-1">
-                    {recipe.map(([k, n]) => (
-                      <NeedChip key={k} kind="crop" itemKey={k} label={CROPS[k].name} have={herbs[k] ?? 0} need={n} />
-                    ))}
-                    {mats.map(([k, n]) => (
-                      <NeedChip key={k} kind="resource" itemKey={k} label={RESOURCES[k]?.name ?? k} have={resources[k] ?? 0} need={n} />
-                    ))}
-                  </div>
-                  {pill.key !== "lotusIncense" && owned > 0 && (
-                    <Button variant="ghost" size="sm" onClick={() => onConsumePill(pill.key)}>
-                      Use
-                    </Button>
-                  )}
-                  {unlocked ? (
-                    <Button
-                      variant={canBrew ? "primary" : "ghost"}
-                      size="sm"
-                      disabled={!canBrew}
-                      data-tutorial={`brew-${pill.key}`}
-                      onClick={() => onBrewPill(pill.key)}
-                    >
-                      {busy ? "Queue full" : "Brew"}
-                    </Button>
-                  ) : (
-                    <LockNote>Alchemy Lv.{pill.reqSkillLevel}</LockNote>
-                  )}
-                </div>
-              </li>
-            );
-          })}
+          {now.map(row)}
         </Stagger>
+        <LaterFold items={later} render={row} />
       </Panel>
 
       <Sheet

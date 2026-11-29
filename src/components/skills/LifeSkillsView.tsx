@@ -4,7 +4,7 @@ import { SEAL_SET_REWARDS } from "../../data/skills/milestones";
 import { formatNum } from "../../utils/formatNum";
 import React, { useEffect, useState } from "react";
 import { gatherNodeId } from "../../data/skills/state";
-import type { GameState, GatheringSkillId, IdleSkillId, JumpTarget, PillKey, ScrollKey } from "../../types/game";
+import type { EquipPos, GameState, GatheringSkillId, IdleSkillId, JumpTarget, PillKey, ScrollKey } from "../../types/game";
 import { SKILL_PLACE } from "./skillPlaces";
 import type { JobStation } from "../../data/timedActions";
 import { GATHERING_NODES } from "../../data/craftingData";
@@ -49,6 +49,10 @@ export interface LifeSkillsViewProps {
   onJump?: (tab: JumpTarget, sub?: string) => void;
   /** Your portrait (the gathering scene). */
   heroPortrait?: string;
+  /** Opened inside its hall (Spirit Vein › Mining): a slim header, so the work is on the first screen. */
+  inHall?: boolean;
+  /** Wear a piece of gear (the Forge's "Just forged · Equip"). Optional. */
+  onEquipGear?: (slot: EquipPos, uid: string) => void;
 }
 
 export const SKILL_STATION: Partial<Record<IdleSkillId, JobStation>> = {
@@ -268,6 +272,7 @@ export const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; i
         onUseUtilityScroll={props.onUseUtilityScroll}
         onDeliverCommission={props.onDeliverCommission}
         onManageGear={props.onManageGear}
+        onEquipGear={props.onEquipGear}
         heroPortrait={props.heroPortrait}
       />
     );
@@ -277,21 +282,34 @@ export const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; i
       {!inSheet && (
         <BackLink label={props.backLabel ?? "All skills"} onClick={() => onOpenSkill(null)} data-tutorial="life-back" />
       )}
-      <Panel animate>
-        <div className="flex items-start gap-3">
-          <SkillSeal skill={skill} size={48} />
-          <div className="min-w-0 flex-1">
-            <h2 className="font-heading text-[20px] font-extrabold leading-tight text-ink">{def.name}</h2>
-            <p className="text-[12px] leading-snug text-ink-2">{def.blurb}</p>
+      {props.inHall ? (
+        // Inside its hall: one slim strip (seal, name, level bar); the blurb stays on the skill's record.
+        <Panel animate padding="sm">
+          <div className="flex items-center gap-3">
+            <SkillSeal skill={skill} size={36} />
+            <div className="min-w-0 flex-1">
+              <h2 className="truncate font-heading text-[17px] font-extrabold leading-tight text-ink">{def.name}</h2>
+              <SkillXpStrip className="mt-0.5" compact xp={game.skillXp[skill] ?? 0} />
+            </div>
           </div>
-        </div>
-        <SkillXpStrip className="mt-2.5" xp={game.skillXp[skill] ?? 0} />
-        {activity && (
-          <p className="mt-1.5 truncate text-[12px] font-semibold text-jade">
-            {def.verb}: {activity}
-          </p>
-        )}
-      </Panel>
+        </Panel>
+      ) : (
+        <Panel animate>
+          <div className="flex items-start gap-3">
+            <SkillSeal skill={skill} size={48} />
+            <div className="min-w-0 flex-1">
+              <h2 className="font-heading text-[20px] font-extrabold leading-tight text-ink">{def.name}</h2>
+              <p className="text-[12px] leading-snug text-ink-2">{def.blurb}</p>
+            </div>
+          </div>
+          <SkillXpStrip className="mt-2.5" xp={game.skillXp[skill] ?? 0} />
+          {activity && (
+            <p className="mt-1.5 truncate text-[12px] font-semibold text-jade">
+              {def.verb}: {activity}
+            </p>
+          )}
+        </Panel>
+      )}
       {/* What you are doing now, under the level and above the tabs, on every tab (playtest): the tool in your
           hand and the scene at work for a gathering craft, the running job and its scene at a station. */}
       {isGatheringSkill(skill) && (
@@ -394,7 +412,7 @@ const FarmingPage: React.FC<{ game: GameState }> = ({ game }) => {
       <ScrollHeader title="Spirit crops" meta={`Lv.${lvl}`} />
       <p className="text-[12.5px] leading-relaxed text-ink-2">
         Plant and harvest on the Herb Terraces (Sect › Garden). Every harvest trains Farming; tended crops teach more, and the
-        Garden Steward's harvests count for half. Your Farming level makes crops grow {bonus}% faster.
+        Garden Keeper's harvests count for half. Your Farming level makes crops grow {bonus}% faster.
       </p>
       <Stagger as="ul" className="mt-2 divide-y divide-[color:var(--hairline)]">
         {CROP_ORDER.map((k) => {

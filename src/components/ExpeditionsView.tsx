@@ -330,7 +330,8 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                 {questDef && questStage < 3 ? `Talk · her tale, ${questStage}/3` : `Talk to ${shortName(rulerComp.name)}`}
               </Button>
               <Button
-                variant="jade"
+                variant="gold"
+                fx={cooldownSec > 0 ? undefined : "shimmer"}
                 size="sm"
                 disabled={cooldownSec > 0}
                 onClick={() => onReapDomainBenefit(target.id)}
@@ -482,45 +483,46 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
             {subView === "groves" && !activeCombat && (
               <>
                 {martialActions && <HuntingGrounds game={gameState} actions={martialActions} onOpenCooking={onOpenCooking} onOpenSkill={onOpenSkill} heroPortrait={protagonistPortrait} />}
-                <ScrollHeader title="Secret groves" meta="Duels · repeatable" className="mb-0 mt-1" />
-                <Stagger className="space-y-4">
-                  {openGroves.map((grove) => (
-                    <Panel key={grove.id} padding="sm">
-                      <div className="flex gap-3">
-                        <ArtThumb src={groveArt(grove.id)} alt={grove.enemyName} className="h-[72px] w-[72px]" />
+                {/* Grove duels: one arena fight each (not the idle hunt above, and not the Secret realms expeditions). */}
+                <ScrollHeader title="Grove duels" meta={`${openGroves.length}/${SECRET_GROVES.length} open · repeatable`} className="mb-0 mt-3" />
+                <p className="-mt-2 px-0.5 text-[12px] leading-snug text-ink-3">A single fight in the arena with a grove’s alpha beast: stones, materials and a chance of gear.</p>
+                <Panel padding="sm">
+                  <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
+                    {openGroves.map((grove) => (
+                      <li key={grove.id} className="flex items-center gap-3 py-2.5 first:pt-0.5 last:pb-0.5">
+                        <ArtThumb src={groveArt(grove.id)} alt={grove.enemyName} className="h-[60px] w-[60px]" />
                         <div className="min-w-0 flex-1">
-                          <h4 className="font-heading text-[15px] font-extrabold leading-snug text-ink">{grove.name}</h4>
-                          <p className="text-[11.5px] font-medium leading-snug text-[#8a6418]">
+                          <h4 className="truncate font-heading text-[14.5px] font-bold leading-snug text-ink">{grove.name}</h4>
+                          <p className="truncate text-[11.5px] font-medium leading-snug text-[#8a6418]">
                             {grove.tierLabel} · {grove.enemyName}
                           </p>
-                          <PowerCheck rec={grove.recommendedPower} yours={playerPower} className="mt-0.5 block" />
-                          <div className="mt-1.5 flex flex-wrap items-center gap-1">
+                          <PowerCheck rec={grove.recommendedPower} yours={playerPower} className="block" />
+                          <div className="mt-1 flex flex-wrap items-center gap-1">
                             {grove.drops.map((d) => (
-                              <ItemIcon key={d.key} kind="resource" itemKey={d.key} size={26} />
+                              <ItemIcon key={d.key} kind="resource" itemKey={d.key} size={22} />
                             ))}
                             <Tag tone="violet" className="ml-0.5">
                               {Math.round(grove.gearDropChance * 100)}% gear
                             </Tag>
                           </div>
+                          <p className="sr-only">Drops: {grove.drops.map((d) => RESOURCES[d.key].name).join(", ")}</p>
                         </div>
-                      </div>
-                      <p className="sr-only">Drops: {grove.drops.map((d) => RESOURCES[d.key].name).join(", ")}</p>
-                      <Button
-                        variant="jade"
-                        size="sm"
-                        block
-                        className="mt-2.5"
-                        data-tutorial={`grove-hunt-${grove.id}`}
-                        onClick={() => onStartGroveCombat(grove.id)}
-                      >
-                        Hunt
-                      </Button>
-                    </Panel>
-                  ))}
-                </Stagger>
+                        <Button
+                          variant="primary"
+                          size="sm"
+                          className="shrink-0"
+                          data-tutorial={`grove-hunt-${grove.id}`}
+                          onClick={() => onStartGroveCombat(grove.id)}
+                        >
+                          Duel
+                        </Button>
+                      </li>
+                    ))}
+                  </Stagger>
+                </Panel>
                 {lockedGroves.length > 0 && (
                   <LockedList
-                    title="Uncharted groves"
+                    title="Groves still hidden"
                     rows={lockedGroves.map((g) => ({
                       id: g.id,
                       name: g.name,
@@ -627,7 +629,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                           )}
                         </div>
                         <Button
-                          variant="jade"
+                          variant="primary"
                           size="sm"
                           disabled={!canDispatch}
                           onClick={() => onStartMission(mission.id)}

@@ -29,7 +29,7 @@ import { CompanionPage, type CompanionPageTab } from "./companions/CompanionPage
 import { GateMeetingModal } from "./companions/GateMeetingModal";
 import { getArrivalScene } from "../data/guidedDialogue";
 import { InnerCourtPanel } from "./companions/InnerCourtPanel";
-import { HouseholdPanel } from "./companions/HouseholdPanel";
+import { HouseholdPanel, householdSummary } from "./companions/HouseholdPanel";
 import { PulseTab, type CourtPair } from "./companions/PulseTab";
 import { isMilestoneMet } from "./companions/shared";
 
@@ -398,6 +398,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
             setSubTab("pulse");
           }}
           onOpenPulse={() => setSubTab("pulse")}
+          household={household ? householdSummary(gameState) : null}
         >
           {householdPanel}
         </InnerCourtPanel>
@@ -604,6 +605,8 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
 
   return (
     <div>
+      {/* Inside a companion page only the back link stays above her header (the section ribbon hid it ~100px down). */}
+      {!(subTab === "roster" && openCompanion) && (
       <RibbonTabs<CompSubTab>
         tabs={[
           { id: "roster", label: "Roster", badge: unreadIds.length },
@@ -614,6 +617,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
         onChange={setSubTab}
         label="Companions sections"
       />
+      )}
 
       <FadeSwitch switchKey={subTab} index={SUB_TABS.indexOf(subTab)}>
         {subTab === "roster" && (

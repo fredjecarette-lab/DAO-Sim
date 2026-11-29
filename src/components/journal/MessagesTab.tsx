@@ -100,7 +100,7 @@ export const MessagesTab: React.FC<{
                   <div className="flex items-baseline gap-2">
                     <p className="min-w-0 flex-1 truncate text-[13px] font-bold text-ink">
                       {c ? c.name : d?.title ?? "Something new"}
-                      {isNew && <span className="ml-1.5 text-[10px] font-bold uppercase tracking-wide text-vermilion">New</span>}
+                      {isNew && <span className="ml-1.5 text-[11px] font-bold uppercase tracking-wide text-vermilion">New</span>}
                     </p>
                     <span className="shrink-0 text-[11px] text-ink-3">{when(m.at)}</span>
                   </div>

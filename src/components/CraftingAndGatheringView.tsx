@@ -17,8 +17,10 @@ import { CITIES } from "../data/worldData";
 import {
   ActiveIdleTask,
   Companion,
+  EquipPos,
   EquipSlot,
   GameState,
+  GearInstance,
   GatheringSkillId,
   IdleSkillId,
   ResourceKey,
@@ -45,40 +47,11 @@ import {
   Stagger,
   cx,
 } from "./ui";
-import { CommissionsPanel, LockNote, NeedChip } from "./sect/SectParts";
+import { AboutNote, ClampText, CommissionsPanel, LaterFold, LockNote, NeedChip, SkillLink, splitSoon } from "./sect/SectParts";
 
 /** Tier edge colours for forged gear tiles (T1 plain → T5 gilded). */
 
 const SLOT_LABEL: Record<EquipSlot, string> = SLOT_NAMES;
-
-/** Skill level + XP bar shown at the top of a workshop. */
-const SkillStrip: React.FC<{
-  label: string;
-  prog: { level: number; currentXp: number; nextXp: number; pct: number };
-  tone?: "gold" | "violet" | "jade";
-  extra?: React.ReactNode;
-}> = ({ label, prog, tone = "gold", extra }) => (
-  <div>
-    <div className="flex items-baseline justify-between gap-2 text-[12px]">
-      <span className="font-semibold text-ink">
-        {label} <span className="tabular-nums text-gold">Lv.{prog.level}</span>
-      </span>
-      <span className="tabular-nums text-ink-3">
-        {prog.currentXp}/{prog.nextXp} XP
-      </span>
-    </div>
-    <ProgressBar className="mt-1" size="sm" tone={tone} value={prog.pct / 100} label={`${label} experience`} />
-    {extra && <div className="mt-1.5 text-[11.5px] text-ink-3">{extra}</div>}
-  </div>
-);
-
-/** Requirement line under a locked recipe (needs a higher level, or a city blueprint). */
-const ReasonLine: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <span className="mt-0.5 flex items-center gap-1 text-[11.5px] font-semibold text-vermilion">
-    <InkIcon name="lock" size={12} />
-    Needs {children}
-  </span>
-);
 
 // ---------------------------------------------------------------------------
 // Spirit Vein: gathering
@@ -122,28 +95,38 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
   onOpenSkill,
   game,
 }) => {
-  const availableStewardPool = companions.filter(
-    (c) => c.recruited && !c.staysInDomain && !partyIds.includes(c.id) && !activeMissionCompanionIds.includes(c.id)
-  );
   void activeTask;
   void gatherSpeedMult;
   void onStartGather;
   void onStopGather;
   const owned = RESOURCE_LIST.filter((r) => (resources[r.key] ?? 0) > 0);
+  // The work-crew steward (the Garden Keeper is chosen at the Herb Terrace). Each craft's own overseer is set on its page.
+  const crew = STEWARD_STATIONS.find((st) => st.id === "workshop");
+  const crewId = stewards.workshop ?? "";
+  const crewChoices = companions.filter(
+    (c) =>
+      c.id === crewId ||
+      (c.recruited &&
+        !c.staysInDomain &&
+        !partyIds.includes(c.id) &&
+        !activeMissionCompanionIds.includes(c.id) &&
+        !Object.entries(stewards).some(([k, v]) => k !== "workshop" && v === c.id))
+  );
+  const overseerOf = (id: GatheringSkillId) => {
+    const slot = game?.lifeSkills.overseers?.[id];
+    return slot ? companions.find((c) => c.id === slot.companionId && c.recruited) ?? null : null;
+  };
 
   return (
     <div className="space-y-4">
       {/* One row per gathering skill; each opens its page right here. */}
       <Panel animate>
-        <ScrollHeader title="Gathering skills" meta="also in Character › Life" />
-        <p className="mb-1 text-[12px] leading-snug text-ink-3">
-          Mining, Woodcutting, Foraging, Fishing and Trapping each level 1–99. Run one gathering action at a time (also offline) and
-          work it by hand for bonus hauls. This hall's level makes Mining and Woodcutting faster.
-        </p>
+        <ScrollHeader title="Gathering skills" meta={`${GATHERING_SKILLS.length}`} />
         <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
           {GATHERING_SKILLS.map((id) => {
             const prog = getIdleSkillProgress(skillXp[id] ?? 0);
             const activity = game ? currentActivity(game, id) : null;
+            const ov = overseerOf(id);
             return (
               <li key={id}>
                 <button
@@ -159,7 +142,8 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
                       <span className="shrink-0 text-[12px] font-bold tabular-nums text-gold">Lv.{prog.level}</span>
                     </span>
                     <span className={cx("block truncate text-[11.5px]", activity ? "font-semibold text-jade" : "text-ink-3")}>
-                      {activity ?? "Resting · tap to start"}
+                      {activity ?? "Resting"}
+                      {ov ? ` · overseer ${ov.name}` : ""}
                     </span>
                   </span>
                   <InkIcon name="chevronRight" size={18} className="shrink-0 text-vermilion" />
@@ -168,62 +152,48 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
             );
           })}
         </Stagger>
+        <AboutNote label="How it works">
+          Each gathering skill levels 1–99. You run one gathering action at a time (also offline) and can work it by hand for bonus
+          hauls. This hall’s level makes Mining and Woodcutting faster. Each skill’s overseer (on its page) works one spot for the sect
+          while you are elsewhere. Character › Life keeps every skill’s record.
+        </AboutNote>
       </Panel>
 
-      {/* Stewards: idle companions automate stations */}
-      <Panel>
-        <ScrollHeader title="Stewards" meta={`${availableStewardPool.length} free`} />
-        <p className="mb-1 text-[12px] leading-snug text-ink-3">
-          Station companions who are not in your party or on a mission.
-        </p>
-        <ul className="divide-y divide-[color:var(--hairline)]">
-          {STEWARD_STATIONS.map((station) => {
-            const assignedId = stewards[station.id] ?? "";
-            const selectable = companions.filter(
-              (c) =>
-                c.id === assignedId ||
-                (availableStewardPool.some((p) => p.id === c.id) &&
-                  !Object.entries(stewards).some(([k, v]) => k !== station.id && v === c.id))
-            );
-            return (
-              <li key={station.id} className="py-2.5 last:pb-0">
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">{station.name}</span>
-                  <span className="shrink-0 text-[11px] font-semibold text-jade">{station.roleLabel}</span>
-                </div>
-                <p className="text-[11.5px] leading-snug text-ink-3">{station.desc}</p>
-                <select
-                  aria-label={`${station.name} steward`}
-                  value={assignedId}
-                  onChange={(e) => onAssignSteward(station.id, e.target.value ? e.target.value : null)}
-                  className="mt-1.5 min-h-[44px] w-full rounded-lg border border-ink-2/25 bg-paper-4 px-2.5 text-[13px] font-medium text-ink"
-                >
-                  <option value="">Unassigned</option>
-                  {selectable.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.name} (Lv.{c.level} {c.combatRole})
-                    </option>
-                  ))}
-                </select>
-              </li>
-            );
-          })}
-        </ul>
-      </Panel>
+      {/* The work-crew steward: one sect-wide post (the Garden Keeper lives at the Herb Terrace). */}
+      {crew && (
+        <Panel padding="sm">
+          <div className="flex items-baseline justify-between gap-2">
+            <span className="text-[13px] font-semibold leading-snug text-ink">Work-crew steward</span>
+            <span className="shrink-0 text-[11px] font-semibold text-jade">{crew.roleLabel}</span>
+          </div>
+          <p className="text-[11.5px] leading-snug text-ink-3">+20% gathering speed and better odds of rare forged gear.</p>
+          <select
+            aria-label="Work-crew steward"
+            value={crewId}
+            onChange={(e) => onAssignSteward("workshop", e.target.value ? e.target.value : null)}
+            className="mt-1.5 min-h-[44px] w-full rounded-lg border border-ink-2/25 bg-paper-4 px-2.5 text-[13px] font-medium text-ink"
+          >
+            <option value="">No steward</option>
+            {crewChoices.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.name} (Lv.{c.level} {c.combatRole})
+              </option>
+            ))}
+          </select>
+        </Panel>
+      )}
 
       {/* Material stockpile */}
       <Panel>
         <ScrollHeader title="Materials" meta={`${owned.length} kinds`} />
         {owned.length === 0 && <p className="text-[12px] text-ink-3">Nothing gathered yet.</p>}
-        <Stagger className="grid grid-cols-5 gap-x-1.5 gap-y-2">
+        <Stagger className="grid grid-cols-4 gap-x-1.5 gap-y-2">
           {owned.map((res) => {
             const count = resources[res.key] ?? 0;
             return (
               <div key={res.key} className={cx("min-w-0", count === 0 && "opacity-45")}>
                 <ItemIcon kind="resource" itemKey={res.key} />
-                <div className="mt-0.5 flex items-baseline justify-between gap-0.5">
-                  <span className="truncate text-[10px] text-ink-3">{res.name}</span>
-                </div>
+                <div className="mt-0.5 truncate text-[11px] text-ink-3">{res.name}</div>
                 <div className="text-[11.5px] font-bold leading-none tabular-nums text-ink">{count}</div>
               </div>
             );
@@ -259,7 +229,67 @@ interface ForgePanelProps {
   openLines?: number[];
   /** Equipment, tempering and salvage live in Character › Hero / Bag. */
   onManageGear: () => void;
+  /** The anvil's state ("Anvil · idle · 0/3"), in the list's header. */
+  status?: React.ReactNode;
+  /** The batch picker, under the header. */
+  toolbar?: React.ReactNode;
+  /** Your gear and what you wear, for the "New gear · Equip" row after a piece is forged. */
+  gear?: GearInstance[];
+  wornGear?: Partial<Record<EquipPos, string>>;
+  onEquipGear?: (slot: EquipPos, uid: string) => void;
 }
+
+/**
+ * A piece forged in the last minutes that you are not wearing: one slim row to put it on right away
+ * (or, without an equip action here, to see it in Character).
+ */
+const FreshGearRow: React.FC<{
+  gear: GearInstance[];
+  worn: Partial<Record<EquipPos, string>>;
+  onEquip?: (slot: EquipPos, uid: string) => void;
+  onManageGear: () => void;
+}> = ({ gear, worn, onEquip, onManageGear }) => {
+  const [hidden, setHidden] = useState<string | null>(null);
+  const wornUids = new Set(Object.values(worn).filter(Boolean) as string[]);
+  const forgeable = new Set(FORGE_RECIPES.filter((r) => !r.dropOnly).map((r) => r.id));
+  const now = Date.now();
+  const fresh = gear
+    .filter((g) => now - g.createdAt < 15 * 60_000 && !wornUids.has(g.uid) && forgeable.has(g.recipeId) && g.uid !== hidden)
+    .sort((a, b) => b.createdAt - a.createdAt)[0];
+  if (!fresh) return null;
+  const slot: EquipPos = fresh.slot === "ring" && worn.ring && !worn.ring2 ? "ring2" : fresh.slot;
+  const current = worn[slot] ? gear.find((g) => g.uid === worn[slot]) : undefined;
+  const diff = fresh.stats.power - (current?.stats.power ?? 0);
+  return (
+    <div className="ui-panel anim-unroll flex items-center gap-3 px-3 py-2">
+      <ItemIcon kind="gear" itemKey={fresh.slot} artKey={fresh.recipeId} size={40} rarity={fresh.rarity} />
+      <div className="min-w-0 flex-1">
+        <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-gold">Just forged</div>
+        <div className="truncate text-[13.5px] font-bold leading-tight text-ink">{fresh.name}</div>
+        <div className={cx("text-[11.5px] font-semibold tabular-nums", diff > 0 ? "text-jade" : "text-ink-3")}>
+          {current ? `${diff >= 0 ? "+" : ""}${diff} Power vs ${current.name}` : `+${fresh.stats.power} Power · ${SLOT_LABEL[fresh.slot]} slot empty`}
+        </div>
+      </div>
+      {onEquip ? (
+        <Button variant="jade" size="sm" onClick={() => onEquip(slot, fresh.uid)}>
+          Equip
+        </Button>
+      ) : (
+        <Button variant="quiet" size="sm" onClick={onManageGear}>
+          See it ›
+        </Button>
+      )}
+      <button
+        type="button"
+        onClick={() => setHidden(fresh.uid)}
+        aria-label="Dismiss"
+        className="pressable -mr-1.5 grid h-11 w-8 shrink-0 place-items-center text-[16px] text-ink-3"
+      >
+        ×
+      </button>
+    </div>
+  );
+};
 
 /** A recipe's stones + material inputs as NeedChips. */
 const InputChips: React.FC<{
@@ -298,6 +328,11 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
   onManageGear,
   toolsOwned = [],
   openLines = [0],
+  status,
+  toolbar,
+  gear = [],
+  wornGear = {},
+  onEquipGear,
 }) => {
   // Classic blueprints, one chip per hunting-ground gear line you have reached, and tools.
   const [slotFilter, setSlotFilter] = useState<string>("classic");
@@ -368,51 +403,77 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
   const shownRecipes = filteredRecipes.filter((r) => (kind === "all" ? true : kind === "ready" ? recipeReady(r) : gearKind(r) === kind));
   const shownTools = TOOLS.filter((t) => (kind === "all" ? true : kind === "ready" ? toolReady(t) : t.skill === kind));
 
+  const isAvailable = (recipe: (typeof FORGE_RECIPES)[number]) =>
+    (!recipe.cityExclusive || unlockedRecipes.includes(recipe.id)) &&
+    forgeBuildingLevel >= recipe.minForgeLevel &&
+    forgingProg.level >= recipe.reqSkillLevel;
+  // What you can forge and the next two stay in view; the rest fold under "Opens later".
+  const { now: nowRecipes, later: laterRecipes } = splitSoon(shownRecipes, isAvailable);
+  const recipeRow = (recipe: (typeof FORGE_RECIPES)[number]) => {
+    const blueprintCity = recipe.cityExclusive ? CITIES.find((c) => c.id === recipe.cityExclusive)?.name ?? "City Guild" : null;
+    const blueprintUnlocked = !recipe.cityExclusive || unlockedRecipes.includes(recipe.id);
+    const houseOk = forgeBuildingLevel >= recipe.minForgeLevel;
+    const skillOk = forgingProg.level >= recipe.reqSkillLevel;
+    const matsOk = Object.entries(recipe.materials).every(([k, amt]) => (resources[k as ResourceKey] ?? 0) >= (amt ?? 0));
+    const stonesOk = stones >= recipe.costStones;
+    const available = blueprintUnlocked && houseOk && skillOk;
+    const canCraft = available && matsOk && stonesOk && !busy;
+    const reason =
+      !blueprintUnlocked && blueprintCity
+        ? `a blueprint from ${blueprintCity}`
+        : !houseOk
+        ? `Forge Lv.${recipe.minForgeLevel}`
+        : !skillOk
+        ? `Forging Lv.${recipe.reqSkillLevel}`
+        : null;
+    return (
+      <li key={recipe.id} className="py-3 last:pb-0">
+        <div className={cx("flex items-start gap-3", !available && "opacity-70")}>
+          <ItemIcon kind="gear" itemKey={recipe.slot} artKey={recipe.id} size={50} rarity={tierRarity(recipe.tier)} />
+          <div className="min-w-0 flex-1">
+            <div className="text-[14px] font-bold leading-tight text-ink">{recipe.name}</div>
+            <div className="text-[11.5px] font-semibold text-gold">
+              T{recipe.tier} {SLOT_LABEL[recipe.slot]}
+              {recipe.style ? ` · ${recipe.style === "flyingsword" ? "Flying Sword" : recipe.style === "spellcraft" ? "Spellcraft" : "Blade"}` : ""} · +
+              {recipe.baseStats.power} Power · +{recipe.xp} XP
+            </div>
+            <ClampText>{recipe.desc}</ClampText>
+          </div>
+        </div>
+        <div className="mt-2 flex items-center gap-2">
+          <InputChips stones={recipe.costStones} stonesHave={stones} materials={recipe.materials} resources={resources} />
+          {reason ? (
+            <LockNote>{reason}</LockNote>
+          ) : (
+            <Button
+              variant={canCraft ? "primary" : "ghost"}
+              size="sm"
+              disabled={!canCraft}
+              data-tutorial={`forge-${recipe.id}`}
+              onClick={() => onForgeItem(recipe.id)}
+            >
+              {busy ? "Queue full" : "Forge"}
+            </Button>
+          )}
+        </div>
+      </li>
+    );
+  };
+
   return (
     <div className="space-y-4">
-      {/* Gear lives in Character: a neat paper slip */}
-      <button
-        type="button"
-        onClick={onManageGear}
-        className="pressable relative flex min-h-[52px] w-full items-center gap-3 overflow-hidden rounded-lg bg-paper-4 py-2 pl-4 pr-3 text-left shadow-[0_1px_0_rgba(90,74,56,0.12),0_2px_6px_-3px_rgba(20,20,30,0.35)] ring-1 ring-[color:var(--thread)]"
-      >
-        <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-vermilion" />
-        <InkIcon name="character" size={20} className="shrink-0 text-ink-2" />
-        <span className="min-w-0 flex-1">
-          <span className="block text-[13px] font-bold text-ink">Manage gear in Character</span>
-          <span className="block text-[11.5px] leading-snug text-ink-3">
-            {gearCount} piece{gearCount === 1 ? "" : "s"} · equip, temper, salvage
-          </span>
-        </span>
-        <InkIcon name="chevronRight" size={18} className="shrink-0 text-vermilion" />
-      </button>
+      <FreshGearRow gear={gear} worn={wornGear} onEquip={onEquipGear} onManageGear={onManageGear} />
 
       <CommissionsPanel commissions={commissions} deliverLabel="Deliver" onDeliver={onFulfillCommission} />
 
       <Panel>
-        <ScrollHeader title="Blueprints" meta={`Forge Lv.${forgeBuildingLevel}`} />
-        <SkillStrip
-          label="Forging"
-          prog={forgingProg}
-          extra={
-            <>
-              Refining essence <span className="font-semibold tabular-nums text-ink">{resources.refining_essence ?? 0}</span>
-              {stewardActive ? " · Steward +quality" : ""}
-            </>
-          }
-        />
-        <FilterChips
-          className="mt-2"
-          label="Blueprints"
-          value={slotFilter}
-          onChange={setSlotFilter}
-          options={filterOptions}
-        />
+        <ScrollHeader title="Blueprints" meta={status} right={<SkillLink skill="forging" xp={skillXp.forging ?? 0} />} />
+        {toolbar}
+        <FilterChips label="Blueprints" value={slotFilter} onChange={setSlotFilter} options={filterOptions} />
         {lineZone && (
-          <p className="mt-2 text-[11.5px] leading-snug text-[#593b8b]">
-            {lineZone.gear?.setName ?? lineZone.name}: {lineZone.gear?.desc ?? "forged from this hunting ground's spoils."} Set bonuses at 2 / 4 / 6
-            pieces worn.
-          </p>
+          <ClampText className="mb-1 text-[#593b8b]">
+            {lineZone.gear?.setName ?? lineZone.name}: {lineZone.gear?.desc ?? "forged from this hunting ground's spoils."} Set bonuses at 2 / 4 / 6 pieces worn.
+          </ClampText>
         )}
         <FilterChips className="mt-0.5" label="Kind" value={kind} onChange={setKind} options={kindOptions} />
         <FadeSwitch switchKey={slotFilter} index={filterIndex}>
@@ -427,63 +488,14 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
               onForge={onForgeItem}
             />
           )}
-          <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
-            {shownRecipes.map((recipe) => {
-              const blueprintCity = recipe.cityExclusive
-                ? CITIES.find((c) => c.id === recipe.cityExclusive)?.name ?? "City Guild"
-                : null;
-              const blueprintUnlocked = !recipe.cityExclusive || unlockedRecipes.includes(recipe.id);
-              const houseOk = forgeBuildingLevel >= recipe.minForgeLevel;
-              const skillOk = forgingProg.level >= recipe.reqSkillLevel;
-              const matsOk = Object.entries(recipe.materials).every(
-                ([k, amt]) => (resources[k as ResourceKey] ?? 0) >= (amt ?? 0)
-              );
-              const stonesOk = stones >= recipe.costStones;
-              const available = blueprintUnlocked && houseOk && skillOk;
-              const canCraft = available && matsOk && stonesOk && !busy;
-              const reason = !blueprintUnlocked && blueprintCity
-                ? `blueprint from ${blueprintCity}`
-                : !houseOk
-                ? `Forge Lv.${recipe.minForgeLevel}`
-                : !skillOk
-                ? `Forging Lv.${recipe.reqSkillLevel}`
-                : null;
-              return (
-                <li key={recipe.id} className="py-3 last:pb-0">
-                  <div className={cx("flex items-start gap-3", !available && "opacity-70")}>
-                    <ItemIcon kind="gear" itemKey={recipe.slot} artKey={recipe.id} size={50} rarity={tierRarity(recipe.tier)} />
-                    <div className="min-w-0 flex-1">
-                      <div className="text-[14px] font-bold leading-tight text-ink">{recipe.name}</div>
-                      <div className="text-[11.5px] font-semibold text-gold">
-                        T{recipe.tier} {SLOT_LABEL[recipe.slot]}
-                        {recipe.style ? ` · ${recipe.style === "flyingsword" ? "Flying Sword" : recipe.style === "spellcraft" ? "Spellcraft" : "Blade"}` : ""} · +
-                        {recipe.baseStats.power} Power · +{recipe.xp} XP
-                      </div>
-                      <p className="text-[11.5px] leading-snug text-ink-3">{recipe.desc}</p>
-                      {reason && <ReasonLine>{reason}</ReasonLine>}
-                    </div>
-                  </div>
-                  <div className="mt-2 flex items-center gap-2">
-                    <InputChips
-                      stones={recipe.costStones}
-                      stonesHave={stones}
-                      materials={recipe.materials}
-                      resources={resources}
-                    />
-                    <Button
-                      variant={canCraft ? "gold" : "ghost"}
-                      size="sm"
-                      disabled={!canCraft}
-                      data-tutorial={`forge-${recipe.id}`}
-                      onClick={() => onForgeItem(recipe.id)}
-                    >
-                      {busy && !reason ? "Queue full" : "Forge"}
-                    </Button>
-                  </div>
-                </li>
-              );
-            })}
-          </Stagger>
+          {slotFilter !== "tools" && (
+            <>
+              <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
+                {nowRecipes.map(recipeRow)}
+              </Stagger>
+              <LaterFold items={laterRecipes} render={recipeRow} />
+            </>
+          )}
           {slotFilter !== "tools" && shownRecipes.length === 0 && (
             <p className="py-3 text-[12.5px] text-ink-3">{kind === "ready" ? "Nothing here can be forged with what you have yet." : "No blueprints of this kind here."}</p>
           )}
@@ -495,6 +507,16 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
             />
           )}
         </FadeSwitch>
+        {/* Gear lives in Character › Hero (equip, temper, salvage). */}
+        <div className="mt-2 flex items-center gap-2 border-t border-[color:var(--hairline)] pt-1">
+          <span className="min-w-0 flex-1 text-[11.5px] leading-snug text-ink-3">
+            Refining essence <span className="font-semibold tabular-nums text-ink">{resources.refining_essence ?? 0}</span>
+            {stewardActive ? " · steward +quality" : ""}
+          </span>
+          <Button variant="quiet" size="sm" onClick={onManageGear}>
+            Your gear ({gearCount}) ›
+          </Button>
+        </div>
       </Panel>
     </div>
   );
@@ -548,39 +570,51 @@ const ToolRecipeList: React.FC<{
   toolsOwned: string[];
   busy: boolean;
   onForge: (toolId: string) => void;
-}> = ({ tools, forgingLevel, stones, resources, toolsOwned, busy, onForge }) => (
-  <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
-    {tools.length === 0 && <li className="py-3 text-[12.5px] text-ink-3">Nothing of this kind can be forged yet.</li>}
-    {tools.map((tool) => {
-      const owned = toolsOwned.includes(tool.id);
-      const skillOk = forgingLevel >= tool.reqForging;
-      const matsOk = Object.entries(tool.materials).every(([k, amt]) => (resources[k as ResourceKey] ?? 0) >= (amt ?? 0));
-      const canCraft = !owned && skillOk && matsOk && stones >= tool.stones && !busy;
-      return (
-        <li key={tool.id} className="py-3 last:pb-0">
-          <div className={cx("flex items-start gap-3", !skillOk && "opacity-70")}>
-            <ItemIcon kind="tool" itemKey={tool.id} size={50} />
-            <div className="min-w-0 flex-1">
-              <div className="truncate text-[14px] font-bold leading-tight text-ink">{tool.name}</div>
-              <div className="text-[11.5px] font-semibold text-gold">
-                {SKILL_DEFS[tool.skill].name} · +{Math.round(tool.speed * 100)}% speed
-                {tool.doubleChance ? ` · +${Math.round(tool.doubleChance * 100)}% double` : ""} · +{tool.xp} XP
-              </div>
-              <p className="text-[11.5px] leading-snug text-ink-3">Wield at {SKILL_DEFS[tool.skill].name} Lv.{tool.reqSkill}</p>
-              {!skillOk && <ReasonLine>Forging Lv.{tool.reqForging}</ReasonLine>}
+}> = ({ tools, forgingLevel, stones, resources, toolsOwned, busy, onForge }) => {
+  const { now, later } = splitSoon(tools, (t) => forgingLevel >= t.reqForging);
+  const row = (tool: (typeof TOOLS)[number]) => {
+    const owned = toolsOwned.includes(tool.id);
+    const skillOk = forgingLevel >= tool.reqForging;
+    const matsOk = Object.entries(tool.materials).every(([k, amt]) => (resources[k as ResourceKey] ?? 0) >= (amt ?? 0));
+    const canCraft = !owned && skillOk && matsOk && stones >= tool.stones && !busy;
+    return (
+      <li key={tool.id} className="py-3 last:pb-0">
+        <div className={cx("flex items-start gap-3", !skillOk && "opacity-70")}>
+          <ItemIcon kind="tool" itemKey={tool.id} size={50} />
+          <div className="min-w-0 flex-1">
+            <div className="truncate text-[14px] font-bold leading-tight text-ink">{tool.name}</div>
+            <div className="text-[11.5px] font-semibold text-gold">
+              {SKILL_DEFS[tool.skill].name} · +{Math.round(tool.speed * 100)}% speed
+              {tool.doubleChance ? ` · +${Math.round(tool.doubleChance * 100)}% double` : ""} · +{tool.xp} XP
             </div>
+            <p className="text-[11.5px] leading-snug text-ink-3">Wield at {SKILL_DEFS[tool.skill].name} Lv.{tool.reqSkill}</p>
           </div>
-          <div className="mt-2 flex items-center gap-2">
-            <InputChips stones={tool.stones} stonesHave={stones} materials={tool.materials} resources={resources} />
-            <Button variant={canCraft ? "gold" : "ghost"} size="sm" disabled={!canCraft} onClick={() => onForge(tool.id)}>
-              {owned ? "Owned" : busy && skillOk ? "Queue full" : "Forge"}
+        </div>
+        <div className="mt-2 flex items-center gap-2">
+          <InputChips stones={tool.stones} stonesHave={stones} materials={tool.materials} resources={resources} />
+          {owned ? (
+            <span className="shrink-0 text-[12px] font-semibold text-jade">Owned</span>
+          ) : !skillOk ? (
+            <LockNote>Forging Lv.{tool.reqForging}</LockNote>
+          ) : (
+            <Button variant={canCraft ? "primary" : "ghost"} size="sm" disabled={!canCraft} onClick={() => onForge(tool.id)}>
+              {busy ? "Queue full" : "Forge"}
             </Button>
-          </div>
-        </li>
-      );
-    })}
-  </Stagger>
-);
+          )}
+        </div>
+      </li>
+    );
+  };
+  return (
+    <>
+      <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
+        {tools.length === 0 && <li className="py-3 text-[12.5px] text-ink-3">Nothing of this kind can be forged yet.</li>}
+        {now.map(row)}
+      </Stagger>
+      <LaterFold items={later} render={row} />
+    </>
+  );
+};
 
 // ---------------------------------------------------------------------------
 // Talisman Workshop: scribing
@@ -599,6 +633,10 @@ interface ScrollsPanelProps {
   onFulfillCommission?: (companionId: string) => void;
   onScribeScroll: (key: ScrollKey) => void;
   onUseUtilityScroll: (key: ScrollKey, companionId?: string) => void;
+  /** The desk's state ("Desk · idle · 0/3"), in the list's header. */
+  status?: React.ReactNode;
+  /** The batch picker, under the header. */
+  toolbar?: React.ReactNode;
 }
 
 const SCROLL_KIND_LABEL: Record<string, string> = {
@@ -619,6 +657,8 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
   onFulfillCommission,
   onScribeScroll,
   onUseUtilityScroll,
+  status,
+  toolbar,
 }) => {
   const [targetCompanionId, setTargetCompanionId] = useState<string>(
     () => companions.find((c) => c.recruited)?.id ?? ""
@@ -626,104 +666,85 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
   const scribingProg = getIdleSkillProgress(skillXp.scribing ?? 0);
   const recruited = companions.filter((c) => c.recruited);
 
+  const { now, later } = splitSoon(
+    SCROLL_RECIPES,
+    (r) => workshopBuildingLevel >= r.minWorkshopLevel && scribingProg.level >= r.reqSkillLevel
+  );
+  const row = (recipe: (typeof SCROLL_RECIPES)[number]) => {
+    const houseOk = workshopBuildingLevel >= recipe.minWorkshopLevel;
+    const skillOk = scribingProg.level >= recipe.reqSkillLevel;
+    const matsOk = Object.entries(recipe.materials).every(([k, amt]) => (resources[k as ResourceKey] ?? 0) >= (amt ?? 0));
+    const stonesOk = stones >= recipe.costStones;
+    const canCraft = houseOk && skillOk && matsOk && stonesOk && !busy;
+    const count = scrolls[recipe.key] ?? 0;
+    const reason = !houseOk ? `Workshop Lv.${recipe.minWorkshopLevel}` : !skillOk ? `Scribing Lv.${recipe.reqSkillLevel}` : null;
+    const usable = recipe.kind !== "combat";
+    return (
+      <li key={recipe.key} className="py-3 last:pb-0">
+        <div className={cx("flex items-start gap-3", !(houseOk && skillOk) && "opacity-70")}>
+          <ItemIcon kind="scroll" itemKey={recipe.key} size={50} />
+          <div className="min-w-0 flex-1">
+            <div className="flex items-baseline gap-2">
+              <span className="min-w-0 text-[14px] font-bold leading-tight text-ink">{recipe.name}</span>
+              <span className="shrink-0 text-[11.5px] tabular-nums text-ink-3">×{formatNum(count)}</span>
+            </div>
+            <div className="text-[11.5px] font-semibold text-[#593b8b]">{SCROLL_KIND_LABEL[recipe.kind] ?? recipe.kind}</div>
+            <ClampText>{recipe.desc}</ClampText>
+          </div>
+        </div>
+        {recipe.kind === "companion" && recruited.length > 0 && count > 0 && (
+          <select
+            aria-label={`Companion for ${recipe.name}`}
+            value={targetCompanionId}
+            onChange={(e) => setTargetCompanionId(e.target.value)}
+            className="mt-2 min-h-[44px] w-full rounded-lg border border-ink-2/25 bg-paper-4 px-2.5 text-[13px] font-medium text-ink"
+          >
+            {recruited.map((c) => (
+              <option key={c.id} value={c.id}>
+                For {c.name} (Lv.{c.level})
+              </option>
+            ))}
+          </select>
+        )}
+        <div className="mt-2 flex items-center gap-2">
+          <InputChips stones={recipe.costStones} stonesHave={stones} materials={recipe.materials} resources={resources} />
+          {usable && count > 0 && (
+            <Button
+              variant="jade"
+              size="sm"
+              disabled={recipe.kind === "companion" && recruited.length === 0}
+              onClick={() => onUseUtilityScroll(recipe.key, recipe.kind === "companion" ? targetCompanionId || recruited[0]?.id : undefined)}
+            >
+              Use
+            </Button>
+          )}
+          {reason ? (
+            <LockNote>{reason}</LockNote>
+          ) : (
+            <Button variant={canCraft ? "primary" : "ghost"} size="sm" disabled={!canCraft} onClick={() => onScribeScroll(recipe.key)}>
+              {busy ? "Queue full" : "Scribe"}
+            </Button>
+          )}
+        </div>
+      </li>
+    );
+  };
+
   return (
     <div className="space-y-4">
       <CommissionsPanel commissions={commissions} deliverLabel="Deliver" onDeliver={onFulfillCommission} />
 
       <Panel>
-        <ScrollHeader title="Talismans" meta={`Workshop Lv.${workshopBuildingLevel}`} />
-        <SkillStrip
-          label="Scribing"
-          prog={scribingProg}
-          tone="violet"
-          extra={
-            <>
-              Ink save chance <span className="font-semibold tabular-nums text-ink">{workshopBuildingLevel * 5}%</span> ·
-              combat talismans work mid-battle
-            </>
-          }
-        />
+        <ScrollHeader title="Talismans" meta={status} right={<SkillLink skill="scribing" xp={skillXp.scribing ?? 0} />} />
+        {toolbar}
+        <AboutNote label="How it works">
+          Every Workshop level gives a 5% chance to save the ink (now {workshopBuildingLevel * 5}%). Combat talismans work
+          mid-battle; utility talismans and companion manuals are used from here.
+        </AboutNote>
         <Stagger as="ul" className="mt-1 divide-y divide-[color:var(--hairline)]">
-          {SCROLL_RECIPES.map((recipe) => {
-            const houseOk = workshopBuildingLevel >= recipe.minWorkshopLevel;
-            const skillOk = scribingProg.level >= recipe.reqSkillLevel;
-            const matsOk = Object.entries(recipe.materials).every(
-              ([k, amt]) => (resources[k as ResourceKey] ?? 0) >= (amt ?? 0)
-            );
-            const stonesOk = stones >= recipe.costStones;
-            const canCraft = houseOk && skillOk && matsOk && stonesOk && !busy;
-            const count = scrolls[recipe.key] ?? 0;
-            const reason = !houseOk
-              ? `Workshop Lv.${recipe.minWorkshopLevel}`
-              : !skillOk
-              ? `Scribing Lv.${recipe.reqSkillLevel}`
-              : null;
-            const usable = recipe.kind !== "combat";
-            return (
-              <li key={recipe.key} className="py-3 last:pb-0">
-                <div className={cx("flex items-start gap-3", !(houseOk && skillOk) && "opacity-70")}>
-                  <ItemIcon kind="scroll" itemKey={recipe.key} size={50} />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-baseline gap-2">
-                      <span className="min-w-0 text-[14px] font-bold leading-tight text-ink">{recipe.name}</span>
-                      <span className="shrink-0 text-[11.5px] tabular-nums text-ink-3">×{formatNum(count)}</span>
-                    </div>
-                    <div className="text-[11.5px] font-semibold text-[#593b8b]">
-                      {SCROLL_KIND_LABEL[recipe.kind] ?? recipe.kind}
-                    </div>
-                    <p className="text-[11.5px] leading-snug text-ink-3">{recipe.desc}</p>
-                    {reason && <ReasonLine>{reason}</ReasonLine>}
-                  </div>
-                </div>
-                {recipe.kind === "companion" && recruited.length > 0 && count > 0 && (
-                  <select
-                    aria-label={`Companion for ${recipe.name}`}
-                    value={targetCompanionId}
-                    onChange={(e) => setTargetCompanionId(e.target.value)}
-                    className="mt-2 min-h-[44px] w-full rounded-lg border border-ink-2/25 bg-paper-4 px-2.5 text-[13px] font-medium text-ink"
-                  >
-                    {recruited.map((c) => (
-                      <option key={c.id} value={c.id}>
-                        For {c.name} (Lv.{c.level})
-                      </option>
-                    ))}
-                  </select>
-                )}
-                <div className="mt-2 flex items-center gap-2">
-                  <InputChips
-                    stones={recipe.costStones}
-                    stonesHave={stones}
-                    materials={recipe.materials}
-                    resources={resources}
-                  />
-                  {usable && count > 0 && (
-                    <Button
-                      variant="jade"
-                      size="sm"
-                      disabled={recipe.kind === "companion" && recruited.length === 0}
-                      onClick={() =>
-                        onUseUtilityScroll(
-                          recipe.key,
-                          recipe.kind === "companion" ? targetCompanionId || recruited[0]?.id : undefined
-                        )
-                      }
-                    >
-                      Use
-                    </Button>
-                  )}
-                  <Button
-                    variant={canCraft ? "primary" : "ghost"}
-                    size="sm"
-                    disabled={!canCraft}
-                    onClick={() => onScribeScroll(recipe.key)}
-                  >
-                    {busy && !reason ? "Queue full" : "Scribe"}
-                  </Button>
-                </div>
-              </li>
-            );
-          })}
+          {now.map(row)}
         </Stagger>
+        <LaterFold items={later} render={row} />
         {SCROLL_RECIPES.length === 0 && <EmptyState title="No talisman formulas yet" />}
       </Panel>
     </div>

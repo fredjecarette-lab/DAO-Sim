@@ -28,6 +28,8 @@ import { regionMastery, regionNotes } from "../../game/gatheringLore";
 import { personalize } from "../../game/playerName";
 import { Button, FilterChips, FoldToggle, EmptyState, InkIcon, ItemIcon, Panel, ProgressBar, CycleBar, ScrollHeader, ArtSeal, Seal, Stagger, cx } from "../ui";
 import { MetaLine, fmtSec } from "./skillUi";
+import { Lock } from "lucide-react";
+import { AboutNote } from "../sect/SectParts";
 import { GatherStage } from "./GatherStage";
 
 export type GatherTab = "locations" | "tools" | "overseer";
@@ -100,45 +102,43 @@ const EdgePanel: React.FC<{
     <Panel padding="sm">
       <div className="flex items-center gap-3">
         {tool ? (
-          <ItemIcon kind="tool" itemKey={tool.id} size={44} />
+          <ItemIcon kind="tool" itemKey={tool.id} size={36} />
         ) : (
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-dashed border-ink-2/35 text-ink-3">
-            <InkIcon name="lock" size={14} />
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-dashed border-ink-2/35 text-ink-3">
+            <Lock className="h-3.5 w-3.5" aria-hidden="true" />
           </span>
         )}
-        <div className="min-w-0 flex-1">
-          <div className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-gold">In your hand</div>
-          <div className="truncate text-[14px] font-bold leading-tight text-ink">{tool ? tool.name : "No tool yet"}</div>
-          <div className="text-[11.5px] tabular-nums text-ink-3">
+        {/* Tap the line to see where the speed comes from. */}
+        <button
+          type="button"
+          className="pressable min-w-0 flex-1 text-left"
+          onClick={() => setOpen((o) => !o)}
+          aria-expanded={open}
+          aria-label="Where your speed comes from"
+        >
+          <span className="block truncate text-[13.5px] font-bold leading-tight text-ink">{tool ? tool.name : "No tool in hand"}</span>
+          <span className="flex items-center gap-1 text-[11.5px] tabular-nums text-ink-3">
             Speed ×{sp.mult.toFixed(2)} · {pct(sp.doubleChance)} double finds
-          </div>
-        </div>
+            <InkIcon name="chevronRight" size={12} className={cx("shrink-0 transition-transform", open ? "-rotate-90" : "rotate-90")} />
+          </span>
+        </button>
         {onShowTools && (
-          <Button variant="ghost" size="sm" onClick={onShowTools}>
+          <Button variant="quiet" size="sm" onClick={onShowTools}>
             Tools ›
           </Button>
         )}
       </div>
-      <button
-        type="button"
-        className="pressable mt-2 flex w-full items-center justify-between gap-2 border-t border-[color:var(--hairline)] pt-2 text-left text-[12px] font-semibold text-ink-2"
-        onClick={() => setOpen((o) => !o)}
-        aria-expanded={open}
-      >
-        Where your speed comes from
-        <FoldToggle open={open} />
-      </button>
       {open && (
-        <div className="anim-unroll mt-1.5 space-y-2">
+        <div className="anim-unroll mt-2 space-y-2 border-t border-[color:var(--hairline)] pt-2">
           <div>
-            <div className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-ink-3">This craft (added together)</div>
+            <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-ink-3">This craft (added together)</div>
             <ul>
               {craft.length ? craft.map((p) => <Line key={p.source} source={p.source} value={`+${pct(p.value)}`} />) : <Line source="Nothing yet" value="+0%" />}
             </ul>
           </div>
           {sect.length > 0 && (
             <div>
-              <div className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-ink-3">
+              <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-ink-3">
                 Every gathering craft (×{rates.gatherSpeedMult.toFixed(2)})
               </div>
               <ul>
@@ -149,7 +149,7 @@ const EdgePanel: React.FC<{
             </div>
           )}
           <div>
-            <div className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-ink-3">Double finds ({pct(sp.doubleChance)})</div>
+            <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-ink-3">Double finds ({pct(sp.doubleChance)})</div>
             <ul>
               {doubles.length ? doubles.map((p) => <Line key={p.source} source={p.source} value={`+${pct(p.value)}`} />) : <Line source="Nothing yet" value="+0%" />}
             </ul>
@@ -226,7 +226,7 @@ const GathererNotes: React.FC<{ game: GameState; zi: number }> = ({ game, zi }) 
   return (
     <div className="mb-3 rounded-md border border-[color:var(--thread)] bg-paper-4/60 px-3 py-2">
       <div className="flex items-baseline justify-between gap-2">
-        <span className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-gold">Gatherer’s notes</span>
+        <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-gold">Gatherer’s notes</span>
         <span className="text-[11px] tabular-nums text-ink-3">{open}/{notes.length}</span>
       </div>
       <ul className="mt-1 space-y-1.5">
@@ -238,7 +238,7 @@ const GathererNotes: React.FC<{ game: GameState; zi: number }> = ({ game, zi }) 
               </>
             ) : (
               <span className="flex items-center gap-1.5 text-ink-3">
-                <InkIcon name="lock" size={11} />
+                <Lock className="h-3 w-3 shrink-0" aria-hidden="true" />
                 Region mastery {Math.min(have, need)}/{need}
               </span>
             )}
@@ -348,7 +348,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
                         Stop
                       </Button>
                     ) : (
-                      <Button variant="jade" size="sm" onClick={() => {
+                      <Button variant="primary" size="sm" onClick={() => {
                         actions.startGather(node.id);
                         scrollToWork();
                       }} data-tutorial={`life-start-${node.id}`}>
@@ -357,8 +357,8 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
                     )}
                   </div>
                 ) : (
-                  <p className="mt-1.5 flex items-center gap-1 text-[11.5px] font-semibold text-vermilion">
-                    <InkIcon name="lock" size={12} />
+                  <p className="mt-1.5 flex items-center gap-1 text-[11.5px] font-semibold text-ink-3">
+                    <Lock className="h-3 w-3 shrink-0" aria-hidden="true" />
                     Needs {def.name} Lv.{node.reqLevel}
                     {realmLocked ? ` and ${REALMS[node.reqRealm ?? 0]?.name}` : ""}
                   </p>
@@ -387,7 +387,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
           <div className="flex items-center gap-3">
             {/* The scene above shows what you gather; no icon repeating it here. */}
             <div className="min-w-0 flex-1">
-              <div className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-gold">{def.verb}</div>
+              <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-gold">{def.verb}</div>
               <div className="truncate text-[15px] font-bold leading-tight text-ink">{nodeItemName(activeNode)}</div>
               <div className="truncate text-[11.5px] text-ink-3">
                 at {activeNode.name}, {ZONES[regionIndexOf(activeNode)]?.name}
@@ -404,10 +404,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
             elapsedMs={elapsedMs}
             label={`${activeNode.name} progress`}
           />
-          <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
-            Keeps going while you do other things and while the app is closed (up to {SKILL_TUNING.offlineCapHours}h).
-          </p>
-          <div className="mt-2 grid grid-cols-2 gap-2">
+          <div className="mt-2.5 grid grid-cols-2 gap-2">
             <Button variant="primary" onClick={() => onPlayLive(skill)} data-tutorial="life-play-live">
               {HANDS_ON_LABEL[skill] ?? "Work by hand"}
             </Button>
@@ -415,10 +412,11 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
               Stop
             </Button>
           </div>
-          <p className="mt-1.5 text-center text-[11px] text-ink-3">
-            Gather by your own hand: done well, it brings in {SKILL_TUNING.liveBaseActions}–
-            {SKILL_TUNING.liveBaseActions + SKILL_TUNING.liveQualityActions} rounds of gathering at once.
-          </p>
+          <AboutNote className="mt-1" label="How it works">
+            It keeps going while you do other things and while the app is closed (up to {SKILL_TUNING.offlineCapHours}h). Gather by your
+            own hand: done well, it brings in {SKILL_TUNING.liveBaseActions}–{SKILL_TUNING.liveBaseActions + SKILL_TUNING.liveQualityActions}{" "}
+            rounds of gathering at once.
+          </AboutNote>
         </Panel>
       ) : overseer && overseerNode && overseerFigure && overseerSlot ? (
         <Panel animate>
@@ -432,7 +430,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
             region={ZONES[regionIndexOf(overseerNode)]?.id}
             worker={{ figure: overseerFigure, name: overseer.name, alone: true }}
           />
-          <div className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-gold">Overseer</div>
+          <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-gold">Overseer</div>
           <div className="truncate text-[15px] font-bold leading-tight text-ink">
             {overseer.name} · {nodeItemName(overseerNode)}
           </div>
@@ -441,18 +439,14 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
             {otherActive ? (otherActive === "hunt" ? " (you are out hunting)" : " (you are gathering somewhere else)") : ""}. Pick a material below to work beside them or on your own.
           </p>
         </Panel>
-      ) : (
-        <Panel padding="sm" className="flex items-center gap-3">
-          <ArtSeal category="skills" id={def.id} glyph={def.glyph} tone="muted" size={30} />
-          <p className="min-w-0 flex-1 text-[12.5px] leading-snug text-ink-2">
-            {otherActive
-              ? otherActive === "hunt"
-                ? "You are out hunting. Starting here ends the hunt and switches your one idle action."
-                : "You are gathering somewhere else. Starting here switches your one idle action."
-              : "Pick a material to gather. You can run one gathering action at a time."}
-          </p>
-        </Panel>
-      )}
+      ) : otherActive ? (
+        // Idle here: no card, only a word when starting would end what you are doing elsewhere.
+        <p className="px-1 text-[12px] leading-snug text-ink-2">
+          {otherActive === "hunt"
+            ? "You are out hunting. Starting here ends the hunt and switches your one idle action."
+            : "You are gathering somewhere else. Starting here switches your one idle action."}
+        </p>
+      ) : null}
     </>
   );
   if (part === "top") return <div className="space-y-4" data-work-top="">{top}</div>;
@@ -512,7 +506,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
                           Stop
                         </Button>
                       ) : (
-                        <Button variant="jade" size="sm" onClick={() => {
+                        <Button variant="primary" size="sm" onClick={() => {
                         actions.startGather(node.id);
                         scrollToWork();
                       }}>
@@ -522,7 +516,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
                     ) : (
                       <span className="shrink-0 text-right text-[11.5px] font-semibold leading-tight text-ink-2">
                         Lv.{node.reqLevel}
-                        {realmLocked && <span className="block text-[10.5px] font-medium text-vermilion">{REALMS[node.reqRealm ?? 0]?.name}</span>}
+                        {realmLocked && <span className="block text-[11px] font-medium text-vermilion">{REALMS[node.reqRealm ?? 0]?.name}</span>}
                       </span>
                     )}
                   </li>
@@ -558,21 +552,24 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
             </button>
             {expanded && (
               <div className="anim-unroll mt-2">
-                <PlaceBanner src={artFor("zones", zone.id)} className="mb-2 h-[110px] w-full" />
-                {REGION_GATHERING[zi]?.lore && <p className="mb-2.5 text-[12px] italic leading-snug text-ink-2">{REGION_GATHERING[zi].lore}</p>}
-                <GathererNotes game={game} zi={zi} />
+                <PlaceBanner src={artFor("zones", zone.id)} className="mb-2.5 h-[64px] w-full" />
                 <ul className="divide-y divide-[color:var(--hairline)]">{list.map(renderNode)}</ul>
+                {/* The region's lore and notes after its spots: the Start buttons come first. */}
+                <div className="mt-3">
+                  {REGION_GATHERING[zi]?.lore && <p className="mb-2.5 text-[12px] italic leading-snug text-ink-2">{REGION_GATHERING[zi].lore}</p>}
+                  <GathererNotes game={game} zi={zi} />
+                </div>
                 <GatheredHere zi={zi} exclude={skill} title="Also in this region" game={game} onOpenSkill={onOpenSkill} />
               </div>
             )}
           </Panel>
         );
       })}
-      <p className="px-1 text-[11.5px] leading-snug text-ink-3">
-
-          Mastery: every level makes that location {pct(SKILL_TUNING.masterySpeedPerLevel)} faster and adds {pct(SKILL_TUNING.masteryDoublePerLevel)} double-drop chance.
-          Mastery {SKILL_TUNING.masteryBonusMinLevel}: +1 to every main drop. Mastery {SKILL_TUNING.masteryRareLevel}: rare finds twice as often.
-      </p>
+      <AboutNote className="px-1" label="How mastery works">
+        Every level makes that spot {pct(SKILL_TUNING.masterySpeedPerLevel)} faster and adds {pct(SKILL_TUNING.masteryDoublePerLevel)} double-drop
+        chance. Mastery {SKILL_TUNING.masteryBonusMinLevel}: +1 to every main drop. Mastery {SKILL_TUNING.masteryRareLevel}: rare finds twice as
+        often.
+      </AboutNote>
     </div>
   );
 };
@@ -616,7 +613,7 @@ export const ToolsTab: React.FC<{ game: GameState; skill: ToolSkill; actions: Li
                   {canWield ? "Equip" : `Lv.${t.reqSkill}`}
                 </Button>
               ) : (
-                <Button variant="ghost" size="sm" onClick={onOpenForge}>
+                <Button variant="quiet" size="sm" onClick={onOpenForge}>
                   Forge ›
                 </Button>
               )}

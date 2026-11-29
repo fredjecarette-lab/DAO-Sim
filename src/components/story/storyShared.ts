@@ -54,12 +54,27 @@ export function extraConditions(beat: MainStoryBeatDef, game: GameState, playerP
  * GATE_TUNING), or that one is already waiting there. Null when recruits are not what holds the story up.
  */
 export function recruitWait(beat: MainStoryBeatDef, game: GameState, playerPower: number): string | null {
+  return recruitHint(beat, game, playerPower)?.text ?? null;
+}
+
+/**
+ * recruitWait with the one case the player can act on now: a guest already waiting at the gate
+ * (`atGate`), shown as a “Greet at the Gate ›” link that jumps to the Sect's gate.
+ */
+export function recruitHint(beat: MainStoryBeatDef, game: GameState, playerPower: number): { text: string; atGate: boolean } | null {
+  const text = recruitWaitText(beat, game, playerPower);
+  return text ? { text, atGate: text === GUEST_AT_GATE } : null;
+}
+
+const GUEST_AT_GATE = "A guest is waiting at the Mountain Gate";
+
+function recruitWaitText(beat: MainStoryBeatDef, game: GameState, playerPower: number): string | null {
   const conds = [{ objectiveType: beat.objectiveType, target: beat.target, targetId: beat.targetId }, ...(beat.also ?? [])];
   const need = conds.find((c) => c.objectiveType === "recruited" && storyObjectiveProgress("recruited", undefined, game, playerPower) < c.target);
   if (!need) return null;
   const arrivals = game.gateArrivals ?? {};
   const waiting = game.companions.some((c) => arrivals[c.id] != null && !c.recruited && !c.staysInDomain);
-  if (waiting) return "A guest is waiting at the Mountain Gate";
+  if (waiting) return GUEST_AT_GATE;
   const times = Object.values(arrivals);
   const due = times.length ? Math.max(...times) + gateGapMs(times.length) - Date.now() : 0;
   if (due <= 60_000) return "A guest is on the road to Cloudpeak";

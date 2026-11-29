@@ -36,6 +36,29 @@ type Scene =
 
 const fill = (s: string, vars: Record<string, string>) => personalize(Object.entries(vars).reduce((t, [k, v]) => t.split(`{${k}}`).join(v), s));
 
+/**
+ * One line about the household for the folded Inner Court row: who presides, and whether something waits
+ * (a wedding day come, today's moment unseen). Null while there is no household to speak of.
+ */
+export function householdSummary(game: GameState): { text: string; waiting: boolean } | null {
+  const h = getHousehold(game);
+  const principal = game.companions.find((c) => c.id === h.principalId);
+  const eligible = eligibleBrides(game);
+  if (!principal && !h.wedding && eligible.length === 0 && domainBrides(game).length === 0) return null;
+  const weddingDay = h.wedding?.step === "prepared" && (h.wedding.readyAt ?? 0) <= Date.now();
+  const momentWaiting = Boolean(householdMoment(game)) && !momentSeenToday(game);
+  const text = principal
+    ? `${principal.name} presides`
+    : h.wedding
+    ? weddingDay
+      ? "The wedding day has come"
+      : "A wedding is coming"
+    : eligible.length > 0
+    ? `${eligible.length} may be asked to wed`
+    : "";
+  return text ? { text, waiting: weddingDay || momentWaiting } : null;
+}
+
 export const HouseholdPanel: React.FC<{
   game: GameState;
   onPropose: (id: string) => void;
@@ -117,7 +140,7 @@ export const HouseholdPanel: React.FC<{
         </>
       ) : bride ? (
         <div className="rounded-md bg-paper-4 p-3">
-          <div className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-vermilion">A wedding is coming</div>
+          <div className="text-[11px] font-bold uppercase tracking-[0.1em] text-vermilion">A wedding is coming</div>
           <div className="mt-0.5 font-heading text-[15px] font-bold text-ink">{bride.name}</div>
           {h.wedding?.step === "proposed" ? (
             <>
@@ -157,7 +180,7 @@ export const HouseholdPanel: React.FC<{
 
       {!h.wedding && eligible.length > 0 && (
         <div className={cx(!askable && "mt-3 border-t border-[color:var(--hairline)] pt-2.5")}>
-          <div className="mb-1.5 text-[10.5px] font-bold uppercase tracking-[0.1em] text-gold">
+          <div className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-gold">
             {principal ? "Take as an Imperial Concubine" : "Ask to be your Principal Consort"}
           </div>
           {askable && (
@@ -182,7 +205,7 @@ export const HouseholdPanel: React.FC<{
       {moment && (
         <div className="mt-3 border-t border-[color:var(--hairline)] pt-2.5">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-jade">Today in the household</span>
+            <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-jade">Today in the household</span>
             {!momentSeenToday(game) && (
               <Button variant="quiet" size="sm" onClick={() => { onSeeMoment(); setScene({ kind: "moment", text: moment.text, c: moment.principal }); }}>
                 Look in

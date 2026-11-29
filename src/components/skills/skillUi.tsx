@@ -1,5 +1,6 @@
 // Small shared pieces for the Life Skills screens.
-import React from "react";
+import React, { useState } from "react";
+import { Info } from "lucide-react";
 import { formatNum } from "../../utils/formatNum";
 import type { IdleSkillId } from "../../types/game";
 import { SKILL_DEFS } from "../../data/skills/skillDefs";
@@ -54,17 +55,42 @@ export const SkillXpStrip: React.FC<{ xp: number; label?: string; className?: st
   );
 };
 
-/** ×1 / ×5 / ×10 / Max batch size chips for crafting queues. */
-export const BatchPicker: React.FC<{ value: number; max: number; onChange: (n: number) => void }> = ({ value, max, onChange }) => {
+/** ×1 / ×5 / ×10 / Max batch size chips for crafting queues, with an optional ⓘ that unfolds how orders work. */
+export const BatchPicker: React.FC<{ value: number; max: number; onChange: (n: number) => void; info?: React.ReactNode }> = ({
+  value,
+  max,
+  onChange,
+  info,
+}) => {
+  const [open, setOpen] = useState(false);
   const options = Array.from(new Set([1, 5, 10, max].filter((n) => n <= max))).sort((a, b) => a - b);
   return (
-    <div role="group" aria-label="Batch size" className="no-scrollbar -mx-1 flex items-center gap-1 overflow-x-auto px-1">
-      <span className="mr-1 shrink-0 text-[12px] font-semibold text-ink-2">Make</span>
-      {options.map((n) => (
-        <Chip key={n} selected={value === n} onClick={() => onChange(n)}>
-          {n === max && n > 10 ? `Max ×${n}` : `×${n}`}
-        </Chip>
-      ))}
+    <div className="mb-1">
+      <div className="flex items-center gap-1">
+        <div role="group" aria-label="Batch size" className="no-scrollbar -mx-1 flex min-w-0 flex-1 items-center gap-1 overflow-x-auto px-1">
+          <span className="mr-1 shrink-0 text-[12px] font-semibold text-ink-2">Make</span>
+          {options.map((n) => (
+            <Chip key={n} selected={value === n} onClick={() => onChange(n)}>
+              {n === max && n > 10 ? `Max ×${n}` : `×${n}`}
+            </Chip>
+          ))}
+        </div>
+        {info && (
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-label="How orders work"
+            onClick={() => setOpen((o) => !o)}
+            className={cx(
+              "pressable grid h-11 w-11 shrink-0 place-items-center rounded-full",
+              open ? "text-vermilion" : "text-ink-3"
+            )}
+          >
+            <Info className="h-[18px] w-[18px]" aria-hidden="true" />
+          </button>
+        )}
+      </div>
+      {info && open && <p className="anim-unroll px-0.5 pb-1 text-[11.5px] leading-snug text-ink-3">{info}</p>}
     </div>
   );
 };

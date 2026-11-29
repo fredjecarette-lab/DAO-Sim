@@ -1,11 +1,11 @@
 import React from "react";
 import { REALM_TARGETS } from "../../data/gameData";
 import { talkedRecently } from "../../game/socialClock";
-import { Heart, MessageSquare } from "lucide-react";
+import { Crown, Heart, Lock, MessageSquare } from "lucide-react";
 import type { Companion, GameState } from "../../types/game";
 import { getCompanionCourtingProfile } from "../../data/gameData";
 import { getDynamicCompanionOverviewArt } from "../../data/companionIllustrations";
-import { Button, InkIcon, Panel, Seal, cx } from "../ui";
+import { Button, Panel, cx } from "../ui";
 import { Portrait, StatChip } from "./shared";
 import { idleThought, nextAuthoredTalk } from "../../data/guidedDialogue";
 
@@ -78,8 +78,11 @@ export const CompanionCard: React.FC<CompanionCardProps> = ({
             <h3 className="min-w-0 flex-1 truncate font-heading text-[16.5px] font-extrabold leading-tight text-ink">
               {c.name}
             </h3>
-            {isFavorite && <Seal glyph="后" tone="vermilion" size={20} label="Crowned Favourite" />}
-            {(gameState.innerCircle ?? []).includes(c.id) && <Seal glyph="心" tone="jade" size={20} label="Inner Circle" />}
+            {/* The same marks as on her page: a jade heart for the Inner Circle, a gold crown for the favourite. */}
+            {(gameState.innerCircle ?? []).includes(c.id) && (
+              <Heart className="mt-0.5 h-4 w-4 shrink-0 fill-current text-jade" aria-label="Inner Circle" role="img" />
+            )}
+            {isFavorite && <Crown className="mt-0.5 h-4 w-4 shrink-0 text-[#8a6418]" aria-label="Crowned Favourite" role="img" />}
             <span className="mt-0.5 shrink-0 text-[11px] tabular-nums text-ink-3">Lv.{c.level}</span>
           </div>
           <p className="mt-1 truncate text-[12px] font-semibold text-gold">
@@ -122,7 +125,7 @@ export const CompanionCard: React.FC<CompanionCardProps> = ({
           <div className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-md bg-paper-4 px-2 text-center text-[12px] font-medium leading-tight text-ink-3">
             {c.staysInDomain ? (
               <>
-                <InkIcon name="lock" size={13} />
+                <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 Win {REALM_TARGETS.find((r) => r.id === c.homeRealmId)?.name ?? "her domain"} first
               </>
             ) : !arrived ? (
@@ -132,9 +135,8 @@ export const CompanionCard: React.FC<CompanionCardProps> = ({
             )}
           </div>
         )}
-        <Button variant="ghost" size="sm" data-tutorial={`companion-open-${c.id}`} onClick={onOpen}>
-          Profile
-          <InkIcon name="chevronRight" size={16} />
+        <Button variant="quiet" size="sm" data-tutorial={`companion-open-${c.id}`} onClick={onOpen} className="justify-self-end">
+          Profile ›
         </Button>
       </div>
     </Panel>

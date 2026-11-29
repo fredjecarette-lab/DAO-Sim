@@ -12,8 +12,11 @@ export type AcquiredItemKind = "resource" | "crop" | "seed" | "pill" | "scroll" 
 
 export type Acquisition =
   | { type: "item"; kind: AcquiredItemKind; key: string; name: string; qty: number }
-  /** A seal stamp: `label` is the small line over the name ("Blueprint learned"). */
-  | { type: "stamp"; label: string; name: string; glyph: string; tone: "gold" | "jade" | "vermilion" };
+  /** A seal stamp: `label` is the small line over the name ("Upgrade to Lv.5 begun"). */
+  | { type: "stamp"; label: string; name: string; glyph: string; tone: "gold" | "jade" | "vermilion" }
+  /** Learned for good (a blueprint, an art): the bigger moment, a scroll that unrolls. `slot`/`recipeId` find a
+   *  blueprint's picture; an art shows its glyph. */
+  | { type: "learned"; label: string; name: string; glyph: string; detail?: string; recipeId?: string; slot?: string };
 
 const added = (before: string[] | undefined, after: string[] | undefined) => {
   const had = new Set(before ?? []);
@@ -44,11 +47,11 @@ export function acquisitionsBetween(prev: GameState, next: GameState): Acquisiti
   // Learned for good.
   for (const id of added(prev.unlockedRecipes, next.unlockedRecipes)) {
     const r = FORGE_RECIPES.find((x) => x.id === id);
-    out.push({ type: "stamp", label: "Blueprint learned", name: r?.name ?? id, glyph: "圖", tone: "gold" });
+    out.push({ type: "learned", label: "A new blueprint", name: r?.name ?? id, glyph: "圖", detail: "Forge it in the Artifact Forge", recipeId: id, slot: r?.slot });
   }
   for (const id of added(prev.unlockedTechniques, next.unlockedTechniques)) {
     const t = TECHNIQUES.find((x) => x.id === id);
-    out.push({ type: "stamp", label: "Art learned", name: t?.name ?? id, glyph: "法", tone: "vermilion" });
+    out.push({ type: "learned", label: "A new art", name: t?.name ?? id, glyph: "法", detail: "Practise it from Character › Arts" });
   }
   for (const id of added(prev.protagonist?.unlockedCostumes, next.protagonist?.unlockedCostumes)) {
     const c = COSTUMES.find((x) => x.id === id);

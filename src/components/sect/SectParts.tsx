@@ -4,7 +4,9 @@ import { Lock } from "lucide-react";
 import { formatNum } from "../../utils/formatNum";
 import { useGameNav } from "../shell/navContext";
 import type { CostLine } from "../../data/sectBuildings";
-import type { ActiveBondCommission } from "../../data/storyQuests";
+import type { ActiveBondCommission, CommissionNeed } from "../../data/storyQuests";
+import { RESOURCES, SCROLL_RECIPES } from "../../data/craftingData";
+import { CROPS, PILLS } from "../../data/gameData";
 import type { IdleSkillId } from "../../types/game";
 import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import { levelForXp } from "../../data/skills/xp";
@@ -136,39 +138,79 @@ export const CommissionsPanel: React.FC<{
       <ScrollHeader title="Commissions" meta={`${commissions.length} waiting`} />
       <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
         {commissions.map((cm) => (
-          <li key={cm.companionId} className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0">
-            {/* Tap to see what her request needs, on her page (Story). */}
-            <button
-              type="button"
-              onClick={() => nav?.jump("companions", `quest:${cm.companionId}`)}
-              className="pressable flex min-w-0 flex-1 items-center gap-3 text-left"
-              aria-label={`Read ${cm.companionName}'s request: ${cm.stepTitle}`}
-            >
-              <DaoImg
-                src={cm.portraitUrl}
-                alt={cm.companionName}
-                className="h-11 w-11 shrink-0 rounded-lg border border-ink-2/25 object-cover object-top"
-              />
-              <div className="min-w-0 flex-1">
-                <div className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">
-                  {cm.companionName} · {cm.stepTitle}
+          <li key={cm.companionId} className="py-2.5 first:pt-0 last:pb-0">
+            <div className="flex items-center gap-3">
+              {/* Tap for her page (Story); what the request needs is listed right below. */}
+              <button
+                type="button"
+                onClick={() => nav?.jump("companions", `quest:${cm.companionId}`)}
+                className="pressable flex min-w-0 flex-1 items-center gap-3 text-left"
+                aria-label={`${cm.companionName}'s request: ${cm.stepTitle}`}
+              >
+                <DaoImg
+                  src={cm.portraitUrl}
+                  alt={cm.companionName}
+                  className="h-11 w-11 shrink-0 rounded-lg border border-ink-2/25 object-cover object-top"
+                />
+                <div className="min-w-0 flex-1">
+                  <div className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">
+                    {cm.companionName} · {cm.stepTitle}
+                  </div>
+                  <span className="text-[11px] font-semibold text-gold">Profile ›</span>
                 </div>
-                {/* Her chapter's story plays in its scene once it is done; here only what it needs. */}
-                <span className="text-[11px] font-semibold text-gold">What it needs ›</span>
-              </div>
-            </button>
-            {onDeliver &&
-              (cm.canComplete ? (
-                <Button variant="jade" size="sm" onClick={() => onDeliver(cm.companionId)}>
-                  {deliverLabel}
-                </Button>
-              ) : (
-                <span className="shrink-0 text-[11.5px] font-semibold text-ink-3">Not ready</span>
-              ))}
+              </button>
+              {onDeliver &&
+                (cm.canComplete ? (
+                  <Button variant="jade" size="sm" onClick={() => onDeliver(cm.companionId)}>
+                    {deliverLabel}
+                  </Button>
+                ) : (
+                  <span className="shrink-0 text-[11.5px] font-semibold text-ink-3">Not ready</span>
+                ))}
+            </div>
+            {/* What it asks for, here in the hall (playtest: you had to check her page or the Dao Path). Items show
+                what you have; a missing one can be tapped to see where to find it. */}
+            <CommissionNeeds needs={cm.needs} />
           </li>
         ))}
       </Stagger>
     </Panel>
+  );
+};
+
+const NEED_KIND: Partial<Record<CommissionNeed["kind"], ItemKind>> = { resource: "resource", crop: "crop", pill: "pill", scroll: "scroll" };
+function needName(n: CommissionNeed): string {
+  const k = n.key ?? "";
+  if (n.kind === "resource") return RESOURCES[k as keyof typeof RESOURCES]?.name ?? k;
+  if (n.kind === "crop") return CROPS[k as keyof typeof CROPS]?.name ?? k;
+  if (n.kind === "pill") return PILLS.find((p) => p.key === k)?.name ?? k;
+  if (n.kind === "scroll") return SCROLL_RECIPES.find((r) => r.key === k)?.name ?? k;
+  return k;
+}
+const CommissionNeeds: React.FC<{ needs: CommissionNeed[] }> = ({ needs }) => {
+  // Items always (with what you have); bond and power needs only while they are still short.
+  const items = needs.filter((n) => NEED_KIND[n.kind] || n.kind === "stones");
+  const rest = needs.filter((n) => !NEED_KIND[n.kind] && n.kind !== "stones" && n.have < n.need);
+  if (!items.length && !rest.length) return null;
+  const label = (n: CommissionNeed) =>
+    n.kind === "forged" ? `${n.need} forged` : n.kind === "power" ? `${formatNum(n.need)} Power` : n.kind === "affection" ? `Bond ${n.need}` : `Trust ${n.need}`;
+  return (
+    <div className="mt-1.5 flex flex-wrap gap-1 pl-14">
+      {items.map((n) =>
+        n.kind === "stones" ? (
+          <NeedChip key="stones" stones label="Spirit Stones" have={n.have} need={n.need} />
+        ) : (
+          <NeedChip key={`${n.kind}:${n.key}`} kind={NEED_KIND[n.kind]} itemKey={n.key} label={needName(n)} have={n.have} need={n.need} showName />
+        )
+      )}
+      {rest.map((n) => (
+        <span key={n.kind} className="inline-flex h-7 items-center gap-1 rounded-full border border-vermilion/35 bg-[#f8e6dd] px-2 text-[11.5px] font-semibold tabular-nums text-vermilion">
+          <Lock className="h-3 w-3" aria-hidden="true" />
+          {label(n)}
+          {n.kind === "forged" && <span className="opacity-80"> · {n.have}/{n.need}</span>}
+        </span>
+      ))}
+    </div>
   );
 };
 

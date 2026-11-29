@@ -1,7 +1,8 @@
 // Journal › Messages (game/inbox.ts): what arrives quietly instead of popping up. The court's word after a
 // breakthrough, her dream's notes and a sovereign's letters from court, and the cards about something newly
 // unlocked. Opening the tab marks everything read; what was new when you came in stays marked for this visit.
-// What has been read leaves on its own after a while (game/inbox.ts INBOX_KEEP), or at once with Clear read.
+// What has been read leaves on its own after a while (game/inbox.ts INBOX_KEEP); Clear hints removes the notes
+// about something newly open at once, keeping your companions' messages.
 import React, { useEffect, useState } from "react";
 import type { GameState } from "../../types/game";
 import { EmptyState, Panel, ScrollHeader, Button, Seal, cx } from "../ui";
@@ -77,9 +78,10 @@ export const MessagesTab: React.FC<{
           title="Messages"
           meta={`${items.length}`}
           right={
-            items.some((m) => m.read || !fresh.has(m.id)) || (word && !wordFresh) ? (
+            // Only the hints (something newly open to you) are cleared; your companions' letters and notes stay.
+            items.some((m) => m.kind === "discovery") ? (
               <Button variant="quiet" size="sm" onClick={onClearRead}>
-                Clear read
+                Clear hints
               </Button>
             ) : undefined
           }

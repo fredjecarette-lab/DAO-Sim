@@ -42,6 +42,13 @@ export function pruneInbox(state: GameState, now = Date.now()): GameState {
   return { ...state, inbox, companionWord: word };
 }
 
+/** Clear hints: the notes about something newly open go (read or not); letters and notes from your companions
+ *  and the court's word stay (playtest: clearing should not take the companions' messages). */
+export function clearInboxHints(state: GameState): GameState {
+  const inbox = (state.inbox ?? []).filter((m) => m.kind !== "discovery");
+  return inbox.length === (state.inbox ?? []).length ? state : { ...state, inbox };
+}
+
 /** Clear read: everything already read goes at once. */
 export function clearReadInbox(state: GameState): GameState {
   return {

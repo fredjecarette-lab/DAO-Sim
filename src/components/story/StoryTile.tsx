@@ -19,6 +19,8 @@ export const StoryTile: React.FC<{
   const nav = useGameNav();
   const story = currentStory(game, playerPower);
   const ready = Boolean(story?.progress.met);
+  // A scene not yet opened: say so (the people it brings in arrive once it has been read, data/storyIntro.ts).
+  const unread = Boolean(story && !ready && !game.storyBeatsSeen?.includes(story.beat.id));
   const wait = story && !ready ? recruitHint(story.beat, game, playerPower) : null;
   // Every condition of the scene (the main one and its "also"s): a ✓ for each one done, so "57/57" beside a full
   // bar no longer hides the part still open (playtest: "Reach Nascent Soul … and recruit 7 co…" read as done).
@@ -65,6 +67,7 @@ export const StoryTile: React.FC<{
         {story && ready && (
           <span className="block text-[12px] font-semibold text-[#8a6418]">The story continues · read on</span>
         )}
+        {unread && <span className="block text-[12px] font-semibold text-vermilion">A new scene · read it</span>}
         {story && !ready && (
           <span className="mt-0.5 flex items-start gap-2">
             <span className="min-w-0 flex-1 line-clamp-2 text-[12px] leading-snug text-ink-3">{story.beat.objectiveLabel}</span>

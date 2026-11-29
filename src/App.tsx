@@ -4,6 +4,7 @@ import { SKILL_TUNING } from "./data/skills/tuning";
 import { openGuide } from "./data/handbook";
 import { AcquiredStamp, showAcquisitions } from "./components/AcquiredStamp";
 import { acquisitionsBetween } from "./game/acquisitions";
+import { introRead } from "./data/storyIntro";
 import { CreatureArt } from "./components/world/HuntStage";
 import { gatherNodeId } from "./data/skills/state";
 import { BUILDINGS, CROPS, ENCOUNTERS, PILLS, pavilionGatheringWarmth, pavilionGatheringSeats, ORIGINS, REALMS, REALM_TARGETS, requestPersistentStorage, SAVE_STORAGE_KEY, TECHNIQUES, TRAITS, calculateEconomyRates, checkOptionRequirements, computeRomanceStage, defaultState, generateProactiveReachOut, generateSectPulseEvent, getAlignment, getCompanionArrivalInfo, getCompanionCourtingProfile, getCompanionRecruitSteps, getFlagDisplayName, getProtagonistPortraitUrl, getPublicFameTitle, PROTAGONIST_POSES, loadState, milestoneFlag, withFreshCompanionText, saveState, trimChatHistory } from "./data/gameData";
@@ -766,7 +767,9 @@ export default function App() {
           !c.recruited &&
           !c.staysInDomain &&
           arrivals[c.id] == null &&
-          companionGateReady(c, prev.buildings, prev.realmIndex, prev.realmStatus, prev.storyChapterIndex + 1).arrived
+          companionGateReady(c, prev.buildings, prev.realmIndex, prev.realmStatus, prev.storyChapterIndex + 1).arrived &&
+          // Only once you have read the scene that brings her in (playtest: arrivals before the story named them).
+          introRead(prev, c.id)
       );
       if (come.length === 0) return prev;
       return {
@@ -775,7 +778,7 @@ export default function App() {
         log: come.reduce((log, c) => appendLog(log, prev.day, `${c.name} has arrived at the Mountain Gate.`), prev.log),
       };
     });
-  }, [game.storyChapterIndex, game.storyBeatIndex, game.realmIndex]);
+  }, [game.storyChapterIndex, game.storyBeatIndex, game.realmIndex, game.storyBeatsSeen?.length]);
 
   // Real-time 1-second Idle Tick (Qi, Stones, Gathering Progress & 10s Steward Pulse)
   useEffect(() => {
@@ -4402,6 +4405,9 @@ export default function App() {
       />
 
       <StoryScroll
+        onSeenBeat={(id) =>
+          setGame((prev) => (prev.storyBeatsSeen?.includes(id) ? prev : { ...prev, storyBeatsSeen: [...(prev.storyBeatsSeen ?? []), id] }))
+        }
         open={storyOpen}
         onClose={() => setStoryOpen(false)}
         game={game}

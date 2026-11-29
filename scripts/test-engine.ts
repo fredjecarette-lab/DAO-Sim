@@ -105,6 +105,7 @@ import { createGearInstance, getEffectiveGearStats, RESOURCES as ALL_RESOURCES }
 import { TOOLS as ALL_TOOLS } from "../src/data/skills/tools";
 import { acquisitionsBetween } from "../src/game/acquisitions";
 import { passesGate } from "../src/game/storyGate";
+import { introRead, storyIntroOf } from "../src/data/storyIntro";
 import { DISHES as ALL_DISHES } from "../src/data/skills/recipes";
 import { SPIRIT_PETS as ALL_PETS } from "../src/data/skills/milestones";
 
@@ -1176,6 +1177,7 @@ test("gate visitors: three at once, then every 8 hours, then one a day; the earl
   s.buildings = Object.fromEntries(Object.keys(s.buildings).map((k) => [k, 20]));
   s.realmIndex = 13;
   s.storyChapterIndex = 8; // Chapter 9: the opening chapters are long past
+  s.storyBeatIndex = 4; // its first scenes (which introduce its people) read
   s.gateArrivals = {};
   const t0 = 1_700_000_000_000;
   const at = (h: number) => (s = admitGateVisitors(s, t0 + h * H), Object.keys(s.gateArrivals ?? {}).length);
@@ -1192,6 +1194,25 @@ test("gate visitors: three at once, then every 8 hours, then one a day; the earl
   const chapters = Object.keys(s.gateArrivals!).map((id) => getCompanionPack(id)?.chapter ?? 99);
   assert.ok(chapters.some((c) => c === 9), "the current chapter's people come");
   assert.ok(chapters.filter((c) => c <= 2).length >= 3, "and so do the early chapters' people");
+});
+
+test("a companion the story introduces arrives only once that scene has been read", () => {
+  const H = 3_600_000;
+  let s = fresh();
+  s.buildings = Object.fromEntries(Object.keys(s.buildings).map((k) => [k, 20]));
+  s.realmIndex = 13;
+  s.storyChapterIndex = 8;
+  s.storyBeatIndex = 0;
+  const intro = storyIntroOf(s.companions, "shenyi")!;
+  assert.ok(intro && intro.chapterIndex === 8, JSON.stringify(intro));
+  assert.equal(introRead(s, "shenyi"), false);
+  s.gateArrivals = Object.fromEntries(s.companions.filter((c) => (getCompanionPack(c.id)?.chapter ?? 99) < 9).map((c, i) => [c.id, i]));
+  for (let h = 0; h < 200; h += 25) s = admitGateVisitors(s, 1_700_000_000_000 + h * H);
+  assert.equal(s.gateArrivals!.shenyi, undefined, "not before her scene");
+  s.storyBeatsSeen = [intro.beatId];
+  assert.equal(introRead(s, "shenyi"), true);
+  for (let h = 200; h < 400; h += 25) s = admitGateVisitors(s, 1_700_000_000_000 + h * H);
+  assert.notEqual(s.gateArrivals!.shenyi, undefined, "once it is read");
 });
 
 test("the next bond step reads as a checklist with where you stand", () => {

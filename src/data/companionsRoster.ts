@@ -9,6 +9,7 @@ import {
 } from "../types/game";
 import { COURT_SCENES, JOINT_SCENES, getCompanionPack } from "./companions";
 import { missingCostars } from "./companions/costars";
+import { introRead } from "./storyIntro";
 import { GATHERING_LINES, GATHERING_NARRATION, GATHERING_REPLIES, GATHERING_THOUGHTS, pickLine, type LineCase } from "./companions/gatheringLines";
 import { INTERPLAY, REPLY_REACTIONS, SOLEMN_INTENTS, intentOfPrompt } from "./companions/gatheringReactions";
 
@@ -2998,6 +2999,9 @@ export function admitGateVisitors<T extends {
   realmIndex: number;
   realmStatus: Record<string, "allied" | "dominated" | "destroyed">;
   storyChapterIndex: number;
+  storyBeatIndex: number;
+  storyBeatsSeen?: string[];
+  storyLog?: { beatId: string }[];
   gateArrivals?: Record<string, number>;
 }>(state: T, now = Date.now()): T {
   const arrivals = state.gateArrivals ?? {};
@@ -3013,7 +3017,8 @@ export function admitGateVisitors<T extends {
   const lastCh = lastId ? chOf(lastId) : 0;
   const ready = state.companions
     .map((c, i) => ({ c, i }))
-    .filter(({ c }) => arrivals[c.id] == null && companionGateReady(c, state.buildings, state.realmIndex, state.realmStatus, chapter).arrived)
+    // Someone the main story introduces waits until that scene has been read (data/storyIntro.ts).
+    .filter(({ c }) => arrivals[c.id] == null && companionGateReady(c, state.buildings, state.realmIndex, state.realmStatus, chapter).arrived && introRead(state, c.id))
     .sort((a, b) => chOf(a.c.id) - chOf(b.c.id) || a.i - b.i);
   const current = ready.filter(({ c }) => chOf(c.id) === chapter);
   const backlog = ready.filter(({ c }) => chOf(c.id) < chapter);

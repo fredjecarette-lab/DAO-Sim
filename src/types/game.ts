@@ -1351,6 +1351,8 @@ export interface GameState {
   /** Main-story scenes completed, with the choice made (index into the beat's choices), for the
    *  Chronicle. Optional: old saves (their earlier scenes are rebuilt from where the story stands). */
   storyLog?: { beatId: string; choice?: number; at: number }[];
+  /** Main-story scenes opened in the story scroll (a companion the story introduces arrives once hers is read). */
+  storyBeatsSeen?: string[];
   aiFreshProse: boolean;
   gatheringAiProse?: boolean;
   spiritWalkSteps?: number;

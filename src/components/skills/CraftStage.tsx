@@ -62,7 +62,7 @@ const TOOL_HEAD = svgUrl(
 );
 
 /** The picture of what a job makes. */
-function jobItemArt(job: TimedJob): string | undefined {
+export function jobItemArt(job: TimedJob): string | undefined {
   switch (job.station) {
     case "alchemy":
       return resolveItemArt("pill", job.targetId).src;
@@ -525,18 +525,16 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
     }
   };
 
-  /** A unit is done: it comes out of the station and flies into the loot feed. */
+  /** A unit is done: the station's finishing flourish (the piece flies to the loot feed from craftLoot.ts). */
   const deliver = () => {
     const w = world.current;
     if (!w || windowOpen() || document.hidden) return;
     const sp = boxIn(spot.current, w);
-    const ground = w.clientHeight - 9;
-    // The job's label is the item's name (with a batch count for some stations): keep just the name.
-    const item = [{ src: art, name: live.current.label.replace(/\s*[×x]\s*\d+$/, ""), qty: 1 }];
+    // The finished piece itself flies from the station into the loot feed (craftLoot.ts, raised by the engine
+    // when the unit is done, so the last one shows too); here the station plays its finishing flourish.
     if (station === "cooking") {
       play(wok.current, [{ transform: "none" }, { transform: "translate3d(6px, -14px, 0) rotate(-14deg)", offset: 0.3 }, { transform: "none" }], { duration: 700 });
       if (!reduced) tossFood(food.current);
-      dropItems({ fx: fx.current, world: w }, item, { x: sp.x + sp.w * 0.5, y: sp.y + sp.h * 0.3 }, ground, true, true, sp.x - 16);
     } else if (station === "alchemy") {
       if (!reduced) play(lid.current, [{ transform: "none" }, { transform: "translate3d(0, -16px, 0) rotate(-10deg)", offset: 0.25 }, { transform: "translate3d(0, -16px, 0) rotate(-10deg)", offset: 0.6 }, { transform: "none" }], { duration: 1400, easing: "cubic-bezier(0.3, 0.6, 0.4, 1)" });
       const cx = sp.x + sp.w * 0.5;
@@ -545,13 +543,11 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
       if (col) removeOnEnd(col.animate([{ opacity: 0, transform: "translate(-50%, -100%) scaleY(0.2)" }, { opacity: 1, transform: "translate(-50%, -100%) scaleY(1)", offset: 0.3 }, { opacity: 0, transform: "translate(-50%, -100%) scaleY(1.1)" }], { duration: 1300, easing: "ease-out" }), col);
       ring(fx.current, cx, cy);
       puffs(fx.current, cx, cy - 10, "mote", 10, "#fff3c4");
-      dropItems({ fx: fx.current, world: w }, item, { x: cx, y: cy - 10 }, ground, true, true, sp.x - 16);
     } else if (station === "forge") {
       const ix = sp.x + sp.w * 0.48;
       const iy = sp.y + sp.h * 0.4;
       puffs(fx.current, ix, iy, "mote", 8, "rgba(240,240,240,0.9)");
       play(ingot.current, [{ opacity: 1 }, { opacity: 0, offset: 0.2 }, { opacity: 0, offset: 0.7 }, { opacity: 1 }], { duration: 1600 });
-      dropItems({ fx: fx.current, world: w }, item, { x: ix, y: iy }, ground, true, false, sp.x - 16);
     } else if (station === "tempering") {
       temperDone(temperTheme(live.current.targetId), fx.current, temper.current, w, hero.current);
     } else if (station === "scribe") {
@@ -559,7 +555,6 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
       const px = sp.x + sp.w * 0.55;
       const py = sp.y + sp.h * 0.4;
       puffs(fx.current, px, py, "mote", 8, "#ffe08a");
-      dropItems({ fx: fx.current, world: w }, item, { x: px, y: py }, ground, true, true, sp.x - 16);
       // A fresh sheet: the script fades and is drawn again from the first stroke.
       window.setTimeout(() => {
         for (const s of strokes.current) {
@@ -629,7 +624,7 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
         {station !== "scribe" && (station !== "tempering" || theme.kind === "fire") && <div className="cs-warm absolute inset-0" />}
         <div className="hs-groundline absolute inset-x-0" />
 
-        <div ref={spot} className="absolute z-[1]" style={{ ...SPOT[station], transformOrigin: "50% 100%" }}>
+        <div ref={spot} data-craft-spot={station} className="absolute z-[1]" style={{ ...SPOT[station], transformOrigin: "50% 100%" }}>
           {station === "cooking" ? (
             <Stove wokRef={(el) => void (wok.current = el)} flameRef={(el) => void (flame.current = el)} foodRef={(i, el) => void (food.current[i] = el)} />
           ) : station === "alchemy" ? (

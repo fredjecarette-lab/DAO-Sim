@@ -159,7 +159,7 @@ export const DaoPathTab: React.FC<DaoPathTabProps> = ({
         ) : (
           (() => {
             // Compact (playtest: the list grows long): the ones you can finish now first, then the rest; each row
-            // shows only what it still needs, with the chapter's story folded behind Read. Finished tales fold away.
+            // shows only what it still needs (the chapter's story plays in its scene). Finished tales fold away.
             const open = bonds.filter((b) => b.step).sort((a, b) => Number(b.canComplete) - Number(a.canComplete));
             const done = bonds.filter((b) => !b.step);
             const row = ({ quest, comp, stage, step, canComplete, reqs }: (typeof bonds)[number]) => (
@@ -186,17 +186,6 @@ export const DaoPathTab: React.FC<DaoPathTabProps> = ({
                     </Button>
                   )}
                 </div>
-                {step && (
-                  <details className="group mt-1 pl-[50px]">
-                    <summary className="pressable inline-flex cursor-pointer list-none items-center gap-1 text-[11.5px] font-semibold text-vermilion [&::-webkit-details-marker]:hidden">
-                      Read <span className="transition-transform group-open:rotate-90">›</span>
-                    </summary>
-                    <p className="mt-1 text-[12px] leading-relaxed text-ink-2">{step.storyPrompt}</p>
-                    <p className="mt-1 text-[11px] font-semibold text-jade">
-                      +{step.rewardInsight} Insight · +{step.rewardStones} Stones
-                    </p>
-                  </details>
-                )}
               </li>
             );
             return (

@@ -14,7 +14,7 @@ import { getCompanionMilestones } from "../src/data/guidedDialogue";
 import { JOINT_SCENES } from "../src/data/companions/jointScenes";
 import { ZONES } from "../src/data/martial/zones";
 import { MAIN_STORY_CHAPTERS } from "../src/data/mainStory";
-import { RESOURCES, FORGE_RECIPES, SCROLL_RECIPES } from "../src/data/craftingData";
+import { RESOURCES, FORGE_RECIPES, SCROLL_RECIPES, GATHERING_NODES } from "../src/data/craftingData";
 import { SKILL_DEFS } from "../src/data/skills/skillDefs";
 import { CROP_DEFS } from "../src/data/skills/farming";
 import { SPIRIT_PETS } from "../src/data/skills/milestones";
@@ -89,6 +89,10 @@ export function buildCatalogue(): Record<string, string[]> {
     "figures/hero": FIGURE_HERO_POSES,
     "figures/companions": roster.map((c) => c.id),
     "figures/gather": FIGURE_GATHER_POSES,
+    // Painted props for the gathering and crafting scenes (docs/gemini-content/PROPS_BRIEF.md): the rock you mine,
+    // the tree you fell, the herb patch you pick (by the spot's main yield), the snare; and the craft stations.
+    "props/gather": uniq([...GATHERING_NODES.filter((n) => n.skill === "mining" || n.skill === "logging" || n.skill === "foraging").map((n) => n.primaryDrop.key), "snare"]),
+    "props/craft": ["alchemy", "cooking", "forge", "scribe"],
     milestones: uniq(roster.flatMap((c) => getCompanionMilestones(c).map((m) => m.id))),
     // Her tale's four chapters (components/companions/taleArt.ts): <id>_1…4, 16:9 like the bond scenes.
     // The turning-point talks in the dialogue screen (her first real talk, the middle one, the last), 4:5.

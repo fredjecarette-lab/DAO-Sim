@@ -251,7 +251,7 @@ const BRUSH = "#1c1915";
 /** The hairline gold of the minigames' pieces (the qi vial, the ore veins). */
 export const GOLD = "#d9b465";
 
-export const RockNode: React.FC<{ itemKey: string; refs: React.MutableRefObject<RockRefs> }> = ({ itemKey, refs }) => {
+export const RockNode: React.FC<{ itemKey: string; refs: React.MutableRefObject<RockRefs>; painted?: string }> = ({ itemKey, refs, painted }) => {
   const id = useId().replace(/:/g, "");
   const p = rockOf(itemKey);
   const r = rng(itemKey);
@@ -270,6 +270,35 @@ export const RockNode: React.FC<{ itemKey: string; refs: React.MutableRefObject<
   const specks = Array.from({ length: 18 }, () => [12 + r() * 114, 34 + r() * 58, 0.5 + r() * 0.8] as const);
   // Lacquer-and-gold manner (like the minigames' pieces): a dark stone body with hairline gold edges, the
   // ore only as light (seams, faceted nuggets edged in its colour, a glow), cracks that open in its light.
+  // A painted rock (src/art/gemini/props/gather/<item>.webp, cut out): the picture, with the cracks opening in
+  // the ore's light and its twinkles kept on top.
+  if (painted) {
+    return (
+      <svg viewBox="0 0 140 100" className="absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <ellipse cx="70" cy="96" rx="60" ry="4" fill="#000" opacity="0.2" />
+        <image href={painted} x="0" y="0" width="140" height="100" preserveAspectRatio="xMidYMax meet" />
+        {cracks.map((d, i) => (
+          <path
+            key={`k${i}`}
+            ref={(el) => void (refs.current.cracks[i] = el)}
+            d={d}
+            pathLength={1}
+            fill="none"
+            stroke={p.kind === "stone" ? "#2a2620" : p.tint.light}
+            strokeWidth="1"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            style={{ strokeDasharray: 1, strokeDashoffset: 1, filter: p.kind === "stone" ? undefined : `drop-shadow(0 0 1.5px ${p.tint.main})` }}
+          />
+        ))}
+        <g ref={(el) => void (refs.current.glints = el)}>
+          {(p.kind === "stone" ? [] : nuggets.slice(0, p.sparkle ? 4 : 2)).map(([x, y], i) => (
+            <path key={i} className="gs-twinkle" style={{ animationDelay: `${i * 0.7}s`, transformOrigin: `${x}px ${y}px` }} d={`M${x} ${y - 4} L${x + 0.8} ${y - 0.8} L${x + 4} ${y} L${x + 0.8} ${y + 0.8} L${x} ${y + 4} L${x - 0.8} ${y + 0.8} L${x - 4} ${y} L${x - 0.8} ${y - 0.8} Z`} fill="#fff" />
+          ))}
+        </g>
+      </svg>
+    );
+  }
   const pale = p.kind === "stone";
   const body = pale ? [sL, sM, sD] : [mix("#4a443e", p.tint.main, 0.06), mix("#2a2622", p.tint.main, 0.04), "#151318"];
   const edge = pale ? mix(sD, "#000000", 0.2) : GOLD;
@@ -447,7 +476,7 @@ export function Foliage({ cx, cy, rx, ry, leaf, r, flat = false }: { cx: number;
   );
 }
 
-export const TreeNode: React.FC<{ itemKey: string; refs: React.MutableRefObject<TreeRefs> }> = ({ itemKey, refs }) => {
+export const TreeNode: React.FC<{ itemKey: string; refs: React.MutableRefObject<TreeRefs>; painted?: string }> = ({ itemKey, refs, painted }) => {
   const id = useId().replace(/:/g, "");
   const p = treeOf(itemKey);
   const r = rng(itemKey);
@@ -644,6 +673,18 @@ export const TreeNode: React.FC<{ itemKey: string; refs: React.MutableRefObject<
       </>
     );
   }
+  // A painted tree: the whole picture sways from its roots when struck (the scene's chips still fly from the notch).
+  if (painted) {
+    refs.current.notch = null;
+    return (
+      <svg viewBox="0 0 120 160" className="absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <ellipse cx="60" cy="157" rx="38" ry="3.4" fill="#000" opacity="0.2" />
+        <g ref={(el) => void (refs.current.crown = el)} style={{ transformOrigin: "60px 152px", transformBox: "view-box" }}>
+          <image href={painted} x="0" y="0" width="120" height="160" preserveAspectRatio="xMidYMax meet" />
+        </g>
+      </svg>
+    );
+  }
   return (
     <svg viewBox="0 0 120 160" className="absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
       <defs>
@@ -667,7 +708,7 @@ export interface PlantRefs {
   sway: SVGGElement | null;
 }
 
-export const PlantNode: React.FC<{ itemKey: string; refs: React.MutableRefObject<PlantRefs> }> = ({ itemKey, refs }) => {
+export const PlantNode: React.FC<{ itemKey: string; refs: React.MutableRefObject<PlantRefs>; painted?: string }> = ({ itemKey, refs, painted }) => {
   const id = useId().replace(/:/g, "");
   const p = plantOf(itemKey);
   const r = rng(itemKey);
@@ -740,6 +781,28 @@ export const PlantNode: React.FC<{ itemKey: string; refs: React.MutableRefObject
         );
     }
   };
+  // A painted herb patch: the picture sways, and the buds you pick still glow on it.
+  if (painted) {
+    return (
+      <svg viewBox="0 0 100 80" className="absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <defs>
+          <radialGradient id={`${id}g`}>
+            <stop offset="0" stopColor={p.tint.light} stopOpacity="0.7" />
+            <stop offset="1" stopColor={p.tint.main} stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <ellipse cx="50" cy="78" rx="40" ry="3.4" fill="#000" opacity="0.2" />
+        <g ref={(el) => void (refs.current.sway = el)} style={{ transformOrigin: "50px 78px", transformBox: "view-box" }}>
+          <image href={painted} x="0" y="0" width="100" height="80" preserveAspectRatio="xMidYMax meet" />
+          {spots.map(([x, y], i) => (
+            <g key={i} ref={(el) => void (refs.current.buds[i] = el)} style={{ transformOrigin: `${x}px ${y + 6}px`, transformBox: "view-box" }}>
+              <circle cx={x} cy={y + 2} r="9" fill={`url(#${id}g)`} className="gs-breathe" style={{ animationDelay: `${i * 0.8}s` }} />
+            </g>
+          ))}
+        </g>
+      </svg>
+    );
+  }
   return (
     <svg viewBox="0 0 100 80" className="absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
       <defs>
@@ -791,9 +854,20 @@ export interface SnareRefs {
   bush: SVGGElement | null;
 }
 
-export const SnareNode: React.FC<{ refs: React.MutableRefObject<SnareRefs> }> = ({ refs }) => {
+export const SnareNode: React.FC<{ refs: React.MutableRefObject<SnareRefs>; painted?: string }> = ({ refs, painted }) => {
   const id = useId().replace(/:/g, "");
   const r = rng("snare");
+  if (painted) {
+    refs.current.spring = null;
+    return (
+      <svg viewBox="0 0 110 90" className="absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <ellipse cx="58" cy="88" rx="46" ry="3.4" fill="#000" opacity="0.22" />
+        <g ref={(el) => void (refs.current.bush = el)} style={{ transformOrigin: "55px 88px", transformBox: "view-box" }}>
+          <image href={painted} x="0" y="0" width="110" height="90" preserveAspectRatio="xMidYMax meet" />
+        </g>
+      </svg>
+    );
+  }
   return (
     <svg viewBox="0 0 110 90" className="absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
       <defs>

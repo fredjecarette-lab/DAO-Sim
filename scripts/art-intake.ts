@@ -48,6 +48,7 @@ const SPEC = (cat: string): Spec => {
   if (cat === "expeditions" || cat === "cities" || cat === "domains" || cat === "chapters" || cat === "story" || cat === "tale") return { ratio: 16 / 9, min: 1280, view: "cg" };
   if (cat === "creatures") return { ratio: 1, min: 512, view: "creature" };
   if (cat.startsWith("figures/")) return { ratio: 4 / 5, min: 1000, view: "creature" };
+  if (cat === "props/gather" || cat === "props/craft") return { min: 900, view: "creature" };
   return { ratio: 1, min: 256, view: "icon" };
 };
 
@@ -162,7 +163,7 @@ for (const it of placeable) {
       fs.writeFileSync(out, await img.webp({ quality: 90 }).toBuffer());
     }
     // Item and gear icons show as cut-outs in chips, frames and lists: remove a painted paper background.
-    if (it.cat!.startsWith("items/") || it.cat === "gear/recipe" || it.cat === "gear/slot") {
+    if (it.cat!.startsWith("items/") || it.cat!.startsWith("props/") || it.cat === "gear/recipe" || it.cat === "gear/slot") {
       const { cutout } = await import("./cutout-icons.mjs");
       if (await cutout(out)) it.notes.push("paper background cut out");
     }

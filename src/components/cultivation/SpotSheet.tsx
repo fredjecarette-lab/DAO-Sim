@@ -3,6 +3,7 @@ import type { GameState, ResourceKey } from "../../types/game";
 import { MEDITATION_SPOTS } from "../../data/skills/inner";
 import { spotDensity, spotElementLabel, spotLock } from "../../data/cultivation/spots";
 import { RESOURCES } from "../../data/craftingData";
+import { Lock } from "lucide-react";
 import { Button, ArtSeal, Seal, Sheet, cx } from "../ui";
 
 interface SpotSheetProps {
@@ -35,15 +36,12 @@ export const SpotSheet: React.FC<SpotSheetProps> = ({ open, onClose, game, onCho
             <li key={spot.id} className="flex items-start gap-2.5 py-2.5">
               <ArtSeal category="spots" id={spot.id} glyph={spot.glyph} tone={isCur ? "vermilion" : lock.ok ? "jade" : "muted"} size={32} />
               <div className="min-w-0 flex-1">
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className={cx("truncate text-[13.5px] font-bold", lock.ok ? "text-ink" : "text-ink-3")}>{spot.name}</span>
-                  <span className="shrink-0 text-[12px] font-bold tabular-nums text-jade">×{d.total.toFixed(2)}</span>
-                </div>
-                <p className="text-[11.5px] text-ink-3">
+                <span className={cx("block truncate text-[13.5px] font-bold leading-snug", lock.ok ? "text-ink" : "text-ink-3")}>{spot.name}</span>
+                <p className="text-[11.5px] leading-snug text-ink-3">
                   {spotElementLabel(spot)} Qi{d.affinity > 0 ? ` · root affinity +${Math.round(d.affinity * 100)}%` : ""}
                   {d.array > 0 ? ` · array +${Math.round(d.array * 100)}%` : ""}
                 </p>
-                <p className="text-[12px] leading-snug text-ink-2">{spot.effectText}</p>
+                <p className="mt-0.5 text-[12px] leading-snug text-ink-2">{spot.effectText}</p>
                 {!lock.ok && (
                   <p className="mt-0.5 text-[11.5px] font-semibold text-vermilion">
                     {lock.needsAttune && spot.attune
@@ -52,18 +50,25 @@ export const SpotSheet: React.FC<SpotSheetProps> = ({ open, onClose, game, onCho
                   </p>
                 )}
               </div>
-              <div className="shrink-0 self-center">
+              {/* One fixed column for every row (playtest: the density and buttons sat at different places):
+                  the density on top, what you can do here under it. */}
+              <div className="flex w-[76px] shrink-0 flex-col items-end gap-1.5">
+                <span className={cx("text-[13px] font-bold leading-snug tabular-nums", lock.ok ? "text-jade" : "text-ink-3")}>×{d.total.toFixed(2)}</span>
                 {isCur ? (
-                  <span className="inline-flex min-h-[44px] items-center px-1 text-[12px] font-bold text-jade">Here</span>
+                  <span className="inline-flex h-9 items-center text-[12px] font-bold text-jade">Here</span>
                 ) : lock.ok ? (
-                  <Button variant="jade" size="sm" onClick={() => onChoose(spot.id)}>
+                  <Button variant="jade" size="sm" className="w-full" onClick={() => onChoose(spot.id)}>
                     Sit
                   </Button>
                 ) : lock.needsAttune ? (
-                  <Button variant="gold" size="sm" disabled={!canAttune} onClick={() => onAttune(spot.id)}>
+                  <Button variant="gold" size="sm" className="w-full" disabled={!canAttune} onClick={() => onAttune(spot.id)}>
                     Attune
                   </Button>
-                ) : null}
+                ) : (
+                  <span className="inline-flex h-9 items-center text-ink-3" aria-label="Locked">
+                    <Lock className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                )}
               </div>
             </li>
           );

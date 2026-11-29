@@ -66,7 +66,7 @@ export function freeCompanions(state: GameState): Companion[] {
 }
 
 /** How well a companion suits this realm (0 none … 0.3 one of its favoured). */
-function suit(e: ExpeditionDraft, c: Companion): number {
+export function suit(e: ExpeditionDraft, c: Companion): number {
   return (e.favouredCompanions.includes(c.id) ? 0.25 : 0) + (c.combatRole === e.favouredRole ? 0.1 : 0);
 }
 
@@ -95,13 +95,16 @@ export function expeditionPrizes(state: GameState, e: ExpeditionDraft) {
   return { learnable, legendary, pet };
 }
 
-export function startExpedition(state: GameState, id: string, missionTimeMult = 1, now = Date.now()): GameState | null {
+/** Start an expedition with the squad you chose (up to SQUAD_MAX of those free), or the best one if none given. */
+export function startExpedition(state: GameState, id: string, missionTimeMult = 1, now = Date.now(), squadIds?: string[]): GameState | null {
   const e = expeditionDef(id);
   const ex = getExpeditions(state);
   if (!e || ex.active || !expeditionAvailable(state, e)) return null;
   const cost = expeditionCost(e);
   if (state.stones < cost) return null;
-  const squad = bestSquad(state, e);
+  const free = freeCompanions(state);
+  const chosen = squadIds ? free.filter((c) => squadIds.includes(c.id)).slice(0, SQUAD_MAX) : null;
+  const squad = chosen ?? bestSquad(state, e);
   return {
     ...state,
     stones: state.stones - cost,

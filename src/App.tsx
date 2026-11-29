@@ -4087,10 +4087,10 @@ export default function App() {
             grandGateLevel={game.buildings.grand_gate ?? 0}
             missionTimeMult={economy.missionTimeMult}
             expeditionActions={{
-              start: (id) => {
+              start: (id, squadIds) => {
                 if (inSeclusion(game)) return;
                 setGame((prev) => {
-                  const next = startExpedition(prev, id, calculateEconomyRates(prev).missionTimeMult);
+                  const next = startExpedition(prev, id, calculateEconomyRates(prev).missionTimeMult, Date.now(), squadIds);
                   if (!next) return prev;
                   sound.meditate();
                   return next;

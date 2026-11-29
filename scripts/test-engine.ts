@@ -1647,7 +1647,7 @@ test("a purchase is noticed; idle income and free gains are not", () => {
   const recipe = FORGE_RECIPES[0].id;
   const bought = { ...s0, stones: s0.stones - 50, unlockedRecipes: [...s0.unlockedRecipes, recipe], resources: { ...s0.resources, copper_ore: (s0.resources.copper_ore ?? 0) + 3 } };
   const got = acquisitionsBetween(s0, bought);
-  assert.ok(got.some((a) => a.type === "stamp" && a.label === "Blueprint learned"), JSON.stringify(got));
+  assert.ok(got.some((a) => a.type === "learned" && a.recipeId === recipe), JSON.stringify(got));
   assert.ok(got.some((a) => a.type === "item" && a.key === "copper_ore" && a.qty === 3), JSON.stringify(got));
   // Income and drops with nothing spent: no moment.
   assert.deepEqual(acquisitionsBetween(s0, { ...s0, stones: s0.stones + 100, resources: { ...s0.resources, copper_ore: 9 } }), []);

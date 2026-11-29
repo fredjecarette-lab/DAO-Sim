@@ -10,6 +10,13 @@ import { haptic } from "./minigames/haptics";
 import "./acquiredStamp.css";
 
 type StampAcq = Extract<Acquisition, { type: "stamp" }>;
+type LearnedAcq = Extract<Acquisition, { type: "learned" }>;
+interface Learned extends LearnedAcq {
+  id: number;
+  src?: string;
+}
+const LEARN_EVENT = "dao:acquired-learned";
+const LEARN_MS = 2900;
 interface Stamp extends StampAcq {
   id: number;
   x: number;
@@ -31,6 +38,13 @@ export function showAcquisitions(list: Acquisition[]): void {
   const o = captureRewardOrigin() ?? { x: window.innerWidth / 2, y: window.innerHeight * 0.5 };
   const items = list.filter((a): a is Extract<Acquisition, { type: "item" }> => a.type === "item");
   const stamps = list.filter((a): a is StampAcq => a.type === "stamp");
+  const learned = list.filter((a): a is LearnedAcq => a.type === "learned");
+  // Learned for good: the scroll, one after another if several.
+  learned.slice(0, 3).forEach((l, i) => {
+    const src = l.recipeId && l.slot ? resolveItemArt("gear", l.slot, l.recipeId).src ?? undefined : undefined;
+    window.setTimeout(() => window.dispatchEvent(new CustomEvent<Omit<Learned, "id">>(LEARN_EVENT, { detail: { ...l, src } })), i * (LEARN_MS - 300));
+  });
+  if (learned.length) haptic.success();
   if (items.length) {
     emitItemBurst(
       items.map((i) => ({ src: resolveItemArt(i.kind, i.key).src ?? undefined, name: i.name, qty: i.qty })),
@@ -41,12 +55,22 @@ export function showAcquisitions(list: Acquisition[]): void {
   stamps.slice(0, 3).forEach((s, i) => {
     window.setTimeout(() => window.dispatchEvent(new CustomEvent<Omit<Stamp, "id">>(EVENT, { detail: { ...s, x: o.x, y: o.y - i * 64 } })), i * 260);
   });
-  if (stamps.length) haptic.success();
-  else haptic.tap();
+  if (stamps.length && !learned.length) haptic.success();
+  else if (!learned.length) haptic.tap();
 }
 
 export const AcquiredStamp: React.FC = () => {
   const [stamps, setStamps] = useState<Stamp[]>([]);
+  const [learned, setLearned] = useState<Learned | null>(null);
+  useEffect(() => {
+    const on = (e: Event) => {
+      const id = nextId++;
+      setLearned({ ...(e as CustomEvent<Omit<Learned, "id">>).detail, id });
+      window.setTimeout(() => setLearned((cur) => (cur?.id === id ? null : cur)), LEARN_MS);
+    };
+    window.addEventListener(LEARN_EVENT, on);
+    return () => window.removeEventListener(LEARN_EVENT, on);
+  }, []);
   useEffect(() => {
     const on = (e: Event) => {
       const d = (e as CustomEvent<Omit<Stamp, "id">>).detail;
@@ -57,11 +81,12 @@ export const AcquiredStamp: React.FC = () => {
     window.addEventListener(EVENT, on);
     return () => window.removeEventListener(EVENT, on);
   }, []);
-  if (stamps.length === 0) return null;
+  if (stamps.length === 0 && !learned) return null;
   const w = typeof window !== "undefined" ? window.innerWidth : 400;
   const h = typeof window !== "undefined" ? window.innerHeight : 800;
   return (
     <div className="pointer-events-none fixed inset-0 z-[91]" aria-live="polite">
+      {learned && <LearnedScroll key={learned.id} l={learned} />}
       {stamps.map((s) => {
         // Above the button, kept on screen.
         const x = Math.min(Math.max(s.x, 150), w - 150);
@@ -96,6 +121,50 @@ export const AcquiredStamp: React.FC = () => {
           </div>
         );
       })}
+    </div>
+  );
+};
+
+const INK = "#1f1a14";
+const INK_SOFT = "#5b5146";
+const INK_RED = "#a5321f";
+
+/** The bigger moment: a scroll unrolls, the picture and name are written in, a vermilion seal lands. */
+const LearnedScroll: React.FC<{ l: Learned }> = ({ l }) => {
+  const w = typeof window !== "undefined" ? Math.min(300, window.innerWidth - 80) : 300;
+  return (
+    <div className="acq-learn absolute inset-0" role="status">
+      <div className="acq-learn-veil absolute inset-0" />
+      {[...Array(10)].map((_, i) => (
+        <span
+          key={i}
+          className="acq-rise absolute top-[46%] h-1.5 w-1.5 rounded-full bg-[#ffe9a8] shadow-[0_0_8px_2px_rgba(232,185,84,0.8)]"
+          style={{ left: `calc(50% + ${(i - 4.5) * 26}px)`, animationDelay: `${450 + (i % 5) * 90}ms`, ["--dx" as string]: `${(i % 2 ? 1 : -1) * (8 + (i % 3) * 6)}px` }}
+        />
+      ))}
+      <div className="acq-scroll absolute left-1/2 top-[26%] flex -translate-x-1/2 items-stretch" style={{ ["--scroll-w" as string]: `${w}px` }}>
+        <span className="acq-roller w-3 rounded-full bg-gradient-to-b from-[#6b3a1c] via-[#3b2010] to-[#6b3a1c] shadow-[0_0_0_1px_rgba(232,185,84,0.7)]" />
+        <div className="acq-paper relative overflow-hidden shadow-[0_14px_36px_-10px_rgba(0,0,0,0.75)]"
+          // Parchment in both themes (inline, so the dark theme generator leaves it alone).
+          style={{ background: "linear-gradient(180deg, #f6eedb, #efe3c8)" }}>
+          <div className="flex flex-col items-center px-5 pb-5 pt-4 text-center" style={{ width: w }}>
+            <span className="text-[11px] font-bold uppercase tracking-[0.2em]" style={{ color: INK_RED }}>{l.label}</span>
+            <div className="acq-pic mt-2 grid h-24 w-24 place-items-center">
+              {l.src ? (
+                <img src={l.src} alt="" draggable={false} className="h-full w-full object-contain drop-shadow-[0_4px_8px_rgba(0,0,0,0.25)]" />
+              ) : (
+                <span className="font-seal text-[64px] leading-none" style={{ color: INK }}>{l.glyph}</span>
+              )}
+            </div>
+            <span className="acq-write mt-2 block font-heading text-[19px] font-bold leading-tight" style={{ color: INK }}>{l.name}</span>
+            {l.detail && <span className="acq-sub mt-1 block text-[12px]" style={{ color: INK_SOFT }}>{l.detail}</span>}
+            <span className="acq-big-seal absolute bottom-3 right-3">
+              <Seal glyph="得" tone="vermilion" size={34} />
+            </span>
+          </div>
+        </div>
+        <span className="acq-roller w-3 rounded-full bg-gradient-to-b from-[#6b3a1c] via-[#3b2010] to-[#6b3a1c] shadow-[0_0_0_1px_rgba(232,185,84,0.7)]" />
+      </div>
     </div>
   );
 };

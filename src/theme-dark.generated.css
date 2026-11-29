@@ -32,6 +32,7 @@
 :root[data-theme="dark"] .bg-\[\#faeaee\] { background-color: hsl(345 37% 15%); }
 :root[data-theme="dark"] .bg-\[\#faf5ea\] { background-color: hsl(41 37% 15%); }
 :root[data-theme="dark"] .bg-\[\#fbfaf6\] { background-color: hsl(48 23% 13%); }
+:root[data-theme="dark"] .bg-\[\#ffe9a8\] { background-color: hsl(45 40% 21%); }
 :root[data-theme="dark"] .bg-\[\#fff6dc\]\/70 { background-color: hsl(45 40% 15% / 0.7); }
 :root[data-theme="dark"] .bg-\[\#fffaf0\] { background-color: hsl(40 40% 13%); }
 :root[data-theme="dark"] .bg-\[\#fffaf0\]\/97 { background-color: hsl(40 40% 13% / 0.97); }

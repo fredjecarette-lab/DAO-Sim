@@ -1,0 +1,32 @@
+/* AcquiredStamp.tsx: the card rises a little and fades; the seal stamps down with an ink ring. */
+@keyframes acq-card {
+  0% { opacity: 0; transform: translate(-50%, 10px) scale(0.94); }
+  12% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  78% { opacity: 1; transform: translate(-50%, -22px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -34px) scale(0.98); }
+}
+@keyframes acq-seal {
+  0% { opacity: 0; transform: scale(1.9) rotate(-14deg); }
+  55% { opacity: 1; transform: scale(0.92) rotate(2deg); }
+  75% { transform: scale(1.04) rotate(0deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes acq-ring {
+  0% { opacity: 0; transform: scale(0.6); }
+  30% { opacity: 0.85; }
+  100% { opacity: 0; transform: scale(2.1); }
+}
+@keyframes acq-mote {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.6); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); }
+}
+.acq-card { animation: acq-card 2.1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+.acq-seal { animation: acq-seal 0.42s cubic-bezier(0.3, 1.4, 0.5, 1) 0.08s both; }
+.acq-ring { animation: acq-ring 0.7s ease-out 0.3s both; }
+.acq-mote { animation: acq-mote 0.9s ease-out 0.3s both; }
+@media (prefers-reduced-motion: reduce) {
+  .acq-card { animation: acq-card 2.1s linear forwards; }
+  .acq-seal, .acq-ring, .acq-mote { animation: none; }
+  .acq-ring, .acq-mote { display: none; }
+}

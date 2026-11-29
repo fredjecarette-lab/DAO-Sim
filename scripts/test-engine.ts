@@ -103,6 +103,7 @@ import { SKILL_DEFS } from "../src/data/skills/skillDefs";
 
 import { createGearInstance, getEffectiveGearStats, RESOURCES as ALL_RESOURCES } from "../src/data/craftingData";
 import { TOOLS as ALL_TOOLS } from "../src/data/skills/tools";
+import { acquisitionsBetween } from "../src/game/acquisitions";
 import { DISHES as ALL_DISHES } from "../src/data/skills/recipes";
 import { SPIRIT_PETS as ALL_PETS } from "../src/data/skills/milestones";
 
@@ -1639,6 +1640,17 @@ test("every Archive collection item has a description", () => {
     ...ALL_PETS.filter((p) => !p.desc).map((p) => p.id),
   ];
   assert.deepEqual(missing, []);
+});
+
+test("a purchase is noticed; idle income and free gains are not", () => {
+  const s0 = fresh();
+  const recipe = FORGE_RECIPES[0].id;
+  const bought = { ...s0, stones: s0.stones - 50, unlockedRecipes: [...s0.unlockedRecipes, recipe], resources: { ...s0.resources, copper_ore: (s0.resources.copper_ore ?? 0) + 3 } };
+  const got = acquisitionsBetween(s0, bought);
+  assert.ok(got.some((a) => a.type === "stamp" && a.label === "Blueprint learned"), JSON.stringify(got));
+  assert.ok(got.some((a) => a.type === "item" && a.key === "copper_ore" && a.qty === 3), JSON.stringify(got));
+  // Income and drops with nothing spent: no moment.
+  assert.deepEqual(acquisitionsBetween(s0, { ...s0, stones: s0.stones + 100, resources: { ...s0.resources, copper_ore: 9 } }), []);
 });
 
 // ----------------------------------------------------------------------------- report

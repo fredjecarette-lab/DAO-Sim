@@ -70,6 +70,10 @@ const RIPPLE_EVENT = "dao:tap-ripple";
 
 let lastPointer = { x: 0, y: 0, ts: 0 };
 let pointerListenerAttached = false;
+/** How long ago the player last tapped (App's acquisition watcher only reacts to a fresh tap). */
+export function msSinceTap(): number {
+  return lastPointer.ts ? Date.now() - lastPointer.ts : Infinity;
+}
 
 function inferButtonRippleTone(btn: HTMLElement): { ring: string; glow: string } {
   const cls = btn.className || "";

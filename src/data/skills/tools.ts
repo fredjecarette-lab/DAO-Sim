@@ -6,6 +6,7 @@ import type { GatheringSkillId, ResourceKey } from "../../types/game";
 import { NODE_TIER_LEVELS } from "./nodes";
 import { autoCraftXp } from "./recipes";
 import { forgeDurationMs } from "../timedActions";
+import { TOOL_LORE } from "./toolLore";
 
 export interface ToolTierDef {
   tier: number;
@@ -92,6 +93,8 @@ export interface ToolDef extends ToolTierDef {
   skill: ToolSkill;
   name: string;
   glyph: string;
+  /** One line of lore (toolLore.ts). */
+  desc: string;
 }
 
 export const TOOLS: ToolDef[] = (Object.keys(TOOL_KIND) as ToolSkill[]).flatMap((skill) =>
@@ -108,6 +111,7 @@ export const TOOLS: ToolDef[] = (Object.keys(TOOL_KIND) as ToolSkill[]).flatMap(
       skill,
       name: `${t.metal} ${kind.noun}`,
       glyph: kind.glyph,
+      desc: TOOL_LORE[`tool_${skill}_${t.tier}`] ?? "",
     };
   })
 );

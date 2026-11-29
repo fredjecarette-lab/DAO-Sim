@@ -3783,13 +3783,15 @@ export default function App() {
       {compassVisible && game.tutorial.status !== "active" && (
         <NextStepSlip
           game={game}
-          // The Abode shows these itself (the hero breakthrough button, the mandate slip).
-          skip={cultivateSubView === "abode" ? ["breakthrough", "mandates"] : undefined}
+          // The Abode shows these itself (the hero breakthrough button, the mandate slip, the Chronicle tile
+          // with the story's goal: playtest, two windows for going on with the story).
+          skip={cultivateSubView === "abode" ? ["breakthrough", "mandates", "story_ready", "story"] : undefined}
           onJump={handleActionJump}
           onBreakthrough={handleBreakthrough}
           onOpenLatestDispatch={openLatestDispatch}
           onOpenSettings={() => setSettingsOpen(true)}
           onOpenEpilogue={openEpilogue}
+          onOpenStory={() => setStoryOpen(true)}
         />
       )}
       <DiscoveryCard discovery={discovery} onClose={closeDiscovery} onGo={followDiscovery} />

@@ -101,7 +101,10 @@ import { XP_TABLE } from "../src/data/skills/xp";
 import { skillOwnSpeed } from "../src/data/skills/bonuses";
 import { SKILL_DEFS } from "../src/data/skills/skillDefs";
 
-import { createGearInstance, getEffectiveGearStats } from "../src/data/craftingData";
+import { createGearInstance, getEffectiveGearStats, RESOURCES as ALL_RESOURCES } from "../src/data/craftingData";
+import { TOOLS as ALL_TOOLS } from "../src/data/skills/tools";
+import { DISHES as ALL_DISHES } from "../src/data/skills/recipes";
+import { SPIRIT_PETS as ALL_PETS } from "../src/data/skills/milestones";
 
 let passed = 0;
 const failures: string[] = [];
@@ -1626,6 +1629,16 @@ test("garden mandate: an S-rank master close to you harvests and replants, also 
   // Without the S-rank master nothing is tended.
   const off = { ...s, buildingMasters: {} };
   assert.equal(mandateStatus(off).ok, false);
+});
+
+test("every Archive collection item has a description", () => {
+  const missing = [
+    ...ALL_TOOLS.filter((t) => !t.desc).map((t) => t.id),
+    ...Object.entries(ALL_RESOURCES).filter(([, r]) => !r?.desc).map(([k]) => k),
+    ...ALL_DISHES.filter((d) => !d.desc).map((d) => d.id),
+    ...ALL_PETS.filter((p) => !p.desc).map((p) => p.id),
+  ];
+  assert.deepEqual(missing, []);
 });
 
 // ----------------------------------------------------------------------------- report

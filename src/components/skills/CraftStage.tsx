@@ -598,6 +598,8 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [station]);
 
+  // A painted station when one exists (src/art/gemini/props/craft/<station>.webp); tempering keeps its drawn ground.
+  const stationArt = station === "tempering" ? undefined : artFor("props/craft", station);
   const poseIds = CRAFT_POSES[station];
   const poseA = poseIds ? artFor("figures/gather", poseIds[0]) : undefined;
   const poseB = poseIds ? artFor("figures/gather", poseIds[1]) : undefined;
@@ -625,7 +627,22 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
         <div className="hs-groundline absolute inset-x-0" />
 
         <div ref={spot} data-craft-spot={station} className="absolute z-[1]" style={{ ...SPOT[station], transformOrigin: "50% 100%" }}>
-          {station === "cooking" ? (
+          {stationArt ? (
+            // A painted station (props/craft/<station>): the picture, with the fire, the brew's glow or the hot ingot
+            // as light on top, so the scene's pulses still read.
+            <>
+              <img src={stationArt} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom" />
+              {station === "alchemy" && (
+                <div ref={(el) => void (brew.current = el as unknown as SVGEllipseElement)} className="cs-painted-glow absolute left-[22%] right-[22%] top-[6%] h-[26%] rounded-full" style={{ ["--glow" as string]: "rgba(120, 230, 170, 0.7)" }} />
+              )}
+              {station === "cooking" && (
+                <div ref={(el) => void (flame.current = el as unknown as SVGGElement)} className="cs-painted-glow absolute bottom-[4%] left-[25%] right-[25%] h-[24%] rounded-full" style={{ ["--glow" as string]: "rgba(255, 150, 60, 0.75)" }} />
+              )}
+              {station === "forge" && (
+                <div ref={(el) => void (ingot.current = el as unknown as SVGGElement)} className="cs-painted-glow absolute left-[30%] right-[30%] top-[30%] h-[14%] rounded-full" style={{ ["--glow" as string]: "rgba(255, 170, 80, 0.8)" }} />
+              )}
+            </>
+          ) : station === "cooking" ? (
             <Stove wokRef={(el) => void (wok.current = el)} flameRef={(el) => void (flame.current = el)} foodRef={(i, el) => void (food.current[i] = el)} />
           ) : station === "alchemy" ? (
             <Cauldron lidRef={(el) => void (lid.current = el)} glowRef={(el) => void (brew.current = el)} />

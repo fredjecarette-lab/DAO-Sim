@@ -142,6 +142,9 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
 
   const [poseIdA, poseIdB] = POSES[skill];
   // The painted poses are yours; an overseer working alone stands in their own cut-out instead.
+  // A painted prop for what you work on, when Gemini has painted it (props/gather/<item id>, the snare as "snare");
+  // until then the drawn one (gatherArt.tsx).
+  const propArt = artFor("props/gather", skill === "hunting" ? "snare" : key);
   const poseA = worker?.alone ? undefined : artFor("figures/gather", poseIdA);
   const poseB = worker?.alone ? undefined : artFor("figures/gather", poseIdB);
   const paintedRod = skill === "fishing" && !!poseA;
@@ -415,13 +418,13 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
           {skill === "fishing" ? (
             <div ref={(el) => void (rig.float = el)} className="gs-float absolute inset-0" />
           ) : skill === "mining" ? (
-            <RockNode itemKey={key} refs={rock} />
+            <RockNode itemKey={key} refs={rock} painted={propArt} />
           ) : skill === "logging" ? (
-            <TreeNode itemKey={key} refs={tree} />
+            <TreeNode itemKey={key} refs={tree} painted={propArt} />
           ) : skill === "foraging" ? (
-            <PlantNode itemKey={key} refs={plant} />
+            <PlantNode itemKey={key} refs={plant} painted={propArt} />
           ) : (
-            <SnareNode refs={snare} />
+            <SnareNode refs={snare} painted={propArt} />
           )}
           {skill !== "fishing" && <div ref={(el) => void (rig.flash = el)} className="gs-flash absolute" style={skill === "logging" ? { left: "20%", top: "62%", width: "46%", height: "30%" } : { inset: 0 }} />}
         </div>

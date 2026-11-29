@@ -116,7 +116,7 @@ export const HeroTab: React.FC<HeroTabProps> = ({
       >
         {item ? (
           <>
-            <ItemIcon kind="gear" itemKey={slot} artKey={item.recipeId} glyph={SLOT_GLYPH[slot]} size={54} className="rounded-md border-0" />
+            <ItemIcon kind="gear" itemKey={slot} artKey={item.recipeId} glyph={SLOT_GLYPH[slot]} size={54} bare />
             {item.temperLevel > 0 && (
               <span className="absolute right-1 top-1 rounded bg-ink/75 px-1 text-[11px] font-bold tabular-nums text-paper-2">
                 +{item.temperLevel}
@@ -291,7 +291,7 @@ export const HeroTab: React.FC<HeroTabProps> = ({
               >
                 {/* The tool's own picture (playtest: only its name showed); an empty slot keeps its kind's glyph. */}
                 {tool ? (
-                  <ItemIcon kind="tool" itemKey={tool.id} size={44} className="shrink-0" />
+                  <ItemIcon kind="tool" itemKey={tool.id} size={44} className="shrink-0" bare />
                 ) : (
                   <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-dashed border-ink-2/35 font-heading text-[18px] text-ink-3">
                     {TOOL_KIND[sk].glyph}

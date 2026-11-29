@@ -151,6 +151,9 @@ export interface ItemIconProps {
   glyph?: string;
   /** Gear: the recipe id, so a piece with its own drop-in art (gear/recipe/<id>) can show it. */
   artKey?: string;
+  /** Just the cut-out picture, no tile of its own: for an icon placed inside another tile (an equipment slot),
+   *  where a tile in the tile read as an unfinished inner square (playtest). */
+  bare?: boolean;
   className?: string;
 }
 
@@ -176,12 +179,13 @@ export const ItemIcon: React.FC<ItemIconProps> = ({
   artKey,
   className,
   rarity,
+  bare: bareProp,
 }) => {
   const art = resolveItemArt(kind, itemKey, artKey);
   const r = rarity === undefined ? (edgeColor ? null : itemRarity(kind, itemKey)) : rarity;
   // Small icons (chips, lists, costs) show just the cut-out illustration: a tile with a border
   // inside a chip read as a square within a square. Inventory-size icons keep their tile.
-  const bare = size != null && size <= 30 && !edgeColor && rarity == null && (count == null || count <= 1) && !marker;
+  const bare = bareProp || (size != null && size <= 30 && !edgeColor && rarity == null && (count == null || count <= 1) && !marker);
   const framed = Boolean(r) && !bare;
   const placeholder = (
     <span className={cx("grid h-full w-full place-items-center", !bare && "bg-[radial-gradient(circle_at_50%_40%,var(--paper-2),var(--paper-3))]")}>

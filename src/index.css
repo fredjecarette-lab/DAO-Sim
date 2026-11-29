@@ -1598,7 +1598,9 @@ img[data-dao-img="in"] {
   /* Inside the gold thread (inset 5px), not on it; quiet, like the panels'. */
   background-size: 11px 11px;
   opacity: 0.55;
-  background-position: left 8px top 8px, right 8px top 8px, right 8px bottom 8px, left 8px bottom 8px;
+  /* The top corners are rounded (16px): the ornaments sit further in there so they clear the curve
+     (playtest: they touched the rounded edge). */
+  background-position: left 14px top 14px, right 14px top 14px, right 8px bottom 8px, left 8px bottom 8px;
 }
 .ui-sheet::after {
   content: "";

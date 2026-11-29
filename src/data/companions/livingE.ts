@@ -682,7 +682,7 @@ export const LIVING: LivingTogetherPack[] = [
         thought: "Every predator on the ridge felt it. Smelled them all go quiet. Proud. Won't say so.",
       },
       breakthroughFailed: {
-        text: "*Ying Xue slips in through the window, sits down against the wall beside you and says nothing for a long while.* “Lost a trail once,” *she says at last.* “Three years, lost. Found it again.” *She leans her shoulder into yours, warm and steady.* “Stumbling isn't dying, Big Cat. Sleep. I'll watch the door.”",
+        minTale: 3, text: "*Ying Xue slips in through the window, sits down against the wall beside you and says nothing for a long while.* “Lost a trail once,” *she says at last.* “Three years, lost. Found it again.” *She leans her shoulder into yours, warm and steady.* “Stumbling isn't dying, Big Cat. Sleep. I'll watch the door.”",
         thought: "Didn't tell him it was all right. It isn't. Told him I'd watch the door. That's what I'm good for.",
       },
       welcomeBack: {

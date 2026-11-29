@@ -136,7 +136,7 @@ export const LIVING: LivingTogetherPack[] = [
         thought: `He's getting stronger. Let them all look at him. He'll still only look back at me.`,
       },
       breakthroughFailed: {
-        text: `*She doesn't send a message. She comes, without a single glamour, and sits on the end of your bed in her own plain face.* “I lost eight tails in one night and I'm still the most dangerous woman you know, darling liar. One bad breakthrough is a scratch.” *She steals your blanket and stays.*`,
+        minTale: 4, text: `*She doesn't send a message. She comes, without a single glamour, and sits on the end of your bed in her own plain face.* “I lost eight tails in one night and I'm still the most dangerous woman you know, darling liar. One bad breakthrough is a scratch.” *She steals your blanket and stays.*`,
         thought: `He's hurting and pretending he isn't. I know that face. I invented that face.`,
       },
       welcomeBack: {

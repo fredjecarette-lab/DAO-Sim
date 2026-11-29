@@ -254,6 +254,8 @@ export interface ReachOutNote {
   notFlag?: string | string[];
   /** Optional: only once this many chapters of her own tale are done (game/storyGate.ts). */
   minTale?: number;
+  /** Optional: not once her tale is past this chapter. */
+  maxTale?: number;
   /** Her dream's messages (data/dreams): preferred over the affection bands while they are open. */
   priority?: boolean;
   /** A realm sovereign's: only while she rules in her realm ("domain", letters from her court) or lives at

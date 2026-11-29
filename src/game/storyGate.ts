@@ -11,6 +11,8 @@ export interface StoryGate {
   flag?: string;
   notFlag?: string | string[];
   minTale?: number;
+  /** Not once her tale is past this chapter (for notes about something in her tale still to come). */
+  maxTale?: number;
 }
 
 export function passesGate(state: Pick<GameState, "storyChapterIndex" | "storyFlags" | "companionQuests">, companionId: string, g: StoryGate): boolean {
@@ -20,5 +22,6 @@ export function passesGate(state: Pick<GameState, "storyChapterIndex" | "storyFl
   if (g.flag && !state.storyFlags.includes(g.flag)) return false;
   if (g.notFlag && (Array.isArray(g.notFlag) ? g.notFlag : [g.notFlag]).some((f) => state.storyFlags.includes(f))) return false;
   if (g.minTale && (state.companionQuests?.[companionId] ?? 0) < g.minTale) return false;
+  if (g.maxTale !== undefined && (state.companionQuests?.[companionId] ?? 0) > g.maxTale) return false;
   return true;
 }

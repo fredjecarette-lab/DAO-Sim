@@ -1882,6 +1882,38 @@ img[data-dao-img="in"] {
   0% { transform: scale(1.45); filter: brightness(1.5); }
   100% { transform: none; filter: none; }
 }
+/* A forged piece of Heaven grade or better (RewardFlyOverlay): rays, a halo, the piece rising with its name. */
+.grade-cel { animation: gradeCel 2000ms ease-out forwards; }
+.grade-cel-veil { background: radial-gradient(circle at 50% 36%, color-mix(in srgb, var(--grade) 28%, transparent) 0%, rgba(10, 8, 6, 0.5) 62%); }
+.grade-cel-rays {
+  background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--grade) 60%, #fff3c4) 0deg 6deg, transparent 6deg 20deg);
+  -webkit-mask-image: radial-gradient(circle, #000 14%, transparent 66%);
+  mask-image: radial-gradient(circle, #000 14%, transparent 66%);
+  opacity: 0.85;
+  animation: gradeRays 2000ms linear forwards;
+}
+.grade-cel-spark {
+  background: #fff6d8;
+  box-shadow: 0 0 8px 2px color-mix(in srgb, var(--grade) 70%, #fff3c4);
+  opacity: 0;
+  animation: gradeSpark 1100ms ease-out forwards;
+}
+@keyframes gradeSpark {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--a)) translateY(0) scale(0.4); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--a)) translateY(-118px) scale(1); }
+}
+.grade-cel-halo { background: radial-gradient(circle, color-mix(in srgb, var(--grade) 70%, white) 0%, transparent 70%); animation: gradeHalo 2000ms ease-out forwards; }
+.grade-cel-item { animation: gradeItem 2000ms cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards; }
+.grade-cel-text { animation: gradeText 2000ms ease-out forwards; }
+@keyframes gradeCel { 0% { opacity: 0; } 8% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes gradeRays { from { transform: rotate(0deg) scale(0.6); } to { transform: rotate(70deg) scale(1.1); } }
+@keyframes gradeHalo { 0% { opacity: 0; transform: scale(0.3); } 20% { opacity: 1; transform: scale(1.15); } 100% { opacity: 0.55; transform: scale(1); } }
+@keyframes gradeItem { 0% { transform: translateY(24px) scale(0.3); opacity: 0; } 25% { transform: translateY(-6px) scale(1.12); opacity: 1; } 40% { transform: none; } 100% { transform: none; } }
+@keyframes gradeText { 0%, 22% { opacity: 0; transform: translateY(8px); } 40% { opacity: 1; transform: none; } 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .grade-cel-rays, .grade-cel-halo, .grade-cel-item, .grade-cel-text, .grade-cel-spark { animation: none; }
+}
 /* A companion's gain rising from what you tapped (RewardFlyOverlay floaters). */
 .stat-float {
   opacity: 0;

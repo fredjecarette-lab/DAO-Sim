@@ -292,6 +292,8 @@ interface FeedRow {
   img?: string;
   /** How many you now hold (items, looked up by name when the piece lands). */
   total?: number;
+  /** Tint (a forged piece's grade colour). */
+  color?: string;
   /** Hidden until the first piece lands. */
   arriving: boolean;
   leaving: boolean;
@@ -345,9 +347,34 @@ export function emitStatBurst(stats: StatBurstDetail["stats"], origin?: { x: num
   window.dispatchEvent(new CustomEvent<StatBurstDetail>(STAT_EVENT, { detail: { stats, originX: o.x, originY: o.y } }));
 }
 
+// ── A grade worth celebrating ─────────────────────────────────────────────────────────────────────────
+// A forged piece of Heaven grade or better (craftLoot.ts): light rays in its grade's colour, the piece rising
+// into view with its name and grade, for about two seconds; then it flies to the loot feed. Never takes a touch.
+const GRADE_EVENT = "dao:grade-celebration";
+interface GradeCelebration {
+  id: number;
+  src?: string;
+  name: string;
+  grade: string;
+  color: string;
+}
+export function emitGradeCelebration(c: Omit<GradeCelebration, "id">): void {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(new CustomEvent<Omit<GradeCelebration, "id">>(GRADE_EVENT, { detail: c }));
+}
+/** A grade colour lifted for text on the dark lacquer. */
+function lighten(hex: string): string {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex);
+  if (!m) return hex;
+  const n = parseInt(m[1], 16);
+  const mix = (v: number) => Math.round(v + (255 - v) * 0.55);
+  return `rgb(${mix((n >> 16) & 255)}, ${mix((n >> 8) & 255)}, ${mix(n & 255)})`;
+}
+
 const ITEM_EVENT = "dao:item-burst";
 interface ItemBurstDetail {
-  items: { src?: string; name: string; qty: number }[];
+  /** `color`: the row's tint (a forged piece's grade). */
+  items: { src?: string; name: string; qty: number; color?: string }[];
   originX: number;
   originY: number;
   /** How high the items rise before arcing over (default 120 px: they pop up out of the spot). */
@@ -377,6 +404,7 @@ export const RewardFlyOverlay: React.FC = () => {
   const feedRef = useRef<FeedRow[]>([]);
   feedRef.current = feed;
   const [floaters, setFloaters] = useState<Floater[]>([]);
+  const [celebration, setCelebration] = useState<GradeCelebration | null>(null);
   const [ripples, setRipples] = useState<TapRipple[]>([]);
   const nextIdRef = useRef(1);
   const timersRef = useRef<number[]>([]);
@@ -524,7 +552,7 @@ export const RewardFlyOverlay: React.FC = () => {
       const created: FlyingParticle[] = [];
       // Claim every row first (a new row joins at the bottom and lifts the others), then aim each flight.
       const landInOf = (idx: number) => (reduced ? 0 : (detail.placed ? 0 : idx * 160) + flight);
-      detail.items.forEach((it, idx) => claimRow(it.name, { kind: "item", name: it.name, img: it.src }, landInOf(idx)));
+      detail.items.forEach((it, idx) => claimRow(it.name, { kind: "item", name: it.name, img: it.src, color: it.color }, landInOf(idx)));
       const order = feedRef.current.filter((r) => !r.leaving).map((r) => r.key);
       detail.items.forEach((it, idx) => {
         const delay = detail.placed ? 0 : idx * 160;
@@ -622,6 +650,14 @@ export const RewardFlyOverlay: React.FC = () => {
       });
     };
 
+    const handleGrade = (e: Event) => {
+      const d = (e as CustomEvent<Omit<GradeCelebration, "id">>).detail;
+      if (!d) return;
+      const id = nextIdRef.current++;
+      setCelebration({ ...d, id });
+      later(() => setCelebration((c) => (c?.id === id ? null : c)), 2000);
+    };
+    window.addEventListener(GRADE_EVENT, handleGrade);
     window.addEventListener(RIPPLE_EVENT, handleRipple);
     window.addEventListener(ITEM_EVENT, handleItems);
     window.addEventListener(BURST_EVENT, handleBurst);
@@ -631,11 +667,12 @@ export const RewardFlyOverlay: React.FC = () => {
       window.removeEventListener(BURST_EVENT, handleBurst);
       window.removeEventListener(ITEM_EVENT, handleItems);
       window.removeEventListener(STAT_EVENT, handleStats);
+      window.removeEventListener(GRADE_EVENT, handleGrade);
       timersRef.current.forEach((t) => window.clearTimeout(t));
     };
   }, []);
 
-  if (particles.length === 0 && feed.length === 0 && ripples.length === 0 && floaters.length === 0) {
+  if (particles.length === 0 && feed.length === 0 && ripples.length === 0 && floaters.length === 0 && !celebration) {
     return null;
   }
 
@@ -679,7 +716,7 @@ export const RewardFlyOverlay: React.FC = () => {
               transform: `translate3d(${row.leaving ? -10 : 0}px, ${top}px, 0)`,
               opacity: row.arriving || row.leaving ? 0 : 1,
               background: "linear-gradient(100deg, rgba(37,38,45,0.94), rgba(26,19,14,0.9))",
-              boxShadow: "0 0 0 1px rgba(216,173,76,0.45), 0 6px 16px -6px rgba(0,0,0,0.6)",
+              boxShadow: row.color ? `0 0 0 1.5px ${row.color}, 0 0 12px -2px ${row.color}, 0 6px 16px -6px rgba(0,0,0,0.6)` : "0 0 0 1px rgba(216,173,76,0.45), 0 6px 16px -6px rgba(0,0,0,0.6)",
             }}
           >
             <span
@@ -695,7 +732,7 @@ export const RewardFlyOverlay: React.FC = () => {
             <span key={row.pulse} className="loot-count shrink-0 text-[13px] font-bold tabular-nums" style={{ color: "#f3cf7a" }}>
               +{formatNum(row.amount)}
             </span>
-            <span className="min-w-0 flex-1 truncate text-[12.5px] font-semibold" style={{ color: "#f1eee6" }}>
+            <span className="min-w-0 flex-1 truncate text-[12.5px] font-semibold" style={{ color: row.color ? lighten(row.color) : "#f1eee6" }}>
               {row.name}
             </span>
             {row.total != null && (
@@ -706,6 +743,42 @@ export const RewardFlyOverlay: React.FC = () => {
           </div>
         );
       })}
+
+      {celebration && (
+        <div key={celebration.id} className="grade-cel fixed inset-0" style={{ ["--grade" as string]: celebration.color }}>
+          <div className="grade-cel-veil absolute inset-0" />
+          <div className="absolute inset-x-0 top-[24%] flex flex-col items-center">
+            <div className="relative grid h-52 w-52 place-items-center">
+              <span className="grade-cel-rays absolute inset-[-55%] rounded-full" />
+              <span className="grade-cel-halo absolute inset-0 rounded-full" />
+              {Array.from({ length: 12 }, (_, i) => (
+                <span key={i} className="grade-cel-spark absolute left-1/2 top-1/2 h-1.5 w-1.5 rounded-full" style={{ ["--a" as string]: `${i * 30}deg`, animationDelay: `${120 + (i % 4) * 60}ms` }} />
+              ))}
+              <span
+                className="grade-cel-item relative grid h-28 w-28 place-items-center overflow-hidden rounded-2xl"
+                style={{ boxShadow: `0 0 0 2.5px ${celebration.color}, 0 0 28px 2px ${celebration.color}, 0 10px 24px -6px rgba(0,0,0,0.6)`, background: "#f6f0e2" }}
+              >
+                {celebration.src ? (
+                  <img src={celebration.src} alt="" draggable={false} className="h-full w-full object-contain" />
+                ) : (
+                  <Sparkles className="h-14 w-14" style={{ color: celebration.color }} />
+                )}
+              </span>
+            </div>
+            <p
+              className="grade-cel-text mt-2 rounded-full px-5 py-1.5 text-center"
+              style={{ background: "linear-gradient(100deg, rgba(37,38,45,0.95), rgba(26,19,14,0.92))", boxShadow: `0 0 0 1.5px ${celebration.color}, 0 0 18px -2px ${celebration.color}` }}
+            >
+              <span className="block text-[11px] font-bold uppercase tracking-[0.18em]" style={{ color: lighten(celebration.color) }}>
+                {celebration.grade}
+              </span>
+              <span className="block font-heading text-[18px] font-bold leading-tight" style={{ color: "#f8f1e0" }}>
+                {celebration.name}
+              </span>
+            </p>
+          </div>
+        </div>
+      )}
 
       {floaters.map((f) => (
         <span

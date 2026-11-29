@@ -3,11 +3,24 @@
 // ("+1 Spirit Qi Pill · 12"). Playtest: alchemy and forging had no "done" moment, and the last unit of an order
 // vanished with its job before the station could show it.
 import type { TimedJob } from "../../data/timedActions";
-import { emitItemBurst } from "../RewardFlyOverlay";
+import type { GearRarity } from "../../types/game";
+import { RARITY_STYLE } from "../../data/craftingData";
+import { emitGradeCelebration, emitItemBurst } from "../RewardFlyOverlay";
 import { jobItemArt } from "./CraftStage";
 import { windowOpen } from "../../utils/windowNav";
 
-export function emitCraftLoot(job: TimedJob, qty: number): void {
+/** Grades that earn a moment of their own (purple and up); lower grades tint their loot row. */
+const CELEBRATED: GearRarity[] = ["Heaven", "Immortal", "Legendary"];
+const GRADE_LABEL: Record<GearRarity, string> = {
+  Common: "Common",
+  Spirit: "Spirit grade",
+  Earth: "Earth grade",
+  Heaven: "Heaven grade",
+  Immortal: "Immortal masterwork",
+  Legendary: "Legendary",
+};
+
+export function emitCraftLoot(job: TimedJob, qty: number, gear: { name: string; rarity: GearRarity }[] = []): void {
   if (typeof window === "undefined" || qty <= 0 || document.hidden) return;
   const name = job.label.replace(/\s*[×x]\s*\d+$/, "");
   const src = jobItemArt(job);
@@ -15,5 +28,18 @@ export function emitCraftLoot(job: TimedJob, qty: number): void {
   const r = spot?.getBoundingClientRect();
   const onScreen = r && r.width > 0 && r.bottom > 0 && r.top < window.innerHeight && !windowOpen();
   const origin = onScreen ? { x: r!.left + r!.width / 2, y: r!.top + r!.height * 0.35 } : { x: 60, y: window.innerHeight - 170 };
+  // Forged gear: one row per piece, tinted by its grade; a Heaven-grade (or better) piece gets its moment first,
+  // then flies to the feed from the middle of the screen.
+  if (gear.length) {
+    const best = gear.reduce((a, b) => (CELEBRATED.indexOf(b.rarity) > CELEBRATED.indexOf(a.rarity) ? b : a), gear[0]);
+    const items = gear.map((g) => ({ src, name: g.name, qty: 1, color: RARITY_STYLE[g.rarity]?.text }));
+    if (CELEBRATED.includes(best.rarity) && !windowOpen()) {
+      emitGradeCelebration({ src, name: best.name, grade: GRADE_LABEL[best.rarity], color: RARITY_STYLE[best.rarity].border });
+      window.setTimeout(() => emitItemBurst(items, { x: window.innerWidth / 2, y: window.innerHeight * 0.42 }, { lift: 20, size: 56, placed: true }), 1900);
+      return;
+    }
+    emitItemBurst(items, origin, { lift: onScreen ? 70 : 40, size: 30 });
+    return;
+  }
   emitItemBurst([{ src, name, qty }], origin, { lift: onScreen ? 70 : 40, size: 30 });
 }

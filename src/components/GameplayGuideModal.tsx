@@ -34,7 +34,7 @@ const FLOW_STEPS = [
   {
     step: "Scroll III",
     title: "Welcome Gate Visitors & Deepen Bonds",
-    desc: "Visitors arrive at the Grand Gate (Sect map › Gate) one at a time as your name spreads. Talk every day (each companion has her own story, choices she remembers and secrets that open with trust), give gifts, follow her personal quest and bond scenes, and watch the Inner Court: rivalries, romances between the women, letters and invitations. Her Bond Ladder shows the five rungs ahead and the gift she gives you; pin up to five favourites to your Inner Circle so they come first. Free talk (with your own Gemini key in Settings) lets you type freely to her, apart from the story; it never changes anything.",
+    desc: "Visitors arrive at the Grand Gate (Sect map › Gate) as the main story brings them in: read each new scene and the people it introduces climb to your gate. Talk every day (each companion has her own story, choices she remembers and secrets that open with trust), give gifts, follow her personal quest and bond scenes, and watch the Inner Court: rivalries, romances between the women, letters and invitations. Her Bond Ladder shows the five rungs ahead and the gift she gives you; pin up to five favourites to your Inner Circle so they come first. Free talk (with your own Gemini key in Settings) lets you type freely to her, apart from the story; it never changes anything.",
     sceneUrl: "/src/assets/images/pavilion_lantern_hall_1794843101470.webp",
     icon: Users,
     tone: "text-vermilion",

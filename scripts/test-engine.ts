@@ -17,7 +17,7 @@ import { COMPANION_GIFT_CATALOG } from "../src/data/guidedDialogue";
 import { buildCatalogue, existingArt } from "./art-catalogue";
 import { REALMS, COSTUMES, PROTAGONIST_POSES, blessingCostume, calculateEconomyRates, defaultState, getProtagonistPortraitUrl, isCostumeEligible, normalizeState } from "../src/data/gameData";
 import { WARDROBE_OUTFITS } from "../src/data/wardrobe";
-import { admitGateVisitors, eligibleJointScenes } from "../src/data/companionsRoster";
+import { admitGateVisitors, admitStoryCompanions, eligibleJointScenes } from "../src/data/companionsRoster";
 import { CHAPTER_RECALLS, MAIN_STORY_CHAPTERS } from "../src/data/mainStory";
 import { DISPATCH_TEMPLATES } from "../src/data/storyQuests";
 import { NAME_VARIABLE_ROOTS } from "../src/data/nameVariables";
@@ -105,7 +105,7 @@ import { createGearInstance, getEffectiveGearStats, RESOURCES as ALL_RESOURCES }
 import { TOOLS as ALL_TOOLS } from "../src/data/skills/tools";
 import { acquisitionsBetween } from "../src/game/acquisitions";
 import { passesGate } from "../src/game/storyGate";
-import { introRead, storyIntroOf } from "../src/data/storyIntro";
+import { storyBringsIn, storyIntroOf } from "../src/data/storyIntro";
 import { DISHES as ALL_DISHES } from "../src/data/skills/recipes";
 import { SPIRIT_PETS as ALL_PETS } from "../src/data/skills/milestones";
 
@@ -1171,48 +1171,36 @@ test("shorter story realms: an old save past the new total loads full, ready to 
   assertFinite(b);
 });
 
-test("gate visitors: three at once, then every 8 hours, then one a day; the early cast is not left behind", () => {
-  const H = 3_600_000;
-  let s = fresh();
-  s.buildings = Object.fromEntries(Object.keys(s.buildings).map((k) => [k, 20]));
-  s.realmIndex = 13;
-  s.storyChapterIndex = 8; // Chapter 9: the opening chapters are long past
-  s.storyBeatIndex = 4; // its first scenes (which introduce its people) read
-  s.gateArrivals = {};
-  const t0 = 1_700_000_000_000;
-  const at = (h: number) => (s = admitGateVisitors(s, t0 + h * H), Object.keys(s.gateArrivals ?? {}).length);
-  assert.equal(at(0), 1);
-  at(0.04);
-  assert.equal(at(0.08), 3, "the first three come within minutes");
-  assert.equal(at(4), 3, "then not before 8 hours");
-  assert.equal(at(8.1), 4);
-  for (let h = 16.2; h <= 41; h += 8.1) at(h);
-  assert.equal(Object.keys(s.gateArrivals!).length, 8);
-  const n = Object.keys(s.gateArrivals!).length;
-  assert.equal(at(41 + 20), n, "once eight have come, one a day");
-  assert.equal(at(41 + 24.1), n + 1);
-  const chapters = Object.keys(s.gateArrivals!).map((id) => getCompanionPack(id)?.chapter ?? 99);
-  assert.ok(chapters.some((c) => c === 9), "the current chapter's people come");
-  assert.ok(chapters.filter((c) => c <= 2).length >= 3, "and so do the early chapters' people");
-});
-
-test("a companion the story introduces arrives only once that scene has been read", () => {
+test("the visitor timer never brings someone the main story introduces", () => {
   const H = 3_600_000;
   let s = fresh();
   s.buildings = Object.fromEntries(Object.keys(s.buildings).map((k) => [k, 20]));
   s.realmIndex = 13;
   s.storyChapterIndex = 8;
+  s.storyBeatIndex = 4;
+  s.gateArrivals = {};
+  for (let h = 0; h < 400; h += 9) s = admitGateVisitors(s, 1_700_000_000_000 + h * H);
+  const came = Object.keys(s.gateArrivals ?? {});
+  const fromStory = came.filter((id) => storyBringsIn(s.companions.find((c) => c.id === id)!));
+  assert.deepEqual(fromStory, [], "story companions arrive with their scene");
+});
+
+test("a companion the story introduces arrives with that scene, once it has been read", () => {
+  let s = fresh();
+  s.buildings = Object.fromEntries(Object.keys(s.buildings).map((k) => [k, 20]));
+  s.realmIndex = 13;
+  s.storyChapterIndex = 8;
   s.storyBeatIndex = 0;
+  s.gateArrivals = {};
   const intro = storyIntroOf(s.companions, "shenyi")!;
   assert.ok(intro && intro.chapterIndex === 8, JSON.stringify(intro));
-  assert.equal(introRead(s, "shenyi"), false);
-  s.gateArrivals = Object.fromEntries(s.companions.filter((c) => (getCompanionPack(c.id)?.chapter ?? 99) < 9).map((c, i) => [c.id, i]));
-  for (let h = 0; h < 200; h += 25) s = admitGateVisitors(s, 1_700_000_000_000 + h * H);
+  s = admitStoryCompanions(s, 1);
   assert.equal(s.gateArrivals!.shenyi, undefined, "not before her scene");
+  // Earlier chapters' people are behind you: they have all come.
+  assert.ok(s.companions.filter((c) => (getCompanionPack(c.id)?.chapter ?? 99) <= 2 && !c.staysInDomain).every((c) => s.gateArrivals![c.id] != null || c.id === "linyue"));
   s.storyBeatsSeen = [intro.beatId];
-  assert.equal(introRead(s, "shenyi"), true);
-  for (let h = 200; h < 400; h += 25) s = admitGateVisitors(s, 1_700_000_000_000 + h * H);
-  assert.notEqual(s.gateArrivals!.shenyi, undefined, "once it is read");
+  s = admitStoryCompanions(s, 2);
+  assert.notEqual(s.gateArrivals!.shenyi, undefined, "the moment it is read");
 });
 
 test("the next bond step reads as a checklist with where you stand", () => {

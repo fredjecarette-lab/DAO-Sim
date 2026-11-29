@@ -407,7 +407,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     storyQuote:
       "*Torches below the steps; a girl with a medicine basket and frightened eyes.* “Please… they say the ruins are haunted, but my brother is worse. I'm Lin Yue. I can set bones, brew fever tea, anything. Just don't send me back.”",
     body:
-      "Your Fate Sight shows her thread: black and very short, over a red one tied to her brother Lin Feng, a Son of Destiny. Visitors arrive one at a time as your name spreads. Recruit them, then talk every day: each has her own story, choices she remembers, gifts she loves, and secrets that unlock as trust grows. Once someone has joined, a hall is only rebuilt under a Hall Master: name one in the hall’s Upgrades tab.",
+      "Your Fate Sight shows her thread: black and very short, over a red one tied to her brother Lin Feng, a Son of Destiny. More visitors arrive as the main story brings them in. Recruit them, then talk every day: each has her own story, choices she remembers, gifts she loves, and secrets that unlock as trust grows. Once someone has joined, a hall is only rebuilt under a Hall Master: name one in the hall’s Upgrades tab.",
     // Visitors are greeted at the Grand Gate; once she has joined, her card is in Companions.
     nav: (g) => (tutorialCompanion(g)?.recruited ? { tab: "companions", sub: "active" } : { tab: "sect", sub: "gate" }),
     targets: [

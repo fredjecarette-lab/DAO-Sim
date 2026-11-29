@@ -893,7 +893,7 @@ const BuildingScreen: React.FC<
                 </Stagger>
               </>
             ) : (
-              <EmptyState glyph="門" title="No visitors yet" body="Travellers arrive over time as your name spreads. Upgrade the gate for stronger realms and groves." />
+              <EmptyState glyph="門" title="No visitors yet" body="The main story brings new people to your gate: read on in the Chronicle. Upgrade the gate for stronger realms and groves." />
             )}
           </Panel>
         );

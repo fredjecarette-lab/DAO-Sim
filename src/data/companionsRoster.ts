@@ -9,7 +9,7 @@ import {
 } from "../types/game";
 import { COURT_SCENES, JOINT_SCENES, getCompanionPack } from "./companions";
 import { missingCostars } from "./companions/costars";
-import { introRead } from "./storyIntro";
+import { introLabel, introRead, storyBringsIn } from "./storyIntro";
 import { GATHERING_LINES, GATHERING_NARRATION, GATHERING_REPLIES, GATHERING_THOUGHTS, pickLine, type LineCase } from "./companions/gatheringLines";
 import { INTERPLAY, REPLY_REACTIONS, SOLEMN_INTENTS, intentOfPrompt } from "./companions/gatheringReactions";
 
@@ -2869,6 +2869,8 @@ export function getCompanionArrivalInfo(
   const base = companionGateReady(c, buildings, realmIndex, realmStatus);
   if (!gateArrivals || !base.arrived) return base;
   if (gateArrivals[c.id] != null) return base;
+  // The story brings her in: she comes with her scene, not with the visitor timer.
+  if (storyBringsIn(c)) return { arrived: false, requirementHint: introLabel(c) ?? base.requirementHint };
   const times = Object.values(gateArrivals);
   const due = times.length ? Math.max(...times) + gateGapMs(times.length) - Date.now() : 0;
   const hours = Math.ceil(due / 3600_000);
@@ -2992,6 +2994,35 @@ export function getCompanionRecruitSteps(
 }
 
 
+/**
+ * The story calls its people: everyone the main story brings in whose introducing scene has been read (and whose
+ * own arrival condition is met, e.g. her hall built) reaches the Mountain Gate now. Never on the visitor timer.
+ */
+export function admitStoryCompanions<T extends {
+  companions: Companion[];
+  buildings: Record<string, number>;
+  realmIndex: number;
+  realmStatus: Record<string, "allied" | "dominated" | "destroyed">;
+  storyChapterIndex: number;
+  storyBeatIndex: number;
+  storyBeatsSeen?: string[];
+  storyLog?: { beatId: string }[];
+  gateArrivals?: Record<string, number>;
+}>(state: T, now = Date.now()): T {
+  const arrivals = state.gateArrivals ?? {};
+  const come = state.companions.filter(
+    (c) =>
+      storyBringsIn(c) &&
+      !c.recruited &&
+      !c.staysInDomain &&
+      arrivals[c.id] == null &&
+      introRead(state, c.id) &&
+      companionGateReady(c, state.buildings, state.realmIndex, state.realmStatus, state.storyChapterIndex + 1).arrived
+  );
+  if (come.length === 0) return state;
+  return { ...state, gateArrivals: { ...arrivals, ...Object.fromEntries(come.map((c, i) => [c.id, now + i])) } };
+}
+
 /** Admits the next waiting visitor to the Mountain Gate when the gap since the last arrival has passed. */
 export function admitGateVisitors<T extends {
   companions: Companion[];
@@ -3017,8 +3048,8 @@ export function admitGateVisitors<T extends {
   const lastCh = lastId ? chOf(lastId) : 0;
   const ready = state.companions
     .map((c, i) => ({ c, i }))
-    // Someone the main story introduces waits until that scene has been read (data/storyIntro.ts).
-    .filter(({ c }) => arrivals[c.id] == null && companionGateReady(c, state.buildings, state.realmIndex, state.realmStatus, chapter).arrived && introRead(state, c.id))
+    // Only people the main story never brings in: the story's own arrive with their scene (App, data/storyIntro.ts).
+    .filter(({ c }) => arrivals[c.id] == null && !storyBringsIn(c) && companionGateReady(c, state.buildings, state.realmIndex, state.realmStatus, chapter).arrived)
     .sort((a, b) => chOf(a.c.id) - chOf(b.c.id) || a.i - b.i);
   const current = ready.filter(({ c }) => chOf(c.id) === chapter);
   const backlog = ready.filter(({ c }) => chOf(c.id) < chapter);

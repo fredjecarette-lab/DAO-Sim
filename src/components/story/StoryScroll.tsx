@@ -23,13 +23,19 @@ export const StoryScroll: React.FC<{
   onClaim: (choiceIndex?: number) => void;
   onOpenChronicle: () => void;
   onOpenEpilogue?: () => void;
-}> = ({ open, onClose, game, playerPower, onClaim, onOpenChronicle, onOpenEpilogue }) => {
+  /** The scene on the page has been read (companions it introduces may now arrive: data/storyIntro.ts). */
+  onSeenBeat?: (beatId: string) => void;
+}> = ({ open, onClose, game, playerPower, onClaim, onOpenChronicle, onOpenEpilogue, onSeenBeat }) => {
   const nav = useGameNav();
   const story = currentStory(game, playerPower);
   // The scene's own CG at a key moment, else the chapter's painting.
   const painting = story ? storyArt(story.chapter.id, story.beat.id) : chapterArt("ch12_pen_of_heaven");
   // The next chapter's picture, ready before its title card opens.
   const nextChapter = MAIN_STORY_CHAPTERS[game.storyChapterIndex + 1];
+  const beatId = story?.beat.id;
+  useEffect(() => {
+    if (open && beatId && !game.storyBeatsSeen?.includes(beatId)) onSeenBeat?.(beatId);
+  }, [open, beatId, game.storyBeatsSeen, onSeenBeat]);
   useEffect(() => {
     if (open) preloadImages([painting, ...(nextChapter ? [chapterArt(nextChapter.id)] : [])]);
   }, [open, painting, nextChapter]);

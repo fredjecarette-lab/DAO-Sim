@@ -287,17 +287,27 @@ export const HeroTab: React.FC<HeroTabProps> = ({
                 key={sk}
                 type="button"
                 onClick={() => onOpenSkill?.(sk)}
-                className="pressable flex min-h-[68px] flex-col items-start justify-center gap-0.5 rounded-md border border-ink/12 bg-paper-4/80 px-3 py-2.5 text-left"
+                className="pressable flex min-h-[68px] items-center gap-2.5 rounded-md border border-ink/12 bg-paper-4/80 px-2.5 py-2 text-left"
               >
-                <span className="w-full truncate text-[11.5px] font-semibold text-ink-3">{SKILL_DEFS[sk].name}</span>
-                <span className={cx("w-full truncate text-[13px] font-bold", tool ? "text-ink" : "text-ink-3")}>
-                  {tool ? tool.name : "No tool"}
-                </span>
-                {tool && (
-                  <span className="text-[11px] text-jade">
-                    +{Math.round((sk === "farming" ? tool.speed * 0.6 : tool.speed) * 100)}% {sk === "farming" ? "growth" : "speed"}
+                {/* The tool's own picture (playtest: only its name showed); an empty slot keeps its kind's glyph. */}
+                {tool ? (
+                  <ItemIcon kind="tool" itemKey={tool.id} size={44} className="shrink-0" />
+                ) : (
+                  <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-dashed border-ink-2/35 font-heading text-[18px] text-ink-3">
+                    {TOOL_KIND[sk].glyph}
                   </span>
                 )}
+                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <span className="w-full truncate text-[11.5px] font-semibold text-ink-3">{SKILL_DEFS[sk].name}</span>
+                  <span className={cx("w-full truncate text-[13px] font-bold", tool ? "text-ink" : "text-ink-3")}>
+                    {tool ? tool.name : "No tool"}
+                  </span>
+                  {tool && (
+                    <span className="text-[11px] text-jade">
+                      +{Math.round((sk === "farming" ? tool.speed * 0.6 : tool.speed) * 100)}% {sk === "farming" ? "growth" : "speed"}
+                    </span>
+                  )}
+                </span>
               </button>
             );
           })}

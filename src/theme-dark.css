@@ -22,22 +22,35 @@
   --vermilion-2: #ea8277;
   --thread: rgba(208, 171, 92, 0.38);
   --hairline: rgba(236, 230, 216, 0.12);
+  /* Night sky behind the page: small pale stars and a few brighter ones (the light theme has rice paper). */
+  --night-stars: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><g fill='%23f4ecd6'><circle cx='14' cy='22' r='.55' opacity='.55'/><circle cx='61' cy='9' r='.4' opacity='.4'/><circle cx='104' cy='48' r='.7' opacity='.6'/><circle cx='162' cy='18' r='.45' opacity='.45'/><circle cx='221' cy='41' r='.6' opacity='.5'/><circle cx='246' cy='97' r='.4' opacity='.4'/><circle cx='189' cy='122' r='.55' opacity='.5'/><circle cx='131' cy='149' r='.4' opacity='.35'/><circle cx='72' cy='111' r='.5' opacity='.45'/><circle cx='27' cy='171' r='.6' opacity='.5'/><circle cx='93' cy='214' r='.45' opacity='.4'/><circle cx='158' cy='236' r='.55' opacity='.5'/><circle cx='214' cy='196' r='.4' opacity='.4'/><circle cx='49' cy='247' r='.4' opacity='.35'/></g><g fill='%23fff6dc'><circle cx='138' cy='86' r='1.05' opacity='.75'/><circle cx='232' cy='158' r='.95' opacity='.65'/><circle cx='38' cy='72' r='.9' opacity='.6'/></g></svg>");
+  /* Panels and windows: a very faint marble with thin gold seams (the light theme's paper grain). */
+  --gold-veins: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='420'><g fill='none' stroke='%23d0ab5c' stroke-linecap='round'><path d='M-20 84 C 92 58, 150 146, 262 122 S 434 38, 620 92' stroke-width='.9' opacity='.17'/><path d='M262 122 C 292 172, 282 232, 334 274' stroke-width='.55' opacity='.12'/><path d='M334 274 C 352 300, 392 306, 410 334' stroke-width='.4' opacity='.08'/><path d='M-14 316 C 118 290, 204 352, 322 332 S 502 260, 614 300' stroke-width='.8' opacity='.14'/><path d='M424 312 C 452 272, 502 252, 524 208' stroke-width='.5' opacity='.1'/><path d='M118 74 C 140 34, 190 14, 232 -8' stroke-width='.5' opacity='.1'/><path d='M500 70 C 520 120, 560 140, 610 150' stroke-width='.45' opacity='.08'/></g></svg>");
 }
 
 :root[data-theme="dark"] body {
   background-color: var(--paper);
+  /* A night sky (playtest: "the starry sky a bit more in the background"): pale stars, gold stardust, soft
+     clouds of night mist and darker edges. */
   background-image:
+    var(--night-stars),
     var(--stardust),
-    radial-gradient(70% 35% at 15% 18%, rgba(70, 76, 96, 0.3) 0%, rgba(70, 76, 96, 0) 70%),
-    radial-gradient(60% 30% at 88% 55%, rgba(60, 66, 84, 0.26) 0%, rgba(60, 66, 84, 0) 70%),
+    radial-gradient(70% 35% at 15% 18%, rgba(70, 80, 112, 0.34) 0%, rgba(70, 80, 112, 0) 70%),
+    radial-gradient(60% 30% at 88% 55%, rgba(64, 70, 100, 0.3) 0%, rgba(64, 70, 100, 0) 70%),
+    radial-gradient(50% 25% at 40% 88%, rgba(90, 70, 50, 0.16) 0%, rgba(90, 70, 50, 0) 70%),
     radial-gradient(130% 80% at 50% 45%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.45) 100%),
-    linear-gradient(180deg, #121317 0%, #18191e 30%, var(--paper) 70%, #101115 100%);
-  background-size: 180px 180px, auto, auto, auto, auto;
+    linear-gradient(180deg, #101116 0%, #16171d 30%, var(--paper) 70%, #0e0f13 100%);
+  background-size: 260px 260px, 180px 180px, auto, auto, auto, auto, auto;
 }
 
 /* Paper surfaces */
 :root[data-theme="dark"] .ui-panel {
-  background: linear-gradient(var(--paper-2), #1b1c21);
+  /* Faint marble: soft lighter clouds in the stone and thin gold seams. */
+  background:
+    var(--gold-veins) 0 0 / 600px 420px,
+    radial-gradient(90% 60% at 18% 8%, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(70% 50% at 92% 88%, rgba(208, 171, 92, 0.03), rgba(208, 171, 92, 0) 70%),
+    linear-gradient(var(--paper-2), #1b1c21);
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 2px 10px rgba(0, 0, 0, 0.45);
 }
 :root[data-theme="dark"] .ui-scrollcard {
@@ -73,6 +86,13 @@
 :root[data-theme="dark"] input,
 :root[data-theme="dark"] textarea,
 :root[data-theme="dark"] select { color: var(--ink); }
+
+:root[data-theme="dark"] .ui-sheet {
+  background:
+    var(--gold-veins) 0 0 / 600px 420px,
+    radial-gradient(90% 50% at 20% 0%, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0) 70%),
+    linear-gradient(var(--paper-2), var(--paper));
+}
 
 /* Tailwind's white / black utilities on paper surfaces */
 :root[data-theme="dark"] .bg-white { background-color: var(--paper-4); }

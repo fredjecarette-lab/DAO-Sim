@@ -150,7 +150,7 @@ export const DomainCourtPanel: React.FC<{
           {DOMAIN_STAGE_ORDER.map((s, i) => (
             <li key={s} className="flex flex-col items-center gap-1 text-center">
               <Seal glyph={STAGE_GLYPH[s]} tone={i <= stageIdx ? (s === "wed" ? "vermilion" : "jade") : "muted"} size={30} />
-              <span className={cx("text-[10.5px] font-semibold leading-tight", i <= stageIdx ? "text-ink" : "text-ink-3")}>
+              <span className={cx("text-[11px] font-semibold leading-tight", i <= stageIdx ? "text-ink" : "text-ink-3")}>
                 {DOMAIN_STAGE_LABEL[s].split(" · ")[0]}
               </span>
             </li>

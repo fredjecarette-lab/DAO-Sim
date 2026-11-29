@@ -10,6 +10,8 @@ interface NextStepSlipProps {
   onOpenLatestDispatch: () => void;
   onOpenSettings?: () => void;
   onOpenEpilogue?: () => void;
+  /** Step ids the screen already shows itself (e.g. the Abode's breakthrough button). */
+  skip?: string[];
 }
 
 /**
@@ -23,8 +25,9 @@ export const NextStepSlip: React.FC<NextStepSlipProps> = ({
   onOpenLatestDispatch,
   onOpenSettings,
   onOpenEpilogue,
+  skip,
 }) => {
-  const step = getNextSteps(game)[0];
+  const step = getNextSteps(game).find((s) => !skip?.includes(s.id));
   if (!step) return null;
   const run = () => {
     if (step.action.kind === "dispatch") onOpenLatestDispatch();

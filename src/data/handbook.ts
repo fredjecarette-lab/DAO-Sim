@@ -297,7 +297,7 @@ export const HANDBOOK: HandbookChapter[] = [
         items: [
           "14 zones, one per realm. Each later zone needs its realm **and** the previous zone’s guardian beaten.",
           "Each zone has 8 regular creatures, an **elite** (after 150 kills in the zone) and a **guardian** (after 12 elite kills). The first guardian win always drops its artifact and opens the next zone.",
-          "Choose a fighting style: **Blade** (steady, strong against beasts), **Flying Sword** (fast, crits, strong against swift creatures) or **Spellcraft** (slow, heavy, strong against spirits and constructs). “Weak ▲” means ×1.5 damage; “Resists ▼” ×0.6.",
+          "Your setup (style, food, hunting companion) sits folded in one line at the top of World › Hunt (“Blade · No food · Alone”): tap it to change any of them. Choose a fighting style: **Blade** (steady, strong against beasts), **Flying Sword** (fast, crits, strong against swift creatures) or **Spellcraft** (slow, heavy, strong against spirits and constructs). “Weak ▲” means ×1.5 damage; “Resists ▼” ×0.6.",
           "Each kill gives stones, zone materials, a chance of gear (1 in 260; 1 in 45 from the elite) and combat XP. Your hunting companion and your party companions get 25% of it as levels.",
           "You recover 5% health between fights. **Pack food**: auto-eat uses dishes below your threshold. Without food, you fall back when health runs low and the hunt stops.",
           "Killing 100 and 1,000 of a creature adds damage against it and reveals its lore.",
@@ -306,7 +306,7 @@ export const HANDBOOK: HandbookChapter[] = [
         ],
       },
       {
-        heading: "Duels (guardians, Secret Groves, campaign bosses)",
+        heading: "Duels (guardians, grove duels, campaign bosses)",
         items: [
           "Turn-based: Strike; Palm (50 Spirit, heavy); Guard (40 Spirit, heals and shields); Dodge (gains Spirit and sets up a counter). Auto-battle is available.",
           "Qi Pills, Shield Talismans and your provision dish are used automatically when health is low.",
@@ -402,7 +402,7 @@ export const HANDBOOK: HandbookChapter[] = [
       {
         heading: "Farming and the Inner Arts",
         items: [
-          "**Farming** (Sect › Garden): 4 plots in the ruins, one more per Herb Terrace level (9 at Lv 5). Crops take 10 minutes (Spirit Grass) to 16 hours (Chaos Lotus); a won tending minigame raises the harvest one grade. Watering speeds growth; better care and soil give higher grades (more herbs, seeds back). A companion **Garden Steward** (Spirit Vein › Stewards) harvests and replants your selected seed while the game is open. Later, the **garden mandate**: with a Herb Terrace Hall Master born for the garden (S), 6♥ with her and the Terrace at Lv 8, hand her up to 4 seeds; she harvests and replants them, shared among the plots, also while you are away, and buys seeds with your stones when one runs out.",
+          "**Farming** (Sect › Garden): 4 plots in the ruins, one more per Herb Terrace level (9 at Lv 5). Crops take 10 minutes (Spirit Grass) to 16 hours (Chaos Lotus); a won tending minigame raises the harvest one grade. Watering speeds growth; better care and soil give higher grades (more herbs, seeds back). A companion **Garden Keeper** (chosen under the plots in the Garden) harvests and replants your selected seed while the game is open. **Plant** sows the selected seed in every empty plot at once. Later, the **garden mandate**: with a Herb Terrace Hall Master born for the garden (S), 6♥ with her and the Terrace at Lv 8, hand her up to 4 seeds; she harvests and replants them, shared among the plots, also while you are away, and buys seeds with your stones when one runs out.",
           "**Meditation** grows by itself at your spot, adds idle Qi and opens new spots.",
           "**Dao Rites**: offer items at the shrine for Devotion, which keeps **blessings** burning (more Qi, gathering, Power, breakthrough chance…). If Devotion runs dry, every blessing stops.",
         ],
@@ -429,7 +429,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "**Spirit Vein**: stones/s and +15% Qi per level; unlocks the Sect Spirit Vein spot and Qi arrays.",
           "**Herb Terrace**: faster crops, more double harvests, better soil.",
           "**Alchemy Hall**, **Forge**, **Talisman Workshop**, **Spirit Kitchen**: faster jobs, bigger batches, more queue slots, rarer gear (Forge), material refunds (Workshop).",
-          "**Archive Pavilion**: stronger meditation, studies, new techniques, and the sect’s records: the Archive (lore), the Bestiary, your Collection of found items and the Gallery.",
+          "**Archive Pavilion**: stronger meditation, studies, new techniques, and the sect’s records in its **Codex** tab: the Archive (lore), the Bestiary, your Collection of found items and the Gallery.",
           "**Training Grounds**: +45 Power per level, drills and tempering.",
           "**Inner Pavilion**: the companion Qi aura (it adds to the Taiyi method), +1 Affection per gift every three levels, and Pavilion Gatherings: 3 seats, one more every four levels (up to 5), and +4% to every bond a gathering builds per level.",
           "**Shadow Hall**: bigger raid spoils and rumours.",
@@ -477,7 +477,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "**Daily**: one new conversation every 10 hours, two gifts per sect day (loved gifts count most), and one “spend the day” activity.",
           "Bond scenes (milestones) unlock with Affection, Trust and quest progress; the fifth crowns a **formal rank**. They set the pace of a romance: the first kiss and the first night happen in her bond scenes, and talks, Free talk and quiet days with her follow where they have led. Some women are quick to warm and some are a slow burn (her page says which): their first three scenes open a little sooner or later; the first night and the crown ask the same of everyone.",
           "A strained bond can be mended with gifts, talks and gatherings, then amends.",
-          "**The Sovereign's household** (Companions › My Sect): a woman who has shared all five bond scenes with you can be asked to be your **Principal Consort**. The wedding is a storyline of its own: her answer, the preparations (stones, Jade Lotus, Lotus Incense, and a few hours for the sect to make ready), the court's reactions, your vow (by your path), the ceremony, the night and the morning. Afterwards others may join as **Imperial Concubines**, with the Principal's blessing, on terms, or over her objection (which costs her goodwill). Principal +10% Qi and +60 Power; each concubine +3% Qi (up to four). A sovereign wed in her own realm counts as part of the household, and each day brings a small household moment.",
+          "**The Sovereign's household** (Companions › Roster, inside the folded Inner Court line at the top): a woman who has shared all five bond scenes with you can be asked to be your **Principal Consort**. The wedding is a storyline of its own: her answer, the preparations (stones, Jade Lotus, Lotus Incense, and a few hours for the sect to make ready), the court's reactions, your vow (by your path), the ceremony, the night and the morning. Afterwards others may join as **Imperial Concubines**, with the Principal's blessing, on terms, or over her objection (which costs her goodwill). Principal +10% Qi and +60 Power; each concubine +3% Qi (up to four). A sovereign wed in her own realm counts as part of the household, and each day brings a small household moment.",
           "**Her dream** (her page › Story): once a woman's tale is told and you have shared all five bond scenes (a wedding in her realm counts), she tells you what she dreams of building with you. Five chapters follow, about a day apart in real time (the wait starts when you finish one, so leaving her dream alone simply pauses it), each asking something real: Spirit Stones, materials, a sect building raised, your next great realm, or simply your company; a realm sovereign's dream needs you at her court, in person, twice. As it grows, new everyday moments open in your talks and her messages follow it (a sovereign's arrive as letters from her court). When it comes true there is a celebration with its own painting and a lasting gift to the sect (+4% Qi, +40 Power or +4% gathering).",
           "Conversations show choices by tone only. The numbers each choice changes are hidden; turn on **Show choice effects** in Settings to see them.",
         ],
@@ -517,7 +517,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "**Formal ranks**: Dao Partner (+6% Qi, +60 Power), Imperial Concubine (+5% Qi, +35 Power, +0.6 stones/s), Corrupted Devotee (+4% Qi, +85 Power); sworn brothers +110 Power.",
           "**Crowned Favourite**: +16% Qi, +85 Power, +0.8 stones/s (others may grow jealous).",
           "**Dual cultivation** (close bonds): an hour and a half of idle Qi at once, +1 Dao Heart, then +25% Qi for 45 minutes, every 8 hours per companion.",
-          "Work: Hall Masters, gathering overseers, Garden Steward, seclusion guard, quick patrols and Secret-Realm Expeditions.",
+          "Work: Hall Masters, gathering overseers, the Garden Keeper and work-crew steward, seclusion guard, quick patrols and Secret-Realm Expeditions.",
         ],
       },
     ],
@@ -545,7 +545,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "**Travel** takes real time; Sword Flight (from Foundation) halves it.",
           "**Secret-Realm Expeditions** (World › Expeditions): one journey at a time into a secret realm, 30 minutes to 4 hours, paid in Spirit Stones. Up to three free companions go, picked for the realm; a squad that suits it brings home more. Rewards: the realm's materials, a chance to learn its city **blueprint** (or, rarely, carry home its **legendary** piece) and a chance at its **spirit pet**. One opens per realm.",
           "**Quick patrols** (same tab): send two companions not in your party for stones and herbs.",
-          "**Secret Groves**: repeatable duels for stones, materials and gear.",
+          "**Grove duels** (World › Hunt, under the hunting grounds): repeatable duels with the alpha beasts of the Secret Groves, for stones, materials and gear.",
         ],
       },
     ],

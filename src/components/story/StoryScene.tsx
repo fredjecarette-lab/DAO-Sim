@@ -5,7 +5,7 @@ import { chapterRecall } from "../../data/mainStory";
 import { personalize } from "../../game/playerName";
 import { sceneText } from "../ui/SceneText";
 import { Button, ProgressBar, Seal } from "../ui";
-import { extraConditions, rewardLine, roman, sceneCompanions, type CurrentStory } from "./storyShared";
+import { extraConditions, recruitHint, rewardLine, roman, sceneCompanions, type CurrentStory } from "./storyShared";
 import { SceneCast } from "./SceneCast";
 
 /**
@@ -17,9 +17,12 @@ export const StoryScene: React.FC<{
   playerPower: number;
   story: CurrentStory;
   onClaim: (choiceIndex?: number) => void;
-}> = ({ game, playerPower, story, onClaim }) => {
+  /** Close the scroll and go to the Sect's gate (when a waiting guest is what holds the scene up). */
+  onGreetAtGate?: () => void;
+}> = ({ game, playerPower, story, onClaim, onGreetAtGate }) => {
   const { chapter, beat, progress } = story;
   const extras = extraConditions(beat, game, playerPower);
+  const wait = progress.met ? null : recruitHint(beat, game, playerPower);
   const echo =
     (game.samsaraCount ?? 0) > 0 &&
     game.storyBeatIndex === 0 &&
@@ -90,6 +93,18 @@ export const StoryScene: React.FC<{
             ))}
           </ul>
         )}
+        {wait &&
+          (wait.atGate && onGreetAtGate ? (
+            <button
+              type="button"
+              onClick={onGreetAtGate}
+              className="pressable mt-1.5 block min-h-[32px] text-left text-[12.5px] font-semibold text-vermilion"
+            >
+              A guest waits · Greet at the Gate ›
+            </button>
+          ) : (
+            <p className="mt-1.5 text-[11.5px] italic text-ink-3">{wait.text}</p>
+          ))}
         <p className="mt-2 text-[11.5px] font-semibold text-jade">Reward: {rewardLine(beat)}</p>
       </div>
 

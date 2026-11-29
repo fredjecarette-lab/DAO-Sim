@@ -142,7 +142,7 @@ export const PlaceSheet: React.FC<PlaceSheetProps> = ({
 
           {node.kind !== "sect" && !node.locked && (
             <Button variant="quiet" size="sm" block onClick={onShowCard}>
-              Show merchants & details below ›
+              Show in the list below ›
             </Button>
           )}
         </div>

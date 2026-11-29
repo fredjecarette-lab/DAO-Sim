@@ -58,6 +58,13 @@ export function getJournalCounts(game: GameState) {
   return { story, mandates, dispatches, messages, total: story + mandates + dispatches + messages };
 }
 
+/** The Journal tab to open from the top bar: the one holding the badge (mandates, then messages), else the Dao Path. */
+export function journalTabFor(counts: ReturnType<typeof getJournalCounts>): "mandates" | "messages" | "path" {
+  if (counts.mandates > 0) return "mandates";
+  if (counts.messages > 0) return "messages";
+  return "path";
+}
+
 /** Where a story goal is worked on. */
 function storyRoute(type: string): NextStepAction {
   const to = (tab: JumpTarget, sub: string): NextStepAction => ({ kind: "jump", tab, sub });
@@ -260,7 +267,7 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       glyph: "悟",
       tone: "jade",
       title: `${game.insightPoints} Dao Insight to spend`,
-      sub: `${learnable} Dao Tree node${learnable > 1 ? "s" : ""} ready to learn`,
+      sub: `Enough for ${learnable} Dao Tree rank${learnable > 1 ? "s" : ""}`,
       cta: "Learn",
       action: { kind: "jump", tab: "character", sub: "skills" },
     });

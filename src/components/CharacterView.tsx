@@ -18,6 +18,7 @@ import type {
   TechniqueDef,
 } from "../types/game";
 import { CITIES } from "../data/worldData";
+import { About } from "./world/parts";
 import { DaoTreeView } from "./character/DaoTreeView";
 import { daoAffordableCount } from "../data/skillsAndQuests";
 import { Button, FadeSwitch, Panel, ProgressBar, RibbonTabs, ribbonTapJustHappened, ScrollHeader, ArtSeal, Seal, StatTile, Stagger, cx } from "./ui";
@@ -171,24 +172,35 @@ const ArtsTab: React.FC<CharacterViewProps> = ({ game, onSelectTechnique, onJump
   const towerLevel = game.buildings.scripture_tower ?? 0;
   return (
     <div className="space-y-4">
-      <Panel animate>
-        <ScrollHeader title="Meridians" meta={`${game.cultivation.acupoints.length}/${ACUPOINT_COUNT} acupoints`} />
-        <div className="grid grid-cols-2 gap-1.5">
-          <StatTile label="Qi rate" value={`+${Math.round(game.cultivation.acupoints.length * CULTIVATION_TUNING.acupointQi * 100)}%`} tone="jade" />
-          <StatTile label="Combat power" value={`+${game.cultivation.acupoints.length * CULTIVATION_TUNING.acupointPower}`} />
+      {/* The meridian chart lives in Cultivate › Meridians: here only what it gives, and the way there. */}
+      <Panel animate padding="sm">
+        <div className="flex items-center gap-3">
+          <Seal glyph="脈" tone="jade" size={30} />
+          <div className="min-w-0 flex-1">
+            <div className="font-heading text-[15px] leading-snug text-ink">Meridians</div>
+            <div className="text-[12px] font-semibold tabular-nums text-ink-2">
+              {game.cultivation.acupoints.length}/{ACUPOINT_COUNT} acupoints ·{" "}
+              <span className="text-jade">+{Math.round(game.cultivation.acupoints.length * CULTIVATION_TUNING.acupointQi * 100)}% Qi</span> · +
+              {game.cultivation.acupoints.length * CULTIVATION_TUNING.acupointPower} Power
+            </div>
+          </div>
         </div>
-        <Button variant="jade" size="sm" block className="mt-2.5" onClick={() => onJump("cultivate", "meridians")}>
-          Open acupoints on the meridian chart ›
+        <Button variant="quiet" size="sm" className="-mb-1 -mr-1 ml-auto flex" onClick={() => onJump("cultivate", "meridians")}>
+          Open the meridian chart ›
         </Button>
       </Panel>
 
       <Panel>
         <ScrollHeader title="Cultivation Arts" meta={`Archive Lv.${towerLevel}`} />
-        <p className="mb-1 text-[11.5px] leading-snug text-ink-3">
-          Mastery grows as you cultivate with an art: {MASTERY_TIERS.slice(1).map((t) => `Lv.${t.level} ${t.name} (${t.text})`).join(" · ")}.
-        </p>
+        <About label="How it works" className="-mt-2 mb-1">
+          <p>
+            Your art sets your idle Qi, meditation and element. Mastery grows as you cultivate with it:{" "}
+            {MASTERY_TIERS.slice(1).map((t) => `Lv.${t.level} ${t.name} (${t.text})`).join(" · ")}.
+          </p>
+        </About>
         <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
-          {TECHNIQUES.map((tech) => {
+          {/* The art you cultivate now first, then the rest in their usual order. */}
+          {[...TECHNIQUES].sort((x, y) => Number(y.id === game.activeTechniqueId) - Number(x.id === game.activeTechniqueId)).map((tech) => {
             const isActive = tech.id === game.activeTechniqueId;
             const cityName = tech.cityExclusive
               ? CITIES.find((c) => c.id === tech.cityExclusive)?.name ?? "City Hall"
@@ -244,7 +256,7 @@ const ArtsTab: React.FC<CharacterViewProps> = ({ game, onSelectTechnique, onJump
                     )}
                     <div className="mt-2">
                       {isActive ? null : unlocked ? (
-                        <Button variant="ghost" size="sm" onClick={() => onSelectTechnique(tech.id)}>
+                        <Button variant="jade" size="sm" onClick={() => onSelectTechnique(tech.id)}>
                           Cultivate this art
                         </Button>
                       ) : !cityLearned && cityName ? (

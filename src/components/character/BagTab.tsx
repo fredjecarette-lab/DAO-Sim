@@ -1,4 +1,5 @@
 import { SKILL_PLACE } from "../skills/skillPlaces";
+import { Toggle } from "../ui/Toggle";
 import { formatNum } from "../../utils/formatNum";
 import React, { useMemo, useRef, useState } from "react";
 import { CROPS, PILLS } from "../../data/gameData";
@@ -218,7 +219,7 @@ export const BagTab: React.FC<BagTabProps> = ({
           <>
             {g.masterLore && (
               <div className="mb-2.5 rounded-md border border-gold/40 bg-gold/10 px-3 py-2">
-                <div className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#8a6418]">Masterwork · {g.baseName}</div>
+                <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#8a6418]">Masterwork · {g.baseName}</div>
                 <p className="mt-0.5 text-[12.5px] italic leading-snug text-ink-2">{g.masterLore}</p>
               </div>
             )}
@@ -297,11 +298,11 @@ export const BagTab: React.FC<BagTabProps> = ({
                   Use · {formatNum(it.count)} left
                 </Button>
               ) : (
-                <Button variant="jade" size="sm" onClick={() => go("companions", "active")}>
+                <Button variant="quiet" size="sm" onClick={() => go("companions", "active")}>
                   Offer to a companion ›
                 </Button>
               )}
-              <Button variant="ghost" size="sm" onClick={() => go("sect", "alchemy")}>
+              <Button variant="quiet" size="sm" onClick={() => go("sect", "alchemy")}>
                 Brew more ›
               </Button>
             </div>
@@ -312,7 +313,7 @@ export const BagTab: React.FC<BagTabProps> = ({
         return (
           <>
             <p className="text-[13px] leading-relaxed text-ink-2">{it.desc}</p>
-            <Button variant="ghost" size="sm" block className="mt-3" onClick={() => go("sect", "alchemy")}>
+            <Button variant="quiet" size="sm" className="-ml-3 mt-2" onClick={() => go("sect", "alchemy")}>
               Brew pills with it ›
             </Button>
             <p className="mt-2 text-[11.5px] text-ink-3">Comes from: harvesting the Spirit Garden.</p>
@@ -322,7 +323,7 @@ export const BagTab: React.FC<BagTabProps> = ({
         return (
           <>
             <p className="text-[13px] leading-relaxed text-ink-2">{it.desc}</p>
-            <Button variant="jade" size="sm" block className="mt-3" onClick={() => go("sect", "farm")}>
+            <Button variant="quiet" size="sm" className="-ml-3 mt-2" onClick={() => go("sect", "farm")}>
               Plant in the Spirit Garden ›
             </Button>
             <p className="mt-2 text-[11.5px] text-ink-3">Comes from: the seed shop in the Spirit Garden and story rewards.</p>
@@ -346,15 +347,15 @@ export const BagTab: React.FC<BagTabProps> = ({
               Also: offer it at the Ancestral Shrine (Dao Rites) or sell it to a city merchant for {itemSellPrice("resource", it.key)} stones each.
             </p>
             <div className="mt-3 grid grid-cols-2 gap-2">
-              <Button variant="ghost" size="sm" onClick={() => go(SKILL_PLACE.rites.tab, SKILL_PLACE.rites.sub)}>
+              <Button variant="quiet" size="sm" onClick={() => go(SKILL_PLACE.rites.tab, SKILL_PLACE.rites.sub)}>
                 Offer it ›
               </Button>
               {skill ? (
-                <Button variant="ghost" size="sm" onClick={() => go(SKILL_PLACE[skill].tab, SKILL_PLACE[skill].sub)}>
+                <Button variant="quiet" size="sm" onClick={() => go(SKILL_PLACE[skill].tab, SKILL_PLACE[skill].sub)}>
                   Gather more ›
                 </Button>
               ) : src.cta ? (
-                <Button variant="ghost" size="sm" onClick={() => go(src.tab, src.sub)}>
+                <Button variant="quiet" size="sm" onClick={() => go(src.tab, src.sub)}>
                   {src.cta} ›
                 </Button>
               ) : (
@@ -385,9 +386,12 @@ export const BagTab: React.FC<BagTabProps> = ({
               ) : (
                 <span />
               )}
-              <Button variant={isProvision ? "gold" : "ghost"} size="sm" onClick={() => lifeActions?.setProvision(isProvision ? null : d.id)}>
-                {isProvision ? "Provisions ✓" : "Use as provisions"}
-              </Button>
+              <Toggle
+                on={isProvision}
+                onChange={(on) => lifeActions?.setProvision(on ? d.id : null)}
+                label="Hunting food"
+                className="rounded-md border border-ink/12 px-3"
+              />
             </div>
             <p className="mt-2 text-[11.5px] text-ink-3">Comes from: Cooking (Spirit Kitchen). Sells for {d.sellPrice} stones.</p>
           </>
@@ -406,7 +410,7 @@ export const BagTab: React.FC<BagTabProps> = ({
               <Button variant="jade" size="sm" disabled={equipped} onClick={() => lifeActions?.equipTool(t.id)}>
                 {equipped ? "Equipped" : "Equip"}
               </Button>
-              <Button variant="ghost" size="sm" onClick={() => go(SKILL_PLACE[t.skill].tab, SKILL_PLACE[t.skill].sub)}>
+              <Button variant="quiet" size="sm" onClick={() => go(SKILL_PLACE[t.skill].tab, SKILL_PLACE[t.skill].sub)}>
                 {SKILL_DEFS[t.skill].name} ›
               </Button>
             </div>
@@ -518,7 +522,7 @@ export const BagTab: React.FC<BagTabProps> = ({
                       ) : undefined
                     }
                   />
-                  <span className="mt-1 line-clamp-3 text-[10.5px] font-medium leading-tight text-ink-2">{it.name}</span>
+                  <span className="mt-1 line-clamp-3 text-[11px] font-medium leading-tight text-ink-2">{it.name}</span>
                 </button>
               </li>
             );
@@ -587,7 +591,7 @@ const ReforgePanel: React.FC<{ game: GameState; g: GearInstance; onReforge: (uid
           <Button variant="ghost" size="sm" block disabled={!canAfford(game, reroll)} onClick={() => onReforge(g.uid, "reroll")}>
             <span className="flex w-full flex-col items-center leading-tight">
               <span>New bonus stats</span>
-              <span className="text-[10.5px] font-normal text-ink-3">{costText(reroll)}</span>
+              <span className="text-[11px] font-normal text-ink-3">{costText(reroll)}</span>
             </span>
           </Button>
         )}
@@ -595,7 +599,7 @@ const ReforgePanel: React.FC<{ game: GameState; g: GearInstance; onReforge: (uid
           <Button variant="gold" size="sm" block fx="shimmer" disabled={!canAfford(game, up)} onClick={() => onReforge(g.uid, "upgrade")}>
             <span className="flex w-full flex-col items-center leading-tight">
               <span>Raise to {to}</span>
-              <span className="text-[10.5px] font-normal opacity-80">{costText(up)}</span>
+              <span className="text-[11px] font-normal opacity-80">{costText(up)}</span>
             </span>
           </Button>
         )}

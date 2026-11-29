@@ -33,7 +33,7 @@ const Grid: React.FC<{ title: string; entries: Entry[]; found: Set<string> }> = 
               ) : (
                 <span className="grid aspect-square w-full place-items-center rounded-lg border border-dashed border-ink-2/35 font-seal text-[22px] text-ink-3">?</span>
               )}
-              <span className={cx("mt-1 block truncate text-[10.5px] leading-tight", ok ? "font-medium text-ink-2" : "text-ink-3")}>
+              <span className={cx("mt-1 block truncate text-[11px] leading-tight", ok ? "font-medium text-ink-2" : "text-ink-3")}>
                 {ok ? e.name : "Unknown"}
               </span>
             </li>

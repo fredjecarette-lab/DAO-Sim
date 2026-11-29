@@ -172,7 +172,7 @@ export const InfoRow: React.FC<{ label: string; tone?: string; children: React.R
   children,
 }) => (
   <div className="py-2 text-[12.5px] leading-relaxed text-ink-2">
-    <div className={cx("mb-0.5 text-[10.5px] font-bold uppercase tracking-[0.08em]", tone)}>{label}</div>
+    <div className={cx("mb-0.5 text-[11px] font-bold uppercase tracking-[0.08em]", tone)}>{label}</div>
     {children}
   </div>
 );
@@ -245,7 +245,7 @@ export const PulseEventView: React.FC<{
                     second ? "rounded-tr-sm border-gold/35 bg-[#f6f3eb]" : "rounded-tl-sm border-ink/12 bg-paper-4"
                   )}
                 >
-                  <div className="flex items-center justify-between gap-2 text-[10.5px] font-bold text-gold">
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-bold text-gold">
                     <span className="truncate">{line.speakerName}</span>
                     {line.emotion && <span className="shrink-0 font-semibold text-[#593b8b]">{line.emotion}</span>}
                   </div>
@@ -304,7 +304,7 @@ export const PulseEventView: React.FC<{
         <>
           {scene}
           <div className="mt-3 space-y-1.5">
-            <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-vermilion">Step in</p>
+            <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-vermilion">Step in</p>
             {ev.choices.map((ch, i) => {
               const gain = showChoiceEffects ? pulseGain(ch) : "";
               return (
@@ -358,7 +358,7 @@ export const GiftTile: React.FC<{
           edgeColor={loved ? "var(--vermilion)" : liked ? "var(--jade)" : undefined}
         />
         {count === 1 && (
-          <span className="absolute bottom-0.5 right-0.5 rounded bg-paper-2/90 px-1 text-[10.5px] font-bold leading-tight tabular-nums text-ink">
+          <span className="absolute bottom-0.5 right-0.5 rounded bg-paper-2/90 px-1 text-[11px] font-bold leading-tight tabular-nums text-ink">
             1
           </span>
         )}
@@ -366,7 +366,7 @@ export const GiftTile: React.FC<{
       <span className="w-full truncate text-[11px] font-semibold leading-tight text-ink">{name}</span>
       <span
         className={cx(
-          "text-[10px] font-bold leading-none",
+          "text-[11px] font-bold leading-none",
           loved ? "text-vermilion" : liked ? "text-jade" : "text-ink-3"
         )}
       >

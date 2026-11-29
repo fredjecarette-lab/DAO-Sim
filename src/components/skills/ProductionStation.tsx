@@ -6,7 +6,7 @@ import { formatNum } from "../../utils/formatNum";
 import { zoneUnlocked } from "../../game/martialEngine";
 import { scrollToWork } from "../../utils/scrollToWork";
 import React, { useState } from "react";
-import type { CropKey, GameState, PillKey, ResourceKey, ScrollKey } from "../../types/game";
+import type { CropKey, EquipPos, GameState, PillKey, ResourceKey, ScrollKey } from "../../types/game";
 import { CROPS } from "../../data/gameData";
 import type { ConsumableEffect } from "../../types/skills";
 import { JobStation, stationBatchMax, stationCapacity, stationFull } from "../../data/timedActions";
@@ -19,9 +19,9 @@ import { JobProgressCard } from "../JobProgressCard";
 import { CraftStage, SCENE_STATIONS } from "./CraftStage";
 import { AlchemyPanel } from "../sect/AlchemyPanel";
 import { ForgePanel, ScrollsPanel } from "../CraftingAndGatheringView";
-import { NeedChip, LockNote } from "../sect/SectParts";
+import { NeedChip, LockNote, ClampText, LaterFold, SkillLink, splitSoon } from "../sect/SectParts";
 import { Button, ItemIcon, Panel, ScrollHeader, Stagger, cx } from "../ui";
-import { BatchPicker, MetaLine, SkillXpStrip, fmtSec } from "./skillUi";
+import { BatchPicker, MetaLine, fmtSec } from "./skillUi";
 
 export interface ProductionStationProps {
   game: GameState;
@@ -37,17 +37,27 @@ export interface ProductionStationProps {
   onOpenUpgrades?: () => void;
   /** Your portrait, at work in the crafting scene. */
   heroPortrait?: string;
+  /** Wear a piece of gear (the Forge's "New gear · Equip"); without it the row links to Character › Hero. */
+  onEquipGear?: (slot: EquipPos, uid: string) => void;
   /** On a skill page: "top" is the running job and its scene (shown above the tabs, under the level),
    *  "body" everything else. Left out (the Sect screens), both, as before. */
   part?: "top" | "body";
 }
 
-const IDLE_HINT: Partial<Record<JobStation, string>> = {
-  alchemy: "Brew a pill below. It finishes while you're away.",
-  forge: "Choose a blueprint or tool below. It finishes while you're away.",
-  scribe: "Scribe a talisman below. It finishes while you're away.",
-  cooking: "Cook a dish below. It finishes while you're away.",
-  tempering: "Start a tempering session below. It finishes while you're away.",
+/** How each station's goods work, in its ⓘ (with how orders work). */
+const STATION_INFO: Partial<Record<JobStation, string>> = {
+  cooking: "Eat a dish for a timed buff (one dish buff at a time), or set it as Provisions: eaten automatically in battle when health drops low.",
+  tempering: "Each level gives +0.6% power, +1% battle health and shorter injuries. Lv.20/40/60/80/99 each open a meridian (+1 rank).",
+  scribe: "Combat talismans work mid-battle; utility talismans and companion manuals are used from here.",
+};
+
+/** What each station's hands are called in its status ("Cauldron · idle · 0/5"). */
+const STATION_NOUN: Partial<Record<JobStation, string>> = {
+  alchemy: "Cauldron",
+  forge: "Anvil",
+  scribe: "Desk",
+  cooking: "Stove",
+  tempering: "Chamber",
 };
 
 export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
@@ -65,31 +75,48 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
   const commissions = getActiveBondCommissions(game, props.playerPower);
   const commissionsFor = (cat: string) => commissions.filter((c) => c.category === cat);
 
-  const jobCard = (
+  // The running job and its scene; an idle station shows only a status in its list's header (no card).
+  const jobCard = jobs[0] ? (
     <div data-work-top="">
       <JobProgressCard
         station={station}
-        job={jobs[0] ?? null}
+        job={jobs[0]}
         queued={jobs.slice(1)}
         capacity={capacity}
-        idleHint={IDLE_HINT[station] ?? ""}
+        idleHint=""
         onFocus={onFocusJob}
         onCancel={actions.cancelJob}
-        scene={jobs[0] && SCENE_STATIONS.includes(station) ? <CraftStage game={game} job={jobs[0]} heroPortrait={props.heroPortrait} /> : undefined}
+        scene={SCENE_STATIONS.includes(station) ? <CraftStage game={game} job={jobs[0]} heroPortrait={props.heroPortrait} /> : undefined}
       />
     </div>
-  );
+  ) : null;
   if (props.part === "top") return jobCard;
+
+  const noun = STATION_NOUN[station] ?? "Station";
+  const status = (
+    <span className={cx("font-semibold", jobs.length ? "text-jade" : "text-ink-3")}>
+      {jobs.length ? `${noun} · ${jobs.length}/${capacity}` : `${noun} · idle · 0/${capacity}`}
+    </span>
+  );
+  const toolbar = (
+    <BatchPicker
+      value={count}
+      max={max}
+      onChange={setBatch}
+      info={
+        <>
+          {STATION_INFO[station] && <span className="mb-1 block">{STATION_INFO[station]}</span>}
+          Up to {max} per order; a higher hall makes more. It runs while you are away. Materials are paid up front; cancelling refunds
+          what isn’t made yet.
+          {station === "scribe" && ` The Workshop saves the ink ${(game.buildings.talisman_pavilion ?? 0) * 5}% of the time (5% a level).`}
+        </>
+      }
+    />
+  );
 
   return (
     <div className="space-y-4">
       {props.part !== "body" && jobCard}
-      <Panel padding="sm">
-        <BatchPicker value={count} max={max} onChange={setBatch} />
-        <p className="mt-0.5 px-0.5 text-[11.5px] leading-snug text-ink-3">
-          Up to {max} per order; a higher hall makes more. Materials are paid up front; cancelling refunds what isn’t made yet.
-        </p>
-      </Panel>
 
       {station === "alchemy" && (
         <AlchemyPanel
@@ -100,6 +127,9 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
           skillLevel={skillLevel(game, "alchemy")}
           busy={busy}
           commissions={commissionsFor("alchemy")}
+          xp={game.skillXp.alchemy ?? 0}
+          status={status}
+          toolbar={toolbar}
           onBrewPill={(k) => craft(k)}
           onConsumePill={props.onConsumePill}
           onDeliver={props.onDeliverCommission}
@@ -118,6 +148,11 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
           commissions={commissionsFor("forge")}
           onFulfillCommission={props.onDeliverCommission}
           onForgeItem={(id) => craft(id)}
+          status={status}
+          toolbar={toolbar}
+          gear={game.inventoryGear}
+          wornGear={game.protagonistGear}
+          onEquipGear={props.onEquipGear}
           onManageGear={props.onManageGear}
           onUpgradeForgeHouse={props.onOpenUpgrades ?? (() => undefined)}
           openLines={ZONES.map((_, zi) => zi).filter((zi) => zoneUnlocked(game, zi))}
@@ -136,11 +171,13 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
           commissions={commissionsFor("scrolls")}
           onFulfillCommission={props.onDeliverCommission}
           onScribeScroll={(k) => craft(k)}
+          status={status}
+          toolbar={toolbar}
           onUseUtilityScroll={props.onUseUtilityScroll}
         />
       )}
-      {station === "cooking" && <CookingList game={game} busy={busy} onCook={craft} actions={actions} />}
-      {station === "tempering" && <TemperingList game={game} busy={busy} onStart={craft} />}
+      {station === "cooking" && <CookingList game={game} busy={busy} onCook={craft} actions={actions} status={status} toolbar={toolbar} />}
+      {station === "tempering" && <TemperingList game={game} busy={busy} onStart={craft} status={status} toolbar={toolbar} />}
     </div>
   );
 };
@@ -196,110 +233,118 @@ const effectText = (e?: ConsumableEffect) => {
   return `${parts.join(", ")} for ${e.buff.minutes} min`;
 };
 
-const CookingList: React.FC<{ game: GameState; busy: boolean; onCook: (id: string) => void; actions: LifeSkillActions }> = ({
-  game,
-  busy,
-  onCook,
-  actions,
-}) => {
+const CookingList: React.FC<{
+  game: GameState;
+  busy: boolean;
+  onCook: (id: string) => void;
+  actions: LifeSkillActions;
+  status?: React.ReactNode;
+  toolbar?: React.ReactNode;
+}> = ({ game, busy, onCook, actions, status, toolbar }) => {
   const lvl = skillLevel(game, "cooking");
   const provision = game.lifeSkills.provisionDishId;
+  const { now, later } = splitSoon(DISHES, (d) => lvl >= d.reqLevel);
+  const row = (d: (typeof DISHES)[number]) => {
+    const owned = game.lifeSkills.dishes[d.id] ?? 0;
+    const unlocked = lvl >= d.reqLevel;
+    const plan = planCraft(game, "cooking", d.id);
+    const ok = unlocked && !busy && canPay(game, d.materials, 0, d.herbs);
+    const isProvision = provision === d.id;
+    return (
+      <li key={d.id} className="py-3 last:pb-0">
+        <div className={cx("flex items-start gap-3", !unlocked && "opacity-70")}>
+          <ItemIcon kind="dish" itemKey={d.id} size={50} />
+          <div className="min-w-0 flex-1">
+            <div className="flex items-baseline gap-2">
+              <span className="min-w-0 truncate text-[14px] font-bold leading-tight text-ink">{d.name}</span>
+              <span className="shrink-0 text-[11.5px] tabular-nums text-ink-3">×{formatNum(owned)}</span>
+            </div>
+            <MetaLine parts={[`Heals ${Math.round(d.heal * 100)}%`, fmtSec(plan?.unitMs ?? dishDurationSec(d) * 1000), `+${plan?.xp ?? 0} XP`]} />
+            {d.effect && <p className="text-[11.5px] font-medium text-jade">{effectText(d.effect)}</p>}
+            <ClampText>{d.desc}</ClampText>
+          </div>
+        </div>
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          <Inputs game={game} materials={d.materials} herbs={d.herbs} />
+          {owned > 0 && d.effect && (
+            <Button variant="jade" size="sm" onClick={() => actions.eatDish(d.id)}>
+              Eat
+            </Button>
+          )}
+          {owned > 0 && (
+            <Button variant={isProvision ? "jade" : "ghost"} size="sm" onClick={() => actions.setProvision(isProvision ? null : d.id)}>
+              {isProvision ? "Provisions ✓" : "Provisions"}
+            </Button>
+          )}
+          {unlocked ? (
+            <Button variant={ok ? "primary" : "ghost"} size="sm" disabled={!ok} onClick={() => onCook(d.id)} data-tutorial={`cook-${d.id}`}>
+              {busy ? "Queue full" : "Cook"}
+            </Button>
+          ) : (
+            <LockNote>Cooking Lv.{d.reqLevel}</LockNote>
+          )}
+        </div>
+      </li>
+    );
+  };
   return (
     <Panel>
-      <ScrollHeader title="Spirit Dishes" meta={`Kitchen Lv.${game.buildings.spirit_kitchen ?? 0}`} />
-      <SkillXpStrip xp={game.skillXp.cooking ?? 0} label="Cooking" />
-      <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
-        Eat a dish for a timed buff (one dish buff at a time), or set it as <b>Provisions</b>: eaten automatically in battle when health drops low.
-      </p>
+      <ScrollHeader title="Spirit Dishes" meta={status} right={<SkillLink skill="cooking" xp={game.skillXp.cooking ?? 0} />} />
+      {toolbar}
       <Stagger as="ul" className="mt-1 divide-y divide-[color:var(--hairline)]">
-        {DISHES.map((d) => {
-          const owned = game.lifeSkills.dishes[d.id] ?? 0;
-          const unlocked = lvl >= d.reqLevel;
-          const plan = planCraft(game, "cooking", d.id);
-          const ok = unlocked && !busy && canPay(game, d.materials, 0, d.herbs);
-          const isProvision = provision === d.id;
-          return (
-            <li key={d.id} className="py-3 last:pb-0">
-              <div className={cx("flex items-start gap-3", !unlocked && "opacity-70")}>
-                <ItemIcon kind="dish" itemKey={d.id} size={50} />
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-baseline gap-2">
-                    <span className="min-w-0 truncate text-[14px] font-bold leading-tight text-ink">{d.name}</span>
-                    <span className="shrink-0 text-[11.5px] tabular-nums text-ink-3">×{formatNum(owned)}</span>
-                  </div>
-                  <MetaLine parts={[`Heals ${Math.round(d.heal * 100)}%`, fmtSec(plan?.unitMs ?? dishDurationSec(d) * 1000), `+${plan?.xp ?? 0} XP`]} />
-                  {d.effect && <p className="text-[11.5px] font-medium text-jade">{effectText(d.effect)}</p>}
-                  <p className="text-[11.5px] leading-snug text-ink-3">{d.desc}</p>
-                </div>
-              </div>
-              <div className="mt-2 flex flex-wrap items-center gap-2">
-                <Inputs game={game} materials={d.materials} herbs={d.herbs} />
-                {owned > 0 && d.effect && (
-                  <Button variant="jade" size="sm" onClick={() => actions.eatDish(d.id)}>
-                    Eat
-                  </Button>
-                )}
-                {owned > 0 && (
-                  <Button variant={isProvision ? "gold" : "ghost"} size="sm" onClick={() => actions.setProvision(isProvision ? null : d.id)}>
-                    {isProvision ? "Provisions ✓" : "Provisions"}
-                  </Button>
-                )}
-                {unlocked ? (
-                  <Button variant={ok ? "primary" : "ghost"} size="sm" disabled={!ok} onClick={() => onCook(d.id)} data-tutorial={`cook-${d.id}`}>
-                    {busy ? "Queue full" : "Cook"}
-                  </Button>
-                ) : (
-                  <LockNote>Cooking Lv.{d.reqLevel}</LockNote>
-                )}
-              </div>
-            </li>
-          );
-        })}
+        {now.map(row)}
       </Stagger>
+      <LaterFold items={later} render={row} />
     </Panel>
   );
 };
 
-const TemperingList: React.FC<{ game: GameState; busy: boolean; onStart: (id: string) => void }> = ({ game, busy, onStart }) => {
+const TemperingList: React.FC<{
+  game: GameState;
+  busy: boolean;
+  onStart: (id: string) => void;
+  status?: React.ReactNode;
+  toolbar?: React.ReactNode;
+}> = ({ game, busy, onStart, status, toolbar }) => {
   const lvl = skillLevel(game, "tempering");
+  const { now, later } = splitSoon(TEMPERING_SESSIONS, (d) => lvl >= d.reqLevel);
+  const row = (d: (typeof TEMPERING_SESSIONS)[number]) => {
+    const unlocked = lvl >= d.reqLevel;
+    const plan = planCraft(game, "tempering", d.id);
+    const ok = unlocked && !busy && canPay(game, d.materials, d.stones);
+    return (
+      <li key={d.id} className="py-3 last:pb-0">
+        <div className={cx("flex items-start gap-3", !unlocked && "opacity-70")}>
+          <span className="grid h-[50px] w-[50px] shrink-0 place-items-center rounded-lg border border-ink-2/25 bg-[radial-gradient(circle_at_50%_40%,var(--paper-2),var(--paper-3))] font-seal text-[24px] text-vermilion">
+            煉
+          </span>
+          <div className="min-w-0 flex-1">
+            <div className="truncate text-[14px] font-bold leading-tight text-ink">{d.name}</div>
+            <MetaLine parts={[`Lv.${d.reqLevel}`, fmtSec(plan?.unitMs ?? temperingDurationSec(d) * 1000), `+${plan?.xp ?? 0} XP`]} />
+            <ClampText>{d.desc}</ClampText>
+          </div>
+        </div>
+        <div className="mt-2 flex items-center gap-2">
+          <Inputs game={game} materials={d.materials} stones={d.stones} />
+          {unlocked ? (
+            <Button variant={ok ? "primary" : "ghost"} size="sm" disabled={!ok} onClick={() => onStart(d.id)}>
+              {busy ? "Queue full" : "Temper"}
+            </Button>
+          ) : (
+            <LockNote>Tempering Lv.{d.reqLevel}</LockNote>
+          )}
+        </div>
+      </li>
+    );
+  };
   return (
     <Panel>
-      <ScrollHeader title="Tempering Sessions" meta={`Arena Lv.${game.buildings.martial_arena ?? 0}`} />
-      <SkillXpStrip xp={game.skillXp.tempering ?? 0} label="Body Tempering" />
-      <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
-        Each level gives +0.6% power, +1% battle health and shorter injuries. Lv.20/40/60/80/99 each open a meridian (+1 rank).
-      </p>
+      <ScrollHeader title="Tempering Sessions" meta={status} right={<SkillLink skill="tempering" xp={game.skillXp.tempering ?? 0} />} />
+      {toolbar}
       <Stagger as="ul" className="mt-1 divide-y divide-[color:var(--hairline)]">
-        {TEMPERING_SESSIONS.map((d) => {
-          const unlocked = lvl >= d.reqLevel;
-          const plan = planCraft(game, "tempering", d.id);
-          const ok = unlocked && !busy && canPay(game, d.materials, d.stones);
-          return (
-            <li key={d.id} className="py-3 last:pb-0">
-              <div className={cx("flex items-start gap-3", !unlocked && "opacity-70")}>
-                <span className="grid h-[50px] w-[50px] shrink-0 place-items-center rounded-lg border border-ink-2/25 bg-[radial-gradient(circle_at_50%_40%,var(--paper-2),var(--paper-3))] font-seal text-[24px] text-vermilion">
-                  煉
-                </span>
-                <div className="min-w-0 flex-1">
-                  <div className="truncate text-[14px] font-bold leading-tight text-ink">{d.name}</div>
-                  <MetaLine parts={[`Lv.${d.reqLevel}`, fmtSec(plan?.unitMs ?? temperingDurationSec(d) * 1000), `+${plan?.xp ?? 0} XP`]} />
-                  <p className="text-[11.5px] leading-snug text-ink-3">{d.desc}</p>
-                </div>
-              </div>
-              <div className="mt-2 flex items-center gap-2">
-                <Inputs game={game} materials={d.materials} stones={d.stones} />
-                {unlocked ? (
-                  <Button variant={ok ? "primary" : "ghost"} size="sm" disabled={!ok} onClick={() => onStart(d.id)}>
-                    {busy ? "Queue full" : "Temper"}
-                  </Button>
-                ) : (
-                  <LockNote>Tempering Lv.{d.reqLevel}</LockNote>
-                )}
-              </div>
-            </li>
-          );
-        })}
+        {now.map(row)}
       </Stagger>
+      <LaterFold items={later} render={row} />
     </Panel>
   );
 };

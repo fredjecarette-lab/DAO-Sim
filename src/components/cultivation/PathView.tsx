@@ -279,7 +279,7 @@ const StageTrack: React.FC<{ realmIndex: number }> = ({ realmIndex }) => {
             />
             <span
               className={cx(
-                "truncate text-[10.5px] font-semibold",
+                "truncate text-[11px] font-semibold",
                 i === st.index ? "text-gold" : i < st.index ? "text-jade" : "text-ink-3"
               )}
               aria-current={i === st.index ? "step" : undefined}

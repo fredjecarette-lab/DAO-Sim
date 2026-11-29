@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Flame, Castle, Users, Hammer, Swords, ChevronDown } from "lucide-react";
-import { Button, InkIcon, RibbonTabs, Seal, Stagger, cx } from "./ui";
+import { RibbonTabs, Seal, Stagger, cx } from "./ui";
 import { HANDBOOK, type HandbookChapter } from "../data/handbook";
 import { ParchmentDialog } from "./cultivate/ParchmentDialog";
 import { DaoImg } from "./DaoImg";
@@ -8,8 +8,6 @@ import { DaoImg } from "./DaoImg";
 interface GameplayGuideModalProps {
   isOpen: boolean;
   onClose: () => void;
-  /** Restarts the interactive story-themed tutorial. */
-  onReplayTutorial?: () => void;
 }
 
 const FLOW_STEPS = [
@@ -158,7 +156,7 @@ const HandbookChapterRow: React.FC<{ chapter: HandbookChapter; open: boolean; on
   </li>
 );
 
-export const GameplayGuideModal: React.FC<GameplayGuideModalProps> = ({ isOpen, onClose, onReplayTutorial }) => {
+export const GameplayGuideModal: React.FC<GameplayGuideModalProps> = ({ isOpen, onClose }) => {
   const [tab, setTab] = useState<GuideTab>("overview");
   const [openChapter, setOpenChapter] = useState<string | null>("start");
   return (
@@ -178,18 +176,6 @@ export const GameplayGuideModal: React.FC<GameplayGuideModalProps> = ({ isOpen, 
           fallback={<div className="ink-mountains h-full w-full opacity-30" />}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#16171c]/70 to-transparent" />
-      </div>
-    }
-    footer={
-      <div className={onReplayTutorial ? "grid grid-cols-2 gap-2.5" : ""}>
-        {onReplayTutorial && (
-          <Button variant="ghost" size="md" onClick={onReplayTutorial} icon={<InkIcon name="replay" size={18} />}>
-            Replay tutorial
-          </Button>
-        )}
-        <Button variant="primary" size="md" block onClick={onClose}>
-          Got it
-        </Button>
       </div>
     }
   >
@@ -220,7 +206,7 @@ export const GameplayGuideModal: React.FC<GameplayGuideModalProps> = ({ isOpen, 
               </span>
             </div>
             <div className="min-w-0">
-              <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-gold">{item.step}</p>
+              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-gold">{item.step}</p>
               <h3 className="font-heading text-[14.5px] font-bold leading-snug text-ink">{item.title}</h3>
               <p className="mt-0.5 text-[12.5px] leading-relaxed text-ink-2">{item.desc}</p>
             </div>

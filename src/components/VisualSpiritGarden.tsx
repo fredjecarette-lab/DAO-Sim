@@ -359,6 +359,11 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
   const unwateredCount = plots.filter((p) => p.crop && now < p.endTime && !p.watered).length;
   // Tutorial spotlight: only the first empty plot.
   const firstEmptyPlot = plots.findIndex((p, i) => !p.crop && plotOpen(i, herbTerraceLevel));
+  // Plant all: the chosen seed in every empty open plot, as far as the seeds go (each is one plot tap).
+  const emptyPlots = plots.map((p, i) => (!p.crop && plotOpen(i, herbTerraceLevel) ? i : -1)).filter((i) => i >= 0);
+  const seedOpen = farmingLevel >= CROPS[selectedSeed].reqLevel;
+  const plantable = seedOpen ? Math.min(emptyPlots.length, Math.max(0, Math.floor(seeds[selectedSeed] ?? 0))) : 0;
+  const plantAll = () => emptyPlots.slice(0, plantable).forEach((i) => onTapPlot(i));
 
   if (section === "seeds") {
     return (
@@ -420,8 +425,8 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
       <ScrollHeader title="Herb terraces" meta={`Lv.${herbTerraceLevel} · ${Math.round(100 / growTimeMult)}% speed`} />
       <GardenStage className="mb-2.5" plots={plots} herbs={herbs} terraceLevel={herbTerraceLevel} growTimeMult={growTimeMult} heroPortrait={heroPortrait} figure={tenderFigure} />
 
-      {/* Main actions: tend and harvest */}
-      <div className="grid grid-cols-2 gap-2">
+      {/* Main actions: tend, harvest and plant the empty plots */}
+      <div className="grid grid-cols-3 gap-2">
         <Button
           variant={unwateredCount > 0 ? "jade" : "ghost"}
           disabled={unwateredCount === 0}
@@ -432,6 +437,15 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
         </Button>
         <Button fx={readyCount > 0 ? "shimmer" : undefined} variant={readyCount > 0 ? "gold" : "ghost"} disabled={readyCount === 0} onClick={onHarvestAll}>
           Harvest{readyCount > 0 ? ` · ${readyCount}` : ""}
+        </Button>
+        <Button
+          variant={plantable > 0 ? "primary" : "ghost"}
+          disabled={plantable === 0}
+          onClick={plantAll}
+          aria-label={`Plant ${CROPS[selectedSeed].name} in every empty plot`}
+          title={emptyPlots.length > 0 && plantable === 0 ? `No ${CROPS[selectedSeed].name} seeds left` : undefined}
+        >
+          Plant{plantable > 0 ? ` · ${plantable}` : ""}
         </Button>
       </div>
 
@@ -469,7 +483,7 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
                 <span className={cx("block truncate text-[12px] font-semibold", active ? "text-jade" : "text-ink")}>
                   {shortCropName(key)}
                 </span>
-                <span className="block whitespace-nowrap text-[10.5px] tabular-nums text-ink-3">
+                <span className="block whitespace-nowrap text-[11px] tabular-nums text-ink-3">
                   {unlocked ? `${owned} seed${owned === 1 ? "" : "s"}` : `Lv.${crop.reqLevel}`}
                 </span>
               </span>
@@ -499,7 +513,7 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
                 className="relative flex min-h-[116px] flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-[#d6c3a0]/40 bg-[#3b3226]/55 p-1.5 text-center"
               >
                 <Seal glyph="荒" tone="ink" size={26} />
-                <span className="text-[10.5px] font-semibold leading-tight text-[#f1eee6]/80">
+                <span className="text-[11px] font-semibold leading-tight text-[#f1eee6]/80">
                   Overgrown
                   <br />
                   Herb Terrace Lv.{plotUnlockTerrace(index)}
@@ -528,7 +542,7 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
                   : "border-dashed border-[#d6c3a0]/70"
               )}
             >
-              <span className="flex items-center justify-between gap-1 text-[10px] font-semibold text-[#f1eee6]/85">
+              <span className="flex items-center justify-between gap-1 text-[11px] font-semibold text-[#f1eee6]/85">
                 <span className="tabular-nums">
                   {index + 1}
                   {soilLv > 0 ? ` · S${soilLv}` : ""}
@@ -554,7 +568,7 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
               )}
               <span
                 className={cx(
-                  "block truncate rounded-[4px] px-1 py-0.5 text-center text-[10.5px] font-bold leading-tight",
+                  "block truncate rounded-[4px] px-1 py-0.5 text-center text-[11px] font-bold leading-tight",
                   ready ? "bg-gold text-[#fffcf6]" : "bg-paper-4/92 text-ink"
                 )}
               >
@@ -622,7 +636,7 @@ function PlotStatusList({
               <span className="shrink-0 text-[11px] tabular-nums text-ink-3">Soil {plot.level ?? 0}</span>
               {grade && (
                 <span
-                  className="shrink-0 rounded-[3px] px-1.5 py-0.5 text-[10.5px] font-bold text-white"
+                  className="shrink-0 rounded-[3px] px-1.5 py-0.5 text-[11px] font-bold text-white"
                   style={{ background: grade.color }}
                 >
                   {grade.grade}

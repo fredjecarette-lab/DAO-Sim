@@ -1,4 +1,6 @@
 import { formatQi } from "../cultivation/format";
+import { Segmented } from "../ui/Segmented";
+import { About } from "../world/parts";
 import { fameStanding } from "../../data/fameRanks";
 import React, { useState } from "react";
 import { TOOL_KIND, getTool, type ToolSkill } from "../../data/skills/tools";
@@ -116,18 +118,18 @@ export const HeroTab: React.FC<HeroTabProps> = ({
           <>
             <ItemIcon kind="gear" itemKey={slot} artKey={item.recipeId} glyph={SLOT_GLYPH[slot]} size={54} className="rounded-md border-0" />
             {item.temperLevel > 0 && (
-              <span className="absolute right-1 top-1 rounded bg-ink/75 px-1 text-[10px] font-bold tabular-nums text-paper-2">
+              <span className="absolute right-1 top-1 rounded bg-ink/75 px-1 text-[11px] font-bold tabular-nums text-paper-2">
                 +{item.temperLevel}
               </span>
             )}
-            <span className={cx("mt-0.5 w-full truncate text-[10px] font-semibold", offStyle ? "text-vermilion" : "text-ink-2")}>
+            <span className={cx("mt-0.5 w-full truncate text-[11px] font-semibold", offStyle ? "text-vermilion" : "text-ink-2")}>
               {offStyle ? "Other style" : posLabel(pos)}
             </span>
           </>
         ) : (
           <>
             <span className="font-seal text-[22px] leading-none text-ink-3">{SLOT_GLYPH[slot]}</span>
-            <span className="mt-1 text-[10px] font-semibold text-ink-3">+ {posLabel(pos)}</span>
+            <span className="mt-1 text-[11px] font-semibold text-ink-3">+ {posLabel(pos)}</span>
             {hasSpare && <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-vermilion" aria-hidden="true" />}
           </>
         )}
@@ -171,23 +173,13 @@ export const HeroTab: React.FC<HeroTabProps> = ({
         </div>
 
         {onSetStyle && (
-          <div className="mt-3 grid grid-cols-3 gap-1.5" role="radiogroup" aria-label="Loadout">
-            {(["blade", "flyingsword", "spellcraft"] as CombatStyle[]).map((st) => (
-              <button
-                key={st}
-                type="button"
-                role="radio"
-                aria-checked={style === st}
-                onClick={() => onSetStyle(st)}
-                className={cx(
-                  "pressable min-h-[40px] rounded-md border text-[12px] font-bold",
-                  style === st ? "border-gold bg-paper-4 text-ink shadow-[0_0_0_1px_var(--gold)]" : "border-ink/15 text-ink-3"
-                )}
-              >
-                {STYLE_NAME[st]}
-              </button>
-            ))}
-          </div>
+          <Segmented<CombatStyle>
+            className="mt-3"
+            label="Loadout"
+            value={style}
+            onChange={onSetStyle}
+            options={(["blade", "flyingsword", "spellcraft"] as CombatStyle[]).map((st) => ({ id: st, label: STYLE_NAME[st] }))}
+          />
         )}
 
         <div className="mt-2.5 grid grid-cols-4 gap-2">{HERO_POSITIONS.map(slotButton)}</div>
@@ -197,7 +189,7 @@ export const HeroTab: React.FC<HeroTabProps> = ({
           </p>
         )}
         {onAutoEquip && (
-          <Button variant="gold" size="sm" block className="mt-2.5" onClick={onAutoEquip}>
+          <Button variant="jade" size="sm" block className="mt-2.5" onClick={onAutoEquip}>
             Auto-equip strongest for {STYLE_NAME[style]}
           </Button>
         )}
@@ -221,7 +213,7 @@ export const HeroTab: React.FC<HeroTabProps> = ({
                 title={`No ${posLabel(openSlot).toLowerCase()} yet`}
                 body="Forge gear at the Artifact Forge, or win it on the hunting grounds (World › Hunt)."
                 action={
-                  <Button variant="gold" size="sm" onClick={onGoForge}>
+                  <Button variant="quiet" size="sm" onClick={onGoForge}>
                     Go to the Forge ›
                   </Button>
                 }
@@ -359,10 +351,12 @@ export const HeroTab: React.FC<HeroTabProps> = ({
             </ul>
           );
         })()}
-        <p className="mt-2 text-[11.5px] leading-relaxed text-ink-3">
-          Renown grows with heroic deeds, Dread with ruthless raids, Influence with sect diplomacy. Standings at 200, 500
-          and 1,000 Renown or Dread bring lasting bonuses; Influence buys court favours on campaign.
-        </p>
+        <About label="How it works" className="-mb-1">
+          <p>
+            Renown grows with heroic deeds, Dread with ruthless raids, Influence with sect diplomacy. Standings at 200, 500
+            and 1,000 Renown or Dread bring lasting bonuses; Influence buys court favours on campaign.
+          </p>
+        </About>
       </Panel>
     </div>
   );

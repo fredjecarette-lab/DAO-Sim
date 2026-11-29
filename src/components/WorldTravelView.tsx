@@ -27,7 +27,9 @@ import { travelPlan } from "../data/worldTravel";
 import { spendableLayerQi } from "../game/cultivationEngine";
 import { calculateEconomyRates } from "../data/gameData";
 import { DaoImg } from "./DaoImg";
+import { Lock } from "lucide-react";
 import {
+  BackLink,
   Button,
   EmptyState,
   FadeSwitch,
@@ -341,9 +343,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
 
   const backRow = (
     <div className="flex items-center justify-between gap-2">
-      <Button variant="quiet" size="sm" onClick={() => setInside(false)} icon={<InkIcon name="back" size={16} />} className="-ml-1 text-ink-2">
-        World map
-      </Button>
+      <BackLink label="World map" onClick={() => setInside(false)} aria-label="Back to the World map" />
       {homeButton}
     </div>
   );
@@ -505,7 +505,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
               )}
               <div className="mt-3 flex gap-2">
                 <Button
-                  variant={progress.active ? "ghost" : "jade"}
+                  variant={progress.active ? "ghost" : "primary"}
                   size="sm"
                   className="flex-1"
                   disabled={atMax}
@@ -625,65 +625,59 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
         {!activeTravel && here !== "sect" && <div className="-mt-1 px-3 pb-3">{homeButton}</div>}
       </Panel>
 
-      {/* Cities */}
-      <ScrollHeader title="Cities" meta="Merchants, blueprints & sutras" className="mb-0 mt-1" />
-      <Stagger className="space-y-4">
-        {openCities.map((city) => {
-          const isHere = here === city.id;
-          const travelingHere = activeTravel?.targetId === city.id;
-          return (
-            <div
-              key={city.id}
-              ref={(el) => {
-                cardRefs.current[city.id] = el;
-              }}
-            >
-            <Panel
-              padding="none"
-              className={cx(
-                "flex transition-shadow duration-300",
-                focusId === city.id && "shadow-[0_0_0_2px_var(--gold),0_2px_6px_rgba(20,20,30,0.14)]"
-              )}
-            >
-              <ArtThumb src={cityArt(city.id)} alt="" className="w-[88px] self-stretch rounded-none border-0 border-r" />
-              <div className="min-w-0 flex-1 p-3">
-                <div className="flex items-start gap-2">
-                  <h4 className="min-w-0 flex-1 font-heading text-[15px] font-extrabold leading-snug text-ink">{city.name}</h4>
-                  {isHere && <Tag tone="vermilion">Here</Tag>}
-                </div>
-                <p className="text-[11.5px] font-medium leading-snug text-[#8a6418]">{city.subtitle}</p>
-                <div className="mt-2">
-                  {isHere ? (
-                    <Button variant="primary" size="sm" block onClick={() => setInside(true)}>
-                      Enter city
-                    </Button>
-                  ) : travelingHere ? (
-                    <div className="flex min-h-[44px] flex-col justify-center gap-1">
-                      <div className="flex justify-between text-[11.5px] font-semibold text-[#8a6418]">
-                        <span>On the road</span>
-                        <span className="tabular-nums">{formatDuration(travelRemMs)}</span>
-                      </div>
+      {/* Cities: one line each (the map above already shows where they lie). */}
+      <ScrollHeader title="Cities" meta={`${openCities.length}/${CITIES.length} · merchants, blueprints & sutras`} className="mb-0 mt-1" />
+      <Panel padding="none">
+        <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
+          {openCities.map((city) => {
+            const isHere = here === city.id;
+            const travelingHere = activeTravel?.targetId === city.id;
+            return (
+              <li
+                key={city.id}
+                ref={(el) => {
+                  cardRefs.current[city.id] = el;
+                }}
+                className={cx(
+                  "flex items-center gap-3 px-3 py-2 transition-shadow duration-300",
+                  focusId === city.id && "shadow-[inset_0_0_0_2px_var(--gold)]"
+                )}
+              >
+                <ArtThumb src={cityArt(city.id)} alt="" className="h-10 w-10" />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-1.5">
+                    <span className="min-w-0 truncate font-heading text-[14.5px] font-bold leading-snug text-ink">{city.name}</span>
+                    {isHere && <Tag tone="vermilion">Here</Tag>}
+                  </div>
+                  {travelingHere ? (
+                    <div className="mt-1 flex items-center gap-2">
                       <TravelBar pct={travelPct} label={`Travel to ${city.name}`} />
+                      <span className="shrink-0 text-[11.5px] font-semibold tabular-nums text-[#8a6418]">{formatDuration(travelRemMs)}</span>
                     </div>
                   ) : (
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      block
-                      disabled={Boolean(activeTravel)}
-                      onClick={() => onStartTravel(city.id, "city")}
-                      className="tabular-nums"
-                    >
-                      {travelLabel(city.id)}
-                    </Button>
+                    <p className="truncate text-[11.5px] leading-snug text-[#8a6418]">{city.subtitle}</p>
                   )}
                 </div>
-              </div>
-            </Panel>
-            </div>
-          );
-        })}
-      </Stagger>
+                {isHere ? (
+                  <Button variant="primary" size="sm" onClick={() => setInside(true)} className="shrink-0">
+                    Enter
+                  </Button>
+                ) : travelingHere ? null : (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    disabled={Boolean(activeTravel)}
+                    onClick={() => onStartTravel(city.id, "city")}
+                    className="shrink-0 tabular-nums"
+                  >
+                    {travelLabel(city.id)}
+                  </Button>
+                )}
+              </li>
+            );
+          })}
+        </Stagger>
+      </Panel>
       {lockedCities.length > 0 && (
         <LockedList
           title="Uncharted cities"
@@ -697,16 +691,19 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
       )}
 
       {/* Realm outposts */}
-      <ScrollHeader title="Realm outposts" meta={`${activeOutpostCount}/${MAX_ACTIVE_OUTPOSTS} active`} className="mb-0 mt-1" />
+      <ScrollHeader
+        title="Realm outposts"
+        meta={completedRealms.length === 0 ? "none yet" : `${activeOutpostCount}/${MAX_ACTIVE_OUTPOSTS} active`}
+        className="mb-0 mt-1"
+      />
+      {completedRealms.length === 0 ? (
+        <p className="-mt-2 flex items-center gap-1.5 px-0.5 text-[12px] leading-snug text-ink-3">
+          <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          Win a realm campaign to open its traders and an idle outpost.
+        </p>
+      ) : (
       <Panel>
-        {completedRealms.length === 0 ? (
-          <EmptyState
-            glyph="域"
-            title="No realms yet"
-            body="Win a realm campaign to open its traders and an idle resource outpost."
-            className="py-3"
-          />
-        ) : (
+        {(
           <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
             {completedRealms.map((realm) => {
               const outpost = REALM_OUTPOSTS[realm.id];
@@ -715,7 +712,13 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
               const status = game.realmStatus?.[realm.id] ?? "allied";
               const travelingHere = activeTravel?.targetId === realm.id;
               return (
-                <li key={realm.id} className="py-3 first:pt-0 last:pb-0">
+                <li
+                  key={realm.id}
+                  ref={(el) => {
+                    cardRefs.current[realm.id] = el;
+                  }}
+                  className={cx("py-3 first:pt-0 last:pb-0 transition-shadow duration-300", focusId === realm.id && "shadow-[inset_0_0_0_2px_var(--gold)]")}
+                >
                   <div className="flex items-center gap-3">
                     {outpost ? (
                       <ItemIcon kind="resource" itemKey={outpost.primaryDrop.key} size={44} />
@@ -735,7 +738,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
                   </div>
                   <div className="mt-2 grid grid-cols-2 gap-2">
                     {isHere ? (
-                      <Button variant="primary" size="sm" onClick={() => setInside(true)}>
+                      <Button variant="ghost" size="sm" onClick={() => setInside(true)}>
                         Enter
                       </Button>
                     ) : (
@@ -749,7 +752,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
                       </Button>
                     )}
                     <Button
-                      variant={isActive ? "ghost" : "jade"}
+                      variant={isActive ? "ghost" : "primary"}
                       size="sm"
                       disabled={!isActive && activeOutpostCount >= MAX_ACTIVE_OUTPOSTS}
                       onClick={() => onToggleRealmOutpost(realm.id)}
@@ -763,6 +766,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
           </Stagger>
         )}
       </Panel>
+      )}
       <PlaceSheet
         node={selected}
         game={game}

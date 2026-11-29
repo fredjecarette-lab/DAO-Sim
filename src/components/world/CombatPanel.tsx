@@ -61,7 +61,7 @@ const SkillButton: React.FC<{
     className={cx("min-h-[52px] flex-col !gap-0 px-1.5", alert && "btn-dodge-alert anim-telegraph-pulse")}
   >
     <span className="text-[13px]">{label}</span>
-    <span className="text-[10.5px] font-medium opacity-85">{sub}</span>
+    <span className="text-[11px] font-medium opacity-85">{sub}</span>
   </Button>
 );
 
@@ -241,7 +241,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
                 className="pressable flex min-h-[44px] flex-col items-center gap-0.5 rounded-lg bg-paper-4 px-1 py-1.5 disabled:opacity-40"
               >
                 <ItemIcon kind={b.kind} itemKey={b.id} size={30} />
-                <span className="w-full truncate text-center text-[10.5px] font-semibold text-ink-2">
+                <span className="w-full truncate text-center text-[11px] font-semibold text-ink-2">
                   {b.label} <span className="tabular-nums text-ink-3">{b.count}</span>
                 </span>
               </button>

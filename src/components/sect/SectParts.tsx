@@ -1,9 +1,13 @@
 // Small shared pieces for the Sect screens (map, building screens, crafting rows).
-import React from "react";
+import React, { useState } from "react";
+import { Lock } from "lucide-react";
 import { formatNum } from "../../utils/formatNum";
 import { useGameNav } from "../shell/navContext";
 import type { CostLine } from "../../data/sectBuildings";
 import type { ActiveBondCommission } from "../../data/storyQuests";
+import type { IdleSkillId } from "../../types/game";
+import { SKILL_DEFS } from "../../data/skills/skillDefs";
+import { levelForXp } from "../../data/skills/xp";
 import { DaoImg } from "../DaoImg";
 import { Button, InkIcon, ItemIcon, Panel, ScrollHeader, Seal, Stagger, cx } from "../ui";
 import type { ItemKind } from "../ui";
@@ -37,8 +41,8 @@ export const StoneCoin: React.FC<{ size?: number }> = ({ size = 18 }) => (
 );
 
 /**
- * One recipe input: item art + have/need. Red when short. The full name is the
- * accessible label (and tooltip), so rows stay compact like Melvor's input icons.
+ * One recipe input: item art + have/need. Red when short. A missing input also shows its name (an icon and
+ * "0/2" alone could not be told apart); the full name is always the accessible label and tooltip.
  */
 export const NeedChip: React.FC<{
   kind?: ItemKind;
@@ -52,6 +56,7 @@ export const NeedChip: React.FC<{
   showName?: boolean;
 }> = ({ kind, itemKey, stones, label, have, need, showName }) => {
   const ok = have >= need;
+  const named = showName || (!ok && !stones);
   return (
     <span
       title={`${label}: ${have.toLocaleString()} / ${need.toLocaleString()}`}
@@ -66,7 +71,9 @@ export const NeedChip: React.FC<{
       ) : (
         <ItemIcon kind={kind} itemKey={itemKey} size={20} className="rounded-full" />
       )}
-      {showName && <span className="min-w-0 truncate font-medium text-ink-2">{label}</span>}
+      {named && (
+        <span className={cx("min-w-0 truncate font-medium", ok ? "text-ink-2" : "max-w-[8.5rem] text-vermilion")}>{label}</span>
+      )}
       <span className="shrink-0">
         {stones ? formatNum(need) : `${formatNum(have)}/${formatNum(need)}`}
       </span>
@@ -168,7 +175,7 @@ export const BuildFirstNotice: React.FC<{ name: string; onOpenUpgrades: () => vo
   </Panel>
 );
 
-/** Locked / requirement note shown where an action button would be. */
+/** Locked / requirement note shown where an action button would be: a lock and "Needs Forging Lv.3". */
 export const LockNote: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className }) => (
   <span
     className={cx(
@@ -176,10 +183,78 @@ export const LockNote: React.FC<{ children: React.ReactNode; className?: string 
       className
     )}
   >
-    <InkIcon name="lock" size={15} />
-    {children}
+    <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+    <span>Needs {children}</span>
   </span>
 );
+
+/** "Alchemy Lv.4 ›": a skill's level, linked to its record in Character › Life. */
+export const SkillLink: React.FC<{ skill: IdleSkillId; xp: number; className?: string }> = ({ skill, xp, className }) => {
+  const nav = useGameNav();
+  const label = `${SKILL_DEFS[skill].name} Lv.${levelForXp(xp)}`;
+  if (!nav) return <span className={cx("text-[12px] font-semibold tabular-nums text-gold", className)}>{label}</span>;
+  return (
+    <button
+      type="button"
+      onClick={() => nav.jump("character", `life:${skill}`)}
+      aria-label={`${label}: open the skill's record`}
+      className={cx("pressable inline-flex min-h-[44px] items-center text-[12px] font-semibold tabular-nums text-gold", className)}
+    >
+      {label} ›
+    </button>
+  );
+};
+
+/**
+ * Splits a recipe list: everything open now plus the next `soon` that open later stay in view; the rest
+ * fold under "Opens later (n) ›".
+ */
+export function splitSoon<T>(items: T[], isOpen: (t: T) => boolean, soon = 2): { now: T[]; later: T[] } {
+  const now: T[] = [];
+  const later: T[] = [];
+  let locked = 0;
+  items.forEach((t) => {
+    if (isOpen(t)) now.push(t);
+    else if (locked++ < soon) now.push(t);
+    else later.push(t);
+  });
+  return { now, later };
+}
+
+/** The folded tail of a recipe list: "Opens later (21) ›", tap to show the rest. */
+export function LaterFold<T>({ items, render, label = "Opens later" }: { items: T[]; render: (t: T) => React.ReactNode; label?: string }) {
+  const [open, setOpen] = useState(false);
+  if (items.length === 0) return null;
+  return (
+    <>
+      {open && <ul className="divide-y divide-[color:var(--hairline)] border-t border-[color:var(--hairline)]">{items.map(render)}</ul>}
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+        className="pressable mt-1 flex min-h-[44px] w-full items-center gap-1.5 border-t border-[color:var(--hairline)] pt-1 text-left text-[12.5px] font-semibold text-vermilion"
+      >
+        <Lock className="h-3.5 w-3.5 shrink-0 text-ink-3" aria-hidden="true" />
+        {open ? `Hide what opens later` : `${label} (${items.length}) ›`}
+      </button>
+    </>
+  );
+}
+
+/** A description kept to one line; tap to read it in full. */
+export const ClampText: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className }) => {
+  const [open, setOpen] = useState(false);
+  return (
+    <button
+      type="button"
+      aria-expanded={open}
+      onClick={() => setOpen((o) => !o)}
+      className={cx("w-full text-left text-[11.5px] leading-snug text-ink-3", open ? "block" : "line-clamp-1", className)}
+    >
+      {children}
+    </button>
+  );
+};
 
 /** Collapsed "About" text (long flavour moved out of the main flow). */
 export const AboutNote: React.FC<{ children: React.ReactNode; label?: string; className?: string }> = ({

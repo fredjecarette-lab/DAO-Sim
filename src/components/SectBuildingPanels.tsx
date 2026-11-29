@@ -32,8 +32,8 @@ import { Companion, GameState } from "../types/game";
 import { JobProgressCard } from "./JobProgressCard";
 import { DaoImg } from "./DaoImg";
 import { getAllBuildingStages, getBuildingStageIndex } from "../data/buildingIllustrations";
-import { BackLink, Button, InkIcon, Panel, ScrollHeader, Seal, StatTile, Stagger, cx } from "./ui";
-import { AboutNote, BuildFirstNotice, CostChipRow, LockNote, SubHeading } from "./sect/SectParts";
+import { BackLink, Button, InkIcon, Panel, ScrollHeader, Seal, Sheet, StatTile, Stagger, cx } from "./ui";
+import { AboutNote, BuildFirstNotice, ClampText, CostChipRow, LaterFold, LockNote, SubHeading, splitSoon } from "./sect/SectParts";
 
 /** Compact "have / need" chips with item art for a cost. Red when short. (Also used by Expeditions.) */
 export const CostChips: React.FC<{ lines: CostLine[] }> = ({ lines }) => <CostChipRow lines={lines} />;
@@ -42,7 +42,7 @@ export const CostChips: React.FC<{ lines: CostLine[] }> = ({ lines }) => <CostCh
 export const TierBadge: React.FC<{ tier: "S" | "A" | "B"; className?: string }> = ({ tier, className }) => (
   <span
     className={cx(
-      "inline-grid h-[18px] min-w-[18px] place-items-center rounded-[4px] px-1 text-[10.5px] font-extrabold leading-none text-white",
+      "inline-grid h-[18px] min-w-[18px] place-items-center rounded-[4px] px-1 text-[11px] font-extrabold leading-none text-white",
       tier === "S" ? "bg-gold" : tier === "A" ? "bg-jade" : "bg-ink-3",
       className
     )}
@@ -63,7 +63,9 @@ interface BuildingUpgradesPanelProps {
   onUpgrade: (buildingId: string) => void;
   onFocusJob: (station: JobStation) => void;
   onAssignMaster?: (buildingId: string, companionId: string | null, mode: "asked" | "ordered") => void;
-  /** Extra section shown under the overseer (e.g. garden soil upgrades). */
+  /** Opens the Hall Master picker (HallMasterPicker). */
+  onChooseMaster?: () => void;
+  /** Extra section shown under the Hall Master (e.g. garden soil upgrades). */
   children?: React.ReactNode;
 }
 
@@ -74,6 +76,7 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
   onUpgrade,
   onFocusJob,
   onAssignMaster,
+  onChooseMaster,
   children,
 }) => {
   const def = BUILDINGS.find((b) => b.id === buildingId);
@@ -103,14 +106,6 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
 
   const rawDuration = buildDurationMs(level + 1, game.tutorial?.status === "active");
   const effectiveDuration = Math.max(4_000, Math.round(rawDuration * overseerBuildFactor(assignedFit?.tier, assignedMasterSlot?.mode)));
-
-  const rank = { S: 3, A: 2, B: 1 } as const;
-  const sortedCandidates = [...recruitedCompanions].sort((a, b) => {
-    const fitA = getCompanionHallFit(a, buildingId, "asked", Math.max(1, level));
-    const fitB = getCompanionHallFit(b, buildingId, "asked", Math.max(1, level));
-    if (rank[fitB.tier] !== rank[fitA.tier]) return rank[fitB.tier] - rank[fitA.tier];
-    return b.level - a.level;
-  });
 
   const stages = getAllBuildingStages(buildingId);
   const currentStageIndex = getBuildingStageIndex(level);
@@ -160,29 +155,37 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
           </>
         )}
 
-        <Button
-          variant={canUpgrade ? "gold" : "ghost"}
-          block
-          className="mt-3"
-          disabled={!canUpgrade}
-          data-tutorial={`upgrade-${buildingId}`}
-          onClick={() => onUpgrade(buildingId)}
-          icon={canUpgrade ? <InkIcon name="sect" size={18} /> : undefined}
-        >
-          {isMax
-            ? "Fully restored"
-            : buildingThis
-            ? "Restoring…"
-            : busy
-            ? "Another hall is being restored"
-            : needsMasterToRestore
-            ? "Name a Hall Master first"
-            : !affordable
-            ? "Not enough materials"
-            : level === 0
-            ? "Restore to Lv.1"
-            : `Upgrade to Lv.${level + 1}`}
-        </Button>
+        {isMax ? null : needsMasterToRestore && !buildingThis && onChooseMaster ? (
+          // Once companions have joined, a hall is only rebuilt under a Hall Master: choose one right here.
+          <Button variant="primary" block className="mt-3" onClick={onChooseMaster} data-tutorial={`upgrade-${buildingId}`}>
+            Choose a Hall Master ›
+          </Button>
+        ) : (
+          <Button
+            variant={canUpgrade ? "gold" : "ghost"}
+            fx={canUpgrade ? "shimmer" : undefined}
+            block
+            className="mt-3"
+            disabled={!canUpgrade}
+            data-tutorial={`upgrade-${buildingId}`}
+            onClick={() => onUpgrade(buildingId)}
+            icon={canUpgrade ? <InkIcon name="sect" size={18} /> : undefined}
+          >
+            {isMax
+              ? "Fully restored"
+              : buildingThis
+              ? "Restoring…"
+              : busy
+              ? "Another hall is being restored"
+              : needsMasterToRestore
+              ? "Needs a Hall Master"
+              : !affordable
+              ? "Not enough materials"
+              : level === 0
+              ? "Restore to Lv.1"
+              : `Upgrade to Lv.${level + 1}`}
+          </Button>
+        )}
         {!isMax && !affordable && (
           <p className="mt-2 text-[11.5px] leading-snug text-ink-3">
             Ore, timber and beast parts come from the Spirit Vein; herbs from the Garden.
@@ -190,11 +193,11 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
         )}
       </Panel>
 
-      {/* Hall overseer */}
+      {/* Hall Master: who runs this hall (chosen in HallMasterPicker) */}
       <Panel>
         <ScrollHeader
           title="Hall Master"
-          meta={recruitedCompanions.length > 0 ? `${recruitedCompanions.length} available` : undefined}
+          meta={recruitedCompanions.length > 0 ? `${recruitedCompanions.length} to choose from` : undefined}
           right={
             assignedCompanion && onAssignMaster ? (
               <Button variant="quiet" size="sm" onClick={() => onAssignMaster(buildingId, null, "asked")}>
@@ -204,7 +207,7 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
           }
         />
         {assignedCompanion && assignedFit ? (
-          <div className="mb-2 flex items-center gap-3 rounded-lg bg-paper-4 p-2.5">
+          <div className="flex items-center gap-3 rounded-lg bg-paper-4 p-2.5">
             <DaoImg
               src={assignedCompanion.portraitUrl}
               alt={assignedCompanion.name}
@@ -220,76 +223,25 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
               </div>
               <div className="truncate text-[11.5px] font-semibold text-jade">{assignedFit.effectLabel}</div>
             </div>
+            {onChooseMaster && (
+              <Button variant="quiet" size="sm" onClick={onChooseMaster}>
+                Change ›
+              </Button>
+            )}
           </div>
-        ) : (
-          <p className="mb-2 text-[12px] leading-snug text-ink-3">
-            {recruitedCompanions.length === 0
-              ? "No companions yet. Restore your first halls yourself, then greet visitors at the Mountain Gate."
-              : "Appoint a companion to run this hall and speed up its restoration."}
+        ) : recruitedCompanions.length === 0 ? (
+          <p className="text-[12px] leading-snug text-ink-3">
+            No companions yet. Restore your first halls yourself, then greet visitors at the Mountain Gate.
           </p>
-        )}
-
-        {sortedCandidates.length > 0 && (
-          <>
-            <SubHeading className="mt-1">Candidates</SubHeading>
-            <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
-              {sortedCandidates.map((comp) => {
-                const fitAsked = getCompanionHallFit(comp, buildingId, "asked", Math.max(1, level));
-                const fitOrdered = getCompanionHallFit(comp, buildingId, "ordered", Math.max(1, level));
-                const isCurrent = assignedCompanion?.id === comp.id;
-                const currentMode = isCurrent ? assignedMasterSlot?.mode : null;
-                const otherHallId = Object.entries(game.buildingMasters ?? {}).find(
-                  ([bId, m]) => bId !== buildingId && m?.companionId === comp.id
-                )?.[0];
-                const otherHallName = otherHallId ? BUILDING_SHORT_NAME[otherHallId] ?? otherHallId : null;
-                return (
-                  <li key={comp.id} className="py-2.5 first:pt-1 last:pb-0">
-                    <div className="flex items-center gap-2.5">
-                      <DaoImg
-                        src={comp.portraitUrl}
-                        alt={comp.name}
-                        className={cx(
-                          "h-10 w-10 shrink-0 rounded-lg border object-cover object-top",
-                          isCurrent ? "border-gold" : "border-ink-2/25"
-                        )}
-                      />
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-1.5">
-                          <span className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">{comp.name}</span>
-                          <TierBadge tier={fitAsked.tier} />
-                          <span className="shrink-0 text-[11px] tabular-nums text-ink-3">Lv.{comp.level}</span>
-                        </div>
-                        <div className="text-[11.5px] leading-snug text-ink-3">
-                          {otherHallName ? `In ${otherHallName} · ` : ""}
-                          {fitAsked.effectLabel}
-                        </div>
-                      </div>
-                    </div>
-                    {onAssignMaster && (
-                      <div className="mt-1.5 grid grid-cols-2 gap-2 pl-[50px]">
-                        <Button
-                          variant={currentMode === "asked" ? "jade" : "ghost"}
-                          size="sm"
-                          title={`Ask kindly (+affection & trust): ${fitAsked.effectLabel}`}
-                          onClick={() => onAssignMaster(buildingId, comp.id, "asked")}
-                        >
-                          {currentMode === "asked" ? "Asked ✓" : "Ask kindly"}
-                        </Button>
-                        <Button
-                          variant={currentMode === "ordered" ? "primary" : "ghost"}
-                          size="sm"
-                          title={`Order by decree (+awe, +20% output): ${fitOrdered.effectLabel}`}
-                          onClick={() => onAssignMaster(buildingId, comp.id, "ordered")}
-                        >
-                          {currentMode === "ordered" ? "Ordered ✓" : "Decree"}
-                        </Button>
-                      </div>
-                    )}
-                  </li>
-                );
-              })}
-            </Stagger>
-          </>
+        ) : (
+          <div className="flex items-center gap-3">
+            <p className="min-w-0 flex-1 text-[12px] leading-snug text-ink-3">A companion who runs this hall and speeds its restoration.</p>
+            {onChooseMaster && (
+              <Button variant="quiet" size="sm" onClick={onChooseMaster}>
+                Choose ›
+              </Button>
+            )}
+          </div>
         )}
         <AboutNote className="mt-1.5" label="How Hall Masters work">
           Asking kindly grows affection, trust and harmonious Qi. Ordering by Sovereign Decree adds awe and +20%
@@ -337,7 +289,7 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
                   <div className={cx("mt-1 truncate text-[11px] font-semibold", isCurrent ? "text-ink" : "text-ink-3")}>
                     {st.stageLabel}
                   </div>
-                  <div className="truncate text-[10.5px] tabular-nums text-ink-3">{st.reqDesc}</div>
+                  <div className="truncate text-[11px] tabular-nums text-ink-3">{st.reqDesc}</div>
                 </div>
               );
             })}
@@ -378,6 +330,102 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
         </Panel>
       )}
     </div>
+  );
+};
+
+// ---------------------------------------------------------------------------
+// Hall Master picker (a sheet: from the hall's header, its Upgrades tab and the restore button)
+// ---------------------------------------------------------------------------
+
+export const HallMasterPicker: React.FC<{
+  open: boolean;
+  onClose: () => void;
+  buildingId: string;
+  game: GameState;
+  onAssignMaster?: (buildingId: string, companionId: string | null, mode: "asked" | "ordered") => void;
+}> = ({ open, onClose, buildingId, game, onAssignMaster }) => {
+  const level = game.buildings[buildingId] ?? 0;
+  const name = BUILDING_SHORT_NAME[buildingId] ?? buildingId;
+  const recruited = game.companions.filter((c) => c.recruited && !c.staysInDomain);
+  const slot = game.buildingMasters?.[buildingId] ?? null;
+  const rank = { S: 3, A: 2, B: 1 } as const;
+  const sorted = [...recruited].sort((a, b) => {
+    const fitA = getCompanionHallFit(a, buildingId, "asked", Math.max(1, level));
+    const fitB = getCompanionHallFit(b, buildingId, "asked", Math.max(1, level));
+    if (rank[fitB.tier] !== rank[fitA.tier]) return rank[fitB.tier] - rank[fitA.tier];
+    return b.level - a.level;
+  });
+  const assign = (id: string, mode: "asked" | "ordered") => {
+    onAssignMaster?.(buildingId, id, mode);
+    onClose();
+  };
+  return (
+    <Sheet open={open} onClose={onClose} title="Choose a Hall Master" subtitle={name}>
+      {sorted.length === 0 ? (
+        <p className="text-[12.5px] leading-snug text-ink-3">No companions yet. Greet visitors at the Mountain Gate first.</p>
+      ) : (
+        <ul className="divide-y divide-[color:var(--hairline)]">
+          {sorted.map((comp) => {
+            const fitAsked = getCompanionHallFit(comp, buildingId, "asked", Math.max(1, level));
+            const fitOrdered = getCompanionHallFit(comp, buildingId, "ordered", Math.max(1, level));
+            const currentMode = slot?.companionId === comp.id ? slot.mode : null;
+            const otherHallId = Object.entries(game.buildingMasters ?? {}).find(
+              ([bId, m]) => bId !== buildingId && m?.companionId === comp.id
+            )?.[0];
+            const otherHallName = otherHallId ? BUILDING_SHORT_NAME[otherHallId] ?? otherHallId : null;
+            return (
+              <li key={comp.id} className="py-2.5 first:pt-0 last:pb-0">
+                <div className="flex items-center gap-2.5">
+                  <DaoImg
+                    src={comp.portraitUrl}
+                    alt={comp.name}
+                    className={cx(
+                      "h-10 w-10 shrink-0 rounded-lg border object-cover object-top",
+                      currentMode ? "border-gold" : "border-ink-2/25"
+                    )}
+                  />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5">
+                      <span className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">{comp.name}</span>
+                      <TierBadge tier={fitAsked.tier} />
+                      <span className="shrink-0 text-[11px] tabular-nums text-ink-3">Lv.{comp.level}</span>
+                    </div>
+                    <div className="text-[11.5px] leading-snug text-ink-3">
+                      {otherHallName ? `Hall Master of ${otherHallName} · ` : ""}
+                      {fitAsked.effectLabel}
+                    </div>
+                  </div>
+                </div>
+                {onAssignMaster && (
+                  <div className="mt-1.5 grid grid-cols-2 gap-2 pl-[50px]">
+                    <Button
+                      variant={currentMode === "asked" ? "jade" : "ghost"}
+                      size="sm"
+                      title={`Ask kindly (+affection & trust): ${fitAsked.effectLabel}`}
+                      onClick={() => assign(comp.id, "asked")}
+                    >
+                      {currentMode === "asked" ? "Asked ✓" : "Ask kindly"}
+                    </Button>
+                    <Button
+                      variant={currentMode === "ordered" ? "jade" : "ghost"}
+                      size="sm"
+                      title={`Order by decree (+awe, +20% output): ${fitOrdered.effectLabel}`}
+                      onClick={() => assign(comp.id, "ordered")}
+                    >
+                      {currentMode === "ordered" ? "Decreed ✓" : "Decree"}
+                    </Button>
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      <AboutNote className="mt-2" label="How Hall Masters work">
+        Asking kindly grows affection, trust and harmonious Qi. Ordering by Sovereign Decree adds awe and +20% hall output. Better
+        aptitude (S › A › B) means a bigger bonus and faster restoration.
+      </AboutNote>
+    </Sheet>
   );
 };
 
@@ -426,7 +474,7 @@ export const SoilUpgradesSection: React.FC<{
                 ) : locked ? (
                   <LockNote>Garden Lv.{up.reqTerrace}</LockNote>
                 ) : (
-                  <Button variant={ok ? "jade" : "ghost"} size="sm" disabled={!ok} onClick={() => onUpgradeSoil(i)}>
+                  <Button variant={ok ? "gold" : "ghost"} size="sm" disabled={!ok} onClick={() => onUpgradeSoil(i)}>
                     {up.label}
                   </Button>
                 )}
@@ -452,24 +500,8 @@ export const LibraryPanel: React.FC<{
   onOpenUpgrades: () => void;
 }> = ({ game, job, onStartStudy, onFocusJob, onOpenUpgrades }) => {
   const level = game.buildings.scripture_tower ?? 0;
-  return (
-    <div className="space-y-4">
-      {(level > 0 || job) && (
-        <JobProgressCard
-          station="library"
-          job={job}
-          idleHint="Pick a study below. It finishes while you're away."
-          onFocus={onFocusJob}
-        />
-      )}
-      {level === 0 && <BuildFirstNotice name="The Archive" onOpenUpgrades={onOpenUpgrades} />}
-      <Panel>
-        <ScrollHeader title="Studies" meta={LIBRARY_STUDIES.length} />
-        <p className="mb-1 text-[12px] leading-snug text-ink-3">
-          Turn ink, herbs and pills into Dao Insight, technique mastery and craft skill.
-        </p>
-        <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
-          {LIBRARY_STUDIES.map((s) => {
+  const studies = splitSoon(LIBRARY_STUDIES, (st) => level >= st.minLevel);
+  const studyRow = (s: (typeof LIBRARY_STUDIES)[number]) => {
             const unlocked = level >= s.minLevel;
             const lines = costLines(game, s.cost);
             const ok = lines.every((l) => l.ok);
@@ -480,7 +512,7 @@ export const LibraryPanel: React.FC<{
                   <Seal glyph="書" tone={unlocked ? "ink" : "muted"} size={34} />
                   <div className="min-w-0 flex-1">
                     <div className="text-[14px] font-bold leading-tight text-ink">{s.name}</div>
-                    <p className="line-clamp-2 text-[11.5px] leading-snug text-ink-3">{s.desc}</p>
+                    <ClampText>{s.desc}</ClampText>
                     <p className="mt-0.5 text-[11.5px] font-semibold text-jade">{describeStudyReward(s)}</p>
                   </div>
                 </div>
@@ -496,8 +528,23 @@ export const LibraryPanel: React.FC<{
                 </div>
               </li>
             );
-          })}
+  };
+  return (
+    <div className="space-y-4">
+      {job && <JobProgressCard station="library" job={job} idleHint="" onFocus={onFocusJob} />}
+      {level === 0 && <BuildFirstNotice name="The Archive" onOpenUpgrades={onOpenUpgrades} />}
+      <Panel>
+        <ScrollHeader
+          title="Studies"
+          meta={<span className={job ? "font-semibold text-jade" : undefined}>{job ? "Desk · 1/1" : level > 0 ? "Desk · idle · 0/1" : `${LIBRARY_STUDIES.length}`}</span>}
+        />
+        <AboutNote label="How it works">
+          Turn ink, herbs and pills into Dao Insight, technique mastery and craft skill. A study finishes while you are away.
+        </AboutNote>
+        <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
+          {studies.now.map(studyRow)}
         </Stagger>
+        <LaterFold items={studies.later} render={studyRow} />
       </Panel>
     </div>
   );
@@ -518,17 +565,44 @@ export const TrainingGroundsPanel: React.FC<{
   const roster: Companion[] = game.companions.filter((c) => c.recruited && !c.staysInDomain);
   const [pickedId, setPickedId] = useState<string | null>(roster[0]?.id ?? null);
   const picked = roster.find((c) => c.id === pickedId) ?? roster[0] ?? null;
+  const drills = splitSoon(TRAINING_DRILLS, (d) => level >= d.minLevel);
+  const drillRow = (d: (typeof TRAINING_DRILLS)[number]) => {
+            const unlocked = level >= d.minLevel;
+            const lines = costLines(game, d.cost);
+            const ok = lines.every((l) => l.ok);
+            const can = unlocked && ok && !job && Boolean(picked);
+            return (
+              <li key={d.id} className="py-3 last:pb-0">
+                <div className="flex items-start gap-3">
+                  <Seal glyph="武" tone={unlocked ? "vermilion" : "muted"} size={34} />
+                  <div className="min-w-0 flex-1">
+                    <div className="text-[14px] font-bold leading-tight text-ink">{d.name}</div>
+                    <ClampText>{d.desc}</ClampText>
+                    <p className="mt-0.5 text-[11.5px] font-semibold text-jade">{describeDrillReward(d)}</p>
+                  </div>
+                </div>
+                <div className="mt-2 flex items-center justify-between gap-2">
+                  <CostChipRow className="min-w-0 flex-1" lines={lines} />
+                  {!unlocked ? (
+                    <LockNote>Grounds Lv.{d.minLevel}</LockNote>
+                  ) : (
+                    <Button
+                      variant={can ? "primary" : "ghost"}
+                      size="sm"
+                      disabled={!can}
+                      onClick={() => picked && onStartDrill(d.id, picked.id)}
+                    >
+                      {job ? "Training…" : !picked ? "No trainee" : `Train · ${formatDuration(stationDurationMs(d.durationSec, level))}`}
+                    </Button>
+                  )}
+                </div>
+              </li>
+            );
+  };
 
   return (
     <div className="space-y-4">
-      {(level > 0 || job) && (
-        <JobProgressCard
-          station="training"
-          job={job}
-          idleHint="Pick a companion and a drill below."
-          onFocus={onFocusJob}
-        />
-      )}
+      {job && <JobProgressCard station="training" job={job} idleHint="" onFocus={onFocusJob} />}
       {level === 0 && <BuildFirstNotice name="Training Grounds" onOpenUpgrades={onOpenUpgrades} />}
 
       <Panel>
@@ -572,43 +646,15 @@ export const TrainingGroundsPanel: React.FC<{
       </Panel>
 
       <Panel>
-        <ScrollHeader title="Drills" meta={TRAINING_DRILLS.length} />
-        <p className="mb-1 text-[12px] leading-snug text-ink-3">Drills spend pills to raise a companion's level.</p>
+        <ScrollHeader
+          title="Drills"
+          meta={<span className={job ? "font-semibold text-jade" : undefined}>{job ? "Grounds · 1/1" : level > 0 ? "Grounds · idle · 0/1" : `${TRAINING_DRILLS.length}`}</span>}
+        />
+        <AboutNote label="How it works">Drills spend pills to raise a companion’s level. A drill finishes while you are away.</AboutNote>
         <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
-          {TRAINING_DRILLS.map((d) => {
-            const unlocked = level >= d.minLevel;
-            const lines = costLines(game, d.cost);
-            const ok = lines.every((l) => l.ok);
-            const can = unlocked && ok && !job && Boolean(picked);
-            return (
-              <li key={d.id} className="py-3 last:pb-0">
-                <div className="flex items-start gap-3">
-                  <Seal glyph="武" tone={unlocked ? "vermilion" : "muted"} size={34} />
-                  <div className="min-w-0 flex-1">
-                    <div className="text-[14px] font-bold leading-tight text-ink">{d.name}</div>
-                    <p className="line-clamp-2 text-[11.5px] leading-snug text-ink-3">{d.desc}</p>
-                    <p className="mt-0.5 text-[11.5px] font-semibold text-jade">{describeDrillReward(d)}</p>
-                  </div>
-                </div>
-                <div className="mt-2 flex items-center justify-between gap-2">
-                  <CostChipRow className="min-w-0 flex-1" lines={lines} />
-                  {!unlocked ? (
-                    <LockNote>Grounds Lv.{d.minLevel}</LockNote>
-                  ) : (
-                    <Button
-                      variant={can ? "primary" : "ghost"}
-                      size="sm"
-                      disabled={!can}
-                      onClick={() => picked && onStartDrill(d.id, picked.id)}
-                    >
-                      {job ? "Training…" : !picked ? "No trainee" : `Train · ${formatDuration(stationDurationMs(d.durationSec, level))}`}
-                    </Button>
-                  )}
-                </div>
-              </li>
-            );
-          })}
+          {drills.now.map(drillRow)}
         </Stagger>
+        <LaterFold items={drills.later} render={drillRow} />
       </Panel>
     </div>
   );
@@ -691,12 +737,12 @@ export const ShadowHallPanel: React.FC<{
           </Button>
         )}
         {onOpenExpeditions && (
-          <div className="mt-2 grid grid-cols-2 gap-2">
-            <Button variant="ghost" size="sm" onClick={() => onOpenExpeditions("raids")}>
-              Realm raids
+          <div className="mt-1 flex items-center justify-center gap-4">
+            <Button variant="quiet" size="sm" onClick={() => onOpenExpeditions("raids")}>
+              Realm raids ›
             </Button>
-            <Button variant="ghost" size="sm" onClick={() => onOpenExpeditions("fame")}>
-              Reputation
+            <Button variant="quiet" size="sm" onClick={() => onOpenExpeditions("fame")}>
+              Reputation ›
             </Button>
           </div>
         )}
@@ -712,7 +758,10 @@ export const ShadowHallPanel: React.FC<{
 // Building header (art, name, level, back)
 // ---------------------------------------------------------------------------
 
-/** Building art header with back button, name, level and one line on what you do there. */
+/**
+ * Building art header: the back link, then a slim painted band with the hall's name, level and one line on
+ * what you do there. `compact` (a job is running) slims the band further so the work shows sooner.
+ */
 export const BuildingHeader: React.FC<{
   buildingId: string;
   level: number;
@@ -721,9 +770,10 @@ export const BuildingHeader: React.FC<{
   imageFilter?: string;
   stageLabel?: string;
   onBack: () => void;
-  /** Optional strip under the art (overseer row). */
+  compact?: boolean;
+  /** Optional strip under the art (Hall Master row). */
   children?: React.ReactNode;
-}> = ({ buildingId, level, imageSrc, imagePos, imageFilter, stageLabel, onBack, children }) => {
+}> = ({ buildingId, level, imageSrc, imagePos, imageFilter, stageLabel, onBack, compact, children }) => {
   const def = BUILDINGS.find((b) => b.id === buildingId);
   const name = BUILDING_SHORT_NAME[buildingId] ?? def?.name ?? buildingId;
   const usable = level > 0 || BUILDING_WORKS_UNBUILT.has(buildingId);
@@ -733,7 +783,7 @@ export const BuildingHeader: React.FC<{
     {/* Back sits above the art like every page's back link (skills, places), not as a pill on the painting. */}
     <BackLink label="Sect" onClick={onBack} aria-label="Back to Sect map" />
     <Panel padding="none" animate>
-      <div className="relative h-40 w-full bg-lacquer">
+      <div className={cx("relative w-full bg-lacquer transition-[height] duration-300", compact ? "h-[76px]" : "h-[112px]")}>
         {imageSrc ? (
           <DaoImg
             src={imageSrc}
@@ -745,17 +795,15 @@ export const BuildingHeader: React.FC<{
         ) : (
           fallback
         )}
-        <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(28,20,14,0.92)_0%,rgba(28,20,14,0.35)_55%,rgba(28,20,14,0.1)_100%)]" />
-        {stageLabel && (
-          <span className="absolute right-2.5 top-3.5 max-w-[50%] truncate rounded-full bg-[#16171c]/75 px-2.5 py-1 text-[11px] font-semibold text-gold-2 shadow-[0_0_0_1px_rgba(217,180,101,0.45)]">
+        <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(28,20,14,0.92)_0%,rgba(28,20,14,0.45)_60%,rgba(28,20,14,0.12)_100%)]" />
+        {stageLabel && !compact && (
+          <span className="absolute right-2.5 top-2.5 max-w-[50%] truncate rounded-full bg-[#16171c]/75 px-2.5 py-1 text-[11px] font-semibold text-gold-2 shadow-[0_0_0_1px_rgba(217,180,101,0.45)]">
             {stageLabel}
           </span>
         )}
-        <div className="absolute inset-x-3.5 bottom-3">
+        <div className="absolute inset-x-3.5 bottom-2">
           <div className="flex items-end gap-2">
-            <h2 className="min-w-0 line-clamp-2 font-heading text-[22px] font-extrabold leading-snug text-[#f9f8f3]">
-              {name}
-            </h2>
+            <h2 className="min-w-0 truncate font-heading text-[20px] font-extrabold leading-snug text-[#f9f8f3]">{name}</h2>
             <span
               className={cx(
                 "mb-1 shrink-0 rounded-[4px] px-1.5 py-0.5 text-[11px] font-bold tabular-nums",
@@ -765,7 +813,7 @@ export const BuildingHeader: React.FC<{
               {usable ? `Lv.${level}` : "Ruins"}
             </span>
           </div>
-          <p className="mt-0.5 line-clamp-2 text-[12px] leading-snug text-[#eadcc0]/90">{BUILDING_ACTIVITY[buildingId]}</p>
+          {!compact && <p className="truncate text-[12px] leading-snug text-[#eadcc0]/90">{BUILDING_ACTIVITY[buildingId]}</p>}
         </div>
       </div>
       {children}

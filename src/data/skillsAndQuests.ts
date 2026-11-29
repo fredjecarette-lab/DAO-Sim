@@ -298,14 +298,25 @@ export function daoTreeTotalCost(): number {
   }, 0);
 }
 
-/** How many Dao Tree nodes can be learned / deepened right now. */
+/**
+ * How many Dao Tree ranks the Insight in hand can buy right now (cheapest open nodes first), so the
+ * badge never promises more than can be spent: 4 Insight with five 1-cost nodes open reads 4, not 5.
+ */
 export function daoAffordableCount(game: { skills: Record<string, number>; insightPoints: number; realmIndex: number }): number {
-  return DAO_SKILLS.filter((d) => {
+  const costs = DAO_SKILLS.flatMap((d) => {
     const r = game.skills[d.id] ?? 0;
-    if (r >= d.maxRank || game.realmIndex < daoSkillReqRealm(d)) return false;
-    if (d.requires && (game.skills[d.requires.skillId] ?? 0) < d.requires.rank) return false;
-    return game.insightPoints >= daoRankCost(d, r + 1);
-  }).length;
+    if (r >= d.maxRank || game.realmIndex < daoSkillReqRealm(d)) return [];
+    if (d.requires && (game.skills[d.requires.skillId] ?? 0) < d.requires.rank) return [];
+    return [daoRankCost(d, r + 1)];
+  }).sort((a, b) => a - b);
+  let left = game.insightPoints;
+  let n = 0;
+  for (const c of costs) {
+    if (c > left) break;
+    left -= c;
+    n += 1;
+  }
+  return n;
 }
 
 export const DAO_KEYSTONES: DaoKeystoneDef[] = [

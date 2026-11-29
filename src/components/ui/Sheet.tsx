@@ -296,7 +296,7 @@ const PageLayer: React.FC<Omit<FullScreenPageProps, "open">> = ({ onClose, title
         willChange: "transform, opacity",
         backfaceVisibility: "hidden",
         backgroundImage:
-          "var(--paper-noise), radial-gradient(120% 60% at 50% 0%, #fbfaf6 0%, var(--paper) 55%, #e4d3ae 100%)",
+          "var(--paper-noise), radial-gradient(120% 60% at 50% 0%, var(--paper-4) 0%, var(--paper) 55%, var(--paper-3) 100%)",
       }}
     >
       {/* The page's own title strip, in paper under the lacquer top bar (like a sheet's header). */}

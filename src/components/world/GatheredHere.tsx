@@ -66,7 +66,7 @@ export const RegionSpecialtyLine: React.FC<{ zi: number; game: GameState; onOpen
     >
       <ItemIcon kind="scroll" itemKey={spec.key} size={30} glyph="特" />
       <span className="min-w-0 flex-1">
-        <span className="block text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#8a6418]">Regional specialty</span>
+        <span className="block text-[11px] font-bold uppercase tracking-[0.08em] text-[#8a6418]">Regional specialty</span>
         <span className="block text-[13px] font-semibold leading-snug text-ink">
           {spec.name}
           {owned > 0 && <span className="font-normal text-ink-3"> · {owned} in your bag</span>}

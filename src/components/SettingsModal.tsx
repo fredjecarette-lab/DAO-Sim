@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Copy, Check, Upload, RotateCcw, Download } from "lucide-react";
 import { Button, InkIcon, ScrollHeader, Seal, cx } from "./ui";
 import { ParchmentDialog } from "./cultivate/ParchmentDialog";
+import { HowItWorks } from "./ui/HowItWorks";
 import { lastSaveExport, markSaveExported } from "../data/gameData";
 import { setPref, usePref } from "../game/prefs";
 import { FreeTalkError, requestFreeTalk } from "../ai/freeTalk";
@@ -19,9 +20,34 @@ interface SettingsModalProps {
   onClose: () => void;
   onImportSave: (rawJson: string) => { ok: boolean; error?: string };
   onResetSave: () => void;
-  /** Restarts the interactive tutorial. */
-  onReplayTutorial?: () => void;
+  /** Sound effects (the same switch as in the Menu). */
+  muted?: boolean;
+  onToggleSound?: () => void;
 }
+
+/** An on/off row (sound, choice effects). */
+const SwitchRow: React.FC<{ on: boolean; onToggle: () => void; title: string; sub: string }> = ({ on, onToggle, title, sub }) => (
+  <button
+    type="button"
+    role="switch"
+    aria-checked={on}
+    onClick={onToggle}
+    className="pressable flex min-h-[44px] w-full items-center gap-3 rounded-md border border-ink/15 bg-paper-4/70 px-3 py-2 text-left"
+  >
+    <span className="min-w-0 flex-1">
+      <span className="block text-[13px] font-bold text-ink">{title}</span>
+      <span className="block text-[11.5px] leading-snug text-ink-3">{sub}</span>
+    </span>
+    <span aria-hidden="true" className={cx("relative h-6 w-11 shrink-0 rounded-full transition-colors", on ? "bg-jade" : "bg-ink/25")}>
+      <span
+        className={cx(
+          "absolute top-0.5 h-5 w-5 rounded-full bg-paper-2 shadow transition-transform",
+          on ? "translate-x-[22px]" : "translate-x-0.5"
+        )}
+      />
+    </span>
+  </button>
+);
 
 export const SettingsModal: React.FC<SettingsModalProps> = ({
   isOpen,
@@ -29,7 +55,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   onClose,
   onImportSave,
   onResetSave,
-  onReplayTutorial,
+  muted,
+  onToggleSound,
 }) => {
   const [copied, setCopied] = useState(false);
   const [importText, setImportText] = useState("");
@@ -191,62 +218,34 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         </div>
       </section>
 
-      <p className="mt-4 text-[12.5px] leading-relaxed text-ink-2">
-        Progress auto-saves in this browser. Clearing browser data or switching phones loses it, so download a save
-        file now and then.
-      </p>
-
-      {feedback && (
-        <p
-          role="status"
-          className={cx(
-            "anim-unroll mt-2.5 border-l-[3px] py-1 pl-2.5 text-[12.5px] font-semibold",
-            feedback.type === "ok" ? "border-jade text-jade" : "border-vermilion text-vermilion"
-          )}
-        >
-          {feedback.msg}
-        </p>
-      )}
-
-      <section className="mt-3">
-        <ScrollHeader title="Conversations" level={4} />
-        <button
-          type="button"
-          role="switch"
-          aria-checked={showChoiceEffects}
-          onClick={() => setPref("showChoiceEffects", !showChoiceEffects)}
-          className="pressable flex min-h-[44px] w-full items-center gap-3 rounded-md border border-ink/15 bg-paper-4/70 px-3 py-2 text-left"
-        >
-          <span className="min-w-0 flex-1">
-            <span className="block text-[13px] font-bold text-ink">Show choice effects</span>
-            <span className="block text-[11.5px] leading-snug text-ink-3">
-              Numbers like “+3 Affection” beside choices and replies. Off keeps conversations pure roleplay.
-            </span>
-          </span>
-          <span
-            aria-hidden="true"
-            className={cx(
-              "relative h-6 w-11 shrink-0 rounded-full transition-colors",
-              showChoiceEffects ? "bg-jade" : "bg-ink/25"
-            )}
-          >
-            <span
-              className={cx(
-                "absolute top-0.5 h-5 w-5 rounded-full bg-paper-2 shadow transition-transform",
-                showChoiceEffects ? "translate-x-[22px]" : "translate-x-0.5"
-              )}
+      <section className="mt-4">
+        <ScrollHeader title="Sound & conversations" level={4} />
+        <div className="space-y-2">
+          {onToggleSound && (
+            <SwitchRow
+              on={!muted}
+              onToggle={onToggleSound}
+              title={muted ? "Sound off" : "Sound on"}
+              sub="Sound effects for taps, rewards and breakthroughs."
             />
-          </span>
-        </button>
+          )}
+          <SwitchRow
+            on={showChoiceEffects}
+            onToggle={() => setPref("showChoiceEffects", !showChoiceEffects)}
+            title="Show choice effects"
+            sub="Numbers like “+3 Affection” beside choices and replies. Off keeps conversations pure roleplay."
+          />
+        </div>
       </section>
 
       <section className="mt-4">
         <ScrollHeader title="Free talk & Gemini" level={4} />
-        <p className="mb-2 text-[11.5px] leading-snug text-ink-3">
-          Your own Gemini API key (free at aistudio.google.com/apikey) opens the AI touches: Free talk with any companion,
-          “Varied wording” in story chats and gatherings, and the woven “Encounter” beside Seek Fate. The key stays on this device only,
-          never in your save file. Free talk never changes the story or your bonds.
-        </p>
+        <p className="text-[12px] leading-snug text-ink-3">Your own Gemini API key opens Free talk and the other AI touches.</p>
+        <HowItWorks className="mb-1">
+          Get a free key at aistudio.google.com/apikey. It opens Free talk with any companion, “Varied wording” in story chats
+          and gatherings, and the woven “Encounter” beside Seek Fate. The key stays on this device only, never in your save
+          file. Free talk never changes the story or your bonds.
+        </HowItWorks>
         <div className="flex items-center gap-2">
           <input
             type={showKey ? "text" : "password"}
@@ -291,7 +290,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
       <section className="mt-4">
         <ScrollHeader title="Save file" level={4} />
         <p className="mb-2 text-[11.5px] leading-snug text-ink-3">
-          Your progress lives in this browser. Keep a copy elsewhere:{" "}
+          Progress auto-saves on this device. Clearing its data or switching phones loses it, so keep a copy elsewhere:{" "}
           {(() => {
             const at = lastSaveExport();
             if (!at) return "you haven't made one yet.";
@@ -318,6 +317,18 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           </label>
         </div>
       </section>
+
+      {feedback && (
+        <p
+          role="status"
+          className={cx(
+            "anim-unroll mt-2.5 border-l-[3px] py-1 pl-2.5 text-[12.5px] font-semibold",
+            feedback.type === "ok" ? "border-jade text-jade" : "border-vermilion text-vermilion"
+          )}
+        >
+          {feedback.msg}
+        </p>
+      )}
 
       <details className="group mt-3 border-y border-[color:var(--hairline)]">
         <summary className="pressable flex min-h-[48px] cursor-pointer list-none items-center justify-between text-[13px] font-semibold text-ink [&::-webkit-details-marker]:hidden">
@@ -373,18 +384,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         </div>
       </details>
 
-      {onReplayTutorial && (
-        <Button
-          variant="ghost"
-          size="sm"
-          block
-          className="mt-3"
-          onClick={onReplayTutorial}
-          icon={<InkIcon name="replay" size={18} />}
-        >
-          Replay Story Initiation
-        </Button>
-      )}
 
       <section className="mt-4">
         <ScrollHeader title="Danger" level={4} />

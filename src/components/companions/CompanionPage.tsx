@@ -59,6 +59,7 @@ import type { HangoutId } from "../../types/companionStory";
 import type { ClosenessKind } from "../../game/livingTogether";
 import { Prose } from "../journal/FateLedger";
 import {
+  BackLink,
   Button,
   EmptyState,
   FadeSwitch,
@@ -1092,9 +1093,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
 
   return (
     <div className="space-y-4">
-      <Button variant="quiet" size="sm" onClick={p.onBack} className="-ml-1 text-ink-2" icon={<InkIcon name="back" size={18} />}>
-        All companions
-      </Button>
+      <BackLink label="All companions" onClick={p.onBack} aria-label="Back to all companions" />
 
       <Panel animate padding="none" className={cx(p.isActiveChat && "ring-2 ring-vermilion/55")}>
         <div className="flex gap-3.5 p-3.5">

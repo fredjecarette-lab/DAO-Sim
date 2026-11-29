@@ -544,7 +544,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "**Won realms** give +8% Qi and +55 Power each, Reap Benefit every 90 seconds, an outpost that gathers for you, and a court to visit (Hold Court hourly, then a pact and a wedding for more tribute).",
           "**Cities**: merchants to buy from and sell to, a unique recipe and technique, and side quests.",
           "**Travel** takes real time; Sword Flight (from Foundation) halves it.",
-          "**Secret-Realm Expeditions** (World › Expeditions): one journey at a time into a secret realm, 30 minutes to 4 hours, paid in Spirit Stones. Up to three free companions go, picked for the realm; a squad that suits it brings home more. Rewards: the realm's materials, a chance to learn its city **blueprint** (or, rarely, carry home its **legendary** piece) and a chance at its **spirit pet**. One opens per realm.",
+          "**Secret-Realm Expeditions** (World › Expeditions): one journey at a time into a secret realm, 30 minutes to 4 hours, paid in Spirit Stones. Up to three free companions go: the best squad for the realm is picked for you, and **Change ›** on the realm lets you choose who goes; a squad that suits it brings home more. Rewards: the realm's materials, a chance to learn its city **blueprint** (or, rarely, carry home its **legendary** piece) and a chance at its **spirit pet**. One opens per realm.",
           "**Quick patrols** (same tab): send two companions not in your party for stones and herbs.",
           "**Grove duels** (World › Hunt, under the hunting grounds): repeatable duels with the alpha beasts of the Secret Groves, for stones, materials and gear.",
         ],

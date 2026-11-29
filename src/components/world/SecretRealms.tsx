@@ -1,11 +1,14 @@
-import React from "react";
+import React, { useState } from "react";
 import { formatNum } from "../../utils/formatNum";
 import type { GameState } from "../../types/game";
 import { EXPEDITIONS } from "../../data/expeditions";
 import { RESOURCES, FORGE_RECIPES } from "../../data/craftingData";
 import { SPIRIT_PETS } from "../../data/skills/milestones";
 import {
+  SQUAD_MAX,
   bestSquad,
+  freeCompanions,
+  suit,
   expeditionCost,
   expeditionDef,
   expeditionDurationMs,
@@ -15,7 +18,7 @@ import {
 } from "../../game/expeditions";
 import { formatDuration } from "../../data/timedActions";
 import { REALMS } from "../../data/gameData";
-import { Button, InkIcon, ItemIcon, Panel, ProgressBar, ScrollHeader, Seal, cx } from "../ui";
+import { Button, InkIcon, ItemIcon, Panel, ProgressBar, ScrollHeader, Seal, Sheet, cx } from "../ui";
 import { DaoImg } from "../DaoImg";
 import { About, PlaceBanner } from "./parts";
 import { Lock } from "lucide-react";
@@ -23,7 +26,8 @@ import { artFor } from "../../data/artRegistry";
 import { sceneText } from "../ui/SceneText";
 
 export interface ExpeditionActions {
-  start: (id: string) => void;
+  /** `squadIds`: the squad you chose (omitted: the best free one). */
+  start: (id: string, squadIds?: string[]) => void;
   claim: () => void;
   dismiss: () => void;
 }
@@ -47,6 +51,17 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
   const nextLocked = EXPEDITIONS.find((e) => e.minRealm > game.realmIndex);
   // Newest realms first: the ones that matter most now.
   const list = [...open].reverse();
+  // Who goes: chosen per realm in the squad sheet (until then, the best free squad).
+  const free = freeCompanions(game);
+  const [squadPick, setSquadPick] = useState<Record<string, string[]>>({});
+  const [pickFor, setPickFor] = useState<string | null>(null);
+  const pickDef = pickFor ? expeditionDef(pickFor) : undefined;
+  const pickIds = pickDef ? squadPick[pickDef.id] ?? bestSquad(game, pickDef).map((c) => c.id) : [];
+  const togglePick = (cid: string) => {
+    if (!pickDef) return;
+    const cur = pickIds.includes(cid) ? pickIds.filter((x) => x !== cid) : pickIds.length < SQUAD_MAX ? [...pickIds, cid] : pickIds;
+    setSquadPick((m) => ({ ...m, [pickDef.id]: cur }));
+  };
 
   return (
     <div className="space-y-4">
@@ -118,7 +133,8 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
         <ul className="divide-y divide-[color:var(--hairline)]">
           {list.map((e) => {
             const cost = expeditionCost(e);
-            const squad = bestSquad(game, e);
+            const picked = squadPick[e.id];
+            const squad = picked ? free.filter((c) => picked.includes(c.id)) : bestSquad(game, e);
             const fit = squadFit(e, squad);
             const prizes = expeditionPrizes(game, e);
             const runs = ex.runs[e.id] ?? 0;
@@ -162,10 +178,16 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
                       </span>
                     ))}
                     <span className={cx("truncate text-[11px] font-semibold", fit >= 0.35 ? "text-jade" : "text-ink-3")}>
-                      {squad.length ? fitWord(fit) : "No one free: you go alone"}
+                      {squad.length ? fitWord(fit) : free.length ? "No one chosen: you go alone" : "No one free: you go alone"}
                     </span>
+                    {/* Choose who goes (playtest: the squad was filled in with no say); the best squad is the default. */}
+                    {free.length > 0 && !busy && (
+                      <button type="button" onClick={() => setPickFor(e.id)} className="pressable shrink-0 text-[11.5px] font-semibold text-vermilion">
+                        Change ›
+                      </button>
+                    )}
                   </div>
-                  <Button variant={afford && !busy ? "primary" : "ghost"} size="sm" disabled={busy || !afford} onClick={() => actions.start(e.id)} className="shrink-0">
+                  <Button variant={afford && !busy ? "primary" : "ghost"} size="sm" disabled={busy || !afford} onClick={() => actions.start(e.id, squad.map((c) => c.id))} className="shrink-0">
                     {busy ? "Squad away" : (
                       <>
                         <InkIcon name="stones" size={12} />
@@ -186,6 +208,70 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
           </p>
         )}
       </Panel>
+
+      {/* The squad sheet: up to three of those free (not in your party, on patrol or away), with how well each
+          suits this realm. */}
+      <Sheet
+        open={Boolean(pickDef)}
+        onClose={() => setPickFor(null)}
+        title={pickDef ? `Squad for ${pickDef.name}` : ""}
+        subtitle={`Up to ${SQUAD_MAX} · ${pickIds.length} chosen`}
+        footer={
+          pickDef ? (
+            <div className="flex gap-2">
+              <Button variant="ghost" className="flex-1" onClick={() => setSquadPick((m) => ({ ...m, [pickDef.id]: bestSquad(game, pickDef).map((c) => c.id) }))}>
+                Best squad
+              </Button>
+              <Button variant="jade" className="flex-1" onClick={() => setPickFor(null)}>
+                Done
+              </Button>
+            </div>
+          ) : undefined
+        }
+      >
+        {pickDef && (
+          <>
+            <p className="-mt-1 mb-2 text-[12px] italic leading-snug text-ink-3">{pickDef.squadHint}</p>
+            <ul className="divide-y divide-[color:var(--hairline)]">
+              {free
+                .slice()
+                .sort((a, b) => suit(pickDef, b) - suit(pickDef, a) || b.level - a.level)
+                .map((c) => {
+                  const on = pickIds.includes(c.id);
+                  const s = suit(pickDef, c);
+                  const full = !on && pickIds.length >= SQUAD_MAX;
+                  return (
+                    <li key={c.id}>
+                      <button
+                        type="button"
+                        aria-pressed={on}
+                        disabled={full}
+                        onClick={() => togglePick(c.id)}
+                        className={cx("pressable flex min-h-[56px] w-full items-center gap-3 py-2 text-left", full && "opacity-50")}
+                      >
+                        <span className={cx("h-10 w-10 shrink-0 overflow-hidden rounded-full", on ? "ring-2 ring-jade" : "ring-1 ring-ink/15")}>
+                          <DaoImg src={c.portraitUrl} alt="" className="h-full w-full object-cover object-top" />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-[13.5px] font-semibold text-ink">{c.name}</span>
+                          <span className="block text-[11.5px] text-ink-3">
+                            Lv.{c.level} · {c.combatRole}
+                            {s >= 0.25 ? <span className="font-semibold text-jade"> · favoured here</span> : s > 0 ? <span className="text-jade"> · suits this realm</span> : null}
+                          </span>
+                        </span>
+                        <span className={cx("grid h-6 w-6 shrink-0 place-items-center rounded-full border text-[13px] font-bold", on ? "border-jade bg-jade text-white" : "border-ink/25 text-transparent")}>✓</span>
+                      </button>
+                    </li>
+                  );
+                })}
+            </ul>
+            <p className="mt-2 text-[11.5px] text-ink-3">
+              {fitWord(squadFit(pickDef, free.filter((c) => pickIds.includes(c.id))))}: a squad that suits the realm brings home more, and the rarer finds.
+              Companions hunting with you or out on patrol are not free to go.
+            </p>
+          </>
+        )}
+      </Sheet>
     </div>
   );
 };

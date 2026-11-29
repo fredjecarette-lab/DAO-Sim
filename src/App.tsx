@@ -4,13 +4,12 @@ import { SKILL_TUNING } from "./data/skills/tuning";
 import { openGuide } from "./data/handbook";
 import { AcquiredStamp, showAcquisitions } from "./components/AcquiredStamp";
 import { acquisitionsBetween } from "./game/acquisitions";
-import { introRead } from "./data/storyIntro";
 import { CreatureArt } from "./components/world/HuntStage";
 import { gatherNodeId } from "./data/skills/state";
 import { BUILDINGS, CROPS, ENCOUNTERS, PILLS, pavilionGatheringWarmth, pavilionGatheringSeats, ORIGINS, REALMS, REALM_TARGETS, requestPersistentStorage, SAVE_STORAGE_KEY, TECHNIQUES, TRAITS, calculateEconomyRates, checkOptionRequirements, computeRomanceStage, defaultState, generateProactiveReachOut, generateSectPulseEvent, getAlignment, getCompanionArrivalInfo, getCompanionCourtingProfile, getCompanionRecruitSteps, getFlagDisplayName, getProtagonistPortraitUrl, getPublicFameTitle, PROTAGONIST_POSES, loadState, milestoneFlag, withFreshCompanionText, saveState, trimChatHistory } from "./data/gameData";
 import { getBuildingStageArt } from "./data/buildingIllustrations";
 import { worldScreenArt } from "./components/world/art";
-import { buildLocalGatheringTurn, companionGateReady } from "./data/companionsRoster";
+import { admitStoryCompanions, buildLocalGatheringTurn } from "./data/companionsRoster";
 import { MAIN_STORY_CHAPTERS, evaluateStoryObjective, getCompanionBondQuest, pickEligibleDispatch, laterText } from "./data/storyQuests";
 import {
   SCENE_BACKDROPS,
@@ -753,32 +752,17 @@ export default function App() {
     return () => document.removeEventListener("visibilitychange", onVisible);
   }, []);
 
-  // The story calls its people (playtest: Chapter II tells of Lu Chen and Han Feng climbing the mountain, and
-  // nobody was at the gate): when the current scene names companions whose arrival is already open, they reach
-  // the Mountain Gate now instead of waiting their turn on the visitor timer.
+  // The story calls its people: a companion the main story brings in reaches the Mountain Gate as soon as the
+  // scene that introduces her has been read, never on the visitor timer (playtest). data/companionsRoster.ts.
   useEffect(() => {
     setGame((prev) => {
-      const beat = MAIN_STORY_CHAPTERS[prev.storyChapterIndex]?.beats[prev.storyBeatIndex];
-      if (!beat || !prev.protagonist.customized || prev.tutorial?.status === "active") return prev;
-      const arrivals = prev.gateArrivals ?? {};
-      const now = Date.now();
-      const come = sceneCompanions(beat, prev.companions).filter(
-        (c) =>
-          !c.recruited &&
-          !c.staysInDomain &&
-          arrivals[c.id] == null &&
-          companionGateReady(c, prev.buildings, prev.realmIndex, prev.realmStatus, prev.storyChapterIndex + 1).arrived &&
-          // Only once you have read the scene that brings her in (playtest: arrivals before the story named them).
-          introRead(prev, c.id)
-      );
-      if (come.length === 0) return prev;
-      return {
-        ...prev,
-        gateArrivals: { ...arrivals, ...Object.fromEntries(come.map((c, i) => [c.id, now + i])) },
-        log: come.reduce((log, c) => appendLog(log, prev.day, `${c.name} has arrived at the Mountain Gate.`), prev.log),
-      };
+      if (!prev.protagonist.customized || prev.tutorial?.status === "active") return prev;
+      const next = admitStoryCompanions(prev);
+      if (next === prev) return prev;
+      const come = prev.companions.filter((c) => next.gateArrivals?.[c.id] != null && prev.gateArrivals?.[c.id] == null);
+      return { ...next, log: come.reduce((log, c) => appendLog(log, prev.day, `${c.name} has arrived at the Mountain Gate.`), prev.log) };
     });
-  }, [game.storyChapterIndex, game.storyBeatIndex, game.realmIndex, game.storyBeatsSeen?.length]);
+  }, [game.storyChapterIndex, game.storyBeatIndex, game.realmIndex, game.storyBeatsSeen?.length, game.buildings, game.realmStatus]);
 
   // Real-time 1-second Idle Tick (Qi, Stones, Gathering Progress & 10s Steward Pulse)
   useEffect(() => {

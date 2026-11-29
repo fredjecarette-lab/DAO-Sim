@@ -525,7 +525,8 @@ export const HANDBOOK: HandbookChapter[] = [
       {
         heading: "Visitors at the gate",
         items: [
-          "The **first three** visitors come quickly (a couple of minutes apart) so you can staff your first halls; the next five about **every 8 hours**; after that **one a day**, so each newcomer has a day of your attention. Never ahead of the story: whoever the current chapter introduces comes first.",
+          "**The main story brings its people.** Each companion it introduces climbs to your gate as soon as you have **read the scene** that brings them in (open the Chronicle tile: it says “A new scene · read it” when one is waiting). Nobody arrives before the story has told you about them.",
+          "Lin Yue is the exception: she is the first soul at your ruined gate, before the story's fourth scene names her.",
           "Later visitors come from distant realms as your Mountain Gate grows (or when you win their realm).",
           "Greet them at the **Grand Gate** (Sect map › Gate): open their story and finish their short gate quest, an audience, then a stipend or a small request. Once they join, they appear in Companions.",
         ],

@@ -3647,7 +3647,7 @@ export function generateProactiveReachOut(state: GameState): {
       passesGate(state, chosen.id, n) &&
       (!n.residence || (n.residence === "domain") === Boolean(chosen.staysInDomain)) &&
       !recentTexts.has(n.text.trim()) &&
-      !missingCostars(`note:${n.text.slice(0, 60)}`, n.text, state.companions, [chosen.id], state.chatHistory)
+      !missingCostars(`note:${n.text.slice(0, 60)}`, `${n.text}\n${n.thought}`, state.companions, [chosen.id], state.chatHistory)
   );
   if (notes.length > 0) {
     // Her dream's messages (data/dreams) come first while they are open; otherwise the closest affection bands.

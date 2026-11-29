@@ -256,6 +256,8 @@ export interface ReachOutNote {
   minTale?: number;
   /** Optional: not once her tale is past this chapter. */
   maxTale?: number;
+  /** Optional: other companions it refers to without naming them; waits until each has joined. */
+  needs?: string[];
   /** Her dream's messages (data/dreams): preferred over the affection bands while they are open. */
   priority?: boolean;
   /** A realm sovereign's: only while she rules in her realm ("domain", letters from her court) or lives at

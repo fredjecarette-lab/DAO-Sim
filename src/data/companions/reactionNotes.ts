@@ -325,7 +325,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     },
     {
       event: "welcomeBack",
-      text: "*Silver vapour curls beneath your lantern eaves, depositing a fresh sprig of willow and a calm note.* “The mountain wind sounded quieter for several days, Young Master {surname}. Azure Mist is glad to sense your steady aura returned to Cloudpeak.”",
+      needs: ["linyue"], text: "*Silver vapour curls beneath your lantern eaves, depositing a fresh sprig of willow and a calm note.* “The mountain wind sounded quieter for several days, Young Master {surname}. Azure Mist is glad to sense your steady aura returned to Cloudpeak.”",
       thought: "I told Little Yue I merely noticed the shifting clouds, though I watched the northern ridge every dusk.",
     },
     {
@@ -457,7 +457,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     },
     {
       event: "welcomeBack",
-      text: "*A Crimson Gorge outrider bows at your gate delivering a velvet-wrapped wine flagon and a languid note.* “Vanishing for days without sending a single spark south, boy? How dreadfully careless. Come make it up to me beside my spring.”",
+      needs: ["yunxi"], text: "*A Crimson Gorge outrider bows at your gate delivering a velvet-wrapped wine flagon and a languid note.* “Vanishing for days without sending a single spark south, boy? How dreadfully careless. Come make it up to me beside my spring.”",
       thought: "Even Yun Xi's mist stayed annoyingly smug while he was gone, and I am glad he is back.",
     },
     {
@@ -858,7 +858,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     },
     {
       event: "welcomeBack",
-      text: "*A crisp Frostveil dispatch arrives tucked beside a tiny carved splinter of blue winter jade.* “You returned before the snow melted off Our terrace. Good. Write promptly so I know the southern roads treated you civilly.”",
+      needs: ["yingxue"], text: "*A crisp Frostveil dispatch arrives tucked beside a tiny carved splinter of blue winter jade.* “You returned before the snow melted off Our terrace. Good. Write promptly so I know the southern roads treated you civilly.”",
       thought: "My bare fingers actually warmed sealing that slip, which Ying Xue must never notice.",
     },
     {
@@ -1315,7 +1315,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     },
     {
       event: "welcomeBack",
-      text: "*An uncatalogued sliver of pale meteor glass arrives by silver courier bird alongside her sardonic hand.* “Days of blank margin without a single line from Cloudpeak. Welcome back, villain. Do try to keep your story on schedule.”",
+      needs: ["moqing"], text: "*An uncatalogued sliver of pale meteor glass arrives by silver courier bird alongside her sardonic hand.* “Days of blank margin without a single line from Cloudpeak. Welcome back, villain. Do try to keep your story on schedule.”",
       thought: "Mo Qing caught me staring south from the observatory twice yesterday and laughed like an old owl.",
     },
     {
@@ -1348,7 +1348,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     },
     {
       event: "welcomeBack",
-      text: "*A scorching crimson ribbon binds a small lacquer jar of forbidden vintage delivered to your gate.* “Vanished for days without telling the one woman who actually remembers your old mischief, boy? Welcome home. Bring your cup north before I drink the cellar dry.”",
+      needs: ["chilian"], text: "*A scorching crimson ribbon binds a small lacquer jar of forbidden vintage delivered to your gate.* “Vanished for days without telling the one woman who actually remembers your old mischief, boy? Welcome home. Bring your cup north before I drink the cellar dry.”",
       thought: "Even Chi Lian noticed my temper grew sharper while his mountain went silent.",
     },
     {

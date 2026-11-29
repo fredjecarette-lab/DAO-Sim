@@ -42,6 +42,7 @@ import { RewardFlyOverlay, setLootCountResolver } from "./components/RewardFlyOv
 import { heldCountByName } from "./game/heldCount";
 import { SKILL_PLACE } from "./components/skills/skillPlaces";
 import { emitCraftLoot } from "./components/skills/craftLoot";
+import { WhereToFindSheet } from "./components/shell/WhereToFindSheet";
 import { CharacterCreatorModal } from "./components/CharacterCreatorModal";
 import { FullscreenDialogueModal } from "./components/FullscreenDialogueModal";
 import { PivotalSceneModal } from "./components/PivotalSceneModal";
@@ -4528,6 +4529,7 @@ export default function App() {
         }}
       />
       <RewardFlyOverlay />
+      <WhereToFindSheet />
       {boot.phase !== "done" && <StartupScreen done={boot.done} total={boot.total} leaving={boot.phase === "leaving"} />}
     </div>
     </GameNavContext.Provider>

@@ -364,6 +364,7 @@ export const HANDBOOK: HandbookChapter[] = [
         heading: "What levels give",
         items: [
           "New locations, recipes, tools and seeds.",
+          "**Missing an ingredient?** Tap its red chip on any recipe: a sheet lists the gathering spots and creatures that give it, with a button to go there.",
           "A one-time stone (and sometimes Insight) reward at each milestone level.",
           "Level 99 grants a **Dao Seal**: +10% to that skill and a small bonus to everything.",
           "Rarely (about once per 70 hours of activity) a **spirit pet** joins: +5% speed in its skill. Secret-Realm Expeditions can also bring one home.",

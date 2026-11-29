@@ -527,13 +527,17 @@ const MonsterSheet: React.FC<{
   const fp = mon && ms ? fightPreview(prof, mon, ms, kills) : null;
   const tier = bestiaryTier(kills);
   const isBoss = mon?.rank === 10;
+  // The creature itself, large across the top of the sheet (playtest: it was a small icon by the name); its
+  // cut-out stands in a soft glow, a dark silhouette until you have met it.
+  const heroArt = mon ? artFor("creatures", mon.id) : undefined;
+  const known = Boolean(mon && (unlocked || kills > 0));
   return (
     <Sheet
       open={Boolean(sheet)}
       onClose={onClose}
       title={mon && (unlocked || kills > 0) ? mon.name : "Unknown creature"}
       subtitle={mon && ms ? `${mon.title} · Lv ${ms.level} · ${zone?.name}` : undefined}
-      leading={mon ? <CreatureArt monster={mon} tone={isBoss ? "gold" : "ink"} size={36} /> : undefined}
+      leading={mon && !heroArt ? <CreatureArt monster={mon} tone={isBoss ? "gold" : "ink"} size={36} /> : undefined}
       footer={
         mon && zone && unlocked ? (
           isBoss ? (
@@ -554,6 +558,27 @@ const MonsterSheet: React.FC<{
     >
       {mon && ms && fp && (
         <div className="space-y-4">
+          {heroArt && (
+            <div className="relative -mt-1 flex h-52 items-end justify-center overflow-hidden rounded-lg">
+              <div
+                aria-hidden="true"
+                className="absolute inset-0"
+                style={{
+                  background: isBoss
+                    ? "radial-gradient(ellipse at 50% 62%, rgba(232,185,84,0.30), transparent 68%)"
+                    : "radial-gradient(ellipse at 50% 62%, rgba(158,36,51,0.22), transparent 68%)",
+                }}
+              />
+              <span aria-hidden="true" className="absolute bottom-2 left-1/2 h-4 w-40 -translate-x-1/2 rounded-[50%] bg-black/35 blur-[6px]" />
+              <img
+                src={heroArt}
+                alt={known ? mon.name : "An unknown creature"}
+                decoding="async"
+                className="relative h-full w-auto max-w-full object-contain object-bottom drop-shadow-[0_8px_16px_rgba(0,0,0,0.45)]"
+                style={known ? undefined : { filter: "brightness(0) opacity(0.55)" }}
+              />
+            </div>
+          )}
           {!isBoss ? (
             <div className="grid grid-cols-3 gap-1.5">
               <StatTile label="Health" value={n(ms.hp)} />

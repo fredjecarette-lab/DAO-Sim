@@ -11,6 +11,7 @@ import { levelForXp } from "../../data/skills/xp";
 import { DaoImg } from "../DaoImg";
 import { Button, InkIcon, ItemIcon, Panel, ScrollHeader, Seal, Stagger, cx } from "../ui";
 import type { ItemKind } from "../ui";
+import { showWhereToFind, type SourceKind } from "../../data/itemSources";
 
 /** Maps a cost line id ("res:copper_ore", "herb:grass", "pill:qiPill" …) to its item art. */
 export function costLineItem(id: string): { kind: ItemKind; key: string } | null {
@@ -57,13 +58,24 @@ export const NeedChip: React.FC<{
 }> = ({ kind, itemKey, stones, label, have, need, showName }) => {
   const ok = have >= need;
   const named = showName || (!ok && !stones);
+  // A missing ingredient can be tapped: a sheet says where to find it (data/itemSources.ts).
+  const findable = !ok && !stones && Boolean(itemKey) && kind != null && (SOURCE_KINDS as string[]).includes(kind);
+  const find = (e: React.SyntheticEvent) => {
+    e.stopPropagation();
+    e.preventDefault();
+    showWhereToFind(kind as SourceKind, itemKey!, label);
+  };
   return (
     <span
       title={`${label}: ${have.toLocaleString()} / ${need.toLocaleString()}`}
-      aria-label={`${label} ${have} of ${need}`}
+      aria-label={`${label} ${have} of ${need}${findable ? ", tap to see where to find it" : ""}`}
+      {...(findable
+        ? { role: "button", tabIndex: 0, onClick: find, onKeyDown: (e: React.KeyboardEvent) => (e.key === "Enter" || e.key === " ") && find(e) }
+        : {})}
       className={cx(
         "inline-flex h-7 max-w-full items-center gap-1 rounded-full border pl-[3px] pr-2 text-[11.5px] font-semibold tabular-nums",
-        ok ? "border-ink-2/20 bg-paper-4 text-ink" : "border-vermilion/35 bg-[#f8e6dd] text-vermilion"
+        ok ? "border-ink-2/20 bg-paper-4 text-ink" : "border-vermilion/35 bg-[#f8e6dd] text-vermilion",
+        findable && "pressable cursor-pointer"
       )}
     >
       {stones || !kind || !itemKey ? (
@@ -77,9 +89,11 @@ export const NeedChip: React.FC<{
       <span className="shrink-0">
         {stones ? formatNum(need) : `${formatNum(have)}/${formatNum(need)}`}
       </span>
+      {findable && <span aria-hidden="true" className="-mr-0.5 text-[11px] opacity-70">?</span>}
     </span>
   );
 };
+const SOURCE_KINDS: SourceKind[] = ["resource", "crop", "pill", "scroll", "dish"];
 
 /** A cost as NeedChips (used by upgrades, studies, drills, soil and expedition supplies). */
 export const CostChipRow: React.FC<{ lines: CostLine[]; showNames?: boolean; className?: string }> = ({

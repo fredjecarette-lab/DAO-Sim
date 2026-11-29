@@ -65,7 +65,7 @@ export const StoryDispatchModal: React.FC<StoryDispatchModalProps> = ({
             className="h-11 w-11 shrink-0 rounded-md object-cover object-top shadow-[0_0_0_1px_var(--thread)]"
           />
         ) : (
-          <Seal glyph={d ? CATEGORY_GLYPH[d.category] ?? "訊" : "訊"} tone="vermilion" size={34} stamp />
+          <Seal glyph={d ? CATEGORY_GLYPH[d.category] ?? "訊" : "訊"} tone="vermilion" size={34} stamp="moment" />
         )
       }
       footer={

@@ -444,7 +444,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
         {stage === "heart" && heartScene && (
           <div className="anim-unroll flex flex-1 flex-col gap-3">
             <div className="pt-2 text-center">
-              <Seal glyph="魔" tone="muted" size={44} stamp label="Heart Demon" />
+              <Seal glyph="魔" tone="muted" size={44} stamp="moment" label="Heart Demon" />
               <p className="mt-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#f0a3a0]">Heart Demon Trial</p>
               <h2 className="mt-0.5 font-heading text-[22px] font-bold leading-tight text-gold-2">{heartScene.scene.title}</h2>
             </div>
@@ -546,7 +546,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
             {outcome.success ? (
               <>
                 <div className="flex flex-col items-center pt-3 text-center">
-                  <Seal glyph="成" tone="vermilion" size={68} stamp label="Breakthrough success" />
+                  <Seal glyph="成" tone="vermilion" size={68} stamp="moment" label="Breakthrough success" />
                   <p className="mt-3 text-[11px] font-bold uppercase tracking-[0.22em] text-[#8fd6b4]">
                     {outcome.flawless ? `A flawless breakthrough · +${BREAKTHROUGH_TUNING.flawlessInsight} Dao Insight` : "Breakthrough success"}
                   </p>
@@ -598,7 +598,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
             ) : (
               <>
                 <div className="flex flex-col items-center pt-3 text-center">
-                  <Seal glyph="敗" tone="muted" size={56} stamp label="Breakthrough failed" />
+                  <Seal glyph="敗" tone="muted" size={56} stamp="moment" label="Breakthrough failed" />
                   <p className="mt-3 text-[11px] font-bold uppercase tracking-[0.22em] text-[#f0a3a0]">Breakthrough failed</p>
                   <h2 className="mt-1 font-heading text-[24px] font-bold text-[#f1eee6]">Qi Backlash</h2>
                   <p className="mt-0.5 text-[13px] text-[#b6b3aa]">

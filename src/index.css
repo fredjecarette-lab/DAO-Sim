@@ -272,14 +272,16 @@ h1, h2, h3, h4, .font-heading, .font-seal {
     transform: scale(1.9);
   }
 }
-.anim-seal-stamp::after {
-  content: "";
-  position: absolute;
-  inset: -2px;
-  border-radius: 6px;
-  background: radial-gradient(circle, rgba(168, 50, 42, 0.45) 0%, rgba(168, 50, 42, 0) 70%);
-  animation: uiInkSpread 520ms 180ms ease-out both;
-  pointer-events: none;
+/* The ink pressed out around a stamped seal (ui/Seal.tsx), outside its masked shape. */
+.seal-ink-ring {
+  border-radius: 22%;
+  box-shadow: 0 0 0 3px var(--seal-c), 0 0 14px 4px color-mix(in srgb, var(--seal-c) 60%, transparent);
+  opacity: 0;
+  animation: uiSealInk 650ms 330ms ease-out both;
+}
+@keyframes uiSealInk {
+  0% { opacity: 1; transform: scale(0.95) rotate(-3deg); }
+  100% { opacity: 0; transform: scale(2) rotate(-3deg); }
 }
 @media (prefers-reduced-motion: reduce) {
   .pressable,
@@ -291,7 +293,7 @@ h1, h2, h3, h4, .font-heading, .font-seal {
     scroll-behavior: auto;
   }
   .anim-stagger,
-  .anim-seal-stamp::after {
+  .seal-ink-ring {
     animation: none !important;
   }
 }
@@ -340,18 +342,12 @@ h1, h2, h3, h4, .font-heading, .font-seal {
   }
 }
 @keyframes uiSealStamp {
-  0% {
-    opacity: 0;
-    transform: scale(1.7) rotate(-14deg);
-  }
-  60% {
-    opacity: 1;
-    transform: scale(0.9) rotate(-2deg);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) rotate(-3deg);
-  }
+  /* Lifted above the page, then pressed down hard, a small rebound, and it rests at the shared tilt. */
+  0% { opacity: 0; transform: translateY(-10%) scale(2.2) rotate(-14deg); filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.35)); }
+  45% { opacity: 1; transform: translateY(0) scale(1.18) rotate(-6deg); filter: drop-shadow(0 6px 5px rgba(0, 0, 0, 0.3)); }
+  62% { transform: scale(0.88) rotate(-2deg); filter: drop-shadow(0 0 0 rgba(0, 0, 0, 0)); }
+  78% { transform: scale(1.05) rotate(-3.5deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-3deg); filter: none; }
 }
 @keyframes uiSheetUp {
   0% {
@@ -384,7 +380,7 @@ h1, h2, h3, h4, .font-heading, .font-seal {
   100% { opacity: 1; transform: scale(1); }
 }
 .anim-seal-stamp {
-  animation: uiSealStamp 420ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  animation: uiSealStamp 640ms cubic-bezier(0.3, 0.9, 0.4, 1) both;
 }
 .anim-sheet-up {
   animation: uiSheetUp 220ms cubic-bezier(0.16, 1, 0.3, 1);

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { cx } from "./cx";
 
 export type SealTone = "vermilion" | "jade" | "gold" | "ink" | "muted";
@@ -9,8 +9,14 @@ export interface SealProps {
   tone?: SealTone;
   /** Edge length in px (default 28). */
   size?: number;
-  /** Play the stamp animation once (e.g. when something becomes claimable). */
-  stamp?: boolean;
+  /**
+   * The stamp: the seal comes down onto the page with a ring of ink.
+   * - `true`: when this turns on while you are looking (a goal met, a step reached, something to claim).
+   * - `"moment"`: when the seal appears, for things that happen as they show (a breakthrough, a victory, a new
+   *   message); inside a window it waits until the window is on screen.
+   * Otherwise it never plays on page load (playtest: it ran on every visit, too small and quick to notice).
+   */
+  stamp?: boolean | "moment";
   className?: string;
   /** Accessible label; seals are decorative (aria-hidden) when omitted. */
   label?: string;
@@ -26,26 +32,63 @@ const TONE: Record<SealTone, { ink: string; text: string }> = {
 };
 
 /** A cinnabar seal's impression with a single glyph (worn edges, carved frame, one shared tilt: index.css .ui-seal). */
-export const Seal: React.FC<SealProps> = ({
-  glyph,
-  tone = "vermilion",
-  size = 28,
-  stamp = false,
-  className,
-  label,
-}) => (
-  <span
-    role={label ? "img" : undefined}
-    aria-label={label}
-    aria-hidden={label ? undefined : true}
-    className={cx(
-      "ui-seal font-seal relative inline-grid shrink-0 place-items-center leading-none",
-      TONE[tone].text,
-      stamp && "anim-seal-stamp",
-      className
-    )}
-    style={{ width: size, height: size, fontSize: Math.round(size * 0.62), ["--seal-c" as string]: TONE[tone].ink }}
-  >
-    <span className="ui-seal-glyph">{glyph}</span>
-  </span>
-);
+export const Seal: React.FC<SealProps> = ({ glyph, tone = "vermilion", size = 28, stamp = false, className, label }) => {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [run, setRun] = useState(0);
+  const was = useRef(Boolean(stamp));
+  // "moment": once, as it appears (after its window, if any, has come in).
+  useEffect(() => {
+    if (stamp !== "moment") return;
+    const el = ref.current;
+    const waiting = el?.closest("[data-window-wait]");
+    let t = 0;
+    const go = () => (t = window.setTimeout(() => setRun((n) => n + 1), 180));
+    if (!waiting) {
+      go();
+      return () => window.clearTimeout(t);
+    }
+    const mo = new MutationObserver(() => {
+      if (!waiting.hasAttribute("data-window-wait")) {
+        mo.disconnect();
+        go();
+      }
+    });
+    mo.observe(waiting, { attributes: true, attributeFilter: ["data-window-wait"] });
+    return () => {
+      mo.disconnect();
+      window.clearTimeout(t);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  // true: when it turns on while mounted.
+  useEffect(() => {
+    const on = stamp === true;
+    if (on && !was.current) setRun((n) => n + 1);
+    was.current = on || stamp === "moment";
+  }, [stamp]);
+  return (
+    <span
+      ref={ref}
+      role={label ? "img" : undefined}
+      aria-label={label}
+      aria-hidden={label ? undefined : true}
+      className={cx("relative inline-grid shrink-0", className)}
+      style={{ width: size, height: size }}
+    >
+      <span
+        key={run}
+        className={cx(
+          "ui-seal font-seal absolute inset-0 grid place-items-center leading-none",
+          TONE[tone].text,
+          run > 0 && "anim-seal-stamp",
+          // A moment's seal is not there before it comes down.
+          stamp === "moment" && run === 0 && "opacity-0"
+        )}
+        style={{ fontSize: Math.round(size * 0.62), ["--seal-c" as string]: TONE[tone].ink }}
+      >
+        <span className="ui-seal-glyph">{glyph}</span>
+      </span>
+      {run > 0 && <span key={`ink${run}`} aria-hidden="true" className="seal-ink-ring pointer-events-none absolute inset-0" style={{ ["--seal-c" as string]: TONE[tone].ink }} />}
+    </span>
+  );
+};

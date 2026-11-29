@@ -102,6 +102,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 30,
+      needs: ["qingxue"],
       text: "“The frost saintess practised her seventh form at dawn. I was not watching. I simply happened to be awake, on her roof, with a very good view. Tell her nothing~”",
       thought: "Nine forms. I know all nine. I will deny this under torture.",
     },

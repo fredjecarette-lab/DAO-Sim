@@ -13,15 +13,23 @@ export interface StoryGate {
   minTale?: number;
   /** Not once her tale is past this chapter (for notes about something in her tale still to come). */
   maxTale?: number;
+  /** Other companions the line refers to without naming them ("the frost saintess"): it waits until each has
+   *  joined (names are caught automatically, data/companions/costars.ts). */
+  needs?: string[];
 }
 
-export function passesGate(state: Pick<GameState, "storyChapterIndex" | "storyFlags" | "companionQuests">, companionId: string, g: StoryGate): boolean {
+export function passesGate(
+  state: Pick<GameState, "storyChapterIndex" | "storyFlags" | "companionQuests"> & Partial<Pick<GameState, "companions">>,
+  companionId: string,
+  g: StoryGate
+): boolean {
   const chapter = state.storyChapterIndex + 1;
   if (g.minChapter && chapter < g.minChapter) return false;
   if (g.maxChapter && chapter > g.maxChapter) return false;
   if (g.flag && !state.storyFlags.includes(g.flag)) return false;
   if (g.notFlag && (Array.isArray(g.notFlag) ? g.notFlag : [g.notFlag]).some((f) => state.storyFlags.includes(f))) return false;
   if (g.minTale && (state.companionQuests?.[companionId] ?? 0) < g.minTale) return false;
+  if (g.needs?.length && state.companions && g.needs.some((id) => !state.companions!.find((c) => c.id === id)?.recruited)) return false;
   if (g.maxTale !== undefined && (state.companionQuests?.[companionId] ?? 0) > g.maxTale) return false;
   return true;
 }

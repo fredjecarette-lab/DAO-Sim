@@ -1,7 +1,8 @@
 // Who else is in a scene? Talks, notes and court scenes that bring in another companion wait
 // until that companion has joined the sect, so you never meet someone in a scene before you've
-// met them in the game. Domain sovereigns (Empress Ye Mo, Demoness Chi Lian…) are public figures
-// whose names everyone knows, so mentioning them never holds a scene back.
+// met them in the game. A domain sovereign counts as met once you have held court with her (when the caller
+// passes chatHistory). Lines that refer to someone only by an epithet ("the frost saintess") list them in
+// `needs` (game/storyGate.ts).
 
 import type { Companion } from "../../types/game";
 

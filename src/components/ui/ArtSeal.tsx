@@ -23,7 +23,8 @@ export const ArtSeal: React.FC<SealProps & { category: string; id: string }> = (
       className={cx(
         "shrink-0 rounded-md object-cover shadow-[0_0_0_1px_var(--thread)]",
         seal.tone === "muted" && "opacity-55 grayscale",
-        seal.stamp && "anim-seal-stamp",
+        // A painted icon pops in without the seal's tilt (it is a picture, not an ink stamp).
+        seal.stamp && "anim-art-pop",
         seal.className
       )}
       style={{ width: size, height: size }}

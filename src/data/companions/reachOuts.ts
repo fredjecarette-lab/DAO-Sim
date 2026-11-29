@@ -22,10 +22,8 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 30,
-      text: "“Brother's letters don't sound like him any more. They sound like an old man using his hand. Senior Brother... if you see Feng'er at the tournament, please don't let him turn into someone I have to grieve.”",
+      minChapter: 2, maxChapter: 2, notFlag: "conquered_first_realm", text: "“Brother's letters don't sound like him any more. They sound like an old man using his hand. Senior Brother... if you see Feng'er at the tournament, please don't let him turn into someone I have to grieve.”",
       thought: "I keep binding the wound and it keeps opening. Maybe it was never mine to bind.",
-      minChapter: 2,
-      maxChapter: 2,
     },
     {
       minAffection: 45,
@@ -99,9 +97,8 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 15,
-      text: "“Lin Feng's grandpa-in-a-ring whispered him three answers at the tournament. I counted. I could have poisoned the boy, my saint, but how vulgar, when watching you take him apart was so much better theatre. The audience adores a smile before the fall~”",
+      minChapter: 3, minTale: 2, text: "“Lin Feng's grandpa-in-a-ring whispered him three answers at the tournament. I counted. I could have poisoned the boy, my saint, but how vulgar, when watching you take him apart was so much better theatre. The audience adores a smile before the fall~”",
       thought: "The Script wrote me to drug that boy and die for it. I'd rather watch him trip over his own luck.",
-      minChapter: 3,
     },
     {
       minAffection: 30,
@@ -122,7 +119,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 75,
-      text: "“I'm on your desk. I've moved your ledgers. I'm wearing your outer robe and very little else, and I've written you a scene. Come and learn your lines, my saint~”",
+      minTale: 2, text: "“I'm on your desk. I've moved your ledgers. I'm wearing your outer robe and very little else, and I've written you a scene. Come and learn your lines, my saint~”",
       thought: "Nobody has ever found me dull. He found my page dull. I am going to make him eat those words, slowly.",
     },
     {
@@ -141,7 +138,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 15,
       text: "“The ring on Lin Feng's hand spoke during the tournament. I heard it. You did not look surprised. I would like an explanation, at your earliest convenience, in writing.”",
-      thought: "The Script says I fall for him in the snow. I felt nothing but cold.",
+      thought: "The elders' foretelling says I fall for him in the snow. I felt nothing but cold.",
       minChapter: 3,
     },
     {
@@ -157,9 +154,8 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 60,
-      text: "“The elders knew. They arrange the Sons of Destiny's glory on purpose. Do not come to comfort me. ...Come anyway. I will be on the east wall.”",
+      minChapter: 4, minTale: 3, text: "“The elders knew. They arrange the Sons of Destiny's glory on purpose. Do not come to comfort me. ...Come anyway. I will be on the east wall.”",
       thought: "If my faith was in the Alliance, it is gone. If it was in what is right, it has only moved.",
-      minChapter: 4,
     },
     {
       minAffection: 75,
@@ -168,7 +164,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 90,
-      text: "“{name}. My sword is on the rack. My hair is down. One: I am not cold. Two: I do not wish to be alone. Three: come and hear the third point in person.”",
+      minTale: 3, text: "“{name}. My sword is on the rack. My hair is down. One: I am not cold. Two: I do not wish to be alone. Three: come and hear the third point in person.”",
       thought: "I cut my red thread myself. I am choosing where to tie the next one.",
     },
   ],
@@ -198,9 +194,8 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 60,
-      text: "“Lin Feng's people sent me a letter. They offered me a place at his side and a 'righteous cause'. I burned it. I'm telling you because I don't ever want there to be a secret between us, Big Brother.”",
+      minChapter: 3, minTale: 3, text: "“Lin Feng's people sent me a letter. They offered me a place at his side and a 'righteous cause'. I burned it. I'm telling you because I don't ever want there to be a secret between us, Big Brother.”",
       thought: "Why did it feel like the letter already knew my name before I read it?",
-      minChapter: 3,
     },
     {
       minAffection: 75,
@@ -209,7 +204,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 90,
-      text: "“Big Brother. I know you're more than you say. Whatever you are, my sword's yours. Master would've liked you. ...He'd have been terrified of you too. But he'd have liked you!”",
+      minTale: 2, text: "“Big Brother. I know you're more than you say. Whatever you are, my sword's yours. Master would've liked you. ...He'd have been terrified of you too. But he'd have liked you!”",
       thought: "The Script wrote me to betray him. I'm going to be the worst-written brother in history.",
     },
   ],
@@ -227,10 +222,8 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 30,
-      text: "“Lin Feng at the tournament. Seen that kind of luck before, at Black Reed Pass. Thirty-one good men paid for it. Keep that boy away from our people, Sect Master.”",
+      minChapter: 2, maxChapter: 2, flag: "conquered_first_realm", text: "“Lin Feng at the tournament. Seen that kind of luck before, at Black Reed Pass. Thirty-one good men paid for it. Keep that boy away from our people, Sect Master.”",
       thought: "The smell's the same. Gold on top, blood underneath.",
-      minChapter: 2,
-      maxChapter: 2,
     },
     {
       minAffection: 45,
@@ -246,9 +239,8 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 75,
-      text: "“Passed Xie Wuyou on the stair today. Neither of us said a word. Used to be because I hated him. Now I'm not sure what the silence is for. You know anything about that, Sect Master?”",
+      minChapter: 3, minTale: 3, text: "“Passed Xie Wuyou on the stair today. Neither of us said a word. Used to be because I hated him. Now I'm not sure what the silence is for. You know anything about that, Sect Master?”",
       thought: "Some silences you keep because the words would cost too much. Can't tell yet whether that one's his or mine.",
-      minChapter: 3,
     },
     {
       minAffection: 90,
@@ -270,9 +262,8 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 30,
-      text: "“Feng'er came to my spring again with that ring whispering on his hand, and he looked at me the way the old soul told him to look. I sent him away. I should like, very much, to stop being written as anything to a boy I once bandaged.”",
+      minChapter: 2, maxChapter: 2, text: "“Feng'er came to my spring again with that ring whispering on his hand, and he looked at me the way the old soul told him to look. I sent him away. I should like, very much, to stop being written as anything to a boy I once bandaged.”",
       thought: "A romance I never consented to. The horror of it is how patiently Heaven waits.",
-      minChapter: 2,
     },
     {
       minAffection: 45,
@@ -364,10 +355,8 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 60,
-      text: "“Qin Haoran is in Frostveil. With my clan's art. I will not go alone. If I go, I go with you. That is all.”",
+      minChapter: 6, maxChapter: 6, minTale: 2, text: "“Qin Haoran is in Frostveil. With my clan's art. I will not go alone. If I go, I go with you. That is all.”",
       thought: "They gave my inheritance to a stranger in the snow and called it his luck. I will take it back. Not alone.",
-      minChapter: 6,
-      maxChapter: 6,
     },
     {
       minAffection: 75,
@@ -404,9 +393,8 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 60,
-      text: "“Liu Qing is in the Jade Metropolis. Four years of silence, and I still tune my pipa to her voice. You've met her. Tell me: did she sound like she missed anyone?”",
+      minChapter: 4, notFlag: "bond_mingyue_complete", text: "“Liu Qing is in the Jade Metropolis. Four years of silence, and I still tune my pipa to her voice. You've met her. Tell me: did she sound like she missed anyone?”",
       thought: "If he says yes, I'll weep. If he says no, I'll know he's lying. He doesn't lie. Oh no.",
-      minChapter: 4,
     },
     {
       minAffection: 75,
@@ -433,7 +421,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 30,
-      text: "“Shen Lian slowed the poison. Brought her ghost-orchid. Said nothing. ...Thank you.”",
+      minTale: 2, text: "“Shen Lian slowed the poison. Brought her ghost-orchid. Said nothing. ...Thank you.”",
       thought: "Three moons. Then the poison finishes the contract. Or someone finishes the poison.",
     },
     {
@@ -453,7 +441,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 90,
-      text: "“Contract void. Still coming. Every night. Leave the window open. Wear less.”",
+      minTale: 4, text: "“Contract void. Still coming. Every night. Leave the window open. Wear less.”",
       thought: "Bought at six. Numbered. Tonight I have a name. He says it.",
     },
   ],
@@ -478,7 +466,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
       minAffection: 45,
       text: "“Han Feng glared at me across the courtyard again. He does not yet know I am the reason he has a neck to glare with. I prefer it that way, my lord. Please do not tell him.”",
       thought: "One altered order, twenty years ago. The only kindness in my Ledger. I will not spend it on gratitude.",
-      notFlag: "hanfeng_learned_exile_truth",
+      notFlag: ["hanfeng_learned_exile_truth", "xiewuyou_faced_hanfeng"],
     },
     {
       minAffection: 60,
@@ -488,9 +476,8 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 75,
-      text: "“The Correction at your Golden Core. Lightning from a cloudless sky. I know that lightning, my lord; it took my wife and my son. Permit me to stand at your door when it comes.”",
+      minChapter: 5, maxChapter: 5, text: "“The Correction at your Golden Core. Lightning from a cloudless sky. I know that lightning, my lord; it took my wife and my son. Permit me to stand at your door when it comes.”",
       thought: "I could not stop it then. I will watch it fail now.",
-      minChapter: 5,
     },
     {
       minAffection: 90,
@@ -522,7 +509,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 60,
-      text: "“I heard her voice in the steam again. The old woman's. I didn't answer. Don't make me talk about it, boy. Come and make me forget it.”",
+      notFlag: "chilian_answered_chiyue", text: "“I heard her voice in the steam again. The old woman's. I didn't answer. Don't make me talk about it, boy. Come and make me forget it.”",
       thought: "She tore the sky. She couldn't spare a word for my mother. I won't spare one for her.",
     },
     {
@@ -557,7 +544,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 45,
-      text: "“There is an entry in the Tribunal's oldest ledger, copied forward for ten thousand years: 'Cloudpeak: Corrected'. My lord, I don't like debts I can't read. Do you know who wrote it?”",
+      minTale: 1, maxTale: 1, text: "“There is an entry in the Tribunal's oldest ledger, copied forward for ten thousand years: 'Cloudpeak: Corrected'. My lord, I don't like debts I can't read. Do you know who wrote it?”",
       thought: "He went very still. Only for a breath. I have built a career on breaths like that.",
     },
     {
@@ -693,9 +680,8 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 90,
-      text: "“Tie Shan's here. Twenty years and he still knocks twice on everything. Road's long, Brother. Glad I'm walking it with you.”",
+      minChapter: 7, minTale: 3, text: "“Tie Shan's here. Twenty years and he still knocks twice on everything. Road's long, Brother. Glad I'm walking it with you.”",
       thought: "Black thread, he said. Marked to die guarding a convoy nobody remembers. I'm still here. So's he.",
-      minChapter: 7,
     },
   ],
 
@@ -764,9 +750,8 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 60,
-      text: "“That cauldron in the Sanctuary hums at me like a hungry man looks at a meal. I've been too polite to say anything. I'm saying it to you. I don't want to be a pill, Sunlight.”",
+      minChapter: 5, maxChapter: 5, text: "“That cauldron in the Sanctuary hums at me like a hungry man looks at a meal. I've been too polite to say anything. I'm saying it to you. I don't want to be a pill, Sunlight.”",
       thought: "‘The most beautiful sacrifice of the era.’ I'd rather be the most annoying survivor.",
-      minChapter: 5,
     },
     {
       minAffection: 75,
@@ -838,15 +823,13 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 45,
-      text: "“Qingyang hasn't written in a month. The cauldron speaks to him more than I do now. Brother, how does one save a student who no longer thinks he needs saving?”",
+      minChapter: 5, maxChapter: 5, text: "“Qingyang hasn't written in a month. The cauldron speaks to him more than I do now. Brother, how does one save a student who no longer thinks he needs saving?”",
       thought: "I taught him to read a pulse. Something else is teaching him to read people as ingredients.",
-      minChapter: 5,
     },
     {
       minAffection: 60,
-      text: "“Someone has forged entries in the Sanctuary ledger in my hand. Very good forgery. Hm. Heaven has steady penmanship.”",
+      minChapter: 5, minTale: 2, text: "“Someone has forged entries in the Sanctuary ledger in my hand. Very good forgery. Hm. Heaven has steady penmanship.”",
       thought: "The jealous old master who steals the cauldron. I've read my own obituary. It's badly written.",
-      minChapter: 5,
     },
     {
       minAffection: 75,
@@ -855,7 +838,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 90,
-      text: "“Brother. Your pulse is steady. Mine isn't, because I'm finally saying it: thank you. For keeping my boy alive when Heaven wanted him burned green. Hm. Don't make it a thing.”",
+      minChapter: 6, text: "“Brother. Your pulse is steady. Mine isn't, because I'm finally saying it: thank you. For keeping my boy alive when Heaven wanted him burned green. Hm. Don't make it a thing.”",
       thought: "Folio, page one: some cures are people.",
     },
   ],
@@ -1000,7 +983,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 45,
-      text: "“The Snow Queen never said why she let us camp on her border. I think I know now. She was waiting for someone to ask the right question. You asked it.”",
+      minChapter: 7, text: "“The Snow Queen never said why she let us camp on her border. I think I know now. She was waiting for someone to ask the right question. You asked it.”",
       thought: "Ice that keeps eight hundred men alive isn't cold. It's patient.",
     },
     {
@@ -1011,7 +994,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 75,
-      text: "“Bai Ke. Bai Zhan's brother. Bottom of my ration list at the Iron Gate. I signed it. Every time I see a gilded spear I remember the signature. Brother... how does a man carry a name like that?”",
+      minTale: 3, text: "“Bai Ke. Bai Zhan's brother. Bottom of my ration list at the Iron Gate. I signed it. Every time I see a gilded spear I remember the signature. Brother... how does a man carry a name like that?”",
       thought: "Put the sick at the bottom. Every morning for nineteen days. I remember every name.",
     },
     {
@@ -1040,9 +1023,8 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 45,
-      text: "“Our uncles' letters bore an Upper Tribunal seal. You knew. Why should We trust a man who knows too much? ...Answer in person.”",
+      minChapter: 6, minTale: 2, text: "“Our uncles' letters bore an Upper Tribunal seal. You knew. Why should We trust a man who knows too much? ...Answer in person.”",
       thought: "I keep asking. He keeps answering. I am running out of reasons to ask.",
-      minChapter: 6,
     },
     {
       minAffection: 60,
@@ -1051,7 +1033,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 75,
-      text: "“The Frost Heart is cold tonight. I have removed a gauntlet. I am... waiting. Kneel… no. Come.”",
+      minTale: 1, text: "“The Frost Heart is cold tonight. I have removed a gauntlet. I am... waiting. Kneel… no. Come.”",
       thought: "Kneel. I always begin it. With him the word dies in my mouth and something warmer replaces it.",
     },
     {
@@ -1067,7 +1049,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
   duguxue: [
     {
       minAffection: 0,
-      text: "“You told me Duan Lie's words before he said them. Teach me the trick. Or fight me. Either. Both.”",
+      minTale: 3, text: "“You told me Duan Lie's words before he said them. Teach me the trick. Or fight me. Either. Both.”",
       thought: "First fight in nineteen years that felt like mine.",
     },
     {
@@ -1087,9 +1069,8 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 60,
-      text: "“Ashfall Pass. I'm written to kneel there. I don't kneel. Whenever Heaven stages that page, now or again, I want you at my back.”",
+      minChapter: 7, minTale: 2, text: "“Ashfall Pass. I'm written to kneel there. I don't kneel. Whenever Heaven stages that page, now or again, I want you at my back.”",
       thought: "A hundred children for one blade-bride. Whetted for a war-god. I'll cut the page in half.",
-      minChapter: 7,
     },
     {
       minAffection: 75,
@@ -1131,9 +1112,8 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 75,
-      text: "“The halberd dream again. Every fold perfect, every fold my death, even now it's out of the fire. {name}... I'm scared.” *She has never used your name before.* “Come quench it out of me.”",
+      minChapter: 7, minTale: 3, text: "“The halberd dream again. Every fold perfect, every fold my death, even now it's out of the fire. {name}... I'm scared.” *She has never used your name before.* “Come quench it out of me.”",
       thought: "'Then let's give it a flaw.' Nobody else ever said that. I'd give him anything for that sentence.",
-      minChapter: 7,
     },
     {
       minAffection: 90,
@@ -1178,7 +1158,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 90,
-      text: "*Two knocks on your shoulder.* “Little brother. Heaven wrote me dead at Ashfall. You wrote me a kitchen. I picked cooking.”",
+      minTale: 2, text: "*Two knocks on your shoulder.* “Little brother. Heaven wrote me dead at Ashfall. You wrote me a kitchen. I picked cooking.”",
       thought: "Then who holds the wall? We do. Both of us.",
     },
   ],
@@ -1247,7 +1227,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 60,
-      text: "“The hunters who burned my warren... their threads lead to Cardinal Yin, don't they? Don't answer. Hold my tail. The real one.”",
+      minTale: 2, text: "“The hunters who burned my warren... their threads lead to Cardinal Yin, don't they? Don't answer. Hold my tail. The real one.”",
       thought: "Eight borrowed tails. One true. He's the only one who ever knew which.",
       minChapter: 8,
     },
@@ -1258,7 +1238,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 90,
-      text: "“No illusions tonight. No tails I didn't grow. Just one old fox who's never once been seen, asking you to look. Slowly, little villain.”",
+      minTale: 4, text: "“No illusions tonight. No tails I didn't grow. Just one old fox who's never once been seen, asking you to look. Slowly, little villain.”",
       thought: "I went quiet and plain. It's terrifying. I'd do it every night for him.",
     },
     {
@@ -1286,7 +1266,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 45,
-      text: "“Ye Xuan offered to finish this one's wedding rite. He said 'freed and reborn' as though it were a gift. This one put out every lantern in the hall.”",
+      minTale: 2, text: "“Ye Xuan offered to finish this one's wedding rite. He said 'freed and reborn' as though it were a gift. This one put out every lantern in the hall.”",
       thought: "Another hero. Another rite. Another hand reaching for my veil as if it were a door handle.",
       minChapter: 8,
     },
@@ -1303,7 +1283,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 90,
-      text: "“The veil. Four hundred years. This one would like you to lift it, not to tie a vow. Only to see. And then, if it please you... not to stop.”",
+      notFlag: "bond_shuyao_complete", text: "“The veil. Four hundred years. This one would like you to lift it, not to tie a vow. Only to see. And then, if it please you... not to stop.”",
       thought: "Who do I want to be when I stop waiting? Someone who is not waiting. Tonight.",
     },
   ],
@@ -1338,6 +1318,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 75,
+      maxTale: 2,
       text: "“In the Script, Ye Xuan takes my head on the palace steps as his first flourish. I have read the sentence. It lacks due process. Let us appeal it, Sect Master.”",
       thought: "Never an innocent neck. I'd like to keep that rule. Mine included.",
       minChapter: 8,
@@ -1429,6 +1410,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 75,
+      maxTale: 2,
       text: "“Jiang Wuya's coronation trial is in three days. This one is written to fall into his arms before the whole Citadel. This one would rather fall elsewhere. Earlier. Tonight.”",
       thought: "Blunt. Mortifying. True. By the Pavilion's rites, I have no rite for this.",
       minChapter: 9,
@@ -1464,7 +1446,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 60,
-      text: "“My sister's name is on one locked page. Qing Yan. No one else alive remembers her. Would you read it aloud, once? So it has been said by someone other than me.”",
+      minTale: 2, text: "“My sister's name is on one locked page. Qing Yan. No one else alive remembers her. Would you read it aloud, once? So it has been said by someone other than me.”",
       thought: "I wrote her out of history on the Patriarch's order. He could write her back in. With his voice alone.",
     },
     {
@@ -1493,9 +1475,8 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 30,
-      text: "“Shen Yi walked away from the coronation. I have never been so proud of a disobedience. Report ends.”",
+      minChapter: 10, text: "“Shen Yi walked away from the coronation. I have never been so proud of a disobedience. Report ends.”",
       thought: "I taught her the halberd. Someone else taught her to choose. I am grateful to him.",
-      minChapter: 9,
     },
     {
       minAffection: 45,
@@ -1549,15 +1530,13 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 75,
-      text: "“The surname Mo is not my family's. It was kept, in silence, by the last disciples who fled Cloudpeak's fire, master to pupil, for ten thousand years, in honour of a founder no one remembered. ...Welcome home, young master.”",
+      minChapter: 10, minTale: 1, text: "“The surname Mo is not my family's. It was kept, in silence, by the last disciples who fled Cloudpeak's fire, master to pupil, for ten thousand years, in honour of a founder no one remembered. ...Welcome home, young master.”",
       thought: "I lifted the blindfold once in two hundred years. To see him. It was worth the light.",
-      minChapter: 10,
     },
     {
       minAffection: 90,
-      text: "“For two centuries I said 'it is written'. Tonight I say 'it was written'. Past tense. Thank you, Brother.”",
+      minChapter: 11, minTale: 3, text: "“For two centuries I said 'it is written'. Tonight I say 'it was written'. Past tense. Thank you, Brother.”",
       thought: "The last page of every era is a Correction. Not this era. I have checked the stars twice.",
-      minChapter: 11,
     },
   ],
 
@@ -1591,9 +1570,8 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 75,
-      text: "“Gu Qingcheng sent me a bottle of wine this morning. One, she writes, for each year I called her a traitor, with eight to follow. I have never been forgiven in instalments. Come and explain it to me. Privately. Tonight.”",
+      minChapter: 9, minTale: 2, text: "“Gu Qingcheng sent me a bottle of wine this morning. One, she writes, for each year I called her a traitor, with eight to follow. I have never been forgiven in instalments. Come and explain it to me. Privately. Tonight.”",
       thought: "I gave her away at sixteen like a jade ornament. I called it statecraft. It was cowardice with a seal on it.",
-      minChapter: 9,
     },
     {
       minAffection: 90,
@@ -1628,9 +1606,8 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 60,
-      text: "“‘And the villain refused.’ One line in the margin of a burned page. I read it every night for five hundred years. Then you walked into my court. I hadn't prepared for the footnote to be handsome.”",
+      minChapter: 10, minTale: 2, text: "“‘And the villain refused.’ One line in the margin of a burned page. I read it every night for five hundred years. Then you walked into my court. I hadn't prepared for the footnote to be handsome.”",
       thought: "I stopped saving people. Three friends Corrected. He makes me want to try again. Dangerous.",
-      minChapter: 10,
     },
     {
       minAffection: 75,
@@ -1653,9 +1630,8 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 15,
-      text: "“Heaven sent another Echo to my door this morning. Third this week. I used him to reheat my tea. You'd have liked it, boy.”",
+      minChapter: 11, maxChapter: 11, text: "“Heaven sent another Echo to my door this morning. Third this week. I used him to reheat my tea. You'd have liked it, boy.”",
       thought: "Rewritten heroes wearing borrowed light. The Script is running out of ink. Good.",
-      minChapter: 11,
     },
     {
       minAffection: 30,

@@ -505,7 +505,7 @@ const FENGZHI: LivingTogetherPack = {
       thought: "Half the harbour drank to him tonight. The other half drank to the holiday. Both correct.",
     },
     breakthroughFailed: {
-      text: "*A letter on jade paper, with no seal at all.* “Sovereign. I have lost games I thought were won, and won games I had given up. A board is not decided by one bad move.” *Beneath:* “I am coming to Cloudpeak. Do not argue. It is decreed.”",
+      minTale: 1, text: "*A letter on jade paper, with no seal at all.* “Sovereign. I have lost games I thought were won, and won games I had given up. A board is not decided by one bad move.” *Beneath:* “I am coming to Cloudpeak. Do not argue. It is decreed.”",
       thought: "I left the city to the regents for a man who didn't break through. I'd do it every time.",
     },
     welcomeBack: {

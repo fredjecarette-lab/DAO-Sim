@@ -2475,7 +2475,7 @@ export function pickEligibleDispatch(state: GameState): StoryDispatchEvent | nul
   const castOk = (t: (typeof DISPATCH_TEMPLATES)[number]) => {
     const sp = t.speakerId ? state.companions.find((c) => c.id === t.speakerId) : undefined;
     if (sp && !sp.recruited && !sp.staysInDomain) return false;
-    return !missingCostars(`disp:${t.id}`, `${t.title}\n${t.subtitle}\n${t.text(state)}`, state.companions, t.speakerId ? [t.speakerId] : []);
+    return !missingCostars(`disp:${t.id}`, `${t.title}\n${t.subtitle}\n${t.text(state)}`, state.companions, t.speakerId ? [t.speakerId] : [], state.chatHistory);
   };
   // Prefer unseen eligible events first
   const unseen = DISPATCH_TEMPLATES.filter(

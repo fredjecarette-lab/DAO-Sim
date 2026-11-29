@@ -8,9 +8,11 @@
 // a messenger, a gift, a sending-talisman — never in person at Cloudpeak.
 // {realm} may be used and becomes the realm just reached (e.g. "Golden Core"). Optional.
 
+import type { StoryGate } from "../../game/storyGate";
+
 export type BreakthroughBand = "early" | "mid" | "late";
 
-export interface BreakthroughNote {
+export interface BreakthroughNote extends StoryGate {
   band: BreakthroughBand;
   /** 1–3 sentences. *Actions in asterisks*, speech in “curly quotes”. */
   text: string;
@@ -37,7 +39,7 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     },
     {
       band: "mid",
-      text: "*Pressed dew-petals slip from a folded prescription sheet she hands you with quiet pride.* “I took notes on the mountain's pulse while you climbed. Your qi is gentler than thunder and far stronger, {name}.”",
+      minChapter: 3, text: "*Pressed dew-petals slip from a folded prescription sheet she hands you with quiet pride.* “I took notes on the mountain's pulse while you climbed. Your qi is gentler than thunder and far stronger, {name}.”",
       thought: "Every realm he claims puts another mile between us and the dark thread I used to fear.",
     },
     {
@@ -428,7 +430,7 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     },
     {
       band: "mid",
-      text: "*He inclines his head with his back turned entirely to the open doorway, a rare gesture of absolute trust.* “Congratulations on {realm}, my lord. I felt the board shift across three provinces; several hypocrites have just lost their sleep.”",
+      text: "*He inclines his head from his seat by the window, a weiqi stone still balanced between two fingers.* “Congratulations on {realm}, my lord. I felt the board shift across three provinces; several hypocrites have just lost their sleep.”",
       thought: "They called me mad for reading the archives, yet here stands the proof rising faster than fate can ink.",
     },
     {
@@ -570,7 +572,7 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     },
     {
       band: "late",
-      text: "*The frontier captain stands bareheaded in the settling wind, looking up at the cleared heavens before nodding firmly.* “{realm}. Furthest pass I've ever seen a man reach, Brother. Still got rations enough to walk beside you.”",
+      minTale: 3, text: "*The frontier captain stands bareheaded in the settling wind, looking up at the cleared heavens before nodding firmly.* “{realm}. Furthest pass I've ever seen a man reach, Brother. Still got rations enough to walk beside you.”",
       thought: "I used to think my road ended on a bandit ridge, yet here I stand watching him redraw the map.",
     },
     {
@@ -641,7 +643,7 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     },
     {
       band: "late",
-      text: "*She presses a cool, fragrant sprig behind your ear and grins up without a trace of shyness.* “You touched {realm} and still bent down so I could reach! Stay in the grove with me tonight; the bamboo promised not to peek!”",
+      minTale: 4, text: "*She presses a cool, fragrant sprig behind your ear and grins up without a trace of shyness.* “You touched {realm} and still bent down so I could reach! Stay in the grove with me tonight; the bamboo promised not to peek!”",
       thought: "No matter how high his branches climb into heaven, I know my roots are tangled safely with his.",
     },
   ],
@@ -825,7 +827,7 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     {
       band: "mid",
       text: "*He stands beside the granary ledger nodding slowly, his scarred knuckles resting on his belt.* “{realm} rolled right over the stockade wall, My Lord. Two hundred veterans stopped sharpening spears just to grin. That kind of strength feeds an army better than speeches.”",
-      thought: "Eight hundred men we lost at the Iron Gate, and under his banner I swear we will not lose another line to court rot.",
+      thought: "Three thousand marched to the Iron Gate and eight hundred walked out; under his banner I swear we will not lose another line to court rot.",
     },
     {
       band: "mid",
@@ -923,7 +925,7 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     },
     {
       band: "mid",
-      text: "*She rests her bare, heat-flushed forearms on your desk and eyes you with earthy amusement.* “{realm}! My furnace embers jumped three spans high when you crossed. Sit still; let me check whether that new temper left any rough edges.”",
+      minTale: 3, text: "*She rests her bare, heat-flushed forearms on your desk and eyes you with earthy amusement.* “{realm}! My furnace embers jumped three spans high when you crossed. Sit still; let me check whether that new temper left any rough edges.”",
       thought: "Watching him grow stronger warms my bones better than any volcanic hearth back in the Wastes.",
     },
     {
@@ -933,7 +935,7 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     },
     {
       band: "late",
-      text: "*Yan Ming stands barefoot by the cooling trough, her big laugh softening into startled tenderness.* “{realm}, {name}... the twelfth bell rang all by itself without a crack in the bronze. You really went and tempered yourself straight through heaven.”",
+      minTale: 4, text: "*Yan Ming stands barefoot by the cooling trough, her big laugh softening into startled tenderness.* “{realm}, {name}... the twelfth bell rang all by itself without a crack in the bronze. You really went and tempered yourself straight through heaven.”",
       thought: "When I am scared I stop teasing and call him by his name, yet tonight my heart is simply full.",
     },
     {
@@ -967,7 +969,7 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     {
       band: "late",
       text: "*He plants his great iron shield upright beside the steps and bows his grey head once in solemn brotherhood.* “{realm}, little brother. Held a volcanic pass three days once, and even that felt smaller than the air around you tonight.”",
-      thought: "Heaven wanted me dead shielding a stranger's glory, yet here I stand watching my brother touch the sky.",
+      thought: "Heaven wanted me dead shielding a boy's glory, yet here I stand watching my brother touch the sky.",
     },
     {
       band: "late",
@@ -1032,7 +1034,7 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     },
     {
       band: "late",
-      text: "*Mei Ying steps out of the moonlight without a single flourish or glamour, her voice astonishingly plain.* “When you entered {realm}, {name}, even the stars blinked. Nine hundred years I played games to stay warm... tonight I do not need a single lie.”",
+      minTale: 4, text: "*Mei Ying steps out of the moonlight without a single flourish or glamour, her voice astonishingly plain.* “When you entered {realm}, {name}, even the stars blinked. Nine hundred years I played games to stay warm... tonight I do not need a single lie.”",
       thought: "He climbed high enough to rattle heaven, and still he reaches straight for my real hand.",
     },
     {
@@ -1263,7 +1265,7 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     },
     {
       band: "late",
-      text: "*Mo Qing removes his blindfold briefly to gaze up at the parted firmament, his smile quiet and profound.* “{realm}. There is a wide, bright space in the sky tonight where no scripture ever inked a line. Well climbed, brother.”",
+      minTale: 3, text: "*Mo Qing removes his blindfold briefly to gaze up at the parted firmament, his smile quiet and profound.* “{realm}. There is a wide, bright space in the sky tonight where no scripture ever inked a line. Well climbed, brother.”",
       thought: "For seven hundred years I feared the last page, and now I see there is no last page at all.",
     },
     {
@@ -1286,7 +1288,7 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     },
     {
       band: "mid",
-      text: "*A sealed golden missive flutters down from a celestial crane carrying the faint chill of high clouds.* “My palace tea set rattled once at midday when you stepped into {realm}, villain. I did not spill a drop, though Patriarch Cang's envoys certainly did.”",
+      text: "*A sealed golden missive flutters down from a celestial crane carrying the faint chill of high clouds.* “My palace tea set rattled once at midday when you stepped into {realm}, villain. I did not spill a drop, though the Tribunal's envoys certainly did.”",
       thought: "Being proven right about a man is pleasant; watching my rivals panic over him is sublime.",
     },
     {

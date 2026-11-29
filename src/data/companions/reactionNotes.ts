@@ -1,9 +1,11 @@
 // More reaction notes per companion: a failed breakthrough, coming home after days away and a
 // guardian beaten (written with Gemini, Nov 2026). Chosen in game/livingTogether.ts (queueReactions).
 
+import type { StoryGate } from "../../game/storyGate";
+
 export type ReactionVariantEvent = "breakthroughFailed" | "welcomeBack" | "guardianWon";
 
-export interface ReactionNote {
+export interface ReactionNote extends StoryGate {
   event: ReactionVariantEvent;
   /** 1–3 sentences. *Actions in asterisks*, speech in “curly quotes”. */
   text: string;
@@ -428,7 +430,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     {
       event: "welcomeBack",
       text: "*A fresh cup of steeped oolong sits ready beside a weiqi layout paused mid-game.* “Gone several days, yet not a single trap tripped inside our walls. Sit down, brother in ink. Tell me what the outer roads whispered.”",
-      thought: "At last I can sit with my back to the door again without glancing over my shoulder.",
+      thought: "Not a single trap tripped. For once the quiet feels like peace, not a held breath.",
     },
     {
       event: "guardianWon",
@@ -615,7 +617,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     },
     {
       event: "breakthroughFailed",
-      text: "*She tucks a cool green poultice neatly beside your wrist and hums a soft, slow root-song.* “No rushing tonight, mm-hm? Good soil needs quiet after a hailstorm; I will sit right here till your warmth comes back.”",
+      minTale: 4, text: "*She tucks a cool green poultice neatly beside your wrist and hums a soft, slow root-song.* “No rushing tonight, mm-hm? Good soil needs quiet after a hailstorm; I will sit right here till your warmth comes back.”",
       thought: "I will guard his sleep just like he guards my grove.",
     },
     {
@@ -691,7 +693,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     },
     {
       event: "welcomeBack",
-      text: "*A neat sprig of dried ginseng rests atop your desk beside his small, cramped handwriting.* “Returned intact after several days on the road. Good. Stop by before supper so I can confirm your pulse agrees with your posture.”",
+      minTale: 4, text: "*A neat sprig of dried ginseng rests atop your desk beside his small, cramped handwriting.* “Returned intact after several days on the road. Good. Stop by before supper so I can confirm your pulse agrees with your posture.”",
       thought: "Seeing a sworn brother walk home whole is the cleanest medicine on this mountain.",
     },
     {
@@ -1006,7 +1008,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
   meiying: [
     {
       event: "breakthroughFailed",
-      text: "*Mei Ying slips quietly onto the floor cushion beside your couch without a single spark of fox-fire, her plain face soft with worry.* “Stop pretending your ribs don't ache, darling liar. Even nine-tailed foxes limp home after tangling with thunder. Rest.”",
+      minTale: 4, text: "*Mei Ying slips quietly onto the floor cushion beside your couch without a single spark of fox-fire, her plain face soft with worry.* “Stop pretending your ribs don't ache, darling liar. Even nine-tailed foxes limp home after tangling with thunder. Rest.”",
       thought: "Every playful threat dries up in my throat the instant I see blood on his lip.",
     },
     {
@@ -1290,7 +1292,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     },
     {
       event: "guardianWon",
-      text: "*A celestial dispatch sealed in burnished gold arrives before sunset bearing her razor-sharp wit.* “Word of your guardian duel reached my hall before the second bell, villain. Clean, economical, and deeply irritating to Patriarch Cang. My highest compliments.”",
+      text: "*A celestial dispatch sealed in burnished gold arrives before sunset bearing her razor-sharp wit.* “Word of your guardian duel reached my hall before the second bell, villain. Clean, economical, and deeply irritating to the Tribunal's old guard. My highest compliments.”",
       thought: "Three thousand years of waiting for an equal, and he casually breaks ancient beasts on an afternoon outing.",
     },
     {

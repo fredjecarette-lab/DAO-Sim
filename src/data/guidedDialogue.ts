@@ -14,6 +14,7 @@ import { getCompanionBondQuest } from "./storyQuests";
 import { installDreams } from "./dreams";
 import { talkRestMs } from "../game/socialClock";
 import { dreamBeatById, dreamProgress, dreamReady, getDream, nextDreamBeat } from "../game/dreams";
+import { passesGate } from "../game/storyGate";
 import { COMPANION_MOMENTS, COMPANION_TALKS, ECHO_ARRIVALS, JOINT_SCENES, PAIR_ARCS, REACH_OUTS, getCompanionPack } from "./companions";
 import { missingCostars } from "./companions/costars";
 import { nextTalkIn, talkedRecently } from "../game/socialClock";
@@ -3140,7 +3141,7 @@ function strainedEpisode(companion: Companion, day: number): StoryEpisodeDef {
  */
 function talkWaitsForCostar(talk: CompanionTalk, companion: Companion, state: GameState): boolean {
   if (talk.unlock.waitsFor && !state.storyFlags.includes(talk.unlock.waitsFor)) return true;
-  return missingCostars(`talk:${talk.id}`, talk.stages.map((st) => st.narrative).join("\n"), state.companions, [companion.id]);
+  return missingCostars(`talk:${talk.id}`, talk.stages.map((st) => st.narrative).join("\n"), state.companions, [companion.id], state.chatHistory);
 }
 
 /**
@@ -3199,7 +3200,7 @@ export function idleThought(companion: Companion, state: GameState, now = Date.n
   const open = Math.min(all.length, Math.max(2, Math.ceil((all.length * (companion.affection + 10)) / 100)));
   const pool = all
     .slice(0, open)
-    .filter((t, i) => !missingCostars(`idle:${companion.id}:${i}`, t, state.companions, [companion.id]));
+    .filter((t, i) => !missingCostars(`idle:${companion.id}:${i}`, t, state.companions, [companion.id], state.chatHistory));
   if (pool.length === 0) return null;
   let seed = Math.floor(now / 86_400_000);
   for (const ch of companion.id) seed += ch.charCodeAt(0);
@@ -3643,13 +3644,10 @@ export function generateProactiveReachOut(state: GameState): {
   const notes = (REACH_OUTS[chosen.id] ?? []).filter(
     (n) =>
       n.minAffection <= chosen.affection &&
-      (n.minChapter ?? 0) <= state.storyChapterIndex + 1 &&
-      (!n.maxChapter || state.storyChapterIndex + 1 <= n.maxChapter) &&
-      (!n.flag || state.storyFlags.includes(n.flag)) &&
-      (!n.notFlag || !state.storyFlags.includes(n.notFlag)) &&
+      passesGate(state, chosen.id, n) &&
       (!n.residence || (n.residence === "domain") === Boolean(chosen.staysInDomain)) &&
       !recentTexts.has(n.text.trim()) &&
-      !missingCostars(`note:${n.text.slice(0, 60)}`, n.text, state.companions, [chosen.id])
+      !missingCostars(`note:${n.text.slice(0, 60)}`, n.text, state.companions, [chosen.id], state.chatHistory)
   );
   if (notes.length > 0) {
     // Her dream's messages (data/dreams) come first while they are open; otherwise the closest affection bands.

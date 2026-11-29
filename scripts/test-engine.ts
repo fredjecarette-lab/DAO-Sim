@@ -104,6 +104,7 @@ import { SKILL_DEFS } from "../src/data/skills/skillDefs";
 import { createGearInstance, getEffectiveGearStats, RESOURCES as ALL_RESOURCES } from "../src/data/craftingData";
 import { TOOLS as ALL_TOOLS } from "../src/data/skills/tools";
 import { acquisitionsBetween } from "../src/game/acquisitions";
+import { passesGate } from "../src/game/storyGate";
 import { DISHES as ALL_DISHES } from "../src/data/skills/recipes";
 import { SPIRIT_PETS as ALL_PETS } from "../src/data/skills/milestones";
 
@@ -1651,6 +1652,20 @@ test("a purchase is noticed; idle income and free gains are not", () => {
   assert.ok(got.some((a) => a.type === "item" && a.key === "copper_ore" && a.qty === 3), JSON.stringify(got));
   // Income and drops with nothing spent: no moment.
   assert.deepEqual(acquisitionsBetween(s0, { ...s0, stones: s0.stones + 100, resources: { ...s0.resources, copper_ore: 9 } }), []);
+});
+
+test("a message that refers to someone not yet met waits (by name, in its thought, or by epithet)", () => {
+  const s0 = fresh();
+  const notMet = s0.companions.find((c) => c.id === "qingxue")!;
+  assert.equal(notMet.recruited, false);
+  assert.equal(passesGate(s0, "waner", { needs: ["qingxue"] }), false);
+  const met = { ...s0, companions: s0.companions.map((c) => (c.id === "qingxue" ? { ...c, recruited: true } : c)) };
+  assert.equal(passesGate(met, "waner", { needs: ["qingxue"] }), true);
+  // Her own tale and the main story.
+  assert.equal(passesGate(s0, "waner", { minTale: 2 }), false);
+  assert.equal(passesGate({ ...s0, companionQuests: { waner: 2 } }, "waner", { minTale: 2, maxTale: 2 }), true);
+  assert.equal(passesGate({ ...s0, companionQuests: { waner: 3 } }, "waner", { maxTale: 2 }), false);
+  assert.equal(passesGate({ ...s0, storyFlags: ["b"] }, "waner", { notFlag: ["a", "b"] }), false);
 });
 
 // ----------------------------------------------------------------------------- report

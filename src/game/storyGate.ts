@@ -19,7 +19,7 @@ export interface StoryGate {
 }
 
 export function passesGate(
-  state: Pick<GameState, "storyChapterIndex" | "storyFlags" | "companionQuests"> & Partial<Pick<GameState, "companions">>,
+  state: Pick<GameState, "storyChapterIndex" | "storyFlags" | "companionQuests"> & Partial<Pick<GameState, "companions" | "chatHistory">>,
   companionId: string,
   g: StoryGate
 ): boolean {
@@ -29,7 +29,14 @@ export function passesGate(
   if (g.flag && !state.storyFlags.includes(g.flag)) return false;
   if (g.notFlag && (Array.isArray(g.notFlag) ? g.notFlag : [g.notFlag]).some((f) => state.storyFlags.includes(f))) return false;
   if (g.minTale && (state.companionQuests?.[companionId] ?? 0) < g.minTale) return false;
-  if (g.needs?.length && state.companions && g.needs.some((id) => !state.companions!.find((c) => c.id === id)?.recruited)) return false;
+  if (g.needs?.length && state.companions) {
+    // Joined, or (a sovereign who stays in her domain) someone you have held court with.
+    const met = (id: string) => {
+      const c = state.companions!.find((x) => x.id === id);
+      return Boolean(c && (c.recruited || (c.staysInDomain && (state.chatHistory?.[id]?.length ?? 0) > 0)));
+    };
+    if (!g.needs.every(met)) return false;
+  }
   if (g.maxTale !== undefined && (state.companionQuests?.[companionId] ?? 0) > g.maxTale) return false;
   return true;
 }

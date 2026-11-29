@@ -326,7 +326,7 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     },
     {
       band: "early",
-      text: "*A courier from Azure Mist delivers a small porcelain jar of roasted lotus seeds and a serene slip of rice paper.* “Little Yue wrote boasting of your breakthrough before the ink could dry. Take these with your evening tea, and do not rush the next step.”",
+      needs: ["linyue"], text: "*A courier from Azure Mist delivers a small porcelain jar of roasted lotus seeds and a serene slip of rice paper.* “Little Yue wrote boasting of your breakthrough before the ink could dry. Take these with your evening tea, and do not rush the next step.”",
       thought: "A century of stillness had made me forget how pleasant it is to watch someone climb with grace.",
     },
     {
@@ -463,7 +463,7 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     },
     {
       band: "mid",
-      text: "*Red lotus petals drift out of a sealed obsidian tube sent from the Gorge, still hot to the touch.* “My bathing pools simmered an hour early when you took {realm}, boy. Impertinent of you. Come kneel beside the steam and explain yourself.”",
+      needs: ["yunxi"], text: "*Red lotus petals drift out of a sealed obsidian tube sent from the Gorge, still hot to the touch.* “My bathing pools simmered an hour early when you took {realm}, boy. Impertinent of you. Come kneel beside the steam and explain yourself.”",
       thought: "Yun Xi must be grinding her teeth over that tremor, which makes his rise twice as sweet.",
     },
     {
@@ -478,7 +478,7 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     },
     {
       band: "late",
-      text: "*A warm parchment carried by scarlet wind unfurls across your table, her brushwork bold and unguarded.* “Even my grandmother's old mountain must have heard that crossing. Come to the hot spring tonight, boy; my terms have changed, and you will like them.”",
+      needs: ["chiyue"], text: "*A warm parchment carried by scarlet wind unfurls across your table, her brushwork bold and unguarded.* “Even my grandmother's old mountain must have heard that crossing. Come to the hot spring tonight, boy; my terms have changed, and you will like them.”",
       thought: "Three centuries of games, and at last someone climbed high enough to play as my equal.",
     },
   ],
@@ -859,7 +859,7 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     },
     {
       band: "mid",
-      text: "*A northern falcon lands briefly on your parapet carrying a glacial cylinder tied with white silk.* “The glaciers beyond Our walls groaned once at dawn when you entered {realm}. We had no need of courtiers to name the cause.”",
+      needs: ["yingxue"], text: "*A northern falcon lands briefly on your parapet carrying a glacial cylinder tied with white silk.* “The glaciers beyond Our walls groaned once at dawn when you entered {realm}. We had no need of courtiers to name the cause.”",
       thought: "Ying Xue noticed me smiling at the snow this morning, which means she is sweeping the courtyard tomorrow.",
     },
     {
@@ -991,7 +991,7 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     },
     {
       band: "mid",
-      text: "*A war-horn messenger gallops through Cloudpeak's arch bearing a captured crimson tassel and a loud letter.* “Twelve banners snapped straight north when you crossed into {realm}! Even my baggage train cheered; now get down to the Wastes before my ale goes flat!”",
+      needs: ["lengshuang"], text: "*A war-horn messenger gallops through Cloudpeak's arch bearing a captured crimson tassel and a loud letter.* “Twelve banners snapped straight north when you crossed into {realm}! Even my baggage train cheered; now get down to the Wastes before my ale goes flat!”",
       thought: "Leng Shuang probably wrote him something icy and dull; mine will make him laugh first.",
     },
     {
@@ -1316,7 +1316,7 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     },
     {
       band: "early",
-      text: "*An uncatalogued meteor shard arrives wrapped in pale silk with a sardonic little note.* “Small crossing, unexpected timing. You are ruining my reputation for finishing everyone's sentences.”",
+      needs: ["moqing"], text: "*An uncatalogued meteor shard arrives wrapped in pale silk with a sardonic little note.* “Small crossing, unexpected timing. You are ruining my reputation for finishing everyone's sentences.”",
       thought: "I caught myself smiling at a blank margin again, which Mo Qing must never hear about.",
     },
     {
@@ -1354,7 +1354,7 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     },
     {
       band: "mid",
-      text: "*A blood-red lacquer missive arrives sealed with claw-sharp wax, radiating ancient, decadent amusement.* “Felt {realm} hum all the way up at the Abyss rim, boy. Three Immortal Monarchs used to sweat for half that poise. Come up and call my bluff over wine soon.”",
+      needs: ["chilian"], text: "*A blood-red lacquer missive arrives sealed with claw-sharp wax, radiating ancient, decadent amusement.* “Felt {realm} hum all the way up at the Abyss rim, boy. Three Immortal Monarchs used to sweat for half that poise. Come up and call my bluff over wine soon.”",
       thought: "Chi Lian pretended not to care when the tremor passed her gorge, though I know my granddaughter better than that.",
     },
     {

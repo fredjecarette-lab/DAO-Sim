@@ -68,7 +68,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 45,
-      text: "“Little Mushroom kissed your sleeve when she thought nobody saw. Somebody saw. Me. I always see. ...I'm not jealous. I'm counting. It's different. Probably.”",
+      needs: ["linyue"], text: "“Little Mushroom kissed your sleeve when she thought nobody saw. Somebody saw. Me. I always see. ...I'm not jealous. I'm counting. It's different. Probably.”",
       thought: "I'd burn the Nine Provinces for her. I just wish he'd look at me like she does at him.",
     },
     {
@@ -102,19 +102,18 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 30,
-      needs: ["qingxue"],
-      text: "“The frost saintess practised her seventh form at dawn. I was not watching. I simply happened to be awake, on her roof, with a very good view. Tell her nothing~”",
+      needs: ["qingxue"], text: "“The frost saintess practised her seventh form at dawn. I was not watching. I simply happened to be awake, on her roof, with a very good view. Tell her nothing~”",
       thought: "Nine forms. I know all nine. I will deny this under torture.",
     },
     {
       minAffection: 45,
-      text: "“Xie Wuyou insists act three needs a fire. I say it needs a confession. We're both waiting on our director~ And bring the little healer some red silk from me. Don't tell her who sent it.”",
+      needs: ["linyue"], text: "“Xie Wuyou insists act three needs a fire. I say it needs a confession. We're both waiting on our director~ And bring the little healer some red silk from me. Don't tell her who sent it.”",
       thought: "Lin Yue's goodness is genuinely baffling. I keep wanting to see what it does next.",
       minChapter: 3,
     },
     {
       minAffection: 60,
-      text: "“Qingcheng and I drank to every man who ever underestimated us. It took all night. Your name came up exactly once, my saint, and we both went quiet. Dreadful. Come and fix it~”",
+      needs: ["qingcheng"], text: "“Qingcheng and I drank to every man who ever underestimated us. It took all night. Your name came up exactly once, my saint, and we both went quiet. Dreadful. Come and fix it~”",
       thought: "My elder sister in villainy looked at me like she knew. She does know. Everyone knows but him.",
       minChapter: 4,
     },
@@ -258,7 +257,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 15,
-      text: "“Little Yue writes that you feed her and scold her when she forgets to sleep. I spent ten years failing at both. Thank you, Sect Master, and please do not let it go to your head; it is already a very composed head.”",
+      needs: ["linyue"], text: "“Little Yue writes that you feed her and scold her when she forgets to sleep. I spent ten years failing at both. Thank you, Sect Master, and please do not let it go to your head; it is already a very composed head.”",
       thought: "I raised her as well as a solitary saintess could. It seems someone else is finishing the work.",
     },
     {
@@ -432,7 +431,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 60,
-      text: "“Lu Chen's boots. Fly twelve. He thanked me. Concerning. Wan'er says I'm romantic. Gagged her. Lovingly.”",
+      needs: ["waner"], text: "“Lu Chen's boots. Fly twelve. He thanked me. Concerning. Wan'er says I'm romantic. Gagged her. Lovingly.”",
       thought: "Too many people here like me. Bad for business. Good for... something.",
     },
     {
@@ -455,7 +454,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 15,
-      text: "“Lady Wan'er insists act three needs a confession. I insist it needs a fire. We await your casting vote, my lord. I suspect you will choose both.”",
+      needs: ["waner"], text: "“Lady Wan'er insists act three needs a confession. I insist it needs a fire. We await your casting vote, my lord. I suspect you will choose both.”",
       thought: "She makes my traps beautiful. He makes them inevitable. I merely draw the lines.",
     },
     {
@@ -505,12 +504,12 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 45,
-      text: "“Yun Xi's mist drifted toward my springs again. I sent back steam with a curtsey in it. A century and she still can't tell when I'm flirting. Wan'er says it's tragic. Wan'er is right.”",
+      needs: ["waner"], text: "“Yun Xi's mist drifted toward my springs again. I sent back steam with a curtsey in it. A century and she still can't tell when I'm flirting. Wan'er says it's tragic. Wan'er is right.”",
       thought: "Mist and steam. Same water, different temper. Mine is better.",
     },
     {
       minAffection: 60,
-      notFlag: "chilian_answered_chiyue", text: "“I heard her voice in the steam again. The old woman's. I didn't answer. Don't make me talk about it, boy. Come and make me forget it.”",
+      notFlag: "chilian_answered_chiyue", needs: ["chiyue"], text: "“I heard her voice in the steam again. The old woman's. I didn't answer. Don't make me talk about it, boy. Come and make me forget it.”",
       thought: "She tore the sky. She couldn't spare a word for my mother. I won't spare one for her.",
     },
     {
@@ -550,12 +549,12 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 60,
-      text: "“Wan'er and I drank to every man who ever underestimated us. You were not on the list. We were disappointed; we'd poured you a cup. Xie Wuyou's cipher for tonight is 'plum'. Burn this.”",
+      needs: ["waner"], text: "“Wan'er and I drank to every man who ever underestimated us. You were not on the list. We were disappointed; we'd poured you a cup. Xie Wuyou's cipher for tonight is 'plum'. Burn this.”",
       thought: "My younger sister in villainy has fallen for him. So, I suspect, have I. Bad business. Excellent wine.",
     },
     {
       minAffection: 75,
-      text: "“The Empress who gave me away at sixteen is within reach now. I find I want your hand on my wrist when I see her. Collateral, my lord. In case I forget myself.”",
+      needs: ["huaqing"], text: "“The Empress who gave me away at sixteen is within reach now. I find I want your hand on my wrist when I see her. Collateral, my lord. In case I forget myself.”",
       thought: "Nine years copying a Patriarch's ledgers because she traded me for a decade of peace. I kept a page for her. It is very long.",
       minChapter: 9,
     },
@@ -620,7 +619,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 30,
-      text: "“Qingcheng and I traded ciphers over tea; Linyu paid for the tea; and someone I won't name paid for the rumours. Do you know what's rarer than a secret, patron? A man who doesn't need mine.”",
+      needs: ["qingcheng", "zhaolinyu"], text: "“Qingcheng and I traded ciphers over tea; Linyu paid for the tea; and someone I won't name paid for the rumours. Do you know what's rarer than a secret, patron? A man who doesn't need mine.”",
       thought: "Three friends, two spymistresses and one heiress. And him, who listens better than all of us.",
     },
     {
@@ -630,7 +629,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 60,
-      text: "“The Snow Queen called me a flatterer by trade. So I shan't flatter her, on principle, and I shall wear my most indecent silk to her next audience, also on principle. Escort me, my dear?”",
+      needs: ["lengshuang"], text: "“The Snow Queen called me a flatterer by trade. So I shan't flatter her, on principle, and I shall wear my most indecent silk to her next audience, also on principle. Escort me, my dear?”",
       thought: "Leng Shuang looks at warmth like an accusation. Someone should hand her some.",
       minChapter: 6,
     },
@@ -654,7 +653,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 15,
-      text: "“Miss Zhao tried to pay my wages twice this month. Made her stop. Forty nicks on the spear now. Want one story? Only one. Rules.”",
+      needs: ["zhaolinyu"], text: "“Miss Zhao tried to pay my wages twice this month. Made her stop. Forty nicks on the spear now. Want one story? Only one. Rules.”",
       thought: "Old merchant Zhao took in a lame cavalryman. I owe that house more than a spear.",
     },
     {
@@ -699,17 +698,17 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 30,
-      text: "“The heiress Zhao has paid her harbour tax in copper coins. Forty thousand of them. In barrels. We are... impressed. Do not tell her.”",
+      needs: ["zhaolinyu"], text: "“The heiress Zhao has paid her harbour tax in copper coins. Forty thousand of them. In barrels. We are... impressed. Do not tell her.”",
       thought: "Two queens of one city. If she ever stopped fighting me I'd be bored to death.",
     },
     {
       minAffection: 45,
-      text: "“Qingcheng and I toasted to walking out of palaces. She asked whom I would walk back into one for. I said nothing. I tapped my seal against my lips. She laughed at me.”",
+      needs: ["qingcheng"], text: "“Qingcheng and I toasted to walking out of palaces. She asked whom I would walk back into one for. I said nothing. I tapped my seal against my lips. She laughed at me.”",
       thought: "Liu Qing will have sold that to him by morning. Good. Saves me saying it.",
     },
     {
       minAffection: 60,
-      text: "“The Empress of the Upper Heavens. I mean to study her, then surpass her. Come to the observatory and help me read the stars above her throne.”",
+      needs: ["huaqing"], text: "“The Empress of the Upper Heavens. I mean to study her, then surpass her. Come to the observatory and help me read the stars above her throne.”",
       thought: "Exiled for being cleverer than two princes. He is cleverer than me. I have never enjoyed anything more.",
       minChapter: 9,
     },
@@ -774,7 +773,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 15,
-      text: "“Grandmother sends soup to my tower every evening. Tonight she sent two bowls, and a note that said 'for the anomaly'. I believe that is an instruction.”",
+      needs: ["xuanji"], text: "“Grandmother sends soup to my tower every evening. Tonight she sent two bowls, and a note that said 'for the anomaly'. I believe that is an instruction.”",
       thought: "She hasn't meddled since Grandfather died. She is meddling. It's… mm. Nice.",
     },
     {
@@ -894,7 +893,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 15,
-      text: "“Ruoxi wrote me fifteen insults. I'm writing sixteen. Help me think of one. A good one. Stop laughing!”",
+      needs: ["ruoxi"], text: "“Ruoxi wrote me fifteen insults. I'm writing sixteen. Help me think of one. A good one. Stop laughing!”",
       thought: "Fourteen duels, seven wins each. Best rivalry I've ever had. Don't tell her.",
     },
     {
@@ -910,7 +909,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 60,
-      text: "“The Queen told me not to die for anyone. I said fine, I'll live for someone. ...That wasn't about you. Shut up.”",
+      needs: ["lengshuang"], text: "“The Queen told me not to die for anyone. I said fine, I'll live for someone. ...That wasn't about you. Shut up.”",
       thought: "It was about him. Everybody knows. Ying Xue made a song about it.",
     },
     {
@@ -938,7 +937,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 30,
-      text: "“The Zhao heiress offered to buy my tomb maps again. Sent her a map to a bear den. The bear says thanks.”",
+      needs: ["zhaolinyu"], text: "“The Zhao heiress offered to buy my tomb maps again. Sent her a map to a bear den. The bear says thanks.”",
       thought: "Some things aren't for sale. Mostly the things that kill you.",
     },
     {
@@ -984,7 +983,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 45,
-      minChapter: 7, text: "“The Snow Queen never said why she let us camp on her border. I think I know now. She was waiting for someone to ask the right question. You asked it.”",
+      minChapter: 7, needs: ["lengshuang"], text: "“The Snow Queen never said why she let us camp on her border. I think I know now. She was waiting for someone to ask the right question. You asked it.”",
       thought: "Ice that keeps eight hundred men alive isn't cold. It's patient.",
     },
     {
@@ -1013,7 +1012,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 15,
-      text: "“The War-Queen of the Wastes has written Us another insult. Eleven years of them. We have kept every letter. Do not ask why.”",
+      needs: ["fengling"], text: "“The War-Queen of the Wastes has written Us another insult. Eleven years of them. We have kept every letter. Do not ask why.”",
       thought: "Feng Ling's spelling is atrocious. Her insults are excellent.",
       minChapter: 7,
     },
@@ -1148,7 +1147,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 60,
-      text: "“Feiyan says he ate less at Grey Ford. Lying. He gave me his. Twenty years. Still lying.”",
+      needs: ["yanfeiyan"], text: "“Feiyan says he ate less at Grey Ford. Lying. He gave me his. Twenty years. Still lying.”",
       thought: "I'll keep letting him. That's what brothers are for.",
     },
     {
@@ -1172,7 +1171,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 15,
-      text: "“The Ice Queen of Frostveil wrote back. Eleven years and her insults still sting. Ha! Come read it to me in her voice.”",
+      needs: ["lengshuang"], text: "“The Ice Queen of Frostveil wrote back. Eleven years and her insults still sting. Ha! Come read it to me in her voice.”",
       thought: "Leng Shuang's letters are the only ones I keep in my war chest. Don't tell the captains.",
     },
     {
@@ -1244,7 +1243,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 60,
-      text: "“Wan'er and I traded gossip until dawn. She says you never lie to her. I said you never lie to me, either. Then we both sulked, because we couldn't decide whether that was romantic or insulting.”",
+      needs: ["waner"], text: "“Wan'er and I traded gossip until dawn. She says you never lie to her. I said you never lie to me, either. Then we both sulked, because we couldn't decide whether that was romantic or insulting.”",
       thought: "Two mask-wearers comparing the man who sees through masks. It's a support group, really.",
     },
   ],
@@ -1257,7 +1256,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 15,
-      text: "“The Empress asked if this one was lonely. This one said the dead are excellent company. They do not leave on their wedding night.”",
+      needs: ["yemo"], text: "“The Empress asked if this one was lonely. This one said the dead are excellent company. They do not leave on their wedding night.”",
       thought: "Ye Mo laughed. Then she sent a second blanket. She thinks this one does not notice her kindness.",
     },
     {
@@ -1307,7 +1306,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 45,
-      text: "“Cardinal Yin's gold arrived. A generous sum, for standing aside on a certain night. The Empress forgave me once for being tempted. I do not intend to require a second pardon.”",
+      needs: ["yemo"], text: "“Cardinal Yin's gold arrived. A generous sum, for standing aside on a certain night. The Empress forgave me once for being tempted. I do not intend to require a second pardon.”",
       thought: "Gold weighs less than a ledger. I have carried the ledger for two hundred years.",
       minChapter: 8,
       maxChapter: 8,
@@ -1390,7 +1389,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 15,
-      text: "“This one carries a Tribunal warrant for Yan Luo in her sleeve. This one has stopped reading it. This one requests you not inform the Empress.”",
+      needs: ["huaqing"], text: "“This one carries a Tribunal warrant for Yan Luo in her sleeve. This one has stopped reading it. This one requests you not inform the Empress.”",
       thought: "Never an innocent neck, the headsman says. The Tribunal has no such rule.",
     },
     {
@@ -1497,7 +1496,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 90,
-      text: "“Brother. I have served an Empress and a Patriarch. I have never chosen. I choose now. The Cloud Legions are yours, and so is the rest of my life.”",
+      needs: ["huaqing"], text: "“Brother. I have served an Empress and a Patriarch. I have never chosen. I choose now. The Cloud Legions are yours, and so is the rest of my life.”",
       thought: "Honour is not obedience. It took me two hundred years and one Sovereign to learn it.",
     },
   ],
@@ -1646,7 +1645,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 60,
-      text: "“My granddaughter sat at your table today and didn't leave when I did. Three hundred years, counted to the day. That's a start. Don't comment.”",
+      needs: ["chilian"], text: "“My granddaughter sat at your table today and didn't leave when I did. Three hundred years, counted to the day. That's a start. Don't comment.”",
       thought: "The backlash took her mother. She has every right. I have thirty thousand years of patience. I'll spend it all on this.",
     },
     {

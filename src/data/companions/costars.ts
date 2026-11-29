@@ -33,13 +33,23 @@ export function namedCompanions(key: string, text: string, companions: Companion
 }
 
 /** True if the text brings in a sect companion who hasn't joined yet. */
-export function missingCostars(key: string, text: string, companions: Companion[], selfIds: string[] = []): boolean {
+export function missingCostars(
+  key: string,
+  text: string,
+  companions: Companion[],
+  selfIds: string[] = [],
+  /** Who you have spoken with (GameState.chatHistory): a sovereign in her own domain counts as met once you have
+   *  held court with her (playtest: notes named Leng Shuang or Feng Ling before you had met them). */
+  chats?: Record<string, unknown[] | undefined>
+): boolean {
   const ids = namedCompanions(key, text, companions, selfIds);
   if (ids.length === 0) return false;
   const byId = new Map(companions.map((c) => [c.id, c]));
   return ids.some((id) => {
     const c = byId.get(id);
-    return Boolean(c && !c.recruited && !c.staysInDomain);
+    if (!c || c.recruited) return false;
+    if (c.staysInDomain) return chats ? (chats[id]?.length ?? 0) === 0 : false;
+    return true;
   });
 }
 

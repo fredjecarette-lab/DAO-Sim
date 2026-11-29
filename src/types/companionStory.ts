@@ -250,8 +250,8 @@ export interface ReachOutNote {
   maxChapter?: number;
   /** Optional: only once this story flag is set. */
   flag?: string;
-  /** Optional: only while this story flag is not set. */
-  notFlag?: string;
+  /** Optional: only while this story flag (or none of these flags) is set. */
+  notFlag?: string | string[];
   /** Optional: only once this many chapters of her own tale are done (game/storyGate.ts). */
   minTale?: number;
   /** Her dream's messages (data/dreams): preferred over the affection bands while they are open. */

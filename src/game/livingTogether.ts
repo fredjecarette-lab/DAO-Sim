@@ -217,7 +217,7 @@ function freshBreakthroughNote(state: GameState, id: string): { text: string; th
 
 /** A note that names a companion who hasn't joined yet waits (playtest: notes about people not yet met). */
 function namesSomeoneUnmet(state: GameState, id: string, text: string): boolean {
-  return missingCostars(`word:${id}:${text.slice(0, 60)}`, text, state.companions, [id]);
+  return missingCostars(`word:${id}:${text.slice(0, 60)}`, text, state.companions, [id], state.chatHistory);
 }
 
 /**

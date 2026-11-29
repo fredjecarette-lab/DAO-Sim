@@ -9,7 +9,7 @@ export interface StoryGate {
   minChapter?: number;
   maxChapter?: number;
   flag?: string;
-  notFlag?: string;
+  notFlag?: string | string[];
   minTale?: number;
 }
 
@@ -18,7 +18,7 @@ export function passesGate(state: Pick<GameState, "storyChapterIndex" | "storyFl
   if (g.minChapter && chapter < g.minChapter) return false;
   if (g.maxChapter && chapter > g.maxChapter) return false;
   if (g.flag && !state.storyFlags.includes(g.flag)) return false;
-  if (g.notFlag && state.storyFlags.includes(g.notFlag)) return false;
+  if (g.notFlag && (Array.isArray(g.notFlag) ? g.notFlag : [g.notFlag]).some((f) => state.storyFlags.includes(f))) return false;
   if (g.minTale && (state.companionQuests?.[companionId] ?? 0) < g.minTale) return false;
   return true;
 }

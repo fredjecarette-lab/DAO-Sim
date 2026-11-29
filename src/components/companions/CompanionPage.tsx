@@ -1,3 +1,4 @@
+import { RARITY_STYLE } from "../../data/craftingData";
 import React, { useEffect, useRef, useState } from "react";
 import { formatNum } from "../../utils/formatNum";
 import { emitStatBurst, noteIncomingReward, useAnimatedNumber, type StatBurstKey } from "../RewardFlyOverlay";
@@ -893,15 +894,27 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
               aria-label={`${c.name} ${COMP_SLOT_LABEL[slot]}: ${item ? item.name : "empty"}`}
               className={cx(
                 "pressable flex min-w-0 flex-col items-center rounded-lg p-1.5 text-center",
-                item ? "bg-paper-4" : "border-[1.5px] border-dashed border-ink-2/35 bg-paper-4/70"
+                item ? "border bg-paper-4" : "border-[1.5px] border-dashed border-ink-2/35 bg-paper-4/70"
               )}
+              // The slot itself carries the piece's rarity (as on your own Hero page); the piece sits in it bare, with
+              // no tile of its own (playtest: a square within the square looked unfinished).
+              style={
+                item
+                  ? {
+                      borderColor: RARITY_STYLE[item.rarity]?.border,
+                      background: `radial-gradient(circle at 50% 42%, ${RARITY_STYLE[item.rarity]?.border}44, transparent 72%), var(--paper-4)`,
+                      boxShadow: `inset 0 -3px 0 ${RARITY_STYLE[item.rarity]?.border}`,
+                    }
+                  : undefined
+              }
             >
               {item ? (
                 <ItemIcon
                   kind="gear"
                   itemKey={slot}
                   artKey={item.recipeId}
-                  rarity={item.rarity}
+                  bare
+                  className="aspect-square w-full"
                   marker={fav ? <Seal glyph="愛" tone="vermilion" size={18} label="Favored" /> : undefined}
                 />
               ) : (

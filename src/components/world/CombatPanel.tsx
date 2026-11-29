@@ -262,7 +262,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
       {combat.outcome === "victory" && grove && (
         <Reveal className="space-y-3 border-t border-[color:var(--hairline)] pt-3">
           <div className="flex items-center gap-2.5">
-            <Seal glyph="勝" tone="jade" size={30} stamp />
+            <Seal glyph="勝" tone="jade" size={30} stamp="moment" />
             <div className="min-w-0">
               <div className="font-heading text-[15px] font-extrabold text-ink">
                 {grove.id.startsWith("zoneboss_") ? `${grove.enemyName} has fallen!` : "Grove cleared!"}
@@ -290,7 +290,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
       {combat.outcome === "victory" && target && patrol && (
         <Reveal className="space-y-2 border-t border-[color:var(--hairline)] pt-3">
           <div className="flex items-center gap-2.5">
-            <Seal glyph="巡" tone="jade" size={30} stamp />
+            <Seal glyph="巡" tone="jade" size={30} stamp="moment" />
             <div className="min-w-0">
               <div className="font-heading text-[15px] font-extrabold text-ink">The patrol is done</div>
               <div className="truncate text-[12px] text-ink-3">{target.name} keeps the order you gave it</div>
@@ -308,7 +308,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
       {combat.outcome === "victory" && target && !patrol && (
         <Reveal className="space-y-2 border-t border-[color:var(--hairline)] pt-3">
           <div className="flex items-center gap-2.5">
-            <Seal glyph="勝" tone="jade" size={30} stamp />
+            <Seal glyph="勝" tone="jade" size={30} stamp="moment" />
             <div className="min-w-0">
               <div className="font-heading text-[15px] font-extrabold text-ink">Choose your verdict</div>
               <div className="truncate text-[12px] text-ink-3">

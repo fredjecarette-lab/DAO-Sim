@@ -17,7 +17,7 @@ export const DiscoveryCard: React.FC<{
     closeLabel="Got it"
     title={discovery?.title ?? ""}
     subtitle="Something new"
-    leading={discovery ? <Seal glyph={discovery.glyph} tone={discovery.tone} size={36} stamp /> : undefined}
+    leading={discovery ? <Seal glyph={discovery.glyph} tone={discovery.tone} size={36} stamp="moment" /> : undefined}
     footer={
       discovery && (
         <div className="grid grid-cols-2 gap-2.5">

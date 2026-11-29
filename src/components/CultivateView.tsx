@@ -429,7 +429,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                     <LayerRing layer={lp.layer} frac={lp.frac} peakFull={lp.peakFull} size={104} />
                     {stamp && (
                       <span key={stamp.id} className="pointer-events-none absolute inset-0 grid place-items-center">
-                        <Seal glyph="層" tone="vermilion" size={44} stamp label={`Reached ${stamp.text}`} />
+                        <Seal glyph="層" tone="vermilion" size={44} stamp="moment" label={`Reached ${stamp.text}`} />
                       </span>
                     )}
                   </div>

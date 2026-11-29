@@ -14,6 +14,7 @@ import { getCompanionBondQuest } from "./storyQuests";
 import { installDreams } from "./dreams";
 import { talkRestMs } from "../game/socialClock";
 import { dreamBeatById, dreamProgress, dreamReady, getDream, nextDreamBeat } from "../game/dreams";
+import { passesGate } from "../game/storyGate";
 import { COMPANION_MOMENTS, COMPANION_TALKS, ECHO_ARRIVALS, JOINT_SCENES, PAIR_ARCS, REACH_OUTS, getCompanionPack } from "./companions";
 import { missingCostars } from "./companions/costars";
 import { nextTalkIn, talkedRecently } from "../game/socialClock";
@@ -3643,10 +3644,7 @@ export function generateProactiveReachOut(state: GameState): {
   const notes = (REACH_OUTS[chosen.id] ?? []).filter(
     (n) =>
       n.minAffection <= chosen.affection &&
-      (n.minChapter ?? 0) <= state.storyChapterIndex + 1 &&
-      (!n.maxChapter || state.storyChapterIndex + 1 <= n.maxChapter) &&
-      (!n.flag || state.storyFlags.includes(n.flag)) &&
-      (!n.notFlag || !state.storyFlags.includes(n.notFlag)) &&
+      passesGate(state, chosen.id, n) &&
       (!n.residence || (n.residence === "domain") === Boolean(chosen.staysInDomain)) &&
       !recentTexts.has(n.text.trim()) &&
       !missingCostars(`note:${n.text.slice(0, 60)}`, n.text, state.companions, [chosen.id])

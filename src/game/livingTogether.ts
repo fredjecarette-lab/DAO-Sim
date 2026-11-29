@@ -4,6 +4,7 @@
 
 import type { ChatMessage, Companion, GameState } from "../types/game";
 import type { CloseScene, HangoutId, HangoutScene, ReactionEvent, SceneOption, Vignette } from "../types/companionStory";
+import { passesGate } from "./storyGate";
 import { BREAKTHROUGH_NOTES, COMPANION_LIVING, REACTION_NOTES, getCompanionPack } from "../data/companions";
 import { REALM_NAMES_SHORT } from "../data/cultivation/names";
 import { getCompanionCourtingProfile } from "../data/gameData";
@@ -208,7 +209,7 @@ function freshBreakthroughNote(state: GameState, id: string): { text: string; th
   const realmName = REALM_NAMES_SHORT[realm] ?? "a new realm";
   const said = alreadySaid(state, id);
   const fresh = (BREAKTHROUGH_NOTES[id] ?? [])
-    .filter((n) => n.band === band)
+    .filter((n) => n.band === band && passesGate(state, id, n))
     .map((n) => ({ text: n.text.replace(/\{realm\}/g, realmName), thought: n.thought.replace(/\{realm\}/g, realmName) }))
     .filter((n) => !said.has(n.text) && !namesSomeoneUnmet(state, id, n.text));
   return fresh.length ? fresh[Math.floor(Math.random() * fresh.length)] : null;
@@ -226,7 +227,7 @@ function namesSomeoneUnmet(state: GameState, id: string, text: string): boolean 
 function freshReactionNote(state: GameState, id: string, event: ReactionEvent): { text: string; thought: string } | null {
   const said = alreadySaid(state, id);
   const own = livingPack(id)?.reactions?.[event];
-  const options = [...(own ? [own] : []), ...(REACTION_NOTES[id] ?? []).filter((n) => n.event === event)];
+  const options = [...(own && passesGate(state, id, own) ? [own] : []), ...(REACTION_NOTES[id] ?? []).filter((n) => n.event === event && passesGate(state, id, n))];
   const fresh = options.filter((n) => !said.has(n.text) && !namesSomeoneUnmet(state, id, n.text));
   return fresh.length ? fresh[Math.floor(Math.random() * fresh.length)] : null;
 }
@@ -265,7 +266,7 @@ export function queueReactions(state: GameState, event: ReactionEvent, now = Dat
     if (fresh) return fresh;
     // Her pack's own line again, unless it names someone not yet met (then she stays quiet this time).
     const own = livingPack(id)!.reactions[event];
-    return namesSomeoneUnmet(s, id, own.text) ? null : own;
+    return namesSomeoneUnmet(s, id, own.text) || !passesGate(s, id, own) ? null : own;
   };
 
   const notes = who

@@ -1,9 +1,11 @@
 // More reaction notes per companion: a failed breakthrough, coming home after days away and a
 // guardian beaten (written with Gemini, Nov 2026). Chosen in game/livingTogether.ts (queueReactions).
 
+import type { StoryGate } from "../../game/storyGate";
+
 export type ReactionVariantEvent = "breakthroughFailed" | "welcomeBack" | "guardianWon";
 
-export interface ReactionNote {
+export interface ReactionNote extends StoryGate {
   event: ReactionVariantEvent;
   /** 1–3 sentences. *Actions in asterisks*, speech in “curly quotes”. */
   text: string;

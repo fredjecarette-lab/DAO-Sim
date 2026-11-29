@@ -194,7 +194,7 @@ export interface LivingTogetherPack {
   firstOath?: CloseScene;
   drinks?: Vignette[];
   /** Short messages after big moments in your life. */
-  reactions: Record<ReactionEvent, { text: string; thought: string }>;
+  reactions: Record<ReactionEvent, { text: string; thought: string } & import("../game/storyGate").StoryGate>;
 }
 
 export interface CompanionTalk {
@@ -252,6 +252,8 @@ export interface ReachOutNote {
   flag?: string;
   /** Optional: only while this story flag is not set. */
   notFlag?: string;
+  /** Optional: only once this many chapters of her own tale are done (game/storyGate.ts). */
+  minTale?: number;
   /** Her dream's messages (data/dreams): preferred over the affection bands while they are open. */
   priority?: boolean;
   /** A realm sovereign's: only while she rules in her realm ("domain", letters from her court) or lives at

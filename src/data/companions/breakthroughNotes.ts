@@ -8,9 +8,11 @@
 // a messenger, a gift, a sending-talisman — never in person at Cloudpeak.
 // {realm} may be used and becomes the realm just reached (e.g. "Golden Core"). Optional.
 
+import type { StoryGate } from "../../game/storyGate";
+
 export type BreakthroughBand = "early" | "mid" | "late";
 
-export interface BreakthroughNote {
+export interface BreakthroughNote extends StoryGate {
   band: BreakthroughBand;
   /** 1–3 sentences. *Actions in asterisks*, speech in “curly quotes”. */
   text: string;

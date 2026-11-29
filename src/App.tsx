@@ -2,6 +2,8 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { findDuelTarget, findMonster, getMartial } from "./game/martialEngine";
 import { SKILL_TUNING } from "./data/skills/tuning";
 import { openGuide } from "./data/handbook";
+import { AcquiredStamp, showAcquisitions } from "./components/AcquiredStamp";
+import { acquisitionsBetween } from "./game/acquisitions";
 import { CreatureArt } from "./components/world/HuntStage";
 import { gatherNodeId } from "./data/skills/state";
 import { BUILDINGS, CROPS, ENCOUNTERS, PILLS, pavilionGatheringWarmth, pavilionGatheringSeats, ORIGINS, REALMS, REALM_TARGETS, requestPersistentStorage, SAVE_STORAGE_KEY, TECHNIQUES, TRAITS, calculateEconomyRates, checkOptionRequirements, computeRomanceStage, defaultState, generateProactiveReachOut, generateSectPulseEvent, getAlignment, getCompanionArrivalInfo, getCompanionCourtingProfile, getCompanionRecruitSteps, getFlagDisplayName, getProtagonistPortraitUrl, getPublicFameTitle, PROTAGONIST_POSES, loadState, milestoneFlag, withFreshCompanionText, saveState, trimChatHistory } from "./data/gameData";
@@ -39,7 +41,7 @@ import { SOCIAL_PACING, canAutoWhisper, canMessage, canRumor, countSocial, talke
 import { encounterFits, getArrivalScene, nextAuthoredTalk } from "./data/guidedDialogue";
 import { fundVenture } from "./game/patronage";
 import { SamsaraModal } from "./components/SamsaraModal";
-import { RewardFlyOverlay, setLootCountResolver } from "./components/RewardFlyOverlay";
+import { RewardFlyOverlay, msSinceTap, setLootCountResolver } from "./components/RewardFlyOverlay";
 import { heldCountByName } from "./game/heldCount";
 import { SKILL_PLACE } from "./components/skills/skillPlaces";
 import { emitCraftLoot } from "./components/skills/craftLoot";
@@ -591,6 +593,16 @@ export default function App() {
     window.addEventListener("dao:open-guide", on);
     return () => window.removeEventListener("dao:open-guide", on);
   }, []);
+  // A tap that bought, learned or began something gets its moment (playtest: buying a blueprint only greyed
+  // the button): items fly into the loot feed, arts and upgrades get a seal stamp. game/acquisitions.ts.
+  const acqPrev = useRef(game);
+  useEffect(() => {
+    const prev = acqPrev.current;
+    acqPrev.current = game;
+    if (prev === game || msSinceTap() > 1500) return;
+    const got = acquisitionsBetween(prev, game);
+    if (got.length) showAcquisitions(got);
+  }, [game]);
   // Phase 8: one-time spirit root awakening (new characters after creation; old saves on load).
 
   const [pivotalScene, setPivotalScene] = useState<PivotalSceneData | null>(null);
@@ -4549,6 +4561,7 @@ export default function App() {
         }}
       />
       <RewardFlyOverlay />
+      <AcquiredStamp />
       <WhereToFindSheet />
       {boot.phase !== "done" && <StartupScreen done={boot.done} total={boot.total} leaving={boot.phase === "leaving"} />}
     </div>

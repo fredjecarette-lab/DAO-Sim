@@ -402,7 +402,7 @@ export const HANDBOOK: HandbookChapter[] = [
       {
         heading: "Farming and the Inner Arts",
         items: [
-          "**Farming** (Sect › Garden): 4 plots in the ruins, one more per Herb Terrace level (9 at Lv 5). Crops take 10 minutes (Spirit Grass) to 16 hours (Chaos Lotus); a won tending minigame raises the harvest one grade. Watering speeds growth; better care and soil give higher grades (more herbs, seeds back). A companion **Garden Steward** (Spirit Vein › Stewards) harvests and replants your selected seed while the game is open. Later, the **garden mandate**: with a Herb Terrace Hall Master born for the garden (S), 6♥ with her and the Terrace at Lv 8, hand her up to 4 seeds; she harvests and replants them, shared among the plots, also while you are away, and buys seeds with your stones when one runs out.",
+          "**Farming** (Sect › Garden): 4 plots in the ruins, one more per Herb Terrace level (9 at Lv 5). Crops take 10 minutes (Spirit Grass) to 16 hours (Chaos Lotus); a won tending minigame raises the harvest one grade. Watering speeds growth; better care and soil give higher grades (more herbs, seeds back). A companion **Garden Keeper** (chosen under the plots in the Garden) harvests and replants your selected seed while the game is open. **Plant** sows the selected seed in every empty plot at once. Later, the **garden mandate**: with a Herb Terrace Hall Master born for the garden (S), 6♥ with her and the Terrace at Lv 8, hand her up to 4 seeds; she harvests and replants them, shared among the plots, also while you are away, and buys seeds with your stones when one runs out.",
           "**Meditation** grows by itself at your spot, adds idle Qi and opens new spots.",
           "**Dao Rites**: offer items at the shrine for Devotion, which keeps **blessings** burning (more Qi, gathering, Power, breakthrough chance…). If Devotion runs dry, every blessing stops.",
         ],
@@ -429,7 +429,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "**Spirit Vein**: stones/s and +15% Qi per level; unlocks the Sect Spirit Vein spot and Qi arrays.",
           "**Herb Terrace**: faster crops, more double harvests, better soil.",
           "**Alchemy Hall**, **Forge**, **Talisman Workshop**, **Spirit Kitchen**: faster jobs, bigger batches, more queue slots, rarer gear (Forge), material refunds (Workshop).",
-          "**Archive Pavilion**: stronger meditation, studies, new techniques, and the sect’s records: the Archive (lore), the Bestiary, your Collection of found items and the Gallery.",
+          "**Archive Pavilion**: stronger meditation, studies, new techniques, and the sect’s records in its **Codex** tab: the Archive (lore), the Bestiary, your Collection of found items and the Gallery.",
           "**Training Grounds**: +45 Power per level, drills and tempering.",
           "**Inner Pavilion**: the companion Qi aura (it adds to the Taiyi method), +1 Affection per gift every three levels, and Pavilion Gatherings: 3 seats, one more every four levels (up to 5), and +4% to every bond a gathering builds per level.",
           "**Shadow Hall**: bigger raid spoils and rumours.",
@@ -517,7 +517,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "**Formal ranks**: Dao Partner (+6% Qi, +60 Power), Imperial Concubine (+5% Qi, +35 Power, +0.6 stones/s), Corrupted Devotee (+4% Qi, +85 Power); sworn brothers +110 Power.",
           "**Crowned Favourite**: +16% Qi, +85 Power, +0.8 stones/s (others may grow jealous).",
           "**Dual cultivation** (close bonds): an hour and a half of idle Qi at once, +1 Dao Heart, then +25% Qi for 45 minutes, every 8 hours per companion.",
-          "Work: Hall Masters, gathering overseers, Garden Steward, seclusion guard, quick patrols and Secret-Realm Expeditions.",
+          "Work: Hall Masters, gathering overseers, the Garden Keeper and work-crew steward, seclusion guard, quick patrols and Secret-Realm Expeditions.",
         ],
       },
     ],

@@ -19,7 +19,7 @@ import { JobProgressCard } from "../JobProgressCard";
 import { CraftStage, SCENE_STATIONS } from "./CraftStage";
 import { AlchemyPanel } from "../sect/AlchemyPanel";
 import { ForgePanel, ScrollsPanel } from "../CraftingAndGatheringView";
-import { AboutNote, NeedChip, LockNote, ClampText, LaterFold, SkillLink, splitSoon } from "../sect/SectParts";
+import { NeedChip, LockNote, ClampText, LaterFold, SkillLink, splitSoon } from "../sect/SectParts";
 import { Button, ItemIcon, Panel, ScrollHeader, Stagger, cx } from "../ui";
 import { BatchPicker, MetaLine, fmtSec } from "./skillUi";
 
@@ -43,6 +43,13 @@ export interface ProductionStationProps {
    *  "body" everything else. Left out (the Sect screens), both, as before. */
   part?: "top" | "body";
 }
+
+/** How each station's goods work, in its ⓘ (with how orders work). */
+const STATION_INFO: Partial<Record<JobStation, string>> = {
+  cooking: "Eat a dish for a timed buff (one dish buff at a time), or set it as Provisions: eaten automatically in battle when health drops low.",
+  tempering: "Each level gives +0.6% power, +1% battle health and shorter injuries. Lv.20/40/60/80/99 each open a meridian (+1 rank).",
+  scribe: "Combat talismans work mid-battle; utility talismans and companion manuals are used from here.",
+};
 
 /** What each station's hands are called in its status ("Cauldron · idle · 0/5"). */
 const STATION_NOUN: Partial<Record<JobStation, string>> = {
@@ -96,7 +103,14 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
       value={count}
       max={max}
       onChange={setBatch}
-      info={<>Up to {max} per order; a higher hall makes more. It runs while you are away. Materials are paid up front; cancelling refunds what isn’t made yet.</>}
+      info={
+        <>
+          {STATION_INFO[station] && <span className="mb-1 block">{STATION_INFO[station]}</span>}
+          Up to {max} per order; a higher hall makes more. It runs while you are away. Materials are paid up front; cancelling refunds
+          what isn’t made yet.
+          {station === "scribe" && ` The Workshop saves the ink ${(game.buildings.talisman_pavilion ?? 0) * 5}% of the time (5% a level).`}
+        </>
+      }
     />
   );
 
@@ -277,9 +291,6 @@ const CookingList: React.FC<{
     <Panel>
       <ScrollHeader title="Spirit Dishes" meta={status} right={<SkillLink skill="cooking" xp={game.skillXp.cooking ?? 0} />} />
       {toolbar}
-      <AboutNote label="How it works">
-        Eat a dish for a timed buff (one dish buff at a time), or set it as <b>Provisions</b>: eaten automatically in battle when health drops low.
-      </AboutNote>
       <Stagger as="ul" className="mt-1 divide-y divide-[color:var(--hairline)]">
         {now.map(row)}
       </Stagger>
@@ -330,9 +341,6 @@ const TemperingList: React.FC<{
     <Panel>
       <ScrollHeader title="Tempering Sessions" meta={status} right={<SkillLink skill="tempering" xp={game.skillXp.tempering ?? 0} />} />
       {toolbar}
-      <AboutNote label="How it works">
-        Each level gives +0.6% power, +1% battle health and shorter injuries. Lv.20/40/60/80/99 each open a meridian (+1 rank).
-      </AboutNote>
       <Stagger as="ul" className="mt-1 divide-y divide-[color:var(--hairline)]">
         {now.map(row)}
       </Stagger>

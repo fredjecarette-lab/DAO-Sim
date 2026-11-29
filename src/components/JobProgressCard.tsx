@@ -106,7 +106,7 @@ export const JobProgressCard: React.FC<JobProgressCardProps> = ({
       <div className="flex items-center gap-3">
         <JobPicture job={job} size={36} tone="gold" />
         <div className="min-w-0 flex-1">
-          <div className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-gold">
+          <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-gold">
             {STATION_LABELS[station]}
           </div>
           <div className="truncate text-[14px] font-bold leading-tight text-ink">{job.label}</div>

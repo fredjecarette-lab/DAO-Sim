@@ -28,7 +28,6 @@ import {
   TierBadge,
   TrainingGroundsPanel,
 } from "./SectBuildingPanels";
-import { getActiveBondCommissions } from "../data/storyQuests";
 import {
   Companion,
   CropKey,
@@ -44,7 +43,7 @@ import { BuildingVectorIcon, SECT_STYLE_OPTIONS } from "./InteractiveSectMap";
 import { MountainSectMap } from "./sect/MountainSectMap";
 import { VisualSpiritGarden } from "./VisualSpiritGarden";
 import { JobProgressCard, STATION_GLYPH } from "./JobProgressCard";
-import { JobStation, TimedJob, stationCapacity } from "../data/timedActions";
+import { JobStation, TimedJob } from "../data/timedActions";
 import { CompendiumAndSamsaraPanel, ForgePanel, GatherPanel, ScrollsPanel } from "./CraftingAndGatheringView";
 import { CollectionTab } from "./journal/CollectionTab";
 import { DaoImg } from "./DaoImg";
@@ -57,6 +56,7 @@ import {
   EmptyState,
   FadeSwitch,
   FilterChips,
+  FoldToggle,
   InkIcon,
   Panel,
   RibbonTabs,
@@ -316,6 +316,9 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
   onResolveHallPetition,
 }) => {
   const [styleOpen, setStyleOpen] = useState(false);
+  // Open while the tutorial points at a hall row ("Tap the Garden to enter").
+  const [hallsOpenState, setHallsOpen] = useState(false);
+  const hallsOpen = hallsOpenState || game.tutorial?.status === "active";
   const buildJob = jobs.find((j) => j.station === "build") ?? null;
   const upgradeReady = upgradeReadyMap(game, buildings);
   const busyStations = new Set(jobs.map((j) => j.station));
@@ -352,9 +355,19 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
     return null;
   };
 
+  // What the folded hall list would show, in one line ("2 ready · 1 working").
+  const hallsSummary = (() => {
+    const states = BUILDINGS.map((b) => hallState(b.id, buildings[b.id] ?? 0)).filter(Boolean) as NonNullable<HallState>[];
+    const working = states.filter((st) => st.label === "Working" || st.label === "Restoring").length;
+    const upgrades = states.filter((st) => st.label === "Upgrade" || st.label === "Restore").length;
+    return [readyPlots > 0 && `${readyPlots} ready`, working > 0 && `${working} working`, upgrades > 0 && `${upgrades} to upgrade`]
+      .filter(Boolean)
+      .join(" · ");
+  })();
+
   return (
     <div className="space-y-4">
-      {/* A companion asks to oversee a hall */}
+      {/* A companion asks to run a hall */}
       {petition && petitionCompanion && onResolveHallPetition && (
         <div ref={petitionRef} className="scroll-mt-[calc(var(--topbar-h)+var(--safe-top)+16px)]">
         <Panel animate>
@@ -365,11 +378,11 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
               className="h-14 w-14 shrink-0 rounded-lg border-2 border-gold object-cover object-top"
             />
             <div className="min-w-0 flex-1">
-              <div className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-gold">
+              <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-gold">
                 Hall petition · {BUILDING_SHORT_NAME[petition.buildingId] ?? petition.buildingId}
               </div>
               <h3 className="font-heading text-[15px] font-extrabold leading-snug text-ink">
-                {petitionCompanion.name} asks to be {petitionFit?.specialtyTitle ?? "Hall Overseer"}
+                {petitionCompanion.name} asks to be {petitionFit?.specialtyTitle ?? "Hall Master"}
               </h3>
               <div className="mt-0.5 flex items-center gap-1.5 text-[11.5px] text-ink-3">
                 <TierBadge tier={petitionFit?.tier ?? "A"} />
@@ -440,95 +453,108 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
 
       {bountyActions && <BountyBoard game={game} actions={bountyActions} />}
 
-      {/* Same halls as a clean list */}
-      <Panel>
-        <ScrollHeader
-          title="Halls"
-          meta={hallBonuses.assignedCount > 0 ? `${hallBonuses.assignedCount} overseen` : undefined}
-          right={
-            !petition && recruitedCompanions.length > 0 && onRequestHallPetition && game.petitionAskedDay !== game.day ? (
-              <Button
-                variant="quiet"
-                size="sm"
-                onClick={() => {
-                  askedPetition.current = true;
-                  onRequestHallPetition();
-                }}
-              >
-                Hear petition
-              </Button>
-            ) : undefined
-          }
-        />
+      {/* The same halls as a list, folded: the map above is the way in; the list is for a quick look. */}
+      <Panel padding="sm">
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            aria-expanded={hallsOpen}
+            onClick={() => setHallsOpen((o) => !o)}
+            className="pressable flex min-h-[44px] min-w-0 flex-1 items-center gap-2 text-left"
+          >
+            <span className="font-heading text-[15px] font-extrabold text-ink">All halls ({BUILDINGS.length})</span>
+            {hallsSummary && <span className="min-w-0 truncate text-[11.5px] font-semibold text-jade">{hallsSummary}</span>}
+            <FoldToggle open={hallsOpen} className="ml-auto" />
+          </button>
+          {!petition && recruitedCompanions.length > 0 && onRequestHallPetition && game.petitionAskedDay !== game.day && (
+            <Button
+              variant="quiet"
+              size="sm"
+              onClick={() => {
+                askedPetition.current = true;
+                onRequestHallPetition();
+              }}
+            >
+              Hear petition
+            </Button>
+          )}
+        </div>
+        {hallsOpen && (
+          <div className="anim-unroll mt-1 border-t border-[color:var(--hairline)] pt-1">
+            {hallBonuses.assignedCount > 0 && (
+              <p className="pt-1 text-[11.5px] text-ink-3">{hallBonuses.assignedCount} with a Hall Master</p>
+            )}
         <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
-          {BUILDINGS.map((b) => {
-            const lvl = buildings[b.id] ?? 0;
-            const usable = lvl > 0 || BUILDING_WORKS_UNBUILT.has(b.id);
-            const masterSlot = game.buildingMasters?.[b.id];
-            const masterComp = masterSlot
-              ? companions.find((c) => c.id === masterSlot.companionId && c.recruited) ?? null
-              : null;
-            const state = hallState(b.id, lvl);
-            const stageArt = getBuildingStageArt(b.id, lvl);
-            return (
-              <li key={b.id}>
-                <button
-                  type="button"
-                  data-tutorial={`sect-row-${b.id}`}
-                  onClick={() => onOpenBuilding(b.id)}
-                  className="pressable flex min-h-[64px] w-full items-center gap-3 py-2.5 text-left"
-                >
-                  <span className="relative shrink-0">
-                    <span className="block h-12 w-12 overflow-hidden rounded-lg border border-ink-2/25 bg-paper-4">
-                      <DaoImg
-                        src={stageArt.imageUrl}
-                        alt=""
-                        style={{ objectPosition: stageArt.objectPosition ?? "center", filter: stageArt.imageFilter }}
-                        className={cx("h-full w-full object-cover", !usable && "grayscale-[0.5]")}
-                        fallback={
-                          <span className="flex h-full w-full items-center justify-center">
-                            <BuildingVectorIcon buildingId={b.id} dimmed={!usable} className="h-8 w-8" />
-                          </span>
-                        }
-                      />
+            {BUILDINGS.map((b) => {
+              const lvl = buildings[b.id] ?? 0;
+              const usable = lvl > 0 || BUILDING_WORKS_UNBUILT.has(b.id);
+              const masterSlot = game.buildingMasters?.[b.id];
+              const masterComp = masterSlot
+                ? companions.find((c) => c.id === masterSlot.companionId && c.recruited) ?? null
+                : null;
+              const state = hallState(b.id, lvl);
+              const stageArt = getBuildingStageArt(b.id, lvl);
+              return (
+                <li key={b.id}>
+                  <button
+                    type="button"
+                    data-tutorial={`sect-row-${b.id}`}
+                    onClick={() => onOpenBuilding(b.id)}
+                    className="pressable flex min-h-[64px] w-full items-center gap-3 py-2.5 text-left"
+                  >
+                    <span className="relative shrink-0">
+                      <span className="block h-12 w-12 overflow-hidden rounded-lg border border-ink-2/25 bg-paper-4">
+                        <DaoImg
+                          src={stageArt.imageUrl}
+                          alt=""
+                          style={{ objectPosition: stageArt.objectPosition ?? "center", filter: stageArt.imageFilter }}
+                          className={cx("h-full w-full object-cover", !usable && "grayscale-[0.5]")}
+                          fallback={
+                            <span className="flex h-full w-full items-center justify-center">
+                              <BuildingVectorIcon buildingId={b.id} dimmed={!usable} className="h-8 w-8" />
+                            </span>
+                          }
+                        />
+                      </span>
+                      {masterComp && (
+                        <DaoImg
+                          src={masterComp.portraitUrl}
+                          alt={`Hall Master ${masterComp.name}`}
+                          className="absolute -bottom-1 -right-1 h-5 w-5 rounded-full border-2 border-paper-2 object-cover object-top"
+                        />
+                      )}
                     </span>
-                    {masterComp && (
-                      <DaoImg
-                        src={masterComp.portraitUrl}
-                        alt={`Overseer ${masterComp.name}`}
-                        className="absolute -bottom-1 -right-1 h-5 w-5 rounded-full border-2 border-paper-2 object-cover object-top"
-                      />
-                    )}
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="line-clamp-2 font-heading text-[14.5px] font-bold leading-snug text-ink">
-                      {BUILDING_SHORT_NAME[b.id] ?? b.name}
-                    </span>
-                    <span className="mt-0.5 block text-[11.5px] leading-snug text-ink-3">
-                      <span className={cx("font-bold tabular-nums", usable ? "text-gold" : "text-ink-3")}>Lv.{lvl}</span>
-                      {" · "}
-                      {lvl > 0 ? b.effectSummary(lvl) : usable ? "Works before restoring" : "In ruins"}
-                    </span>
-                  </span>
-                  {state && (
-                    <span className="flex w-[52px] shrink-0 flex-col items-center gap-1">
-                      <Seal glyph={state.glyph} tone={state.tone} size={22} />
-                      <span
-                        className={cx(
-                          "text-[10.5px] font-semibold leading-none",
-                          state.tone === "jade" ? "text-jade" : state.tone === "gold" ? "text-gold" : "text-ink-3"
-                        )}
-                      >
-                        {state.label}
+                    <span className="min-w-0 flex-1">
+                      <span className="line-clamp-2 font-heading text-[14.5px] font-bold leading-snug text-ink">
+                        {BUILDING_SHORT_NAME[b.id] ?? b.name}
+                      </span>
+                      <span className="mt-0.5 block text-[11.5px] leading-snug text-ink-3">
+                        <span className={cx("font-bold tabular-nums", usable ? "text-gold" : "text-ink-3")}>Lv.{lvl}</span>
+                        {" · "}
+                        {lvl > 0 ? b.effectSummary(lvl) : usable ? "Works before restoring" : "In ruins"}
                       </span>
                     </span>
-                  )}
-                  <InkIcon name="chevronRight" size={16} className="shrink-0 text-ink-3" />
-                </button>
-              </li>
-            );
-          })}
-        </Stagger>
+                    {state && (
+                      <span className="flex w-[52px] shrink-0 flex-col items-center gap-1">
+                        <Seal glyph={state.glyph} tone={state.tone} size={22} />
+                        <span
+                          className={cx(
+                            "text-[11px] font-semibold leading-none",
+                            state.tone === "jade" ? "text-jade" : state.tone === "gold" ? "text-gold" : "text-ink-3"
+                          )}
+                        >
+                          {state.label}
+                        </span>
+                      </span>
+                    )}
+                    <InkIcon name="chevronRight" size={16} className="shrink-0 text-ink-3" />
+                  </button>
+                </li>
+              );
+            })}
+          </Stagger>
+          </div>
+        )}
       </Panel>
 
       <Sheet open={styleOpen} onClose={() => setStyleOpen(false)} title="Sect style" subtitle="How your mountain is painted">
@@ -669,26 +695,12 @@ const BuildingScreen: React.FC<
   const stageArt = getBuildingStageArt(buildingId, level);
   const jobFor = (station: JobStation) => jobs.find((j) => j.station === station) ?? null;
   const queueFor = (station: JobStation) => jobs.filter((j) => j.station === station);
-  const stationIsFull = (station: JobStation) => queueFor(station).length >= stationCapacity(station);
-  const allCommissions = getActiveBondCommissions(game, playerPower);
-  const commissionsFor = (cat: string) => allCommissions.filter((c) => c.category === cat);
   const openUpgrades = () => setTab("upgrades");
 
   const recruited = companions.filter((c) => c.recruited && !c.staysInDomain);
   const masterSlot = game.buildingMasters?.[buildingId] ?? null;
   const masterComp = masterSlot ? companions.find((c) => c.id === masterSlot.companionId && c.recruited) ?? null : null;
   const masterFit = masterComp && masterSlot ? getCompanionHallFit(masterComp, buildingId, masterSlot.mode, Math.max(1, game.buildings[buildingId] ?? 0)) : null;
-
-  const stationCard = (station: JobStation, idleHint: string) => (
-    <JobProgressCard
-      station={station}
-      job={jobFor(station)}
-      queued={queueFor(station).slice(1)}
-      capacity={stationCapacity(station)}
-      idleHint={idleHint}
-      onFocus={onFocusJob}
-    />
-  );
 
   const productionStation = (station: JobStation) => (
     <ProductionStation

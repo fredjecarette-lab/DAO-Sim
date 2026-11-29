@@ -3801,6 +3801,7 @@ export default function App() {
     playerPower: economy.playerPower,
     actions: lifeActions,
     onPlayLive: openLiveGather,
+    onEquipGear: handleEquipProtagonist,
     onMeditate: handleMeditate,
     onFocusJob: openStationFocus,
     onConsumePill: handleConsumePill,
@@ -4001,6 +4002,7 @@ export default function App() {
         {currentTab === "sect" && (
           <SectAndAlchemyView
             game={game}
+            onEquipGear={handleEquipProtagonist}
             playerPower={economy.playerPower}
             stones={game.stones}
             buildings={game.buildings}

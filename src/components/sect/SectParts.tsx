@@ -249,7 +249,7 @@ export const ClampText: React.FC<{ children: React.ReactNode; className?: string
       type="button"
       aria-expanded={open}
       onClick={() => setOpen((o) => !o)}
-      className={cx("block w-full text-left text-[11.5px] leading-snug text-ink-3", !open && "line-clamp-1", className)}
+      className={cx("w-full text-left text-[11.5px] leading-snug text-ink-3", open ? "block" : "line-clamp-1", className)}
     >
       {children}
     </button>

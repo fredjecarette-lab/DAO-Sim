@@ -95,7 +95,7 @@ const SkillGrid: React.FC<{ game: GameState; onOpenSkill: (s: IdleSkillId) => vo
       <Panel animate>
         <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1">
-            <div className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-gold">Total skill level</div>
+            <div className="text-[11px] font-bold uppercase tracking-[0.1em] text-gold">Total skill level</div>
             <div className="font-heading text-[26px] font-extrabold leading-none text-ink tabular-nums">
               {total}
               <span className="text-[14px] font-semibold text-ink-3">/{maxTotal}</span>

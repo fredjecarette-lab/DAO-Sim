@@ -100,6 +100,7 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
   void onStartGather;
   void onStopGather;
   const owned = RESOURCE_LIST.filter((r) => (resources[r.key] ?? 0) > 0);
+  const [allMaterials, setAllMaterials] = useState(false);
   // The work-crew steward (the Garden Keeper is chosen at the Herb Terrace). Each craft's own overseer is set on its page.
   const crew = STEWARD_STATIONS.find((st) => st.id === "workshop");
   const crewId = stewards.workshop ?? "";
@@ -183,22 +184,32 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
         </Panel>
       )}
 
-      {/* Material stockpile */}
+      {/* Material stockpile: the ten most plentiful, the rest one tap away. */}
       <Panel>
         <ScrollHeader title="Materials" meta={`${owned.length} kinds`} />
         {owned.length === 0 && <p className="text-[12px] text-ink-3">Nothing gathered yet.</p>}
-        <Stagger className="grid grid-cols-4 gap-x-1.5 gap-y-2">
-          {owned.map((res) => {
+        <Stagger className="grid grid-cols-5 gap-x-1.5 gap-y-2">
+          {(allMaterials ? owned : [...owned].sort((a, b) => (resources[b.key] ?? 0) - (resources[a.key] ?? 0)).slice(0, 10)).map((res) => {
             const count = resources[res.key] ?? 0;
             return (
-              <div key={res.key} className={cx("min-w-0", count === 0 && "opacity-45")}>
+              <div key={res.key} className="min-w-0">
                 <ItemIcon kind="resource" itemKey={res.key} />
                 <div className="mt-0.5 truncate text-[11px] text-ink-3">{res.name}</div>
-                <div className="text-[11.5px] font-bold leading-none tabular-nums text-ink">{count}</div>
+                <div className="text-[11.5px] font-bold leading-none tabular-nums text-ink">{formatNum(count)}</div>
               </div>
             );
           })}
         </Stagger>
+        {owned.length > 10 && (
+          <button
+            type="button"
+            aria-expanded={allMaterials}
+            onClick={() => setAllMaterials((o) => !o)}
+            className="pressable mt-1 flex min-h-[44px] items-center text-[12.5px] font-semibold text-vermilion"
+          >
+            {allMaterials ? "Show the ten most plentiful" : `All materials (${owned.length}) ›`}
+          </button>
+        )}
       </Panel>
     </div>
   );
@@ -737,10 +748,6 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
       <Panel>
         <ScrollHeader title="Talismans" meta={status} right={<SkillLink skill="scribing" xp={skillXp.scribing ?? 0} />} />
         {toolbar}
-        <AboutNote label="How it works">
-          Every Workshop level gives a 5% chance to save the ink (now {workshopBuildingLevel * 5}%). Combat talismans work
-          mid-battle; utility talismans and companion manuals are used from here.
-        </AboutNote>
         <Stagger as="ul" className="mt-1 divide-y divide-[color:var(--hairline)]">
           {now.map(row)}
         </Stagger>

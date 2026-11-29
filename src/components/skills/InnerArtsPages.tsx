@@ -1,6 +1,7 @@
 // Inner Arts screens: Meditation (spots) and Dao Rites (offerings + blessings).
 
 import React, { useMemo, useState } from "react";
+import { Lock } from "lucide-react";
 import type { CropKey, GameState, PillKey, ResourceKey, ScrollKey } from "../../types/game";
 import { CROPS, PILLS, REALMS } from "../../data/gameData";
 import { RESOURCES, SCROLL_RECIPES } from "../../data/craftingData";
@@ -59,8 +60,8 @@ export const MeditationPage: React.FC<{ game: GameState; actions: LifeSkillActio
                   </div>
                   <p className="text-[11.5px] leading-snug text-ink-3">{s.desc}</p>
                   {!open && (
-                    <p className="mt-0.5 flex items-center gap-1 text-[11.5px] font-semibold text-vermilion">
-                      <InkIcon name="lock" size={12} />
+                    <p className="mt-0.5 flex items-center gap-1 text-[11.5px] font-semibold text-ink-3">
+                      <Lock className="h-3 w-3 shrink-0" aria-hidden="true" />
                       {lock.needsAttune ? "Attune it with an offering (Cultivate › Path › Spot)" : `Needs ${lock.reason}`}
                     </p>
                   )}
@@ -171,8 +172,8 @@ export const RitesPage: React.FC<{ game: GameState; tab: "offer" | "blessings"; 
                     <div className="text-[11.5px] font-semibold text-jade">{b.effectText}</div>
                     <div className="text-[11.5px] text-ink-3">{b.costPerMin} Devotion / min</div>
                     {!open && (
-                      <p className="mt-0.5 flex items-center gap-1 text-[11.5px] font-semibold text-vermilion">
-                        <InkIcon name="lock" size={12} />
+                      <p className="mt-0.5 flex items-center gap-1 text-[11.5px] font-semibold text-ink-3">
+                        <Lock className="h-3 w-3 shrink-0" aria-hidden="true" />
                         Needs Dao Rites Lv.{b.reqLevel}
                         {game.realmIndex < b.reqRealm ? ` and ${REALMS[b.reqRealm]?.name}` : ""}
                       </p>

@@ -42,7 +42,7 @@ export const CostChips: React.FC<{ lines: CostLine[] }> = ({ lines }) => <CostCh
 export const TierBadge: React.FC<{ tier: "S" | "A" | "B"; className?: string }> = ({ tier, className }) => (
   <span
     className={cx(
-      "inline-grid h-[18px] min-w-[18px] place-items-center rounded-[4px] px-1 text-[10.5px] font-extrabold leading-none text-white",
+      "inline-grid h-[18px] min-w-[18px] place-items-center rounded-[4px] px-1 text-[11px] font-extrabold leading-none text-white",
       tier === "S" ? "bg-gold" : tier === "A" ? "bg-jade" : "bg-ink-3",
       className
     )}
@@ -155,7 +155,7 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
           </>
         )}
 
-        {needsMasterToRestore && !isMax && !buildingThis && onChooseMaster ? (
+        {isMax ? null : needsMasterToRestore && !buildingThis && onChooseMaster ? (
           // Once companions have joined, a hall is only rebuilt under a Hall Master: choose one right here.
           <Button variant="primary" block className="mt-3" onClick={onChooseMaster} data-tutorial={`upgrade-${buildingId}`}>
             Choose a Hall Master ›
@@ -289,7 +289,7 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
                   <div className={cx("mt-1 truncate text-[11px] font-semibold", isCurrent ? "text-ink" : "text-ink-3")}>
                     {st.stageLabel}
                   </div>
-                  <div className="truncate text-[10.5px] tabular-nums text-ink-3">{st.reqDesc}</div>
+                  <div className="truncate text-[11px] tabular-nums text-ink-3">{st.reqDesc}</div>
                 </div>
               );
             })}
@@ -474,7 +474,7 @@ export const SoilUpgradesSection: React.FC<{
                 ) : locked ? (
                   <LockNote>Garden Lv.{up.reqTerrace}</LockNote>
                 ) : (
-                  <Button variant={ok ? "jade" : "ghost"} size="sm" disabled={!ok} onClick={() => onUpgradeSoil(i)}>
+                  <Button variant={ok ? "gold" : "ghost"} size="sm" disabled={!ok} onClick={() => onUpgradeSoil(i)}>
                     {up.label}
                   </Button>
                 )}
@@ -737,12 +737,12 @@ export const ShadowHallPanel: React.FC<{
           </Button>
         )}
         {onOpenExpeditions && (
-          <div className="mt-2 grid grid-cols-2 gap-2">
-            <Button variant="ghost" size="sm" onClick={() => onOpenExpeditions("raids")}>
-              Realm raids
+          <div className="mt-1 flex items-center justify-center gap-4">
+            <Button variant="quiet" size="sm" onClick={() => onOpenExpeditions("raids")}>
+              Realm raids ›
             </Button>
-            <Button variant="ghost" size="sm" onClick={() => onOpenExpeditions("fame")}>
-              Reputation
+            <Button variant="quiet" size="sm" onClick={() => onOpenExpeditions("fame")}>
+              Reputation ›
             </Button>
           </div>
         )}

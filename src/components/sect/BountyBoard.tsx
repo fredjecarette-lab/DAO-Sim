@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { formatNum } from "../../utils/formatNum";
 import type { GameState } from "../../types/game";
 import { BOUNTY_SLOTS, bountyAmount, bountyDef, bountyProgress, bountyReward, canSwapBounty, getBounties } from "../../game/bounties";
@@ -6,10 +6,9 @@ import { findMonster } from "../../game/martialEngine";
 import { FORGE_RECIPES, RESOURCES } from "../../data/craftingData";
 import { CROPS, PILLS } from "../../data/gameData";
 import { DISHES } from "../../data/skills/recipes";
-import { Button, ItemIcon, Panel, ProgressBar, ScrollHeader, Seal, cx } from "../ui";
+import { Button, ItemIcon, Panel, ProgressBar, ScrollHeader, Seal } from "../ui";
 import { CreatureArt } from "../world/HuntStage";
 import type { SealTone } from "../ui";
-import { DaoImg } from "../DaoImg";
 
 export interface BountyActions {
   refill: () => void;
@@ -64,14 +63,12 @@ export const BountyBoard: React.FC<{ game: GameState; actions: BountyActions }> 
   }, [bs.slots.length, game.realmIndex]);
   const canSwap = canSwapBounty(game);
   const comps = new Map(game.companions.map((c) => [c.id, c]));
+  const [open, setOpen] = useState<string | null>(null);
 
   return (
     <Panel>
       <ScrollHeader title="Sect Bounties" meta={bs.completed ? `${bs.completed} done` : undefined} />
-      <p className="-mt-1 mb-2 text-[11.5px] leading-snug text-ink-3">
-        Small commissions from the sect. Finish one and a new one takes its place.{canSwap ? " You can swap one a day." : ""}
-      </p>
-      <ul className="divide-y divide-[color:var(--hairline)]">
+      <ul className="-mt-1 divide-y divide-[color:var(--hairline)]">
         {bs.slots.map((slot, i) => {
           const b = bountyDef(slot.id);
           if (!b) return null;
@@ -80,56 +77,71 @@ export const BountyBoard: React.FC<{ game: GameState; actions: BountyActions }> 
           const reward = bountyReward(b, game);
           const giver = b.giver !== "sect" ? comps.get(b.giver) : undefined;
           const giverKnown = giver && giver.recruited;
+          const isOpen = open === slot.id;
+          const rewardText = `+${formatNum(reward.stones)} stones · +${reward.renown} renown${reward.insight ? " · +1 Dao Insight" : ""}${
+            reward.affection && giverKnown ? ` · +${reward.affection} ${giver.gender === "male" ? "Brotherhood" : "Affection"}` : ""
+          }`;
           return (
-            <li key={slot.id} className="py-3 first:pt-1 last:pb-0">
-              <div className="flex items-start gap-2.5">
-                {giverKnown ? (
-                  <span className="mt-0.5 h-8 w-8 shrink-0 overflow-hidden rounded-full ring-1 ring-gold/60">
-                    <DaoImg src={giver.portraitUrl} alt={giver.name} className="h-full w-full object-cover object-top" />
+            <li key={slot.id} className="py-1.5">
+              <div className="flex items-center gap-2.5">
+                {/* The row: what to do and how far along; tap for the giver's words (and Swap). */}
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => setOpen(isOpen ? null : slot.id)}
+                  className="pressable flex min-h-[48px] min-w-0 flex-1 items-center gap-2.5 text-left"
+                >
+                  <span className="shrink-0">
+                    {TargetPicture({ kind: b.kind, target: b.target, size: 32 }) ?? <Seal glyph={k.glyph} tone={k.tone} size={30} />}
                   </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[13px] font-bold leading-snug text-ink">
+                      {k.verb} {bountyAmount(b)} {targetName(b.kind, b.target)}
+                    </span>
+                    <span className="block truncate text-[11.5px] font-semibold tabular-nums text-ink-3">
+                      {giverKnown ? `${giver.name} · ` : ""}
+                      {rewardText}
+                    </span>
+                  </span>
+                </button>
+                {p.ready ? (
+                  <Button variant="gold" fx="shimmer" size="sm" onClick={() => actions.claim(i)}>
+                    {b.kind === "slay" ? "Claim" : "Hand in"}
+                  </Button>
                 ) : (
-                  <span className="shrink-0">{TargetPicture({ kind: b.kind, target: b.target, size: 36 }) ?? <Seal glyph={k.glyph} tone={k.tone} size={32} />}</span>
+                  // Progress, not a button: a dead "In progress" button weighed as much as Swap.
+                  <span
+                    className="flex w-14 shrink-0 flex-col items-end gap-1"
+                    aria-label={`${p.done} of ${p.need}${b.kind === "slay" ? " slain" : " in stores"}`}
+                  >
+                    <span className="text-[12px] font-bold tabular-nums text-ink-2">
+                      {formatNum(p.done)}/{formatNum(p.need)}
+                    </span>
+                    <ProgressBar size="sm" value={p.done / p.need} tone="jade" className="w-full" />
+                  </span>
                 )}
-                <div className="min-w-0 flex-1">
-                  <div className="text-[13.5px] font-bold leading-snug text-ink">{b.title}</div>
-                  <div className="flex items-center gap-1.5 text-[11px] font-semibold text-ink-3">
-                    {giverKnown && <span className="shrink-0">{TargetPicture({ kind: b.kind, target: b.target, size: 22 })}</span>}
-                    <span className="min-w-0">
-                      {giverKnown ? `${giver.name} asks` : "Sect notice board"} · {k.verb} {bountyAmount(b)} {targetName(b.kind, b.target)}
-                    </span>
-                  </div>
-                  <p className="mt-0.5 text-[12px] leading-snug text-ink-2">{b.text}</p>
-                  <ProgressBar
-                    className="mt-1.5"
-                    size="sm"
-                    value={p.done / p.need}
-                    tone={p.ready ? "gold" : "jade"}
-                    label={`${p.done} of ${p.need}`}
-                  />
-                  <div className="mt-1 flex items-center justify-between gap-2 text-[11px] tabular-nums">
-                    <span className={cx("font-semibold", p.ready ? "text-jade" : "text-ink-3")}>
-                      {b.kind === "slay" ? `${p.done} / ${p.need} slain` : `${p.done} / ${p.need} in stores`}
-                    </span>
-                    <span className="font-semibold text-[#8a6418]">
-                      +{formatNum(reward.stones)} stones · +{reward.renown} renown{reward.insight ? " · +1 Dao Insight" : ""}{reward.affection && giverKnown ? ` · +${reward.affection} ${giver.gender === "male" ? "Brotherhood" : "Affection"}` : ""}
-                    </span>
+              </div>
+              {isOpen && (
+                <div className="anim-unroll pb-1 pl-[42px]">
+                  <div className="text-[12.5px] font-semibold text-ink">{b.title}</div>
+                  <p className="text-[12px] leading-snug text-ink-2">{b.text}</p>
+                  <div className="mt-0.5 flex items-center justify-between gap-2">
+                    <span className="text-[11.5px] text-ink-3">{giverKnown ? `${giver.name} asks` : "Sect notice board"}</span>
+                    {canSwap && !p.ready && (
+                      <Button variant="quiet" size="sm" onClick={() => actions.swap(i)}>
+                        Swap
+                      </Button>
+                    )}
                   </div>
                 </div>
-              </div>
-              <div className="mt-2 flex justify-end gap-2">
-                {canSwap && !p.ready && (
-                  <Button variant="quiet" size="sm" onClick={() => actions.swap(i)}>
-                    Swap
-                  </Button>
-                )}
-                <Button variant={p.ready ? "gold" : "ghost"} size="sm" disabled={!p.ready} onClick={() => actions.claim(i)}>
-                  {p.ready ? (b.kind === "slay" ? "Claim" : "Hand in") : "In progress"}
-                </Button>
-              </div>
+              )}
             </li>
           );
         })}
       </ul>
+      <p className="mt-1 text-[11.5px] leading-snug text-ink-3">
+        Finish one and a new one takes its place.{canSwap ? " Tap a bounty to swap it (one a day)." : ""}
+      </p>
     </Panel>
   );
 };

@@ -64,8 +64,8 @@ export const GardenMandatePanel: React.FC<{ game: GameState; onSetMandate: (seed
                     )}
                   >
                     <ItemIcon kind="crop" itemKey={k} size={36} />
-                    <span className="line-clamp-2 text-[10.5px] font-semibold leading-tight text-ink">{CROPS[k].name}</span>
-                    <span className="text-[10px] tabular-nums text-ink-3">{formatNum(have)} seeds · {CROPS[k].cost}◆</span>
+                    <span className="line-clamp-2 text-[11px] font-semibold leading-tight text-ink">{CROPS[k].name}</span>
+                    <span className="text-[11px] tabular-nums text-ink-3">{formatNum(have)} seeds · {CROPS[k].cost}◆</span>
                   </button>
                 </li>
               );

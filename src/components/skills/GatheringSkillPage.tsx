@@ -677,7 +677,7 @@ const OverseerTab: React.FC<{ game: GameState; skill: GatheringSkillId; actions:
         ) : roster.length === 0 ? (
           <EmptyState glyph="監" title="No companions yet" body="Recruit companions at the Mountain Gate, then appoint one here." />
         ) : (
-          <Button variant="gold" block onClick={() => setPicking((p) => !p)}>
+          <Button variant={picking ? "ghost" : "primary"} block onClick={() => setPicking((p) => !p)}>
             {picking ? "Close" : "Appoint an overseer"}
           </Button>
         )}

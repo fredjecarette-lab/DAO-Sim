@@ -7,7 +7,7 @@ import type { CropKey, PillKey, ResourceKey } from "../../types/game";
 import { RESOURCES } from "../../data/craftingData";
 import { CROP_ORDER } from "../../data/skills/farming";
 import { Button, ItemIcon, Panel, ScrollHeader, Sheet, Stagger, cx } from "../ui";
-import { CommissionsPanel, LaterFold, LockNote, NeedChip, SkillLink, SubHeading, splitSoon } from "./SectParts";
+import { AboutNote, CommissionsPanel, LaterFold, LockNote, NeedChip, SkillLink, SubHeading, splitSoon } from "./SectParts";
 
 /** Where each pill is needed (progression loop), shown in the pill's detail sheet. */
 const PILL_USES: Partial<Record<PillKey, string>> = {
@@ -85,7 +85,7 @@ export const AlchemyPanel: React.FC<AlchemyPanelProps> = ({
             </span>
             <span className="block text-[11.5px] font-semibold text-gold">+{pill.xp} Alchemy XP</span>
             {/* One line here; the pill's sheet (tap the row) has it in full. */}
-            <span className="line-clamp-1 block text-[11.5px] leading-snug text-ink-3">{pill.desc}</span>
+            <span className="line-clamp-1 text-[11.5px] leading-snug text-ink-3">{pill.desc}</span>
           </span>
         </button>
         <div className="mt-2 flex items-center gap-2">
@@ -131,20 +131,17 @@ export const AlchemyPanel: React.FC<AlchemyPanelProps> = ({
           right={xp != null ? <SkillLink skill="alchemy" xp={xp} /> : <span className="text-[12px] font-semibold text-gold">Alchemy Lv.{skillLevel}</span>}
         />
         {toolbar}
-        <SubHeading
-          right={
-            <span className="flex flex-wrap items-center justify-end gap-x-2 gap-y-1">
-              {CROP_ORDER.filter((k) => FOUNDING_CROPS.includes(k) || (herbs[k] ?? 0) > 0).map((k) => (
-                <span key={k} className="flex items-center gap-1 text-[12px] font-bold tabular-nums text-ink" title={CROPS[k].name}>
-                  <ItemIcon kind="crop" itemKey={k} size={22} className="rounded-full" />
-                  {herbs[k] ?? 0}
-                </span>
-              ))}
-            </span>
-          }
-        >
-          Herbs
-        </SubHeading>
+        {/* The herb store, folded: each formula's chips already show what you hold of its herbs. */}
+        <AboutNote label={`Herb store (${CROP_ORDER.filter((k) => (herbs[k] ?? 0) > 0).length})`}>
+          <span className="-ml-5 flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            {CROP_ORDER.filter((k) => FOUNDING_CROPS.includes(k) || (herbs[k] ?? 0) > 0).map((k) => (
+              <span key={k} className="flex items-center gap-1 text-[12px] font-bold tabular-nums text-ink" title={CROPS[k].name}>
+                <ItemIcon kind="crop" itemKey={k} size={22} className="rounded-full" />
+                {herbs[k] ?? 0}
+              </span>
+            ))}
+          </span>
+        </AboutNote>
         <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
           {now.map(row)}
         </Stagger>

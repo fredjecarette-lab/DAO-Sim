@@ -4,9 +4,9 @@
 // the ink outline stays smooth. Pixels enclosed by the drawing are kept. Already transparent icons
 // only get loose specks of paper grain tidied, so running it again changes nothing new.
 //
-//   node scripts/cutout-icons.mjs                    every icon under src/art/gemini/items
+//   node scripts/cutout-icons.mjs                    every icon under src/art/gemini/items (gear: pass gear/recipe, gear/slot)
 //   node scripts/cutout-icons.mjs path/a.webp ...    just these
-//   (art-intake runs it on new items/* pictures)
+//   (art-intake runs it on new items/*, gear/recipe and gear/slot pictures)
 
 import fs from "node:fs";
 import path from "node:path";

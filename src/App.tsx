@@ -795,7 +795,7 @@ export default function App() {
   // The loot feed shows how many of an item you now hold, and finished crafts fly into it.
   useEffect(() => {
     setLootCountResolver((name) => heldCountByName(latestGameRef.current, name));
-    setCraftLootListener((job, qty) => emitCraftLoot(job, qty));
+    setCraftLootListener((job, qty, gear) => emitCraftLoot(job, qty, gear));
     return () => {
       setLootCountResolver(null);
       setCraftLootListener(null);

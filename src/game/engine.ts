@@ -7,7 +7,7 @@ import { admitGateVisitors } from "../data/companionsRoster";
 import { FORGE_RECIPES, GATHERING_NODES, SCROLL_RECIPES, createGearInstance, getIdleSkillLevel, rollGearRarity } from "../data/craftingData";
 import { SPECIALTY_BY_KEY, effectsText } from "../data/regionSpecialties";
 import { REALM_OUTPOSTS, getLocationDisplayName } from "../data/worldData";
-import { CropKey, DailyQuest, GameState, QuestActionType, ResourceKey } from "../types/game";
+import { CropKey, DailyQuest, GameState, GearRarity, QuestActionType, ResourceKey } from "../types/game";
 import { RewardBurstKind, captureRewardOrigin, emitRewardBurst, noteIncomingReward } from "../components/RewardFlyOverlay";
 import { GARDEN_TUNING, emptyPlot, harvestPlot, plotOpen } from "../data/garden";
 import { mandateStatus, tendGardenMandate } from "./gardenMandate";
@@ -464,8 +464,9 @@ function finishClassicJob(prev: GameState, job: TimedJob, focusNote: string): Ga
 
 /** Completes every job whose timer has run out. Returns the same object if nothing finished. */
 /** Told when craft units finish while you are playing (App shows them flying into the loot feed). */
-let craftLootListener: ((job: TimedJob, qty: number) => void) | null = null;
-export function setCraftLootListener(fn: ((job: TimedJob, qty: number) => void) | null): void {
+export type CraftLootListener = (job: TimedJob, qty: number, gear: { name: string; rarity: GearRarity }[]) => void;
+let craftLootListener: CraftLootListener | null = null;
+export function setCraftLootListener(fn: CraftLootListener | null): void {
   craftLootListener = fn;
 }
 const LOOT_STATIONS = new Set(["alchemy", "forge", "scribe", "cooking"]);
@@ -485,13 +486,15 @@ export function completeFinishedJobs(prev: GameState, now: number): GameState {
   };
   for (const job of progressed) {
     const due = job.endsAt <= now ? job.count ?? 1 : jobUnitsDue(job, now);
+    const gearBefore = next.inventoryGear.length;
     for (let i = job.unitsDone ?? 0; i < due; i += 1) next = finishJob(next, job);
+    const gear = job.station === "forge" ? next.inventoryGear.slice(gearBefore).map((g) => ({ name: g.name, rarity: g.rarity })) : [];
     // Just finished (not a catch-up after time away): show the pieces arriving. Async, as this runs inside a
     // state updater.
     const fresh = due - (job.unitsDone ?? 0);
     if (craftLootListener && fresh > 0 && LOOT_STATIONS.has(job.station) && (job.endsAt > now || now - job.endsAt < 5000)) {
       const fn = craftLootListener;
-      window.setTimeout(() => fn(job, fresh), 0);
+      window.setTimeout(() => fn(job, fresh, gear), 0);
     }
   }
   return next;

@@ -16,7 +16,7 @@ import type {
   ScrollDef,
   ScrollKey,
 } from "../../types/game";
-import { Button, EmptyState, FilterChips, ItemIcon, ItemKind, Panel, ScrollHeader, Sheet, Stagger } from "../ui";
+import { Button, EmptyState, FilterChips, ItemIcon, ItemKind, Panel, ScrollHeader, Seal, Sheet, Stagger } from "../ui";
 import { SLOT_LABEL, gearStatLine, temperCost, wornByMap } from "./gear";
 import { itemRarity } from "../../data/itemRarity";
 import { canAfford, canReroll, nextRarity, reforgeCost } from "../../game/reforge";
@@ -516,9 +516,7 @@ export const BagTab: React.FC<BagTabProps> = ({
                     count={it.count}
                     marker={
                       isWorn ? (
-                        <span className="font-seal grid h-4 w-4 place-items-center rounded-[3px] bg-vermilion text-[11px] leading-none text-white">
-                          裝
-                        </span>
+                        <Seal glyph="裝" size={16} />
                       ) : undefined
                     }
                   />

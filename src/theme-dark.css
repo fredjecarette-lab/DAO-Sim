@@ -20,6 +20,8 @@
   --jade-2: #7fd6b0;
   --vermilion: #e0675b;
   --vermilion-2: #ea8277;
+  /* Seals keep a deep cinnabar (the text vermilion above is lifted for reading on the dark). */
+  --seal-cinnabar: #b5372b;
   --thread: rgba(208, 171, 92, 0.38);
   --hairline: rgba(236, 230, 216, 0.12);
   /* Night sky behind the page: small pale stars and a few brighter ones (the light theme has rice paper). */

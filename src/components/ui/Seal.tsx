@@ -16,15 +16,16 @@ export interface SealProps {
   label?: string;
 }
 
-const TONE: Record<SealTone, string> = {
-  vermilion: "bg-vermilion text-[#fbe9d6]",
-  jade: "bg-jade text-[#eafaf2]",
-  gold: "bg-gold text-[#fff6e0]",
-  ink: "bg-ink text-paper-2",
-  muted: "bg-ink-3 text-paper-2",
+/** Ink colour (the seal's field) and the paper colour of its glyph and frame. */
+const TONE: Record<SealTone, { ink: string; text: string }> = {
+  vermilion: { ink: "var(--seal-cinnabar, var(--color-vermilion))", text: "text-[#fbe9d6]" },
+  jade: { ink: "var(--color-jade)", text: "text-[#eafaf2]" },
+  gold: { ink: "var(--color-gold)", text: "text-[#fff6e0]" },
+  ink: { ink: "var(--color-ink)", text: "text-paper-2" },
+  muted: { ink: "var(--color-ink-3)", text: "text-paper-2" },
 };
 
-/** Square red seal-stamp badge with a single glyph. */
+/** A cinnabar seal's impression with a single glyph (worn edges, carved frame, one shared tilt: index.css .ui-seal). */
 export const Seal: React.FC<SealProps> = ({
   glyph,
   tone = "vermilion",
@@ -38,13 +39,13 @@ export const Seal: React.FC<SealProps> = ({
     aria-label={label}
     aria-hidden={label ? undefined : true}
     className={cx(
-      "font-seal relative inline-grid shrink-0 place-items-center rounded-[4px] leading-none shadow-[inset_0_0_0_1px_rgba(255,255,255,0.25)]",
-      TONE[tone],
+      "ui-seal font-seal relative inline-grid shrink-0 place-items-center leading-none",
+      TONE[tone].text,
       stamp && "anim-seal-stamp",
       className
     )}
-    style={{ width: size, height: size, fontSize: Math.round(size * 0.66) }}
+    style={{ width: size, height: size, fontSize: Math.round(size * 0.62), ["--seal-c" as string]: TONE[tone].ink }}
   >
-    {glyph}
+    <span className="ui-seal-glyph">{glyph}</span>
   </span>
 );

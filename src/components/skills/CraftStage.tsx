@@ -105,6 +105,34 @@ const WOK_FOOD: React.ReactNode[] = [
   <ellipse cx="48" cy="41.2" rx="1.8" ry="1" fill="#e6a43a" stroke={FOOD_EDGE} strokeWidth="0.3" />,
 ];
 /** The food's toss: each piece leaps out of the wok (in its own time) and drops back in behind the front wall. */
+/** On each painted station (props/craft, same proportions as its box): where the fires burn, the hot spot the
+ *  effects fly from (sparks, qi, steam), and the glowing bits. Fractions of the box. */
+type Box = { x: number; y: number; w: number; h: number };
+const PAINTED: Record<string, { fires: Box[]; hot: { x: number; y: number }; glow?: Box & { color: string }; steam?: { x: number; y: number } }> = {
+  alchemy: { fires: [{ x: 0.24, y: 0.66, w: 0.52, h: 0.14 }], hot: { x: 0.5, y: 0.17 }, glow: { x: 0.24, y: 0.08, w: 0.52, h: 0.2, color: "rgba(120, 230, 170, 0.75)" }, steam: { x: 0.5, y: 0.04 } },
+  cooking: { fires: [{ x: 0.27, y: 0.33, w: 0.2, h: 0.1 }, { x: 0.46, y: 0.55, w: 0.18, h: 0.18 }], hot: { x: 0.37, y: 0.3 }, steam: { x: 0.37, y: 0.16 } },
+  forge: { fires: [{ x: 0.3, y: 0.38, w: 0.22, h: 0.18 }], hot: { x: 0.75, y: 0.4 }, glow: { x: 0.64, y: 0.33, w: 0.23, h: 0.14, color: "rgba(255, 160, 70, 0.85)" } },
+  scribe: { fires: [], hot: { x: 0.55, y: 0.42 }, glow: { x: 0.42, y: 0.25, w: 0.27, h: 0.34, color: "rgba(255, 224, 138, 0.8)" } },
+};
+const pct = (b: Box) => ({ left: `${b.x * 100}%`, top: `${b.y * 100}%`, width: `${b.w * 100}%`, height: `${b.h * 100}%` });
+
+/** Painted wok: the ingredients leap out of it and drop back in (they show only in the air). */
+function tossBits(pieces: (HTMLElement | null)[]) {
+  pieces.forEach((el, i) => {
+    if (!el) return;
+    const up = 16 + ((i * 7) % 5) * 3 + Math.random() * 5;
+    const dx = (i - 2) * 2.2 + (Math.random() - 0.5) * 4;
+    const spin = (i % 2 ? 1 : -1) * (160 + Math.random() * 200);
+    play(el, [
+      { opacity: 0, transform: "translate(0, 0) rotate(0deg)", easing: "cubic-bezier(0.2, 0.7, 0.4, 1)" },
+      { opacity: 1, transform: `translate(${dx * 0.3}px, -4px) rotate(${spin * 0.1}deg)`, offset: 0.12 },
+      { opacity: 1, transform: `translate(${dx}px, ${-up}px) rotate(${spin * 0.5}deg)`, offset: 0.46, easing: "cubic-bezier(0.6, 0, 0.85, 0.45)" },
+      { opacity: 1, transform: `translate(${dx * 0.2}px, -2px) rotate(${spin}deg)`, offset: 0.88 },
+      { opacity: 0, transform: "translate(0, 0) rotate(0deg)" },
+    ], { duration: 680, delay: 150 + i * 26 });
+  });
+}
+
 function tossFood(pieces: (SVGGElement | null)[]) {
   pieces.forEach((el, i) => {
     if (!el) return;
@@ -420,6 +448,20 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
   const lid = useRef<SVGGElement | null>(null);
   const brew = useRef<SVGEllipseElement | null>(null);
   const ingot = useRef<SVGGElement | null>(null);
+  /** Painted stations: the fires (flare on each beat) and the wok's flying ingredients. */
+  const fires = useRef<(HTMLDivElement | null)[]>([]);
+  const bits = useRef<(HTMLSpanElement | null)[]>([]);
+  // A painted station when one exists (src/art/gemini/props/craft/<station>.webp); tempering keeps its drawn ground.
+  const stationArt = station === "tempering" ? undefined : artFor("props/craft", station);
+  const painted = stationArt ? PAINTED[station] : undefined;
+  /** Where an effect starts on the station: the painting's hot spot, else the drawing's (fractions given). */
+  const hotIn = (sp: { x: number; y: number; w: number; h: number }, fx: number, fy: number) =>
+    painted ? { x: sp.x + sp.w * painted.hot.x, y: sp.y + sp.h * painted.hot.y } : { x: sp.x + sp.w * fx, y: sp.y + sp.h * fy };
+  /** The painted fires flare up (the fire being stoked), a little or a lot. */
+  const flare = (k = 1) =>
+    fires.current.forEach((el, i) =>
+      play(el, [{ transform: "scale(1)", filter: "brightness(1)" }, { transform: `scale(${1 + 0.18 * k}, ${1 + 0.45 * k})`, filter: `brightness(${1 + 0.5 * k})`, offset: 0.3 }, { transform: "scale(1)", filter: "brightness(1)" }], { duration: 700, delay: i * 60 })
+    );
   const paper = useRef<SVGGElement | null>(null);
   const strokes = useRef<(SVGPathElement | null)[]>([]);
   const temper = useRef<TemperRefs>({ prop: null, aura: null });
@@ -456,16 +498,20 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
       }
       play(flame.current, [{ transform: "scale(1)" }, { transform: "scale(1.25, 1.45)", offset: 0.3 }, { transform: "scale(1)" }], { duration: 700 });
       // The ingredients leap up out of the wok and fall back in.
-      if (!reduced) tossFood(food.current);
-      const cx = sp.x + sp.w * 0.5;
-      const cy = sp.y + sp.h * 0.36;
+      if (!reduced) {
+        if (painted) tossBits(bits.current);
+        else tossFood(food.current);
+      }
+      flare(1);
+      const { x: cx, y: cy } = hotIn(sp, 0.5, 0.36);
       puffs(fx.current, cx, cy - 6, "mote", 3, "rgba(255,255,255,0.85)");
+      if (painted) sparks(fx.current, sp.x + sp.w * 0.37, sp.y + sp.h * 0.4, "#ffb050", 4);
     } else if (station === "alchemy") {
       // Your palm streams qi into the cauldron; it glows, the lid rattles.
       if (!reduced) play(hero.current, [{ transform: "none" }, { transform: "translate3d(6px, 0, 0)", offset: 0.35 }, { transform: "translate3d(6px, 0, 0)", offset: 0.7 }, { transform: "none" }], { duration: 1200, easing: "ease-in-out" });
       const h = boxIn(hero.current, w);
       const from = { x: h.x + h.w * 0.92, y: h.y + h.h * 0.48 };
-      const to = { x: sp.x + sp.w * 0.5, y: sp.y + sp.h * 0.4 };
+      const to = hotIn(sp, 0.5, 0.4);
       for (let i = 0; i < 9; i++) {
         const el = spawn(fx.current, "cs-qi", from.x, from.y);
         if (!el) break;
@@ -484,6 +530,7 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
         play(brew.current, [{ opacity: 0.7 }, { opacity: 1, offset: 0.3 }, { opacity: 0.7 }], { duration: 700 });
         if (!reduced) play(lid.current, [{ transform: "none" }, { transform: "translate3d(0, -3px, 0) rotate(-3deg)", offset: 0.2 }, { transform: "translate3d(0, -1px, 0) rotate(2deg)", offset: 0.45 }, { transform: "translate3d(0, -2px, 0) rotate(-1deg)", offset: 0.7 }, { transform: "none" }], { duration: 520 });
         puffs(fx.current, to.x, to.y - 6, "mote", 4, "#c9ffe0");
+        flare(0.8);
       }, 900);
     } else if (station === "forge") {
       if (!reduced) {
@@ -506,9 +553,9 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
         }, 760 * 0.42);
       }
       window.setTimeout(() => {
-        const ix = sp.x + sp.w * 0.48;
-        const iy = sp.y + sp.h * 0.4;
-        sparks(fx.current, ix, iy, "#ffd27a", 9);
+        const { x: ix, y: iy } = hotIn(sp, 0.48, 0.4);
+        sparks(fx.current, ix, iy, "#ffd27a", painted ? 12 : 9);
+        flare(0.6);
         sparks(fx.current, ix, iy, "#ff8a3a", 5);
         ring(fx.current, ix, iy + 2);
         play(ingot.current, [{ filter: "brightness(1.6)" }, { filter: "brightness(1)" }], { duration: 260 });
@@ -519,6 +566,10 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
     } else if (station === "scribe") {
       // One stroke of the script goes down.
       if (!reduced) play(hero.current, [{ transform: "none" }, { transform: "translate3d(5px, 3px, 0) rotate(3deg)", offset: 0.4 }, { transform: "none" }], { duration: 900, easing: "ease-in-out" });
+      if (painted) {
+        const p = hotIn(sp, 0.55, 0.4);
+        window.setTimeout(() => puffs(fx.current, p.x + (Math.random() - 0.5) * sp.w * 0.12, p.y + (Math.random() - 0.5) * sp.h * 0.16, "mote", 3, "#e0503a"), 300);
+      }
       const list = strokes.current;
       const s = list[(k - 1) % list.length];
       play(s, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 520, delay: 260, easing: "ease-in-out", fill: "forwards" });
@@ -534,26 +585,29 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
     // when the unit is done, so the last one shows too); here the station plays its finishing flourish.
     if (station === "cooking") {
       play(wok.current, [{ transform: "none" }, { transform: "translate3d(6px, -14px, 0) rotate(-14deg)", offset: 0.3 }, { transform: "none" }], { duration: 700 });
-      if (!reduced) tossFood(food.current);
+      if (!reduced) {
+        if (painted) tossBits(bits.current);
+        else tossFood(food.current);
+      }
+      flare(1.4);
     } else if (station === "alchemy") {
       if (!reduced) play(lid.current, [{ transform: "none" }, { transform: "translate3d(0, -16px, 0) rotate(-10deg)", offset: 0.25 }, { transform: "translate3d(0, -16px, 0) rotate(-10deg)", offset: 0.6 }, { transform: "none" }], { duration: 1400, easing: "cubic-bezier(0.3, 0.6, 0.4, 1)" });
-      const cx = sp.x + sp.w * 0.5;
-      const cy = sp.y + sp.h * 0.36;
+      const { x: cx, y: cy } = hotIn(sp, 0.5, 0.36);
+      flare(1.4);
       const col = spawn(fx.current, "cs-column", cx, cy);
       if (col) removeOnEnd(col.animate([{ opacity: 0, transform: "translate(-50%, -100%) scaleY(0.2)" }, { opacity: 1, transform: "translate(-50%, -100%) scaleY(1)", offset: 0.3 }, { opacity: 0, transform: "translate(-50%, -100%) scaleY(1.1)" }], { duration: 1300, easing: "ease-out" }), col);
       ring(fx.current, cx, cy);
       puffs(fx.current, cx, cy - 10, "mote", 10, "#fff3c4");
     } else if (station === "forge") {
-      const ix = sp.x + sp.w * 0.48;
-      const iy = sp.y + sp.h * 0.4;
+      const { x: ix, y: iy } = hotIn(sp, 0.48, 0.4);
       puffs(fx.current, ix, iy, "mote", 8, "rgba(240,240,240,0.9)");
       play(ingot.current, [{ opacity: 1 }, { opacity: 0, offset: 0.2 }, { opacity: 0, offset: 0.7 }, { opacity: 1 }], { duration: 1600 });
     } else if (station === "tempering") {
       temperDone(temperTheme(live.current.targetId), fx.current, temper.current, w, hero.current);
     } else if (station === "scribe") {
-      play(paper.current, [{ filter: "brightness(1)" }, { filter: "brightness(1.5) drop-shadow(0 0 6px #ffe08a)", offset: 0.3 }, { filter: "brightness(1)" }], { duration: 900 });
-      const px = sp.x + sp.w * 0.55;
-      const py = sp.y + sp.h * 0.4;
+      if (painted) play(paper.current, [{ opacity: 0 }, { opacity: 0.95, offset: 0.3 }, { opacity: 0 }], { duration: 1000 });
+      else play(paper.current, [{ filter: "brightness(1)" }, { filter: "brightness(1.5) drop-shadow(0 0 6px #ffe08a)", offset: 0.3 }, { filter: "brightness(1)" }], { duration: 900 });
+      const { x: px, y: py } = hotIn(sp, 0.55, 0.4);
       puffs(fx.current, px, py, "mote", 8, "#ffe08a");
       // A fresh sheet: the script fades and is drawn again from the first stroke.
       window.setTimeout(() => {
@@ -598,8 +652,6 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [station]);
 
-  // A painted station when one exists (src/art/gemini/props/craft/<station>.webp); tempering keeps its drawn ground.
-  const stationArt = station === "tempering" ? undefined : artFor("props/craft", station);
   const poseIds = CRAFT_POSES[station];
   const poseA = poseIds ? artFor("figures/gather", poseIds[0]) : undefined;
   const poseB = poseIds ? artFor("figures/gather", poseIds[1]) : undefined;
@@ -627,20 +679,40 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
         <div className="hs-groundline absolute inset-x-0" />
 
         <div ref={spot} data-craft-spot={station} className="absolute z-[1]" style={{ ...SPOT[station], transformOrigin: "50% 100%" }}>
-          {stationArt ? (
-            // A painted station (props/craft/<station>): the picture, with the fire, the brew's glow or the hot ingot
-            // as light on top, so the scene's pulses still read.
+          {stationArt && painted ? (
+            // A painted station: the picture, with live fire, the brew's glow, the hot ingot or the paper's glow on
+            // top, so the scene keeps its fire, sparks and flourishes.
             <>
               <img src={stationArt} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom" />
-              {station === "alchemy" && (
-                <div ref={(el) => void (brew.current = el as unknown as SVGEllipseElement)} className="cs-painted-glow absolute left-[22%] right-[22%] top-[6%] h-[26%] rounded-full" style={{ ["--glow" as string]: "rgba(120, 230, 170, 0.7)" }} />
+              {painted.fires.map((b, i) => (
+                <div key={i} ref={(el) => void (fires.current[i] = el)} className="cs-pfire absolute" style={{ ...pct(b), transformOrigin: "50% 100%" }}>
+                  <i />
+                  <i />
+                  <i />
+                  <b />
+                  <b />
+                </div>
+              ))}
+              {painted.glow && (
+                <div
+                  ref={(el) => {
+                    if (station === "alchemy") brew.current = el as unknown as SVGEllipseElement;
+                    else if (station === "forge") ingot.current = el as unknown as SVGGElement;
+                    else if (station === "scribe") paper.current = el as unknown as SVGGElement;
+                  }}
+                  className="cs-painted-glow absolute rounded-full"
+                  style={{ ...pct(painted.glow), ["--glow" as string]: painted.glow.color, opacity: station === "scribe" ? 0 : undefined }}
+                />
               )}
-              {station === "cooking" && (
-                <div ref={(el) => void (flame.current = el as unknown as SVGGElement)} className="cs-painted-glow absolute bottom-[4%] left-[25%] right-[25%] h-[24%] rounded-full" style={{ ["--glow" as string]: "rgba(255, 150, 60, 0.75)" }} />
-              )}
-              {station === "forge" && (
-                <div ref={(el) => void (ingot.current = el as unknown as SVGGElement)} className="cs-painted-glow absolute left-[30%] right-[30%] top-[30%] h-[14%] rounded-full" style={{ ["--glow" as string]: "rgba(255, 170, 80, 0.8)" }} />
-              )}
+              {station === "cooking" &&
+                ["#7fbf5a", "#e8a050", "#d8d0b8", "#c0503a", "#9ad070"].map((c, i) => (
+                  <span
+                    key={i}
+                    ref={(el) => void (bits.current[i] = el)}
+                    className="absolute h-[5px] w-[6px] rounded-[2px] opacity-0"
+                    style={{ left: `${(painted.hot.x - 0.03 + i * 0.015) * 100}%`, top: `${(painted.hot.y + 0.02) * 100}%`, background: c }}
+                  />
+                ))}
             </>
           ) : station === "cooking" ? (
             <Stove wokRef={(el) => void (wok.current = el)} flameRef={(el) => void (flame.current = el)} foodRef={(i, el) => void (food.current[i] = el)} />
@@ -658,7 +730,10 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
           )}
           {/* Steam and vapour rising (kitchen, cauldron) */}
           {(station === "cooking" || station === "alchemy") && (
-            <div className="cs-steam pointer-events-none absolute left-1/2 top-[18%]">
+            <div
+              className="cs-steam pointer-events-none absolute left-1/2 top-[18%]"
+              style={painted?.steam ? { left: `${painted.steam.x * 100}%`, top: `${painted.steam.y * 100}%` } : undefined}
+            >
               <i />
               <i />
               <i />

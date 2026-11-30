@@ -66,7 +66,7 @@ export const MomentDialog: React.FC<{ game: GameState; open: boolean; onClose: (
         closeLabel="Go on"
         title={mem.title}
         subtitle={`${hall?.name ?? "A hall"} · restored`}
-        leading={<Seal glyph="憶" tone="gold" size={40} />}
+        leading={<Seal glyph="憶" tone="gold" size={40} stamp="moment" />}
         footer={
           <Button variant="primary" block onClick={onClose}>
             Go on
@@ -121,7 +121,7 @@ export const MomentDialog: React.FC<{ game: GameState; open: boolean; onClose: (
             <DaoImg src={comp.portraitUrl} alt={comp.name} className="h-full w-full object-cover object-top" />
           </span>
         ) : (
-          <Seal glyph="緣" tone="gold" size={40} />
+          <Seal glyph="緣" tone="gold" size={40} stamp="moment" />
         )
       }
       footer={

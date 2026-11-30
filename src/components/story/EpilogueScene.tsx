@@ -29,7 +29,7 @@ export const EpilogueScene: React.FC<{
       fullscreen
       title="What became of them"
       subtitle={name}
-      leading={<Seal glyph="終" tone="vermilion" size={32} />}
+      leading={<Seal glyph="終" tone="vermilion" size={32} stamp="moment" />}
       closeLabel="Close the book"
       hero={
         <div className="relative h-44 w-full overflow-hidden">

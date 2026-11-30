@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { useMotionIdle } from "../../utils/idleMotion";
 
 interface LayerRingProps {
   /** Current layer 1..9. */
@@ -21,6 +22,8 @@ type Shown = { v: number; ms: number; ease: string };
  * the top (it used to sweep backwards from nearly full to empty). Playtest, Nov 2026.
  */
 function useSmoothArc(layer: number, frac: number, peakFull: boolean): Shown {
+  // Resting (no touch for a while): set each step at once instead of gliding (utils/idleMotion.ts).
+  const resting = useMotionIdle();
   const target = peakFull ? 1 : frac;
   const [shown, setShown] = useState<Shown>({ v: target, ms: 0, ease: "linear" });
   const last = useRef({ layer, target });
@@ -60,12 +63,12 @@ function useSmoothArc(layer: number, frac: number, peakFull: boolean): Shown {
     const big = target - prev.target > 0.35 || target < prev.target;
     // A step too small to see (later layers take minutes) is set at once: gliding it repainted the ring on
     // every frame, all the time, for no visible change (playtest: the phone ran warm).
-    if (!big && Math.abs(target - prev.target) < 0.004) {
+    if (!big && (resting || Math.abs(target - prev.target) < 0.004)) {
       setShown({ v: target, ms: 0, ease: "linear" });
       return;
     }
     setShown({ v: target, ms: big ? 500 : GLIDE_MS, ease: big ? "ease-out" : "linear" });
-  }, [layer, target, peakFull]);
+  }, [layer, target, peakFull, resting]);
   return shown;
 }
 

@@ -30,6 +30,7 @@ import './theme-dark.generated.css';
 import {IS_APP_BUILD} from './utils/platform';
 import {applyTextScale} from './utils/textScale';
 import {applyTheme, watchSystemTheme} from './utils/theme';
+import {startIdleMotion} from './utils/idleMotion';
 
 // The player's reading size (Settings > Text size) applies before the first paint.
 applyTextScale();
@@ -37,6 +38,9 @@ applyTheme();
 watchSystemTheme();
 
 // Every motion/react animation becomes instant when the player prefers reduced motion.
+// Quiet mode: the looping effects rest after a while without a touch (utils/idleMotion.ts).
+startIdleMotion();
+
 createRoot(document.getElementById('root')!).render(
   <MotionConfig reducedMotion="user">
     <App />

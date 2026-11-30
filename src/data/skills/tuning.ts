@@ -36,10 +36,11 @@ export const SKILL_TUNING = {
   masteryRareLevel: 20,
 
   // --- Live (minigame) -------------------------------------------------------
-  /** A winning live round gives this many actions' worth of drops+XP instantly… */
-  liveBaseActions: 3,
+  /** A winning live round gives this many actions' worth of drops+XP instantly… (actions are GATHER_PACE times
+   *  longer and richer in XP since Nov 2026: 1–3 of them give about the XP the old 3–6 did, with fewer materials) */
+  liveBaseActions: 1,
   /** …plus this many more at perfect quality. */
-  liveQualityActions: 3,
+  liveQualityActions: 2,
   /** Extra rare-find rolls on a perfect round. */
   livePerfectRareRolls: 1,
   /** Meditation XP per meditate tap (×(1+quality) when the minigame is won). */

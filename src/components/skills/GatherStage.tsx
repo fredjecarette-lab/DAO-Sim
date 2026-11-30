@@ -19,7 +19,7 @@ import { RESOURCES } from "../../data/craftingData";
 import { CROPS } from "../../data/gameData";
 import { resolveItemArt } from "../ui/ItemIcon";
 import { windowOpen } from "../../utils/windowNav";
-import { boxIn, debris, dropItems, leaf, play, puffs, ring, sparks, swingTrail } from "./sceneFx";
+import { boxIn, debris, dropItems, leaf, play, puffs, ring, rustleLeaves, sparks, swingTrail } from "./sceneFx";
 import inkMountains from "../../art/ink-mountains.webp";
 import { Seal, cx } from "../ui";
 import { SceneWeather } from "../world/SceneWeather";
@@ -281,6 +281,9 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
         play(rig.hero, [{ transform: "none" }, { transform: "translate3d(4px, 2px, 0) rotate(2deg)", offset: 0.4 }, { transform: "translate3d(4px, 2px, 0) rotate(2deg)", offset: 0.7 }, { transform: "none" }], { duration: 1400, easing: "ease-in-out" });
         play(snare.current.bush, [{ transform: "none" }, { transform: "rotate(3deg)", offset: 0.15 }, { transform: "rotate(-2.5deg)", offset: 0.35 }, { transform: "rotate(1.5deg)", offset: 0.55 }, { transform: "none" }], { duration: 900, delay: 200 });
       }
+      // Something moves in the cover: a leaf or two shaken loose.
+      const sb = boxIn(rig.spot, world);
+      window.setTimeout(() => rustleLeaves(rig.fx, sb.x + sb.w * 0.82, sb.y + sb.h * 0.62, world.clientHeight - 9, BUSH_LEAVES, 2), 260);
       swap();
     }
   };
@@ -321,7 +324,13 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
       // The catch leaps out and lands on the bank.
       dropItems(rig, items, { x: f.x + f.w / 2, y: f.y }, groundY, true, true, world.clientWidth * 0.36, addToHeap);
     } else {
-      if (!reduced) play(snare.current.spring, [{ transform: "none" }, { transform: "rotate(-22deg)", offset: 0.22, easing: "cubic-bezier(0.2, 1.4, 0.4, 1)" }, { transform: "rotate(-17deg)", offset: 0.6 }, { transform: "none" }], { duration: 1500 });
+      if (!reduced) {
+        play(snare.current.spring, [{ transform: "none" }, { transform: "rotate(-22deg)", offset: 0.22, easing: "cubic-bezier(0.2, 1.4, 0.4, 1)" }, { transform: "rotate(-17deg)", offset: 0.6 }, { transform: "none" }], { duration: 1500 });
+        // The catch thrashes in the cover: the bush (or the painted snare) jolts.
+        play(snare.current.bush, [{ transform: "none" }, { transform: "rotate(-4deg) translate3d(-1px, 0, 0)", offset: 0.12 }, { transform: "rotate(4deg)", offset: 0.3 }, { transform: "rotate(-3deg)", offset: 0.48 }, { transform: "rotate(2deg)", offset: 0.66 }, { transform: "none" }], { duration: 1000 });
+      }
+      // Every catch rustles a burst of leaves out of the cover (playtest: trapping had little to watch).
+      rustleLeaves(rig.fx, sp.x + sp.w * 0.82, sp.y + sp.h * 0.62, groundY, BUSH_LEAVES, reduced ? 3 : 8);
       puffs(rig.fx, sp.x + sp.w * 0.6, groundY - 4, "dust", 8);
       dropItems(rig, items, { x: sp.x + sp.w * 0.6, y: sp.y + sp.h * 0.7 }, groundY, true, false, undefined, addToHeap);
     }
@@ -575,6 +584,9 @@ const AXE = (
     <rect x="26.4" y="8" width="7.2" height="8" rx="1.2" fill="#1e1c20" stroke="#d9b465" strokeWidth=".7" />
   </svg>
 );
+
+/** Leaves shaken out of the snare's cover: greens with a dry one or two. */
+const BUSH_LEAVES = ["#5f7a48", "#7a9a5a", "#46583e", "#a8a050", "#8a6a3a"];
 
 /** The same ink grass strip as the hunting scene. */
 const TUFTS = `url("data:image/svg+xml;utf8,${encodeURIComponent(

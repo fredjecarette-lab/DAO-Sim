@@ -165,8 +165,8 @@ const QI_DUST = Array.from({ length: 22 }, (_, i) => {
   return {
     x: Math.round(r(1) * 90),
     y: 10 + Math.round(r(2) * 80),
-    dur: 9 + Math.round(r(4) * 9),
-    delay: Math.round(r(5) * 18),
+    dur: 26 + Math.round(r(4) * 18),
+    delay: Math.round(r(5) * 44),
     o: +(0.5 + r(6) * 0.35).toFixed(2),
     // One of four fixed paths (index.css): small or larger grain, straight drift or one loop.
     path: swirl ? (big ? "pd" : "pc") : big ? "pb" : undefined,

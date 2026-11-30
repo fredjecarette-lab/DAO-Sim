@@ -1148,43 +1148,43 @@ button:not(:disabled):active {
 }
 
 /* The Qi bar's life (TopBar): Qi flowing through it in shifting jade, a faint wave rippling along, a slow breath of
-   light, a glowing crest at the edge of the fill and two drifting motes. Subtle and slow; transform/opacity only, and
-   stepped at about 20 frames a second (steps()), so the phone redraws a third as often as for smooth motion and the
-   eye cannot tell at this speed (measured: playtest asked that it not drain the battery). */
+   light, a glowing crest at the edge of the fill and two drifting motes. Very slow and steady, and smooth: transform and
+   opacity only, which the GPU composites at full frame rate without restyling or repainting (playtest: stepped motion
+   looked choppy and the first pace was too quick). */
 .qibar-track { background: #121317; box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6), inset 0 -1px 0 rgba(208, 171, 92, 0.18); }
 .qibar-flow {
   position: absolute; inset: 0 auto 0 0; width: 200%; pointer-events: none;
   background: linear-gradient(90deg, var(--jade) 0%, var(--jade-2) 18%, #9fe8c8 30%, var(--jade) 50%, var(--jade-2) 68%, #9fe8c8 80%, var(--jade) 100%);
-  animation: qiFlow 9s steps(180) infinite;
+  animation: qiFlow 32s linear infinite;
 }
 .qibar-wave, .qibar-wave-b {
   position: absolute; inset: 0 auto 0 0; width: 200%; pointer-events: none;
   background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='10' viewBox='0 0 60 10'><path d='M0 5 C 7.5 1.5, 22.5 1.5, 30 5 S 52.5 8.5, 60 5' fill='none' stroke='white' stroke-opacity='0.55' stroke-width='1.1'/></svg>") repeat-x left center / 60px 100%;
-  animation: qiFlow 6s steps(120) infinite;
-  opacity: 0.45;
+  animation: qiFlow 44s linear infinite;
+  opacity: 0.16;
 }
 .qibar-wave-b { background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='10' viewBox='0 0 90 10'><path d='M0 6 C 11 9, 34 9, 45 6 S 79 3, 90 6' fill='none' stroke='white' stroke-opacity='0.35' stroke-width='0.9'/></svg>") repeat-x left center / 90px 100%; animation: qiFlowBack 11s linear infinite; }
 .qibar-breathe {
   position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(180deg, rgba(235, 255, 246, 0.42), rgba(235, 255, 246, 0) 60%);
-  animation: qiBreathe 4.2s steps(84) infinite;
+  animation: qiBreathe 10s ease-in-out infinite;
 }
 .qibar-crest {
   position: absolute; top: -3px; bottom: -3px; right: -6px; width: 16px; pointer-events: none;
   background: radial-gradient(closest-side, rgba(225, 255, 240, 0.95), rgba(140, 240, 200, 0.45) 55%, transparent);
-  animation: qiCrest 2.6s steps(52) infinite;
+  animation: qiCrest 7s ease-in-out infinite;
 }
 .qibar-mote {
   position: absolute; top: 50%; left: 0; width: 2px; height: 2px; margin-top: -1px; border-radius: 50%; pointer-events: none;
   background: #f2fff8; box-shadow: 0 0 3px 1px rgba(200, 255, 230, 0.8);
-  animation: qiMote 7s steps(140) infinite; opacity: 0;
+  animation: qiMote 22s linear infinite; opacity: 0;
 }
-.qibar-mote.qm-b { animation-duration: 9.5s; animation-delay: -3s; margin-top: -2.5px; }
-.qibar-mote.qm-c { animation-duration: 12s; animation-delay: -7s; margin-top: 1px; }
+.qibar-mote.qm-b { animation-duration: 30s; animation-delay: -11s; margin-top: -2.5px; }
+.qibar-mote.qm-c { animation-duration: 38s; animation-delay: -21s; margin-top: 1px; }
 @keyframes qiFlow { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes qiFlowBack { from { transform: translateX(-50%); } to { transform: translateX(0); } }
-@keyframes qiBreathe { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.9; } }
-@keyframes qiCrest { 0%, 100% { opacity: 0.55; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.15); } }
+@keyframes qiBreathe { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.75; } }
+@keyframes qiCrest { 0%, 100% { opacity: 0.65; transform: scale(0.92); } 50% { opacity: 0.95; transform: scale(1.06); } }
 @keyframes qiMote {
   0% { transform: translateX(0); opacity: 0; }
   10% { opacity: 0.9; }
@@ -1205,7 +1205,7 @@ button:not(:disabled):active {
 .qibar-dust i b {
   position: absolute; inset: 0; border-radius: 50%; transform: scale(0.45);
   background: var(--c, #d8ffe9); box-shadow: 0 0 1.5px 0.5px var(--c, #d8ffe9);
-  opacity: 0; animation: qiDustA 11s steps(48) infinite; will-change: transform, opacity;
+  opacity: 0; animation: qiDustA 30s linear infinite; will-change: transform, opacity;
 }
 .qibar-dust i b.pb { animation-name: qiDustB; }
 .qibar-dust i b.pc { animation-name: qiDustSwirlA; }

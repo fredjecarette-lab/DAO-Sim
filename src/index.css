@@ -1147,36 +1147,37 @@ button:not(:disabled):active {
   animation: daoCounterPop 420ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* The Qi bar's life (TopBar): Qi flowing through it in shifting jade, two faint waves rippling along at different
-   speeds, a slow breath of light, a glowing crest at the edge of the fill and a few drifting motes. Subtle, slow,
-   transform/opacity only (cheap on the phone). */
+/* The Qi bar's life (TopBar): Qi flowing through it in shifting jade, a faint wave rippling along, a slow breath of
+   light, a glowing crest at the edge of the fill and two drifting motes. Subtle and slow; transform/opacity only, and
+   stepped at about 20 frames a second (steps()), so the phone redraws a third as often as for smooth motion and the
+   eye cannot tell at this speed (measured: playtest asked that it not drain the battery). */
 .qibar-track { background: #121317; box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6), inset 0 -1px 0 rgba(208, 171, 92, 0.18); }
 .qibar-flow {
   position: absolute; inset: 0 auto 0 0; width: 200%; pointer-events: none;
   background: linear-gradient(90deg, var(--jade) 0%, var(--jade-2) 18%, #9fe8c8 30%, var(--jade) 50%, var(--jade-2) 68%, #9fe8c8 80%, var(--jade) 100%);
-  animation: qiFlow 9s linear infinite;
+  animation: qiFlow 9s steps(180) infinite;
 }
 .qibar-wave, .qibar-wave-b {
   position: absolute; inset: 0 auto 0 0; width: 200%; pointer-events: none;
   background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='10' viewBox='0 0 60 10'><path d='M0 5 C 7.5 1.5, 22.5 1.5, 30 5 S 52.5 8.5, 60 5' fill='none' stroke='white' stroke-opacity='0.55' stroke-width='1.1'/></svg>") repeat-x left center / 60px 100%;
-  animation: qiFlow 6s linear infinite;
-  mix-blend-mode: soft-light;
+  animation: qiFlow 6s steps(120) infinite;
+  opacity: 0.45;
 }
 .qibar-wave-b { background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='10' viewBox='0 0 90 10'><path d='M0 6 C 11 9, 34 9, 45 6 S 79 3, 90 6' fill='none' stroke='white' stroke-opacity='0.35' stroke-width='0.9'/></svg>") repeat-x left center / 90px 100%; animation: qiFlowBack 11s linear infinite; }
 .qibar-breathe {
   position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(180deg, rgba(235, 255, 246, 0.42), rgba(235, 255, 246, 0) 60%);
-  animation: qiBreathe 4.2s ease-in-out infinite;
+  animation: qiBreathe 4.2s steps(84) infinite;
 }
 .qibar-crest {
   position: absolute; top: -3px; bottom: -3px; right: -6px; width: 16px; pointer-events: none;
   background: radial-gradient(closest-side, rgba(225, 255, 240, 0.95), rgba(140, 240, 200, 0.45) 55%, transparent);
-  animation: qiCrest 2.6s ease-in-out infinite;
+  animation: qiCrest 2.6s steps(52) infinite;
 }
 .qibar-mote {
   position: absolute; top: 50%; left: 0; width: 2px; height: 2px; margin-top: -1px; border-radius: 50%; pointer-events: none;
   background: #f2fff8; box-shadow: 0 0 3px 1px rgba(200, 255, 230, 0.8);
-  animation: qiMote 7s linear infinite; opacity: 0;
+  animation: qiMote 7s steps(140) infinite; opacity: 0;
 }
 .qibar-mote.qm-b { animation-duration: 9.5s; animation-delay: -3s; margin-top: -2.5px; }
 .qibar-mote.qm-c { animation-duration: 12s; animation-delay: -7s; margin-top: 1px; }
@@ -1198,33 +1199,56 @@ button:not(:disabled):active {
 /* Spirit dust around the Qi bar (TopBar): a few grains of jade and gold, the colours of the Qi and stones that fly to
    the top bar, drifting along it in lazy swirls just above and below. Barely there; transform/opacity only. */
 .qibar-dust { position: absolute; left: 0; right: 0; bottom: -7px; height: calc(var(--qibar-h) + 16px); pointer-events: none; overflow: hidden; }
-.qibar-dust i {
-  position: absolute; width: var(--sz, 1.3px); height: var(--sz, 1.3px); border-radius: 50%;
-  left: var(--x0); top: var(--y0);
+/* Each grain: a still wrapper (where it starts, how faint, its colour) around a dot that runs one of four fixed paths.
+   Fixed values only in the keyframes, so the browser runs them on the GPU without restyling every frame. */
+.qibar-dust i { position: absolute; width: 2px; height: 2px; }
+.qibar-dust i b {
+  position: absolute; inset: 0; border-radius: 50%; transform: scale(var(--s, 0.65));
   background: var(--c, #d8ffe9); box-shadow: 0 0 2px 0.5px var(--c, #d8ffe9);
-  opacity: 0; animation: qiDust var(--dur, 11s) linear var(--delay, 0s) infinite;
+  opacity: 0; animation: qiDustA 11s steps(48) infinite; will-change: transform, opacity;
 }
-.qibar-dust i.sw { animation-name: qiDustSwirl; }
-@keyframes qiDust {
-  0% { transform: translate3d(0, 0, 0); opacity: 0; }
-  12% { opacity: var(--o, 0.5); }
-  30% { transform: translate3d(calc(var(--dx) * 0.3), -5px, 0); }
-  55% { transform: translate3d(calc(var(--dx) * 0.55), 3px, 0); }
-  80% { transform: translate3d(calc(var(--dx) * 0.8), -3px, 0); }
-  88% { opacity: var(--o, 0.5); }
-  100% { transform: translate3d(var(--dx), 1px, 0); opacity: 0; }
+.qibar-dust i b.pb { animation-name: qiDustB; }
+.qibar-dust i b.pc { animation-name: qiDustSwirlA; }
+.qibar-dust i b.pd { animation-name: qiDustSwirlB; }
+@keyframes qiDustA {
+  0% { transform: translate3d(0, 0, 0) scale(0.65); opacity: 0; }
+  12% { opacity: 1; }
+  30% { transform: translate3d(22px, -5px, 0) scale(0.65); }
+  55% { transform: translate3d(40px, 3px, 0) scale(0.65); }
+  80% { transform: translate3d(58px, -3px, 0) scale(0.65); }
+  88% { opacity: 1; }
+  100% { transform: translate3d(72px, 1px, 0) scale(0.65); opacity: 0; }
 }
-/* A grain that loops once around as it drifts (a little eddy of Qi). */
-@keyframes qiDustSwirl {
-  0% { transform: translate3d(0, 0, 0); opacity: 0; }
-  12% { opacity: var(--o, 0.5); }
-  25% { transform: translate3d(calc(var(--dx) * 0.25), -6px, 0); }
-  37% { transform: translate3d(calc(var(--dx) * 0.33), -1px, 0); }
-  45% { transform: translate3d(calc(var(--dx) * 0.29), 4px, 0); }
-  53% { transform: translate3d(calc(var(--dx) * 0.24), 0, 0); }
-  62% { transform: translate3d(calc(var(--dx) * 0.38), -4px, 0); }
-  88% { opacity: var(--o, 0.5); }
-  100% { transform: translate3d(var(--dx), 2px, 0); opacity: 0; }
+@keyframes qiDustB {
+  0% { transform: translate3d(0, 0, 0) scale(0.85); opacity: 0; }
+  12% { opacity: 1; }
+  35% { transform: translate3d(40px, 4px, 0) scale(0.85); }
+  65% { transform: translate3d(74px, -4px, 0) scale(0.85); }
+  88% { opacity: 1; }
+  100% { transform: translate3d(118px, 2px, 0) scale(0.85); opacity: 0; }
+}
+/* Grains that loop once around as they drift (a little eddy of Qi). */
+@keyframes qiDustSwirlA {
+  0% { transform: translate3d(0, 0, 0) scale(0.65); opacity: 0; }
+  12% { opacity: 1; }
+  25% { transform: translate3d(22px, -6px, 0) scale(0.65); }
+  37% { transform: translate3d(30px, -1px, 0) scale(0.65); }
+  45% { transform: translate3d(26px, 4px, 0) scale(0.65); }
+  53% { transform: translate3d(21px, 0, 0) scale(0.65); }
+  62% { transform: translate3d(34px, -4px, 0) scale(0.65); }
+  88% { opacity: 1; }
+  100% { transform: translate3d(90px, 2px, 0) scale(0.65); opacity: 0; }
+}
+@keyframes qiDustSwirlB {
+  0% { transform: translate3d(0, 0, 0) scale(0.85); opacity: 0; }
+  12% { opacity: 1; }
+  30% { transform: translate3d(36px, 5px, 0) scale(0.85); }
+  42% { transform: translate3d(44px, 0, 0) scale(0.85); }
+  50% { transform: translate3d(39px, -5px, 0) scale(0.85); }
+  58% { transform: translate3d(32px, -1px, 0) scale(0.85); }
+  70% { transform: translate3d(52px, 3px, 0) scale(0.85); }
+  88% { opacity: 1; }
+  100% { transform: translate3d(110px, -1px, 0) scale(0.85); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .qibar-dust { display: none; } }
 

@@ -1574,7 +1574,7 @@ export const REALM_TARGETS: RealmTarget[] = [
 // rounds, so preparing for the climax did nothing). The realm a player usually holds when each campaign opens,
 // by its chapter; the boss is a real duel for a player near the recommended Power, and the spoils grow with it.
 const CAMPAIGN_REALM_BY_CHAPTER: Record<number, number> = { 2: 1, 3: 3, 4: 4, 5: 4, 6: 5, 7: 6, 8: 7, 9: 8, 10: 9, 11: 10 };
-export const CAMPAIGN_TUNING = { recOfRef: 0.8, hpOfRec: 3.5, atkOfRec: 0.12 };
+export const CAMPAIGN_TUNING = { recOfRef: 0.8, hpOfRec: MARTIAL_TUNING.duelHpOfRec, atkOfRec: MARTIAL_TUNING.duelAtkOfRec };
 for (const t of REALM_TARGETS) {
   const r = CAMPAIGN_REALM_BY_CHAPTER[t.minChapter ?? 2] ?? 1;
   // Against your whole Power, party included (MARTIAL_TUNING.duelPartyFactor).

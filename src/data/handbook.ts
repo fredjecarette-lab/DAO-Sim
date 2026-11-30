@@ -356,6 +356,7 @@ export const HANDBOOK: HandbookChapter[] = [
         heading: "Hunting (World › Hunt)",
         items: [
           "14 zones, one per realm. Each later zone needs its realm **and** the previous zone’s guardian beaten.",
+          "At your level a creature takes a dozen or so blows; as your style levels up (and above the zone's level) the hunt speeds up, several times faster once you outgrow a zone. Your hunting strength is your own: the party stays home, and only your hunting companion's gifts come along.",
           "Each zone has 8 regular creatures, an **elite** (after 150 kills in the zone) and a **guardian** (after 12 elite kills). The first guardian win always drops its artifact and opens the next zone.",
           "Your setup (style, food, hunting companion) sits folded in one line at the top of World › Hunt (“Blade · No food · Alone”): tap it to change any of them. Choose a fighting style: **Blade** (steady, strong against beasts), **Flying Sword** (fast, crits, strong against swift creatures) or **Spellcraft** (slow, heavy, strong against spirits and constructs). “Weak ▲” means ×1.5 damage; “Resists ▼” ×0.6.",
           "Each kill gives stones, zone materials, a chance of gear (1 in 260; 1 in 45 from the elite) and combat XP. Your hunting companion and your party companions get 25% of it as levels.",
@@ -370,7 +371,7 @@ export const HANDBOOK: HandbookChapter[] = [
         items: [
           "Turn-based: Strike; Palm (50 Spirit, heavy); Guard (40 Spirit, heals and shields); Dodge (gains Spirit and sets up a counter). Auto-battle is available.",
           "Qi Pills, Shield Talismans and your provision dish are used automatically when health is low.",
-          "Duel foes are built for your **whole Power, party included**, so a grove beast or a guardian takes a few rounds even with your companions beside you. A won grove duel shows its **spoils** (stones, materials, any gear) before you claim them.",
+          "Duels are much harder than the hunt: foes are built for your **whole Power, party included**, and at its recommended Power a grove beast, guardian or campaign boss lasts about ten rounds and hits hard enough to kill you. Gear, pills, talismans, Guard and Dodge decide it; well above the recommended Power it goes quicker. A won grove duel shows its **spoils** (stones, materials, any gear) before you claim them.",
           "A realm's campaign opens when **the Chronicle sends you there** (and your Mountain Gate is high enough); the sealed list says which part of the story opens each.",
           "**Preparing a campaign**: Power, a full kit of gear (that many worn pieces of the realm's tier), technique mastery, and Qi Pills and talismans. Each one you miss costs you on the march (thin armour: −10% health and a stronger foe; unripe technique: a stronger foe; too few supplies: −15% health); ready on all four, the foe wavers before the duel.",
           "**Campaigns** march in two stages before the last duel. Each stage offers a few ways forward: an item or enough Power, a choice that only that realm offers (what the city rumours hint at), and in the first stage **court favours**: spend **Influence** to turn the Son of Destiny's backers. The boss is a real fight for a party near the recommended Power, so what you choose on the march counts.",

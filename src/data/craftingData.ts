@@ -1,4 +1,4 @@
-import { duelFactorForPower } from "./martial/tuning";
+import { MARTIAL_TUNING, duelFactorForPower } from "./martial/tuning";
 import { GEAR_LINE_RECIPES, LEGENDARY_RECIPES } from "./martial/gearLines";
 import { asMasterwork } from "./masterworks";
 import {
@@ -847,8 +847,9 @@ export const SECRET_GROVES: SecretGroveDef[] = [
 for (const g of SECRET_GROVES) {
   const f = duelFactorForPower(g.recommendedPower);
   g.recommendedPower = Math.round((g.recommendedPower * f) / 10) * 10;
-  g.enemyMaxHp = Math.round((g.enemyMaxHp * f) / 10) * 10;
-  g.enemyAtk = Math.round(g.enemyAtk * f);
+  // A duel, not a hunt: at least the duel's health and blows for its Power (MARTIAL_TUNING.duelHpOfRec).
+  g.enemyMaxHp = Math.round(Math.max(g.enemyMaxHp * f, g.recommendedPower * MARTIAL_TUNING.duelHpOfRec) / 10) * 10;
+  g.enemyAtk = Math.round(Math.max(g.enemyAtk * f, g.recommendedPower * MARTIAL_TUNING.duelAtkOfRec));
 }
 
 export const STEWARD_STATIONS: {

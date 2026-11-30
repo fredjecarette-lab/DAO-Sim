@@ -18,6 +18,14 @@ export const MARTIAL_TUNING = {
    * 1.84K Power against a 290 campaign). Duels are built against refPower × this.
    */
   duelPartyFactor: [3.6, 3.2, 2.9, 2.7, 2.3, 2.2, 1.9, 1.85, 1.6, 1.6, 1.55, 1.5, 1.5, 1.5],
+  /**
+   * A duel is a real fight, much harder than a hunt (playtest, Nov 2026: “grove duels and campaigns should be
+   * significantly harder than a normal hunt”): at the recommended Power the foe has this many times that Power in
+   * health and hits for this share of it, so it lasts about ten rounds and can kill you; preparation (gear, pills,
+   * talismans, Guard and Dodge) decides it. Campaign bosses, grove beasts and guardian duels alike.
+   */
+  duelHpOfRec: 7,
+  duelAtkOfRec: 0.2,
 
   /**
    * The typical hunter arriving at each zone (attack, defense, health), measured by
@@ -33,26 +41,28 @@ export const MARTIAL_TUNING = {
   baseLeech: 0.025,
   refHunter: [
     { atk: 23, def: 23, hp: 608, crit: 0.091, critMult: 1.6, leech: 0.020 },
-    { atk: 49, def: 39, hp: 1121, crit: 0.089, critMult: 1.6, leech: 0.021 },
-    { atk: 100, def: 81, hp: 2123, crit: 0.100, critMult: 1.6, leech: 0.023 },
-    { atk: 185, def: 146, hp: 3712, crit: 0.108, critMult: 1.6, leech: 0.029 },
-    { atk: 299, def: 224, hp: 5659, crit: 0.113, critMult: 1.6, leech: 0.058 },
-    { atk: 619, def: 442, hp: 11083, crit: 0.106, critMult: 1.6, leech: 0.047 },
-    { atk: 1041, def: 729, hp: 18739, crit: 0.121, critMult: 1.6, leech: 0.043 },
-    { atk: 1873, def: 1276, hp: 32275, crit: 0.137, critMult: 1.6, leech: 0.057 },
-    { atk: 2822, def: 1864, hp: 47086, crit: 0.147, critMult: 1.6, leech: 0.074 },
-    { atk: 4784, def: 3155, hp: 81978, crit: 0.151, critMult: 1.6, leech: 0.056 },
-    { atk: 6805, def: 4381, hp: 113692, crit: 0.169, critMult: 1.6, leech: 0.069 },
-    { atk: 9866, def: 6400, hp: 164827, crit: 0.153, critMult: 1.6, leech: 0.093 },
-    { atk: 14876, def: 9294, hp: 240896, crit: 0.169, critMult: 1.6, leech: 0.098 },
-    { atk: 24422, def: 14262, hp: 364520, crit: 0.181, critMult: 1.6, leech: 0.075 },
+    { atk: 52, def: 39, hp: 1121, crit: 0.089, critMult: 1.6, leech: 0.021 },
+    { atk: 110, def: 81, hp: 2123, crit: 0.100, critMult: 1.6, leech: 0.023 },
+    { atk: 210, def: 146, hp: 3712, crit: 0.108, critMult: 1.6, leech: 0.029 },
+    { atk: 348, def: 224, hp: 5659, crit: 0.113, critMult: 1.6, leech: 0.058 },
+    { atk: 735, def: 442, hp: 11083, crit: 0.106, critMult: 1.6, leech: 0.047 },
+    { atk: 1254, def: 729, hp: 18739, crit: 0.121, critMult: 1.6, leech: 0.043 },
+    { atk: 2285, def: 1276, hp: 32275, crit: 0.137, critMult: 1.6, leech: 0.057 },
+    { atk: 3480, def: 1864, hp: 47086, crit: 0.147, critMult: 1.6, leech: 0.074 },
+    { atk: 5954, def: 3155, hp: 81978, crit: 0.151, critMult: 1.6, leech: 0.056 },
+    { atk: 8537, def: 4381, hp: 113692, crit: 0.169, critMult: 1.6, leech: 0.069 },
+    { atk: 12463, def: 6400, hp: 164827, crit: 0.153, critMult: 1.6, leech: 0.093 },
+    { atk: 18907, def: 9294, hp: 240896, crit: 0.169, critMult: 1.6, leech: 0.098 },
+    { atk: 31208, def: 14262, hp: 364520, crit: 0.181, critMult: 1.6, leech: 0.075 },
   ] as { atk: number; def: number; hp: number; crit?: number; critMult?: number; leech?: number }[],
 
   /** Your hunting stats from Power: attack, defense (Iron Body raises it). */
   attackPerPower: 0.08,
   defensePerPower: 0.06,
   /** Each level of your style skill: +X attack. Each Iron Body level: +X defense and health. */
-  attackPerStyleLevel: 0.025,
+  /** Raised from 0.025 (playtest, Nov 2026: hunting should speed up as you level): refHunter's attack was scaled by
+   *  the same step at each zone's typical level, so a fight at your level is unchanged; outlevelling a ground pays more. */
+  attackPerStyleLevel: 0.035,
   defensePerIronLevel: 0.015,
   hpPerIronLevel: 0.01,
 

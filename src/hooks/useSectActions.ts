@@ -13,7 +13,7 @@ import { sound } from "../utils/sound";
 import { GARDEN_TUNING, emptyPlot, getSoilUpgrade, harvestPlot } from "../data/garden";
 import { LIBRARY_STUDIES, canPay, generateHallPetition, rememberPetition, getBuildingUpgradeCost, getCompanionHallFit, payCost } from "../data/sectBuildings";
 import { MinigameResult } from "../components/minigames/types";
-import { ACTION_TUNING, brewDurationMs, buildDurationMs, overseerBuildFactor, createJob, forgeDurationMs, getJob, scribeDurationMs, stationDurationMs, stationFull, nextJobStart } from "../data/timedActions";
+import { ACTION_TUNING, brewDurationMs, buildDurationMs, createJob, forgeDurationMs, getJob, hallBuildFactor, scribeDurationMs, stationDurationMs, stationFull, nextJobStart } from "../data/timedActions";
 import type { GameState } from "../types/game";
 import type { Dispatch, SetStateAction } from "react";
 import { DAILY_GIFT_LIMIT, clampStat, appendLog, advanceQuestProgress, queueRewardBurst } from "../game/engine";
@@ -32,17 +32,7 @@ export function useSectActions(
       if (getJob(prev, "build")) return prev;
       const lvl = prev.buildings[buildingId] ?? 0;
       if (lvl >= def.maxLevel) return prev;
-      const recruitedRoster = prev.companions.filter((c) => c.recruited && !c.staysInDomain);
       const assignedMaster = prev.buildingMasters?.[buildingId];
-      // Once you have recruited at least one companion (and tutorial is not actively forcing a step),
-      // restoring or upgrading a hall requires an assigned Companion Hall Master!
-      if (
-        recruitedRoster.length > 0 &&
-        prev.tutorial.status !== "active" &&
-        !assignedMaster?.companionId
-      ) {
-        return prev;
-      }
       const cost = getBuildingUpgradeCost(buildingId, lvl);
       if (!canPay(prev, cost)) return prev;
       sound.meditate();
@@ -53,7 +43,8 @@ export function useSectActions(
       const fit = masterComp
         ? getCompanionHallFit(masterComp, buildingId, assignedMaster?.mode, nextLvl)
         : null;
-      const speedFactor = overseerBuildFactor(fit?.tier, assignedMaster?.mode);
+      // A Hall Master speeds the work by their fit; without one (once companions have joined) it is slower.
+      const speedFactor = hallBuildFactor(prev, buildingId, fit?.tier);
       const durationMs = Math.max(4000, Math.round(buildDurationMs(nextLvl, prev.tutorial?.status === "active") * speedFactor));
       const job = createJob(
         "build",

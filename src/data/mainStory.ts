@@ -203,7 +203,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         title: "The Rescue That Came Too Late",
         narrator:
           "The Script says Su Qingxue, Saintess of Azure Peak, will be wounded by a spirit beast in the western groves tonight, and that Lin Feng will save her and win her heart. So you go hunting first. When Lin Feng bursts through the bamboo with his sword blazing, he finds the beast already dead, the Saintess unharmed, and the two of you sharing tea on its back. She looks at him, then at you, and asks him very politely whether he is lost.",
-        objectiveLabel: "Clear 2 Secret Grove expeditions",
+        objectiveLabel: "Win 2 grove duels (World › Hunt, below the hunting grounds)",
         objectiveType: "groves",
         target: 2,
         rewardInsight: 1,
@@ -814,7 +814,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         title: "The Tomb of the Frost Emperor",
         narrator:
           "Ying Xue, a tundra ranger sworn to the Queen, leads you to a tomb beneath the glacier where, the Script says, Qin Haoran will find the Frost Emperor's sword, and with it the strength to win his bride. The tomb's guardians are still awake. When you reach the last chamber, the sword waits in the ice, humming toward a destiny that is not yours. Ying Xue watches you with a tracker's patience, waiting to see what kind of man you are when no one important is looking.",
-        objectiveLabel: "Clear 8 Secret Grove expeditions in total",
+        objectiveLabel: "Win 8 grove duels in total (World › Hunt)",
         objectiveType: "groves",
         target: 8,
         rewardInsight: 2,

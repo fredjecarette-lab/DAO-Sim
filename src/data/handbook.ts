@@ -111,7 +111,7 @@ export const HANDBOOK: HandbookChapter[] = [
         items: [
           "Raise the **Spirit Vein**: every level adds 0.45 stones per second and +15% idle Qi. It is the best early investment.",
           "Choose your **spirit root** (Cultivate › Path). One root is the strongest; it also speeds up its life skills.",
-          "Greet **visitors at the Grand Gate** (Sect map › Gate) and recruit them. From your first companion on, a hall can only be restored or upgraded with a **Hall Master** assigned, so you need people.",
+          "Greet **visitors at the Grand Gate** (Sect map › Gate) and recruit them. Name a **Hall Master** for each hall you rebuild: the work goes faster under a companion (40% slower without one), and they add their own bonus.",
           "Start **hunting** in the Bamboo Hollows (World › Hunt) with food packed: it gives stones, materials, gear and combat levels.",
           "Put your first **Dao Insight** into the Dao Tree (Character › Dao Tree), and reach 8 total ranks for the third party slot.",
         ],
@@ -481,7 +481,7 @@ export const HANDBOOK: HandbookChapter[] = [
         items: [
           "Halls go from **Ruins** to **Restored** (Lv 1–3) to **Grand** (Lv 4+). One build at a time; builds finish offline.",
           "Builds take real time, like any idle game: about **3 minutes** to restore a hall, 12 minutes for Lv 2, 35 minutes for Lv 3, 1½ hours for Lv 4, 4 hours for Lv 5, overnight for Lv 6–7 and up to **2 days** for the grandest levels. A well-suited Hall Master cuts it by up to about a third, and winning the Reinforce minigame speeds up the rest.",
-          "**Important:** once you have recruited a companion, a hall can only be restored or upgraded with a **Hall Master** assigned to it.",
+          "Once companions have joined, a hall without a **Hall Master** still rebuilds, but 40% slower; a master who fits the hall makes it faster than ever.",
         ],
       },
       {

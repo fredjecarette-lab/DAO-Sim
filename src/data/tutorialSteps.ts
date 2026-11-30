@@ -407,7 +407,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     storyQuote:
       "*Torches below the steps; a girl with a medicine basket and frightened eyes.* “Please… they say the ruins are haunted, but my brother is worse. I'm Lin Yue. I can set bones, brew fever tea, anything. Just don't send me back.”",
     body:
-      "Your Fate Sight shows her thread: black and very short, over a red one tied to her brother Lin Feng, a Son of Destiny. More visitors arrive as the main story brings them in. Recruit them, then talk every day: each has her own story, choices she remembers, gifts she loves, and secrets that unlock as trust grows. Once someone has joined, a hall is only rebuilt under a Hall Master: name one in the hall’s Upgrades tab.",
+      "Your Fate Sight shows her thread: black and very short, over a red one tied to her brother Lin Feng, a Son of Destiny. More visitors arrive as the main story brings them in. Recruit them, then talk every day: each has her own story, choices she remembers, gifts she loves, and secrets that unlock as trust grows. Once someone has joined, name a Hall Master in a hall’s Upgrades tab: halls rise faster under a companion’s eye.",
     // Visitors are greeted at the Grand Gate; once she has joined, her card is in Companions.
     nav: (g) => (tutorialCompanion(g)?.recruited ? { tab: "companions", sub: "active" } : { tab: "sect", sub: "gate" }),
     targets: [
@@ -571,7 +571,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     storyQuote:
       "*Lin Yue sets a cup of tea by your hand.* “The lanterns are lit on the gate again. People will come now: some to serve you, some to love you, some to kill you.” *A small smile.* “Walk whichever path you like. I'll stay.”",
     body:
-      "You know the essentials. Remember that each hall now needs a Hall Master before it can be rebuilt. From here the story trickles in: new visitors, daily conversations, court whispers, letters, invitations and the main story. Immortal, Heavenly Demon or Fated Villain: the Script reacts to your path. Replay this initiation any time from the menu (top right).",
+      "You know the essentials. Remember to name Hall Masters: halls rise faster under a companion’s eye. From here the story trickles in: new visitors, daily conversations, court whispers, letters, invitations and the main story. Immortal, Heavenly Demon or Fated Villain: the Script reacts to your path. Replay this initiation any time from the menu (top right).",
     nav: { tab: "cultivate", sub: "abode" },
     buttonLabel: "Complete Initiation",
   },

@@ -328,8 +328,9 @@ export const TopBar: React.FC<TopBarProps> = ({
           <span aria-hidden="true" className="qibar-glint" />
         </div>
       </div>
-      {/* Spirit dust drifting around the bar (index.css .qibar-dust). */}
-      <div aria-hidden="true" className="qibar-dust">
+      {/* Spirit dust drifting around the bar, only over the filled Qi: it follows the jade as it grows
+          (index.css .qibar-dust; grains that drift past the edge are clipped there). */}
+      <div aria-hidden="true" className="qibar-dust" style={{ right: "auto", width: `${qiPct}%` }}>
         {QI_DUST.map((d, i) => (
           <i key={i} style={{ left: `${d.x}%`, top: `${d.y}%`, opacity: d.o, ["--c" as string]: d.gold ? "#ffe2a0" : "#d8ffe9" }}>
             <b className={d.path} style={{ animationDuration: `${d.dur}s`, animationDelay: `${-d.delay}s` }} />

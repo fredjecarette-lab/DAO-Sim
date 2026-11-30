@@ -3631,9 +3631,15 @@ export function generateProactiveReachOut(state: GameState): {
   const chosen = weighted[Math.floor(Math.random() * weighted.length)] ?? pool[0];
   if (!chosen) return null;
 
-  const recentTexts = new Set(
-    (state.chatHistory?.[chosen.id] ?? []).slice(-12).map((m) => m.text.trim())
-  );
+  // Already said: her recent chat lines, and every visit and note she has sent (visits are filed in visitLog and
+  // her dream's notes in the inbox, not in her chat, so a chat-only check let the same note come back on each visit:
+  // playtest, a fresh save has one note per affection band, and it came twice).
+  const recentTexts = new Set([
+    ...(state.chatHistory?.[chosen.id] ?? []).slice(-12).map((m) => m.text.trim()),
+    ...(state.visitLog?.[chosen.id] ?? []).map((v) => v.text.trim()),
+    ...(state.inbox ?? []).filter((m) => m.companionId === chosen.id && m.text).map((m) => m.text!.trim()),
+    ...(state.pendingVisit?.companionId === chosen.id ? [state.pendingVisit.text.trim()] : []),
+  ]);
   const pickFreshScene = (scenes: { text: string; thought: string }[]) => {
     const fresh = scenes.filter((s) => !recentTexts.has(s.text.trim()));
     if (fresh.length === 0) return null;

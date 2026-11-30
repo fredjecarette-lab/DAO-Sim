@@ -919,7 +919,7 @@ export default function App() {
           log: appendLog(
             prev.log,
             prev.day,
-            `${reach.companionName} sought you out at your abode. Answer from Companions or the Abode.`
+            `${reach.companionName} sought you out at your abode.`
           ),
         };
       });
@@ -3631,7 +3631,7 @@ export default function App() {
         pendingVisit: null,
         visitLog: {
           ...(prev.visitLog ?? {}),
-          [pv.companionId]: [...(prev.visitLog?.[pv.companionId] ?? []), { text: pv.text, thought: pv.thought, at: pv.at }].slice(-20),
+          [pv.companionId]: [...(prev.visitLog?.[pv.companionId] ?? []), { text: pv.text, thought: pv.thought, at: pv.at }].slice(-30),
         },
       };
     });

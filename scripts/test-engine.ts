@@ -13,7 +13,7 @@ import { generateQuick, isModelMissing, pickModel, rankModels, withModel } from 
 import { addGroupTalk, buildGroupTalkPrompt, groupKey, parseGroupReply } from "../src/ai/groupTalk";
 import { companionChat, companionGathering, encounterGenerate, type AiClient } from "../src/ai/handlers";
 import { COURT_SCENES } from "../src/data/companions/courtScenes";
-import { COMPANION_GIFT_CATALOG } from "../src/data/guidedDialogue";
+import { COMPANION_GIFT_CATALOG, generateProactiveReachOut } from "../src/data/guidedDialogue";
 import { buildCatalogue, existingArt } from "./art-catalogue";
 import { REALMS, COSTUMES, PROTAGONIST_POSES, blessingCostume, calculateEconomyRates, clearSavedGame, defaultState, loadState, SAVE_STORAGE_KEY, getProtagonistPortraitUrl, isCostumeEligible, normalizeState } from "../src/data/gameData";
 import { WARDROBE_OUTFITS } from "../src/data/wardrobe";
@@ -163,6 +163,25 @@ test("starting over removes every copy of the save, so the old game can't come b
   } finally {
     g.localStorage = had;
   }
+});
+
+test("a companion never sends the same note twice, even though visits are filed outside her chat", () => {
+  // A fresh save: low affection, so each companion has only her first note or two to send.
+  const base = defaultState();
+  const ids = ["linyue", "sutang"];
+  let state = { ...base, innerCircle: [], companions: base.companions.map((c) => ({ ...c, recruited: ids.includes(c.id), affection: 5, jealousy: 0 })) } as typeof base;
+  const sent: Record<string, string[]> = {};
+  for (let i = 0; i < 40; i++) {
+    const r = generateProactiveReachOut(state);
+    if (!r) continue;
+    assert.ok(!(sent[r.companionId] ?? []).includes(r.text), `${r.companionId} sent the same note again`);
+    (sent[r.companionId] ??= []).push(r.text);
+    // Answered with "Until later" (filed in her visit history, her chat untouched), or a note in the Messages inbox.
+    state = i % 2
+      ? { ...state, visitLog: { ...(state.visitLog ?? {}), [r.companionId]: [...(state.visitLog?.[r.companionId] ?? []), { text: r.text, at: i }] } }
+      : { ...state, inbox: [...(state.inbox ?? []), { id: `n${i}`, kind: "note" as const, companionId: r.companionId, text: r.text, at: i }] };
+  }
+  assert.ok(Object.keys(sent).length > 0, "nobody had a note to send");
 });
 
 test("an empty or very old save loads without crashing", () => {

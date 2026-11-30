@@ -35,6 +35,8 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   (`-- --missing` for the ids). A test fails if any picture's id no longer exists in the data.
 - Other pictures (portraits, illustrations) live in `src/assets/images`; `npm run optimize-images` converts
   JPG/PNG to WebP at quality 90 without shrinking.
+  The build also writes a small copy of each (`images/s/`, shortest side 256 px) for places that draw a picture tiny
+  (sect map medals, strolling companions): use `smallArt(url)` (src/utils/smallArt.ts) there; originals stay full size.
 - Briefs for Gemini: `docs/GEMINI_BRIEF*.md`, `docs/gemini-content/` (e.g. WARDROBE_BRIEF.md). `PLACES_BRIEF.md`
   (the 14 regions = hunting grounds + creatures, secret realms, domains, cities, spots; gathering spots
   lie in the regions, `src/data/regions.ts`) is generated from the

@@ -5,12 +5,14 @@ import { getBuildingStageArt } from "../../data/buildingIllustrations";
 import { BUILDING_SHORT_NAME, BUILDING_WORKS_UNBUILT } from "../../data/sectBuildings";
 import { Companion, SectStyleId } from "../../types/game";
 import { DaoImg } from "../DaoImg";
+import { smallArt } from "../../utils/smallArt";
 import { BuildingVectorIcon } from "../InteractiveSectMap";
 import { InkIcon, cx } from "../ui";
 import { MountainCalligraphy, MountainPainting, MAP_H, MAP_W, PAINT_THEMES } from "./mountainPainting";
 import { BakedSvg } from "../ui/bakedSvg";
 import { artFor } from "../../data/artRegistry";
 import { MapAmbience } from "../ui/MapAmbience";
+import "./mountainSectMap.css";
 
 interface MountainSectMapProps {
   sectStyle: SectStyleId;
@@ -73,28 +75,6 @@ const MEDAL_BASE = "clamp(56px, 19cqw, 74px)";
 
 type Tier = "ruins" | "dormant" | "restored" | "grand";
 
-const SCOPED_CSS = `
-.msm-root { container-type: inline-size; }
-@keyframes msmTwinkle { 0%, 100% { opacity: .35; transform: scale(.75); } 50% { opacity: 1; transform: scale(1.1); } }
-@keyframes msmPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
-@keyframes msmHalo { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
-.msm-twinkle { animation: msmTwinkle 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.msm-twinkle-group { animation: msmTwinkleGroup 3.4s ease-in-out infinite; will-change: opacity; }
-@keyframes msmTwinkleGroup { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
-.msm-pulse { animation: msmPulse 1.8s ease-in-out infinite; }
-.msm-halo { animation: msmHalo 4.8s ease-in-out infinite; }
-.msm-btn .msm-medal { transition: transform 180ms cubic-bezier(.2,.9,.3,1.2); }
-@media (hover: hover) { .msm-btn:hover .msm-medal { transform: translateY(-2px); } }
-@keyframes msmMistA { from { transform: translate3d(-12%, 0, 0); } to { transform: translate3d(12%, 0, 0); } }
-@keyframes msmMistB { from { transform: translate3d(10%, 0, 0); } to { transform: translate3d(-10%, 0, 0); } }
-.msm-mist { position: absolute; left: -25%; width: 150%; pointer-events: none; will-change: transform; }
-.msm-mist-a { animation: msmMistA 46s ease-in-out infinite alternate; }
-.msm-mist-b { animation: msmMistB 62s ease-in-out infinite alternate; }
-@media (prefers-reduced-motion: reduce) {
-  .msm-twinkle, .msm-twinkle-group, .msm-pulse, .msm-halo, .msm-mist-a, .msm-mist-b { animation: none !important; }
-  .msm-btn .msm-medal, .msm-btn:hover .msm-medal { transition: none !important; transform: none !important; }
-}
-`;
 
 /** Brushed ink-wash medallion masks, baked from the original turbulence filter (scripts/bake-art.mjs). */
 const BAKED_MASKS = import.meta.glob("../../art/masks/*.webp", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
@@ -263,7 +243,6 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
 
   return (
     <div>
-      <style>{SCOPED_CSS}</style>
       <div
         data-sect-map=""
         className="msm-root relative w-full select-none overflow-hidden"
@@ -302,7 +281,7 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
                   boxShadow: `0 0 0 1.5px ${theme.paperHi}, 0 0 0 2.5px var(--gold-2, #d6bc7c), 0 2px 4px rgba(10,10,14,0.3)`,
                 }}
               >
-                <DaoImg src={comp.portraitUrl} alt="" className="h-full w-full object-cover object-top" />
+                <DaoImg src={smallArt(comp.portraitUrl) ?? comp.portraitUrl} alt="" className="h-full w-full object-cover object-top" />
               </div>
             </div>
           );
@@ -372,7 +351,7 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
                   }}
                 >
                   <DaoImg
-                    src={art.imageUrl}
+                    src={smallArt(art.imageUrl) ?? art.imageUrl}
                     alt=""
                     draggable={false}
                     loading="eager"

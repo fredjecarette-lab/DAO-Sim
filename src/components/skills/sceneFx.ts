@@ -143,6 +143,29 @@ export function leaf(fx: HTMLDivElement | null, x: number, y: number, groundY: n
   removeOnEnd(a, el);
 }
 
+/** Leaves rustled out of a bush (the snare when something is caught): they burst up and out, then drift down. */
+export function rustleLeaves(fx: HTMLDivElement | null, x: number, y: number, groundY: number, colours: string[], n: number) {
+  for (let i = 0; i < n; i++) {
+    const el = spawn(fx, "gs-leaf", x + (Math.random() - 0.5) * 14, y + (Math.random() - 0.5) * 8, { background: colours[i % colours.length] });
+    if (!el) return;
+    const up = 14 + Math.random() * 22;
+    const out = (Math.random() - 0.35) * 46;
+    const fall = Math.max(20, groundY - y - 4);
+    const sway = 6 + Math.random() * 10;
+    const frames: Keyframe[] = [{ transform: "translate3d(0, 0, 0) rotate(0deg)", opacity: 0, offset: 0 }, { transform: `translate3d(${out * 0.6}px, ${-up}px, 0) rotate(${(Math.random() - 0.5) * 200}deg)`, opacity: 1, offset: 0.16 }];
+    for (let k = 1; k <= 6; k++) {
+      const f = k / 6;
+      frames.push({
+        transform: `translate3d(${out * (0.6 + 0.4 * f) + Math.sin(f * Math.PI * 2.5) * sway}px, ${-up + (fall + up) * f}px, 0) rotate(${Math.sin(f * Math.PI * 3 + i) * 60}deg)`,
+        opacity: k === 6 ? 0 : 1,
+        offset: 0.16 + 0.84 * f,
+      });
+    }
+    const a = el.animate(frames, { duration: 1700 + Math.random() * 800, delay: i * 40, easing: "linear", fill: "backwards" });
+    removeOnEnd(a, el);
+  }
+}
+
 export function ring(fx: HTMLDivElement | null, x: number, y: number) {
   const el = spawn(fx, "gs-ring", x, y);
   if (!el) return;

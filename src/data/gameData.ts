@@ -2635,6 +2635,19 @@ export function withFreshCompanionText(companions: Companion[]): Companion[] {
   });
 }
 
+/** Start over: remove the save and every automatic copy of it (the 5-minute backup and the day-old one), so an old
+ *  game can't come back through the fallback in loadState. Settings, theme and the Gemini key are not in the save. */
+export function clearSavedGame(): void {
+  for (const key of [SAVE_STORAGE_KEY, BACKUP_KEY, DAILY_KEY, `${DAILY_KEY}_at`]) {
+    try {
+      localStorage.removeItem(key);
+    } catch {
+      // ignore
+    }
+  }
+  lastBackupAt = 0;
+}
+
 export function loadState(): GameState {
   // Try the main save first, then the automatic backup copy (e.g. if the main save got corrupted).
   for (const key of [SAVE_STORAGE_KEY, BACKUP_KEY, DAILY_KEY]) {

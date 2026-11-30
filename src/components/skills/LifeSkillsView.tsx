@@ -67,10 +67,17 @@ const GROUPS: SkillGroup[] = ["combat", "inner", "gathering", "production"];
 
 export const LifeSkillsView: React.FC<LifeSkillsViewProps> = (props) => {
   const { game, openSkill, onOpenSkill } = props;
-  // Scroll to the top when a skill screen opens/closes (not during the tutorial).
+  // Scroll all the way to the top when a skill screen opens/closes (not during the tutorial). It used to stay put
+  // when the page was scrolled less than 120 px, so a craft opened from a hall could open part-way down (playtest);
+  // once more on the next frame, after the new screen has laid out.
   useEffect(() => {
     if (game.tutorial?.status === "active") return;
-    if (window.scrollY > 120) window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    const top = () => {
+      if (window.scrollY > 0) window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    };
+    top();
+    const raf = window.requestAnimationFrame(top);
+    return () => window.cancelAnimationFrame(raf);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [openSkill]);
 

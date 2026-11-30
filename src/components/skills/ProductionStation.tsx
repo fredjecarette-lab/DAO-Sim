@@ -51,6 +51,15 @@ const STATION_INFO: Partial<Record<JobStation, string>> = {
   scribe: "Combat talismans work mid-battle; utility talismans and companion manuals are used from here.",
 };
 
+/** An idle station's line, under its resting scene. */
+const IDLE_LINE: Partial<Record<JobStation, string>> = {
+  alchemy: "The cauldron is cool · choose a pill below",
+  forge: "The anvil is cold · choose a blueprint below",
+  scribe: "The desk is clear · choose a talisman below",
+  cooking: "The stove is banked · choose a dish below",
+  tempering: "The chamber is quiet · choose a session below",
+};
+
 /** What each station's hands are called in its status ("Cauldron · idle · 0/5"). */
 const STATION_NOUN: Partial<Record<JobStation, string>> = {
   alchemy: "Cauldron",
@@ -75,18 +84,21 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
   const commissions = getActiveBondCommissions(game, props.playerPower);
   const commissionsFor = (cat: string) => commissions.filter((c) => c.category === cat);
 
-  // The running job and its scene; an idle station shows only a status in its list's header (no card).
-  const jobCard = jobs[0] ? (
+  // The running job and its scene. A station with a scene keeps it while idle, at rest, laid out like a running
+  // job (playtest: the panel vanished when a craft finished and the page jumped); others show only a status.
+  const hasScene = SCENE_STATIONS.includes(station);
+  const jobCard = jobs[0] || hasScene ? (
     <div data-work-top="">
       <JobProgressCard
         station={station}
-        job={jobs[0]}
+        job={jobs[0] ?? null}
         queued={jobs.slice(1)}
         capacity={capacity}
-        idleHint=""
+        idleHint={jobs[0] ? "" : IDLE_LINE[station] ?? "Waiting for an order"}
+        keepWhenIdle={hasScene}
         onFocus={onFocusJob}
         onCancel={actions.cancelJob}
-        scene={SCENE_STATIONS.includes(station) ? <CraftStage game={game} job={jobs[0]} heroPortrait={props.heroPortrait} /> : undefined}
+        scene={hasScene ? <CraftStage game={game} job={jobs[0] ?? null} station={station} heroPortrait={props.heroPortrait} /> : undefined}
       />
     </div>
   ) : null;

@@ -7,7 +7,7 @@ import { getDish } from "../../data/skills/recipes";
 import { formatDuration } from "../../data/timedActions";
 import { CULTIVATION_TUNING as T } from "../../data/cultivation/tuning";
 import { acupointCostFor, acupointStatus, canOpenAcupoint } from "../../game/cultivationEngine";
-import { Button, Panel, ProgressBar, ScrollHeader, Seal } from "../ui";
+import { Button, Panel, ProgressBar, ScrollHeader, Seal, TimedBar } from "../ui";
 import { ChannelGlyph, ChartChannel, MeridianChart } from "./MeridianChart";
 import { cx } from "../ui/cx";
 import { formatQi } from "./format";
@@ -140,12 +140,7 @@ export const MeridiansView: React.FC<MeridiansViewProps> = ({ game, onOpenAcupoi
               <p className="line-clamp-2 text-[12.5px] font-semibold leading-snug text-ink">
                 Opening {opening.acupoints[Number(c.opening.id.split(":")[1])]} · {opening.name}
               </p>
-              <ProgressBar
-                className="mt-1"
-                size="sm"
-                value={1 - openingLeft / Math.max(1, c.opening.endsAt - c.opening.startedAt)}
-                label="Acupoint opening"
-              />
+              <TimedBar className="mt-1" size="sm" startedAt={c.opening.startedAt} endsAt={c.opening.endsAt} label="Acupoint opening" />
             </div>
             <span className="shrink-0 text-[12px] font-bold tabular-nums text-jade">{formatDuration(openingLeft)}</span>
           </div>

@@ -1,5 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { LifeSkillsView, type LifeSkillsViewProps } from "./skills/LifeSkillsView";
+import { SkillSeal, SkillXpStrip } from "./skills/skillUi";
 import { BUILDINGS } from "../data/gameData";
 import { getCompanionArrivalInfo } from "../data/companionsRoster";
 import { ProductionStation } from "./skills/ProductionStation";
@@ -161,6 +162,15 @@ const CODEX_SUBS: { id: CodexSub; label: string }[] = [
 const isCodexSub = (id: string | null | undefined): id is CodexSub => CODEX_SUBS.some((c) => c.id === id);
 
 /** Station that runs inside each building (for the "working" state on the hall list). */
+/** A crafting hall's own station and skill: its level and its scene stay at the top of every tab, under the
+ *  building (playtest: building › level › scene › the rest, and the scene no longer vanishing between crafts). */
+const CRAFT_HALL: Record<string, { station: JobStation; skill: IdleSkillId }> = {
+  alchemy_hall: { station: "alchemy", skill: "alchemy" },
+  artifact_forge: { station: "forge", skill: "forging" },
+  talisman_pavilion: { station: "scribe", skill: "scribing" },
+  spirit_kitchen: { station: "cooking", skill: "cooking" },
+};
+
 const STATION_OF: Record<string, JobStation> = {
   alchemy_hall: "alchemy",
   artifact_forge: "forge",
@@ -702,8 +712,10 @@ const BuildingScreen: React.FC<
   const masterComp = masterSlot ? companions.find((c) => c.id === masterSlot.companionId && c.recruited) ?? null : null;
   const masterFit = masterComp && masterSlot ? getCompanionHallFit(masterComp, buildingId, masterSlot.mode, Math.max(1, game.buildings[buildingId] ?? 0)) : null;
 
-  const productionStation = (station: JobStation) => (
+  const craftHall = CRAFT_HALL[buildingId];
+  const productionStation = (station: JobStation, part?: "top" | "body") => (
     <ProductionStation
+      part={part ?? (craftHall?.station === station ? "body" : undefined)}
       game={game}
       station={station}
       playerPower={playerPower}
@@ -942,7 +954,7 @@ const BuildingScreen: React.FC<
         imageFilter={stageArt.imageFilter}
         stageLabel={stageArt.stageLabel}
         onBack={onBack}
-        compact={working}
+        compact={working || Boolean(craftHall)}
       >
         {(masterComp || recruited.length > 0) && (
           <button
@@ -979,6 +991,21 @@ const BuildingScreen: React.FC<
           </button>
         )}
       </BuildingHeader>
+
+      {craftHall && (
+        <>
+          <Panel padding="sm">
+            <div className="flex items-center gap-3">
+              <SkillSeal skill={craftHall.skill} size={32} />
+              <div className="min-w-0 flex-1">
+                <div className="truncate font-heading text-[15px] font-extrabold leading-tight text-ink">{SKILL_DEFS[craftHall.skill].name}</div>
+                <SkillXpStrip className="mt-0.5" compact xp={game.skillXp[craftHall.skill] ?? 0} />
+              </div>
+            </div>
+          </Panel>
+          {productionStation(craftHall.station, "top")}
+        </>
+      )}
 
       <RibbonTabs
         label={`${BUILDING_SHORT_NAME[buildingId] ?? buildingId} sections`}

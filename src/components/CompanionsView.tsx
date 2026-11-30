@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { SlidersHorizontal } from "lucide-react";
+import { Grid2x2, Grid3x3, List, SlidersHorizontal } from "lucide-react";
 import {
   REALM_TARGETS,
   TailoredGiftKey,
@@ -24,7 +24,11 @@ import {
 } from "../types/game";
 import { PavilionGatheringPanel } from "./PavilionGatheringPanel";
 import { Button, Chip, EmptyState, FadeSwitch, FilterChips, Panel, RibbonTabs, ribbonTapJustHappened, Sheet, Stagger, cx } from "./ui";
-import { CompanionCard } from "./companions/CompanionCard";
+import { CompanionCard, companionStatus } from "./companions/CompanionCard";
+import { RosterGrid, type RosterView } from "./companions/RosterGrid";
+
+const ROSTER_VIEW_KEY = "dao:roster-view";
+const ROSTER_VIEW_LABEL: Record<RosterView, string> = { list: "List", grid2: "Portraits · 2 a row", grid4: "Portraits · 4 a row" };
 import { CompanionPage, type CompanionPageTab } from "./companions/CompanionPage";
 import { GateMeetingModal } from "./companions/GateMeetingModal";
 import { getArrivalScene } from "../data/guidedDialogue";
@@ -190,6 +194,23 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   const [realmFilter, setRealmFilter] = useState<string>("all");
   const [genderFilter, setGenderFilter] = useState<"all" | "female" | "male">("all");
   const [showFilters, setShowFilters] = useState(false);
+  // List, or portraits 2 or 4 a row (kept on this device).
+  const [rosterView, setRosterViewState] = useState<RosterView>(() => {
+    try {
+      const v = localStorage.getItem(ROSTER_VIEW_KEY);
+      return v === "grid2" || v === "grid4" ? v : "list";
+    } catch {
+      return "list";
+    }
+  });
+  const setRosterView = (v: RosterView) => {
+    setRosterViewState(v);
+    try {
+      localStorage.setItem(ROSTER_VIEW_KEY, v);
+    } catch {
+      // private window: kept until the app closes
+    }
+  };
   const [now, setNow] = useState(() => Date.now());
 
   const livingEvents: SectPulseEvent[] = gameState.livingEvents;
@@ -412,6 +433,14 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
         </div>
         <button
           type="button"
+          onClick={() => setRosterView(rosterView === "list" ? "grid2" : rosterView === "grid2" ? "grid4" : "list")}
+          aria-label={`Roster view: ${ROSTER_VIEW_LABEL[rosterView]}. Tap for ${ROSTER_VIEW_LABEL[rosterView === "list" ? "grid2" : rosterView === "grid2" ? "grid4" : "list"]}`}
+          className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-full text-ink-2"
+        >
+          {rosterView === "list" ? <List className="h-[18px] w-[18px]" /> : rosterView === "grid2" ? <Grid2x2 className="h-[18px] w-[18px]" /> : <Grid3x3 className="h-[18px] w-[18px]" />}
+        </button>
+        <button
+          type="button"
           onClick={() => setShowFilters(true)}
           aria-label="Refine roster"
           className={cx(
@@ -465,6 +494,23 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
             />
           )}
         </Panel>
+      ) : rosterView !== "list" ? (
+        <RosterGrid
+          key={`${filter}_${realmFilter}_${genderFilter}_${rosterView}`}
+          cols={rosterView === "grid4" ? 4 : 2}
+          tiles={[...filteredCompanions]
+            .sort((a, b) => Number(circle.includes(b.id)) - Number(circle.includes(a.id)))
+            .map((c) => {
+              const info = cardInfo(c);
+              return {
+                c,
+                status: companionStatus(c, gameState, { unread: unreadIds.includes(c.id), milestoneReady: info.milestoneReady, canTalk: info.canTalk, arrived: info.arrived }),
+                inCircle: circle.includes(c.id),
+                onOpen: () =>
+                  !c.recruited && !c.staysInDomain && info.arrived && info.hasQuest && gameState.tutorial?.status !== "active" ? setGreetId(c.id) : setOpenId(c.id),
+              };
+            })}
+        />
       ) : (
         <Stagger key={`${filter}_${realmFilter}_${genderFilter}`} className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {[...filteredCompanions]
@@ -526,6 +572,14 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
           </div>
         }
       >
+        <div className="mb-1 text-[11px] font-bold uppercase tracking-[0.1em] text-ink-3">View</div>
+        <div className="mb-3 flex flex-wrap gap-x-1">
+          {(["list", "grid2", "grid4"] as const).map((v) => (
+            <Chip key={v} selected={rosterView === v} onClick={() => setRosterView(v)}>
+              {ROSTER_VIEW_LABEL[v]}
+            </Chip>
+          ))}
+        </div>
         <div className="mb-1 text-[11px] font-bold uppercase tracking-[0.1em] text-ink-3">Companions</div>
         <div className="flex flex-wrap gap-x-1">
           {(

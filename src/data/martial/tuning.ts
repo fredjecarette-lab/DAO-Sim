@@ -11,6 +11,15 @@ export const MARTIAL_TUNING = {
   refPower: [150, 360, 620, 840, 1500, 2300, 4000, 5200, 9000, 11000, 15000, 19500, 28000, 40000],
 
   /**
+   * The arena duels (campaign bosses, grove beasts, zone guardians as duels) fight your whole Power, and that
+   * counts the party you bring (their level, affection and gear) and the Training Grounds, which refPower leaves
+   * out. A typical player's Power with three companions at each zone, over refPower (measured with the realm
+   * profiles in scripts/simProfiles.ts; playtest, Nov 2026: “one-shotting the first grove”, a day-one party at
+   * 1.84K Power against a 290 campaign). Duels are built against refPower × this.
+   */
+  duelPartyFactor: [3.6, 3.2, 2.9, 2.7, 2.3, 2.2, 1.9, 1.85, 1.6, 1.6, 1.55, 1.5, 1.5, 1.5],
+
+  /**
    * The typical hunter arriving at each zone (attack, defense, health), measured by
    * `npx tsx scripts/martialSim.ts --calibrate` (realm profile, style level ≈ 1 + zone × 7,
    * the previous zone's Spirit gear line). Creatures are built against these.
@@ -106,4 +115,13 @@ export const MARTIAL_TUNING = {
 /** Display level of a creature: 1 + zone × 8 + rank − 1. */
 export function monsterLevel(zoneIndex: number, rank: number): number {
   return 1 + zoneIndex * 8 + (rank - 1);
+}
+
+/** The duel factor for a foe built for a solo Power `p` (the zone whose refPower it sits at). */
+export function duelFactorForPower(p: number): number {
+  const ref = MARTIAL_TUNING.refPower;
+  const f = MARTIAL_TUNING.duelPartyFactor;
+  let zi = ref.findIndex((r) => r >= p * 0.95);
+  if (zi < 0) zi = ref.length - 1;
+  return f[Math.min(zi, f.length - 1)];
 }

@@ -1,3 +1,4 @@
+import { duelFactorForPower } from "./martial/tuning";
 import { GEAR_LINE_RECIPES, LEGENDARY_RECIPES } from "./martial/gearLines";
 import { asMasterwork } from "./masterworks";
 import {
@@ -840,6 +841,16 @@ export const SECRET_GROVES: SecretGroveDef[] = [
   },
 ];
 
+// Grove beasts fight your whole Power in the arena, party included (MARTIAL_TUNING.duelPartyFactor): the figures
+// above are for a cultivator alone, so each grove is raised by its tier's factor (playtest: the first grove fell
+// to one blow).
+for (const g of SECRET_GROVES) {
+  const f = duelFactorForPower(g.recommendedPower);
+  g.recommendedPower = Math.round((g.recommendedPower * f) / 10) * 10;
+  g.enemyMaxHp = Math.round((g.enemyMaxHp * f) / 10) * 10;
+  g.enemyAtk = Math.round(g.enemyAtk * f);
+}
+
 export const STEWARD_STATIONS: {
   id: StewardStationId;
   name: string;
@@ -920,22 +931,41 @@ export const RARITY_STYLE: Record<
   },
 };
 
+/**
+ * The chance of each rarity for a given forge luck (forge hall level, forging skill, Hall Master, tools). Every
+ * rarity is rarer than the one below it at every luck, and each grows slowly as you improve. (Playtest, Nov 2026:
+ * “everything I crafted was blue or purple” on day one: the old thresholds let Heaven overtake Earth from a
+ * modest luck, so early pieces were mostly purple.) Roughly: a new forge 76% Common, 20% Spirit, 4% Earth; a
+ * day’s progress (luck ≈ 0.4) about 49 / 34 / 14 / 3; a master forge (luck ≈ 2) 6 / 34 / 30 / 20 / 10% Immortal.
+ */
+export function gearRarityOdds(luck: number): Record<Exclude<GearRarity, "Legendary">, number> {
+  const L = Math.max(0, luck);
+  const clamp = (v: number, hi: number) => Math.min(hi, Math.max(0, v));
+  const immortal = clamp((L - 0.45) * 0.065, 0.11);
+  const heaven = clamp((L - 0.15) * 0.12, 0.2);
+  const earth = clamp(0.04 + L * 0.26, 0.3);
+  const spirit = clamp(0.2 + L * 0.45, 0.34);
+  return { Immortal: immortal, Heaven: heaven, Earth: earth, Spirit: spirit, Common: Math.max(0, 1 - immortal - heaven - earth - spirit) };
+}
+
+/** Forge luck: what tilts a finished piece toward a better rarity. */
+export function forgeLuck(forgeBuildingLvl: number, forgingSkillLvl: number, stewardActive: boolean, rareBonus = 0): number {
+  return forgeBuildingLvl * 0.04 + forgingSkillLvl * 0.015 + (stewardActive ? 0.08 : 0) + rareBonus;
+}
+
 export function rollGearRarity(
   forgeBuildingLvl: number,
   forgingSkillLvl: number,
   stewardActive: boolean,
-  rareBonus = 0
+  rareBonus = 0,
+  rnd: () => number = Math.random
 ): GearRarity {
-  const luck =
-    forgeBuildingLvl * 0.04 +
-    forgingSkillLvl * 0.015 +
-    (stewardActive ? 0.08 : 0) +
-    rareBonus;
-  const roll = Math.random();
-  if (roll < Math.min(0.16, Math.max(0, luck - 0.36))) return "Immortal";
-  if (roll < Math.min(0.32, Math.max(0.01, luck - 0.14))) return "Heaven";
-  if (roll < Math.min(0.52, 0.06 + luck * 0.65)) return "Earth";
-  if (roll < Math.min(0.78, 0.24 + luck * 0.8)) return "Spirit";
+  const odds = gearRarityOdds(forgeLuck(forgeBuildingLvl, forgingSkillLvl, stewardActive, rareBonus));
+  let roll = rnd();
+  for (const r of ["Immortal", "Heaven", "Earth", "Spirit"] as const) {
+    if (roll < odds[r]) return r;
+    roll -= odds[r];
+  }
   return "Common";
 }
 

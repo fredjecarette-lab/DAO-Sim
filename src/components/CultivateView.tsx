@@ -7,7 +7,7 @@ import { REALMS, TECHNIQUES } from "../data/gameData";
 import { MAIN_STORY_CHAPTERS } from "../data/storyQuests";
 import { checkBreakthrough } from "../data/breakthrough";
 import { CostumeDef, Encounter, GameState, IdleSkillId, Realm } from "../types/game";
-import { Button, FadeSwitch, InkIcon, Panel, ProgressBar, RibbonTabs, ribbonTapJustHappened, ScrollHeader, ArtSeal, Seal, cx } from "./ui";
+import { Button, FadeSwitch, InkIcon, Panel, ProgressBar, TimedBar, RibbonTabs, ribbonTapJustHappened, ScrollHeader, ArtSeal, Seal, cx } from "./ui";
 import { SpiritWalkPanel } from "./SpiritWalkPanel";
 import { formatDuration } from "../data/timedActions";
 import { DaoImg } from "./DaoImg";
@@ -489,13 +489,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                         </p>
                       </div>
                     </div>
-                    <ProgressBar
-                      className="mt-1.5"
-                      size="sm"
-                      tone="violet"
-                      value={(Date.now() - seclusion.startedAt) / Math.max(1, seclusion.endsAt - seclusion.startedAt)}
-                      label="Seclusion progress"
-                    />
+                    <TimedBar className="mt-1.5" size="sm" tone="violet" startedAt={seclusion.startedAt} endsAt={seclusion.endsAt} label="Seclusion progress" />
                     <div className="mt-1.5 flex items-center justify-between gap-2">
                       <span className="text-[11.5px] tabular-nums text-ink-3">Deviation risk {(seclusion.risk * 100).toFixed(1)}%</span>
                       <Button variant="quiet" size="sm" onClick={cult.actions.leaveSeclusion}>

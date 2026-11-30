@@ -1,4 +1,5 @@
 import { bondEntry } from "../game/bondLadder";
+import { IDLE_NEEDS } from "./companions/idleNeeds";
 import { composeGiftReply } from "./giftReplies";
 import {
   AlignmentType,
@@ -3198,9 +3199,17 @@ export function idleThought(companion: Companion, state: GameState, now = Date.n
   const all = getCompanionPack(companion.id)?.idleThoughts ?? [];
   if (all.length === 0) return null;
   const open = Math.min(all.length, Math.max(2, Math.ceil((all.length * (companion.affection + 10)) / 100)));
+  // Someone named, or brought in only by an epithet (“the frost saintess”, data/companions/idleNeeds.ts), waits
+  // until they have joined (playtest: the roster's quote spoke of people not met yet).
+  const needs = IDLE_NEEDS[companion.id] ?? {};
+  const joined = (id: string) => {
+    const c = state.companions.find((x) => x.id === id);
+    if (!c) return true;
+    return c.recruited || (c.staysInDomain ? (state.chatHistory?.[id]?.length ?? 0) > 0 : false);
+  };
   const pool = all
     .slice(0, open)
-    .filter((t, i) => !missingCostars(`idle:${companion.id}:${i}`, t, state.companions, [companion.id], state.chatHistory));
+    .filter((t, i) => !missingCostars(`idle:${companion.id}:${i}`, t, state.companions, [companion.id], state.chatHistory) && (needs[i] ?? []).every(joined));
   if (pool.length === 0) return null;
   let seed = Math.floor(now / 86_400_000);
   for (const ch of companion.id) seed += ch.charCodeAt(0);

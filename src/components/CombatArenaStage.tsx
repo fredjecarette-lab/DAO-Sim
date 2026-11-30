@@ -413,7 +413,8 @@ export const CombatArenaStage: React.FC<CombatArenaStageProps> = ({
             <ellipse cx="270" cy="38" rx="64" ry="9" fill="#fcfbf8" opacity="0.5" />
           </g>
         </svg>
-        <div className="pointer-events-none absolute inset-x-4 bottom-[58px] h-px bg-ink-2/20" aria-hidden="true" />
+        {/* (A ground line used to sit a fixed 58 px from the bottom; with the result line below the fighters it ran
+            through the Spirit labels: playtest. The figures' floor shadows ground them instead.) */}
 
         {/* Status badges */}
         <div className="relative z-10 flex min-h-[22px] flex-wrap items-center gap-1">

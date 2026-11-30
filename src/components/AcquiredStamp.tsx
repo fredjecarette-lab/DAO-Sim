@@ -1,6 +1,6 @@
 // The moment something is bought, learned or begun (game/acquisitions.ts): a small lacquer card rises from the
-// button you tapped, its seal stamping down with a ring of ink and a few gold motes, for about two seconds.
-// Items go to the loot feed instead. Never takes a touch. Mounted once in App.
+// button you tapped, its seal stamping down with a ring of ink and a few gold motes, for a few seconds.
+// Items go to the loot feed instead. The card never takes a touch; the big scroll can be tapped away. Mounted once in App.
 import React, { useEffect, useState } from "react";
 import { Seal } from "./ui";
 import type { Acquisition } from "../game/acquisitions";
@@ -16,14 +16,14 @@ interface Learned extends LearnedAcq {
   src?: string;
 }
 const LEARN_EVENT = "dao:acquired-learned";
-const LEARN_MS = 2900;
+const LEARN_MS = 5600;
 interface Stamp extends StampAcq {
   id: number;
   x: number;
   y: number;
 }
 const EVENT = "dao:acquired-stamp";
-const LIFE_MS = 2150;
+const LIFE_MS = 3650;
 let nextId = 1;
 
 const RING: Record<StampAcq["tone"], string> = {
@@ -86,7 +86,7 @@ export const AcquiredStamp: React.FC = () => {
   const h = typeof window !== "undefined" ? window.innerHeight : 800;
   return (
     <div className="pointer-events-none fixed inset-0 z-[91]" aria-live="polite">
-      {learned && <LearnedScroll key={learned.id} l={learned} />}
+      {learned && <LearnedScroll key={learned.id} l={learned} onDone={() => setLearned(null)} />}
       {stamps.map((s) => {
         // Above the button, kept on screen.
         const x = Math.min(Math.max(s.x, 150), w - 150);
@@ -130,10 +130,11 @@ const INK_SOFT = "#5b5146";
 const INK_RED = "#a5321f";
 
 /** The bigger moment: a scroll unrolls, the picture and name are written in, a vermilion seal lands. */
-const LearnedScroll: React.FC<{ l: Learned }> = ({ l }) => {
+const LearnedScroll: React.FC<{ l: Learned; onDone: () => void }> = ({ l, onDone }) => {
   const w = typeof window !== "undefined" ? Math.min(300, window.innerWidth - 80) : 300;
   return (
-    <div className="acq-learn absolute inset-0" role="status">
+    // It stays a while to be read; a tap anywhere puts it away sooner.
+    <div className="acq-learn pointer-events-auto absolute inset-0" role="status" onClick={onDone}>
       <div className="acq-learn-veil absolute inset-0" />
       {[...Array(10)].map((_, i) => (
         <span

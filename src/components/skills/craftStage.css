@@ -158,3 +158,8 @@
 }
 @keyframes tmSpin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .tm-orbit { animation: none; } }
+
+/* An idle station: the scene stays (so the page never jumps) but rests: no steam, the fires low and still. */
+.cs-resting .cs-steam { display: none; }
+.cs-resting *, .cs-resting *::before, .cs-resting *::after { animation-play-state: paused !important; }
+.cs-resting .cs-pfire, .cs-resting .cs-warm { opacity: 0.45; }

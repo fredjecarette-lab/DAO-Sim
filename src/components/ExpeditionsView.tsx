@@ -1,4 +1,6 @@
 import { SecretRealms, type ExpeditionActions } from "./world/SecretRealms";
+import { rollGroveSpoils } from "../game/groveSpoils";
+import { campaignCallBeat, campaignCalled } from "../game/campaignGate";
 import { formatNum } from "../utils/formatNum";
 import { campaignStance } from "../data/storyQuests";
 import { getAlignment } from "../data/gameData";
@@ -242,9 +244,8 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
       ? findDuelTarget(activeCombat.targetId)
       : null;
 
-  // A realm opens with its Mountain Gate level and its sovereign's chapter of the main story.
-  const chapterNow = gameState.storyChapterIndex + 1;
-  const realmOpen = (t: RealmTarget) => grandGateLevel >= t.minGateLevel && chapterNow >= (t.minChapter ?? 1);
+  // A realm opens with its Mountain Gate level and when the main story sends you there (game/campaignGate.ts).
+  const realmOpen = (t: RealmTarget) => grandGateLevel >= t.minGateLevel && campaignCalled(gameState, t);
   const openRealms = REALM_TARGETS.filter(realmOpen);
   const lockedRealms = REALM_TARGETS.filter((t) => !realmOpen(t));
   const openGroves = SECRET_GROVES.filter((g) => grandGateLevel >= g.minGateLevel);
@@ -391,6 +392,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
               <CombatPanel
                 combatStyle={getMartial(gameState).style}
                 combat={activeCombat}
+                spoils={activeCombat.outcome === "victory" && activeCombat.mode === "grove" ? rollGroveSpoils(gameState, activeCombat) : null}
                 patrol={Boolean(activeTarget && conqueredRealms.includes(activeTarget.id))}
                 stance={
                   activeTarget
@@ -465,6 +467,12 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                   </Panel>
                 )}
                 <ScrollHeader title="Realm campaigns" meta={`${openRealms.length}/${REALM_TARGETS.length} open`} className="mb-0 mt-1" />
+                {openRealms.length === 0 && lockedRealms[0] && (
+                  // Nothing open yet: say when the story sends you (campaigns wait for it, game/campaignGate.ts).
+                  <p className="-mt-2 px-0.5 text-[12.5px] leading-snug text-ink-3">
+                    The Chronicle sends you to {lockedRealms[0].name} at “{campaignCallBeat(lockedRealms[0])?.title ?? `Chapter ${lockedRealms[0].minChapter}`}”.
+                  </p>
+                )}
                 <Stagger className="space-y-4">{openRealms.map(renderRealm)}</Stagger>
                 {lockedRealms.length > 0 && (
                   <LockedList
@@ -473,7 +481,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                       id: t.id,
                       name: t.name,
                       sub: `${t.realmTier} · Rec. ${formatNum(t.recommendedPower)}`,
-                      req: grandGateLevel < t.minGateLevel ? `Gate Lv.${t.minGateLevel}` : `Chapter ${t.minChapter}`,
+                      req: grandGateLevel < t.minGateLevel ? `Gate Lv.${t.minGateLevel}` : `Story · ${campaignCallBeat(t)?.title ?? `Chapter ${t.minChapter}`}`,
                     }))}
                   />
                 )}

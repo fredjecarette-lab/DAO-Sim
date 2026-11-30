@@ -1,0 +1,15 @@
+/* RosterGrid: the ring around a portrait with something waiting. Opacity and scale only (on the compositor),
+   slow, and it rests with the other loops when the screen is left alone (html[data-idle], utils/idleMotion.ts). */
+.roster-glow {
+  background: conic-gradient(from 0deg, rgba(232, 185, 84, 0.95), rgba(255, 236, 170, 0.6), rgba(214, 150, 46, 0.95), rgba(255, 236, 170, 0.6), rgba(232, 185, 84, 0.95));
+  box-shadow: 0 0 10px 2px rgba(232, 185, 84, 0.45);
+  animation: rosterGlow 3.2s ease-in-out infinite;
+}
+@keyframes rosterGlow {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.012); }
+}
+html[data-idle] .roster-glow { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .roster-glow { animation: none; opacity: 0.85; }
+}

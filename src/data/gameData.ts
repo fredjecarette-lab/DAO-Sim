@@ -1577,7 +1577,8 @@ const CAMPAIGN_REALM_BY_CHAPTER: Record<number, number> = { 2: 1, 3: 3, 4: 4, 5:
 export const CAMPAIGN_TUNING = { recOfRef: 0.8, hpOfRec: 3.5, atkOfRec: 0.12 };
 for (const t of REALM_TARGETS) {
   const r = CAMPAIGN_REALM_BY_CHAPTER[t.minChapter ?? 2] ?? 1;
-  const rec = Math.round((MARTIAL_TUNING.refPower[r] * CAMPAIGN_TUNING.recOfRef) / 10) * 10;
+  // Against your whole Power, party included (MARTIAL_TUNING.duelPartyFactor).
+  const rec = Math.round((MARTIAL_TUNING.refPower[r] * MARTIAL_TUNING.duelPartyFactor[r] * CAMPAIGN_TUNING.recOfRef) / 10) * 10;
   const pay = Math.max(1, rec / t.recommendedPower);
   t.recommendedPower = rec;
   t.enemyMaxHp = Math.round((rec * CAMPAIGN_TUNING.hpOfRec) / 10) * 10;

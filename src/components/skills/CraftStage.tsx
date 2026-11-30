@@ -427,13 +427,17 @@ const BRUSH = (
 
 export interface CraftStageProps {
   game: GameState;
-  job: TimedJob;
+  /** The running job; null while the station is idle (the scene stays, at rest: playtest, the panel vanishing
+   *  when a craft finished made the page jump). */
+  job: TimedJob | null;
+  /** The station, needed when there is no job. */
+  station?: JobStation;
   heroPortrait?: string;
   className?: string;
 }
 
-export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait, className }) => {
-  const station = job.station;
+export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idleStation, heroPortrait, className }) => {
+  const station = (job?.station ?? idleStation) as JobStation;
   const reduced = useReducedMotion();
   const world = useRef<HTMLDivElement>(null);
   const fx = useRef<HTMLDivElement>(null);
@@ -465,12 +469,11 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
   const paper = useRef<SVGGElement | null>(null);
   const strokes = useRef<(SVGPathElement | null)[]>([]);
   const temper = useRef<TemperRefs>({ prop: null, aura: null });
-  const theme = temperTheme(job.targetId);
+  const theme = temperTheme(job?.targetId ?? "");
 
   const level = stationBuildingLevel(game, station);
   const building = STATION_BUILDING[station];
   const backdrop = building ? getBuildingStageArt(building, level).imageUrl : undefined;
-  const art = jobItemArt(job);
 
   // The latest job (its end moves when you Focus it), read by the loop.
   const live = useRef(job);
@@ -564,7 +567,7 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
         if (!reduced) play(spot.current, [{ transform: "none" }, { transform: "translate3d(0, 1.5px, 0)", offset: 0.2 }, { transform: "none" }], { duration: 180 });
       }, 760 * 0.55);
     } else if (station === "tempering") {
-      temperBeat(temperTheme(live.current.targetId), fx.current, temper.current, w, hero.current, reduced);
+      temperBeat(temperTheme(live.current?.targetId ?? ""), fx.current, temper.current, w, hero.current, reduced);
     } else if (station === "scribe") {
       // One stroke of the script goes down.
       if (!reduced) play(hero.current, [{ transform: "none" }, { transform: "translate3d(5px, 3px, 0) rotate(3deg)", offset: 0.4 }, { transform: "none" }], { duration: 900, easing: "ease-in-out" });
@@ -610,7 +613,7 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
       puffs(fx.current, ix, iy, "mote", 8, "rgba(240,240,240,0.9)");
       play(ingot.current, [{ opacity: 1 }, { opacity: 0, offset: 0.2 }, { opacity: 0, offset: 0.7 }, { opacity: 1 }], { duration: 1600 });
     } else if (station === "tempering") {
-      temperDone(temperTheme(live.current.targetId), fx.current, temper.current, w, hero.current);
+      temperDone(temperTheme(live.current?.targetId ?? ""), fx.current, temper.current, w, hero.current);
     } else if (station === "scribe") {
       if (painted) play(paper.current, [{ opacity: 0 }, { opacity: 0.95, offset: 0.3 }, { opacity: 0 }], { duration: 1000 });
       else play(paper.current, [{ filter: "brightness(1)" }, { filter: "brightness(1.5) drop-shadow(0 0 6px #ffe08a)", offset: 0.3 }, { filter: "brightness(1)" }], { duration: 900 });
@@ -630,11 +633,17 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
     let timer = 0;
     let lastBeat = performance.now();
     let k = 0;
-    let lastUnits = jobUnitsDue(live.current);
-    let lastJob = live.current.id;
+    let lastUnits = live.current ? jobUnitsDue(live.current) : 0;
+    let lastJob = live.current?.id;
     const every = BEAT_MS[station] ?? 1400;
     const loop = () => {
       const j = live.current;
+      // Idle: the scene rests until the next order.
+      if (!j) {
+        lastJob = undefined;
+        timer = window.setTimeout(loop, 400);
+        return;
+      }
       if (j.id !== lastJob) {
         lastJob = j.id;
         lastUnits = jobUnitsDue(j);
@@ -674,7 +683,7 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
   const HERO_LEFT: Record<string, string> = { cooking: "24%", alchemy: "20%", forge: "18%", scribe: "26%", tempering: "calc(50% - 40px)" };
 
   return (
-    <div className={cx("hs-stage gs-stage relative h-[150px] overflow-hidden rounded-md border border-ink/15", className)} aria-hidden="true">
+    <div className={cx("hs-stage gs-stage relative h-[150px] overflow-hidden rounded-md border border-ink/15", !job && "cs-resting", className)} aria-hidden="true">
       <div ref={world} className="absolute inset-0">
         <div className="absolute inset-0 overflow-hidden">
           <div className="hs-tile gs-sky cs-sky" style={{ left: 0, width: "100%", backgroundImage: backdrop ? `url(${backdrop})` : undefined, ...BACKDROP_FRAME[station] }} />

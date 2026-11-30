@@ -73,3 +73,35 @@ export const CycleBar: React.FC<CycleBarProps> = ({ durationMs, elapsedMs, tone 
     </div>
   );
 };
+
+export interface TimedBarProps {
+  /** When the work began and when it ends (ms timestamps). A start still to come (a queued order) waits at 0. */
+  startedAt: number;
+  endsAt: number;
+  tone?: ProgressBarProps["tone"];
+  size?: ProgressBarProps["size"];
+  label?: string;
+  className?: string;
+  /** The fill's own classes, to replace the tone's gradient. */
+  fillClassName?: string;
+}
+
+/**
+ * Timed work (a craft, a build, a seclusion, an expedition): the fill glides from where it is now to full in one
+ * linear CSS animation on the compositor, so it moves smoothly instead of hopping with each re-render (playtest:
+ * “the forging bar goes in increments”). It re-syncs itself when the times change (Focus shortens the end).
+ */
+export const TimedBar: React.FC<TimedBarProps> = ({ startedAt, endsAt, tone = "jade", size = "md", label, className, fillClassName }) => {
+  const total = Math.max(1, endsAt - startedAt);
+  return (
+    <div role="progressbar" aria-label={label} className={cx("w-full overflow-hidden rounded-full bg-ink-2/15", H[size], className)}>
+      <TimedFill key={`${startedAt}:${endsAt}`} startedAt={startedAt} total={total} className={fillClassName ?? FILL[tone]} />
+    </div>
+  );
+};
+
+const TimedFill: React.FC<{ startedAt: number; total: number; className: string }> = ({ startedAt, total, className }) => {
+  // Read once per (re)mount: a negative delay starts the animation part-way, a positive one waits for a queued start.
+  const [delay] = useState(() => startedAt - Date.now());
+  return <div className={cx("timed-fill h-full w-full rounded-full", className)} style={{ animationDuration: `${total}ms`, animationDelay: `${delay}ms` }} />;
+};

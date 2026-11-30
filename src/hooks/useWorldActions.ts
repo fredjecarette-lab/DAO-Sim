@@ -1,10 +1,12 @@
 // World actions moved out of App.tsx unchanged. Each handler only needs the game state.
 
+import { rollGroveSpoils } from "../game/groveSpoils";
+import { showAcquisitions } from "../components/AcquiredStamp";
+import { campaignCalled } from "../game/campaignGate";
 import { queueReactions } from "../game/livingTogether";
 import { REALMS, REALM_TARGETS, TRAINING_MISSIONS, calculateEconomyRates, computeRomanceStage } from "../data/gameData";
-import { findDuelTarget, getMartial, huntCompanion, recordBossVictory, zoneIndexOf } from "../game/martialEngine";
-import { LEGENDARY_RECIPES, gearDropRecipe } from "../data/martial/gearLines";
-import { FORGE_RECIPES, RESOURCES, createGearInstance, getIdleSkillLevel, rollGearRarity } from "../data/craftingData";
+import { findDuelTarget, huntCompanion, recordBossVictory } from "../game/martialEngine";
+import { FORGE_RECIPES, RESOURCES, createGearInstance, getIdleSkillLevel } from "../data/craftingData";
 import { CITIES, MAX_ACTIVE_OUTPOSTS, REALM_OUTPOSTS, evaluateCampaignPrep, getLocationDisplayName } from "../data/worldData";
 import { CropKey, MerchantStockItem, PillKey, ResourceKey, ScrollKey } from "../types/game";
 import { sound } from "../utils/sound";
@@ -49,7 +51,7 @@ export function useWorldActions(
     sound.meditate();
     setGame((prev) => {
       if (prev.activeCombat) return prev;
-      if (prev.storyChapterIndex + 1 < (target.minChapter ?? 1)) return prev;
+      if (!campaignCalled(prev, target)) return prev;
       const rates = calculateEconomyRates(prev);
       const maxHp = rates.playerMaxHp;
       return {
@@ -213,7 +215,7 @@ export function useWorldActions(
     sound.meditate();
     setGame((prev) => {
       if (prev.activeCampaign || prev.activeCombat) return prev;
-      if (prev.storyChapterIndex + 1 < (target.minChapter ?? 1)) return prev;
+      if (!campaignCalled(prev, target)) return prev;
       // A conquered realm is patrolled, once a sect day (review: return campaigns paid in full without end).
       if (prev.conqueredRealms.includes(realmId) && prev.patrolDays?.[realmId] === prev.day) return prev;
       const rates = calculateEconomyRates(prev);
@@ -464,54 +466,29 @@ export function useWorldActions(
       if (!grove) return { ...prev, activeCombat: null };
 
       sound.harvest();
-      const rates = calculateEconomyRates(prev);
-      const spoilMult =
-        1 + (rates.protoGearBonus.spoilsPct + rates.partyGearAggregate.spoilsPct) / 100;
-      const stonesEarned = Math.round(grove.rewardStones * spoilMult);
-
+      // The spoils the victory panel showed (game/groveSpoils.ts: the same seeded roll).
+      const spoils = rollGroveSpoils(prev, combat);
+      const stonesEarned = spoils?.stones ?? 0;
       const nextResources = { ...prev.resources };
       const gainedNotes: string[] = [];
       const discKeys: string[] = [`grove:${grove.id}`];
-
-      grove.drops.forEach((drop) => {
-        if (Math.random() <= drop.chance) {
-          const baseAmt =
-            drop.min + Math.floor(Math.random() * (drop.max - drop.min + 1));
-          const amt = Math.max(
-            1,
-            Math.round(baseAmt * rates.skillBonuses.groveDropMult)
-          );
-          nextResources[drop.key] = (nextResources[drop.key] ?? 0) + amt;
-          gainedNotes.push(`${amt}x ${RESOURCES[drop.key].name}`);
-          discKeys.push(`res:${drop.key}`);
-        }
-      });
-
+      for (const r of spoils?.resources ?? []) {
+        nextResources[r.key] = (nextResources[r.key] ?? 0) + r.qty;
+        gainedNotes.push(`${r.qty}x ${RESOURCES[r.key].name}`);
+        discKeys.push(`res:${r.key}`);
+      }
       let nextInv = prev.inventoryGear;
       let droppedGearName = "";
-      if (Math.random() < grove.gearDropChance + rates.skillBonuses.groveGearBonus) {
-        const tierCandidates = FORGE_RECIPES.filter(
-          (r) => r.line === undefined && !r.dropOnly && r.tier <= grove.gearDropTier + 1 && r.tier >= Math.max(1, grove.gearDropTier)
-        );
-        // Zone guardians drop their own line, and sometimes (always the first time) their legendary.
-        const guardianZi = combat.targetId.startsWith("zoneboss_") ? zoneIndexOf(combat.targetId.slice(9)) : -1;
-        const firstGuardianWin = guardianZi >= 0 && !getMartial(prev).bossesDefeated.includes(combat.targetId.slice(9));
-        const picked =
-          guardianZi >= 0
-            ? firstGuardianWin || Math.random() < 0.2
-              ? LEGENDARY_RECIPES[guardianZi]
-              : gearDropRecipe(guardianZi) ?? FORGE_RECIPES[0]
-            : tierCandidates[Math.floor(Math.random() * tierCandidates.length)] ?? FORGE_RECIPES[0];
-        const rarity = rollGearRarity(
-          prev.buildings.artifact_forge ?? 0,
-          getIdleSkillLevel(prev.skillXp.forging ?? 0),
-          Boolean(prev.stewards.workshop),
-          rates.skillBonuses.rareForgeBonus
-        );
-        const gearItem = createGearInstance(picked, picked.legendary ? "Legendary" : rarity);
+      if (spoils?.gear) {
+        const gearItem = createGearInstance(spoils.gear.recipe, spoils.gear.rarity);
         nextInv = [gearItem, ...prev.inventoryGear];
         droppedGearName = ` + Found [${gearItem.rarity}] ${gearItem.name}!`;
-        discKeys.push(`recipe:${picked.id}`);
+        discKeys.push(`recipe:${spoils.gear.recipe.id}`);
+      }
+      // The materials fly into the loot feed as well.
+      if (spoils?.resources.length) {
+        const items = spoils.resources.map((r) => ({ type: "item" as const, kind: "resource" as const, key: r.key, name: RESOURCES[r.key].name, qty: r.qty }));
+        window.setTimeout(() => showAcquisitions(items), 0);
       }
 
       queueRewardBurst("stones", stonesEarned, 0);

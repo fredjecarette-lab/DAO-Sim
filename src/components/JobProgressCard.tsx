@@ -5,10 +5,9 @@ import {
   STATION_LABELS,
   TimedJob,
   formatDuration,
-  jobProgress,
   jobUnitsDue,
 } from "../data/timedActions";
-import { Button, ItemIcon, Panel, ProgressBar, Seal } from "./ui";
+import { Button, ItemIcon, Panel, ProgressBar, Seal, TimedBar } from "./ui";
 import type { SealTone } from "./ui";
 import { FORGE_RECIPES } from "../data/craftingData";
 
@@ -62,6 +61,9 @@ interface JobProgressCardProps {
   onCancel?: (jobId: string) => void;
   /** The work being done, drawn (CraftStage), shown at the top of a running job. */
   scene?: React.ReactNode;
+  /** With a scene: the idle station keeps its card, laid out like a running one (scene, row, empty bar), so the
+   *  page never jumps when a craft finishes or starts (playtest). `idleHint` is its line. */
+  keepWhenIdle?: boolean;
 }
 
 /**
@@ -77,10 +79,34 @@ export const JobProgressCard: React.FC<JobProgressCardProps> = ({
   capacity = 1,
   onCancel,
   scene,
+  keepWhenIdle,
 }) => {
   const now = useNow();
   const bonusPct = Math.round(ACTION_TUNING.activeBonus * 100);
 
+  if (!job && keepWhenIdle) {
+    return (
+      <Panel padding="sm">
+        {scene && <div className="mb-2.5">{scene}</div>}
+        <div className="flex items-center gap-3">
+          <Seal glyph={STATION_GLYPH[station]} tone="muted" size={36} />
+          <div className="min-w-0 flex-1">
+            <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-ink-3">{STATION_LABELS[station]}</div>
+            <div className="truncate text-[14px] font-bold leading-tight text-ink-2">{idleHint || "Waiting for an order"}</div>
+          </div>
+        </div>
+        <ProgressBar className="mt-2.5" value={0} label={`${STATION_LABELS[station]} idle`} />
+        <div className="mt-2 flex min-h-[44px] items-center text-[11.5px] text-ink-3">Runs on its own, even offline</div>
+        {capacity > 1 && (
+          // The same queue line as a running station, so the card keeps its height when an order starts.
+          <div className="mt-1 flex items-center justify-between border-t border-[color:var(--hairline)] pt-2 text-[11.5px]">
+            <span className="font-semibold text-ink-3">Queue 0/{capacity}</span>
+            <span className="text-ink-3">Line up an order below</span>
+          </div>
+        )}
+      </Panel>
+    );
+  }
   if (!job) {
     if (!idleHint) return null;
     return (
@@ -97,7 +123,6 @@ export const JobProgressCard: React.FC<JobProgressCardProps> = ({
     );
   }
 
-  const pct = jobProgress(job, now);
   const remaining = job.endsAt - now;
 
   return (
@@ -120,7 +145,7 @@ export const JobProgressCard: React.FC<JobProgressCardProps> = ({
           {remaining > 0 ? formatDuration(remaining) : "Done"}
         </span>
       </div>
-      <ProgressBar className="mt-2.5" value={pct} label={`${job.label} progress`} />
+      <TimedBar className="mt-2.5" startedAt={job.startedAt} endsAt={job.endsAt} label={`${job.label} progress`} />
       <div className="mt-2 flex min-h-[44px] items-center justify-between gap-2">
         <span className="min-w-0 text-[11.5px] text-ink-3">
           {job.focused ? (
@@ -193,7 +218,6 @@ export const ActiveJobsStrip: React.FC<{
   return (
     <section aria-label="Work in progress" className="mb-3 space-y-1">
       {jobs.map((job) => {
-        const pct = jobProgress(job, now) * 100;
         return (
           <button
             key={job.id}
@@ -206,12 +230,7 @@ export const ActiveJobsStrip: React.FC<{
             <span className="w-[38%] shrink-0 truncate text-[12px] font-semibold text-ink">
               {job.startedAt > now ? `Queued · ${job.label}` : job.label}
             </span>
-            <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-ink-2/15">
-              <span
-                className="block h-full rounded-full bg-[linear-gradient(90deg,var(--jade),var(--gold-2))] w-full transition-transform duration-700 ease-linear"
-                style={{ transform: `translateX(${pct - 100}%)` }}
-              />
-            </span>
+            <TimedBar className="flex-1" size="sm" startedAt={job.startedAt} endsAt={job.endsAt} fillClassName="bg-[linear-gradient(90deg,var(--jade),var(--gold-2))]" />
             <span className="w-14 shrink-0 text-right text-[11.5px] tabular-nums text-ink-3">
               {formatDuration(job.endsAt - now)}
             </span>

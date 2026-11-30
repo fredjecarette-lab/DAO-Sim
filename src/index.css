@@ -2078,3 +2078,19 @@ img[data-dao-img="in"] {
   .stat-float { animation: statFloatStill 1500ms linear forwards; }
   @keyframes statFloatStill { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
 }
+
+/* A layer reached (CultivateView, around the LayerRing): a soft halo of jade light swells out of the ring and fades,
+   once. Calm on purpose; transform and opacity only. */
+.layer-shine {
+  position: absolute; inset: -6px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, transparent 62%, rgba(150, 240, 200, 0.5) 74%, rgba(150, 240, 200, 0.18) 86%, transparent 100%);
+  opacity: 0; transform: scale(0.9);
+  animation: layerShine 2.2s ease-out forwards;
+}
+@keyframes layerShine {
+  0% { opacity: 0; transform: scale(0.9); }
+  30% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.12); }
+}
+@keyframes layerShineFade { 0%, 100% { opacity: 0; } 30% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .layer-shine { animation-name: layerShineFade; transform: none; } }

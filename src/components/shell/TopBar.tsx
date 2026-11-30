@@ -158,13 +158,13 @@ const LevelUpBanner: React.FC<{ news: LevelUpAnnouncement; onOpen?: (skill: Idle
 );
 
 /** The spirit dust around the Qi bar: fixed, varied grains (start, drift, speed, a few that swirl, some gold). */
-const QI_DUST = Array.from({ length: 16 }, (_, i) => {
+const QI_DUST = Array.from({ length: 22 }, (_, i) => {
   const r = (n: number) => ((Math.sin((i + 1) * 12.9898 * n) * 43758.5453) % 1 + 1) % 1;
   const big = r(7) > 0.7;
   const swirl = r(8) > 0.6;
   return {
     x: Math.round(r(1) * 90),
-    y: 15 + Math.round(r(2) * 70),
+    y: 10 + Math.round(r(2) * 80),
     dur: 9 + Math.round(r(4) * 9),
     delay: Math.round(r(5) * 18),
     o: +(0.5 + r(6) * 0.35).toFixed(2),

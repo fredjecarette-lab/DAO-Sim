@@ -1199,6 +1199,7 @@ button:not(:disabled):active {
 /* Spirit dust around the Qi bar (TopBar): a few grains of jade and gold, the colours of the Qi and stones that fly to
    the top bar, drifting along it in lazy swirls just above and below. Barely there; transform/opacity only. */
 .qibar-dust { position: absolute; left: 0; right: 0; bottom: -4px; height: calc(var(--qibar-h) + 8px); pointer-events: none; overflow: hidden; }
+.qibar-dust-in { position: absolute; inset: 0; }
 /* Each grain: a still wrapper (where it starts, how faint, its colour) around a dot that runs one of four fixed paths.
    Fixed values only in the keyframes, so the browser runs them on the GPU without restyling every frame. */
 .qibar-dust i { position: absolute; width: 2px; height: 2px; }

@@ -158,7 +158,7 @@ const LevelUpBanner: React.FC<{ news: LevelUpAnnouncement; onOpen?: (skill: Idle
 );
 
 /** The spirit dust around the Qi bar: fixed, varied grains (start, drift, speed, a few that swirl, some gold). */
-const QI_DUST = Array.from({ length: 22 }, (_, i) => {
+const QI_DUST = Array.from({ length: 30 }, (_, i) => {
   const r = (n: number) => ((Math.sin((i + 1) * 12.9898 * n) * 43758.5453) % 1 + 1) % 1;
   const big = r(7) > 0.7;
   const swirl = r(8) > 0.6;
@@ -195,6 +195,14 @@ export const TopBar: React.FC<TopBarProps> = ({
   onOpenWardrobe,
 }) => {
   const qiPct = Math.max(0, Math.min(100, (qi / Math.max(1, maxQi)) * 100));
+  // Qi arrives once a second (the idle tick): the fill glides across each second, slightly longer than the tick so it
+  // never stops between updates. A drop (Qi spent on a breakthrough) eases down quickly instead. Transform only.
+  const lastQiPct = useRef(qiPct);
+  const qiFalling = qiPct < lastQiPct.current - 0.5;
+  useEffect(() => {
+    lastQiPct.current = qiPct;
+  }, [qiPct]);
+  const qiGlide = qiFalling ? "transform 450ms ease-out" : "transform 1100ms linear";
   // The stones counter counts up here (when a reward flies to it), so only the bar redraws while it does.
   const shownStones = useAnimatedNumber(Math.floor(stones), 460, "stones");
   // Windows open below the bar (--topbar-bottom), so it keeps its height known to them.
@@ -312,8 +320,8 @@ export const TopBar: React.FC<TopBarProps> = ({
       >
         <div
           data-qi-fill=""
-          className="absolute inset-y-0 left-0 w-full overflow-hidden transition-transform duration-300 ease-out"
-          style={{ transform: `translateX(${qiPct - 100}%)` }}
+          className="absolute inset-y-0 left-0 w-full overflow-hidden"
+          style={{ transform: `translateX(${qiPct - 100}%)`, transition: qiGlide }}
         >
           {/* Qi flowing: shifting jade, two waves rippling at different speeds, a slow breath, drifting motes,
               and the glowing crest at the fill's edge (index.css .qibar-*). */}
@@ -328,14 +336,17 @@ export const TopBar: React.FC<TopBarProps> = ({
           <span aria-hidden="true" className="qibar-glint" />
         </div>
       </div>
-      {/* Spirit dust drifting around the bar, only over the filled Qi: it follows the jade as it grows
-          (index.css .qibar-dust; grains that drift past the edge are clipped there). */}
-      <div aria-hidden="true" className="qibar-dust" style={{ right: "auto", width: `${qiPct}%` }}>
-        {QI_DUST.map((d, i) => (
-          <i key={i} style={{ left: `${d.x}%`, top: `${d.y}%`, opacity: d.o, ["--c" as string]: d.gold ? "#ffe2a0" : "#d8ffe9" }}>
-            <b className={d.path} style={{ animationDuration: `${d.dur}s`, animationDelay: `${-d.delay}s` }} />
-          </i>
-        ))}
+      {/* Spirit dust drifting around the bar, only over the filled Qi. A window slides with the fill while the dust
+          inside slides back the same amount, so the grains stay put and are revealed as the jade grows, all in
+          transforms (no relayout each second). index.css .qibar-dust. */}
+      <div aria-hidden="true" className="qibar-dust" style={{ transform: `translateX(${qiPct - 100}%)`, transition: qiGlide }}>
+        <div className="qibar-dust-in" style={{ transform: `translateX(${100 - qiPct}%)`, transition: qiGlide }}>
+          {QI_DUST.map((d, i) => (
+            <i key={i} style={{ left: `${d.x}%`, top: `${d.y}%`, opacity: d.o, ["--c" as string]: d.gold ? "#ffe2a0" : "#d8ffe9" }}>
+              <b className={d.path} style={{ animationDuration: `${d.dur}s`, animationDelay: `${-d.delay}s` }} />
+            </i>
+          ))}
+        </div>
       </div>
     </header>
   );

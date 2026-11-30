@@ -6,7 +6,7 @@ import { AcquiredStamp, showAcquisitions } from "./components/AcquiredStamp";
 import { acquisitionsBetween } from "./game/acquisitions";
 import { CreatureArt } from "./components/world/HuntStage";
 import { gatherNodeId } from "./data/skills/state";
-import { BUILDINGS, CROPS, ENCOUNTERS, PILLS, pavilionGatheringWarmth, pavilionGatheringSeats, ORIGINS, REALMS, REALM_TARGETS, requestPersistentStorage, SAVE_STORAGE_KEY, TECHNIQUES, TRAITS, calculateEconomyRates, checkOptionRequirements, computeRomanceStage, defaultState, generateProactiveReachOut, generateSectPulseEvent, getAlignment, getCompanionArrivalInfo, getCompanionCourtingProfile, getCompanionRecruitSteps, getFlagDisplayName, getProtagonistPortraitUrl, getPublicFameTitle, PROTAGONIST_POSES, loadState, milestoneFlag, withFreshCompanionText, saveState, trimChatHistory } from "./data/gameData";
+import { BUILDINGS, CROPS, ENCOUNTERS, PILLS, pavilionGatheringWarmth, pavilionGatheringSeats, ORIGINS, REALMS, REALM_TARGETS, requestPersistentStorage, clearSavedGame, TECHNIQUES, TRAITS, calculateEconomyRates, checkOptionRequirements, computeRomanceStage, defaultState, generateProactiveReachOut, generateSectPulseEvent, getAlignment, getCompanionArrivalInfo, getCompanionCourtingProfile, getCompanionRecruitSteps, getFlagDisplayName, getProtagonistPortraitUrl, getPublicFameTitle, PROTAGONIST_POSES, loadState, milestoneFlag, withFreshCompanionText, saveState, trimChatHistory } from "./data/gameData";
 import { getBuildingStageArt } from "./data/buildingIllustrations";
 import { worldScreenArt } from "./components/world/art";
 import { admitStoryCompanions, buildLocalGatheringTurn } from "./data/companionsRoster";
@@ -3066,12 +3066,7 @@ export default function App() {
   };
 
   const handleResetSave = () => {
-    try {
-      localStorage.removeItem(SAVE_STORAGE_KEY);
-      localStorage.removeItem(`${SAVE_STORAGE_KEY}_backup`);
-    } catch {
-      // Ignore storage errors
-    }
+    clearSavedGame();
     const fresh = defaultState();
     setActiveChatId(null);
     setChatError(null);

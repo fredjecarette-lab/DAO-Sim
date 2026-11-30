@@ -15,7 +15,7 @@ import { companionChat, companionGathering, encounterGenerate, type AiClient } f
 import { COURT_SCENES } from "../src/data/companions/courtScenes";
 import { COMPANION_GIFT_CATALOG } from "../src/data/guidedDialogue";
 import { buildCatalogue, existingArt } from "./art-catalogue";
-import { REALMS, COSTUMES, PROTAGONIST_POSES, blessingCostume, calculateEconomyRates, defaultState, getProtagonistPortraitUrl, isCostumeEligible, normalizeState } from "../src/data/gameData";
+import { REALMS, COSTUMES, PROTAGONIST_POSES, blessingCostume, calculateEconomyRates, clearSavedGame, defaultState, loadState, SAVE_STORAGE_KEY, getProtagonistPortraitUrl, isCostumeEligible, normalizeState } from "../src/data/gameData";
 import { WARDROBE_OUTFITS } from "../src/data/wardrobe";
 import { admitGateVisitors, admitStoryCompanions, eligibleJointScenes } from "../src/data/companionsRoster";
 import { CHAPTER_RECALLS, MAIN_STORY_CHAPTERS } from "../src/data/mainStory";
@@ -145,6 +145,24 @@ test("a new game survives a save/load round trip", () => {
   assert.deepEqual(b.companions.map((c) => c.id), a.companions.map((c) => c.id));
   assertFinite(b);
   assertFinite(calculateEconomyRates(b), "rates");
+});
+
+test("starting over removes every copy of the save, so the old game can't come back", () => {
+  const mem = new Map<string, string>();
+  const g = globalThis as { localStorage?: unknown };
+  const had = g.localStorage;
+  g.localStorage = { getItem: (k: string) => mem.get(k) ?? null, setItem: (k: string, v: string) => void mem.set(k, String(v)), removeItem: (k: string) => void mem.delete(k) };
+  try {
+    const old = fresh();
+    old.stones = 123456;
+    for (const k of [SAVE_STORAGE_KEY, `${SAVE_STORAGE_KEY}_backup`, `${SAVE_STORAGE_KEY}_daily`]) mem.set(k, JSON.stringify(old));
+    mem.set("dao:prefs", "{}");
+    clearSavedGame();
+    assert.notEqual(loadState().stones, 123456, "an old copy came back after starting over");
+    assert.ok(mem.has("dao:prefs"), "settings (and the Gemini key) should survive starting over");
+  } finally {
+    g.localStorage = had;
+  }
 });
 
 test("an empty or very old save loads without crashing", () => {

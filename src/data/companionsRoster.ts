@@ -2867,10 +2867,15 @@ export function getCompanionArrivalInfo(
   gateArrivals?: Record<string, number>
 ): { arrived: boolean; requirementHint: string } {
   const base = companionGateReady(c, buildings, realmIndex, realmStatus);
+  // The story brings her in: she comes with her scene (admitStoryCompanions), not with her hall or realm rule or
+  // the visitor timer (playtest: Su Tang was in the story's opening scenes but waited for Qi Condensation).
+  if (gateArrivals && storyBringsIn(c) && !c.recruited && !c.staysInDomain) {
+    return gateArrivals[c.id] != null
+      ? { arrived: true, requirementHint: base.requirementHint }
+      : { arrived: false, requirementHint: introLabel(c) ?? base.requirementHint };
+  }
   if (!gateArrivals || !base.arrived) return base;
   if (gateArrivals[c.id] != null) return base;
-  // The story brings her in: she comes with her scene, not with the visitor timer.
-  if (storyBringsIn(c)) return { arrived: false, requirementHint: introLabel(c) ?? base.requirementHint };
   const times = Object.values(gateArrivals);
   const due = times.length ? Math.max(...times) + gateGapMs(times.length) - Date.now() : 0;
   const hours = Math.ceil(due / 3600_000);
@@ -3017,7 +3022,9 @@ export function admitStoryCompanions<T extends {
       !c.staysInDomain &&
       arrivals[c.id] == null &&
       introRead(state, c.id) &&
-      companionGateReady(c, state.buildings, state.realmIndex, state.realmStatus, state.storyChapterIndex + 1).arrived
+      // Her scene is her arrival: only her chapter has to have come (one the story names early may belong to a
+      // later chapter's cast). Her hall or realm rule is for guests the story never names.
+      (getCompanionPack(c.id)?.chapter ?? 0) <= state.storyChapterIndex + 1
   );
   if (come.length === 0) return state;
   return { ...state, gateArrivals: { ...arrivals, ...Object.fromEntries(come.map((c, i) => [c.id, now + i])) } };

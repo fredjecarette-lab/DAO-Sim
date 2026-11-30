@@ -275,13 +275,15 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
               className="anim-stroll pointer-events-none absolute z-10"
               style={{ left: `${(pt.x / MAP_W) * 100}%`, top: `${(pt.y / MAP_H) * 100}%`, transform: "translate(-50%, -50%)" }}
             >
+              {/* They fade in a moment after the map (playtest: the map first, the strollers can follow). */}
               <div
-                className="h-[22px] w-[22px] overflow-hidden rounded-full sm:h-[26px] sm:w-[26px]"
+                className="msm-stroll-in h-[22px] w-[22px] overflow-hidden rounded-full sm:h-[26px] sm:w-[26px]"
                 style={{
+                  animationDelay: `${350 + idx * 140}ms`,
                   boxShadow: `0 0 0 1.5px ${theme.paperHi}, 0 0 0 2.5px var(--gold-2, #d6bc7c), 0 2px 4px rgba(10,10,14,0.3)`,
                 }}
               >
-                <DaoImg src={smallArt(comp.portraitUrl) ?? comp.portraitUrl} alt="" className="h-full w-full object-cover object-top" />
+                <DaoImg src={smallArt(comp.portraitUrl) ?? comp.portraitUrl} alt="" fetchPriority="low" className="h-full w-full object-cover object-top" />
               </div>
             </div>
           );

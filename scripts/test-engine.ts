@@ -17,7 +17,7 @@ import { COMPANION_GIFT_CATALOG } from "../src/data/guidedDialogue";
 import { buildCatalogue, existingArt } from "./art-catalogue";
 import { REALMS, COSTUMES, PROTAGONIST_POSES, blessingCostume, calculateEconomyRates, clearSavedGame, defaultState, loadState, SAVE_STORAGE_KEY, getProtagonistPortraitUrl, isCostumeEligible, normalizeState } from "../src/data/gameData";
 import { WARDROBE_OUTFITS } from "../src/data/wardrobe";
-import { admitGateVisitors, admitStoryCompanions, eligibleJointScenes } from "../src/data/companionsRoster";
+import { admitGateVisitors, admitStoryCompanions, eligibleJointScenes, getCompanionArrivalInfo } from "../src/data/companionsRoster";
 import { CHAPTER_RECALLS, MAIN_STORY_CHAPTERS } from "../src/data/mainStory";
 import { DISPATCH_TEMPLATES } from "../src/data/storyQuests";
 import { NAME_VARIABLE_ROOTS } from "../src/data/nameVariables";
@@ -1220,6 +1220,24 @@ test("a companion the story introduces arrives with that scene, once it has been
   s.storyBeatsSeen = [intro.beatId];
   s = admitStoryCompanions(s, 2);
   assert.notEqual(s.gateArrivals!.shenyi, undefined, "the moment it is read");
+});
+
+test("a story companion comes with her scene even before her hall or realm rule (Su Tang, chapter 1)", () => {
+  let s = fresh();
+  s.realmIndex = 0;
+  s.buildings = Object.fromEntries(Object.keys(s.buildings).map((k) => [k, 0]));
+  s.storyChapterIndex = 0;
+  s.storyBeatIndex = 0;
+  s.gateArrivals = {};
+  const intro = storyIntroOf(s.companions, "sutang")!;
+  assert.ok(intro && intro.chapterIndex === 0, JSON.stringify(intro));
+  s = admitStoryCompanions(s, 1);
+  assert.equal(s.gateArrivals!.sutang, undefined, "not before her scene");
+  s.storyBeatIndex = intro.beatIndex + 1;
+  s = admitStoryCompanions(s, 2);
+  assert.notEqual(s.gateArrivals!.sutang, undefined, "her scene read: she is at the gate (still mortal, no Grand Gate)");
+  const c = s.companions.find((x) => x.id === "sutang")!;
+  assert.ok(getCompanionArrivalInfo(c, s.buildings, s.realmIndex, s.realmStatus, s.gateArrivals).arrived, "and shows as waiting");
 });
 
 test("the next bond step reads as a checklist with where you stand", () => {

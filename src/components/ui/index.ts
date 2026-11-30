@@ -30,7 +30,7 @@ export { Seal } from "./Seal";
 export { ArtSeal } from "./ArtSeal";
 export type { SealTone } from "./Seal";
 export { StatTile } from "./StatTile";
-export { ProgressBar, CycleBar } from "./ProgressBar";
+export { ProgressBar, CycleBar, TimedBar } from "./ProgressBar";
 export { ScrollCard } from "./ScrollCard";
 export { Chip, FilterChips } from "./Chip";
 export { EmptyState } from "./EmptyState";

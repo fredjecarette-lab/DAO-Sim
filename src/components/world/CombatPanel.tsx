@@ -6,6 +6,8 @@ import { Button, Panel, Reveal, Seal, cx, ItemIcon } from "../ui";
 import { artFor } from "../../data/artRegistry";
 
 import { groveCreatureArt } from "../../data/groveCreatures";
+import type { GroveSpoils } from "../../game/groveSpoils";
+import { RARITY_STYLE, RESOURCES } from "../../data/craftingData";
 /** Realm invaders are cultivators with no painting of their own: an ink silhouette of one of their kind. */
 const INVADER_STAND_IN = ["relic_ruins_exiled_genius_echo", "frostveil_steppe_frozen_bannerman", "ashen_wastes_blood_trial_revenant", "bamboo_hollows_ruin_scavenger"];
 const hashId = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
@@ -19,6 +21,8 @@ interface CombatPanelProps {
   combat: CombatState;
   target: RealmTarget | null;
   grove: SecretGroveDef | null;
+  /** A won grove duel's spoils (game/groveSpoils.ts), shown before you claim them. */
+  spoils?: GroveSpoils | null;
   protagonistName: string;
   costumeId: string;
   weaponName: string;
@@ -77,6 +81,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
   combat,
   target,
   grove,
+  spoils,
   protagonistName,
   costumeId,
   weaponName,
@@ -268,12 +273,34 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
                 {grove.id.startsWith("zoneboss_") ? `${grove.enemyName} has fallen!` : "Grove cleared!"}
               </div>
               <div className="text-[12px] text-ink-3">
-                {grove.id.startsWith("zoneboss_")
-                  ? "Claim its gear. The next hunting ground opens if you meet its realm."
-                  : "Stones, cores, ores and a chance at gear."}
+                {grove.id.startsWith("zoneboss_") ? "The next hunting ground opens if you meet its realm." : "The spoils are yours to claim."}
               </div>
             </div>
           </div>
+          {spoils && (
+            // What the fight dropped, before you claim it (playtest: “no idea what it dropped”).
+            <ul aria-label="Spoils" className="flex flex-wrap gap-1.5">
+              <li className="flex items-center gap-1.5 rounded-full bg-gold/12 py-1 pl-1 pr-2.5 text-[12.5px] font-semibold tabular-nums text-[#8a6418]">
+                <span aria-hidden="true" className="grid h-[22px] w-[22px] place-items-center text-[14px]">◆</span>+{spoils.stones} Stones
+              </li>
+              {spoils.resources.map((r) => (
+                <li key={r.key} className="flex items-center gap-1.5 rounded-full bg-paper-4 py-1 pl-1 pr-2.5 text-[12.5px] font-semibold text-ink-2">
+                  <ItemIcon kind="resource" itemKey={r.key} size={22} rarity={null} />
+                  <span className="tabular-nums">{r.qty}×</span> {RESOURCES[r.key]?.name ?? r.key}
+                </li>
+              ))}
+              {spoils.gear && (
+                <li
+                  className="flex items-center gap-1.5 rounded-full border py-1 pl-1 pr-2.5 text-[12.5px] font-bold"
+                  style={{ borderColor: RARITY_STYLE[spoils.gear.rarity].border, color: RARITY_STYLE[spoils.gear.rarity].text }}
+                >
+                  <ItemIcon kind="gear" itemKey={spoils.gear.recipe.slot} artKey={spoils.gear.recipe.id} size={22} rarity={spoils.gear.rarity} />
+                  {spoils.gear.rarity} {spoils.gear.recipe.name}
+                </li>
+              )}
+              {spoils.resources.length === 0 && !spoils.gear && <li className="self-center text-[12px] text-ink-3">No materials this time.</li>}
+            </ul>
+          )}
           <div className="grid grid-cols-2 gap-2">
             <Button fx="shimmer" variant="ghost" onClick={onResolveGroveVictory}>
               Claim

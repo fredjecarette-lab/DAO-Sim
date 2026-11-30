@@ -18,7 +18,7 @@ import {
 } from "../../game/expeditions";
 import { formatDuration } from "../../data/timedActions";
 import { REALMS } from "../../data/gameData";
-import { Button, InkIcon, ItemIcon, Panel, ProgressBar, ScrollHeader, Seal, Sheet, cx } from "../ui";
+import { Button, InkIcon, ItemIcon, Panel, ScrollHeader, TimedBar, Seal, Sheet, cx } from "../ui";
 import { DaoImg } from "../DaoImg";
 import { About, PlaceBanner } from "./parts";
 import { Lock } from "lucide-react";
@@ -112,12 +112,7 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
               </div>
               {now < ex.active.endsAt ? (
                 <div className="mt-1.5 flex items-center gap-2">
-                  <ProgressBar
-                    className="flex-1"
-                    size="sm"
-                    value={(now - ex.active.startedAt) / Math.max(1, ex.active.endsAt - ex.active.startedAt)}
-                    label="Expedition progress"
-                  />
+                  <TimedBar className="flex-1" size="sm" startedAt={ex.active.startedAt} endsAt={ex.active.endsAt} label="Expedition progress" />
                   <span className="shrink-0 text-[11.5px] font-semibold tabular-nums text-jade">{formatDuration(ex.active.endsAt - now)}</span>
                 </div>
               ) : (

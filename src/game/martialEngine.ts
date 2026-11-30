@@ -571,14 +571,16 @@ export function bossDuelDef(zi: number): SecretGroveDef | null {
   const zone = ZONES[zi];
   if (!zone) return null;
   const s = monsterStats(zi, 10);
+  // In the arena your party fights too: the guardian is built against your whole Power (duelPartyFactor).
+  const f = T.duelPartyFactor[Math.min(zi, T.duelPartyFactor.length - 1)];
   return {
     id: `zoneboss_${zone.id}`,
     name: zone.name,
     tierLabel: `Guardian · Lv ${s.level}`,
     enemyName: zone.boss.name,
-    recommendedPower: Math.round(T.refPower[zi] * T.bossPower),
-    enemyMaxHp: s.hp,
-    enemyAtk: s.atk,
+    recommendedPower: Math.round(T.refPower[zi] * T.bossPower * f),
+    enemyMaxHp: Math.round(s.hp * f),
+    enemyAtk: Math.round(s.atk * f),
     minGateLevel: 0,
     rewardStones: Math.round(T.refPower[zi] * 0.6),
     drops: zone.boss.drops.filter((d) => d.key !== "stones" && RESOURCES[d.key as ResourceKey]) as SecretGroveDef["drops"],

@@ -13,7 +13,8 @@ import { generateQuick, isModelMissing, pickModel, rankModels, withModel } from 
 import { addGroupTalk, buildGroupTalkPrompt, groupKey, parseGroupReply } from "../src/ai/groupTalk";
 import { companionChat, companionGathering, encounterGenerate, type AiClient } from "../src/ai/handlers";
 import { COURT_SCENES } from "../src/data/companions/courtScenes";
-import { COMPANION_GIFT_CATALOG, generateProactiveReachOut } from "../src/data/guidedDialogue";
+import { COMPANION_GIFT_CATALOG, generateProactiveReachOut, idleThought } from "../src/data/guidedDialogue";
+import { IDLE_NEEDS } from "../src/data/companions/idleNeeds";
 import { buildCatalogue, existingArt } from "./art-catalogue";
 import { REALMS, COSTUMES, PROTAGONIST_POSES, blessingCostume, calculateEconomyRates, clearSavedGame, defaultState, loadState, SAVE_STORAGE_KEY, getProtagonistPortraitUrl, isCostumeEligible, normalizeState } from "../src/data/gameData";
 import { WARDROBE_OUTFITS } from "../src/data/wardrobe";
@@ -31,7 +32,7 @@ import { MEND_SCENES } from "../src/data/consequences/mends";
 import { COMPANION_ENDINGS } from "../src/data/consequences/endings";
 import { EPILOGUE_TEXT } from "../src/data/consequences/epilogue";
 import { REALM_TARGETS, PILLS } from "../src/data/gameData";
-import { GATHERING_NODES, FORGE_RECIPES } from "../src/data/craftingData";
+import { GATHERING_NODES, FORGE_RECIPES, gearRarityOdds } from "../src/data/craftingData";
 import { DISHES } from "../src/data/skills/recipes";
 import { EXTRA_MATERIALS } from "../src/data/skills/secondSpots";
 import { GATHERER_NOTES, GATHERING_MOMENTS } from "../src/data/gatheringLore";
@@ -182,6 +183,41 @@ test("a companion never sends the same note twice, even though visits are filed 
       : { ...state, inbox: [...(state.inbox ?? []), { id: `n${i}`, kind: "note" as const, companionId: r.companionId, text: r.text, at: i }] };
   }
   assert.ok(Object.keys(sent).length > 0, "nobody had a note to send");
+});
+
+test("forge rarity: each rarity rarer than the one below, all rising slowly with luck", () => {
+  const order = ["Common", "Spirit", "Earth", "Heaven", "Immortal"] as const;
+  let prev: ReturnType<typeof gearRarityOdds> | null = null;
+  for (let L = 0; L <= 2.6; L += 0.05) {
+    const o = gearRarityOdds(L);
+    const sum = order.reduce((a, r) => a + o[r], 0);
+    assert.ok(Math.abs(sum - 1) < 1e-9, `odds sum to ${sum} at luck ${L}`);
+    // Above Common, every rarity is no likelier than the one below it.
+    for (let i = 2; i < order.length; i++) assert.ok(o[order[i]] <= o[order[i - 1]] + 1e-9, `${order[i]} beats ${order[i - 1]} at luck ${L.toFixed(2)}`);
+    // Better luck never makes a good piece rarer.
+    if (prev) for (const r of ["Earth", "Heaven", "Immortal"] as const) assert.ok(o[r] >= prev[r] - 1e-9, `${r} fell at luck ${L.toFixed(2)}`);
+    prev = o;
+  }
+  // A day in (forge Lv.4, forging ~15, a Hall Master): mostly Common and Spirit, a few blue, purple rare.
+  const day = gearRarityOdds(4 * 0.04 + 15 * 0.015 + 0.08);
+  assert.ok(day.Earth + day.Heaven + day.Immortal < 0.25, "too many blue or purple pieces early");
+  assert.ok(day.Heaven < 0.06, "purple too common early");
+});
+
+test("a roster quote never brings in a companion you haven't met, even by an epithet", () => {
+  const base = defaultState();
+  for (const [id, lines] of Object.entries(IDLE_NEEDS)) {
+    const all = getCompanionPack(id)?.idleThoughts ?? [];
+    for (const i of Object.keys(lines)) assert.ok(all[Number(i)], `${id}#${i} is not an idle thought`);
+    // Only she has joined, at full affection (every line open): no line that needs someone else may show.
+    const state = { ...base, companions: base.companions.map((c) => ({ ...c, recruited: c.id === id, affection: c.id === id ? 100 : 0 })) } as typeof base;
+    const me = state.companions.find((c) => c.id === id)!;
+    const blocked = new Set(Object.keys(lines).map((i) => all[Number(i)]));
+    for (let d = 0; d < 40; d++) {
+      const t = idleThought(me, state, d * 86_400_000);
+      assert.ok(!t || !blocked.has(t), `${id}: “${t?.slice(0, 40)}” shown before its people joined`);
+    }
+  }
 });
 
 test("an empty or very old save loads without crashing", () => {

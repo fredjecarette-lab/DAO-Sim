@@ -25,6 +25,28 @@ export interface CompanionCardProps {
   onOpen: () => void;
 }
 
+/** What is waiting with her, in a few words, or null on a quiet day (the roster card's status line and the
+ *  portrait grid's glowing ring). */
+export function companionStatus(
+  c: Companion,
+  gameState: GameState,
+  o: { unread: boolean; milestoneReady: boolean; canTalk: boolean; arrived: boolean }
+): string | null {
+  // A new authored conversation (not had yet in this stretch of real time).
+  const talk = o.canTalk ? nextAuthoredTalk(c, gameState) : null;
+  return c.strained
+    ? "Strained: make amends"
+    : o.unread
+    ? "New messages to read"
+    : talk && !talkedRecently(gameState, c.id)
+    ? `New conversation: ${talk.title}`
+    : o.milestoneReady
+    ? "New heart event ready"
+    : !c.recruited && !c.staysInDomain && o.arrived
+    ? "Waiting at your gate"
+    : null;
+}
+
 /** Roster card: portrait, name/title, hearts, compact stats and two actions (Talk, Profile). */
 export const CompanionCard: React.FC<CompanionCardProps> = ({
   c,
@@ -42,20 +64,7 @@ export const CompanionCard: React.FC<CompanionCardProps> = ({
   const court = getCompanionCourtingProfile(c, gameState);
   const art = getDynamicCompanionOverviewArt(c, gameState.chatHistory?.[c.id] ?? []);
   const showStats = canTalk;
-  // A new authored conversation today (not finished yet on this sect day).
-  const talk = canTalk ? nextAuthoredTalk(c, gameState) : null;
-  const talkedToday = talkedRecently(gameState, c.id);
-  const status = c.strained
-    ? "Strained: make amends"
-    : unread
-    ? "New messages to read"
-    : talk && !talkedToday
-    ? `New conversation: ${talk.title}`
-    : milestoneReady
-    ? "New heart event ready"
-    : !c.recruited && !c.staysInDomain && arrived
-    ? "Waiting at your gate"
-    : null;
+  const status = companionStatus(c, gameState, { unread, milestoneReady, canTalk, arrived });
   // On quiet days the card shows what she is privately thinking instead.
   const thought = status ? null : idleThought(c, gameState);
 

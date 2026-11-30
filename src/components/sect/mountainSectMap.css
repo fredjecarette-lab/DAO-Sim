@@ -16,7 +16,10 @@
 .msm-mist { position: absolute; left: -25%; width: 150%; pointer-events: none; will-change: transform; }
 .msm-mist-a { animation: msmMistA 46s ease-in-out infinite alternate; }
 .msm-mist-b { animation: msmMistB 62s ease-in-out infinite alternate; }
+/* The companions strolling the stairs come in softly once the map is up. */
+.msm-stroll-in { animation: msmStrollIn 700ms ease-out 350ms both; }
+@keyframes msmStrollIn { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
-  .msm-twinkle, .msm-twinkle-group, .msm-pulse, .msm-halo, .msm-mist-a, .msm-mist-b { animation: none !important; }
+  .msm-twinkle, .msm-twinkle-group, .msm-pulse, .msm-halo, .msm-mist-a, .msm-mist-b, .msm-stroll-in { animation: none !important; }
   .msm-btn .msm-medal, .msm-btn:hover .msm-medal { transition: none !important; transform: none !important; }
 }

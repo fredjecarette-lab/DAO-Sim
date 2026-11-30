@@ -1195,6 +1195,39 @@ button:not(:disabled):active {
   .qibar-mote { display: none; }
 }
 
+/* Spirit dust around the Qi bar (TopBar): a few grains of jade and gold, the colours of the Qi and stones that fly to
+   the top bar, drifting along it in lazy swirls just above and below. Barely there; transform/opacity only. */
+.qibar-dust { position: absolute; left: 0; right: 0; bottom: -7px; height: calc(var(--qibar-h) + 16px); pointer-events: none; overflow: hidden; }
+.qibar-dust i {
+  position: absolute; width: var(--sz, 1.3px); height: var(--sz, 1.3px); border-radius: 50%;
+  left: var(--x0); top: var(--y0);
+  background: var(--c, #d8ffe9); box-shadow: 0 0 2px 0.5px var(--c, #d8ffe9);
+  opacity: 0; animation: qiDust var(--dur, 11s) linear var(--delay, 0s) infinite;
+}
+.qibar-dust i.sw { animation-name: qiDustSwirl; }
+@keyframes qiDust {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  12% { opacity: var(--o, 0.5); }
+  30% { transform: translate3d(calc(var(--dx) * 0.3), -5px, 0); }
+  55% { transform: translate3d(calc(var(--dx) * 0.55), 3px, 0); }
+  80% { transform: translate3d(calc(var(--dx) * 0.8), -3px, 0); }
+  88% { opacity: var(--o, 0.5); }
+  100% { transform: translate3d(var(--dx), 1px, 0); opacity: 0; }
+}
+/* A grain that loops once around as it drifts (a little eddy of Qi). */
+@keyframes qiDustSwirl {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  12% { opacity: var(--o, 0.5); }
+  25% { transform: translate3d(calc(var(--dx) * 0.25), -6px, 0); }
+  37% { transform: translate3d(calc(var(--dx) * 0.33), -1px, 0); }
+  45% { transform: translate3d(calc(var(--dx) * 0.29), 4px, 0); }
+  53% { transform: translate3d(calc(var(--dx) * 0.24), 0, 0); }
+  62% { transform: translate3d(calc(var(--dx) * 0.38), -4px, 0); }
+  88% { opacity: var(--o, 0.5); }
+  100% { transform: translate3d(var(--dx), 2px, 0); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .qibar-dust { display: none; } }
+
 /* Earned Qi flowing into the Qi bar (TopBar): a bright band runs along the filled part and it flashes. */
 .qibar-glint,
 .qibar-flash {

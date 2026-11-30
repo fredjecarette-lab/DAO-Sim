@@ -157,6 +157,22 @@ const LevelUpBanner: React.FC<{ news: LevelUpAnnouncement; onOpen?: (skill: Idle
   </button>
 );
 
+/** The spirit dust around the Qi bar: fixed, varied grains (start, drift, speed, a few that swirl, some gold). */
+const QI_DUST = Array.from({ length: 14 }, (_, i) => {
+  const r = (n: number) => ((Math.sin((i + 1) * 12.9898 * n) * 43758.5453) % 1 + 1) % 1;
+  return {
+    x: Math.round(r(1) * 90),
+    y: 15 + Math.round(r(2) * 70),
+    dx: 40 + Math.round(r(3) * 90),
+    dur: 9 + Math.round(r(4) * 9),
+    delay: Math.round(r(5) * 18),
+    o: (0.3 + r(6) * 0.35).toFixed(2),
+    sz: r(7) > 0.7 ? 1.7 : 1.2,
+    swirl: r(8) > 0.6,
+    gold: r(9) > 0.65,
+  };
+});
+
 /** Sticky lacquer top bar: identity, spirit stones, Journal + menu, Qi bar underneath. */
 export const TopBar: React.FC<TopBarProps> = ({
   name,
@@ -312,6 +328,25 @@ export const TopBar: React.FC<TopBarProps> = ({
           <span aria-hidden="true" className="qibar-flash" />
           <span aria-hidden="true" className="qibar-glint" />
         </div>
+      </div>
+      {/* Spirit dust drifting around the bar (index.css .qibar-dust). */}
+      <div aria-hidden="true" className="qibar-dust">
+        {QI_DUST.map((d, i) => (
+          <i
+            key={i}
+            className={d.swirl ? "sw" : undefined}
+            style={{
+              ["--x0" as string]: `${d.x}%`,
+              ["--y0" as string]: `${d.y}%`,
+              ["--dx" as string]: `${d.dx}px`,
+              ["--dur" as string]: `${d.dur}s`,
+              ["--delay" as string]: `${-d.delay}s`,
+              ["--o" as string]: d.o,
+              ["--sz" as string]: `${d.sz}px`,
+              ["--c" as string]: d.gold ? "#ffe2a0" : "#d8ffe9",
+            }}
+          />
+        ))}
       </div>
     </header>
   );

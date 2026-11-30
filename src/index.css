@@ -275,13 +275,13 @@ h1, h2, h3, h4, .font-heading, .font-seal {
 /* The ink pressed out around a stamped seal (ui/Seal.tsx), outside its masked shape. */
 .seal-ink-ring {
   border-radius: 22%;
-  box-shadow: 0 0 0 3px var(--seal-c), 0 0 14px 4px color-mix(in srgb, var(--seal-c) 60%, transparent);
+  box-shadow: 0 0 0 2.5px var(--seal-c), 0 0 9px 2px color-mix(in srgb, var(--seal-c) 55%, transparent);
   opacity: 0;
   animation: uiSealInk 650ms 330ms ease-out both;
 }
 @keyframes uiSealInk {
   0% { opacity: 1; transform: scale(0.95) rotate(-3deg); }
-  100% { opacity: 0; transform: scale(2) rotate(-3deg); }
+  100% { opacity: 0; transform: scale(1.45) rotate(-3deg); }
 }
 @media (prefers-reduced-motion: reduce) {
   .pressable,

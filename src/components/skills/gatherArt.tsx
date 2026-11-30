@@ -277,6 +277,13 @@ export const RockNode: React.FC<{ itemKey: string; refs: React.MutableRefObject<
       <svg viewBox="0 0 140 100" className="absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
         <ellipse cx="70" cy="96" rx="60" ry="4" fill="#000" opacity="0.2" />
         <image href={painted} x="0" y="0" width="140" height="100" preserveAspectRatio="xMidYMax meet" />
+        {/* The cracks and twinkles are drawn for the sketched rock's outline: drawn closer in to the middle here and
+            clipped to the painting itself (its alpha), so none runs off the rock (playtest). */}
+        <mask id={`pm${id}`} maskUnits="userSpaceOnUse" x="-20" y="-20" width="180" height="140" style={{ maskType: "alpha" }}>
+          <image href={painted} x="0" y="0" width="140" height="100" preserveAspectRatio="xMidYMax meet" />
+        </mask>
+        <g mask={`url(#pm${id})`}>
+        <g transform="translate(70 64) scale(0.78) translate(-70 -64)">
         {cracks.map((d, i) => (
           <path
             key={`k${i}`}
@@ -285,16 +292,18 @@ export const RockNode: React.FC<{ itemKey: string; refs: React.MutableRefObject<
             pathLength={1}
             fill="none"
             stroke={p.kind === "stone" ? "#2a2620" : p.tint.light}
-            strokeWidth="1"
+            strokeWidth="1.25"
             strokeLinecap="round"
             strokeLinejoin="round"
             style={{ strokeDasharray: 1, strokeDashoffset: 1, filter: p.kind === "stone" ? undefined : `drop-shadow(0 0 1.5px ${p.tint.main})` }}
           />
         ))}
-        <g ref={(el) => void (refs.current.glints = el)}>
+        </g>
+        <g ref={(el) => void (refs.current.glints = el)} transform="translate(70 64) scale(0.78) translate(-70 -64)">
           {(p.kind === "stone" ? [] : nuggets.slice(0, p.sparkle ? 4 : 2)).map(([x, y], i) => (
             <path key={i} className="gs-twinkle" style={{ animationDelay: `${i * 0.7}s`, transformOrigin: `${x}px ${y}px` }} d={`M${x} ${y - 4} L${x + 0.8} ${y - 0.8} L${x + 4} ${y} L${x + 0.8} ${y + 0.8} L${x} ${y + 4} L${x - 0.8} ${y + 0.8} L${x - 4} ${y} L${x - 0.8} ${y - 0.8} Z`} fill="#fff" />
           ))}
+        </g>
         </g>
       </svg>
     );

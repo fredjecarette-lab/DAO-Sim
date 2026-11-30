@@ -32,6 +32,30 @@ async function shrinkLargeImages(dir: string): Promise<void> {
   }
 }
 
+/** Small copies (src/utils/smallArt.ts): each WebP in images/ also as images/s/<name>, shortest side 256 px. Without
+ *  sharp the originals are copied, so the small URLs always resolve. */
+async function writeSmallCopies(dir: string): Promise<void> {
+  if (!fs.existsSync(dir)) return;
+  const out = path.join(dir, 's');
+  fs.mkdirSync(out, {recursive: true});
+  let sharp: typeof import('sharp') | undefined;
+  try {
+    sharp = (await import('sharp')).default;
+  } catch {
+    sharp = undefined;
+  }
+  for (const f of fs.readdirSync(dir)) {
+    if (!/\.webp$/i.test(f)) continue;
+    const src = path.join(dir, f);
+    try {
+      if (!sharp) throw new Error('no sharp');
+      await sharp(src).resize({width: 256, height: 256, fit: 'outside', withoutEnlargement: true}).webp({quality: 88}).toFile(path.join(out, f));
+    } catch {
+      fs.copyFileSync(src, path.join(out, f));
+    }
+  }
+}
+
 /**
  * `virtual:game-glyphs`: every character beyond plain ASCII that the game's source uses (seal glyphs,
  * curly quotes, arrows, ♥…). The start-up screen loads the font pieces that draw them, so no window
@@ -92,6 +116,7 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
             await shrinkLargeImages(path.join(distAssets, 'images'));
+            await writeSmallCopies(path.join(distAssets, 'images'));
           }
         },
       },

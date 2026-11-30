@@ -125,6 +125,7 @@ import { foundationScore } from "./data/cultivation/bonuses";
 import { CULTIVATION_TUNING } from "./data/cultivation/tuning";
 import { aiFetch, aiReady } from "./ai/transport";
 import { preloadImages, preloadNow } from "./game/imagePreload";
+import { smallArt } from "./utils/smallArt";
 import { warmFonts } from "./game/fontWarmup";
 import paperNoiseUrl from "./art/paper-noise.webp";
 import parchmentGrainUrl from "./art/parchment-grain.webp";
@@ -356,7 +357,9 @@ export default function App() {
         [
           artFor("maps", `sect_${g.sectStyle ?? ""}`) ?? artFor("maps", "sect"),
           artFor("maps", "world"),
-          ...BUILDINGS.map((b) => getBuildingStageArt(b.id, g.buildings[b.id] ?? 0)?.imageUrl),
+          // The halls as the map shows them (small copies: src/utils/smallArt.ts).
+          ...BUILDINGS.map((b) => smallArt(getBuildingStageArt(b.id, g.buildings[b.id] ?? 0)?.imageUrl)),
+          ...mine.filter((c) => !c.staysInDomain).slice(0, 4).map((c) => smallArt(c.portraitUrl)),
           getProtagonistPortraitUrl(g.protagonist?.equippedCostumeId ?? "", g.protagonist?.poseId),
           ...worldScreenArt(),
         ],
@@ -367,6 +370,8 @@ export default function App() {
       // opened): the Spirit Walk's painted layers, the meridian figure, your poses in the Wardrobe.
       preloadImages([
         ...walkSceneArt(),
+        // A hall's own window shows its full painting.
+        ...BUILDINGS.map((b) => getBuildingStageArt(b.id, g.buildings[b.id] ?? 0)?.imageUrl),
         artFor("cultivation", "meridian_body"),
         ...PROTAGONIST_POSES.map((pz) => getProtagonistPortraitUrl(g.protagonist?.equippedCostumeId ?? "", pz.id)),
       ]);
@@ -385,7 +390,7 @@ export default function App() {
   // A hall that grows to its next look gets its new picture ready too.
   useEffect(() => {
     preloadImages(
-      BUILDINGS.map((b) => getBuildingStageArt(b.id, game.buildings[b.id] ?? 0)?.imageUrl),
+      BUILDINGS.map((b) => smallArt(getBuildingStageArt(b.id, game.buildings[b.id] ?? 0)?.imageUrl)),
       { pin: true }
     );
   }, [game.buildings]);

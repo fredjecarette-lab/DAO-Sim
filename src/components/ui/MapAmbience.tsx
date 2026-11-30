@@ -5,6 +5,7 @@
 // Counts halved after the playtest of 28 November (the phone ran warm): each one is its own layer.
 
 import React, { useMemo } from "react";
+import "./mapAmbience.css";
 
 function rng(seed: number): () => number {
   let a = seed >>> 0;
@@ -22,27 +23,6 @@ interface Props {
   variant: "world" | "sect";
 }
 
-const CSS = `
-.mapamb { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.mapamb-cloud { position: absolute; left: 0; border-radius: 50%; will-change: transform;
-  background: radial-gradient(closest-side, rgba(252,251,248,.92), rgba(252,251,248,.55) 45%, rgba(252,251,248,0));
-  animation: mapambDrift linear infinite; }
-@keyframes mapambDrift { from { transform: translate3d(-100%, 0, 0); } to { transform: translate3d(var(--mapamb-travel), 0, 0); } }
-.mapamb-dust { position: absolute; border-radius: 50%; background: #e2c070;
-  box-shadow: 0 0 8px 2px rgba(240,205,120,.85); animation: mapambTwinkle ease-in-out infinite; }
-@keyframes mapambTwinkle { 0%,100% { opacity: .1; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.15); } }
-.mapamb-glint { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; animation: mapambGlint ease-in-out infinite; }
-.mapamb-glint::before, .mapamb-glint::after { content: ""; position: absolute; left: 50%; top: 50%; background: #f3dc9c;
-  border-radius: 2px; transform: translate(-50%, -50%); box-shadow: 0 0 6px rgba(243,220,156,.9); }
-.mapamb-glint::before { width: 2px; height: 18px; }
-.mapamb-glint::after { width: 18px; height: 2px; }
-@keyframes mapambGlint { 0%,70%,100% { opacity: 0; transform: scale(.3) rotate(0deg); } 82% { opacity: 1; transform: scale(1) rotate(20deg); } }
-.mapamb-mote { position: absolute; width: 6px; height: 6px; box-shadow: 0 0 10px 2px rgba(255,226,150,.7); border-radius: 50%;
-  background: radial-gradient(circle, #fff6d8, #d9b465 60%, rgba(217,180,101,0)); animation: mapambRise ease-out infinite; }
-@keyframes mapambRise { 0% { opacity: 0; transform: translate3d(0, 0, 0); } 15% { opacity: .95; }
-  100% { opacity: 0; transform: translate3d(var(--mapamb-sway), -70px, 0); } }
-@media (prefers-reduced-motion: reduce) { .mapamb { display: none; } }
-`;
 
 export const MapAmbience: React.FC<Props> = React.memo(({ variant }) => {
   const layout = useMemo(() => {
@@ -76,7 +56,6 @@ export const MapAmbience: React.FC<Props> = React.memo(({ variant }) => {
 
   return (
     <div className="mapamb" aria-hidden="true">
-      <style>{CSS}</style>
       {layout.motes.map((m, i) => (
         <span
           key={`m${i}`}

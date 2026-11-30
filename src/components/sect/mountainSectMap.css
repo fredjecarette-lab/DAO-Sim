@@ -1,0 +1,22 @@
+/* The sect map (MountainSectMap.tsx). A stylesheet, not a <style> tag in the component: adding one when the map
+   opened made the browser restyle the whole app (playtest: the map loaded slowly). */
+.msm-root { container-type: inline-size; }
+@keyframes msmTwinkle { 0%, 100% { opacity: .35; transform: scale(.75); } 50% { opacity: 1; transform: scale(1.1); } }
+@keyframes msmPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
+@keyframes msmHalo { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+.msm-twinkle { animation: msmTwinkle 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.msm-twinkle-group { animation: msmTwinkleGroup 3.4s ease-in-out infinite; will-change: opacity; }
+@keyframes msmTwinkleGroup { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+.msm-pulse { animation: msmPulse 1.8s ease-in-out infinite; }
+.msm-halo { animation: msmHalo 4.8s ease-in-out infinite; }
+.msm-btn .msm-medal { transition: transform 180ms cubic-bezier(.2,.9,.3,1.2); }
+@media (hover: hover) { .msm-btn:hover .msm-medal { transform: translateY(-2px); } }
+@keyframes msmMistA { from { transform: translate3d(-12%, 0, 0); } to { transform: translate3d(12%, 0, 0); } }
+@keyframes msmMistB { from { transform: translate3d(10%, 0, 0); } to { transform: translate3d(-10%, 0, 0); } }
+.msm-mist { position: absolute; left: -25%; width: 150%; pointer-events: none; will-change: transform; }
+.msm-mist-a { animation: msmMistA 46s ease-in-out infinite alternate; }
+.msm-mist-b { animation: msmMistB 62s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) {
+  .msm-twinkle, .msm-twinkle-group, .msm-pulse, .msm-halo, .msm-mist-a, .msm-mist-b { animation: none !important; }
+  .msm-btn .msm-medal, .msm-btn:hover .msm-medal { transition: none !important; transform: none !important; }
+}

@@ -11,11 +11,18 @@ import { EARLY_SPOT_LEVELS, HIDDEN_SPOT_LEVELS, REGION_GATHERING, SECOND_SPOT_LE
 
 /** Standard pacing per tier (index 0 = first location). Tweak a single node below to override. */
 export const NODE_TIER_LEVELS = [1, 7, 14, 21, 28, 35, 42, 49, 56, 63, 70, 77, 84, 91];
-const DUR = [3000, 3400, 3800, 4200, 4600, 5000, 5400, 5800, 6200, 6600, 7000, 7400, 7800, 8200];
-const XP = [6, 10, 14, 19, 25, 32, 39, 48, 58, 69, 80, 93, 107, 122];
+/**
+ * Each gathering action takes GATHER_PACE times as long as the first tuning and gives as much more XP and rare-find
+ * chance per action, so XP, Mastery, pets and rare finds per hour are unchanged (the curve to 99 holds) while the
+ * materials per hour fall to 1/GATHER_PACE (playtest: about 7× more than the crafts could use). Tools, level and
+ * Mastery still speed actions up in the same proportion. Each action also shows more strokes before it yields.
+ */
+export const GATHER_PACE = 2.5;
+const DUR = [3000, 3400, 3800, 4200, 4600, 5000, 5400, 5800, 6200, 6600, 7000, 7400, 7800, 8200].map((ms) => Math.round(ms * GATHER_PACE));
+const XP = [6, 10, 14, 19, 25, 32, 39, 48, 58, 69, 80, 93, 107, 122].map((x) => Math.round(x * GATHER_PACE));
 /** Realm needed per tier (index into REALMS): tier n opens with realm n, like hunting ground n. */
 const REALM = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
-const RARE = [0.0002, 0.00021, 0.00022, 0.00024, 0.00025, 0.00026, 0.00028, 0.00029, 0.0003, 0.00031, 0.00033, 0.00034, 0.00035, 0.00036];
+const RARE = [0.0002, 0.00021, 0.00022, 0.00024, 0.00025, 0.00026, 0.00028, 0.00029, 0.0003, 0.00031, 0.00033, 0.00034, 0.00035, 0.00036].map((r) => r * GATHER_PACE);
 
 /** Skill XP per second of gathering at each tier (crafting XP follows this pace, see recipes.ts). */
 export const NODE_TIER_XP_PER_SEC: number[] = XP.map((x, i) => x / (DUR[i] / 1000));
@@ -327,8 +334,8 @@ function extraNode(skill: GatheringSkillId, t: number, m: SecondMaterial, index:
     name: m.spot.name,
     reqLevel,
     reqRealm: REALM[t] || undefined,
-    durationMs: Math.round(lerp(DUR, t, 400, f) / 100) * 100,
-    xp: Math.round(lerp(XP, t, 16, f)),
+    durationMs: Math.round(lerp(DUR, t, 400 * GATHER_PACE, f) / 100) * 100,
+    xp: Math.round(lerp(XP, t, 16 * GATHER_PACE, f)),
     primaryDrop: { key: m.key as ResourceKey, min: 1, max: t % 3 === 2 ? 1 : 2 },
     bonusDrop: main ? b(main.primaryDrop.key, 0.15) : undefined,
     // Trapping still turns up meat for the kitchen, as the main grounds do.

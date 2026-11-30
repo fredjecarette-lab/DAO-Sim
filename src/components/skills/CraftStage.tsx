@@ -529,6 +529,8 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
       window.setTimeout(() => {
         play(brew.current, [{ opacity: 0.7 }, { opacity: 1, offset: 0.3 }, { opacity: 0.7 }], { duration: 700 });
         if (!reduced) play(lid.current, [{ transform: "none" }, { transform: "translate3d(0, -3px, 0) rotate(-3deg)", offset: 0.2 }, { transform: "translate3d(0, -1px, 0) rotate(2deg)", offset: 0.45 }, { transform: "translate3d(0, -2px, 0) rotate(-1deg)", offset: 0.7 }, { transform: "none" }], { duration: 520 });
+        // A painted cauldron (its lid is part of the picture) rocks on its legs as the brew bubbles up.
+        if (painted && !reduced) play(spot.current, [{ transform: "none" }, { transform: "rotate(-1.4deg)", offset: 0.2 }, { transform: "rotate(1.1deg)", offset: 0.45 }, { transform: "rotate(-0.6deg)", offset: 0.7 }, { transform: "none" }], { duration: 560 });
         puffs(fx.current, to.x, to.y - 6, "mote", 4, "#c9ffe0");
         flare(0.8);
       }, 900);
@@ -567,8 +569,13 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
       // One stroke of the script goes down.
       if (!reduced) play(hero.current, [{ transform: "none" }, { transform: "translate3d(5px, 3px, 0) rotate(3deg)", offset: 0.4 }, { transform: "none" }], { duration: 900, easing: "ease-in-out" });
       if (painted) {
+        // Each stroke: the paper glows a little and qi rises off the fresh script in gold, with a fleck of cinnabar.
         const p = hotIn(sp, 0.55, 0.4);
-        window.setTimeout(() => puffs(fx.current, p.x + (Math.random() - 0.5) * sp.w * 0.12, p.y + (Math.random() - 0.5) * sp.h * 0.16, "mote", 3, "#e0503a"), 300);
+        window.setTimeout(() => {
+          play(paper.current, [{ opacity: 0 }, { opacity: 0.45, offset: 0.35 }, { opacity: 0 }], { duration: 700 });
+          puffs(fx.current, p.x + (Math.random() - 0.5) * sp.w * 0.1, p.y, "mote", 5, "#ffe08a");
+          puffs(fx.current, p.x, p.y + sp.h * 0.04, "mote", 2, "#e0503a");
+        }, 320);
       }
       const list = strokes.current;
       const s = list[(k - 1) % list.length];
@@ -704,12 +711,29 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
                   style={{ ...pct(painted.glow), ["--glow" as string]: painted.glow.color, opacity: station === "scribe" ? 0 : undefined }}
                 />
               )}
+              {station === "scribe" && (
+                // The talisman's script lights up stroke by stroke as you write (the beat draws the next one), in
+                // gold over the painted paper; a finished sheet flashes and the script fades for the next.
+                <svg viewBox="0 0 40 60" className="cs-script pointer-events-none absolute" style={{ left: "45%", top: "26%", width: "22%", height: "31%", transform: "skewY(-4deg)" }} aria-hidden="true">
+                  {[
+                    "M10 8 L30 8",
+                    "M20 8 L20 30",
+                    "M8 18 C14 16 26 16 32 19",
+                    "M12 30 C16 36 24 36 28 30",
+                    "M20 36 L20 52",
+                    "M10 44 L30 44",
+                    "M12 52 C18 49 22 55 29 51",
+                  ].map((d, i) => (
+                    <path key={i} ref={(el) => void (strokes.current[i] = el)} d={d} pathLength={1} fill="none" stroke="#fff0b8" strokeWidth="3.6" strokeLinecap="round" style={{ strokeDasharray: 1, strokeDashoffset: 1 }} />
+                  ))}
+                </svg>
+              )}
               {station === "cooking" &&
                 ["#7fbf5a", "#e8a050", "#d8d0b8", "#c0503a", "#9ad070"].map((c, i) => (
                   <span
                     key={i}
                     ref={(el) => void (bits.current[i] = el)}
-                    className="absolute h-[5px] w-[6px] rounded-[2px] opacity-0"
+                    className="absolute h-[8px] w-[9px] rounded-[3px] opacity-0 shadow-[0_1px_2px_rgba(0,0,0,0.5)]"
                     style={{ left: `${(painted.hot.x - 0.03 + i * 0.015) * 100}%`, top: `${(painted.hot.y + 0.02) * 100}%`, background: c }}
                   />
                 ))}

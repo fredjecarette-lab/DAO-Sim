@@ -1,3 +1,4 @@
+import { promptPreview } from "../utils/promptPreview";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { artFor } from "../data/artRegistry";
 import { sceneText } from "./ui/SceneText";
@@ -1201,7 +1202,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                         </div>
                       </div>
                     ) : (
-                      <div className="smooth-scroll max-h-[32dvh] space-y-1.5 overflow-y-auto overscroll-contain pr-0.5">
+                      <div className="smooth-scroll max-h-[min(50dvh,460px)] space-y-1.5 overflow-y-auto overscroll-contain pr-0.5">
                         {dynamicBeat.options.map((opt, i) => {
                           const badge = TONE_STYLE[opt.tone] ?? TONE_STYLE.charm;
                           const check = checkOptionRequirements(opt.req, companion, gameState);
@@ -1236,7 +1237,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                                   {opt.prompt && (
                                     <span className="mt-0.5 line-clamp-1 block text-[11.5px] italic text-ink-3">
                                       {/* An action (*…*) is shown as narration; speech gets its quotes. */}
-                                      {/^\*[^*]+\*$/.test(opt.prompt.trim()) ? opt.prompt.trim().slice(1, -1) : `“${opt.prompt.replace(/^\*|\*$/g, "")}”`}
+                                      {promptPreview(opt.prompt)}
                                     </span>
                                   )}
                                   {!check.met && check.reason && (

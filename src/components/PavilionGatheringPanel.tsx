@@ -1,3 +1,4 @@
+import { promptPreview } from "../utils/promptPreview";
 import React, { useEffect, useRef, useState } from "react";
 import { pavilionGatheringSeats, pavilionGatheringWarmth } from "../data/gameData";
 import { sceneText } from "./ui/SceneText";
@@ -467,7 +468,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
                   <>
                     {opt.prompt && (
                       <span className="mt-0.5 line-clamp-1 block text-[11.5px] italic text-ink-3">
-                        “{opt.prompt.replace(/^\*|\*$/g, "")}”
+                        {promptPreview(opt.prompt)}
                       </span>
                     )}
                     {!check.met && "reason" in check && check.reason && (

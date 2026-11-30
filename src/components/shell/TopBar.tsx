@@ -158,17 +158,18 @@ const LevelUpBanner: React.FC<{ news: LevelUpAnnouncement; onOpen?: (skill: Idle
 );
 
 /** The spirit dust around the Qi bar: fixed, varied grains (start, drift, speed, a few that swirl, some gold). */
-const QI_DUST = Array.from({ length: 14 }, (_, i) => {
+const QI_DUST = Array.from({ length: 8 }, (_, i) => {
   const r = (n: number) => ((Math.sin((i + 1) * 12.9898 * n) * 43758.5453) % 1 + 1) % 1;
+  const big = r(7) > 0.7;
+  const swirl = r(8) > 0.6;
   return {
     x: Math.round(r(1) * 90),
     y: 15 + Math.round(r(2) * 70),
-    dx: 40 + Math.round(r(3) * 90),
     dur: 9 + Math.round(r(4) * 9),
     delay: Math.round(r(5) * 18),
-    o: (0.3 + r(6) * 0.35).toFixed(2),
-    sz: r(7) > 0.7 ? 1.7 : 1.2,
-    swirl: r(8) > 0.6,
+    o: +(0.3 + r(6) * 0.35).toFixed(2),
+    // One of four fixed paths (index.css): small or larger grain, straight drift or one loop.
+    path: swirl ? (big ? "pd" : "pc") : big ? "pb" : undefined,
     gold: r(9) > 0.65,
   };
 });
@@ -318,11 +319,9 @@ export const TopBar: React.FC<TopBarProps> = ({
               and the glowing crest at the fill's edge (index.css .qibar-*). */}
           <span aria-hidden="true" className="qibar-flow" />
           <span aria-hidden="true" className="qibar-wave" />
-          <span aria-hidden="true" className="qibar-wave-b" />
           <span aria-hidden="true" className="qibar-breathe" />
           <span aria-hidden="true" className="qibar-mote" />
           <span aria-hidden="true" className="qibar-mote qm-b" />
-          <span aria-hidden="true" className="qibar-mote qm-c" />
           {qiPct > 1 && <span aria-hidden="true" className="qibar-crest" />}
           {/* Earned Qi flows in: a glint runs through the filled part (RewardFlyOverlay adds anim-qibar-surge). */}
           <span aria-hidden="true" className="qibar-flash" />
@@ -332,20 +331,9 @@ export const TopBar: React.FC<TopBarProps> = ({
       {/* Spirit dust drifting around the bar (index.css .qibar-dust). */}
       <div aria-hidden="true" className="qibar-dust">
         {QI_DUST.map((d, i) => (
-          <i
-            key={i}
-            className={d.swirl ? "sw" : undefined}
-            style={{
-              ["--x0" as string]: `${d.x}%`,
-              ["--y0" as string]: `${d.y}%`,
-              ["--dx" as string]: `${d.dx}px`,
-              ["--dur" as string]: `${d.dur}s`,
-              ["--delay" as string]: `${-d.delay}s`,
-              ["--o" as string]: d.o,
-              ["--sz" as string]: `${d.sz}px`,
-              ["--c" as string]: d.gold ? "#ffe2a0" : "#d8ffe9",
-            }}
-          />
+          <i key={i} style={{ left: `${d.x}%`, top: `${d.y}%`, opacity: d.o, ["--c" as string]: d.gold ? "#ffe2a0" : "#d8ffe9" }}>
+            <b className={d.path} style={{ animationDuration: `${d.dur}s`, animationDelay: `${-d.delay}s` }} />
+          </i>
         ))}
       </div>
     </header>

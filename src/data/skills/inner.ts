@@ -34,7 +34,15 @@ export interface MeditationSpotDef {
   attune?: { key: string; qty: number }[];
 }
 
-export const MEDITATION_SPOTS: MeditationSpotDef[] = [
+/**
+ * Meditation runs all the time (also offline) beside whatever else you do, so it is paced slower than the skills
+ * that share your one activity: at a third of the first tuning, 99 takes about 50–60 days of meditation (2–3 months
+ * of play) instead of 15–19 (playtest: "Meditation 41 after 2 or 3 days feels fast"). Better spots still open
+ * around when your realm allows them (the realm is the later gate).
+ */
+export const MEDITATION_PACE = 1 / 3;
+
+const SPOTS_AS_TUNED: MeditationSpotDef[] = [
   { id: "quiet_cave", name: "Quiet Cave", glyph: "洞", reqLevel: 1, reqRealm: 0, xpPerSec: 2, density: 1, element: "earth", effects: {}, effectText: "A calm place to begin.", desc: "Your old meditation cave behind the sect." },
   { id: "sect_vein", name: "Sect Spirit Vein", glyph: "脈", reqLevel: 5, reqRealm: 0, reqBuilding: { id: "spirit_vein", level: 2 }, xpPerSec: 2.6, density: 1.12, element: "earth", effects: {}, effectText: "Spirit Gathering Array perks add density", desc: "Sit directly on the dragon vein beneath Cloudpeak. Every Spirit Vein upgrade strengthens its array." },
   { id: "misty_waterfall", name: "Misty Waterfall", glyph: "瀑", reqLevel: 10, reqRealm: 1, xpPerSec: 3.2, density: 1.1, element: "water", effects: { qiMult: 0.05 }, effectText: "+5% idle Qi", desc: "The roar of water drowns out distraction." },
@@ -56,6 +64,8 @@ export const MEDITATION_SPOTS: MeditationSpotDef[] = [
   { id: "pagoda_summit", name: "Nine-Heavens Pagoda Summit", glyph: "塔", reqLevel: 80, reqRealm: 12, xpPerSec: 17, density: 2.08, element: "earth", effects: { qiMult: 0.15 }, masteryMult: 1.5, effectText: "+15% idle Qi · technique mastery 50% faster", desc: "The top floor of a pagoda older than the sects. The old masters left their silence behind." },
   { id: "unwritten_page", name: "The Unwritten Page", glyph: "白", reqLevel: 85, reqRealm: 13, xpPerSec: 18, density: 2.2, element: "all", effects: { qiMult: 0.2, skillXp: 0.15 }, effectText: "+20% idle Qi · +15% all skill XP", desc: "At the edge of the Heavenly Script a blank page waits. Sit on it and write yourself." },
 ];
+export const MEDITATION_SPOTS: MeditationSpotDef[] = SPOTS_AS_TUNED.map((sp) => ({ ...sp, xpPerSec: Math.round(sp.xpPerSec * MEDITATION_PACE * 100) / 100 }));
+
 
 export function getMeditationSpot(id: string | undefined): MeditationSpotDef {
   return MEDITATION_SPOTS.find((s) => s.id === id) ?? MEDITATION_SPOTS[0];

@@ -194,16 +194,14 @@
 
 /* --- Result --- */
 .mg-result { animation: mgBodyIn 420ms cubic-bezier(.16, 1, .3, 1) both; }
-/* The result's mark: the brush glyph, with a calm halo that swells out once and stays as a soft glow on success. */
+/* The result's mark: its seal (stamped, ui/Seal.tsx) over a calm halo that swells out once on success and stays as
+   a soft glow. */
 .mg-mark { position: relative; display: grid; place-items: center; width: 96px; height: 96px; }
-.mg-mark-glyph { position: relative; font-size: 46px; line-height: 1; color: #d9cfc2; opacity: .75; text-shadow: 0 1px 6px rgba(0, 0, 0, .8); }
-.mg-mark.ok .mg-mark-glyph { color: #f6e2a8; opacity: 1; text-shadow: 0 0 14px rgba(246, 214, 140, .55), 0 1px 6px rgba(0, 0, 0, .8); animation: mgMarkIn 700ms ease-out both; }
 .mg-mark-halo { position: absolute; inset: -14px; border-radius: 50%; opacity: 0; }
 .mg-mark.ok .mg-mark-halo {
   background: radial-gradient(closest-side, rgba(246, 214, 140, .28), rgba(150, 240, 200, .16) 55%, transparent 100%);
-  animation: mgMarkHalo 1.8s ease-out both;
+  animation: mgMarkHalo 1.8s ease-out 300ms both;
 }
-@keyframes mgMarkIn { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
 @keyframes mgMarkHalo {
   0% { opacity: 0; transform: scale(.85); }
   40% { opacity: 1; transform: scale(1.04); }
@@ -216,7 +214,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .mg-painting, .mg-body, .mg-result { animation: none; }
-  .mg-mark.ok .mg-mark-glyph, .mg-mark.ok .mg-mark-halo { animation: none; }
+  .mg-mark.ok .mg-mark-halo { animation: none; }
   .mg-mark.ok .mg-mark-halo { opacity: .7; }
   .mg-hold[data-active]::after { animation: none; }
   .mg-tile, .mg-pill, .mg-hold, .mg-pip { transition: none; }

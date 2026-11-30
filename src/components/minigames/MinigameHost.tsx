@@ -124,15 +124,17 @@ export const MinigameHost: React.FC<MinigameHostProps> = ({
             </div>
           ) : (
             <div className="mg-result flex flex-col items-center gap-2.5 text-center">
-              {/* The outcome: its brush glyph in a soft halo that swells once and settles (playtest: a seal with
-                  bursting rings after every round was too much, like the old layer stamp). */}
-              <div
-                role="img"
-                aria-label={result.success ? "Success" : "No bonus"}
-                className={`mg-mark font-seal ${result.success ? "ok" : ""}`}
-              >
+              {/* The outcome's seal, stamped down as the card appears (the same stamp as story moments), over a soft
+                  halo on success (playtest: the old seal with bursting rings and rays was too much). */}
+              <div className={`mg-mark ${result.success ? "ok" : ""}`}>
                 <span aria-hidden="true" className="mg-mark-halo" />
-                <span aria-hidden="true" className="mg-mark-glyph">{result.success ? "成" : "失"}</span>
+                <Seal
+                  glyph={result.success ? "成" : "失"}
+                  tone={result.success ? "vermilion" : "muted"}
+                  size={64}
+                  stamp="moment"
+                  label={result.success ? "Success" : "No bonus"}
+                />
               </div>
               <p
                 className={`mt-2 font-heading text-[24px] drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] ${

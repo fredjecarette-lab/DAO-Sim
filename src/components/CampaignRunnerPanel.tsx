@@ -47,22 +47,22 @@ export const CampaignPrepCard: React.FC<CampaignPrepCardProps> = ({
       tip: "Bring allies, forge gear or temper meridians.",
     },
     {
-      label: "Gear tier",
-      value: `${report.highestGearTier > 0 ? `T${report.highestGearTier}` : "None"} / T${report.spec.minGearTier}`,
+      label: `Gear · T${report.spec.minGearTier}+`,
+      value: `${report.gearPieces}/${report.needPieces} pieces`,
       ok: report.gearOk,
-      tip: "Forge and equip higher-tier gear.",
+      tip: `Wear ${report.needPieces} pieces of tier ${report.spec.minGearTier} or better. Missing: −10% HP, foe +10%.`,
     },
     {
       label: "Technique mastery",
       value: `Lv.${report.masteryLvl} / Lv.${report.spec.minTechMastery}`,
       ok: report.techOk,
-      tip: "Cultivate longer or study manuals.",
+      tip: "Cultivate longer or study manuals. Missing: foe +5%.",
     },
     {
       label: "Supplies",
-      value: `${report.pillsCount}/${report.spec.minPills} pills · ${report.scrollsCount}/${report.spec.minScrolls} scrolls`,
+      value: `${report.pillsCount}/${report.spec.minPills} pills · ${report.scrollsCount}/${report.spec.minScrolls} talismans`,
       ok: report.suppliesOk,
-      tip: "Brew Qi Pills and scribe talismans.",
+      tip: "Brew Qi Pills and scribe talismans. Missing: −15% HP on the march.",
     },
   ];
   const tone = report.unpreparedRisk ? "vermilion" : report.score < 4 ? "gold" : "jade";

@@ -339,7 +339,7 @@ export const HANDBOOK: HandbookChapter[] = [
         heading: "Power",
         paras: [
           "**Renown and Dread standings** (Character › Hero): at 200, 500 and 1,000, a title and a lasting bonus. Renown brings Spirit Stones and Qi (up to +15% and +6%), Dread brings Power and Spirit Stones (up to +15% and +8%).",
-          "Power is your overall strength. It sets your **health in fights** and your **hunting attack and defence**, gates quick patrols, and is compared with the recommended Power of campaigns and groves.",
+          "Power is your overall strength, your party included. It sets your **health in fights** and (without the party, who stay home when you hunt) your **hunting attack and defence**, gates quick patrols, and is compared with the recommended Power of campaigns and groves.",
           "It comes from your realm and layer, acupoints (+15 each), technique, the Training Grounds (+45 per level), equipped gear, your party companions, formal ranks, won domains (+55 each) and many smaller bonuses.",
         ],
       },
@@ -372,6 +372,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "Qi Pills, Shield Talismans and your provision dish are used automatically when health is low.",
           "Duel foes are built for your **whole Power, party included**, so a grove beast or a guardian takes a few rounds even with your companions beside you. A won grove duel shows its **spoils** (stones, materials, any gear) before you claim them.",
           "A realm's campaign opens when **the Chronicle sends you there** (and your Mountain Gate is high enough); the sealed list says which part of the story opens each.",
+          "**Preparing a campaign**: Power, a full kit of gear (that many worn pieces of the realm's tier), technique mastery, and Qi Pills and talismans. Each one you miss costs you on the march (thin armour: −10% health and a stronger foe; unripe technique: a stronger foe; too few supplies: −15% health); ready on all four, the foe wavers before the duel.",
           "**Campaigns** march in two stages before the last duel. Each stage offers a few ways forward: an item or enough Power, a choice that only that realm offers (what the city rumours hint at), and in the first stage **court favours**: spend **Influence** to turn the Son of Destiny's backers. The boss is a real fight for a party near the recommended Power, so what you choose on the march counts.",
         ],
       },
@@ -536,7 +537,7 @@ export const HANDBOOK: HandbookChapter[] = [
       {
         heading: "Bonds",
         items: [
-          "Each companion has **Affection**, **Trust** and **Awe** (and Corruption, Jealousy). Hearts (0–10) sum them up, capped by how far her personal quest has gone.",
+          "Each companion has **Affection**, **Trust** and **Awe** (and Corruption, Jealousy). Hearts (0–10) sum them up, capped by how far her personal quest has gone; the first hearts come quickly, the later ones take longer.",
           "**How companions grow** (her page › Gear): hunting with you in your party earns them XP toward the next level; **Train** or Corrupt (Together tab) gives one level a day; every expedition, Martial Arena session and Companion Manual adds more. Each level brings +28 Power and a stronger Hall Master bonus. Whatever a gift, pastime or training gives shows for a moment under her stats.",
           "**Daily**: one new conversation every 10 hours, two gifts per sect day (loved gifts count most), and one “spend the day” activity.",
           "Bond scenes (milestones) unlock with Affection, Trust and quest progress; the fifth crowns a **formal rank**. They set the pace of a romance: the first kiss and the first night happen in her bond scenes, and talks, Free talk and quiet days with her follow where they have led. Some women are quick to warm and some are a slow burn (her page says which): their first three scenes open a little sooner or later; the first night and the crown ask the same of everyone.",

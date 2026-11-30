@@ -1,4 +1,5 @@
 import { bondEntry } from "../game/bondLadder";
+import { heartsFromBond } from "../game/hearts";
 import { IDLE_NEEDS } from "./companions/idleNeeds";
 import { composeGiftReply } from "./giftReplies";
 import {
@@ -2695,7 +2696,7 @@ export function bondReadiness(companion: Companion, state?: GameState) {
   // 0..10 hearts from weighted Affection + Trust + Awe, capped by how far their tale (personal quest) has
   // gone, so hearts are earned through talks and gifts AND their story.
   const weightedBond = Math.round(companion.affection * 0.58 + companion.trust * 0.28 + companion.awe * 0.14);
-  const rawHearts = Math.max(0, Math.min(10, Math.floor(weightedBond / 9.8)));
+  const rawHearts = heartsFromBond(weightedBond);
   const questHeartCap = questStage <= 0 ? 3 : questStage === 1 ? 5 : questStage === 2 ? 7 : questStage === 3 ? 8 : 10;
   const hearts = state ? Math.min(rawHearts, questHeartCap) : rawHearts;
   const confidantRank = Math.max(1, Math.min(10, hearts === 0 ? 1 : hearts));

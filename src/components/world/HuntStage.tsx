@@ -9,6 +9,7 @@
 // transform and opacity only. Creature art comes from src/art/gemini/creatures/<id>.webp; until
 // it exists, an ink seal stands in.
 
+import { creatureFacesRight } from "../../data/groveCreatures";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { formatNum } from "../../utils/formatNum";
 import type { CombatStyle, MonsterDef } from "../../types/martial";
@@ -944,7 +945,7 @@ export const HuntStage: React.FC<HuntStageProps> = ({
                 <div ref={(el) => void (rig.foeWeaken = el)} className="absolute inset-0" style={{ transformOrigin: "50% 100%" }}>
                   <div className="hs-idle absolute inset-0">
                     {foeArt ? (
-                      <>
+                      <div className="absolute inset-0" style={creatureFacesRight(foeArt) ? { transform: "scaleX(-1)" } : undefined}>
                         {standIn ? (
                           <div className="hs-silhouette absolute inset-0">
                             <div className="hs-silhouette-ink absolute inset-0" style={mask(foeArt)} />
@@ -958,7 +959,7 @@ export const HuntStage: React.FC<HuntStageProps> = ({
                         <div className="absolute inset-0" style={standIn ? { opacity: 0.5 } : undefined}>
                           <div ref={(el) => void (rig.foeWhite = el)} className="hs-tint hs-tint-white" style={mask(foeArt)} />
                         </div>
-                      </>
+                      </div>
                     ) : (
                       <div className="absolute inset-x-0 bottom-0 flex flex-col items-center">
                         <div className="relative">

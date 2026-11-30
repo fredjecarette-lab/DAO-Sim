@@ -2963,6 +2963,12 @@ export function calculateEconomyRates(state: GameState) {
       skillBonuses.keystonePowerMult *
       (1 + lifeBonuses.powerMult + cultivation.powerMult)
   );
+  // Your own Power without the party: the hunt takes one hunting companion (whose perks count on their own), so
+  // hunting attack and defence are built from this, not from the whole party's Power (playtest, Nov 2026: early
+  // creatures fell to one blow because three companions' Power fed your hunting attack).
+  const soloPower = Math.round(
+    playerPower - companionPower * compendiumBonus.powerMult * samsaraPowerMult * skillBonuses.keystonePowerMult * (1 + lifeBonuses.powerMult + cultivation.powerMult)
+  );
   /** Combat health at the start of a battle (Body Tempering raises it). */
   const playerMaxHp = Math.round(playerPower * 2.1 * lifeBonuses.hpMult);
 
@@ -3000,6 +3006,7 @@ export function calculateEconomyRates(state: GameState) {
     tapQi,
     stonesPerSec,
     playerPower,
+    soloPower,
     partySynergy,
     skillBonuses,
     domainBonuses,

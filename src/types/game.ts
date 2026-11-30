@@ -1591,6 +1591,8 @@ export interface CityDef {
 
 export interface CampaignPrepSpec {
   minGearTier: number;
+  /** How many worn pieces (of twelve slots) must be of that tier or better. */
+  minGearPieces?: number;
   minTechMastery: number;
   minPills: number;
   minScrolls: number;

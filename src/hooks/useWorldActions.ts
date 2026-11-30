@@ -7,7 +7,7 @@ import { queueReactions } from "../game/livingTogether";
 import { REALMS, REALM_TARGETS, TRAINING_MISSIONS, calculateEconomyRates, computeRomanceStage } from "../data/gameData";
 import { findDuelTarget, huntCompanion, recordBossVictory } from "../game/martialEngine";
 import { FORGE_RECIPES, RESOURCES, createGearInstance, getIdleSkillLevel } from "../data/craftingData";
-import { CITIES, MAX_ACTIVE_OUTPOSTS, REALM_OUTPOSTS, evaluateCampaignPrep, getLocationDisplayName } from "../data/worldData";
+import { CITIES, MAX_ACTIVE_OUTPOSTS, REALM_OUTPOSTS, campaignMarchStart, evaluateCampaignPrep, getLocationDisplayName } from "../data/worldData";
 import { CropKey, MerchantStockItem, PillKey, ResourceKey, ScrollKey } from "../types/game";
 import { sound } from "../utils/sound";
 import { canPay, payCost } from "../data/sectBuildings";
@@ -220,11 +220,13 @@ export function useWorldActions(
       if (prev.conqueredRealms.includes(realmId) && prev.patrolDays?.[realmId] === prev.day) return prev;
       const rates = calculateEconomyRates(prev);
       const report = evaluateCampaignPrep(prev, target, rates.playerPower);
-      const stageLog: string[] = report.unpreparedRisk
-        ? [
-            "Ambush on the road! Marching underprepared, your vanguard arrives bruised and the foe emboldened (−25% HP, foe +15%).",
-          ]
-        : [`Expedition marched into ${target.name} (${report.ratingLabel}).`];
+      const march = campaignMarchStart(report);
+      const stageLog: string[] = [
+        ...(report.unpreparedRisk
+          ? ["Ambush on the road! Marching underprepared, your vanguard arrives bruised and the foe emboldened."]
+          : [`Expedition marched into ${target.name} (${report.ratingLabel}).`]),
+        ...march.notes,
+      ];
       return {
         ...prev,
         activeCampaign: {
@@ -232,9 +234,9 @@ export function useWorldActions(
           stageIndex: 0,
           preparedScore: report.score,
           unpreparedPenalty: report.unpreparedRisk,
-          heroHpPct: report.unpreparedRisk ? 75 : 100,
+          heroHpPct: march.heroHpPct,
           heroAtkBuffPct: 0,
-          bossWeakenPct: report.unpreparedRisk ? -15 : 0,
+          bossWeakenPct: march.bossWeakenPct,
           bonusStones: 0,
           stageLog,
         },

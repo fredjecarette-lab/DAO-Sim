@@ -16,3 +16,14 @@ export function groveCreatureArt(groveId: string): string | undefined {
   const id = GROVE_CREATURE[groveId];
   return id ? artFor("creatures", id) : undefined;
 }
+
+/** Paintings that face right. An enemy stands on the right and should face left, toward you, so these are mirrored
+ *  wherever they fight (playtest: “the troll in the second grove is facing right”). The rest face left. */
+const FACES_RIGHT = ["coldiron_caverns_frost_golem", "abyss_underways_silk_crawler"];
+let facesRightUrls: Set<string> | null = null;
+/** Does this creature picture face away from the hero? (by its art URL) */
+export function creatureFacesRight(src: string | undefined): boolean {
+  if (!src) return false;
+  facesRightUrls ??= new Set(FACES_RIGHT.map((id) => artFor("creatures", id)).filter((x): x is string => !!x));
+  return facesRightUrls.has(src);
+}

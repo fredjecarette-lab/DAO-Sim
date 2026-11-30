@@ -213,14 +213,14 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
     const id = window.setInterval(() => setNow((n) => n + 1), 1000);
     return () => window.clearInterval(id);
   }, [secluded]);
-  // Layer-up seal stamp (small, automatic).
+  // A layer reached: a calm shine around the ring (playtest: a seal stamp for every layer was too much).
   const key = layerKey(realmIndex, qi);
   const prevKey = useRef(key);
   const [stamp, setStamp] = useState<{ id: number; text: string } | null>(null);
   useEffect(() => {
     if (key > prevKey.current && Math.floor(key / 10) === Math.floor(prevKey.current / 10)) {
       setStamp({ id: key, text: layerLabel(key % 10) });
-      const t = window.setTimeout(() => setStamp(null), 1900);
+      const t = window.setTimeout(() => setStamp(null), 2400);
       prevKey.current = key;
       return () => window.clearTimeout(t);
     }
@@ -428,8 +428,8 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                   <div className="relative" data-tutorial="layer-ring">
                     <LayerRing layer={lp.layer} frac={lp.frac} peakFull={lp.peakFull} size={104} />
                     {stamp && (
-                      <span key={stamp.id} className="pointer-events-none absolute inset-0 grid place-items-center">
-                        <Seal glyph="層" tone="vermilion" size={44} stamp="moment" label={`Reached ${stamp.text}`} />
+                      <span key={stamp.id} className="layer-shine" role="status">
+                        <span className="sr-only">Reached {stamp.text}</span>
                       </span>
                     )}
                   </div>

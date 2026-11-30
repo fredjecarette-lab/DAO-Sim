@@ -582,8 +582,9 @@ export function bossDuelDef(zi: number): SecretGroveDef | null {
     tierLabel: `Guardian · Lv ${s.level}`,
     enemyName: zone.boss.name,
     recommendedPower: Math.round(T.refPower[zi] * T.bossPower * f),
-    enemyMaxHp: Math.round(s.hp * f),
-    enemyAtk: Math.round(s.atk * f),
+    // A duel is harder than meeting the guardian on the hunt (duelHpOfRec, duelAtkOfRec).
+    enemyMaxHp: Math.round(Math.max(s.hp * f, T.refPower[zi] * T.bossPower * f * T.duelHpOfRec)),
+    enemyAtk: Math.round(Math.max(s.atk * f, T.refPower[zi] * T.bossPower * f * T.duelAtkOfRec)),
     minGateLevel: 0,
     rewardStones: Math.round(T.refPower[zi] * 0.6),
     drops: zone.boss.drops.filter((d) => d.key !== "stones" && RESOURCES[d.key as ResourceKey]) as SecretGroveDef["drops"],

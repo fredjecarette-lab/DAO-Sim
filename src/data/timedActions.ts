@@ -152,6 +152,21 @@ export function buildDurationMs(nextLevel: number, tutorialActive = false): numb
  * How much an assigned Hall Master shortens construction (×duration). A good fit asked politely
  * saves about a quarter; ordering them works harder still. One formula for the preview and the job.
  */
+/**
+ * A hall rebuilt without a Hall Master (once companions have joined) takes this much longer. It used to be
+ * impossible, which blocked most halls while the sect had fewer companions than halls (playtest save: six
+ * companions, six halls stuck at Lv.1 and 119,000 stones with nothing to spend them on).
+ */
+export const UNMASTERED_BUILD_FACTOR = 1.4;
+
+/** Build time factor for a hall: its master's fit, or the unmastered penalty once companions have joined. */
+export function hallBuildFactor(state: GameState, buildingId: string, fitTier: "S" | "A" | "B" | null | undefined): number {
+  const master = state.buildingMasters?.[buildingId];
+  if (master?.companionId) return overseerBuildFactor(fitTier, master.mode);
+  const hasCompanions = state.companions.some((c) => c.recruited && !c.staysInDomain);
+  return hasCompanions && state.tutorial?.status !== "active" ? UNMASTERED_BUILD_FACTOR : 1;
+}
+
 export function overseerBuildFactor(fitTier: "S" | "A" | "B" | null | undefined, mode: string | undefined): number {
   const base = fitTier === "S" ? 0.7 : fitTier === "A" ? 0.78 : fitTier === "B" ? 0.88 : 1;
   return fitTier && mode === "ordered" ? base - 0.06 : base;

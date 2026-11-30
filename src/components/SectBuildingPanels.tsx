@@ -24,7 +24,7 @@ import {
   JobStation,
   TimedJob,
   buildDurationMs,
-  overseerBuildFactor,
+  hallBuildFactor,
   formatDuration,
   stationDurationMs,
 } from "../data/timedActions";
@@ -101,15 +101,15 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
       ? getCompanionHallFit(assignedCompanion, buildingId, assignedMasterSlot.mode, Math.max(1, level))
       : null;
 
-  const needsMasterToRestore =
-    recruitedCompanions.length > 0 && game.tutorial.status !== "active" && !assignedCompanion;
+  // No Hall Master (once companions have joined): the work still goes ahead, only slower (hallBuildFactor).
+  const unmastered = recruitedCompanions.length > 0 && game.tutorial.status !== "active" && !assignedCompanion;
 
   const rawDuration = buildDurationMs(level + 1, game.tutorial?.status === "active");
-  const effectiveDuration = Math.max(4_000, Math.round(rawDuration * overseerBuildFactor(assignedFit?.tier, assignedMasterSlot?.mode)));
+  const effectiveDuration = Math.max(4_000, Math.round(rawDuration * hallBuildFactor(game, buildingId, assignedFit?.tier)));
 
   const stages = getAllBuildingStages(buildingId);
   const currentStageIndex = getBuildingStageIndex(level);
-  const canUpgrade = !isMax && !busy && affordable && !needsMasterToRestore;
+  const canUpgrade = !isMax && !busy && affordable;
 
   return (
     <div className="space-y-4">
@@ -146,6 +146,9 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
                       (−{Math.round((1 - effectiveDuration / rawDuration) * 100)}%)
                     </span>
                   )}
+                  {effectiveDuration > rawDuration && (
+                    <span className="ml-1 font-semibold text-vermilion">(+{Math.round((effectiveDuration / rawDuration - 1) * 100)}%, no Hall Master)</span>
+                  )}
                 </span>
               }
             >
@@ -155,12 +158,7 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
           </>
         )}
 
-        {isMax ? null : needsMasterToRestore && !buildingThis && onChooseMaster ? (
-          // Once companions have joined, a hall is only rebuilt under a Hall Master: choose one right here.
-          <Button variant="primary" block className="mt-3" onClick={onChooseMaster} data-tutorial={`upgrade-${buildingId}`}>
-            Choose a Hall Master ›
-          </Button>
-        ) : (
+        {isMax ? null : (
           <Button
             variant={canUpgrade ? "gold" : "ghost"}
             fx={canUpgrade ? "shimmer" : undefined}
@@ -171,20 +169,22 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
             onClick={() => onUpgrade(buildingId)}
             icon={canUpgrade ? <InkIcon name="sect" size={18} /> : undefined}
           >
-            {isMax
-              ? "Fully restored"
-              : buildingThis
+            {buildingThis
               ? "Restoring…"
               : busy
               ? "Another hall is being restored"
-              : needsMasterToRestore
-              ? "Needs a Hall Master"
               : !affordable
               ? "Not enough materials"
               : level === 0
               ? "Restore to Lv.1"
               : `Upgrade to Lv.${level + 1}`}
           </Button>
+        )}
+        {/* A Hall Master is a bonus, not a gate: the work goes faster under a companion's eye. */}
+        {!isMax && unmastered && onChooseMaster && (
+          <button type="button" onClick={onChooseMaster} className="pressable mt-1.5 block min-h-[36px] w-full text-center text-[12.5px] font-semibold text-vermilion">
+            Choose a Hall Master: the work goes faster ›
+          </button>
         )}
         {!isMax && !affordable && (
           <p className="mt-2 text-[11.5px] leading-snug text-ink-3">

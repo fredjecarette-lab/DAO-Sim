@@ -18,6 +18,7 @@ import type { GameState, JumpTarget } from "../../types/game";
 import { ENDING_FLAGS } from "../../game/consequences";
 import { canPay, getBuildingUpgradeCost } from "../../data/sectBuildings";
 import { getJob } from "../../data/timedActions";
+import { plotOpen } from "../../data/garden";
 
 export type NextStepAction =
   | { kind: "jump"; tab: JumpTarget; sub?: string }
@@ -73,6 +74,7 @@ function storyRoute(type: string): NextStepAction {
   if (type === "building") return to("sect", "city");
   if (type === "recruited") return to("sect", "gate");
   if (type === "conquered" || type === "power") return to("expeditions", "raids");
+  if (type === "groves") return to("expeditions", "groves");
   if (type === "brewed") return to("sect", "alchemy");
   if (type === "forged") return to("sect", "forge");
   if (type === "harvested") return to("sect", "farm");
@@ -81,15 +83,14 @@ function storyRoute(type: string): NextStepAction {
 }
 
 /** Why a hall can't start its next level now, or null when it can. */
-export function buildBlocker(game: GameState, id: string): "max" | "busy" | "master" | "cost" | null {
+export function buildBlocker(game: GameState, id: string): "max" | "busy" | "cost" | null {
   const def = BUILDINGS.find((b) => b.id === id);
   if (!def) return "max";
   const lvl = game.buildings[id] ?? 0;
   if (lvl >= def.maxLevel) return "max";
   if (getJob(game, "build")) return "busy";
   if (!canPay(game, getBuildingUpgradeCost(id, lvl))) return "cost";
-  const hasCompanions = game.companions.some((c) => c.recruited && !c.staysInDomain);
-  if (hasCompanions && game.tutorial.status !== "active" && !game.buildingMasters?.[id]?.companionId) return "master";
+  // A Hall Master speeds the work but is no longer required (timedActions.ts hallBuildFactor).
   return null;
 }
 
@@ -169,6 +170,20 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       action: { kind: "jump", tab: "cultivate", sub: "path" },
     });
   }
+  // Your one activity slot sitting empty (playtest save: nothing gathered, hunted or brewed at the time it was
+  // saved). It runs even while you are away, so an empty slot is the most time lost.
+  if (!game.activeTask && !game.cultivation?.seclusion && game.tutorial?.status !== "active") {
+    const best = (["mining", "logging", "foraging", "fishing", "hunting"] as const).reduce((a, b) => ((game.skillXp[b] ?? 0) > (game.skillXp[a] ?? 0) ? b : a));
+    out.push({
+      id: "idle_hands",
+      glyph: "閒",
+      tone: "jade",
+      title: "Your hands are idle",
+      sub: "Gather or hunt: it keeps going while you are away",
+      cta: "Go",
+      action: { kind: "jump", tab: "sect", sub: `gather:${best}` },
+    });
+  }
   const visitors = game.companions.filter(
     (c) => getCompanionArrivalInfo(c, game.buildings, game.realmIndex, game.realmStatus, game.gateArrivals ?? {}).arrived
   ).length;
@@ -234,6 +249,19 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       action: { kind: "jump", tab: "sect", sub: "farm" },
     });
   }
+  // Open garden plots with nothing growing (and no mandate tending them).
+  const fallow = game.plots.filter((p, i) => plotOpen(i, game.buildings.herb_terrace ?? 0) && !p.crop).length;
+  if (fallow > 0 && !(game.gardenMandate?.seeds?.length ?? 0)) {
+    out.push({
+      id: "fallow",
+      glyph: "田",
+      tone: "jade",
+      title: fallow > 1 ? `${fallow} garden plots lie fallow` : "A garden plot lies fallow",
+      sub: "Plant seeds on the Herb Terrace",
+      cta: "Plant",
+      action: { kind: "jump", tab: "sect", sub: "farm" },
+    });
+  }
   const mandates = game.dailyQuests.filter((q) => !q.claimed && q.progress >= q.target).length;
   if (mandates > 0) {
     out.push({
@@ -288,7 +316,10 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
   // A build only when it can really start: paid for in full, the builders free, and a Hall Master named
   // once you have companions (review: the slip pushed builds it couldn't start, above the story).
   const startable = BUILDINGS.find((b) => buildBlocker(game, b.id) === null);
-  const needsMaster = !startable && BUILDINGS.find((b) => buildBlocker(game, b.id) === "master");
+  // A hall without a master while a companion has no post: worth naming one (the work goes faster).
+  const posted = new Set(Object.values(game.buildingMasters ?? {}).map((m) => m?.companionId));
+  const freeHand = game.companions.some((c) => c.recruited && !c.staysInDomain && !posted.has(c.id));
+  const needsMaster = !startable && freeHand && BUILDINGS.find((b) => (game.buildings[b.id] ?? 0) < b.maxLevel && !game.buildingMasters?.[b.id]?.companionId);
   if (startable) {
     const lvl = game.buildings[startable.id] ?? 0;
     out.push({
@@ -306,7 +337,7 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       glyph: "師",
       tone: "gold",
       title: `Name a Hall Master for ${needsMaster.name}`,
-      sub: "Halls are rebuilt under a companion's eye",
+      sub: "Halls rise faster under a companion's eye",
       cta: "Go",
       action: { kind: "jump", tab: "sect", sub: "city" },
     });

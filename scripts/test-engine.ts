@@ -104,6 +104,7 @@ import { SKILL_DEFS } from "../src/data/skills/skillDefs";
 import { createGearInstance, getEffectiveGearStats, RESOURCES as ALL_RESOURCES } from "../src/data/craftingData";
 import { TOOLS as ALL_TOOLS } from "../src/data/skills/tools";
 import { acquisitionsBetween } from "../src/game/acquisitions";
+import { hallBuildFactor, UNMASTERED_BUILD_FACTOR } from "../src/data/timedActions";
 import { passesGate } from "../src/game/storyGate";
 import { storyBringsIn, storyIntroOf } from "../src/data/storyIntro";
 import { DISHES as ALL_DISHES } from "../src/data/skills/recipes";
@@ -1309,21 +1310,23 @@ test("an Immortal piece is a masterwork with a stable name and lore; legendaries
   assert.equal(asMasterwork({ ...createGearInstance(leg, "Legendary"), rarity: "Immortal" }).masterLore, undefined);
 });
 
-test("the next-step card only offers builds that can start, below the story", () => {
+test("a hall rebuilds without a Hall Master, only slower; the next-step card offers it below the story", () => {
   const s = fresh();
   s.tutorial = { ...s.tutorial, status: "done" };
   s.stones = 1e9;
   s.resources = Object.fromEntries(Object.keys(s.resources).map((k) => [k, 1e6])) as typeof s.resources;
   s.herbs = Object.fromEntries(Object.keys(s.herbs).map((k) => [k, 1e6])) as typeof s.herbs;
   s.companions = s.companions.map((c) => (c.id === "linyue" ? { ...c, recruited: true } : c));
-  const ids = getNextSteps(s).map((x) => x.id);
-  assert.ok(!ids.includes("build"), "no build offered without a Hall Master");
-  assert.ok(ids.includes("hall_master"), "it asks for a Hall Master instead");
-  if (ids.includes("story")) assert.ok(ids.indexOf("story") < ids.indexOf("hall_master"));
   const b = BUILDINGS[0];
-  s.buildingMasters = { ...(s.buildingMasters ?? {}), [b.id]: { companionId: "linyue", mode: "asked" } } as typeof s.buildingMasters;
+  // No master: it can start (playtest save: six halls stuck at Lv.1 with 119,000 stones), at the unmastered pace.
   assert.equal(buildBlocker(s, b.id), null);
-  assert.ok(getNextSteps(s).some((x) => x.id === "build"));
+  assert.equal(hallBuildFactor(s, b.id, null), UNMASTERED_BUILD_FACTOR);
+  const ids = getNextSteps(s).map((x) => x.id);
+  assert.ok(ids.includes("build"), "a build is offered without a Hall Master");
+  if (ids.includes("story")) assert.ok(ids.indexOf("story") < ids.indexOf("build"));
+  // A master who fits makes it faster than the plain pace.
+  s.buildingMasters = { ...(s.buildingMasters ?? {}), [b.id]: { companionId: "linyue", mode: "asked" } } as typeof s.buildingMasters;
+  assert.ok(hallBuildFactor(s, b.id, "S") < 1);
 });
 
 test("Dao Marks: the story and a first ending count, and later Marks give less", () => {

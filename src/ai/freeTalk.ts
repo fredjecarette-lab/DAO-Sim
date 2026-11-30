@@ -9,6 +9,7 @@
 // The app calls Gemini straight from the device with the player's own API key (Settings ›
 // Free talk); on the web dev server without a key it falls back to /api/companion/freetalk.
 
+import { heartsFromBond } from "../game/hearts";
 import type { ChatMessage, Companion, DialogueTone, GameState } from "../types/game";
 import { resolveConversationMoodIllustration } from "../data/companionIllustrations";
 import { PERSONA_GUIDES } from "./personas";
@@ -86,7 +87,7 @@ export function romanceLevel(c: Companion, state: GameState): RomanceLevel {
   const questStage = state.companionQuests?.[c.id] ?? 0;
   const weighted = Math.round(c.affection * 0.58 + c.trust * 0.28 + c.awe * 0.14);
   const cap = questStage <= 0 ? 3 : questStage === 1 ? 5 : questStage === 2 ? 7 : questStage === 3 ? 8 : 10;
-  const hearts = Math.min(Math.max(0, Math.min(10, Math.floor(weighted / 9.8))), cap);
+  const hearts = Math.min(heartsFromBond(weighted), cap);
   const kissed = bondSceneDone(c, "kiss");
   if (kissed && bondSceneDone(c, "night")) return "night";
   if (kissed) return "kiss";

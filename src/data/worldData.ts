@@ -595,21 +595,28 @@ export const CITIES: CityDef[] = BASE_CITIES.map((c) => ({
   merchantStock: [...c.merchantStock, ...(LIFE_MERCHANT_WARES[c.id] ?? [])],
 }));
 
+// What each campaign asks of you before the march (playtest, Nov 2026: “campaigns need proper attention to gear, not
+// just easy peasy”: one T1 piece anywhere, mastery Lv.1 and one pill used to pass). Gear: that many worn pieces of
+// the tier you wear arriving at its realm (a hunting ground's line is tier zone + 1); mastery and supplies rise with
+// it. Each check you miss costs you on the march (campaignMarchStart).
 export const REALM_CAMPAIGN_PREP: Record<string, CampaignPrepSpec> = {
-  azure_mist_valley: { minGearTier: 1, minTechMastery: 1, minPills: 1, minScrolls: 0 },
-  crimson_lotus_gorge: { minGearTier: 1, minTechMastery: 2, minPills: 2, minScrolls: 1 },
-  jade_merchant_city: { minGearTier: 2, minTechMastery: 2, minPills: 2, minScrolls: 1 },
-  emerald_bamboo_sanctuary: { minGearTier: 2, minTechMastery: 3, minPills: 2, minScrolls: 1 },
-  frostveil_domain: { minGearTier: 3, minTechMastery: 3, minPills: 3, minScrolls: 2 },
-  ashen_blade_wastes: { minGearTier: 3, minTechMastery: 4, minPills: 3, minScrolls: 2 },
-  velvet_abyss_citadel: { minGearTier: 4, minTechMastery: 4, minPills: 3, minScrolls: 2 },
-  immortal_citadel: { minGearTier: 4, minTechMastery: 5, minPills: 4, minScrolls: 2 },
-  starfall_celestial_court: { minGearTier: 5, minTechMastery: 5, minPills: 4, minScrolls: 3 },
-  crimson_eclipse_abyss: { minGearTier: 5, minTechMastery: 6, minPills: 5, minScrolls: 3 },
+  azure_mist_valley: { minGearTier: 1, minGearPieces: 5, minTechMastery: 3, minPills: 3, minScrolls: 1 },
+  crimson_lotus_gorge: { minGearTier: 3, minGearPieces: 6, minTechMastery: 4, minPills: 4, minScrolls: 2 },
+  jade_merchant_city: { minGearTier: 4, minGearPieces: 7, minTechMastery: 5, minPills: 5, minScrolls: 2 },
+  emerald_bamboo_sanctuary: { minGearTier: 4, minGearPieces: 7, minTechMastery: 5, minPills: 5, minScrolls: 2 },
+  frostveil_domain: { minGearTier: 5, minGearPieces: 8, minTechMastery: 6, minPills: 6, minScrolls: 3 },
+  ashen_blade_wastes: { minGearTier: 6, minGearPieces: 8, minTechMastery: 7, minPills: 6, minScrolls: 3 },
+  velvet_abyss_citadel: { minGearTier: 7, minGearPieces: 9, minTechMastery: 8, minPills: 7, minScrolls: 4 },
+  immortal_citadel: { minGearTier: 8, minGearPieces: 9, minTechMastery: 8, minPills: 8, minScrolls: 4 },
+  starfall_celestial_court: { minGearTier: 9, minGearPieces: 10, minTechMastery: 9, minPills: 9, minScrolls: 5 },
+  crimson_eclipse_abyss: { minGearTier: 10, minGearPieces: 10, minTechMastery: 10, minPills: 10, minScrolls: 5 },
 };
 
 export interface CampaignPrepReport {
   spec: CampaignPrepSpec;
+  /** Worn pieces of the needed tier, and how many are needed. */
+  gearPieces: number;
+  needPieces: number;
   powerOk: boolean;
   gearOk: boolean;
   techOk: boolean;
@@ -635,12 +642,14 @@ export function evaluateCampaignPrep(
     minPills: 1,
     minScrolls: 0,
   };
-  const equippedTiers = (["weapon", "armor", "treasure"] as EquipSlot[]).map((slot) => {
-    const uid = game.protagonistGear?.[slot];
+  // Every worn piece counts (all twelve slots): a full kit, not one good sword.
+  const equippedTiers = Object.values(game.protagonistGear ?? {}).map((uid) => {
     const item = uid ? game.inventoryGear.find((g) => g.uid === uid) : null;
     return item?.tier ?? 0;
   });
   const highestGearTier = Math.max(0, ...equippedTiers);
+  const gearPieces = equippedTiers.filter((t) => t >= spec.minGearTier).length;
+  const needPieces = spec.minGearPieces ?? 1;
   const masteryLvl = getTechniqueMasteryLevel(
     game.techniqueMastery?.[game.activeTechniqueId] ?? 0
   );
@@ -651,10 +660,8 @@ export function evaluateCampaignPrep(
     (game.scrolls?.bloodSeal ?? 0);
 
   const powerOk = playerPower >= target.recommendedPower;
-  const gearOk = highestGearTier >= spec.minGearTier;
-  const techOk =
-    masteryLvl >= spec.minTechMastery ||
-    (spec.minTechMastery <= 2 && game.activeTechniqueId !== "basic_breath");
+  const gearOk = gearPieces >= needPieces;
+  const techOk = masteryLvl >= spec.minTechMastery;
   const suppliesOk = pillsCount >= spec.minPills && scrollsCount >= spec.minScrolls;
 
   const score =
@@ -671,8 +678,8 @@ export function evaluateCampaignPrep(
   const riskWarning = unpreparedRisk
     ? "Critical gaps in gear, power, or supplies! Marching now risks an opening Ambush (-25% starting HP & +15% Enemy Boss Power)."
     : score < 4
-    ? "Minor preparation gaps remain, though your vanguard can handle the frontier."
-    : "Your blades, pills, talismans, and technique are battle-ready.";
+    ? "Gaps remain: each one costs you on the march (see each line)."
+    : "Your blades, pills, talismans and technique are battle-ready: the foe's scouts report it, and he wavers.";
 
   return {
     spec,
@@ -683,6 +690,8 @@ export function evaluateCampaignPrep(
     score,
     unpreparedRisk,
     highestGearTier,
+    gearPieces,
+    needPieces,
     masteryLvl,
     pillsCount,
     scrollsCount,
@@ -1375,4 +1384,42 @@ export function getLocationDisplayName(locationId: string): string {
   const realm = REALM_TARGETS.find((r) => r.id === locationId);
   if (realm) return realm.name;
   return "Cloudpeak Sect (Home)";
+}
+
+/** What the march costs or gives, from the preparation report: each missed check weakens you before the duel, and
+ *  being ready for everything shakes the foe. An ambush (most checks missed) hits on top. */
+export const CAMPAIGN_PREP_EFFECT = {
+  gearMiss: { hp: -10, boss: -10 },
+  techMiss: { hp: 0, boss: -5 },
+  suppliesMiss: { hp: -15, boss: 0 },
+  allReady: { hp: 0, boss: 6 },
+  ambush: { hp: -25, boss: -15 },
+};
+export function campaignMarchStart(r: CampaignPrepReport): { heroHpPct: number; bossWeakenPct: number; notes: string[] } {
+  const E = CAMPAIGN_PREP_EFFECT;
+  let hp = 100;
+  let boss = 0;
+  const notes: string[] = [];
+  if (!r.gearOk) {
+    hp += E.gearMiss.hp;
+    boss += E.gearMiss.boss;
+    notes.push("Thin armour: the squad takes wounds on the road and the foe presses harder.");
+  }
+  if (!r.techOk) {
+    boss += E.techMiss.boss;
+    notes.push("Your technique is unripe: the foe reads your forms.");
+  }
+  if (!r.suppliesOk) {
+    hp += E.suppliesMiss.hp;
+    notes.push("Too few pills and talismans: wounds go untreated on the march.");
+  }
+  if (r.score >= 4) {
+    boss += E.allReady.boss;
+    notes.push("Fully prepared: the foe's scouts report your strength and he wavers.");
+  }
+  if (r.unpreparedRisk) {
+    hp += E.ambush.hp;
+    boss += E.ambush.boss;
+  }
+  return { heroHpPct: Math.max(35, hp), bossWeakenPct: Math.max(-20, Math.min(40, boss)), notes };
 }

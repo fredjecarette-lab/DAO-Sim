@@ -21,6 +21,7 @@ import { WARDROBE_OUTFITS } from "../src/data/wardrobe";
 import { admitGateVisitors, admitStoryCompanions, eligibleJointScenes, getCompanionArrivalInfo } from "../src/data/companionsRoster";
 import { CHAPTER_RECALLS, MAIN_STORY_CHAPTERS } from "../src/data/mainStory";
 import { DISPATCH_TEMPLATES } from "../src/data/storyQuests";
+import { campaignMarchStart, evaluateCampaignPrep } from "../src/data/worldData";
 import { NAME_VARIABLE_ROOTS } from "../src/data/nameVariables";
 import { COMPANION_ART_SETS, COMPANION_LINGERIE, LINGERIE_POSE_INDEX, lingeriePortraits, resolveConversationMoodIllustration } from "../src/data/companionIllustrations";
 import { existsSync, readFileSync } from "node:fs";
@@ -218,6 +219,27 @@ test("a roster quote never brings in a companion you haven't met, even by an epi
       assert.ok(!t || !blocked.has(t), `${id}: “${t?.slice(0, 40)}” shown before its people joined`);
     }
   }
+});
+
+test("campaign preparation counts: a full kit and supplies, each gap costs on the march", () => {
+  const base = defaultState();
+  const target = REALM_TARGETS[0];
+  const bare = evaluateCampaignPrep({ ...base, pills: { ...base.pills, qiPill: 0 } }, target, 10);
+  assert.ok(!bare.gearOk && !bare.suppliesOk && !bare.techOk, "a bare cultivator passes nothing");
+  const marchBare = campaignMarchStart(bare);
+  // Three pieces are not a kit.
+  const recipes = FORGE_RECIPES.filter((r) => r.tier === 1 && !r.legendary && r.slot);
+  const bySlot = new Map<string, (typeof recipes)[number]>();
+  for (const r of recipes) if (!bySlot.has(r.slot)) bySlot.set(r.slot, r);
+  const kit = (n: number) => {
+    const inv = [...bySlot.values()].slice(0, n).map((r) => createGearInstance(r, "Spirit"));
+    return { ...base, inventoryGear: inv, protagonistGear: Object.fromEntries(inv.map((g) => [g.slot, g.uid])) } as typeof base;
+  };
+  assert.ok(!evaluateCampaignPrep(kit(3), target, 10).gearOk, "three pieces passed the gear check");
+  const ready = evaluateCampaignPrep({ ...kit(6), pills: { ...base.pills, qiPill: 9 }, scrolls: { ...base.scrolls, shieldTalisman: 3 } }, target, 10);
+  assert.ok(ready.gearOk && ready.suppliesOk, JSON.stringify({ g: ready.gearPieces, n: ready.needPieces }));
+  const marchReady = campaignMarchStart(ready);
+  assert.ok(marchReady.heroHpPct > marchBare.heroHpPct && marchReady.bossWeakenPct > marchBare.bossWeakenPct, "preparing changed nothing");
 });
 
 test("an empty or very old save loads without crashing", () => {
@@ -502,7 +524,7 @@ test("living together: one activity a day, first kiss then vignettes, reactions 
   try {
     const t0 = new Date(2026, 5, 1, 10).getTime();
     let s: GameState = { ...fresh(), storyChapterIndex: 4, companionQuests: { linyue: 4 } };
-    s = { ...s, companions: s.companions.map((c) => (c.id === "linyue" ? { ...c, recruited: true, affection: 80, trust: 70, completedMilestones: ["linyue_m1", "linyue_m2", "linyue_m3", "linyue_m4"] } : c)) };
+    s = { ...s, companions: s.companions.map((c) => (c.id === "linyue" ? { ...c, recruited: true, affection: 90, trust: 80, completedMilestones: ["linyue_m1", "linyue_m2", "linyue_m3", "linyue_m4"] } : c)) };
     const aff = () => s.companions.find((c) => c.id === "linyue")!.affection;
     const a0 = aff();
     s = spendTime(s, "linyue", "tea", 1, t0);

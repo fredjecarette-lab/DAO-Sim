@@ -4,6 +4,7 @@
 // returns the response body. Moved here from server.ts so both run exactly the same prompts.
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
+import { heartsFromBond } from "../game/hearts";
 import { Type } from "@google/genai";
 import { PERSONA_GUIDES } from "./personas";
 
@@ -118,7 +119,7 @@ The player selected a guided prebaked option.
       const rawTrust = Number(companion.trust ?? 0);
       const rawAwe = Number(companion.awe ?? 0);
       const weightedBond = Math.round(rawAff * 0.58 + rawTrust * 0.28 + rawAwe * 0.14);
-      const rawHearts = Math.max(0, Math.min(10, Math.floor(weightedBond / 9.8)));
+      const rawHearts = heartsFromBond(weightedBond);
       const questHeartCap =
         questStage <= 0 ? 3 : questStage === 1 ? 5 : questStage === 2 ? 7 : questStage === 3 ? 8 : 10;
       const hearts = Math.min(rawHearts, questHeartCap);

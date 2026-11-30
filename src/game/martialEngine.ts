@@ -247,7 +247,8 @@ export function huntProfile(state: GameState, rates = calculateEconomyRates(stat
     }
     if (n >= 6) zoneBonus[Number(line)] = { dmg: SET_BONUS[2].zoneDamage, spoils: SET_BONUS[2].zoneSpoils };
   }
-  const power = rates.playerPower;
+  // Your own Power (the party stays home; the hunting companion's perks add below).
+  const power = rates.soloPower ?? rates.playerPower;
   // Timed dishes, pills and talismans that sharpen you for the hunt.
   const life = collectLifeBonuses(state);
   // The companion beside you (one at most): add up their two effects.
@@ -268,7 +269,9 @@ export function huntProfile(state: GameState, rates = calculateEconomyRates(stat
     (1 + attackPct + life.huntAttack) *
     (1 + cp.strike + cp.style);
   const def = (power * T.defensePerPower + gear.defense) * (1 + (ironLevel - 1) * T.defensePerIronLevel) * (1 + defensePct + life.huntDefense);
-  const maxHp = Math.round((rates.playerMaxHp + gear.hp) * (1 + (ironLevel - 1) * T.hpPerIronLevel) * (1 + hpPct + life.huntHp));
+  // Health from your own Power too (playerMaxHp counts the party).
+  const ownHp = rates.playerMaxHp * (power / Math.max(1, rates.playerPower));
+  const maxHp = Math.round((ownHp + gear.hp) * (1 + (ironLevel - 1) * T.hpPerIronLevel) * (1 + hpPct + life.huntHp));
   return {
     style,
     styleLevel,

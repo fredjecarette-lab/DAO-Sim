@@ -1,4 +1,5 @@
 import { StrikeFx, strikeAnimClass } from "./world/StrikeFx";
+import { creatureFacesRight } from "../data/groveCreatures";
 import type { CombatStyle } from "../types/martial";
 import React from "react";
 import inkMountains from "../art/ink-mountains.webp";
@@ -561,10 +562,11 @@ export const CombatArenaStage: React.FC<CombatArenaStageProps> = ({
                   <div className={combat.enemyTelegraph && combat.outcome === "ongoing" ? "anim-telegraph-pulse drop-shadow-[0_0_8px_rgba(158,36,51,0.6)]" : undefined}>
                     {enemyArt.silhouette ? (
                       <div className="hs-silhouette relative" style={{ width: 96, height: 92 }}>
-                        <div className="hs-silhouette-ink absolute inset-0" style={{ WebkitMaskImage: `url(${enemyArt.src})`, maskImage: `url(${enemyArt.src})` }} />
+                        <div className="hs-silhouette-ink absolute inset-0" style={{ WebkitMaskImage: `url(${enemyArt.src})`, maskImage: `url(${enemyArt.src})`, transform: creatureFacesRight(enemyArt.src) ? "scaleX(-1)" : undefined }} />
                       </div>
                     ) : (
-                      <Cutout src={enemyArt.src} w={96} h={92} />
+                      // A painting that faces right is mirrored, so the foe faces you (groveCreatures.ts).
+                      <Cutout src={enemyArt.src} w={96} h={92} className={creatureFacesRight(enemyArt.src) ? "-scale-x-100" : undefined} />
                     )}
                     <FloorShadow w={64} />
                   </div>

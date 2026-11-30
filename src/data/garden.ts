@@ -96,13 +96,19 @@ export function plotGrade(plot: PlotState, terraceLevel: number): GradeDef {
   return i > 0 ? CROP_GRADES[i - 1] : g;
 }
 
-/** Slow crops (Ash-Ember Pepper and later, 2 h+) yield more per grade, so a long crop pays off. */
-const LATE_HERBS: Record<CropGrade, number> = { Common: 3, Fine: 4, Superior: 6, Perfect: 9 };
-const LATE_CROP_TIER = 6;
+/**
+ * A slow crop pays off: a plot's herbs grow with how long the crop takes (×1 up to an hour, +1/3 for each hour
+ * beyond, so a 16-hour Chaos Lotus gives ×6). Each tier then covers about a quarter to a third of what its pill
+ * uses at a busy cauldron, as Spirit Grass does (playtest check, Nov 2026: the slow crops covered 5–12%).
+ */
+export function cropYieldFactor(crop: CropKey): number {
+  const hours = (CROP_DEFS[crop]?.time ?? 0) / 3_600_000;
+  return Math.max(1, 1 + (hours - 1) / 3);
+}
 
 /** Herbs a plot of this crop yields at this grade. */
 export function herbsForGrade(crop: CropKey, grade: GradeDef): number {
-  return (CROP_DEFS[crop]?.tier ?? 0) >= LATE_CROP_TIER ? LATE_HERBS[grade.grade] : grade.herbs;
+  return Math.round(grade.herbs * cropYieldFactor(crop));
 }
 
 export interface HarvestResult {

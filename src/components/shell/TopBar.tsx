@@ -8,6 +8,7 @@ import type { LevelUpAnnouncement } from "../skills/LevelUpToast";
 import { SkillSeal } from "../skills/skillUi";
 import { DaoImg } from "../DaoImg";
 import { useAnimatedNumber } from "../RewardFlyOverlay";
+import { useMotionIdle } from "../../utils/idleMotion";
 import { InkIcon, ItemIcon, cx } from "../ui";
 
 /** The idle action that is running (gathering or hunting), shown as a small button in the top bar. */
@@ -202,7 +203,9 @@ export const TopBar: React.FC<TopBarProps> = ({
   useEffect(() => {
     lastQiPct.current = qiPct;
   }, [qiPct]);
-  const qiGlide = qiFalling ? "transform 450ms ease-out" : "transform 1100ms linear";
+  // Resting (no touch for a while, utils/idleMotion.ts): step once a second, so the screen is redrawn once, not every frame.
+  const resting = useMotionIdle();
+  const qiGlide = qiFalling ? "transform 450ms ease-out" : resting ? "none" : "transform 1100ms linear";
   // The stones counter counts up here (when a reward flies to it), so only the bar redraws while it does.
   const shownStones = useAnimatedNumber(Math.floor(stones), 460, "stones");
   // Windows open below the bar (--topbar-bottom), so it keeps its height known to them.
@@ -339,7 +342,7 @@ export const TopBar: React.FC<TopBarProps> = ({
       {/* Spirit dust drifting around the bar, only over the filled Qi. A window slides with the fill while the dust
           inside slides back the same amount, so the grains stay put and are revealed as the jade grows, all in
           transforms (no relayout each second). index.css .qibar-dust. */}
-      <div aria-hidden="true" className="qibar-dust" style={{ transform: `translateX(${qiPct - 100}%)`, transition: qiGlide }}>
+      <div aria-hidden="true" className="qibar-dust" style={{ transform: `translateX(${qiPct - 100}%)`, transition: qiGlide === "none" ? "opacity 1.2s ease" : `${qiGlide}, opacity 1.2s ease` }}>
         <div className="qibar-dust-in" style={{ transform: `translateX(${100 - qiPct}%)`, transition: qiGlide }}>
           {QI_DUST.map((d, i) => (
             <i key={i} style={{ left: `${d.x}%`, top: `${d.y}%`, opacity: d.o, ["--c" as string]: d.gold ? "#ffe2a0" : "#d8ffe9" }}>

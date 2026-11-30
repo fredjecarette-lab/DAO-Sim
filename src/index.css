@@ -2094,3 +2094,14 @@ img[data-dao-img="in"] {
 }
 @keyframes layerShineFade { 0%, 100% { opacity: 0; } 30% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .layer-shine { animation-name: layerShineFade; transform: none; } }
+
+/* Quiet mode (utils/idleMotion.ts): after a while without a touch the always-on loops rest where they are, so the
+   phone stops redrawing the screen every frame (playtest: left open, the game ran the phone warm). The next touch
+   wakes them. Scenes you watch (gathering, crafting, minigames) keep moving. */
+html[data-idle] :is(.qibar-flow, .qibar-wave, .qibar-breathe, .qibar-crest, .qibar-mote, .qibar-dust i b, .fx-sheen, .fx-spark,
+  .mapamb-cloud, .mapamb-dust, .mapamb-glint, .mapamb-mote, .msm-twinkle, .msm-twinkle-group, .msm-pulse, .msm-halo, .msm-mist-a, .msm-mist-b),
+html[data-idle] .fx-ascend::before {
+  animation-play-state: paused;
+}
+/* The sand settles out of sight while it rests, and drifts back in on waking (its fade is in TopBar's inline transition). */
+html[data-idle] .qibar-dust { opacity: 0; }

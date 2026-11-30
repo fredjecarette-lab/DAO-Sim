@@ -49,7 +49,7 @@ import {
   skillOwnSpeed,
   skillOwnXpBonus,
 } from "../data/skills/bonuses";
-import { RARE_FIND } from "../data/skills/nodes";
+import { GATHER_PACE, RARE_FIND } from "../data/skills/nodes";
 import { rollGatheringMoment } from "./gatheringLore";
 import { CROP_DEFS, cropUnlocked, farmingHarvestXp } from "../data/skills/farming";
 import { BLESSINGS, MEDITATION_SPOTS, getMeditationSpot } from "../data/skills/inner";
@@ -631,7 +631,9 @@ export function offerItems(state: GameState, kind: OfferKind, key: string, qty: 
     },
   };
   next = countAction(next, "rites", n);
-  next = addSkillXp(next, "rites", Math.round(value * skillXpMult(next, "rites")));
+  // Materials come in at 1/GATHER_PACE of the first tuning, so each offering is worth that much more Rites XP:
+  // offering what an hour of gathering brings still levels Rites about as fast as gathering (devotion unchanged).
+  next = addSkillXp(next, "rites", Math.round(value * GATHER_PACE * skillXpMult(next, "rites")));
   next = rollPet(next, "rites", n * 3);
   return next;
 }

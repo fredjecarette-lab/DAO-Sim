@@ -124,28 +124,15 @@ export const MinigameHost: React.FC<MinigameHostProps> = ({
             </div>
           ) : (
             <div className="mg-result flex flex-col items-center gap-2.5 text-center">
-              <div className="relative grid place-items-center">
-                {result.success && (
-                  <>
-                    <span aria-hidden="true" className="mg-burst absolute h-[132px] w-[132px] rounded-full border-2 border-gold/70" />
-                    <span aria-hidden="true" className="mg-burst b absolute h-[132px] w-[132px] rounded-full border border-gold/50" />
-                    {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
-                      <span
-                        key={deg}
-                        aria-hidden="true"
-                        className="mg-ray absolute h-[3px] w-[16px] rounded-full bg-gold"
-                        style={{ ["--r" as string]: `${deg}deg` }}
-                      />
-                    ))}
-                  </>
-                )}
-                <Seal
-                  glyph={result.success ? "成" : "失"}
-                  tone={result.success ? "vermilion" : "muted"}
-                  size={64}
-                  stamp
-                  label={result.success ? "Success" : "No bonus"}
-                />
+              {/* The outcome: its brush glyph in a soft halo that swells once and settles (playtest: a seal with
+                  bursting rings after every round was too much, like the old layer stamp). */}
+              <div
+                role="img"
+                aria-label={result.success ? "Success" : "No bonus"}
+                className={`mg-mark font-seal ${result.success ? "ok" : ""}`}
+              >
+                <span aria-hidden="true" className="mg-mark-halo" />
+                <span aria-hidden="true" className="mg-mark-glyph">{result.success ? "成" : "失"}</span>
               </div>
               <p
                 className={`mt-2 font-heading text-[24px] drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] ${

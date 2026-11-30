@@ -291,13 +291,23 @@ export const TopBar: React.FC<TopBarProps> = ({
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(qiPct)}
-        className="relative h-[var(--qibar-h)] overflow-hidden bg-[#18191e]"
+        className="qibar-track relative h-[var(--qibar-h)] overflow-hidden"
       >
         <div
           data-qi-fill=""
-          className="absolute inset-y-0 left-0 w-full overflow-hidden bg-[linear-gradient(90deg,var(--jade),var(--jade-2))] transition-transform duration-300 ease-out"
+          className="absolute inset-y-0 left-0 w-full overflow-hidden transition-transform duration-300 ease-out"
           style={{ transform: `translateX(${qiPct - 100}%)` }}
         >
+          {/* Qi flowing: shifting jade, two waves rippling at different speeds, a slow breath, drifting motes,
+              and the glowing crest at the fill's edge (index.css .qibar-*). */}
+          <span aria-hidden="true" className="qibar-flow" />
+          <span aria-hidden="true" className="qibar-wave" />
+          <span aria-hidden="true" className="qibar-wave-b" />
+          <span aria-hidden="true" className="qibar-breathe" />
+          <span aria-hidden="true" className="qibar-mote" />
+          <span aria-hidden="true" className="qibar-mote qm-b" />
+          <span aria-hidden="true" className="qibar-mote qm-c" />
+          {qiPct > 1 && <span aria-hidden="true" className="qibar-crest" />}
           {/* Earned Qi flows in: a glint runs through the filled part (RewardFlyOverlay adds anim-qibar-surge). */}
           <span aria-hidden="true" className="qibar-flash" />
           <span aria-hidden="true" className="qibar-glint" />

@@ -41,10 +41,10 @@ export const CampaignPrepCard: React.FC<CampaignPrepCardProps> = ({
   const ruler = game.companions.find((c) => c.id === t.linkedCompanionId);
   const checks = [
     {
-      label: "Power",
+      label: "Combat Power",
       value: `${formatNum(playerPower)} / ${formatNum(t.recommendedPower)}`,
       ok: report.powerOk,
-      tip: "Bring allies, forge gear or temper meridians.",
+      tip: "Hunt to raise your fighting style and Iron Body, and wear better fighting gear.",
     },
     {
       label: `Gear · T${report.spec.minGearTier}+`,
@@ -164,7 +164,7 @@ export const CampaignStageRunner: React.FC<CampaignStageRunnerProps> = ({
       return { ok: false, reason: `Needs ${ch.reqInfluence} Influence (you have ${Math.floor(game.fame?.influence ?? 0)})` };
     }
     if (ch.reqPowerRatio && playerPower < target.recommendedPower * ch.reqPowerRatio) {
-      return { ok: false, reason: `Needs ${Math.round(target.recommendedPower * ch.reqPowerRatio)} Power` };
+      return { ok: false, reason: `Needs ${Math.round(target.recommendedPower * ch.reqPowerRatio)} Combat Power` };
     }
     return { ok: true };
   };

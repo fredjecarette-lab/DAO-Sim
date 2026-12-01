@@ -6,7 +6,7 @@ import { showAcquisitions } from "../components/AcquiredStamp";
 import { campaignCalled } from "../game/campaignGate";
 import { queueReactions } from "../game/livingTogether";
 import { REALMS, REALM_TARGETS, TRAINING_MISSIONS, calculateEconomyRates, computeRomanceStage } from "../data/gameData";
-import { duelMaxHp, findDuelTarget, huntCompanion, recordBossVictory } from "../game/martialEngine";
+import { awardDuelXp, combatPower, duelMaxHp, findDuelTarget, huntCompanion, recordBossVictory } from "../game/martialEngine";
 import { FORGE_RECIPES, RESOURCES, createGearInstance, getIdleSkillLevel } from "../data/craftingData";
 import { CITIES, MAX_ACTIVE_OUTPOSTS, REALM_OUTPOSTS, campaignMarchStart, evaluateCampaignPrep, getLocationDisplayName } from "../data/worldData";
 import { CropKey, MerchantStockItem, PillKey, ResourceKey, ScrollKey } from "../types/game";
@@ -220,7 +220,7 @@ export function useWorldActions(
       // A conquered realm is patrolled, once a sect day (review: return campaigns paid in full without end).
       if (prev.conqueredRealms.includes(realmId) && prev.patrolDays?.[realmId] === prev.day) return prev;
       const rates = calculateEconomyRates(prev);
-      const report = evaluateCampaignPrep(prev, target, rates.playerPower);
+      const report = evaluateCampaignPrep(prev, target, combatPower(prev, rates));
       const march = campaignMarchStart(report);
       const stageLog: string[] = [
         ...(report.unpreparedRisk
@@ -426,7 +426,7 @@ export function useWorldActions(
       }
 
       const dmgMult = item === "lightningScroll" ? 1.65 : 1.25;
-      const dmg = Math.round(rates.playerPower * dmgMult);
+      const dmg = Math.round(combatPower(prev, rates) * dmgMult);
       const drain = item === "bloodSeal" ? Math.round(dmg * 0.35) : 0;
       const nextEnemyHp = Math.max(0, combat.enemyHp - dmg);
       const line =
@@ -495,9 +495,10 @@ export function useWorldActions(
       }
 
       queueRewardBurst("stones", stonesEarned, 0);
-      const afterGuardian = combat.targetId.startsWith("zoneboss_")
-        ? queueReactions(recordBossVictory(prev, combat.targetId), "guardianWon")
-        : prev;
+      const guardianWon = combat.targetId.startsWith("zoneboss_");
+      // The duel taught you too: style and Iron Body XP (a guardian twice a grove's).
+      const taught = awardDuelXp(prev, grove.recommendedPower, guardianWon ? 2 : 1);
+      const afterGuardian = guardianWon ? queueReactions(recordBossVictory(taught, combat.targetId), "guardianWon") : taught;
       return {
         ...afterGuardian,
         stones: prev.stones + stonesEarned,

@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { findDuelTarget, findMonster, getMartial } from "./game/martialEngine";
+import { awardDuelXp, combatPower, findDuelTarget, findMonster, getMartial } from "./game/martialEngine";
 import { SKILL_TUNING } from "./data/skills/tuning";
 import { openGuide } from "./data/handbook";
 import { AcquiredStamp, showAcquisitions } from "./components/AcquiredStamp";
@@ -1666,6 +1666,9 @@ export default function App() {
     const enemyName = target ? target.enemyName : grove!.enemyName;
     const enemyAtk = target ? target.enemyAtk : grove!.enemyAtk;
     const rates = calculateEconomyRates(prev);
+    // Duels are fought with your Combat Power (your fighting levels and gear; game/martialEngine.ts), not your realm
+    // or sect: playtest, Nov 2026, a Combat Lv.2 cultivator felled a grove beast in three blows on Power alone.
+    const cp = combatPower(prev, rates);
     const partyComps = prev.companions.filter((c) => combat.partyIds.includes(c.id));
 
     // Active Cultivation Technique + Mastery element resonance
@@ -1744,7 +1747,7 @@ export default function App() {
     } else if (!forcedAction) {
       if (curHp < combat.playerMaxHp * 0.58 && !curShield && canGuard) {
         heroArt = "guard";
-      } else if (canPalm && combat.enemyHp > rates.playerPower * 0.5) {
+      } else if (canPalm && combat.enemyHp > cp * 0.5) {
         heroArt = "palm";
       }
     }
@@ -1799,7 +1802,7 @@ export default function App() {
     let totalDmg = didDodge
       ? 0
       : Math.round(
-          rates.playerPower *
+          cp *
             (0.34 + Math.random() * 0.12) *
             rates.skillBonuses.strikeDamageMult *
             heroDmgMult *
@@ -1827,17 +1830,17 @@ export default function App() {
 
     partyComps.forEach((c) => {
       if (c.combatRole === "Vanguard") {
-        const burst = Math.round(rates.playerPower * (0.16 + Math.min(0.14, c.level * 0.015)));
+        const burst = Math.round(cp * (0.16 + Math.min(0.14, c.level * 0.015)));
         if (!didDodge) totalDmg += burst;
         compActions.push(`${c.name} [${c.signatureSkill}]${didDodge ? " covers" : ` +${burst}`}`);
       } else if (c.combatRole === "Tactician") {
-        const strike = Math.round(rates.playerPower * 0.12);
+        const strike = Math.round(cp * 0.12);
         if (!didDodge) totalDmg += strike;
         weakenPct = Math.min(0.45, weakenPct + 0.18);
         compActions.push(`${c.name} weakens enemy (-18% ATK${didDodge ? "" : `, +${strike}`})`);
       } else {
         const wardHeal = Math.round(combat.playerMaxHp * 0.08);
-        const bolt = Math.round(rates.playerPower * 0.08);
+        const bolt = Math.round(cp * 0.08);
         totalHeal += wardHeal;
         if (!didDodge) totalDmg += bolt;
         compActions.push(`${c.name} heals +${wardHeal} HP${didDodge ? "" : ` & +${bolt}`}`);
@@ -2081,6 +2084,8 @@ export default function App() {
     if (!target) return;
 
     sound.harvest();
+    // The campaign's last duel teaches you a lot (style and Iron Body XP, three duels' worth).
+    setGame((prev) => (prev.activeCombat?.outcome === "victory" ? awardDuelXp(prev, target.recommendedPower, 3) : prev));
     const rulerComp = game.companions.find((c) => c.id === target.linkedCompanionId);
     const verdictText =
       verdict === "help"

@@ -1,5 +1,6 @@
 // Cultivation actions moved out of App.tsx unchanged. Each handler only needs the game state.
 
+import { combatPower } from "../game/martialEngine";
 import { COSTUMES, REALMS, REALM_TARGETS, TECHNIQUES, calculateEconomyRates, isCostumeEligible, computeRomanceStage, createDailyQuests, defaultState, generateSectPulseEvent } from "../data/gameData";
 import { MARKS_TUNING, computeMarks } from "../game/daoMarks";
 import { endingFlag, endingTier } from "../game/consequences";
@@ -538,7 +539,7 @@ export function useCultivationActions(
       if (ch.reqPill && (prev.pills[ch.reqPill] ?? 0) <= 0) return prev;
       if (ch.reqScroll && (prev.scrolls[ch.reqScroll] ?? 0) <= 0) return prev;
       if (ch.reqInfluence && prev.fame.influence < ch.reqInfluence) return prev;
-      if (ch.reqPowerRatio && rates.playerPower < target.recommendedPower * ch.reqPowerRatio) {
+      if (ch.reqPowerRatio && combatPower(prev, rates) < target.recommendedPower * ch.reqPowerRatio) {
         return prev;
       }
 

@@ -15,6 +15,7 @@ import { levelProgress } from "../../data/skills/xp";
 import {
   bestiaryTier,
   combatLevel,
+  combatPower,
   fightPreview,
   getMartial,
   huntCompanion,
@@ -104,6 +105,7 @@ export const HuntingGrounds: React.FC<{
 }> = ({ game, actions, onOpenCooking, onOpenSkill, heroPortrait }) => {
   const rates = useMemo(() => calculateEconomyRates(game), [game]);
   const prof = useMemo(() => huntProfile(game, rates), [game, rates]);
+  const combatPow = useMemo(() => combatPower(game, rates), [game, rates]);
   const m = getMartial(game);
   const hunt = game.activeTask?.kind === "hunt" ? game.activeTask : null;
   const highestOpen = ZONES.reduce((best, _z, i) => (zoneUnlocked(game, i) ? i : best), 0);
@@ -200,6 +202,22 @@ export const HuntingGrounds: React.FC<{
               <StatTile label="Defence" value={n(prof.def)} tone="jade" />
               <StatTile label="Health" value={n(prof.maxHp)} tone="gold" />
               <StatTile label="Crit" value={`${Math.round(prof.crit * 100)}%`} />
+            </div>
+            {/* Constitution: where these come from, and the Combat Power duels and campaigns ask for. */}
+            <div className="mt-2 flex items-start gap-2.5 rounded-md border border-ink/10 bg-paper-2/70 px-2.5 py-2">
+              <Seal glyph="體" tone="ink" size={30} />
+              <div className="min-w-0 flex-1 text-[11.5px] leading-snug text-ink-2">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="font-heading text-[13.5px] font-bold text-ink">Constitution</span>
+                  <span className="shrink-0 tabular-nums font-bold text-vermilion">
+                    {formatNum(combatPow)} <span className="font-semibold text-ink-3">Combat Power</span>
+                  </span>
+                </div>
+                <p className="mt-0.5 text-ink-3">
+                  Attack from {STYLE_META[m.style].name} Lv.{prof.styleLevel}; defence and health from Iron Body Lv.{prof.ironLevel}. Both grow by hunting
+                  and winning duels; your realm and sect add only a little. Duels and campaigns ask for Combat Power.
+                </p>
+              </div>
             </div>
             {sets.length > 0 && (
               <p className="mt-2 text-[11.5px] leading-snug text-[#593b8b]">

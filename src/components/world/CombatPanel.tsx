@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { ParchmentDialog } from "../cultivate/ParchmentDialog";
 import { CAMPAIGN_FAITH } from "../../data/campaignFaith";
 import type { CombatState, Companion, RealmTarget, ScrollKey, SecretGroveDef } from "../../types/game";
 import { CombatArenaStage } from "../CombatArenaStage";
@@ -281,55 +282,82 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
         ))}
       </div>
 
-      {combat.outcome === "victory" && grove && (
-        <Reveal className="space-y-3 border-t border-[color:var(--hairline)] pt-3">
-          <div className="flex items-center gap-2.5">
-            <Seal glyph="勝" tone="jade" size={30} stamp="moment" />
-            <div className="min-w-0">
-              <div className="font-heading text-[15px] font-extrabold text-ink">
-                {grove.id.startsWith("zoneboss_") ? `${grove.enemyName} has fallen!` : "Grove cleared!"}
-              </div>
-              <div className="text-[12px] text-ink-3">
-                {grove.id.startsWith("zoneboss_") ? "The next hunting ground opens if you meet its realm." : "The spoils are yours to claim."}
-              </div>
-            </div>
-          </div>
-          {spoils && (
-            // What the fight dropped, before you claim it (playtest: “no idea what it dropped”).
-            <ul aria-label="Spoils" className="flex flex-wrap gap-1.5">
-              <li className="flex items-center gap-1.5 rounded-full bg-gold/12 py-1 pl-1 pr-2.5 text-[12.5px] font-semibold tabular-nums text-[#8a6418]">
-                <span aria-hidden="true" className="grid h-[22px] w-[22px] place-items-center text-[14px]">◆</span>+{spoils.stones} Stones
-              </li>
-              {spoils.resources.map((r) => (
-                <li key={r.key} className="flex items-center gap-1.5 rounded-full bg-paper-4 py-1 pl-1 pr-2.5 text-[12.5px] font-semibold text-ink-2">
-                  <ItemIcon kind="resource" itemKey={r.key} size={22} rarity={null} />
-                  <span className="tabular-nums">{r.qty}×</span> {RESOURCES[r.key]?.name ?? r.key}
-                </li>
-              ))}
-              {spoils.gear && (
-                <li
-                  className="flex items-center gap-1.5 rounded-full border py-1 pl-1 pr-2.5 text-[12.5px] font-bold"
-                  style={{ borderColor: RARITY_STYLE[spoils.gear.rarity].border, color: RARITY_STYLE[spoils.gear.rarity].text }}
-                >
-                  <ItemIcon kind="gear" itemKey={spoils.gear.recipe.slot} artKey={spoils.gear.recipe.id} size={22} rarity={spoils.gear.rarity} />
-                  {spoils.gear.rarity} {spoils.gear.recipe.name}
-                </li>
-              )}
-              {spoils.resources.length === 0 && !spoils.gear && <li className="self-center text-[12px] text-ink-3">No materials this time.</li>}
-            </ul>
-          )}
-          <div className="grid grid-cols-2 gap-2">
-            <Button fx="shimmer" variant="ghost" onClick={onResolveGroveVictory}>
-              Claim
-            </Button>
-            {onHuntGroveAgain && !grove.id.startsWith("zoneboss_") ? (
-              <Button variant="jade" onClick={() => onHuntGroveAgain(grove.id)}>
-                Claim &amp; hunt again
+      {/* A won grove or guardian duel: its spoils in a small centred card over the fight, not a block under it (the
+          page used to jump down to it and back up for the next duel: playtest). Closing it claims them. */}
+      <ParchmentDialog
+        open={combat.outcome === "victory" && Boolean(grove)}
+        onClose={() => onResolveGroveVictory?.()}
+        placement="center"
+        closeLabel="Claim"
+        title={grove ? (grove.id.startsWith("zoneboss_") ? `${grove.enemyName} has fallen!` : "Grove cleared!") : ""}
+        subtitle={grove?.name}
+        leading={<Seal glyph="勝" tone="jade" size={40} stamp="moment" />}
+        footer={
+          grove ? (
+            <div className="grid grid-cols-2 gap-2">
+              <Button fx="shimmer" variant="ghost" onClick={() => onResolveGroveVictory?.()}>
+                Claim
               </Button>
-            ) : null}
+              {onHuntGroveAgain && !grove.id.startsWith("zoneboss_") ? (
+                <Button variant="jade" onClick={() => onHuntGroveAgain(grove.id)}>
+                  Claim &amp; hunt again
+                </Button>
+              ) : null}
+            </div>
+          ) : undefined
+        }
+      >
+        {grove && (
+          <div className="space-y-3 py-1">
+            <p className="text-[12.5px] text-ink-3">
+              {grove.id.startsWith("zoneboss_") ? "The next hunting ground opens if you meet its realm." : "The spoils are yours, and the fight has taught your style and Iron Body."}
+            </p>
+            {spoils && (
+              // What the fight dropped, before you claim it (playtest: “no idea what it dropped”).
+              <ul aria-label="Spoils" className="flex flex-wrap gap-1.5">
+                <li className="flex items-center gap-1.5 rounded-full bg-gold/12 py-1 pl-1 pr-2.5 text-[12.5px] font-semibold tabular-nums text-[#8a6418]">
+                  <span aria-hidden="true" className="grid h-[22px] w-[22px] place-items-center text-[14px]">◆</span>+{spoils.stones} Stones
+                </li>
+                {spoils.resources.map((r) => (
+                  <li key={r.key} className="flex items-center gap-1.5 rounded-full bg-paper-4 py-1 pl-1 pr-2.5 text-[12.5px] font-semibold text-ink-2">
+                    <ItemIcon kind="resource" itemKey={r.key} size={22} rarity={null} />
+                    <span className="tabular-nums">{r.qty}×</span> {RESOURCES[r.key]?.name ?? r.key}
+                  </li>
+                ))}
+                {spoils.gear && (
+                  <li
+                    className="flex items-center gap-1.5 rounded-full border py-1 pl-1 pr-2.5 text-[12.5px] font-bold"
+                    style={{ borderColor: RARITY_STYLE[spoils.gear.rarity].border, color: RARITY_STYLE[spoils.gear.rarity].text }}
+                  >
+                    <ItemIcon kind="gear" itemKey={spoils.gear.recipe.slot} artKey={spoils.gear.recipe.id} size={22} rarity={spoils.gear.rarity} />
+                    {spoils.gear.rarity} {spoils.gear.recipe.name}
+                  </li>
+                )}
+                {spoils.resources.length === 0 && !spoils.gear && <li className="self-center text-[12px] text-ink-3">No materials this time.</li>}
+              </ul>
+            )}
+            {repeatable && (
+              <label className="flex min-h-[44px] items-center justify-between gap-3 border-t border-[color:var(--hairline)] pt-2 text-[12.5px] text-ink-2">
+                <span>
+                  <span className="font-semibold text-ink">Keep hunting</span>
+                  <span className="block text-[11.5px] text-ink-3">Claim each win and fight this grove again by itself</span>
+                </span>
+                <input
+                  type="checkbox"
+                  className="h-5 w-5 accent-[var(--jade)]"
+                  checked={repeat}
+                  onChange={(e) => {
+                    const next = e.target.checked;
+                    setRepeat(next);
+                    setGroveRepeatPref(next);
+                    if (next && grove) onHuntGroveAgain?.(grove.id);
+                  }}
+                />
+              </label>
+            )}
           </div>
-        </Reveal>
-      )}
+        )}
+      </ParchmentDialog>
 
       {combat.outcome === "victory" && target && patrol && (
         <Reveal className="space-y-2 border-t border-[color:var(--hairline)] pt-3">

@@ -1,4 +1,4 @@
-import { MARTIAL_TUNING, duelFactorForPower } from "./martial/tuning";
+import { duelFoe } from "./martial/tuning";
 import { GEAR_LINE_RECIPES, LEGENDARY_RECIPES } from "./martial/gearLines";
 import { asMasterwork } from "./masterworks";
 import {
@@ -841,15 +841,12 @@ export const SECRET_GROVES: SecretGroveDef[] = [
   },
 ];
 
-// Grove beasts fight your whole Power in the arena, party included (MARTIAL_TUNING.duelPartyFactor): the figures
-// above are for a cultivator alone, so each grove is raised by its tier's factor (playtest: the first grove fell
-// to one blow).
+// Grove beasts are duels against your Combat Power (your fighting levels and gear): each keeps its recommended
+// Power and gets a duel's health and blows for it (duelFoe; playtest, Nov 2026: “a grove boss instantly dies”).
 for (const g of SECRET_GROVES) {
-  const f = duelFactorForPower(g.recommendedPower);
-  g.recommendedPower = Math.round((g.recommendedPower * f) / 10) * 10;
-  // A duel, not a hunt: at least the duel's health and blows for its Power (MARTIAL_TUNING.duelHpOfRec).
-  g.enemyMaxHp = Math.round(Math.max(g.enemyMaxHp * f, g.recommendedPower * MARTIAL_TUNING.duelHpOfRec) / 10) * 10;
-  g.enemyAtk = Math.round(Math.max(g.enemyAtk * f, g.recommendedPower * MARTIAL_TUNING.duelAtkOfRec));
+  const foe = duelFoe(g.recommendedPower);
+  g.enemyMaxHp = foe.hp;
+  g.enemyAtk = foe.atk;
 }
 
 export const STEWARD_STATIONS: {

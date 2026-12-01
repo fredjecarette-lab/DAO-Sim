@@ -283,7 +283,8 @@ const ROW_H = 36;
 const ROW_GAP = 6;
 const FEED_LEFT = 12;
 const FEED_MAX = 4;
-const ROW_LIFE_MS = 2800;
+/** How long a row stays after it lands (playtest, Dec 2026: rewards must not vanish too quickly). */
+const ROW_LIFE_MS = 4500;
 const ROW_FADE_MS = 320;
 
 interface FeedRow {

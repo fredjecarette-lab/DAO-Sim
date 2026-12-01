@@ -223,6 +223,17 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
     return () => window.clearInterval(id);
   }, []);
 
+  // A duel or a campaign replaces the tab's content: start (and leave) it at the top, where its scene is, instead of
+  // wherever the list had been scrolled (playtest: the page jumped about). Like gathering and crafting.
+  const fightKey = `${activeCombat ? "duel" : ""}${gameState.activeCampaign ? "camp" : ""}`;
+  const prevFightKey = useRef(fightKey);
+  useLayoutEffect(() => {
+    if (prevFightKey.current === fightKey) return;
+    prevFightKey.current = fightKey;
+    if (gameState.tutorial?.status === "active") return;
+    if (window.scrollY > 0) window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }, [fightKey, gameState.tutorial?.status]);
+
   const busyCompanionIds = new Set(
     activeMissions.flatMap((m) => m.companionIds)
   );

@@ -1460,11 +1460,11 @@ button:not(:disabled):active {
 /* Top-bar gathering shortcut: a slow breathing ring, and a "+N" that rises and fades. */
 .gather-chip-ring { box-shadow: 0 0 0 1px rgba(214, 188, 124, 0.35); animation: gatherRing 2.4s ease-in-out infinite; }
 @keyframes gatherRing { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
-.gather-chip-pop { transform: translateX(-50%); animation: gatherPop 1.4s ease-out forwards; }
+.gather-chip-pop { transform: translateX(-50%); animation: gatherPop 2.6s ease-out forwards; }
 @keyframes gatherPop {
   0% { opacity: 0; translate: 0 4px; }
-  15% { opacity: 1; translate: 0 0; }
-  75% { opacity: 1; }
+  8% { opacity: 1; translate: 0 0; }
+  85% { opacity: 1; }
   100% { opacity: 0; translate: 0 -6px; }
 }
 /* Repeating action bar (CycleBar): fills linearly once per action, forever. */

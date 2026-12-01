@@ -954,7 +954,9 @@ const BuildingScreen: React.FC<
         imageFilter={stageArt.imageFilter}
         stageLabel={stageArt.stageLabel}
         onBack={onBack}
-        compact={working || Boolean(craftHall)}
+        // Halls with a station keep the slim header whether or not work runs (it used to shrink and grow with the
+        // job card at the same moment: two jumps at once, playtest).
+        compact={working || Boolean(craftHall) || Boolean(station)}
       >
         {(masterComp || recruited.length > 0) && (
           <button

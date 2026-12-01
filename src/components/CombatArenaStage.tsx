@@ -282,6 +282,8 @@ const EnemyMiniSprite: React.FC<{
 
 interface CombatArenaStageProps {
   combat: CombatState;
+  /** The place's painting behind the fight (a grove's hunting ground, a realm's domain); the ink ridge without it. */
+  backdrop?: string;
   protagonistName: string;
   costumeId: string;
   weaponName: string;
@@ -333,6 +335,7 @@ export const CombatArenaStage: React.FC<CombatArenaStageProps> = ({
   lifestealPct,
   combatStyle,
   enemyArt,
+  backdrop,
 }) => {
   const stamp = combat.roundStamp ?? combat.turn;
   const heroSlot =
@@ -397,11 +400,24 @@ export const CombatArenaStage: React.FC<CombatArenaStageProps> = ({
         className="relative overflow-hidden rounded-lg border border-ink-2/20 px-2.5 pb-3 pt-2"
         style={{ background: "linear-gradient(var(--paper-4), var(--paper-2) 58%, var(--paper-3))" }}
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-80"
-          style={{ background: `url(${inkMountains}) center 30% / cover no-repeat` }}
-        />
+        {backdrop ? (
+          // The place itself (playtest: “the groves are missing a background”), under a paper wash so the fighters and
+          // their bars stay clear, deeper at the bottom where the health bars sit.
+          <>
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: `url(${backdrop}) center 40% / cover no-repeat` }} />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{ background: "linear-gradient(color-mix(in srgb, var(--paper-4) 18%, transparent), color-mix(in srgb, var(--paper-2) 30%, transparent) 45%, color-mix(in srgb, var(--paper-3) 88%, transparent) 78%)" }}
+            />
+          </>
+        ) : (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-80"
+            style={{ background: `url(${inkMountains}) center 30% / cover no-repeat` }}
+          />
+        )}
         <svg
           viewBox="0 0 400 120"
           preserveAspectRatio="xMidYMid slice"

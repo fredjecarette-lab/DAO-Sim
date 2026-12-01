@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { SmoothCollapse } from "./components/ui/SmoothCollapse";
 import { awardDuelXp, findDuelTarget, findMonster, getMartial, huntProfile } from "./game/martialEngine";
 import { foeRating, hitDamage, landChance, typicalWeapon } from "./game/combatMath";
 import { SKILL_TUNING } from "./data/skills/tuning";
@@ -2059,7 +2060,8 @@ export default function App() {
     const c = game.activeCombat;
     if (!c || c.outcome !== "victory" || c.mode !== "grove" || c.targetId.startsWith("zoneboss_") || !groveRepeatPref()) return;
     const id = c.targetId;
-    const t = window.setTimeout(() => repeatGroveRef.current(id), 2000);
+    // Long enough to read the spoils (playtest: a loot card must not vanish too quickly).
+    const t = window.setTimeout(() => repeatGroveRef.current(id), 3800);
     return () => window.clearTimeout(t);
   }, [game.activeCombat?.outcome, game.activeCombat?.targetId, game.activeCombat?.mode]);
 
@@ -3780,7 +3782,8 @@ export default function App() {
   const notices = (
     <>
       {seclusionSlip}
-      {storyFlashSlip}
+      {/* Folds away smoothly when it lapses (it used to vanish and snap the page up). */}
+      <SmoothCollapse open={Boolean(storyFlash)}>{storyFlashSlip}</SmoothCollapse>
       {combatSlip}
       {jobsStrip}
     </>

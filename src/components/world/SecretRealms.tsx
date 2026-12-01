@@ -1,4 +1,7 @@
 import React, { useState } from "react";
+import { scrollToWork } from "../../utils/scrollToWork";
+import { SpoilChips, SpoilsCard } from "./SpoilsCard";
+import { showAcquisitions } from "../AcquiredStamp";
 import { formatNum } from "../../utils/formatNum";
 import type { GameState } from "../../types/game";
 import { EXPEDITIONS } from "../../data/expeditions";
@@ -63,44 +66,61 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
     setSquadPick((m) => ({ ...m, [pickDef.id]: cur }));
   };
 
+  // File the report, and let its materials fly into the loot feed like any other find.
+  const putAway = () => {
+    const r = ex.report;
+    actions.dismiss();
+    if (r) {
+      const items = Object.entries(r.loot)
+        .filter(([, n]) => Number(n) > 0)
+        .map(([k, n]) => ({ type: "item" as const, kind: "resource" as const, key: k, name: RESOURCES[k as keyof typeof RESOURCES]?.name ?? k, qty: Number(n) }));
+      if (items.length) window.setTimeout(() => showAcquisitions(items), 0);
+    }
+  };
+
   return (
     <div className="space-y-4">
-      {ex.report && (
-        <Panel animate className="ring-2 ring-gold/60">
-          <ScrollHeader title="The squad returns" meta={expeditionDef(ex.report.id)?.name} />
-          <p className="text-[13px] leading-relaxed text-ink-2">{sceneText(ex.report.tale)}</p>
-          {ex.report.squad.length > 0 && (
-            <p className="mt-1.5 text-[12px] font-semibold text-jade">
-              {ex.report.squad.map((id) => comps.get(id)?.name).filter(Boolean).join(", ")}: +1 level and +2 {ex.report.squad.length > 1 ? "bond each" : "bond"}
-            </p>
-          )}
-          <div className="mt-2.5 flex flex-wrap gap-1.5">
-            {Object.entries(ex.report.loot).map(([k, n]) => (
-              <span key={k} className="inline-flex items-center gap-1 rounded-full bg-paper-4 px-2 py-0.5 text-[11.5px] font-semibold text-ink-2">
-                <ItemIcon kind="resource" itemKey={k} size={18} />
-                {RESOURCES[k as keyof typeof RESOURCES]?.name ?? k} ×{formatNum(Number(n))}
-              </span>
-            ))}
-          </div>
-          {(ex.report.blueprint || ex.report.legendary || ex.report.pet) && (
-            <ul className="mt-2 space-y-1 text-[12.5px] font-semibold">
-              {ex.report.blueprint && (
-                <li className="text-[#8a6418]">Blueprint learned: {FORGE_RECIPES.find((r) => r.id === ex.report!.blueprint)?.name} (see the Forge)</li>
-              )}
-              {ex.report.legendary && (
-                <li className="text-vermilion">Legendary found: {FORGE_RECIPES.find((r) => r.id === ex.report!.legendary)?.name} (in your Bag)</li>
-              )}
-              {ex.report.pet && <li className="text-jade">A spirit pet followed them home: {SPIRIT_PETS.find((p) => p.id === ex.report!.pet)?.name}</li>}
-            </ul>
-          )}
-          <Button variant="ghost" size="sm" block className="mt-3" onClick={actions.dismiss}>
+      {/* The squad's return: the same centred spoils card as a won duel (it used to sit above the list and push it
+          down). Closing it files the report; the materials fly into the loot feed. */}
+      <SpoilsCard
+        open={Boolean(ex.report)}
+        onClose={putAway}
+        closeLabel="Put it in the records"
+        title="The squad returns"
+        subtitle={ex.report ? expeditionDef(ex.report.id)?.name : undefined}
+        glyph="歸"
+        footer={
+          <Button variant="jade" block onClick={putAway}>
             Put it in the records
           </Button>
-        </Panel>
-      )}
+        }
+      >
+        {ex.report && (
+          <>
+            <p className="text-[13px] leading-relaxed text-ink-2">{sceneText(ex.report.tale)}</p>
+            {ex.report.squad.length > 0 && (
+              <p className="text-[12px] font-semibold text-jade">
+                {ex.report.squad.map((id) => comps.get(id)?.name).filter(Boolean).join(", ")}: +1 level and +2 {ex.report.squad.length > 1 ? "bond each" : "bond"}
+              </p>
+            )}
+            <SpoilChips resources={Object.entries(ex.report.loot).map(([k, n]) => ({ key: k, qty: Number(n) }))} emptyText="They came back with stories, not stores." />
+            {(ex.report.blueprint || ex.report.legendary || ex.report.pet) && (
+              <ul className="space-y-1 text-[12.5px] font-semibold">
+                {ex.report.blueprint && (
+                  <li className="text-[#8a6418]">Blueprint learned: {FORGE_RECIPES.find((r) => r.id === ex.report!.blueprint)?.name} (see the Forge)</li>
+                )}
+                {ex.report.legendary && (
+                  <li className="text-vermilion">Legendary found: {FORGE_RECIPES.find((r) => r.id === ex.report!.legendary)?.name} (in your Bag)</li>
+                )}
+                {ex.report.pet && <li className="text-jade">A spirit pet followed them home: {SPIRIT_PETS.find((p) => p.id === ex.report!.pet)?.name}</li>}
+              </ul>
+            )}
+          </>
+        )}
+      </SpoilsCard>
 
       {ex.active && active && (
-        <Panel animate>
+        <Panel data-work-top="" animate>
           <ScrollHeader title="Away in a secret realm" />
           <PlaceBanner src={artFor("expeditions", ex.active.id)} className="mb-3 h-28" />
           <div className="flex items-start gap-3">
@@ -190,7 +210,7 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
                       </button>
                     )}
                   </div>
-                  <Button variant={afford && !busy ? "primary" : "ghost"} size="sm" disabled={busy || !afford} onClick={() => actions.start(e.id, squad.map((c) => c.id))} className="shrink-0">
+                  <Button variant={afford && !busy ? "primary" : "ghost"} size="sm" disabled={busy || !afford} onClick={() => { actions.start(e.id, squad.map((c) => c.id)); scrollToWork(); }} className="shrink-0">
                     {busy ? "Squad away" : (
                       <>
                         <InkIcon name="stones" size={12} />

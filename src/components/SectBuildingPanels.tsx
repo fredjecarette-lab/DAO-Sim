@@ -531,7 +531,8 @@ export const LibraryPanel: React.FC<{
   };
   return (
     <div className="space-y-4">
-      {job && <JobProgressCard station="library" job={job} idleHint="" onFocus={onFocusJob} />}
+      {/* The desk's card stays when idle, laid out like a running study, so the page keeps still (playtest). */}
+      {(job || level > 0) && <JobProgressCard station="library" job={job} idleHint="The desk waits · choose a study below" keepWhenIdle onFocus={onFocusJob} />}
       {level === 0 && <BuildFirstNotice name="The Archive" onOpenUpgrades={onOpenUpgrades} />}
       <Panel>
         <ScrollHeader
@@ -602,7 +603,7 @@ export const TrainingGroundsPanel: React.FC<{
 
   return (
     <div className="space-y-4">
-      {job && <JobProgressCard station="training" job={job} idleHint="" onFocus={onFocusJob} />}
+      {(job || level > 0) && <JobProgressCard station="training" job={job} idleHint="The yard waits · choose a drill below" keepWhenIdle onFocus={onFocusJob} />}
       {level === 0 && <BuildFirstNotice name="Training Grounds" onOpenUpgrades={onOpenUpgrades} />}
 
       <Panel>

@@ -71,7 +71,7 @@ export const PartyBar: React.FC<PartyBarProps> = ({
         meta={`${inParty}/${maxPartySize} allies`}
         right={
           <span className="text-[13px] font-bold tabular-nums text-jade">
-            {formatNum(playerPower)} <span className="text-[11px] font-semibold text-ink-3">Power</span>
+            {formatNum(playerPower)} <span className="text-[11px] font-semibold text-ink-3">Combat Power</span>
           </span>
         }
         className="mb-2"

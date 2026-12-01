@@ -11,23 +11,16 @@ export const MARTIAL_TUNING = {
   refPower: [150, 360, 620, 840, 1500, 2300, 4000, 5200, 9000, 11000, 15000, 19500, 28000, 40000],
 
   /**
-   * The arena duels (campaign bosses, grove beasts, zone guardians as duels) fight your whole Power, and that
-   * counts the party you bring (their level, affection and gear) and the Training Grounds, which refPower leaves
-   * out. A typical player's Power with three companions at each zone, over refPower (measured with the realm
-   * profiles in scripts/simProfiles.ts; playtest, Nov 2026: “one-shotting the first grove”, a day-one party at
-   * 1.84K Power against a 290 campaign). Duels are built against refPower × this.
-   */
-  duelPartyFactor: [3.6, 3.2, 2.9, 2.7, 2.3, 2.2, 1.9, 1.85, 1.6, 1.6, 1.55, 1.5, 1.5, 1.5],
-  /**
-   * A duel is a real fight, much harder than a hunt (playtest, Nov 2026: “grove duels and campaigns should be
-   * significantly harder than a normal hunt”): at the recommended Power the foe has this many times that Power in
-   * health and hits for this share of it, so it lasts about ten rounds and can kill you; preparation (gear, pills,
-   * talismans, Guard and Dodge) decides it. Campaign bosses, grove beasts and guardian duels alike.
+   * A duel is a real fight, much harder than a hunt (playtest, Nov 2026), fought with your Combat Power (combatPower in
+   * martialEngine: your fighting levels and gear, not your realm or sect). At its recommended Combat Power the foe has
+   * duelHpOfRec times that in health (about ten rounds for a fighter of its level) and hits hard enough to fell that
+   * fighter in duelHitsToFell blows (duelFoe). Campaign bosses, who face your whole party, have duelHpOfCampaign.
    */
   duelHpOfRec: 7,
   /** Your health in a duel: your hunting health (Constitution) × this. */
   duelHpOfHunt: 1.8,
-  duelAtkOfRec: 0.24,
+  duelHitsToFell: 9,
+  duelHpOfCampaign: 9,
 
   /**
    * The typical hunter arriving at each zone (attack, defense, health), measured by
@@ -60,9 +53,9 @@ export const MARTIAL_TUNING = {
 
   /** Your hunting stats from Power: attack, defense (Iron Body raises it). */
   /** Constitution: how far your real Power moves the strength your fighting skills stand for (huntProfile). */
-  conNudgeExp: 0.3,
-  conNudgeMin: 0.8,
-  conNudgeMax: 1.6,
+  conNudgeExp: 0.1,
+  conNudgeMin: 0.9,
+  conNudgeMax: 1.15,
   attackPerPower: 0.08,
   defensePerPower: 0.06,
   /** Each level of your style skill: +X attack. Each Iron Body level: +X defense and health. */
@@ -89,8 +82,10 @@ export const MARTIAL_TUNING = {
   rankPower: [0, 0.7, 0.78, 0.86, 0.94, 1.02, 1.1, 1.18, 1.26, 1.45, 1.7],
   /** Your hits needed to kill a creature of this rank at its zone's reference Power. */
   rankHits: [0, 9, 10, 11, 12.5, 14, 15.5, 17, 19, 26, 0],
-  /** Share of your health a fight costs at reference Power, by rank (food and lifesteal cover the rest). */
-  rankDamage: [0, 0.03, 0.04, 0.05, 0.065, 0.08, 0.1, 0.12, 0.145, 0.22, 0],
+  /** Share of your health a fight costs at reference Power, by rank (food and lifesteal cover the rest). Raised in
+   *  Nov 2026 (playtest: “normal enemies barely damage me, food is irrelevant”): past the first ranks a fight costs
+   *  more than the pause between fights gives back, so a long hunt needs dishes. */
+  rankDamage: [0, 0.035, 0.05, 0.06, 0.075, 0.095, 0.12, 0.145, 0.175, 0.26, 0],
   /** Creatures swing this often. */
   monsterAttackMs: 2800,
   /** Pause between two fights (looting, next creature). */
@@ -101,6 +96,8 @@ export const MARTIAL_TUNING = {
   /** Style skill XP per second of fighting in each zone (Iron Body gets ironXpShare of it). */
   xpPerSec: [2.4, 3, 3.6, 4.3, 5.1, 6, 7, 8.2, 9.5, 11, 12.8, 14.8, 17, 19.5],
   ironXpShare: 0.35,
+  /** A won duel gives the style XP of this many seconds of hunting at the foe's level (campaign bosses ×3). */
+  duelXpSeconds: 150,
   /** Party companions gain this share of your hunting XP as battle experience (levels). */
   companionXpShare: 0.25,
   /** Spirit Stones per kill = refPower × this × (1 + rank × 0.1). */
@@ -133,11 +130,38 @@ export function monsterLevel(zoneIndex: number, rank: number): number {
   return 1 + zoneIndex * 8 + (rank - 1);
 }
 
-/** The duel factor for a foe built for a solo Power `p` (the zone whose refPower it sits at). */
-export function duelFactorForPower(p: number): number {
-  const ref = MARTIAL_TUNING.refPower;
-  const f = MARTIAL_TUNING.duelPartyFactor;
-  let zi = ref.findIndex((r) => r >= p * 0.95);
-  if (zi < 0) zi = ref.length - 1;
-  return f[Math.min(zi, f.length - 1)];
+// Shared curves for duels (martialEngine and the grove and campaign tables).
+/** refPower at a fractional zone. */
+export function refPowerAt(z: number): number {
+  const r = MARTIAL_TUNING.refPower;
+  const i = Math.min(r.length - 1, Math.floor(z));
+  const f = Math.min(1, z - i);
+  return i >= r.length - 1 ? r[r.length - 1] : r[i] + (r[i + 1] - r[i]) * f;
+}
+
+/** Interpolate a refHunter stat at a fractional zone (below the first zone it scales down with the Power). */
+export function refHunterAt(z: number, key: "atk" | "hp"): number {
+  const r = MARTIAL_TUNING.refHunter;
+  if (z <= 0) return r[0][key];
+  const i = Math.min(r.length - 1, Math.floor(z));
+  if (i >= r.length - 1) return r[r.length - 1][key];
+  return r[i][key] + (r[i + 1][key] - r[i][key]) * (z - i);
+}
+
+/** The fractional zone a Power belongs to (inverse of refPowerAt; below the first zone, negative scale). */
+export function zoneForPower(p: number): number {
+  const r = MARTIAL_TUNING.refPower;
+  if (p <= r[0]) return 0;
+  for (let i = 0; i < r.length - 1; i++) if (p <= r[i + 1]) return i + (p - r[i]) / (r[i + 1] - r[i]);
+  return r.length - 1;
+}
+
+/**
+ * A duel foe built for a recommended Combat Power: it has `hpOfRec` times that in health (a typical fighter of its
+ * level needs about ten rounds), and hits hard enough to fell that fighter in about `duelHitsToFell` blows.
+ */
+export function duelFoe(rec: number, hpOfRec = MARTIAL_TUNING.duelHpOfRec): { hp: number; atk: number } {
+  const z = zoneForPower(rec);
+  const typicalHp = refHunterAt(z, "hp") * (rec < MARTIAL_TUNING.refPower[0] ? rec / MARTIAL_TUNING.refPower[0] : 1) * MARTIAL_TUNING.duelHpOfHunt;
+  return { hp: Math.round((rec * hpOfRec) / 10) * 10, atk: Math.round(typicalHp / MARTIAL_TUNING.duelHitsToFell) };
 }

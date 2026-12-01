@@ -4,7 +4,7 @@
 
 import type { GameState, ResourceKey, SecretGroveDef } from "../types/game";
 import type { CombatStyle, MartialState, MonsterDef, MonsterStats, ZoneDef } from "../types/martial";
-import { MARTIAL_TUNING as T, monsterLevel } from "../data/martial/tuning";
+import { MARTIAL_TUNING as T, duelFoe, monsterLevel, refPowerAt, zoneForPower } from "../data/martial/tuning";
 import { ZONES } from "../data/martial/zones";
 import { calculateEconomyRates } from "../data/gameData";
 import { DISHES, getDish } from "../data/skills/recipes";
@@ -226,13 +226,6 @@ export function combatLevel(state: GameState): number {
 const styleZone = (lvl: number) => Math.max(0, (lvl - 1) / 7);
 /** …and an Iron Body level (it trails the style by about four levels: 1, 4, 11, 18…). */
 const ironZone = (lvl: number) => (lvl <= 4 ? Math.max(0, (lvl - 1) / 3) : (lvl + 3) / 7);
-/** refPower at a fractional zone. */
-function refPowerAt(z: number): number {
-  const r = T.refPower;
-  const i = Math.min(r.length - 1, Math.floor(z));
-  const f = Math.min(1, z - i);
-  return i >= r.length - 1 ? r[r.length - 1] : r[i] + (r[i + 1] - r[i]) * f;
-}
 /** The Power your fighting skill stands for, nudged by your real Power (Constitution, see huntProfile). */
 function martialBase(lvl: number, zoneOf: (l: number) => number, power: number): number {
   const ref = refPowerAt(zoneOf(lvl));
@@ -599,17 +592,17 @@ export function bossDuelDef(zi: number): SecretGroveDef | null {
   const zone = ZONES[zi];
   if (!zone) return null;
   const s = monsterStats(zi, 10);
-  // In the arena your party fights too: the guardian is built against your whole Power (duelPartyFactor).
-  const f = T.duelPartyFactor[Math.min(zi, T.duelPartyFactor.length - 1)];
+  // A duel against your Combat Power (duelFoe), harder than meeting the guardian on the hunt.
+  const rec = Math.round(T.refPower[zi] * T.bossPower);
+  const foe = duelFoe(rec);
   return {
     id: `zoneboss_${zone.id}`,
     name: zone.name,
     tierLabel: `Guardian · Lv ${s.level}`,
     enemyName: zone.boss.name,
-    recommendedPower: Math.round(T.refPower[zi] * T.bossPower * f),
-    // A duel is harder than meeting the guardian on the hunt (duelHpOfRec, duelAtkOfRec).
-    enemyMaxHp: Math.round(Math.max(s.hp * f, T.refPower[zi] * T.bossPower * f * T.duelHpOfRec)),
-    enemyAtk: Math.round(Math.max(s.atk * f, T.refPower[zi] * T.bossPower * f * T.duelAtkOfRec)),
+    recommendedPower: rec,
+    enemyMaxHp: foe.hp,
+    enemyAtk: foe.atk,
     minGateLevel: 0,
     rewardStones: Math.round(T.refPower[zi] * 0.6),
     drops: zone.boss.drops.filter((d) => d.key !== "stones" && RESOURCES[d.key as ResourceKey]) as SecretGroveDef["drops"],
@@ -664,6 +657,29 @@ export function hasFood(state: GameState): boolean {
 
 export { getDish };
 
+/** The fractional zone where a refHunter stat reaches `v`, as a Power on the refPower scale. */
+function powerForHunterStat(v: number, key: "atk" | "hp"): number {
+  const r = T.refHunter;
+  if (v <= r[0][key]) return T.refPower[0] * (v / r[0][key]);
+  for (let i = 0; i < r.length - 1; i++) {
+    if (v <= r[i + 1][key]) return refPowerAt(i + (v - r[i][key]) / (r[i + 1][key] - r[i][key]));
+  }
+  const last = r.length - 1;
+  return T.refPower[Math.min(last, T.refPower.length - 1)] * (v / r[last][key]);
+}
+
+/**
+ * Combat Power (playtest, Nov 2026: “for combat we should purely look at combat level and separate it from Qi”):
+ * your fighting strength on the Power scale, read from your hunting attack and health (your style and Iron Body
+ * levels, fighting gear, sets, dishes; your realm and sect only nudge them). Duels hit with it, and recommended
+ * Power for duels and campaigns is measured against it. A typical hunter of a zone has that zone's refPower.
+ */
+export function combatPower(state: GameState, rates = calculateEconomyRates(state)): number {
+  const p = huntProfile(state, rates);
+  return Math.round(Math.sqrt(powerForHunterStat(p.atk, "atk") * powerForHunterStat(p.maxHp, "hp")));
+}
+
+
 /**
  * Your health in an arena duel (grove beasts, guardians, campaign bosses): your Constitution (the hunt's health,
  * from Iron Body and your gear), a little more for standing your ground with allies. It used to be your whole
@@ -671,4 +687,16 @@ export { getDish };
  */
 export function duelMaxHp(state: GameState, rates = calculateEconomyRates(state)): number {
   return Math.round(huntProfile(state, rates).maxHp * T.duelHpOfHunt);
+}
+
+/** A won duel teaches you too (playtest: Keep hunting a grove left your fighting levels where they were): your
+ *  style and Iron Body gain what about `duelXpSeconds` of hunting at the foe's level would give, × `mult`
+ *  (a campaign boss teaches more). */
+export function awardDuelXp(state: GameState, rec: number, mult = 1, now = Date.now()): GameState {
+  const zi = Math.min(T.xpPerSec.length - 1, Math.max(0, Math.round(zoneForPower(rec))));
+  const xp = Math.round(T.xpPerSec[zi] * T.duelXpSeconds * mult);
+  const style = getMartial(state).style;
+  let next = addSkillXp(state, style, xp, now);
+  next = addSkillXp(next, "ironbody", Math.round(xp * T.ironXpShare), now);
+  return next;
 }

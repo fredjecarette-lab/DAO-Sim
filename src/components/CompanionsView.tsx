@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Grid2x2, Grid3x3, List, SlidersHorizontal } from "lucide-react";
+import { Grid2x2, Grid3x3, LayoutGrid, List, SlidersHorizontal } from "lucide-react";
 import {
   REALM_TARGETS,
   TailoredGiftKey,
@@ -28,7 +28,8 @@ import { CompanionCard, companionStatus } from "./companions/CompanionCard";
 import { RosterGrid, type RosterView } from "./companions/RosterGrid";
 
 const ROSTER_VIEW_KEY = "dao:roster-view";
-const ROSTER_VIEW_LABEL: Record<RosterView, string> = { list: "List", grid2: "Portraits · 2 a row", grid4: "Portraits · 4 a row" };
+const ROSTER_VIEW_LABEL: Record<RosterView, string> = { list: "List", grid2: "Portraits · 2 a row", grid3: "Portraits · 3 a row", grid4: "Portraits · 4 a row" };
+const ROSTER_VIEW_NEXT: Record<RosterView, RosterView> = { list: "grid2", grid2: "grid3", grid3: "grid4", grid4: "list" };
 import { CompanionPage, type CompanionPageTab } from "./companions/CompanionPage";
 import { GateMeetingModal } from "./companions/GateMeetingModal";
 import { getArrivalScene } from "../data/guidedDialogue";
@@ -198,7 +199,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   const [rosterView, setRosterViewState] = useState<RosterView>(() => {
     try {
       const v = localStorage.getItem(ROSTER_VIEW_KEY);
-      return v === "grid2" || v === "grid4" ? v : "list";
+      return v === "grid2" || v === "grid3" || v === "grid4" ? v : "list";
     } catch {
       return "list";
     }
@@ -433,11 +434,11 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
         </div>
         <button
           type="button"
-          onClick={() => setRosterView(rosterView === "list" ? "grid2" : rosterView === "grid2" ? "grid4" : "list")}
-          aria-label={`Roster view: ${ROSTER_VIEW_LABEL[rosterView]}. Tap for ${ROSTER_VIEW_LABEL[rosterView === "list" ? "grid2" : rosterView === "grid2" ? "grid4" : "list"]}`}
+          onClick={() => setRosterView(ROSTER_VIEW_NEXT[rosterView])}
+          aria-label={`Roster view: ${ROSTER_VIEW_LABEL[rosterView]}. Tap for ${ROSTER_VIEW_LABEL[ROSTER_VIEW_NEXT[rosterView]]}`}
           className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-full text-ink-2"
         >
-          {rosterView === "list" ? <List className="h-[18px] w-[18px]" /> : rosterView === "grid2" ? <Grid2x2 className="h-[18px] w-[18px]" /> : <Grid3x3 className="h-[18px] w-[18px]" />}
+          {rosterView === "list" ? <List className="h-[18px] w-[18px]" /> : rosterView === "grid2" ? <Grid2x2 className="h-[18px] w-[18px]" /> : rosterView === "grid3" ? <Grid3x3 className="h-[18px] w-[18px]" /> : <LayoutGrid className="h-[18px] w-[18px]" />}
         </button>
         <button
           type="button"
@@ -497,7 +498,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
       ) : rosterView !== "list" ? (
         <RosterGrid
           key={`${filter}_${realmFilter}_${genderFilter}_${rosterView}`}
-          cols={rosterView === "grid4" ? 4 : 2}
+          cols={rosterView === "grid4" ? 4 : rosterView === "grid3" ? 3 : 2}
           tiles={[...filteredCompanions]
             .sort((a, b) => Number(circle.includes(b.id)) - Number(circle.includes(a.id)))
             .map((c) => {
@@ -574,7 +575,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
       >
         <div className="mb-1 text-[11px] font-bold uppercase tracking-[0.1em] text-ink-3">View</div>
         <div className="mb-3 flex flex-wrap gap-x-1">
-          {(["list", "grid2", "grid4"] as const).map((v) => (
+          {(["list", "grid2", "grid3", "grid4"] as const).map((v) => (
             <Chip key={v} selected={rosterView === v} onClick={() => setRosterView(v)}>
               {ROSTER_VIEW_LABEL[v]}
             </Chip>

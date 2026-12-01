@@ -1580,8 +1580,8 @@ for (const t of REALM_TARGETS) {
   const r = CAMPAIGN_REALM_BY_CHAPTER[t.minChapter ?? 2] ?? 1;
   // The Martial overhaul: a campaign boss has a Combat Level (a few levels into the realm's hunting ground) and is a
   // duel foe of that level who faces your whole party (game/combatMath.ts). The spoils still grow with the realm.
-  const level = 4 + 8 * r;
-  const foe = duelFoe(level, MARTIAL_TUNING.campaignRounds);
+  const level = 4 + 7 * r;
+  const foe = duelFoe(level, MARTIAL_TUNING.campaignRounds, 3, MARTIAL_TUNING.campaignHitsToFell);
   const pay = Math.max(1, (MARTIAL_TUNING.refPower[r] * CAMPAIGN_TUNING.recOfRef) / t.recommendedPower);
   t.recommendedPower = level;
   t.recommendedLevel = level;

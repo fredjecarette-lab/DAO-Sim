@@ -5,7 +5,7 @@
 import type { GameState, GearInstance, ResourceKey, SecretGroveDef } from "../types/game";
 import type { CombatStance, CombatStyle, MartialState, MonsterDef, MonsterStats, ZoneDef } from "../types/martial";
 import { MARTIAL_TUNING as T, monsterLevel } from "../data/martial/tuning";
-import { COMBAT, STANCE_SHARES, VITALITY_SHARE, combatLevelOf, dishHeal, duelFoe, foeRating, gearRequirement, healthFor, hitDamage, itemCombatStats, landChance, rating, typicalHit, typicalHp } from "./combatMath";
+import { COMBAT, STANCE_SHARES, VITALITY_SHARE, combatLevelOf, dishHeal, typicalLeech, duelFoe, foeRating, gearRequirement, healthFor, hitDamage, itemCombatStats, landChance, rating, typicalHit, typicalHp } from "./combatMath";
 import { ZONES } from "../data/martial/zones";
 import { calculateEconomyRates } from "../data/gameData";
 import { DISHES, getDish } from "../data/skills/recipes";
@@ -90,21 +90,23 @@ const STATS_CACHE = new Map<string, MonsterStats>();
 /** Stats of a creature of this rank in this zone (see MARTIAL_TUNING). */
 export function monsterStats(zi: number, rank: number): MonsterStats {
   const key = `${zi}:${rank}`;
-  const hit = STATS_CACHE.get(key);
-  if (hit) return hit;
+  const cached = STATS_CACHE.get(key);
+  if (cached) return cached;
   // Built against the typical fighter of its level (game/combatMath.ts): about rankHits landed blows to fell, about
   // rankDamage of that fighter's health lost per fight; blows land 72% of the time on both sides at an even match.
   const level = monsterLevel(zi, Math.min(rank, 10));
+  const tier = Math.min(COMBAT.maxTier, zi + 1);
   const r = Math.min(rank, 9);
   const hits = T.rankHits[r];
   const fightMs = (hits / COMBAT.baseHit) * T.styles.blade.attackMs;
   const landed = Math.max(1, (fightMs / T.monsterAttackMs) * COMBAT.baseHit);
+  const hit = typicalHit(level, tier);
   const out: MonsterStats = {
     level,
-    hp: Math.max(5, Math.round(hits * typicalHit(level))),
+    hp: Math.max(5, Math.round(hits * hit)),
     // (A typical fighter's lifesteal is made up for, so a fight still costs that share: only lifesteal above it helps.)
-    atk: Math.max(1, Math.round((T.rankDamage[r] * typicalHp(level) + 0.04 * hits * typicalHit(level)) / landed)),
-    def: Math.round(foeRating(level)),
+    atk: Math.max(1, Math.round((T.rankDamage[r] * typicalHp(level, tier) + typicalLeech(level, tier) * hits * hit) / landed)),
+    def: Math.round(foeRating(level, tier)),
     attackMs: T.monsterAttackMs,
     xp: Math.round((T.xpPerSec[zi] * fightMs * (1 + 0.04 * (r - 1))) / 1000),
   };
@@ -337,7 +339,8 @@ export function huntProfile(state: GameState, rates = calculateEconomyRates(stat
     attackMs: trait.attackMs / (1 + cp.haste),
     crit: Math.min(0.75, trait.crit + gear.crit + cp.crit),
     critMult: T.critMult,
-    lifesteal: Math.min(0.5, gear.lifesteal / 100 + cp.leech + (sk?.lifestealPct ?? 0)),
+    // Capped on the hunt: past a fifth, lifesteal would make a fighter untouchable (a late-game tuning sim).
+    lifesteal: Math.min(0.2, gear.lifesteal / 100 + cp.leech + (sk?.lifestealPct ?? 0)),
     spoilsPct: gear.spoilsPct + life.huntSpoils * 100 + cp.spoils * 100,
     power,
     zoneBonus,

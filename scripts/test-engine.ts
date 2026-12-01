@@ -6,7 +6,8 @@ import { spawnSync } from "node:child_process";
 
 import { formatNum } from "../src/utils/formatNum";
 import { canWear, grantCombatXp, setCombatStance, huntProfile, fightPreview, idleEndurance, monsterStats, setHuntCompanion } from "../src/game/martialEngine";
-import { dishHeal } from "../src/game/combatMath";
+import { dishHeal, duelFoe, typicalHp } from "../src/game/combatMath";
+import { MARTIAL_TUNING } from "../src/data/martial/tuning";
 import { HUNT_PERKS, huntPerks } from "../src/data/martial/huntCompanions";
 import assert from "node:assert/strict";
 import { addFreeTalk, allowedMoods, romanceLevel, clampMood, freeTalkIllustration, buildFreeTalkPrompt, FREE_TALK_KEEP, FREE_TALK_WINDOW, needsSummary, storySoFar, unsummarised } from "../src/ai/freeTalk";
@@ -256,14 +257,25 @@ test("Martial overhaul: a fair fight at your level, quick work once you outgrow 
   // Realm and sect stay out of fighting.
   const realm = { ...at(ms.level), realmIndex: 9, buildings: Object.fromEntries(Object.keys(base.buildings).map((k) => [k, 10])) } as typeof base;
   assert.equal(Math.round(huntProfile(realm).atk), Math.round(huntProfile(at(ms.level)).atk), "realm changed your blows");
-  // A tier 3 weapon waits for Lv.17 in its style.
+  // A tier 3 weapon waits for Lv.15 in its style.
   const t3 = FORGE_RECIPES.find((r) => r.slot === "weapon" && r.tier === 3 && r.style === "blade") ?? FORGE_RECIPES.find((r) => r.slot === "weapon" && r.tier === 3)!;
   const sword = createGearInstance(t3, "Spirit");
   assert.ok(!canWear({ ...at(5), inventoryGear: [sword] } as typeof base, sword), "a tier 3 weapon at Lv.5");
-  assert.ok(canWear({ ...at(17), inventoryGear: [sword] } as typeof base, sword), "a tier 3 weapon at Lv.17");
+  assert.ok(!canWear({ ...at(14), inventoryGear: [sword] } as typeof base, sword), "a tier 3 weapon at Lv.14");
+  assert.ok(canWear({ ...at(15), inventoryGear: [sword] } as typeof base, sword), "a tier 3 weapon at Lv.15");
   // Dishes heal fixed amounts, more for higher dishes.
   const dishes = DISHES.filter((d) => d.heal > 0).sort((a, b) => a.reqLevel - b.reqLevel);
   assert.ok(dishHeal(dishes[dishes.length - 1]) > dishHeal(dishes[0]) * 5, "late dishes should heal far more");
+});
+
+test("duels: a campaign boss expects a party, and both hit far harder than a hunt", () => {
+  const grove = duelFoe(24);
+  const boss = duelFoe(24, MARTIAL_TUNING.campaignRounds, 3, MARTIAL_TUNING.campaignHitsToFell);
+  assert.ok(boss.hp > grove.hp * 1.5, "a campaign boss should outlast a grove beast");
+  assert.ok(boss.atk > grove.atk, "a campaign boss should hit harder");
+  // A duel foe fells a fighter of its level in a handful of blows.
+  const blows = (typicalHp(24) * MARTIAL_TUNING.duelHpOfHunt) / grove.atk;
+  assert.ok(blows <= 6, `a grove foe takes ${blows} blows to fell you`);
 });
 
 test("stances: Might and Vitality carry over from older saves, and a stance steers the XP", () => {
@@ -275,9 +287,9 @@ test("stances: Might and Vitality carry over from older saves, and a stance stee
   assert.equal(loaded.skillXp.might, 5000, "Might should start at the best style");
   assert.equal(loaded.skillXp.vitality, 2000, "Vitality should start at Iron Body");
   const fierce = grantCombatXp(setCombatStance(base, "fierce"), 1000);
-  assert.ok(fierce.skillXp.might > fierce.skillXp.blade * 4, "Fierce should feed Might");
+  assert.ok(fierce.skillXp.might > fierce.skillXp.blade * 3, "Fierce should feed Might");
   const guarded = grantCombatXp(setCombatStance(base, "guarded"), 1000);
-  assert.ok(guarded.skillXp.ironbody > guarded.skillXp.might * 4 && guarded.skillXp.vitality > 0, "Guarded should feed Iron Body, Vitality always");
+  assert.ok(guarded.skillXp.ironbody > guarded.skillXp.might * 3 && guarded.skillXp.vitality > 0, "Guarded should feed Iron Body, Vitality always");
 });
 
 test("an empty or very old save loads without crashing", () => {

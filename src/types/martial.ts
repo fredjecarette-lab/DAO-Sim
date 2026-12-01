@@ -5,7 +5,11 @@ import type { ResourceKey } from "./game";
 
 /** The three fighting styles (Iron Body levels from every fight). */
 export type CombatStyle = "blade" | "flyingsword" | "spellcraft";
-export type CombatSkillId = CombatStyle | "ironbody";
+/** The fighting skills: a style (how often your blows land: Attack), Might (how hard: Strength), Iron Body (how
+ *  often you are hit: Defence) and Vitality (your health: Hitpoints). The Martial overhaul, Dec 2026. */
+export type CombatStance = "balanced" | "precise" | "fierce" | "guarded";
+
+export type CombatSkillId = CombatStyle | "might" | "ironbody" | "vitality";
 
 /** What a creature is; used for lore, art and which style it fears. */
 export type MonsterKind = "beast" | "spirit" | "construct" | "cultivator" | "demon" | "undead" | "dragon" | "celestial";
@@ -105,6 +109,9 @@ export interface MartialState {
   recent: { at: number; monsterId: string; text: string }[];
   /** The one companion hunting beside you (World › Hunt), if any. Optional: older saves have none. */
   companionId?: string;
+  /** Where your fighting XP goes (the stances, Dec 2026): Balanced shares it; Precise to your style (landing blows),
+   *  Fierce to Might (damage), Guarded to Iron Body (guard). Vitality always gains a share. Optional: Balanced. */
+  stance?: CombatStance;
   /** The spoils of the latest kill(s), for the live view to show them flying out (optional). */
   lastSpoils?: { at: number; monsterId: string; kills: number; stones: number; drops: Partial<Record<string, number>> };
 }

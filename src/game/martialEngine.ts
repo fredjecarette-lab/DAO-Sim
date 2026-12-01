@@ -3,9 +3,9 @@
 // Fights are resolved from expected values, so offline catch-up is cheap and exact.
 
 import type { GameState, GearInstance, ResourceKey, SecretGroveDef } from "../types/game";
-import type { CombatStyle, MartialState, MonsterDef, MonsterStats, ZoneDef } from "../types/martial";
+import type { CombatStance, CombatStyle, MartialState, MonsterDef, MonsterStats, ZoneDef } from "../types/martial";
 import { MARTIAL_TUNING as T, monsterLevel } from "../data/martial/tuning";
-import { COMBAT, combatLevelOf, dishHeal, duelFoe, foeRating, gearRequirement, healthFor, hitDamage, itemCombatStats, landChance, rating, typicalHit, typicalHp } from "./combatMath";
+import { COMBAT, STANCE_SHARES, VITALITY_SHARE, combatLevelOf, dishHeal, duelFoe, foeRating, gearRequirement, healthFor, hitDamage, itemCombatStats, landChance, rating, typicalHit, typicalHp } from "./combatMath";
 import { ZONES } from "../data/martial/zones";
 import { calculateEconomyRates } from "../data/gameData";
 import { DISHES, getDish } from "../data/skills/recipes";
@@ -157,8 +157,11 @@ export function masteryDamage(kills: number): number {
 
 export interface HuntProfile {
   style: CombatStyle;
+  /** Landing blows (your style), damage (Might), guard (Iron Body), health (Vitality). */
   styleLevel: number;
+  mightLevel: number;
   ironLevel: number;
+  vitalityLevel: number;
   /** Attack per swing before crits and matchups. */
   atk: number;
   /** Guard rating (Iron Body + armour tier): how often creatures land on you. */
@@ -196,7 +199,22 @@ const skillLv = (state: GameState, id: string) => levelForXp((state.skillXp as R
 
 export function combatLevel(state: GameState): number {
   const best = Math.max(...(["blade", "flyingsword", "spellcraft"] as const).map((x) => skillLv(state, x)));
-  return combatLevelOf(best, skillLv(state, "ironbody"));
+  return combatLevelOf(best, skillLv(state, "might"), skillLv(state, "ironbody"), skillLv(state, "vitality"));
+}
+
+/** Give a fight's XP by your stance (game/combatMath.ts STANCE_SHARES): your style, Might and Iron Body share it, and
+ *  Vitality always gains a third. */
+export function grantCombatXp(state: GameState, xp: number, now = Date.now()): GameState {
+  const m = getMartial(state);
+  const sh = STANCE_SHARES[m.stance ?? "balanced"];
+  let next = addSkillXp(state, m.style, Math.round(xp * sh.style), now);
+  next = addSkillXp(next, "might", Math.round(xp * sh.might), now);
+  next = addSkillXp(next, "ironbody", Math.round(xp * sh.ironbody), now);
+  return addSkillXp(next, "vitality", Math.round(xp * VITALITY_SHARE), now);
+}
+
+export function setCombatStance(state: GameState, stance: CombatStance): GameState {
+  return withMartial(state, { stance });
 }
 
 /** Can you wear this piece yet? (weapons: that style's level; the rest: Iron Body; game/combatMath.ts). */
@@ -255,7 +273,9 @@ export function huntProfile(state: GameState, rates = calculateEconomyRates(stat
   const style = m.style;
   const trait = T.styles[style];
   const styleLevel = skillLv(state, style);
+  const mightLevel = skillLv(state, "might");
   const ironLevel = skillLv(state, "ironbody");
+  const vitalityLevel = skillLv(state, "vitality");
   const gear = combatGear(state);
   const gearAtk =
     gear.attackByStyle[style] +
@@ -293,7 +313,7 @@ export function huntProfile(state: GameState, rates = calculateEconomyRates(stat
   // bridge from cultivation.
   const sk = rates.skillBonuses;
   const atk =
-    hitDamage(styleLevel, gearAtk) *
+    hitDamage(mightLevel, gearAtk) *
     trait.dmg *
     (1 + attackPct + life.huntAttack) *
     (1 + cp.strike + cp.style) *
@@ -301,12 +321,15 @@ export function huntProfile(state: GameState, rates = calculateEconomyRates(stat
   const armorTier = gear.armorTierSum / 11;
   const def = rating(ironLevel + COMBAT.ironTrail, armorTier) * (1 + defensePct + life.huntDefense);
   const accRating = rating(styleLevel, gear.weaponTier[style]);
-  const maxHp = Math.round(healthFor(ironLevel, gear.hp) * (rates.lifeBonuses?.hpMult ?? 1) * (1 + hpPct + life.huntHp));
+  // Landing blows from your style, damage from Might, guard from Iron Body, health from Vitality (the stances).
+  const maxHp = Math.round(healthFor(vitalityLevel, gear.hp) * (rates.lifeBonuses?.hpMult ?? 1) * (1 + hpPct + life.huntHp));
   const power = combatLevel(state);
   return {
     style,
     styleLevel,
+    mightLevel,
     ironLevel,
+    vitalityLevel,
     atk,
     def,
     accRating,
@@ -604,8 +627,7 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
       }),
     };
     if (raised.length > 0) state = { ...state, log: logLine(state, `Hardened by the hunt: ${raised.join(", ")}.`) };
-    state = addSkillXp(state, p.style, report.xp, now);
-    state = addSkillXp(state, "ironbody", Math.round(report.xp * T.ironXpShare), now);
+    state = grantCombatXp(state, report.xp, now);
   }
   return { state, report };
 }
@@ -698,9 +720,5 @@ export function duelMaxHp(state: GameState, rates = calculateEconomyRates(state)
  *  level would give, × `mult` (a campaign boss teaches more). */
 export function awardDuelXp(state: GameState, level: number, mult = 1, now = Date.now()): GameState {
   const zi = Math.min(T.xpPerSec.length - 1, Math.max(0, Math.floor((Math.max(1, level) - 1) / COMBAT.tierLevels)));
-  const xp = Math.round(T.xpPerSec[zi] * T.duelXpSeconds * mult);
-  const style = getMartial(state).style;
-  let next = addSkillXp(state, style, xp, now);
-  next = addSkillXp(next, "ironbody", Math.round(xp * T.ironXpShare), now);
-  return next;
+  return grantCombatXp(state, Math.round(T.xpPerSec[zi] * T.duelXpSeconds * mult), now);
 }

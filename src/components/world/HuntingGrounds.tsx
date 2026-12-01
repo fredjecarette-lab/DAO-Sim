@@ -6,7 +6,7 @@ import { dishHeal } from "../../game/combatMath";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { formatNum } from "../../utils/formatNum";
 import type { GameState, IdleSkillId, ResourceKey } from "../../types/game";
-import type { CombatStyle, MonsterDef, ZoneDef } from "../../types/martial";
+import type { CombatStance, CombatStyle, MonsterDef, ZoneDef } from "../../types/martial";
 import { ZONES } from "../../data/martial/zones";
 import { MARTIAL_TUNING as T } from "../../data/martial/tuning";
 import { SET_BONUS } from "../../data/martial/gearLines";
@@ -96,6 +96,14 @@ const IdleBadge: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfile
 
 const fmtSec = (ms: number) => (ms < 60000 ? `${Math.round(ms / 1000)}s` : `${(ms / 60000).toFixed(1)}m`);
 const n = (v: number) => formatNum(Math.round(v));
+
+/** The stances: where a fight's XP goes (game/combatMath.ts STANCE_SHARES). */
+const STANCE_META: Record<CombatStance, { name: string; sub: string; text: string }> = {
+  balanced: { name: "Balanced", sub: "All three", text: "Your style, Might and Iron Body share the XP evenly; Vitality gains a share as always." },
+  precise: { name: "Precise", sub: "Land blows", text: "Most XP to your style: your blows land more often, and heavier weapons open sooner." },
+  fierce: { name: "Fierce", sub: "Hit harder", text: "Most XP to Might: every blow that lands hits harder." },
+  guarded: { name: "Guarded", sub: "Be hit less", text: "Most XP to Iron Body: foes land less often on you, and heavier armour opens sooner." },
+};
 
 export const HuntingGrounds: React.FC<{
   game: GameState;
@@ -199,6 +207,16 @@ export const HuntingGrounds: React.FC<{
             <p className="mt-2 text-[11.5px] leading-snug text-ink-3">
               {STYLE_META[m.style].blurb} Each style keeps its own gear loadout.
             </p>
+            {/* Where your fighting XP goes (RuneScape's attack styles): Vitality always gains a share. */}
+            <div className="mt-2.5">
+              <Segmented<CombatStance>
+                label="Stance"
+                value={m.stance ?? "balanced"}
+                onChange={(st) => actions.setStance(st)}
+                options={(Object.keys(STANCE_META) as CombatStance[]).map((st) => ({ id: st, label: STANCE_META[st].name, sub: STANCE_META[st].sub }))}
+              />
+              <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">{STANCE_META[m.stance ?? "balanced"].text}</p>
+            </div>
             <div className="mt-2.5 grid grid-cols-4 gap-1.5">
               <StatTile label="Attack" value={n(prof.atk)} tone="vermilion" />
               <StatTile label="Defence" value={n(prof.def)} tone="jade" />
@@ -214,8 +232,9 @@ export const HuntingGrounds: React.FC<{
                   <span className="shrink-0 tabular-nums font-bold text-vermilion">Combat Lv {combatLevel(game)}</span>
                 </div>
                 <p className="mt-0.5 text-ink-3">
-                  Blows from {STYLE_META[m.style].name} Lv.{prof.styleLevel} and your weapon; guard and health from Iron Body Lv.{prof.ironLevel} and
-                  your armour. Every blow rolls to land: outgrow a ground and you stop missing. Both grow by hunting and winning duels.
+                  Landing blows: {STYLE_META[m.style].name} Lv.{prof.styleLevel} and your weapon. Their force: Might Lv.{prof.mightLevel}. Guard: Iron Body
+                  Lv.{prof.ironLevel} and your armour. Health: Vitality Lv.{prof.vitalityLevel}. Every blow rolls to land: outgrow a ground and you stop
+                  missing. All grow by hunting and winning duels, as your stance shares the XP.
                 </p>
                 {waiting.length > 0 && (
                   <p className="mt-1 font-semibold text-gold">

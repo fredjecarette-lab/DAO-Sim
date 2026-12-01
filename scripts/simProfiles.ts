@@ -44,7 +44,7 @@ export function hunter(zi: number, style: "blade" | "flyingsword" | "spellcraft"
   const g = profile(ZONES[zi].realmIndex);
   // The Martial overhaul: a ground spans 8 levels and you arrive at its first (Iron Body trailing by 3).
   const lvl = Math.min(99, 1 + zi * 8);
-  g.skillXp = { ...g.skillXp, [style]: XP_TABLE[lvl], ironbody: XP_TABLE[Math.max(1, lvl - 3)] } as GameState["skillXp"];
+  g.skillXp = { ...g.skillXp, [style]: XP_TABLE[lvl], might: XP_TABLE[lvl], ironbody: XP_TABLE[Math.max(1, lvl - 3)], vitality: XP_TABLE[Math.max(1, lvl - 3)] } as GameState["skillXp"];
   g.martial = { ...defaultMartial(), style, bossesDefeated: ZONES.slice(0, zi).map((z) => z.id) };
   if (gearLine) {
     const inv = [] as GameState["inventoryGear"];

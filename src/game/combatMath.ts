@@ -105,5 +105,16 @@ export function duelFoe(lvl: number, rounds = T.duelRounds): { hp: number; atk: 
 /** A dish heals a fixed amount: its share of the health of a fighter at the dish's level (cooking level ≈ combat level). */
 export const dishHeal = (dish: { heal: number; reqLevel: number }) => Math.round(dish.heal * 2 * typicalHp(dish.reqLevel + 5));
 
-/** Your combat level: two parts your best style, one part Iron Body (≈ your style level for a typical fighter). */
-export const combatLevelOf = (bestStyle: number, iron: number) => Math.max(1, Math.round((bestStyle * 2 + iron + COMBAT.ironTrail) / 3));
+/** Your combat level: your offence (best style and Might) counts twice your defence (Iron Body and Vitality), like
+ *  RuneScape's; ≈ your style level for a typical fighter. */
+export const combatLevelOf = (bestStyle: number, might: number, iron: number, vitality: number) =>
+  Math.max(1, Math.round((bestStyle + might + (iron + vitality) / 2 + COMBAT.ironTrail) / 3));
+
+/** Where a fight's XP goes, by stance: the stance's skill takes the lion's share, Vitality always gains a third. */
+export const STANCE_SHARES: Record<"balanced" | "precise" | "fierce" | "guarded", { style: number; might: number; ironbody: number }> = {
+  balanced: { style: 0.45, might: 0.45, ironbody: 0.45 },
+  precise: { style: 1, might: 0.175, ironbody: 0.175 },
+  fierce: { style: 0.175, might: 1, ironbody: 0.175 },
+  guarded: { style: 0.175, might: 0.175, ironbody: 1 },
+};
+export const VITALITY_SHARE = 0.33;

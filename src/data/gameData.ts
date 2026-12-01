@@ -2309,6 +2309,13 @@ export function normalizeState(input: Partial<GameState>): GameState {
       flyingsword: next.skillXp.flyingsword ?? 0,
       spellcraft: next.skillXp.spellcraft ?? 0,
       ironbody: next.skillXp.ironbody ?? 0,
+      // Might and Vitality (the stances, Dec 2026) start where an older save's fighting stood: Might at your best
+      // style, Vitality at your Iron Body, so nobody hits softer or holds less health than before.
+      might:
+        typeof parsed.skillXp?.might === "number"
+          ? parsed.skillXp.might
+          : Math.max(next.skillXp.blade ?? 0, next.skillXp.flyingsword ?? 0, next.skillXp.spellcraft ?? 0),
+      vitality: typeof parsed.skillXp?.vitality === "number" ? parsed.skillXp.vitality : next.skillXp.ironbody ?? 0,
       // Farming (planting) on older saves: past harvests count.
       farming:
         typeof parsed.skillXp?.farming === "number"

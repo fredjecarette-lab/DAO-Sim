@@ -149,8 +149,10 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
         </div>
       </div>
 
-      {ongoing && (
-        <div className="flex flex-wrap items-center gap-2">
+      {/* The controls stay in place when the fight ends (greyed out), so the page doesn't jump up and down as they
+          come and go (playtest). */}
+      {(
+        <div className={cx("flex flex-wrap items-center gap-2", !ongoing && "pointer-events-none opacity-40")} aria-hidden={!ongoing || undefined}>
           {onToggleAutoBattle && (
             <Button variant={isAuto ? "jade" : "ghost"} size="sm" onClick={onToggleAutoBattle} aria-pressed={isAuto}>
               {isAuto ? "Auto battle" : "Manual"}
@@ -192,8 +194,8 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
         combatStyle={combatStyle}
       />
 
-      {ongoing && (
-        <>
+      {(
+        <div className={cx("space-y-4", !ongoing && "pointer-events-none opacity-40")} aria-hidden={!ongoing || undefined} inert={!ongoing || undefined}>
           <p className="text-[11.5px] leading-snug text-ink-3">
             {isAuto
               ? "Fights on by itself, even on other tabs. Tap a skill any time for +15% focus."
@@ -252,7 +254,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
               </button>
             ))}
           </div>
-        </>
+        </div>
       )}
 
       {/* Battle log */}

@@ -27,7 +27,7 @@ export const MARTIAL_TUNING = {
   duelHpOfRec: 7,
   /** Your health in a duel: your hunting health (Constitution) × this. */
   duelHpOfHunt: 1.8,
-  duelAtkOfRec: 0.2,
+  duelAtkOfRec: 0.24,
 
   /**
    * The typical hunter arriving at each zone (attack, defense, health), measured by

@@ -2017,10 +2017,20 @@ export default function App() {
       return;
     }
     const intervalMs = (combat.speed ?? 1) === 2 ? 500 : 950;
-    const id = window.setInterval(() => {
-      setGame((prev) => runCombatRound(prev));
-    }, intervalMs);
-    return () => window.clearInterval(id);
+    // A breath before the first blow, so there is time to take the fight in hand (playtest: a grove duel was over
+    // before Manual could be tapped).
+    const firstDelay = combat.turn <= 1 ? 2200 : 0;
+    let id = 0;
+    const start = window.setTimeout(() => {
+      if (firstDelay) setGame((prev) => runCombatRound(prev));
+      id = window.setInterval(() => {
+        setGame((prev) => runCombatRound(prev));
+      }, intervalMs);
+    }, firstDelay);
+    return () => {
+      window.clearTimeout(start);
+      window.clearInterval(id);
+    };
   }, [game.activeCombat?.outcome, game.activeCombat?.autoBattle, game.activeCombat?.speed]);
 
   const handleHuntGroveAgain = (groveId: string) => {

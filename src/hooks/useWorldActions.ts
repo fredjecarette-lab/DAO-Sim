@@ -1,11 +1,12 @@
 // World actions moved out of App.tsx unchanged. Each handler only needs the game state.
 
+import { duelAutoPref, setDuelAutoPref } from "../utils/duelPrefs";
 import { rollGroveSpoils } from "../game/groveSpoils";
 import { showAcquisitions } from "../components/AcquiredStamp";
 import { campaignCalled } from "../game/campaignGate";
 import { queueReactions } from "../game/livingTogether";
 import { REALMS, REALM_TARGETS, TRAINING_MISSIONS, calculateEconomyRates, computeRomanceStage } from "../data/gameData";
-import { findDuelTarget, huntCompanion, recordBossVictory } from "../game/martialEngine";
+import { duelMaxHp, findDuelTarget, huntCompanion, recordBossVictory } from "../game/martialEngine";
 import { FORGE_RECIPES, RESOURCES, createGearInstance, getIdleSkillLevel } from "../data/craftingData";
 import { CITIES, MAX_ACTIVE_OUTPOSTS, REALM_OUTPOSTS, campaignMarchStart, evaluateCampaignPrep, getLocationDisplayName } from "../data/worldData";
 import { CropKey, MerchantStockItem, PillKey, ResourceKey, ScrollKey } from "../types/game";
@@ -53,7 +54,7 @@ export function useWorldActions(
       if (prev.activeCombat) return prev;
       if (!campaignCalled(prev, target)) return prev;
       const rates = calculateEconomyRates(prev);
-      const maxHp = rates.playerMaxHp;
+      const maxHp = duelMaxHp(prev, rates);
       return {
         ...prev,
         activeCombat: {
@@ -66,7 +67,7 @@ export function useWorldActions(
           roundStamp: Date.now(),
           partyIds: prev.partyIds,
           comboReady: true,
-          autoBattle: true,
+          autoBattle: duelAutoPref(),
           speed: 1,
           autoUseScrolls: true,
           activeActorId: "protagonist",
@@ -253,7 +254,7 @@ export function useWorldActions(
       const target = REALM_TARGETS.find((t) => t.id === camp.realmId);
       if (!target) return prev;
       const rates = calculateEconomyRates(prev);
-      const maxHp = Math.round(rates.playerMaxHp * (1 + camp.heroAtkBuffPct * 0.008));
+      const maxHp = Math.round(duelMaxHp(prev, rates) * (1 + camp.heroAtkBuffPct * 0.008));
       const startHp = Math.max(20, Math.round((maxHp * camp.heroHpPct) / 100));
       const enemyScale = 1 - camp.bossWeakenPct / 100;
       const enemyMaxHp = Math.max(80, Math.round(target.enemyMaxHp * enemyScale));
@@ -271,7 +272,7 @@ export function useWorldActions(
           roundStamp: Date.now(),
           partyIds: prev.partyIds,
           comboReady: true,
-          autoBattle: true,
+          autoBattle: duelAutoPref(),
           speed: 1,
           autoUseScrolls: true,
           activeActorId: "protagonist",
@@ -312,7 +313,7 @@ export function useWorldActions(
     setGame((prev) => {
       if (prev.activeCombat) return prev;
       const rates = calculateEconomyRates(prev);
-      const maxHp = rates.playerMaxHp;
+      const maxHp = duelMaxHp(prev, rates);
       return {
         ...prev,
         activeCombat: {
@@ -331,7 +332,7 @@ export function useWorldActions(
             return c ? [c.id] : [];
           })(),
           comboReady: true,
-          autoBattle: true,
+          autoBattle: duelAutoPref(),
           speed: 1,
           autoUseScrolls: true,
           activeActorId: "protagonist",
@@ -521,6 +522,8 @@ export function useWorldActions(
   };
 
   const handleToggleAutoBattle = () => {
+    const cur = game.activeCombat;
+    if (cur) setDuelAutoPref(cur.autoBattle === false);
     setGame((prev) =>
       prev.activeCombat
         ? {

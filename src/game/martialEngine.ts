@@ -222,6 +222,24 @@ export function combatLevel(state: GameState): number {
 }
 
 /** Your hunting stats. `companionOverride`: undefined = the chosen companion, null = alone, an id = that one. */
+/** The zone a style level is typical for (a hunter arrives at zone z at style level 1 + 7z). */
+const styleZone = (lvl: number) => Math.max(0, (lvl - 1) / 7);
+/** …and an Iron Body level (it trails the style by about four levels: 1, 4, 11, 18…). */
+const ironZone = (lvl: number) => (lvl <= 4 ? Math.max(0, (lvl - 1) / 3) : (lvl + 3) / 7);
+/** refPower at a fractional zone. */
+function refPowerAt(z: number): number {
+  const r = T.refPower;
+  const i = Math.min(r.length - 1, Math.floor(z));
+  const f = Math.min(1, z - i);
+  return i >= r.length - 1 ? r[r.length - 1] : r[i] + (r[i + 1] - r[i]) * f;
+}
+/** The Power your fighting skill stands for, nudged by your real Power (Constitution, see huntProfile). */
+function martialBase(lvl: number, zoneOf: (l: number) => number, power: number): number {
+  const ref = refPowerAt(zoneOf(lvl));
+  const nudge = Math.min(T.conNudgeMax, Math.max(T.conNudgeMin, Math.pow(Math.max(1, power) / ref, T.conNudgeExp)));
+  return ref * nudge;
+}
+
 export function huntProfile(state: GameState, rates = calculateEconomyRates(state), companionOverride?: string | null): HuntProfile {
   const m = getMartial(state);
   const style = m.style;
@@ -262,15 +280,22 @@ export function huntProfile(state: GameState, rates = calculateEconomyRates(stat
       else cp[d.kind] += d.value;
     }
   }
+  // Constitution (playtest, Nov 2026: “so much health compared to the boss beast… food and items irrelevant; maybe a
+  // constitution stat only related to fight skills”): your fighting strength grows with the skills you level by
+  // fighting. Attack is built on the Power typical of your style level, defence and health on your Iron Body's;
+  // your real Power only nudges them (between ×0.8 and ×1.6), so a high realm or a big sect no longer makes a
+  // Combat Lv.1 hunter a wall. For the typical hunter (Power matching their levels) nothing changes.
+  const atkBase = martialBase(styleLevel, styleZone, power);
+  const conBase = martialBase(ironLevel, ironZone, power);
   const atk =
-    (power * T.attackPerPower + gearAtk) *
+    (atkBase * T.attackPerPower + gearAtk) *
     (1 + (styleLevel - 1) * T.attackPerStyleLevel) *
     trait.dmg *
     (1 + attackPct + life.huntAttack) *
     (1 + cp.strike + cp.style);
-  const def = (power * T.defensePerPower + gear.defense) * (1 + (ironLevel - 1) * T.defensePerIronLevel) * (1 + defensePct + life.huntDefense);
-  // Health from your own Power too (playerMaxHp counts the party).
-  const ownHp = rates.playerMaxHp * (power / Math.max(1, rates.playerPower));
+  const def = (conBase * T.defensePerPower + gear.defense) * (1 + (ironLevel - 1) * T.defensePerIronLevel) * (1 + defensePct + life.huntDefense);
+  // Health: the same 2.1 per point of Power as before, on your Constitution (Body Tempering's battle health counts).
+  const ownHp = conBase * 2.1 * (rates.lifeBonuses?.hpMult ?? 1);
   const maxHp = Math.round((ownHp + gear.hp) * (1 + (ironLevel - 1) * T.hpPerIronLevel) * (1 + hpPct + life.huntHp));
   return {
     style,
@@ -638,3 +663,12 @@ export function hasFood(state: GameState): boolean {
 }
 
 export { getDish };
+
+/**
+ * Your health in an arena duel (grove beasts, guardians, campaign bosses): your Constitution (the hunt's health,
+ * from Iron Body and your gear), a little more for standing your ground with allies. It used to be your whole
+ * Power × 2.1, party included, so a day-two sect stood thousands of health against beasts that hit for sixty.
+ */
+export function duelMaxHp(state: GameState, rates = calculateEconomyRates(state)): number {
+  return Math.round(huntProfile(state, rates).maxHp * T.duelHpOfHunt);
+}

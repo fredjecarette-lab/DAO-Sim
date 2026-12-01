@@ -25,6 +25,8 @@ export const MARTIAL_TUNING = {
    * talismans, Guard and Dodge) decides it. Campaign bosses, grove beasts and guardian duels alike.
    */
   duelHpOfRec: 7,
+  /** Your health in a duel: your hunting health (Constitution) × this. */
+  duelHpOfHunt: 1.8,
   duelAtkOfRec: 0.2,
 
   /**
@@ -57,6 +59,10 @@ export const MARTIAL_TUNING = {
   ] as { atk: number; def: number; hp: number; crit?: number; critMult?: number; leech?: number }[],
 
   /** Your hunting stats from Power: attack, defense (Iron Body raises it). */
+  /** Constitution: how far your real Power moves the strength your fighting skills stand for (huntProfile). */
+  conNudgeExp: 0.3,
+  conNudgeMin: 0.8,
+  conNudgeMax: 1.6,
   attackPerPower: 0.08,
   defensePerPower: 0.06,
   /** Each level of your style skill: +X attack. Each Iron Body level: +X defense and health. */

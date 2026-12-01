@@ -1,3 +1,5 @@
+import { gearFightStats } from "../../game/martialEngine";
+import { levelForTier } from "../../game/combatMath";
 import { RARITY_STYLE } from "../../data/craftingData";
 import React, { useEffect, useRef, useState } from "react";
 import { formatNum } from "../../utils/formatNum";
@@ -935,6 +937,19 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
         })}
       </div>
       <p className="mt-2.5 text-[11.5px] text-ink-3">Favored gear (愛) suits {c.name}: +15% bonus.</p>
+      {(() => {
+        // What the weapon does in a duel (martialEngine.companionWeaponAttack): their blow is their level and this.
+        const wUid = gearSlots.weapon;
+        const w = wUid ? (gameState.inventoryGear ?? []).find((g) => g.uid === wUid) : undefined;
+        const his = c.gender === "male" ? "his" : "her";
+        const needs = w ? levelForTier(w.tier ?? 1) : 0;
+        const line = !w
+          ? `In a duel ${c.name} fights bare-handed, at well under ${his} full strength: give ${c.gender === "male" ? "him" : "her"} a weapon of ${his} level.`
+          : needs > c.level
+          ? `${w.name} waits for Lv.${needs}; until then ${c.name} fights bare-handed in a duel.`
+          : `In a duel ${c.name} strikes with ${w.name}: +${gearFightStats(w).attack} Atk on ${his} blows.`;
+        return <p className="mt-1 text-[11.5px] text-ink-3">{line}</p>;
+      })()}
       {p.onAutoEquipCompanion && (
         <Button variant="gold" size="sm" block className="mt-2.5" onClick={() => p.onAutoEquipCompanion?.(c.id)}>
           Auto-equip {c.gender === "male" ? "his" : "her"} best gear

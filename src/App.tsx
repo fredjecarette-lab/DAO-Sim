@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { SmoothCollapse } from "./components/ui/SmoothCollapse";
-import { awardDuelXp, findDuelTarget, findMonster, getMartial, huntProfile } from "./game/martialEngine";
-import { foeRating, hitDamage, landChance, typicalWeapon } from "./game/combatMath";
+import { awardDuelXp, companionWeaponAttack, findDuelTarget, findMonster, getMartial, huntProfile } from "./game/martialEngine";
+import { foeRating, hitDamage, landChance } from "./game/combatMath";
 import { MARTIAL_TUNING } from "./data/martial/tuning";
 import { SKILL_TUNING } from "./data/skills/tuning";
 import { openGuide } from "./data/handbook";
@@ -1834,17 +1834,17 @@ export default function App() {
     partyComps.forEach((c) => {
       if (c.combatRole === "Vanguard") {
         // Companions fight at their own level (a typical fighter of it), not with your strength.
-        const burst = Math.round(hitDamage(c.level, typicalWeapon(c.level)) * MARTIAL_TUNING.duelCompanionHits[0]);
+        const burst = Math.round(hitDamage(c.level, companionWeaponAttack(prev, c)) * MARTIAL_TUNING.duelCompanionHits[0]);
         if (!didDodge) totalDmg += burst;
         compActions.push(`${c.name} [${c.signatureSkill}]${didDodge ? " covers" : ` +${burst}`}`);
       } else if (c.combatRole === "Tactician") {
-        const strike = Math.round(hitDamage(c.level, typicalWeapon(c.level)) * MARTIAL_TUNING.duelCompanionHits[1]);
+        const strike = Math.round(hitDamage(c.level, companionWeaponAttack(prev, c)) * MARTIAL_TUNING.duelCompanionHits[1]);
         if (!didDodge) totalDmg += strike;
         weakenPct = Math.min(0.45, weakenPct + 0.18);
         compActions.push(`${c.name} weakens enemy (-18% ATK${didDodge ? "" : `, +${strike}`})`);
       } else {
         const wardHeal = Math.round(combat.playerMaxHp * MARTIAL_TUNING.duelSupportHeal);
-        const bolt = Math.round(hitDamage(c.level, typicalWeapon(c.level)) * MARTIAL_TUNING.duelCompanionHits[2]);
+        const bolt = Math.round(hitDamage(c.level, companionWeaponAttack(prev, c)) * MARTIAL_TUNING.duelCompanionHits[2]);
         totalHeal += wardHeal;
         if (!didDodge) totalDmg += bolt;
         compActions.push(`${c.name} heals +${wardHeal} HP${didDodge ? "" : ` & +${bolt}`}`);

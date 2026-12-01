@@ -1597,10 +1597,12 @@ export interface CityDef {
 }
 
 export interface CampaignPrepSpec {
-  minGearTier: number;
+  /** No longer read: the tier is the boss's (its Combat Level's tier: worldData.evaluateCampaignPrep). */
+  minGearTier?: number;
   /** How many worn pieces (of twelve slots) must be of that tier or better. */
   minGearPieces?: number;
-  minTechMastery: number;
+  /** Dishes of your chosen provision in the bag (they heal you in the duel). */
+  minDishes: number;
   minPills: number;
   minScrolls: number;
 }

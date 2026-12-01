@@ -5,12 +5,12 @@
 import type { GameState, GearInstance, ResourceKey, SecretGroveDef } from "../types/game";
 import type { CombatStance, CombatStyle, MartialState, MonsterDef, MonsterStats, ZoneDef } from "../types/martial";
 import { MARTIAL_TUNING as T, monsterLevel } from "../data/martial/tuning";
-import { COMBAT, STANCE_SHARES, VITALITY_SHARE, combatLevelOf, dishHeal, typicalLeech, duelFoe, foeRating, gearRequirement, healthFor, hitDamage, itemCombatStats, landChance, rating, typicalHit, typicalHp } from "./combatMath";
+import { COMBAT, STANCE_SHARES, levelForTier, typicalWeapon, VITALITY_SHARE, combatLevelOf, dishHeal, typicalLeech, duelFoe, foeRating, gearRequirement, healthFor, hitDamage, itemCombatStats, landChance, rating, typicalHit, typicalHp } from "./combatMath";
 import { ZONES } from "../data/martial/zones";
 import { calculateEconomyRates } from "../data/gameData";
 import { DISHES, getDish } from "../data/skills/recipes";
 import { XP_TABLE, levelForXp } from "../data/skills/xp";
-import { RESOURCES, SECRET_GROVES, createGearInstance, getEffectiveGearStats, rollGearRarity } from "../data/craftingData";
+import { FORGE_RECIPES, RESOURCES, SECRET_GROVES, createGearInstance, getEffectiveGearStats, rollGearRarity } from "../data/craftingData";
 import { SET_BONUS, gearDropRecipe } from "../data/martial/gearLines";
 import { addSkillXp } from "./skillsEngine";
 import { collectLifeBonuses } from "../data/skills/bonuses";
@@ -227,6 +227,22 @@ export function canWear(state: GameState, g: GearInstance): boolean {
 }
 
 /** What you wear, for fighting: pieces you can wear count; the rest wait for your level. */
+const RECIPE_POWER = new Map(FORGE_RECIPES.map((r) => [r.id, r.baseStats.power ?? 0]));
+/** A piece's attack, guard and health in a fight (older pieces rebuilt on their tier: combatMath.itemCombatStats). */
+export function gearFightStats(g: GearInstance): { attack: number; defense: number; hp: number } {
+  return itemCombatStats(g.slot, getEffectiveGearStats(g), { tier: g.tier ?? 1, basePower: RECIPE_POWER.get(g.recipeId) ?? 0 });
+}
+
+/** A companion's blow in a duel: their level and the weapon they wear (one of a tier above their level waits, like
+ *  yours). Without one they fight at bareHand of a typical weapon, so arming them pays (an audit, Dec 2026: their gear
+ *  used to do nothing in a fight). */
+export function companionWeaponAttack(state: GameState, c: { id: string; level: number }): number {
+  const uid = state.companionGear?.[c.id]?.weapon;
+  const g = uid ? state.inventoryGear.find((x) => x.uid === uid) : undefined;
+  const worn = g && levelForTier(g.tier ?? 1) <= c.level ? gearFightStats(g).attack : 0;
+  return Math.max(worn, typicalWeapon(c.level) * T.companionBareHand);
+}
+
 export function combatGear(state: GameState) {
   const byUid = new Map(state.inventoryGear.map((g) => [g.uid, g]));
   const out = {
@@ -248,8 +264,8 @@ export function combatGear(state: GameState) {
       out.tooHigh.push(g);
       continue;
     }
+    const c = gearFightStats(g);
     const eff = getEffectiveGearStats(g);
-    const c = itemCombatStats(g.slot, eff);
     if (g.slot === "weapon") {
       const styles: CombatStyle[] = g.style ? [g.style] : ["blade", "flyingsword", "spellcraft"];
       for (const st of styles) {

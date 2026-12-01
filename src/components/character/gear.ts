@@ -1,5 +1,6 @@
 import { RARITY_STYLE, getEffectiveGearStats } from "../../data/craftingData";
 import { SLOT_NAMES } from "../../data/martial/slots";
+import { gearFightStats } from "../../game/martialEngine";
 import type { EquipSlot, GameState, GearInstance } from "../../types/game";
 
 /** Slots shown on the hero (see data/martial/slots.ts for the full paper doll). */
@@ -28,12 +29,14 @@ export function wornByMap(game: GameState): Map<string, { holder: string; compan
 
 export function gearStatLine(g: GearInstance): string {
   const e = getEffectiveGearStats(g);
+  // Fighting stats as a fight reads them (older pieces carry only Power and are rebuilt on their tier).
+  const f = gearFightStats(g);
   const styleName = g.style === "flyingsword" ? "Flying Sword" : g.style === "spellcraft" ? "Spell" : g.style === "blade" ? "Blade" : "";
   return [
     `+${e.power} Power`,
-    e.attack ? `+${e.attack} ${styleName ? `${styleName} ` : ""}Atk` : "",
-    e.defense ? `+${e.defense} Def` : "",
-    e.hp ? `+${e.hp} HP` : "",
+    f.attack ? `+${f.attack} ${styleName ? `${styleName} ` : ""}Atk` : "",
+    f.defense ? `+${f.defense} Def` : "",
+    f.hp ? `+${f.hp} HP` : "",
     e.qiPerSecBonus ? `+${e.qiPerSecBonus} Qi/s` : "",
     e.breakBonus ? `+${e.breakBonus}% Break` : "",
     e.critChanceBonus ? `+${Math.round(e.critChanceBonus * 100)}% Crit` : "",

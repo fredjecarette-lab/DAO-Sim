@@ -47,16 +47,16 @@ export const CampaignPrepCard: React.FC<CampaignPrepCardProps> = ({
       tip: "Hunt to raise your fighting style and Iron Body, and wear better fighting gear.",
     },
     {
-      label: `Gear · T${report.spec.minGearTier}+`,
+      label: `Gear · T${report.gearTier}+`,
       value: `${report.gearPieces}/${report.needPieces} pieces`,
       ok: report.gearOk,
-      tip: `Wear ${report.needPieces} pieces of tier ${report.spec.minGearTier} or better. Missing: −10% HP, foe +10%.`,
+      tip: `Wear ${report.needPieces} pieces of tier ${report.gearTier} or better (the boss's tier), ones your level lets you wear. Missing: −10% HP, foe +10%.`,
     },
     {
-      label: "Technique mastery",
-      value: `Lv.${report.masteryLvl} / Lv.${report.spec.minTechMastery}`,
-      ok: report.techOk,
-      tip: "Cultivate longer or study manuals. Missing: foe +5%.",
+      label: "Provisions",
+      value: `${report.dishCount}/${report.spec.minDishes} ${report.dishName ?? "dishes"}`,
+      ok: report.provisionsOk,
+      tip: "Cook and choose a dish on the Hunt tab: you eat it when hurt in the duel. Missing: foe +5%.",
     },
     {
       label: "Supplies",

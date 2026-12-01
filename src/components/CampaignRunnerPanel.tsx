@@ -41,8 +41,8 @@ export const CampaignPrepCard: React.FC<CampaignPrepCardProps> = ({
   const ruler = game.companions.find((c) => c.id === t.linkedCompanionId);
   const checks = [
     {
-      label: "Combat Power",
-      value: `${formatNum(playerPower)} / ${formatNum(t.recommendedPower)}`,
+      label: "Combat Level",
+      value: `Lv.${playerPower} / Lv.${t.recommendedPower}`,
       ok: report.powerOk,
       tip: "Hunt to raise your fighting style and Iron Body, and wear better fighting gear.",
     },
@@ -163,8 +163,10 @@ export const CampaignStageRunner: React.FC<CampaignStageRunnerProps> = ({
     if (ch.reqInfluence && (game.fame?.influence ?? 0) < ch.reqInfluence) {
       return { ok: false, reason: `Needs ${ch.reqInfluence} Influence (you have ${Math.floor(game.fame?.influence ?? 0)})` };
     }
-    if (ch.reqPowerRatio && playerPower < target.recommendedPower * ch.reqPowerRatio) {
-      return { ok: false, reason: `Needs ${Math.round(target.recommendedPower * ch.reqPowerRatio)} Combat Power` };
+    // A strength check as Combat Levels: a ratio of 0.9 asks a level below the campaign's (the Martial overhaul).
+    const needLv = ch.reqPowerRatio ? target.recommendedPower + Math.round((ch.reqPowerRatio - 1) * 10) : 0;
+    if (ch.reqPowerRatio && playerPower < needLv) {
+      return { ok: false, reason: `Needs Combat Lv ${needLv}` };
     }
     return { ok: true };
   };

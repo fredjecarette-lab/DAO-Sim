@@ -1,6 +1,7 @@
 // Auto-equip: the strongest gear you own, per slot, for you (in your fighting style) or for one
 // companion. Never takes a piece someone else is wearing.
 
+import { canWear } from "../../game/martialEngine";
 import type { Companion, EquipPos, EquipSlot, GameState, GearInstance } from "../../types/game";
 import type { CombatStyle } from "../../types/martial";
 import { getEffectiveGearStats, isCompanionFavoredGear } from "../craftingData";
@@ -42,8 +43,9 @@ export function bestHeroLoadout(state: GameState, style: CombatStyle): Partial<R
   const used = new Set<string>();
   for (const pos of HERO_POSITIONS) {
     const slot = posSlot(pos);
+    // Only what your level lets you wear (the Martial overhaul's gear tiers).
     const best = free
-      .filter((g) => g.slot === slot && !used.has(g.uid))
+      .filter((g) => g.slot === slot && !used.has(g.uid) && canWear(state, g))
       .sort((a, b) => gearScore(b, style) - gearScore(a, style))[0];
     if (best) {
       out[pos] = best.uid;

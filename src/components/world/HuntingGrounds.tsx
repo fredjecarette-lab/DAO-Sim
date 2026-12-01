@@ -1,6 +1,7 @@
 // World › Hunt: the hunting grounds (Martial Path). Your hunting stats, style and food on top,
 // the hunt running in your activity slot, then the fourteen zones with their creatures.
 
+import { dishHeal } from "../../game/combatMath";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { formatNum } from "../../utils/formatNum";
 import type { GameState, IdleSkillId, ResourceKey } from "../../types/game";
@@ -15,7 +16,7 @@ import { levelProgress } from "../../data/skills/xp";
 import {
   bestiaryTier,
   combatLevel,
-  combatPower,
+  combatGear,
   fightPreview,
   getMartial,
   huntCompanion,
@@ -105,7 +106,7 @@ export const HuntingGrounds: React.FC<{
 }> = ({ game, actions, onOpenCooking, onOpenSkill, heroPortrait }) => {
   const rates = useMemo(() => calculateEconomyRates(game), [game]);
   const prof = useMemo(() => huntProfile(game, rates), [game, rates]);
-  const combatPow = useMemo(() => combatPower(game, rates), [game, rates]);
+  const waiting = useMemo(() => combatGear(game).tooHigh, [game]);
   const m = getMartial(game);
   const hunt = game.activeTask?.kind === "hunt" ? game.activeTask : null;
   const highestOpen = ZONES.reduce((best, _z, i) => (zoneUnlocked(game, i) ? i : best), 0);
@@ -203,20 +204,23 @@ export const HuntingGrounds: React.FC<{
               <StatTile label="Health" value={n(prof.maxHp)} tone="gold" />
               <StatTile label="Crit" value={`${Math.round(prof.crit * 100)}%`} />
             </div>
-            {/* Constitution: where these come from, and the Combat Power duels and campaigns ask for. */}
+            {/* Where these come from (the Martial overhaul: fighting runs only on fighting). */}
             <div className="mt-2 flex items-start gap-2.5 rounded-md border border-ink/10 bg-paper-2/70 px-2.5 py-2">
               <Seal glyph="體" tone="ink" size={30} />
               <div className="min-w-0 flex-1 text-[11.5px] leading-snug text-ink-2">
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="font-heading text-[13.5px] font-bold text-ink">Constitution</span>
-                  <span className="shrink-0 tabular-nums font-bold text-vermilion">
-                    {formatNum(combatPow)} <span className="font-semibold text-ink-3">Combat Power</span>
-                  </span>
+                  <span className="shrink-0 tabular-nums font-bold text-vermilion">Combat Lv {combatLevel(game)}</span>
                 </div>
                 <p className="mt-0.5 text-ink-3">
-                  Attack from {STYLE_META[m.style].name} Lv.{prof.styleLevel}; defence and health from Iron Body Lv.{prof.ironLevel}. Both grow by hunting
-                  and winning duels; your realm and sect add only a little. Duels and campaigns ask for Combat Power.
+                  Blows from {STYLE_META[m.style].name} Lv.{prof.styleLevel} and your weapon; guard and health from Iron Body Lv.{prof.ironLevel} and
+                  your armour. Every blow rolls to land: outgrow a ground and you stop missing. Both grow by hunting and winning duels.
                 </p>
+                {waiting.length > 0 && (
+                  <p className="mt-1 font-semibold text-gold">
+                    {waiting.length === 1 ? `${waiting[0].name} waits` : `${waiting.length} worn pieces wait`} for your level before they count.
+                  </p>
+                )}
               </div>
             </div>
             {sets.length > 0 && (
@@ -236,7 +240,7 @@ export const HuntingGrounds: React.FC<{
                   <div className="truncate text-[13px] font-bold text-ink">{dish ? dish.name : "No food chosen"}</div>
                   <div className="text-[11.5px] text-ink-3">
                     {/* The count sits in the line, not on the picture (it covered the dish). */}
-                    {dish ? `Heals ${Math.round(dish.heal * 100)}% · ${formatNum(dishCount)} left` : ""}
+                    {dish ? `Heals ${formatNum(dishHeal(dish))} · ${formatNum(dishCount)} left` : ""}
                     {!dish || totalFood !== dishCount
                       ? `${dish ? " · " : ""}${formatNum(totalFood)} ${totalFood === 1 ? "dish" : "dishes"} in the bag`
                       : ""}
@@ -508,7 +512,7 @@ const MonsterRow: React.FC<{
           <span className="block text-[11.5px] tabular-nums text-ink-3">
             {unlocked
               ? isBoss
-                ? `Lv ${ms.level} · duel · rec. Power ${n(T.refPower[zi] * T.bossPower)}`
+                ? `Lv ${ms.level} · duel · rec. Combat Lv ${ms.level}`
                 : `Lv ${ms.level} · HP ${n(ms.hp)} · ATK ${n(ms.atk)}${kills ? ` · ${n(kills)} slain` : ""}`
               : lockText}
           </span>
@@ -613,7 +617,7 @@ const MonsterSheet: React.FC<{
           {!isBoss && <IdleBadge game={game} prof={prof} fp={fp} />}
           {isBoss && (
             <p className="text-[12.5px] leading-relaxed text-ink-2">
-              A duel in the arena, not an idle hunt. Recommended Power {n(T.refPower[zi] * T.bossPower)} (yours {n(prof.power)}). Defeat it to open the next hunting ground and claim
+              A duel in the arena, not an idle hunt. Recommended Combat Lv {ms.level} (yours {combatLevel(game)}). Defeat it to open the next hunting ground and claim
               its gear; the first victory always yields its legendary artifact.
             </p>
           )}
@@ -706,7 +710,7 @@ const FoodSheet: React.FC<{
                 <ItemIcon kind="dish" itemKey={d.id} size={36} />
                 <span className="min-w-0 flex-1">
                   <span className="block text-[13px] font-bold text-ink">{d.name}</span>
-                  <span className="block text-[11.5px] text-ink-3">Heals {Math.round(d.heal * 100)}% of your health · ×{formatNum(game.lifeSkills.dishes[d.id] ?? 0)}</span>
+                  <span className="block text-[11.5px] text-ink-3">Heals {formatNum(dishHeal(d))} health · ×{formatNum(game.lifeSkills.dishes[d.id] ?? 0)}</span>
                 </span>
                 {current === d.id && <Seal glyph="選" tone="jade" size={24} />}
               </button>

@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { awardDuelXp, combatPower, findDuelTarget, findMonster, getMartial } from "./game/martialEngine";
+import { awardDuelXp, findDuelTarget, findMonster, getMartial, huntProfile } from "./game/martialEngine";
+import { foeRating, hitDamage, landChance, typicalWeapon } from "./game/combatMath";
 import { SKILL_TUNING } from "./data/skills/tuning";
 import { openGuide } from "./data/handbook";
 import { AcquiredStamp, showAcquisitions } from "./components/AcquiredStamp";
@@ -1668,7 +1669,13 @@ export default function App() {
     const rates = calculateEconomyRates(prev);
     // Duels are fought with your Combat Power (your fighting levels and gear; game/martialEngine.ts), not your realm
     // or sect: playtest, Nov 2026, a Combat Lv.2 cultivator felled a grove beast in three blows on Power alone.
-    const cp = combatPower(prev, rates);
+    // The Martial overhaul (game/combatMath.ts): your blow from your style's level and weapon, both sides rolling to
+    // land by level and gear, the foe a duel foe of its Combat Level.
+    const prof = huntProfile(prev, rates);
+    const foeLevel = target?.recommendedLevel ?? grove?.recommendedLevel ?? 1;
+    const heroLand = landChance(prof.accRating, foeRating(foeLevel));
+    const foeLand = landChance(foeRating(foeLevel), prof.def, true);
+    const cp = prof.atk;
     const partyComps = prev.companions.filter((c) => combat.partyIds.includes(c.id));
 
     // Active Cultivation Technique + Mastery element resonance
@@ -1747,7 +1754,7 @@ export default function App() {
     } else if (!forcedAction) {
       if (curHp < combat.playerMaxHp * 0.58 && !curShield && canGuard) {
         heroArt = "guard";
-      } else if (canPalm && combat.enemyHp > cp * 0.5) {
+      } else if (canPalm && combat.enemyHp > cp * 2) {
         heroArt = "palm";
       }
     }
@@ -1799,29 +1806,23 @@ export default function App() {
       nextCounterReady = false;
     }
 
-    let totalDmg = didDodge
-      ? 0
-      : Math.round(
-          cp *
-            (0.34 + Math.random() * 0.12) *
-            rates.skillBonuses.strikeDamageMult *
-            heroDmgMult *
-            activeFocusMult *
-            counterMult
-        );
+    // Your blow rolls to land (a Lotus Palm, a counter and a guarded strike find their mark more often).
+    const landBonus = heroArt === "palm" || counterMult > 1 ? 0.15 : 0;
+    const heroMissed = !didDodge && Math.random() >= Math.min(0.98, heroLand + landBonus);
+    let totalDmg =
+      didDodge || heroMissed
+        ? 0
+        : Math.round(cp * (0.85 + Math.random() * 0.3) * heroDmgMult * activeFocusMult * counterMult);
 
-    const effectiveCritChance =
-      0.06 + rates.protoGearBonus.critChanceBonus + metalCritBonus;
-    const critRoll =
-      !didDodge && (heroArt === "palm" || Math.random() < effectiveCritChance);
-    if (critRoll) totalDmg = Math.round(totalDmg * 1.45);
+    const effectiveCritChance = prof.crit + metalCritBonus;
+    const critRoll = !didDodge && !heroMissed && (heroArt === "palm" || Math.random() < effectiveCritChance);
+    if (critRoll) totalDmg = Math.round(totalDmg * prof.critMult);
+    if (heroMissed) heroActionLabel = `${heroActionLabel}, and misses`;
 
-    const lifesteal =
-      rates.skillBonuses.lifestealPct +
-      rates.protoGearBonus.lifestealPct / 100 +
-      waterLeechBonus;
-    if (!didDodge && lifesteal > 0) {
-      totalHeal += Math.round(combat.playerMaxHp * lifesteal);
+    // Lifesteal heals a share of the damage you deal.
+    const lifesteal = prof.lifesteal + waterLeechBonus;
+    if (!didDodge && lifesteal > 0 && totalDmg > 0) {
+      totalHeal += Math.round(totalDmg * lifesteal);
     }
 
     // Deployed Companion Role Actions
@@ -1830,17 +1831,18 @@ export default function App() {
 
     partyComps.forEach((c) => {
       if (c.combatRole === "Vanguard") {
-        const burst = Math.round(cp * (0.16 + Math.min(0.14, c.level * 0.015)));
+        // Companions fight at their own level (a typical fighter of it), not with your strength.
+        const burst = Math.round(hitDamage(c.level, typicalWeapon(c.level)) * 0.7);
         if (!didDodge) totalDmg += burst;
         compActions.push(`${c.name} [${c.signatureSkill}]${didDodge ? " covers" : ` +${burst}`}`);
       } else if (c.combatRole === "Tactician") {
-        const strike = Math.round(cp * 0.12);
+        const strike = Math.round(hitDamage(c.level, typicalWeapon(c.level)) * 0.45);
         if (!didDodge) totalDmg += strike;
         weakenPct = Math.min(0.45, weakenPct + 0.18);
         compActions.push(`${c.name} weakens enemy (-18% ATK${didDodge ? "" : `, +${strike}`})`);
       } else {
         const wardHeal = Math.round(combat.playerMaxHp * 0.08);
-        const bolt = Math.round(cp * 0.08);
+        const bolt = Math.round(hitDamage(c.level, typicalWeapon(c.level)) * 0.3);
         totalHeal += wardHeal;
         if (!didDodge) totalDmg += bolt;
         compActions.push(`${c.name} heals +${wardHeal} HP${didDodge ? "" : ` & +${bolt}`}`);
@@ -1919,7 +1921,7 @@ export default function App() {
     const wasTelegraphed = Boolean(combat.enemyTelegraph);
     const heavyMult = wasTelegraphed ? 1.6 : 1;
     const rawEnemyDmg = Math.max(
-      6,
+      1,
       Math.round(
         enemyAtk *
           heavyMult *
@@ -1928,7 +1930,9 @@ export default function App() {
           (0.85 + Math.random() * 0.3)
       )
     );
-    const enemyDmg = didDodge || curShield ? 0 : rawEnemyDmg;
+    // Its blow rolls to land too, against your guard (Iron Body and armour); a telegraphed Heavy Strike lands more often.
+    const foeMissed = !didDodge && !curShield && Math.random() >= Math.min(0.98, foeLand + (wasTelegraphed ? 0.1 : 0));
+    const enemyDmg = didDodge || curShield || foeMissed ? 0 : rawEnemyDmg;
     const nextPlayerHp = Math.max(
       0,
       Math.min(combat.playerMaxHp, curHp + totalHeal) - enemyDmg
@@ -1937,6 +1941,8 @@ export default function App() {
       ? `Sidestepped ${enemyName}'s ${wasTelegraphed ? "Heavy Strike" : "attack"} completely!`
       : curShield
       ? `Jade Shield absorbs ${enemyName}'s ${rawEnemyDmg}-damage strike!`
+      : foeMissed
+      ? `${enemyName}${wasTelegraphed ? "'s Heavy Strike" : "'s blow"} misses you.`
       : `${enemyName}${wasTelegraphed ? " unleashes a Heavy Strike" : " strikes back"} for ${enemyDmg} damage.`;
 
     const nextTelegraph = (combat.turn + 1) % 3 === 0;
@@ -1953,6 +1959,8 @@ export default function App() {
           roundStamp: stamp,
           lastHitDmg: totalDmg,
           lastEnemyDmg: enemyDmg,
+          lastHeroMissed: heroMissed,
+          lastFoeMissed: foeMissed,
           lastHealAmt: totalHeal,
           wasCrit: critRoll,
           lastPlayerDodged: didDodge,

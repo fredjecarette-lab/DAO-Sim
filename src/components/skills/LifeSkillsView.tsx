@@ -1,5 +1,6 @@
 // Character › Life: the skill grid (all 12 skills) and each skill's own screen.
 
+import { COMBAT, levelForTier } from "../../game/combatMath";
 import { SEAL_SET_REWARDS } from "../../data/skills/milestones";
 import { formatNum } from "../../utils/formatNum";
 import React, { useEffect, useState } from "react";
@@ -15,7 +16,6 @@ import { levelProgress } from "../../data/skills/xp";
 import { currentActivity, skillLevel, totalSkillLevel } from "../../game/skillsEngine";
 import type { LifeSkillActions } from "../../hooks/useLifeSkillActions";
 import { BackLink, Button, FadeSwitch, InkIcon, ItemIcon, Panel, ProgressBar, RibbonTabs, ScrollHeader, Stagger, cx } from "../ui";
-import { MARTIAL_TUNING } from "../../data/martial/tuning";
 import { CROPS, calculateEconomyRates } from "../../data/gameData";
 import { CROP_ORDER, farmingGrowBonus, farmingHarvestXp } from "../../data/skills/farming";
 import { formatDuration } from "../../data/timedActions";
@@ -457,8 +457,8 @@ const CombatSkillPage: React.FC<{ game: GameState; skill: IdleSkillId; onGoHunt?
       <ScrollHeader title={iron ? "Hardened by every blow" : "Trained by the hunt"} />
       <p className="text-[12.5px] leading-relaxed text-ink-2">
         {iron
-          ? `Iron Body grows whenever you hunt, in any style. Right now: +${Math.round((lvl - 1) * MARTIAL_TUNING.defensePerIronLevel * 100)}% defence and +${Math.round((lvl - 1) * MARTIAL_TUNING.hpPerIronLevel * 100)}% health while hunting.`
-          : `${SKILL_DEFS[skill].name} grows when you hunt in this style (choose it on the hunting grounds or your equipment screen). Right now: +${Math.round((lvl - 1) * MARTIAL_TUNING.attackPerStyleLevel * 100)}% attack in this style.`}
+          ? `Iron Body grows whenever you hunt or win a duel, in any style. It is your health (${COMBAT.hpBase} + ${COMBAT.hpPerIron} a level, now ${COMBAT.hpBase + COMBAT.hpPerIron * lvl} before armour) and your guard: creatures land less often on you. Armour of tier 2 asks Iron Body Lv.${levelForTier(2) - COMBAT.ironTrail}, tier 3 Lv.${levelForTier(3) - COMBAT.ironTrail}, and so on.`
+          : `${SKILL_DEFS[skill].name} grows when you hunt or win duels in this style. Each level adds to your blows and to how often they land; a tier 2 weapon asks Lv.${levelForTier(2)} in its style, tier 3 Lv.${levelForTier(3)}, and so on.`}
       </p>
       <p className="mt-2 text-[12px] text-ink-3">
         {using ? "You are hunting with it now." : "Party companions who hunt with you gain battle experience too."}

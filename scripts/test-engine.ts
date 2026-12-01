@@ -5,7 +5,8 @@ import { spawnSync } from "node:child_process";
 //   npm test        (or: npx tsx scripts/test-engine.ts)
 
 import { formatNum } from "../src/utils/formatNum";
-import { huntProfile, fightPreview, idleEndurance, monsterStats, setHuntCompanion } from "../src/game/martialEngine";
+import { canWear, huntProfile, fightPreview, idleEndurance, monsterStats, setHuntCompanion } from "../src/game/martialEngine";
+import { dishHeal } from "../src/game/combatMath";
 import { HUNT_PERKS, huntPerks } from "../src/data/martial/huntCompanions";
 import assert from "node:assert/strict";
 import { addFreeTalk, allowedMoods, romanceLevel, clampMood, freeTalkIllustration, buildFreeTalkPrompt, FREE_TALK_KEEP, FREE_TALK_WINDOW, needsSummary, storySoFar, unsummarised } from "../src/ai/freeTalk";
@@ -240,6 +241,29 @@ test("campaign preparation counts: a full kit and supplies, each gap costs on th
   assert.ok(ready.gearOk && ready.suppliesOk, JSON.stringify({ g: ready.gearPieces, n: ready.needPieces }));
   const marchReady = campaignMarchStart(ready);
   assert.ok(marchReady.heroHpPct > marchBare.heroHpPct && marchReady.bossWeakenPct > marchBare.bossWeakenPct, "preparing changed nothing");
+});
+
+test("Martial overhaul: a fair fight at your level, quick work once you outgrow it, gear tiers ask a level", () => {
+  const base = defaultState();
+  const at = (lvl: number) => ({ ...base, skillXp: { ...base.skillXp, blade: XP_TABLE[lvl], ironbody: XP_TABLE[Math.max(1, lvl - 3)] } }) as typeof base;
+  const mon = ZONES[0].monsters[4];
+  const ms = monsterStats(0, mon.rank);
+  const even = fightPreview(huntProfile(at(ms.level)), { ...mon, weak: undefined, resist: undefined }, ms);
+  const ahead = fightPreview(huntProfile(at(ms.level + 16)), { ...mon, weak: undefined, resist: undefined }, ms);
+  assert.ok(even.accuracy > 0.55 && even.accuracy < 0.8, `even match lands ${even.accuracy}`);
+  assert.ok(even.hits >= 8 && even.hits <= 30, `even fight ${even.hits} swings`);
+  assert.ok(ahead.accuracy > 0.9 && ahead.killsPerHour > even.killsPerHour * 1.8, "outlevelling barely helps");
+  // Realm and sect stay out of fighting.
+  const realm = { ...at(ms.level), realmIndex: 9, buildings: Object.fromEntries(Object.keys(base.buildings).map((k) => [k, 10])) } as typeof base;
+  assert.equal(Math.round(huntProfile(realm).atk), Math.round(huntProfile(at(ms.level)).atk), "realm changed your blows");
+  // A tier 3 weapon waits for Lv.17 in its style.
+  const t3 = FORGE_RECIPES.find((r) => r.slot === "weapon" && r.tier === 3 && r.style === "blade") ?? FORGE_RECIPES.find((r) => r.slot === "weapon" && r.tier === 3)!;
+  const sword = createGearInstance(t3, "Spirit");
+  assert.ok(!canWear({ ...at(5), inventoryGear: [sword] } as typeof base, sword), "a tier 3 weapon at Lv.5");
+  assert.ok(canWear({ ...at(17), inventoryGear: [sword] } as typeof base, sword), "a tier 3 weapon at Lv.17");
+  // Dishes heal fixed amounts, more for higher dishes.
+  const dishes = DISHES.filter((d) => d.heal > 0).sort((a, b) => a.reqLevel - b.reqLevel);
+  assert.ok(dishHeal(dishes[dishes.length - 1]) > dishHeal(dishes[0]) * 5, "late dishes should heal far more");
 });
 
 test("an empty or very old save loads without crashing", () => {

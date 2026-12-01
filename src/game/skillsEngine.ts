@@ -3,6 +3,7 @@ import { masteryTotals } from "../data/skills/mastery";
 // Every function takes a GameState and returns a new one (no React, no side effects
 // except Math.random). Called from the 1-second tick, offline catch-up, and action hooks.
 
+import { dishHeal } from "./combatMath";
 import { REALMS, PILLS, calculateEconomyRates } from "../data/gameData";
 import { findMonster, stepHunt } from "./martialEngine";
 import { gatherNodeId } from "../data/skills/state";
@@ -704,7 +705,8 @@ export function autoEatProvision(
   const id = state.lifeSkills?.provisionDishId;
   const dish = getDish(id);
   if (!dish || hp >= maxHp * 0.4 || (state.lifeSkills.dishes[dish.id] ?? 0) <= 0) return { state, heal: 0 };
-  const heal = Math.round(maxHp * dish.heal);
+  // A dish heals a fixed amount (game/combatMath.ts): better dishes for bigger health.
+  const heal = Math.min(maxHp, dishHeal(dish));
   return { state: removeItems(state, "dish", dish.id, 1), heal, dishName: dish.name };
 }
 

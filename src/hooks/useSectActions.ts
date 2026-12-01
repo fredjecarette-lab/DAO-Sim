@@ -1,5 +1,6 @@
 // Sect actions moved out of App.tsx unchanged. Each handler only needs the game state.
 
+import { canWear } from "../game/martialEngine";
 import { BUILDINGS, COSTUMES, CROPS, PILLS, REALMS, calculateEconomyRates, computeRomanceStage, isCostumeEligible } from "../data/gameData";
 import { BREAKTHROUGH_TUNING } from "../data/breakthrough";
 import { rememberGift } from "../game/giftKnowledge";
@@ -437,6 +438,9 @@ export function useSectActions(
       const nextProtoGear = { ...prev.protagonistGear };
       const nextCompGear = { ...prev.companionGear };
       if (uid) {
+        // A piece above your level waits (the Martial overhaul's gear tiers).
+        const piece = prev.inventoryGear.find((g) => g.uid === uid);
+        if (piece && !canWear(prev, piece)) return prev;
         // Unequip from any companion holding it first, and from your other ring finger.
         Object.keys(nextCompGear).forEach((cid) => {
           const cs = nextCompGear[cid] ?? {};

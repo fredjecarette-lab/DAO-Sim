@@ -23,14 +23,6 @@ import { defaultMartial } from "../src/game/martialEngine";
 
 import { hunter, profile } from "./simProfiles";
 
-if (process.argv.includes("--calibrate")) {
-  const out = ZONES.map((_, zi) => {
-    const p = huntProfile(hunter(zi));
-    return `{ atk: ${Math.round(p.atk)}, def: ${Math.round(p.def)}, hp: ${p.maxHp}, crit: ${p.crit.toFixed(3)}, critMult: ${p.critMult}, leech: ${p.lifesteal.toFixed(3)} }`;
-  });
-  console.log(`refHunter: [\n    ${out.join(",\n    ")},\n  ],`);
-  process.exit(0);
-}
 
 const pad = (s: string | number, n: number) => String(s).padStart(n);
 console.log("zone                rk  lvl     hp    atk | your hit  hits  fight  dmg%  risk     kills/h   xp/h");

@@ -1,6 +1,6 @@
 import { SecretRealms, type ExpeditionActions } from "./world/SecretRealms";
 import { rollGroveSpoils } from "../game/groveSpoils";
-import { combatPower } from "../game/martialEngine";
+import { combatLevel } from "../game/martialEngine";
 import { campaignCallBeat, campaignCalled } from "../game/campaignGate";
 import { formatNum } from "../utils/formatNum";
 import { campaignStance } from "../data/storyQuests";
@@ -245,8 +245,8 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
       ? findDuelTarget(activeCombat.targetId)
       : null;
 
-  // Duels and campaigns are measured against your Combat Power (fighting levels and gear), not your realm or sect.
-  const combatPow = combatPower(gameState);
+  // Duels and campaigns are measured against your Combat Level (the Martial overhaul), not your realm or sect.
+  const combatPow = combatLevel(gameState);
   // A realm opens with its Mountain Gate level and when the main story sends you there (game/campaignGate.ts).
   const realmOpen = (t: RealmTarget) => grandGateLevel >= t.minGateLevel && campaignCalled(gameState, t);
   const openRealms = REALM_TARGETS.filter(realmOpen);
@@ -289,7 +289,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
             <p className="text-[11.5px] font-medium leading-snug text-[#8a6418]">
               {target.realmTier} · {target.rulerName}
             </p>
-            <PowerCheck rec={target.recommendedPower} yours={combatPow} className="mt-0.5 block" />
+            <PowerCheck rec={target.recommendedPower} yours={combatPow} level className="mt-0.5 block" />
             <div className="mt-1 flex flex-wrap gap-1">
               {rStatus === "dominated" && <Tag tone="violet">Vassal +{target.tributePerSec}/s</Tag>}
               {rStatus === "allied" && <Tag tone="jade">Allied</Tag>}
@@ -483,7 +483,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                     rows={lockedRealms.map((t) => ({
                       id: t.id,
                       name: t.name,
-                      sub: `${t.realmTier} · Rec. ${formatNum(t.recommendedPower)}`,
+                      sub: `${t.realmTier} · Rec. Combat Lv ${t.recommendedPower}`,
                       req: grandGateLevel < t.minGateLevel ? `Gate Lv.${t.minGateLevel}` : `Story · ${campaignCallBeat(t)?.title ?? `Chapter ${t.minChapter}`}`,
                     }))}
                   />
@@ -507,7 +507,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                           <p className="truncate text-[11.5px] font-medium leading-snug text-[#8a6418]">
                             {grove.tierLabel} · {grove.enemyName}
                           </p>
-                          <PowerCheck rec={grove.recommendedPower} yours={combatPow} className="block" />
+                          <PowerCheck rec={grove.recommendedPower} yours={combatPow} level className="block" />
                           <div className="mt-1 flex flex-wrap items-center gap-1">
                             {grove.drops.map((d) => (
                               <ItemIcon key={d.key} kind="resource" itemKey={d.key} size={22} />
@@ -537,7 +537,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                     rows={lockedGroves.map((g) => ({
                       id: g.id,
                       name: g.name,
-                      sub: `${g.tierLabel} · Rec. ${formatNum(g.recommendedPower)}`,
+                      sub: `${g.tierLabel} · Rec. Combat Lv ${g.recommendedPower}`,
                       req: `Gate Lv.${g.minGateLevel}`,
                     }))}
                   />

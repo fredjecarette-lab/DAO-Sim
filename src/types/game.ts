@@ -469,6 +469,8 @@ export interface RealmTarget {
   minChapter?: number;
   miniStory: string;
   recommendedPower: number;
+  /** The Combat Level it is built for (the Martial overhaul; game/combatMath.ts). */
+  recommendedLevel?: number;
   enemyMaxHp: number;
   enemyAtk: number;
   minGateLevel: number;
@@ -509,6 +511,9 @@ export interface RealmTarget {
 }
 
 export interface CombatState {
+  /** The last round's blows that missed (the Martial overhaul: both sides roll to land). */
+  lastHeroMissed?: boolean;
+  lastFoeMissed?: boolean;
   targetId: string;
   mode?: "realm" | "grove";
   playerHp: number;
@@ -1074,6 +1079,8 @@ export interface SecretGroveDef {
   tierLabel: string;
   enemyName: string;
   recommendedPower: number;
+  /** The Combat Level it is built for (the Martial overhaul; game/combatMath.ts). */
+  recommendedLevel?: number;
   enemyMaxHp: number;
   enemyAtk: number;
   minGateLevel: number;

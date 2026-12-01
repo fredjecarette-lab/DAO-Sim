@@ -9,7 +9,7 @@ import { ZONES } from "./zones";
 import { REGION_GATHERING } from "../skills/secondSpots";
 
 /** Share of a line's budget per slot: Power, hunting stats and cultivation extras. */
-const SLOT_SHAPE: Record<EquipSlot, { power: number; atk?: number; def?: number; hp?: number; mats: number; noun: string }> = {
+export const SLOT_SHAPE: Record<EquipSlot, { power: number; atk?: number; def?: number; hp?: number; mats: number; noun: string }> = {
   weapon: { power: 0.5, atk: 0.4, mats: 6, noun: "" },
   offhand: { power: 0.25, def: 0.2, hp: 0.1, mats: 4, noun: "Ward" },
   head: { power: 0.2, def: 0.12, hp: 0.06, mats: 3, noun: "Crown" },

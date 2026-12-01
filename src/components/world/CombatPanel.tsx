@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { CAMPAIGN_FAITH } from "../../data/campaignFaith";
 import type { CombatState, Companion, RealmTarget, ScrollKey, SecretGroveDef } from "../../types/game";
 import { CombatArenaStage } from "../CombatArenaStage";
@@ -7,6 +7,7 @@ import { artFor } from "../../data/artRegistry";
 
 import { groveCreatureArt } from "../../data/groveCreatures";
 import type { GroveSpoils } from "../../game/groveSpoils";
+import { groveRepeatPref, setGroveRepeatPref } from "../../utils/duelPrefs";
 import { RARITY_STYLE, RESOURCES } from "../../data/craftingData";
 /** Realm invaders are cultivators with no painting of their own: an ink silhouette of one of their kind. */
 const INVADER_STAND_IN = ["relic_ruins_exiled_genius_echo", "frostveil_steppe_frozen_bannerman", "ashen_wastes_blood_trial_revenant", "bamboo_hollows_ruin_scavenger"];
@@ -124,6 +125,9 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
     return undefined;
   })();
   const placeName = target?.name ?? grove?.name ?? "";
+  // Farming a grove: repeat the duel after each win (not a guardian, whose duel is a one-off).
+  const repeatable = Boolean(grove && !grove.id.startsWith("zoneboss_") && onHuntGroveAgain);
+  const [repeat, setRepeat] = useState(groveRepeatPref);
   const weaken = Math.round((combat.enemyWeakenPct ?? 0) * 100);
   const comboOk = Boolean(combat.comboReady) && partyMembers.length > 0;
 
@@ -151,30 +155,41 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
 
       {/* The controls stay in place when the fight ends (greyed out), so the page doesn't jump up and down as they
           come and go (playtest). */}
-      {(
-        <div className={cx("flex flex-wrap items-center gap-2", !ongoing && "pointer-events-none opacity-40")} aria-hidden={!ongoing || undefined}>
+      <div className="flex flex-wrap items-center gap-2">
+        <div className={cx("contents", !ongoing && "[&>*]:pointer-events-none [&>*]:opacity-40")}>
           {onToggleAutoBattle && (
-            <Button variant={isAuto ? "jade" : "ghost"} size="sm" onClick={onToggleAutoBattle} aria-pressed={isAuto}>
+            <Button variant={isAuto ? "jade" : "ghost"} size="sm" onClick={onToggleAutoBattle} aria-pressed={isAuto} disabled={!ongoing}>
               {isAuto ? "Auto battle" : "Manual"}
             </Button>
           )}
           {onToggleCombatSpeed && isAuto && (
-            <Button variant="ghost" size="sm" onClick={onToggleCombatSpeed} aria-label="Battle speed" className="tabular-nums">
+            <Button variant="ghost" size="sm" onClick={onToggleCombatSpeed} aria-label="Battle speed" className="tabular-nums" disabled={!ongoing}>
               {combat.speed ?? 1}×
             </Button>
           )}
           {onToggleAutoScrolls && (
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={onToggleAutoScrolls}
-              aria-pressed={combat.autoUseScrolls !== false}
-            >
+            <Button variant="ghost" size="sm" onClick={onToggleAutoScrolls} aria-pressed={combat.autoUseScrolls !== false} disabled={!ongoing}>
               Auto-heal {combat.autoUseScrolls !== false ? "on" : "off"}
             </Button>
           )}
         </div>
-      )}
+        {repeatable && (
+          // Keep hunting: after a win the spoils are claimed and the next duel starts by itself (App.tsx).
+          <Button
+            variant={repeat ? "jade" : "ghost"}
+            size="sm"
+            aria-pressed={repeat}
+            onClick={() => {
+              const next = !repeat;
+              setRepeat(next);
+              setGroveRepeatPref(next);
+              if (next && combat.outcome === "victory" && grove) onHuntGroveAgain?.(grove.id);
+            }}
+          >
+            {repeat ? "Keep hunting · on" : "Keep hunting"}
+          </Button>
+        )}
+      </div>
 
       <CombatArenaStage
         combat={combat}

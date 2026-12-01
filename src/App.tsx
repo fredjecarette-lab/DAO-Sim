@@ -3,6 +3,7 @@ import { findDuelTarget, findMonster, getMartial } from "./game/martialEngine";
 import { SKILL_TUNING } from "./data/skills/tuning";
 import { openGuide } from "./data/handbook";
 import { AcquiredStamp, showAcquisitions } from "./components/AcquiredStamp";
+import { groveRepeatPref } from "./utils/duelPrefs";
 import { acquisitionsBetween } from "./game/acquisitions";
 import { CreatureArt } from "./components/world/HuntStage";
 import { gatherNodeId } from "./data/skills/state";
@@ -2039,6 +2040,17 @@ export default function App() {
       handleStartGroveCombat(groveId);
     }, 30);
   };
+  // Keep hunting (utils/duelPrefs.ts): a won grove duel is claimed and fought again after a moment to see the spoils.
+  // A defeat, a guardian duel or leaving the fight ends it.
+  const repeatGroveRef = useRef(handleHuntGroveAgain);
+  repeatGroveRef.current = handleHuntGroveAgain;
+  useEffect(() => {
+    const c = game.activeCombat;
+    if (!c || c.outcome !== "victory" || c.mode !== "grove" || c.targetId.startsWith("zoneboss_") || !groveRepeatPref()) return;
+    const id = c.targetId;
+    const t = window.setTimeout(() => repeatGroveRef.current(id), 2000);
+    return () => window.clearTimeout(t);
+  }, [game.activeCombat?.outcome, game.activeCombat?.targetId, game.activeCombat?.mode]);
 
   const handleCombatAction = (
     action: "strike" | "palm" | "guard" | "dodge" | "combo" | "retreat"

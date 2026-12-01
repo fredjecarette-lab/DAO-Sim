@@ -7,6 +7,9 @@ import { calculateEconomyRates } from "../data/gameData";
 import { findDuelTarget, getMartial, zoneIndexOf } from "./martialEngine";
 import type { CombatState, ForgeRecipeDef, GameState, GearRarity, ResourceKey } from "../types/game";
 
+/** Extra rarity luck on gear from a grove or guardian duel (blue or better about 30% instead of 17% on a day-one sect). */
+export const GROVE_RARE_LUCK = 0.3;
+
 export interface GroveSpoils {
   stones: number;
   resources: { key: ResourceKey; qty: number }[];
@@ -62,7 +65,9 @@ export function rollGroveSpoils(state: GameState, combat: CombatState): GroveSpo
         : tierCandidates[Math.floor(rnd() * tierCandidates.length)] ?? FORGE_RECIPES[0];
     const rarity = recipe.legendary
       ? "Legendary"
-      : rollGearRarity(state.buildings.artifact_forge ?? 0, getIdleSkillLevel(state.skillXp.forging ?? 0), Boolean(state.stewards.workshop), rates.skillBonuses.rareForgeBonus, rnd);
+      : // A beast's hoard runs richer than the forge: grove gear rolls with extra luck (playtest: what makes a grove
+        // worth farming). Guardians' line pieces too.
+        rollGearRarity(state.buildings.artifact_forge ?? 0, getIdleSkillLevel(state.skillXp.forging ?? 0), Boolean(state.stewards.workshop), rates.skillBonuses.rareForgeBonus + GROVE_RARE_LUCK, rnd);
     gear = { recipe, rarity };
   }
   return { stones, resources, gear };

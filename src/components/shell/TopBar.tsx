@@ -38,7 +38,7 @@ const GatherChip: React.FC<{ info: ActiveGatherInfo }> = ({ info }) => {
   }, [info.itemKey, info.owned]);
   useEffect(() => {
     if (!pop) return;
-    const t = window.setTimeout(() => setPop(null), 1400);
+    const t = window.setTimeout(() => setPop(null), 2600);
     return () => window.clearTimeout(t);
   }, [pop]);
   return (

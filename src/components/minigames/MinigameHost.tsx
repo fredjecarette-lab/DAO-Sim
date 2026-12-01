@@ -174,7 +174,7 @@ export const MinigameHost: React.FC<MinigameHostProps> = ({
 };
 
 /** A result that closes by itself stays up at least this long. */
-const AUTO_CLOSE_MIN_MS = 2600;
+const AUTO_CLOSE_MIN_MS = 3800;
 
 const GLYPH: Partial<Record<MinigameId, string>> = {
   cultivate: "氣",

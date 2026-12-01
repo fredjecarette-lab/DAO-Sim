@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ParchmentDialog } from "../cultivate/ParchmentDialog";
+import { SpoilChips, SpoilsCard } from "./SpoilsCard";
 import { CAMPAIGN_FAITH } from "../../data/campaignFaith";
 import type { CombatState, Companion, RealmTarget, ScrollKey, SecretGroveDef } from "../../types/game";
 import { CombatArenaStage } from "../CombatArenaStage";
@@ -143,6 +143,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
   // Farming a grove: repeat the duel after each win (not a guardian, whose duel is a one-off).
   const repeatable = Boolean(grove && !grove.id.startsWith("zoneboss_") && onHuntGroveAgain);
   const [repeat, setRepeat] = useState(groveRepeatPref);
+  const [verdictOpen, setVerdictOpen] = useState(true);
   const weaken = Math.round((combat.enemyWeakenPct ?? 0) * 100);
   const comboOk = Boolean(combat.comboReady) && partyMembers.length > 0;
 
@@ -299,14 +300,13 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
 
       {/* A won grove or guardian duel: its spoils in a small centred card over the fight, not a block under it (the
           page used to jump down to it and back up for the next duel: playtest). Closing it claims them. */}
-      <ParchmentDialog
+      <SpoilsCard
         open={combat.outcome === "victory" && Boolean(grove)}
         onClose={() => onResolveGroveVictory?.()}
-        placement="center"
         closeLabel="Claim"
         title={grove ? (grove.id.startsWith("zoneboss_") ? `${grove.enemyName} has fallen!` : "Grove cleared!") : ""}
         subtitle={grove?.name}
-        leading={<Seal glyph="勝" tone="jade" size={40} stamp="moment" />}
+        glyph="勝"
         footer={
           grove ? (
             <div className="grid grid-cols-2 gap-2">
@@ -323,33 +323,16 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
         }
       >
         {grove && (
-          <div className="space-y-3 py-1">
+          <>
             <p className="text-[12.5px] text-ink-3">
               {grove.id.startsWith("zoneboss_") ? "The next hunting ground opens if you meet its realm." : "The spoils are yours, and the fight has taught your style and Iron Body."}
             </p>
             {spoils && (
-              // What the fight dropped, before you claim it (playtest: “no idea what it dropped”).
-              <ul aria-label="Spoils" className="flex flex-wrap gap-1.5">
-                <li className="flex items-center gap-1.5 rounded-full bg-gold/12 py-1 pl-1 pr-2.5 text-[12.5px] font-semibold tabular-nums text-[#8a6418]">
-                  <span aria-hidden="true" className="grid h-[22px] w-[22px] place-items-center text-[14px]">◆</span>+{spoils.stones} Stones
-                </li>
-                {spoils.resources.map((r) => (
-                  <li key={r.key} className="flex items-center gap-1.5 rounded-full bg-paper-4 py-1 pl-1 pr-2.5 text-[12.5px] font-semibold text-ink-2">
-                    <ItemIcon kind="resource" itemKey={r.key} size={22} rarity={null} />
-                    <span className="tabular-nums">{r.qty}×</span> {RESOURCES[r.key]?.name ?? r.key}
-                  </li>
-                ))}
-                {spoils.gear && (
-                  <li
-                    className="flex items-center gap-1.5 rounded-full border py-1 pl-1 pr-2.5 text-[12.5px] font-bold"
-                    style={{ borderColor: RARITY_STYLE[spoils.gear.rarity].border, color: RARITY_STYLE[spoils.gear.rarity].text }}
-                  >
-                    <ItemIcon kind="gear" itemKey={spoils.gear.recipe.slot} artKey={spoils.gear.recipe.id} size={22} rarity={spoils.gear.rarity} />
-                    {spoils.gear.rarity} {spoils.gear.recipe.name}
-                  </li>
-                )}
-                {spoils.resources.length === 0 && !spoils.gear && <li className="self-center text-[12px] text-ink-3">No materials this time.</li>}
-              </ul>
+              <SpoilChips
+                stones={spoils.stones}
+                resources={spoils.resources}
+                gear={spoils.gear ? { name: spoils.gear.recipe.name, rarity: spoils.gear.rarity, slot: spoils.gear.recipe.slot, artKey: spoils.gear.recipe.id } : null}
+              />
             )}
             {repeatable && (
               <label className="flex min-h-[44px] items-center justify-between gap-3 border-t border-[color:var(--hairline)] pt-2 text-[12.5px] text-ink-2">
@@ -370,100 +353,116 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
                 />
               </label>
             )}
-          </div>
+          </>
         )}
-      </ParchmentDialog>
+      </SpoilsCard>
 
-      {combat.outcome === "victory" && target && patrol && (
-        <Reveal className="space-y-2 border-t border-[color:var(--hairline)] pt-3">
-          <div className="flex items-center gap-2.5">
-            <Seal glyph="巡" tone="jade" size={30} stamp="moment" />
-            <div className="min-w-0">
-              <div className="font-heading text-[15px] font-extrabold text-ink">The patrol is done</div>
-              <div className="truncate text-[12px] text-ink-3">{target.name} keeps the order you gave it</div>
-            </div>
-          </div>
-          <p className="text-[12.5px] leading-relaxed text-ink-2">
-            Your verdict on {target.name} stands. The patrol brings back spoils; you can ride out again tomorrow.
-          </p>
+      <SpoilsCard
+        open={combat.outcome === "victory" && Boolean(target) && Boolean(patrol)}
+        onClose={() => onResolveVictory("help")}
+        closeLabel="Take the spoils"
+        title="The patrol is done"
+        subtitle={target ? `${target.name} keeps the order you gave it` : undefined}
+        glyph="巡"
+        footer={
           <Button variant="jade" block onClick={() => onResolveVictory("help")}>
             Take the spoils
           </Button>
-        </Reveal>
-      )}
+        }
+      >
+        <p className="text-[12.5px] leading-relaxed text-ink-2">
+          Your verdict on {target?.name} stands. The patrol brings back spoils; you can ride out again tomorrow.
+        </p>
+      </SpoilsCard>
 
-      {combat.outcome === "victory" && target && !patrol && (
-        <Reveal className="space-y-2 border-t border-[color:var(--hairline)] pt-3">
-          <div className="flex items-center gap-2.5">
-            <Seal glyph="勝" tone="jade" size={30} stamp="moment" />
-            <div className="min-w-0">
-              <div className="font-heading text-[15px] font-extrabold text-ink">Choose your verdict</div>
-              <div className="truncate text-[12px] text-ink-3">
-                {target.rulerName} · {target.rulerArchetype}
-              </div>
-            </div>
-          </div>
+      {/* The verdict: a choice in a centred card over the won duel (it used to grow the panel by several hundred
+          pixels). Closing it leaves the choice for later: the button below opens it again. */}
+      {combat.outcome === "victory" && target && !patrol && !verdictOpen && (
+        <Button variant="gold" fx="shimmer" block onClick={() => setVerdictOpen(true)}>
+          Choose your verdict
+        </Button>
+      )}
+      <SpoilsCard
+        open={combat.outcome === "victory" && Boolean(target) && !patrol && verdictOpen}
+        onClose={() => setVerdictOpen(false)}
+        closeLabel="Decide later"
+        title="Choose your verdict"
+        subtitle={target ? `${target.rulerName} · ${target.rulerArchetype}` : undefined}
+        glyph="勝"
+        wide
+      >
+        {target && (
+          <>
           <p className="text-[12.5px] leading-relaxed text-ink-2">{target.miniStory}</p>
-          {stance && (
-            <p className="text-[12px] italic text-ink-3">
-              The verdict that keeps faith with {stance.label} is marked; you may still choose another.
-            </p>
-          )}
-          {[...VERDICTS].sort((a, b) => Number(b.id === stance?.verdict) - Number(a.id === stance?.verdict)).map((v) => {
-            const o = target.outcomes;
-            const title = v.id === "help" ? o.help.title : v.id === "takeover" ? o.takeover.title : o.destroy.title;
-            const summary = v.id === "help" ? o.help.summary : v.id === "takeover" ? o.takeover.summary : o.destroy.summary;
-            const reward =
-              v.id === "help"
-                ? `+${o.help.stones} Stones · +${o.help.fame} Renown · +${o.help.righteous} Immortal`
-                : v.id === "takeover"
-                ? `${o.takeover.persuadeNote} · +${o.takeover.stones} Stones · +${o.takeover.influence} Influence`
-                : `+${o.destroy.stones} Stones · +${o.destroy.herbs} Herbs · +${o.destroy.qiPct}% Qi · +${o.destroy.dread} Dread`;
-            const verb = v.id === "help" ? "Support" : v.id === "takeover" ? "Take over" : "Destroy";
-            return (
-              <button
-                key={v.id}
-                type="button"
-                onClick={() => onResolveVictory(v.id)}
-                className="pressable flex w-full items-start gap-2.5 rounded-lg border border-ink-2/20 bg-paper-4 p-3 text-left hover:border-gold"
-              >
-                <Seal glyph={v.glyph} tone={v.tone} size={28} />
-                <span className="min-w-0 flex-1">
-                  <span className="block text-[13px] font-bold text-ink">
-                    {verb}: {title}
-                  </span>
-                  {stance?.verdict === v.id && (
-                    <span className="mt-0.5 block text-[11.5px] italic leading-snug text-[#8a6418]">
-                      {CAMPAIGN_FAITH[target.id]?.[v.id] ?? "True to the path you have walked."}
+            {stance && (
+              <p className="text-[12px] italic text-ink-3">
+                The verdict that keeps faith with {stance.label} is marked; you may still choose another.
+              </p>
+            )}
+            {[...VERDICTS].sort((a, b) => Number(b.id === stance?.verdict) - Number(a.id === stance?.verdict)).map((v) => {
+              const o = target.outcomes;
+              const title = v.id === "help" ? o.help.title : v.id === "takeover" ? o.takeover.title : o.destroy.title;
+              const summary = v.id === "help" ? o.help.summary : v.id === "takeover" ? o.takeover.summary : o.destroy.summary;
+              const reward =
+                v.id === "help"
+                  ? `+${o.help.stones} Stones · +${o.help.fame} Renown · +${o.help.righteous} Immortal`
+                  : v.id === "takeover"
+                  ? `${o.takeover.persuadeNote} · +${o.takeover.stones} Stones · +${o.takeover.influence} Influence`
+                  : `+${o.destroy.stones} Stones · +${o.destroy.herbs} Herbs · +${o.destroy.qiPct}% Qi · +${o.destroy.dread} Dread`;
+              const verb = v.id === "help" ? "Support" : v.id === "takeover" ? "Take over" : "Destroy";
+              return (
+                <button
+                  key={v.id}
+                  type="button"
+                  onClick={() => onResolveVictory(v.id)}
+                  className="pressable flex w-full items-start gap-2.5 rounded-lg border border-ink-2/20 bg-paper-4 p-3 text-left hover:border-gold"
+                >
+                  <Seal glyph={v.glyph} tone={v.tone} size={28} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[13px] font-bold text-ink">
+                      {verb}: {title}
                     </span>
-                  )}
-                  <span className="mt-0.5 block text-[12px] leading-snug text-ink-2">{summary}</span>
-                  <span
-                    className={cx(
-                      "mt-1 block text-[11.5px] font-semibold tabular-nums",
-                      v.tone === "jade" ? "text-jade" : v.tone === "gold" ? "text-[#8a6418]" : "text-vermilion"
+                    {stance?.verdict === v.id && (
+                      <span className="mt-0.5 block text-[11.5px] italic leading-snug text-[#8a6418]">
+                        {CAMPAIGN_FAITH[target.id]?.[v.id] ?? "True to the path you have walked."}
+                      </span>
                     )}
-                  >
-                    {reward}
+                    <span className="mt-0.5 block text-[12px] leading-snug text-ink-2">{summary}</span>
+                    <span
+                      className={cx(
+                        "mt-1 block text-[11.5px] font-semibold tabular-nums",
+                        v.tone === "jade" ? "text-jade" : v.tone === "gold" ? "text-[#8a6418]" : "text-vermilion"
+                      )}
+                    >
+                      {reward}
+                    </span>
                   </span>
-                </span>
-              </button>
-            );
-          })}
-        </Reveal>
-      )}
+                </button>
+              );
+            })}
+          </>
+        )}
+      </SpoilsCard>
 
-      {combat.outcome === "defeat" && (
-        <Reveal className="flex items-center gap-3 border-t border-[color:var(--hairline)] pt-3">
-          <Seal glyph="敗" tone="muted" size={30} />
-          <p className="min-w-0 flex-1 text-[12.5px] text-ink-2">
-            Forced back. Temper your meridians or equip forged gear.
-          </p>
-          <Button variant="ghost" size="sm" onClick={() => onCombatAction("retreat")} className="shrink-0">
+      <SpoilsCard
+        open={combat.outcome === "defeat"}
+        onClose={() => onCombatAction("retreat")}
+        closeLabel="Return"
+        title="Forced back"
+        subtitle={placeName}
+        glyph="敗"
+        tone="muted"
+        footer={
+          <Button variant="ghost" block onClick={() => onCombatAction("retreat")}>
             Return
           </Button>
-        </Reveal>
-      )}
+        }
+      >
+        <p className="text-[12.5px] leading-relaxed text-ink-2">
+          The fight was too much for now. Hunt to raise your fighting style and Iron Body, wear better gear, and bring pills and
+          talismans; then come back.
+        </p>
+      </SpoilsCard>
     </Panel>
   );
 };

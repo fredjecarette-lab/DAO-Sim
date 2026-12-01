@@ -1,6 +1,7 @@
 // World › Hunt: the hunting grounds (Martial Path). Your hunting stats, style and food on top,
 // the hunt running in your activity slot, then the fourteen zones with their creatures.
 
+import { scrollToWork } from "../../utils/scrollToWork";
 import { dishHeal } from "../../game/combatMath";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { formatNum } from "../../utils/formatNum";
@@ -283,7 +284,12 @@ export const HuntingGrounds: React.FC<{
       </Panel>
 
       {/* ------------------------------------------------ the hunt in progress */}
-      {hunt && <ActiveHunt game={game} prof={prof} heroPortrait={heroPortrait} onStop={actions.stopHunt} />}
+      {/* The running hunt, like gathering and crafting: starting one brings it into view (scrollToWork). */}
+      {hunt && (
+        <div data-work-top="">
+          <ActiveHunt game={game} prof={prof} heroPortrait={heroPortrait} onStop={actions.stopHunt} />
+        </div>
+      )}
 
       {/* ------------------------------------------------ zones */}
       <ScrollHeader title="Hunting grounds" meta={`${highestOpen + 1}/${ZONES.length} open`} className="mb-0 mt-1" />
@@ -571,7 +577,7 @@ const MonsterSheet: React.FC<{
               Stop hunting
             </Button>
           ) : (
-            <Button variant="primary" block data-tutorial="hunt-start" onClick={() => { actions.startHunt(zone.id, mon.id); onClose(); }}>
+            <Button variant="primary" block data-tutorial="hunt-start" onClick={() => { actions.startHunt(zone.id, mon.id); onClose(); scrollToWork(); }}>
               Hunt {mon.name}
             </Button>
           )

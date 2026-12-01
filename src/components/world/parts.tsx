@@ -6,9 +6,18 @@ import { InkIcon, ItemIcon, cx } from "../ui";
 import type { ItemKind } from "../ui";
 
 /** Recommended power vs yours, coloured by how ready you are. */
-export const PowerCheck: React.FC<{ rec: number; yours: number; className?: string }> = ({ rec, yours, className }) => {
+export const PowerCheck: React.FC<{ rec: number; yours: number; className?: string; /** Combat Levels, not Power. */ level?: boolean }> = ({ rec, yours, className, level }) => {
   const ratio = rec > 0 ? yours / rec : 1;
-  const tone = ratio >= 1 ? "text-jade" : ratio >= 0.8 ? "text-gold" : "text-vermilion";
+  // Levels: within three below is a fair fight (the Martial overhaul); Power: within 80%.
+  const tone = level ? (yours >= rec ? "text-jade" : yours >= rec - 3 ? "text-gold" : "text-vermilion") : ratio >= 1 ? "text-jade" : ratio >= 0.8 ? "text-gold" : "text-vermilion";
+  if (level)
+    return (
+      <span className={cx("text-[11.5px] tabular-nums text-ink-3", className)}>
+        Rec. <b className="font-semibold text-ink-2">Combat Lv {rec}</b>
+        <span aria-hidden="true"> · </span>
+        <span className={cx("font-semibold", tone)}>You Lv {yours}</span>
+      </span>
+    );
   return (
     <span className={cx("text-[11.5px] tabular-nums text-ink-3", className)}>
       Rec. <b className="font-semibold text-ink-2">{formatNum(rec)}</b>

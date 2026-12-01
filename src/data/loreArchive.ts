@@ -404,7 +404,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       title: grove.enemyName,
       subtitle: `${grove.name} · ${grove.tierLabel}`,
       regionOrOrigin: eco?.habitat ?? grove.name,
-      threatOrTier: `${grove.recommendedPower.toLocaleString()} Power · Gate Lv.${grove.minGateLevel}`,
+      threatOrTier: `Combat Lv ${grove.recommendedPower} · Gate Lv.${grove.minGateLevel}`,
       unlocked: isDiscovered,
       unlockHint: `Raise Mountain Gate to Lv.${grove.minGateLevel} or clear ${grove.name}`,
       summary: grove.desc,
@@ -493,11 +493,11 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       title: target.enemyName,
       subtitle: `${target.enemyTitle} · ${target.name}`,
       regionOrOrigin: target.name,
-      threatOrTier: `${target.recommendedPower.toLocaleString()} Power · ${
+      threatOrTier: `Combat Lv ${target.recommendedPower} · ${
         status ? `Status: ${status.toUpperCase()}` : "Unconquered"
       }`,
       unlocked: conquered || (state.buildings.grand_gate ?? 0) >= target.minGateLevel,
-      unlockHint: `March upon ${target.name} (${target.recommendedPower.toLocaleString()} Power)`,
+      unlockHint: `March upon ${target.name} (Combat Lv ${target.recommendedPower})`,
       summary: target.desc,
       loreText: `${target.enemyName} (${target.enemyTitle}) holds martial dominance over ${target.name}, contesting the authority of ${
         rulerComp?.name ?? target.rulerName
@@ -505,7 +505,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       traitsOrSpecs: [
         `Domain: ${target.name} (${target.realmTier})`,
         `Contested Sovereign: ${target.rulerName} (${target.rulerArchetype})`,
-        `Recommended Vanguard Power: ${target.recommendedPower.toLocaleString()}`,
+        `Recommended Combat Level: ${target.recommendedPower}`,
       ],
       spoilsOrEffects: `Victory Spoils: +${target.rewardStones.toLocaleString()} Spirit Stones · Domain Pact: ${target.domainBenefitDesc ?? "Realm Tribute"}`,
       imageUrl: SCENE_BACKDROPS.arena,
@@ -513,7 +513,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
         {
           label: `${target.name} Frontier`,
           imageUrl: SCENE_BACKDROPS.dragon,
-          caption: `${target.enemyName} · ${target.recommendedPower.toLocaleString()} Power`,
+          caption: `${target.enemyName} · Combat Lv ${target.recommendedPower}`,
         },
         ...(rulerComp?.portraitUrl
           ? [
@@ -730,9 +730,9 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       title: realmTarget.name,
       subtitle: status
         ? `Conquered Domain (${status.toUpperCase()})`
-        : `${realmTarget.realmTier} · ${realmTarget.recommendedPower.toLocaleString()} Power`,
+        : `${realmTarget.realmTier} · Combat Lv ${realmTarget.recommendedPower}`,
       regionOrOrigin: "Nine Provinces & Upper Heavens",
-      threatOrTier: `Garrison Power: ${realmTarget.recommendedPower.toLocaleString()}`,
+      threatOrTier: `Garrison: Combat Lv ${realmTarget.recommendedPower}`,
       unlocked: true,
       unlockHint: "Known across the Nine Provinces",
       summary: realmTarget.desc,

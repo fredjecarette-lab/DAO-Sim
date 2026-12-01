@@ -449,6 +449,11 @@ export const CombatArenaStage: React.FC<CombatArenaStageProps> = ({
                   Dodge! +20 Spirit
                 </span>
               )}
+              {!didHeroDodge && combat.lastFoeMissed && (
+                <span key={`hmiss-${stamp}`} className={`${floatNum} text-[12px] text-ink-3`}>
+                  Miss
+                </span>
+              )}
               {!didHeroDodge && didHeroTakeHit && (
                 <span
                   key={`ehit-${stamp}`}
@@ -549,7 +554,7 @@ export const CombatArenaStage: React.FC<CombatArenaStageProps> = ({
                   {combat.wasCrit ? "Crit! " : ""}-{combat.lastHitDmg}
                 </span>
               )}
-              {didHeroDodge && !didEnemyTakeHit && (
+              {(combat.lastHeroMissed || (didHeroDodge && !didEnemyTakeHit)) && (
                 <span key={`emiss-${stamp}`} className={`${floatNum} text-[12px] text-ink-3`}>
                   Miss
                 </span>

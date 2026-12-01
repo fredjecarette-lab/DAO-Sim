@@ -2,14 +2,15 @@
 // food, retreat, drops, combat XP, bestiary), zone progression and guardian duels.
 // Fights are resolved from expected values, so offline catch-up is cheap and exact.
 
-import type { GameState, ResourceKey, SecretGroveDef } from "../types/game";
+import type { GameState, GearInstance, ResourceKey, SecretGroveDef } from "../types/game";
 import type { CombatStyle, MartialState, MonsterDef, MonsterStats, ZoneDef } from "../types/martial";
-import { MARTIAL_TUNING as T, duelFoe, monsterLevel, refPowerAt, zoneForPower } from "../data/martial/tuning";
+import { MARTIAL_TUNING as T, monsterLevel } from "../data/martial/tuning";
+import { COMBAT, combatLevelOf, dishHeal, duelFoe, foeRating, gearRequirement, healthFor, hitDamage, itemCombatStats, landChance, rating, typicalHit, typicalHp } from "./combatMath";
 import { ZONES } from "../data/martial/zones";
 import { calculateEconomyRates } from "../data/gameData";
 import { DISHES, getDish } from "../data/skills/recipes";
 import { XP_TABLE, levelForXp } from "../data/skills/xp";
-import { RESOURCES, SECRET_GROVES, createGearInstance, rollGearRarity } from "../data/craftingData";
+import { RESOURCES, SECRET_GROVES, createGearInstance, getEffectiveGearStats, rollGearRarity } from "../data/craftingData";
 import { SET_BONUS, gearDropRecipe } from "../data/martial/gearLines";
 import { addSkillXp } from "./skillsEngine";
 import { collectLifeBonuses } from "../data/skills/bonuses";
@@ -91,48 +92,22 @@ export function monsterStats(zi: number, rank: number): MonsterStats {
   const key = `${zi}:${rank}`;
   const hit = STATS_CACHE.get(key);
   if (hit) return hit;
-  const R = T.refPower[Math.min(zi, T.refPower.length - 1)];
-  let out: MonsterStats;
-  if (rank >= 10) {
-    const rec = R * T.bossPower;
-    void T.rankPower;
-    out = {
-      level: monsterLevel(zi, rank),
-      hp: Math.round(rec * T.bossHpPerPower),
-      atk: Math.round(rec * T.bossAtkPerPower),
-      def: Math.round(rec * 0.05),
-      attackMs: T.monsterAttackMs,
-      xp: Math.round(T.xpPerSec[zi] * 120),
-    };
-  } else {
-    // Built against the typical hunter arriving here (falls back to Power-only stats).
-    const full = T.refHunter[zi] ?? { atk: R * T.attackPerPower, def: R * T.defensePerPower, hp: R * 2.1 };
-    // The first zone is open from minute one: its first ranks ramp up from a brand-new character.
-    const t = zi === 0 && rank <= 3 ? (rank - 1) / 3 : 1;
-    const mix = (a: number, b: number) => a * Math.pow(b / a, t);
-    const ref = t < 1 ? { atk: mix(T.newcomer.atk, full.atk), def: mix(T.newcomer.def, full.def), hp: mix(T.newcomer.hp, full.hp) } : full;
-    const def = ref.atk * 0.35 * (0.8 + 0.05 * rank);
-    // The typical hunter's crits and lifesteal count too (tuning pass, Nov 2026): without them, late
-    // grounds, where gear brings more of both, drifted far below the designed hits and damage per fight.
-    // Only what gear adds above the early grounds counts: the designed hits and damage were tuned there.
-    const crit = t < 1 ? 0 : Math.max(0, (full.crit ?? 0) - T.baseCrit);
-    const critMult = full.critMult ?? T.critMult;
-    const leech = t < 1 ? 0 : Math.max(0, (full.leech ?? 0) - T.baseLeech);
-    const hitRef = dmg(ref.atk, def) * (1 + crit * (critMult - 1));
-    const hp = hitRef * T.rankHits[rank];
-    const fightMsRef = T.rankHits[rank] * T.styles.blade.attackMs;
-    const swings = Math.max(1, fightMsRef / T.monsterAttackMs);
-    const d = (T.rankDamage[rank] * ref.hp + leech * hp) / swings;
-    const atk = (d + Math.sqrt(d * d + 4 * d * ref.def)) / 2;
-    out = {
-      level: monsterLevel(zi, rank),
-      hp: Math.round(hp),
-      atk: Math.round(atk),
-      def: Math.round(def),
-      attackMs: T.monsterAttackMs,
-      xp: Math.round((T.xpPerSec[zi] * fightMsRef * (1 + 0.04 * (rank - 1))) / 1000),
-    };
-  }
+  // Built against the typical fighter of its level (game/combatMath.ts): about rankHits landed blows to fell, about
+  // rankDamage of that fighter's health lost per fight; blows land 72% of the time on both sides at an even match.
+  const level = monsterLevel(zi, Math.min(rank, 10));
+  const r = Math.min(rank, 9);
+  const hits = T.rankHits[r];
+  const fightMs = (hits / COMBAT.baseHit) * T.styles.blade.attackMs;
+  const landed = Math.max(1, (fightMs / T.monsterAttackMs) * COMBAT.baseHit);
+  const out: MonsterStats = {
+    level,
+    hp: Math.max(5, Math.round(hits * typicalHit(level))),
+    // (A typical fighter's lifesteal is made up for, so a fight still costs that share: only lifesteal above it helps.)
+    atk: Math.max(1, Math.round((T.rankDamage[r] * typicalHp(level) + 0.04 * hits * typicalHit(level)) / landed)),
+    def: Math.round(foeRating(level)),
+    attackMs: T.monsterAttackMs,
+    xp: Math.round((T.xpPerSec[zi] * fightMs * (1 + 0.04 * (r - 1))) / 1000),
+  };
   STATS_CACHE.set(key, out);
   return out;
 }
@@ -186,7 +161,10 @@ export interface HuntProfile {
   ironLevel: number;
   /** Attack per swing before crits and matchups. */
   atk: number;
+  /** Guard rating (Iron Body + armour tier): how often creatures land on you. */
   def: number;
+  /** Your rating for landing blows (style level + weapon tier). */
+  accRating: number;
   maxHp: number;
   attackMs: number;
   crit: number;
@@ -217,20 +195,59 @@ export interface HuntProfile {
 const skillLv = (state: GameState, id: string) => levelForXp((state.skillXp as Record<string, number>)?.[id] ?? 0);
 
 export function combatLevel(state: GameState): number {
-  const styles = (["blade", "flyingsword", "spellcraft"] as const).map((s) => skillLv(state, s)).sort((a, b) => b - a);
-  return Math.max(1, Math.floor((styles[0] * 2 + skillLv(state, "ironbody") + styles[1]) / 4));
+  const best = Math.max(...(["blade", "flyingsword", "spellcraft"] as const).map((x) => skillLv(state, x)));
+  return combatLevelOf(best, skillLv(state, "ironbody"));
 }
 
-/** Your hunting stats. `companionOverride`: undefined = the chosen companion, null = alone, an id = that one. */
-/** The zone a style level is typical for (a hunter arrives at zone z at style level 1 + 7z). */
-const styleZone = (lvl: number) => Math.max(0, (lvl - 1) / 7);
-/** …and an Iron Body level (it trails the style by about four levels: 1, 4, 11, 18…). */
-const ironZone = (lvl: number) => (lvl <= 4 ? Math.max(0, (lvl - 1) / 3) : (lvl + 3) / 7);
-/** The Power your fighting skill stands for, nudged by your real Power (Constitution, see huntProfile). */
-function martialBase(lvl: number, zoneOf: (l: number) => number, power: number): number {
-  const ref = refPowerAt(zoneOf(lvl));
-  const nudge = Math.min(T.conNudgeMax, Math.max(T.conNudgeMin, Math.pow(Math.max(1, power) / ref, T.conNudgeExp)));
-  return ref * nudge;
+/** Can you wear this piece yet? (weapons: that style's level; the rest: Iron Body; game/combatMath.ts). */
+export function canWear(state: GameState, g: GearInstance): boolean {
+  const req = gearRequirement(g.slot, g.tier ?? 1);
+  const lvl = req.skill === "style" ? skillLv(state, g.style ?? getMartial(state).style) : skillLv(state, "ironbody");
+  return lvl >= req.level;
+}
+
+/** What you wear, for fighting: pieces you can wear count; the rest wait for your level. */
+export function combatGear(state: GameState) {
+  const byUid = new Map(state.inventoryGear.map((g) => [g.uid, g]));
+  const out = {
+    attackByStyle: { blade: 0, flyingsword: 0, spellcraft: 0 } as Record<CombatStyle, number>,
+    defense: 0,
+    hp: 0,
+    crit: 0,
+    lifesteal: 0,
+    spoilsPct: 0,
+    sets: {} as Record<number, number>,
+    weaponTier: { blade: 0, flyingsword: 0, spellcraft: 0 } as Record<CombatStyle, number>,
+    armorTierSum: 0,
+    tooHigh: [] as GearInstance[],
+  };
+  for (const uid of Object.values(state.protagonistGear ?? {})) {
+    const g = uid ? byUid.get(uid) : undefined;
+    if (!g) continue;
+    if (!canWear(state, g)) {
+      out.tooHigh.push(g);
+      continue;
+    }
+    const eff = getEffectiveGearStats(g);
+    const c = itemCombatStats(g.slot, eff);
+    if (g.slot === "weapon") {
+      const styles: CombatStyle[] = g.style ? [g.style] : ["blade", "flyingsword", "spellcraft"];
+      for (const st of styles) {
+        out.attackByStyle[st] += c.attack;
+        out.weaponTier[st] = Math.max(out.weaponTier[st], g.tier ?? 1);
+      }
+    } else {
+      (Object.keys(out.attackByStyle) as CombatStyle[]).forEach((k) => (out.attackByStyle[k] += c.attack));
+      out.armorTierSum += g.tier ?? 1;
+    }
+    out.defense += c.defense;
+    out.hp += c.hp;
+    out.crit += eff.critChanceBonus ?? 0;
+    out.lifesteal += eff.lifestealPct ?? 0;
+    out.spoilsPct += eff.spoilsPct ?? 0;
+    if (g.line !== undefined) out.sets[g.line] = (out.sets[g.line] ?? 0) + 1;
+  }
+  return out;
 }
 
 export function huntProfile(state: GameState, rates = calculateEconomyRates(state), companionOverride?: string | null): HuntProfile {
@@ -239,12 +256,12 @@ export function huntProfile(state: GameState, rates = calculateEconomyRates(stat
   const trait = T.styles[style];
   const styleLevel = skillLv(state, style);
   const ironLevel = skillLv(state, "ironbody");
-  const gear = rates.protoGearBonus;
+  const gear = combatGear(state);
   const gearAtk =
     gear.attackByStyle[style] +
     (Object.entries(gear.attackByStyle) as [CombatStyle, number][])
       .filter(([s]) => s !== style)
-      .reduce((sum, [, v]) => sum + v * T.offStyleWeapon, 0);
+      .reduce((sum, [, v]) => sum + v * T.offStyleWeapon * 0, 0);
   // Set bonuses: 2 / 4 / 6 pieces of one hunting-ground line.
   let attackPct = 0;
   let defensePct = 0;
@@ -258,8 +275,6 @@ export function huntProfile(state: GameState, rates = calculateEconomyRates(stat
     }
     if (n >= 6) zoneBonus[Number(line)] = { dmg: SET_BONUS[2].zoneDamage, spoils: SET_BONUS[2].zoneSpoils };
   }
-  // Your own Power (the party stays home; the hunting companion's perks add below).
-  const power = rates.soloPower ?? rates.playerPower;
   // Timed dishes, pills and talismans that sharpen you for the hunt.
   const life = collectLifeBonuses(state);
   // The companion beside you (one at most): add up their two effects.
@@ -273,35 +288,34 @@ export function huntProfile(state: GameState, rates = calculateEconomyRates(stat
       else cp[d.kind] += d.value;
     }
   }
-  // Constitution (playtest, Nov 2026: “so much health compared to the boss beast… food and items irrelevant; maybe a
-  // constitution stat only related to fight skills”): your fighting strength grows with the skills you level by
-  // fighting. Attack is built on the Power typical of your style level, defence and health on your Iron Body's;
-  // your real Power only nudges them (between ×0.8 and ×1.6), so a high realm or a big sect no longer makes a
-  // Combat Lv.1 hunter a wall. For the typical hunter (Power matching their levels) nothing changes.
-  const atkBase = martialBase(styleLevel, styleZone, power);
-  const conBase = martialBase(ironLevel, ironZone, power);
+  // Fighting runs on fighting (game/combatMath.ts): your blows from your style's level and your weapon, your guard and
+  // health from Iron Body and armour. The Dao skill tree's combat arts (Sword Intent, Blood Rejuvenation) are the one
+  // bridge from cultivation.
+  const sk = rates.skillBonuses;
   const atk =
-    (atkBase * T.attackPerPower + gearAtk) *
-    (1 + (styleLevel - 1) * T.attackPerStyleLevel) *
+    hitDamage(styleLevel, gearAtk) *
     trait.dmg *
     (1 + attackPct + life.huntAttack) *
-    (1 + cp.strike + cp.style);
-  const def = (conBase * T.defensePerPower + gear.defense) * (1 + (ironLevel - 1) * T.defensePerIronLevel) * (1 + defensePct + life.huntDefense);
-  // Health: the same 2.1 per point of Power as before, on your Constitution (Body Tempering's battle health counts).
-  const ownHp = conBase * 2.1 * (rates.lifeBonuses?.hpMult ?? 1);
-  const maxHp = Math.round((ownHp + gear.hp) * (1 + (ironLevel - 1) * T.hpPerIronLevel) * (1 + hpPct + life.huntHp));
+    (1 + cp.strike + cp.style) *
+    (sk?.strikeDamageMult ?? 1);
+  const armorTier = gear.armorTierSum / 11;
+  const def = rating(ironLevel + COMBAT.ironTrail, armorTier) * (1 + defensePct + life.huntDefense);
+  const accRating = rating(styleLevel, gear.weaponTier[style]);
+  const maxHp = Math.round(healthFor(ironLevel, gear.hp) * (rates.lifeBonuses?.hpMult ?? 1) * (1 + hpPct + life.huntHp));
+  const power = combatLevel(state);
   return {
     style,
     styleLevel,
     ironLevel,
     atk,
     def,
+    accRating,
     maxHp,
     attackMs: trait.attackMs / (1 + cp.haste),
-    crit: Math.min(0.75, trait.crit + (gear.critChanceBonus ?? 0) + cp.crit),
+    crit: Math.min(0.75, trait.crit + gear.crit + cp.crit),
     critMult: T.critMult,
-    lifesteal: Math.min(0.5, (gear.lifestealPct ?? 0) / 100 + cp.leech),
-    spoilsPct: (gear.spoilsPct ?? 0) + life.huntSpoils * 100 + cp.spoils * 100,
+    lifesteal: Math.min(0.5, gear.lifesteal / 100 + cp.leech + (sk?.lifestealPct ?? 0)),
+    spoilsPct: gear.spoilsPct + life.huntSpoils * 100 + cp.spoils * 100,
     power,
     zoneBonus,
     companionId: comp?.id ?? null,
@@ -326,6 +340,9 @@ export interface FightPreview {
   /** How dangerous it is for you right now. */
   risk: "trivial" | "easy" | "fair" | "hard" | "deadly";
   matchup: "weak" | "resist" | "even";
+  /** Your chance to land a blow, and its chance to land one on you. */
+  accuracy: number;
+  foeAccuracy: number;
 }
 
 export function fightPreview(p: HuntProfile, monster: MonsterDef, ms: MonsterStats, kills = 0): FightPreview {
@@ -335,24 +352,31 @@ export function fightPreview(p: HuntProfile, monster: MonsterDef, ms: MonsterSta
     (matchup === "weak" ? T.weakMult : matchup === "resist" ? T.resistMult : 1) *
     (1 + masteryDamage(kills) + (p.zoneBonus[zi]?.dmg ?? 0)) *
     (p.bane && p.bane.kind === monster.kind ? 1 + p.bane.pct : 1);
-  const hit = Math.max(1, dmg(p.atk, ms.def) * mult * (1 + p.crit * (p.critMult - 1)));
-  const hits = Math.max(1, Math.ceil(ms.hp / hit));
-  const fightMs = hits * p.attackMs;
-  const swings = Math.floor(fightMs / (ms.attackMs * (1 + (p.foeSlow ?? 0))));
-  const taken = swings * dmg(ms.atk, p.def) * (1 - (p.guard ?? 0));
+  // Damage on a landed blow (crits averaged in); blows land by your rating against its guard, and its blows on you by
+  // its rating against your guard (game/combatMath.ts).
+  const hit = Math.max(1, p.atk * mult * (1 + p.crit * (p.critMult - 1)));
+  const accuracy = landChance(p.accRating, ms.def);
+  const foeAccuracy = landChance(foeRating(ms.level), p.def, true);
+  const landed = Math.max(1, Math.ceil(ms.hp / hit));
+  const swings = Math.max(1, Math.round(landed / accuracy));
+  const fightMs = swings * p.attackMs;
+  const foeSwings = Math.floor(fightMs / (ms.attackMs * (1 + (p.foeSlow ?? 0))));
+  const taken = foeSwings * foeAccuracy * ms.atk * (1 - (p.guard ?? 0));
   const dmgPerFight = Math.max(0, taken - p.lifesteal * ms.hp);
   const cycle = fightMs + T.respawnMs;
   const share = dmgPerFight / Math.max(1, p.maxHp);
   const risk = share >= 1 ? "deadly" : share > 0.45 ? "hard" : share > 0.2 ? "fair" : share > 0.06 ? "easy" : "trivial";
   return {
     hit,
-    hits,
+    hits: swings,
     fightMs,
     dmgPerFight,
     killsPerHour: 3_600_000 / cycle,
     xpPerHour: (3_600_000 / cycle) * ms.xp * (1 + (p.xpBonus ?? 0)),
     risk,
     matchup,
+    accuracy,
+    foeAccuracy,
   };
 }
 
@@ -368,7 +392,7 @@ export function idleEndurance(state: GameState, p: HuntProfile, fp: FightPreview
   const m = getMartial(state);
   const owned = state.lifeSkills?.dishes ?? {};
   const foodHp =
-    (m.autoEat ? foodQueue(state).reduce((sum, d) => sum + (owned[d.id] ?? 0) * d.heal * p.maxHp, 0) : 0) / (1 - (p.foodSave ?? 0));
+    (m.autoEat ? foodQueue(state).reduce((sum, d) => sum + (owned[d.id] ?? 0) * Math.min(d.heal, p.maxHp), 0) : 0) / (1 - (p.foodSave ?? 0));
   const hours = (p.maxHp + foodHp) / (netPerFight * fp.killsPerHour);
   // Safe = lasts the whole offline window (SKILL_TUNING.offlineCapHours).
   return { hours, verdict: hours >= OFFLINE_HOURS ? "safe" : hours >= 1 ? "risky" : "short" };
@@ -379,9 +403,10 @@ export function idleEndurance(state: GameState, p: HuntProfile, fp: FightPreview
 function foodQueue(state: GameState): { id: string; heal: number }[] {
   const owned = state.lifeSkills?.dishes ?? {};
   const prov = state.lifeSkills?.provisionDishId;
-  const list = DISHES.filter((d) => (owned[d.id] ?? 0) > 0 && d.heal > 0).sort((a, b) => b.heal - a.heal);
+  const list = DISHES.filter((d) => (owned[d.id] ?? 0) > 0 && d.heal > 0).sort((a, b) => dishHeal(b) - dishHeal(a));
   const first = prov ? list.find((d) => d.id === prov) : undefined;
-  return [...(first ? [first] : []), ...list.filter((d) => d.id !== prov)].map((d) => ({ id: d.id, heal: d.heal }));
+  // Each dish heals a fixed amount (game/combatMath.ts), so better dishes matter as your health grows.
+  return [...(first ? [first] : []), ...list.filter((d) => d.id !== prov)].map((d) => ({ id: d.id, heal: dishHeal(d) }));
 }
 
 // ----------------------------------------------------------------------------- actions
@@ -455,7 +480,7 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
     if (!next) return false;
     // A companion who keeps the larder sometimes makes a dish last.
     if (Math.random() >= p.foodSave) dishes[next.id] -= 1;
-    hp = Math.min(p.maxHp, hp + next.heal * p.maxHp);
+    hp = Math.min(p.maxHp, hp + next.heal);
     report.eaten += 1;
     return true;
   };
@@ -591,16 +616,16 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
 export function bossDuelDef(zi: number): SecretGroveDef | null {
   const zone = ZONES[zi];
   if (!zone) return null;
-  const s = monsterStats(zi, 10);
-  // A duel against your Combat Power (duelFoe), harder than meeting the guardian on the hunt.
-  const rec = Math.round(T.refPower[zi] * T.bossPower);
-  const foe = duelFoe(rec);
+  // The guardian stands at the top of its ground (a level above the elite), built as a duel foe of that level.
+  const level = monsterLevel(zi, 10);
+  const foe = duelFoe(level);
   return {
     id: `zoneboss_${zone.id}`,
     name: zone.name,
-    tierLabel: `Guardian · Lv ${s.level}`,
+    tierLabel: `Guardian · Lv ${level}`,
     enemyName: zone.boss.name,
-    recommendedPower: rec,
+    recommendedPower: level,
+    recommendedLevel: level,
     enemyMaxHp: foe.hp,
     enemyAtk: foe.atk,
     minGateLevel: 0,
@@ -657,27 +682,7 @@ export function hasFood(state: GameState): boolean {
 
 export { getDish };
 
-/** The fractional zone where a refHunter stat reaches `v`, as a Power on the refPower scale. */
-function powerForHunterStat(v: number, key: "atk" | "hp"): number {
-  const r = T.refHunter;
-  if (v <= r[0][key]) return T.refPower[0] * (v / r[0][key]);
-  for (let i = 0; i < r.length - 1; i++) {
-    if (v <= r[i + 1][key]) return refPowerAt(i + (v - r[i][key]) / (r[i + 1][key] - r[i][key]));
-  }
-  const last = r.length - 1;
-  return T.refPower[Math.min(last, T.refPower.length - 1)] * (v / r[last][key]);
-}
 
-/**
- * Combat Power (playtest, Nov 2026: “for combat we should purely look at combat level and separate it from Qi”):
- * your fighting strength on the Power scale, read from your hunting attack and health (your style and Iron Body
- * levels, fighting gear, sets, dishes; your realm and sect only nudge them). Duels hit with it, and recommended
- * Power for duels and campaigns is measured against it. A typical hunter of a zone has that zone's refPower.
- */
-export function combatPower(state: GameState, rates = calculateEconomyRates(state)): number {
-  const p = huntProfile(state, rates);
-  return Math.round(Math.sqrt(powerForHunterStat(p.atk, "atk") * powerForHunterStat(p.maxHp, "hp")));
-}
 
 
 /**
@@ -689,11 +694,10 @@ export function duelMaxHp(state: GameState, rates = calculateEconomyRates(state)
   return Math.round(huntProfile(state, rates).maxHp * T.duelHpOfHunt);
 }
 
-/** A won duel teaches you too (playtest: Keep hunting a grove left your fighting levels where they were): your
- *  style and Iron Body gain what about `duelXpSeconds` of hunting at the foe's level would give, × `mult`
- *  (a campaign boss teaches more). */
-export function awardDuelXp(state: GameState, rec: number, mult = 1, now = Date.now()): GameState {
-  const zi = Math.min(T.xpPerSec.length - 1, Math.max(0, Math.round(zoneForPower(rec))));
+/** A won duel teaches you too: your style and Iron Body gain what about `duelXpSeconds` of hunting at the foe's
+ *  level would give, × `mult` (a campaign boss teaches more). */
+export function awardDuelXp(state: GameState, level: number, mult = 1, now = Date.now()): GameState {
+  const zi = Math.min(T.xpPerSec.length - 1, Math.max(0, Math.floor((Math.max(1, level) - 1) / COMBAT.tierLevels)));
   const xp = Math.round(T.xpPerSec[zi] * T.duelXpSeconds * mult);
   const style = getMartial(state).style;
   let next = addSkillXp(state, style, xp, now);

@@ -20,50 +20,20 @@ export const MARTIAL_TUNING = {
   /** Your health in a duel: your hunting health (Constitution) × this. */
   duelHpOfHunt: 1.8,
   duelHitsToFell: 9,
-  duelHpOfCampaign: 9,
+  /** Rounds a typical fighter of its level needs for a duel foe (with a companion's help), and a campaign boss
+   *  (who faces your whole party). */
+  duelRounds: 9,
+  campaignRounds: 12,
+  /** A companion's share of the damage in a duel, for building foes. */
+  duelCompanionShare: 0.3,
 
-  /**
-   * The typical hunter arriving at each zone (attack, defense, health), measured by
-   * `npx tsx scripts/martialSim.ts --calibrate` (realm profile, style level ≈ 1 + zone × 7,
-   * the previous zone's Spirit gear line). Creatures are built against these.
-   */
-  /** A brand-new character (first minutes of play): the first zone's ranks 1–3 ramp up from this. */
-  newcomer: { atk: 5, def: 3.5, hp: 125 },
-
-  /** Crit chance and lifesteal of a typical hunter in the early grounds, where rankHits and rankDamage
-   *  were tuned; creatures only make up for what later gear adds above these. */
+  /** Crit chance and lifesteal of a typical fighter (game/combatMath.ts builds creatures with them). */
   baseCrit: 0.1,
   baseLeech: 0.025,
-  refHunter: [
-    { atk: 23, def: 23, hp: 608, crit: 0.091, critMult: 1.6, leech: 0.020 },
-    { atk: 52, def: 39, hp: 1121, crit: 0.089, critMult: 1.6, leech: 0.021 },
-    { atk: 110, def: 81, hp: 2123, crit: 0.100, critMult: 1.6, leech: 0.023 },
-    { atk: 210, def: 146, hp: 3712, crit: 0.108, critMult: 1.6, leech: 0.029 },
-    { atk: 348, def: 224, hp: 5659, crit: 0.113, critMult: 1.6, leech: 0.058 },
-    { atk: 735, def: 442, hp: 11083, crit: 0.106, critMult: 1.6, leech: 0.047 },
-    { atk: 1254, def: 729, hp: 18739, crit: 0.121, critMult: 1.6, leech: 0.043 },
-    { atk: 2285, def: 1276, hp: 32275, crit: 0.137, critMult: 1.6, leech: 0.057 },
-    { atk: 3480, def: 1864, hp: 47086, crit: 0.147, critMult: 1.6, leech: 0.074 },
-    { atk: 5954, def: 3155, hp: 81978, crit: 0.151, critMult: 1.6, leech: 0.056 },
-    { atk: 8537, def: 4381, hp: 113692, crit: 0.169, critMult: 1.6, leech: 0.069 },
-    { atk: 12463, def: 6400, hp: 164827, crit: 0.153, critMult: 1.6, leech: 0.093 },
-    { atk: 18907, def: 9294, hp: 240896, crit: 0.169, critMult: 1.6, leech: 0.098 },
-    { atk: 31208, def: 14262, hp: 364520, crit: 0.181, critMult: 1.6, leech: 0.075 },
-  ] as { atk: number; def: number; hp: number; crit?: number; critMult?: number; leech?: number }[],
 
-  /** Your hunting stats from Power: attack, defense (Iron Body raises it). */
-  /** Constitution: how far your real Power moves the strength your fighting skills stand for (huntProfile). */
-  conNudgeExp: 0.1,
-  conNudgeMin: 0.9,
-  conNudgeMax: 1.15,
+  /** How a piece's Power maps to its attack and guard (hunting-ground lines and older forge pieces alike). */
   attackPerPower: 0.08,
   defensePerPower: 0.06,
-  /** Each level of your style skill: +X attack. Each Iron Body level: +X defense and health. */
-  /** Raised from 0.025 (playtest, Nov 2026: hunting should speed up as you level): refHunter's attack was scaled by
-   *  the same step at each zone's typical level, so a fight at your level is unchanged; outlevelling a ground pays more. */
-  attackPerStyleLevel: 0.035,
-  defensePerIronLevel: 0.015,
-  hpPerIronLevel: 0.01,
 
   /** Style traits: time between your attacks, damage per hit, extra crit chance. */
   styles: {
@@ -80,12 +50,13 @@ export const MARTIAL_TUNING = {
 
   /** Creature strength vs the zone's reference Power, by rank (1–8 regular, 9 elite, 10 guardian). */
   rankPower: [0, 0.7, 0.78, 0.86, 0.94, 1.02, 1.1, 1.18, 1.26, 1.45, 1.7],
-  /** Your hits needed to kill a creature of this rank at its zone's reference Power. */
-  rankHits: [0, 9, 10, 11, 12.5, 14, 15.5, 17, 19, 26, 0],
+  /** Landed blows a fighter of the creature's own level needs to fell it (each rank is also a level higher: the
+   *  Martial overhaul builds every creature against a fighter of its level, so these stay nearly flat). */
+  rankHits: [0, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 22, 0],
   /** Share of your health a fight costs at reference Power, by rank (food and lifesteal cover the rest). Raised in
    *  Nov 2026 (playtest: “normal enemies barely damage me, food is irrelevant”): past the first ranks a fight costs
    *  more than the pause between fights gives back, so a long hunt needs dishes. */
-  rankDamage: [0, 0.035, 0.05, 0.06, 0.075, 0.095, 0.12, 0.145, 0.175, 0.26, 0],
+  rankDamage: [0, 0.06, 0.065, 0.07, 0.075, 0.08, 0.085, 0.09, 0.095, 0.18, 0],
   /** Creatures swing this often. */
   monsterAttackMs: 2800,
   /** Pause between two fights (looting, next creature). */
@@ -130,38 +101,3 @@ export function monsterLevel(zoneIndex: number, rank: number): number {
   return 1 + zoneIndex * 8 + (rank - 1);
 }
 
-// Shared curves for duels (martialEngine and the grove and campaign tables).
-/** refPower at a fractional zone. */
-export function refPowerAt(z: number): number {
-  const r = MARTIAL_TUNING.refPower;
-  const i = Math.min(r.length - 1, Math.floor(z));
-  const f = Math.min(1, z - i);
-  return i >= r.length - 1 ? r[r.length - 1] : r[i] + (r[i + 1] - r[i]) * f;
-}
-
-/** Interpolate a refHunter stat at a fractional zone (below the first zone it scales down with the Power). */
-export function refHunterAt(z: number, key: "atk" | "hp"): number {
-  const r = MARTIAL_TUNING.refHunter;
-  if (z <= 0) return r[0][key];
-  const i = Math.min(r.length - 1, Math.floor(z));
-  if (i >= r.length - 1) return r[r.length - 1][key];
-  return r[i][key] + (r[i + 1][key] - r[i][key]) * (z - i);
-}
-
-/** The fractional zone a Power belongs to (inverse of refPowerAt; below the first zone, negative scale). */
-export function zoneForPower(p: number): number {
-  const r = MARTIAL_TUNING.refPower;
-  if (p <= r[0]) return 0;
-  for (let i = 0; i < r.length - 1; i++) if (p <= r[i + 1]) return i + (p - r[i]) / (r[i + 1] - r[i]);
-  return r.length - 1;
-}
-
-/**
- * A duel foe built for a recommended Combat Power: it has `hpOfRec` times that in health (a typical fighter of its
- * level needs about ten rounds), and hits hard enough to fell that fighter in about `duelHitsToFell` blows.
- */
-export function duelFoe(rec: number, hpOfRec = MARTIAL_TUNING.duelHpOfRec): { hp: number; atk: number } {
-  const z = zoneForPower(rec);
-  const typicalHp = refHunterAt(z, "hp") * (rec < MARTIAL_TUNING.refPower[0] ? rec / MARTIAL_TUNING.refPower[0] : 1) * MARTIAL_TUNING.duelHpOfHunt;
-  return { hp: Math.round((rec * hpOfRec) / 10) * 10, atk: Math.round(typicalHp / MARTIAL_TUNING.duelHitsToFell) };
-}

@@ -1,4 +1,4 @@
-import { duelFoe } from "./martial/tuning";
+import { duelFoe } from "../game/combatMath";
 import { GEAR_LINE_RECIPES, LEGENDARY_RECIPES } from "./martial/gearLines";
 import { asMasterwork } from "./masterworks";
 import {
@@ -841,10 +841,14 @@ export const SECRET_GROVES: SecretGroveDef[] = [
   },
 ];
 
-// Grove beasts are duels against your Combat Power (your fighting levels and gear): each keeps its recommended
-// Power and gets a duel's health and blows for it (duelFoe; playtest, Nov 2026: “a grove boss instantly dies”).
+// Grove beasts are duel foes with a Combat Level (the Martial overhaul; game/combatMath.ts): Misty Bamboo for the
+// first ground, Cold-Iron for the second, the Wyrm Trench for the third and the Relic Ruins for the fifth.
+const GROVE_LEVELS: Record<string, number> = { grove_mist_den: 5, grove_cold_cavern: 14, grove_wyrm_trench: 24, grove_immortal_ruins: 38 };
 for (const g of SECRET_GROVES) {
-  const foe = duelFoe(g.recommendedPower);
+  const level = GROVE_LEVELS[g.id] ?? 10;
+  const foe = duelFoe(level);
+  g.recommendedPower = level;
+  g.recommendedLevel = level;
   g.enemyMaxHp = foe.hp;
   g.enemyAtk = foe.atk;
 }

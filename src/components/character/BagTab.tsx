@@ -1,4 +1,5 @@
 import { SKILL_PLACE } from "../skills/skillPlaces";
+import { dishHeal } from "../../game/combatMath";
 import { Toggle } from "../ui/Toggle";
 import { formatNum } from "../../utils/formatNum";
 import React, { useMemo, useRef, useState } from "react";
@@ -375,7 +376,7 @@ export const BagTab: React.FC<BagTabProps> = ({
           <>
             <p className="text-[13px] leading-relaxed text-ink-2">{d.desc}</p>
             <p className="mt-1 text-[12px] font-semibold text-jade">
-              Heals {Math.round(d.heal * 100)}% in battle
+              Heals {dishHeal(d)} health in battle
               {d.effect?.buff ? ` · eat for a ${d.effect.buff.minutes}-minute buff` : ""}
             </p>
             <div className="mt-3 grid grid-cols-2 gap-2">

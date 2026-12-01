@@ -1,6 +1,7 @@
 // One crafting station: running job + queue (with cancel), batch size, and its recipe list.
 // Used by the Sect building screens AND the Life Skills screens, so both always match.
 
+import { dishHeal } from "../../game/combatMath";
 import { ZONES } from "../../data/martial/zones";
 import { formatNum } from "../../utils/formatNum";
 import { zoneUnlocked } from "../../game/martialEngine";
@@ -271,7 +272,7 @@ const CookingList: React.FC<{
               <span className="min-w-0 truncate text-[14px] font-bold leading-tight text-ink">{d.name}</span>
               <span className="shrink-0 text-[11.5px] tabular-nums text-ink-3">×{formatNum(owned)}</span>
             </div>
-            <MetaLine parts={[`Heals ${Math.round(d.heal * 100)}%`, fmtSec(plan?.unitMs ?? dishDurationSec(d) * 1000), `+${plan?.xp ?? 0} XP`]} />
+            <MetaLine parts={[`Heals ${dishHeal(d)}`, fmtSec(plan?.unitMs ?? dishDurationSec(d) * 1000), `+${plan?.xp ?? 0} XP`]} />
             {d.effect && <p className="text-[11.5px] font-medium text-jade">{effectText(d.effect)}</p>}
             <ClampText>{d.desc}</ClampText>
           </div>

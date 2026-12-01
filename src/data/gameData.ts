@@ -1,5 +1,6 @@
 import { PAIR_ARCS_A } from "./companions/pairArcsA";
-import { MARTIAL_TUNING, duelFoe } from "./martial/tuning";
+import { MARTIAL_TUNING } from "./martial/tuning";
+import { duelFoe } from "../game/combatMath";
 import { marksBonuses } from "../game/daoMarks";
 import { inscriptionBonus } from "./cultivation/inscriptions";
 import { fameBonuses } from "./fameRanks";
@@ -1577,11 +1578,13 @@ const CAMPAIGN_REALM_BY_CHAPTER: Record<number, number> = { 2: 1, 3: 3, 4: 4, 5:
 export const CAMPAIGN_TUNING = { recOfRef: 0.8 };
 for (const t of REALM_TARGETS) {
   const r = CAMPAIGN_REALM_BY_CHAPTER[t.minChapter ?? 2] ?? 1;
-  // Against your Combat Power (fighting levels and gear); the boss faces your whole party, so it has more health.
-  const rec = Math.round((MARTIAL_TUNING.refPower[r] * CAMPAIGN_TUNING.recOfRef) / 10) * 10;
-  const foe = duelFoe(rec, MARTIAL_TUNING.duelHpOfCampaign);
-  const pay = Math.max(1, rec / t.recommendedPower);
-  t.recommendedPower = rec;
+  // The Martial overhaul: a campaign boss has a Combat Level (a few levels into the realm's hunting ground) and is a
+  // duel foe of that level who faces your whole party (game/combatMath.ts). The spoils still grow with the realm.
+  const level = 4 + 8 * r;
+  const foe = duelFoe(level, MARTIAL_TUNING.campaignRounds);
+  const pay = Math.max(1, (MARTIAL_TUNING.refPower[r] * CAMPAIGN_TUNING.recOfRef) / t.recommendedPower);
+  t.recommendedPower = level;
+  t.recommendedLevel = level;
   t.enemyMaxHp = foe.hp;
   t.enemyAtk = foe.atk;
   for (const o of Object.values(t.outcomes)) o.stones = Math.round((o.stones * pay) / 5) * 5;

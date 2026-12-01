@@ -11,7 +11,8 @@ import { calculateEconomyRates } from "../../data/gameData";
 import { HERO_POSITIONS, posLabel, posSlot } from "../../data/martial/slots";
 import { ZONES } from "../../data/martial/zones";
 import { gearScore } from "../../data/martial/autoEquip";
-import { getMartial } from "../../game/martialEngine";
+import { canWear, getMartial } from "../../game/martialEngine";
+import { gearRequirement } from "../../game/combatMath";
 import { DaoImg } from "../DaoImg";
 import { Button, EmptyState, InkIcon, ItemIcon, Panel, ProgressBar, ScrollHeader, Stagger, StatTile, TickNumber, cx } from "../ui";
 import { gearStatLine, rarityColor, wornByMap } from "./gear";
@@ -243,6 +244,14 @@ export const HeroTab: React.FC<HeroTabProps> = ({
                         <Button variant="ghost" size="sm" onClick={() => onEquip(openSlot, null)}>
                           Unequip
                         </Button>
+                      ) : !canWear(game, g) ? (
+                        // Gear tiers ask a level (the Martial overhaul): weapons your style's, the rest Iron Body's.
+                        <span className="shrink-0 text-right text-[11.5px] font-semibold leading-tight text-vermilion">
+                          {(() => {
+                            const req = gearRequirement(g.slot, g.tier ?? 1);
+                            return req.skill === "style" ? `Needs ${STYLE_NAME[g.style ?? style]} Lv.${req.level}` : `Needs Iron Body Lv.${req.level}`;
+                          })()}
+                        </span>
                       ) : (
                         <Button
                           variant="jade"

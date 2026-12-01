@@ -13,6 +13,9 @@ import {
 import { TOOLS } from "./skills/tools";
 import { SKILL_DEFS } from "./skills/skillDefs";
 import { REALM_TARGETS, getTechniqueMasteryLevel } from "./gameData";
+import { tierForLevel } from "../game/combatMath";
+import { canWear } from "../game/martialEngine";
+import { getDish } from "./skills/recipes";
 
 export const SECT_HOME_TRAVEL_SEC = 8;
 export const MAX_ACTIVE_OUTPOSTS = 3;
@@ -596,20 +599,21 @@ export const CITIES: CityDef[] = BASE_CITIES.map((c) => ({
 }));
 
 // What each campaign asks of you before the march (playtest, Nov 2026: “campaigns need proper attention to gear, not
-// just easy peasy”: one T1 piece anywhere, mastery Lv.1 and one pill used to pass). Gear: that many worn pieces of
-// the tier you wear arriving at its realm (a hunting ground's line is tier zone + 1); mastery and supplies rise with
-// it. Each check you miss costs you on the march (campaignMarchStart).
+// just easy peasy”: one T1 piece anywhere, mastery Lv.1 and one pill used to pass). Gear: that many worn pieces, that
+// you can wear, of the boss's tier (the tier of its Combat Level). Provisions: dishes of your chosen food, which heal
+// you in the duel (they replaced technique mastery: fighting runs only on fighting, Dec 2026). Supplies rise with it.
+// Each check you miss costs you on the march (campaignMarchStart).
 export const REALM_CAMPAIGN_PREP: Record<string, CampaignPrepSpec> = {
-  azure_mist_valley: { minGearTier: 1, minGearPieces: 5, minTechMastery: 3, minPills: 3, minScrolls: 1 },
-  crimson_lotus_gorge: { minGearTier: 3, minGearPieces: 6, minTechMastery: 4, minPills: 4, minScrolls: 2 },
-  jade_merchant_city: { minGearTier: 4, minGearPieces: 7, minTechMastery: 5, minPills: 5, minScrolls: 2 },
-  emerald_bamboo_sanctuary: { minGearTier: 4, minGearPieces: 7, minTechMastery: 5, minPills: 5, minScrolls: 2 },
-  frostveil_domain: { minGearTier: 5, minGearPieces: 8, minTechMastery: 6, minPills: 6, minScrolls: 3 },
-  ashen_blade_wastes: { minGearTier: 6, minGearPieces: 8, minTechMastery: 7, minPills: 6, minScrolls: 3 },
-  velvet_abyss_citadel: { minGearTier: 7, minGearPieces: 9, minTechMastery: 8, minPills: 7, minScrolls: 4 },
-  immortal_citadel: { minGearTier: 8, minGearPieces: 9, minTechMastery: 8, minPills: 8, minScrolls: 4 },
-  starfall_celestial_court: { minGearTier: 9, minGearPieces: 10, minTechMastery: 9, minPills: 9, minScrolls: 5 },
-  crimson_eclipse_abyss: { minGearTier: 10, minGearPieces: 10, minTechMastery: 10, minPills: 10, minScrolls: 5 },
+  azure_mist_valley: { minGearPieces: 5, minDishes: 3, minPills: 3, minScrolls: 1 },
+  crimson_lotus_gorge: { minGearPieces: 6, minDishes: 4, minPills: 4, minScrolls: 2 },
+  jade_merchant_city: { minGearPieces: 7, minDishes: 5, minPills: 5, minScrolls: 2 },
+  emerald_bamboo_sanctuary: { minGearPieces: 7, minDishes: 5, minPills: 5, minScrolls: 2 },
+  frostveil_domain: { minGearPieces: 8, minDishes: 6, minPills: 6, minScrolls: 3 },
+  ashen_blade_wastes: { minGearPieces: 8, minDishes: 7, minPills: 6, minScrolls: 3 },
+  velvet_abyss_citadel: { minGearPieces: 9, minDishes: 8, minPills: 7, minScrolls: 4 },
+  immortal_citadel: { minGearPieces: 9, minDishes: 8, minPills: 8, minScrolls: 4 },
+  starfall_celestial_court: { minGearPieces: 10, minDishes: 9, minPills: 9, minScrolls: 5 },
+  crimson_eclipse_abyss: { minGearPieces: 10, minDishes: 10, minPills: 10, minScrolls: 5 },
 };
 
 export interface CampaignPrepReport {
@@ -619,12 +623,16 @@ export interface CampaignPrepReport {
   needPieces: number;
   powerOk: boolean;
   gearOk: boolean;
-  techOk: boolean;
+  provisionsOk: boolean;
   suppliesOk: boolean;
   score: number; // 0..4
   unpreparedRisk: boolean;
   highestGearTier: number;
-  masteryLvl: number;
+  /** The boss's tier: worn pieces of it or better count. */
+  gearTier: number;
+  /** Dishes of your chosen provision in the bag. */
+  dishCount: number;
+  dishName?: string;
   pillsCount: number;
   scrollsCount: number;
   ratingLabel: "Well-Prepared" | "Passable" | "Underprepared Risk";
@@ -637,22 +645,22 @@ export function evaluateCampaignPrep(
   playerPower: number
 ): CampaignPrepReport {
   const spec = REALM_CAMPAIGN_PREP[target.id] ?? {
-    minGearTier: 1,
-    minTechMastery: 1,
+    minDishes: 1,
     minPills: 1,
     minScrolls: 0,
   };
-  // Every worn piece counts (all twelve slots): a full kit, not one good sword.
+  // Every worn piece you can wear counts (all twelve slots): a full kit, not one good sword. The tier is the boss's.
+  const gearTier = tierForLevel(target.recommendedPower);
   const equippedTiers = Object.values(game.protagonistGear ?? {}).map((uid) => {
     const item = uid ? game.inventoryGear.find((g) => g.uid === uid) : null;
-    return item?.tier ?? 0;
+    return item && canWear(game, item) ? item.tier ?? 0 : 0;
   });
   const highestGearTier = Math.max(0, ...equippedTiers);
-  const gearPieces = equippedTiers.filter((t) => t >= spec.minGearTier).length;
+  const gearPieces = equippedTiers.filter((t) => t >= gearTier).length;
   const needPieces = spec.minGearPieces ?? 1;
-  const masteryLvl = getTechniqueMasteryLevel(
-    game.techniqueMastery?.[game.activeTechniqueId] ?? 0
-  );
+  const dishId = game.lifeSkills?.provisionDishId;
+  const dishCount = dishId ? game.lifeSkills?.dishes?.[dishId] ?? 0 : 0;
+  const dishName = dishId ? getDish(dishId)?.name : undefined;
   const pillsCount = game.pills?.qiPill ?? 0;
   const scrollsCount =
     (game.scrolls?.shieldTalisman ?? 0) +
@@ -661,11 +669,11 @@ export function evaluateCampaignPrep(
 
   const powerOk = playerPower >= target.recommendedPower;
   const gearOk = gearPieces >= needPieces;
-  const techOk = masteryLvl >= spec.minTechMastery;
+  const provisionsOk = dishCount >= spec.minDishes;
   const suppliesOk = pillsCount >= spec.minPills && scrollsCount >= spec.minScrolls;
 
   const score =
-    (powerOk ? 1 : 0) + (gearOk ? 1 : 0) + (techOk ? 1 : 0) + (suppliesOk ? 1 : 0);
+    (powerOk ? 1 : 0) + (gearOk ? 1 : 0) + (provisionsOk ? 1 : 0) + (suppliesOk ? 1 : 0);
   const unpreparedRisk = score <= 1 || (!powerOk && !gearOk);
 
   const ratingLabel =
@@ -679,20 +687,22 @@ export function evaluateCampaignPrep(
     ? "Critical gaps in gear, power, or supplies! Marching now risks an opening Ambush (-25% starting HP & +15% Enemy Boss Power)."
     : score < 4
     ? "Gaps remain: each one costs you on the march (see each line)."
-    : "Your blades, pills, talismans and technique are battle-ready: the foe's scouts report it, and he wavers.";
+    : "Your blades, food, pills and talismans are battle-ready: the foe's scouts report it, and he wavers.";
 
   return {
     spec,
     powerOk,
     gearOk,
-    techOk,
+    provisionsOk,
     suppliesOk,
     score,
     unpreparedRisk,
     highestGearTier,
     gearPieces,
     needPieces,
-    masteryLvl,
+    gearTier,
+    dishCount,
+    dishName,
     pillsCount,
     scrollsCount,
     ratingLabel,
@@ -1390,7 +1400,7 @@ export function getLocationDisplayName(locationId: string): string {
  *  being ready for everything shakes the foe. An ambush (most checks missed) hits on top. */
 export const CAMPAIGN_PREP_EFFECT = {
   gearMiss: { hp: -10, boss: -10 },
-  techMiss: { hp: 0, boss: -5 },
+  foodMiss: { hp: 0, boss: -5 },
   suppliesMiss: { hp: -15, boss: 0 },
   allReady: { hp: 0, boss: 6 },
   ambush: { hp: -25, boss: -15 },
@@ -1405,9 +1415,9 @@ export function campaignMarchStart(r: CampaignPrepReport): { heroHpPct: number; 
     boss += E.gearMiss.boss;
     notes.push("Thin armour: the squad takes wounds on the road and the foe presses harder.");
   }
-  if (!r.techOk) {
-    boss += E.techMiss.boss;
-    notes.push("Your technique is unripe: the foe reads your forms.");
+  if (!r.provisionsOk) {
+    boss += E.foodMiss.boss;
+    notes.push("Short of food: the squad marches hungry and the foe presses harder.");
   }
   if (!r.suppliesOk) {
     hp += E.suppliesMiss.hp;

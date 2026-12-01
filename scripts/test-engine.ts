@@ -8,6 +8,7 @@ import { formatNum } from "../src/utils/formatNum";
 import { canWear, grantCombatXp, setCombatStance, huntProfile, fightPreview, idleEndurance, monsterStats, setHuntCompanion } from "../src/game/martialEngine";
 import { dishHeal, duelFoe, typicalHp } from "../src/game/combatMath";
 import { MARTIAL_TUNING } from "../src/data/martial/tuning";
+import { companionWeaponAttack, gearFightStats } from "../src/game/martialEngine";
 import { HUNT_PERKS, huntPerks } from "../src/data/martial/huntCompanions";
 import assert from "node:assert/strict";
 import { addFreeTalk, allowedMoods, romanceLevel, clampMood, freeTalkIllustration, buildFreeTalkPrompt, FREE_TALK_KEEP, FREE_TALK_WINDOW, needsSummary, storySoFar, unsummarised } from "../src/ai/freeTalk";
@@ -227,19 +228,25 @@ test("campaign preparation counts: a full kit and supplies, each gap costs on th
   const base = defaultState();
   const target = REALM_TARGETS[0];
   const bare = evaluateCampaignPrep({ ...base, pills: { ...base.pills, qiPill: 0 } }, target, 10);
-  assert.ok(!bare.gearOk && !bare.suppliesOk && !bare.techOk, "a bare cultivator passes nothing");
+  assert.ok(!bare.gearOk && !bare.suppliesOk && !bare.provisionsOk, "a bare cultivator passes nothing");
   const marchBare = campaignMarchStart(bare);
-  // Three pieces are not a kit.
-  const recipes = FORGE_RECIPES.filter((r) => r.tier === 1 && !r.legendary && r.slot);
+  // Three pieces are not a kit; the kit is of the boss's tier, and pieces count only once you can wear them.
+  const tier = bare.gearTier;
+  assert.equal(tier, 2, "the first campaign boss (Lv.11) asks for tier 2");
+  const recipes = FORGE_RECIPES.filter((r) => r.tier === tier && !r.legendary && r.slot);
   const bySlot = new Map<string, (typeof recipes)[number]>();
   for (const r of recipes) if (!bySlot.has(r.slot)) bySlot.set(r.slot, r);
   const kit = (n: number) => {
     const inv = [...bySlot.values()].slice(0, n).map((r) => createGearInstance(r, "Spirit"));
-    return { ...base, inventoryGear: inv, protagonistGear: Object.fromEntries(inv.map((g) => [g.slot, g.uid])) } as typeof base;
+    const lv = XP_TABLE[12];
+    return { ...base, skillXp: { ...base.skillXp, blade: lv, flyingsword: lv, spellcraft: lv, ironbody: lv }, inventoryGear: inv, protagonistGear: Object.fromEntries(inv.map((g) => [g.slot, g.uid])) } as typeof base;
   };
+  const unworn = kit(6);
+  assert.ok(!evaluateCampaignPrep({ ...unworn, skillXp: base.skillXp }, target, 10).gearOk, "pieces above your level counted");
   assert.ok(!evaluateCampaignPrep(kit(3), target, 10).gearOk, "three pieces passed the gear check");
-  const ready = evaluateCampaignPrep({ ...kit(6), pills: { ...base.pills, qiPill: 9 }, scrolls: { ...base.scrolls, shieldTalisman: 3 } }, target, 10);
-  assert.ok(ready.gearOk && ready.suppliesOk, JSON.stringify({ g: ready.gearPieces, n: ready.needPieces }));
+  const fed = { ...kit(6), lifeSkills: { ...base.lifeSkills, provisionDishId: "grilled_minnow", dishes: { ...base.lifeSkills.dishes, grilled_minnow: 9 } } } as typeof base;
+  const ready = evaluateCampaignPrep({ ...fed, pills: { ...base.pills, qiPill: 9 }, scrolls: { ...base.scrolls, shieldTalisman: 3 } }, target, 10);
+  assert.ok(ready.gearOk && ready.suppliesOk && ready.provisionsOk, JSON.stringify({ g: ready.gearPieces, n: ready.needPieces, d: ready.dishCount }));
   const marchReady = campaignMarchStart(ready);
   assert.ok(marchReady.heroHpPct > marchBare.heroHpPct && marchReady.bossWeakenPct > marchBare.bossWeakenPct, "preparing changed nothing");
 });
@@ -276,6 +283,26 @@ test("duels: a campaign boss expects a party, and both hit far harder than a hun
   // A duel foe fells a fighter of its level in a handful of blows.
   const blows = (typicalHp(24) * MARTIAL_TUNING.duelHpOfHunt) / grove.atk;
   assert.ok(blows <= 6, `a grove foe takes ${blows} blows to fell you`);
+});
+
+test("gear: no older forge piece outclasses its tier by more than two-fifths, and a companion's weapon counts", () => {
+  for (const r of FORGE_RECIPES.filter((x) => !x.legendary)) {
+    const ref = FORGE_RECIPES.find((x) => x.tier === r.tier && x.slot === r.slot && x.line !== undefined && !x.legendary);
+    if (!ref) continue;
+    // Bare pieces (affixes are random).
+    const bare = (x: typeof r) => ({ ...createGearInstance(x, "Spirit"), affixes: [] });
+    const a = gearFightStats(bare(r));
+    const b = gearFightStats(bare(ref));
+    if (b.attack) assert.ok(a.attack <= b.attack * 1.45, `${r.id}: ${a.attack} attack vs ${b.attack}`);
+    if (b.hp) assert.ok(a.hp <= b.hp * 1.45, `${r.id}: ${a.hp} health vs ${b.hp}`);
+  }
+  const base = defaultState();
+  const c = base.companions[0];
+  const blade = FORGE_RECIPES.find((r) => r.slot === "weapon" && r.tier === 2 && r.line !== undefined)!;
+  const g = createGearInstance(blade, "Spirit");
+  const armed = { ...base, inventoryGear: [g], companionGear: { ...base.companionGear, [c.id]: { weapon: g.uid } } } as typeof base;
+  assert.ok(companionWeaponAttack(armed, { id: c.id, level: 12 }) > companionWeaponAttack(base, { id: c.id, level: 12 }), "arming a companion changed nothing");
+  assert.equal(companionWeaponAttack(armed, { id: c.id, level: 3 }), companionWeaponAttack(base, { id: c.id, level: 3 }), "a weapon above her level counted");
 });
 
 test("stances: Might and Vitality carry over from older saves, and a stance steers the XP", () => {

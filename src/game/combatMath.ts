@@ -55,21 +55,36 @@ export function gearRequirement(slot: EquipSlot, tier: number): { skill: "style"
   return slot === "weapon" ? { skill: "style", level: lvl } : { skill: "ironbody", level: Math.max(1, lvl - COMBAT.ironTrail) };
 }
 
-/** A piece's fighting stats. Older forge pieces carry only Power: their attack, guard and health follow the same shape
- *  as a hunting-ground piece of their slot. */
-export function itemCombatStats(slot: EquipSlot, eff: GearStats): { attack: number; defense: number; hp: number } {
+/** A piece's fighting stats. Older forge pieces (the classic line, city blueprints) carry only Power, in the old scale:
+ *  read straight, some came out 2 to 23 times a hunting-ground piece of their tier (an audit, Dec 2026). With `ctx` (the
+ *  piece's tier and its recipe's Power) they are built like a hunting-ground piece of their tier and slot instead, with a
+ *  bonus of up to +40% for the stronger recipes (classicPremium); their rarity and tempering still count. */
+export function itemCombatStats(
+  slot: EquipSlot,
+  eff: GearStats,
+  ctx?: { tier: number; basePower: number }
+): { attack: number; defense: number; hp: number } {
   if (eff.attack !== undefined || eff.defense !== undefined || eff.hp !== undefined) {
     return { attack: eff.attack ?? 0, defense: eff.defense ?? 0, hp: eff.hp ?? 0 };
   }
   const sh = SLOT_SHAPE[slot];
-  // A line piece of Power p has attack p·(atk/power)·(0.08/0.2): the same ratio lineStats uses.
-  const k = (eff.power ?? 0) / (sh.power * 0.2);
+  // A line piece of Power p has attack p·(atk/power)·(0.08/0.2): the same ratio lineStats uses, so k is its tier's
+  // reference Power.
+  const k =
+    ctx && ctx.basePower > 0
+      ? refAtTier(ctx.tier) * ((eff.power ?? 0) / ctx.basePower) * classicPremium(slot, ctx.tier, ctx.basePower)
+      : (eff.power ?? 0) / (sh.power * 0.2);
   return {
     attack: sh.atk ? Math.round(k * T.attackPerPower * sh.atk) : 0,
     defense: sh.def ? Math.round(k * T.defensePerPower * sh.def) : 0,
     hp: sh.hp ? Math.round(k * 2.1 * sh.hp) : 0,
   };
 }
+
+/** An older piece's edge over a hunting-ground piece of its tier: gently rising with how far its recipe's Power stood
+ *  above the line's (a recipe at 2× gets +11%, at 10× +41%, capped at +40%). */
+export const classicPremium = (slot: EquipSlot, tier: number, basePower: number) =>
+  clamp(Math.pow(basePower / (refAtTier(tier) * 0.2 * SLOT_SHAPE[slot].power), 0.15), 1, 1.4);
 
 const refAtTier = (tier: number) => T.refPower[clamp(tier, 1, COMBAT.maxTier) - 1];
 const HP_SHAPE = Object.values(SLOT_SHAPE).reduce((s, x) => s + (x.hp ?? 0), 0);

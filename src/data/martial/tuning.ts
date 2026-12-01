@@ -27,6 +27,8 @@ export const MARTIAL_TUNING = {
   duelHeroOutput: 1.25,
   /** What each companion in the party adds per round, in their own typical blows (Vanguard, Tactician, Support). */
   duelCompanionHits: [0.4, 0.25, 0.15],
+  /** A companion without a weapon (or one above their level) fights with this share of a typical weapon's attack. */
+  companionBareHand: 0.6,
   /** A Support companion's heal per round, as a share of your health. */
   duelSupportHeal: 0.05,
 

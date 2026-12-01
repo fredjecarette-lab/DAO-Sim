@@ -7,7 +7,7 @@ import type { CombatStance, CombatStyle, MartialState, MonsterDef, MonsterStats,
 import { MARTIAL_TUNING as T, monsterLevel } from "../data/martial/tuning";
 import { COMBAT, STANCE_SHARES, levelForTier, typicalWeapon, VITALITY_SHARE, combatLevelOf, dishHeal, typicalLeech, duelFoe, foeRating, gearRequirement, healthFor, hitDamage, itemCombatStats, landChance, rating, typicalHit, typicalHp } from "./combatMath";
 import { ZONES } from "../data/martial/zones";
-import { calculateEconomyRates } from "../data/gameData";
+import { REALMS, calculateEconomyRates } from "../data/gameData";
 import { DISHES, getDish } from "../data/skills/recipes";
 import { XP_TABLE, levelForXp } from "../data/skills/xp";
 import { FORGE_RECIPES, RESOURCES, SECRET_GROVES, createGearInstance, getEffectiveGearStats, rollGearRarity } from "../data/craftingData";
@@ -125,8 +125,34 @@ export function zoneKills(state: GameState, zone: ZoneDef): number {
 export function zoneUnlocked(state: GameState, zi: number): boolean {
   const zone = ZONES[zi];
   if (!zone) return false;
-  if (state.realmIndex < zone.realmIndex) return false;
-  return zi === 0 || getMartial(state).bossesDefeated.includes(ZONES[zi - 1].id);
+  const m = getMartial(state);
+  if (state.realmIndex < zone.realmIndex && !(m.groundWrits ?? []).includes(zone.id)) return false;
+  return zi === 0 || m.bossesDefeated.includes(ZONES[zi - 1].id);
+}
+
+/** The stones a hunting writ for this ground costs now, or null if none is needed or possible (its guardian still
+ *  stands, or your realm already reaches it). */
+export function groundWritCost(state: GameState, zi: number): number | null {
+  const zone = ZONES[zi];
+  if (!zone || zi === 0 || zoneUnlocked(state, zi)) return null;
+  if (!getMartial(state).bossesDefeated.includes(ZONES[zi - 1].id)) return null;
+  const short = zone.realmIndex - state.realmIndex;
+  if (short <= 0) return null;
+  return (T.groundWritStones[zi] ?? T.groundWritStones[T.groundWritStones.length - 1]) * 2 ** (short - 1);
+}
+
+/** Open a hunting ground early for stones (groundWritCost). */
+export function buyGroundWrit(state: GameState, zi: number): GameState | null {
+  const cost = groundWritCost(state, zi);
+  if (cost === null || state.stones < cost) return null;
+  const m = getMartial(state);
+  const zone = ZONES[zi];
+  return {
+    ...state,
+    stones: state.stones - cost,
+    martial: { ...m, groundWrits: [...(m.groundWrits ?? []), zone.id] },
+    log: logLine(state, `Bought a hunting writ for ${zone.name}.`),
+  };
 }
 
 export function zoneLockReason(state: GameState, zi: number): string | null {
@@ -134,7 +160,7 @@ export function zoneLockReason(state: GameState, zi: number): string | null {
   if (!zone) return "Unknown";
   if (zi > 0 && !getMartial(state).bossesDefeated.includes(ZONES[zi - 1].id))
     return `Defeat the guardian of ${ZONES[zi - 1].name}`;
-  if (state.realmIndex < zone.realmIndex) return `Reach the realm needed here`;
+  if (state.realmIndex < zone.realmIndex) return `Reach ${REALMS[zone.realmIndex]?.name ?? "the realm needed here"}`;
   return null;
 }
 

@@ -8,7 +8,7 @@ import { formatNum } from "../src/utils/formatNum";
 import { canWear, grantCombatXp, setCombatStance, huntProfile, fightPreview, idleEndurance, monsterStats, setHuntCompanion } from "../src/game/martialEngine";
 import { dishHeal, duelFoe, typicalHp } from "../src/game/combatMath";
 import { MARTIAL_TUNING } from "../src/data/martial/tuning";
-import { companionWeaponAttack, gearFightStats } from "../src/game/martialEngine";
+import { buyGroundWrit, companionWeaponAttack, gearFightStats, getMartial, groundWritCost, zoneUnlocked } from "../src/game/martialEngine";
 import { HUNT_PERKS, huntPerks } from "../src/data/martial/huntCompanions";
 import assert from "node:assert/strict";
 import { addFreeTalk, allowedMoods, romanceLevel, clampMood, freeTalkIllustration, buildFreeTalkPrompt, FREE_TALK_KEEP, FREE_TALK_WINDOW, needsSummary, storySoFar, unsummarised } from "../src/ai/freeTalk";
@@ -303,6 +303,20 @@ test("gear: no older forge piece outclasses its tier by more than two-fifths, an
   const armed = { ...base, inventoryGear: [g], companionGear: { ...base.companionGear, [c.id]: { weapon: g.uid } } } as typeof base;
   assert.ok(companionWeaponAttack(armed, { id: c.id, level: 12 }) > companionWeaponAttack(base, { id: c.id, level: 12 }), "arming a companion changed nothing");
   assert.equal(companionWeaponAttack(armed, { id: c.id, level: 3 }), companionWeaponAttack(base, { id: c.id, level: 3 }), "a weapon above her level counted");
+});
+
+test("hunting writs: stones open a ground early once its guardian falls, never before", () => {
+  const base = defaultState();
+  const m = getMartial(base);
+  assert.equal(groundWritCost(base, 1), null, "a writ before the guardian falls");
+  const beaten = { ...base, realmIndex: 0, stones: 10_000_000, martial: { ...m, bossesDefeated: [ZONES[0].id] } } as typeof base;
+  assert.ok(!zoneUnlocked(beaten, 1), "the second ground opened without its realm");
+  const cost = groundWritCost(beaten, 1)!;
+  assert.ok(cost > 0, "no price for the writ");
+  const bought = buyGroundWrit(beaten, 1)!;
+  assert.ok(zoneUnlocked(bought, 1) && bought.stones === beaten.stones - cost, "the writ did not open the ground");
+  assert.equal(buyGroundWrit({ ...beaten, stones: cost - 1 } as typeof base, 1), null, "a writ bought without the stones");
+  assert.equal(groundWritCost({ ...beaten, realmIndex: ZONES[1].realmIndex } as typeof base, 1), null, "a writ offered when the realm already reaches it");
 });
 
 test("stances: Might and Vitality carry over from older saves, and a stance steers the XP", () => {

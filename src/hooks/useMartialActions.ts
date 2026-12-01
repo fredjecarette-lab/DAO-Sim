@@ -4,7 +4,7 @@
 import type { Dispatch, SetStateAction } from "react";
 import type { EquipPos, GameState } from "../types/game";
 import type { CombatStyle, CombatStance } from "../types/martial";
-import { getMartial, isGuardianUnlocked, setCombatStance, setCombatStyle, setEatAt, setHuntCompanion, startHunt, stopHunt, zoneIndexOf } from "../game/martialEngine";
+import { buyGroundWrit, getMartial, isGuardianUnlocked, setCombatStance, setCombatStyle, setEatAt, setHuntCompanion, startHunt, stopHunt, zoneIndexOf } from "../game/martialEngine";
 import { setProvisionDish } from "../game/skillsEngine";
 import { sound } from "../utils/sound";
 
@@ -20,6 +20,8 @@ export interface MartialActions {
   challengeGuardian: (zoneId: string) => void;
   /** The one companion hunting beside you (null: hunt alone). */
   setCompanion: (companionId: string | null) => void;
+  /** Open a hunting ground before your realm reaches it, for stones. */
+  buyWrit: (zoneIndex: number) => void;
 }
 
 /** Gear worn by companions can't be part of your loadout. */
@@ -34,6 +36,13 @@ export function useMartialActions(
   startDuel: (duelId: string) => void
 ): MartialActions {
   return {
+    buyWrit: (zi) =>
+      setGame((prev) => {
+        const next = buyGroundWrit(prev, zi);
+        if (!next) return prev;
+        sound.breakthrough();
+        return next;
+      }),
     startHunt: (zoneId, monsterId) => {
       sound.meditate();
       setGame((prev) => startHunt(prev, zoneId, monsterId) ?? prev);

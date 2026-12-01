@@ -101,6 +101,9 @@ export interface MartialState {
   kills: Record<string, number>;
   /** Zone ids whose guardian you have defeated. */
   bossesDefeated: string[];
+  /** Hunting grounds opened early with a hunting writ (stones), before your realm reached them. Optional: older saves
+   *  have none. */
+  groundWrits?: string[];
   /** Saved gear per style: position → gear uid. */
   loadouts: Partial<Record<CombatStyle, Record<string, string>>>;
   /** Lifetime totals for the Adventure Log. */

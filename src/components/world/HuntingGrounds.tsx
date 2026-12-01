@@ -28,6 +28,7 @@ import {
   monsterUnlocked,
   zoneCreatures,
   zoneKills,
+  groundWritCost,
   zoneLockReason,
   zoneUnlocked,
 } from "../../game/martialEngine";
@@ -124,6 +125,7 @@ export const HuntingGrounds: React.FC<{
   // The ground being folded away stays mounted while it eases shut, so the list below glides up
   // instead of jumping in a single frame.
   const [closingZone, setClosingZone] = useState(-1);
+  const [writArmed, setWritArmed] = useState(-1);
   const closeTimer = useRef(0);
   const setOpenZone = (zi: number) => {
     if (openZone >= 0 && openZone !== zi) {
@@ -328,15 +330,16 @@ export const HuntingGrounds: React.FC<{
       {ZONES.map((zone, zi) => {
         const open = zoneUnlocked(game, zi);
         const lock = open ? null : zoneLockReason(game, zi);
+        const writCost = open ? null : groundWritCost(game, zi);
         if (!open && zi > highestOpen + 1) return null; // show only the next locked zone
         const expanded = open && openZone === zi;
         const first = monsterStats(zi, 1).level;
         const last = monsterStats(zi, 10).level;
         return (
-          <Panel key={zone.id} padding="sm" className={cx(!open && "opacity-70")}>
+          <Panel key={zone.id} padding="sm">
             <button
               type="button"
-              className="pressable flex w-full items-center gap-3 text-left"
+              className={cx("pressable flex w-full items-center gap-3 text-left", !open && "opacity-70")}
               onClick={() => open && setOpenZone(expanded ? -1 : zi)}
               aria-expanded={expanded}
               disabled={!open}
@@ -356,6 +359,28 @@ export const HuntingGrounds: React.FC<{
               </span>
               {open && <FoldToggle open={expanded} />}
             </button>
+            {writCost !== null && (
+              // A hunting writ: press on with the sword before your realm reaches the ground (owner, Dec 2026). Two taps,
+              // so a stray one doesn't spend a fortune.
+              <div className="mt-2 flex items-center gap-2.5 border-t border-[color:var(--hairline)] pt-2">
+                <p className="min-w-0 flex-1 text-[11.5px] leading-snug text-ink-3">
+                  {writArmed === zi ? "Pay the wardens and the ground is yours for good." : "Or buy a hunting writ and press on before your realm reaches it."}
+                </p>
+                <Button
+                  size="sm"
+                  variant={writArmed === zi ? "primary" : "ghost"}
+                  disabled={game.stones < writCost}
+                  onClick={() => {
+                    if (writArmed === zi) {
+                      setWritArmed(-1);
+                      actions.buyWrit(zi);
+                    } else setWritArmed(zi);
+                  }}
+                >
+                  {writArmed === zi ? `Pay ${formatNum(writCost)}` : `Writ · ${formatNum(writCost)} stones`}
+                </Button>
+              </div>
+            )}
             {(expanded || closingZone === zi) && (
               <div className={cx("hg-fold", expanded ? "anim-unroll" : "hg-fold-shut")}>
                 <div className="min-h-0 overflow-hidden">

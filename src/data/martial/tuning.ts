@@ -69,6 +69,11 @@ export const MARTIAL_TUNING = {
   /** Health regained during that pause (share of max): the weakest creatures can be farmed without food. */
   respawnRegen: 0.05,
 
+  /** A hunting writ opens a ground before your realm reaches it (its guardian beaten): about twelve hours of stone
+   *  income at the realm before it (scripts/economySim.ts), doubled for each further realm you are short. Cultivation
+   *  stays the way into new grounds; the writ is for pressing on with the sword (owner, Dec 2026). */
+  groundWritStones: [0, 25_000, 30_000, 45_000, 70_000, 110_000, 170_000, 190_000, 230_000, 260_000, 470_000, 480_000, 560_000, 650_000],
+
   /** Style skill XP per second of fighting in each zone (Iron Body gets ironXpShare of it). */
   xpPerSec: [2.4, 3, 3.6, 4.3, 5.1, 6, 7, 8.2, 9.5, 11, 12.8, 14.8, 17, 19.5],
   ironXpShare: 0.35,

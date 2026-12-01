@@ -1,5 +1,6 @@
 // Character › Life: the skill grid (all 12 skills) and each skill's own screen.
 
+import { ZONES } from "../../data/martial/zones";
 import { COMBAT, levelForTier } from "../../game/combatMath";
 import { SEAL_SET_REWARDS } from "../../data/skills/milestones";
 import { formatNum } from "../../utils/formatNum";
@@ -447,27 +448,85 @@ const FarmingPage: React.FC<{ game: GameState }> = ({ game }) => {
 };
 
 /** A combat skill: what it does, how it grows, and the way to the hunting grounds. */
+const COMBAT_SKILL_TEXT: Record<string, { title: string; text: (lvl: number) => string }> = {
+  might: {
+    title: "The force behind every blow",
+    text: (lvl) => `Might makes every blow that lands hit harder, in every style (a blow is your Might level + 8, times your weapon; now ${lvl + 8} before the weapon). It grows with every fight, most in the Fierce stance.`,
+  },
+  ironbody: {
+    title: "Hardened by every blow",
+    text: () => "Iron Body is your guard in every style: each level makes foes land less often on you, and it opens heavier armour. It grows with every fight, most in the Guarded stance.",
+  },
+  vitality: {
+    title: "The breath of a fighter",
+    text: (lvl) => `Vitality is your health in a fight: ${COMBAT.hpBase} + ${COMBAT.hpPerIron} a level (now ${COMBAT.hpBase + COMBAT.hpPerIron * lvl}, before your armour's). It grows a little with every fight, whatever your stance.`,
+  },
+};
+
 const CombatSkillPage: React.FC<{ game: GameState; skill: IdleSkillId; onGoHunt?: () => void }> = ({ game, skill, onGoHunt }) => {
   const lvl = skillLevel(game, skill);
-  const iron = skill === "ironbody";
+  const shared = skill === "might" || skill === "ironbody" || skill === "vitality";
   const hunting = game.activeTask?.kind === "hunt";
-  const using = iron ? hunting : hunting && game.martial?.style === skill;
+  const using = shared ? hunting : hunting && game.martial?.style === skill;
+  const own = COMBAT_SKILL_TEXT[skill];
+  // Which gear this skill opens (the Martial overhaul's tiers): weapons for a style, armour for Iron Body.
+  const opens: "weapon" | "armour" | null = skill === "ironbody" ? "armour" : shared ? null : "weapon";
+  const tiers = Array.from({ length: COMBAT.maxTier }, (_, i) => i + 1);
   return (
-    <Panel>
-      <ScrollHeader title={iron ? "Hardened by every blow" : "Trained by the hunt"} />
-      <p className="text-[12.5px] leading-relaxed text-ink-2">
-        {iron
-          ? `Iron Body grows whenever you hunt or win a duel, in any style. It is your health (${COMBAT.hpBase} + ${COMBAT.hpPerIron} a level, now ${COMBAT.hpBase + COMBAT.hpPerIron * lvl} before armour) and your guard: creatures land less often on you. Armour of tier 2 asks Iron Body Lv.${levelForTier(2) - COMBAT.ironTrail}, tier 3 Lv.${levelForTier(3) - COMBAT.ironTrail}, and so on.`
-          : `${SKILL_DEFS[skill].name} grows when you hunt or win duels in this style. Each level adds to your blows and to how often they land; a tier 2 weapon asks Lv.${levelForTier(2)} in its style, tier 3 Lv.${levelForTier(3)}, and so on.`}
-      </p>
-      <p className="mt-2 text-[12px] text-ink-3">
-        {using ? "You are hunting with it now." : "Party companions who hunt with you gain battle experience too."}
-      </p>
-      {onGoHunt && (
-        <Button variant="primary" block className="mt-3" onClick={onGoHunt}>
-          {using ? "See the hunt" : "Go to the hunting grounds"}
-        </Button>
+    <div className="space-y-4">
+      <Panel>
+        <ScrollHeader title={own?.title ?? "Trained by the hunt"} />
+        <p className="text-[12.5px] leading-relaxed text-ink-2">
+          {own
+            ? own.text(lvl)
+            : `${SKILL_DEFS[skill].name} is how often your blows land when you fight in this style, and it opens heavier weapons of the style. It grows with every fight in this style, most in the Precise stance.`}
+        </p>
+        <p className="mt-2 text-[12px] text-ink-3">
+          {using ? "You are hunting now, and it grows as you fight." : "Party companions who hunt with you gain battle experience too."}
+        </p>
+        {onGoHunt && (
+          <Button variant="primary" block className="mt-3" onClick={onGoHunt}>
+            {using ? "See the hunt" : "Go to the hunting grounds"}
+          </Button>
+        )}
+      </Panel>
+      {opens && (
+        // When each gear tier opens (playtest: “a clear menu that shows how gear tiers unlock and when”).
+        <Panel>
+          <ScrollHeader title={opens === "weapon" ? "Weapons it opens" : "Armour it opens"} meta={`Lv.${lvl}`} />
+          <p className="-mt-1 mb-2 text-[11.5px] leading-snug text-ink-3">
+            {opens === "weapon"
+              ? `Each hunting ground has its own line of gear, one tier above the last. A weapon of this style asks ${SKILL_DEFS[skill].name} at the level below.`
+              : "Each hunting ground has its own line of gear, one tier above the last. Every piece but the weapon asks Iron Body at the level below."}
+          </p>
+          <ul className="divide-y divide-[color:var(--hairline)]">
+            {tiers.map((t) => {
+              const need = opens === "weapon" ? levelForTier(t) : Math.max(1, levelForTier(t) - COMBAT.ironTrail);
+              const ok = lvl >= need;
+              const next = !ok && (t === 1 || lvl >= (opens === "weapon" ? levelForTier(t - 1) : Math.max(1, levelForTier(t - 1) - COMBAT.ironTrail)));
+              return (
+                <li key={t} className={cx("flex min-h-[40px] items-center gap-2.5 py-1.5", !ok && !next && "opacity-55")}>
+                  <span
+                    className={cx(
+                      "grid h-7 w-7 shrink-0 place-items-center rounded-full font-heading text-[12px] font-bold",
+                      ok ? "bg-jade text-white" : next ? "border border-gold text-[#8a6418]" : "border border-ink-2/25 text-ink-3"
+                    )}
+                  >
+                    {t}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[12.5px] font-semibold text-ink">{ZONES[t - 1]?.gear?.setName ?? `Tier ${t}`}</span>
+                    <span className="block truncate text-[11px] text-ink-3">{ZONES[t - 1]?.name ?? ""}</span>
+                  </span>
+                  <span className={cx("shrink-0 text-[12px] font-bold tabular-nums", ok ? "text-jade" : next ? "text-[#8a6418]" : "text-ink-3")}>
+                    {ok ? "Open" : `Lv.${need}`}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </Panel>
       )}
-    </Panel>
+    </div>
   );
 };

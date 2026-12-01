@@ -3,8 +3,8 @@
 
 import type { Dispatch, SetStateAction } from "react";
 import type { EquipPos, GameState } from "../types/game";
-import type { CombatStyle } from "../types/martial";
-import { getMartial, isGuardianUnlocked, setCombatStyle, setEatAt, setHuntCompanion, startHunt, stopHunt, zoneIndexOf } from "../game/martialEngine";
+import type { CombatStyle, CombatStance } from "../types/martial";
+import { getMartial, isGuardianUnlocked, setCombatStance, setCombatStyle, setEatAt, setHuntCompanion, startHunt, stopHunt, zoneIndexOf } from "../game/martialEngine";
 import { setProvisionDish } from "../game/skillsEngine";
 import { sound } from "../utils/sound";
 
@@ -12,6 +12,8 @@ export interface MartialActions {
   startHunt: (zoneId: string, monsterId: string) => void;
   stopHunt: () => void;
   setStyle: (style: CombatStyle) => void;
+  /** Where your fighting XP goes (Balanced, Precise, Fierce, Guarded). */
+  setStance: (stance: CombatStance) => void;
   setEatAt: (eatAt: number) => void;
   toggleAutoEat: () => void;
   setProvision: (dishId: string | null) => void;
@@ -55,6 +57,7 @@ export function useMartialActions(
         const next = setCombatStyle({ ...prev, protagonistGear: gear }, style);
         return { ...next, martial: { ...getMartial(next), loadouts: saved } };
       }),
+    setStance: (stance) => setGame((prev) => setCombatStance(prev, stance)),
     setEatAt: (eatAt) => setGame((prev) => setEatAt(prev, eatAt)),
     toggleAutoEat: () => setGame((prev) => setEatAt(prev, getMartial(prev).eatAt, !getMartial(prev).autoEat)),
     setProvision: (dishId) => setGame((prev) => setProvisionDish(prev, dishId)),

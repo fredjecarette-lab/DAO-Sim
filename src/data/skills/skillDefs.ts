@@ -52,6 +52,16 @@ export const SKILL_DEFS: Record<IdleSkillId, SkillDef> = {
     blurb: "Talismans, seals and spells. Levels when you hunt with a talisman focus; ghosts, spirits and constructs break under it.",
     buildingId: "martial_arena",
   },
+  might: {
+    id: "might",
+    name: "Might",
+    group: "combat",
+    glyph: "力",
+    tone: "vermilion",
+    verb: "Fighting",
+    blurb: "The force behind every blow, in any style: each level makes your landed blows hit harder. Grows most in the Fierce stance.",
+    buildingId: "martial_arena",
+  },
   ironbody: {
     id: "ironbody",
     name: "Iron Body",
@@ -59,7 +69,17 @@ export const SKILL_DEFS: Record<IdleSkillId, SkillDef> = {
     glyph: "鐵",
     tone: "ink",
     verb: "Enduring",
-    blurb: "Every blow you take while hunting hardens you. Raises defence and health in every style.",
+    blurb: "Your guard in every style: each level makes foes land less often on you, and it lets you wear heavier armour. Grows most in the Guarded stance.",
+    buildingId: "martial_arena",
+  },
+  vitality: {
+    id: "vitality",
+    name: "Vitality",
+    group: "combat",
+    glyph: "血",
+    tone: "jade",
+    verb: "Enduring",
+    blurb: "Your health in a fight: 9 more for every level. Grows with every fight you win, whatever your stance.",
     buildingId: "martial_arena",
   },
   meditation: {
@@ -210,7 +230,9 @@ export const SKILL_ORDER: IdleSkillId[] = [
   "blade",
   "flyingsword",
   "spellcraft",
+  "might",
   "ironbody",
+  "vitality",
   "meditation",
   "tempering",
   "rites",
@@ -231,7 +253,7 @@ export const PRODUCTION_SKILLS: CraftingSkillId[] = ["alchemy", "forging", "scri
 /** Inner Arts without a job queue. (Body Tempering is shown with the Inner Arts but runs as a crafting queue.) */
 export const INNER_SKILLS: InnerSkillId[] = ["meditation", "rites"];
 
-export const COMBAT_SKILLS: import("../../types/martial").CombatSkillId[] = ["blade", "flyingsword", "spellcraft", "ironbody"];
+export const COMBAT_SKILLS: import("../../types/martial").CombatSkillId[] = ["blade", "flyingsword", "spellcraft", "might", "ironbody", "vitality"];
 
 export const GROUP_LABEL: Record<SkillGroup, string> = {
   combat: "Combat",

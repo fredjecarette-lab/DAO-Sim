@@ -60,6 +60,8 @@ export const DAO_SEALS: Record<IdleSkillId, DaoSealDef> = {
   blade: { global: { powerMult: 0.04 }, globalText: "+4% combat power" },
   flyingsword: { global: { powerMult: 0.04 }, globalText: "+4% combat power" },
   spellcraft: { global: { powerMult: 0.04 }, globalText: "+4% combat power" },
+  might: { global: { powerMult: 0.03 }, globalText: "+3% power" },
+  vitality: { global: { injuryReduce: 0.1 }, globalText: "Injuries 10% shorter" },
   ironbody: { global: { injuryReduce: 0.1 }, globalText: "Injuries 10% shorter" },
 };
 

@@ -119,7 +119,7 @@ export function collectLifeBonuses(state: GameState, now = Date.now(), trace?: B
   out.skillXp += tree.lifeSkillXpBonus;
 
   // Skill Mastery checkpoints of the combat skills help every hunt.
-  for (const s of ["blade", "flyingsword", "spellcraft", "ironbody"]) {
+  for (const s of ["blade", "flyingsword", "spellcraft", "might", "ironbody", "vitality"]) {
     const m = masteryTotals(state, s);
     out.huntAttack += m.huntAttack;
     out.huntHp += m.huntHp;

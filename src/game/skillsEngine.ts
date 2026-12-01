@@ -986,7 +986,7 @@ export function currentActivity(state: GameState, skill: IdleSkillId, now = Date
     const n = state.lifeSkills.activeBlessings.length;
     return n > 0 ? `${n} blessing${n > 1 ? "s" : ""} active` : null;
   }
-  if (state.activeTask?.kind === "hunt" && (skill === "ironbody" || skill === state.martial?.style)) {
+  if (state.activeTask?.kind === "hunt" && (skill === "ironbody" || skill === "might" || skill === "vitality" || skill === state.martial?.style)) {
     return `Hunting ${findMonster(state.activeTask.monsterId)?.monster.name ?? ""}`.trim();
   }
   const node = state.activeTask ? GATHERING_NODES.find((n) => n.id === gatherNodeId(state.activeTask)) : null;

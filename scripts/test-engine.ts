@@ -5,7 +5,7 @@ import { spawnSync } from "node:child_process";
 //   npm test        (or: npx tsx scripts/test-engine.ts)
 
 import { formatNum } from "../src/utils/formatNum";
-import { canWear, huntProfile, fightPreview, idleEndurance, monsterStats, setHuntCompanion } from "../src/game/martialEngine";
+import { canWear, grantCombatXp, setCombatStance, huntProfile, fightPreview, idleEndurance, monsterStats, setHuntCompanion } from "../src/game/martialEngine";
 import { dishHeal } from "../src/game/combatMath";
 import { HUNT_PERKS, huntPerks } from "../src/data/martial/huntCompanions";
 import assert from "node:assert/strict";
@@ -245,7 +245,7 @@ test("campaign preparation counts: a full kit and supplies, each gap costs on th
 
 test("Martial overhaul: a fair fight at your level, quick work once you outgrow it, gear tiers ask a level", () => {
   const base = defaultState();
-  const at = (lvl: number) => ({ ...base, skillXp: { ...base.skillXp, blade: XP_TABLE[lvl], ironbody: XP_TABLE[Math.max(1, lvl - 3)] } }) as typeof base;
+  const at = (lvl: number) => ({ ...base, skillXp: { ...base.skillXp, blade: XP_TABLE[lvl], might: XP_TABLE[lvl], ironbody: XP_TABLE[Math.max(1, lvl - 3)], vitality: XP_TABLE[Math.max(1, lvl - 3)] } }) as typeof base;
   const mon = ZONES[0].monsters[4];
   const ms = monsterStats(0, mon.rank);
   const even = fightPreview(huntProfile(at(ms.level)), { ...mon, weak: undefined, resist: undefined }, ms);
@@ -264,6 +264,20 @@ test("Martial overhaul: a fair fight at your level, quick work once you outgrow 
   // Dishes heal fixed amounts, more for higher dishes.
   const dishes = DISHES.filter((d) => d.heal > 0).sort((a, b) => a.reqLevel - b.reqLevel);
   assert.ok(dishHeal(dishes[dishes.length - 1]) > dishHeal(dishes[0]) * 5, "late dishes should heal far more");
+});
+
+test("stances: Might and Vitality carry over from older saves, and a stance steers the XP", () => {
+  const base = defaultState();
+  const old = JSON.parse(JSON.stringify({ ...base, skillXp: { ...base.skillXp, blade: 5000, flyingsword: 800, ironbody: 2000 } }));
+  delete old.skillXp.might;
+  delete old.skillXp.vitality;
+  const loaded = normalizeState(old);
+  assert.equal(loaded.skillXp.might, 5000, "Might should start at the best style");
+  assert.equal(loaded.skillXp.vitality, 2000, "Vitality should start at Iron Body");
+  const fierce = grantCombatXp(setCombatStance(base, "fierce"), 1000);
+  assert.ok(fierce.skillXp.might > fierce.skillXp.blade * 4, "Fierce should feed Might");
+  const guarded = grantCombatXp(setCombatStance(base, "guarded"), 1000);
+  assert.ok(guarded.skillXp.ironbody > guarded.skillXp.might * 4 && guarded.skillXp.vitality > 0, "Guarded should feed Iron Body, Vitality always");
 });
 
 test("an empty or very old save loads without crashing", () => {

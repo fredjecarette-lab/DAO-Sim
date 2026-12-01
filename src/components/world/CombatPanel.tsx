@@ -78,6 +78,14 @@ const VERDICTS = [
 ] as const;
 
 /** Live battle: arena, controls, skills, scroll belt and the victory/defeat outcome. */
+/** Which hunting ground each Secret Grove lies in (its painting is the arena's backdrop). */
+const GROVE_ZONE: Record<string, string> = {
+  grove_mist_den: "bamboo_hollows",
+  grove_cold_cavern: "coldiron_caverns",
+  grove_wyrm_trench: "wyrm_trench",
+  grove_immortal_ruins: "relic_ruins",
+};
+
 export const CombatPanel: React.FC<CombatPanelProps> = ({
   combatStyle,
   combat,
@@ -126,6 +134,12 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
     return undefined;
   })();
   const placeName = target?.name ?? grove?.name ?? "";
+  // Behind the fight: a grove's hunting ground, a guardian's own ground, a realm's domain painting.
+  const arenaBackdrop = grove
+    ? artFor("zones", grove.id.startsWith("zoneboss_") ? grove.id.slice(9) : GROVE_ZONE[grove.id] ?? "bamboo_hollows")
+    : target
+    ? artFor("domains", target.id)
+    : undefined;
   // Farming a grove: repeat the duel after each win (not a guardian, whose duel is a one-off).
   const repeatable = Boolean(grove && !grove.id.startsWith("zoneboss_") && onHuntGroveAgain);
   const [repeat, setRepeat] = useState(groveRepeatPref);
@@ -194,6 +208,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
 
       <CombatArenaStage
         combat={combat}
+        backdrop={arenaBackdrop}
         protagonistName={protagonistName}
         costumeId={costumeId}
         weaponName={weaponName}

@@ -423,7 +423,9 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                 techMasteryLevel={activeTechniqueMasteryLevel}
                 critChancePct={critChancePct}
                 lifestealPct={lifestealPct}
-                partyMembers={partyMembers}
+                // Who really fights this duel (its own list: your hunting companion in a grove or guardian duel, your
+                // party in a campaign), not the campaign party (playtest: companions showed up uninvited).
+                partyMembers={companions.filter((c) => activeCombat.partyIds.includes(c.id))}
                 scrolls={scrolls}
                 qiPillCount={qiPillCount}
                 onCombatAction={onCombatAction}

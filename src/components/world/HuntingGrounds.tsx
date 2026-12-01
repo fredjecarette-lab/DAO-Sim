@@ -231,11 +231,24 @@ export const HuntingGrounds: React.FC<{
                   <span className="font-heading text-[13.5px] font-bold text-ink">Constitution</span>
                   <span className="shrink-0 tabular-nums font-bold text-vermilion">Combat Lv {combatLevel(game)}</span>
                 </div>
-                <p className="mt-0.5 text-ink-3">
-                  Landing blows: {STYLE_META[m.style].name} Lv.{prof.styleLevel} and your weapon. Their force: Might Lv.{prof.mightLevel}. Guard: Iron Body
-                  Lv.{prof.ironLevel} and your armour. Health: Vitality Lv.{prof.vitalityLevel}. Every blow rolls to land: outgrow a ground and you stop
-                  missing. All grow by hunting and winning duels, as your stance shares the XP.
-                </p>
+                {/* Which skill drives what, at a glance (playtest: the sentence version was long and confusing). */}
+                <dl className="mt-1 grid grid-cols-2 gap-x-3 gap-y-0.5">
+                  {[
+                    ["Land blows", `${STYLE_META[m.style].name} ${prof.styleLevel}`, "+ weapon"],
+                    ["Hit harder", `Might ${prof.mightLevel}`, ""],
+                    ["Be hit less", `Iron Body ${prof.ironLevel}`, "+ armour"],
+                    ["Health", `Vitality ${prof.vitalityLevel}`, ""],
+                  ].map(([what, skill, plus]) => (
+                    <div key={what} className="min-w-0">
+                      <dt className="text-[10.5px] uppercase tracking-[0.06em] text-ink-3">{what}</dt>
+                      <dd className="truncate font-semibold text-ink">
+                        {skill}
+                        {plus && <span className="font-normal text-ink-3"> {plus}</span>}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-1 text-ink-3">Hunting and duels train them; your stance picks which.</p>
                 {waiting.length > 0 && (
                   <p className="mt-1 font-semibold text-gold">
                     {waiting.length === 1 ? `${waiting[0].name} waits` : `${waiting.length} worn pieces wait`} for your level before they count.
@@ -363,7 +376,7 @@ export const HuntingGrounds: React.FC<{
                         />
                       ))}
                     </ul>
-                    <GatheredHere zi={zi} title="Also gathered here" game={game} onOpenSkill={onOpenSkill} />
+                    <GatheredHere zi={zi} title="Also gathered here" game={game} onOpenSkill={onOpenSkill} collapsible />
                   </div>
                 </div>
               </div>

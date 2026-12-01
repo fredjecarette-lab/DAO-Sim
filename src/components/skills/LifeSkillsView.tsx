@@ -8,6 +8,7 @@ import React, { useEffect, useState } from "react";
 import { gatherNodeId } from "../../data/skills/state";
 import type { EquipPos, GameState, GatheringSkillId, IdleSkillId, JumpTarget, PillKey, ScrollKey } from "../../types/game";
 import { SKILL_PLACE } from "./skillPlaces";
+import { combatLevel } from "../../game/martialEngine";
 import type { JobStation } from "../../data/timedActions";
 import { GATHERING_NODES } from "../../data/craftingData";
 import { GROUP_LABEL, SKILL_DEFS, SKILL_ORDER, SkillGroup, isGatheringSkill } from "../../data/skills/skillDefs";
@@ -151,6 +152,11 @@ const SkillGrid: React.FC<{ game: GameState; onOpenSkill: (s: IdleSkillId) => vo
           <h3 className="mb-1.5 mt-1 flex items-center gap-2 px-0.5 font-heading text-[15px] font-bold text-ink">
             {GROUP_LABEL[group]}
             <span className="h-px flex-1 bg-[color:var(--hairline)]" />
+            {group === "combat" && (
+              <span className="shrink-0 rounded-full border border-vermilion/35 bg-paper-4 px-2 py-0.5 font-sans text-[12px] tabular-nums text-vermilion">
+                Combat Lv {combatLevel(game)}
+              </span>
+            )}
           </h3>
           <Stagger className="grid grid-cols-2 gap-2">
             {SKILL_ORDER.filter((s) => SKILL_DEFS[s].group === group).map((s) => (

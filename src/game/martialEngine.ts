@@ -723,5 +723,8 @@ export function duelMaxHp(state: GameState, rates = calculateEconomyRates(state)
  *  level would give, × `mult` (a campaign boss teaches more). */
 export function awardDuelXp(state: GameState, level: number, mult = 1, now = Date.now()): GameState {
   const zi = Math.min(T.xpPerSec.length - 1, Math.max(0, Math.floor((Math.max(1, level) - 1) / COMBAT.tierLevels)));
-  return grantCombatXp(state, Math.round(T.xpPerSec[zi] * T.duelXpSeconds * mult), now);
+  // Outgrown foes teach less (RuneScape-like: no farming the first grove for ever).
+  const above = Math.max(0, combatLevel(state) - level);
+  const fade = Math.max(T.duelXpFloor, 1 - above * T.duelXpPerLevelAbove);
+  return grantCombatXp(state, Math.round(T.xpPerSec[zi] * T.duelXpSeconds * mult * fade), now);
 }

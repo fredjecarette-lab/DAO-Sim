@@ -223,15 +223,26 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
     return () => window.clearInterval(id);
   }, []);
 
-  // A duel or a campaign replaces the tab's content: start (and leave) it at the top, where its scene is, instead of
-  // wherever the list had been scrolled (playtest: the page jumped about). Like gathering and crafting.
+  // A duel or a campaign replaces the tab's content: start it at the top, where its scene is, instead of wherever the
+  // list had been scrolled (playtest: the page jumped about). Leaving it returns to where you were in the list, by the
+  // grove you just fought, ready for another (playtest: it used to land at the top of the tab).
   const fightKey = `${activeCombat ? "duel" : ""}${gameState.activeCampaign ? "camp" : ""}`;
   const prevFightKey = useRef(fightKey);
+  const listScrollRef = useRef(0);
   useLayoutEffect(() => {
     if (prevFightKey.current === fightKey) return;
+    const wasIdle = prevFightKey.current === "";
     prevFightKey.current = fightKey;
     if (gameState.tutorial?.status === "active") return;
-    if (window.scrollY > 0) window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    if (wasIdle) {
+      listScrollRef.current = window.scrollY;
+      if (window.scrollY > 0) window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    } else if (fightKey === "") {
+      const y = listScrollRef.current;
+      window.scrollTo({ top: y, left: 0, behavior: "auto" });
+      // The list may still be laying out its pictures: settle once more on the next frame.
+      requestAnimationFrame(() => window.scrollTo({ top: y, left: 0, behavior: "auto" }));
+    } else if (window.scrollY > 0) window.scrollTo({ top: 0, left: 0, behavior: "auto" });
   }, [fightKey, gameState.tutorial?.status]);
 
   const busyCompanionIds = new Set(

@@ -1,16 +1,27 @@
-import React from "react";
+import React, { useState } from "react";
 import type { GameState, IdleSkillId } from "../../types/game";
 import { RESOURCES } from "../../data/craftingData";
 import { gatheringInRegion } from "../../data/regions";
 import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import { REGION_SPECIALTIES, effectsText } from "../../data/regionSpecialties";
 import { ZONES } from "../../data/martial/zones";
-import { ItemIcon, Seal } from "../ui";
+import { FoldToggle, ItemIcon, Seal } from "../ui";
+import { SmoothCollapse } from "../ui/SmoothCollapse";
+
+const FOLD_PREF = "dao:gathered-here-open";
+const readOpen = () => {
+  try {
+    return localStorage.getItem(FOLD_PREF) === "1";
+  } catch {
+    return false;
+  }
+};
 
 /**
  * What the crafts gather in a region (src/data/regions.ts): one chip per spot with its material and
  * craft; a tap opens that craft. On the hunting grounds it lists every craft; on a craft page it leaves
- * out the craft you're on (`exclude`), so a region reads as a whole place, not a single row.
+ * out the craft you're on (`exclude`), so a region reads as a whole place, not a single row. `collapsible` folds it
+ * under its title (the hunting grounds: playtest, it took room while hunting); the choice is remembered.
  */
 export const GatheredHere: React.FC<{
   zi: number;
@@ -18,12 +29,22 @@ export const GatheredHere: React.FC<{
   exclude?: string;
   game?: GameState;
   onOpenSkill?: (skill: IdleSkillId) => void;
-}> = ({ zi, title, exclude, game, onOpenSkill }) => {
+  collapsible?: boolean;
+}> = ({ zi, title, exclude, game, onOpenSkill, collapsible }) => {
+  const [open, setOpen] = useState(() => !collapsible || readOpen());
   const spots = gatheringInRegion(zi).filter((n) => n.skill !== exclude);
   if (!spots.length) return null;
-  return (
-    <div className="mt-2.5 border-t border-[color:var(--hairline)] pt-2.5">
-      <div className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-ink-3">{title}</div>
+  const toggle = () => {
+    const next = !open;
+    setOpen(next);
+    try {
+      localStorage.setItem(FOLD_PREF, next ? "1" : "0");
+    } catch {
+      /* private window: just this time */
+    }
+  };
+  const body = (
+    <>
       <div className="flex flex-wrap gap-1.5">
         {spots.map((n) => (
           <button
@@ -43,6 +64,27 @@ export const GatheredHere: React.FC<{
         ))}
       </div>
       {game && <RegionSpecialtyLine zi={zi} game={game} onOpenSkill={onOpenSkill} />}
+    </>
+  );
+  if (!collapsible) {
+    return (
+      <div className="mt-2.5 border-t border-[color:var(--hairline)] pt-2.5">
+        <div className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-ink-3">{title}</div>
+        {body}
+      </div>
+    );
+  }
+  return (
+    <div className="mt-2.5 border-t border-[color:var(--hairline)] pt-1">
+      <button type="button" onClick={toggle} aria-expanded={open} className="pressable flex min-h-[40px] w-full items-center justify-between gap-2 text-left">
+        <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-ink-3">
+          {title} <span className="font-semibold normal-case tracking-normal">· {spots.length}</span>
+        </span>
+        <FoldToggle open={open} />
+      </button>
+      <SmoothCollapse open={open}>
+        <div className="pb-0.5 pt-1">{body}</div>
+      </SmoothCollapse>
     </div>
   );
 };

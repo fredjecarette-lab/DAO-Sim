@@ -418,6 +418,9 @@ export const CombatArenaStage: React.FC<CombatArenaStageProps> = ({
             style={{ background: `url(${inkMountains}) center 30% / cover no-repeat` }}
           />
         )}
+        {/* The red sun and drifting mist only dress the plain ink ridge: over a painted place, stretched to a tall phone
+            stage, they swirled like an eclipse (playtest). */}
+        {!backdrop && (
         <svg
           viewBox="0 0 400 120"
           preserveAspectRatio="xMidYMid slice"
@@ -430,6 +433,7 @@ export const CombatArenaStage: React.FC<CombatArenaStageProps> = ({
             <ellipse cx="270" cy="38" rx="64" ry="9" fill="#fcfbf8" opacity="0.5" />
           </g>
         </svg>
+        )}
         {/* (A ground line used to sit a fixed 58 px from the bottom; with the result line below the fighters it ran
             through the Spirit labels: playtest. The figures' floor shadows ground them instead.) */}
 

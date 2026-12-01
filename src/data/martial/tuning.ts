@@ -70,8 +70,13 @@ export const MARTIAL_TUNING = {
   /** Style skill XP per second of fighting in each zone (Iron Body gets ironXpShare of it). */
   xpPerSec: [2.4, 3, 3.6, 4.3, 5.1, 6, 7, 8.2, 9.5, 11, 12.8, 14.8, 17, 19.5],
   ironXpShare: 0.35,
-  /** A won duel gives the style XP of this many seconds of hunting at the foe's level (campaign bosses ×3). */
-  duelXpSeconds: 150,
+  /** A won duel gives the XP of this many seconds of hunting at the foe's level (guardians ×2, campaign bosses ×3). A duel
+   *  on auto takes about 15 s, so a grove pays about twice the hunt at its level (it paid ten times, with Keep hunting
+   *  levelling a style in minutes: playtest, Dec 2026). */
+  duelXpSeconds: 30,
+  /** Each Combat Level you stand above a duel foe takes this share off its XP, down to duelXpFloor. */
+  duelXpPerLevelAbove: 0.1,
+  duelXpFloor: 0.2,
   /** Party companions gain this share of your hunting XP as battle experience (levels). */
   companionXpShare: 0.25,
   /** Spirit Stones per kill = refPower × this × (1 + rank × 0.1). */

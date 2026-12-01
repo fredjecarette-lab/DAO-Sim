@@ -325,7 +325,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
         {grove && (
           <>
             <p className="text-[12.5px] text-ink-3">
-              {grove.id.startsWith("zoneboss_") ? "The next hunting ground opens if you meet its realm." : "The spoils are yours, and the fight has taught your style and Iron Body."}
+              {grove.id.startsWith("zoneboss_") ? "The next hunting ground opens if you meet its realm." : "The spoils are yours, and the fight has taught your fighting skills."}
             </p>
             {spoils && (
               <SpoilChips

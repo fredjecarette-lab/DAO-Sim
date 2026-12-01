@@ -26,8 +26,9 @@ export const COMBAT = {
   hitMax: 0.97,
   foeHitMin: 0.15,
   foeHitMax: 0.95,
-  /** A gear tier (and a hunting ground) spans this many levels. */
-  tierLevels: 8,
+  /** A gear tier (and a hunting ground) spans this many levels: 14 grounds fit under level 99 (the last guardian
+   *  stands at 99). */
+  tierLevels: 7,
   /** A tier of weapon or armour counts as this many levels for landing blows and for guard. */
   tierRating: 4,
   /** Health: base + per Iron Body level. */
@@ -73,32 +74,43 @@ export function itemCombatStats(slot: EquipSlot, eff: GearStats): { attack: numb
 const refAtTier = (tier: number) => T.refPower[clamp(tier, 1, COMBAT.maxTier) - 1];
 const HP_SHAPE = Object.values(SLOT_SHAPE).reduce((s, x) => s + (x.hp ?? 0), 0);
 
+/** In the first ground a fighter is still gathering a kit: none at Lv.1, a full first tier by Lv.9 (a tuning sim showed a
+ *  brand-new character losing half their health a fight against creatures built for a geared fighter). */
+export const gearShare = (lvl: number) => (lvl >= 1 + COMBAT.tierLevels ? 1 : clamp((lvl - 1) / COMBAT.tierLevels, 0, 1));
+
 /** The typical fighter of a level: weapon attack, kit health, health. */
-export const typicalWeapon = (lvl: number) => refAtTier(tierForLevel(lvl)) * T.attackPerPower * (SLOT_SHAPE.weapon.atk ?? 0) * COMBAT.spiritMult;
-export const typicalKitHp = (lvl: number) => refAtTier(tierForLevel(lvl)) * 2.1 * HP_SHAPE * COMBAT.spiritMult * COMBAT.kitShare;
+// `tier`: the gear tier the fighter wears (a hunting ground's creatures are all built for its own tier, even the top
+// ranks whose level already reaches the next one).
+export const typicalWeapon = (lvl: number, tier = tierForLevel(lvl)) => refAtTier(tier) * T.attackPerPower * (SLOT_SHAPE.weapon.atk ?? 0) * COMBAT.spiritMult * gearShare(lvl);
+export const typicalKitHp = (lvl: number, tier = tierForLevel(lvl)) => refAtTier(tier) * 2.1 * HP_SHAPE * COMBAT.spiritMult * COMBAT.kitShare * gearShare(lvl);
 export const healthFor = (ironLevel: number, gearHp: number) => COMBAT.hpBase + COMBAT.hpPerIron * Math.max(1, ironLevel) + gearHp;
-export const typicalHp = (lvl: number) => healthFor(Math.max(1, lvl - COMBAT.ironTrail), typicalKitHp(lvl));
+export const typicalHp = (lvl: number, tier = tierForLevel(lvl)) => healthFor(Math.max(1, lvl - COMBAT.ironTrail), typicalKitHp(lvl, tier));
 
 /** Damage on a landed blow before crits, matchups and bonuses. */
 export const hitDamage = (lvl: number, weaponAttack: number) => (Math.max(1, lvl) + COMBAT.levelOffset) * (1 + Math.max(0, weaponAttack) / COMBAT.weaponDiv);
 /** The typical fighter's landed blow, with the early grounds' usual crits. */
-export const typicalHit = (lvl: number) => hitDamage(lvl, typicalWeapon(lvl)) * (1 + T.baseCrit * (T.critMult - 1));
+export const typicalHit = (lvl: number, tier = tierForLevel(lvl)) => hitDamage(lvl, typicalWeapon(lvl, tier)) * (1 + T.baseCrit * (T.critMult - 1));
+
+/** The lifesteal a typical fighter's gear gives at a level (it grows with the tier); creatures make up for it, so only
+ *  lifesteal above it helps (a late-game sim showed late lifesteal cancelling every blow). */
+export const typicalLeech = (lvl: number, tier = tierForLevel(lvl)) => Math.min(0.1, 0.008 * tier) * gearShare(lvl);
 
 /** A rating for landing blows or guarding: your level plus your gear tier's worth of levels. */
 export const rating = (lvl: number, tier: number) => Math.max(1, lvl) + COMBAT.tierRating * Math.max(0, tier);
 /** A creature's (or duel foe's) rating at its level, as if geared for it. */
-export const foeRating = (lvl: number) => rating(lvl, tierForLevel(lvl));
+export const foeRating = (lvl: number, tier = tierForLevel(lvl)) => rating(lvl, tier * gearShare(lvl));
 /** Chance that an attacker with rating `att` lands a blow on a defender with rating `def`. */
 export const landChance = (att: number, def: number, foe = false) =>
   clamp(COMBAT.baseHit + COMBAT.hitPerLevel * (att - def), foe ? COMBAT.foeHitMin : COMBAT.hitMin, foe ? COMBAT.foeHitMax : COMBAT.hitMax);
 
 /**
- * A duel foe of a level: a typical fighter of that level (with a companion's help, `rounds` rounds) wears it down, and
- * it fells that fighter in about `T.duelHitsToFell` landed blows.
+ * A duel foe of a level: a typical fighter of that level with `party` companions wears it down in `rounds` rounds, and
+ * it fells that fighter in about `hitsToFell` landed blows.
  */
-export function duelFoe(lvl: number, rounds = T.duelRounds): { hp: number; atk: number } {
-  const hp = rounds * typicalHit(lvl) * COMBAT.baseHit * (1 + T.duelCompanionShare);
-  const atk = (typicalHp(lvl) * T.duelHpOfHunt) / T.duelHitsToFell;
+export function duelFoe(lvl: number, rounds = T.duelRounds, party = 1, hitsToFell = T.duelHitsToFell): { hp: number; atk: number } {
+  const compHits = T.duelCompanionHits.slice(0, party).reduce((a, b) => a + b, 0);
+  const hp = rounds * typicalHit(lvl) * (T.duelHeroOutput + compHits);
+  const atk = (typicalHp(lvl) * T.duelHpOfHunt) / hitsToFell;
   return { hp: Math.round(hp / 10) * 10, atk: Math.max(2, Math.round(atk)) };
 }
 
@@ -107,14 +119,22 @@ export const dishHeal = (dish: { heal: number; reqLevel: number }) => Math.round
 
 /** Your combat level: your offence (best style and Might) counts twice your defence (Iron Body and Vitality), like
  *  RuneScape's; ≈ your style level for a typical fighter. */
-export const combatLevelOf = (bestStyle: number, might: number, iron: number, vitality: number) =>
-  Math.max(1, Math.round((bestStyle + might + (iron + vitality) / 2 + COMBAT.ironTrail) / 3));
-
-/** Where a fight's XP goes, by stance: the stance's skill takes the lion's share, Vitality always gains a third. */
-export const STANCE_SHARES: Record<"balanced" | "precise" | "fierce" | "guarded", { style: number; might: number; ironbody: number }> = {
-  balanced: { style: 0.45, might: 0.45, ironbody: 0.45 },
-  precise: { style: 1, might: 0.175, ironbody: 0.175 },
-  fierce: { style: 0.175, might: 1, ironbody: 0.175 },
-  guarded: { style: 0.175, might: 0.175, ironbody: 1 },
+export const combatLevelOf = (bestStyle: number, might: number, iron: number, vitality: number) => {
+  const off = (bestStyle + might) / 2;
+  const def = (iron + vitality) / 2;
+  // Defence trails offence by design (ironTrail): count it as caught up, but never above your offence (a fresh
+  // character is Combat Lv.1, not 2).
+  const defAdj = Math.max(def, Math.min(def + COMBAT.ironTrail, off));
+  return Math.max(1, Math.round((off * 2 + defAdj) / 3));
 };
-export const VITALITY_SHARE = 0.33;
+
+/** Where a fight's XP goes, by stance. Balanced keeps the old pace (your style and Might both grow at full rate, Iron
+ *  Body close behind); a focused stance grows its skill about 1.6× as fast and the others at half. Vitality always
+ *  gains a share. (Tuned with an XP-pace sim: Balanced reaches the next ground's level as fast as before stances.) */
+export const STANCE_SHARES: Record<"balanced" | "precise" | "fierce" | "guarded", { style: number; might: number; ironbody: number }> = {
+  balanced: { style: 1, might: 1, ironbody: 0.6 },
+  precise: { style: 1.6, might: 0.5, ironbody: 0.5 },
+  fierce: { style: 0.5, might: 1.6, ironbody: 0.5 },
+  guarded: { style: 0.5, might: 0.5, ironbody: 1.6 },
+};
+export const VITALITY_SHARE = 0.4;

@@ -11,21 +11,24 @@ export const MARTIAL_TUNING = {
   refPower: [150, 360, 620, 840, 1500, 2300, 4000, 5200, 9000, 11000, 15000, 19500, 28000, 40000],
 
   /**
-   * A duel is a real fight, much harder than a hunt (playtest, Nov 2026), fought with your Combat Power (combatPower in
-   * martialEngine: your fighting levels and gear, not your realm or sect). At its recommended Combat Power the foe has
-   * duelHpOfRec times that in health (about ten rounds for a fighter of its level) and hits hard enough to fell that
-   * fighter in duelHitsToFell blows (duelFoe). Campaign bosses, who face your whole party, have duelHpOfCampaign.
+   * A duel is a real fight, much harder than a hunt (playtest, Nov 2026), fought at your combat levels with your gear
+   * (not your realm or sect). A duel foe of a level lasts duelRounds rounds against a typical fighter of that level with
+   * one companion (a campaign boss campaignRounds against a party of three) and fells that fighter in duelHitsToFell
+   * landed blows, so pills, wards, the guard and food matter (duelFoe; tuned with a duel simulator, Dec 2026).
    */
-  duelHpOfRec: 7,
   /** Your health in a duel: your hunting health (Constitution) × this. */
   duelHpOfHunt: 1.8,
-  duelHitsToFell: 9,
-  /** Rounds a typical fighter of its level needs for a duel foe (with a companion's help), and a campaign boss
-   *  (who faces your whole party). */
+  duelHitsToFell: 5,
+  /** A campaign boss faces your Tactician's weakening and your Support's heals, so it fells you in fewer blows. */
+  campaignHitsToFell: 3.5,
   duelRounds: 9,
   campaignRounds: 12,
-  /** A companion's share of the damage in a duel, for building foes. */
-  duelCompanionShare: 0.3,
+  /** A typical fighter's damage per duel round in typical blows (misses, crits and the Lotus Palm every third round). */
+  duelHeroOutput: 1.25,
+  /** What each companion in the party adds per round, in their own typical blows (Vanguard, Tactician, Support). */
+  duelCompanionHits: [0.4, 0.25, 0.15],
+  /** A Support companion's heal per round, as a share of your health. */
+  duelSupportHeal: 0.05,
 
   /** Crit chance and lifesteal of a typical fighter (game/combatMath.ts builds creatures with them). */
   baseCrit: 0.1,
@@ -96,8 +99,9 @@ export const MARTIAL_TUNING = {
   recentKept: 6,
 };
 
-/** Display level of a creature: 1 + zone × 8 + rank − 1. */
+/** A creature's level: 1 + zone × 7 + rank − 1, so a ground spans seven levels (its elite and guardian a step or two
+ *  above) and the last ground's guardian stands at 99 (the Martial overhaul; game/combatMath.ts tierLevels). */
 export function monsterLevel(zoneIndex: number, rank: number): number {
-  return 1 + zoneIndex * 8 + (rank - 1);
+  return Math.min(99, 1 + zoneIndex * 7 + (rank - 1));
 }
 

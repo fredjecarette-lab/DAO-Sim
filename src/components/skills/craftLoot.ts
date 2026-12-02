@@ -8,6 +8,7 @@ import { RARITY_STYLE } from "../../data/craftingData";
 import { emitGradeCelebration, emitItemBurst } from "../RewardFlyOverlay";
 import { jobItemArt } from "./CraftStage";
 import { windowOpen } from "../../utils/windowNav";
+import { CRAFT_FAILED_EVENT, FAIL_RULES } from "../../data/skills/failure";
 
 /** Grades that earn a moment of their own (purple and up); lower grades tint their loot row. */
 const CELEBRATED: GearRarity[] = ["Heaven", "Immortal", "Legendary"];
@@ -20,14 +21,22 @@ const GRADE_LABEL: Record<GearRarity, string> = {
   Legendary: "Legendary",
 };
 
-export function emitCraftLoot(job: TimedJob, qty: number, gear: { name: string; rarity: GearRarity }[] = []): void {
-  if (typeof window === "undefined" || qty <= 0 || document.hidden) return;
+
+export function emitCraftLoot(job: TimedJob, qty: number, gear: { name: string; rarity: GearRarity }[] = [], failed = 0): void {
+  if (typeof window === "undefined" || document.hidden) return;
   const name = job.label.replace(/\s*[×x]\s*\d+$/, "");
   const src = jobItemArt(job);
   const spot = document.querySelector(`[data-craft-spot="${job.station}"]`);
   const r = spot?.getBoundingClientRect();
   const onScreen = r && r.width > 0 && r.bottom > 0 && r.top < window.innerHeight && !windowOpen();
   const origin = onScreen ? { x: r!.left + r!.width / 2, y: r!.top + r!.height * 0.35 } : { x: 60, y: window.innerHeight - 170 };
+  if (failed > 0) {
+    window.dispatchEvent(new CustomEvent(CRAFT_FAILED_EVENT, { detail: { station: job.station, n: failed } }));
+    // The loss joins the feed too, in ash grey (“+2 Burnt Grilled Spirit Minnow”).
+    const word = FAIL_RULES[job.station]?.word ?? "lost";
+    emitItemBurst([{ src, name: `${word[0].toUpperCase()}${word.slice(1)} ${name}`, qty: failed, color: "#8d8778" }], origin, { lift: onScreen ? 30 : 20, size: 26 });
+  }
+  if (qty <= 0) return;
   // Forged gear: one row per piece, tinted by its grade; a Heaven-grade (or better) piece gets its moment first,
   // then flies to the feed from the middle of the screen.
   if (gear.length) {

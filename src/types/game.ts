@@ -1222,6 +1222,8 @@ export interface StoryCounters {
   groves: number;
   /** Pavilion gatherings hosted (the Host's robes in the Wardrobe). Optional: older saves. */
   gatherings?: number;
+  /** Crafted units that failed (burnt, spoiled, smudged: data/skills/failure.ts). Optional: older saves. */
+  failedCrafts?: number;
 }
 
 /** Interactive onboarding tutorial progress (steps live in data/tutorialSteps.ts). */

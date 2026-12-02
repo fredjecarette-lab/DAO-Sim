@@ -20,7 +20,8 @@ import { FORGE_RECIPES } from "../../data/craftingData";
 import { resolveItemArt } from "../ui/ItemIcon";
 import { windowOpen } from "../../utils/windowNav";
 import { Seal, cx } from "../ui";
-import { boxIn, dropItems, play, puffs, ring, sparks, spawn, removeOnEnd, swingTrail } from "./sceneFx";
+import { boxIn, dropItems, failWord, inkBlot, play, puffs, ring, smoke, sparks, spawn, removeOnEnd, swingTrail } from "./sceneFx";
+import { CRAFT_FAILED_EVENT, FAIL_RULES } from "../../data/skills/failure";
 import { TemperBack, TemperFront, temperBeat, temperDone, temperTheme, type TemperRefs } from "./temperScene";
 import "../world/huntStage.css";
 import "./gatherStage.css";
@@ -589,7 +590,56 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
   };
 
   /** A unit is done: the station's finishing flourish (the piece flies to the loot feed from craftLoot.ts). */
+  /** A failed unit (burnt, spoiled, smudged): its own small moment in place of the finishing flourish. */
+  const fail = () => {
+    const w = world.current;
+    if (!w || windowOpen() || document.hidden) return;
+    const sp = boxIn(spot.current, w);
+    const word = FAIL_RULES[station]?.word ?? "lost";
+    const label = word[0].toUpperCase() + word.slice(1);
+    if (station === "cooking") {
+      const { x, y } = hotIn(sp, 0.42, 0.3);
+      // The wok jerks off the flame, black smoke billows, a few embers spit.
+      play(wok.current, [{ transform: "none" }, { transform: "translate3d(-5px, -4px, 0) rotate(8deg)", offset: 0.2 }, { transform: "translate3d(3px, 0, 0) rotate(-4deg)", offset: 0.45 }, { transform: "none" }], { duration: 700 });
+      if (!reduced) play(hero.current, [{ transform: "none" }, { transform: "translate3d(-6px, 0, 0) rotate(-3deg)", offset: 0.3 }, { transform: "none" }], { duration: 700, easing: "ease-out" });
+      smoke(fx.current, x, y, "rgba(78, 70, 62, 0.85)", reduced ? 3 : 7);
+      puffs(fx.current, x, y + 4, "mote", 4, "#e0703a");
+      failWord(fx.current, x, y - 26, label);
+    } else if (station === "alchemy") {
+      const { x, y } = hotIn(sp, 0.5, 0.36);
+      // The lid rattles, a sour cloud coughs out, the brew sinks dull.
+      if (!reduced) play(lid.current, [{ transform: "none" }, { transform: "translate3d(-2px, -5px, 0) rotate(-6deg)", offset: 0.15 }, { transform: "translate3d(2px, -3px, 0) rotate(5deg)", offset: 0.3 }, { transform: "translate3d(-1px, -4px, 0) rotate(-3deg)", offset: 0.45 }, { transform: "none" }], { duration: 900 });
+      play(brew.current, [{ filter: "none" }, { filter: "brightness(0.55) saturate(0.4)", offset: 0.25 }, { filter: "none" }], { duration: 1500 });
+      smoke(fx.current, x, y - 6, "rgba(108, 118, 84, 0.7)", reduced ? 3 : 6);
+      failWord(fx.current, x, y - 30, label);
+    } else if (station === "scribe") {
+      const { x, y } = hotIn(sp, 0.55, 0.4);
+      // The brush slips: a blot spreads on the sheet, which is crumpled away.
+      inkBlot(fx.current, x, y);
+      play(paper.current, [{ opacity: 1, transform: "none" }, { opacity: 1, transform: "none", offset: 0.55 }, { opacity: 0, transform: "translate3d(6px, 4px, 0) scale(0.92) rotate(4deg)" }], { duration: 1300 });
+      failWord(fx.current, x, y - 26, label);
+      window.setTimeout(() => {
+        for (const s of strokes.current) s?.getAnimations().forEach((a) => a.cancel());
+      }, 1300);
+    }
+  };
+  /** Failed units the engine has told us of (craftLoot.CRAFT_FAILED_EVENT), played in place of the next flourishes. */
+  const pendingFail = useRef(0);
+  useEffect(() => {
+    const on = (e: Event) => {
+      const d = (e as CustomEvent<{ station: string; n: number }>).detail;
+      if (d?.station === station) pendingFail.current += d.n;
+    };
+    window.addEventListener(CRAFT_FAILED_EVENT, on);
+    return () => window.removeEventListener(CRAFT_FAILED_EVENT, on);
+  }, [station]);
+
   const deliver = () => {
+    if (pendingFail.current > 0) {
+      pendingFail.current -= 1;
+      fail();
+      return;
+    }
     const w = world.current;
     if (!w || windowOpen() || document.hidden) return;
     const sp = boxIn(spot.current, w);

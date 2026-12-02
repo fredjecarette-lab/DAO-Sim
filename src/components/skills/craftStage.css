@@ -165,3 +165,30 @@
 /* …but the XP drop of the last unit still rises (skills/XpDrops). */
 .cs-resting .xp-drop { animation-play-state: running !important; }
 .cs-resting .cs-pfire, .cs-resting .cs-warm { opacity: 0.45; }
+
+/* A failed unit (data/skills/failure.ts; CraftStage.fail): billowing smoke, an ink blot, the word in ash grey. */
+.cs-smoke {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(3px);
+}
+.cs-blot {
+  position: absolute;
+  width: 34px;
+  height: 28px;
+  pointer-events: none;
+  background: radial-gradient(circle at 45% 50%, #14110c 0 46%, rgba(20, 17, 12, 0.85) 52%, rgba(20, 17, 12, 0) 72%);
+  border-radius: 46% 54% 41% 59% / 55% 43% 57% 45%;
+}
+.cs-fail-word {
+  position: absolute;
+  pointer-events: none;
+  white-space: nowrap;
+  font-family: var(--font-heading, serif);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #d8d2c4;
+  text-shadow: 0 1px 0 #15120c, 0 0 4px rgba(21, 18, 12, 0.95), 0 0 9px rgba(21, 18, 12, 0.6);
+}

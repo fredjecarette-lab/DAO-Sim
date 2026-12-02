@@ -234,3 +234,57 @@ export function dropItems(
   });
 }
 
+
+/** A failed unit's smoke: soft blobs that billow up, swell and thin out (dark for a burnt dish, sickly for a spoiled
+ *  brew). */
+export function smoke(fx: HTMLDivElement | null, x: number, y: number, colour: string, n = 6) {
+  for (let i = 0; i < n; i++) {
+    const size = 16 + Math.random() * 14;
+    const el = spawn(fx, "cs-smoke", x + (Math.random() - 0.5) * 16, y, { width: `${size}px`, height: `${size}px`, background: colour });
+    if (!el) return;
+    const dx = (Math.random() - 0.5) * 26;
+    const rise = 34 + Math.random() * 26;
+    const a = el.animate(
+      [
+        { opacity: 0, transform: "translate(-50%, -50%) scale(0.4)" },
+        { opacity: 0.85, transform: `translate(calc(-50% + ${dx * 0.3}px), calc(-50% - ${rise * 0.3}px)) scale(1)`, offset: 0.25 },
+        { opacity: 0, transform: `translate(calc(-50% + ${dx}px), calc(-50% - ${rise}px)) scale(2.1)` },
+      ],
+      { duration: 1500 + Math.random() * 500, delay: i * 90, easing: "cubic-bezier(0.2, 0.6, 0.3, 1)", fill: "backwards" }
+    );
+    removeOnEnd(a, el);
+  }
+}
+
+/** A spreading ink blot where a stroke slipped (a smudged talisman). */
+export function inkBlot(fx: HTMLDivElement | null, x: number, y: number) {
+  const el = spawn(fx, "cs-blot", x, y);
+  if (!el) return;
+  const a = el.animate(
+    [
+      { opacity: 0, transform: "translate(-50%, -50%) scale(0.2) rotate(-8deg)" },
+      { opacity: 0.92, transform: "translate(-50%, -50%) scale(1.05) rotate(4deg)", offset: 0.18 },
+      { opacity: 0.85, transform: "translate(-50%, -50%) scale(1) rotate(4deg)", offset: 0.7 },
+      { opacity: 0, transform: "translate(-50%, -50%) scale(1.1) rotate(4deg)" },
+    ],
+    { duration: 1700, easing: "cubic-bezier(0.2, 0.8, 0.3, 1)" }
+  );
+  removeOnEnd(a, el);
+}
+
+/** The word for what went wrong (“Burnt”, “Spoiled”, “Smudged”) rising from the station in ash grey. */
+export function failWord(fx: HTMLDivElement | null, x: number, y: number, text: string) {
+  const el = spawn(fx, "cs-fail-word", x, y);
+  if (!el) return;
+  el.textContent = text;
+  const a = el.animate(
+    [
+      { opacity: 0, transform: "translate(-50%, 0) scale(0.8)" },
+      { opacity: 1, transform: "translate(-50%, -10px) scale(1.04)", offset: 0.18 },
+      { opacity: 1, transform: "translate(-50%, -16px) scale(1)", offset: 0.7 },
+      { opacity: 0, transform: "translate(-50%, -26px) scale(1)" },
+    ],
+    { duration: 1800, easing: "ease-out" }
+  );
+  removeOnEnd(a, el);
+}

@@ -1,6 +1,7 @@
 import { tierRarity } from "../data/itemRarity";
 import { formatNum } from "../utils/formatNum";
 import { ZONES } from "../data/martial/zones";
+import { FAIL_RULES, failChance, sureLevel } from "../data/skills/failure";
 import React, { useEffect, useState } from "react";
 import { SLOT_NAMES } from "../data/martial/slots";
 import {
@@ -700,6 +701,12 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
               <span className="shrink-0 text-[11.5px] tabular-nums text-ink-3">×{formatNum(count)}</span>
             </div>
             <div className="text-[11.5px] font-semibold text-[#593b8b]">{SCROLL_KIND_LABEL[recipe.kind] ?? recipe.kind}</div>
+            {/* How often the brush still slips for you (data/skills/failure.ts), until it is clean. */}
+            {houseOk && skillOk && failChance("scribe", scribingProg.level, recipe.reqSkillLevel, workshopBuildingLevel) > 0 && (
+              <div className="fail-line text-[11.5px] font-semibold tabular-nums">
+                {FAIL_RULES.scribe!.verb} {Math.max(1, Math.round(failChance("scribe", scribingProg.level, recipe.reqSkillLevel, workshopBuildingLevel) * 100))}% · {FAIL_RULES.scribe!.sure} at Lv.{sureLevel("scribe", recipe.reqSkillLevel)}
+              </div>
+            )}
             <ClampText>{recipe.desc}</ClampText>
           </div>
         </div>

@@ -14,7 +14,7 @@ import { mandateStatus, tendGardenMandate } from "./gardenMandate";
 import { LIBRARY_STUDIES, TRAINING_DRILLS } from "../data/sectBuildings";
 import { TimedJob, jobUnitsDue } from "../data/timedActions";
 import { outgrownXpMult } from "../data/skills/xp";
-import { afterClassicCraftUnit, finishLifeCraftUnit, gainFarmingHarvest, stepLifeSkills } from "./skillsEngine";
+import { afterClassicCraftUnit, craftFailChance, finishLifeCraftUnit, gainFarmingHarvest, stepLifeSkills } from "./skillsEngine";
 import { getMeditationSpot } from "../data/skills/inner";
 import { effectiveComprehension } from "../data/cultivation/bonuses";
 import { CULTIVATION_TUNING } from "../data/cultivation/tuning";
@@ -287,6 +287,11 @@ export function stepTravel(prev: GameState, now: number): GameState {
 let batchRates: ReturnType<typeof calculateEconomyRates> | null = null;
 
 export function finishJob(prev: GameState, job: TimedJob): GameState {
+  // A unit can fail (burnt, spoiled, smudged) while the recipe is new to you: its materials are gone and it teaches
+  // nothing (data/skills/failure.ts). Counted, so the station and the loot feed can show it.
+  if (Math.random() < craftFailChance(prev, job.station, job.targetId, Boolean(job.focused))) {
+    return { ...prev, counters: { ...prev.counters, failedCrafts: (prev.counters?.failedCrafts ?? 0) + 1 } };
+  }
   const focusNote = job.focused ? " (Focused)" : "";
   // Phase 7 crafts (cooking, tempering, tools).
   const life = finishLifeCraftUnit(prev, job);
@@ -471,7 +476,7 @@ function finishClassicJob(prev: GameState, job: TimedJob, focusNote: string): Ga
 
 /** Completes every job whose timer has run out. Returns the same object if nothing finished. */
 /** Told when craft units finish while you are playing (App shows them flying into the loot feed). */
-export type CraftLootListener = (job: TimedJob, qty: number, gear: { name: string; rarity: GearRarity }[]) => void;
+export type CraftLootListener = (job: TimedJob, qty: number, gear: { name: string; rarity: GearRarity }[], failed?: number) => void;
 let craftLootListener: CraftLootListener | null = null;
 export function setCraftLootListener(fn: CraftLootListener | null): void {
   craftLootListener = fn;
@@ -494,11 +499,17 @@ export function completeFinishedJobs(prev: GameState, now: number): GameState {
   for (const job of progressed) {
     const due = job.endsAt <= now ? job.count ?? 1 : jobUnitsDue(job, now);
     const gearBefore = next.inventoryGear.length;
+    const failedBefore = next.counters?.failedCrafts ?? 0;
     batchRates = due - (job.unitsDone ?? 0) > 1 ? calculateEconomyRates(next) : null;
     try {
       for (let i = job.unitsDone ?? 0; i < due; i += 1) next = finishJob(next, job);
     } finally {
       batchRates = null;
+    }
+    const failed = (next.counters?.failedCrafts ?? 0) - failedBefore;
+    // A running order keeps its tally of failures (the job card: "37 made · 5 burnt").
+    if (failed > 0 && job.endsAt > now) {
+      next = { ...next, jobs: (next.jobs ?? []).map((j) => (j.id === job.id ? { ...j, failed: (j.failed ?? 0) + failed } : j)) };
     }
     const gear = job.station === "forge" ? next.inventoryGear.slice(gearBefore).map((g) => ({ name: g.name, rarity: g.rarity })) : [];
     // Just finished (not a catch-up after time away): show the pieces arriving. Async, as this runs inside a
@@ -506,7 +517,7 @@ export function completeFinishedJobs(prev: GameState, now: number): GameState {
     const fresh = due - (job.unitsDone ?? 0);
     if (craftLootListener && fresh > 0 && LOOT_STATIONS.has(job.station) && (job.endsAt > now || now - job.endsAt < 5000)) {
       const fn = craftLootListener;
-      window.setTimeout(() => fn(job, fresh, gear), 0);
+      window.setTimeout(() => fn(job, fresh - failed, gear, failed), 0);
     }
   }
   return next;

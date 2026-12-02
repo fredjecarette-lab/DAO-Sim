@@ -1,3 +1,7 @@
+import { craftFailChance, craftSureLevel } from "../../game/skillsEngine";
+import { FAIL_RULES } from "../../data/skills/failure";
+import type { JobStation } from "../../data/timedActions";
+import type { GameState } from "../../types/game";
 import { formatEta, type XpRate } from "../../game/xpTracker";
 import { outgrownXpMult } from "../../data/skills/xp";
 // Small shared pieces for the Life Skills screens.
@@ -110,6 +114,20 @@ export const BatchPicker: React.FC<{ value: number; max: number; onChange: (n: n
       </div>
       {info && open && <p className="anim-unroll px-0.5 pb-1 text-[11.5px] leading-snug text-ink-3">{info}</p>}
     </div>
+  );
+};
+
+/** How often a recipe still goes wrong for you, and the level from which it never does (data/skills/failure.ts):
+ *  “Burns 18% · steady at Lv.25”. Nothing once it is sure. */
+export const FailLine: React.FC<{ game: GameState; station: JobStation; targetId: string; className?: string }> = ({ game, station, targetId, className }) => {
+  const chance = craftFailChance(game, station, targetId);
+  const rule = FAIL_RULES[station];
+  const sure = craftSureLevel(station, targetId);
+  if (!rule || !(chance > 0) || sure === null) return null;
+  return (
+    <p className={cx("fail-line text-[11.5px] font-semibold tabular-nums", className)}>
+      {rule.verb} {Math.max(1, Math.round(chance * 100))}% · {rule.sure} at Lv.{sure}
+    </p>
   );
 };
 

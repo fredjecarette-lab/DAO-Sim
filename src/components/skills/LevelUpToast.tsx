@@ -20,9 +20,10 @@ export interface LevelUpAnnouncement {
   mastery?: MasteryCheckpoint;
 }
 
-/** How long the top bar shows the news: longer when the level opens something, to read it. */
-export const ANNOUNCE_MS = 3600;
-export const ANNOUNCE_OPENS_MS = 5200;
+/** How long the top bar shows the news: longer when the level opens something, to read it (playtest, Dec 2026: it
+ *  went away too fast; now with a wave of sparks falling from the bar to catch the eye: TopBar › NewsWave). */
+export const ANNOUNCE_MS = 5600;
+export const ANNOUNCE_OPENS_MS = 7600;
 export const announceMs = (n: LevelUpAnnouncement) => (n.opens.length || n.mastery ? ANNOUNCE_OPENS_MS : ANNOUNCE_MS);
 
 export function useLevelUpAnnouncement(game: GameState): LevelUpAnnouncement | null {

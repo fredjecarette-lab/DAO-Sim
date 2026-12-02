@@ -112,7 +112,8 @@ import { useLifeSkillActions } from "./hooks/useLifeSkillActions";
 import { SKILL_DEFS } from "./data/skills/skillDefs";
 import { levelForXp, levelProgress } from "./data/skills/xp";
 import { getMeditationSpot } from "./data/skills/inner";
-import { useLevelUpAnnouncement } from "./components/skills/LevelUpToast";
+import { useLevelUpAnnouncement, useMasteryCard } from "./components/skills/LevelUpToast";
+import { MasteryCard } from "./components/skills/MasteryCard";
 import { claimableLooks, freshLooks, useWardrobeAnnouncement } from "./components/character/useWardrobeNews";
 import type { GatheringSkillId, IdleSkillId } from "./types/game";
 import { setCraftLootListener, stepGateVisitors } from "./game/engine";
@@ -3842,6 +3843,7 @@ export default function App() {
 
   // A skill levels up: the top bar announces it for a moment (TopBar).
   const levelUpNews = useLevelUpAnnouncement(game);
+  const [masteryNews, closeMasteryNews] = useMasteryCard(levelUpNews);
   const wardrobeNews = useWardrobeAnnouncement(game, setGame, boot.phase === "done");
   // Looks already earned when the game opens are announced quietly (the log and the Wardrobe badge): the
   // banner covered the top bar for seconds after every launch. Only vestments that arrive in play get it.
@@ -4588,6 +4590,11 @@ export default function App() {
           closeWord();
           openCompanionChat(cid);
         }}
+      />
+      <MasteryCard
+        news={game.tutorial?.status !== "active" ? masteryNews : null}
+        onClose={closeMasteryNews}
+        onOpenSkill={(skill) => openSkillInPlace(skill)}
       />
       <RewardFlyOverlay />
       <AcquiredStamp />

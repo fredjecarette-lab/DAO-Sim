@@ -1,57 +1,22 @@
 // Milestones for one skill: unlocks (locations, recipes, spots, blessings, tools) and rewards by level,
 // the level-99 Dao Seal of Mastery, and the skill's spirit pet.
 
-import { ZONES } from "../../data/martial/zones";
 import { formatNum } from "../../utils/formatNum";
-import { LINE_FORGING_LEVEL } from "../../data/martial/gearLines";
 import React from "react";
+import { unlocksFor } from "../../data/skills/unlocks";
+import { isNewSince, useSeenLevel } from "../../utils/skillSeen";
+import { NewTag } from "./skillUi";
 import { MASTERY, masteryLabel } from "../../data/skills/mastery";
 import type { GameState, IdleSkillId } from "../../types/game";
-import { FORGE_RECIPES, SCROLL_RECIPES } from "../../data/craftingData";
-import { CROPS, PILLS, REALMS } from "../../data/gameData";
-import { CROP_ORDER } from "../../data/skills/farming";
 import { MILESTONE_REWARDS, DAO_SEALS, SEAL_SKILL_BONUS, petForSkill } from "../../data/skills/milestones";
-import { nodesForSkill } from "../../data/skills/nodes";
-import { BLESSINGS, MEDITATION_SPOTS } from "../../data/skills/inner";
-import { DISHES, TEMPERING_SESSIONS } from "../../data/skills/recipes";
-import { SKILL_DEFS, isGatheringSkill } from "../../data/skills/skillDefs";
+import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import { SKILL_TUNING } from "../../data/skills/tuning";
-import { TOOLS } from "../../data/skills/tools";
 import { skillLevel } from "../../game/skillsEngine";
 import { ItemIcon, Panel, ScrollHeader, ArtSeal, Seal, Stagger, cx } from "../ui";
 
-function unlocksFor(skill: IdleSkillId): Map<number, string[]> {
-  const m = new Map<number, string[]>();
-  const add = (lvl: number, text: string) => m.set(lvl, [...(m.get(lvl) ?? []), text]);
-  if (isGatheringSkill(skill)) {
-    nodesForSkill(skill).forEach((n) =>
-      add(n.reqLevel, `Location: ${n.name}${n.reqRealm ? ` (needs ${REALMS[n.reqRealm]?.name})` : ""}`)
-    );
-    TOOLS.filter((t) => t.skill === skill).forEach((t) => add(t.reqSkill, `Wield: ${t.name}`));
-  }
-  if (skill === "farming") CROP_ORDER.forEach((k) => add(CROPS[k].reqLevel, `Seed: ${CROPS[k].name}`));
-  if (skill === "alchemy") PILLS.forEach((p) => add(p.reqSkillLevel, `Pill: ${p.name}`));
-  if (skill === "forging") {
-    FORGE_RECIPES.filter((r) => r.line === undefined && !r.dropOnly).forEach((r) => add(r.reqSkillLevel, `Gear: ${r.name}`));
-    ZONES.forEach((z, zi) => add(LINE_FORGING_LEVEL[zi], `Gear line: ${z.gear?.setName ?? z.name} (13 pieces)`));
-    TOOLS.forEach((t) => add(t.reqForging, `Tool: ${t.name}`));
-  }
-  if (skill === "scribing") SCROLL_RECIPES.forEach((s) => add(s.reqSkillLevel, `Talisman: ${s.name}`));
-  if (skill === "cooking") DISHES.forEach((d) => add(d.reqLevel, `Dish: ${d.name}`));
-  if (skill === "tempering") {
-    TEMPERING_SESSIONS.forEach((d) => add(d.reqLevel, `Session: ${d.name}`));
-    SKILL_TUNING.temperingMeridianLevels.forEach((l) => add(l, "+1 Meridian Rank"));
-  }
-  if (skill === "meditation") MEDITATION_SPOTS.forEach((s) => add(s.reqLevel, `Spot: ${s.name}${s.reqRealm ? ` (needs ${REALMS[s.reqRealm]?.name})` : ""}`));
-  if (skill === "rites") {
-    BLESSINGS.forEach((b) => add(b.reqLevel, `Blessing: ${b.name}`));
-    SKILL_TUNING.blessingSlotLevels.forEach((l) => add(l, "+1 Blessing slot"));
-  }
-  return m;
-}
-
 export const MilestonesList: React.FC<{ game: GameState; skill: IdleSkillId }> = ({ game, skill }) => {
   const lvl = skillLevel(game, skill);
+  const seen = useSeenLevel(skill, lvl);
   const unlocks = unlocksFor(skill);
   const levels = Array.from(new Set([...unlocks.keys(), ...MILESTONE_REWARDS.map((r) => r.level)]))
     .filter((l) => l > 1 || (unlocks.get(l)?.length ?? 0) > 0)
@@ -74,7 +39,7 @@ export const MilestonesList: React.FC<{ game: GameState; skill: IdleSkillId }> =
             const reached = lvl >= l;
             const lines = unlocks.get(l) ?? [];
             return (
-              <li key={l} className={cx("flex items-start gap-3 py-2 first:pt-0 last:pb-0", !reached && "opacity-75")}>
+              <li key={l} className={cx("flex items-start gap-3 py-2 first:pt-0 last:pb-0", !reached && "opacity-75", isNewSince(l, seen, lvl) && "level-row-new")}>
                 <span
                   className={cx(
                     "grid h-9 w-9 shrink-0 place-items-center rounded-md text-[12px] font-bold tabular-nums",
@@ -84,9 +49,9 @@ export const MilestonesList: React.FC<{ game: GameState; skill: IdleSkillId }> =
                   {l}
                 </span>
                 <div className="min-w-0 flex-1 text-[12.5px] leading-snug">
-                  {lines.map((t) => (
-                    <div key={t} className={reached ? "text-ink" : "text-ink-2"}>
-                      {t}
+                  {lines.map((u) => (
+                    <div key={u.text} className={reached ? "text-ink" : "text-ink-2"}>
+                      {u.text}
                     </div>
                   ))}
                   {reward && (
@@ -95,6 +60,7 @@ export const MilestonesList: React.FC<{ game: GameState; skill: IdleSkillId }> =
                     </div>
                   )}
                   {l === SKILL_TUNING.maxLevel && <div className="font-semibold text-vermilion">Dao Seal of Mastery</div>}
+                  {isNewSince(l, seen, lvl) && <NewTag className="mt-0.5 inline-block" />}
                 </div>
               </li>
             );

@@ -4,7 +4,7 @@ import { closeWindows } from "../../utils/windowNav";
 import type { IdleSkillId } from "../../types/game";
 import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import type { WardrobeAnnouncement } from "../character/useWardrobeNews";
-import type { LevelUpAnnouncement } from "../skills/LevelUpToast";
+import { announceMs, type LevelUpAnnouncement } from "../skills/LevelUpToast";
 import { SkillSeal } from "../skills/skillUi";
 import { DaoImg } from "../DaoImg";
 import { useAnimatedNumber } from "../RewardFlyOverlay";
@@ -137,8 +137,9 @@ const LevelUpBanner: React.FC<{ news: LevelUpAnnouncement; onOpen?: (skill: Idle
       onOpen?.(news.skill);
     }}
     className="topbar-news pressable absolute inset-0 flex items-center gap-2.5 overflow-hidden pl-3 pr-3 text-left"
+    style={{ animationDuration: `${announceMs(news)}ms` }}
     role="status"
-    aria-label={`${SKILL_DEFS[news.skill].name} reached Lv.${news.level}: open the skill`}
+    aria-label={`${SKILL_DEFS[news.skill].name} reached Lv.${news.level}${news.opens.length ? `, opening ${news.opens.map((o) => o.name).join(", ")}` : ""}: open the skill`}
   >
     <span className="topbar-news-seal shrink-0">
       <SkillSeal skill={news.skill} size={32} stamp />
@@ -147,8 +148,27 @@ const LevelUpBanner: React.FC<{ news: LevelUpAnnouncement; onOpen?: (skill: Idle
       <span className="topbar-news-title block truncate font-heading text-[15px] font-bold tracking-[0.02em]">
         {SKILL_DEFS[news.skill].name} reached Lv.{news.level}
       </span>
-      <span className="block truncate text-[11px] text-[#c9c3b4]">{news.reward ?? "Your craft deepens."}</span>
+      <span className="block truncate text-[11px] text-[#c9c3b4]">
+        {/* What the level opens comes first (RuneScape's “You can now…”), then any milestone reward. */}
+        {news.mastery ? (
+          <span className="topbar-news-opens font-semibold text-[#f1d796]">Mastery opened: {news.mastery.name}</span>
+        ) : news.opens.length ? (
+          <span className="topbar-news-opens">
+            Opens <b className="font-semibold text-[#f1d796]">{news.opens[0].name}</b>
+            {news.opens.length > 1 ? ` and ${news.opens.length - 1} more` : ""}
+          </span>
+        ) : (
+          news.reward ?? "Your craft deepens."
+        )}
+        {(news.mastery || news.opens.length > 0) && news.reward ? ` · ${news.reward}` : ""}
+      </span>
     </span>
+    {/* The first new thing's picture, set down beside the words a beat after them. */}
+    {!news.mastery && news.opens[0]?.icon && (
+      <span className="topbar-news-gift relative z-[1] shrink-0" aria-hidden="true">
+        <ItemIcon kind={news.opens[0].icon.kind} itemKey={news.opens[0].icon.key} artKey={news.opens[0].icon.artKey} size={34} rarity={null} />
+      </span>
+    )}
     <span className="topbar-news-glints pointer-events-none absolute inset-y-0 left-12 w-[60%]" aria-hidden="true">
       <i style={{ left: "18%", top: "26%", animationDelay: "420ms" }} />
       <i style={{ left: "52%", top: "18%", animationDelay: "760ms" }} />

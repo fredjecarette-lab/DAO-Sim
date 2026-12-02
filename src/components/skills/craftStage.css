@@ -162,4 +162,6 @@
 /* An idle station: the scene stays (so the page never jumps) but rests: no steam, the fires low and still. */
 .cs-resting .cs-steam { display: none; }
 .cs-resting *, .cs-resting *::before, .cs-resting *::after { animation-play-state: paused !important; }
+/* …but the XP drop of the last unit still rises (skills/XpDrops). */
+.cs-resting .xp-drop { animation-play-state: running !important; }
 .cs-resting .cs-pfire, .cs-resting .cs-warm { opacity: 0.45; }

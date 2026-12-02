@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import { formatNum } from "../../utils/formatNum";
 import type { GameState, IdleSkillId } from "../../types/game";
 import { milestoneReward } from "../../data/skills/milestones";
+import { unlocksBetween, type SkillUnlock } from "../../data/skills/unlocks";
+import { MASTERY, type MasteryCheckpoint } from "../../data/skills/mastery";
 
 export interface LevelUpAnnouncement {
   key: number;
@@ -12,10 +14,16 @@ export interface LevelUpAnnouncement {
   level: number;
   /** "+500 Stones · +1 Insight" at a milestone level. */
   reward?: string;
+  /** What the new level(s) open (RuneScape's “You can now cook…”: data/skills/unlocks.ts). */
+  opens: SkillUnlock[];
+  /** A mastery perk reached on the way. */
+  mastery?: MasteryCheckpoint;
 }
 
-/** How long the top bar shows the news. */
+/** How long the top bar shows the news: longer when the level opens something, to read it. */
 export const ANNOUNCE_MS = 3600;
+export const ANNOUNCE_OPENS_MS = 5200;
+export const announceMs = (n: LevelUpAnnouncement) => (n.opens.length || n.mastery ? ANNOUNCE_OPENS_MS : ANNOUNCE_MS);
 
 export function useLevelUpAnnouncement(game: GameState): LevelUpAnnouncement | null {
   const ups = game.lifeSkills?.levelUps ?? [];
@@ -28,15 +36,38 @@ export function useLevelUpAnnouncement(game: GameState): LevelUpAnnouncement | n
     // The highest new level (many level-ups can land in one offline catch-up).
     const top = fresh.reduce((a, b) => (b.level > a.level ? b : a), fresh[0]);
     const r = milestoneReward(top.level);
-    setNews({
+    // Everything this skill opened in the catch-up, from the level before the first new one.
+    const mine = fresh.filter((u) => u.skill === top.skill);
+    const from = Math.min(...mine.map((u) => u.level)) - 1;
+    const item: LevelUpAnnouncement = {
       key: top.at,
       skill: top.skill,
       level: top.level,
       reward: r ? `+${formatNum(r.stones)} Stones${r.insight ? ` · +${r.insight} Insight` : ""}` : undefined,
-    });
-    const t = window.setTimeout(() => setNews(null), ANNOUNCE_MS);
+      opens: unlocksBetween(top.skill, from, top.level),
+      mastery: (MASTERY[top.skill] ?? []).filter((m) => m.level > from && m.level <= top.level).pop(),
+    };
+    setNews(item);
+    const t = window.setTimeout(() => setNews(null), announceMs(item));
     return () => window.clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ups[0]?.at]);
   return news;
+}
+
+/**
+ * A mastery perk opened (Lv.15, 35, 60 or 90 of a skill): rarer than a level, so beyond the top bar's news it gets a
+ * small centred card of its own once (the window rules' “something newly unlocked”). It waits while the tutorial runs.
+ */
+export function useMasteryCard(news: LevelUpAnnouncement | null): [LevelUpAnnouncement | null, () => void] {
+  const [card, setCard] = useState<LevelUpAnnouncement | null>(null);
+  const shown = useRef(0);
+  useEffect(() => {
+    if (!news?.mastery || news.key <= shown.current) return;
+    shown.current = news.key;
+    // After the top bar has said it, so the two don't speak at once.
+    const t = window.setTimeout(() => setCard(news), 1600);
+    return () => window.clearTimeout(t);
+  }, [news]);
+  return [card, () => setCard(null)];
 }

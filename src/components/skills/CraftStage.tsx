@@ -9,6 +9,8 @@
 // of steam, the finished talisman flares; it lands, glints, and flies into the loot feed.
 // Everything runs on the Web Animations API and CSS loops against refs (transform and opacity only).
 
+import { XpDrops } from "./XpDrops";
+import { STATION_SKILL } from "../../game/skillsEngine";
 import React, { useEffect, useRef } from "react";
 import type { GameState } from "../../types/game";
 import { JobStation, TimedJob, jobUnitsDue, stationBuildingLevel } from "../../data/timedActions";
@@ -816,6 +818,9 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
 
         <div ref={fx} className="pointer-events-none absolute inset-0 z-[3]" />
       </div>
+      {STATION_SKILL[station] && (
+        <XpDrops skill={STATION_SKILL[station]!} xp={game.skillXp[STATION_SKILL[station]!] ?? 0} className="pointer-events-none absolute right-2 top-2 z-[30] flex flex-col items-end gap-0.5" />
+      )}
     </div>
   );
 };

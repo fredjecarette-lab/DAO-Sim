@@ -1,5 +1,7 @@
 // Alchemy Hall › Brew: pill formulas as clean rows (inputs as item icons), detail sheet per pill.
 import React, { useState } from "react";
+import { NewTag } from "../skills/skillUi";
+import { isNewSince, useSeenLevel } from "../../utils/skillSeen";
 import { formatNum } from "../../utils/formatNum";
 import { CROPS, PILLS } from "../../data/gameData";
 import type { ActiveBondCommission } from "../../data/storyQuests";
@@ -61,6 +63,7 @@ export const AlchemyPanel: React.FC<AlchemyPanelProps> = ({
   const detailPill = detail ? PILLS.find((p) => p.key === detail) ?? null : null;
   // The formulas you can brew and the next two stay in view; the rest fold under "Opens later".
   const { now, later } = splitSoon(PILLS, (p) => skillLevel >= p.reqSkillLevel);
+  const seen = useSeenLevel("alchemy", skillLevel);
 
   const row = (pill: (typeof PILLS)[number]) => {
     const owned = pills[pill.key] ?? 0;
@@ -81,6 +84,7 @@ export const AlchemyPanel: React.FC<AlchemyPanelProps> = ({
           <span className="min-w-0 flex-1">
             <span className="flex items-baseline gap-2">
               <span className="min-w-0 truncate text-[14px] font-bold leading-tight text-ink">{pill.name}</span>
+              {isNewSince(pill.reqSkillLevel, seen, skillLevel) && <NewTag />}
               <span className="shrink-0 text-[11.5px] tabular-nums text-ink-3">×{formatNum(owned)}</span>
             </span>
             <span className="block text-[11.5px] font-semibold text-gold">+{pill.xp} Alchemy XP</span>

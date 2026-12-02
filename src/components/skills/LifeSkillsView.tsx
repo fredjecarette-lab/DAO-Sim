@@ -9,6 +9,7 @@ import { gatherNodeId } from "../../data/skills/state";
 import type { EquipPos, GameState, GatheringSkillId, IdleSkillId, JumpTarget, PillKey, ScrollKey } from "../../types/game";
 import { SKILL_PLACE } from "./skillPlaces";
 import { combatLevel } from "../../game/martialEngine";
+import { formatEta, xpRate } from "../../game/xpTracker";
 import type { JobStation } from "../../data/timedActions";
 import { GATHERING_NODES } from "../../data/craftingData";
 import { GROUP_LABEL, SKILL_DEFS, SKILL_ORDER, SkillGroup, isGatheringSkill } from "../../data/skills/skillDefs";
@@ -174,6 +175,7 @@ const SkillCard: React.FC<{ game: GameState; skill: IdleSkillId; onOpen: () => v
   const p = levelProgress(game.skillXp[skill] ?? 0);
   const activity = currentActivity(game, skill);
   const max = p.level >= SKILL_TUNING.maxLevel;
+  const rate = activity ? xpRate(game, skill) : null;
   return (
     <button
       type="button"
@@ -186,9 +188,15 @@ const SkillCard: React.FC<{ game: GameState; skill: IdleSkillId; onOpen: () => v
         <SkillSeal skill={skill} size={34} />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[13px] font-bold leading-tight text-ink">{def.name}</span>
-          <span className="block text-[12px] font-bold tabular-nums text-gold">
-            Lv.{p.level}
-            {max && <span className="ml-1 text-vermilion">印</span>}
+          <span className="flex items-baseline justify-between gap-1 text-[12px] font-bold tabular-nums text-gold">
+            <span>
+              Lv.{p.level}
+              {max && <span className="ml-1 text-vermilion">印</span>}
+            </span>
+            {/* The XP tracker: when the work under way brings the next level (game/xpTracker.ts). */}
+            {rate?.msToNext != null && (
+              <span className="xp-eta truncate text-[10.5px] font-semibold text-jade">↑ {formatEta(rate.msToNext)}</span>
+            )}
           </span>
         </span>
       </span>
@@ -303,7 +311,7 @@ export const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; i
             <SkillSeal skill={skill} size={36} />
             <div className="min-w-0 flex-1">
               <h2 className="truncate font-heading text-[17px] font-extrabold leading-tight text-ink">{def.name}</h2>
-              <SkillXpStrip className="mt-0.5" compact xp={game.skillXp[skill] ?? 0} />
+              <SkillXpStrip className="mt-0.5" compact xp={game.skillXp[skill] ?? 0} rate={xpRate(game, skill)} />
             </div>
           </div>
         </Panel>
@@ -316,7 +324,7 @@ export const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; i
               <p className="text-[12px] leading-snug text-ink-2">{def.blurb}</p>
             </div>
           </div>
-          <SkillXpStrip className="mt-2.5" xp={game.skillXp[skill] ?? 0} />
+          <SkillXpStrip className="mt-2.5" xp={game.skillXp[skill] ?? 0} rate={xpRate(game, skill)} />
           {activity && (
             <p className="mt-1.5 truncate text-[12px] font-semibold text-jade">
               {def.verb}: {activity}
@@ -393,7 +401,7 @@ const SkillRecord: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; inSheet?
             <p className="text-[12px] leading-snug text-ink-2">{def.blurb}</p>
           </div>
         </div>
-        <SkillXpStrip className="mt-2.5" xp={game.skillXp[skill] ?? 0} />
+        <SkillXpStrip className="mt-2.5" xp={game.skillXp[skill] ?? 0} rate={xpRate(game, skill)} />
         {activity && (
           <p className="mt-1.5 truncate text-[12px] font-semibold text-jade">
             {def.verb}: {activity}

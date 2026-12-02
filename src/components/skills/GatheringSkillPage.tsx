@@ -16,7 +16,8 @@ import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import { SKILL_TUNING } from "../../data/skills/tuning";
 import { TOOLS, getTool, type ToolSkill } from "../../data/skills/tools";
 import { canUseNode, overseerSpeed, skillLevel } from "../../game/skillsEngine";
-import { xpLabel } from "./skillUi";
+import { NewTag, xpLabel } from "./skillUi";
+import { isNewSince, useSeenLevel } from "../../utils/skillSeen";
 import type { LifeSkillActions } from "../../hooks/useLifeSkillActions";
 import { DaoImg } from "../DaoImg";
 import { PlaceBanner } from "../world/parts";
@@ -263,6 +264,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
   const rates = useMemo(() => calculateEconomyRates(game), [game]);
   const nodes = nodesForSkill(skill);
   const level = skillLevel(game, skill);
+  const seen = useSeenLevel(skill, level);
   const activeNode = nodes.find((n) => n.id === gatherNodeId(game.activeTask)) ?? null;
   const otherActive = game.activeTask && !activeNode ? (gatherNodeId(game.activeTask) ?? "hunt") : null;
   // By region (with the paintings and lore) or one plain list of every material and when it opens.
@@ -320,6 +322,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline justify-between gap-2">
                       <span className="min-w-0 text-[14px] font-bold leading-tight text-ink">{nodeItemName(node)}</span>
+                      {isNewSince(node.reqLevel, seen, level) && !isActive && <NewTag />}
                       {node.hiddenSpot && !isActive && <span className="shrink-0 text-[11px] font-bold text-gold">Hidden</span>}
                       {isActive && <span className="shrink-0 text-[11px] font-bold text-vermilion">Active</span>}
                     </div>

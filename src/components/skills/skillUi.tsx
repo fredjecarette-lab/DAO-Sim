@@ -1,3 +1,4 @@
+import { formatEta, type XpRate } from "../../game/xpTracker";
 import { outgrownXpMult } from "../../data/skills/xp";
 // Small shared pieces for the Life Skills screens.
 import React, { useState } from "react";
@@ -33,12 +34,14 @@ export const SkillSeal: React.FC<{ skill: IdleSkillId; size?: number; muted?: bo
   return <ArtSeal category="skills" id={skill} glyph={def.glyph} tone={muted ? "muted" : (def.tone as SealTone)} size={size} stamp={stamp} />;
 };
 
-/** Level + XP bar + XP to next level. */
-export const SkillXpStrip: React.FC<{ xp: number; label?: string; className?: string; compact?: boolean }> = ({
+/** Level + XP bar + XP to next level; with `rate` (the XP tracker, game/xpTracker.ts) a line under the bar: the pace
+ *  of the work under way and when the next level comes. */
+export const SkillXpStrip: React.FC<{ xp: number; label?: string; className?: string; compact?: boolean; rate?: XpRate | null }> = ({
   xp,
   label,
   className,
   compact,
+  rate,
 }) => {
   const p = levelProgress(xp);
   const max = p.level >= SKILL_TUNING.maxLevel;
@@ -52,9 +55,21 @@ export const SkillXpStrip: React.FC<{ xp: number; label?: string; className?: st
         <span className="tabular-nums text-ink-3">{max ? "Mastered" : `${fmtNum(p.toNext)} XP to Lv.${p.level + 1}`}</span>
       </div>
       <ProgressBar className="mt-1" size="sm" tone={max ? "gold" : "jade"} value={p.pct / 100} label={`${label ?? "Skill"} experience`} />
+      {rate && <XpPace rate={rate} className="mt-1" />}
     </div>
   );
 };
+
+/** “≈ 16.6K XP/h · Lv.13 in 42m”: the XP tracker's line, with a slow pulse while work is under way. */
+export const XpPace: React.FC<{ rate: XpRate; className?: string; short?: boolean }> = ({ rate, className, short }) => (
+  <div className={cx("xp-pace flex min-w-0 items-center gap-1.5 text-[11px] font-semibold tabular-nums text-jade", className)}>
+    <span className="xp-pace-dot h-1.5 w-1.5 shrink-0 rounded-full bg-jade" aria-hidden="true" />
+    <span className="truncate">
+      {short ? "" : `≈ ${fmtNum(Math.round(rate.perHour))} XP/h · `}
+      {rate.msToNext === null ? "at the summit" : `Lv.${rate.nextLevel} in ${formatEta(rate.msToNext)}`}
+    </span>
+  </div>
+);
 
 /** ×1 / ×5 / ×10 / Max batch size chips for crafting queues, with an optional ⓘ that unfolds how orders work. A bulk
  *  station (`all`: dishes, pills, talismans) offers ×1 / ×10 / ×100 / All instead, `max` standing for “all you can”. */
@@ -97,6 +112,11 @@ export const BatchPicker: React.FC<{ value: number; max: number; onChange: (n: n
     </div>
   );
 };
+
+/** A small gold “New” mark on what a level-up just opened (utils/skillSeen.ts), with one slow shimmer. */
+export const NewTag: React.FC<{ className?: string }> = ({ className }) => (
+  <span className={cx("new-tag shrink-0 rounded-full px-1.5 py-px text-[10px] font-bold uppercase tracking-[0.08em]", className)}>New</span>
+);
 
 /** “+24 XP”, or “+6 XP (outgrown)” for work far below your level (data/skills/xp.ts outgrownXpMult). */
 export const xpLabel = (xp: number, level: number, req: number) => {

@@ -47,6 +47,8 @@ import { GARDEN_MANDATE, mandateStatus } from "../src/game/gardenMandate";
 import { BULK_ORDER, createJob, stationBatchMax } from "../src/data/timedActions";
 import { planCraft, startCraft } from "../src/game/skillsEngine";
 import { outgrownXpMult } from "../src/data/skills/xp";
+import { xpRate } from "../src/game/xpTracker";
+import { unlocksBetween } from "../src/data/skills/unlocks";
 import { SKILL_TUNING } from "../src/data/skills/tuning";
 import { asMasterwork, masterworkOf } from "../src/data/masterworks";
 import { FATE_TUNING, fateCharges, spendFate } from "../src/game/fateCharges";
@@ -345,6 +347,18 @@ test("outgrown work teaches less, and weak food doesn't count for a campaign", (
   const fed = { ...base, lifeSkills: { ...base.lifeSkills, provisionDishId: minnow.id, dishes: { ...base.lifeSkills.dishes, [minnow.id]: 999 } } } as typeof base;
   const r = evaluateCampaignPrep(fed, late, 50);
   assert.ok(r.dishTooWeak && !r.provisionsOk, "minnows passed the provisions check for a late boss");
+});
+
+test("the XP tracker reads the work under way, and level-ups know what they open", () => {
+  const base = normalizeState(JSON.parse(JSON.stringify(defaultState())));
+  assert.equal(xpRate(base, "cooking"), null, "an idle kitchen has a pace");
+  const rich = { ...base, resources: Object.fromEntries(Object.keys(base.resources).map((k) => [k, 1e6])) } as typeof base;
+  const cooking = startCraft(rich, "cooking", DISHES[0].id, 10)!;
+  const r = xpRate(cooking, "cooking", Date.now() + 10)!;
+  assert.ok(r && r.perHour > 1000 && r.msToNext !== null && r.msToNext > 0, `pace ${JSON.stringify(r)}`);
+  const opens = unlocksBetween("cooking", 1, 3).map((u) => u.name);
+  assert.ok(opens.includes(DISHES.find((d) => d.reqLevel === 3)!.name), `Lv.3 opens ${opens.join(", ")}`);
+  assert.ok(unlocksBetween("flyingsword", 7, 8).some((u) => u.name === "tier 2 weapons"), "a style level opens its weapons");
 });
 
 test("stances: Might and Vitality carry over from older saves, and a stance steers the XP", () => {

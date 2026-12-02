@@ -24,7 +24,8 @@ import { AlchemyPanel } from "../sect/AlchemyPanel";
 import { ForgePanel, ScrollsPanel } from "../CraftingAndGatheringView";
 import { NeedChip, LockNote, ClampText, LaterFold, SkillLink, splitSoon } from "../sect/SectParts";
 import { Button, ItemIcon, Panel, ScrollHeader, Stagger, cx } from "../ui";
-import { BatchPicker, MetaLine, fmtSec } from "./skillUi";
+import { BatchPicker, MetaLine, NewTag, fmtSec } from "./skillUi";
+import { isNewSince, useSeenLevel } from "../../utils/skillSeen";
 
 export interface ProductionStationProps {
   game: GameState;
@@ -261,6 +262,7 @@ const CookingList: React.FC<{
   toolbar?: React.ReactNode;
 }> = ({ game, busy, onCook, actions, status, toolbar }) => {
   const lvl = skillLevel(game, "cooking");
+  const seen = useSeenLevel("cooking", lvl);
   const provision = game.lifeSkills.provisionDishId;
   const { now, later } = splitSoon(DISHES, (d) => lvl >= d.reqLevel);
   const row = (d: (typeof DISHES)[number]) => {
@@ -276,6 +278,7 @@ const CookingList: React.FC<{
           <div className="min-w-0 flex-1">
             <div className="flex items-baseline gap-2">
               <span className="min-w-0 truncate text-[14px] font-bold leading-tight text-ink">{d.name}</span>
+              {isNewSince(d.reqLevel, seen, lvl) && <NewTag />}
               <span className="shrink-0 text-[11.5px] tabular-nums text-ink-3">×{formatNum(owned)}</span>
             </div>
             <MetaLine parts={[`Heals ${dishHeal(d)}`, fmtSec(plan?.unitMs ?? dishDurationSec(d) * 1000), `+${plan?.xp ?? 0} XP${outgrownXpMult(skillLevel(game, "cooking"), d.reqLevel) < 1 ? " (outgrown)" : ""}`]} />
@@ -326,6 +329,7 @@ const TemperingList: React.FC<{
   toolbar?: React.ReactNode;
 }> = ({ game, busy, onStart, status, toolbar }) => {
   const lvl = skillLevel(game, "tempering");
+  const seen = useSeenLevel("tempering", lvl);
   const { now, later } = splitSoon(TEMPERING_SESSIONS, (d) => lvl >= d.reqLevel);
   const row = (d: (typeof TEMPERING_SESSIONS)[number]) => {
     const unlocked = lvl >= d.reqLevel;
@@ -338,7 +342,10 @@ const TemperingList: React.FC<{
             煉
           </span>
           <div className="min-w-0 flex-1">
-            <div className="truncate text-[14px] font-bold leading-tight text-ink">{d.name}</div>
+            <div className="flex items-baseline gap-2">
+              <span className="min-w-0 truncate text-[14px] font-bold leading-tight text-ink">{d.name}</span>
+              {isNewSince(d.reqLevel, seen, lvl) && <NewTag />}
+            </div>
             <MetaLine parts={[`Lv.${d.reqLevel}`, fmtSec(plan?.unitMs ?? temperingDurationSec(d) * 1000), `+${plan?.xp ?? 0} XP${outgrownXpMult(skillLevel(game, "tempering"), d.reqLevel) < 1 ? " (outgrown)" : ""}`]} />
             <ClampText>{d.desc}</ClampText>
           </div>

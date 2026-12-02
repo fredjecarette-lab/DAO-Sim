@@ -37,6 +37,8 @@ import { Button, FoldToggle, ItemIcon, Panel, ProgressBar, ScrollHeader, Seal, S
 import type { SealTone } from "../ui";
 import { PlaceBanner } from "./parts";
 import { GatheredHere } from "./GatheredHere";
+import { formatEta, xpRate } from "../../game/xpTracker";
+import { XpDrops } from "../skills/XpDrops";
 import { artFor } from "../../data/artRegistry";
 import { CreatureArt, HuntStage } from "./HuntStage";
 import { HuntCompanionBlock, type HuntRef } from "./HuntCompanion";
@@ -472,6 +474,7 @@ const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfil
   const liveHp = Math.min(prof.maxHp, storedHp - fp.dmgPerFight * fightShare);
   const shownHp = Math.max(0, liveHp);
   const hpShare = Math.max(0, Math.min(1, shownHp / prof.maxHp));
+  const styleRate = xpRate(game, m.style);
   return (
     <Panel animate className="border-l-4 border-vermilion">
       <div className="flex items-center gap-3">
@@ -481,12 +484,24 @@ const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfil
           <div className="text-[11.5px] tabular-nums text-ink-3">
             Lv {ms.level} · {formatNum((m.kills[mon.id] ?? 0))} slain · ~{Math.round(fp.killsPerHour)}/h · {fmtSec(cycle)} each
           </div>
+          {/* The XP tracker for your style (game/xpTracker.ts): its pace here and when it levels. */}
+          {styleRate && (
+            <div className="xp-pace mt-0.5 flex min-w-0 items-center gap-1.5 text-[11px] font-semibold tabular-nums text-jade">
+              <span className="xp-pace-dot h-1.5 w-1.5 shrink-0 rounded-full bg-jade" aria-hidden="true" />
+              <span className="truncate">
+                ≈ {formatNum(Math.round(styleRate.perHour))} {STYLE_META[m.style].name} XP/h
+                {styleRate.msToNext !== null && ` · Lv.${styleRate.nextLevel} in ${formatEta(styleRate.msToNext)}`}
+              </span>
+            </div>
+          )}
         </div>
         <Button variant="ghost" size="sm" onClick={onStop}>
           Stop
         </Button>
       </div>
-      <div ref={stageRef}>
+      <div ref={stageRef} className="relative">
+        {/* XP drops for your style as each kill teaches it. */}
+        <XpDrops skill={m.style} xp={game.skillXp[m.style] ?? 0} className="pointer-events-none absolute right-2 top-4 z-[30] flex flex-col items-end gap-0.5" />
         <HuntStage
           className="mt-2.5"
           monster={mon}

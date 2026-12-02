@@ -45,7 +45,8 @@ import { HALL_SIGNATURE_COMPANIONS } from "../src/data/sectBuildings";
 import { completeFinishedJobs, stepGatheringAndStewards } from "../src/game/engine";
 import { GARDEN_MANDATE, mandateStatus } from "../src/game/gardenMandate";
 import { BULK_ORDER, createJob, stationBatchMax } from "../src/data/timedActions";
-import { planCraft, startCraft } from "../src/game/skillsEngine";
+import { craftFailChance, planCraft, startCraft } from "../src/game/skillsEngine";
+import { failChance, sureLevel } from "../src/data/skills/failure";
 import { outgrownXpMult } from "../src/data/skills/xp";
 import { xpRate } from "../src/game/xpTracker";
 import { unlocksBetween } from "../src/data/skills/unlocks";
@@ -359,6 +360,24 @@ test("the XP tracker reads the work under way, and level-ups know what they open
   const opens = unlocksBetween("cooking", 1, 3).map((u) => u.name);
   assert.ok(opens.includes(DISHES.find((d) => d.reqLevel === 3)!.name), `Lv.3 opens ${opens.join(", ")}`);
   assert.ok(unlocksBetween("flyingsword", 7, 8).some((u) => u.name === "tier 2 weapons"), "a style level opens its weapons");
+});
+
+test("failure fades with level: a new recipe burns, a mastered one never does, and a burnt unit gives nothing", () => {
+  assert.ok(failChance("cooking", 1, 1) > 0.3, "a first dish hardly burns");
+  assert.ok(failChance("cooking", 13, 1) < failChance("cooking", 2, 1), "levels don't steady the hand");
+  assert.equal(failChance("cooking", sureLevel("cooking", 1), 1), 0, "it still burns at its sure level");
+  assert.ok(failChance("cooking", 1, 1, 10) < failChance("cooking", 1, 1, 0), "a higher kitchen changes nothing");
+  assert.equal(failChance("forge", 1, 1), 0, "the forge burns gear");
+  const base = normalizeState(JSON.parse(JSON.stringify(defaultState())));
+  const rich = { ...base, tutorial: { ...base.tutorial, status: "done" }, resources: Object.fromEntries(Object.keys(base.resources).map((k) => [k, 1e6])) } as typeof base;
+  const q = startCraft(rich, "cooking", DISHES[0].id, 400)!;
+  const done = completeFinishedJobs(q, q.jobs![0].endsAt + 1);
+  const made = (done.lifeSkills.dishes[DISHES[0].id] ?? 0) - (rich.lifeSkills.dishes[DISHES[0].id] ?? 0);
+  const failed = done.counters.failedCrafts ?? 0;
+  assert.ok(failed > 40 && failed < 220, `${failed} of 400 burnt`);
+  assert.ok(made >= 400 - failed && made < 400, `made ${made} with ${failed} burnt`);
+  const tut = { ...rich, tutorial: { ...rich.tutorial, status: "active" } } as typeof base;
+  assert.equal(craftFailChance(tut, "cooking", DISHES[0].id), 0, "the tutorial burns dishes");
 });
 
 test("stances: Might and Vitality carry over from older saves, and a stance steers the XP", () => {

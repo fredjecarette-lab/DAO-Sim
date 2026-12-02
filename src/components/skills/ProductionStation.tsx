@@ -24,7 +24,7 @@ import { AlchemyPanel } from "../sect/AlchemyPanel";
 import { ForgePanel, ScrollsPanel } from "../CraftingAndGatheringView";
 import { NeedChip, LockNote, ClampText, LaterFold, SkillLink, splitSoon } from "../sect/SectParts";
 import { Button, ItemIcon, Panel, ScrollHeader, Stagger, cx } from "../ui";
-import { BatchPicker, MetaLine, NewTag, fmtSec } from "./skillUi";
+import { BatchPicker, FailLine, MetaLine, NewTag, fmtSec } from "./skillUi";
 import { isNewSince, useSeenLevel } from "../../utils/skillSeen";
 
 export interface ProductionStationProps {
@@ -144,6 +144,7 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
           herbs={game.herbs}
           resources={game.resources}
           alchemyLevel={game.buildings.alchemy_hall ?? 0}
+          tutorialActive={game.tutorial?.status === "active"}
           skillLevel={skillLevel(game, "alchemy")}
           busy={busy}
           commissions={commissionsFor("alchemy")}
@@ -283,6 +284,7 @@ const CookingList: React.FC<{
             </div>
             <MetaLine parts={[`Heals ${dishHeal(d)}`, fmtSec(plan?.unitMs ?? dishDurationSec(d) * 1000), `+${plan?.xp ?? 0} XP${outgrownXpMult(skillLevel(game, "cooking"), d.reqLevel) < 1 ? " (outgrown)" : ""}`]} />
             {d.effect && <p className="text-[11.5px] font-medium text-jade">{effectText(d.effect)}</p>}
+            {unlocked && <FailLine game={game} station="cooking" targetId={d.id} />}
             <ClampText>{d.desc}</ClampText>
           </div>
         </div>

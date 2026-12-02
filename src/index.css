@@ -2009,6 +2009,16 @@ img[data-dao-img="in"] {
   to { opacity: 1; }
 }
 
+/* Failure that fades with level (data/skills/failure.ts): the odds on a recipe line in ember brown, and an order's
+   tally in ash grey that pulses once as each failure lands. */
+.fail-line { color: #a0603c; }
+:root[data-theme="dark"] .fail-line { color: #d9926a; }
+.job-failed { color: #8d8778; display: inline-block; animation: jobFailed 700ms ease-out both; }
+@keyframes jobFailed {
+  0% { color: #c4583a; transform: scale(1.12); }
+  100% { color: #8d8778; transform: none; }
+}
+
 /* XP drops (skills/XpDrops): the gain rises out of the scene's corner beside the skill's seal, in gold with a dark
    ink edge so it reads over any painting, and fades. */
 .xp-drop { animation: xpDrop 1700ms cubic-bezier(0.2, 0.8, 0.3, 1) both; }
@@ -2038,7 +2048,7 @@ img[data-dao-img="in"] {
 }
 .xp-eta { animation: xpPaceIn 420ms ease-out both; }
 @media (prefers-reduced-motion: reduce) {
-  .topbar-news, .topbar-news-seal, .topbar-news-title, .topbar-news-sheen, .topbar-news-glints i, .topbar-news-opens, .topbar-news-gift, .topbar-news-gift::after, .xp-pace, .xp-pace-dot, .xp-eta, .new-tag, .level-row-new, .xp-drop { animation-duration: 1ms; }
+  .topbar-news, .topbar-news-seal, .topbar-news-title, .topbar-news-sheen, .topbar-news-glints i, .topbar-news-opens, .topbar-news-gift, .topbar-news-gift::after, .xp-pace, .xp-pace-dot, .xp-eta, .new-tag, .level-row-new, .xp-drop, .job-failed { animation-duration: 1ms; }
   .topbar-news { animation: none; }
 }
 

@@ -37,6 +37,7 @@ import {
   rechainStation,
   scribeDurationMs,
   stationBatchMax,
+  stationBuildingLevel,
   isBulkStation,
   bulkOrderUnits,
   stationFull,
@@ -44,6 +45,7 @@ import {
 } from "../data/timedActions";
 import { SKILL_TUNING as T } from "../data/skills/tuning";
 import { levelForXp, outgrownXpMult } from "../data/skills/xp";
+import { FAIL_RULES, failChance, sureLevel } from "../data/skills/failure";
 import {
   LifeBonuses,
   collectLifeBonuses,
@@ -827,6 +829,36 @@ function autoXpDish(id: string): number {
 function temperingXpFor(id: string): number {
   const d = TEMPERING_SESSIONS.find((x) => x.id === id);
   return d ? temperingXp(d) : 0;
+}
+
+/** Chance one unit of this recipe fails at this station right now (data/skills/failure.ts): never during the
+ *  tutorial, nor at stations without a failure rule. */
+export function craftFailChance(state: GameState, station: JobStation, targetId: string, focused = false): number {
+  const rule = FAIL_RULES[station];
+  const skill = STATION_SKILL[station];
+  if (!rule || !skill || state.tutorial?.status === "active") return 0;
+  const req =
+    station === "cooking"
+      ? DISHES.find((d) => d.id === targetId)?.reqLevel
+      : station === "alchemy"
+      ? PILLS.find((p) => p.key === targetId)?.reqSkillLevel
+      : station === "scribe"
+      ? SCROLL_RECIPES.find((r) => r.key === targetId)?.reqSkillLevel
+      : undefined;
+  if (req === undefined) return 0;
+  return failChance(station, skillLevel(state, skill), req, stationBuildingLevel(state, station), focused);
+}
+
+/** The level from which this recipe never fails, or null if it can't. */
+export function craftSureLevel(station: JobStation, targetId: string): number | null {
+  if (!FAIL_RULES[station]) return null;
+  const req =
+    station === "cooking"
+      ? DISHES.find((d) => d.id === targetId)?.reqLevel
+      : station === "alchemy"
+      ? PILLS.find((p) => p.key === targetId)?.reqSkillLevel
+      : SCROLL_RECIPES.find((r) => r.key === targetId)?.reqSkillLevel;
+  return req === undefined ? null : sureLevel(station, req);
 }
 
 /** How many units of `cost` the player can pay for. */

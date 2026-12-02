@@ -1,6 +1,7 @@
 // Alchemy Hall › Brew: pill formulas as clean rows (inputs as item icons), detail sheet per pill.
 import React, { useState } from "react";
 import { NewTag } from "../skills/skillUi";
+import { FAIL_RULES, failChance, sureLevel } from "../../data/skills/failure";
 import { isNewSince, useSeenLevel } from "../../utils/skillSeen";
 import { formatNum } from "../../utils/formatNum";
 import { CROPS, PILLS } from "../../data/gameData";
@@ -29,6 +30,8 @@ interface AlchemyPanelProps {
   herbs: Record<CropKey, number>;
   resources: Record<ResourceKey, number>;
   alchemyLevel: number;
+  /** While the tutorial runs nothing fails, so the line is hidden. */
+  tutorialActive?: boolean;
   /** Alchemy skill level (unlocks formulas). */
   skillLevel: number;
   /** Station queue is full. */
@@ -50,6 +53,8 @@ export const AlchemyPanel: React.FC<AlchemyPanelProps> = ({
   herbs,
   resources,
   skillLevel,
+  alchemyLevel,
+  tutorialActive,
   busy,
   commissions,
   xp,
@@ -88,6 +93,12 @@ export const AlchemyPanel: React.FC<AlchemyPanelProps> = ({
               <span className="shrink-0 text-[11.5px] tabular-nums text-ink-3">×{formatNum(owned)}</span>
             </span>
             <span className="block text-[11.5px] font-semibold text-gold">+{pill.xp} Alchemy XP</span>
+            {/* How often it still spoils for you (data/skills/failure.ts), until it is sure. */}
+            {unlocked && failChance("alchemy", skillLevel, pill.reqSkillLevel, alchemyLevel) > 0 && !tutorialActive && (
+              <span className="fail-line block text-[11.5px] font-semibold tabular-nums">
+                {FAIL_RULES.alchemy!.verb} {Math.max(1, Math.round(failChance("alchemy", skillLevel, pill.reqSkillLevel, alchemyLevel) * 100))}% · {FAIL_RULES.alchemy!.sure} at Lv.{sureLevel("alchemy", pill.reqSkillLevel)}
+              </span>
+            )}
             {/* One line here; the pill's sheet (tap the row) has it in full. */}
             <span className="line-clamp-1 text-[11.5px] leading-snug text-ink-3">{pill.desc}</span>
           </span>

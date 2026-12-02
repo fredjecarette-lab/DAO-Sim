@@ -10,7 +10,7 @@ import { XP_TABLE, outgrownXpMult } from "../data/skills/xp";
 import { SKILL_TUNING } from "../data/skills/tuning";
 import type { JobStation } from "../data/timedActions";
 import { STANCE_SHARES, VITALITY_SHARE } from "./combatMath";
-import { STATION_SKILL, gatherActionMs, planCraft, skillLevel, skillXpMult } from "./skillsEngine";
+import { STATION_SKILL, craftFailChance, gatherActionMs, planCraft, skillLevel, skillXpMult } from "./skillsEngine";
 import { fightPreview, findMonster, getMartial, huntProfile, monsterStats } from "./martialEngine";
 
 export interface XpRate {
@@ -55,7 +55,9 @@ export function xpPerHour(state: GameState, skill: IdleSkillId, now = Date.now()
     const plan = planCraft(state, station, job.targetId);
     if (!plan) return 0;
     const unitMs = job.durationMs / Math.max(1, job.count ?? 1);
-    return (plan.xp * skillXpMult(state, skill) * 3_600_000) / Math.max(1, unitMs);
+    // A failed unit teaches nothing (data/skills/failure.ts).
+    const kept = 1 - craftFailChance(state, station, job.targetId, Boolean(job.focused));
+    return (plan.xp * kept * skillXpMult(state, skill) * 3_600_000) / Math.max(1, unitMs);
   }
   return 0;
 }

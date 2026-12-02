@@ -1,3 +1,4 @@
+import { FAIL_RULES } from "../data/skills/failure";
 import React, { useEffect, useState } from "react";
 import {
   ACTION_TUNING,
@@ -138,6 +139,12 @@ export const JobProgressCard: React.FC<JobProgressCardProps> = ({
           {(job.count ?? 1) > 1 && (
             <div className="text-[11.5px] font-semibold tabular-nums text-jade">
               {jobUnitsDue(job, now)}/{job.count} made
+              {(job.failed ?? 0) > 0 && (
+                // The order's tally of failures (data/skills/failure.ts), in ash grey; it pulses as each one lands.
+                <span key={job.failed} className="job-failed ml-1">
+                  · {job.failed} {FAIL_RULES[job.station]?.word ?? "lost"}
+                </span>
+              )}
             </div>
           )}
         </div>

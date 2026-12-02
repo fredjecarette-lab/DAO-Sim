@@ -17,7 +17,9 @@ import {
   outfitXpBonus,
 } from "../../data/skills/outfits";
 import { ParchmentDialog } from "../cultivate/ParchmentDialog";
-import { Panel, ScrollHeader, Seal, cx } from "../ui";
+import { Panel, ScrollHeader, Seal, Sheet, cx } from "../ui";
+import { SkillSeal } from "./skillUi";
+import { MasteryPanel } from "./MilestonesList";
 
 const PIECE_GLYPH: Record<OutfitPiece, string> = { head: "冠", body: "衣", sash: "帶", feet: "履" };
 
@@ -129,5 +131,41 @@ export const OutfitFindCard: React.FC<{ game: GameState; find: { skill: IdleSkil
         </div>
       )}
     </ParchmentDialog>
+  );
+};
+
+/**
+ * The garb in its craft's hall (owner: “should the garb be visible in the sect house for that craft?”): four small
+ * pieces beside the hall's skill bar; a tap opens a pull-down sheet with the garb and the craft's mastery perks.
+ */
+export const GarbButton: React.FC<{ game: GameState; skill: IdleSkillId }> = ({ game, skill }) => {
+  const [open, setOpen] = useState(false);
+  const def = OUTFIT_BY_SKILL.get(skill);
+  if (!def) return null;
+  const owned = outfitOwned(game, skill);
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="garb-button pressable flex shrink-0 flex-col items-center gap-0.5 rounded-md px-1 py-0.5"
+        aria-label={`${def.name}: ${owned.length} of ${OUTFIT_PIECES.length} pieces`}
+      >
+        <span className="grid grid-cols-2 gap-0.5">
+          {OUTFIT_PIECES.map((p) => (
+            <OutfitPieceArt key={p} skill={skill} piece={p} owned={owned.includes(p)} size={19} className="rounded-[4px]" />
+          ))}
+        </span>
+        <span className="text-[9.5px] font-bold uppercase tracking-[0.06em] text-ink-3">
+          Garb {owned.length}/{OUTFIT_PIECES.length}
+        </span>
+      </button>
+      <Sheet open={open} onClose={() => setOpen(false)} title={def.name} subtitle={`${SKILL_DEFS[skill].name}: what you work towards`} leading={<SkillSeal skill={skill} size={34} />}>
+        <div className="space-y-4">
+          <OutfitPanel game={game} skill={skill} />
+          <MasteryPanel game={game} skill={skill} />
+        </div>
+      </Sheet>
+    </>
   );
 };

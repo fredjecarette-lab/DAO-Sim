@@ -2121,6 +2121,10 @@ img[data-dao-img="in"] {
   100% { opacity: 0; transform: translateY(-22px); }
 }
 
+/* The next level you are heading for on a skill's record (MilestonesList): a jade edge and a small “Next” tag. */
+.level-row-next { border-radius: 8px; box-shadow: inset 3px 0 0 var(--jade); background: color-mix(in srgb, var(--jade) 8%, transparent); }
+.level-next-tag { color: #eafaf2; background: var(--jade); }
+
 /* The XP tracker's line (skills/skillUi › XpPace): it fades in when work starts, and its dot breathes slowly
    while the work goes on. */
 .xp-pace { animation: xpPaceIn 420ms ease-out both; }

@@ -27,74 +27,13 @@ export const MilestonesList: React.FC<{ game: GameState; skill: IdleSkillId }> =
   const hasPet = pet ? game.lifeSkills.pets.includes(pet.id) : false;
   const def = SKILL_DEFS[skill];
 
-  const mastery = MASTERY[skill] ?? [];
+  // The next level that opens something or pays a milestone: marked in the list.
+  const nextLevel = levels.find((l) => l > lvl);
 
   return (
     <div className="space-y-4">
-      {/* What each level opens comes first (playtest: the Life tab is where you look this up). */}
-      <Panel>
-        <ScrollHeader title="Level by level" meta={`Lv.${lvl}`} />
-        <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
-          {levels.map((l) => {
-            const reward = MILESTONE_REWARDS.find((r) => r.level === l);
-            const reached = lvl >= l;
-            const lines = unlocks.get(l) ?? [];
-            return (
-              <li key={l} className={cx("flex items-start gap-3 py-2 first:pt-0 last:pb-0", !reached && "opacity-75", isNewSince(l, seen, lvl) && "level-row-new")}>
-                <span
-                  className={cx(
-                    "grid h-9 w-9 shrink-0 place-items-center rounded-md text-[12px] font-bold tabular-nums",
-                    reached ? "bg-jade text-[#eafaf2]" : "bg-paper-4 text-ink-3"
-                  )}
-                >
-                  {l}
-                </span>
-                <div className="min-w-0 flex-1 text-[12.5px] leading-snug">
-                  {lines.map((u) => (
-                    <div key={u.text} className={reached ? "text-ink" : "text-ink-2"}>
-                      {u.text}
-                    </div>
-                  ))}
-                  {reward && (
-                    <div className="font-semibold text-gold">
-                      +{formatNum(reward.stones)} Stones{reward.insight ? ` · +${reward.insight} Insight` : ""}
-                    </div>
-                  )}
-                  {l === SKILL_TUNING.maxLevel && <div className="font-semibold text-vermilion">Dao Seal of Mastery</div>}
-                  {isNewSince(l, seen, lvl) && <NewTag className="mt-0.5 inline-block" />}
-                </div>
-              </li>
-            );
-          })}
-        </Stagger>
-      </Panel>
-      {mastery.length > 0 && (
-        <Panel>
-          <ScrollHeader title="Mastery" meta={`${mastery.filter((m) => lvl >= m.level).length}/${mastery.length}`} />
-          <p className="-mt-1 mb-2 text-[11.5px] leading-snug text-ink-3">Permanent perks of this art, opened as your level grows.</p>
-          <ul className="space-y-2.5">
-            {mastery.map((m) => {
-              const open = lvl >= m.level;
-              return (
-                <li key={m.level} className={cx("flex items-start gap-2.5", !open && "opacity-70")}>
-                  <Seal glyph={open ? "通" : String(m.level)} tone={open ? "jade" : "muted"} size={28} stamp={open} />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-baseline justify-between gap-2">
-                      <span className="text-[13px] font-bold text-ink">{m.name}</span>
-                      <span className={cx("shrink-0 text-[11.5px] font-bold tabular-nums", open ? "text-jade" : "text-ink-3")}>
-                        {masteryLabel(skill, m)}
-                      </span>
-                    </div>
-                    <p className="text-[11.5px] italic leading-snug text-ink-3">
-                      {open ? m.flavour : `Opens at Lv.${m.level}`}
-                    </p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </Panel>
-      )}
+      {/* What you work towards comes first (owner, Dec 2026: mastery, the garb and the seal were at the bottom). */}
+      <MasteryPanel game={game} skill={skill} />
       <OutfitPanel game={game} skill={skill} />
       <Panel animate>
         <ScrollHeader title="Dao Seal & spirit pet" />
@@ -123,6 +62,78 @@ export const MilestonesList: React.FC<{ game: GameState; skill: IdleSkillId }> =
           </div>
         )}
       </Panel>
+      {/* Every level and what it opens, the next one marked (below the goals, owner Dec 2026). */}
+      <Panel>
+        <ScrollHeader title="Level by level" meta={`Lv.${lvl}`} />
+        <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
+          {levels.map((l) => {
+            const reward = MILESTONE_REWARDS.find((r) => r.level === l);
+            const reached = lvl >= l;
+            const lines = unlocks.get(l) ?? [];
+            return (
+              <li key={l} className={cx("flex items-start gap-3 py-2 first:pt-0 last:pb-0", !reached && "opacity-75", isNewSince(l, seen, lvl) && "level-row-new", l === nextLevel && "level-row-next")}>
+                <span
+                  className={cx(
+                    "grid h-9 w-9 shrink-0 place-items-center rounded-md text-[12px] font-bold tabular-nums",
+                    reached ? "bg-jade text-[#eafaf2]" : "bg-paper-4 text-ink-3"
+                  )}
+                >
+                  {l}
+                </span>
+                <div className="min-w-0 flex-1 text-[12.5px] leading-snug">
+                  {lines.map((u) => (
+                    <div key={u.text} className={reached ? "text-ink" : "text-ink-2"}>
+                      {u.text}
+                    </div>
+                  ))}
+                  {reward && (
+                    <div className="font-semibold text-gold">
+                      +{formatNum(reward.stones)} Stones{reward.insight ? ` · +${reward.insight} Insight` : ""}
+                    </div>
+                  )}
+                  {l === SKILL_TUNING.maxLevel && <div className="font-semibold text-vermilion">Dao Seal of Mastery</div>}
+                  {isNewSince(l, seen, lvl) && <NewTag className="mt-0.5 inline-block" />}
+                  {l === nextLevel && <span className="level-next-tag mt-0.5 inline-block rounded-full px-1.5 py-px text-[10px] font-bold uppercase tracking-[0.08em]">Next</span>}
+                </div>
+              </li>
+            );
+          })}
+        </Stagger>
+      </Panel>
     </div>
+  );
+};
+
+/** A craft's four mastery perks and which are open (on its record, and in its hall's garb sheet). */
+export const MasteryPanel: React.FC<{ game: GameState; skill: IdleSkillId }> = ({ game, skill }) => {
+  const lvl = skillLevel(game, skill);
+  const mastery = MASTERY[skill] ?? [];
+  if (mastery.length === 0) return null;
+  return (
+    <Panel>
+          <ScrollHeader title="Mastery" meta={`${mastery.filter((m) => lvl >= m.level).length}/${mastery.length}`} />
+          <p className="-mt-1 mb-2 text-[11.5px] leading-snug text-ink-3">Permanent perks of this art, opened as your level grows.</p>
+          <ul className="space-y-2.5">
+            {mastery.map((m) => {
+              const open = lvl >= m.level;
+              return (
+                <li key={m.level} className={cx("flex items-start gap-2.5", !open && "opacity-70")}>
+                  <Seal glyph={open ? "通" : String(m.level)} tone={open ? "jade" : "muted"} size={28} stamp={open} />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="text-[13px] font-bold text-ink">{m.name}</span>
+                      <span className={cx("shrink-0 text-[11.5px] font-bold tabular-nums", open ? "text-jade" : "text-ink-3")}>
+                        {masteryLabel(skill, m)}
+                      </span>
+                    </div>
+                    <p className="text-[11.5px] italic leading-snug text-ink-3">
+                      {open ? m.flavour : `Opens at Lv.${m.level}`}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </Panel>
   );
 };

@@ -1,6 +1,8 @@
 // Small shared pieces for the Sect screens (map, building screens, crafting rows).
 import React, { useState } from "react";
 import { Lock } from "lucide-react";
+import { FoldToggle } from "../ui/FoldToggle";
+import { SmoothCollapse } from "../ui/SmoothCollapse";
 import { formatNum } from "../../utils/formatNum";
 import { useGameNav } from "../shell/navContext";
 import type { CostLine } from "../../data/sectBuildings";
@@ -132,11 +134,35 @@ export const CommissionsPanel: React.FC<{
   onDeliver?: (companionId: string) => void;
 }> = ({ commissions, deliverLabel, onDeliver }) => {
   const nav = useGameNav();
+  // Folds away under its header, remembered (owner, Dec 2026); the header still says how many wait and are ready.
+  const [open, setOpen] = useState(() => {
+    try {
+      return localStorage.getItem("dao:commissions-open") !== "0";
+    } catch {
+      return true;
+    }
+  });
   if (commissions.length === 0) return null;
+  const ready = commissions.filter((c) => c.canComplete).length;
+  const toggle = () => {
+    setOpen((o) => {
+      try {
+        localStorage.setItem("dao:commissions-open", o ? "0" : "1");
+      } catch {
+        /* private window: just this time */
+      }
+      return !o;
+    });
+  };
   return (
     <Panel animate>
-      <ScrollHeader title="Commissions" meta={`${commissions.length} waiting`} />
-      <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
+      <button type="button" onClick={toggle} aria-expanded={open} className="pressable -mb-1 flex w-full items-center gap-2 text-left">
+        <ScrollHeader title="Commissions" meta={`${commissions.length} waiting${ready ? ` · ${ready} ready` : ""}`} className="mb-0 min-w-0 flex-1" />
+        {ready > 0 && !open && <span className="gz-ready-dot h-2.5 w-2.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />}
+        <FoldToggle open={open} />
+      </button>
+      <SmoothCollapse open={open}>
+      <Stagger as="ul" className="mt-3 divide-y divide-[color:var(--hairline)]">
         {commissions.map((cm) => (
           <li key={cm.companionId} className="py-2.5 first:pt-0 last:pb-0">
             <div className="flex items-center gap-3">
@@ -174,6 +200,7 @@ export const CommissionsPanel: React.FC<{
           </li>
         ))}
       </Stagger>
+      </SmoothCollapse>
     </Panel>
   );
 };

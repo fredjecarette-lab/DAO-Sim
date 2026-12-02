@@ -10,6 +10,7 @@ import type { EquipPos, GameState, GatheringSkillId, IdleSkillId, JumpTarget, Pi
 import { SKILL_PLACE } from "./skillPlaces";
 import { combatLevel } from "../../game/martialEngine";
 import { formatEta, xpRate } from "../../game/xpTracker";
+import { GarbButton } from "./Outfits";
 import type { JobStation } from "../../data/timedActions";
 import { GATHERING_NODES } from "../../data/craftingData";
 import { GROUP_LABEL, SKILL_DEFS, SKILL_ORDER, SkillGroup, isGatheringSkill } from "../../data/skills/skillDefs";
@@ -313,6 +314,7 @@ export const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; i
               <h2 className="truncate font-heading text-[17px] font-extrabold leading-tight text-ink">{def.name}</h2>
               <SkillXpStrip className="mt-0.5" compact xp={game.skillXp[skill] ?? 0} rate={xpRate(game, skill)} />
             </div>
+            <GarbButton game={game} skill={skill} />
           </div>
         </Panel>
       ) : (

@@ -2,7 +2,8 @@
 // around the pure functions in game/skillsEngine.ts.
 
 import type { Dispatch, SetStateAction } from "react";
-import type { GameState, GatheringSkillId } from "../types/game";
+import type { GameState, GatheringSkillId, IdleSkillId } from "../types/game";
+import { lightLantern, type LanternSize } from "../game/lanterns";
 import type { JobStation } from "../data/timedActions";
 import { sound } from "../utils/sound";
 import { finishJob, queueRewardBurst } from "../game/engine";
@@ -25,6 +26,8 @@ import {
 import { getTool } from "../data/skills/tools";
 
 export interface LifeSkillActions {
+  /** Light an Insight Lantern for a skill (game/lanterns.ts). */
+  lightLantern: (size: LanternSize, skill: IdleSkillId) => void;
   startGather: (nodeId: string) => void;
   stopGather: () => void;
   /** Live minigame finished: quality 0..1 (only called on success). */
@@ -55,6 +58,13 @@ export function useLifeSkillActions(setGame: Dispatch<SetStateAction<GameState>>
   };
 
   return {
+    lightLantern: (size, skill) =>
+      setGame((prev) => {
+        const next = lightLantern(prev, size, skill);
+        if (!next) return prev;
+        sound.breakthrough();
+        return next;
+      }),
     startGather: (nodeId) => run((g) => startGathering(g, nodeId), () => sound.meditate()),
     stopGather: () => run((g) => (g.activeTask ? { ...g, activeTask: null } : null)),
     liveGather: (quality) =>

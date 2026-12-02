@@ -18,6 +18,7 @@ import { SKILL_TUNING } from "../data/skills/tuning";
 
 const OFFLINE_HOURS = SKILL_TUNING.offlineCapHours;
 import { huntPerks } from "../data/martial/huntCompanions";
+import { gazetteerHuntXp, gazetteerSpoils } from "./gazetteerPerks";
 import type { Companion } from "../types/game";
 
 // ----------------------------------------------------------------------------- state
@@ -206,7 +207,7 @@ export interface HuntProfile {
   spoilsPct: number;
   power: number;
   /** 6-piece set bonus: extra damage / spoils against one zone's creatures (zone index). */
-  zoneBonus: Record<number, { dmg: number; spoils: number }>;
+  zoneBonus: Record<number, { dmg: number; spoils: number; xp?: number }>;
   /** The hunting companion's effects (huntCompanions.ts); all 0 when you hunt alone. */
   companionId: string | null;
   /** Less damage taken (0–1). */
@@ -330,7 +331,7 @@ export function huntProfile(state: GameState, rates = calculateEconomyRates(stat
   let attackPct = 0;
   let defensePct = 0;
   let hpPct = 0;
-  const zoneBonus: Record<number, { dmg: number; spoils: number }> = {};
+  const zoneBonus: Record<number, { dmg: number; spoils: number; xp?: number }> = {};
   for (const [line, n] of Object.entries(gear.sets)) {
     if (n >= 2) attackPct += SET_BONUS[0].attackPct;
     if (n >= 4) {
@@ -339,6 +340,14 @@ export function huntProfile(state: GameState, rates = calculateEconomyRates(stat
     }
     if (n >= 6) zoneBonus[Number(line)] = { dmg: SET_BONUS[2].zoneDamage, spoils: SET_BONUS[2].zoneSpoils };
   }
+  // A region's gazetteer chapters (game/gazetteers.ts): more experience (Adept) and spoils (Master) on its grounds.
+  ZONES.forEach((_z, zi) => {
+    const xp = gazetteerHuntXp(state, zi);
+    const spoils = gazetteerSpoils(state, zi);
+    if (!xp && !spoils) return;
+    const cur = zoneBonus[zi] ?? { dmg: 0, spoils: 0 };
+    zoneBonus[zi] = { dmg: cur.dmg, spoils: cur.spoils + spoils, xp };
+  });
   // Timed dishes, pills and talismans that sharpen you for the hunt.
   const life = collectLifeBonuses(state);
   // The companion beside you (one at most): add up their two effects.
@@ -440,7 +449,7 @@ export function fightPreview(p: HuntProfile, monster: MonsterDef, ms: MonsterSta
     fightMs,
     dmgPerFight,
     killsPerHour: 3_600_000 / cycle,
-    xpPerHour: (3_600_000 / cycle) * ms.xp * (1 + (p.xpBonus ?? 0)),
+    xpPerHour: (3_600_000 / cycle) * ms.xp * (1 + (p.xpBonus ?? 0) + (p.zoneBonus[zi]?.xp ?? 0)),
     risk,
     matchup,
     accuracy,
@@ -602,7 +611,7 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
     }
   }
   report.stones += Math.round(stonesPerKill * report.kills);
-  report.xp = Math.round(ms.xp * report.kills * (1 + p.xpBonus));
+  report.xp = Math.round(ms.xp * report.kills * (1 + p.xpBonus + (p.zoneBonus[zi]?.xp ?? 0)));
 
   // Write back.
   let state: GameState = {

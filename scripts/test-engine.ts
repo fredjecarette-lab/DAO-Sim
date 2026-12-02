@@ -50,6 +50,11 @@ import { failChance, sureLevel } from "../src/data/skills/failure";
 import { outgrownXpMult } from "../src/data/skills/xp";
 import { xpRate } from "../src/game/xpTracker";
 import { unlocksBetween } from "../src/data/skills/unlocks";
+import { grantLanterns, lightLantern } from "../src/game/lanterns";
+import { claimGazetteer, gazetteerGatherSpeed, gazetteerReady, gazetteerTasks } from "../src/game/gazetteers";
+import { PETITIONS } from "../src/data/petitions";
+import { grantPetition, openPetitions } from "../src/game/petitions";
+import { ownedCount } from "../src/game/skillsEngine";
 import { SKILL_TUNING } from "../src/data/skills/tuning";
 import { asMasterwork, masterworkOf } from "../src/data/masterworks";
 import { FATE_TUNING, fateCharges, spendFate } from "../src/game/fateCharges";
@@ -378,6 +383,36 @@ test("failure fades with level: a new recipe burns, a mastered one never does, a
   assert.ok(made >= 400 - failed && made < 400, `made ${made} with ${failed} burnt`);
   const tut = { ...rich, tutorial: { ...rich.tutorial, status: "active" } } as typeof base;
   assert.equal(craftFailChance(tut, "cooking", DISHES[0].id), 0, "the tutorial burns dishes");
+});
+
+test("lanterns, gazetteers and petitions: earned, sealed, granted", () => {
+  const base = normalizeState(JSON.parse(JSON.stringify(defaultState())));
+  // A lantern gives a share of the level gap, and is spent.
+  const lit = lightLantern(grantLanterns(base, { insight: 2 }), "insight", "cooking")!;
+  assert.ok(lit && (lit.lanterns?.insight ?? 0) === 1 && (lit.skillXp.cooking ?? 0) > (base.skillXp.cooking ?? 0), "the lantern did nothing");
+  assert.equal(lightLantern(base, "insight", "cooking"), null, "a lantern lit from nothing");
+  // A gazetteer chapter seals only when every task is done, and its perk then speeds the region's gathering.
+  assert.equal(claimGazetteer(base, 0), null, "a blank chapter sealed");
+  const m = getMartial(base);
+  const z = ZONES[0];
+  const spots = gatheringInRegion(0).slice(0, 3);
+  const done = {
+    ...base,
+    skillXp: { ...base.skillXp, blade: XP_TABLE[12], might: XP_TABLE[12], ironbody: XP_TABLE[9], vitality: XP_TABLE[9] },
+    martial: { ...m, kills: { ...m.kills, [z.monsters[0].id]: 120 } },
+    lifeSkills: { ...base.lifeSkills, mastery: { ...base.lifeSkills.mastery, ...Object.fromEntries(spots.map((n) => [n.id, 5])) } },
+  } as typeof base;
+  assert.ok(gazetteerReady(done, 0), JSON.stringify(gazetteerTasks(0, 0).map((t) => t.progress(done))));
+  const sealed = claimGazetteer(done, 0)!;
+  assert.ok(sealed.gazetteers?.[z.id] === 1 && (sealed.lanterns?.insight ?? 0) === 1, "the seal gave nothing");
+  assert.ok(gazetteerGatherSpeed(sealed, spots[0].id) > 0 && gazetteerGatherSpeed(base, spots[0].id) === 0, "no gathering perk");
+  // Petitions: every key is real, and one is granted only with its levels and goods.
+  for (const p of PETITIONS) {
+    for (const d of p.deliver) assert.ok(ownedCount(base, d.kind, d.key) >= 0 && (d.kind !== "dish" || DISHES.some((x) => x.id === d.key)), `${p.id}: ${d.key}`);
+  }
+  const first = openPetitions(base)[0];
+  assert.ok(first, "no petition open at the start");
+  assert.equal(grantPetition(base, first.id), null, "a petition granted with nothing");
 });
 
 test("stances: Might and Vitality carry over from older saves, and a stance steers the XP", () => {

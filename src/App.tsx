@@ -114,6 +114,7 @@ import { levelForXp, levelProgress } from "./data/skills/xp";
 import { getMeditationSpot } from "./data/skills/inner";
 import { useLevelUpAnnouncement, useMasteryCard } from "./components/skills/LevelUpToast";
 import { MasteryCard } from "./components/skills/MasteryCard";
+import { grantPetition } from "./game/petitions";
 import { claimableLooks, freshLooks, useWardrobeAnnouncement } from "./components/character/useWardrobeNews";
 import type { GatheringSkillId, IdleSkillId } from "./types/game";
 import { setCraftLootListener, stepGateVisitors } from "./game/engine";
@@ -4310,6 +4311,14 @@ export default function App() {
         onOpenStory={() => setStoryOpen(true)}
         onOpenChronicle={() => setChronicleOpen(true)}
         onClaimQuest={handleClaimQuest}
+        onGrantPetition={(id) =>
+          setGame((prev) => {
+            const next = grantPetition(prev, id);
+            if (!next) return prev;
+            sound.breakthrough();
+            return next;
+          })
+        }
         onRefreshQuests={handleRefreshQuests}
         onOpenDispatch={(d) => setActiveDispatch(d)}
         onTriggerManualDispatch={handleTriggerManualDispatch}

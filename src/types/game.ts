@@ -1276,6 +1276,12 @@ export interface GameState {
   seenDispatchIds: string[];
   autoStoryPopups: boolean;
   counters: StoryCounters;
+  /** Petitions granted (data/petitions.ts ids: game/petitions.ts). Optional: older saves. */
+  petitionsDone?: string[];
+  /** Gazetteer chapters sealed per region (zone id → 0–3: game/gazetteers.ts). Optional: older saves. */
+  gazetteers?: Record<string, number>;
+  /** Insight Lanterns to light for experience in a skill of your choice (game/lanterns.ts). Optional: older saves. */
+  lanterns?: { insight?: number; great?: number };
   sectStyle: SectStyleId;
   activeTechniqueId: string;
   unlockedTechniques: string[];

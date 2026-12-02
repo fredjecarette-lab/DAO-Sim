@@ -1,5 +1,6 @@
 // "What should I do next?": one prioritised suggestion for the Next-step slip,
 // plus the Journal badge count.
+import { petitionsReady } from "../../game/petitions";
 import { unreadMessages } from "../../game/inbox";
 import {
   BUILDINGS,
@@ -52,7 +53,8 @@ function storyState(game: GameState) {
 export function getJournalCounts(game: GameState) {
   const { status } = storyState(game);
   const story = status?.met ? 1 : 0;
-  const mandates = game.dailyQuests.filter((q) => !q.claimed && q.progress >= q.target).length;
+  // Mandates ready to claim, and petitions you could grant now (game/petitions.ts).
+  const mandates = game.dailyQuests.filter((q) => !q.claimed && q.progress >= q.target).length + petitionsReady(game);
   const dispatches = game.pendingDispatches?.length ?? 0;
   // Journal › Messages (game/inbox.ts): what used to pop up by itself.
   const messages = unreadMessages(game);
@@ -262,7 +264,8 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       action: { kind: "jump", tab: "sect", sub: "farm" },
     });
   }
-  const mandates = game.dailyQuests.filter((q) => !q.claimed && q.progress >= q.target).length;
+  // Mandates ready to claim, and petitions you could grant now (game/petitions.ts).
+  const mandates = game.dailyQuests.filter((q) => !q.claimed && q.progress >= q.target).length + petitionsReady(game);
   if (mandates > 0) {
     out.push({
       id: "mandates",

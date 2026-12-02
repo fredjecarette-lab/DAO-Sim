@@ -101,6 +101,10 @@ export interface SkillsState {
   buffs: ActiveBuff[];
   /** Spirit pet ids found. */
   pets: string[];
+  /** Skilling outfit pieces found, per craft (data/skills/outfits.ts). Optional: older saves. */
+  outfits?: Partial<Record<string, string[]>>;
+  /** The latest finds, newest first, for the card that shows each (data/skills/outfits.ts). */
+  outfitFinds?: { skill: string; piece: string; at: number }[];
   /** Chosen meditation spot id. */
   meditationSpot: string;
   /** Dao Rites points spent by active blessings. */

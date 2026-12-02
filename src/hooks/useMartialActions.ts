@@ -6,6 +6,7 @@ import type { EquipPos, GameState } from "../types/game";
 import type { CombatStyle, CombatStance } from "../types/martial";
 import { buyGroundWrit, getMartial, isGuardianUnlocked, setCombatStance, setCombatStyle, setEatAt, setHuntCompanion, startHunt, stopHunt, zoneIndexOf } from "../game/martialEngine";
 import { setProvisionDish } from "../game/skillsEngine";
+import { claimGazetteer } from "../game/gazetteers";
 import { sound } from "../utils/sound";
 
 export interface MartialActions {
@@ -22,6 +23,8 @@ export interface MartialActions {
   setCompanion: (companionId: string | null) => void;
   /** Open a hunting ground before your realm reaches it, for stones. */
   buyWrit: (zoneIndex: number) => void;
+  /** Seal the finished chapter of a region's gazetteer (game/gazetteers.ts). */
+  claimGazetteer: (zoneIndex: number) => void;
 }
 
 /** Gear worn by companions can't be part of your loadout. */
@@ -36,6 +39,13 @@ export function useMartialActions(
   startDuel: (duelId: string) => void
 ): MartialActions {
   return {
+    claimGazetteer: (zi) =>
+      setGame((prev) => {
+        const next = claimGazetteer(prev, zi);
+        if (!next) return prev;
+        sound.breakthrough();
+        return next;
+      }),
     buyWrit: (zi) =>
       setGame((prev) => {
         const next = buyGroundWrit(prev, zi);

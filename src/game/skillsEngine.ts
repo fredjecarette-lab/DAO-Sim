@@ -46,6 +46,7 @@ import {
 import { SKILL_TUNING as T } from "../data/skills/tuning";
 import { levelForXp, outgrownXpMult } from "../data/skills/xp";
 import { FAIL_RULES, failChance, sureLevel } from "../data/skills/failure";
+import { gazetteerRareMult } from "./gazetteerPerks";
 import {
   LifeBonuses,
   collectLifeBonuses,
@@ -273,7 +274,7 @@ export function performGatherActions(
   const rates = calculateEconomyRates(state);
   const sp = gatherSpeedBreakdown(state, node.skill, node.id, rates.gatherSpeedMult, b);
   const bonusMin = sp.masteryLevel >= T.masteryBonusMinLevel ? 1 : 0;
-  const rareMult = sp.masteryLevel >= T.masteryRareLevel ? 2 : 1;
+  const rareMult = (sp.masteryLevel >= T.masteryRareLevel ? 2 : 1) * gazetteerRareMult(state, node.id);
   const rareKey = RARE_FIND[node.skill].key;
   // Skill Mastery checkpoints: a flat extra chance of a rare find.
   const rareBonus = masteryTotals(state, node.skill).rare;

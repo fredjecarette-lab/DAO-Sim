@@ -1,3 +1,4 @@
+import { PetitionsPanel } from "./Petitions";
 import React from "react";
 import { todayKey } from "../../game/engine";
 import type { DailyQuest, GameState } from "../../types/game";
@@ -7,6 +8,8 @@ interface MandatesTabProps {
   game: GameState;
   onClaimQuest: (id: string) => void;
   onRefreshQuests: () => void;
+  /** Grant a petition (game/petitions.ts). */
+  onGrantPetition?: (id: string) => void;
 }
 
 const Row: React.FC<{ q: DailyQuest; onClaim: () => void; className?: string; style?: React.CSSProperties }> = ({
@@ -45,10 +48,11 @@ const Row: React.FC<{ q: DailyQuest; onClaim: () => void; className?: string; st
 };
 
 /** Journal › Mandates: the sect's daily tasks. */
-export const MandatesTab: React.FC<MandatesTabProps> = ({ game, onClaimQuest, onRefreshQuests }) => {
+export const MandatesTab: React.FC<MandatesTabProps> = ({ game, onClaimQuest, onRefreshQuests, onGrantPetition }) => {
   const allClaimed = game.dailyQuests.every((q) => q.claimed);
   const refreshedToday = game.lastMandateRefresh === todayKey();
   return (
+    <div className="space-y-4">
     <Panel>
       <ScrollHeader title="Today's Mandates" meta={`${game.dailyQuests.filter((q) => q.claimed).length}/${game.dailyQuests.length}`} />
       <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
@@ -62,5 +66,7 @@ export const MandatesTab: React.FC<MandatesTabProps> = ({ game, onClaimQuest, on
         </Button>
       )}
     </Panel>
+    {onGrantPetition && <PetitionsPanel game={game} onGrant={onGrantPetition} />}
+    </div>
   );
 };

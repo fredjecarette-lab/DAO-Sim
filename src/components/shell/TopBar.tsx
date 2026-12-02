@@ -178,6 +178,49 @@ const LevelUpBanner: React.FC<{ news: LevelUpAnnouncement; onOpen?: (skill: Idle
   </button>
 );
 
+/** Sparks for the news wave: fixed, varied (across the width, from the middle out, two pulses). */
+const WAVE_SPARKS = Array.from({ length: 34 }, (_, i) => {
+  const r = (n: number) => ((Math.sin((i + 3) * 78.233 * n) * 43758.5453) % 1 + 1) % 1;
+  const x = 4 + r(1) * 92;
+  const fromMid = Math.abs(x - 50) / 50;
+  const second = i % 3 === 0;
+  return {
+    x,
+    fall: 60 + r(2) * 150,
+    drift: (r(3) - 0.5) * 34,
+    size: 3 + r(4) * 4,
+    delay: Math.round(120 + fromMid * 520 + r(5) * 160 + (second ? 1700 : 0)),
+    dur: Math.round(1300 + r(6) * 900),
+    gold: r(7) > 0.25,
+  };
+});
+
+/** The wave under the top bar when it announces something: a soft beam of light pours down from its gold edge and
+ *  sparks fall and drift out of it, from the middle outwards, twice. */
+const NewsWave: React.FC = () => (
+  <span className="news-wave pointer-events-none absolute inset-x-0 top-full" aria-hidden="true">
+    <span className="news-wave-beam" />
+    <span className="news-wave-beam news-wave-beam-2" />
+    {WAVE_SPARKS.map((p, i) => (
+      <i
+        key={i}
+        className={p.gold ? "news-spark" : "news-spark news-spark-pale"}
+        style={
+          {
+            left: `${p.x}%`,
+            width: p.size,
+            height: p.size,
+            animationDelay: `${p.delay}ms`,
+            animationDuration: `${p.dur}ms`,
+            "--fall": `${p.fall}px`,
+            "--drift": `${p.drift}px`,
+          } as React.CSSProperties
+        }
+      />
+    ))}
+  </span>
+);
+
 /** The spirit dust around the Qi bar: fixed, varied grains (start, drift, speed, a few that swirl, some gold). */
 const QI_DUST = Array.from({ length: 30 }, (_, i) => {
   const r = (n: number) => ((Math.sin((i + 1) * 12.9898 * n) * 43758.5453) % 1 + 1) % 1;
@@ -265,6 +308,8 @@ export const TopBar: React.FC<TopBarProps> = ({
     >
       <div className="relative mx-auto h-[var(--topbar-h)] w-full max-w-3xl">
       {levelUp ? <LevelUpBanner news={levelUp} onOpen={onOpenLevelUp} /> : wardrobeNews && <WardrobeBanner news={wardrobeNews} onOpen={onOpenWardrobe} />}
+      {/* A wave of gold sparks falling from the bar while it carries the news, so the eye finds it. */}
+      {(levelUp || wardrobeNews) && <NewsWave key={levelUp ? `l${levelUp.key}` : `w${wardrobeNews!.key}`} />}
       <div className={cx("topbar-row flex h-full w-full items-center gap-2 pl-3 pr-2", (levelUp || wardrobeNews) && "topbar-row-away")}>
         <button
           type="button"

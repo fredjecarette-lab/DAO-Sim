@@ -47,6 +47,7 @@ import { SKILL_TUNING as T } from "../data/skills/tuning";
 import { levelForXp, outgrownXpMult } from "../data/skills/xp";
 import { FAIL_RULES, failChance, sureLevel } from "../data/skills/failure";
 import { gazetteerRareMult } from "./gazetteerPerks";
+import { OUTFIT_BY_SKILL, OUTFIT_CHANCE_PER_SECOND, OUTFIT_PIECES, outfitArtId, outfitOwned } from "../data/skills/outfits";
 import {
   LifeBonuses,
   collectLifeBonuses,
@@ -187,7 +188,29 @@ export function addSkillXp(state: GameState, skill: IdleSkillId, amount: number,
 }
 
 /** Rolls for the skill's spirit pet over `seconds` of activity. */
-function rollPet(state: GameState, skill: IdleSkillId, seconds: number): GameState {
+/** A missing piece of the craft's garb may turn up (data/skills/outfits.ts): about one per ninety minutes of work. */
+function rollOutfit(state: GameState, skill: IdleSkillId, seconds: number, now = Date.now()): GameState {
+  const def = OUTFIT_BY_SKILL.get(skill);
+  if (!def || seconds <= 0) return state;
+  const owned = outfitOwned(state, skill);
+  const missing = OUTFIT_PIECES.filter((p) => !owned.includes(p));
+  if (missing.length === 0) return state;
+  if (Math.random() >= 1 - Math.pow(1 - OUTFIT_CHANCE_PER_SECOND, seconds)) return state;
+  const piece = missing[Math.floor(Math.random() * missing.length)];
+  return {
+    ...state,
+    lifeSkills: {
+      ...state.lifeSkills,
+      outfits: { ...state.lifeSkills.outfits, [skill]: [...owned, piece] },
+      outfitFinds: [{ skill, piece, at: now }, ...(state.lifeSkills.outfitFinds ?? [])].slice(0, 10),
+    },
+    discoveredIds: discover(state.discoveredIds, [`outfit:${outfitArtId(skill, piece)}`]),
+    log: log(state.log, state.day, `Found a piece of the ${def.name}: the ${def.pieces[piece]}.`),
+  };
+}
+
+function rollPet(stateIn: GameState, skill: IdleSkillId, seconds: number): GameState {
+  const state = rollOutfit(stateIn, skill, seconds);
   const pet = petForSkill(skill);
   if (!pet || state.lifeSkills.pets.includes(pet.id) || seconds <= 0) return state;
   const p = 1 - Math.pow(1 - T.petChancePerSecond, seconds);

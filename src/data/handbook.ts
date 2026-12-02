@@ -146,6 +146,7 @@ export const HANDBOOK: HandbookChapter[] = [
         items: [
           "**Daily Mandates**: 35–125 each, four a day.",
           "**Hunting**: every kill pays stones (more in later zones and from tougher creatures); guardian duels pay a large lump.",
+          "**Skilling outfits**: ten crafts each have a garb of four pieces (the Mist Angler's, the Palace Cook's…), which turn up now and then while you work that craft (about one an hour and a half of work). Each piece you own gives +1% experience in its craft, the whole garb +2% more; they count at once. See them on the craft's record in Character › Life.",
           "**Insight Lanterns**: light one from your Bag and choose a skill: an Insight Lantern gives a tenth of the experience to that skill's next level, a Great one a third, so they are worth as much late as early. They come from petitions and gazetteers.",
           "**Petitions** (Journal › Mandates): letters from the people of each region you have opened, asking for what only a skilled hand can make or fetch. Each needs some skill levels and some goods; grant it for Insight Lanterns and stones. A region's second letter comes once you grant its first.",
           "**Gazetteers** (on each hunting ground): three chapters per region, Novice, Adept and Master, written from what you do there (its creatures slain, its spots mastered, its gear worn, its guardian beaten, its talisman written). Seal a chapter for lanterns and a lasting perk in that region: faster gathering, then more hunting experience, then rarer finds and richer spoils.",

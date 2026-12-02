@@ -45,6 +45,8 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   shared by several counts as missing): `docs/gemini-content/ITEMS_BRIEF.md`, from `npx tsx scripts/items-brief.ts --zip <out>`.
   Gathering moments' event paintings (one per region, `moments/<zone id>`; until one exists the moment shows the region
   painting with the companion's cut-out): `MOMENTS_BRIEF.md`, from `npx tsx scripts/moments-brief.ts --zip <out>`.
+  Skilling outfits (four pieces per craft, `outfits/<skill>_<piece>`, cut out; until one exists a seal stands in):
+  `OUTFITS_BRIEF.md`, from `npx tsx scripts/outfits-brief.ts`.
   Painted props for the gathering and crafting scenes (the rock, tree, herb patch, snare; cauldron, stove, forge, desk;
   `props/gather/<item id>`, `props/craft/<station>`, cut out; until one exists the scene keeps its drawing): `PROPS_BRIEF.md`,
   from `npx tsx scripts/props-brief.ts --zip <out>`.

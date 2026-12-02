@@ -55,6 +55,7 @@ import { claimGazetteer, gazetteerGatherSpeed, gazetteerReady, gazetteerTasks } 
 import { PETITIONS } from "../src/data/petitions";
 import { grantPetition, openPetitions } from "../src/game/petitions";
 import { ownedCount } from "../src/game/skillsEngine";
+import { outfitOwned, outfitXpBonus } from "../src/data/skills/outfits";
 import { SKILL_TUNING } from "../src/data/skills/tuning";
 import { asMasterwork, masterworkOf } from "../src/data/masterworks";
 import { FATE_TUNING, fateCharges, spendFate } from "../src/game/fateCharges";
@@ -413,6 +414,24 @@ test("lanterns, gazetteers and petitions: earned, sealed, granted", () => {
   const first = openPetitions(base)[0];
   assert.ok(first, "no petition open at the start");
   assert.equal(grantPetition(base, first.id), null, "a petition granted with nothing");
+});
+
+test("skilling outfits turn up while you work and add experience", () => {
+  const base = normalizeState(JSON.parse(JSON.stringify(defaultState())));
+  assert.equal(outfitXpBonus(base, "cooking"), 0, "an empty garb gives experience");
+  const rich = { ...base, tutorial: { ...base.tutorial, status: "done" }, skillXp: { ...base.skillXp, cooking: XP_TABLE[40] }, resources: Object.fromEntries(Object.keys(base.resources).map((k) => [k, 1e6])) } as typeof base;
+  // Twelve hours of cooking should turn up pieces (about one per ninety minutes).
+  const q = startCraft(rich, "cooking", DISHES[0].id, BULK_ORDER)!;
+  const done = completeFinishedJobs(q, q.jobs![0].endsAt + 1);
+  const found = outfitOwned(done, "cooking").length;
+  assert.ok(found >= 1, `found ${found} pieces in twelve hours`);
+  assert.ok(outfitXpBonus(done, "cooking") >= 0.01, "a piece gave no experience");
+  const full = { ...base, lifeSkills: { ...base.lifeSkills, outfits: { cooking: ["head", "body", "sash", "feet"] } } } as typeof base;
+  assert.ok(Math.abs(outfitXpBonus(full, "cooking") - 0.06) < 1e-9, "the whole garb should give 6%");
+  // Found pieces, lanterns, gazetteers and petitions survive a save and a load.
+  const saved = normalizeState(JSON.parse(JSON.stringify({ ...full, lanterns: { insight: 2 }, gazetteers: { bamboo_hollows: 1 }, petitionsDone: ["x"] })));
+  assert.equal(outfitOwned(saved, "cooking").length, 4, "outfits lost on load");
+  assert.ok(saved.lanterns?.insight === 2 && saved.gazetteers?.bamboo_hollows === 1 && saved.petitionsDone?.[0] === "x", "lanterns, gazetteers or petitions lost on load");
 });
 
 test("stances: Might and Vitality carry over from older saves, and a stance steers the XP", () => {

@@ -55,15 +55,17 @@ export const SkillXpStrip: React.FC<{ xp: number; label?: string; className?: st
   );
 };
 
-/** ×1 / ×5 / ×10 / Max batch size chips for crafting queues, with an optional ⓘ that unfolds how orders work. */
-export const BatchPicker: React.FC<{ value: number; max: number; onChange: (n: number) => void; info?: React.ReactNode }> = ({
+/** ×1 / ×5 / ×10 / Max batch size chips for crafting queues, with an optional ⓘ that unfolds how orders work. A bulk
+ *  station (`all`: dishes, pills, talismans) offers ×1 / ×10 / ×100 / All instead, `max` standing for “all you can”. */
+export const BatchPicker: React.FC<{ value: number; max: number; onChange: (n: number) => void; info?: React.ReactNode; all?: boolean }> = ({
   value,
   max,
   onChange,
   info,
+  all,
 }) => {
   const [open, setOpen] = useState(false);
-  const options = Array.from(new Set([1, 5, 10, max].filter((n) => n <= max))).sort((a, b) => a - b);
+  const options = all ? [1, 10, 100, max] : Array.from(new Set([1, 5, 10, max].filter((n) => n <= max))).sort((a, b) => a - b);
   return (
     <div className="mb-1">
       <div className="flex items-center gap-1">
@@ -71,7 +73,7 @@ export const BatchPicker: React.FC<{ value: number; max: number; onChange: (n: n
           <span className="mr-1 shrink-0 text-[12px] font-semibold text-ink-2">Make</span>
           {options.map((n) => (
             <Chip key={n} selected={value === n} onClick={() => onChange(n)}>
-              {n === max && n > 10 ? `Max ×${n}` : `×${n}`}
+              {all && n === max ? "All" : n === max && n > 10 ? `Max ×${n}` : `×${n}`}
             </Chip>
           ))}
         </div>

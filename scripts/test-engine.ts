@@ -44,7 +44,9 @@ import { regionNotes, resolveMoment, rollGatheringMoment } from "../src/game/gat
 import { HALL_SIGNATURE_COMPANIONS } from "../src/data/sectBuildings";
 import { completeFinishedJobs, stepGatheringAndStewards } from "../src/game/engine";
 import { GARDEN_MANDATE, mandateStatus } from "../src/game/gardenMandate";
-import { createJob } from "../src/data/timedActions";
+import { BULK_ORDER, createJob, stationBatchMax } from "../src/data/timedActions";
+import { startCraft } from "../src/game/skillsEngine";
+import { SKILL_TUNING } from "../src/data/skills/tuning";
 import { asMasterwork, masterworkOf } from "../src/data/masterworks";
 import { FATE_TUNING, fateCharges, spendFate } from "../src/game/fateCharges";
 import { regionIndexOf } from "../src/data/regions";
@@ -317,6 +319,17 @@ test("hunting writs: stones open a ground early once its guardian falls, never b
   assert.ok(zoneUnlocked(bought, 1) && bought.stones === beaten.stones - cost, "the writ did not open the ground");
   assert.equal(buyGroundWrit({ ...beaten, stones: cost - 1 } as typeof base, 1), null, "a writ bought without the stones");
   assert.equal(groundWritCost({ ...beaten, realmIndex: ZONES[1].realmIndex } as typeof base, 1), null, "a writ offered when the realm already reaches it");
+});
+
+test("crafting: a bulk station takes all you can afford (up to the offline window), the forge keeps its batch", () => {
+  const base = normalizeState(JSON.parse(JSON.stringify(defaultState())));
+  const rich = { ...base, skillXp: { ...base.skillXp, cooking: 1e9 }, resources: Object.fromEntries(Object.keys(base.resources).map((k) => [k, 1e6])) } as typeof base;
+  const dish = DISHES[0];
+  const q = startCraft(rich, "cooking", dish.id, BULK_ORDER)!;
+  const job = q.jobs![0];
+  assert.ok((job.count ?? 1) > 100, `All made only ${job.count}`);
+  assert.ok(job.durationMs <= SKILL_TUNING.offlineCapHours * 3_600_000 + 1000, "an order outlasts the offline window");
+  assert.ok(stationBatchMax("forge", base) < 50, "the forge lost its batch size");
 });
 
 test("stances: Might and Vitality carry over from older saves, and a stance steers the XP", () => {

@@ -10,7 +10,8 @@ import React, { useState } from "react";
 import type { CropKey, EquipPos, GameState, PillKey, ResourceKey, ScrollKey } from "../../types/game";
 import { CROPS } from "../../data/gameData";
 import type { ConsumableEffect } from "../../types/skills";
-import { JobStation, stationBatchMax, stationCapacity, stationFull } from "../../data/timedActions";
+import { JobStation, isBulkStation, stationBatchMax, stationCapacity, stationFull } from "../../data/timedActions";
+import { SKILL_TUNING } from "../../data/skills/tuning";
 import { getActiveBondCommissions } from "../../data/storyQuests";
 import { RESOURCES } from "../../data/craftingData";
 import { DISHES, TEMPERING_SESSIONS, dishDurationSec, temperingDurationSec } from "../../data/skills/recipes";
@@ -77,6 +78,7 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
   const capacity = stationCapacity(station, game);
   const busy = stationFull(game, station);
   const max = stationBatchMax(station, game);
+  const bulk = isBulkStation(station);
   const count = Math.min(batch, max);
   const craft = (id: string) => {
     actions.craft(station, id, count);
@@ -115,12 +117,15 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
     <BatchPicker
       value={count}
       max={max}
+      all={bulk}
       onChange={setBatch}
       info={
         <>
           {STATION_INFO[station] && <span className="mb-1 block">{STATION_INFO[station]}</span>}
-          Up to {max} per order; a higher hall makes more. It runs while you are away. Materials are paid up front; cancelling refunds
-          what isn’t made yet.
+          {bulk
+            ? `All: as many as your materials allow, up to ${SKILL_TUNING.offlineCapHours} hours of work an order.`
+            : `Up to ${max} per order; a higher hall makes more.`}{" "}
+          It runs while you are away. Materials are paid up front; cancelling refunds what isn’t made yet.
           {station === "scribe" && ` The Workshop saves the ink ${(game.buildings.talisman_pavilion ?? 0) * 5}% of the time (5% a level).`}
         </>
       }

@@ -196,10 +196,23 @@ export function stationCapacity(station: JobStation, state?: GameState): number 
   return ACTION_TUNING.queueSize + SKILL_TUNING.queueBonusLevels.filter((l) => lvl >= l).length;
 }
 
-/** Most units one queued crafting job may hold. */
+/** Stations of bulk work (dishes, pills, talismans, tempering): an order takes as many as your materials allow, up to
+ *  bulkOrderHours of work (playtest: 17k fish and seven dishes an order). The forge keeps a size per order, growing with
+ *  the hall: every piece rolls its own rarity. */
+export const BULK_STATIONS: JobStation[] = ["alchemy", "scribe", "cooking", "tempering"];
+export const isBulkStation = (station: JobStation) => BULK_STATIONS.includes(station);
+/** "As many as you can" for a bulk station's order (startCraft trims it to materials and bulkOrderHours). */
+export const BULK_ORDER = 1_000_000;
+
+/** Most units one queued crafting job may hold (bulk stations: BULK_ORDER). */
 export function stationBatchMax(station: JobStation, state?: GameState): number {
+  if (isBulkStation(station)) return BULK_ORDER;
   return SKILL_TUNING.batchBase + SKILL_TUNING.batchPerBuildingLevel * stationBuildingLevel(state, station);
 }
+
+/** Most units of one order at a bulk station: what it makes in bulkOrderHours (the offline window), so an order
+ *  never outlasts time away and catching up stays quick. */
+export const bulkOrderUnits = (unitMs: number) => Math.max(1, Math.floor((SKILL_TUNING.offlineCapHours * 3_600_000) / Math.max(1, unitMs)));
 
 export function stationFull(state: GameState, station: JobStation): boolean {
   return stationJobs(state, station).length >= stationCapacity(station, state);

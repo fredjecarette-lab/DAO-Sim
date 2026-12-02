@@ -379,7 +379,9 @@ export function getBuildingPerks(buildingId: string, companions: Companion[] = [
   const add = (level: number, text: string) => milestones.push({ level, text });
 
   const SKILL_LINE = (names: string) => `Each level: ${names} ${Math.round(SKILL_TUNING.buildingSkillBonusPerLevel * 100)}% faster`;
-  const QUEUE_LINE = `Lv.${SKILL_TUNING.queueBonusLevels.join(" and Lv.")}: +1 queue slot each · each level: +${SKILL_TUNING.batchPerBuildingLevel} per order`;
+  const QUEUE_LINE = `Lv.${SKILL_TUNING.queueBonusLevels.join(" and Lv.")}: +1 queue slot each`;
+  // The forge alone keeps a size per order (timedActions.BULK_STATIONS take all you can afford).
+  const FORGE_QUEUE_LINE = `${QUEUE_LINE} · each level: +${SKILL_TUNING.batchPerBuildingLevel} per order`;
   switch (buildingId) {
     case "alchemy_hall":
       perLevel.push(SPEED_LINE, QUEUE_LINE, "Formulas unlock with the Alchemy skill (Character › Life)");
@@ -388,7 +390,7 @@ export function getBuildingPerks(buildingId: string, companions: Companion[] = [
       perLevel.push(SPEED_LINE, QUEUE_LINE, SKILL_LINE("Spirit Fishing"));
       break;
     case "artifact_forge": {
-      perLevel.push(SPEED_LINE, QUEUE_LINE, "Each level: +4% chance of rarer gear");
+      perLevel.push(SPEED_LINE, FORGE_QUEUE_LINE, "Each level: +4% chance of rarer gear");
       const byLevel = new Map<number, string[]>();
       FORGE_RECIPES.filter((r) => r.line === undefined && !r.dropOnly).forEach((r) => byLevel.set(r.minForgeLevel, [...(byLevel.get(r.minForgeLevel) ?? []), r.name]));
       byLevel.forEach((names, lvl) => add(lvl, `Tier ${lvl + 1} recipes: ${names.join(", ")}`));

@@ -16,6 +16,7 @@ import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import { SKILL_TUNING } from "../../data/skills/tuning";
 import { TOOLS, getTool, type ToolSkill } from "../../data/skills/tools";
 import { canUseNode, overseerSpeed, skillLevel } from "../../game/skillsEngine";
+import { xpLabel } from "./skillUi";
 import type { LifeSkillActions } from "../../hooks/useLifeSkillActions";
 import { DaoImg } from "../DaoImg";
 import { PlaceBanner } from "../world/parts";
@@ -322,7 +323,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
                       {node.hiddenSpot && !isActive && <span className="shrink-0 text-[11px] font-bold text-gold">Hidden</span>}
                       {isActive && <span className="shrink-0 text-[11px] font-bold text-vermilion">Active</span>}
                     </div>
-                    <MetaLine parts={[`Lv.${node.reqLevel}`, fmtSec(node.durationMs / sp.mult), `+${node.xp} XP`]} />
+                    <MetaLine parts={[`Lv.${node.reqLevel}`, fmtSec(node.durationMs / sp.mult), xpLabel(node.xp, level, node.reqLevel)]} />
                     <p className="text-[11.5px] leading-snug text-ink-3">
                       <span className="font-semibold text-ink-2">{node.name}</span> · {node.desc}
                     </p>
@@ -497,7 +498,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
                         {node.name} · {ZONES[regionIndexOf(node)]?.name}
                       </div>
                       <div className="text-[11.5px] tabular-nums text-ink-3">
-                        {fmtSec(node.durationMs / sp.mult)} · +{node.xp} XP
+                        {fmtSec(node.durationMs / sp.mult)} · {xpLabel(node.xp, level, node.reqLevel)}
                       </div>
                     </div>
                     {open ? (

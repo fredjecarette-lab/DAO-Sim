@@ -1,3 +1,4 @@
+import { outgrownXpMult } from "../../data/skills/xp";
 // Small shared pieces for the Life Skills screens.
 import React, { useState } from "react";
 import { Info } from "lucide-react";
@@ -95,6 +96,12 @@ export const BatchPicker: React.FC<{ value: number; max: number; onChange: (n: n
       {info && open && <p className="anim-unroll px-0.5 pb-1 text-[11.5px] leading-snug text-ink-3">{info}</p>}
     </div>
   );
+};
+
+/** “+24 XP”, or “+6 XP (outgrown)” for work far below your level (data/skills/xp.ts outgrownXpMult). */
+export const xpLabel = (xp: number, level: number, req: number) => {
+  const m = outgrownXpMult(level, req);
+  return m < 1 ? `+${Math.max(1, Math.round(xp * m))} XP (outgrown)` : `+${xp} XP`;
 };
 
 /** "Lv.10 · 3.6s · +11 XP" style meta line. */

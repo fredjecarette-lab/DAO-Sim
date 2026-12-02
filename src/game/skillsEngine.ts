@@ -43,7 +43,7 @@ import {
   stationLevelMult,
 } from "../data/timedActions";
 import { SKILL_TUNING as T } from "../data/skills/tuning";
-import { levelForXp } from "../data/skills/xp";
+import { levelForXp, outgrownXpMult } from "../data/skills/xp";
 import {
   LifeBonuses,
   collectLifeBonuses,
@@ -327,7 +327,7 @@ export function performGatherActions(
 
   if (opts.player) {
     const xpMult = rates.skillBonuses.skillXpMult * (1 + skillOwnXpBonus(state, node.skill, b));
-    gains.xp = Math.round(node.xp * count * xpMult);
+    gains.xp = Math.round(node.xp * count * xpMult * outgrownXpMult(skillLevel(state, node.skill), node.reqLevel));
     const masteryXp = (node.durationMs / 1000) * T.masteryXpPerSec * count;
     next = {
       ...next,
@@ -744,6 +744,8 @@ export function planCraft(state: GameState, station: JobStation, targetId: strin
   const lvl = skillLevel(state, skill);
   const need = (req: number) => (lvl < req ? `Needs ${SKILL_DEFS[skill].name} Lv.${req}` : null);
   const bld = (id: string) => state.buildings?.[id] ?? 0;
+  // Outgrown recipes teach less (data/skills/xp.ts outgrownXpMult).
+  const fade = (xp: number, req: number) => Math.max(1, Math.round(xp * outgrownXpMult(lvl, req)));
 
   if (station === "alchemy") {
     const p = PILLS.find((x) => x.key === targetId);
@@ -752,7 +754,7 @@ export function planCraft(state: GameState, station: JobStation, targetId: strin
       station, skill, label: p.name,
       unitMs: Math.round(brewDurationMs(p.minAlchemyLevel, bld("alchemy_hall")) / speed),
       unitCost: { herbs: p.recipe, resources: p.materials },
-      xp: p.xp,
+      xp: fade(p.xp, p.reqSkillLevel),
       blocked: need(p.reqSkillLevel),
     };
   }
@@ -763,7 +765,7 @@ export function planCraft(state: GameState, station: JobStation, targetId: strin
         station, skill, label: tool.name,
         unitMs: Math.round(forgeDurationMs(Math.min(4, tool.tier - 1), bld("artifact_forge")) / speed),
         unitCost: { stones: tool.stones, resources: tool.materials },
-        xp: tool.xp,
+        xp: fade(tool.xp, tool.reqForging),
         blocked: need(tool.reqForging) ?? (state.lifeSkills.toolsOwned.includes(tool.id) ? "Already owned" : null),
       };
     }
@@ -773,7 +775,7 @@ export function planCraft(state: GameState, station: JobStation, targetId: strin
       station, skill, label: r.name,
       unitMs: Math.round(forgeDurationMs(r.minForgeLevel, bld("artifact_forge")) / speed),
       unitCost: { stones: r.costStones, resources: r.materials },
-      xp: r.xp,
+      xp: fade(r.xp, r.reqSkillLevel),
       blocked:
         r.cityExclusive && !state.unlockedRecipes.includes(r.id)
           ? "Blueprint sold in a city"
@@ -789,7 +791,7 @@ export function planCraft(state: GameState, station: JobStation, targetId: strin
       station, skill, label: r.name,
       unitMs: Math.round(scribeDurationMs(r.minWorkshopLevel, bld("talisman_pavilion")) / speed),
       unitCost: { stones: r.costStones, resources: r.materials },
-      xp: r.xp,
+      xp: fade(r.xp, r.reqSkillLevel),
       blocked: bld("talisman_pavilion") < r.minWorkshopLevel ? `Needs Workshop Lv.${r.minWorkshopLevel}` : need(r.reqSkillLevel),
     };
   }
@@ -800,7 +802,7 @@ export function planCraft(state: GameState, station: JobStation, targetId: strin
       station, skill, label: d.name,
       unitMs: Math.round((dishDurationSec(d) * 1000 * stationLevelMult(bld("spirit_kitchen"))) / speed),
       unitCost: { resources: d.materials, herbs: d.herbs },
-      xp: autoXpDish(d.id),
+      xp: fade(autoXpDish(d.id), d.reqLevel),
       blocked: need(d.reqLevel),
     };
   }
@@ -811,7 +813,7 @@ export function planCraft(state: GameState, station: JobStation, targetId: strin
       station, skill, label: d.name,
       unitMs: Math.round((temperingDurationSec(d) * 1000 * stationLevelMult(bld("martial_arena"))) / speed),
       unitCost: { stones: d.stones, resources: d.materials },
-      xp: temperingXpFor(d.id),
+      xp: fade(temperingXpFor(d.id), d.reqLevel),
       blocked: need(d.reqLevel),
     };
   }

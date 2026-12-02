@@ -8,7 +8,7 @@ import {
 } from "../types/game";
 import { PILLS } from "../data/gameData";
 import { SCROLL_RECIPES } from "../data/craftingData";
-import { campaignFinale, evaluateCampaignPrep, getCampaignStages } from "../data/worldData";
+import { campaignFinale, evaluateCampaignPrep, getCampaignStages, PROVISION_LEVEL_SPAN } from "../data/worldData";
 import { Button, InkIcon, Panel, ProgressBar, Seal, Sheet, Stagger, cx } from "./ui";
 import { ArtThumb, About, Tag } from "./world/parts";
 import { FRONTIER_ART } from "./world/art";
@@ -54,9 +54,9 @@ export const CampaignPrepCard: React.FC<CampaignPrepCardProps> = ({
     },
     {
       label: "Provisions",
-      value: `${report.dishCount}/${report.spec.minDishes} ${report.dishName ?? "dishes"}`,
+      value: report.dishTooWeak ? `${report.dishName}: too weak` : `${report.dishCount}/${report.spec.minDishes} ${report.dishName ?? "dishes"}`,
       ok: report.provisionsOk,
-      tip: "Cook and choose a dish on the Hunt tab: you eat it when hurt in the duel. Missing: foe +5%.",
+      tip: `Cook and choose a dish of Cooking Lv.${Math.max(1, t.recommendedPower - PROVISION_LEVEL_SPAN)} or higher on the Hunt tab: you eat it when hurt in the duel. Missing: foe +5%.`,
     },
     {
       label: "Supplies",

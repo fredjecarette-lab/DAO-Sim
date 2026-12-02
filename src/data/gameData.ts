@@ -2437,6 +2437,7 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
       groves: parsed.counters?.groves ?? 0,
       gatherings:
         parsed.counters?.gatherings ?? (Array.isArray(parsed.storyFlags) && parsed.storyFlags.includes("secret_pavilion_pact") ? 1 : 0),
+      failedCrafts: parsed.counters?.failedCrafts ?? 0,
     },
     sectStyle: parsed.sectStyle ?? "inkwash",
     buildings: { ...base.buildings, ...(parsed.buildings ?? {}) },

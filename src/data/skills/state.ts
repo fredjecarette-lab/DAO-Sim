@@ -85,6 +85,11 @@ export function normalizeSkillsState(raw: unknown): SkillsState {
     stoneCarry: typeof r.stoneCarry === "number" ? r.stoneCarry : 0,
     insightCarrySec: typeof r.insightCarrySec === "number" ? r.insightCarrySec : 0,
     meditationXpCarry: typeof r.meditationXpCarry === "number" ? r.meditationXpCarry : 0,
+    // Skilling outfits (data/skills/outfits.ts): the pieces found, and the latest finds for their card.
+    outfits: isObj(r.outfits)
+      ? Object.fromEntries(Object.entries(r.outfits as Record<string, unknown>).map(([k, v]) => [k, strArray(v)]))
+      : {},
+    outfitFinds: Array.isArray(r.outfitFinds) ? (r.outfitFinds as SkillsState["outfitFinds"])!.slice(0, 10) : [],
   };
 }
 

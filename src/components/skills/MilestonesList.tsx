@@ -6,6 +6,7 @@ import React from "react";
 import { unlocksFor } from "../../data/skills/unlocks";
 import { isNewSince, useSeenLevel } from "../../utils/skillSeen";
 import { NewTag } from "./skillUi";
+import { OutfitPanel } from "./Outfits";
 import { MASTERY, masteryLabel } from "../../data/skills/mastery";
 import type { GameState, IdleSkillId } from "../../types/game";
 import { MILESTONE_REWARDS, DAO_SEALS, SEAL_SKILL_BONUS, petForSkill } from "../../data/skills/milestones";
@@ -94,6 +95,7 @@ export const MilestonesList: React.FC<{ game: GameState; skill: IdleSkillId }> =
           </ul>
         </Panel>
       )}
+      <OutfitPanel game={game} skill={skill} />
       <Panel animate>
         <ScrollHeader title="Dao Seal & spirit pet" />
         <div className="flex items-start gap-3">

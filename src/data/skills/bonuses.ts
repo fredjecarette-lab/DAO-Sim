@@ -3,6 +3,7 @@
 // Pure data: no imports from gameData, so economy code can call it freely.
 
 import { gazetteerGatherSpeed } from "../../game/gazetteerPerks";
+import { outfitXpBonus } from "./outfits";
 import type { GameState, GatheringSkillId, IdleSkillId } from "../../types/game";
 import { ledgerEffects } from "../../game/consequences";
 import { patronageEffects } from "../../game/patronage";
@@ -160,6 +161,8 @@ export function skillOwnXpBonus(state: GameState, skill: IdleSkillId, b: LifeBon
   if (skill === "meditation") bonus += b.meditationXp;
   if (skillLevelOf(state, skill) >= T.maxLevel) bonus += SEAL_SKILL_BONUS;
   bonus += masteryTotals(state, skill).xp;
+  // The craft's garb (data/skills/outfits.ts): +1% a piece, +2% more for all four.
+  bonus += outfitXpBonus(state, skill);
   return bonus;
 }
 

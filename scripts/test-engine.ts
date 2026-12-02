@@ -45,7 +45,8 @@ import { HALL_SIGNATURE_COMPANIONS } from "../src/data/sectBuildings";
 import { completeFinishedJobs, stepGatheringAndStewards } from "../src/game/engine";
 import { GARDEN_MANDATE, mandateStatus } from "../src/game/gardenMandate";
 import { BULK_ORDER, createJob, stationBatchMax } from "../src/data/timedActions";
-import { startCraft } from "../src/game/skillsEngine";
+import { planCraft, startCraft } from "../src/game/skillsEngine";
+import { outgrownXpMult } from "../src/data/skills/xp";
 import { SKILL_TUNING } from "../src/data/skills/tuning";
 import { asMasterwork, masterworkOf } from "../src/data/masterworks";
 import { FATE_TUNING, fateCharges, spendFate } from "../src/game/fateCharges";
@@ -330,6 +331,20 @@ test("crafting: a bulk station takes all you can afford (up to the offline windo
   assert.ok((job.count ?? 1) > 100, `All made only ${job.count}`);
   assert.ok(job.durationMs <= SKILL_TUNING.offlineCapHours * 3_600_000 + 1000, "an order outlasts the offline window");
   assert.ok(stationBatchMax("forge", base) < 50, "the forge lost its batch size");
+});
+
+test("outgrown work teaches less, and weak food doesn't count for a campaign", () => {
+  assert.equal(outgrownXpMult(21, 1), 1, "full XP within twenty levels");
+  assert.ok(outgrownXpMult(31, 1) < 1 && outgrownXpMult(31, 1) > 0.25, "no fade ten levels past the grace");
+  assert.equal(outgrownXpMult(99, 1), 0.25, "the floor is a quarter");
+  const base = normalizeState(JSON.parse(JSON.stringify(defaultState())));
+  const minnow = DISHES[0];
+  const at = (lvl: number) => planCraft({ ...base, skillXp: { ...base.skillXp, cooking: XP_TABLE[lvl] } } as typeof base, "cooking", minnow.id)!.xp;
+  assert.ok(at(60) < at(10), "a Lv.60 cook learns as much from minnows as a Lv.10");
+  const late = REALM_TARGETS.find((t) => t.recommendedPower >= 40)!;
+  const fed = { ...base, lifeSkills: { ...base.lifeSkills, provisionDishId: minnow.id, dishes: { ...base.lifeSkills.dishes, [minnow.id]: 999 } } } as typeof base;
+  const r = evaluateCampaignPrep(fed, late, 50);
+  assert.ok(r.dishTooWeak && !r.provisionsOk, "minnows passed the provisions check for a late boss");
 });
 
 test("stances: Might and Vitality carry over from older saves, and a stance steers the XP", () => {

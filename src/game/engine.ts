@@ -13,6 +13,7 @@ import { GARDEN_TUNING, emptyPlot, harvestPlot, plotOpen } from "../data/garden"
 import { mandateStatus, tendGardenMandate } from "./gardenMandate";
 import { LIBRARY_STUDIES, TRAINING_DRILLS } from "../data/sectBuildings";
 import { TimedJob, jobUnitsDue } from "../data/timedActions";
+import { outgrownXpMult } from "../data/skills/xp";
 import { afterClassicCraftUnit, finishLifeCraftUnit, gainFarmingHarvest, stepLifeSkills } from "./skillsEngine";
 import { getMeditationSpot } from "../data/skills/inner";
 import { effectiveComprehension } from "../data/cultivation/bonuses";
@@ -335,7 +336,8 @@ function finishClassicJob(prev: GameState, job: TimedJob, focusNote: string): Ga
       skillXp: {
         ...prev.skillXp,
         forging:
-          (prev.skillXp.forging ?? 0) + Math.round(recipe.xp * rates.skillBonuses.skillXpMult),
+          (prev.skillXp.forging ?? 0) +
+          Math.round(recipe.xp * rates.skillBonuses.skillXpMult * outgrownXpMult(getIdleSkillLevel(prev.skillXp.forging ?? 0), recipe.reqSkillLevel)),
       },
       inventoryGear: [item, ...prev.inventoryGear],
       counters: { ...prev.counters, forged: (prev.counters?.forged ?? 0) + 1 },
@@ -376,7 +378,8 @@ function finishClassicJob(prev: GameState, job: TimedJob, focusNote: string): Ga
       skillXp: {
         ...prev.skillXp,
         scribing:
-          (prev.skillXp.scribing ?? 0) + Math.round(recipe.xp * rates.skillBonuses.skillXpMult),
+          (prev.skillXp.scribing ?? 0) +
+          Math.round(recipe.xp * rates.skillBonuses.skillXpMult * outgrownXpMult(getIdleSkillLevel(prev.skillXp.scribing ?? 0), recipe.reqSkillLevel)),
       },
       counters: { ...prev.counters, scribed: (prev.counters?.scribed ?? 0) + 1 },
       dailyQuests: advanceQuestProgress(prev.dailyQuests, "scribe", 1),

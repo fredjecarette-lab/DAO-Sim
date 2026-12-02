@@ -104,3 +104,10 @@ export function migrateLegacyXp(xp: number): number {
   const span = XP_TABLE[level + 1] - floor;
   return Math.max(Math.round(floor + frac * span), Math.round(xp || 0));
 }
+
+/** XP share for work `req` levels deep at skill level `level`: full within T.outgrownGrace levels, then a
+ *  twentieth less a level, to a quarter. */
+export function outgrownXpMult(level: number, req: number): number {
+  const over = level - Math.max(1, req) - T.outgrownGrace;
+  return over <= 0 ? 1 : Math.max(T.outgrownFloor, 1 - over * T.outgrownStep);
+}

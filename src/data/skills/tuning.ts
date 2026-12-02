@@ -19,6 +19,12 @@ export const SKILL_TUNING = {
   // --- Offline -------------------------------------------------------------
   /** Max hours of offline progress (gathering, meditation, overseers…). */
   offlineCapHours: 12,
+  /** Outgrown work teaches less (owner, Dec 2026: “reasons to fish and cook the next fish, not spam the level 1”): a
+   *  recipe or spot more than outgrownGrace levels below your skill gives outgrownStep less XP per further level, down
+   *  to outgrownFloor (data/skills/xp.ts outgrownXpMult). */
+  outgrownGrace: 20,
+  outgrownStep: 0.05,
+  outgrownFloor: 0.25,
 
   // --- Mastery (per gathering location, levels 1-20) ------------------------
   masteryMaxLevel: 20,

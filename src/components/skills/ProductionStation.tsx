@@ -12,6 +12,7 @@ import { CROPS } from "../../data/gameData";
 import type { ConsumableEffect } from "../../types/skills";
 import { JobStation, isBulkStation, stationBatchMax, stationCapacity, stationFull } from "../../data/timedActions";
 import { SKILL_TUNING } from "../../data/skills/tuning";
+import { outgrownXpMult } from "../../data/skills/xp";
 import { getActiveBondCommissions } from "../../data/storyQuests";
 import { RESOURCES } from "../../data/craftingData";
 import { DISHES, TEMPERING_SESSIONS, dishDurationSec, temperingDurationSec } from "../../data/skills/recipes";
@@ -277,7 +278,7 @@ const CookingList: React.FC<{
               <span className="min-w-0 truncate text-[14px] font-bold leading-tight text-ink">{d.name}</span>
               <span className="shrink-0 text-[11.5px] tabular-nums text-ink-3">×{formatNum(owned)}</span>
             </div>
-            <MetaLine parts={[`Heals ${dishHeal(d)}`, fmtSec(plan?.unitMs ?? dishDurationSec(d) * 1000), `+${plan?.xp ?? 0} XP`]} />
+            <MetaLine parts={[`Heals ${dishHeal(d)}`, fmtSec(plan?.unitMs ?? dishDurationSec(d) * 1000), `+${plan?.xp ?? 0} XP${outgrownXpMult(skillLevel(game, "cooking"), d.reqLevel) < 1 ? " (outgrown)" : ""}`]} />
             {d.effect && <p className="text-[11.5px] font-medium text-jade">{effectText(d.effect)}</p>}
             <ClampText>{d.desc}</ClampText>
           </div>
@@ -338,7 +339,7 @@ const TemperingList: React.FC<{
           </span>
           <div className="min-w-0 flex-1">
             <div className="truncate text-[14px] font-bold leading-tight text-ink">{d.name}</div>
-            <MetaLine parts={[`Lv.${d.reqLevel}`, fmtSec(plan?.unitMs ?? temperingDurationSec(d) * 1000), `+${plan?.xp ?? 0} XP`]} />
+            <MetaLine parts={[`Lv.${d.reqLevel}`, fmtSec(plan?.unitMs ?? temperingDurationSec(d) * 1000), `+${plan?.xp ?? 0} XP${outgrownXpMult(skillLevel(game, "tempering"), d.reqLevel) < 1 ? " (outgrown)" : ""}`]} />
             <ClampText>{d.desc}</ClampText>
           </div>
         </div>

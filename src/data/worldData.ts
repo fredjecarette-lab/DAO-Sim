@@ -633,11 +633,16 @@ export interface CampaignPrepReport {
   /** Dishes of your chosen provision in the bag. */
   dishCount: number;
   dishName?: string;
+  /** The chosen dish is too far below the boss to count. */
+  dishTooWeak: boolean;
   pillsCount: number;
   scrollsCount: number;
   ratingLabel: "Well-Prepared" | "Passable" | "Underprepared Risk";
   riskWarning: string;
 }
+
+/** A provision counts for a campaign if its Cooking level is within this many levels of the boss's Combat Level. */
+export const PROVISION_LEVEL_SPAN = 15;
 
 export function evaluateCampaignPrep(
   game: GameState,
@@ -658,9 +663,13 @@ export function evaluateCampaignPrep(
   const highestGearTier = Math.max(0, ...equippedTiers);
   const gearPieces = equippedTiers.filter((t) => t >= gearTier).length;
   const needPieces = spec.minGearPieces ?? 1;
+  // Only food fit for the fight counts: a dish within PROVISION_LEVEL_SPAN levels of the boss (a stack of Lv.1
+  // minnows heals nothing worth having against a Lv.46 boss).
   const dishId = game.lifeSkills?.provisionDishId;
-  const dishCount = dishId ? game.lifeSkills?.dishes?.[dishId] ?? 0 : 0;
-  const dishName = dishId ? getDish(dishId)?.name : undefined;
+  const dish = dishId ? getDish(dishId) : undefined;
+  const dishTooWeak = Boolean(dish && dish.reqLevel < target.recommendedPower - PROVISION_LEVEL_SPAN);
+  const dishCount = dish && !dishTooWeak ? game.lifeSkills?.dishes?.[dish.id] ?? 0 : 0;
+  const dishName = dish?.name;
   const pillsCount = game.pills?.qiPill ?? 0;
   const scrollsCount =
     (game.scrolls?.shieldTalisman ?? 0) +
@@ -703,6 +712,7 @@ export function evaluateCampaignPrep(
     gearTier,
     dishCount,
     dishName,
+    dishTooWeak,
     pillsCount,
     scrollsCount,
     ratingLabel,

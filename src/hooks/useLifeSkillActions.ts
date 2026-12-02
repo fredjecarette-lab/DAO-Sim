@@ -4,6 +4,7 @@
 import type { Dispatch, SetStateAction } from "react";
 import type { GameState, GatheringSkillId, IdleSkillId } from "../types/game";
 import { lightLantern, type LanternSize } from "../game/lanterns";
+import { claimGazetteer } from "../game/gazetteers";
 import type { JobStation } from "../data/timedActions";
 import { sound } from "../utils/sound";
 import { finishJob, queueRewardBurst } from "../game/engine";
@@ -28,6 +29,8 @@ import { getTool } from "../data/skills/tools";
 export interface LifeSkillActions {
   /** Light an Insight Lantern for a skill (game/lanterns.ts). */
   lightLantern: (size: LanternSize, skill: IdleSkillId) => void;
+  /** Seal a region's finished gazetteer chapter (game/gazetteers.ts): also from the gathering pages. */
+  claimGazetteer: (zoneIndex: number) => void;
   startGather: (nodeId: string) => void;
   stopGather: () => void;
   /** Live minigame finished: quality 0..1 (only called on success). */
@@ -58,6 +61,13 @@ export function useLifeSkillActions(setGame: Dispatch<SetStateAction<GameState>>
   };
 
   return {
+    claimGazetteer: (zi) =>
+      setGame((prev) => {
+        const next = claimGazetteer(prev, zi);
+        if (!next) return prev;
+        sound.breakthrough();
+        return next;
+      }),
     lightLantern: (size, skill) =>
       setGame((prev) => {
         const next = lightLantern(prev, size, skill);

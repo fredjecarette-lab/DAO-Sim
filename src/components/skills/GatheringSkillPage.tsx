@@ -17,6 +17,8 @@ import { SKILL_TUNING } from "../../data/skills/tuning";
 import { TOOLS, getTool, type ToolSkill } from "../../data/skills/tools";
 import { canUseNode, overseerSpeed, skillLevel } from "../../game/skillsEngine";
 import { NewTag, xpLabel } from "./skillUi";
+import { GazetteerStrip } from "../world/Gazetteer";
+import { gazetteerReady } from "../../game/gazetteers";
 import { isNewSince, useSeenLevel } from "../../utils/skillSeen";
 import type { LifeSkillActions } from "../../hooks/useLifeSkillActions";
 import { DaoImg } from "../DaoImg";
@@ -552,11 +554,16 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
                 </span>
               </span>
               {here && <span className="shrink-0 text-[11px] font-bold text-vermilion">Active</span>}
+              {open && gazetteerReady(game, zi) && (
+                <span className="gz-ready-dot h-2.5 w-2.5 shrink-0 rounded-full bg-gold" aria-label="A gazetteer chapter is ready to seal" />
+              )}
               {open && <FoldToggle open={expanded} />}
             </button>
             {expanded && (
               <div className="anim-unroll mt-2">
                 <PlaceBanner src={artFor("zones", zone.id)} className="mb-2.5 h-[64px] w-full" />
+                {/* The region's gazetteer here too: its chapters ask for mastered spots as well as kills. */}
+                <GazetteerStrip game={game} zi={zi} onClaim={actions.claimGazetteer} />
                 <ul className="divide-y divide-[color:var(--hairline)]">{list.map(renderNode)}</ul>
                 {/* The region's lore and notes after its spots: the Start buttons come first. */}
                 <div className="mt-3">

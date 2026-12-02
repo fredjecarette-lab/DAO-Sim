@@ -2,6 +2,7 @@
 // the meditation spot, spirit pets, Dao Seals (level 99) and the Inner Arts level bonuses.
 // Pure data: no imports from gameData, so economy code can call it freely.
 
+import { gazetteerGatherSpeed } from "../../game/gazetteerPerks";
 import type { GameState, GatheringSkillId, IdleSkillId } from "../../types/game";
 import { ledgerEffects } from "../../game/consequences";
 import { patronageEffects } from "../../game/patronage";
@@ -175,7 +176,9 @@ export function gatherSpeedBreakdown(
   const toolSpeed = tool?.speed ?? 0;
   const masterySpeed = (mLvl - 1) * T.masterySpeedPerLevel;
   const own = skillOwnSpeed(state, skill);
-  const mult = globalGatherMult * (1 + toolSpeed + masterySpeed + own + b.gatherSpeed);
+  // The Novice chapter of the spot's regional gazetteer (game/gazetteers.ts).
+  const gazetteer = gazetteerGatherSpeed(state, nodeId);
+  const mult = globalGatherMult * (1 + toolSpeed + masterySpeed + own + b.gatherSpeed + gazetteer);
   const doubleChance = Math.min(
     0.9,
     (tool?.doubleChance ?? 0) + (mLvl - 1) * T.masteryDoublePerLevel + b.doubleDrop + masteryTotals(state, skill).double

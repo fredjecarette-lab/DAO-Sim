@@ -22,6 +22,7 @@ interface DaoJournalProps {
   onOpenStory: () => void;
   onOpenChronicle: () => void;
   onClaimQuest: (id: string) => void;
+  onGrantPetition?: (id: string) => void;
   onRefreshQuests: () => void;
   onOpenDispatch: (d: StoryDispatchEvent) => void;
   onTriggerManualDispatch: () => void;
@@ -47,6 +48,7 @@ export const DaoJournal: React.FC<DaoJournalProps> = ({
   onOpenStory,
   onOpenChronicle,
   onClaimQuest,
+  onGrantPetition,
   onRefreshQuests,
   onOpenDispatch,
   onTriggerManualDispatch,
@@ -121,7 +123,7 @@ export const DaoJournal: React.FC<DaoJournalProps> = ({
         />
       )}
       {tab === "mandates" && (
-        <MandatesTab game={game} onClaimQuest={onClaimQuest} onRefreshQuests={onRefreshQuests} />
+        <MandatesTab game={game} onClaimQuest={onClaimQuest} onRefreshQuests={onRefreshQuests} onGrantPetition={onGrantPetition} />
       )}
       {tab === "unlocks" && (
         <Panel>

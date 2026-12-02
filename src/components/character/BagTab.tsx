@@ -2,6 +2,7 @@ import { SKILL_PLACE } from "../skills/skillPlaces";
 import { dishHeal } from "../../game/combatMath";
 import { Toggle } from "../ui/Toggle";
 import { formatNum } from "../../utils/formatNum";
+import { LanternPanel } from "../skills/Lanterns";
 import React, { useMemo, useRef, useState } from "react";
 import { CROPS, PILLS } from "../../data/gameData";
 import { RESOURCE_LIST, SCROLL_RECIPES, getGearSalvageEssence } from "../../data/craftingData";
@@ -474,6 +475,7 @@ export const BagTab: React.FC<BagTabProps> = ({
 
   return (
     <>
+    {lifeActions && <LanternPanel game={game} onLight={lifeActions.lightLantern} />}
     <Panel animate>
       <ScrollHeader title="Satchel" meta={`${items.length} kinds`} />
       <FilterChips<BagFilter>

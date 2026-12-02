@@ -39,6 +39,8 @@ import { PlaceBanner } from "./parts";
 import { GatheredHere } from "./GatheredHere";
 import { formatEta, xpRate } from "../../game/xpTracker";
 import { XpDrops } from "../skills/XpDrops";
+import { GazetteerStrip } from "./Gazetteer";
+import { gazetteerReady } from "../../game/gazetteers";
 import { artFor } from "../../data/artRegistry";
 import { CreatureArt, HuntStage } from "./HuntStage";
 import { HuntCompanionBlock, type HuntRef } from "./HuntCompanion";
@@ -359,6 +361,9 @@ export const HuntingGrounds: React.FC<{
                   Lv {first}–{last} · {open ? `${formatNum(zoneKills(game, zone))} slain` : lock}
                 </span>
               </span>
+              {open && gazetteerReady(game, zi) && (
+                <span className="gz-ready-dot h-2.5 w-2.5 shrink-0 rounded-full bg-gold" aria-label="A gazetteer chapter is ready to seal" />
+              )}
               {open && <FoldToggle open={expanded} />}
             </button>
             {writCost !== null && (
@@ -388,6 +393,7 @@ export const HuntingGrounds: React.FC<{
                 <div className="min-h-0 overflow-hidden">
                   <div className="pt-2">
                     <PlaceBanner src={artFor("zones", zone.id)} className="mb-2 h-[110px] w-full" />
+                    <GazetteerStrip game={game} zi={zi} onClaim={actions.claimGazetteer} />
                     <p className="mb-2 text-[12px] italic leading-relaxed text-ink-2">{zone.desc}</p>
                     <ul className="divide-y divide-[color:var(--hairline)]">
                       {zoneCreatures(zone).map((mon) => (

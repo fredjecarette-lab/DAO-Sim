@@ -2009,6 +2009,69 @@ img[data-dao-img="in"] {
   to { opacity: 1; }
 }
 
+/* Insight Lanterns (skills/Lanterns): the paper glows and its halo breathes like a flame; lighting one lifts it out of
+   the chosen skill's tile into the dark with a gold ring, while the tile warms. */
+.lantern-lit .lantern-halo { animation: lanternHalo 2.8s ease-in-out infinite; transform-origin: 24px 32px; }
+@keyframes lanternHalo {
+  0%, 100% { opacity: 0.14; transform: scale(0.94); }
+  35% { opacity: 0.26; transform: scale(1.04); }
+  60% { opacity: 0.18; transform: scale(0.98); }
+}
+.lantern-art { filter: drop-shadow(0 2px 3px rgba(40, 20, 6, 0.35)); }
+.lantern-tile { transition: box-shadow 400ms ease, border-color 400ms ease, background-color 400ms ease; }
+.lantern-tile-lit {
+  border-color: var(--gold);
+  background-color: color-mix(in srgb, var(--gold) 14%, var(--paper-4));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 45%, transparent), 0 0 18px color-mix(in srgb, var(--gold) 45%, transparent);
+}
+.lantern-rise { animation: lanternRise 1400ms cubic-bezier(0.25, 0.7, 0.3, 1) both; }
+@keyframes lanternRise {
+  0% { opacity: 0; transform: translate(-50%, 40px) scale(0.7); }
+  25% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  70% { opacity: 1; transform: translate(-50%, -26px) scale(1.05) rotate(-3deg); }
+  100% { opacity: 0; transform: translate(-50%, -54px) scale(0.9) rotate(2deg); }
+}
+
+/* Gazetteers (world/Gazetteer): the strip in a region's fold warms gold when a chapter waits for its seal; the three
+   chapter pips (sealed in vermilion, ready pulsing gold, open in a gold ring, closed in ink); on sealing the seal drops
+   onto the page and the lanterns float in one by one. */
+.gz-strip { background: color-mix(in srgb, var(--paper-2) 70%, transparent); transition: border-color 300ms ease; }
+.gz-strip-ready { animation: gzReady 2.4s ease-in-out infinite; }
+@keyframes gzReady {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--gold) 0%, transparent); }
+  50% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 28%, transparent), 0 0 14px color-mix(in srgb, var(--gold) 30%, transparent); }
+}
+.gz-pip-sealed { background: var(--vermilion, #a8322a); border-color: var(--vermilion, #a8322a); color: #fff2e6; }
+.gz-pip-ready { border-color: var(--gold); color: var(--gold); animation: gzPip 1.6s ease-in-out infinite; }
+.gz-pip-open { border-color: color-mix(in srgb, var(--gold) 70%, transparent); color: var(--gold); }
+.gz-pip-closed { border-color: color-mix(in srgb, var(--ink-3, #7a7468) 40%, transparent); color: var(--ink-3, #7a7468); opacity: 0.7; }
+@keyframes gzPip {
+  0%, 100% { transform: scale(1); background: transparent; }
+  50% { transform: scale(1.12); background: color-mix(in srgb, var(--gold) 22%, transparent); }
+}
+.gz-check-done { background: var(--jade); border-color: var(--jade); color: #eafaf2; }
+.gz-ready-dot { animation: gzDot 1.8s ease-in-out infinite; box-shadow: 0 0 6px var(--gold); }
+@keyframes gzDot {
+  0%, 100% { opacity: 0.55; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+.gz-seal-drop { animation: gzSealDrop 760ms cubic-bezier(0.3, 1.5, 0.5, 1) 120ms both; }
+@keyframes gzSealDrop {
+  0% { opacity: 0; transform: translateY(-36px) scale(1.5) rotate(-12deg); }
+  60% { opacity: 1; transform: translateY(2px) scale(0.94) rotate(3deg); }
+  100% { opacity: 1; transform: none; }
+}
+.gz-lantern-in { display: inline-block; animation: gzLantern 800ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+@keyframes gzLantern {
+  from { opacity: 0; transform: translateY(16px) scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Petitions (journal/Petitions): each a letter on warm paper; one you can grant glows like a gazetteer chapter. */
+.petition { background: linear-gradient(180deg, color-mix(in srgb, var(--paper-4) 80%, transparent), color-mix(in srgb, var(--paper-2) 70%, transparent)); }
+.petition-ready { animation: gzReady 2.4s ease-in-out infinite; }
+.petition-ask { border-left: 2px solid color-mix(in srgb, var(--gold) 45%, transparent); padding-left: 8px; }
+
 /* Failure that fades with level (data/skills/failure.ts): the odds on a recipe line in ember brown, and an order's
    tally in ash grey that pulses once as each failure lands. */
 .fail-line { color: #a0603c; }
@@ -2048,7 +2111,7 @@ img[data-dao-img="in"] {
 }
 .xp-eta { animation: xpPaceIn 420ms ease-out both; }
 @media (prefers-reduced-motion: reduce) {
-  .topbar-news, .topbar-news-seal, .topbar-news-title, .topbar-news-sheen, .topbar-news-glints i, .topbar-news-opens, .topbar-news-gift, .topbar-news-gift::after, .xp-pace, .xp-pace-dot, .xp-eta, .new-tag, .level-row-new, .xp-drop, .job-failed { animation-duration: 1ms; }
+  .topbar-news, .topbar-news-seal, .topbar-news-title, .topbar-news-sheen, .topbar-news-glints i, .topbar-news-opens, .topbar-news-gift, .topbar-news-gift::after, .xp-pace, .xp-pace-dot, .xp-eta, .new-tag, .level-row-new, .xp-drop, .job-failed, .lantern-lit .lantern-halo, .lantern-rise, .gz-strip-ready, .gz-pip-ready, .gz-ready-dot, .gz-seal-drop, .gz-lantern-in, .petition-ready { animation-duration: 1ms; }
   .topbar-news { animation: none; }
 }
 

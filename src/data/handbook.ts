@@ -463,7 +463,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "**Scribing**: talismans for duels, breakthroughs and seclusion.",
           "**Cooking**: dishes that heal during hunts and give buffs. Hunting needs food.",
           "**Body Tempering**: +0.6% Power and +1% health per level, shorter injuries, and free acupoints.",
-          "Each station has a queue (3 slots, more at building Lv 5 and 10) and makes batches; winning its minigame speeds the job up.",
+          "Each station has a queue (3 slots, more at building Lv 5 and 10) and makes batches: the Kitchen, Alchemy Hall, Talisman Workshop and Tempering take **All** your materials allow in one order (up to twelve hours of work), the Forge a batch that grows with its level, as every piece rolls its own rarity. Winning a station's minigame speeds the job up.",
         ],
       },
       {
@@ -495,7 +495,7 @@ export const HANDBOOK: HandbookChapter[] = [
         items: [
           "**Spirit Vein**: stones/s and +15% Qi per level; unlocks the Sect Spirit Vein spot and Qi arrays.",
           "**Herb Terrace**: faster crops, more double harvests, better soil.",
-          "**Alchemy Hall**, **Forge**, **Talisman Workshop**, **Spirit Kitchen**: faster jobs, bigger batches, more queue slots, rarer gear (Forge), material refunds (Workshop).",
+          "**Alchemy Hall**, **Forge**, **Talisman Workshop**, **Spirit Kitchen**: faster jobs, more queue slots, bigger Forge batches, rarer gear (Forge), material refunds (Workshop).",
           "**Archive Pavilion**: stronger meditation, studies, new techniques, and the sect’s records in its **Codex** tab: the Archive (lore), the Bestiary, your Collection of found items and the Gallery.",
           "**Training Grounds**: +45 Power per level, drills and tempering.",
           "**Inner Pavilion**: the companion Qi aura (it adds to the Taiyi method), +1 Affection per gift every three levels, and Pavilion Gatherings: 3 seats, one more every four levels (up to 5), and +4% to every bond a gathering builds per level.",

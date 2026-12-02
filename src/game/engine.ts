@@ -281,6 +281,10 @@ export function stepTravel(prev: GameState, now: number): GameState {
 // ---------------------------------------------------------------------------
 // Timed actions: results are applied when a job's timer runs out (also offline).
 // ---------------------------------------------------------------------------
+/** Rates for a batch being finished in one go (completeFinishedJobs): computed once per job, not once per unit, so a
+ *  big order caught up after time away doesn't stall (a 3,000-pill catch-up took 0.2 s). */
+let batchRates: ReturnType<typeof calculateEconomyRates> | null = null;
+
 export function finishJob(prev: GameState, job: TimedJob): GameState {
   const focusNote = job.focused ? " (Focused)" : "";
   // Phase 7 crafts (cooking, tempering, tools).
@@ -295,7 +299,7 @@ function finishClassicJob(prev: GameState, job: TimedJob, focusNote: string): Ga
     const def = PILLS.find((p) => p.key === job.targetId);
     if (!def) return prev;
     const type = def.key;
-    const rates = calculateEconomyRates(prev);
+    const rates = batchRates ?? calculateEconomyRates(prev);
     const bonusYield = Math.random() < rates.skillBonuses.bonusPillChance ? 1 : 0;
     const count = 1 + bonusYield;
     return {
@@ -316,7 +320,7 @@ function finishClassicJob(prev: GameState, job: TimedJob, focusNote: string): Ga
   if (job.station === "forge") {
     const recipe = FORGE_RECIPES.find((r) => r.id === job.targetId);
     if (!recipe) return prev;
-    const rates = calculateEconomyRates(prev);
+    const rates = batchRates ?? calculateEconomyRates(prev);
     const forgeLvl = prev.buildings.artifact_forge ?? 0;
     const skillLvl = getIdleSkillLevel(prev.skillXp.forging ?? 0);
     const rarity = rollGearRarity(
@@ -352,7 +356,7 @@ function finishClassicJob(prev: GameState, job: TimedJob, focusNote: string): Ga
     const recipe = SCROLL_RECIPES.find((r) => r.key === job.targetId);
     if (!recipe) return prev;
     const key = recipe.key;
-    const rates = calculateEconomyRates(prev);
+    const rates = batchRates ?? calculateEconomyRates(prev);
     // Workshop level: chance to get this talisman's materials back.
     const saveMats = Math.random() < (prev.buildings.talisman_pavilion ?? 0) * 0.05;
     const resources = { ...prev.resources };
@@ -388,7 +392,7 @@ function finishClassicJob(prev: GameState, job: TimedJob, focusNote: string): Ga
   if (job.station === "library") {
     const def = LIBRARY_STUDIES.find((d) => d.id === job.targetId);
     if (!def) return prev;
-    const rates = calculateEconomyRates(prev);
+    const rates = batchRates ?? calculateEconomyRates(prev);
     const r = def.reward;
     const techId = prev.activeTechniqueId;
     const skillXp = r.skillXp
@@ -487,7 +491,12 @@ export function completeFinishedJobs(prev: GameState, now: number): GameState {
   for (const job of progressed) {
     const due = job.endsAt <= now ? job.count ?? 1 : jobUnitsDue(job, now);
     const gearBefore = next.inventoryGear.length;
-    for (let i = job.unitsDone ?? 0; i < due; i += 1) next = finishJob(next, job);
+    batchRates = due - (job.unitsDone ?? 0) > 1 ? calculateEconomyRates(next) : null;
+    try {
+      for (let i = job.unitsDone ?? 0; i < due; i += 1) next = finishJob(next, job);
+    } finally {
+      batchRates = null;
+    }
     const gear = job.station === "forge" ? next.inventoryGear.slice(gearBefore).map((g) => ({ name: g.name, rarity: g.rarity })) : [];
     // Just finished (not a catch-up after time away): show the pieces arriving. Async, as this runs inside a
     // state updater.

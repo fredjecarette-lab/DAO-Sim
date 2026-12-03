@@ -66,7 +66,7 @@ export const VisitCard: React.FC<{
             {personalize(visit.thought)}
           </p>
         )}
-        <p className="text-[11px] text-ink-3">This stays in your history with {companion?.name}.</p>
+        <p className="text-[11px] text-ink-3">Kept in {companion?.name}’s history</p>
       </div>
     )}
   </ParchmentDialog>

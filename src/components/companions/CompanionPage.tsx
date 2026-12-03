@@ -353,10 +353,10 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
         <EmptyState
           glyph="緣"
           title="Waiting at your gate"
-          body={getArrivalScene(c, gameState) ?? `Complete the Gate questline to induct ${c.name} into Cloudpeak Sect.`}
+          body={getArrivalScene(c, gameState) ?? `Greet ${c.name} at the gate.`}
           action={
             <Button variant="primary" size="sm" onClick={() => p.onTab("quests")}>
-              Open quests
+              Story ›
             </Button>
           }
         />
@@ -371,12 +371,10 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
       <EmptyState
         glyph="緣"
         title="No bond yet"
-        body={`${c.name}'s bond stats appear once ${c.gender === "male" ? "he joins" : "she joins"} your sect or you open ${
-          c.gender === "male" ? "his" : "her"
-        } domain.`}
+        body={`Shown once ${c.gender === "male" ? "he joins" : "she joins"} or ${c.gender === "male" ? "his" : "her"} domain opens.`}
         action={
           <Button variant="ghost" size="sm" onClick={() => p.onTab("quests")}>
-            See quests
+            Story ›
           </Button>
         }
       />
@@ -406,9 +404,9 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
                 ))}
               </ul>
             ) : (
-              <p className="text-[12.5px] text-ink-3">{c.name} works any hall steadily, with no special gift for one.</p>
+              <p className="text-[12.5px] text-ink-3">No standout hall</p>
             )}
-            <p className="mt-2 text-[11px] leading-snug text-ink-3">S: born for it (+55% as Hall Master) · A: good at it (+25%). Assign {c.gender === "male" ? "him" : "her"} in the hall itself.</p>
+            <p className="mt-2 text-[11px] leading-snug text-ink-3">S +55% · A +25% as Hall Master</p>
           </Panel>
         );
       })()}
@@ -421,7 +419,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
         )}
         <div>
           <div className="mb-1.5 flex items-center justify-between gap-2 text-[11.5px]">
-            <span className="font-semibold text-jade">{c.gender === "male" ? "Honorable" : "Pure"}</span>
+            <span className="font-semibold text-jade">{c.gender === "male" ? "Honourable" : "Pure"}</span>
             <span className="tabular-nums text-ink-2">
               Alignment {c.corruption > 0 ? `+${c.corruption}` : c.corruption}
             </span>
@@ -454,7 +452,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
         <p className="mt-1.5 text-[12px] font-medium text-jade">{court.pacingHint}</p>
         <Collapse
           className="mt-1.5 border-t border-[color:var(--hairline)]"
-          title={<span className="text-[13px]">What each rank opens</span>}
+          title={<span className="text-[13px]">Rank perks</span>}
           meta={`${court.activePerks.filter((x) => x.unlocked).length}/${court.activePerks.length}`}
         >
         <ul className="divide-y divide-[color:var(--hairline)]">
@@ -522,7 +520,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
                   {" · "}
                 </>
               ) : null}
-              Learn {c.gender === "male" ? "his" : "her"} tastes by giving: each gift you try is remembered.
+              Give to learn {c.gender === "male" ? "his" : "her"} tastes
             </p>
             <Stagger className="grid grid-cols-4 gap-1.5">
               {COMPANION_GIFT_CATALOG.map((item) => {
@@ -546,7 +544,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
         )}
 
         <Panel>
-          <ScrollHeader title={`Tend ${c.gender === "male" ? "his" : "her"} cultivation`} />
+          <ScrollHeader title="Cultivation" />
           <div className="grid grid-cols-2 gap-2">
             <Button
               variant="jade"
@@ -613,7 +611,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
     // The chapters already lived, to replay (their scene is no longer copied into her chat).
     const lived =
       bondStage > 0 && p.onReplayTale ? (
-        <Collapse className="mt-2 border-t border-[color:var(--hairline)]" title={<span className="text-[13px]">Chapters so far</span>} meta={`${Math.min(bondStage, total)}`}>
+        <Collapse className="mt-2 border-t border-[color:var(--hairline)]" title={<span className="text-[13px]">Chapters</span>} meta={`${Math.min(bondStage, total)}`}>
           <ul className="divide-y divide-[color:var(--hairline)]">
             {bondDef.steps.slice(0, bondStage).map((st, i) => (
               <li key={st.id} className="flex items-center gap-2 py-1">
@@ -632,7 +630,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
         <Panel>
           <ScrollHeader title={bondDef.title} meta={`${total}/${total}`} />
           <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-jade">
-            <Check className="h-4 w-4" /> Personal saga complete
+            <Check className="h-4 w-4" /> Tale told
           </p>
           {lived}
         </Panel>
@@ -662,7 +660,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
         </div>
         {workshop && (
           <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
-            Hand it over here once you have it. The request is also posted in the Sect's {workshop}.
+            Also posted in the {workshop}
           </p>
         )}
         <p className="mt-2 text-[11.5px] font-medium tabular-nums text-jade">
@@ -717,7 +715,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
 
       {!c.recruited && !c.staysInDomain && arrivalInfo.arrived && currentRecruitStep && (
         <Panel animate>
-          <ScrollHeader title="Gate questline" meta={`Step ${recruitStepIdx + 1}/${recruitSteps.length}`} />
+          <ScrollHeader title="At the gate" meta={`Step ${recruitStepIdx + 1}/${recruitSteps.length}`} />
           <ol className="space-y-0">
             {recruitSteps.map((step, i) => {
               const state = i < recruitStepIdx ? "done" : i === recruitStepIdx ? "current" : "todo";
@@ -785,8 +783,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
           <ProgressBar value={questStage / 3} tone="violet" size="sm" label={`Stage ${questStage} of 3`} />
           {!domainOpen ? (
             <p className="mt-3 text-[12.5px] leading-relaxed text-ink-2">
-              Support or Dominate <strong className="text-ink">{homeRealm?.name}</strong> in Expeditions first to
-              unlock her 3-stage invitation questline.
+              Ally with or subdue <strong className="text-ink">{homeRealm?.name}</strong> first · Expeditions
             </p>
           ) : activeQuestStep ? (
             <>
@@ -811,7 +808,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
             </>
           ) : (
             <p className="mt-3 flex items-center gap-1.5 text-[12.5px] font-semibold text-jade">
-              <Check className="h-4 w-4" /> Questline complete · travel to {homeRealm?.name} and open “Her Court” to swear a pact
+              <Check className="h-4 w-4" /> Done · swear the pact at Her Court ({homeRealm?.name})
             </p>
           )}
         </Panel>
@@ -831,7 +828,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
 
       {!hasAnyQuest && (arrivalInfo.arrived || c.recruited || c.staysInDomain) && !(c.staysInDomain && questDef) && !bondQuestPanel && (
         <Panel>
-          <EmptyState glyph="閒" title="No open quests" body={`No open quests with ${c.name} right now.`} />
+          <EmptyState glyph="閒" title="Nothing open now" />
         </Panel>
       )}
       {/* Her story so far sits under the quests: the quest is what you act on. */}
@@ -860,14 +857,14 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
         {`${formatNum(Math.max(0, xpTo - xpNow))} hunting XP to Lv.${c.level + 1}`}
       </p>
       <ul className="mt-2 space-y-1 text-[12px] leading-snug text-ink-2">
-        <li><b className="text-ink">Hunt with {c.gender === "male" ? "him" : "her"}</b> in your party: XP from every kill.</li>
-        <li><b className="text-ink">Train</b> (Together tab): one level a day{trainedToday ? " (done today)" : ""}.</li>
-        <li><b className="text-ink">Expeditions</b>: a level for everyone who returns.</li>
-        <li><b className="text-ink">Martial Arena</b> sessions: one to three levels for pills and materials.</li>
-        <li><b className="text-ink">Companion Manual</b> (Talisman Workshop): one level each{manuals ? ` · you have ${manuals}` : ""}.</li>
+        <li><b className="text-ink">Hunt</b> in your party: XP per kill</li>
+        <li><b className="text-ink">Train</b> (Together): 1 level a day{trainedToday ? " · done today" : ""}</li>
+        <li><b className="text-ink">Expeditions</b>: 1 level on return</li>
+        <li><b className="text-ink">Martial Arena</b>: 1 to 3 levels for pills and materials</li>
+        <li><b className="text-ink">Companion Manual</b> (Talisman Workshop): 1 level each{manuals ? ` · ${manuals} owned` : ""}</li>
       </ul>
       <p className="mt-2 border-t border-[color:var(--hairline)] pt-2 text-[11px] leading-snug text-ink-3">
-        Each level: +28 Power, +14% to {c.gender === "male" ? "his" : "her"} Hall Master bonus (up to Lv.21) and faster overseeing (up to Lv.25).
+        Per level: +28 Power · +14% Hall Master bonus (to Lv.21) · faster overseeing (to Lv.25)
       </p>
     </Panel>
   );
@@ -879,7 +876,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
         title="Gear"
         meta={
           <span className="text-jade">
-            +{gearBonuses.power} Pwr{gearBonuses.favoredCount > 0 ? ` · ${gearBonuses.favoredCount} favored` : ""}
+            +{gearBonuses.power} Pwr{gearBonuses.favoredCount > 0 ? ` · ${gearBonuses.favoredCount} favoured` : ""}
           </span>
         }
       />
@@ -917,7 +914,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
                   artKey={item.recipeId}
                   bare
                   className="aspect-square w-full"
-                  marker={fav ? <Seal glyph="愛" tone="vermilion" size={18} label="Favored" /> : undefined}
+                  marker={fav ? <Seal glyph="愛" tone="vermilion" size={18} label="Favoured" /> : undefined}
                 />
               ) : (
                 <span className="grid aspect-square w-full place-items-center">
@@ -936,7 +933,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
           );
         })}
       </div>
-      <p className="mt-2.5 text-[11.5px] text-ink-3">Favored gear (愛) suits {c.name}: +15% bonus.</p>
+      <p className="mt-2.5 text-[11.5px] text-ink-3">Favoured (愛) +15%</p>
       {(() => {
         // What the weapon does in a duel (martialEngine.companionWeaponAttack): their blow is their level and this.
         const wUid = gearSlots.weapon;
@@ -944,15 +941,15 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
         const his = c.gender === "male" ? "his" : "her";
         const needs = w ? levelForTier(w.tier ?? 1) : 0;
         const line = !w
-          ? `In a duel ${c.name} fights bare-handed, at well under ${his} full strength: give ${c.gender === "male" ? "him" : "her"} a weapon of ${his} level.`
+          ? `Duels: bare-handed, well below full strength · needs a weapon of ${his} level`
           : needs > c.level
-          ? `${w.name} waits for Lv.${needs}; until then ${c.name} fights bare-handed in a duel.`
-          : `In a duel ${c.name} strikes with ${w.name}: +${gearFightStats(w).attack} Atk on ${his} blows.`;
+          ? `${w.name} needs Lv.${needs} · bare-handed in duels until then`
+          : `Duels: +${gearFightStats(w).attack} Atk with ${w.name}`;
         return <p className="mt-1 text-[11.5px] text-ink-3">{line}</p>;
       })()}
       {p.onAutoEquipCompanion && (
         <Button variant="gold" size="sm" block className="mt-2.5" onClick={() => p.onAutoEquipCompanion?.(c.id)}>
-          Auto-equip {c.gender === "male" ? "his" : "her"} best gear
+          Equip best gear
         </Button>
       )}
     </Panel>
@@ -977,7 +974,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
     <div className="space-y-4">
       {visits.length > 0 && (
         <Panel>
-          <ScrollHeader title={`When ${c.gender === "male" ? "he" : "she"} sought you out`} meta={`${visits.length} · ${(gameState.chatHistory[c.id] ?? []).length} messages`} />
+          <ScrollHeader title="Visits" meta={`${visits.length} · ${(gameState.chatHistory[c.id] ?? []).length} messages`} />
           <ul className="divide-y divide-[color:var(--hairline)]">
             {visits.map((v) => (
               <li key={v.at} className="py-2">
@@ -1006,12 +1003,12 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
             )}
             {c.backstory && <InfoRow label="Origin">{c.backstory}</InfoRow>}
             {c.favoriteThings && c.favoriteThings.length > 0 && (
-              <InfoRow label="Favorites" tone="text-jade">
+              <InfoRow label="Favourites" tone="text-jade">
                 {c.favoriteThings.join(" · ")}
               </InfoRow>
             )}
             {(tastes.loved.length > 0 || tastes.liked.length > 0) && (
-              <InfoRow label="Gifts you've learned" tone="text-vermilion">
+              <InfoRow label="Known gifts" tone="text-vermilion">
                 {[
                   ...tastes.loved.map((k) => `${COMPANION_GIFT_CATALOG.find((g) => g.key === k)?.shortName ?? k} (loved)`),
                   ...tastes.liked.map((k) => `${COMPANION_GIFT_CATALOG.find((g) => g.key === k)?.shortName ?? k} (liked)`),
@@ -1038,7 +1035,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
                   ))}
                   {unknownRelations > 0 && (
                     <li className="italic text-ink-3">
-                      {unknownRelations === 1 ? "One more tie" : `${unknownRelations} more ties`} to someone you have yet to meet.
+                      {unknownRelations === 1 ? "One more" : `${unknownRelations} more`}, not yet met
                     </li>
                   )}
                 </ul>
@@ -1069,9 +1066,9 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
   const toStory = () => p.onTab("quests");
   const nextWithHer: { text: string; cta: string; act: () => void } | null = (() => {
     if (canTalk && nextScene && isMilestoneMet(nextScene, c, gameState, alignment) && p.onTriggerMilestone)
-      return { text: `${nextScene.title}: a bond scene is ready`, cta: "Share it", act: () => p.onTriggerMilestone?.(c.id, nextScene) };
+      return { text: `Bond scene: ${nextScene.title}`, cta: "Share it", act: () => p.onTriggerMilestone?.(c.id, nextScene) };
     if (!c.recruited && !c.staysInDomain && arrivalInfo.arrived && currentRecruitStep && canAdvanceRecruit)
-      return { text: `Gate questline: ${currentRecruitStep.title}`, cta: "Go on", act: toStory };
+      return { text: `At the gate: ${currentRecruitStep.title}`, cta: "Go on", act: toStory };
     if (c.staysInDomain && questDef && domainOpen && activeQuestStep && canAffordQuest)
       return { text: `${questDef.title}: ${activeQuestStep.title}`, cta: "Go on", act: toStory };
     // A realm sovereign: her pact or wedding is ready at her court, or her dream needs you there in person.
@@ -1086,8 +1083,8 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
         gameState.stones >= r.stones &&
         Object.entries(r.resources ?? {}).every(([k, n]) => ((gameState.resources as Record<string, number>)[k] ?? 0) >= (n ?? 0)) &&
         Object.entries(r.pills ?? {}).every(([k, n]) => ((gameState.pills as Record<string, number>)[k] ?? 0) >= (n ?? 0));
-      if (stage === "sworn" && ready(court.pact.req)) return { text: `${court.courtName}: the pact can be sworn`, cta: "Her court", act: goCourt };
-      if (stage === "pact" && ready(court.wedding.req, WEDDING_BOND_SCENES)) return { text: `${court.courtName}: the wedding is ready`, cta: "Her court", act: goCourt };
+      if (stage === "sworn" && ready(court.pact.req)) return { text: `${court.courtName}: pact ready`, cta: "Her court", act: goCourt };
+      if (stage === "pact" && ready(court.wedding.req, WEDDING_BOND_SCENES)) return { text: `${court.courtName}: wedding ready`, cta: "Her court", act: goCourt };
       if (dreamP.told && !dreamP.done && c.recruited) {
         const n = dreamNeed(gameState, c.id, dreamP.step);
         const step = getDream(c.id)?.steps[dreamP.step];
@@ -1098,7 +1095,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
     if (dreamActionable) {
       const d = getDream(c.id);
       return {
-        text: dreamP.told ? `${d?.title ?? "Her dream"}: the next chapter can begin` : `${c.name} has something to tell you`,
+        text: dreamP.told ? `${d?.title ?? "Her dream"}: next chapter` : `${c.name} has something to tell you`,
         cta: dreamP.told ? "Help her" : "Listen",
         act: toStory,
       };
@@ -1144,10 +1141,10 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
                   aria-label={pinned ? "In your Inner Circle (tap to unpin)" : "Pin to your Inner Circle"}
                   title={
                     pinned
-                      ? "In your Inner Circle: first to seek you out, write to you and raise a badge"
+                      ? "Inner Circle · seeks you out and writes first"
                       : circleFull
-                      ? `Your Inner Circle is full (${INNER_CIRCLE_MAX})`
-                      : "Pin to your Inner Circle (up to 5)"
+                      ? `Inner Circle full (${INNER_CIRCLE_MAX})`
+                      : `Pin to Inner Circle (up to ${INNER_CIRCLE_MAX})`
                   }
                   className={cx(
                     "pressable -mt-1 grid h-9 w-9 shrink-0 place-items-center rounded-full disabled:opacity-40",
@@ -1163,7 +1160,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
                   onClick={() => p.onToggleFavoriteCompanion?.(c.id)}
                   aria-pressed={isFavorite}
                   aria-label={isFavorite ? "Your crowned favourite (tap to uncrown)" : "Crown as your favourite"}
-                  title="Crown as your First Favourite Consort (+16% Passive Qi, +85 Power, +0.8 Stones/s)"
+                  title="Crown as favourite · +16% Qi · +85 Power · +0.8 Stones/s"
                   className={cx(
                     "pressable -mt-1 grid h-9 w-9 shrink-0 place-items-center rounded-full",
                     isFavorite ? "bg-gold/20 text-[#8a6418]" : "text-ink-3 hover:bg-paper-4"
@@ -1270,14 +1267,14 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
         open={gearSlot !== null}
         onClose={() => setGearSlot(null)}
         title={gearSlot ? `${COMP_SLOT_LABEL[gearSlot]} for ${c.name}` : ""}
-        subtitle="Favored gear (愛) gives +15%"
+        subtitle="Favoured (愛) +15%"
       >
         {gearSlot &&
           (gearCandidates.length === 0 ? (
             <EmptyState
               glyph="鍛"
               title={`No ${(COMP_SLOT_LABEL[gearSlot] ?? "gear").toLowerCase()} yet`}
-              body="Forge gear at the Artifact Forge or win it in the Secret Groves."
+              body="From the Artifact Forge or the Secret Groves"
             />
           ) : (
             <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
@@ -1293,7 +1290,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
                       artKey={g.recipeId}
                       size={44}
                       rarity={g.rarity}
-                      marker={fav ? <Seal glyph="愛" tone="vermilion" size={16} label="Favored" /> : undefined}
+                      marker={fav ? <Seal glyph="愛" tone="vermilion" size={16} label="Favoured" /> : undefined}
                     />
                     <div className="min-w-0 flex-1">
                       <div className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">
@@ -1369,8 +1366,7 @@ const MendBanner: React.FC<{ c: Companion; day: number; onMend: (optionIndex: nu
       {!ready && (
         <>
           <p className="mt-2 text-[11.5px] leading-snug text-ink-3">
-            New conversations wait until you make it right. Show {her} you care, a little every day: gifts (one {c.gender === "male" ? "he" : "she"} loves counts more),
-            a talk, an evening at the Pavilion.
+            New talks wait until mended · a loved gift counts more · gatherings at the Pavilion
           </p>
           <div className="mt-1.5 flex flex-wrap gap-1.5">
             {checks.map((ch) => (
@@ -1393,7 +1389,7 @@ const MendBanner: React.FC<{ c: Companion; day: number; onMend: (optionIndex: nu
       >
         {ready ? "Make amends" : "Keep showing up for " + her}
       </Button>
-      <Sheet open={open} onClose={close} title={`Making amends with ${c.name}`}>
+      <Sheet open={open} onClose={close} title="Making amends">
         <div className="space-y-4">
           <Prose text={scene.opening} />
           {reply ? (

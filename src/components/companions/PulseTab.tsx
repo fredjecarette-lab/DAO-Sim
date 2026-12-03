@@ -75,15 +75,15 @@ export const PulseTab: React.FC<PulseTabProps> = ({ gameState, events, pairs, co
         {quiet && (
           <p className="mb-3 rounded-md bg-paper-4 px-3 py-2.5 text-[12.5px] leading-relaxed text-ink-3">
             {quiet === "waiting"
-              ? "Several scenes are already waiting for you below. Answer one, and the courtyard will move on."
-              : "Everyone is busy with their own lives right now. Come back later; new moments come with new days, new companions and closer bonds."}
+              ? "Answer a waiting scene first."
+              : "All quiet for now. New days and closer bonds bring more."}
           </p>
         )}
         {events.length === 0 ? (
           <EmptyState
             glyph="靜"
             title="The courtyard is quiet"
-            body="Recruit companions, then tap Observe to see them mingle, spar and scheme on their own."
+            body="Recruit companions, then Observe."
           />
         ) : (
           <>
@@ -95,7 +95,7 @@ export const PulseTab: React.FC<PulseTabProps> = ({ gameState, events, pairs, co
                 ))}
               </div>
             ) : (
-              <p className="text-[12.5px] leading-relaxed text-ink-3">Nothing waiting. Tap Observe to look around the courtyard.</p>
+              <p className="text-[12.5px] leading-relaxed text-ink-3">Nothing waiting.</p>
             )}
             {events.some((e) => e.resolved && !justAnswered.includes(e.id)) && (
               <div className="mt-3 border-t border-[color:var(--hairline)] pt-2">
@@ -120,7 +120,7 @@ export const PulseTab: React.FC<PulseTabProps> = ({ gameState, events, pairs, co
         <ScrollHeader title="Court bonds" meta={pairs.length || undefined} />
         {pairs.length === 0 ? (
           <p className="text-[12.5px] text-ink-3">
-            Sisterhoods and rivalries form as more ladies join your Inner Court.
+            None yet. They form as more ladies join.
           </p>
         ) : (
           <ul className="divide-y divide-[color:var(--hairline)]">
@@ -144,7 +144,7 @@ export const PulseTab: React.FC<PulseTabProps> = ({ gameState, events, pairs, co
         <Collapse title="Story flags" meta={gameState.storyFlags.length}>
           {gameState.storyFlags.length === 0 ? (
             <p className="text-[12.5px] leading-relaxed text-ink-3">
-              No major story flags yet. Choices in encounters, conquests and companion chambers are recorded here.
+              None yet.
             </p>
           ) : (
             <ul className="divide-y divide-[color:var(--hairline)]">

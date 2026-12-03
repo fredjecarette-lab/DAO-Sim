@@ -51,8 +51,8 @@ export function householdSummary(game: GameState): { text: string; waiting: bool
     ? `${principal.name} presides`
     : h.wedding
     ? weddingDay
-      ? "The wedding day has come"
-      : "A wedding is coming"
+      ? "Wedding day"
+      : "Wedding soon"
     : eligible.length > 0
     ? `${eligible.length} may be asked to wed`
     : "";
@@ -95,7 +95,7 @@ export const HouseholdPanel: React.FC<{
     </li>
   );
 
-  const title = "The Sovereign’s household";
+  const title = "Household";
   const meta = principal ? `${1 + consorts.length + realmBrides.length} wed` : undefined;
   // Before anyone is wed and while someone can be asked, the chips below say it all: the long explanation
   // folds into one line (the roster read as two stacked panels; playtest).
@@ -122,7 +122,7 @@ export const HouseholdPanel: React.FC<{
           {consorts.map((c) => row(c, `Imperial Concubine · +${Math.round(HOUSEHOLD_TUNING.consortQi * 100)}% Qi`))}
           {realmBrides.map((c) => row(c, "Wed in her own realm"))}
           </ul>
-          <p className="mt-2 text-[11px] font-semibold uppercase tracking-wide text-ink-3">Relive a wedding</p>
+          <p className="mt-2 text-[11px] font-semibold uppercase tracking-wide text-ink-3">Weddings</p>
           <div className="mt-1 flex flex-wrap gap-1.5">
             <Button
               variant="quiet"
@@ -140,11 +140,10 @@ export const HouseholdPanel: React.FC<{
         </>
       ) : bride ? (
         <div className="rounded-md bg-paper-4 p-3">
-          <div className="text-[11px] font-bold uppercase tracking-[0.1em] text-vermilion">A wedding is coming</div>
+          <div className="text-[11px] font-bold uppercase tracking-[0.1em] text-vermilion">Wedding</div>
           <div className="mt-0.5 font-heading text-[15px] font-bold text-ink">{bride.name}</div>
           {h.wedding?.step === "proposed" ? (
             <>
-              <p className="mt-1 text-[12.5px] text-ink-2">Prepare the wedding: red silk, lotus for the altar, incense for the hall.</p>
               <div className="mt-2 flex flex-wrap gap-1">
                 <ReqChip label={`${formatNum(cost.stones)} Stones`} met={game.stones >= cost.stones} />
                 <ReqChip label={`${cost.lotus} Jade Lotus`} met={(game.herbs.lotus ?? 0) >= cost.lotus} />
@@ -166,25 +165,23 @@ export const HouseholdPanel: React.FC<{
             </Button>
           ) : (
             <p className="mt-1 text-[12.5px] text-ink-2">
-              Cloudpeak is making ready: red silk on every gate. The day comes in about{" "}
-              {Math.max(1, Math.ceil(((h.wedding?.readyAt ?? 0) - Date.now()) / 3600_000))} h.
+              The day comes in {Math.max(1, Math.ceil(((h.wedding?.readyAt ?? 0) - Date.now()) / 3600_000))} h
             </p>
           )}
         </div>
       ) : askable ? null : (
         <p className="text-[12.5px] leading-relaxed text-ink-2">
-          A woman who has shared all five bond scenes with you may be asked to be your <b>Principal Consort</b>: the first
-          wife, who presides over your household.
+          <b>Principal Consort</b> (first wife) · a woman with all 5 bond scenes
         </p>
       )}
 
       {!h.wedding && eligible.length > 0 && (
         <div className={cx(!askable && "mt-3 border-t border-[color:var(--hairline)] pt-2.5")}>
           <div className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-gold">
-            {principal ? "Take as an Imperial Concubine" : "Ask to be your Principal Consort"}
+            {principal ? "Take as concubine" : "Ask to wed"}
           </div>
           {askable && (
-            <p className="-mt-1 mb-1.5 text-[11.5px] leading-snug text-ink-3">The first wife, who presides over your household (all five bond scenes shared).</p>
+            <p className="-mt-1 mb-1.5 text-[11.5px] leading-snug text-ink-3">Principal Consort: first wife, head of the household · all 5 bond scenes</p>
           )}
           <div className="flex flex-wrap gap-1.5">
             {eligible.map((c) => (
@@ -205,7 +202,7 @@ export const HouseholdPanel: React.FC<{
       {moment && (
         <div className="mt-3 border-t border-[color:var(--hairline)] pt-2.5">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-jade">Today in the household</span>
+            <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-jade">Today</span>
             {!momentSeenToday(game) && (
               <Button variant="quiet" size="sm" onClick={() => { onSeeMoment(); setScene({ kind: "moment", text: moment.text, c: moment.principal }); }}>
                 Look in
@@ -320,7 +317,7 @@ const HouseholdScene: React.FC<{
         )}
         <Prose text={personalize(lines.consortVow)} />
         {reaction === "object" && (
-          <p className="text-[12px] text-vermilion">Taking her now costs {principal?.name}'s goodwill and stirs her jealousy.</p>
+          <p className="text-[12px] text-vermilion">Costs {principal?.name}’s goodwill · stirs her jealousy</p>
         )}
       </div>
     );

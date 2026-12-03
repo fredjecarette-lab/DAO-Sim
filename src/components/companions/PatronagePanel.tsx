@@ -17,7 +17,6 @@ export const PatronagePanel: React.FC<{ c: Companion; game: GameState; onFund: (
   const tier = patronageTier(game, c.id);
   const cost = nextPatronageCost(game, c.id);
   const eligible = canSponsor(c);
-  const her = c.gender === "male" ? "his" : "her";
   const fund = () => {
     setScene(tier);
     onFund(c.id);
@@ -64,8 +63,7 @@ export const PatronagePanel: React.FC<{ c: Companion; game: GameState; onFund: (
           </Button>
           {!eligible && (
             <p className="mt-1.5 text-[11.5px] text-ink-3">
-              {c.name} will share {her} plans once you're closer ({PATRONAGE_RULES.minAffection}{" "}
-              {c.gender === "male" ? "Brotherhood" : "Affection"}).
+              Needs {PATRONAGE_RULES.minAffection} {c.gender === "male" ? "Brotherhood" : "Affection"}
             </p>
           )}
         </>
@@ -75,7 +73,7 @@ export const PatronagePanel: React.FC<{ c: Companion; game: GameState; onFund: (
         <WeddingFrame c={c} stage="proposal" art={c.portraitUrl} glyph="業" title={v.tiers[scene].title} onClose={() => setScene(null)}>
           <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.1em] text-gold">{v.name}</p>
           <Prose text={v.tiers[scene].scene} />
-          <p className="mt-3 text-[12px] font-semibold text-jade">{v.tiers[scene].effectText} · for the rest of this life</p>
+          <p className="mt-3 text-[12px] font-semibold text-jade">{v.tiers[scene].effectText} · this life</p>
         </WeddingFrame>
       )}
     </Panel>

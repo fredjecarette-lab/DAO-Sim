@@ -21,6 +21,8 @@ import { huntPerks } from "../data/martial/huntCompanions";
 import { gazetteerHuntXp, gazetteerSpoils } from "./gazetteerPerks";
 import { stanceArtTotals } from "../data/martial/stanceArts";
 import type { Companion } from "../types/game";
+import { TROPHIES, TROPHY_DUPLICATE_KILLS, trophyChance } from "../data/collection";
+import { getCollection, recordFinds } from "./collectionLog";
 
 // ----------------------------------------------------------------------------- state
 
@@ -544,6 +546,9 @@ export interface HuntStepReport {
   xp: number;
   drops: Partial<Record<ResourceKey, number>>;
   gear: string[];
+  /** Keepsakes the creature yielded (Collection Log), and whether the first was new to the log. */
+  trophies?: number;
+  newTrophy?: boolean;
 }
 
 /** Advance the hunt in the activity slot by `elapsedMs` (live ticks and offline catch-up). */
@@ -583,6 +588,8 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
   const gearChance = monster.rank === 9 ? T.eliteGearChance : T.gearChance;
   const newGear = [] as GameState["inventoryGear"];
   let retreated = false;
+  const keepsake = trophyChance(monster.rank);
+  let trophies = 0;
 
   // A cycle is the fight, then the walk to the next creature. The kill (and its spoils) counts the moment
   // the fight ends; the walk follows as negative progress ([-respawnMs, 0) while walking).
@@ -610,6 +617,8 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
         report.drops[k] = (report.drops[k] ?? 0) + qty;
       }
     }
+    // Now and then the creature's keepsake (the Collection Log).
+    if (Math.random() < keepsake) trophies += 1;
     if (newGear.length < 8 && Math.random() < gearChance) {
       const rec = gearDropRecipe(zi);
       if (rec) {
@@ -626,6 +635,14 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
     }
   }
   report.stones += Math.round(stonesPerKill * report.kills);
+  // A keepsake already in the log goes to the Treasure Pavilion for stones.
+  const trophyId = `trophy:${monster.id}`;
+  const trophyIsNew = trophies > 0 && !(getCollection(prev).got[trophyId] > 0);
+  if (trophies > 0) {
+    report.trophies = trophies;
+    report.newTrophy = trophyIsNew;
+    report.stones += Math.round(stonesPerKill * TROPHY_DUPLICATE_KILLS * (trophies - (trophyIsNew ? 1 : 0)));
+  }
   const killXp = ms.xp * fp.xpFade * (1 + p.xpBonus + (p.zoneBonus[zi]?.xp ?? 0));
   report.xp = Math.round(killXp * report.kills);
 
@@ -667,7 +684,7 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
       kills: report.kills > 0 ? { ...m0.kills, [monster.id]: kills0 + report.kills } : m0.kills,
       lastSpoils:
         report.kills > 0
-          ? { at: now, monsterId: monster.id, kills: report.kills, stones: report.stones, drops: report.drops }
+          ? { at: now, monsterId: monster.id, kills: report.kills, stones: report.stones, drops: report.drops, ...(trophies ? { trophy: trophyIsNew ? "new" as const : "again" as const } : {}) }
           : m0.lastSpoils,
       totals: {
         kills: m0.totals.kills + report.kills,
@@ -681,6 +698,14 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
   if (retreated)
     state = { ...state, log: logLine(state, `Fell back from ${monster.name} in ${zone.name}: out of food. Cook more, or hunt something easier.`) };
   if (newGear.length > 0) state = { ...state, log: logLine(state, `Hunting spoils: ${report.gear.join(", ")}.`) };
+  if (trophies > 0) {
+    const name = TROPHIES[monster.id]?.name ?? `${monster.name}’s keepsake`;
+    state = recordFinds(state, Array(trophies).fill(trophyId), now, { companionId: p.companionId ?? undefined, creature: monster.name }).state;
+    state = {
+      ...state,
+      log: logLine(state, trophyIsNew ? `${monster.name} yielded the ${name}. A new page fills in the Collection Log.` : `${monster.name} yielded the ${name} again; the Treasure Pavilion bought it.`),
+    };
+  }
   if (report.xp > 0) {
     // Your hunting companion (and your party) fight beside you and grow from it.
     const share = Math.round(report.xp * T.companionXpShare);

@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import { LOG_SLOT_BY_ID, TROPHIES } from "../../data/collection";
+import { LogSlotArt } from "../collection/CollectionLog";
 import { SpoilChips, SpoilsCard } from "./SpoilsCard";
 import { CAMPAIGN_FAITH } from "../../data/campaignFaith";
 import type { CombatState, Companion, RealmTarget, ScrollKey, SecretGroveDef } from "../../types/game";
@@ -333,6 +335,15 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
                 resources={spoils.resources}
                 gear={spoils.gear ? { name: spoils.gear.recipe.name, rarity: spoils.gear.rarity, slot: spoils.gear.recipe.slot, artKey: spoils.gear.recipe.id } : null}
               />
+            )}
+            {spoils?.trophy && LOG_SLOT_BY_ID.get(`trophy:${spoils.trophy}`) && (
+              <div className="flex items-center gap-2.5 rounded-lg border border-gold/50 px-2.5 py-2 text-left">
+                <LogSlotArt slot={LOG_SLOT_BY_ID.get(`trophy:${spoils.trophy}`)!} found size={44} />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[13px] font-bold text-gold">{TROPHIES[spoils.trophy]?.name}</span>
+                  <span className="block text-[11px] text-ink-3">Collection Log</span>
+                </span>
+              </div>
             )}
             {repeatable && (
               <label className="flex min-h-[44px] items-center justify-between gap-3 border-t border-[color:var(--hairline)] pt-2 text-[12.5px] text-ink-2">

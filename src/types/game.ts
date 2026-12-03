@@ -1459,6 +1459,8 @@ export interface GameState {
   lastReactions?: { flag: string; at: number; reactions: { companionId: string; affection: number; line: string; strain?: boolean }[] } | null;
   /** Phase 9: the Martial Path (hunting grounds, bestiary, loadouts). */
   martial?: import("./martial").MartialState;
+  /** The Collection Log (game/collectionLog.ts). Optional: older saves start with an empty log. */
+  collection?: import("../game/collectionLog").CollectionState;
   /** Domain courts you have visited / sworn / married into (realm id → progress). */
   domainCourts?: Record<string, DomainCourtProgress>;
   /** Gate visitors who have arrived (companion id → time). Visitors trickle in one at a time. */

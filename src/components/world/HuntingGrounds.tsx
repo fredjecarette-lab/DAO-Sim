@@ -1,6 +1,8 @@
 // World › Hunt: the hunting grounds (Martial Path). Your hunting stats, style and food on top,
 // the hunt running in your activity slot, then the fourteen zones with their creatures.
 
+import { TROPHIES } from "../../data/collection";
+import { CollectionLogRow } from "../collection/CollectionLog";
 import { scrollToWork } from "../../utils/scrollToWork";
 import { dishHeal } from "../../game/combatMath";
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -319,6 +321,7 @@ export const HuntingGrounds: React.FC<{
             <HuntCompanionBlock game={game} refHunt={refHunt} onPick={actions.setCompanion} />
           </div>
         )}
+        <CollectionLogRow game={game} className="mt-2.5" />
       </Panel>
 
       {/* ------------------------------------------------ the hunt in progress */}
@@ -452,14 +455,18 @@ const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfil
   }, [prof.style]);
   // Each kill's spoils pop out of the fallen creature, each as its own illustration, and fly into the loot feed.
   const lastSpoilsAt = useRef(m.lastSpoils?.at ?? 0);
+  // A keepsake (Collection Log): the scene flashes gold, like a rare find should.
+  const [goldAt, setGoldAt] = useState(0);
   useEffect(() => {
     const sp = m.lastSpoils;
     if (!sp || sp.at <= lastSpoilsAt.current) return;
     lastSpoilsAt.current = sp.at;
     if (Date.now() - sp.at > 4000 || windowOpen()) return; // offline catch-up, or a window over the scene: no fireworks
+    if (sp.trophy) setGoldAt(sp.at);
     const items = (Object.entries(sp.drops) as [ResourceKey, number][])
       .filter(([, q]) => q > 0)
       .map(([k, q]) => ({ src: resolveItemArt("resource", k).src ?? undefined, name: RESOURCES[k]?.name ?? k, qty: q }));
+    if (sp.trophy) items.unshift({ src: artFor("trophies", sp.monsterId, true) ?? artFor("creatures", sp.monsterId, true), name: TROPHIES[sp.monsterId]?.name ?? "Keepsake", qty: 1 });
     const r = stageRef.current?.getBoundingClientRect();
     if (items.length && r) emitItemBurst(items, { x: r.left + r.width * 0.76, y: r.top + r.height * 0.6 });
   }, [m.lastSpoils]);
@@ -508,6 +515,7 @@ const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfil
         </Button>
       </div>
       <div ref={stageRef} className="relative">
+        {goldAt > 0 && <span key={goldAt} className="hunt-gold-flash pointer-events-none absolute inset-0 z-[7] mt-2.5 rounded-lg" aria-hidden="true" />}
         <HuntStage
           className="mt-2.5"
           monster={mon}

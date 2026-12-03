@@ -4,6 +4,8 @@ import { spawnSync } from "node:child_process";
 //
 //   npm test        (or: npx tsx scripts/test-engine.ts)
 
+import { LOG_SLOTS, TROPHIES } from "../src/data/collection";
+import { collectionProgress, markFindsShown, recordFinds, syncCollection, unshownFinds } from "../src/game/collectionLog";
 import { formatNum } from "../src/utils/formatNum";
 import { canWear, grantCombatXp, setCombatStance, huntProfile, fightPreview, idleEndurance, monsterStats, setHuntCompanion } from "../src/game/martialEngine";
 import { dishHeal, duelFoe, typicalHp } from "../src/game/combatMath";
@@ -490,6 +492,38 @@ test("skilling outfits turn up while you work and add experience", () => {
   const saved = normalizeState(JSON.parse(JSON.stringify({ ...full, lanterns: { insight: 2 }, gazetteers: { bamboo_hollows: 1 }, petitionsDone: ["x"] })));
   assert.equal(outfitOwned(saved, "cooking").length, 4, "outfits lost on load");
   assert.ok(saved.lanterns?.insight === 2 && saved.gazetteers?.bamboo_hollows === 1 && saved.petitionsDone?.[0] === "x", "lanterns, gazetteers or petitions lost on load");
+});
+
+test("the Collection Log: keepsakes from the hunt, gear from the bag, ranks and the rare-find card", () => {
+  const base = normalizeState(JSON.parse(JSON.stringify(defaultState())));
+  for (const z of ZONES) for (const mon of [...z.monsters, z.elite, z.boss]) assert.ok(TROPHIES[mon.id], `no keepsake for ${mon.id}`);
+  assert.equal(new Set(LOG_SLOTS.map((s) => s.id)).size, LOG_SLOTS.length, "two log slots share an id");
+  assert.ok(LOG_SLOTS.length > 350, `only ${LOG_SLOTS.length} slots`);
+  // A lucky hunt (every roll succeeds): the first keepsake fills its slot and goes on the card; the rest sell for stones.
+  const z0 = ZONES[0];
+  const hunting = startHunt({ ...base, tutorial: { ...base.tutorial, status: "done" } } as typeof base, z0.id, z0.monsters[0].id);
+  assert.ok(hunting, "could not start a hunt in the first ground");
+  const real = Math.random;
+  Math.random = () => 0;
+  const { state: after, report } = stepHunt(hunting!, 120_000);
+  Math.random = real;
+  assert.ok(report.kills >= 2, `only ${report.kills} kills`);
+  const slot = `trophy:${z0.monsters[0].id}`;
+  assert.equal(after.collection?.got[slot], report.kills, "every lucky kill should count a keepsake");
+  assert.equal(unshownFinds(after).length, 1, "only the first keepsake is news");
+  assert.equal(after.martial?.lastSpoils?.trophy, "new");
+  const again = recordFinds(markFindsShown(after), [slot], Date.now()).state;
+  assert.equal(unshownFinds(again).length, 0, "a repeat keepsake made news");
+  // Gear of a line counts the moment it is in the bag.
+  const piece = GEAR_LINE_RECIPES[0];
+  const bagged = syncCollection({ ...base, inventoryGear: [createGearInstance(piece, "Common"), ...base.inventoryGear] } as typeof base);
+  assert.equal(bagged.collection?.got[`gear:${piece.id}`], 1, "a line piece in the bag did not fill its slot");
+  assert.equal(syncCollection(bagged), bagged, "syncing twice made a new state");
+  // Ten slots: the first collector's rank, and its bonus reaches the life bonuses.
+  const ten = { ...base, collection: { got: Object.fromEntries(LOG_SLOTS.filter((s) => s.kind === "trophy").slice(0, 10).map((s) => [s.id, 1])) } } as typeof base;
+  assert.equal(collectionProgress(ten).rank?.at, 10);
+  assert.ok(collectLifeBonuses(ten).skillXp - collectLifeBonuses(base).skillXp > 0.009, "the collector's rank gave no skill XP");
+  assert.equal(normalizeState(JSON.parse(JSON.stringify(ten))).collection?.got[LOG_SLOTS[0].id], 1, "the log was lost on load");
 });
 
 test("stances: Might and Vitality carry over from older saves, and a stance steers the XP", () => {

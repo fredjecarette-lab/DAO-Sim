@@ -1,5 +1,5 @@
 // Skilling outfits (RuneScape's angler or prospector kit, owner Dec 2026): each of ten crafts has a garb of four pieces,
-// found now and then while you work that craft (about one piece per ninety minutes of it). Every piece you own gives
+// found now and then while you work that craft (about one piece per four hours of fitting work). Every piece you own gives
 // +1% experience in its craft, and the whole garb another +2%. Owned pieces count at once; nothing to put on.
 // Pictures: src/art/gemini/outfits/<skill>_<piece>.webp (docs/gemini-content/OUTFITS_BRIEF.md); a seal stands in.
 import type { GameState, IdleSkillId } from "../../types/game";
@@ -33,8 +33,10 @@ export const OUTFITS: OutfitDef[] = [
 export const OUTFIT_BY_SKILL = new Map(OUTFITS.map((o) => [o.skill, o]));
 export const OUTFIT_PIECE_XP = 0.01;
 export const OUTFIT_SET_XP = 0.02;
-/** Chance per second of the craft's work that a missing piece turns up (about one every ninety minutes). */
-export const OUTFIT_CHANCE_PER_SECOND = 1 / 5400;
+/** Chance per second of the craft's work that a missing piece turns up: about one per four hours of fitting work
+ *  (it was one per ninety minutes, and one night's bulk order of Lv.1 minnows found the whole garb: playtest). Outgrown
+ *  work finds less, by the same share as its experience (skillsEngine.rollOutfit). */
+export const OUTFIT_CHANCE_PER_SECOND = 1 / 14400;
 
 /** The pieces of a craft's garb you own. */
 export const outfitOwned = (state: GameState, skill: IdleSkillId): OutfitPiece[] =>

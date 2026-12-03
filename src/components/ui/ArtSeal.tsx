@@ -9,7 +9,7 @@ import { cx } from "./cx";
  * A "muted" tone (locked) shows the art greyed out.
  */
 export const ArtSeal: React.FC<SealProps & { category: string; id: string }> = ({ category, id, ...seal }) => {
-  const src = artFor(category, id);
+  const src = artFor(category, id, (seal.size ?? 28) <= 64);
   if (!src) return <Seal {...seal} />;
   const size = seal.size ?? 28;
   return (

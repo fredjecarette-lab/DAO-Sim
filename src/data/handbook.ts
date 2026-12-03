@@ -434,7 +434,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "**Insight Lanterns**: light one from your Bag and choose a skill: an Insight Lantern gives a tenth of the experience to that skill's next level, a Great one a third, so they are worth as much late as early. They come from petitions and gazetteers.",
           "**Petitions** (Journal › Mandates): letters from the people of each region you have opened, asking for what only a skilled hand can make or fetch. Each needs some skill levels and some goods; grant it for Insight Lanterns and stones. A region's second letter comes once you grant its first.",
           "**Gazetteers** (on each hunting ground, and on each region of the gathering skills' pages): three chapters per region, Novice, Adept and Master, written from what you do there (its creatures slain, its spots mastered, its gear worn, its guardian beaten, its talisman written). Seal a chapter for lanterns and a lasting perk in that region: faster gathering, then more hunting experience, then rarer finds and richer spoils.",
-          "**Skilling outfits**: ten crafts each have a garb of four pieces (the Mist Angler's, the Palace Cook's…), which turn up now and then while you work that craft (about one an hour and a half of work). Each piece you own gives +1% experience in its craft, the whole garb +2% more; they count at once. See them beside the skill bar in the craft's hall (tap for the garb and its mastery perks) and on its record in Character › Life.",
+          "**Skilling outfits**: ten crafts each have a garb of four pieces (the Mist Angler's, the Palace Cook's…), which turn up now and then while you work that craft (about one per four hours of work at your level; outgrown work finds them more rarely). Each piece you own gives +1% experience in its craft, the whole garb +2% more; they count at once. See them beside the skill bar in the craft's hall (tap for the garb and its mastery perks) and on its record in Character › Life.",
         ],
       },
       {
@@ -445,7 +445,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "A one-time stone (and sometimes Insight) reward at each milestone level.",
           "Level 99 grants a **Dao Seal**: +10% to that skill and a small bonus to everything.",
           "Rarely (about once per 70 hours of activity) a **spirit pet** joins: +5% speed in its skill. Secret-Realm Expeditions can also bring one home.",
-          "**Skill Mastery** (on each skill's record in Character › Life): four permanent perks at Lv 15, 35, 60 and 90. They add to that skill's speed and XP, double and rare finds for gathering, and hunting attack, health or spoils for the combat skills. **Outgrown work teaches less**: a recipe or spot more than 20 levels below your skill gives a twentieth less XP for each further level, down to a quarter (marked “outgrown”), so move on to the next fish, ore or recipe.",
+          "**Skill Mastery** (on each skill's record in Character › Life): four permanent perks at Lv 15, 35, 60 and 90. They add to that skill's speed and XP, double and rare finds for gathering, and hunting attack, health or spoils for the combat skills. **Outgrown work teaches less**: a recipe or spot more than 10 levels below your skill gives 7% less XP for each further level, down to a tenth (marked “outgrown”), and finds garb pieces as rarely, so move on to the next fish, ore or recipe.",
           "Each level of a skill’s linked building adds +3% speed and XP.",
         ],
       },

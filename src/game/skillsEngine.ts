@@ -189,13 +189,15 @@ export function addSkillXp(state: GameState, skill: IdleSkillId, amount: number,
 
 /** Rolls for the skill's spirit pet over `seconds` of activity. */
 /** A missing piece of the craft's garb may turn up (data/skills/outfits.ts): about one per ninety minutes of work. */
-function rollOutfit(state: GameState, skill: IdleSkillId, seconds: number, now = Date.now()): GameState {
+function rollOutfit(state: GameState, skill: IdleSkillId, seconds: number, req?: number, now = Date.now()): GameState {
   const def = OUTFIT_BY_SKILL.get(skill);
   if (!def || seconds <= 0) return state;
   const owned = outfitOwned(state, skill);
   const missing = OUTFIT_PIECES.filter((p) => !owned.includes(p));
   if (missing.length === 0) return state;
-  if (Math.random() >= 1 - Math.pow(1 - OUTFIT_CHANCE_PER_SECOND, seconds)) return state;
+  // Outgrown work finds less, by the same share as its experience.
+  const perSecond = OUTFIT_CHANCE_PER_SECOND * (req === undefined ? 1 : outgrownXpMult(skillLevel(state, skill), req));
+  if (Math.random() >= 1 - Math.pow(1 - perSecond, seconds)) return state;
   const piece = missing[Math.floor(Math.random() * missing.length)];
   return {
     ...state,
@@ -209,8 +211,8 @@ function rollOutfit(state: GameState, skill: IdleSkillId, seconds: number, now =
   };
 }
 
-function rollPet(stateIn: GameState, skill: IdleSkillId, seconds: number): GameState {
-  const state = rollOutfit(stateIn, skill, seconds);
+function rollPet(stateIn: GameState, skill: IdleSkillId, seconds: number, req?: number): GameState {
+  const state = rollOutfit(stateIn, skill, seconds, req);
   const pet = petForSkill(skill);
   if (!pet || state.lifeSkills.pets.includes(pet.id) || seconds <= 0) return state;
   const p = 1 - Math.pow(1 - T.petChancePerSecond, seconds);
@@ -367,7 +369,7 @@ export function performGatherActions(
     };
     next = countAction(next, node.skill, count);
     next = addSkillXp(next, node.skill, gains.xp, now);
-    next = rollPet(next, node.skill, (node.durationMs / 1000) * count);
+    next = rollPet(next, node.skill, (node.durationMs / 1000) * count, node.reqLevel);
   }
   return { state: next, gains };
 }
@@ -982,7 +984,7 @@ export function finishLifeCraftUnit(prev: GameState, job: TimedJob): GameState |
     };
     next = countAction(next, "cooking", 1);
     next = addSkillXp(next, "cooking", Math.round(plan.xp * skillXpMult(next, "cooking")));
-    return rollPet(next, "cooking", plan.unitSec);
+    return rollPet(next, "cooking", plan.unitSec, d.reqLevel);
   }
   if (job.station === "tempering") {
     let next = countAction(prev, "tempering", 1);
@@ -1019,7 +1021,15 @@ export function afterClassicCraftUnit(prev: GameState, job: TimedJob): GameState
   const plan = planCraftForFinish(prev, job);
   let next = countAction(prev, skill, 1);
   if (skill === "alchemy") next = addSkillXp(next, "alchemy", Math.round(plan.xp * skillXpMult(next, "alchemy")));
-  return rollPet(next, skill, plan.unitSec);
+  return rollPet(next, skill, plan.unitSec, recipeReq(job.station, job.targetId));
+}
+
+/** The skill level a recipe asks (pills, gear, talismans), for the outgrown share of an outfit roll. */
+function recipeReq(station: JobStation, targetId: string): number | undefined {
+  if (station === "alchemy") return PILLS.find((p) => p.key === targetId)?.reqSkillLevel;
+  if (station === "scribe") return SCROLL_RECIPES.find((r) => r.key === targetId)?.reqSkillLevel;
+  if (station === "forge") return FORGE_RECIPES.find((r) => r.id === targetId)?.reqSkillLevel;
+  return undefined;
 }
 
 function planCraftForFinish(state: GameState, job: TimedJob): { xp: number; unitSec: number } {

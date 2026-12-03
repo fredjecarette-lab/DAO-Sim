@@ -15,7 +15,7 @@ import { SKILL_TUNING } from "../../data/skills/tuning";
 import { skillLevel } from "../../game/skillsEngine";
 import { ItemIcon, Panel, ScrollHeader, ArtSeal, Seal, Stagger, cx } from "../ui";
 
-export const MilestonesList: React.FC<{ game: GameState; skill: IdleSkillId }> = ({ game, skill }) => {
+const MilestonesListInner: React.FC<{ game: GameState; skill: IdleSkillId }> = ({ game, skill }) => {
   const lvl = skillLevel(game, skill);
   const seen = useSeenLevel(skill, lvl);
   const unlocks = unlocksFor(skill);
@@ -105,7 +105,7 @@ export const MilestonesList: React.FC<{ game: GameState; skill: IdleSkillId }> =
 };
 
 /** A craft's four mastery perks and which are open (on its record, and in its hall's garb sheet). */
-export const MasteryPanel: React.FC<{ game: GameState; skill: IdleSkillId }> = ({ game, skill }) => {
+const MasteryPanelInner: React.FC<{ game: GameState; skill: IdleSkillId }> = ({ game, skill }) => {
   const lvl = skillLevel(game, skill);
   const mastery = MASTERY[skill] ?? [];
   if (mastery.length === 0) return null;
@@ -137,3 +137,13 @@ export const MasteryPanel: React.FC<{ game: GameState; skill: IdleSkillId }> = (
         </Panel>
   );
 };
+
+// The record re-rendered every second with the game's tick, long lists included, though nothing in it had changed
+// (a phone profile, Dec 2026: scrolling stuttered). It now renders again only when what it shows changes.
+const sameRecord = (a: { game: GameState; skill: IdleSkillId }, b: { game: GameState; skill: IdleSkillId }) =>
+  a.skill === b.skill &&
+  skillLevel(a.game, a.skill) === skillLevel(b.game, b.skill) &&
+  a.game.lifeSkills.pets === b.game.lifeSkills.pets &&
+  a.game.lifeSkills.outfits?.[a.skill] === b.game.lifeSkills.outfits?.[b.skill];
+export const MilestonesList = React.memo(MilestonesListInner, sameRecord);
+export const MasteryPanel = React.memo(MasteryPanelInner, sameRecord);

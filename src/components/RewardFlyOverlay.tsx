@@ -403,7 +403,7 @@ export function emitItemBurst(
   window.dispatchEvent(new CustomEvent<ItemBurstDetail>(ITEM_EVENT, { detail: { items: items.slice(0, 4), originX: origin.x, originY: origin.y, ...opts } }));
 }
 
-export const RewardFlyOverlay: React.FC = () => {
+const RewardFlyOverlayInner: React.FC = () => {
   const [particles, setParticles] = useState<FlyingParticle[]>([]);
   const [feed, setFeed] = useState<FeedRow[]>([]);
   const feedRef = useRef<FeedRow[]>([]);
@@ -946,3 +946,6 @@ export function useAnimatedNumber(target: number, durationMs = 460, kind?: Rewar
 
   return display;
 }
+
+/** It takes no props and runs on its own events, so the game's tick never needs to render it again. */
+export const RewardFlyOverlay = React.memo(RewardFlyOverlayInner);

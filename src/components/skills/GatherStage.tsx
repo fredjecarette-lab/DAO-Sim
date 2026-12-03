@@ -543,9 +543,9 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
 /** Where an item's illustration comes from: resources, herbs and seeds have their own. */
 function itemsOf(g: NonNullable<GameState["lifeSkills"]["lastGather"]>) {
   const out: { src?: string; name: string; qty: number }[] = [];
-  for (const [k, q] of Object.entries(g.resources)) if (q && q > 0) out.push({ src: resolveItemArt("resource", k).src, name: RESOURCES[k as ResourceKey]?.name ?? k, qty: q });
-  for (const [k, q] of Object.entries(g.herbs)) if (q && q > 0) out.push({ src: resolveItemArt("crop", k).src, name: CROPS[k as keyof typeof CROPS]?.name ?? k, qty: q });
-  for (const [k, q] of Object.entries(g.seeds)) if (q && q > 0) out.push({ src: resolveItemArt("seed", k).src, name: `${CROPS[k as keyof typeof CROPS]?.name ?? k} seed`, qty: q });
+  for (const [k, q] of Object.entries(g.resources)) if (q && q > 0) out.push({ src: resolveItemArt("resource", k, undefined, true).src, name: RESOURCES[k as ResourceKey]?.name ?? k, qty: q });
+  for (const [k, q] of Object.entries(g.herbs)) if (q && q > 0) out.push({ src: resolveItemArt("crop", k, undefined, true).src, name: CROPS[k as keyof typeof CROPS]?.name ?? k, qty: q });
+  for (const [k, q] of Object.entries(g.seeds)) if (q && q > 0) out.push({ src: resolveItemArt("seed", k, undefined, true).src, name: `${CROPS[k as keyof typeof CROPS]?.name ?? k} seed`, qty: q });
   if (g.stones > 0) out.push({ name: "Spirit Stones", qty: g.stones });
   return out;
 }

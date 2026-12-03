@@ -50,7 +50,17 @@ function storyState(game: GameState) {
 }
 
 /** Items in the Journal that want attention: story stage ready, mandates to claim, dispatches. */
-export function getJournalCounts(game: GameState) {
+/** Counted once per state object (the shell asked several times a tick: a phone profile, Dec 2026). */
+const COUNTS_CACHE = new WeakMap<GameState, ReturnType<typeof countJournal>>();
+export function getJournalCounts(game: GameState): ReturnType<typeof countJournal> {
+  const hit = COUNTS_CACHE.get(game);
+  if (hit) return hit;
+  const counts = countJournal(game);
+  COUNTS_CACHE.set(game, counts);
+  return counts;
+}
+
+function countJournal(game: GameState) {
   const { status } = storyState(game);
   const story = status?.met ? 1 : 0;
   // Mandates ready to claim, and petitions you could grant now (game/petitions.ts).

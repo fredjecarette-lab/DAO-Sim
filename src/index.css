@@ -2184,7 +2184,34 @@ header[data-app-topbar]:has(.news-wave) { animation: newsEdge 2s ease-in-out 2; 
 }
 
 /* The next level you are heading for on a skill's record (MilestonesList): a jade edge and a small “Next” tag. */
-.level-row-next { border-radius: 8px; box-shadow: inset 3px 0 0 var(--jade); background: color-mix(in srgb, var(--jade) 8%, transparent); }
+.level-row-next {
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--jade) 45%, transparent);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--jade) 14%, transparent), color-mix(in srgb, var(--jade) 5%, transparent));
+}
+/* Its level number: outlined in jade, with a soft glow that breathes (opacity only, so it never repaints). */
+.level-badge-next {
+  position: relative;
+  color: var(--jade);
+  background: color-mix(in srgb, var(--jade) 12%, var(--paper-4));
+  box-shadow: inset 0 0 0 1.5px var(--jade);
+}
+.level-badge-next::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 8px;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--jade) 35%, transparent), 0 0 10px color-mix(in srgb, var(--jade) 45%, transparent);
+  opacity: 0;
+  animation: levelNextGlow 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes levelNextGlow {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 1; }
+}
+html[data-idle] .level-badge-next::after { animation-play-state: paused; }
+:root[data-theme="dark"] .level-badge-next { color: #7fd9b2; }
 .level-next-tag { color: #eafaf2; background: var(--jade); }
 
 /* The XP tracker's line (skills/skillUi › XpPace): it fades in when work starts, and its dot breathes slowly
@@ -2201,7 +2228,7 @@ header[data-app-topbar]:has(.news-wave) { animation: newsEdge 2s ease-in-out 2; 
 }
 .xp-eta { animation: xpPaceIn 420ms ease-out both; }
 @media (prefers-reduced-motion: reduce) {
-  .topbar-news, .topbar-news-seal, .topbar-news-title, .topbar-news-sheen, .topbar-news-glints i, .topbar-news-opens, .topbar-news-gift, .topbar-news-gift::after, .xp-pace, .xp-pace-dot, .xp-eta, .new-tag, .level-row-new, .xp-drop, .job-failed, .lantern-lit .lantern-halo, .lantern-rise, .gz-strip-ready::after, .petition-ready::after, .gz-pip-ready, .gz-ready-dot, .gz-seal-drop, .gz-lantern-in, .petition-ready, .outfit-reveal, .outfit-reveal::before { animation-duration: 1ms; }
+  .topbar-news, .topbar-news-seal, .topbar-news-title, .topbar-news-sheen, .topbar-news-glints i, .topbar-news-opens, .topbar-news-gift, .topbar-news-gift::after, .xp-pace, .xp-pace-dot, .xp-eta, .new-tag, .level-row-new, .xp-drop, .job-failed, .lantern-lit .lantern-halo, .lantern-rise, .gz-strip-ready::after, .petition-ready::after, .gz-pip-ready, .gz-ready-dot, .gz-seal-drop, .gz-lantern-in, .petition-ready, .outfit-reveal, .outfit-reveal::before, .level-badge-next::after { animation-duration: 1ms; }
   .topbar-news { animation: none; }
 }
 

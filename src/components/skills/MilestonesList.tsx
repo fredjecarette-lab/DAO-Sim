@@ -71,11 +71,11 @@ const MilestonesListInner: React.FC<{ game: GameState; skill: IdleSkillId }> = (
             const reached = lvl >= l;
             const lines = unlocks.get(l) ?? [];
             return (
-              <li key={l} className={cx("flex items-start gap-3 py-2 first:pt-0 last:pb-0", !reached && "opacity-75", isNewSince(l, seen, lvl) && "level-row-new", l === nextLevel && "level-row-next")}>
+              <li key={l} className={cx("flex items-start gap-3 py-2 first:pt-0 last:pb-0", !reached && "opacity-75", isNewSince(l, seen, lvl) && "level-row-new", l === nextLevel && "level-row-next -mx-2 my-1 !py-2 px-2")}>
                 <span
                   className={cx(
                     "grid h-9 w-9 shrink-0 place-items-center rounded-md text-[12px] font-bold tabular-nums",
-                    reached ? "bg-jade text-[#eafaf2]" : "bg-paper-4 text-ink-3"
+                    reached ? "bg-jade text-[#eafaf2]" : l === nextLevel ? "level-badge-next" : "bg-paper-4 text-ink-3"
                   )}
                 >
                   {l}

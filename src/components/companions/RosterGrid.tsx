@@ -71,7 +71,7 @@ export const RosterGrid: React.FC<{ tiles: RosterGridTile[]; cols: 2 | 3 | 4 }> 
               )}
             </span>
             {status && (
-              <span aria-hidden="true" className={cx("roster-seal absolute z-[2]", cols === 4 ? "-right-1.5 -top-1.5" : "-right-2 -top-2")}>
+              <span aria-hidden="true" className={cx("roster-seal absolute z-[2]", cols === 4 ? "right-1 top-1" : "right-1.5 top-1.5")}>
                 <span className="roster-seal-ripple" />
                 <Seal glyph={statusGlyph(status)} tone="vermilion" size={SEAL_SIZE[cols]} />
               </span>

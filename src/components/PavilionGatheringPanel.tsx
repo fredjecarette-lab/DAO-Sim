@@ -111,7 +111,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
   const favGuest = selectedGuests.find((c) => c.id === gameState.favoriteCompanionId && c.gender === "female");
   if (favGuest && selectedGuests.some((c) => c.id !== favGuest.id && c.gender === "female")) {
     chemistryNotes.push({
-      text: `${favGuest.name}: Crowned Favourite Consort at Table`,
+      text: `${favGuest.name}: favourite consort`,
       tone: "spark",
     });
   }
@@ -130,18 +130,18 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
               ? "lovers"
               : [a.interRomance?.status, b.interRomance?.status].includes("courting")
               ? "courting"
-              : "a secret crush, sparks fly"
+              : "a secret crush"
           }`,
           tone: "spark",
         });
       } else if (a.dislikes.includes(b.id) || b.dislikes.includes(a.id)) {
         chemistryNotes.push({
-          text: `${a.name} & ${b.name}: Harem / Martial Rivalry`,
+          text: `${a.name} & ${b.name}: rivals`,
           tone: "rival",
         });
       } else if (a.likes.includes(b.id) || b.likes.includes(a.id)) {
         chemistryNotes.push({
-          text: `${a.name} & ${b.name}: Close Allies`,
+          text: `${a.name} & ${b.name}: close allies`,
           tone: "ally",
         });
       }
@@ -183,7 +183,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
             <div className="absolute inset-x-3.5 bottom-3 flex items-end justify-between gap-2">
               <div className="min-w-0">
                 <p className="text-[11.5px] text-[#e3dfd4]">
-                  Invite 2–{seats} guests{warmth > 0 ? ` · the Pavilion warms every bond +${warmth}%` : ""}
+                  2–{seats} guests{warmth > 0 ? ` · bonds +${warmth}%` : ""}
                 </p>
                 <h3 className="truncate font-heading text-[18px] font-bold text-[#fbfaf6]">Crimson-Jade Pavilion</h3>
               </div>
@@ -196,7 +196,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
           <div className="p-3.5">
             <ScrollHeader title="Guests" meta={`${selectedIds.length}/${seats} invited`} />
             {availableCompanions.length === 0 ? (
-              <p className="text-[12.5px] text-ink-3">Recruit companions to invite them to the pavilion.</p>
+              <p className="text-[12.5px] text-ink-3">No companions yet</p>
             ) : (
               <Stagger className="grid grid-cols-2 gap-2">
                 {availableCompanions.map((c) => {
@@ -281,7 +281,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
                   <span className="min-w-0 flex-1">
                     <span className="block text-[13px] font-semibold leading-snug text-ink">{occ.label}</span>
                     <span className="block text-[11.5px] leading-snug text-ink-3">
-                      {disabled ? `Requires 2–${seats} invited ladies with Affection 45+, each past your first night together (bond scene 4).` : occ.desc}
+                      {disabled ? `Needs 2–${seats} ladies · Affection 45 · bond scene 4 each` : occ.desc}
                     </span>
                   </span>
                 </button>
@@ -334,7 +334,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
             type="button"
             onClick={onToggleAiFreshProse}
             aria-pressed={gameState.gatheringAiProse ?? true}
-            title="When ON, AI dynamically writes multi-guest gathering scenes and reactions"
+            title="Fresh scenes and reactions each time"
             className={cx(
               "pressable inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-1 text-[12px] font-semibold"
             )}

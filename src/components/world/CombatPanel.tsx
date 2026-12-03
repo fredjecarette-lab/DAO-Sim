@@ -241,8 +241,8 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
         <div className={cx("space-y-4", !ongoing && "pointer-events-none opacity-40")} aria-hidden={!ongoing || undefined} inert={!ongoing || undefined}>
           <p className="text-[11.5px] leading-snug text-ink-3">
             {isAuto
-              ? "Fights on by itself, even on other tabs. Tap a skill any time for +15% focus."
-              : "Dodge when a Heavy Strike is telegraphed for +20 Spirit and a +35% counter."}
+              ? "Fights on by itself · tap a skill for +15% focus"
+              : "Dodge a telegraphed Heavy Strike · +20 Spirit, +35% counter"}
           </p>
           <div className="grid grid-cols-3 gap-2">
             <SkillButton label="Qi Slash" sub="+25 Spirit" variant="jade" onClick={() => onCombatAction("strike")} />
@@ -336,7 +336,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
         {grove && (
           <>
             <p className="text-[12.5px] text-ink-3">
-              {grove.id.startsWith("zoneboss_") ? "The next hunting ground opens if you meet its realm." : "The spoils are yours, and the fight has taught your fighting skills."}
+              {grove.id.startsWith("zoneboss_") ? "Opens the next ground at its realm" : "Fighting skills trained"}
             </p>
             {spoils && (
               <SpoilChips
@@ -388,7 +388,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
               <label className="flex min-h-[44px] items-center justify-between gap-3 border-t border-[color:var(--hairline)] pt-2 text-[12.5px] text-ink-2">
                 <span>
                   <span className="font-semibold text-ink">Keep hunting</span>
-                  <span className="block text-[11.5px] text-ink-3">Claim each win and fight this grove again by itself</span>
+                  <span className="block text-[11.5px] text-ink-3">Claims each win, fights again</span>
                 </span>
                 <input
                   type="checkbox"
@@ -411,8 +411,8 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
         open={combat.outcome === "victory" && Boolean(target) && Boolean(patrol)}
         onClose={() => onResolveVictory("help")}
         closeLabel="Take the spoils"
-        title="The patrol is done"
-        subtitle={target ? `${target.name} keeps the order you gave it` : undefined}
+        title="Patrol done"
+        subtitle={target?.name}
         glyph="巡"
         footer={
           <Button variant="jade" block onClick={() => onResolveVictory("help")}>
@@ -421,7 +421,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
         }
       >
         <p className="text-[12.5px] leading-relaxed text-ink-2">
-          Your verdict on {target?.name} stands. The patrol brings back spoils; you can ride out again tomorrow.
+          Your verdict stands · ride out again tomorrow
         </p>
       </SpoilsCard>
 
@@ -446,7 +446,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
           <p className="text-[12.5px] leading-relaxed text-ink-2">{target.miniStory}</p>
             {stance && (
               <p className="text-[12px] italic text-ink-3">
-                The verdict that keeps faith with {stance.label} is marked; you may still choose another.
+                Marked · keeps faith with {stance.label}
               </p>
             )}
             {[...VERDICTS].sort((a, b) => Number(b.id === stance?.verdict) - Number(a.id === stance?.verdict)).map((v) => {
@@ -509,8 +509,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
         }
       >
         <p className="text-[12.5px] leading-relaxed text-ink-2">
-          The fight was too much for now. Hunt to raise your fighting style and Iron Body, wear better gear, and bring pills and
-          talismans; then come back.
+          Too strong for now · raise your style and Iron Body, better gear, bring pills and talismans
         </p>
       </SpoilsCard>
     </Panel>

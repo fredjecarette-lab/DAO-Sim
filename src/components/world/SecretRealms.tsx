@@ -85,13 +85,13 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
       <SpoilsCard
         open={Boolean(ex.report)}
         onClose={putAway}
-        closeLabel="Put it in the records"
+        closeLabel="Record it"
         title="The squad returns"
         subtitle={ex.report ? expeditionDef(ex.report.id)?.name : undefined}
         glyph="歸"
         footer={
           <Button variant="jade" block onClick={putAway}>
-            Put it in the records
+            Record it
           </Button>
         }
       >
@@ -107,12 +107,12 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
             {(ex.report.blueprint || ex.report.legendary || ex.report.pet) && (
               <ul className="space-y-1 text-[12.5px] font-semibold">
                 {ex.report.blueprint && (
-                  <li className="text-[#8a6418]">Blueprint learned: {FORGE_RECIPES.find((r) => r.id === ex.report!.blueprint)?.name} (see the Forge)</li>
+                  <li className="text-[#8a6418]">Blueprint: {FORGE_RECIPES.find((r) => r.id === ex.report!.blueprint)?.name} · Forge</li>
                 )}
                 {ex.report.legendary && (
-                  <li className="text-vermilion">Legendary found: {FORGE_RECIPES.find((r) => r.id === ex.report!.legendary)?.name} (in your Bag)</li>
+                  <li className="text-vermilion">Legendary: {FORGE_RECIPES.find((r) => r.id === ex.report!.legendary)?.name} · in your Bag</li>
                 )}
-                {ex.report.pet && <li className="text-jade">A spirit pet followed them home: {SPIRIT_PETS.find((p) => p.id === ex.report!.pet)?.name}</li>}
+                {ex.report.pet && <li className="text-jade">Spirit pet: {SPIRIT_PETS.find((p) => p.id === ex.report!.pet)?.name}</li>}
               </ul>
             )}
           </>
@@ -121,7 +121,7 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
 
       {ex.active && active && (
         <Panel data-work-top="" animate>
-          <ScrollHeader title="Away in a secret realm" />
+          <ScrollHeader title="Squad away" />
           <PlaceBanner src={artFor("expeditions", ex.active.id)} className="mb-3 h-28" />
           <div className="flex items-start gap-3">
             <Seal glyph={now >= ex.active.endsAt ? "歸" : "秘"} tone={now >= ex.active.endsAt ? "gold" : "ink"} size={34} stamp={now >= ex.active.endsAt} />
@@ -148,10 +148,7 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
       <Panel>
         <ScrollHeader title="Secret realms" meta={`${open.length}/${EXPEDITIONS.length}`} />
         <About label="How it works" className="-mt-2">
-          <p>
-            One expedition at a time. Pay its way in Spirit Stones; a squad that suits the realm brings home more materials and better odds at
-            its blueprint, legendary piece and spirit pet. Everyone who goes comes back a level stronger and a little closer to you.
-          </p>
+          <p>One at a time · paid in Spirit Stones · a fitting squad brings more and better odds at blueprint, legendary and pet · each goer +1 level, +2 bond</p>
         </About>
         <ul className="divide-y divide-[color:var(--hairline)]">
           {list.map((e) => {
@@ -201,7 +198,7 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
                       </span>
                     ))}
                     <span className={cx("truncate text-[11px] font-semibold", fit >= 0.35 ? "text-jade" : "text-ink-3")}>
-                      {squad.length ? fitWord(fit) : free.length ? "No one chosen: you go alone" : "No one free: you go alone"}
+                      {squad.length ? fitWord(fit) : free.length ? "None chosen · alone" : "None free · alone"}
                     </span>
                     {/* Choose who goes (playtest: the squad was filled in with no say); the best squad is the default. */}
                     {free.length > 0 && !busy && (
@@ -227,7 +224,7 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
         {nextLocked && (
           <p className="mt-3 flex items-center gap-1.5 border-t border-[color:var(--hairline)] pt-2 text-[11.5px] text-ink-3">
             <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            Next realm opens at {REALMS[nextLocked.minRealm]?.name}: {nextLocked.name}.
+            Next at {REALMS[nextLocked.minRealm]?.name} · {nextLocked.name}
           </p>
         )}
       </Panel>
@@ -279,7 +276,7 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
                           <span className="block truncate text-[13.5px] font-semibold text-ink">{c.name}</span>
                           <span className="block text-[11.5px] text-ink-3">
                             Lv.{c.level} · {c.combatRole}
-                            {s >= 0.25 ? <span className="font-semibold text-jade"> · favoured here</span> : s > 0 ? <span className="text-jade"> · suits this realm</span> : null}
+                            {s >= 0.25 ? <span className="font-semibold text-jade"> · favoured here</span> : s > 0 ? <span className="text-jade"> · suits here</span> : null}
                           </span>
                         </span>
                         <span className={cx("grid h-6 w-6 shrink-0 place-items-center rounded-full border text-[13px] font-bold", on ? "border-jade bg-jade text-white" : "border-ink/25 text-transparent")}>✓</span>
@@ -289,8 +286,7 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
                 })}
             </ul>
             <p className="mt-2 text-[11.5px] text-ink-3">
-              {fitWord(squadFit(pickDef, free.filter((c) => pickIds.includes(c.id))))}: a squad that suits the realm brings home more, and the rarer finds.
-              Companions hunting with you or out on patrol are not free to go.
+              {fitWord(squadFit(pickDef, free.filter((c) => pickIds.includes(c.id))))} · fitting squads bring more and rarer finds · those hunting or on patrol cannot go
             </p>
           </>
         )}

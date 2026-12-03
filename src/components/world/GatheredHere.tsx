@@ -114,7 +114,7 @@ export const RegionSpecialtyLine: React.FC<{ zi: number; game: GameState; onOpen
           {owned > 0 && <span className="font-normal text-ink-3"> · {owned} in your bag</span>}
         </span>
         <span className="block text-[11.5px] leading-snug text-ink-3">
-          {made ? `Written: ${effectsText(spec.permanent)} for good.` : `Write it at the Talisman Desk from the five materials here and the region’s hunting trophy: ${effectsText(spec.permanent)} for good.`}
+          {made ? `Written · ${effectsText(spec.permanent)} for good` : `Talisman Desk · five materials here + the hunting trophy · ${effectsText(spec.permanent)} for good`}
         </span>
       </span>
       {made && <Seal glyph="成" tone="jade" size={22} />}

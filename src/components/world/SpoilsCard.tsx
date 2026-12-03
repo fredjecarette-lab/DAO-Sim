@@ -44,7 +44,7 @@ export const SpoilChips: React.FC<{
   gear?: { name: string; rarity: GearRarity; slot: string; artKey: string } | null;
   extra?: React.ReactNode;
   emptyText?: string;
-}> = ({ stones, resources = [], gear, extra, emptyText = "No materials this time." }) => (
+}> = ({ stones, resources = [], gear, extra, emptyText = "No materials" }) => (
   <ul aria-label="Spoils" className="flex flex-wrap gap-1.5">
     {stones ? (
       <li className="flex items-center gap-1.5 rounded-full bg-gold/12 py-1 pl-1 pr-2.5 text-[12.5px] font-semibold tabular-nums text-[#8a6418]">

@@ -211,12 +211,11 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
         </div>
         <details className="group border-t border-[color:var(--hairline)] px-3.5 text-[12.5px] text-ink-2">
           <summary className="pressable flex min-h-[44px] cursor-pointer list-none items-center justify-between font-semibold text-ink-2 [&::-webkit-details-marker]:hidden">
-            About the Spirit Walk
+            About
             <InkIcon name="chevronRight" size={14} className="text-ink-3 transition-transform group-open:rotate-90" />
           </summary>
           <p className="pb-3 leading-relaxed text-ink-3">
-            Roam Cloudpeak&apos;s misty ridges to gather Qi, find wild ore and herbs, read ancient steles and meet
-            travelling companions. Auto strolls one stride every couple of seconds.
+            Qi · wild ore and herbs · steles · travelling companions · Auto strides every couple of seconds
           </p>
         </details>
       </Panel>

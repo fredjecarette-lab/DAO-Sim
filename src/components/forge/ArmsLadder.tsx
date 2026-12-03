@@ -149,7 +149,7 @@ export const ArmsLadderPanel: React.FC<{ game: GameState; onShowLine?: (zi: numb
           <Reach l={l} />
           <Rungs l={l} tiers={all ? l.tiers : near} onOpen={setSheetTier} />
           <Button variant="quiet" size="sm" block className="mt-1" onClick={() => setAll((a) => !a)}>
-            {all ? "Only the tiers near yours" : `All ${l.tiers.length} tiers`}
+            {all ? "Near yours" : `All ${l.tiers.length} tiers`}
           </Button>
         </div>
       </SmoothCollapse>
@@ -278,23 +278,23 @@ const TierDetail: React.FC<{ l: Ladder; t: LadderTier }> = ({ l, t }) => {
 
       <section>
         <h3 className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-ink-3">
-          A full set{mine && mine.tier !== t.tier ? ` · beside your tier ${mine.tier}` : ""}
+          Full set{mine && mine.tier !== t.tier ? ` · vs. your tier ${mine.tier}` : ""}
         </h3>
         <div className="grid grid-cols-3 gap-1.5">
           <StatTile label="Attack" value={`${formatNum(t.set.attack)}${mine ? gain(t.set.attack, mine.set.attack) : ""}`} tone="vermilion" />
           <StatTile label="Defence" value={`${formatNum(t.set.defense)}${mine ? gain(t.set.defense, mine.set.defense) : ""}`} tone="jade" />
           <StatTile label="Health" value={`${formatNum(t.set.hp)}${mine ? gain(t.set.hp, mine.set.hp) : ""}`} />
         </div>
-        <p className="mt-1 text-[11px] text-ink-3">Plain pieces before rarity and tempering, with the {SKILL_DEFS[l.style].name} weapon.</p>
+        <p className="mt-1 text-[11px] text-ink-3">Plain pieces · before rarity and tempering · {SKILL_DEFS[l.style].name} weapon</p>
       </section>
 
       <section>
-        <h3 className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-ink-3">What it asks</h3>
+        <h3 className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-ink-3">Needs</h3>
         <ul className="space-y-1 text-[12.5px]">
           {[
-            { glyph: "劍", text: `Wield the weapon: ${SKILL_DEFS[l.style].name} Lv.${t.wield.level}`, have: l.levels.style, ok: t.wield.ok },
-            { glyph: "甲", text: `Wear the rest: Iron Body Lv.${t.wear.level}`, have: l.levels.ironbody, ok: t.wear.ok },
-            { glyph: "鍛", text: `Forge it: Forging Lv.${t.forge.level}`, have: l.levels.forging, ok: t.forge.ok },
+            { glyph: "劍", text: `Weapon · ${SKILL_DEFS[l.style].name} Lv.${t.wield.level}`, have: l.levels.style, ok: t.wield.ok },
+            { glyph: "甲", text: `Armour · Iron Body Lv.${t.wear.level}`, have: l.levels.ironbody, ok: t.wear.ok },
+            { glyph: "鍛", text: `Forge · Forging Lv.${t.forge.level}`, have: l.levels.forging, ok: t.forge.ok },
           ].map((r) => (
             <li key={r.glyph} className="flex items-center gap-2">
               <Seal glyph={r.glyph} tone={r.ok ? "jade" : "muted"} size={22} />
@@ -320,8 +320,8 @@ const TierDetail: React.FC<{ l: Ladder; t: LadderTier }> = ({ l, t }) => {
 
       <p className="rounded-lg border border-ink-2/15 px-2.5 py-2 text-[12px] leading-snug text-ink-2">
         {t.regionOpen
-          ? `Its pieces drop from the creatures of ${t.region}, and the Artifact Forge makes them from the region's spoils.`
-          : `Opens with ${t.region}: reach its realm and beat the guardian before it, or buy a hunting writ.`}
+          ? `Drops in ${t.region} · Artifact Forge makes it from the region’s spoils`
+          : `Opens with ${t.region} · its realm and the guardian before it, or a hunting writ`}
       </p>
     </div>
   );

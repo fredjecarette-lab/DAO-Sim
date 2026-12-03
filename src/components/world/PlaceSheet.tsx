@@ -96,7 +96,7 @@ export const PlaceSheet: React.FC<PlaceSheetProps> = ({
           {isHere ? (
             <div className="flex items-center gap-2.5 rounded-lg bg-paper-4 px-3 py-2">
               <Seal glyph="此" tone="vermilion" size={26} />
-              <p className="min-w-0 flex-1 text-[13px] font-semibold text-ink">You are here.</p>
+              <p className="min-w-0 flex-1 text-[13px] font-semibold text-ink">Here</p>
               {canEnter && (
                 <Button variant="primary" size="sm" onClick={onEnter}>
                   Enter
@@ -108,8 +108,8 @@ export const PlaceSheet: React.FC<PlaceSheetProps> = ({
               <Seal glyph="鎖" tone="muted" size={26} />
               <p className="min-w-0 flex-1 text-[12.5px] text-ink-2">
                 {node.kind === "realm"
-                  ? "Win this realm's campaign (World › Campaigns) to open its outpost, traders and road."
-                  : `Raise the Grand Gate to open the road (${node.lockReason}).`}
+                  ? "Needs its campaign won · World › Campaigns"
+                  : `Needs ${node.lockReason ?? "a higher Grand Gate"}`}
               </p>
             </div>
           ) : plan ? (
@@ -130,19 +130,19 @@ export const PlaceSheet: React.FC<PlaceSheetProps> = ({
               ) : null}
               <p className="text-[11.5px] leading-snug text-ink-3">
                 {traveling
-                  ? "You are already on the road."
+                  ? "Already on the road"
                   : plan.teleport.unlocked
                   ? spendableQi < plan.teleport.qi
-                    ? `Teleporting needs ${formatQi(plan.teleport.qi)} Qi from your current layer (you have ${formatQi(spendableQi)}).`
-                    : "Teleporting is instant and paid from the Qi in your current layer (never drops a layer)."
-                  : `Journeys keep going on other tabs and offline.${plan.flight ? "" : ` From ${REALMS[TRAVEL_TUNING.swordFlightRealm]?.name} you fly on your sword (twice as fast).`} At ${teleportRealm}, learn Shrink the Earth in the Dao Tree to teleport for Qi.`}
+                    ? `Needs ${formatQi(plan.teleport.qi)} Qi from this layer (you have ${formatQi(spendableQi)})`
+                    : "Instant · paid from this layer’s Qi, never drops a layer"
+                  : `Goes on offline${plan.flight ? "" : ` · sword flight at ${REALMS[TRAVEL_TUNING.swordFlightRealm]?.name} (2× speed)`} · teleport at ${teleportRealm} (Dao Tree)`}
               </p>
             </div>
           ) : null}
 
           {node.kind !== "sect" && !node.locked && (
             <Button variant="quiet" size="sm" block onClick={onShowCard}>
-              Show in the list below ›
+              Show in list ›
             </Button>
           )}
         </div>

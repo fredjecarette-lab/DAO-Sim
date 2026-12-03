@@ -84,6 +84,11 @@ export const MARTIAL_TUNING = {
   /** Each Combat Level you stand above a duel foe takes this share off its XP, down to duelXpFloor. */
   duelXpPerLevelAbove: 0.1,
   duelXpFloor: 0.2,
+  /** Outgrown creatures teach less (playtest, Dec 2026: Lv.60 fighters earned more felling Lv.20 creatures than their
+   *  own). Past huntXpGrace Combat Levels above a creature, each level takes huntXpStep off its XP, down to huntXpFloor. */
+  huntXpGrace: 5,
+  huntXpStep: 0.08,
+  huntXpFloor: 0.1,
   /** Party companions gain this share of your hunting XP as battle experience (levels). */
   companionXpShare: 0.25,
   /** Spirit Stones per kill = refPower × this × (1 + rank × 0.1). */

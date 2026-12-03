@@ -15,6 +15,7 @@ import { isGatheringSkill } from "./skillDefs";
 import { SKILL_TUNING } from "./tuning";
 import { TOOLS } from "./tools";
 import { COMBAT, levelForTier } from "../../game/combatMath";
+import { STANCE_ARTS } from "../martial/stanceArts";
 
 export interface SkillUnlock {
   /** “Dish: Jade Carp Soup”: the line on the skill's record. */
@@ -71,6 +72,8 @@ export function unlocksFor(skill: IdleSkillId): Map<number, SkillUnlock[]> {
       m.set(lvl, [...(m.get(lvl) ?? []), { text: `${what === "armour" ? "Armour" : "Weapons"}: tier ${t}`, name: `tier ${t} ${what}` }]);
     }
   }
+  // Might and Vitality open their stance arts (data/martial/stanceArts.ts).
+  STANCE_ARTS.filter((a) => a.skill === skill).forEach((a) => add(a.level, "Art", `${a.name} (${a.text})`));
   cache.set(skill, m);
   return m;
 }

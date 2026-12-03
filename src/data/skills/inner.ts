@@ -94,5 +94,6 @@ export const BLESSINGS: BlessingDef[] = [
   { id: "heaven_favour", name: "Heaven's Favour", glyph: "天", reqLevel: 35, reqRealm: 2, costPerMin: 1.5, effects: { breakBonus: 8, heartWard: 0.05 }, effectText: "+8% breakthrough chance · +5% against Heart Demons" },
   { id: "bountiful_earth", name: "Bountiful Earth", glyph: "豐", reqLevel: 50, reqRealm: 3, costPerMin: 2, effects: { doubleDrop: 0.08 }, effectText: "+8% double gathering drops" },
   { id: "thunder_ward", name: "Thunder Ward", glyph: "護", reqLevel: 65, reqRealm: 5, costPerMin: 3, effects: { breakBonus: 12, injuryReduce: 0.2 }, effectText: "+12% breakthrough · injuries 20% shorter" },
+  { id: "hearth_of_ancestors", name: "Hearth of the Ancestors", glyph: "爐", reqLevel: 75, reqRealm: 7, costPerMin: 3.5, effects: { skillXp: 0.08, craftSpeed: 0.06 }, effectText: "+8% all skill XP · +6% crafting speed" },
   { id: "sovereign_mandate", name: "Sovereign's Mandate", glyph: "君", reqLevel: 85, reqRealm: 8, costPerMin: 4, effects: { qiMult: 0.12, powerMult: 0.1 }, effectText: "+12% idle Qi · +10% combat power" },
 ];

@@ -116,6 +116,7 @@ import { useLevelUpAnnouncement, useMasteryCard } from "./components/skills/Leve
 import { MasteryCard } from "./components/skills/MasteryCard";
 import { OutfitFindCard, useOutfitFind } from "./components/skills/Outfits";
 import { CollectionLogHost } from "./components/collection/CollectionLog";
+import { TotalLevelCard } from "./components/skills/TotalLevelCard";
 import { grantPetition } from "./game/petitions";
 import { claimableLooks, freshLooks, useWardrobeAnnouncement } from "./components/character/useWardrobeNews";
 import type { GatheringSkillId, IdleSkillId } from "./types/game";
@@ -4623,6 +4624,7 @@ export default function App() {
         }}
       />
       <OutfitFindCard game={game} find={game.tutorial?.status !== "active" && !masteryNews ? outfitFind : null} onClose={closeOutfitFind} />
+      <TotalLevelCard game={game} setGame={setGame} hold={game.tutorial?.status === "active" || Boolean(masteryNews) || Boolean(outfitFind) || Boolean(game.activeCombat)} />
       <CollectionLogHost game={game} setGame={setGame} hold={game.tutorial?.status === "active" || Boolean(masteryNews) || Boolean(outfitFind) || Boolean(game.activeCombat)} />
       <MasteryCard
         news={game.tutorial?.status !== "active" ? masteryNews : null}

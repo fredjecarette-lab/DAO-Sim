@@ -5,6 +5,7 @@ import { FORGE_RECIPES, getIdleSkillLevel, rollGearRarity } from "../data/crafti
 import { LEGENDARY_RECIPES, gearDropRecipe } from "../data/martial/gearLines";
 import { ZONES } from "../data/martial/zones";
 import { trophyChance } from "../data/collection";
+import { CUB_ODDS } from "../data/martial/guardianMarks";
 import { calculateEconomyRates } from "../data/gameData";
 import { findDuelTarget, getMartial, zoneIndexOf } from "./martialEngine";
 import type { CombatState, ForgeRecipeDef, GameState, GearRarity, ResourceKey } from "../types/game";
@@ -18,6 +19,8 @@ export interface GroveSpoils {
   gear: { recipe: ForgeRecipeDef; rarity: GearRarity } | null;
   /** A guardian's keepsake (Collection Log): its monster id. */
   trophy?: string;
+  /** A guardian's cub (Collection Log): its zone id. */
+  cub?: string;
 }
 
 /** A small seeded generator (mulberry32). */
@@ -77,5 +80,6 @@ export function rollGroveSpoils(state: GameState, combat: CombatState): GroveSpo
   // Now and then a guardian leaves its keepsake (data/collection).
   const guardianZi = combat.targetId.startsWith("zoneboss_") ? zoneIndexOf(combat.targetId.slice(9)) : -1;
   const trophy = guardianZi >= 0 && rnd() < trophyChance(10) ? ZONES[guardianZi]?.boss.id : undefined;
-  return { stones, resources, gear, ...(trophy ? { trophy } : {}) };
+  const cub = guardianZi >= 0 && rnd() < 1 / CUB_ODDS ? ZONES[guardianZi]?.id : undefined;
+  return { stones, resources, gear, ...(trophy ? { trophy } : {}), ...(cub ? { cub } : {}) };
 }

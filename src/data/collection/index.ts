@@ -13,6 +13,7 @@ import { TROPHIES_B } from "./trophiesB";
 import { ZONES } from "../martial/zones";
 import { GEAR_LINE_RECIPES, LEGENDARY_RECIPES } from "../martial/gearLines";
 import { SPIRIT_PETS } from "../skills/milestones";
+import { CUB_BY_ZONE, CUB_ODDS } from "../martial/guardianMarks";
 import { SKILL_DEFS } from "../skills/skillDefs";
 import { OUTFITS, OUTFIT_PIECES, outfitArtId } from "../skills/outfits";
 
@@ -28,10 +29,10 @@ export const trophyChance = (rank: number) => 1 / (rank >= 10 ? TROPHY_ODDS.guar
 /** A keepsake you already have goes to the Treasure Pavilion: this many of the creature's kills' worth of stones. */
 export const TROPHY_DUPLICATE_KILLS = 60;
 
-export type LogSlotKind = "trophy" | "gear" | "pet" | "outfit";
+export type LogSlotKind = "trophy" | "cub" | "gear" | "pet" | "outfit";
 
 export interface LogSlot {
-  /** "trophy:<monsterId>", "gear:<recipeId>", "pet:<petId>", "outfit:<skill>_<piece>". */
+  /** "trophy:<monsterId>", "cub:<zoneId>", "gear:<recipeId>", "pet:<petId>", "outfit:<skill>_<piece>". */
   id: string;
   kind: LogSlotKind;
   name: string;
@@ -52,7 +53,7 @@ export interface LogPage {
   slots: LogSlot[];
 }
 
-export const LOG_SLOT_PREFIX: Record<LogSlotKind, string> = { trophy: "trophy:", gear: "gear:", pet: "pet:", outfit: "outfit:" };
+export const LOG_SLOT_PREFIX: Record<LogSlotKind, string> = { trophy: "trophy:", cub: "cub:", gear: "gear:", pet: "pet:", outfit: "outfit:" };
 
 function buildPages(): LogPage[] {
   const pages: LogPage[] = ZONES.map((zone, zi) => {
@@ -74,6 +75,9 @@ function buildPages(): LogPage[] {
       zi,
       slots: [
         ...trophies,
+        ...(CUB_BY_ZONE.get(zone.id)
+          ? [{ id: `cub:${zone.id}`, kind: "cub" as const, name: CUB_BY_ZONE.get(zone.id)!.name, from: `${zone.boss.name}, about once in ${CUB_ODDS} duels won`, ref: zone.id, grand: true }]
+          : []),
         { id: `gear:${legendary.id}`, kind: "gear", name: legendary.name, from: `${zone.boss.name}'s hoard (always the first time)`, ref: legendary.id, grand: true },
         ...line.map((r): LogSlot => ({ id: `gear:${r.id}`, kind: "gear", name: r.name, from: `${zone.name}'s creatures, or the Forge`, ref: r.id })),
       ],

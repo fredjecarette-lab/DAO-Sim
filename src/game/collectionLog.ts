@@ -8,6 +8,7 @@ import type { BuffEffects } from "../types/skills";
 import { LOG_GEAR_IDS, LOG_PAGES, LOG_RANKS, LOG_SLOTS, LOG_SLOT_BY_ID, type LogPage, type LogRank, type LogSlot } from "../data/collection";
 import { RARE_FIND_FALLBACK, RARE_FIND_LINES } from "../data/companions/rareFindLines";
 import type { OutfitPiece } from "../data/skills/outfits";
+import { CUB_HUNT_ATTACK, GUARDIAN_CUBS } from "../data/martial/guardianMarks";
 
 export interface CollectionFind {
   /** Log slot id. */
@@ -85,6 +86,14 @@ export function collectionRankEffects(state: GameState): BuffEffects[] {
   const effects = LOG_RANKS.filter((r) => got >= r.at).map((r) => r.effects);
   rankMemo = { c, pets, outfits, effects };
   return effects;
+}
+
+/** The guardians' cubs that follow you: hunting attack each (collectLifeBonuses). */
+export function cubEffects(state: GameState): BuffEffects | undefined {
+  const got = state.collection?.got;
+  if (!got) return undefined;
+  const n = GUARDIAN_CUBS.filter((c) => got[`cub:${c.zoneId}`] > 0).length;
+  return n ? { huntAttack: n * CUB_HUNT_ATTACK } : undefined;
 }
 
 const fill = (s: string, vars: Record<string, string>) => s.replace(/\{(item|creature)\}/g, (_, k: string) => vars[k] ?? "");

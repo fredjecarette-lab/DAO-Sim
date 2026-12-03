@@ -6,7 +6,8 @@ import { showAcquisitions } from "../components/AcquiredStamp";
 import { campaignCalled } from "../game/campaignGate";
 import { queueReactions } from "../game/livingTogether";
 import { REALMS, REALM_TARGETS, TRAINING_MISSIONS, calculateEconomyRates, computeRomanceStage } from "../data/gameData";
-import { awardDuelXp, combatLevel, duelMaxHp, huntProfile, findDuelTarget, findMonster, huntCompanion, recordBossVictory } from "../game/martialEngine";
+import { awardDuelXp, combatLevel, duelMaxHp, huntProfile, findDuelTarget, findMonster, guardianMarkOnWin, huntCompanion, recordBossVictory } from "../game/martialEngine";
+import { CUB_BY_ZONE } from "../data/martial/guardianMarks";
 import { recordFinds } from "../game/collectionLog";
 import { TROPHIES } from "../data/collection";
 import { FORGE_RECIPES, RESOURCES, createGearInstance, getIdleSkillLevel } from "../data/craftingData";
@@ -501,7 +502,22 @@ export function useWorldActions(
       const guardianWon = combat.targetId.startsWith("zoneboss_");
       // The duel taught you too: style and Iron Body XP (a guardian twice a grove's).
       const taught = awardDuelXp(prev, grove.recommendedPower, guardianWon ? 2 : 1);
+      // A guardian felled for the 25th, 100th or 500th time: its mark, and the companion beside you remembers.
+      const mark = guardianWon ? guardianMarkOnWin(prev, combat.targetId.slice("zoneboss_".length)) : null;
       let afterGuardian = guardianWon ? queueReactions(recordBossVictory(taught, combat.targetId), "guardianWon") : taught;
+      if (mark) {
+        afterGuardian = {
+          ...afterGuardian,
+          companions: mark.companionId
+            ? afterGuardian.companions.map((c) => (c.id === mark.companionId ? { ...c, affection: clampStat(c.affection + mark.mark.bond) } : c))
+            : afterGuardian.companions,
+        };
+        gainedNotes.push(`Guardian's Mark ${mark.mark.roman}`);
+      }
+      if (spoils?.cub) {
+        afterGuardian = recordFinds(afterGuardian, [`cub:${spoils.cub}`], Date.now(), { companionId: huntCompanion(prev)?.id, creature: grove.enemyName }).state;
+        gainedNotes.push(CUB_BY_ZONE.get(spoils.cub)?.name ?? "a cub");
+      }
       // A guardian's keepsake fills its slot in the Collection Log (one already there sells for stones).
       let keepsakeStones = 0;
       if (spoils?.trophy) {

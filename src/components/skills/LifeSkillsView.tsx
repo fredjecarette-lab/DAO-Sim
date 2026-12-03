@@ -1,6 +1,7 @@
 // Character › Life: the skill grid (all 12 skills) and each skill's own screen.
 
 import { CollectionLogRow } from "../collection/CollectionLog";
+import { nextTotalLevelMilestone, totalLevelMilestonesReached } from "../../data/skills/totalLevel";
 import { ZONES } from "../../data/martial/zones";
 import { COMBAT, levelForTier } from "../../game/combatMath";
 import { SEAL_SET_REWARDS } from "../../data/skills/milestones";
@@ -113,6 +114,16 @@ const SkillGrid: React.FC<{ game: GameState; onOpenSkill: (s: IdleSkillId) => vo
               {total}
               <span className="text-[14px] font-semibold text-ink-3">/{maxTotal}</span>
             </div>
+            {(() => {
+              const got = totalLevelMilestonesReached(total);
+              const next = nextTotalLevelMilestone(total);
+              return (
+                <div className="mt-1 text-[11.5px] leading-snug">
+                  {got.length > 0 && <div className="truncate font-semibold text-gold">{got[got.length - 1].title}</div>}
+                  {next && <div className="truncate text-ink-3">Next title at {next.at}</div>}
+                </div>
+              );
+            })()}
           </div>
           <div className="text-right text-[12px] leading-snug text-ink-2">
             <div>

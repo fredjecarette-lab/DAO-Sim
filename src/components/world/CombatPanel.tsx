@@ -1,5 +1,8 @@
 import React, { useState } from "react";
 import { LOG_SLOT_BY_ID, TROPHIES } from "../../data/collection";
+import type { guardianMarkOnWin } from "../../game/martialEngine";
+import { Portrait } from "../companions/shared";
+import { personalize } from "../../game/playerName";
 import { LogSlotArt } from "../collection/CollectionLog";
 import { SpoilChips, SpoilsCard } from "./SpoilsCard";
 import { CAMPAIGN_FAITH } from "../../data/campaignFaith";
@@ -27,6 +30,10 @@ interface CombatPanelProps {
   grove: SecretGroveDef | null;
   /** A won grove duel's spoils (game/groveSpoils.ts), shown before you claim them. */
   spoils?: GroveSpoils | null;
+  /** A guardian felled for the 25th, 100th or 500th time (martialEngine.guardianMarkOnWin). */
+  guardianMark?: ReturnType<typeof guardianMarkOnWin>;
+  /** For the portrait of the companion who remembers. */
+  companions?: Companion[];
   protagonistName: string;
   costumeId: string;
   weaponName: string;
@@ -94,6 +101,8 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
   target,
   grove,
   spoils,
+  guardianMark,
+  companions,
   protagonistName,
   costumeId,
   weaponName,
@@ -335,6 +344,36 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
                 resources={spoils.resources}
                 gear={spoils.gear ? { name: spoils.gear.recipe.name, rarity: spoils.gear.rarity, slot: spoils.gear.recipe.slot, artKey: spoils.gear.recipe.id } : null}
               />
+            )}
+            {guardianMark && (
+              <div className="rounded-lg border border-gold/60 px-2.5 py-2 text-left">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="font-heading text-[13.5px] font-bold text-gold">Guardian’s Mark {guardianMark.mark.roman}</span>
+                  <span className="shrink-0 text-[11px] font-semibold text-jade">
+                    +{Math.round(guardianMark.mark.dmg * 100)}% damage · +{Math.round(guardianMark.mark.spoils * 100)}% spoils here
+                  </span>
+                </div>
+                {(() => {
+                  const c = guardianMark.companionId ? companions?.find((x) => x.id === guardianMark.companionId) : undefined;
+                  return c && guardianMark.line ? (
+                    <div className="mt-1.5 flex items-start gap-2">
+                      <Portrait c={c} round className="h-9 w-9" />
+                      <p className="min-w-0 flex-1 text-[12px] leading-snug text-ink">
+                        <b className="font-semibold text-ink-2">{c.name}: </b>“{personalize(guardianMark.line)}”
+                      </p>
+                    </div>
+                  ) : null;
+                })()}
+              </div>
+            )}
+            {spoils?.cub && LOG_SLOT_BY_ID.get(`cub:${spoils.cub}`) && (
+              <div className="flex items-center gap-2.5 rounded-lg border border-gold/50 px-2.5 py-2 text-left">
+                <LogSlotArt slot={LOG_SLOT_BY_ID.get(`cub:${spoils.cub}`)!} found size={44} />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[13px] font-bold text-gold">{LOG_SLOT_BY_ID.get(`cub:${spoils.cub}`)!.name}</span>
+                  <span className="block text-[11px] text-ink-3">Follows you home · +1% hunting attack</span>
+                </span>
+              </div>
             )}
             {spoils?.trophy && LOG_SLOT_BY_ID.get(`trophy:${spoils.trophy}`) && (
               <div className="flex items-center gap-2.5 rounded-lg border border-gold/50 px-2.5 py-2 text-left">

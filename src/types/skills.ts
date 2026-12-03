@@ -113,6 +113,8 @@ export interface SkillsState {
   overseers: Partial<Record<GatheringSkillId, OverseerSlot>>;
   /** Recent level-ups (newest first) for toasts and the away card. */
   levelUps: { skill: IdleSkillId; level: number; at: number }[];
+  /** The highest total level milestone already announced (data/skills/totalLevel.ts). Optional: older saves. */
+  totalMilestone?: number;
   /** Lifetime actions per skill (Journal stats). */
   actions: Partial<Record<IdleSkillId, number>>;
   /** Highest level whose milestone reward has been paid, per skill. */

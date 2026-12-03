@@ -35,7 +35,8 @@ export const TRIB_CSS = `
 .trib-ripple { transform-box: fill-box; transform-origin: center; animation: tribRipple 760ms ${EASE} both; }
 .trib-ripple.b { animation-delay: 110ms; }
 @keyframes tribRipple { 0% { opacity: .95; transform: scale(.7) } 100% { opacity: 0; transform: scale(1.75) } }
-.trib-ring-spin { transform-box: fill-box; transform-origin: center; animation: tribSpin 9s linear infinite; }
+/* The ring's spin and crackle run on whole <svg> boxes (compositor), not on shapes inside one (repainted each frame). */
+.trib-ring-spin { transform-origin: 50% 50%; animation: tribSpin 9s linear infinite; }
 .trib-ring-spin.rev { animation-duration: 6s; animation-direction: reverse; }
 @keyframes tribSpin { to { transform: rotate(360deg) } }
 .trib-crackle { animation: tribCrackle 180ms steps(2, jump-none) infinite; }
@@ -123,7 +124,7 @@ export function useShake(ref: React.RefObject<HTMLElement | null>, count: number
 }
 
 /** The cultivator seated in meditation, ink with gold lines. `glow` lights the dantian; `tone` tints it. */
-export const Cultivator: React.FC<{ size: number; tone?: "calm" | "good" | "bad"; className?: string; style?: React.CSSProperties }> = ({
+const CultivatorInner: React.FC<{ size: number; tone?: "calm" | "good" | "bad"; className?: string; style?: React.CSSProperties }> = ({
   size,
   tone = "calm",
   className,
@@ -168,6 +169,8 @@ export const Cultivator: React.FC<{ size: number; tone?: "calm" | "good" | "bad"
     </svg>
   );
 };
+/** Drawn again only when its props change: the minigames re-render every frame (breakthrough stutter, Dec 2026). */
+export const Cultivator = React.memo(CultivatorInner);
 
 /** A jagged closed ring of radius r around (50,50), for the lightning ring. */
 export function jaggedRing(r: number, points: number, amp: number, seed: number): string {
@@ -310,18 +313,14 @@ export const EmberBurst: React.FC<{ ok: boolean; x: number; y: number; big?: boo
   );
 };
 
-/** A heavenly flame: a teardrop of fire, its tail trailing away from where it is heading. */
-export const HeavenlyFlame: React.FC<{ heat: number; angleDeg: number; size: number }> = ({ heat, angleDeg, size }) => {
+/** A heavenly flame: a teardrop of fire, its tail trailing away from where it is heading. Drawn at a fixed size and
+ *  scaled and turned by `transform` (compositor), its heat in tenths: redrawn about ten times on its way in, not every
+ *  frame (breakthrough stutter, Dec 2026). */
+const FLAME_PX = 56;
+const HeavenlyFlameArt = React.memo(({ heat }: { heat: number }) => {
   const mid = heat > 0.65 ? VERMILION : "#f0a05a";
   return (
-    <svg
-      viewBox="0 0 40 40"
-      width={size}
-      height={size}
-      aria-hidden="true"
-      className="pointer-events-none"
-      style={{ overflow: "visible", transform: `rotate(${angleDeg}deg)` }}
-    >
+    <svg viewBox="0 0 40 40" width={FLAME_PX} height={FLAME_PX} aria-hidden="true" className="pointer-events-none" style={{ overflow: "visible" }}>
       <defs>
         <radialGradient id={`tribFlame${heat > 0.65 ? "Hot" : "Warm"}`} cx="50%" cy="62%" r="55%">
           <stop offset="0%" stopColor="#fffbe8" />
@@ -337,7 +336,7 @@ export const HeavenlyFlame: React.FC<{ heat: number; angleDeg: number; size: num
       </defs>
       <circle cx="20" cy="22" r="19" fill="url(#tribFlameGlow)" opacity={0.45 + heat * 0.55} />
       {/* the flame points up in its own frame (toward the dantian once rotated) */}
-      <g className="trib-flame">
+      <g>
         <path
           d="M20 4 C23 10 29 14 28 22 C27.4 28 24 31.5 20 31.5 C16 31.5 12.6 28 12 22 C11.6 17 15 15 16 11 C17 14 18.5 15 19.6 15.4 C19 11 19 7 20 4 Z"
           fill={`url(#tribFlame${heat > 0.65 ? "Hot" : "Warm"})`}
@@ -350,7 +349,19 @@ export const HeavenlyFlame: React.FC<{ heat: number; angleDeg: number; size: num
       </g>
     </svg>
   );
-};
+});
+
+export const HeavenlyFlame: React.FC<{ heat: number; angleDeg: number; size: number }> = ({ heat, angleDeg, size }) => (
+  <span
+    className="pointer-events-none block"
+    style={{ width: FLAME_PX, height: FLAME_PX, transform: `rotate(${angleDeg}deg) scale(${size / FLAME_PX})`, willChange: "transform" }}
+  >
+    {/* The flicker runs on this box, not on a shape inside the drawing, so the compositor plays it. */}
+    <span className="trib-flame block h-full w-full">
+      <HeavenlyFlameArt heat={Math.round(heat * 10) / 10} />
+    </span>
+  </span>
+);
 
 /** A gust swirls around the cultivator: gold curls when braced, vermilion and paper when it bowls you over. */
 export const GustSwirl: React.FC<{ ok: boolean; fromDeg: number }> = ({ ok, fromDeg }) => {

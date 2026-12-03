@@ -2,7 +2,7 @@
 // character portraits, 2 or 4 per row, like the views of a folder on your PC”). Anyone with something waiting wears a
 // small vermilion seal on her portrait's corner, like a chop mark on a painting, its character saying what waits
 // (信 messages, 言 a conversation, 心 a heart event, 門 at your gate, 歉 strained); it breathes slowly and sends out an
-// ink ripple now and then, and a soft light passes over the portrait (playtest, Dec 2026: the old gold ring looked
+// ink glow now and then, and a soft light passes over the portrait (playtest, Dec 2026: the old gold ring looked
 // basic next to the rest).
 import React from "react";
 import type { Companion } from "../../types/game";
@@ -72,7 +72,7 @@ export const RosterGrid: React.FC<{ tiles: RosterGridTile[]; cols: 2 | 3 | 4 }> 
             </span>
             {status && (
               <span aria-hidden="true" className={cx("roster-seal absolute z-[2]", cols === 4 ? "right-1 top-1" : "right-1.5 top-1.5")}>
-                <span className="roster-seal-ripple" />
+                <span className="roster-seal-glow" />
                 <Seal glyph={statusGlyph(status)} tone="vermilion" size={SEAL_SIZE[cols]} />
               </span>
             )}

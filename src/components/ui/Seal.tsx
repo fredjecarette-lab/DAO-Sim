@@ -10,7 +10,7 @@ export interface SealProps {
   /** Edge length in px (default 28). */
   size?: number;
   /**
-   * The stamp: the seal comes down onto the page with a ring of ink.
+   * The stamp: the seal comes down onto the page and its ink glows faintly for a moment.
    * - `true`: when this turns on while you are looking (a goal met, a step reached, something to claim).
    * - `"moment"`: when the seal appears, for things that happen as they show (a breakthrough, a victory, a new
    *   message); inside a window it waits until the window is on screen.
@@ -72,7 +72,7 @@ export const Seal: React.FC<SealProps> = ({ glyph, tone = "vermilion", size = 28
       role={label ? "img" : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : true}
-      className={cx("relative inline-grid shrink-0", className)}
+      className={cx("relative isolate inline-grid shrink-0", className)}
       style={{ width: size, height: size }}
     >
       <span
@@ -88,7 +88,7 @@ export const Seal: React.FC<SealProps> = ({ glyph, tone = "vermilion", size = 28
       >
         <span className="ui-seal-glyph">{glyph}</span>
       </span>
-      {run > 0 && <span key={`ink${run}`} aria-hidden="true" className="seal-ink-ring pointer-events-none absolute inset-0" style={{ ["--seal-c" as string]: TONE[tone].ink }} />}
+      {run > 0 && <span key={`ink${run}`} aria-hidden="true" className="seal-ink-ring pointer-events-none absolute -inset-[30%]" style={{ ["--seal-c" as string]: TONE[tone].ink }} />}
     </span>
   );
 };

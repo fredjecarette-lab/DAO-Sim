@@ -192,24 +192,19 @@ export const TribulationGame: React.FC<MinigameProps> = ({ params, onComplete })
             </g>
           </svg>
 
-          {/* the closing ring of lightning */}
+          {/* the closing ring of lightning: scaled on its box, its spin and crackle on whole drawings (compositor) */}
           {boltIdx < boltCount && (
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 100 100"
-              className="absolute inset-0 h-full w-full overflow-visible"
-              style={{ transform: `scale(${ringScale})`, opacity: 0.3 + (1 - ring) * 0.7 }}
-            >
-              <g fill="none" strokeLinejoin="round" strokeLinecap="round">
-                <circle cx="50" cy="50" r="47" stroke="#c9ccff" strokeOpacity=".16" strokeWidth="5" />
-                <g className="trib-ring-spin">
-                  <path d={RING_A} stroke="#eef0ff" strokeWidth="1.1" />
-                </g>
-                <g className="trib-ring-spin rev trib-crackle">
-                  <path d={RING_B} stroke={ring < 0.3 ? GOLD_2 : "#c9ccff"} strokeOpacity=".75" strokeWidth=".6" />
-                </g>
-              </g>
-            </svg>
+            <div aria-hidden="true" className="absolute inset-0" style={{ transform: `scale(${ringScale})`, opacity: 0.3 + (1 - ring) * 0.7, willChange: "transform, opacity" }}>
+              <RingHalo />
+              <svg viewBox="0 0 100 100" className="trib-ring-spin absolute inset-0 h-full w-full overflow-visible">
+                <path d={RING_A} fill="none" strokeLinejoin="round" strokeLinecap="round" stroke="#eef0ff" strokeWidth="1.1" />
+              </svg>
+              <div className="trib-crackle absolute inset-0">
+                <svg viewBox="0 0 100 100" className="trib-ring-spin rev absolute inset-0 h-full w-full overflow-visible">
+                  <path d={RING_B} fill="none" strokeLinejoin="round" strokeLinecap="round" stroke={ring < 0.3 ? GOLD_2 : "#c9ccff"} strokeOpacity=".75" strokeWidth=".6" />
+                </svg>
+              </div>
+            </div>
           )}
 
           {/* the golden shield */}
@@ -261,4 +256,9 @@ export const TribulationGame: React.FC<MinigameProps> = ({ params, onComplete })
 
 const STAGE_W = "min(100%, 300px, 38vh)";
 const RING_A = jaggedRing(47, 56, 1.8, 3);
+const RingHalo = React.memo(() => (
+  <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full overflow-visible">
+    <circle cx="50" cy="50" r="47" fill="none" stroke="#c9ccff" strokeOpacity=".16" strokeWidth="5" />
+  </svg>
+));
 const RING_B = jaggedRing(46, 40, 2.6, 9);

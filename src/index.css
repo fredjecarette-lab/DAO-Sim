@@ -261,27 +261,19 @@ h1, h2, h3, h4, .font-heading, .font-seal {
   animation: uiStaggerUp 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: calc(min(var(--i, 0), 10) * 25ms);
 }
-/* Ink spreading out from a freshly stamped seal. */
-@keyframes uiInkSpread {
-  0% {
-    opacity: 0.55;
-    transform: scale(0.6);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.9);
-  }
-}
-/* The ink pressed out around a stamped seal (ui/Seal.tsx), outside its masked shape. */
+/* A freshly stamped seal (ui/Seal.tsx) gives off a faint glow of its own ink that fades: a soft light, not an
+   outline (owner, Dec 2026: the ring swelling out of every stamp looked cheap). Opacity only, so it costs nothing. */
 .seal-ink-ring {
-  border-radius: 22%;
-  box-shadow: 0 0 0 2.5px var(--seal-c), 0 0 9px 2px color-mix(in srgb, var(--seal-c) 55%, transparent);
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--seal-c) 38%, transparent), transparent);
   opacity: 0;
-  animation: uiSealInk 650ms 330ms ease-out both;
+  z-index: -1;
+  animation: uiSealInk 1100ms 300ms ease-out both;
 }
 @keyframes uiSealInk {
-  0% { opacity: 1; transform: scale(0.95) rotate(-3deg); }
-  100% { opacity: 0; transform: scale(1.45) rotate(-3deg); }
+  0% { opacity: 0; }
+  30% { opacity: 0.8; }
+  100% { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pressable,
@@ -2008,29 +2000,32 @@ header[data-app-topbar]:has(.news-wave) { animation: newsEdge 2s ease-in-out 2; 
 }
 
 /* What the level opens: the words settle in a beat after the title, then the thing's picture is set down beside
-   them with a small bounce and a gold ring that breathes out once (TopBar › LevelUpBanner). */
+   them with a small bounce and a faint gold glow that fades (TopBar › LevelUpBanner). */
 .topbar-news-opens { animation: topbarOpens 520ms ease-out 620ms both; }
 @keyframes topbarOpens {
   from { opacity: 0; transform: translateX(-6px); }
   to { opacity: 1; transform: none; }
 }
-.topbar-news-gift { animation: topbarGift 700ms cubic-bezier(0.3, 1.6, 0.5, 1) 900ms both; }
+.topbar-news-gift { isolation: isolate; animation: topbarGift 700ms cubic-bezier(0.3, 1.6, 0.5, 1) 900ms both; }
 .topbar-news-gift::after {
   content: "";
   position: absolute;
-  inset: -4px;
+  inset: -35%;
   border-radius: 9999px;
-  border: 2px solid rgba(241, 215, 150, 0.85);
+  background: radial-gradient(closest-side, rgba(241, 215, 150, 0.4), transparent);
   opacity: 0;
-  animation: topbarGiftRing 1100ms ease-out 1150ms both;
+  z-index: -1;
+  pointer-events: none;
+  animation: topbarGiftRing 1400ms ease-out 1100ms both;
 }
 @keyframes topbarGift {
   from { opacity: 0; transform: translateY(8px) scale(0.3) rotate(-14deg); }
   to { opacity: 1; transform: none; }
 }
 @keyframes topbarGiftRing {
-  0% { opacity: 0.9; transform: scale(0.7); }
-  100% { opacity: 0; transform: scale(1.45); }
+  0% { opacity: 0; }
+  35% { opacity: 1; }
+  100% { opacity: 0; }
 }
 
 /* “New” on what a level-up just opened (skills/skillUi › NewTag): gold on paper, one slow shimmer across it; a new
@@ -2380,3 +2375,8 @@ html[data-idle] :is(.gz-strip-ready, .petition-ready)::after {
 }
 /* The sand settles out of sight while it rests, and drifts back in on waking (its fade is in TopBar's inline transition). */
 html[data-idle] .qibar-dust { opacity: 0; }
+
+/* A breakthrough or a minigame covers the screen (App › sceneCover): the page beneath stops drawing and its loops
+   rest until it closes. Layout stays, so the page comes back where it was. */
+html[data-scene-cover] [data-under-scene] { visibility: hidden; }
+html[data-scene-cover] [data-under-scene] * { animation-play-state: paused !important; }

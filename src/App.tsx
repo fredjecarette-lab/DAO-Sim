@@ -3568,6 +3568,22 @@ export default function App() {
     else setSkillSheet(skill);
   };
 
+  // While a breakthrough or a minigame covers the whole screen, the page beneath stops drawing and its loops pause
+  // (owner, Dec 2026: the breakthrough stuttered; the hidden page cost about a third of each frame). A beat after it
+  // opens, so it covers the page first; at once when it closes.
+  const sceneCover = breakthroughOpen || Boolean(minigame);
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!sceneCover) {
+      root.removeAttribute("data-scene-cover");
+      return;
+    }
+    const t = window.setTimeout(() => root.setAttribute("data-scene-cover", ""), 450);
+    return () => {
+      window.clearTimeout(t);
+      root.removeAttribute("data-scene-cover");
+    };
+  }, [sceneCover]);
   const somethingOpen =
     journalOpen || menuOpen || breakthroughOpen || Boolean(minigame) || settingsOpen || samsaraOpen || creatorOpen ||
     guideOpen || Boolean(pivotalScene) || rootOpen || Boolean(activeChatId) || Boolean(activeDispatch) ||
@@ -3942,6 +3958,7 @@ export default function App() {
       />
 
       <main
+        data-under-scene=""
         className="relative z-10 mx-auto w-full max-w-3xl flex-1 px-4 pt-3"
         style={{ paddingBottom: "calc(var(--nav-h) + var(--safe-bottom) + 20px)" }}
       >

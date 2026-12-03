@@ -193,6 +193,7 @@ export const TribFireGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
           className="pointer-events-none absolute inset-0"
           style={{ background: "radial-gradient(circle, rgba(184,69,60,.34) 0%, rgba(120,36,24,.18) 38%, rgba(20,8,6,0) 70%)", opacity: 0.35 + (heat / 100) * 0.65 }}
         />
+        <FireRim />
         <svg aria-hidden="true" viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full">
           <defs>
             <linearGradient id="tribTrail" x1="1" y1="0" x2="0" y2="0">
@@ -200,16 +201,6 @@ export const TribFireGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
               <stop offset="100%" stopColor="#f0a05a" stopOpacity=".7" />
             </linearGradient>
           </defs>
-          {/* the rim where heavenly fire kindles, and the inner ring */}
-          <circle cx="50" cy="50" r={RIM} fill="none" stroke={GOLD} strokeOpacity=".3" strokeWidth=".5" />
-          <circle cx="50" cy="50" r={RIM + 1.6} fill="none" stroke={GOLD} strokeOpacity=".14" strokeWidth=".35" />
-          {Array.from({ length: 24 }, (_, k) => {
-            const a = (k / 24) * Math.PI * 2;
-            return (
-              <circle key={k} cx={50 + Math.cos(a) * RIM} cy={50 + Math.sin(a) * RIM} r={k % 3 ? 0.35 : 0.65} fill={k % 3 ? GOLD : "#f0a05a"} opacity=".55" />
-            );
-          })}
-          <circle cx="50" cy="50" r={radiusAt(KEY_REACH)} fill="none" stroke={VERMILION} strokeOpacity=".45" strokeWidth=".45" strokeDasharray="1.6 2" />
           {/* ember trails: tapered brush strokes from the rim to each live spark */}
           {live.map((s) => {
             const r = radiusAt(s.p);
@@ -299,3 +290,19 @@ export const TribFireGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
 };
 
 const ARENA_W = "min(100%, 320px, 42vh)";
+
+/** The rim where heavenly fire kindles and the inner ring: drawn once, apart from the trails that move every frame. */
+const FireRim = React.memo(() => (
+  <svg aria-hidden="true" viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full">
+    {/* the rim where heavenly fire kindles, and the inner ring */}
+    <circle cx="50" cy="50" r={RIM} fill="none" stroke={GOLD} strokeOpacity=".3" strokeWidth=".5" />
+    <circle cx="50" cy="50" r={RIM + 1.6} fill="none" stroke={GOLD} strokeOpacity=".14" strokeWidth=".35" />
+    {Array.from({ length: 24 }, (_, k) => {
+      const a = (k / 24) * Math.PI * 2;
+      return (
+        <circle key={k} cx={50 + Math.cos(a) * RIM} cy={50 + Math.sin(a) * RIM} r={k % 3 ? 0.35 : 0.65} fill={k % 3 ? GOLD : "#f0a05a"} opacity=".55" />
+      );
+    })}
+    <circle cx="50" cy="50" r={radiusAt(KEY_REACH)} fill="none" stroke={VERMILION} strokeOpacity=".45" strokeWidth=".45" strokeDasharray="1.6 2" />
+  </svg>
+));

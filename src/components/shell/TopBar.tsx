@@ -301,6 +301,7 @@ export const TopBar: React.FC<TopBarProps> = ({
     <header
       ref={ref}
       data-app-topbar=""
+      data-under-scene=""
       data-tutorial="status-bar"
       // Above sheets, dialogs and pages (z 40-50), below scenes and story moments (z 55+): see utils/windowNav.ts.
       className="ui-lacquer sticky top-0 z-[52] border-b-2 border-gold shadow-[0_4px_14px_-6px_rgba(10,10,16,0.6)]"

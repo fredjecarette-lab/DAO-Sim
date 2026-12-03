@@ -158,6 +158,7 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
       )}
       {station === "forge" && (
         <ForgePanel
+          game={game}
           busy={busy}
           stones={game.stones}
           forgeBuildingLevel={game.buildings.artifact_forge ?? 0}

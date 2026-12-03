@@ -2,7 +2,8 @@ import { tierRarity } from "../data/itemRarity";
 import { formatNum } from "../utils/formatNum";
 import { ZONES } from "../data/martial/zones";
 import { FAIL_RULES, failChance, sureLevel } from "../data/skills/failure";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { ArmsLadderPanel } from "./forge/ArmsLadder";
 import { SLOT_NAMES } from "../data/martial/slots";
 import {
   FORGE_RECIPES,
@@ -221,6 +222,8 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
 // ---------------------------------------------------------------------------
 
 interface ForgePanelProps {
+  /** The whole state, for the Ladder of Arms at the top (forge/ArmsLadder.tsx). */
+  game?: import("../types/game").GameState;
   /** True while this station's queue is full. */
   busy?: boolean;
   stones: number;
@@ -326,6 +329,7 @@ const InputChips: React.FC<{
 );
 
 export const ForgePanel: React.FC<ForgePanelProps> = ({
+  game,
   busy = false,
   stones,
   forgeBuildingLevel,
@@ -366,6 +370,13 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
   // A second row narrows the list by kind (playtest: "only swords", "only pickaxes" instead of a long list),
   // plus "Ready": what you can forge right now.
   const [kind, setKind] = useState<string>("all");
+  // The ladder's “Its blueprints” turns the list to that line and brings it into view.
+  const blueprintsRef = useRef<HTMLDivElement>(null);
+  const showLine = (zi: number) => {
+    setSlotFilter(`line:${zi}`);
+    setKind("all");
+    window.setTimeout(() => blueprintsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 320);
+  };
   useEffect(() => setKind("all"), [slotFilter]);
   const forgingLevel = forgingProg.level;
   const recipeReady = (r: (typeof FORGE_RECIPES)[number]) =>
@@ -476,8 +487,11 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
     <div className="space-y-4">
       <FreshGearRow gear={gear} worn={wornGear} onEquip={onEquipGear} onManageGear={onManageGear} />
 
+      {game && <ArmsLadderPanel game={game} onShowLine={showLine} />}
+
       <CommissionsPanel commissions={commissions} deliverLabel="Deliver" onDeliver={onFulfillCommission} />
 
+      <div ref={blueprintsRef} className="scroll-mt-[72px]" />
       <Panel>
         <ScrollHeader title="Blueprints" meta={status} right={<SkillLink skill="forging" xp={skillXp.forging ?? 0} />} />
         {toolbar}

@@ -1,5 +1,6 @@
 // Character › Life: the skill grid (all 12 skills) and each skill's own screen.
 
+import { WorkmateButton } from "./Workmate";
 import { CollectionLogRow } from "../collection/CollectionLog";
 import { nextTotalLevelMilestone, totalLevelMilestonesReached } from "../../data/skills/totalLevel";
 import { ZONES } from "../../data/martial/zones";
@@ -327,6 +328,7 @@ export const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; i
               <h2 className="truncate font-heading text-[17px] font-extrabold leading-tight text-ink">{def.name}</h2>
               <SkillXpStrip className="mt-0.5" compact xp={game.skillXp[skill] ?? 0} rate={xpRate(game, skill)} skill={skill} />
             </div>
+            <WorkmateButton game={game} skill={skill} onPick={props.actions.setWorkmate} />
             <GarbButton game={game} skill={skill} />
           </div>
         </Panel>
@@ -338,6 +340,7 @@ export const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; i
               <h2 className="font-heading text-[20px] font-extrabold leading-tight text-ink">{def.name}</h2>
               <p className="text-[12px] leading-snug text-ink-2">{def.blurb}</p>
             </div>
+            <WorkmateButton game={game} skill={skill} onPick={props.actions.setWorkmate} />
           </div>
           <SkillXpStrip className="mt-2.5" xp={game.skillXp[skill] ?? 0} rate={xpRate(game, skill)} skill={skill} />
           {activity && (

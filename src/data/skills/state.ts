@@ -90,6 +90,20 @@ export function normalizeSkillsState(raw: unknown): SkillsState {
       ? Object.fromEntries(Object.entries(r.outfits as Record<string, unknown>).map(([k, v]) => [k, strArray(v)]))
       : {},
     outfitFinds: Array.isArray(r.outfitFinds) ? (r.outfitFinds as SkillsState["outfitFinds"])!.slice(0, 10) : [],
+    // The highest total level milestone already announced (data/skills/totalLevel.ts).
+    ...(typeof r.totalMilestone === "number" ? { totalMilestone: r.totalMilestone } : {}),
+    // Working side by side (game/workTogether.ts): who works beside you and the hours you have shared.
+    ...(isObj(r.work)
+      ? {
+          work: {
+            ...(typeof (r.work as Record<string, unknown>).mate === "string" ? { mate: (r.work as Record<string, unknown>).mate as string } : {}),
+            hours: numRecord((r.work as Record<string, unknown>).hours),
+            paid: numRecord((r.work as Record<string, unknown>).paid),
+            scenes: numRecord((r.work as Record<string, unknown>).scenes),
+            ...(isObj((r.work as Record<string, unknown>).day) ? { day: (r.work as Record<string, unknown>).day as { key: string; gained: number } } : {}),
+          },
+        }
+      : {}),
   };
 }
 

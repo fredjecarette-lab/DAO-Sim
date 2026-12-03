@@ -29,7 +29,7 @@ try {
 // Small icon copies (192 px, written by the build: vite.config.ts smallArtCopies) of the pictures lists draw tiny.
 let SMALL_FILES: Record<string, string> = {};
 try {
-  SMALL_FILES = import.meta.glob("../art/gemini/{items,gear,skills,outfits,creatures,techniques,spots,blessings,roots,trophies}/**/*.{webp,png,jpg}", {
+  SMALL_FILES = import.meta.glob("../art/gemini/{items,gear,skills,outfits,creatures,techniques,spots,blessings,roots,trophies,keepsakes}/**/*.{webp,png,jpg}", {
     eager: true,
     query: "?small",
     import: "default",

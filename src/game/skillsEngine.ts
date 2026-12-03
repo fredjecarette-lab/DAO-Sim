@@ -58,6 +58,7 @@ import {
 } from "../data/skills/bonuses";
 import { GATHER_PACE, RARE_FIND } from "../data/skills/nodes";
 import { rollGatheringMoment } from "./gatheringLore";
+import { stepWorkTogether } from "./workTogether";
 import { CROP_DEFS, cropUnlocked, farmingHarvestXp } from "../data/skills/farming";
 import { BLESSINGS, MEDITATION_SPOTS, getMeditationSpot } from "../data/skills/inner";
 import { milestoneReward, petForSkill } from "../data/skills/milestones";
@@ -454,6 +455,9 @@ export function stepLifeSkills(prev: GameState, elapsedMs: number, now = Date.no
     }
     state = { ...state, lifeSkills: { ...state.lifeSkills, overseers: nextOverseers } };
   }
+
+  // 2b) The companion working beside you: hours together, bond and their scenes (game/workTogether.ts).
+  state = stepWorkTogether(state, elapsedMs, now);
 
   // 3) Meditation: always running while you cultivate.
   const secs = elapsedMs / 1000;

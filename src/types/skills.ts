@@ -111,6 +111,8 @@ export interface SkillsState {
   devotion: number;
   activeBlessings: string[];
   overseers: Partial<Record<GatheringSkillId, OverseerSlot>>;
+  /** The companion working beside you and the hours you have shared (game/workTogether.ts). Optional: older saves. */
+  work?: import("../game/workTogether").WorkState;
   /** Recent level-ups (newest first) for toasts and the away card. */
   levelUps: { skill: IdleSkillId; level: number; at: number }[];
   /** The highest total level milestone already announced (data/skills/totalLevel.ts). Optional: older saves. */

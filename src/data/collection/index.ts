@@ -16,6 +16,7 @@ import { SPIRIT_PETS } from "../skills/milestones";
 import { CUB_BY_ZONE, CUB_ODDS } from "../martial/guardianMarks";
 import { SKILL_DEFS } from "../skills/skillDefs";
 import { OUTFITS, OUTFIT_PIECES, outfitArtId } from "../skills/outfits";
+import { WORK_TOGETHER } from "../companions/workTogether";
 
 export type { TrophyDef } from "./types";
 
@@ -29,7 +30,7 @@ export const trophyChance = (rank: number) => 1 / (rank >= 10 ? TROPHY_ODDS.guar
 /** A keepsake you already have goes to the Treasure Pavilion: this many of the creature's kills' worth of stones. */
 export const TROPHY_DUPLICATE_KILLS = 60;
 
-export type LogSlotKind = "trophy" | "cub" | "gear" | "pet" | "outfit";
+export type LogSlotKind = "trophy" | "cub" | "gear" | "pet" | "outfit" | "joint";
 
 export interface LogSlot {
   /** "trophy:<monsterId>", "cub:<zoneId>", "gear:<recipeId>", "pet:<petId>", "outfit:<skill>_<piece>". */
@@ -53,7 +54,7 @@ export interface LogPage {
   slots: LogSlot[];
 }
 
-export const LOG_SLOT_PREFIX: Record<LogSlotKind, string> = { trophy: "trophy:", cub: "cub:", gear: "gear:", pet: "pet:", outfit: "outfit:" };
+export const LOG_SLOT_PREFIX: Record<LogSlotKind, string> = { trophy: "trophy:", cub: "cub:", gear: "gear:", pet: "pet:", outfit: "outfit:", joint: "joint:" };
 
 function buildPages(): LogPage[] {
   const pages: LogPage[] = ZONES.map((zone, zi) => {
@@ -96,6 +97,20 @@ function buildPages(): LogPage[] {
     slots: OUTFITS.flatMap((o) =>
       OUTFIT_PIECES.map((piece): LogSlot => ({ id: `outfit:${outfitArtId(o.skill, piece)}`, kind: "outfit", name: o.pieces[piece], from: o.name, ref: `${o.skill}:${piece}` }))
     ),
+  });
+  // What you made with each companion after ten hours at their craft side by side (game/workTogether.ts).
+  // `from` names the companion as {companion}: the log fills in their name.
+  pages.push({
+    id: "made",
+    title: "Made Together",
+    group: "crafts",
+    slots: Object.entries(WORK_TOGETHER).map(([id, d]): LogSlot => ({
+      id: `joint:${id}`,
+      kind: "joint",
+      name: d.keepsake.name,
+      from: `Ten hours beside {companion} at ${SKILL_DEFS[d.craft].name}`,
+      ref: id,
+    })),
   });
   return pages;
 }

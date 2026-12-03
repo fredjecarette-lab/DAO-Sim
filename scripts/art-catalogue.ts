@@ -5,6 +5,7 @@
 //   npx tsx scripts/art-catalogue.ts            prints coverage per category
 //   npx tsx scripts/art-catalogue.ts --missing  also lists the missing ids
 
+import { WORK_TOGETHER } from "../src/data/companions/workTogether";
 import { OUTFITS, OUTFIT_PIECES, outfitArtId } from "../src/data/skills/outfits";
 import { TROPHIES } from "../src/data/collection";
 import fs from "node:fs";
@@ -115,6 +116,8 @@ export function buildCatalogue(): Record<string, string[]> {
     outfits: OUTFITS.flatMap((o) => OUTFIT_PIECES.map((p) => outfitArtId(o.skill, p))),
     // Collection Log keepsakes (data/collection, docs/gemini-content/TROPHIES_BRIEF.md): one cut-out per creature.
     trophies: Object.keys(TROPHIES),
+    // Made together (data/companions/workTogether*.ts): the keepsake you make with each companion, a cut-out.
+    keepsakes: Object.keys(WORK_TOGETHER),
     "gear/slot": uniq(FORGE_RECIPES.map((r) => r.slot)),
     "gear/type": WEAPON_TYPES,
     "gear/recipe": uniq(FORGE_RECIPES.map((r) => r.id)),

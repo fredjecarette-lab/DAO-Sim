@@ -9,8 +9,9 @@
 // of steam, the finished talisman flares; it lands, glints, and flies into the loot feed.
 // Everything runs on the Web Animations API and CSS loops against refs (transform and opacity only).
 
+import { workmate } from "../../game/workTogether";
 import React, { useEffect, useRef } from "react";
-import type { GameState } from "../../types/game";
+import type { GameState, IdleSkillId } from "../../types/game";
 import { JobStation, TimedJob, jobUnitsDue, stationBuildingLevel } from "../../data/timedActions";
 import { getBuildingStageArt } from "../../data/buildingIllustrations";
 import { STATION_BUILDING } from "../../data/timedActions";
@@ -437,6 +438,8 @@ export interface CraftStageProps {
   className?: string;
 }
 
+const MATE_CRAFT: Partial<Record<JobStation, IdleSkillId>> = { alchemy: "alchemy", forge: "forging", scribe: "scribing", cooking: "cooking" };
+
 export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idleStation, heroPortrait, className }) => {
   const station = (job?.station ?? idleStation) as JobStation;
   const reduced = useReducedMotion();
@@ -730,6 +733,8 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
     scribe: { right: "12%", bottom: 6, width: 122, height: 102 },
     tempering: { left: "calc(50% - 75px)", bottom: 4, width: 150, height: 130 },
   };
+  const mate = MATE_CRAFT[station] ? workmate(game) : undefined;
+  const mateFigure = mate ? artFor("figures/companions", mate.id) : undefined;
   const HERO_LEFT: Record<string, string> = { cooking: "24%", alchemy: "20%", forge: "18%", scribe: "26%", tempering: "calc(50% - 40px)" };
 
   return (
@@ -823,6 +828,16 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
             </div>
           )}
         </div>
+
+        {/* The companion working beside you (game/workTogether.ts), a step behind */}
+        {mateFigure && (
+          <div className="pointer-events-none absolute z-[1]" style={{ left: `calc(${HERO_LEFT[station]} - 58px)`, bottom: 14 }}>
+            <div className="hs-shadow" style={{ width: 52 }} />
+            <div className="hs-idle" style={{ animationDelay: "-1.1s" }}>
+              <img src={mateFigure} alt={mate?.name ?? ""} decoding="async" className="object-contain object-bottom" style={{ height: 100, width: 80 }} />
+            </div>
+          </div>
+        )}
 
         {/* You */}
         <div className="absolute z-[2]" style={{ left: HERO_LEFT[station], bottom: 8 }}>

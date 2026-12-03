@@ -39,7 +39,7 @@ export const TrailsRow: React.FC<{ game: GameState; className?: string }> = ({ g
   if (!t) return null;
   const held = TRAIL_TIERS.filter((k) => (t.slips?.[k] ?? 0) > 0);
   const a = t.active;
-  const note = a ? `${TRAIL_TIER[a.tier].name} · ${a.at + 1}/${a.steps.length}` : held.length ? held.map((k) => TRAIL_TIER[k].name).join(" · ") : "No slip in hand";
+  const note = a ? `${TRAIL_TIER[a.tier].name} · ${a.at + 1}/${a.steps.length}` : held.length ? held.map((k) => TRAIL_TIER[k].glyph).join(" ") : "None in hand";
   return (
     <button
       type="button"
@@ -58,8 +58,8 @@ export const TrailsRow: React.FC<{ game: GameState; className?: string }> = ({ g
 };
 
 /** One dot per riddle: the one you are on lit, those behind you greyed, those ahead plain. */
-const StepDots: React.FC<{ at: number; total: number }> = ({ at, total }) => (
-  <div className="flex items-center justify-center gap-1.5" aria-label={`Riddle ${at + 1} of ${total}`}>
+const StepDots: React.FC<{ at: number; total: number; casket?: boolean }> = ({ at, total, casket }) => (
+  <div className="flex items-center justify-center gap-1.5" aria-label={at >= 0 ? `Riddle ${at + 1} of ${total}` : `${total} riddles`}>
     {Array.from({ length: total }, (_, i) => (
       <span
         key={i}
@@ -69,11 +69,20 @@ const StepDots: React.FC<{ at: number; total: number }> = ({ at, total }) => (
         )}
       />
     ))}
+    {casket && (
+      <>
+        <span className="h-px w-3 bg-gold/40" />
+        <Seal glyph="匣" tone="gold" size={20} />
+      </>
+    )}
   </div>
 );
 
 const ActiveTrailPanel: React.FC<{ game: GameState; setGame: SetGame; onGo: (tab: JumpTarget, sub?: string) => void }> = ({ game, setGame, onGo }) => {
-  const a = getTrails(game).active!;
+  const t = getTrails(game);
+  const a = t.active!;
+  const others = TRAIL_TIERS.filter((k) => (t.slips?.[k] ?? 0) > 0);
+  const opening = trailLines(a.companionId)?.open;
   const [hint, setHint] = useState<number | null>(null);
   const step = a.steps[a.at];
   const comp = a.companionId ? game.companions.find((c) => c.id === a.companionId) : undefined;
@@ -88,7 +97,7 @@ const ActiveTrailPanel: React.FC<{ game: GameState; setGame: SetGame; onGo: (tab
   const have = step.kind === "item" ? game.resources[step.key] ?? 0 : 0;
   return (
     <div className="space-y-3">
-      <StepDots at={a.at} total={a.steps.length} />
+      <StepDots at={a.at} total={a.steps.length} casket />
       <blockquote className="rounded-lg border border-gold/40 bg-gold/5 px-3 py-3 text-center font-heading text-[15px] italic leading-relaxed text-ink">
         {stepRiddle(step)}
       </blockquote>
@@ -97,9 +106,12 @@ const ActiveTrailPanel: React.FC<{ game: GameState; setGame: SetGame; onGo: (tab
           <Portrait c={comp} round className="h-10 w-10" />
           <div className="min-w-0 flex-1 text-[12.5px] leading-snug">
             {hint === null ? (
-              <button type="button" onClick={() => setHint(a.at)} className="pressable rounded-md border border-[color:var(--hairline)] px-2.5 py-1.5 font-semibold text-ink-2">
-                Ask {comp.name.split(" ").slice(-1)[0]}
-              </button>
+              <>
+                {a.at === 0 && opening && <p className="mb-1.5 italic text-ink-2">“{personalize(opening)}”</p>}
+                <button type="button" onClick={() => setHint(a.at)} className="pressable rounded-md border border-[color:var(--hairline)] px-2.5 py-1.5 font-semibold text-ink-2">
+                  Ask {comp.name.split(" ").slice(-1)[0]}
+                </button>
+              </>
             ) : (
               <p className="text-ink">“{personalize(stepHint(comp.id, step, a.at) ?? stepAnswer(step))}”</p>
             )}
@@ -116,7 +128,7 @@ const ActiveTrailPanel: React.FC<{ game: GameState; setGame: SetGame; onGo: (tab
       )}
       {(step.kind === "hunt" || step.kind === "gather") && met && (
         <div>
-          <div className="mb-1 text-[11.5px] font-semibold text-jade">Searching here…</div>
+          <div className="mb-1 text-[11.5px] font-semibold text-jade">Searching…</div>
           <ProgressBar size="sm" tone="gold" value={Math.min(1, (a.searchMs ?? 0) / TRAIL_TUNING.searchMs)} label="Searching" />
         </div>
       )}
@@ -127,13 +139,18 @@ const ActiveTrailPanel: React.FC<{ game: GameState; setGame: SetGame; onGo: (tab
       ) : !met || step.kind === "skill" ? (
         hint !== null && (
           <Button variant="ghost" block onClick={go}>
-            {step.kind === "skill" ? SKILL_PLACE[step.skill].cta : step.kind === "hunt" ? "To the hunting grounds" : "To the Spirit Vein"}
+            {step.kind === "skill" ? SKILL_PLACE[step.skill].cta : step.kind === "hunt" ? "Hunting grounds" : "Spirit Vein"}
           </Button>
         )
       ) : null}
-      <button type="button" onClick={() => setGame(abandonTrail)} className="block w-full text-center text-[11.5px] text-ink-3 underline underline-offset-2">
-        Put the slip aside
-      </button>
+      <div className="flex items-center gap-1.5 border-t border-[color:var(--hairline)] pt-2.5">
+        {others.map((k) => (
+          <Seal key={k} glyph={TRAIL_TIER[k].glyph} tone="muted" size={20} label={TRAIL_TIER[k].name} />
+        ))}
+        <button type="button" onClick={() => setGame(abandonTrail)} className="ml-auto text-[11.5px] font-semibold text-ink-3">
+          Set aside
+        </button>
+      </div>
     </div>
   );
 };
@@ -143,7 +160,7 @@ const SlipPicker: React.FC<{ game: GameState; tier: TrailTier; onOpen: (companio
   const comps = game.companions.filter((c) => c.recruited).sort((a, b) => b.affection - a.affection);
   return (
     <div className="space-y-2">
-      <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-gold">Read it with</div>
+      <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-gold">Read with</div>
       <div className="grid grid-cols-4 gap-2">
         {comps.map((c) => (
           <button key={c.id} type="button" onClick={() => onOpen(c.id)} className="pressable flex min-w-0 flex-col items-center gap-1">
@@ -151,10 +168,11 @@ const SlipPicker: React.FC<{ game: GameState; tier: TrailTier; onOpen: (companio
             <span className="w-full truncate text-center text-[10.5px] font-semibold text-ink-2">{c.name.split(" ").slice(-1)[0]}</span>
           </button>
         ))}
+        <button type="button" onClick={() => onOpen(undefined)} className="pressable flex min-w-0 flex-col items-center gap-1">
+          <span className="grid h-12 w-12 place-items-center rounded-full border border-dashed border-ink/30 font-heading text-[17px] text-ink-3">独</span>
+          <span className="w-full truncate text-center text-[10.5px] font-semibold text-ink-3">Alone</span>
+        </button>
       </div>
-      <button type="button" onClick={() => onOpen(undefined)} className="text-[11.5px] font-semibold text-ink-3 underline underline-offset-2">
-        Read it alone
-      </button>
       <span className="sr-only">{TRAIL_TIER[tier].name}</span>
     </div>
   );
@@ -172,8 +190,7 @@ const TrailsSheet: React.FC<{ game: GameState; setGame: SetGame; open: boolean; 
   const held = TRAIL_TIERS.filter((k) => (t.slips?.[k] ?? 0) > 0);
   const a = t.active;
   const opening = picking && held.includes(picking) ? picking : null;
-  const lines = trailLines(a?.companionId);
-  const done = TRAIL_TIERS.filter((k) => (t.done?.[k] ?? 0) > 0);
+  const comp = a?.companionId ? game.companions.find((c) => c.id === a.companionId) : undefined;
   return (
     <Sheet
       open={open}
@@ -182,7 +199,7 @@ const TrailsSheet: React.FC<{ game: GameState; setGame: SetGame; open: boolean; 
         onClose();
       }}
       title={a ? TRAIL_TIER[a.tier].name : "Treasure Trails"}
-      subtitle={a ? (lines ? personalize(lines.open) : "An old hand’s riddles, one at a time") : "Sealed slips turn up while you hunt, gather and craft"}
+      subtitle={a ? (comp ? `with ${comp.name}` : undefined) : undefined}
       leading={<Seal glyph={a ? TRAIL_TIER[a.tier].glyph : "謎"} tone="gold" size={34} />}
     >
       <div className="space-y-4 pb-2">
@@ -196,7 +213,16 @@ const TrailsSheet: React.FC<{ game: GameState; setGame: SetGame; open: boolean; 
             }}
           />
         )}
-        {!a && held.length === 0 && <p className="text-[12.5px] leading-snug text-ink-2">No slip in hand. One turns up about once an hour of hunting, gathering or crafting; the further afield, the finer the slip.</p>}
+        {!a && held.length === 0 && (
+          <div className="flex flex-col items-center gap-2 py-3 text-center">
+            <div className="flex gap-2">
+              {TRAIL_TIERS.map((k) => (
+                <Seal key={k} glyph={TRAIL_TIER[k].glyph} tone="muted" size={32} />
+              ))}
+            </div>
+            <p className="text-[12.5px] text-ink-3">None in hand. They turn up as you hunt, gather and craft.</p>
+          </div>
+        )}
         {!a && held.length > 0 && (
           <div className="space-y-2">
             {held.map((k) => (
@@ -205,9 +231,11 @@ const TrailsSheet: React.FC<{ game: GameState; setGame: SetGame; open: boolean; 
                   <Seal glyph={TRAIL_TIER[k].glyph} tone="gold" size={32} />
                   <span className="min-w-0 flex-1">
                     <span className="block text-[13px] font-bold text-ink">{TRAIL_TIER[k].name}</span>
-                    <span className="block text-[11px] text-ink-3">{TRAIL_TIER[k].steps} riddles</span>
+                    <span className="mt-1 flex">
+                      <StepDots at={-1} total={TRAIL_TIER[k].steps} />
+                    </span>
                   </span>
-                  <span className="text-[12px] font-semibold text-gold">Break the seal</span>
+                  <span className="text-[12px] font-semibold text-gold">{opening === k ? "" : "Open ›"}</span>
                 </button>
                 {opening === k && (
                   <div className="mt-2.5 border-t border-[color:var(--hairline)] pt-2.5">
@@ -225,8 +253,6 @@ const TrailsSheet: React.FC<{ game: GameState; setGame: SetGame; open: boolean; 
             ))}
           </div>
         )}
-        {a && held.length > 0 && <p className="text-[11.5px] text-ink-3">Also in hand: {held.map((k) => TRAIL_TIER[k].name).join(", ")}</p>}
-        {done.length > 0 && <p className="text-[11.5px] text-ink-3">Followed to the end: {done.map((k) => `${TRAIL_TIER[k].name} ×${t.done?.[k]}`).join(" · ")}</p>}
       </div>
     </Sheet>
   );
@@ -257,7 +283,7 @@ const SlipCard: React.FC<{ game: GameState; setGame: SetGame; hold?: boolean; on
       width="md"
       closeLabel="Later"
       title={def ? `A ${def.name}` : ""}
-      subtitle="Sealed, and addressed to nobody"
+      subtitle="Sealed, addressed to nobody"
       leading={<Seal glyph={def?.glyph ?? "謎"} tone="gold" size={40} stamp="moment" />}
       footer={
         <div className="grid grid-cols-2 gap-2">
@@ -271,14 +297,14 @@ const SlipCard: React.FC<{ game: GameState; setGame: SetGame; hold?: boolean; on
               onRead();
             }}
           >
-            Read it
+            Open
           </Button>
         </div>
       }
     >
-      <p className="py-1 text-center text-[13px] italic leading-snug text-ink-2">
-        Someone long ago left riddles for whoever found this. At the end of them, a casket. Read it with a companion, or alone.
-      </p>
+      <div className="py-2">
+        <StepDots at={-1} total={def?.steps ?? 3} casket />
+      </div>
     </ParchmentDialog>
   );
 };

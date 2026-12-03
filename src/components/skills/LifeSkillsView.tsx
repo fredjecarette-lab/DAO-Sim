@@ -6,7 +6,6 @@ import { CollectionLogRow } from "../collection/CollectionLog";
 import { nextTotalLevelMilestone, totalLevelMilestonesReached } from "../../data/skills/totalLevel";
 import { ZONES } from "../../data/martial/zones";
 import { COMBAT, levelForTier } from "../../game/combatMath";
-import { SEAL_SET_REWARDS } from "../../data/skills/milestones";
 import { formatNum } from "../../utils/formatNum";
 import React, { useEffect, useState } from "react";
 import { gatherNodeId } from "../../data/skills/state";
@@ -23,7 +22,7 @@ import { SKILL_TUNING } from "../../data/skills/tuning";
 import { levelProgress } from "../../data/skills/xp";
 import { currentActivity, skillLevel, totalSkillLevel } from "../../game/skillsEngine";
 import type { LifeSkillActions } from "../../hooks/useLifeSkillActions";
-import { BackLink, Button, FadeSwitch, InkIcon, ItemIcon, Panel, ProgressBar, RibbonTabs, ScrollHeader, Stagger, cx } from "../ui";
+import { BackLink, Button, FadeSwitch, InkIcon, ItemIcon, Panel, ProgressBar, RibbonTabs, ScrollHeader, Seal, Stagger, cx } from "../ui";
 import { CROPS, calculateEconomyRates } from "../../data/gameData";
 import { CROP_ORDER, farmingGrowBonus, farmingHarvestXp } from "../../data/skills/farming";
 import { formatDuration } from "../../data/timedActions";
@@ -123,21 +122,28 @@ const SkillGrid: React.FC<{ game: GameState; onOpenSkill: (s: IdleSkillId) => vo
               return (
                 <div className="mt-1 text-[11.5px] leading-snug">
                   {got.length > 0 && <div className="truncate font-semibold text-gold">{got[got.length - 1].title}</div>}
-                  {next && <div className="truncate text-ink-3">Next title at {next.at}</div>}
+                  {next && (
+                    <div className="mt-1 flex items-center gap-1.5" aria-label={`Next title at ${next.at}`}>
+                      <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-ink/10">
+                        <span className="block h-full rounded-full bg-gold/80" style={{ width: `${Math.min(100, (total / next.at) * 100)}%` }} />
+                      </span>
+                      <span className="shrink-0 text-[10.5px] tabular-nums text-ink-3">{next.at}</span>
+                    </div>
+                  )}
                 </div>
               );
             })()}
           </div>
           <div className="text-right text-[12px] leading-snug text-ink-2">
-            <div>
-              Dao Seals <b className="tabular-nums text-ink">{seals}</b>/{SKILL_ORDER.length}
+            <div className="flex items-center justify-end gap-1.5">
+              <Seal glyph="印" tone={seals > 0 ? "gold" : "muted"} size={18} />
+              <b className="tabular-nums text-ink">{seals}</b>
+              <span className="text-ink-3">/{SKILL_ORDER.length} Seals</span>
             </div>
-            {(() => {
-              const next = SEAL_SET_REWARDS.find((r) => seals < r.count);
-              return next ? <div className="text-[11px] text-ink-3">At {next.count}: {next.text.split(": ")[1]}</div> : null;
-            })()}
-            <div>
-              Spirit pets <b className="tabular-nums text-ink">{pets.length}</b>/{SPIRIT_PETS.length}
+            <div className="mt-1 flex items-center justify-end gap-1.5">
+              <Seal glyph="灵" tone={pets.length > 0 ? "gold" : "muted"} size={18} />
+              <b className="tabular-nums text-ink">{pets.length}</b>
+              <span className="text-ink-3">/{SPIRIT_PETS.length} Pets</span>
             </div>
           </div>
         </div>
@@ -151,18 +157,17 @@ const SkillGrid: React.FC<{ game: GameState; onOpenSkill: (s: IdleSkillId) => vo
             ))}
           </div>
         )}
-        <button
+        {activeNode && <button
           type="button"
-          onClick={() => activeNode && onOpenSkill(activeNode.skill)}
-          disabled={!activeNode}
+          onClick={() => onOpenSkill(activeNode.skill)}
           className="pressable mt-2.5 flex min-h-[44px] w-full items-center gap-2 rounded-lg bg-paper-4 px-3 text-left"
         >
-          <InkIcon name="wheel" size={18} className={cx("shrink-0", activeNode ? "text-jade" : "text-ink-3")} />
+          <InkIcon name="wheel" size={18} className="shrink-0 text-jade" />
           <span className="min-w-0 flex-1 line-clamp-2 text-[12.5px] font-semibold leading-snug text-ink">
-            {activeNode ? `${SKILL_DEFS[activeNode.skill].verb}: ${activeNode.name}` : "Not gathering right now"}
+            {`${SKILL_DEFS[activeNode.skill].verb}: ${activeNode.name}`}
           </span>
-          {activeNode && <InkIcon name="chevronRight" size={16} className="shrink-0 text-vermilion" />}
-        </button>
+          <InkIcon name="chevronRight" size={16} className="shrink-0 text-vermilion" />
+        </button>}
       </Panel>
 
       {GROUPS.map((group) => (

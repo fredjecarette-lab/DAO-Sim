@@ -48,47 +48,37 @@ const NeedChips: React.FC<{ t: LadderTier; styleName: string }> = ({ t, styleNam
   </span>
 );
 
-type RungState = "yours" | "next" | "done" | "open" | "locked";
+type RungState = "yours" | "done" | "ahead";
 
-function rungState(l: Ladder, t: LadderTier): RungState {
-  if (t.tier === l.yours) return "yours";
-  if (l.yours > 0 && t.tier < l.yours) return "done";
-  if (!t.regionOpen) return "locked";
-  return t.tier === (l.yours ? l.yours + 1 : 1) ? "next" : "open";
-}
-
-const STATE_TAG: Record<RungState, string> = { yours: "Worn", next: "Next", done: "Behind you", open: "", locked: "Closed" };
+/** Yours lit, the tiers behind you greyed, the ones ahead plain. */
+const rungState = (l: Ladder, t: LadderTier): RungState => (t.tier === l.yours ? "yours" : t.tier < l.yours ? "done" : "ahead");
 
 /** One rung of the ladder. */
 const Rung: React.FC<{ l: Ladder; t: LadderTier; last: boolean; onOpen: (tier: number) => void }> = ({ l, t, last, onOpen }) => {
   const state = rungState(l, t);
   const styleName = SKILL_DEFS[l.style].name;
-  const ready = t.regionOpen && t.wield.ok && t.wear.ok;
   return (
     <li className={cx("arms-rung relative", `arms-rung-${state}`, last && "arms-rung-last")}>
       <button
         type="button"
         onClick={() => onOpen(t.tier)}
         className="pressable relative flex w-full items-center gap-2.5 rounded-lg py-1.5 pl-1 pr-2 text-left"
-        aria-label={`Tier ${t.tier}, ${t.setName}${STATE_TAG[state] ? `: ${STATE_TAG[state]}` : ""}`}
+        aria-label={`Tier ${t.tier}, ${t.setName}`}
+        aria-current={state === "yours" ? "true" : undefined}
       >
         <span className={cx("arms-badge relative z-[1] grid h-8 w-8 shrink-0 place-items-center rounded-full font-heading text-[13px] font-bold tabular-nums")}>{t.tier}</span>
-        <span className={cx("relative shrink-0", !t.regionOpen && "opacity-40 grayscale")}>
+        <span className="relative shrink-0">
           <ItemIcon kind="gear" itemKey="armor" artKey={t.artId} size={44} rarity={null} />
         </span>
         <span className="min-w-0 flex-1">
-          <span className={cx("block truncate text-[13px] font-bold leading-tight", t.regionOpen ? "text-ink" : "text-ink-3")}>{t.setName}</span>
+          <span className="block truncate text-[13px] font-bold leading-tight text-ink">{t.setName}</span>
           <span className="flex min-w-0 text-[11px] leading-snug text-ink-3">
             <span className="truncate">{t.region}</span>
-            <span className="shrink-0 whitespace-pre tabular-nums">{` · ${t.owned.size}/${t.pieces.length}`}{t.worn ? ` · ${t.worn} worn` : ""}</span>
+            <span className="shrink-0 whitespace-pre tabular-nums">{` · ${t.owned.size}/${t.pieces.length}`}</span>
           </span>
           <NeedChips t={t} styleName={styleName} />
         </span>
-        <span className="flex shrink-0 flex-col items-end gap-1">
-          {STATE_TAG[state] && <span className={cx("arms-tag rounded-full px-1.5 text-[10px] font-bold uppercase leading-[17px] tracking-[0.06em]", `arms-tag-${state}`)}>{STATE_TAG[state]}</span>}
-          {state !== "yours" && state !== "done" && ready && <span className="text-[10.5px] font-semibold text-jade">Can wear</span>}
-          <span className="text-[13px] text-ink-3" aria-hidden="true">›</span>
-        </span>
+        <span className="shrink-0 text-[13px] text-ink-3" aria-hidden="true">›</span>
       </button>
     </li>
   );
@@ -156,9 +146,6 @@ export const ArmsLadderPanel: React.FC<{ game: GameState; onShowLine?: (zi: numb
       </button>
       <SmoothCollapse open={open}>
         <div className="pt-3">
-          <p className="-mt-1 mb-2 text-[11.5px] leading-snug text-ink-3">
-            Each hunting ground has its own line of gear, one tier above the last. Climb it: wield with your style, wear with Iron Body, forge with Forging.
-          </p>
           <Reach l={l} />
           <Rungs l={l} tiers={all ? l.tiers : near} onOpen={setSheetTier} />
           <Button variant="quiet" size="sm" block className="mt-1" onClick={() => setAll((a) => !a)}>
@@ -186,7 +173,7 @@ export const ArmsLadderRow: React.FC<{ game: GameState; onShowLine?: (zi: number
         <span className="arms-badge grid h-8 w-8 shrink-0 place-items-center rounded-full font-heading text-[13px] font-bold tabular-nums">{l.yours || "–"}</span>
         <span className="min-w-0 flex-1">
           <span className="block text-[12.5px] font-bold text-ink">
-            Ladder of Arms <span className="font-semibold text-ink-3">· tier {l.yours || 0} of {l.tiers.length}</span>
+            Ladder of Arms
           </span>
           {next && (
             <span className="flex min-w-0 text-[11px] text-ink-3">
@@ -195,7 +182,7 @@ export const ArmsLadderRow: React.FC<{ game: GameState; onShowLine?: (zi: number
             </span>
           )}
         </span>
-        <span className="shrink-0 text-[13px] font-semibold text-vermilion">All tiers ›</span>
+        <span className="shrink-0 text-[15px] text-ink-3" aria-hidden="true">›</span>
       </button>
       <ArmsLadderSheet game={game} open={open} startTier={null} onClose={() => setOpen(false)} onShowLine={onShowLine} />
     </>
@@ -224,7 +211,7 @@ export const ArmsLadderSheet: React.FC<{
       open={open}
       onClose={onClose}
       title={t ? t.setName : "Ladder of Arms"}
-      subtitle={t ? `Tier ${t.tier} of ${l.tiers.length} · ${t.region}` : `Your tier: ${l.yours || "none yet"} · within reach: ${l.reach || "none"}`}
+      subtitle={t ? `Tier ${t.tier} of ${l.tiers.length} · ${t.region}` : `Tier ${l.yours || 0} of ${l.tiers.length}`}
       leading={t ? <ItemIcon kind="gear" itemKey="armor" artKey={t.artId} size={40} rarity={null} /> : <Seal glyph="階" tone="gold" size={34} />}
       footer={
         t ? (

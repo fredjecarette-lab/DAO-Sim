@@ -121,13 +121,13 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
       width="lg"
       closeLabel="Close character creator"
       title={isOpeningCreation ? "Reincarnation of the Fallen Sovereign" : "Identity & Wardrobe"}
-      subtitle={isOpeningCreation ? "Shape the vessel your soul awakens in" : "Name, bloodline, attire and pose"}
+      subtitle={isOpeningCreation ? "Shape the vessel your soul awakens in" : "Name · bloodline · attire · pose"}
       leading={<Seal glyph="魂" tone="vermilion" size={30} />}
       footer={
         tab === "identity" ? (
           <div className="flex items-center gap-3">
             <span className={cx("min-w-0 flex-1 text-[12px] leading-snug", savedNotice ? "font-semibold text-jade" : "text-ink-3")}>
-              {savedNotice ? "Identity updated across the sect." : "Companions will address you by this name."}
+              {savedNotice ? "Identity saved." : "Companions use this name."}
             </span>
             <Button variant="primary" size="md" className="shrink-0" onClick={handleApplyIdentity}>
               {isOpeningCreation ? "Begin Story" : "Save Identity"}
@@ -250,8 +250,8 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
         ) : (
           <div className="space-y-3">
             {([
-              ["Blessed vestments", "Each carries a blessing. Wear a look and the last blessing you wore stays with you.", COSTUMES.filter((c) => !c.cosmetic)],
-              ["Looks", "Earned through the life you live. Wear whichever suits the day.", COSTUMES.filter((c) => c.cosmetic)],
+              ["Blessed vestments", "Each carries a blessing · the last one worn stays with any look", COSTUMES.filter((c) => !c.cosmetic)],
+              ["Looks", "Earned through the life you live", COSTUMES.filter((c) => c.cosmetic)],
             ] as [string, string, CostumeDef[]][]).map(([title, note, list]) => (
               <section key={title}>
                 <ScrollHeader title={title} level={4} className="mb-0" />

@@ -100,7 +100,7 @@ export const StoryTile: React.FC<{
           ))}
         {!story && (
           <span className={cx("block text-[12px]", !game.epilogueSeen && game.storyFlags.some((f) => f.startsWith("ending_")) ? "font-semibold text-[#8a6418]" : "text-ink-3")}>
-            {!game.epilogueSeen && game.storyFlags.some((f) => f.startsWith("ending_")) ? "Your ending is written · read what became of them" : "Read the story you wrote"}
+            {!game.epilogueSeen && game.storyFlags.some((f) => f.startsWith("ending_")) ? "Your ending is written · read the epilogue" : "Read the story you wrote"}
           </span>
         )}
       </span>

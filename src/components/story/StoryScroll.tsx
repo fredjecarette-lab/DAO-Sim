@@ -89,7 +89,7 @@ export const StoryScroll: React.FC<{
       ) : (
         <div>
           <p className="text-[14px] leading-relaxed text-ink-2">
-            You have written your own ending across all twelve chapters. The whole tale waits in the Chronicle.
+            All twelve chapters written · the whole tale waits in the Chronicle
           </p>
           {endingFlag(game.storyFlags) && onOpenEpilogue && (
             <Button variant="gold" block fx="shimmer" className="mt-3" onClick={onOpenEpilogue}>

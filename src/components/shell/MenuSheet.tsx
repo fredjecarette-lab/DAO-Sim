@@ -51,11 +51,11 @@ export const MenuSheet: React.FC<MenuSheetProps> = ({
   onOpenCodex,
 }) => (
   <Sheet open={open} onClose={onClose} title="Menu" subtitle="Sovereign of the Fated Dao">
-    <Row icon="guide" label="Gameplay Guide" sub="How every hall and system works" onClick={onOpenGuide} />
+    <Row icon="guide" label="Gameplay Guide" sub="Halls and systems" onClick={onOpenGuide} />
     <Row
       icon={muted ? "soundOff" : "soundOn"}
       label={muted ? "Sound off" : "Sound on"}
-      sub="Tap to toggle sound effects"
+      sub="Sound effects"
       onClick={onToggleSound}
       trailing={
         <span
@@ -68,10 +68,10 @@ export const MenuSheet: React.FC<MenuSheetProps> = ({
         </span>
       }
     />
-    <Row icon="settings" label="Settings & Saves" sub="Back up, restore or reset your save" onClick={onOpenSettings} />
-    <Row icon="replay" label="Replay Tutorial" sub="Walk the Cloudpeak initiation again" onClick={onReplayTutorial} />
+    <Row icon="settings" label="Settings" sub="Theme · text size · backup · reset" onClick={onOpenSettings} />
+    <Row icon="replay" label="Replay Tutorial" sub="The Cloudpeak initiation" onClick={onReplayTutorial} />
     <Row icon="robe" label="Wardrobe" sub="Name, attire and pose" onClick={onOpenWardrobe} />
-    <Row icon="archive" label="Archive & Codex" sub="Compendium in the Archive Pavilion" onClick={onOpenCodex} />
+    <Row icon="archive" label="Archive & Codex" sub="The Archive Pavilion" onClick={onOpenCodex} />
     <Row icon="wheel" label="Samsara Wheel" sub="Rebirth and Dao Marks" onClick={onOpenSamsara} />
   </Sheet>
 );

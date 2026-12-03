@@ -27,13 +27,13 @@ export const RootChoiceSheet: React.FC<RootChoiceSheetProps> = ({ open, onClose,
     <Sheet
       open={open}
       onClose={onClose}
-      title="Awaken your Spirit Root"
-      subtitle="Your root shapes which arts, spots, pills and tribulations suit you. You choose once."
+      title="Spirit Root"
+      subtitle="Shapes your arts, spots, pills, tribulations · chosen once"
       leading={<Seal glyph="根" tone="vermilion" size={30} />}
       footer={
         rolled ? (
           <Button variant="gold" size="lg" block onClick={() => onConfirm(rolled)}>
-            Accept what fate gave
+            Accept fate
           </Button>
         ) : (
           <div className="grid grid-cols-2 gap-2">
@@ -57,7 +57,7 @@ export const RootChoiceSheet: React.FC<RootChoiceSheetProps> = ({ open, onClose,
     >
       {rolled ? (
         <div className="space-y-2 py-1 text-center">
-          <p className="text-[12.5px] text-ink-3">The heavens have spoken. Fate's answer is final.</p>
+          <p className="text-[12.5px] text-ink-3">Fate’s answer is final.</p>
           <ul className="space-y-2">
             {rolled.map((r) => (
               <li key={r.element} className="anim-unroll flex items-center gap-2.5 rounded-lg bg-paper-4 px-3 py-2 text-left">
@@ -73,7 +73,7 @@ export const RootChoiceSheet: React.FC<RootChoiceSheetProps> = ({ open, onClose,
             ))}
           </ul>
           {rolled.length > 1 && (
-            <p className="text-[11.5px] text-ink-3">Several roots share your Qi: each is a little weaker than a single pure root.</p>
+            <p className="text-[11.5px] text-ink-3">Several roots: each a little weaker than one pure root</p>
           )}
         </div>
       ) : (
@@ -108,8 +108,7 @@ export const RootChoiceSheet: React.FC<RootChoiceSheetProps> = ({ open, onClose,
             </ul>
           </div>
           <p className="text-[12px] leading-snug text-ink-3">
-            <b>Roll fate</b> instead for 1–3 random roots: maybe a purer single root, maybe a rare Thunder or Ice root, maybe a
-            mixed bag. Roots can be purified later with rare finds.
+            <b>Roll fate:</b> 1–3 random roots, maybe purer, maybe a rare Thunder or Ice · purify later with rare finds
           </p>
         </div>
       )}

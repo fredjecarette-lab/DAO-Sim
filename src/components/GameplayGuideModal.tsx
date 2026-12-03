@@ -174,7 +174,6 @@ export const GameplayGuideModal: React.FC<GameplayGuideModalProps> = ({ isOpen, 
     onClose={onClose}
     z={z}
     title="Cultivator’s Handbook"
-    subtitle="How everything works, and how to play well"
     closeLabel="Close gameplay guide"
     leading={<Seal glyph="道" tone="vermilion" size={30} />}
     hero={

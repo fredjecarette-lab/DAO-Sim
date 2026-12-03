@@ -24,7 +24,7 @@ export const WhereToFindSheet: React.FC = () => {
       leading={item ? <ItemIcon kind={item.kind} itemKey={item.key} size={36} /> : undefined}
     >
       {sources.length === 0 ? (
-        <p className="text-[13px] leading-relaxed text-ink-2">A rare find: it comes from story rewards, campaigns and secret realms.</p>
+        <p className="text-[13px] leading-relaxed text-ink-2">Rare · story rewards, campaigns, secret realms</p>
       ) : (
         <ul className="divide-y divide-[color:var(--hairline)]">
           {sources.map((s) => (

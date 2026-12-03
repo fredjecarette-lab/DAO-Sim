@@ -95,7 +95,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     } catch {
       setFeedback({
         type: "err",
-        msg: "Clipboard permission unavailable. Copy the text directly from the box below.",
+        msg: "No clipboard access · copy from the box below.",
       });
     }
   };
@@ -113,7 +113,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
       a.click();
       a.remove();
       window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-      setFeedback({ type: "ok", msg: "Save file downloaded. Keep it somewhere safe." });
+      setFeedback({ type: "ok", msg: "Save file downloaded." });
       markSaveExported();
     } catch {
       setFeedback({ type: "err", msg: "Couldn't create the save file on this device." });
@@ -161,8 +161,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     <ParchmentDialog
       open={isOpen}
       onClose={close}
-      title="Settings & Saves"
-      subtitle="Theme, reading size, and backing up or restoring your progress"
+      title="Settings"
       leading={<Seal glyph="設" tone="ink" size={30} />}
       closeLabel="Close settings"
     >
@@ -226,25 +225,24 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               on={!muted}
               onToggle={onToggleSound}
               title={muted ? "Sound off" : "Sound on"}
-              sub="Sound effects for taps, rewards and breakthroughs."
+              sub="Taps, rewards, breakthroughs"
             />
           )}
           <SwitchRow
             on={showChoiceEffects}
             onToggle={() => setPref("showChoiceEffects", !showChoiceEffects)}
             title="Show choice effects"
-            sub="Numbers like “+3 Affection” beside choices and replies. Off keeps conversations pure roleplay."
+            sub="“+3 Affection” and such beside choices · off for pure roleplay"
           />
         </div>
       </section>
 
       <section className="mt-4">
         <ScrollHeader title="Free talk & Gemini" level={4} />
-        <p className="text-[12px] leading-snug text-ink-3">Your own Gemini API key opens Free talk and the other AI touches.</p>
+        <p className="text-[12px] leading-snug text-ink-3">Your Gemini API key opens Free talk and other AI touches</p>
         <HowItWorks className="mb-1">
-          Get a free key at aistudio.google.com/apikey. It opens Free talk with any companion, “Varied wording” in story chats
-          and gatherings, and the woven “Encounter” beside Seek Fate. The key stays on this device only, never in your save
-          file. Free talk never changes the story or your bonds.
+          Free key: aistudio.google.com/apikey. Opens Free talk, “Varied wording” in chats and gatherings, and the woven
+          “Encounter” beside Seek Fate. Kept on this device, never in your save. Free talk never changes the story or bonds.
         </HowItWorks>
         <div className="flex items-center gap-2">
           <input
@@ -290,12 +288,12 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
       <section className="mt-4">
         <ScrollHeader title="Save file" level={4} />
         <p className="mb-2 text-[11.5px] leading-snug text-ink-3">
-          Progress auto-saves on this device. Clearing its data or switching phones loses it, so keep a copy elsewhere:{" "}
+          Saved on this device only · keep a copy elsewhere ·{" "}
           {(() => {
             const at = lastSaveExport();
-            if (!at) return "you haven't made one yet.";
+            if (!at) return "no backup yet";
             const days = Math.floor((Date.now() - at) / 86_400_000);
-            return days === 0 ? "last backup today." : `last backup ${days} day${days === 1 ? "" : "s"} ago.`;
+            return days === 0 ? "last backup today" : `last backup ${days} day${days === 1 ? "" : "s"} ago`;
           })()}
         </p>
         <div className="grid grid-cols-2 gap-2.5">

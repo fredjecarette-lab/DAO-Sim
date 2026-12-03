@@ -60,9 +60,9 @@ import { Collapse, GiftTile, InfoRow, InkChoice } from "./companions/shared";
 
 /** One chip of the next-step checklist: "Trust 18 of 24" until met, then "Trust 24" with a tick. */
 function gateNeedLabel(n: BondGateNeed): string {
-  if (n.label === "Hearts") return n.met ? `${n.need} hearts` : `Hearts ${n.have} of ${n.need}`;
+  if (n.label === "Hearts") return n.met ? `${n.need}♥` : `${n.have}/${n.need}♥`;
   if (n.label.endsWith("tale")) return n.met ? `${n.label}, step ${n.need}` : `${n.label}: finish step ${n.need}`;
-  return n.met ? `${n.label} ${n.need}` : `${n.label} ${n.have} of ${n.need}`;
+  return n.met ? `${n.label} ${n.need}` : `${n.label} ${n.have}/${n.need}`;
 }
 
 interface FullscreenDialogueModalProps {
@@ -590,7 +590,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                 }}
                 aria-label={`Offer gift to ${companion.name}`}
                 aria-pressed={isGiftDrawerOpen}
-                title={`Offer Spirit Herb, Qi Pill, or Lotus Incense (${totalOwnedGifts} owned)`}
+                title={`Gifts · ${totalOwnedGifts} owned`}
                 className={`${headerShell} flex h-11 gap-1 px-3 ${
                   isGiftDrawerOpen ? "border-gold-2 bg-gold-2 text-[#16171c]" : headerIdle
                 }`}
@@ -609,7 +609,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
               }}
               aria-label={activeChatTab === "details" ? "Back to the dialogue" : `About ${companion.name}`}
               aria-pressed={activeChatTab === "details"}
-              title={activeChatTab === "details" ? "Back to the dialogue" : "About her"}
+              title={activeChatTab === "details" ? "Back" : "About"}
               className={`${headerShell} grid h-11 w-11 ${activeChatTab === "details" ? "border-gold-2 bg-gold-2 text-[#16171c]" : headerIdle}`}
             >
               <BookOpen className="h-[18px] w-[18px]" />
@@ -628,7 +628,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
               type="button"
               onClick={() => setArtOnly(true)}
               aria-label="Show the whole illustration"
-              title="Show the whole illustration"
+              title="Whole picture"
               className={headerBtn}
             >
               <ImageIcon className="h-[18px] w-[18px]" />
@@ -640,7 +640,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
               onClick={() => setToolsOpen((v) => !v)}
               aria-expanded={toolsOpen}
               aria-label={toolsOpen ? "Fold the tools away" : "Show the tools: gifts, about, thoughts, the whole picture"}
-              title={toolsOpen ? "Fold away" : "Gifts, about, thoughts, the whole picture"}
+              title={toolsOpen ? "Fold away" : "Tools"}
               className={headerBtn}
             >
               {/* ⋯ to open, ✕ to fold away: never the back button's chevron. */}
@@ -812,7 +812,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
               onClick={() => onOpenProfile(companion.id)}
               icon={<User className="h-4 w-4" />}
             >
-              Full profile, gear &amp; quests
+              Profile, gear &amp; quests
             </Button>
           </div>
         ) : (
@@ -1027,8 +1027,8 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                     </div>
                     <p className="text-[11.5px] leading-snug text-ink-3">
                       {giftLimitReached
-                        ? `You have already given ${companion.name} ${DAILY_GIFT_LIMIT} gifts today. Return on a new Sect Day to offer more.`
-                        : `Loved gifts grant +3 ${affName} & +2 Trust. Max ${DAILY_GIFT_LIMIT} gifts per day.`}
+                        ? "Daily limit reached · more on a new Sect Day"
+                        : `Loved gifts +3 ${affName}, +2 Trust`}
                     </p>
                   </div>
                   <button
@@ -1120,7 +1120,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                         type="button"
                         onClick={onToggleAiFreshProse}
                         aria-pressed={gameState.aiFreshProse}
-                        title="Let each telling be worded a little differently"
+                        title="Fresh wording each telling"
                         className="pressable inline-flex min-h-[36px] items-center"
                       >
                         <span
@@ -1400,7 +1400,7 @@ const Bubble: React.FC<BubbleProps> = ({
                 {isResponseOpen
                   ? "Hold your words"
                   : episodeConcluded
-                  ? "Linger a while: talk, a gift, a favour"
+                  ? "Linger a while"
                   : "Answer"}
               </span>
             </span>

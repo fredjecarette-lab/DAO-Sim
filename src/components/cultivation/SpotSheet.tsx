@@ -22,7 +22,7 @@ export const SpotSheet: React.FC<SpotSheetProps> = ({ open, onClose, game, onCho
       open={open}
       onClose={onClose}
       title="Meditation spots"
-      subtitle="Denser Qi = faster idle cultivation. A spot matching your spirit root is denser still."
+      subtitle="Denser Qi, faster cultivation · your root’s element denser still"
       leading={<Seal glyph="靜" tone="jade" size={30} />}
     >
       <ul className="divide-y divide-[color:var(--hairline)]">

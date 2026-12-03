@@ -65,8 +65,7 @@ export const MeridiansView: React.FC<MeridiansViewProps> = ({ game, onOpenAcupoi
       <Panel animate>
         <ScrollHeader title="Meridians & Vessels" meta={`${opened}/${ACUPOINT_COUNT} acupoints`} />
         <p className="mb-1 text-[12px] leading-snug text-ink-3">
-          Each acupoint: +{Math.round(T.acupointQi * 100)}% Qi and +{T.acupointPower} power. Open a whole channel for its own bonus. Tap a
-          channel on the figure or below to see it.
+          Each acupoint +{Math.round(T.acupointQi * 100)}% Qi, +{T.acupointPower} Power · a full channel adds its own bonus
         </p>
         <MeridianChart channels={channels} selectedChannelId={selected} onSelectChannel={setSelected} dantianFill={reserveFill} />
 
@@ -84,7 +83,7 @@ export const MeridiansView: React.FC<MeridiansViewProps> = ({ game, onOpenAcupoi
               </Button>
             </div>
           ) : (
-            <p className="text-[12.5px] leading-snug text-ink-3">Nothing to open right now: each channel opens in order, and some need a higher realm.</p>
+            <p className="text-[12.5px] leading-snug text-ink-3">Nothing to open · channels open in order, some need a higher realm</p>
           )}
         </div>
         {(["meridian", "vessel"] as const).map((kind) => (
@@ -130,7 +129,7 @@ export const MeridiansView: React.FC<MeridiansViewProps> = ({ game, onOpenAcupoi
           </div>
           <ProgressBar value={reserveFill} tone="gold" size="sm" label="Dantian reserve" />
           <p className="mt-1 text-[11.5px] leading-snug text-ink-3">
-            At the peak layer, extra Qi is stored here and pours into your next realm after a breakthrough.
+            Holds Qi past the peak layer · pours into the next realm
           </p>
         </div>
         {c.opening && opening && (
@@ -181,7 +180,7 @@ export const MeridiansView: React.FC<MeridiansViewProps> = ({ game, onOpenAcupoi
                       {cost.item && ` · ${cost.item.qty}× ${itemName(cost.item.kind, cost.item.key)}`}
                     </p>
                   )}
-                  {st === "locked" && <p className="text-[11.5px] text-ink-3">Open the previous acupoint first</p>}
+                  {st === "locked" && <p className="text-[11.5px] text-ink-3">Needs the previous acupoint</p>}
                   {st === "open" && <p className="text-[11.5px] text-jade">Open</p>}
                   {st === "opening" && <p className="text-[11.5px] text-gold">Opening…</p>}
                 </div>
@@ -207,8 +206,8 @@ export const MeridiansView: React.FC<MeridiansViewProps> = ({ game, onOpenAcupoi
           return why && !why.ok ? <p className="mt-1 text-[11.5px] text-vermilion">{why.reason}</p> : null;
         })()}
         <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
-          Qi is paid from the Qi gathered inside your current layer, so it never drops you a layer. Meridian Pills, the World-Tree
-          Covenant and Body Tempering milestones open acupoints for free.
+          Qi comes from your current layer, never drops you a layer · free with Meridian Pills, the World-Tree Covenant, Body
+          Tempering milestones
         </p>
       </Panel>
     </div>

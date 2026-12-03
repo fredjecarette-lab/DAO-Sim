@@ -48,8 +48,8 @@ export const SeclusionSheet: React.FC<SeclusionSheetProps> = ({ open, onClose, g
     <Sheet
       open={open}
       onClose={onClose}
-      title="Closed-door Seclusion"
-      subtitle="Seal the cave and cultivate undisturbed. Runs in the background and offline."
+      title="Seclusion"
+      subtitle="Runs offline too"
       leading={<Seal glyph="閉" tone="vermilion" size={30} />}
       footer={
         <Button
@@ -117,16 +117,15 @@ export const SeclusionSheet: React.FC<SeclusionSheetProps> = ({ open, onClose, g
           </ul>
           {recentSeclusionHours(game) > 0 && (
             <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
-              Your meridians are still settling from {Math.round(recentSeclusionHours(game))}h of seclusion today, so the Qi rate is
-              lower. Rested a day, it comes back in full.
+              Meridians settling from {Math.round(recentSeclusionHours(game))}h today · lower Qi rate until a day’s rest
             </p>
           )}
         </section>
 
         <section>
-          <h3 className="mb-1 text-[12px] font-bold uppercase tracking-[0.08em] text-ink-3">Guard at the door</h3>
+          <h3 className="mb-1 text-[12px] font-bold uppercase tracking-[0.08em] text-ink-3">Guard</h3>
           {guards.length === 0 ? (
-            <p className="text-[12px] text-ink-3">No free companion. (Overseers are busy at their gathering posts.)</p>
+            <p className="text-[12px] text-ink-3">No free companion · overseers stay at their posts</p>
           ) : (
             <div className="flex flex-wrap gap-x-1">
               <Chip selected={!guardId} onClick={() => setGuardId(undefined)}>
@@ -142,9 +141,9 @@ export const SeclusionSheet: React.FC<SeclusionSheetProps> = ({ open, onClose, g
         </section>
 
         <section>
-          <h3 className="mb-1 text-[12px] font-bold uppercase tracking-[0.08em] text-ink-3">Protective wards</h3>
+          <h3 className="mb-1 text-[12px] font-bold uppercase tracking-[0.08em] text-ink-3">Wards</h3>
           {ownedWards.length === 0 ? (
-            <p className="text-[12px] text-ink-3">Scribe a Jade Shield Talisman or a Spirit-Gathering Array to lower the risk.</p>
+            <p className="text-[12px] text-ink-3">None · a Jade Shield Talisman or Spirit-Gathering Array lowers risk</p>
           ) : (
             <div className="flex flex-wrap gap-x-1">
               {ownedWards.map((w) => (
@@ -157,9 +156,8 @@ export const SeclusionSheet: React.FC<SeclusionSheetProps> = ({ open, onClose, g
         </section>
 
         <p className="rounded-lg bg-paper-4 px-3 py-2 text-[12px] leading-relaxed text-ink-2">
-          <b>While secluded:</b> your own gathering, meditating and the Spirit Walk pause. Crafting queues, overseers, the garden
-          steward, outposts and blessings keep working. Leave early any time and keep what you gathered. A deviation costs part of
-          the bonus Qi and a short injury.
+          <b>Pauses:</b> your gathering, meditating, Spirit Walk · <b>Keeps going:</b> crafting queues, overseers, garden steward,
+          outposts, blessings · Leave early, keep your gains · A deviation costs some bonus Qi and a short injury
         </p>
       </div>
     </Sheet>

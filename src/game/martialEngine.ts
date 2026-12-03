@@ -19,6 +19,7 @@ import { SKILL_TUNING } from "../data/skills/tuning";
 const OFFLINE_HOURS = SKILL_TUNING.offlineCapHours;
 import { huntPerks } from "../data/martial/huntCompanions";
 import { gazetteerHuntXp, gazetteerSpoils } from "./gazetteerPerks";
+import { stanceArtTotals } from "../data/martial/stanceArts";
 import type { Companion } from "../types/game";
 
 // ----------------------------------------------------------------------------- state
@@ -377,6 +378,8 @@ export function huntProfile(state: GameState, rates = calculateEconomyRates(stat
   // Landing blows from your style, damage from Might, guard from Iron Body, health from Vitality (the stances).
   const maxHp = Math.round(healthFor(vitalityLevel, gear.hp) * (rates.lifeBonuses?.hpMult ?? 1) * (1 + hpPct + life.huntHp));
   const power = combatLevel(state);
+  // Might's and Vitality's arts (data/martial/stanceArts.ts).
+  const arts = stanceArtTotals(mightLevel, vitalityLevel);
   return {
     style,
     styleLevel,
@@ -388,8 +391,8 @@ export function huntProfile(state: GameState, rates = calculateEconomyRates(stat
     accRating,
     maxHp,
     attackMs: trait.attackMs / (1 + cp.haste),
-    crit: Math.min(0.75, trait.crit + gear.crit + cp.crit),
-    critMult: T.critMult,
+    crit: Math.min(0.75, trait.crit + gear.crit + cp.crit + arts.critChance),
+    critMult: T.critMult + arts.critDamage,
     // Capped on the hunt: past a fifth, lifesteal would make a fighter untouchable (a late-game tuning sim).
     lifesteal: Math.min(0.2, gear.lifesteal / 100 + cp.leech + (sk?.lifestealPct ?? 0)),
     spoilsPct: gear.spoilsPct + life.huntSpoils * 100 + cp.spoils * 100,
@@ -398,7 +401,7 @@ export function huntProfile(state: GameState, rates = calculateEconomyRates(stat
     companionId: comp?.id ?? null,
     guard: Math.min(0.6, cp.guard),
     foeSlow: cp.weaken,
-    mendPerKill: cp.mend,
+    mendPerKill: cp.mend + arts.regen,
     xpBonus: cp.insight,
     foodSave: Math.min(0.6, cp.provision),
     bane,
@@ -420,6 +423,14 @@ export interface FightPreview {
   /** Your chance to land a blow, and its chance to land one on you. */
   accuracy: number;
   foeAccuracy: number;
+  /** The share of this creature's XP you still earn (1 until you outgrow it; see huntXpFade). */
+  xpFade: number;
+}
+
+/** The share of a creature's XP you still earn: all of it near your level, fading once you have outgrown it. */
+export function huntXpFade(power: number, creatureLevel: number): number {
+  const over = power - creatureLevel - T.huntXpGrace;
+  return over <= 0 ? 1 : Math.max(T.huntXpFloor, 1 - over * T.huntXpStep);
 }
 
 export function fightPreview(p: HuntProfile, monster: MonsterDef, ms: MonsterStats, kills = 0): FightPreview {
@@ -442,6 +453,7 @@ export function fightPreview(p: HuntProfile, monster: MonsterDef, ms: MonsterSta
   const dmgPerFight = Math.max(0, taken - p.lifesteal * ms.hp);
   const cycle = fightMs + T.respawnMs;
   const share = dmgPerFight / Math.max(1, p.maxHp);
+  const xpFade = huntXpFade(p.power ?? 0, ms.level);
   const risk = share >= 1 ? "deadly" : share > 0.45 ? "hard" : share > 0.2 ? "fair" : share > 0.06 ? "easy" : "trivial";
   return {
     hit,
@@ -449,7 +461,8 @@ export function fightPreview(p: HuntProfile, monster: MonsterDef, ms: MonsterSta
     fightMs,
     dmgPerFight,
     killsPerHour: 3_600_000 / cycle,
-    xpPerHour: (3_600_000 / cycle) * ms.xp * (1 + (p.xpBonus ?? 0) + (p.zoneBonus[zi]?.xp ?? 0)),
+    xpPerHour: (3_600_000 / cycle) * ms.xp * xpFade * (1 + (p.xpBonus ?? 0) + (p.zoneBonus[zi]?.xp ?? 0)),
+    xpFade,
     risk,
     matchup,
     accuracy,
@@ -483,7 +496,9 @@ function foodQueue(state: GameState): { id: string; heal: number }[] {
   const list = DISHES.filter((d) => (owned[d.id] ?? 0) > 0 && d.heal > 0).sort((a, b) => dishHeal(b) - dishHeal(a));
   const first = prov ? list.find((d) => d.id === prov) : undefined;
   // Each dish heals a fixed amount (game/combatMath.ts), so better dishes matter as your health grows.
-  return [...(first ? [first] : []), ...list.filter((d) => d.id !== prov)].map((d) => ({ id: d.id, heal: dishHeal(d) }));
+  // Vitality's arts make every dish heal more (data/martial/stanceArts.ts).
+  const more = 1 + stanceArtTotals(0, skillLv(state, "vitality")).foodHeal;
+  return [...(first ? [first] : []), ...list.filter((d) => d.id !== prov)].map((d) => ({ id: d.id, heal: Math.round(dishHeal(d) * more) }));
 }
 
 // ----------------------------------------------------------------------------- actions
@@ -611,7 +626,8 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
     }
   }
   report.stones += Math.round(stonesPerKill * report.kills);
-  report.xp = Math.round(ms.xp * report.kills * (1 + p.xpBonus + (p.zoneBonus[zi]?.xp ?? 0)));
+  const killXp = ms.xp * fp.xpFade * (1 + p.xpBonus + (p.zoneBonus[zi]?.xp ?? 0));
+  report.xp = Math.round(killXp * report.kills);
 
   // Write back.
   let state: GameState = {
@@ -635,7 +651,7 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
       monsterId: monster.id,
       text:
         report.kills === 1
-          ? `Slew ${monster.name} (+${ms.xp} XP${report.eaten ? `, ate ${report.eaten}` : ""})`
+          ? `Slew ${monster.name} (+${Math.round(killXp)} XP${report.eaten ? `, ate ${report.eaten}` : ""})`
           : `Slew ${monster.name} ×${report.kills} (+${report.xp.toLocaleString()} XP)`,
     });
   if (retreated) recent.unshift({ at: now, monsterId: monster.id, text: `Fell back from ${monster.name}: out of food and nearly spent.` });

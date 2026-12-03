@@ -597,7 +597,7 @@ const MonsterRow: React.FC<{
             {unlocked
               ? isBoss
                 ? `Lv ${ms.level} · duel · rec. Combat Lv ${ms.level}`
-                : `Lv ${ms.level} · HP ${n(ms.hp)} · ATK ${n(ms.atk)}${kills ? ` · ${n(kills)} slain` : ""}`
+                : `Lv ${ms.level} · HP ${n(ms.hp)} · ATK ${n(ms.atk)}${kills ? ` · ${n(kills)} slain` : ""}${fp.xpFade < 1 ? ` · outgrown, XP ${Math.round(fp.xpFade * 100)}%` : ""}`
               : lockText}
           </span>
         </span>
@@ -698,6 +698,12 @@ const MonsterSheet: React.FC<{
               <StatTile label="Danger" value={RISK[fp.risk].label} />
             </div>
           ) : null}
+          {!isBoss && fp.xpFade < 1 && (
+            <p className="rounded-md border border-ink-2/15 px-2.5 py-1.5 text-[12px] leading-snug text-ink-3">
+              <b className="font-semibold text-ink-2">Outgrown: it teaches you {Math.round(fp.xpFade * 100)}% of its XP.</b> Creatures within{" "}
+              {T.huntXpGrace} levels of your Combat Lv {combatLevel(game)} teach the most.
+            </p>
+          )}
           {!isBoss && <IdleBadge game={game} prof={prof} fp={fp} />}
           {isBoss && (
             <p className="text-[12.5px] leading-relaxed text-ink-2">

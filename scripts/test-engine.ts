@@ -48,6 +48,9 @@ import { BULK_ORDER, createJob, stationBatchMax } from "../src/data/timedActions
 import { craftFailChance, planCraft, startCraft } from "../src/game/skillsEngine";
 import { failChance, sureLevel } from "../src/data/skills/failure";
 import { outgrownXpMult } from "../src/data/skills/xp";
+import { huntXpFade } from "../src/game/martialEngine";
+import { hunter } from "./simProfiles";
+import { unlocksFor } from "../src/data/skills/unlocks";
 import { xpRate } from "../src/game/xpTracker";
 import { unlocksBetween } from "../src/data/skills/unlocks";
 import { grantLanterns, lightLantern } from "../src/game/lanterns";
@@ -354,6 +357,30 @@ test("outgrown work teaches less, and weak food doesn't count for a campaign", (
   const fed = { ...base, lifeSkills: { ...base.lifeSkills, provisionDishId: minnow.id, dishes: { ...base.lifeSkills.dishes, [minnow.id]: 999 } } } as typeof base;
   const r = evaluateCampaignPrep(fed, late, 50);
   assert.ok(r.dishTooWeak && !r.provisionsOk, "minnows passed the provisions check for a late boss");
+});
+
+test("outgrown creatures teach less: fitting prey is the best hunting XP", () => {
+  assert.equal(huntXpFade(30, 25), 1, "full XP within the grace");
+  assert.equal(huntXpFade(99, 1), MARTIAL_TUNING.huntXpFloor, "the floor holds");
+  const g = hunter(9) as GameState;
+  g.skillXp = { ...g.skillXp, blade: XP_TABLE[60], might: XP_TABLE[60], ironbody: XP_TABLE[57], vitality: XP_TABLE[57] };
+  const p = huntProfile(g);
+  const rate = (zi: number) => {
+    const m = ZONES[zi].monsters[3];
+    return fightPreview(p, m, monsterStats(zi, m.rank), 0).xpPerHour;
+  };
+  const fitting = rate(8);
+  for (const zi of [0, 2, 4, 6]) assert.ok(rate(zi) < fitting, `zone ${zi} out-teaches fitting prey at Combat Lv.60`);
+});
+
+test("Might and Vitality open stance arts that count on the hunt", () => {
+  const g = hunter(5) as GameState;
+  const at = (might: number, vit: number) => huntProfile({ ...g, skillXp: { ...g.skillXp, might: XP_TABLE[might], vitality: XP_TABLE[vit] } } as GameState);
+  const low = at(9, 11);
+  const high = at(94, 96);
+  assert.ok(high.critMult > low.critMult && high.crit > low.crit, "Might's arts did not sharpen critical blows");
+  assert.ok(high.mendPerKill > low.mendPerKill, "Vitality's arts did not mend between fights");
+  assert.ok(unlocksFor("might").size >= 8 && unlocksFor("vitality").size >= 8, "the stance skills open nothing on their record");
 });
 
 test("the XP tracker reads the work under way, and level-ups know what they open", () => {

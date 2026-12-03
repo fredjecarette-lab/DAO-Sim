@@ -98,8 +98,8 @@ export const AcquiredStamp: React.FC = () => {
             style={{ left: x, top: y }}
             role="status"
           >
-            <span className="relative grid shrink-0 place-items-center">
-              <span className="acq-ring absolute -inset-1 rounded-full border-2" style={{ borderColor: RING[s.tone] }} />
+            <span className="relative isolate grid shrink-0 place-items-center">
+              <span className="acq-ring pointer-events-none absolute -inset-3 rounded-full" style={{ background: `radial-gradient(closest-side, color-mix(in srgb, ${RING[s.tone]} 40%, transparent), transparent)` }} />
               {[...Array(6)].map((_, i) => {
                 const a = (i / 6) * Math.PI * 2 + 0.4;
                 return (

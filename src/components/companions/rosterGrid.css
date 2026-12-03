@@ -1,8 +1,8 @@
 /* RosterGrid: what marks a portrait with something waiting. A vermilion seal set inside its corner like a chop mark,
-   stamped in once, then breathing slowly and sending out a faint ink ripple now and then; a thin gold inner line on
+   stamped in once, then breathing slowly and glowing faintly with its own ink; a thin gold inner line on
    the frame; a soft light passing over the portrait every few seconds. Opacity and transforms only (compositor), and
    it all rests with the other loops when the screen is left alone (html[data-idle], utils/idleMotion.ts). The seal sits
-   inside the frame and its ripple stays close (playtest, Dec 2026: a ring swelling to twice the seal spilled over the
+   inside the frame and its glow stays close (playtest, Dec 2026: a ring swelling to twice the seal spilled over the
    neighbouring cards and headers). */
 .roster-waiting { box-shadow: inset 0 0 0 1px rgba(232, 185, 84, 0.35), 0 4px 14px -8px rgba(232, 185, 84, 0.45); }
 .roster-seal {
@@ -19,19 +19,21 @@
   12% { transform: rotate(-4deg) scale(1.06); }
   24% { transform: rotate(-7deg) scale(1); }
 }
-.roster-seal-ripple {
+/* A faint glow of the seal's ink, breathing with it (owner, Dec 2026: an outline ring swelling out looked cheap). */
+.roster-seal-glow {
   position: absolute;
-  inset: -2px;
-  border-radius: 6px;
-  border: 1.5px solid rgba(196, 70, 52, 0.7);
-  opacity: 0;
-  animation: rosterRipple 4.8s ease-out 900ms infinite;
+  inset: -30%;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgba(224, 92, 66, 0.62), transparent);
+  opacity: 0.25;
+  z-index: -1;
+  pointer-events: none;
+  animation: rosterGlow 4.8s ease-in-out 900ms infinite;
 }
-@keyframes rosterRipple {
-  0%, 8% { opacity: 0; transform: scale(1); }
-  12% { opacity: 0.85; transform: scale(1); }
-  40% { opacity: 0; transform: scale(1.4); }
-  100% { opacity: 0; transform: scale(1.4); }
+@keyframes rosterGlow {
+  0%, 100% { opacity: 0.25; }
+  12% { opacity: 1; }
+  30% { opacity: 0.25; }
 }
 .roster-sheen {
   background: linear-gradient(105deg, transparent 35%, rgba(255, 244, 214, 0.22) 50%, transparent 65%);
@@ -43,8 +45,8 @@
   22% { transform: translateX(120%); }
   100% { transform: translateX(120%); }
 }
-html[data-idle] :is(.roster-seal, .roster-seal-ripple, .roster-sheen) { animation-play-state: paused; }
+html[data-idle] :is(.roster-seal, .roster-seal-glow, .roster-sheen) { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   .roster-seal { animation: none; }
-  .roster-seal-ripple, .roster-sheen { display: none; }
+  .roster-seal-glow, .roster-sheen { display: none; }
 }

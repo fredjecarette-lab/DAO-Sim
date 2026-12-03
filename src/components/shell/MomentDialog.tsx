@@ -14,6 +14,11 @@ import { artFor } from "../../data/artRegistry";
 import { personalize } from "../../game/playerName";
 import { DaoImg } from "../DaoImg";
 import { Button, ItemIcon, Seal } from "../ui";
+import { WORK_TUNING, workDef } from "../../game/workTogether";
+import { SKILL_DEFS } from "../../data/skills/skillDefs";
+import { STATION_BUILDING } from "../../data/timedActions";
+import { regionIndexOf } from "../../data/regions";
+import { gatherNodeId } from "../../data/skills/state";
 
 export const MomentDialog: React.FC<{ game: GameState; open: boolean; onClose: () => void }> = ({ game, open, onClose }) => {
   const p = game.pendingMoment;
@@ -79,6 +84,8 @@ export const MomentDialog: React.FC<{ game: GameState; open: boolean; onClose: (
     );
   }
 
+  if (p.kind === "work") return <WorkScene game={game} open={open} onClose={onClose} companionId={p.companionId} index={p.index} />;
+
   const m = GATHERING_MOMENTS[p.region];
   if (!m) return null;
   const node = GATHERING_NODES.find((n) => n.id === p.nodeId);
@@ -138,6 +145,75 @@ export const MomentDialog: React.FC<{ game: GameState; open: boolean; onClose: (
         </div>
       </div>
       <p className="mt-3 border-t border-[color:var(--hairline)] pt-2 text-[12px] font-semibold text-jade">{reward}</p>
+    </ParchmentDialog>
+  );
+};
+
+const CRAFT_HALL: Partial<Record<string, string>> = {
+  alchemy: STATION_BUILDING.alchemy,
+  forging: STATION_BUILDING.forge,
+  scribing: STATION_BUILDING.scribe,
+  cooking: STATION_BUILDING.cooking,
+  farming: "herb_terrace",
+};
+
+/** Hours side by side at a companion's craft: their scene, at the place you work it, with them standing in it. */
+const WorkScene: React.FC<{ game: GameState; open: boolean; onClose: () => void; companionId: string; index: number }> = ({ game, open, onClose, companionId, index }) => {
+  const def = workDef(companionId);
+  const comp = game.companions.find((c) => c.id === companionId);
+  const scene = def?.scenes[index];
+  if (!def || !comp || !scene) return null;
+  // The place: the hall of the craft, or the ground you are gathering on.
+  const hall = CRAFT_HALL[def.craft];
+  const node = GATHERING_NODES.find((n) => n.id === gatherNodeId(game.activeTask));
+  const zone = node && node.skill === def.craft ? ZONES[regionIndexOf(node)] : undefined;
+  const backdrop = hall ? getBuildingStageArt(hall, Math.max(1, game.buildings?.[hall] ?? 1)).imageUrl : artFor("zones", zone?.id ?? ZONES[0].id);
+  const figure = artFor("figures/companions", comp.id);
+  const keepsake = index >= 1;
+  const hero = backdrop ? (
+    <div className="relative h-[42dvh] overflow-hidden">
+      <img src={backdrop} alt="" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(250,246,236,0.05),rgba(250,246,236,0.15)_55%,var(--paper-2))]" />
+      {figure && (
+        <img src={figure} alt={comp.name} decoding="async" className="absolute bottom-0 left-[8%] h-[96%] w-auto object-contain object-bottom drop-shadow-[0_4px_10px_rgba(20,16,10,0.35)]" />
+      )}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[var(--paper-2)] to-transparent" />
+    </div>
+  ) : undefined;
+  const bond = comp.gender === "male" ? "Brotherhood" : "Affection";
+  return (
+    <ParchmentDialog
+      hero={hero}
+      open={open}
+      onClose={onClose}
+      fullscreen
+      z={56}
+      closeLabel="Go on"
+      title={scene.title}
+      subtitle={`${comp.name} · ${SKILL_DEFS[def.craft].name}`}
+      leading={
+        <span className="h-11 w-11 shrink-0 overflow-hidden rounded-full ring-1 ring-gold/60">
+          <DaoImg src={comp.portraitUrl} alt={comp.name} className="h-full w-full object-cover object-top" />
+        </span>
+      }
+      footer={
+        <Button variant="primary" block onClick={onClose}>
+          Go on
+        </Button>
+      }
+    >
+      <p className="text-[13.5px] leading-relaxed text-ink">{personalize(scene.text)}</p>
+      {keepsake && (
+        <div className="mt-3 rounded-md border border-gold/40 bg-gold/5 px-3 py-2">
+          <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-gold">Made together</div>
+          <div className="text-[14px] font-bold text-ink">{def.keepsake.name}</div>
+          <p className="text-[12.5px] italic leading-snug text-ink-2">{personalize(def.keepsake.line)}</p>
+        </div>
+      )}
+      <p className="mt-3 border-t border-[color:var(--hairline)] pt-2 text-[12px] font-semibold text-jade">
+        +{WORK_TUNING.sceneBond} {bond}
+        {keepsake ? ` · +${Math.round(WORK_TUNING.keepsakeXp * 100)}% ${SKILL_DEFS[def.craft].name} XP for good` : ""}
+      </p>
     </ParchmentDialog>
   );
 };

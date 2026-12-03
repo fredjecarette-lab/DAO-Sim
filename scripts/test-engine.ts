@@ -4,6 +4,8 @@ import { spawnSync } from "node:child_process";
 //
 //   npm test        (or: npx tsx scripts/test-engine.ts)
 
+import { WORK_TOGETHER } from "../src/data/companions/workTogether";
+import { WORK_CRAFTS, setWorkmate, stepWorkTogether, workXpBonus } from "../src/game/workTogether";
 import { guardianMarkOnWin } from "../src/game/martialEngine";
 import { totalLevelMilestonesReached } from "../src/data/skills/totalLevel";
 import { SKILL_ORDER } from "../src/data/skills/skillDefs";
@@ -548,6 +550,45 @@ test("guardian marks, cubs and total level milestones", () => {
   const skilled = { ...base, skillXp: Object.fromEntries(SKILL_ORDER.map((k) => [k, XP_TABLE[11]])) } as typeof base;
   assert.ok(totalLevelMilestonesReached(SKILL_ORDER.length * 11).length >= 1);
   assert.ok(collectLifeBonuses(skilled).skillXp - collectLifeBonuses(base).skillXp > 0.009, "total level 200 gave no skill XP");
+});
+
+test("working side by side: XP, hours, bond, scenes and the keepsake", () => {
+  const base = normalizeState(JSON.parse(JSON.stringify(defaultState())));
+  assert.ok(Object.keys(WORK_TOGETHER).length >= 40, "companions without a favoured craft");
+  for (const [id, d] of Object.entries(WORK_TOGETHER)) assert.ok(WORK_CRAFTS.includes(d.craft) && d.scenes.length === 2, `${id}: bad work data`);
+  const id = "linyue";
+  const def = WORK_TOGETHER[id];
+  const node = GATHERING_NODES.find((n) => n.skill === def.craft)!;
+  const s0 = {
+    ...base,
+    companions: base.companions.map((c) => (c.id === id ? { ...c, recruited: true, affection: 10 } : c)),
+    activeTask: { kind: "gather", nodeId: node.id, progressMs: 0 },
+  } as typeof base;
+  const s1 = setWorkmate(s0, id);
+  assert.ok(Math.abs(workXpBonus(s1, def.craft) - 0.1) < 1e-9, "no XP at her own craft");
+  assert.ok(Math.abs(workXpBonus(s1, "alchemy") - 0.03) < 1e-9, "no XP at another craft");
+  assert.equal(workXpBonus(s1, "blade"), 0, "a fighting art should not gain");
+  // Two and a half hours foraging together: bond (capped at 3 a day) and the first scene.
+  const now = Date.now();
+  const s2 = stepWorkTogether(s1, 2.5 * 3_600_000, now);
+  assert.equal(s2.companions.find((c) => c.id === id)!.affection, 12, "two whole hours should give 2 bond");
+  assert.deepEqual(s2.pendingMoment, { kind: "work", companionId: id, index: 0 });
+  const s3 = stepWorkTogether(resolveMoment(s2, now), 8 * 3_600_000, now);
+  assert.equal(s3.companions.find((c) => c.id === id)!.affection, 16, "bond should stop at 3 a day (+3 for the scene)");
+  assert.equal(s3.pendingMoment?.kind, "work");
+  // The second scene: the keepsake goes in the log, quietly, and lasts.
+  const s4 = resolveMoment(s3, now);
+  assert.equal(s4.collection?.got[`joint:${id}`], 1, "the keepsake missed the log");
+  assert.equal(unshownFinds(s4).length, 0, "the keepsake should not pop a second card");
+  const alone = setWorkmate(s4, null);
+  assert.ok(Math.abs(workXpBonus(alone, def.craft) - 0.02) < 1e-9, "the keepsake gave no lasting XP");
+  // Not working her craft: no hours.
+  const resting = { ...s1, activeTask: null } as typeof base;
+  assert.equal(stepWorkTogether(resting, 3_600_000, now), resting, "hours counted while idle");
+  const loaded = normalizeState(JSON.parse(JSON.stringify({ ...s4, lifeSkills: { ...s4.lifeSkills, totalMilestone: 400 } })));
+  assert.equal(loaded.lifeSkills.work?.scenes?.[id], 2, "work lost on load");
+  assert.equal(loaded.lifeSkills.work?.mate, id, "the workmate was lost on load");
+  assert.equal(loaded.lifeSkills.totalMilestone, 400, "the announced total level was lost on load (its card would show again)");
 });
 
 test("stances: Might and Vitality carry over from older saves, and a stance steers the XP", () => {

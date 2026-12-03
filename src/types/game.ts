@@ -1252,7 +1252,9 @@ export interface TutorialState {
 export type PendingMoment =
   | { kind: "gather"; region: number; nodeId: string }
   | { kind: "masterwork"; gearUid: string }
-  | { kind: "hall"; buildingId: string };
+  | { kind: "hall"; buildingId: string }
+  /** Hours worked side by side at a companion's favoured craft (game/workTogether.ts): scene 0 or 1. */
+  | { kind: "work"; companionId: string; index: number };
 
 export interface GameState {
   realmIndex: number;

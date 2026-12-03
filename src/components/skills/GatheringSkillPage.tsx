@@ -1,5 +1,6 @@
 // A gathering skill: locations (idle action + live minigame), tools, overseer.
 
+import { workmate } from "../../game/workTogether";
 import { scrollToWork } from "../../utils/scrollToWork";
 import { useGameNav } from "../shell/navContext";
 import React, { useEffect, useMemo, useState } from "react";
@@ -373,6 +374,10 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
             );
   };
 
+  // The companion working beside you (game/workTogether.ts) stands a step behind you in the scene.
+  const mate = workmate(game);
+  const mateFigure = mate ? artFor("figures/companions", mate.id) : undefined;
+
   // The top block: the tool in your hand, then the scene at work (or the overseer working, or a hint).
   const top = (
     <>
@@ -388,7 +393,13 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
             heroPortrait={heroPortrait}
             backdrop={artFor("zones", ZONES[regionIndexOf(activeNode)]?.id ?? "")}
             region={ZONES[regionIndexOf(activeNode)]?.id}
-            worker={overseer && overseerFigure && overseerNode?.id === activeNode.id ? { figure: overseerFigure, name: overseer.name, alone: false } : undefined}
+            worker={
+              overseer && overseerFigure && overseerNode?.id === activeNode.id
+                ? { figure: overseerFigure, name: overseer.name, alone: false }
+                : mate && mateFigure
+                  ? { figure: mateFigure, name: mate.name, alone: false }
+                  : undefined
+            }
           />
           <div className="flex items-center gap-3">
             {/* The scene above shows what you gather; no icon repeating it here. */}

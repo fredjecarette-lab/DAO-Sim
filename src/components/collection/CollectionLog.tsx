@@ -11,6 +11,7 @@ import { artFor } from "../../data/artRegistry";
 import { LOG_PAGES, LOG_RANKS, LOG_SLOT_BY_ID, TROPHIES, type LogPage, type LogSlot } from "../../data/collection";
 import { GEAR_LINE_RECIPES, LEGENDARY_RECIPES } from "../../data/martial/gearLines";
 import { CUB_BY_ZONE } from "../../data/martial/guardianMarks";
+import { WORK_TOGETHER } from "../../data/companions/workTogether";
 import { findMonster } from "../../game/martialEngine";
 import { collectionProgress, getCollection, logCount, markFindsShown, markPageSeen, pageProgress, unshownFinds, type CollectionFind } from "../../game/collectionLog";
 import { personalize } from "../../game/playerName";
@@ -28,8 +29,13 @@ function slotLine(slot: LogSlot): string | undefined {
   if (slot.kind === "cub") return CUB_BY_ZONE.get(slot.ref)?.desc;
   if (slot.kind === "pet") return SPIRIT_PETS.find((p) => p.id === slot.ref)?.desc;
   if (slot.kind === "outfit") return OUTFIT_BY_SKILL.get(slot.ref.split(":")[0] as never)?.flavour;
+  if (slot.kind === "joint") return WORK_TOGETHER[slot.ref]?.keepsake.line;
   return RECIPES.get(slot.ref)?.desc;
 }
+
+/** Where a slot's thing comes from (a keepsake made together names the companion). */
+const slotFrom = (game: GameState, slot: LogSlot) =>
+  slot.from.replace("{companion}", game.companions.find((c) => c.id === slot.ref)?.name ?? "a companion");
 
 /** A slot's picture: found in full colour, or a grey shadow of it. */
 export const LogSlotArt: React.FC<{ slot: LogSlot; found: boolean; size?: number }> = ({ slot, found, size = 56 }) => {
@@ -51,6 +57,20 @@ export const LogSlotArt: React.FC<{ slot: LogSlot; found: boolean; size?: number
           <img src={src} alt="" draggable={false} className={cx("h-full w-full", own ? "object-contain p-1" : "object-cover", !found && "opacity-25 grayscale")} />
         ) : (
           <Seal glyph="珍" tone={found ? "gold" : "muted"} size={Math.round(size * 0.55)} />
+        )}
+      </span>
+    );
+  }
+  if (slot.kind === "joint") {
+    // Made together: its painting (keepsakes/<companionId>) once Gemini paints it, else the companion's face.
+    const own = artFor("keepsakes", slot.ref, small);
+    const src = own ?? artFor("figures/companions", slot.ref, small);
+    return (
+      <span className={cx("log-trophy relative grid place-items-center overflow-hidden rounded-full", found ? "log-found" : "log-empty")} style={{ width: size, height: size }}>
+        {src ? (
+          <img src={src} alt="" draggable={false} className={cx("h-full w-full", own ? "object-contain p-1" : "object-cover object-top scale-[1.6] origin-top", !found && "opacity-25 grayscale")} />
+        ) : (
+          <Seal glyph="緣" tone={found ? "gold" : "muted"} size={Math.round(size * 0.55)} />
         )}
       </span>
     );
@@ -225,7 +245,7 @@ export const CollectionLogPage: React.FC<{
         open={Boolean(picked)}
         onClose={() => setPicked(null)}
         title={picked ? (n ? picked.name : "Not yet found") : ""}
-        subtitle={picked ? (n > 1 ? `Found ×${n}` : n ? "Found" : picked.from) : undefined}
+        subtitle={picked ? (n > 1 ? `Found ×${n}` : n ? "Found" : slotFrom(game, picked)) : undefined}
         leading={picked ? <LogSlotArt slot={picked} found={n > 0} size={40} /> : undefined}
       >
         {picked && (
@@ -234,7 +254,7 @@ export const CollectionLogPage: React.FC<{
               <LogSlotArt slot={picked} found={n > 0} size={120} />
             </div>
             {n > 0 && slotLine(picked) && <p className="text-[13px] italic leading-snug text-ink-2">{slotLine(picked)}</p>}
-            <p className="text-[12px] text-ink-3">{n > 0 ? picked.from : pickedCreature ? `From ${pickedCreature.name}` : picked.from}</p>
+            <p className="text-[12px] text-ink-3">{n > 0 ? slotFrom(game, picked) : pickedCreature ? `From ${pickedCreature.name}` : slotFrom(game, picked)}</p>
           </div>
         )}
       </Sheet>

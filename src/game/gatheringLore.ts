@@ -1,6 +1,7 @@
 // Gatherer's notes and gathering moments (data/gatheringLore.ts): which notes a region has opened, and
 // whether a region's moment happens during a stretch of gathering.
 
+import { resolveWorkScene } from "./workTogether";
 import type { GameState, GatheringNodeDef } from "../types/game";
 import { GATHERING_NODES, RESOURCES } from "../data/craftingData";
 import { regionIndexOf } from "../data/regions";
@@ -57,6 +58,7 @@ export function resolveMoment(state: GameState, now = Date.now()): GameState {
     hallMemoryQueue: nextHall ? restHalls : state.hallMemoryQueue,
   };
   if (p.kind === "hall") return { ...cleared, insightPoints: cleared.insightPoints + 1 };
+  if (p.kind === "work") return resolveWorkScene(cleared, p.companionId, p.index, now);
   if (p.kind !== "gather") return cleared;
   const moment = GATHERING_MOMENTS[p.region];
   const node = GATHERING_NODES.find((n) => n.id === p.nodeId);

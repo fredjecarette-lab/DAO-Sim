@@ -2,6 +2,7 @@
 // the meditation spot, spirit pets, Dao Seals (level 99) and the Inner Arts level bonuses.
 // Pure data: no imports from gameData, so economy code can call it freely.
 
+import { workXpBonus } from "../../game/workTogether";
 import { gazetteerGatherSpeed } from "../../game/gazetteerPerks";
 import { outfitXpBonus } from "./outfits";
 import type { GameState, GatheringSkillId, IdleSkillId } from "../../types/game";
@@ -171,6 +172,8 @@ export function skillOwnXpBonus(state: GameState, skill: IdleSkillId, b: LifeBon
   bonus += masteryTotals(state, skill).xp;
   // The craft's garb (data/skills/outfits.ts): +1% a piece, +2% more for all four.
   bonus += outfitXpBonus(state, skill);
+  // The companion working beside you, and the keepsakes the two of you have made (game/workTogether.ts).
+  bonus += workXpBonus(state, skill);
   return bonus;
 }
 

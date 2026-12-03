@@ -333,7 +333,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#16171c]/90 via-[#16171c]/35 to-transparent" />
         <div className="absolute inset-x-3.5 bottom-3">
-          <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-gold-2">You are in</div>
+          <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-gold-2">Here</div>
           <h3 className="font-heading text-[20px] font-extrabold leading-tight text-[#fbfaf6]">{title}</h3>
           <p className="truncate text-[11.5px] text-[#e3dfd4]">{subtitle}</p>
         </div>
@@ -497,7 +497,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
               {progress.active && (
                 <div className="mt-3">
                   <div className="mb-1 flex justify-between text-[11.5px] text-ink-3">
-                    <span>Gathering, even offline</span>
+                    <span>Gathering · offline too</span>
                     <span className="tabular-nums">{progress.totalCycles}× collected</span>
                   </div>
                   <ProgressBar value={cyclePct / 100} label="Outpost cycle" />
@@ -602,7 +602,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
           <ArtThumb src={locationArt} alt="" className="h-11 w-11" imgClassName="object-top" />
           <div className="min-w-0 flex-1">
             <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-3">
-              {activeTravel ? "Travelling to" : "You are at"}
+              {activeTravel ? "Travelling to" : "Here"}
             </div>
             <div className="line-clamp-2 font-heading text-[15.5px] font-extrabold leading-snug text-ink">
               {getLocationDisplayName(activeTravel ? activeTravel.targetId : here)}
@@ -619,7 +619,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
         {activeTravel && (
           <div className="px-3 pb-3.5">
             <TravelBar pct={travelPct} label="Travel progress" />
-            <p className="mt-1 text-[11px] text-ink-3">Keeps going on other tabs and offline.</p>
+            <p className="mt-1 text-[11px] text-ink-3">Goes on offline</p>
           </div>
         )}
         {!activeTravel && here !== "sect" && <div className="-mt-1 px-3 pb-3">{homeButton}</div>}
@@ -699,7 +699,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
       {completedRealms.length === 0 ? (
         <p className="-mt-2 flex items-center gap-1.5 px-0.5 text-[12px] leading-snug text-ink-3">
           <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          Win a realm campaign to open its traders and an idle outpost.
+          Needs a won campaign · traders, idle outpost
         </p>
       ) : (
       <Panel>
@@ -809,7 +809,6 @@ const SellPanel: React.FC<{
   return (
     <Panel>
       <ScrollHeader title="Sell surplus" meta={merchantName} />
-      <p className="-mt-1 mb-2 text-[12px] leading-snug text-ink-3">Turn spare materials, herbs, dishes, pills and talismans into Spirit Stones.</p>
       <FilterChips<SellFilter>
         label="What to sell"
         value={filter}
@@ -823,7 +822,7 @@ const SellPanel: React.FC<{
         ]}
       />
       {rows.length === 0 ? (
-        <p className="py-3 text-center text-[12.5px] text-ink-3">Nothing of this kind to sell.</p>
+        <p className="py-3 text-center text-[12.5px] text-ink-3">Nothing to sell</p>
       ) : (
         <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
           {rows.map((r) => {

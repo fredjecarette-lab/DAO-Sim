@@ -117,7 +117,7 @@ const WardrobeBanner: React.FC<{ news: WardrobeAnnouncement; onOpen?: () => void
         {news.blessed ? "New vestments" : "A new look"}: {news.name}
       </span>
       <span className="block truncate text-[11px] text-[#c9c3b4]">
-        {news.more > 0 ? `And ${news.more} more. ` : ""}Tap to try it on in the Wardrobe.
+        {news.more > 0 ? `+${news.more} more · ` : ""}Try it on in the Wardrobe
       </span>
     </span>
     <span className="topbar-news-sheen pointer-events-none absolute inset-y-0 w-1/3" aria-hidden="true" />

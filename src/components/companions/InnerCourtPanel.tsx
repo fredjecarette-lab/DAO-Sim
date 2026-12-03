@@ -107,7 +107,7 @@ export const InnerCourtPanel: React.FC<InnerCourtPanelProps> = ({
           <>
             <div className="text-[13px] font-semibold text-ink">No favourite crowned</div>
             <div className="text-[11.5px] leading-snug text-ink-3">
-              Crown a lady from her profile: +16% Qi, +85 Power.
+              Crown one from her page · +16% Qi · +85 Power
             </div>
           </>
         )}

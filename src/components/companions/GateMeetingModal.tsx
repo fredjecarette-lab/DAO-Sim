@@ -77,7 +77,7 @@ export const GateMeetingModal: React.FC<GateMeetingModalProps> = (p) => {
           <DaoImg src={c.portraitUrl} alt={c.name} className="h-full w-full object-cover object-top" />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#14151a]/90 via-transparent to-[#14151a]/45" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 px-4 pb-3">
-            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-gold-2">A visitor at the gate</p>
+            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-gold-2">Visitor</p>
             <h2 className="font-heading text-[24px] leading-tight text-[#fbfaf6]">{c.name}</h2>
             <p className="text-[12.5px] text-[#e7e2d6]">{c.title}</p>
           </div>
@@ -113,7 +113,7 @@ export const GateMeetingModal: React.FC<GateMeetingModalProps> = (p) => {
               data-tutorial={`companion-recruit-${c.id}`}
               onClick={() => p.onAdvance(c.id)}
             >
-              {!canAdvance ? "Not yet: see what is needed" : last ? `Invite ${pronoun} into the sect` : "Continue"}
+              {!canAdvance ? "Not yet" : last ? `Invite ${pronoun} into the sect` : "Continue"}
             </Button>
           </div>
         </div>

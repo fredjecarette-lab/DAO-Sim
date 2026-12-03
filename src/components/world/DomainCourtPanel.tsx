@@ -70,7 +70,7 @@ export const DomainCourtPanel: React.FC<{
   if (!stage) {
     return (
       <Panel>
-        <EmptyState glyph="閉" title="The court is closed to you" body={`Ally with or subdue ${court.courtName} before ${her.name} will receive you.`} />
+        <EmptyState glyph="閉" title="Court closed" body={`Needs ${court.courtName} allied or subdued`} />
       </Panel>
     );
   }
@@ -197,16 +197,16 @@ export const DomainCourtPanel: React.FC<{
         <ScrollHeader title="Hold court" meta={p.visits > 0 ? `${p.visits} visits` : "First visit"} />
         {!atCourt && p.wed ? (
           <p className="text-[12.5px] leading-relaxed text-ink-2">
-            {her.name} lives with you at Cloudpeak; her stewards keep the court and send tribute on.
+            {her.name} lives at Cloudpeak · her stewards send tribute
           </p>
         ) : (
           <p className="text-[12.5px] leading-relaxed text-ink-2">
-            Sit beside {short} on the dais: receive tribute (about +{tribute.stones} Stones now), hear the realm&apos;s news, and judge what her people bring before you.
+            Tribute ≈ +{tribute.stones} Stones · news · petitions
           </p>
         )}
         <div className="mt-3 flex gap-2">
           <Button fx={readyIn === 0 && !petition ? "shimmer" : undefined} variant="jade" size="sm" className="flex-1" disabled={readyIn > 0 || Boolean(petition)} onClick={() => actions.handleHoldCourt(realmId)}>
-            {petition ? "Judge the petition first" : readyIn > 0 ? `Court again in ${formatDuration(readyIn)}` : "Hold court"}
+            {petition ? "Petition waiting" : readyIn > 0 ? `Court again in ${formatDuration(readyIn)}` : "Hold court"}
           </Button>
           <Button variant="ghost" size="sm" onClick={() => onTalk(her.id)}>
             Talk to {short}
@@ -221,7 +221,7 @@ export const DomainCourtPanel: React.FC<{
           <p className="text-[12.5px] leading-relaxed text-ink-2">
             {maidenQuestDone(game, her.id)
               ? `${short} is ready to swear herself to you.`
-              : `Finish ${short}'s maiden questline (her page › Story) and she will swear herself to you. Then a pact, and one day a wedding.`}
+              : `Needs ${short}’s tale · her page › Story`}
           </p>
         </Panel>
       )}
@@ -257,7 +257,7 @@ export const DomainCourtPanel: React.FC<{
                   <ReqChip key={c.label} label={c.label} met={c.met} />
                 ))}
               </div>
-              <p className="mt-2 text-[11.5px] text-ink-3">After the vows, choose where she lives. You can change it whenever you visit.</p>
+              <p className="mt-2 text-[11.5px] text-ink-3">Choose where she lives · change it on any visit</p>
               <div className="mt-2 grid grid-cols-2 gap-2">
                 <Button fx="ascend" variant="primary" size="sm" disabled={!ok} onClick={() => { actions.handleWedDomain(realmId, "domain"); setPages(weddingPages("domain")); }}>
                   Wed · she rules here
@@ -275,8 +275,8 @@ export const DomainCourtPanel: React.FC<{
           <ScrollHeader title="Where she lives" />
           <p className="text-[12.5px] leading-relaxed text-ink-2">
             {atCourt
-              ? `${short} rules ${court.courtName} in your name. You can take her home to Cloudpeak (she joins your sect and party).`
-              : `${short} lives at Cloudpeak with you. You can send her back to rule her court in person.`}
+              ? `Rules ${court.courtName} · at Cloudpeak she joins your sect and party`
+              : `At Cloudpeak with you`}
           </p>
           <Button variant="ghost" block size="sm" className="mt-2" onClick={() => actions.handleSetDomainResidence(realmId, atCourt ? "sect" : "domain")}>
             {atCourt ? "Bring her home to Cloudpeak" : `Let her rule ${court.courtName} again`}
@@ -298,7 +298,7 @@ export const DomainCourtPanel: React.FC<{
       {/* Chronicle */}
       {p.newsRead.length > 0 && (
         <Panel>
-          <Collapse title={`Chronicle of the realm · ${p.newsRead.length}/${court.news.length}`}>
+          <Collapse title={`News · ${p.newsRead.length}/${court.news.length}`}>
             <ul className="space-y-2.5">
               {court.news
                 .filter((n) => p.newsRead.includes(n.id))

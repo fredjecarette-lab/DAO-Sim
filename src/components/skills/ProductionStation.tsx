@@ -50,9 +50,9 @@ export interface ProductionStationProps {
 
 /** How each station's goods work, in its ⓘ (with how orders work). */
 const STATION_INFO: Partial<Record<JobStation, string>> = {
-  cooking: "Eat a dish for a timed buff (one dish buff at a time), or set it as Provisions: eaten automatically in battle when health drops low.",
-  tempering: "Each level gives +0.6% power, +1% battle health and shorter injuries. Lv.20/40/60/80/99 each open a meridian (+1 rank).",
-  scribe: "Combat talismans work mid-battle; utility talismans and companion manuals are used from here.",
+  cooking: "Eat for a timed buff (one at a time) · or set as Provisions: eaten in battle when health runs low",
+  tempering: "Each level: +0.6% power · +1% battle health · shorter injuries · Lv.20/40/60/80/99: a meridian each (+1 rank)",
+  scribe: "Combat talismans: mid-battle · utility talismans and manuals: used here",
 };
 
 /** An idle station's line, under its resting scene. */
@@ -125,10 +125,10 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
         <>
           {STATION_INFO[station] && <span className="mb-1 block">{STATION_INFO[station]}</span>}
           {bulk
-            ? `All: as many as your materials allow, up to ${SKILL_TUNING.offlineCapHours} hours of work an order.`
-            : `Up to ${max} per order; a higher hall makes more.`}{" "}
-          It runs while you are away. Materials are paid up front; cancelling refunds what isn’t made yet.
-          {station === "scribe" && ` The Workshop saves the ink ${(game.buildings.talisman_pavilion ?? 0) * 5}% of the time (5% a level).`}
+            ? `All: as many as materials allow, up to ${SKILL_TUNING.offlineCapHours}h an order.`
+            : `Up to ${max} an order; a higher hall makes more.`}{" "}
+          Runs while you are away · materials paid up front · cancelling refunds the rest.
+          {station === "scribe" && ` Workshop: saves ink ${(game.buildings.talisman_pavilion ?? 0) * 5}% of the time (5% a level).`}
         </>
       }
     />

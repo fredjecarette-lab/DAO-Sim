@@ -46,7 +46,7 @@ export const MomentDialog: React.FC<{ game: GameState; open: boolean; onClose: (
         }
       >
         <p className="text-[14px] italic leading-relaxed text-ink-2">{personalize(g.masterLore ?? "")}</p>
-        <p className="mt-2 text-[12px] text-ink-3">Immortal quality · +{g.stats.power} Power. It keeps this name for good.</p>
+        <p className="mt-2 text-[12px] text-ink-3">Immortal quality · +{g.stats.power} Power · named for good</p>
       </ParchmentDialog>
     );
   }
@@ -272,7 +272,7 @@ const CasketScene: React.FC<{ game: GameState; open: boolean; onClose: () => voi
           <div className="min-w-0">
             <div className="text-[14px] font-bold text-ink">{treasure.name}</div>
             <p className="text-[12.5px] italic leading-snug text-ink-2">{treasure.line}</p>
-            {c.again && <p className="text-[11.5px] text-ink-3">Already in your cabinet: twice the stones instead.</p>}
+            {c.again && <p className="text-[11.5px] text-ink-3">Already in your cabinet · double stones instead</p>}
           </div>
         </div>
       )}

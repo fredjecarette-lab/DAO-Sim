@@ -46,7 +46,7 @@ export const MasteryCard: React.FC<{ news: LevelUpAnnouncement | null; onClose: 
           </div>
           <p className="font-heading text-[18px] font-bold text-jade">{masteryLabel(news.skill, m)}</p>
           <p className="text-[13px] italic leading-relaxed text-ink-2">{m.flavour}</p>
-          <p className="text-[11.5px] text-ink-3">A permanent perk of the art: it stays with you.</p>
+          <p className="text-[11.5px] text-ink-3">Permanent perk</p>
         </div>
       )}
     </ParchmentDialog>

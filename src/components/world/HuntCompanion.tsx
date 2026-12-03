@@ -88,7 +88,7 @@ export const HuntCompanionBlock: React.FC<{ game: GameState; refHunt: HuntRef | 
   const chosenId = getMartial(game).companionId;
   const comp = huntCompanion(game);
   const chosen = chosenId ? game.companions.find((c) => c.id === chosenId) : undefined;
-  const awayNote = chosen && !comp ? `${chosen.name} is away; you hunt alone until ${chosen.gender === "male" ? "he" : "she"} returns.` : null;
+  const awayNote = chosen && !comp ? `${chosen.name} is away` : null;
   return (
     <div className="mt-2.5 rounded-md border border-ink/10 bg-paper-2/70 p-2.5">
       <div className="flex items-center gap-2.5">
@@ -98,7 +98,7 @@ export const HuntCompanionBlock: React.FC<{ game: GameState; refHunt: HuntRef | 
         <div className="min-w-0 flex-1">
           <div className="truncate text-[13px] font-bold text-ink">{comp ? comp.name : "Hunting alone"}</div>
           <div className="text-[11.5px] leading-snug text-ink-3">
-            {comp ? `${comp.combatRole} · Lv ${comp.level} · hunts beside you` : awayNote ?? "One companion can hunt beside you, each in their own way."}
+            {comp ? `${comp.combatRole} · Lv ${comp.level} · hunts beside you` : awayNote ?? "One may hunt beside you"}
           </div>
         </div>
         <Button variant="ghost" size="sm" onClick={() => setOpen(true)}>
@@ -148,7 +148,7 @@ export const HuntCompanionSheet: React.FC<{
     onClose();
   };
   return (
-    <Sheet open={open} onClose={onClose} title="Hunting companion" subtitle="One companion hunts beside you. Their effects grow with their level and your bond.">
+    <Sheet open={open} onClose={onClose} title="Hunting companion" subtitle="Grows with level and bond">
       <div className="no-scrollbar -mx-1 mb-2 flex gap-1.5 overflow-x-auto px-1 pb-0.5" role="radiogroup" aria-label="Role">
         {ROLES.map((r) => (
           <button
@@ -172,7 +172,6 @@ export const HuntCompanionSheet: React.FC<{
             <Seal glyph="獨" tone="muted" size={40} />
             <span className="min-w-0 flex-1">
               <span className="block text-[13px] font-bold text-ink">Hunt alone</span>
-              <span className="block text-[11.5px] text-ink-3">No companion beside you.</span>
             </span>
             {current === null && <Seal glyph="選" tone="jade" size={24} />}
           </button>
@@ -196,11 +195,11 @@ export const HuntCompanionSheet: React.FC<{
           </li>
         ))}
         {list.length === 0 && (
-          <li className="py-3 text-[12px] text-ink-3">{free.length === 0 ? "No companion is free to hunt yet: recruit one at the Grand Gate." : "No one of this role is free."}</li>
+          <li className="py-3 text-[12px] text-ink-3">{free.length === 0 ? "None free · recruit at the Grand Gate" : "None free in this role"}</li>
         )}
       </ul>
       {away.length > 0 && role === "all" && (
-        <p className="mt-2 text-[11.5px] leading-snug text-ink-3">Away on missions or expeditions: {away.map((c) => c.name).join(", ")}.</p>
+        <p className="mt-2 text-[11.5px] leading-snug text-ink-3">Away: {away.map((c) => c.name).join(", ")}</p>
       )}
     </Sheet>
   );

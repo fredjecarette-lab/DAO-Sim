@@ -111,7 +111,7 @@ export const StoryScene: React.FC<{
       {progress.met &&
         (beat.choices && beat.choices.length > 0 ? (
           <div className="mt-4 space-y-2">
-            <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-vermilion">Choose your stance</p>
+            <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-vermilion">Stance</p>
             {beat.choices.map((ch, idx) => (
               <button
                 key={idx}

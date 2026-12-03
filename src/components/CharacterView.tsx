@@ -194,7 +194,7 @@ const ArtsTab: React.FC<CharacterViewProps> = ({ game, onSelectTechnique, onJump
         <ScrollHeader title="Cultivation Arts" meta={`Archive Lv.${towerLevel}`} />
         <About label="How it works" className="-mt-2 mb-1">
           <p>
-            Your art sets your idle Qi, meditation and element. Mastery grows as you cultivate with it:{" "}
+            Sets idle Qi, meditation and element · mastery grows as you cultivate:{" "}
             {MASTERY_TIERS.slice(1).map((t) => `Lv.${t.level} ${t.name} (${t.text})`).join(" · ")}.
           </p>
         </About>
@@ -239,7 +239,7 @@ const ArtsTab: React.FC<CharacterViewProps> = ({ game, onSelectTechnique, onJump
                     </div>
                     <p className="mt-1 text-[12px] leading-snug text-ink-2">{tech.desc}</p>
                     {game.cultivation.roots.some((r) => r.element === (tech.element ?? "Earth").toLowerCase()) && (
-                      <p className="mt-0.5 text-[11.5px] font-semibold text-jade">Matches your spirit root: runs faster for you</p>
+                      <p className="mt-0.5 text-[11.5px] font-semibold text-jade">Matches your spirit root · faster</p>
                     )}
                     {unlocked && (
                       <div className="mt-1.5">

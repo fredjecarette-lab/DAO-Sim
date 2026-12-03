@@ -66,8 +66,8 @@ export const LanternPanel: React.FC<{ game: GameState; onLight: (size: LanternSi
             {great > 0 && <LanternArt size="great" px={44} />}
           </div>
           <p className="min-w-0 flex-1 text-[12px] leading-snug text-ink-2">
-            Light one and its glow pours experience into a skill of your choice: a tenth of a level
-            {great > 0 ? ", a third for a Great one" : ""}.
+            A tenth of a level in a skill you choose
+            {great > 0 ? " · a third for a Great one" : ""}
             <span className="block text-ink-3">
               {insight > 0 && `${insight} Insight`}
               {insight > 0 && great > 0 && " · "}
@@ -112,7 +112,7 @@ export const LightLanternSheet: React.FC<{
       open={open}
       onClose={onClose}
       title="Light a lantern"
-      subtitle={`${LANTERN_NAME[use]}: ${Math.round(LANTERN_SHARE[use] * 100)}% of a level in the skill you choose`}
+      subtitle={`${LANTERN_NAME[use]} · ${Math.round(LANTERN_SHARE[use] * 100)}% of a level`}
       leading={<LanternArt size={use} px={30} />}
     >
       {hasGreat && hasInsight && (

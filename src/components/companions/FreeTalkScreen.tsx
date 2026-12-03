@@ -103,7 +103,6 @@ export const FreeTalkScreen: React.FC<Props> = ({ companion, game, alignmentLabe
   const shown = useWindowReady(rootRef, { active: Boolean(c) });
 
   if (!c) return null;
-  const him =isGroup ? "them" : c.gender === "male" ? "him" : "her";
   const names = members.map((m) => m.name);
   const namesText = names.length <= 1 ? names[0] : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
   const speaker = (m: FreeTalkMessage) => members.find((x) => x.id === m.speakerId) ?? game.companions.find((x) => x.id === m.speakerId) ?? c;
@@ -349,12 +348,10 @@ export const FreeTalkScreen: React.FC<Props> = ({ companion, game, alignmentLabe
         {thread.length === 0 && (
             <div className="mx-auto max-w-md rounded-xl border border-[color:var(--thread)] bg-paper-2/94 px-4 py-3 text-center shadow-[0_3px_12px_rgba(40,25,10,0.22)]">
               <p className="text-[13.5px] leading-relaxed text-ink-2">
-                {isGroup
-                  ? `A quiet moment with ${namesText}, away from the story. Say whatever you like; they know what each of them has been through with you, and how they feel about each other.`
-                  : `A quiet moment with ${c.name}, away from the story. Say whatever you like; ${c.gender === "male" ? "he" : "she"} knows what you've been through together.`}
+                A quiet moment with {isGroup ? namesText : c.name}. Say anything.
               </p>
               <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
-                Nothing said here changes the story, your bond or anything else in the game.
+                Changes nothing in the story or your bond.
               </p>
             </div>
           )}
@@ -422,8 +419,7 @@ export const FreeTalkScreen: React.FC<Props> = ({ companion, game, alignmentLabe
             <p className="flex items-start gap-2 text-[13px] leading-snug text-ink-2">
               <KeyRound className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
               <span>
-                Free talk is answered by Gemini, Google's AI. Add your own Gemini API key in Settings once (it's free to get
-                one at aistudio.google.com/apikey) and you can talk to {him} about anything.
+                Needs a Gemini API key (free at aistudio.google.com/apikey) · add it in Settings
               </span>
             </p>
             <Button variant="gold" block onClick={onOpenSettings}>

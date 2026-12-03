@@ -26,7 +26,6 @@ export const BondLadderPanel: React.FC<{
   const rung = bondRung(c);
   const steps = perkSteps(rung);
   const done = new Set(c.completedMilestones ?? []);
-  const they = c.gender === "male" ? "he" : "she";
   const byId = new Map((scenes ?? []).map((m) => [m.id, m]));
 
   const list = (
@@ -113,19 +112,14 @@ export const BondLadderPanel: React.FC<{
       )}
       <Collapse
         className="mt-2 border-t border-[color:var(--hairline)] pt-1"
-        title={<span className="text-[13px]">{c.name}&apos;s gift to you</span>}
+        title={<span className="text-[13px]">{c.name}’s gift</span>}
         meta={<span className={steps > 0 ? "text-jade" : undefined}>{steps > 0 ? perkLabel(entry.perk, rung) : "from rung 2"}</span>}
       >
         <p className="text-[12px] italic leading-snug text-ink-2">{entry.perkFlavour}</p>
-        <p className="mt-1 text-[11px] text-ink-3">Grows with every rung, up to {perkLabel(entry.perk, 5)} at the top.</p>
+        <p className="mt-1 text-[11px] text-ink-3">Up to {perkLabel(entry.perk, 5)} at rung 5</p>
         {rung >= 5 && (
           <p className="mt-2 border-t border-[color:var(--hairline)] pt-2 text-[12px] leading-snug text-ink-2">
             <span className="font-bold text-[#8a6418]">{entry.keepsake.name}.</span> {entry.keepsake.desc}
-          </p>
-        )}
-        {rung < 5 && (
-          <p className="mt-2 text-[11px] leading-snug text-ink-3">
-            Each rung is one of your shared moments: grow close enough and {they} will be ready for the next.
           </p>
         )}
       </Collapse>

@@ -51,7 +51,7 @@ export const PairArcsPanel: React.FC<{
     <Panel>
       <ScrollHeader title="Entwined fates" meta={open.length > 0 ? `${open.length} unfolding` : undefined} right={<AboutScriptLink />} />
       {open.length === 0 && (
-        <p className="text-[12.5px] text-ink-3">No story is weaving between your companions right now. Grow closer to them and new ones will begin.</p>
+        <p className="text-[12.5px] text-ink-3">None unfolding now.</p>
       )}
       <div className="divide-y divide-[color:var(--hairline)]">
         {open.map(({ arc }) => {

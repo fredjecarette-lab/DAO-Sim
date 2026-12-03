@@ -136,7 +136,7 @@ const EdgePanel: React.FC<{
       {open && (
         <div className="anim-unroll mt-2 space-y-2 border-t border-[color:var(--hairline)] pt-2">
           <div>
-            <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-ink-3">This craft (added together)</div>
+            <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-ink-3">This craft</div>
             <ul>
               {craft.length ? craft.map((p) => <Line key={p.source} source={p.source} value={`+${pct(p.value)}`} />) : <Line source="Nothing yet" value="+0%" />}
             </ul>
@@ -144,7 +144,7 @@ const EdgePanel: React.FC<{
           {sect.length > 0 && (
             <div>
               <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-ink-3">
-                Every gathering craft (×{rates.gatherSpeedMult.toFixed(2)})
+                All gathering (×{rates.gatherSpeedMult.toFixed(2)})
               </div>
               <ul>
                 {sect.map((p) => (
@@ -159,7 +159,7 @@ const EdgePanel: React.FC<{
               {doubles.length ? doubles.map((p) => <Line key={p.source} source={p.source} value={`+${pct(p.value)}`} />) : <Line source="Nothing yet" value="+0%" />}
             </ul>
           </div>
-          {!node && <p className="text-[11px] leading-snug text-ink-3">Each spot adds its own mastery once you gather there.</p>}
+          {!node && <p className="text-[11px] leading-snug text-ink-3">Spot mastery adds on once you gather there</p>}
         </div>
       )}
     </Panel>
@@ -250,7 +250,7 @@ const GathererNotes: React.FC<{ game: GameState; zi: number }> = ({ game, zi }) 
           </li>
         ))}
       </ul>
-      {open < notes.length && <p className="mt-1.5 text-[11px] leading-snug text-ink-3">Mastery at any spot here, in any craft, counts.</p>}
+      {open < notes.length && <p className="mt-1.5 text-[11px] leading-snug text-ink-3">Any spot here, any craft, counts</p>}
     </div>
   );
 };
@@ -430,9 +430,8 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
             </Button>
           </div>
           <AboutNote className="mt-1" label="How it works">
-            It keeps going while you do other things and while the app is closed (up to {SKILL_TUNING.offlineCapHours}h). Gather by your
-            own hand: done well, it brings in {SKILL_TUNING.liveBaseActions}–{SKILL_TUNING.liveBaseActions + SKILL_TUNING.liveQualityActions}{" "}
-            rounds of gathering at once.
+            Runs in the background, offline too (up to {SKILL_TUNING.offlineCapHours}h). By hand, done well:{" "}
+            {SKILL_TUNING.liveBaseActions}–{SKILL_TUNING.liveBaseActions + SKILL_TUNING.liveQualityActions} rounds at once.
           </AboutNote>
         </Panel>
       ) : overseer && overseerNode && overseerFigure && overseerSlot ? (
@@ -452,16 +451,15 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
             {overseer.name} · {nodeItemName(overseerNode)}
           </div>
           <p className="text-[11.5px] leading-snug text-ink-3">
-            {overseer.name} works {overseerNode.name} for the sect while you are elsewhere
-            {otherActive ? (otherActive === "hunt" ? " (you are out hunting)" : " (you are gathering somewhere else)") : ""}. Pick a material below to work beside them or on your own.
+            {otherActive ? (otherActive === "hunt" ? "You are out hunting · " : "You are gathering elsewhere · ") : ""}Pick a material to join them or work alone
           </p>
         </Panel>
       ) : otherActive ? (
         // Idle here: no card, only a word when starting would end what you are doing elsewhere.
         <p className="px-1 text-[12px] leading-snug text-ink-2">
           {otherActive === "hunt"
-            ? "You are out hunting. Starting here ends the hunt and switches your one idle action."
-            : "You are gathering somewhere else. Starting here switches your one idle action."}
+            ? "Out hunting · starting here ends the hunt"
+            : "Gathering elsewhere · starting here moves you"}
         </p>
       ) : null}
     </>
@@ -588,9 +586,8 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
         );
       })}
       <AboutNote className="px-1" label="How mastery works">
-        Every level makes that spot {pct(SKILL_TUNING.masterySpeedPerLevel)} faster and adds {pct(SKILL_TUNING.masteryDoublePerLevel)} double-drop
-        chance. Mastery {SKILL_TUNING.masteryBonusMinLevel}: +1 to every main drop. Mastery {SKILL_TUNING.masteryRareLevel}: rare finds twice as
-        often.
+        Each level: +{pct(SKILL_TUNING.masterySpeedPerLevel)} speed · +{pct(SKILL_TUNING.masteryDoublePerLevel)} double drops at that spot.
+        Mastery {SKILL_TUNING.masteryBonusMinLevel}: +1 main drop · Mastery {SKILL_TUNING.masteryRareLevel}: rare finds ×2.
       </AboutNote>
     </div>
   );
@@ -610,8 +607,8 @@ export const ToolsTab: React.FC<{ game: GameState; skill: ToolSkill; actions: Li
       <ScrollHeader title="Tools" meta={equipped ? equipped.name : "None equipped"} />
       <p className="mb-2 text-[12px] leading-snug text-ink-3">
         {skill === "farming"
-          ? "Forge hoes at the Artifact Forge (Tools tab). A better Spirit Hoe makes every crop on the terraces grow faster."
-          : "Forge tools at the Artifact Forge (Tools tab). City merchants sell the first two tiers. Better tools gather faster and double drops more often."}
+          ? "Forged at the Artifact Forge · a better hoe grows every crop faster"
+          : "Forged at the Artifact Forge · first two tiers sold in cities · better tools: faster, more doubles"}
       </p>
       <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
         {tools.map((t) => {
@@ -662,8 +659,7 @@ const OverseerTab: React.FC<{ game: GameState; skill: GatheringSkillId; actions:
       <Panel animate>
         <ScrollHeader title="Overseer" meta={comp ? `${Math.round(overseerSpeed(comp.level) * 100)}% of your speed` : undefined} />
         <p className="mb-2 text-[12px] leading-snug text-ink-3">
-          A companion can work one location for you in the background (also offline) while you do something else. Overseers bring
-          back materials but no XP. Higher-level companions work faster.
+          Works one spot for you, offline too · materials, no XP · higher level works faster
         </p>
         {comp && slot ? (
           <div className="space-y-2">
@@ -697,7 +693,7 @@ const OverseerTab: React.FC<{ game: GameState; skill: GatheringSkillId; actions:
             </select>
           </div>
         ) : roster.length === 0 ? (
-          <EmptyState glyph="監" title="No companions yet" body="Recruit companions at the Mountain Gate, then appoint one here." />
+          <EmptyState glyph="監" title="No companions yet" body="Recruit at the Mountain Gate" />
         ) : (
           <Button variant={picking ? "ghost" : "primary"} block onClick={() => setPicking((p) => !p)}>
             {picking ? "Close" : "Appoint an overseer"}

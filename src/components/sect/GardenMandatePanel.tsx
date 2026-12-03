@@ -25,7 +25,7 @@ export const GardenMandatePanel: React.FC<{ game: GameState; onSetMandate: (seed
       {!st.ok ? (
         <>
           <p className="-mt-1 text-[12px] leading-snug text-ink-2">
-            Hand your Hall Master a list of seeds: she harvests and replants the terraces herself, even while you are away.
+            Your Hall Master harvests and replants the terraces, offline too
           </p>
           <div className="mt-2 flex flex-wrap gap-1.5">
             {st.needs.map((n) => (
@@ -45,8 +45,8 @@ export const GardenMandatePanel: React.FC<{ game: GameState; onSetMandate: (seed
       ) : (
         <>
           <p className="-mt-1 text-[12px] leading-snug text-ink-2">
-            {st.master?.name} tends the terraces: ripe plots are harvested and replanted from these seeds (up to {GARDEN_MANDATE.maxSeeds}, shared
-            among the plots), also while you are away. Tap a seed to add or remove it. When a seed runs out, {st.master?.gender === "male" ? "he" : "she"} buys more with your stones.
+            {st.master?.name} harvests and replants from these seeds, offline too · up to {GARDEN_MANDATE.maxSeeds} · buys more with your stones
+            when one runs out
           </p>
           <ul className="mt-2 grid grid-cols-4 gap-1.5">
             {CROP_ORDER.filter((k) => CROPS[k].reqLevel <= farming).map((k) => {
@@ -71,7 +71,7 @@ export const GardenMandatePanel: React.FC<{ game: GameState; onSetMandate: (seed
               );
             })}
           </ul>
-          {chosen.length === 0 && <p className="mt-2 text-[11.5px] text-ink-3">No seeds chosen: the mandate rests until you pick some.</p>}
+          {chosen.length === 0 && <p className="mt-2 text-[11.5px] text-ink-3">No seeds chosen · the mandate rests</p>}
         </>
       )}
     </Panel>

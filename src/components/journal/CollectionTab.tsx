@@ -49,7 +49,7 @@ function entryDetails(e: Entry): { line?: string; desc: string; sources: ItemSou
   return {
     line: p.effectText,
     desc: p.desc,
-    sources: [{ text: `Found by chance while you train ${SKILL_DEFS[p.skill].name}, or brought home from an expedition.`, tab: place?.tab, sub: place?.sub, cta: place?.cta }],
+    sources: [{ text: `Found while training ${SKILL_DEFS[p.skill].name}, or on expeditions`, tab: place?.tab, sub: place?.sub, cta: place?.cta }],
   };
 }
 
@@ -61,7 +61,7 @@ const EntrySheet: React.FC<{ entry: Entry | null; known: boolean; onClose: () =>
       open={Boolean(entry)}
       onClose={onClose}
       title={entry ? (known ? entry.name : "Not yet found") : ""}
-      subtitle={known ? info?.line : "The Archive keeps a blank page for it"}
+      subtitle={known ? info?.line : undefined}
     >
       {entry && info && (
         <div className="space-y-3">
@@ -74,12 +74,12 @@ const EntrySheet: React.FC<{ entry: Entry | null; known: boolean; onClose: () =>
               )}
             </div>
             <p className="min-w-0 flex-1 text-[13.5px] leading-relaxed text-ink-2">
-              {known ? info.desc : "Find it once and its page fills in. Here is where to look."}
+              {known ? info.desc : "Its page fills in once found"}
             </p>
           </div>
           {info.sources.length > 0 && (
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-gold">Where to find it</p>
+              <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-gold">Found at</p>
               <ul className="divide-y divide-[color:var(--hairline)]">
                 {info.sources.map((s) => (
                   <li key={s.text}>
@@ -186,7 +186,6 @@ export const CollectionTab: React.FC<{ game: GameState }> = ({ game }) => {
       <Panel>
         <ScrollHeader title="Life Skills collection" meta={`${have}/${total}`} />
         <ProgressBar tone="gold" value={have / Math.max(1, total)} label="Collection progress" />
-        <p className="mt-2 text-[12px] leading-snug text-ink-3">Everything you gather, cook and forge with your life skills is recorded here. Tap one to read its page.</p>
       </Panel>
       {sections.map((s) => (
         <Grid key={s.title} title={s.title} entries={s.entries} found={found} onOpen={setOpenEntry} />

@@ -77,7 +77,7 @@ const OutfitPanelInner: React.FC<{ game: GameState; skill: IdleSkillId }> = ({ g
         {bonus > 0 && (
           <b className="font-semibold text-jade">+{Math.round(bonus * 100)}% {SKILL_DEFS[skill].name} XP now. </b>
         )}
-        Pieces turn up now and then while you work this craft: +{Math.round(OUTFIT_PIECE_XP * 100)}% XP each, +{Math.round(OUTFIT_SET_XP * 100)}% more for all four.{" "}
+        Found while you work · +{Math.round(OUTFIT_PIECE_XP * 100)}% XP each · +{Math.round(OUTFIT_SET_XP * 100)}% for all four.{" "}
         <i>{def.flavour}</i>
       </p>
     </Panel>
@@ -125,7 +125,7 @@ export const OutfitFindCard: React.FC<{ game: GameState; find: { skill: IdleSkil
           </div>
           <p className="text-[13px] font-semibold text-jade">
             +{Math.round(OUTFIT_PIECE_XP * 100)}% {SKILL_DEFS[find.skill].name} XP · {owned}/{OUTFIT_PIECES.length} of the garb
-            {owned >= OUTFIT_PIECES.length ? `, and +${Math.round(OUTFIT_SET_XP * 100)}% more for the whole` : ""}
+            {owned >= OUTFIT_PIECES.length ? ` · +${Math.round(OUTFIT_SET_XP * 100)}% for the set` : ""}
           </p>
           <p className="text-[12.5px] italic leading-snug text-ink-2">{def.flavour}</p>
         </div>
@@ -160,7 +160,7 @@ export const GarbButton: React.FC<{ game: GameState; skill: IdleSkillId }> = ({ 
           Garb {owned.length}/{OUTFIT_PIECES.length}
         </span>
       </button>
-      <Sheet open={open} onClose={() => setOpen(false)} title={def.name} subtitle={`${SKILL_DEFS[skill].name}: what you work towards`} leading={<SkillSeal skill={skill} size={34} />}>
+      <Sheet open={open} onClose={() => setOpen(false)} title={def.name} subtitle={SKILL_DEFS[skill].name} leading={<SkillSeal skill={skill} size={34} />}>
         <div className="space-y-4">
           <OutfitPanel game={game} skill={skill} />
           <MasteryPanel game={game} skill={skill} />

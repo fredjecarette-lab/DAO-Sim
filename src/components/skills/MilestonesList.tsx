@@ -42,7 +42,7 @@ const MilestonesListInner: React.FC<{ game: GameState; skill: IdleSkillId }> = (
           <div className="min-w-0 flex-1">
             <div className="text-[13.5px] font-bold text-ink">Dao Seal of {def.name}</div>
             <p className="text-[12px] leading-snug text-ink-2">
-              At Lv.99: {def.name} +{Math.round(SEAL_SKILL_BONUS * 100)}% faster and +{Math.round(SEAL_SKILL_BONUS * 100)}% XP, plus {seal.globalText} for everything.
+              Lv.99: +{Math.round(SEAL_SKILL_BONUS * 100)}% speed · +{Math.round(SEAL_SKILL_BONUS * 100)}% XP · {seal.globalText} for everything
             </p>
           </div>
         </div>
@@ -56,7 +56,7 @@ const MilestonesListInner: React.FC<{ game: GameState; skill: IdleSkillId }> = (
             <div className="min-w-0 flex-1">
               <div className="text-[13.5px] font-bold text-ink">{hasPet ? pet.name : "Unknown spirit pet"}</div>
               <p className="text-[12px] leading-snug text-ink-2">
-                {hasPet ? `${pet.desc} ${pet.effectText}.` : `A rare companion may appear while ${def.verb.toLowerCase()}. Keep at it.`}
+                {hasPet ? `${pet.desc} ${pet.effectText}.` : `Turns up rarely while ${def.verb.toLowerCase()}`}
               </p>
             </div>
           </div>
@@ -112,7 +112,6 @@ const MasteryPanelInner: React.FC<{ game: GameState; skill: IdleSkillId }> = ({ 
   return (
     <Panel>
           <ScrollHeader title="Mastery" meta={`${mastery.filter((m) => lvl >= m.level).length}/${mastery.length}`} />
-          <p className="-mt-1 mb-2 text-[11.5px] leading-snug text-ink-3">Permanent perks of this art, opened as your level grows.</p>
           <ul className="space-y-2.5">
             {mastery.map((m) => {
               const open = lvl >= m.level;

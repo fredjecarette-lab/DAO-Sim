@@ -43,7 +43,6 @@ export const Chronicle: React.FC<{
       open={open}
       onClose={onClose}
       title="The Chronicle"
-      subtitle="The story so far, as you wrote it"
       bodyRef={bodyRef}
       toolbar={
         chapters.length > 1 ? (
@@ -68,7 +67,7 @@ export const Chronicle: React.FC<{
       <div className="mx-auto max-w-2xl px-5 pb-16 pt-4">
         {scenes.length === 0 && (
           <p className="mt-10 text-center text-[14px] italic leading-relaxed text-ink-3">
-            Your story has only just begun. Every scene you live is written here.
+            Your story has only just begun.
           </p>
         )}
         {chapters.map((c) => {
@@ -111,7 +110,7 @@ export const Chronicle: React.FC<{
               onClick={onOpenCurrent}
               className="pressable mt-2 inline-flex min-h-[44px] items-center px-3 text-[13px] font-semibold text-vermilion"
             >
-              Read the current scene ›
+              Read on ›
             </button>
           </div>
         )}

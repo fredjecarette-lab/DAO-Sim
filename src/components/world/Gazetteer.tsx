@@ -46,7 +46,7 @@ export const GazetteerStrip: React.FC<{ game: GameState; zi: number; onClaim: (z
         <span className="min-w-0 flex-1">
           <span className="block text-[11px] font-bold uppercase tracking-[0.08em] text-ink-3">Gazetteer</span>
           <span className="block truncate text-[12.5px] font-semibold text-ink">
-            {next === null ? "All three chapters sealed" : ready ? `${GAZETTEER_TIERS[next]} chapter ready to seal` : `${GAZETTEER_TIERS[next]} · ${done}/${tasks.length}`}
+            {next === null ? "All sealed" : ready ? `${GAZETTEER_TIERS[next]} chapter ready to seal` : `${GAZETTEER_TIERS[next]} · ${done}/${tasks.length}`}
           </span>
         </span>
         <span className="flex shrink-0 gap-1" aria-hidden="true">
@@ -94,7 +94,6 @@ const GazetteerSheet: React.FC<{ open: boolean; game: GameState; zi: number; onC
       open={open}
       onClose={onClose}
       title={`Gazetteer of ${ZONES[zi]?.name ?? ""}`}
-      subtitle="Three chapters, written from what you do here. Seal each for lanterns and a lasting perk."
       leading={<Seal glyph="志" tone="ink" size={34} />}
       footer={
         ready ? (

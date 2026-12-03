@@ -85,10 +85,10 @@ const IdleBadge: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfile
       : { glyph: "危", tone: "vermilion" as SealTone, title: "Won't last idle", cls: "border-vermilion/35 bg-vermilion/10 text-vermilion" };
   const span =
     e.hours === Infinity
-      ? "You heal faster than it hurts you: hunt as long as you like."
+      ? "You heal faster than it hurts · no limit"
       : e.hours < 1
-      ? `You'd fall back in about ${Math.max(1, Math.round(e.hours * 60))} min.`
-      : `Lasts about ${e.hours >= 24 ? `${Math.floor(e.hours / 24)} d ${Math.round(e.hours % 24)} h` : `${e.hours.toFixed(e.hours < 10 ? 1 : 0)} h`} before you fall back.`;
+      ? `You fall back in ~${Math.max(1, Math.round(e.hours * 60))} min`
+      : `Lasts ~${e.hours >= 24 ? `${Math.floor(e.hours / 24)} d ${Math.round(e.hours % 24)} h` : `${e.hours.toFixed(e.hours < 10 ? 1 : 0)} h`}`;
   return (
     <div className={cx("flex items-start gap-2.5 rounded-lg border px-3 py-2", look.cls)}>
       <Seal glyph={look.glyph} tone={look.tone} size={26} />
@@ -96,7 +96,7 @@ const IdleBadge: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfile
         <div className="text-[13px] font-bold">{look.title}</div>
         <div className="text-ink-2">
           {span}
-          {e.hours !== Infinity && !autoEat ? " Turn on Auto-eat to count your food." : ""}
+          {e.hours !== Infinity && !autoEat ? " · food not counted (Auto-eat off)" : ""}
         </div>
       </div>
     </div>
@@ -108,17 +108,17 @@ const n = (v: number) => formatNum(Math.round(v));
 
 /** The stances: where a fight's XP goes (game/combatMath.ts STANCE_SHARES). */
 const STANCE_META: Record<CombatStance, { name: string; sub: string; text: string }> = {
-  balanced: { name: "Balanced", sub: "All three", text: "Your style, Might and Iron Body share the XP evenly; Vitality gains a share as always." },
-  precise: { name: "Precise", sub: "Land blows", text: "Most XP to your style: your blows land more often, and heavier weapons open sooner." },
-  fierce: { name: "Fierce", sub: "Hit harder", text: "Most XP to Might: every blow that lands hits harder." },
-  guarded: { name: "Guarded", sub: "Be hit less", text: "Most XP to Iron Body: foes land less often on you, and heavier armour opens sooner." },
+  balanced: { name: "Balanced", sub: "All three", text: "XP shared by style, Might and Iron Body · Vitality always gets a share" },
+  precise: { name: "Precise", sub: "Land blows", text: "Most XP to your style · blows land more, heavier weapons sooner" },
+  fierce: { name: "Fierce", sub: "Hit harder", text: "Most XP to Might · blows hit harder" },
+  guarded: { name: "Guarded", sub: "Be hit less", text: "Most XP to Iron Body · hit less, heavier armour sooner" },
 };
 
 export const HuntingGrounds: React.FC<{
   game: GameState;
   actions: MartialActions;
   onOpenCooking?: () => void;
-  /** Open a gathering craft (the "Also gathered here" row of a ground). */
+  /** Open a gathering craft (the "Gathered here" row of a ground). */
   onOpenSkill?: (skill: IdleSkillId) => void;
   heroPortrait?: string;
 }> = ({ game, actions, onOpenCooking, onOpenSkill, heroPortrait }) => {
@@ -258,10 +258,10 @@ export const HuntingGrounds: React.FC<{
                     </div>
                   ))}
                 </dl>
-                <p className="mt-1 text-ink-3">Hunting and duels train them; your stance picks which.</p>
+                <p className="mt-1 text-ink-3">Hunts and duels train them · stance picks which</p>
                 {waiting.length > 0 && (
                   <p className="mt-1 font-semibold text-gold">
-                    {waiting.length === 1 ? `${waiting[0].name} waits` : `${waiting.length} worn pieces wait`} for your level before they count.
+                    {waiting.length === 1 ? `${waiting[0].name} needs` : `${waiting.length} worn pieces need`} a higher level
                   </p>
                 )}
               </div>
@@ -309,7 +309,7 @@ export const HuntingGrounds: React.FC<{
               )}
               {totalFood === 0 && (
                 <p className="mt-1.5 text-[11.5px] leading-snug text-vermilion">
-                  No food: you will fall back when your health runs low.{" "}
+                  No food · you fall back at low health{" "}
                   {onOpenCooking && (
                     <button type="button" className="font-bold underline underline-offset-2" onClick={onOpenCooking}>
                       Cook something
@@ -377,7 +377,7 @@ export const HuntingGrounds: React.FC<{
               // so a stray one doesn't spend a fortune.
               <div className="mt-2 flex items-center gap-2.5 border-t border-[color:var(--hairline)] pt-2">
                 <p className="min-w-0 flex-1 text-[11.5px] leading-snug text-ink-3">
-                  {writArmed === zi ? "Pay the wardens and the ground is yours for good." : "Or buy a hunting writ and press on before your realm reaches it."}
+                  {writArmed === zi ? "Opens it for good" : "Or a hunting writ · opens it before your realm"}
                 </p>
                 <Button
                   size="sm"
@@ -415,7 +415,7 @@ export const HuntingGrounds: React.FC<{
                         />
                       ))}
                     </ul>
-                    <GatheredHere zi={zi} title="Also gathered here" game={game} onOpenSkill={onOpenSkill} collapsible />
+                    <GatheredHere zi={zi} title="Gathered here" game={game} onOpenSkill={onOpenSkill} collapsible />
                   </div>
                 </div>
               </div>
@@ -743,15 +743,14 @@ const MonsterSheet: React.FC<{
           ) : null}
           {!isBoss && fp.xpFade < 1 && (
             <p className="rounded-md border border-ink-2/15 px-2.5 py-1.5 text-[12px] leading-snug text-ink-3">
-              <b className="font-semibold text-ink-2">Outgrown: it teaches you {Math.round(fp.xpFade * 100)}% of its XP.</b> Creatures within{" "}
-              {T.huntXpGrace} levels of your Combat Lv {combatLevel(game)} teach the most.
+              <b className="font-semibold text-ink-2">Outgrown · {Math.round(fp.xpFade * 100)}% XP</b> · full XP within {T.huntXpGrace} Lv of your Combat Lv{" "}
+              {combatLevel(game)}
             </p>
           )}
           {!isBoss && <IdleBadge game={game} prof={prof} fp={fp} />}
           {isBoss && (
             <p className="text-[12.5px] leading-relaxed text-ink-2">
-              A duel in the arena, not an idle hunt. Recommended Combat Lv {ms.level} (yours {combatLevel(game)}). Defeat it to open the next hunting ground and claim
-              its gear; the first victory always yields its legendary artifact.
+              Duel · Combat Lv {ms.level} (yours {combatLevel(game)}) · opens the next ground and its gear · first win: its legendary artifact
             </p>
           )}
           {isBoss && <GuardianMarks kills={kills} />}
@@ -801,12 +800,12 @@ const MonsterSheet: React.FC<{
                 )}
               </div>
             ) : (
-              <p className="text-[12px] italic text-ink-3">Slay one to learn what it carries.</p>
+              <p className="text-[12px] italic text-ink-3">Slay one to learn</p>
             )}
             {!isBoss && (
               <p className="mt-1 text-[11.5px] text-ink-3">
-                Gear from this ground: 1 in {mon.rank === 9 ? Math.round(1 / T.eliteGearChance) : Math.round(1 / T.gearChance)} kills
-                {zone?.gear ? ` (${zone.gear.setName})` : ""}.
+                Gear · 1 in {mon.rank === 9 ? Math.round(1 / T.eliteGearChance) : Math.round(1 / T.gearChance)} kills
+                {zone?.gear ? ` (${zone.gear.setName})` : ""}
               </p>
             )}
           </div>
@@ -826,10 +825,10 @@ const FoodSheet: React.FC<{
   const owned = DISHES.filter((d) => (game.lifeSkills?.dishes[d.id] ?? 0) > 0 && d.heal > 0).sort((a, b) => b.heal - a.heal);
   const current = game.lifeSkills?.provisionDishId;
   return (
-    <Sheet open={open} onClose={onClose} title="Hunting food" subtitle="Eaten first; when it runs out, your other dishes are used, best first.">
+    <Sheet open={open} onClose={onClose} title="Hunting food" subtitle="Eaten first · then other dishes, best first">
       {owned.length === 0 ? (
         <div className="space-y-2">
-          <p className="text-[12.5px] text-ink-2">You have no cooked dishes. Cook at the Spirit Kitchen (Character › Life › Cooking).</p>
+          <p className="text-[12.5px] text-ink-2">No cooked dishes · Spirit Kitchen</p>
           {onOpenCooking && (
             <Button variant="jade" block onClick={() => { onOpenCooking(); onClose(); }}>
               Go cook

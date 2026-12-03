@@ -65,7 +65,6 @@ export const LivingPanel: React.FC<{
   const spentToday = hangoutToday(game, c.id);
   const kinds = closenessKinds(game, c);
   const court = c.gender === "female" ? getCompanionCourtingProfile(c, game) : null;
-  const he = c.gender === "male" ? "he" : "she";
 
   const close = () => {
     if (open?.kind === "hangout" && picked !== null) onSpendTime(c.id, open.activity, picked);
@@ -110,11 +109,6 @@ export const LivingPanel: React.FC<{
           );
         })}
       </div>
-      {spentToday && (
-        <p className="mt-2.5 text-[12px] leading-relaxed text-ink-3">
-          You've spent today together. Tomorrow, {he} might like to do something else.
-        </p>
-      )}
 
       {(kinds.length > 0 || court) && (
         <div className="mt-4 border-t border-[color:var(--hairline)] pt-3.5">
@@ -145,7 +139,7 @@ export const LivingPanel: React.FC<{
             <p className="mt-2 text-[11.5px] leading-relaxed text-ink-3">{court.intimacyGateReason}</p>
           )}
           {c.gender === "male" && kinds.length === 0 && (
-            <p className="text-[11.5px] leading-relaxed text-ink-3">A shared jar comes with time: 50 Brotherhood and 40 Trust.</p>
+            <p className="text-[11.5px] leading-relaxed text-ink-3">Share a jar · 50 Brotherhood · Trust 40</p>
           )}
         </div>
       )}

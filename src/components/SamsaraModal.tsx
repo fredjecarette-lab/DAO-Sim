@@ -116,8 +116,7 @@ export const SamsaraModal: React.FC<SamsaraModalProps> = ({
             <p className="mb-2 text-[12.5px] leading-snug text-ink-2">
               {!ended && (
                 <span className="mb-1.5 block rounded-md bg-vermilion/10 px-2 py-1.5 text-[12px] text-vermilion">
-                  Your story has no ending yet. A life lived to its ending is worth {MARKS_TUNING.newEnding} more Marks, and its
-                  epilogue.
+                  No ending yet · finishing the story adds {MARKS_TUNING.newEnding} Marks and its epilogue
                 </span>
               )}
               <b className="text-vermilion">Commit to Cycle {nextCycle}?</b> You restart as a mortal with{" "}
@@ -173,8 +172,8 @@ export const SamsaraModal: React.FC<SamsaraModalProps> = ({
         </div>
         <p className="mt-2.5 max-w-[34ch] text-[12.5px] leading-relaxed text-ink-2">
           {canSamsara
-            ? `At ${currentRealm.name} you may be reborn with +${marksEarned} Dao Mark${marksEarned > 1 ? "s" : ""} and one heirloom.`
-            : `Reach ${unlockRealm?.name ?? "Soul Transformation"} to be reborn. Higher realms, the story you live and a new ending give more Dao Marks.`}
+            ? `Reborn now: +${marksEarned} Dao Mark${marksEarned > 1 ? "s" : ""} and one heirloom`
+            : `Reborn from ${unlockRealm?.name ?? "Soul Transformation"} · higher realms, story and a new ending give more Marks`}
         </p>
       </div>
 
@@ -205,7 +204,7 @@ export const SamsaraModal: React.FC<SamsaraModalProps> = ({
         <ScrollHeader title="Heirloom" level={4} meta={sortedGear.length > 0 ? "carry one" : undefined} />
         {sortedGear.length === 0 ? (
           <p className="text-[12.5px] text-ink-3">
-            No gear yet. Forge weapons, armour or treasures before rebirth to carry one into Cycle {nextCycle}.
+            No gear yet · forge one to carry into Cycle {nextCycle}
           </p>
         ) : (
           <ul role="radiogroup" aria-label="Heirloom" className="divide-y divide-[color:var(--hairline)]">
@@ -279,10 +278,10 @@ export const SamsaraModal: React.FC<SamsaraModalProps> = ({
         <ul className="space-y-1 text-[12.5px] text-ink-2">
           <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-jade" /><span><b>{projectedMarks} Dao Marks</b> and <b>{startingInsight} Insight</b></span></li>
           <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-jade" /><span>Heirloom: <b>{selectedHeirloom ? selectedHeirloom.name : "none"}</b></span></li>
-          <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-jade" /><span>Every life skill’s level ({skillLevels.count} trained, {skillLevels.total} levels in all)</span></li>
-          <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-jade" /><span>Compendium ({compendiumCount(game.discoveredIds)}/{TOTAL_COMPENDIUM_TARGETS}), the wardrobe (with every look earned this life) and tamed pets</span></li>
+          <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-jade" /><span>Life skill levels ({skillLevels.count} trained, {skillLevels.total} in all)</span></li>
+          <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-jade" /><span>Compendium ({compendiumCount(game.discoveredIds)}/{TOTAL_COMPENDIUM_TARGETS}), wardrobe looks and tamed pets</span></li>
           <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-jade" /><span>Spirit roots, Comprehension, half your Dao Heart and attuned spots</span></li>
-          <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-jade" /><span>The memory of this life (its ending and who stood by you): your companions will echo it</span></li>
+          <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-jade" /><span>This life’s memory: its ending and who stood by you echo on</span></li>
         </ul>
       </section>
 

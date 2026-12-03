@@ -118,7 +118,7 @@ export const PartyBar: React.FC<PartyBarProps> = ({
         })}
       </div>
       {!locked && fighters.length === 0 && (
-        <p className="mt-1 text-[12px] text-ink-3">No allies yet. You fight solo; recruit companions to join you.</p>
+        <p className="mt-1 text-[12px] text-ink-3">No allies yet · you fight alone</p>
       )}
       {!locked && fighters.length > 0 && (
         <p className="mt-1 text-[11.5px] text-ink-3">

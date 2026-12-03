@@ -34,8 +34,7 @@ export const MeditationPage: React.FC<{ game: GameState; actions: LifeSkillActio
           <StatTile label="Meditate Qi" value={`+${((lvl - 1) * SKILL_TUNING.meditationTapPerLevel * 100).toFixed(1)}%`} tone="gold" />
         </div>
         <p className="mt-2 text-[12px] leading-snug text-ink-3">
-          Meditation grows on its own while you cultivate (also offline) at {current.xpPerSec} XP/s. Every Meditate tap adds
-          extra XP, more when you win the Qi minigame.
+          Grows as you cultivate, offline too: {current.xpPerSec} XP/s · Meditate taps add more, most with a Qi minigame win
         </p>
         <Button variant="primary" block className="mt-2" onClick={onMeditate}>
           Meditate now
@@ -62,7 +61,7 @@ export const MeditationPage: React.FC<{ game: GameState; actions: LifeSkillActio
                   {!open && (
                     <p className="mt-0.5 flex items-center gap-1 text-[11.5px] font-semibold text-ink-3">
                       <Lock className="h-3 w-3 shrink-0" aria-hidden="true" />
-                      {lock.needsAttune ? "Attune it with an offering (Cultivate › Path › Spot)" : `Needs ${lock.reason}`}
+                      {lock.needsAttune ? "Needs attuning (Cultivate › Path › Spot)" : `Needs ${lock.reason}`}
                     </p>
                   )}
                 </div>
@@ -148,7 +147,7 @@ export const RitesPage: React.FC<{ game: GameState; tab: "offer" | "blessings"; 
       </div>
       <ProgressBar className="mt-1" tone="gold" value={devotion / SKILL_TUNING.devotionCap} label="Devotion" />
       <p className="mt-2 text-[12px] leading-snug text-ink-3">
-        Offer items for Dao Rites XP and Devotion. Active blessings use Devotion every minute (also offline) and fade when it runs out.
+        Offerings: Dao Rites XP + Devotion · blessings drain it each minute, offline too
       </p>
     </Panel>
   );
@@ -217,7 +216,7 @@ export const RitesPage: React.FC<{ game: GameState; tab: "offer" | "blessings"; 
           ]}
         />
         {rows.length === 0 ? (
-          <p className="py-3 text-center text-[12.5px] text-ink-3">Nothing of this kind to offer yet.</p>
+          <p className="py-3 text-center text-[12.5px] text-ink-3">Nothing to offer yet</p>
         ) : (
           <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
             {rows.map((r) => (

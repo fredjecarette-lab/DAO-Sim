@@ -220,7 +220,7 @@ const TrailsSheet: React.FC<{ game: GameState; setGame: SetGame; open: boolean; 
                 <Seal key={k} glyph={TRAIL_TIER[k].glyph} tone="muted" size={32} />
               ))}
             </div>
-            <p className="text-[12.5px] text-ink-3">None in hand. They turn up as you hunt, gather and craft.</p>
+            <p className="text-[12.5px] text-ink-3">None in hand · found hunting, gathering, crafting</p>
           </div>
         )}
         {!a && held.length > 0 && (

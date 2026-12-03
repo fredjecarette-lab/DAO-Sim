@@ -33,13 +33,13 @@ function lockHint(t: CompanionTalk, c: Companion, state: GameState, done: Set<st
   if (u.recruited !== false && !c.recruited) return "after she joins your sect";
   if (u.minChapter && state.storyChapterIndex + 1 < u.minChapter) {
     const ch = MAIN_STORY_CHAPTERS[u.minChapter - 1];
-    return `when the story reaches Chapter ${u.minChapter}${ch ? ` · ${ch.title}` : ""}`;
+    return `at Chapter ${u.minChapter}${ch ? ` · ${ch.title}` : ""}`;
   }
   if (u.afterTalk && !done.has(u.afterTalk)) return "after an earlier conversation";
   if (u.minAffection && c.affection < u.minAffection) return `at ${u.minAffection} ${c.gender === "male" ? "Brotherhood" : "Affection"}`;
   if (u.minTrust && c.trust < u.minTrust) return `at ${u.minTrust} Trust`;
   if (u.minQuestStage && (state.companionQuests?.[c.id] ?? 0) < u.minQuestStage)
-    return `after step ${u.minQuestStage} of her personal quest`;
+    return `after step ${u.minQuestStage} of her tale`;
   const waiting = namedCompanions(`talk:${t.id}`, t.stages.map((st) => st.narrative).join("\n"), state.companions, [c.id])
     .map((id) => state.companions.find((x) => x.id === id))
     .filter((x): x is Companion => Boolean(x && !x.recruited && !x.staysInDomain));
@@ -78,22 +78,22 @@ export const JourneyPanel: React.FC<{ c: Companion; gameState: GameState; names:
           <InfoRow label="Conversations" tone="text-[#593b8b]">
             <ProgressBar value={heard / talks.length} tone="gold" size="sm" label="Conversations heard" className="mb-1.5" />
             {!next
-              ? "You have heard every story she has to tell, for now."
+              ? "All heard, for now."
               : nextOpen
-              ? <>Ready: <b className="text-ink">{next.title}</b>. Talk to {c.gender === "male" ? "him" : "her"} today.</>
-              : <>Next talk unlocks {lockHint(next, c, gameState, done)}.</>}
-            <span className="mt-0.5 block text-[11px] text-ink-3">A new conversation every 10 hours or so.</span>
+              ? <>Ready: <b className="text-ink">{next.title}</b></>
+              : <>Next talk {lockHint(next, c, gameState, done)}</>}
+            <span className="mt-0.5 block text-[11px] text-ink-3">A new talk every ~10 h</span>
           </InfoRow>
         )}
         {court && (
           <InfoRow label="Her domain" tone="text-vermilion">
             <b className="text-ink">{court.courtName}</b>
             {" · "}
-            {courtStage ? `${DOMAIN_STAGE_LABEL[courtStage]} · ${courtVisits} visits` : "not yet aligned with you"}
+            {courtStage ? `${DOMAIN_STAGE_LABEL[courtStage]} · ${courtVisits} visits` : "not yet allied"}
             <span className="mt-0.5 block text-[11px] text-ink-3">
               {courtStage
-                ? "Travel there (World) and open “Her Court” to hold court, swear a pact or wed her."
-                : "Ally with or subdue her realm through a World campaign first."}
+                ? "World › her realm › Her Court: court, pact, wedding"
+                : "Ally or subdue her realm first (World)"}
             </span>
           </InfoRow>
         )}
@@ -106,18 +106,18 @@ export const JourneyPanel: React.FC<{ c: Companion; gameState: GameState; names:
                 return `${arc.title} (with ${other}) · ${step >= arc.steps.length ? "woven" : step > 0 ? `step ${step + 1}/${arc.steps.length}` : "not begun"}`;
               })
               .join(" · ")}
-            <span className="mt-0.5 block text-[11px] text-ink-3">Stories she shares with another companion (Living Pulse).</span>
+            <span className="mt-0.5 block text-[11px] text-ink-3">In Living Pulse</span>
           </InfoRow>
         )}
         {romance && (
-          <InfoRow label="Her heart, besides you" tone="text-[#593b8b]">
+          <InfoRow label="Her heart" tone="text-[#593b8b]">
             <b className="text-ink">{names.get(romance.partnerId) ?? romance.partnerId}</b>
             {" · "}
             {romance.status === "secret_crush" ? "a secret crush" : romance.status === "courting" ? "courting" : "lovers"}
           </InfoRow>
         )}
         {relations.length > 0 && (
-          <InfoRow label="Who she's close to" tone="text-jade">
+          <InfoRow label="Close to" tone="text-jade">
             {relations
               .map((r) => `${names.get(r.id) ?? r.id} (${RELATION_LABEL[r.kind] ?? r.kind})`)
               .join(" · ")}
@@ -125,7 +125,7 @@ export const JourneyPanel: React.FC<{ c: Companion; gameState: GameState; names:
         )}
         {c.gender === "female" && joints.length > 0 && (
           <InfoRow label="Shared nights" tone="text-vermilion">
-            {jointsDone}/{joints.length} · Grow close to her and the women she loves: one of them may invite you in.
+            {jointsDone}/{joints.length} · bond with her and the women she loves
           </InfoRow>
         )}
       </div>

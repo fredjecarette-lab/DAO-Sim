@@ -87,14 +87,14 @@ export const DreamPanel: React.FC<{
       return (
         <Panel>
           <ScrollHeader title="Her dream" />
-          <p className="text-[12.5px] leading-relaxed text-ink-3">There is something {c.name} hopes for, beyond her tale. She will tell you {lock ?? "in time"}.</p>
+          <p className="text-[12.5px] leading-relaxed text-ink-3">{c.name} will tell you {lock ?? "in time"}.</p>
         </Panel>
       );
     }
     return (
       <Panel animate>
         <ScrollHeader title="Her dream" />
-        <p className="text-[13px] leading-relaxed text-ink-2">{c.name} has something she wants to tell you, about what comes next for her.</p>
+        <p className="text-[13px] leading-relaxed text-ink-2">{c.name} has something to tell you.</p>
         <Button
           variant="gold"
           fx="shimmer"

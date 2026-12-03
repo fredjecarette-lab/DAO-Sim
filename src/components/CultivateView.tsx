@@ -482,7 +482,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                     <div className="flex items-center gap-2.5">
                       <Seal glyph="閉" tone="vermilion" size={28} />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-[13px] font-bold text-ink">In Closed-door Seclusion</p>
+                        <p className="truncate text-[13px] font-bold text-ink">In seclusion</p>
                         <p className="truncate text-[11.5px] tabular-nums text-ink-3">
                           {formatDuration(seclusion.endsAt - Date.now())} left · +{formatQi(seclusion.bonusQi)} bonus Qi
                           {seclusion.guardId ? ` · guarded` : ""}
@@ -596,7 +596,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                         sub="Woven for you"
                         disabled={fateBusy || (fateCharges ? fateCharges.have <= 0 : false)}
                         onClick={onWeaveDynamicFate}
-                        title="Dynamic Encounter: a fate woven just for you"
+                        title="Woven encounter"
                         aria-label="Dynamic Encounter"
                       />
                     )}
@@ -640,8 +640,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                   return (
                     <div>
                       <p className="text-[13px] leading-relaxed text-ink-2">
-                        No realm is left above you. At the peak, the Qi you gather writes <b>pages of the Unwritten</b> instead: each one
-                        a small, permanent gain.
+                        No realm is left above you. Peak Qi writes <b>pages of the Unwritten</b>: each a small, permanent gain.
                       </p>
                       <dl className="mt-2 divide-y divide-[color:var(--hairline)] text-[13px]">
                         <div className="flex items-center justify-between gap-3 py-1.5">
@@ -673,7 +672,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                           disabled={!lp.peakFull || have < cost}
                           onClick={onInscribe}
                         >
-                          {lp.peakFull ? (have >= cost ? "Write a page" : "Gather more Qi at the peak") : "Reach the peak (Layer 9) first"}
+                          {lp.peakFull ? (have >= cost ? "Write a page" : "Needs more Qi") : "Needs Layer 9"}
                         </Button>
                       ) : cost === null ? (
                         <p className="mt-2 text-[12.5px] italic text-ink-3">The book is full. The last page reads: “And then…”</p>
@@ -696,7 +695,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                           readyCount === reqs.length ? "text-jade" : "text-gold"
                         )}
                       >
-                        {readyCount} of {reqs.length} ready
+                        {readyCount}/{reqs.length} ready
                       </dd>
                     </div>
                   </dl>
@@ -720,8 +719,8 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                   </ul>
                   <p className="mt-2.5 text-[12px] text-ink-3">
                     {canBreak
-                      ? `Your Qi is full. Still needed: ${missingNames.join(", ")}, made in the Sect.`
-                      : "Reach the peak (Layer 9) and fill it to attempt the breakthrough. Missing offerings can be made in the Sect."}
+                      ? `Qi full · still needed: ${missingNames.join(", ")} (made in the Sect)`
+                      : "Fill the peak (Layer 9) to attempt · offerings are made in the Sect"}
                   </p>
                 </>
               )}

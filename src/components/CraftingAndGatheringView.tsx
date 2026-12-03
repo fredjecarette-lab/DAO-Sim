@@ -156,9 +156,8 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
           })}
         </Stagger>
         <AboutNote label="How it works">
-          Each gathering skill levels 1–99. You run one gathering action at a time (also offline) and can work it by hand for bonus
-          hauls. This hall’s level makes Mining and Woodcutting faster. Each skill’s overseer (on its page) works one spot for the sect
-          while you are elsewhere. Character › Life keeps every skill’s record.
+          Lv.1–99 · one gathering action at a time, offline too · by hand for bonus hauls · this hall speeds Mining and Woodcutting ·
+          each skill’s overseer (on its page) works a spot for the sect · records in Character › Life
         </AboutNote>
       </Panel>
 
@@ -169,7 +168,7 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
             <span className="text-[13px] font-semibold leading-snug text-ink">Work-crew steward</span>
             <span className="shrink-0 text-[11px] font-semibold text-jade">{crew.roleLabel}</span>
           </div>
-          <p className="text-[11.5px] leading-snug text-ink-3">+20% gathering speed and better odds of rare forged gear.</p>
+          <p className="text-[11.5px] leading-snug text-ink-3">+20% gathering speed · better odds of rare forged gear</p>
           <select
             aria-label="Work-crew steward"
             value={crewId}
@@ -209,7 +208,7 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
             onClick={() => setAllMaterials((o) => !o)}
             className="pressable mt-1 flex min-h-[44px] items-center text-[12.5px] font-semibold text-vermilion"
           >
-            {allMaterials ? "Show the ten most plentiful" : `All materials (${owned.length}) ›`}
+            {allMaterials ? "Top ten only" : `All materials (${owned.length}) ›`}
           </button>
         )}
       </Panel>
@@ -498,7 +497,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
         <FilterChips label="Blueprints" value={slotFilter} onChange={setSlotFilter} options={filterOptions} />
         {lineZone && (
           <ClampText className="mb-1 text-[#593b8b]">
-            {lineZone.gear?.setName ?? lineZone.name}: {lineZone.gear?.desc ?? "forged from this hunting ground's spoils."} Set bonuses at 2 / 4 / 6 pieces worn.
+            {lineZone.gear?.setName ?? lineZone.name}: {lineZone.gear?.desc ?? "forged from this hunting ground's spoils."} Set bonus at 2 / 4 / 6 pieces.
           </ClampText>
         )}
         <FilterChips className="mt-0.5" label="Kind" value={kind} onChange={setKind} options={kindOptions} />
@@ -523,7 +522,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
             </>
           )}
           {slotFilter !== "tools" && shownRecipes.length === 0 && (
-            <p className="py-3 text-[12.5px] text-ink-3">{kind === "ready" ? "Nothing here can be forged with what you have yet." : "No blueprints of this kind here."}</p>
+            <p className="py-3 text-[12.5px] text-ink-3">{kind === "ready" ? "Nothing ready to forge yet" : "No blueprints of this kind"}</p>
           )}
           {slotFilter === "classic" && (
             <BlueprintTeaser
@@ -558,8 +557,8 @@ const BlueprintTeaser: React.FC<{ cityLocked: number; linesLocked: number; legen
   legendaries,
 }) => {
   const rows = [
-    cityLocked > 0 && { glyph: "城", title: "City-exclusive blueprints", sub: `${cityLocked} sold by the guilds of the City Markets` },
-    linesLocked > 0 && { glyph: "獵", title: "Hunting-ground gear lines", sub: `${linesLocked} more sets, forged from new hunting grounds' spoils` },
+    cityLocked > 0 && { glyph: "城", title: "City-exclusive blueprints", sub: `${cityLocked} sold in the City Markets` },
+    linesLocked > 0 && { glyph: "獵", title: "Hunting-ground gear lines", sub: `${linesLocked} more sets, from new hunting grounds` },
     legendaries > 0 && { glyph: "寶", title: "Legendary artifacts", sub: `${legendaries} carried by Zone Guardians, never sold` },
   ].filter(Boolean) as { glyph: string; title: string; sub: string }[];
   if (rows.length === 0) return null;
@@ -634,7 +633,7 @@ const ToolRecipeList: React.FC<{
   return (
     <>
       <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
-        {tools.length === 0 && <li className="py-3 text-[12.5px] text-ink-3">Nothing of this kind can be forged yet.</li>}
+        {tools.length === 0 && <li className="py-3 text-[12.5px] text-ink-3">None of this kind yet</li>}
         {now.map(row)}
       </Stagger>
       <LaterFold items={later} render={row} />

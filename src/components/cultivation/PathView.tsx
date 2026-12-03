@@ -92,7 +92,7 @@ export const PathView: React.FC<PathViewProps> = ({
   if (nextChannel) milestones.push({ glyph: "脈", title: `Open the ${nextChannel.name}`, sub: nextChannel.bonusText });
   if (nextSpot) {
     const lock = spotLock(game, nextSpot);
-    milestones.push({ glyph: nextSpot.glyph, title: nextSpot.name, sub: lock.ok ? "" : lock.needsAttune ? "Attune it with an offering" : `Needs ${lock.reason}` });
+    milestones.push({ glyph: nextSpot.glyph, title: nextSpot.name, sub: lock.ok ? "" : lock.needsAttune ? "Needs an offering" : `Needs ${lock.reason}` });
   }
   if (nextTech) milestones.push({ glyph: "功", title: nextTech.name, sub: `at ${REALMS[nextTech.unlockRealm]?.name}` });
 
@@ -149,7 +149,7 @@ export const PathView: React.FC<PathViewProps> = ({
         {c.rootChoicePending || c.roots.length === 0 ? (
           <div className="flex items-center gap-2.5">
             <Seal glyph="根" tone="vermilion" size={30} stamp />
-            <p className="min-w-0 flex-1 text-[12.5px] text-ink-2">Your spirit root has not yet awakened. Choose it, or let fate decide.</p>
+            <p className="min-w-0 flex-1 text-[12.5px] text-ink-2">Not yet awakened · choose or roll fate</p>
             <Button variant="primary" size="sm" className="shrink-0" onClick={onOpenRootChoice}>
               Awaken
             </Button>
@@ -185,7 +185,7 @@ export const PathView: React.FC<PathViewProps> = ({
             })}
           </ul>
         )}
-        {c.roots.length > 0 && <p className="mt-1 text-[11.5px] text-ink-3">{describeRoots(c.roots)}: shapes your arts, spots and tribulations.</p>}
+        {c.roots.length > 0 && <p className="mt-1 text-[11.5px] text-ink-3">{describeRoots(c.roots)} · shapes arts, spots, tribulations</p>}
       </Panel>
 
       <Panel animate>
@@ -200,8 +200,8 @@ export const PathView: React.FC<PathViewProps> = ({
             </div>
             <ProgressBar value={tox / 100} tone={tox >= 40 ? "vermilion" : "gold"} size="sm" label="Pill toxicity" />
             <p className="mt-1 text-[11.5px] leading-snug text-ink-3">
-              Pills now work at {Math.round(Math.max(T.toxicityEffectFloor, 1 - tox * T.toxicityEffectPerPoint) * 100)}%. Clear it with time,
-              a Purification Pill, Cleansing Lotus Broth or the Purifying Rite.
+              Pills at {Math.round(Math.max(T.toxicityEffectFloor, 1 - tox * T.toxicityEffectPerPoint) * 100)}% · cleared by time, Purification
+              Pill, Cleansing Lotus Broth, Purifying Rite
             </p>
           </div>
           <div className="flex items-center gap-2.5 border-t border-[color:var(--hairline)] pt-2.5">
@@ -209,7 +209,7 @@ export const PathView: React.FC<PathViewProps> = ({
             <div className="min-w-0 flex-1">
               <p className="text-[13px] font-semibold text-ink">Ponder the Dao</p>
               <p className="text-[11.5px] leading-snug text-ink-3">
-                Connect the constellation for Comprehension (faster technique mastery) and a chance of Dao Insight.
+                Comprehension (faster mastery) · chance of Dao Insight
               </p>
             </div>
             <Button variant="jade" size="sm" className="shrink-0" disabled={!comprehendReady(game, now) || secluded} onClick={onComprehend}>
@@ -223,7 +223,7 @@ export const PathView: React.FC<PathViewProps> = ({
         <Panel animate>
           <ScrollHeader title="Dual Cultivation" meta={c.dualUntil > now ? `${formatDuration(c.dualUntil - now)} left` : undefined} />
           <p className="mb-1 text-[12px] leading-snug text-ink-3">
-            Circulate Qi together with your closest bond: +{Math.round(T.dualQiMult * 100)}% idle Qi for {T.dualMinutes} minutes.
+            +{Math.round(T.dualQiMult * 100)}% idle Qi for {T.dualMinutes} min
           </p>
           <ul className="divide-y divide-[color:var(--hairline)]">
             {duals.map((comp) => {
@@ -244,7 +244,7 @@ export const PathView: React.FC<PathViewProps> = ({
       )}
 
       <Panel animate>
-        <ScrollHeader title="Next milestones" />
+        <ScrollHeader title="Milestones" />
         <ul className="divide-y divide-[color:var(--hairline)]">
           {milestones.slice(0, 6).map((m) => (
             <li key={m.title} className="flex min-h-[44px] items-center gap-2.5 py-1.5">

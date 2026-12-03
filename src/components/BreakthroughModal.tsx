@@ -269,7 +269,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
       <header className="anim-after-backdrop relative z-10 mx-auto flex w-full max-w-md shrink-0 items-center gap-2.5 border-b border-gold/40 px-4 py-2">
         <Seal glyph="破" tone="vermilion" size={28} />
         <div className="min-w-0 flex-1 leading-tight">
-          <p className="font-heading text-[16px] font-bold text-[#f1eee6]">Realm Breakthrough</p>
+          <p className="font-heading text-[16px] font-bold text-[#f1eee6]">Breakthrough</p>
           <p className="truncate text-[11px] text-gold-2">{STAGE_SUB[stage]}</p>
         </div>
         {(stage === "requirements" || stage === "result") && (
@@ -327,7 +327,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
               )}
               {check.items.some((i) => i.consumed) && (
                 <p className="mt-2 text-[11px] leading-snug text-[#8f8c86]">
-                  Pills, herbs and wards are used up only on success. Gear is only checked.
+                  Used up only on success · gear is only checked
                 </p>
               )}
             </DarkPanel>
@@ -339,8 +339,8 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
               </div>
               {baseChance > BREAKTHROUGH_TUNING.maxChance && (
                 <p className="mt-1 text-[11.5px] leading-snug text-[#b6b3aa]">
-                  No breakthrough is ever surer than {BREAKTHROUGH_TUNING.maxChance}%. Finish {BREAKTHROUGH_TUNING.flawlessMargin} points
-                  past it and the breakthrough is <b className="text-gold-2">flawless</b> (+{BREAKTHROUGH_TUNING.flawlessInsight} Dao Insight).
+                  Capped at {BREAKTHROUGH_TUNING.maxChance}% · {BREAKTHROUGH_TUNING.flawlessMargin} points past it:{" "}
+                  <b className="text-gold-2">flawless</b> (+{BREAKTHROUGH_TUNING.flawlessInsight} Dao Insight)
                 </p>
               )}
               {modRows.length > 0 && (
@@ -363,19 +363,19 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
               <div className="flex items-start gap-2.5">
                 <Seal glyph={trib.glyph} tone="vermilion" size={30} />
                 <p className="min-w-0 flex-1 text-[12px] leading-relaxed text-[#b6b3aa]">
-                  {trib.howTo} Each one withstood <b className="text-[#8fd6b4]">+{BREAKTHROUGH_TUNING.perBoltBlocked}%</b>, each one
-                  missed <b className="text-[#f0a3a0]">−{Math.abs(BREAKTHROUGH_TUNING.perBoltMissed)}%</b>. A failure costs{" "}
-                  {Math.round(BREAKTHROUGH_TUNING.failLossPct * 100)}% of the realm’s Qi (never below {layerLabel(CULTIVATION_TUNING.failLayer)}),
-                  injures you for a while and steadies your next attempt.
+                  {trib.howTo} Withstood <b className="text-[#8fd6b4]">+{BREAKTHROUGH_TUNING.perBoltBlocked}%</b> · missed{" "}
+                  <b className="text-[#f0a3a0]">−{Math.abs(BREAKTHROUGH_TUNING.perBoltMissed)}%</b> · failure: −
+                  {Math.round(BREAKTHROUGH_TUNING.failLossPct * 100)}% realm Qi (never below {layerLabel(CULTIVATION_TUNING.failLayer)}), an
+                  injury, a steadier next try
                 </p>
               </div>
               {needsHeart && (
                 <p className="mt-2 flex items-start gap-2 border-t border-white/10 pt-2 text-[12px] leading-relaxed text-[#e3dfd4]">
                   <Seal glyph="魔" tone="muted" size={24} />
                   <span className="min-w-0 flex-1">
-                    A <b>Heart Demon</b> waits at this threshold. Your Dao Heart ({Math.round(cb.daoHeart)}) and how true you stay to
-                    your path decide it: a clear win <b className="text-[#8fd6b4]">+{CULTIVATION_TUNING.heartDemonWin}%</b>, a fall{" "}
-                    <b className="text-[#f0a3a0]">{CULTIVATION_TUNING.heartDemonFall}%</b>.
+                    A <b>Heart Demon</b> waits · Dao Heart ({Math.round(cb.daoHeart)}) and staying true decide it · win{" "}
+                    <b className="text-[#8fd6b4]">+{CULTIVATION_TUNING.heartDemonWin}%</b>, fall{" "}
+                    <b className="text-[#f0a3a0]">{CULTIVATION_TUNING.heartDemonFall}%</b>
                   </span>
                 </p>
               )}
@@ -405,7 +405,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
                 </ul>
                 {cb.breakParts.toxicity < 0 && (
                   <p className="mt-1.5 text-[11px] leading-snug text-[#8f8c86]">
-                    Pill toxicity {Math.round(game.cultivation.toxicity)} weakens pills and your chance. A purification pill or broth helps.
+                    Pill toxicity {Math.round(game.cultivation.toxicity)} weakens pills and your chance · a purification pill or broth helps
                   </p>
                 )}
               </DarkPanel>
@@ -579,7 +579,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
                   <DarkPanel>
                     <DarkHeader title="Golden Core condensed" meta={`Grade ${outcome.coreGrade}/9`} />
                     <p className="text-[12.5px] leading-relaxed text-[#e3dfd4]">
-                      Your foundation shaped a Grade {outcome.coreGrade} core: +{Math.round((outcome.coreGrade ?? 0) * CULTIVATION_TUNING.coreGradeQi * 100)}% Qi and power, and +{outcome.coreGrade}% on every breakthrough to come.
+                      +{Math.round((outcome.coreGrade ?? 0) * CULTIVATION_TUNING.coreGradeQi * 100)}% Qi and Power · +{outcome.coreGrade}% on every breakthrough to come
                     </p>
                   </DarkPanel>
                 )}
@@ -602,7 +602,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
                   <p className="mt-3 text-[11px] font-bold uppercase tracking-[0.22em] text-[#f0a3a0]">Breakthrough failed</p>
                   <h2 className="mt-1 font-heading text-[24px] font-bold text-[#f1eee6]">Qi Backlash</h2>
                   <p className="mt-0.5 text-[13px] text-[#b6b3aa]">
-                    You remain at {REALMS[outcome.fromRealmIndex]?.name}. Recover and try again.
+                    Still at {REALMS[outcome.fromRealmIndex]?.name}
                   </p>
                   <p className="mt-2 max-w-[34ch] text-[13px] italic leading-relaxed text-[#d8d2c4]">
                     {perf?.heart && perf.heart !== "win"
@@ -618,9 +618,9 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
                         ? `You lose ${outcome.qiLostPct}% of the realm’s Qi.`
                         : `Your cultivation falls back to ${layerLabel(outcome.failLayer ?? CULTIVATION_TUNING.failLayer)}.`}
                     </li>
-                    {outcome.pityNext ? <li>The lesson stays with you: +{outcome.pityNext}% on your next attempt.</li> : null}
-                    <li>Injured for {formatDuration(outcome.injuryMs)}: Qi gain is halved until you heal.</li>
-                    {check.items.some((i) => i.consumed) && <li>Your pills and wards were kept for the next attempt.</li>}
+                    {outcome.pityNext ? <li>+{outcome.pityNext}% on your next attempt</li> : null}
+                    <li>Injured {formatDuration(outcome.injuryMs)} · Qi gain halved</li>
+                    {check.items.some((i) => i.consumed) && <li>Pills and wards kept</li>}
                   </ul>
                 </DarkPanel>
               </>

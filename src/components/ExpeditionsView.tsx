@@ -95,7 +95,7 @@ interface ExpeditionsViewProps {
   onStartGroveCombat: (groveId: string) => void;
   martialActions?: import("../hooks/useMartialActions").MartialActions;
   onOpenCooking?: () => void;
-  /** Open a gathering craft (from a hunting ground's "Also gathered here"). */
+  /** Open a gathering craft (from a hunting ground's "Gathered here"). */
   onOpenSkill?: (skill: import("../types/game").IdleSkillId) => void;
   onCombatAction: (
     action: "strike" | "palm" | "guard" | "dodge" | "combo" | "retreat"
@@ -504,7 +504,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                 {openRealms.length === 0 && lockedRealms[0] && (
                   // Nothing open yet: say when the story sends you (campaigns wait for it, game/campaignGate.ts).
                   <p className="-mt-2 px-0.5 text-[12.5px] leading-snug text-ink-3">
-                    The Chronicle sends you to {lockedRealms[0].name} at “{campaignCallBeat(lockedRealms[0])?.title ?? `Chapter ${lockedRealms[0].minChapter}`}”.
+                    {lockedRealms[0].name} opens at “{campaignCallBeat(lockedRealms[0])?.title ?? `Chapter ${lockedRealms[0].minChapter}`}”
                   </p>
                 )}
                 <Stagger className="space-y-4">{openRealms.map(renderRealm)}</Stagger>
@@ -527,7 +527,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                 {martialActions && <HuntingGrounds game={gameState} actions={martialActions} onOpenCooking={onOpenCooking} onOpenSkill={onOpenSkill} heroPortrait={protagonistPortrait} />}
                 {/* Grove duels: one arena fight each (not the idle hunt above, and not the Secret realms expeditions). */}
                 <ScrollHeader title="Grove duels" meta={`${openGroves.length}/${SECRET_GROVES.length} open · repeatable`} className="mb-0 mt-3" />
-                <p className="-mt-2 px-0.5 text-[12px] leading-snug text-ink-3">A single fight in the arena with a grove’s alpha beast: stones, materials and a chance of gear.</p>
+                <p className="-mt-2 px-0.5 text-[12px] leading-snug text-ink-3">Arena duel with its alpha · stones, materials, gear</p>
                 <Panel padding="sm">
                   <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
                     {openGroves.map((grove) => (
@@ -564,7 +564,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                 </Panel>
                 {lockedGroves.length > 0 && (
                   <LockedList
-                    title="Groves still hidden"
+                    title="Hidden groves"
                     rows={lockedGroves.map((g) => ({
                       id: g.id,
                       name: g.name,
@@ -626,7 +626,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
             <Panel>
               <ScrollHeader title="Quick patrols" meta={`${availableForTraining.length} ready`} />
               <p className="-mt-1 mb-2 text-[12px] leading-snug text-ink-3">
-                Allies not in your party can patrol for stones and herbs.
+                Allies outside your party · stones and herbs
               </p>
               <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
                 {TRAINING_MISSIONS.map((mission) => {

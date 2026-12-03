@@ -177,7 +177,7 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       glyph: "根",
       tone: "vermilion",
       title: "Awaken your Spirit Root",
-      sub: "Choose it, or let fate decide",
+      sub: "Choose or roll fate",
       cta: "Path",
       action: { kind: "jump", tab: "cultivate", sub: "path" },
     });
@@ -232,7 +232,7 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       glyph: "託",
       tone: "vermilion",
       title: `${ready.companionName}: ${ready.stepTitle.replace(/^[IVXL]+\.\s*/, "")}`,
-      sub: "Her request is ready to fulfil",
+      sub: "Ready to fulfil",
       cta: "Open",
       action: { kind: "jump", tab: "companions", sub: `quest:${ready.companionId}` },
     });
@@ -328,7 +328,7 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       glyph: "築",
       tone: "gold",
       title: `${lvl === 0 ? "Restore" : "Upgrade"} ${startable.name}`,
-      sub: "The builders are free and you can pay",
+      sub: "Builders free · you can pay",
       cta: "Go",
       action: { kind: "jump", tab: "sect", sub: "city" },
     });
@@ -338,7 +338,7 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       glyph: "師",
       tone: "gold",
       title: `Name a Hall Master for ${needsMaster.name}`,
-      sub: "Halls rise faster under a companion's eye",
+      sub: "Halls rise faster with one",
       cta: "Go",
       action: { kind: "jump", tab: "sect", sub: "city" },
     });
@@ -362,7 +362,7 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       glyph: "存",
       tone: "ink",
       title: exported ? "Time for a fresh backup" : "Back up your save",
-      sub: "Download a save file in Settings, in case the browser clears its data",
+      sub: "Download a save file in Settings",
       cta: "Save",
       action: { kind: "settings" },
     });

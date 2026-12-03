@@ -140,7 +140,7 @@ export const BountyBoard: React.FC<{ game: GameState; actions: BountyActions }> 
         })}
       </ul>
       <p className="mt-1 text-[11.5px] leading-snug text-ink-3">
-        Finish one and a new one takes its place.{canSwap ? " Tap a bounty to swap it (one a day)." : ""}
+        A new one replaces each you finish{canSwap ? " · tap one to swap it (one a day)" : ""}
       </p>
     </Panel>
   );

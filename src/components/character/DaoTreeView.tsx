@@ -152,7 +152,7 @@ export const DaoTreeView: React.FC<DaoTreeViewProps> = ({ game, onUpgradeSkill, 
         <ScrollHeader title="Dao Insight" meta={`${game.insightPoints} to spend`} />
         <details className="group rounded-lg bg-paper-4 px-3 py-1.5">
           <summary className="flex min-h-[40px] cursor-pointer list-none items-center justify-between text-[12.5px] font-semibold text-ink">
-            Ways to earn Dao Insight
+            Earning Insight
             <span aria-hidden="true" className="text-vermilion transition-transform group-open:rotate-90">›</span>
           </summary>
           <ul className="space-y-0.5 pb-1.5 text-[12px] leading-snug text-ink-2">

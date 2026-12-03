@@ -127,7 +127,7 @@ function buildItems(game: GameState): BagItem[] {
         key: k,
         name: `${CROPS[k].name} Seeds`,
         count: n,
-        desc: `Plant in the Spirit Garden to grow ${CROPS[k].name}.`,
+        desc: `Grows ${CROPS[k].name}.`,
       });
   });
   RESOURCE_LIST.forEach((r) => {
@@ -155,14 +155,14 @@ const iconKind = (it: BagItem): ItemKind =>
 const iconKey = (it: BagItem): string => (it.kind === "gear" ? it.gear.slot : it.key);
 
 const MATERIAL_SOURCE: Record<ResourceDef["category"], { text: string; tab: JumpTarget; sub: string; cta: string }> = {
-  Ore: { text: "Mined at the Spirit Vein in your Sect.", tab: "sect", sub: "gather", cta: "Go to the mines" },
-  Timber: { text: "Logged by gatherers at the Spirit Vein.", tab: "sect", sub: "gather", cta: "Go gathering" },
-  Monster: { text: "Dropped by beasts in the Secret Groves.", tab: "expeditions", sub: "groves", cta: "Hunt in the Groves" },
-  Arcane: { text: "Gathered or won from groves and campaigns.", tab: "sect", sub: "gather", cta: "Go gathering" },
-  Herb: { text: "Foraged in the wild (Herb Foraging).", tab: SKILL_PLACE.foraging.tab, sub: SKILL_PLACE.foraging.sub, cta: "Go foraging" },
-  Fish: { text: "Caught with Spirit Fishing.", tab: SKILL_PLACE.fishing.tab, sub: SKILL_PLACE.fishing.sub, cta: "Go fishing" },
-  Meat: { text: "Caught with Beast Trapping.", tab: SKILL_PLACE.hunting.tab, sub: SKILL_PLACE.hunting.sub, cta: "Go trapping" },
-  Treasure: { text: "A rare find from gathering skills.", tab: "character", sub: "life", cta: "Open Life Skills" },
+  Ore: { text: "the Spirit Vein mines", tab: "sect", sub: "gather", cta: "Go to the mines" },
+  Timber: { text: "logging at the Spirit Vein", tab: "sect", sub: "gather", cta: "Go gathering" },
+  Monster: { text: "beasts in the Secret Groves", tab: "expeditions", sub: "groves", cta: "Hunt in the Groves" },
+  Arcane: { text: "gathering · groves · campaigns", tab: "sect", sub: "gather", cta: "Go gathering" },
+  Herb: { text: "Herb Foraging", tab: SKILL_PLACE.foraging.tab, sub: SKILL_PLACE.foraging.sub, cta: "Go foraging" },
+  Fish: { text: "Spirit Fishing", tab: SKILL_PLACE.fishing.tab, sub: SKILL_PLACE.fishing.sub, cta: "Go fishing" },
+  Meat: { text: "Beast Trapping", tab: SKILL_PLACE.hunting.tab, sub: SKILL_PLACE.hunting.sub, cta: "Go trapping" },
+  Treasure: { text: "gathering, rarely", tab: "character", sub: "life", cta: "Open Life Skills" },
 };
 
 /** Character › Bag: one grid of everything owned, with a detail sheet per item. */
@@ -227,7 +227,7 @@ export const BagTab: React.FC<BagTabProps> = ({
             )}
             <p className="text-[12.5px] font-semibold text-jade">{gearStatLine(g)}</p>
             <p className="mt-1 text-[12px] text-ink-3">
-              {holder ? `Worn by ${holder.holder}.` : "Not equipped."} Tempered +{g.temperLevel}/10 · Refining Essence{" "}
+              {holder ? `Worn by ${holder.holder}` : "Not worn"} · Tempered +{g.temperLevel}/10 · Refining Essence{" "}
               {game.resources.refining_essence ?? 0}
             </p>
             <div className="mt-3 grid grid-cols-2 gap-2">
@@ -286,7 +286,7 @@ export const BagTab: React.FC<BagTabProps> = ({
                   : `Salvage (+${getGearSalvageEssence(g)} Refining Essence)`}
               </Button>
             )}
-            <p className="mt-2 text-[11.5px] text-ink-3">Comes from: the Artifact Forge and Secret Grove spoils.</p>
+            <p className="mt-2 text-[11.5px] text-ink-3">From the Artifact Forge · Secret Grove spoils</p>
           </>
         );
       }
@@ -308,7 +308,7 @@ export const BagTab: React.FC<BagTabProps> = ({
                 Brew more ›
               </Button>
             </div>
-            <p className="mt-2 text-[11.5px] text-ink-3">Comes from: the Alchemy Hall, quests and campaign spoils.</p>
+            <p className="mt-2 text-[11.5px] text-ink-3">From the Alchemy Hall · quests · campaigns</p>
           </>
         );
       case "herb":
@@ -318,7 +318,7 @@ export const BagTab: React.FC<BagTabProps> = ({
             <Button variant="quiet" size="sm" className="-ml-3 mt-2" onClick={() => go("sect", "alchemy")}>
               Brew pills with it ›
             </Button>
-            <p className="mt-2 text-[11.5px] text-ink-3">Comes from: harvesting the Spirit Garden.</p>
+            <p className="mt-2 text-[11.5px] text-ink-3">From the Spirit Garden</p>
           </>
         );
       case "seed":
@@ -328,13 +328,13 @@ export const BagTab: React.FC<BagTabProps> = ({
             <Button variant="quiet" size="sm" className="-ml-3 mt-2" onClick={() => go("sect", "farm")}>
               Plant in the Spirit Garden ›
             </Button>
-            <p className="mt-2 text-[11.5px] text-ink-3">Comes from: the seed shop in the Spirit Garden and story rewards.</p>
+            <p className="mt-2 text-[11.5px] text-ink-3">From the seed shop · story rewards</p>
           </>
         );
       case "material": {
         const src =
           it.res.key === "refining_essence"
-            ? { text: "Salvaging gear you no longer need.", tab: "character" as JumpTarget, sub: "bag", cta: "" }
+            ? { text: "salvaged gear", tab: "character" as JumpTarget, sub: "bag", cta: "" }
             : MATERIAL_SOURCE[it.res.category];
         const nodes = gatherSourcesOf(it.key);
         const uses = NEW_RESOURCE_DEFS[it.key as keyof typeof NEW_RESOURCE_DEFS]?.uses ?? "Forging, scribing and Sect upgrades";
@@ -346,7 +346,7 @@ export const BagTab: React.FC<BagTabProps> = ({
               {it.res.category} · Tier {it.res.tier} · Used for: {uses}
             </p>
             <p className="mt-1 text-[12px] text-ink-3">
-              Also: offer it at the Ancestral Shrine (Dao Rites) or sell it to a city merchant for {itemSellPrice("resource", it.key)} stones each.
+              Shrine offering · sells for {itemSellPrice("resource", it.key)} stones each in cities
             </p>
             <div className="mt-3 grid grid-cols-2 gap-2">
               <Button variant="quiet" size="sm" onClick={() => go(SKILL_PLACE.rites.tab, SKILL_PLACE.rites.sub)}>
@@ -365,7 +365,7 @@ export const BagTab: React.FC<BagTabProps> = ({
               )}
             </div>
             <p className="mt-2 text-[11.5px] text-ink-3">
-              Comes from: {nodes.length ? nodes.map((n) => `${n.name} (${SKILL_DEFS[n.skill].name})`).join(", ") : src.text}
+              From {nodes.length ? nodes.map((n) => `${n.name} (${SKILL_DEFS[n.skill].name})`).join(", ") : src.text}
             </p>
           </>
         );
@@ -377,8 +377,8 @@ export const BagTab: React.FC<BagTabProps> = ({
           <>
             <p className="text-[13px] leading-relaxed text-ink-2">{d.desc}</p>
             <p className="mt-1 text-[12px] font-semibold text-jade">
-              Heals {dishHeal(d)} health in battle
-              {d.effect?.buff ? ` · eat for a ${d.effect.buff.minutes}-minute buff` : ""}
+              Heals {dishHeal(d)} in battle
+              {d.effect?.buff ? ` · ${d.effect.buff.minutes}-min buff` : ""}
             </p>
             <div className="mt-3 grid grid-cols-2 gap-2">
               {d.effect ? (
@@ -395,7 +395,7 @@ export const BagTab: React.FC<BagTabProps> = ({
                 className="rounded-md border border-ink/12 px-3"
               />
             </div>
-            <p className="mt-2 text-[11.5px] text-ink-3">Comes from: Cooking (Spirit Kitchen). Sells for {d.sellPrice} stones.</p>
+            <p className="mt-2 text-[11.5px] text-ink-3">From the Spirit Kitchen · sells for {d.sellPrice} stones</p>
           </>
         );
       }
@@ -405,8 +405,8 @@ export const BagTab: React.FC<BagTabProps> = ({
         return (
           <>
             <p className="text-[13px] leading-relaxed text-ink-2">
-              {SKILL_DEFS[t.skill].name} tool: +{Math.round(t.speed * 100)}% speed
-              {t.doubleChance ? `, +${Math.round(t.doubleChance * 100)}% double drops` : ""}. Wield at Lv.{t.reqSkill}.
+              +{Math.round(t.speed * 100)}% speed
+              {t.doubleChance ? ` · +${Math.round(t.doubleChance * 100)}% double drops` : ""} · wield at {SKILL_DEFS[t.skill].name} Lv.{t.reqSkill}
             </p>
             <div className="mt-3 grid grid-cols-2 gap-2">
               <Button variant="jade" size="sm" disabled={equipped} onClick={() => lifeActions?.equipTool(t.id)}>
@@ -425,7 +425,7 @@ export const BagTab: React.FC<BagTabProps> = ({
           <>
             <p className="text-[13px] leading-relaxed text-ink-2">{it.def.desc}</p>
             {it.def.kind === "combat" ? (
-              <p className="mt-2 text-[12px] text-ink-3">Combat scroll: used automatically (or by you) during battles.</p>
+              <p className="mt-2 text-[12px] text-ink-3">Used in battle, by itself or by you</p>
             ) : k === "companionManual" ? (
               <div className="mt-3 flex items-center gap-2">
                 <select
@@ -449,7 +449,7 @@ export const BagTab: React.FC<BagTabProps> = ({
                 Use · {formatNum(it.count)} left
               </Button>
             )}
-            <p className="mt-2 text-[11.5px] text-ink-3">Comes from: the Talisman Pavilion (scribing) and story rewards.</p>
+            <p className="mt-2 text-[11.5px] text-ink-3">From the Talisman Pavilion · story rewards</p>
           </>
         );
       }
@@ -496,7 +496,7 @@ export const BagTab: React.FC<BagTabProps> = ({
         <EmptyState
           glyph="囊"
           title="Nothing here yet"
-          body="Harvest herbs, brew pills, gather materials and forge gear in your Sect."
+          body="Gather, brew and forge in your Sect"
         />
       ) : (
         <Stagger key={filter} as="ul" className="grid grid-cols-4 gap-2 min-[400px]:grid-cols-5">
@@ -586,7 +586,7 @@ const ReforgePanel: React.FC<{ game: GameState; g: GearInstance; onReforge: (uid
   return (
     <div className="mt-3 rounded-md border border-[color:var(--thread)] bg-paper-4/70 p-2.5">
       <div className="text-[12px] font-bold text-ink">Re-forge</div>
-      <p className="mb-2 text-[11.5px] leading-snug text-ink-3">Melt it down and strike it again: new bonus stats, or a finer grade of the same piece.</p>
+      <p className="mb-2 text-[11.5px] leading-snug text-ink-3">Melt and strike again: new bonus stats, or a finer grade</p>
       <div className="space-y-1.5">
         {reroll && (
           <Button variant="ghost" size="sm" block disabled={!canAfford(game, reroll)} onClick={() => onReforge(g.uid, "reroll")}>

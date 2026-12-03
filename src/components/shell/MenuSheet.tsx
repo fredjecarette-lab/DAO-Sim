@@ -17,7 +17,7 @@ interface MenuSheetProps {
 const Row: React.FC<{
   icon: InkIconName;
   label: string;
-  sub: string;
+  sub?: string;
   onClick: () => void;
   trailing?: React.ReactNode;
 }> = ({ icon, label, sub, onClick, trailing }) => (
@@ -31,7 +31,7 @@ const Row: React.FC<{
     </span>
     <span className="min-w-0 flex-1">
       <span className="block text-[14px] font-semibold text-ink">{label}</span>
-      <span className="block truncate text-[12px] text-ink-3">{sub}</span>
+      {sub && <span className="block truncate text-[12px] text-ink-3">{sub}</span>}
     </span>
     {trailing ?? <InkIcon name="chevronRight" size={16} className="shrink-0 text-ink-3" />}
   </button>
@@ -50,12 +50,11 @@ export const MenuSheet: React.FC<MenuSheetProps> = ({
   onOpenSamsara,
   onOpenCodex,
 }) => (
-  <Sheet open={open} onClose={onClose} title="Menu" subtitle="Sovereign of the Fated Dao">
-    <Row icon="guide" label="Gameplay Guide" sub="Halls and systems" onClick={onOpenGuide} />
+  <Sheet open={open} onClose={onClose} title="Menu">
+    <Row icon="guide" label="Gameplay Guide" onClick={onOpenGuide} />
     <Row
       icon={muted ? "soundOff" : "soundOn"}
       label={muted ? "Sound off" : "Sound on"}
-      sub="Sound effects"
       onClick={onToggleSound}
       trailing={
         <span
@@ -69,9 +68,9 @@ export const MenuSheet: React.FC<MenuSheetProps> = ({
       }
     />
     <Row icon="settings" label="Settings" sub="Theme · text size · backup · reset" onClick={onOpenSettings} />
-    <Row icon="replay" label="Replay Tutorial" sub="The Cloudpeak initiation" onClick={onReplayTutorial} />
+    <Row icon="replay" label="Replay Tutorial" onClick={onReplayTutorial} />
     <Row icon="robe" label="Wardrobe" sub="Name, attire and pose" onClick={onOpenWardrobe} />
-    <Row icon="archive" label="Archive & Codex" sub="The Archive Pavilion" onClick={onOpenCodex} />
+    <Row icon="archive" label="Archive & Codex" onClick={onOpenCodex} />
     <Row icon="wheel" label="Samsara Wheel" sub="Rebirth and Dao Marks" onClick={onOpenSamsara} />
   </Sheet>
 );

@@ -417,7 +417,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
             Kindly: +affection & trust, +{petition.rewardStones} stones. Command: +awe, +20% hall output.
           </p>
           <Button variant="quiet" size="sm" className="mt-0.5 text-ink-3" onClick={() => onResolveHallPetition("dismiss")}>
-            Set aside for later
+            Set aside
           </Button>
         </Panel>
         </div>
@@ -569,7 +569,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
         )}
       </Panel>
 
-      <Sheet open={styleOpen} onClose={() => setStyleOpen(false)} title="Sect style" subtitle="How your mountain is painted">
+      <Sheet open={styleOpen} onClose={() => setStyleOpen(false)} title="Sect style">
         <ul className="divide-y divide-[color:var(--hairline)]">
           {SECT_STYLE_OPTIONS.map((opt) => {
             const active = opt.id === sectStyle;
@@ -884,8 +884,7 @@ const BuildingScreen: React.FC<
             {visitors.length > 0 ? (
               <>
                 <p className="-mt-1 mb-3 text-[12.5px] leading-snug text-ink-2">
-                  {visitors.length === 1 ? "A traveller waits" : `${visitors.length} travellers wait`} at your gate. Open their story to welcome
-                  them into the sect.
+                  Open their story to welcome them
                 </p>
                 <Stagger className="grid grid-cols-1 gap-3 md:grid-cols-2">
                   {visitors.map((c) => (
@@ -907,7 +906,7 @@ const BuildingScreen: React.FC<
                 </Stagger>
               </>
             ) : (
-              <EmptyState glyph="門" title="No visitors yet" body="The main story brings new people to your gate: read on in the Chronicle. Upgrade the gate for stronger realms and groves." />
+              <EmptyState glyph="門" title="No visitors yet" body="New faces come as the Chronicle goes on" />
             )}
           </Panel>
         );
@@ -1066,7 +1065,7 @@ const GardenKeeperPanel: React.FC<{
         )}
         <span className="min-w-0 flex-1">
           <span className="block text-[13px] font-semibold text-ink">Garden Keeper</span>
-          <span className="block text-[11.5px] leading-snug text-ink-3">Harvests ripe plots, replants your chosen seed and tends each cycle.</span>
+          <span className="block text-[11.5px] leading-snug text-ink-3">Harvests, replants and tends each cycle</span>
         </span>
       </div>
       <select

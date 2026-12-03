@@ -458,8 +458,7 @@ const FarmingPage: React.FC<{ game: GameState }> = ({ game }) => {
     <Panel>
       <ScrollHeader title="Spirit crops" meta={`Lv.${lvl}`} />
       <p className="text-[12.5px] leading-relaxed text-ink-2">
-        Plant and harvest on the Herb Terraces (Sect › Garden). Every harvest trains Farming; tended crops teach more, and the
-        Garden Keeper's harvests count for half. Your Farming level makes crops grow {bonus}% faster.
+        Herb Terraces (Sect › Garden) · tended crops teach more, the Garden Keeper’s count half · crops grow {bonus}% faster
       </p>
       <Stagger as="ul" className="mt-2 divide-y divide-[color:var(--hairline)]">
         {CROP_ORDER.map((k) => {
@@ -489,16 +488,16 @@ const FarmingPage: React.FC<{ game: GameState }> = ({ game }) => {
 /** A combat skill: what it does, how it grows, and the way to the hunting grounds. */
 const COMBAT_SKILL_TEXT: Record<string, { title: string; text: (lvl: number) => string }> = {
   might: {
-    title: "The force behind every blow",
-    text: (lvl) => `Might makes every blow that lands hit harder, in every style (a blow is your Might level + 8, times your weapon; now ${lvl + 8} before the weapon). It grows with every fight, most in the Fierce stance.`,
+    title: "Force",
+    text: (lvl) => `Every landed blow hits harder, in every style: Might + 8, times your weapon (now ${lvl + 8}). Grows with every fight, most in the Fierce stance.`,
   },
   ironbody: {
-    title: "Hardened by every blow",
-    text: () => "Iron Body is your guard in every style: each level makes foes land less often on you, and it opens heavier armour. It grows with every fight, most in the Guarded stance.",
+    title: "Guard",
+    text: () => "Your guard in every style: foes land less often, and heavier armour opens. Grows with every fight, most in the Guarded stance.",
   },
   vitality: {
-    title: "The breath of a fighter",
-    text: (lvl) => `Vitality is your health in a fight: ${COMBAT.hpBase} + ${COMBAT.hpPerIron} a level (now ${COMBAT.hpBase + COMBAT.hpPerIron * lvl}, before your armour's). It grows a little with every fight, whatever your stance.`,
+    title: "Health",
+    text: (lvl) => `Health in a fight: ${COMBAT.hpBase} + ${COMBAT.hpPerIron} a level (now ${COMBAT.hpBase + COMBAT.hpPerIron * lvl}, before armour). Grows a little with every fight.`,
   },
 };
 
@@ -514,14 +513,14 @@ const CombatSkillPage: React.FC<{ game: GameState; skill: IdleSkillId; onGoHunt?
   return (
     <div className="space-y-4">
       <Panel>
-        <ScrollHeader title={own?.title ?? "Trained by the hunt"} />
+        <ScrollHeader title={own?.title ?? "Accuracy"} />
         <p className="text-[12.5px] leading-relaxed text-ink-2">
           {own
             ? own.text(lvl)
-            : `${SKILL_DEFS[skill].name} is how often your blows land when you fight in this style, and it opens heavier weapons of the style. It grows with every fight in this style, most in the Precise stance.`}
+            : `How often your blows land in this style; opens its heavier weapons. Grows with every fight in it, most in the Precise stance.`}
         </p>
         <p className="mt-2 text-[12px] text-ink-3">
-          {using ? "You are hunting now, and it grows as you fight." : "Party companions who hunt with you gain battle experience too."}
+          {using ? "Hunting now: it grows as you fight" : "Party companions gain battle XP too"}
         </p>
         {onGoHunt && (
           <Button variant="primary" block className="mt-3" onClick={onGoHunt}>
@@ -535,8 +534,8 @@ const CombatSkillPage: React.FC<{ game: GameState; skill: IdleSkillId; onGoHunt?
           <ScrollHeader title={opens === "weapon" ? "Weapons it opens" : "Armour it opens"} meta={`Lv.${lvl}`} />
           <p className="-mt-1 mb-2 text-[11.5px] leading-snug text-ink-3">
             {opens === "weapon"
-              ? `Each hunting ground has its own line of gear, one tier above the last. A weapon of this style asks ${SKILL_DEFS[skill].name} at the level below.`
-              : "Each hunting ground has its own line of gear, one tier above the last. Every piece but the weapon asks Iron Body at the level below."}
+              ? `A tier per hunting ground · each weapon needs ${SKILL_DEFS[skill].name} at the level below`
+              : "A tier per hunting ground · every piece but the weapon needs Iron Body at the level below"}
           </p>
           <ul className="divide-y divide-[color:var(--hairline)]">
             {tiers.map((t) => {

@@ -123,7 +123,7 @@ export const DaoPathTab: React.FC<DaoPathTabProps> = ({
         />
         {dispatches.length === 0 ? (
           <p className="text-[12.5px] leading-relaxed text-ink-3">
-            Side stories wait here quietly. Seek a mountain rumour whenever you want a scene.
+            None waiting · seek a mountain rumour for a scene
           </p>
         ) : (
           <ul className="divide-y divide-[color:var(--hairline)]">
@@ -154,7 +154,7 @@ export const DaoPathTab: React.FC<DaoPathTabProps> = ({
         <ScrollHeader title="Companions' tales" meta={bonds.length > 0 ? `${bonds.filter((b) => b.step).length} under way` : undefined} />
         {bonds.length === 0 ? (
           <p className="text-[12.5px] leading-relaxed text-ink-3">
-            Recruit companions at the Mountain Gate to open their personal tales.
+            Recruit companions at the Mountain Gate to open their tales
           </p>
         ) : (
           (() => {

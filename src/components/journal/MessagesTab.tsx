@@ -34,7 +34,7 @@ export const MessagesTab: React.FC<{
   if (!items.length && !word) {
     return (
       <Panel>
-        <EmptyState glyph="信" title="No messages" body="Notes from the women of your court, letters from distant realms and news of what opens to you will wait here." />
+        <EmptyState glyph="信" title="No messages" body="Notes, letters and news wait here" />
       </Panel>
     );
   }

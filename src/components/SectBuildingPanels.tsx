@@ -172,7 +172,7 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
             {buildingThis
               ? "Restoring…"
               : busy
-              ? "Another hall is being restored"
+              ? "Another hall restoring"
               : !affordable
               ? "Not enough materials"
               : level === 0
@@ -183,12 +183,12 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
         {/* A Hall Master is a bonus, not a gate: the work goes faster under a companion's eye. */}
         {!isMax && unmastered && onChooseMaster && (
           <button type="button" onClick={onChooseMaster} className="pressable mt-1.5 block min-h-[36px] w-full text-center text-[12.5px] font-semibold text-vermilion">
-            Choose a Hall Master: the work goes faster ›
+            Choose a Hall Master · faster work ›
           </button>
         )}
         {!isMax && !affordable && (
           <p className="mt-2 text-[11.5px] leading-snug text-ink-3">
-            Ore, timber and beast parts come from the Spirit Vein; herbs from the Garden.
+            Ore, timber, beast parts: Spirit Vein · herbs: Garden
           </p>
         )}
       </Panel>
@@ -231,11 +231,11 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
           </div>
         ) : recruitedCompanions.length === 0 ? (
           <p className="text-[12px] leading-snug text-ink-3">
-            No companions yet. Restore your first halls yourself, then greet visitors at the Mountain Gate.
+            No companions yet · greet visitors at the Mountain Gate
           </p>
         ) : (
           <div className="flex items-center gap-3">
-            <p className="min-w-0 flex-1 text-[12px] leading-snug text-ink-3">A companion who runs this hall and speeds its restoration.</p>
+            <p className="min-w-0 flex-1 text-[12px] leading-snug text-ink-3">Runs this hall · speeds restoration</p>
             {onChooseMaster && (
               <Button variant="quiet" size="sm" onClick={onChooseMaster}>
                 Choose ›
@@ -244,8 +244,8 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
           </div>
         )}
         <AboutNote className="mt-1.5" label="How Hall Masters work">
-          Asking kindly grows affection, trust and harmonious Qi. Ordering by Sovereign Decree adds awe and +20%
-          hall output. Better aptitude (S › A › B) means a bigger bonus and faster restoration.
+          Ask kindly: +affection, trust, harmonious Qi · by decree: +awe, +20% hall output · better aptitude (S › A › B):
+          bigger bonus, faster restoration.
         </AboutNote>
       </Panel>
 
@@ -299,7 +299,7 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
 
       {(perks.perLevel.length > 0 || perks.milestones.length > 0) && (
         <Panel>
-          <ScrollHeader title="What upgrades unlock" />
+          <ScrollHeader title="Perks" />
           {perks.perLevel.length > 0 && (
             <ul className="mb-1.5 space-y-0.5">
               {perks.perLevel.map((t) => (
@@ -362,7 +362,7 @@ export const HallMasterPicker: React.FC<{
   return (
     <Sheet open={open} onClose={onClose} title="Choose a Hall Master" subtitle={name}>
       {sorted.length === 0 ? (
-        <p className="text-[12.5px] leading-snug text-ink-3">No companions yet. Greet visitors at the Mountain Gate first.</p>
+        <p className="text-[12.5px] leading-snug text-ink-3">No companions yet · greet visitors at the Mountain Gate</p>
       ) : (
         <ul className="divide-y divide-[color:var(--hairline)]">
           {sorted.map((comp) => {
@@ -422,8 +422,8 @@ export const HallMasterPicker: React.FC<{
         </ul>
       )}
       <AboutNote className="mt-2" label="How Hall Masters work">
-        Asking kindly grows affection, trust and harmonious Qi. Ordering by Sovereign Decree adds awe and +20% hall output. Better
-        aptitude (S › A › B) means a bigger bonus and faster restoration.
+        Ask kindly: +affection, trust, harmonious Qi · by decree: +awe, +20% hall output · better aptitude (S › A › B):
+        bigger bonus, faster restoration.
       </AboutNote>
     </Sheet>
   );
@@ -443,7 +443,7 @@ export const SoilUpgradesSection: React.FC<{
   return (
     <Panel>
       <ScrollHeader title="Plot soil" meta={`max ${MAX_SOIL_LEVEL}`} />
-      <p className="mb-1 text-[12px] leading-snug text-ink-3">Richer soil raises crop quality on that plot.</p>
+      <p className="mb-1 text-[12px] leading-snug text-ink-3">Richer soil, better crops on that plot</p>
       <ul className="divide-y divide-[color:var(--hairline)]">
         {game.plots.map((plot, i) => {
           const lvl = plot.level ?? 0;
@@ -540,7 +540,7 @@ export const LibraryPanel: React.FC<{
           meta={<span className={job ? "font-semibold text-jade" : undefined}>{job ? "Desk · 1/1" : level > 0 ? "Desk · idle · 0/1" : `${LIBRARY_STUDIES.length}`}</span>}
         />
         <AboutNote label="How it works">
-          Turn ink, herbs and pills into Dao Insight, technique mastery and craft skill. A study finishes while you are away.
+          Ink, herbs and pills into Dao Insight, technique mastery and craft skill · finishes while you are away
         </AboutNote>
         <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
           {studies.now.map(studyRow)}
@@ -609,7 +609,7 @@ export const TrainingGroundsPanel: React.FC<{
       <Panel>
         <ScrollHeader title="Trainee" meta={roster.length || undefined} />
         {roster.length === 0 ? (
-          <p className="text-[12px] text-ink-3">No companions yet. Recruit visitors at the Mountain Gate first.</p>
+          <p className="text-[12px] text-ink-3">No companions yet · recruit at the Mountain Gate</p>
         ) : (
           <div
             role="radiogroup"
@@ -651,7 +651,7 @@ export const TrainingGroundsPanel: React.FC<{
           title="Drills"
           meta={<span className={job ? "font-semibold text-jade" : undefined}>{job ? "Grounds · 1/1" : level > 0 ? "Grounds · idle · 0/1" : `${TRAINING_DRILLS.length}`}</span>}
         />
-        <AboutNote label="How it works">Drills spend pills to raise a companion’s level. A drill finishes while you are away.</AboutNote>
+        <AboutNote label="How it works">Pills raise a companion’s level · finishes while you are away</AboutNote>
         <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
           {drills.now.map(drillRow)}
         </Stagger>

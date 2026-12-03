@@ -320,7 +320,7 @@ function HerbBotanicalEmblem({
 
 
 const GRADE_HELP =
-  "Quality: C Common · B Fine · A Superior · S Perfect. Tending well and better soil raise it.";
+  "Quality: C Common · B Fine · A Superior · S Perfect · raised by tending and soil";
 
 const SOIL_BG = [
   "linear-gradient(180deg,#86704f,#6d563b)",
@@ -378,7 +378,7 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
           }
         />
         <p className="-mt-1 mb-2 text-[11.5px] leading-snug text-ink-3">
-          Farming Lv.{farmingLevel}. Every harvest trains Farming, and each realm's tier opens a new seed.
+          Farming Lv.{farmingLevel} · each realm tier opens a new seed
         </p>
         <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
           {CROP_KEYS.map((key) => {

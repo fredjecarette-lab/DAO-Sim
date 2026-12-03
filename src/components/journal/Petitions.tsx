@@ -114,10 +114,10 @@ export const PetitionsPanel: React.FC<{ game: GameState; onGrant: (id: string) =
     <Panel animate>
       <ScrollHeader title="Petitions" meta={`${granted}/${PETITIONS.length} granted`} />
       <p className="-mt-1 mb-2.5 text-[11.5px] leading-snug text-ink-3">
-        Letters from the regions you have opened, asking for what only a skilled hand can make or fetch.
+        Letters from the regions you have opened
       </p>
       {open.length === 0 ? (
-        <p className="text-[12.5px] text-ink-3">No letters wait for now. Open a new hunting ground and more will come.</p>
+        <p className="text-[12.5px] text-ink-3">No letters for now · new hunting grounds bring more</p>
       ) : (
         <Stagger as="ul" className="space-y-2.5">
           {open.map((p) => (

@@ -250,7 +250,7 @@ export const BuildFirstNotice: React.FC<{ name: string; onOpenUpgrades: () => vo
     <Seal glyph="廢" tone="muted" size={30} />
     <div className="min-w-0 flex-1">
       <div className="text-[13.5px] font-semibold text-ink">{name} lies in ruins</div>
-      <div className="text-[11.5px] text-ink-3">Restore it to Lv.1 to begin.</div>
+      <div className="text-[11.5px] text-ink-3">Restore to Lv.1 to begin</div>
     </div>
     <Button variant="gold" size="sm" onClick={onOpenUpgrades}>
       Restore
@@ -318,7 +318,7 @@ export function LaterFold<T>({ items, render, label = "Opens later" }: { items: 
         className="pressable mt-1 flex min-h-[44px] w-full items-center gap-1.5 border-t border-[color:var(--hairline)] pt-1 text-left text-[12.5px] font-semibold text-vermilion"
       >
         <Lock className="h-3.5 w-3.5 shrink-0 text-ink-3" aria-hidden="true" />
-        {open ? `Hide what opens later` : `${label} (${items.length}) ›`}
+        {open ? "Hide" : `${label} (${items.length}) ›`}
       </button>
     </>
   );

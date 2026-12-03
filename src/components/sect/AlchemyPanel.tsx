@@ -175,7 +175,7 @@ export const AlchemyPanel: React.FC<AlchemyPanelProps> = ({
             <p>{detailPill.desc}</p>
             <div>
               <SubHeading>Used for</SubHeading>
-              <p className="text-[12.5px] text-ink">{PILL_USES[detailPill.key] ?? `${detailPill.desc} Can also be offered at the shrine or sold.`}</p>
+              <p className="text-[12.5px] text-ink">{PILL_USES[detailPill.key] ?? `${detailPill.desc} Also an offering, or sold.`}</p>
             </div>
             <div>
               <SubHeading>Formula</SubHeading>

@@ -216,7 +216,7 @@ export const HeroTab: React.FC<HeroTabProps> = ({
               <EmptyState
                 glyph="鍛"
                 title={`No ${posLabel(openSlot).toLowerCase()} yet`}
-                body="Forge gear at the Artifact Forge, or win it on the hunting grounds (World › Hunt)."
+                body="From the Artifact Forge or the hunting grounds"
                 action={
                   <Button variant="quiet" size="sm" onClick={onGoForge}>
                     Go to the Forge ›
@@ -369,15 +369,15 @@ export const HeroTab: React.FC<HeroTabProps> = ({
           );
           return (
             <ul className="mt-2 divide-y divide-[color:var(--hairline)]">
-              {row("Renown standing: none yet", st.renown, st.nextRenown, game.fame.renown)}
-              {row("Dread standing: none yet", st.dread, st.nextDread, game.fame.dread)}
+              {row("Renown · no standing yet", st.renown, st.nextRenown, game.fame.renown)}
+              {row("Dread · no standing yet", st.dread, st.nextDread, game.fame.dread)}
             </ul>
           );
         })()}
         <About label="How it works" className="-mb-1">
           <p>
-            Renown grows with heroic deeds, Dread with ruthless raids, Influence with sect diplomacy. Standings at 200, 500
-            and 1,000 Renown or Dread bring lasting bonuses; Influence buys court favours on campaign.
+            Renown: heroic deeds · Dread: ruthless raids · Influence: sect diplomacy. Standings at 200, 500 and 1,000 Renown or
+            Dread bring lasting bonuses; Influence buys court favours on campaign.
           </p>
         </About>
       </Panel>

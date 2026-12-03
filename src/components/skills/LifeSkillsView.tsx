@@ -1,5 +1,6 @@
 // Character › Life: the skill grid (all 12 skills) and each skill's own screen.
 
+import { TrailsRow } from "../trails/Trails";
 import { WorkmateButton } from "./Workmate";
 import { CollectionLogRow } from "../collection/CollectionLog";
 import { nextTotalLevelMilestone, totalLevelMilestonesReached } from "../../data/skills/totalLevel";
@@ -107,6 +108,7 @@ const SkillGrid: React.FC<{ game: GameState; onOpenSkill: (s: IdleSkillId) => vo
   return (
     <div className="space-y-4" data-tutorial="life-grid">
       <CollectionLogRow game={game} />
+      <TrailsRow game={game} />
       <Panel animate>
         <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1">

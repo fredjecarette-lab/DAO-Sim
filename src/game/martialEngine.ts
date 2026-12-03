@@ -2,6 +2,7 @@
 // food, retreat, drops, combat XP, bestiary), zone progression and guardian duels.
 // Fights are resolved from expected values, so offline catch-up is cheap and exact.
 
+import { rollSlipForKills } from "./trails";
 import type { GameState, GearInstance, ResourceKey, SecretGroveDef } from "../types/game";
 import type { CombatStance, CombatStyle, MartialState, MonsterDef, MonsterStats, ZoneDef } from "../types/martial";
 import { MARTIAL_TUNING as T, monsterLevel } from "../data/martial/tuning";
@@ -716,6 +717,8 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
       log: logLine(state, trophyIsNew ? `${monster.name} yielded the ${name}. A new page fills in the Collection Log.` : `${monster.name} yielded the ${name} again; the Treasure Pavilion bought it.`),
     };
   }
+  // Now and then a sealed slip for a treasure trail (game/trails.ts).
+  if (report.kills > 0) state = rollSlipForKills(state, zi, report.kills, now);
   if (report.xp > 0) {
     // Your hunting companion (and your party) fight beside you and grow from it.
     const share = Math.round(report.xp * T.companionXpShare);

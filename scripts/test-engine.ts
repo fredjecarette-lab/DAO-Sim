@@ -4,6 +4,8 @@ import { spawnSync } from "node:child_process";
 //
 //   npm test        (or: npx tsx scripts/test-engine.ts)
 
+import { TRAIL_LINES, TRAIL_RIDDLES, TRAIL_TREASURES } from "../src/data/trails";
+import { TRAIL_TUNING, handOver, openSlip, rollSlipForKills, stepRiddle, stepTrail } from "../src/game/trails";
 import { WORK_TOGETHER } from "../src/data/companions/workTogether";
 import { WORK_CRAFTS, setWorkmate, stepWorkTogether, workXpBonus } from "../src/game/workTogether";
 import { guardianMarkOnWin } from "../src/game/martialEngine";
@@ -589,6 +591,43 @@ test("working side by side: XP, hours, bond, scenes and the keepsake", () => {
   assert.equal(loaded.lifeSkills.work?.scenes?.[id], 2, "work lost on load");
   assert.equal(loaded.lifeSkills.work?.mate, id, "the workmate was lost on load");
   assert.equal(loaded.lifeSkills.totalMilestone, 400, "the announced total level was lost on load (its card would show again)");
+});
+
+test("treasure trails: slips drop, riddles lead on, the casket pays and fills the log", () => {
+  const base = normalizeState(JSON.parse(JSON.stringify(defaultState())));
+  for (const z of ZONES) assert.ok(TRAIL_RIDDLES.hunt[z.id] && TRAIL_RIDDLES.gather[z.id], `no riddle for ${z.id}`);
+  assert.equal(TRAIL_TREASURES.length, 24);
+  for (const id of Object.keys(WORK_TOGETHER)) assert.ok(TRAIL_LINES[id]?.hints.every((h) => h.includes("{place}")), `${id}: trail lines`);
+  const real = Math.random;
+  Math.random = () => 0;
+  const got = rollSlipForKills(base, 0, 1);
+  assert.equal(got.trails?.slips?.bamboo, 1, "a lucky kill gave no slip");
+  assert.equal(rollSlipForKills(got, 0, 1), got, "a second Bamboo slip while holding one");
+  // Read it with Lin Yue; every riddle is answered in turn.
+  const withHer = { ...got, companions: got.companions.map((c) => (c.id === "linyue" ? { ...c, recruited: true, affection: 10 } : c)) } as typeof base;
+  let s = openSlip(withHer, "bamboo", "linyue", () => true)!;
+  Math.random = real;
+  assert.ok(s.trails?.active && s.trails.active.steps.length === 3, "a Bamboo trail has three riddles");
+  for (const step of s.trails!.active!.steps) assert.ok(stepRiddle(step).length > 10 && !stepRiddle(step).includes("{n}"), "a riddle is missing words");
+  const now = Date.now();
+  for (let guard = 0; guard < 10 && s.trails?.active; guard += 1) {
+    const step = s.trails.active.steps[s.trails.active.at];
+    if (step.kind === "item") s = handOver({ ...s, resources: { ...s.resources, [step.key]: step.n } } as typeof base, now)!;
+    else if (step.kind === "skill") s = stepTrail({ ...s, skillXp: { ...s.skillXp, [step.skill]: XP_TABLE[step.n] } } as typeof base, 1000, now);
+    else {
+      const node = step.kind === "gather" ? GATHERING_NODES.find((n) => ZONES[regionIndexOf(n)].id === step.zone)! : undefined;
+      const task = step.kind === "hunt" ? { kind: "hunt", zoneId: step.zone, monsterId: "x", progressMs: 0 } : { kind: "gather", nodeId: node!.id, progressMs: 0 };
+      s = stepTrail({ ...s, activeTask: task } as typeof base, TRAIL_TUNING.searchMs, now);
+    }
+  }
+  assert.ok(!s.trails?.active && s.trails?.casket, "the trail did not reach its casket");
+  assert.ok(s.stones > withHer.stones, "the casket held no stones");
+  assert.equal(s.pendingMoment?.kind, "trail");
+  assert.equal(s.trails?.done?.bamboo, 1);
+  assert.equal(s.companions.find((c) => c.id === "linyue")!.affection, 10 + TRAIL_TUNING.bond);
+  const shown = resolveMoment(s, now);
+  assert.ok(shown.trails?.casket?.shown && !shown.pendingMoment, "the casket scene did not close");
+  assert.equal(normalizeState(JSON.parse(JSON.stringify(shown))).trails?.done?.bamboo, 1, "trails lost on load");
 });
 
 test("stances: Might and Vitality carry over from older saves, and a stance steers the XP", () => {

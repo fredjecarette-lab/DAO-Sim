@@ -1,6 +1,7 @@
 // Pure game-logic helpers shared by the action hooks and App.
 // Moved out of App.tsx unchanged.
 
+import { rollSlipForCrafting } from "./trails";
 import { syncCollection } from "./collectionLog";
 import { HALL_MEMORIES } from "../data/hallMemories";
 import { BUILDINGS, CROPS, PILLS, calculateEconomyRates, computeRomanceStage } from "../data/gameData";
@@ -485,6 +486,8 @@ export function setCraftLootListener(fn: CraftLootListener | null): void {
 }
 const LOOT_STATIONS = new Set(["alchemy", "forge", "scribe", "cooking"]);
 
+const CRAFT_SKILL: Partial<Record<string, import("../types/game").IdleSkillId>> = { alchemy: "alchemy", forge: "forging", scribe: "scribing", cooking: "cooking" };
+
 export function completeFinishedJobs(prev: GameState, now: number): GameState {
   const jobs = prev.jobs ?? [];
   // Batch jobs deliver their units one by one; everything else finishes at the end.
@@ -509,6 +512,9 @@ export function completeFinishedJobs(prev: GameState, now: number): GameState {
       batchRates = null;
     }
     const failed = (next.counters?.failedCrafts ?? 0) - failedBefore;
+    // Now and then a sealed slip for a treasure trail (game/trails.ts), about once an hour of crafting.
+    const craftSkill = CRAFT_SKILL[job.station];
+    if (craftSkill && due > (job.unitsDone ?? 0)) next = rollSlipForCrafting(next, craftSkill, due - (job.unitsDone ?? 0), job.durationMs / Math.max(1, job.count ?? 1), now);
     // A running order keeps its tally of failures (the job card: "37 made · 5 burnt").
     if (failed > 0 && job.endsAt > now) {
       next = { ...next, jobs: (next.jobs ?? []).map((j) => (j.id === job.id ? { ...j, failed: (j.failed ?? 0) + failed } : j)) };

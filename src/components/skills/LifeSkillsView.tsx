@@ -1,5 +1,6 @@
 // Character › Life: the skill grid (all 12 skills) and each skill's own screen.
 
+import { CollectionLogRow } from "../collection/CollectionLog";
 import { ZONES } from "../../data/martial/zones";
 import { COMBAT, levelForTier } from "../../game/combatMath";
 import { SEAL_SET_REWARDS } from "../../data/skills/milestones";
@@ -103,6 +104,7 @@ const SkillGrid: React.FC<{ game: GameState; onOpenSkill: (s: IdleSkillId) => vo
 
   return (
     <div className="space-y-4" data-tutorial="life-grid">
+      <CollectionLogRow game={game} />
       <Panel animate>
         <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1">

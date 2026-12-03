@@ -6,6 +6,7 @@
 //   npx tsx scripts/art-catalogue.ts --missing  also lists the missing ids
 
 import { OUTFITS, OUTFIT_PIECES, outfitArtId } from "../src/data/skills/outfits";
+import { TROPHIES } from "../src/data/collection";
 import fs from "node:fs";
 import path from "node:path";
 // The game data first: the roster and the dreams reach it through a cycle that only resolves in this order.
@@ -112,6 +113,8 @@ export function buildCatalogue(): Record<string, string[]> {
     moments: ZONES.map((z) => z.id),
     // Skilling outfits (data/skills/outfits.ts, docs/gemini-content/OUTFITS_BRIEF.md): one cut-out per piece.
     outfits: OUTFITS.flatMap((o) => OUTFIT_PIECES.map((p) => outfitArtId(o.skill, p))),
+    // Collection Log keepsakes (data/collection, docs/gemini-content/TROPHIES_BRIEF.md): one cut-out per creature.
+    trophies: Object.keys(TROPHIES),
     "gear/slot": uniq(FORGE_RECIPES.map((r) => r.slot)),
     "gear/type": WEAPON_TYPES,
     "gear/recipe": uniq(FORGE_RECIPES.map((r) => r.id)),

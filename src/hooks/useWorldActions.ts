@@ -6,7 +6,9 @@ import { showAcquisitions } from "../components/AcquiredStamp";
 import { campaignCalled } from "../game/campaignGate";
 import { queueReactions } from "../game/livingTogether";
 import { REALMS, REALM_TARGETS, TRAINING_MISSIONS, calculateEconomyRates, computeRomanceStage } from "../data/gameData";
-import { awardDuelXp, combatLevel, duelMaxHp, huntProfile, findDuelTarget, huntCompanion, recordBossVictory } from "../game/martialEngine";
+import { awardDuelXp, combatLevel, duelMaxHp, huntProfile, findDuelTarget, findMonster, huntCompanion, recordBossVictory } from "../game/martialEngine";
+import { recordFinds } from "../game/collectionLog";
+import { TROPHIES } from "../data/collection";
 import { FORGE_RECIPES, RESOURCES, createGearInstance, getIdleSkillLevel } from "../data/craftingData";
 import { CITIES, MAX_ACTIVE_OUTPOSTS, REALM_OUTPOSTS, campaignMarchStart, evaluateCampaignPrep, getLocationDisplayName } from "../data/worldData";
 import { CropKey, MerchantStockItem, PillKey, ResourceKey, ScrollKey } from "../types/game";
@@ -499,10 +501,19 @@ export function useWorldActions(
       const guardianWon = combat.targetId.startsWith("zoneboss_");
       // The duel taught you too: style and Iron Body XP (a guardian twice a grove's).
       const taught = awardDuelXp(prev, grove.recommendedPower, guardianWon ? 2 : 1);
-      const afterGuardian = guardianWon ? queueReactions(recordBossVictory(taught, combat.targetId), "guardianWon") : taught;
+      let afterGuardian = guardianWon ? queueReactions(recordBossVictory(taught, combat.targetId), "guardianWon") : taught;
+      // A guardian's keepsake fills its slot in the Collection Log (one already there sells for stones).
+      let keepsakeStones = 0;
+      if (spoils?.trophy) {
+        const boss = findMonster(spoils.trophy)?.monster;
+        const rec = recordFinds(afterGuardian, [`trophy:${spoils.trophy}`], Date.now(), { companionId: huntCompanion(prev)?.id, creature: boss?.name });
+        afterGuardian = rec.state;
+        if (rec.fresh.length === 0) keepsakeStones = Math.round(stonesEarned * 0.5);
+        gainedNotes.push(TROPHIES[spoils.trophy]?.name ?? "a keepsake");
+      }
       return {
         ...afterGuardian,
-        stones: prev.stones + stonesEarned,
+        stones: prev.stones + stonesEarned + keepsakeStones,
         resources: nextResources,
         inventoryGear: nextInv,
         counters: {

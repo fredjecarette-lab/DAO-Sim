@@ -116,7 +116,7 @@ export interface MartialState {
    *  Fierce to Might (damage), Guarded to Iron Body (guard). Vitality always gains a share. Optional: Balanced. */
   stance?: CombatStance;
   /** The spoils of the latest kill(s), for the live view to show them flying out (optional). */
-  lastSpoils?: { at: number; monsterId: string; kills: number; stones: number; drops: Partial<Record<string, number>> };
+  lastSpoils?: { at: number; monsterId: string; kills: number; stones: number; drops: Partial<Record<string, number>>; trophy?: "new" | "again" };
 }
 
 /** The hunt running in the activity slot. */

@@ -12,7 +12,6 @@
 // Like HuntStage, nothing re-renders per frame: everything runs on the Web Animations API against refs,
 // transform and opacity (and the cracks' dash offset) only.
 
-import { XpDrops } from "./XpDrops";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { GameState, GatheringNodeDef, GatheringSkillId, ResourceKey } from "../../types/game";
 import { artFor } from "../../data/artRegistry";
@@ -537,8 +536,6 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
 
         <div ref={(el) => void (rig.fx = el)} className="pointer-events-none absolute inset-0 z-[3]" />
       </div>
-      {/* XP drops while you gather in person (an overseer's work teaches you nothing). */}
-      {!worker?.alone && <XpDrops skill={node.skill} xp={game.skillXp[node.skill] ?? 0} className="pointer-events-none absolute right-2 top-2 z-[30] flex flex-col items-end gap-0.5" />}
     </div>
   );
 };

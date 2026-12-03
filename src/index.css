@@ -2156,7 +2156,12 @@ header[data-app-topbar]:has(.news-wave) { animation: newsEdge 2s ease-in-out 2; 
 /* XP drops (skills/XpDrops): the gain rises out of the scene's corner beside the skill's seal, in gold with a dark
    ink edge so it reads over any painting, and fades. */
 .xp-drop { animation: xpDrop 1700ms cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+/* Over the paper panels: deep jade edged in paper by day, gold edged in ink by night. */
 .xp-drop-num {
+  color: #1d6b50;
+  text-shadow: 0 0 2px #fbf6ea, 0 0 5px rgba(251, 246, 234, 0.95);
+}
+:root[data-theme="dark"] .xp-drop-num {
   color: #ffe7a3;
   text-shadow: 0 1px 0 #1d1408, 0 0 3px rgba(29, 20, 8, 0.9), 0 0 8px rgba(29, 20, 8, 0.55);
 }

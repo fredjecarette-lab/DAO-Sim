@@ -312,7 +312,7 @@ export const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; i
             <SkillSeal skill={skill} size={36} />
             <div className="min-w-0 flex-1">
               <h2 className="truncate font-heading text-[17px] font-extrabold leading-tight text-ink">{def.name}</h2>
-              <SkillXpStrip className="mt-0.5" compact xp={game.skillXp[skill] ?? 0} rate={xpRate(game, skill)} />
+              <SkillXpStrip className="mt-0.5" compact xp={game.skillXp[skill] ?? 0} rate={xpRate(game, skill)} skill={skill} />
             </div>
             <GarbButton game={game} skill={skill} />
           </div>
@@ -326,7 +326,7 @@ export const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; i
               <p className="text-[12px] leading-snug text-ink-2">{def.blurb}</p>
             </div>
           </div>
-          <SkillXpStrip className="mt-2.5" xp={game.skillXp[skill] ?? 0} rate={xpRate(game, skill)} />
+          <SkillXpStrip className="mt-2.5" xp={game.skillXp[skill] ?? 0} rate={xpRate(game, skill)} skill={skill} />
           {activity && (
             <p className="mt-1.5 truncate text-[12px] font-semibold text-jade">
               {def.verb}: {activity}
@@ -403,7 +403,7 @@ const SkillRecord: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; inSheet?
             <p className="text-[12px] leading-snug text-ink-2">{def.blurb}</p>
           </div>
         </div>
-        <SkillXpStrip className="mt-2.5" xp={game.skillXp[skill] ?? 0} rate={xpRate(game, skill)} />
+        <SkillXpStrip className="mt-2.5" xp={game.skillXp[skill] ?? 0} rate={xpRate(game, skill)} skill={skill} />
         {activity && (
           <p className="mt-1.5 truncate text-[12px] font-semibold text-jade">
             {def.verb}: {activity}

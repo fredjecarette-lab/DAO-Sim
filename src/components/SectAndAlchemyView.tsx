@@ -1003,7 +1003,7 @@ const BuildingScreen: React.FC<
               <SkillSeal skill={craftHall.skill} size={32} />
               <div className="min-w-0 flex-1">
                 <div className="truncate font-heading text-[15px] font-extrabold leading-tight text-ink">{SKILL_DEFS[craftHall.skill].name}</div>
-                <SkillXpStrip className="mt-0.5" compact xp={game.skillXp[craftHall.skill] ?? 0} rate={xpRate(game, craftHall.skill)} />
+                <SkillXpStrip className="mt-0.5" compact xp={game.skillXp[craftHall.skill] ?? 0} rate={xpRate(game, craftHall.skill)} skill={craftHall.skill} />
               </div>
               <GarbButton game={game} skill={craftHall.skill} />
             </div>

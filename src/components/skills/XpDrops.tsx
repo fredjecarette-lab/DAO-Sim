@@ -1,6 +1,7 @@
-// XP drops (RuneScape's floating “+24”): each time a skill's XP rises while you watch, the gain rises out of the scene's
-// corner beside the skill's seal and fades. Laid over gathering, crafting and the hunt. It watches the XP itself, so it
-// shows exactly what was earned; a catch-up after time away (a big jump on the first look) shows nothing.
+// XP drops (RuneScape's floating “+24”): each time a skill's XP rises while you watch, the gain rises from the end of
+// the skill's XP bar (or the hunt's pace line) beside the skill's seal and fades. Over the scenes they were hard to see
+// (playtest, Dec 2026). It watches the XP itself, so it shows exactly what was earned; a catch-up after time away (a
+// big jump on the first look) shows nothing.
 import React, { useEffect, useRef, useState } from "react";
 import type { IdleSkillId } from "../../types/game";
 import { formatNum } from "../../utils/formatNum";
@@ -39,7 +40,7 @@ export const XpDrops: React.FC<{ skill: IdleSkillId; xp: number; className?: str
       {drops.map((d) => (
         <span key={d.id} className="xp-drop flex items-center gap-1">
           <SkillSeal skill={skill} size={16} />
-          <span className="xp-drop-num font-heading text-[13px] font-bold tabular-nums">+{formatNum(d.amount)}</span>
+          <span className="xp-drop-num font-heading text-[14px] font-bold tabular-nums">+{formatNum(d.amount)}</span>
         </span>
       ))}
     </div>

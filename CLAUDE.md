@@ -62,6 +62,10 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   (text-lint's game-lingo check flags them). But quick checks stay compact: requirements, locks, perks and progress
   read at a glance ("First kiss · 5♥ · Trust 38 · Tale II", "Needs Forge Lv.3", "Lv.", "XP", "+15%"); keep prose for
   story and flavour. A companion's personal quest is "her/his tale" ("Tale II").
+- UI chrome stays short (the owner finds prose in UI clutter): headers and titles 1-3 words ("Their craft", not
+  "Herb Foraging is theirs"); no subtitle that only explains what the screen is; no explainer paragraphs (a compact
+  " · " fact line at most; the guide holds the explanations); empty states one short line; prefer dots, seals, bars
+  and counts to sentences. Prose is for story, dialogue and lore.
 - Women companions have Affection, men Brotherhood; check `companion.gender` in shared UI text.
 
 ## Where things are

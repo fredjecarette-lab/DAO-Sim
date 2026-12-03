@@ -64,7 +64,7 @@ function buildPages(): LogPage[] {
       id: `trophy:${m.id}`,
       kind: "trophy",
       name: TROPHIES[m.id]?.name ?? `${m.name}’s Keepsake`,
-      from: m.rank >= 10 ? `${m.name}, now and then when you win the duel` : `${m.name}, about once in ${m.rank === 9 ? TROPHY_ODDS.elite : TROPHY_ODDS.creature} kills`,
+      from: m.rank >= 10 ? `${m.name} · duels won, rarely` : `${m.name} · 1 in ${m.rank === 9 ? TROPHY_ODDS.elite : TROPHY_ODDS.creature} kills`,
       ref: m.id,
       grand: m.rank >= 10,
     }));
@@ -78,10 +78,10 @@ function buildPages(): LogPage[] {
       slots: [
         ...trophies,
         ...(CUB_BY_ZONE.get(zone.id)
-          ? [{ id: `cub:${zone.id}`, kind: "cub" as const, name: CUB_BY_ZONE.get(zone.id)!.name, from: `${zone.boss.name}, about once in ${CUB_ODDS} duels won`, ref: zone.id, grand: true }]
+          ? [{ id: `cub:${zone.id}`, kind: "cub" as const, name: CUB_BY_ZONE.get(zone.id)!.name, from: `${zone.boss.name} · 1 in ${CUB_ODDS} duels won`, ref: zone.id, grand: true }]
           : []),
-        { id: `gear:${legendary.id}`, kind: "gear", name: legendary.name, from: `${zone.boss.name}'s hoard (always the first time)`, ref: legendary.id, grand: true },
-        ...line.map((r): LogSlot => ({ id: `gear:${r.id}`, kind: "gear", name: r.name, from: `${zone.name}'s creatures, or the Forge`, ref: r.id })),
+        { id: `gear:${legendary.id}`, kind: "gear", name: legendary.name, from: `${zone.boss.name} · first duel won`, ref: legendary.id, grand: true },
+        ...line.map((r): LogSlot => ({ id: `gear:${r.id}`, kind: "gear", name: r.name, from: `${zone.name} · or the Forge`, ref: r.id })),
       ],
     };
   });
@@ -89,7 +89,7 @@ function buildPages(): LogPage[] {
     id: "pets",
     title: "Spirit Pets",
     group: "crafts",
-    slots: SPIRIT_PETS.map((p) => ({ id: `pet:${p.id}`, kind: "pet", name: p.name, from: `Now and then while you work ${SKILL_DEFS[p.skill].name}`, ref: p.id })),
+    slots: SPIRIT_PETS.map((p) => ({ id: `pet:${p.id}`, kind: "pet", name: p.name, from: `${SKILL_DEFS[p.skill].name} · rarely`, ref: p.id })),
   });
   pages.push({
     id: "garb",
@@ -109,7 +109,7 @@ function buildPages(): LogPage[] {
       id: `joint:${id}`,
       kind: "joint",
       name: d.keepsake.name,
-      from: `Ten hours beside {companion} at ${SKILL_DEFS[d.craft].name}`,
+      from: `10 h with {companion} · ${SKILL_DEFS[d.craft].name}`,
       ref: id,
     })),
   });
@@ -123,7 +123,7 @@ function buildPages(): LogPage[] {
       id: `treasure:${t.id}`,
       kind: "treasure",
       name: t.name,
-      from: `A casket at the end of a ${TIER_NAME[t.tier]} trail`,
+      from: `${TIER_NAME[t.tier]} trail · casket`,
       ref: t.id,
       grand: t.tier === "gold",
     })),

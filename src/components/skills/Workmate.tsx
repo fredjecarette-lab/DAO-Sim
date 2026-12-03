@@ -89,7 +89,7 @@ export const WorkmateButton: React.FC<{ game: GameState; skill: IdleSkillId; onP
         open={open}
         onClose={() => setOpen(false)}
         title="Beside you"
-        subtitle={`${PCT(WORK_TUNING.favouredXp)} at their own craft · ${PCT(WORK_TUNING.otherXp)} at any other`}
+        subtitle={`${PCT(WORK_TUNING.favouredXp)} XP at their craft · ${PCT(WORK_TUNING.otherXp)} at others`}
         leading={<Seal glyph="伴" tone="gold" size={34} />}
       >
         <div className="space-y-3 pb-2">
@@ -106,7 +106,7 @@ export const WorkmateButton: React.FC<{ game: GameState; skill: IdleSkillId; onP
           )}
           {lovers.length > 0 && (
             <div className="space-y-1.5">
-              <div className="px-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-gold">{SKILL_DEFS[skill].name} is theirs</div>
+              <div className="px-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-gold">Their craft</div>
               {lovers.map((c) => (
                 <Row key={c.id} game={game} c={c} skill={skill} active={c.id === getWork(game).mate} onPick={() => pick(c.id)} />
               ))}
@@ -120,10 +120,22 @@ export const WorkmateButton: React.FC<{ game: GameState; skill: IdleSkillId; onP
               ))}
             </div>
           )}
-          <p className="px-0.5 text-[11.5px] leading-snug text-ink-3">
-            At their own craft the hours add up: a scene at {WORK_TUNING.scenesAt[0]} h and {WORK_TUNING.scenesAt[1]} h, then something you make together
-            ({PCT(WORK_TUNING.keepsakeXp)} XP there for good).
-          </p>
+          <div className="flex items-center justify-center gap-2 px-0.5 text-[11px] text-ink-3" aria-label="Hours shared at their craft">
+            <span className="flex items-center gap-1">
+              <Seal glyph="景" tone="muted" size={18} />
+              {WORK_TUNING.scenesAt[0]} h
+            </span>
+            <span className="h-px w-4 bg-ink/20" />
+            <span className="flex items-center gap-1">
+              <Seal glyph="景" tone="muted" size={18} />
+              {WORK_TUNING.scenesAt[1]} h
+            </span>
+            <span className="h-px w-4 bg-ink/20" />
+            <span className="flex items-center gap-1">
+              <Seal glyph="礼" tone="gold" size={18} />
+              {PCT(WORK_TUNING.keepsakeXp)} XP
+            </span>
+          </div>
         </div>
       </Sheet>
     </>

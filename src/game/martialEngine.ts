@@ -22,6 +22,8 @@ import { gazetteerHuntXp, gazetteerSpoils } from "./gazetteerPerks";
 import { stanceArtTotals } from "../data/martial/stanceArts";
 import type { Companion } from "../types/game";
 import { TROPHIES, TROPHY_DUPLICATE_KILLS, trophyChance } from "../data/collection";
+import { GUARDIAN_MARKS, marksFor } from "../data/martial/guardianMarks";
+import { GUARDIAN_MARK_FALLBACK, GUARDIAN_MARK_LINES } from "../data/companions/guardianMarkLines";
 import { getCollection, recordFinds } from "./collectionLog";
 
 // ----------------------------------------------------------------------------- state
@@ -350,6 +352,14 @@ export function huntProfile(state: GameState, rates = calculateEconomyRates(stat
     if (!xp && !spoils) return;
     const cur = zoneBonus[zi] ?? { dmg: 0, spoils: 0 };
     zoneBonus[zi] = { dmg: cur.dmg, spoils: cur.spoils + spoils, xp };
+  });
+  // Guardian marks (data/martial/guardianMarks.ts): felled often enough, a guardian's ground fears you.
+  const kills0 = getMartial(state).kills;
+  ZONES.forEach((z, zi) => {
+    const marks = marksFor(kills0[z.boss.id] ?? 0);
+    if (!marks.length) return;
+    const cur = zoneBonus[zi] ?? { dmg: 0, spoils: 0 };
+    zoneBonus[zi] = { ...cur, dmg: cur.dmg + marks.reduce((s, m) => s + m.dmg, 0), spoils: cur.spoils + marks.reduce((s, m) => s + m.spoils, 0) };
   });
   // Timed dishes, pills and talismans that sharpen you for the hunt.
   const life = collectLifeBonuses(state);
@@ -784,6 +794,32 @@ export function recordBossVictory(state: GameState, duelId: string): GameState {
     log: first
       ? logLine(state, zoneIndexOf(zoneId) >= ZONES.length - 1 ? `${zone.boss.name} has fallen. There is no land beyond ${zone.name}: only what you write next.` : `${zone.boss.name} has fallen. The way beyond ${zone.name} lies open.`)
       : state.log,
+  };
+}
+
+/** Fills {key} with a name, lowering its leading “The” mid-sentence (“we met the Unburied Marshal”). */
+function placeName(text: string, key: string, name: string): string {
+  return text.replace(new RegExp(`\\{${key}\\}`, "g"), (_m, at: number) => {
+    const before = text.slice(0, at).trimEnd();
+    const starts = before === "" || /[.!?“…]$/.test(before);
+    return starts ? name : name.replace(/^The /, "the ");
+  });
+}
+
+/** The mark the next win over this guardian earns (its 25th, 100th or 500th fall), with the companion's memory of it. */
+export function guardianMarkOnWin(state: GameState, zoneId: string): { index: number; mark: (typeof GUARDIAN_MARKS)[number]; companionId?: string; line?: string } | null {
+  const zone = ZONES[zoneIndexOf(zoneId)];
+  if (!zone) return null;
+  const falls = (getMartial(state).kills[zone.boss.id] ?? 0) + 1;
+  const index = GUARDIAN_MARKS.findIndex((m) => m.at === falls);
+  if (index < 0) return null;
+  const comp = huntCompanion(state);
+  const raw = comp ? (GUARDIAN_MARK_LINES[comp.id] ?? GUARDIAN_MARK_FALLBACK)[index] : undefined;
+  return {
+    index,
+    mark: GUARDIAN_MARKS[index],
+    companionId: comp?.id,
+    line: raw ? placeName(placeName(raw, "guardian", zone.boss.name), "region", zone.name) : undefined,
   };
 }
 

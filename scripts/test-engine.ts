@@ -4,6 +4,9 @@ import { spawnSync } from "node:child_process";
 //
 //   npm test        (or: npx tsx scripts/test-engine.ts)
 
+import { guardianMarkOnWin } from "../src/game/martialEngine";
+import { totalLevelMilestonesReached } from "../src/data/skills/totalLevel";
+import { SKILL_ORDER } from "../src/data/skills/skillDefs";
 import { LOG_SLOTS, TROPHIES } from "../src/data/collection";
 import { collectionProgress, markFindsShown, recordFinds, syncCollection, unshownFinds } from "../src/game/collectionLog";
 import { formatNum } from "../src/utils/formatNum";
@@ -524,6 +527,27 @@ test("the Collection Log: keepsakes from the hunt, gear from the bag, ranks and 
   assert.equal(collectionProgress(ten).rank?.at, 10);
   assert.ok(collectLifeBonuses(ten).skillXp - collectLifeBonuses(base).skillXp > 0.009, "the collector's rank gave no skill XP");
   assert.equal(normalizeState(JSON.parse(JSON.stringify(ten))).collection?.got[LOG_SLOTS[0].id], 1, "the log was lost on load");
+});
+
+test("guardian marks, cubs and total level milestones", () => {
+  const base = normalizeState(JSON.parse(JSON.stringify(defaultState())));
+  const z0 = ZONES[0];
+  const withKills = (n: number) => ({ ...base, martial: { ...getMartial(base), kills: { [z0.boss.id]: n } } }) as typeof base;
+  // The 25th fall earns Mark I: the win before shows it coming, and the ground's creatures take more damage after.
+  assert.equal(guardianMarkOnWin(withKills(23), z0.id), null);
+  const mark = guardianMarkOnWin(withKills(24), z0.id);
+  assert.equal(mark?.mark.roman, "I");
+  assert.ok(!mark?.line || !/\{(guardian|region)\}/.test(mark.line), "the memory line kept a placeholder");
+  assert.ok((huntProfile(withKills(25)).zoneBonus[0]?.dmg ?? 0) >= 0.04, "Mark I gave no damage on its ground");
+  assert.ok((huntProfile(withKills(500)).zoneBonus[0]?.spoils ?? 0) >= 0.2, "three marks should give +20% spoils");
+  // A cub follows you: hunting attack, and a slot in the log.
+  const cub = recordFinds(base, [`cub:${z0.id}`], Date.now()).state;
+  assert.ok(collectLifeBonuses(cub).huntAttack - collectLifeBonuses(base).huntAttack > 0.009, "a cub gave no hunting attack");
+  assert.ok(LOG_SLOTS.some((s) => s.id === `cub:${z0.id}`), "the cub has no log slot");
+  // Total level 200: the first title, +1% Qi and skill XP.
+  const skilled = { ...base, skillXp: Object.fromEntries(SKILL_ORDER.map((k) => [k, XP_TABLE[11]])) } as typeof base;
+  assert.ok(totalLevelMilestonesReached(SKILL_ORDER.length * 11).length >= 1);
+  assert.ok(collectLifeBonuses(skilled).skillXp - collectLifeBonuses(base).skillXp > 0.009, "total level 200 gave no skill XP");
 });
 
 test("stances: Might and Vitality carry over from older saves, and a stance steers the XP", () => {

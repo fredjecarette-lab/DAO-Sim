@@ -10,6 +10,7 @@ import { SPIRIT_PETS } from "../../data/skills/milestones";
 import { artFor } from "../../data/artRegistry";
 import { LOG_PAGES, LOG_RANKS, LOG_SLOT_BY_ID, TROPHIES, type LogPage, type LogSlot } from "../../data/collection";
 import { GEAR_LINE_RECIPES, LEGENDARY_RECIPES } from "../../data/martial/gearLines";
+import { CUB_BY_ZONE } from "../../data/martial/guardianMarks";
 import { findMonster } from "../../game/martialEngine";
 import { collectionProgress, getCollection, logCount, markFindsShown, markPageSeen, pageProgress, unshownFinds, type CollectionFind } from "../../game/collectionLog";
 import { personalize } from "../../game/playerName";
@@ -24,6 +25,7 @@ const PCT = (n: number) => `${Math.round(n * 100)}%`;
 /** The words that go with a slot: a keepsake's line, a pet's, a garb's, an artifact's lore. */
 function slotLine(slot: LogSlot): string | undefined {
   if (slot.kind === "trophy") return TROPHIES[slot.ref]?.line;
+  if (slot.kind === "cub") return CUB_BY_ZONE.get(slot.ref)?.desc;
   if (slot.kind === "pet") return SPIRIT_PETS.find((p) => p.id === slot.ref)?.desc;
   if (slot.kind === "outfit") return OUTFIT_BY_SKILL.get(slot.ref.split(":")[0] as never)?.flavour;
   return RECIPES.get(slot.ref)?.desc;
@@ -49,6 +51,19 @@ export const LogSlotArt: React.FC<{ slot: LogSlot; found: boolean; size?: number
           <img src={src} alt="" draggable={false} className={cx("h-full w-full", own ? "object-contain p-1" : "object-cover", !found && "opacity-25 grayscale")} />
         ) : (
           <Seal glyph="珍" tone={found ? "gold" : "muted"} size={Math.round(size * 0.55)} />
+        )}
+      </span>
+    );
+  }
+  if (slot.kind === "cub") {
+    // A guardian's cub: its painting (cubs/<zoneId>) once Gemini paints it, else its seal.
+    const art = artFor("cubs", slot.ref, small);
+    return (
+      <span className={cx("log-trophy relative grid place-items-center overflow-hidden rounded-full", found ? "log-found log-grand" : "log-empty")} style={{ width: size, height: size }}>
+        {art ? (
+          <img src={art} alt="" draggable={false} className={cx("h-full w-full object-contain p-1", !found && "opacity-25 grayscale")} />
+        ) : (
+          <Seal glyph={CUB_BY_ZONE.get(slot.ref)?.glyph ?? "獸"} tone={found ? "gold" : "muted"} size={Math.round(size * 0.55)} />
         )}
       </span>
     );

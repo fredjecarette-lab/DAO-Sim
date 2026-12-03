@@ -1,5 +1,6 @@
 import { SecretRealms, type ExpeditionActions } from "./world/SecretRealms";
 import { rollGroveSpoils } from "../game/groveSpoils";
+import { guardianMarkOnWin } from "../game/martialEngine";
 import { combatLevel } from "../game/martialEngine";
 import { campaignCallBeat, campaignCalled } from "../game/campaignGate";
 import { formatNum } from "../utils/formatNum";
@@ -418,6 +419,12 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                 combatStyle={getMartial(gameState).style}
                 combat={activeCombat}
                 spoils={activeCombat.outcome === "victory" && activeCombat.mode === "grove" ? rollGroveSpoils(gameState, activeCombat) : null}
+                guardianMark={
+                  activeCombat.outcome === "victory" && activeCombat.targetId.startsWith("zoneboss_")
+                    ? guardianMarkOnWin(gameState, activeCombat.targetId.slice("zoneboss_".length))
+                    : null
+                }
+                companions={companions}
                 patrol={Boolean(activeTarget && conqueredRealms.includes(activeTarget.id))}
                 stance={
                   activeTarget

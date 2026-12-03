@@ -2,6 +2,7 @@
 // the hunt running in your activity slot, then the fourteen zones with their creatures.
 
 import { TROPHIES } from "../../data/collection";
+import { GUARDIAN_MARKS, marksFor, nextMark } from "../../data/martial/guardianMarks";
 import { CollectionLogRow } from "../collection/CollectionLog";
 import { scrollToWork } from "../../utils/scrollToWork";
 import { dishHeal } from "../../game/combatMath";
@@ -604,7 +605,7 @@ const MonsterRow: React.FC<{
           <span className="block text-[11.5px] tabular-nums text-ink-3">
             {unlocked
               ? isBoss
-                ? `Lv ${ms.level} · duel · rec. Combat Lv ${ms.level}`
+                ? `Lv ${ms.level} · duel · rec. Combat Lv ${ms.level}${kills ? ` · ${n(kills)} felled` : ""}`
                 : `Lv ${ms.level} · HP ${n(ms.hp)} · ATK ${n(ms.atk)}${kills ? ` · ${n(kills)} slain` : ""}${fp.xpFade < 1 ? ` · outgrown, XP ${Math.round(fp.xpFade * 100)}%` : ""}`
               : lockText}
           </span>
@@ -620,6 +621,38 @@ const MonsterRow: React.FC<{
         {hunting && <span className="shrink-0 rounded-full bg-vermilion px-2 py-0.5 text-[11px] font-bold text-white">Hunting</span>}
       </button>
     </li>
+  );
+};
+
+/** A guardian's three marks (25, 100, 500 falls), lit as you earn them, and what they give on its ground. */
+const GuardianMarks: React.FC<{ kills: number }> = ({ kills }) => {
+  const got = marksFor(kills);
+  const next = nextMark(kills);
+  return (
+    <div className="rounded-md border border-gold/30 px-2.5 py-2">
+      <div className="flex items-center gap-2">
+        {GUARDIAN_MARKS.map((mk) => (
+          <span
+            key={mk.at}
+            className={cx(
+              "grid h-8 w-8 shrink-0 place-items-center rounded-full font-heading text-[12px] font-bold",
+              kills >= mk.at ? "bg-[linear-gradient(160deg,var(--gold-2),var(--gold))] text-[#2a1d08]" : "border border-dashed border-ink-2/30 text-ink-3"
+            )}
+          >
+            {mk.roman}
+          </span>
+        ))}
+        <span className="min-w-0 flex-1 text-right text-[11.5px] leading-snug tabular-nums text-ink-3">
+          {n(kills)} felled
+          {next ? ` · Mark ${next.roman} at ${next.at}` : ""}
+          {got.length > 0 && (
+            <span className="block font-semibold text-jade">
+              +{Math.round(got.reduce((s2, x) => s2 + x.dmg, 0) * 100)}% damage · +{Math.round(got.reduce((s2, x) => s2 + x.spoils, 0) * 100)}% spoils here
+            </span>
+          )}
+        </span>
+      </div>
+    </div>
   );
 };
 
@@ -719,6 +752,7 @@ const MonsterSheet: React.FC<{
               its gear; the first victory always yields its legendary artifact.
             </p>
           )}
+          {isBoss && <GuardianMarks kills={kills} />}
           <div className="flex flex-wrap gap-1.5 text-[12px]">
             {mon.weak && <span className="rounded-full bg-jade/12 px-2 py-0.5 font-semibold text-jade">Weak to {STYLE_META[mon.weak].name}</span>}
             {mon.resist && <span className="rounded-full bg-vermilion/10 px-2 py-0.5 font-semibold text-vermilion">Resists {STYLE_META[mon.resist].name}</span>}

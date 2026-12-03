@@ -10,7 +10,9 @@ import { patronageEffects } from "../../game/patronage";
 import { bondLadderEffects } from "../../game/bondLadder";
 import type { BuffEffects } from "../../types/skills";
 import { BLESSINGS, getMeditationSpot } from "./inner";
-import { collectionRankEffects } from "../../game/collectionLog";
+import { collectionRankEffects, cubEffects } from "../../game/collectionLog";
+import { totalLevelMilestonesReached } from "./totalLevel";
+import { SKILL_ORDER } from "./skillDefs";
 import { DAO_SEALS, SEAL_SET_REWARDS, SEAL_SKILL_BONUS, SPIRIT_PETS } from "./milestones";
 import { SKILL_DEFS } from "./skillDefs";
 import { getTool } from "./tools";
@@ -95,6 +97,7 @@ export function collectLifeBonuses(state: GameState, now = Date.now(), trace?: B
   ls.pets.forEach((id) => put("Spirit pets", SPIRIT_PETS.find((p) => p.id === id)?.effects));
   // The Collection Log: each collector's rank keeps a small bonus.
   collectionRankEffects(state).forEach((e) => put("Collection Log", e));
+  put("Guardian cubs", cubEffects(state));
   let seals = 0;
   (Object.keys(SKILL_DEFS) as IdleSkillId[]).forEach((s) => {
     if (skillLevelOf(state, s) >= T.maxLevel) {
@@ -103,6 +106,8 @@ export function collectLifeBonuses(state: GameState, now = Date.now(), trace?: B
     }
   });
   SEAL_SET_REWARDS.filter((r) => seals >= r.count).forEach((r) => put("Dao Seal set", r.effects));
+  // Total level milestones (data/skills/totalLevel.ts).
+  totalLevelMilestonesReached(SKILL_ORDER.reduce((sum, s) => sum + skillLevelOf(state, s), 0)).forEach((m) => put("Total level", m.effects));
 
   const med = skillLevelOf(state, "meditation");
   out.qiMult += (med - 1) * T.meditationQiPerLevel;

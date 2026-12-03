@@ -17,6 +17,7 @@ import { CUB_BY_ZONE, CUB_ODDS } from "../martial/guardianMarks";
 import { SKILL_DEFS } from "../skills/skillDefs";
 import { OUTFITS, OUTFIT_PIECES, outfitArtId } from "../skills/outfits";
 import { WORK_TOGETHER } from "../companions/workTogether";
+import { TRAIL_TREASURES } from "../trails/riddles";
 
 export type { TrophyDef } from "./types";
 
@@ -30,7 +31,7 @@ export const trophyChance = (rank: number) => 1 / (rank >= 10 ? TROPHY_ODDS.guar
 /** A keepsake you already have goes to the Treasure Pavilion: this many of the creature's kills' worth of stones. */
 export const TROPHY_DUPLICATE_KILLS = 60;
 
-export type LogSlotKind = "trophy" | "cub" | "gear" | "pet" | "outfit" | "joint";
+export type LogSlotKind = "trophy" | "cub" | "gear" | "pet" | "outfit" | "joint" | "treasure";
 
 export interface LogSlot {
   /** "trophy:<monsterId>", "cub:<zoneId>", "gear:<recipeId>", "pet:<petId>", "outfit:<skill>_<piece>". */
@@ -54,7 +55,7 @@ export interface LogPage {
   slots: LogSlot[];
 }
 
-export const LOG_SLOT_PREFIX: Record<LogSlotKind, string> = { trophy: "trophy:", cub: "cub:", gear: "gear:", pet: "pet:", outfit: "outfit:", joint: "joint:" };
+export const LOG_SLOT_PREFIX: Record<LogSlotKind, string> = { trophy: "trophy:", cub: "cub:", gear: "gear:", pet: "pet:", outfit: "outfit:", joint: "joint:", treasure: "treasure:" };
 
 function buildPages(): LogPage[] {
   const pages: LogPage[] = ZONES.map((zone, zi) => {
@@ -110,6 +111,21 @@ function buildPages(): LogPage[] {
       name: d.keepsake.name,
       from: `Ten hours beside {companion} at ${SKILL_DEFS[d.craft].name}`,
       ref: id,
+    })),
+  });
+  // The old wanderer's treasures, from the caskets at the end of treasure trails (game/trails.ts).
+  const TIER_NAME = { bamboo: "Bamboo", jade: "Jade", gold: "Gold-Sealed" } as const;
+  pages.push({
+    id: "trails",
+    title: "Treasure Trails",
+    group: "crafts",
+    slots: TRAIL_TREASURES.map((t): LogSlot => ({
+      id: `treasure:${t.id}`,
+      kind: "treasure",
+      name: t.name,
+      from: `A casket at the end of a ${TIER_NAME[t.tier]} trail`,
+      ref: t.id,
+      grand: t.tier === "gold",
     })),
   });
   return pages;

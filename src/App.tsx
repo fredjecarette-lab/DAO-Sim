@@ -116,6 +116,7 @@ import { useLevelUpAnnouncement, useMasteryCard } from "./components/skills/Leve
 import { MasteryCard } from "./components/skills/MasteryCard";
 import { OutfitFindCard, useOutfitFind } from "./components/skills/Outfits";
 import { CollectionLogHost } from "./components/collection/CollectionLog";
+import { TrailsHost } from "./components/trails/Trails";
 import { TotalLevelCard } from "./components/skills/TotalLevelCard";
 import { grantPetition } from "./game/petitions";
 import { claimableLooks, freshLooks, useWardrobeAnnouncement } from "./components/character/useWardrobeNews";
@@ -4626,6 +4627,7 @@ export default function App() {
       <OutfitFindCard game={game} find={game.tutorial?.status !== "active" && !masteryNews ? outfitFind : null} onClose={closeOutfitFind} />
       <TotalLevelCard game={game} setGame={setGame} hold={game.tutorial?.status === "active" || Boolean(masteryNews) || Boolean(outfitFind) || Boolean(game.activeCombat)} />
       <CollectionLogHost game={game} setGame={setGame} hold={game.tutorial?.status === "active" || Boolean(masteryNews) || Boolean(outfitFind) || Boolean(game.activeCombat)} />
+      <TrailsHost game={game} setGame={setGame} onJump={handleActionJump} hold={game.tutorial?.status === "active" || Boolean(masteryNews) || Boolean(outfitFind) || Boolean(game.activeCombat)} />
       <MasteryCard
         news={game.tutorial?.status !== "active" ? masteryNews : null}
         onClose={closeMasteryNews}

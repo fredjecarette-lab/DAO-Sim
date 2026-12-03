@@ -1,8 +1,10 @@
+import { regionIndexOf } from "../data/regions";
 import { masteryTotals } from "../data/skills/mastery";
 // Phase 7: Life Skills & Inner Arts — pure game logic.
 // Every function takes a GameState and returns a new one (no React, no side effects
 // except Math.random). Called from the 1-second tick, offline catch-up, and action hooks.
 
+import { rollSlipForGathering, stepTrail } from "./trails";
 import { dishHeal } from "./combatMath";
 import { REALMS, PILLS, calculateEconomyRates } from "../data/gameData";
 import { findMonster, stepHunt } from "./martialEngine";
@@ -427,6 +429,8 @@ export function stepLifeSkills(prev: GameState, elapsedMs: number, now = Date.no
         };
         // Once per region, something happens while you gather there (game/gatheringLore.ts).
         state = rollGatheringMoment(state, node, cycles);
+        // Now and then a sealed slip for a treasure trail (game/trails.ts).
+        state = rollSlipForGathering(state, regionIndexOf(node), cycles, actionMs, now);
       }
       state = { ...state, activeTask: state.activeTask ? { ...state.activeTask, progressMs: Math.max(0, rem) } : null };
     } else {
@@ -458,6 +462,8 @@ export function stepLifeSkills(prev: GameState, elapsedMs: number, now = Date.no
 
   // 2b) The companion working beside you: hours together, bond and their scenes (game/workTogether.ts).
   state = stepWorkTogether(state, elapsedMs, now);
+  // A treasure trail: time at the riddle's place finds the next one (game/trails.ts).
+  state = stepTrail(state, elapsedMs, now);
 
   // 3) Meditation: always running while you cultivate.
   const secs = elapsedMs / 1000;

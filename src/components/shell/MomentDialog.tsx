@@ -15,6 +15,9 @@ import { personalize } from "../../game/playerName";
 import { DaoImg } from "../DaoImg";
 import { Button, ItemIcon, Seal } from "../ui";
 import { WORK_TUNING, workDef } from "../../game/workTogether";
+import { TRAIL_TIER, TRAIL_TUNING, getTrails, trailLines } from "../../game/trails";
+import { TRAIL_TREASURES } from "../../data/trails/riddles";
+import { formatNum } from "../../utils/formatNum";
 import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import { STATION_BUILDING } from "../../data/timedActions";
 import { regionIndexOf } from "../../data/regions";
@@ -84,6 +87,7 @@ export const MomentDialog: React.FC<{ game: GameState; open: boolean; onClose: (
     );
   }
 
+  if (p.kind === "trail") return <CasketScene game={game} open={open} onClose={onClose} />;
   if (p.kind === "work") return <WorkScene game={game} open={open} onClose={onClose} companionId={p.companionId} index={p.index} />;
 
   const m = GATHERING_MOMENTS[p.region];
@@ -214,6 +218,73 @@ const WorkScene: React.FC<{ game: GameState; open: boolean; onClose: () => void;
         +{WORK_TUNING.sceneBond} {bond}
         {keepsake ? ` · +${Math.round(WORK_TUNING.keepsakeXp * 100)}% ${SKILL_DEFS[def.craft].name} XP for good` : ""}
       </p>
+    </ParchmentDialog>
+  );
+};
+
+/** The end of a treasure trail: the casket, with whoever read the slip with you, and what was inside. */
+const CasketScene: React.FC<{ game: GameState; open: boolean; onClose: () => void }> = ({ game, open, onClose }) => {
+  const c = getTrails(game).casket;
+  if (!c) return null;
+  const def = TRAIL_TIER[c.tier];
+  const comp = c.companionId ? game.companions.find((x) => x.id === c.companionId) : undefined;
+  const words = trailLines(comp?.id);
+  const treasure = c.treasure ? TRAIL_TREASURES.find((t) => t.id === c.treasure) : undefined;
+  const backdrop = artFor("zones", c.zone ?? ZONES[def.zones[0]].id);
+  const figure = comp ? artFor("figures/companions", comp.id) : undefined;
+  const art = treasure ? artFor("treasures", treasure.id) : undefined;
+  const hero = backdrop ? (
+    <div className="relative h-[38dvh] overflow-hidden">
+      <img src={backdrop} alt="" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(250,246,236,0.05),rgba(250,246,236,0.15)_55%,var(--paper-2))]" />
+      {figure && <img src={figure} alt={comp?.name ?? ""} decoding="async" className="absolute bottom-0 left-[8%] h-[96%] w-auto object-contain object-bottom drop-shadow-[0_4px_10px_rgba(20,16,10,0.35)]" />}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[var(--paper-2)] to-transparent" />
+    </div>
+  ) : undefined;
+  const items = Object.entries(c.items).filter(([, n]) => (n ?? 0) > 0);
+  return (
+    <ParchmentDialog
+      hero={hero}
+      open={open}
+      onClose={onClose}
+      fullscreen
+      z={56}
+      closeLabel="Go on"
+      title="The casket"
+      subtitle={`${def.name}${comp ? ` · with ${comp.name}` : ""}`}
+      leading={<Seal glyph={def.glyph} tone="gold" size={40} stamp="moment" />}
+      footer={
+        <Button variant="gold" block fx="shimmer" onClick={onClose}>
+          Go on
+        </Button>
+      }
+    >
+      {words?.finish ? (
+        <p className="text-[13.5px] leading-relaxed text-ink">{personalize(words.finish)}</p>
+      ) : (
+        <p className="text-[13.5px] leading-relaxed text-ink">The last riddle gives up its secret: a small lacquered casket, its seal still warm, as if someone set it down a moment ago.</p>
+      )}
+      {treasure && (
+        <div className="mt-3 flex items-center gap-3 rounded-md border border-gold/50 bg-gold/5 p-2.5">
+          <span className="grid h-14 w-14 shrink-0 place-items-center">
+            {art ? <img src={art} alt="" className="h-full w-full object-contain" /> : <Seal glyph={treasure.glyph} tone="gold" size={44} />}
+          </span>
+          <div className="min-w-0">
+            <div className="text-[14px] font-bold text-ink">{treasure.name}</div>
+            <p className="text-[12.5px] italic leading-snug text-ink-2">{treasure.line}</p>
+            {c.again && <p className="text-[11.5px] text-ink-3">Already in your cabinet: twice the stones instead.</p>}
+          </div>
+        </div>
+      )}
+      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-[color:var(--hairline)] pt-2 text-[12px] font-semibold text-jade">
+        <span>+{formatNum(c.stones)} Stones</span>
+        {items.map(([k, n]) => (
+          <span key={k} className="inline-flex items-center gap-1">
+            <ItemIcon kind="resource" itemKey={k} size={18} rarity={null} />+{n} {RESOURCES[k as keyof typeof RESOURCES]?.name ?? k}
+          </span>
+        ))}
+        {comp && <span>+{TRAIL_TUNING.bond} {comp.gender === "male" ? "Brotherhood" : "Affection"}</span>}
+      </div>
     </ParchmentDialog>
   );
 };

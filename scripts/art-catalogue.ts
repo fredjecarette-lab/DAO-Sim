@@ -5,6 +5,7 @@
 //   npx tsx scripts/art-catalogue.ts            prints coverage per category
 //   npx tsx scripts/art-catalogue.ts --missing  also lists the missing ids
 
+import { TRAIL_TREASURES } from "../src/data/trails/riddles";
 import { WORK_TOGETHER } from "../src/data/companions/workTogether";
 import { OUTFITS, OUTFIT_PIECES, outfitArtId } from "../src/data/skills/outfits";
 import { TROPHIES } from "../src/data/collection";
@@ -118,6 +119,8 @@ export function buildCatalogue(): Record<string, string[]> {
     trophies: Object.keys(TROPHIES),
     // Made together (data/companions/workTogether*.ts): the keepsake you make with each companion, a cut-out.
     keepsakes: Object.keys(WORK_TOGETHER),
+    // Treasure trails' casket treasures (data/trails/riddles.ts): one cut-out each.
+    treasures: TRAIL_TREASURES.map((t) => t.id),
     "gear/slot": uniq(FORGE_RECIPES.map((r) => r.slot)),
     "gear/type": WEAPON_TYPES,
     "gear/recipe": uniq(FORGE_RECIPES.map((r) => r.id)),

@@ -1254,7 +1254,9 @@ export type PendingMoment =
   | { kind: "masterwork"; gearUid: string }
   | { kind: "hall"; buildingId: string }
   /** Hours worked side by side at a companion's favoured craft (game/workTogether.ts): scene 0 or 1. */
-  | { kind: "work"; companionId: string; index: number };
+  | { kind: "work"; companionId: string; index: number }
+  /** A treasure trail's casket, opened (game/trails.ts: the casket is in GameState.trails). */
+  | { kind: "trail" };
 
 export interface GameState {
   realmIndex: number;
@@ -1339,6 +1341,8 @@ export interface GameState {
   gatherMomentsSeen?: number[];
   /** A moment waiting to be shown (game/gatheringLore.ts, data/masterworks.ts). */
   pendingMoment?: PendingMoment;
+  /** Treasure trails: sealed slips held, the trail being followed, caskets opened (game/trails.ts). Optional: older saves. */
+  trails?: import("../game/trails").TrailState;
   inventoryGear: GearInstance[];
   protagonistGear: Partial<Record<EquipPos, string>>;
   companionGear: Record<string, Partial<Record<EquipSlot, string>>>;

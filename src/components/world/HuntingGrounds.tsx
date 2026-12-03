@@ -1,6 +1,7 @@
 // World › Hunt: the hunting grounds (Martial Path). Your hunting stats, style and food on top,
 // the hunt running in your activity slot, then the fourteen zones with their creatures.
 
+import { TrailsRow } from "../trails/Trails";
 import { TROPHIES } from "../../data/collection";
 import { GUARDIAN_MARKS, marksFor, nextMark } from "../../data/martial/guardianMarks";
 import { CollectionLogRow } from "../collection/CollectionLog";
@@ -323,6 +324,7 @@ export const HuntingGrounds: React.FC<{
           </div>
         )}
         <CollectionLogRow game={game} className="mt-2.5" />
+        <TrailsRow game={game} className="mt-2" />
       </Panel>
 
       {/* ------------------------------------------------ the hunt in progress */}

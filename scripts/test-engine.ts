@@ -51,6 +51,7 @@ import { outgrownXpMult } from "../src/data/skills/xp";
 import { huntXpFade } from "../src/game/martialEngine";
 import { hunter } from "./simProfiles";
 import { unlocksFor } from "../src/data/skills/unlocks";
+import { armsLadder } from "../src/game/armsLadder";
 import { xpRate } from "../src/game/xpTracker";
 import { unlocksBetween } from "../src/data/skills/unlocks";
 import { grantLanterns, lightLantern } from "../src/game/lanterns";
@@ -381,6 +382,25 @@ test("Might and Vitality open stance arts that count on the hunt", () => {
   assert.ok(high.critMult > low.critMult && high.crit > low.crit, "Might's arts did not sharpen critical blows");
   assert.ok(high.mendPerKill > low.mendPerKill, "Vitality's arts did not mend between fights");
   assert.ok(unlocksFor("might").size >= 8 && unlocksFor("vitality").size >= 8, "the stance skills open nothing on their record");
+});
+
+test("the Ladder of Arms reads your tier, the next one and what each asks", () => {
+  const base = normalizeState(JSON.parse(JSON.stringify(defaultState())));
+  const l0 = armsLadder(base);
+  assert.equal(l0.tiers.length, 14);
+  assert.ok(l0.tiers.every((t) => t.pieces.length === 11), "a tier is one weapon of your style and ten other pieces");
+  assert.equal(l0.yours, 0);
+  assert.equal(l0.reach, 1, "a fresh fighter reaches the first tier");
+  assert.ok(l0.tiers[13].set.defense > l0.tiers[0].set.defense * 5, "the top tier is not much stronger than the first");
+  // Wear three pieces of the third line: that is your tier.
+  const recs = l0.tiers[2].pieces.filter((r) => r.slot !== "weapon").slice(0, 3);
+  const gear = recs.map((r) => createGearInstance(r, "Common"));
+  const worn = { ...base, inventoryGear: [...base.inventoryGear, ...gear], protagonistGear: Object.fromEntries(gear.map((g) => [g.slot, g.uid])) } as typeof base;
+  const l = armsLadder(worn);
+  assert.equal(l.yours, 3);
+  assert.equal(l.next, 4);
+  assert.equal(l.tiers[2].owned.size, 3);
+  assert.equal(l.tiers[2].worn, 3);
 });
 
 test("the XP tracker reads the work under way, and level-ups know what they open", () => {

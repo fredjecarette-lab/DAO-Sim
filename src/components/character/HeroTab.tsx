@@ -14,6 +14,7 @@ import { gearScore } from "../../data/martial/autoEquip";
 import { canWear, getMartial } from "../../game/martialEngine";
 import { gearRequirement } from "../../game/combatMath";
 import { DaoImg } from "../DaoImg";
+import { ArmsLadderRow } from "../forge/ArmsLadder";
 import { Button, EmptyState, InkIcon, ItemIcon, Panel, ProgressBar, ScrollHeader, Stagger, StatTile, TickNumber, cx } from "../ui";
 import { gearStatLine, rarityColor, wornByMap } from "./gear";
 import { AboutScriptLink } from "../story/AboutScriptLink";
@@ -195,6 +196,8 @@ export const HeroTab: React.FC<HeroTabProps> = ({
             Auto-equip strongest for {STYLE_NAME[style]}
           </Button>
         )}
+        {/* Where your gear stands among the fourteen tiers (forge/ArmsLadder.tsx). */}
+        <ArmsLadderRow game={game} />
 
         {openSlot && (
           <div className="anim-unroll mt-3 border-t border-[color:var(--hairline)] pt-3">

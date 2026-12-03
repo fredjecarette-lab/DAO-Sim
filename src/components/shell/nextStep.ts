@@ -172,20 +172,8 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       action: { kind: "jump", tab: "cultivate", sub: "path" },
     });
   }
-  // Your one activity slot sitting empty (playtest save: nothing gathered, hunted or brewed at the time it was
-  // saved). It runs even while you are away, so an empty slot is the most time lost.
-  if (!game.activeTask && !game.cultivation?.seclusion && game.tutorial?.status !== "active") {
-    const best = (["mining", "logging", "foraging", "fishing", "hunting"] as const).reduce((a, b) => ((game.skillXp[b] ?? 0) > (game.skillXp[a] ?? 0) ? b : a));
-    out.push({
-      id: "idle_hands",
-      glyph: "閒",
-      tone: "jade",
-      title: "Your hands are idle",
-      sub: "Gather or hunt: it keeps going while you are away",
-      cta: "Go",
-      action: { kind: "jump", tab: "sect", sub: `gather:${best}` },
-    });
-  }
+  // (An empty activity slot used to suggest “Your hands are idle”: removed, playtest Dec 2026: “I know when I am
+  // doing something or don't want to”.)
   const visitors = game.companions.filter(
     (c) => getCompanionArrivalInfo(c, game.buildings, game.realmIndex, game.realmStatus, game.gateArrivals ?? {}).arrived
   ).length;

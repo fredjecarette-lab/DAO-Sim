@@ -492,7 +492,9 @@ const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfil
           </div>
           {/* The XP tracker for your style (game/xpTracker.ts): its pace here and when it levels. */}
           {styleRate && (
-            <div className="xp-pace mt-0.5 flex min-w-0 items-center gap-1.5 text-[11px] font-semibold tabular-nums text-jade">
+            <div className="xp-pace relative mt-0.5 flex min-w-0 items-center gap-1.5 text-[11px] font-semibold tabular-nums text-jade">
+              {/* XP drops for your style rise from its pace line as each kill teaches it. */}
+              <XpDrops skill={m.style} xp={game.skillXp[m.style] ?? 0} className="pointer-events-none absolute -top-1 right-0 z-[6] flex -translate-y-full flex-col items-end gap-0.5" />
               <span className="xp-pace-dot h-1.5 w-1.5 shrink-0 rounded-full bg-jade" aria-hidden="true" />
               <span className="truncate">
                 ≈ {formatNum(Math.round(styleRate.perHour))} {STYLE_META[m.style].name} XP/h
@@ -506,8 +508,6 @@ const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfil
         </Button>
       </div>
       <div ref={stageRef} className="relative">
-        {/* XP drops for your style as each kill teaches it. */}
-        <XpDrops skill={m.style} xp={game.skillXp[m.style] ?? 0} className="pointer-events-none absolute right-2 top-4 z-[30] flex flex-col items-end gap-0.5" />
         <HuntStage
           className="mt-2.5"
           monster={mon}

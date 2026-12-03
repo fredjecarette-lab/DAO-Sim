@@ -1,3 +1,4 @@
+import { XpDrops } from "./XpDrops";
 import { craftFailChance, craftSureLevel } from "../../game/skillsEngine";
 import { FAIL_RULES } from "../../data/skills/failure";
 import type { JobStation } from "../../data/timedActions";
@@ -40,17 +41,21 @@ export const SkillSeal: React.FC<{ skill: IdleSkillId; size?: number; muted?: bo
 
 /** Level + XP bar + XP to next level; with `rate` (the XP tracker, game/xpTracker.ts) a line under the bar: the pace
  *  of the work under way and when the next level comes. */
-export const SkillXpStrip: React.FC<{ xp: number; label?: string; className?: string; compact?: boolean; rate?: XpRate | null }> = ({
+export const SkillXpStrip: React.FC<{ xp: number; label?: string; className?: string; compact?: boolean; rate?: XpRate | null; skill?: IdleSkillId }> = ({
   xp,
   label,
   className,
   compact,
   rate,
+  skill,
 }) => {
   const p = levelProgress(xp);
   const max = p.level >= SKILL_TUNING.maxLevel;
   return (
-    <div className={className}>
+    <div className={cx("relative", className)}>
+      {/* XP drops rise from the end of the bar, where the experience lands (playtest: over the scene they were hard to
+          see). */}
+      {skill && <XpDrops skill={skill} xp={xp} className="pointer-events-none absolute -top-1 right-0 z-[6] flex -translate-y-full flex-col items-end gap-0.5" />}
       <div className={cx("flex items-baseline justify-between gap-2", compact ? "text-[11.5px]" : "text-[12px]")}>
         <span className="font-semibold text-ink">
           {label ? `${label} ` : ""}

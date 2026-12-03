@@ -1,15 +1,48 @@
-/* RosterGrid: the ring around a portrait with something waiting. Opacity and scale only (on the compositor),
-   slow, and it rests with the other loops when the screen is left alone (html[data-idle], utils/idleMotion.ts). */
-.roster-glow {
-  background: conic-gradient(from 0deg, rgba(232, 185, 84, 0.95), rgba(255, 236, 170, 0.6), rgba(214, 150, 46, 0.95), rgba(255, 236, 170, 0.6), rgba(232, 185, 84, 0.95));
-  box-shadow: 0 0 10px 2px rgba(232, 185, 84, 0.45);
-  animation: rosterGlow 3.2s ease-in-out infinite;
+/* RosterGrid: what marks a portrait with something waiting. A vermilion seal set on its corner like a chop mark,
+   stamped in once, then breathing slowly and sending out a faint ink ripple now and then; a thin gold inner line on
+   the frame; a soft light passing over the portrait every few seconds. Opacity and transforms only (compositor), and
+   it all rests with the other loops when the screen is left alone (html[data-idle], utils/idleMotion.ts). */
+.roster-waiting { box-shadow: inset 0 0 0 1px rgba(232, 185, 84, 0.35), 0 4px 14px -8px rgba(232, 185, 84, 0.45); }
+.roster-seal {
+  transform: rotate(-7deg);
+  filter: drop-shadow(0 2px 3px rgba(20, 8, 4, 0.45));
+  animation: rosterSealIn 620ms cubic-bezier(0.3, 1.6, 0.5, 1) both, rosterSealBreath 4.8s ease-in-out 900ms infinite;
 }
-@keyframes rosterGlow {
-  0%, 100% { opacity: 0.55; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.012); }
+@keyframes rosterSealIn {
+  from { opacity: 0; transform: translateY(-6px) scale(1.6) rotate(-16deg); }
+  to { opacity: 1; transform: rotate(-7deg); }
 }
-html[data-idle] .roster-glow { animation-play-state: paused; }
+@keyframes rosterSealBreath {
+  0%, 100% { transform: rotate(-7deg) scale(1); }
+  12% { transform: rotate(-4deg) scale(1.1); }
+  24% { transform: rotate(-7deg) scale(1); }
+}
+.roster-seal-ripple {
+  position: absolute;
+  inset: -2px;
+  border-radius: 6px;
+  border: 1.5px solid rgba(196, 70, 52, 0.7);
+  opacity: 0;
+  animation: rosterRipple 4.8s ease-out 900ms infinite;
+}
+@keyframes rosterRipple {
+  0%, 8% { opacity: 0; transform: scale(1); }
+  12% { opacity: 0.85; transform: scale(1); }
+  40% { opacity: 0; transform: scale(1.9); }
+  100% { opacity: 0; transform: scale(1.9); }
+}
+.roster-sheen {
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 244, 214, 0.22) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: rosterSheen 7s ease-in-out 1.2s infinite;
+}
+@keyframes rosterSheen {
+  0% { transform: translateX(-120%); }
+  22% { transform: translateX(120%); }
+  100% { transform: translateX(120%); }
+}
+html[data-idle] :is(.roster-seal, .roster-seal-ripple, .roster-sheen) { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
-  .roster-glow { animation: none; opacity: 0.85; }
+  .roster-seal { animation: none; }
+  .roster-seal-ripple, .roster-sheen { display: none; }
 }

@@ -2083,18 +2083,29 @@ header[data-app-topbar]:has(.news-wave) { animation: newsEdge 2s ease-in-out 2; 
    chapter pips (sealed in vermilion, ready pulsing gold, open in a gold ring, closed in ink); on sealing the seal drops
    onto the page and the lanterns float in one by one. */
 .gz-strip { background: color-mix(in srgb, var(--paper-2) 70%, transparent); transition: border-color 300ms ease; }
-.gz-strip-ready { animation: gzReady 2.4s ease-in-out infinite; }
+/* (The glow sits on a pseudo-element and only fades, so it never repaints: a phone profile, Dec 2026.) */
+.gz-strip-ready, .petition-ready { position: relative; }
+.gz-strip-ready::after, .petition-ready::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 28%, transparent), 0 0 14px color-mix(in srgb, var(--gold) 30%, transparent);
+  opacity: 0;
+  animation: gzReady 2.4s ease-in-out infinite;
+}
 @keyframes gzReady {
-  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--gold) 0%, transparent); }
-  50% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 28%, transparent), 0 0 14px color-mix(in srgb, var(--gold) 30%, transparent); }
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
 }
 .gz-pip-sealed { background: var(--vermilion, #a8322a); border-color: var(--vermilion, #a8322a); color: #fff2e6; }
-.gz-pip-ready { border-color: var(--gold); color: var(--gold); animation: gzPip 1.6s ease-in-out infinite; }
+.gz-pip-ready { border-color: var(--gold); color: var(--gold); background: color-mix(in srgb, var(--gold) 14%, transparent); animation: gzPip 1.6s ease-in-out infinite; }
 .gz-pip-open { border-color: color-mix(in srgb, var(--gold) 70%, transparent); color: var(--gold); }
 .gz-pip-closed { border-color: color-mix(in srgb, var(--ink-3, #7a7468) 40%, transparent); color: var(--ink-3, #7a7468); opacity: 0.7; }
 @keyframes gzPip {
-  0%, 100% { transform: scale(1); background: transparent; }
-  50% { transform: scale(1.12); background: color-mix(in srgb, var(--gold) 22%, transparent); }
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
 }
 .gz-check-done { background: var(--jade); border-color: var(--jade); color: #eafaf2; }
 .gz-ready-dot { animation: gzDot 1.8s ease-in-out infinite; box-shadow: 0 0 6px var(--gold); }
@@ -2116,7 +2127,6 @@ header[data-app-topbar]:has(.news-wave) { animation: newsEdge 2s ease-in-out 2; 
 
 /* Petitions (journal/Petitions): each a letter on warm paper; one you can grant glows like a gazetteer chapter. */
 .petition { background: linear-gradient(180deg, color-mix(in srgb, var(--paper-4) 80%, transparent), color-mix(in srgb, var(--paper-2) 70%, transparent)); }
-.petition-ready { animation: gzReady 2.4s ease-in-out infinite; }
 .petition-ask { border-left: 2px solid color-mix(in srgb, var(--gold) 45%, transparent); padding-left: 8px; }
 
 /* Skilling outfits (skills/Outfits): a found piece unfurls out of a gold glow on its card; owned pieces sit on warm
@@ -2184,14 +2194,14 @@ header[data-app-topbar]:has(.news-wave) { animation: newsEdge 2s ease-in-out 2; 
   from { opacity: 0; transform: translateY(-2px); }
   to { opacity: 1; transform: none; }
 }
-.xp-pace-dot { animation: xpPaceDot 2.4s ease-in-out infinite; }
+.xp-pace-dot { box-shadow: 0 0 6px color-mix(in srgb, var(--jade) 70%, transparent); animation: xpPaceDot 2.4s ease-in-out infinite; }
 @keyframes xpPaceDot {
   0%, 100% { opacity: 0.45; transform: scale(0.85); }
-  50% { opacity: 1; transform: scale(1.15); box-shadow: 0 0 6px color-mix(in srgb, var(--jade) 70%, transparent); }
+  50% { opacity: 1; transform: scale(1.15); }
 }
 .xp-eta { animation: xpPaceIn 420ms ease-out both; }
 @media (prefers-reduced-motion: reduce) {
-  .topbar-news, .topbar-news-seal, .topbar-news-title, .topbar-news-sheen, .topbar-news-glints i, .topbar-news-opens, .topbar-news-gift, .topbar-news-gift::after, .xp-pace, .xp-pace-dot, .xp-eta, .new-tag, .level-row-new, .xp-drop, .job-failed, .lantern-lit .lantern-halo, .lantern-rise, .gz-strip-ready, .gz-pip-ready, .gz-ready-dot, .gz-seal-drop, .gz-lantern-in, .petition-ready, .outfit-reveal, .outfit-reveal::before { animation-duration: 1ms; }
+  .topbar-news, .topbar-news-seal, .topbar-news-title, .topbar-news-sheen, .topbar-news-glints i, .topbar-news-opens, .topbar-news-gift, .topbar-news-gift::after, .xp-pace, .xp-pace-dot, .xp-eta, .new-tag, .level-row-new, .xp-drop, .job-failed, .lantern-lit .lantern-halo, .lantern-rise, .gz-strip-ready::after, .petition-ready::after, .gz-pip-ready, .gz-ready-dot, .gz-seal-drop, .gz-lantern-in, .petition-ready, .outfit-reveal, .outfit-reveal::before { animation-duration: 1ms; }
   .topbar-news { animation: none; }
 }
 
@@ -2336,7 +2346,9 @@ header[data-app-topbar]:has(.news-wave) { animation: newsEdge 2s ease-in-out 2; 
    wakes them. Scenes you watch (gathering, crafting, minigames) keep moving. */
 html[data-idle] :is(.qibar-flow, .qibar-wave, .qibar-breathe, .qibar-crest, .qibar-mote, .qibar-dust i b, .fx-sheen, .fx-spark,
   .mapamb-cloud, .mapamb-dust, .mapamb-glint, .mapamb-mote, .msm-twinkle, .msm-twinkle-group, .msm-pulse, .msm-halo, .msm-mist-a, .msm-mist-b),
-html[data-idle] .fx-ascend::before {
+html[data-idle] .fx-ascend::before,
+html[data-idle] :is(.xp-pace-dot, .gz-pip-ready, .gz-ready-dot, .lantern-lit .lantern-halo),
+html[data-idle] :is(.gz-strip-ready, .petition-ready)::after {
   animation-play-state: paused;
 }
 /* The sand settles out of sight while it rests, and drifts back in on waking (its fade is in TopBar's inline transition). */

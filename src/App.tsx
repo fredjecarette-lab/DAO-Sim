@@ -268,9 +268,11 @@ export default function App() {
     // painted at up to 1024 px: over a gigabyte decoded) warm up after start-up instead, a few at a
     // time (below), so the phone never holds them all in memory at once.
     const reached = ZONES.filter((z) => z.realmIndex <= (g.realmIndex ?? 0) + 1);
+    // Their 192 px icon copies, the size lists draw them at (a phone profile, Dec 2026: warming the 1024 px paintings
+    // kept hundreds of megabytes decoded and scrolling stuttered while they were re-decoded).
     const small = [
-      ...artUrls(["gear", "techniques", "spots", "blessings", "skills", "roots"]),
-      ...reached.flatMap((z) => [artFor("zones", z.id), ...[...z.monsters, z.elite, z.boss].filter(Boolean).map((m) => artFor("creatures", m.id))]),
+      ...artUrls(["gear", "techniques", "spots", "blessings", "skills", "roots", "outfits"], true),
+      ...reached.flatMap((z) => [artFor("zones", z.id), ...[...z.monsters, z.elite, z.boss].filter(Boolean).map((m) => artFor("creatures", m.id, true))]),
     ];
     const parts = { fonts: [0, 1], critical: [0, 0], small: [0, 0] };
     const report = () =>
@@ -383,12 +385,12 @@ export default function App() {
         ...PROTAGONIST_POSES.map((pz) => getProtagonistPortraitUrl(g.protagonist?.equippedCostumeId ?? "", pz.id)),
       ]);
       // Item icons (bag, crafting, rewards), one at a time in idle moments.
-      preloadImages([...artUrls(["items"]), ...Object.values(ITEM_ART)]);
+      preloadImages([...artUrls(["items"], true), ...Object.values(ITEM_ART)]);
       // The next regions' paintings and creatures, quietly, one at a time in idle moments.
       preloadImages(
         ZONES.filter((z) => z.realmIndex <= (g.realmIndex ?? 0) + 3).flatMap((z) => [
           artFor("zones", z.id),
-          ...[...z.monsters, z.elite, z.boss].filter(Boolean).map((m) => artFor("creatures", m.id)),
+          ...[...z.monsters, z.elite, z.boss].filter(Boolean).map((m) => artFor("creatures", m.id, true)),
         ])
       );
     }, 1200);

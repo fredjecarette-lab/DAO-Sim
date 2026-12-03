@@ -49,11 +49,13 @@ export function weaponTypeOf(recipeId: string): string | null {
 export function resolveItemArt(
   kind: ItemKind,
   key: string,
-  artKey?: string
+  artKey?: string,
+  /** Drawn at 64 px or less: use the 192 px icon copy of drop-in art (artRegistry.artFor). */
+  small = false
 ): { src?: string; filter?: string; isDedicatedSeed?: boolean } {
   // A seed's own drop-in art (items/seed/<key>) shows full-bleed; without one it borrows the crop's, shrunk.
   if (kind === "seed") {
-    const dedicatedSeed = artFor("items/seed", key);
+    const dedicatedSeed = artFor("items/seed", key, small);
     if (dedicatedSeed) return { src: dedicatedSeed, isDedicatedSeed: true };
   }
   // Drop-in art (src/art/gemini) wins over everything else.
@@ -62,8 +64,8 @@ export function resolveItemArt(
   const gearType = kind === "gear" && artKey ? weaponTypeOf(artKey) : null;
   const dropIn =
     kind === "gear"
-      ? (artKey && artFor("gear/recipe", artKey)) || (gearType && artFor("gear/type", gearType)) || artFor("gear/slot", key)
-      : artFor(`items/${kind === "seed" ? "crop" : kind}`, key);
+      ? (artKey && artFor("gear/recipe", artKey, small)) || (gearType && artFor("gear/type", gearType, small)) || artFor("gear/slot", key, small)
+      : artFor(`items/${kind === "seed" ? "crop" : kind}`, key, small);
   if (dropIn) return { src: dropIn };
   try {
     switch (kind) {
@@ -181,7 +183,8 @@ export const ItemIcon: React.FC<ItemIconProps> = ({
   rarity,
   bare: bareProp,
 }) => {
-  const art = resolveItemArt(kind, itemKey, artKey);
+  // Icons drawn small use the 192 px copy (a phone decoded the full 1024 px painting for each: scrolling stuttered).
+  const art = resolveItemArt(kind, itemKey, artKey, size != null && size <= 64);
   const r = rarity === undefined ? (edgeColor ? null : itemRarity(kind, itemKey)) : rarity;
   // Small icons (chips, lists, costs) show just the cut-out illustration: a tile with a border
   // inside a chip read as a square within a square. Inventory-size icons keep their tile.

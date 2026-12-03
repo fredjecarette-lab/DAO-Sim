@@ -37,6 +37,9 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   JPG/PNG to WebP at quality 90 without shrinking.
   The build also writes a small copy of each (`images/s/`, shortest side 256 px) for places that draw a picture tiny
   (sect map medals, strolling companions): use `smallArt(url)` (src/utils/smallArt.ts) there; originals stay full size.
+  Drop-in icon art (items, gear, skills, outfits, creatures, techniques, spots, blessings, roots) also gets a 192 px
+  copy at build time: `artFor(category, id, true)` where a picture is drawn at 64 px or less (ItemIcon, ArtSeal do this);
+  decoding the 1024 px originals for icons made scrolling stutter on the phone.
 - Briefs for Gemini: `docs/GEMINI_BRIEF*.md`, `docs/gemini-content/` (e.g. WARDROBE_BRIEF.md). `PLACES_BRIEF.md`
   (the 14 regions = hunting grounds + creatures, secret realms, domains, cities, spots; gathering spots
   lie in the regions, `src/data/regions.ts`) is generated from the

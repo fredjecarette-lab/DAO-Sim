@@ -2736,7 +2736,23 @@ export function getPublicFameTitle(state: GameState): string {
   return "Nameless Master of the Cloudpeak Ruins";
 }
 
-export function calculateEconomyRates(state: GameState) {
+/**
+ * The economy rates for a state, computed once per state object and reused for half a second (a phone profile,
+ * Dec 2026: the screen asked for them dozens of times a tick, each call building fresh objects, and the garbage
+ * collector's pauses made scrolling stutter). States are never changed in place, so a state's rates stay true; the
+ * half second covers the one clock read inside (an injury wearing off).
+ */
+const RATES_CACHE = new WeakMap<GameState, { at: number; rates: ReturnType<typeof computeEconomyRates> }>();
+export function calculateEconomyRates(state: GameState): ReturnType<typeof computeEconomyRates> {
+  const now = Date.now();
+  const hit = RATES_CACHE.get(state);
+  if (hit && now - hit.at < 500) return hit.rates;
+  const rates = computeEconomyRates(state);
+  RATES_CACHE.set(state, { at: now, rates });
+  return rates;
+}
+
+function computeEconomyRates(state: GameState) {
   const realm = REALMS[state.realmIndex] ?? REALMS[0];
   const tech =
     TECHNIQUES.find((t) => t.id === state.activeTechniqueId) ?? TECHNIQUES[0];

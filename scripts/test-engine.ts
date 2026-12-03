@@ -343,9 +343,9 @@ test("crafting: a bulk station takes all you can afford (up to the offline windo
 });
 
 test("outgrown work teaches less, and weak food doesn't count for a campaign", () => {
-  assert.equal(outgrownXpMult(21, 1), 1, "full XP within twenty levels");
-  assert.ok(outgrownXpMult(31, 1) < 1 && outgrownXpMult(31, 1) > 0.25, "no fade ten levels past the grace");
-  assert.equal(outgrownXpMult(99, 1), 0.25, "the floor is a quarter");
+  assert.equal(outgrownXpMult(11, 1), 1, "full XP within ten levels");
+  assert.ok(outgrownXpMult(16, 1) < 1 && outgrownXpMult(16, 1) > 0.1, "no fade five levels past the grace");
+  assert.equal(outgrownXpMult(99, 1), 0.1, "the floor is a tenth");
   const base = normalizeState(JSON.parse(JSON.stringify(defaultState())));
   const minnow = DISHES[0];
   const at = (lvl: number) => planCraft({ ...base, skillXp: { ...base.skillXp, cooking: XP_TABLE[lvl] } } as typeof base, "cooking", minnow.id)!.xp;
@@ -419,13 +419,24 @@ test("lanterns, gazetteers and petitions: earned, sealed, granted", () => {
 test("skilling outfits turn up while you work and add experience", () => {
   const base = normalizeState(JSON.parse(JSON.stringify(defaultState())));
   assert.equal(outfitXpBonus(base, "cooking"), 0, "an empty garb gives experience");
-  const rich = { ...base, tutorial: { ...base.tutorial, status: "done" }, skillXp: { ...base.skillXp, cooking: XP_TABLE[40] }, resources: Object.fromEntries(Object.keys(base.resources).map((k) => [k, 1e6])) } as typeof base;
-  // Twelve hours of cooking should turn up pieces (about one per ninety minutes).
-  const q = startCraft(rich, "cooking", DISHES[0].id, BULK_ORDER)!;
-  const done = completeFinishedJobs(q, q.jobs![0].endsAt + 1);
-  const found = outfitOwned(done, "cooking").length;
-  assert.ok(found >= 1, `found ${found} pieces in twelve hours`);
+  // Cooking at your level turns up pieces (about one per four hours); a night of Lv.1 minnows at Lv.40 hardly any.
+  const at = (lvl: number) => ({ ...base, tutorial: { ...base.tutorial, status: "done" }, skillXp: { ...base.skillXp, cooking: XP_TABLE[lvl] }, resources: Object.fromEntries(Object.keys(base.resources).map((k) => [k, 1e6])), herbs: Object.fromEntries(Object.keys(base.herbs).map((k) => [k, 1e6])) }) as typeof base;
+  const cookFor = (s0: typeof base, dishId: string, orders: number) => {
+    let s = s0;
+    for (let i = 0; i < orders; i++) {
+      const q = startCraft(s, "cooking", dishId, BULK_ORDER)!;
+      s = completeFinishedJobs(q, q.jobs![0].endsAt + 1);
+    }
+    return s;
+  };
+  // A dish at the cook's level (Lv.40 levels slowly, so it stays fitting): about nine pieces' worth of chances.
+  const fitting = DISHES.filter((d) => d.reqLevel <= 40).at(-1)!;
+  const done = cookFor(at(40), fitting.id, 3);
+  assert.ok(outfitOwned(done, "cooking").length >= 1, "36 hours of fitting cooking found nothing");
   assert.ok(outfitXpBonus(done, "cooking") >= 0.01, "a piece gave no experience");
+  let outgrown = 0;
+  for (let t = 0; t < 20; t++) outgrown += outfitOwned(cookFor(at(60), DISHES[0].id, 1), "cooking").length;
+  assert.ok(outgrown <= 16, `twenty nights of outgrown minnows found ${outgrown} pieces (about 6 expected)`);
   const full = { ...base, lifeSkills: { ...base.lifeSkills, outfits: { cooking: ["head", "body", "sash", "feet"] } } } as typeof base;
   assert.ok(Math.abs(outfitXpBonus(full, "cooking") - 0.06) < 1e-9, "the whole garb should give 6%");
   // Found pieces, lanterns, gazetteers and petitions survive a save and a load.

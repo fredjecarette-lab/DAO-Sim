@@ -26,6 +26,23 @@ try {
   FILES = {};
 }
 
+// Small icon copies (192 px, written by the build: vite.config.ts smallArtCopies) of the pictures lists draw tiny.
+let SMALL_FILES: Record<string, string> = {};
+try {
+  SMALL_FILES = import.meta.glob("../art/gemini/{items,gear,skills,outfits,creatures,techniques,spots,blessings,roots}/**/*.{webp,png,jpg}", {
+    eager: true,
+    query: "?small",
+    import: "default",
+  }) as Record<string, string>;
+} catch {
+  SMALL_FILES = {};
+}
+const SMALL_BY_KEY = new Map<string, string>();
+for (const [path, url] of Object.entries(SMALL_FILES)) {
+  const m = /\.\.\/art\/gemini\/(.+)\.(webp|png|jpg)$/.exec(path);
+  if (m) SMALL_BY_KEY.set(m[1], url);
+}
+
 // A painting (webp/png/jpg) always wins over an SVG sketch with the same id, so a painted
 // replacement can simply be dropped next to the old placeholder.
 const RANK: Record<string, number> = { svg: 0, jpg: 1, png: 2, webp: 3 };
@@ -40,9 +57,13 @@ for (const [path, url] of Object.entries(FILES)) {
   RANK_OF.set(m[1], rank);
 }
 
-/** URL of a Gemini-made image, e.g. artFor("creatures", "bamboo_hollows_silver_kit"), or undefined. */
-export function artFor(category: string, id: string): string | undefined {
-  return BY_KEY.get(`${category}/${id}`);
+/** URL of a Gemini-made image, e.g. artFor("creatures", "bamboo_hollows_silver_kit"), or undefined. With `small`, its
+ *  192 px icon copy where one exists (for pictures drawn at 64 px or less), else the original. */
+export function artFor(category: string, id: string, small = false): string | undefined {
+  const key = `${category}/${id}`;
+  const url = BY_KEY.get(key);
+  if (!small || !url || url.endsWith(".svg")) return url;
+  return SMALL_BY_KEY.get(key) ?? url;
 }
 
 /** How many drop-in images exist (for the art guide / debugging). */
@@ -52,8 +73,9 @@ export function artCount(): number {
 
 /** Every drop-in picture under these categories (e.g. "items", "gear", "creatures"), for the loading
  *  screen: the small pictures lists are made of. */
-export function artUrls(prefixes: string[]): string[] {
+export function artUrls(prefixes: string[], small = false): string[] {
   const out: string[] = [];
-  for (const [key, url] of BY_KEY) if (prefixes.some((p) => key === p || key.startsWith(`${p}/`))) out.push(url);
+  for (const [key, url] of BY_KEY)
+    if (prefixes.some((p) => key === p || key.startsWith(`${p}/`))) out.push((small && !url.endsWith(".svg") && SMALL_BY_KEY.get(key)) || url);
   return out;
 }

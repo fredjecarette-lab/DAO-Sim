@@ -38,7 +38,7 @@ export const CreatureArt: React.FC<{ monster: MonsterDef; size: number; classNam
   className,
   tone = "ink",
 }) => {
-  const src = artFor("creatures", monster.id);
+  const src = artFor("creatures", monster.id, size <= 64);
   return src ? (
     <img decoding="async" src={src} alt="" aria-hidden="true" width={size} height={size} className={cx("shrink-0 object-contain", className)} style={{ width: size, height: size }} />
   ) : (

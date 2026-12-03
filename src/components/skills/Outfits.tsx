@@ -31,7 +31,7 @@ export const OutfitPieceArt: React.FC<{ skill: IdleSkillId; piece: OutfitPiece; 
   size = 56,
   className,
 }) => {
-  const art = artFor("outfits", outfitArtId(skill, piece));
+  const art = artFor("outfits", outfitArtId(skill, piece), size <= 64);
   return (
     <span
       className={cx(
@@ -52,7 +52,7 @@ export const OutfitPieceArt: React.FC<{ skill: IdleSkillId; piece: OutfitPiece; 
 };
 
 /** The garb panel on a craft's record. */
-export const OutfitPanel: React.FC<{ game: GameState; skill: IdleSkillId }> = ({ game, skill }) => {
+const OutfitPanelInner: React.FC<{ game: GameState; skill: IdleSkillId }> = ({ game, skill }) => {
   const def = OUTFIT_BY_SKILL.get(skill);
   if (!def) return null;
   const owned = outfitOwned(game, skill);
@@ -169,3 +169,9 @@ export const GarbButton: React.FC<{ game: GameState; skill: IdleSkillId }> = ({ 
     </>
   );
 };
+
+/** The garb panel renders again only when the craft's pieces change (not with every tick). */
+export const OutfitPanel = React.memo(
+  OutfitPanelInner,
+  (a, b) => a.skill === b.skill && a.game.lifeSkills.outfits?.[a.skill] === b.game.lifeSkills.outfits?.[b.skill]
+);

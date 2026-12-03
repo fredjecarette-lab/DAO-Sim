@@ -57,6 +57,37 @@ async function writeSmallCopies(dir: string): Promise<void> {
 }
 
 /**
+ * Small icon copies of the drop-in art (`?small` imports, src/data/artRegistry.ts `artFor(…, small)`): the item, gear,
+ * skill, outfit and creature pictures are painted at 1024 px, but lists draw them at 20–64 px. A phone decoded the
+ * full picture for every icon as it scrolled into view (a trace, Dec 2026: 1.7 s of image decoding in one scroll of a
+ * skill's record), so the build writes a 192 px copy of each for icons. In dev the original is served.
+ */
+function smallArtCopies() {
+  const SMALL = 192;
+  return {
+    name: 'small-art-copies',
+    enforce: 'pre' as const,
+    async load(this: { emitFile: (f: { type: 'asset'; name: string; source: Buffer }) => string }, id: string) {
+      if (!id.includes('/src/art/gemini/') || !/\?small$/.test(id)) return undefined;
+      const file = id.replace(/\?small$/, '');
+      if (process.env.NODE_ENV !== 'production' && !(globalThis as {__smallBuild?: boolean}).__smallBuild) {
+        // Dev server: the original, by its project path.
+        return `export default ${JSON.stringify('/' + path.relative(import.meta.dirname, file).split(path.sep).join('/'))};`;
+      }
+      let source: Buffer;
+      try {
+        const sharp = (await import('sharp')).default;
+        source = await sharp(file).resize({width: SMALL, height: SMALL, fit: 'inside', withoutEnlargement: true}).webp({quality: 86}).toBuffer();
+      } catch {
+        source = fs.readFileSync(file);
+      }
+      const ref = this.emitFile({type: 'asset', name: 's-' + path.basename(file).replace(/\.(png|jpg)$/i, '.webp'), source});
+      return `export default import.meta.ROLLUP_FILE_URL_${ref};`;
+    },
+  };
+}
+
+/**
  * `virtual:game-glyphs`: every character beyond plain ASCII that the game's source uses (seal glyphs,
  * curly quotes, arrows, ♥…). The start-up screen loads the font pieces that draw them, so no window
  * shows a glyph in a stand-in font first and swaps it a moment later (the brush and heading fonts come
@@ -89,7 +120,8 @@ function gameGlyphs() {
   };
 }
 
-export default defineConfig(() => {
+export default defineConfig(({ command }) => {
+  (globalThis as {__smallBuild?: boolean}).__smallBuild = command === 'build';
   return {
     // The app's version (set by the APK build, .github/workflows/android.yml), shown in Settings so
     // it's easy to check which build is installed.
@@ -100,6 +132,7 @@ export default defineConfig(() => {
       react(),
       tailwindcss(),
       gameGlyphs(),
+      smallArtCopies(),
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.

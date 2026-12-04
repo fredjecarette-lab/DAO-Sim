@@ -359,9 +359,6 @@ h1, h2, h3, h4, .font-heading, .font-seal {
     opacity: 1;
   }
 }
-/* Folding <details> (How it works, the journal's notes, settings): the content eases open and shut instead of
-   popping in and vanishing (owner, Dec 2026: folds that did not roll out smoothly). A WebView too old for
-   ::details-content just opens them as before. Toggled blocks in React use SmoothCollapse, the same motion. */
 /* A row of small actions in threes that always fills the width: a last row of two splits it in halves, a lone
    last one takes it all (no gap at the end of a row). */
 .grid-fill-3 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.5rem; }
@@ -370,29 +367,6 @@ h1, h2, h3, h4, .font-heading, .font-seal {
 .grid-fill-3 > :nth-last-child(2):nth-child(3n + 1) { grid-column: span 3; }
 .grid-fill-3 > :last-child:nth-child(3n + 1) { grid-column: span 6; }
 
-@supports selector(::details-content) {
-  details {
-    interpolate-size: allow-keywords;
-  }
-  details::details-content {
-    block-size: 0;
-    overflow-y: clip;
-    opacity: 0;
-    transition:
-      block-size 340ms cubic-bezier(0.4, 0, 0.2, 1),
-      opacity 220ms ease,
-      content-visibility 340ms allow-discrete;
-  }
-  details[open]::details-content {
-    block-size: auto;
-    opacity: 1;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  details::details-content {
-    transition: none !important;
-  }
-}
 .anim-unroll {
   transform-origin: top center;
   animation: uiUnroll 220ms cubic-bezier(0.16, 1, 0.3, 1);

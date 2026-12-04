@@ -35,6 +35,19 @@ import type { LifeSkillActions } from "../../hooks/useLifeSkillActions";
 
 type BagFilter = "all" | "gear" | "pills" | "herbs" | "materials" | "scrolls" | "dishes";
 
+// The satchel opens on one kind, the one you looked at last (owner, Dec 2026: “All”, 200-odd kinds, was a long
+// scroll). Kept on this device only.
+const BAG_FILTER_KEY = "fated-dao:bag-filter";
+const BAG_FILTERS: BagFilter[] = ["gear", "pills", "herbs", "materials", "scrolls", "dishes", "all"];
+const readBagFilter = (): BagFilter => {
+  try {
+    const v = localStorage.getItem(BAG_FILTER_KEY) as BagFilter | null;
+    return v && BAG_FILTERS.includes(v) ? v : "gear";
+  } catch {
+    return "gear";
+  }
+};
+
 type BagItem =
   | { kind: "gear"; key: string; name: string; count: 1; gear: GearInstance }
   | { kind: "pill"; key: PillKey; name: string; count: number; desc: string }
@@ -179,15 +192,28 @@ export const BagTab: React.FC<BagTabProps> = ({
   onJump,
   lifeActions,
 }) => {
-  const [filter, setFilter] = useState<BagFilter>("all");
+  const [pickedFilter, setPickedFilter] = useState<BagFilter>(readBagFilter);
+  const setFilter = (f: BagFilter) => {
+    setPickedFilter(f);
+    try {
+      localStorage.setItem(BAG_FILTER_KEY, f);
+    } catch {
+      /* private window: just not remembered */
+    }
+  };
   const [selKey, setSelKey] = useState<string | null>(null);
   const [confirmSalvage, setConfirmSalvage] = useState(false);
   const [companionPick, setCompanionPick] = useState("");
 
   const items = useMemo(() => buildItems(game), [game]);
   const worn = useMemo(() => wornByMap(game), [game]);
-  const shown = filter === "all" ? items : items.filter((i) => FILTER_OF[i.kind] === filter);
   const count = (f: Exclude<BagFilter, "all">) => items.filter((i) => FILTER_OF[i.kind] === f).length;
+  // A kind you hold none of (yet) opens on the first one you do.
+  const filter: BagFilter =
+    pickedFilter === "all" || count(pickedFilter) > 0
+      ? pickedFilter
+      : BAG_FILTERS.find((f) => f !== "all" && count(f) > 0) ?? "all";
+  const shown = filter === "all" ? items : items.filter((i) => FILTER_OF[i.kind] === filter);
   const selected = items.find((i) => `${i.kind}:${i.key}` === selKey) ?? null;
   // Keep showing the last item while the sheet animates closed.
   const lastSelected = useRef<BagItem | null>(null);
@@ -483,13 +509,13 @@ export const BagTab: React.FC<BagTabProps> = ({
         value={filter}
         onChange={setFilter}
         options={[
-          { id: "all", label: "All" },
           { id: "gear", label: "Gear", count: count("gear") },
           { id: "pills", label: "Pills", count: count("pills") },
           { id: "herbs", label: "Herbs", count: count("herbs") },
           { id: "materials", label: "Materials", count: count("materials") },
           { id: "scrolls", label: "Scrolls", count: count("scrolls") },
           { id: "dishes", label: "Dishes", count: count("dishes") },
+          { id: "all", label: "All", count: items.length },
         ]}
       />
       {shown.length === 0 ? (

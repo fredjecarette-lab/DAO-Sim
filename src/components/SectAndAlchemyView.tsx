@@ -45,7 +45,7 @@ import {
   StewardStationId,
 } from "../types/game";
 import { BuildingVectorIcon, SECT_STYLE_OPTIONS } from "./InteractiveSectMap";
-import { MountainSectMap } from "./sect/MountainSectMap";
+import { MountainSectMap, STROLL_SPOTS } from "./sect/MountainSectMap";
 import { VisualSpiritGarden } from "./VisualSpiritGarden";
 import { JobProgressCard, STATION_GLYPH } from "./JobProgressCard";
 import { JobStation, TimedJob } from "../data/timedActions";
@@ -341,9 +341,9 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
   const now = Date.now();
   const readyPlots = game.plots.filter((p) => p.crop && now >= p.endTime).length;
 
-  // The map has room for four walkers: those holding a post first, then the closest bonds.
+  // The map has room for eight walkers: those holding a post first, then the closest bonds.
   const walkers = useMemo(
-    () => sectWalkers(game, companions, 4),
+    () => sectWalkers(game, companions, STROLL_SPOTS.length),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [companions, game.stewards, game.lifeSkills?.overseers, game.lifeSkills?.work]
   );

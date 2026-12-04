@@ -63,11 +63,15 @@ const SHORT_LABEL: Record<string, string> = {
 };
 
 /** Small stair landings where recruited companions stroll (decorative). */
-const STROLL_SPOTS = [
+export const STROLL_SPOTS = [
   { x: 578, y: 958 },
   { x: 602, y: 1116 },
   { x: 454, y: 906 },
   { x: 566, y: 508 },
+  { x: 640, y: 830 },
+  { x: 400, y: 495 },
+  { x: 385, y: 1120 },
+  { x: 680, y: 580 },
 ];
 
 /** Base medallion size: follows the map width (cqw), clamped for phones and tablets. */

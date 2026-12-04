@@ -2,7 +2,7 @@ import type { Companion, GameState } from "../types/game";
 import { getWork, mateMap } from "./workTogether";
 
 /**
- * Who strolls the sect map (it has room for a few): those holding a post first (stewards, overseers,
+ * Who strolls the sect map (eight spots on the stairs): those holding a post first (stewards, overseers,
  * companions working beside you), then the warmest bonds. A big roster never crowds the stairs.
  */
 export function sectWalkers(state: GameState, companions: Companion[], max: number): Companion[] {

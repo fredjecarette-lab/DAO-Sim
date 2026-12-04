@@ -144,9 +144,9 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
   // The painted poses are yours; an overseer working alone stands in their own cut-out instead.
   // A painted prop for what you work on, when Gemini has painted it (props/gather/<item id>, the snare as "snare");
   // until then the drawn one (gatherArt.tsx).
-  const propArt = artFor("props/gather", skill === "hunting" ? "snare" : key);
-  const poseA = worker?.alone ? undefined : artFor("figures/gather", poseIdA);
-  const poseB = worker?.alone ? undefined : artFor("figures/gather", poseIdB);
+  const propArt = artFor("props/gather", skill === "hunting" ? "snare" : key, "mid");
+  const poseA = worker?.alone ? undefined : artFor("figures/gather", poseIdA, "mid");
+  const poseB = worker?.alone ? undefined : artFor("figures/gather", poseIdB, "mid");
   const paintedRod = skill === "fishing" && !!poseA;
 
   // Fishing with the painted poses: the line runs from the rod tip in whichever pose shows to the float,

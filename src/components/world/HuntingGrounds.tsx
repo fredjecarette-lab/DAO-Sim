@@ -398,7 +398,7 @@ export const HuntingGrounds: React.FC<{
               <div className={cx("hg-fold", expanded ? "anim-unroll" : "hg-fold-shut")}>
                 <div className="min-h-0 overflow-hidden">
                   <div className="pt-2">
-                    <PlaceBanner src={artFor("zones", zone.id)} className="mb-2 h-[110px] w-full" />
+                    <PlaceBanner src={artFor("zones", zone.id, "mid")} className="mb-2 h-[110px] w-full" />
                     <GazetteerStrip game={game} zi={zi} onClaim={actions.claimGazetteer} />
                     <p className="mb-2 text-[12px] italic leading-relaxed text-ink-2">{zone.desc}</p>
                     <ul className="divide-y divide-[color:var(--hairline)]">
@@ -451,10 +451,10 @@ const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfil
   const stageRef = useRef<HTMLDivElement>(null);
   // Your cut-out figure (Gemini, figures/hero/*) once it exists: the ready pose and this style's strike.
   const heroFigure = useMemo(() => {
-    const ready = artFor("figures/hero", "ready");
+    const ready = artFor("figures/hero", "ready", "mid");
     if (!ready) return undefined;
     const strikeId = prof.style === "blade" ? "blade_strike" : prof.style === "flyingsword" ? "flyingsword_cast" : "spellcraft_cast";
-    return { ready, strike: artFor("figures/hero", strikeId) };
+    return { ready, strike: artFor("figures/hero", strikeId, "mid") };
   }, [prof.style]);
   // Each kill's spoils pop out of the fallen creature, each as its own illustration, and fly into the loot feed.
   const lastSpoilsAt = useRef(m.lastSpoils?.at ?? 0);
@@ -537,14 +537,14 @@ const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfil
           crit={prof.crit}
           heroHp={{ value: shownHp, max: prof.maxHp, low: hpShare < m.eatAt }}
           foeHp={ms.hp}
-          backdrop={artFor("zones", zone.id)}
+          backdrop={artFor("zones", zone.id, "mid")}
           region={zone.id}
           companion={
             comp
               ? {
                   name: comp.name,
                   portrait: comp.portraitUrl,
-                  figure: artFor("figures/companions", comp.id),
+                  figure: artFor("figures/companions", comp.id, "mid"),
                   perks: huntPerks(comp).map((d) => d.kind),
                 }
               : undefined

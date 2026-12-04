@@ -147,9 +147,9 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
   const placeName = target?.name ?? grove?.name ?? "";
   // Behind the fight: a grove's hunting ground, a guardian's own ground, a realm's domain painting.
   const arenaBackdrop = grove
-    ? artFor("zones", grove.id.startsWith("zoneboss_") ? grove.id.slice(9) : GROVE_ZONE[grove.id] ?? "bamboo_hollows")
+    ? artFor("zones", grove.id.startsWith("zoneboss_") ? grove.id.slice(9) : GROVE_ZONE[grove.id] ?? "bamboo_hollows", "mid")
     : target
-    ? artFor("domains", target.id)
+    ? artFor("domains", target.id, "mid")
     : undefined;
   // Farming a grove: repeat the duel after each win (not a guardian, whose duel is a one-off).
   const repeatable = Boolean(grove && !grove.id.startsWith("zoneboss_") && onHuntGroveAgain);

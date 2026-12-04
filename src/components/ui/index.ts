@@ -11,6 +11,7 @@
  *  ScrollCard    wooden-roller scroll for story text
  *  Chip, FilterChips   pill chips / single-select filter row
  *  EmptyState    placeholder for empty or locked lists
+ *  ChoicePicker  the game's own select: a button that unrolls portraits or icons in place
  *  Sheet         bottom sheet dialog (detail views, pickers, menus)
  *  FullScreenPage full-screen paper page with lacquer header (Journal)
  *  InkIcon       ink-brush icon set
@@ -37,6 +38,8 @@ export { EmptyState } from "./EmptyState";
 export { Sheet, FullScreenPage } from "./Sheet";
 export { InkIcon } from "./InkIcons";
 export { FoldToggle } from "./FoldToggle";
+export { ChoicePicker } from "./ChoicePicker";
+export type { ChoiceOption } from "./ChoicePicker";
 /** ItemIcon: the one item tile (art from itemIllustrations.ts, glyph placeholder otherwise). */
 export { ItemIcon, resolveItemArt } from "./ItemIcon";
 export type { ItemKind } from "./ItemIcon";

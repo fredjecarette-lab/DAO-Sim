@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import type { Companion, GameState, IdleSkillId } from "../../types/game";
 import { SKILL_DEFS } from "../../data/skills/skillDefs";
-import { WORK_CRAFTS, WORK_TUNING, getWork, keepsakeSlotId, workDef, workProgress, workmate } from "../../game/workTogether";
+import { WORK_CRAFTS, WORK_TUNING, keepsakeSlotId, mateCraft, workDef, workProgress, workmate } from "../../game/workTogether";
 import { personalize } from "../../game/playerName";
 import { Portrait } from "../companions/shared";
 import { Seal, Sheet, cx } from "../ui";
@@ -23,6 +23,8 @@ function bondNote(game: GameState, c: Companion): string {
 const Row: React.FC<{ game: GameState; c: Companion; skill: IdleSkillId; active: boolean; onPick: () => void }> = ({ game, c, skill, active, onPick }) => {
   const def = workDef(c.id);
   const loves = def?.craft === skill;
+  // Beside you at another craft: choosing them here brings them over.
+  const elsewhere = active ? undefined : mateCraft(game, c.id);
   return (
     <button
       type="button"
@@ -37,6 +39,7 @@ const Row: React.FC<{ game: GameState; c: Companion; skill: IdleSkillId; active:
       <span className="min-w-0 flex-1">
         <span className="block truncate text-[13px] font-bold text-ink">{c.name}</span>
         <span className="block truncate text-[11px] text-ink-3">
+          {elsewhere ? <span className="text-vermilion">At {SKILL_DEFS[elsewhere].name} · </span> : null}
           {def ? SKILL_DEFS[def.craft].name : ""}
           {def ? ` · ${bondNote(game, c)}` : ""}
         </span>
@@ -52,7 +55,7 @@ const Row: React.FC<{ game: GameState; c: Companion; skill: IdleSkillId; active:
 export const WorkmateButton: React.FC<{ game: GameState; skill: IdleSkillId; onPick: (id: string | null) => void }> = ({ game, skill, onPick }) => {
   const [open, setOpen] = useState(false);
   if (!WORK_CRAFTS.includes(skill)) return null;
-  const mate = workmate(game);
+  const mate = workmate(game, skill);
   const def = workDef(mate?.id);
   const loves = def?.craft === skill;
   const recruited = game.companions.filter((c) => c.recruited && workDef(c.id));
@@ -108,7 +111,7 @@ export const WorkmateButton: React.FC<{ game: GameState; skill: IdleSkillId; onP
             <div className="space-y-1.5">
               <div className="px-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-gold">Their craft</div>
               {lovers.map((c) => (
-                <Row key={c.id} game={game} c={c} skill={skill} active={c.id === getWork(game).mate} onPick={() => pick(c.id)} />
+                <Row key={c.id} game={game} c={c} skill={skill} active={c.id === mate?.id} onPick={() => pick(c.id)} />
               ))}
             </div>
           )}
@@ -116,7 +119,7 @@ export const WorkmateButton: React.FC<{ game: GameState; skill: IdleSkillId; onP
             <div className="space-y-1.5">
               {lovers.length > 0 && <div className="px-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-ink-3">Others</div>}
               {others.map((c) => (
-                <Row key={c.id} game={game} c={c} skill={skill} active={c.id === getWork(game).mate} onPick={() => pick(c.id)} />
+                <Row key={c.id} game={game} c={c} skill={skill} active={c.id === mate?.id} onPick={() => pick(c.id)} />
               ))}
             </div>
           )}

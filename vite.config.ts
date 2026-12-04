@@ -57,31 +57,38 @@ async function writeSmallCopies(dir: string): Promise<void> {
 }
 
 /**
- * Small icon copies of the drop-in art (`?small` imports, src/data/artRegistry.ts `artFor(…, small)`): the item, gear,
- * skill, outfit and creature pictures are painted at 1024 px, but lists draw them at 20–64 px. A phone decoded the
- * full picture for every icon as it scrolled into view (a trace, Dec 2026: 1.7 s of image decoding in one scroll of a
- * skill's record), so the build writes a 192 px copy of each for icons. In dev the original is served.
+ * Smaller copies of the drop-in art, written by the build (src/data/artRegistry.ts `artFor(…, size)`). In dev the
+ * original is served.
+ * - `?small` (192 px): the item, gear, skill, outfit and creature pictures are painted at 1024 px, but lists draw them
+ *   at 20–64 px. A phone decoded the full picture for every icon as it scrolled into view (a trace, Dec 2026: 1.7 s of
+ *   image decoding in one scroll of a skill's record).
+ * - `?mid` (1080 px on the long side, about a phone screen's width in device pixels): region paintings (1920 px),
+ *   companion and pose figures, props, cities and domains, drawn inside a page (a scene, a banner, a tile). A phone
+ *   decoded 8 MB per region painting for a 64 px banner, dropped it when it scrolled away and decoded it again on the
+ *   way back: scrolling a skill's materials stuttered (Dec 2026). Full-screen paintings keep the original.
  */
 function smallArtCopies() {
-  const SMALL = 192;
+  const SIZE: Record<string, number> = {small: 192, mid: 1080};
   return {
     name: 'small-art-copies',
     enforce: 'pre' as const,
     async load(this: { emitFile: (f: { type: 'asset'; name: string; source: Buffer }) => string }, id: string) {
-      if (!id.includes('/src/art/gemini/') || !/\?small$/.test(id)) return undefined;
-      const file = id.replace(/\?small$/, '');
+      const m = /\?(small|mid)$/.exec(id);
+      if (!id.includes('/src/art/gemini/') || !m) return undefined;
+      const file = id.slice(0, -m[0].length);
       if (process.env.NODE_ENV !== 'production' && !(globalThis as {__smallBuild?: boolean}).__smallBuild) {
         // Dev server: the original, by its project path.
         return `export default ${JSON.stringify('/' + path.relative(import.meta.dirname, file).split(path.sep).join('/'))};`;
       }
+      const edge = SIZE[m[1]];
       let source: Buffer;
       try {
         const sharp = (await import('sharp')).default;
-        source = await sharp(file).resize({width: SMALL, height: SMALL, fit: 'inside', withoutEnlargement: true}).webp({quality: 86}).toBuffer();
+        source = await sharp(file).resize({width: edge, height: edge, fit: 'inside', withoutEnlargement: true}).webp({quality: m[1] === 'mid' ? 88 : 86, alphaQuality: 100}).toBuffer();
       } catch {
         source = fs.readFileSync(file);
       }
-      const ref = this.emitFile({type: 'asset', name: 's-' + path.basename(file).replace(/\.(png|jpg)$/i, '.webp'), source});
+      const ref = this.emitFile({type: 'asset', name: (m[1] === 'mid' ? 'm-' : 's-') + path.basename(file).replace(/\.(png|jpg)$/i, '.webp'), source});
       return `export default import.meta.ROLLUP_FILE_URL_${ref};`;
     },
   };

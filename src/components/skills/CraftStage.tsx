@@ -460,7 +460,7 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
   const fires = useRef<(HTMLDivElement | null)[]>([]);
   const bits = useRef<(HTMLSpanElement | null)[]>([]);
   // A painted station when one exists (src/art/gemini/props/craft/<station>.webp); tempering keeps its drawn ground.
-  const stationArt = station === "tempering" ? undefined : artFor("props/craft", station);
+  const stationArt = station === "tempering" ? undefined : artFor("props/craft", station, "mid");
   const painted = stationArt ? PAINTED[station] : undefined;
   /** Where an effect starts on the station: the painting's hot spot, else the drawing's (fractions given). */
   const hotIn = (sp: { x: number; y: number; w: number; h: number }, fx: number, fy: number) =>
@@ -722,8 +722,8 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
   }, [station]);
 
   const poseIds = CRAFT_POSES[station];
-  const poseA = poseIds ? artFor("figures/gather", poseIds[0]) : undefined;
-  const poseB = poseIds ? artFor("figures/gather", poseIds[1]) : undefined;
+  const poseA = poseIds ? artFor("figures/gather", poseIds[0], "mid") : undefined;
+  const poseB = poseIds ? artFor("figures/gather", poseIds[1], "mid") : undefined;
   // The painted poses hold their own hammer and brush.
   const handTool = poseA ? null : station === "forge" ? HAMMER : station === "scribe" ? BRUSH : null;
   const SPOT: Record<string, React.CSSProperties> = {
@@ -733,8 +733,9 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
     scribe: { right: "12%", bottom: 6, width: 122, height: 102 },
     tempering: { left: "calc(50% - 75px)", bottom: 4, width: 150, height: 130 },
   };
-  const mate = MATE_CRAFT[station] ? workmate(game) : undefined;
-  const mateFigure = mate ? artFor("figures/companions", mate.id) : undefined;
+  const mateSkill = MATE_CRAFT[station];
+  const mate = mateSkill ? workmate(game, mateSkill) : undefined;
+  const mateFigure = mate ? artFor("figures/companions", mate.id, "mid") : undefined;
   const HERO_LEFT: Record<string, string> = { cooking: "24%", alchemy: "20%", forge: "18%", scribe: "26%", tempering: "calc(50% - 40px)" };
 
   return (

@@ -13,6 +13,8 @@ interface Drop {
 }
 
 const LIFE_MS = 1700;
+/** Skills whose XP grows steadily rather than in lumps: no drops. */
+const QUIET_SKILLS = new Set<IdleSkillId>(["meditation"]);
 
 export const XpDrops: React.FC<{ skill: IdleSkillId; xp: number; className?: string }> = ({ skill, xp, className }) => {
   const prev = useRef(xp);
@@ -35,6 +37,8 @@ export const XpDrops: React.FC<{ skill: IdleSkillId; xp: number; className?: str
     setDrops([]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [skill]);
+  // Meditation's XP trickles in every second: a “+1” each second over its bar was only noise (playtest, Dec 2026).
+  if (QUIET_SKILLS.has(skill)) return null;
   return (
     <div className={className ?? "pointer-events-none absolute right-2 top-2 z-[6] flex flex-col items-end gap-0.5"} aria-hidden="true">
       {drops.map((d) => (

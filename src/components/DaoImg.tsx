@@ -4,6 +4,8 @@ interface DaoImgProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   src: string;
   fallback?: React.ReactNode;
   maxRetries?: number;
+  /** Show the moment it arrives, without the fade: small icons in a list (dozens of fades while scrolling cost a phone frames). */
+  noFade?: boolean;
 }
 
 /**
@@ -24,6 +26,7 @@ export const DaoImg: React.FC<DaoImgProps> = ({
   src,
   fallback = null,
   maxRetries = 2,
+  noFade = false,
   onError,
   referrerPolicy = "no-referrer",
   decoding = "async",
@@ -75,7 +78,7 @@ export const DaoImg: React.FC<DaoImgProps> = ({
       onLoad={(e) => {
         // Arrived while its window was still holding back (useWindowReady): the window's entrance is
         // the reveal, so no fade of its own.
-        const waiting = Boolean(e.currentTarget.closest("[data-window-wait]"));
+        const waiting = noFade || Boolean(e.currentTarget.closest("[data-window-wait]"));
         setPhase((p) => (p === "loading" ? (waiting ? "ready" : "in") : p));
         rest.onLoad?.(e);
       }}

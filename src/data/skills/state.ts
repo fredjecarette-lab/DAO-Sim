@@ -97,6 +97,13 @@ export function normalizeSkillsState(raw: unknown): SkillsState {
       ? {
           work: {
             ...(typeof (r.work as Record<string, unknown>).mate === "string" ? { mate: (r.work as Record<string, unknown>).mate as string } : {}),
+            ...(isObj((r.work as Record<string, unknown>).mates)
+              ? {
+                  mates: Object.fromEntries(
+                    Object.entries((r.work as Record<string, unknown>).mates as Record<string, unknown>).filter(([, v]) => typeof v === "string")
+                  ) as Partial<Record<IdleSkillId, string>>,
+                }
+              : {}),
             hours: numRecord((r.work as Record<string, unknown>).hours),
             paid: numRecord((r.work as Record<string, unknown>).paid),
             scenes: numRecord((r.work as Record<string, unknown>).scenes),

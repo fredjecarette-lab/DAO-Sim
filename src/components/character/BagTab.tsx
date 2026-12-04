@@ -18,7 +18,8 @@ import type {
   ScrollDef,
   ScrollKey,
 } from "../../types/game";
-import { Button, EmptyState, FilterChips, ItemIcon, ItemKind, Panel, ScrollHeader, Seal, Sheet, Stagger } from "../ui";
+import { Button, ChoicePicker, EmptyState, FilterChips, ItemIcon, ItemKind, Panel, ScrollHeader, Seal, Sheet, Stagger } from "../ui";
+import { Portrait } from "../companions/shared";
 import { SLOT_LABEL, gearStatLine, temperCost, wornByMap } from "./gear";
 import { itemRarity } from "../../data/itemRarity";
 import { canAfford, canReroll, nextRarity, reforgeCost } from "../../game/reforge";
@@ -246,22 +247,22 @@ export const BagTab: React.FC<BagTabProps> = ({
             </div>
             {onReforge && <ReforgePanel game={game} g={g} onReforge={onReforge} />}
             {companions.length > 0 && companionCanWear && (
-              <div className="mt-2 flex items-center gap-2">
-                <select
-                  aria-label="Companion to give this gear to"
+              <div className="mt-2 flex items-start gap-2">
+                <ChoicePicker
+                  className="flex-1"
+                  label="Companion to give this gear to"
                   value={companionPick}
-                  onChange={(e) => setCompanionPick(e.target.value)}
-                  className="dao-input min-h-[44px] min-w-0 flex-1 rounded-md px-2 text-[13px] text-ink"
-                >
-                  {companions.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.name}
-                    </option>
-                  ))}
-                </select>
+                  onChange={setCompanionPick}
+                  options={companions.map((c) => ({
+                    value: c.id,
+                    label: c.name,
+                    icon: <Portrait c={c} round className="h-8 w-8 border border-ink-2/30" />,
+                  }))}
+                />
                 <Button
                   variant="ghost"
                   size="sm"
+                  className="mt-0.5"
                   disabled={!companionPick || holder?.companionId === companionPick}
                   onClick={() => onEquipCompanion(companionPick, g.slot, g.uid)}
                 >
@@ -427,20 +428,19 @@ export const BagTab: React.FC<BagTabProps> = ({
             {it.def.kind === "combat" ? (
               <p className="mt-2 text-[12px] text-ink-3">Used in battle, by itself or by you</p>
             ) : k === "companionManual" ? (
-              <div className="mt-3 flex items-center gap-2">
-                <select
-                  aria-label="Companion to receive the manual"
+              <div className="mt-3 flex items-start gap-2">
+                <ChoicePicker
+                  className="flex-1"
+                  label="Companion to receive the manual"
                   value={companionPick}
-                  onChange={(e) => setCompanionPick(e.target.value)}
-                  className="dao-input min-h-[44px] min-w-0 flex-1 rounded-md px-2 text-[13px] text-ink"
-                >
-                  {companions.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.name}
-                    </option>
-                  ))}
-                </select>
-                <Button variant="jade" size="sm" disabled={!companionPick} onClick={() => onUseScroll(k, companionPick)}>
+                  onChange={setCompanionPick}
+                  options={companions.map((c) => ({
+                    value: c.id,
+                    label: c.name,
+                    icon: <Portrait c={c} round className="h-8 w-8 border border-ink-2/30" />,
+                  }))}
+                />
+                <Button variant="jade" size="sm" className="mt-0.5" disabled={!companionPick} onClick={() => onUseScroll(k, companionPick)}>
                   Bestow
                 </Button>
               </div>

@@ -36,6 +36,7 @@ import { currentActivity } from "../game/skillsEngine";
 import { LoreCategoryId } from "../data/loreArchive";
 import {
   Button,
+  ChoicePicker,
   EmptyState,
   FadeSwitch,
   FilterChips,
@@ -49,6 +50,7 @@ import {
   Stagger,
   cx,
 } from "./ui";
+import { Portrait } from "./companions/shared";
 import { AboutNote, ClampText, CommissionsPanel, LaterFold, LockNote, NeedChip, SkillLink, splitSoon } from "./sect/SectParts";
 
 /** Tier edge colours for forged gear tiles (T1 plain → T5 gilded). */
@@ -168,20 +170,21 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
             <span className="text-[13px] font-semibold leading-snug text-ink">Work-crew steward</span>
             <span className="shrink-0 text-[11px] font-semibold text-jade">{crew.roleLabel}</span>
           </div>
-          <p className="text-[11.5px] leading-snug text-ink-3">+20% gathering speed · better odds of rare forged gear</p>
-          <select
-            aria-label="Work-crew steward"
+          <ChoicePicker
+            className="mt-1.5"
+            label="Work-crew steward"
             value={crewId}
-            onChange={(e) => onAssignSteward("workshop", e.target.value ? e.target.value : null)}
-            className="mt-1.5 min-h-[44px] w-full rounded-lg border border-ink-2/25 bg-paper-4 px-2.5 text-[13px] font-medium text-ink"
-          >
-            <option value="">No steward</option>
-            {crewChoices.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name} (Lv.{c.level} {c.combatRole})
-              </option>
-            ))}
-          </select>
+            onChange={(id) => onAssignSteward("workshop", id || null)}
+            options={[
+              { value: "", label: "No steward", icon: <Seal glyph="無" tone="muted" size={32} /> },
+              ...crewChoices.map((c) => ({
+                value: c.id,
+                label: c.name,
+                sub: `Lv.${c.level} · ${c.combatRole}`,
+                icon: <Portrait c={c} round className="h-8 w-8 border border-ink-2/30" />,
+              })),
+            ]}
+          />
         </Panel>
       )}
 
@@ -724,18 +727,18 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
           </div>
         </div>
         {recipe.kind === "companion" && recruited.length > 0 && count > 0 && (
-          <select
-            aria-label={`Companion for ${recipe.name}`}
+          <ChoicePicker
+            className="mt-2"
+            label={`Companion for ${recipe.name}`}
             value={targetCompanionId}
-            onChange={(e) => setTargetCompanionId(e.target.value)}
-            className="mt-2 min-h-[44px] w-full rounded-lg border border-ink-2/25 bg-paper-4 px-2.5 text-[13px] font-medium text-ink"
-          >
-            {recruited.map((c) => (
-              <option key={c.id} value={c.id}>
-                For {c.name} (Lv.{c.level})
-              </option>
-            ))}
-          </select>
+            onChange={setTargetCompanionId}
+            options={recruited.map((c) => ({
+              value: c.id,
+              label: `For ${c.name}`,
+              sub: `Lv.${c.level}`,
+              icon: <Portrait c={c} round className="h-8 w-8 border border-ink-2/30" />,
+            }))}
+          />
         )}
         <div className="mt-2 flex items-center gap-2">
           <InputChips stones={recipe.costStones} stonesHave={stones} materials={recipe.materials} resources={resources} />

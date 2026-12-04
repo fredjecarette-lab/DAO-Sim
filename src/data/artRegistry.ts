@@ -43,6 +43,24 @@ for (const [path, url] of Object.entries(SMALL_FILES)) {
   if (m) SMALL_BY_KEY.set(m[1], url);
 }
 
+// Mid-size copies (1080 px on the long side, vite.config.ts smallArtCopies) of the paintings drawn inside a page: a
+// scene, a banner, a tile. Full-screen paintings keep the original.
+let MID_FILES: Record<string, string> = {};
+try {
+  MID_FILES = import.meta.glob("../art/gemini/{zones,figures,props,cities,domains}/**/*.{webp,png,jpg}", {
+    eager: true,
+    query: "?mid",
+    import: "default",
+  }) as Record<string, string>;
+} catch {
+  MID_FILES = {};
+}
+const MID_BY_KEY = new Map<string, string>();
+for (const [path, url] of Object.entries(MID_FILES)) {
+  const m = /\.\.\/art\/gemini\/(.+)\.(webp|png|jpg)$/.exec(path);
+  if (m) MID_BY_KEY.set(m[1], url);
+}
+
 // A painting (webp/png/jpg) always wins over an SVG sketch with the same id, so a painted
 // replacement can simply be dropped next to the old placeholder.
 const RANK: Record<string, number> = { svg: 0, jpg: 1, png: 2, webp: 3 };
@@ -57,13 +75,15 @@ for (const [path, url] of Object.entries(FILES)) {
   RANK_OF.set(m[1], rank);
 }
 
-/** URL of a Gemini-made image, e.g. artFor("creatures", "bamboo_hollows_silver_kit"), or undefined. With `small`, its
- *  192 px icon copy where one exists (for pictures drawn at 64 px or less), else the original. */
-export function artFor(category: string, id: string, small = false): string | undefined {
+/** URL of a Gemini-made image, e.g. artFor("creatures", "bamboo_hollows_silver_kit"), or undefined. With `true`, its
+ *  192 px icon copy where one exists (for pictures drawn at 64 px or less); with "mid", its 1080 px copy (a region
+ *  painting, figure, prop, city or domain drawn inside a page); else the original. */
+export function artFor(category: string, id: string, size: boolean | "mid" = false): string | undefined {
   const key = `${category}/${id}`;
   const url = BY_KEY.get(key);
-  if (!small || !url || url.endsWith(".svg")) return url;
-  return SMALL_BY_KEY.get(key) ?? url;
+  if (!size || !url || url.endsWith(".svg")) return url;
+  if (size === "mid") return MID_BY_KEY.get(key) ?? url;
+  return SMALL_BY_KEY.get(key) ?? MID_BY_KEY.get(key) ?? url;
 }
 
 /** How many drop-in images exist (for the art guide / debugging). */

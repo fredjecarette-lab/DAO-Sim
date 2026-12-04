@@ -1,3 +1,4 @@
+import { smallArt } from "../../utils/smallArt";
 import React from "react";
 import { sceneText } from "../ui/SceneText";
 import { Check, ChevronDown, Lock } from "lucide-react";
@@ -83,8 +84,9 @@ export const Portrait: React.FC<{
   className?: string;
   round?: boolean;
 }> = ({ c, src, alt, className, round }) => (
+  // Drawn at 128 px or less everywhere: the 256 px copy (a phone decoded the 896×1200 portrait for every 40 px face).
   <DaoImg
-    src={src ?? c.portraitUrl}
+    src={smallArt(src ?? c.portraitUrl) ?? ""}
     alt={alt ?? c.name}
     className={cx("shrink-0 object-cover object-top", round ? "rounded-full" : "rounded-md", className)}
     fallback={

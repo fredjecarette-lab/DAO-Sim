@@ -40,6 +40,9 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   Drop-in icon art (items, gear, skills, outfits, creatures, techniques, spots, blessings, roots) also gets a 192 px
   copy at build time: `artFor(category, id, true)` where a picture is drawn at 64 px or less (ItemIcon, ArtSeal do this);
   decoding the 1024 px originals for icons made scrolling stutter on the phone.
+  Region paintings, figures, props, cities and domains also get a 1080 px copy: `artFor(category, id, "mid")` wherever
+  one is drawn inside a page (a scene, a banner, a tile, a portrait in a list); only full-screen paintings use the
+  original (a 1920 px painting in a 64 px banner was re-decoded on every scroll back). `Portrait` uses `smallArt`.
 - Briefs for Gemini: `docs/GEMINI_BRIEF*.md`, `docs/gemini-content/` (e.g. WARDROBE_BRIEF.md). `PLACES_BRIEF.md`
   (the 14 regions = hunting grounds + creatures, secret realms, domains, cities, spots; gathering spots
   lie in the regions, `src/data/regions.ts`) is generated from the

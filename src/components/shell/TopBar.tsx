@@ -1,3 +1,4 @@
+import { smallArt } from "../../utils/smallArt";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { formatNum } from "../../utils/formatNum";
 import { closeWindows } from "../../utils/windowNav";
@@ -320,7 +321,7 @@ export const TopBar: React.FC<TopBarProps> = ({
         >
           <span className="relative block h-9 w-9 shrink-0 overflow-hidden rounded-full border-2 border-gold-2 bg-lacquer-2">
             <DaoImg
-              src={portraitUrl}
+              src={smallArt(portraitUrl) ?? portraitUrl}
               alt=""
               style={{ filter: portraitFilter }}
               className="h-full w-full scale-[1.35] object-cover object-[center_14%]"

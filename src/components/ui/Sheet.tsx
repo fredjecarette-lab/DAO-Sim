@@ -75,21 +75,32 @@ export const Sheet: React.FC<SheetProps> = ({
 
 /**
  * Pull the sheet down by its handle or header to close it (playtest: "the little line on top can't be
- * dragged down"). The drag moves a wrapper around the panel, so on release the panel's own exit slide
- * carries on from where the finger left it; a short pull springs back.
+ * dragged down"). The drag moves a wrapper around the panel (its own layer from the start, so the first pull
+ * repaints nothing), and the veil behind lightens with the pull. Let go far enough or with a flick and the
+ * sheet carries on down at the finger's speed and the veil fades, then the window closes (owner, Dec 2026:
+ * the pull felt less smooth than the ✕: it stopped dead and restarted as a fresh slide); a short pull springs
+ * back. Only transform and opacity change, written straight to the elements (no React render per move).
  */
 export function useDragToClose(onClose: () => void) {
   const wrapRef = useRef<HTMLDivElement>(null);
-  const drag = useRef<{ id: number; y0: number; dy: number; t: number; v: number } | null>(null);
-  const set = (dy: number, animate: boolean) => {
+  const veilRef = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ id: number; y0: number; dy: number; t: number; v: number; h: number } | null>(null);
+  const closing = useRef(false);
+  const set = (dy: number, ms: number, h = 400, ease = "cubic-bezier(0.22, 1, 0.36, 1)") => {
     const el = wrapRef.current;
-    if (!el) return;
-    el.style.transition = animate ? "transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)" : "none";
-    el.style.transform = dy > 0 ? `translateY(${dy}px)` : "";
+    const veil = veilRef.current;
+    if (el) {
+      el.style.transition = ms ? `transform ${ms}ms ${ease}` : "none";
+      el.style.transform = dy > 0 ? `translate3d(0, ${dy}px, 0)` : "";
+    }
+    if (veil) {
+      veil.style.transition = ms ? `opacity ${ms}ms ${ease}` : "none";
+      veil.style.opacity = dy > 0 ? String(Math.max(0, 1 - (dy / Math.max(1, h)) * 0.85)) : "";
+    }
   };
   const onPointerDown = (e: React.PointerEvent) => {
-    if (e.button !== 0 || (e.target as HTMLElement).closest("button, a, input, select, textarea")) return;
-    drag.current = { id: e.pointerId, y0: e.clientY, dy: 0, t: e.timeStamp, v: 0 };
+    if (closing.current || e.button !== 0 || (e.target as HTMLElement).closest("button, a, input, select, textarea")) return;
+    drag.current = { id: e.pointerId, y0: e.clientY, dy: 0, t: e.timeStamp, v: 0, h: wrapRef.current?.offsetHeight ?? 400 };
     (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
   };
   const onPointerMove = (e: React.PointerEvent) => {
@@ -97,22 +108,33 @@ export function useDragToClose(onClose: () => void) {
     if (!d || d.id !== e.pointerId) return;
     const dy = Math.max(0, e.clientY - d.y0);
     const dt = Math.max(1, e.timeStamp - d.t);
-    d.v = (dy - d.dy) / dt;
+    // Smoothed, so one uneven sample does not decide a flick.
+    d.v = d.v * 0.4 + ((dy - d.dy) / dt) * 0.6;
     d.dy = dy;
     d.t = e.timeStamp;
-    set(dy, false);
+    set(dy, 0, d.h);
   };
   const onPointerEnd = (e: React.PointerEvent) => {
     const d = drag.current;
     if (!d || d.id !== e.pointerId) return;
     drag.current = null;
-    const h = wrapRef.current?.offsetHeight ?? 400;
+    const h = d.h;
     // Far enough (a quarter of the sheet, at least 80px) or a quick flick down closes it.
     if (d.dy > Math.max(80, h * 0.25) || (d.v > 0.6 && d.dy > 24)) {
-      onClose();
-      // A window that must stay open (it ignores the close) springs back instead of hanging half-way.
-      window.setTimeout(() => set(0, true), 420);
-    } else set(0, true);
+      // Carry on down from the finger's speed (at least a brisk pace), easing out at the bottom.
+      const rest = h + 24 - d.dy;
+      const ms = Math.round(Math.min(280, Math.max(140, rest / Math.max(1.6, d.v * 1.2))));
+      closing.current = true;
+      set(h + 24, ms, h, "cubic-bezier(0.3, 0.7, 0.4, 1)");
+      window.setTimeout(() => {
+        onClose();
+        // A window that must stay open (it ignores the close) springs back instead of staying away.
+        window.setTimeout(() => {
+          closing.current = false;
+          if (wrapRef.current?.isConnected) set(0, 260, h);
+        }, 420);
+      }, ms);
+    } else set(0, 220, h);
   };
   const grab = {
     onPointerDown,
@@ -121,7 +143,7 @@ export function useDragToClose(onClose: () => void) {
     onPointerCancel: onPointerEnd,
     style: { touchAction: "none" } as React.CSSProperties,
   };
-  return { wrapRef, grab };
+  return { wrapRef, veilRef, grab };
 }
 
 /** The open sheet (mounts with each opening, so it can wait for its pictures: useWindowReady). */
@@ -144,7 +166,7 @@ const SheetLayer: React.FC<Omit<SheetProps, "open"> & { titleId: string }> = ({
   useLayoutEffect(registerWindowLayer, []);
   // The top bar stays usable above it; tapping it closes the sheet (utils/windowNav.ts).
   useEffect(() => onCloseWindows(onClose), [onClose]);
-  const { wrapRef, grab } = useDragToClose(onClose);
+  const { wrapRef, veilRef, grab } = useDragToClose(onClose);
   return (
     <motion.div
       className="fixed inset-0 z-50 flex items-end justify-center sm:items-center"
@@ -152,6 +174,8 @@ const SheetLayer: React.FC<Omit<SheetProps, "open"> & { titleId: string }> = ({
       animate={{ opacity: 1 }}
       exit={{ opacity: 1, pointerEvents: "none" }}
     >
+      {/* The veil's own wrapper lightens as the sheet is pulled down (useDragToClose). */}
+      <div ref={veilRef} className="absolute inset-0" style={{ willChange: "opacity" }}>
       <motion.div
         aria-hidden="true"
         // A warm ink veil that darkens together with the slide (it used to go dark at once while the
@@ -163,7 +187,8 @@ const SheetLayer: React.FC<Omit<SheetProps, "open"> & { titleId: string }> = ({
         exit={{ opacity: 0 }}
         transition={{ duration: 0.26, ease: EASE_INK }}
       />
-      <div ref={wrapRef} className="relative flex w-full max-w-[520px] justify-center">
+      </div>
+      <div ref={wrapRef} className="relative flex w-full max-w-[520px] justify-center" style={{ willChange: "transform" }}>
       <motion.div
         ref={panelRef}
         role="dialog"

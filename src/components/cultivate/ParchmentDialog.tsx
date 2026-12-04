@@ -90,7 +90,7 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
   // The page dims at once (the tap is felt); the card arrives when its pictures and lettering are ready.
   const ready = useWindowReady(panelRef);
   // A bottom sheet (with its handle) closes when pulled down by the handle or header, like Sheet.
-  const { wrapRef, grab } = useDragToClose(onClose);
+  const { wrapRef, veilRef, grab } = useDragToClose(onClose);
   // Opened over (or straight after) another window: the dim carries over instead of fading in again.
   const [carry] = useState(backdropCarriesOver);
   useLayoutEffect(registerWindowLayer, []);
@@ -115,6 +115,7 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
       animate={{ opacity: 1 }}
       exit={{ opacity: 1, pointerEvents: "none" }}
     >
+      <div ref={veilRef} className="absolute inset-0" style={{ willChange: "opacity" }}>
       <motion.div
         aria-hidden="true"
         // A warm ink veil that darkens together with the card (it used to go dark at once while the
@@ -127,7 +128,8 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
         exit={{ opacity: 0 }}
         transition={{ duration: 0.26, ease: EASE_INK }}
       />
-      <div ref={wrapRef} className={cx("relative flex w-full justify-center", fullscreen ? "h-full" : width === "lg" ? "max-w-[640px]" : "max-w-[520px]")}>
+      </div>
+      <div ref={wrapRef} className={cx("relative flex w-full justify-center", fullscreen ? "h-full" : width === "lg" ? "max-w-[640px]" : "max-w-[520px]")} style={center ? undefined : { willChange: "transform" }}>
       <motion.div
         ref={panelRef}
         role="dialog"

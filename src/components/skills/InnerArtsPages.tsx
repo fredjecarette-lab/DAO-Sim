@@ -29,7 +29,7 @@ export const MeditationPage: React.FC<{ game: GameState; actions: LifeSkillActio
     <div className="space-y-4">
       <Panel animate>
         <ScrollHeader title="Your meditation" meta={current.name} />
-        <div className="grid grid-cols-2 gap-1.5">
+        <div className="grid grid-cols-2 gap-2">
           <StatTile label="Idle Qi" value={`+${((lvl - 1) * SKILL_TUNING.meditationQiPerLevel * 100).toFixed(1)}%`} tone="jade" />
           <StatTile label="Meditate Qi" value={`+${((lvl - 1) * SKILL_TUNING.meditationTapPerLevel * 100).toFixed(1)}%`} tone="gold" />
         </div>

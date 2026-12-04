@@ -499,7 +499,7 @@ export const BagTab: React.FC<BagTabProps> = ({
           body="Gather, brew and forge in your Sect"
         />
       ) : (
-        <Stagger key={filter} as="ul" className="grid grid-cols-4 gap-2 min-[400px]:grid-cols-5">
+        <Stagger key={filter} as="ul" className="grid grid-cols-4 gap-x-2 gap-y-3 min-[400px]:grid-cols-5">
           {shown.map((it) => {
             const isWorn = it.kind === "gear" && worn.has(it.gear.uid);
             return (

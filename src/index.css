@@ -49,7 +49,7 @@
 
   /* Shell metrics (top bar / bottom nav) used by layout + tutorial spotlight. */
   --topbar-h: 56px;
-  --qibar-h: 9px;
+  --qibar-h: 6px;
   --nav-h: 62px;
   /* Safe areas: the larger of Capacitor's injected insets (Android, capacitor.config.ts SystemBars) and the
      browser's own, so the camera cutout and the gesture bar are always cleared. */
@@ -362,6 +362,14 @@ h1, h2, h3, h4, .font-heading, .font-seal {
 /* Folding <details> (How it works, the journal's notes, settings): the content eases open and shut instead of
    popping in and vanishing (owner, Dec 2026: folds that did not roll out smoothly). A WebView too old for
    ::details-content just opens them as before. Toggled blocks in React use SmoothCollapse, the same motion. */
+/* A row of small actions in threes that always fills the width: a last row of two splits it in halves, a lone
+   last one takes it all (no gap at the end of a row). */
+.grid-fill-3 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.5rem; }
+.grid-fill-3 > * { grid-column: span 2; }
+.grid-fill-3 > :last-child:nth-child(3n + 2),
+.grid-fill-3 > :nth-last-child(2):nth-child(3n + 1) { grid-column: span 3; }
+.grid-fill-3 > :last-child:nth-child(3n + 1) { grid-column: span 6; }
+
 @supports selector(::details-content) {
   details {
     interpolate-size: allow-keywords;

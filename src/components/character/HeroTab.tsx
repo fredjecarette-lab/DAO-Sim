@@ -276,7 +276,7 @@ export const HeroTab: React.FC<HeroTabProps> = ({
         )}
         </SmoothCollapse>
 
-        <div className="mt-3 grid grid-cols-4 gap-1.5">
+        <div className="mt-3 grid grid-cols-4 gap-2">
           <StatTile label="Power" value={<TickNumber value={stats.power} />} />
           <StatTile label="Qi/s" value={stats.qiPerSec < 100 ? stats.qiPerSec.toFixed(1) : formatQi(stats.qiPerSec)} tone="jade" />
           <StatTile label="Crit" value={`${stats.critPct}%`} />
@@ -354,7 +354,7 @@ export const HeroTab: React.FC<HeroTabProps> = ({
       <Panel>
         <ScrollHeader title="Fame & Renown" />
         <p className="-mt-1 mb-2.5 font-heading text-[16px] font-bold text-ink">{publicTitle}</p>
-        <div className="grid grid-cols-3 gap-1.5">
+        <div className="grid grid-cols-3 gap-2">
           <StatTile label="Renown" value={game.fame.renown} tone="jade" />
           <StatTile label="Dread" value={game.fame.dread} tone="vermilion" />
           <StatTile label="Influence" value={game.fame.influence} tone="gold" />

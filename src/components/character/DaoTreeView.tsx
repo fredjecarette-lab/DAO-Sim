@@ -86,7 +86,7 @@ export const DaoTreeView: React.FC<DaoTreeViewProps> = ({ game, onUpgradeSkill, 
     <div className="space-y-4">
       <Panel animate>
         <ScrollHeader title="Dao Tree" meta={`${spent}/${daoTreeTotalCost()} Insight invested`} />
-        <div className="grid grid-cols-3 gap-1.5">
+        <div className="grid grid-cols-3 gap-2">
           <StatTile label="Insight" value={game.insightPoints} tone="jade" rootProps={{ "data-reward-target": "insight" }} />
           <StatTile label="Ranks" value={`${totalRanks}/${maxRanks}`} />
           <StatTile label="Keystones" value={`${keystonesDone}/${DAO_KEYSTONES.length}`} tone="gold" />

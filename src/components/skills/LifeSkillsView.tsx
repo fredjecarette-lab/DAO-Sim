@@ -172,7 +172,7 @@ const SkillGrid: React.FC<{ game: GameState; onOpenSkill: (s: IdleSkillId) => vo
 
       {GROUPS.map((group) => (
         <section key={group} aria-label={GROUP_LABEL[group]}>
-          <h3 className="mb-1.5 mt-1 flex items-center gap-2 px-0.5 font-heading text-[15px] font-bold text-ink">
+          <h3 className="mb-2.5 mt-2 flex items-center gap-2 px-0.5 font-heading text-[15px] font-bold text-ink">
             {GROUP_LABEL[group]}
             <span className="h-px flex-1 bg-[color:var(--hairline)]" />
             {group === "combat" && (
@@ -181,7 +181,7 @@ const SkillGrid: React.FC<{ game: GameState; onOpenSkill: (s: IdleSkillId) => vo
               </span>
             )}
           </h3>
-          <Stagger className="grid grid-cols-2 gap-2">
+          <Stagger className="grid grid-cols-2 gap-3">
             {SKILL_ORDER.filter((s) => SKILL_DEFS[s].group === group).map((s) => (
               <SkillCard key={s} game={game} skill={s} onOpen={() => onOpenSkill(s)} />
             ))}

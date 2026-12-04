@@ -102,13 +102,14 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   and its content, a list and its button: `ScrollHeader` gives this); 8 px between tiles in a grid and between buttons
   in a row (`gap-2`; skill and portrait card grids `gap-3`); 6 px between chips; 2-4 px between a name and its sub line.
   A row of small actions in threes uses `grid-fill-3` (index.css) so a short last row still fills the width.
-  Motion stays at 60-120 fps: animate transform and opacity only (folds are the one height animation, SmoothCollapse);
-  no per-frame JS layout reads.
+  Motion stays at 60-120 fps: animate transform and opacity only, never height, top or grid rows (they re-lay and
+  repaint the page every frame and stuttered on the phone); no per-frame JS layout reads.
 - Anything that unrolls brings itself into view: `SmoothCollapse` and `ChoicePicker` scroll the page or sheet just
   enough when the opened part would end below the screen, and so does every `<details>` (utils/reveal.ts).
-- Folds: a toggled block uses `SmoothCollapse` (ui; builds its contents, then rolls out, keeps them while folding
-  shut); a `<details>` eases open by itself (index.css, `::details-content`). Never `{open && <div className="anim-unroll">}`
-  for a fold: it popped in and vanished at once. Seals, stamps and icons sit straight (no resting tilt).
+- Folds: a toggled block uses `SmoothCollapse` (ui; builds its contents, then slides out, keeps them while folding
+  shut); every `<details>` folds the same way by itself (`installDetailsMotion`). Both go through `utils/foldMotion.ts`
+  (FLIP: the layout changes once, then the opened part slides from under its header and what lies below glides, all
+  transforms). Never `{open && <div className="anim-unroll">}` for a fold: it popped in and vanished at once. Seals, stamps and icons sit straight (no resting tilt).
 - Skills: Character › Life is each skill's record (level, what each level opens, mastery) with a button to where it is
   worked; the work happens at that place (halls, Spirit Vein, Training Grounds, the Shrine at the Mountain Gate, the Abode,
   the hunting grounds): `src/components/skills/skillPlaces.ts`. Link "go do X" buttons to the place, not to Life.

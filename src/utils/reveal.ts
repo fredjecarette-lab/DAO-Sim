@@ -54,20 +54,3 @@ export function revealOpened(head: HTMLElement, body: HTMLElement, margin?: numb
   const bottom = r.top + (own === "auto" || own === "scroll" ? body.offsetHeight : body.scrollHeight);
   revealSpan(head, top, bottom, margin);
 }
-
-/** `<details>` anywhere ease open by themselves (index.css); this brings an opened one into view. Call once. */
-export function installDetailsReveal() {
-  document.addEventListener(
-    "toggle",
-    (e) => {
-      const d = e.target;
-      if (!(d instanceof HTMLDetailsElement) || !d.open) return;
-      const summary = d.querySelector("summary");
-      let bottom = 0;
-      for (const ch of Array.from(d.children)) if (ch !== summary) bottom = Math.max(bottom, (ch as HTMLElement).getBoundingClientRect().bottom);
-      if (!bottom) return;
-      revealSpan(d, (summary ?? d).getBoundingClientRect().top, bottom);
-    },
-    true
-  );
-}

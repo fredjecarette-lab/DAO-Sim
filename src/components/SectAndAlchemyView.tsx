@@ -1,4 +1,5 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { sectWalkers } from "../game/sectWalkers";
 import { SmoothCollapse } from "./ui/SmoothCollapse";
 import { LifeSkillsView, type LifeSkillsViewProps } from "./skills/LifeSkillsView";
 import { SkillSeal, SkillXpStrip } from "./skills/skillUi";
@@ -340,6 +341,12 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
   const now = Date.now();
   const readyPlots = game.plots.filter((p) => p.crop && now >= p.endTime).length;
 
+  // The map has room for four walkers: those holding a post first, then the closest bonds.
+  const walkers = useMemo(
+    () => sectWalkers(game, companions, 4),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [companions, game.stewards, game.lifeSkills?.overseers, game.lifeSkills?.work]
+  );
   const restoredCount = BUILDINGS.filter((b) => (buildings[b.id] ?? 0) > 0).length;
   const totalLevels = BUILDINGS.reduce((sum, b) => sum + Math.min(b.maxLevel, buildings[b.id] ?? 0), 0);
   const maxTotalLevels = BUILDINGS.reduce((sum, b) => sum + b.maxLevel, 0);
@@ -440,7 +447,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
           <MountainSectMap
             sectStyle={sectStyle}
             buildings={buildings}
-            companions={companions}
+            companions={walkers}
             arrivedVisitorsCount={arrivedVisitorsCount}
             upgradeReady={upgradeReady}
             constructingId={buildJob?.targetId ?? null}

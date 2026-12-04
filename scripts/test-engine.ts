@@ -5,7 +5,7 @@ import { spawnSync } from "node:child_process";
 //   npm test        (or: npx tsx scripts/test-engine.ts)
 
 import { TRAIL_LINES, TRAIL_RIDDLES, TRAIL_TREASURES } from "../src/data/trails";
-import { TRAIL_TUNING, handOver, openSlip, rollSlipForKills, stepRiddle, stepTrail } from "../src/game/trails";
+import { TRAIL_TUNING, abandonTrail, handOver, knowsCraft, openSlip, rollSlipForGathering, rollSlipForKills, searchNeeded, stepRiddle, stepTrail } from "../src/game/trails";
 import { WORK_TOGETHER } from "../src/data/companions/workTogether";
 import { WORK_CRAFTS, setWorkmate, stepWorkTogether, workXpBonus } from "../src/game/workTogether";
 import { guardianMarkOnWin } from "../src/game/martialEngine";
@@ -636,6 +636,31 @@ test("treasure trails: slips drop, riddles lead on, the casket pays and fills th
   const shown = resolveMoment(s, now);
   assert.ok(shown.trails?.casket?.shown && !shown.pendingMoment, "the casket scene did not close");
   assert.equal(normalizeState(JSON.parse(JSON.stringify(shown))).trails?.done?.bamboo, 1, "trails lost on load");
+});
+
+test("treasure trails: a craft's slip asks for it, and a companion who knows the craft helps", () => {
+  const base = normalizeState(JSON.parse(JSON.stringify(defaultState())));
+  const [id, def] = Object.entries(WORK_TOGETHER).find(([, d]) => d.craft === "mining")!;
+  const other = Object.keys(WORK_TOGETHER).find((k) => k !== id && WORK_TOGETHER[k].craft !== "mining")!;
+  const real = Math.random;
+  Math.random = () => 0;
+  let s = rollSlipForGathering(base, 0, 1, 3_600_000, Date.now(), "mining");
+  assert.equal(s.trails?.crafts?.bamboo, "mining", "the slip forgot where it was found");
+  s = { ...s, companions: s.companions.map((c) => (c.id === id || c.id === other ? { ...c, recruited: true } : c)) } as typeof base;
+  assert.ok(knowsCraft(s, id, def.craft) && !knowsCraft(s, other, "mining"), "who knows mining");
+  const withHer = openSlip(s, "bamboo", id, () => true)!;
+  const alone = openSlip(s, "bamboo", other, () => true)!;
+  Math.random = real;
+  const a = withHer.trails!.active!;
+  assert.ok(a.craft === "mining" && a.knows && !alone.trails!.active!.knows, "the craft bonus was not set");
+  assert.ok(!withHer.trails?.crafts?.bamboo, "the open slip kept its craft in hand");
+  assert.ok(
+    a.steps.some((st) => (st.kind === "skill" && st.skill === "mining") || (st.kind === "item" && GATHERING_NODES.some((n) => n.skill === "mining" && n.primaryDrop.key === st.key))),
+    "no riddle asks for mining"
+  );
+  assert.equal(searchNeeded(a), TRAIL_TUNING.searchMs * TRAIL_TUNING.knowSearch);
+  const back = abandonTrail(withHer);
+  assert.equal(back.trails?.crafts?.bamboo, "mining", "a slip set aside lost its craft");
 });
 
 test("stances: Might and Vitality carry over from older saves, and a stance steers the XP", () => {

@@ -5,6 +5,9 @@
 // gathering at the right place for a little while (offline too) or reaching the level finds the next riddle by
 // itself; things to bring are handed over. At the end the two of you open a casket: stones, materials and, often, one
 // of the old wanderer's treasures (a Collection Log shelf). Words: data/trails/*. Screen: components/trails/.
+// A slip found at a craft (gathering or crafting) carries it: one riddle asks for that craft, and a companion who
+// knows the craft (their favoured one, its overseer or keeper, or beside you at it) finds the riddles faster and
+// fills the casket richer (owner, Dec 2026: choosing who reads it with you should matter).
 
 import type { GameState, IdleSkillId, ResourceKey } from "../types/game";
 import type { TrailTier } from "../data/trails/types";
@@ -17,6 +20,7 @@ import { regionIndexOf } from "../data/regions";
 import { SKILL_DEFS } from "../data/skills/skillDefs";
 import { levelForXp } from "../data/skills/xp";
 import { recordFinds } from "./collectionLog";
+import { companionsFavouring, mateMap, getWork } from "./workTogether";
 
 export type { TrailTier } from "../data/trails/types";
 
@@ -50,6 +54,10 @@ export const TRAIL_TUNING = {
   searchMs: 90_000,
   /** Bond with the companion who read it with you, at the casket. */
   bond: 4,
+  /** With a companion who knows the slip's craft: time to find a riddle, materials, added treasure chance. */
+  knowSearch: 0.5,
+  knowItems: 1.5,
+  knowTreasure: 0.2,
 };
 
 export type TrailStep =
@@ -61,6 +69,10 @@ export type TrailStep =
 export interface ActiveTrail {
   tier: TrailTier;
   companionId?: string;
+  /** The craft the slip was found at. */
+  craft?: IdleSkillId;
+  /** The companion knows that craft (fixed when the seal is broken). */
+  knows?: boolean;
   steps: TrailStep[];
   /** The riddle you are on. */
   at: number;
@@ -72,6 +84,9 @@ export interface ActiveTrail {
 export interface TrailCasket {
   tier: TrailTier;
   companionId?: string;
+  craft?: IdleSkillId;
+  /** Richer for a companion who knew the craft. */
+  knew?: boolean;
   stones: number;
   items: Partial<Record<ResourceKey, number>>;
   treasure?: string;
@@ -87,6 +102,8 @@ export interface TrailCasket {
 export interface TrailState {
   /** Sealed slips held (one of each tier at most). */
   slips?: Partial<Record<TrailTier, number>>;
+  /** The craft each held slip was found at (none for a hunting ground's). */
+  crafts?: Partial<Record<TrailTier, IdleSkillId>>;
   active?: ActiveTrail;
   /** Trails finished, per tier. */
   done?: Partial<Record<TrailTier, number>>;
@@ -110,14 +127,14 @@ export function canHoldSlip(state: GameState, tier: TrailTier): boolean {
 }
 
 /** Rolls for a slip over `chances` tries of probability `p` each; adds it if one turns up. */
-export function rollSlip(state: GameState, tier: TrailTier, p: number, chances = 1, now = Date.now()): GameState {
+export function rollSlip(state: GameState, tier: TrailTier, p: number, chances = 1, now = Date.now(), craft?: IdleSkillId): GameState {
   if (!(p > 0) || chances <= 0 || !canHoldSlip(state, tier)) return state;
   const any = 1 - Math.pow(1 - Math.min(1, p), chances);
   if (Math.random() >= any) return state;
   const t = getTrails(state);
   return {
     ...state,
-    trails: { ...t, slips: { ...t.slips, [tier]: 1 }, found: { tier, at: now } },
+    trails: { ...t, slips: { ...t.slips, [tier]: 1 }, crafts: { ...t.crafts, [tier]: craft }, found: { tier, at: now } },
     log: [`Day ${state.day}: You found a sealed ${TRAIL_TIER[tier].name}.`, ...(state.log ?? [])].slice(0, 30),
   };
 }
@@ -127,12 +144,23 @@ export const rollSlipForKills = (state: GameState, zi: number, kills: number, no
   rollSlip(state, tierForZone(zi), TRAIL_TUNING.perKill, kills, now);
 
 /** Your gathering actions in a region (stepLifeSkills). */
-export const rollSlipForGathering = (state: GameState, zi: number, actions: number, actionMs: number, now?: number) =>
-  rollSlip(state, tierForZone(zi), (actionMs / 3_600_000) * TRAIL_TUNING.perHourWorked, actions, now);
+export const rollSlipForGathering = (state: GameState, zi: number, actions: number, actionMs: number, now?: number, skill?: IdleSkillId) =>
+  rollSlip(state, tierForZone(zi), (actionMs / 3_600_000) * TRAIL_TUNING.perHourWorked, actions, now, skill);
 
 /** Crafted units (completeFinishedJobs), by the craft's level. */
 export const rollSlipForCrafting = (state: GameState, skill: IdleSkillId, units: number, unitMs: number, now?: number) =>
-  rollSlip(state, tierForLevel(skillLevel(state, skill)), (unitMs / 3_600_000) * TRAIL_TUNING.perHourWorked, units, now);
+  rollSlip(state, tierForLevel(skillLevel(state, skill)), (unitMs / 3_600_000) * TRAIL_TUNING.perHourWorked, units, now, skill);
+
+/** Whether a companion knows a craft: their favoured one, its overseer or keeper, or beside you at it. */
+export function knowsCraft(state: GameState, companionId: string | undefined, craft: IdleSkillId | undefined): boolean {
+  if (!companionId || !craft) return false;
+  if (companionsFavouring(craft).includes(companionId)) return true;
+  const ls = state.lifeSkills;
+  if ((ls?.overseers as Partial<Record<string, { companionId?: string }>> | undefined)?.[craft]?.companionId === companionId) return true;
+  if (mateMap(getWork(state))[craft] === companionId) return true;
+  const st = state.stewards ?? {};
+  return (craft === "farming" && st.garden === companionId) || (craft === "mining" && st.mining === companionId);
+}
 
 // ------------------------------------------------------------------------------------------- the riddles
 
@@ -141,6 +169,12 @@ const ITEMS_BY_ZONE: string[][] = ZONES.map((_, zi) => {
   const keys = new Set(GATHERING_NODES.filter((n) => regionIndexOf(n) === zi).map((n) => n.primaryDrop.key as string));
   return Object.keys(TRAIL_RIDDLES.item).filter((k) => keys.has(k));
 });
+
+/** Riddle materials a gathering craft brings in, by region. */
+const craftItems = (zi: number, craft: IdleSkillId) => {
+  const keys = new Set(GATHERING_NODES.filter((n) => regionIndexOf(n) === zi && n.skill === craft).map((n) => n.primaryDrop.key as string));
+  return (ITEMS_BY_ZONE[zi] ?? []).filter((k) => keys.has(k));
+};
 
 const pick = <T>(xs: T[]): T | undefined => xs[Math.floor(Math.random() * xs.length)];
 
@@ -159,7 +193,7 @@ function placesFor(state: GameState, tier: TrailTier, canHunt: (zi: number) => b
 }
 
 /** A fresh trail of riddles for a tier: no two of a kind in a row. */
-export function makeSteps(state: GameState, tier: TrailTier, canHunt: (zi: number) => boolean): TrailStep[] {
+export function makeSteps(state: GameState, tier: TrailTier, canHunt: (zi: number) => boolean, craft?: IdleSkillId): TrailStep[] {
   const def = TRAIL_TIER[tier];
   const places = placesFor(state, tier, canHunt);
   const steps: TrailStep[] = [];
@@ -180,6 +214,20 @@ export function makeSteps(state: GameState, tier: TrailTier, canHunt: (zi: numbe
       const zi = pick(places.gather.filter((z) => ITEMS_BY_ZONE[z]?.length))!;
       steps.push({ kind, key: pick(ITEMS_BY_ZONE[zi])! as ResourceKey, n: def.bring });
     } else steps.push({ kind: "skill", skill: pick(SKILLS_ASKED) ?? "mining", n: def.skillLevel });
+  }
+  // A slip found at a craft asks for it once: something it brings in, or else the craft itself.
+  if (craft) {
+    const zones = places.gather.filter((zi) => craftItems(zi, craft).length);
+    const ask: TrailStep | undefined = zones.length
+      ? { kind: "item", key: pick(craftItems(pick(zones)!, craft))! as ResourceKey, n: def.bring }
+      : SKILLS_ASKED.includes(craft)
+        ? { kind: "skill", skill: craft, n: def.skillLevel }
+        : undefined;
+    if (ask) {
+      // Not beside a riddle of its own kind, if there is room.
+      const free = steps.map((_, i) => i).filter((i) => steps[i - 1]?.kind !== ask.kind && steps[i + 1]?.kind !== ask.kind);
+      steps[pick(free.length ? free : [steps.length - 1])!] = ask;
+    }
   }
   return steps;
 }
@@ -240,15 +288,26 @@ export function openSlip(state: GameState, tier: TrailTier, companionId: string 
   const t = getTrails(state);
   if (!(t.slips?.[tier] ?? 0) || t.active) return null;
   const comp = companionId ? state.companions.find((c) => c.id === companionId && c.recruited) : undefined;
-  const active: ActiveTrail = { tier, companionId: comp?.id, steps: makeSteps(state, tier, canHunt), at: 0, startedAt: now };
-  return { ...state, trails: { ...t, slips: { ...t.slips, [tier]: 0 }, active, found: t.found ? { ...t.found, seen: true } : t.found } };
+  const craft = t.crafts?.[tier];
+  const active: ActiveTrail = {
+    tier,
+    companionId: comp?.id,
+    craft,
+    knows: knowsCraft(state, comp?.id, craft) || undefined,
+    steps: makeSteps(state, tier, canHunt, craft),
+    at: 0,
+    startedAt: now,
+  };
+  const crafts = { ...t.crafts };
+  delete crafts[tier];
+  return { ...state, trails: { ...t, slips: { ...t.slips, [tier]: 0 }, crafts, active, found: t.found ? { ...t.found, seen: true } : t.found } };
 }
 
 /** Put the trail aside: the slip goes back in your bag, its riddles forgotten. */
 export function abandonTrail(state: GameState): GameState {
   const t = getTrails(state);
   if (!t.active) return state;
-  return { ...state, trails: { ...t, active: undefined, slips: { ...t.slips, [t.active.tier]: 1 } } };
+  return { ...state, trails: { ...t, active: undefined, slips: { ...t.slips, [t.active.tier]: 1 }, crafts: { ...t.crafts, [t.active.tier]: t.active.craft } } };
 }
 
 /** Hand over what the riddle asks for. */
@@ -274,16 +333,21 @@ function openCasket(state: GameState, now: number): GameState {
   const mid = Math.round((def.zones[0] + def.zones[1]) / 2);
   const stones = Math.round((MARTIAL_TUNING.refPower[mid] ?? 1) * MARTIAL_TUNING.stonesPerKill * 250);
   const items: Partial<Record<ResourceKey, number>> = {};
-  const pool = ITEMS_BY_ZONE.slice(def.zones[0], def.zones[1] + 1).flat();
+  const zis = ZONES.map((_, i) => i).slice(def.zones[0], def.zones[1] + 1);
+  const pool = zis.flatMap((zi) => ITEMS_BY_ZONE[zi]);
+  // A craft's slip keeps one share for what that craft brings in.
+  const craftPool = a.craft ? zis.flatMap((zi) => craftItems(zi, a.craft!)) : [];
+  const more = a.knows ? TRAIL_TUNING.knowItems : 1;
   for (let i = 0; i < 3 && pool.length; i += 1) {
-    const k = pick(pool)! as ResourceKey;
-    items[k] = (items[k] ?? 0) + def.bring * 2 + Math.floor(Math.random() * def.bring * 2);
+    const k = pick(i === 0 && craftPool.length ? craftPool : pool)! as ResourceKey;
+    items[k] = (items[k] ?? 0) + Math.round((def.bring * 2 + Math.floor(Math.random() * def.bring * 2)) * more);
   }
-  const roll = Math.random() < def.treasureChance ? pick(TRAIL_TREASURES.filter((x) => x.tier === a.tier)) : undefined;
+  const chance = def.treasureChance + (a.knows ? TRAIL_TUNING.knowTreasure : 0);
+  const roll = Math.random() < chance ? pick(TRAIL_TREASURES.filter((x) => x.tier === a.tier)) : undefined;
   const slot = roll ? `treasure:${roll.id}` : undefined;
   const again = slot ? (state.collection?.got[slot] ?? 0) > 0 : false;
   const lastPlace = [...a.steps].reverse().find((s): s is Extract<TrailStep, { zone: string }> => s.kind === "hunt" || s.kind === "gather");
-  const casket: TrailCasket = { tier: a.tier, companionId: a.companionId, stones: stones * (again ? 2 : 1), items, treasure: roll?.id, again, zone: lastPlace?.zone, at: now };
+  const casket: TrailCasket = { tier: a.tier, companionId: a.companionId, craft: a.craft, knew: a.knows, stones: stones * (again ? 2 : 1), items, treasure: roll?.id, again, zone: lastPlace?.zone, at: now };
   const resources = { ...state.resources };
   for (const [k, n] of Object.entries(items)) resources[k as ResourceKey] = (resources[k as ResourceKey] ?? 0) + (n ?? 0);
   let next: GameState = {
@@ -305,6 +369,9 @@ function openCasket(state: GameState, now: number): GameState {
   return { ...next, pendingMoment: next.pendingMoment ?? { kind: "trail" } };
 }
 
+/** Time at the right place a riddle takes: less with a companion who knows the slip's craft. */
+export const searchNeeded = (a: ActiveTrail) => TRAIL_TUNING.searchMs * (a.knows ? TRAIL_TUNING.knowSearch : 1);
+
 /** Each tick: time at the riddle's place finds the next riddle; a level reached does at once (offline too). */
 export function stepTrail(state: GameState, elapsedMs: number, now = Date.now()): GameState {
   const t = state.trails;
@@ -317,7 +384,7 @@ export function stepTrail(state: GameState, elapsedMs: number, now = Date.now())
   if (step.kind === "skill") return stepMet(state, step) ? advance(state, now) : state;
   if (!stepMet(state, step)) return state;
   const searchMs = (a.searchMs ?? 0) + elapsedMs;
-  if (searchMs >= TRAIL_TUNING.searchMs) return advance(state, now);
+  if (searchMs >= searchNeeded(a)) return advance(state, now);
   return { ...state, trails: { ...t, active: { ...a, searchMs } } };
 }
 

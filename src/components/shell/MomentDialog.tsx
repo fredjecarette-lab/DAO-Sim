@@ -283,9 +283,19 @@ const CasketScene: React.FC<{ game: GameState; open: boolean; onClose: () => voi
           resources={items.map(([k, n]) => ({ key: k, qty: n ?? 0 }))}
           extra={
             comp ? (
-              <li className="flex items-center gap-1.5 rounded-full bg-vermilion/10 py-1 pl-2.5 pr-2.5 text-[12.5px] font-semibold text-vermilion">
-                +{TRAIL_TUNING.bond} {comp.gender === "male" ? "Brotherhood" : "Affection"}
-              </li>
+              <>
+                <li className="flex items-center gap-1.5 rounded-full bg-vermilion/10 py-1 pl-2.5 pr-2.5 text-[12.5px] font-semibold text-vermilion">
+                  +{TRAIL_TUNING.bond} {comp.gender === "male" ? "Brotherhood" : "Affection"}
+                </li>
+                {c.knew && c.craft && (
+                  <li className="flex items-center gap-1.5 rounded-full bg-gold/12 py-1 pl-1.5 pr-2.5 text-[12.5px] font-semibold text-gold">
+                    <span className="grid h-[18px] w-[18px] place-items-center rounded-full border border-gold font-seal text-[10px] leading-none" aria-hidden="true">
+                      匠
+                    </span>
+                    {SKILL_DEFS[c.craft]?.name ?? c.craft} · ×{TRAIL_TUNING.knowItems}
+                  </li>
+                )}
+              </>
             ) : undefined
           }
         />

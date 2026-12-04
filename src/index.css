@@ -305,7 +305,6 @@ h1, h2, h3, h4, .font-heading, .font-seal {
   mask-image: var(--seal-edge);
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
-  transform: rotate(-3deg);
 }
 .ui-seal::before {
   content: "";
@@ -334,12 +333,13 @@ h1, h2, h3, h4, .font-heading, .font-seal {
   }
 }
 @keyframes uiSealStamp {
-  /* Lifted above the page, then pressed down hard, a small rebound, and it rests at the shared tilt. */
-  0% { opacity: 0; transform: translateY(-10%) scale(2.2) rotate(-14deg); filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.35)); }
-  45% { opacity: 1; transform: translateY(0) scale(1.18) rotate(-6deg); filter: drop-shadow(0 6px 5px rgba(0, 0, 0, 0.3)); }
-  62% { transform: scale(0.88) rotate(-2deg); filter: drop-shadow(0 0 0 rgba(0, 0, 0, 0)); }
-  78% { transform: scale(1.05) rotate(-3.5deg); }
-  100% { opacity: 1; transform: scale(1) rotate(-3deg); filter: none; }
+  /* Lifted above the page, then pressed down hard, a small rebound, and it rests straight (owner, Dec 2026: the
+     slight tilt made the UI feel unclean). */
+  0% { opacity: 0; transform: translateY(-10%) scale(2.2) rotate(-10deg); filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.35)); }
+  45% { opacity: 1; transform: translateY(0) scale(1.18) rotate(-3deg); filter: drop-shadow(0 6px 5px rgba(0, 0, 0, 0.3)); }
+  62% { transform: scale(0.88) rotate(1deg); filter: drop-shadow(0 0 0 rgba(0, 0, 0, 0)); }
+  78% { transform: scale(1.05) rotate(-0.5deg); }
+  100% { opacity: 1; transform: none; filter: none; }
 }
 @keyframes uiSheetUp {
   0% {
@@ -357,6 +357,32 @@ h1, h2, h3, h4, .font-heading, .font-seal {
   }
   to {
     opacity: 1;
+  }
+}
+/* Folding <details> (How it works, the journal's notes, settings): the content eases open and shut instead of
+   popping in and vanishing (owner, Dec 2026: folds that did not roll out smoothly). A WebView too old for
+   ::details-content just opens them as before. Toggled blocks in React use SmoothCollapse, the same motion. */
+@supports selector(::details-content) {
+  details {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    block-size: 0;
+    overflow-y: clip;
+    opacity: 0;
+    transition:
+      block-size 340ms cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 220ms ease,
+      content-visibility 340ms allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  details::details-content {
+    transition: none !important;
   }
 }
 .anim-unroll {

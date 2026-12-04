@@ -24,7 +24,7 @@ import { SKILL_PLACE } from "../skills/skillPlaces";
 import { personalize } from "../../game/playerName";
 import { Portrait } from "../companions/shared";
 import { ParchmentDialog } from "../cultivate/ParchmentDialog";
-import { Button, ProgressBar, Seal, Sheet, cx } from "../ui";
+import { Button, FoldToggle, ProgressBar, Seal, Sheet, SmoothCollapse, cx } from "../ui";
 
 type SetGame = React.Dispatch<React.SetStateAction<GameState>>;
 const OPEN_EVENT = "dao:open-trails";
@@ -57,32 +57,33 @@ export const TrailsRow: React.FC<{ game: GameState; className?: string }> = ({ g
   );
 };
 
-/** One dot per riddle: the one you are on lit, those behind you greyed, those ahead plain. */
-// Dots for the riddles (the gold one is where you are), then the casket at the end. With a caption, since the dots
-// alone left a player guessing (owner, Dec 2026).
-const StepDots: React.FC<{ at: number; total: number; casket?: boolean }> = ({ at, total, casket }) => (
-  <div className="flex flex-col items-center gap-1">
-    <div className="flex items-center justify-center gap-1.5" aria-hidden="true">
+// The trail drawn as a gold thread, like the rule under the section headers: a knot for each riddle and the casket
+// ringed at its end. Knots behind you filled, yours lit, those ahead open. A short caption says what they are (the
+// dots alone left a player guessing, owner, Dec 2026).
+export const TrailPath: React.FC<{ at: number; total: number; className?: string; caption?: boolean }> = ({ at, total, className, caption = true }) => (
+  <div className={cx("w-full", className)}>
+    <div className="flex items-center" role="img" aria-label={at >= 0 ? `Riddle ${at + 1} of ${total}, then the casket` : `${total} riddles, then the casket`}>
       {Array.from({ length: total }, (_, i) => (
-        <span
-          key={i}
-          className={cx(
-            "h-2.5 rounded-full transition-all",
-            i === at ? "w-6 bg-gold shadow-[0_0_6px_var(--gold)]" : i < at ? "w-2.5 bg-ink/20" : "w-2.5 border border-gold/60"
-          )}
-        />
+        <React.Fragment key={i}>
+          <span
+            className={cx(
+              "shrink-0 rotate-45 rounded-[1.5px] border transition-all duration-300",
+              i === at ? "h-3 w-3 border-gold bg-gold shadow-[0_0_8px_var(--gold)]" : i < at ? "h-2 w-2 border-gold/70 bg-gold/70" : "h-2 w-2 border-gold/60"
+            )}
+          />
+          <span className={cx("h-px min-w-3 flex-1", i < at ? "bg-gold/70" : "bg-gold/30")} />
+        </React.Fragment>
       ))}
-      {casket && (
-        <>
-          <span className="h-px w-3 bg-gold/40" />
-          <Seal glyph="匣" tone="gold" size={20} />
-        </>
-      )}
+      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-gold/70 font-seal text-[14px] leading-none text-gold shadow-[inset_0_0_0_2px_rgba(232,185,84,0.12)]">
+        匣
+      </span>
     </div>
-    <span className="text-[11px] font-semibold tabular-nums text-ink-3">
-      {at >= 0 ? `Riddle ${at + 1} of ${total}` : `${total} riddles`}
-      {casket ? " · then a casket" : ""}
-    </span>
+    {caption && (
+      <div className="mt-1 flex justify-between text-[10.5px] font-semibold uppercase tracking-[0.08em] text-ink-3">
+        <span className="tabular-nums">{at >= 0 ? `Riddle ${at + 1} / ${total}` : `${total} riddles`}</span>
+        <span>Casket</span>
+      </div>
+    )}
   </div>
 );
 
@@ -105,7 +106,7 @@ const ActiveTrailPanel: React.FC<{ game: GameState; setGame: SetGame; onGo: (tab
   const have = step.kind === "item" ? game.resources[step.key] ?? 0 : 0;
   return (
     <div className="space-y-3">
-      <StepDots at={a.at} total={a.steps.length} casket />
+      <TrailPath at={a.at} total={a.steps.length} />
       <blockquote className="rounded-lg border border-gold/40 bg-gold/5 px-3 py-3 text-center font-heading text-[15px] italic leading-relaxed text-ink">
         {stepRiddle(step)}
       </blockquote>
@@ -232,21 +233,25 @@ const TrailsSheet: React.FC<{ game: GameState; setGame: SetGame; open: boolean; 
           </div>
         )}
         {!a && held.length > 0 && (
-          <div className="space-y-2">
+          <ul className="space-y-2">
             {held.map((k) => (
-              <div key={k} className={cx("rounded-lg border px-2.5 py-2", opening === k ? "border-gold/70 bg-gold/5" : "border-[color:var(--hairline)]")}>
-                <button type="button" onClick={() => setPicking(opening === k ? null : k)} className="pressable flex w-full items-center gap-2.5 text-left">
-                  <Seal glyph={TRAIL_TIER[k].glyph} tone="gold" size={32} />
+              <li key={k} className={cx("rounded-lg border px-3 py-2.5 transition-colors", opening === k ? "border-gold/60 bg-gold/5" : "border-[color:var(--hairline)]")}>
+                <button
+                  type="button"
+                  aria-expanded={opening === k}
+                  onClick={() => setPicking(opening === k ? null : k)}
+                  className="pressable flex w-full items-center gap-3 text-left"
+                >
+                  <Seal glyph={TRAIL_TIER[k].glyph} tone="gold" size={34} />
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[13px] font-bold text-ink">{TRAIL_TIER[k].name}</span>
-                    <span className="mt-1 flex">
-                      <StepDots at={-1} total={TRAIL_TIER[k].steps} casket />
-                    </span>
+                    <span className="block font-heading text-[15px] font-bold text-ink">{TRAIL_TIER[k].name}</span>
+                    <span className="block text-[11.5px] text-ink-3">{TRAIL_TIER[k].steps} riddles · a casket</span>
                   </span>
-                  <span className="text-[12px] font-semibold text-gold">{opening === k ? "" : "Open ›"}</span>
+                  <FoldToggle open={opening === k} />
                 </button>
-                {opening === k && (
-                  <div className="mt-2.5 border-t border-[color:var(--hairline)] pt-2.5">
+                <SmoothCollapse open={opening === k}>
+                  <div className="mt-2.5 space-y-3 border-t border-[color:var(--hairline)] pt-3">
+                    <TrailPath at={-1} total={TRAIL_TIER[k].steps} caption={false} className="px-1" />
                     <SlipPicker
                       game={game}
                       tier={k}
@@ -256,10 +261,10 @@ const TrailsSheet: React.FC<{ game: GameState; setGame: SetGame; open: boolean; 
                       }}
                     />
                   </div>
-                )}
-              </div>
+                </SmoothCollapse>
+              </li>
             ))}
-          </div>
+          </ul>
         )}
       </div>
     </Sheet>
@@ -310,8 +315,8 @@ const SlipCard: React.FC<{ game: GameState; setGame: SetGame; hold?: boolean; on
         </div>
       }
     >
-      <div className="py-2">
-        <StepDots at={-1} total={def?.steps ?? 3} casket />
+      <div className="px-2 py-3">
+        <TrailPath at={-1} total={def?.steps ?? 3} />
       </div>
     </ParchmentDialog>
   );

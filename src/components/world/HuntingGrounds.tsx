@@ -2,6 +2,7 @@
 // the hunt running in your activity slot, then the fourteen zones with their creatures.
 
 import { TrailsRow } from "../trails/Trails";
+import { SmoothCollapse } from "../ui/SmoothCollapse";
 import { TROPHIES } from "../../data/collection";
 import { GUARDIAN_MARKS, marksFor, nextMark } from "../../data/martial/guardianMarks";
 import { CollectionLogRow } from "../collection/CollectionLog";
@@ -130,20 +131,9 @@ export const HuntingGrounds: React.FC<{
   const highestOpen = ZONES.reduce((best, _z, i) => (zoneUnlocked(game, i) ? i : best), 0);
   const huntZone = hunt ? ZONES.findIndex((z) => z.id === hunt.zoneId) : -1;
   const [openZone, setOpenZoneRaw] = useState<number>(huntZone >= 0 ? huntZone : highestOpen);
-  // The ground being folded away stays mounted while it eases shut, so the list below glides up
-  // instead of jumping in a single frame.
-  const [closingZone, setClosingZone] = useState(-1);
+  // A ground folding away keeps its contents while it eases shut (SmoothCollapse), so the list below glides.
   const [writArmed, setWritArmed] = useState(-1);
-  const closeTimer = useRef(0);
-  const setOpenZone = (zi: number) => {
-    if (openZone >= 0 && openZone !== zi) {
-      setClosingZone(openZone);
-      window.clearTimeout(closeTimer.current);
-      closeTimer.current = window.setTimeout(() => setClosingZone(-1), 320);
-    }
-    setOpenZoneRaw(zi);
-  };
-  useEffect(() => () => window.clearTimeout(closeTimer.current), []);
+  const setOpenZone = setOpenZoneRaw;
   const [sheet, setSheet] = useState<{ zi: number; monster: MonsterDef } | null>(null);
   const [foodOpen, setFoodOpen] = useState(false);
   // The setup (style, food, companion) folds into one line; whether it is open is remembered on this phone.
@@ -202,8 +192,9 @@ export const HuntingGrounds: React.FC<{
           </span>
           <FoldToggle open={setupOpen} />
         </button>
+        <SmoothCollapse open={Boolean(setupOpen)}>
         {setupOpen && (
-          <div className="anim-unroll pt-3">
+          <div className="pt-3">
             <Segmented<CombatStyle>
               label="Fighting style"
               value={m.style}
@@ -323,6 +314,7 @@ export const HuntingGrounds: React.FC<{
             <HuntCompanionBlock game={game} refHunt={refHunt} onPick={actions.setCompanion} />
           </div>
         )}
+        </SmoothCollapse>
         <CollectionLogRow game={game} className="mt-2.5" />
         <TrailsRow game={game} className="mt-2" />
       </Panel>
@@ -394,9 +386,8 @@ export const HuntingGrounds: React.FC<{
                 </Button>
               </div>
             )}
-            {(expanded || closingZone === zi) && (
-              <div className={cx("hg-fold", expanded ? "anim-unroll" : "hg-fold-shut")}>
-                <div className="min-h-0 overflow-hidden">
+            <SmoothCollapse open={expanded}>
+              {expanded && (
                   <div className="pt-2">
                     <PlaceBanner src={artFor("zones", zone.id, "mid")} className="mb-2 h-[110px] w-full" />
                     <GazetteerStrip game={game} zi={zi} onClaim={actions.claimGazetteer} />
@@ -417,9 +408,8 @@ export const HuntingGrounds: React.FC<{
                     </ul>
                     <GatheredHere zi={zi} title="Gathered here" game={game} onOpenSkill={onOpenSkill} collapsible />
                   </div>
-                </div>
-              </div>
-            )}
+              )}
+            </SmoothCollapse>
           </Panel>
         );
       })}

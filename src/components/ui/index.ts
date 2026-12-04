@@ -38,6 +38,7 @@ export { EmptyState } from "./EmptyState";
 export { Sheet, FullScreenPage } from "./Sheet";
 export { InkIcon } from "./InkIcons";
 export { FoldToggle } from "./FoldToggle";
+export { SmoothCollapse } from "./SmoothCollapse";
 export { ChoicePicker } from "./ChoicePicker";
 export type { ChoiceOption } from "./ChoicePicker";
 /** ItemIcon: the one item tile (art from itemIllustrations.ts, glyph placeholder otherwise). */

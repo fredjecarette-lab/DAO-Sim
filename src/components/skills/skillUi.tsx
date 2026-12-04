@@ -1,4 +1,5 @@
 import { XpDrops } from "./XpDrops";
+import { SmoothCollapse } from "../ui/SmoothCollapse";
 import { craftFailChance, craftSureLevel } from "../../game/skillsEngine";
 import { FAIL_RULES } from "../../data/skills/failure";
 import type { JobStation } from "../../data/timedActions";
@@ -117,7 +118,11 @@ export const BatchPicker: React.FC<{ value: number; max: number; onChange: (n: n
           </button>
         )}
       </div>
-      {info && open && <p className="anim-unroll px-0.5 pb-1 text-[11.5px] leading-snug text-ink-3">{info}</p>}
+      {info && (
+        <SmoothCollapse open={open}>
+          <p className="px-0.5 pb-1 text-[11.5px] leading-snug text-ink-3">{info}</p>
+        </SmoothCollapse>
+      )}
     </div>
   );
 };

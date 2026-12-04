@@ -18,6 +18,6 @@ export const HowItWorks: React.FC<{ label?: string; className?: string; children
         <InkIcon name="chevronRight" size={14} />
       </span>
     </summary>
-    <div className="anim-unroll pb-1.5 text-[12px] leading-relaxed text-ink-2">{children}</div>
+    <div className="pb-1.5 text-[12px] leading-relaxed text-ink-2">{children}</div>
   </details>
 );

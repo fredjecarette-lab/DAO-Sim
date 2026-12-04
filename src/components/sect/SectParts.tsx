@@ -310,7 +310,9 @@ export function LaterFold<T>({ items, render, label = "Opens later" }: { items: 
   if (items.length === 0) return null;
   return (
     <>
-      {open && <ul className="divide-y divide-[color:var(--hairline)] border-t border-[color:var(--hairline)]">{items.map(render)}</ul>}
+      <SmoothCollapse open={open}>
+        <ul className="divide-y divide-[color:var(--hairline)] border-t border-[color:var(--hairline)]">{items.map(render)}</ul>
+      </SmoothCollapse>
       <button
         type="button"
         aria-expanded={open}

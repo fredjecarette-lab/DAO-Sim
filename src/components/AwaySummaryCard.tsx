@@ -1,7 +1,7 @@
 import { formatQi } from "./cultivation/format";
 import { formatNum } from "../utils/formatNum";
 import React from "react";
-import { Button, InkIcon, Panel, Seal } from "./ui";
+import { Button, InkIcon, Panel, Seal, SmoothCollapse } from "./ui";
 import { AwaySummary } from "../data/awaySummary";
 
 interface AwaySummaryCardProps {
@@ -76,13 +76,13 @@ export const AwaySummaryCard: React.FC<AwaySummaryCardProps> = ({ summary, onDis
           )}
         </div>
       )}
-      {open && (
+      <SmoothCollapse open={open && more.length > 0}>
         <ul className="mt-1.5 space-y-0.5 border-t border-[color:var(--hairline)] pt-1.5 text-[12px] tabular-nums text-ink-2">
           {more.map((l) => (
             <li key={l}>· {l}</li>
           ))}
         </ul>
-      )}
+      </SmoothCollapse>
     </Panel>
   );
 };

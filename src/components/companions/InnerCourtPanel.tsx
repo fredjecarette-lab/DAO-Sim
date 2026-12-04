@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { SmoothCollapse } from "../ui/SmoothCollapse";
 import type { Companion, SectPulseEvent } from "../../types/game";
 import { Button, FoldToggle, InkIcon, Panel, Seal } from "../ui";
 import { Portrait, PortraitPair } from "./shared";
@@ -81,8 +82,9 @@ export const InnerCourtPanel: React.FC<InnerCourtPanelProps> = ({
       {waiting && <span className="h-2 w-2 shrink-0 rounded-full bg-vermilion" aria-label="Something waits" />}
       <FoldToggle open={open} />
     </button>
+    <SmoothCollapse open={Boolean(open)}>
     {open && (
-    <div className="anim-unroll pt-3">
+    <div className="pt-3">
     <div className="mb-2 flex justify-end">
       <Button variant="quiet" size="sm" onClick={onListenIn} className="-my-2">
         Listen in ›
@@ -166,6 +168,7 @@ export const InnerCourtPanel: React.FC<InnerCourtPanelProps> = ({
     {children}
     </div>
     )}
+    </SmoothCollapse>
   </Panel>
   );
 };

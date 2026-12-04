@@ -1,6 +1,7 @@
 // A story moment that happens on its own: a region's gathering moment (data/gatheringLore.ts) or a masterwork
 // just forged (data/masterworks.ts). Shown once; closing it pays any reward (game/gatheringLore.ts).
 import React from "react";
+import { SpoilChips } from "../world/SpoilsCard";
 import type { GameState } from "../../types/game";
 import { ParchmentDialog } from "../cultivate/ParchmentDialog";
 import { GATHERING_MOMENTS } from "../../data/gatheringLore";
@@ -265,8 +266,8 @@ const CasketScene: React.FC<{ game: GameState; open: boolean; onClose: () => voi
         <p className="text-[13.5px] leading-relaxed text-ink">The last riddle gives up its secret: a small lacquered casket, its seal still warm, as if someone set it down a moment ago.</p>
       )}
       {treasure && (
-        <div className="mt-3 flex items-center gap-3 rounded-md border border-gold/50 bg-gold/5 p-2.5">
-          <span className="grid h-14 w-14 shrink-0 place-items-center">
+        <div className="mt-3 flex items-center gap-3 rounded-lg border border-gold/50 bg-gold/5 p-3">
+          <span className="grid h-16 w-16 shrink-0 place-items-center rounded-md bg-[radial-gradient(circle_at_50%_45%,rgba(232,185,84,0.22),transparent_70%)]">
             {art ? <img src={art} alt="" className="h-full w-full object-contain" /> : <Seal glyph={treasure.glyph} tone="gold" size={44} />}
           </span>
           <div className="min-w-0">
@@ -276,14 +277,18 @@ const CasketScene: React.FC<{ game: GameState; open: boolean; onClose: () => voi
           </div>
         </div>
       )}
-      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-[color:var(--hairline)] pt-2 text-[12px] font-semibold text-jade">
-        <span>+{formatNum(c.stones)} Stones</span>
-        {items.map(([k, n]) => (
-          <span key={k} className="inline-flex items-center gap-1">
-            <ItemIcon kind="resource" itemKey={k} size={18} rarity={null} />+{n} {RESOURCES[k as keyof typeof RESOURCES]?.name ?? k}
-          </span>
-        ))}
-        {comp && <span>+{TRAIL_TUNING.bond} {comp.gender === "male" ? "Brotherhood" : "Affection"}</span>}
+      <div className="mt-3 border-t border-[color:var(--hairline)] pt-3">
+        <SpoilChips
+          stones={c.stones}
+          resources={items.map(([k, n]) => ({ key: k, qty: n ?? 0 }))}
+          extra={
+            comp ? (
+              <li className="flex items-center gap-1.5 rounded-full bg-vermilion/10 py-1 pl-2.5 pr-2.5 text-[12.5px] font-semibold text-vermilion">
+                +{TRAIL_TUNING.bond} {comp.gender === "male" ? "Brotherhood" : "Affection"}
+              </li>
+            ) : undefined
+          }
+        />
       </div>
     </ParchmentDialog>
   );

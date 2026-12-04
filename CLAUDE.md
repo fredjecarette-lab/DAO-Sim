@@ -97,6 +97,9 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   you are on, and the system windows (menu, a place on the map, gear/gift/seed pickers, a skill, spots, Settings,
   Guide, Samsara); **small centred card** for a short notice that asks one thing (a companion seeking you out, your
   court's word, something newly unlocked, a masterwork received).
+- Folds: a toggled block uses `SmoothCollapse` (ui; builds its contents, then rolls out, keeps them while folding
+  shut); a `<details>` eases open by itself (index.css, `::details-content`). Never `{open && <div className="anim-unroll">}`
+  for a fold: it popped in and vanished at once. Seals, stamps and icons sit straight (no resting tilt).
 - Skills: Character › Life is each skill's record (level, what each level opens, mastery) with a button to where it is
   worked; the work happens at that place (halls, Spirit Vein, Training Grounds, the Shrine at the Mountain Gate, the Abode,
   the hunting grounds): `src/components/skills/skillPlaces.ts`. Link "go do X" buttons to the place, not to Life.

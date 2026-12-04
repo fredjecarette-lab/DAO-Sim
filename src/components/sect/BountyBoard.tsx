@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { SmoothCollapse } from "../ui/SmoothCollapse";
 import { formatNum } from "../../utils/formatNum";
 import type { GameState } from "../../types/game";
 import { BOUNTY_SLOTS, bountyAmount, bountyDef, bountyProgress, bountyReward, canSwapBounty, getBounties } from "../../game/bounties";
@@ -121,8 +122,9 @@ export const BountyBoard: React.FC<{ game: GameState; actions: BountyActions }> 
                   </span>
                 )}
               </div>
+              <SmoothCollapse open={Boolean(isOpen)}>
               {isOpen && (
-                <div className="anim-unroll pb-1 pl-[42px]">
+                <div className="pb-1 pl-[42px]">
                   <div className="text-[12.5px] font-semibold text-ink">{b.title}</div>
                   <p className="text-[12px] leading-snug text-ink-2">{b.text}</p>
                   <div className="mt-0.5 flex items-center justify-between gap-2">
@@ -135,6 +137,7 @@ export const BountyBoard: React.FC<{ game: GameState; actions: BountyActions }> 
                   </div>
                 </div>
               )}
+              </SmoothCollapse>
             </li>
           );
         })}

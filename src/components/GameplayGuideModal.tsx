@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Flame, Castle, Users, Hammer, Swords, ChevronDown } from "lucide-react";
-import { RibbonTabs, Seal, Stagger, cx } from "./ui";
+import { RibbonTabs, Seal, SmoothCollapse, Stagger, cx } from "./ui";
 import { HANDBOOK, type HandbookChapter } from "../data/handbook";
 import { ParchmentDialog } from "./cultivate/ParchmentDialog";
 import { DaoImg } from "./DaoImg";
@@ -127,8 +127,8 @@ const HandbookChapterRow: React.FC<{ chapter: HandbookChapter; open: boolean; on
       </span>
       <ChevronDown className={cx("h-4 w-4 shrink-0 text-ink-3 transition-transform duration-200", open && "rotate-180")} />
     </button>
-    {open && (
-      <div className="anim-panel-enter space-y-3 pb-3 pl-[46px] pr-1">
+    <SmoothCollapse open={open}>
+      <div className="space-y-3 pb-3 pl-[46px] pr-1">
         {chapter.sections.map((sec, i) => (
           <section key={i} className="space-y-1.5">
             {sec.heading && <h4 className="text-[11px] font-bold uppercase tracking-[0.1em] text-gold">{sec.heading}</h4>}
@@ -156,7 +156,7 @@ const HandbookChapterRow: React.FC<{ chapter: HandbookChapter; open: boolean; on
           </section>
         ))}
       </div>
-    )}
+    </SmoothCollapse>
   </li>
 );
 

@@ -1014,8 +1014,8 @@ const STYLES = `
 .iwm-sub { display: inline-flex; align-items: center; gap: .25em; margin-top: .14em; font-family: var(--font-body, sans-serif); font-weight: 600; font-size: .74em; letter-spacing: .02em; color: ${C.ink3}; white-space: nowrap; }
 .iwm-lock { flex: none; width: 1.55em; height: 1.55em; color: ${C.ink2}; }
 .iwm-seal { position: absolute; top: -.62em; display: grid; place-items: center; width: 1.35em; height: 1.35em; border-radius: 2px; font-family: var(--font-seal, serif); font-weight: 400; font-size: .92em; line-height: 1; color: ${C.paper4}; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3), 0 1px 2px rgba(21,21,26,.25); }
-.iwm-seal-l { left: -.75em; transform: rotate(-8deg); }
-.iwm-seal-r { right: -.75em; transform: rotate(7deg); }
+.iwm-seal-l { left: -.75em; }
+.iwm-seal-r { right: -.75em; }
 .iwm-locked .iwm-plaque { color: ${C.ink3}; background: ${C.paper3}; border-color: color-mix(in srgb, ${C.ink3} 45%, transparent); box-shadow: 0 1px 2px rgba(21,21,26,.12); }
 .iwm-locked .iwm-plaque::before, .iwm-locked .iwm-plaque::after { background: ${C.ink3}; }
 .iwm-here .iwm-plaque { border-color: ${C.verm}; box-shadow: inset 0 0 0 2px ${C.paper4}, inset 0 0 0 2.6px color-mix(in srgb, ${C.verm} 45%, transparent), 0 1px 4px rgba(168,50,42,.3); }

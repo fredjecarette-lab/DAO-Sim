@@ -218,7 +218,7 @@ export const HuntingGrounds: React.FC<{
               />
               <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">{STANCE_META[m.stance ?? "balanced"].text}</p>
             </div>
-            <div className="mt-2.5 grid grid-cols-4 gap-1.5">
+            <div className="mt-2.5 grid grid-cols-4 gap-2">
               <StatTile label="Attack" value={n(prof.atk)} tone="vermilion" />
               <StatTile label="Defence" value={n(prof.def)} tone="jade" />
               <StatTile label="Health" value={n(prof.maxHp)} tone="gold" />
@@ -719,7 +719,7 @@ const MonsterSheet: React.FC<{
             </div>
           )}
           {!isBoss ? (
-            <div className="grid grid-cols-3 gap-1.5">
+            <div className="grid grid-cols-3 gap-2">
               <StatTile label="Health" value={n(ms.hp)} />
               <StatTile label="Attack" value={n(ms.atk)} tone="vermilion" />
               <StatTile label="Defence" value={n(ms.def)} tone="jade" />

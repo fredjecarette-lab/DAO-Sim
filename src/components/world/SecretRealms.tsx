@@ -21,9 +21,9 @@ import {
 } from "../../game/expeditions";
 import { formatDuration } from "../../data/timedActions";
 import { REALMS } from "../../data/gameData";
-import { Button, InkIcon, ItemIcon, Panel, ScrollHeader, TimedBar, Seal, Sheet, cx } from "../ui";
+import { Button, FoldToggle, InkIcon, ItemIcon, Panel, ScrollHeader, SmoothCollapse, TimedBar, Seal, Sheet, cx } from "../ui";
 import { DaoImg } from "../DaoImg";
-import { About, PlaceBanner } from "./parts";
+import { About, ArtThumb, PlaceBanner } from "./parts";
 import { Lock } from "lucide-react";
 import { artFor } from "../../data/artRegistry";
 import { sceneText } from "../ui/SceneText";
@@ -58,6 +58,7 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
   const free = freeCompanions(game);
   const [squadPick, setSquadPick] = useState<Record<string, string[]>>({});
   const [pickFor, setPickFor] = useState<string | null>(null);
+  const [openRealm, setOpenRealm] = useState<string | null>(null);
   const pickDef = pickFor ? expeditionDef(pickFor) : undefined;
   const pickIds = pickDef ? squadPick[pickDef.id] ?? bestSquad(game, pickDef).map((c) => c.id) : [];
   const togglePick = (cid: string) => {
@@ -122,7 +123,7 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
       {ex.active && active && (
         <Panel data-work-top="" animate>
           <ScrollHeader title="Squad away" />
-          <PlaceBanner src={artFor("expeditions", ex.active.id)} className="mb-3 h-28" />
+          <PlaceBanner src={artFor("expeditions", ex.active.id, "mid")} className="mb-3 h-28" />
           <div className="flex items-start gap-3">
             <Seal glyph={now >= ex.active.endsAt ? "歸" : "秘"} tone={now >= ex.active.endsAt ? "gold" : "ink"} size={34} stamp={now >= ex.active.endsAt} />
             <div className="min-w-0 flex-1">
@@ -161,14 +162,30 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
             const busy = Boolean(ex.active);
             const afford = game.stones >= cost;
             return (
-              <li key={e.id} className="py-3 first:pt-1 last:pb-0">
-                <PlaceBanner src={artFor("expeditions", e.id)} className="mb-2.5 h-28" />
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="min-w-0 text-[14px] font-bold leading-snug text-ink">{e.name}</span>
-                  <span className="shrink-0 text-[11.5px] font-semibold tabular-nums text-ink-3">
-                    {formatDuration(expeditionDurationMs(e, missionTimeMult))}
+              <li key={e.id} className="py-2.5 first:pt-1 last:pb-0">
+                {/* A slim row that unfolds (owner, Dec 2026: ten realms, each with its painting and full text, made
+                    a long scroll). */}
+                <button
+                  type="button"
+                  aria-expanded={openRealm === e.id}
+                  onClick={() => setOpenRealm(openRealm === e.id ? null : e.id)}
+                  className="pressable flex w-full items-center gap-3 text-left"
+                >
+                  <ArtThumb src={artFor("expeditions", e.id, true)} className="h-12 w-12" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[14px] font-bold leading-snug text-ink">{e.name}</span>
+                    <span className="block truncate text-[11.5px] text-ink-3">
+                      <span className="tabular-nums">{formatDuration(expeditionDurationMs(e, missionTimeMult))}</span> ·{" "}
+                      <span className={cx("tabular-nums", afford ? "text-ink-2" : "text-vermilion")}>{formatNum(cost)} stones</span>
+                      {prizes.learnable ? " · blueprint" : prizes.pet ? " · spirit pet" : ""}
+                    </span>
                   </span>
-                </div>
+                  <FoldToggle open={openRealm === e.id} />
+                </button>
+                <SmoothCollapse open={openRealm === e.id}>
+                {openRealm === e.id && (
+                <div className="pt-2.5">
+                <PlaceBanner src={artFor("expeditions", e.id, "mid")} className="mb-2.5 h-28" />
                 <div className="text-[11px] font-semibold text-[#8a6418]">
                   {e.location}
                   {runs > 0 ? ` · ${runs}× explored` : ""}
@@ -217,6 +234,9 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
                   </Button>
                 </div>
                 <p className="mt-1 text-[11px] italic leading-snug text-ink-3">{e.squadHint}</p>
+                </div>
+                )}
+                </SmoothCollapse>
               </li>
             );
           })}

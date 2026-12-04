@@ -280,7 +280,7 @@ const TierDetail: React.FC<{ l: Ladder; t: LadderTier }> = ({ l, t }) => {
         <h3 className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-ink-3">
           Full set{mine && mine.tier !== t.tier ? ` · vs. your tier ${mine.tier}` : ""}
         </h3>
-        <div className="grid grid-cols-3 gap-1.5">
+        <div className="grid grid-cols-3 gap-2">
           <StatTile label="Attack" value={`${formatNum(t.set.attack)}${mine ? gain(t.set.attack, mine.set.attack) : ""}`} tone="vermilion" />
           <StatTile label="Defence" value={`${formatNum(t.set.defense)}${mine ? gain(t.set.defense, mine.set.defense) : ""}`} tone="jade" />
           <StatTile label="Health" value={`${formatNum(t.set.hp)}${mine ? gain(t.set.hp, mine.set.hp) : ""}`} />

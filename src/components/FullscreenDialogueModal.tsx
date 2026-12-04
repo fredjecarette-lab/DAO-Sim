@@ -727,7 +727,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
               </p>
               <p className="mt-1 text-[12px] font-medium text-jade">{courtingProfile.pacingHint}</p>
 
-              <div className="mt-3 grid grid-cols-4 gap-1.5">
+              <div className="mt-3 grid grid-cols-4 gap-2">
                 <StatTile label={affName} value={companion.affection} tone="vermilion" />
                 <StatTile label="Trust" value={companion.trust} tone="jade" />
                 <StatTile label="Awe" value={companion.awe} tone="gold" />

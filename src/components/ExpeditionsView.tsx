@@ -493,7 +493,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                 {domainBonuses && domainBonuses.activeCount > 0 && (
                   <Panel padding="sm">
                     <ScrollHeader title="Your domains" meta={`${domainBonuses.activeCount} active`} className="mb-2" />
-                    <div className="grid grid-cols-3 gap-1.5">
+                    <div className="grid grid-cols-3 gap-2">
                       <StatTile label="Qi" value={`+${Math.round((domainBonuses.qiMult - 1) * 100)}%`} tone="jade" />
                       <StatTile label="Power" value={`+${domainBonuses.powerBonus}`} tone="gold" />
                       <StatTile label="Break" value={`+${domainBonuses.breakBonus}%`} tone="vermilion" />

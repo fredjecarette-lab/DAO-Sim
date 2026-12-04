@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef } from "react";
+import React, { useLayoutEffect, useRef, useState } from "react";
 import {
   REALMS,
   TECHNIQUES,
@@ -21,7 +21,7 @@ import { CITIES } from "../data/worldData";
 import { About } from "./world/parts";
 import { DaoTreeView } from "./character/DaoTreeView";
 import { daoAffordableCount } from "../data/skillsAndQuests";
-import { Button, FadeSwitch, Panel, ProgressBar, RibbonTabs, ribbonTapJustHappened, ScrollHeader, ArtSeal, Seal, StatTile, Stagger, cx } from "./ui";
+import { Button, FadeSwitch, FilterChips, FoldToggle, Panel, ProgressBar, RibbonTabs, ribbonTapJustHappened, ScrollHeader, ArtSeal, Seal, SmoothCollapse, StatTile, Stagger, cx } from "./ui";
 
 const SUB_ORDER = ["hero", "bag", "life", "skills", "arts"];
 import { HeroStats, HeroTab } from "./character/HeroTab";
@@ -168,8 +168,29 @@ const SkillsTab: React.FC<CharacterViewProps> = ({ game, onUpgradeSkill, onRefin
   <DaoTreeView game={game} onUpgradeSkill={onUpgradeSkill} onRefineInsight={onRefineInsight} />
 );
 
+type ArtFilter = "open" | "learn" | "sealed";
+
 const ArtsTab: React.FC<CharacterViewProps> = ({ game, onSelectTechnique, onJump }) => {
   const towerLevel = game.buildings.scripture_tower ?? 0;
+  const [artFilter, setArtFilter] = useState<ArtFilter>("open");
+  const [openArt, setOpenArt] = useState<string | null>(null);
+  const arts = TECHNIQUES.map((tech) => {
+    const cityName = tech.cityExclusive ? CITIES.find((c) => c.id === tech.cityExclusive)?.name ?? "City Hall" : null;
+    const cityLearned = !tech.cityExclusive || (game.unlockedTechniques ?? []).includes(tech.id);
+    const unlocked = cityLearned && game.realmIndex >= tech.unlockRealm && towerLevel >= tech.unlockTowerLevel;
+    const kind: ArtFilter = unlocked ? "open" : !cityLearned && cityName ? "learn" : "sealed";
+    return { tech, cityName, cityLearned, unlocked, kind };
+  });
+  const count = (k: ArtFilter) => arts.filter((a) => a.kind === k).length;
+  const artTabs = [
+    { id: "open" as const, label: "Open", count: count("open") },
+    { id: "learn" as const, label: "To learn", count: count("learn") },
+    { id: "sealed" as const, label: "Sealed", count: count("sealed") },
+  ].filter((t) => t.id === "open" || t.count > 0);
+  // The art you cultivate now first.
+  const shownArts = arts
+    .filter((a) => a.kind === artFilter)
+    .sort((x, y) => Number(y.tech.id === game.activeTechniqueId) - Number(x.tech.id === game.activeTechniqueId));
   return (
     <div className="space-y-4">
       {/* The meridian chart lives in Cultivate › Meridians: here only what it gives, and the way there. */}
@@ -198,15 +219,12 @@ const ArtsTab: React.FC<CharacterViewProps> = ({ game, onSelectTechnique, onJump
             {MASTERY_TIERS.slice(1).map((t) => `Lv.${t.level} ${t.name} (${t.text})`).join(" · ")}.
           </p>
         </About>
-        <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
-          {/* The art you cultivate now first, then the rest in their usual order. */}
-          {[...TECHNIQUES].sort((x, y) => Number(y.id === game.activeTechniqueId) - Number(x.id === game.activeTechniqueId)).map((tech) => {
+        <FilterChips label="Arts" value={artFilter} onChange={setArtFilter} options={artTabs} className="mb-3" />
+        <ul className="divide-y divide-[color:var(--hairline)]">
+          {/* The art you cultivate now first and in full; the rest are slim rows that unfold (owner, Dec 2026: a
+              page of 28 arts each with its full text was a long scroll). */}
+          {shownArts.map(({ tech, cityLearned, cityName, unlocked }) => {
             const isActive = tech.id === game.activeTechniqueId;
-            const cityName = tech.cityExclusive
-              ? CITIES.find((c) => c.id === tech.cityExclusive)?.name ?? "City Hall"
-              : null;
-            const cityLearned = !tech.cityExclusive || (game.unlockedTechniques ?? []).includes(tech.id);
-            const unlocked = cityLearned && game.realmIndex >= tech.unlockRealm && towerLevel >= tech.unlockTowerLevel;
             const el = ELEMENT_STYLE[tech.element ?? "Earth"];
             const pathLabel =
               tech.path === "right" ? "Immortal" : tech.path === "demon" ? "Heavenly Demon" : tech.path === "villain" ? "Fated Villain" : "Balanced";
@@ -218,61 +236,74 @@ const ArtsTab: React.FC<CharacterViewProps> = ({ game, onSelectTechnique, onJump
             const masteryPct = Math.round(getTechniqueMasteryQiBonus(level) * 100);
             const qiMult = tech.qiPerSecMult * (1 + masteryPct / 100);
             const frac = isMax ? 1 : (secs - floor) / Math.max(1, next - floor);
+            const matches = game.cultivation.roots.some((r) => r.element === (tech.element ?? "Earth").toLowerCase());
             const lockText =
               !cityLearned && cityName
                 ? `Learn in ${cityName}`
                 : game.realmIndex < tech.unlockRealm
                 ? `Needs ${REALMS[tech.unlockRealm]?.name ?? `Realm ${tech.unlockRealm + 1}`} · Archive Lv.${tech.unlockTowerLevel}`
                 : `Needs Archive Lv.${tech.unlockTowerLevel}`;
+            const open = isActive || openArt === tech.id;
             return (
-              <li key={tech.id} className={cx("py-3 first:pt-0 last:pb-0", !unlocked && "opacity-75")}>
-                <div className="flex items-start gap-2.5">
+              <li key={tech.id} className="py-2.5 first:pt-0 last:pb-0">
+                <button
+                  type="button"
+                  disabled={isActive}
+                  aria-expanded={isActive ? undefined : open}
+                  onClick={() => setOpenArt(open ? null : tech.id)}
+                  className={cx("flex w-full items-center gap-2.5 text-left", !isActive && "pressable", !unlocked && "opacity-75")}
+                >
                   <ArtSeal category="techniques" id={tech.id} glyph={el.glyph} tone={unlocked ? el.tone : "muted"} size={34} />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-baseline justify-between gap-2">
-                      <span className="font-heading text-[14.5px] font-bold leading-snug text-ink">{tech.name}</span>
-                      {isActive && <span className="shrink-0 text-[11px] font-bold text-vermilion">Active</span>}
-                    </div>
-                    <div className="text-[11.5px] text-ink-3">
-                      {tech.element ?? "Earth"} · {pathLabel} · ×{Number(qiMult.toFixed(2))} idle Qi · ×{tech.tapMult} meditate · +{tech.powerBonus} power
-                      {tech.breakBonus > 0 ? ` · +${tech.breakBonus}% break` : ""}
-                    </div>
-                    <p className="mt-1 text-[12px] leading-snug text-ink-2">{tech.desc}</p>
-                    {game.cultivation.roots.some((r) => r.element === (tech.element ?? "Earth").toLowerCase()) && (
-                      <p className="mt-0.5 text-[11.5px] font-semibold text-jade">Matches your spirit root · faster</p>
-                    )}
-                    {unlocked && (
-                      <div className="mt-1.5">
-                        <div className="mb-1 flex justify-between text-[11px] text-ink-3">
-                          <span>
-                            Mastery {level}/{TECHNIQUE_MAX_MASTERY} · {masteryTier(level).name} · +{masteryPct}% Qi
-                          </span>
-                          <span className="tabular-nums">
-                            {isMax ? "Perfected" : `${formatDuration(Math.max(0, next - secs))} to next`}
-                          </span>
-                        </div>
-                        <ProgressBar size="sm" tone="gold" value={frac} label={`${tech.name} mastery`} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate font-heading text-[14.5px] font-bold leading-snug text-ink">{tech.name}</span>
+                    <span className={cx("block truncate text-[11.5px]", matches && unlocked ? "text-jade" : "text-ink-3")}>
+                      {unlocked
+                        ? `${tech.element ?? "Earth"} · ×${Number(qiMult.toFixed(2))} Qi · Mastery ${level}/${TECHNIQUE_MAX_MASTERY}${matches ? " · your root" : ""}`
+                        : lockText}
+                    </span>
+                  </span>
+                  {isActive ? <span className="shrink-0 text-[11px] font-bold text-vermilion">Active</span> : <FoldToggle open={open} />}
+                </button>
+                <SmoothCollapse open={open}>
+                  {open && (
+                    <div className="pl-[44px] pt-1.5">
+                      <div className="text-[11.5px] text-ink-3">
+                        {pathLabel} · ×{tech.tapMult} meditate · +{tech.powerBonus} power
+                        {tech.breakBonus > 0 ? ` · +${tech.breakBonus}% break` : ""}
                       </div>
-                    )}
-                    <div className="mt-2">
-                      {isActive ? null : unlocked ? (
-                        <Button variant="jade" size="sm" onClick={() => onSelectTechnique(tech.id)}>
-                          Cultivate this art
-                        </Button>
-                      ) : !cityLearned && cityName ? (
-                        <Button variant="quiet" size="sm" onClick={() => onJump("expeditions", "world")}>
-                          {lockText} ›
-                        </Button>
-                      ) : (
-                        <span className="text-[11.5px] font-semibold text-ink-3">{lockText}</span>
+                      <p className="mt-1 text-[12px] leading-snug text-ink-2">{tech.desc}</p>
+                      {matches && <p className="mt-0.5 text-[11.5px] font-semibold text-jade">Matches your spirit root · faster</p>}
+                      {unlocked && (
+                        <div className="mt-2">
+                          <div className="mb-1 flex justify-between text-[11px] text-ink-3">
+                            <span>
+                              {masteryTier(level).name} · +{masteryPct}% Qi
+                            </span>
+                            <span className="tabular-nums">{isMax ? "Perfected" : `${formatDuration(Math.max(0, next - secs))} to next`}</span>
+                          </div>
+                          <ProgressBar size="sm" tone="gold" value={frac} label={`${tech.name} mastery`} />
+                        </div>
+                      )}
+                      {!isActive && (
+                        <div className="mt-2.5">
+                          {unlocked ? (
+                            <Button variant="jade" size="sm" onClick={() => onSelectTechnique(tech.id)}>
+                              Cultivate this art
+                            </Button>
+                          ) : !cityLearned && cityName ? (
+                            <Button variant="quiet" size="sm" onClick={() => onJump("expeditions", "world")}>
+                              {lockText} ›
+                            </Button>
+                          ) : null}
+                        </div>
                       )}
                     </div>
-                  </div>
-                </div>
+                  )}
+                </SmoothCollapse>
               </li>
             );
           })}
-        </Stagger>
+        </ul>
       </Panel>
     </div>
   );

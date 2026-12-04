@@ -102,11 +102,11 @@ export const PathView: React.FC<PathViewProps> = ({
         <ScrollHeader title="Your Path" meta={realmStageLabel(game.realmIndex)} />
         <h2 className="font-heading text-[20px] font-bold leading-tight text-ink">{realm.name}</h2>
         <StageTrack realmIndex={game.realmIndex} />
-        <p className="text-[12.5px] text-ink-3">
+        <p className="mt-2 text-[12.5px] text-ink-3">
           {lp.peakFull ? "Peak · Qi full" : layerLabel(lp.layer)} · {formatQi(game.qi)} / {formatQi(realm.maxQi)} Qi
         </p>
-        <ProgressBar className="mt-1.5" value={game.qi / realm.maxQi} tone={lp.peakFull ? "gold" : "jade"} label="Realm progress" />
-        <div className="mt-2.5 grid grid-cols-3 gap-1.5">
+        <ProgressBar className="mt-2" value={game.qi / realm.maxQi} tone={lp.peakFull ? "gold" : "jade"} label="Realm progress" />
+        <div className="mt-3 grid grid-cols-3 gap-2">
           <StatTile label="Foundation" value={grade.name} sub={`${Math.round(cb.foundation)}/100`} tone="gold" />
           <StatTile label="Golden Core" value={c.coreGrade > 0 ? `${c.coreGrade}/9` : "—"} tone="gold" />
           <StatTile label="Acupoints" value={`${c.acupoints.length}/${ACUPOINT_COUNT}`} tone="jade" />
@@ -289,7 +289,7 @@ const StageTrack: React.FC<{ realmIndex: number }> = ({ realmIndex }) => {
           </li>
         ))}
       </ol>
-      <p className="mt-0.5 text-[11.5px] leading-snug text-ink-3">
+      <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
         {st.blurb}
         {next ? ` Next: ${next.name}.` : " The summit."}
       </p>

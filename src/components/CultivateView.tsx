@@ -558,7 +558,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                   ) : (
                     meditateButton(true)
                   )}
-                  <div className="grid grid-cols-3 gap-2" data-tutorial="cultivate-more">
+                  <div className="grid-fill-3" data-tutorial="cultivate-more">
                     {heroBreak && meditateButton(false)}
                     <SmallAction label="Breathe" sub="Bonus Qi" disabled={secluded} onClick={cult.onBreathe} title="Breathing rhythm: bonus Qi" />
                     <SmallAction

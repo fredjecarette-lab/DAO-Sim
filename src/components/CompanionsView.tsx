@@ -513,7 +513,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
             })}
         />
       ) : (
-        <Stagger key={`${filter}_${realmFilter}_${genderFilter}`} className="grid grid-cols-1 gap-3 md:grid-cols-2">
+        <Stagger key={`${filter}_${realmFilter}_${genderFilter}`} className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {[...filteredCompanions]
             .sort((a, b) => Number(circle.includes(b.id)) - Number(circle.includes(a.id)))
             .map((c) => {

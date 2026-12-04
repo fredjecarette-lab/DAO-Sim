@@ -1,6 +1,7 @@
 // A gathering skill: locations (idle action + live minigame), tools, overseer.
 
 import { workmate } from "../../game/workTogether";
+import { SmoothCollapse } from "../ui/SmoothCollapse";
 import { scrollToWork } from "../../utils/scrollToWork";
 import { useGameNav } from "../shell/navContext";
 import React, { useEffect, useMemo, useState } from "react";
@@ -133,8 +134,9 @@ const EdgePanel: React.FC<{
           </Button>
         )}
       </div>
+      <SmoothCollapse open={Boolean(open)}>
       {open && (
-        <div className="anim-unroll mt-2 space-y-2 border-t border-[color:var(--hairline)] pt-2">
+        <div className="mt-2 space-y-2 border-t border-[color:var(--hairline)] pt-2">
           <div>
             <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-ink-3">This craft</div>
             <ul>
@@ -162,6 +164,7 @@ const EdgePanel: React.FC<{
           {!node && <p className="text-[11px] leading-snug text-ink-3">Spot mastery adds on once you gather there</p>}
         </div>
       )}
+      </SmoothCollapse>
     </Panel>
   );
 };
@@ -568,8 +571,9 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
               )}
               {open && <FoldToggle open={expanded} />}
             </button>
+            <SmoothCollapse open={Boolean(expanded)}>
             {expanded && (
-              <div className="anim-unroll mt-2">
+              <div className="mt-2">
                 <PlaceBanner src={artFor("zones", zone.id, "mid")} className="mb-2.5 h-[64px] w-full" />
                 {/* The region's gazetteer here too: its chapters ask for mastered spots as well as kills. */}
                 <GazetteerStrip game={game} zi={zi} onClaim={actions.claimGazetteer} />
@@ -582,6 +586,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
                 <GatheredHere zi={zi} exclude={skill} title="Also in this region" game={game} onOpenSkill={onOpenSkill} />
               </div>
             )}
+            </SmoothCollapse>
           </Panel>
         );
       })}

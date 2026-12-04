@@ -163,7 +163,7 @@ export const Collapse: React.FC<{
       {meta != null && <span className="shrink-0 text-[11.5px] font-medium tabular-nums text-ink-3">{meta}</span>}
       <ChevronDown className="h-4 w-4 shrink-0 text-ink-3 transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
     </summary>
-    <div className="anim-unroll pb-1 pt-1">{children}</div>
+    <div className="pb-1 pt-1">{children}</div>
   </details>
 );
 
@@ -299,7 +299,7 @@ export const PulseEventView: React.FC<{
               Read the scene
               <ChevronDown className="h-3.5 w-3.5 transition-transform group-open:rotate-180" aria-hidden="true" />
             </summary>
-            <div className="anim-unroll">{scene}</div>
+            <div>{scene}</div>
           </details>
         </>
       ) : (

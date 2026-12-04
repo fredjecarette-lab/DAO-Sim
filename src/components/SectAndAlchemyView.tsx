@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { SmoothCollapse } from "./ui/SmoothCollapse";
 import { LifeSkillsView, type LifeSkillsViewProps } from "./skills/LifeSkillsView";
 import { SkillSeal, SkillXpStrip } from "./skills/skillUi";
 import { xpRate } from "../game/xpTracker";
@@ -493,8 +494,9 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
             </Button>
           )}
         </div>
+        <SmoothCollapse open={Boolean(hallsOpen)}>
         {hallsOpen && (
-          <div className="anim-unroll mt-1 border-t border-[color:var(--hairline)] pt-1">
+          <div className="mt-1 border-t border-[color:var(--hairline)] pt-1">
             {hallBonuses.assignedCount > 0 && (
               <p className="pt-1 text-[11.5px] text-ink-3">{hallBonuses.assignedCount} with a Hall Master</p>
             )}
@@ -569,6 +571,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
           </Stagger>
           </div>
         )}
+        </SmoothCollapse>
       </Panel>
 
       <Sheet open={styleOpen} onClose={() => setStyleOpen(false)} title="Sect style">

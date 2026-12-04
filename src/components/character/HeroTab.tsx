@@ -1,4 +1,5 @@
 import { formatQi } from "../cultivation/format";
+import { SmoothCollapse } from "../ui/SmoothCollapse";
 import { Segmented } from "../ui/Segmented";
 import { About } from "../world/parts";
 import { fameStanding } from "../../data/fameRanks";
@@ -199,8 +200,9 @@ export const HeroTab: React.FC<HeroTabProps> = ({
         {/* Where your gear stands among the fourteen tiers (forge/ArmsLadder.tsx). */}
         <ArmsLadderRow game={game} />
 
+        <SmoothCollapse open={Boolean(openSlot)}>
         {openSlot && (
-          <div className="anim-unroll mt-3 border-t border-[color:var(--hairline)] pt-3">
+          <div className="mt-3 border-t border-[color:var(--hairline)] pt-3">
             <div className="mb-1 flex items-center justify-between">
               <span className="font-heading text-[14px] font-bold text-ink">{posLabel(openSlot)} · your gear</span>
               <button
@@ -272,6 +274,7 @@ export const HeroTab: React.FC<HeroTabProps> = ({
             )}
           </div>
         )}
+        </SmoothCollapse>
 
         <div className="mt-3 grid grid-cols-4 gap-1.5">
           <StatTile label="Power" value={<TickNumber value={stats.power} />} />

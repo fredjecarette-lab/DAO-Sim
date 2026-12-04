@@ -318,7 +318,7 @@ const PathGlossary: React.FC = () => (
       What do these mean?
       <span aria-hidden="true" className="transition-transform group-open:rotate-90">›</span>
     </summary>
-    <dl className="anim-unroll mt-1 space-y-1.5 rounded-md bg-paper-4 px-3 py-2.5 text-[12px] leading-snug">
+    <dl className="mt-1 space-y-1.5 rounded-md bg-paper-4 px-3 py-2.5 text-[12px] leading-snug">
       {PATH_GLOSSARY.map(([term, meaning]) => (
         <div key={term}>
           <dt className="inline font-bold text-ink">{term}: </dt>

@@ -139,6 +139,7 @@ import { passesGate } from "../src/game/storyGate";
 import { storyBringsIn, storyIntroOf } from "../src/data/storyIntro";
 import { DISHES as ALL_DISHES } from "../src/data/skills/recipes";
 import { SPIRIT_PETS as ALL_PETS } from "../src/data/skills/milestones";
+import { sectWalkers } from "../src/game/sectWalkers";
 
 let passed = 0;
 const failures: string[] = [];
@@ -661,6 +662,20 @@ test("treasure trails: a craft's slip asks for it, and a companion who knows the
   assert.equal(searchNeeded(a), TRAIL_TUNING.searchMs * TRAIL_TUNING.knowSearch);
   const back = abandonTrail(withHer);
   assert.equal(back.trails?.crafts?.bamboo, "mining", "a slip set aside lost its craft");
+});
+
+test("sect map: those holding a post stroll first, then the closest bonds, never more than four", () => {
+  const base = normalizeState(JSON.parse(JSON.stringify(defaultState())));
+  const ids = base.companions.slice(0, 8).map((c) => c.id);
+  const s = {
+    ...base,
+    companions: base.companions.map((c, i) => (i < 8 ? { ...c, recruited: true, staysInDomain: false, affection: i * 10, trust: 0 } : c)),
+    stewards: { ...base.stewards, garden: ids[0] },
+  } as typeof base;
+  const w = sectWalkers(s, s.companions, 4).map((c) => c.id);
+  assert.equal(w.length, 4);
+  assert.equal(w[0], ids[0], "the garden steward should walk first");
+  assert.deepEqual(w.slice(1), [ids[7], ids[6], ids[5]], "then the warmest bonds");
 });
 
 test("stances: Might and Vitality carry over from older saves, and a stance steers the XP", () => {

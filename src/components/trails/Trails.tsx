@@ -58,23 +58,31 @@ export const TrailsRow: React.FC<{ game: GameState; className?: string }> = ({ g
 };
 
 /** One dot per riddle: the one you are on lit, those behind you greyed, those ahead plain. */
+// Dots for the riddles (the gold one is where you are), then the casket at the end. With a caption, since the dots
+// alone left a player guessing (owner, Dec 2026).
 const StepDots: React.FC<{ at: number; total: number; casket?: boolean }> = ({ at, total, casket }) => (
-  <div className="flex items-center justify-center gap-1.5" aria-label={at >= 0 ? `Riddle ${at + 1} of ${total}` : `${total} riddles`}>
-    {Array.from({ length: total }, (_, i) => (
-      <span
-        key={i}
-        className={cx(
-          "h-2.5 rounded-full transition-all",
-          i === at ? "w-6 bg-gold shadow-[0_0_6px_var(--gold)]" : i < at ? "w-2.5 bg-ink/20" : "w-2.5 border border-gold/60"
-        )}
-      />
-    ))}
-    {casket && (
-      <>
-        <span className="h-px w-3 bg-gold/40" />
-        <Seal glyph="匣" tone="gold" size={20} />
-      </>
-    )}
+  <div className="flex flex-col items-center gap-1">
+    <div className="flex items-center justify-center gap-1.5" aria-hidden="true">
+      {Array.from({ length: total }, (_, i) => (
+        <span
+          key={i}
+          className={cx(
+            "h-2.5 rounded-full transition-all",
+            i === at ? "w-6 bg-gold shadow-[0_0_6px_var(--gold)]" : i < at ? "w-2.5 bg-ink/20" : "w-2.5 border border-gold/60"
+          )}
+        />
+      ))}
+      {casket && (
+        <>
+          <span className="h-px w-3 bg-gold/40" />
+          <Seal glyph="匣" tone="gold" size={20} />
+        </>
+      )}
+    </div>
+    <span className="text-[11px] font-semibold tabular-nums text-ink-3">
+      {at >= 0 ? `Riddle ${at + 1} of ${total}` : `${total} riddles`}
+      {casket ? " · then a casket" : ""}
+    </span>
   </div>
 );
 
@@ -232,7 +240,7 @@ const TrailsSheet: React.FC<{ game: GameState; setGame: SetGame; open: boolean; 
                   <span className="min-w-0 flex-1">
                     <span className="block text-[13px] font-bold text-ink">{TRAIL_TIER[k].name}</span>
                     <span className="mt-1 flex">
-                      <StepDots at={-1} total={TRAIL_TIER[k].steps} />
+                      <StepDots at={-1} total={TRAIL_TIER[k].steps} casket />
                     </span>
                   </span>
                   <span className="text-[12px] font-semibold text-gold">{opening === k ? "" : "Open ›"}</span>
@@ -283,7 +291,7 @@ const SlipCard: React.FC<{ game: GameState; setGame: SetGame; hold?: boolean; on
       width="md"
       closeLabel="Later"
       title={def ? `A ${def.name}` : ""}
-      subtitle="Sealed, addressed to nobody"
+      subtitle="A treasure trail · sealed, addressed to nobody"
       leading={<Seal glyph={def?.glyph ?? "謎"} tone="gold" size={40} stamp="moment" />}
       footer={
         <div className="grid grid-cols-2 gap-2">

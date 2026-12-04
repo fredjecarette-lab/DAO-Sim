@@ -664,7 +664,7 @@ test("treasure trails: a craft's slip asks for it, and a companion who knows the
   assert.equal(back.trails?.crafts?.bamboo, "mining", "a slip set aside lost its craft");
 });
 
-test("sect map: those holding a post stroll first, then the closest bonds, never more than four", () => {
+test("sect map: those holding a post stroll first, then the closest bonds, never more than the map holds", () => {
   const base = normalizeState(JSON.parse(JSON.stringify(defaultState())));
   const ids = base.companions.slice(0, 8).map((c) => c.id);
   const s = {

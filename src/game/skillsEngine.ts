@@ -430,7 +430,7 @@ export function stepLifeSkills(prev: GameState, elapsedMs: number, now = Date.no
         // Once per region, something happens while you gather there (game/gatheringLore.ts).
         state = rollGatheringMoment(state, node, cycles);
         // Now and then a sealed slip for a treasure trail (game/trails.ts).
-        state = rollSlipForGathering(state, regionIndexOf(node), cycles, actionMs, now);
+        state = rollSlipForGathering(state, regionIndexOf(node), cycles, actionMs, now, node.skill as IdleSkillId);
       }
       state = { ...state, activeTask: state.activeTask ? { ...state.activeTask, progressMs: Math.max(0, rem) } : null };
     } else {

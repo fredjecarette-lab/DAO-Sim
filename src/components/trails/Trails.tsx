@@ -2,16 +2,17 @@
 // slip with a companion and follow its riddles one by one, and the slim row that opens it (Character › Life,
 // World › Hunt). The casket at the end is a story moment (MomentDialog).
 import React, { useEffect, useState } from "react";
-import type { GameState, JumpTarget } from "../../types/game";
+import type { GameState, IdleSkillId, JumpTarget } from "../../types/game";
 import {
   TRAIL_TIER,
   TRAIL_TIERS,
-  TRAIL_TUNING,
   abandonTrail,
   getTrails,
   handOver,
+  knowsCraft,
   markSlipSeen,
   openSlip,
+  searchNeeded,
   stepAnswer,
   stepHint,
   stepMet,
@@ -21,6 +22,7 @@ import {
 } from "../../game/trails";
 import { zoneUnlocked } from "../../game/martialEngine";
 import { SKILL_PLACE } from "../skills/skillPlaces";
+import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import { personalize } from "../../game/playerName";
 import { Portrait } from "../companions/shared";
 import { ParchmentDialog } from "../cultivate/ParchmentDialog";
@@ -32,6 +34,14 @@ const OPEN_EVENT = "dao:open-trails";
 export const openTrails = () => window.dispatchEvent(new CustomEvent(OPEN_EVENT));
 
 const canHunt = (game: GameState) => (zi: number) => zoneUnlocked(game, zi);
+const craftName = (craft: IdleSkillId) => SKILL_DEFS[craft]?.name ?? craft;
+
+/** The mark of a companion who knows the slip's craft. */
+const KnowsMark: React.FC<{ className?: string }> = ({ className }) => (
+  <span className={cx("grid h-[18px] w-[18px] place-items-center rounded-full border border-gold bg-paper-2 font-seal text-[10px] leading-none text-gold", className)} aria-hidden="true">
+    匠
+  </span>
+);
 
 /** The slim row that opens the trails (only once you have found a slip). */
 export const TrailsRow: React.FC<{ game: GameState; className?: string }> = ({ game, className }) => {
@@ -107,6 +117,15 @@ const ActiveTrailPanel: React.FC<{ game: GameState; setGame: SetGame; onGo: (tab
   return (
     <div className="space-y-3">
       <TrailPath at={a.at} total={a.steps.length} />
+      {a.craft && (
+        <div className="flex items-center gap-1.5 text-[11.5px] text-ink-3">
+          {a.knows && comp && <KnowsMark />}
+          <span>
+            {craftName(a.craft)}
+            {a.knows && comp ? ` · ${comp.name.split(" ").slice(-1)[0]} knows it · faster search · richer casket` : " slip"}
+          </span>
+        </div>
+      )}
       <blockquote className="rounded-lg border border-gold/40 bg-gold/5 px-3 py-3 text-center font-heading text-[15px] italic leading-relaxed text-ink">
         {stepRiddle(step)}
       </blockquote>
@@ -138,7 +157,7 @@ const ActiveTrailPanel: React.FC<{ game: GameState; setGame: SetGame; onGo: (tab
       {(step.kind === "hunt" || step.kind === "gather") && met && (
         <div>
           <div className="mb-1 text-[11.5px] font-semibold text-jade">Searching…</div>
-          <ProgressBar size="sm" tone="gold" value={Math.min(1, (a.searchMs ?? 0) / TRAIL_TUNING.searchMs)} label="Searching" />
+          <ProgressBar size="sm" tone="gold" value={Math.min(1, (a.searchMs ?? 0) / searchNeeded(a))} label="Searching" />
         </div>
       )}
       {step.kind === "item" ? (
@@ -166,15 +185,28 @@ const ActiveTrailPanel: React.FC<{ game: GameState; setGame: SetGame; onGo: (tab
 
 /** A held slip: choose who reads it with you, then break the seal. */
 const SlipPicker: React.FC<{ game: GameState; tier: TrailTier; onOpen: (companionId?: string) => void }> = ({ game, tier, onOpen }) => {
-  const comps = game.companions.filter((c) => c.recruited).sort((a, b) => b.affection - a.affection);
+  const craft = getTrails(game).crafts?.[tier];
+  const knows = (id: string) => knowsCraft(game, id, craft);
+  // Those who know the slip's craft come first.
+  const comps = game.companions.filter((c) => c.recruited).sort((a, b) => Number(knows(b.id)) - Number(knows(a.id)) || b.affection - a.affection);
   return (
     <div className="space-y-2">
-      <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-gold">Read with</div>
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-gold">Read with</span>
+        {craft && (
+          <span className="flex items-center gap-1 text-[11px] text-ink-3">
+            <KnowsMark /> Knows {craftName(craft)} · richer
+          </span>
+        )}
+      </div>
       <div className="grid grid-cols-4 gap-2">
         {comps.map((c) => (
           <button key={c.id} type="button" onClick={() => onOpen(c.id)} className="pressable flex min-w-0 flex-col items-center gap-1">
-            <Portrait c={c} round className="h-12 w-12" />
-            <span className="w-full truncate text-center text-[10.5px] font-semibold text-ink-2">{c.name.split(" ").slice(-1)[0]}</span>
+            <span className="relative">
+              <Portrait c={c} round className={cx("h-12 w-12", knows(c.id) && "ring-2 ring-gold/70")} />
+              {knows(c.id) && <KnowsMark className="absolute -bottom-0.5 -right-0.5" />}
+            </span>
+            <span className={cx("w-full truncate text-center text-[10.5px] font-semibold", knows(c.id) ? "text-gold" : "text-ink-2")}>{c.name.split(" ").slice(-1)[0]}</span>
           </button>
         ))}
         <button type="button" onClick={() => onOpen(undefined)} className="pressable flex min-w-0 flex-col items-center gap-1">
@@ -245,7 +277,9 @@ const TrailsSheet: React.FC<{ game: GameState; setGame: SetGame; open: boolean; 
                   <Seal glyph={TRAIL_TIER[k].glyph} tone="gold" size={34} />
                   <span className="min-w-0 flex-1">
                     <span className="block font-heading text-[15px] font-bold text-ink">{TRAIL_TIER[k].name}</span>
-                    <span className="block text-[11.5px] text-ink-3">{TRAIL_TIER[k].steps} riddles · a casket</span>
+                    <span className="block text-[11.5px] text-ink-3">
+                      {TRAIL_TIER[k].steps} riddles · a casket{t.crafts?.[k] ? ` · ${craftName(t.crafts[k]!)}` : ""}
+                    </span>
                   </span>
                   <FoldToggle open={opening === k} />
                 </button>

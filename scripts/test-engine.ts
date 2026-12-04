@@ -566,9 +566,17 @@ test("working side by side: XP, hours, bond, scenes and the keepsake", () => {
     companions: base.companions.map((c) => (c.id === id ? { ...c, recruited: true, affection: 10 } : c)),
     activeTask: { kind: "gather", nodeId: node.id, progressMs: 0 },
   } as typeof base;
-  const s1 = setWorkmate(s0, id);
+  const s1 = setWorkmate(s0, def.craft, id);
   assert.ok(Math.abs(workXpBonus(s1, def.craft) - 0.1) < 1e-9, "no XP at her own craft");
-  assert.ok(Math.abs(workXpBonus(s1, "alchemy") - 0.03) < 1e-9, "no XP at another craft");
+  assert.equal(workXpBonus(s1, "alchemy"), 0, "beside you at one craft only");
+  // One companion per craft, each in one place: asking her at Alchemy takes her from her own craft.
+  const moved = setWorkmate(s1, "alchemy", id);
+  assert.ok(Math.abs(workXpBonus(moved, "alchemy") - 0.03) < 1e-9, "no XP at another craft");
+  assert.equal(workXpBonus(moved, def.craft), 0, "she should have left her own craft");
+  // An older save's single companion stands at her own craft.
+  const legacy = { ...s0, lifeSkills: { ...s0.lifeSkills, work: { mate: id } } } as typeof base;
+  assert.ok(Math.abs(workXpBonus(legacy, def.craft) - 0.1) < 1e-9, "an older save lost its companion");
+  assert.equal(workXpBonus(legacy, "alchemy"), 0, "an older save's companion should stand at her own craft only");
   assert.equal(workXpBonus(s1, "blade"), 0, "a fighting art should not gain");
   // Two and a half hours foraging together: bond (capped at 3 a day) and the first scene.
   const now = Date.now();
@@ -582,14 +590,14 @@ test("working side by side: XP, hours, bond, scenes and the keepsake", () => {
   const s4 = resolveMoment(s3, now);
   assert.equal(s4.collection?.got[`joint:${id}`], 1, "the keepsake missed the log");
   assert.equal(unshownFinds(s4).length, 0, "the keepsake should not pop a second card");
-  const alone = setWorkmate(s4, null);
+  const alone = setWorkmate(s4, def.craft, null);
   assert.ok(Math.abs(workXpBonus(alone, def.craft) - 0.02) < 1e-9, "the keepsake gave no lasting XP");
   // Not working her craft: no hours.
   const resting = { ...s1, activeTask: null } as typeof base;
   assert.equal(stepWorkTogether(resting, 3_600_000, now), resting, "hours counted while idle");
   const loaded = normalizeState(JSON.parse(JSON.stringify({ ...s4, lifeSkills: { ...s4.lifeSkills, totalMilestone: 400 } })));
   assert.equal(loaded.lifeSkills.work?.scenes?.[id], 2, "work lost on load");
-  assert.equal(loaded.lifeSkills.work?.mate, id, "the workmate was lost on load");
+  assert.equal(loaded.lifeSkills.work?.mates?.[def.craft], id, "the workmate was lost on load");
   assert.equal(loaded.lifeSkills.totalMilestone, 400, "the announced total level was lost on load (its card would show again)");
 });
 

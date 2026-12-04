@@ -31,7 +31,7 @@ import { regionIndexOf } from "../../data/regions";
 import { REGION_GATHERING } from "../../data/skills/secondSpots";
 import { regionMastery, regionNotes } from "../../game/gatheringLore";
 import { personalize } from "../../game/playerName";
-import { Button, FilterChips, FoldToggle, EmptyState, InkIcon, ItemIcon, Panel, ProgressBar, CycleBar, ScrollHeader, ArtSeal, Seal, Stagger, cx } from "../ui";
+import { Button, ChoicePicker, FilterChips, FoldToggle, EmptyState, InkIcon, ItemIcon, Panel, ProgressBar, CycleBar, ScrollHeader, ArtSeal, Seal, Stagger, cx } from "../ui";
 import { MetaLine, fmtSec } from "./skillUi";
 import { Lock } from "lucide-react";
 import { AboutNote } from "../sect/SectParts";
@@ -301,7 +301,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
   const overseerSlot = game.lifeSkills.overseers?.[skill];
   const overseer = overseerSlot ? game.companions.find((c) => c.id === overseerSlot.companionId && c.recruited) ?? null : null;
   const overseerNode = overseerSlot ? nodes.find((n) => n.id === overseerSlot.nodeId) ?? null : null;
-  const overseerFigure = overseer ? artFor("figures/companions", overseer.id) : undefined;
+  const overseerFigure = overseer ? artFor("figures/companions", overseer.id, "mid") : undefined;
   const active = activeNode ? speedOf(activeNode) : null;
   const activeMs = activeNode && active ? Math.max(600, activeNode.durationMs / active.mult) : 0;
   // Where the current action stands, read when the bar mounts (it then runs on its own).
@@ -375,8 +375,8 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
   };
 
   // The companion working beside you (game/workTogether.ts) stands a step behind you in the scene.
-  const mate = workmate(game);
-  const mateFigure = mate ? artFor("figures/companions", mate.id) : undefined;
+  const mate = workmate(game, skill);
+  const mateFigure = mate ? artFor("figures/companions", mate.id, "mid") : undefined;
 
   // The top block: the tool in your hand, then the scene at work (or the overseer working, or a hint).
   const top = (
@@ -391,7 +391,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
             actionMs={activeMs}
             elapsedMs={elapsedMs}
             heroPortrait={heroPortrait}
-            backdrop={artFor("zones", ZONES[regionIndexOf(activeNode)]?.id ?? "")}
+            backdrop={artFor("zones", ZONES[regionIndexOf(activeNode)]?.id ?? "", "mid")}
             region={ZONES[regionIndexOf(activeNode)]?.id}
             worker={
               overseer && overseerFigure && overseerNode?.id === activeNode.id
@@ -442,7 +442,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
             node={overseerNode}
             actionMs={Math.max(600, overseerNode.durationMs / (speedOf(overseerNode).mult * overseerSpeed(overseer.level)))}
             elapsedMs={overseerSlot.progressMs}
-            backdrop={artFor("zones", ZONES[regionIndexOf(overseerNode)]?.id ?? "")}
+            backdrop={artFor("zones", ZONES[regionIndexOf(overseerNode)]?.id ?? "", "mid")}
             region={ZONES[regionIndexOf(overseerNode)]?.id}
             worker={{ figure: overseerFigure, name: overseer.name, alone: true }}
           />
@@ -570,7 +570,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
             </button>
             {expanded && (
               <div className="anim-unroll mt-2">
-                <PlaceBanner src={artFor("zones", zone.id)} className="mb-2.5 h-[64px] w-full" />
+                <PlaceBanner src={artFor("zones", zone.id, "mid")} className="mb-2.5 h-[64px] w-full" />
                 {/* The region's gazetteer here too: its chapters ask for mastered spots as well as kills. */}
                 <GazetteerStrip game={game} zi={zi} onClaim={actions.claimGazetteer} />
                 <ul className="divide-y divide-[color:var(--hairline)]">{list.map(renderNode)}</ul>
@@ -676,21 +676,18 @@ const OverseerTab: React.FC<{ game: GameState; skill: GatheringSkillId; actions:
                 Dismiss
               </Button>
             </div>
-            <label className="block text-[12px] font-semibold text-ink-2" htmlFor={`overseer-node-${skill}`}>
-              Works at
-            </label>
-            <select
-              id={`overseer-node-${skill}`}
+            <div className="text-[12px] font-semibold text-ink-2">Works at</div>
+            <ChoicePicker
+              label="Works at"
               value={slot.nodeId}
-              onChange={(e) => actions.setOverseerNode(skill, e.target.value)}
-              className="min-h-[44px] w-full rounded-lg border border-ink-2/25 bg-paper-4 px-2.5 text-[13px] font-medium text-ink"
-            >
-              {nodes.map((n) => (
-                <option key={n.id} value={n.id}>
-                  {n.name}
-                </option>
-              ))}
-            </select>
+              onChange={(id) => actions.setOverseerNode(skill, id)}
+              options={nodes.map((n) => ({
+                value: n.id,
+                label: n.name,
+                sub: nodeItemName(n),
+                icon: <ItemIcon kind="resource" itemKey={n.primaryDrop.key} size={36} />,
+              }))}
+            />
           </div>
         ) : roster.length === 0 ? (
           <EmptyState glyph="監" title="No companions yet" body="Recruit at the Mountain Gate" />

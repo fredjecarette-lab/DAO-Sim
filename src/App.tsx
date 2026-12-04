@@ -275,7 +275,7 @@ export default function App() {
     // kept hundreds of megabytes decoded and scrolling stuttered while they were re-decoded).
     const small = [
       ...artUrls(["gear", "techniques", "spots", "blessings", "skills", "roots", "outfits"], true),
-      ...reached.flatMap((z) => [artFor("zones", z.id), ...[...z.monsters, z.elite, z.boss].filter(Boolean).map((m) => artFor("creatures", m.id, true))]),
+      ...reached.flatMap((z) => [artFor("zones", z.id, "mid"), ...[...z.monsters, z.elite, z.boss].filter(Boolean).map((m) => artFor("creatures", m.id, true))]),
     ];
     const parts = { fonts: [0, 1], critical: [0, 0], small: [0, 0] };
     const report = () =>
@@ -392,7 +392,7 @@ export default function App() {
       // The next regions' paintings and creatures, quietly, one at a time in idle moments.
       preloadImages(
         ZONES.filter((z) => z.realmIndex <= (g.realmIndex ?? 0) + 3).flatMap((z) => [
-          artFor("zones", z.id),
+          artFor("zones", z.id, "mid"),
           ...[...z.monsters, z.elite, z.boss].filter(Boolean).map((m) => artFor("creatures", m.id, true)),
         ])
       );

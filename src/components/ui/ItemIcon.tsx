@@ -184,7 +184,8 @@ export const ItemIcon: React.FC<ItemIconProps> = ({
   bare: bareProp,
 }) => {
   // Icons drawn small use the 192 px copy (a phone decoded the full 1024 px painting for each: scrolling stuttered).
-  const art = resolveItemArt(kind, itemKey, artKey, size != null && size <= 64);
+  const small = size != null && size <= 64;
+  const art = resolveItemArt(kind, itemKey, artKey, small);
   const r = rarity === undefined ? (edgeColor ? null : itemRarity(kind, itemKey)) : rarity;
   // Small icons (chips, lists, costs) show just the cut-out illustration: a tile with a border
   // inside a chip read as a square within a square. Inventory-size icons keep their tile.
@@ -226,10 +227,12 @@ export const ItemIcon: React.FC<ItemIconProps> = ({
         <DaoImg
           src={art.src}
           alt=""
+          noFade={small}
           style={art.filter ? { filter: art.filter } : undefined}
           className={cx(
             "h-full w-full",
-            bare ? "object-contain drop-shadow-[0_1px_1px_rgba(21,21,26,0.25)]" : "object-cover",
+            // The soft shadow only where an icon is drawn large: a filter on every small icon in a list cost a phone frames.
+            bare ? cx("object-contain", !small && "drop-shadow-[0_1px_1px_rgba(21,21,26,0.25)]") : "object-cover",
             kind === "seed" && !art.isDedicatedSeed && "scale-75 rounded-full opacity-90"
           )}
           fallback={placeholder}

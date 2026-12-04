@@ -366,11 +366,11 @@ export const CombatArenaStage: React.FC<CombatArenaStageProps> = ({
     : "anim-idle-stance";
 
   // Painted cut-outs (figures/hero): the stance, and the blow or the flinch for this round.
-  const heroReady = artFor("figures/hero", "ready");
+  const heroReady = artFor("figures/hero", "ready", "mid");
   const heroFlash = didHeroAttack
-    ? artFor("figures/hero", combat.lastActionKind === "palm" ? "spellcraft_cast" : STRIKE_POSE[combatStyle ?? "blade"])
+    ? artFor("figures/hero", combat.lastActionKind === "palm" ? "spellcraft_cast" : STRIKE_POSE[combatStyle ?? "blade"], "mid")
     : didHeroTakeHit && !didHeroDodge
-    ? artFor("figures/hero", "hurt")
+    ? artFor("figures/hero", "hurt", "mid")
     : undefined;
 
   // The struck enemy reacts on the impact frame of your dash, with a brief flash.
@@ -499,9 +499,9 @@ export const CombatArenaStage: React.FC<CombatArenaStageProps> = ({
                     className={allyActing ? "anim-dash-right" : "anim-idle-stance"}
                     title={`${m.name} (${m.combatRole})`}
                   >
-                    {artFor("figures/companions", m.id) ? (
+                    {artFor("figures/companions", m.id, "mid") ? (
                       <div className="-mr-3">
-                        <Cutout src={artFor("figures/companions", m.id)!} w={52} h={66} />
+                        <Cutout src={artFor("figures/companions", m.id, "mid")!} w={52} h={66} />
                         <FloorShadow w={34} />
                       </div>
                     ) : (

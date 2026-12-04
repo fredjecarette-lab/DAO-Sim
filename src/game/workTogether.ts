@@ -1,5 +1,6 @@
-// Working side by side (owner, Dec 2026: the RuneScape grind turned into dates and brotherhood). Ask one companion to
-// work beside you and every craft goes a little faster (+3% XP); at their favoured craft much more (+10%), and the
+// Working side by side (owner, Dec 2026: the RuneScape grind turned into dates and brotherhood). Ask a companion to
+// work beside you at a craft (one per craft, each in one place at a time: owner, Dec 2026) and it goes a little
+// faster (+3% XP); at their favoured craft much more (+10%), and the
 // hours you share there add up: a little bond each hour (up to 3 a day), a scene after two hours together and
 // another after ten, and then a keepsake the two of you make, kept in the Collection Log (+2% XP at that craft for
 // good). Content: data/companions/workTogether*.ts. Time is counted in stepLifeSkills (offline too); the scenes
@@ -34,7 +35,9 @@ export const WORK_TUNING = {
 const HOUR = 3_600_000;
 
 export interface WorkState {
-  /** The companion working beside you. */
+  /** Craft → the companion working beside you at it (each companion at one craft at most). */
+  mates?: Partial<Record<IdleSkillId, string>>;
+  /** Older saves: one companion beside you at every craft. Read as beside you at their own craft (mateMap). */
   mate?: string;
   /** Companion id → time spent together at their favoured craft (ms). */
   hours?: Record<string, number>;
@@ -50,10 +53,23 @@ export const getWork = (state: GameState): WorkState => state.lifeSkills?.work ?
 
 export const workDef = (companionId: string | undefined): WorkTogetherDef | undefined => (companionId ? WORK_TOGETHER[companionId] : undefined);
 
-/** The companion working beside you (only one who has joined you). */
-export function workmate(state: GameState) {
-  const id = getWork(state).mate;
+/** Craft → companion beside you there. An older save's single companion stands at their own craft. */
+export function mateMap(w: WorkState): Partial<Record<IdleSkillId, string>> {
+  if (w.mates) return w.mates;
+  const craft = w.mate ? WORK_TOGETHER[w.mate]?.craft : undefined;
+  return craft && w.mate ? { [craft]: w.mate } : {};
+}
+
+/** The companion working beside you at this craft (only one who has joined you). */
+export function workmate(state: GameState, skill: IdleSkillId) {
+  const id = mateMap(getWork(state))[skill];
   return id ? state.companions.find((c) => c.id === id && c.recruited) : undefined;
+}
+
+/** The craft a companion works beside you at, if any. */
+export function mateCraft(state: GameState, companionId: string): IdleSkillId | undefined {
+  const map = mateMap(getWork(state));
+  return (Object.keys(map) as IdleSkillId[]).find((k) => map[k] === companionId);
 }
 
 /** Companions whose favoured craft this is, by craft. */
@@ -67,10 +83,8 @@ export const keepsakeSlotId = (companionId: string) => `joint:${companionId}`;
 export function workXpBonus(state: GameState, skill: IdleSkillId): number {
   if (!IS_WORK_CRAFT.has(skill)) return 0;
   let bonus = 0;
-  const mate = getWork(state).mate;
-  if (mate && state.companions.some((c) => c.id === mate && c.recruited)) {
-    bonus += WORK_TOGETHER[mate]?.craft === skill ? WORK_TUNING.favouredXp : WORK_TUNING.otherXp;
-  }
+  const mate = workmate(state, skill);
+  if (mate) bonus += WORK_TOGETHER[mate.id]?.craft === skill ? WORK_TUNING.favouredXp : WORK_TUNING.otherXp;
   const got = state.collection?.got;
   if (got) for (const id of companionsFavouring(skill)) if (got[keepsakeSlotId(id)] > 0) bonus += WORK_TUNING.keepsakeXp;
   return bonus;
@@ -106,15 +120,21 @@ const dayKey = (now: number) => {
   return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
 };
 
-/** Counts the time you and the companion beside you spend at their craft: bond by the hour, then the scenes. */
+/** Counts the time you and each companion beside you spend at their own craft: bond by the hour, then the scenes. */
 export function stepWorkTogether(state: GameState, elapsedMs: number, now: number): GameState {
+  if (elapsedMs <= 0) return state;
+  let next = state;
+  for (const craft of WORK_CRAFTS) {
+    const comp = workmate(next, craft);
+    if (comp && workDef(comp.id)?.craft === craft) next = stepOne(next, comp.id, craft, elapsedMs, now);
+  }
+  return next;
+}
+
+function stepOne(state: GameState, id: string, craft: IdleSkillId, elapsedMs: number, now: number): GameState {
   const w = getWork(state);
-  const comp = workmate(state);
-  const def = workDef(comp?.id);
-  if (!comp || !def || elapsedMs <= 0) return state;
-  const ms = craftWorkedMs(state, def.craft, elapsedMs, now);
+  const ms = craftWorkedMs(state, craft, elapsedMs, now);
   if (ms <= 0) return state;
-  const id = comp.id;
   const total = (w.hours?.[id] ?? 0) + ms;
   const next: WorkState = { ...w, hours: { ...w.hours, [id]: total } };
   let companions = state.companions;
@@ -140,12 +160,19 @@ export function stepWorkTogether(state: GameState, elapsedMs: number, now: numbe
   return { ...state, companions, pendingMoment, lifeSkills: { ...state.lifeSkills, work: next } };
 }
 
-/** Ask a companion to work beside you (null: work alone). */
-export function setWorkmate(state: GameState, companionId: string | null): GameState {
+/** Ask a companion to work beside you at this craft (null: work alone there). They leave any other craft. */
+export function setWorkmate(state: GameState, skill: IdleSkillId, companionId: string | null): GameState {
+  if (!IS_WORK_CRAFT.has(skill)) return state;
   const w = getWork(state);
-  if ((w.mate ?? null) === companionId) return state;
+  const map = mateMap(w);
+  if ((map[skill] ?? null) === companionId) return state;
   if (companionId && !state.companions.some((c) => c.id === companionId && c.recruited)) return state;
-  return { ...state, lifeSkills: { ...state.lifeSkills, work: { ...w, mate: companionId ?? undefined } } };
+  const mates: Partial<Record<IdleSkillId, string>> = {};
+  for (const k of Object.keys(map) as IdleSkillId[]) if (map[k] && map[k] !== companionId && k !== skill) mates[k] = map[k];
+  if (companionId) mates[skill] = companionId;
+  const { mate: _old, ...rest } = w;
+  void _old;
+  return { ...state, lifeSkills: { ...state.lifeSkills, work: { ...rest, mates } } };
 }
 
 /** Hours together at their craft, and what comes next. */

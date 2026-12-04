@@ -56,6 +56,7 @@ import { getBuildingStageArt } from "../data/buildingIllustrations";
 import { artFor } from "../data/artRegistry";
 import {
   Button,
+  ChoicePicker,
   EmptyState,
   FadeSwitch,
   FilterChips,
@@ -70,6 +71,7 @@ import {
   Stagger,
   cx,
 } from "./ui";
+import { Portrait } from "./companions/shared";
 import type { SealTone } from "./ui";
 import { AlchemyPanel } from "./sect/AlchemyPanel";
 import { BuildFirstNotice } from "./sect/SectParts";
@@ -769,7 +771,7 @@ const BuildingScreen: React.FC<
             onHarvestAll={onHarvestAll}
             onBuySeed={onBuySeed}
             heroPortrait={lifeView?.heroPortrait}
-            tenderFigure={[masterComp?.id, game.stewards.garden].map((id) => id && artFor("figures/companions", id)).find(Boolean) || artFor("figures/gather", "farming_tend") || artFor("figures/hero", "walk")}
+            tenderFigure={[masterComp?.id, game.stewards.garden].map((id) => id && artFor("figures/companions", id, "mid")).find(Boolean) || artFor("figures/gather", "farming_tend") || artFor("figures/hero", "walk")}
           />
             {tab !== "seeds" && onSetGardenMandate && <GardenMandatePanel game={game} onSetMandate={onSetGardenMandate} />}
             {tab !== "seeds" && <GardenKeeperPanel game={game} onAssignSteward={onAssignSteward} />}
@@ -1068,19 +1070,21 @@ const GardenKeeperPanel: React.FC<{
           <span className="block text-[11.5px] leading-snug text-ink-3">Harvests, replants and tends each cycle</span>
         </span>
       </div>
-      <select
-        aria-label="Garden Keeper"
+      <ChoicePicker
+        className="mt-2"
+        label="Garden Keeper"
         value={keeperId}
-        onChange={(e) => onAssignSteward("garden", e.target.value ? e.target.value : null)}
-        className="mt-2 min-h-[44px] w-full rounded-lg border border-ink-2/25 bg-paper-4 px-2.5 text-[13px] font-medium text-ink"
-      >
-        <option value="">No keeper</option>
-        {choices.map((c) => (
-          <option key={c.id} value={c.id}>
-            {c.name} (Lv.{c.level})
-          </option>
-        ))}
-      </select>
+        onChange={(id) => onAssignSteward("garden", id || null)}
+        options={[
+          { value: "", label: "No keeper", icon: <Seal glyph="無" tone="muted" size={32} /> },
+          ...(keeper && !choices.some((c) => c.id === keeper.id) ? [keeper] : []).concat(choices).map((c) => ({
+            value: c.id,
+            label: c.name,
+            sub: `Lv.${c.level}`,
+            icon: <Portrait c={c} round className="h-8 w-8 border border-ink-2/30" />,
+          })),
+        ]}
+      />
     </Panel>
   );
 };

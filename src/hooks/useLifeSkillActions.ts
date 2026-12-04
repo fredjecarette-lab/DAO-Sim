@@ -43,7 +43,7 @@ export interface LifeSkillActions {
   assignOverseer: (skill: GatheringSkillId, companionId: string | null) => void;
   setOverseerNode: (skill: GatheringSkillId, nodeId: string) => void;
   /** Ask a companion to work beside you (null: alone) (game/workTogether.ts). */
-  setWorkmate: (companionId: string | null) => void;
+  setWorkmate: (skill: IdleSkillId, companionId: string | null) => void;
   eatDish: (dishId: string) => void;
   setProvision: (dishId: string | null) => void;
   offer: (kind: OfferKind, key: string, qty: number) => void;
@@ -110,7 +110,7 @@ export function useLifeSkillActions(setGame: Dispatch<SetStateAction<GameState>>
       ),
     assignOverseer: (skill, companionId) => run((g) => assignOverseer(g, skill, companionId), () => sound.harvest()),
     setOverseerNode: (skill, nodeId) => run((g) => setOverseerNode(g, skill, nodeId)),
-    setWorkmate: (companionId) => run((g) => setWorkmate(g, companionId), () => sound.harvest()),
+    setWorkmate: (skill, companionId) => run((g) => setWorkmate(g, skill, companionId), () => sound.harvest()),
     eatDish: (dishId) => run((g) => eatDish(g, dishId), () => sound.harvest()),
     setProvision: (dishId) => run((g) => setProvisionDish(g, dishId)),
     offer: (kind, key, qty) => run((g) => offerItems(g, kind, key, qty), () => sound.meditate()),

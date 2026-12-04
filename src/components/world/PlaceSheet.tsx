@@ -62,8 +62,8 @@ export const PlaceSheet: React.FC<PlaceSheetProps> = ({
       ? SECT_ART
       : city
         ? cityArt(city.id)
-        : (realm && domainArt(realm.id)) ?? game.companions.find((c) => c.id === realm?.linkedCompanionId)?.portraitUrl ?? FRONTIER_ART;
-  const ownArt = city ? artFor("cities", city.id) : realm ? domainArt(realm.id) : undefined;
+        : (realm && domainArt(realm.id, "mid")) ?? game.companions.find((c) => c.id === realm?.linkedCompanionId)?.portraitUrl ?? FRONTIER_ART;
+  const ownArt = city ? artFor("cities", city.id, "mid") : realm ? domainArt(realm.id, "mid") : undefined;
   const subtitle = !node
     ? ""
     : node.kind === "sect"

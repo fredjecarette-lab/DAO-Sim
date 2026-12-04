@@ -25,7 +25,7 @@ export function worldScreenArt(): string[] {
 
 export function cityArt(cityId: string): string {
   // A city's own painting (src/art/gemini/cities/<id>.webp) wins over the shared backdrops.
-  const own = artFor("cities", cityId);
+  const own = artFor("cities", cityId, "mid");
   if (own) return own;
   const idx = Math.max(0, CITIES.findIndex((c) => c.id === cityId));
   return CITY_BACKDROPS[idx % CITY_BACKDROPS.length];
@@ -40,8 +40,8 @@ const GROVE_ART: Record<string, string> = {
 };
 
 /** A domain's own painting (src/art/gemini/domains/<id>.webp), if there is one. */
-export function domainArt(realmId: string): string | undefined {
-  return artFor("domains", realmId);
+export function domainArt(realmId: string, size: boolean | "mid" = false): string | undefined {
+  return artFor("domains", realmId, size);
 }
 
 export function groveArt(groveId: string): string {

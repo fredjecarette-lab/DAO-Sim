@@ -211,6 +211,18 @@ const INK = "#1c1915";
 
 // ------------------------------------------------------------------------------------------ the rock
 
+/**
+ * A painted prop's still picture (and its ground shadow) in a layer of its own: drawn once, then only moved. The
+ * glints, buds and cracks go on separate light layers above it (gp-live), so a twinkle never redraws the picture
+ * (it did, every frame, and the scenes stuttered on the phone). Same viewBox and fit as the overlays, so they line up.
+ */
+const PaintedLayer: React.FC<{ viewBox: string; w: number; h: number; src?: string; shadow?: { cx: number; cy: number; rx: number; ry: number; o: number } }> = ({ viewBox, w, h, src, shadow }) => (
+  <svg viewBox={viewBox} className="gp-still absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    {shadow && <ellipse cx={shadow.cx} cy={shadow.cy} rx={shadow.rx} ry={shadow.ry} fill="#000" opacity={shadow.o} />}
+    {src && <image href={src} x="0" y="0" width={w} height={h} preserveAspectRatio="xMidYMax meet" />}
+  </svg>
+);
+
 export interface RockRefs {
   cracks: (SVGPathElement | null)[];
   glints: SVGGElement | null;
@@ -273,39 +285,45 @@ export const RockNode: React.FC<{ itemKey: string; refs: React.MutableRefObject<
   // A painted rock (src/art/gemini/props/gather/<item>.webp, cut out): the picture, with the cracks opening in
   // the ore's light and its twinkles kept on top.
   if (painted) {
+    const vb = "0 0 140 100";
     return (
-      <svg viewBox="0 0 140 100" className="absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-        <ellipse cx="70" cy="96" rx="60" ry="4" fill="#000" opacity="0.2" />
-        <image href={painted} x="0" y="0" width="140" height="100" preserveAspectRatio="xMidYMax meet" />
-        {/* The cracks and twinkles are drawn for the sketched rock's outline: drawn closer in to the middle here and
-            clipped to the painting itself (its alpha), so none runs off the rock (playtest). */}
-        <mask id={`pm${id}`} maskUnits="userSpaceOnUse" x="-20" y="-20" width="180" height="140" style={{ maskType: "alpha" }}>
-          <image href={painted} x="0" y="0" width="140" height="100" preserveAspectRatio="xMidYMax meet" />
-        </mask>
-        <g mask={`url(#pm${id})`}>
-        <g transform="translate(70 64) scale(0.78) translate(-70 -64)">
-        {cracks.map((d, i) => (
-          <path
-            key={`k${i}`}
-            ref={(el) => void (refs.current.cracks[i] = el)}
-            d={d}
-            pathLength={1}
-            fill="none"
-            stroke={p.kind === "stone" ? "#2a2620" : p.tint.light}
-            strokeWidth="1.25"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            style={{ strokeDasharray: 1, strokeDashoffset: 1, filter: p.kind === "stone" ? undefined : `drop-shadow(0 0 1.5px ${p.tint.main})` }}
+      <>
+        <PaintedLayer viewBox={vb} src={painted} w={140} h={100} shadow={{ cx: 70, cy: 96, rx: 60, ry: 4, o: 0.2 }} />
+        <svg viewBox={vb} className="gp-live absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          {/* The cracks and twinkles are drawn for the sketched rock's outline: drawn closer in to the middle here and
+              clipped to the painting itself (its alpha), so none runs off the rock (playtest). */}
+          <mask id={`pm${id}`} maskUnits="userSpaceOnUse" x="-20" y="-20" width="180" height="140" style={{ maskType: "alpha" }}>
+            <image href={painted} x="0" y="0" width="140" height="100" preserveAspectRatio="xMidYMax meet" />
+          </mask>
+          <g mask={`url(#pm${id})`}>
+            <g transform="translate(70 64) scale(0.78) translate(-70 -64)">
+              {cracks.map((d, i) => (
+                <path
+                  key={`k${i}`}
+                  ref={(el) => void (refs.current.cracks[i] = el)}
+                  d={d}
+                  pathLength={1}
+                  fill="none"
+                  stroke={p.kind === "stone" ? "#2a2620" : p.tint.light}
+                  strokeWidth="1.25"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  style={{ strokeDasharray: 1, strokeDashoffset: 1, filter: p.kind === "stone" ? undefined : `drop-shadow(0 0 1.5px ${p.tint.main})` }}
+                />
+              ))}
+            </g>
+          </g>
+        </svg>
+        {/* The twinkles are little stars of their own (not SVG), so they twinkle on the compositor and never redraw
+            anything. Placed as the sketch's nuggets were, drawn in towards the middle (the box has the viewBox's shape). */}
+        {(p.kind === "stone" ? [] : nuggets.slice(0, p.sparkle ? 4 : 2)).map(([x, y], i) => (
+          <span
+            key={i}
+            className="gs-twinkle gs-star"
+            style={{ left: `${((70 + (x - 70) * 0.78) / 140) * 100}%`, top: `${((64 + (y - 64) * 0.78) / 100) * 100}%`, animationDelay: `${i * 0.7}s` }}
           />
         ))}
-        </g>
-        <g ref={(el) => void (refs.current.glints = el)} transform="translate(70 64) scale(0.78) translate(-70 -64)">
-          {(p.kind === "stone" ? [] : nuggets.slice(0, p.sparkle ? 4 : 2)).map(([x, y], i) => (
-            <path key={i} className="gs-twinkle" style={{ animationDelay: `${i * 0.7}s`, transformOrigin: `${x}px ${y}px` }} d={`M${x} ${y - 4} L${x + 0.8} ${y - 0.8} L${x + 4} ${y} L${x + 0.8} ${y + 0.8} L${x} ${y + 4} L${x - 0.8} ${y + 0.8} L${x - 4} ${y} L${x - 0.8} ${y - 0.8} Z`} fill="#fff" />
-          ))}
-        </g>
-        </g>
-      </svg>
+      </>
     );
   }
   const pale = p.kind === "stone";
@@ -424,7 +442,8 @@ export const RockNode: React.FC<{ itemKey: string; refs: React.MutableRefObject<
 // ------------------------------------------------------------------------------------------ the tree
 
 export interface TreeRefs {
-  crown: SVGGElement | null;
+  /** The drawn crown (an SVG group), or the whole painted tree (a layer). */
+  crown: Element | null;
   notch: SVGPathElement | null;
 }
 
@@ -686,12 +705,12 @@ export const TreeNode: React.FC<{ itemKey: string; refs: React.MutableRefObject<
   if (painted) {
     refs.current.notch = null;
     return (
-      <svg viewBox="0 0 120 160" className="absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-        <ellipse cx="60" cy="157" rx="38" ry="3.4" fill="#000" opacity="0.2" />
-        <g ref={(el) => void (refs.current.crown = el)} style={{ transformOrigin: "60px 152px", transformBox: "view-box" }}>
-          <image href={painted} x="0" y="0" width="120" height="160" preserveAspectRatio="xMidYMax meet" />
-        </g>
-      </svg>
+      <>
+        <PaintedLayer viewBox="0 0 120 160" w={120} h={160} shadow={{ cx: 60, cy: 157, rx: 38, ry: 3.4, o: 0.2 }} />
+        <div ref={(el) => void (refs.current.crown = el)} className="gp-sway absolute inset-0" style={{ transformOrigin: "50% 95%" }}>
+          <PaintedLayer viewBox="0 0 120 160" src={painted} w={120} h={160} />
+        </div>
+      </>
     );
   }
   return (
@@ -713,8 +732,8 @@ export const TreeNode: React.FC<{ itemKey: string; refs: React.MutableRefObject<
 // ------------------------------------------------------------------------------------------ the herbs
 
 export interface PlantRefs {
-  buds: (SVGGElement | null)[];
-  sway: SVGGElement | null;
+  buds: (Element | null)[];
+  sway: Element | null;
 }
 
 export const PlantNode: React.FC<{ itemKey: string; refs: React.MutableRefObject<PlantRefs>; painted?: string }> = ({ itemKey, refs, painted }) => {
@@ -793,23 +812,24 @@ export const PlantNode: React.FC<{ itemKey: string; refs: React.MutableRefObject
   // A painted herb patch: the picture sways, and the buds you pick still glow on it.
   if (painted) {
     return (
-      <svg viewBox="0 0 100 80" className="absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-        <defs>
-          <radialGradient id={`${id}g`}>
-            <stop offset="0" stopColor={p.tint.light} stopOpacity="0.7" />
-            <stop offset="1" stopColor={p.tint.main} stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        <ellipse cx="50" cy="78" rx="40" ry="3.4" fill="#000" opacity="0.2" />
-        <g ref={(el) => void (refs.current.sway = el)} style={{ transformOrigin: "50px 78px", transformBox: "view-box" }}>
-          <image href={painted} x="0" y="0" width="100" height="80" preserveAspectRatio="xMidYMax meet" />
+      <>
+        <PaintedLayer viewBox="0 0 100 80" w={100} h={80} shadow={{ cx: 50, cy: 78, rx: 40, ry: 3.4, o: 0.2 }} />
+        <div ref={(el) => void (refs.current.sway = el)} className="gp-sway absolute inset-0" style={{ transformOrigin: "50% 97%" }}>
+          <PaintedLayer viewBox="0 0 100 80" src={painted} w={100} h={80} />
+          {/* The buds' glow: soft lights of their own (not SVG), breathing on the compositor; the picture under
+              them is drawn once. The box has the viewBox's shape, so they sit where the sketch put them. */}
           {spots.map(([x, y], i) => (
-            <g key={i} ref={(el) => void (refs.current.buds[i] = el)} style={{ transformOrigin: `${x}px ${y + 6}px`, transformBox: "view-box" }}>
-              <circle cx={x} cy={y + 2} r="9" fill={`url(#${id}g)`} className="gs-breathe" style={{ animationDelay: `${i * 0.8}s` }} />
-            </g>
+            <span
+              key={i}
+              ref={(el) => void (refs.current.buds[i] = el)}
+              className="gs-bud"
+              style={{ left: `${x}%`, top: `${((y + 2) / 80) * 100}%`, transformOrigin: "50% 80%" }}
+            >
+              <i className="gs-breathe" style={{ animationDelay: `${i * 0.8}s`, background: `radial-gradient(closest-side, color-mix(in srgb, ${p.tint.light} 70%, transparent), color-mix(in srgb, ${p.tint.main} 0%, transparent))` }} />
+            </span>
           ))}
-        </g>
-      </svg>
+        </div>
+      </>
     );
   }
   return (
@@ -860,7 +880,7 @@ export const PlantNode: React.FC<{ itemKey: string; refs: React.MutableRefObject
 
 export interface SnareRefs {
   spring: SVGGElement | null;
-  bush: SVGGElement | null;
+  bush: Element | null;
 }
 
 export const SnareNode: React.FC<{ refs: React.MutableRefObject<SnareRefs>; painted?: string }> = ({ refs, painted }) => {
@@ -869,12 +889,12 @@ export const SnareNode: React.FC<{ refs: React.MutableRefObject<SnareRefs>; pain
   if (painted) {
     refs.current.spring = null;
     return (
-      <svg viewBox="0 0 110 90" className="absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-        <ellipse cx="58" cy="88" rx="46" ry="3.4" fill="#000" opacity="0.22" />
-        <g ref={(el) => void (refs.current.bush = el)} style={{ transformOrigin: "55px 88px", transformBox: "view-box" }}>
-          <image href={painted} x="0" y="0" width="110" height="90" preserveAspectRatio="xMidYMax meet" />
-        </g>
-      </svg>
+      <>
+        <PaintedLayer viewBox="0 0 110 90" w={110} h={90} shadow={{ cx: 58, cy: 88, rx: 46, ry: 3.4, o: 0.22 }} />
+        <div ref={(el) => void (refs.current.bush = el)} className="gp-sway absolute inset-0" style={{ transformOrigin: "50% 98%" }}>
+          <PaintedLayer viewBox="0 0 110 90" src={painted} w={110} h={90} />
+        </div>
+      </>
     );
   }
   return (

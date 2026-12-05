@@ -19,7 +19,8 @@ import { FORGE_RECIPES } from "../../data/craftingData";
 import { resolveItemArt } from "../ui/ItemIcon";
 import { windowOpen } from "../../utils/windowNav";
 import { Seal, cx } from "../ui";
-import { boxIn, dropItems, failWord, inkBlot, play, puffs, ring, smoke, sparks, spawn, removeOnEnd, swingTrail } from "./sceneFx";
+import { boxIn, dropItems, failWord, inkBlot, levelBurst, play, puffs, ring, smoke, sparks, spawn, removeOnEnd, swingTrail } from "./sceneFx";
+import { useLevelBurst } from "./useLevelBurst";
 import { CRAFT_FAILED_EVENT, FAIL_RULES } from "../../data/skills/failure";
 import { TemperBack, TemperFront, temperBeat, temperDone, temperTheme, type TemperRefs } from "./temperScene";
 import "../world/huntStage.css";
@@ -110,10 +111,12 @@ const WOK_FOOD: React.ReactNode[] = [
 /** On each painted station (props/craft, same proportions as its box): where the fires burn, the hot spot the
  *  effects fly from (sparks, qi, steam), and the glowing bits. Fractions of the box. */
 type Box = { x: number; y: number; w: number; h: number };
-const PAINTED: Record<string, { fires: Box[]; hot: { x: number; y: number }; glow?: Box & { color: string }; steam?: { x: number; y: number } }> = {
+type Fire = Box & { arch?: boolean };
+const PAINTED: Record<string, { fires: Fire[]; hot: { x: number; y: number }; glow?: Box & { color: string }; steam?: { x: number; y: number } }> = {
   alchemy: { fires: [{ x: 0.24, y: 0.66, w: 0.52, h: 0.14 }], hot: { x: 0.5, y: 0.17 }, glow: { x: 0.24, y: 0.08, w: 0.52, h: 0.2, color: "rgba(120, 230, 170, 0.75)" }, steam: { x: 0.5, y: 0.04 } },
   cooking: { fires: [{ x: 0.27, y: 0.33, w: 0.2, h: 0.1 }, { x: 0.46, y: 0.55, w: 0.18, h: 0.18 }], hot: { x: 0.37, y: 0.3 }, steam: { x: 0.37, y: 0.16 } },
-  forge: { fires: [{ x: 0.3, y: 0.38, w: 0.22, h: 0.18 }], hot: { x: 0.75, y: 0.4 }, glow: { x: 0.64, y: 0.33, w: 0.23, h: 0.14, color: "rgba(255, 160, 70, 0.85)" } },
+  // The fire burns inside the furnace's arched mouth (clipped to it), the glow sits on the ingot on the anvil.
+  forge: { fires: [{ x: 0.355, y: 0.255, w: 0.15, h: 0.2, arch: true }], hot: { x: 0.68, y: 0.37 }, glow: { x: 0.585, y: 0.33, w: 0.19, h: 0.13, color: "rgba(255, 160, 70, 0.85)" } },
   scribe: { fires: [], hot: { x: 0.55, y: 0.42 }, glow: { x: 0.42, y: 0.25, w: 0.27, h: 0.34, color: "rgba(255, 224, 138, 0.8)" } },
 };
 const pct = (b: Box) => ({ left: `${b.x * 100}%`, top: `${b.y * 100}%`, width: `${b.w * 100}%`, height: `${b.h * 100}%` });
@@ -462,14 +465,23 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
   // A painted station when one exists (src/art/gemini/props/craft/<station>.webp); tempering keeps its drawn ground.
   const stationArt = station === "tempering" ? undefined : artFor("props/craft", station, "mid");
   const painted = stationArt ? PAINTED[station] : undefined;
+  // A level reached while you watch: the moment lands on you (sceneFx.levelBurst).
+  useLevelBurst(station === "tempering" ? "tempering" : MATE_CRAFT[station], (level) => levelBurst(fx.current, world.current, hero.current, level));
   /** Where an effect starts on the station: the painting's hot spot, else the drawing's (fractions given). */
   const hotIn = (sp: { x: number; y: number; w: number; h: number }, fx: number, fy: number) =>
     painted ? { x: sp.x + sp.w * painted.hot.x, y: sp.y + sp.h * painted.hot.y } : { x: sp.x + sp.w * fx, y: sp.y + sp.h * fy };
   /** The painted fires flare up (the fire being stoked), a little or a lot. */
   const flare = (k = 1) =>
-    fires.current.forEach((el, i) =>
-      play(el, [{ transform: "scale(1)", filter: "brightness(1)" }, { transform: `scale(${1 + 0.18 * k}, ${1 + 0.45 * k})`, filter: `brightness(${1 + 0.5 * k})`, offset: 0.3 }, { transform: "scale(1)", filter: "brightness(1)" }], { duration: 700, delay: i * 60 })
-    );
+    fires.current.forEach((el, i) => {
+      if (el?.classList.contains("cs-pfire-arch")) {
+        // A fire in an arched mouth flares inside it: the tongues leap (on top of their flicker), the mouth brightens.
+        play(el, [{ filter: "brightness(1)" }, { filter: `brightness(${1 + 0.5 * k})`, offset: 0.3 }, { filter: "brightness(1)" }], { duration: 700, delay: i * 60 });
+        for (const t of Array.from(el.querySelectorAll("i")))
+          play(t, [{ transform: "scale(1)" }, { transform: `scale(${1 + 0.1 * k}, ${1 + 0.3 * k})`, offset: 0.3 }, { transform: "scale(1)" }], { duration: 700, delay: i * 60, composite: "add" });
+        return;
+      }
+      play(el, [{ transform: "scale(1)", filter: "brightness(1)" }, { transform: `scale(${1 + 0.18 * k}, ${1 + 0.45 * k})`, filter: `brightness(${1 + 0.5 * k})`, offset: 0.3 }, { transform: "scale(1)", filter: "brightness(1)" }], { duration: 700, delay: i * 60 });
+    });
   const paper = useRef<SVGGElement | null>(null);
   const strokes = useRef<(SVGPathElement | null)[]>([]);
   const temper = useRef<TemperRefs>({ prop: null, aura: null });
@@ -757,7 +769,7 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
             <>
               <img src={stationArt} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom" />
               {painted.fires.map((b, i) => (
-                <div key={i} ref={(el) => void (fires.current[i] = el)} className="cs-pfire absolute" style={{ ...pct(b), transformOrigin: "50% 100%" }}>
+                <div key={i} ref={(el) => void (fires.current[i] = el)} className={cx("cs-pfire absolute", b.arch && "cs-pfire-arch")} style={{ ...pct(b), transformOrigin: "50% 100%" }}>
                   <i />
                   <i />
                   <i />
@@ -880,7 +892,7 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
           </div>
         )}
 
-        <div ref={fx} className="pointer-events-none absolute inset-0 z-[3]" />
+        <div ref={fx} className="gs-fx pointer-events-none absolute inset-0 z-[3]" />
       </div>
     </div>
   );

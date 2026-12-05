@@ -288,3 +288,93 @@ export function failWord(fx: HTMLDivElement | null, x: number, y: number, text: 
   );
   removeOnEnd(a, el);
 }
+
+/**
+ * A level reached while you watch the work (owner, Dec 2026: “can we do better?”): the moment lands on you, not
+ * only in the top bar. A pillar of gold light rises from your feet, a ring spreads on the ground, motes spiral up
+ * around you and the new level is stamped above your head as a seal, then drifts up and away. Transform and
+ * opacity only, in the scene's effects layer.
+ */
+export function levelBurst(fx: HTMLDivElement | null, world: HTMLElement | null, hero: Element | null, level: number) {
+  if (!fx || !world || document.hidden) return;
+  const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  const h = boxIn(hero, world);
+  const W = world.clientWidth;
+  const H = world.clientHeight;
+  const cx = h.w ? h.x + h.w / 2 : W * 0.3;
+  const feet = h.h ? Math.min(H - 8, h.y + h.h) : H - 10;
+  const head = h.h ? h.y + h.h * 0.08 : 24;
+
+  if (!reduced) {
+    // The pillar: rises from the feet, holds, thins away.
+    const pillar = spawn(fx, "lv-pillar", cx, feet, { height: `${feet + 4}px` });
+    if (pillar)
+      removeOnEnd(
+        pillar.animate(
+          [
+            { opacity: 0, transform: "translate3d(-50%, -100%, 0) scale(0.4, 0.05)" },
+            { opacity: 1, transform: "translate3d(-50%, -100%, 0) scale(1, 1)", offset: 0.22, easing: "ease-out" },
+            { opacity: 0.85, transform: "translate3d(-50%, -100%, 0) scale(0.85, 1)", offset: 0.6 },
+            { opacity: 0, transform: "translate3d(-50%, -100%, 0) scale(0.3, 1.05)" },
+          ],
+          { duration: 1700, easing: "cubic-bezier(0.2, 0.7, 0.3, 1)" }
+        ),
+        pillar
+      );
+    // Two rings spreading on the ground, one after the other.
+    for (let i = 0; i < 2; i++) {
+      const ringEl = spawn(fx, "lv-ring", cx, feet);
+      if (!ringEl) break;
+      removeOnEnd(
+        ringEl.animate(
+          [
+            { opacity: 0.95, transform: "translate3d(-50%, -50%, 0) scale(0.2)" },
+            { opacity: 0, transform: "translate3d(-50%, -50%, 0) scale(1.9)" },
+          ],
+          { duration: 1100, delay: i * 260, easing: "cubic-bezier(0.1, 0.7, 0.3, 1)", fill: "backwards" }
+        ),
+        ringEl
+      );
+    }
+    // Motes spiralling up around you.
+    for (let i = 0; i < 14; i++) {
+      const m = spawn(fx, "lv-mote", cx, feet - 4);
+      if (!m) break;
+      const turn = (i / 14) * Math.PI * 2;
+      const rise = Math.max(60, feet - head) * (0.75 + Math.random() * 0.45);
+      const rad = 16 + Math.random() * 14;
+      const frames: Keyframe[] = [];
+      for (let k = 0; k <= 6; k++) {
+        const f = k / 6;
+        const a = turn + f * Math.PI * 1.6;
+        frames.push({
+          transform: `translate3d(${(Math.cos(a) * rad * (1 - f * 0.4)).toFixed(1)}px, ${(-rise * f).toFixed(1)}px, 0) scale(${(1.1 - f * 0.6).toFixed(2)})`,
+          opacity: k === 0 ? 0 : k === 6 ? 0 : 1,
+          offset: f,
+        });
+      }
+      removeOnEnd(m.animate(frames, { duration: 1500 + Math.random() * 500, delay: 120 + i * 45, easing: "cubic-bezier(0.3, 0.6, 0.4, 1)", fill: "backwards" }), m);
+    }
+  }
+  // The seal: stamped beside your head (the scene is too low to fit it above, and it hid your face), then it
+  // lifts and fades.
+  const sealX = h.w ? Math.max(26, h.x - 2) : cx;
+  const seal = spawn(fx, "lv-seal", sealX, Math.min(H - 30, Math.max(26, head + 26)));
+  if (!seal) return;
+  seal.innerHTML = `<small>Lv.</small><b>${level}</b>`;
+  removeOnEnd(
+    seal.animate(
+      reduced
+        ? [{ opacity: 0 }, { opacity: 1, offset: 0.15 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }]
+        : [
+            { opacity: 0, transform: "translate3d(-50%, -50%, 0) scale(1.9) rotate(-12deg)" },
+            { opacity: 1, transform: "translate3d(-50%, -50%, 0) scale(0.92) rotate(0deg)", offset: 0.12, easing: "cubic-bezier(0.3, 1.6, 0.5, 1)" },
+            { opacity: 1, transform: "translate3d(-50%, -50%, 0) scale(1) rotate(0deg)", offset: 0.2 },
+            { opacity: 1, transform: "translate3d(-50%, -50%, 0) scale(1)", offset: 0.72 },
+            { opacity: 0, transform: "translate3d(-50%, calc(-50% - 22px), 0) scale(0.9)" },
+          ],
+      { duration: 2400, easing: "ease-out" }
+    ),
+    seal
+  );
+}

@@ -103,7 +103,9 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   in a row (`gap-2`; skill and portrait card grids `gap-3`); 6 px between chips; 2-4 px between a name and its sub line.
   A row of small actions in threes uses `grid-fill-3` (index.css) so a short last row still fills the width.
   Motion stays at 60-120 fps: animate transform and opacity only, never height, top or grid rows (they re-lay and
-  repaint the page every frame and stuttered on the phone); no per-frame JS layout reads.
+  repaint the page every frame and stuttered on the phone); no per-frame JS layout reads. In the work scenes, never
+  animate inside an SVG that also holds a painted picture (each frame redraws the picture): pictures go on still
+  layers (`gp-still`), live bits (glints, buds) are HTML on their own (gatherStage.css, “Layers”).
 - Anything that unrolls brings itself into view: `SmoothCollapse` and `ChoicePicker` scroll the page or sheet just
   enough when the opened part would end below the screen, and so does every `<details>` (utils/reveal.ts).
 - Folds: a toggled block uses `SmoothCollapse` (ui; builds its contents, then slides out, keeps them while folding

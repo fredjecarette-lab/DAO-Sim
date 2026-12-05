@@ -7,6 +7,7 @@ import type { GameState, IdleSkillId } from "../../types/game";
 import { milestoneReward } from "../../data/skills/milestones";
 import { unlocksBetween, type SkillUnlock } from "../../data/skills/unlocks";
 import { MASTERY, type MasteryCheckpoint } from "../../data/skills/mastery";
+import { announceLevelUp } from "./useLevelBurst";
 
 export interface LevelUpAnnouncement {
   key: number;
@@ -34,6 +35,10 @@ export function useLevelUpAnnouncement(game: GameState): LevelUpAnnouncement | n
     const fresh = ups.filter((u) => u.at > seenAt.current);
     if (fresh.length === 0) return;
     seenAt.current = fresh[0].at;
+    // Each skill's new level, for the scene you may be watching (it celebrates on you: useLevelBurst).
+    const bySkill = new Map<IdleSkillId, number>();
+    for (const u of fresh) bySkill.set(u.skill, Math.max(bySkill.get(u.skill) ?? 0, u.level));
+    bySkill.forEach((level, skill) => announceLevelUp({ skill, level }));
     // The highest new level (many level-ups can land in one offline catch-up).
     const top = fresh.reduce((a, b) => (b.level > a.level ? b : a), fresh[0]);
     const r = milestoneReward(top.level);

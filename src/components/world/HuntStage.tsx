@@ -1037,7 +1037,7 @@ export const HuntStage: React.FC<HuntStageProps> = ({
         </div>
 
         {/* Numbers, motes and glints are added here on the fly. */}
-        <div ref={(el) => void (rig.fx = el)} className="pointer-events-none absolute inset-0 z-[3]" />
+        <div ref={(el) => void (rig.fx = el)} className="gs-fx pointer-events-none absolute inset-0 z-[3]" />
       </div>
 
       {/* Your health (left) and the creature's (right), facing each other like the fighters below. */}

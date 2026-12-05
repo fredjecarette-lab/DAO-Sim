@@ -295,6 +295,9 @@ export function failWord(fx: HTMLDivElement | null, x: number, y: number, text: 
  * around you and the new level is stamped above your head as a seal, then drifts up and away. Transform and
  * opacity only, in the scene's effects layer.
  */
+/** Where the level seal is stamped in every work scene (its centre, px from the scene's top left). */
+export const LEVEL_SEAL_AT = { x: 36, y: 36 };
+
 export function levelBurst(fx: HTMLDivElement | null, world: HTMLElement | null, hero: Element | null, level: number) {
   if (!fx || !world || document.hidden) return;
   const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -356,10 +359,9 @@ export function levelBurst(fx: HTMLDivElement | null, world: HTMLElement | null,
       removeOnEnd(m.animate(frames, { duration: 1500 + Math.random() * 500, delay: 120 + i * 45, easing: "cubic-bezier(0.3, 0.6, 0.4, 1)", fill: "backwards" }), m);
     }
   }
-  // The seal: stamped beside your head (the scene is too low to fit it above, and it hid your face), then it
-  // lifts and fades.
-  const sealX = h.w ? Math.max(26, h.x - 2) : cx;
-  const seal = spawn(fx, "lv-seal", sealX, Math.min(H - 30, Math.max(26, head + 26)));
+  // The seal: stamped in the same place in every scene (the top left corner, clear of you and of what you work
+  // on: owner, Dec 2026, “the same spot everywhere”), then it lifts a little and fades.
+  const seal = spawn(fx, "lv-seal", LEVEL_SEAL_AT.x, LEVEL_SEAL_AT.y);
   if (!seal) return;
   seal.innerHTML = `<small>Lv.</small><b>${level}</b>`;
   removeOnEnd(
@@ -371,7 +373,7 @@ export function levelBurst(fx: HTMLDivElement | null, world: HTMLElement | null,
             { opacity: 1, transform: "translate3d(-50%, -50%, 0) scale(0.92) rotate(0deg)", offset: 0.12, easing: "cubic-bezier(0.3, 1.6, 0.5, 1)" },
             { opacity: 1, transform: "translate3d(-50%, -50%, 0) scale(1) rotate(0deg)", offset: 0.2 },
             { opacity: 1, transform: "translate3d(-50%, -50%, 0) scale(1)", offset: 0.72 },
-            { opacity: 0, transform: "translate3d(-50%, calc(-50% - 22px), 0) scale(0.9)" },
+            { opacity: 0, transform: "translate3d(-50%, calc(-50% - 10px), 0) scale(0.9)" },
           ],
       { duration: 2400, easing: "ease-out" }
     ),

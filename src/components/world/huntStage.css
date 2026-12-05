@@ -340,3 +340,6 @@
   from { opacity: 1; }
   to { opacity: 0; }
 }
+
+/* The effects layer of a scene (see skills/gatherStage.css): short-lived bits never repaint the scene. */
+.gs-fx { will-change: transform; }

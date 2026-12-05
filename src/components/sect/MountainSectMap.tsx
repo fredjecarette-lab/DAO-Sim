@@ -1,4 +1,4 @@
-import React, { memo, useId } from "react";
+import React, { memo, useEffect, useId, useRef } from "react";
 import { tapThen } from "../ui/tapThen";
 import { BUILDINGS } from "../../data/gameData";
 import { getBuildingStageArt } from "../../data/buildingIllustrations";
@@ -62,17 +62,90 @@ const SHORT_LABEL: Record<string, string> = {
   scripture_tower: "Archive",
 };
 
-/** Small stair landings where recruited companions stroll (decorative). */
-export const STROLL_SPOTS = [
-  { x: 578, y: 958 },
-  { x: 602, y: 1116 },
-  { x: 454, y: 906 },
-  { x: 566, y: 508 },
-  { x: 640, y: 830 },
-  { x: 400, y: 495 },
-  { x: 385, y: 1120 },
-  { x: 680, y: 580 },
+/**
+ * Where recruited companions stroll (decorative): routes traced along the painted stairs and bridges (painting
+ * units, 1000 wide; every sect style shares the layout). Each walks its route at a walking pace, pauses at the
+ * end, and walks back. Two routes take a second walker half a round behind. They stay clear of halls and plaques.
+ */
+type Pt = readonly [number, number];
+const ROUTE_CENTRAL: Pt[] = [[530, 955], [515, 990], [485, 1030], [450, 1062], [432, 1100], [452, 1132], [490, 1150]];
+const ROUTE_WEST: Pt[] = [[380, 358], [335, 381], [345, 410], [330, 445], [370, 480], [405, 497], [455, 520], [500, 512], [545, 522]];
+export const STROLL_ROUTES: { pts: Pt[]; phase: number }[] = [
+  { pts: ROUTE_CENTRAL, phase: 0 },
+  { pts: [[625, 722], [652, 748], [620, 795], [595, 820], [570, 835], [530, 855], [500, 870]], phase: 0.3 },
+  { pts: ROUTE_WEST, phase: 0.1 },
+  { pts: [[675, 537], [700, 510], [722, 480]], phase: 0.6 },
+  { pts: [[512, 1168], [532, 1200], [540, 1212]], phase: 0.2 },
+  { pts: [[615, 560], [640, 585], [658, 605]], phase: 0.8 },
+  { pts: ROUTE_CENTRAL, phase: 0.5 },
+  { pts: ROUTE_WEST, phase: 0.6 },
 ];
+/** Painting units walked per second, and the pause at each end. */
+const WALK_SPEED = 13;
+const WALK_PAUSE_MS = 1800;
+
+/**
+ * One companion's walk along a route, as a single looping compositor animation (transform only). Distances are
+ * in container units of the map (1 painting unit = 0.1cqw), so the walk scales with the map and never needs JS
+ * per frame.
+ */
+function walkRoute(el: HTMLElement, pts: Pt[], phase: number): Animation | null {
+  if (typeof el.animate !== "function" || pts.length < 2) return null;
+  const [x0, y0] = pts[0];
+  const seg = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]));
+  const len = seg.reduce((a, b) => a + b, 0);
+  const walkMs = (len / WALK_SPEED) * 1000;
+  const total = 2 * walkMs + 2 * WALK_PAUSE_MS;
+  const at = (p: Pt) => `translate3d(${((p[0] - x0) / 10).toFixed(2)}cqw, ${((p[1] - y0) / 10).toFixed(2)}cqw, 0)`;
+  const frames: Keyframe[] = [];
+  // Out (after a pause at the start), pause at the end, and back.
+  frames.push({ transform: at(pts[0]), offset: 0 });
+  let t = WALK_PAUSE_MS;
+  frames.push({ transform: at(pts[0]), offset: t / total });
+  pts.slice(1).forEach((p, i) => {
+    t += (seg[i] / len) * walkMs;
+    frames.push({ transform: at(p), offset: Math.min(1, t / total) });
+  });
+  t += WALK_PAUSE_MS;
+  frames.push({ transform: at(pts[pts.length - 1]), offset: t / total });
+  for (let i = pts.length - 2; i >= 0; i--) {
+    t += (seg[i] / len) * walkMs;
+    frames.push({ transform: at(pts[i]), offset: Math.min(1, t / total) });
+  }
+  frames[frames.length - 1].offset = 1;
+  const anim = el.animate(frames, { duration: total, iterations: Infinity, easing: "linear" });
+  anim.currentTime = phase * total;
+  return anim;
+}
+
+const StrollWalker: React.FC<{ route: (typeof STROLL_ROUTES)[number]; delay: number; portrait: string; ring: string }> = ({ route, delay, portrait, ring }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const a = walkRoute(el, route.pts, route.phase);
+    return () => a?.cancel();
+  }, [route]);
+  const [x, y] = route.pts[0];
+  return (
+    <div
+      ref={ref}
+      aria-hidden="true"
+      className="pointer-events-none absolute z-10 h-0 w-0"
+      style={{ left: `${(x / MAP_W) * 100}%`, top: `${(y / MAP_H) * 100}%`, willChange: "transform" }}
+    >
+      {/* They fade in a moment after the map (playtest: the map first, the strollers can follow), and step as they walk. */}
+      <div className="msm-step">
+        <div
+          className="msm-stroll-in -ml-[11px] -mt-[11px] h-[22px] w-[22px] overflow-hidden rounded-full sm:-ml-[13px] sm:-mt-[13px] sm:h-[26px] sm:w-[26px]"
+          style={{ animationDelay: `${delay}ms`, boxShadow: ring }}
+        >
+          <DaoImg src={portrait} alt="" fetchPriority="low" className="h-full w-full object-cover object-top" />
+        </div>
+      </div>
+    </div>
+  );
+};
 
 /** Base medallion size: follows the map width (cqw), clamped for phones and tablets. */
 const MEDAL_BASE = "clamp(56px, 19cqw, 74px)";
@@ -238,7 +311,7 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
   const theme = PAINT_THEMES[sectStyle] ?? PAINT_THEMES.inkwash;
   const paintedSect = artFor("maps", `sect_${sectStyle}`) ?? artFor("maps", "sect");
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-  const strolling = companions.filter((c) => c.recruited && !c.staysInDomain).slice(0, STROLL_SPOTS.length);
+  const strolling = companions.filter((c) => c.recruited && !c.staysInDomain).slice(0, STROLL_ROUTES.length);
 
   // Lower halls are drawn last so their seals sit above anything behind them.
   const halls = BUILDINGS.filter((b) => MOUNTAIN_SPOTS[b.id]).sort(
@@ -270,28 +343,15 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
         <ValleyMist paper={theme.paperHi} />
 
         {/* Recruited companions strolling the stairs */}
-        {strolling.map((comp, idx) => {
-          const pt = STROLL_SPOTS[idx];
-          return (
-            <div
-              key={comp.id}
-              aria-hidden="true"
-              className="anim-stroll pointer-events-none absolute z-10"
-              style={{ left: `${(pt.x / MAP_W) * 100}%`, top: `${(pt.y / MAP_H) * 100}%`, transform: "translate(-50%, -50%)" }}
-            >
-              {/* They fade in a moment after the map (playtest: the map first, the strollers can follow). */}
-              <div
-                className="msm-stroll-in h-[22px] w-[22px] overflow-hidden rounded-full sm:h-[26px] sm:w-[26px]"
-                style={{
-                  animationDelay: `${350 + idx * 140}ms`,
-                  boxShadow: `0 0 0 1.5px ${theme.paperHi}, 0 0 0 2.5px var(--gold-2, #d6bc7c), 0 2px 4px rgba(10,10,14,0.3)`,
-                }}
-              >
-                <DaoImg src={smallArt(comp.portraitUrl) ?? comp.portraitUrl} alt="" fetchPriority="low" className="h-full w-full object-cover object-top" />
-              </div>
-            </div>
-          );
-        })}
+        {strolling.map((comp, idx) => (
+          <StrollWalker
+            key={comp.id}
+            route={STROLL_ROUTES[idx]}
+            delay={350 + idx * 140}
+            portrait={smallArt(comp.portraitUrl) ?? comp.portraitUrl}
+            ring={`0 0 0 1.5px ${theme.paperHi}, 0 0 0 2.5px var(--gold-2, #d6bc7c), 0 2px 4px rgba(10,10,14,0.3)`}
+          />
+        ))}
 
         {/* The eleven halls */}
         {halls.map((b, i) => {

@@ -1997,14 +1997,25 @@ img[data-dao-img="in"] {
   15% { opacity: 1; transform: translate(calc(-50% + var(--drift) * 0.2), calc(var(--fall) * 0.15)) scale(1.1); }
   100% { opacity: 0; transform: translate(calc(-50% + var(--drift)), var(--fall)) scale(0.5); }
 }
-header[data-app-topbar]:has(.news-wave) { animation: newsEdge 2s ease-in-out 2; }
+/* The bar's gold edge glows meanwhile: a soft light of its own fading in and out (animating the bar's shadow
+   repainted the whole bar every frame). */
+.news-wave::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -6px;
+  height: 22px;
+  background: radial-gradient(ellipse 55% 100% at 50% 0%, rgba(241, 215, 150, 0.55), transparent 75%);
+  opacity: 0;
+  animation: newsEdge 2s ease-in-out 2;
+}
 @keyframes newsEdge {
-  0%, 100% { box-shadow: 0 4px 14px -6px rgba(10, 10, 16, 0.6); }
-  40% { box-shadow: 0 4px 14px -6px rgba(10, 10, 16, 0.6), 0 2px 18px 0 rgba(241, 215, 150, 0.55); }
+  0%, 100% { opacity: 0; }
+  40% { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   .news-wave { display: none; }
-  header[data-app-topbar]:has(.news-wave) { animation: none; }
 }
 
 /* What the level opens: the words settle in a beat after the title, then the thing's picture is set down beside

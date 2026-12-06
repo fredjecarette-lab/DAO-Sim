@@ -13,6 +13,24 @@ const reduced = () => typeof window !== "undefined" && window.matchMedia?.("(pre
 export const FOLD_MS = 320;
 export const FOLD_EASE = "cubic-bezier(0.4, 0, 0.2, 1)";
 
+/** A taller fold takes a little longer, so an 800 px block doesn't rush past (owner, Dec 2026: "janky"). */
+const foldMs = (dist: number) => Math.round(Math.min(460, Math.max(FOLD_MS - 40, 240 + Math.abs(dist) * 0.2)));
+
+/** Ancestors (up to the scroller) whose own box shows: a panel's paper, frame or shadow. */
+function framedAncestors(el: HTMLElement, root: HTMLElement): HTMLElement[] {
+  const out: HTMLElement[] = [];
+  const tall = window.innerHeight * 2.5;
+  for (let a = el.parentElement; a && a !== root && a !== document.body && out.length < 3; a = a.parentElement) {
+    // Never the page itself (a shell that holds the bars, or anything taller than a panel would be).
+    if (a.tagName === "MAIN" || a.id === "root" || a.offsetHeight > tall) break;
+    const cs = getComputedStyle(a);
+    const paper = cs.backgroundImage !== "none" || !/rgba\(0, 0, 0, 0\)|transparent/.test(cs.backgroundColor);
+    const edge = cs.boxShadow !== "none" || parseFloat(cs.borderBottomWidth) > 0;
+    if ((paper || edge) && cs.clipPath === "none" && cs.position !== "fixed") out.push(a);
+  }
+  return out;
+}
+
 function scrollRoot(el: HTMLElement): HTMLElement {
   for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
     const oy = getComputedStyle(p).overflowY;
@@ -63,11 +81,16 @@ function glide(opts: {
   ms?: number;
   done?: () => void;
 }): FoldRun {
-  const { anchor, measureAfter, restore, settle, ms = FOLD_MS, done } = opts;
+  const { anchor, measureAfter, restore, settle, done } = opts;
   const els = followers(anchor);
   const before = tops(els);
+  const h0 = anchor.getBoundingClientRect().height;
   measureAfter();
   const after = tops(els);
+  // How far the page below moves: the fold's change in height.
+  const dist = anchor.getBoundingClientRect().height - h0;
+  const ms = opts.ms ?? foldMs(dist);
+  const frames0 = Math.abs(dist) >= 1 ? framedAncestors(anchor, scrollRoot(anchor)) : [];
   // Closing measures the shut layout, then puts the open one back until the glide ends.
   restore?.();
   const vh = window.innerHeight;
@@ -84,6 +107,15 @@ function glide(opts: {
       : [{ transform: `translate3d(0,${d}px,0)` }, { transform: "translate3d(0,0,0)" }];
     anims.push(el.animate(frames, { duration: ms, easing: FOLD_EASE, fill: "forwards" }));
   });
+  // A panel around the fold grows (or shrinks) at once; its lower edge is revealed (or hidden) with the glide, so
+  // its frame moves with what is inside instead of jumping ahead (or lingering, then snapping shut).
+  const grow = Math.abs(dist);
+  const OUT = "-40px";
+  for (const f of frames0) {
+    const shut = `inset(${OUT} ${OUT} ${grow}px ${OUT})`;
+    const full = `inset(${OUT} ${OUT} ${OUT} ${OUT})`;
+    anims.push(f.animate(closing ? [{ clipPath: full }, { clipPath: shut }] : [{ clipPath: shut }, { clipPath: full }], { duration: ms, easing: FOLD_EASE, fill: "forwards" }));
+  }
   const content = opts.content?.();
   if (opts.extra) anims.push(...opts.extra(ms));
   if (content) {
@@ -111,7 +143,19 @@ function glide(opts: {
     done?.();
   };
   if (anims.length === 0) end();
-  else Promise.all(anims.map((a) => a.finished)).then(end, () => undefined);
+  else {
+    // Hold every glide at its first frame until the new layout has been painted, then start them together: the
+    // first frame after a layout change is the slow one, and a running clock would skip ahead through it (the
+    // fold seemed to jump, then slide).
+    for (const a of anims) a.pause();
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        if (over) return;
+        for (const a of anims) a.play();
+      })
+    );
+    Promise.all(anims.map((a) => a.finished)).then(end, () => undefined);
+  }
   return { finish: end };
 }
 

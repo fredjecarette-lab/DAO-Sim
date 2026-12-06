@@ -35,7 +35,7 @@ export const Tag: React.FC<{
 }> = ({ tone = "ink", className, children }) => (
   <span
     className={cx(
-      "inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums",
+      "ui-tag inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums",
       tone === "ink" && "bg-ink/[0.07] text-ink-2",
       tone === "jade" && "bg-jade/12 text-jade",
       tone === "gold" && "bg-gold/15 text-[#8a6418]",

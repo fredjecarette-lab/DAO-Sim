@@ -37,9 +37,10 @@ import {
   zoneUnlocked,
 } from "../../game/martialEngine";
 import type { MartialActions } from "../../hooks/useMartialActions";
-import { Button, FoldToggle, ItemIcon, Panel, ProgressBar, ScrollHeader, Seal, Sheet, StatTile, cx, resolveItemArt } from "../ui";
+import { Button, FoldToggle, InkIcon, ItemIcon, Panel, ProgressBar, ScrollHeader, Seal, Sheet, StatTile, cx, resolveItemArt } from "../ui";
 import type { SealTone } from "../ui";
-import { PlaceBanner } from "./parts";
+import { PlaceBanner, Tag } from "./parts";
+import { useSleek } from "../../utils/uiStyle";
 import { GatheredHere } from "./GatheredHere";
 import { formatEta, xpRate } from "../../game/xpTracker";
 import { XpDrops } from "../skills/XpDrops";
@@ -72,6 +73,9 @@ const RISK: Record<string, { label: string; cls: string }> = {
   hard: { label: "Hard", cls: "text-vermilion" },
   deadly: { label: "Deadly", cls: "font-bold text-[#6d1018]" },
 };
+
+/** The same risk as a pill (Sleek rows). */
+const RISK_TONE: Record<string, "ink" | "jade" | "gold" | "vermilion"> = { trivial: "ink", easy: "jade", fair: "gold", hard: "vermilion", deadly: "vermilion" };
 
 /** Safe / Risky / Short idle badge: can this hunt run overnight on your health and food? */
 const IdleBadge: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfile>; fp: ReturnType<typeof fightPreview> }> = ({ game, prof, fp }) => {
@@ -124,6 +128,7 @@ export const HuntingGrounds: React.FC<{
   const [openZone, setOpenZoneRaw] = useState<number>(huntZone >= 0 ? huntZone : highestOpen);
   // A ground folding away keeps its contents while it eases shut (SmoothCollapse), so the list below glides.
   const [writArmed, setWritArmed] = useState(-1);
+  const sleek = useSleek();
   const setOpenZone = setOpenZoneRaw;
   const [sheet, setSheet] = useState<{ zi: number; monster: MonsterDef } | null>(null);
   const [foodOpen, setFoodOpen] = useState(false);
@@ -270,19 +275,46 @@ export const HuntingGrounds: React.FC<{
               aria-expanded={expanded}
               disabled={!open}
             >
-              {open ? (
+              {sleek ? (
+                // Sleek: the ground's painting as its badge, the facts as pills (IdleMMO-style rows).
+                <span className="relative block h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-paper-3">
+                  {artFor("zones", zone.id, "mid") && <img src={artFor("zones", zone.id, "mid")} alt="" loading="lazy" decoding="async" className={cx("h-full w-full object-cover", !open && "opacity-40 grayscale")} />}
+                  {!open && (
+                    <span className="absolute inset-0 grid place-items-center text-ink" aria-hidden="true">
+                      <Lock className="h-[18px] w-[18px]" />
+                    </span>
+                  )}
+                </span>
+              ) : open ? (
                 <Seal glyph={String(zi + 1)} tone={huntZone === zi ? "vermilion" : "ink"} size={30} />
               ) : (
                 <span className="grid h-[30px] w-[30px] shrink-0 place-items-center text-ink-3" aria-hidden="true">
                   <Lock className="h-[18px] w-[18px]" />
                 </span>
               )}
-              <span className="min-w-0 flex-1">
-                <span className="block font-heading text-[15.5px] leading-snug text-ink">{zone.name}</span>
-                <span className="block text-[11.5px] leading-snug text-ink-3">
-                  Lv {first}–{last} · {open ? `${formatNum(zoneKills(game, zone))} slain` : lock}
+              {sleek ? (
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[15px] font-semibold leading-snug text-ink">{zone.name}</span>
+                  <span className="mt-1 flex flex-wrap items-center gap-1">
+                    <Tag>Lv {first}–{last}</Tag>
+                    {open ? (
+                      <>
+                        {zoneKills(game, zone) > 0 && <Tag>{formatNum(zoneKills(game, zone))} slain</Tag>}
+                        {huntZone === zi && <Tag tone="vermilion">Hunting</Tag>}
+                      </>
+                    ) : (
+                      <span className="truncate text-[11px] text-ink-3">{lock}</span>
+                    )}
+                  </span>
                 </span>
-              </span>
+              ) : (
+                <span className="min-w-0 flex-1">
+                  <span className="block font-heading text-[15.5px] leading-snug text-ink">{zone.name}</span>
+                  <span className="block text-[11.5px] leading-snug text-ink-3">
+                    Lv {first}–{last} · {open ? `${formatNum(zoneKills(game, zone))} slain` : lock}
+                  </span>
+                </span>
+              )}
               {open && gazetteerReady(game, zi) && (
                 <span className="gz-ready-dot h-2.5 w-2.5 shrink-0 rounded-full bg-gold" aria-label="A gazetteer chapter is ready to seal" />
               )}
@@ -326,6 +358,7 @@ export const HuntingGrounds: React.FC<{
                           monster={mon}
                           prof={prof}
                           hunting={hunt?.monsterId === mon.id}
+                          sleek={sleek}
                           onOpen={() => setSheet({ zi, monster: mon })}
                         />
                       ))}
@@ -338,7 +371,7 @@ export const HuntingGrounds: React.FC<{
         );
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [game, prof, openZone, writArmed, huntZone, highestOpen, hunt?.monsterId, actions, onOpenSkill]
+    [game, prof, openZone, writArmed, huntZone, highestOpen, hunt?.monsterId, actions, onOpenSkill, sleek]
   );
 
   return (
@@ -524,8 +557,9 @@ const MonsterRow: React.FC<{
   monster: MonsterDef;
   prof: ReturnType<typeof huntProfile>;
   hunting: boolean;
+  sleek?: boolean;
   onOpen: () => void;
-}> = ({ game, zone, zi, monster, prof, hunting, onOpen }) => {
+}> = ({ game, zone, zi, monster, prof, hunting, sleek, onOpen }) => {
   const ms = monsterStats(zi, monster.rank);
   const m = getMartial(game);
   const kills = m.kills[monster.id] ?? 0;
@@ -558,6 +592,19 @@ const MonsterRow: React.FC<{
             {isBoss && <span className="shrink-0 text-[11px] font-bold uppercase tracking-wider text-[#8a6418]">Guardian</span>}
             {isElite && <span className="shrink-0 text-[11px] font-bold uppercase tracking-wider text-jade">Elite</span>}
           </span>
+          {sleek && unlocked ? (
+            // Sleek: level, risk, matchup and an outgrown note as pills; health, attack and kills live in its sheet.
+            <span className="mt-1 flex flex-wrap items-center gap-1">
+              <Tag>Lv {ms.level}</Tag>
+              {isBoss ? (
+                <Tag tone="gold">Duel</Tag>
+              ) : (
+                <Tag tone={RISK_TONE[fp.risk]}>{RISK[fp.risk].label}</Tag>
+              )}
+              {!isBoss && fp.matchup !== "even" && <Tag tone={fp.matchup === "weak" ? "jade" : "vermilion"}>{fp.matchup === "weak" ? "Weak ▲" : "Resists ▼"}</Tag>}
+              {!isBoss && (fp.xpFade < 1 || fp.xpPace < 0.9) && <Tag>{Math.round(fp.xpFade * fp.xpPace * 100)}% XP</Tag>}
+            </span>
+          ) : (
           <span className="block text-[11.5px] tabular-nums text-ink-3">
             {unlocked
               ? isBoss
@@ -565,8 +612,9 @@ const MonsterRow: React.FC<{
                 : `Lv ${ms.level} · HP ${n(ms.hp)} · ATK ${n(ms.atk)}${kills ? ` · ${n(kills)} slain` : ""}${fp.xpFade < 1 || fp.xpPace < 0.9 ? ` · outgrown, XP ${Math.round(fp.xpFade * fp.xpPace * 100)}%` : ""}`
               : lockText}
           </span>
+          )}
         </span>
-        {unlocked && !isBoss && (
+        {!sleek && unlocked && !isBoss && (
           <span className="flex shrink-0 flex-col items-end gap-0.5 text-[11px]">
             <span className={RISK[fp.risk].cls}>{RISK[fp.risk].label}</span>
             {fp.matchup !== "even" && (
@@ -575,6 +623,7 @@ const MonsterRow: React.FC<{
           </span>
         )}
         {hunting && <span className="shrink-0 rounded-full bg-vermilion px-2 py-0.5 text-[11px] font-bold text-white">Hunting</span>}
+        {sleek && !hunting && unlocked && <InkIcon name="chevronRight" size={16} className="shrink-0 text-ink-3" />}
       </button>
     </li>
   );

@@ -38,6 +38,7 @@ import { Button, FadeSwitch, InkIcon, ItemIcon, Panel, ProgressBar, RibbonTabs, 
 import { CombatPanel } from "./world/CombatPanel";
 import { PartyBar } from "./world/PartyBar";
 import { About, ArtThumb, LockedList, PowerCheck, SupplyChips, Tag } from "./world/parts";
+import { useSleek } from "../utils/uiStyle";
 import { groveArt } from "./world/art";
 
 const EXP_ORDER: ExpSubView[] = ["world", "raids", "groves", "training"];
@@ -270,6 +271,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
 
   // Duels and campaigns are measured against your Combat Level (the Martial overhaul), not your realm or sect.
   const combatPow = combatLevel(gameState);
+  const sleek = useSleek();
   // A realm opens with its Mountain Gate level and when the main story sends you there (game/campaignGate.ts).
   const realmOpen = (t: RealmTarget) => grandGateLevel >= t.minGateLevel && campaignCalled(gameState, t);
   const openRealms = REALM_TARGETS.filter(realmOpen);
@@ -527,10 +529,27 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                 {martialActions && <HuntingGrounds game={gameState} actions={martialActions} onOpenCooking={onOpenCooking} onOpenSkill={onOpenSkill} heroPortrait={protagonistPortrait} />}
                 {/* Grove duels: one arena fight each (not the idle hunt above, and not the Secret realms expeditions). */}
                 <ScrollHeader title="Grove duels" meta={`${openGroves.length}/${SECRET_GROVES.length} open · repeatable`} className="mb-0 mt-3" />
-                <p className="-mt-2 px-0.5 text-[12px] leading-snug text-ink-3">Arena duel with its alpha · stones, materials, gear</p>
+                {!sleek && <p className="-mt-2 px-0.5 text-[12px] leading-snug text-ink-3">Arena duel with its alpha · stones, materials, gear</p>}
                 <Panel padding="sm">
                   <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
-                    {openGroves.map((grove) => (
+                    {openGroves.map((grove) => sleek ? (
+                      // Sleek: name, then tier, recommended level (coloured by how ready you are) and gear chance as pills.
+                      <li key={grove.id} className="flex items-center gap-3 py-2.5 first:pt-0.5 last:pb-0.5">
+                        <ArtThumb src={groveArt(grove.id)} alt={grove.enemyName} className="h-12 w-12 border-0" />
+                        <div className="min-w-0 flex-1">
+                          <h4 className="truncate font-[family-name:var(--font-body)] text-[14px] font-semibold leading-snug text-ink">{grove.name}</h4>
+                          <div className="mt-1 flex flex-wrap items-center gap-1">
+                            <Tag tone="gold">{grove.tierLabel}</Tag>
+                            <Tag tone={combatPow >= grove.recommendedPower ? "jade" : combatPow >= grove.recommendedPower - 3 ? "gold" : "vermilion"}>Lv {grove.recommendedPower}</Tag>
+                            <Tag tone="violet">{Math.round(grove.gearDropChance * 100)}% gear</Tag>
+                          </div>
+                          <p className="sr-only">Drops: {grove.drops.map((d) => RESOURCES[d.key].name).join(", ")}</p>
+                        </div>
+                        <Button variant="ghost" size="sm" className="shrink-0 !text-vermilion" data-tutorial={`grove-hunt-${grove.id}`} onClick={() => onStartGroveCombat(grove.id)}>
+                          Duel
+                        </Button>
+                      </li>
+                    ) : (
                       <li key={grove.id} className="flex items-center gap-3 py-2.5 first:pt-0.5 last:pb-0.5">
                         <ArtThumb src={groveArt(grove.id)} alt={grove.enemyName} className="h-[60px] w-[60px]" />
                         <div className="min-w-0 flex-1">

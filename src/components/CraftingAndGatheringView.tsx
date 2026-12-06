@@ -51,7 +51,9 @@ import {
   cx,
 } from "./ui";
 import { Portrait } from "./companions/shared";
-import { AboutNote, ClampText, CommissionsPanel, LaterFold, LockNote, NeedChip, SkillLink, splitSoon } from "./sect/SectParts";
+import { AboutNote, ClampText, CommissionsPanel, LaterFold, LockNote, NeedChip, SkillLink, SleekCraftRow, splitSoon } from "./sect/SectParts";
+import { Tag } from "./world/parts";
+import { useSleek } from "../utils/uiStyle";
 
 /** Tier edge colours for forged gear tiles (T1 plain → T5 gilded). */
 
@@ -354,6 +356,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
 }) => {
   // Classic blueprints, one chip per hunting-ground gear line you have reached, and tools.
   const [slotFilter, setSlotFilter] = useState<string>("classic");
+  const sleek = useSleek();
   const forgingProg = getIdleSkillProgress(skillXp.forging ?? 0);
   const filteredRecipes =
     slotFilter === "tools"
@@ -451,6 +454,32 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
         : !skillOk
         ? `Forging Lv.${recipe.reqSkillLevel}`
         : null;
+    if (sleek)
+      return (
+        <SleekCraftRow
+          key={recipe.id}
+          dim={!available}
+          icon={<ItemIcon kind="gear" itemKey={recipe.slot} artKey={recipe.id} size={44} rarity={tierRarity(recipe.tier)} />}
+          name={recipe.name}
+          tags={
+            <>
+              <Tag tone="gold">T{recipe.tier} {SLOT_LABEL[recipe.slot]}</Tag>
+              <Tag>+{recipe.baseStats.power} Power</Tag>
+              <Tag>+{recipe.xp} XP</Tag>
+            </>
+          }
+          desc={recipe.desc}
+          lock={reason}
+          costs={<InputChips stones={recipe.costStones} stonesHave={stones} materials={recipe.materials} resources={resources} />}
+          action={
+            reason ? undefined : (
+              <Button variant="ghost" size="sm" className={cx("shrink-0", canCraft && "!text-vermilion")} disabled={!canCraft} data-tutorial={`forge-${recipe.id}`} onClick={() => onForgeItem(recipe.id)}>
+                {busy ? "Full" : "Forge"}
+              </Button>
+            )
+          }
+        />
+      );
     return (
       <li key={recipe.id} className="py-3 last:pb-0">
         <div className={cx("flex items-start gap-3", !available && "opacity-70")}>

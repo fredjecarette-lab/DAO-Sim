@@ -10,6 +10,8 @@ import { combatLevel, type huntProfile } from "../../game/martialEngine";
 import { levelProgress } from "../../data/skills/xp";
 import { formatNum } from "../../utils/formatNum";
 import { ProgressBar, Seal, cx } from "../ui";
+import { artFor } from "../../data/artRegistry";
+import { DaoImg } from "../DaoImg";
 import type { SealTone } from "../ui";
 
 type Tone = "vermilion" | "jade" | "gold";
@@ -83,12 +85,22 @@ export const MartialSetup: React.FC<{
                 aria-checked={on}
                 onClick={() => onStyle(s)}
                 className={cx(
-                  "pressable relative flex min-w-0 flex-col items-center gap-1 rounded-lg px-1 pb-2 pt-2.5 transition-colors",
-                  on ? cx("bg-paper-4", RING[L.tone]) : "bg-paper-2/60"
+                  "pressable relative flex min-w-0 flex-col items-center gap-1 rounded-lg p-1 pb-2 transition-colors",
+                  on ? "bg-paper-4" : "bg-paper-2/60"
                 )}
               >
-                <span className={cx("transition-opacity duration-200", !on && "opacity-55")}>
-                  <Seal glyph={L.glyph} tone={on ? L.tone : "muted"} size={34} stamp={on} />
+                {/* The ring is its own layer: the dark theme's edge on paper wells would hide a ring set on the button. */}
+                {on && <span aria-hidden className={cx("pointer-events-none absolute inset-0 rounded-lg", RING[L.tone])} />}
+                {/* The style's painting (art/gemini/skills), dimmed to ink when not the one you fight with; the seal stands in until one exists. */}
+                <span className={cx("relative block aspect-square w-full overflow-hidden rounded-md transition-opacity duration-200", !on && "opacity-60")}>
+                  {artFor("skills", s) ? (
+                    <DaoImg src={artFor("skills", s)!} alt="" className={cx("h-full w-full scale-110 object-cover", !on && "grayscale")} />
+                  ) : (
+                    <span className="grid h-full w-full place-items-center bg-paper-3">
+                      <Seal glyph={L.glyph} tone={on ? L.tone : "muted"} size={40} />
+                    </span>
+                  )}
+                  {on && <span className="absolute left-1 top-1"><Seal glyph={L.glyph} tone={L.tone} size={20} stamp /></span>}
                 </span>
                 <span className={cx("w-full truncate text-center text-[12.5px] font-bold leading-tight", on ? "text-ink" : "text-ink-3")}>{L.name}</span>
                 <span className={cx("text-[11px] font-semibold tabular-nums leading-none", on ? TEXT[L.tone] : "text-ink-3")}>
@@ -117,9 +129,10 @@ export const MartialSetup: React.FC<{
                 onClick={() => onStance(st.id)}
                 className={cx(
                   "pressable flex min-h-[52px] min-w-0 flex-col items-center justify-center gap-1 rounded-md px-1 py-1.5 transition-colors",
-                  on ? "bg-paper-4 shadow-[0_0_0_1px_var(--gold)]" : ""
+                  on ? "relative bg-paper-4" : ""
                 )}
               >
+                {on && <span aria-hidden className="pointer-events-none absolute inset-0 rounded-md shadow-[0_0_0_1px_var(--gold)]" />}
                 <span className={cx("transition-opacity duration-200", !on && "opacity-50")}>
                   <Seal glyph={st.glyph} tone={on ? tone : "muted"} size={24} />
                 </span>
@@ -147,7 +160,11 @@ export const MartialSetup: React.FC<{
                   )}
                 />
                 <div className="flex items-center gap-2">
-                  <Seal glyph={k.glyph} tone={k.tone} size={28} />
+                  {artFor("skills", k.id, true) ? (
+                    <DaoImg src={artFor("skills", k.id, true)!} alt="" className="h-9 w-9 shrink-0 rounded-md object-cover" />
+                  ) : (
+                    <Seal glyph={k.glyph} tone={k.tone} size={28} />
+                  )}
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline justify-between gap-1">
                       <span className="truncate text-[12.5px] font-bold leading-tight text-ink">{k.name}</span>

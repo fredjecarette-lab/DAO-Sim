@@ -26,6 +26,10 @@ export const SKILL_TUNING = {
   outgrownGrace: 10,
   outgrownStep: 0.07,
   outgrownFloor: 0.1,
+  /** Outgrown spots also yield fewer materials (owner, Dec 2026: 52,000 plumes from a Lv.4 spot at Lv.32): your own
+   *  actions there bring materials as often as the XP share above, but never less than this, so a crafter can still
+   *  gather the plain materials. Rare finds are untouched; overseers keep their full yield. */
+  outgrownDropFloor: 0.35,
 
   // --- Mastery (per gathering location, levels 1-20) ------------------------
   masteryMaxLevel: 20,

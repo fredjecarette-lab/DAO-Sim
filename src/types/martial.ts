@@ -87,6 +87,8 @@ export interface MonsterStats {
   /** Milliseconds between its attacks. */
   attackMs: number;
   xp: number;
+  /** How long its fight is built to last against the typical fighter of its level (ms): its XP pays for that time. */
+  designMs?: number;
 }
 
 export interface MartialState {

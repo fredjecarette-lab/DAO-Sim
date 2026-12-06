@@ -116,6 +116,7 @@ export function monsterStats(zi: number, rank: number): MonsterStats {
     def: Math.round(foeRating(level, tier)),
     attackMs: T.monsterAttackMs,
     xp: Math.round((T.xpPerSec[zi] * fightMs * (1 + 0.04 * (r - 1))) / 1000),
+    designMs: fightMs,
   };
   STATS_CACHE.set(key, out);
   return out;
@@ -438,6 +439,8 @@ export interface FightPreview {
   foeAccuracy: number;
   /** The share of this creature's XP you still earn (1 until you outgrow it; see huntXpFade). */
   xpFade: number;
+  /** The share of a kill's XP its pace allows (MARTIAL_TUNING.huntXpPaceCap): below 1 when you fell it far faster than built. */
+  xpPace: number;
 }
 
 /** The share of a creature's XP you still earn: all of it near your level, fading once you have outgrown it. */
@@ -467,6 +470,7 @@ export function fightPreview(p: HuntProfile, monster: MonsterDef, ms: MonsterSta
   const cycle = fightMs + T.respawnMs;
   const share = dmgPerFight / Math.max(1, p.maxHp);
   const xpFade = huntXpFade(p.power ?? 0, ms.level);
+  const xpPace = ms.designMs ? Math.min(1, (T.huntXpPaceCap * cycle) / (ms.designMs + T.respawnMs)) : 1;
   const risk = share >= 1 ? "deadly" : share > 0.45 ? "hard" : share > 0.2 ? "fair" : share > 0.06 ? "easy" : "trivial";
   return {
     hit,
@@ -474,8 +478,9 @@ export function fightPreview(p: HuntProfile, monster: MonsterDef, ms: MonsterSta
     fightMs,
     dmgPerFight,
     killsPerHour: 3_600_000 / cycle,
-    xpPerHour: (3_600_000 / cycle) * ms.xp * xpFade * (1 + (p.xpBonus ?? 0) + (p.zoneBonus[zi]?.xp ?? 0)),
+    xpPerHour: (3_600_000 / cycle) * ms.xp * xpPace * xpFade * (1 + (p.xpBonus ?? 0) + (p.zoneBonus[zi]?.xp ?? 0)),
     xpFade,
+    xpPace,
     risk,
     matchup,
     accuracy,
@@ -654,8 +659,11 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
     report.newTrophy = trophyIsNew;
     report.stones += Math.round(stonesPerKill * TROPHY_DUPLICATE_KILLS * (trophies - (trophyIsNew ? 1 : 0)));
   }
-  const killXp = ms.xp * fp.xpFade * (1 + p.xpBonus + (p.zoneBonus[zi]?.xp ?? 0));
+  const killXp = ms.xp * fp.xpPace * fp.xpFade * (1 + p.xpBonus + (p.zoneBonus[zi]?.xp ?? 0));
   report.xp = Math.round(killXp * report.kills);
+  // What you see is all of it: the stance spreads a kill's XP over your style, Might, Iron Body and Vitality (×3 in all).
+  const sh = STANCE_SHARES[m0.stance ?? "balanced"];
+  const shownXp = (sh.style + sh.might + sh.ironbody + VITALITY_SHARE);
 
   // Write back.
   let state: GameState = {
@@ -679,8 +687,8 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
       monsterId: monster.id,
       text:
         report.kills === 1
-          ? `Slew ${monster.name} (+${Math.round(killXp)} XP${report.eaten ? `, ate ${report.eaten}` : ""})`
-          : `Slew ${monster.name} ×${report.kills} (+${report.xp.toLocaleString()} XP)`,
+          ? `Slew ${monster.name} (+${Math.round(killXp * shownXp)} XP${report.eaten ? `, ate ${report.eaten}` : ""})`
+          : `Slew ${monster.name} ×${report.kills} (+${Math.round(report.xp * shownXp).toLocaleString()} XP)`,
     });
   if (retreated) recent.unshift({ at: now, monsterId: monster.id, text: `Fell back from ${monster.name}: out of food and nearly spent.` });
   const discovered = new Set(prev.discoveredIds);

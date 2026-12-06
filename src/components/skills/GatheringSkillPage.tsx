@@ -18,7 +18,7 @@ import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import { SKILL_TUNING } from "../../data/skills/tuning";
 import { TOOLS, getTool, type ToolSkill } from "../../data/skills/tools";
 import { canUseNode, overseerSpeed, skillLevel } from "../../game/skillsEngine";
-import { NewTag, xpLabel } from "./skillUi";
+import { NewTag, OutgrownTag, xpLabel } from "./skillUi";
 import { GazetteerStrip } from "../world/Gazetteer";
 import { gazetteerReady } from "../../game/gazetteers";
 import { isNewSince, useSeenLevel } from "../../utils/skillSeen";
@@ -329,6 +329,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
                     <div className="flex items-baseline justify-between gap-2">
                       <span className="min-w-0 text-[14px] font-bold leading-tight text-ink">{nodeItemName(node)}</span>
                       {isNewSince(node.reqLevel, seen, level) && !isActive && <NewTag />}
+                      {open && <OutgrownTag level={level} req={node.reqLevel} />}
                       {node.hiddenSpot && !isActive && <span className="shrink-0 text-[11px] font-bold text-gold">Hidden</span>}
                       {isActive && <span className="shrink-0 text-[11px] font-bold text-vermilion">Active</span>}
                     </div>
@@ -510,6 +511,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
                         {isActive && <span className="shrink-0 text-[11px] font-bold text-vermilion">Active</span>}
                         {node.hiddenSpot && !isActive && <span className="shrink-0 text-[11px] font-bold text-gold">Hidden</span>}
                         {isNext && !node.hiddenSpot && <span className="shrink-0 text-[11px] font-bold text-gold">Next</span>}
+                        {open && <OutgrownTag level={level} req={node.reqLevel} />}
                       </div>
                       <div className="truncate text-[11.5px] leading-snug text-ink-3">
                         {node.name} · {ZONES[regionIndexOf(node)]?.name}

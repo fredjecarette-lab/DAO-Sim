@@ -541,7 +541,7 @@ const MonsterRow: React.FC<{
             {unlocked
               ? isBoss
                 ? `Lv ${ms.level} · duel · rec. Combat Lv ${ms.level}${kills ? ` · ${n(kills)} felled` : ""}`
-                : `Lv ${ms.level} · HP ${n(ms.hp)} · ATK ${n(ms.atk)}${kills ? ` · ${n(kills)} slain` : ""}${fp.xpFade < 1 ? ` · outgrown, XP ${Math.round(fp.xpFade * 100)}%` : ""}`
+                : `Lv ${ms.level} · HP ${n(ms.hp)} · ATK ${n(ms.atk)}${kills ? ` · ${n(kills)} slain` : ""}${fp.xpFade < 1 || fp.xpPace < 0.9 ? ` · outgrown, XP ${Math.round(fp.xpFade * fp.xpPace * 100)}%` : ""}`
               : lockText}
           </span>
         </span>
@@ -674,10 +674,10 @@ const MonsterSheet: React.FC<{
               <StatTile label="Danger" value={RISK[fp.risk].label} />
             </div>
           ) : null}
-          {!isBoss && fp.xpFade < 1 && (
+          {!isBoss && (fp.xpFade < 1 || fp.xpPace < 0.9) && (
             <p className="rounded-md border border-ink-2/15 px-2.5 py-1.5 text-[12px] leading-snug text-ink-3">
-              <b className="font-semibold text-ink-2">Outgrown · {Math.round(fp.xpFade * 100)}% XP</b> · full XP within {T.huntXpGrace} Lv of your Combat Lv{" "}
-              {combatLevel(game)}
+              <b className="font-semibold text-ink-2">Outgrown · {Math.round(fp.xpFade * fp.xpPace * 100)}% XP</b> ·{" "}
+              {fp.xpFade < 1 ? `full XP within ${T.huntXpGrace} Lv of your Combat Lv ${combatLevel(game)}` : "felled faster than it teaches"}
             </p>
           )}
           {!isBoss && <IdleBadge game={game} prof={prof} fp={fp} />}

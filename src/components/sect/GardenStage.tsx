@@ -7,7 +7,7 @@
 // The scene re-renders with the game (about once a second); its own motion is CSS and the Web Animations API.
 
 import React, { useEffect, useRef, useState } from "react";
-import type { CropKey, PlotState } from "../../types/game";
+import type { CropKey, GameState, PlotState } from "../../types/game";
 import { CROPS } from "../../data/gameData";
 import { getBuildingStageArt } from "../../data/buildingIllustrations";
 import { getGrowthStage, plotOpen, type GrowthStage } from "../../data/garden";
@@ -16,6 +16,7 @@ import { windowOpen } from "../../utils/windowNav";
 import { Seal, cx } from "../ui";
 import { boxIn, dropItems, play, puffs, spawn, removeOnEnd } from "../skills/sceneFx";
 import { BedArt, CropPlant } from "./gardenArt";
+import { SpiritPetFigure } from "../skills/SpiritPetFigure";
 import "../world/huntStage.css";
 import "../skills/gatherStage.css";
 import "../skills/craftStage.css";
@@ -34,6 +35,8 @@ export interface GardenStageProps {
   heroPortrait?: string;
   /** A painted cut-out of whoever tends the beds (the Garden Steward, or you); wins over the portrait. */
   figure?: string;
+  /** Your save, for the spirit pet that follows you along the path (when you own the farming one). */
+  game?: GameState;
   className?: string;
 }
 
@@ -78,7 +81,7 @@ const CAN = (
   </svg>
 );
 
-export const GardenStage: React.FC<GardenStageProps> = ({ plots, herbs, terraceLevel, growTimeMult, heroPortrait, figure, className }) => {
+export const GardenStage: React.FC<GardenStageProps> = ({ plots, herbs, terraceLevel, growTimeMult, heroPortrait, figure, game, className }) => {
   const now = Date.now();
   const world = useRef<HTMLDivElement>(null);
   const fx = useRef<HTMLDivElement>(null);
@@ -236,6 +239,16 @@ export const GardenStage: React.FC<GardenStageProps> = ({ plots, herbs, terraceL
             </div>
           </div>
         </div>
+        {/* Your spirit pet, hopping along a step behind you */}
+        {game && (
+          <SpiritPetFigure
+            game={game}
+            skill="farming"
+            size={36}
+            className="gd-walker z-[2]"
+            style={{ left: `calc(${heroX} - 22px)`, bottom: 18, transitionDelay: "0.35s" }}
+          />
+        )}
         {/* The front terrace */}
         <div className="absolute inset-x-[2%] z-[3] flex items-end justify-around" style={{ bottom: 4 }}>
           {FRONT.map((i) => bedAt(i, false))}

@@ -29,6 +29,7 @@ import "./craftStage.css";
 import { GOLD } from "./gatherArt";
 import { Grain } from "./grain";
 import { artFor } from "../../data/artRegistry";
+import { SpiritPetFigure } from "./SpiritPetFigure";
 
 /** Gemini's cut-out poses at each station (figures/gather/<id>): the wind-up and the action, swapped on every
  *  beat as in the gathering scene. Until they are painted, your portrait stands in its vignette. */
@@ -441,6 +442,8 @@ export interface CraftStageProps {
   className?: string;
 }
 
+/** The skill each station trains (whose spirit pet keeps you company there). */
+const STATION_SKILL: Record<string, IdleSkillId> = { cooking: "cooking", alchemy: "alchemy", forge: "forging", scribe: "scribing", tempering: "tempering" };
 const MATE_CRAFT: Partial<Record<JobStation, IdleSkillId>> = { alchemy: "alchemy", forge: "forging", scribe: "scribing", cooking: "cooking" };
 
 export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idleStation, heroPortrait, className }) => {
@@ -891,6 +894,14 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
             <TemperFront theme={theme} refs={temper} />
           </div>
         )}
+
+        {/* Your spirit pet of this craft, at your feet (in front of the workmate) */}
+        <SpiritPetFigure
+          game={game}
+          skill={STATION_SKILL[station]}
+          className="z-[2]"
+          style={station === "tempering" ? { left: "calc(50% - 128px)", bottom: 8 } : { left: `calc(${HERO_LEFT[station]} - 38px)`, bottom: 3 }}
+        />
 
         <div ref={fx} className="gs-fx pointer-events-none absolute inset-0 z-[3]" />
       </div>

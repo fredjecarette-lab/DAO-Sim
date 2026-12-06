@@ -2,7 +2,7 @@ import React, { useEffect, useId, useState } from "react";
 import { formatNum } from "../utils/formatNum";
 import { CROPS } from "../data/gameData";
 import { CROP_ORDER, farmingHarvestXp } from "../data/skills/farming";
-import { CropKey, PlotState } from "../types/game";
+import { CropKey, PlotState, type GameState } from "../types/game";
 import { GrowthStage, getGrowthStage, plotGrade, plotOpen, plotUnlockTerrace } from "../data/garden";
 import { formatDuration } from "../data/timedActions";
 import { Button, ItemIcon, Panel, ProgressBar, ScrollHeader, Seal, Stagger, cx } from "./ui";
@@ -30,6 +30,8 @@ interface VisualSpiritGardenProps {
   heroPortrait?: string;
   /** The painted cut-out of whoever tends the beds (Garden Steward, or you). */
   tenderFigure?: string;
+  /** Your save (the farming spirit pet in the scene). */
+  game?: GameState;
 }
 
 /** Every crop in unlock order; the founding three are open from Farming Lv.1. */
@@ -348,6 +350,7 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
   onBuySeed,
   heroPortrait,
   tenderFigure,
+  game,
 }) => {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
@@ -423,7 +426,7 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
   return (
     <Panel animate>
       <ScrollHeader title="Herb terraces" meta={`Lv.${herbTerraceLevel} · ${Math.round(100 / growTimeMult)}% speed`} />
-      <GardenStage className="mb-2.5" plots={plots} herbs={herbs} terraceLevel={herbTerraceLevel} growTimeMult={growTimeMult} heroPortrait={heroPortrait} figure={tenderFigure} />
+      <GardenStage className="mb-2.5" plots={plots} herbs={herbs} terraceLevel={herbTerraceLevel} growTimeMult={growTimeMult} heroPortrait={heroPortrait} figure={tenderFigure} game={game} />
 
       {/* Main actions: tend, harvest and plant the empty plots */}
       <div className="grid grid-cols-3 gap-2">

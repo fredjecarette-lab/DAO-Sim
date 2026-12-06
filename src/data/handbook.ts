@@ -453,7 +453,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "**Missing an ingredient?** Tap its red chip on any recipe: a sheet lists the gathering spots and creatures that give it, with a button to go there.",
           "A one-time stone (and sometimes Insight) reward at each milestone level.",
           "Level 99 grants a **Dao Seal**: +10% to that skill and a small bonus to everything.",
-          "Rarely (about once per 70 hours of activity) a **spirit pet** joins: +5% speed in its skill. Secret-Realm Expeditions can also bring one home.",
+          "Rarely (about once per 70 hours of activity) a **spirit pet** joins: +5% speed in its skill (the Abode, Shrine and Training Grounds pets: +3% speed and +2% Qi, breakthrough chance or power). Nothing to equip: its bonus always works, and it keeps you company where the skill is worked (the hall’s scene, the gathering spot, the garden path, your Abode, the Shrine). Secret-Realm Expeditions can also bring one home.",
           "**Skill Mastery** (on each skill's record in Character › Life): four permanent perks at Lv 15, 35, 60 and 90. They add to that skill's speed and XP, double and rare finds for gathering, and hunting attack, health or spoils for the combat skills. **Outgrown work teaches less**: a recipe or spot more than 10 levels below your skill gives 7% less XP for each further level, down to a tenth (marked **Outgrown**, with fewer materials too, down to about a third), and finds garb pieces as rarely, so move on to the next fish, ore or recipe.",
           "Each level of a skill’s linked building adds +3% speed and XP.",
         ],

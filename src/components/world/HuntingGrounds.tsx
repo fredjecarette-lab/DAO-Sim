@@ -11,14 +11,13 @@ import { dishHeal } from "../../game/combatMath";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { formatNum } from "../../utils/formatNum";
 import type { GameState, IdleSkillId, ResourceKey } from "../../types/game";
-import type { CombatStance, CombatStyle, MonsterDef, ZoneDef } from "../../types/martial";
+import type { CombatStyle, MonsterDef, ZoneDef } from "../../types/martial";
 import { ZONES } from "../../data/martial/zones";
 import { MARTIAL_TUNING as T } from "../../data/martial/tuning";
 import { SET_BONUS } from "../../data/martial/gearLines";
 import { calculateEconomyRates } from "../../data/gameData";
 import { RESOURCES } from "../../data/craftingData";
 import { DISHES, getDish } from "../../data/skills/recipes";
-import { levelProgress } from "../../data/skills/xp";
 import {
   bestiaryTier,
   combatLevel,
@@ -53,14 +52,14 @@ import { huntPerks } from "../../data/martial/huntCompanions";
 import { emitItemBurst } from "../RewardFlyOverlay";
 import { windowOpen } from "../../utils/windowNav";
 import { Toggle } from "../ui/Toggle";
-import { Segmented } from "../ui/Segmented";
+import { MartialSetup } from "./MartialSetup";
 import { shortName } from "../../data/domains";
 import { Lock } from "lucide-react";
 
-const STYLE_META: Record<CombatStyle, { name: string; glyph: string; tone: SealTone; blurb: string }> = {
-  blade: { name: "Blade Arts", glyph: "劍", tone: "vermilion", blurb: "Steady strikes. Beasts and armoured foes fear it." },
-  flyingsword: { name: "Flying Sword", glyph: "飛", tone: "jade", blurb: "Fast, light, often critical. Swift and winged things fall to it." },
-  spellcraft: { name: "Spellcraft", glyph: "符", tone: "gold", blurb: "Slow, heavy talismans. Spirits, ghosts and constructs break under it." },
+const STYLE_META: Record<CombatStyle, { name: string; glyph: string; tone: SealTone }> = {
+  blade: { name: "Blade Arts", glyph: "劍", tone: "vermilion" },
+  flyingsword: { name: "Flying Sword", glyph: "飛", tone: "jade" },
+  spellcraft: { name: "Spellcraft", glyph: "符", tone: "gold" },
 };
 
 const STYLE_SHORT: Record<CombatStyle, string> = { blade: "Blade", flyingsword: "Flying Sword", spellcraft: "Spellcraft" };
@@ -106,14 +105,6 @@ const IdleBadge: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfile
 
 const fmtSec = (ms: number) => (ms < 60000 ? `${Math.round(ms / 1000)}s` : `${(ms / 60000).toFixed(1)}m`);
 const n = (v: number) => formatNum(Math.round(v));
-
-/** The stances: where a fight's XP goes (game/combatMath.ts STANCE_SHARES). */
-const STANCE_META: Record<CombatStance, { name: string; sub: string; text: string }> = {
-  balanced: { name: "Balanced", sub: "All three", text: "XP shared by style, Might and Iron Body · Vitality always gets a share" },
-  precise: { name: "Precise", sub: "Land blows", text: "Most XP to your style · blows land more, heavier weapons sooner" },
-  fierce: { name: "Fierce", sub: "Hit harder", text: "Most XP to Might · blows hit harder" },
-  guarded: { name: "Guarded", sub: "Be hit less", text: "Most XP to Iron Body · hit less, heavier armour sooner" },
-};
 
 export const HuntingGrounds: React.FC<{
   game: GameState;
@@ -195,74 +186,26 @@ export const HuntingGrounds: React.FC<{
         <SmoothCollapse open={Boolean(setupOpen)}>
         {setupOpen && (
           <div className="pt-3">
-            <Segmented<CombatStyle>
-              label="Fighting style"
-              value={m.style}
-              onChange={(s) => actions.setStyle(s)}
-              options={(Object.keys(STYLE_META) as CombatStyle[]).map((s) => ({
-                id: s,
-                label: STYLE_META[s].name,
-                sub: `Lv ${levelProgress((game.skillXp as Record<string, number>)[s] ?? 0).level}`,
-              }))}
-            />
-            <p className="mt-2 text-[11.5px] leading-snug text-ink-3">
-              {STYLE_META[m.style].blurb} Each style keeps its own gear loadout.
-            </p>
-            {/* Where your fighting XP goes (RuneScape's attack styles): Vitality always gains a share. */}
-            <div className="mt-2.5">
-              <Segmented<CombatStance>
-                label="Stance"
-                value={m.stance ?? "balanced"}
-                onChange={(st) => actions.setStance(st)}
-                options={(Object.keys(STANCE_META) as CombatStance[]).map((st) => ({ id: st, label: STANCE_META[st].name, sub: STANCE_META[st].sub }))}
-              />
-              <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">{STANCE_META[m.stance ?? "balanced"].text}</p>
-            </div>
-            <div className="mt-2.5 grid grid-cols-4 gap-2">
-              <StatTile label="Attack" value={n(prof.atk)} tone="vermilion" />
-              <StatTile label="Defence" value={n(prof.def)} tone="jade" />
-              <StatTile label="Health" value={n(prof.maxHp)} tone="gold" />
-              <StatTile label="Crit" value={`${Math.round(prof.crit * 100)}%`} />
-            </div>
-            {/* Where these come from (the Martial overhaul: fighting runs only on fighting). */}
-            <div className="mt-2 flex items-start gap-2.5 rounded-md border border-ink/10 bg-paper-2/70 px-2.5 py-2">
-              <Seal glyph="體" tone="ink" size={30} />
-              <div className="min-w-0 flex-1 text-[11.5px] leading-snug text-ink-2">
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="font-heading text-[13.5px] font-bold text-ink">Constitution</span>
-                  <span className="shrink-0 tabular-nums font-bold text-vermilion">Combat Lv {combatLevel(game)}</span>
-                </div>
-                {/* Which skill drives what, at a glance (playtest: the sentence version was long and confusing). */}
-                <dl className="mt-1 grid grid-cols-2 gap-x-3 gap-y-0.5">
-                  {[
-                    ["Land blows", `${STYLE_META[m.style].name} ${prof.styleLevel}`, "+ weapon"],
-                    ["Hit harder", `Might ${prof.mightLevel}`, ""],
-                    ["Be hit less", `Iron Body ${prof.ironLevel}`, "+ armour"],
-                    ["Health", `Vitality ${prof.vitalityLevel}`, ""],
-                  ].map(([what, skill, plus]) => (
-                    <div key={what} className="min-w-0">
-                      <dt className="text-[10.5px] uppercase tracking-[0.06em] text-ink-3">{what}</dt>
-                      <dd className="truncate font-semibold text-ink">
-                        {skill}
-                        {plus && <span className="font-normal text-ink-3"> {plus}</span>}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-                <p className="mt-1 text-ink-3">Hunts and duels train them · stance picks which</p>
-                {waiting.length > 0 && (
-                  <p className="mt-1 font-semibold text-gold">
-                    {waiting.length === 1 ? `${waiting[0].name} needs` : `${waiting.length} worn pieces need`} a higher level
-                  </p>
-                )}
-              </div>
-            </div>
-            {sets.length > 0 && (
-              <p className="mt-2 text-[11.5px] leading-snug text-[#593b8b]">
-                {sets.map(([line, c]) => `${ZONES[Number(line)]?.gear?.setName ?? ZONES[Number(line)]?.name} ×${c}`).join(" · ")} ·{" "}
-                {SET_BONUS.filter((b) => sets.some(([, c]) => c >= b.pieces)).map((b) => b.text).join(" · ")}
-              </p>
-            )}
+            <MartialSetup
+              game={game}
+              prof={prof}
+              style={m.style}
+              stance={m.stance ?? "balanced"}
+              onStyle={(s) => actions.setStyle(s)}
+              onStance={(st) => actions.setStance(st)}
+            >
+              {waiting.length > 0 && (
+                <p className="mt-2 px-0.5 text-[11.5px] font-semibold leading-snug text-gold">
+                  {waiting.length === 1 ? `${waiting[0].name} needs` : `${waiting.length} worn pieces need`} a higher level
+                </p>
+              )}
+              {sets.length > 0 && (
+                <p className="mt-2 px-0.5 text-[11.5px] leading-snug text-[#593b8b]">
+                  {sets.map(([line, c]) => `${ZONES[Number(line)]?.gear?.setName ?? ZONES[Number(line)]?.name} ×${c}`).join(" · ")} ·{" "}
+                  {SET_BONUS.filter((b) => sets.some(([, c]) => c >= b.pieces)).map((b) => b.text).join(" · ")}
+                </p>
+              )}
+            </MartialSetup>
 
             {/* Food */}
             <div className="mt-3 rounded-md border border-ink/10 bg-paper-2/70 p-2.5">

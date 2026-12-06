@@ -1,0 +1,124 @@
+/* =========================================================================
+ * Sleek interface (Settings › Interface, a test; src/utils/uiStyle.ts). Owner, Dec 2026: keep the paintings,
+ * the colours and the motion, but a more modern, sleek interface with very little clutter, "text there when
+ * you want to read it but not in your face" (after IdleMMO's v0.84 interface).
+ *
+ * What changes under data-ui="sleek":
+ * - the interface reads in a clean sans (Inter); names and titles keep the brush face, story text its serif;
+ * - cards are flat: no gold thread, no corner fittings, no paper grain, one soft edge, rounder corners;
+ * - buttons are flat tablets; lacquer buttons keep their colour without the inlaid thread;
+ * - section titles are quiet (no brush stroke after them), secondary text steps back.
+ * Both themes; nothing here changes layout sizes, so a screen looks the same in either style apart from its dress.
+ * ========================================================================= */
+
+:root[data-ui="sleek"] {
+  --font-body: "Dao Arrows", "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-button: var(--font-body);
+  /* No paper fibre, no corner fittings, no gold thread. */
+  --grain: none;
+  --corners: none;
+  --corners-panel: none;
+  --thread: transparent;
+  --sleek-card: #fbf9f4;
+  --sleek-edge: rgba(40, 30, 10, 0.09);
+  --sleek-well: rgba(40, 30, 10, 0.035);
+  --sleek-shadow: 0 1px 2px rgba(40, 30, 10, 0.06), 0 4px 14px -6px rgba(40, 30, 10, 0.12);
+}
+:root[data-ui="sleek"][data-theme="dark"] {
+  --sleek-card: #1d1e23;
+  --sleek-edge: rgba(236, 230, 216, 0.07);
+  --sleek-well: rgba(236, 230, 216, 0.04);
+  --sleek-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 18px -8px rgba(0, 0, 0, 0.5);
+}
+
+/* Inter is drawn larger than the old serif at the same size: a touch tighter so rows keep their width. */
+:root[data-ui="sleek"] body {
+  letter-spacing: -0.006em;
+  font-feature-settings: "cv11", "ss03";
+}
+
+/* ---- Cards ---- */
+:root[data-ui="sleek"] .ui-panel {
+  background: var(--sleek-card);
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px var(--sleek-edge), var(--sleek-shadow);
+}
+:root[data-ui="sleek"] .ui-panel::before,
+:root[data-ui="sleek"] .ui-panel::after {
+  display: none;
+}
+/* Wells, rows and tiles inside a card: one faint fill, no edge. */
+:root[data-ui="sleek"] :where(.bg-paper-4, .bg-white) {
+  box-shadow: none;
+}
+
+/* ---- Buttons ---- */
+:root[data-ui="sleek"] .btn-ghost {
+  background: var(--sleek-well);
+  border-color: var(--sleek-edge);
+  box-shadow: none;
+  border-radius: 10px;
+}
+:root[data-ui="sleek"] .btn-ghost,
+:root[data-ui="sleek"] .btn-lacquer {
+  font-size-adjust: none;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+:root[data-ui="sleek"] .btn-ghost .font-semibold,
+:root[data-ui="sleek"] .btn-ghost .font-bold,
+:root[data-ui="sleek"] .btn-ghost .font-extrabold,
+:root[data-ui="sleek"] .btn-lacquer .font-semibold,
+:root[data-ui="sleek"] .btn-lacquer .font-bold {
+  font-weight: 600;
+}
+:root[data-ui="sleek"] .btn-lacquer {
+  text-shadow: none;
+  border-radius: 10px;
+}
+:root[data-ui="sleek"] .btn-lacquer::after {
+  outline: none;
+  background: none;
+}
+
+/* ---- Headings ---- */
+/* Section titles: the brush stroke after them goes; the title itself is a quiet sans. */
+:root[data-ui="sleek"] .ui-brush::after {
+  display: none;
+}
+:root[data-ui="sleek"] .ui-brush > :is(h2, h3, h4) {
+  font-family: var(--font-body);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  font-size: 15px;
+}
+
+/* ---- Windows ---- */
+:root[data-ui="sleek"] .ui-sheet::before,
+:root[data-ui="sleek"] .ui-sheet::after {
+  display: none;
+}
+
+/* ---- Bars ---- */
+:root[data-ui="sleek"] .ui-lacquer {
+  background: linear-gradient(#1d1e23, #16171b);
+}
+
+/* Labels and row titles (16.5 px and under) read in the sans; big names (a companion, a place, a realm) keep the
+   brush face, so the xianxia hand shows where it counts. */
+:root[data-ui="sleek"] .font-heading.text-\[10\.5px\], :root[data-ui="sleek"] .font-heading.text-\[11px\], :root[data-ui="sleek"] .font-heading.text-\[11\.5px\], :root[data-ui="sleek"] .font-heading.text-\[12px\], :root[data-ui="sleek"] .font-heading.text-\[12\.5px\], :root[data-ui="sleek"] .font-heading.text-\[13px\], :root[data-ui="sleek"] .font-heading.text-\[13\.5px\], :root[data-ui="sleek"] .font-heading.text-\[14px\], :root[data-ui="sleek"] .font-heading.text-\[14\.5px\], :root[data-ui="sleek"] .font-heading.text-\[15px\], :root[data-ui="sleek"] .font-heading.text-\[15\.5px\], :root[data-ui="sleek"] .font-heading.text-\[16px\], :root[data-ui="sleek"] .font-heading.text-\[16\.5px\],
+:root[data-ui="sleek"] :is(h3, h4):not([class*="text-["]) {
+  font-family: var(--font-body);
+  letter-spacing: -0.01em;
+  font-weight: 650;
+}
+
+/* Flavour text inside a card folds to two lines; a tap opens it (utils/sleekFolds.ts). Story scenes are not in
+   cards on the page, so they always read in full. */
+:root[data-ui="sleek"] main .ui-panel p.italic:not(.sleek-open) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  cursor: pointer;
+}

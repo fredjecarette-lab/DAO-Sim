@@ -29,14 +29,21 @@ import './index.css';
 // Dark theme (Settings > Theme): token flips + generated remaps of hard-coded colours.
 import './theme-dark.css';
 import './theme-dark.generated.css';
+// Sleek interface (Settings > Interface, a test): flat cards and a sans for the interface, under data-ui="sleek".
+import '@fontsource-variable/inter/wght.css';
+import './sleek.css';
 import {IS_APP_BUILD} from './utils/platform';
 import {applyTextScale} from './utils/textScale';
 import {applyTheme, watchSystemTheme} from './utils/theme';
+import {applyUiStyle} from './utils/uiStyle';
+import {installSleekFolds} from './utils/sleekFolds';
 import {startIdleMotion} from './utils/idleMotion';
 
 // The player's reading size (Settings > Text size) applies before the first paint.
 applyTextScale();
 applyTheme();
+applyUiStyle();
+installSleekFolds();
 watchSystemTheme();
 
 // Every motion/react animation becomes instant when the player prefers reduced motion.

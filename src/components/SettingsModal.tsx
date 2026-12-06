@@ -13,6 +13,7 @@ declare const __APP_VERSION__: string;
 const APP_VERSION = typeof __APP_VERSION__ === "string" ? __APP_VERSION__ : "dev";
 import { TEXT_SCALES, readTextScale, saveTextScale, type TextScaleId } from "../utils/textScale";
 import { THEMES, readTheme, saveTheme, type ThemeId } from "../utils/theme";
+import { UI_STYLES, readUiStyle, saveUiStyle, type UiStyleId } from "../utils/uiStyle";
 
 interface SettingsModalProps {
   isOpen: boolean;
@@ -67,6 +68,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   const showChoiceEffects = usePref("showChoiceEffects");
   const [textScale, setTextScale] = useState<TextScaleId>(readTextScale);
   const [theme, setTheme] = useState<ThemeId>(readTheme);
+  const [uiStyle, setUiStyle] = useState<UiStyleId>(readUiStyle);
   const geminiKey = usePref("geminiKey");
   const geminiModel = usePref("geminiModel");
   const [showKey, setShowKey] = useState(false);
@@ -179,6 +181,30 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 onClick={() => {
                   setTheme(t.id);
                   saveTheme(t.id);
+                }}
+                className={cx(
+                  "pressable rounded-md border px-1 py-2 text-[13px] font-semibold",
+                  on ? "border-gold bg-gold/15 text-ink" : "border-[var(--hairline)] bg-paper-2 text-ink-2"
+                )}
+              >
+                {t.label}
+              </button>
+            );
+          })}
+        </div>
+        <ScrollHeader title="Interface" level={4} />
+        <div role="radiogroup" aria-label="Interface" className="mb-4 mt-2 grid grid-cols-2 gap-1.5">
+          {UI_STYLES.map((t) => {
+            const on = uiStyle === t.id;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                onClick={() => {
+                  setUiStyle(t.id);
+                  saveUiStyle(t.id);
                 }}
                 className={cx(
                   "pressable rounded-md border px-1 py-2 text-[13px] font-semibold",

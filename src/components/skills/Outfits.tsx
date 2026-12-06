@@ -73,12 +73,14 @@ const OutfitPanelInner: React.FC<{ game: GameState; skill: IdleSkillId }> = ({ g
           );
         })}
       </div>
-      <p className="mt-2.5 text-[11.5px] leading-snug text-ink-3">
+      <p className={cx("mt-2.5 text-[11.5px] leading-snug text-ink-3", bonus <= 0 && "sleek-hide")}>
         {bonus > 0 && (
           <b className="font-semibold text-jade">+{Math.round(bonus * 100)}% {SKILL_DEFS[skill].name} XP now. </b>
         )}
-        Found while you work · +{Math.round(OUTFIT_PIECE_XP * 100)}% XP each · +{Math.round(OUTFIT_SET_XP * 100)}% for all four.{" "}
-        <i>{def.flavour}</i>
+        <span className="sleek-hide">
+          Found while you work · +{Math.round(OUTFIT_PIECE_XP * 100)}% XP each · +{Math.round(OUTFIT_SET_XP * 100)}% for all four.{" "}
+          <i>{def.flavour}</i>
+        </span>
       </p>
     </Panel>
   );

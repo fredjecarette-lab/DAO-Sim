@@ -543,7 +543,7 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
             </span>
           </button>
         )}
-        <span className={cx("min-w-0 flex-1 truncate text-[11.5px] text-ink-3", onOpenStyle ? "text-right pr-1" : "text-center")}>
+        <span className={cx("sleek-hide min-w-0 flex-1 truncate text-[11.5px] text-ink-3", onOpenStyle ? "text-right pr-1" : "text-center")}>
           Tap a hall to visit it
         </span>
       </div>

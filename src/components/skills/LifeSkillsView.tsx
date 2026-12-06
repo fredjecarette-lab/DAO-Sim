@@ -345,7 +345,7 @@ export const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; i
             <SkillSeal skill={skill} size={48} />
             <div className="min-w-0 flex-1">
               <h2 className="font-heading text-[20px] font-extrabold leading-tight text-ink">{def.name}</h2>
-              <p className="text-[12px] leading-snug text-ink-2">{def.blurb}</p>
+              <p className="sleek-hide text-[12px] leading-snug text-ink-2">{def.blurb}</p>
             </div>
             <WorkmateButton game={game} skill={skill} onPick={(id) => props.actions.setWorkmate(skill, id)} />
           </div>

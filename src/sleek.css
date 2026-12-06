@@ -221,3 +221,8 @@
 }
 :root[data-ui="sleek"] .mg-hud[data-low] { color: #e8897c; }
 :root[data-ui="sleek"] .mg-body .font-heading { font-family: var(--font-body); font-weight: 650; letter-spacing: 0; }
+
+/* Explainer lines that Classic keeps ("Runs on its own, even offline"): Sleek leaves them to the guide. */
+:root[data-ui="sleek"] .sleek-hide {
+  display: none !important;
+}

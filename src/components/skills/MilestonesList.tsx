@@ -125,7 +125,7 @@ const MasteryPanelInner: React.FC<{ game: GameState; skill: IdleSkillId }> = ({ 
                         {masteryLabel(skill, m)}
                       </span>
                     </div>
-                    <p className="text-[11.5px] italic leading-snug text-ink-3">
+                    <p className={cx("text-[11.5px] italic leading-snug text-ink-3", open && "sleek-hide")}>
                       {open ? m.flavour : `Opens at Lv.${m.level}`}
                     </p>
                   </div>

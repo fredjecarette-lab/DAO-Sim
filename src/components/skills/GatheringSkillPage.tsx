@@ -1,6 +1,7 @@
 // A gathering skill: locations (idle action + live minigame), tools, overseer.
 
 import { workmate } from "../../game/workTogether";
+import { useSleek } from "../../utils/uiStyle";
 import { SmoothCollapse } from "../ui/SmoothCollapse";
 import { scrollToWork } from "../../utils/scrollToWork";
 import { useGameNav } from "../shell/navContext";
@@ -253,7 +254,7 @@ const GathererNotes: React.FC<{ game: GameState; zi: number }> = ({ game, zi }) 
           </li>
         ))}
       </ul>
-      {open < notes.length && <p className="mt-1.5 text-[11px] leading-snug text-ink-3">Any spot here, any craft, counts</p>}
+      {open < notes.length && <p className="sleek-hide mt-1.5 text-[11px] leading-snug text-ink-3">Any spot here, any craft, counts</p>}
     </div>
   );
 };
@@ -290,6 +291,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
     }
   };
   const nav = useGameNav();
+  const sleek = useSleek();
   const [openRegion, setOpenRegion] = useState<number>(() => {
     if (activeNode) return regionIndexOf(activeNode);
     return nodes.reduce((best, n) => (canUseNode(game, n) ? Math.max(best, regionIndexOf(n)) : best), 0);
@@ -334,7 +336,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
                       {isActive && <span className="shrink-0 text-[11px] font-bold text-vermilion">Active</span>}
                     </div>
                     <MetaLine parts={[`Lv.${node.reqLevel}`, fmtSec(node.durationMs / sp.mult), xpLabel(node.xp, level, node.reqLevel)]} />
-                    <p className="text-[11.5px] leading-snug text-ink-3">
+                    <p className="sleek-hide text-[11.5px] leading-snug text-ink-3">
                       <span className="font-semibold text-ink-2">{node.name}</span> · {node.desc}
                     </p>
                   </div>
@@ -359,7 +361,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
                         Stop
                       </Button>
                     ) : (
-                      <Button variant="primary" size="sm" onClick={() => {
+                      <Button variant={sleek ? "ghost" : "primary"} size="sm" className={sleek ? "shrink-0 !text-vermilion" : undefined} onClick={() => {
                         actions.startGather(node.id);
                         scrollToWork();
                       }} data-tutorial={`life-start-${node.id}`}>
@@ -585,7 +587,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
                   {REGION_GATHERING[zi]?.lore && <p className="mb-2.5 text-[12px] italic leading-snug text-ink-2">{REGION_GATHERING[zi].lore}</p>}
                   <GathererNotes game={game} zi={zi} />
                 </div>
-                <GatheredHere zi={zi} exclude={skill} title="Also in this region" game={game} onOpenSkill={onOpenSkill} />
+                <GatheredHere zi={zi} exclude={skill} title="Also in this region" game={game} onOpenSkill={onOpenSkill} collapsible={sleek} />
               </div>
             )}
             </SmoothCollapse>

@@ -24,7 +24,7 @@ export const GardenMandatePanel: React.FC<{ game: GameState; onSetMandate: (seed
       <ScrollHeader title="Garden mandate" meta={st.ok ? (chosen.length ? `${chosen.length} seed${chosen.length > 1 ? "s" : ""}` : "Open") : undefined} />
       {!st.ok ? (
         <>
-          <p className="-mt-1 text-[12px] leading-snug text-ink-2">
+          <p className="sleek-hide -mt-1 text-[12px] leading-snug text-ink-2">
             Your Hall Master harvests and replants the terraces, offline too
           </p>
           <div className="mt-2 flex flex-wrap gap-1.5">

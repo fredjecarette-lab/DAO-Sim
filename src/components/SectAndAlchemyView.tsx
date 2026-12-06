@@ -467,7 +467,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
               <span className="block text-[13px] font-bold text-ink">
                 {arrivedVisitorsCount} visitor{arrivedVisitorsCount > 1 ? "s" : ""} at the gate
               </span>
-              <span className="block text-[11.5px] leading-snug text-ink-3">Greet them to recruit companions</span>
+              <span className="sleek-hide block text-[11.5px] leading-snug text-ink-3">Greet them to recruit companions</span>
             </span>
             <span className="shrink-0 text-[13px] font-bold text-vermilion">Greet ›</span>
           </button>
@@ -1079,7 +1079,7 @@ const GardenKeeperPanel: React.FC<{
         )}
         <span className="min-w-0 flex-1">
           <span className="block text-[13px] font-semibold text-ink">Garden Keeper</span>
-          <span className="block text-[11.5px] leading-snug text-ink-3">Harvests, replants and tends each cycle</span>
+          <span className="sleek-hide block text-[11.5px] leading-snug text-ink-3">Harvests, replants and tends each cycle</span>
         </span>
       </div>
       <ChoicePicker

@@ -1,5 +1,6 @@
 // Small shared pieces for the Sect screens (map, building screens, crafting rows).
 import React, { useState } from "react";
+import { useSleek } from "../../utils/uiStyle";
 import { Lock } from "lucide-react";
 import { FoldToggle } from "../ui/FoldToggle";
 import { SmoothCollapse } from "../ui/SmoothCollapse";
@@ -135,6 +136,7 @@ export const CommissionsPanel: React.FC<{
   onDeliver?: (companionId: string) => void;
 }> = ({ commissions, deliverLabel, onDeliver }) => {
   const nav = useGameNav();
+  const sleek = useSleek();
   // Folds away under its header, remembered (owner, Dec 2026); the header still says how many wait and are ready.
   const [open, setOpen] = useState(() => {
     try {
@@ -188,7 +190,7 @@ export const CommissionsPanel: React.FC<{
               </button>
               {onDeliver &&
                 (cm.canComplete ? (
-                  <Button variant="jade" size="sm" onClick={() => onDeliver(cm.companionId)}>
+                  <Button variant={sleek ? "ghost" : "jade"} size="sm" className={sleek ? "shrink-0 !text-jade" : undefined} onClick={() => onDeliver(cm.companionId)}>
                     {deliverLabel}
                   </Button>
                 ) : (

@@ -77,7 +77,7 @@ export const NeedChip: React.FC<{
         ? { role: "button", tabIndex: 0, onClick: find, onKeyDown: (e: React.KeyboardEvent) => (e.key === "Enter" || e.key === " ") && find(e) }
         : {})}
       className={cx(
-        "inline-flex h-7 max-w-full items-center gap-1 rounded-full border pl-[3px] pr-2 text-[11.5px] font-semibold tabular-nums",
+        "need-chip inline-flex h-7 max-w-full items-center gap-1 rounded-full border pl-[3px] pr-2 text-[11.5px] font-semibold tabular-nums",
         ok ? "border-ink-2/20 bg-paper-4 text-ink" : "border-vermilion/35 bg-[#f8e6dd] text-vermilion",
         findable && "pressable cursor-pointer"
       )}
@@ -369,3 +369,46 @@ export const SubHeading: React.FC<{ children: React.ReactNode; right?: React.Rea
     {right}
   </div>
 );
+
+/**
+ * Sleek interface (utils/uiStyle.ts): one recipe, blueprint or order as a quiet row. The icon, the name and a few
+ * pills, the action on the right, the inputs underneath; the description waits behind a tap on the name.
+ */
+export const SleekCraftRow: React.FC<{
+  icon: React.ReactNode;
+  name: React.ReactNode;
+  tags?: React.ReactNode;
+  desc?: React.ReactNode;
+  costs?: React.ReactNode;
+  /** The button, or nothing while locked. */
+  action?: React.ReactNode;
+  /** "Forging Lv.30": shown in place of the inputs while it can't be made. */
+  lock?: React.ReactNode;
+  dim?: boolean;
+}> = ({ icon, name, tags, desc, costs, action, lock, dim }) => {
+  const [open, setOpen] = useState(false);
+  return (
+    <li className="py-2.5 first:pt-1 last:pb-0">
+      <div className={cx("flex items-center gap-3", dim && "opacity-60")}>
+        <button type="button" aria-expanded={desc ? open : undefined} onClick={() => desc && setOpen((o) => !o)} className="flex min-w-0 flex-1 items-center gap-3 text-left">
+          <span className="shrink-0">{icon}</span>
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-[14px] font-semibold leading-tight text-ink">{name}</span>
+            {tags && <span className="mt-1 flex flex-wrap items-center gap-1">{tags}</span>}
+          </span>
+        </button>
+        {action ?? (lock ? <Lock className="h-4 w-4 shrink-0 text-ink-3" aria-hidden="true" /> : null)}
+      </div>
+      {desc && (
+        <SmoothCollapse open={open}>
+          <p className="pl-[56px] pt-1.5 text-[12px] leading-snug text-ink-3">{desc}</p>
+        </SmoothCollapse>
+      )}
+      {lock ? (
+        <p className="mt-1 pl-[56px] text-[11.5px] font-medium text-ink-3">Needs {lock}</p>
+      ) : (
+        costs && <div className="mt-1 flex flex-wrap gap-x-1 pl-[52px]">{costs}</div>
+      )}
+    </li>
+  );
+};

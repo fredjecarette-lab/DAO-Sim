@@ -1,3 +1,5 @@
+import { useSyncExternalStore } from "react";
+
 /**
  * Interface style (Settings > Interface): Classic (ink and paper with gold fittings) or Sleek (a test, Dec 2026:
  * the same art, colours and motion with flat cards, a clean sans for the interface and quieter headings; owner:
@@ -22,10 +24,22 @@ export function readUiStyle(): UiStyleId {
   return "classic";
 }
 
+const EVENT = "dao-ui-style";
+
 export function applyUiStyle(id: UiStyleId = readUiStyle()): void {
   if (id === "sleek") document.documentElement.dataset.ui = "sleek";
   else delete document.documentElement.dataset.ui;
+  window.dispatchEvent(new Event(EVENT));
 }
+
+const subscribe = (cb: () => void) => {
+  window.addEventListener(EVENT, cb);
+  return () => window.removeEventListener(EVENT, cb);
+};
+const isSleekNow = () => typeof document !== "undefined" && document.documentElement.dataset.ui === "sleek";
+
+/** True under the Sleek interface: components that lay a row out differently there (not just dress) read this. */
+export const useSleek = (): boolean => useSyncExternalStore(subscribe, isSleekNow, () => false);
 
 export function saveUiStyle(id: UiStyleId): void {
   try {

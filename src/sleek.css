@@ -122,3 +122,20 @@
   overflow: hidden;
   cursor: pointer;
 }
+
+/* ---- Pills and inputs ---- */
+/* Facts as small rounded pills (IdleMMO-style): squarer than the classic capsules. */
+:root[data-ui="sleek"] .ui-tag {
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+/* A recipe's inputs: just the icon and the count, no capsule; a missing one keeps its red. */
+:root[data-ui="sleek"] .need-chip {
+  border-color: transparent;
+  background: transparent;
+  padding-right: 4px;
+  height: 24px;
+}
+:root[data-ui="sleek"] .need-chip.text-vermilion {
+  background: color-mix(in srgb, var(--vermilion) 10%, transparent);
+}

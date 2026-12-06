@@ -22,10 +22,13 @@ import { JobProgressCard } from "../JobProgressCard";
 import { CraftStage, SCENE_STATIONS } from "./CraftStage";
 import { AlchemyPanel } from "../sect/AlchemyPanel";
 import { ForgePanel, ScrollsPanel } from "../CraftingAndGatheringView";
-import { NeedChip, LockNote, ClampText, LaterFold, SkillLink, splitSoon } from "../sect/SectParts";
+import { NeedChip, LockNote, ClampText, LaterFold, SkillLink, SleekCraftRow, recipeNeeds, splitSoon } from "../sect/SectParts";
+import { Tag } from "../world/parts";
+import { useSleek } from "../../utils/uiStyle";
 import { Button, ItemIcon, Panel, ScrollHeader, Stagger, cx } from "../ui";
 import { BatchPicker, FailLine, MetaLine, NewTag, fmtSec } from "./skillUi";
 import { isNewSince, useSeenLevel } from "../../utils/skillSeen";
+import { CraftBatch } from "./craftBatch";
 
 export interface ProductionStationProps {
   game: GameState;
@@ -135,6 +138,7 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
   );
 
   return (
+    <CraftBatch.Provider value={{ count, all: bulk && count === max }}>
     <div className="space-y-4">
       {props.part !== "body" && jobCard}
 
@@ -201,6 +205,7 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
       {station === "cooking" && <CookingList game={game} busy={busy} onCook={craft} actions={actions} status={status} toolbar={toolbar} />}
       {station === "tempering" && <TemperingList game={game} busy={busy} onStart={craft} status={status} toolbar={toolbar} />}
     </div>
+    </CraftBatch.Provider>
   );
 };
 
@@ -266,6 +271,7 @@ const CookingList: React.FC<{
   const lvl = skillLevel(game, "cooking");
   const seen = useSeenLevel("cooking", lvl);
   const provision = game.lifeSkills.provisionDishId;
+  const sleek = useSleek();
   const { now, later } = splitSoon(DISHES, (d) => lvl >= d.reqLevel);
   const row = (d: (typeof DISHES)[number]) => {
     const owned = game.lifeSkills.dishes[d.id] ?? 0;
@@ -273,6 +279,60 @@ const CookingList: React.FC<{
     const plan = planCraft(game, "cooking", d.id);
     const ok = unlocked && !busy && canPay(game, d.materials, 0, d.herbs);
     const isProvision = provision === d.id;
+    if (sleek) {
+      const outgrown = outgrownXpMult(lvl, d.reqLevel) < 1;
+      return (
+        <SleekCraftRow
+          key={d.id}
+          dim={!unlocked}
+          icon={<ItemIcon kind="dish" itemKey={d.id} size={44} />}
+          name={
+            <>
+              {d.name}
+              {isNewSince(d.reqLevel, seen, lvl) && <NewTag />}
+            </>
+          }
+          desc={
+            <>
+              {d.effect && <span className="block font-medium text-jade">{effectText(d.effect)}</span>}
+              {d.desc}
+            </>
+          }
+          tags={
+            <>
+              {owned > 0 && <Tag>Owned ×{formatNum(owned)}</Tag>}
+              <Tag tone="jade">Heals {dishHeal(d)}</Tag>
+              {d.effect && <Tag tone="violet">Buff</Tag>}
+              <Tag>{fmtSec(plan?.unitMs ?? dishDurationSec(d) * 1000)}</Tag>
+              <Tag tone={outgrown ? "ink" : "gold"}>+{plan?.xp ?? 0} XP</Tag>
+            </>
+          }
+          lock={unlocked ? undefined : `Cooking Lv.${d.reqLevel}`}
+          needs={recipeNeeds({ materials: d.materials, resources: game.resources, herbs: d.herbs, herbStore: game.herbs })}
+          below={
+            owned > 0 ? (
+              <div className="mt-1.5 flex gap-2">
+                {d.effect && (
+                  <Button variant="ghost" size="sm" className="!text-jade" onClick={() => actions.eatDish(d.id)}>
+                    Eat
+                  </Button>
+                )}
+                <Button variant="ghost" size="sm" className={cx(isProvision && "!text-jade")} aria-pressed={isProvision} onClick={() => actions.setProvision(isProvision ? null : d.id)}>
+                  {isProvision ? "Provisions ✓" : "Provisions"}
+                </Button>
+              </div>
+            ) : undefined
+          }
+          action={
+            unlocked ? (
+              <Button variant="ghost" size="sm" className={cx("shrink-0", ok && "!text-vermilion")} disabled={!ok} onClick={() => onCook(d.id)} data-tutorial={`cook-${d.id}`}>
+                {busy ? "Full" : "Cook"}
+              </Button>
+            ) : undefined
+          }
+        />
+      );
+    }
     return (
       <li key={d.id} className="py-3 last:pb-0">
         <div className={cx("flex items-start gap-3", !unlocked && "opacity-70")}>
@@ -333,11 +393,44 @@ const TemperingList: React.FC<{
 }> = ({ game, busy, onStart, status, toolbar }) => {
   const lvl = skillLevel(game, "tempering");
   const seen = useSeenLevel("tempering", lvl);
+  const sleek = useSleek();
   const { now, later } = splitSoon(TEMPERING_SESSIONS, (d) => lvl >= d.reqLevel);
   const row = (d: (typeof TEMPERING_SESSIONS)[number]) => {
     const unlocked = lvl >= d.reqLevel;
     const plan = planCraft(game, "tempering", d.id);
     const ok = unlocked && !busy && canPay(game, d.materials, d.stones);
+    if (sleek)
+      return (
+        <SleekCraftRow
+          key={d.id}
+          dim={!unlocked}
+          icon={
+            <span className="grid h-11 w-11 place-items-center rounded-lg bg-[var(--sleek-well)] font-seal text-[22px] text-vermilion">煉</span>
+          }
+          name={
+            <>
+              {d.name}
+              {isNewSince(d.reqLevel, seen, lvl) && <NewTag />}
+            </>
+          }
+          desc={d.desc}
+          tags={
+            <>
+              <Tag>{fmtSec(plan?.unitMs ?? temperingDurationSec(d) * 1000)}</Tag>
+              <Tag tone={outgrownXpMult(lvl, d.reqLevel) < 1 ? "ink" : "gold"}>+{plan?.xp ?? 0} XP</Tag>
+            </>
+          }
+          lock={unlocked ? undefined : `Tempering Lv.${d.reqLevel}`}
+          needs={recipeNeeds({ stones: d.stones, stonesHave: game.stones, materials: d.materials, resources: game.resources })}
+          action={
+            unlocked ? (
+              <Button variant="ghost" size="sm" className={cx("shrink-0", ok && "!text-vermilion")} disabled={!ok} onClick={() => onStart(d.id)}>
+                {busy ? "Full" : "Temper"}
+              </Button>
+            ) : undefined
+          }
+        />
+      );
     return (
       <li key={d.id} className="py-3 last:pb-0">
         <div className={cx("flex items-start gap-3", !unlocked && "opacity-70")}>

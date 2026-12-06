@@ -16,6 +16,7 @@ import { DaoImg } from "../DaoImg";
 import { Button, InkIcon, ItemIcon, Panel, ScrollHeader, Seal, Stagger, cx } from "../ui";
 import type { ItemKind } from "../ui";
 import { showWhereToFind, type SourceKind } from "../../data/itemSources";
+import { useCraftBatch } from "../skills/craftBatch";
 
 /** Maps a cost line id ("res:copper_ore", "herb:grass", "pill:qiPill" …) to its item art. */
 export function costLineItem(id: string): { kind: ItemKind; key: string } | null {
@@ -370,45 +371,152 @@ export const SubHeading: React.FC<{ children: React.ReactNode; right?: React.Rea
   </div>
 );
 
+/** One input of a recipe, for the Sleek rows: what one piece needs and what you hold. */
+export interface NeedSpec {
+  kind?: ItemKind;
+  itemKey?: string;
+  /** Spirit stones instead of an item. */
+  stones?: boolean;
+  label: string;
+  have: number;
+  need: number;
+}
+
+/** A recipe's stones, materials and herbs as NeedSpecs. */
+export function recipeNeeds(o: {
+  stones?: number;
+  stonesHave?: number;
+  materials?: Partial<Record<string, number>>;
+  resources?: Partial<Record<string, number>>;
+  herbs?: Partial<Record<string, number>>;
+  herbStore?: Partial<Record<string, number>>;
+}): NeedSpec[] {
+  const out: NeedSpec[] = [];
+  if (o.stones) out.push({ stones: true, label: "Spirit Stones", have: o.stonesHave ?? 0, need: o.stones });
+  for (const [k, n] of Object.entries(o.herbs ?? {}))
+    if (n) out.push({ kind: "crop", itemKey: k, label: CROPS[k as keyof typeof CROPS]?.name ?? k, have: o.herbStore?.[k] ?? 0, need: n });
+  for (const [k, n] of Object.entries(o.materials ?? {}))
+    if (n) out.push({ kind: "resource", itemKey: k, label: RESOURCES[k as keyof typeof RESOURCES]?.name ?? k, have: o.resources?.[k] ?? 0, need: n });
+  return out;
+}
+
+/** How many pieces your stock pays for (no inputs: as many as you like). */
+export const affordable = (needs: NeedSpec[]): number =>
+  needs.length === 0 ? Infinity : Math.min(...needs.map((n) => (n.need > 0 ? Math.floor(n.have / n.need) : Infinity)));
+
+/**
+ * Sleek: a recipe's inputs for the whole order (the batch picker's ×N): the icon and the amount it takes; only an
+ * input you are short of says what you hold, in red, and a tap on it says where to find it.
+ */
+export const SleekNeeds: React.FC<{ needs: NeedSpec[]; times: number }> = ({ needs, times }) => (
+  <>
+    {needs.map((n) => {
+      const need = n.need * times;
+      const short = n.have < need;
+      const findable = short && !n.stones && Boolean(n.itemKey) && n.kind != null && (SOURCE_KINDS as string[]).includes(n.kind);
+      const find = (e: React.SyntheticEvent) => {
+        e.stopPropagation();
+        showWhereToFind(n.kind as SourceKind, n.itemKey!, n.label);
+      };
+      return (
+        <span
+          key={n.stones ? "stones" : `${n.kind}:${n.itemKey}`}
+          title={`${n.label}: needs ${need.toLocaleString()}, you have ${n.have.toLocaleString()}`}
+          aria-label={`${n.label}: needs ${need}, you have ${n.have}${findable ? ", tap to see where to find it" : ""}`}
+          {...(findable ? { role: "button", tabIndex: 0, onClick: find, onKeyDown: (e: React.KeyboardEvent) => (e.key === "Enter" || e.key === " ") && find(e) } : {})}
+          className={cx(
+            "inline-flex h-6 items-center gap-1 rounded-md pl-0.5 pr-1.5 text-[12px] font-semibold tabular-nums",
+            short ? "bg-vermilion/10 text-vermilion" : "text-ink",
+            findable && "pressable cursor-pointer"
+          )}
+        >
+          {n.stones || !n.kind || !n.itemKey ? <StoneCoin size={18} /> : <ItemIcon kind={n.kind} itemKey={n.itemKey} size={18} className="rounded-full" />}
+          {formatNum(need)}
+          {short && <span className="font-medium opacity-80">· have {formatNum(n.have)}</span>}
+        </span>
+      );
+    })}
+  </>
+);
+
 /**
  * Sleek interface (utils/uiStyle.ts): one recipe, blueprint or order as a quiet row. The icon, the name and a few
- * pills, the action on the right, the inputs underneath; the description waits behind a tap on the name.
+ * pills, the action on the right; underneath, what this order needs and how many you can make. The description
+ * waits behind a tap on the name (or the row opens its own sheet, `onOpen`).
  */
 export const SleekCraftRow: React.FC<{
   icon: React.ReactNode;
   name: React.ReactNode;
   tags?: React.ReactNode;
   desc?: React.ReactNode;
+  /** The inputs; with them the row shows the order's needs (batch × each) and how many you can make. */
+  needs?: NeedSpec[];
+  /** One order makes this many (the batch picker); `all`: "as many as you can", shown per piece. */
+  batch?: { count: number; all: boolean };
+  /** Inputs drawn by the caller instead of `needs`. */
   costs?: React.ReactNode;
   /** The button, or nothing while locked. */
   action?: React.ReactNode;
+  /** Small actions beside the main one (Use, Eat, Provisions). */
+  extra?: React.ReactNode;
   /** "Forging Lv.30": shown in place of the inputs while it can't be made. */
   lock?: React.ReactNode;
   dim?: boolean;
-}> = ({ icon, name, tags, desc, costs, action, lock, dim }) => {
+  /** Open the item's own sheet instead of unfolding the description. */
+  onOpen?: () => void;
+  /** A picker or note under the row (whom a manual is for). */
+  below?: React.ReactNode;
+}> = ({ icon, name, tags, desc, needs, batch, costs, action, extra, lock, dim, onOpen, below }) => {
   const [open, setOpen] = useState(false);
+  const station = useCraftBatch();
+  const b = batch ?? station;
+  const times = b.all ? 1 : b.count;
+  const can = needs ? affordable(needs) : null;
+  const ready =
+    can === null || lock ? null : can === Infinity ? null : can === 0 ? (
+      <span className="ui-tag inline-flex h-6 items-center rounded-md px-1.5 text-[11px] font-semibold text-vermilion">Short</span>
+    ) : can < times ? (
+      <span className="ui-tag inline-flex h-6 items-center rounded-md bg-gold/15 px-1.5 text-[11px] font-semibold tabular-nums text-[#8a6418]">Only ×{formatNum(can)}</span>
+    ) : (
+      <span className="ui-tag inline-flex h-6 items-center rounded-md bg-jade/12 px-1.5 text-[11px] font-semibold tabular-nums text-jade">×{formatNum(can)} ready</span>
+    );
   return (
     <li className="py-2.5 first:pt-1 last:pb-0">
       <div className={cx("flex items-center gap-3", dim && "opacity-60")}>
-        <button type="button" aria-expanded={desc ? open : undefined} onClick={() => desc && setOpen((o) => !o)} className="flex min-w-0 flex-1 items-center gap-3 text-left">
+        <button
+          type="button"
+          aria-expanded={!onOpen && desc ? open : undefined}
+          onClick={() => (onOpen ? onOpen() : desc && setOpen((o) => !o))}
+          className="flex min-w-0 flex-1 items-center gap-3 text-left"
+        >
           <span className="shrink-0">{icon}</span>
           <span className="min-w-0 flex-1">
             <span className="block truncate text-[14px] font-semibold leading-tight text-ink">{name}</span>
             {tags && <span className="mt-1 flex flex-wrap items-center gap-1">{tags}</span>}
           </span>
         </button>
+        {extra}
         {action ?? (lock ? <Lock className="h-4 w-4 shrink-0 text-ink-3" aria-hidden="true" /> : null)}
       </div>
-      {desc && (
+      {desc && !onOpen && (
         <SmoothCollapse open={open}>
           <p className="pl-[56px] pt-1.5 text-[12px] leading-snug text-ink-3">{desc}</p>
         </SmoothCollapse>
       )}
       {lock ? (
         <p className="mt-1 pl-[56px] text-[11.5px] font-medium text-ink-3">Needs {lock}</p>
+      ) : needs ? (
+        <div className="mt-1.5 flex items-center gap-2 pl-[54px]">
+          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-1.5 gap-y-1">
+            {times > 1 && <span className="text-[11px] font-semibold tabular-nums text-ink-3">×{times}</span>}
+            <SleekNeeds needs={needs} times={times} />
+          </div>
+          {ready && <span className="shrink-0">{ready}</span>}
+        </div>
       ) : (
         costs && <div className="mt-1 flex flex-wrap gap-x-1 pl-[52px]">{costs}</div>
       )}
+      {below && <div className="pl-[56px]">{below}</div>}
     </li>
   );
 };

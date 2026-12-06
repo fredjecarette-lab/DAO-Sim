@@ -23,7 +23,8 @@ import { formatDuration } from "../../data/timedActions";
 import { REALMS } from "../../data/gameData";
 import { Button, FoldToggle, InkIcon, ItemIcon, Panel, ScrollHeader, SmoothCollapse, TimedBar, Seal, Sheet, cx } from "../ui";
 import { DaoImg } from "../DaoImg";
-import { About, ArtThumb, PlaceBanner } from "./parts";
+import { About, ArtThumb, PlaceBanner, Tag } from "./parts";
+import { useSleek } from "../../utils/uiStyle";
 import { Lock } from "lucide-react";
 import { artFor } from "../../data/artRegistry";
 import { sceneText } from "../ui/SceneText";
@@ -48,6 +49,7 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
   actions,
 }) => {
   const ex = getExpeditions(game);
+  const sleek = useSleek();
   const comps = new Map(game.companions.map((c) => [c.id, c]));
   const active = ex.active ? expeditionDef(ex.active.id) : undefined;
   const open = EXPEDITIONS.filter((e) => e.minRealm <= game.realmIndex);
@@ -148,9 +150,11 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
 
       <Panel>
         <ScrollHeader title="Secret realms" meta={`${open.length}/${EXPEDITIONS.length}`} />
-        <About label="How it works" className="-mt-2">
-          <p>One at a time · paid in Spirit Stones · a fitting squad brings more and better odds at blueprint, legendary and pet · each goer +1 level, +2 bond</p>
-        </About>
+        {!sleek && (
+          <About label="How it works" className="-mt-2">
+            <p>One at a time · paid in Spirit Stones · a fitting squad brings more and better odds at blueprint, legendary and pet · each goer +1 level, +2 bond</p>
+          </About>
+        )}
         <ul className="divide-y divide-[color:var(--hairline)]">
           {list.map((e) => {
             const cost = expeditionCost(e);
@@ -174,11 +178,20 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
                   <ArtThumb src={artFor("expeditions", e.id, true)} className="h-12 w-12" />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[14px] font-bold leading-snug text-ink">{e.name}</span>
+                    {sleek ? (
+                      <span className="mt-1 flex flex-wrap items-center gap-1">
+                        <Tag>{formatDuration(expeditionDurationMs(e, missionTimeMult))}</Tag>
+                        <Tag tone={afford ? "gold" : "vermilion"}>{formatNum(cost)} stones</Tag>
+                        {prizes.learnable ? <Tag tone="gold">Blueprint</Tag> : prizes.pet ? <Tag tone="jade">Pet</Tag> : null}
+                        {runs > 0 && <Tag>{runs}× run</Tag>}
+                      </span>
+                    ) : (
                     <span className="block truncate text-[11.5px] text-ink-3">
                       <span className="tabular-nums">{formatDuration(expeditionDurationMs(e, missionTimeMult))}</span> ·{" "}
                       <span className={cx("tabular-nums", afford ? "text-ink-2" : "text-vermilion")}>{formatNum(cost)} stones</span>
                       {prizes.learnable ? " · blueprint" : prizes.pet ? " · spirit pet" : ""}
                     </span>
+                    )}
                   </span>
                   <FoldToggle open={openRealm === e.id} />
                 </button>
@@ -190,7 +203,7 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
                   {e.location}
                   {runs > 0 ? ` · ${runs}× explored` : ""}
                 </div>
-                <p className="mt-0.5 text-[12px] leading-snug text-ink-2">{e.desc}</p>
+                <p className={cx("mt-0.5 text-[12px] leading-snug text-ink-2", sleek && "line-clamp-2")}>{e.desc}</p>
                 <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
                   {e.loot.slice(0, 4).map((l) => (
                     <span key={l.key} title={RESOURCES[l.key as keyof typeof RESOURCES]?.name} className={cx(l.weight === "rare" && "ring-1 ring-gold/70 rounded-md")}>
@@ -224,7 +237,7 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
                       </button>
                     )}
                   </div>
-                  <Button variant={afford && !busy ? "primary" : "ghost"} size="sm" disabled={busy || !afford} onClick={() => { actions.start(e.id, squad.map((c) => c.id)); scrollToWork(); }} className="shrink-0">
+                  <Button variant={afford && !busy && !sleek ? "primary" : "ghost"} size="sm" disabled={busy || !afford} onClick={() => { actions.start(e.id, squad.map((c) => c.id)); scrollToWork(); }} className={cx("shrink-0", sleek && afford && !busy && "!text-vermilion")}>
                     {busy ? "Squad away" : (
                       <>
                         <InkIcon name="stones" size={12} />

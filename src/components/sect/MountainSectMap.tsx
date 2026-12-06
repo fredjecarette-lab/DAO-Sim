@@ -81,8 +81,8 @@ export const STROLL_ROUTES: { pts: Pt[]; phase: number }[] = [
   { pts: ROUTE_WEST, phase: 0.6 },
 ];
 /** Painting units walked per second, and the pause at each end. */
-const WALK_SPEED = 13;
-const WALK_PAUSE_MS = 1800;
+const WALK_SPEED = 9;
+const WALK_PAUSE_MS = 3200;
 
 /**
  * One companion's walk along a route, as a single looping compositor animation (transform only). Distances are

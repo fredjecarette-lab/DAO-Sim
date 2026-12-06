@@ -19,8 +19,8 @@
 /* The companions strolling the stairs come in softly once the map is up. */
 .msm-stroll-in { animation: msmStrollIn 700ms ease-out 350ms both; }
 /* A walker's step: a small lift and settle, like a head bobbing on the stairs (the walk itself moves the parent). */
-.msm-step { animation: msmStep 0.62s ease-in-out infinite; }
-@keyframes msmStep { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -1.5px, 0); } }
+.msm-step { animation: msmStep 1.1s ease-in-out infinite; }
+@keyframes msmStep { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -0.5px, 0); } }
 @keyframes msmStrollIn { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
   .msm-twinkle, .msm-twinkle-group, .msm-pulse, .msm-halo, .msm-mist-a, .msm-mist-b, .msm-stroll-in, .msm-step { animation: none !important; }

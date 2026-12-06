@@ -10,6 +10,8 @@ import { DISHES } from "../../data/skills/recipes";
 import { Button, ItemIcon, Panel, ProgressBar, ScrollHeader, Seal } from "../ui";
 import { CreatureArt } from "../world/HuntStage";
 import type { SealTone } from "../ui";
+import { useSleek } from "../../utils/uiStyle";
+import { Tag } from "../world/parts";
 
 export interface BountyActions {
   refill: () => void;
@@ -65,6 +67,7 @@ export const BountyBoard: React.FC<{ game: GameState; actions: BountyActions }> 
   const canSwap = canSwapBounty(game);
   const comps = new Map(game.companions.map((c) => [c.id, c]));
   const [open, setOpen] = useState<string | null>(null);
+  const sleek = useSleek();
 
   return (
     <Panel>
@@ -99,14 +102,33 @@ export const BountyBoard: React.FC<{ game: GameState; actions: BountyActions }> 
                     <span className="block truncate text-[13px] font-bold leading-snug text-ink">
                       {k.verb} {bountyAmount(b)} {targetName(b.kind, b.target)}
                     </span>
-                    <span className="block truncate text-[11.5px] font-semibold tabular-nums text-ink-3">
-                      {giverKnown ? `${giver.name} · ` : ""}
-                      {rewardText}
-                    </span>
+                    {sleek ? (
+                      <span className="mt-1 flex flex-wrap gap-1">
+                        <Tag tone="gold">+{formatNum(reward.stones)} stones</Tag>
+                        <Tag>+{reward.renown} renown</Tag>
+                        {reward.insight ? <Tag tone="jade">+1 Insight</Tag> : null}
+                        {reward.affection && giverKnown ? (
+                          <Tag tone="vermilion">
+                            +{reward.affection} {giver.gender === "male" ? "Brotherhood" : "Affection"}
+                          </Tag>
+                        ) : null}
+                      </span>
+                    ) : (
+                      <span className="block truncate text-[11.5px] font-semibold tabular-nums text-ink-3">
+                        {giverKnown ? `${giver.name} · ` : ""}
+                        {rewardText}
+                      </span>
+                    )}
                   </span>
                 </button>
                 {p.ready ? (
-                  <Button variant="gold" fx="shimmer" size="sm" onClick={() => actions.claim(i)}>
+                  <Button
+                    variant={sleek ? "ghost" : "gold"}
+                    fx={sleek ? undefined : "shimmer"}
+                    size="sm"
+                    className={sleek ? "shrink-0 !text-vermilion" : undefined}
+                    onClick={() => actions.claim(i)}
+                  >
                     {b.kind === "slay" ? "Claim" : "Hand in"}
                   </Button>
                 ) : (
@@ -142,7 +164,7 @@ export const BountyBoard: React.FC<{ game: GameState; actions: BountyActions }> 
           );
         })}
       </ul>
-      <p className="mt-1 text-[11.5px] leading-snug text-ink-3">
+      <p className={`mt-1 text-[11.5px] leading-snug text-ink-3${sleek ? " hidden" : ""}`}>
         A new one replaces each you finish{canSwap ? " · tap one to swap it (one a day)" : ""}
       </p>
     </Panel>

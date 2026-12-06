@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useSleek } from "../utils/uiStyle";
 import { INSCRIPTION_TUNING, inscriptionBonus } from "../data/cultivation/inscriptions";
 import { inscriptionCost, spendableLayerQi } from "../game/cultivationEngine";
 import { realmStageLabel } from "../data/cultivation/names";
@@ -246,6 +247,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
   const unreadMsg = unreadComp ? (gameState.chatHistory[unreadComp.id] ?? []).slice(-1)[0] : undefined;
 
   const check = isMaxRealm ? null : checkBreakthrough(gameState);
+  const sleek = useSleek();
   const reqs = check
     ? [
         { key: "qi", label: "Peak layer full", ok: check.qiReady },
@@ -705,6 +707,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                         key={r.key}
                         className={cx(
                           "inline-flex max-w-full items-center gap-1 rounded-full border px-2.5 py-1 text-[11.5px] font-semibold",
+                          sleek && "!rounded-md border-transparent",
                           r.ok ? "border-jade/35 bg-jade/10 text-jade" : "border-ink/20 bg-paper-4 text-ink-2"
                         )}
                       >
@@ -717,7 +720,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-2.5 text-[12px] text-ink-3">
+                  <p className={cx("mt-2.5 text-[12px] text-ink-3", sleek && "hidden")}>
                     {canBreak
                       ? `Qi full · still needed: ${missingNames.join(", ")} (made in the Sect)`
                       : "Fill the peak (Layer 9) to attempt · offerings are made in the Sect"}

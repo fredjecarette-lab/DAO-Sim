@@ -508,7 +508,7 @@ export const SleekCraftRow: React.FC<{
       {lock ? (
         <p className="mt-1 pl-[56px] text-[11.5px] font-medium text-ink-3">Needs {lock}</p>
       ) : needs ? (
-        <div className="mt-1.5 flex items-center gap-2 pl-[54px]">
+        <div className="mt-1.5 flex items-center gap-2 pl-[56px]">
           <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-1.5 gap-y-1">
             {times > 1 && <span className="text-[11px] font-semibold tabular-nums text-ink-3">×{times}</span>}
             <SleekNeeds needs={needs} times={times} />
@@ -516,7 +516,7 @@ export const SleekCraftRow: React.FC<{
           {ready && <span className="shrink-0">{ready}</span>}
         </div>
       ) : (
-        costs && <div className="mt-1 flex flex-wrap gap-x-1 pl-[52px]">{costs}</div>
+        costs && <div className="mt-1 flex flex-wrap gap-x-1 pl-[56px]">{costs}</div>
       )}
       {below && <div className="pl-[56px]">{below}</div>}
     </li>

@@ -14,6 +14,9 @@
 :root[data-ui="sleek"] {
   --font-body: "Dao Arrows", "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-button: var(--font-body);
+  /* One typeface: names, titles and labels all in Inter (owner, Dec 2026: the brush and serif faces beside it
+     did not sit together). The seal glyphs (Ma Shan Zheng) stay as the xianxia accent: they are marks, not text. */
+  --font-heading: var(--font-body);
   /* No paper fibre, no corner fittings, no gold thread. */
   --grain: none;
   --corners: none;
@@ -63,14 +66,14 @@
 :root[data-ui="sleek"] .btn-lacquer {
   font-size-adjust: none;
   letter-spacing: 0;
-  font-weight: 600;
+  font-weight: 540;
 }
 :root[data-ui="sleek"] .btn-ghost .font-semibold,
 :root[data-ui="sleek"] .btn-ghost .font-bold,
 :root[data-ui="sleek"] .btn-ghost .font-extrabold,
 :root[data-ui="sleek"] .btn-lacquer .font-semibold,
 :root[data-ui="sleek"] .btn-lacquer .font-bold {
-  font-weight: 600;
+  font-weight: 540;
 }
 :root[data-ui="sleek"] .btn-lacquer {
   text-shadow: none;
@@ -88,7 +91,7 @@
 }
 :root[data-ui="sleek"] .ui-brush > :is(h2, h3, h4) {
   font-family: var(--font-body);
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: -0.01em;
   font-size: 15px;
 }
@@ -102,15 +105,6 @@
 /* ---- Bars ---- */
 :root[data-ui="sleek"] .ui-lacquer {
   background: linear-gradient(#1d1e23, #16171b);
-}
-
-/* Labels and row titles (16.5 px and under) read in the sans; big names (a companion, a place, a realm) keep the
-   brush face, so the xianxia hand shows where it counts. */
-:root[data-ui="sleek"] .font-heading.text-\[10\.5px\], :root[data-ui="sleek"] .font-heading.text-\[11px\], :root[data-ui="sleek"] .font-heading.text-\[11\.5px\], :root[data-ui="sleek"] .font-heading.text-\[12px\], :root[data-ui="sleek"] .font-heading.text-\[12\.5px\], :root[data-ui="sleek"] .font-heading.text-\[13px\], :root[data-ui="sleek"] .font-heading.text-\[13\.5px\], :root[data-ui="sleek"] .font-heading.text-\[14px\], :root[data-ui="sleek"] .font-heading.text-\[14\.5px\], :root[data-ui="sleek"] .font-heading.text-\[15px\], :root[data-ui="sleek"] .font-heading.text-\[15\.5px\], :root[data-ui="sleek"] .font-heading.text-\[16px\], :root[data-ui="sleek"] .font-heading.text-\[16\.5px\],
-:root[data-ui="sleek"] :is(h3, h4):not([class*="text-["]) {
-  font-family: var(--font-body);
-  letter-spacing: -0.01em;
-  font-weight: 650;
 }
 
 /* Flavour text inside a card folds to two lines; a tap opens it (utils/sleekFolds.ts). Story scenes are not in
@@ -145,7 +139,7 @@
    the count of what is left (veins, casts, breaths) large enough to read at a glance. */
 :root[data-ui="sleek"] .mg-title {
   font-family: var(--font-body);
-  font-weight: 650;
+  font-weight: 600;
   font-size: 17px;
   letter-spacing: -0.01em;
 }
@@ -177,7 +171,7 @@
 /* The line over a stage: the count reads as a word, not a tiny caps label; pips a touch larger. */
 :root[data-ui="sleek"] .mg-hud {
   font-size: 12.5px;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
   color: #efe6cf;
@@ -201,7 +195,7 @@
 :root[data-ui="sleek"] .mg-hold {
   font-family: var(--font-body);
   font-size: 16px;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: 0;
   background: rgba(22, 23, 28, 0.82);
   box-shadow: inset 0 0 0 1.5px rgba(236, 198, 110, 0.55), 0 10px 30px -8px rgba(0, 0, 0, 0.6);
@@ -215,14 +209,42 @@
 :root[data-ui="sleek"] .mg-meter { height: 7px; background: rgba(255, 255, 255, 0.12); box-shadow: none; }
 :root[data-ui="sleek"] .mg-result .font-heading {
   font-family: var(--font-body);
-  font-weight: 650;
+  font-weight: 600;
   font-size: 22px;
   letter-spacing: -0.01em;
 }
 :root[data-ui="sleek"] .mg-hud[data-low] { color: #e8897c; }
-:root[data-ui="sleek"] .mg-body .font-heading { font-family: var(--font-body); font-weight: 650; letter-spacing: 0; }
+:root[data-ui="sleek"] .mg-body .font-heading { font-family: var(--font-body); font-weight: 600; letter-spacing: 0; }
 
 /* Explainer lines that Classic keeps ("Runs on its own, even offline"): Sleek leaves them to the guide. */
 :root[data-ui="sleek"] .sleek-hide {
   display: none !important;
 }
+
+/* ---- Type: one family, lighter weights ----
+   Inter at 700-800 reads heavy on a phone; Sleek draws bold as 600 and semibold as 560, titles at 600. The classic
+   rules tighten the brush face by -0.045em, far too tight for Inter: titles get a light -0.012em instead
+   (small capitals labels keep their own tracking). */
+:root[data-ui="sleek"] :is(h1, h2, h3, h4, .font-heading) {
+  font-weight: 600;
+  font-synthesis: none;
+}
+:root[data-ui="sleek"] :is(h1, h2, h3, h4, .font-heading):not(.uppercase) {
+  letter-spacing: -0.012em;
+}
+:root[data-ui="sleek"] :is(.font-black, .font-extrabold) { font-weight: 630; }
+:root[data-ui="sleek"] .font-bold { font-weight: 590; }
+:root[data-ui="sleek"] .font-semibold { font-weight: 520; }
+:root[data-ui="sleek"] :is(b, strong) { font-weight: 600; }
+:root[data-ui="sleek"] .uppercase { letter-spacing: 0.06em; }
+
+/* ---- The sect map: inset with rounded corners, like the world map ---- */
+:root[data-ui="sleek"] .sect-map-frame {
+  margin: 0 12px;
+  border-top: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  isolation: isolate;
+}
+/* SVG labels drawn with weight 700 (the layer ring, map plaques) follow the same lighter scale. */
+:root[data-ui="sleek"] svg text[font-weight="700"] { font-weight: 600; }

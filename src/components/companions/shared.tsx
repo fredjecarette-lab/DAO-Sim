@@ -1,4 +1,6 @@
 import { smallArt } from "../../utils/smallArt";
+import { flushSync } from "react-dom";
+import { clampGlide } from "../../utils/foldMotion";
 import React from "react";
 import { sceneText } from "../ui/SceneText";
 import { Check, ChevronDown, Lock } from "lucide-react";
@@ -389,13 +391,22 @@ export const TapClamp: React.FC<{ lines?: 1 | 2 | 3; className?: string; childre
   children,
 }) => {
   const [open, setOpen] = React.useState(false);
+  const ref = React.useRef<HTMLDivElement>(null);
+  // The passage opens or folds at once and what lies below glides after it (utils/foldMotion.ts).
+  const toggle = () => {
+    const el = ref.current;
+    const next = !open;
+    if (!el) return setOpen(next);
+    clampGlide(el, () => flushSync(() => setOpen(next)), () => flushSync(() => setOpen(!next)), !next);
+  };
   return (
     <div
+      ref={ref}
       role="button"
       tabIndex={0}
       aria-expanded={open}
-      onClick={() => setOpen((o) => !o)}
-      onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), setOpen((o) => !o))}
+      onClick={toggle}
+      onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), toggle())}
       className={cx(
         "cursor-pointer",
         !open && (lines === 1 ? "line-clamp-1" : lines === 2 ? "line-clamp-2" : "line-clamp-3"),

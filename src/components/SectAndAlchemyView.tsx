@@ -444,7 +444,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
             meta={`${restoredCount}/${BUILDINGS.length} halls · Lv ${totalLevels}/${maxTotalLevels}`}
           />
         </div>
-        <div className="border-t border-[color:var(--hairline)]">
+        <div className="sect-map-frame border-t border-[color:var(--hairline)]">
           <MountainSectMap
             sectStyle={sectStyle}
             buildings={buildings}

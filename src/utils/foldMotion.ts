@@ -216,6 +216,20 @@ export function foldClose(box: HTMLElement, inner: HTMLElement, done?: () => voi
 }
 
 /**
+ * A clamped passage (two lines and "tap for more") opening to its full length or folding back: `apply` changes
+ * the layout (drops or sets the clamp), `undo` reverses it. The text changes at once; what lies below glides.
+ */
+export function clampGlide(el: HTMLElement, apply: () => void, undo: () => void, closing: boolean): FoldRun {
+  if (reduced()) {
+    apply();
+    return { finish: () => undefined };
+  }
+  return closing
+    ? glide({ anchor: el, measureAfter: apply, restore: undo, settle: apply, ms: 260 })
+    : glide({ anchor: el, measureAfter: apply, ms: 260 });
+}
+
+/**
  * Every `<details>` opens and shuts the same way: a tap on its summary is taken over, the layout changes once,
  * the content fades in where it lands and what lies below glides. Call once.
  */

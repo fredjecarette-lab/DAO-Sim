@@ -90,6 +90,8 @@ interface CompanionsViewProps {
   onOpenCompanion?: (companionId: string | null) => void;
   onTriggerMilestone?: (companionId: string, milestone: MilestoneSceneDef) => void;
   onReplayMilestone?: (companionId: string, milestone: MilestoneSceneDef) => void;
+  /** Replay a shared night already lived (her Story page). */
+  onReplayJoint?: (jointId: string) => void;
   onToggleFavoriteCompanion?: (companionId: string) => void;
   /** The Sovereign's household (game/household.ts): propose, prepare, wed, take a consort, look in. */
   household?: {
@@ -160,6 +162,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   onOpenCompanion,
   onTriggerMilestone,
   onReplayMilestone,
+  onReplayJoint,
   onToggleFavoriteCompanion,
   household,
   dreams,
@@ -650,6 +653,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
       onCloseness={onCloseness}
       onTriggerMilestone={onTriggerMilestone}
       onReplayMilestone={onReplayMilestone}
+      onReplayJoint={onReplayJoint}
       onToggleFavoriteCompanion={onToggleFavoriteCompanion}
       onToggleInnerCircle={onToggleInnerCircle}
       onGiftItem={onGiftItem}

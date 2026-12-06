@@ -5,7 +5,7 @@
 import React from "react";
 import type { Companion, GameState } from "../../types/game";
 import type { CompanionTalk } from "../../types/companionStory";
-import { COMPANION_TALKS, JOINT_SCENES, getCompanionPack } from "../../data/companions";
+import { COMPANION_TALKS, getCompanionPack } from "../../data/companions";
 import { isTalkUnlocked, nextTalkToShow, talkLockHint } from "../../data/guidedDialogue";
 import { hasMetCompanion, namedCompanions } from "../../data/companions/costars";
 import { MAIN_STORY_CHAPTERS } from "../../data/mainStory";
@@ -56,8 +56,6 @@ export const JourneyPanel: React.FC<{ c: Companion; gameState: GameState; names:
   // The next talk you can actually have (talks waiting for someone to join are skipped for now).
   const next = nextTalkToShow(talks, c, gameState, done);
   const nextOpen = next ? isTalkUnlocked(next, c, gameState, done) : false;
-  const joints = JOINT_SCENES.filter((j) => j.hostId === c.id || j.guestId === c.id);
-  const jointsDone = joints.filter((j) => gameState.storyFlags.includes(`joint_${j.id}`)).length;
   // Only people the player has met are named (the lists fill in as the sect grows).
   const met = (id: string) => hasMetCompanion(gameState, id);
   const romance = c.gender === "female" && c.interRomance && met(c.interRomance.partnerId) ? c.interRomance : undefined;
@@ -121,11 +119,6 @@ export const JourneyPanel: React.FC<{ c: Companion; gameState: GameState; names:
             {relations
               .map((r) => `${names.get(r.id) ?? r.id} (${RELATION_LABEL[r.kind] ?? r.kind})`)
               .join(" · ")}
-          </InfoRow>
-        )}
-        {c.gender === "female" && joints.length > 0 && (
-          <InfoRow label="Shared nights" tone="text-vermilion">
-            {jointsDone}/{joints.length} · bond with her and the women she loves
           </InfoRow>
         )}
       </div>

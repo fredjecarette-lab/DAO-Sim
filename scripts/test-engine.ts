@@ -30,7 +30,8 @@ import { IDLE_NEEDS } from "../src/data/companions/idleNeeds";
 import { buildCatalogue, existingArt } from "./art-catalogue";
 import { REALMS, COSTUMES, PROTAGONIST_POSES, blessingCostume, calculateEconomyRates, clearSavedGame, defaultState, loadState, SAVE_STORAGE_KEY, getProtagonistPortraitUrl, isCostumeEligible, normalizeState } from "../src/data/gameData";
 import { WARDROBE_OUTFITS } from "../src/data/wardrobe";
-import { admitGateVisitors, admitStoryCompanions, eligibleJointScenes, getCompanionArrivalInfo } from "../src/data/companionsRoster";
+import { admitGateVisitors, admitStoryCompanions, eligibleJointScenes, getCompanionArrivalInfo, jointSceneNeeds } from "../src/data/companionsRoster";
+import { JOINT_SCENES } from "../src/data/companions";
 import { CHAPTER_RECALLS, MAIN_STORY_CHAPTERS } from "../src/data/mainStory";
 import { DISPATCH_TEMPLATES } from "../src/data/storyQuests";
 import { campaignMarchStart, evaluateCampaignPrep } from "../src/data/worldData";
@@ -1276,6 +1277,23 @@ test("a shared night waits for the first night with both women (order of firsts)
   assert.equal(none.length, 0, `joint scenes offered before milestone 4: ${none.map((j) => j.id).join(", ")}`);
   const some = eligibleJointScenes(all.map((c) => ({ ...c, completedMilestones: ["a", "b", "c", "d"] })), 12, [], {}, Date.now());
   assert.ok(some.length > 0, "no joint scene opens after milestone 4");
+});
+
+test("her Story page and the Pulse agree on which shared nights are ready", () => {
+  const all = defaultState().companions.map((c) => ({ ...c, recruited: true, affection: 100, strained: undefined, completedMilestones: ["a", "b", "c", "d"] }));
+  const now = Date.now();
+  const offered = new Set(eligibleJointScenes(all, 12, [], {}, now).map((j) => j.id));
+  for (const js of JOINT_SCENES) {
+    const r = jointSceneNeeds(js, all, 12, [], {}, now);
+    assert.equal(r.ready, offered.has(js.id), `${js.id}: page says ${r.ready ? "ready" : "not ready"} (${r.needs.filter((n) => !n.met).map((n) => n.label).join(", ")})`);
+  }
+  const first = [...offered][0];
+  const js = JOINT_SCENES.find((j) => j.id === first)!;
+  const behind = all.map((c) => (c.id === js.guestId ? { ...c, completedMilestones: ["a", "b", "c"] } : c));
+  const gaps = jointSceneNeeds(js, behind, 12, [], {}, now).needs.filter((n) => !n.met).map((n) => n.label);
+  assert.ok(gaps.some((g) => g.startsWith("First night with")), `the missing first night is named: ${gaps.join(", ")}`);
+  const rested = jointSceneNeeds(js, all, 12, [`joint_${js.id}`], { [`joint_${js.id}`]: { count: 1, last: now - 86_400_000 } }, now);
+  assert.ok(!rested.ready && rested.againAt && rested.againAt > now, "an answered invitation rests before it can come again");
 });
 
 test("rival gathering guests never say the same line or thought with the names swapped", () => {

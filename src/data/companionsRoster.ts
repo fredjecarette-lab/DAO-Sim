@@ -9,6 +9,7 @@ import {
 } from "../types/game";
 import { COURT_SCENES, JOINT_SCENES, getCompanionPack } from "./companions";
 import { missingCostars } from "./companions/costars";
+import type { JointScene } from "../types/companionStory";
 import { introLabel, introRead, storyBringsIn } from "./storyIntro";
 import { GATHERING_LINES, GATHERING_NARRATION, GATHERING_REPLIES, GATHERING_THOUGHTS, pickLine, type LineCase } from "./companions/gatheringLines";
 import { INTERPLAY, REPLY_REACTIONS, SOLEMN_INTENTS, intentOfPrompt } from "./companions/gatheringReactions";
@@ -3076,6 +3077,70 @@ export const SCENE_REPEAT = {
   jointRestMaxMs: 14 * 24 * 3600 * 1000,
 };
 
+/** One thing a shared night waits for, as a compact check ("Chapter 5", "Liu Qing · Affection 62/70"). */
+export interface JointNeed {
+  label: string;
+  met: boolean;
+}
+
+/**
+ * Everything a shared night needs, met or not (the Story page shows them), and whether the invitation can
+ * come now. The same rules eligibleJointScenes() uses, so the page never says "ready" for one that can't come.
+ */
+export function jointSceneNeeds(
+  js: JointScene,
+  companions: Companion[],
+  storyChapter: number,
+  flags: string[],
+  sceneLog: Record<string, { count: number; last: number }> = {},
+  now = Date.now()
+): { needs: JointNeed[]; ready: boolean; againAt?: number } {
+  const host = companions.find((c) => c.id === js.hostId);
+  const guest = companions.find((c) => c.id === js.guestId);
+  if (!host || !guest || host.gender !== "female" || guest.gender !== "female") return { needs: [], ready: false };
+  const both = [host, guest];
+  const needs: JointNeed[] = [];
+  for (const c of both) if (!c.recruited) needs.push({ label: `${c.name} in your sect`, met: false });
+  for (const c of both) if (c.strained) needs.push({ label: `Mend things with ${c.name}`, met: false });
+  const minChapter = js.minChapter ?? 0;
+  if (minChapter > 0) needs.push({ label: `Chapter ${minChapter}`, met: storyChapter >= minChapter });
+  const short = both.filter((c) => c.affection < js.minAffection);
+  if (short.length === 0) needs.push({ label: `Affection ${js.minAffection}`, met: true });
+  else for (const c of short) needs.push({ label: `${c.name} · Affection ${c.affection}/${js.minAffection}`, met: false });
+  // The order of firsts (bible §2): a shared night waits for the first night with each of them.
+  const bondScenes = (c: Companion) => Math.max(c.completedMilestones?.length ?? 0, flags.includes(`wed_${c.id}`) ? 5 : 0);
+  const needMs = js.minMilestones ?? 4;
+  const behind = both.filter((c) => bondScenes(c) < needMs);
+  const firstLabel = needMs === 4 ? "First night" : `${needMs} bond scenes`;
+  needs.push({ label: behind.length === 0 ? firstLabel : `${firstLabel} with ${behind.map((c) => c.name).join(" & ")}`, met: behind.length === 0 });
+  const romance =
+    (host.interRomance?.partnerId === guest.id && host.interRomance.status !== "secret_crush") ||
+    (guest.interRomance?.partnerId === host.id && guest.interRomance.status !== "secret_crush");
+  if (js.requires === "lovers") needs.push({ label: "They’re courting", met: romance });
+  else {
+    const rel = getCompanionPack(host.id)?.relations.find((r) => r.id === guest.id);
+    const close = romance || Boolean(rel && ["sister", "friend", "lover", "mentor", "disciple"].includes(rel.kind));
+    if (!close) needs.push({ label: "Closer to each other", met: false });
+  }
+  if (js.afterScene) {
+    const before = JOINT_SCENES.find((j) => j.id === js.afterScene);
+    needs.push({ label: `After “${before?.title ?? "their first"}”`, met: flags.includes(`joint_${js.afterScene}`) });
+  }
+  if (js.flag) {
+    const tale = /^bond_(.+)_complete$/.exec(js.flag);
+    const teller = tale ? companions.find((c) => c.id === tale[1]) : undefined;
+    needs.push({ label: teller ? `${teller.name}’s tale told` : "A moment in their story", met: flags.includes(js.flag) });
+  }
+  // An invitation answered rests a while before it comes again (longer each time).
+  const log = sceneLog[`joint_${js.id}`];
+  let againAt: number | undefined;
+  if (log) {
+    const rest = Math.min(SCENE_REPEAT.jointRestMaxMs, SCENE_REPEAT.jointRestMs + (log.count - 1) * SCENE_REPEAT.jointRestGrowthMs);
+    if (now - log.last < rest) againAt = log.last + rest;
+  }
+  return { needs, ready: needs.every((n) => n.met) && againAt === undefined, againAt };
+}
+
 export function eligibleJointScenes(
   active: Companion[],
   storyChapter: number,
@@ -3083,33 +3148,9 @@ export function eligibleJointScenes(
   sceneLog: Record<string, { count: number; last: number }> = {},
   now = Date.now()
 ) {
-  const byId = new Map(active.map((c) => [c.id, c]));
   return JOINT_SCENES.filter((js) => {
-    const host = byId.get(js.hostId);
-    const guest = byId.get(js.guestId);
-    if (!host || !guest || host.gender !== "female" || guest.gender !== "female") return false;
-    if (!host.recruited || !guest.recruited || host.strained || guest.strained) return false;
-    const log = sceneLog[`joint_${js.id}`];
-    if (log) {
-      const rest = Math.min(
-        SCENE_REPEAT.jointRestMaxMs,
-        SCENE_REPEAT.jointRestMs + (log.count - 1) * SCENE_REPEAT.jointRestGrowthMs
-      );
-      if (now - log.last < rest) return false;
-    }
-    if (js.afterScene && !flags.includes(`joint_${js.afterScene}`)) return false;
-    if (js.flag && !flags.includes(js.flag)) return false;
-    if ((js.minChapter ?? 0) > storyChapter) return false;
-    if (host.affection < js.minAffection || guest.affection < js.minAffection) return false;
-    // The order of firsts (bible §2): a shared night waits for the first night with each of them.
-    const bondScenes = (c: Companion) => Math.max(c.completedMilestones?.length ?? 0, flags.includes(`wed_${c.id}`) ? 5 : 0);
-    const needMs = js.minMilestones ?? 4;
-    if (bondScenes(host) < needMs || bondScenes(guest) < needMs) return false;
-    const romance =
-      (host.interRomance?.partnerId === guest.id && host.interRomance.status !== "secret_crush") ||
-      (guest.interRomance?.partnerId === host.id && guest.interRomance.status !== "secret_crush");
-    if (js.requires === "lovers") return romance;
-    const rel = getCompanionPack(host.id)?.relations.find((r) => r.id === guest.id);
-    return romance || Boolean(rel && ["sister", "friend", "lover", "mentor", "disciple"].includes(rel.kind));
+    // Both must be at hand (in the court or an open domain) as well as meeting every need.
+    if (!active.some((c) => c.id === js.hostId) || !active.some((c) => c.id === js.guestId)) return false;
+    return jointSceneNeeds(js, active, storyChapter, flags, sceneLog, now).ready;
   });
 }

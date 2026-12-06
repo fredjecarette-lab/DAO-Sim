@@ -45,6 +45,7 @@ import type {
 import { getCompanionPack } from "../../data/companions";
 import { bondReadiness, getArrivalScene } from "../../data/guidedDialogue";
 import { JourneyPanel } from "./JourneyPanel";
+import { SharedNightsPanel } from "./SharedNightsPanel";
 import { DreamPanel } from "./DreamPanel";
 import { XP_TABLE } from "../../data/skills/xp";
 import { dateKey } from "../../game/socialClock";
@@ -139,6 +140,8 @@ export interface CompanionPageProps {
   onCloseness?: (companionId: string, kind: ClosenessKind, optionIndex: number) => void;
   onTriggerMilestone?: (companionId: string, milestone: MilestoneSceneDef) => void;
   onReplayMilestone?: (companionId: string, milestone: MilestoneSceneDef) => void;
+  /** Replay a shared night already lived. */
+  onReplayJoint?: (jointId: string) => void;
   onToggleFavoriteCompanion?: (companionId: string) => void;
   onToggleInnerCircle?: (companionId: string) => void;
   onGiftItem?: (companionId: string, giftKey: TailoredGiftKey) => void;
@@ -851,6 +854,8 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
       {p.onFundVenture && c.recruited && <PatronagePanel c={c} game={gameState} onFund={p.onFundVenture} />}
 
       {canTalk && bondScenesPanel}
+
+      {c.gender === "female" && c.recruited && <SharedNightsPanel c={c} game={gameState} onReplay={p.onReplayJoint} />}
 
       {taleTold && bondQuestPanel}
 

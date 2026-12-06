@@ -1,4 +1,5 @@
 import { formatQi } from "./cultivation/format";
+import { useSleek } from "../utils/uiStyle";
 import { formatNum } from "../utils/formatNum";
 import React from "react";
 import { Button, InkIcon, Panel, Seal, SmoothCollapse } from "./ui";
@@ -19,6 +20,7 @@ interface AwaySummaryCardProps {
  */
 export const AwaySummaryCard: React.FC<AwaySummaryCardProps> = ({ summary, onDismiss, onCollectMissions }) => {
   const [open, setOpen] = React.useState(false);
+  const sleek = useSleek();
   const chips: { text: string; tone: string }[] = [];
   if (summary.qiGained > 0) chips.push({ text: `+${formatQi(summary.qiGained)} Qi`, tone: "text-jade" });
   if (summary.stonesGained > 0) chips.push({ text: `+${formatNum(summary.stonesGained)} Stones`, tone: "text-gold" });
@@ -41,7 +43,7 @@ export const AwaySummaryCard: React.FC<AwaySummaryCardProps> = ({ summary, onDis
         <Seal glyph="月" tone="jade" size={24} />
         <p className="min-w-0 flex-1 truncate text-[13px] text-ink-2">
           <span className="font-heading text-[14px] font-bold text-ink">While you were away</span> · {summary.elapsedText}
-          {summary.capHours ? <span className="text-ink-3"> (the most that ripens)</span> : null}
+          {summary.capHours && !sleek ? <span className="text-ink-3"> (the most that ripens)</span> : null}
         </p>
         <button
           type="button"
@@ -55,7 +57,7 @@ export const AwaySummaryCard: React.FC<AwaySummaryCardProps> = ({ summary, onDis
       {(chips.length > 0 || more.length > 0 || summary.readyMissions > 0) && (
         <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
           {chips.map((c) => (
-            <span key={c.text} className={`rounded-full bg-paper-4 px-2.5 py-0.5 text-[12px] font-semibold tabular-nums ${c.tone}`}>
+            <span key={c.text} className={`${sleek ? "rounded-md bg-ink/[0.06] px-1.5" : "rounded-full bg-paper-4 px-2.5"} py-0.5 text-[12px] font-semibold tabular-nums ${c.tone}`}>
               {c.text}
             </span>
           ))}

@@ -46,6 +46,7 @@ import {
 } from "./ui";
 import type { ItemKind } from "./ui";
 import { About, ArtThumb, LockedList, Tag } from "./world/parts";
+import { useSleek } from "../utils/uiStyle";
 import { FRONTIER_ART, SECT_ART, cityArt, cityShortName } from "./world/art";
 import { InkWorldMap, WorldMapNode } from "./world/InkWorldMap";
 import { PlaceSheet, REALM_SHORT } from "./world/PlaceSheet";
@@ -180,6 +181,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
   const completedRealms = REALM_TARGETS.filter(
     (t) => game.conqueredRealms.includes(t.id) || Boolean(game.realmStatus?.[t.id])
   );
+  const sleek = useSleek();
   const openCities = CITIES.filter((c) => grandGateLevel >= c.minGateLevel);
   const lockedCities = CITIES.filter((c) => grandGateLevel < c.minGateLevel);
 
@@ -611,7 +613,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
           {activeTravel ? (
             <span className="shrink-0 text-[13px] font-bold tabular-nums text-[#8a6418]">{formatDuration(travelRemMs)}</span>
           ) : canEnter ? (
-            <Button variant="primary" size="sm" onClick={() => setInside(true)} className="shrink-0">
+            <Button variant={sleek ? "ghost" : "primary"} size="sm" onClick={() => setInside(true)} className={cx("shrink-0", sleek && "!text-vermilion")}>
               Enter
             </Button>
           ) : null}
@@ -619,14 +621,14 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
         {activeTravel && (
           <div className="px-3 pb-3.5">
             <TravelBar pct={travelPct} label="Travel progress" />
-            <p className="mt-1 text-[11px] text-ink-3">Goes on offline</p>
+            {!sleek && <p className="mt-1 text-[11px] text-ink-3">Goes on offline</p>}
           </div>
         )}
         {!activeTravel && here !== "sect" && <div className="-mt-1 px-3 pb-3">{homeButton}</div>}
       </Panel>
 
       {/* Cities: one line each (the map above already shows where they lie). */}
-      <ScrollHeader title="Cities" meta={`${openCities.length}/${CITIES.length} · merchants, blueprints & sutras`} className="mb-0 mt-1" />
+      <ScrollHeader title="Cities" meta={sleek ? `${openCities.length}/${CITIES.length}` : `${openCities.length}/${CITIES.length} · merchants, blueprints & sutras`} className="mb-0 mt-1" />
       <Panel padding="none">
         <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
           {openCities.map((city) => {
@@ -659,7 +661,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
                   )}
                 </div>
                 {isHere ? (
-                  <Button variant="primary" size="sm" onClick={() => setInside(true)} className="shrink-0">
+                  <Button variant={sleek ? "ghost" : "primary"} size="sm" onClick={() => setInside(true)} className={cx("shrink-0", sleek && "!text-vermilion")}>
                     Enter
                   </Button>
                 ) : travelingHere ? null : (
@@ -711,6 +713,47 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
               const isHere = here === realm.id;
               const status = game.realmStatus?.[realm.id] ?? "allied";
               const travelingHere = activeTravel?.targetId === realm.id;
+              if (sleek)
+                return (
+                  <li
+                    key={realm.id}
+                    ref={(el) => {
+                      cardRefs.current[realm.id] = el;
+                    }}
+                    className={cx("flex items-center gap-3 py-2.5 first:pt-0 last:pb-0 transition-shadow duration-300", focusId === realm.id && "shadow-[inset_0_0_0_2px_var(--gold)]")}
+                  >
+                    {outpost ? <ItemIcon kind="resource" itemKey={outpost.primaryDrop.key} size={44} /> : <Seal glyph="域" tone="muted" size={44} />}
+                    <div className="min-w-0 flex-1">
+                      <div className="truncate text-[14px] font-semibold leading-tight text-ink">{realm.name}</div>
+                      <div className="mt-1 flex flex-wrap items-center gap-1">
+                        <Tag tone={status === "dominated" ? "violet" : status === "destroyed" ? "vermilion" : "jade"}>
+                          <span className="capitalize">{status}</span>
+                        </Tag>
+                        <Tag>{formatDuration(planFor(realm.id).seconds * 1000)}</Tag>
+                        {isActive && <Tag tone="jade">Gathering</Tag>}
+                        {isHere && <Tag tone="vermilion">Here</Tag>}
+                      </div>
+                    </div>
+                    {isHere ? (
+                      <Button variant="ghost" size="sm" className="shrink-0" onClick={() => setInside(true)}>
+                        Enter
+                      </Button>
+                    ) : (
+                      <Button variant="ghost" size="sm" className="shrink-0" disabled={Boolean(activeTravel)} onClick={() => onStartTravel(realm.id, "realm")}>
+                        {travelingHere ? "En route" : "Travel"}
+                      </Button>
+                    )}
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className={cx("shrink-0", !isActive && activeOutpostCount < MAX_ACTIVE_OUTPOSTS && "!text-vermilion")}
+                      disabled={!isActive && activeOutpostCount >= MAX_ACTIVE_OUTPOSTS}
+                      onClick={() => onToggleRealmOutpost(realm.id)}
+                    >
+                      {isActive ? "Pause" : "Deploy"}
+                    </Button>
+                  </li>
+                );
               return (
                 <li
                   key={realm.id}

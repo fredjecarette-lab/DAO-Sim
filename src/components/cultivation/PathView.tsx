@@ -19,6 +19,8 @@ import { ArtSeal, Button, Panel, ProgressBar, ScrollHeader, Seal, StatTile, cx }
 import { formatQi, formatRate } from "./format";
 import { REALM_STAGES, realmStage, realmStageLabel } from "../../data/cultivation/names";
 import { SAMSARA_TEASER } from "../../data/samsaraTeaser";
+import { useSleek } from "../../utils/uiStyle";
+import { Tag } from "../world/parts";
 
 export interface PathViewProps {
   game: GameState;
@@ -96,12 +98,13 @@ export const PathView: React.FC<PathViewProps> = ({
   }
   if (nextTech) milestones.push({ glyph: "功", title: nextTech.name, sub: `at ${REALMS[nextTech.unlockRealm]?.name}` });
 
+  const sleek = useSleek();
   return (
     <div className="space-y-4">
       <Panel animate>
         <ScrollHeader title="Your Path" meta={realmStageLabel(game.realmIndex)} />
         <h2 className="font-heading text-[20px] font-bold leading-tight text-ink">{realm.name}</h2>
-        <StageTrack realmIndex={game.realmIndex} />
+        <StageTrack realmIndex={game.realmIndex} sleek={sleek} />
         <p className="mt-2 text-[12.5px] text-ink-3">
           {lp.peakFull ? "Peak · Qi full" : layerLabel(lp.layer)} · {formatQi(game.qi)} / {formatQi(realm.maxQi)} Qi
         </p>
@@ -138,7 +141,7 @@ export const PathView: React.FC<PathViewProps> = ({
               <p className="border-l-2 border-gold/60 pl-2.5 text-[12.5px] italic leading-relaxed text-ink-2">
                 {SAMSARA_TEASER.glimpses[Math.min(2, game.realmIndex - 4)]}
               </p>
-              <p className="text-[11.5px] leading-snug text-ink-3">{SAMSARA_TEASER.plain}</p>
+              {!sleek && <p className="text-[11.5px] leading-snug text-ink-3">{SAMSARA_TEASER.plain}</p>}
             </div>
           </div>
         </Panel>
@@ -166,17 +169,32 @@ export const PathView: React.FC<PathViewProps> = ({
                     <p className="text-[13.5px] font-bold text-ink">
                       {PURITY_NAMES[r.purity]} {el.name} root
                     </p>
-                    <p className="text-[12px] text-ink-2">
-                      {el.signature} · {el.skills.map((s) => SKILL_DEFS[s].name).join(", ")}
-                    </p>
+                    {sleek ? (
+                      <span className="mt-1 flex flex-wrap gap-1">
+                        <Tag tone="jade">{el.signature}</Tag>
+                        {el.skills.map((sk) => (
+                          <Tag key={sk}>{SKILL_DEFS[sk].name}</Tag>
+                        ))}
+                      </span>
+                    ) : (
+                      <p className="text-[12px] text-ink-2">
+                        {el.signature} · {el.skills.map((s) => SKILL_DEFS[s].name).join(", ")}
+                      </p>
+                    )}
                     {cost && (
-                      <p className="text-[11.5px] text-ink-3">
+                      <p className={cx("text-[11.5px] text-ink-3", sleek && "mt-1")}>
                         Purify: {Object.entries(cost.items).map(([k, q]) => `${q} ${RESOURCES[k as ResourceKey]?.name ?? k}`).join(" + ")} + {formatQi(cost.stones)} stones
                       </p>
                     )}
                   </div>
                   {cost && (
-                    <Button variant="gold" size="sm" className="shrink-0 self-center" disabled={!canPurifyRoot(game, i)} onClick={() => onPurifyRoot(i)}>
+                    <Button
+                      variant={sleek ? "ghost" : "gold"}
+                      size="sm"
+                      className={cx("shrink-0 self-center", sleek && canPurifyRoot(game, i) && "!text-[#8a6418]")}
+                      disabled={!canPurifyRoot(game, i)}
+                      onClick={() => onPurifyRoot(i)}
+                    >
                       Purify
                     </Button>
                   )}
@@ -185,7 +203,7 @@ export const PathView: React.FC<PathViewProps> = ({
             })}
           </ul>
         )}
-        {c.roots.length > 0 && <p className="mt-1 text-[11.5px] text-ink-3">{describeRoots(c.roots)} · shapes arts, spots, tribulations</p>}
+        {c.roots.length > 0 && !sleek && <p className="mt-1 text-[11.5px] text-ink-3">{describeRoots(c.roots)} · shapes arts, spots, tribulations</p>}
       </Panel>
 
       <Panel animate>
@@ -199,20 +217,31 @@ export const PathView: React.FC<PathViewProps> = ({
               </span>
             </div>
             <ProgressBar value={tox / 100} tone={tox >= 40 ? "vermilion" : "gold"} size="sm" label="Pill toxicity" />
-            <p className="mt-1 text-[11.5px] leading-snug text-ink-3">
-              Pills at {Math.round(Math.max(T.toxicityEffectFloor, 1 - tox * T.toxicityEffectPerPoint) * 100)}% · cleared by time, Purification
-              Pill, Cleansing Lotus Broth, Purifying Rite
-            </p>
+            {sleek ? (
+              tox > 0 && <p className="mt-1 text-[11.5px] text-ink-3">Pills at {Math.round(Math.max(T.toxicityEffectFloor, 1 - tox * T.toxicityEffectPerPoint) * 100)}%</p>
+            ) : (
+              <p className="mt-1 text-[11.5px] leading-snug text-ink-3">
+                Pills at {Math.round(Math.max(T.toxicityEffectFloor, 1 - tox * T.toxicityEffectPerPoint) * 100)}% · cleared by time, Purification
+                Pill, Cleansing Lotus Broth, Purifying Rite
+              </p>
+            )}
           </div>
           <div className="flex items-center gap-2.5 border-t border-[color:var(--hairline)] pt-2.5">
             <Seal glyph="悟" tone="jade" size={30} />
             <div className="min-w-0 flex-1">
               <p className="text-[13px] font-semibold text-ink">Ponder the Dao</p>
-              <p className="text-[11.5px] leading-snug text-ink-3">
-                Comprehension (faster mastery) · chance of Dao Insight
-              </p>
+              {sleek ? (
+                <span className="mt-1 flex flex-wrap gap-1">
+                  <Tag tone="jade">+Comprehension</Tag>
+                  <Tag tone="gold">Insight chance</Tag>
+                </span>
+              ) : (
+                <p className="text-[11.5px] leading-snug text-ink-3">
+                  Comprehension (faster mastery) · chance of Dao Insight
+                </p>
+              )}
             </div>
-            <Button variant="jade" size="sm" className="shrink-0" disabled={!comprehendReady(game, now) || secluded} onClick={onComprehend}>
+            <Button variant={sleek ? "ghost" : "jade"} size="sm" className={cx("shrink-0", sleek && "!text-jade")} disabled={!comprehendReady(game, now) || secluded} onClick={onComprehend}>
               {comprehendReady(game, now) ? "Ponder" : formatDuration(c.comprehendReadyAt - now)}
             </Button>
           </div>
@@ -221,8 +250,11 @@ export const PathView: React.FC<PathViewProps> = ({
 
       {duals.length > 0 && (
         <Panel animate>
-          <ScrollHeader title="Dual Cultivation" meta={c.dualUntil > now ? `${formatDuration(c.dualUntil - now)} left` : undefined} />
-          <p className="mb-1 text-[12px] leading-snug text-ink-3">
+          <ScrollHeader
+            title="Dual Cultivation"
+            meta={c.dualUntil > now ? `${formatDuration(c.dualUntil - now)} left` : sleek ? `+${Math.round(T.dualQiMult * 100)}% Qi · ${T.dualMinutes} min` : undefined}
+          />
+          <p className={cx("mb-1 text-[12px] leading-snug text-ink-3", sleek && "hidden")}>
             +{Math.round(T.dualQiMult * 100)}% idle Qi for {T.dualMinutes} min
           </p>
           <ul className="divide-y divide-[color:var(--hairline)]">
@@ -262,7 +294,7 @@ export const PathView: React.FC<PathViewProps> = ({
 };
 
 /** Mortal → Spirit → Saint → Immortal, with where you stand and the next realm. */
-const StageTrack: React.FC<{ realmIndex: number }> = ({ realmIndex }) => {
+const StageTrack: React.FC<{ realmIndex: number; sleek?: boolean }> = ({ realmIndex, sleek }) => {
   const st = realmStage(realmIndex);
   const next = REALMS[realmIndex + 1];
   return (
@@ -290,8 +322,8 @@ const StageTrack: React.FC<{ realmIndex: number }> = ({ realmIndex }) => {
         ))}
       </ol>
       <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
-        {st.blurb}
-        {next ? ` Next: ${next.name}.` : " The summit."}
+        {sleek ? (next ? `Next: ${next.name}` : "The summit") : st.blurb}
+        {sleek ? null : next ? ` Next: ${next.name}.` : " The summit."}
       </p>
     </div>
   );

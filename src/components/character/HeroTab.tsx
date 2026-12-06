@@ -19,6 +19,7 @@ import { ArmsLadderRow } from "../forge/ArmsLadder";
 import { Button, EmptyState, InkIcon, ItemIcon, Panel, ProgressBar, ScrollHeader, Stagger, StatTile, TickNumber, cx } from "../ui";
 import { gearStatLine, rarityColor, wornByMap } from "./gear";
 import { AboutScriptLink } from "../story/AboutScriptLink";
+import { useSleek } from "../../utils/uiStyle";
 
 export interface HeroStats {
   power: number;
@@ -81,6 +82,7 @@ export const HeroTab: React.FC<HeroTabProps> = ({
   onAutoEquip,
   onOpenSkill,
 }) => {
+  const sleek = useSleek();
   const [openSlot, setOpenSlot] = useState<EquipPos | null>(null);
   const worn = wornByMap(game);
   const firstUnworn = game.inventoryGear.find((g) => !worn.has(g.uid));
@@ -294,7 +296,7 @@ export const HeroTab: React.FC<HeroTabProps> = ({
       </Panel>
 
       <Panel>
-        <ScrollHeader title="Tools" meta="Gathering & farming" />
+        <ScrollHeader title="Tools" meta={sleek ? undefined : "Gathering & farming"} />
         <div className="grid grid-cols-2 gap-2.5">
           {(Object.keys(TOOL_KIND) as ToolSkill[]).map((sk) => {
             const tool = getTool(game.lifeSkills?.equippedTools?.[sk]);
@@ -364,8 +366,8 @@ export const HeroTab: React.FC<HeroTabProps> = ({
           const row = (label: string, cur: typeof st.renown, next: typeof st.nextRenown, have: number) => (
             <li className="flex items-baseline justify-between gap-2 py-1">
               <span className="min-w-0 text-[12.5px] text-ink-2">
-                <b className="text-ink">{cur ? cur.title : label}</b>
-                {cur ? <span className="text-ink-3"> · {cur.text}</span> : null}
+                <b className="text-ink">{cur ? cur.title : sleek ? label.split(" · ")[0] : label}</b>
+                {cur && !sleek ? <span className="text-ink-3"> · {cur.text}</span> : null}
               </span>
               <span className="shrink-0 text-[11.5px] tabular-nums text-ink-3">{next ? `${Math.floor(have)}/${next.at}` : "highest"}</span>
             </li>

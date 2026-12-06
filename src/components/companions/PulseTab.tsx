@@ -2,7 +2,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { STORY_FLAG_META, getFlagDisplayName } from "../../data/gameData";
 import type { Companion, GameState, SectPulseChoice, SectPulseEvent } from "../../types/game";
 import { Button, EmptyState, Panel, ScrollHeader } from "../ui";
-import { Collapse, PortraitPair, PulseEventView } from "./shared";
+import { Collapse, PortraitPair, PulseEventView, TapClamp } from "./shared";
+import { useSleek } from "../../utils/uiStyle";
 import { PairArcsPanel } from "./PairArcsPanel";
 import { SOCIAL_PACING } from "../../game/socialClock";
 
@@ -38,6 +39,7 @@ export const PulseTab: React.FC<PulseTabProps> = ({ gameState, events, pairs, co
   // A scene you just answered stays open in place, showing how it turned out, until you leave the tab
   // (it used to fold away at once, so the outcome had to be dug out of "Earlier scenes").
   const [justAnswered, setJustAnswered] = useState<string[]>([]);
+  const sleek = useSleek();
   const resolve = (id: string, choice: SectPulseChoice) => {
     setJustAnswered((prev) => [...prev, id]);
     onResolve(id, choice);
@@ -67,7 +69,7 @@ export const PulseTab: React.FC<PulseTabProps> = ({ gameState, events, pairs, co
           title="Living Pulse"
           meta={waiting > 0 ? `${waiting} waiting` : undefined}
           right={
-            <Button variant="primary" size="sm" onClick={observe}>
+            <Button variant={sleek ? "ghost" : "primary"} size="sm" className={sleek ? "!text-vermilion" : undefined} onClick={observe}>
               Observe
             </Button>
           }
@@ -132,7 +134,11 @@ export const PulseTab: React.FC<PulseTabProps> = ({ gameState, events, pairs, co
                     {pair.a.name} &amp; {pair.b.name}
                   </div>
                   <div className={`text-[11px] font-bold ${PAIR_TONE[pair.status] ?? "text-ink-2"}`}>{pair.status}</div>
-                  <p className="mt-0.5 text-[12px] leading-relaxed text-ink-3">{pair.note}</p>
+                  {sleek ? (
+                    <TapClamp lines={1} className="mt-0.5 text-[12px] leading-relaxed text-ink-3">{pair.note}</TapClamp>
+                  ) : (
+                    <p className="mt-0.5 text-[12px] leading-relaxed text-ink-3">{pair.note}</p>
+                  )}
                 </div>
               </li>
             ))}
@@ -152,7 +158,11 @@ export const PulseTab: React.FC<PulseTabProps> = ({ gameState, events, pairs, co
                 <li key={flag} className="py-2">
                   <div className="text-[13px] font-semibold text-ink">{getFlagDisplayName(flag)}</div>
                   {STORY_FLAG_META[flag]?.desc && (
-                    <p className="mt-0.5 text-[12px] leading-relaxed text-ink-3">{STORY_FLAG_META[flag].desc}</p>
+                    sleek ? (
+                      <TapClamp lines={1} className="mt-0.5 text-[12px] leading-relaxed text-ink-3">{STORY_FLAG_META[flag].desc}</TapClamp>
+                    ) : (
+                      <p className="mt-0.5 text-[12px] leading-relaxed text-ink-3">{STORY_FLAG_META[flag].desc}</p>
+                    )
                   )}
                 </li>
               ))}

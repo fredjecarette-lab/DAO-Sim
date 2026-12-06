@@ -18,7 +18,8 @@ import type {
   TechniqueDef,
 } from "../types/game";
 import { CITIES } from "../data/worldData";
-import { About } from "./world/parts";
+import { About, Tag } from "./world/parts";
+import { useSleek } from "../utils/uiStyle";
 import { DaoTreeView } from "./character/DaoTreeView";
 import { daoAffordableCount } from "../data/skillsAndQuests";
 import { Button, FadeSwitch, FilterChips, FoldToggle, Panel, ProgressBar, RibbonTabs, ribbonTapJustHappened, ScrollHeader, ArtSeal, Seal, SmoothCollapse, StatTile, Stagger, cx } from "./ui";
@@ -188,6 +189,7 @@ const ArtsTab: React.FC<CharacterViewProps> = ({ game, onSelectTechnique, onJump
     { id: "sealed" as const, label: "Sealed", count: count("sealed") },
   ].filter((t) => t.id === "open" || t.count > 0);
   // The art you cultivate now first.
+  const sleek = useSleek();
   const shownArts = arts
     .filter((a) => a.kind === artFilter)
     .sort((x, y) => Number(y.tech.id === game.activeTechniqueId) - Number(x.tech.id === game.activeTechniqueId));
@@ -243,7 +245,71 @@ const ArtsTab: React.FC<CharacterViewProps> = ({ game, onSelectTechnique, onJump
                 : game.realmIndex < tech.unlockRealm
                 ? `Needs ${REALMS[tech.unlockRealm]?.name ?? `Realm ${tech.unlockRealm + 1}`} · Archive Lv.${tech.unlockTowerLevel}`
                 : `Needs Archive Lv.${tech.unlockTowerLevel}`;
-            const open = isActive || openArt === tech.id;
+            // Sleek: the active art folds like the rest (its facts are in the pills); Classic shows it open.
+            const open = sleek ? openArt === tech.id : isActive || openArt === tech.id;
+            if (sleek)
+              return (
+                <li key={tech.id} className="py-2.5 first:pt-0 last:pb-0">
+                  <button
+                    type="button"
+                    aria-expanded={open}
+                    onClick={() => setOpenArt(open ? null : tech.id)}
+                    className={cx("pressable flex w-full items-center gap-3 text-left", !unlocked && "opacity-75")}
+                  >
+                    <ArtSeal category="techniques" id={tech.id} glyph={el.glyph} tone={unlocked ? el.tone : "muted"} size={36} />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[14px] font-semibold leading-tight text-ink">{tech.name}</span>
+                      <span className="mt-1 flex flex-wrap gap-1">
+                        {isActive && <Tag tone="vermilion">Active</Tag>}
+                        {unlocked ? (
+                          <>
+                            <Tag tone={matches ? "jade" : "ink"}>{tech.element ?? "Earth"}{matches ? " · root" : ""}</Tag>
+                            <Tag tone="gold">×{Number(qiMult.toFixed(2))} Qi</Tag>
+                            <Tag>{isMax ? "Perfected" : `Mastery ${level}/${TECHNIQUE_MAX_MASTERY}`}</Tag>
+                          </>
+                        ) : (
+                          <Tag>{lockText}</Tag>
+                        )}
+                      </span>
+                    </span>
+                    <FoldToggle open={open} />
+                  </button>
+                  <SmoothCollapse open={open}>
+                    {open && (
+                      <div className="pl-[48px] pt-2">
+                        <div className="flex flex-wrap gap-1">
+                          <Tag>{pathLabel}</Tag>
+                          <Tag>×{tech.tapMult} meditate</Tag>
+                          {tech.powerBonus > 0 && <Tag>+{tech.powerBonus} Power</Tag>}
+                          {tech.breakBonus > 0 && <Tag>+{tech.breakBonus}% break</Tag>}
+                        </div>
+                        <p className="mt-1.5 text-[12px] leading-snug text-ink-3">{tech.desc}</p>
+                        {unlocked && !isMax && (
+                          <div className="mt-2">
+                            <div className="mb-1 flex justify-between text-[11px] text-ink-3">
+                              <span>
+                                {masteryTier(level).name} · +{masteryPct}% Qi
+                              </span>
+                              <span className="tabular-nums">{formatDuration(Math.max(0, next - secs))}</span>
+                            </div>
+                            <ProgressBar size="sm" tone="gold" value={frac} label={`${tech.name} mastery`} />
+                          </div>
+                        )}
+                        {!isActive && unlocked && (
+                          <Button variant="ghost" size="sm" className="mt-2.5 !text-jade" onClick={() => onSelectTechnique(tech.id)}>
+                            Cultivate
+                          </Button>
+                        )}
+                        {!isActive && !unlocked && !cityLearned && cityName && (
+                          <Button variant="quiet" size="sm" className="mt-2" onClick={() => onJump("expeditions", "world")}>
+                            {lockText} ›
+                          </Button>
+                        )}
+                      </div>
+                    )}
+                  </SmoothCollapse>
+                </li>
+              );
             return (
               <li key={tech.id} className="py-2.5 first:pt-0 last:pb-0">
                 <button

@@ -34,12 +34,59 @@ import {
   CropKey,
 } from "../types/game";
 import { costLines } from "../data/sectBuildings";
-import { Button, FadeSwitch, InkIcon, ItemIcon, Panel, ProgressBar, RibbonTabs, ribbonTapJustHappened, ScrollHeader, Seal, StatTile, Stagger } from "./ui";
+import { Button, FadeSwitch, InkIcon, ItemIcon, Panel, ProgressBar, RibbonTabs, ribbonTapJustHappened, ScrollHeader, Seal, SmoothCollapse, StatTile, Stagger, cx } from "./ui";
 import { CombatPanel } from "./world/CombatPanel";
 import { PartyBar } from "./world/PartyBar";
 import { About, ArtThumb, LockedList, PowerCheck, SupplyChips, Tag } from "./world/parts";
 import { useSleek } from "../utils/uiStyle";
+import { SleekCraftRow, SleekNeeds, type NeedSpec } from "./sect/SectParts";
+import type { CostLine } from "../data/sectBuildings";
 import { groveArt } from "./world/art";
+
+/** Sleek: how ready you are for a recommended Combat Lv (as the grove duels show it). */
+const readyTone = (yours: number, rec: number): "jade" | "gold" | "vermilion" =>
+  yours >= rec ? "jade" : yours >= rec - 3 ? "gold" : "vermilion";
+
+/** A supply line (data/sectBuildings costLines) as a Sleek need: the icon, the amount, red with "have N" when short. */
+const lineNeed = (l: CostLine): NeedSpec => {
+  const [prefix, key] = l.id.split(":");
+  const kind = prefix === "pill" ? "pill" : prefix === "scroll" ? "scroll" : prefix === "herb" ? "crop" : prefix === "res" ? "resource" : undefined;
+  return { kind, itemKey: key, stones: l.id === "stones", label: l.label, have: l.have, need: l.need };
+};
+
+/**
+ * Sleek: a realm campaign as one card. Ruler's portrait, the realm's name (a tap unfolds its story), facts as pills and
+ * one quiet action; the domain's Talk and Reap sit on a single line under it once the realm is yours.
+ */
+const SleekRealmCard: React.FC<{
+  name: string;
+  thumb?: string;
+  thumbAlt: string;
+  story: React.ReactNode;
+  tags: React.ReactNode;
+  action: React.ReactNode;
+  domain?: React.ReactNode;
+}> = ({ name, thumb, thumbAlt, story, tags, action, domain }) => {
+  const [open, setOpen] = useState(false);
+  return (
+    <Panel padding="sm">
+      <div className="flex items-center gap-3">
+        <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="flex min-w-0 flex-1 items-center gap-3 text-left">
+          <ArtThumb src={thumb} alt={thumbAlt} className="h-12 w-12" imgClassName="object-top" />
+          <span className="min-w-0 flex-1">
+            <span className="block truncate font-[family-name:var(--font-body)] text-[15px] font-semibold leading-tight text-ink">{name}</span>
+            <span className="mt-1 flex flex-wrap items-center gap-1">{tags}</span>
+          </span>
+        </button>
+        {action}
+      </div>
+      <SmoothCollapse open={open}>
+        <p className="pl-[60px] pt-2 text-[12px] leading-snug text-ink-3">{story}</p>
+      </SmoothCollapse>
+      {domain}
+    </Panel>
+  );
+};
 
 const EXP_ORDER: ExpSubView[] = ["world", "raids", "groves", "training"];
 
@@ -299,6 +346,70 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
     const questDef = MAIDEN_QUESTLINES.find((q) => q.companionId === target.linkedCompanionId);
     const questStage = questDef ? maidenQuests[questDef.companionId] ?? 0 : 0;
     const courtP = gameState.domainCourts?.[target.id] ?? { pact: false, wed: false };
+
+    if (sleek) {
+      const patrolledToday = conquered && gameState.patrolDays?.[target.id] === gameState.day;
+      return (
+        <SleekRealmCard
+          key={target.id}
+          name={target.name}
+          thumb={rulerComp?.portraitUrl}
+          thumbAlt={target.rulerName}
+          story={
+            <>
+              {target.rulerName} · against <b className="text-ink">{target.enemyName}</b>. {target.miniStory}
+            </>
+          }
+          tags={
+            <>
+              <Tag tone="gold">{target.realmTier}</Tag>
+              <Tag tone={readyTone(combatPow, target.recommendedPower)}>Lv {target.recommendedPower} rec</Tag>
+              {rStatus === "dominated" && <Tag tone="violet">Vassal +{target.tributePerSec}/s</Tag>}
+              {rStatus === "allied" && <Tag tone="jade">Allied</Tag>}
+              {rStatus === "destroyed" && <Tag tone="vermilion">Ruins</Tag>}
+              {questDef && !courtP.pact && (
+                <Tag tone="violet">{questStage >= 3 ? "Sworn" : `Tale ${["I", "II", "III"][Math.min(2, questStage)]}`}</Tag>
+              )}
+              {courtP.wed ? <Tag tone="vermilion">Wed</Tag> : courtP.pact ? <Tag tone="jade">Pact</Tag> : null}
+              {localsLeft > 0 && <Tag>{localsLeft} to recruit</Tag>}
+            </>
+          }
+          action={
+            <Button
+              variant="ghost"
+              size="sm"
+              className={cx("shrink-0", !patrolledToday && combatPow >= target.recommendedPower && "!text-vermilion")}
+              disabled={patrolledToday}
+              onClick={() => setPrepTargetId(target.id)}
+            >
+              {conquered ? (patrolledToday ? "Done" : "Patrol") : "Plan"}
+            </Button>
+          }
+          domain={
+            domainActive && rulerComp ? (
+              <div className="mt-3 flex items-center gap-2 border-t border-[color:var(--hairline)] pt-3">
+                <span className="min-w-0 flex-1 truncate text-[12.5px] font-semibold text-ink">
+                  {shortName(rulerComp.name)}&apos;s domain
+                  <span className="font-medium text-ink-3"> · {rStatus === "dominated" ? "Dominated" : "Supported"}</span>
+                </span>
+                <Button variant="ghost" size="sm" className="shrink-0" onClick={() => onVisitDomain(rulerComp.id)}>
+                  {questDef && questStage < 3 ? `Tale ${questStage}/3` : "Talk"}
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className={cx("shrink-0 tabular-nums", cooldownSec === 0 && "!text-[#8a6418]")}
+                  disabled={cooldownSec > 0}
+                  onClick={() => onReapDomainBenefit(target.id)}
+                >
+                  {cooldownSec > 0 ? formatDuration(cooldownSec * 1000) : "Reap"}
+                </Button>
+              </div>
+            ) : undefined
+          }
+        />
+      );
+    }
 
     return (
       <Panel key={target.id} padding="sm">
@@ -644,9 +755,11 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
 
             <Panel>
               <ScrollHeader title="Quick patrols" meta={`${availableForTraining.length} ready`} />
-              <p className="-mt-1 mb-2 text-[12px] leading-snug text-ink-3">
-                Allies outside your party · stones and herbs
-              </p>
+              {!sleek && (
+                <p className="-mt-1 mb-2 text-[12px] leading-snug text-ink-3">
+                  Allies outside your party · stones and herbs
+                </p>
+              )}
               <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
                 {TRAINING_MISSIONS.map((mission) => {
                   const dur = Math.round(mission.durationSec * missionTimeMult);
@@ -663,6 +776,54 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                   const suppliesOk = supplyLines.every((l) => l.ok);
                   const powerOk = playerPower >= mission.minPower;
                   const canDispatch = availableForTraining.length > 0 && powerOk && suppliesOk;
+                  if (sleek)
+                    return (
+                      <SleekCraftRow
+                        key={mission.id}
+                        icon={
+                          <span className="grid h-11 w-11 place-items-center rounded-lg bg-[var(--sleek-well)]">
+                            <ItemIcon kind="crop" itemKey={mission.rewardSpecialHerb?.key ?? "grass"} size={30} className="rounded-full" />
+                          </span>
+                        }
+                        name={mission.name}
+                        desc={
+                          <>
+                            {mission.location} · {mission.desc}
+                          </>
+                        }
+                        tags={
+                          <>
+                            <Tag>{formatDuration(dur * 1000)}</Tag>
+                            <Tag tone="gold">+{formatNum(mission.rewardStones)} stones</Tag>
+                            <Tag tone="jade">
+                              +{mission.rewardGrass + (mission.rewardSpecialHerb?.count ?? 0)} herbs
+                            </Tag>
+                          </>
+                        }
+                        batch={{ count: 1, all: false }}
+                        lock={!powerOk ? `${mission.minPower} Power` : undefined}
+                        costs={
+                          supplyLines.length > 0 ? (
+                            <span className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+                              <SleekNeeds needs={supplyLines.map(lineNeed)} times={1} />
+                            </span>
+                          ) : undefined
+                        }
+                        action={
+                          powerOk ? (
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              className={cx("shrink-0", canDispatch && "!text-vermilion")}
+                              disabled={!canDispatch}
+                              onClick={() => onStartMission(mission.id)}
+                            >
+                              {availableForTraining.length === 0 ? "All busy" : "Dispatch"}
+                            </Button>
+                          ) : undefined
+                        }
+                      />
+                    );
                   return (
                     <li key={mission.id} className="py-3 first:pt-0 last:pb-0">
                       <div className="flex items-baseline justify-between gap-2">

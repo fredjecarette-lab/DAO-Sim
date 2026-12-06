@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from "react";
+import { useSleek } from "../../utils/uiStyle";
+import { Tag } from "../world/parts";
 import type { GameState, PillKey, ResourceKey } from "../../types/game";
 import { CHANNELS, ChannelId, acupointId, ACUPOINT_COUNT } from "../../data/cultivation/meridians";
 import { REALMS, PILLS, calculateEconomyRates } from "../../data/gameData";
@@ -59,14 +61,22 @@ export const MeridiansView: React.FC<MeridiansViewProps> = ({ game, onOpenAcupoi
     if (next) setSelected(next.id);
   };
   const shortName = (name: string) => name.replace(/ (Meridian|Vessel)$/, "");
+  const sleek = useSleek();
 
   return (
     <div className="space-y-4">
       <Panel animate>
         <ScrollHeader title="Meridians & Vessels" meta={`${opened}/${ACUPOINT_COUNT} acupoints`} />
+        {sleek ? (
+          <div className="mb-2 flex flex-wrap gap-1">
+            <Tag tone="jade">+{Math.round(T.acupointQi * 100)}% Qi each</Tag>
+            <Tag>+{T.acupointPower} Power each</Tag>
+          </div>
+        ) : (
         <p className="mb-1 text-[12px] leading-snug text-ink-3">
           Each acupoint +{Math.round(T.acupointQi * 100)}% Qi, +{T.acupointPower} Power · a full channel adds its own bonus
         </p>
+        )}
         <MeridianChart channels={channels} selectedChannelId={selected} onSelectChannel={setSelected} dantianFill={reserveFill} />
 
         {/* Picking a channel without aiming at a thin line: one button per channel, with its three
@@ -78,12 +88,12 @@ export const MeridiansView: React.FC<MeridiansViewProps> = ({ game, onOpenAcupoi
               <p className="min-w-0 flex-1 text-[13px] font-semibold leading-snug text-ink">
                 {readyPoints} acupoint{readyPoints === 1 ? "" : "s"} ready to open
               </p>
-              <Button variant="gold" size="sm" className="shrink-0" onClick={nextReady}>
+              <Button variant={sleek ? "ghost" : "gold"} size="sm" className={cx("shrink-0", sleek && "!text-[#8a6418]")} onClick={nextReady}>
                 {readyChannels.length > 1 || !readyChannels.some((x) => x.id === selected) ? "Show next" : "Shown below"}
               </Button>
             </div>
           ) : (
-            <p className="text-[12.5px] leading-snug text-ink-3">Nothing to open · channels open in order, some need a higher realm</p>
+            <p className="text-[12.5px] leading-snug text-ink-3">{sleek ? "Nothing to open" : "Nothing to open · channels open in order, some need a higher realm"}</p>
           )}
         </div>
         {(["meridian", "vessel"] as const).map((kind) => (
@@ -128,9 +138,11 @@ export const MeridiansView: React.FC<MeridiansViewProps> = ({ game, onOpenAcupoi
             </span>
           </div>
           <ProgressBar value={reserveFill} tone="gold" size="sm" label="Dantian reserve" />
-          <p className="mt-1 text-[11.5px] leading-snug text-ink-3">
-            Holds Qi past the peak layer · pours into the next realm
-          </p>
+          {!sleek && (
+            <p className="mt-1 text-[11.5px] leading-snug text-ink-3">
+              Holds Qi past the peak layer · pours into the next realm
+            </p>
+          )}
         </div>
         {c.opening && opening && (
           <div className="mt-2.5 flex items-center gap-2.5 rounded-lg bg-paper-4 px-2.5 py-2">
@@ -151,10 +163,18 @@ export const MeridiansView: React.FC<MeridiansViewProps> = ({ game, onOpenAcupoi
           title={ch.name}
           right={<Seal glyph={{ metal: "金", wood: "木", water: "水", fire: "火", earth: "土" }[ch.element]} tone="ink" size={24} />}
         />
-        <p className="text-[12.5px] text-ink-2">
-          {ch.kind === "vessel" ? "Extraordinary vessel" : "Primary meridian"} · completed: <b className="text-jade">{ch.bonusText}</b>
-          {ch.reqRealm > game.realmIndex && <span className="text-vermilion"> · needs {REALMS[ch.reqRealm]?.name}</span>}
-        </p>
+        {sleek ? (
+          <div className="flex flex-wrap gap-1">
+            <Tag>{ch.kind === "vessel" ? "Vessel" : "Meridian"}</Tag>
+            <Tag tone="jade">Full: {ch.bonusText}</Tag>
+            {ch.reqRealm > game.realmIndex && <Tag tone="vermilion">Needs {REALMS[ch.reqRealm]?.name}</Tag>}
+          </div>
+        ) : (
+          <p className="text-[12.5px] text-ink-2">
+            {ch.kind === "vessel" ? "Extraordinary vessel" : "Primary meridian"} · completed: <b className="text-jade">{ch.bonusText}</b>
+            {ch.reqRealm > game.realmIndex && <span className="text-vermilion"> · needs {REALMS[ch.reqRealm]?.name}</span>}
+          </p>
+        )}
         <ul className="mt-1.5 divide-y divide-[color:var(--hairline)]">
           {ch.acupoints.map((name, i) => {
             const id = acupointId(ch.id, i);
@@ -180,15 +200,15 @@ export const MeridiansView: React.FC<MeridiansViewProps> = ({ game, onOpenAcupoi
                       {cost.item && ` · ${cost.item.qty}× ${itemName(cost.item.kind, cost.item.key)}`}
                     </p>
                   )}
-                  {st === "locked" && <p className="text-[11.5px] text-ink-3">Needs the previous acupoint</p>}
+                  {st === "locked" && <p className="text-[11.5px] text-ink-3">{sleek ? "After the previous" : "Needs the previous acupoint"}</p>}
                   {st === "open" && <p className="text-[11.5px] text-jade">Open</p>}
                   {st === "opening" && <p className="text-[11.5px] text-gold">Opening…</p>}
                 </div>
                 {st === "available" && (
                   <Button
-                    variant="jade"
+                    variant={sleek ? "ghost" : "jade"}
                     size="sm"
-                    className="shrink-0"
+                    className={cx("shrink-0", sleek && can.ok && "!text-jade")}
                     disabled={!can.ok}
                     title={can.reason}
                     onClick={() => onOpenAcupoint(id)}
@@ -205,7 +225,7 @@ export const MeridiansView: React.FC<MeridiansViewProps> = ({ game, onOpenAcupoi
           const why = id ? canOpenAcupoint(game, id) : null;
           return why && !why.ok ? <p className="mt-1 text-[11.5px] text-vermilion">{why.reason}</p> : null;
         })()}
-        <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
+        <p className={cx("mt-1.5 text-[11.5px] leading-snug text-ink-3", sleek && "hidden")}>
           Qi comes from your current layer, never drops you a layer · free with Meridian Pills, the World-Tree Covenant, Body
           Tempering milestones
         </p>

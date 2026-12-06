@@ -122,7 +122,7 @@ export const HouseholdPanel: React.FC<{
           {consorts.map((c) => row(c, `Imperial Concubine · +${Math.round(HOUSEHOLD_TUNING.consortQi * 100)}% Qi`))}
           {realmBrides.map((c) => row(c, "Wed in her own realm"))}
           </ul>
-          <p className="mt-2 text-[11px] font-semibold uppercase tracking-wide text-ink-3">Weddings</p>
+          <p className="co-label mt-2 text-[11px] font-semibold uppercase tracking-wide text-ink-3">Weddings</p>
           <div className="mt-1 flex flex-wrap gap-1.5">
             <Button
               variant="quiet"
@@ -140,7 +140,7 @@ export const HouseholdPanel: React.FC<{
         </>
       ) : bride ? (
         <div className="rounded-md bg-paper-4 p-3">
-          <div className="text-[11px] font-bold uppercase tracking-[0.1em] text-vermilion">Wedding</div>
+          <div className="co-label text-[11px] font-bold uppercase tracking-[0.1em] text-vermilion">Wedding</div>
           <div className="mt-0.5 font-heading text-[15px] font-bold text-ink">{bride.name}</div>
           {h.wedding?.step === "proposed" ? (
             <>
@@ -177,7 +177,7 @@ export const HouseholdPanel: React.FC<{
 
       {!h.wedding && eligible.length > 0 && (
         <div className={cx(!askable && "mt-3 border-t border-[color:var(--hairline)] pt-2.5")}>
-          <div className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-gold">
+          <div className="co-label mb-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-gold">
             {principal ? "Take as concubine" : "Ask to wed"}
           </div>
           {askable && (
@@ -202,7 +202,7 @@ export const HouseholdPanel: React.FC<{
       {moment && (
         <div className="mt-3 border-t border-[color:var(--hairline)] pt-2.5">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-jade">Today</span>
+            <span className="co-label text-[11px] font-bold uppercase tracking-[0.1em] text-jade">Today</span>
             {!momentSeenToday(game) && (
               <Button variant="quiet" size="sm" onClick={() => { onSeeMoment(); setScene({ kind: "moment", text: moment.text, c: moment.principal }); }}>
                 Look in

@@ -14,6 +14,10 @@ import {
 import { CULTIVATION_TUNING } from "../../data/cultivation/tuning";
 import { Button, FilterChips, Panel, ProgressBar, ScrollHeader, Seal, Stagger, StatTile, cx } from "../ui";
 import type { SealTone } from "../ui";
+import { Lock } from "lucide-react";
+import { useSleek } from "../../utils/uiStyle";
+import { Tag } from "../world/parts";
+import { EffectPills, FoldTitle } from "./sleekBits";
 
 type BranchKey = DaoSkillDef["branch"];
 
@@ -34,20 +38,22 @@ interface NodeInfo {
   cost: number;
   canBuy: boolean;
   reason: string;
+  /** The same in a few words, for a pill (Sleek). */
+  short: string;
 }
 
 function nodeInfo(game: GameState, def: DaoSkillDef): NodeInfo {
   const rank = game.skills[def.id] ?? 0;
   const cost = daoRankCost(def, rank + 1);
-  if (rank >= def.maxRank) return { def, rank, state: "maxed", cost, canBuy: false, reason: "Mastered" };
+  if (rank >= def.maxRank) return { def, rank, state: "maxed", cost, canBuy: false, reason: "Mastered", short: "Mastered" };
   const reqRealm = daoSkillReqRealm(def);
-  if (game.realmIndex < reqRealm) return { def, rank, state: rank > 0 ? "learned" : "locked", cost, canBuy: false, reason: `Opens at ${REALMS[reqRealm]?.name}` };
+  if (game.realmIndex < reqRealm) return { def, rank, state: rank > 0 ? "learned" : "locked", cost, canBuy: false, reason: `Opens at ${REALMS[reqRealm]?.name}`, short: REALMS[reqRealm]?.name ?? "Later" };
   if (def.requires && (game.skills[def.requires.skillId] ?? 0) < def.requires.rank) {
     const parent = DAO_SKILLS.find((s) => s.id === def.requires?.skillId);
-    return { def, rank, state: rank > 0 ? "learned" : "locked", cost, canBuy: false, reason: `Needs ${parent?.name ?? "parent"} rank ${def.requires.rank}` };
+    return { def, rank, state: rank > 0 ? "learned" : "locked", cost, canBuy: false, reason: `Needs ${parent?.name ?? "parent"} rank ${def.requires.rank}`, short: `Needs rank ${def.requires.rank} above` };
   }
   const canBuy = game.insightPoints >= cost;
-  return { def, rank, state: rank > 0 ? "learned" : "available", cost, canBuy, reason: canBuy ? "" : `Needs ${cost} Insight` };
+  return { def, rank, state: rank > 0 ? "learned" : "available", cost, canBuy, reason: canBuy ? "" : `Needs ${cost} Insight`, short: canBuy ? "" : `${cost} ✦` };
 }
 
 const TONE: Record<NodeState, SealTone> = { maxed: "jade", learned: "gold", available: "vermilion", locked: "muted" };
@@ -81,6 +87,7 @@ export const DaoTreeView: React.FC<DaoTreeViewProps> = ({ game, onUpgradeSkill, 
   const branchInfos = infos.filter((i) => i.def.branch === branch);
   const tiers = [0, 1, 2, 3].map((t) => branchInfos.filter((i) => daoSkillTier(i.def) === t));
   const tutorialTarget = branchInfos.find((i) => i.canBuy)?.def.id;
+  const sleek = useSleek();
 
   return (
     <div className="space-y-4">
@@ -105,7 +112,13 @@ export const DaoTreeView: React.FC<DaoTreeViewProps> = ({ game, onUpgradeSkill, 
               size="sm"
               label="Progress to the next keystone"
             />
-            <p className="mt-1 text-[11.5px] text-jade">{nextKeystone.effectSummary}</p>
+            {sleek ? (
+              <div className="mt-1.5 flex flex-wrap gap-1">
+                <EffectPills text={nextKeystone.effectSummary} />
+              </div>
+            ) : (
+              <p className="mt-1 text-[11.5px] text-jade">{nextKeystone.effectSummary}</p>
+            )}
           </div>
         )}
       </Panel>
@@ -126,7 +139,7 @@ export const DaoTreeView: React.FC<DaoTreeViewProps> = ({ game, onUpgradeSkill, 
           title={meta.label}
           right={<Seal glyph={meta.glyph} tone="ink" size={26} />}
         />
-        <p className="mb-2 text-[12px] leading-snug text-ink-3">{meta.desc} Deeper ranks cost more Insight.</p>
+        {!sleek && <p className="mb-2 text-[12px] leading-snug text-ink-3">{meta.desc} Deeper ranks cost more Insight.</p>}
         {tiers.map((row, t) =>
           row.length === 0 ? null : (
             <React.Fragment key={t}>
@@ -139,6 +152,7 @@ export const DaoTreeView: React.FC<DaoTreeViewProps> = ({ game, onUpgradeSkill, 
                     wide={row.length === 1}
                     glyph={info.def.glyph ?? meta.glyph}
                     tutorial={info.def.id === tutorialTarget}
+                    sleek={sleek}
                     onLearn={() => onUpgradeSkill(info.def.id)}
                   />
                 ))}
@@ -173,6 +187,23 @@ export const DaoTreeView: React.FC<DaoTreeViewProps> = ({ game, onUpgradeSkill, 
         <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
           {DAO_KEYSTONES.map((ks) => {
             const unlocked = totalRanks >= ks.reqRanks;
+            if (sleek)
+              return (
+                <li key={ks.id} className="flex items-start gap-3 py-2.5 first:pt-0 last:pb-0">
+                  <Seal glyph={unlocked ? "鑰" : "未"} tone={unlocked ? "jade" : "muted"} size={26} />
+                  <FoldTitle
+                    className="min-w-0 flex-1"
+                    title={ks.title.split("·")[1]?.trim() ?? ks.title}
+                    titleClassName={unlocked ? undefined : "text-ink-2"}
+                    prose={ks.desc}
+                  >
+                    <span className="mt-1 flex flex-wrap gap-1">
+                      <Tag tone={unlocked ? "jade" : "gold"}>{unlocked ? "Active" : `${ks.reqRanks} ranks`}</Tag>
+                      <EffectPills text={ks.effectSummary} tone={unlocked ? "jade" : "ink"} />
+                    </span>
+                  </FoldTitle>
+                </li>
+              );
             return (
               <li key={ks.id} className="flex items-start gap-2.5 py-2.5 first:pt-0 last:pb-0">
                 <Seal glyph={unlocked ? "鑰" : "未"} tone={unlocked ? "jade" : "muted"} size={26} />
@@ -195,14 +226,63 @@ export const DaoTreeView: React.FC<DaoTreeViewProps> = ({ game, onUpgradeSkill, 
   );
 };
 
-const NodeCard: React.FC<{ info: NodeInfo; wide: boolean; glyph: string; tutorial: boolean; onLearn: () => void }> = ({
+const NodeCard: React.FC<{ info: NodeInfo; wide: boolean; glyph: string; tutorial: boolean; sleek?: boolean; onLearn: () => void }> = ({
   info,
   wide,
   glyph,
   tutorial,
+  sleek,
   onLearn,
 }) => {
-  const { def, rank, state, cost, canBuy, reason } = info;
+  const { def, rank, state, cost, canBuy, reason, short } = info;
+  // Sleek: name, rank dots, the effect as one pill and the button; the prose stays in the classic card.
+  if (sleek)
+    return (
+      <div
+        data-tutorial={tutorial ? "skill-node-available" : undefined}
+        className={cx(
+          "relative flex min-w-0 flex-col rounded-xl p-2.5",
+          wide && "mx-auto w-full max-w-[300px]",
+          state === "maxed" ? "bg-jade/[0.07]" : state === "locked" ? "bg-[var(--sleek-well)] opacity-75" : "bg-[var(--sleek-well)]",
+          state === "available" && "shadow-[inset_0_0_0_1.5px_rgba(168,50,42,0.35)]"
+        )}
+      >
+        <div className="flex items-start gap-2">
+          <Seal glyph={glyph} tone={TONE[state]} size={26} />
+          <div className="min-w-0 flex-1">
+            <p className={cx("text-[12.5px] font-semibold leading-tight", state === "locked" ? "text-ink-3" : "text-ink")}>{def.name}</p>
+            <RankPips rank={rank} max={def.maxRank} />
+          </div>
+        </div>
+        <div className="mt-1.5">
+          <Tag tone={state === "locked" ? "ink" : "jade"} className="max-w-full !whitespace-normal text-left">
+            {def.effectPerRank}
+          </Tag>
+        </div>
+        <div className="mt-auto pt-2">
+          {state === "maxed" ? (
+            <p className="flex min-h-[36px] items-center justify-center text-[12px] font-semibold text-jade">Mastered</p>
+          ) : canBuy ? (
+            <Button
+              variant="ghost"
+              size="sm"
+              block
+              className="!text-vermilion"
+              data-tutorial={tutorial ? "skill-learn" : undefined}
+              onClick={onLearn}
+              aria-label={`Learn ${def.name} rank ${rank + 1} for ${cost} Insight`}
+            >
+              {rank > 0 ? "Deepen" : "Learn"} · {cost} ✦
+            </Button>
+          ) : (
+            <p className="flex min-h-[36px] items-center justify-center gap-1 text-[11.5px] font-medium text-ink-3" title={reason}>
+              <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span className="truncate">{short}</span>
+            </p>
+          )}
+        </div>
+      </div>
+    );
   return (
     <div
       data-tutorial={tutorial ? "skill-node-available" : undefined}

@@ -16,6 +16,8 @@ import { DaoImg } from "./DaoImg";
 import { Button, Panel, ScrollHeader, Stagger, cx } from "./ui";
 import { InkChoice, Portrait } from "./companions/shared";
 import { aiReady } from "../ai/transport";
+import { useSleek } from "../utils/uiStyle";
+import { Tag } from "./world/parts";
 
 interface PavilionGatheringPanelProps {
   availableCompanions: Companion[];
@@ -85,6 +87,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
   const [selectedIds, setSelectedIds] = useState<string[]>(() => availableCompanions.slice(0, 3).map((c) => c.id));
   const [occasion, setOccasion] = useState<GatheringOccasion>("banquet");
   const [showThoughts, setShowThoughts] = useState(true);
+  const sleek = useSleek();
   const endRef = useRef<HTMLDivElement | null>(null);
   const feedRef = useRef<HTMLDivElement | null>(null);
 
@@ -216,7 +219,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
                       <span className="min-w-0 flex-1">
                         <span className="line-clamp-2 text-[12.5px] font-semibold leading-snug text-ink">{c.name}</span>
                         <span className="block truncate text-[11px] tabular-nums text-ink-3">
-                          {c.gender === "male" ? "Brother" : "Lady"} · ♥ {c.affection}
+                          {sleek ? `♥ ${c.affection}` : `${c.gender === "male" ? "Brother" : "Lady"} · ♥ ${c.affection}`}
                         </span>
                       </span>
                       {chosen && (
@@ -230,7 +233,16 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
               </Stagger>
             )}
 
-            {chemistryNotes.length > 0 && (
+            {chemistryNotes.length > 0 && sleek && (
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {chemistryNotes.map((n, i) => (
+                  <Tag key={i} tone={n.tone === "spark" ? "vermilion" : n.tone === "rival" ? "violet" : "jade"}>
+                    {n.text}
+                  </Tag>
+                ))}
+              </div>
+            )}
+            {chemistryNotes.length > 0 && !sleek && (
               <div className="mt-3 border-t border-[color:var(--hairline)] pt-2.5">
                 <div className="mb-1 text-[10.5px] font-bold uppercase tracking-[0.1em] text-gold">Chemistry</div>
                 <ul className="space-y-0.5 text-[12px] font-medium">
@@ -266,7 +278,8 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
                   disabled={disabled}
                   onClick={() => setOccasion(occ.id)}
                   className={cx(
-                    "pressable flex min-h-[52px] w-full items-center gap-3 rounded-lg border px-3 py-2 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50",
+                    "pressable flex w-full items-center gap-3 rounded-lg border px-3 py-2 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50",
+                    sleek ? "min-h-[48px]" : "min-h-[52px]",
                     active ? "border-gold bg-[#f6f3eb] shadow-[inset_0_0_0_1px_var(--gold)]" : "border-ink/15 bg-paper-4/70"
                   )}
                 >
@@ -280,9 +293,11 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-[13px] font-semibold leading-snug text-ink">{occ.label}</span>
-                    <span className="block text-[11.5px] leading-snug text-ink-3">
-                      {disabled ? `Needs 2–${seats} ladies · Affection 45 · bond scene 4 each` : occ.desc}
-                    </span>
+                    {(!sleek || active || disabled) && (
+                      <span className="block text-[11.5px] leading-snug text-ink-3">
+                        {disabled ? (sleek ? `2–${seats} ladies · Affection 45 · bond scene 4` : `Needs 2–${seats} ladies · Affection 45 · bond scene 4 each`) : occ.desc}
+                      </span>
+                    )}
                   </span>
                 </button>
               );

@@ -104,6 +104,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "**Hand in Sect Bounties** (Sect screen, below the map) and **welcome your expedition home** (World › Expeditions) when they are ready.",
           "**Break through** when the Qi bar is full and you have the items.",
           "**Read on in the main story.** The story tile on the Abode (Cultivate) glows gold when the next scene is ready: tap it to read it and choose your stance.",
+          "**Two looks** (Settings › Interface): **Classic** keeps the paper, gold thread and brush lettering; **Sleek** is flat and quiet, with facts as small pills and explanations left to this guide. In Sleek a recipe shows what the whole order needs (the ×5 you picked), marks in red only what you are short of, and says how many you can make; tap a name for its description.",
         ],
       },
       {

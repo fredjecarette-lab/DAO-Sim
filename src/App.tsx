@@ -151,7 +151,7 @@ import { chapterArt, hasStoryArt, roman, sceneCompanions, storyArt } from "./com
 import { EpilogueScene } from "./components/story/EpilogueScene";
 import { bondSceneDone } from "./ai/freeTalk";
 import { holdWedding, markMomentSeen, prepare, propose, takeConsort } from "./game/household";
-import { getCompanionPack } from "./data/companions";
+import { JOINT_SCENES, getCompanionPack } from "./data/companions";
 import { personalize } from "./game/playerName";
 
 
@@ -513,12 +513,13 @@ export default function App() {
         statParts.push(`+${choice.actorTrust ?? choice.targetTrust} Trust`);
       }
 
+      // The scene's own painting is filed under its id (sceneKey "joint_<id>"), not the event's stamped id.
       const jointCg = resolveJointSceneCg(
         actor.id,
         target.id,
         isBathOrWater,
-        event.id,
-        event.title
+        event.sceneKey?.replace(/^joint_/, "") ?? event.id,
+        event.title.replace(/ \(again\)$/, "")
       );
 
       setPivotalScene({
@@ -3049,6 +3050,36 @@ export default function App() {
     });
   };
 
+  /** A shared night already lived, replayed from either woman's Story page (no rewards, nothing changes). */
+  const handleReplayJoint = (jointId: string) => {
+    const js = JOINT_SCENES.find((j) => j.id === jointId);
+    const host = js && game.companions.find((c) => c.id === js.hostId);
+    const guest = js && game.companions.find((c) => c.id === js.guestId);
+    if (!js || !host || !guest) return;
+    const jointCg = resolveJointSceneCg(host.id, guest.id, false, js.id, js.title);
+    setPivotalScene({
+      id: `replay_joint_${js.id}_${Date.now()}`,
+      kind: "joint",
+      title: js.title,
+      subtitle: `${host.name} & ${guest.name} · Shared Night`,
+      backdropUrl: jointCg.backdropUrl,
+      isFullEventCg: true,
+      sceneBadge: jointCg.sceneBadge,
+      companionId: host.id,
+      companionName: host.name,
+      companionPortrait: lingeriePortrait(host, host.trystCount ?? 0),
+      secondCompanionId: guest.id,
+      secondCompanionName: guest.name,
+      secondCompanionPortrait: lingeriePortrait(guest, guest.trystCount ?? 0),
+      protagonistPortrait: protagonistPortraitUrl,
+      protagonistFilter: economy.costume.portraitFilter,
+      protagonistName: game.protagonist.name,
+      narrative: js.scene,
+      sealText: "Memory Scroll",
+      isFadeToBlack: true,
+    });
+  };
+
   /** Free-typed AI chat (AI mode). Keeps the player's text on failure. */
   const handleSaveProfile = (name: string, originId: string, traitId: string) => {
     const cleanName = name.trim().slice(0, 28) || "Mo Xuanye";
@@ -4298,6 +4329,7 @@ export default function App() {
             onRequestedPageTabUsed={() => setCompanionPageTabReq(null)}
             onTriggerMilestone={handleTriggerMilestone}
             onReplayMilestone={handleReplayMilestone}
+            onReplayJoint={handleReplayJoint}
             household={{
               onPropose: (id) => { sound.breakthrough(); setGame((prev) => propose(prev, id) ?? prev); },
               onPrepare: () => setGame((prev) => prepare(prev) ?? prev),

@@ -577,6 +577,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "Her five bond scenes are the five **rungs** (her page › Story, where you share and replay them; her page opens on Story, with a “Next up” line for the one thing to do, and Spend the day and gifts under Together). Locked rungs show a hint of what is to come.",
           "From the second rung, each companion gives a **signature gift** that grows with every rung: more Qi, crafting or gathering speed, breakthrough chance, stone income, Renown, hunting strength… The label says exactly what it does.",
           "At the fifth rung she gives you her **keepsake**. Her gifts (her page › Together) hint at what she loves, and loved gifts get her own reply.",
+          "**Shared nights**: two women who are close (courting, or friends and sisters) may invite you to join them, once you have shared the first night with each and both love you enough. The invitation comes in Companions › Pulse. Her page › Story lists them: what each still needs, “ready, watch the Pulse”, and Replay for the ones you have lived; their paintings go to Scripture Tower › Gallery.",
         ],
       },
       {

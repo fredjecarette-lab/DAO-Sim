@@ -161,30 +161,11 @@ export const HuntingGrounds: React.FC<{
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [huntZone, highestOpen, hunt?.monsterId, m.kills]);
 
-  return (
-    <div className="space-y-4">
-      {/* ------------------------------------------------ your hunting setup: one line that opens it */}
-      <Panel padding="sm">
-        <button
-          type="button"
-          className="pressable flex w-full items-center gap-3 text-left"
-          onClick={() => setSetup(!setupOpen)}
-          aria-expanded={setupOpen}
-        >
-          <Seal glyph={STYLE_META[m.style].glyph} tone={STYLE_META[m.style].tone} size={30} />
-          <span className="min-w-0 flex-1">
-            <span className="flex items-baseline gap-2">
-              <span className="font-heading text-[15.5px] leading-snug text-ink">The Martial Path</span>
-              <span className="shrink-0 text-[11.5px] tabular-nums text-ink-3">Combat Lv {combatLevel(game)}</span>
-            </span>
-            <span className="block truncate text-[12px] font-semibold leading-snug text-ink-2">
-              {STYLE_SHORT[m.style]} · <span className={cx(totalFood === 0 && "text-vermilion")}>{foodLabel}</span> · {companionLabel}
-            </span>
-          </span>
-          <FoldToggle open={setupOpen} />
-        </button>
-        <SmoothCollapse open={Boolean(setupOpen)}>
-        {setupOpen && (
+  // Each part is built once per change of what it shows: folding one (the setup, a ground) leaves the others as they
+  // are instead of rebuilding the whole page in the same frame as the fold (owner, Dec 2026: folds felt janky).
+  const setupEl = useMemo(
+    () =>
+        setupOpen && (
           <div className="pt-3">
             <MartialSetup
               game={game}
@@ -256,23 +237,23 @@ export const HuntingGrounds: React.FC<{
             {/* The companion hunting beside you (one at most). */}
             <HuntCompanionBlock game={game} refHunt={refHunt} onPick={actions.setCompanion} />
           </div>
-        )}
-        </SmoothCollapse>
-        <CollectionLogRow game={game} className="mt-2.5" />
-        <TrailsRow game={game} className="mt-2" />
-      </Panel>
-
-      {/* ------------------------------------------------ the hunt in progress */}
-      {/* The running hunt, like gathering and crafting: starting one brings it into view (scrollToWork). */}
-      {hunt && (
+        ),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [setupOpen, game, prof, waiting, refHunt, actions, onOpenCooking]
+  );
+  const huntEl = useMemo(
+    () =>
+      hunt && (
         <div data-work-top="">
           <ActiveHunt game={game} prof={prof} heroPortrait={heroPortrait} onStop={actions.stopHunt} />
         </div>
-      )}
-
-      {/* ------------------------------------------------ zones */}
-      <ScrollHeader title="Hunting grounds" meta={`${highestOpen + 1}/${ZONES.length} open`} className="mb-0 mt-1" />
-      {ZONES.map((zone, zi) => {
+      ),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [hunt, game, prof, heroPortrait, actions]
+  );
+  const zonesEl = useMemo(
+    () =>
+      ZONES.map((zone, zi) => {
         const open = zoneUnlocked(game, zi);
         const lock = open ? null : zoneLockReason(game, zi);
         const writCost = open ? null : groundWritCost(game, zi);
@@ -355,7 +336,47 @@ export const HuntingGrounds: React.FC<{
             </SmoothCollapse>
           </Panel>
         );
-      })}
+      }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [game, prof, openZone, writArmed, huntZone, highestOpen, hunt?.monsterId, actions, onOpenSkill]
+  );
+
+  return (
+    <div className="space-y-4">
+      {/* ------------------------------------------------ your hunting setup: one line that opens it */}
+      <Panel padding="sm">
+        <button
+          type="button"
+          className="pressable flex w-full items-center gap-3 text-left"
+          onClick={() => setSetup(!setupOpen)}
+          aria-expanded={setupOpen}
+        >
+          <Seal glyph={STYLE_META[m.style].glyph} tone={STYLE_META[m.style].tone} size={30} />
+          <span className="min-w-0 flex-1">
+            <span className="flex items-baseline gap-2">
+              <span className="font-heading text-[15.5px] leading-snug text-ink">The Martial Path</span>
+              <span className="shrink-0 text-[11.5px] tabular-nums text-ink-3">Combat Lv {combatLevel(game)}</span>
+            </span>
+            <span className="block truncate text-[12px] font-semibold leading-snug text-ink-2">
+              {STYLE_SHORT[m.style]} · <span className={cx(totalFood === 0 && "text-vermilion")}>{foodLabel}</span> · {companionLabel}
+            </span>
+          </span>
+          <FoldToggle open={setupOpen} />
+        </button>
+        <SmoothCollapse open={Boolean(setupOpen)}>
+        {setupEl}
+        </SmoothCollapse>
+        <CollectionLogRow game={game} className="mt-2.5" />
+        <TrailsRow game={game} className="mt-2" />
+      </Panel>
+
+      {/* ------------------------------------------------ the hunt in progress */}
+      {/* The running hunt, like gathering and crafting: starting one brings it into view (scrollToWork). */}
+      {huntEl}
+
+      {/* ------------------------------------------------ zones */}
+      <ScrollHeader title="Hunting grounds" meta={`${highestOpen + 1}/${ZONES.length} open`} className="mb-0 mt-1" />
+      {zonesEl}
 
       <MonsterSheet
         game={game}

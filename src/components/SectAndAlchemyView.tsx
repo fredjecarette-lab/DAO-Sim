@@ -5,6 +5,7 @@ import { LifeSkillsView, type LifeSkillsViewProps } from "./skills/LifeSkillsVie
 import { SkillSeal, SkillXpStrip } from "./skills/skillUi";
 import { xpRate } from "../game/xpTracker";
 import { GarbButton } from "./skills/Outfits";
+import { WorkmateButton } from "./skills/Workmate";
 import { BUILDINGS } from "../data/gameData";
 import { getCompanionArrivalInfo } from "../data/companionsRoster";
 import { ProductionStation } from "./skills/ProductionStation";
@@ -727,6 +728,7 @@ const BuildingScreen: React.FC<
   const masterFit = masterComp && masterSlot ? getCompanionHallFit(masterComp, buildingId, masterSlot.mode, Math.max(1, game.buildings[buildingId] ?? 0)) : null;
 
   const craftHall = CRAFT_HALL[buildingId];
+  const stripSkill: IdleSkillId | undefined = craftHall?.skill ?? (buildingId === "herb_terrace" ? "farming" : undefined);
   const productionStation = (station: JobStation, part?: "top" | "body") => (
     <ProductionStation
       part={part ?? (craftHall?.station === station ? "body" : undefined)}
@@ -1007,21 +1009,21 @@ const BuildingScreen: React.FC<
         )}
       </BuildingHeader>
 
-      {craftHall && (
-        <>
-          <Panel padding="sm">
-            <div className="flex items-center gap-3">
-              <SkillSeal skill={craftHall.skill} size={32} />
-              <div className="min-w-0 flex-1">
-                <div className="truncate font-heading text-[15px] font-extrabold leading-tight text-ink">{SKILL_DEFS[craftHall.skill].name}</div>
-                <SkillXpStrip className="mt-0.5" compact xp={game.skillXp[craftHall.skill] ?? 0} rate={xpRate(game, craftHall.skill)} skill={craftHall.skill} />
-              </div>
-              <GarbButton game={game} skill={craftHall.skill} />
+      {/* The hall's craft: level, who works beside you, the garb (the Herb Terrace's farming too); then the station. */}
+      {stripSkill && (
+        <Panel padding="sm">
+          <div className="flex items-center gap-3">
+            <SkillSeal skill={stripSkill} size={32} />
+            <div className="min-w-0 flex-1">
+              <div className="truncate font-heading text-[15px] font-extrabold leading-tight text-ink">{SKILL_DEFS[stripSkill].name}</div>
+              <SkillXpStrip className="mt-0.5" compact xp={game.skillXp[stripSkill] ?? 0} rate={xpRate(game, stripSkill)} skill={stripSkill} />
             </div>
-          </Panel>
-          {productionStation(craftHall.station, "top")}
-        </>
+            <WorkmateButton game={game} skill={stripSkill} onPick={(id) => lifeActions.setWorkmate(stripSkill, id)} />
+            <GarbButton game={game} skill={stripSkill} />
+          </div>
+        </Panel>
       )}
+      {craftHall && productionStation(craftHall.station, "top")}
 
       <RibbonTabs
         label={`${BUILDING_SHORT_NAME[buildingId] ?? buildingId} sections`}

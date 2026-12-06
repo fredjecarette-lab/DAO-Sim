@@ -51,7 +51,7 @@ import {
   cx,
 } from "./ui";
 import { Portrait } from "./companions/shared";
-import { AboutNote, ClampText, CommissionsPanel, LaterFold, LockNote, NeedChip, SkillLink, SleekCraftRow, splitSoon } from "./sect/SectParts";
+import { AboutNote, ClampText, CommissionsPanel, LaterFold, LockNote, NeedChip, SkillLink, SleekCraftRow, recipeNeeds, splitSoon } from "./sect/SectParts";
 import { Tag } from "./world/parts";
 import { useSleek } from "../utils/uiStyle";
 
@@ -470,7 +470,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
           }
           desc={recipe.desc}
           lock={reason}
-          costs={<InputChips stones={recipe.costStones} stonesHave={stones} materials={recipe.materials} resources={resources} />}
+          needs={recipeNeeds({ stones: recipe.costStones, stonesHave: stones, materials: recipe.materials, resources })}
           action={
             reason ? undefined : (
               <Button variant="ghost" size="sm" className={cx("shrink-0", canCraft && "!text-vermilion")} disabled={!canCraft} data-tutorial={`forge-${recipe.id}`} onClick={() => onForgeItem(recipe.id)}>
@@ -629,11 +629,41 @@ const ToolRecipeList: React.FC<{
   onForge: (toolId: string) => void;
 }> = ({ tools, forgingLevel, stones, resources, toolsOwned, busy, onForge }) => {
   const { now, later } = splitSoon(tools, (t) => forgingLevel >= t.reqForging);
+  const sleek = useSleek();
   const row = (tool: (typeof TOOLS)[number]) => {
     const owned = toolsOwned.includes(tool.id);
     const skillOk = forgingLevel >= tool.reqForging;
     const matsOk = Object.entries(tool.materials).every(([k, amt]) => (resources[k as ResourceKey] ?? 0) >= (amt ?? 0));
     const canCraft = !owned && skillOk && matsOk && stones >= tool.stones && !busy;
+    if (sleek)
+      return (
+        <SleekCraftRow
+          key={tool.id}
+          dim={!skillOk}
+          icon={<ItemIcon kind="tool" itemKey={tool.id} size={44} />}
+          name={tool.name}
+          tags={
+            <>
+              <Tag tone="gold">{SKILL_DEFS[tool.skill].name}</Tag>
+              <Tag>+{Math.round(tool.speed * 100)}% speed</Tag>
+              {tool.doubleChance ? <Tag>+{Math.round(tool.doubleChance * 100)}% double</Tag> : null}
+              <Tag>Wield Lv.{tool.reqSkill}</Tag>
+            </>
+          }
+          batch={{ count: 1, all: false }}
+          lock={!skillOk && !owned ? `Forging Lv.${tool.reqForging}` : undefined}
+          needs={owned ? undefined : recipeNeeds({ stones: tool.stones, stonesHave: stones, materials: tool.materials, resources })}
+          action={
+            owned ? (
+              <Tag tone="jade">Owned</Tag>
+            ) : skillOk ? (
+              <Button variant="ghost" size="sm" className={cx("shrink-0", canCraft && "!text-vermilion")} disabled={!canCraft} onClick={() => onForge(tool.id)}>
+                {busy ? "Full" : "Forge"}
+              </Button>
+            ) : undefined
+          }
+        />
+      );
     return (
       <li key={tool.id} className="py-3 last:pb-0">
         <div className={cx("flex items-start gap-3", !skillOk && "opacity-70")}>
@@ -721,6 +751,7 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
     () => companions.find((c) => c.recruited)?.id ?? ""
   );
   const scribingProg = getIdleSkillProgress(skillXp.scribing ?? 0);
+  const sleek = useSleek();
   const recruited = companions.filter((c) => c.recruited);
 
   const { now, later } = splitSoon(
@@ -736,6 +767,66 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
     const count = scrolls[recipe.key] ?? 0;
     const reason = !houseOk ? `Workshop Lv.${recipe.minWorkshopLevel}` : !skillOk ? `Scribing Lv.${recipe.reqSkillLevel}` : null;
     const usable = recipe.kind !== "combat";
+    const failP = houseOk && skillOk ? failChance("scribe", scribingProg.level, recipe.reqSkillLevel, workshopBuildingLevel) : 0;
+    if (sleek)
+      return (
+        <SleekCraftRow
+          key={recipe.key}
+          dim={!(houseOk && skillOk)}
+          icon={<ItemIcon kind="scroll" itemKey={recipe.key} size={44} />}
+          name={recipe.name}
+          desc={recipe.desc}
+          tags={
+            <>
+              <Tag tone="violet">{SCROLL_KIND_LABEL[recipe.kind] ?? recipe.kind}</Tag>
+              {count > 0 && <Tag>Owned ×{formatNum(count)}</Tag>}
+              {failP > 0 && <Tag tone="vermilion">{Math.max(1, Math.round(failP * 100))}% smudge</Tag>}
+            </>
+          }
+          lock={reason ?? undefined}
+          needs={recipeNeeds({ stones: recipe.costStones, stonesHave: stones, materials: recipe.materials, resources })}
+          below={
+            <>
+              {recipe.kind === "companion" && recruited.length > 0 && count > 0 && (
+                <ChoicePicker
+                  className="mt-2"
+                  label={`Companion for ${recipe.name}`}
+                  value={targetCompanionId}
+                  onChange={setTargetCompanionId}
+                  options={recruited.map((c) => ({
+                    value: c.id,
+                    label: `For ${c.name}`,
+                    sub: `Lv.${c.level}`,
+                    icon: <Portrait c={c} round className="h-8 w-8 border border-ink-2/30" />,
+                  }))}
+                />
+              )}
+            </>
+          }
+          extra={
+            <>
+              {usable && count > 0 && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="shrink-0 !text-jade"
+                  disabled={recipe.kind === "companion" && recruited.length === 0}
+                  onClick={() => onUseUtilityScroll(recipe.key, recipe.kind === "companion" ? targetCompanionId || recruited[0]?.id : undefined)}
+                >
+                  Use
+                </Button>
+              )}
+            </>
+          }
+          action={
+            reason ? undefined : (
+              <Button variant="ghost" size="sm" className={cx("shrink-0", canCraft && "!text-vermilion")} disabled={!canCraft} onClick={() => onScribeScroll(recipe.key)}>
+                {busy ? "Full" : "Scribe"}
+              </Button>
+            )
+          }
+        />
+      );
     return (
       <li key={recipe.key} className="py-3 last:pb-0">
         <div className={cx("flex items-start gap-3", !(houseOk && skillOk) && "opacity-70")}>

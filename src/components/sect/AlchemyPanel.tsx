@@ -10,7 +10,9 @@ import type { CropKey, PillKey, ResourceKey } from "../../types/game";
 import { RESOURCES } from "../../data/craftingData";
 import { CROP_ORDER } from "../../data/skills/farming";
 import { Button, ItemIcon, Panel, ScrollHeader, Sheet, Stagger, cx } from "../ui";
-import { AboutNote, CommissionsPanel, LaterFold, LockNote, NeedChip, SkillLink, SubHeading, splitSoon } from "./SectParts";
+import { AboutNote, CommissionsPanel, LaterFold, LockNote, NeedChip, SkillLink, SleekCraftRow, SubHeading, recipeNeeds, splitSoon } from "./SectParts";
+import { Tag } from "../world/parts";
+import { useSleek } from "../../utils/uiStyle";
 
 /** Where each pill is needed (progression loop), shown in the pill's detail sheet. */
 const PILL_USES: Partial<Record<PillKey, string>> = {
@@ -69,6 +71,7 @@ export const AlchemyPanel: React.FC<AlchemyPanelProps> = ({
   // The formulas you can brew and the next two stay in view; the rest fold under "Opens later".
   const { now, later } = splitSoon(PILLS, (p) => skillLevel >= p.reqSkillLevel);
   const seen = useSeenLevel("alchemy", skillLevel);
+  const sleek = useSleek();
 
   const row = (pill: (typeof PILLS)[number]) => {
     const owned = pills[pill.key] ?? 0;
@@ -77,6 +80,53 @@ export const AlchemyPanel: React.FC<AlchemyPanelProps> = ({
     const mats = Object.entries(pill.materials ?? {}) as [ResourceKey, number][];
     const hasHerbs = recipe.every(([k, n]) => (herbs[k] ?? 0) >= n) && mats.every(([k, n]) => (resources[k] ?? 0) >= n);
     const canBrew = unlocked && !busy && hasHerbs;
+    if (sleek) {
+      const failP = unlocked && !tutorialActive ? failChance("alchemy", skillLevel, pill.reqSkillLevel, alchemyLevel) : 0;
+      return (
+        <SleekCraftRow
+          key={pill.key}
+          dim={!unlocked}
+          onOpen={() => setDetail(pill.key)}
+          icon={<ItemIcon kind="pill" itemKey={pill.key} size={44} />}
+          name={
+            <>
+              {pill.name}
+              {isNewSince(pill.reqSkillLevel, seen, skillLevel) && <NewTag />}
+            </>
+          }
+          tags={
+            <>
+              {owned > 0 && <Tag>Owned ×{formatNum(owned)}</Tag>}
+              <Tag tone="gold">+{pill.xp} XP</Tag>
+              {failP > 0 && <Tag tone="vermilion">{Math.max(1, Math.round(failP * 100))}% spoil</Tag>}
+            </>
+          }
+          lock={unlocked ? undefined : `Alchemy Lv.${pill.reqSkillLevel}`}
+          needs={recipeNeeds({ herbs: pill.recipe, herbStore: herbs, materials: pill.materials, resources })}
+          extra={
+            pill.key !== "lotusIncense" && owned > 0 ? (
+              <Button variant="ghost" size="sm" className="shrink-0 !text-jade" onClick={() => onConsumePill(pill.key)}>
+                Use
+              </Button>
+            ) : undefined
+          }
+          action={
+            unlocked ? (
+              <Button
+                variant="ghost"
+                size="sm"
+                className={cx("shrink-0", canBrew && "!text-vermilion")}
+                disabled={!canBrew}
+                data-tutorial={`brew-${pill.key}`}
+                onClick={() => onBrewPill(pill.key)}
+              >
+                {busy ? "Full" : "Brew"}
+              </Button>
+            ) : undefined
+          }
+        />
+      );
+    }
     return (
       <li key={pill.key} className="py-3 last:pb-0">
         <button

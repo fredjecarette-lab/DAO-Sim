@@ -1,0 +1,29 @@
+/* Spirit pets in the scenes (SpiritPetFigure). Transform-only motion: a slow breath and, now and then,
+   a little hop; the picture itself sits on a still layer inside. */
+.sp-pet-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: -3px;
+  height: 7px;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(10, 8, 8, 0.45), rgba(10, 8, 8, 0));
+}
+.sp-pet-live {
+  transform-origin: 50% 100%;
+  animation: spPet 7s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes spPet {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1); }
+  20% { transform: translate3d(0, 0, 0) scale(1.015, 0.985); }
+  40% { transform: translate3d(0, 0, 0) scale(1, 1.02); }
+  60% { transform: translate3d(0, 0, 0) scale(1, 1); }
+  66% { transform: translate3d(0, 0, 0) scale(1.05, 0.93); }
+  72% { transform: translate3d(0, -7px, 0) scale(0.98, 1.04); }
+  78% { transform: translate3d(0, 0, 0) scale(1.04, 0.95); }
+  84% { transform: translate3d(0, 0, 0) scale(1, 1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sp-pet-live { animation: none; }
+}

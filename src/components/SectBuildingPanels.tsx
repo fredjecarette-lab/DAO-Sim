@@ -774,7 +774,9 @@ export const BuildingHeader: React.FC<{
   compact?: boolean;
   /** Optional strip under the art (Hall Master row). */
   children?: React.ReactNode;
-}> = ({ buildingId, level, imageSrc, imagePos, imageFilter, stageLabel, onBack, compact, children }) => {
+  /** Drawn over the art (a spirit pet sitting on the banner). */
+  overlay?: React.ReactNode;
+}> = ({ buildingId, level, imageSrc, imagePos, imageFilter, stageLabel, onBack, compact, children, overlay }) => {
   const def = BUILDINGS.find((b) => b.id === buildingId);
   const name = BUILDING_SHORT_NAME[buildingId] ?? def?.name ?? buildingId;
   const usable = level > 0 || BUILDING_WORKS_UNBUILT.has(buildingId);
@@ -797,6 +799,7 @@ export const BuildingHeader: React.FC<{
           fallback
         )}
         <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(28,20,14,0.92)_0%,rgba(28,20,14,0.45)_60%,rgba(28,20,14,0.12)_100%)]" />
+        {overlay}
         {stageLabel && !compact && (
           <span className="absolute right-2.5 top-2.5 max-w-[50%] truncate rounded-full bg-[#16171c]/75 px-2.5 py-1 text-[11px] font-semibold text-gold-2 shadow-[0_0_0_1px_rgba(217,180,101,0.45)]">
             {stageLabel}

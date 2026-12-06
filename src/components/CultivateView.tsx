@@ -22,6 +22,7 @@ import { SeclusionSheet } from "./cultivation/SeclusionSheet";
 import { formatQi, formatRate } from "./cultivation/format";
 import { layerKey, layerLabel, layerProgress } from "../data/cultivation/layers";
 import { getMeditationSpot } from "../data/skills/inner";
+import { SpiritPetFigure } from "./skills/SpiritPetFigure";
 import { spotDensity, spotElementLabel } from "../data/cultivation/spots";
 import { CULTIVATION_TUNING } from "../data/cultivation/tuning";
 import { absorbInfo, inSeclusion } from "../game/cultivationEngine";
@@ -415,6 +416,8 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                   <div className="ink-mountains h-full w-full opacity-30" />
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#16171c]/90 via-[#16171c]/25 to-transparent" />
+                {/* Your Lotus Toad, if you have it, keeps the cave company */}
+                <SpiritPetFigure game={gameState} skill="meditation" size={50} style={{ right: 16, bottom: 12 }} />
                 <div className="absolute inset-x-3.5 bottom-3">
                   <p className="text-[11px] font-semibold uppercase leading-snug tracking-[0.1em] text-gold-2">
                     Method · {activeTech.name}

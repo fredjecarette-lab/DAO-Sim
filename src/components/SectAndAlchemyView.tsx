@@ -13,6 +13,7 @@ import type { LifeSkillActions } from "../hooks/useLifeSkillActions";
 import type { IdleSkillId } from "../types/game";
 import { SKILL_DEFS } from "../data/skills/skillDefs";
 import { RitesPage } from "./skills/InnerArtsPages";
+import { SpiritPetFigure } from "./skills/SpiritPetFigure";
 import { GardenMandatePanel } from "./sect/GardenMandatePanel";
 import { levelForXp } from "../data/skills/xp";
 import {
@@ -768,6 +769,7 @@ const BuildingScreen: React.FC<
         return (
           <div className="space-y-4">
           <VisualSpiritGarden
+            game={game}
             section={tab === "seeds" ? "seeds" : "plots"}
             herbTerraceLevel={buildings.herb_terrace ?? 0}
             farmingLevel={levelForXp(game.skillXp.farming ?? 0)}
@@ -972,6 +974,12 @@ const BuildingScreen: React.FC<
         // Halls with a station keep the slim header whether or not work runs (it used to shrink and grow with the
         // job card at the same moment: two jumps at once, playtest).
         compact={working || Boolean(craftHall) || Boolean(station)}
+        // At the Shrine, your Incense Fox (if you have it) sits by the smoke.
+        overlay={
+          buildingId === "grand_gate" && (tab === "offer" || tab === "blessings") ? (
+            <SpiritPetFigure game={game} skill="rites" size={42} style={{ right: 14, bottom: 28 }} />
+          ) : undefined
+        }
       >
         {(masterComp || recruited.length > 0) && (
           <button

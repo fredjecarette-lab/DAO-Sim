@@ -3,6 +3,7 @@ import { SmoothCollapse } from "../ui/SmoothCollapse";
 import type { Companion, SectPulseEvent } from "../../types/game";
 import { Button, FoldToggle, InkIcon, Panel, Seal } from "../ui";
 import { Portrait, PortraitPair } from "./shared";
+import { useSleek } from "../../utils/uiStyle";
 
 interface InnerCourtPanelProps {
   ladiesCount: number;
@@ -38,6 +39,7 @@ export const InnerCourtPanel: React.FC<InnerCourtPanelProps> = ({
   household,
   children,
 }) => {
+  const sleek = useSleek();
   const [open, setOpenRaw] = useState(() => {
     try {
       return localStorage.getItem(OPEN_KEY) === "1";
@@ -99,7 +101,7 @@ export const InnerCourtPanel: React.FC<InnerCourtPanelProps> = ({
       <div className="min-w-0 flex-1">
         {favorite ? (
           <>
-            <div className="text-[11px] font-bold uppercase tracking-[0.1em] text-gold">Crowned Favourite</div>
+            <div className="co-label text-[11px] font-bold uppercase tracking-[0.1em] text-gold">Crowned Favourite</div>
             <div className="truncate font-heading text-[15px] font-bold text-ink">{favorite.name}</div>
             <div className="text-[11.5px] font-semibold leading-snug tabular-nums text-jade">
               +16% Qi · +85 Power · +0.8 Stones/s
@@ -115,7 +117,7 @@ export const InnerCourtPanel: React.FC<InnerCourtPanelProps> = ({
         )}
       </div>
       {favorite && (
-        <Button variant="gold" size="sm" onClick={() => onOpenChat(favorite.id)}>
+        <Button variant={sleek ? "ghost" : "gold"} size="sm" className={sleek ? "!text-gold" : undefined} onClick={() => onOpenChat(favorite.id)}>
           Visit
         </Button>
       )}
@@ -123,7 +125,7 @@ export const InnerCourtPanel: React.FC<InnerCourtPanelProps> = ({
 
     {unread.length > 0 && (
       <div className="mt-3 border-t border-[color:var(--hairline)] pt-2.5">
-        <div className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-vermilion">
+        <div className="co-label mb-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-vermilion">
           Seeking you · {unread.length}
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -151,7 +153,7 @@ export const InnerCourtPanel: React.FC<InnerCourtPanelProps> = ({
       >
         <PortraitPair a={compMap.get(latestEvent.actorId)} b={compMap.get(latestEvent.targetId)} className="h-8 w-8" />
         <span className="min-w-0 flex-1">
-          <span className="block text-[11px] font-bold uppercase tracking-[0.1em] text-[#593b8b]">
+          <span className="co-label block text-[11px] font-bold uppercase tracking-[0.1em] text-[#593b8b]">
             Overheard · Day {latestEvent.day}
           </span>
           <span className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">{latestEvent.title}</span>

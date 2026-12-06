@@ -16,6 +16,7 @@ import type { TailoredGiftKey } from "../../data/gameData";
 import { COMPANION_GIFT_CATALOG } from "../../data/gameData";
 import { DaoImg } from "../DaoImg";
 import { ItemIcon, cx } from "../ui";
+import "../../styles/sleek-companions.css";
 
 /* ------------------------------------------------------------------ helpers */
 
@@ -174,7 +175,7 @@ export const InfoRow: React.FC<{ label: string; tone?: string; children: React.R
   children,
 }) => (
   <div className="py-2 text-[12.5px] leading-relaxed text-ink-2">
-    <div className={cx("mb-0.5 text-[11px] font-bold uppercase tracking-[0.08em]", tone)}>{label}</div>
+    <div className={cx("co-label mb-0.5 text-[11px] font-bold uppercase tracking-[0.08em]", tone)}>{label}</div>
     {children}
   </div>
 );
@@ -306,7 +307,7 @@ export const PulseEventView: React.FC<{
         <>
           {scene}
           <div className="mt-3 space-y-1.5">
-            <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-vermilion">Step in</p>
+            <p className="co-label text-[11px] font-bold uppercase tracking-[0.1em] text-vermilion">Step in</p>
             {ev.choices.map((ch, i) => {
               const gain = showChoiceEffects ? pulseGain(ch) : "";
               return (
@@ -375,5 +376,33 @@ export const GiftTile: React.FC<{
         {loved ? "Loved" : liked ? "Liked" : count > 0 ? "Gift" : "None"}
       </span>
     </button>
+  );
+};
+
+/**
+ * Sleek: a passage folded to a few lines; a tap opens it in full and another folds it again ("text there when you
+ * want to read it"). Classic callers keep their own paragraph.
+ */
+export const TapClamp: React.FC<{ lines?: 1 | 2 | 3; className?: string; children: React.ReactNode }> = ({
+  lines = 2,
+  className,
+  children,
+}) => {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <div
+      role="button"
+      tabIndex={0}
+      aria-expanded={open}
+      onClick={() => setOpen((o) => !o)}
+      onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), setOpen((o) => !o))}
+      className={cx(
+        "cursor-pointer",
+        !open && (lines === 1 ? "line-clamp-1" : lines === 2 ? "line-clamp-2" : "line-clamp-3"),
+        className
+      )}
+    >
+      {children}
+    </div>
   );
 };

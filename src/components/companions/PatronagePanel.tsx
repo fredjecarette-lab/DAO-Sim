@@ -7,11 +7,14 @@ import { PATRONAGE_RULES, canSponsor, nextPatronageCost, patronageTier, ventureF
 import { Prose } from "../journal/FateLedger";
 import { Button, Panel, ScrollHeader, cx } from "../ui";
 import { WeddingFrame } from "./WeddingPages";
+import { TapClamp } from "./shared";
+import { useSleek } from "../../utils/uiStyle";
 
 const fmt = (v: number) => (v >= 1e6 ? `${(v / 1e6).toFixed(1)}M` : `${Math.round(v / 1000)}K`);
 
 export const PatronagePanel: React.FC<{ c: Companion; game: GameState; onFund: (id: string) => void }> = ({ c, game, onFund }) => {
   const [scene, setScene] = useState<number | null>(null);
+  const sleek = useSleek();
   const v = ventureFor(c.id);
   if (!v) return null;
   const tier = patronageTier(game, c.id);
@@ -25,7 +28,13 @@ export const PatronagePanel: React.FC<{ c: Companion; game: GameState; onFund: (
     <Panel>
       <ScrollHeader title={`${c.gender === "male" ? "His" : "Her"} venture`} meta={`${tier}/3 funded`} />
       <div className="font-heading text-[16px] leading-snug text-ink">{v.name}</div>
-      <Prose text={v.pitch} className="mt-1" />
+      {sleek ? (
+        <TapClamp lines={2} className="mt-1">
+          <Prose text={v.pitch} />
+        </TapClamp>
+      ) : (
+        <Prose text={v.pitch} className="mt-1" />
+      )}
       <ol className="mt-2.5 space-y-1.5">
         {v.tiers.map((t, i) => {
           const done = i < tier;
@@ -58,7 +67,14 @@ export const PatronagePanel: React.FC<{ c: Companion; game: GameState; onFund: (
       </ol>
       {cost !== null && (
         <>
-          <Button variant="gold" block fx="shimmer" className="mt-3" disabled={!eligible || game.stones < cost} onClick={fund}>
+          <Button
+            variant={sleek ? "ghost" : "gold"}
+            block
+            fx={sleek ? undefined : "shimmer"}
+            className={cx("mt-3", sleek && "!text-gold")}
+            disabled={!eligible || game.stones < cost}
+            onClick={fund}
+          >
             Fund {v.tiers[tier].title} · {fmt(cost)}◆
           </Button>
           {!eligible && (

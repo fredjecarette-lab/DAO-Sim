@@ -8,6 +8,18 @@ import { getDynamicCompanionOverviewArt } from "../../data/companionIllustration
 import { Button, Panel, cx } from "../ui";
 import { Portrait, StatChip } from "./shared";
 import { idleThought, nextAuthoredTalk } from "../../data/guidedDialogue";
+import { Tag } from "../world/parts";
+import { useSleek } from "../../utils/uiStyle";
+
+/** Sleek: the status as a two-word pill (companionStatus' sentence stays the accessible label). */
+export function shortStatus(status: string): string {
+  if (status.startsWith("Strained")) return "Strained";
+  if (status.startsWith("New messages")) return "New messages";
+  if (status.startsWith("New conversation")) return "New talk";
+  if (status.startsWith("New heart")) return "Heart event";
+  if (status.startsWith("Waiting at your gate")) return "At your gate";
+  return status;
+}
 
 export interface CompanionCardProps {
   c: Companion;
@@ -67,6 +79,67 @@ export const CompanionCard: React.FC<CompanionCardProps> = ({
   const status = companionStatus(c, gameState, { unread, milestoneReady, canTalk, arrived });
   // On quiet days the card shows what she is privately thinking instead.
   const thought = status ? null : idleThought(c, gameState);
+  const sleek = useSleek();
+
+  if (sleek) {
+    const inCircle = (gameState.innerCircle ?? []).includes(c.id);
+    return (
+      <Panel as="article" className={cx("!p-3", isActiveChat && "ring-2 ring-vermilion/55")}>
+        <div className="flex items-center gap-3">
+          <button type="button" onClick={onOpen} data-tutorial={`companion-open-${c.id}`} className="pressable flex min-w-0 flex-1 items-center gap-3 text-left" aria-label={`${c.name}: profile`}>
+            <span className="relative shrink-0">
+              <Portrait c={c} src={art.portraitUrl} alt={`${c.name} (${art.moodLabel})`} className="h-[64px] w-[50px] bg-paper-4" />
+              {unread && <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-vermilion" aria-label="New message" />}
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="flex items-center gap-1.5">
+                <span className="min-w-0 truncate text-[15px] font-semibold leading-tight text-ink">{c.name}</span>
+                {inCircle && <Heart className="h-3.5 w-3.5 shrink-0 fill-current text-jade" aria-label="Inner Circle" role="img" />}
+                {isFavorite && <Crown className="h-3.5 w-3.5 shrink-0 text-[#8a6418]" aria-label="Crowned Favourite" role="img" />}
+              </span>
+              <span className="mt-0.5 block truncate text-[12px] text-ink-3">{c.title}</span>
+              <span className="mt-1.5 flex flex-wrap items-center gap-1">
+                <Tag tone="vermilion">
+                  <Heart className="h-3 w-3 fill-current" aria-hidden="true" />
+                  {court.hearts}/10
+                </Tag>
+                {status ? (
+                  <Tag tone={c.strained ? "vermilion" : "jade"}>
+                    <span aria-hidden="true" className={cx("h-1.5 w-1.5 rounded-full", c.strained ? "bg-vermilion" : "bg-jade")} />
+                    <span title={status}>{shortStatus(status)}</span>
+                  </Tag>
+                ) : (
+                  <Tag>{court.dispositionStage}</Tag>
+                )}
+                {showStats && <Tag>Lv.{c.level}</Tag>}
+              </span>
+            </span>
+          </button>
+          {canTalk ? (
+            <Button variant="ghost" size="sm" className="shrink-0 !text-vermilion" data-tutorial={`companion-talk-${c.id}`} onClick={onTalk}>
+              {c.staysInDomain ? "Visit" : "Talk"}
+            </Button>
+          ) : arrived && hasQuest ? (
+            <Button variant="ghost" size="sm" className="shrink-0 !text-vermilion" onClick={onOpen}>
+              Greet
+            </Button>
+          ) : (
+            <span className="flex shrink-0 items-center gap-1 text-[11.5px] text-ink-3">
+              <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+              {c.staysInDomain ? "Domain" : !arrived ? "Not here" : "Locked"}
+            </span>
+          )}
+        </div>
+        {showStats && (
+          <div className="mt-2 flex flex-wrap gap-1 pl-[62px]">
+            <StatChip label={c.gender === "male" ? "Bond" : "Aff"} value={c.affection} tone="vermilion" />
+            <StatChip label="Trust" value={c.trust} tone="jade" />
+            <StatChip label="Awe" value={c.awe} tone="gold" />
+          </div>
+        )}
+      </Panel>
+    );
+  }
 
   return (
     <Panel as="article" className={cx(isActiveChat && "ring-2 ring-vermilion/55")}>

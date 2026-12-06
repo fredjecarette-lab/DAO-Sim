@@ -4,7 +4,8 @@
 import React, { useState } from "react";
 import type { Companion, GameState } from "../../types/game";
 import { Button, Panel, ScrollHeader } from "../ui";
-import { ReqChip } from "./shared";
+import { ReqChip, TapClamp } from "./shared";
+import { useSleek } from "../../utils/uiStyle";
 import { sceneText } from "../ui/SceneText";
 import { WeddingPages, type WeddingPage } from "./WeddingPages";
 import { artFor } from "../../data/artRegistry";
@@ -76,6 +77,7 @@ export const DreamPanel: React.FC<{
   atCourt?: boolean;
 }> = ({ game, c, now, onTell, onAdvance }) => {
   const [pages, setPages] = useState<{ list: WeddingPage[]; done: string } | null>(null);
+  const sleek = useSleek();
   const d = getDream(c.id);
   if (!d || c.gender !== "female") return null;
   const p = dreamProgress(game, c.id);
@@ -135,14 +137,22 @@ export const DreamPanel: React.FC<{
   return (
     <Panel animate>
       <ScrollHeader title={d.title} meta={`${i}/5`} />
-      <p className="text-[12.5px] leading-relaxed text-ink-2">{personalize(d.goal)}</p>
+      {sleek ? (
+        <TapClamp lines={2} className="text-[12.5px] leading-relaxed text-ink-3">{personalize(d.goal)}</TapClamp>
+      ) : (
+        <p className="text-[12.5px] leading-relaxed text-ink-2">{personalize(d.goal)}</p>
+      )}
       <ol className="mt-2.5 flex gap-1">
         {d.steps.map((s, k) => (
           <li key={k} className={`h-1.5 flex-1 rounded-full ${k < i ? "bg-gold" : k === i ? "bg-gold/40" : "bg-[color:var(--hairline)]"}`} title={s.title} />
         ))}
       </ol>
       <h4 className="mt-3 font-heading text-[15px] font-bold text-ink">{step.title}</h4>
-      <p className="mt-1 text-[13px] leading-relaxed text-ink-2">{sceneText(personalize(step.ask), "text-ink-3")}</p>
+      {sleek ? (
+        <TapClamp lines={2} className="mt-1 text-[13px] leading-relaxed text-ink-2">{sceneText(personalize(step.ask), "text-ink-3")}</TapClamp>
+      ) : (
+        <p className="mt-1 text-[13px] leading-relaxed text-ink-2">{sceneText(personalize(step.ask), "text-ink-3")}</p>
+      )}
       {need && (
         <div className="mt-2 flex flex-wrap gap-1.5">
           {need.parts.map((x) => (
@@ -152,11 +162,11 @@ export const DreamPanel: React.FC<{
         </div>
       )}
       <Button
-        variant="gold"
-        fx={need?.ok ? "shimmer" : undefined}
+        variant={sleek ? "ghost" : "gold"}
+        fx={need?.ok && !sleek ? "shimmer" : undefined}
         block
         size="sm"
-        className="mt-3"
+        className={sleek ? "mt-3 !text-gold" : "mt-3"}
         disabled={!need?.ok}
         onClick={() => {
           onAdvance(c.id);

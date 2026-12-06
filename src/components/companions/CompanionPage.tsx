@@ -2,6 +2,8 @@ import { gearFightStats } from "../../game/martialEngine";
 import { levelForTier } from "../../game/combatMath";
 import { RARITY_STYLE } from "../../data/craftingData";
 import React, { useEffect, useRef, useState } from "react";
+import { useSleek } from "../../utils/uiStyle";
+import { Tag } from "../world/parts";
 import { formatNum } from "../../utils/formatNum";
 import { emitStatBurst, noteIncomingReward, useAnimatedNumber, type StatBurstKey } from "../RewardFlyOverlay";
 import { sceneText } from "../ui/SceneText";
@@ -88,8 +90,7 @@ import {
   getMilestoneGaps,
   giftCount,
   herbReqsMet,
-  isMilestoneMet,
-} from "./shared";
+  isMilestoneMet, TapClamp } from "./shared";
 
 export type CompanionPageTab = "stats" | "gifts" | "quests" | "gear" | "history";
 
@@ -151,6 +152,7 @@ const SLOT_ICON: Partial<Record<EquipSlot, "weapon" | "robe" | "treasure">> = { 
 export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
   const { c, gameState, alignment, compMap, realmStatus, stones, herbs, playerPower, qiPillCount, incenseCount } = p;
   const [gearSlot, setGearSlot] = useState<EquipSlot | null>(null);
+  const sleek = useSleek();
   // What a gift, a pastime, incense or training just gave (playtest: there was no way of knowing): the gain
   // rises from what you tapped ("+3 ♥ Affection") while motes of its colour stream into her stat well, which
   // pops and counts up as they land (RewardFlyOverlay). It replaced a chip that sat over her stats.
@@ -406,7 +408,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
             ) : (
               <p className="text-[12.5px] text-ink-3">No standout hall</p>
             )}
-            <p className="mt-2 text-[11px] leading-snug text-ink-3">S +55% · A +25% as Hall Master</p>
+            {!sleek && <p className="mt-2 text-[11px] leading-snug text-ink-3">S +55% · A +25% as Hall Master</p>}
           </Panel>
         );
       })()}
@@ -443,13 +445,27 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
 
       <Panel>
         <ScrollHeader title={`Affinity Rank ${court.confidantRoman}`} meta={court.arcanaTitle} />
-        <p className="text-[12.5px] leading-relaxed text-ink-2">
-          <strong className="text-ink">
-            {court.archetypeLabel}: {court.dispositionStage}.
-          </strong>{" "}
-          {court.dispositionDesc}
-        </p>
-        <p className="mt-1.5 text-[12px] font-medium text-jade">{court.pacingHint}</p>
+        {sleek ? (
+          <>
+            <div className="flex flex-wrap gap-1.5">
+              <Tag>{court.dispositionStage}</Tag>
+              <Tag tone="jade">{court.pacingHint}</Tag>
+            </div>
+            <TapClamp lines={2} className="mt-2 text-[12.5px] leading-relaxed text-ink-3">
+              {court.dispositionDesc}
+            </TapClamp>
+          </>
+        ) : (
+          <>
+            <p className="text-[12.5px] leading-relaxed text-ink-2">
+              <strong className="text-ink">
+                {court.archetypeLabel}: {court.dispositionStage}.
+              </strong>{" "}
+              {court.dispositionDesc}
+            </p>
+            <p className="mt-1.5 text-[12px] font-medium text-jade">{court.pacingHint}</p>
+          </>
+        )}
         <Collapse
           className="mt-1.5 border-t border-[color:var(--hairline)]"
           title={<span className="text-[13px]">Rank perks</span>}
@@ -658,15 +674,27 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
             <ReqChip key={r.label} {...r} />
           ))}
         </div>
-        {workshop && (
-          <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
-            Also posted in the {workshop}
-          </p>
+        {sleek ? (
+          <div className="mt-2 flex flex-wrap gap-1">
+            <Tag tone="jade">+{step.rewardInsight} Insight</Tag>
+            <Tag tone="jade">+{formatNum(step.rewardStones)} Stones</Tag>
+            <Tag tone="vermilion">+{step.affGain} {affShort}</Tag>
+            <Tag tone="jade">+{step.trustGain} Trust</Tag>
+            {workshop && <Tag>Also in the {workshop}</Tag>}
+          </div>
+        ) : (
+          <>
+            {workshop && (
+              <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
+                Also posted in the {workshop}
+              </p>
+            )}
+            <p className="mt-2 text-[11.5px] font-medium tabular-nums text-jade">
+              Reward: +{step.rewardInsight} Insight · +{step.rewardStones} Stones · +{step.affGain} {affShort} · +
+              {step.trustGain} Trust
+            </p>
+          </>
         )}
-        <p className="mt-2 text-[11.5px] font-medium tabular-nums text-jade">
-          Reward: +{step.rewardInsight} Insight · +{step.rewardStones} Stones · +{step.affGain} {affShort} · +
-          {step.trustGain} Trust
-        </p>
         <Button fx={canComplete ? "shimmer" : undefined}
           variant={canComplete ? "gold" : "ghost"}
           size="md"
@@ -856,16 +884,26 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
       <p className="mt-1 text-[11px] tabular-nums text-ink-3">
         {`${formatNum(Math.max(0, xpTo - xpNow))} hunting XP to Lv.${c.level + 1}`}
       </p>
-      <ul className="mt-2 space-y-1 text-[12px] leading-snug text-ink-2">
+      {!sleek && <ul className="mt-2 space-y-1 text-[12px] leading-snug text-ink-2">
         <li><b className="text-ink">Hunt</b> in your party: XP per kill</li>
         <li><b className="text-ink">Train</b> (Together): 1 level a day{trainedToday ? " · done today" : ""}</li>
         <li><b className="text-ink">Expeditions</b>: 1 level on return</li>
         <li><b className="text-ink">Martial Arena</b>: 1 to 3 levels for pills and materials</li>
         <li><b className="text-ink">Companion Manual</b> (Talisman Workshop): 1 level each{manuals ? ` · ${manuals} owned` : ""}</li>
-      </ul>
-      <p className="mt-2 border-t border-[color:var(--hairline)] pt-2 text-[11px] leading-snug text-ink-3">
-        Per level: +28 Power · +14% Hall Master bonus (to Lv.21) · faster overseeing (to Lv.25)
-      </p>
+      </ul>}
+      {sleek ? (
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          <Tag>Hunt</Tag>
+          <Tag tone={trainedToday ? "jade" : "ink"}>Train{trainedToday ? " ✓" : ""}</Tag>
+          <Tag>Expeditions</Tag>
+          <Tag>Arena</Tag>
+          <Tag>Manual{manuals ? ` ×${manuals}` : ""}</Tag>
+        </div>
+      ) : (
+        <p className="mt-2 border-t border-[color:var(--hairline)] pt-2 text-[11px] leading-snug text-ink-3">
+          Per level: +28 Power · +14% Hall Master bonus (to Lv.21) · faster overseeing (to Lv.25)
+        </p>
+      )}
     </Panel>
   );
   const gearTab = (
@@ -1182,12 +1220,21 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
               <ProgressBar value={court.hearts / 10} tone="vermilion" size="sm" label={`${court.hearts} of 10 hearts`} />
               <span className="shrink-0 text-[11.5px] font-bold tabular-nums text-vermilion">{court.hearts}/10</span>
             </div>
+            {sleek ? (
+              <div className="mt-1.5 flex flex-wrap gap-1">
+                <Tag>{court.dispositionStage}</Tag>
+                {readiness.rawHearts > readiness.hearts && (
+                  <Tag tone="gold">Tale {["I", "II", "III", "IV", "V"][Math.min(4, readiness.questStage)]}</Tag>
+                )}
+              </div>
+            ) : (
             <p className="mt-1 line-clamp-2 text-[11.5px] leading-snug text-ink-2">
               {court.archetypeLabel}: <span className="font-semibold text-ink">{court.dispositionStage}</span>
             </p>
+            )}
             {/* Hearts wait on her tale (3 before it, 5/7/8 after each chapter, 10 once told): say so when that is
                 what holds them back, or 95 Affection beside 3/10 hearts reads as a contradiction (playtest). */}
-            {readiness.rawHearts > readiness.hearts && (
+            {!sleek && readiness.rawHearts > readiness.hearts && (
               <p className="mt-0.5 text-[11px] leading-snug text-ink-3">
                 {c.gender === "male" ? "His" : "Her"} tale holds the next {readiness.rawHearts - readiness.hearts === 1 ? "heart" : "hearts"} · Tale {["I", "II", "III", "IV", "V"][Math.min(4, readiness.questStage)]}
               </p>
@@ -1237,15 +1284,21 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
       </Panel>
 
       {nextWithHer && (
-        <Panel animate className="border-l-4 border-gold">
+        <Panel animate className={cx(!sleek && "border-l-4 border-gold")}>
           <div className="flex items-center gap-3">
             <div className="min-w-0 flex-1">
-              <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-gold">Next up</p>
+              <p className={cx("text-gold", sleek ? "text-[11.5px] font-semibold" : "text-[10.5px] font-bold uppercase tracking-[0.1em]")}>Next up</p>
               <p className="mt-0.5 text-[13px] font-semibold leading-snug text-ink">{nextWithHer.text}</p>
             </div>
-            <Button variant="gold" size="sm" className="shrink-0" fx="shimmer" onClick={nextWithHer.act}>
-              {nextWithHer.cta}
-            </Button>
+            {sleek ? (
+              <Button variant="ghost" size="sm" className="shrink-0 !text-gold" onClick={nextWithHer.act}>
+                {nextWithHer.cta}
+              </Button>
+            ) : (
+              <Button variant="gold" size="sm" className="shrink-0" fx="shimmer" onClick={nextWithHer.act}>
+                {nextWithHer.cta}
+              </Button>
+            )}
           </div>
         </Panel>
       )}

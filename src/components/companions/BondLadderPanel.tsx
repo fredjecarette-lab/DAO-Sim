@@ -79,7 +79,7 @@ export const BondLadderPanel: React.FC<{
       {/* A scene past the five rungs (a crowning): its own row. */}
       {next && !milestones.slice(0, 5).some((m) => m.id === next.id) && (
         <div className="mt-3 rounded-md bg-paper-4 p-3">
-          <div className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-vermilion">Next</div>
+          <div className="co-label text-[10.5px] font-bold uppercase tracking-[0.1em] text-vermilion">Next</div>
           <div className="mt-0.5 font-heading text-[15px] font-bold text-ink">{byId.get(next.id)?.title ?? "A new moment"}</div>
           {next.met && next.onShare ? (
             <Button fx={next.ascend ? "ascend" : "shimmer"} variant="primary" size="sm" block className="mt-2" onClick={next.onShare}>

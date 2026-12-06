@@ -87,6 +87,10 @@ export const MARTIAL_TUNING = {
   /** Outgrown creatures teach less (playtest, Dec 2026: Lv.60 fighters earned more felling Lv.20 creatures than their
    *  own). Past huntXpGrace Combat Levels above a creature, each level takes huntXpStep off its XP, down to huntXpFloor. */
   huntXpGrace: 5,
+  /** A kill pays its XP for the time the fight was built to last: felled much faster, it pays at most this many times
+   *  its ground's XP per second for the time it really took (owner's save, Dec 2026: felling the first creature in 5 s
+   *  paid five times the next ground, Lv.13 in well under an hour). */
+  huntXpPaceCap: 1.25,
   huntXpStep: 0.08,
   huntXpFloor: 0.1,
   /** Party companions gain this share of your hunting XP as battle experience (levels). */

@@ -5,7 +5,7 @@ import { FAIL_RULES } from "../../data/skills/failure";
 import type { JobStation } from "../../data/timedActions";
 import type { GameState } from "../../types/game";
 import { formatEta, type XpRate } from "../../game/xpTracker";
-import { outgrownXpMult } from "../../data/skills/xp";
+import { outgrownDropMult, outgrownXpMult } from "../../data/skills/xp";
 // Small shared pieces for the Life Skills screens.
 import React, { useState } from "react";
 import { Info } from "lucide-react";
@@ -146,11 +146,19 @@ export const NewTag: React.FC<{ className?: string }> = ({ className }) => (
   <span className={cx("new-tag shrink-0 rounded-full px-1.5 py-px text-[10px] font-bold uppercase tracking-[0.08em]", className)}>New</span>
 );
 
-/** “+24 XP”, or “+6 XP (outgrown)” for work far below your level (data/skills/xp.ts outgrownXpMult). */
+/** “+24 XP”, or “+6 XP · 35% yield” for a spot far below your level (data/skills/xp.ts outgrownXpMult, outgrownDropMult). */
 export const xpLabel = (xp: number, level: number, req: number) => {
   const m = outgrownXpMult(level, req);
-  return m < 1 ? `+${Math.max(1, Math.round(xp * m))} XP (outgrown)` : `+${xp} XP`;
+  return m < 1 ? `+${Math.max(1, Math.round(xp * m))} XP · ${Math.round(outgrownDropMult(level, req) * 100)}% yield` : `+${xp} XP`;
 };
+
+/** A small muted “Outgrown” mark on a spot far below your level (it teaches and yields less). */
+export const OutgrownTag: React.FC<{ level: number; req: number; className?: string }> = ({ level, req, className }) =>
+  outgrownXpMult(level, req) < 1 ? (
+    <span className={cx("shrink-0 rounded-full bg-ink-2/10 px-1.5 py-px text-[10px] font-bold uppercase tracking-[0.08em] text-ink-3", className)}>
+      Outgrown
+    </span>
+  ) : null;
 
 /** "Lv.10 · 3.6s · +11 XP" style meta line. */
 export const MetaLine: React.FC<{ parts: (string | false | null | undefined)[]; className?: string }> = ({ parts, className }) => (

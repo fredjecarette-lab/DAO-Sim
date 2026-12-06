@@ -111,3 +111,9 @@ export function outgrownXpMult(level: number, req: number): number {
   const over = level - Math.max(1, req) - T.outgrownGrace;
   return over <= 0 ? 1 : Math.max(T.outgrownFloor, 1 - over * T.outgrownStep);
 }
+
+/** The share of an outgrown spot's actions that still bring materials (SKILL_TUNING.outgrownDropFloor). */
+export function outgrownDropMult(level: number, req: number): number {
+  const m = outgrownXpMult(level, req);
+  return m >= 1 ? 1 : Math.max(T.outgrownDropFloor, m);
+}

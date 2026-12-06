@@ -56,7 +56,7 @@ import { GARDEN_MANDATE, mandateStatus } from "../src/game/gardenMandate";
 import { BULK_ORDER, createJob, stationBatchMax } from "../src/data/timedActions";
 import { craftFailChance, planCraft, startCraft } from "../src/game/skillsEngine";
 import { failChance, sureLevel } from "../src/data/skills/failure";
-import { outgrownXpMult } from "../src/data/skills/xp";
+import { outgrownDropMult, outgrownXpMult } from "../src/data/skills/xp";
 import { huntXpFade } from "../src/game/martialEngine";
 import { hunter } from "./simProfiles";
 import { unlocksFor } from "../src/data/skills/unlocks";
@@ -382,6 +382,26 @@ test("outgrown creatures teach less: fitting prey is the best hunting XP", () =>
   };
   const fitting = rate(8);
   for (const zi of [0, 2, 4, 6]) assert.ok(rate(zi) < fitting, `zone ${zi} out-teaches fitting prey at Combat Lv.60`);
+});
+
+test("a kill pays for the time it took: felling the first creature in seconds never beats the next ground", () => {
+  const g = hunter(1) as GameState;
+  g.skillXp = { ...g.skillXp, blade: XP_TABLE[13], might: XP_TABLE[13], ironbody: XP_TABLE[11], vitality: XP_TABLE[9] };
+  const p = huntProfile(g);
+  const prev = (zi: number, rank: number) => {
+    const m = ZONES[zi].monsters.find((x) => x.rank === rank)!;
+    return fightPreview(p, m, monsterStats(zi, rank), 0);
+  };
+  const kit = prev(0, 1);
+  assert.ok(kit.xpPace < 1, "a creature felled far faster than built pays less per kill");
+  assert.ok(kit.xpPerHour < prev(1, 1).xpPerHour, "the next ground teaches more per hour than the first creature");
+  assert.ok(prev(0, 1).xpPerHour < prev(0, 4).xpPerHour, "tougher prey on the same ground teaches more");
+});
+
+test("outgrown spots yield fewer materials, never below the floor", () => {
+  assert.equal(outgrownDropMult(11, 1), 1, "full yield within ten levels");
+  assert.equal(outgrownDropMult(99, 1), SKILL_TUNING.outgrownDropFloor, "the floor holds");
+  assert.ok(outgrownDropMult(20, 4) > outgrownDropMult(32, 4), "fewer the further you outgrow it");
 });
 
 test("Might and Vitality open stance arts that count on the hunt", () => {

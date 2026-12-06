@@ -46,7 +46,7 @@ import {
   stationLevelMult,
 } from "../data/timedActions";
 import { SKILL_TUNING as T } from "../data/skills/tuning";
-import { levelForXp, outgrownXpMult } from "../data/skills/xp";
+import { levelForXp, outgrownDropMult, outgrownXpMult } from "../data/skills/xp";
 import { FAIL_RULES, failChance, sureLevel } from "../data/skills/failure";
 import { gazetteerRareMult } from "./gazetteerPerks";
 import { OUTFIT_BY_SKILL, OUTFIT_CHANCE_PER_SECOND, OUTFIT_PIECES, outfitArtId, outfitOwned } from "../data/skills/outfits";
@@ -310,21 +310,25 @@ export function performGatherActions(
     gains.resources[k] = (gains.resources[k] ?? 0) + n;
   };
 
+  // Your own work at a spot far below your level brings materials less often (overseers keep their full yield).
+  const yieldMult = opts.player ? outgrownDropMult(skillLevel(state, node.skill), node.reqLevel) : 1;
   for (let i = 0; i < count; i += 1) {
-    let amt = randInt(node.primaryDrop.min, node.primaryDrop.max) + bonusMin;
-    if (Math.random() < sp.doubleChance) amt *= 2;
-    addRes(node.primaryDrop.key, amt);
-    if (node.bonusDrop && Math.random() < node.bonusDrop.chance) {
-      addRes(node.bonusDrop.key, randInt(node.bonusDrop.min, node.bonusDrop.max));
+    if (yieldMult >= 1 || Math.random() < yieldMult) {
+      let amt = randInt(node.primaryDrop.min, node.primaryDrop.max) + bonusMin;
+      if (Math.random() < sp.doubleChance) amt *= 2;
+      addRes(node.primaryDrop.key, amt);
+      if (node.bonusDrop && Math.random() < node.bonusDrop.chance) {
+        addRes(node.bonusDrop.key, randInt(node.bonusDrop.min, node.bonusDrop.max));
+      }
+      node.extraDrops?.forEach((d) => {
+        if (Math.random() >= d.chance) return;
+        const n = randInt(d.min, d.max);
+        if (d.kind === "stones") gains.stones += n;
+        else if (d.kind === "herb") gains.herbs[d.key as CropKey] = (gains.herbs[d.key as CropKey] ?? 0) + n;
+        else if (d.kind === "seed") gains.seeds[d.key as CropKey] = (gains.seeds[d.key as CropKey] ?? 0) + n;
+        else addRes(d.key as ResourceKey, n);
+      });
     }
-    node.extraDrops?.forEach((d) => {
-      if (Math.random() >= d.chance) return;
-      const n = randInt(d.min, d.max);
-      if (d.kind === "stones") gains.stones += n;
-      else if (d.kind === "herb") gains.herbs[d.key as CropKey] = (gains.herbs[d.key as CropKey] ?? 0) + n;
-      else if (d.kind === "seed") gains.seeds[d.key as CropKey] = (gains.seeds[d.key as CropKey] ?? 0) + n;
-      else addRes(d.key as ResourceKey, n);
-    });
     if (node.rareChance && Math.random() < node.rareChance * rareMult + rareBonus) gains.rare += 1;
   }
   for (let i = 0; i < (opts.extraRareRolls ?? 0); i += 1) {

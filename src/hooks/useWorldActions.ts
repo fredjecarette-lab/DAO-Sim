@@ -257,7 +257,7 @@ export function useWorldActions(
       const target = REALM_TARGETS.find((t) => t.id === camp.realmId);
       if (!target) return prev;
       const rates = calculateEconomyRates(prev);
-      const maxHp = Math.round(duelMaxHp(prev, rates) * (1 + camp.heroAtkBuffPct * 0.008));
+      const maxHp = duelMaxHp(prev, rates);
       const startHp = Math.max(20, Math.round((maxHp * camp.heroHpPct) / 100));
       const enemyScale = 1 - camp.bossWeakenPct / 100;
       const enemyMaxHp = Math.max(80, Math.round(target.enemyMaxHp * enemyScale));
@@ -275,7 +275,8 @@ export function useWorldActions(
           roundStamp: Date.now(),
           partyIds: prev.partyIds,
           comboReady: true,
-          autoBattle: duelAutoPref(),
+          // The throne duel fights by itself; Manual takes command.
+          autoBattle: true,
           speed: 1,
           autoUseScrolls: true,
           activeActorId: "protagonist",

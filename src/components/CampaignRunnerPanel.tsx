@@ -1,7 +1,10 @@
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import "./world/campaign.css";
+import { artFor } from "../data/artRegistry";
 import { formatNum } from "../utils/formatNum";
 import {
   CampaignChoiceOutcome,
+  CampaignSkirmish,
   CampaignState,
   GameState,
   RealmTarget,
@@ -138,6 +141,68 @@ const STAGES = [
   { glyph: "座", label: "Throne Duel" },
 ];
 
+const LINE_GAP = 0.55;
+
+/** A stage as it was fought: the two lines clash, the bars drain, the tale of it comes in line by line, the seal falls. */
+const SkirmishPlayback: React.FC<{ target: RealmTarget; skirmish: CampaignSkirmish; hpPct: number; onMarchOn: () => void }> = ({ target, skirmish, hpPct, onMarchOn }) => {
+  const [before, after] = skirmish.squad ?? [Math.min(120, hpPct + skirmish.loss), hpPct];
+  const backdrop = artFor("domains", target.id, "mid");
+  const doneAt = 0.6 + skirmish.lines.length * LINE_GAP;
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const t = window.setTimeout(() => setReady(true), doneAt * 1000);
+    return () => window.clearTimeout(t);
+  }, [doneAt]);
+  // The squad bar starts where the stage found it and drains to what it left.
+  const full = Math.max(100, before);
+  const ours = Math.max(0.05, Math.min(1, after / Math.max(1, before)));
+  return (
+    <div>
+      <div className="relative overflow-hidden rounded-lg bg-ink" style={{ minHeight: 132 }}>
+        {backdrop && <img src={backdrop} alt="" decoding="async" className="absolute inset-0 h-full w-full object-cover opacity-70" />}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/10" aria-hidden="true" />
+        <div className="relative flex min-h-[132px] flex-col justify-end gap-2 p-3">
+          <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-white/75">{STAGES[skirmish.stageIndex]?.label}</div>
+          <div className="cs-clash space-y-1.5">
+            <div>
+              <div className="mb-0.5 flex justify-between text-[11px] font-semibold text-white/90">
+                <span>Your banner</span>
+                <span className="tabular-nums">{before}% → {after}%</span>
+              </div>
+              <div className="h-2 overflow-hidden rounded-full bg-white/20">
+                <div className="h-full" style={{ width: `${(before / full) * 100}%` }}>
+                  <div className="cs-bar h-full rounded-full bg-jade" style={{ ["--cs-to" as string]: ours }} />
+                </div>
+              </div>
+            </div>
+            <div>
+              <div className="mb-0.5 text-[11px] font-semibold text-white/90">{target.enemyName}’s line</div>
+              <div className="h-2 overflow-hidden rounded-full bg-white/20">
+                <div className="cs-bar h-full rounded-full bg-vermilion" style={{ ["--cs-to" as string]: 0 }} />
+              </div>
+            </div>
+          </div>
+        </div>
+        <span className="cs-stamp absolute right-3 top-3" style={{ animationDelay: `${doneAt - 0.3}s` }}>
+          <Seal glyph={skirmish.rout ? "潰" : "破"} tone="vermilion" size={46} stamp />
+        </span>
+      </div>
+      <ul className="mt-3 space-y-1.5">
+        {skirmish.lines.map((line, i) => (
+          <li key={i} className={cx("cs-line text-[12.5px] leading-relaxed", i === skirmish.lines.length - 1 ? "font-semibold text-ink" : "text-ink-2")} style={{ animationDelay: `${0.6 + i * LINE_GAP}s` }}>
+            {line}
+          </li>
+        ))}
+      </ul>
+      <div className="cs-after mt-3" style={{ animationDelay: `${doneAt}s` }}>
+        <Button variant="primary" block disabled={!ready} onClick={onMarchOn}>
+          {skirmish.stageIndex >= 1 ? "On to the throne hall" : "March on"}
+        </Button>
+      </div>
+    </div>
+  );
+};
+
 /** Running campaign: stage path of seals, modifiers, the current encounter and its choices. */
 export const CampaignStageRunner: React.FC<CampaignStageRunnerProps> = ({
   game,
@@ -149,6 +214,10 @@ export const CampaignStageRunner: React.FC<CampaignStageRunnerProps> = ({
   onAbandonCampaign,
 }) => {
   const [stage1, stage2] = getCampaignStages(target);
+  // The last stage fought plays back once (a reload skips it).
+  const [seenAt, setSeenAt] = useState(campaign.skirmish?.at ?? 0);
+  const playing = campaign.skirmish && campaign.skirmish.at !== seenAt ? campaign.skirmish : null;
+  const shownStage = playing ? playing.stageIndex : campaign.stageIndex;
   const currentStage = campaign.stageIndex === 0 ? stage1 : campaign.stageIndex === 1 ? stage2 : null;
 
   const canPickChoice = (ch: CampaignChoiceOutcome): { ok: boolean; reason?: string } => {
@@ -177,7 +246,7 @@ export const CampaignStageRunner: React.FC<CampaignStageRunnerProps> = ({
       <div className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
           <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-vermilion">
-            Campaign · {["I", "II", "III"][Math.min(2, campaign.stageIndex)]} of III
+            Campaign · {["I", "II", "III"][Math.min(2, shownStage)]} of III
           </div>
           <h3 className="line-clamp-2 font-heading text-[18px] font-extrabold leading-snug text-ink">{target.name}</h3>
         </div>
@@ -189,15 +258,15 @@ export const CampaignStageRunner: React.FC<CampaignStageRunnerProps> = ({
       {/* Path of seals */}
       <ol className="mt-3 flex items-start" aria-label="Campaign stages">
         {STAGES.map((st, idx) => {
-          const done = campaign.stageIndex > idx;
-          const active = campaign.stageIndex === idx;
+          const done = shownStage > idx || (playing !== null && shownStage === idx);
+          const active = shownStage === idx && !done;
           return (
             <li key={st.label} className="relative flex flex-1 flex-col items-center" aria-current={active ? "step" : undefined}>
               {idx > 0 && (
                 <span aria-hidden="true" className="absolute right-1/2 top-[17px] mr-[20px] h-[3px] w-[calc(100%-40px)] overflow-hidden rounded-full bg-ink-2/15">
                   <span
                     className="block h-full origin-left rounded-full bg-jade transition-transform duration-500 ease-out"
-                    style={{ transform: `scaleX(${campaign.stageIndex >= idx ? 1 : 0})` }}
+                    style={{ transform: `scaleX(${shownStage >= idx ? 1 : 0})` }}
                   />
                 </span>
               )}
@@ -230,8 +299,10 @@ export const CampaignStageRunner: React.FC<CampaignStageRunnerProps> = ({
       </div>
 
       {/* Current encounter */}
-      <div key={campaign.stageIndex} className="anim-unroll mt-3 border-t border-[color:var(--hairline)] pt-3">
-        {currentStage ? (
+      <div key={playing ? `fight-${playing.at}` : campaign.stageIndex} className="anim-unroll mt-3 border-t border-[color:var(--hairline)] pt-3">
+        {playing ? (
+          <SkirmishPlayback target={target} skirmish={playing} hpPct={campaign.heroHpPct} onMarchOn={() => setSeenAt(playing.at)} />
+        ) : currentStage ? (
           <>
             <h4 className="font-heading text-[15px] font-extrabold text-ink">{currentStage.subtitle || currentStage.title}</h4>
             <p className="mt-1 text-[12.5px] leading-relaxed text-ink-2">{currentStage.narrative}</p>

@@ -362,7 +362,7 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       glyph: "存",
       tone: "ink",
       title: exported ? "Time for a fresh backup" : "Back up your save",
-      sub: "Download a save file in Settings",
+      sub: "Keep a save file · Settings",
       cta: "Save",
       action: { kind: "settings" },
     });

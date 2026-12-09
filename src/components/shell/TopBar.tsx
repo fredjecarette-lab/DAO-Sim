@@ -311,7 +311,7 @@ export const TopBar: React.FC<TopBarProps> = ({
       <div className="relative mx-auto h-[var(--topbar-h)] w-full max-w-3xl">
       {levelUp ? <LevelUpBanner news={levelUp} onOpen={onOpenLevelUp} /> : wardrobeNews && <WardrobeBanner news={wardrobeNews} onOpen={onOpenWardrobe} />}
       {/* A wave of gold sparks falling from the bar while it carries the news, so the eye finds it. */}
-      {(levelUp || wardrobeNews) && <NewsWave key={levelUp ? `l${levelUp.key}` : `w${wardrobeNews!.key}`} />}
+      {((levelUp && !levelUp.quiet) || (!levelUp && wardrobeNews)) && <NewsWave key={levelUp ? `l${levelUp.key}` : `w${wardrobeNews!.key}`} />}
       <div className={cx("topbar-row flex h-full w-full items-center gap-2 pl-3 pr-2", (levelUp || wardrobeNews) && "topbar-row-away")}>
         <button
           type="button"

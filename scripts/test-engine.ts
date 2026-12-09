@@ -372,7 +372,7 @@ test("outgrown work teaches less, and weak food doesn't count for a campaign", (
 });
 
 test("outgrown creatures teach less: fitting prey is the best hunting XP", () => {
-  assert.equal(huntXpFade(30, 25), 1, "full XP within the grace");
+  assert.equal(huntXpFade(30, 30 - MARTIAL_TUNING.huntXpGrace), 1, "full XP within the grace");
   assert.equal(huntXpFade(99, 1), MARTIAL_TUNING.huntXpFloor, "the floor holds");
   const g = hunter(9) as GameState;
   g.skillXp = { ...g.skillXp, blade: XP_TABLE[60], might: XP_TABLE[60], ironbody: XP_TABLE[57], vitality: XP_TABLE[57] };

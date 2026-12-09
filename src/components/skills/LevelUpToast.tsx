@@ -19,13 +19,20 @@ export interface LevelUpAnnouncement {
   opens: SkillUnlock[];
   /** A mastery perk reached on the way. */
   mastery?: MasteryCheckpoint;
+  /** A plain level (opens nothing, no reward): a short, quiet note without the spark wave. */
+  quiet?: boolean;
 }
 
 /** How long the top bar shows the news: longer when the level opens something, to read it (playtest, Dec 2026: it
  *  went away too fast; now with a wave of sparks falling from the bar to catch the eye: TopBar › NewsWave). */
 export const ANNOUNCE_MS = 5600;
 export const ANNOUNCE_OPENS_MS = 7600;
-export const announceMs = (n: LevelUpAnnouncement) => (n.opens.length || n.mastery ? ANNOUNCE_OPENS_MS : ANNOUNCE_MS);
+export const ANNOUNCE_QUIET_MS = 3200;
+export const announceMs = (n: LevelUpAnnouncement) => (n.quiet ? ANNOUNCE_QUIET_MS : n.opens.length || n.mastery ? ANNOUNCE_OPENS_MS : ANNOUNCE_MS);
+/** Plain levels take the top bar at most this often (playtest, Dec 2026: “bombarded with notifications”); the scene
+ *  you watch still celebrates every level (useLevelBurst) and Life keeps the record. */
+const QUIET_GAP_MS = 4 * 60_000;
+let lastQuietAt = 0;
 
 export function useLevelUpAnnouncement(game: GameState): LevelUpAnnouncement | null {
   const ups = game.lifeSkills?.levelUps ?? [];
@@ -53,6 +60,12 @@ export function useLevelUpAnnouncement(game: GameState): LevelUpAnnouncement | n
       opens: unlocksBetween(top.skill, from, top.level),
       mastery: (MASTERY[top.skill] ?? []).filter((m) => m.level > from && m.level <= top.level).pop(),
     };
+    item.quiet = !item.reward && !item.mastery && item.opens.length === 0;
+    if (item.quiet) {
+      const now = Date.now();
+      if (now - lastQuietAt < QUIET_GAP_MS) return;
+      lastQuietAt = now;
+    }
     setNews(item);
     const t = window.setTimeout(() => setNews(null), announceMs(item));
     return () => window.clearTimeout(t);

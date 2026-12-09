@@ -11,7 +11,7 @@ import { ZONES } from "../data/martial/zones";
 import { REALMS, calculateEconomyRates } from "../data/gameData";
 import { DISHES, getDish } from "../data/skills/recipes";
 import { XP_TABLE, levelForXp } from "../data/skills/xp";
-import { FORGE_RECIPES, RESOURCES, SECRET_GROVES, createGearInstance, getEffectiveGearStats, rollGearRarity } from "../data/craftingData";
+import { FORGE_RECIPES, RESOURCES, SECRET_GROVES, createGearInstance, getEffectiveGearStats, rollDropRarity } from "../data/craftingData";
 import { LEGENDARY_RECIPES, SET_BONUS, gearDropRecipe } from "../data/martial/gearLines";
 import { addSkillXp } from "./skillsEngine";
 import { collectLifeBonuses } from "../data/skills/bonuses";
@@ -651,7 +651,7 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
       firstFall = false;
       const rec = legendary ? LEGENDARY_RECIPES[zi] : gearDropRecipe(zi);
       if (rec) {
-        const rarity = rec.legendary ? "Legendary" : rollGearRarity(prev.buildings.artifact_forge ?? 0, skillLv(prev, "forging"), false, isGuardian ? 0.3 : monster.rank === 9 ? 0.15 : 0);
+        const rarity = rec.legendary ? "Legendary" : rollDropRarity(isGuardian ? "guardian" : monster.rank === 9 ? "elite" : "regular");
         const g = createGearInstance(rec, rarity);
         newGear.push(g);
         report.gear.push(`[${g.rarity}] ${g.name}`);

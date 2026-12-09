@@ -126,12 +126,66 @@ export function romanceBoundary(c: Companion, state: GameState): string {
   return "You are deeply devoted. Kisses and intimacy are welcome; anything past a kiss fades to black (never explicit).";
 }
 
+/**
+ * How each companion usually addresses the player in their written talks (counted from the talks, Dec 2026).
+ * Free talk had only "Sovereign of Cloudpeak" to go on, so Su Tang, who says “Sect Master”, said “Sovereign”.
+ */
+export const FORM_OF_ADDRESS: Record<string, string> = {
+  linyue: "Senior Brother",
+  sutang: "Sect Master",
+  waner: "my saint",
+  qingxue: "Sect Master {surname}",
+  luchen: "Big Brother",
+  hanfeng: "Commander",
+  yunxi: "Young Master",
+  mingyue: "darling",
+  xiewuyou: "my lord",
+  ruoxi: "darling",
+  qingcheng: "my lord",
+  liuqing: "my dear",
+  baizhan: "Brother",
+  xiuyin: "Teacher",
+  guwen: "Brother",
+  xuanji: "Patriarch",
+  yanfeiyan: "My Lord",
+  tieshan: "Sect Master",
+  fengling: "Patriarch",
+  meiying: "darling",
+  yanluo: "Sect Master",
+  yemo: "Patriarch",
+  shenyi: "Sect Master",
+  qingmo: "Patriarch",
+  lingxiao: "Sect Master",
+  moqing: "Brother",
+  huaqing: "Patriarch",
+};
+
+const ADDRESS_WORDS = new Set([
+  ...Object.values(FORM_OF_ADDRESS).map((a) => a.replace(/\s*\{surname\}/, "").toLowerCase()),
+  "sect master", "young master", "my lord", "my dear", "my saint", "big brother", "senior brother",
+]);
+
+/** Her pet phrases, quoted in her voice note ('between you and me', ‘my saint’). */
+export function voicePhrases(c: Companion): string[] {
+  const voice = getCompanionPack(c.id)?.voice ?? "";
+  // A quote opens after a space or bracket and closes before punctuation, so the apostrophe in “didn't” is no quote.
+  return [...voice.matchAll(/(?:^|[\s(,])['‘]([^'‘’\n]{3,40}?)['’](?=[\s,.;:)!?…]|$)/g)]
+    .map((m) => m[1].replace(/[….!?]+$/, "").trim())
+    // Phrases of two words or more, and not a form of address (those are covered on their own).
+    .filter((p) => p.includes(" ") && !p.includes("{") && !ADDRESS_WORDS.has(p.toLowerCase()));
+}
+
 export function describeCompanion(c: Companion): string {
   const guide = PERSONA_GUIDES[c.id];
   // Every companion's own voice note from her story pack (review: guides covered 6 of 41).
   const voice = getCompanionPack(c.id)?.voice;
+  const address = personalize(FORM_OF_ADDRESS[c.id] ?? "Sovereign");
   const details = [
     voice ? `How you speak: ${personalize(voice)}` : "",
+    `You usually call him “${address}”; his name only in tender or serious moments.`,
+    voice
+      ? "Your pet phrases are seasoning, not a refrain: use any one of them at most once in three or four replies, and never open two replies the same way."
+      : "",
     c.bio ? `Who you are: ${c.bio}` : "",
     c.backstory ? `Backstory: ${c.backstory}` : "",
     c.personalityTags?.length ? `Traits: ${c.personalityTags.join(", ")}` : "",
@@ -257,6 +311,13 @@ export function storySoFar(c: Companion, state: GameState): string {
   return lines.join("\n");
 }
 
+/** Pet phrases she used in her last three replies: she leaves them out this time (playtest: one in five of eight). */
+function recentPhraseNote(c: Companion, thread: FreeTalkMessage[]): string {
+  const recent = thread.filter((m) => m.role !== "user").slice(-3).map((m) => m.text.toLowerCase());
+  const used = voicePhrases(c).filter((p) => recent.some((t) => t.includes(p.toLowerCase())));
+  return used.length ? `\n- You said ${used.map((p) => `“${p}”`).join(" and ")} lately: not in this reply.` : "";
+}
+
 export function buildFreeTalkPrompt(
   c: Companion,
   state: GameState,
@@ -285,7 +346,7 @@ This is a quiet, unscripted moment between the events of the story: talking over
 - Reply in 2 to 4 sentences of vivid spoken dialogue in your own voice. Short actions in *asterisks* are welcome. No emoji.
 - House style: British spelling (colour, honour), curly quotes “ ” ‘ ’, no em dashes.
 - Also give a one-sentence unspoken thought, and three short things he might say next (under 12 words each, his voice).
-- And the mood of your reply, one of: ${allowedMoods(c, state).map((m) => MOOD_HINT[m]).join("; ")}.`;
+- And the mood of your reply, one of: ${allowedMoods(c, state).map((m) => MOOD_HINT[m]).join("; ")}.${recentPhraseNote(c, thread)}`;
 
   const memory = state.freeTalkMemory?.[c.id]?.summary;
   const history = thread

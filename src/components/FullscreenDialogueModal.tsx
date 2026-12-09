@@ -1,4 +1,5 @@
 import { promptPreview } from "../utils/promptPreview";
+import { bondScenePace } from "../game/bondPacing";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { artFor } from "../data/artRegistry";
 import { sceneText } from "./ui/SceneText";
@@ -393,7 +394,9 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
       (m.reqAwe === undefined || companion.awe >= m.reqAwe) &&
       (m.reqRenown === undefined || gameState.fame.renown >= m.reqRenown) &&
       (m.reqDread === undefined || gameState.fame.dread >= m.reqDread) &&
-      (!m.reqAlignment || m.reqAlignment.includes(alignment.type))
+      (!m.reqAlignment || m.reqAlignment.includes(alignment.type)) &&
+      // Her talks first, and a rest between scenes (game/bondPacing.ts).
+      !bondScenePace(m, companion, gameState)
   );
 
   const getOwnedGiftCount = (key: TailoredGiftKey): number => {

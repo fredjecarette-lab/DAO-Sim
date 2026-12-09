@@ -20,7 +20,7 @@ export interface PendingVisit {
 export const VisitCard: React.FC<{
   visit: PendingVisit | null;
   companion: Companion | null;
-  /** A talk with her is ready: offer to go to it; otherwise the visit is just a hello with one button. */
+  /** A talk with her is ready: offer to go to it; otherwise offer a visit to her chamber. */
   talkReady?: boolean;
   onLater: () => void;
   onGo: () => void;
@@ -40,22 +40,22 @@ export const VisitCard: React.FC<{
       ) : undefined
     }
     footer={
-      // A talk waiting with her: go to her or later. Just a hello (playtest: "Go to her" led nowhere new):
-      // one button, since there is nothing more to go to.
-      talkReady ? (
-        <div className="grid grid-cols-2 gap-2.5">
-          <Button variant="ghost" onClick={onLater}>
-            Later
-          </Button>
+      // A talk waiting with her: go to it. Otherwise still somewhere useful to go: her chamber, where gifts,
+      // a ready bond scene and Free talk wait (playtest: the card offered only "Until later").
+      <div className="grid grid-cols-2 gap-2">
+        <Button variant="ghost" onClick={onLater}>
+          Later
+        </Button>
+        {talkReady ? (
           <Button variant="gold" fx="shimmer" onClick={onGo}>
             {companion?.gender === "male" ? "Talk with him" : "Talk with her"}
           </Button>
-        </div>
-      ) : (
-        <Button variant="gold" block onClick={onLater}>
-          Until later
-        </Button>
-      )
+        ) : (
+          <Button variant="gold" onClick={onGo}>
+            {companion?.gender === "male" ? "Visit him" : "Visit her"}
+          </Button>
+        )}
+      </div>
     }
   >
     {visit && (

@@ -58,7 +58,7 @@ export const StoryTile: React.FC<{
     >
       <Seal glyph="章" tone={ready ? "gold" : "vermilion"} size={34} stamp={ready} />
       <span className="min-w-0 flex-1">
-        <span className="block text-[11px] font-bold uppercase tracking-[0.12em] text-vermilion">
+        <span className="block text-[11px] font-bold uppercase tracking-[0.12em] cta-link text-vermilion">
           The Chronicle
         </span>
         <span className="block truncate font-heading text-[16.5px] leading-snug text-ink">
@@ -91,7 +91,7 @@ export const StoryTile: React.FC<{
                 e.stopPropagation();
                 nav.jump("sect", "gate");
               }}
-              className="pressable mt-0.5 block min-h-[32px] text-left text-[12.5px] font-semibold text-vermilion"
+              className="pressable mt-0.5 block min-h-[32px] text-left text-[12.5px] font-semibold cta-link text-vermilion"
             >
               A guest waits · Greet at the Gate ›
             </button>
@@ -105,7 +105,7 @@ export const StoryTile: React.FC<{
         )}
       </span>
       {story && <SceneCast cast={sceneCompanions(story.beat, game.companions)} size="tile" />}
-      <span aria-hidden="true" className="shrink-0 pl-1 text-[18px] text-vermilion">
+      <span aria-hidden="true" className="shrink-0 pl-1 text-[18px] cta-link text-vermilion">
         ›
       </span>
     </div>

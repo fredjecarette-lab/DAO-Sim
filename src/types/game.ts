@@ -1393,6 +1393,12 @@ export interface GameState {
   companionGiftQuota?: Record<string, { day: number; count: number }>;
   /** Gift keys tried with each companion: her loved / liked gifts show only once tried (giftKnowledge.ts). */
   giftsTried?: Record<string, string[]>;
+  /** Gifts given to each companion in all (seeds her reply, so the same gift twice gets a new answer). */
+  giftsGiven?: Record<string, number>;
+  /** Her bond scenes shared so far and when the latest one played (real ms; game/bondPacing.ts). */
+  bondSceneAt?: Record<string, { count: number; at: number }>;
+  /** Real day ("2026-12-09") a sovereign's court-quest step was last done, per companion: one a day. */
+  maidenQuestDay?: Record<string, string>;
   /** Completed scripted story episodes and last completed sect day per companion. */
   companionStoryProgress?: Record<
     string,

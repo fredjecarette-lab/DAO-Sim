@@ -25,7 +25,8 @@ export type { TrophyDef } from "./types";
 export const TROPHIES: Record<string, TrophyDef> = { ...TROPHIES_A, ...TROPHIES_B };
 
 /** One in this many kills yields the creature's keepsake: ordinary creatures, the elite, a guardian. */
-export const TROPHY_ODDS = { creature: 600, elite: 200, guardian: 60 } as const;
+/** Shortened in Dec 2026 (owner: “I stayed on the first ground to get all its badges” and outgrew everything there). */
+export const TROPHY_ODDS = { creature: 250, elite: 80, guardian: 25 } as const;
 export const trophyChance = (rank: number) => 1 / (rank >= 10 ? TROPHY_ODDS.guardian : rank === 9 ? TROPHY_ODDS.elite : TROPHY_ODDS.creature);
 
 /** A keepsake you already have goes to the Treasure Pavilion: this many of the creature's kills' worth of stones. */

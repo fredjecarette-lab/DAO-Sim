@@ -96,7 +96,7 @@ export const MomentDialog: React.FC<{ game: GameState; open: boolean; onClose: (
   const node = GATHERING_NODES.find((n) => n.id === p.nodeId);
   const comp = m.companionId ? game.companions.find((c) => c.id === m.companionId && c.recruited) : undefined;
   const key = node?.primaryDrop.key;
-  const reward = [key ? `+5 ${RESOURCES[key]?.name ?? key}` : "", `+${Math.round(MOMENT_BLESSING.skillXp * 100)}% skill XP for ${MOMENT_BLESSING.minutes} min`, comp ? `+3 Affection with ${comp.name}` : ""]
+  const reward = [key ? `+5 ${RESOURCES[key]?.name ?? key}` : "", `+${Math.round(MOMENT_BLESSING.skillXp * 100)}% skill XP for ${MOMENT_BLESSING.minutes} min`, comp ? `+3 ${comp.gender === "male" ? "Brotherhood" : "Affection"} with ${comp.name}` : ""]
     .filter(Boolean)
     .join(" · ");
   const figure = comp ? artFor("figures/companions", comp.id) : undefined;

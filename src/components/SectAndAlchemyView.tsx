@@ -470,7 +470,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
               </span>
               <span className="sleek-hide block text-[11.5px] leading-snug text-ink-3">Greet them to recruit companions</span>
             </span>
-            <span className="shrink-0 text-[13px] font-bold text-vermilion">Greet ›</span>
+            <span className="shrink-0 text-[13px] font-bold cta-link text-vermilion">Greet ›</span>
           </button>
         )}
       </Panel>
@@ -832,7 +832,7 @@ const BuildingScreen: React.FC<
                 </span>
                 <span className="block truncate text-[11.5px] text-ink-3">By the kitchen’s pond · each Kitchen level speeds it</span>
               </span>
-              <span className="shrink-0 text-[13px] font-semibold text-vermilion">Fish ›</span>
+              <span className="shrink-0 text-[13px] font-semibold cta-link text-vermilion">Fish ›</span>
             </button>
           </div>
         );
@@ -1004,13 +1004,13 @@ const BuildingScreen: React.FC<
                     {masterFit.effectLabel}
                   </span>
                 </span>
-                <span className="shrink-0 text-[12.5px] font-semibold text-vermilion">Change ›</span>
+                <span className="shrink-0 text-[12.5px] font-semibold cta-link text-vermilion">Change ›</span>
               </>
             ) : (
               <>
                 <Seal glyph="監" tone="muted" size={26} />
                 <span className="min-w-0 flex-1 text-[12.5px] text-ink-3">No Hall Master</span>
-                <span className="shrink-0 text-[12.5px] font-semibold text-vermilion">Choose ›</span>
+                <span className="shrink-0 text-[12.5px] font-semibold cta-link text-vermilion">Choose ›</span>
               </>
             )}
           </button>

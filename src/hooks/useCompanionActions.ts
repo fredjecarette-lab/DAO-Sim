@@ -20,7 +20,8 @@ import { addMendProgress } from "../game/consequences";
 import { arcOpen, arcProgress, arcRestRemaining, choiceVisible, stepGaps } from "../data/pairArcs";
 import { sound } from "../utils/sound";
 import type { GameState } from "../types/game";
-import type { Dispatch, SetStateAction } from "react";
+import { useEffect, type Dispatch, type SetStateAction } from "react";
+import { stampBondScenes } from "../game/bondPacing";
 import { DAILY_GIFT_LIMIT, clampStat, appendLog, advanceQuestProgress } from "../game/engine";
 
 export interface UseCompanionActionsOptions {
@@ -37,6 +38,13 @@ export function useCompanionActions(
   setGame: Dispatch<SetStateAction<GameState>>,
   options?: UseCompanionActionsOptions
 ) {
+  // Note when each bond scene was shared, so the next one rests (game/bondPacing.ts). Watching the counts
+  // here covers every way a scene is played without touching each handler.
+  const sceneCounts = game.companions.map((c) => c.completedMilestones?.length ?? 0).join(",");
+  useEffect(() => {
+    setGame((prev) => stampBondScenes(prev));
+  }, [sceneCounts, setGame]);
+
   const handleUseIncense = (companionId: string) => {
     setGame((prev) => {
       if ((prev.pills.lotusIncense ?? 0) <= 0) return prev;
@@ -413,6 +421,7 @@ export function useCompanionActions(
           ...(prev.companionGiftQuota ?? {}),
           [companionId]: { day: prev.day, count: usedToday + 1 },
         },
+        giftsGiven: { ...(prev.giftsGiven ?? {}), [companionId]: (prev.giftsGiven?.[companionId] ?? 0) + 1 },
         companions: prev.companions.map((c) => {
           if (c.id !== companionId) return c;
           const next = {

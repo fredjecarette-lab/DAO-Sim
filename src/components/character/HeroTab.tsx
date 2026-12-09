@@ -136,7 +136,7 @@ export const HeroTab: React.FC<HeroTabProps> = ({
           <>
             <span className="font-seal text-[22px] leading-none text-ink-3">{SLOT_GLYPH[slot]}</span>
             <span className="mt-1 text-[11px] font-semibold text-ink-3">+ {posLabel(pos)}</span>
-            {hasSpare && <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-vermilion" aria-hidden="true" />}
+            {hasSpare && <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-gold" aria-hidden="true" />}
           </>
         )}
       </button>
@@ -171,7 +171,7 @@ export const HeroTab: React.FC<HeroTabProps> = ({
           >
             <InkIcon name="robe" size={14} className="text-gold" /> Wardrobe
             {!!wardrobeClaimable && (
-              <span className="ml-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-vermilion px-1 text-[10px] font-bold leading-none text-white">
+              <span className="ml-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-gold px-1 text-[10px] font-bold leading-none text-white">
                 {wardrobeClaimable}
               </span>
             )}

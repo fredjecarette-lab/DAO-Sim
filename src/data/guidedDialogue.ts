@@ -2,6 +2,7 @@ import { bondEntry } from "../game/bondLadder";
 import { heartsFromBond } from "../game/hearts";
 import { IDLE_NEEDS } from "./companions/idleNeeds";
 import { composeGiftReply } from "./giftReplies";
+import { bondScenePace, talkOutgrown } from "../game/bondPacing";
 import {
   AlignmentType,
   Companion,
@@ -22,7 +23,7 @@ import { missingCostars } from "./companions/costars";
 import { nextTalkIn, talkedRecently } from "../game/socialClock";
 import { DOMAIN_COURTS_A } from "./domains/courtsA";
 import { DOMAIN_COURTS_B } from "./domains/courtsB";
-import type { CompanionMoment, CompanionTalk } from "../types/companionStory";
+import type { CompanionMoment, CompanionTalk, ReachOutNote } from "../types/companionStory";
 import { MAIN_STORY_CHAPTERS, MAIN_STORY_FLAG_META } from "./mainStory";
 import { REALM_NAMES_SHORT } from "./cultivation/names";
 
@@ -2625,8 +2626,9 @@ export function evaluateTailoredGift(
   // she is; her own authored reply comes back every so often (playtest: replies felt the same every time).
   const male = companion.gender === "male";
   const favs = companion.favoriteThings ?? [];
-  const given = state?.giftsTried?.[companion.id]?.length ?? 0;
-  const seed = (state?.day ?? 0) * 7 + given * 3 + item.key.length;
+  // Seeded by every gift given (not by the kinds tried), so the same gift twice in a row gets a new answer.
+  const given = state?.giftsGiven?.[companion.id] ?? state?.giftsTried?.[companion.id]?.length ?? 0;
+  const seed = (state?.day ?? 0) * 7 + given * 5 + item.key.length;
   const useOwn = Boolean(ownReply) && seed % (isLoved ? 2 : 3) === 0;
   if (useOwn && ownReply) {
     replyText = ownReply.text.replace(/\{gift\}/g, item.name);
@@ -2756,8 +2758,10 @@ export function bondGate(companion: Companion, state?: GameState): BondGate {
   ];
   const talkHeard = (m: MilestoneSceneDef) =>
     !m.reqTalk || (state?.companionStoryProgress?.[companion.id]?.completedEpisodes ?? []).includes(m.reqTalk);
+  // Pacing (game/bondPacing.ts): her talks come first, and scenes rest between them.
+  const paceOf = (m: MilestoneSceneDef) => (state ? bondScenePace(m, companion, state) : null);
   // A scene she is ready for comes first: say so plainly.
-  const ready = pending.find((m) => needsOf(m).every((n) => n.met) && talkHeard(m));
+  const ready = pending.find((m) => needsOf(m).every((n) => n.met) && talkHeard(m) && !paceOf(m));
   if (ready) {
     const t = titleOf(ready);
     const note =
@@ -2766,7 +2770,10 @@ export function bondGate(companion: Companion, state?: GameState): BondGate {
   }
   const next = pending[0];
   const needs = needsOf(next);
-  if (needs.every((n) => n.met)) return { title: titleOf(next), needs: [], note: "Ready after your next talk" };
+  if (needs.every((n) => n.met)) {
+    const pace = talkHeard(next) ? paceOf(next) : null;
+    return { title: titleOf(next), needs: [], note: pace ? `Ready ${pace.charAt(0).toLowerCase()}${pace.slice(1)}` : "Ready after your next talk" };
+  }
   return { title: titleOf(next), needs };
 }
 
@@ -3054,10 +3061,11 @@ export function nextTalkToShow(
   done: Set<string>
 ): CompanionTalk | undefined {
   const reborn = (state.pastLives?.length ?? 0) > 0;
+  const unheard = talks.filter((t) => !done.has(t.id) && !talkOutgrown(t, c, state));
   return (
-    talks.find((t) => !done.has(t.id) && isTalkUnlocked(t, c, state, done)) ??
-    talks.find((t) => !done.has(t.id) && (reborn || !isPastLifeTalk(t))) ??
-    talks.find((t) => !done.has(t.id))
+    unheard.find((t) => isTalkUnlocked(t, c, state, done)) ??
+    unheard.find((t) => reborn || !isPastLifeTalk(t)) ??
+    unheard[0]
   );
 }
 
@@ -3147,14 +3155,20 @@ function talkWaitsForCostar(talk: CompanionTalk, companion: Companion, state: Ga
 }
 
 /**
- * A talk that only waits for someone to join doesn't hold up the talks after it: they go
- * ahead, and the waiting one plays once that companion arrives.
+ * Talks play in order: a later talk never plays while an earlier one is unheard (playtest: Lu Chen's third
+ * talk came before his first, which waited for Han Feng). Two exceptions: a talk she has outgrown
+ * (game/bondPacing.ts) counts as heard, and one written to wait for a story flag (`unlock.waitsFor`)
+ * lets the talks after it go ahead.
  */
 function prerequisiteMet(id: string, companion: Companion, state: GameState, completed: Set<string>, depth = 0): boolean {
   if (completed.has(id)) return true;
   if (depth > 20) return false;
   const prev = (COMPANION_TALKS[companion.id] ?? []).find((t) => t.id === id);
-  return Boolean(prev && talkWaitsForCostar(prev, companion, state) && isTalkUnlocked(prev, companion, state, completed, true, depth + 1));
+  if (!prev) return false;
+  if (talkOutgrown(prev, companion, state))
+    return !prev.unlock.afterTalk || prerequisiteMet(prev.unlock.afterTalk, companion, state, completed, depth + 1);
+  const waitsForFlag = Boolean(prev.unlock.waitsFor && !state.storyFlags.includes(prev.unlock.waitsFor));
+  return waitsForFlag && isTalkUnlocked(prev, companion, state, completed, true, depth + 1);
 }
 
 export function isTalkUnlocked(
@@ -3168,6 +3182,8 @@ export function isTalkUnlocked(
   const u = talk.unlock;
   // A strained bond: new conversations wait until you make amends.
   if (companion.strained) return false;
+  // Written for an earlier stage than the one she has reached (a save that raced ahead).
+  if (talkOutgrown(talk, companion, state)) return false;
   const joined = companion.recruited || (companion.staysInDomain === true && u.recruited === false);
   if (u.recruited !== false && !companion.recruited) return false;
   if (!joined && !companion.recruited) return false;
@@ -3594,6 +3610,63 @@ export function getPavilionGuidedChoices(
   });
 }
 
+/** When you last heard from or spoke with them (a visit, a chat line, a talk), in real ms; 0 = never. */
+function lastContactAt(c: Companion, state: GameState): number {
+  const chat = state.chatHistory?.[c.id] ?? [];
+  const visits = state.visitLog?.[c.id] ?? [];
+  return Math.max(
+    0,
+    chat[chat.length - 1]?.timestamp ?? 0,
+    visits[visits.length - 1]?.at ?? 0,
+    state.companionStoryProgress?.[c.id]?.lastCompletedAt ?? 0
+  );
+}
+
+/** Notes at or above this band wait for her first kiss; at or above the next, for your first night (women). */
+export const REACH_OUT_KISS_BAND = 60;
+export const REACH_OUT_NIGHT_BAND = 75;
+
+/**
+ * The authored notes she could send now: her dream's messages, and notes from the bands nearest her affection
+ * (her top two), never below a band she has already reached in an earlier note, and never an intimate note
+ * before the bond scene it assumes (playtest: a lowest-band note after a night together, a bedroom note before
+ * a first kiss). Nothing that has been sent before; an empty list means she stays quiet.
+ */
+export function reachOutNotes(c: Companion, state: GameState): ReachOutNote[] {
+  const all = REACH_OUTS[c.id] ?? [];
+  if (all.length === 0) return [];
+  // Everything she has already sent: visits, inbox notes, her chat lines, and a visit still waiting.
+  const sent = new Set([
+    ...(state.chatHistory?.[c.id] ?? []).map((m) => m.text.trim()),
+    ...(state.visitLog?.[c.id] ?? []).map((v) => v.text.trim()),
+    ...(state.inbox ?? []).filter((m) => m.companionId === c.id && m.text).map((m) => m.text!.trim()),
+    ...(state.pendingVisit?.companionId === c.id ? [state.pendingVisit.text.trim()] : []),
+  ]);
+  const female = c.gender === "female";
+  const done = new Set(c.completedMilestones ?? []);
+  const kissed = Boolean(c.formalRank) || (c.kissCount ?? 0) > 0 || done.has("m2");
+  const night =
+    Boolean(c.formalRank) || (c.trystCount ?? 0) > 0 || getCompanionMilestones(c).some((m) => m.isFadeToBlack && done.has(m.id));
+  const stageOk = (n: ReachOutNote) =>
+    !female || n.minAffection < REACH_OUT_KISS_BAND || (n.minAffection < REACH_OUT_NIGHT_BAND ? kissed : night);
+  const fits = (n: ReachOutNote) =>
+    n.minAffection <= c.affection &&
+    stageOk(n) &&
+    passesGate(state, c.id, n) &&
+    (!n.residence || (n.residence === "domain") === Boolean(c.staysInDomain));
+  const open = all.filter(fits);
+  const fresh = (n: ReachOutNote) =>
+    !sent.has(n.text.trim()) &&
+    !missingCostars(`note:${n.text.slice(0, 60)}`, `${n.text}\n${n.thought}`, state.companions, [c.id], state.chatHistory);
+  const dream = open.filter((n) => n.priority && fresh(n));
+  // Bands: her top two that fit now, and never below the highest band she has already written from.
+  const bandsOpen = [...new Set(open.filter((n) => !n.priority).map((n) => n.minAffection))].sort((a, b) => b - a);
+  const lastSent = Math.max(-1, ...all.filter((n) => !n.priority && sent.has(n.text.trim())).map((n) => n.minAffection));
+  const floor = Math.max(lastSent, bandsOpen[1] ?? bandsOpen[0] ?? 0);
+  const bands = open.filter((n) => !n.priority && n.minAffection >= floor && fresh(n));
+  return [...dream, ...bands];
+}
+
 /**
  * Selects a recruited companion to proactively reach out to the player with a personalised
  * doorstep visit, midnight note, or flirty invitation without the player having to seek them out first.
@@ -3623,52 +3696,32 @@ export function generateProactiveReachOut(state: GameState): {
     return true;
   });
   if (candidates.length === 0) return null;
+  // What each one could send now (an empty list: they stay quiet); only those with something to say are drawn.
+  const options = new Map(candidates.map((c) => [c.id, reachOutNotes(c, state)]));
+  const ready = candidates.filter((c) => (options.get(c.id) ?? []).length > 0);
+  if (ready.length === 0) return null;
   // The Inner Circle comes first: outsiders seek you out only now and then.
   const circle = state.innerCircle ?? [];
-  const pinnedCandidates = candidates.filter((c) => circle.includes(c.id));
-  const pool = pinnedCandidates.length > 0 && Math.random() < 0.85 ? pinnedCandidates : candidates;
+  const pinned = ready.filter((c) => circle.includes(c.id));
+  const pool = pinned.length > 0 && Math.random() < 0.85 ? pinned : ready;
 
-  const weighted: Companion[] = [];
-  for (const c of pool) {
-    let weight = 1;
-    if (c.id === state.favoriteCompanionId) weight += 3;
-    if (c.gender === "female" && c.affection >= 40) weight += 2;
-    if (c.gender === "female" && c.jealousy >= 12) weight += 2;
-    if (c.formalRank) weight += 2;
-    for (let i = 0; i < weight; i++) weighted.push(c);
-  }
-
-  const chosen = weighted[Math.floor(Math.random() * weighted.length)] ?? pool[0];
+  // A fair share for everyone (playtest: the brothers never wrote while the crowned women wrote seven times):
+  // whoever you've heard from least lately is likeliest, whatever their gender, rank or closeness.
+  const now = Date.now();
+  const weight = (c: Companion) => {
+    const hours = (now - lastContactAt(c, state)) / 3_600_000;
+    return 1 + Math.min(6, Math.max(0, hours) / 8) + (c.id === state.favoriteCompanionId ? 1 : 0) + (c.jealousy >= 12 ? 1 : 0);
+  };
+  const total = pool.reduce((t, c) => t + weight(c), 0);
+  let r = Math.random() * total;
+  const chosen = pool.find((c) => (r -= weight(c)) <= 0) ?? pool[pool.length - 1];
   if (!chosen) return null;
 
-  // Already said: her recent chat lines, and every visit and note she has sent (visits are filed in visitLog and
-  // her dream's notes in the inbox, not in her chat, so a chat-only check let the same note come back on each visit:
-  // playtest, a fresh save has one note per affection band, and it came twice).
-  const recentTexts = new Set([
-    ...(state.chatHistory?.[chosen.id] ?? []).slice(-12).map((m) => m.text.trim()),
-    ...(state.visitLog?.[chosen.id] ?? []).map((v) => v.text.trim()),
-    ...(state.inbox ?? []).filter((m) => m.companionId === chosen.id && m.text).map((m) => m.text!.trim()),
-    ...(state.pendingVisit?.companionId === chosen.id ? [state.pendingVisit.text.trim()] : []),
-  ]);
-  const pickFreshScene = (scenes: { text: string; thought: string }[]) => {
-    const fresh = scenes.filter((s) => !recentTexts.has(s.text.trim()));
-    if (fresh.length === 0) return null;
-    return fresh[Math.floor(Math.random() * fresh.length)];
-  };
-
-  // Authored notes first: the closest band she qualifies for that wasn't sent recently.
-  const notes = (REACH_OUTS[chosen.id] ?? []).filter(
-    (n) =>
-      n.minAffection <= chosen.affection &&
-      passesGate(state, chosen.id, n) &&
-      (!n.residence || (n.residence === "domain") === Boolean(chosen.staysInDomain)) &&
-      !recentTexts.has(n.text.trim()) &&
-      !missingCostars(`note:${n.text.slice(0, 60)}`, `${n.text}\n${n.thought}`, state.companions, [chosen.id], state.chatHistory)
-  );
+  const notes = options.get(chosen.id) ?? [];
   if (notes.length > 0) {
-    // Her dream's messages (data/dreams) come first while they are open; otherwise the closest affection bands.
+    // Her dream's messages (data/dreams) come first while they are open; otherwise her closest bands.
     const dream = notes.filter((n) => n.priority);
-    const bands = notes.filter((n) => !n.priority).sort((a, b) => b.minAffection - a.minAffection).slice(0, 3);
+    const bands = notes.filter((n) => !n.priority);
     const top = dream.length && (!bands.length || Math.random() < 0.7) ? dream : bands;
     const note = top[Math.floor(Math.random() * top.length)];
     return {

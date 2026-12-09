@@ -24,6 +24,9 @@ interface CampaignPrepCardProps {
   playerPower: number;
   onCancel: () => void;
   onEmbark: (targetId: string) => void;
+  /** Where to fix a gap: the hunting grounds, or a craft's sheet (forge, kitchen, alchemy, talismans). */
+  onHunt?: () => void;
+  onOpenSkill?: (skill: import("../types/game").IdleSkillId) => void;
 }
 
 /** Campaign preparation checklist, shown as a bottom sheet with one Embark action. */
@@ -34,6 +37,8 @@ export const CampaignPrepCard: React.FC<CampaignPrepCardProps> = ({
   playerPower,
   onCancel,
   onEmbark,
+  onHunt,
+  onOpenSkill,
 }) => {
   const last = useRef<RealmTarget | null>(null);
   if (target) last.current = target;
@@ -48,24 +53,36 @@ export const CampaignPrepCard: React.FC<CampaignPrepCardProps> = ({
       value: `Lv.${playerPower} / Lv.${t.recommendedPower}`,
       ok: report.powerOk,
       tip: "Hunt to raise your fighting style and Iron Body, and wear better fighting gear.",
+      fix: onHunt ? [{ label: "Hunt", go: onHunt }] : [],
     },
     {
       label: `Gear · T${report.gearTier}+`,
       value: `${report.gearPieces}/${report.needPieces} pieces`,
       ok: report.gearOk,
       tip: `Wear ${report.needPieces} pieces of tier ${report.gearTier} or better (the boss's tier), ones your level lets you wear. Missing: −10% HP, foe +10%.`,
+      fix: [
+        ...(onOpenSkill ? [{ label: `Forge T${report.gearTier}`, go: () => onOpenSkill("forging") }] : []),
+        ...(onHunt ? [{ label: "Hunt its line", go: onHunt }] : []),
+      ],
     },
     {
       label: "Provisions",
       value: report.dishTooWeak ? `${report.dishName}: too weak` : `${report.dishCount}/${report.spec.minDishes} ${report.dishName ?? "dishes"}`,
       ok: report.provisionsOk,
       tip: `Cook and choose a dish of Cooking Lv.${Math.max(1, t.recommendedPower - PROVISION_LEVEL_SPAN)} or higher on the Hunt tab: you eat it when hurt in the duel. Missing: foe +5%.`,
+      fix: onOpenSkill ? [{ label: "Cook", go: () => onOpenSkill("cooking") }] : [],
     },
     {
       label: "Supplies",
       value: `${report.pillsCount}/${report.spec.minPills} pills · ${report.scrollsCount}/${report.spec.minScrolls} talismans`,
       ok: report.suppliesOk,
       tip: "Brew Qi Pills and scribe talismans. Missing: −15% HP on the march.",
+      fix: onOpenSkill
+        ? [
+            { label: "Brew", go: () => onOpenSkill("alchemy") },
+            { label: "Scribe", go: () => onOpenSkill("scribing") },
+          ]
+        : [],
     },
   ];
   const tone = report.unpreparedRisk ? "vermilion" : report.score < 4 ? "gold" : "jade";
@@ -113,6 +130,15 @@ export const CampaignPrepCard: React.FC<CampaignPrepCardProps> = ({
                 <span className="text-right text-[12px] font-semibold tabular-nums text-ink-2">{c.value}</span>
               </div>
               {!c.ok && <p className="mt-0.5 text-[11.5px] text-vermilion">{c.tip}</p>}
+              {!c.ok && c.fix.length > 0 && (
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {c.fix.map((f) => (
+                    <Button key={f.label} size="sm" variant="ghost" onClick={f.go}>
+                      {f.label}
+                    </Button>
+                  ))}
+                </div>
+              )}
             </div>
           </li>
         ))}

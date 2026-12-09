@@ -130,13 +130,7 @@ export const CompanionCard: React.FC<CompanionCardProps> = ({
             </span>
           )}
         </div>
-        {showStats && (
-          <div className="mt-2 flex flex-wrap gap-1 pl-[62px]">
-            <StatChip label={c.gender === "male" ? "Bond" : "Aff"} value={c.affection} tone="vermilion" />
-            <StatChip label="Trust" value={c.trust} tone="jade" />
-            <StatChip label="Awe" value={c.awe} tone="gold" />
-          </div>
-        )}
+        {/* Sleek: hearts and the talk chip say enough; her page keeps Affection, Trust and Awe. */}
       </Panel>
     );
   }

@@ -1,6 +1,7 @@
 import { SecretRealms, type ExpeditionActions } from "./world/SecretRealms";
 import { rollGroveSpoils } from "../game/groveSpoils";
-import { guardianMarkOnWin } from "../game/martialEngine";
+import { campaignGroundIndex, guardianMarkOnWin } from "../game/martialEngine";
+import { ZONES } from "../data/martial/zones";
 import { combatLevel } from "../game/martialEngine";
 import { campaignCallBeat, campaignCalled } from "../game/campaignGate";
 import { formatNum } from "../utils/formatNum";
@@ -435,6 +436,11 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
               )}
               {courtP.wed ? <Tag tone="vermilion">Wed · you rule</Tag> : courtP.pact ? <Tag tone="jade">Pact bound</Tag> : null}
               {localsLeft > 0 && <Tag>{localsLeft} to recruit</Tag>}
+              {/* A first conquest opens the next hunting ground (game/martialEngine › grantCampaignWrit). */}
+              {!conquered && (() => {
+                const z = ZONES[campaignGroundIndex(target.recommendedPower)];
+                return z && gameState.realmIndex < z.realmIndex ? <Tag tone="jade">Opens {z.name}</Tag> : null;
+              })()}
             </div>
           </div>
         </div>
@@ -886,6 +892,11 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
         target={prepTarget}
         playerPower={combatPow}
         onCancel={() => setPrepTargetId(null)}
+        onHunt={() => {
+          setPrepTargetId(null);
+          setSubView("groves");
+        }}
+        onOpenSkill={onOpenSkill}
         onEmbark={(realmId) => {
           setPrepTargetId(null);
           onStartCampaign(realmId);

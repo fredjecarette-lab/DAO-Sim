@@ -5,6 +5,7 @@ import React from "react";
 import { sceneText } from "../ui/SceneText";
 import { Check, ChevronDown, Lock } from "lucide-react";
 import { usePref } from "../../game/prefs";
+import { bondScenePace } from "../../game/bondPacing";
 import type {
   AlignmentInfo,
   Companion,
@@ -42,6 +43,8 @@ export function isMilestoneMet(
   if (m.reqRenown !== undefined && game.fame.renown < m.reqRenown) return false;
   if (m.reqDread !== undefined && game.fame.dread < m.reqDread) return false;
   if (m.reqAlignment && !m.reqAlignment.includes(alignment.type)) return false;
+  // Her talks first, and a rest between scenes (game/bondPacing.ts).
+  if (bondScenePace(m, c, game)) return false;
   return true;
 }
 
@@ -65,6 +68,9 @@ export function getMilestoneGaps(
     gaps.push(`Renown ${game.fame.renown}/${m.reqRenown}`);
   if (m.reqDread !== undefined && game.fame.dread < m.reqDread) gaps.push(`Dread ${game.fame.dread}/${m.reqDread}`);
   if (m.reqAlignment && !m.reqAlignment.includes(alignment.type)) gaps.push(`Path: ${m.reqAlignment.join(" or ")}`);
+  // Pacing last, and only once the authored talk it names (if any) is heard, so one "next talk" is shown.
+  const pace = m.reqTalk && !heardTalk(game, c.id, m.reqTalk) ? null : bondScenePace(m, c, game);
+  if (pace) gaps.push(pace);
   return gaps;
 }
 
@@ -120,17 +126,30 @@ export const PortraitPair: React.FC<{ a?: Companion; b?: Companion; className?: 
 );
 
 /** Requirement pill: jade with a tick when met, vermilion when still missing. */
-export const ReqChip: React.FC<{ label: string; met: boolean }> = ({ label, met }) => (
-  <span
-    className={cx(
-      "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums",
-      met ? "bg-jade/12 text-jade" : "bg-vermilion/10 text-vermilion"
-    )}
-  >
-    {met ? <Check className="h-3 w-3" aria-hidden="true" /> : <Lock className="h-2.5 w-2.5" aria-hidden="true" />}
-    {label}
-  </span>
-);
+export const ReqChip: React.FC<{ label: string; met: boolean; /** Where it comes from (opens the where-to-find sheet). */ onFind?: () => void }> = ({
+  label,
+  met,
+  onFind,
+}) => {
+  const cls = cx(
+    "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums",
+    met ? "bg-jade/12 text-jade" : "bg-vermilion/10 text-vermilion"
+  );
+  const inner = (
+    <>
+      {met ? <Check className="h-3 w-3" aria-hidden="true" /> : <Lock className="h-2.5 w-2.5" aria-hidden="true" />}
+      {label}
+    </>
+  );
+  // A missing ingredient can be tapped to see where it is made or found.
+  return onFind && !met ? (
+    <button type="button" className={cx(cls, "underline decoration-dotted underline-offset-2")} onClick={onFind} aria-label={`${label}: where to find it`}>
+      {inner}
+    </button>
+  ) : (
+    <span className={cls}>{inner}</span>
+  );
+};
 
 const STAT_TONE = {
   vermilion: "bg-vermilion/10 text-vermilion",

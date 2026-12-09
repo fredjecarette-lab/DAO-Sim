@@ -9,7 +9,7 @@ import { DAO_SKILLS, MAIDEN_QUESTLINES, daoRankCost, daoSkillReqRealm, getInsigh
 import { createInitialResources, createInitialScrolls } from "../data/craftingData";
 import { generateSpiritWalkEncounter } from "../data/spiritWalkData";
 import { remember } from "../game/freshPick";
-import { SOCIAL_PACING, canAutoWhisper, canRumor, countSocial } from "../game/socialClock";
+import { SOCIAL_PACING, canAutoWhisper, canRumor, countSocial, dateKey } from "../game/socialClock";
 import { pickEligibleDispatch } from "../data/storyQuests";
 import { CITIES, REALM_OUTPOSTS, getCampaignStages } from "../data/worldData";
 import { generateHallPetition, rememberPetition } from "../data/sectBuildings";
@@ -592,6 +592,8 @@ export function useCultivationActions(
 
       const stage = prev.maidenQuests[companionId] ?? 0;
       if (stage >= 3) return prev;
+      // One step of her court quest per real day (playtest: sworn in five minutes).
+      if (prev.maidenQuestDay?.[companionId] === dateKey()) return prev;
       const step = questDef.steps[stage];
       if (!step) return prev;
 
@@ -631,6 +633,7 @@ export function useCultivationActions(
           ...prev.maidenQuests,
           [companionId]: nextStage,
         },
+        maidenQuestDay: { ...(prev.maidenQuestDay ?? {}), [companionId]: dateKey() },
         storyFlags:
           completed && !prev.storyFlags.includes(`maiden_done_${companionId}`)
             ? [...prev.storyFlags, `maiden_done_${companionId}`]

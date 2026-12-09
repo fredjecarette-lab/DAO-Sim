@@ -1,3 +1,6 @@
+import { Capacitor } from "@capacitor/core";
+import { Directory, Encoding, Filesystem } from "@capacitor/filesystem";
+import { Share } from "@capacitor/share";
 import React, { useState } from "react";
 import { Copy, Check, Upload, RotateCcw, Download } from "lucide-react";
 import { Button, InkIcon, ScrollHeader, Seal, cx } from "./ui";
@@ -102,15 +105,30 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     }
   };
 
-  // Save file download/upload: works on phones (Files app / Downloads) and survives a cleared browser.
-  const handleDownload = () => {
+  // Save file download/upload: survives a cleared browser. In the Android app a browser download goes nowhere (the
+  // WebView drops it, yet said “downloaded”: owner, Dec 2026), so there the file is written to the app's cache and handed
+  // to the share sheet: Gmail, Drive or Files take it as an attachment.
+  const handleDownload = async () => {
+    const name = `fated-dao-save-${new Date().toISOString().slice(0, 10)}.json`;
+    if (Capacitor.isNativePlatform()) {
+      try {
+        const { uri } = await Filesystem.writeFile({ path: name, data: serializedSave, directory: Directory.Cache, encoding: Encoding.UTF8 });
+        markSaveExported();
+        await Share.share({ title: "Fated Dao save", dialogTitle: "Send your save", files: [uri] });
+        setFeedback({ type: "ok", msg: "Save file ready to send." });
+      } catch (err) {
+        // Closing the share sheet without picking anything is not a failure.
+        if (/cancel/i.test(String((err as Error)?.message ?? err))) return;
+        setFeedback({ type: "err", msg: "Couldn't create the save file on this device." });
+      }
+      return;
+    }
     try {
       const blob = new Blob([serializedSave], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      const stamp = new Date().toISOString().slice(0, 10);
       a.href = url;
-      a.download = `fated-dao-save-${stamp}.json`;
+      a.download = name;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -324,7 +342,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         </p>
         <div className="grid grid-cols-2 gap-2.5">
           <Button variant="gold" size="sm" onClick={handleDownload} icon={<Download className="h-4 w-4" />}>
-            Download
+            {Capacitor.isNativePlatform() ? "Send file" : "Download"}
           </Button>
           <label className="pressable inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-md border-[1.5px] border-ink/35 px-3 text-[13px] font-bold text-ink hover:bg-paper-4/70">
             <Upload className="h-4 w-4" />

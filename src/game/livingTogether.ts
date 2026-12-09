@@ -208,10 +208,14 @@ function freshBreakthroughNote(state: GameState, id: string): { text: string; th
   const band = realm <= 4 ? "early" : realm <= 9 ? "mid" : "late";
   const realmName = REALM_NAMES_SHORT[realm] ?? "a new realm";
   const said = alreadySaid(state, id);
+  // Compared by template, not by the filled text: the same note sent at an earlier realm (another {realm}
+  // filled in) counts as said (playtest: one congratulation came back at every breakthrough).
+  const saidTemplate = (tpl: string) =>
+    !tpl.includes("{realm}") ? said.has(tpl) : [...REALM_NAMES_SHORT, "a new realm"].some((r) => said.has(tpl.replace(/\{realm\}/g, r)));
   const fresh = (BREAKTHROUGH_NOTES[id] ?? [])
-    .filter((n) => n.band === band && passesGate(state, id, n))
+    .filter((n) => n.band === band && passesGate(state, id, n) && !saidTemplate(n.text))
     .map((n) => ({ text: n.text.replace(/\{realm\}/g, realmName), thought: n.thought.replace(/\{realm\}/g, realmName) }))
-    .filter((n) => !said.has(n.text) && !namesSomeoneUnmet(state, id, `${n.text}\n${n.thought}`));
+    .filter((n) => !namesSomeoneUnmet(state, id, `${n.text}\n${n.thought}`));
   return fresh.length ? fresh[Math.floor(Math.random() * fresh.length)] : null;
 }
 

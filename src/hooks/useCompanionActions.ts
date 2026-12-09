@@ -413,6 +413,7 @@ export function useCompanionActions(
           ...(prev.companionGiftQuota ?? {}),
           [companionId]: { day: prev.day, count: usedToday + 1 },
         },
+        giftsGiven: { ...(prev.giftsGiven ?? {}), [companionId]: (prev.giftsGiven?.[companionId] ?? 0) + 1 },
         companions: prev.companions.map((c) => {
           if (c.id !== companionId) return c;
           const next = {

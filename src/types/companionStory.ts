@@ -224,6 +224,8 @@ export interface CompanionTalk {
      * Domain maidens also count as 5 once wed.
      */
     minMilestones?: number;
+    /** Not offered once more than this many bond scenes are done (a talk written for an earlier stage). */
+    maxMilestones?: number;
     /** Real hours that must pass since the previous authored talk with this companion. */
     restHours?: number;
     /** Samsara echoes: how close you were to her in your last life. */

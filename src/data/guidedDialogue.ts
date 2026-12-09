@@ -2625,8 +2625,9 @@ export function evaluateTailoredGift(
   // she is; her own authored reply comes back every so often (playtest: replies felt the same every time).
   const male = companion.gender === "male";
   const favs = companion.favoriteThings ?? [];
-  const given = state?.giftsTried?.[companion.id]?.length ?? 0;
-  const seed = (state?.day ?? 0) * 7 + given * 3 + item.key.length;
+  // Seeded by every gift given (not by the kinds tried), so the same gift twice in a row gets a new answer.
+  const given = state?.giftsGiven?.[companion.id] ?? state?.giftsTried?.[companion.id]?.length ?? 0;
+  const seed = (state?.day ?? 0) * 7 + given * 5 + item.key.length;
   const useOwn = Boolean(ownReply) && seed % (isLoved ? 2 : 3) === 0;
   if (useOwn && ownReply) {
     replyText = ownReply.text.replace(/\{gift\}/g, item.name);

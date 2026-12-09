@@ -113,6 +113,8 @@ import { SKILL_DEFS } from "./data/skills/skillDefs";
 import { levelForXp, levelProgress } from "./data/skills/xp";
 import { getMeditationSpot } from "./data/skills/inner";
 import { useLevelUpAnnouncement, useMasteryCard } from "./components/skills/LevelUpToast";
+import { useCardTurn } from "./hooks/useCardTurn";
+import { getPref, setPref } from "./game/prefs";
 import { MasteryCard } from "./components/skills/MasteryCard";
 import { OutfitFindCard, useOutfitFind } from "./components/skills/Outfits";
 import { CollectionLogHost } from "./components/collection/CollectionLog";
@@ -646,7 +648,11 @@ export default function App() {
     rootPromptShown.current = true;
     setRootOpen(true);
   }, [creatorOpen, pivotalScene, game.protagonist.customized, game.cultivation.rootChoicePending]);
-  const [muted, setMuted] = useState(false);
+  const [muted, setMuted] = useState(() => {
+    const m = Boolean(getPref("muted"));
+    sound.muted = m;
+    return m;
+  });
 
   const [offlineGainNotice, setOfflineGainNotice] = useState<AwaySummary | null>(null);
   // Filled by the offline-progress updater, shown by the effect below.
@@ -923,8 +929,7 @@ export default function App() {
           return addToInbox(filed, { kind: reach.dream, companionId: reach.companionId, text: reach.text, thought: reach.innerThought, at: now });
         }
         // The visit arrives as its own card (VisitCard), not inside her chat log; answering
-        // the card files it into her history.
-        sound.message();
+        // the card files it into her history. (No chime: the card is notice enough.)
         return {
           ...countSocial(prev, "message", now),
           lastReachOutAt: now,
@@ -981,7 +986,7 @@ export default function App() {
 
   // The main story waits for the player to read on (the story tile glows); when a scene becomes
   // ready, a slip says so once, on whichever screen the player is on, and opens the story scroll.
-  const storyReadyNotified = useRef<string | null>(null);
+  const storyReadyNotified = useRef<string | null>(getPref("storyFlashFor") || null);
   useEffect(() => {
     const ch = MAIN_STORY_CHAPTERS[game.storyChapterIndex];
     const bt = ch?.beats[game.storyBeatIndex];
@@ -989,6 +994,7 @@ export default function App() {
     if (storyReadyNotified.current === bt.id) return;
     if (!evaluateStoryObjective(bt, game, economy.playerPower).met) return;
     storyReadyNotified.current = bt.id;
+    setPref("storyFlashFor", bt.id);
     if (game.tutorial?.status === "active") return;
     sound.message();
     setStoryFlash({
@@ -1019,6 +1025,7 @@ export default function App() {
     const next = !muted;
     sound.muted = next;
     setMuted(next);
+    setPref("muted", next);
   };
 
   const handleActionJump = (target: JumpTarget, subTab?: string) => {
@@ -1234,15 +1241,18 @@ export default function App() {
 
       let nextPending = prev.pendingDispatches ?? [];
       let storyNote = "";
+      let rumorCounted = false;
       if (
         prev.protagonist.customized &&
         nextMeditates >= 4 &&
         nextPending.length < 1 &&
+        canRumor(prev) &&
         Math.random() < 0.04
       ) {
         const ev = pickEligibleDispatch(prev);
         if (ev) {
           nextPending = [...nextPending, ev];
+          rumorCounted = true;
           storyNote = ` Mid-meditation resonance stirred a sect rumor (${ev.title}).`;
         }
       }
@@ -1252,6 +1262,7 @@ export default function App() {
         ...qiGainFields(prev, qiGain),
         stones: prev.stones + foundStones,
         pendingDispatches: nextPending,
+        ...(rumorCounted ? { socialDay: countSocial(prev, "rumor").socialDay } : {}),
         counters: {
           ...prev.counters,
           meditates: nextMeditates,
@@ -3650,7 +3661,12 @@ export default function App() {
     guideOpen || Boolean(pivotalScene) || rootOpen || Boolean(activeChatId) || Boolean(activeDispatch) || Boolean(gateGreetId) ||
     Boolean(freeTalkId) || storyOpen || chronicleOpen || chapterCardIdx !== null || Boolean(discovery) || wordShown ||
     game.tutorial?.status === "active";
-  const momentOpen = Boolean(game.pendingMoment) && !momentBlocked;
+  // Moments that come by themselves (a hall memory, a gathering moment, a scene at work) take their turn like the
+  // other cards, so hall memories don't chain one straight after another; the ones you just caused open at once.
+  const pm = game.pendingMoment;
+  const momentKey = !pm || momentBlocked ? null : pm.kind === "hall" ? `hall:${pm.buildingId}` : pm.kind === "gather" ? `gather:${pm.nodeId}` : pm.kind === "work" ? `work:${pm.companionId}:${pm.index}` : null;
+  const momentTurn = useCardTurn(momentKey);
+  const momentOpen = Boolean(pm) && !momentBlocked && (momentKey == null || momentTurn);
   const closeMoment = () => setGame((prev) => resolveMoment(prev));
   useEffect(() => {
     if (discovery || somethingOpen || wordShown || momentOpen) return;
@@ -3909,6 +3925,10 @@ export default function App() {
   const levelUpNews = useLevelUpAnnouncement(game);
   const [masteryNews, closeMasteryNews] = useMasteryCard(levelUpNews);
   const [outfitFind, closeOutfitFind] = useOutfitFind(game);
+  // Cards that open by themselves take turns, with a breath between them (useCardTurn).
+  const tutorialOn = game.tutorial?.status === "active";
+  const masteryTurn = useCardTurn(!tutorialOn && masteryNews ? masteryNews.key : null);
+  const outfitTurn = useCardTurn(!tutorialOn && !masteryNews && outfitFind ? `${outfitFind.skill}:${outfitFind.piece}` : null);
   const wardrobeNews = useWardrobeAnnouncement(game, setGame, boot.phase === "done");
   // Looks already earned when the game opens are announced quietly (the log and the Wardrobe badge): the
   // banner covered the top bar for seconds after every launch. Only vestments that arrive in play get it.
@@ -4666,12 +4686,12 @@ export default function App() {
           openCompanionChat(cid);
         }}
       />
-      <OutfitFindCard game={game} find={game.tutorial?.status !== "active" && !masteryNews ? outfitFind : null} onClose={closeOutfitFind} />
+      <OutfitFindCard game={game} find={outfitTurn ? outfitFind : null} onClose={closeOutfitFind} />
       <TotalLevelCard game={game} setGame={setGame} hold={game.tutorial?.status === "active" || Boolean(masteryNews) || Boolean(outfitFind) || Boolean(game.activeCombat)} />
       <CollectionLogHost game={game} setGame={setGame} hold={game.tutorial?.status === "active" || Boolean(masteryNews) || Boolean(outfitFind) || Boolean(game.activeCombat)} />
       <TrailsHost game={game} setGame={setGame} onJump={handleActionJump} hold={game.tutorial?.status === "active" || Boolean(masteryNews) || Boolean(outfitFind) || Boolean(game.activeCombat)} />
       <MasteryCard
-        news={game.tutorial?.status !== "active" ? masteryNews : null}
+        news={masteryTurn ? masteryNews : null}
         onClose={closeMasteryNews}
         onOpenSkill={(skill) => openSkillInPlace(skill)}
       />

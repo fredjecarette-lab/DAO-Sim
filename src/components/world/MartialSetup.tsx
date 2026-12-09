@@ -94,7 +94,7 @@ export const MartialSetup: React.FC<{
                 {/* The style's painting (art/gemini/skills), dimmed to ink when not the one you fight with; the seal stands in until one exists. */}
                 <span className={cx("relative block aspect-square w-full overflow-hidden rounded-md transition-opacity duration-200", !on && "opacity-60")}>
                   {artFor("skills", s) ? (
-                    <DaoImg src={artFor("skills", s)!} alt="" className={cx("h-full w-full scale-110 object-cover", !on && "grayscale")} />
+                    <DaoImg src={artFor("skills", s)!} alt="" className={cx("h-full w-full bg-paper-3 object-contain p-1", !on && "grayscale")} />
                   ) : (
                     <span className="grid h-full w-full place-items-center bg-paper-3">
                       <Seal glyph={L.glyph} tone={on ? L.tone : "muted"} size={40} />
@@ -161,7 +161,7 @@ export const MartialSetup: React.FC<{
                 />
                 <div className="flex items-center gap-2">
                   {artFor("skills", k.id, true) ? (
-                    <DaoImg src={artFor("skills", k.id, true)!} alt="" className="h-9 w-9 shrink-0 rounded-md object-cover" />
+                    <DaoImg src={artFor("skills", k.id, true)!} alt="" className="h-9 w-9 shrink-0 object-contain" />
                   ) : (
                     <Seal glyph={k.glyph} tone={k.tone} size={28} />
                   )}

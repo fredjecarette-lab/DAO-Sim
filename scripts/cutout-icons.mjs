@@ -6,7 +6,7 @@
 //
 //   node scripts/cutout-icons.mjs                    every icon under src/art/gemini/items (gear: pass gear/recipe, gear/slot)
 //   node scripts/cutout-icons.mjs path/a.webp ...    just these
-//   (art-intake runs it on new items/*, gear/recipe and gear/slot pictures)
+//   (art-intake runs it on new items/*, props/*, gear/recipe, gear/slot, skills, techniques, blessings and roots pictures)
 
 import fs from "node:fs";
 import path from "node:path";

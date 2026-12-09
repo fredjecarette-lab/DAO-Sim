@@ -971,6 +971,29 @@ export function rollGearRarity(
   return "Common";
 }
 
+/**
+ * Rarity of a piece found in a fight (hunts, elites, guardians, groves). Drops roll their own fixed table, never your
+ * forge's luck, and never Immortal: the forge makes the best everyday pieces, while what only a fight gives is the
+ * guardians' legendaries (owner, Dec 2026: “crafting should usually give better stuff of base items, epic special
+ * things only found in fighting”).
+ */
+export const DROP_RARITY_ODDS: Record<"regular" | "elite" | "guardian" | "grove", Partial<Record<GearRarity, number>>> = {
+  regular: { Heaven: 0, Earth: 0.02, Spirit: 0.18 },
+  elite: { Heaven: 0.01, Earth: 0.09, Spirit: 0.35 },
+  guardian: { Heaven: 0.05, Earth: 0.2, Spirit: 0.45 },
+  grove: { Heaven: 0.02, Earth: 0.1, Spirit: 0.33 },
+};
+export function rollDropRarity(source: keyof typeof DROP_RARITY_ODDS, rnd: () => number = Math.random): GearRarity {
+  const odds = DROP_RARITY_ODDS[source];
+  let roll = rnd();
+  for (const r of ["Heaven", "Earth", "Spirit"] as const) {
+    const p = odds[r] ?? 0;
+    if (roll < p) return r;
+    roll -= p;
+  }
+  return "Common";
+}
+
 export function createGearInstance(
   recipe: ForgeRecipeDef,
   rarity: GearRarity

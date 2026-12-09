@@ -12,9 +12,13 @@ export interface Prefs {
   geminiKey: string;
   /** Gemini model for Free talk; empty uses the default (src/ai/freeTalk.ts). */
   geminiModel: string;
+  /** Sound off (Menu, Settings): kept on this device, so it stays off after the app restarts. */
+  muted?: boolean;
+  /** The last story scene whose “ready” slip was shown, so it is said once, not again at every launch. */
+  storyFlashFor?: string;
 }
 
-const DEFAULTS: Prefs = { showChoiceEffects: false, geminiKey: "", geminiModel: "" };
+const DEFAULTS: Prefs = { showChoiceEffects: false, geminiKey: "", geminiModel: "", muted: false, storyFlashFor: "" };
 const KEY = "dao:prefs";
 const EVENT = "dao:prefs-changed";
 

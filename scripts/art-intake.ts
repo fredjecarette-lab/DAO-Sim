@@ -164,7 +164,7 @@ for (const it of placeable) {
       fs.writeFileSync(out, await img.webp({ quality: 90 }).toBuffer());
     }
     // Item and gear icons show as cut-outs in chips, frames and lists: remove a painted paper background.
-    if (it.cat!.startsWith("items/") || it.cat!.startsWith("props/") || it.cat === "gear/recipe" || it.cat === "gear/slot") {
+    if (it.cat!.startsWith("items/") || it.cat!.startsWith("props/") || it.cat === "gear/recipe" || it.cat === "gear/slot" || ["skills", "techniques", "blessings", "roots"].includes(it.cat!)) {
       const { cutout } = await import("./cutout-icons.mjs");
       if (await cutout(out)) it.notes.push("paper background cut out");
     }

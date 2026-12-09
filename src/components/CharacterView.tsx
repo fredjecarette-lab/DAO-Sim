@@ -21,7 +21,6 @@ import { CITIES } from "../data/worldData";
 import { About, Tag } from "./world/parts";
 import { useSleek } from "../utils/uiStyle";
 import { DaoTreeView } from "./character/DaoTreeView";
-import { daoAffordableCount } from "../data/skillsAndQuests";
 import { Button, FadeSwitch, FilterChips, FoldToggle, Panel, ProgressBar, RibbonTabs, ribbonTapJustHappened, ScrollHeader, ArtSeal, Seal, SmoothCollapse, StatTile, Stagger, cx } from "./ui";
 
 const SUB_ORDER = ["hero", "bag", "life", "skills", "arts"];
@@ -119,7 +118,7 @@ export const CharacterView: React.FC<CharacterViewProps> = (props) => {
           { id: "hero", label: "Hero", badge: spareGear || undefined },
           { id: "bag", label: "Bag" },
           { id: "life", label: "Life" },
-          { id: "skills", label: "Dao Tree", badge: daoAffordableCount(game) || undefined },
+          { id: "skills", label: "Dao Tree" },
           { id: "arts", label: "Arts" },
         ]}
       />

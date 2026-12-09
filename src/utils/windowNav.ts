@@ -41,3 +41,13 @@ export function registerWindowLayer(): () => void {
 export function backdropCarriesOver(): boolean {
   return openLayers > 0 || performance.now() - lastClosedAt < 250;
 }
+
+/** A card that opens by itself (a find, a milestone, a mastery perk, a moment) waits while any window or dialog is
+ *  open and for a breath after the last one closed, so cards come one at a time instead of chaining (playtest,
+ *  Dec 2026: “bombarded with notifications”). Poll it; true means wait. */
+export const CARD_BREATH_MS = 20_000;
+export function cardMustWait(): boolean {
+  if (openLayers > 0) return true;
+  if (typeof document !== "undefined" && document.querySelector('[role="dialog"], [aria-modal="true"]')) return true;
+  return performance.now() - lastClosedAt < CARD_BREATH_MS;
+}

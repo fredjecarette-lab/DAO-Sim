@@ -27,6 +27,7 @@ import { personalize } from "../../game/playerName";
 import { Portrait } from "../companions/shared";
 import { ParchmentDialog } from "../cultivate/ParchmentDialog";
 import { Button, FoldToggle, ProgressBar, Seal, Sheet, SmoothCollapse, cx } from "../ui";
+import { cardMustWait } from "../../utils/windowNav";
 
 type SetGame = React.Dispatch<React.SetStateAction<GameState>>;
 const OPEN_EVENT = "dao:open-trails";
@@ -313,7 +314,7 @@ const SlipCard: React.FC<{ game: GameState; setGame: SetGame; hold?: boolean; on
   const [tick, setTick] = useState(0);
   useEffect(() => {
     if (!pending || shown || hold) return;
-    if (document.querySelector('[role="dialog"]')) {
+    if (cardMustWait()) {
       const t = window.setTimeout(() => setTick((n) => n + 1), 1500);
       return () => window.clearTimeout(t);
     }

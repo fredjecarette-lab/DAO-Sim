@@ -97,12 +97,12 @@ export const MARTIAL_TUNING = {
   duelXpFloor: 0.2,
   /** Outgrown creatures teach less (playtest, Dec 2026: Lv.60 fighters earned more felling Lv.20 creatures than their
    *  own). Past huntXpGrace Combat Levels above a creature, each level takes huntXpStep off its XP, down to huntXpFloor. */
-  huntXpGrace: 5,
+  huntXpGrace: 4,
   /** A kill pays its XP for the time the fight was built to last: felled much faster, it pays at most this many times
    *  its ground's XP per second for the time it really took (owner's save, Dec 2026: felling the first creature in 5 s
    *  paid five times the next ground, Lv.13 in well under an hour). */
   huntXpPaceCap: 1.25,
-  huntXpStep: 0.08,
+  huntXpStep: 0.12,
   huntXpFloor: 0.1,
   /** Party companions gain this share of your hunting XP as battle experience (levels). */
   companionXpShare: 0.25,
@@ -113,8 +113,9 @@ export const MARTIAL_TUNING = {
   gearChance: 1 / 260,
   eliteGearChance: 1 / 45,
   /** Kills of the zone's regular creatures before its elite shows itself; elite kills before the guardian. */
-  eliteUnlockKills: 150,
-  bossUnlockEliteKills: 12,
+  /** Lowered from 150 / 12 in Dec 2026 (owner's save: by the time the guardian showed, it could no longer touch them). */
+  eliteUnlockKills: 80,
+  bossUnlockEliteKills: 6,
 
   /** Bestiary: lore revealed at these kill counts; damage bonus against that creature at 100 / 1000. */
   loreKills: [1, 100, 1000],
@@ -133,7 +134,9 @@ export const MARTIAL_TUNING = {
 
 /** A creature's level: 1 + zone × 7 + rank − 1, so a ground spans seven levels (its elite and guardian a step or two
  *  above) and the last ground's guardian stands at 99 (the Martial overhaul; game/combatMath.ts tierLevels). */
+export const GUARDIAN_LEVEL_LEAD = 2;
 export function monsterLevel(zoneIndex: number, rank: number): number {
-  return Math.min(99, 1 + zoneIndex * 7 + (rank - 1));
+  // A guardian stands GUARDIAN_LEVEL_LEAD levels above its elite, so it is still a fight when you first meet it.
+  return Math.min(99, 1 + zoneIndex * 7 + (rank - 1) + (rank >= 10 ? GUARDIAN_LEVEL_LEAD : 0));
 }
 

@@ -6,6 +6,7 @@ import { TOTAL_LEVEL_MILESTONES, totalLevelMilestonesReached, type TotalLevelMil
 import { totalSkillLevel } from "../../game/skillsEngine";
 import { ParchmentDialog } from "../cultivate/ParchmentDialog";
 import { Seal } from "../ui";
+import { cardMustWait } from "../../utils/windowNav";
 
 export const TotalLevelCard: React.FC<{ game: GameState; setGame: React.Dispatch<React.SetStateAction<GameState>>; hold?: boolean }> = ({ game, setGame, hold }) => {
   const total = totalSkillLevel(game);
@@ -16,7 +17,7 @@ export const TotalLevelCard: React.FC<{ game: GameState; setGame: React.Dispatch
   const [tick, setTick] = useState(0);
   useEffect(() => {
     if (!top || top.at <= announced || shown || hold) return;
-    if (document.querySelector('[role="dialog"]')) {
+    if (cardMustWait()) {
       const t = window.setTimeout(() => setTick((n) => n + 1), 1500);
       return () => window.clearTimeout(t);
     }

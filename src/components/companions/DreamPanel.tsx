@@ -2,6 +2,7 @@
 // tells you her dream, then five chapters each ask something real of you; each plays as a full-screen scene, and
 // the fifth ends on the celebration: her own painting, the court's toasts and the lasting gift to the sect.
 import React, { useState } from "react";
+import { showWhereToFind } from "../../data/itemSources";
 import type { Companion, GameState } from "../../types/game";
 import { Button, Panel, ScrollHeader } from "../ui";
 import { ReqChip, TapClamp } from "./shared";
@@ -155,9 +156,13 @@ export const DreamPanel: React.FC<{
       )}
       {need && (
         <div className="mt-2 flex flex-wrap gap-1.5">
-          {need.parts.map((x) => (
-            <ReqChip key={x.label} label={x.label} met={x.met} />
-          ))}
+          {need.parts.map((x) => {
+            // A missing material can be tapped to see where it is gathered.
+            const mat = need.resources?.find((m) => `${m.n} ${m.name}` === x.label);
+            return (
+              <ReqChip key={x.label} label={x.label} met={x.met} onFind={mat ? () => showWhereToFind("resource", mat.key, mat.name) : undefined} />
+            );
+          })}
           {need.waitMs > 0 && <ReqChip label={`In ${formatDuration(need.waitMs)}`} met={false} />}
         </div>
       )}

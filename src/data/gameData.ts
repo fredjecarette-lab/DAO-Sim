@@ -1,4 +1,5 @@
 import { PAIR_ARCS_A } from "./companions/pairArcsA";
+import { getCompanionPack } from "./companions";
 import { MARTIAL_TUNING } from "./martial/tuning";
 import { duelFoe } from "../game/combatMath";
 import { marksBonuses } from "../game/daoMarks";
@@ -6,7 +7,7 @@ import { inscriptionBonus } from "./cultivation/inscriptions";
 import { fameBonuses } from "./fameRanks";
 import { householdBonuses } from "../game/household";
 import { dreamBonuses } from "../game/dreams";
-import { bondEconomy } from "../game/bondLadder";
+import { bondEconomy, bondRung } from "../game/bondLadder";
 import { PAIR_ARCS_B } from "./companions/pairArcsB";
 import { defaultMartial, findMonster } from "../game/martialEngine";
 import { domainRuleStonesPerSec } from "./domains";
@@ -2153,12 +2154,21 @@ export function defaultState(): GameState {
   };
 }
 
+/**
+ * The stage label follows the bond scenes actually shared (the Bond Ladder rung), not the stats alone, so it
+ * never claims a step the romance hasn't reached (playtest: "Dao Companion" at five hearts with no kiss).
+ * Women: Entangled after the first kiss (rung 2), Dao Companion after the first night (rung 4) or a crown.
+ * Men: Sworn Brother and Blood General once the brotherhood has its scenes (rung 4) or a title.
+ */
 export function computeRomanceStage(c: Companion): RomanceStage {
+  const rung = Math.max(bondRung(c), getCompanionPack(c.id) ? 0 : c.completedMilestones?.length ?? 0);
+  const crowned = Boolean(c.formalRank);
   if (c.gender === "male") {
-    if (c.awe >= 70 && (c.trust >= 50 || c.corruption >= 40)) {
+    const sworn = crowned || rung >= 4;
+    if (sworn && c.awe >= 70 && (c.trust >= 50 || c.corruption >= 40)) {
       return "Blood General";
     }
-    if (c.affection >= 65 && c.trust >= 50) {
+    if (sworn && c.affection >= 65 && c.trust >= 50) {
       return "Sworn Brother";
     }
     if (c.trust >= 40 || c.affection >= 40) {
@@ -2167,16 +2177,18 @@ export function computeRomanceStage(c: Companion): RomanceStage {
     if (c.affection >= 18 || c.trust >= 20) return "Acquaintance";
     return "Stranger";
   }
-  if (c.corruption >= 65 && (c.affection >= 55 || c.awe >= 65)) {
+  const kissed = crowned || rung >= 2 || (c.kissCount ?? 0) > 0;
+  const night = crowned || rung >= 4 || (c.trystCount ?? 0) > 0;
+  if (kissed && c.corruption >= 65 && (c.affection >= 55 || c.awe >= 65)) {
     return "Corrupted Thrall";
   }
-  if (c.affection >= 80 && c.trust >= 50) {
+  if (night && c.affection >= 80 && c.trust >= 50) {
     return "Dao Companion";
   }
   if (c.awe >= 70 && c.corruption <= -40) {
     return "Devoted Disciple";
   }
-  if (c.affection >= 55) return "Entangled";
+  if (kissed && c.affection >= 55) return "Entangled";
   if (c.affection >= 35 || c.trust >= 40) return "Confidant";
   if (c.affection >= 18 || c.trust >= 20) return "Acquaintance";
   return "Stranger";

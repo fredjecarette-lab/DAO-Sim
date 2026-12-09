@@ -49,6 +49,7 @@ import { SharedNightsPanel } from "./SharedNightsPanel";
 import { DreamPanel } from "./DreamPanel";
 import { XP_TABLE } from "../../data/skills/xp";
 import { dateKey } from "../../game/socialClock";
+import { showWhereToFind } from "../../data/itemSources";
 import { WEDDING_BOND_SCENES, domainStage, getDomainCourtByCompanion } from "../../data/domains";
 import { HALL_SIGNATURE_COMPANIONS, getCompanionHallFit } from "../../data/sectBuildings";
 import { BUILDINGS } from "../../data/gameData";
@@ -240,8 +241,12 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
       maidenReqs.push({ label: `${amt} ${CROPS[k].name}`, met: (herbs[k] ?? 0) >= amt })
     );
   }
+  // One step of her court quest per real day.
+  const questDoneToday = gameState.maidenQuestDay?.[c.id] === dateKey();
+  if (activeQuestStep && questDoneToday) maidenReqs.push({ label: "Tomorrow", met: false });
   const canAffordQuest = activeQuestStep
-    ? c.affection >= activeQuestStep.reqAffection &&
+    ? !questDoneToday &&
+      c.affection >= activeQuestStep.reqAffection &&
       (activeQuestStep.reqStones === undefined || stones >= activeQuestStep.reqStones) &&
       (activeQuestStep.reqIncense === undefined || incenseCount >= activeQuestStep.reqIncense) &&
       (activeQuestStep.reqPower === undefined || playerPower >= activeQuestStep.reqPower) &&
@@ -254,7 +259,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
   /** What the current bond-quest step asks for (each with whether it is met). */
   const bondReqsFor = (step: NonNullable<ReturnType<typeof getCompanionBondQuest>>["steps"][number]) => {
     const forgedCount = Math.max(gameState.counters?.forged ?? 0, gameState.inventoryGear?.length ?? 0);
-    const reqs: { label: string; met: boolean }[] = [
+    const reqs: { label: string; met: boolean; onFind?: () => void }[] = [
       { label: `${affShort} ${step.reqAffection}`, met: c.affection >= step.reqAffection },
     ];
     if (step.reqTrust) reqs.push({ label: `Trust ${step.reqTrust}`, met: c.trust >= step.reqTrust });
@@ -264,14 +269,22 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
     if (step.reqPower) reqs.push({ label: `${step.reqPower} Pwr`, met: playerPower >= step.reqPower });
     if (step.reqForgedCount) reqs.push({ label: `${step.reqForgedCount} Forged`, met: forgedCount >= step.reqForgedCount });
     (Object.entries(step.reqHerbs ?? {}) as [CropKey, number][]).forEach(([k, amt]) =>
-      reqs.push({ label: `${amt} ${CROPS[k].name}`, met: (herbs[k] ?? 0) >= amt })
+      reqs.push({ label: `${amt} ${CROPS[k].name}`, met: (herbs[k] ?? 0) >= amt, onFind: () => showWhereToFind("crop", k, CROPS[k].name) })
     );
     (Object.entries(step.reqResources ?? {}) as [ResourceKey, number][]).forEach(([k, amt]) =>
-      reqs.push({ label: `${amt} ${RESOURCES[k].name}`, met: (gameState.resources?.[k] ?? 0) >= amt })
+      reqs.push({
+        label: `${amt} ${RESOURCES[k].name}`,
+        met: (gameState.resources?.[k] ?? 0) >= amt,
+        onFind: () => showWhereToFind("resource", k, RESOURCES[k].name),
+      })
     );
     (Object.entries(step.reqScrolls ?? {}) as [ScrollKey, number][]).forEach(([k, amt]) => {
       const sDef = SCROLL_RECIPES.find((sr) => sr.key === k);
-      reqs.push({ label: `${amt} ${sDef?.name ?? k}`, met: (gameState.scrolls?.[k] ?? 0) >= amt });
+      reqs.push({
+        label: `${amt} ${sDef?.name ?? k}`,
+        met: (gameState.scrolls?.[k] ?? 0) >= amt,
+        onFind: () => showWhereToFind("scroll", k, sDef?.name ?? k),
+      });
     });
     return reqs;
   };

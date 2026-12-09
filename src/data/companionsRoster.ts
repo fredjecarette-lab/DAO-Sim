@@ -1671,208 +1671,327 @@ const templateName = (title: string) => title.split(":")[0].replace(/\s*\(again\
  * left, the courtyard is simply quiet (null).
  */
 
-/** Generic "pact" pulse event: varied lines so no single sentence is shared by every pair. */
-const PACT_REPLIES = [
-  `“You too? Last night he stayed until the incense burned down, and I still didn't want him to leave... Why compete when we can warm his bedchamber together tonight?”`,
-  `“Steady? I gave up on steady a month ago. Why are we sitting here sighing at each other when we could be sighing at him?”`,
-  `“Every time. He says goodnight at the door and I stand there counting to a hundred. Shall we save ourselves the counting tonight?”`,
-  `“I told myself I'd stop keeping score of who he visits. I've stopped. Let's simply both be there, and there'll be nothing to count.”`,
-  `“Never steady. And he knows it, the wretch. I say we stop competing for his evenings and conspire for one instead.”`,
-  `“Mine skips when he only walks past. Rivals are tiresome. Allies, on the other hand... allies get to share a very good evening.”`,
+/**
+ * The generic pulse scenes' conversations. Each entry is ONE exchange whose lines answer each other (playtest:
+ * the ask and the answer came from separate lists with different picks, so answers didn't follow). One index
+ * picks the whole exchange for a pair, the same whichever of the two speaks first (pairPick).
+ * `intimate`: talks of a night with him; only when both women have shared their first night with him.
+ */
+type Named = (n: string) => string;
+interface Exchange3 { a: Named; b: Named | string; c: string; intimate?: boolean }
+interface Exchange2 { a: Named; b: Named | string; intimate?: boolean }
+
+/** Crowned favourite and a fellow consort, both trusting (rival speaks, favourite answers, rival agrees). */
+const FAV_WARM: Exchange3[] = [
+  {
+    a: (n) => `“The Golden Lotus Hairpin suits you, Sister ${n}. I used to envy your place at his right hand, until I saw how tirelessly you help him restore Cloudpeak.”`,
+    b: (n) => `“You know his heart is vast enough for both of us, ${n}. Come, help me steep his tea. When he finishes meditating, neither of us is letting him sleep early.”`,
+    c: `“A joint ambush in the inner chamber? ...Count me in, Sister.”`,
+    intimate: true,
+  },
+  {
+    a: (n) => `“Your hairpin is crooked, Sister ${n}. Let me fix it. I'd hate the Sovereign to think his favourite can't dress herself.”`,
+    b: (n) => `“There's room at his table for both of us, ${n}. Sit. If we're going to compete, we'll do it over decent tea.”`,
+    c: `“You steep, I'll guard the door. If he so much as yawns, we start the second pot.”`,
+  },
+  {
+    a: (n) => `“I came to quarrel with you over that hairpin, Sister ${n}, and you poured me tea first. That's cheating.”`,
+    b: (n) => `“Envy me if you like, ${n}. Then help me. He hasn't slept properly since the east hall went up.”`,
+    c: `“Allies, then. Only until he sleeps. Possibly tomorrow. We'll review it weekly.”`,
+  },
+  {
+    a: (n) => `“Sister ${n}, I watched you sit up with the sect ledgers all night so he could sleep. I've stopped envying you. Mostly.”`,
+    b: (n) => `“He never once asked me to be the only one, ${n}. Come. Two pots are better than one.”`,
+    c: `“He did say he wanted the court to get along. He didn't say how. I'm in.”`,
+  },
+  {
+    a: (n) => `“The hairpin suits you, ${n}. I'd say so to his face, if he ever stopped looking at you long enough to hear me.”`,
+    b: (n) => `“Keep your envy, ${n}, and bring your best tea. We'll see which of us he thanks first.”`,
+    c: `“Two cups, then, and one sleepless Sovereign. I like those odds.”`,
+  },
 ];
-const PACT_PLANS = [
-  `“I'll bring the warm wine, and you light the incense. The moment he steps inside, we lock the lattice behind him.”`,
-  `“You keep him talking at dinner. I'll have the bath drawn and the lamps turned low before he thinks to ask why.”`,
-  `“The east pavilion, after the second bell. Wear the colour he can't stop looking at. I'll handle the door.”`,
-  `“Tell him there's a matter of sect business that needs his seal, in my rooms. Technically true. I'll have it on the pillow.”`,
-  `“I'll steal the good wine from the kitchen; you steal his evening from the council. Whoever's caught takes the blame.”`,
-  `“Let him think it's tea. It is tea, at first. After that we'll see how long he keeps his composure.”`,
+/** Crowned favourite and a sharper rival (rival teases, favourite boasts, rival answers). */
+const FAV_RIVAL: Exchange3[] = [
+  {
+    a: (n) => `“Another Bolt of Cloud-Silk for the Crowned Favourite? Careful, Sister ${n}: if I brew my best tea for him tonight, he might forget whose pavilion he meant to visit.”`,
+    b: (n) => `“He placed this Golden Lotus Hairpin in my hair with his own hands, ${n}. If you want a taste of his favour tonight, you'll have to impress us both.”`,
+    c: `“Wait, isn't that his footstep outside the screen right now?!”`,
+  },
+  {
+    a: (n) => `“More silk, Sister ${n}? Careful. A favourite who wins everything gets very dull to watch.”`,
+    b: (n) => `“He tied this ribbon himself, ${n}, and badly. I'm never letting anyone retie it.”`,
+    c: `“A ribbon tied badly by the Sovereign himself. ...I hate how much I want one.”`,
+  },
+  {
+    a: (n) => `“Enjoy the Cloud-Silk, ${n}. I've taken the evening he was going to spend admiring it.”`,
+    b: (n) => `“Impress me, ${n}. He's been easy to impress lately. I haven't.”`,
+    c: `“Impress you? ...Then hold the lamp still. I'm about to try very hard.”`,
+  },
+  {
+    a: (n) => `“Cloud-Silk again, ${n}. I'll have to think of something he can't buy. Like my company.”`,
+    b: (n) => `“Favour isn't kept by the jewellery, ${n}. It's kept by being there when he comes back tired.”`,
+    c: `“Then I'll be at the gate before you tonight, Sister. Earlier, and far less tired.”`,
+  },
+  {
+    a: (n) => `“That bolt of silk is lovely, Sister ${n}. I'm told he chose it himself. I'm told he asked me what colour.”`,
+    b: (n) => `“Try, by all means, ${n}. I'll even tell you which tea he likes. I'm that sure of myself.”`,
+    c: `“You're very sure of yourself for someone whose hairpin is crooked. Let me fix it, so the contest is fair.”`,
+  },
 ];
-/** Other fixed lines of the generic pulse events, likewise varied per pair. */
-const AMBUSH_YES = [
-  `“A joint ambush in the inner chamber? ...Count me in, Sister.”`,
-  `“You steep, I'll guard the door. If he so much as yawns, we start the second pot.”`,
-  `“Allies, then. Only for tonight. Possibly tomorrow. We'll review it weekly.”`,
-  `“I came here to quarrel with you and you've made it impossible. Fine. Which tea?”`,
-  `“He did say he wanted the court to get along. He didn't say how. I'm in.”`,
-  `“Two cups, then, and one sleepless Sovereign. I like those odds.”`,
+/** Two women close to him and to each other plan an evening (all intimate). */
+const PACT: Exchange3[] = (
+  [
+  {
+    a: (n) => `“Have you noticed how warm his hands are when he checks our meridians after dusk, ${n}? I can never keep my pulse steady around him.”`,
+    b: `“You too? Last night he stayed until the incense burned down, and I still didn't want him to leave... Why compete when we can warm his bedchamber together tonight?”`,
+    c: `“I'll bring the warm wine, and you light the incense. The moment he steps inside, we lock the lattice behind him.”`,
+  },
+  {
+    a: (n) => `“Have you noticed how he hums when he thinks nobody's listening, ${n}? Off-key. I find it unbearable. I find it lovely.”`,
+    b: `“Off-key, and he never notices. I've caught myself humming it too. Why are we sitting here sighing at each other when we could be sighing at him?”`,
+    c: `“You keep him talking at dinner. I'll have the bath drawn and the lamps turned low before he thinks to ask why.”`,
+  },
+  {
+    a: (n) => `“${n}, when he looks at you during council, do you lose your place too? Tell me it's not only me.”`,
+    b: `“Not only you. I lose my place, my brush and my dignity. Then he says goodnight at the door and I stand there counting to a hundred. Shall we save ourselves the counting tonight?”`,
+    c: `“The east pavilion, after the second bell. Wear the colour he can't stop looking at. I'll handle the door.”`,
+  },
+  {
+    a: (n) => `“Has he ever walked you back to your door, ${n}? He waits until the lamp is lit. Every time.”`,
+    b: `“Every time. I've started lighting it slowly. I told myself I'd stop keeping score of whose door he walks to. Let's simply both be behind the same one, and there'll be nothing to count.”`,
+    c: `“Tell him there's a matter of sect business that needs his seal, in my rooms. Technically true. I'll have it on the pillow.”`,
+  },
+  {
+    a: (n) => `“He remembered the name of my old teacher, ${n}. I said it once, months ago. I can't stop thinking about it.”`,
+    b: `“He remembers everything, the wretch. It's unfair. I say we stop competing for his evenings and conspire for one instead.”`,
+    c: `“I'll steal the good wine from the kitchen; you steal his evening from the council. Whoever's caught takes the blame.”`,
+  },
+  {
+    a: (n) => `“${n}, have you noticed he walks past my window only when he wants me to notice? My heart skips every time.”`,
+    b: `“Mine skips when he only walks past. Rivals are tiresome. Allies, on the other hand... allies get to share a very good evening.”`,
+    c: `“Let him think it's tea. It is tea, at first. After that we'll see how long he keeps his composure.”`,
+  },
+  ] as Exchange3[]
+).map((x) => ({ ...x, intimate: true }));
+/** A guarded woman asks a trusting one about him (ask, answer, softening). */
+const MELT: Exchange3[] = [
+  {
+    a: (n) => `“Tell me honestly, ${n}... A man with such terrifying cultivation and ambition: does he truly treasure the women in his inner court, or are we merely ornaments to his throne?”`,
+    b: `“I wondered the same thing at first. Then I watched him remember every little thing I love, and shield our halls in person. Once you let him past your guard, you'll realise no one in the Nine Heavens protects his own like he does.”`,
+    c: `“...When you put it like that, my chest feels strangely warm. Perhaps I'll stay a little longer the next time he calls for me.”`,
+  },
+  {
+    a: (n) => `“Be honest, ${n}. When a man that powerful smiles at you, how do you know it isn't strategy?”`,
+    b: `“Strategy doesn't ask what I think before a council. He does. Every time, even when he's already decided.”`,
+    c: `“...I'll watch him more closely, then. Not because I believe you. Because I want to.”`,
+  },
+  {
+    a: (n) => `“${n}, you trust him. I can see it. What did it take? I'd like to know the price before I pay it.”`,
+    b: `“No price. I fell ill once and expected to be left behind. He came to my rooms every night of the fever instead. That was all it took.”`,
+    c: `“That's a dangerous thing to say to someone who was looking for a reason to stay guarded.”`,
+  },
+  {
+    a: (n) => `“Tell me, ${n}, have you ever seen him angry? Truly angry? I'd like to know what I'm sharing a mountain with.”`,
+    b: `“Once. A man threatened one of us at the market. He didn't raise his voice, and the man left the valley that night.” *A small smile.* “He was gentle with me the whole way home.”`,
+    c: `“Then I'll stop counting the exits every time I sit at his table. Perhaps. One meal at a time.”`,
+  },
+  {
+    a: (n) => `“${n}. You've been here longer. Does he keep his promises, or only the ones that suit him?”`,
+    b: `“He promised nobody would shame me here. Then I made a mistake in front of the whole sect, and he took the blame before I could open my mouth. That one didn't suit him at all.”`,
+    c: `“You make it sound simple. ...I'll try asking him something real tonight. Don't tell him I said that.”`,
+  },
+  {
+    a: (n) => `“${n}, he's ambitious. Everyone says so. Where does that leave the people standing beside his throne?”`,
+    b: `“He's ambitious, yes. But watch who he looks at before he takes a risk. It's never the throne. It's us.”`,
+    c: `“Hm. I'll give him one more chance to surprise me. He seems to like being given those.”`,
+  },
 ];
-const FOOTSTEP = [
-  `“Wait, isn't that his footstep outside the screen right now?!”`,
-  `“Impress you both? ...Then hold the lamp still. I'm about to try very hard.”`,
-  `“A hairpin. He gave me a whole afternoon. We'll see which of us he remembers at dinner.”`,
-  `“Keep the pin, Sister. I intend to earn something he can't take back out of my hair.”`,
-  `“You're very sure of yourself for someone whose hairpin is crooked. Let me fix it, so the contest is fair.”`,
-  `“Then I accept. Loser pours his tea for a month, and the winner gets to watch.”`,
+/** The less favoured asks the more favoured her secret (ask, answer, vow). */
+const FAVOR: Exchange3[] = [
+  {
+    a: (n) => `“Don't think I haven't noticed, ${n}! Every time the Sovereign walks past the courtyard, his eyes linger on you first. What secret charm are you using on him?”`,
+    b: `“A secret charm? I simply don't hide how much I love being near him. Though if you want a hint... he never turns down a warm cup of tea after cultivating.”`,
+    c: `“Just watch me: next time he visits the pavilion, I'll make sure his heart beats just as fast for me!”`,
+  },
+  {
+    a: (n) => `“${n}! He laughed at your joke at supper. He never laughs at mine. What's your secret?”`,
+    b: `“No charm. I laugh at his jokes before he finishes them. He pretends to be annoyed and then tells me another.”`,
+    c: `“Then I'll find my own way. I'm not copying your laugh. I'll invent something worse and he'll love it more.”`,
+  },
+  {
+    a: (n) => `“Don't pretend, ${n}. He saved you the seat beside him again. Tell me how.”`,
+    b: `“I let him be tired around me. Everyone else wants the Sovereign. I'm happy with the man who falls asleep over the reports.”`,
+    c: `“Thank you for the hint. I'm going to ignore it completely and be myself, loudly.”`,
+  },
+  {
+    a: (n) => `“${n}, you've been humming all morning. Does he have anything to do with that?”`,
+    b: `“Perhaps. I asked him about the old days last night and then actually listened. Try it. Nobody else does.”`,
+    c: `“You make it sound easy. It isn't easy. ...Tell me again what he said about the old days.”`,
+  },
+  {
+    a: (n) => `“Every time you walk into the hall, ${n}, he stops reading. Every time. Explain yourself.”`,
+    b: `“Charm? I told him he was wrong in front of three elders. He's looked at me like that ever since.”`,
+    c: `“Good. I like a contest. Don't be too upset when I win it.”`,
+  },
+  {
+    a: (n) => `“${n}, he went to the library three times today. You were in the library three times today. Coincidence?”`,
+    b: `“I keep his favourite seat warm in the library. It's not magic. It's timing.”`,
+    c: `“Timing, hm? Next time, I'll be standing where he looks first.”`,
+  },
 ];
-const ORNAMENT_ANSWER = [
-  `“I wondered the same thing at first. Then I watched him remember every little thing I love, and shield our halls in person. Once you let him past your guard, you'll realise no one in the Nine Heavens protects his own like he does.”`,
-  `“Ornaments don't get asked what they think before a council. I do. Every time, even when he's already decided.”`,
-  `“I asked him that once, to his face. He didn't answer. He came to my rooms every night of my fever instead. That was the answer.”`,
-  `“An ornament gets polished and put on a shelf. He keeps putting me in charge of things. It's exhausting. It's wonderful.”`,
-  `“He's ambitious, yes. But watch who he looks at before he takes a risk. It's never the throne. It's us.”`,
-  `“I was afraid of the same thing. Then I made a mistake in front of the whole sect, and he took the blame before I could open my mouth.”`,
+/** Two women on the veranda, caught talking about him (ask, answer, tease). */
+const TERRACE: Exchange3[] = [
+  {
+    a: (n) => `“Be honest with me, ${n}: since the Sovereign began restoring Cloudpeak's ancient halls, haven't you caught yourself watching him from the terrace too?”`,
+    b: `“Who wouldn't? When he speaks, it feels as though the mountain itself bows to his voice... Wait, why are you smiling at me like that?”`,
+    c: `“Because he's standing right behind you on the veranda steps right now!”`,
+  },
+  {
+    a: (n) => `“Confess it, ${n}: you walked the long way past the new hall this morning, didn't you? Because he was on the scaffold.”`,
+    b: `“Watching? I was supervising. The masons were slow. ...Fine. I was watching. Why are you grinning?”`,
+    c: `“Because he's been on the stair below us for the whole of that, and he heard every word.”`,
+  },
+  {
+    a: (n) => `“${n}, do you ever stand on the old gate at dusk and think about how this place was ash when he came?”`,
+    b: `“Every morning. He stands on the old gate as if he's remembering where everything used to be. ...What? Why is your face doing that?”`,
+    c: `“Because the terrace carries sound. Ask the Sovereign. He's just there, pretending to read.”`,
+  },
+  {
+    a: (n) => `“Tell the truth, ${n}. When he carried that beam up the stair himself, did you stop breathing too?”`,
+    b: `“He carried it as if the disciples weren't there. Of course I watched. Why are you laughing?”`,
+    c: `“Because you've just described the man walking up behind you, and he's trying very hard not to smile.”`,
+  },
+  {
+    a: (n) => `“Be honest, ${n}: you've started keeping a list of the halls he's raised. I've seen your notebook.”`,
+    b: `“I count the halls he's raised. It's for the records. ...Why do you look so pleased with yourself?”`,
+    c: `“Because the man in your records has stopped to listen. Turn round slowly.”`,
+  },
+  {
+    a: (n) => `“${n}, how often do you look up at the high terrace when he's training? Be honest.”`,
+    b: `“Only once or twice a day. That's hardly anything. ...Stop smiling. What is it?”`,
+    c: `“Because he heard. Look, he's gone red. I didn't know he could do that.”`,
+  },
 ];
-const ORNAMENT_SOFTEN = [
-  `“...When you put it like that, my chest feels strangely warm. Perhaps I'll stay a little longer the next time he calls for me.”`,
-  `“...I'll watch him more closely, then. Not because I believe you. Because I want to.”`,
-  `“That's a dangerous thing to say to someone who was looking for a reason to stay guarded.”`,
-  `“Then I'll stop counting the exits every time I sit at his table. Perhaps. One meal at a time.”`,
-  `“You make it sound simple. ...I'll try asking him something real tonight. Don't tell him I said that.”`,
-  `“Hm. I'll give him one more chance to surprise me. He seems to like being given those.”`,
+/** Two women courting each other dress for his visit (the first is a night's plan). */
+const CRUSH: Exchange2[] = [
+  {
+    a: (n) => `“Hold still, ${n}; let me pin this spirit-orchid in your hair the way he likes it. When he visits tonight, I want him breathless the instant the screen parts.”`,
+    b: (n) => `“Only if you stay beside me on the silk cushions too, Sister ${n}. Serving him together feels ten times sweeter than waiting alone.”`,
+    intimate: true,
+  },
+  {
+    a: (n) => `“Sit still, ${n}, I'm nearly done with your hair. When he walks in tonight I want to watch him forget his own name.”`,
+    b: (n) => `“Only if you sit beside me when he comes, ${n}. I'm braver with company.”`,
+  },
+  {
+    a: (n) => `“Turn your head, ${n}. There. If he says one sensible word tonight, I've failed you.”`,
+    b: (n) => `“And then you'll let me return the favour, ${n}. It's only fair if we both ruin his evening.”`,
+  },
+  {
+    a: (n) => `“Let me lend you my earrings, ${n}. He noticed them on me. He'll notice them twice on you.”`,
+    b: (n) => `“Stay, ${n}. Waiting is easier with two of us, and so is being looked at.”`,
+  },
+  {
+    a: (n) => `“Hold the mirror, ${n}. Tonight we're going to make the Sovereign of Cloudpeak stammer.”`,
+    b: (n) => `“Fine, ${n}, but if he stammers, I'm claiming half the credit.”`,
+  },
 ];
-const CHARM_ANSWER = [
-  `“A secret charm? I simply don't hide how much I love being near him. Though if you want a hint... he never turns down a warm cup of tea after cultivating.”`,
-  `“No charm. I laugh at his jokes before he finishes them. He pretends to be annoyed and then tells me another.”`,
-  `“I let him be tired around me. Everyone else wants the Sovereign. I'm happy with the man who falls asleep over the reports.”`,
-  `“I ask him about the old days and then actually listen. Try it. Nobody else does.”`,
-  `“Charm? I told him he was wrong in front of three elders. He's looked at me like that ever since.”`,
-  `“I keep his favourite seat warm in the library. It's not magic. It's timing.”`,
+/** Two rivals at the stove. */
+const STOVE: Exchange2[] = [
+  {
+    a: (n) => `“Step aside from the stove, ${n}. You already monopolised the Sovereign's veranda yesterday; tonight's tea is mine to pour.”`,
+    b: (n) => `“If you think I'm surrendering a single evening with him without a fight, ${n}, you underestimate how fiercely I guard what's mine.”`,
+  },
+  {
+    a: (n) => `“Out of my kitchen, ${n}. You had him all yesterday afternoon. Tonight's pot is mine.”`,
+    b: (n) => `“Then we'll both pour, ${n}, and let him choose. I'm not afraid of a fair contest.”`,
+  },
+  {
+    a: (n) => `“Hand me the kettle, ${n}. You poured last time and he's still talking about it. My turn to be talked about.”`,
+    b: (n) => `“Take the kettle, ${n}. I'll take the seat beside him. We'll see which matters more.”`,
+  },
+  {
+    a: (n) => `“That's my tea caddy, ${n}, and that's my evening. You'll have to fight me for both.”`,
+    b: (n) => `“Fight you for it, ${n}? Gladly. Loser carries the tray and pretends she wanted to.”`,
+  },
+  {
+    a: (n) => `“${n}, move. I've been planning tonight's tea for a week.”`,
+    b: (n) => `“Plan all you like, ${n}. I've been planning since the moon was full.”`,
+  },
 ];
-const CHARM_VOW = [
-  `“Just watch me: next time he visits the pavilion, I'll make sure his heart beats just as fast for me!”`,
-  `“Then I'll find my own way. I'm not copying your tea. I'll invent something worse and he'll love it more.”`,
-  `“Thank you for the hint. I'm going to ignore it completely and be myself, loudly.”`,
-  `“Lingering eyes, hm? Next time, I'll be standing where he looks first.”`,
-  `“You make it sound easy. It isn't easy. ...Tell me again about the tea.”`,
-  `“Good. I like a contest. Don't be too upset when I win it.”`,
+/** A spar in the arena. */
+const SPAR: Exchange2[] = [
+  {
+    a: (n) => `“Show me the footwork the Sovereign taught you, ${n}! If we're to guard Cloudpeak's vanguard, our strikes must be sharper than lightning!”`,
+    b: `“Sharper than lightning? He said water. Flow first, lightning after. Again!”`,
+  },
+  {
+    a: (n) => `“Spar with me, ${n}! He fixed my stance this morning and I want to see if it holds.”`,
+    b: `“Then keep up! He told me the third step is where everyone gets lazy. Prove him wrong.”`,
+  },
+  {
+    a: (n) => `“${n}, show me that turn he taught you. Slowly, then fast. I'm going to steal it.”`,
+    b: `“Like this: weight low, eyes on the shoulder, not the blade. He made me do it a hundred times.”`,
+  },
+  {
+    a: (n) => `“Again, ${n}! If the Script sends anything up this mountain, I want us both ready for it.”`,
+    b: `“Fine, but if you knock me down, you explain it to him. He hates bruises he didn't teach.”`,
+  },
+  {
+    a: (n) => `“${n}, he says your footwork is better than mine. I refuse to accept that until you prove it.”`,
+    b: `“Watch my feet, not my hands. He says the hands lie and the feet confess.”`,
+  },
+  {
+    a: (n) => `“${n}, he's watching us from the high terrace. Let's give him something worth watching!”`,
+    b: `“Watch closely then; I'm not holding back just because he's looking.”`,
+  },
 ];
-const TERRACE_ANSWER = [
-  `“Who wouldn't? When he speaks, it feels as though the mountain itself bows to his voice... Wait, why are you smiling at me like that?”`,
-  `“Watching? I was supervising. The masons were slow. ...Fine. I was watching. Why are you grinning?”`,
-  `“Every morning. He stands on the old gate as if he's remembering where everything used to be. ...What? Why is your face doing that?”`,
-  `“Only once or twice a day. That's hardly anything. ...Stop smiling. What is it?”`,
-  `“He carried a beam up the stair himself yesterday, as if the disciples weren't there. Of course I watched. Why are you laughing?”`,
-  `“I count the halls he's raised. It's for the records. ...Why do you look so pleased with yourself?”`,
-];
-const TERRACE_TEASE = [
-  `“Because he's standing right behind you on the veranda steps right now!”`,
-  `“Because he's been on the stair below us for the whole of that, and he heard every word.”`,
-  `“Because the terrace carries sound. Ask the Sovereign. He's just there, pretending to read.”`,
-  `“Because you've just described the man walking up behind you, and he's trying very hard not to smile.”`,
-  `“Because the person you're supervising so carefully has stopped to listen. Turn round slowly.”`,
-  `“Because he heard. Look, he's gone red. I didn't know he could do that.”`,
-];
-const SPAR_WATCH = [
-  `“Watch closely then; he's watching us from the high terrace right now!”`,
-  `“Then keep up! He told me the third step is where everyone gets lazy. Prove him wrong.”`,
-  `“Like this: weight low, eyes on the shoulder, not the blade. He made me do it a hundred times.”`,
-  `“Fine, but if you knock me down, you explain it to him. He hates bruises he didn't teach.”`,
-  `“Sharper than lightning? He said water. Flow first, lightning after. Again!”`,
-  `“Watch my feet, not my hands. He says the hands lie and the feet confess.”`,
-];
-const TEA_ARRIVES = [
-  `“Indeed, and here he comes now. Pour a third cup quickly!”`,
-  `“Brighter, and warmer. I sleep through the night now. I didn't, before.”`,
-  `“Even the old stones hum when he walks past. I've started humming back. Don't laugh.”`,
-  `“I noticed the east array woke this morning. Shall we pour a cup for whoever woke it?”`,
-  `“They do. And so do we, a little. Drink up before it cools, he always arrives when it's cold.”`,
-  `“Mm. Leave the third cup out. He has a way of turning up when the tea is just right.”`,
-];
-/** Templated lines of the generic pulse events: several per line, picked per pair. */
-const HAIRPIN_ENVY = [
-  (n: string) => `“The Golden Lotus Hairpin suits you, Sister ${n}. I used to envy your place at his right hand, until I saw how tirelessly you help him restore Cloudpeak.”`,
-  (n: string) => `“Your hairpin is crooked, Sister ${n}. Let me fix it. I'd hate the Sovereign to think his favourite can't dress herself.”`,
-  (n: string) => `“I came to quarrel with you over that hairpin, Sister ${n}, and you poured me tea first. That's cheating.”`,
-  (n: string) => `“Sister ${n}, I watched you sit up with the sect ledgers all night so he could sleep. I've stopped envying you. Mostly.”`,
-  (n: string) => `“The hairpin suits you, ${n}. I'd say so to his face, if he ever stopped looking at you long enough to hear me.”`,
-];
-const HEART_VAST = [
-  (n: string) => `“You know his heart is vast enough for both of us, ${n}. Come, help me steep his tea. When he finishes meditating, neither of us is letting him sleep early.”`,
-  (n: string) => `“There's room at his table for both of us, ${n}. Sit. If we're going to compete, we'll do it over decent tea.”`,
-  (n: string) => `“Envy me if you like, ${n}. Then help me. He hasn't slept properly since the east hall went up.”`,
-  (n: string) => `“He never once asked me to be the only one, ${n}. Come. Two pots are better than one.”`,
-  (n: string) => `“Keep your envy, ${n}, and bring your best tea. We'll see which of us he thanks first.”`,
-];
-const SILK_TEASE = [
-  (n: string) => `“Another Bolt of Cloud-Silk for the Crowned Favourite? Careful, Sister ${n}: if I brew my best tea for him tonight, he might forget whose pavilion he meant to visit.”`,
-  (n: string) => `“More silk, Sister ${n}? Careful. A favourite who wins everything gets very dull to watch.”`,
-  (n: string) => `“Enjoy the Cloud-Silk, ${n}. I've taken the evening he was going to spend admiring it.”`,
-  (n: string) => `“Cloud-Silk again, ${n}. I'll have to think of something he can't buy. Like my company.”`,
-  (n: string) => `“That bolt of silk is lovely, Sister ${n}. I'm told he chose it himself. I'm told he asked me what colour.”`,
-];
-const HAIRPIN_BOAST = [
-  (n: string) => `“He placed this Golden Lotus Hairpin in my hair with his own hands, ${n}. If you want a taste of his favour tonight, you'll have to impress us both.”`,
-  (n: string) => `“He tied this ribbon himself, ${n}, and badly. I'm never letting anyone retie it.”`,
-  (n: string) => `“Impress me, ${n}. He's been easy to impress lately. I haven't.”`,
-  (n: string) => `“Favour isn't kept by the jewellery, ${n}. It's kept by being there when he comes back tired.”`,
-  (n: string) => `“Try, by all means, ${n}. I'll even tell you which tea he likes. I'm that sure of myself.”`,
-];
-const WARM_HANDS = [
-  (n: string) => `“Have you noticed how warm his hands are when he checks our meridians after dusk, ${n}? I can never keep my pulse steady around him.”`,
-  (n: string) => `“Have you noticed how he hums when he thinks nobody's listening, ${n}? Off-key. I find it unbearable. I find it lovely.”`,
-  (n: string) => `“${n}, when he looks at you during council, do you lose your place too? Tell me it's not only me.”`,
-  (n: string) => `“Has he ever walked you back to your door, ${n}? He waits until the lamp is lit. Every time.”`,
-  (n: string) => `“He remembered the name of my old teacher, ${n}. I said it once, months ago. I can't stop thinking about it.”`,
-];
-const ORNAMENT_ASK = [
-  (n: string) => `“Tell me honestly, ${n}... A man with such terrifying cultivation and ambition: does he truly treasure the women in his inner court, or are we merely ornaments to his throne?”`,
-  (n: string) => `“Be honest, ${n}. When a man that powerful smiles at you, how do you know it isn't strategy?”`,
-  (n: string) => `“${n}, you trust him. I can see it. What did it take? I'd like to know the price before I pay it.”`,
-  (n: string) => `“Tell me, ${n}, have you ever seen him angry? Truly angry? I'd like to know what I'm sharing a mountain with.”`,
-  (n: string) => `“${n}. You've been here longer. Does he keep his promises, or only the ones that suit him?”`,
-];
-const CHARM_ASK = [
-  (n: string) => `“Don't think I haven't noticed, ${n}! Every time the Sovereign walks past the courtyard, his eyes linger on you first. What secret charm are you using on him?”`,
-  (n: string) => `“${n}! He laughed at your joke at supper. He never laughs at mine. What's your secret?”`,
-  (n: string) => `“Don't pretend, ${n}. He saved you the seat beside him again. Tell me how.”`,
-  (n: string) => `“${n}, you've been humming all morning. Does he have anything to do with that?”`,
-  (n: string) => `“Every time you walk into the hall, ${n}, he stops reading. Every time. Explain yourself.”`,
-];
-const TERRACE_ASK = [
-  (n: string) => `“Be honest with me, ${n}: since the Sovereign began restoring Cloudpeak's ancient halls, haven't you caught yourself watching him from the terrace too?”`,
-  (n: string) => `“Confess it, ${n}: you walked the long way past the new hall this morning, didn't you? Because he was on the scaffold.”`,
-  (n: string) => `“${n}, do you ever stand on the old gate at dusk and think about how this place was ash when he came?”`,
-  (n: string) => `“Tell the truth, ${n}. When he carried that beam up the stair himself, did you stop breathing too?”`,
-  (n: string) => `“Be honest, ${n}: you've started keeping a list of the halls he's raised. I've seen your notebook.”`,
-];
-const ORCHID_PIN = [
-  (n: string) => `“Hold still, ${n}; let me pin this spirit-orchid in your hair the way he likes it. When he visits tonight, I want him breathless the instant the screen parts.”`,
-  (n: string) => `“Sit still, ${n}, I'm nearly done with your hair. When he walks in tonight I want to watch him forget his own name.”`,
-  (n: string) => `“Turn your head, ${n}. There. If he says one sensible word tonight, I've failed you.”`,
-  (n: string) => `“Let me lend you my earrings, ${n}. He noticed them on me. He'll notice them twice on you.”`,
-  (n: string) => `“Hold the mirror, ${n}. Tonight we're going to make the Sovereign of Cloudpeak stammer.”`,
-];
-const CUSHIONS_TOO = [
-  (n: string) => `“Only if you stay beside me on the silk cushions too, Sister ${n}. Serving him together feels ten times sweeter than waiting alone.”`,
-  (n: string) => `“Only if you sit beside me when he comes, ${n}. I'm braver with company.”`,
-  (n: string) => `“And then you'll let me return the favour, ${n}. It's only fair if we both ruin his evening.”`,
-  (n: string) => `“Stay, ${n}. Waiting is easier with two of us, and so is being looked at.”`,
-  (n: string) => `“Fine, ${n}, but if he stammers, I'm claiming half the credit.”`,
-];
-const STOVE_CLAIM = [
-  (n: string) => `“Step aside from the stove, ${n}. You already monopolised the Sovereign's veranda yesterday; tonight's tea is mine to pour.”`,
-  (n: string) => `“Out of my kitchen, ${n}. You had him all yesterday afternoon. Tonight's pot is mine.”`,
-  (n: string) => `“Hand me the kettle, ${n}. You poured last time and he's still talking about it. My turn to be talked about.”`,
-  (n: string) => `“That's my tea caddy, ${n}, and that's my evening. You'll have to fight me for both.”`,
-  (n: string) => `“${n}, move. I've been planning tonight's tea for a week.”`,
-];
-const STOVE_FIGHT = [
-  (n: string) => `“If you think I'm surrendering a single evening with him without a fight, ${n}, you underestimate how fiercely I guard what's mine.”`,
-  (n: string) => `“Fight you for it, ${n}? Gladly. Loser carries the tray and pretends she wanted to.”`,
-  (n: string) => `“Plan all you like, ${n}. I've been planning since the moon was full.”`,
-  (n: string) => `“Then we'll both pour, ${n}, and let him choose. I'm not afraid of a fair contest.”`,
-  (n: string) => `“Take the kettle, ${n}. I'll take the seat beside him. We'll see which matters more.”`,
-];
-const FOOTWORK_ASK = [
-  (n: string) => `“Show me the footwork the Sovereign taught you, ${n}! If we're to guard Cloudpeak's vanguard, our strikes must be sharper than lightning!”`,
-  (n: string) => `“Spar with me, ${n}! He fixed my stance this morning and I want to see if it holds.”`,
-  (n: string) => `“${n}, show me that turn he taught you. Slowly, then fast. I'm going to steal it.”`,
-  (n: string) => `“Again, ${n}! If the Script sends anything up this mountain, I want us both ready for it.”`,
-  (n: string) => `“${n}, he says your footwork is better than mine. I refuse to accept that until you prove it.”`,
-];
-const ARRAYS_BRIGHTER = [
-  (n: string) => `“The ancient arrays of Cloudpeak feel brighter every day under his hand, ${n}.”`,
-  (n: string) => `“Can you feel the vein waking up under the terrace, ${n}? It hums when he walks over it.”`,
-  (n: string) => `“The old wards are singing again, ${n}. I heard them last night for the first time.”`,
-  (n: string) => `“Cloudpeak smells different this spring, ${n}. Like a place someone means to stay in.”`,
-  (n: string) => `“Every week another hall opens, ${n}. I keep forgetting this mountain was ash.”`,
+/** Tea in the inner pavilion. */
+const TEA: Exchange2[] = [
+  {
+    a: (n) => `“The ancient arrays of Cloudpeak feel brighter every day under his hand, ${n}.”`,
+    b: `“Indeed, and here he comes now. Pour a third cup quickly!”`,
+  },
+  {
+    a: (n) => `“Can you feel the vein waking up under the terrace, ${n}? It hums when he walks over it.”`,
+    b: `“Even the old stones hum when he walks past. I've started humming back. Don't laugh.”`,
+  },
+  {
+    a: (n) => `“The old wards are singing again, ${n}. I heard them last night for the first time.”`,
+    b: `“I heard them too. I sleep through the night now. I didn't, before.”`,
+  },
+  {
+    a: (n) => `“Cloudpeak smells different this spring, ${n}. Like a place someone means to stay in.”`,
+    b: `“Mm. Leave the third cup out. He has a way of turning up when the tea is just right.”`,
+  },
+  {
+    a: (n) => `“Every week another hall opens, ${n}. I keep forgetting this mountain was ash.”`,
+    b: `“I noticed the east array woke this morning. Shall we pour a cup for whoever woke it?”`,
+  },
 ];
 function pairHash(a: string, b: string): number {
   let h = 0;
   for (const ch of a + "|" + b) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   return h;
 }
+/** The rest/log key of a template scene: the same for a pair whichever of the two is named first. */
+export function pulseKey(templateTitle: string, a: string, b: string): string {
+  return `gen_${templateTitle}|${[a, b].sort().join("+")}`;
+}
+/**
+ * One exchange for a pair: one index for all its lines, the same whichever of the two speaks first, moved on
+ * by how often the pair has had this scene (so a repeat after the rest is a different exchange). Intimate
+ * exchanges are left out unless both have shared a night with him.
+ */
+export function pairPick<T extends { intimate?: boolean }>(list: T[], a: string, b: string, seen = 0, intimateOk = true): T {
+  const pool = intimateOk ? list : list.filter((x) => !x.intimate);
+  const [x, y] = a < b ? [a, b] : [b, a];
+  return pool[(pairHash(x, y) + seen) % pool.length];
+}
+const said = (line: Named | string, n: string) => (typeof line === "string" ? line : line(n));
+/** Has she kissed him / shared a night with him (her bond scenes, or a crown)? */
+const hasKissed = (c: Companion) => Boolean(c.formalRank) || (c.kissCount ?? 0) > 0 || (c.completedMilestones ?? []).includes("m2");
+const hadNight = (c: Companion) => Boolean(c.formalRank) || (c.trystCount ?? 0) > 0;
 
 export function generateSectPulseEvent(
   companions: Companion[],
@@ -1891,10 +2010,12 @@ export function generateSectPulseEvent(
   // A court scene still waiting for an answer counts as shown today (pacing of new authored scenes).
   const log = { ...(sceneLog ?? {}) };
   for (const e of recent) if (!e.resolved && e.sceneKey?.startsWith("court_") && !log[e.sceneKey]) log[e.sceneKey] = { count: 1, last: now };
-  for (let attempt = 0; attempt < 40; attempt++) {
+  // Template scenes rest per pair (whichever is named first), so it can take more draws to find a fresh one.
+  for (let attempt = 0; attempt < 100; attempt++) {
     const ev = generateSectPulseEventOnce(companions, day, favoriteCompanionId, storyChapter, storyFlags, log);
     if (!ev) return null;
-    const key = ev.sceneKey ?? `gen_${ev.title}`;
+    // Template scenes rest per pair, whichever of the two is named first.
+    const key = ev.sceneKey ?? pulseKey(templateName(ev.title), ev.actorId, ev.targetId);
     if (recentKeys.has(key)) continue;
     if (busy.has(ev.actorId) || busy.has(ev.targetId)) continue;
     if (!ev.sceneKey) {
@@ -1960,8 +2081,10 @@ function generateSectPulseEventOnce(
         candidates.push({ actor: a, target: b, kind: "jealousy" });
       }
       if (
-        (a.interRomance && a.interRomance.partnerId === b.id) ||
-        (b.interRomance && b.interRomance.partnerId === a.id)
+        ((a.interRomance && a.interRomance.partnerId === b.id) || (b.interRomance && b.interRomance.partnerId === a.id)) &&
+        // Dressing each other for his visit: only once both have kissed him.
+        hasKissed(a) &&
+        hasKissed(b)
       ) {
         candidates.push({ actor: a, target: b, kind: "crush" });
       }
@@ -2085,6 +2208,13 @@ function generateSectPulseEventOnce(
   }
 
   const { actor, target, kind } = pair;
+  // How often this pair has had a template scene: a repeat (after its rest) brings a different exchange.
+  const seenOf = (name: string, a: Companion, b: Companion) => sceneLog?.[pulseKey(name, a.id, b.id)]?.count ?? 0;
+  const terrace = pairPick(TERRACE, actor.id, target.id, seenOf("Lantern-Veranda Whispers", actor, target));
+  const crush = pairPick(CRUSH, actor.id, target.id, seenOf("Pillow-Sister Alliance", actor, target), hadNight(actor) && hadNight(target));
+  const stove = pairPick(STOVE, actor.id, target.id, seenOf("Pavilion Friction", actor, target));
+  const spar = pairPick(SPAR, actor.id, target.id, seenOf("Martial Spar", actor, target));
+  const tea = pairPick(TEA, actor.id, target.id, seenOf("Jade Terrace Tea", actor, target));
   const id = `pulse_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
 
   // ===== CONCUBINE / HAREM MINI-EVENTS DRIVEN BY AFFECTION & TRUST WITH THE PROTAGONIST =====
@@ -2102,7 +2232,9 @@ function generateSectPulseEventOnce(
     // wins every time once affection is high).
     const fits: ("fav" | "pact" | "melt" | "favor" | "banter")[] = ["banter"];
     if (involvesFav && favComp) fits.push("fav");
-    if (actor.affection >= 50 && target.affection >= 50 && actor.trust >= 40 && target.trust >= 40) fits.push("pact");
+    // Planning a night together: only once each of them has shared her first night with him.
+    if (actor.affection >= 50 && target.affection >= 50 && actor.trust >= 40 && target.trust >= 40 && hadNight(actor) && hadNight(target))
+      fits.push("pact");
     if (highTrustComp.trust - lowTrustComp.trust >= 10 || (highTrustComp.trust >= 38 && lowTrustComp.trust < 38)) fits.push("melt");
     if (highAffComp.affection - lowAffComp.affection >= 12) fits.push("favor");
     const pick = fits[Math.floor(Math.random() * fits.length)];
@@ -2111,6 +2243,9 @@ function generateSectPulseEventOnce(
     if (pick === "fav" && favComp) {
       const rival = actor.id === favComp.id ? target : actor;
       const bothHighTrust = favComp.trust >= 45 && rival.trust >= 40;
+      const fx = bothHighTrust
+        ? pairPick(FAV_WARM, rival.id, favComp.id, seenOf("Golden Lotus Confidences", rival, favComp), hadNight(rival) && hadNight(favComp))
+        : pairPick(FAV_RIVAL, rival.id, favComp.id, seenOf("Crowned Favourite's Privilege", rival, favComp));
       return {
         id,
         actorId: rival.id,
@@ -2129,19 +2264,19 @@ function generateSectPulseEventOnce(
                 speakerId: rival.id,
                 speakerName: rival.name,
                 emotion: `Affection ${rival.affection} · Trust ${rival.trust}`,
-                text: HAIRPIN_ENVY[pairHash(rival.id, favComp.id) % HAIRPIN_ENVY.length](favComp.name),
+                text: fx.a(favComp.name),
               },
               {
                 speakerId: favComp.id,
                 speakerName: favComp.name,
                 emotion: `Crowned Favourite · Affection ${favComp.affection}`,
-                text: HEART_VAST[pairHash(favComp.id, rival.id) % HEART_VAST.length](rival.name),
+                text: said(fx.b, rival.name),
               },
               {
                 speakerId: rival.id,
                 speakerName: rival.name,
                 emotion: "Blushing Conspiracy",
-                text: AMBUSH_YES[pairHash(rival.id, favComp.id) % AMBUSH_YES.length],
+                text: fx.c,
               },
             ]
           : [
@@ -2149,19 +2284,19 @@ function generateSectPulseEventOnce(
                 speakerId: rival.id,
                 speakerName: rival.name,
                 emotion: `Affection ${rival.affection} · Vying for Favour`,
-                text: SILK_TEASE[pairHash(rival.id, favComp.id) % SILK_TEASE.length](favComp.name),
+                text: fx.a(favComp.name),
               },
               {
                 speakerId: favComp.id,
                 speakerName: favComp.name,
                 emotion: `Crowned Favourite · Trust ${favComp.trust}`,
-                text: HAIRPIN_BOAST[pairHash(favComp.id, rival.id) % HAIRPIN_BOAST.length](rival.name),
+                text: said(fx.b, rival.name),
               },
               {
                 speakerId: rival.id,
                 speakerName: rival.name,
                 emotion: "Competitive Spark",
-                text: FOOTSTEP[pairHash(rival.id, favComp.id) % FOOTSTEP.length],
+                text: fx.c,
               },
             ],
         day,
@@ -2205,6 +2340,7 @@ function generateSectPulseEventOnce(
 
     // Sub-case B: Both High Affection (>= 50) & High Trust (>= 40) -> Deep Sisterly Conspiracy
     if (pick === "pact") {
+      const ex = pairPick(PACT, actor.id, target.id, seenOf("Velvet Pavilion Pact", actor, target));
       return {
         id,
         actorId: actor.id,
@@ -2218,19 +2354,19 @@ function generateSectPulseEventOnce(
             speakerId: actor.id,
             speakerName: actor.name,
             emotion: `Devoted · ${actor.affection}♥ / ${actor.trust} Trust`,
-            text: WARM_HANDS[pairHash(actor.id, target.id) % WARM_HANDS.length](target.name),
+            text: ex.a(target.name),
           },
           {
             speakerId: target.id,
             speakerName: target.name,
             emotion: `Smitten · ${target.affection}♥ / ${target.trust} Trust`,
-            text: PACT_REPLIES[pairHash(actor.id, target.id) % PACT_REPLIES.length],
+            text: said(ex.b, actor.name),
           },
           {
             speakerId: actor.id,
             speakerName: actor.name,
             emotion: "Whispered Conspiracy",
-            text: PACT_PLANS[pairHash(target.id, actor.id) % PACT_PLANS.length],
+            text: ex.c,
           },
         ],
         day,
@@ -2273,6 +2409,7 @@ function generateSectPulseEventOnce(
 
     // Sub-case C: Trust Gap (One companion trusts you deeply >= 38, the other is still guarded < 38)
     if (pick === "melt") {
+      const ex = pairPick(MELT, lowTrustComp.id, highTrustComp.id, seenOf("Melting a Guarded Heart", highTrustComp, lowTrustComp));
       return {
         id,
         actorId: lowTrustComp.id,
@@ -2286,19 +2423,19 @@ function generateSectPulseEventOnce(
             speakerId: lowTrustComp.id,
             speakerName: lowTrustComp.name,
             emotion: `Hesitant · ${lowTrustComp.affection}♥ / ${lowTrustComp.trust} Trust`,
-            text: ORNAMENT_ASK[pairHash(lowTrustComp.id, highTrustComp.id) % ORNAMENT_ASK.length](highTrustComp.name),
+            text: ex.a(highTrustComp.name),
           },
           {
             speakerId: highTrustComp.id,
             speakerName: highTrustComp.name,
             emotion: `Deep Trust · ${highTrustComp.affection}♥ / ${highTrustComp.trust} Trust`,
-            text: ORNAMENT_ANSWER[pairHash(highTrustComp.id, lowTrustComp.id) % ORNAMENT_ANSWER.length],
+            text: said(ex.b, lowTrustComp.name),
           },
           {
             speakerId: lowTrustComp.id,
             speakerName: lowTrustComp.name,
             emotion: "Softening Gaze",
-            text: ORNAMENT_SOFTEN[pairHash(lowTrustComp.id, highTrustComp.id) % ORNAMENT_SOFTEN.length],
+            text: ex.c,
           },
         ],
         day,
@@ -2341,6 +2478,7 @@ function generateSectPulseEventOnce(
 
     // Sub-case D: Affection Disparity (One companion is much more smitten than the other)
     if (pick === "favor") {
+      const ex = pairPick(FAVOR, lowAffComp.id, highAffComp.id, seenOf("Secrets of His Favour", lowAffComp, highAffComp));
       return {
         id,
         actorId: lowAffComp.id,
@@ -2354,19 +2492,19 @@ function generateSectPulseEventOnce(
             speakerId: lowAffComp.id,
             speakerName: lowAffComp.name,
             emotion: `Curious & Flustered · ${lowAffComp.affection}♥`,
-            text: CHARM_ASK[pairHash(lowAffComp.id, highAffComp.id) % CHARM_ASK.length](highAffComp.name),
+            text: ex.a(highAffComp.name),
           },
           {
             speakerId: highAffComp.id,
             speakerName: highAffComp.name,
             emotion: `Smitten Glow · ${highAffComp.affection}♥`,
-            text: CHARM_ANSWER[pairHash(highAffComp.id, lowAffComp.id) % CHARM_ANSWER.length],
+            text: said(ex.b, lowAffComp.name),
           },
           {
             speakerId: lowAffComp.id,
             speakerName: lowAffComp.name,
             emotion: "Determined Blush",
-            text: CHARM_VOW[pairHash(lowAffComp.id, highAffComp.id) % CHARM_VOW.length],
+            text: ex.c,
           },
         ],
         day,
@@ -2422,19 +2560,19 @@ function generateSectPulseEventOnce(
           speakerId: actor.id,
           speakerName: actor.name,
           emotion: `Affection ${actor.affection} · Trust ${actor.trust}`,
-          text: TERRACE_ASK[pairHash(actor.id, target.id) % TERRACE_ASK.length](target.name),
+          text: terrace.a(target.name),
         },
         {
           speakerId: target.id,
           speakerName: target.name,
           emotion: `Affection ${target.affection} · Trust ${target.trust}`,
-          text: TERRACE_ANSWER[pairHash(target.id, actor.id) % TERRACE_ANSWER.length],
+          text: said(terrace.b, actor.name),
         },
         {
           speakerId: actor.id,
           speakerName: actor.name,
           emotion: "Playful Tease",
-          text: TERRACE_TEASE[pairHash(actor.id, target.id) % TERRACE_TEASE.length],
+          text: terrace.c,
         },
       ],
       day,
@@ -2488,13 +2626,13 @@ function generateSectPulseEventOnce(
           speakerId: actor.id,
           speakerName: actor.name,
           emotion: `Pillow-Sister · ${actor.affection}♥`,
-          text: ORCHID_PIN[pairHash(actor.id, target.id) % ORCHID_PIN.length](target.name),
+          text: crush.a(target.name),
         },
         {
           speakerId: target.id,
           speakerName: target.name,
           emotion: `Pillow-Sister · ${target.affection}♥`,
-          text: CUSHIONS_TOO[pairHash(target.id, actor.id) % CUSHIONS_TOO.length](actor.name),
+          text: said(crush.b, actor.name),
         },
       ],
       day,
@@ -2549,13 +2687,13 @@ function generateSectPulseEventOnce(
           speakerId: actor.id,
           speakerName: actor.name,
           emotion: `Jealous Spark · ${actor.affection}♥`,
-          text: STOVE_CLAIM[pairHash(actor.id, target.id) % STOVE_CLAIM.length](target.name),
+          text: stove.a(target.name),
         },
         {
           speakerId: target.id,
           speakerName: target.name,
           emotion: `Unwilling to Yield · ${target.affection}♥`,
-          text: STOVE_FIGHT[pairHash(target.id, actor.id) % STOVE_FIGHT.length](actor.name),
+          text: said(stove.b, actor.name),
         },
       ],
       day,
@@ -2601,13 +2739,13 @@ function generateSectPulseEventOnce(
           speakerId: actor.id,
           speakerName: actor.name,
           emotion: `Martial Spirit · ${actor.affection}`,
-          text: FOOTWORK_ASK[pairHash(actor.id, target.id) % FOOTWORK_ASK.length](target.name),
+          text: spar.a(target.name),
         },
         {
           speakerId: target.id,
           speakerName: target.name,
           emotion: `Focused · ${target.affection}`,
-          text: SPAR_WATCH[pairHash(target.id, actor.id) % SPAR_WATCH.length],
+          text: said(spar.b, actor.name),
         },
       ],
       day,
@@ -2648,13 +2786,13 @@ function generateSectPulseEventOnce(
         speakerId: actor.id,
         speakerName: actor.name,
         emotion: `Warm Fondness · ${actor.affection}♥`,
-        text: ARRAYS_BRIGHTER[pairHash(actor.id, target.id) % ARRAYS_BRIGHTER.length](target.name),
+        text: tea.a(target.name),
       },
       {
         speakerId: target.id,
         speakerName: target.name,
         emotion: `Shared Trust · ${target.trust}✦`,
-        text: TEA_ARRIVES[pairHash(target.id, actor.id) % TEA_ARRIVES.length],
+        text: said(tea.b, actor.name),
       },
     ],
     day,

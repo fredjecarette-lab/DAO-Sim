@@ -86,7 +86,7 @@ import {
 import { ZONES } from "../src/data/martial/zones";
 import { startHunt, stepHunt, zoneCreatures } from "../src/game/martialEngine";
 import { stepLifeSkills } from "../src/game/skillsEngine";
-import type { DialogueTone, GameState } from "../src/types/game";
+import type { Companion, DialogueTone, GameState } from "../src/types/game";
 import { COMPANION_TALKS, REACH_OUTS, loadCompanionTalks } from "../src/data/companions";
 import { buildBlocker, getNextSteps } from "../src/components/shell/nextStep";
 import { campaignStance } from "../src/data/storyQuests";
@@ -141,6 +141,10 @@ import { storyBringsIn, storyIntroOf } from "../src/data/storyIntro";
 import { DISHES as ALL_DISHES } from "../src/data/skills/recipes";
 import { SPIRIT_PETS as ALL_PETS } from "../src/data/skills/milestones";
 import { sectWalkers } from "../src/game/sectWalkers";
+import { BOND_PACING, bondScenePace, stampBondScenes, talkOutgrown } from "../src/game/bondPacing";
+import { pairPick, pulseKey } from "../src/data/companionsRoster";
+import { evaluateTailoredGift, isTalkUnlocked, reachOutNotes } from "../src/data/guidedDialogue";
+import { computeRomanceStage } from "../src/data/gameData";
 
 let passed = 0;
 const failures: string[] = [];
@@ -924,7 +928,8 @@ test("the Living Pulse doesn't repeat itself and only shows people who joined", 
   const ids = ["linyue", "sutang", "waner", "qingxue"];
   const base = fresh();
   const comps = base.companions.map((c) =>
-    ids.includes(c.id) ? { ...c, recruited: true, affection: 66, trust: 58 } : { ...c, recruited: false, staysInDomain: false }
+    // Each has shared her first night with him, so the scenes that plan an evening can come too.
+    ids.includes(c.id) ? { ...c, recruited: true, affection: 66, trust: 58, trystCount: 1 } : { ...c, recruited: false, staysInDomain: false }
   );
   let events: SectPulseEvent[] = [];
   let log: Record<string, { count: number; last: number }> = {};
@@ -1843,6 +1848,10 @@ test("the next bond step reads as a checklist with where you stand", () => {
   assert.equal(bondGateText(g), "Next: Flirting · Affection 28 · Trust 24 · Her tale, step 1");
   Object.assign(c, { affection: 95, trust: 90, awe: 90, kissCount: 0, completedMilestones: ["linyue_m1"] });
   s.companionQuests = { ...s.companionQuests, linyue: 4 };
+  // The kiss (scene 2) waits for her third talk.
+  s.companionStoryProgress = { linyue: { lastCompletedEpisodeDay: 1, completedEpisodes: ["linyue_t01"] } };
+  assert.equal(bondGate(c, s).note, "Ready after 2 more talks");
+  s.companionStoryProgress = { linyue: { lastCompletedEpisodeDay: 1, completedEpisodes: ["linyue_t01", "linyue_t02", "linyue_t03"] } };
   assert.equal(bondGate(c, s).note, "Ready: share your first kiss");
 });
 
@@ -2308,8 +2317,113 @@ test("a message that refers to someone not yet met waits (by name, in its though
   assert.equal(passesGate({ ...s0, storyFlags: ["b"] }, "waner", { notFlag: ["a", "b"] }), false);
 });
 
+
+// ----------------------------------------------------------------------------- companion pacing
+async function pacingTests() {
+  await loadCompanionTalks();
+  const heard = (id: string, n: number) => ({
+    [id]: { lastCompletedEpisodeDay: 1, completedEpisodes: Array.from({ length: n }, (_, i) => `${id}_t${String(i + 1).padStart(2, "0")}`) },
+  });
+  test("a bond scene waits for her talks and rests after the one before", () => {
+    const s = fresh();
+    const c = s.companions.find((x) => x.id === "linyue")!;
+    Object.assign(c, { recruited: true, affection: 99, trust: 99, awe: 99, completedMilestones: [] });
+    const [m1, m2] = getCompanionMilestones(c);
+    s.companionStoryProgress = {};
+    assert.equal(bondScenePace(m1, c, s), "After her next talk");
+    s.companionStoryProgress = heard("linyue", 1);
+    assert.equal(bondScenePace(m1, c, s), null);
+    assert.equal(bondScenePace(m2, c, s), "After 2 more talks");
+    s.companionStoryProgress = heard("linyue", 3);
+    // An older save (no record of when) holds nothing back; a scene just shared rests.
+    c.completedMilestones = [m1.id];
+    assert.equal(bondScenePace(m2, c, s), null);
+    const now = Date.now();
+    const stamped = stampBondScenes(s, now);
+    assert.deepEqual(stamped.bondSceneAt?.linyue, { count: 1, at: 0 });
+    assert.equal(stampBondScenes(stamped, now), stamped, "nothing new: same state");
+    const later = { ...stamped, companions: stamped.companions.map((x) => (x.id === "linyue" ? { ...x, completedMilestones: [m1.id, m2.id] } : x)) };
+    const lc = later.companions.find((x) => x.id === "linyue")!;
+    const m3 = getCompanionMilestones(lc)[2];
+    later.companionStoryProgress = heard("linyue", 5);
+    assert.match(bondScenePace(m3, lc, later, now) ?? "", /In about 10h/, "a scene just played (not yet stamped) counts as now");
+    const after = stampBondScenes(later, now - 3600_000);
+    assert.equal(after.bondSceneAt?.linyue.count, 2);
+    assert.match(bondScenePace(m3, lc, after, now) ?? "", /In about 9h/);
+    assert.equal(bondScenePace(m3, lc, after, now - 3600_000 + BOND_PACING.sceneGapMs + 1), null);
+    // He reads as his.
+    const hf = s.companions.find((x) => x.id === "hanfeng")!;
+    assert.equal(bondScenePace(getCompanionMilestones(hf)[0], hf, { ...s, companionStoryProgress: {} }), "After his next talk");
+  });
+  test("talks play in order: a later one never jumps one still waiting for a co-star", () => {
+    const s = fresh();
+    s.companions = s.companions.map((c) => (c.id === "luchen" ? { ...c, recruited: true, affection: 60, trust: 60 } : c.id === "hanfeng" ? { ...c, recruited: false } : c));
+    const lc = s.companions.find((c) => c.id === "luchen")!;
+    // His first two talks wait for Han Feng; the third (which doesn't name him) used to go ahead of them.
+    const t3 = COMPANION_TALKS.luchen.find((t) => t.id === "luchen_t03")!;
+    assert.equal(isTalkUnlocked(t3, lc, s, new Set()), false, "Lu Chen's third talk before his first");
+    assert.equal(isTalkUnlocked(t3, lc, s, new Set(["luchen_t01", "luchen_t02"])), true);
+  });
+  test("an early talk she has long outgrown is skipped, never one that records a choice", () => {
+    const s = fresh();
+    const c = s.companions.find((x) => x.id === "sutang")!;
+    Object.assign(c, { recruited: true, affection: 99, trust: 99, completedMilestones: ["m1", "m2", "m3", "m4", "m5"] });
+    const t = (id: string) => COMPANION_TALKS.sutang.find((x) => x.id === id)!;
+    assert.equal(talkOutgrown(t("sutang_t03"), c, s), true, "the “who are you sweet on” talk after the crown");
+    assert.equal(talkOutgrown(t("sutang_t02"), c, s), false, "a talk with a story choice still plays");
+    assert.equal(talkOutgrown(t("sutang_t06"), c, s), false, "only the first meetings");
+    c.completedMilestones = ["m1"];
+    assert.equal(talkOutgrown(t("sutang_t03"), c, s), false, "in step: nothing skipped");
+  });
+  test("visits never fall back to an earlier stage, and intimate notes wait for the scene", () => {
+    const s = fresh();
+    const pick = (c: Companion, st: typeof s) => reachOutNotes(c, st).filter((n) => !n.priority).map((n) => n.minAffection);
+    const c = { ...s.companions.find((x) => x.id === "linyue")!, recruited: true, affection: 95, trust: 80, kissCount: 0, trystCount: 0, completedMilestones: [] as string[] };
+    s.storyChapterIndex = 12;
+    const st = { ...s, companions: s.companions.map((x) => (x.id === c.id ? c : x)) };
+    assert.ok(pick(c, st).every((b) => b < 60), `no intimate note before the kiss: ${pick(c, st)}`);
+    assert.ok(pick(c, st).every((b) => b >= 30), `only her nearest bands: ${pick(c, st)}`);
+    const close = { ...c, kissCount: 1, trystCount: 1, completedMilestones: ["m1", "m2", "m3", "m4"] };
+    const st2 = { ...st, companions: st.companions.map((x) => (x.id === c.id ? close : x)) };
+    const top = (REACH_OUTS.linyue ?? []).filter((n) => n.minAffection === 75);
+    const sent = { ...st2, visitLog: { linyue: top.map((n, i) => ({ text: n.text, at: i })) } };
+    const left = pick(close, sent);
+    assert.ok(left.every((b) => b >= 75), `after a 75 note, never back to a lower band: ${left}`);
+    // Every note of hers sent: she stays quiet rather than repeat or regress.
+    const all = { ...st2, visitLog: { linyue: (REACH_OUTS.linyue ?? []).map((n, i) => ({ text: n.text, at: i })) } };
+    assert.deepEqual(pick(close, all), []);
+  });
+  test("court pair scenes: one exchange per pair, the same whichever speaks first, intimate only after both nights", () => {
+    const list = [{ id: 0 }, { id: 1 }, { id: 2, intimate: true }, { id: 3 }, { id: 4 }];
+    for (const [a, b] of [["linyue", "sutang"], ["waner", "qingxue"], ["yunxi", "mingyue"]]) {
+      assert.equal(pairPick(list, a, b), pairPick(list, b, a));
+      assert.notEqual(pairPick(list, a, b, 0), pairPick(list, a, b, 1), "a repeat brings another exchange");
+      for (let k = 0; k < 6; k++) assert.ok(!pairPick(list, a, b, k, false).intimate);
+    }
+    assert.equal(pulseKey("Martial Spar", "a", "b"), pulseKey("Martial Spar", "b", "a"));
+    // Two women who have not shared a night with him never plan one together.
+    const ids = ["linyue", "sutang"];
+    const comps = fresh().companions.map((c) => (ids.includes(c.id) ? { ...c, recruited: true, affection: 80, trust: 70, trystCount: 0 } : { ...c, recruited: false, staysInDomain: false }));
+    for (let i = 0; i < 60; i++) {
+      const ev = generateSectPulseEvent(comps, 8, null, 3, [], {}, []);
+      assert.ok(!ev?.title.startsWith("Velvet Pavilion Pact"), "a night planned before either woman's first night");
+    }
+  });
+  test("the same gift twice in a row gets a new reply; the stage label follows the bond scenes", () => {
+    const s = fresh();
+    const c = { ...s.companions.find((x) => x.id === "waner")!, recruited: true };
+    const key = COMPANION_GIFT_CATALOG[0].key;
+    const a = evaluateTailoredGift(c, key, { ...s, giftsGiven: { waner: 3 } }).replyText;
+    const b = evaluateTailoredGift(c, key, { ...s, giftsGiven: { waner: 4 } }).replyText;
+    assert.notEqual(a, b);
+    const w = { ...c, affection: 85, trust: 60, awe: 0, corruption: 0, kissCount: 0, trystCount: 0, completedMilestones: [] as string[] };
+    assert.notEqual(computeRomanceStage(w), "Dao Companion", "no Dao Companion before a kiss");
+    assert.notEqual(computeRomanceStage(w), "Entangled");
+    assert.equal(computeRomanceStage({ ...w, completedMilestones: ["m1", "m2", "m3", "m4"], kissCount: 1, trystCount: 1 }), "Dao Companion");
+  });
+}
 // ----------------------------------------------------------------------------- report
-costarTests().then(aiHandlerTests).then(() => {
+costarTests().then(aiHandlerTests).then(pacingTests).then(() => {
   for (const f of failures) console.log(f);
   console.log(`\n${passed} passed, ${failures.length} failed`);
   process.exit(failures.length ? 1 : 0);

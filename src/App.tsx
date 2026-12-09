@@ -116,6 +116,7 @@ import { useLevelUpAnnouncement, useMasteryCard } from "./components/skills/Leve
 import { useCardTurn } from "./hooks/useCardTurn";
 import { getPref, setPref } from "./game/prefs";
 import { onJumpRequest } from "./utils/windowNav";
+import { bondScenePace } from "./game/bondPacing";
 import { MasteryCard } from "./components/skills/MasteryCard";
 import { OutfitFindCard, useOutfitFind } from "./components/skills/Outfits";
 import { CollectionLogHost } from "./components/collection/CollectionLog";
@@ -2938,6 +2939,8 @@ export default function App() {
     if (!comp) return;
     if ((comp.completedMilestones ?? []).includes(milestone.id)) return;
     if (milestone.elevationRank && comp.formalRank) return;
+    // Bond scenes follow her talks and rest between them (game/bondPacing.ts); the UI says when.
+    if (bondScenePace(milestone, comp, game)) return;
     if (comp.affection < milestone.reqAffection || comp.trust < milestone.reqTrust) {
       return;
     }
@@ -3762,7 +3765,7 @@ export default function App() {
         },
       };
     });
-    // Only offered when a talk is ready (VisitCard); a plain hello has just the one button.
+    // Goes to her: a ready talk, or her chat when none is ready (VisitCard).
     if (go) openCompanionChat(v.companionId);
   };
   const visitComp = game.pendingVisit ? game.companions.find((c) => c.id === game.pendingVisit!.companionId) ?? null : null;

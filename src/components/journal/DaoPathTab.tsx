@@ -139,7 +139,7 @@ export const DaoPathTab: React.FC<DaoPathTabProps> = ({
                     <span className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">{d.title}</span>
                     <span className="block text-[11.5px] leading-snug text-ink-3">{d.subtitle}</span>
                   </span>
-                  <span className="shrink-0 text-[13px] font-bold text-vermilion">Open ›</span>
+                  <span className="shrink-0 text-[13px] font-bold cta-link text-vermilion">Open ›</span>
                 </button>
               </li>
             ))}

@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { SmoothCollapse } from "./components/ui/SmoothCollapse";
-import { awardDuelXp, companionWeaponAttack, findDuelTarget, findMonster, getMartial, huntProfile } from "./game/martialEngine";
+import { awardDuelXp, companionWeaponAttack, findDuelTarget, findMonster, getMartial, grantCampaignWrit, huntProfile } from "./game/martialEngine";
 import { foeRating, hitDamage, landChance } from "./game/combatMath";
 import { MARTIAL_TUNING } from "./data/martial/tuning";
 import { SKILL_TUNING } from "./data/skills/tuning";
@@ -115,6 +115,7 @@ import { getMeditationSpot } from "./data/skills/inner";
 import { useLevelUpAnnouncement, useMasteryCard } from "./components/skills/LevelUpToast";
 import { useCardTurn } from "./hooks/useCardTurn";
 import { getPref, setPref } from "./game/prefs";
+import { onJumpRequest } from "./utils/windowNav";
 import { MasteryCard } from "./components/skills/MasteryCard";
 import { OutfitFindCard, useOutfitFind } from "./components/skills/Outfits";
 import { CollectionLogHost } from "./components/collection/CollectionLog";
@@ -1028,6 +1029,9 @@ export default function App() {
     setPref("muted", next);
   };
 
+  // Jumps asked for from deep inside a sheet (utils/windowNav › requestJump).
+  const jumpRef = useRef<(target: JumpTarget, subTab?: string) => void>(() => {});
+  useEffect(() => onJumpRequest((tab, sub) => jumpRef.current(tab as JumpTarget, sub)), []);
   const handleActionJump = (target: JumpTarget, subTab?: string) => {
     // Any navigation closes an in-place skill sheet.
     setSkillSheet(null);
@@ -2244,7 +2248,7 @@ export default function App() {
         queueRewardBurst("qi", nextQi - prev.qi, 180);
       }
 
-      return {
+      const won: GameState = {
         ...prev,
         stones: prev.stones + stonesEarned + campaignSpoils,
         qi: nextQi,
@@ -2299,6 +2303,9 @@ export default function App() {
           }${firstConquest ? ` · ${target.name} unlocked as a World Destination & Idle Outpost!` : ""}`
         ),
       };
+      // A first conquest opens the hunting ground of the campaign's level (a writ from its new ruler): the
+      // campaign leads on to the next hunt (owner, Dec 2026: “campaign, hunting and crafting need to work together”).
+      return firstConquest ? grantCampaignWrit(won, target.recommendedPower) : won;
     });
 
     // A patrol has no verdict scene (the realm's verdict was given on the first conquest).
@@ -3618,6 +3625,7 @@ export default function App() {
     setCompSubTab("roster");
     setCurrentTab("companions");
   };
+  jumpRef.current = handleActionJump;
   const openSkillInPlace = (skill: IdleSkillId) => {
     if (game.tutorial?.status === "active") handleActionJump("character", `life:${skill}`);
     else setSkillSheet(skill);

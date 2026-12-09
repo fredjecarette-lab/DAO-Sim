@@ -83,7 +83,7 @@ interface GatherPanelProps {
 const SKILLS: { id: GatheringSkillId; label: string; glyph: string }[] = [
   { id: "mining", label: "Mining", glyph: "礦" },
   { id: "logging", label: "Logging", glyph: "木" },
-  { id: "hunting", label: "Hunting", glyph: "獵" },
+  { id: "hunting", label: "Beast Trapping", glyph: "獵" },
 ];
 
 export const GatherPanel: React.FC<GatherPanelProps> = ({

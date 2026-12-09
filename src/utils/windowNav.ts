@@ -51,3 +51,20 @@ export function cardMustWait(): boolean {
   if (typeof document !== "undefined" && document.querySelector('[role="dialog"], [aria-modal="true"]')) return true;
   return performance.now() - lastClosedAt < CARD_BREATH_MS;
 }
+
+/** Go somewhere from deep inside a sheet without threading callbacks through every host: App listens and runs its
+ *  jump (handleActionJump). Open windows close first, as from the top bar. */
+const JUMP_EVENT = "dao:jump";
+export function requestJump(tab: string, sub?: string): void {
+  if (typeof window === "undefined") return;
+  closeWindows();
+  window.dispatchEvent(new CustomEvent(JUMP_EVENT, { detail: { tab, sub } }));
+}
+export function onJumpRequest(fn: (tab: string, sub?: string) => void): () => void {
+  const h = (e: Event) => {
+    const d = (e as CustomEvent<{ tab: string; sub?: string }>).detail;
+    if (d) fn(d.tab, d.sub);
+  };
+  window.addEventListener(JUMP_EVENT, h);
+  return () => window.removeEventListener(JUMP_EVENT, h);
+}

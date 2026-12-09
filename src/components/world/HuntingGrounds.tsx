@@ -12,6 +12,8 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { formatNum } from "../../utils/formatNum";
 import type { GameState, IdleSkillId, ResourceKey } from "../../types/game";
 import type { CombatStyle, MonsterDef, ZoneDef } from "../../types/martial";
+import { GEAR_LINE_RECIPES } from "../../data/martial/gearLines";
+import { getCollection } from "../../game/collectionLog";
 import { ZONES } from "../../data/martial/zones";
 import { MARTIAL_TUNING as T } from "../../data/martial/tuning";
 import { SET_BONUS } from "../../data/martial/gearLines";
@@ -108,6 +110,9 @@ const IdleBadge: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfile
   );
 };
 
+const lineSize = (zi: number) => GEAR_LINE_RECIPES.filter((r) => r.line === zi).length;
+const lineOwned = (game: GameState, zi: number) =>
+  GEAR_LINE_RECIPES.filter((r) => r.line === zi && (getCollection(game).got[`gear:${r.id}`] ?? 0) > 0).length;
 const fmtSec = (ms: number) => (ms < 60000 ? `${Math.round(ms / 1000)}s` : `${(ms / 60000).toFixed(1)}m`);
 const n = (v: number) => formatNum(Math.round(v));
 
@@ -368,6 +373,20 @@ export const HuntingGrounds: React.FC<{
                       ))}
                     </ul>
                     <GatheredHere zi={zi} title="Gathered here" game={game} onOpenSkill={onOpenSkill} collapsible />
+                    {/* Its gear line is forged from its spoils: the way from this hunt to the Forge. */}
+                    {onOpenSkill && (
+                      <div className="mt-3 flex items-center gap-2 border-t border-[color:var(--hairline)] pt-3">
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-[13px] font-semibold text-ink">{zone.gear?.setName ?? `${zone.name} gear`}</span>
+                          <span className="block text-[11.5px] text-ink-3">
+                            {lineOwned(game, zi)}/{lineSize(zi)} pieces · forged from its spoils
+                          </span>
+                        </span>
+                        <Button size="sm" variant="ghost" onClick={() => onOpenSkill("forging")}>
+                          Forge
+                        </Button>
+                      </div>
+                    )}
                   </div>
               )}
             </SmoothCollapse>

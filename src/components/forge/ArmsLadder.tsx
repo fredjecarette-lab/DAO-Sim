@@ -3,6 +3,7 @@
 // around yours; a slim row under your equipment in Character › Hero opens the whole ladder in a pull-down sheet. Each
 // rung: the line's robe, what it asks to wield (your style), to wear (Iron Body) and to forge, the pieces you own and
 // wear. A tap opens the tier: its eleven pieces, a full set's stats beside yours, its set bonuses and where it comes from.
+import { requestJump } from "../../utils/windowNav";
 import React, { useState } from "react";
 import type { GameState } from "../../types/game";
 import { armsLadder, LADDER_SLOT_ORDER, setBonusesReached, type Ladder, type LadderTier } from "../../game/armsLadder";
@@ -231,6 +232,11 @@ export const ArmsLadderSheet: React.FC<{
                 }}
               >
                 Its blueprints
+              </Button>
+            )}
+            {t.regionOpen && (
+              <Button variant="ghost" className="flex-1" onClick={() => requestJump("expeditions", "groves")}>
+                Hunt there
               </Button>
             )}
           </div>

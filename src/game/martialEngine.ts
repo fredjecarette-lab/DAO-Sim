@@ -6,7 +6,7 @@ import { rollSlipForKills } from "./trails";
 import type { GameState, GearInstance, ResourceKey, SecretGroveDef } from "../types/game";
 import type { CombatStance, CombatStyle, MartialState, MonsterDef, MonsterStats, ZoneDef } from "../types/martial";
 import { MARTIAL_TUNING as T, monsterLevel } from "../data/martial/tuning";
-import { COMBAT, STANCE_SHARES, levelForTier, typicalWeapon, VITALITY_SHARE, combatLevelOf, dishHeal, typicalLeech, duelFoe, foeRating, gearRequirement, healthFor, hitDamage, itemCombatStats, landChance, rating, typicalHit, typicalHp } from "./combatMath";
+import { COMBAT, STANCE_SHARES, levelForTier, tierForLevel, typicalWeapon, VITALITY_SHARE, combatLevelOf, dishHeal, typicalLeech, duelFoe, foeRating, gearRequirement, healthFor, hitDamage, itemCombatStats, landChance, rating, typicalHit, typicalHp } from "./combatMath";
 import { ZONES } from "../data/martial/zones";
 import { REALMS, calculateEconomyRates } from "../data/gameData";
 import { DISHES, getDish } from "../data/skills/recipes";
@@ -161,6 +161,23 @@ export function buyGroundWrit(state: GameState, zi: number): GameState | null {
     stones: state.stones - cost,
     martial: { ...m, groundWrits: [...(m.groundWrits ?? []), zone.id] },
     log: logLine(state, `Bought a hunting writ for ${zone.name}.`),
+  };
+}
+
+/** The hunting ground a won campaign of this Combat Level opens: the one past its own (a boss of level 4 + 7r stands
+ *  in ground r; beating it proves you for ground r + 1). */
+export const campaignGroundIndex = (campaignLevel: number) => Math.min(ZONES.length - 1, tierForLevel(campaignLevel));
+
+/** A first conquest grants a hunting writ for campaignGroundIndex (its realm no longer bars it; its previous guardian
+ *  still does). No-op if that ground is already open or held by a writ. */
+export function grantCampaignWrit(state: GameState, campaignLevel: number): GameState {
+  const zone = ZONES[campaignGroundIndex(campaignLevel)];
+  const m = getMartial(state);
+  if (!zone || (m.groundWrits ?? []).includes(zone.id) || state.realmIndex >= zone.realmIndex) return state;
+  return {
+    ...state,
+    martial: { ...m, groundWrits: [...(m.groundWrits ?? []), zone.id] },
+    log: logLine(state, `The new court's writ opens ${zone.name} to your hunters.`),
   };
 }
 

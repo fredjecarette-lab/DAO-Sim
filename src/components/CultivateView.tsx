@@ -365,7 +365,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                     {unreadMsg?.text ?? "A private word outside your lantern screen…"}
                   </span>
                 </span>
-                <span className="shrink-0 whitespace-nowrap pl-1 text-[13px] font-bold text-vermilion">Answer ›</span>
+                <span className="shrink-0 whitespace-nowrap pl-1 text-[13px] font-bold cta-link text-vermilion">Answer ›</span>
               </button>
             )}
 
@@ -388,7 +388,8 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
 
             {onOpenStory && <StoryTile data-tutorial="story-tile" game={gameState} playerPower={playerPower} onOpen={onOpenStory} />}
 
-            {onOpenMandates && fulfilledMandates > 0 && (
+            {/* Sleek: the Journal's count in the top bar already says it (one notice, not two). */}
+            {onOpenMandates && fulfilledMandates > 0 && !sleek && (
               <button
                 type="button"
                 onClick={onOpenMandates}
@@ -398,7 +399,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                 <span className="min-w-0 flex-1 truncate text-[13.5px] font-bold text-ink">
                   {fulfilledMandates > 1 ? `${fulfilledMandates} mandates fulfilled` : "Mandate fulfilled"}
                 </span>
-                <span className="shrink-0 whitespace-nowrap pl-1 text-[13px] font-bold text-vermilion">Claim ›</span>
+                <span className="shrink-0 whitespace-nowrap pl-1 text-[13px] font-bold cta-link text-vermilion">Claim ›</span>
               </button>
             )}
 
@@ -479,7 +480,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                       {spotElementLabel(spot)} Qi · density ×{density.total.toFixed(2)}
                     </span>
                   </span>
-                  <span className="shrink-0 text-[12px] font-bold text-vermilion">Spots ›</span>
+                  <span className="shrink-0 text-[12px] font-bold cta-link text-vermilion">Spots ›</span>
                 </button>
 
                 {secluded && seclusion && (
@@ -519,11 +520,11 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                           <span className="truncate font-semibold text-ink">
                             Meditation <span className="tabular-nums text-gold">Lv.{lifeStrip.meditationLevel}</span>
                           </span>
-                          <span className="truncate text-[11px] text-ink-3">{lifeStrip.spotName}</span>
+                          {/* The spot is named on the row above. */}
                         </span>
                         <ProgressBar className="mt-1" size="sm" value={lifeStrip.meditationPct} label="Meditation experience" />
                       </span>
-                      <InkIcon name="chevronRight" size={16} className="shrink-0 text-vermilion" />
+                      <InkIcon name="chevronRight" size={16} className="shrink-0 cta-link text-vermilion" />
                     </button>
                     {lifeStrip.activity && (
                       <button
@@ -533,7 +534,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                       >
                         <ArtSeal category="skills" id={lifeStrip.activity.skill} glyph={lifeStrip.activity.glyph} tone="ink" size={26} />
                         <span className="min-w-0 flex-1 truncate text-[12px] font-semibold text-jade">{lifeStrip.activity.label}</span>
-                        <InkIcon name="chevronRight" size={16} className="shrink-0 text-vermilion" />
+                        <InkIcon name="chevronRight" size={16} className="shrink-0 cta-link text-vermilion" />
                       </button>
                     )}
                   </div>

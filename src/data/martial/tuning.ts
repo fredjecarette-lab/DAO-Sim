@@ -118,7 +118,7 @@ export const MARTIAL_TUNING = {
   bossUnlockEliteKills: 6,
 
   /** Bestiary: lore revealed at these kill counts; damage bonus against that creature at 100 / 1000. */
-  loreKills: [1, 100, 1000],
+  loreKills: [1, 100, 500],
   masteryDamage: [0, 0.03, 0.08],
 
   /** Guardian duels: Power recommended vs the zone reference, and duel stats per recommended Power. */

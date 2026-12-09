@@ -267,6 +267,8 @@ export const HuntingGrounds: React.FC<{
         const expanded = open && openZone === zi;
         const first = monsterStats(zi, 1).level;
         const last = monsterStats(zi, 10).level;
+        // Outgrown: well past its guardian, so its creatures teach little; its keepsakes keep for later.
+        const outgrown = open && combatLevel(game) >= last + 6 && zi < ZONES.length - 1;
         return (
           <Panel key={zone.id} padding="sm">
             <button
@@ -302,6 +304,7 @@ export const HuntingGrounds: React.FC<{
                       <>
                         {zoneKills(game, zone) > 0 && <Tag>{formatNum(zoneKills(game, zone))} slain</Tag>}
                         {huntZone === zi && <Tag tone="vermilion">Hunting</Tag>}
+                        {outgrown && <Tag>Outgrown</Tag>}
                       </>
                     ) : (
                       <span className="truncate text-[11px] text-ink-3">{lock}</span>
@@ -312,7 +315,7 @@ export const HuntingGrounds: React.FC<{
                 <span className="min-w-0 flex-1">
                   <span className="block font-heading text-[15.5px] leading-snug text-ink">{zone.name}</span>
                   <span className="block text-[11.5px] leading-snug text-ink-3">
-                    Lv {first}–{last} · {open ? `${formatNum(zoneKills(game, zone))} slain` : lock}
+                    Lv {first}–{last} · {open ? `${formatNum(zoneKills(game, zone))} slain${outgrown ? " · Outgrown" : ""}` : lock}
                   </span>
                 </span>
               )}

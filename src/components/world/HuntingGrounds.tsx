@@ -4,7 +4,7 @@
 import { TrailsRow } from "../trails/Trails";
 import { SmoothCollapse } from "../ui/SmoothCollapse";
 import { TROPHIES } from "../../data/collection";
-import { GUARDIAN_MARKS, marksFor, nextMark } from "../../data/martial/guardianMarks";
+import { CUB_ODDS, GUARDIAN_MARKS, marksFor, nextMark } from "../../data/martial/guardianMarks";
 import { CollectionLogRow } from "../collection/CollectionLog";
 import { scrollToWork } from "../../utils/scrollToWork";
 import { dishHeal } from "../../game/combatMath";
@@ -30,6 +30,7 @@ import {
   masteryDamage,
   monsterStats,
   monsterUnlocked,
+  respawnFor,
   zoneCreatures,
   zoneKills,
   groundWritCost,
@@ -467,11 +468,12 @@ const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfil
   if (!zone || !mon) return null;
   const ms = monsterStats(zi, mon.rank);
   const fp = fightPreview(prof, mon, ms, m.kills[mon.id] ?? 0);
-  const cycle = fp.fightMs + T.respawnMs;
+  const respawn = respawnFor(mon);
+  const cycle = fp.fightMs + respawn;
   // The engine settles a fight the moment it ends (damage, the kill, spoils, the breather), then the walk to
   // the next creature runs as negative progress. Show the damage as it lands through the fight instead.
   const walking = hunt.progressMs < 0;
-  const cyclePos = walking ? fp.fightMs + T.respawnMs + hunt.progressMs : hunt.progressMs;
+  const cyclePos = walking ? fp.fightMs + respawn + hunt.progressMs : hunt.progressMs;
   const storedHp = Math.min(m.hp || prof.maxHp, prof.maxHp);
   const fightShare = walking ? 0 : Math.min(1, hunt.progressMs / fp.fightMs);
   const liveHp = Math.min(prof.maxHp, storedHp - fp.dmgPerFight * fightShare);
@@ -519,7 +521,7 @@ const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfil
           combatStyle={prof.style}
           progressMs={cyclePos}
           fightMs={fp.fightMs}
-          respawnMs={T.respawnMs}
+          respawnMs={respawn}
           kills={m.kills[mon.id] ?? 0}
           crit={prof.crit}
           heroHp={{ value: shownHp, max: prof.maxHp, low: hpShare < m.eatAt }}
@@ -596,25 +598,19 @@ const MonsterRow: React.FC<{
             // Sleek: level, risk, matchup and an outgrown note as pills; health, attack and kills live in its sheet.
             <span className="mt-1 flex flex-wrap items-center gap-1">
               <Tag>Lv {ms.level}</Tag>
-              {isBoss ? (
-                <Tag tone="gold">Duel</Tag>
-              ) : (
-                <Tag tone={RISK_TONE[fp.risk]}>{RISK[fp.risk].label}</Tag>
-              )}
-              {!isBoss && fp.matchup !== "even" && <Tag tone={fp.matchup === "weak" ? "jade" : "vermilion"}>{fp.matchup === "weak" ? "Weak ▲" : "Resists ▼"}</Tag>}
-              {!isBoss && (fp.xpFade < 1 || fp.xpPace < 0.9) && <Tag>{Math.round(fp.xpFade * fp.xpPace * 100)}% XP</Tag>}
+              <Tag tone={RISK_TONE[fp.risk]}>{RISK[fp.risk].label}</Tag>
+              {fp.matchup !== "even" && <Tag tone={fp.matchup === "weak" ? "jade" : "vermilion"}>{fp.matchup === "weak" ? "Weak ▲" : "Resists ▼"}</Tag>}
+              {(fp.xpFade < 1 || fp.xpPace < 0.9) && <Tag>{Math.round(fp.xpFade * fp.xpPace * 100)}% XP</Tag>}
             </span>
           ) : (
           <span className="block text-[11.5px] tabular-nums text-ink-3">
             {unlocked
-              ? isBoss
-                ? `Lv ${ms.level} · duel · rec. Combat Lv ${ms.level}${kills ? ` · ${n(kills)} felled` : ""}`
-                : `Lv ${ms.level} · HP ${n(ms.hp)} · ATK ${n(ms.atk)}${kills ? ` · ${n(kills)} slain` : ""}${fp.xpFade < 1 || fp.xpPace < 0.9 ? ` · outgrown, XP ${Math.round(fp.xpFade * fp.xpPace * 100)}%` : ""}`
+              ? `Lv ${ms.level} · HP ${n(ms.hp)} · ATK ${n(ms.atk)}${kills ? ` · ${n(kills)} slain` : ""}${fp.xpFade < 1 || fp.xpPace < 0.9 ? ` · outgrown, XP ${Math.round(fp.xpFade * fp.xpPace * 100)}%` : ""}`
               : lockText}
           </span>
           )}
         </span>
-        {!sleek && unlocked && !isBoss && (
+        {!sleek && unlocked && (
           <span className="flex shrink-0 flex-col items-end gap-0.5 text-[11px]">
             <span className={RISK[fp.risk].cls}>{RISK[fp.risk].label}</span>
             {fp.matchup !== "even" && (
@@ -692,11 +688,7 @@ const MonsterSheet: React.FC<{
       leading={mon && !heroArt ? <CreatureArt monster={mon} tone={isBoss ? "gold" : "ink"} size={36} /> : undefined}
       footer={
         mon && zone && unlocked ? (
-          isBoss ? (
-            <Button variant="gold" block fx="ascend" onClick={() => { actions.challengeGuardian(zone.id); onClose(); }}>
-              Challenge the guardian
-            </Button>
-          ) : hunting ? (
+          hunting ? (
             <Button variant="ghost" block onClick={() => { actions.stopHunt(); onClose(); }}>
               Stop hunting
             </Button>
@@ -731,8 +723,7 @@ const MonsterSheet: React.FC<{
               />
             </div>
           )}
-          {!isBoss ? (
-            <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-3 gap-2">
               <StatTile label="Health" value={n(ms.hp)} />
               <StatTile label="Attack" value={n(ms.atk)} tone="vermilion" />
               <StatTile label="Defence" value={n(ms.def)} tone="jade" />
@@ -743,17 +734,16 @@ const MonsterSheet: React.FC<{
               <StatTile label="XP / hour" value={n(fp.xpPerHour)} tone="jade" />
               <StatTile label="Danger" value={RISK[fp.risk].label} />
             </div>
-          ) : null}
-          {!isBoss && (fp.xpFade < 1 || fp.xpPace < 0.9) && (
+          {(fp.xpFade < 1 || fp.xpPace < 0.9) && (
             <p className="rounded-md border border-ink-2/15 px-2.5 py-1.5 text-[12px] leading-snug text-ink-3">
               <b className="font-semibold text-ink-2">Outgrown · {Math.round(fp.xpFade * fp.xpPace * 100)}% XP</b> ·{" "}
               {fp.xpFade < 1 ? `full XP within ${T.huntXpGrace} Lv of your Combat Lv ${combatLevel(game)}` : "felled faster than it teaches"}
             </p>
           )}
-          {!isBoss && <IdleBadge game={game} prof={prof} fp={fp} />}
+          <IdleBadge game={game} prof={prof} fp={fp} />
           {isBoss && (
-            <p className="text-[12.5px] leading-relaxed text-ink-2">
-              Duel · Combat Lv {ms.level} (yours {combatLevel(game)}) · opens the next ground and its gear · first win: its legendary artifact
+            <p className="text-[12px] leading-snug text-ink-3">
+              Rises again in {fmtSec(T.guardianRespawnMs)} · {zone && !getMartial(game).bossesDefeated.includes(zone.id) ? "first kill opens the next ground and drops its legendary" : `gear 1 in ${Math.round(1 / T.guardianGearChance)} · cub 1 in ${CUB_ODDS}`}
             </p>
           )}
           {isBoss && <GuardianMarks kills={kills} />}

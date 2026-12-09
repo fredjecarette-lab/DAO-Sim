@@ -55,7 +55,7 @@ export interface ZoneDef {
   monsters: MonsterDef[];
   /** A tougher creature with better drops (rank 9), unlocked after some kills here. */
   elite: MonsterDef;
-  /** The zone guardian, fought as a duel (rank 10). Defeating it opens the next zone. */
+  /** The zone guardian (rank 10), hunted like any creature but slow to rise again. Its first fall opens the next zone. */
   boss: MonsterDef;
   /** The zone's gear line (forged from its material; worn together for set bonuses). */
   gear?: ZoneGearLine;

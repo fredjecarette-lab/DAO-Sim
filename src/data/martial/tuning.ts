@@ -57,15 +57,26 @@ export const MARTIAL_TUNING = {
   rankPower: [0, 0.7, 0.78, 0.86, 0.94, 1.02, 1.1, 1.18, 1.26, 1.45, 1.7],
   /** Landed blows a fighter of the creature's own level needs to fell it (each rank is also a level higher: the
    *  Martial overhaul builds every creature against a fighter of its level, so these stay nearly flat). */
-  rankHits: [0, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 22, 0],
+  rankHits: [0, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 22, 36],
   /** Share of your health a fight costs at reference Power, by rank (food and lifesteal cover the rest). Raised in
    *  Nov 2026 (playtest: “normal enemies barely damage me, food is irrelevant”): past the first ranks a fight costs
    *  more than the pause between fights gives back, so a long hunt needs dishes. */
-  rankDamage: [0, 0.06, 0.065, 0.07, 0.075, 0.08, 0.085, 0.09, 0.095, 0.18, 0],
+  rankDamage: [0, 0.06, 0.065, 0.07, 0.075, 0.08, 0.085, 0.09, 0.095, 0.18, 0.4],
   /** Creatures swing this often. */
   monsterAttackMs: 2800,
   /** Pause between two fights (looting, next creature). */
   respawnMs: 2500,
+  /** A felled guardian takes this long to rise again. Guardians are hunted like any creature since Dec 2026 (owner:
+   *  “just do combat for hunts and bosses like normal, using the stats and equipment”), so the wait keeps each one
+   *  an event and its spoils rare. */
+  guardianRespawnMs: 30_000,
+  /** A guardian's kill gives this much more XP than its rank alone (it stands a while between falls). */
+  guardianXpMult: 1.5,
+  /** Extra stones on each guardian kill, as a share of the ground's reference Power. */
+  guardianStones: 0.1,
+  /** A guardian kill drops a piece of its line this often (its legendary always on the first, then a fifth of these). */
+  guardianGearChance: 1 / 8,
+  guardianLegendaryShare: 0.2,
   /** Health regained during that pause (share of max): the weakest creatures can be farmed without food. */
   respawnRegen: 0.05,
 

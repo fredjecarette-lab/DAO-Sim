@@ -24,8 +24,8 @@ export type { TrophyDef } from "./types";
 /** monster id → its keepsake. */
 export const TROPHIES: Record<string, TrophyDef> = { ...TROPHIES_A, ...TROPHIES_B };
 
-/** One in this many kills yields the creature's keepsake: ordinary creatures, the elite, a guardian duel won. */
-export const TROPHY_ODDS = { creature: 600, elite: 200, guardian: 12 } as const;
+/** One in this many kills yields the creature's keepsake: ordinary creatures, the elite, a guardian. */
+export const TROPHY_ODDS = { creature: 600, elite: 200, guardian: 60 } as const;
 export const trophyChance = (rank: number) => 1 / (rank >= 10 ? TROPHY_ODDS.guardian : rank === 9 ? TROPHY_ODDS.elite : TROPHY_ODDS.creature);
 
 /** A keepsake you already have goes to the Treasure Pavilion: this many of the creature's kills' worth of stones. */
@@ -64,7 +64,7 @@ function buildPages(): LogPage[] {
       id: `trophy:${m.id}`,
       kind: "trophy",
       name: TROPHIES[m.id]?.name ?? `${m.name}’s Keepsake`,
-      from: m.rank >= 10 ? `${m.name} · duels won, rarely` : `${m.name} · 1 in ${m.rank === 9 ? TROPHY_ODDS.elite : TROPHY_ODDS.creature} kills`,
+      from: `${m.name} · 1 in ${m.rank >= 10 ? TROPHY_ODDS.guardian : m.rank === 9 ? TROPHY_ODDS.elite : TROPHY_ODDS.creature} kills`,
       ref: m.id,
       grand: m.rank >= 10,
     }));
@@ -78,9 +78,9 @@ function buildPages(): LogPage[] {
       slots: [
         ...trophies,
         ...(CUB_BY_ZONE.get(zone.id)
-          ? [{ id: `cub:${zone.id}`, kind: "cub" as const, name: CUB_BY_ZONE.get(zone.id)!.name, from: `${zone.boss.name} · 1 in ${CUB_ODDS} duels won`, ref: zone.id, grand: true }]
+          ? [{ id: `cub:${zone.id}`, kind: "cub" as const, name: CUB_BY_ZONE.get(zone.id)!.name, from: `${zone.boss.name} · 1 in ${CUB_ODDS} kills`, ref: zone.id, grand: true }]
           : []),
-        { id: `gear:${legendary.id}`, kind: "gear", name: legendary.name, from: `${zone.boss.name} · first duel won`, ref: legendary.id, grand: true },
+        { id: `gear:${legendary.id}`, kind: "gear", name: legendary.name, from: `${zone.boss.name} · first kill`, ref: legendary.id, grand: true },
         ...line.map((r): LogSlot => ({ id: `gear:${r.id}`, kind: "gear", name: r.name, from: `${zone.name} · or the Forge`, ref: r.id })),
       ],
     };

@@ -29,8 +29,8 @@ export const marksFor = (falls: number) => GUARDIAN_MARKS.filter((m) => falls >=
 /** The next mark, if any. */
 export const nextMark = (falls: number) => GUARDIAN_MARKS.find((m) => falls < m.at) ?? null;
 
-/** One in this many guardian duels won leaves its cub. */
-export const CUB_ODDS = 40;
+/** One in this many guardian kills leaves its cub. */
+export const CUB_ODDS = 300;
 /** Each cub that follows you: hunting attack. */
 export const CUB_HUNT_ATTACK = 0.01;
 

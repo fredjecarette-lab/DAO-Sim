@@ -108,7 +108,7 @@ export const DISCOVERIES: Discovery[] = [
     tone: "gold",
     title: "A guardian stirs",
     quote: "“The ground has a master. It has noticed you.”",
-    body: "Each hunting ground has an elite and a guardian. Beat the guardian in a duel to open the next ground; the first win always drops its legendary artifact. Weaknesses matter: Blade beats beasts, Flying Sword the swift, Spellcraft spirits.",
+    body: "Each hunting ground has an elite and a guardian. Hunt the guardian like any creature (it takes a while to rise again); its first fall opens the next ground and always drops its legendary artifact. Weaknesses matter: Blade beats beasts, Flying Sword the swift, Spellcraft spirits.",
     when: (g) => {
       const elite = ZONES[0]?.elite.id;
       return Boolean(elite && (g.martial?.kills?.[elite] ?? 0) >= MARTIAL_TUNING.bossUnlockEliteKills);

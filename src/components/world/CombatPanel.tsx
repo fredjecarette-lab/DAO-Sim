@@ -12,10 +12,14 @@ import { Button, Panel, Reveal, Seal, cx, ItemIcon } from "../ui";
 import { artFor } from "../../data/artRegistry";
 
 import { groveCreatureArt } from "../../data/groveCreatures";
+import { ZONES } from "../../data/martial/zones";
 import type { GroveSpoils } from "../../game/groveSpoils";
 import { groveRepeatPref, setGroveRepeatPref } from "../../utils/duelPrefs";
 import { RARITY_STYLE, RESOURCES } from "../../data/craftingData";
-/** Realm invaders are cultivators with no painting of their own: an ink silhouette of one of their kind. */
+/** A realm's invader in their own painting (`invaders/<realm id>`), else an echo of them that haunts the Relic Ruins,
+ *  else an ink silhouette of one of their kind. */
+const INVADER_ECHO: Record<string, string> = { azure_mist_valley: "relic_ruins_exiled_genius_echo", ashen_blade_wastes: "relic_ruins_war_god_echo" };
+/** Realm invaders with no painting yet: an ink silhouette of one of their kind. */
 const INVADER_STAND_IN = ["relic_ruins_exiled_genius_echo", "frostveil_steppe_frozen_bannerman", "ashen_wastes_blood_trial_revenant", "bamboo_hollows_ruin_scavenger"];
 const hashId = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 
@@ -135,10 +139,15 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
   const enemyName = target ? target.enemyName : grove?.enemyName ?? "";
   const enemyArt = (() => {
     if (grove) {
-      const src = groveCreatureArt(grove.id);
+      // A zone guardian (an old save mid-duel) wears its own creature painting.
+      const src = grove.id.startsWith("zoneboss_")
+        ? artFor("creatures", ZONES.find((z) => z.id === grove.id.slice(9))?.boss.id ?? "", "mid")
+        : groveCreatureArt(grove.id);
       return src ? { src } : undefined;
     }
     if (target) {
+      const own = artFor("invaders", target.id, "mid") ?? (INVADER_ECHO[target.id] ? artFor("creatures", INVADER_ECHO[target.id], "mid") : undefined);
+      if (own) return { src: own };
       const pool = INVADER_STAND_IN.map((id) => artFor("creatures", id)).filter((x): x is string => !!x);
       return pool.length ? { src: pool[hashId(target.id) % pool.length], silhouette: true } : undefined;
     }

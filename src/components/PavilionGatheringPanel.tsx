@@ -84,7 +84,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
 }) => {
   const seats = pavilionGatheringSeats(gameState);
   const warmth = Math.round((pavilionGatheringWarmth(gameState) - 1) * 100);
-  const [selectedIds, setSelectedIds] = useState<string[]>(() => availableCompanions.slice(0, 3).map((c) => c.id));
+  const [selectedIds, setSelectedIds] = useState<string[]>(() => availableCompanions.slice(0, pavilionGatheringSeats(gameState)).map((c) => c.id));
   const [occasion, setOccasion] = useState<GatheringOccasion>("banquet");
   const [showThoughts, setShowThoughts] = useState(true);
   const sleek = useSleek();
@@ -186,7 +186,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
             <div className="absolute inset-x-3.5 bottom-3 flex items-end justify-between gap-2">
               <div className="min-w-0">
                 <p className="text-[11.5px] text-[#e3dfd4]">
-                  2–{seats} guests{warmth > 0 ? ` · bonds +${warmth}%` : ""}
+                  {seats} guests{warmth > 0 ? ` · bonds +${warmth}%` : ""}
                 </p>
                 <h3 className="truncate font-heading text-[18px] font-bold text-[#fbfaf6]">Crimson-Jade Pavilion</h3>
               </div>
@@ -295,7 +295,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
                     <span className="block text-[13px] font-semibold leading-snug text-ink">{occ.label}</span>
                     {(!sleek || active || disabled) && (
                       <span className="block text-[11.5px] leading-snug text-ink-3">
-                        {disabled ? (sleek ? `2–${seats} ladies · Affection 45 · bond scene 4` : `Needs 2–${seats} ladies · Affection 45 · bond scene 4 each`) : occ.desc}
+                        {disabled ? (sleek ? `${seats} ladies · Affection 45 · bond scene 4` : `Needs ${seats} ladies · Affection 45 · bond scene 4 each`) : occ.desc}
                       </span>
                     )}
                   </span>

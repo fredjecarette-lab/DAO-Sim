@@ -1,4 +1,4 @@
-// Group Free talk: typing freely with two or three companions at once, apart from the story.
+// Group Free talk: typing freely with two companions at once, apart from the story.
 // Same rules as one-on-one Free talk (src/ai/freeTalk.ts): it reads each member's story with the
 // player and how they get along, but never changes stats, the story or the chronicle. One Gemini
 // call voices everyone; each answers (or doesn't) in their own voice and mood.
@@ -21,8 +21,8 @@ import {
   type FreeTalkMessage,
 } from "./freeTalk";
 
-/** The player plus at most this many companions. */
-export const GROUP_MAX = 3;
+/** At most this many companions (owner, Dec 2026: a third voice never answered the others properly). */
+export const GROUP_MAX = 2;
 
 /** One thread per set of people, whatever order they were invited in. */
 export const groupKey = (ids: string[]) => [...new Set(ids)].sort().join("+");
@@ -93,6 +93,7 @@ ${between(members, state)}
 
 THIS CONVERSATION
 A quiet moment together between the events of the story. He types freely; they answer as themselves and talk to each other too (teasing, agreeing, rivalry, jealousy where it fits who they are).
+- The first line answers exactly what he just said. Every line after it replies to the line right before it (agreeing, teasing, needling, finishing a thought), so it reads as one conversation, not separate answers to him. Carry on from the conversation so far: no fresh greetings, no summing up, no one repeating a point just made.
 - Reply with 1 to ${members.length + 1} lines. Not everyone has to speak every time; whoever has something to say speaks. Each line is 1 to 3 sentences of vivid spoken dialogue; short actions in *asterisks* are welcome. No emoji.
 - Each person keeps to their own romance limits above. The women are loyal to him; no new romance between the companions, except a bond of their own named under BETWEEN THEM, which they may show in looks, teasing and small touches. The sworn brothers stay brothers.
 - Do not invent big events (battles, deaths, betrayals, confessions that change the story, a personal quest resolving). If he asks about the future, stay in character and uncertain.

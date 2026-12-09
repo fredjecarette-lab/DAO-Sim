@@ -684,7 +684,7 @@ export const InnerPavilionPanel: React.FC<{
         <div className="grid grid-cols-2 gap-2">
           <StatTile label="Companion aura" value={`+${auraPct}% Qi`} tone="jade" />
           <StatTile label="Gift bond" value={`+${romanceBonus}`} tone="vermilion" sub="affection / gift" />
-          <StatTile label="Gathering seats" value={pavilionGatheringSeats(game)} sub={`bonds +${Math.round((pavilionGatheringWarmth(game) - 1) * 100)}%`} />
+          <StatTile label="Gatherings" value={`+${Math.round((pavilionGatheringWarmth(game) - 1) * 100)}%`} sub="bonds built" />
           <StatTile label="Residents" value={residents.length} />
           <StatTile label="Lotus incense" value={incenseCount} tone="gold" />
         </div>

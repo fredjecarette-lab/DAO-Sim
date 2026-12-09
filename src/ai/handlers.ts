@@ -360,9 +360,10 @@ Rules:
 1. Make the guests feel ALIVE: they must react BOTH to the protagonist's guided choice AND directly to EACH OTHER based on their Likes, Dislikes, Jealousies, Harem Ranks, whether the Crowned Favorite Consort is seated at the table, and pillow-sister alliances!
 2. CRITICAL ROMANCE RULE: Female companions are strictly devoted/attracted ONLY to the protagonist, NEVER write romantic sparks between a female companion and a male companion. Male guests act strictly as sworn martial brothers and war tacticians.
 3. Do NOT invent off-script world events, random characters, or extreme stat leaps, keep reactions grounded in the occasion, story flags, and guest bonds.
-4. Produce 1 beat per invited guest (using exact speakerId & speakerName from the guest list). Keep each beat 1-3 vivid sentences with optional *italicized* action. No emojis.
+4. Produce 2 to 4 beats in all (using exact speakerId & speakerName from the guest list): each guest speaks at least once, and one may speak twice to answer the other. Keep each beat 1-3 vivid sentences of natural speech (contractions, a half-finished thought, a question back) with optional *italicized* action. No emojis, no speeches, no narration of feelings the words already show.
 4b. ANSWER THE PROTAGONIST FIRST: the first beat must answer exactly what he just said or did (his words, his question, his gesture), and the second must pick up that answer. Only after that may guests turn to each other. Never drift to a toast or topic he did not raise.
-4d. PLAY OFF EACH OTHER: from the third beat on, each guest answers the guest who spoke just before her, by name (agreeing, teasing, needling a rival, finishing her thought), so the table is a conversation, not a row of separate remarks.
+4d. PLAY OFF EACH OTHER: every beat after the first is a reply to the beat right before it (agreeing, teasing, needling a rival, finishing her thought, a look before she speaks), so the table is one conversation, not separate remarks to him. Read each beat back after the one before it: if it would make sense without the previous line, rewrite it.
+4e. KEEP THE THREAD: carry on from the previous scene (what was said, who was teased, the mood) instead of starting over; no fresh greetings or toasts mid-evening.
 4c. NO REPETITION: never reuse a line, image, joke or turn of phrase from the previous scene, and never give two guests the same idea in one turn.
 5. If Occasion is "tryst" or the guided choice initiates curtain intimacy beyond kissing, keep kisses vivid and romantic, then draw the crimson silk curtains with a classy "narratorNote" fading to black (no explicit descriptions).
 6. Return a short "narratorNote", "beats" array, per-guest "deltas" array, and 3 guided "followUpChoices" consistent with their relationship stages.`;
@@ -378,7 +379,7 @@ Rules:
             .join("\n")
         : "";
       const canonNote = canon
-        ? `\n\nWRITTEN VERSION OF THIS TURN (CRITICAL): re-voice these lines in fresh, vivid wording that fits what the protagonist just said. Keep the same speakers in the same order, the same meaning, mood and feelings (warmth, jealousy, teasing, rivalry). Do not add new events or change how anyone feels:\n${canon}`
+        ? `\n\nTHE GAME'S SKETCH OF THIS TURN: it fixes who is at the table and how each guest feels this turn (warmth, jealousy, teasing, rivalry), and the game's outcome follows those feelings, so keep them. The words are only a rough sketch, stitched from stock lines: write what each guest actually says so it answers what the protagonist just said and the guest before her. Where a sketched line doesn't fit, keep only its feeling. Do not add new events:\n${canon}`
         : "";
       const promptContent = (playerLine
         ? `Previous scene:\n${recentScene || "Guests just arrived."}\n\nProtagonist acts/speaks: "${String(playerLine)}"`

@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import { createPortal } from "react-dom";
+import "./campaign.css";
 import { LOG_SLOT_BY_ID, TROPHIES } from "../../data/collection";
 import type { guardianMarkOnWin } from "../../game/martialEngine";
 import { Portrait } from "../companions/shared";
@@ -8,14 +10,18 @@ import { SpoilChips, SpoilsCard } from "./SpoilsCard";
 import { CAMPAIGN_FAITH } from "../../data/campaignFaith";
 import type { CombatState, Companion, RealmTarget, ScrollKey, SecretGroveDef } from "../../types/game";
 import { CombatArenaStage } from "../CombatArenaStage";
-import { Button, Panel, Reveal, Seal, cx, ItemIcon } from "../ui";
+import { Button, InkIcon, Panel, Reveal, Seal, SmoothCollapse, cx, ItemIcon } from "../ui";
 import { artFor } from "../../data/artRegistry";
 
 import { groveCreatureArt } from "../../data/groveCreatures";
+import { ZONES } from "../../data/martial/zones";
 import type { GroveSpoils } from "../../game/groveSpoils";
 import { groveRepeatPref, setGroveRepeatPref } from "../../utils/duelPrefs";
 import { RARITY_STYLE, RESOURCES } from "../../data/craftingData";
-/** Realm invaders are cultivators with no painting of their own: an ink silhouette of one of their kind. */
+/** A realm's invader in their own painting (`invaders/<realm id>`), else an echo of them that haunts the Relic Ruins,
+ *  else an ink silhouette of one of their kind. */
+const INVADER_ECHO: Record<string, string> = { azure_mist_valley: "relic_ruins_exiled_genius_echo", ashen_blade_wastes: "relic_ruins_war_god_echo" };
+/** Realm invaders with no painting yet: an ink silhouette of one of their kind. */
 const INVADER_STAND_IN = ["relic_ruins_exiled_genius_echo", "frostveil_steppe_frozen_bannerman", "ashen_wastes_blood_trial_revenant", "bamboo_hollows_ruin_scavenger"];
 const hashId = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 
@@ -135,10 +141,15 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
   const enemyName = target ? target.enemyName : grove?.enemyName ?? "";
   const enemyArt = (() => {
     if (grove) {
-      const src = groveCreatureArt(grove.id);
+      // A zone guardian (an old save mid-duel) wears its own creature painting.
+      const src = grove.id.startsWith("zoneboss_")
+        ? artFor("creatures", ZONES.find((z) => z.id === grove.id.slice(9))?.boss.id ?? "", "mid")
+        : groveCreatureArt(grove.id);
       return src ? { src } : undefined;
     }
     if (target) {
+      const own = artFor("invaders", target.id, "mid") ?? (INVADER_ECHO[target.id] ? artFor("creatures", INVADER_ECHO[target.id], "mid") : undefined);
+      if (own) return { src: own };
       const pool = INVADER_STAND_IN.map((id) => artFor("creatures", id)).filter((x): x is string => !!x);
       return pool.length ? { src: pool[hashId(target.id) % pool.length], silhouette: true } : undefined;
     }
@@ -155,6 +166,9 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
   const repeatable = Boolean(grove && !grove.id.startsWith("zoneboss_") && onHuntGroveAgain);
   const [repeat, setRepeat] = useState(groveRepeatPref);
   const [verdictOpen, setVerdictOpen] = useState(true);
+  // A realm won: its conquest plays full screen before the verdict (owner, Dec 2026: “no fanfare”).
+  const [fanfareSeen, setFanfareSeen] = useState(false);
+  const conquest = combat.outcome === "victory" && Boolean(target) && !patrol;
   const weaken = Math.round((combat.enemyWeakenPct ?? 0) * 100);
   const comboOk = Boolean(combat.comboReady) && partyMembers.length > 0;
 
@@ -239,11 +253,19 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
 
       {(
         <div className={cx("space-y-4", !ongoing && "pointer-events-none opacity-40")} aria-hidden={!ongoing || undefined} inert={!ongoing || undefined}>
-          <p className="text-[11.5px] leading-snug text-ink-3">
-            {isAuto
-              ? "Fights on by itself · tap a skill for +15% focus"
-              : "Dodge a telegraphed Heavy Strike · +20 Spirit, +35% counter"}
-          </p>
+          {/* Auto battle fights by itself (owner, Dec 2026: the attack buttons “make no sense in an idle game”): the
+              skills and the belt fold away until you take command with Manual. */}
+          {isAuto && (
+            <div className="flex items-center gap-2">
+              <p className="min-w-0 flex-1 text-[12px] leading-snug text-ink-3">Fights by itself · Manual to take command</p>
+              <Button variant="quiet" size="sm" onClick={() => onCombatAction("retreat")} className="text-ink-2">
+                Withdraw
+              </Button>
+            </div>
+          )}
+          <SmoothCollapse open={!isAuto} className="!mt-0">
+          <div className="space-y-4">
+          <p className="text-[11.5px] leading-snug text-ink-3">Dodge a telegraphed Heavy Strike · +20 Spirit, +35% counter</p>
           <div className="grid grid-cols-3 gap-2">
             <SkillButton label="Qi Slash" sub="+25 Spirit" variant="jade" onClick={() => onCombatAction("strike")} />
             <SkillButton
@@ -297,6 +319,8 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
               </button>
             ))}
           </div>
+          </div>
+          </SmoothCollapse>
         </div>
       )}
 
@@ -427,13 +451,14 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
 
       {/* The verdict: a choice in a centred card over the won duel (it used to grow the panel by several hundred
           pixels). Closing it leaves the choice for later: the button below opens it again. */}
+      {conquest && target && !fanfareSeen && <ConquestFanfare target={target} onDone={() => setFanfareSeen(true)} />}
       {combat.outcome === "victory" && target && !patrol && !verdictOpen && (
         <Button variant="gold" fx="shimmer" block onClick={() => setVerdictOpen(true)}>
           Choose your verdict
         </Button>
       )}
       <SpoilsCard
-        open={combat.outcome === "victory" && Boolean(target) && !patrol && verdictOpen}
+        open={conquest && fanfareSeen && verdictOpen}
         onClose={() => setVerdictOpen(false)}
         closeLabel="Decide later"
         title="Choose your verdict"
@@ -515,3 +540,38 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
     </Panel>
   );
 };
+
+/** The realm falls: its painting, the conquest seal and the foe brought low, full screen over the fight. */
+const ConquestFanfare: React.FC<{ target: RealmTarget; onDone: () => void }> = ({ target, onDone }) =>
+  createPortal(
+    <div role="dialog" aria-modal="true" aria-label={`${target.name} conquered`} className="cq-scene fixed inset-0 z-[58] overflow-hidden bg-[#120e0b]" onClick={onDone}>
+      {artFor("domains", target.id) && <img src={artFor("domains", target.id)} alt="" decoding="async" className="cq-art absolute inset-0 h-full w-full object-cover" />}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/30" aria-hidden="true" />
+      <button type="button" onClick={onDone} aria-label="Close" className="absolute right-3 top-[calc(env(safe-area-inset-top)+12px)] z-[2] grid h-11 w-11 place-items-center rounded-full bg-black/40 text-white">
+        <InkIcon name="close" size={18} />
+      </button>
+      <div className="relative flex h-full flex-col items-center justify-center px-6 text-center">
+        <span className="relative grid place-items-center">
+          <span aria-hidden="true" className="cq-ray absolute h-56 w-56 rounded-full" style={{ background: "radial-gradient(circle, rgba(232,185,84,0.55), transparent 65%)" }} />
+          <span className="cq-seal relative">
+            <Seal glyph="克" tone="vermilion" size={92} stamp />
+          </span>
+        </span>
+        <div className="cq-rise mt-6 text-[12px] font-bold uppercase tracking-[0.24em] text-[#e8b954]" style={{ animationDelay: "1.1s" }}>
+          Conquered
+        </div>
+        <h2 className="cq-rise mt-1 font-heading text-[28px] font-extrabold leading-tight text-white" style={{ animationDelay: "1.3s" }}>
+          {target.name}
+        </h2>
+        <p className="cq-rise mt-2 max-w-[22rem] text-[14px] leading-relaxed text-white/85" style={{ animationDelay: "1.6s" }}>
+          {target.enemyName} kneels in the throne hall. {target.rulerName} waits on your word.
+        </p>
+        <div className="cq-rise mt-8 w-full max-w-[18rem]" style={{ animationDelay: "2.1s" }}>
+          <Button variant="gold" block fx="shimmer" onClick={onDone}>
+            Pass judgement
+          </Button>
+        </div>
+      </div>
+    </div>,
+    document.body
+  );

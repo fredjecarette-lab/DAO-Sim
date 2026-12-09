@@ -1774,6 +1774,8 @@ export default function App() {
       !isGrove && prev.activeCampaign
         ? (prev.activeCampaign.bossWeakenPct ?? 0) / 100
         : 0;
+    // A campaign's morale (its stage tactics) sharpens every blow in the throne duel.
+    const moraleMult = !isGrove && prev.activeCampaign ? 1 + (prev.activeCampaign.heroAtkBuffPct ?? 0) / 100 : 1;
     let weakenPct = techElem === "Fire" ? 0.06 : 0;
     let heroDmgMult = 1 + metalStrikeBonus;
     let heroActionLabel = "Qi Sword Slash";
@@ -1823,7 +1825,7 @@ export default function App() {
     let totalDmg =
       didDodge || heroMissed
         ? 0
-        : Math.round(cp * (0.85 + Math.random() * 0.3) * heroDmgMult * activeFocusMult * counterMult);
+        : Math.round(cp * (0.85 + Math.random() * 0.3) * heroDmgMult * moraleMult * activeFocusMult * counterMult);
 
     const effectiveCritChance = prof.crit + metalCritBonus;
     const critRoll = !didDodge && !heroMissed && (heroArt === "palm" || Math.random() < effectiveCritChance);
@@ -2082,10 +2084,18 @@ export default function App() {
       const combat = prev.activeCombat;
       if (!combat) return prev;
       if (action === "retreat") {
+        // Losing or leaving a campaign's throne duel breaks the march: the foe is not fought again for free.
+        const marchBroken = prev.activeCampaign?.realmId === combat.targetId;
+        const target = marchBroken ? REALM_TARGETS.find((t) => t.id === combat.targetId) : undefined;
         return {
           ...prev,
           activeCombat: null,
-          log: appendLog(prev.log, prev.day, "Withdrew back to Cloudpeak Sect."),
+          ...(marchBroken ? { activeCampaign: null } : {}),
+          log: appendLog(
+            prev.log,
+            prev.day,
+            target ? `Your banner falls back from ${target.name}. ${target.enemyName} holds the throne hall until you march again.` : "Withdrew back to Cloudpeak Sect."
+          ),
         };
       }
       if (action === "palm" || action === "guard" || action === "combo" || action === "dodge") {

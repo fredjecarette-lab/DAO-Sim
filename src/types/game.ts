@@ -1650,6 +1650,21 @@ export interface CampaignStageDef {
   choices: CampaignChoiceOutcome[];
 }
 
+/** A campaign stage as it was fought (game/campaignSkirmish.ts), played back before the march goes on. */
+export interface CampaignSkirmish {
+  at: number;
+  stageIndex: number;
+  /** The tactic chosen. */
+  title: string;
+  /** Squad health lost in the fight (before the tactic's own change). */
+  loss: number;
+  /** Squad health before and after the stage (the fight and the tactic together). */
+  squad?: [number, number];
+  lines: string[];
+  /** Far above the campaign's level: the foe broke at once. */
+  rout?: boolean;
+}
+
 export interface CampaignState {
   realmId: string;
   stageIndex: number; // 0 = Stage 1, 1 = Stage 2, 2 = Stage 3 (Boss duel)
@@ -1660,6 +1675,8 @@ export interface CampaignState {
   bossWeakenPct: number; // 0..35 boss atk & hp reduction
   bonusStones: number;
   stageLog: string[];
+  /** The last stage fought, for its playback. */
+  skirmish?: CampaignSkirmish;
 }
 
 export interface RealmOutpostProgress {

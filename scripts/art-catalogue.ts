@@ -83,6 +83,8 @@ export function buildCatalogue(): Record<string, string[]> {
     expeditions: EXPEDITIONS.map((e) => e.id),
     cities: CITIES.map((c) => c.id),
     domains: REALM_TARGETS.map((r) => r.id),
+    // Each realm's invader, the foe of its campaign (CombatPanel), cut out like a creature.
+    invaders: REALM_TARGETS.map((r) => r.id),
     // The main story: one painting per chapter (story scroll, chapter title card, Chronicle).
     chapters: MAIN_STORY_CHAPTERS.map((c) => c.id),
     // Key moments of the tale (components/story/storyShared.ts storyArt): every scene with a stance choice and

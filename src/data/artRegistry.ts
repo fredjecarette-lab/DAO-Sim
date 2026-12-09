@@ -47,7 +47,7 @@ for (const [path, url] of Object.entries(SMALL_FILES)) {
 // scene, a banner, a tile. Full-screen paintings keep the original.
 let MID_FILES: Record<string, string> = {};
 try {
-  MID_FILES = import.meta.glob("../art/gemini/{zones,figures,props,cities,domains,expeditions}/**/*.{webp,png,jpg}", {
+  MID_FILES = import.meta.glob("../art/gemini/{zones,figures,props,cities,domains,expeditions,invaders}/**/*.{webp,png,jpg}", {
     eager: true,
     query: "?mid",
     import: "default",

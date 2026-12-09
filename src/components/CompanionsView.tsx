@@ -1,3 +1,4 @@
+import { hasMetCompanion } from "../data/companions/costars";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Grid2x2, Grid3x3, LayoutGrid, List, SlidersHorizontal } from "lucide-react";
 import {
@@ -241,13 +242,18 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
       !c.staysInDomain &&
       !getCompanionArrivalInfo(c, gameState.buildings, realmIndex, realmStatus, gameState.gateArrivals ?? {}).arrived
   );
-  const domainCompanions = companions.filter((c) => Boolean(c.staysInDomain));
+  // A realm's sovereign is only listed once you know of her: you have held court with her, begun her
+  // questline, or her realm is yours (playtest: all ten showed after meeting the first).
+  const sovereignKnown = (c: Companion) =>
+    hasMetCompanion(gameState, c.id) || (maidenQuests[c.id] ?? 0) > 0 || isRealmDomainOpen(c.homeRealmId);
+  const domainCompanions = companions.filter((c) => Boolean(c.staysInDomain) && sovereignKnown(c));
 
   const gatheringEligible = companions.filter(
     (c) => c.recruited || (c.staysInDomain && isRealmDomainOpen(c.homeRealmId))
   );
 
   const filteredCompanions = companions.filter((c) => {
+    if (c.staysInDomain && !sovereignKnown(c)) return false;
     if (realmFilter !== "all" && c.homeRealmId !== realmFilter) return false;
     if (genderFilter !== "all" && c.gender !== genderFilter) return false;
     if (filter === "active") return c.recruited && !c.staysInDomain;

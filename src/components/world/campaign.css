@@ -1,0 +1,76 @@
+/* Campaign stage battles and the conquest fanfare (CampaignRunnerPanel, CombatPanel). Transforms and opacity only. */
+
+.cs-bar {
+  transform-origin: left center;
+  animation: csBar 2.6s cubic-bezier(0.45, 0, 0.3, 1) 0.4s both;
+}
+@keyframes csBar {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(var(--cs-to, 0)); }
+}
+
+.cs-line {
+  animation: csLine 0.45s ease-out both;
+}
+@keyframes csLine {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.cs-clash {
+  animation: csClash 0.5s ease-in-out 0.4s 5 both;
+}
+@keyframes csClash {
+  0%, 100% { transform: translateX(0); }
+  30% { transform: translateX(3px); }
+  60% { transform: translateX(-3px); }
+}
+
+.cs-stamp {
+  animation: csStamp 0.55s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+@keyframes csStamp {
+  from { opacity: 0; transform: scale(2.2) rotate(-8deg); }
+  to { opacity: 1; transform: none; }
+}
+
+.cs-after {
+  animation: csLine 0.4s ease-out both;
+}
+
+/* The conquest: the realm's painting rises, the seal falls, the words follow. */
+.cq-scene {
+  animation: cqFade 0.5s ease-out both;
+}
+@keyframes cqFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.cq-art {
+  animation: cqArt 6s ease-out both;
+}
+@keyframes cqArt {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+.cq-seal {
+  animation: csStamp 0.7s cubic-bezier(0.2, 1.6, 0.4, 1) 0.6s both;
+}
+.cq-rise {
+  animation: csLine 0.6s ease-out both;
+}
+.cq-ray {
+  animation: cqRay 2.4s ease-out 0.6s both;
+}
+@keyframes cqRay {
+  from { opacity: 0; transform: scale(0.4); }
+  40% { opacity: 0.9; }
+  to { opacity: 0.35; transform: scale(1.4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-bar, .cs-line, .cs-clash, .cs-stamp, .cs-after, .cq-scene, .cq-art, .cq-seal, .cq-rise, .cq-ray {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+  }
+}

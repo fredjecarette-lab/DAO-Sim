@@ -12,7 +12,7 @@ import { REALMS, calculateEconomyRates } from "../data/gameData";
 import { DISHES, getDish } from "../data/skills/recipes";
 import { XP_TABLE, levelForXp } from "../data/skills/xp";
 import { FORGE_RECIPES, RESOURCES, SECRET_GROVES, createGearInstance, getEffectiveGearStats, rollGearRarity } from "../data/craftingData";
-import { SET_BONUS, gearDropRecipe } from "../data/martial/gearLines";
+import { LEGENDARY_RECIPES, SET_BONUS, gearDropRecipe } from "../data/martial/gearLines";
 import { addSkillXp } from "./skillsEngine";
 import { collectLifeBonuses } from "../data/skills/bonuses";
 import { SKILL_TUNING } from "../data/skills/tuning";
@@ -23,7 +23,8 @@ import { gazetteerHuntXp, gazetteerSpoils } from "./gazetteerPerks";
 import { stanceArtTotals } from "../data/martial/stanceArts";
 import type { Companion } from "../types/game";
 import { TROPHIES, TROPHY_DUPLICATE_KILLS, trophyChance } from "../data/collection";
-import { GUARDIAN_MARKS, marksFor } from "../data/martial/guardianMarks";
+import { CUB_ODDS, GUARDIAN_MARKS, marksFor } from "../data/martial/guardianMarks";
+import { queueReactions } from "./livingTogether";
 import { GUARDIAN_MARK_FALLBACK, GUARDIAN_MARK_LINES } from "../data/companions/guardianMarkLines";
 import { getCollection, recordFinds } from "./collectionLog";
 
@@ -103,7 +104,7 @@ export function monsterStats(zi: number, rank: number): MonsterStats {
   // rankDamage of that fighter's health lost per fight; blows land 72% of the time on both sides at an even match.
   const level = monsterLevel(zi, Math.min(rank, 10));
   const tier = Math.min(COMBAT.maxTier, zi + 1);
-  const r = Math.min(rank, 9);
+  const r = Math.min(rank, 10);
   const hits = T.rankHits[r];
   const fightMs = (hits / COMBAT.baseHit) * T.styles.blade.attackMs;
   const landed = Math.max(1, (fightMs / T.monsterAttackMs) * COMBAT.baseHit);
@@ -115,7 +116,7 @@ export function monsterStats(zi: number, rank: number): MonsterStats {
     atk: Math.max(1, Math.round((T.rankDamage[r] * typicalHp(level, tier) + typicalLeech(level, tier) * hits * hit) / landed)),
     def: Math.round(foeRating(level, tier)),
     attackMs: T.monsterAttackMs,
-    xp: Math.round((T.xpPerSec[zi] * fightMs * (1 + 0.04 * (r - 1))) / 1000),
+    xp: Math.round((T.xpPerSec[zi] * fightMs * (1 + 0.04 * (r - 1)) * (r >= 10 ? T.guardianXpMult : 1)) / 1000),
     designMs: fightMs,
   };
   STATS_CACHE.set(key, out);
@@ -449,6 +450,9 @@ export function huntXpFade(power: number, creatureLevel: number): number {
   return over <= 0 ? 1 : Math.max(T.huntXpFloor, 1 - over * T.huntXpStep);
 }
 
+/** The wait before the next creature: a guardian takes a while to rise again. */
+export const respawnFor = (monster: Pick<MonsterDef, "rank">): number => (monster.rank >= 10 ? T.guardianRespawnMs : T.respawnMs);
+
 export function fightPreview(p: HuntProfile, monster: MonsterDef, ms: MonsterStats, kills = 0): FightPreview {
   const matchup = monster.weak === p.style ? "weak" : monster.resist === p.style ? "resist" : "even";
   const zi = findMonster(monster.id)?.zi ?? -1;
@@ -467,10 +471,11 @@ export function fightPreview(p: HuntProfile, monster: MonsterDef, ms: MonsterSta
   const foeSwings = Math.floor(fightMs / (ms.attackMs * (1 + (p.foeSlow ?? 0))));
   const taken = foeSwings * foeAccuracy * ms.atk * (1 - (p.guard ?? 0));
   const dmgPerFight = Math.max(0, taken - p.lifesteal * ms.hp);
-  const cycle = fightMs + T.respawnMs;
+  const respawn = respawnFor(monster);
+  const cycle = fightMs + respawn;
   const share = dmgPerFight / Math.max(1, p.maxHp);
   const xpFade = huntXpFade(p.power ?? 0, ms.level);
-  const xpPace = ms.designMs ? Math.min(1, (T.huntXpPaceCap * cycle) / (ms.designMs + T.respawnMs)) : 1;
+  const xpPace = ms.designMs ? Math.min(1, (T.huntXpPaceCap * cycle) / (ms.designMs + respawn)) : 1;
   const risk = share >= 1 ? "deadly" : share > 0.45 ? "hard" : share > 0.2 ? "fair" : share > 0.06 ? "easy" : "trivial";
   return {
     hit,
@@ -525,7 +530,7 @@ export function startHunt(state: GameState, zoneId: string, monsterId: string): 
   const zi = zoneIndexOf(zoneId);
   const zone = ZONES[zi];
   const found = findMonster(monsterId);
-  if (!zone || !found || found.zone.id !== zoneId || found.monster.rank >= 10) return null;
+  if (!zone || !found || found.zone.id !== zoneId) return null;
   if (!zoneUnlocked(state, zi) || !monsterUnlocked(state, zone, found.monster)) return null;
   const prof = huntProfile(state);
   const m = getMartial(state);
@@ -573,7 +578,7 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
   const task = prev.activeTask;
   if (task?.kind !== "hunt" || elapsedMs <= 0) return { state: prev, report };
   const found = findMonster(task.monsterId);
-  if (!found || found.monster.rank >= 10) return { state: { ...prev, activeTask: null }, report };
+  if (!found) return { state: { ...prev, activeTask: null }, report };
   const { zone, zi, monster } = found;
 
   const rates = calculateEconomyRates(prev);
@@ -582,7 +587,8 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
   const m0 = getMartial(prev);
   const kills0 = m0.kills[monster.id] ?? 0;
   const fp = fightPreview(p, monster, ms, kills0);
-  const cycleMs = fp.fightMs + T.respawnMs;
+  const cycleMs = fp.fightMs + respawnFor(monster);
+  const isGuardian = monster.rank >= 10;
 
   let hp = m0.hp > 0 ? Math.min(m0.hp, p.maxHp) : p.maxHp;
   let total = task.progressMs + elapsedMs;
@@ -600,8 +606,12 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
 
   const resources = { ...prev.resources };
   const spoils = 1 + p.spoilsPct / 100 + (p.zoneBonus[zi]?.spoils ?? 0);
-  const stonesPerKill = T.refPower[zi] * T.stonesPerKill * (1 + monster.rank * 0.1) * spoils;
-  const gearChance = monster.rank === 9 ? T.eliteGearChance : T.gearChance;
+  const stonesPerKill = T.refPower[zi] * (T.stonesPerKill * (1 + monster.rank * 0.1) + (isGuardian ? T.guardianStones : 0)) * spoils;
+  const gearChance = isGuardian ? T.guardianGearChance : monster.rank === 9 ? T.eliteGearChance : T.gearChance;
+  // A guardian's first fall always leaves its legendary; after that a share of its gear is the legendary, the rest its
+  // line, with a richer roll (the duel's old spoils, game/groveSpoils.ts).
+  let firstFall = isGuardian && !m0.bossesDefeated.includes(zone.id);
+  let cubs = 0;
   const newGear = [] as GameState["inventoryGear"];
   let retreated = false;
   const keepsake = trophyChance(monster.rank);
@@ -635,10 +645,13 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
     }
     // Now and then the creature's keepsake (the Collection Log).
     if (Math.random() < keepsake) trophies += 1;
-    if (newGear.length < 8 && Math.random() < gearChance) {
-      const rec = gearDropRecipe(zi);
+    if (isGuardian && Math.random() < 1 / CUB_ODDS) cubs += 1;
+    if (newGear.length < 8 && (firstFall || Math.random() < gearChance)) {
+      const legendary = isGuardian && (firstFall || Math.random() < T.guardianLegendaryShare);
+      firstFall = false;
+      const rec = legendary ? LEGENDARY_RECIPES[zi] : gearDropRecipe(zi);
       if (rec) {
-        const rarity = rollGearRarity(prev.buildings.artifact_forge ?? 0, skillLv(prev, "forging"), false, monster.rank === 9 ? 0.15 : 0);
+        const rarity = rec.legendary ? "Legendary" : rollGearRarity(prev.buildings.artifact_forge ?? 0, skillLv(prev, "forging"), false, isGuardian ? 0.3 : monster.rank === 9 ? 0.15 : 0);
         const g = createGearInstance(rec, rarity);
         newGear.push(g);
         report.gear.push(`[${g.rarity}] ${g.name}`);
@@ -725,6 +738,7 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
       log: logLine(state, trophyIsNew ? `${monster.name} yielded the ${name}. A new page fills in the Collection Log.` : `${monster.name} yielded the ${name} again; the Treasure Pavilion bought it.`),
     };
   }
+  if (isGuardian && report.kills > 0) state = guardianFalls(state, zi, kills0, report.kills, cubs, p.companionId ?? undefined, now);
   // Now and then a sealed slip for a treasure trail (game/trails.ts).
   if (report.kills > 0) state = rollSlipForKills(state, zi, report.kills, now);
   if (report.xp > 0) {
@@ -806,6 +820,42 @@ export function recordBossVictory(state: GameState, duelId: string): GameState {
       ? logLine(state, zoneIndexOf(zoneId) >= ZONES.length - 1 ? `${zone.boss.name} has fallen. There is no land beyond ${zone.name}: only what you write next.` : `${zone.boss.name} has fallen. The way beyond ${zone.name} lies open.`)
       : state.log,
   };
+}
+
+/** A guardian felled in the hunt: the first fall opens the way on, every 25th/100th/500th earns its mark (and the
+ *  companion beside you remembers), and now and then it leaves a cub. Your companions hear of it. */
+function guardianFalls(state: GameState, zi: number, before: number, kills: number, cubs: number, companionId: string | undefined, now: number): GameState {
+  const zone = ZONES[zi];
+  const m = getMartial(state);
+  let next = state;
+  let news = false;
+  if (!m.bossesDefeated.includes(zone.id)) {
+    news = true;
+    next = {
+      ...next,
+      martial: { ...m, bossesDefeated: [...m.bossesDefeated, zone.id] },
+      log: logLine(next, zi >= ZONES.length - 1 ? `${zone.boss.name} has fallen. There is no land beyond ${zone.name}: only what you write next.` : `${zone.boss.name} has fallen. The way beyond ${zone.name} lies open.`),
+    };
+  }
+  // Each mark crossed in this stretch of the hunt (the count already includes these kills).
+  GUARDIAN_MARKS.forEach((mark, index) => {
+    if (before >= mark.at || before + kills < mark.at) return;
+    news = true;
+    const raw = companionId ? (GUARDIAN_MARK_LINES[companionId] ?? GUARDIAN_MARK_FALLBACK)[index] : undefined;
+    next = {
+      ...next,
+      companions: companionId ? next.companions.map((c) => (c.id === companionId ? { ...c, affection: Math.min(100, c.affection + mark.bond) } : c)) : next.companions,
+      log: logLine(next, `${zone.boss.name} has fallen ${mark.at} times: Guardian’s Mark ${mark.roman} on ${zone.name}.${raw ? ` “${placeName(placeName(raw, "guardian", zone.boss.name), "region", zone.name)}”` : ""}`),
+    };
+  });
+  if (cubs > 0) {
+    const cubId = `cub:${zone.id}`;
+    const fresh = !(getCollection(next).got[cubId] > 0);
+    next = recordFinds(next, Array(cubs).fill(cubId), now, { companionId, creature: zone.boss.name }).state;
+    if (fresh) next = { ...next, log: logLine(next, `A cub trails out of the dust where ${zone.boss.name} fell, and will not leave your side.`) };
+  }
+  // The household hears of the first fall and of each mark, not of every kill in a night's hunt.
+  return news ? queueReactions(next, "guardianWon", now) : next;
 }
 
 /** Fills {key} with a name, lowering its leading “The” mid-sentence (“we met the Unburied Marshal”). */

@@ -1,5 +1,6 @@
 // Cultivation actions moved out of App.tsx unchanged. Each handler only needs the game state.
 
+import { fightCampaignStage } from "../game/campaignSkirmish";
 import { combatLevel } from "../game/martialEngine";
 import { COSTUMES, REALMS, REALM_TARGETS, TECHNIQUES, calculateEconomyRates, isCostumeEligible, computeRomanceStage, createDailyQuests, defaultState, generateSectPulseEvent } from "../data/gameData";
 import { MARKS_TUNING, computeMarks } from "../game/daoMarks";
@@ -549,7 +550,9 @@ export function useCultivationActions(
       if (ch.reqScroll) nextScrolls[ch.reqScroll] = Math.max(0, (nextScrolls[ch.reqScroll] ?? 0) - 1);
 
       sound.harvest();
-      const nextHpPct = Math.max(30, Math.min(120, camp.heroHpPct + (ch.hpDeltaPct ?? 0)));
+      // The stage is fought out: it costs the squad by how outmatched you are (game/campaignSkirmish.ts).
+      const skirmish = fightCampaignStage(prev, target, camp.stageIndex, ch, combatLevel(prev));
+      const nextHpPct = Math.max(30, Math.min(120, camp.heroHpPct - skirmish.loss + (ch.hpDeltaPct ?? 0)));
       const nextAtkBuff = Math.min(35, camp.heroAtkBuffPct + (ch.heroAtkBuffPct ?? 0));
       const bossMod = (ch.bossAtkWeakenPct ?? 0) + Math.round((ch.bossHpDamagePct ?? 0) * 0.5);
       const nextBossWeaken = Math.max(-20, Math.min(40, camp.bossWeakenPct + bossMod));
@@ -572,6 +575,7 @@ export function useCultivationActions(
           bossWeakenPct: nextBossWeaken,
           bonusStones: camp.bonusStones + (ch.bonusStones ?? 0),
           stageLog: [...camp.stageLog, ch.resultText],
+          skirmish: { ...skirmish, squad: [camp.heroHpPct, nextHpPct] },
         },
       };
     });

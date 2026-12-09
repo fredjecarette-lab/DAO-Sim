@@ -843,6 +843,33 @@ test("an hour of hunting live and eight hours offline stay sane", () => {
   assertFinite(calculateEconomyRates(away), "rates (offline)");
 });
 
+test("guardians are hunted like any creature: first fall opens the next ground and drops the legendary", () => {
+  const z = ZONES[0];
+  const base = fresh();
+  const m = getMartial(base);
+  const strong = {
+    ...base,
+    tutorial: { ...base.tutorial, status: "done" },
+    skillXp: { ...base.skillXp, blade: 2_000_000, ironbody: 2_000_000, might: 2_000_000, vitality: 2_000_000 },
+    martial: { ...m, kills: { ...m.kills, [z.monsters[0].id]: 200, [z.elite.id]: MARTIAL_TUNING.bossUnlockEliteKills } },
+  } as typeof base;
+  const s = startHunt(strong, z.id, z.boss.id);
+  assert.ok(s, "could not start hunting the guardian");
+  const fp = fightPreview(huntProfile(s!), z.boss, monsterStats(0, 10));
+  assert.ok(fp.killsPerHour < 3_600_000 / MARTIAL_TUNING.guardianRespawnMs, "a guardian rose again too fast");
+  // Rolls that never land a rare drop (gear, cub, keepsake), but still vary (some pickers loop until they differ).
+  const real = Math.random;
+  let seed = 7;
+  Math.random = () => 0.3 + 0.7 * ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const { state: after, report } = stepHunt(s!, 20 * 60 * 1000, Date.now());
+  Math.random = real;
+  assert.ok(report.kills >= 1, `no guardian kills (deaths ${report.deaths})`);
+  assert.ok(getMartial(after).bossesDefeated.includes(z.id), "its first fall did not open the next ground");
+  assert.ok(after.inventoryGear.some((g) => g.rarity === "Legendary"), "its first fall dropped no legendary");
+  assert.equal(after.inventoryGear.length - s!.inventoryGear.length, 1, "only the first fall is sure of gear");
+  assert.equal(getMartial(after).kills[z.boss.id], report.kills);
+});
+
 test("romances on load: the bible's pairs win, arc-made pairs stay, a break-up stays broken", () => {
   const base = JSON.parse(JSON.stringify(defaultState())) as GameState;
   const set = (id: string, v: unknown) => {

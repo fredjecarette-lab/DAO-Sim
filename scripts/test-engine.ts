@@ -38,7 +38,8 @@ import { DISPATCH_TEMPLATES } from "../src/data/storyQuests";
 import { campaignMarchStart, evaluateCampaignPrep } from "../src/data/worldData";
 import { NAME_VARIABLE_ROOTS } from "../src/data/nameVariables";
 import { COMPANION_ART_SETS, COMPANION_LINGERIE, LINGERIE_POSE_INDEX, lingeriePortraits, resolveConversationMoodIllustration } from "../src/data/companionIllustrations";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { VENTURE_ART_FOCUS } from "../src/data/patronage/ventureArtFocus";
 import { artKey, hasSeenArt, markArtSeen, setGalleryUniverse } from "../src/game/artSeen";
 import { buildLoreArchiveEntries, galleryUniverse } from "../src/data/loreArchive";
 import { DEFAULT_PLAYER_NAME, installNameVariables, nameParts, personalize, setPlayerName } from "../src/game/playerName";
@@ -1490,6 +1491,13 @@ test("ventures send goods back over time, offline too, and stay well below their
 });
 
 // ----------------------------------------------------------------------------- who's in a scene
+test("every venture painting has a hand-set crop focus", () => {
+  const dir = "src/art/gemini/ventures";
+  const ids = existsSync(dir) ? readdirSync(dir).filter((f) => /\.(webp|png)$/.test(f)).map((f) => f.replace(/\.\w+$/, "")) : [];
+  const missing = ids.filter((id) => VENTURE_ART_FOCUS[id] == null);
+  assert.deepEqual(missing, [], `add a focus in src/data/patronage/ventureArtFocus.ts for: ${missing.join(", ")}`);
+});
+
 async function costarTests() {
   await loadCompanionTalks();
   test("every turning-point talk CG slot names a real talk", () => {

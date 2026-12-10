@@ -22,7 +22,7 @@ import { Button, Panel, ScrollHeader, cx } from "../ui";
 import { DaoImg } from "../DaoImg";
 import { TapClamp } from "./shared";
 import { useSleek } from "../../utils/uiStyle";
-import { TierScene, TroubleScene, ventureArt } from "./VentureScenes";
+import { TierScene, TroubleScene, ventureArt, ventureArtStyle } from "./VentureScenes";
 
 export const fmtStones = (v: number) => (v >= 1e6 ? `${(v / 1e6).toFixed(1)}M` : `${Math.round(v / 1000)}K`);
 const inHours = (ms: number) => {
@@ -61,7 +61,7 @@ export const PatronagePanel: React.FC<{
       <ScrollHeader title={`${c.gender === "male" ? "His" : "Her"} venture`} meta={`${tier}/3 funded`} />
       {art && (
         <div className="-mx-4 -mt-1 mb-3 aspect-[16/9] overflow-hidden">
-          <DaoImg src={art} alt={v.name} className="h-full w-full object-cover" />
+          <DaoImg src={art} alt={v.name} className="h-full w-full object-cover" style={ventureArtStyle(c.id, tier)} />
         </div>
       )}
       <div className="font-heading text-[16px] leading-snug text-ink">{v.name}</div>

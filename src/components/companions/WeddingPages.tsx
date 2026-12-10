@@ -40,7 +40,9 @@ export const WeddingFrame: React.FC<{
   children: React.ReactNode;
   art?: string;
   glyph?: string;
-}> = ({ c, stage, title, onClose, footer, children, art, glyph }) => (
+  /** Crop and tint for the painting (object-position, filter), e.g. a venture painting's focus. */
+  artStyle?: React.CSSProperties;
+}> = ({ c, stage, title, onClose, footer, children, art, glyph, artStyle }) => (
   <ParchmentDialog
     open
     onClose={onClose}
@@ -50,7 +52,7 @@ export const WeddingFrame: React.FC<{
     title={title}
     hero={
       <div className="relative h-[calc(46dvh+var(--hero-top,0px))] w-full overflow-hidden bg-[#17181d]">
-        <DaoImg key={art ?? stage} src={art ?? weddingArt(c.id, stage, c.portraitUrl) ?? c.portraitUrl} alt={c.name} className="h-full w-full object-cover object-top" />
+        <DaoImg key={art ?? stage} src={art ?? weddingArt(c.id, stage, c.portraitUrl) ?? c.portraitUrl} alt={c.name} className="h-full w-full object-cover object-top" style={artStyle} />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#14151a]/90 via-transparent to-[#14151a]/40" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end gap-2.5 px-4 pb-3">
           <Seal glyph={glyph ?? (stage === "proposal" ? "緣" : "囍")} tone="vermilion" size={36} />

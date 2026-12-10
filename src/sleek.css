@@ -29,9 +29,9 @@
 }
 :root[data-ui="sleek"][data-theme="dark"] {
   /* Cards sit clearly lighter than the deep night (theme-dark.css), raised as in the light theme, with a crisp edge. */
-  --sleek-card: #343743;
-  --sleek-edge: rgba(236, 230, 216, 0.2);
-  --sleek-well: rgba(236, 230, 216, 0.06);
+  --sleek-card: #2d3039;
+  --sleek-edge: rgba(236, 230, 216, 0.16);
+  --sleek-well: rgba(236, 230, 216, 0.055);
   --sleek-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 22px -8px rgba(0, 0, 0, 0.6);
 }
 
@@ -42,6 +42,11 @@
 }
 
 /* ---- Cards ---- */
+/* The story slip on the Abode (NextStepSlip) is a card like the others, keeping its vermilion edge. */
+:root[data-ui="sleek"] .next-step-slip {
+  background-color: var(--sleek-card);
+  box-shadow: inset 0 0 0 1px var(--sleek-edge), var(--sleek-shadow);
+}
 :root[data-ui="sleek"] .ui-panel {
   background: var(--sleek-card);
   border-radius: 14px;

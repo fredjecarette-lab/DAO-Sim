@@ -82,7 +82,7 @@ const FLOW_STEPS = [
   {
     step: "Scroll IX",
     title: "Patronage & Re-forging",
-    desc: "Once a companion trusts you (40 affection), they share a venture they dream of. Fund it in three steps on their page: each opens a scene and adds a small bonus for the rest of this life. In the Bag, re-forge gear for new bonus stats or raise its rarity up to Immortal. Both are where late-game Spirit Stones go.",
+    desc: "Once a companion trusts you (40 Affection or Brotherhood), they share a venture they dream of. Fund it in three rounds on their page or from the Ventures ledger (the gold button on the roster): each plays a scene and adds a bonus for this life, and the third is a grand opening with a keepsake. Trouble comes after the first round; how you answer it is remembered. Funded ventures send goods to Messages every 8 hours. In the Bag, re-forge gear for new bonus stats or raise its rarity up to Immortal. Tap the Spirit Stone counter to see every place your stones can go.",
     sceneUrl: "/src/assets/images/sect_map_panorama_1794845936313.webp",
     icon: Hammer,
     tone: "text-gold",

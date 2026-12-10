@@ -258,11 +258,6 @@ export interface FullScreenPageProps {
   /** Content pinned under the header (e.g. RibbonTabs). */
   toolbar?: React.ReactNode;
   children: React.ReactNode;
-  /**
-   * Keep the interactive tutorial visible while this page is open (it normally steps
-   * aside for dialogs). Use for pages the tutorial itself navigates into.
-   */
-  tutorialHost?: boolean;
   /** Ref to the scrolling body (e.g. to reset scroll on tab change). */
   bodyRef?: React.Ref<HTMLDivElement>;
 }
@@ -275,14 +270,13 @@ export const FullScreenPage: React.FC<FullScreenPageProps> = ({
   subtitle,
   toolbar,
   children,
-  tutorialHost = false,
   bodyRef,
 }) => {
   useEscape(open, onClose);
   return createPortal(
     <AnimatePresence>
       {open && (
-        <PageLayer key="page" onClose={onClose} title={title} subtitle={subtitle} toolbar={toolbar} tutorialHost={tutorialHost} bodyRef={bodyRef}>
+        <PageLayer key="page" onClose={onClose} title={title} subtitle={subtitle} toolbar={toolbar} bodyRef={bodyRef}>
           {children}
         </PageLayer>
       )}
@@ -292,7 +286,7 @@ export const FullScreenPage: React.FC<FullScreenPageProps> = ({
 };
 
 /** The open page (mounts with each opening, so it can wait for its pictures: useWindowReady). */
-const PageLayer: React.FC<Omit<FullScreenPageProps, "open">> = ({ onClose, title, subtitle, toolbar, children, tutorialHost = false, bodyRef }) => {
+const PageLayer: React.FC<Omit<FullScreenPageProps, "open">> = ({ onClose, title, subtitle, toolbar, children, bodyRef }) => {
   const pageRef = useRef<HTMLDivElement>(null);
   const ready = useWindowReady(pageRef);
   // A page opens under the top bar, which stays usable; tapping it closes the page (utils/windowNav.ts).
@@ -303,7 +297,6 @@ const PageLayer: React.FC<Omit<FullScreenPageProps, "open">> = ({ onClose, title
       role="dialog"
       aria-modal="true"
       aria-label={typeof title === "string" ? title : undefined}
-      data-tutorial-host={tutorialHost ? "" : undefined}
       className="fixed inset-x-0 bottom-0 z-40 flex flex-col"
       // A full page: opaque from its first visible frame, rising a little into place. It waits (unseen)
       // until its pictures and lettering are ready, so it never rises half-drawn.

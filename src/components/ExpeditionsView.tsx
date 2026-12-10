@@ -97,12 +97,12 @@ const GroveButtons: React.FC<{ groveId: string; hunting: boolean; onHunt?: () =>
       <span className="grid min-h-[44px] place-items-center rounded-md bg-vermilion px-2 text-[12px] font-bold text-white">Hunting</span>
     ) : (
       onHunt && (
-        <Button variant="primary" size="sm" data-tutorial={`grove-hunt-${groveId}`} onClick={onHunt}>
+        <Button variant="primary" size="sm" onClick={onHunt}>
           Hunt
         </Button>
       )
     )}
-    <Button variant="ghost" size="sm" className="!min-h-[36px] !text-vermilion" data-tutorial={`grove-duel-${groveId}`} onClick={onDuel}>
+    <Button variant="ghost" size="sm" className="!min-h-[36px] !text-vermilion" onClick={onDuel}>
       Duel
     </Button>
   </div>
@@ -283,13 +283,13 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
   useLayoutEffect(() => {
     if (prevSubViewRef.current === subView) return;
     prevSubViewRef.current = subView;
-    if (gameState.tutorial?.status === "active" || ribbonTapJustHappened()) return;
+    if (ribbonTapJustHappened()) return;
     if (window.scrollY > 120) {
       window.scrollTo({ top: 0, left: 0, behavior: "auto" });
       document.documentElement.scrollTop = 0;
       document.body.scrollTop = 0;
     }
-  }, [subView, gameState.tutorial?.status]);
+  }, [subView]);
 
   useEffect(() => {
     const id = window.setInterval(() => setNow(Date.now()), 1000);
@@ -306,7 +306,6 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
     if (prevFightKey.current === fightKey) return;
     const wasIdle = prevFightKey.current === "";
     prevFightKey.current = fightKey;
-    if (gameState.tutorial?.status === "active") return;
     if (wasIdle) {
       listScrollRef.current = window.scrollY;
       if (window.scrollY > 0) window.scrollTo({ top: 0, left: 0, behavior: "auto" });
@@ -316,7 +315,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
       // The list may still be laying out its pictures: settle once more on the next frame.
       requestAnimationFrame(() => window.scrollTo({ top: y, left: 0, behavior: "auto" }));
     } else if (window.scrollY > 0) window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-  }, [fightKey, gameState.tutorial?.status]);
+  }, [fightKey]);
 
   const busyCompanionIds = new Set(
     activeMissions.flatMap((m) => m.companionIds)
@@ -526,7 +525,6 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
     <div>
       <RibbonTabs<ExpSubView>
         label="World sections"
-        tutorialId="exp-tabs"
         value={subView}
         onChange={setSubView}
         tabs={[

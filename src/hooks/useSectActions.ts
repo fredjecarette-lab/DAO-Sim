@@ -55,7 +55,7 @@ export function useSectActions(
         : null;
       // A Hall Master speeds the work by their fit; without one (once companions have joined) it is slower.
       const speedFactor = hallBuildFactor(prev, buildingId, fit?.tier);
-      const durationMs = Math.max(4000, Math.round(buildDurationMs(nextLvl, prev.tutorial?.status === "active") * speedFactor));
+      const durationMs = Math.max(4000, Math.round(buildDurationMs(nextLvl) * speedFactor));
       const job = createJob(
         "build",
         buildingId,

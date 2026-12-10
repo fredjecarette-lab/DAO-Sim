@@ -2,7 +2,7 @@ import { bondEntry } from "../game/bondLadder";
 import { heartsFromBond } from "../game/hearts";
 import { IDLE_NEEDS } from "./companions/idleNeeds";
 import { composeGiftReply } from "./giftReplies";
-import { bondScenePace, installTalkOpenCheck, talkOutgrown, talkWaitsForCostar } from "../game/bondPacing";
+import { bondScenePace, installTalkPassedCheck, talkOutgrown, talkWaitsForCostar, type TalkPassed } from "../game/bondPacing";
 import {
   AlignmentType,
   Companion,
@@ -19,7 +19,8 @@ import { talkRestMs } from "../game/socialClock";
 import { dreamBeatById, dreamProgress, dreamReady, getDream, nextDreamBeat } from "../game/dreams";
 import { passesGate } from "../game/storyGate";
 import { COMPANION_MOMENTS, COMPANION_TALKS, ECHO_ARRIVALS, JOINT_SCENES, PAIR_ARCS, REACH_OUTS, getCompanionPack } from "./companions";
-import { missingCostars } from "./companions/costars";
+import { absentCostars, missingCostars } from "./companions/costars";
+import { introOf } from "./storyIntro";
 import { nextTalkIn, talkedRecently } from "../game/socialClock";
 import { DOMAIN_COURTS_A } from "./domains/courtsA";
 import { DOMAIN_COURTS_B } from "./domains/courtsB";
@@ -3061,7 +3062,7 @@ export function nextTalkToShow(
   done: Set<string>
 ): CompanionTalk | undefined {
   const reborn = (state.pastLives?.length ?? 0) > 0;
-  const unheard = talks.filter((t) => !done.has(t.id) && !talkOutgrown(t, c, state));
+  const unheard = talks.filter((t) => !done.has(t.id) && !talkPassed(t, c, state, done));
   return (
     unheard.find((t) => isTalkUnlocked(t, c, state, done)) ??
     unheard.find((t) => reborn || !isPastLifeTalk(t)) ??
@@ -3077,7 +3078,7 @@ export function talkLockHint(t: CompanionTalk, c: Companion, state: GameState, d
   if (u.recruited !== false && !c.recruited) return "after they join your sect";
   if (u.minChapter && state.storyChapterIndex + 1 < u.minChapter)
     return u.minChapter > MAIN_STORY_CHAPTERS.length ? "once you have written your ending" : `when the story reaches Chapter ${u.minChapter}`;
-  if (u.afterTalk && !prerequisiteMet(u.afterTalk, c, state, done)) return "after an earlier conversation";
+  if (earlierTalkPending(t, c, state, done)) return "after an earlier conversation";
   if (u.minAffection && c.affection < u.minAffection) return `at ${u.minAffection} ${c.gender === "male" ? "Brotherhood" : "Affection"}`;
   if (u.minTrust && c.trust < u.minTrust) return `at ${u.minTrust} Trust`;
   if (u.minQuestStage && (state.companionQuests?.[c.id] ?? 0) < u.minQuestStage)
@@ -3092,7 +3093,11 @@ export function talkLockHint(t: CompanionTalk, c: Companion, state: GameState, d
   if (u.pastLife && !pastLifeBond(c.id, state, u.pastLife)) return "only in a life after Samsara";
   if (u.pastFlag && !(state.pastLives?.[state.pastLives.length - 1]?.flags ?? []).includes(u.pastFlag))
     return "only in a life after Samsara";
-  if (u.waitsFor && !state.storyFlags.includes(u.waitsFor)) return "later in the main story";
+  if (u.waitsFor && !state.storyFlags.includes(u.waitsFor)) {
+    const told = /^bond_(\w+)_complete$/.exec(u.waitsFor);
+    const who = told && state.companions.find((x) => x.id === told[1]);
+    return who ? `once ${who.name}'s tale is told` : "later in the main story";
+  }
   if (talkWaitsForCostar(t, c, state)) return `once someone ${c.gender === "male" ? "he" : "she"} mentions has joined your sect`;
   if (u.flag || u.notFlag) return "depends on a choice you made";
   if (u.alignment) return "only on a certain path (Righteous / Demonic)";
@@ -3146,38 +3151,91 @@ function strainedEpisode(companion: Companion, day: number): StoryEpisodeDef {
   };
 }
 
-/**
- * Talks play in order: a later talk never plays while an earlier one is unheard (playtest: Lu Chen's third
- * talk came before his first). Two exceptions: a talk she has outgrown (game/bondPacing.ts) counts as heard,
- * and one that is ready in every other way but waits on someone outside her chain (a co-star who hasn't
- * joined, or a story flag in `unlock.waitsFor`) lets the talks after it go ahead; it plays once they arrive
- * (owner's save, Dec 2026: a talk shared with someone not yet recruited stalled her whole chain).
- */
-function prerequisiteMet(id: string, companion: Companion, state: GameState, completed: Set<string>, depth = 0): boolean {
-  if (completed.has(id)) return true;
-  if (depth > 20) return false;
-  const prev = (COMPANION_TALKS[companion.id] ?? []).find((t) => t.id === id);
-  if (!prev) return false;
-  if (talkOutgrown(prev, companion, state))
-    return !prev.unlock.afterTalk || prerequisiteMet(prev.unlock.afterTalk, companion, state, completed, depth + 1);
-  return talkWaitsForCostar(prev, companion, state) && isTalkUnlocked(prev, companion, state, completed, true, depth + 1);
+/** Her talks in the order they play: past-life echoes are a line of their own; her story and life together
+ *  are one line. */
+function talkLine(companionId: string, t: CompanionTalk): CompanionTalk[] {
+  const echo = isPastLifeTalk(t);
+  return (COMPANION_TALKS[companionId] ?? []).filter((x) => isPastLifeTalk(x) === echo);
 }
-// Bond-scene pacing steps over the same talks (game/bondPacing.ts mainTalksHeard).
-installTalkOpenCheck((t, c, state, heard, ignoreCostars) => isTalkUnlocked(t, c, state, heard, ignoreCostars));
 
+/** The story chapter in which a companion can first join: her own chapter, or that of the scene that brings
+ *  her in if it is later. */
+export function joinChapter(c: Pick<Companion, "id" | "name">): number {
+  const intro = introOf(c);
+  return Math.max(getCompanionPack(c.id)?.chapter ?? 1, intro ? intro.chapterIndex + 1 : 1);
+}
+
+/** How many chapters a talk waits for a co-star who is late (or for its `waitsFor` flag) before it is let go. */
+export const TALK_WAIT_CHAPTERS = 2;
+
+/** The chapter from which a talk waiting since `from` is let go: two chapters on, and never later than the
+ *  last chapter, so nothing is still waiting while the story ends. */
+const waitEnds = (from: number) => Math.min(from + TALK_WAIT_CHAPTERS, MAIN_STORY_CHAPTERS.length);
+
+/**
+ * Has the talk's outside wait run out? Its co-star's realm was destroyed (a sovereign who can never be met), or
+ * the story has moved two chapters past both the co-star's chapter and the talk's own while they still haven't
+ * joined (a guest never recruited, a sovereign never visited), or reached its last chapter. A `waitsFor` flag
+ * gets the same time.
+ */
+function outsideWaitLost(t: CompanionTalk, c: Companion, state: GameState): boolean {
+  const chapter = state.storyChapterIndex + 1;
+  const own = t.unlock.minChapter ?? joinChapter(c);
+  if (t.unlock.waitsFor && !state.storyFlags.includes(t.unlock.waitsFor) && chapter >= waitEnds(own)) return true;
+  const text = t.stages.map((st) => st.narrative).join("\n");
+  return absentCostars(`talk:${t.id}`, text, state.companions, [c.id], state.chatHistory).some((id) => {
+    const d = state.companions.find((x) => x.id === id);
+    if (!d) return false;
+    if (d.staysInDomain && state.realmStatus?.[d.homeRealmId] === "destroyed") return true;
+    return chapter >= waitEnds(Math.max(joinChapter(d), own));
+  });
+}
+
+/**
+ * Why a talk will never be offered now, or null. Each of these lets the talks after it go on:
+ * - "outgrown": an early talk she is well past (game/bondPacing.ts);
+ * - "closed": the choice it follows was made the other way;
+ * - "later": a talk after it has already been heard (an older save), so it never plays out of order;
+ * - "lost": its co-star (or story flag) did not come in time (outsideWaitLost).
+ */
+export function talkPassed(t: CompanionTalk, c: Companion, state: GameState, done: Set<string>): TalkPassed {
+  if (talkOutgrown(t, c, state)) return "outgrown";
+  const u = t.unlock;
+  if (u.notFlag && state.storyFlags.includes(u.notFlag)) return "closed";
+  if (u.flag && flagClosed(u.flag, state)) return "closed";
+  const line = talkLine(c.id, t);
+  const i = line.findIndex((x) => x.id === t.id);
+  if (line.slice(i + 1).some((x) => done.has(x.id))) return "later";
+  if (outsideWaitLost(t, c, state)) return "lost";
+  return null;
+}
+installTalkPassedCheck(talkPassed);
+
+/** The first talk before this one in her line that is still to come (unheard and not passed by), if any. */
+function earlierTalkPending(t: CompanionTalk, c: Companion, state: GameState, done: Set<string>): CompanionTalk | null {
+  for (const x of talkLine(c.id, t)) {
+    if (x.id === t.id) return null;
+    if (!done.has(x.id) && !talkPassed(x, c, state, done)) return x;
+  }
+  return null;
+}
+
+/**
+ * Talks play strictly in order (owner, Dec 2026: “a later talk must never play before an earlier one”): a talk
+ * waits until every talk before it in her line has been heard or passed by for good (talkPassed). Talks that
+ * bring in another companion are placed after that companion joins, so in a normal game nothing waits on a
+ * co-star; one who is never recruited, or a sovereign whose realm falls, lets the talk go after a while.
+ */
 export function isTalkUnlocked(
   talk: CompanionTalk,
   companion: Companion,
   state: GameState,
   completed: Set<string>,
-  ignoreCostars = false,
-  depth = 0
+  ignoreCostars = false
 ): boolean {
   const u = talk.unlock;
   // A strained bond: new conversations wait until you make amends.
   if (companion.strained) return false;
-  // Written for an earlier stage than the one she has reached (a save that raced ahead).
-  if (talkOutgrown(talk, companion, state)) return false;
   const joined = companion.recruited || (companion.staysInDomain === true && u.recruited === false);
   if (u.recruited !== false && !companion.recruited) return false;
   if (!joined && !companion.recruited) return false;
@@ -3186,7 +3244,6 @@ export function isTalkUnlocked(
   if (u.minTrust && companion.trust < u.minTrust) return false;
   if (u.flag && !state.storyFlags.includes(u.flag)) return false;
   if (u.notFlag && state.storyFlags.includes(u.notFlag)) return false;
-  if (u.afterTalk && !prerequisiteMet(u.afterTalk, companion, state, completed, depth)) return false;
   if (u.minQuestStage && (state.companionQuests?.[companion.id] ?? 0) < u.minQuestStage) return false;
   if (u.alignment && !u.alignment.includes(getAlignmentTypeFromState(state))) return false;
   if (u.minMilestones && milestonesDone(companion, state) < u.minMilestones) return false;
@@ -3197,6 +3254,9 @@ export function isTalkUnlocked(
   if (u.pastLife && !pastLifeBond(companion.id, state, u.pastLife)) return false;
   if (u.pastFlag && !(state.pastLives?.[state.pastLives.length - 1]?.flags ?? []).includes(u.pastFlag)) return false;
   if (!ignoreCostars && talkWaitsForCostar(talk, companion, state)) return false;
+  // Outgrown, closed by a choice, passed by: never offered. Then strict order.
+  if (talkPassed(talk, companion, state, completed)) return false;
+  if (earlierTalkPending(talk, companion, state, completed)) return false;
   return true;
 }
 

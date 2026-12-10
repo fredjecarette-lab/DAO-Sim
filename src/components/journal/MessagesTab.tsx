@@ -11,6 +11,8 @@ import { personalize } from "../../game/playerName";
 import { DISCOVERIES } from "../../data/discoveries";
 import { openGuide } from "../../data/handbook";
 import { Portrait } from "../companions/shared";
+import { ventureFor } from "../../game/patronage";
+import { parcelLine } from "../../game/ventureReturns";
 
 const when = (t: number) => new Date(t).toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" });
 
@@ -19,7 +21,9 @@ export const MessagesTab: React.FC<{
   onMarkRead: () => void;
   onOpenCompanionPage?: (companionId: string) => void;
   onClearRead: () => void;
-}> = ({ game, onMarkRead, onOpenCompanionPage, onClearRead }) => {
+  /** Collect a venture's parcel (game/ventureReturns.ts). */
+  onCollectParcel?: (id: string) => void;
+}> = ({ game, onMarkRead, onOpenCompanionPage, onClearRead, onCollectParcel }) => {
   // What was unread when the tab opened stays highlighted while you read.
   const [fresh] = useState(() => new Set((game.inbox ?? []).filter((m) => !m.read).map((m) => m.id)));
   const [wordFresh] = useState(() => Boolean(game.companionWord && !game.companionWord.seen));
@@ -108,8 +112,26 @@ export const MessagesTab: React.FC<{
                     <span className="shrink-0 text-[11px] text-ink-3">{when(m.at)}</span>
                   </div>
                   <p className="text-[11px] font-semibold uppercase tracking-wide text-gold">
-                    {m.kind === "letter" ? "A letter from her court" : m.kind === "note" ? "A note" : "Newly open to you"}
+                    {m.kind === "parcel"
+                      ? `${ventureFor(m.companionId ?? "")?.name ?? "A venture"}${(m.count ?? 1) > 1 ? ` · ${m.count} deliveries` : ""}`
+                      : m.kind === "letter"
+                        ? "A letter from her court"
+                        : m.kind === "note"
+                          ? "A note"
+                          : "Newly open to you"}
                   </p>
+                  {m.kind === "parcel" && (
+                    <div className="mt-1 flex items-center gap-2">
+                      <p className="min-w-0 flex-1 text-[12.5px] font-semibold leading-snug text-jade">{parcelLine(m)}</p>
+                      {!m.claimed && onCollectParcel ? (
+                        <Button variant="gold" size="sm" onClick={() => onCollectParcel(m.id)}>
+                          Collect
+                        </Button>
+                      ) : (
+                        <span className="shrink-0 text-[11px] text-ink-3">Collected</span>
+                      )}
+                    </div>
+                  )}
                   {m.text && <p className="mt-0.5 text-[13px] leading-relaxed text-ink-2">{sceneText(personalize(m.text), "text-ink-3")}</p>}
                   {!m.text && d && <p className="mt-0.5 text-[13px] leading-relaxed text-ink-2">{d.body}</p>}
                   {m.thought && <p className="mt-1 text-[12px] italic text-[#6a4a8a]">{personalize(m.thought)}</p>}

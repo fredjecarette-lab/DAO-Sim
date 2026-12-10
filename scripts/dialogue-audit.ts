@@ -33,7 +33,6 @@ function court(n: number, affection = 66): GameState {
     day: 12,
     realmIndex: 3,
     storyChapterIndex: 4,
-    tutorial: { ...s.tutorial, status: "done" },
     companions: s.companions.map((c) => (ids.includes(c.id) ? { ...c, recruited: true, affection, trust: 50 } : c)),
   };
 }

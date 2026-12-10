@@ -1,6 +1,6 @@
 import { hasMetCompanion } from "../data/companions/costars";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Grid2x2, Grid3x3, LayoutGrid, List, SlidersHorizontal } from "lucide-react";
+import { Grid2x2, Grid3x3, LayoutGrid, List, SlidersHorizontal, Landmark } from "lucide-react";
 import {
   REALM_TARGETS,
   TailoredGiftKey,
@@ -83,7 +83,9 @@ interface CompanionsViewProps {
   onEquipCompanionGear?: (companionId: string, slot: EquipSlot, uid: string | null) => void;
   onAutoEquipCompanion?: (companionId: string) => void;
   onMendBond?: (companionId: string, optionIndex: number) => void;
-  onFundVenture?: (companionId: string) => void;
+  onFundVenture?: (companionId: string, answer?: import("../types/patronage").TroubleChoice) => void;
+  /** The ventures ledger (a button by the roster's filters). */
+  onOpenVentures?: () => void;
   onSpendTime?: (companionId: string, activity: import("../types/companionStory").HangoutId, optionIndex: number) => void;
   onCloseness?: (companionId: string, kind: import("../game/livingTogether").ClosenessKind, optionIndex: number) => void;
   /** Companion whose full page (tabs) is open; null shows the roster list. */
@@ -157,6 +159,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   onAutoEquipCompanion,
   onMendBond,
   onFundVenture,
+  onOpenVentures,
   onSpendTime,
   onCloseness,
   openCompanionId: controlledOpenId,
@@ -302,7 +305,6 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
     prevOpenIdRef.current = openId;
     prevSubTabRef.current = subTab;
     if (!openChanged && !subChanged) return;
-    if (gameState.tutorial?.status === "active") return;
     if (!openChanged && ribbonTapJustHappened()) return;
     const resetTop = () => {
       window.scrollTo({ top: 0, left: 0, behavior: "auto" });
@@ -312,7 +314,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
     resetTop();
     const raf = window.requestAnimationFrame(resetTop);
     return () => window.cancelAnimationFrame(raf);
-  }, [openId, subTab, gameState.tutorial?.status]);
+  }, [openId, subTab]);
 
   useEffect(() => {
     if (prevPageTabRef.current === pageTab) return;
@@ -441,6 +443,17 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
         <div className="min-w-0 flex-1 [&>div]:mb-0">
           <FilterChips<RosterFilter> options={filterOptions} value={filter} onChange={setFilter} label="Roster filter" />
         </div>
+        {onOpenVentures && (
+          <button
+            type="button"
+            onClick={onOpenVentures}
+            aria-label="Ventures"
+            title="Ventures"
+            className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-full text-gold"
+          >
+            <Landmark className="h-[18px] w-[18px]" />
+          </button>
+        )}
         <button
           type="button"
           onClick={() => setRosterView(ROSTER_VIEW_NEXT[rosterView])}
@@ -517,7 +530,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                 status: companionStatus(c, gameState, { unread: unreadIds.includes(c.id), milestoneReady: info.milestoneReady, canTalk: info.canTalk, arrived: info.arrived }),
                 inCircle: circle.includes(c.id),
                 onOpen: () =>
-                  !c.recruited && !c.staysInDomain && info.arrived && info.hasQuest && gameState.tutorial?.status !== "active" ? setGreetId(c.id) : setOpenId(c.id),
+                  !c.recruited && !c.staysInDomain && info.arrived && info.hasQuest ? setGreetId(c.id) : setOpenId(c.id),
               };
             })}
         />
@@ -542,8 +555,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                 onTalk={() => onOpenChat(c.id)}
                 onOpen={() =>
                   // A visitor still at the gate is met in the gate pop-up, not on a profile page.
-                  // (The tutorial keeps the profile page, where its spotlight can point at the steps.)
-                  !c.recruited && !c.staysInDomain && info.arrived && info.hasQuest && gameState.tutorial?.status !== "active"
+                  !c.recruited && !c.staysInDomain && info.arrived && info.hasQuest
                     ? setGreetId(c.id)
                     : setOpenId(c.id)
                 }

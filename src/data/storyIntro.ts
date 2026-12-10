@@ -58,7 +58,7 @@ export function introRead(
   state: Pick<GameState, "companions" | "storyChapterIndex" | "storyBeatIndex"> & { storyBeatsSeen?: string[]; storyLog?: { beatId: string }[] },
   id: string
 ): boolean {
-  // Lin Yue opens the game: the tutorial brings her to the gate (data/tutorialSteps.ts TUTORIAL_COMPANION_ID).
+  // Lin Yue opens the game: she comes to the gate from the start.
   if (OPENING.has(id)) return true;
   const intro = storyIntroOf(state.companions, id);
   if (!intro) return true;

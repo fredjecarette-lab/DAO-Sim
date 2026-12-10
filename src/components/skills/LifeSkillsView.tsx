@@ -74,11 +74,10 @@ const GROUPS: SkillGroup[] = ["combat", "inner", "gathering", "production"];
 
 export const LifeSkillsView: React.FC<LifeSkillsViewProps> = (props) => {
   const { game, openSkill, onOpenSkill } = props;
-  // Scroll all the way to the top when a skill screen opens/closes (not during the tutorial). It used to stay put
+  // Scroll all the way to the top when a skill screen opens/closes. It used to stay put
   // when the page was scrolled less than 120 px, so a craft opened from a hall could open part-way down (playtest);
   // once more on the next frame, after the new screen has laid out.
   useEffect(() => {
-    if (game.tutorial?.status === "active") return;
     const top = () => {
       if (window.scrollY > 0) window.scrollTo({ top: 0, left: 0, behavior: "auto" });
     };
@@ -105,7 +104,7 @@ const SkillGrid: React.FC<{ game: GameState; onOpenSkill: (s: IdleSkillId) => vo
   const activeNode = game.activeTask ? GATHERING_NODES.find((n) => n.id === gatherNodeId(game.activeTask)) : null;
 
   return (
-    <div className="space-y-4" data-tutorial="life-grid">
+    <div className="space-y-4">
       <CollectionLogRow game={game} />
       <TrailsRow game={game} />
       <Panel animate>
@@ -202,7 +201,6 @@ const SkillCard: React.FC<{ game: GameState; skill: IdleSkillId; onOpen: () => v
     <button
       type="button"
       onClick={onOpen}
-      data-tutorial={`life-card-${skill}`}
       aria-label={`${def.name}, level ${p.level}`}
       className="ui-panel pressable flex min-h-[84px] w-full min-w-0 flex-col p-2.5 text-left"
     >
@@ -324,7 +322,7 @@ export const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; i
   return (
     <div className="space-y-4">
       {!inSheet && (
-        <BackLink label={props.backLabel ?? "All skills"} onClick={() => onOpenSkill(null)} data-tutorial="life-back" />
+        <BackLink label={props.backLabel ?? "All skills"} onClick={() => onOpenSkill(null)} />
       )}
       {props.inHall ? (
         // Inside its hall: one slim strip (seal, name, level bar); the blurb stays on the skill's record.
@@ -392,7 +390,6 @@ export const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; i
         tabs={tabs}
         value={current}
         onChange={setTab}
-        tabTutorialPrefix={`life-tab-${skill}`}
       />
       <FadeSwitch switchKey={`${skill}-${current}`} index={tabs.findIndex((t) => t.id === current)}>
         {content}
@@ -417,7 +414,7 @@ const SkillRecord: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; inSheet?
   };
   return (
     <div className="space-y-4">
-      {!inSheet && <BackLink label={props.backLabel ?? "All skills"} onClick={() => onOpenSkill(null)} data-tutorial="life-back" />}
+      {!inSheet && <BackLink label={props.backLabel ?? "All skills"} onClick={() => onOpenSkill(null)} />}
       <Panel animate>
         <div className="flex items-start gap-3">
           <SkillSeal skill={skill} size={48} />
@@ -437,7 +434,7 @@ const SkillRecord: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; inSheet?
             <p className="min-w-0 flex-1 text-[12px] leading-snug text-ink-2">
               Worked at <span className="font-semibold text-ink">{place.place}</span>
             </p>
-            <Button variant="primary" size="sm" className="shrink-0" onClick={go} data-tutorial={`life-go-${skill}`}>
+            <Button variant="primary" size="sm" className="shrink-0" onClick={go}>
               {place.cta} ›
             </Button>
           </div>

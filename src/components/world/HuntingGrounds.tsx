@@ -631,7 +631,6 @@ const MonsterRow: React.FC<{
       <button
         type="button"
         onClick={onOpen}
-        data-tutorial={zi === 0 && monster.rank === 1 ? "hunt-first" : undefined}
         className="pressable flex w-full items-center gap-2.5 py-2.5 text-left"
       >
         {unlocked ? (
@@ -746,7 +745,7 @@ const MonsterSheet: React.FC<{
               Stop hunting
             </Button>
           ) : (
-            <Button variant="primary" block data-tutorial="hunt-start" onClick={() => { actions.startHunt(zone.id, mon.id); onClose(); scrollToWork(); }}>
+            <Button variant="primary" block onClick={() => { actions.startHunt(zone.id, mon.id); onClose(); scrollToWork(); }}>
               Hunt {mon.name}
             </Button>
           )

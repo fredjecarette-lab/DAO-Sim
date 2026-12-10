@@ -43,9 +43,6 @@ export function rebirthState(prev: GameState, heirloomUid?: string): GameState |
     lastDiscoveryAt: prev.lastDiscoveryAt,
     aiFreshProse: prev.aiFreshProse,
     gatheringAiProse: prev.gatheringAiProse,
-    // A rebirth is not a new player: keep tutorial / starter-path progress.
-    tutorial: prev.tutorial,
-    tourDismissed: prev.tourDismissed,
     skillXp: prev.skillXp,
     discoveredIds: prev.discoveredIds,
     resources: createInitialResources(),

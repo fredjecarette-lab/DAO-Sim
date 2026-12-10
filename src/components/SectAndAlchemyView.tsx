@@ -274,14 +274,13 @@ export const SectAndAlchemyView: React.FC<SectAndAlchemyViewProps> = (props) => 
   const [internalSubView, setInternalSubView] = useState<SectSubView>("city");
   const subView = controlledSubView ?? internalSubView;
   const setSubView = onChangeSubView ?? setInternalSubView;
-  const tutorialActive = props.game.tutorial?.status === "active";
 
   const prevSubViewRef = useRef<SectSubView>(subView);
 
   useLayoutEffect(() => {
     if (prevSubViewRef.current === subView) return;
     prevSubViewRef.current = subView;
-    if (tutorialActive || ribbonTapJustHappened()) return;
+    if (ribbonTapJustHappened()) return;
     const resetTop = () => {
       window.scrollTo({ top: 0, left: 0, behavior: "auto" });
       document.documentElement.scrollTop = 0;
@@ -290,7 +289,7 @@ export const SectAndAlchemyView: React.FC<SectAndAlchemyViewProps> = (props) => 
     resetTop();
     const raf = window.requestAnimationFrame(resetTop);
     return () => window.cancelAnimationFrame(raf);
-  }, [subView, tutorialActive]);
+  }, [subView]);
 
   const screen =
     subView === "city" ? (
@@ -334,9 +333,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
   onResolveHallPetition,
 }) => {
   const [styleOpen, setStyleOpen] = useState(false);
-  // Open while the tutorial points at a hall row ("Tap the Garden to enter").
-  const [hallsOpenState, setHallsOpen] = useState(false);
-  const hallsOpen = hallsOpenState || game.tutorial?.status === "active";
+  const [hallsOpen, setHallsOpen] = useState(false);
   const buildJob = jobs.find((j) => j.station === "build") ?? null;
   const upgradeReady = upgradeReadyMap(game, buildings);
   const busyStations = new Set(jobs.map((j) => j.station));
@@ -523,7 +520,6 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
                 <li key={b.id}>
                   <button
                     type="button"
-                    data-tutorial={`sect-row-${b.id}`}
                     onClick={() => onOpenBuilding(b.id)}
                     className="pressable flex min-h-[64px] w-full items-center gap-3 py-2.5 text-left"
                   >
@@ -757,8 +753,6 @@ const BuildingScreen: React.FC<
           buildJob={jobFor("build")}
           onUpgrade={onUpgradeBuilding}
           onFocusJob={onFocusJob}
-          onAssignMaster={onAssignBuildingMaster}
-          onChooseMaster={() => setPickerOpen(true)}
         >
           {buildingId === "herb_terrace" && <SoilUpgradesSection game={game} onUpgradeSoil={onUpgradeSoil} />}
         </BuildingUpgradesPanel>
@@ -1038,7 +1032,6 @@ const BuildingScreen: React.FC<
         tabs={tabs}
         value={tab}
         onChange={setTab}
-        tabTutorialPrefix={`building-tab-${buildingId}`}
       />
 
       <FadeSwitch switchKey={tab} index={tabIndex}>

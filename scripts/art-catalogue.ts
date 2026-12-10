@@ -32,6 +32,8 @@ import { MEDITATION_SPOTS, BLESSINGS } from "../src/data/skills/inner";
 import { PILLS, TECHNIQUES, REALM_TARGETS } from "../src/data/gameData";
 import { EXPEDITIONS } from "../src/data/expeditions";
 import { CITIES } from "../src/data/worldData";
+import { VENTURES } from "../src/data/patronage/ventures";
+import { TROUBLE_TYPES } from "../src/types/patronage";
 import { ELEMENTS } from "../src/data/cultivation/roots";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
@@ -115,6 +117,9 @@ export function buildCatalogue(): Record<string, string[]> {
     ),
     // Gathering moments (data/gatheringLore.ts): one event painting per region, by zone id (16:9).
     moments: ZONES.map((z) => z.id),
+    // Court patronage (data/patronage, docs/gemini-content/VENTURES_BRIEF.md): each venture, and one picture per
+    // kind of trouble shared by every venture (16:9).
+    ventures: [...VENTURES.map((v) => v.companionId), ...TROUBLE_TYPES.map((t) => `trouble_${t}`)],
     // Skilling outfits (data/skills/outfits.ts, docs/gemini-content/OUTFITS_BRIEF.md): one cut-out per piece.
     outfits: OUTFITS.flatMap((o) => OUTFIT_PIECES.map((p) => outfitArtId(o.skill, p))),
     // Collection Log keepsakes (data/collection, docs/gemini-content/TROPHIES_BRIEF.md): one cut-out per creature.

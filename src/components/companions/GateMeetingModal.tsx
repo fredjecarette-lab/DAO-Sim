@@ -110,7 +110,6 @@ export const GateMeetingModal: React.FC<GateMeetingModalProps> = (p) => {
               className="flex-1"
               fx={canAdvance ? "shimmer" : undefined}
               disabled={!canAdvance}
-              data-tutorial={`companion-recruit-${c.id}`}
               onClick={() => p.onAdvance(c.id)}
             >
               {!canAdvance ? "Not yet" : last ? `Invite ${pronoun} into the sect` : "Continue"}

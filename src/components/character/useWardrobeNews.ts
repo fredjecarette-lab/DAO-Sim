@@ -50,7 +50,7 @@ export function useWardrobeAnnouncement(game: GameState, setGame: Dispatch<SetSt
     const t = window.setTimeout(() => setSettled(true), 2500);
     return () => window.clearTimeout(t);
   }, [shown]);
-  const ready = shown && settled && !dialogOpen && game.protagonist.customized && game.tutorial?.status !== "active";
+  const ready = shown && settled && !dialogOpen && game.protagonist.customized;
   const fresh = ready ? freshLooks(game) : [];
   const freshKey = fresh.join(",");
   useEffect(() => {

@@ -8,7 +8,7 @@ import {
   formatDuration,
   jobUnitsDue,
 } from "../data/timedActions";
-import { Button, ItemIcon, Panel, ProgressBar, Seal, TimedBar } from "./ui";
+import { Button, ItemIcon, Panel, ProgressBar, Seal, TimedBar, cx } from "./ui";
 import type { SealTone } from "./ui";
 import { FORGE_RECIPES } from "../data/craftingData";
 
@@ -65,6 +65,9 @@ interface JobProgressCardProps {
   /** With a scene: the idle station keeps its card, laid out like a running one (scene, row, empty bar), so the
    *  page never jumps when a craft finishes or starts (playtest). `idleHint` is its line. */
   keepWhenIdle?: boolean;
+  /** The page shows the station's status line itself ("Cauldron · idle · 0/3", ProductionStation): the card leaves
+   *  out its idle line and queue count, so an idle station with a scene is just the scene. */
+  statusShown?: boolean;
 }
 
 /**
@@ -81,10 +84,14 @@ export const JobProgressCard: React.FC<JobProgressCardProps> = ({
   onCancel,
   scene,
   keepWhenIdle,
+  statusShown,
 }) => {
   const now = useNow();
   const bonusPct = Math.round(ACTION_TUNING.activeBonus * 100);
 
+  if (!job && keepWhenIdle && scene && statusShown) {
+    return <Panel padding="sm">{scene}</Panel>;
+  }
   if (!job && keepWhenIdle) {
     return (
       <Panel padding="sm">
@@ -127,7 +134,7 @@ export const JobProgressCard: React.FC<JobProgressCardProps> = ({
   const remaining = job.endsAt - now;
 
   return (
-    <Panel padding="sm" data-tutorial={`job-${station}`}>
+    <Panel padding="sm">
       {scene && <div className="mb-2.5">{scene}</div>}
       <div className="flex items-center gap-3">
         <JobPicture job={job} size={36} tone="gold" />
@@ -171,23 +178,24 @@ export const JobProgressCard: React.FC<JobProgressCardProps> = ({
             variant="gold"
             size="sm"
             disabled={remaining <= 1000}
-            data-tutorial={`job-focus-${station}`}
             onClick={() => onFocus(station)}
           >
             Focus +{bonusPct}%
           </Button>
         )}
       </div>
-      {capacity > 1 && (
+      {capacity > 1 && (!statusShown || queued.length > 0) && (
         <div className="mt-1 border-t border-[color:var(--hairline)] pt-2">
-          <div className="flex items-center justify-between text-[11.5px]">
-            <span className="font-semibold text-ink-2">
-              Queue {queued.length + 1}/{capacity}
-            </span>
-            <span className="text-ink-3">{queued.length + 1 < capacity ? "Line up another below" : "Hands full"}</span>
-          </div>
+          {!statusShown && (
+            <div className="flex items-center justify-between text-[11.5px]">
+              <span className="font-semibold text-ink-2">
+                Queue {queued.length + 1}/{capacity}
+              </span>
+              <span className="text-ink-3">{queued.length + 1 < capacity ? "Line up another below" : "Hands full"}</span>
+            </div>
+          )}
           {queued.length > 0 && (
-            <ul className="mt-1 divide-y divide-[color:var(--hairline)]">
+            <ul className={cx(!statusShown && "mt-1", "divide-y divide-[color:var(--hairline)]")}>
               {queued.map((q, i) => (
                 <li key={q.id} className="anim-stagger flex items-center gap-2 py-1.5 text-[12px]" style={{ ["--i" as string]: i }}>
                   <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-paper-4 text-[10.5px] font-bold tabular-nums text-ink-3">
@@ -229,7 +237,6 @@ export const ActiveJobsStrip: React.FC<{
           <button
             key={job.id}
             type="button"
-            data-tutorial={`jobstrip-${job.station}`}
             onClick={() => onOpen(job.station)}
             className="pressable flex min-h-[44px] w-full items-center gap-2.5 rounded-lg bg-paper-4/80 px-3 text-left shadow-[0_1px_2px_rgba(20,20,30,0.12)]"
           >

@@ -1,6 +1,6 @@
 // Farming (planting): the Spirit Garden's crops and the Farming skill that grows from harvests.
 // One crop per realm tier. The three founding crops (grass, lotus, orchid) are open from Lv.1,
-// because early breakthroughs, the tutorial and old saves depend on them; every later tier
+// because early breakthroughs and old saves depend on them; every later tier
 // (Lv.7 … Lv.91) unlocks a new seed. Garden rules (quality, soil) live in ../garden.ts.
 
 import type { CropDef, CropKey, GameState } from "../../types/game";

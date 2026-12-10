@@ -35,6 +35,7 @@ interface DaoJournalProps {
   /** Journal › Messages. */
   onMarkMessagesRead: () => void;
   onClearReadMessages: () => void;
+  onCollectParcel?: (id: string) => void;
 }
 
 /** The Dao Journal: story, mandates, unlocks and the chronicle (the Bestiary, Collection and Lore are in the Archive Pavilion). */
@@ -60,10 +61,10 @@ export const DaoJournal: React.FC<DaoJournalProps> = ({
   onJump,
   onMarkMessagesRead,
   onClearReadMessages,
+  onCollectParcel,
 }) => {
   const bodyRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
-    if (game.tutorial?.status === "active") return;
     bodyRef.current?.scrollTo({ top: 0 });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tab]);
@@ -75,7 +76,6 @@ export const DaoJournal: React.FC<DaoJournalProps> = ({
       open={open}
       onClose={onClose}
       title="Dao Journal"
-      tutorialHost
       bodyRef={bodyRef}
       toolbar={
         // A solid strip under the mountain art (the labels were faint on the painting); the five tabs
@@ -86,7 +86,6 @@ export const DaoJournal: React.FC<DaoJournalProps> = ({
           value={tab}
           onChange={onChangeTab}
           className="mx-0! mb-0! px-0! [&>button]:min-w-0 [&>button]:shrink [&>button]:basis-auto [&>button]:gap-1 [&>button]:px-1 [&>button]:text-[12.5px]"
-          tabTutorialPrefix="journal-tab"
           tabs={[
             { id: "path", label: "Dao Path", badge: counts.story + counts.dispatches },
             { id: "messages", label: "Messages", badge: counts.messages },
@@ -120,6 +119,7 @@ export const DaoJournal: React.FC<DaoJournalProps> = ({
           onMarkRead={onMarkMessagesRead}
           onOpenCompanionPage={onOpenCompanionPage}
           onClearRead={onClearReadMessages}
+          onCollectParcel={onCollectParcel}
         />
       )}
       {tab === "mandates" && (

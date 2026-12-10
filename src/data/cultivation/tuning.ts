@@ -10,11 +10,11 @@ export const CULTIVATION_TUNING = {
   // --- Realms & layers ------------------------------------------------------
   /**
    * Total Qi to fill each realm (all 9 layers). Index = realm (REALMS in gameData).
-   * Early realms are quick (tutorial pace); every realm after Foundation takes a lot longer.
+   * Early realms are quick (a quick start); every realm after Foundation takes a lot longer.
    * Old saves (pre-Phase 8) are mapped by their fraction of the old realm total.
    */
   realmQi: [
-    150, // Mortal Body (tutorial: a couple of minutes)
+    150, // Mortal Body (a couple of minutes)
     7_000, // Qi Condensation I
     50_000, // Qi Condensation II
     380_000, // Qi Condensation III

@@ -86,7 +86,6 @@ export const DaoTreeView: React.FC<DaoTreeViewProps> = ({ game, onUpgradeSkill, 
   const meta = BRANCHES.find((b) => b.key === branch) ?? BRANCHES[0];
   const branchInfos = infos.filter((i) => i.def.branch === branch);
   const tiers = [0, 1, 2, 3].map((t) => branchInfos.filter((i) => daoSkillTier(i.def) === t));
-  const tutorialTarget = branchInfos.find((i) => i.canBuy)?.def.id;
   const sleek = useSleek();
 
   return (
@@ -134,7 +133,7 @@ export const DaoTreeView: React.FC<DaoTreeViewProps> = ({ game, onUpgradeSkill, 
         }))}
       />
 
-      <Panel animate data-tutorial="skill-tree">
+      <Panel animate>
         <ScrollHeader
           title={meta.label}
           right={<Seal glyph={meta.glyph} tone="ink" size={26} />}
@@ -151,7 +150,6 @@ export const DaoTreeView: React.FC<DaoTreeViewProps> = ({ game, onUpgradeSkill, 
                     info={info}
                     wide={row.length === 1}
                     glyph={info.def.glyph ?? meta.glyph}
-                    tutorial={info.def.id === tutorialTarget}
                     sleek={sleek}
                     onLearn={() => onUpgradeSkill(info.def.id)}
                   />
@@ -226,11 +224,10 @@ export const DaoTreeView: React.FC<DaoTreeViewProps> = ({ game, onUpgradeSkill, 
   );
 };
 
-const NodeCard: React.FC<{ info: NodeInfo; wide: boolean; glyph: string; tutorial: boolean; sleek?: boolean; onLearn: () => void }> = ({
+const NodeCard: React.FC<{ info: NodeInfo; wide: boolean; glyph: string; sleek?: boolean; onLearn: () => void }> = ({
   info,
   wide,
   glyph,
-  tutorial,
   sleek,
   onLearn,
 }) => {
@@ -239,7 +236,6 @@ const NodeCard: React.FC<{ info: NodeInfo; wide: boolean; glyph: string; tutoria
   if (sleek)
     return (
       <div
-        data-tutorial={tutorial ? "skill-node-available" : undefined}
         className={cx(
           "relative flex min-w-0 flex-col rounded-xl p-2.5",
           wide && "mx-auto w-full max-w-[300px]",
@@ -268,7 +264,6 @@ const NodeCard: React.FC<{ info: NodeInfo; wide: boolean; glyph: string; tutoria
               size="sm"
               block
               className="!text-vermilion"
-              data-tutorial={tutorial ? "skill-learn" : undefined}
               onClick={onLearn}
               aria-label={`Learn ${def.name} rank ${rank + 1} for ${cost} Insight`}
             >
@@ -285,7 +280,6 @@ const NodeCard: React.FC<{ info: NodeInfo; wide: boolean; glyph: string; tutoria
     );
   return (
     <div
-      data-tutorial={tutorial ? "skill-node-available" : undefined}
       className={cx(
         "flex min-w-0 flex-col rounded-lg border p-2.5",
         wide && "mx-auto w-full max-w-[300px]",
@@ -309,7 +303,6 @@ const NodeCard: React.FC<{ info: NodeInfo; wide: boolean; glyph: string; tutoria
             variant="primary"
             size="sm"
             block
-            data-tutorial={tutorial ? "skill-learn" : undefined}
             onClick={onLearn}
             aria-label={`Learn ${def.name} rank ${rank + 1} for ${cost} Insight`}
           >

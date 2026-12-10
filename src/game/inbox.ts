@@ -7,35 +7,49 @@ import type { GameState } from "../types/game";
 export interface InboxItem {
   id: string;
   at: number;
-  /** letter: from a sovereign's court; note: from her at Cloudpeak; discovery: something newly unlocked. */
-  kind: "letter" | "note" | "discovery";
+  /** letter: from a sovereign's court; note: from her at Cloudpeak; discovery: something newly unlocked;
+   *  parcel: goods sent by a venture you fund (game/ventureReturns.ts), collected with a tap. */
+  kind: "letter" | "note" | "discovery" | "parcel";
   companionId?: string;
   discoveryId?: string;
   text?: string;
   thought?: string;
   read?: boolean;
+  /** A parcel's goods (amounts already summed over its deliveries) and any gear in it. */
+  goods?: { kind: import("../types/patronage").VentureGoodKind; id?: string; n: number }[];
+  gear?: import("../types/game").GearInstance[];
+  /** Deliveries gathered in this parcel. */
+  count?: number;
+  /** The goods have gone into your bag. */
+  claimed?: boolean;
 }
+
+/** A parcel whose goods still wait to be collected (never pruned or cleared). */
+export const uncollected = (m: InboxItem) => m.kind === "parcel" && !m.claimed;
 
 export const INBOX_MAX = 50;
 
 export function addToInbox(state: GameState, item: Omit<InboxItem, "id"> & { id?: string }): GameState {
   const full: InboxItem = { ...item, id: item.id ?? `${item.kind}_${item.at}_${Math.random().toString(36).slice(2, 7)}` };
-  return { ...state, inbox: [full, ...(state.inbox ?? [])].slice(0, INBOX_MAX) };
+  // Parcels not yet collected are kept even past the cap (their goods would be lost).
+  const all = [full, ...(state.inbox ?? [])];
+  const inbox = all.filter((m, i) => i < INBOX_MAX || uncollected(m));
+  return { ...state, inbox };
 }
 
-/** Unread messages, the court's unread word after a breakthrough included. */
+/** Unread messages (and parcels still to collect), the court's unread word after a breakthrough included. */
 export function unreadMessages(state: Pick<GameState, "inbox" | "companionWord">): number {
-  return (state.inbox ?? []).filter((m) => !m.read).length + (state.companionWord && !state.companionWord.seen ? 1 : 0);
+  return (state.inbox ?? []).filter((m) => !m.read || uncollected(m)).length + (state.companionWord && !state.companionWord.seen ? 1 : 0);
 }
 
 const DAY = 24 * 3600 * 1000;
 /** How long a message stays once read: a note about something newly open, a day; the court's word, three
  *  days; letters and notes, a week (they are kept for good on her page, History). Unread ones always stay. */
-export const INBOX_KEEP = { discovery: DAY, word: 3 * DAY, letter: 7 * DAY, note: 7 * DAY };
+export const INBOX_KEEP = { discovery: DAY, word: 3 * DAY, letter: 7 * DAY, note: 7 * DAY, parcel: DAY };
 
 /** Drops what has been read long enough (on opening Messages). */
 export function pruneInbox(state: GameState, now = Date.now()): GameState {
-  const inbox = (state.inbox ?? []).filter((m) => !m.read || now - m.at < INBOX_KEEP[m.kind]);
+  const inbox = (state.inbox ?? []).filter((m) => !m.read || uncollected(m) || now - m.at < INBOX_KEEP[m.kind]);
   const w = state.companionWord;
   const word = w && w.seen && now - w.at >= INBOX_KEEP.word ? null : w;
   if (inbox.length === (state.inbox ?? []).length && word === w) return state;
@@ -53,7 +67,7 @@ export function clearInboxHints(state: GameState): GameState {
 export function clearReadInbox(state: GameState): GameState {
   return {
     ...state,
-    inbox: (state.inbox ?? []).filter((m) => !m.read),
+    inbox: (state.inbox ?? []).filter((m) => !m.read || uncollected(m)),
     companionWord: state.companionWord && state.companionWord.seen ? null : state.companionWord,
   };
 }

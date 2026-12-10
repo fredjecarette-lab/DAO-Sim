@@ -4,6 +4,7 @@ import { useGameNav } from "../shell/navContext";
 import { CROPS } from "../../data/gameData";
 import { RESOURCES, SCROLL_RECIPES } from "../../data/craftingData";
 import { getCompanionBondQuest } from "../../data/storyQuests";
+import { taleRestLabel } from "../../game/taleRest";
 import type {
   CropKey,
   GameState,
@@ -59,8 +60,12 @@ function bondQuestRows(game: GameState, playerPower: number) {
       (Object.entries(step.reqScrolls ?? {}) as [ScrollKey, number][]).forEach(([k, n]) => {
         if ((game.scrolls?.[k] ?? 0) < n) met = false;
       });
+      // The rest after her last chapter (game/taleRest.ts).
+      const rest = taleRestLabel(game, comp.id);
+      if (rest) met = false;
       // Only what is still missing (playtest: "Affection 95/30 · Trust 90/22" listed what was long done).
       const reqs = [
+        rest ?? "",
         comp.affection < step.reqAffection ? `${comp.gender === "male" ? "Brotherhood" : "Affection"} ${comp.affection}/${step.reqAffection}` : "",
         step.reqTrust && comp.trust < step.reqTrust ? `Trust ${comp.trust}/${step.reqTrust}` : "",
         step.reqStones && game.stones < step.reqStones ? `${formatNum(step.reqStones)} Stones` : "",
@@ -108,7 +113,7 @@ export const DaoPathTab: React.FC<DaoPathTabProps> = ({
       {/* The main story now lives on its own scroll (also tapped from the Cultivate screen);
           the Journal keeps a tile for it and the way into the Chronicle. */}
       <div className="space-y-2">
-        <StoryTile data-tutorial="story-panel" game={game} playerPower={playerPower} onOpen={onOpenStory} />
+        <StoryTile game={game} playerPower={playerPower} onOpen={onOpenStory} />
         {/* The whole story read like a book, straight from here (it used to wait behind the story scroll,
             and only after the first scene: playtest). */}
         <Button variant="ghost" block onClick={onOpenChronicle}>

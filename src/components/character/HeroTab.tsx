@@ -1,5 +1,5 @@
 import { formatQi } from "../cultivation/format";
-import { SmoothCollapse } from "../ui/SmoothCollapse";
+import { Sheet } from "../ui/Sheet";
 import { Segmented } from "../ui/Segmented";
 import { About } from "../world/parts";
 import { fameStanding } from "../../data/fameRanks";
@@ -83,9 +83,14 @@ export const HeroTab: React.FC<HeroTabProps> = ({
   onOpenSkill,
 }) => {
   const sleek = useSleek();
+  // The slot whose pull-down picker is open; `sheetSlot` keeps its contents while the sheet slides shut.
   const [openSlot, setOpenSlot] = useState<EquipPos | null>(null);
+  const [sheetSlot, setSheetSlot] = useState<EquipPos | null>(null);
+  const openPicker = (pos: EquipPos) => {
+    setSheetSlot(pos);
+    setOpenSlot(pos);
+  };
   const worn = wornByMap(game);
-  const firstUnworn = game.inventoryGear.find((g) => !worn.has(g.uid));
   const style = getMartial(game).style;
   const sets = Object.entries(calculateEconomyRates(game).protoGearBonus.sets).filter(([, c]) => c >= 2);
 
@@ -100,10 +105,9 @@ export const HeroTab: React.FC<HeroTabProps> = ({
       <button
         key={pos}
         type="button"
-        onClick={() => setOpenSlot(active ? null : pos)}
-        aria-expanded={active}
+        onClick={() => openPicker(pos)}
+        aria-haspopup="dialog"
         aria-label={`${posLabel(pos)}: ${item ? item.name : "empty"}`}
-        data-tutorial={!item && firstUnworn?.slot === slot && pos !== "ring2" ? "gear-slot" : undefined}
         className={cx(
           "pressable relative flex h-[84px] w-full flex-col items-center justify-center overflow-hidden rounded-lg px-0.5 text-center",
           item ? "border-[1.5px] bg-paper-4" : "border-[1.5px] border-dashed border-ink-2/35 bg-paper-4/70",
@@ -143,9 +147,50 @@ export const HeroTab: React.FC<HeroTabProps> = ({
     );
   };
 
-  const pickerItems = openSlot
-    ? game.inventoryGear.filter((g) => g.slot === posSlot(openSlot)).sort((a, b) => gearScore(b, style) - gearScore(a, style))
+  // The picker: the piece worn in the slot, then the others for it, strongest for this style first.
+  const sheetWorn = sheetSlot ? game.inventoryGear.find((g) => g.uid === game.protagonistGear[sheetSlot]) ?? null : null;
+  const pickerItems = sheetSlot
+    ? game.inventoryGear
+        .filter((g) => g.slot === posSlot(sheetSlot) && g.uid !== sheetWorn?.uid)
+        .sort((a, b) => gearScore(b, style) - gearScore(a, style))
     : [];
+  const gearRow = (g: (typeof game.inventoryGear)[number], pos: EquipPos, mine: boolean) => {
+    const holder = worn.get(g.uid);
+    return (
+      <li key={g.uid} className="flex items-center gap-2.5 py-2">
+        <ItemIcon kind="gear" itemKey={g.slot} artKey={g.recipeId} glyph={SLOT_GLYPH[g.slot]} size={44} rarity={g.rarity} />
+        <div className="min-w-0 flex-1">
+          <div className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">
+            {g.name}
+            {g.temperLevel > 0 ? ` +${g.temperLevel}` : ""}
+          </div>
+          <div className="truncate text-[11px] font-semibold" style={{ color: rarityColor(g) }}>
+            {g.rarity} · Tier {g.tier}
+            {g.style ? ` · ${STYLE_NAME[g.style]}` : ""}
+            {holder && !mine ? <span className="font-normal text-ink-3"> · worn by {holder.holder}</span> : null}
+          </div>
+          <div className="text-[11px] leading-snug tabular-nums text-jade">{gearStatLine(g)}</div>
+        </div>
+        {mine ? (
+          <Button variant="ghost" size="sm" onClick={() => onEquip(pos, null)}>
+            Unequip
+          </Button>
+        ) : !canWear(game, g) ? (
+          // Gear tiers ask a level (the Martial overhaul): weapons your style's, the rest Iron Body's.
+          <span className="shrink-0 text-right text-[11.5px] font-semibold leading-tight text-vermilion">
+            {(() => {
+              const req = gearRequirement(g.slot, g.tier ?? 1);
+              return req.skill === "style" ? `Needs ${STYLE_NAME[g.style ?? style]} Lv.${req.level}` : `Needs Iron Body Lv.${req.level}`;
+            })()}
+          </span>
+        ) : (
+          <Button variant="jade" size="sm" onClick={() => onEquip(pos, g.uid)}>
+            Equip
+          </Button>
+        )}
+      </li>
+    );
+  };
   const maxMorality = Math.max(50, game.righteous + game.demon);
 
   return (
@@ -201,82 +246,6 @@ export const HeroTab: React.FC<HeroTabProps> = ({
         )}
         {/* Where your gear stands among the fourteen tiers (forge/ArmsLadder.tsx). */}
         <ArmsLadderRow game={game} />
-
-        <SmoothCollapse open={Boolean(openSlot)}>
-        {openSlot && (
-          <div className="mt-3 border-t border-[color:var(--hairline)] pt-3">
-            <div className="mb-1 flex items-center justify-between">
-              <span className="font-heading text-[14px] font-bold text-ink">{posLabel(openSlot)} · your gear</span>
-              <button
-                type="button"
-                onClick={() => setOpenSlot(null)}
-                aria-label="Close gear picker"
-                className="grid h-11 w-11 place-items-center rounded-lg text-ink-3"
-              >
-                <InkIcon name="close" size={16} />
-              </button>
-            </div>
-            {pickerItems.length === 0 ? (
-              <EmptyState
-                glyph="鍛"
-                title={`No ${posLabel(openSlot).toLowerCase()} yet`}
-                body="From the Artifact Forge or the hunting grounds"
-                action={
-                  <Button variant="quiet" size="sm" onClick={onGoForge}>
-                    Go to the Forge ›
-                  </Button>
-                }
-              />
-            ) : (
-              <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
-                {pickerItems.map((g) => {
-                  const holder = worn.get(g.uid);
-                  const mine = game.protagonistGear[openSlot] === g.uid;
-                  return (
-                    <li key={g.uid} className="flex items-center gap-2.5 py-2">
-                      <ItemIcon kind="gear" itemKey={g.slot} artKey={g.recipeId} glyph={SLOT_GLYPH[g.slot]} size={44} rarity={g.rarity} />
-                      <div className="min-w-0 flex-1">
-                        <div className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">
-                          {g.name}
-                          {g.temperLevel > 0 ? ` +${g.temperLevel}` : ""}
-                        </div>
-                        <div className="truncate text-[11px] font-semibold" style={{ color: rarityColor(g) }}>
-                          {g.rarity} · Tier {g.tier}
-                          {g.style ? ` · ${STYLE_NAME[g.style]}` : ""}
-                          {holder && !mine ? <span className="font-normal text-ink-3"> · worn by {holder.holder}</span> : null}
-                        </div>
-                        <div className="text-[11px] leading-snug tabular-nums text-jade">{gearStatLine(g)}</div>
-                      </div>
-                      {mine ? (
-                        <Button variant="ghost" size="sm" onClick={() => onEquip(openSlot, null)}>
-                          Unequip
-                        </Button>
-                      ) : !canWear(game, g) ? (
-                        // Gear tiers ask a level (the Martial overhaul): weapons your style's, the rest Iron Body's.
-                        <span className="shrink-0 text-right text-[11.5px] font-semibold leading-tight text-vermilion">
-                          {(() => {
-                            const req = gearRequirement(g.slot, g.tier ?? 1);
-                            return req.skill === "style" ? `Needs ${STYLE_NAME[g.style ?? style]} Lv.${req.level}` : `Needs Iron Body Lv.${req.level}`;
-                          })()}
-                        </span>
-                      ) : (
-                        <Button
-                          variant="jade"
-                          size="sm"
-                          data-tutorial={g.uid === firstUnworn?.uid ? "gear-equip" : undefined}
-                          onClick={() => onEquip(openSlot, g.uid)}
-                        >
-                          Equip
-                        </Button>
-                      )}
-                    </li>
-                  );
-                })}
-              </Stagger>
-            )}
-          </div>
-        )}
-        </SmoothCollapse>
 
         <div className="mt-3 grid grid-cols-4 gap-2">
           <StatTile label="Power" value={<TickNumber value={stats.power} />} />
@@ -388,6 +357,54 @@ export const HeroTab: React.FC<HeroTabProps> = ({
           </p>
         </About>
       </Panel>
+
+      {/* A slot's picker: a pull-down sheet like the companion gear and gift pickers. */}
+      <Sheet
+        open={openSlot !== null}
+        onClose={() => setOpenSlot(null)}
+        title={sheetSlot ? posLabel(sheetSlot) : ""}
+        subtitle={`${STYLE_NAME[style]} loadout`}
+      >
+        {sheetSlot &&
+          (!sheetWorn && pickerItems.length === 0 ? (
+            <EmptyState
+              glyph="鍛"
+              title={`No ${posLabel(sheetSlot).toLowerCase()} yet`}
+              body="From the Artifact Forge or the hunting grounds"
+              action={
+                <Button
+                  variant="quiet"
+                  size="sm"
+                  onClick={() => {
+                    setOpenSlot(null);
+                    onGoForge();
+                  }}
+                >
+                  Go to the Forge ›
+                </Button>
+              }
+            />
+          ) : (
+            <div className="space-y-3">
+              {sheetWorn && (
+                <div>
+                  <p className="mb-1 text-[11.5px] font-semibold text-ink-3">Worn</p>
+                  <ul className="rounded-lg border border-jade/40 bg-jade/5 px-2.5">{gearRow(sheetWorn, sheetSlot, true)}</ul>
+                </div>
+              )}
+              <div>
+                {sheetWorn && <p className="mb-1 text-[11.5px] font-semibold text-ink-3">Others</p>}
+                {pickerItems.length === 0 ? (
+                  <p className="text-[12.5px] text-ink-3">No other piece</p>
+                ) : (
+                  <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
+                    {pickerItems.map((g) => gearRow(g, sheetSlot, false))}
+                  </Stagger>
+                )}
+              </div>
+            </div>
+          ))}
+      </Sheet>
     </div>
   );
 };

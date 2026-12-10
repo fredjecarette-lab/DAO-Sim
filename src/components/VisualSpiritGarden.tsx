@@ -360,8 +360,6 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
 
   const readyCount = plots.filter((p) => p.crop && now >= p.endTime).length;
   const unwateredCount = plots.filter((p) => p.crop && now < p.endTime && !p.watered).length;
-  // Tutorial spotlight: only the first empty plot.
-  const firstEmptyPlot = plots.findIndex((p, i) => !p.crop && plotOpen(i, herbTerraceLevel));
   // Plant all: the chosen seed in every empty open plot, as far as the seeds go (each is one plot tap).
   const emptyPlots = plots.map((p, i) => (!p.crop && plotOpen(i, herbTerraceLevel) ? i : -1)).filter((i) => i >= 0);
   const seedOpen = farmingLevel >= CROPS[selectedSeed].reqLevel;
@@ -433,7 +431,6 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
         <Button
           variant={unwateredCount > 0 ? "jade" : "ghost"}
           disabled={unwateredCount === 0}
-          data-tutorial="garden-tend"
           onClick={onWaterAll}
         >
           Tend{unwateredCount > 0 ? ` · ${unwateredCount}` : ""}
@@ -528,7 +525,6 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
             <button
               key={index}
               type="button"
-              data-tutorial={index === firstEmptyPlot ? "garden-plot-empty" : undefined}
               onClick={() => onTapPlot(index)}
               aria-label={`Plot ${index + 1}: ${
                 !crop ? `empty, plant ${CROPS[selectedSeed].name}` : ready ? `${crop.name} ready to harvest` : `${crop.name}, ${stage}`

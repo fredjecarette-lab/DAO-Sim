@@ -856,12 +856,12 @@ function temperingXpFor(id: string): number {
   return d ? temperingXp(d) : 0;
 }
 
-/** Chance one unit of this recipe fails at this station right now (data/skills/failure.ts): never during the
- *  tutorial, nor at stations without a failure rule. */
+/** Chance one unit of this recipe fails at this station right now (data/skills/failure.ts): never at
+ *  stations without a failure rule. */
 export function craftFailChance(state: GameState, station: JobStation, targetId: string, focused = false): number {
   const rule = FAIL_RULES[station];
   const skill = STATION_SKILL[station];
-  if (!rule || !skill || state.tutorial?.status === "active") return 0;
+  if (!rule || !skill) return 0;
   const req =
     station === "cooking"
       ? DISHES.find((d) => d.id === targetId)?.reqLevel

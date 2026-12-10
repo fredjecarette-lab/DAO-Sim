@@ -10,6 +10,7 @@ import {
   lastSaveExport,
 } from "../../data/gameData";
 import { MAIN_STORY_CHAPTERS, evaluateStoryObjective, getActiveBondCommissions } from "../../data/storyQuests";
+import { taleRestLabel, taleRestLine } from "../../game/taleRest";
 import { daoAffordableCount } from "../../data/skillsAndQuests";
 import { breakthroughStage } from "../../data/breakthrough";
 import { readyBountyCount } from "../../game/bounties";
@@ -236,6 +237,21 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       cta: "Open",
       action: { kind: "jump", tab: "companions", sub: `quest:${ready.companionId}` },
     });
+  } else {
+    // Everything gathered, and only her rest between chapters left (game/taleRest.ts): say when.
+    const resting = commissions.find((cm) => cm.restIn && cm.needs.every((n) => n.have >= n.need));
+    const her = resting && game.companions.find((c) => c.id === resting.companionId);
+    if (resting && her) {
+      out.push({
+        id: `commission_${resting.companionId}`,
+        glyph: "託",
+        tone: "ink",
+        title: `${resting.companionName}: ${taleRestLabel(game, her.id, now) ?? `Tale ${resting.stageNum}`}`,
+        sub: taleRestLine(her, resting.stageNum - 1),
+        cta: "Open",
+        action: { kind: "jump", tab: "companions", sub: `quest:${resting.companionId}` },
+      });
+    }
   }
   const herbs = game.plots.filter((p) => p.crop && now >= p.endTime).length;
   if (herbs > 0) {

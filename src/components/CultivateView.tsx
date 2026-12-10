@@ -127,7 +127,6 @@ const SmallAction: React.FC<{
   onClick: () => void;
   title?: string;
   "aria-label"?: string;
-  "data-tutorial"?: string;
 }> = ({ label, sub, icon, locked, ...rest }) => (
   <Button variant="ghost" size="sm" className="min-w-0 flex-col !gap-0 !px-1.5 py-1" {...rest}>
     <span className="flex max-w-full items-center gap-1 truncate">
@@ -187,13 +186,13 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
   useLayoutEffect(() => {
     if (prevSubViewRef.current === subView) return;
     prevSubViewRef.current = subView;
-    if (gameState.tutorial?.status === "active" || ribbonTapJustHappened()) return;
+    if (ribbonTapJustHappened()) return;
     if (window.scrollY > 120) {
       window.scrollTo({ top: 0, left: 0, behavior: "auto" });
       document.documentElement.scrollTop = 0;
       document.body.scrollTop = 0;
     }
-  }, [subView, gameState.tutorial?.status]);
+  }, [subView]);
   const [abodeImgError, setAbodeImgError] = useState(false);
 
   const activeTech = TECHNIQUES.find((t) => t.id === activeTechniqueId) ?? TECHNIQUES[0];
@@ -274,7 +273,6 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
         variant="primary"
         size="lg"
         block
-        data-tutorial="meditate"
         disabled={secluded}
         onClick={onMeditate}
         icon={<InkIcon name="cultivate" size={20} />}
@@ -286,7 +284,6 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
       <SmallAction
         label="Meditate"
         sub={secluded ? "Sealed" : `+${formatQi(tapQi)} Qi`}
-        data-tutorial="meditate"
         disabled={secluded}
         onClick={onMeditate}
       />
@@ -386,7 +383,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
               </Panel>
             )}
 
-            {onOpenStory && <StoryTile data-tutorial="story-tile" game={gameState} playerPower={playerPower} onOpen={onOpenStory} />}
+            {onOpenStory && <StoryTile game={gameState} playerPower={playerPower} onOpen={onOpenStory} />}
 
             {/* Sleek: the Journal's count in the top bar already says it (one notice, not two). */}
             {onOpenMandates && fulfilledMandates > 0 && !sleek && (
@@ -430,8 +427,8 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
               </div>
 
               <div className="p-3.5">
-                <div data-tutorial="idle-qi" className="relative flex items-center gap-3">
-                  <div className="relative" data-tutorial="layer-ring">
+                <div className="relative flex items-center gap-3">
+                  <div className="relative">
                     <LayerRing layer={lp.layer} frac={lp.frac} peakFull={lp.peakFull} size={104} />
                     {stamp && (
                       <span key={stamp.id} className="layer-shine" role="status">
@@ -470,7 +467,6 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setSpotsOpen(true)}
-                  data-tutorial="spot-chip"
                   className="pressable mt-2.5 flex min-h-[44px] w-full items-center gap-2.5 rounded-lg bg-paper-4 px-2.5 py-1.5 text-left"
                 >
                   <ArtSeal category="spots" id={spot.id} glyph={spot.glyph} tone="ink" size={26} />
@@ -511,7 +507,6 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                     <button
                       type="button"
                       onClick={() => lifeStrip.onOpen("meditation")}
-                      data-tutorial="meditation-strip"
                       className="pressable flex min-h-[44px] w-full items-center gap-2.5 rounded-lg bg-paper-4 px-2.5 py-1.5 text-left"
                     >
                       <Seal glyph="靜" tone="jade" size={26} />
@@ -548,7 +543,6 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                       variant="gold"
                       size="lg"
                       block
-                      data-tutorial="breakthrough"
                       fx="ascend"
                       onClick={onBreakthrough}
                       className="anim-unroll"
@@ -564,7 +558,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                   ) : (
                     meditateButton(true)
                   )}
-                  <div className="grid-fill-3" data-tutorial="cultivate-more">
+                  <div className="grid-fill-3">
                     {heroBreak && meditateButton(false)}
                     <SmallAction label="Breathe" sub="Bonus Qi" disabled={secluded} onClick={cult.onBreathe} title="Breathing rhythm: bonus Qi" />
                     <SmallAction
@@ -578,7 +572,6 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                       label="Seclusion"
                       sub={realmIndex < CULTIVATION_TUNING.seclusionMinRealm ? `Needs ${REALMS[CULTIVATION_TUNING.seclusionMinRealm]?.name ?? "a higher realm"}` : "1–8 hours"}
                       locked={realmIndex < CULTIVATION_TUNING.seclusionMinRealm}
-                      data-tutorial="seclusion"
                       disabled={secluded || realmIndex < CULTIVATION_TUNING.seclusionMinRealm}
                       onClick={() => setSeclusionOpen(true)}
                     />
@@ -628,7 +621,6 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                   canBreak && !allReady ? (
                     <button
                       type="button"
-                      data-tutorial="breakthrough"
                       onClick={onBreakthrough}
                       className="pressable min-h-[36px] whitespace-nowrap text-[13px] font-bold text-vermilion"
                     >

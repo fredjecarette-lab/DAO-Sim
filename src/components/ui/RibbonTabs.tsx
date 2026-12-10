@@ -15,10 +15,6 @@ export interface RibbonTabsProps<T extends string> {
   /** Accessible name of the tab list. */
   label: string;
   className?: string;
-  /** Spotlight id for the interactive tutorial. */
-  tutorialId?: string;
-  /** Prefix for per-tab `data-tutorial` ids (`${prefix}-${tab.id}`). */
-  tabTutorialPrefix?: string;
 }
 
 let lastRibbonTap = 0;
@@ -53,8 +49,6 @@ export function RibbonTabs<T extends string>({
   onChange,
   label,
   className,
-  tutorialId,
-  tabTutorialPrefix,
 }: RibbonTabsProps<T>) {
   const rowRef = useRef<HTMLDivElement | null>(null);
   // A row wider than the screen fades at its right edge while there is more to scroll to (playtest sweep:
@@ -121,7 +115,6 @@ export function RibbonTabs<T extends string>({
       ref={rowRef}
       role="tablist"
       aria-label={label}
-      data-tutorial={tutorialId}
       className={cx(
         "no-scrollbar smooth-scroll relative -mx-1 mb-3 flex snap-x snap-mandatory gap-1.5 overflow-x-auto px-1",
         className
@@ -138,7 +131,6 @@ export function RibbonTabs<T extends string>({
             type="button"
             role="tab"
             aria-selected={active}
-            data-tutorial={tabTutorialPrefix ? `${tabTutorialPrefix}-${tab.id}` : undefined}
             onClick={() => {
               lastRibbonTap = Date.now();
               onChange(tab.id);

@@ -52,7 +52,7 @@ function formatDuration(totalSec: number): string {
 
 export type CharacterSubView = "hero" | "bag" | "life" | "pets" | "skills" | "arts";
 
-/** Old sub-view ids (links, tutorial, saves of UI state) → new ones. */
+/** Old sub-view ids (links, saves of UI state) → new ones. */
 export function normalizeCharacterSubView(sub?: string): CharacterSubView | null {
   if (!sub) return null;
   if (sub === "profile" || sub === "hero" || sub === "fame") return "hero";
@@ -102,9 +102,9 @@ export const CharacterView: React.FC<CharacterViewProps> = (props) => {
   useLayoutEffect(() => {
     if (prevSubViewRef.current === subView) return;
     prevSubViewRef.current = subView;
-    if (game.tutorial?.status === "active" || ribbonTapJustHappened()) return;
+    if (ribbonTapJustHappened()) return;
     if (window.scrollY > 120) window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-  }, [subView, game.tutorial?.status]);
+  }, [subView]);
 
   const spareGear = game.inventoryGear.some(
     (g) => !game.protagonistGear[g.slot] && !Object.values(game.companionGear).some((cg) => Object.values(cg ?? {}).includes(g.uid))
@@ -116,7 +116,6 @@ export const CharacterView: React.FC<CharacterViewProps> = (props) => {
         label="Character sections"
         value={subView}
         onChange={onChangeSubView}
-        tabTutorialPrefix="character-tab"
         tabs={[
           { id: "hero", label: "Hero", badge: spareGear || undefined },
           { id: "bag", label: "Bag" },

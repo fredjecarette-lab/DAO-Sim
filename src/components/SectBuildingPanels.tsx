@@ -62,10 +62,8 @@ interface BuildingUpgradesPanelProps {
   buildJob: TimedJob | null;
   onUpgrade: (buildingId: string) => void;
   onFocusJob: (station: JobStation) => void;
-  onAssignMaster?: (buildingId: string, companionId: string | null, mode: "asked" | "ordered") => void;
-  /** Opens the Hall Master picker (HallMasterPicker). */
-  onChooseMaster?: () => void;
-  /** Extra section shown under the Hall Master (e.g. garden soil upgrades). */
+  /** Extra section shown under the upgrade (e.g. garden soil upgrades). The Hall Master is chosen from the hall's
+   *  header strip, on every tab (owner, Dec 2026: one Hall Master control, not three). */
   children?: React.ReactNode;
 }
 
@@ -75,8 +73,6 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
   buildJob,
   onUpgrade,
   onFocusJob,
-  onAssignMaster,
-  onChooseMaster,
   children,
 }) => {
   const def = BUILDINGS.find((b) => b.id === buildingId);
@@ -91,7 +87,6 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
   const buildingThis = buildJob?.targetId === buildingId;
   const perks = getBuildingPerks(buildingId, game.companions);
 
-  const recruitedCompanions = game.companions.filter((c) => c.recruited && !c.staysInDomain);
   const assignedMasterSlot = game.buildingMasters?.[buildingId] ?? null;
   const assignedCompanion = assignedMasterSlot
     ? game.companions.find((c) => c.id === assignedMasterSlot.companionId && c.recruited) ?? null
@@ -102,9 +97,7 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
       : null;
 
   // No Hall Master (once companions have joined): the work still goes ahead, only slower (hallBuildFactor).
-  const unmastered = recruitedCompanions.length > 0 && game.tutorial.status !== "active" && !assignedCompanion;
-
-  const rawDuration = buildDurationMs(level + 1, game.tutorial?.status === "active");
+  const rawDuration = buildDurationMs(level + 1);
   const effectiveDuration = Math.max(4_000, Math.round(rawDuration * hallBuildFactor(game, buildingId, assignedFit?.tier)));
 
   const stages = getAllBuildingStages(buildingId);
@@ -165,7 +158,6 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
             block
             className="mt-3"
             disabled={!canUpgrade}
-            data-tutorial={`upgrade-${buildingId}`}
             onClick={() => onUpgrade(buildingId)}
             icon={canUpgrade ? <InkIcon name="sect" size={18} /> : undefined}
           >
@@ -180,73 +172,11 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
               : `Upgrade to Lv.${level + 1}`}
           </Button>
         )}
-        {/* A Hall Master is a bonus, not a gate: the work goes faster under a companion's eye. */}
-        {!isMax && unmastered && onChooseMaster && (
-          <button type="button" onClick={onChooseMaster} className="pressable mt-1.5 block min-h-[36px] w-full text-center text-[12.5px] font-semibold text-vermilion">
-            Choose a Hall Master · faster work ›
-          </button>
-        )}
         {!isMax && !affordable && (
           <p className="mt-2 text-[11.5px] leading-snug text-ink-3">
             Ore, timber, beast parts: Spirit Vein · herbs: Garden
           </p>
         )}
-      </Panel>
-
-      {/* Hall Master: who runs this hall (chosen in HallMasterPicker) */}
-      <Panel>
-        <ScrollHeader
-          title="Hall Master"
-          meta={recruitedCompanions.length > 0 ? `${recruitedCompanions.length} to choose from` : undefined}
-          right={
-            assignedCompanion && onAssignMaster ? (
-              <Button variant="quiet" size="sm" onClick={() => onAssignMaster(buildingId, null, "asked")}>
-                Relieve
-              </Button>
-            ) : undefined
-          }
-        />
-        {assignedCompanion && assignedFit ? (
-          <div className="flex items-center gap-3 rounded-lg bg-paper-4 p-2.5">
-            <DaoImg
-              src={assignedCompanion.portraitUrl}
-              alt={assignedCompanion.name}
-              className="h-11 w-11 shrink-0 rounded-lg border border-gold object-cover object-top"
-            />
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-1.5">
-                <span className="truncate text-[13.5px] font-bold text-ink">{assignedCompanion.name}</span>
-                <TierBadge tier={assignedFit.tier} />
-              </div>
-              <div className="text-[11.5px] leading-snug text-ink-3">
-                {assignedFit.specialtyTitle} · {assignedMasterSlot?.mode === "ordered" ? "By decree" : "Asked kindly"}
-              </div>
-              <div className="truncate text-[11.5px] font-semibold text-jade">{assignedFit.effectLabel}</div>
-            </div>
-            {onChooseMaster && (
-              <Button variant="quiet" size="sm" onClick={onChooseMaster}>
-                Change ›
-              </Button>
-            )}
-          </div>
-        ) : recruitedCompanions.length === 0 ? (
-          <p className="text-[12px] leading-snug text-ink-3">
-            No companions yet · greet visitors at the Mountain Gate
-          </p>
-        ) : (
-          <div className="flex items-center gap-3">
-            <p className="min-w-0 flex-1 text-[12px] leading-snug text-ink-3">Runs this hall · speeds restoration</p>
-            {onChooseMaster && (
-              <Button variant="quiet" size="sm" onClick={onChooseMaster}>
-                Choose ›
-              </Button>
-            )}
-          </div>
-        )}
-        <AboutNote className="mt-1.5" label="How Hall Masters work">
-          Ask kindly: +affection, trust, harmonious Qi · by decree: +awe, +20% hall output · better aptitude (S › A › B):
-          bigger bonus, faster restoration.
-        </AboutNote>
       </Panel>
 
       {children}
@@ -334,7 +264,7 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
 };
 
 // ---------------------------------------------------------------------------
-// Hall Master picker (a sheet: from the hall's header, its Upgrades tab and the restore button)
+// Hall Master picker (a sheet, from the hall's header strip)
 // ---------------------------------------------------------------------------
 
 export const HallMasterPicker: React.FC<{
@@ -389,6 +319,19 @@ export const HallMasterPicker: React.FC<{
                       <span className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">{comp.name}</span>
                       <TierBadge tier={fitAsked.tier} />
                       <span className="shrink-0 text-[11px] tabular-nums text-ink-3">Lv.{comp.level}</span>
+                      {currentMode && onAssignMaster && (
+                        <Button
+                          variant="quiet"
+                          size="sm"
+                          className="ml-auto shrink-0"
+                          onClick={() => {
+                            onAssignMaster(buildingId, null, "asked");
+                            onClose();
+                          }}
+                        >
+                          Relieve
+                        </Button>
+                      )}
                     </div>
                     <div className="text-[11.5px] leading-snug text-ink-3">
                       {otherHallName ? `Hall Master of ${otherHallName} · ` : ""}

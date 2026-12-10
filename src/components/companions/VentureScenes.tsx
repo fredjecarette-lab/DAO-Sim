@@ -1,0 +1,195 @@
+// Court patronage's story moments (game/patronage.ts): a funded tier's scene, the trouble and your answer, the
+// grand opening with its keepsake; and the small card that says trouble has come. Scenes are full screen with ✕
+// (WeddingFrame, like her tale and dream); the notice is a small centred card. Paintings are drop-in art:
+// ventures/<companion id> (the venture itself) and ventures/trouble_<type> (one per kind of trouble); until they
+// exist, her portrait stands in.
+import React, { useState } from "react";
+import type { Companion, GameState } from "../../types/game";
+import type { TroubleChoice } from "../../types/patronage";
+import {
+  PATRONAGE_RULES,
+  troubleExtraText,
+  grandOpening,
+  tierScene,
+  troubleAnswer,
+  troubleOptionReady,
+  ventureFor,
+  ventureStory,
+} from "../../game/patronage";
+import { artFor } from "../../data/artRegistry";
+import { combatLevel } from "../../game/martialEngine";
+import { ParchmentDialog } from "../cultivate/ParchmentDialog";
+import { Prose } from "../journal/FateLedger";
+import { Button, Seal, cx } from "../ui";
+import { DaoImg } from "../DaoImg";
+import { WeddingFrame } from "./WeddingPages";
+
+/** The venture's painting: "mid" inside a page, the original full screen, `true` for a small row picture. */
+export const ventureArt = (id: string, size: boolean | "mid" = false) => artFor("ventures", id, size);
+/** The trouble's painting (shared by kind), else the venture's. */
+export const troubleArt = (id: string) => {
+  const type = ventureStory(id)?.trouble.type;
+  return (type && artFor("ventures", `trouble_${type}`)) || ventureArt(id);
+};
+
+const KIND_GLYPH: Record<TroubleChoice, string> = { pay: "◆", dread: "威", renown: "名", duel: "劍", trust: "信" };
+
+/** A funded tier's scene (the third is the grand opening, ending in its celebration). */
+export const TierScene: React.FC<{ c: Companion; game: GameState; tier: number; onClose: () => void }> = ({ c, game, tier, onClose }) => {
+  const v = ventureFor(c.id);
+  if (!v) return null;
+  const t = v.tiers[tier];
+  const grand = tier === 2;
+  const paras = grand ? grandOpening(game, c.id) : [tierScene(game, c.id, tier)];
+  return (
+    <WeddingFrame
+      c={c}
+      stage="proposal"
+      art={ventureArt(c.id) ?? c.portraitUrl}
+      glyph={grand ? "慶" : "業"}
+      title={grand ? "Grand opening" : t.title}
+      onClose={onClose}
+      footer={
+        <Button variant="gold" block onClick={onClose}>
+          {grand ? "Raise a cup" : "Continue"}
+        </Button>
+      }
+    >
+      <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.1em] text-gold">{grand ? `${v.name} · ${t.title}` : v.name}</p>
+      <div className="space-y-2.5">
+        {paras.map((p, i) => (
+          <Prose key={i} text={p} />
+        ))}
+      </div>
+      {grand ? (
+        <div className="anim-unroll mt-4 flex items-center gap-3 rounded-xl border border-gold/50 bg-gold/10 p-3">
+          <Seal glyph="慶" tone="gold" size={40} stamp="moment" />
+          <div className="min-w-0 flex-1">
+            <p className="font-heading text-[15px] leading-snug text-ink">{v.special.name}</p>
+            <p className="text-[11.5px] leading-snug text-ink-3">{v.special.text}</p>
+            <p className="mt-1 text-[12px] font-semibold text-jade">
+              {t.effectText} · {v.special.effectText}
+            </p>
+          </div>
+        </div>
+      ) : (
+        <p className="mt-3 text-[12px] font-semibold text-jade">{t.effectText} · this life</p>
+      )}
+    </WeddingFrame>
+  );
+};
+
+/** The trouble, full screen: what happened, then your answer (2–3 options), then how it played out. */
+export const TroubleScene: React.FC<{
+  c: Companion;
+  game: GameState;
+  onAnswer: (id: string, choice: TroubleChoice) => void;
+  onClose: () => void;
+}> = ({ c, game, onAnswer, onClose }) => {
+  const story = ventureStory(c.id);
+  const answered = troubleAnswer(game, c.id);
+  const [picked, setPicked] = useState<TroubleChoice | null>(null);
+  if (!story) return null;
+  const tr = story.trouble;
+  const shown = answered ?? (picked ? tr.options.find((o) => o.kind === picked) : undefined);
+  const lv = combatLevel(game);
+  const him = c.gender === "male";
+  return (
+    <WeddingFrame
+      c={c}
+      stage="proposal"
+      art={troubleArt(c.id) ?? c.portraitUrl}
+      glyph="禍"
+      title={tr.title}
+      onClose={onClose}
+      footer={
+        shown ? (
+          <Button variant="gold" block onClick={onClose}>
+            Continue
+          </Button>
+        ) : undefined
+      }
+    >
+      <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.1em] text-vermilion">Trouble · {ventureFor(c.id)?.name}</p>
+      <Prose text={tr.scene} />
+      {shown ? (
+        <div className="anim-unroll mt-4 border-l-2 border-gold/60 pl-3">
+          <Prose text={shown.outcome} />
+          <p className="mt-2 text-[12px] font-semibold text-jade">
+            {shown.memory} · {troubleExtraText(shown.kind, him)}
+          </p>
+        </div>
+      ) : (
+        <div className="mt-4 space-y-2">
+          {tr.options.map((o) => {
+            const ready = troubleOptionReady(game, o.kind, lv);
+            const extra = troubleExtraText(o.kind, him);
+            return (
+              <button
+                key={o.kind}
+                type="button"
+                disabled={!ready.ok}
+                onClick={() => {
+                  setPicked(o.kind);
+                  onAnswer(c.id, o.kind);
+                }}
+                className={cx(
+                  "pressable flex w-full items-center gap-3 rounded-xl border border-[color:var(--hairline)] bg-paper-4 p-3 text-left",
+                  !ready.ok && "opacity-55"
+                )}
+              >
+                <Seal glyph={KIND_GLYPH[o.kind]} tone={o.kind === "dread" ? "vermilion" : o.kind === "trust" ? "jade" : "gold"} size={32} />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[13.5px] font-semibold leading-snug text-ink">{o.label}</span>
+                  <span className="block text-[11.5px] text-ink-3">
+                    {o.kind === "pay" && `${PATRONAGE_RULES.troublePay.toLocaleString()}◆ · `}
+                    {ready.ok ? extra : `Needs ${ready.need}`}
+                  </span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </WeddingFrame>
+  );
+};
+
+/** Small centred card: trouble has come to her venture. */
+export const TroubleCard: React.FC<{ c: Companion | null; onFace: () => void; onLater: () => void }> = ({ c, onFace, onLater }) => {
+  const story = c ? ventureStory(c.id) : undefined;
+  const v = c ? ventureFor(c.id) : undefined;
+  return (
+    <ParchmentDialog
+      open={Boolean(c && story && v)}
+      onClose={onLater}
+      placement="center"
+      closeLabel="Later"
+      title={story?.trouble.title ?? ""}
+      subtitle={v?.name}
+      leading={
+        c ? (
+          <span className="block h-11 w-11 overflow-hidden rounded-full ring-2 ring-vermilion/70">
+            <DaoImg src={c.portraitUrl} alt="" className="h-full w-full object-cover object-top" />
+          </span>
+        ) : undefined
+      }
+      footer={
+        <div className="grid grid-cols-2 gap-2">
+          <Button variant="ghost" onClick={onLater}>
+            Later
+          </Button>
+          <Button variant="primary" onClick={onFace}>
+            Face it
+          </Button>
+        </div>
+      }
+    >
+      {c && story && (
+        <p className="py-1 text-[13px] leading-relaxed text-ink-2">
+          {c.name}’s venture · <span className="font-semibold text-ink">{story.trouble.rival}</span>
+        </p>
+      )}
+    </ParchmentDialog>
+  );
+};

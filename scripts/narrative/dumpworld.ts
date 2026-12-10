@@ -1,6 +1,6 @@
 // Readable dump of the world around the companions, for sampled reading (Session 5).
 // Usage: npx tsx scripts/narrative/dumpworld.ts <outDir> [group…]
-// Groups: pairs, court, joint, gather, echoes, domains, maiden, dispatch, lore, world, walk, tutorial, chapters
+// Groups: pairs, court, joint, gather, echoes, domains, maiden, dispatch, lore, world, walk, chapters
 // Each group becomes <outDir>/w_<group>.txt: every object printed as indented "key: value" lines,
 // with long strings in full. Gates (minChapter, minAffection, req, flag…) print beside the text.
 import { mkdirSync, writeFileSync } from "fs";
@@ -20,7 +20,6 @@ const GROUPS: Record<string, () => Promise<Record<string, unknown>>> = {
   lore: async () => import("../../src/data/loreArchive"),
   world: async () => import("../../src/data/worldData"),
   walk: async () => import("../../src/data/spiritWalkData"),
-  tutorial: async () => import("../../src/data/tutorialSteps"),
   chapters: async () => import("../../src/data/mainStory"),
 };
 

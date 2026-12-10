@@ -86,7 +86,7 @@ export const CompanionCard: React.FC<CompanionCardProps> = ({
     return (
       <Panel as="article" className={cx("!p-3", isActiveChat && "ring-2 ring-vermilion/55")}>
         <div className="flex items-center gap-3">
-          <button type="button" onClick={onOpen} data-tutorial={`companion-open-${c.id}`} className="pressable flex min-w-0 flex-1 items-center gap-3 text-left" aria-label={`${c.name}: profile`}>
+          <button type="button" onClick={onOpen} className="pressable flex min-w-0 flex-1 items-center gap-3 text-left" aria-label={`${c.name}: profile`}>
             <span className="relative shrink-0">
               <Portrait c={c} src={art.portraitUrl} alt={`${c.name} (${art.moodLabel})`} className="h-[64px] w-[50px] bg-paper-4" />
               {unread && <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-vermilion" aria-label="New message" />}
@@ -116,7 +116,7 @@ export const CompanionCard: React.FC<CompanionCardProps> = ({
             </span>
           </button>
           {canTalk ? (
-            <Button variant="ghost" size="sm" className="shrink-0 !text-vermilion" data-tutorial={`companion-talk-${c.id}`} onClick={onTalk}>
+            <Button variant="ghost" size="sm" className="shrink-0 !text-vermilion" onClick={onTalk}>
               {c.staysInDomain ? "Visit" : "Talk"}
             </Button>
           ) : arrived && hasQuest ? (
@@ -187,7 +187,6 @@ export const CompanionCard: React.FC<CompanionCardProps> = ({
           <Button
             variant="primary"
             size="sm"
-            data-tutorial={`companion-talk-${c.id}`}
             onClick={onTalk}
             icon={<MessageSquare className="h-4 w-4" />}
           >
@@ -211,7 +210,7 @@ export const CompanionCard: React.FC<CompanionCardProps> = ({
             )}
           </div>
         )}
-        <Button variant="quiet" size="sm" data-tutorial={`companion-open-${c.id}`} onClick={onOpen} className="justify-self-end">
+        <Button variant="quiet" size="sm" onClick={onOpen} className="justify-self-end">
           Profile ›
         </Button>
       </div>

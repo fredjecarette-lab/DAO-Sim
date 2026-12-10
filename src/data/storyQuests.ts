@@ -1,3 +1,4 @@
+import { taleRestLeft, taleRestText } from "../game/taleRest";
 import {
   Companion,
   CompanionBondQuestDef,
@@ -2517,6 +2518,8 @@ export interface ActiveBondCommission {
   canComplete: boolean;
   rewardText: string;
   category: "forge" | "scrolls" | "alchemy" | "other";
+  /** The rest before this chapter can start, still to run (“in 5h”: game/taleRest.ts); the items can be gathered meanwhile. */
+  restIn?: string;
   /** What the step asks for, with what you have (the hall's Commissions list shows these, so you need not check
    *  her page). Items carry their kind and key (names are looked up by the list). */
   needs: CommissionNeed[];
@@ -2734,6 +2737,7 @@ export function getActiveBondCommissions(
     if (step.reqIncense && (state.pills.lotusIncense ?? 0) < step.reqIncense)
       met = false;
     if (step.reqForgedCount && forgedCount < step.reqForgedCount) met = false;
+    const rest = taleRestLeft(state, comp.id);
 
     if (step.reqHerbs) {
       for (const [k, amt] of Object.entries(step.reqHerbs) as [
@@ -2791,7 +2795,8 @@ export function getActiveBondCommissions(
       stepPrompt: step.storyPrompt,
       stageNum: stage + 1,
       totalStages: q.steps.length,
-      canComplete: met,
+      canComplete: met && rest === 0,
+      restIn: rest ? taleRestText(rest) : undefined,
       rewardText: `+${step.rewardInsight} Dao Insight · +${step.rewardStones} Stones · +${step.affGain} Aff · +${step.trustGain} Trust`,
       category,
     });

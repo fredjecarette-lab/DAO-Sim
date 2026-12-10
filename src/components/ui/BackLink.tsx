@@ -12,7 +12,6 @@ export const BackLink: React.FC<{
   onClick: () => void;
   className?: string;
   "aria-label"?: string;
-  "data-tutorial"?: string;
 }> = ({ label, onClick, className, ...rest }) => (
   <div className={cx("flex items-center", className)}>
     <Button
@@ -22,7 +21,6 @@ export const BackLink: React.FC<{
       icon={<InkIcon name="back" size={16} />}
       className="-ml-1"
       aria-label={rest["aria-label"]}
-      data-tutorial={rest["data-tutorial"]}
     >
       {label}
     </Button>

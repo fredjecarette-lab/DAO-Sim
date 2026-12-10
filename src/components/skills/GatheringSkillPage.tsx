@@ -364,7 +364,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
                       <Button variant={sleek ? "ghost" : "primary"} size="sm" className={sleek ? "shrink-0 !text-vermilion" : undefined} onClick={() => {
                         actions.startGather(node.id);
                         scrollToWork();
-                      }} data-tutorial={`life-start-${node.id}`}>
+                      }}>
                         Start
                       </Button>
                     )}
@@ -389,7 +389,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
     <>
       <EdgePanel game={game} skill={skill} node={activeNode} rates={rates} onShowTools={onShowTools} />
       {activeNode && active ? (
-        <Panel animate data-tutorial="life-active-node">
+        <Panel animate>
           <GatherStage
             className="mb-3"
             game={game}
@@ -428,7 +428,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
             label={`${activeNode.name} progress`}
           />
           <div className="mt-2.5 grid grid-cols-2 gap-2">
-            <Button variant="primary" onClick={() => onPlayLive(skill)} data-tutorial="life-play-live">
+            <Button variant="primary" onClick={() => onPlayLive(skill)}>
               {HANDS_ON_LABEL[skill] ?? "Work by hand"}
             </Button>
             <Button variant="ghost" onClick={actions.stopGather}>

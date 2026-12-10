@@ -56,6 +56,9 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   Painted props for the gathering and crafting scenes (the rock, tree, herb patch, snare; cauldron, stove, forge, desk;
   `props/gather/<item id>`, `props/craft/<station>`, cut out; until one exists the scene keeps its drawing): `PROPS_BRIEF.md`,
   from `npx tsx scripts/props-brief.ts --zip <out>`.
+  Court patronage paintings (`ventures/<companion id>`, 16:9: panel header "mid", ledger row small, funding scene full;
+  `ventures/trouble_<type>`, one per kind of trouble, shared by every venture): `VENTURES_BRIEF.md`, from
+  `npx tsx scripts/ventures-brief.ts --zip <out>`.
 
 ## Writing (text-lint enforces most of it)
 - British spelling (colour, honour, armour), curly quotes (“ ” ‘ ’), no em dashes.

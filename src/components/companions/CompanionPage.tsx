@@ -22,6 +22,7 @@ import {
 } from "../../data/gameData";
 import { MAIDEN_QUESTLINES } from "../../data/skillsAndQuests";
 import { getCompanionBondQuest } from "../../data/storyQuests";
+import { taleRestLabel, taleRestLeft, taleRestLine } from "../../game/taleRest";
 import { DAILY_GIFT_LIMIT } from "../../game/engine";
 import {
   RESOURCES,
@@ -136,7 +137,7 @@ export interface CompanionPageProps {
   onAutoEquipCompanion?: (companionId: string) => void;
   /** Make amends with a strained companion (always possible). */
   onMendBond?: (companionId: string, optionIndex: number) => void;
-  onFundVenture?: (companionId: string) => void;
+  onFundVenture?: (companionId: string, answer?: import("../../types/patronage").TroubleChoice) => void;
   onSpendTime?: (companionId: string, activity: HangoutId, optionIndex: number) => void;
   onCloseness?: (companionId: string, kind: ClosenessKind, optionIndex: number) => void;
   onTriggerMilestone?: (companionId: string, milestone: MilestoneSceneDef) => void;
@@ -262,6 +263,9 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
     const reqs: { label: string; met: boolean; onFind?: () => void }[] = [
       { label: `${affShort} ${step.reqAffection}`, met: c.affection >= step.reqAffection },
     ];
+    // The rest after her last chapter (game/taleRest.ts): only the start waits, the items can be gathered meanwhile.
+    const rest = taleRestLabel(gameState, c.id);
+    if (rest) reqs.unshift({ label: rest, met: false });
     if (step.reqTrust) reqs.push({ label: `Trust ${step.reqTrust}`, met: c.trust >= step.reqTrust });
     if (step.reqStones) reqs.push({ label: `${step.reqStones} Stones`, met: stones >= step.reqStones });
     if (step.reqPills) reqs.push({ label: `${step.reqPills} Qi Pill`, met: qiPillCount >= step.reqPills });
@@ -678,6 +682,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
       ? "alchemy hall"
       : null;
     const canComplete = reqs.every((r) => r.met);
+    const resting = taleRestLeft(gameState, c.id) > 0;
     return (
       <Panel>
         <ScrollHeader title={bondDef.title} meta={`${bondStage}/${total}`} />
@@ -685,6 +690,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
         {/* Only the chapter's title and what it needs: its story plays in full in the scene once it is done
             (playtest: reading it here first split the chapter in two). */}
         <h4 className="mt-3 font-heading text-[15px] font-bold text-ink">{step.title}</h4>
+        {resting && <p className="mt-1 text-[12px] italic leading-snug text-ink-3">{taleRestLine(c, bondStage)}</p>}
         <div className="mt-2 flex flex-wrap gap-1">
           {reqs.map((r) => (
             <ReqChip key={r.label} {...r} />
@@ -719,7 +725,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
           disabled={!canComplete}
           onClick={() => p.onAdvanceCompanionBondQuest?.(c.id)}
         >
-          {canComplete ? `Complete Chapter ${bondStage + 1}/${total}` : "Not ready yet"}
+          {canComplete ? `Complete Chapter ${bondStage + 1}/${total}` : resting ? taleRestLabel(gameState, c.id) : "Not ready yet"}
         </Button>
         {lived}
       </Panel>
@@ -804,7 +810,6 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
                           block
                           className="mt-3"
                           disabled={!canAdvanceRecruit}
-                          data-tutorial={`companion-recruit-${c.id}`}
                           onClick={() => p.onAdvanceRecruitQuest(c.id)}
                         >
                           {recruitStepIdx + 1 >= recruitSteps.length
@@ -864,7 +869,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
 
       {p.dreams && c.recruited && <DreamPanel game={gameState} c={c} now={Date.now()} onTell={p.dreams.onTell} onAdvance={p.dreams.onAdvance} />}
 
-      {p.onFundVenture && c.recruited && <PatronagePanel c={c} game={gameState} onFund={p.onFundVenture} />}
+      {p.onFundVenture && (c.recruited || c.staysInDomain) && <PatronagePanel c={c} game={gameState} onFund={p.onFundVenture} />}
 
       {canTalk && bondScenesPanel}
 
@@ -1274,7 +1279,6 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
                 variant="primary"
                 size="md"
                 className="flex-[2]"
-                data-tutorial={`companion-talk-${c.id}`}
                 onClick={() => p.onOpenChat(c.id)}
                 icon={<MessageSquare className="h-4 w-4" />}
               >

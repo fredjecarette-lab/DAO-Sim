@@ -8,10 +8,11 @@ interface MenuSheetProps {
   onToggleSound: () => void;
   onOpenGuide: () => void;
   onOpenSettings: () => void;
-  onReplayTutorial: () => void;
   onOpenWardrobe: () => void;
   onOpenSamsara: () => void;
   onOpenCodex: () => void;
+  /** The ventures ledger (court patronage). */
+  onOpenVentures?: () => void;
 }
 
 const Row: React.FC<{
@@ -45,10 +46,10 @@ export const MenuSheet: React.FC<MenuSheetProps> = ({
   onToggleSound,
   onOpenGuide,
   onOpenSettings,
-  onReplayTutorial,
   onOpenWardrobe,
   onOpenSamsara,
   onOpenCodex,
+  onOpenVentures,
 }) => (
   <Sheet open={open} onClose={onClose} title="Menu">
     <Row icon="guide" label="Gameplay Guide" onClick={onOpenGuide} />
@@ -68,8 +69,8 @@ export const MenuSheet: React.FC<MenuSheetProps> = ({
       }
     />
     <Row icon="settings" label="Settings" sub="Theme · text size · backup · reset" onClick={onOpenSettings} />
-    <Row icon="replay" label="Replay Tutorial" onClick={onReplayTutorial} />
     <Row icon="robe" label="Wardrobe" sub="Name, attire and pose" onClick={onOpenWardrobe} />
+    {onOpenVentures && <Row icon="stones" label="Ventures" sub="Court patronage" onClick={onOpenVentures} />}
     <Row icon="archive" label="Archive & Codex" onClick={onOpenCodex} />
     <Row icon="wheel" label="Samsara Wheel" sub="Rebirth and Dao Marks" onClick={onOpenSamsara} />
   </Sheet>

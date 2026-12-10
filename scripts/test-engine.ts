@@ -91,8 +91,10 @@ import { rollGroveSpoils } from "../src/game/groveSpoils";
 import { stepLifeSkills } from "../src/game/skillsEngine";
 import type { Companion, DialogueTone, GameState, GearInstance, GearRarity } from "../src/types/game";
 import { COMPANION_TALKS, REACH_OUTS, loadCompanionTalks } from "../src/data/companions";
+import { WEDDING_BOND_SCENES } from "../src/data/domains";
 import { buildBlocker, getNextSteps } from "../src/components/shell/nextStep";
-import { campaignStance } from "../src/data/storyQuests";
+import { campaignStance, getActiveBondCommissions } from "../src/data/storyQuests";
+import { taleRestLabel, taleRestLeft, taleRestMs } from "../src/game/taleRest";
 import { WEDDING_LINES } from "../src/data/household";
 import { DREAMS, installDreams } from "../src/data/dreams";
 import { advanceDream, dreamNeed, dreamProgress, dreamReady, nextDreamBeat, tellDream } from "../src/game/dreams";
@@ -110,7 +112,22 @@ import { bondGate, bondGateText, flagClosed, getCompanionMilestones, nextAuthore
 import { namedCompanions } from "../src/data/companions/costars";
 import { reforgeCost, rerollGear, upgradeGear } from "../src/game/reforge";
 import { SMELT_TUNING, canSmelt, fuseAll, fuseGear, fuseGroups, fusePickFor, smeltGear, smeltYield, spareGear, toggleGearLock } from "../src/game/gearSmelt";
-import { PATRONAGE_RULES, fundVenture, patronageEffects } from "../src/game/patronage";
+import {
+  PATRONAGE_RULES,
+  answerTrouble,
+  fundVenture,
+  grandOpening,
+  markTroubleSeen,
+  patronageEffects,
+  tierScene,
+  troubleBlocks,
+  troubleOpen,
+  troubleToAnnounce,
+} from "../src/game/patronage";
+import { collectParcel, deliveryPreview, goodExists, stepVentures } from "../src/game/ventureReturns";
+import { VENTURE_STORIES } from "../src/data/patronage/ventureTroubles";
+import { clearReadInbox, markInboxRead } from "../src/game/inbox";
+import { itemSellPrice, type OfferKind } from "../src/game/skillsEngine";
 import { VENTURES } from "../src/data/patronage/ventures";
 import { collectLifeBonuses } from "../src/data/skills/bonuses";
 import { REGION_SPECIALTIES } from "../src/data/regionSpecialties";
@@ -153,7 +170,7 @@ import { BOND_PACING, bondScenePace, mainTalksHeard, stampBondScenes, talkOutgro
 import { taleBand, taleStepGate } from "../src/game/taleGates";
 import { COMPANION_PACKS } from "../src/data/companions";
 import { pairPick, pulseKey } from "../src/data/companionsRoster";
-import { evaluateTailoredGift, isTalkUnlocked, reachOutNotes } from "../src/data/guidedDialogue";
+import { evaluateTailoredGift, isTalkUnlocked, joinChapter, reachOutNotes, talkLockHint, talkPassed } from "../src/data/guidedDialogue";
 import { computeRomanceStage } from "../src/data/gameData";
 
 let passed = 0;
@@ -525,15 +542,13 @@ test("failure fades with level: a new recipe burns, a mastered one never does, a
   assert.ok(failChance("cooking", 1, 1, 10) < failChance("cooking", 1, 1, 0), "a higher kitchen changes nothing");
   assert.equal(failChance("forge", 1, 1), 0, "the forge burns gear");
   const base = normalizeState(JSON.parse(JSON.stringify(defaultState())));
-  const rich = { ...base, tutorial: { ...base.tutorial, status: "done" }, resources: Object.fromEntries(Object.keys(base.resources).map((k) => [k, 1e6])) } as typeof base;
+  const rich = { ...base, resources: Object.fromEntries(Object.keys(base.resources).map((k) => [k, 1e6])) } as typeof base;
   const q = startCraft(rich, "cooking", DISHES[0].id, 400)!;
   const done = completeFinishedJobs(q, q.jobs![0].endsAt + 1);
   const made = (done.lifeSkills.dishes[DISHES[0].id] ?? 0) - (rich.lifeSkills.dishes[DISHES[0].id] ?? 0);
   const failed = done.counters.failedCrafts ?? 0;
   assert.ok(failed > 40 && failed < 220, `${failed} of 400 burnt`);
   assert.ok(made >= 400 - failed && made < 400, `made ${made} with ${failed} burnt`);
-  const tut = { ...rich, tutorial: { ...rich.tutorial, status: "active" } } as typeof base;
-  assert.equal(craftFailChance(tut, "cooking", DISHES[0].id), 0, "the tutorial burns dishes");
 });
 
 test("lanterns, gazetteers and petitions: earned, sealed, granted", () => {
@@ -570,7 +585,7 @@ test("skilling outfits turn up while you work and add experience", () => {
   const base = normalizeState(JSON.parse(JSON.stringify(defaultState())));
   assert.equal(outfitXpBonus(base, "cooking"), 0, "an empty garb gives experience");
   // Cooking at your level turns up pieces (about one per four hours); a night of Lv.1 minnows at Lv.40 hardly any.
-  const at = (lvl: number) => ({ ...base, tutorial: { ...base.tutorial, status: "done" }, skillXp: { ...base.skillXp, cooking: XP_TABLE[lvl] }, resources: Object.fromEntries(Object.keys(base.resources).map((k) => [k, 1e6])), herbs: Object.fromEntries(Object.keys(base.herbs).map((k) => [k, 1e6])) }) as typeof base;
+  const at = (lvl: number) => ({ ...base, skillXp: { ...base.skillXp, cooking: XP_TABLE[lvl] }, resources: Object.fromEntries(Object.keys(base.resources).map((k) => [k, 1e6])), herbs: Object.fromEntries(Object.keys(base.herbs).map((k) => [k, 1e6])) }) as typeof base;
   const cookFor = (s0: typeof base, dishId: string, orders: number) => {
     let s = s0;
     for (let i = 0; i < orders; i++) {
@@ -602,7 +617,7 @@ test("the Collection Log: keepsakes from the hunt, gear from the bag, ranks and 
   assert.ok(LOG_SLOTS.length > 350, `only ${LOG_SLOTS.length} slots`);
   // A lucky hunt (every roll succeeds): the first keepsake fills its slot and goes on the card; the rest sell for stones.
   const z0 = ZONES[0];
-  const hunting = startHunt({ ...base, tutorial: { ...base.tutorial, status: "done" } } as typeof base, z0.id, z0.monsters[0].id);
+  const hunting = startHunt(base, z0.id, z0.monsters[0].id);
   assert.ok(hunting, "could not start a hunt in the first ground");
   const real = Math.random;
   Math.random = () => 0;
@@ -921,7 +936,6 @@ test("guardians are hunted like any creature: first fall opens the next ground a
   const m = getMartial(base);
   const strong = {
     ...base,
-    tutorial: { ...base.tutorial, status: "done" },
     skillXp: { ...base.skillXp, blade: 2_000_000, ironbody: 2_000_000, might: 2_000_000, vitality: 2_000_000 },
     martial: { ...m, kills: { ...m.kills, [z.monsters[0].id]: 200, [z.elite.id]: MARTIAL_TUNING.bossUnlockEliteKills } },
   } as typeof base;
@@ -943,7 +957,7 @@ test("guardians are hunted like any creature: first fall opens the next ground a
 });
 
 test("groves on the idle hunt: kills yield a duel's spoils, run offline, and fall back without food", () => {
-  const base = { ...fresh(), tutorial: { ...fresh().tutorial, status: "done" } } as GameState;
+  const base = fresh();
   const strong = { ...base, skillXp: { ...base.skillXp, blade: 200_000, ironbody: 200_000, might: 200_000, vitality: 200_000 } } as GameState;
   const grove = ALL_GROVES.find((g) => g.id === "grove_mist_den")!;
   // Every grove is a hunt target, in a real ground, with a wait that keeps its stones an hour level with that ground's elite.
@@ -1016,11 +1030,10 @@ test("romances on load: the bible's pairs win, arc-made pairs stay, a break-up s
   assert.equal(by("qingxue").interRomance?.partnerId, "waner");
 });
 
-test("discovery cards: none during the tutorial, one at a time, each only once", () => {
+test("discovery cards: one at a time, each only once", () => {
   for (const d of DISCOVERIES) d.when(fresh()); // conditions never throw on a new game
-  let s: GameState = { ...fresh(), realmIndex: 2, tutorial: { ...fresh().tutorial, status: "done" } };
+  let s: GameState = { ...fresh(), realmIndex: 2 };
   s = { ...s, companions: s.companions.map((c, i) => (i < 3 ? { ...c, recruited: true } : c)) };
-  assert.equal(nextDiscovery({ ...s, tutorial: { ...s.tutorial, status: "active" } }), null, "not during the tutorial");
   const first = nextDiscovery(s, 1e12);
   assert.ok(first, "a card should be ready");
   s = markDiscoverySeen(s, first!.id, 1e12);
@@ -1327,36 +1340,153 @@ test("re-forging raises rarity step by step, costs what it says, and re-rolls bo
 }
 
 // ----------------------------------------------------------------------------- patronage
-test("every companion has a venture with three tiers and small, valid bonuses", () => {
+test("every companion has a venture with three tiers, a keepsake, returns and a story", () => {
   if (VENTURES.length === 0) return; // content not written yet
   const ids = new Set(VENTURES.map((v) => v.companionId));
   for (const c of fresh().companions) assert.ok(ids.has(c.id), `no venture for ${c.id}`);
   assert.equal(ids.size, VENTURES.length, "duplicate venture");
+  const here = new Set(fresh().companions.map((c) => c.id));
   for (const v of VENTURES) {
     assert.equal(v.tiers.length, 3, `${v.companionId}: tiers`);
     for (const t of v.tiers) {
       assert.ok(t.scene.trim() && t.title.trim() && t.effectText.trim(), `${v.companionId}: empty text`);
-      for (const [k, x] of Object.entries(t.effects)) assert.ok((k === "breakBonus" ? x <= 2 : x <= 0.03) && x > 0, `${v.companionId}: ${k}=${x} too big`);
+      // Felt, but within reason beside the other bonus sources (a full Bond Ladder perk is +12–16%).
+      for (const [k, x] of Object.entries(t.effects)) assert.ok((k === "breakBonus" ? x <= 4 : x <= 0.12) && x > 0, `${v.companionId}: ${k}=${x} out of range`);
     }
+    assert.ok(v.special.name.trim() && v.special.text.trim() && v.special.effectText.trim(), `${v.companionId}: keepsake`);
+    for (const [k, x] of Object.entries(v.special.effects)) assert.ok((k === "breakBonus" ? x <= 2 : x <= 0.08) && x > 0, `${v.companionId}: keepsake ${k}=${x}`);
+    // Every venture gives back, in goods that exist, with three notes in her voice.
+    assert.ok(v.returns.goods.length > 0, `${v.companionId}: no returns`);
+    for (const g of v.returns.goods) assert.ok(goodExists(g) && g.n > 0, `${v.companionId}: bad good ${g.kind}:${g.id}`);
+    assert.equal(v.returns.notes.length, 3, `${v.companionId}: notes`);
+    // Its story: a trouble with three different answers, and a grand opening.
+    const st = VENTURE_STORIES[v.companionId];
+    assert.ok(st, `${v.companionId}: no trouble or grand opening`);
+    assert.ok(st.trouble.scene.trim() && st.trouble.rival.trim() && st.trouble.title.trim(), `${v.companionId}: trouble text`);
+    assert.equal(new Set(st.trouble.options.map((o) => o.kind)).size, 3, `${v.companionId}: three different answers`);
+    for (const o of st.trouble.options) assert.ok(o.label && o.outcome && o.memory && o.echo, `${v.companionId}: ${o.kind} text`);
+    assert.ok(st.opening.crowd && st.opening.comeuppance, `${v.companionId}: grand opening`);
+    for (const g of st.opening.guests) assert.ok(here.has(g.id) && g.id !== v.companionId, `${v.companionId}: guest ${g.id}`);
   }
+  assert.equal(Object.keys(VENTURE_STORIES).length, VENTURES.length, "a story for a venture that does not exist");
 });
 
-test("funding a venture costs stones, needs affection, and adds its bonus", () => {
+/** A state where the first venture's companion trusts you and you are rich. */
+function patron(stones = 1e8): { s: GameState; id: string } {
+  const v = VENTURES[0];
+  const s0: GameState = { ...fresh(), stones };
+  return { s: { ...s0, companions: s0.companions.map((c) => (c.id === v.companionId ? { ...c, recruited: true, affection: 50 } : c)) }, id: v.companionId };
+}
+const HOUR_MS = 3600 * 1000;
+
+test("funding a venture costs stones, needs affection, and adds its bonus and keepsake", () => {
   const v = VENTURES[0];
   if (!v) return;
-  let s: GameState = { ...fresh(), stones: 1e8 };
-  s = { ...s, companions: s.companions.map((c) => (c.id === v.companionId ? { ...c, recruited: true, affection: 10 } : c)) };
-  assert.equal(fundVenture(s, v.companionId), s, "too little affection");
-  s = { ...s, companions: s.companions.map((c) => (c.id === v.companionId ? { ...c, affection: 50 } : c)) };
+  let { s } = patron();
+  const low = { ...s, companions: s.companions.map((c) => (c.id === v.companionId ? { ...c, affection: 10 } : c)) };
+  assert.equal(fundVenture(low, v.companionId), low, "too little affection");
   const before = collectLifeBonuses(s);
-  for (let i = 0; i < 3; i++) s = fundVenture(s, v.companionId);
+  const t0 = Date.now();
+  s = fundVenture(s, v.companionId, t0);
+  assert.equal(s.patronage?.[v.companionId], 1);
+  // The trouble blocks the second tier until it is answered.
+  assert.equal(fundVenture(s, v.companionId, t0), s, "trouble on its way: tier two waits");
+  s = stepVentures(s, t0 + 9 * HOUR_MS, () => 0.5);
+  s = answerTrouble(s, v.companionId, "trust", 0, t0 + 9 * HOUR_MS);
+  s = fundVenture(fundVenture(s, v.companionId, t0), v.companionId, t0);
   assert.equal(s.patronage?.[v.companionId], 3);
   assert.equal(1e8 - s.stones, PATRONAGE_RULES.costs.reduce((a, b) => a + b, 0));
   assert.equal(fundVenture(s, v.companionId), s, "only three tiers");
-  assert.equal(patronageEffects(s).length, 3);
+  assert.equal(patronageEffects(s).length, 4, "three tiers and the keepsake (trust leaves no bonus)");
   const after = collectLifeBonuses(s);
   const field = Object.keys(v.tiers[0].effects)[0] as keyof typeof after;
   assert.ok(((after[field] as number) ?? 0) > ((before[field] as number) ?? 0), `${String(field)} should grow`);
+  // The grand opening names the rival's comeuppance and plays her own scene last.
+  const lines = grandOpening(s, v.companionId);
+  assert.ok(lines.includes(VENTURE_STORIES[v.companionId].opening.comeuppance));
+  assert.equal(lines[lines.length - 1], v.tiers[2].scene);
+  assert.ok(lines.length >= 3 && lines.length <= 5);
+});
+
+test("venture trouble arrives offline, blocks the next tier, and remembers your answer", () => {
+  const { s: s0, id } = patron();
+  const t0 = 1_800_000_000_000;
+  let s = fundVenture(s0, id, t0);
+  const due = s.ventures?.[id]?.trouble?.dueAt ?? 0;
+  assert.ok(due - t0 >= PATRONAGE_RULES.troubleHours[0] * HOUR_MS && due - t0 <= PATRONAGE_RULES.troubleHours[1] * HOUR_MS, "comes hours later");
+  assert.ok(!troubleOpen(stepVentures(s, due - 1000), id), "not yet");
+  assert.equal(troubleToAnnounce(stepVentures(s, due - 1000)), null);
+  // Away for a day: it has come, waits for its card, and still blocks.
+  s = stepVentures(s, t0 + 24 * HOUR_MS, () => 0.5);
+  assert.ok(troubleOpen(s, id));
+  assert.equal(troubleToAnnounce(s), id);
+  assert.ok(troubleBlocks(s, id));
+  s = markTroubleSeen(s, id);
+  assert.equal(troubleToAnnounce(s), null, "the card shows once");
+  // Answers: their requirements, costs and what they leave.
+  const poor = { ...s, fame: { ...s.fame, dread: 0, renown: 0 } };
+  const opts = VENTURE_STORIES[id].trouble.options.map((o) => o.kind);
+  for (const k of opts.filter((k) => k === "dread" || k === "renown")) assert.equal(answerTrouble(poor, id, k, 99), poor, `${k} needs a name`);
+  if (opts.includes("duel")) assert.equal(answerTrouble(s, id, "duel", 1), s, "duel needs combat level");
+  const notOffered = (["pay", "dread", "renown", "duel", "trust"] as const).find((k) => !opts.includes(k))!;
+  assert.equal(answerTrouble({ ...s, fame: { ...s.fame, dread: 100, renown: 100 } }, id, notOffered, 99).ventures?.[id]?.trouble?.choice, undefined, "an answer the story does not offer");
+  const kind = opts.includes("pay") ? "pay" : opts[0];
+  const rich = { ...s, fame: { ...s.fame, dread: 100, renown: 100 } };
+  const answered = answerTrouble(rich, id, kind, 99, t0 + 25 * HOUR_MS);
+  assert.equal(answered.ventures?.[id]?.trouble?.choice, kind);
+  assert.ok(!troubleBlocks(answered, id));
+  if (kind === "pay") assert.equal(rich.stones - answered.stones, PATRONAGE_RULES.troublePay);
+  assert.equal(answerTrouble(answered, id, kind, 99), answered, "answered once");
+  // Remembered: the second tier's scene opens with its echo; saves keep it.
+  const opt = VENTURE_STORIES[id].trouble.options.find((o) => o.kind === kind)!;
+  assert.ok(tierScene(answered, id, 1).startsWith(opt.echo));
+  assert.equal(normalizeState(JSON.parse(JSON.stringify(answered))).ventures?.[id]?.trouble?.choice, kind);
+  // An old save with tiers funded before troubles existed never gets one, and starts its deliveries now.
+  const old = { ...s0, patronage: { [id]: 2 }, ventures: undefined };
+  const stepped = stepVentures(normalizeState(JSON.parse(JSON.stringify(old))), t0);
+  assert.ok(!stepped.ventures?.[id]?.trouble, "no trouble for old tiers");
+  assert.equal(stepped.ventures?.[id]?.lastReturnAt, t0);
+  assert.notEqual(fundVenture(stepped, id, t0), stepped, "old save can fund its third tier");
+});
+
+test("ventures send goods back over time, offline too, and stay well below their cost", () => {
+  const { s: s0, id } = patron();
+  const t0 = 1_800_000_000_000;
+  let s = fundVenture(s0, id, t0);
+  const every = PATRONAGE_RULES.returnEveryHours * HOUR_MS;
+  const parcel = (st: GameState) => (st.inbox ?? []).find((m) => m.kind === "parcel" && m.companionId === id && !m.claimed);
+  assert.ok(!parcel(stepVentures(s, t0 + every - 1000)), "nothing before the first delivery");
+  s = stepVentures(s, t0 + every + 1000, () => 0);
+  assert.equal(parcel(s)?.count, 1, "one delivery after one interval");
+  // A week away: the storeroom fills, then waits (no flood).
+  s = stepVentures(s, t0 + 7 * 24 * HOUR_MS, () => 0);
+  assert.equal(parcel(s)?.count, PATRONAGE_RULES.maxWaiting);
+  assert.equal((s.inbox ?? []).filter((m) => m.kind === "parcel").length, 1, "one parcel per venture");
+  // Collecting puts the goods in the bag, once.
+  const p = parcel(s)!;
+  const got = collectParcel(s, p.id);
+  for (const g of p.goods ?? []) {
+    if (g.kind === "pill") assert.equal((got.pills as Record<string, number>)[g.id!], ((s.pills as Record<string, number>)[g.id!] ?? 0) + g.n);
+    if (g.kind === "stones") assert.equal(got.stones, s.stones + g.n);
+  }
+  assert.equal(collectParcel(got, p.id), got, "collected once");
+  assert.ok(!parcel(got));
+  // Uncollected parcels survive pruning and clearing.
+  assert.ok(parcel(clearReadInbox(markInboxRead(s))));
+  // Every venture's returns at full funding, a month of daily collecting, stay far below what it cost.
+  const invested = PATRONAGE_RULES.costs.reduce((a, b) => a + b, 0);
+  for (const v of VENTURES) {
+    const perDelivery = deliveryPreview(v, 3, true).reduce((sum, g) => {
+      const chance = g.chance ?? 1;
+      if (g.kind === "stones") return sum + g.n * chance;
+      if (g.kind === "insight") return sum + g.n * chance * 2_000;
+      if (g.kind === "gear") return sum + chance * 5_000;
+      if (g.kind === "seed") return sum + g.n * chance * 50;
+      return sum + g.n * chance * itemSellPrice(g.kind as OfferKind, g.id!) * 5;
+    }, 0);
+    const month = perDelivery * (24 / PATRONAGE_RULES.returnEveryHours) * 30;
+    assert.ok(month < invested * 0.25, `${v.companionId}: a month of returns (${Math.round(month)}) is too close to its cost`);
+  }
 });
 
 // ----------------------------------------------------------------------------- who's in a scene
@@ -1380,11 +1510,12 @@ async function costarTests() {
       // Only this companion has joined; everything else about the story is unlocked.
       let s: GameState = {
         ...base,
-        storyChapterIndex: 11,
+        storyChapterIndex: 12, // after the ending
         companions: base.companions.map((c) =>
           c.id === self.id ? { ...c, recruited: true, affection: 100, trust: 100, completedMilestones: ["1", "2", "3", "4", "5"] } : { ...c, recruited: false }
         ),
         companionQuests: { [self.id]: 9 },
+        storyFlags: (getCompanionPack(self.id)?.bondQuest.steps ?? []).flatMap((st) => (st.setFlag ? [st.setFlag] : [])),
       };
       const done = new Set<string>();
       for (let i = 0; i < 200; i++) {
@@ -1399,7 +1530,10 @@ async function costarTests() {
       // With everyone recruited, the waiting talks become available.
       s = { ...s, companions: s.companions.map((c) => ({ ...c, recruited: true })) };
       const comp = s.companions.find((c) => c.id === self.id)!;
-      const waiting = (COMPANION_TALKS[self.id] ?? []).filter((t) => !done.has(t.id) && !t.unlock.pastLife && !t.unlock.pastFlag && !t.unlock.flag && !t.unlock.alignment && !t.unlock.notFlag);
+      // (By the last chapter a talk whose co-star never came has been let go for good: guidedDialogue talkPassed.)
+      const waiting = (COMPANION_TALKS[self.id] ?? []).filter(
+        (t) => !done.has(t.id) && !t.unlock.pastLife && !t.unlock.pastFlag && !t.unlock.flag && !t.unlock.alignment && !t.unlock.notFlag && !talkPassed(t, comp, s, done)
+      );
       if (waiting.length) assert.ok(nextAuthoredTalk(comp, s, done), `${self.id}: waiting talks never open once everyone joins`);
     }
   });
@@ -2248,7 +2382,6 @@ test("an Immortal piece is a masterwork with a stable name and lore; legendaries
 
 test("a hall rebuilds without a Hall Master, only slower; the next-step card offers it below the story", () => {
   const s = fresh();
-  s.tutorial = { ...s.tutorial, status: "done" };
   s.stones = 1e9;
   s.resources = Object.fromEntries(Object.keys(s.resources).map((k) => [k, 1e6])) as typeof s.resources;
   s.herbs = Object.fromEntries(Object.keys(s.herbs).map((k) => [k, 1e6])) as typeof s.herbs;
@@ -2654,25 +2787,121 @@ async function pacingTests() {
     const hf = s.companions.find((x) => x.id === "hanfeng")!;
     assert.equal(bondScenePace(getCompanionMilestones(hf)[0], hf, { ...s, companionStoryProgress: {} }), "After his next talk");
   });
-  test("a talk waiting for a co-star who hasn't joined never stalls the talks after it; it plays when they arrive", () => {
+  test("talks play strictly in order: one waiting for a co-star holds the rest until he joins or his time runs out", () => {
     const s = fresh();
+    s.storyChapterIndex = 1; // Chapter 2, when both can join
     s.companions = s.companions.map((c) => (c.id === "luchen" ? { ...c, recruited: true, affection: 60, trust: 60 } : c.id === "hanfeng" ? { ...c, recruited: false } : c));
     const lc = s.companions.find((c) => c.id === "luchen")!;
     const talk = (id: string) => COMPANION_TALKS.luchen.find((t) => t.id === id)!;
-    // His first two talks name Han Feng; the third doesn't.
+    // His first two talks name Han Feng; the third doesn't, and still waits its turn.
     assert.equal(talkWaitsForCostar(talk("luchen_t01"), lc, s), true);
     assert.equal(isTalkUnlocked(talk("luchen_t01"), lc, s, new Set()), false);
-    assert.equal(isTalkUnlocked(talk("luchen_t03"), lc, s, new Set()), true, "the third talk goes ahead of the two that wait");
-    // The talks stepped over count for his bond scenes, so a missing co-star can't hold them back either.
-    s.companionStoryProgress = { luchen: { lastCompletedEpisodeDay: 1, completedEpisodes: ["luchen_t03"] } };
-    assert.equal(mainTalksHeard(lc, s), 3);
-    assert.equal(bondScenePace(getCompanionMilestones(lc)[1], { ...lc, completedMilestones: ["m1"] }, s), null);
-    // Before that, the third talk is open and comes first: the waiting ones aren't counted yet, so the scenes
-    // never run ahead of the talks.
-    assert.equal(mainTalksHeard(lc, { ...s, companionStoryProgress: {} }), 0);
+    assert.equal(isTalkUnlocked(talk("luchen_t03"), lc, s, new Set()), false, "the third talk never goes ahead of the first");
+    assert.equal(talkLockHint(talk("luchen_t03"), lc, s, new Set()), "after an earlier conversation");
+    assert.equal(nextAuthoredTalk(lc, s), null);
     // Han Feng joins: the first talk plays next.
     const joined = { ...s, companions: s.companions.map((c) => (c.id === "hanfeng" ? { ...c, recruited: true } : c)) };
-    assert.equal(nextAuthoredTalk(joined.companions.find((c) => c.id === "luchen")!, joined)?.id, "luchen_t01");
+    const lcJ = joined.companions.find((c) => c.id === "luchen")!;
+    assert.equal(nextAuthoredTalk(lcJ, joined)?.id, "luchen_t01");
+    // He never joins: two chapters on, the talks naming him are let go for good and the next one plays.
+    const late = { ...s, storyChapterIndex: 3 };
+    assert.equal(talkPassed(talk("luchen_t01"), lc, { ...s, storyChapterIndex: 2 }, new Set()), null, "one chapter on, still waiting");
+    assert.equal(talkPassed(talk("luchen_t01"), lc, late, new Set()), "lost");
+    assert.equal(nextAuthoredTalk(lc, late)?.id, "luchen_t03");
+    // The talks let go count for his bond scenes, so a missing co-star can't hold them back.
+    late.companionStoryProgress = { luchen: { lastCompletedEpisodeDay: 1, completedEpisodes: ["luchen_t03"] } };
+    assert.ok(mainTalksHeard(lc, late) >= 3);
+    assert.equal(bondScenePace(getCompanionMilestones(lc)[1], { ...lc, completedMilestones: ["m1"] }, late), null);
+    // An older save that heard a later talk first: the earlier one is passed by for good, never played after it.
+    const old = { ...joined, companionStoryProgress: { luchen: { lastCompletedEpisodeDay: 1, completedEpisodes: ["luchen_t03"] } } };
+    assert.equal(talkPassed(talk("luchen_t01"), lcJ, old, new Set(["luchen_t03"])), "later");
+    assert.notEqual(nextAuthoredTalk(lcJ, old)?.id, "luchen_t01");
+    assert.notEqual(nextAuthoredTalk(lcJ, old)?.id, "luchen_t02");
+  });
+  test("a playthrough with everyone recruited on time: every talk in order, none waiting on a co-star", () => {
+    // Chapter by chapter, each companion joins (a sovereign: you hold court) in the first chapter she can; every
+    // companion's stats are full, a sovereign weds you after bond scene 4, tales move on whenever her talks and
+    // scenes are stuck, rests are skipped. Talks and bond scenes play as fast as the rules let them. No talk may play before an earlier one in its line, and none may be
+    // held back by a co-star (or `waitsFor` flag) still to come.
+    const base = fresh();
+    const line = (id: string) => COMPANION_TALKS[id].filter((t) => !t.unlock.pastLife && !t.unlock.pastFlag);
+    const flags = new Set<string>();
+    const s = { ...base, fame: { ...base.fame, renown: 9999, dread: 9999 }, chatHistory: {} as GameState["chatHistory"] };
+    s.companions = s.companions.map((c) => ({ ...c, recruited: false, affection: 100, trust: 100, awe: 100, completedMilestones: [] }));
+    s.companionQuests = {};
+    s.companionStoryProgress = {};
+    const order: Record<string, string[]> = {};
+    const waits: string[] = [];
+    for (let k = 1; k <= 13; k++) {
+      s.storyChapterIndex = k - 1; // 13: after the ending
+      for (const c of s.companions) {
+        if (joinChapter(c) > k) continue;
+        if (c.staysInDomain) s.chatHistory[c.id] = s.chatHistory[c.id]?.length ? s.chatHistory[c.id] : [{ id: "x", role: "user", text: "", timestamp: 0 }];
+        else c.recruited = true;
+      }
+      for (let pass = 0; pass < 4; pass++) {
+        for (const c of s.companions) {
+          if (!c.recruited && !(c.staysInDomain && s.chatHistory[c.id]?.length)) continue;
+          const pack = getCompanionPack(c.id);
+          const steps = pack?.bondQuest.steps ?? [];
+          s.companionStoryProgress[c.id] ??= { lastCompletedEpisodeDay: 0, completedEpisodes: [] };
+          const heard = s.companionStoryProgress[c.id].completedEpisodes;
+          const ms = getCompanionMilestones(c);
+          for (let guard = 0; guard < 60; guard++) {
+            const done = new Set(heard);
+            const t = nextAuthoredTalk(c, s, done);
+            if (t) {
+              heard.push(t.id);
+              (order[c.id] ??= []).push(t.id);
+              for (const sg of t.stages) {
+                const o = sg.options.find((x) => x.setFlag && !x.req);
+                if (o?.setFlag) flags.add(o.setFlag);
+              }
+              s.storyFlags = [...flags];
+              continue;
+            }
+            const m = ms.find((x) => !(c.completedMilestones ?? []).includes(x.id));
+            s.bondSceneAt = {};
+            if (m && !bondScenePace(m, c, s) && (!m.reqTalk || done.has(m.reqTalk))) {
+              c.completedMilestones = [...(c.completedMilestones ?? []), m.id];
+              continue;
+            }
+            // A sovereign weds you (and so joins) once bond scene 4 has played.
+            if (c.staysInDomain && !c.recruited && (c.completedMilestones?.length ?? 0) >= WEDDING_BOND_SCENES) {
+              c.recruited = true;
+              continue;
+            }
+            // Stuck: her tale moves on a chapter.
+            const stage = s.companionQuests[c.id] ?? 0;
+            const st = steps[stage];
+            if (st) {
+              s.companionQuests = { ...s.companionQuests, [c.id]: stage + 1 };
+              if (st.setFlag) flags.add(st.setFlag);
+              s.storyFlags = [...flags];
+              continue;
+            }
+            break;
+          }
+        }
+      }
+      // Anything held back by a co-star (or a `waitsFor` flag) at the end of the chapter is a wait.
+      for (const c of s.companions) {
+        const done = new Set(s.companionStoryProgress[c.id]?.completedEpisodes ?? []);
+        const next = line(c.id).find((t) => !done.has(t.id) && !talkPassed(t, c, s, done));
+        if (next && isTalkUnlocked(next, c, s, done, true) && !isTalkUnlocked(next, c, s, done)) waits.push(`${next.id} (ch${k})`);
+      }
+    }
+    assert.deepEqual(waits, [], "talks held back by a co-star who should have joined");
+    for (const [id, heard] of Object.entries(order)) {
+      const pos = heard.map((tid) => line(id).findIndex((t) => t.id === tid));
+      pos.forEach((p, i) => assert.ok(i === 0 || p > pos[i - 1], `${id}: ${heard[i]} played after ${heard[i - 1]}`));
+    }
+    // And everyone's story is heard to the end (bar a talk closed by a choice).
+    for (const c of s.companions) {
+      const done = new Set<string>(s.companionStoryProgress[c.id]?.completedEpisodes ?? []);
+      const left: { id: string }[] = line(c.id).filter((t) => !done.has(t.id) && !talkPassed(t, c, s, done));
+      assert.deepEqual(left.map((t) => t.id), [], `${c.id}: talks never reached`);
+    }
   });
   test("no companion's talks or bond scenes stall while the companions they mention are away", () => {
     // Each companion alone in the sect, stats full, story at its end, tale told, rests skipped: everything she
@@ -2748,6 +2977,33 @@ async function pacingTests() {
       const m = median(peers.map((q) => q.level));
       assert.ok(r.level <= m + 14 || r.level <= 7 * r.ch, `${r.id} Tale ${r.step + 1}: Lv.${r.level} for ${r.hardest} (chapter median ${m})`);
     }
+  });
+  test("a tale chapter waits out a rest after the last, which runs while you're away; old saves start rested", () => {
+    const s = fresh();
+    const h = 3_600_000;
+    const t0 = 1_900_000_000_000;
+    // No chapter finished yet: nothing to wait for.
+    assert.equal(taleRestLeft({ ...s, companionQuests: {} }, "linyue", t0), 0);
+    // Tale I done at t0: Tale II opens 8 hours later, counted from the stamp alone (no ticks needed while offline).
+    const done1 = { ...s, companionQuests: { linyue: 1 }, taleFinishedAt: { linyue: t0 } };
+    assert.equal(taleRestLeft(done1, "linyue", t0), 8 * h);
+    assert.equal(taleRestLabel(done1, "linyue", t0 + 3 * h), "Tale II · in 5h");
+    assert.ok(taleRestLeft(done1, "linyue", t0 + 8 * h - 1) > 0, "not a moment before");
+    assert.equal(taleRestLeft(done1, "linyue", t0 + 8 * h), 0);
+    assert.equal(taleRestLabel(done1, "linyue", t0 + 8 * h), null);
+    assert.ok(taleRestMs(4) > taleRestMs(1), "later chapters rest longer");
+    // The request shows the wait and can't be handed over during it, whatever is in the bag.
+    const now = Date.now();
+    const resting = { ...done1, taleFinishedAt: { linyue: now }, companions: s.companions.map((c) => (c.id === "linyue" ? { ...c, recruited: true, affection: 100, trust: 100 } : c)) };
+    const cm = getActiveBondCommissions(resting, 1e9).find((x) => x.companionId === "linyue")!;
+    assert.equal(cm.canComplete, false);
+    assert.equal(cm.restIn, "in 8h");
+    const rested = { ...resting, taleFinishedAt: { linyue: now - 9 * h } };
+    assert.equal(getActiveBondCommissions(rested, 1e9).find((x) => x.companionId === "linyue")!.restIn, undefined);
+    // An older save mid-tale, with no stamps, starts rested; a stamp survives a save and load.
+    const old = normalizeState(JSON.parse(JSON.stringify({ ...s, companionQuests: { linyue: 2 }, taleFinishedAt: undefined })));
+    assert.equal(taleRestLeft(old, "linyue", t0), 0);
+    assert.equal(normalizeState(JSON.parse(JSON.stringify(done1))).taleFinishedAt?.linyue, t0);
   });
   test("an early talk she has long outgrown is skipped, never one that records a choice", () => {
     const s = fresh();

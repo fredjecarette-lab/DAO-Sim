@@ -194,7 +194,7 @@ export const CommissionsPanel: React.FC<{
                     {deliverLabel}
                   </Button>
                 ) : (
-                  <span className="shrink-0 text-[11.5px] font-semibold text-ink-3">Not ready</span>
+                  <span className="shrink-0 text-[11.5px] font-semibold tabular-nums text-ink-3">{cm.restIn ?? "Not ready"}</span>
                 ))}
             </div>
             {/* What it asks for, here in the hall (playtest: you had to check her page or the Dao Path). Items show

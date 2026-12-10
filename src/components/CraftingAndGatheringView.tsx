@@ -139,7 +139,6 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenSkill?.(id)}
-                  data-tutorial={`vein-skill-${id}`}
                   className="pressable flex min-h-[52px] w-full items-center gap-3 py-2 text-left"
                 >
                   <ArtSeal category="skills" id={id} glyph={SKILL_DEFS[id].glyph} tone={SKILL_DEFS[id].tone} size={32} />
@@ -473,7 +472,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
           needs={recipeNeeds({ stones: recipe.costStones, stonesHave: stones, materials: recipe.materials, resources })}
           action={
             reason ? undefined : (
-              <Button variant="ghost" size="sm" className={cx("shrink-0", canCraft && "!text-vermilion")} disabled={!canCraft} data-tutorial={`forge-${recipe.id}`} onClick={() => onForgeItem(recipe.id)}>
+              <Button variant="ghost" size="sm" className={cx("shrink-0", canCraft && "!text-vermilion")} disabled={!canCraft} onClick={() => onForgeItem(recipe.id)}>
                 {busy ? "Full" : "Forge"}
               </Button>
             )
@@ -503,7 +502,6 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
               variant={canCraft ? "primary" : "ghost"}
               size="sm"
               disabled={!canCraft}
-              data-tutorial={`forge-${recipe.id}`}
               onClick={() => onForgeItem(recipe.id)}
             >
               {busy ? "Queue full" : "Forge"}

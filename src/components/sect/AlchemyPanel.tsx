@@ -32,8 +32,6 @@ interface AlchemyPanelProps {
   herbs: Record<CropKey, number>;
   resources: Record<ResourceKey, number>;
   alchemyLevel: number;
-  /** While the tutorial runs nothing fails, so the line is hidden. */
-  tutorialActive?: boolean;
   /** Alchemy skill level (unlocks formulas). */
   skillLevel: number;
   /** Station queue is full. */
@@ -56,7 +54,6 @@ export const AlchemyPanel: React.FC<AlchemyPanelProps> = ({
   resources,
   skillLevel,
   alchemyLevel,
-  tutorialActive,
   busy,
   commissions,
   xp,
@@ -81,7 +78,7 @@ export const AlchemyPanel: React.FC<AlchemyPanelProps> = ({
     const hasHerbs = recipe.every(([k, n]) => (herbs[k] ?? 0) >= n) && mats.every(([k, n]) => (resources[k] ?? 0) >= n);
     const canBrew = unlocked && !busy && hasHerbs;
     if (sleek) {
-      const failP = unlocked && !tutorialActive ? failChance("alchemy", skillLevel, pill.reqSkillLevel, alchemyLevel) : 0;
+      const failP = unlocked ? failChance("alchemy", skillLevel, pill.reqSkillLevel, alchemyLevel) : 0;
       return (
         <SleekCraftRow
           key={pill.key}
@@ -117,7 +114,6 @@ export const AlchemyPanel: React.FC<AlchemyPanelProps> = ({
                 size="sm"
                 className={cx("shrink-0", canBrew && "!text-vermilion")}
                 disabled={!canBrew}
-                data-tutorial={`brew-${pill.key}`}
                 onClick={() => onBrewPill(pill.key)}
               >
                 {busy ? "Full" : "Brew"}
@@ -144,7 +140,7 @@ export const AlchemyPanel: React.FC<AlchemyPanelProps> = ({
             </span>
             <span className="block text-[11.5px] font-semibold text-gold">+{pill.xp} Alchemy XP</span>
             {/* How often it still spoils for you (data/skills/failure.ts), until it is sure. */}
-            {unlocked && failChance("alchemy", skillLevel, pill.reqSkillLevel, alchemyLevel) > 0 && !tutorialActive && (
+            {unlocked && failChance("alchemy", skillLevel, pill.reqSkillLevel, alchemyLevel) > 0 && (
               <span className="fail-line block text-[11.5px] font-semibold tabular-nums">
                 {FAIL_RULES.alchemy!.verb} {Math.max(1, Math.round(failChance("alchemy", skillLevel, pill.reqSkillLevel, alchemyLevel) * 100))}% · {FAIL_RULES.alchemy!.sure} at Lv.{sureLevel("alchemy", pill.reqSkillLevel)}
               </span>
@@ -172,7 +168,6 @@ export const AlchemyPanel: React.FC<AlchemyPanelProps> = ({
               variant={canBrew ? "primary" : "ghost"}
               size="sm"
               disabled={!canBrew}
-              data-tutorial={`brew-${pill.key}`}
               onClick={() => onBrewPill(pill.key)}
             >
               {busy ? "Queue full" : "Brew"}

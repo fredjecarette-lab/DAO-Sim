@@ -2981,7 +2981,7 @@ const REALM_GATE_MAP: Record<string, { gate: number; realmName: string }> = {
  * arrivals. `gateArrivals` (id → arrival time) lives in the save; see admitGateVisitors.
  */
 export const GATE_TUNING = {
-  /** The first few visitors come quickly (tutorial)… */
+  /** The first few visitors come quickly (the opening)… */
   earlyCount: 3,
   earlyGapMinutes: 2,
   /** …then a handful over the first days (the early chapters ask for 4–8 recruits)… */

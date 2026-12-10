@@ -1740,10 +1740,10 @@ const fengzhi: CompanionTalk[] = [
         "Inventory. I've been on a shelf in a court I've never seen. I will burn that shelf.", { awe: 2, corruption: 1 })
     ),
     S(
-      "“Empress Hua Qing.” *She says the name the way a student says a master's.* “Three thousand years on the throne of the Upper Heavens. Wary of Patriarch Cang. Never once deposed.” *She sets a weiqi stone on the table between the cups.* “We study her the way you study the Script. Do you think she's the Script's creature, or her own?”",
+      "“The Empress of the Upper Heavens.” *She says the title the way a student says a master's name.* “Three thousand years on that throne. Wary of Patriarch Cang. Never once deposed.” *She sets a weiqi stone on the table between the cups.* “We study her the way you study the Script. Do you think she's the Script's creature, or her own?”",
       o("noble", "Her own; she's survived it three thousand years", "Her own. You don't survive three thousand years as anyone's creature.",
         "*She nods slowly.* “That's Our hope.” *Quietly:* “Because if she survived it, so can We.” *She pockets the stone.* “When We meet her, We want to be the first woman in a millennium to surprise her.”",
-        "He thinks Hua Qing chose herself. Then so can I. I needed someone to say it.", { trust: 2, affection: 2 }),
+        "He thinks the Empress chose herself. Then so can I. I needed someone to say it.", { trust: 2, affection: 2 }),
       o("villain", "Both. She feeds it what it wants, and keeps the rest", "Both. She gives the Script what it wants and keeps everything else for herself.",
         "*Her eyes light.* “Tribute and autonomy.” *She taps the stone.* “That's how We've managed Our brothers for eight years.” *A slow smile.* “So We're already playing her game. We merely need a bigger board.”",
         "He sees the shape of power the way I do. I'll have to keep him close and watch him closer.", { awe: 3, corruption: 1 }),
@@ -1752,11 +1752,11 @@ const fengzhi: CompanionTalk[] = [
         "He bets on me against a three-thousand-year-old empress. I'll make him win.", { affection: 3, awe: 1 })
     ),
     S(
-      "*She stands at the observatory lens, looking up toward the invisible Citadel above the clouds.* “Qingcheng and Hua Qing are old enemies. When the time comes, We may have to choose between a friend's vendetta and an empress's alliance.” *She doesn't turn.* “What would you have Us do?”",
+      "*She stands at the observatory lens, looking up toward the invisible Citadel above the clouds.* “Qingcheng and the Empress are old enemies. When the time comes, We may have to choose between a friend's vendetta and an empress's alliance.” *She doesn't turn.* “What would you have Us do?”",
       o("noble", "Keep faith with the friend who never left you", "Keep faith with Qingcheng. Alliances can be rebuilt. Friends who walked out of palaces with you can't.",
         "*A long silence.* “Friends can't be rebuilt.” *She turns from the lens.* “…Our mother would have said the opposite. She'd have been wrong.” *She refills Qingcheng's empty cup, as if she were still there.*",
         "He chose loyalty over advantage for me. I'll remember that when he has to choose for himself.", { trust: 4, affection: 1, righteous: 2 }),
-      o("villain", "Use both. Let each think you're hers", "Use both. Let Qingcheng believe you're her weapon and Hua Qing believe you're her heir.",
+      o("villain", "Use both. Let each think you're hers", "Use both. Let Qingcheng believe you're her weapon and the Empress believe you're her heir.",
         "*She is quiet a long moment.* “Lie to my oldest friend.” *She looks at you, unreadable.* “You'd do it without blinking.” *Then, slowly:* “So would I. That's what frightens me: how easy it would be.”",
         "He said what I was thinking. I'm not sure I wanted to hear it in his voice.", { awe: 3, corruption: 3, trust: -1 }),
       o("intimate", "Tell her she won't face that choice alone", "When it comes, you won't have to make that choice alone.",
@@ -4917,10 +4917,10 @@ const yanfeiyan: CompanionTalk[] = [
         "Stubborn. That I can believe. Better than chosen. Better than kept.", { affection: 3 })
     ),
     S(
-      "*He looks north for a long time.* “Never told anyone about the mornings. Tie Shan was there; he knows. Nobody else.” *He turns.* “Why'd I tell you? Ten years, I didn't tell anyone.”",
+      "*He looks north for a long time.* “Never told anyone about the mornings. My shield-brother was there; he knows. Nobody else.” *He turns.* “Why'd I tell you? Ten years, I didn't tell anyone.”",
       o("noble", "Because I'll carry it with you now", "Because you needed someone to carry part of it. I will.",
         "*His eyes are wet; he doesn't wipe them.* “Carry it.” *He grips the parapet.* “Can't put it down, My Lord. Tried.” *Low:* “Lighter with two, though. Noted.”",
-        "Lighter with two. Didn't know. Should've known. Tie Shan tried to tell me ten years ago.", { trust: 4, affection: 2 }),
+        "Lighter with two. Didn't know. Should've known. My shield-brother tried to tell me ten years ago.", { trust: 4, affection: 2 }),
       o("charm", "Because I fed you first, and you can't help yourself", "Because I fed your men first. You'd tell me anything after that.",
         "*A rough laugh.* “True.” *He shakes his head.* “Cheap, aren't I? Bowl of rice and I'm spilling my guts.” *He sobers.* “Not cheap. You know it wasn't the rice. It was who you fed first.”",
         "He made a joke so I wouldn't have to be sad. Kind man under the gentle face. Or a clever one. Both.", { affection: 3, trust: 1 }),
@@ -5354,11 +5354,11 @@ const lengshuang: CompanionTalk[] = [
         "He knows I am dying. No one knows I am dying. I should have him killed. I will not. I will think about why until dawn.", { awe: 4, trust: -1 })
     ),
     S(
-      "*She rises from the throne (the first time she has moved) and descends one step. Only one.* “Everyone who comes to this hall wants something. The swordsman wants Our hand. Feng Ling wants Our border.” *Her eyes are glacial.* “You have not said what you want. Say it. We will not ask twice.”",
+      "*She rises from the throne (the first time she has moved) and descends one step. Only one.* “Everyone who comes to this hall wants something. The swordsman wants Our hand. The War-Queen of the Ashen Wastes wants Our border.” *Her eyes are glacial.* “You have not said what you want. Say it. We will not ask twice.”",
       o("noble", "To see you outlive the prophecy", "To see you outlive the prophecy. On your own terms. That's all.",
         "*She looks at you for a long time.* “Our own terms.” *She returns to the throne and sits.* “…No one has wanted that for Us before. Only from Us.” *A pause.* “You may return tomorrow. That is all.”",
         "On my own terms. He wants nothing from me but that. I do not believe him. I want to.", { trust: 3, affection: 2, righteous: 1 }),
-      o("villain", "An ally against Feng Ling and the Tribunal", "An ally. Frostveil's ice and Cloudpeak's banners against the War-Queen and the Tribunal.",
+      o("villain", "An ally against the War-Queen and the Tribunal", "An ally. Frostveil's ice and Cloudpeak's banners against the War-Queen and the Tribunal.",
         "*A slow inclination of the head.* “An alliance.” *Cold, but not displeased.* “Honest.” *She studies you.* “We prefer men who say 'ally' to men who say 'love'. The first can be held to terms.” *A pause.* “Return tomorrow. Bring terms.”",
         "Terms. He offered terms, not poetry. I can trust terms. I think.", { awe: 2, trust: 2 }),
       o("intimate", "To sit in your silence again tomorrow", "To come back tomorrow and sit in your silence. It's the most honest thing in this Citadel.",

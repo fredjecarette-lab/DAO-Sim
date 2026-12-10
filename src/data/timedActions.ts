@@ -29,8 +29,6 @@ export const ACTION_TUNING = {
    * Index = level being built. Overseers and the Reinforce minigame cut it (see overseerBuildFactor).
    */
   buildSec: [0, 180, 720, 2100, 5400, 14400, 28800, 57600, 86400, 129600, 172800, 172800, 172800, 172800, 172800, 172800],
-  /** The very first restore during the tutorial (so new players aren't left waiting). */
-  buildTutorialSec: 20,
   /** Each station level shaves this much off its own jobs (max 50%). */
   stationSpeedPerLevel: 0.04,
   /** Meditation: one session of the qi-meter minigame. Miss = base Qi, hit = +activeBonus. */
@@ -143,8 +141,7 @@ export function stationDurationMs(baseSec: number, stationLevel: number): number
   return Math.round(baseSec * 1000 * stationLevelMult(stationLevel));
 }
 
-export function buildDurationMs(nextLevel: number, tutorialActive = false): number {
-  if (tutorialActive && nextLevel <= 1) return ACTION_TUNING.buildTutorialSec * 1000;
+export function buildDurationMs(nextLevel: number): number {
   const table = ACTION_TUNING.buildSec;
   const sec = table[Math.max(1, Math.min(table.length - 1, nextLevel))];
   return Math.round(sec * 1000);
@@ -166,7 +163,7 @@ export function hallBuildFactor(state: GameState, buildingId: string, fitTier: "
   const master = state.buildingMasters?.[buildingId];
   if (master?.companionId) return overseerBuildFactor(fitTier, master.mode);
   const hasCompanions = state.companions.some((c) => c.recruited && !c.staysInDomain);
-  return hasCompanions && state.tutorial?.status !== "active" ? UNMASTERED_BUILD_FACTOR : 1;
+  return hasCompanions ? UNMASTERED_BUILD_FACTOR : 1;
 }
 
 export function overseerBuildFactor(fitTier: "S" | "A" | "B" | null | undefined, mode: string | undefined): number {

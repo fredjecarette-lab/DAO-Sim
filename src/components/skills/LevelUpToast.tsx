@@ -76,7 +76,7 @@ export function useLevelUpAnnouncement(game: GameState): LevelUpAnnouncement | n
 
 /**
  * A mastery perk opened (Lv.15, 35, 60 or 90 of a skill): rarer than a level, so beyond the top bar's news it gets a
- * small centred card of its own once (the window rules' “something newly unlocked”). It waits while the tutorial runs.
+ * small centred card of its own once (the window rules' “something newly unlocked”).
  */
 export function useMasteryCard(news: LevelUpAnnouncement | null): [LevelUpAnnouncement | null, () => void] {
   const [card, setCard] = useState<LevelUpAnnouncement | null>(null);

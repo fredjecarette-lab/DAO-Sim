@@ -527,11 +527,11 @@ const guwen: CompanionTalk[] = [
 ];
 
 // =============================================================================================
-// MATRON XUAN JI — Imperial Concubine (domain sovereign; may be wed: wed_xuanji). Tea poured for her, the young
-// ones of the Pavilion, the grove at noon, Song Heng's clan, his lantern, cold tea, the Patriarch's cup,
-// a second spring of her own, the Echo who asked again, and what a spring-keeper leaves.
-// Sets: xuanji_life_you_pour / _brew_lessons (01) · _pavilion_elder / _pavilion_apart (02) ·
-// _song_clan_welcomed / _song_clan_refused (04) · _answered_him (05) · _ask_first (06) ·
+// MATRON XUAN JI — Imperial Concubine (domain sovereign; may be wed: wed_xuanji). Tea poured for her, the grove
+// at noon, Song Heng's clan, the young ones of the Pavilion (once Dugu Xue has joined), his lantern, cold tea,
+// the Patriarch's cup, a second spring of her own, the Echo who asked again, and what a spring-keeper leaves.
+// Sets: xuanji_life_you_pour / _brew_lessons (01) · _song_clan_welcomed / _song_clan_refused (03) ·
+// _pavilion_elder / _pavilion_apart (04) · _answered_him (05) · _ask_first (06) ·
 // _years_earned / _years_gifted (08)
 // =============================================================================================
 
@@ -581,51 +581,8 @@ const xuanji: CompanionTalk[] = [
 
   life(
     "xuanji_life02",
-    "The Young Ones",
-    { recruited: false, afterTalk: "xuanji_life01", restHours: 30 },
-    "In the Inner Pavilion, the young women had begun calling Xuan Ji 'Auntie'. She decided what she wanted to be to them.",
-    S(
-      `*The Crimson-Jade Inner Pavilion's courtyard. Ye Wan'er lounges on the balustrade, Dugu Xue is sharpening a sword on the edge of the ornamental pond, and someone has left a basket of lotus seeds beside Xuan Ji's cushion with a note: 'For Auntie's joints.'* *Xuan Ji reads the note, folds it, and pours.* “Mm. Sit with me, young man.” *Pleasantly:* “I'm going to need a witness.”`,
-      o("charm", "Ask who left the basket", "Who do I thank for the thoughtful basket?",
-        `*Ye Wan'er waves languidly from the balustrade.* “Me. I'm devoted to my elders.” *Xuan Ji sips.* “Wan'er, darling, I've buried men who were cleverer than you and less rude.” *Wan'er, delighted:* “Oh, I like her.”`,
-        "The crimson girl wants a fight. I've drunk tea with patriarchs who wanted fights. I win those by finishing the pot.", { affection: 2, awe: 1 }),
-      o("noble", "Tell them she outranks most sect elders", "Remind the courtyard, mildly, that the Matron outranks most sect elders in the provinces.",
-        `*The courtyard goes quiet.* *Xuan Ji sets her cup down with a small click.* “Mm. That was gallant, and quite unnecessary.” *Lower, only for you:* “Never defend me in front of them again. It makes me look like I need it.” *Then, pouring:* “But thank you.”`,
-        "He defended me. I scolded him. Both were correct. He'll learn which one I meant.", { trust: 2, affection: 1 }),
-      o("villain", "Say nothing. Watch how she handles them", "Say nothing. Drink, and watch how she handles them.",
-        `*She notices you watching and seems pleased by it.* *She pours a third cup and holds it out, without looking, toward the pond.* “Dugu Xue. You're sharpening that blade at the wrong angle. Come and drink, and I'll tell you how my husband's guards did it.” *After a long, suspicious pause, Dugu Xue comes.*`,
-        "He let me handle it. He wanted to see how. Song Heng used to watch me like that at Alliance banquets.", { awe: 2, trust: 1 })
-    ),
-    S(
-      `*Evening, the two of you alone. She's quieter.* “They're not cruel. They're young.” *She turns her cup.* “Wan'er will be beautiful for a thousand years. Dugu Xue will be sharp for a thousand. And I am a Nascent Soul spring-keeper of two hundred and thirty, who has perhaps two hundred left, if I'm careful and nothing falls on me.” *Mm.* “I'm not jealous of their faces, young man. I'm jealous of their time with you.”`,
-      o("intimate", "Tell her you'll find her more time", "Then I'll find you more time. That's a promise, not a comfort.",
-        `*She looks at you for a long moment.* “A promise.” *Mm.* “Song Heng promised me things too. He kept most of them.” *She sets her cup down.* “I won't hold you to it. I'll just watch, the way I watch tea steep. It'll tell me when it's ready.”`,
-        "He promised me years. Men don't promise widows years. I'm going to let myself hope. Slowly.", { affection: 3, trust: 2 }),
-      o("noble", "Two hundred years of you outweighs a thousand", "Two hundred years of you outweighs a thousand of anyone else.",
-        `*She laughs softly.* “That's a young man's arithmetic.” *But she leans against your shoulder.* “I'll accept it. I've had very little flattery that was also arithmetic.”`,
-        "Bad arithmetic. Lovely arithmetic. I'm too old to argue with either.", { affection: 2, trust: 1 }),
-      o("charm", "Point out she's already outlasted three rivals", "You've buried three rivals and two generations of friends. I'd bet on you over Wan'er.",
-        `*She chokes on her tea.* “Young man.” *She wipes her lips, eyes dancing.* “That's the most morbid compliment I've ever received.” *Mm.* “It's also true. I'm very durable. I intend to dance at that crimson girl's thousandth birthday.”`,
-        "He bet on me against the young ones. Morbid. Correct. I'll dance at all their birthdays.", { affection: 3 })
-    ),
-    S(
-      `*She pours the last of the pot.* “Liu Qing came to me this afternoon. And Su Tang, separately. They say the Pavilion needs someone to settle quarrels before they reach you. Someone who's seen every quarrel twice.” *She lifts her eyes.* “They want an elder. A matron, in fact as well as name.” *Mm.* “Or I could keep my springs and my distance and let them sort themselves out. What would you like your old scandal to be, in your own house?”`,
-      o("noble", "Their elder. They need someone who pours first", "Be their elder. The Pavilion needs someone who pours tea before anyone draws a sword.",
-        `*She nods slowly.* “Tea before swords.” *She looks out at the dark courtyard.* “Very well. Every tenth day, the Pavilion drinks with me, and quarrels are settled before the second cup.” *Dry:* “Wan'er will be first. She'll enjoy it far too much.”`,
-        "Matron of his house. Two hundred years of training for exactly this, and I thought I was retiring.", { trust: 3, affection: 1 }, { setFlag: "xuanji_life_pavilion_elder" }),
-      o("villain", "Their elder, and you'll know every secret first", "Take it. Every quarrel crosses your teapot first, and every secret with it.",
-        `*Her smile is very slow.* “Every secret.” *Mm.* “You want an old woman's ears in your own house.” *She considers.* “I've been the Alliance's medicine chest and its confessor for two centuries. They told me everything over tea.” *She pours.* “They'll tell me everything here, too. I'll tell you what you need.”`,
-        "He wants my teapot as a listening post. It always was one. Nobody's ever been honest enough to say so.", { awe: 2, trust: 1 }, { setFlag: "xuanji_life_pavilion_elder" }),
-      o("intimate", "Keep your distance. Be mine, not theirs", "Keep your springs and your distance. You've raised enough children. Be mine.",
-        `*She's quiet for a long time.* “Mine.” *She says it as if tasting a new tea.* “I've never been anyone's but the springs'.” *She sets the pot down.* “Very well. Let them squabble. I'll sit at the back, as widows do.” *Mm.* “Only I'll be sitting in your lap.”`,
-        "Let them sort themselves out. For once, I'm not anyone's elder. I'm just his.", { affection: 4 }, { setFlag: "xuanji_life_pavilion_apart" })
-    )
-  ),
-
-  life(
-    "xuanji_life03",
     "The Grove at Noon",
-    { recruited: false, afterTalk: "xuanji_life02", restHours: 36 },
+    { recruited: false, afterTalk: "xuanji_life01", restHours: 36 },
     "Xuan Ji took you walking in Song Heng's grove at noon, on a path only the bamboo knew. The Sanctuary had a new scandal by supper.",
     S(
       `*Noon, the Emerald Bamboo Sanctuary. Xuan Ji meets you at the edge of the great grove in a light summer robe of pale green, hair pinned with a single lotus pin, carrying nothing at all, not even tea.* “Walk with me, young man.” *She takes your arm.* “My husband planted these groves as arrays. Walk the right path and the bamboo hides you.” *Mm.* “I've never once walked it for my own purposes. I thought it was time.”`,
@@ -666,9 +623,9 @@ const xuanji: CompanionTalk[] = [
   ),
 
   life(
-    "xuanji_life04",
+    "xuanji_life03",
     "The Song Clan Comes Calling",
-    { recruited: false, afterTalk: "xuanji_life03", restHours: 40 },
+    { recruited: false, afterTalk: "xuanji_life02", restHours: 40 },
     "Song Heng's younger brother came to the Sunken Spring to reclaim his family's groves, and to tell his brother's widow what he thought of her new husband.",
     S(
       `*The Sunken Spring Pavilion. A grey-bearded man in old-fashioned formation-master robes kneels stiffly before Xuan Ji, flanked by six Song nephews. She has poured him tea. He hasn't touched it.* “Song Ji,” *she murmurs to you.* “Song Heng's younger brother. He didn't come to the execution. He didn't come to the funeral.” *Mm.* “He's come now.”`,
@@ -705,6 +662,49 @@ const xuanji: CompanionTalk[] = [
       o("villain", "Lease them, at a Song clan's price", "Lease them the eastern grove. At a fair price, paid in Song formation-masters for Cloudpeak.",
         `*Song Ji opens his mouth to protest. Xuan Ji raises one finger, and he closes it.* “Three formation-masters a generation,” *she says pleasantly,* “to work under Xiu Yin at Cloudpeak. In exchange, the eastern grove.” *Mm.* “Your clan gets its roots back. My husband's art gets a future. And you, Ji, get to visit his widow's new husband every year.” *She smiles.* “Drink to it.”`,
         "A lease. With interest. He taught me to give with strings. I'm finding I like strings.", { awe: 2, trust: 1 }, { setFlag: "xuanji_life_song_clan_welcomed" })
+    )
+  ),
+
+  life(
+    "xuanji_life04",
+    "The Young Ones",
+    { recruited: false, afterTalk: "xuanji_life03", restHours: 30, minChapter: 7 },
+    "In the Inner Pavilion, the young women had begun calling Xuan Ji 'Auntie'. She decided what she wanted to be to them.",
+    S(
+      `*The Crimson-Jade Inner Pavilion's courtyard. Ye Wan'er lounges on the balustrade, Dugu Xue is sharpening a sword on the edge of the ornamental pond, and someone has left a basket of lotus seeds beside Xuan Ji's cushion with a note: 'For Auntie's joints.'* *Xuan Ji reads the note, folds it, and pours.* “Mm. Sit with me, young man.” *Pleasantly:* “I'm going to need a witness.”`,
+      o("charm", "Ask who left the basket", "Who do I thank for the thoughtful basket?",
+        `*Ye Wan'er waves languidly from the balustrade.* “Me. I'm devoted to my elders.” *Xuan Ji sips.* “Wan'er, darling, I've buried men who were cleverer than you and less rude.” *Wan'er, delighted:* “Oh, I like her.”`,
+        "The crimson girl wants a fight. I've drunk tea with patriarchs who wanted fights. I win those by finishing the pot.", { affection: 2, awe: 1 }),
+      o("noble", "Tell them she outranks most sect elders", "Remind the courtyard, mildly, that the Matron outranks most sect elders in the provinces.",
+        `*The courtyard goes quiet.* *Xuan Ji sets her cup down with a small click.* “Mm. That was gallant, and quite unnecessary.” *Lower, only for you:* “Never defend me in front of them again. It makes me look like I need it.” *Then, pouring:* “But thank you.”`,
+        "He defended me. I scolded him. Both were correct. He'll learn which one I meant.", { trust: 2, affection: 1 }),
+      o("villain", "Say nothing. Watch how she handles them", "Say nothing. Drink, and watch how she handles them.",
+        `*She notices you watching and seems pleased by it.* *She pours a third cup and holds it out, without looking, toward the pond.* “Dugu Xue. You're sharpening that blade at the wrong angle. Come and drink, and I'll tell you how my husband's guards did it.” *After a long, suspicious pause, Dugu Xue comes.*`,
+        "He let me handle it. He wanted to see how. Song Heng used to watch me like that at Alliance banquets.", { awe: 2, trust: 1 })
+    ),
+    S(
+      `*Evening, the two of you alone. She's quieter.* “They're not cruel. They're young.” *She turns her cup.* “Wan'er will be beautiful for a thousand years. Dugu Xue will be sharp for a thousand. And I am a Nascent Soul spring-keeper of two hundred and thirty, who has perhaps two hundred left, if I'm careful and nothing falls on me.” *Mm.* “I'm not jealous of their faces, young man. I'm jealous of their time with you.”`,
+      o("intimate", "Tell her you'll find her more time", "Then I'll find you more time. That's a promise, not a comfort.",
+        `*She looks at you for a long moment.* “A promise.” *Mm.* “Song Heng promised me things too. He kept most of them.” *She sets her cup down.* “I won't hold you to it. I'll just watch, the way I watch tea steep. It'll tell me when it's ready.”`,
+        "He promised me years. Men don't promise widows years. I'm going to let myself hope. Slowly.", { affection: 3, trust: 2 }),
+      o("noble", "Two hundred years of you outweighs a thousand", "Two hundred years of you outweighs a thousand of anyone else.",
+        `*She laughs softly.* “That's a young man's arithmetic.” *But she leans against your shoulder.* “I'll accept it. I've had very little flattery that was also arithmetic.”`,
+        "Bad arithmetic. Lovely arithmetic. I'm too old to argue with either.", { affection: 2, trust: 1 }),
+      o("charm", "Point out she's already outlasted three rivals", "You've buried three rivals and two generations of friends. I'd bet on you over Wan'er.",
+        `*She chokes on her tea.* “Young man.” *She wipes her lips, eyes dancing.* “That's the most morbid compliment I've ever received.” *Mm.* “It's also true. I'm very durable. I intend to dance at that crimson girl's thousandth birthday.”`,
+        "He bet on me against the young ones. Morbid. Correct. I'll dance at all their birthdays.", { affection: 3 })
+    ),
+    S(
+      `*She pours the last of the pot.* “Liu Qing came to me this afternoon. And Su Tang, separately. They say the Pavilion needs someone to settle quarrels before they reach you. Someone who's seen every quarrel twice.” *She lifts her eyes.* “They want an elder. A matron, in fact as well as name.” *Mm.* “Or I could keep my springs and my distance and let them sort themselves out. What would you like your old scandal to be, in your own house?”`,
+      o("noble", "Their elder. They need someone who pours first", "Be their elder. The Pavilion needs someone who pours tea before anyone draws a sword.",
+        `*She nods slowly.* “Tea before swords.” *She looks out at the dark courtyard.* “Very well. Every tenth day, the Pavilion drinks with me, and quarrels are settled before the second cup.” *Dry:* “Wan'er will be first. She'll enjoy it far too much.”`,
+        "Matron of his house. Two hundred years of training for exactly this, and I thought I was retiring.", { trust: 3, affection: 1 }, { setFlag: "xuanji_life_pavilion_elder" }),
+      o("villain", "Their elder, and you'll know every secret first", "Take it. Every quarrel crosses your teapot first, and every secret with it.",
+        `*Her smile is very slow.* “Every secret.” *Mm.* “You want an old woman's ears in your own house.” *She considers.* “I've been the Alliance's medicine chest and its confessor for two centuries. They told me everything over tea.” *She pours.* “They'll tell me everything here, too. I'll tell you what you need.”`,
+        "He wants my teapot as a listening post. It always was one. Nobody's ever been honest enough to say so.", { awe: 2, trust: 1 }, { setFlag: "xuanji_life_pavilion_elder" }),
+      o("intimate", "Keep your distance. Be mine, not theirs", "Keep your springs and your distance. You've raised enough children. Be mine.",
+        `*She's quiet for a long time.* “Mine.” *She says it as if tasting a new tea.* “I've never been anyone's but the springs'.” *She sets the pot down.* “Very well. Let them squabble. I'll sit at the back, as widows do.” *Mm.* “Only I'll be sitting in your lap.”`,
+        "Let them sort themselves out. For once, I'm not anyone's elder. I'm just his.", { affection: 4 }, { setFlag: "xuanji_life_pavilion_apart" })
     )
   ),
 

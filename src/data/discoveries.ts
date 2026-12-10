@@ -1,6 +1,6 @@
 // First-time feature cards ("discoveries"): one short card the first time a system becomes
-// relevant, so the opening tutorial can stay short. Each shows once (seenDiscoveries), at most
-// one every few minutes, and never while the tutorial or another screen is open.
+// relevant. Each shows once (seenDiscoveries), at most one every few minutes, and never while
+// another screen is open.
 
 import type { GameState, JumpTarget } from "../types/game";
 import { canSponsor, patronageTier, ventureFor } from "../game/patronage";
@@ -175,7 +175,6 @@ export const DISCOVERIES: Discovery[] = [
 
 /** The next card to show, or null. */
 export function nextDiscovery(g: GameState, now = Date.now()): Discovery | null {
-  if (g.tutorial && g.tutorial.status !== "done") return null;
   if (now - (g.lastDiscoveryAt ?? 0) < DISCOVERY_COOLDOWN_MS) return null;
   const seen = new Set(g.seenDiscoveries ?? []);
   return DISCOVERIES.find((d) => !seen.has(d.id) && d.when(g)) ?? null;

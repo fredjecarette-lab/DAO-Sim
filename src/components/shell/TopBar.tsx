@@ -95,6 +95,8 @@ interface TopBarProps {
   /** A Wardrobe look is ready to claim (tap opens the Wardrobe). */
   wardrobeNews?: WardrobeAnnouncement | null;
   onOpenWardrobe?: () => void;
+  /** Tap on the stone count: where stones can go. */
+  onOpenStones?: () => void;
 }
 
 /** Like the level-up news: the look's portrait, its name in gold, and a tap opens the Wardrobe. */
@@ -258,6 +260,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   onOpenLevelUp,
   wardrobeNews,
   onOpenWardrobe,
+  onOpenStones,
 }) => {
   const qiPct = Math.max(0, Math.min(100, (qi / Math.max(1, maxQi)) * 100));
   // Qi arrives once a second (the idle tick): the fill glides across each second, slightly longer than the tick so it
@@ -303,7 +306,6 @@ export const TopBar: React.FC<TopBarProps> = ({
       ref={ref}
       data-app-topbar=""
       data-under-scene=""
-      data-tutorial="status-bar"
       // Above sheets, dialogs and pages (z 40-50), below scenes and story moments (z 55+): see utils/windowNav.ts.
       className="ui-lacquer sticky top-0 z-[52] border-b-2 border-gold shadow-[0_4px_14px_-6px_rgba(10,10,16,0.6)]"
       style={{ paddingTop: "var(--safe-top)" }}
@@ -346,19 +348,21 @@ export const TopBar: React.FC<TopBarProps> = ({
 
         {activeGather && <GatherChip info={activeGather} />}
 
-        <span
+        {/* Tap: where stones can go (StonesSheet). */}
+        <button
+          type="button"
           data-reward-target="stones"
           title="Spirit Stones"
-          className="flex h-8 shrink-0 items-center gap-1 rounded-full border border-gold-2/50 bg-gold-2/15 px-2.5 text-[12px] font-bold tabular-nums text-[#f6dfa4]"
+          onClick={onOpenStones ? go(onOpenStones) : undefined}
+          className="pressable flex h-8 shrink-0 items-center gap-1 rounded-full border border-gold-2/50 bg-gold-2/15 px-2.5 text-[12px] font-bold tabular-nums text-[#f6dfa4]"
         >
           <InkIcon name="stones" size={14} />
           <span aria-label={`${Math.floor(stones).toLocaleString()} Spirit Stones`}>{formatStones(shownStones)}</span>
-        </span>
+        </button>
 
         <button
           type="button"
           onClick={go(onOpenJournal)}
-          data-tutorial="journal-button"
           aria-label={journalCount > 0 ? `Dao Journal, ${journalCount} waiting` : "Dao Journal"}
           className="pressable relative grid h-11 w-11 shrink-0 place-items-center rounded-[10px] border border-gold-2/45 text-[#f1eee6] hover:bg-white/5"
         >

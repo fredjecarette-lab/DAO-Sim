@@ -1,32 +1,69 @@
-// Court patronage on a companion's page: her venture, the three funding tiers, and the scene
-// each one opens.
+// Court patronage on a companion's page: her venture, the three funding tiers, the trouble between them, what it
+// sends back and its keepsake. Each funded tier plays as a full-screen scene (VentureScenes.tsx).
 
 import React, { useState } from "react";
 import type { Companion, GameState } from "../../types/game";
-import { PATRONAGE_RULES, canSponsor, nextPatronageCost, patronageTier, ventureFor } from "../../game/patronage";
+import type { TroubleChoice } from "../../types/patronage";
+import {
+  PATRONAGE_RULES,
+  troubleExtraText,
+  canSponsor,
+  nextPatronageCost,
+  patronageTier,
+  troubleAnswer,
+  troubleBlocks,
+  troubleOpen,
+  ventureFor,
+  ventureStory,
+} from "../../game/patronage";
+import { deliveryLine, nextDeliveryAt, waitingDeliveries } from "../../game/ventureReturns";
 import { Prose } from "../journal/FateLedger";
 import { Button, Panel, ScrollHeader, cx } from "../ui";
-import { WeddingFrame } from "./WeddingPages";
+import { DaoImg } from "../DaoImg";
 import { TapClamp } from "./shared";
 import { useSleek } from "../../utils/uiStyle";
+import { TierScene, TroubleScene, ventureArt } from "./VentureScenes";
 
-const fmt = (v: number) => (v >= 1e6 ? `${(v / 1e6).toFixed(1)}M` : `${Math.round(v / 1000)}K`);
+export const fmtStones = (v: number) => (v >= 1e6 ? `${(v / 1e6).toFixed(1)}M` : `${Math.round(v / 1000)}K`);
+const inHours = (ms: number) => {
+  const h = Math.max(0, ms - Date.now()) / 3600000;
+  return h < 1 ? `${Math.max(1, Math.round(h * 60))}m` : `${Math.round(h)}h`;
+};
 
-export const PatronagePanel: React.FC<{ c: Companion; game: GameState; onFund: (id: string) => void }> = ({ c, game, onFund }) => {
+export const PatronagePanel: React.FC<{
+  c: Companion;
+  game: GameState;
+  onFund: (id: string, answer?: TroubleChoice) => void;
+}> = ({ c, game, onFund }) => {
   const [scene, setScene] = useState<number | null>(null);
+  const [troubleOpenView, setTroubleOpenView] = useState(false);
   const sleek = useSleek();
   const v = ventureFor(c.id);
   if (!v) return null;
   const tier = patronageTier(game, c.id);
   const cost = nextPatronageCost(game, c.id);
   const eligible = canSponsor(c);
+  const vs = game.ventures?.[c.id];
+  const trouble = vs?.trouble;
+  const story = ventureStory(c.id);
+  const answer = troubleAnswer(game, c.id);
+  const blocked = troubleBlocks(game, c.id);
+  const isOpen = troubleOpen(game, c.id);
+  const art = ventureArt(c.id, "mid");
+  const next = nextDeliveryAt(game, c.id);
+  const waiting = waitingDeliveries(game, c.id);
   const fund = () => {
     setScene(tier);
     onFund(c.id);
   };
   return (
-    <Panel>
+    <Panel id="venture-panel" className="scroll-mt-20">
       <ScrollHeader title={`${c.gender === "male" ? "His" : "Her"} venture`} meta={`${tier}/3 funded`} />
+      {art && (
+        <div className="-mx-4 -mt-1 mb-3 aspect-[16/9] overflow-hidden">
+          <DaoImg src={art} alt={v.name} className="h-full w-full object-cover" />
+        </div>
+      )}
       <div className="font-heading text-[16px] leading-snug text-ink">{v.name}</div>
       {sleek ? (
         <TapClamp lines={2} className="mt-1">
@@ -35,12 +72,12 @@ export const PatronagePanel: React.FC<{ c: Companion; game: GameState; onFund: (
       ) : (
         <Prose text={v.pitch} className="mt-1" />
       )}
-      <ol className="mt-2.5 space-y-1.5">
+      <ol className="mt-3 space-y-1.5">
         {v.tiers.map((t, i) => {
           const done = i < tier;
-          const next = i === tier;
+          const nextTier = i === tier;
           return (
-            <li key={t.title} className={cx("flex items-start gap-2 text-[12px] leading-snug", !done && !next && "opacity-60")}>
+            <li key={t.title} className={cx("flex items-start gap-2 text-[12px] leading-snug", !done && !nextTier && "opacity-60")}>
               <span
                 className={cx(
                   "mt-px grid h-5 w-5 shrink-0 place-items-center rounded-full text-[10.5px] font-bold",
@@ -56,15 +93,55 @@ export const PatronagePanel: React.FC<{ c: Companion; game: GameState; onFund: (
                   onClick={() => setScene(i)}
                   className={cx("text-left font-semibold text-ink", done && "underline decoration-gold/50 underline-offset-2")}
                 >
-                  {t.title}
+                  {i === 2 ? `${t.title} · grand opening` : t.title}
                 </button>
-                <span className="block text-[11.5px] text-jade">{t.effectText}</span>
+                <span className="block text-[11.5px] text-jade">
+                  {t.effectText}
+                  {i === 2 && ` · ${v.special.name}: ${v.special.effectText}`}
+                </span>
               </span>
-              <span className="shrink-0 tabular-nums text-[11px] text-ink-3">{fmt(PATRONAGE_RULES.costs[i])}◆</span>
+              <span className="shrink-0 tabular-nums text-[11px] text-ink-3">{fmtStones(PATRONAGE_RULES.costs[i])}◆</span>
             </li>
           );
         })}
       </ol>
+
+      {/* The story between the tiers: on its way, waiting for your answer, or how you answered. */}
+      {story && trouble && (
+        <div className={cx("mt-3 rounded-lg p-2.5 text-[12px] leading-snug", isOpen ? "bg-vermilion/10" : "bg-paper-4")}>
+          {answer ? (
+            <button type="button" onClick={() => setTroubleOpenView(true)} className="w-full text-left">
+              <span className="font-semibold text-ink">{answer.memory}</span>
+              <span className="block text-[11.5px] text-jade">{troubleExtraText(answer.kind, c.gender === "male")}</span>
+            </button>
+          ) : isOpen ? (
+            <div className="flex items-center gap-2">
+              <span className="min-w-0 flex-1">
+                <span className="block font-semibold text-vermilion">{story.trouble.title}</span>
+                <span className="block text-[11.5px] text-ink-3">{story.trouble.rival}</span>
+              </span>
+              <Button variant="primary" size="sm" onClick={() => setTroubleOpenView(true)}>
+                Face it
+              </Button>
+            </div>
+          ) : (
+            <span className="text-ink-3">Settling in · {inHours(trouble.dueAt)}</span>
+          )}
+        </div>
+      )}
+
+      {/* What it sends back. */}
+      {tier > 0 && (
+        <p className="mt-3 text-[11.5px] leading-snug text-ink-3">
+          <span className="font-semibold text-ink-2">Sends</span> {deliveryLine(v, tier, answer?.kind === "pay")}
+          {" · "}
+          {waiting >= PATRONAGE_RULES.maxWaiting
+            ? "storeroom full · collect in Messages"
+            : `every ${PATRONAGE_RULES.returnEveryHours}h${next ? ` · next ${inHours(next)}` : ""}${waiting ? ` · ${waiting} waiting` : ""}`}
+        </p>
+      )}
+      {tier === 0 && <p className="mt-3 text-[11.5px] text-ink-3">Once funded: {deliveryLine(v, 1)} every {PATRONAGE_RULES.returnEveryHours}h</p>}
+
       {cost !== null && (
         <>
           <Button
@@ -72,10 +149,10 @@ export const PatronagePanel: React.FC<{ c: Companion; game: GameState; onFund: (
             block
             fx={sleek ? undefined : "shimmer"}
             className={cx("mt-3", sleek && "!text-gold")}
-            disabled={!eligible || game.stones < cost}
+            disabled={!eligible || game.stones < cost || blocked}
             onClick={fund}
           >
-            Fund {v.tiers[tier].title} · {fmt(cost)}◆
+            Fund {v.tiers[tier].title} · {fmtStones(cost)}◆
           </Button>
           {!eligible && (
             <p className="mt-1.5 text-[11.5px] text-ink-3">
@@ -84,13 +161,9 @@ export const PatronagePanel: React.FC<{ c: Companion; game: GameState; onFund: (
           )}
         </>
       )}
-      {/* Each funded tier plays as a full-screen scene (a story moment, like her tale and dream). */}
-      {scene !== null && (
-        <WeddingFrame c={c} stage="proposal" art={c.portraitUrl} glyph="業" title={v.tiers[scene].title} onClose={() => setScene(null)}>
-          <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.1em] text-gold">{v.name}</p>
-          <Prose text={v.tiers[scene].scene} />
-          <p className="mt-3 text-[12px] font-semibold text-jade">{v.tiers[scene].effectText} · this life</p>
-        </WeddingFrame>
+      {scene !== null && <TierScene c={c} game={game} tier={scene} onClose={() => setScene(null)} />}
+      {troubleOpenView && (
+        <TroubleScene c={c} game={game} onAnswer={(id, k) => onFund(id, k)} onClose={() => setTroubleOpenView(false)} />
       )}
     </Panel>
   );

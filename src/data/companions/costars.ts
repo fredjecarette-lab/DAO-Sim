@@ -33,6 +33,25 @@ export function namedCompanions(key: string, text: string, companions: Companion
   return selfIds.length ? hit.filter((id) => !selfIds.includes(id)) : hit;
 }
 
+/** The companions this text brings in who haven't joined yet (see missingCostars). */
+export function absentCostars(
+  key: string,
+  text: string,
+  companions: Companion[],
+  selfIds: string[] = [],
+  chats?: Record<string, unknown[] | undefined>
+): string[] {
+  const ids = namedCompanions(key, text, companions, selfIds);
+  if (ids.length === 0) return ids;
+  const byId = new Map(companions.map((c) => [c.id, c]));
+  return ids.filter((id) => {
+    const c = byId.get(id);
+    if (!c || c.recruited) return false;
+    if (c.staysInDomain) return chats ? (chats[id]?.length ?? 0) === 0 : false;
+    return true;
+  });
+}
+
 /** True if the text brings in a sect companion who hasn't joined yet. */
 export function missingCostars(
   key: string,

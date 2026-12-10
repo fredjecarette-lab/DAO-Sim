@@ -58,15 +58,6 @@ const STATION_INFO: Partial<Record<JobStation, string>> = {
   scribe: "Combat talismans: mid-battle · utility talismans and manuals: used here",
 };
 
-/** An idle station's line, under its resting scene. */
-const IDLE_LINE: Partial<Record<JobStation, string>> = {
-  alchemy: "The cauldron is cool · choose a pill below",
-  forge: "The anvil is cold · choose a blueprint below",
-  scribe: "The desk is clear · choose a talisman below",
-  cooking: "The stove is banked · choose a dish below",
-  tempering: "The chamber is quiet · choose a session below",
-};
-
 /** What each station's hands are called in its status ("Cauldron · idle · 0/5"). */
 const STATION_NOUN: Partial<Record<JobStation, string>> = {
   alchemy: "Cauldron",
@@ -92,8 +83,9 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
   const commissions = getActiveBondCommissions(game, props.playerPower);
   const commissionsFor = (cat: string) => commissions.filter((c) => c.category === cat);
 
-  // The running job and its scene. A station with a scene keeps it while idle, at rest, laid out like a running
-  // job (playtest: the panel vanished when a craft finished and the page jumped); others show only a status.
+  // The running job and its scene. A station with a scene keeps it while idle, at rest (playtest: the panel vanished
+  // when a craft finished and the page jumped); others show only a status. Idle or queued, the list's header line
+  // says so ("Cauldron · idle · 0/3"), so the card does not repeat it (owner, Dec 2026: each fact once).
   const hasScene = SCENE_STATIONS.includes(station);
   const jobCard = jobs[0] || hasScene ? (
     <div data-work-top="">
@@ -102,8 +94,9 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
         job={jobs[0] ?? null}
         queued={jobs.slice(1)}
         capacity={capacity}
-        idleHint={jobs[0] ? "" : IDLE_LINE[station] ?? "Waiting for an order"}
+        idleHint=""
         keepWhenIdle={hasScene}
+        statusShown
         onFocus={onFocusJob}
         onCancel={actions.cancelJob}
         scene={hasScene ? <CraftStage game={game} job={jobs[0] ?? null} station={station} heroPortrait={props.heroPortrait} /> : undefined}
@@ -148,7 +141,6 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
           herbs={game.herbs}
           resources={game.resources}
           alchemyLevel={game.buildings.alchemy_hall ?? 0}
-          tutorialActive={game.tutorial?.status === "active"}
           skillLevel={skillLevel(game, "alchemy")}
           busy={busy}
           commissions={commissionsFor("alchemy")}
@@ -325,7 +317,7 @@ const CookingList: React.FC<{
           }
           action={
             unlocked ? (
-              <Button variant="ghost" size="sm" className={cx("shrink-0", ok && "!text-vermilion")} disabled={!ok} onClick={() => onCook(d.id)} data-tutorial={`cook-${d.id}`}>
+              <Button variant="ghost" size="sm" className={cx("shrink-0", ok && "!text-vermilion")} disabled={!ok} onClick={() => onCook(d.id)}>
                 {busy ? "Full" : "Cook"}
               </Button>
             ) : undefined
@@ -362,7 +354,7 @@ const CookingList: React.FC<{
             </Button>
           )}
           {unlocked ? (
-            <Button variant={ok ? "primary" : "ghost"} size="sm" disabled={!ok} onClick={() => onCook(d.id)} data-tutorial={`cook-${d.id}`}>
+            <Button variant={ok ? "primary" : "ghost"} size="sm" disabled={!ok} onClick={() => onCook(d.id)}>
               {busy ? "Queue full" : "Cook"}
             </Button>
           ) : (

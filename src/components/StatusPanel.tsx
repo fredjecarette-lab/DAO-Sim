@@ -82,7 +82,7 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({
 
   if (compact) {
     return (
-      <section data-tutorial="status-bar" className="dao-scroll-panel rounded-xl px-4 py-3.5 sm:px-5 sm:py-4">
+      <section className="dao-scroll-panel rounded-xl px-4 py-3.5 sm:px-5 sm:py-4">
         <div className="flex items-center gap-3.5">
           <button
             type="button"

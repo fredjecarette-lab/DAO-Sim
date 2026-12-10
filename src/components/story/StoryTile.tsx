@@ -14,8 +14,7 @@ export const StoryTile: React.FC<{
   playerPower: number;
   onOpen: () => void;
   className?: string;
-  "data-tutorial"?: string;
-}> = ({ game, playerPower, onOpen, className, ...rest }) => {
+}> = ({ game, playerPower, onOpen, className }) => {
   const nav = useGameNav();
   const story = currentStory(game, playerPower);
   const ready = Boolean(story?.progress.met);
@@ -48,7 +47,6 @@ export const StoryTile: React.FC<{
         e.preventDefault();
         onOpen();
       }}
-      data-tutorial={rest["data-tutorial"]}
       aria-label={story ? `The Chronicle, ${chapterName(story.chapter)}: ${story.beat.title}${ready ? ", the story continues" : ""}` : "The Chronicle"}
       className={cx(
         "pressable story-tile anim-unroll relative flex min-h-[64px] w-full items-center gap-3 rounded-lg border px-3 py-2.5 text-left",

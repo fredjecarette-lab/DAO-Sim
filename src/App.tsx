@@ -17,6 +17,7 @@ import { getBuildingStageArt } from "./data/buildingIllustrations";
 import { worldScreenArt } from "./components/world/art";
 import { admitStoryCompanions, buildLocalGatheringTurn } from "./data/companionsRoster";
 import { MAIN_STORY_CHAPTERS, evaluateStoryObjective, getCompanionBondQuest, pickEligibleDispatch, laterText } from "./data/storyQuests";
+import { taleRestLeft } from "./game/taleRest";
 import {
   SCENE_BACKDROPS,
   MILESTONE_SCENE_CGS,
@@ -45,7 +46,12 @@ import { pickFresh, remember } from "./game/freshPick";
 import { queueReactions, shareCloseness, spendTime } from "./game/livingTogether";
 import { SOCIAL_PACING, canAutoWhisper, canMessage, canRumor, countSocial, talkedRecently } from "./game/socialClock";
 import { encounterFits, getArrivalScene, nextAuthoredTalk } from "./data/guidedDialogue";
-import { fundVenture } from "./game/patronage";
+import { answerTrouble, fundVenture, markTroubleSeen, troubleToAnnounce } from "./game/patronage";
+import { collectParcel, stepVentures } from "./game/ventureReturns";
+import { combatLevel } from "./game/martialEngine";
+import { TroubleCard, TroubleScene } from "./components/companions/VentureScenes";
+import { VenturesLedger } from "./components/companions/VenturesLedger";
+import { StonesSheet } from "./components/shell/StonesSheet";
 import { SamsaraModal } from "./components/SamsaraModal";
 import { RewardFlyOverlay, msSinceTap, setLootCountResolver } from "./components/RewardFlyOverlay";
 import { heldCountByName } from "./game/heldCount";
@@ -57,8 +63,6 @@ import { FullscreenDialogueModal } from "./components/FullscreenDialogueModal";
 import { PivotalSceneModal } from "./components/PivotalSceneModal";
 import { GameplayGuideModal } from "./components/GameplayGuideModal";
 import { StoryDispatchModal } from "./components/StoryDispatchModal";
-import { GuidedTourCard } from "./components/GuidedTourCard";
-import { TutorialOverlay, startTutorialReplay } from "./components/TutorialOverlay";
 import { CharacterView, CharacterSubView, normalizeCharacterSubView } from "./components/CharacterView";
 import { TopBar, type ActiveGatherInfo } from "./components/shell/TopBar";
 import type { LifeSkillsViewProps } from "./components/skills/LifeSkillsView";
@@ -196,6 +200,8 @@ function catchUpTimeAway(
   // idle Qi, seclusion, acupoints, toxicity and layer-ups for the time away.
   next = stepGatheringAndStewards(next, cappedSec * 1000, false);
   next = stepCultivation(next, cappedSec * 1000, now);
+  // Court patronage: troubles that came and deliveries made while away (wall clock, not capped).
+  next = stepVentures(next, now);
   let combatSummary: string | undefined;
   if (next.activeCombat?.outcome === "ongoing" && next.activeCombat.autoBattle !== false) {
     const stepSec = (next.activeCombat.speed ?? 1) === 2 ? 0.5 : 0.95;
@@ -313,14 +319,13 @@ export default function App() {
     // Behind the start-up screen, open the Sect and World screens once and wait until their pictures
     // are decoded: the first time a screen is built and its big paintings drawn costs a phone a moment
     // (playtest: "the first time you open world map and sect map it still loads in a split second").
-    // Done here, every later opening is as quick as a second one. Skipped during the tutorial.
+    // Done here, every later opening is as quick as a second one.
     const nextFrame = () => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
     const sleep = (ms: number) => new Promise<void>((r) => timers.push(window.setTimeout(r, ms)));
     // Set when the warm-up runs out of time: it must stop switching screens before the start-up screen
     // fades (playtest: on a slower phone it was still flipping to the World map as the game appeared).
     let stopWarm = false;
     const warmScreens = async () => {
-      if (latestGame.current.tutorial?.status === "active") return;
       for (const tab of ["sect", "expeditions"] as TabId[]) {
         if (cancelled || stopWarm) return;
         setCurrentTab(tab);
@@ -558,11 +563,10 @@ export default function App() {
   useLayoutEffect(() => {
     if (prevMainTabRef.current === currentTab) return;
     prevMainTabRef.current = currentTab;
-    if (game.tutorial?.status === "active") return;
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
-  }, [currentTab, game.tutorial?.status]);
+  }, [currentTab]);
   const [cultivateSubView, setCultivateSubView] =
     useState<CultivateSubView>("abode");
   const [sectSubView, setSectSubView] = useState<SectSubView>("city");
@@ -575,6 +579,10 @@ export default function App() {
   const [journalOpen, setJournalOpen] = useState(false);
   const [journalTab, setJournalTab] = useState<JournalTab>("path");
   const [menuOpen, setMenuOpen] = useState(false);
+  // Court patronage: the ventures ledger, the Spirit Stones sheet and a trouble opened from its card.
+  const [venturesOpen, setVenturesOpen] = useState(false);
+  const [stonesOpen, setStonesOpen] = useState(false);
+  const [troubleSceneId, setTroubleSceneId] = useState<string | null>(null);
   const [breakthroughOpen, setBreakthroughOpen] = useState(false);
   const [minigame, setMinigame] = useState<{
     id: MinigameId;
@@ -640,11 +648,11 @@ export default function App() {
   useEffect(() => {
     const prevIdx = lastChapterIdx.current;
     lastChapterIdx.current = game.storyChapterIndex;
-    if (game.storyChapterIndex > prevIdx && MAIN_STORY_CHAPTERS[game.storyChapterIndex] && game.tutorial?.status !== "active") {
+    if (game.storyChapterIndex > prevIdx && MAIN_STORY_CHAPTERS[game.storyChapterIndex]) {
       setStoryOpen(false);
       setChapterCardIdx(game.storyChapterIndex);
     }
-  }, [game.storyChapterIndex, game.tutorial?.status]);
+  }, [game.storyChapterIndex]);
   // Phase 8: one-time spirit root awakening (new characters after the prologue; old saves on load).
   const [rootOpen, setRootOpen] = useState(false);
   const rootPromptShown = useRef(false);
@@ -785,7 +793,7 @@ export default function App() {
   // scene that introduces her has been read, never on the visitor timer (playtest). data/companionsRoster.ts.
   useEffect(() => {
     setGame((prev) => {
-      if (!prev.protagonist.customized || prev.tutorial?.status === "active") return prev;
+      if (!prev.protagonist.customized) return prev;
       const next = admitStoryCompanions(prev);
       if (next === prev) return prev;
       const come = prev.companions.filter((c) => next.gateArrivals?.[c.id] != null && prev.gateArrivals?.[c.id] == null);
@@ -818,13 +826,15 @@ export default function App() {
           lastTickAt: tickNow,
         };
         // Life skills, then Phase 8 cultivation (idle Qi, layer-ups, seclusion, acupoints, toxicity).
-        return stepTravel(
+        const ticked = stepTravel(
           completeFinishedJobs(
             stepGateVisitors(stepCultivation(stepGatheringAndStewards(baseTick, 1000, runSteward), 1000, tickNow), tickNow),
             tickNow
           ),
           tickNow
         );
+        // Court patronage (deliveries and troubles run on the wall clock): every ten seconds is plenty.
+        return runSteward ? stepVentures(ticked, tickNow) : ticked;
       });
     }, 1000);
     return () => window.clearInterval(id);
@@ -1000,7 +1010,6 @@ export default function App() {
     if (!evaluateStoryObjective(bt, game, economy.playerPower).met) return;
     storyReadyNotified.current = bt.id;
     setPref("storyFlashFor", bt.id);
-    if (game.tutorial?.status === "active") return;
     sound.message();
     setStoryFlash({
       title: bt.title,
@@ -1022,7 +1031,6 @@ export default function App() {
     game.qi,
     game.cultivation,
     game.storyFlags,
-    game.tutorial?.status,
     economy.playerPower,
   ]);
 
@@ -1113,29 +1121,19 @@ export default function App() {
     setJournalOpen(false);
     setMenuOpen(false);
     // The bottom bar opens an area's main page (the sect map, the world map, the roster…), not the
-    // last page visited inside it (playtest, Nov 2026). The guided tour routes on its own.
-    if (game.tutorial?.status !== "active") {
-      if (tab === "cultivate") setCultivateSubView("abode");
-      if (tab === "sect") setSectSubView("city");
-      if (tab === "expeditions") setExpSubView("world");
-      if (tab === "companions") {
-        setCompSubTab("roster");
-        setCompanionPageId(null);
-      }
-      if (tab === "character") {
-        setCharacterSubView("hero");
-        setLifeSkillOpen(null);
-      }
+    // last page visited inside it (playtest, Nov 2026).
+    if (tab === "cultivate") setCultivateSubView("abode");
+    if (tab === "sect") setSectSubView("city");
+    if (tab === "expeditions") setExpSubView("world");
+    if (tab === "companions") {
+      setCompSubTab("roster");
+      setCompanionPageId(null);
+    }
+    if (tab === "character") {
+      setCharacterSubView("hero");
+      setLifeSkillOpen(null);
     }
     setCurrentTab(tab);
-  };
-
-  const handleReplayTutorial = () => {
-    setGuideOpen(false);
-    setSettingsOpen(false);
-    setMenuOpen(false);
-    setJournalOpen(false);
-    setGame((prev) => startTutorialReplay(prev));
   };
 
   const arrivedVisitorsCount = useMemo(
@@ -3425,6 +3423,8 @@ export default function App() {
     if (stage >= totalStages) return;
     const step = questDef.steps[stage];
     if (!step) return;
+    // A rest between chapters (game/taleRest.ts).
+    if (taleRestLeft(game, companionId) > 0) return;
 
     const forgedCount = Math.max(
       game.counters?.forged ?? 0,
@@ -3527,6 +3527,7 @@ export default function App() {
           ...prev.companionQuests,
           [companionId]: nextStage,
         },
+        taleFinishedAt: { ...(prev.taleFinishedAt ?? {}), [companionId]: Date.now() },
         companions: prev.companions.map((c) => {
           if (c.id !== companionId) return c;
           const next: Companion = {
@@ -3627,19 +3628,6 @@ export default function App() {
   const unreadCompCount = game.unreadCompanionIds?.length ?? 0;
   const journalCounts = getJournalCounts(game);
 
-  // The next-step slip appears once the starter path is behind the player.
-  const compassVisible = (Boolean(game.tourDismissed) ||
-              (game.realmIndex >= 1 &&
-                ((game.buildings.grand_gate ?? 0) >= 1 ||
-                  Object.values(game.buildings).reduce((a, b) => a + b, 0) >= 3 ||
-                  Boolean(game.activeTask)) &&
-                ((game.counters?.brewed ?? 0) >= 1 ||
-                  (game.counters?.forged ?? 0) >= 1 ||
-                  game.inventoryGear.length >= 1) &&
-                game.companions.some((c) => c.recruited) &&
-                ((game.counters?.groves ?? 0) >= 1 ||
-                  (game.martial?.totals?.kills ?? 0) >= 1 ||
-                  game.conqueredRealms.length >= 1)));
 
   // First-time feature cards: one at a time, only when nothing else is open.
   const [discovery, setDiscovery] = useState<Discovery | null>(null);
@@ -3647,7 +3635,6 @@ export default function App() {
   latestGame.current = game;
   // Skill shortcuts from Cultivate, Sect halls and elsewhere open the skill page right where you
   // are (a sheet) instead of jumping to Character › Life, which stays the overview ledger.
-  // During the tutorial they keep navigating, since its spotlights live on the Life pages.
   const [skillSheet, setSkillSheet] = useState<IdleSkillId | null>(null);
   // A visitor being met at the Grand Gate (the gate meeting pop-up).
   const [gateGreetId, setGateGreetId] = useState<string | null>(null);
@@ -3658,12 +3645,11 @@ export default function App() {
   const gateGreetCompanion = gateGreetId ? game.companions.find((c) => c.id === gateGreetId && !c.recruited) ?? null : null;
   /**
    * Open a companion from anywhere. A visitor still waiting at the gate is always met in the gate
-   * pop-up (portrait, arrival, her gate steps); everyone else opens on her page. During the
-   * tutorial visitors keep the profile page, where its spotlight points at the steps.
+   * pop-up (portrait, arrival, her gate steps); everyone else opens on her page.
    */
   const openCompanion = (cid: string) => {
     const v = game.companions.find((c) => c.id === cid);
-    if (v && !v.recruited && !v.staysInDomain && game.tutorial?.status !== "active") {
+    if (v && !v.recruited && !v.staysInDomain) {
       setJournalOpen(false);
       setGateGreetId(cid);
       return;
@@ -3675,8 +3661,7 @@ export default function App() {
   };
   jumpRef.current = handleActionJump;
   const openSkillInPlace = (skill: IdleSkillId) => {
-    if (game.tutorial?.status === "active") handleActionJump("character", `life:${skill}`);
-    else setSkillSheet(skill);
+    setSkillSheet(skill);
   };
 
   // While a breakthrough or a minigame covers the whole screen, the page beneath stops drawing and its loops pause
@@ -3699,7 +3684,7 @@ export default function App() {
     journalOpen || menuOpen || breakthroughOpen || Boolean(minigame) || settingsOpen || samsaraOpen || creatorOpen ||
     guideOpen || Boolean(pivotalScene) || rootOpen || Boolean(activeChatId) || Boolean(activeDispatch) ||
     Boolean(lifeSkillOpen) || Boolean(skillSheet) || Boolean(gateGreetId) || Boolean(freeTalkId) ||
-    storyOpen || chronicleOpen || chapterCardIdx !== null;
+    storyOpen || chronicleOpen || chapterCardIdx !== null || venturesOpen || stonesOpen || Boolean(troubleSceneId);
   // The breakthrough word pops up by itself once (after the breakthrough screen closes).
   // It no longer pops up by itself (playtest: too many pop-ups): it waits in Journal › Messages.
   const wordAuto = false;
@@ -3715,8 +3700,7 @@ export default function App() {
   const momentBlocked =
     journalOpen || menuOpen || breakthroughOpen || Boolean(minigame) || settingsOpen || samsaraOpen || creatorOpen ||
     guideOpen || Boolean(pivotalScene) || rootOpen || Boolean(activeChatId) || Boolean(activeDispatch) || Boolean(gateGreetId) ||
-    Boolean(freeTalkId) || storyOpen || chronicleOpen || chapterCardIdx !== null || Boolean(discovery) || wordShown ||
-    game.tutorial?.status === "active";
+    Boolean(freeTalkId) || storyOpen || chronicleOpen || chapterCardIdx !== null || Boolean(discovery) || wordShown;
   // Moments that come by themselves (a hall memory, a gathering moment, a scene at work) take their turn like the
   // other cards, so hall memories don't chain one straight after another; the ones you just caused open at once.
   const pm = game.pendingMoment;
@@ -3814,6 +3798,21 @@ export default function App() {
     if (go) openCompanionChat(v.companionId);
   };
   const visitComp = game.pendingVisit ? game.companions.find((c) => c.id === game.pendingVisit!.companionId) ?? null : null;
+  // Court patronage: trouble at a venture announces itself once with a small card, taking its turn like the others.
+  const troubleAnnounce = troubleToAnnounce(game);
+  const troubleKey =
+    troubleAnnounce && !somethingOpen && !discovery && !wordShown && !momentOpen && !game.pendingVisit && !troubleSceneId && !venturesOpen
+      ? troubleAnnounce
+      : null;
+  const troubleTurn = useCardTurn(troubleKey);
+  const troubleCardComp = troubleKey && troubleTurn ? game.companions.find((c) => c.id === troubleKey) ?? null : null;
+  const troubleSceneComp = troubleSceneId ? game.companions.find((c) => c.id === troubleSceneId) ?? null : null;
+  /** From the ledger: her page, scrolled to her venture. */
+  const goToVenture = (cid: string) => {
+    setVenturesOpen(false);
+    openCompanion(cid);
+    window.setTimeout(() => document.getElementById("venture-panel")?.scrollIntoView({ behavior: "smooth", block: "start" }), 450);
+  };
   const visitTalkReady = Boolean(visitComp && nextAuthoredTalk(visitComp, game) && !talkedRecently(game, visitComp.id));
 
   const activeDialogueCompanion =
@@ -3927,7 +3926,7 @@ export default function App() {
     </>
   );
 
-  // Top of Cultivate: away report, old-save starter path, then the single next-step slip.
+  // Top of Cultivate: away report, then the single next-step slip.
   // The away report: on whichever screen the player returns to (it used to show on Cultivate only).
   const awayCard = offlineGainNotice ? (
     <AwaySummaryCard
@@ -3948,27 +3947,18 @@ export default function App() {
     <>
       {/* The away report belongs to the Abode only (not Path, Meridians or Walk). */}
       {cultivateSubView === "abode" && awayCard}
-      {game.tutorial.fromOldSave && game.tutorial.status !== "active" && (
-        <GuidedTourCard
-          game={game}
-          onJump={handleActionJump}
-          onDismiss={() => setGame((prev) => ({ ...prev, tourDismissed: true }))}
-        />
-      )}
-      {compassVisible && game.tutorial.status !== "active" && (
-        <NextStepSlip
-          game={game}
-          // The Abode shows these itself (the hero breakthrough button, the mandate slip, the Chronicle tile
-          // with the story's goal: playtest, two windows for going on with the story).
-          skip={cultivateSubView === "abode" ? ["breakthrough", "mandates", "story_ready", "story"] : undefined}
-          onJump={handleActionJump}
-          onBreakthrough={handleBreakthrough}
-          onOpenLatestDispatch={openLatestDispatch}
-          onOpenSettings={() => setSettingsOpen(true)}
-          onOpenEpilogue={openEpilogue}
-          onOpenStory={() => setStoryOpen(true)}
-        />
-      )}
+      <NextStepSlip
+        game={game}
+        // The Abode shows these itself (the hero breakthrough button, the mandate slip, the Chronicle tile
+        // with the story's goal: playtest, two windows for going on with the story).
+        skip={cultivateSubView === "abode" ? ["breakthrough", "mandates", "story_ready", "story"] : undefined}
+        onJump={handleActionJump}
+        onBreakthrough={handleBreakthrough}
+        onOpenLatestDispatch={openLatestDispatch}
+        onOpenSettings={() => setSettingsOpen(true)}
+        onOpenEpilogue={openEpilogue}
+        onOpenStory={() => setStoryOpen(true)}
+      />
       <DiscoveryCard discovery={discovery} onClose={closeDiscovery} onGo={followDiscovery} />
       <MomentDialog game={game} open={momentOpen} onClose={closeMoment} />
       {/* The Abode shows the seclusion itself, and the story tile glows when the story can go on. */}
@@ -3982,9 +3972,8 @@ export default function App() {
   const [masteryNews, closeMasteryNews] = useMasteryCard(levelUpNews);
   const [outfitFind, closeOutfitFind] = useOutfitFind(game);
   // Cards that open by themselves take turns, with a breath between them (useCardTurn).
-  const tutorialOn = game.tutorial?.status === "active";
-  const masteryTurn = useCardTurn(!tutorialOn && masteryNews ? masteryNews.key : null);
-  const outfitTurn = useCardTurn(!tutorialOn && !masteryNews && outfitFind ? `${outfitFind.skill}:${outfitFind.piece}` : null);
+  const masteryTurn = useCardTurn(masteryNews ? masteryNews.key : null);
+  const outfitTurn = useCardTurn(!masteryNews && outfitFind ? `${outfitFind.skill}:${outfitFind.piece}` : null);
   const wardrobeNews = useWardrobeAnnouncement(game, setGame, boot.phase === "done");
   // Looks already earned when the game opens are announced quietly (the log and the Wardrobe badge): the
   // banner covered the top bar for seconds after every launch. Only vestments that arrive in play get it.
@@ -4069,10 +4058,11 @@ export default function App() {
         onOpenCharacter={() => handleActionJump("character", "hero")}
         onOpenJournal={() => handleActionJump("journal", journalTabFor(journalCounts))}
         onOpenMenu={() => setMenuOpen(true)}
+        onOpenStones={() => setStonesOpen(true)}
         activeGather={activeGatherInfo}
-        levelUp={game.tutorial?.status !== "active" && game.protagonist.customized ? levelUpNews : null}
+        levelUp={game.protagonist.customized ? levelUpNews : null}
         onOpenLevelUp={(skill) => openSkillInPlace(skill)}
-        wardrobeNews={game.tutorial?.status !== "active" ? shownWardrobeNews : null}
+        wardrobeNews={shownWardrobeNews}
         onOpenWardrobe={() => {
           setCreatorTab("wardrobe");
           setCreatorOpen(true);
@@ -4410,7 +4400,10 @@ export default function App() {
             onEquipCompanionGear={handleEquipCompanion}
             onAutoEquipCompanion={handleAutoEquipCompanion}
             onMendBond={(id, i) => setGame((prev) => mendBond(prev, id, i))}
-            onFundVenture={(id) => setGame((prev) => fundVenture(prev, id))}
+            onFundVenture={(id, answer) =>
+              setGame((prev) => (answer ? answerTrouble(prev, id, answer, combatLevel(prev)) : fundVenture(prev, id)))
+            }
+            onOpenVentures={() => setVenturesOpen(true)}
             onSpendTime={(id, activity, i) => setGame((prev) => spendTime(prev, id, activity, i))}
             onCloseness={(id, kind, i) => setGame((prev) => shareCloseness(prev, id, kind, i))}
             openCompanionId={companionPageId}
@@ -4476,6 +4469,7 @@ export default function App() {
         onJump={handleActionJump}
         onMarkMessagesRead={() => setGame((prev) => markInboxRead(pruneInbox(prev)))}
         onClearReadMessages={() => setGame((prev) => clearInboxHints(prev))}
+        onCollectParcel={(id) => setGame((prev) => collectParcel(prev, id))}
       />
 
       <MenuSheet
@@ -4491,7 +4485,6 @@ export default function App() {
           setMenuOpen(false);
           setSettingsOpen(true);
         }}
-        onReplayTutorial={handleReplayTutorial}
         onOpenWardrobe={() => {
           setMenuOpen(false);
           setCreatorTab("wardrobe");
@@ -4502,7 +4495,36 @@ export default function App() {
           setSamsaraOpen(true);
         }}
         onOpenCodex={() => handleActionJump("sect", "compendium")}
+        onOpenVentures={() => {
+          setMenuOpen(false);
+          setVenturesOpen(true);
+        }}
       />
+      <VenturesLedger open={venturesOpen} game={game} onClose={() => setVenturesOpen(false)} onGo={goToVenture} />
+      <StonesSheet
+        open={stonesOpen}
+        game={game}
+        onClose={() => setStonesOpen(false)}
+        onJump={handleActionJump}
+        onOpenVentures={() => setVenturesOpen(true)}
+      />
+      <TroubleCard
+        c={troubleCardComp}
+        onLater={() => troubleKey && setGame((prev) => markTroubleSeen(prev, troubleKey))}
+        onFace={() => {
+          if (!troubleKey) return;
+          setGame((prev) => markTroubleSeen(prev, troubleKey));
+          setTroubleSceneId(troubleKey);
+        }}
+      />
+      {troubleSceneComp && (
+        <TroubleScene
+          c={troubleSceneComp}
+          game={game}
+          onAnswer={(id, k) => setGame((prev) => answerTrouble(prev, id, k, combatLevel(prev)))}
+          onClose={() => setTroubleSceneId(null)}
+        />
+      )}
 
       {activeDialogueCompanion && (
         <FullscreenDialogueModal
@@ -4687,13 +4709,6 @@ export default function App() {
         onRoll={(roots) => setGame((prev) => ({ ...prev, rootRoll: roots }))}
       />
 
-      <TutorialOverlay
-        game={game}
-        setGame={setGame}
-        paused={creatorOpen || rootOpen}
-        onNavigate={handleActionJump}
-      />
-
       <Sheet
         open={Boolean(skillSheet)}
         onClose={() => setSkillSheet(null)}
@@ -4718,7 +4733,7 @@ export default function App() {
         onClose={() => setGateGreetId(null)}
       />
       <VisitCard
-        visit={!somethingOpen && !discovery && !wordShown && game.tutorial?.status !== "active" ? game.pendingVisit ?? null : null}
+        visit={!somethingOpen && !discovery && !wordShown ? game.pendingVisit ?? null : null}
         companion={visitComp}
         talkReady={visitTalkReady}
         onLater={() => answerVisit(false)}
@@ -4748,9 +4763,9 @@ export default function App() {
       />
       <OutfitFindCard game={game} find={outfitTurn ? outfitFind : null} onClose={closeOutfitFind} />
       <GroveRunCard run={groveRunDone} onClose={() => setGroveRunDone(null)} />
-      <TotalLevelCard game={game} setGame={setGame} hold={game.tutorial?.status === "active" || Boolean(masteryNews) || Boolean(outfitFind) || Boolean(game.activeCombat)} />
-      <CollectionLogHost game={game} setGame={setGame} hold={game.tutorial?.status === "active" || Boolean(masteryNews) || Boolean(outfitFind) || Boolean(game.activeCombat)} />
-      <TrailsHost game={game} setGame={setGame} onJump={handleActionJump} hold={game.tutorial?.status === "active" || Boolean(masteryNews) || Boolean(outfitFind) || Boolean(game.activeCombat)} />
+      <TotalLevelCard game={game} setGame={setGame} hold={Boolean(masteryNews) || Boolean(outfitFind) || Boolean(game.activeCombat)} />
+      <CollectionLogHost game={game} setGame={setGame} hold={Boolean(masteryNews) || Boolean(outfitFind) || Boolean(game.activeCombat)} />
+      <TrailsHost game={game} setGame={setGame} onJump={handleActionJump} hold={Boolean(masteryNews) || Boolean(outfitFind) || Boolean(game.activeCombat)} />
       <MasteryCard
         news={masteryTurn ? masteryNews : null}
         onClose={closeMasteryNews}

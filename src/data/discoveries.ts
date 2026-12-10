@@ -121,7 +121,7 @@ export const DISCOVERIES: Discovery[] = [
     tone: "gold",
     title: "Strike it again",
     quote: "“A good blade is forged twice: once by fire, once by patience.”",
-    body: "Gear can be re-forged in the Bag: roll new bonus stats, or raise its rarity a step at a time up to Immortal. It costs Spirit Stones, Refining Essence (from salvaged gear) and that zone's creature material.",
+    body: "Gear can be re-forged in the Bag: roll new bonus stats, or raise its rarity a step at a time up to Immortal. It costs Spirit Stones, Refining Essence (from smelted gear) and that zone's creature material.",
     when: (g) => g.inventoryGear.some((x) => x.rarity !== "Common"),
     cta: { label: "Open the Bag", tab: "character", sub: "bag" },
   },

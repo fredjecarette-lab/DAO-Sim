@@ -158,6 +158,9 @@ interface ExpeditionsViewProps {
   onResolveVictory: (verdict: "help" | "takeover" | "destroy") => void;
   onResolveGroveVictory: () => void;
   onHuntGroveAgain?: (groveId: string) => void;
+  /** Keep hunting turned on or off (off ends the run and shows its tally: App, GroveRunCard). */
+  onGroveRepeatChange?: (on: boolean) => void;
+  groveRunWins?: number;
   onStartMission: (missionId: string) => void;
   onClaimMission: (missionIndex: number) => void;
   onVisitDomain: (companionId: string) => void;
@@ -227,6 +230,8 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
   onResolveVictory,
   onResolveGroveVictory,
   onHuntGroveAgain,
+  onGroveRepeatChange,
+  groveRunWins,
   onStartMission,
   onClaimMission,
   onVisitDomain,
@@ -573,6 +578,8 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                 onResolveVictory={onResolveVictory}
                 onResolveGroveVictory={onResolveGroveVictory}
                 onHuntGroveAgain={onHuntGroveAgain}
+                onRepeatChange={onGroveRepeatChange}
+                runWins={groveRunWins}
               />
             ) : subView === "raids" ? (
               // The campaign party; the Hunt tab has its own companion (one, under your food).

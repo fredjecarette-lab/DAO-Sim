@@ -86,7 +86,7 @@ import {
 import { ZONES } from "../src/data/martial/zones";
 import { startHunt, stepHunt, zoneCreatures } from "../src/game/martialEngine";
 import { stepLifeSkills } from "../src/game/skillsEngine";
-import type { Companion, DialogueTone, GameState } from "../src/types/game";
+import type { Companion, DialogueTone, GameState, GearInstance, GearRarity } from "../src/types/game";
 import { COMPANION_TALKS, REACH_OUTS, loadCompanionTalks } from "../src/data/companions";
 import { buildBlocker, getNextSteps } from "../src/components/shell/nextStep";
 import { campaignStance } from "../src/data/storyQuests";
@@ -106,6 +106,7 @@ import { BUILDINGS } from "../src/data/gameData";
 import { bondGate, bondGateText, flagClosed, getCompanionMilestones, nextAuthoredTalk, openOptions } from "../src/data/guidedDialogue";
 import { namedCompanions } from "../src/data/companions/costars";
 import { reforgeCost, rerollGear, upgradeGear } from "../src/game/reforge";
+import { SMELT_TUNING, canSmelt, fuseAll, fuseGear, fuseGroups, fusePickFor, smeltGear, smeltYield, spareGear, toggleGearLock } from "../src/game/gearSmelt";
 import { PATRONAGE_RULES, fundVenture, patronageEffects } from "../src/game/patronage";
 import { VENTURES } from "../src/data/patronage/ventures";
 import { collectLifeBonuses } from "../src/data/skills/bonuses";
@@ -132,7 +133,7 @@ import { XP_TABLE } from "../src/data/skills/xp";
 import { skillOwnSpeed } from "../src/data/skills/bonuses";
 import { SKILL_DEFS } from "../src/data/skills/skillDefs";
 
-import { createGearInstance, getEffectiveGearStats, RESOURCES as ALL_RESOURCES } from "../src/data/craftingData";
+import { createGearInstance, getEffectiveGearStats, getGearSalvageEssence, RARITY_MULT, RESOURCES as ALL_RESOURCES } from "../src/data/craftingData";
 import { TOOLS as ALL_TOOLS } from "../src/data/skills/tools";
 import { acquisitionsBetween } from "../src/game/acquisitions";
 import { hallBuildFactor, UNMASTERED_BUILD_FACTOR } from "../src/data/timedActions";
@@ -1089,6 +1090,118 @@ test("re-forging raises rarity step by step, costs what it says, and re-rolls bo
   const broke = { ...s, stones: 0 };
   assert.equal(rerollGear(broke, s.inventoryGear[0].uid), broke, "can't re-forge without the stones");
 });
+
+// ----------------------------------------------------------------------------- smelting and fusing
+{
+  const line0 = (slot: string) => GEAR_LINE_RECIPES.find((r) => r.line === 0 && r.slot === slot)!;
+  const piece = (slot: string, rarity: GearRarity, power: number, temperLevel = 0) => {
+    const g = createGearInstance(line0(slot), rarity);
+    return { ...g, temperLevel, stats: { ...g.stats, power } };
+  };
+  const bag = (inventoryGear: GearInstance[]): GameState => ({ ...fresh(), inventoryGear, protagonistGear: {}, companionGear: {} });
+
+  test("smelting never takes a worn or kept piece, and pays essence, creature material and stones", () => {
+    const worn = piece("weapon", "Common", 50);
+    const kept = { ...piece("weapon", "Common", 50), locked: true };
+    const byHer = piece("armor", "Common", 50);
+    const free = piece("weapon", "Spirit", 50, 4);
+    let s = bag([worn, kept, byHer, free]);
+    const cid = s.companions[0].id;
+    s = { ...s, protagonistGear: { weapon: worn.uid }, companionGear: { [cid]: { armor: byHer.uid } } };
+    const y = smeltYield(free);
+    assert.equal(y.essence, getGearSalvageEssence(free));
+    assert.equal(y.material!.amount, SMELT_TUNING.material.Spirit + 1, "a point of material per three temper levels");
+    const mat = y.material!.key;
+    const after = smeltGear(s, [worn.uid, kept.uid, byHer.uid, free.uid]);
+    assert.deepEqual(after.inventoryGear.map((g) => g.uid).sort(), [worn.uid, kept.uid, byHer.uid].sort());
+    assert.equal(after.resources.refining_essence - (s.resources.refining_essence ?? 0), y.essence);
+    assert.equal((after.resources[mat] ?? 0) - (s.resources[mat] ?? 0), y.material!.amount);
+    assert.equal(after.stones - s.stones, y.stones);
+    assert.match(after.log[0], /Smelted/);
+    assert.equal(smeltGear(s, [worn.uid, kept.uid]), s, "nothing to smelt: unchanged");
+  });
+
+  test("smelt spares leaves the best unworn piece of each slot, and never kept, legendary or finer pieces", () => {
+    const best = piece("weapon", "Common", 100);
+    const w2 = piece("weapon", "Common", 50, 1);
+    const w3 = piece("weapon", "Common", 50);
+    const lone = piece("armor", "Common", 40);
+    const kept = { ...piece("weapon", "Common", 30), locked: true };
+    const spirit = piece("weapon", "Spirit", 60);
+    let s = bag([best, w2, w3, lone, kept, spirit]);
+    assert.deepEqual(spareGear(s, "Common").map((g) => g.uid).sort(), [w2.uid, w3.uid].sort());
+    assert.deepEqual(spareGear(s, "Spirit").map((g) => g.uid).sort(), [w2.uid, w3.uid, spirit.uid].sort());
+    // A finer spare in the slot covers it: every plain one may go.
+    const finer = piece("weapon", "Earth", 300);
+    s = bag([best, w2, w3, lone, kept, finer]);
+    assert.deepEqual(spareGear(s, "Common").map((g) => g.uid).sort(), [best.uid, w2.uid, w3.uid].sort());
+    // A worn piece is not your spare.
+    s = { ...bag([best, w2, lone]), protagonistGear: { weapon: best.uid } };
+    assert.deepEqual(spareGear(s, "Common").map((g) => g.uid), []);
+  });
+
+  test("fusing three alike makes the next rarity on the best base with the highest temper", () => {
+    const a = piece("weapon", "Common", 100, 0);
+    const b = piece("weapon", "Common", 80, 5);
+    const c = piece("weapon", "Common", 60, 2);
+    const s = bag([a, b, c, piece("armor", "Common", 40)]);
+    const after = fuseGear(s, [a.uid, b.uid, c.uid]);
+    assert.equal(after.inventoryGear.length, 2);
+    const made = after.inventoryGear.find((g) => g.uid === a.uid)!;
+    assert.equal(made.rarity, "Spirit");
+    assert.equal(made.temperLevel, 5);
+    assert.equal(made.stats.power, Math.round(100 * (RARITY_MULT.Spirit / RARITY_MULT.Common)));
+    assertFinite(made, "fused");
+    assert.equal(fuseGear(s, [a.uid, b.uid]), s, "takes exactly three");
+    const mixed = bag([a, b, piece("weapon", "Spirit", 60)]);
+    assert.equal(fuseGear(mixed, mixed.inventoryGear.map((g) => g.uid)), mixed, "same rarity only");
+    const worn = { ...s, protagonistGear: { weapon: a.uid } };
+    assert.equal(fuseGear(worn, [a.uid, b.uid, c.uid]), worn, "never a worn piece");
+    // Three Heaven pieces make an Immortal masterwork, announced.
+    const h = [0, 1, 2].map(() => piece("weapon", "Heaven", 200));
+    const top = fuseGear(bag(h), h.map((g) => g.uid));
+    assert.equal(top.inventoryGear[0].rarity, "Immortal");
+    assert.equal(top.pendingMoment?.kind, "masterwork");
+    // fusePickFor keeps your better spares: the piece itself plus the two plainest.
+    const five = [100, 90, 80, 70, 60].map((p) => piece("weapon", "Common", p));
+    assert.deepEqual(fusePickFor(bag(five), five[0].uid), [five[0].uid, five[3].uid, five[4].uid]);
+  });
+
+  test("fuse groups count only free pieces, and fuse all goes one pass", () => {
+    const x = [0, 1, 2, 3, 4].map(() => piece("weapon", "Common", 50));
+    const y = [0, 1].map(() => piece("armor", "Common", 50));
+    const xs = [piece("weapon", "Spirit", 70), piece("weapon", "Spirit", 70), { ...piece("weapon", "Spirit", 70), locked: true }];
+    const s = bag([...x, ...y, ...xs]);
+    const groups = fuseGroups(s);
+    assert.equal(groups.length, 1);
+    assert.equal(groups[0].count, 5);
+    assert.equal(groups[0].rarity, "Common");
+    const after = fuseAll(s);
+    assert.match(after.log[0], /Fused 3 pieces into 1: 1 Spirit/);
+    assert.equal(after.inventoryGear.length, s.inventoryGear.length - 2);
+    const next = fuseGroups(after);
+    assert.equal(next.length, 1, "the new Spirit piece makes three free Spirit pieces, for the next call");
+    assert.equal(next[0].rarity, "Spirit");
+    const two = bag(y);
+    assert.equal(fuseAll(two), two, "nothing to fuse: unchanged");
+  });
+
+  test("keeping a piece is optional on old saves and toggles on and off", () => {
+    const g = piece("weapon", "Common", 50);
+    const old = JSON.parse(JSON.stringify(bag([g, piece("weapon", "Common", 40)])));
+    for (const x of old.inventoryGear) delete x.locked;
+    const s = normalizeState(old);
+    assert.equal(s.inventoryGear[0].locked, undefined);
+    assert.ok(canSmelt(s, s.inventoryGear[0]));
+    const kept = toggleGearLock(s, g.uid);
+    assert.equal(kept.inventoryGear[0].locked, true);
+    assert.ok(!canSmelt(kept, kept.inventoryGear[0]));
+    assert.equal(spareGear(kept, "Common").length, 1, "the kept piece is the slot's spare, so the plainer one may go");
+    const freed = toggleGearLock(kept, g.uid);
+    assert.ok(!("locked" in freed.inventoryGear[0]), "unkept drops the field");
+    assertFinite(normalizeState(JSON.parse(JSON.stringify(kept))), "kept save");
+  });
+}
 
 // ----------------------------------------------------------------------------- patronage
 test("every companion has a venture with three tiers and small, valid bonuses", () => {

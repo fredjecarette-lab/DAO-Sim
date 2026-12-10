@@ -35,17 +35,19 @@
 
 :root[data-theme="dark"] body {
   background-color: var(--paper);
-  /* A night sky (playtest: "the starry sky a bit more in the background"): pale stars, gold stardust, soft
-     clouds of night mist and darker edges. */
+  /* A clear night sky: pale stars and gold stardust on a dusk blue a few shades lighter than the panels, so they
+     stand off it as the light theme's do from its paper (owner, Dec 2026: in the dark they hardly stood out). No
+     mist or painted mountains: on the night they looked glitched (owner, Dec 2026: “just the stars”). */
+  background-color: #20232c;
   background-image:
     var(--night-stars),
     var(--stardust),
-    radial-gradient(70% 35% at 15% 18%, rgba(70, 80, 112, 0.34) 0%, rgba(70, 80, 112, 0) 70%),
-    radial-gradient(60% 30% at 88% 55%, rgba(64, 70, 100, 0.3) 0%, rgba(64, 70, 100, 0) 70%),
-    radial-gradient(50% 25% at 40% 88%, rgba(90, 70, 50, 0.16) 0%, rgba(90, 70, 50, 0) 70%),
-    radial-gradient(130% 80% at 50% 45%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.45) 100%),
-    linear-gradient(180deg, #101116 0%, #16171d 30%, var(--paper) 70%, #0e0f13 100%);
-  background-size: 260px 260px, 180px 180px, auto, auto, auto, auto, auto;
+    linear-gradient(180deg, #1d2029 0%, #252833 30%, #22252f 70%, #1a1c24 100%);
+  background-size: 260px 260px, 180px 180px, auto;
+}
+/* The ink-wash mountains behind the top of a page and of a sheet: not on the night sky. */
+:root[data-theme="dark"] .ink-mountains.aspect-\[20\/9\] {
+  display: none;
 }
 
 /* Paper surfaces */

@@ -1,6 +1,8 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { SmoothCollapse } from "./components/ui/SmoothCollapse";
-import { awardDuelXp, companionWeaponAttack, findDuelTarget, findMonster, getMartial, grantCampaignWrit, huntProfile } from "./game/martialEngine";
+import { awardDuelXp, companionWeaponAttack, findDuelTarget, findMonster, getMartial, grantCampaignWrit, guardianMarkOnWin, huntProfile } from "./game/martialEngine";
+import { GroveRunCard, addToRun, type GroveRun } from "./components/world/GroveRunCard";
+import { rollGroveSpoils } from "./game/groveSpoils";
 import { foeRating, hitDamage, landChance } from "./game/combatMath";
 import { MARTIAL_TUNING } from "./data/martial/tuning";
 import { SKILL_TUNING } from "./data/skills/tuning";
@@ -458,7 +460,7 @@ export default function App() {
     handleAutoEquipHero,
     handleAutoEquipCompanion,
     handleTemperGear,
-    handleSalvageGear,
+    gearCare,
     handleScribeScroll,
     handleUseUtilityScroll,
     handleAssignBuildingMaster,
@@ -2074,24 +2076,63 @@ export default function App() {
     };
   }, [game.activeCombat?.outcome, game.activeCombat?.autoBattle, game.activeCombat?.speed]);
 
+  const relaunchAt = useRef(0);
   const handleHuntGroveAgain = (groveId: string) => {
+    relaunchAt.current = Date.now();
     handleResolveGroveVictory();
     window.setTimeout(() => {
       handleStartGroveCombat(groveId);
     }, 30);
   };
-  // Keep hunting (utils/duelPrefs.ts): a won grove duel is claimed and fought again after a moment to see the spoils.
-  // A defeat, a guardian duel or leaving the fight ends it.
+  // Keep hunting (utils/duelPrefs.ts), groves and guardians alike: a win is claimed and the next duel starts by
+  // itself, with no card in between (owner, Dec 2026: the claim card broke the run), until you press Stop, lose or
+  // withdraw. Each win goes on the run's tally; when it ends, one card shows the lot (GroveRunCard).
+  const [groveRun, setGroveRun] = useState<GroveRun | null>(null);
+  const [groveRunDone, setGroveRunDone] = useState<GroveRun | null>(null);
+  const groveRunRef = useRef<GroveRun | null>(null);
+  groveRunRef.current = groveRun;
+  const talliedCombat = useRef<unknown>(null);
+  const endGroveRun = (end: NonNullable<GroveRun["end"]>) => {
+    const run = groveRunRef.current;
+    groveRunRef.current = null;
+    setGroveRun(null);
+    if (run && run.wins > 0) setGroveRunDone({ ...run, end });
+  };
   const repeatGroveRef = useRef(handleHuntGroveAgain);
   repeatGroveRef.current = handleHuntGroveAgain;
   useEffect(() => {
     const c = game.activeCombat;
-    if (!c || c.outcome !== "victory" || c.mode !== "grove" || c.targetId.startsWith("zoneboss_") || !groveRepeatPref()) return;
+    if (!c || c.mode !== "grove" || !groveRepeatPref()) return;
+    // A defeat ends the run once its card is closed (below), so the two cards never stack.
+    if (c.outcome === "defeat") {
+      runEndKind.current = "defeat";
+      return;
+    }
+    if (c.outcome !== "victory") return;
     const id = c.targetId;
-    // Long enough to read the spoils (playtest: a loot card must not vanish too quickly).
-    const t = window.setTimeout(() => repeatGroveRef.current(id), 3800);
+    if (talliedCombat.current !== c) {
+      talliedCombat.current = c;
+      const grove = findDuelTarget(id);
+      const mark = id.startsWith("zoneboss_") ? guardianMarkOnWin(game, id.slice("zoneboss_".length)) : null;
+      setGroveRun((r) => addToRun(r, grove?.name ?? "", rollGroveSpoils(game, c), mark ? [`Guardian’s Mark ${mark.mark.roman}`] : []));
+    }
+    // A breath to see the blow land, then the next duel.
+    const t = window.setTimeout(() => {
+      if (groveRepeatPref()) repeatGroveRef.current(id);
+    }, 1100);
     return () => window.clearTimeout(t);
   }, [game.activeCombat?.outcome, game.activeCombat?.targetId, game.activeCombat?.mode]);
+  // The duel gone (a defeat closed, or you withdrew) while a run was on, and not just between two duels: it ends.
+  const runEndKind = useRef<NonNullable<GroveRun["end"]>>("withdrew");
+  useEffect(() => {
+    if (game.activeCombat || !groveRunRef.current) return;
+    if (Date.now() - relaunchAt.current < 800) return;
+    endGroveRun(runEndKind.current);
+    runEndKind.current = "withdrew";
+  }, [game.activeCombat]);
+  const handleGroveRepeatChange = (on: boolean) => {
+    if (!on) endGroveRun("stopped");
+  };
 
   const handleCombatAction = (
     action: "strike" | "palm" | "guard" | "dodge" | "combo" | "retreat"
@@ -4140,7 +4181,7 @@ export default function App() {
             onEquipCompanion={handleEquipCompanion}
             onTemperGear={handleTemperGear}
             onReforgeGear={(uid, mode) => setGame((prev) => (mode === "reroll" ? rerollGear(prev, uid) : upgradeGear(prev, uid)))}
-            onSalvageGear={handleSalvageGear}
+            gearCare={gearCare}
             onConsumePill={handleConsumePill}
             onUseScroll={handleUseUtilityScroll}
             onJump={handleActionJump}
@@ -4295,6 +4336,8 @@ export default function App() {
             onResolveVictory={handleResolveVictory}
             onResolveGroveVictory={handleResolveGroveVictory}
             onHuntGroveAgain={handleHuntGroveAgain}
+            onGroveRepeatChange={handleGroveRepeatChange}
+            groveRunWins={groveRun?.wins ?? 0}
             onStartMission={handleStartMission}
             onClaimMission={handleClaimMission}
             onVisitDomain={handleVisitDomain}
@@ -4698,6 +4741,7 @@ export default function App() {
         }}
       />
       <OutfitFindCard game={game} find={outfitTurn ? outfitFind : null} onClose={closeOutfitFind} />
+      <GroveRunCard run={groveRunDone} onClose={() => setGroveRunDone(null)} />
       <TotalLevelCard game={game} setGame={setGame} hold={game.tutorial?.status === "active" || Boolean(masteryNews) || Boolean(outfitFind) || Boolean(game.activeCombat)} />
       <CollectionLogHost game={game} setGame={setGame} hold={game.tutorial?.status === "active" || Boolean(masteryNews) || Boolean(outfitFind) || Boolean(game.activeCombat)} />
       <TrailsHost game={game} setGame={setGame} onJump={handleActionJump} hold={game.tutorial?.status === "active" || Boolean(masteryNews) || Boolean(outfitFind) || Boolean(game.activeCombat)} />

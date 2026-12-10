@@ -23,10 +23,11 @@ import { useSleek } from "../utils/uiStyle";
 import { DaoTreeView } from "./character/DaoTreeView";
 import { Button, FadeSwitch, FilterChips, FoldToggle, Panel, ProgressBar, RibbonTabs, ribbonTapJustHappened, ScrollHeader, ArtSeal, Seal, SmoothCollapse, StatTile, Stagger, cx } from "./ui";
 
-const SUB_ORDER = ["hero", "bag", "life", "skills", "arts"];
+const SUB_ORDER = ["hero", "bag", "life", "pets", "skills", "arts"];
 import { HeroStats, HeroTab } from "./character/HeroTab";
 import { LifeSkillsView, LifeSkillsViewProps } from "./skills/LifeSkillsView";
 import { BagTab } from "./character/BagTab";
+import { PetsTab } from "./character/PetsTab";
 import { ACUPOINT_COUNT } from "../data/cultivation/meridians";
 import { CULTIVATION_TUNING } from "../data/cultivation/tuning";
 import { MASTERY_TIERS, masteryTier } from "../data/cultivation/techniques";
@@ -49,7 +50,7 @@ function formatDuration(totalSec: number): string {
   return `${s}s`;
 }
 
-export type CharacterSubView = "hero" | "bag" | "life" | "skills" | "arts";
+export type CharacterSubView = "hero" | "bag" | "life" | "pets" | "skills" | "arts";
 
 /** Old sub-view ids (links, tutorial, saves of UI state) → new ones. */
 export function normalizeCharacterSubView(sub?: string): CharacterSubView | null {
@@ -59,6 +60,7 @@ export function normalizeCharacterSubView(sub?: string): CharacterSubView | null
   if (sub === "skills" || sub === "dao") return "skills";
   if (sub === "life" || sub.startsWith("life:") || sub === "lifeskills") return "life";
   if (sub === "arts" || sub === "techniques") return "arts";
+  if (sub === "pets" || sub === "cubs") return "pets";
   return null;
 }
 
@@ -81,7 +83,8 @@ interface CharacterViewProps {
   onEquipCompanion: (companionId: string, slot: EquipSlot, uid: string | null) => void;
   onTemperGear: (uid: string) => void;
   onReforgeGear?: (uid: string, mode: "reroll" | "upgrade") => void;
-  onSalvageGear: (uid: string) => void;
+  /** Bag: smelt, fuse and keep spare gear. */
+  gearCare: import("../hooks/useSectActions").GearCareActions;
   onConsumePill: (key: PillKey) => void;
   onUseScroll: (key: ScrollKey, companionId?: string) => void;
   onJump: (tab: JumpTarget, sub?: string) => void;
@@ -118,6 +121,7 @@ export const CharacterView: React.FC<CharacterViewProps> = (props) => {
           { id: "hero", label: "Hero", badge: spareGear || undefined },
           { id: "bag", label: "Bag" },
           { id: "life", label: "Life" },
+          { id: "pets", label: "Pets" },
           { id: "skills", label: "Dao Tree" },
           { id: "arts", label: "Arts" },
         ]}
@@ -148,7 +152,7 @@ export const CharacterView: React.FC<CharacterViewProps> = (props) => {
           onEquipCompanion={props.onEquipCompanion}
           onTemper={props.onTemperGear}
           onReforge={props.onReforgeGear}
-          onSalvage={props.onSalvageGear}
+          gearCare={props.gearCare}
           onConsumePill={props.onConsumePill}
           onUseScroll={props.onUseScroll}
           onJump={props.onJump}
@@ -156,6 +160,7 @@ export const CharacterView: React.FC<CharacterViewProps> = (props) => {
         />
       )}
       {subView === "life" && <LifeSkillsView {...props.life} record onJump={props.onJump} />}
+      {subView === "pets" && <PetsTab game={game} onJump={props.onJump} />}
       {subView === "skills" && <SkillsTab {...props} />}
       {subView === "arts" && <ArtsTab {...props} />}
       </FadeSwitch>

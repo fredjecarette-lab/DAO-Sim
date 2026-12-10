@@ -62,6 +62,10 @@ interface CombatPanelProps {
   /** The stance you took in this campaign's chapter (data/storyQuests.ts campaignStance). */
   stance?: { verdict: "help" | "takeover" | "destroy"; label: string } | null;
   onResolveGroveVictory: () => void;
+  /** Keep hunting turned on or off; off ends the run (App shows its tally). */
+  onRepeatChange?: (on: boolean) => void;
+  /** Wins so far in this run. */
+  runWins?: number;
   onHuntGroveAgain?: (groveId: string) => void;
 }
 
@@ -130,6 +134,8 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
   stance,
   onResolveGroveVictory,
   onHuntGroveAgain,
+  onRepeatChange,
+  runWins = 0,
 }) => {
   const spirit = combat.heroSpirit ?? 25;
   const palmCd = combat.palmCd ?? 0;
@@ -162,9 +168,16 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
     : target
     ? artFor("domains", target.id, "mid")
     : undefined;
-  // Farming a grove: repeat the duel after each win (not a guardian, whose duel is a one-off).
-  const repeatable = Boolean(grove && !grove.id.startsWith("zoneboss_") && onHuntGroveAgain);
-  const [repeat, setRepeat] = useState(groveRepeatPref);
+  // Farming a grove or a guardian: the duel repeats after each win until you stop (App.tsx).
+  const repeatable = Boolean(grove && onHuntGroveAgain);
+  const [repeat, setRepeatState] = useState(groveRepeatPref);
+  const setRepeat = (next: boolean) => {
+    setRepeatState(next);
+    setGroveRepeatPref(next);
+    onRepeatChange?.(next);
+    // Stopped on a win: it is already on the run's tally, so it is claimed with it (no second card).
+    if (!next && combat.outcome === "victory" && grove) onResolveGroveVictory?.();
+  };
   const [verdictOpen, setVerdictOpen] = useState(true);
   // A realm won: its conquest plays full screen before the verdict (owner, Dec 2026: “no fanfare”).
   const [fanfareSeen, setFanfareSeen] = useState(false);
@@ -223,11 +236,10 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
             onClick={() => {
               const next = !repeat;
               setRepeat(next);
-              setGroveRepeatPref(next);
               if (next && combat.outcome === "victory" && grove) onHuntGroveAgain?.(grove.id);
             }}
           >
-            {repeat ? "Keep hunting · on" : "Keep hunting"}
+            {repeat ? (runWins > 0 ? `Stop · ${runWins} won` : "Stop hunting") : "Keep hunting"}
           </Button>
         )}
       </div>
@@ -336,7 +348,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
       {/* A won grove or guardian duel: its spoils in a small centred card over the fight, not a block under it (the
           page used to jump down to it and back up for the next duel: playtest). Closing it claims them. */}
       <SpoilsCard
-        open={combat.outcome === "victory" && Boolean(grove)}
+        open={combat.outcome === "victory" && Boolean(grove) && !(repeatable && repeat)}
         onClose={() => onResolveGroveVictory?.()}
         closeLabel="Claim"
         title={grove ? (grove.id.startsWith("zoneboss_") ? `${grove.enemyName} has fallen!` : "Grove cleared!") : ""}
@@ -348,7 +360,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
               <Button fx="shimmer" variant="ghost" onClick={() => onResolveGroveVictory?.()}>
                 Claim
               </Button>
-              {onHuntGroveAgain && !grove.id.startsWith("zoneboss_") ? (
+              {onHuntGroveAgain ? (
                 <Button variant="jade" onClick={() => onHuntGroveAgain(grove.id)}>
                   Claim &amp; hunt again
                 </Button>
@@ -412,7 +424,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
               <label className="flex min-h-[44px] items-center justify-between gap-3 border-t border-[color:var(--hairline)] pt-2 text-[12.5px] text-ink-2">
                 <span>
                   <span className="font-semibold text-ink">Keep hunting</span>
-                  <span className="block text-[11.5px] text-ink-3">Claims each win, fights again</span>
+                  <span className="block text-[11.5px] text-ink-3">Fights on until you stop · loot at the end</span>
                 </span>
                 <input
                   type="checkbox"
@@ -421,7 +433,6 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
                   onChange={(e) => {
                     const next = e.target.checked;
                     setRepeat(next);
-                    setGroveRepeatPref(next);
                     if (next && grove) onHuntGroveAgain?.(grove.id);
                   }}
                 />

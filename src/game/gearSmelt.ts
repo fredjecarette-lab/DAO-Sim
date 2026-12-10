@@ -1,0 +1,252 @@
+// Smelting and fusing: what to do with the spare gear the forge and the hunt keep handing you.
+// Smelt: melt a piece down for Refining Essence, its hunting ground's creature material and a few Spirit Stones
+// (they feed Temper and Re-forge). Fuse: three alike pieces (same blueprint, same rarity) become one of the next
+// rarity, built on the best of the three. Lock: a kept piece is never smelted or fused.
+
+import type { GameState, GearInstance, GearRarity, ResourceKey } from "../types/game";
+import { FORGE_RECIPES, RESOURCES, getEffectiveGearStats, getGearSalvageEssence } from "../data/craftingData";
+import { ZONES } from "../data/martial/zones";
+import { RARITY_STEPS, nextRarity, raisedPiece, value, zoneOf } from "./reforge";
+import { getMartial } from "./martialEngine";
+
+export const SMELT_TUNING = {
+  /** Creature material (the piece's own hunting ground) per smelt, by rarity. A re-roll costs 2, a rarity step 6×. */
+  material: { Common: 1, Spirit: 2, Earth: 4, Heaven: 6, Immortal: 10, Legendary: 15 } as Record<GearRarity, number>,
+  /** One more material per this many temper levels. */
+  temperPerMaterial: 3,
+  /** Spirit Stones = the piece's value × this × (rarity step, Common = 1). */
+  stones: 0.1,
+  /** Pieces that fuse into one of the next rarity. */
+  fuseCount: 3,
+};
+
+export interface SmeltYield {
+  essence: number;
+  stones: number;
+  material?: { key: ResourceKey; amount: number };
+}
+
+/** What melting this piece gives back. */
+export function smeltYield(g: GearInstance): SmeltYield {
+  const T = SMELT_TUNING;
+  const mat = ZONES[zoneOf(g)]?.material;
+  const step = Math.max(0, RARITY_STEPS.indexOf(g.rarity)) + (g.rarity === "Legendary" ? RARITY_STEPS.length : 1);
+  const amount = (T.material[g.rarity] ?? 1) + Math.floor((g.temperLevel ?? 0) / T.temperPerMaterial);
+  return {
+    essence: getGearSalvageEssence(g),
+    stones: Math.round(value(g) * T.stones * step),
+    ...(mat ? { material: { key: mat, amount } } : {}),
+  };
+}
+
+/** The yields of several pieces added together (materials by key). */
+export function totalYield(pieces: GearInstance[]): { essence: number; stones: number; materials: Partial<Record<ResourceKey, number>> } {
+  const out = { essence: 0, stones: 0, materials: {} as Partial<Record<ResourceKey, number>> };
+  for (const g of pieces) {
+    const y = smeltYield(g);
+    out.essence += y.essence;
+    out.stones += y.stones;
+    if (y.material) out.materials[y.material.key] = (out.materials[y.material.key] ?? 0) + y.material.amount;
+  }
+  return out;
+}
+
+/** Pieces someone wears right now (the hero, any companion, any slot). */
+export function wornUids(state: GameState): Set<string> {
+  const s = new Set<string>();
+  Object.values(state.protagonistGear ?? {}).forEach((u) => u && s.add(u));
+  Object.values(state.companionGear ?? {}).forEach((cg) => Object.values(cg ?? {}).forEach((u) => u && s.add(u)));
+  return s;
+}
+
+/** Worn pieces plus those saved in another fighting style's loadout (bulk smelting and fusing leave them be). */
+function heldUids(state: GameState): Set<string> {
+  const s = wornUids(state);
+  Object.values(getMartial(state).loadouts ?? {}).forEach((l) => Object.values(l ?? {}).forEach((u) => u && s.add(u)));
+  return s;
+}
+
+const isSpecial = (g: GearInstance) => Boolean(g.legendary || g.rarity === "Legendary" || g.masterLore);
+
+/** Can this piece be smelted on its own? Never a worn or locked one. */
+export function canSmelt(state: GameState, g: GearInstance): boolean {
+  return !g.locked && !wornUids(state).has(g.uid);
+}
+
+const power = (g: GearInstance) => getEffectiveGearStats(g).power;
+/** Better first: higher power, then higher temper. */
+const better = (a: GearInstance, b: GearInstance) => power(b) - power(a) || (b.temperLevel ?? 0) - (a.temperLevel ?? 0);
+/** The base a fuse builds on: the strongest piece itself (temper doesn't count: the fused piece takes the highest
+ *  temper of the three anyway), then the most bonus stats. */
+const betterBase = (a: GearInstance, b: GearInstance) =>
+  b.stats.power - a.stats.power || (b.affixes?.length ?? 0) - (a.affixes?.length ?? 0) || (b.temperLevel ?? 0) - (a.temperLevel ?? 0);
+/** Each weapon style keeps its own spare; other slots one each. */
+const spareKey = (g: GearInstance) => (g.slot === "weapon" ? `weapon:${g.style ?? ""}` : g.slot);
+
+/** What "Smelt spares" would melt: unworn, unlocked, not legendary or masterwork, rarity up to `maxRarity`, and never
+ *  the best unworn piece of a slot (so a spare is always left). */
+export function spareGear(state: GameState, maxRarity: GearRarity): GearInstance[] {
+  const held = heldUids(state);
+  const top = RARITY_STEPS.indexOf(maxRarity);
+  const free = state.inventoryGear.filter((g) => !held.has(g.uid));
+  const keep = new Set<string>();
+  const best = new Map<string, GearInstance>();
+  for (const g of free) {
+    const k = spareKey(g);
+    const cur = best.get(k);
+    if (!cur || better(g, cur) < 0) best.set(k, g);
+  }
+  best.forEach((g) => keep.add(g.uid));
+  return free
+    .filter((g) => !keep.has(g.uid) && !g.locked && !isSpecial(g))
+    .filter((g) => {
+      const i = RARITY_STEPS.indexOf(g.rarity);
+      return i >= 0 && i <= top;
+    })
+    .sort((a, b) => -better(a, b));
+}
+
+const logLine = (state: GameState, text: string) => [`Day ${state.day}: ${text}`, ...state.log].slice(0, 30);
+
+/** Melt these pieces (worn and locked ones are skipped). One log line. */
+export function smeltGear(state: GameState, uids: string[]): GameState {
+  const want = new Set(uids);
+  const pieces = state.inventoryGear.filter((g) => want.has(g.uid) && canSmelt(state, g));
+  if (pieces.length === 0) return state;
+  const y = totalYield(pieces);
+  const gone = new Set(pieces.map((g) => g.uid));
+  const resources = { ...state.resources, refining_essence: (state.resources.refining_essence ?? 0) + y.essence };
+  (Object.entries(y.materials) as [ResourceKey, number][]).forEach(([k, n]) => (resources[k] = (resources[k] ?? 0) + n));
+  const parts = [
+    `+${y.essence} Refining Essence`,
+    ...(Object.entries(y.materials) as [ResourceKey, number][]).map(([k, n]) => `+${n} ${RESOURCES[k]?.name ?? k}`),
+    y.stones ? `+${y.stones} Spirit Stones` : "",
+  ].filter(Boolean);
+  const what = pieces.length === 1 ? pieces[0].name : `${pieces.length} pieces`;
+  return {
+    ...state,
+    stones: state.stones + y.stones,
+    resources,
+    inventoryGear: state.inventoryGear.filter((g) => !gone.has(g.uid)),
+    log: logLine(state, `Smelted ${what}: ${parts.join(", ")}.`),
+  };
+}
+
+export interface FuseGroup {
+  recipeId: string;
+  rarity: GearRarity;
+  /** Matching pieces, best first. */
+  uids: string[];
+  count: number;
+}
+
+/** Pieces that may go into a fuse: unworn, not in a saved loadout, unlocked, not legendary or masterwork, and below
+ *  Immortal. */
+function fusable(state: GameState): GearInstance[] {
+  const held = heldUids(state);
+  return state.inventoryGear.filter((g) => !held.has(g.uid) && !g.locked && !isSpecial(g) && nextRarity(g) !== null);
+}
+
+/** Every blueprint-and-rarity with at least three fusable pieces. */
+export function fuseGroups(state: GameState): FuseGroup[] {
+  const by = new Map<string, GearInstance[]>();
+  for (const g of fusable(state)) {
+    const k = `${g.recipeId}|${g.rarity}`;
+    by.set(k, [...(by.get(k) ?? []), g]);
+  }
+  const out: FuseGroup[] = [];
+  by.forEach((list) => {
+    if (list.length < SMELT_TUNING.fuseCount) return;
+    const sorted = [...list].sort(betterBase);
+    out.push({ recipeId: sorted[0].recipeId, rarity: sorted[0].rarity, uids: sorted.map((g) => g.uid), count: sorted.length });
+  });
+  return out.sort((a, b) => RARITY_STEPS.indexOf(a.rarity) - RARITY_STEPS.indexOf(b.rarity) || b.count - a.count);
+}
+
+/** The pieces that fuse alike with this one (itself included, best first); empty when it can't fuse. */
+export function fuseMatches(state: GameState, uid: string): string[] {
+  const g = state.inventoryGear.find((x) => x.uid === uid);
+  if (!g) return [];
+  const list = fusable(state).filter((x) => x.recipeId === g.recipeId && x.rarity === g.rarity);
+  return list.some((x) => x.uid === uid) ? list.sort(betterBase).map((x) => x.uid) : [];
+}
+
+/** Three pieces to fuse with this one: itself and the two plainest of the rest (your better spares stay). */
+export function fusePickFor(state: GameState, uid: string): string[] {
+  const m = fuseMatches(state, uid);
+  if (m.length < SMELT_TUNING.fuseCount) return [];
+  const rest = m.filter((u) => u !== uid);
+  return [uid, ...rest.slice(rest.length - (SMELT_TUNING.fuseCount - 1))];
+}
+
+/** Which of these pieces the fused one is built on (the strongest; its uid carries on). */
+export function fuseBase(state: GameState, uids: string[]): GearInstance | null {
+  const pieces = state.inventoryGear.filter((g) => uids.includes(g.uid));
+  return pieces.length ? [...pieces].sort(betterBase)[0] : null;
+}
+
+/** Fuse three pieces into one, without logging. Null when they can't fuse. */
+function fuseOnce(state: GameState, uids: string[]): { state: GameState; to: GearRarity; piece: GearInstance } | null {
+  if (new Set(uids).size !== SMELT_TUNING.fuseCount) return null;
+  const ok = new Set(fusable(state).map((g) => g.uid));
+  const pieces = state.inventoryGear.filter((g) => uids.includes(g.uid));
+  if (pieces.length !== SMELT_TUNING.fuseCount || pieces.some((g) => !ok.has(g.uid))) return null;
+  const [first] = pieces;
+  if (pieces.some((g) => g.recipeId !== first.recipeId || g.rarity !== first.rarity)) return null;
+  const recipe = FORGE_RECIPES.find((r) => r.id === first.recipeId);
+  const to = nextRarity(first);
+  if (!recipe || !to) return null;
+  const base = [...pieces].sort(betterBase)[0];
+  const temperLevel = Math.max(...pieces.map((g) => g.temperLevel ?? 0));
+  const piece = raisedPiece({ ...base, temperLevel }, recipe, to);
+  const gone = new Set(pieces.filter((g) => g.uid !== base.uid).map((g) => g.uid));
+  const next: GameState = {
+    ...state,
+    inventoryGear: state.inventoryGear.filter((g) => !gone.has(g.uid)).map((g) => (g.uid === base.uid ? piece : g)),
+    ...(to === "Immortal" && !state.pendingMoment ? { pendingMoment: { kind: "masterwork" as const, gearUid: base.uid } } : {}),
+  };
+  return { state: next, to, piece };
+}
+
+/** Fuse three alike pieces into one of the next rarity: the best of them as its base, the highest temper of the three. */
+export function fuseGear(state: GameState, uids: string[]): GameState {
+  const r = fuseOnce(state, uids);
+  if (!r) return state;
+  return { ...r.state, log: logLine(state, `Fused three ${r.piece.baseName ?? r.piece.name} into one of ${r.to} quality!`) };
+}
+
+/** Fuse every group once over (pieces made now wait for the next call). One log line. */
+export function fuseAll(state: GameState): GameState {
+  let next = state;
+  let used = 0;
+  const made: Partial<Record<GearRarity, number>> = {};
+  for (const grp of fuseGroups(state)) {
+    // Best three together, so the strongest pieces become the new one; the plainest leftovers wait.
+    for (let i = 0; i + SMELT_TUNING.fuseCount <= grp.uids.length; i += SMELT_TUNING.fuseCount) {
+      const r = fuseOnce(next, grp.uids.slice(i, i + SMELT_TUNING.fuseCount));
+      if (!r) continue;
+      next = r.state;
+      used += SMELT_TUNING.fuseCount;
+      made[r.to] = (made[r.to] ?? 0) + 1;
+    }
+  }
+  if (used === 0) return state;
+  const list = RARITY_STEPS.filter((k) => made[k]).map((k) => `${made[k]} ${k}`);
+  return { ...next, log: logLine(state, `Fused ${used} pieces into ${used / SMELT_TUNING.fuseCount}: ${list.join(", ")}.`) };
+}
+
+/** Keep (lock) a piece, or let it go again. */
+export function toggleGearLock(state: GameState, uid: string): GameState {
+  if (!state.inventoryGear.some((g) => g.uid === uid)) return state;
+  return {
+    ...state,
+    inventoryGear: state.inventoryGear.map((g) => {
+      if (g.uid !== uid) return g;
+      if (g.locked) {
+        const { locked: _drop, ...rest } = g;
+        return rest;
+      }
+      return { ...g, locked: true };
+    }),
+  };
+}

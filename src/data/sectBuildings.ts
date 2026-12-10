@@ -151,7 +151,7 @@ export const BUILDING_WORKS_UNBUILT = new Set<string>([
 export const BUILDING_ACTIVITY: Record<string, string> = {
   herb_terrace: "Plant seeds, tend plots and harvest spirit herbs.",
   alchemy_hall: "Brew herbs and beast parts into pills for Qi, breakthroughs, battle and companions.",
-  artifact_forge: "Forge weapons, robes, treasures and gathering tools; temper and salvage gear.",
+  artifact_forge: "Forge weapons, robes, treasures and gathering tools; temper, smelt and fuse gear.",
   scripture_tower:
     "Study old manuals for insight and mastery, and open the Grand Archive of characters, items, enemies and worlds.",
   martial_arena: "Drill companions with pills to raise their level, and run Body Tempering sessions.",

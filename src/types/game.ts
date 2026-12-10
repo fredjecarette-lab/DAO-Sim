@@ -1035,6 +1035,8 @@ export interface GearInstance {
   baseName?: string;
   /** A masterwork's line of lore. */
   masterLore?: string;
+  /** Kept: never smelted or fused (game/gearSmelt.ts). Optional: older saves have none. */
+  locked?: boolean;
 }
 
 export interface ForgeRecipeDef {

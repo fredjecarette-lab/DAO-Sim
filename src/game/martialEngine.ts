@@ -85,11 +85,141 @@ export function zoneCreatures(zone: ZoneDef): MonsterDef[] {
   return [...zone.monsters, zone.elite, zone.boss];
 }
 
-const MONSTER_INDEX = new Map<string, { zone: ZoneDef; zi: number; monster: MonsterDef }>();
+/** A creature you can hunt: its ground, and for a Secret Grove's beast the grove itself (hunted idly since Dec 2026). */
+export interface HuntTarget {
+  zone: ZoneDef;
+  zi: number;
+  monster: MonsterDef;
+  grove?: SecretGroveDef;
+}
+
+const MONSTER_INDEX = new Map<string, HuntTarget>();
 ZONES.forEach((zone, zi) => zoneCreatures(zone).forEach((monster) => MONSTER_INDEX.set(monster.id, { zone, zi, monster })));
 
-export function findMonster(id: string) {
-  return MONSTER_INDEX.get(id) ?? null;
+/** A creature by id: a hunting-ground creature, or a Secret Grove's beast (its id is the grove's). */
+export function findMonster(id: string): HuntTarget | null {
+  return MONSTER_INDEX.get(id) ?? groveHunt(id);
+}
+
+// ----------------------------------------------------------------------------- grove beasts on the idle hunt
+
+/** The ground each grove lies in (its painting is the scene's backdrop, its trails and set bonus count there). */
+const GROVE_GROUND: Record<string, string> = {
+  grove_mist_den: "bamboo_hollows",
+  grove_cold_cavern: "coldiron_caverns",
+  grove_wyrm_trench: "wyrm_trench",
+  grove_immortal_ruins: "relic_ruins",
+};
+const GROVE_KIND: Record<string, MonsterDef["kind"]> = {
+  grove_mist_den: "beast",
+  grove_cold_cavern: "construct",
+  grove_wyrm_trench: "dragon",
+  grove_immortal_ruins: "construct",
+};
+/** A grove's beast is built like a ground's elite (rank 9) at the grove's own level. */
+export const GROVE_RANK = 9;
+
+export const groveLevel = (g: SecretGroveDef) => g.recommendedLevel ?? g.recommendedPower;
+/** The hunting ground whose creatures stand at the grove's level (its pace and stones are measured against it). */
+export const groveGroundIndex = (g: SecretGroveDef) => Math.min(ZONES.length - 1, tierForLevel(groveLevel(g)) - 1);
+
+const GROVE_INDEX = new Map<string, HuntTarget>();
+/** A Secret Grove's beast as a hunt target, or null for any other id. */
+export function groveHunt(id: string): HuntTarget | null {
+  if (!id.startsWith("grove_")) return null;
+  const cached = GROVE_INDEX.get(id);
+  if (cached) return cached;
+  const grove = SECRET_GROVES.find((g) => g.id === id);
+  if (!grove) return null;
+  const at = zoneIndexOf(GROVE_GROUND[id] ?? "");
+  const zi = at >= 0 ? at : groveGroundIndex(grove);
+  const monster: MonsterDef = {
+    id: grove.id,
+    name: grove.enemyName,
+    title: grove.name,
+    kind: GROVE_KIND[id] ?? "beast",
+    rank: GROVE_RANK,
+    lore: [grove.desc, grove.desc, grove.desc],
+    drops: [],
+  };
+  const out: HuntTarget = { zone: ZONES[zi], zi, monster, grove };
+  GROVE_INDEX.set(id, out);
+  return out;
+}
+
+/** The grove beast's stats: an elite of its level, its XP paying for the whole wait between alphas (groveRespawnMs), so
+ *  an hour at a grove teaches about what an hour on its ground's elite does. */
+export function groveStats(grove: SecretGroveDef): MonsterStats {
+  const key = `grove:${grove.id}`;
+  const cached = STATS_CACHE.get(key);
+  if (cached) return cached;
+  const level = groveLevel(grove);
+  const gz = groveGroundIndex(grove);
+  const base = creatureStats(level, tierForLevel(level), gz, GROVE_RANK);
+  const elite = monsterStats(gz, GROVE_RANK);
+  const cycle = (base.designMs ?? 0) + groveRespawnMs(grove);
+  const eliteCycle = (elite.designMs ?? 0) + T.respawnMs;
+  const out: MonsterStats = { ...base, xp: Math.round((elite.xp * cycle) / eliteCycle) };
+  STATS_CACHE.set(key, out);
+  return out;
+}
+
+/**
+ * How long a grove's alpha takes to show again after it falls. Each kill yields what a won duel does (rollGroveKill),
+ * so the wait is set for the Spirit Stones an hour to match its ground's elite at the pace both are built for: about
+ * twelve minutes a kill. The materials and the gear chance are what a grove is for.
+ */
+const GROVE_WAIT = new Map<string, number>();
+export function groveRespawnMs(grove: SecretGroveDef): number {
+  const known = GROVE_WAIT.get(grove.id);
+  if (known !== undefined) return known;
+  const gz = groveGroundIndex(grove);
+  const elite = monsterStats(gz, GROVE_RANK);
+  const eliteStones = T.refPower[gz] * T.stonesPerKill * (1 + GROVE_RANK * 0.1);
+  const target = (grove.rewardStones / Math.max(1, eliteStones)) * ((elite.designMs ?? 0) + T.respawnMs);
+  const level = groveLevel(grove);
+  const fight = creatureStats(level, tierForLevel(level), gz, GROVE_RANK).designMs ?? 0;
+  const wait = Math.max(T.guardianRespawnMs, Math.round(target - fight));
+  GROVE_WAIT.set(grove.id, wait);
+  return wait;
+}
+
+/** What one grove beast yields (a won duel's spoils, game/groveSpoils.ts, without a guardian's extras): its stones,
+ *  each material at its chance, and now and then a forge piece of its tier at the grove's rarity odds. */
+export function rollGroveKill(
+  state: GameState,
+  grove: SecretGroveDef,
+  rnd: () => number = Math.random,
+  rates = calculateEconomyRates(state)
+): { stones: number; resources: { key: ResourceKey; qty: number }[]; gear: { recipe: (typeof FORGE_RECIPES)[number]; rarity: GearInstance["rarity"] } | null } {
+  const spoilMult = 1 + (rates.protoGearBonus.spoilsPct + rates.partyGearAggregate.spoilsPct) / 100;
+  const stones = Math.round(grove.rewardStones * spoilMult);
+  const resources: { key: ResourceKey; qty: number }[] = [];
+  for (const drop of grove.drops) {
+    if (rnd() <= drop.chance) {
+      const base = drop.min + Math.floor(rnd() * (drop.max - drop.min + 1));
+      resources.push({ key: drop.key, qty: Math.max(1, Math.round(base * rates.skillBonuses.groveDropMult)) });
+    }
+  }
+  let gear: ReturnType<typeof rollGroveKill>["gear"] = null;
+  if (rnd() < grove.gearDropChance + rates.skillBonuses.groveGearBonus) {
+    const recipe = groveGearRecipe(grove, rnd);
+    gear = { recipe, rarity: recipe.legendary ? "Legendary" : rollDropRarity("grove", rnd) };
+  }
+  return { stones, resources, gear };
+}
+
+/** A forge piece of the grove's tier (or one above), as a grove beast leaves it. */
+export function groveGearRecipe(grove: SecretGroveDef, rnd: () => number = Math.random) {
+  const tierCandidates = FORGE_RECIPES.filter(
+    (r) => r.line === undefined && !r.dropOnly && r.tier <= grove.gearDropTier + 1 && r.tier >= Math.max(1, grove.gearDropTier)
+  );
+  return tierCandidates[Math.floor(rnd() * tierCandidates.length)] ?? FORGE_RECIPES[0];
+}
+
+/** A creature's stats by id (a ground's creature or a grove's beast). */
+export function huntFoeStats(target: HuntTarget): MonsterStats {
+  return target.grove ? groveStats(target.grove) : monsterStats(target.zi, target.monster.rank);
 }
 
 const dmg = (a: number, d: number) => (a <= 0 ? 0 : (a * a) / (a + Math.max(0, d)));
@@ -100,10 +230,15 @@ export function monsterStats(zi: number, rank: number): MonsterStats {
   const key = `${zi}:${rank}`;
   const cached = STATS_CACHE.get(key);
   if (cached) return cached;
+  const out = creatureStats(monsterLevel(zi, Math.min(rank, 10)), Math.min(COMBAT.maxTier, zi + 1), zi, rank);
+  STATS_CACHE.set(key, out);
+  return out;
+}
+
+/** A creature of this level, gear tier and rank, its XP from ground `zi`'s pace. */
+function creatureStats(level: number, tier: number, zi: number, rank: number): MonsterStats {
   // Built against the typical fighter of its level (game/combatMath.ts): about rankHits landed blows to fell, about
   // rankDamage of that fighter's health lost per fight; blows land 72% of the time on both sides at an even match.
-  const level = monsterLevel(zi, Math.min(rank, 10));
-  const tier = Math.min(COMBAT.maxTier, zi + 1);
   const r = Math.min(rank, 10);
   const hits = T.rankHits[r];
   const fightMs = (hits / COMBAT.baseHit) * T.styles.blade.attackMs;
@@ -119,7 +254,6 @@ export function monsterStats(zi: number, rank: number): MonsterStats {
     xp: Math.round((T.xpPerSec[zi] * fightMs * (1 + 0.04 * (r - 1)) * (r >= 10 ? T.guardianXpMult : 1)) / 1000),
     designMs: fightMs,
   };
-  STATS_CACHE.set(key, out);
   return out;
 }
 
@@ -467,8 +601,12 @@ export function huntXpFade(power: number, creatureLevel: number): number {
   return over <= 0 ? 1 : Math.max(T.huntXpFloor, 1 - over * T.huntXpStep);
 }
 
-/** The wait before the next creature: a guardian takes a while to rise again. */
-export const respawnFor = (monster: Pick<MonsterDef, "rank">): number => (monster.rank >= 10 ? T.guardianRespawnMs : T.respawnMs);
+/** The wait before the next creature: a guardian takes a while to rise again, a grove's alpha longer (groveRespawnMs). */
+export function respawnFor(monster: Pick<MonsterDef, "rank" | "id">): number {
+  const grove = groveHunt(monster.id)?.grove;
+  if (grove) return groveRespawnMs(grove);
+  return monster.rank >= 10 ? T.guardianRespawnMs : T.respawnMs;
+}
 
 export function fightPreview(p: HuntProfile, monster: MonsterDef, ms: MonsterStats, kills = 0): FightPreview {
   const matchup = monster.weak === p.style ? "weak" : monster.resist === p.style ? "resist" : "even";
@@ -547,7 +685,7 @@ export function startHunt(state: GameState, zoneId: string, monsterId: string): 
   const zi = zoneIndexOf(zoneId);
   const zone = ZONES[zi];
   const found = findMonster(monsterId);
-  if (!zone || !found || found.zone.id !== zoneId) return null;
+  if (!zone || !found || found.grove || found.zone.id !== zoneId) return null;
   if (!zoneUnlocked(state, zi) || !monsterUnlocked(state, zone, found.monster)) return null;
   const prof = huntProfile(state);
   const m = getMartial(state);
@@ -557,6 +695,25 @@ export function startHunt(state: GameState, zoneId: string, monsterId: string): 
     activeTask: { kind: "hunt", zoneId, monsterId, progressMs: 0 },
     martial: { ...m, hp: fresh || m.hp <= 0 ? prof.maxHp : Math.min(m.hp, prof.maxHp) },
     log: logLine(state, `Began hunting ${found.monster.name} in ${zone.name}.`),
+  };
+}
+
+/** Is this grove open to you (its Mountain Gate level)? */
+export const groveOpen = (state: GameState, grove: SecretGroveDef) => (state.buildings?.grand_gate ?? 0) >= grove.minGateLevel;
+
+/** Hunt a Secret Grove's beast in the activity slot, like a ground's creature: it runs offline, each kill yields the
+ *  grove's spoils (rollGroveKill). The hands-on duel stays for those who want to fight it themselves. */
+export function startGroveHunt(state: GameState, groveId: string): GameState | null {
+  const found = groveHunt(groveId);
+  if (!found?.grove || !groveOpen(state, found.grove)) return null;
+  const prof = huntProfile(state);
+  const m = getMartial(state);
+  const fresh = state.activeTask?.kind !== "hunt";
+  return {
+    ...state,
+    activeTask: { kind: "hunt", zoneId: found.zone.id, monsterId: groveId, progressMs: 0 },
+    martial: { ...m, hp: fresh || m.hp <= 0 ? prof.maxHp : Math.min(m.hp, prof.maxHp) },
+    log: logLine(state, `Began hunting ${found.monster.name} in ${found.grove.name}.`),
   };
 }
 
@@ -596,16 +753,16 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
   if (task?.kind !== "hunt" || elapsedMs <= 0) return { state: prev, report };
   const found = findMonster(task.monsterId);
   if (!found) return { state: { ...prev, activeTask: null }, report };
-  const { zone, zi, monster } = found;
+  const { zone, zi, monster, grove } = found;
 
   const rates = calculateEconomyRates(prev);
   const p = huntProfile(prev, rates);
-  const ms = monsterStats(zi, monster.rank);
+  const ms = huntFoeStats(found);
   const m0 = getMartial(prev);
   const kills0 = m0.kills[monster.id] ?? 0;
   const fp = fightPreview(p, monster, ms, kills0);
   const cycleMs = fp.fightMs + respawnFor(monster);
-  const isGuardian = monster.rank >= 10;
+  const isGuardian = !grove && monster.rank >= 10;
 
   let hp = m0.hp > 0 ? Math.min(m0.hp, p.maxHp) : p.maxHp;
   let total = task.progressMs + elapsedMs;
@@ -631,8 +788,12 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
   let cubs = 0;
   const newGear = [] as GameState["inventoryGear"];
   let retreated = false;
-  const keepsake = trophyChance(monster.rank);
+  // Grove beasts leave no keepsake (the Collection Log keeps the grounds' creatures).
+  const keepsake = grove ? 0 : trophyChance(monster.rank);
   let trophies = 0;
+  // A grove's beast yields a won duel's spoils at each kill (rollGroveKill).
+  let groveStones = 0;
+  const groveGear: string[] = [];
 
   // A cycle is the fight, then the walk to the next creature. The kill (and its spoils) counts the moment
   // the fight ends; the walk follows as negative progress ([-respawnMs, 0) while walking).
@@ -649,6 +810,26 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
     hp -= fp.dmgPerFight;
     total -= cycleMs;
     report.kills += 1;
+    if (grove) {
+      const sp = rollGroveKill(prev, grove, Math.random, rates);
+      groveStones += sp.stones;
+      for (const r of sp.resources) {
+        resources[r.key] = (resources[r.key] ?? 0) + r.qty;
+        report.drops[r.key] = (report.drops[r.key] ?? 0) + r.qty;
+      }
+      // Offline a night's grove hunt can find a good deal of gear: keep it all (a ground's creatures find far less).
+      if (sp.gear && newGear.length < 40) {
+        const g = createGearInstance(sp.gear.recipe, sp.gear.rarity);
+        newGear.push(g);
+        report.gear.push(`[${g.rarity}] ${g.name}`);
+        groveGear.push(sp.gear.recipe.id);
+      }
+      hp = Math.min(p.maxHp, hp + p.maxHp * (T.respawnRegen + p.mendPerKill));
+      while (m0.autoEat && hp < p.maxHp * m0.eatAt && eat()) {
+        /* eat up to the threshold */
+      }
+      continue;
+    }
     // Loot.
     for (const d of monster.drops) {
       if (Math.random() >= d.chance) continue;
@@ -680,7 +861,7 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
       /* eat up to the threshold */
     }
   }
-  report.stones += Math.round(stonesPerKill * report.kills);
+  report.stones += grove ? groveStones : Math.round(stonesPerKill * report.kills);
   // A keepsake already in the log goes to the Treasure Pavilion for stones.
   const trophyId = `trophy:${monster.id}`;
   const trophyIsNew = trophies > 0 && !(getCollection(prev).got[trophyId] > 0);
@@ -722,11 +903,14 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
     });
   if (retreated) recent.unshift({ at: now, monsterId: monster.id, text: `Fell back from ${monster.name}: out of food and nearly spent.` });
   const discovered = new Set(prev.discoveredIds);
-  if (report.kills > 0) discovered.add(`mon:${monster.id}`);
+  if (report.kills > 0) discovered.add(grove ? `grove:${grove.id}` : `mon:${monster.id}`);
+  groveGear.forEach((id) => discovered.add(`recipe:${id}`));
   Object.keys(report.drops).forEach((k) => discovered.add(`res:${k}`));
   state = {
     ...state,
     discoveredIds: discovered.size !== prev.discoveredIds.length ? Array.from(discovered) : prev.discoveredIds,
+    // Grove beasts felled on the hunt count as groves cleared, as a won duel does.
+    counters: grove && report.kills > 0 ? { ...state.counters, groves: (state.counters?.groves ?? 0) + report.kills } : state.counters,
     martial: {
       ...m0,
       hp: retreated ? p.maxHp : hp,
@@ -745,7 +929,7 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
     },
   };
   if (retreated)
-    state = { ...state, log: logLine(state, `Fell back from ${monster.name} in ${zone.name}: out of food. Cook more, or hunt something easier.`) };
+    state = { ...state, log: logLine(state, `Fell back from ${monster.name} in ${grove ? grove.name : zone.name}: out of food. Cook more, or hunt something easier.`) };
   if (newGear.length > 0) state = { ...state, log: logLine(state, `Hunting spoils: ${report.gear.join(", ")}.`) };
   if (trophies > 0) {
     const name = TROPHIES[monster.id]?.name ?? `${monster.name}’s keepsake`;
@@ -757,7 +941,7 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
   }
   if (isGuardian && report.kills > 0) state = guardianFalls(state, zi, kills0, report.kills, cubs, p.companionId ?? undefined, now);
   // Now and then a sealed slip for a treasure trail (game/trails.ts).
-  if (report.kills > 0) state = rollSlipForKills(state, zi, report.kills, now);
+  if (report.kills > 0) state = rollSlipForKills(state, grove ? groveGroundIndex(grove) : zi, report.kills, now);
   if (report.xp > 0) {
     // Your hunting companion (and your party) fight beside you and grow from it.
     const share = Math.round(report.xp * T.companionXpShare);

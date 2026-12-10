@@ -1025,7 +1025,7 @@ const meiying: CompanionStoryPack = {
         reqTrust: 60,
         reqStones: 1200,
         reqPower: 3800,
-        reqResources: { moon_pearl: 6, heartwood_seed: 2 },
+        reqResources: { moon_pearl: 6 },
         reqIncense: 2,
         rewardInsight: 3,
         rewardStones: 1500,
@@ -1247,7 +1247,7 @@ const shuyao: CompanionStoryPack = {
         title: "IV. A Letter Back",
         chapterTheme: "covenant",
         storyPrompt:
-          "Shu Yao wants to burn the old veil and write a new letter, to you, this time, to be read aloud. Bring a Heartwood Seed for the hall's living heart, Spirit Crystals for a bell that will ring even in the Abyss, and incense for a rite four hundred years overdue.",
+          "Shu Yao wants to burn the old veil and write a new letter, to you, this time, to be read aloud. Bring Ghost-Willow timber for the hall's living heart, Spirit Crystals for a bell that will ring even in the Abyss, and incense for a rite four hundred years overdue.",
         completionReply:
           "*The veil burns silver. She reads her letter in a voice so soft the whole hall leans in to hear.* “To the one who did not come to save me, but came anyway: this one has stopped waiting. She would like, if it please you, to start walking. Beside you, if you'll slow down.” *She folds it into your hand, then, astonishingly, laughs.* “You'll have to slow down a great deal. Ghosts drift.”",
         innerThought: "No veil. No altar. No one deciding for me. I wrote it myself, and he read it twice.",
@@ -1255,7 +1255,7 @@ const shuyao: CompanionStoryPack = {
         reqTrust: 60,
         reqStones: 1150,
         reqPower: 3800,
-        reqResources: { heartwood_seed: 2, spirit_crystal: 20 },
+        reqResources: { ghost_willow: 10, spirit_crystal: 20 },
         reqIncense: 2,
         rewardInsight: 3,
         rewardStones: 1450,
@@ -2339,7 +2339,7 @@ const lingxiao: CompanionStoryPack = {
         reqTrust: 46,
         reqStones: 1100,
         reqResources: { qilin_horn: 4, roc_feather: 8 },
-        reqScrolls: { thunderWard: 2 },
+        reqScrolls: { lightningScroll: 2 },
         rewardInsight: 2,
         rewardStones: 1300,
         affGain: 7,
@@ -2574,7 +2574,7 @@ const moqing: CompanionStoryPack = {
         title: "IV. The Name Returned",
         chapterTheme: "covenant",
         storyPrompt:
-          "On Cloudpeak's ridge, under the nameless star, Mo Qing performs the rite his line has waited ten thousand years to perform: giving the founder back his surname. Bring a Dao Fruit for the offering and Ancient Turtle Shell for the divination plate, and the strength to receive it.",
+          "On Cloudpeak's ridge, under the nameless star, Mo Qing performs the rite his line has waited ten thousand years to perform: giving the founder back his surname. Bring a Dao Fruit for the offering and Jade Shell for the divination plate, and the strength to receive it.",
         completionReply:
           "*He speaks the rite in the old Cloudpeak dialect nobody has used in ten millennia, and holds out his hands, empty.* “The name is returned, Sect Master. Founder.” *His voice cracks into a laugh.* “Brother. I've decided on brother. A founder is too much for an old man to serve breakfast to.” *He ties the blindfold back on, smiling.* “I'll keep it for the dark days. I've seen what I needed.”",
         innerThought: "Ten thousand years of disciples kept a name for him. I'm the lucky one who got to give it back.",
@@ -2582,7 +2582,7 @@ const moqing: CompanionStoryPack = {
         reqTrust: 60,
         reqStones: 1700,
         reqPower: 5600,
-        reqResources: { dao_fruit: 1, turtle_shell: 2 },
+        reqResources: { dao_fruit: 1, jade_shell: 4 },
         reqIncense: 2,
         rewardInsight: 3,
         rewardStones: 2000,
@@ -2755,7 +2755,7 @@ const huaqing: CompanionStoryPack = {
         title: "III. The Crown on the Floor",
         chapterTheme: "crisis",
         storyPrompt:
-          "The coronation trial in the Jade Hall, before the duel the Script wrote to end it. Jiang Wuya, glowing with destiny, kneels before the Cloud Throne for the crown the Script promised him. Hua Qing has the ledgers in her sleeve and a choice to make. Bring Phoenix Feathers and thunder wards for what follows, and stand where she can see you.",
+          "The coronation trial in the Jade Hall, before the duel the Script wrote to end it. Jiang Wuya, glowing with destiny, kneels before the Cloud Throne for the crown the Script promised him. Hua Qing has the ledgers in her sleeve and a choice to make. Bring Phoenix Feathers and thunder talismans for what follows, and stand where she can see you.",
         completionReply:
           "*She rises, lifts the crown from her own head, and sets it on the floor between Jiang Wuya and you.* “Heaven expects me to give this away. Very well. Whoever wants it may pick it up.” *Jiang Wuya lunges. You don't move.* *The Empress watches the Saint-Son kneeling in the dust clutching a crown no one handed him, then reads the ledgers aloud to the entire Citadel.* *Afterwards she says,* “You didn't reach for it.” *You say it looked heavy.* *For the first time in three thousand years the Empress of the Upper Heavens laughs out loud in public.*",
         innerThought: "He let the boy have the crown so the whole Citadel could watch him hold it wrong. I've never wanted to kiss a man more.",
@@ -2763,7 +2763,7 @@ const huaqing: CompanionStoryPack = {
         reqTrust: 46,
         reqStones: 1200,
         reqResources: { phoenix_feather: 3, roc_feather: 10 },
-        reqScrolls: { thunderWard: 2 },
+        reqScrolls: { lightningScroll: 2 },
         rewardInsight: 2,
         rewardStones: 1400,
         affGain: 7,

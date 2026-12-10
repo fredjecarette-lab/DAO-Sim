@@ -124,7 +124,9 @@ export interface MartialState {
 /** The hunt running in the activity slot. */
 export interface HuntTask {
   kind: "hunt";
+  /** The ground it runs in (for a grove hunt, the ground the grove lies in). */
   zoneId: string;
+  /** A ground's creature, or a Secret Grove's id ("grove_…") for an idle grove hunt (martialEngine.groveHunt). */
   monsterId: string;
   progressMs: number;
 }

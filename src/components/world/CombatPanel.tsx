@@ -18,6 +18,7 @@ import { ZONES } from "../../data/martial/zones";
 import type { GroveSpoils } from "../../game/groveSpoils";
 import { groveRepeatPref, setGroveRepeatPref } from "../../utils/duelPrefs";
 import { RARITY_STYLE, RESOURCES } from "../../data/craftingData";
+import { duelRoomFor, type DuelSupply } from "../../game/duelSupplies";
 /** A realm's invader in their own painting (`invaders/<realm id>`), else an echo of them that haunts the Relic Ruins,
  *  else an ink silhouette of one of their kind. */
 const INVADER_ECHO: Record<string, string> = { azure_mist_valley: "relic_ruins_exiled_genius_echo", ashen_blade_wastes: "relic_ruins_war_god_echo" };
@@ -26,7 +27,8 @@ const INVADER_STAND_IN = ["relic_ruins_exiled_genius_echo", "frostveil_steppe_fr
 const hashId = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 
 type CombatAction = "strike" | "palm" | "guard" | "dodge" | "combo" | "retreat";
-type CombatItem = "shieldTalisman" | "lightningScroll" | "bloodSeal" | "qiPill";
+/** A duel supply: `${kind}:${key}` (game/duelSupplies.ts). */
+type CombatItem = string;
 
 interface CombatPanelProps {
   /** Your fighting style (for the strike effect). */
@@ -51,6 +53,8 @@ interface CombatPanelProps {
   partyMembers: Companion[];
   scrolls: Record<ScrollKey, number>;
   qiPillCount: number;
+  /** The belt: what you hold for duels (game/duelSupplies.ts duelBelt). */
+  supplies?: { supply: DuelSupply; count: number }[];
   onCombatAction: (action: CombatAction) => void;
   onUseCombatItem: (item: CombatItem) => void;
   onToggleAutoBattle?: () => void;
@@ -122,8 +126,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
   critChancePct,
   lifestealPct,
   partyMembers,
-  scrolls,
-  qiPillCount,
+  supplies = [],
   onCombatAction,
   onUseCombatItem,
   onToggleAutoBattle,
@@ -185,12 +188,6 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
   const weaken = Math.round((combat.enemyWeakenPct ?? 0) * 100);
   const comboOk = Boolean(combat.comboReady) && partyMembers.length > 0;
 
-  const belt: { id: CombatItem; kind: "scroll" | "pill"; label: string; count: number }[] = [
-    { id: "shieldTalisman", kind: "scroll", label: "Shield", count: scrolls.shieldTalisman ?? 0 },
-    { id: "lightningScroll", kind: "scroll", label: "Lightning", count: scrolls.lightningScroll ?? 0 },
-    { id: "bloodSeal", kind: "scroll", label: "Siphon", count: scrolls.bloodSeal ?? 0 },
-    { id: "qiPill", kind: "pill", label: "Qi Pill", count: qiPillCount },
-  ];
 
   return (
     <Panel animate className="space-y-4">
@@ -314,23 +311,30 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
             </Button>
           </div>
 
-          {/* Scroll & pill belt */}
-          <div className="grid grid-cols-4 gap-1.5">
-            {belt.map((b) => (
-              <button
-                key={b.id}
-                type="button"
-                disabled={b.count <= 0}
-                onClick={() => onUseCombatItem(b.id)}
-                className="pressable flex min-h-[44px] flex-col items-center gap-0.5 rounded-lg bg-paper-4 px-1 py-1.5 disabled:opacity-40"
-              >
-                <ItemIcon kind={b.kind} itemKey={b.id} size={30} />
-                <span className="w-full truncate text-center text-[11px] font-semibold text-ink-2">
-                  {b.label} <span className="tabular-nums text-ink-3">{b.count}</span>
-                </span>
-              </button>
-            ))}
-          </div>
+          {/* The belt: what you hold for duels, best of each kind (food, pill, ward, strike, siphon, war). */}
+          {supplies.length === 0 ? (
+            <p className="text-[12px] text-ink-3">No pills, talismans or food</p>
+          ) : (
+            <div className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${Math.max(4, supplies.length)}, minmax(0, 1fr))` }}>
+              {supplies.map(({ supply: b, count }) => (
+                <button
+                  key={b.id}
+                  type="button"
+                  aria-label={`${b.name} ×${count}`}
+                  title={b.name}
+                  disabled={count <= 0 || !duelRoomFor(b.kind, combat.suppliesUsed)}
+                  onClick={() => onUseCombatItem(b.id)}
+                  className="pressable relative flex min-h-[44px] flex-col items-center gap-0.5 rounded-lg bg-paper-4 px-1 py-1.5 disabled:opacity-40"
+                >
+                  <ItemIcon kind={b.kind} itemKey={b.key} size={30} />
+                  <span className="absolute right-1 top-1 rounded-full bg-paper px-1 text-[10px] font-bold tabular-nums leading-tight text-ink-2">
+                    {count}
+                  </span>
+                  <span className="w-full truncate text-center text-[11px] font-semibold text-ink-2">{b.short}</span>
+                </button>
+              ))}
+            </div>
+          )}
           </div>
           </SmoothCollapse>
         </div>

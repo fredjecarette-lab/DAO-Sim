@@ -486,14 +486,16 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
                   tier === "ruins"
                     ? {
                         background: theme.paperHi,
-                        color: "var(--ink-2, #43434b)",
+                        color: "#43434b",
                         boxShadow: `0 0 0 1px rgba(21,21,26,0.28), 0 2px 5px -2px rgba(10,10,14,0.35)`,
                       }
                     : {
-                        background: "var(--ink, #15151a)",
-                        color: "var(--paper-4, #fcfbf8)",
+                        // Fixed colours: the painting is the same in both themes (the dark theme inverts --ink and
+                        // --paper-4, which turned the plaques cream with faint gold levels).
+                        background: "#15151a",
+                        color: "#fcfbf8",
                         boxShadow:
-                          "0 0 0 1px var(--gold-2, #d6bc7c), inset 0 0 0 2px var(--ink, #15151a), inset 0 0 0 2.6px rgba(214,188,124,0.35), 0 3px 6px -2px rgba(10,10,14,0.5)",
+                          "0 0 0 1px var(--gold-2, #d6bc7c), inset 0 0 0 2px #15151a, inset 0 0 0 2.6px rgba(214,188,124,0.35), 0 3px 6px -2px rgba(10,10,14,0.5)",
                       }
                 }
               >
@@ -504,7 +506,7 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
                   className="mt-[2px] flex items-center gap-[2px] font-bold tabular-nums"
                   style={{
                     fontSize: "clamp(9px, 2.8cqw, 10.5px)",
-                    color: tier === "ruins" ? "var(--ink-3, #7b7a82)" : "var(--gold-2, #d6bc7c)",
+                    color: tier === "ruins" ? "#7b7a82" : "#d6bc7c",
                   }}
                 >
                   {usable ? (

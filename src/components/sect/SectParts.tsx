@@ -99,7 +99,7 @@ export const NeedChip: React.FC<{
     </span>
   );
 };
-const SOURCE_KINDS: SourceKind[] = ["resource", "crop", "pill", "scroll", "dish"];
+const SOURCE_KINDS: SourceKind[] = ["resource", "crop", "seed", "pill", "scroll", "dish", "tool", "gear"];
 
 /** A cost as NeedChips (used by upgrades, studies, drills, soil and expedition supplies). */
 export const CostChipRow: React.FC<{ lines: CostLine[]; showNames?: boolean; className?: string }> = ({

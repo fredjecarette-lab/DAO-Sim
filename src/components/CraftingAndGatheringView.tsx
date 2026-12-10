@@ -200,7 +200,7 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
             return (
               <div key={res.key} className="min-w-0">
                 <ItemIcon kind="resource" itemKey={res.key} />
-                <div className="mt-0.5 truncate text-[11px] text-ink-3">{res.name}</div>
+                <div className="mt-0.5 line-clamp-2 break-words text-[11px] leading-tight text-ink-3">{res.name}</div>
                 <div className="text-[11.5px] font-bold leading-none tabular-nums text-ink">{formatNum(count)}</div>
               </div>
             );
@@ -211,7 +211,7 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
             type="button"
             aria-expanded={allMaterials}
             onClick={() => setAllMaterials((o) => !o)}
-            className="pressable mt-1 flex min-h-[44px] items-center text-[12.5px] font-semibold text-vermilion"
+            className="pressable mt-1 flex min-h-[44px] items-center text-[12.5px] font-semibold cta-link text-vermilion"
           >
             {allMaterials ? "Top ten only" : `All materials (${owned.length}) ›`}
           </button>

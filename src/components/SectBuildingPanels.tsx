@@ -683,7 +683,7 @@ export const InnerPavilionPanel: React.FC<{
         <ScrollHeader title="Sanctuary" />
         <div className="grid grid-cols-2 gap-2">
           <StatTile label="Companion aura" value={`+${auraPct}% Qi`} tone="jade" />
-          <StatTile label="Gift bond" value={`+${romanceBonus}`} tone="vermilion" sub="affection / gift" />
+          <StatTile label="Gift bond" value={`+${romanceBonus}`} tone="vermilion" sub="per gift" />
           <StatTile label="Gatherings" value={`+${Math.round((pavilionGatheringWarmth(game) - 1) * 100)}%`} sub="bonds built" />
           <StatTile label="Residents" value={residents.length} />
           <StatTile label="Lotus incense" value={incenseCount} tone="gold" />
@@ -817,7 +817,7 @@ export const BuildingHeader: React.FC<{
               {usable ? `Lv.${level}` : "Ruins"}
             </span>
           </div>
-          {!compact && <p className="truncate text-[12px] leading-snug text-[#eadcc0]/90">{BUILDING_ACTIVITY[buildingId]}</p>}
+          {!compact && <p className="sleek-hide truncate text-[12px] leading-snug text-[#eadcc0]/90">{BUILDING_ACTIVITY[buildingId]}</p>}
         </div>
       </div>
       {children}

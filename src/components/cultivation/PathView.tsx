@@ -127,7 +127,10 @@ export const PathView: React.FC<PathViewProps> = ({
             value={secluded && c.seclusion ? `${formatDuration(c.seclusion.endsAt - now)} left` : game.realmIndex < T.seclusionMinRealm ? "From Qi Condensation" : "Ready"}
             onClick={onOpenSeclusion}
           />
-          <Row label="Meridians" value={`${c.acupoints.length} acupoints · ${CHANNELS.filter((ch) => [0, 1, 2].every((i) => c.acupoints.includes(acupointId(ch.id, i)))).length} channels`} onClick={onOpenMeridians} />
+          {(() => {
+            const full = CHANNELS.filter((ch) => [0, 1, 2].every((i) => c.acupoints.includes(acupointId(ch.id, i)))).length;
+            return <Row label="Meridians" value={`${c.acupoints.length} acupoints · ${full} ${full === 1 ? "channel" : "channels"}`} onClick={onOpenMeridians} />;
+          })()}
         </div>
       </Panel>
 

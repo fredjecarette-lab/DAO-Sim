@@ -11,7 +11,7 @@ import { SKILL_TUNING } from "../data/skills/tuning";
 import type { JobStation } from "../data/timedActions";
 import { STANCE_SHARES, VITALITY_SHARE } from "./combatMath";
 import { STATION_SKILL, craftFailChance, gatherActionMs, planCraft, skillLevel, skillXpMult } from "./skillsEngine";
-import { fightPreview, findMonster, getMartial, huntProfile, monsterStats } from "./martialEngine";
+import { fightPreview, findMonster, getMartial, huntFoeStats, huntProfile } from "./martialEngine";
 
 export interface XpRate {
   /** XP an hour at the current pace. */
@@ -32,7 +32,7 @@ export function xpPerHour(state: GameState, skill: IdleSkillId, now = Date.now()
     const found = findMonster(task.monsterId);
     if (!found) return 0;
     const m = getMartial(state);
-    const fp = fightPreview(huntProfile(state), found.monster, monsterStats(found.zi, found.monster.rank), m.kills[found.monster.id] ?? 0);
+    const fp = fightPreview(huntProfile(state), found.monster, huntFoeStats(found), m.kills[found.monster.id] ?? 0);
     const sh = STANCE_SHARES[m.stance ?? "balanced"];
     const share =
       skill === "vitality" ? VITALITY_SHARE : skill === "might" ? sh.might : skill === "ironbody" ? sh.ironbody : skill === m.style ? sh.style : 0;

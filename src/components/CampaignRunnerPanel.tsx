@@ -12,7 +12,8 @@ import {
 import { PILLS } from "../data/gameData";
 import { SCROLL_RECIPES } from "../data/craftingData";
 import { campaignFinale, evaluateCampaignPrep, getCampaignStages, PROVISION_LEVEL_SPAN } from "../data/worldData";
-import { Button, InkIcon, Panel, ProgressBar, Seal, Sheet, Stagger, cx } from "./ui";
+import { Button, InkIcon, ItemIcon, Panel, ProgressBar, Seal, Sheet, Stagger, cx } from "./ui";
+import { duelBelt } from "../game/duelSupplies";
 import { ArtThumb, About, Tag } from "./world/parts";
 import { FRONTIER_ART } from "./world/art";
 
@@ -69,22 +70,25 @@ export const CampaignPrepCard: React.FC<CampaignPrepCardProps> = ({
       label: "Provisions",
       value: report.dishTooWeak ? `${report.dishName}: too weak` : `${report.dishCount}/${report.spec.minDishes} ${report.dishName ?? "dishes"}`,
       ok: report.provisionsOk,
-      tip: `Cook and choose a dish of Cooking Lv.${Math.max(1, t.recommendedPower - PROVISION_LEVEL_SPAN)} or higher on the Hunt tab: you eat it when hurt in the duel. Missing: foe +5%.`,
+      tip: `Dishes of Cooking Lv.${Math.max(1, t.recommendedPower - PROVISION_LEVEL_SPAN)}+, eaten when hurt in the duel (your chosen food first). Missing: foe +5%.`,
       fix: onOpenSkill ? [{ label: "Cook", go: () => onOpenSkill("cooking") }] : [],
     },
     {
       label: "Supplies",
       value: `${report.pillsCount}/${report.spec.minPills} pills · ${report.scrollsCount}/${report.spec.minScrolls} talismans`,
       ok: report.suppliesOk,
-      tip: "Brew Qi Pills and scribe talismans. Missing: −15% HP on the march.",
+      tip: "Qi Pills or war pills; ward, strike or war talismans. Used in the duel. Missing: −15% HP on the march.",
       fix: onOpenSkill
         ? [
             { label: "Brew", go: () => onOpenSkill("alchemy") },
             { label: "Scribe", go: () => onOpenSkill("scribing") },
           ]
         : [],
+      belt: true,
     },
   ];
+  // What the duel will reach for besides food (pill, ward, strike, siphon, war item).
+  const belt = duelBelt(game, 0, false);
   const tone = report.unpreparedRisk ? "vermilion" : report.score < 4 ? "gold" : "jade";
 
   return (
@@ -129,6 +133,16 @@ export const CampaignPrepCard: React.FC<CampaignPrepCardProps> = ({
                 <span className="text-[13px] font-semibold text-ink">{c.label}</span>
                 <span className="text-right text-[12px] font-semibold tabular-nums text-ink-2">{c.value}</span>
               </div>
+              {"belt" in c && belt.length > 0 && (
+                <div className="mt-1.5 flex flex-wrap gap-1.5">
+                  {belt.map(({ supply, count }) => (
+                    <span key={supply.id} title={supply.name} className="flex items-center gap-1 rounded-md bg-paper-4 py-0.5 pl-0.5 pr-1.5 text-[11px] font-semibold tabular-nums text-ink-2">
+                      <ItemIcon kind={supply.kind} itemKey={supply.key} size={22} />
+                      {count}
+                    </span>
+                  ))}
+                </div>
+              )}
               {!c.ok && <p className="mt-0.5 text-[11.5px] text-vermilion">{c.tip}</p>}
               {!c.ok && c.fix.length > 0 && (
                 <div className="mt-2 flex flex-wrap gap-2">

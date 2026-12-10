@@ -40,7 +40,7 @@ function entryDetails(e: Entry): { line?: string; desc: string; sources: ItemSou
     return {
       line: `${skill} tool · ${bonus} · needs ${skill} Lv.${t.reqSkill}`,
       desc: t.desc,
-      sources: [{ text: "Forged at the Artifact Forge.", need: `Forging Lv.${t.reqForging}`, tab: "sect", sub: "forge", cta: "To the Forge" }],
+      sources: whereToFind("tool", t.id),
     };
   }
   const p = SPIRIT_PETS.find((x) => x.id === e.key);

@@ -113,7 +113,7 @@ export const PetitionsPanel: React.FC<{ game: GameState; onGrant: (id: string) =
   return (
     <Panel animate>
       <ScrollHeader title="Petitions" meta={`${granted}/${PETITIONS.length} granted`} />
-      <p className="-mt-1 mb-2.5 text-[11.5px] leading-snug text-ink-3">
+      <p className="sleek-hide -mt-1 mb-2.5 text-[11.5px] leading-snug text-ink-3">
         Letters from the regions you have opened
       </p>
       {open.length === 0 ? (

@@ -121,7 +121,7 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
       width="lg"
       closeLabel="Close character creator"
       title={isOpeningCreation ? "Reincarnation of the Fallen Sovereign" : "Identity & Wardrobe"}
-      subtitle={isOpeningCreation ? "Shape the vessel your soul awakens in" : "Name · bloodline · attire · pose"}
+      subtitle={isOpeningCreation ? "Shape the vessel your soul awakens in" : undefined}
       leading={<Seal glyph="魂" tone="vermilion" size={30} />}
       footer={
         tab === "identity" ? (
@@ -255,7 +255,7 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
             ] as [string, string, CostumeDef[]][]).map(([title, note, list]) => (
               <section key={title}>
                 <ScrollHeader title={title} level={4} className="mb-0" />
-                <p className="text-[11.5px] leading-snug text-ink-3">{note}</p>
+                <p className="sleek-hide text-[11.5px] leading-snug text-ink-3">{note}</p>
                 <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
                   {list.map((costume) => {
                     const unlocked = game.protagonist.unlockedCostumes.includes(costume.id);

@@ -123,7 +123,7 @@ export const DaoPathTab: React.FC<DaoPathTabProps> = ({
         />
         {dispatches.length === 0 ? (
           <p className="text-[12.5px] leading-relaxed text-ink-3">
-            None waiting · seek a mountain rumour for a scene
+            None waiting
           </p>
         ) : (
           <ul className="divide-y divide-[color:var(--hairline)]">

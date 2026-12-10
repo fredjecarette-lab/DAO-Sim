@@ -16,6 +16,7 @@ import { collectionProgress, markFindsShown, recordFinds, syncCollection, unshow
 import { formatNum } from "../src/utils/formatNum";
 import { canWear, grantCombatXp, setCombatStance, huntProfile, fightPreview, idleEndurance, monsterStats, setHuntCompanion } from "../src/game/martialEngine";
 import { dishHeal, duelFoe, typicalHp } from "../src/game/combatMath";
+import { DUEL_AUTO, autoDuelPicks, campaignSupplyCounts, duelBelt, duelDish, duelSupplyOf, spendDuelSupply, type DuelMoment } from "../src/game/duelSupplies";
 import { MARTIAL_TUNING } from "../src/data/martial/tuning";
 import { buyGroundWrit, companionWeaponAttack, gearFightStats, getMartial, groundWritCost, zoneUnlocked } from "../src/game/martialEngine";
 import { HUNT_PERKS, huntPerks } from "../src/data/martial/huntCompanions";
@@ -85,6 +86,8 @@ import {
 } from "../src/game/consequences";
 import { ZONES } from "../src/data/martial/zones";
 import { startHunt, stepHunt, zoneCreatures } from "../src/game/martialEngine";
+import { groveHunt, groveRespawnMs, groveStats, groveGroundIndex, huntFoeStats, rollGroveKill, startGroveHunt } from "../src/game/martialEngine";
+import { rollGroveSpoils } from "../src/game/groveSpoils";
 import { stepLifeSkills } from "../src/game/skillsEngine";
 import type { Companion, DialogueTone, GameState, GearInstance, GearRarity } from "../src/types/game";
 import { COMPANION_TALKS, REACH_OUTS, loadCompanionTalks } from "../src/data/companions";
@@ -120,7 +123,7 @@ import { SOCIAL_PACING, canAutoWhisper, canMessage, canObserve, countSocial, tal
 import { COMPANION_LIVING } from "../src/data/companions";
 import { closenessContent, closenessKinds, hangoutToday, queueReactions, shareCloseness, spendTime } from "../src/game/livingTogether";
 import { GEAR_LINE_RECIPES } from "../src/data/martial/gearLines";
-import { refillBounties, getBounties, bountyDef, bountyAmount, claimBounty, swapBounty } from "../src/game/bounties";
+import { refillBounties, getBounties, bountyDef, bountyAmount, bountySpareGear, claimBounty, swapBounty } from "../src/game/bounties";
 import { BOUNTY_POOL } from "../src/data/bounties";
 import { BOND_LADDER } from "../src/data/companions/bondLadder";
 import { getCompanionPack } from "../src/data/companions";
@@ -128,6 +131,10 @@ import { bondRung } from "../src/game/bondLadder";
 import { toggleInnerCircle } from "../src/game/innerCircle";
 import { claimExpedition, expeditionCost, startExpedition } from "../src/game/expeditions";
 import { EXPEDITIONS } from "../src/data/expeditions";
+import { whereToFind, type SourceKind } from "../src/data/itemSources";
+import { CROPS as GARDEN_CROPS } from "../src/data/gameData";
+import { SECRET_GROVES as ALL_GROVES } from "../src/data/craftingData";
+import { CITIES as ALL_CITIES } from "../src/data/worldData";
 import { MASTERY, masteryTotals } from "../src/data/skills/mastery";
 import { XP_TABLE } from "../src/data/skills/xp";
 import { skillOwnSpeed } from "../src/data/skills/bonuses";
@@ -142,7 +149,9 @@ import { storyBringsIn, storyIntroOf } from "../src/data/storyIntro";
 import { DISHES as ALL_DISHES } from "../src/data/skills/recipes";
 import { SPIRIT_PETS as ALL_PETS } from "../src/data/skills/milestones";
 import { sectWalkers } from "../src/game/sectWalkers";
-import { BOND_PACING, bondScenePace, stampBondScenes, talkOutgrown } from "../src/game/bondPacing";
+import { BOND_PACING, bondScenePace, mainTalksHeard, stampBondScenes, talkOutgrown, talkWaitsForCostar } from "../src/game/bondPacing";
+import { taleBand, taleStepGate } from "../src/game/taleGates";
+import { COMPANION_PACKS } from "../src/data/companions";
 import { pairPick, pulseKey } from "../src/data/companionsRoster";
 import { evaluateTailoredGift, isTalkUnlocked, reachOutNotes } from "../src/data/guidedDialogue";
 import { computeRomanceStage } from "../src/data/gameData";
@@ -281,6 +290,64 @@ test("campaign preparation counts: a full kit and supplies, each gap costs on th
   assert.ok(ready.gearOk && ready.suppliesOk && ready.provisionsOk, JSON.stringify({ g: ready.gearPieces, n: ready.needPieces, d: ready.dishCount }));
   const marchReady = campaignMarchStart(ready);
   assert.ok(marchReady.heroHpPct > marchBare.heroHpPct && marchReady.bossWeakenPct > marchBare.bossWeakenPct, "preparing changed nothing");
+});
+
+test("duel supplies: food first, a pill when still low, a ward before a Heavy Strike, strikes only when losing", () => {
+  const base = defaultState();
+  const kit = {
+    ...base,
+    pills: { ...base.pills, qiPill: 5, furyPill: 2 },
+    scrolls: { ...base.scrolls, shieldTalisman: 3, mountainWard: 2, lightningScroll: 2, fiveThunderSeal: 1, bloodSeal: 2, huntersMark: 1 },
+    lifeSkills: { ...base.lifeSkills, provisionDishId: "grilled_minnow", dishes: { ...base.lifeSkills.dishes, grilled_minnow: 3, roast_game: 2 } },
+  } as typeof base;
+  const maxHp = 2000;
+  const at = (hp: number, foe: number, extra: Partial<DuelMoment> = {}) =>
+    autoDuelPicks(kit, { hp: hp * maxHp, maxHp, foeHp: foe * 5000, foeMaxHp: 5000, shielded: false, heavyNext: false, campaign: false, now: 0, ...extra }).map((s) => s.key);
+  // A fair fight going well uses nothing.
+  assert.deepEqual(at(0.85, 0.6), []);
+  // Hurt: food first; the chosen minnow is too slight for this health, so the better dish in the bag.
+  const hurt = at(0.4, 0.5);
+  assert.equal(hurt[0], "roast_game", JSON.stringify(hurt));
+  assert.equal(duelDish(kit, 200)?.key, "grilled_minnow", "your chosen food goes first when it is worth eating");
+  // Still low after eating: a Qi Pill too; with nothing to eat or swallow, the best ward.
+  const low = at(0.05, 0.5);
+  assert.deepEqual(low, ["roast_game", "qiPill"]);
+  const bare = { ...kit, pills: { ...kit.pills, qiPill: 0, furyPill: 0 }, lifeSkills: { ...kit.lifeSkills, dishes: {} } } as typeof base;
+  assert.equal(autoDuelPicks(bare, { hp: 600, maxHp, foeHp: 2500, foeMaxHp: 5000, shielded: false, heavyNext: false, campaign: false, now: 0 })[0]?.key, "mountainWard");
+  // A Heavy Strike coming: the best ward, not before it is needed.
+  assert.deepEqual(at(0.65, 0.5, { heavyNext: true }), ["mountainWard"]);
+  assert.deepEqual(at(0.65, 0.5, { heavyNext: true, shielded: true }), []);
+  // Losing the race: a strike (the strongest), a siphon when hurt; and a war pill once none is working.
+  assert.deepEqual(at(0.7, 0.95), ["fiveThunderSeal", "furyPill"]);
+  assert.ok(at(0.5, 0.95).includes("bloodSeal"));
+  // A campaign's throne duel takes a war pill at once; not while a pill's buff is working.
+  assert.deepEqual(at(0.95, 1, { campaign: true }), ["furyPill"]);
+  const buffed = { ...kit, lifeSkills: { ...kit.lifeSkills, buffs: [{ source: "pill" as const, itemId: "clarityPill", label: "", effects: { skillXp: 0.1 }, endsAt: 99 }] } };
+  assert.deepEqual(autoDuelPicks(buffed, { hp: 1900, maxHp, foeHp: 5000, foeMaxHp: 5000, shielded: false, heavyNext: false, campaign: true, now: 0 }).map((s) => s.key), ["huntersMark"]);
+  // A duel leaves time for a few of each.
+  assert.ok(!at(0.3, 0.5, { used: { dish: DUEL_AUTO.perDuel.dish } }).some((k) => k === "roast_game" || k === "grilled_minnow"));
+  assert.ok(!at(0.1, 0.5, { used: { pill: DUEL_AUTO.perDuel.pill } }).includes("qiPill"));
+  // Using one: it leaves the bag and does what it says.
+  const thunder = duelSupplyOf("scroll", "fiveThunderSeal")!;
+  const hit = spendDuelSupply(kit, thunder, maxHp, 100, 0)!;
+  assert.equal(hit.state.scrolls.fiveThunderSeal, 0);
+  assert.equal(hit.dmg, 480);
+  const siphon = spendDuelSupply(kit, duelSupplyOf("scroll", "bloodSeal")!, maxHp, 100, 0)!;
+  assert.equal(siphon.heal, Math.round(275 * 0.35));
+  const war = spendDuelSupply(kit, duelSupplyOf("pill", "furyPill")!, maxHp, 100, 0)!;
+  assert.ok(war.state.lifeSkills.buffs.some((b) => b.itemId === "furyPill" && (b.effects.huntAttack ?? 0) > 0) && war.state.pills.furyPill === 1);
+  // Higher Scribing tiers hit harder than the first talismans.
+  assert.ok(thunder.rank > duelSupplyOf("scroll", "lightningScroll")!.rank);
+  assert.ok(duelSupplyOf("scroll", "heavenSwordEdict")!.rank > thunder.rank);
+  // The belt shows what you hold, best of each kind, one row.
+  const belt = duelBelt(kit, maxHp).map((b) => b.supply.key);
+  assert.ok(belt.length <= 6 && belt.includes("qiPill") && belt.includes("mountainWard") && !belt.includes("shieldTalisman"), JSON.stringify(belt));
+  // The campaign check counts war pills, every fighting or war talisman, and every fit dish.
+  const sup = campaignSupplyCounts(kit);
+  assert.equal(sup.pills, 7);
+  assert.equal(sup.scrolls, 11);
+  const prep = evaluateCampaignPrep({ ...kit, lifeSkills: { ...kit.lifeSkills, provisionDishId: null } }, REALM_TARGETS[0], 10);
+  assert.equal(prep.dishCount, 5, "every fit dish in the bag counts");
 });
 
 test("Martial overhaul: a fair fight at your level, quick work once you outgrow it, gear tiers ask a level", () => {
@@ -873,6 +940,62 @@ test("guardians are hunted like any creature: first fall opens the next ground a
   assert.ok(after.inventoryGear.some((g) => g.rarity === "Legendary"), "its first fall dropped no legendary");
   assert.equal(after.inventoryGear.length - s!.inventoryGear.length, 1, "only the first fall is sure of gear");
   assert.equal(getMartial(after).kills[z.boss.id], report.kills);
+});
+
+test("groves on the idle hunt: kills yield a duel's spoils, run offline, and fall back without food", () => {
+  const base = { ...fresh(), tutorial: { ...fresh().tutorial, status: "done" } } as GameState;
+  const strong = { ...base, skillXp: { ...base.skillXp, blade: 200_000, ironbody: 200_000, might: 200_000, vitality: 200_000 } } as GameState;
+  const grove = ALL_GROVES.find((g) => g.id === "grove_mist_den")!;
+  // Every grove is a hunt target, in a real ground, with a wait that keeps its stones an hour level with that ground's elite.
+  for (const g of ALL_GROVES) {
+    const t = groveHunt(g.id);
+    assert.ok(t && t.grove === g && ZONES.includes(t.zone), `${g.id} is no hunt target`);
+    const gz = groveGroundIndex(g);
+    const elite = monsterStats(gz, 9);
+    const groveH = (g.rewardStones * 3_600_000) / ((groveStats(g).designMs ?? 0) + groveRespawnMs(g));
+    const eliteH = (MARTIAL_TUNING.refPower[gz] * MARTIAL_TUNING.stonesPerKill * 1.9 * 3_600_000) / ((elite.designMs ?? 0) + MARTIAL_TUNING.respawnMs);
+    assert.ok(Math.abs(groveH / eliteH - 1) < 0.05, `${g.id}: ${Math.round(groveH)} stones/h against its ground's ${Math.round(eliteH)}`);
+    assert.ok(groveRespawnMs(g) >= MARTIAL_TUNING.guardianRespawnMs, `${g.id} rises again faster than a guardian`);
+  }
+  assert.equal(startHunt(strong, ZONES[0].id, grove.id), null, "a grove went through the ground's startHunt");
+  assert.equal(startGroveHunt(base, "grove_immortal_ruins"), null, "a grove opened below its Mountain Gate level");
+  const s = startGroveHunt(strong, grove.id)!;
+  assert.ok(s?.activeTask?.kind === "hunt" && s.activeTask.monsterId === grove.id && s.activeTask.zoneId === "bamboo_hollows", "the grove hunt did not start");
+  // A save keeps the grove hunt.
+  assert.equal(normalizeState(JSON.parse(JSON.stringify(s))).activeTask?.kind, "hunt", "a grove hunt was dropped on load");
+  // Two hours live: kills at its pace, each a duel win's stones, its materials, combat XP, groves cleared.
+  const fp = fightPreview(huntProfile(s), groveHunt(grove.id)!.monster, huntFoeStats(groveHunt(grove.id)!));
+  const live = stepHunt(s, 2 * 3_600_000);
+  assert.ok(Math.abs(live.report.kills - fp.killsPerHour * 2) <= 1, `${live.report.kills} kills in two hours, ${fp.killsPerHour.toFixed(1)}/h expected`);
+  const perKill = rollGroveKill(s, grove, () => 0.99).stones;
+  assert.equal(live.report.stones, perKill * live.report.kills, "a grove kill paid other than a duel win's stones");
+  assert.ok((live.report.drops.beast_hide ?? 0) >= 2 * live.report.kills, "a grove kill missed its sure hides");
+  assert.ok(live.report.xp > 0 && (live.state.skillXp.blade ?? 0) > (s.skillXp.blade ?? 0), "the grove hunt taught nothing");
+  assert.equal(live.state.counters.groves - (s.counters.groves ?? 0), live.report.kills, "grove kills did not count as groves cleared");
+  assert.equal(getMartial(live.state).kills[grove.id], live.report.kills);
+  assert.equal(live.report.trophies, undefined, "a grove beast left a keepsake");
+  // Lucky rolls: every kill finds a piece of the grove's tier, as a duel's gear chance would.
+  const real = Math.random;
+  Math.random = () => 0;
+  const lucky = stepHunt(s, 3_600_000);
+  Math.random = real;
+  assert.equal(lucky.state.inventoryGear.length - s.inventoryGear.length, lucky.report.kills, "a lucky grove kill found no gear");
+  // The duel rolls the same spoils table (game/groveSpoils.ts).
+  const duel = rollGroveSpoils(s, { targetId: grove.id, mode: "grove" } as GameState["activeCombat"] & object);
+  assert.ok(duel && duel.stones === perKill && duel.resources.some((r) => r.key === "beast_hide"), "the grove duel's spoils changed");
+  // Eight hours offline (the app's catch-up): the kills that time holds.
+  const away = stepLifeSkills(s, 8 * 3_600_000, Date.now());
+  const awayKills = getMartial(away).kills[grove.id] ?? 0;
+  assert.ok(Math.abs(awayKills - fp.killsPerHour * 8) <= 1.5, `${awayKills} grove kills in eight hours offline`);
+  assert.ok(away.stones - s.stones >= perKill * awayKills, "the offline grove hunt paid no stones");
+  assertFinite(away.martial, "martial (offline grove)");
+  // A middling fighter: without food the alpha wears them down and they fall back; with dishes they eat and hunt on.
+  const mid = { ...base, skillXp: { ...base.skillXp, blade: 2500, ironbody: 2500, might: 2500, vitality: 2500 } } as GameState;
+  const dish = DISHES.filter((d) => d.heal > 0)[0];
+  const hungry = stepHunt(startGroveHunt({ ...mid, lifeSkills: { ...mid.lifeSkills, dishes: {} } } as GameState, grove.id)!, 6 * 3_600_000);
+  assert.ok(hungry.report.deaths === 1 && hungry.state.activeTask === null, "a grove hunt without food did not fall back");
+  const fed = stepHunt(startGroveHunt({ ...mid, lifeSkills: { ...mid.lifeSkills, dishes: { [dish.id]: 200 } } } as GameState, grove.id)!, 6 * 3_600_000);
+  assert.ok(fed.report.eaten > 0 && fed.report.kills > hungry.report.kills && fed.state.activeTask?.kind === "hunt", "food did not carry the grove hunt on");
 });
 
 test("romances on load: the bible's pairs win, arc-made pairs stay, a break-up stays broken", () => {
@@ -1485,6 +1608,69 @@ test("sect bounties: three on the board, claiming pays, takes the items and refi
   assert.ok(!getBounties(after).slots.some((x) => x.id === gather.id), "not the same job straight back");
   const swapped = swapBounty(after, 1)!;
   assert.ok(swapped && !swapBounty(swapped, 1), "one free swap per day");
+});
+
+test("sect bounties: a forged hand-in gives the plainest unworn, unkept spare first", () => {
+  const job = BOUNTY_POOL.find((b) => b.id === "b_craft_bamboo_sword")!;
+  const recipe = FORGE_RECIPES.find((r) => r.id === job.target)!;
+  const mk = (rarity: GearRarity, temperLevel = 0, extra: Partial<GearInstance> = {}) => ({ ...createGearInstance(recipe, rarity), temperLevel, ...extra });
+  const heaven = mk("Heaven");
+  const spirit = mk("Spirit");
+  const temperedCommon = mk("Common", 6);
+  const plainCommon = mk("Common");
+  const keptCommon = mk("Common", 0, { locked: true });
+  const wornCommon = mk("Common");
+  let s = refillBounties(defaultState());
+  s = {
+    ...s,
+    inventoryGear: [heaven, spirit, temperedCommon, keptCommon, wornCommon, plainCommon],
+    protagonistGear: { weapon: wornCommon.uid },
+    companionGear: {},
+    bounties: { ...getBounties(s), slots: [{ id: job.id, baseline: 0, since: 0 }, ...getBounties(s).slots.slice(1)] },
+  };
+  assert.deepEqual(
+    bountySpareGear(s, recipe.id).map((g) => g.uid),
+    [plainCommon.uid, temperedCommon.uid, spirit.uid, heaven.uid],
+    "plainest first; kept and worn pieces never offered"
+  );
+  const after = claimBounty(s, 0)!;
+  const gone = s.inventoryGear.filter((g) => !after.inventoryGear.some((x) => x.uid === g.uid)).map((g) => g.uid);
+  assert.deepEqual(gone, [plainCommon.uid], "the plain untempered Common goes, not the Heaven piece");
+});
+
+test("where to find: every item names a source, and every ingredient can really be got", () => {
+  const kinds: [SourceKind, string[]][] = [
+    ["resource", Object.keys(RESOURCES)],
+    ["crop", Object.keys(GARDEN_CROPS)],
+    ["seed", Object.keys(GARDEN_CROPS)],
+    ["pill", PILLS.map((p) => p.key)],
+    ["scroll", SCROLL_RECIPES.map((r) => r.key)],
+    ["dish", DISHES.map((d) => d.id)],
+    ["tool", ALL_TOOLS.map((t) => t.id)],
+    ["gear", FORGE_RECIPES.map((r) => r.id)],
+  ];
+  const none = kinds.flatMap(([kind, keys]) => keys.filter((k) => whereToFind(kind, k).length === 0).map((k) => `${kind}:${k}`));
+  assert.deepEqual(none, [], "items with no source");
+  // The sources come from the data: a resource someone needs must drop, be gathered, won, brought back or sold somewhere.
+  const real = new Set<string>(["refining_essence"]);
+  for (const n of GATHERING_NODES) {
+    real.add(n.primaryDrop.key);
+    if (n.bonusDrop) real.add(n.bonusDrop.key);
+    n.extraDrops?.forEach((d) => (d.kind ?? "resource") === "resource" && d.key && real.add(d.key));
+  }
+  ZONES.forEach((z) => [z.material, ...[...z.monsters, z.elite, z.boss].flatMap((m) => m.drops.map((d) => d.key))].forEach((k) => real.add(k)));
+  ALL_GROVES.forEach((g) => g.drops.forEach((d) => real.add(d.key)));
+  EXPEDITIONS.forEach((e) => e.loot.forEach((l) => real.add(l.key)));
+  ALL_CITIES.forEach((c) => c.merchantStock.forEach((m) => m.kind === "resource" && real.add(m.itemKey)));
+  const needs = [
+    ...FORGE_RECIPES.map((r) => r.materials),
+    ...SCROLL_RECIPES.map((r) => r.materials),
+    ...PILLS.map((p) => p.materials ?? {}),
+    ...DISHES.map((d) => d.materials),
+    ...ALL_TOOLS.map((t) => t.materials),
+  ].flatMap((m) => Object.keys(m));
+  const unobtainable = [...new Set(needs.filter((k) => !real.has(k)))];
+  assert.deepEqual(unobtainable, [], "ingredients nothing gives");
 });
 
 test("bond ladder: a companion's milestones grow her signature perk", () => {
@@ -2468,14 +2654,100 @@ async function pacingTests() {
     const hf = s.companions.find((x) => x.id === "hanfeng")!;
     assert.equal(bondScenePace(getCompanionMilestones(hf)[0], hf, { ...s, companionStoryProgress: {} }), "After his next talk");
   });
-  test("talks play in order: a later one never jumps one still waiting for a co-star", () => {
+  test("a talk waiting for a co-star who hasn't joined never stalls the talks after it; it plays when they arrive", () => {
     const s = fresh();
     s.companions = s.companions.map((c) => (c.id === "luchen" ? { ...c, recruited: true, affection: 60, trust: 60 } : c.id === "hanfeng" ? { ...c, recruited: false } : c));
     const lc = s.companions.find((c) => c.id === "luchen")!;
-    // His first two talks wait for Han Feng; the third (which doesn't name him) used to go ahead of them.
-    const t3 = COMPANION_TALKS.luchen.find((t) => t.id === "luchen_t03")!;
-    assert.equal(isTalkUnlocked(t3, lc, s, new Set()), false, "Lu Chen's third talk before his first");
-    assert.equal(isTalkUnlocked(t3, lc, s, new Set(["luchen_t01", "luchen_t02"])), true);
+    const talk = (id: string) => COMPANION_TALKS.luchen.find((t) => t.id === id)!;
+    // His first two talks name Han Feng; the third doesn't.
+    assert.equal(talkWaitsForCostar(talk("luchen_t01"), lc, s), true);
+    assert.equal(isTalkUnlocked(talk("luchen_t01"), lc, s, new Set()), false);
+    assert.equal(isTalkUnlocked(talk("luchen_t03"), lc, s, new Set()), true, "the third talk goes ahead of the two that wait");
+    // The talks stepped over count for his bond scenes, so a missing co-star can't hold them back either.
+    s.companionStoryProgress = { luchen: { lastCompletedEpisodeDay: 1, completedEpisodes: ["luchen_t03"] } };
+    assert.equal(mainTalksHeard(lc, s), 3);
+    assert.equal(bondScenePace(getCompanionMilestones(lc)[1], { ...lc, completedMilestones: ["m1"] }, s), null);
+    // Before that, the third talk is open and comes first: the waiting ones aren't counted yet, so the scenes
+    // never run ahead of the talks.
+    assert.equal(mainTalksHeard(lc, { ...s, companionStoryProgress: {} }), 0);
+    // Han Feng joins: the first talk plays next.
+    const joined = { ...s, companions: s.companions.map((c) => (c.id === "hanfeng" ? { ...c, recruited: true } : c)) };
+    assert.equal(nextAuthoredTalk(joined.companions.find((c) => c.id === "luchen")!, joined)?.id, "luchen_t01");
+  });
+  test("no companion's talks or bond scenes stall while the companions they mention are away", () => {
+    // Each companion alone in the sect, stats full, story at its end, tale told, rests skipped: everything she
+    // reaches with the whole roster present she reaches alone, except talks naming someone absent.
+    const mainNo = (id: string, tid: string) => (new RegExp(`^${id}_t\\d+$`).test(tid) ? Number(tid.slice(id.length + 2)) : null);
+    const play = (id: string, everyone: boolean) => {
+      const s = fresh();
+      s.storyChapterIndex = 11;
+      const pack = getCompanionPack(id);
+      s.storyFlags = [...(pack?.bondQuest.steps ?? []).flatMap((st) => (st.setFlag ? [st.setFlag] : [])), `bond_${id}_complete`];
+      s.fame = { ...s.fame, renown: 9999, dread: 9999 };
+      s.companions = s.companions.map((c) =>
+        c.id === id
+          ? { ...c, recruited: true, staysInDomain: false, affection: 100, trust: 100, awe: 100, completedMilestones: [] }
+          : { ...c, recruited: everyone && !c.staysInDomain }
+      );
+      if (!everyone) s.chatHistory = {};
+      s.companionQuests = { [id]: pack?.bondQuest.steps.length ?? 4 };
+      s.companionStoryProgress = { [id]: { lastCompletedEpisodeDay: 0, completedEpisodes: [] } };
+      const c = s.companions.find((x) => x.id === id)!;
+      const ms = getCompanionMilestones(c);
+      const heard = s.companionStoryProgress[id].completedEpisodes;
+      for (let guard = 0; guard < 120; guard++) {
+        const done = new Set(heard);
+        const t = nextAuthoredTalk(c, s, done);
+        if (t && mainNo(id, t.id) !== null) {
+          heard.push(t.id);
+          for (const st of t.stages) {
+            const o = st.options.find((x) => x.setFlag);
+            if (o?.setFlag && !s.storyFlags.includes(o.setFlag)) s.storyFlags.push(o.setFlag);
+          }
+          continue;
+        }
+        const m = ms.find((x) => !(c.completedMilestones ?? []).includes(x.id));
+        s.bondSceneAt = {};
+        if (m && !bondScenePace(m, c, s) && (!m.reqTalk || done.has(m.reqTalk))) {
+          c.completedMilestones = [...(c.completedMilestones ?? []), m.id];
+          continue;
+        }
+        if (t) {
+          heard.push(t.id);
+          continue;
+        }
+        break;
+      }
+      return { s, c, heard: new Set(heard) };
+    };
+    for (const id of Object.keys(COMPANION_TALKS)) {
+      if (!COMPANION_TALKS[id].some((t) => mainNo(id, t.id) !== null)) continue;
+      const all = play(id, true);
+      const alone = play(id, false);
+      assert.ok((alone.c.completedMilestones ?? []).length >= (all.c.completedMilestones ?? []).length, `${id}: bond scenes stall without co-stars`);
+      for (const t of COMPANION_TALKS[id]) {
+        if (mainNo(id, t.id) === null || !all.heard.has(t.id) || alone.heard.has(t.id)) continue;
+        assert.ok(talkWaitsForCostar(t, alone.c, alone.s), `${id}: ${t.id} stalls although it names no one absent`);
+      }
+    }
+  });
+  test("each chapter of a tale opens near its peers: no item gate far above the chapter's median", () => {
+    // A step's gate is the craft level its hardest item needs (a realm counts as 7 levels, a hall level adds 7):
+    // game/taleGates.ts. Companions are compared with those who join in the same stretch of the story, and
+    // anything a player can reach by that story chapter (Lv.7 per chapter) never counts as late.
+    const rows = Object.values(COMPANION_PACKS).flatMap((p) =>
+      p.bondQuest.steps.map((st, i) => ({ id: p.id, ch: p.chapter, band: taleBand(p.chapter), step: i, ...taleStepGate(st) }))
+    );
+    const median = (a: number[]) => {
+      const v = [...a].sort((x, y) => x - y);
+      return v.length % 2 ? v[v.length >> 1] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2;
+    };
+    for (const r of rows) {
+      const peers = rows.filter((q) => q.band === r.band && q.step === r.step);
+      if (peers.length < 3) continue;
+      const m = median(peers.map((q) => q.level));
+      assert.ok(r.level <= m + 14 || r.level <= 7 * r.ch, `${r.id} Tale ${r.step + 1}: Lv.${r.level} for ${r.hardest} (chapter median ${m})`);
+    }
   });
   test("an early talk she has long outgrown is skipped, never one that records a choice", () => {
     const s = fresh();

@@ -11,10 +11,10 @@ export const GROVE_CREATURE: Record<string, string> = {
   grove_immortal_ruins: "cloud_sea_verdict_sentinel",
 };
 
-/** The grove beast's painting, if there is one. */
-export function groveCreatureArt(groveId: string): string | undefined {
+/** The grove beast's painting, if there is one (`small`: the 192 px icon copy, for pictures drawn at 64 px or less). */
+export function groveCreatureArt(groveId: string, small = false): string | undefined {
   const id = GROVE_CREATURE[groveId];
-  return id ? artFor("creatures", id) : undefined;
+  return id ? artFor("creatures", id, small) : undefined;
 }
 
 /** Paintings that face right. An enemy stands on the right and should face left, toward you, so these are mirrored

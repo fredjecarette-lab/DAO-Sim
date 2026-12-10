@@ -146,7 +146,7 @@ export const RitesPage: React.FC<{ game: GameState; tab: "offer" | "blessings"; 
         </span>
       </div>
       <ProgressBar className="mt-1" tone="gold" value={devotion / SKILL_TUNING.devotionCap} label="Devotion" />
-      <p className="mt-2 text-[12px] leading-snug text-ink-3">
+      <p className="sleek-hide mt-2 text-[12px] leading-snug text-ink-3">
         Offerings: Dao Rites XP + Devotion · blessings drain it each minute, offline too
       </p>
     </Panel>

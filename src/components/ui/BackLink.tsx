@@ -4,7 +4,7 @@ import { InkIcon } from "./InkIcons";
 import { cx } from "./cx";
 
 /**
- * The one back link for pages inside a tab ("‹ Sect", "‹ All skills"): plain vermilion text on its own row
+ * The one back link for pages inside a tab ("‹ Sect", "‹ All skills"): plain vermilion text (gold in Sleek, .btn-quiet) on its own row
  * above the page's first card, so hall, skill and place pages all go back the same way.
  */
 export const BackLink: React.FC<{

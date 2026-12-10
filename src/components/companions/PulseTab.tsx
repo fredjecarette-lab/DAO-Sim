@@ -147,7 +147,7 @@ export const PulseTab: React.FC<PulseTabProps> = ({ gameState, events, pairs, co
       </Panel>
 
       <Panel padding="sm">
-        <Collapse title="Story flags" meta={gameState.storyFlags.length}>
+        <Collapse title="Turning points" meta={gameState.storyFlags.length}>
           {gameState.storyFlags.length === 0 ? (
             <p className="text-[12.5px] leading-relaxed text-ink-3">
               None yet.

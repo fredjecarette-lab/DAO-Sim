@@ -177,7 +177,7 @@ const SkillGrid: React.FC<{ game: GameState; onOpenSkill: (s: IdleSkillId) => vo
             <span className="h-px flex-1 bg-[color:var(--hairline)]" />
             {group === "combat" && (
               <span className="shrink-0 rounded-full border border-vermilion/35 bg-paper-4 px-2 py-0.5 font-sans text-[12px] tabular-nums text-vermilion">
-                Combat Lv {combatLevel(game)}
+                Combat Lv.{combatLevel(game)}
               </span>
             )}
           </h3>

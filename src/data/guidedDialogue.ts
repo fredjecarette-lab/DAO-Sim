@@ -2,7 +2,7 @@ import { bondEntry } from "../game/bondLadder";
 import { heartsFromBond } from "../game/hearts";
 import { IDLE_NEEDS } from "./companions/idleNeeds";
 import { composeGiftReply } from "./giftReplies";
-import { bondScenePace, talkOutgrown } from "../game/bondPacing";
+import { bondScenePace, installTalkOpenCheck, talkOutgrown, talkWaitsForCostar } from "../game/bondPacing";
 import {
   AlignmentType,
   Companion,
@@ -3077,11 +3077,11 @@ export function talkLockHint(t: CompanionTalk, c: Companion, state: GameState, d
   if (u.recruited !== false && !c.recruited) return "after they join your sect";
   if (u.minChapter && state.storyChapterIndex + 1 < u.minChapter)
     return u.minChapter > MAIN_STORY_CHAPTERS.length ? "once you have written your ending" : `when the story reaches Chapter ${u.minChapter}`;
-  if (u.afterTalk && !done.has(u.afterTalk)) return "after an earlier conversation";
+  if (u.afterTalk && !prerequisiteMet(u.afterTalk, c, state, done)) return "after an earlier conversation";
   if (u.minAffection && c.affection < u.minAffection) return `at ${u.minAffection} ${c.gender === "male" ? "Brotherhood" : "Affection"}`;
   if (u.minTrust && c.trust < u.minTrust) return `at ${u.minTrust} Trust`;
   if (u.minQuestStage && (state.companionQuests?.[c.id] ?? 0) < u.minQuestStage)
-    return `after step ${u.minQuestStage} of their personal quest`;
+    return `after Tale ${["", "I", "II", "III", "IV", "V"][u.minQuestStage] ?? u.minQuestStage}`;
   if (u.minMilestones && milestonesDone(c, state) < u.minMilestones)
     return u.minMilestones >= 5 ? "after your final bond scene together" : `after bond scene ${u.minMilestones}`;
   if (u.restHours) {
@@ -3092,7 +3092,8 @@ export function talkLockHint(t: CompanionTalk, c: Companion, state: GameState, d
   if (u.pastLife && !pastLifeBond(c.id, state, u.pastLife)) return "only in a life after Samsara";
   if (u.pastFlag && !(state.pastLives?.[state.pastLives.length - 1]?.flags ?? []).includes(u.pastFlag))
     return "only in a life after Samsara";
-  if (talkWaitsForCostar(t, c, state)) return "once someone she mentions has joined your sect";
+  if (u.waitsFor && !state.storyFlags.includes(u.waitsFor)) return "later in the main story";
+  if (talkWaitsForCostar(t, c, state)) return `once someone ${c.gender === "male" ? "he" : "she"} mentions has joined your sect`;
   if (u.flag || u.notFlag) return "depends on a choice you made";
   if (u.alignment) return "only on a certain path (Righteous / Demonic)";
   return "tomorrow (one new conversation a day)";
@@ -3146,19 +3147,11 @@ function strainedEpisode(companion: Companion, day: number): StoryEpisodeDef {
 }
 
 /**
- * The talk is waiting on something outside her own chain: a companion in its scene who hasn't
- * joined yet, or a story flag named in `unlock.waitsFor`. Either way it doesn't hold up later talks.
- */
-function talkWaitsForCostar(talk: CompanionTalk, companion: Companion, state: GameState): boolean {
-  if (talk.unlock.waitsFor && !state.storyFlags.includes(talk.unlock.waitsFor)) return true;
-  return missingCostars(`talk:${talk.id}`, talk.stages.map((st) => st.narrative).join("\n"), state.companions, [companion.id], state.chatHistory);
-}
-
-/**
  * Talks play in order: a later talk never plays while an earlier one is unheard (playtest: Lu Chen's third
- * talk came before his first, which waited for Han Feng). Two exceptions: a talk she has outgrown
- * (game/bondPacing.ts) counts as heard, and one written to wait for a story flag (`unlock.waitsFor`)
- * lets the talks after it go ahead.
+ * talk came before his first). Two exceptions: a talk she has outgrown (game/bondPacing.ts) counts as heard,
+ * and one that is ready in every other way but waits on someone outside her chain (a co-star who hasn't
+ * joined, or a story flag in `unlock.waitsFor`) lets the talks after it go ahead; it plays once they arrive
+ * (owner's save, Dec 2026: a talk shared with someone not yet recruited stalled her whole chain).
  */
 function prerequisiteMet(id: string, companion: Companion, state: GameState, completed: Set<string>, depth = 0): boolean {
   if (completed.has(id)) return true;
@@ -3167,9 +3160,10 @@ function prerequisiteMet(id: string, companion: Companion, state: GameState, com
   if (!prev) return false;
   if (talkOutgrown(prev, companion, state))
     return !prev.unlock.afterTalk || prerequisiteMet(prev.unlock.afterTalk, companion, state, completed, depth + 1);
-  const waitsForFlag = Boolean(prev.unlock.waitsFor && !state.storyFlags.includes(prev.unlock.waitsFor));
-  return waitsForFlag && isTalkUnlocked(prev, companion, state, completed, true, depth + 1);
+  return talkWaitsForCostar(prev, companion, state) && isTalkUnlocked(prev, companion, state, completed, true, depth + 1);
 }
+// Bond-scene pacing steps over the same talks (game/bondPacing.ts mainTalksHeard).
+installTalkOpenCheck((t, c, state, heard, ignoreCostars) => isTalkUnlocked(t, c, state, heard, ignoreCostars));
 
 export function isTalkUnlocked(
   talk: CompanionTalk,

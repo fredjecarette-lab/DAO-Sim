@@ -632,8 +632,8 @@ const ReforgePanel: React.FC<{ game: GameState; g: GearInstance; onReforge: (uid
   return (
     <div className="mt-3 rounded-md border border-[color:var(--thread)] bg-paper-4/70 p-2.5">
       <div className="text-[12px] font-bold text-ink">Re-forge</div>
-      <p className="mb-2 text-[11.5px] leading-snug text-ink-3">Melt and strike again: new bonus stats, or a finer grade</p>
-      <div className="space-y-1.5">
+      <p className="sleek-hide text-[11.5px] leading-snug text-ink-3">Melt and strike again: new bonus stats, or a finer grade</p>
+      <div className="mt-2 space-y-1.5">
         {reroll && (
           <Button variant="ghost" size="sm" block disabled={!canAfford(game, reroll)} onClick={() => onReforge(g.uid, "reroll")}>
             <span className="flex w-full flex-col items-center leading-tight">

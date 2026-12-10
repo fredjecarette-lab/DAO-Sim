@@ -36,7 +36,8 @@ const VARIANT: Record<ButtonVariant, string> = {
   // Parchment tablet with gold corner fittings (.btn-ghost in index.css), in both themes. Labels on
   // all lacquer and parchment buttons use the calligraphic --font-button.
   ghost: "btn-ghost text-[color:var(--ink-button)] hover:brightness-[1.02]",
-  quiet: "bg-transparent text-vermilion hover:underline underline-offset-2",
+  // .btn-quiet: Sleek draws these links in gold, like .cta-link (sleek.css).
+  quiet: "btn-quiet bg-transparent text-vermilion hover:underline underline-offset-2",
 };
 
 const SIZE: Record<ButtonSize, string> = {

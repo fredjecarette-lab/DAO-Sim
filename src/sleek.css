@@ -29,9 +29,9 @@
 }
 :root[data-ui="sleek"][data-theme="dark"] {
   /* Cards sit clearly lighter than the deep night (theme-dark.css), raised as in the light theme, with a crisp edge. */
-  --sleek-card: #262830;
-  --sleek-edge: rgba(236, 230, 216, 0.13);
-  --sleek-well: rgba(236, 230, 216, 0.05);
+  --sleek-card: #343743;
+  --sleek-edge: rgba(236, 230, 216, 0.2);
+  --sleek-well: rgba(236, 230, 216, 0.06);
   --sleek-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 22px -8px rgba(0, 0, 0, 0.6);
 }
 

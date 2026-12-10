@@ -72,7 +72,7 @@ function spareGear(state: GameState, recipeId: string) {
   ]);
   const order = ["common", "uncommon", "rare", "epic", "legendary", "mythic"];
   return (state.inventoryGear ?? [])
-    .filter((g) => g.recipeId === recipeId && !worn.has(g.uid))
+    .filter((g) => g.recipeId === recipeId && !worn.has(g.uid) && !g.locked)
     .sort((a, b) => order.indexOf(a.rarity) - order.indexOf(b.rarity));
 }
 

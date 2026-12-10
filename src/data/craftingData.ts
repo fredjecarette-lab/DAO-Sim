@@ -161,7 +161,7 @@ const LEGACY_RESOURCES = {
     name: "Refining Essence",
     category: "Arcane",
     tier: 2,
-    desc: "Distilled from salvaged gear. Spent at the Forge to temper any equipment from +1 up to +10.",
+    desc: "Distilled from smelted gear. Spent at the Forge to temper any equipment from +1 up to +10.",
     color: "#a46a10",
   },
 };

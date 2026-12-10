@@ -2,7 +2,7 @@
 // rarity one step (Common → Spirit → Earth → Heaven → Immortal). Costs grow with the piece's
 // tier, so old gear is cheap to perfect and endgame gear stays a long-term project.
 
-import type { GameState, GearInstance, GearRarity, ResourceKey } from "../types/game";
+import type { ForgeRecipeDef, GameState, GearInstance, GearRarity, ResourceKey } from "../types/game";
 import { asMasterwork } from "../data/masterworks";
 import { FORGE_RECIPES, RARITY_MULT, rollAffixes } from "../data/craftingData";
 import { ZONES } from "../data/martial/zones";
@@ -16,20 +16,20 @@ export const REFORGE_TUNING = {
   /** Creature material (the piece's own zone) per re-roll / per rarity step. */
   rerollMaterial: 2,
   upgradeMaterial: 6,
-  /** Refining Essence per action (from salvaging gear). */
+  /** Refining Essence per action (from smelting gear). */
   rerollEssence: 4,
   upgradeEssence: 12,
 };
 
-const RARITY_STEPS: GearRarity[] = ["Common", "Spirit", "Earth", "Heaven", "Immortal"];
+export const RARITY_STEPS: GearRarity[] = ["Common", "Spirit", "Earth", "Heaven", "Immortal"];
 
 /** The zone a piece belongs to (its hunting-ground line, or its tier). */
-function zoneOf(g: GearInstance): number {
+export function zoneOf(g: GearInstance): number {
   if (g.line !== undefined) return Math.max(0, Math.min(ZONES.length - 1, g.line));
   return Math.max(0, Math.min(ZONES.length - 1, (g.tier ?? 1) - 1));
 }
 
-function value(g: GearInstance): number {
+export function value(g: GearInstance): number {
   return MT.refPower[zoneOf(g)] ?? MT.refPower[0];
 }
 
@@ -98,14 +98,9 @@ export function rerollGear(state: GameState, uid: string): GameState {
   };
 }
 
-/** One rarity step up: base stats grow, and it gains the bonus stats its new rarity allows. */
-export function upgradeGear(state: GameState, uid: string): GameState {
-  const g = state.inventoryGear.find((x) => x.uid === uid);
-  const recipe = g && FORGE_RECIPES.find((r) => r.id === g.recipeId);
-  const to = g && nextRarity(g);
-  if (!g || !recipe || !to) return state;
-  const cost = reforgeCost(g, "upgrade");
-  if (!canAfford(state, cost)) return state;
+/** The piece one rarity step up: base stats grow, and it gains the bonus stats its new rarity allows. Raised to
+ *  Immortal, it becomes a masterwork with a name of its own (data/masterworks.ts). Shared with fusing (gearSmelt.ts). */
+export function raisedPiece(g: GearInstance, recipe: ForgeRecipeDef, to: GearRarity): GearInstance {
   const k = RARITY_MULT[to] / RARITY_MULT[g.rarity];
   const scale = (v: number | undefined, dp = 0) => (v ? Number((v * k).toFixed(dp)) : v);
   const stats = {
@@ -126,11 +121,21 @@ export function upgradeGear(state: GameState, uid: string): GameState {
   const kept = g.affixes ?? [];
   const have = new Set(kept.map((a) => a.stat));
   const affixes = [...kept, ...fresh.filter((a) => !have.has(a.stat))].slice(0, Math.max(kept.length, fresh.length));
+  return asMasterwork({ ...g, rarity: to, stats, affixes });
+}
+
+/** One rarity step up: base stats grow, and it gains the bonus stats its new rarity allows. */
+export function upgradeGear(state: GameState, uid: string): GameState {
+  const g = state.inventoryGear.find((x) => x.uid === uid);
+  const recipe = g && FORGE_RECIPES.find((r) => r.id === g.recipeId);
+  const to = g && nextRarity(g);
+  if (!g || !recipe || !to) return state;
+  const cost = reforgeCost(g, "upgrade");
+  if (!canAfford(state, cost)) return state;
   const next = pay(state, cost);
   return {
     ...next,
-    // Raised to Immortal, it becomes a masterwork with a name of its own (data/masterworks.ts).
-    inventoryGear: next.inventoryGear.map((x) => (x.uid === uid ? asMasterwork({ ...x, rarity: to, stats, affixes }) : x)),
+    inventoryGear: next.inventoryGear.map((x) => (x.uid === uid ? raisedPiece(x, recipe, to) : x)),
     log: logLine(state, `Re-forged ${g.name} into ${to} quality!`),
     ...(to === "Immortal" && !g.legendary && !state.pendingMoment ? { pendingMoment: { kind: "masterwork" as const, gearUid: uid } } : {}),
   };

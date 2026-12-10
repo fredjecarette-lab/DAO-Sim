@@ -22,6 +22,7 @@ import { getDish } from "../../data/skills/recipes";
 import { getTool } from "../../data/skills/tools";
 import { SPIRIT_PETS } from "../../data/skills/milestones";
 import { cx } from "./cx";
+import { smallArt } from "../../utils/smallArt";
 
 const LEGACY_CROPS = new Set<string>(["grass", "lotus", "orchid"]);
 
@@ -67,6 +68,12 @@ export function resolveItemArt(
       ? (artKey && artFor("gear/recipe", artKey, small)) || (gearType && artFor("gear/type", gearType, small)) || artFor("gear/slot", key, small)
       : artFor(`items/${kind === "seed" ? "crop" : kind}`, key, small);
   if (dropIn) return { src: dropIn };
+  const legacy = legacyItemArt(kind, key);
+  // The founding items' pictures (src/assets/images) have a small copy too (utils/smallArt.ts).
+  return small && legacy.src ? { ...legacy, src: smallArt(legacy.src) } : legacy;
+}
+
+function legacyItemArt(kind: ItemKind, key: string): { src?: string; filter?: string } {
   try {
     switch (kind) {
       case "crop":
@@ -184,7 +191,9 @@ export const ItemIcon: React.FC<ItemIconProps> = ({
   bare: bareProp,
 }) => {
   // Icons drawn small use the 192 px copy (a phone decoded the full 1024 px painting for each: scrolling stuttered).
-  const small = size != null && size <= 64;
+  // A tile that fills its grid cell (the Bag, collections: about 70 px) is small too: the Bag decoded every
+  // original and still stuttered (owner, Dec 2026).
+  const small = size == null || size <= 96;
   const art = resolveItemArt(kind, itemKey, artKey, small);
   const r = rarity === undefined ? (edgeColor ? null : itemRarity(kind, itemKey)) : rarity;
   // Small icons (chips, lists, costs) show just the cut-out illustration: a tile with a border

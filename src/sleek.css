@@ -28,10 +28,11 @@
   --sleek-shadow: 0 1px 2px rgba(40, 30, 10, 0.06), 0 4px 14px -6px rgba(40, 30, 10, 0.12);
 }
 :root[data-ui="sleek"][data-theme="dark"] {
-  --sleek-card: #1d1e23;
-  --sleek-edge: rgba(236, 230, 216, 0.07);
-  --sleek-well: rgba(236, 230, 216, 0.04);
-  --sleek-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 18px -8px rgba(0, 0, 0, 0.5);
+  /* Cards sit a step darker than the dusk-blue night (theme-dark.css), with a crisp edge and a deeper shadow. */
+  --sleek-card: #18191e;
+  --sleek-edge: rgba(236, 230, 216, 0.1);
+  --sleek-well: rgba(236, 230, 216, 0.045);
+  --sleek-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 22px -8px rgba(0, 0, 0, 0.6);
 }
 
 /* Inter is drawn larger than the old serif at the same size: a touch tighter so rows keep their width. */

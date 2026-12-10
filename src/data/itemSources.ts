@@ -26,7 +26,7 @@ export function whereToFind(kind: SourceKind, key: string): ItemSource[] {
   if (kind === "scroll") return [{ text: "Written at the Talisman Workshop.", tab: "sect", sub: "scrolls", cta: "To the Workshop" }];
   if (kind === "dish") return [{ text: "Cooked in the Spirit Kitchen.", tab: "sect", sub: "kitchen", cta: "To the Kitchen" }];
   const out: ItemSource[] = [];
-  if (key === "refining_essence") out.push({ text: "Salvaging gear you no longer need (Character › Bag).", tab: "character", sub: "bag", cta: "To the Bag" });
+  if (key === "refining_essence") out.push({ text: "Smelting gear you no longer need (Character › Bag).", tab: "character", sub: "bag", cta: "To the Bag" });
   // Gathering: the easiest spots first.
   const nodes = GATHERING_NODES.filter(
     (n) => n.primaryDrop.key === key || n.bonusDrop?.key === key || n.extraDrops?.some((d) => d.key === key) || RARE_FIND[n.skill].key === key

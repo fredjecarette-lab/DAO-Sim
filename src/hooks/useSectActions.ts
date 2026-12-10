@@ -8,7 +8,8 @@ import { bestCompanionLoadout, bestHeroLoadout } from "../data/martial/autoEquip
 import { getMartial } from "../game/martialEngine";
 import { claimBounty, refillBounties, swapBounty } from "../game/bounties";
 import type { EquipPos } from "../types/game";
-import { FORGE_RECIPES, GATHERING_NODES, SCROLL_RECIPES, getGearSalvageEssence, getIdleSkillLevel, isCompanionFavoredGear } from "../data/craftingData";
+import { FORGE_RECIPES, GATHERING_NODES, SCROLL_RECIPES, getIdleSkillLevel, isCompanionFavoredGear } from "../data/craftingData";
+import { fuseAll, fuseGear, smeltGear, toggleGearLock } from "../game/gearSmelt";
 import { CropKey, EquipSlot, PillKey, ResourceKey, ScrollKey, SectStyleId, StewardStationId } from "../types/game";
 import { sound } from "../utils/sound";
 import { GARDEN_TUNING, emptyPlot, getSoilUpgrade, harvestPlot } from "../data/garden";
@@ -20,6 +21,14 @@ import type { Dispatch, SetStateAction } from "react";
 import { DAILY_GIFT_LIMIT, clampStat, appendLog, advanceQuestProgress, queueRewardBurst } from "../game/engine";
 import { applyConsumableEffect, canPlantCrop, gainFarmingHarvest, startCraft, startGathering } from "../game/skillsEngine";
 import { addPillToxicity, gainQi, grantFreeAcupoints, pillStrength, qiFromPct, qiGainFields } from "../game/cultivationEngine";
+
+/** Character › Bag: what to do with spare gear. */
+export interface GearCareActions {
+  smelt: (uids: string[]) => void;
+  fuse: (uids: string[]) => void;
+  fuseAll: () => void;
+  toggleLock: (uid: string) => void;
+}
 
 export function useSectActions(
   game: GameState,
@@ -577,26 +586,21 @@ export function useSectActions(
     });
   };
 
-  const handleSalvageGear = (uid: string) => {
-    setGame((prev) => {
-      const item = prev.inventoryGear.find((g) => g.uid === uid);
-      if (!item) return prev;
-      const yieldEssence = getGearSalvageEssence(item);
+  // Spare gear: smelt it down, fuse three alike into a finer one, or keep it (game/gearSmelt.ts).
+  const gearCare: GearCareActions = {
+    smelt: (uids) => {
       sound.harvest();
-      return {
-        ...prev,
-        resources: {
-          ...prev.resources,
-          refining_essence: (prev.resources.refining_essence ?? 0) + yieldEssence,
-        },
-        inventoryGear: prev.inventoryGear.filter((g) => g.uid !== uid),
-        log: appendLog(
-          prev.log,
-          prev.day,
-          `Salvaged ${item.name} into +${yieldEssence} Refining Essence.`
-        ),
-      };
-    });
+      setGame((prev) => smeltGear(prev, uids));
+    },
+    fuse: (uids) => {
+      sound.meditate();
+      setGame((prev) => fuseGear(prev, uids));
+    },
+    fuseAll: () => {
+      sound.meditate();
+      setGame((prev) => fuseAll(prev));
+    },
+    toggleLock: (uid) => setGame((prev) => toggleGearLock(prev, uid)),
   };
 
   const handleScribeScroll = (key: ScrollKey, count = 1) => {
@@ -904,7 +908,7 @@ export function useSectActions(
     handleAutoEquipHero,
     handleAutoEquipCompanion,
     handleTemperGear,
-    handleSalvageGear,
+    gearCare,
     handleScribeScroll,
     handleUseUtilityScroll,
   };

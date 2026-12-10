@@ -29,7 +29,7 @@
 }
 :root[data-ui="sleek"][data-theme="dark"] {
   /* Cards sit clearly lighter than the deep night (theme-dark.css), raised as in the light theme, with a crisp edge. */
-  --sleek-card: #2d3039;
+  --sleek-card: #24252c; /* the story slip's old colour (paper-4): owner, Dec 2026, “perfect” */
   --sleek-edge: rgba(236, 230, 216, 0.16);
   --sleek-well: rgba(236, 230, 216, 0.055);
   --sleek-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 22px -8px rgba(0, 0, 0, 0.6);

@@ -38,11 +38,11 @@
   /* A clear night sky: pale stars and gold stardust on a deep night blue. Cards sit clearly lighter than it, as the
      light theme's cards sit lighter than its paper (owner, Dec 2026: panels still hardly stood out when the night was
      lighter than the cards, and again: “still not contrast enough”). No mist or painted mountains: on the night they looked glitched (“just the stars”). */
-  background-color: #0a0b0e;
+  background-color: #0b0c10;
   background-image:
     var(--night-stars),
     var(--stardust),
-    linear-gradient(180deg, #090a0d 0%, #0e1016 30%, #0b0c11 70%, #07080a 100%);
+    linear-gradient(180deg, #0a0b0f 0%, #0f1118 30%, #0c0e13 70%, #08090c 100%);
   background-size: 260px 260px, 180px 180px, auto;
 }
 /* The ink-wash mountains behind the top of a page and of a sheet: not on the night sky. */

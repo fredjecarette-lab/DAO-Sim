@@ -6,7 +6,7 @@ import React from "react";
 import type { GameState } from "../../types/game";
 import type { CombatStance, CombatStyle } from "../../types/martial";
 import { STANCE_SHARES, VITALITY_SHARE } from "../../game/combatMath";
-import { combatLevel, type huntProfile } from "../../game/martialEngine";
+import type { huntProfile } from "../../game/martialEngine";
 import { levelProgress } from "../../data/skills/xp";
 import { formatNum } from "../../utils/formatNum";
 import { ProgressBar, Seal, cx } from "../ui";
@@ -70,13 +70,15 @@ export const MartialSetup: React.FC<{
 
   return (
     <div className="space-y-3">
-      {/* Style: three seals, the one you fight with lit. */}
+      {/* Style: three compact chips, the one you fight with lit (owner, Dec 2026: the big square pictures were too large
+          and out of place at the top of the hunt). */}
       <div>
         <GroupLabel>Style</GroupLabel>
         <div role="radiogroup" aria-label="Fighting style" className="grid grid-cols-3 gap-2">
           {(Object.keys(STYLE_LOOK) as CombatStyle[]).map((s) => {
             const on = s === style;
             const L = STYLE_LOOK[s];
+            const art = artFor("skills", s, true);
             return (
               <button
                 key={s}
@@ -85,35 +87,33 @@ export const MartialSetup: React.FC<{
                 aria-checked={on}
                 onClick={() => onStyle(s)}
                 className={cx(
-                  "pressable relative flex min-w-0 flex-col items-center gap-1 rounded-lg p-1 pb-2 transition-colors",
+                  "pressable relative flex min-h-[48px] min-w-0 items-center gap-1.5 rounded-lg px-1.5 py-1.5 text-left transition-colors",
                   on ? "bg-paper-4" : "bg-paper-2/60"
                 )}
               >
                 {/* The ring is its own layer: the dark theme's edge on paper wells would hide a ring set on the button. */}
                 {on && <span aria-hidden className={cx("pointer-events-none absolute inset-0 rounded-lg", RING[L.tone])} />}
-                {/* The style's painting (art/gemini/skills), dimmed to ink when not the one you fight with; the seal stands in until one exists. */}
-                <span className={cx("relative block aspect-square w-full overflow-hidden rounded-md transition-opacity duration-200", !on && "opacity-60")}>
-                  {artFor("skills", s, true) ? (
-                    <DaoImg src={artFor("skills", s, true)!} alt="" className={cx("h-full w-full bg-paper-3 object-contain p-1", !on && "grayscale")} />
+                <span className={cx("grid h-8 w-8 shrink-0 place-items-center transition-opacity duration-200", !on && "opacity-50")}>
+                  {art ? (
+                    <DaoImg src={art} alt="" noFade className={cx("h-8 w-8 object-contain", !on && "grayscale")} />
                   ) : (
-                    <span className="grid h-full w-full place-items-center bg-paper-3">
-                      <Seal glyph={L.glyph} tone={on ? L.tone : "muted"} size={40} />
-                    </span>
+                    <Seal glyph={L.glyph} tone={on ? L.tone : "muted"} size={26} />
                   )}
-                  {on && <span className="absolute left-1 top-1"><Seal glyph={L.glyph} tone={L.tone} size={20} stamp /></span>}
                 </span>
-                <span className={cx("w-full truncate text-center text-[12.5px] font-bold leading-tight", on ? "text-ink" : "text-ink-3")}>{L.name}</span>
-                <span className={cx("text-[11px] font-semibold tabular-nums leading-none", on ? TEXT[L.tone] : "text-ink-3")}>
-                  Lv {levelProgress(xp[s] ?? 0).level}
+                <span className="min-w-0 flex-1">
+                  <span className={cx("block text-[12px] font-bold leading-tight", on ? "text-ink" : "text-ink-3")}>{L.name}</span>
+                  <span className={cx("block text-[10.5px] font-semibold tabular-nums leading-tight", on ? TEXT[L.tone] : "text-ink-3")}>
+                    Lv {levelProgress(xp[s] ?? 0).level}
+                  </span>
                 </span>
               </button>
             );
           })}
         </div>
-        <p className="mt-1.5 text-center text-[11.5px] leading-snug text-ink-3">{look.vs}</p>
+        <p className="mt-1.5 text-center text-[11px] leading-snug text-ink-3">{look.vs}</p>
       </div>
 
-      {/* Stance: where a fight's XP goes. */}
+      {/* Stance: where a fight's XP goes. One slim bar. */}
       <div>
         <GroupLabel>Stance</GroupLabel>
         <div role="radiogroup" aria-label="Stance" className="grid grid-cols-4 gap-0.5 rounded-lg border border-ink/15 bg-paper-2/60 p-0.5">
@@ -128,15 +128,15 @@ export const MartialSetup: React.FC<{
                 aria-checked={on}
                 onClick={() => onStance(st.id)}
                 className={cx(
-                  "pressable flex min-h-[52px] min-w-0 flex-col items-center justify-center gap-1 rounded-md px-1 py-1.5 transition-colors",
+                  "pressable flex min-h-[40px] min-w-0 items-center justify-center gap-1 rounded-md px-1 transition-colors",
                   on ? "relative bg-paper-4" : ""
                 )}
               >
                 {on && <span aria-hidden className="pointer-events-none absolute inset-0 rounded-md shadow-[0_0_0_1px_var(--gold)]" />}
-                <span className={cx("transition-opacity duration-200", !on && "opacity-50")}>
-                  <Seal glyph={st.glyph} tone={on ? tone : "muted"} size={24} />
+                <span className={cx("shrink-0 transition-opacity duration-200", !on && "opacity-50")}>
+                  <Seal glyph={st.glyph} tone={on ? tone : "muted"} size={16} />
                 </span>
-                <span className={cx("w-full truncate text-center text-[11.5px] font-bold leading-tight", on ? "text-ink" : "text-ink-3")}>{st.name}</span>
+                <span className={cx("truncate text-[11.5px] font-bold leading-tight", on ? "text-ink" : "text-ink-3")}>{st.name}</span>
               </button>
             );
           })}
@@ -145,12 +145,12 @@ export const MartialSetup: React.FC<{
 
       {/* The four skills a fight trains: level, what each gives, and this stance's share of the XP. */}
       <div>
-        <GroupLabel right={<span className="tabular-nums text-vermilion">Combat Lv {combatLevel(game)}</span>}>Constitution</GroupLabel>
+        <GroupLabel>Constitution</GroupLabel>
         <div className="grid grid-cols-2 gap-2">
           {skills.map((k) => {
             const lp = levelProgress(xp[k.id] ?? 0);
             return (
-              <div key={k.id} className="relative min-w-0 rounded-lg bg-paper-4 p-2.5">
+              <div key={k.id} className="relative min-w-0 rounded-lg bg-paper-4 p-2">
                 {/* The stance's main skill is ringed in gold; the ring fades over when the stance changes. */}
                 <span
                   aria-hidden
@@ -161,9 +161,9 @@ export const MartialSetup: React.FC<{
                 />
                 <div className="flex items-center gap-2">
                   {artFor("skills", k.id, true) ? (
-                    <DaoImg src={artFor("skills", k.id, true)!} alt="" className="h-9 w-9 shrink-0 object-contain" />
+                    <DaoImg src={artFor("skills", k.id, true)!} alt="" noFade className="h-7 w-7 shrink-0 object-contain" />
                   ) : (
-                    <Seal glyph={k.glyph} tone={k.tone} size={28} />
+                    <Seal glyph={k.glyph} tone={k.tone} size={24} />
                   )}
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline justify-between gap-1">
@@ -173,9 +173,9 @@ export const MartialSetup: React.FC<{
                     <div className="truncate text-[10.5px] leading-tight text-ink-3">{k.role}</div>
                   </div>
                 </div>
-                <div className="mt-2 flex items-baseline justify-between gap-1">
+                <div className="mt-1.5 flex items-baseline justify-between gap-1">
                   <span className="min-w-0 truncate">
-                    <span className={cx("text-[15px] font-bold tabular-nums leading-none", TEXT[k.tone])}>{k.value}</span>
+                    <span className={cx("text-[14px] font-bold tabular-nums leading-none", TEXT[k.tone])}>{k.value}</span>
                     <span className="ml-1 text-[10.5px] text-ink-3">{k.stat}</span>
                   </span>
                   <span

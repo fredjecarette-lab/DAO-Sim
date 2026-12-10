@@ -461,7 +461,7 @@ const TemperingList: React.FC<{
   };
   return (
     <Panel>
-      <ScrollHeader title="Tempering Sessions" meta={status} right={<SkillLink skill="tempering" xp={game.skillXp.tempering ?? 0} />} />
+      <ScrollHeader title="Sessions" meta={status} right={<SkillLink skill="tempering" xp={game.skillXp.tempering ?? 0} />} />
       {toolbar}
       <Stagger as="ul" className="mt-1 divide-y divide-[color:var(--hairline)]">
         {now.map(row)}

@@ -253,10 +253,10 @@
 /* ---- Links (“Spots ›”, “Greet ›”) ----
  * Red is for what needs you (badges, warnings, the main action); a quiet way somewhere reads in gold
  * (screenshot review, Dec 2026: labels, links and warnings all in one red, so none stood out). */
-:root[data-ui="sleek"] .cta-link {
+:root[data-ui="sleek"] :is(.cta-link, .btn-quiet) {
   color: #8a6418;
 }
-:root[data-ui="sleek"][data-theme="dark"] .cta-link {
+:root[data-ui="sleek"][data-theme="dark"] :is(.cta-link, .btn-quiet) {
   color: var(--gold-2);
 }
 

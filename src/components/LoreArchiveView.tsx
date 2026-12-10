@@ -405,7 +405,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
           <>
             {filteredEntries.length === 0 && (
               <Panel>
-                <EmptyState glyph="畫" title="No plates found" body="Try another filter or search." />
+                <EmptyState glyph="畫" title="No plates found" />
               </Panel>
             )}
             {gallerySection("Milestone scenes", artMilestoneEntries, "scenes", "grid grid-cols-1 gap-2.5 sm:grid-cols-2", "aspect-video")}
@@ -462,7 +462,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
         ) : (
           <Panel padding="sm">
             {filteredEntries.length === 0 ? (
-              <EmptyState glyph="錄" title="No records found" body="Try another filter or search." />
+              <EmptyState glyph="錄" title="No records found" />
             ) : (
               <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
                 {filteredEntries.map((entry) => (

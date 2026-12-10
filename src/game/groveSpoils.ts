@@ -7,7 +7,7 @@ import { ZONES } from "../data/martial/zones";
 import { trophyChance } from "../data/collection";
 import { CUB_ODDS } from "../data/martial/guardianMarks";
 import { calculateEconomyRates } from "../data/gameData";
-import { findDuelTarget, getMartial, zoneIndexOf } from "./martialEngine";
+import { findDuelTarget, getMartial, rollGroveKill, zoneIndexOf } from "./martialEngine";
 import type { CombatState, ForgeRecipeDef, GameState, GearRarity, ResourceKey } from "../types/game";
 
 export interface GroveSpoils {
@@ -44,6 +44,9 @@ export function rollGroveSpoils(state: GameState, combat: CombatState): GroveSpo
   if (!grove) return null;
   const rnd = seeded(fightSeed(state, combat));
   const rates = calculateEconomyRates(state);
+  const guardianZi = combat.targetId.startsWith("zoneboss_") ? zoneIndexOf(combat.targetId.slice(9)) : -1;
+  // A grove beast: the same roll as each kill of the idle grove hunt (martialEngine.rollGroveKill).
+  if (guardianZi < 0) return rollGroveKill(state, grove, rnd, rates);
   const spoilMult = 1 + (rates.protoGearBonus.spoilsPct + rates.partyGearAggregate.spoilsPct) / 100;
   const stones = Math.round(grove.rewardStones * spoilMult);
   const resources: GroveSpoils["resources"] = [];
@@ -55,27 +58,17 @@ export function rollGroveSpoils(state: GameState, combat: CombatState): GroveSpo
   }
   let gear: GroveSpoils["gear"] = null;
   if (rnd() < grove.gearDropChance + rates.skillBonuses.groveGearBonus) {
-    const tierCandidates = FORGE_RECIPES.filter(
-      (r) => r.line === undefined && !r.dropOnly && r.tier <= grove.gearDropTier + 1 && r.tier >= Math.max(1, grove.gearDropTier)
-    );
     // Zone guardians drop their own line, and sometimes (always the first time) their legendary.
-    const guardianZi = combat.targetId.startsWith("zoneboss_") ? zoneIndexOf(combat.targetId.slice(9)) : -1;
-    const firstGuardianWin = guardianZi >= 0 && !getMartial(state).bossesDefeated.includes(combat.targetId.slice(9));
-    const recipe =
-      guardianZi >= 0
-        ? firstGuardianWin || rnd() < 0.2
-          ? LEGENDARY_RECIPES[guardianZi]
-          : gearDropRecipe(guardianZi) ?? FORGE_RECIPES[0]
-        : tierCandidates[Math.floor(rnd() * tierCandidates.length)] ?? FORGE_RECIPES[0];
+    const firstGuardianWin = !getMartial(state).bossesDefeated.includes(combat.targetId.slice(9));
+    const recipe = firstGuardianWin || rnd() < 0.2 ? LEGENDARY_RECIPES[guardianZi] : gearDropRecipe(guardianZi) ?? FORGE_RECIPES[0];
     const rarity = recipe.legendary
       ? "Legendary"
       : // Found gear rolls the drop table, below the forge's (craftingData › rollDropRarity); a guardian's a little richer.
-        rollDropRarity(guardianZi >= 0 ? "guardian" : "grove", rnd);
+        rollDropRarity("guardian", rnd);
     gear = { recipe, rarity };
   }
   // Now and then a guardian leaves its keepsake (data/collection).
-  const guardianZi = combat.targetId.startsWith("zoneboss_") ? zoneIndexOf(combat.targetId.slice(9)) : -1;
-  const trophy = guardianZi >= 0 && rnd() < trophyChance(10) ? ZONES[guardianZi]?.boss.id : undefined;
-  const cub = guardianZi >= 0 && rnd() < 1 / CUB_ODDS ? ZONES[guardianZi]?.id : undefined;
+  const trophy = rnd() < trophyChance(10) ? ZONES[guardianZi]?.boss.id : undefined;
+  const cub = rnd() < 1 / CUB_ODDS ? ZONES[guardianZi]?.id : undefined;
   return { stones, resources, gear, ...(trophy ? { trophy } : {}), ...(cub ? { cub } : {}) };
 }

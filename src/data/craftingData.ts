@@ -703,7 +703,7 @@ const BASE_SCROLL_RECIPES: ScrollDef[] = [
     xp: 34,
     materials: { spirit_bamboo: 2, runic_sand: 1, spirit_ink: 2 },
     costStones: 30,
-    desc: "Nine sword-lightnings folded into one sheet of paper. Battle: strikes for 1.65× your power.",
+    desc: "Nine sword-lightnings folded into one sheet of paper. Battle: strikes for about three and a half of your blows.",
   },
   {
     key: "bloodSeal",
@@ -714,7 +714,52 @@ const BASE_SCROLL_RECIPES: ScrollDef[] = [
     xp: 56,
     materials: { beast_core: 1, runic_sand: 2, spirit_ink: 2 },
     costStones: 55,
-    desc: "An abyssal seal that drinks what it wounds. Battle: strikes for 1.25× your power and heals 35% of the damage dealt.",
+    desc: "An abyssal seal that drinks what it wounds. Battle: strikes for nearly three of your blows and heals 35% of the damage dealt.",
+  },
+  // Higher-tier fighting talismans: what Scribing gives campaigns and duels later on (game/duelSupplies.ts).
+  {
+    key: "mountainWard",
+    name: "Mountain-Bell Ward",
+    kind: "combat",
+    minWorkshopLevel: 2,
+    reqSkillLevel: 22,
+    xp: 70,
+    materials: { ironwood: 2, river_pearl: 1, spirit_ink: 2 },
+    costStones: 45,
+    desc: "An ironwood bell that rings like a mountain struck. Battle: blocks the next strike, heals 28% HP and the foe hits 8% softer for the rest of the duel.",
+  },
+  {
+    key: "fiveThunderSeal",
+    name: "Five-Thunder Heart Seal",
+    kind: "combat",
+    minWorkshopLevel: 3,
+    reqSkillLevel: 40,
+    xp: 110,
+    materials: { thunder_wood: 2, cinnabar_ore: 2, spirit_ink: 3 },
+    costStones: 120,
+    desc: "Five thunders sealed in cinnabar on thunder-struck wood. Battle: strikes for about five of your blows.",
+  },
+  {
+    key: "soulReaverSeal",
+    name: "Nether Soul-Reaver Seal",
+    kind: "combat",
+    minWorkshopLevel: 4,
+    reqSkillLevel: 58,
+    xp: 160,
+    materials: { nether_cypress: 1, nether_hide: 1, demon_core: 1, spirit_ink: 3 },
+    costStones: 220,
+    desc: "A seal of nether cypress that drinks a little of the soul. Battle: strikes for about three of your blows and heals half the damage dealt.",
+  },
+  {
+    key: "heavenSwordEdict",
+    name: "Heaven-Splitting Sword Edict",
+    kind: "combat",
+    minWorkshopLevel: 5,
+    reqSkillLevel: 76,
+    xp: 230,
+    materials: { skystone: 1, storm_pine: 2, spirit_ink: 4 },
+    costStones: 380,
+    desc: "One sword stroke written on skystone, waiting to fall. Battle: strikes for about six of your blows and the foe hits 10% softer for the rest of the duel.",
   },
   {
     key: "breakTalisman",
@@ -765,7 +810,7 @@ export const SCROLL_RECIPES: ScrollDef[] = [...BASE_SCROLL_RECIPES, ...LIFE_SCRO
 export const SECRET_GROVES: SecretGroveDef[] = [
   {
     id: "grove_mist_den",
-    name: "Misty Bamboo Beast-Den",
+    name: "Veiled Claw Den",
     tierLabel: "Tier I · Repeatable Farm",
     enemyName: "Ironclaw Mist Fox",
     recommendedPower: 95,
@@ -784,7 +829,7 @@ export const SECRET_GROVES: SecretGroveDef[] = [
   },
   {
     id: "grove_cold_cavern",
-    name: "Ancient Cold-Iron Cavern",
+    name: "Hoarstone Delve",
     tierLabel: "Tier II · Ore & Core Hunt",
     enemyName: "Frost-Armoured Stone Golem",
     recommendedPower: 280,
@@ -803,7 +848,7 @@ export const SECRET_GROVES: SecretGroveDef[] = [
   },
   {
     id: "grove_wyrm_trench",
-    name: "Crimson Wyrm Trench",
+    name: "Smoulderscale Fissure",
     tierLabel: "Tier III · Scale & Starsteel",
     enemyName: "Subterranean Flame Wyrm",
     recommendedPower: 780,
@@ -822,7 +867,7 @@ export const SECRET_GROVES: SecretGroveDef[] = [
   },
   {
     id: "grove_immortal_ruins",
-    name: "Nine-Heavens Relic Ruins",
+    name: "Skychain Bastion",
     tierLabel: "Tier IV · Immortal Materials",
     enemyName: "Void-Bound Pagoda Guardian",
     recommendedPower: 1900,
@@ -841,8 +886,9 @@ export const SECRET_GROVES: SecretGroveDef[] = [
   },
 ];
 
-// Grove beasts are duel foes with a Combat Level (the Martial overhaul; game/combatMath.ts): Misty Bamboo for the
-// first ground, Cold-Iron for the second, the Wyrm Trench for the third and the Relic Ruins for the fifth.
+// Grove beasts are duel foes with a Combat Level (the Martial overhaul; game/combatMath.ts): the Veiled Claw Den for
+// the first ground, the Hoarstone Delve for the second, the Smoulderscale Fissure for the third and the Skychain
+// Bastion for the fifth.
 const GROVE_LEVELS: Record<string, number> = { grove_mist_den: 5, grove_cold_cavern: 14, grove_wyrm_trench: 24, grove_immortal_ruins: 38 };
 for (const g of SECRET_GROVES) {
   const level = GROVE_LEVELS[g.id] ?? 10;

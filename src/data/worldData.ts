@@ -15,7 +15,8 @@ import { SKILL_DEFS } from "./skills/skillDefs";
 import { REALM_TARGETS, getTechniqueMasteryLevel } from "./gameData";
 import { tierForLevel } from "../game/combatMath";
 import { canWear } from "../game/martialEngine";
-import { getDish } from "./skills/recipes";
+import { DISHES, getDish } from "./skills/recipes";
+import { campaignSupplyCounts } from "../game/duelSupplies";
 
 export const SECT_HOME_TRAVEL_SEC = 8;
 export const MAX_ACTIVE_OUTPOSTS = 3;
@@ -664,17 +665,18 @@ export function evaluateCampaignPrep(
   const gearPieces = equippedTiers.filter((t) => t >= gearTier).length;
   const needPieces = spec.minGearPieces ?? 1;
   // Only food fit for the fight counts: a dish within PROVISION_LEVEL_SPAN levels of the boss (a stack of Lv.1
-  // minnows heals nothing worth having against a Lv.46 boss).
+  // minnows heals nothing worth having against a Lv.46 boss). The duel eats your chosen food, else the best you hold
+  // (game/duelSupplies.ts), so every fit dish in the bag counts.
   const dishId = game.lifeSkills?.provisionDishId;
   const dish = dishId ? getDish(dishId) : undefined;
-  const dishTooWeak = Boolean(dish && dish.reqLevel < target.recommendedPower - PROVISION_LEVEL_SPAN);
-  const dishCount = dish && !dishTooWeak ? game.lifeSkills?.dishes?.[dish.id] ?? 0 : 0;
-  const dishName = dish?.name;
-  const pillsCount = game.pills?.qiPill ?? 0;
-  const scrollsCount =
-    (game.scrolls?.shieldTalisman ?? 0) +
-    (game.scrolls?.lightningScroll ?? 0) +
-    (game.scrolls?.bloodSeal ?? 0);
+  const fitFloor = target.recommendedPower - PROVISION_LEVEL_SPAN;
+  const dishCount = DISHES.filter((d) => d.heal > 0 && d.reqLevel >= fitFloor).reduce((n, d) => n + (game.lifeSkills?.dishes?.[d.id] ?? 0), 0);
+  const dishTooWeak = Boolean(dish && dish.reqLevel < fitFloor && dishCount === 0);
+  const dishName = dish && dish.reqLevel >= fitFloor && (game.lifeSkills?.dishes?.[dish.id] ?? 0) >= dishCount ? dish.name : undefined;
+  // Supplies: Qi Pills and war pills, fighting talismans and war seals (all of them work in the duel).
+  const supply = campaignSupplyCounts(game);
+  const pillsCount = supply.pills;
+  const scrollsCount = supply.scrolls;
 
   const powerOk = playerPower >= target.recommendedPower;
   const gearOk = gearPieces >= needPieces;

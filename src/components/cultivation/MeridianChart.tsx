@@ -293,7 +293,8 @@ const AcupointNode: React.FC<NodeProps> = ({ x, y, state, color, glowId, still }
         <circle cx={x} cy={y} r={1.4} fill={GOLD} />
       </g>
     );
-  return <circle cx={x} cy={y} r={2.3} fill={INK} opacity={0.4} />;
+  // In the legend (on the card, not the painted chart) the dot follows the text colour, so it shows in the dark theme.
+  return <circle cx={x} cy={y} r={2.3} fill={still ? "currentColor" : INK} opacity={0.4} />;
 };
 
 /** Tiny channel glyph for list rows: element-tinted arc with its three acupoint states. */

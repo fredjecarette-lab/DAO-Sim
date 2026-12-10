@@ -19,7 +19,8 @@ import type { GameState } from "../types/game";
 import type { Dispatch, SetStateAction } from "react";
 import { clampStat, appendLog, advanceQuestProgress, addDiscoveries, queueRewardBurst } from "../game/engine";
 import { getTool } from "../data/skills/tools";
-import { inSeclusion, qiFromPct, qiGainFields } from "../game/cultivationEngine";
+import { addPillToxicity, inSeclusion, qiFromPct, qiGainFields } from "../game/cultivationEngine";
+import { duelRoomFor, duelSupplyOf, spendDuelSupply } from "../game/duelSupplies";
 
 export function useWorldActions(
   game: GameState,
@@ -360,107 +361,46 @@ export function useWorldActions(
     });
   };
 
-  const handleUseCombatItem = (
-    item: "shieldTalisman" | "lightningScroll" | "bloodSeal" | "qiPill"
-  ) => {
+  /** Manual mode: use a duel supply from the belt (`${kind}:${key}`; game/duelSupplies.ts). */
+  const handleUseCombatItem = (supplyId: string) => {
     setGame((prev) => {
       const combat = prev.activeCombat;
       if (!combat || combat.outcome !== "ongoing") return prev;
-      const isGrove = combat.mode === "grove";
-      const enemyName = isGrove
-        ? findDuelTarget(combat.targetId)?.enemyName ?? "Beast"
-        : REALM_TARGETS.find((t) => t.id === combat.targetId)?.enemyName ?? "Guardian";
+      const [kind, key] = supplyId.split(":") as ["pill" | "scroll" | "dish", string];
+      const supply = duelSupplyOf(kind, key, combat.playerMaxHp, prev);
+      if (!supply || !duelRoomFor(supply.kind, combat.suppliesUsed)) return prev;
       const rates = calculateEconomyRates(prev);
-      const stamp = Date.now();
-
-      if (item === "qiPill") {
-        if ((prev.pills.qiPill ?? 0) <= 0) return prev;
-        const healAmt = Math.round(combat.playerMaxHp * 0.45);
-        sound.harvest();
-        return {
-          ...prev,
-          pills: { ...prev.pills, qiPill: prev.pills.qiPill - 1 },
-          activeCombat: {
-            ...combat,
-            roundStamp: stamp,
-            activeActorId: "protagonist",
-            lastHealAmt: healAmt,
-            lastHitDmg: 0,
-            lastEnemyDmg: 0,
-            wasCrit: false,
-            lastPlayerDodged: false,
-            lastActionKind: "item",
-            lastSkillText: `Spirit Qi Pill restored +${healAmt} HP!`,
-            playerHp: Math.min(combat.playerMaxHp, combat.playerHp + healAmt),
-            battleLog: [
-              `Consumed Spirit Qi Pill (+${healAmt} HP restored).`,
-              ...combat.battleLog,
-            ].slice(0, 12),
-          },
-        };
-      }
-
-      if ((prev.scrolls[item] ?? 0) <= 0) return prev;
-      sound.breakthrough();
-
-      if (item === "shieldTalisman") {
-        const healAmt = Math.round(combat.playerMaxHp * 0.18);
-        return {
-          ...prev,
-          scrolls: { ...prev.scrolls, shieldTalisman: prev.scrolls.shieldTalisman - 1 },
-          activeCombat: {
-            ...combat,
-            roundStamp: stamp,
-            activeActorId: "protagonist",
-            lastHealAmt: healAmt,
-            lastHitDmg: 0,
-            lastEnemyDmg: 0,
-            wasCrit: false,
-            lastPlayerDodged: false,
-            lastActionKind: "item",
-            lastSkillText: `Jade Bell Shield raises an impenetrable golden ward (+${healAmt} HP)!`,
-            shielded: true,
-            playerHp: Math.min(combat.playerMaxHp, combat.playerHp + healAmt),
-            battleLog: [
-              `Activated Jade Bell Shield! Next attack absorbed (+${healAmt} HP).`,
-              ...combat.battleLog,
-            ].slice(0, 12),
-          },
-        };
-      }
-
-      const dmgMult = item === "lightningScroll" ? 1.65 : 1.25;
-      // A talisman strikes like a few of your blows (your landed blow from huntProfile).
-      const dmg = Math.round(huntProfile(prev, rates).atk * dmgMult * 2.2);
-      const drain = item === "bloodSeal" ? Math.round(dmg * 0.35) : 0;
-      const nextEnemyHp = Math.max(0, combat.enemyHp - dmg);
-      const line =
-        item === "lightningScroll"
-          ? `Nine-Lightning Scroll blasts ${enemyName} for ${dmg} Qi damage!`
-          : `Abyssal Blood-Siphon hits ${enemyName} for ${dmg} damage (+${drain} HP)!`;
-
+      const used = spendDuelSupply(prev, supply, combat.playerMaxHp, huntProfile(prev, rates).atk, Date.now(), key === "qiPill" ? undefined : addPillToxicity);
+      if (!used) return prev;
+      const enemyName =
+        combat.mode === "grove"
+          ? findDuelTarget(combat.targetId)?.enemyName ?? "Beast"
+          : REALM_TARGETS.find((t) => t.id === combat.targetId)?.enemyName ?? "Guardian";
+      if (used.dmg > 0) sound.breakthrough();
+      else sound.harvest();
+      const maxHp = combat.playerMaxHp + used.maxHpGain;
+      const nextEnemyHp = Math.max(0, combat.enemyHp - used.dmg);
       return {
-        ...prev,
-        scrolls: { ...prev.scrolls, [item]: prev.scrolls[item] - 1 },
+        ...used.state,
         activeCombat: {
           ...combat,
-          roundStamp: stamp,
+          roundStamp: Date.now(),
           activeActorId: "protagonist",
-          lastHitDmg: dmg,
-          lastHealAmt: drain,
+          lastHealAmt: used.heal,
+          lastHitDmg: used.dmg,
           lastEnemyDmg: 0,
-          wasCrit: item === "lightningScroll",
+          wasCrit: used.dmg > 0 && !supply.effect.siphon,
           lastPlayerDodged: false,
           lastActionKind: "item",
-          lastSkillText: line,
+          lastSkillText: used.line,
+          shielded: combat.shielded || used.shield,
+          supplyWeakenPct: Math.max(combat.supplyWeakenPct ?? 0, used.weaken),
+          suppliesUsed: { ...combat.suppliesUsed, [supply.kind]: (combat.suppliesUsed?.[supply.kind] ?? 0) + 1 },
+          playerMaxHp: maxHp,
+          playerHp: Math.min(maxHp, combat.playerHp + used.maxHpGain + used.heal),
           enemyHp: nextEnemyHp,
-          playerHp: Math.min(combat.playerMaxHp, combat.playerHp + drain),
           outcome: nextEnemyHp <= 0 ? "victory" : "ongoing",
-          battleLog: [
-            ...(nextEnemyHp <= 0 ? [`${enemyName} collapses!`] : []),
-            line,
-            ...combat.battleLog,
-          ].slice(0, 12),
+          battleLog: [...(nextEnemyHp <= 0 ? [`${enemyName} collapses!`] : []), used.line, ...combat.battleLog].slice(0, 12),
         },
       };
     });

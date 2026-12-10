@@ -1,7 +1,7 @@
 # Gemini brief: item icons (dishes, tools, materials, talismans, pills)
 
 Hello Gemini! This is a standalone brief: everything you need is in this zip. Please send your work back as zips
-with the folder layout under “What to deliver”. There are **0 icons**; they can come over several batches
+with the folder layout under “What to deliver”. There are **4 icons**; they can come over several batches
 (suggested order: the parts in order; empty parts are already done).
 
 > Generated from the game data by `scripts/items-brief.ts`; ids and names are exact. Items that already have a picture of their own are not listed.
@@ -43,10 +43,15 @@ Raw materials: ores, woods, beast parts, herbs, fish, treasures. Show the thing 
 
 _All done._
 
-## Part D: talismans (0)
+## Part D: talismans (4)
 Paper talismans (yellow or red paper with vermilion script), seals or small scrolls, as the description says.
 
-_All done._
+| File | Talisman | Rarity | Description |
+|---|---|---|---|
+| `items/scroll/mountainWard.webp` | Mountain-Bell Ward | Spirit | An ironwood bell that rings like a mountain struck. Battle: blocks the next strike, heals 28% HP and the foe hits 8% softer for the rest of the duel. |
+| `items/scroll/fiveThunderSeal.webp` | Five-Thunder Heart Seal | Earth | Five thunders sealed in cinnabar on thunder-struck wood. Battle: strikes for about five of your blows. |
+| `items/scroll/soulReaverSeal.webp` | Nether Soul-Reaver Seal | Heaven | A seal of nether cypress that drinks a little of the soul. Battle: strikes for about three of your blows and heals half the damage dealt. |
+| `items/scroll/heavenSwordEdict.webp` | Heaven-Splitting Sword Edict | Immortal | One sword stroke written on skystone, waiting to fall. Battle: strikes for about six of your blows and the foe hits 10% softer for the rest of the duel. |
 
 ## Part E: pills and elixirs (0)
 A pill or elixir as the name says: round pills in a small dish or gourd, an elixir in a small bottle, its

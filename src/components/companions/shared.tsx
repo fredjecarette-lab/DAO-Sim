@@ -387,7 +387,7 @@ export const GiftTile: React.FC<{
           </span>
         )}
       </span>
-      <span className="w-full truncate text-[11px] font-semibold leading-tight text-ink">{name}</span>
+      <span className="line-clamp-2 w-full break-words text-[11px] font-semibold leading-tight text-ink">{name}</span>
       <span
         className={cx(
           "text-[11px] font-bold leading-none",

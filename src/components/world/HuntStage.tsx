@@ -9,7 +9,7 @@
 // transform and opacity only. Creature art comes from src/art/gemini/creatures/<id>.webp; until
 // it exists, an ink seal stands in.
 
-import { creatureFacesRight } from "../../data/groveCreatures";
+import { creatureFacesRight, groveCreatureArt } from "../../data/groveCreatures";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { formatNum } from "../../utils/formatNum";
 import type { CombatStyle, MonsterDef } from "../../types/martial";
@@ -38,7 +38,8 @@ export const CreatureArt: React.FC<{ monster: MonsterDef; size: number; classNam
   className,
   tone = "ink",
 }) => {
-  const src = artFor("creatures", monster.id, size <= 64);
+  // A grove's beast (an idle grove hunt) borrows its painted creature (data/groveCreatures.ts).
+  const src = artFor("creatures", monster.id, size <= 64) ?? groveCreatureArt(monster.id, size <= 64);
   return src ? (
     <img decoding="async" src={src} alt="" aria-hidden="true" width={size} height={size} className={cx("shrink-0 object-contain", className)} style={{ width: size, height: size }} />
   ) : (
@@ -103,6 +104,8 @@ export interface HuntStageProps {
   region?: string;
   /** The region painting (16:9) behind the scene; ink mountains when missing. */
   backdrop?: string;
+  /** The plaque while the next creature is on its way (default “Walking on…”; a grove: when its alpha returns). */
+  walkCaption?: string;
   /** The companion hunting with you, if any (acts on its first perk). */
   companion?: {
     name: string;
@@ -628,6 +631,7 @@ export const HuntStage: React.FC<HuntStageProps> = ({
   heroHp,
   foeHp,
   region,
+  walkCaption,
 }) => {
   const style: CombatStyle = combatStyle ?? "blade";
   const reduced = useReducedMotion();
@@ -637,7 +641,7 @@ export const HuntStage: React.FC<HuntStageProps> = ({
   const propWalking = hasClock ? progressMs >= fightMs : fightDone >= 1;
   const walkElapsed = hasClock ? Math.max(0, progressMs - fightMs) : 0;
   const perk = companion?.perks[0];
-  const ownArt = artFor("creatures", monster.id);
+  const ownArt = artFor("creatures", monster.id) ?? groveCreatureArt(monster.id);
   const standIn = ownArt ? undefined : creatureStandIn(monster);
   const foeArt = ownArt ?? standIn;
   const bigFoe = monster.rank >= 9;
@@ -1065,7 +1069,7 @@ export const HuntStage: React.FC<HuntStageProps> = ({
         </div>
       </div>
       {/* Walking on */}
-      <div className={cx("hs-caption hs-plaque absolute left-1/2 top-[38px] z-[4] rounded-full px-3 py-[3px] font-heading text-[12px] italic", scene.phase === "walk" && "hs-caption-on")}>Walking on…</div>
+      <div className={cx("hs-caption hs-plaque absolute left-1/2 top-[38px] z-[4] rounded-full px-3 py-[3px] font-heading text-[12px] italic", scene.phase === "walk" && "hs-caption-on")}>{walkCaption ?? "Walking on…"}</div>
     </div>
   );
 };

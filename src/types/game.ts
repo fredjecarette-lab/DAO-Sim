@@ -530,6 +530,10 @@ export interface CombatState {
   activeActorId?: string;
   lastSkillText?: string;
   enemyWeakenPct?: number;
+  /** The foe's attack, down this share for the rest of the duel (talismans: game/duelSupplies.ts). */
+  supplyWeakenPct?: number;
+  /** Meals, pills and talismans used this duel (a duel leaves time for a few of each: game/duelSupplies.ts). */
+  suppliesUsed?: Partial<Record<"pill" | "scroll" | "dish", number>>;
   roundStamp?: number;
   lastHitDmg?: number;
   lastEnemyDmg?: number;
@@ -917,6 +921,11 @@ export type ScrollKey =
   | "shieldTalisman"
   | "lightningScroll"
   | "bloodSeal"
+  // Higher-tier fighting talismans (duel supplies: game/duelSupplies.ts)
+  | "mountainWard"
+  | "fiveThunderSeal"
+  | "soulReaverSeal"
+  | "heavenSwordEdict"
   | "breakTalisman"
   | "spiritArrayScroll"
   | "companionManual"

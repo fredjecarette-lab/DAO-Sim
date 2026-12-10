@@ -5,7 +5,6 @@ import { masteryTotals } from "../data/skills/mastery";
 // except Math.random). Called from the 1-second tick, offline catch-up, and action hooks.
 
 import { rollSlipForGathering, stepTrail } from "./trails";
-import { dishHeal } from "./combatMath";
 import { REALMS, PILLS, calculateEconomyRates } from "../data/gameData";
 import { findMonster, stepHunt } from "./martialEngine";
 import { gatherNodeId } from "../data/skills/state";
@@ -738,20 +737,6 @@ export function eatDish(state: GameState, dishId: string): GameState | null {
 
 export function setProvisionDish(state: GameState, dishId: string | null): GameState {
   return { ...state, lifeSkills: { ...state.lifeSkills, provisionDishId: dishId } };
-}
-
-/** Combat: eat the provision dish when health is low. Returns the heal amount (0 if none). */
-export function autoEatProvision(
-  state: GameState,
-  hp: number,
-  maxHp: number
-): { state: GameState; heal: number; dishName?: string } {
-  const id = state.lifeSkills?.provisionDishId;
-  const dish = getDish(id);
-  if (!dish || hp >= maxHp * 0.4 || (state.lifeSkills.dishes[dish.id] ?? 0) <= 0) return { state, heal: 0 };
-  // A dish heals a fixed amount (game/combatMath.ts): better dishes for bigger health.
-  const heal = Math.min(maxHp, dishHeal(dish));
-  return { state: removeItems(state, "dish", dish.id, 1), heal, dishName: dish.name };
 }
 
 // -----------------------------------------------------------------------------

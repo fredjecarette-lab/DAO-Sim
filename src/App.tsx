@@ -109,7 +109,8 @@ import { addToInbox, clearInboxHints, markInboxRead, pruneInbox } from "./game/i
 import { taleArt } from "./components/companions/taleArt";
 import { useWorldActions } from "./hooks/useWorldActions";
 import { useCompanionActions } from "./hooks/useCompanionActions";
-import { autoEatProvision, canPlantCrop, gainFarmingHarvest, meditationTapXp } from "./game/skillsEngine";
+import { canPlantCrop, gainFarmingHarvest, meditationTapXp } from "./game/skillsEngine";
+import { autoDuelPicks, spendDuelSupply } from "./game/duelSupplies";
 import { useLifeSkillActions } from "./hooks/useLifeSkillActions";
 import { SKILL_DEFS } from "./data/skills/skillDefs";
 import { levelForXp, levelProgress } from "./data/skills/xp";
@@ -131,7 +132,7 @@ import { setCraftLootListener, stepGateVisitors } from "./game/engine";
 import { addTechniqueMastery, clampStat, appendLog, advanceQuestProgress, stepGatheringAndStewards, stepTravel, completeFinishedJobs, queueRewardBurst } from "./game/engine";
 import { useDeepCultivationActions } from "./hooks/useDeepCultivationActions";
 import { RootChoiceSheet } from "./components/cultivation/RootChoiceSheet";
-import { comprehendReady, inSeclusion, recordPerfectMeditation, spendLayerQi } from "./game/cultivationEngine";
+import { addPillToxicity, comprehendReady, inSeclusion, recordPerfectMeditation, spendLayerQi } from "./game/cultivationEngine";
 import { travelPlan } from "./data/worldTravel";
 import { formatQi } from "./components/cultivation/format";
 import { writeInscription, afterBreakthroughFailure, afterBreakthroughSuccess, cultivationBreakModifier, gainQi, qiFromPct, qiGainFields, stepCultivation } from "./game/cultivationEngine";
@@ -1725,46 +1726,47 @@ export default function App() {
     let guardCd = Math.max(0, (combat.guardCd ?? 0) - 1);
     let dodgeCd = Math.max(0, (combat.dodgeCd ?? 0) - 1);
 
-    const nextPills = { ...prev.pills };
-    const nextScrolls = { ...prev.scrolls };
     const safetyLogs: string[] = [];
     let totalHeal = 0;
+    let playerMaxHp = combat.playerMaxHp;
 
     if (woodRegenPct > 0) {
-      totalHeal += Math.max(2, Math.round(combat.playerMaxHp * woodRegenPct));
+      totalHeal += Math.max(2, Math.round(playerMaxHp * woodRegenPct));
     }
 
-    // Auto-Consumable Safety when enabled
+    // Duel supplies with Auto-heal on (game/duelSupplies.ts): food when hurt (your chosen dish, else the best you
+    // hold), a Qi Pill when still low, a ward or a strike talisman, and a war pill or seal, each from the bag.
+    let supplyState: GameState = prev;
+    let supplyDmg = 0;
+    let supplyWeaken = combat.supplyWeakenPct ?? 0;
+    const suppliesUsed = { ...(combat.suppliesUsed ?? {}) };
     if (combat.autoUseScrolls !== false) {
-      if (curHp < combat.playerMaxHp * 0.42 && (nextPills.qiPill ?? 0) > 0) {
-        nextPills.qiPill -= 1;
-        const healAmt = Math.round(combat.playerMaxHp * 0.45);
-        curHp = Math.min(combat.playerMaxHp, curHp + healAmt);
-        totalHeal += healAmt;
-        safetyLogs.push(`Auto-Pill: Spirit Qi Pill restored +${healAmt} HP.`);
-      } else if (
-        curHp < combat.playerMaxHp * 0.55 &&
-        !curShield &&
-        (nextScrolls.shieldTalisman ?? 0) > 0
-      ) {
-        nextScrolls.shieldTalisman -= 1;
-        const wardHeal = Math.round(combat.playerMaxHp * 0.18);
-        curShield = true;
-        curHp = Math.min(combat.playerMaxHp, curHp + wardHeal);
-        totalHeal += wardHeal;
-        safetyLogs.push(`Auto-Ward: Jade Bell Shield absorbed next hit (+${wardHeal} HP).`);
-      }
-    }
-
-    // Phase 7: provisions — eat the chosen dish when health is low.
-    let nextLifeSkills = prev.lifeSkills;
-    if (combat.autoUseScrolls !== false) {
-      const eaten = autoEatProvision(prev, curHp, combat.playerMaxHp);
-      if (eaten.heal > 0) {
-        nextLifeSkills = eaten.state.lifeSkills;
-        curHp = Math.min(combat.playerMaxHp, curHp + eaten.heal);
-        totalHeal += eaten.heal;
-        safetyLogs.push(`Provisions: ${eaten.dishName} restored +${eaten.heal} HP.`);
+      const now = Date.now();
+      const picks = autoDuelPicks(prev, {
+        hp: curHp,
+        maxHp: playerMaxHp,
+        foeHp: combat.enemyHp,
+        foeMaxHp: combat.enemyMaxHp,
+        shielded: curShield,
+        heavyNext: Boolean(combat.enemyTelegraph),
+        campaign: !isGrove,
+        used: suppliesUsed,
+        now,
+      });
+      for (const pick of picks) {
+        const used = spendDuelSupply(supplyState, pick, playerMaxHp, cp, now, pick.key === "qiPill" ? undefined : addPillToxicity);
+        if (!used) continue;
+        supplyState = used.state;
+        suppliesUsed[pick.kind] = (suppliesUsed[pick.kind] ?? 0) + 1;
+        playerMaxHp += used.maxHpGain;
+        curHp += used.maxHpGain;
+        // Counted once, with the round's other healing (it used to land twice).
+        totalHeal += used.heal;
+        supplyDmg += used.dmg;
+        if (used.shield) curShield = true;
+        // The strongest weakening talisman holds (they do not stack).
+        supplyWeaken = Math.max(supplyWeaken, used.weaken);
+        safetyLogs.push(used.line);
       }
     }
 
@@ -1781,7 +1783,7 @@ export default function App() {
     } else if (forcedAction === "palm" && canPalm) {
       heroArt = "palm";
     } else if (!forcedAction) {
-      if (curHp < combat.playerMaxHp * 0.58 && !curShield && canGuard) {
+      if (curHp < playerMaxHp * 0.58 && !curShield && canGuard) {
         heroArt = "guard";
       } else if (canPalm && combat.enemyHp > cp * 2) {
         heroArt = "palm";
@@ -1812,7 +1814,7 @@ export default function App() {
     } else if (heroArt === "guard") {
       heroSpirit = Math.max(0, heroSpirit - 40);
       guardCd = 3;
-      const guardHeal = Math.round(combat.playerMaxHp * 0.2);
+      const guardHeal = Math.round(playerMaxHp * 0.2);
       totalHeal += guardHeal;
       curShield = true;
       heroDmgMult = 0.55;
@@ -1872,7 +1874,7 @@ export default function App() {
         weakenPct = Math.min(0.45, weakenPct + 0.18);
         compActions.push(`${c.name} weakens enemy (-18% ATK${didDodge ? "" : `, +${strike}`})`);
       } else {
-        const wardHeal = Math.round(combat.playerMaxHp * MARTIAL_TUNING.duelSupportHeal);
+        const wardHeal = Math.round(playerMaxHp * MARTIAL_TUNING.duelSupportHeal);
         const bolt = Math.round(hitDamage(c.level, companionWeaponAttack(prev, c)) * MARTIAL_TUNING.duelCompanionHits[2]);
         totalHeal += wardHeal;
         if (!didDodge) totalDmg += bolt;
@@ -1880,7 +1882,7 @@ export default function App() {
       }
     });
 
-    const totalWeakenPct = Math.max(-0.25, Math.min(0.6, campaignBaseWeaken + weakenPct));
+    const totalWeakenPct = Math.max(-0.25, Math.min(0.6, campaignBaseWeaken + weakenPct + supplyWeaken));
 
     const useCombo =
       forcedAction === "combo" && combat.comboReady && partyComps.length > 0;
@@ -1905,6 +1907,8 @@ export default function App() {
       skillBanner = `${prev.protagonist.name} & ${rotComp.name} [${rotComp.signatureSkill}] deal ${totalDmg} DMG!`;
     }
 
+    // A strike talisman's blow lands on top of the round's (a dodge or a miss does not stop it).
+    totalDmg += supplyDmg;
     const roundLine = `R${combat.turn}: ${skillBanner}${
       compActions.length > 0 ? ` (${compActions.join("; ")})` : ""
     }${totalHeal > 0 ? ` · +${totalHeal} HP` : ""}`;
@@ -1914,12 +1918,12 @@ export default function App() {
     if (nextEnemyHp <= 0) {
       if (!silent) sound.breakthrough();
       return {
-        ...prev,
-        pills: nextPills,
-        scrolls: nextScrolls,
-        lifeSkills: nextLifeSkills,
+        ...supplyState,
         activeCombat: {
           ...combat,
+          playerMaxHp,
+          supplyWeakenPct: supplyWeaken,
+          suppliesUsed,
           roundStamp: stamp,
           lastHitDmg: totalDmg,
           lastEnemyDmg: 0,
@@ -1934,7 +1938,7 @@ export default function App() {
           guardCd,
           dodgeCd,
           enemyHp: 0,
-          playerHp: Math.min(combat.playerMaxHp, curHp + totalHeal),
+          playerHp: Math.min(playerMaxHp, curHp + totalHeal),
           activeActorId: actingId,
           lastSkillText: `${enemyName} falls before ${prev.protagonist.name}'s blade!`,
           enemyWeakenPct: totalWeakenPct,
@@ -1966,7 +1970,7 @@ export default function App() {
     const enemyDmg = didDodge || curShield || foeMissed ? 0 : rawEnemyDmg;
     const nextPlayerHp = Math.max(
       0,
-      Math.min(combat.playerMaxHp, curHp + totalHeal) - enemyDmg
+      Math.min(playerMaxHp, curHp + totalHeal) - enemyDmg
     );
     const counterLine = didDodge
       ? `Sidestepped ${enemyName}'s ${wasTelegraphed ? "Heavy Strike" : "attack"} completely!`
@@ -1981,12 +1985,12 @@ export default function App() {
     if (nextPlayerHp <= 0) {
       if (!silent) sound.backlash();
       return {
-        ...prev,
-        pills: nextPills,
-        scrolls: nextScrolls,
-        lifeSkills: nextLifeSkills,
+        ...supplyState,
         activeCombat: {
           ...combat,
+          playerMaxHp,
+          supplyWeakenPct: supplyWeaken,
+          suppliesUsed,
           roundStamp: stamp,
           lastHitDmg: totalDmg,
           lastEnemyDmg: enemyDmg,
@@ -2021,12 +2025,12 @@ export default function App() {
     }
 
     return {
-      ...prev,
-      pills: nextPills,
-      scrolls: nextScrolls,
-      lifeSkills: nextLifeSkills,
+      ...supplyState,
       activeCombat: {
         ...combat,
+        playerMaxHp,
+        supplyWeakenPct: supplyWeaken,
+        suppliesUsed,
         roundStamp: stamp,
         lastHitDmg: totalDmg,
         lastEnemyDmg: enemyDmg,
@@ -4015,13 +4019,15 @@ export default function App() {
   // The running hunt, too: it carries on in the background, so it shows in the top bar like gathering
   // (playtest: "I was hunting in the background and I had no idea"). Hidden on the Hunt tab itself.
   const huntTask = game.activeTask?.kind === "hunt" ? game.activeTask : null;
-  const huntMonster = huntTask ? findMonster(huntTask.monsterId)?.monster ?? null : null;
+  const huntTarget = huntTask ? findMonster(huntTask.monsterId) : null;
+  const huntMonster = huntTarget?.monster ?? null;
   const onHuntPage = currentTab === "expeditions" && expSubView === "groves";
   const activeHuntInfo: ActiveGatherInfo | null =
     huntTask && huntMonster && !onHuntPage
       ? {
           itemKey: huntMonster.id,
-          label: `Hunting · ${huntMonster.name}`,
+          // A grove hunt names its grove (martialEngine.groveHunt).
+          label: huntTarget?.grove ? `Grove · ${huntTarget.grove.name}` : `Hunting · ${huntMonster.name}`,
           owned: getMartial(game).kills[huntMonster.id] ?? 0,
           picture: <CreatureArt monster={huntMonster} size={32} tone="vermilion" />,
           onOpen: () => handleActionJump("expeditions", "groves"),

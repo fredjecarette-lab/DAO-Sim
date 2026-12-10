@@ -2,7 +2,7 @@ import { SecretRealms, type ExpeditionActions } from "./world/SecretRealms";
 import { rollGroveSpoils } from "../game/groveSpoils";
 import { campaignGroundIndex, guardianMarkOnWin } from "../game/martialEngine";
 import { ZONES } from "../data/martial/zones";
-import { combatLevel } from "../game/martialEngine";
+import { combatLevel, fightPreview, groveHunt, huntFoeStats, huntProfile } from "../game/martialEngine";
 import { campaignCallBeat, campaignCalled } from "../game/campaignGate";
 import { formatNum } from "../utils/formatNum";
 import { campaignStance } from "../data/storyQuests";
@@ -13,7 +13,7 @@ const pathStance = (t: string) =>
   t === "neutral" ? null : { verdict: (t === "right" ? "help" : t === "demon" ? "destroy" : "takeover") as "help" | "destroy" | "takeover", label: "your path" };
 import { getMartial } from "../game/martialEngine";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { HuntingGrounds } from "./world/HuntingGrounds";
+import { HuntingGrounds, RISK, RISK_TONE } from "./world/HuntingGrounds";
 import { findDuelTarget } from "../game/martialEngine";
 import { shortName } from "../data/domains";
 import { REALM_TARGETS, TRAINING_MISSIONS } from "../data/gameData";
@@ -37,6 +37,7 @@ import {
 import { costLines } from "../data/sectBuildings";
 import { Button, FadeSwitch, InkIcon, ItemIcon, Panel, ProgressBar, RibbonTabs, ribbonTapJustHappened, ScrollHeader, Seal, SmoothCollapse, StatTile, Stagger, cx } from "./ui";
 import { CombatPanel } from "./world/CombatPanel";
+import { duelBelt } from "../game/duelSupplies";
 import { PartyBar } from "./world/PartyBar";
 import { About, ArtThumb, LockedList, PowerCheck, SupplyChips, Tag } from "./world/parts";
 import { useSleek } from "../utils/uiStyle";
@@ -88,6 +89,24 @@ const SleekRealmCard: React.FC<{
     </Panel>
   );
 };
+
+/** A grove's two ways in: Hunt (idle, runs offline like any hunt) and the smaller hands-on Duel. */
+const GroveButtons: React.FC<{ groveId: string; hunting: boolean; onHunt?: () => void; onDuel: () => void }> = ({ groveId, hunting, onHunt, onDuel }) => (
+  <div className="flex w-[76px] shrink-0 flex-col items-stretch gap-1">
+    {hunting ? (
+      <span className="grid min-h-[44px] place-items-center rounded-md bg-vermilion px-2 text-[12px] font-bold text-white">Hunting</span>
+    ) : (
+      onHunt && (
+        <Button variant="primary" size="sm" data-tutorial={`grove-hunt-${groveId}`} onClick={onHunt}>
+          Hunt
+        </Button>
+      )
+    )}
+    <Button variant="ghost" size="sm" className="!min-h-[36px] !text-vermilion" data-tutorial={`grove-duel-${groveId}`} onClick={onDuel}>
+      Duel
+    </Button>
+  </div>
+);
 
 const EXP_ORDER: ExpSubView[] = ["world", "raids", "groves", "training"];
 
@@ -149,9 +168,8 @@ interface ExpeditionsViewProps {
   onCombatAction: (
     action: "strike" | "palm" | "guard" | "dodge" | "combo" | "retreat"
   ) => void;
-  onUseCombatItem: (
-    item: "shieldTalisman" | "lightningScroll" | "bloodSeal" | "qiPill"
-  ) => void;
+  /** Use a duel supply from the belt (`${kind}:${key}`; game/duelSupplies.ts). */
+  onUseCombatItem: (supplyId: string) => void;
   onToggleAutoBattle?: () => void;
   onToggleCombatSpeed?: () => void;
   onToggleAutoScrolls?: () => void;
@@ -331,6 +349,13 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
   const lockedRealms = REALM_TARGETS.filter((t) => !realmOpen(t));
   const openGroves = SECRET_GROVES.filter((g) => grandGateLevel >= g.minGateLevel);
   const lockedGroves = SECRET_GROVES.filter((g) => grandGateLevel < g.minGateLevel);
+  // Each grove's beast on the idle hunt (martialEngine.groveHunt): how it would go for you now, and which one you hunt.
+  const groveProf = subView === "groves" ? huntProfile(gameState) : null;
+  const groveIdle = (id: string) => {
+    const t = groveHunt(id);
+    return t && groveProf ? fightPreview(groveProf, t.monster, huntFoeStats(t), getMartial(gameState).kills[id] ?? 0) : null;
+  };
+  const huntingGrove = gameState.activeTask?.kind === "hunt" && gameState.activeTask.monsterId.startsWith("grove_") ? gameState.activeTask.monsterId : null;
   const prepTarget: RealmTarget | null = prepTargetId
     ? REALM_TARGETS.find((t) => t.id === prepTargetId) ?? null
     : null;
@@ -570,6 +595,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                 partyMembers={companions.filter((c) => activeCombat.partyIds.includes(c.id))}
                 scrolls={scrolls}
                 qiPillCount={qiPillCount}
+                supplies={duelBelt(gameState, activeCombat.playerMaxHp)}
                 onCombatAction={onCombatAction}
                 onUseCombatItem={onUseCombatItem}
                 onToggleAutoBattle={onToggleAutoBattle}
@@ -651,9 +677,9 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
             {subView === "groves" && !activeCombat && (
               <>
                 {martialActions && <HuntingGrounds game={gameState} actions={martialActions} onOpenCooking={onOpenCooking} onOpenSkill={onOpenSkill} heroPortrait={protagonistPortrait} />}
-                {/* Grove duels: one arena fight each (not the idle hunt above, and not the Secret realms expeditions). */}
-                <ScrollHeader title="Grove duels" meta={`${openGroves.length}/${SECRET_GROVES.length} open · repeatable`} className="mb-0 mt-3" />
-                {!sleek && <p className="-mt-2 px-0.5 text-[12px] leading-snug text-ink-3">Arena duel with its alpha · stones, materials, gear</p>}
+                {/* Groves: each alpha hunted idly like a ground's creature (runs offline), or fought hands-on in a duel. */}
+                <ScrollHeader title="Groves" meta={`${openGroves.length}/${SECRET_GROVES.length} open`} className="mb-0 mt-3" />
+                {!sleek && <p className="-mt-2 px-0.5 text-[12px] leading-snug text-ink-3">Hunt idly or duel its alpha · stones, materials, gear</p>}
                 <Panel padding="sm">
                   <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
                     {openGroves.map((grove) => sleek ? (
@@ -666,12 +692,19 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                             <Tag tone="gold">{grove.tierLabel}</Tag>
                             <Tag tone={combatPow >= grove.recommendedPower ? "jade" : combatPow >= grove.recommendedPower - 3 ? "gold" : "vermilion"}>Lv {grove.recommendedPower}</Tag>
                             <Tag tone="violet">{Math.round(grove.gearDropChance * 100)}% gear</Tag>
+                            {(() => {
+                              const fp = groveIdle(grove.id);
+                              return fp ? <Tag tone={RISK_TONE[fp.risk]}>{RISK[fp.risk].label} · {fp.killsPerHour.toFixed(1)}/h</Tag> : null;
+                            })()}
                           </div>
                           <p className="sr-only">Drops: {grove.drops.map((d) => RESOURCES[d.key].name).join(", ")}</p>
                         </div>
-                        <Button variant="ghost" size="sm" className="shrink-0 !text-vermilion" data-tutorial={`grove-hunt-${grove.id}`} onClick={() => onStartGroveCombat(grove.id)}>
-                          Duel
-                        </Button>
+                        <GroveButtons
+                          hunting={huntingGrove === grove.id}
+                          onHunt={martialActions ? () => martialActions.startGroveHunt(grove.id) : undefined}
+                          onDuel={() => onStartGroveCombat(grove.id)}
+                          groveId={grove.id}
+                        />
                       </li>
                     ) : (
                       <li key={grove.id} className="flex items-center gap-3 py-2.5 first:pt-0.5 last:pb-0.5">
@@ -690,17 +723,22 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                               {Math.round(grove.gearDropChance * 100)}% gear
                             </Tag>
                           </div>
+                          {(() => {
+                            const fp = groveIdle(grove.id);
+                            return fp ? (
+                              <p className="mt-0.5 text-[11.5px] tabular-nums text-ink-3">
+                                Idle · <span className={RISK[fp.risk].cls}>{RISK[fp.risk].label}</span> · ~{fp.killsPerHour.toFixed(1)}/h
+                              </p>
+                            ) : null;
+                          })()}
                           <p className="sr-only">Drops: {grove.drops.map((d) => RESOURCES[d.key].name).join(", ")}</p>
                         </div>
-                        <Button
-                          variant="primary"
-                          size="sm"
-                          className="shrink-0"
-                          data-tutorial={`grove-hunt-${grove.id}`}
-                          onClick={() => onStartGroveCombat(grove.id)}
-                        >
-                          Duel
-                        </Button>
+                        <GroveButtons
+                          hunting={huntingGrove === grove.id}
+                          onHunt={martialActions ? () => martialActions.startGroveHunt(grove.id) : undefined}
+                          onDuel={() => onStartGroveCombat(grove.id)}
+                          groveId={grove.id}
+                        />
                       </li>
                     ))}
                   </Stagger>

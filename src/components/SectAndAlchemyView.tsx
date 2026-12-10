@@ -442,7 +442,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
         <div className="px-3.5 pt-3">
           <ScrollHeader
             title="Cloudpeak Sect"
-            meta={`${restoredCount}/${BUILDINGS.length} halls · Lv ${totalLevels}/${maxTotalLevels}`}
+            meta={`${restoredCount}/${BUILDINGS.length} halls · Lv.${totalLevels}/${maxTotalLevels}`}
           />
         </div>
         <div className="sect-map-frame border-t border-[color:var(--hairline)]">
@@ -830,7 +830,7 @@ const BuildingScreen: React.FC<
                 <span className="block text-[13px] font-bold text-ink">
                   Spirit Fishing <span className="tabular-nums text-gold">Lv.{levelForXp(game.skillXp.fishing ?? 0)}</span>
                 </span>
-                <span className="block truncate text-[11.5px] text-ink-3">By the kitchen’s pond · each Kitchen level speeds it</span>
+                <span className="block truncate text-[11.5px] text-ink-3">Kitchen pond · faster per Kitchen Lv.</span>
               </span>
               <span className="shrink-0 text-[13px] font-semibold cta-link text-vermilion">Fish ›</span>
             </button>
@@ -922,7 +922,7 @@ const BuildingScreen: React.FC<
                 </Stagger>
               </>
             ) : (
-              <EmptyState glyph="門" title="No visitors yet" body="New faces come as the Chronicle goes on" />
+              <EmptyState glyph="門" title="No visitors yet" />
             )}
           </Panel>
         );

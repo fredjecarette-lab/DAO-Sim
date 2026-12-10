@@ -297,7 +297,7 @@ export const HeroTab: React.FC<HeroTabProps> = ({
 
       <Panel>
         <ScrollHeader title="Tools" meta={sleek ? undefined : "Gathering & farming"} />
-        <div className="grid grid-cols-2 gap-2.5">
+        <div className="grid grid-cols-2 gap-2">
           {(Object.keys(TOOL_KIND) as ToolSkill[]).map((sk) => {
             const tool = getTool(game.lifeSkills?.equippedTools?.[sk]);
             return (
@@ -317,7 +317,8 @@ export const HeroTab: React.FC<HeroTabProps> = ({
                 )}
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                   <span className="w-full truncate text-[11.5px] font-semibold text-ink-3">{SKILL_DEFS[sk].name}</span>
-                  <span className={cx("w-full truncate text-[13px] font-bold", tool ? "text-ink" : "text-ink-3")}>
+                  {/* Two lines, never cut: “Copper Pick…” hid which tool it was. */}
+                  <span className={cx("line-clamp-2 w-full text-[13px] font-bold leading-tight", tool ? "text-ink" : "text-ink-3")}>
                     {tool ? tool.name : "No tool"}
                   </span>
                   {tool && (
@@ -363,19 +364,20 @@ export const HeroTab: React.FC<HeroTabProps> = ({
         </div>
         {(() => {
           const st = fameStanding(game.fame);
-          const row = (label: string, cur: typeof st.renown, next: typeof st.nextRenown, have: number) => (
+          const row = (label: string, cur: typeof st.renown, next: typeof st.nextRenown) => (
             <li className="flex items-baseline justify-between gap-2 py-1">
               <span className="min-w-0 text-[12.5px] text-ink-2">
                 <b className="text-ink">{cur ? cur.title : sleek ? label.split(" · ")[0] : label}</b>
                 {cur && !sleek ? <span className="text-ink-3"> · {cur.text}</span> : null}
               </span>
-              <span className="shrink-0 text-[11.5px] tabular-nums text-ink-3">{next ? `${Math.floor(have)}/${next.at}` : "highest"}</span>
+              <span className="shrink-0 text-[11.5px] tabular-nums text-ink-3">{/* The count itself is in the tile above: here only the next standing. */}
+                {next ? `Next at ${next.at}` : "highest"}</span>
             </li>
           );
           return (
             <ul className="mt-2 divide-y divide-[color:var(--hairline)]">
-              {row("Renown · no standing yet", st.renown, st.nextRenown, game.fame.renown)}
-              {row("Dread · no standing yet", st.dread, st.nextDread, game.fame.dread)}
+              {row("Renown · no standing yet", st.renown, st.nextRenown)}
+              {row("Dread · no standing yet", st.dread, st.nextDread)}
             </ul>
           );
         })()}

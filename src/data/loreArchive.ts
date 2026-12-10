@@ -167,7 +167,7 @@ const GROVE_ECOLOGY_LORE: Record<
   }
 > = {
   grove_mist_den: {
-    habitat: "Whispering Bamboo Hollow · Lower Cloudpeak Mist-Veins",
+    habitat: "Veiled Claw Den · Lower Cloudpeak Mist-Veins",
     ecology:
       "Born where moonlit spirit-fog pools around century-old iron-bamboo roots, the Ironclaw Mist Fox weaves mirrored illusions to disorient trespassers before raking their meridians with metallic claws.",
     weakness: "Metal & Fire Techniques · Crisp Bell-Sound Dispersion",
@@ -178,7 +178,7 @@ const GROVE_ECOLOGY_LORE: Record<
     ],
   },
   grove_cold_cavern: {
-    habitat: "Subterranean Cold-Iron Cavern · Three Hundred Fathoms Below Cloudpeak",
+    habitat: "Hoarstone Delve · Three Hundred Fathoms Below Cloudpeak",
     ecology:
       "An animated mass of Cold-Iron Jade and spirit quartz awakened by a dormant earth-vein. Over centuries of absorbing subterranean chill, its stone carapace has grown harder than mortal steel.",
     weakness: "Earth-Shattering Heavy Strikes & Purifying Pill-Fire",

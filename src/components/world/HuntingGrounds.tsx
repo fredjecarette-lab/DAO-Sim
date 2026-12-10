@@ -29,6 +29,8 @@ import {
   huntCompanion,
   huntProfile,
   idleEndurance,
+  findMonster,
+  huntFoeStats,
   masteryDamage,
   monsterStats,
   monsterUnlocked,
@@ -68,8 +70,15 @@ const STYLE_META: Record<CombatStyle, { name: string; glyph: string; tone: SealT
 
 const STYLE_SHORT: Record<CombatStyle, string> = { blade: "Blade", flyingsword: "Flying Sword", spellcraft: "Spellcraft" };
 const SETUP_KEY = "fated-dao:hunt-setup-open";
+/** The set bonuses as chips (data/martial/gearLines.ts SET_BONUS), by pieces worn. */
+const pct = (v: number) => `+${Math.round(v * 100)}%`;
+const SET_SHORT: Record<number, string> = {
+  2: `${pct(SET_BONUS[0].attackPct)} ATK`,
+  4: `${pct(SET_BONUS[1].defensePct)} DEF · ${pct(SET_BONUS[1].hpPct)} HP`,
+  6: `${pct(SET_BONUS[2].zoneDamage)} DMG · ${pct(SET_BONUS[2].zoneSpoils)} spoils on its ground`,
+};
 
-const RISK: Record<string, { label: string; cls: string }> = {
+export const RISK: Record<string, { label: string; cls: string }> = {
   trivial: { label: "Trivial", cls: "text-ink-3" },
   easy: { label: "Easy", cls: "text-jade" },
   fair: { label: "Fair", cls: "text-[#8a6418]" },
@@ -78,7 +87,7 @@ const RISK: Record<string, { label: string; cls: string }> = {
 };
 
 /** The same risk as a pill (Sleek rows). */
-const RISK_TONE: Record<string, "ink" | "jade" | "gold" | "vermilion"> = { trivial: "ink", easy: "jade", fair: "gold", hard: "vermilion", deadly: "vermilion" };
+export const RISK_TONE: Record<string, "ink" | "jade" | "gold" | "vermilion"> = { trivial: "ink", easy: "jade", fair: "gold", hard: "vermilion", deadly: "vermilion" };
 
 /** Safe / Risky / Short idle badge: can this hunt run overnight on your health and food? */
 const IdleBadge: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfile>; fp: ReturnType<typeof fightPreview> }> = ({ game, prof, fp }) => {
@@ -130,7 +139,8 @@ export const HuntingGrounds: React.FC<{
   const m = getMartial(game);
   const hunt = game.activeTask?.kind === "hunt" ? game.activeTask : null;
   const highestOpen = ZONES.reduce((best, _z, i) => (zoneUnlocked(game, i) ? i : best), 0);
-  const huntZone = hunt ? ZONES.findIndex((z) => z.id === hunt.zoneId) : -1;
+  // A grove hunt (martialEngine.groveHunt) is listed with the groves, not on a ground's card.
+  const huntZone = hunt && !findMonster(hunt.monsterId)?.grove ? ZONES.findIndex((z) => z.id === hunt.zoneId) : -1;
   const [openZone, setOpenZoneRaw] = useState<number>(huntZone >= 0 ? huntZone : highestOpen);
   // A ground folding away keeps its contents while it eases shut (SmoothCollapse), so the list below glides.
   const [writArmed, setWritArmed] = useState(-1);
@@ -167,7 +177,10 @@ export const HuntingGrounds: React.FC<{
     const zi = huntZone >= 0 ? huntZone : highestOpen;
     const zone = ZONES[zi];
     if (!zone) return null;
-    const mon = (hunt ? zoneCreatures(zone).find((x) => x.id === hunt.monsterId) : undefined) ?? zone.monsters[0];
+    // A grove's beast too (martialEngine.groveHunt).
+    const target = hunt ? findMonster(hunt.monsterId) : null;
+    if (target) return { monster: target.monster, ms: huntFoeStats(target), kills: m.kills[target.monster.id] ?? 0 };
+    const mon = zone.monsters[0];
     return mon ? { monster: mon, ms: monsterStats(zi, mon.rank), kills: m.kills[mon.id] ?? 0 } : null;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [huntZone, highestOpen, hunt?.monsterId, m.kills]);
@@ -191,11 +204,18 @@ export const HuntingGrounds: React.FC<{
                   {waiting.length === 1 ? `${waiting[0].name} needs` : `${waiting.length} worn pieces need`} a higher level
                 </p>
               )}
+              {/* Worn sets as chips (one per set), then what they give, short. */}
               {sets.length > 0 && (
-                <p className="mt-2 px-0.5 text-[11.5px] leading-snug text-[#593b8b]">
-                  {sets.map(([line, c]) => `${ZONES[Number(line)]?.gear?.setName ?? ZONES[Number(line)]?.name} ×${c}`).join(" · ")} ·{" "}
-                  {SET_BONUS.filter((b) => sets.some(([, c]) => c >= b.pieces)).map((b) => b.text).join(" · ")}
-                </p>
+                <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                  {sets.map(([line, c]) => (
+                    <Tag key={line} tone="violet">
+                      {ZONES[Number(line)]?.gear?.prefix ?? ZONES[Number(line)]?.name} ×{c}
+                    </Tag>
+                  ))}
+                  {SET_BONUS.filter((b) => sets.some(([, c]) => c >= b.pieces)).map((b) => (
+                    <Tag key={b.pieces}>{SET_SHORT[b.pieces]}</Tag>
+                  ))}
+                </div>
               )}
             </MartialSetup>
 
@@ -484,11 +504,11 @@ const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfil
     if (items.length && r) emitItemBurst(items, { x: r.left + r.width * 0.76, y: r.top + r.height * 0.6 });
   }, [m.lastSpoils]);
   if (!hunt) return null;
-  const zi = ZONES.findIndex((z) => z.id === hunt.zoneId);
-  const zone = ZONES[zi];
-  const mon = zone ? zoneCreatures(zone).find((x) => x.id === hunt.monsterId) : undefined;
-  if (!zone || !mon) return null;
-  const ms = monsterStats(zi, mon.rank);
+  // A ground's creature, or a grove's beast on the idle hunt (martialEngine.groveHunt).
+  const target = findMonster(hunt.monsterId);
+  if (!target) return null;
+  const { zone, monster: mon, grove } = target;
+  const ms = huntFoeStats(target);
   const fp = fightPreview(prof, mon, ms, m.kills[mon.id] ?? 0);
   const respawn = respawnFor(mon);
   const cycle = fp.fightMs + respawn;
@@ -506,11 +526,21 @@ const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfil
     <Panel animate className="border-l-4 border-vermilion">
       <div className="flex items-center gap-3">
         <div className="min-w-0 flex-1">
-          <div className="truncate text-[11px] font-bold uppercase tracking-[0.1em] text-vermilion">Hunting · {zone.name}</div>
+          <div className="truncate text-[11px] font-bold uppercase tracking-[0.1em] text-vermilion">{grove ? `Grove · ${grove.name}` : `Hunting · ${zone.name}`}</div>
           <div className="truncate font-heading text-[16.5px] leading-snug text-ink">{mon.name}</div>
           <div className="text-[11.5px] tabular-nums text-ink-3">
-            Lv {ms.level} · {formatNum((m.kills[mon.id] ?? 0))} slain · ~{Math.round(fp.killsPerHour)}/h · {fmtSec(cycle)} each
+            Lv {ms.level} · {formatNum((m.kills[mon.id] ?? 0))} slain · ~{grove ? fp.killsPerHour.toFixed(1) : Math.round(fp.killsPerHour)}/h · {fmtSec(cycle)} each
           </div>
+          {/* A grove's spoils at each kill: its stones, its materials, its gear chance (martialEngine.rollGroveKill). */}
+          {grove && (
+            <div className="mt-1 flex flex-wrap items-center gap-1.5">
+              <Tag tone="gold">{formatNum(grove.rewardStones)} stones</Tag>
+              {grove.drops.map((d) => (
+                <ItemIcon key={d.key} kind="resource" itemKey={d.key} size={20} />
+              ))}
+              <Tag tone="violet">{Math.round(grove.gearDropChance * 100)}% gear</Tag>
+            </div>
+          )}
           {/* The XP tracker for your style (game/xpTracker.ts): its pace here and when it levels. */}
           {styleRate && (
             <div className="xp-pace relative mt-0.5 flex min-w-0 items-center gap-1.5 text-[11px] font-semibold tabular-nums text-jade">
@@ -550,6 +580,7 @@ const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfil
           foeHp={ms.hp}
           backdrop={artFor("zones", zone.id, "mid")}
           region={zone.id}
+          walkCaption={grove && walking ? `The alpha returns · ${formatEta(-hunt.progressMs)}` : undefined}
           companion={
             comp
               ? {

@@ -121,10 +121,10 @@ const zhaolinyu: CompanionStoryPack = {
       title: "I. Lot Thirty-Seven",
       chapterTheme: "arrival",
       storyPrompt:
-        "Fate Sight shows a scene the Script is still drafting for Fang Yi, however his own chapter stands: at the Moon-Pearl Auction a heavenly eye, his own or one Heaven lends him for the night, will spot a cracked inkstone, Lot 37, hiding an ancient seal, buy it for pocket change and make Linyu's appraisers weep. Linyu wants to swap the seal for a flawless decoy first. Bring her heaven jade and stones for the forgery.",
+        "Fate Sight shows a scene the Script is still drafting for Fang Yi, however his own chapter stands: at the Moon-Pearl Auction a heavenly eye, his own or one Heaven lends him for the night, will spot a cracked inkstone, Lot 37, hiding an ancient seal, buy it for pocket change and make Linyu's appraisers weep. Linyu wants to swap the seal for a flawless decoy first. Bring her spirit crystal and stones for the forgery.",
       reqAffection: 30,
       reqStones: 90,
-      reqResources: { heaven_jade: 4 },
+      reqResources: { spirit_crystal: 4 },
       completionReply:
         "*She holds the decoy up to the lamp; it glows with exactly the right amount of hidden promise.* “Beautiful. It's worthless, and it will look priceless to anyone Heaven loves.” *She tucks the real seal into her sleeve.* “I've never enjoyed cheating more.”",
       innerThought: "For ten years I've been the mark. Tonight I get to watch someone else play the part.",
@@ -174,11 +174,11 @@ const zhaolinyu: CompanionStoryPack = {
       title: "IV. Paid in Full",
       chapterTheme: "covenant",
       storyPrompt:
-        "Linyu brings the Ledger of Impossible Luck to the Crimson-Jade Inner Pavilion. Fang Yi is ruined but alive, a man the Script keeps trying to write and keeps getting wrong. She wants to close her father's page and open a new account: the Golden Vault as Cloudpeak's treasury. Bring moon pearls for the seal-wax and stones for the charter.",
+        "Linyu brings the Ledger of Impossible Luck to the Crimson-Jade Inner Pavilion. Fang Yi is ruined but alive, a man the Script keeps trying to write and keeps getting wrong. She wants to close her father's page and open a new account: the Golden Vault as Cloudpeak's treasury. Bring river pearls for the seal-wax and stones for the charter.",
       reqAffection: 75,
       reqTrust: 60,
       reqStones: 260,
-      reqResources: { moon_pearl: 2 },
+      reqResources: { river_pearl: 8 },
       completionReply:
         "*She strikes a single line through her father's name and writes beneath it, in red: ‘Debt collected.’* “The rest of the book is yours, Sovereign. Every lucky boy in the Nine Provinces, and the price he owes.” *A pause, a click of the abacus.* “I'll want a commission.”",
       innerThought: "Father, I found the one who reads the Script, and I made him my business partner. You'd have fainted.",
@@ -582,10 +582,10 @@ const fengzhi: CompanionStoryPack = {
       title: "I. A Seal Without a Throne",
       chapterTheme: "arrival",
       storyPrompt:
-        "Sworn to you, Feng Zhi means to spend whole seasons at your side, and the Metropolis needs hands to hold it while she is away. She names a regency council of guild-masters, and, through gritted teeth, Zhao Linyu. Provide heaven jade for the regency seals and stones for the transition.",
+        "Sworn to you, Feng Zhi means to spend whole seasons at your side, and the Metropolis needs hands to hold it while she is away. She names a regency council of guild-masters, and, through gritted teeth, Zhao Linyu. Provide spirit crystal for the regency seals and stones for the transition.",
       reqAffection: 30,
       reqStones: 120,
-      reqResources: { heaven_jade: 5 },
+      reqResources: { spirit_crystal: 5 },
       completionReply:
         "*She stamps the last regency seal and hands Linyu the city's ledgers with two fingers, as if they were slightly damp.* “Do not bankrupt it.” *“Do not overtax it,” Linyu replies sweetly.* *Outside, Feng Zhi exhales.* “That was the most painful decree of my reign. Never speak of it.”",
       innerThought: "I trusted my rival with my city because he asked me to. I would not have done it for my father.",
@@ -636,11 +636,11 @@ const fengzhi: CompanionStoryPack = {
       title: "IV. Two Queens, One City",
       chapterTheme: "covenant",
       storyPrompt:
-        "Feng Zhi decides what she wants: not her father's throne, but a crown no one can exile her from. She asks you to witness a treaty between the Princess and the Golden Vault (a permanent truce in the Metropolis) and her own oath of alliance with Cloudpeak. Bring moon pearls for the treaty seals.",
+        "Feng Zhi decides what she wants: not her father's throne, but a crown no one can exile her from. She asks you to witness a treaty between the Princess and the Golden Vault (a permanent truce in the Metropolis) and her own oath of alliance with Cloudpeak. Bring river pearls for the treaty seals.",
       reqAffection: 75,
       reqTrust: 60,
       reqStones: 280,
-      reqResources: { moon_pearl: 2 },
+      reqResources: { river_pearl: 8 },
       completionReply:
         "*Zhao Linyu and Feng Zhi sign on the same breath and glare at each other with something suspiciously like respect.* *Afterwards, the Princess presses her jade seal into your palm and closes your fingers over it.* “Our seal. Use it as you see fit. We trust your judgment.” *A beat.* “I trust you.”",
       innerThought: "Exiled twice: once by my father, once by Heaven's plot. I chose my own kingdom the third time.",
@@ -789,11 +789,11 @@ const yaoling: CompanionStoryPack = {
       title: "III. Heartwood",
       chapterTheme: "crisis",
       storyPrompt:
-        "At your Golden Core breakthrough, Heaven's first great Correction strikes, and part of it lands on her. The Script will have its sacrifice one way or another: Yao Ling's body begins to wilt, leaves browning at the tips, her root pulled toward the Sanctuary. Shen Lian, summoned by a frantic letter from wherever she is, says only ancient lingzhi and spirit ginseng, poured in by someone strong enough to hold the Correction back, can anchor her.",
+        "At your Golden Core breakthrough, Heaven's first great Correction strikes, and part of it lands on her. The Script will have its sacrifice one way or another: Yao Ling's body begins to wilt, leaves browning at the tips, her root pulled toward the Sanctuary. Shen Lian, summoned by a frantic letter from wherever she is, says only spirit ginseng and dawn dew grass, poured in by someone strong enough to hold the Correction back, can anchor her.",
       reqAffection: 60,
       reqTrust: 48,
       reqPower: 760,
-      reqResources: { ancient_lingzhi: 2, spirit_ginseng: 4 },
+      reqResources: { spirit_ginseng: 6, dew_grass: 8 },
       completionReply:
         "*She wakes on the terrace with your hand still pressed over her heart and her teacher asleep in a chair beside her, travel dust still on her hem.* “I dreamt I was being picked,” *she whispers.* “Then someone held the stem so tightly the hand couldn't pull.” *A wobbly smile.* “That was you, wasn't it, Sunlight. Your hands are all scratched.”",
       innerThought: "Three hundred years and I'd never been held onto. I think that's what a heart is for.",
@@ -807,11 +807,11 @@ const yaoling: CompanionStoryPack = {
       title: "IV. Bloom Where You Choose",
       chapterTheme: "covenant",
       storyPrompt:
-        "To cut the red thread for good, Yao Ling decides to do something no herb spirit does: move her root. She will plant her true body in Cloudpeak's soil, choosing a home instead of a fate. She'll need a heartwood seed for the new grove and stones for a ward around it.",
+        "To cut the red thread for good, Yao Ling decides to do something no herb spirit does: move her root. She will plant her true body in Cloudpeak's soil, choosing a home instead of a fate. She'll need ironwood for the new grove and stones for a ward around it.",
       reqAffection: 75,
       reqTrust: 60,
       reqStones: 260,
-      reqResources: { heartwood_seed: 1 },
+      reqResources: { ironwood: 15 },
       completionReply:
         "*The grove takes root at dawn: a ring of young lingzhi around a single heartwood sapling. Somewhere, a cauldron that once dreamed of her falls silent for good.* “There,” *she says, wiping her eyes with muddy hands.* “Now if anyone wants to eat me, they'll have to dig up your whole mountain first.”",
       innerThought: "I chose where to grow. Not the Script. Not the cauldron. Me. Mm-hm.",
@@ -953,11 +953,11 @@ const xiuyin: CompanionStoryPack = {
       title: "III. The Golden Core Correction",
       chapterTheme: "crisis",
       storyPrompt:
-        "Your Golden Core breakthrough draws Heaven's first great Correction: tribulation clouds that read like words, lightning that strikes in sentences. Xiu Yin says she can rewrite the formation around the Spirit Vein to scramble its grammar, if someone can stand in the centre and hold while she plays. Bring a thunder ward and the strength to endure.",
+        "Your Golden Core breakthrough draws Heaven's first great Correction: tribulation clouds that read like words, lightning that strikes in sentences. Xiu Yin says she can rewrite the formation around the Spirit Vein to scramble its grammar, if someone can stand in the centre and hold while she plays. Bring a heaven-stabilising ward and the strength to endure.",
       reqAffection: 60,
       reqTrust: 48,
       reqPower: 780,
-      reqScrolls: { thunderWard: 1 },
+      reqScrolls: { breakTalisman: 1 },
       completionReply:
         "*When the last bolt fizzles into nonsense above Cloudpeak, Xiu Yin lowers her flute with bleeding fingertips and stumbles. You catch her.* “I edited Heaven,” *she whispers, half laughing, half sobbing.* “Just a little. A typo. A typo in the sky.” *She doesn't let go of your robe for the rest of the night.*",
       innerThought: "Teacher found the grammar. I just wrote a word in it. He would be so proud. I am so frightened. I'm so happy.",
@@ -1231,10 +1231,10 @@ const xuanji: CompanionStoryPack = {
       title: "II. The Spring Heart",
       chapterTheme: "duty",
       storyPrompt:
-        "The Script is not finished with Mu Qingyang, whatever is left of the luck that made him. It sends him to her with shining eyes and a humble bow, exactly as it wrote the scene long ago, to ask for the Spring Heart: the Sanctuary's living vein, to temper his cauldron. For two hundred years Xuan Ji has never refused a guest. She asks you to sit beside her while she does it for the first time. Bring dew grass and an ancient lingzhi to strengthen the vein afterward.",
+        "The Script is not finished with Mu Qingyang, whatever is left of the luck that made him. It sends him to her with shining eyes and a humble bow, exactly as it wrote the scene long ago, to ask for the Spring Heart: the Sanctuary's living vein, to temper his cauldron. For two hundred years Xuan Ji has never refused a guest. She asks you to sit beside her while she does it for the first time. Bring dew grass and spirit ginseng to strengthen the vein afterward.",
       reqAffection: 45,
       reqTrust: 34,
-      reqResources: { dew_grass: 8, ancient_lingzhi: 1 },
+      reqResources: { dew_grass: 8, spirit_ginseng: 4 },
       completionReply:
         "*“No,” she says pleasantly, and pours him tea. The young hero waits for her to soften. She doesn't. When he finally leaves, bewildered, she lets out a long breath and laughs into her sleeve.* “Do you know, that was rather wonderful? I should have tried it a century ago.”",
       innerThought: "The springs feed a thousand people. Not one cauldron. I'm old enough to say so.",
@@ -1394,10 +1394,10 @@ const qinshuang: CompanionStoryPack = {
       title: "II. Training Against Luck",
       chapterTheme: "duty",
       storyPrompt:
-        "The Sovereign teaches her the thing no master ever could: how to feel the moment Heaven leans on a fight. Sparring in thunderstorms with thunder-wood practice blades, she learns to see the 'accident' coming one breath early. She needs thunder wards to survive the lessons.",
+        "The Sovereign teaches her the thing no master ever could: how to feel the moment Heaven leans on a fight. Sparring in thunderstorms with thunder-wood practice blades, she learns to see the 'accident' coming one breath early. She needs shield talismans to survive the lessons.",
       reqAffection: 45,
       reqTrust: 34,
-      reqScrolls: { thunderWard: 1 },
+      reqScrolls: { shieldTalisman: 3 },
       reqResources: { thunder_wood: 6 },
       completionReply:
         "*Lightning strikes the arena exactly where her foot would have been, and she's already moved.* “I saw it! I felt it lean!” *She tackles you into the wet sand in pure triumph, then realises she's on top of you, breathless, rain dripping off her nose onto yours.* *She leaps away like you're on fire.* “That was… a grapple. Training. Shut up.”",
@@ -1869,11 +1869,11 @@ const lengshuang: CompanionStoryPack = {
       title: "III. Banners on the Border",
       chapterTheme: "crisis",
       storyPrompt:
-        "With the Queen away on a visit to Cloudpeak, War-Queen Feng Ling's banners cross the Frostveil border for the fourth time, and the Correction makes sure the Citadel's ice walls crack 'by chance' the same night. The Queen will not ask for help. Go anyway, with thunder wards.",
+        "With the Queen away on a visit to Cloudpeak, War-Queen Feng Ling's banners cross the Frostveil border for the fourth time, and the Correction makes sure the Citadel's ice walls crack 'by chance' the same night. The Queen will not ask for help. Go anyway, with shield talismans.",
       reqAffection: 60,
       reqTrust: 48,
       reqPower: 1300,
-      reqScrolls: { thunderWard: 1 },
+      reqScrolls: { shieldTalisman: 3 },
       completionReply:
         "*When Feng Ling's last banner withdraws south, the Queen stands on the broken wall beside you, crown askew, breath steaming.* “We did not ask for you.” *You agree. She is silent a long time.* “…I would have. If I knew how.” *She doesn't look at you. Her gauntleted fingers find yours on the battlement and stay there.*",
       innerThought: "He came without being asked and left without being thanked. No one has ever treated me as someone worth that.",

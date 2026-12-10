@@ -4,13 +4,15 @@
 import type { Dispatch, SetStateAction } from "react";
 import type { EquipPos, GameState } from "../types/game";
 import type { CombatStyle, CombatStance } from "../types/martial";
-import { buyGroundWrit, getMartial, isGuardianUnlocked, setCombatStance, setCombatStyle, setEatAt, setHuntCompanion, startHunt, stopHunt, zoneIndexOf } from "../game/martialEngine";
+import { buyGroundWrit, getMartial, isGuardianUnlocked, setCombatStance, setCombatStyle, setEatAt, setHuntCompanion, startGroveHunt, startHunt, stopHunt, zoneIndexOf } from "../game/martialEngine";
 import { setProvisionDish } from "../game/skillsEngine";
 import { claimGazetteer } from "../game/gazetteers";
 import { sound } from "../utils/sound";
 
 export interface MartialActions {
   startHunt: (zoneId: string, monsterId: string) => void;
+  /** Hunt a Secret Grove's beast idly (it runs offline like any hunt). */
+  startGroveHunt: (groveId: string) => void;
   stopHunt: () => void;
   setStyle: (style: CombatStyle) => void;
   /** Where your fighting XP goes (Balanced, Precise, Fierce, Guarded). */
@@ -56,6 +58,10 @@ export function useMartialActions(
     startHunt: (zoneId, monsterId) => {
       sound.meditate();
       setGame((prev) => startHunt(prev, zoneId, monsterId) ?? prev);
+    },
+    startGroveHunt: (groveId) => {
+      sound.meditate();
+      setGame((prev) => (prev.activeCombat ? prev : startGroveHunt(prev, groveId) ?? prev));
     },
     stopHunt: () => setGame((prev) => stopHunt(prev)),
     setStyle: (style) =>

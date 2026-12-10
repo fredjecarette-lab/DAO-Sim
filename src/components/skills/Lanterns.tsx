@@ -68,11 +68,8 @@ export const LanternPanel: React.FC<{ game: GameState; onLight: (size: LanternSi
           <p className="min-w-0 flex-1 text-[12px] leading-snug text-ink-2">
             A tenth of a level in a skill you choose
             {great > 0 ? " · a third for a Great one" : ""}
-            <span className="block text-ink-3">
-              {insight > 0 && `${insight} Insight`}
-              {insight > 0 && great > 0 && " · "}
-              {great > 0 && `${great} Great`}
-            </span>
+            {/* The split only when both kinds are held: one kind's count is the header's number already. */}
+            {insight > 0 && great > 0 && <span className="block text-ink-3">{`${insight} Insight · ${great} Great`}</span>}
           </p>
           <Button variant="gold" size="sm" onClick={() => setOpen(true)}>
             Light one

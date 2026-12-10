@@ -6,7 +6,7 @@
 //   dishes, herbs or an unequipped forged piece), so nothing has to be tracked along the way.
 // - A claimed bounty is replaced at once; one free swap per real day.
 
-import type { GameState } from "../types/game";
+import type { GameState, GearInstance, GearRarity } from "../types/game";
 import { BOUNTY_POOL, type BountyDraft } from "../data/bounties";
 import { FORGE_RECIPES, RESOURCES } from "../data/craftingData";
 import { CROPS, PILLS, REALMS, calculateEconomyRates } from "../data/gameData";
@@ -60,20 +60,34 @@ export function bountyHave(state: GameState, b: BountyDraft): number {
   if (PILL_KEYS.has(k)) return state.pills?.[k as keyof typeof state.pills] ?? 0;
   if (DISH_IDS.has(k)) return state.lifeSkills?.dishes?.[k] ?? 0;
   if (k in CROPS) return state.herbs?.[k as keyof typeof state.herbs] ?? 0;
-  return spareGear(state, k).length;
+  return bountySpareGear(state, k).length;
 }
 
-/** Unequipped forged pieces of that blueprint, plainest first (the one you'd part with). */
-function spareGear(state: GameState, recipeId: string) {
+/** Rarity order, plainest first (matches `GearRarity`). */
+const RARITY_ORDER: GearRarity[] = ["Common", "Spirit", "Earth", "Heaven", "Immortal", "Legendary"];
+const rank = (g: GearInstance) => {
+  const i = RARITY_ORDER.indexOf(g.rarity);
+  return i < 0 ? RARITY_ORDER.length : i;
+};
+/** Plainer first: lower rarity, not a masterwork or legendary, lower tier, less temper, fewer bonus stats. */
+const plainer = (a: GearInstance, b: GearInstance) =>
+  rank(a) - rank(b) ||
+  Number(Boolean(a.legendary || a.masterLore)) - Number(Boolean(b.legendary || b.masterLore)) ||
+  (a.tier ?? 0) - (b.tier ?? 0) ||
+  (a.temperLevel ?? 0) - (b.temperLevel ?? 0) ||
+  (a.affixes?.length ?? 0) - (b.affixes?.length ?? 0) ||
+  (a.stats?.power ?? 0) - (b.stats?.power ?? 0);
+
+/** Unworn, unkept forged pieces of that blueprint, plainest first (the one you'd part with). */
+export function bountySpareGear(state: GameState, recipeId: string): GearInstance[] {
   const worn = new Set<string>([
     ...Object.values(state.protagonistGear ?? {}).filter(Boolean) as string[],
     ...Object.values(state.companionGear ?? {}).flatMap((g) => Object.values(g ?? {}).filter(Boolean) as string[]),
     ...Object.values(getMartial(state).loadouts ?? {}).flatMap((l) => Object.values(l ?? {}).filter(Boolean)),
   ]);
-  const order = ["common", "uncommon", "rare", "epic", "legendary", "mythic"];
   return (state.inventoryGear ?? [])
     .filter((g) => g.recipeId === recipeId && !worn.has(g.uid) && !g.locked)
-    .sort((a, b) => order.indexOf(a.rarity) - order.indexOf(b.rarity));
+    .sort(plainer);
 }
 
 /** Progress toward the bounty (kills since it appeared, or what you hold now). */
@@ -167,7 +181,7 @@ export function claimBounty(state: GameState, index: number, now = Date.now()): 
       next.lifeSkills = { ...next.lifeSkills, dishes: { ...next.lifeSkills.dishes, [k]: (next.lifeSkills.dishes[k] ?? 0) - need } };
     else if (k in CROPS) next.herbs = { ...next.herbs, [k]: (next.herbs[k as keyof typeof next.herbs] ?? 0) - need };
     else {
-      const give = new Set(spareGear(next, k).slice(0, need).map((g) => g.uid));
+      const give = new Set(bountySpareGear(next, k).slice(0, need).map((g) => g.uid));
       next.inventoryGear = next.inventoryGear.filter((g) => !give.has(g.uid));
     }
   }

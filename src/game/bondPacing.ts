@@ -6,11 +6,14 @@
 // - A real rest between two bond scenes, so they arrive over days, not in one sitting.
 // - Early "getting to know you" talks are not offered once she is well past the stage they assume
 //   (a save that raced ahead), and count as heard for the pacing above.
+// - A talk that waits on someone outside her chain (a co-star not yet in the sect, or a story flag in
+//   `unlock.waitsFor`) holds up neither her later talks nor her bond scenes; it plays when they arrive.
 // No imports from gameData or guidedDialogue (both use this file).
 
 import type { Companion, GameState, MilestoneSceneDef } from "../types/game";
 import type { CompanionTalk } from "../types/companionStory";
 import { COMPANION_TALKS } from "../data/companions";
+import { missingCostars } from "../data/companions/costars";
 
 export const BOND_PACING = {
   /** Real rest between two bond scenes with the same companion. */
@@ -49,12 +52,50 @@ export function talkOutgrown(t: CompanionTalk, c: Companion, state: GameState): 
   return done > Math.floor(k / 2) + 1;
 }
 
-/** Main-story talks heard with her (outgrown ones count as heard). */
+/**
+ * Is the talk waiting on something outside her own chain: a companion in its scene who hasn't joined yet, or a
+ * story flag named in `unlock.waitsFor`? Such a talk holds up neither her later talks nor her bond scenes.
+ */
+export function talkWaitsForCostar(t: CompanionTalk, c: Companion, state: GameState): boolean {
+  if (t.unlock.waitsFor && !state.storyFlags?.includes(t.unlock.waitsFor)) return true;
+  return missingCostars(`talk:${t.id}`, t.stages.map((st) => st.narrative).join("\n"), state.companions, [c.id], state.chatHistory);
+}
+
+/** Is a talk open (isTalkUnlocked; `ignoreCostars` skips its outside wait)? guidedDialogue, which owns the talk
+ *  rules and imports this file, installs it; until then a waiting talk counts only once stepped over. */
+type TalkOpen = (t: CompanionTalk, c: Companion, state: GameState, heard: Set<string>, ignoreCostars?: boolean) => boolean;
+let talkOpen: TalkOpen | null = null;
+export function installTalkOpenCheck(fn: TalkOpen): void {
+  talkOpen = fn;
+}
+
+/**
+ * Main-story talks heard with her. Outgrown ones count as heard. So does one ready in every way but its
+ * co-star (or story flag) once a later talk has been heard (it was stepped over), or when nothing before it can
+ * be heard now (her next playable talk is locked, say behind the very scene this pacing holds): a co-star
+ * who hasn't joined never holds her bond scenes back (owner's save, Dec 2026). A waiting talk further along is
+ * not counted, so the scenes never run ahead of the talks.
+ */
 export function mainTalksHeard(c: Companion, state: GameState): number {
   const heard = new Set(state.companionStoryProgress?.[c.id]?.completedEpisodes ?? []);
   const talks = COMPANION_TALKS[c.id] ?? [];
   if (talks.length === 0) return [...heard].filter((id) => mainTalkNumber(c.id, id) !== null).length;
-  return talks.filter((t) => mainTalkNumber(c.id, t.id) !== null && (heard.has(t.id) || talkOutgrown(t, c, state))).length;
+  let n = 0;
+  let latest = 0;
+  let next: { k: number; t: CompanionTalk } | null = null;
+  const waiting: number[] = [];
+  for (const t of talks) {
+    const k = mainTalkNumber(c.id, t.id);
+    if (k === null) continue;
+    if (heard.has(t.id) || talkOutgrown(t, c, state)) {
+      n++;
+      latest = Math.max(latest, k);
+    } else if (talkWaitsForCostar(t, c, state) && (talkOpen?.(t, c, state, heard, true) ?? true)) waiting.push(k);
+    // A talk closed for good by a choice (the other branch was taken) is no one's next talk.
+    else if (!(t.unlock.notFlag && state.storyFlags?.includes(t.unlock.notFlag)) && (!next || k < next.k)) next = { k, t };
+  }
+  const stuck = !next || (talkOpen ? !talkOpen(next.t, c, state, heard) : false);
+  return n + waiting.filter((k) => k < latest || (stuck && k < (next?.k ?? Infinity))).length;
 }
 
 /** How many main talks she has in all (10 for every authored companion; 10 until the talks have loaded). */

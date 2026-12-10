@@ -198,8 +198,9 @@ const LevelRow: React.FC<{ l: number; lvl: number; seen: number; lines: SkillUnl
         {l}
       </span>
       <div className="min-w-0 flex-1">
+        {/* Three across: at four a note like “needs Foundation Establishment” was cut to “needs Foundation…”. */}
         {lines.length > 0 && (
-          <div className="grid grid-cols-4 gap-x-2 gap-y-2.5">
+          <div className="grid grid-cols-3 gap-x-2 gap-y-2.5">
             {lines.map((u) => (
               <UnlockTile key={u.text} u={u} size={40} dim={!reached} />
             ))}

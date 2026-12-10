@@ -97,7 +97,7 @@ export const SamsaraModal: React.FC<SamsaraModalProps> = ({
       open
       onClose={onClose}
       width="lg"
-      z={75}
+      // A system window (CLAUDE.md, windows vs scenes): under the top bar like Settings and the Guide, not a scene.
       title="Samsara Wheel"
       subtitle={`Cycle ${currentCycle} → Cycle ${nextCycle}`}
       closeLabel="Close Samsara screen"

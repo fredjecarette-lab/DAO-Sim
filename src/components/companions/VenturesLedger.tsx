@@ -19,7 +19,7 @@ import {
 import { deliveryPreview } from "../../game/ventureReturns";
 import { FullScreenPage, Panel, ScrollHeader, cx } from "../ui";
 import { Portrait } from "./shared";
-import { ventureArt } from "./VentureScenes";
+import { ventureArt, ventureArtStyle } from "./VentureScenes";
 import { fmtStones } from "./PatronagePanel";
 
 const LABEL: Record<keyof BuffEffects, string> = {
@@ -155,7 +155,7 @@ export const VenturesLedger: React.FC<{ open: boolean; game: GameState; onClose:
                   >
                     <span className="relative h-12 w-12 shrink-0">
                       {art ? (
-                        <img src={art} alt="" loading="lazy" decoding="async" className="h-12 w-12 rounded-lg object-cover" />
+                        <img src={art} alt="" loading="lazy" decoding="async" className="h-12 w-12 rounded-lg object-cover" style={ventureArtStyle(v.companionId, tier)} />
                       ) : (
                         <Portrait c={c} src={c.portraitUrl} alt="" className="h-12 w-12 rounded-lg" />
                       )}

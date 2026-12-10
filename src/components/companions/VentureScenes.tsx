@@ -23,6 +23,7 @@ import { Prose } from "../journal/FateLedger";
 import { Button, Seal, cx } from "../ui";
 import { DaoImg } from "../DaoImg";
 import { WeddingFrame } from "./WeddingPages";
+import { ventureArtFilter, ventureArtPosition } from "../../data/patronage/ventureArtFocus";
 
 /** The venture's painting: "mid" inside a page, the original full screen, `true` for a small row picture. */
 export const ventureArt = (id: string, size: boolean | "mid" = false) => artFor("ventures", id, size);
@@ -31,6 +32,16 @@ export const troubleArt = (id: string) => {
   const type = ventureStory(id)?.trouble.type;
   return (type && artFor("ventures", `trouble_${type}`)) || ventureArt(id);
 };
+/** Which painting id the trouble scene shows (for its crop). */
+const troubleArtId = (id: string) => {
+  const type = ventureStory(id)?.trouble.type;
+  return type && artFor("ventures", `trouble_${type}`) ? `trouble_${type}` : id;
+};
+/** The venture painting's crop and tint: a sketch until funded, colour with each round. */
+export const ventureArtStyle = (id: string, tiersFunded: number, y?: string): React.CSSProperties => ({
+  objectPosition: ventureArtPosition(id, y),
+  filter: ventureArtFilter(tiersFunded),
+});
 
 const KIND_GLYPH: Record<TroubleChoice, string> = { pay: "◆", dread: "威", renown: "名", duel: "劍", trust: "信" };
 
@@ -46,6 +57,7 @@ export const TierScene: React.FC<{ c: Companion; game: GameState; tier: number; 
       c={c}
       stage="proposal"
       art={ventureArt(c.id) ?? c.portraitUrl}
+      artStyle={ventureArt(c.id) ? ventureArtStyle(c.id, tier + 1) : undefined}
       glyph={grand ? "慶" : "業"}
       title={grand ? "Grand opening" : t.title}
       onClose={onClose}
@@ -99,6 +111,7 @@ export const TroubleScene: React.FC<{
       c={c}
       stage="proposal"
       art={troubleArt(c.id) ?? c.portraitUrl}
+      artStyle={troubleArt(c.id) ? { objectPosition: ventureArtPosition(troubleArtId(c.id)) } : undefined}
       glyph="禍"
       title={tr.title}
       onClose={onClose}

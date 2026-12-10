@@ -17,12 +17,7 @@ export const VENTURE_ART_FOCUS: Record<string, number> = {
 export const ventureArtPosition = (artId: string, y = "50%"): string => `${VENTURE_ART_FOCUS[artId] ?? 50}% ${y}`;
 
 /**
- * The painting is her dream coming to life: an ink sketch before any funding, colour seeping in with each round,
- * full colour at the grand opening. A still CSS filter (no animation).
+ * The painting is her dream: an ink sketch until you first fund it, then in full colour (a still CSS filter).
  */
 export const ventureArtFilter = (tiersFunded: number): string | undefined =>
-  tiersFunded >= 3
-    ? undefined
-    : ["grayscale(1) sepia(0.35) contrast(0.85) brightness(1.06)", "grayscale(0.65) sepia(0.2) contrast(0.92)", "grayscale(0.3) sepia(0.08)"][
-        Math.max(0, tiersFunded)
-      ];
+  tiersFunded >= 1 ? undefined : "grayscale(1) sepia(0.35) contrast(0.85) brightness(1.06)";

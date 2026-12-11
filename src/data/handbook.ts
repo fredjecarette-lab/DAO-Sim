@@ -569,7 +569,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "**Master of Works** (Chapter VI): hall upgrades cost 8% fewer Spirit Stones.",
           "**Court Astrologer** (Chapter IX): +3% breakthrough chance.",
           "Who can serve: a companion living at Cloudpeak, not strained, with at least one bond scene shared and **Trust 30**. One office each. Each office has its best fits (marked 宜 in the picker, listed first): they give the full effect and speak their own lines; anyone else gives **60%**. Taking the seal plays a short scene; dismissing someone costs **5 Trust**.",
-          "**The court's heart is its women.** Every office has women among its best fits, and the realm maidens, the ten sovereigns who keep their own domains, may hold a seal too: once her realm is won (allied or dominated) or you are wed, she sits at Cloudpeak on audience days. Her realm's cases hear her most pointed lines; following her counsel there warms her (+2 Affection). Her own court lies in her realm: each case you judge there adds **+6 Order** to that region at the Throne, and the hall's **Realm courts** row shows where a case or a session waits.",
+          "**The court's heart is its women.** Every office's best fits are women (a man can still hold a seal, at 60%), and the realm maidens, the ten sovereigns who keep their own domains, may hold a seal too: once her realm is won (allied or dominated) or you are wed, she sits at Cloudpeak on audience days. Her realm's cases hear her most pointed lines; following her counsel there warms her (+2 Affection). Her own court lies in her realm: each case you judge there adds **+6 Order** to that region at the Throne, and the hall's **Realm courts** row shows where a case or a session waits.",
         ],
       },
       {

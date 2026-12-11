@@ -185,7 +185,7 @@ export const EpiloguePanel: React.FC<{ game: GameState; onOpenSamsara?: () => vo
             {cabinet.map((row, i) => (
               <li key={i} className="flex gap-2.5">
                 {row.office ? (
-                  <ArtSeal category="seals" id={row.office} glyph={officeDef(row.office).seal} tone="gold" size={28} />
+                  <ArtSeal category="seals" id={row.office} glyph={officeDef(row.office).seal} tone="gold" size={36} />
                 ) : (
                   <Seal glyph={row.c ? "后" : "盟"} tone={row.c ? "vermilion" : "ink"} size={28} />
                 )}

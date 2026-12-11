@@ -3289,7 +3289,7 @@ const TEST_CASES: AudiencePetition[] = [
     text: "A case.",
     offices: ["envoy", "justice", "chancellor"],
     voices: { envoy: { line: "Envoy.", leans: 0 }, justice: { line: "Justice.", leans: 1 } },
-    overrides: { yanluo: { line: "Yan Luo.", leans: 2 } },
+    overrides: { duguxue: { line: "Dugu Xue.", leans: 2 } },
     empress: { pure: "Pure.", grey: "Grey.", wicked: "Wicked.", brides: { qingxue: "Qingxue's own." } },
     rulings: [
       { label: "Be kind", path: "right", outcome: "Kind.", renown: 4, order: 30 },
@@ -3408,10 +3408,10 @@ test("throne: who can serve, and when offices open", () => {
   assert.ok(serveBlock({ ...xie(), staysInDomain: true }));
   assert.ok(serveBlock({ ...xie(), recruited: false }));
   assert.equal(candidates(s, "chancellor")[0].c.id, "xiewuyou");
-  assert.ok(candidates(s, "chancellor")[0].fit);
+  assert.ok(!candidates(s, "chancellor")[0].fit, "the best fits are all women; a man serves at 60%");
   // The picker: best fits first in the office's order (women first), then women before men where tied.
   const both = atChapter(serving(fresh(), "xiewuyou", "zhaolinyu", "luchen", "linyue"), 3);
-  assert.deepEqual(candidates(both, "chancellor").slice(0, 4).map((x) => x.c.id), ["zhaolinyu", "xiewuyou", "linyue", "luchen"]);
+  assert.deepEqual(candidates(both, "chancellor").slice(0, 4).map((x) => x.c.id), ["zhaolinyu", "linyue", "luchen", "xiewuyou"]);
   assert.equal(appoint(s, "envoy", "xiewuyou"), s, "an office not open yet");
 });
 
@@ -3478,15 +3478,15 @@ test("throne: one office each; replacing and dismissing cost Trust", () => {
 });
 
 test("throne: office bonuses reach the economy, scaled by fit", () => {
-  const s0 = atChapter(serving(fresh(), "xiewuyou", "luchen", "guwen"), 3);
+  const s0 = atChapter(serving(fresh(), "zhaolinyu", "luchen", "shenlian"), 3);
   assert.equal(throneTributeMult(s0), 1);
-  const fit = appoint(s0, "chancellor", "xiewuyou");
+  const fit = appoint(s0, "chancellor", "zhaolinyu");
   const other = appoint(s0, "chancellor", "luchen");
   assert.ok(Math.abs(throneTributeMult(fit) - 1.1) < 1e-9);
   assert.ok(Math.abs(throneTributeMult(other) - 1.06) < 1e-9, "60% for someone else");
   const withVein = (x: GameState) => ({ ...x, buildings: { ...x.buildings, spirit_vein: 3 } });
   assert.ok(calculateEconomyRates(withVein(fit)).stonesPerSec > calculateEconomyRates(withVein(s0)).stonesPerSec);
-  const doc = appoint(s0, "physician", "guwen");
+  const doc = appoint(s0, "physician", "shenlian");
   assert.ok(Math.abs(collectLifeBonuses(doc).injuryReduce - collectLifeBonuses(s0).injuryReduce - 0.15) < 1e-9);
 });
 
@@ -3518,20 +3518,20 @@ test("throne: the next case is the earliest open one whose needs are met", () =>
 });
 
 test("throne: a ruling moves fame, Order, Trust and flags; costs and hidden rulings are kept", () => {
-  let s = atChapter(serving(fresh(), "luchen", "yanluo", "xiewuyou"), 4);
-  s = stepThrone(appoint(appoint(s, "envoy", "luchen"), "justice", "yanluo"), Date.now());
+  let s = atChapter(serving(fresh(), "luchen", "duguxue", "xiewuyou"), 4);
+  s = stepThrone(appoint(appoint(s, "envoy", "luchen"), "justice", "duguxue"), Date.now());
   const p = TEST_CASES[0];
   const voices = courtVoices(s, p);
-  assert.deepEqual(voices.map((v) => [v.office, v.c.id, v.leans]), [["envoy", "luchen", 0], ["justice", "yanluo", 2]], "Yan Luo speaks his own line; no Chancellor");
+  assert.deepEqual(voices.map((v) => [v.office, v.c.id, v.leans]), [["envoy", "luchen", 0], ["justice", "duguxue", 2]], "Dugu Xue speaks her own line; no Chancellor");
   assert.equal(rulingsShown(s, p).length, 3, "the Spymaster's ruling stays hidden");
   assert.equal(empressSay(s, p), null, "no Empress yet");
   const wed = { ...s, household: { consorts: [], principalId: "qingxue" } };
   assert.equal(empressSay(wed, p)?.line, "Qingxue's own.");
-  // Ruling 1 (hard): Dread +25% from Yan Luo, Order loss halved, both holders overruled, Xie Wuyou's own +3.
+  // Ruling 1 (hard): Dread +25% from Dugu Xue, Order loss halved, both holders overruled, Xie Wuyou's own +3.
   const r = rulingResult(s, p, 1);
   assert.equal(r.dread, 5);
   assert.equal(r.order, -5);
-  assert.deepEqual(r.trust, { luchen: -1, yanluo: -1, xiewuyou: 3 });
+  assert.deepEqual(r.trust, { luchen: -1, duguxue: -1, xiewuyou: 3 });
   const after = holdAudience(s, p.id, 1, TEST_CASES);
   assert.equal(after.fame.dread, s.fame.dread + 5);
   assert.equal(regionOrder(after, 0), 45);
@@ -3635,7 +3635,7 @@ const wedTo = (s: GameState, id: string): GameState => ({
 const affOf = (s: GameState, id: string) => s.companions.find((c) => c.id === id)!.affection;
 
 test("throne: the Marshal, the Master of Works and the Astrologer give their bonuses", () => {
-  const s0 = atChapter(serving(fresh(), "qinshuang", "yanming", "moqing", "luchen"), 6);
+  const s0 = atChapter(serving(fresh(), "qinshuang", "yanming", "shuyao", "luchen"), 6);
   assert.ok(officeOpen(s0, "marshal") && officeOpen(s0, "works") && !officeOpen(s0, "astrologer"));
   assert.ok(officeOpen(atChapter(s0, 9), "astrologer"));
   assert.equal(throneCampaignBonus(s0), 0);
@@ -3645,13 +3645,13 @@ test("throne: the Marshal, the Master of Works and the Astrologer give their bon
   const base = getBuildingUpgradeCost("spirit_vein", 4).stones ?? 0;
   assert.equal(getBuildingUpgradeCost("spirit_vein", 4, works).stones, Math.round(base * 0.92));
   assert.equal(getBuildingUpgradeCost("spirit_vein", 4, s0).stones, base, "no Master of Works: full price");
-  const sky = appoint(atChapter(s0, 9), "astrologer", "moqing");
+  const sky = appoint(atChapter(s0, 9), "astrologer", "shuyao");
   assert.ok(Math.abs(collectLifeBonuses(sky).breakBonus - collectLifeBonuses(atChapter(s0, 9)).breakBonus - 3) < 1e-9);
   for (const id of ["marshal", "works", "astrologer"] as const) assert.ok(OFFICES.find((o) => o.id === id)!.perk);
 });
 
 test("throne: Alliance pressure moves with rulings, demonic stances and the Envoy", () => {
-  let s = stepThrone(atChapter(serving(fresh(), "luchen", "xiewuyou"), 4), new Date(2027, 0, 1, 12).getTime());
+  let s = stepThrone(atChapter(serving(fresh(), "qingxue", "xiewuyou"), 4), new Date(2027, 0, 1, 12).getTime());
   const p = TEST_CASES[0];
   assert.equal(rulingResult(s, p, 1).pressure, THRONE_RULES.demonRulingPressure, "a demon ruling without its own pressure: +2");
   assert.equal(rulingResult(s, p, 0).pressure, 0);
@@ -3664,7 +3664,7 @@ test("throne: Alliance pressure moves with rulings, demonic stances and the Envo
   // The Envoy eases it by one each new audience day (60% from someone else); never below 0.
   s = { ...s, throne: withPressure(s.throne!, 10) };
   const day2 = new Date(2027, 0, 2, 12).getTime();
-  assert.equal(getPressure(stepThrone(appoint(s, "envoy", "luchen"), day2)), 9);
+  assert.equal(getPressure(stepThrone(appoint(s, "envoy", "qingxue"), day2)), 9);
   assert.ok(Math.abs(getPressure(stepThrone(appoint(s, "envoy", "xiewuyou"), day2)) - 9.4) < 1e-9);
   assert.equal(getPressure(stepThrone(s, day2)), 10, "no Envoy");
   assert.equal(withPressure(s.throne!, -50).pressure, 0);

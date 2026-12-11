@@ -14,7 +14,7 @@ export const OFFICES: OfficeDef[] = [
     name: "Grand Chancellor",
     seal: "相",
     minChapter: 3,
-    fits: ["waner", "fengzhi", "zhaolinyu", "liuqing", "xiewuyou"],
+    fits: ["waner", "fengzhi", "zhaolinyu", "liuqing"],
     effects: { tributeMult: 0.1, ventureMult: 0.05 },
     perk: "Stones +10% · ventures +5%",
     sealLines: {
@@ -37,7 +37,7 @@ export const OFFICES: OfficeDef[] = [
     name: "Minister of Justice",
     seal: "刑",
     minChapter: 3,
-    fits: ["lengshuang", "yemo", "shenyi", "duguxue", "yanluo", "hanfeng"],
+    fits: ["lengshuang", "yemo", "shenyi", "duguxue"],
     effects: { dreadMult: 0.25, orderGuard: 0.5 },
     perk: "Dread +25% · Order holds",
     sealLines: {
@@ -62,7 +62,7 @@ export const OFFICES: OfficeDef[] = [
     name: "Grand Physician",
     seal: "醫",
     minChapter: 3,
-    fits: ["linyue", "shenlian", "yaoling", "xuanji", "guwen"],
+    fits: ["linyue", "shenlian", "yaoling", "xuanji"],
     effects: { injuryReduce: 0.15, detox: 0.15 },
     perk: "Injuries −15% · detox +15%",
     sealLines: {
@@ -107,7 +107,7 @@ export const OFFICES: OfficeDef[] = [
     name: "Envoy to the Sects",
     seal: "使",
     minChapter: 4,
-    fits: ["qingcheng", "huaqing", "qingxue", "mingyue", "luchen", "baizhan"],
+    fits: ["qingcheng", "huaqing", "qingxue", "mingyue"],
     effects: { renownMult: 0.25, pressurePerDay: -1 },
     perk: "Renown +25% · Alliance −1/day",
     sealLines: {
@@ -132,7 +132,7 @@ export const OFFICES: OfficeDef[] = [
     name: "Marshal of Hosts",
     seal: "帥",
     minChapter: 6,
-    fits: ["fengling", "chiyue", "qinshuang", "ruoxi", "yanfeiyan", "lingxiao"],
+    fits: ["fengling", "chiyue", "qinshuang", "ruoxi"],
     effects: { campaignMult: 0.08 },
     perk: "Campaign power +8%",
     sealLines: {
@@ -159,7 +159,7 @@ export const OFFICES: OfficeDef[] = [
     name: "Master of Works",
     seal: "工",
     minChapter: 6,
-    fits: ["xiuyin", "yanming", "yunxi", "tieshan"],
+    fits: ["xiuyin", "yanming", "yunxi"],
     effects: { worksDiscount: 0.08 },
     perk: "Hall upgrades −8%",
     sealLines: {
@@ -180,7 +180,7 @@ export const OFFICES: OfficeDef[] = [
     name: "Court Astrologer",
     seal: "星",
     minChapter: 9,
-    fits: ["xinglan", "qingmo", "shuyao", "moqing"],
+    fits: ["xinglan", "qingmo", "shuyao"],
     effects: { breakBonus: 3 },
     perk: "Breakthrough +3%",
     sealLines: {

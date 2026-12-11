@@ -18,6 +18,7 @@ import { COMPANION_ART_SETS } from "../src/data/companionIllustrations";
 import { PETITIONER_FIGURES, existingArt } from "./art-catalogue";
 import { REALM_REGION } from "../src/game/realmCourts";
 import { DOMAIN_COURTS } from "../src/data/domains";
+import { ZONES } from "../src/data/martial/zones";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const OUT = path.join(ROOT, "docs/gemini-content/THRONE_BRIEF.md");
@@ -77,10 +78,12 @@ const realmCases = DOMAIN_COURTS.flatMap((d) => {
   return p ? [{ p, maiden: roster.get(d.companionId)?.name ?? d.companionId, realm: d.courtName }] : [];
 });
 const realmRows = realmCases.filter((r) => !has("audience", r.p.id));
+/** Every other case still without its own painting (until painted it shows its region's landscape). */
+const otherRows = PETITIONS.filter((p) => !has("audience", p.id) && !graveRows.includes(p) && !realmRows.some((r) => r.p === p));
 const sealRows = OFFICES.filter((o) => !has("seals", o.id));
 const figures = [...new Set([...PETITIONER_FIGURES, ...PETITIONS.map((p) => p.petitioner.figure)])];
 const figureRows = figures.filter((f) => !has("petitioners", f));
-const total = hallRows.length + sealRows.length + figureRows.length + graveRows.length + realmRows.length;
+const total = hallRows.length + sealRows.length + figureRows.length + graveRows.length + realmRows.length + otherRows.length;
 const fitIds = [...new Set(OFFICES.flatMap((o) => o.fits))].filter((id) => roster.has(id));
 
 const md = `# Gemini brief: the Throne Audience (${total} pictures)
@@ -131,10 +134,18 @@ of the case (same format as the grave cases); the sovereign may stand at one sid
 (see \`references/companions/\`), but the case is the subject.
 ${realmRows.map((r) => `### \`audience/${r.p.id}.webp\` · ${r.p.title} (${r.realm})\n- **The case:** ${prompt(r.p.text)}\n- **Petitioner:** ${r.p.petitioner.name}\n- **Her realm's sovereign:** ${r.maiden}`).join("\n\n")}
 ` : ""}
+${otherRows.length ? `## The other cases (${otherRows.length})
+The rest of the petitions, one painting each (same format as the grave cases). Paint the place and the matter of the
+case, with the petitioner in it where it helps; ordinary days of ruling, so warmer and less dramatic than the grave
+cases, and **varied**: out in the region where the trouble is (a ferry shed, a market, a dam, a road), not in the hall.
+${otherRows.map((p) => `### \`audience/${p.id}.webp\` · ${p.title}\n- **The case:** ${prompt(p.text)}\n- **Petitioner:** ${p.petitioner.name}\n- **Where:** ${p.alliance !== undefined ? "a matter of the Righteous Alliance, near Cloudpeak" : (ZONES[p.region]?.name ?? "a frontier region")}${p.alliance === undefined && ZONES[p.region] ? ` (see \`references/regions/${ZONES[p.region].id}.webp\`)` : ""}`).join("\n\n")}
+` : ""}
 ## References
 - \`references/companions/\`: the companions who may hold the offices (${fitIds.map((id) => roster.get(id)!.name).join(", ")}),
   for the style only; none of them is in these pictures.
 - \`references/hall_style.webp\`: an existing painting of Cloudpeak's grand halls, for the architecture and palette.
+- \`references/regions/\`: the painting of each region a case happens in, to match the place.
+- \`references/finished_cases/\`: case paintings already in the game; please keep the same hand and format.
 
 ## What to deliver
 \`\`\`
@@ -153,7 +164,7 @@ If the hall looks like a place where a villain could rule well, it's right.
 `;
 fs.writeFileSync(OUT, md.replace(/\n{3,}/g, "\n\n"));
 console.log(
-  `Wrote ${path.relative(ROOT, OUT)}: ${total} pictures (${hallRows.length} hall, ${sealRows.length} seals, ${figureRows.length} petitioners, ${graveRows.length} grave cases, ${realmRows.length} realm cases).`
+  `Wrote ${path.relative(ROOT, OUT)}: ${total} pictures (${hallRows.length} hall, ${sealRows.length} seals, ${figureRows.length} petitioners, ${graveRows.length} grave cases, ${realmRows.length} realm cases, ${otherRows.length} other cases).`
 );
 
 const zi = process.argv.indexOf("--zip");
@@ -170,6 +181,21 @@ if (zi > 0 && process.argv[zi + 1]) {
   }
   const hall = path.join(ROOT, "src/assets/images/bldg_pavilion_grand_1794998418477.webp");
   if (fs.existsSync(hall)) fs.copyFileSync(hall, path.join(tmp, "references/hall_style.webp"));
+  // The regions the other cases happen in, and finished case paintings to match.
+  const art = path.join(ROOT, "src/art/gemini");
+  const regions = path.join(tmp, "references/regions");
+  fs.mkdirSync(regions, { recursive: true });
+  for (const p of otherRows) {
+    const z = p.alliance === undefined ? ZONES[p.region] : undefined;
+    const f = z && path.join(art, "zones", `${z.id}.webp`);
+    if (f && fs.existsSync(f)) fs.copyFileSync(f, path.join(regions, `${z!.id}.webp`));
+  }
+  const done = path.join(tmp, "references/finished_cases");
+  fs.mkdirSync(done, { recursive: true });
+  for (const id of ["aud_b_deserters", "aud_b_millet", "aud_fangdebt", "aud_withered"]) {
+    const f = path.join(art, "audience", `${id}.webp`);
+    if (fs.existsSync(f)) fs.copyFileSync(f, path.join(done, `${id}.webp`));
+  }
   if (fs.existsSync(out)) fs.rmSync(out);
   execFileSync("zip", ["-qr", out, "."], { cwd: tmp });
   fs.rmSync(tmp, { recursive: true, force: true });

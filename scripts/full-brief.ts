@@ -37,7 +37,7 @@ const parts: Part[] = [];
   const log = tsx("throne-brief.ts", "--zip", zip);
   unzipTo(zip, path.join(stage, "01_throne"));
   const n = Number(log.join(" ").match(/(\d+) (missing|pictures|still)/)?.[1] ?? 0) || idsIn(fs.readFileSync(path.join(DOCS, "THRONE_BRIEF.md"), "utf8"), "(?:throne|seals|petitioners|audience)").length;
-  parts.push({ dir: "01_throne", title: "The Throne Audience", brief: "THRONE_BRIEF.md", n, note: "the hall, the eight office seals, petitioners, grave cases" });
+  parts.push({ dir: "01_throne", title: "The Throne Audience", brief: "THRONE_BRIEF.md", n, note: "the hall (also with the Empress and with the realm sovereigns), the eight office seals, petitioners, the grave cases and each realm’s own case" });
 }
 // 2. The Sons of Destiny + a blessing.
 {

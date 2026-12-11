@@ -187,7 +187,7 @@ function catchUpTimeAway(
   runCombatRound: (s: GameState, action: undefined, silent: boolean) => GameState
 ): { next: GameState; summary: AwaySummary | null } {
   const elapsedSec = Math.floor((now - prev.lastTickAt) / 1000);
-  const hasIdleCombat = prev.activeCombat?.outcome === "ongoing" && prev.activeCombat.autoBattle !== false;
+  const hasIdleCombat = prev.activeCombat?.outcome === "ongoing";
   if (!(elapsedSec >= 20 || (hasIdleCombat && elapsedSec >= 2))) {
     // Timed actions that finished while the app was closed
     return { next: stepTravel(completeFinishedJobs(prev, now), now), summary: null };
@@ -215,7 +215,7 @@ function catchUpTimeAway(
   // The Throne: an audience convenes each local day (two can wait).
   next = stepThrone(next, now);
   let combatSummary: string | undefined;
-  if (next.activeCombat?.outcome === "ongoing" && next.activeCombat.autoBattle !== false) {
+  if (next.activeCombat?.outcome === "ongoing") {
     const stepSec = (next.activeCombat.speed ?? 1) === 2 ? 0.5 : 0.95;
     const maxRounds = Math.min(180, Math.floor(cappedSec / stepSec));
     let roundsDone = 0;
@@ -507,9 +507,7 @@ export default function App() {
     handleLaunchCampaignBoss,
     handleAbandonCampaign,
     handleStartGroveCombat,
-    handleUseCombatItem,
     handleResolveGroveVictory,
-    handleToggleAutoBattle,
     handleToggleCombatSpeed,
     handleStartMission,
     handleClaimMission,
@@ -2084,13 +2082,12 @@ export default function App() {
   // Real Auto-Battle Interval (runs automatically while engaged)
   useEffect(() => {
     const combat = game.activeCombat;
-    if (!combat || combat.outcome !== "ongoing" || combat.autoBattle === false) {
+    if (!combat || combat.outcome !== "ongoing") {
       return;
     }
     const intervalMs = (combat.speed ?? 1) === 2 ? 500 : 950;
-    // A breath before the first blow, so there is time to take the fight in hand (playtest: a grove duel was over
-    // before Manual could be tapped).
-    const firstDelay = combat.turn <= 1 ? 2200 : 0;
+    // A short breath before the first blow, so the duel is seen to begin (every duel fights itself: no manual battle).
+    const firstDelay = combat.turn <= 1 ? 700 : 0;
     let id = 0;
     const start = window.setTimeout(() => {
       if (firstDelay) setGame((prev) => runCombatRound(prev));
@@ -2102,15 +2099,15 @@ export default function App() {
       window.clearTimeout(start);
       window.clearInterval(id);
     };
-  }, [game.activeCombat?.outcome, game.activeCombat?.autoBattle, game.activeCombat?.speed]);
+  }, [game.activeCombat?.outcome, game.activeCombat?.speed]);
 
   const relaunchAt = useRef(0);
   const handleHuntGroveAgain = (groveId: string) => {
     relaunchAt.current = Date.now();
+    // Claim and start the next duel in one step (both batch into one render), so the battle panel stays put and
+    // nothing pops out and back in between duels.
     handleResolveGroveVictory();
-    window.setTimeout(() => {
-      handleStartGroveCombat(groveId);
-    }, 30);
+    handleStartGroveCombat(groveId);
   };
   // Keep hunting (utils/duelPrefs.ts), groves and guardians alike: a win is claimed and the next duel starts by
   // itself, with no card in between (owner, Dec 2026: the claim card broke the run), until you press Stop, lose or
@@ -3893,9 +3890,7 @@ export default function App() {
             ? "Battle won · claim spoils"
             : game.activeCombat.outcome === "defeat"
             ? "Battle lost"
-            : game.activeCombat.autoBattle !== false
-            ? "Battle raging in the background"
-            : "Duel paused"}
+            : "Battle raging in the background"}
         </span>
         <span className="block truncate text-[11.5px] tabular-nums text-ink-3">
           Round {game.activeCombat.turn} · You{" "}
@@ -4337,7 +4332,6 @@ export default function App() {
             maidenQuests={game.maidenQuests}
             domainBonuses={economy.domainBonuses}
             scrolls={game.scrolls}
-            qiPillCount={game.pills.qiPill ?? 0}
             pills={game.pills}
             storyCombatHint={(() => {
               const beat =
@@ -4358,8 +4352,6 @@ export default function App() {
             onOpenCooking={() => openSkillInPlace("cooking")}
             onOpenSkill={openSkillInPlace}
             onCombatAction={handleCombatAction}
-            onUseCombatItem={handleUseCombatItem}
-            onToggleAutoBattle={handleToggleAutoBattle}
             onToggleCombatSpeed={handleToggleCombatSpeed}
             onToggleAutoScrolls={handleToggleAutoScrolls}
             onResolveVictory={handleResolveVictory}

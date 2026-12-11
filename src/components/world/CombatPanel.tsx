@@ -8,9 +8,9 @@ import { personalize } from "../../game/playerName";
 import { LogSlotArt } from "../collection/CollectionLog";
 import { SpoilChips, SpoilsCard } from "./SpoilsCard";
 import { CAMPAIGN_FAITH } from "../../data/campaignFaith";
-import type { CombatState, Companion, RealmTarget, ScrollKey, SecretGroveDef } from "../../types/game";
+import type { CombatState, Companion, RealmTarget, SecretGroveDef } from "../../types/game";
 import { CombatArenaStage } from "../CombatArenaStage";
-import { Button, InkIcon, Panel, Reveal, Seal, SmoothCollapse, cx, ItemIcon } from "../ui";
+import { Button, InkIcon, Panel, Seal, cx } from "../ui";
 import { artFor } from "../../data/artRegistry";
 
 import { groveCreatureArt } from "../../data/groveCreatures";
@@ -18,7 +18,6 @@ import { ZONES } from "../../data/martial/zones";
 import type { GroveSpoils } from "../../game/groveSpoils";
 import { groveRepeatPref, setGroveRepeatPref } from "../../utils/duelPrefs";
 import { RARITY_STYLE, RESOURCES } from "../../data/craftingData";
-import { duelRoomFor, type DuelSupply } from "../../game/duelSupplies";
 /** A realm's invader in their own painting (`invaders/<realm id>`), else an echo of them that haunts the Relic Ruins,
  *  else an ink silhouette of one of their kind. */
 const INVADER_ECHO: Record<string, string> = { azure_mist_valley: "relic_ruins_exiled_genius_echo", ashen_blade_wastes: "relic_ruins_war_god_echo" };
@@ -27,8 +26,6 @@ const INVADER_STAND_IN = ["relic_ruins_exiled_genius_echo", "frostveil_steppe_fr
 const hashId = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 
 type CombatAction = "strike" | "palm" | "guard" | "dodge" | "combo" | "retreat";
-/** A duel supply: `${kind}:${key}` (game/duelSupplies.ts). */
-type CombatItem = string;
 
 interface CombatPanelProps {
   /** Your fighting style (for the strike effect). */
@@ -51,13 +48,7 @@ interface CombatPanelProps {
   critChancePct: number;
   lifestealPct: number;
   partyMembers: Companion[];
-  scrolls: Record<ScrollKey, number>;
-  qiPillCount: number;
-  /** The belt: what you hold for duels (game/duelSupplies.ts duelBelt). */
-  supplies?: { supply: DuelSupply; count: number }[];
   onCombatAction: (action: CombatAction) => void;
-  onUseCombatItem: (item: CombatItem) => void;
-  onToggleAutoBattle?: () => void;
   onToggleCombatSpeed?: () => void;
   onToggleAutoScrolls?: () => void;
   onResolveVictory: (verdict: "help" | "takeover" | "destroy") => void;
@@ -73,34 +64,13 @@ interface CombatPanelProps {
   onHuntGroveAgain?: (groveId: string) => void;
 }
 
-/** Two-line skill button (label + cost/cooldown). */
-const SkillButton: React.FC<{
-  label: string;
-  sub: string;
-  variant: "primary" | "gold" | "jade" | "ghost";
-  disabled?: boolean;
-  alert?: boolean;
-  onClick: () => void;
-}> = ({ label, sub, variant, disabled, alert, onClick }) => (
-  <Button
-    variant={variant}
-    size="sm"
-    disabled={disabled}
-    onClick={onClick}
-    className={cx("min-h-[52px] flex-col !gap-0 px-1.5", alert && "btn-dodge-alert anim-telegraph-pulse")}
-  >
-    <span className="text-[13px]">{label}</span>
-    <span className="text-[11px] font-medium opacity-85">{sub}</span>
-  </Button>
-);
-
 const VERDICTS = [
   { id: "help", glyph: "助", tone: "jade" },
   { id: "takeover", glyph: "奪", tone: "gold" },
   { id: "destroy", glyph: "滅", tone: "vermilion" },
 ] as const;
 
-/** Live battle: arena, controls, skills, scroll belt and the victory/defeat outcome. */
+/** Live battle (it fights itself): arena, a fixed row of controls, the log and the victory/defeat outcome. */
 /** Which hunting ground each Secret Grove lies in (its painting is the arena's backdrop). */
 const GROVE_ZONE: Record<string, string> = {
   grove_mist_den: "bamboo_hollows",
@@ -126,10 +96,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
   critChancePct,
   lifestealPct,
   partyMembers,
-  supplies = [],
   onCombatAction,
-  onUseCombatItem,
-  onToggleAutoBattle,
   onToggleCombatSpeed,
   onToggleAutoScrolls,
   onResolveVictory,
@@ -140,11 +107,6 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
   onRepeatChange,
   runWins = 0,
 }) => {
-  const spirit = combat.heroSpirit ?? 25;
-  const palmCd = combat.palmCd ?? 0;
-  const guardCd = combat.guardCd ?? 0;
-  const dodgeCd = combat.dodgeCd ?? 0;
-  const isAuto = combat.autoBattle !== false;
   const ongoing = combat.outcome === "ongoing";
   const enemyAtk = target?.enemyAtk ?? grove?.enemyAtk ?? 12;
   const enemyName = target ? target.enemyName : grove?.enemyName ?? "";
@@ -186,7 +148,6 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
   const [fanfareSeen, setFanfareSeen] = useState(false);
   const conquest = combat.outcome === "victory" && Boolean(target) && !patrol;
   const weaken = Math.round((combat.enemyWeakenPct ?? 0) * 100);
-  const comboOk = Boolean(combat.comboReady) && partyMembers.length > 0;
 
 
   return (
@@ -204,26 +165,19 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
         </div>
       </div>
 
-      {/* The controls stay in place when the fight ends (greyed out), so the page doesn't jump up and down as they
-          come and go (playtest). */}
+      {/* Every duel fights itself (owner, Dec 2026: no manual battle; nothing may pop in or out). The controls never
+          change shape or fade between duels, so the arena stays exactly where it is through a whole run. */}
       <div className="flex flex-wrap items-center gap-2">
-        <div className={cx("contents", !ongoing && "[&>*]:pointer-events-none [&>*]:opacity-40")}>
-          {onToggleAutoBattle && (
-            <Button variant={isAuto ? "jade" : "ghost"} size="sm" onClick={onToggleAutoBattle} aria-pressed={isAuto} disabled={!ongoing}>
-              {isAuto ? "Auto battle" : "Manual"}
-            </Button>
-          )}
-          {onToggleCombatSpeed && isAuto && (
-            <Button variant="ghost" size="sm" onClick={onToggleCombatSpeed} aria-label="Battle speed" className="tabular-nums" disabled={!ongoing}>
-              {combat.speed ?? 1}×
-            </Button>
-          )}
-          {onToggleAutoScrolls && (
-            <Button variant="ghost" size="sm" onClick={onToggleAutoScrolls} aria-pressed={combat.autoUseScrolls !== false} disabled={!ongoing}>
-              Auto-heal {combat.autoUseScrolls !== false ? "on" : "off"}
-            </Button>
-          )}
-        </div>
+        {onToggleCombatSpeed && (
+          <Button variant="ghost" size="sm" onClick={onToggleCombatSpeed} aria-label="Battle speed" className="tabular-nums">
+            {combat.speed ?? 1}×
+          </Button>
+        )}
+        {onToggleAutoScrolls && (
+          <Button variant="ghost" size="sm" onClick={onToggleAutoScrolls} aria-pressed={combat.autoUseScrolls !== false}>
+            Auto-heal {combat.autoUseScrolls !== false ? "on" : "off"}
+          </Button>
+        )}
         {repeatable && (
           // Keep hunting: after a win the spoils are claimed and the next duel starts by itself (App.tsx).
           <Button
@@ -239,6 +193,9 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
             {repeat ? (runWins > 0 ? `Stop · ${runWins} won` : "Stop hunting") : "Keep hunting"}
           </Button>
         )}
+        <Button variant="quiet" size="sm" onClick={() => ongoing && onCombatAction("retreat")} className="ml-auto text-ink-2">
+          Withdraw
+        </Button>
       </div>
 
       <CombatArenaStage
@@ -259,86 +216,6 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
         lifestealPct={lifestealPct}
         combatStyle={combatStyle}
       />
-
-      {(
-        <div className={cx("space-y-4", !ongoing && "pointer-events-none opacity-40")} aria-hidden={!ongoing || undefined} inert={!ongoing || undefined}>
-          {/* Auto battle fights by itself (owner, Dec 2026: the attack buttons “make no sense in an idle game”): the
-              skills and the belt fold away until you take command with Manual. */}
-          {isAuto && (
-            <div className="flex items-center gap-2">
-              <p className="min-w-0 flex-1 text-[12px] leading-snug text-ink-3">Fights by itself · Manual to take command</p>
-              <Button variant="quiet" size="sm" onClick={() => onCombatAction("retreat")} className="text-ink-2">
-                Withdraw
-              </Button>
-            </div>
-          )}
-          <SmoothCollapse open={!isAuto} className="!mt-0">
-          <div className="space-y-4">
-          <p className="text-[11.5px] leading-snug text-ink-3">Dodge a telegraphed Heavy Strike · +20 Spirit, +35% counter</p>
-          <div className="grid grid-cols-3 gap-2">
-            <SkillButton label="Qi Slash" sub="+25 Spirit" variant="jade" onClick={() => onCombatAction("strike")} />
-            <SkillButton
-              label="Dodge"
-              sub={dodgeCd > 0 ? `CD ${dodgeCd}` : "Counter +35%"}
-              variant={combat.enemyTelegraph && dodgeCd <= 0 ? "primary" : "ghost"}
-              alert={Boolean(combat.enemyTelegraph) && dodgeCd <= 0}
-              disabled={dodgeCd > 0}
-              onClick={() => onCombatAction("dodge")}
-            />
-            <SkillButton
-              label="Lotus Palm"
-              sub={palmCd > 0 ? `CD ${palmCd}` : "50 Spirit"}
-              variant="gold"
-              disabled={spirit < 50 || palmCd > 0}
-              onClick={() => onCombatAction("palm")}
-            />
-            <SkillButton
-              label="Jade Guard"
-              sub={guardCd > 0 ? `CD ${guardCd}` : "40 · Heal"}
-              variant="ghost"
-              disabled={spirit < 40 || guardCd > 0}
-              onClick={() => onCombatAction("guard")}
-            />
-            <SkillButton
-              label="Combo"
-              sub={partyMembers.length === 0 ? "Needs ally" : combat.comboReady ? "Ready!" : "Charging"}
-              variant="primary"
-              disabled={!comboOk}
-              onClick={() => onCombatAction("combo")}
-            />
-            <Button variant="quiet" size="sm" onClick={() => onCombatAction("retreat")} className="min-h-[52px] text-ink-2">
-              Withdraw
-            </Button>
-          </div>
-
-          {/* The belt: what you hold for duels, best of each kind (food, pill, ward, strike, siphon, war). */}
-          {supplies.length === 0 ? (
-            <p className="text-[12px] text-ink-3">No pills, talismans or food</p>
-          ) : (
-            <div className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${Math.max(4, supplies.length)}, minmax(0, 1fr))` }}>
-              {supplies.map(({ supply: b, count }) => (
-                <button
-                  key={b.id}
-                  type="button"
-                  aria-label={`${b.name} ×${count}`}
-                  title={b.name}
-                  disabled={count <= 0 || !duelRoomFor(b.kind, combat.suppliesUsed)}
-                  onClick={() => onUseCombatItem(b.id)}
-                  className="pressable relative flex min-h-[44px] flex-col items-center gap-0.5 rounded-lg bg-paper-4 px-1 py-1.5 disabled:opacity-40"
-                >
-                  <ItemIcon kind={b.kind} itemKey={b.key} size={30} />
-                  <span className="absolute right-1 top-1 rounded-full bg-paper px-1 text-[10px] font-bold tabular-nums leading-tight text-ink-2">
-                    {count}
-                  </span>
-                  <span className="w-full truncate text-center text-[11px] font-semibold text-ink-2">{b.short}</span>
-                </button>
-              ))}
-            </div>
-          )}
-          </div>
-          </SmoothCollapse>
-        </div>
-      )}
 
       {/* Battle log */}
       <div className="smooth-scroll max-h-24 space-y-0.5 overflow-y-auto rounded-md bg-paper-4 px-2.5 py-2 text-[12px]">

@@ -1,12 +1,12 @@
 // World actions moved out of App.tsx unchanged. Each handler only needs the game state.
 
-import { duelAutoPref, setDuelAutoPref } from "../utils/duelPrefs";
+import { duelSpeedPref, setDuelSpeedPref } from "../utils/duelPrefs";
 import { rollGroveSpoils } from "../game/groveSpoils";
 import { showAcquisitions } from "../components/AcquiredStamp";
 import { campaignCalled } from "../game/campaignGate";
 import { queueReactions } from "../game/livingTogether";
 import { REALM_TARGETS, TRAINING_MISSIONS, calculateEconomyRates, computeRomanceStage } from "../data/gameData";
-import { awardDuelXp, combatLevel, duelMaxHp, huntProfile, findDuelTarget, findMonster, guardianMarkOnWin, huntCompanion, recordBossVictory } from "../game/martialEngine";
+import { awardDuelXp, combatLevel, duelMaxHp, findDuelTarget, findMonster, guardianMarkOnWin, huntCompanion, recordBossVictory } from "../game/martialEngine";
 import { CUB_BY_ZONE } from "../data/martial/guardianMarks";
 import { recordFinds } from "../game/collectionLog";
 import { TROPHIES } from "../data/collection";
@@ -20,8 +20,7 @@ import type { Dispatch, SetStateAction } from "react";
 import { clampStat, appendLog, advanceQuestProgress, addDiscoveries, queueRewardBurst } from "../game/engine";
 import { getTool } from "../data/skills/tools";
 import { DOMAIN_TRIBUTE_QI_PCT, domainTributeCooldownMs } from "../game/domainTribute";
-import { addPillToxicity, inSeclusion, qiFromPct, qiGainFields } from "../game/cultivationEngine";
-import { duelRoomFor, duelSupplyOf, spendDuelSupply } from "../game/duelSupplies";
+import { inSeclusion, qiFromPct, qiGainFields } from "../game/cultivationEngine";
 
 export function useWorldActions(
   game: GameState,
@@ -72,8 +71,8 @@ export function useWorldActions(
           roundStamp: Date.now(),
           partyIds: prev.partyIds,
           comboReady: true,
-          autoBattle: duelAutoPref(),
-          speed: 1,
+          autoBattle: true,
+          speed: duelSpeedPref(),
           autoUseScrolls: true,
           activeActorId: "protagonist",
           heroSpirit: 25,
@@ -87,7 +86,7 @@ export function useWorldActions(
           lastSkillText: `${prev.protagonist.name} draws their spirit blade against ${target.enemyName}!`,
           enemyWeakenPct: 0,
           battleLog: [
-            `Engaged ${target.enemyName} inside ${target.name}. The duel fights itself; step in any time with Dodge or Martial Arts.`,
+            `Engaged ${target.enemyName} inside ${target.name}. The duel fights itself.`,
           ],
           outcome: "ongoing",
           postResolved: false,
@@ -277,9 +276,8 @@ export function useWorldActions(
           roundStamp: Date.now(),
           partyIds: prev.partyIds,
           comboReady: true,
-          // The throne duel fights by itself; Manual takes command.
           autoBattle: true,
-          speed: 1,
+          speed: duelSpeedPref(),
           autoUseScrolls: true,
           activeActorId: "protagonist",
           heroSpirit: 25,
@@ -338,8 +336,8 @@ export function useWorldActions(
             return c ? [c.id] : [];
           })(),
           comboReady: true,
-          autoBattle: duelAutoPref(),
-          speed: 1,
+          autoBattle: true,
+          speed: duelSpeedPref(),
           autoUseScrolls: true,
           activeActorId: "protagonist",
           heroSpirit: 25,
@@ -353,55 +351,10 @@ export function useWorldActions(
           lastSkillText: `${prev.protagonist.name} stalks into ${grove.name} to duel ${grove.enemyName}!`,
           enemyWeakenPct: 0,
           battleLog: [
-            `Entered ${grove.name} against ${grove.enemyName}! The duel fights itself; Dodge or Martial Arts give you an edge.`,
+            `Entered ${grove.name} against ${grove.enemyName}! The duel fights itself.`,
           ],
           outcome: "ongoing",
           postResolved: false,
-        },
-      };
-    });
-  };
-
-  /** Manual mode: use a duel supply from the belt (`${kind}:${key}`; game/duelSupplies.ts). */
-  const handleUseCombatItem = (supplyId: string) => {
-    setGame((prev) => {
-      const combat = prev.activeCombat;
-      if (!combat || combat.outcome !== "ongoing") return prev;
-      const [kind, key] = supplyId.split(":") as ["pill" | "scroll" | "dish", string];
-      const supply = duelSupplyOf(kind, key, combat.playerMaxHp, prev);
-      if (!supply || !duelRoomFor(supply.kind, combat.suppliesUsed)) return prev;
-      const rates = calculateEconomyRates(prev);
-      const used = spendDuelSupply(prev, supply, combat.playerMaxHp, huntProfile(prev, rates).atk, Date.now(), key === "qiPill" ? undefined : addPillToxicity);
-      if (!used) return prev;
-      const enemyName =
-        combat.mode === "grove"
-          ? findDuelTarget(combat.targetId)?.enemyName ?? "Beast"
-          : REALM_TARGETS.find((t) => t.id === combat.targetId)?.enemyName ?? "Guardian";
-      if (used.dmg > 0) sound.breakthrough();
-      else sound.harvest();
-      const maxHp = combat.playerMaxHp + used.maxHpGain;
-      const nextEnemyHp = Math.max(0, combat.enemyHp - used.dmg);
-      return {
-        ...used.state,
-        activeCombat: {
-          ...combat,
-          roundStamp: Date.now(),
-          activeActorId: "protagonist",
-          lastHealAmt: used.heal,
-          lastHitDmg: used.dmg,
-          lastEnemyDmg: 0,
-          wasCrit: used.dmg > 0 && !supply.effect.siphon,
-          lastPlayerDodged: false,
-          lastActionKind: "item",
-          lastSkillText: used.line,
-          shielded: combat.shielded || used.shield,
-          supplyWeakenPct: Math.max(combat.supplyWeakenPct ?? 0, used.weaken),
-          suppliesUsed: { ...combat.suppliesUsed, [supply.kind]: (combat.suppliesUsed?.[supply.kind] ?? 0) + 1 },
-          playerMaxHp: maxHp,
-          playerHp: Math.min(maxHp, combat.playerHp + used.maxHpGain + used.heal),
-          enemyHp: nextEnemyHp,
-          outcome: nextEnemyHp <= 0 ? "victory" : "ongoing",
-          battleLog: [...(nextEnemyHp <= 0 ? [`${enemyName} collapses!`] : []), used.line, ...combat.battleLog].slice(0, 12),
         },
       };
     });
@@ -492,23 +445,9 @@ export function useWorldActions(
     });
   };
 
-  const handleToggleAutoBattle = () => {
-    const cur = game.activeCombat;
-    if (cur) setDuelAutoPref(cur.autoBattle === false);
-    setGame((prev) =>
-      prev.activeCombat
-        ? {
-            ...prev,
-            activeCombat: {
-              ...prev.activeCombat,
-              autoBattle: prev.activeCombat.autoBattle === false,
-            },
-          }
-        : prev
-    );
-  };
-
   const handleToggleCombatSpeed = () => {
+    const cur = game.activeCombat;
+    if (cur) setDuelSpeedPref((cur.speed ?? 1) === 1 ? 2 : 1);
     setGame((prev) =>
       prev.activeCombat
         ? {
@@ -717,9 +656,7 @@ export function useWorldActions(
     handleLaunchCampaignBoss,
     handleAbandonCampaign,
     handleStartGroveCombat,
-    handleUseCombatItem,
     handleResolveGroveVictory,
-    handleToggleAutoBattle,
     handleToggleCombatSpeed,
     handleStartMission,
     handleClaimMission,

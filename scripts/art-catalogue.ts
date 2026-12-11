@@ -10,6 +10,11 @@ import { WORK_TOGETHER } from "../src/data/companions/workTogether";
 import { OUTFITS, OUTFIT_PIECES, outfitArtId } from "../src/data/skills/outfits";
 import { TROPHIES } from "../src/data/collection";
 import { GUARDIAN_CUBS } from "../src/data/martial/guardianMarks";
+import { DAO_KEYSTONES, DAO_SKILLS } from "../src/data/skillsAndQuests";
+import { BRANCHES } from "../src/data/daoBranches";
+import { HANGOUTS } from "../src/game/livingTogether";
+import { TRIBULATIONS } from "../src/data/cultivation/tribulations";
+import { TRAIL_TIERS } from "../src/game/trails";
 import fs from "node:fs";
 import path from "node:path";
 // The game data first: the roster and the dreams reach it through a cycle that only resolves in this order.
@@ -95,6 +100,13 @@ export function buildCatalogue(): Record<string, string[]> {
     invaders: REALM_TARGETS.map((r) => r.id),
     // The little beast a guardian leaves behind (Character › Pets, Collection Log), cut out like a creature.
     cubs: GUARDIAN_CUBS.map((c) => c.zoneId),
+    // Icons that stood as seals (scripts/icons-brief.ts; cut-out squares through ArtSeal): the Dao Tree's branches,
+    // nodes and keystones; pastimes with a companion; tribulations; treasure-trail slips; Spirit Walk encounters.
+    dao: [...BRANCHES.map((b) => `branch_${b.key}`), ...DAO_SKILLS.map((d) => d.id), ...DAO_KEYSTONES.map((k) => k.id)],
+    pastimes: HANGOUTS.map((h) => h.id),
+    tribulations: Object.keys(TRIBULATIONS),
+    trails: [...TRAIL_TIERS],
+    encounters: ["companion", "stele", "forage", "skirmish", "omen"],
     // The main story: one painting per chapter (story scroll, chapter title card, Chronicle).
     chapters: MAIN_STORY_CHAPTERS.map((c) => c.id),
     // Key moments of the tale (components/story/storyShared.ts storyArt): every scene with a stance choice and

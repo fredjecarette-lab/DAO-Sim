@@ -90,6 +90,13 @@ const parts: Part[] = [];
   unzipTo(zip, path.join(stage, "07_cubs"));
   parts.push({ dir: "07_cubs", title: "Guardian cubs", brief: "CUBS_BRIEF.md", n: count(log), note: "the little beast each guardian leaves behind" });
 }
+// 8. Icons still standing as seals (references: finished skill, blessing and technique icons).
+{
+  const zip = path.join(stage, "icons.zip");
+  const log = tsx("icons-brief.ts", "--zip", zip);
+  unzipTo(zip, path.join(stage, "08_icons"));
+  parts.push({ dir: "08_icons", title: "Icons", brief: "ICONS_BRIEF.md", n: count(log), note: "the Dao Tree, pastimes, tribulations, trail slips and Spirit Walk encounters" });
+}
 
 const total = parts.reduce((s, p) => s + p.n, 0);
 const readme = [
@@ -121,6 +128,7 @@ const readme = [
   "trophies/<id>.webp",
   "items/<id>.webp",
   "cubs/<zone id>.webp",
+  "dao/<id>.webp, pastimes/<id>.webp, tribulations/<id>.webp, trails/<id>.webp, encounters/<id>.webp",
   "```",
   "Names must match the ids exactly (the game finds each picture by its file name). WebP or PNG, full quality; cut-outs",
   "with a transparent background where the brief says so.",

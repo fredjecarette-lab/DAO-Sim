@@ -12,7 +12,8 @@ import {
   getInsightRefineCost,
 } from "../../data/skillsAndQuests";
 import { CULTIVATION_TUNING } from "../../data/cultivation/tuning";
-import { Button, FilterChips, Panel, ProgressBar, ScrollHeader, Seal, Stagger, StatTile, cx } from "../ui";
+import { ArtSeal, Button, FilterChips, Panel, ProgressBar, ScrollHeader, Stagger, StatTile, cx } from "../ui";
+import { BRANCHES } from "../../data/daoBranches";
 import type { SealTone } from "../ui";
 import { Lock } from "lucide-react";
 import { useSleek } from "../../utils/uiStyle";
@@ -21,13 +22,7 @@ import { EffectPills, FoldTitle } from "./sleekBits";
 
 type BranchKey = DaoSkillDef["branch"];
 
-export const BRANCHES: { key: BranchKey; label: string; short: string; glyph: string; desc: string }[] = [
-  { key: "qi", label: "Qi & Meridian Arts", short: "Qi", glyph: "氣", desc: "Idle and meditation Qi, breakthroughs and Spirit Stones." },
-  { key: "inner", label: "Inner Arts", short: "Inner", glyph: "心", desc: "Seclusion, Dao Heart, pill toxicity, the dantian and the hundred life skills." },
-  { key: "martial", label: "Martial & Pill Mastery", short: "Martial", glyph: "武", desc: "Combat power, your party, herbs, pills and expeditions." },
-  { key: "craft", label: "Stewardship & Craft", short: "Craft", glyph: "匠", desc: "Gathering, crafting XP, stewards, groves and companion gear." },
-  { key: "guile", label: "Sovereign Guile", short: "Guile", glyph: "謀", desc: "Fame and dread, the Inner Court, domains and raids." },
-];
+export { BRANCHES } from "../../data/daoBranches";
 
 type NodeState = "maxed" | "learned" | "available" | "locked";
 
@@ -123,7 +118,7 @@ export const DaoTreeView: React.FC<DaoTreeViewProps> = ({ game, onUpgradeSkill, 
       <Panel animate>
         <ScrollHeader
           title={meta.label}
-          right={<Seal glyph={meta.glyph} tone="ink" size={26} />}
+          right={<ArtSeal category="dao" id={`branch_${meta.key}`} glyph={meta.glyph} tone="ink" size={26} />}
         />
         {!sleek && <p className="mb-2 text-[12px] leading-snug text-ink-3">{meta.desc} Deeper ranks cost more Insight.</p>}
         {tiers.map((row, t) =>
@@ -176,7 +171,7 @@ export const DaoTreeView: React.FC<DaoTreeViewProps> = ({ game, onUpgradeSkill, 
             if (sleek)
               return (
                 <li key={ks.id} className="flex items-start gap-3 py-2.5 first:pt-0 last:pb-0">
-                  <Seal glyph={unlocked ? "鑰" : "未"} tone={unlocked ? "jade" : "muted"} size={26} />
+                  <ArtSeal category="dao" id={ks.id} glyph={unlocked ? "鑰" : "未"} tone={unlocked ? "jade" : "muted"} size={26} />
                   <FoldTitle
                     className="min-w-0 flex-1"
                     title={ks.title.split("·")[1]?.trim() ?? ks.title}
@@ -193,7 +188,7 @@ export const DaoTreeView: React.FC<DaoTreeViewProps> = ({ game, onUpgradeSkill, 
               );
             return (
               <li key={ks.id} className="flex items-start gap-2.5 py-2.5 first:pt-0 last:pb-0">
-                <Seal glyph={unlocked ? "鑰" : "未"} tone={unlocked ? "jade" : "muted"} size={26} />
+                <ArtSeal category="dao" id={ks.id} glyph={unlocked ? "鑰" : "未"} tone={unlocked ? "jade" : "muted"} size={26} />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline justify-between gap-2">
                     <span className={cx("text-[13px] font-semibold", unlocked ? "text-ink" : "text-ink-2")}>{ks.title}</span>
@@ -234,7 +229,7 @@ const NodeCard: React.FC<{ info: NodeInfo; wide: boolean; glyph: string; sleek?:
         )}
       >
         <div className="flex items-start gap-2">
-          <Seal glyph={glyph} tone={TONE[state]} size={26} />
+          <ArtSeal category="dao" id={info.def.id} glyph={glyph} tone={TONE[state]} size={26} />
           <div className="min-w-0 flex-1">
             <p className={cx("text-[12.5px] font-semibold leading-tight", state === "locked" ? "text-ink-3" : "text-ink")}>{def.name}</p>
             <RankPips rank={rank} max={def.maxRank} />
@@ -277,7 +272,7 @@ const NodeCard: React.FC<{ info: NodeInfo; wide: boolean; glyph: string; sleek?:
       )}
     >
       <div className="flex items-start gap-2">
-        <Seal glyph={glyph} tone={TONE[state]} size={28} />
+        <ArtSeal category="dao" id={info.def.id} glyph={glyph} tone={TONE[state]} size={28} />
         <div className="min-w-0 flex-1">
           <p className={cx("text-[12.5px] font-bold leading-tight", state === "locked" ? "text-ink-3" : "text-ink")}>{def.name}</p>
           <RankPips rank={rank} max={def.maxRank} />

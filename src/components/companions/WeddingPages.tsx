@@ -42,7 +42,9 @@ export const WeddingFrame: React.FC<{
   glyph?: string;
   /** Crop and tint for the painting (object-position, filter), e.g. a venture painting's focus. */
   artStyle?: React.CSSProperties;
-}> = ({ c, stage, title, onClose, footer, children, art, glyph, artStyle }) => (
+  /** A landscape painting (16:9, e.g. a venture's): shown whole across the width, the title beneath it. */
+  wide?: boolean;
+}> = ({ c, stage, title, onClose, footer, children, art, glyph, artStyle, wide }) => (
   <ParchmentDialog
     open
     onClose={onClose}
@@ -51,10 +53,18 @@ export const WeddingFrame: React.FC<{
     bare
     title={title}
     hero={
-      <div className="relative h-[calc(46dvh+var(--hero-top,0px))] w-full overflow-hidden bg-[#17181d]">
-        <DaoImg key={art ?? stage} src={art ?? weddingArt(c.id, stage, c.portraitUrl) ?? c.portraitUrl} alt={c.name} className="h-full w-full object-cover object-top" style={artStyle} />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#14151a]/90 via-transparent to-[#14151a]/40" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end gap-2.5 px-4 pb-3">
+      <div className={`relative w-full overflow-hidden bg-[#17181d] ${wide ? "pt-[var(--hero-top,0px)]" : "h-[calc(46dvh+var(--hero-top,0px))]"}`}>
+        {wide ? (
+          <div className="relative aspect-[16/9] w-full overflow-hidden">
+            <DaoImg key={art ?? stage} src={art ?? weddingArt(c.id, stage, c.portraitUrl) ?? c.portraitUrl} alt={c.name} className="h-full w-full object-cover" style={artStyle} />
+          </div>
+        ) : (
+          <>
+            <DaoImg key={art ?? stage} src={art ?? weddingArt(c.id, stage, c.portraitUrl) ?? c.portraitUrl} alt={c.name} className="h-full w-full object-cover object-top" style={artStyle} />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#14151a]/90 via-transparent to-[#14151a]/40" />
+          </>
+        )}
+        <div className={`pointer-events-none flex items-end gap-2.5 px-4 pb-3 ${wide ? "pt-3" : "absolute inset-x-0 bottom-0"}`}>
           <Seal glyph={glyph ?? (stage === "proposal" ? "緣" : "囍")} tone="vermilion" size={36} />
           <h2 className="font-heading text-[22px] leading-tight text-[#fbfaf6]">{title}</h2>
         </div>

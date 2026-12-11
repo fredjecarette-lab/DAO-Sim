@@ -267,7 +267,7 @@ function upgradeReadyMap(game: GameState, buildings: Record<string, number>): Re
   const out: Record<string, boolean> = {};
   BUILDINGS.forEach((b) => {
     const lvl = buildings[b.id] ?? 0;
-    out[b.id] = lvl < b.maxLevel && canPay(game, getBuildingUpgradeCost(b.id, lvl));
+    out[b.id] = lvl < b.maxLevel && canPay(game, getBuildingUpgradeCost(b.id, lvl, game));
   });
   return out;
 }
@@ -693,7 +693,7 @@ const BuildingScreen: React.FC<
     Boolean(def) &&
     level < (def?.maxLevel ?? 0) &&
     !jobs.some((j) => j.station === "build") &&
-    canPay(game, getBuildingUpgradeCost(buildingId, level));
+    canPay(game, getBuildingUpgradeCost(buildingId, level, game));
   const tabs = [...(SCREEN_TABS[buildingId] ?? []), { id: "upgrades", label: "Upgrades", badge: canUpgrade }];
   const [tab, setTab] = useState<string>(isCodexSub(initialTab) ? "codex" : initialTab ?? tabs[0].id);
   const [codexSub, setCodexSub] = useState<CodexSub>(isCodexSub(initialTab) ? initialTab : "codex");

@@ -543,6 +543,64 @@ export const EPILOGUE_TEXT: EpilogueText = {
       "The Script's last sentence lives in you now, eight heroes' stories folded into one soul. Some nights you dream their victories, and wake knowing exactly how each of them would have killed you.",
     echoes_exploited:
       "The Echo guard marched ahead of your banner for as long as you had somewhere to go, perfect and silent and unwritten. Children in the Nine Provinces play at being them, and squabble over who gets to be the villain.",
+
+    // ── The Throne Audience (rulings: aud_<petition id>_<ruling index>, and the rulings’ own flags) ──
+    aud_toad_eyes:
+      "Elder Gama kept the Gorge’s steam vents for another two centuries, and every month of them a letter reached Cloudpeak so damp it came in a jar. He never once missed a hero passing through the Gorge, and never once left out the steam.",
+    aud_aud_fogchill_1:
+      "The valley road still keeps a festival for the winter the fog-chill broke, when Cloudpeak’s alchemists walked from hamlet to hamlet with baskets on their backs. Physician Gou is long dead, and is remembered chiefly for having slept through it.",
+    aud_lantern_boatman:
+      "Ah Shui rowed the marsh channel for whoever paid him until his hair went grey, and every passenger he carried was known at Cloudpeak by morning. Granny Hong’s lamps still drift past his boat each festival, and he still salutes them.",
+    aud_amnesty_wardens:
+      "Ma Six-Fingers’ old band became the road wardens of the valley, thirty grey threads looped once around yours, and their grandsons keep the road still. Nobody on it has been robbed in living memory, except by the tolls, which remain very fair.",
+    aud_aud_amnesty_3:
+      "Two ropes hung at the valley crossroads for a single summer, and the road has not needed a third in all the years since. Ma Six-Fingers’ tea house still serves the hangman’s blend, and the old men who order it do not say why.",
+    aud_aud_fangdebt_3:
+      "The deep galleries under the Metropolis gave up more cold iron that season than in any before or since, and the gangs who dug it never sang underground again. Their children still go quiet when a Cloudpeak steward passes the quarry gate.",
+    aud_forgespy_double:
+      "Azure Peak and the Upper Tribunal both forged a generation of blades on temper marks that were beautifully wrong, and never learned why the steel kept failing. Smith Tie hung the boy’s roll above his anvil, with the receipts from both buyers in the drawer beneath.",
+    aud_aud_withered_1:
+      "The white stones along the Bamboo Hollows stream are still there, worn round by a century of farmers and hunters arguing over them at dawn. Nobody remembers what the quarrel was about. The breakfasts have outlived it.",
+    aud_pearls_heir:
+      "The Tang heir raised at Cloudpeak went home to the Gorge as a man, with your seal on his letters and his mother’s pearls in his purse, and took back his father’s spring. The Tang house bowed to him. He has never once bowed to the Tang.",
+    aud_aud_b_lamps_1:
+      "The Sovereign’s Congregation still floats its lamps on the Gorge causeway, thousands of them now, before a shrine whose statue grows more handsome with every repainting. Its ledger reaches Cloudpeak each new moon, and so, more quietly, do the physicians’ bills.",
+    aud_b_charter_bought:
+      "The Righteous Alliance’s Pill Charter still sells medicine in the Gorge marshes under its old seal, and its elders still believe the seal is theirs. Every tenth pill pays down a debt to Cloudpeak that none of them remembers signing.",
+    aud_aud_b_deserters_0:
+      "The forty deserters who came down the southern pass patrolled the steppe roads in Cloudpeak grey for the rest of their lives, and paid Grandmother Ulan back one yak at a time. The last of the debt was settled by a grandson, with interest, in cheese.",
+    aud_b_wager_duel:
+      "Lord Tuoba Heng’s grandfather’s sword still lies at the bottom of the frozen lake, and Frostveil’s lords have paid their debts promptly ever since. Nobody in the north has challenged a man under Cloudpeak’s protection to a duel of honour again.",
+    aud_b_surety_twelve:
+      "Twelve banner-lords’ sons grew up at Cloudpeak and went home banner-lords themselves. The Ashen Wastes have seen no banner war in all the years since; it is hard to march on the house where you learned your letters.",
+    aud_aud_b_millet_0:
+      "Every harvest on the edge of the Ashen Blade Wastes, the villages scratch a crude Sovereign into the threshing floor, holding a very large sickle. Their children believe you reaped the whole plain yourself, and nobody has the heart to correct them.",
+    aud_c_citadel_banner:
+      "Starfall Citadel flew Cloudpeak’s banner for the rest of your reign, and the finest lenses in the heavens kept your seal on their brass. Astronomers still argue whether the stars look different through them; the grinders insist they do.",
+    aud_c_citadel_ward:
+      "Starfall Citadel kept its keys, its magistrates and its name, and one very small street that it named after you without asking. The street is still there. So is the city, which is rather the point.",
+    aud_c_drafts_sheltered:
+      "The drafts who came in out of the rain lived small, odd, finished lives: gardeners, clerks, a few very bad poets. Their children have stars of their own, and none of them has ever betrayed anyone.",
+    aud_c_drafts_turned:
+      "Two hundred unwritten Sons of Destiny walked back into the Echo hosts as yours. For as long as anyone remembers, every camp of the Echoes had someone in it who answered to Cloudpeak.",
+    aud_c_keepers_returned:
+      "The Library’s books went home to the people whose lives they were. Most were never opened. The few that were ended differently than they had been written, which is all anyone could ask of a book.",
+    aud_c_keepers_read:
+      "The Library’s books stayed shelved at Cloudpeak, and a few were read very carefully. For generations the great houses found that Cloudpeak already knew how their stories ended, and were remarkably agreeable.",
+    aud_alliance_concord:
+      "The Concord of Cloudpeak outlived everyone who signed it. No sect has marched on another since without a public hearing, and every hearing still opens the same way: with a reading of Envoy Lan’s steady signature.",
+    aud_alliance_exposed:
+      "The Alliance’s ledgers, read aloud at the foot of your stair, are taught in every righteous school now, as a warning. The word for a hypocrite in the Nine Provinces is still “a Conclave elder”.",
+    aud_alliance_duel:
+      "The banners furled at the foot of Cloudpeak’s stair were never unfurled against it again. The eleven exchanges of that dawn are a sword form now, and both sides teach it, each insisting their man was winning.",
+    aud_alliance_broken:
+      "The abandoned banners of the Bamboo Hollows rotted where they fell; the villagers made rugs of the better ones. The righteous sects never marched again. They also never forgave, and their annals call you by a name the children are not allowed to say.",
+    aud_alliance_reformed:
+      "The Conclave of seven still sits in a circle in the Bamboo Hollows, quarrelsome and slow, its annals open to anyone who climbs the hill. Cloudpeak has one seat and one voice, and has never once needed more.",
+    aud_alliance_chair:
+      "The white jade seal sat on the arm of your throne for the rest of your reign. The righteous sects kept calling themselves righteous; they simply sent their disputes, their tribute and their sons up your stair.",
+    aud_alliance_dissolved:
+      "The Righteous Alliance ended on your step, broken along an old flaw. Its sects knelt one by one and never again together, and the few who went east still preach against Cloudpeak to anyone patient enough to listen.",
   },
 
   realmFates: {

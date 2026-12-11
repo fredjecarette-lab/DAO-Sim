@@ -12,6 +12,8 @@ export interface InboxItem {
   kind: "letter" | "note" | "discovery" | "parcel";
   companionId?: string;
   discoveryId?: string;
+  /** A letter about a grave case waiting in the Hall of the Sovereign (game/throne.ts). */
+  petitionId?: string;
   text?: string;
   thought?: string;
   read?: boolean;

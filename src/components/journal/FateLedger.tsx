@@ -9,7 +9,9 @@ import { EPILOGUE_TEXT } from "../../data/consequences/epilogue";
 import { COMPANION_ENDINGS } from "../../data/consequences/endings";
 import { DOMAIN_COURTS } from "../../data/domains";
 import { companionEnding, endingFlag, endingTier, fateLedger } from "../../game/consequences";
-import { Button, Panel, ScrollHeader, Seal, cx } from "../ui";
+import { ArtSeal, Button, Panel, ScrollHeader, Seal, cx } from "../ui";
+import { cabinetEpilogue } from "../../data/throne/cabinetEpilogue";
+import { officeDef } from "../../data/throne/offices";
 
 /** Renders *actions* in italics. */
 export const Prose: React.FC<{ text: string; className?: string }> = ({ text, className }) => (
@@ -109,6 +111,7 @@ export const EpiloguePanel: React.FC<{ game: GameState; onOpenSamsara?: () => vo
     if (owner && shown.has(owner)) herFates.set(owner, [...(herFates.get(owner) ?? []), t]);
     else worldFates.push(t);
   }
+  const cabinet = cabinetEpilogue(game);
   const close = people.filter((c) => ["devoted", "bonded"].includes(endingTier(game, c)));
   const rest = people.filter((c) => !["devoted", "bonded"].includes(endingTier(game, c)));
   const personRow = (c: (typeof people)[number]) => {
@@ -175,6 +178,23 @@ export const EpiloguePanel: React.FC<{ game: GameState; onOpenSamsara?: () => vo
           })}
         </ul>
       </Panel>
+      {cabinet.length > 0 && (
+        <Panel>
+          <ScrollHeader title="Your cabinet" />
+          <ul className="space-y-2">
+            {cabinet.map((row, i) => (
+              <li key={i} className="flex gap-2.5">
+                {row.office ? (
+                  <ArtSeal category="seals" id={row.office} glyph={officeDef(row.office).seal} tone="gold" size={28} />
+                ) : (
+                  <Seal glyph={row.c ? "后" : "盟"} tone={row.c ? "vermilion" : "ink"} size={28} />
+                )}
+                <Prose text={row.text} className="min-w-0 flex-1" />
+              </li>
+            ))}
+          </ul>
+        </Panel>
+      )}
       <Panel>
         <ScrollHeader title="Your court" meta={`${close.length} close`} />
         <ul className="divide-y divide-[color:var(--hairline)]">{close.map(personRow)}</ul>

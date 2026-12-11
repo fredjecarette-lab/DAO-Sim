@@ -19,7 +19,10 @@ export const StoryScene: React.FC<{
   onClaim: (choiceIndex?: number) => void;
   /** Close the scroll and go to the Sect's gate (when a waiting guest is what holds the scene up). */
   onGreetAtGate?: () => void;
-}> = ({ game, playerPower, story, onClaim, onGreetAtGate }) => {
+  /** The beat's court scene (a chapter climax): waiting to play before the choices, or already seen. */
+  court?: "waiting" | "seen";
+  onCourt?: () => void;
+}> = ({ game, playerPower, story, onClaim, onGreetAtGate, court, onCourt }) => {
   const { chapter, beat, progress } = story;
   // With more than one condition, each gets its own line; the bar and the count follow the first one still open.
   const conds = sceneConditions(beat, game, playerPower);
@@ -110,10 +113,21 @@ export const StoryScene: React.FC<{
         <p className="mt-2 text-[11.5px] font-semibold text-jade">Reward: {rewardLine(beat, game)}</p>
       </div>
 
-      {progress.met &&
+      {progress.met && court === "waiting" && onCourt ? (
+        <Button fx="shimmer" variant="gold" block className="mt-4" onClick={onCourt}>
+          The court assembles
+        </Button>
+      ) : progress.met &&
         (beat.choices && beat.choices.length > 0 ? (
           <div className="mt-4 space-y-2">
-            <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-vermilion">Stance</p>
+            <div className="flex items-baseline justify-between gap-2">
+              <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-vermilion">Stance</p>
+              {court === "seen" && onCourt && (
+                <button type="button" onClick={onCourt} className="pressable min-h-[32px] text-[12px] font-semibold text-gold">
+                  The court again ›
+                </button>
+              )}
+            </div>
             {beat.choices.map((ch, idx) => (
               <button
                 key={idx}

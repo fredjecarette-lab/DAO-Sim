@@ -13,6 +13,7 @@ import { openGuide } from "../../data/handbook";
 import { Portrait } from "../companions/shared";
 import { ventureFor } from "../../game/patronage";
 import { parcelLine } from "../../game/ventureReturns";
+import { useGameNav } from "../shell/navContext";
 
 const when = (t: number) => new Date(t).toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" });
 
@@ -32,6 +33,7 @@ export const MessagesTab: React.FC<{
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const byId = (id?: string) => game.companions.find((c) => c.id === id);
+  const nav = useGameNav();
   const items = game.inbox ?? [];
   const word = game.companionWord;
 
@@ -100,13 +102,15 @@ export const MessagesTab: React.FC<{
               <li key={m.id} className={cx("flex gap-2.5 py-2.5", isNew && "-mx-2 rounded-md bg-vermilion/5 px-2")}>
                 {c ? (
                   <Portrait c={c} src={c.portraitUrl} alt={c.name} className="h-11 w-11 shrink-0 rounded-full" />
+                ) : m.petitionId ? (
+                  <Seal glyph="朝" tone="vermilion" size={40} />
                 ) : (
                   <Seal glyph={d?.glyph ?? "新"} tone={d?.tone ?? "gold"} size={40} />
                 )}
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline gap-2">
                     <p className="min-w-0 flex-1 truncate text-[13px] font-bold text-ink">
-                      {c ? c.name : d?.title ?? "Something new"}
+                      {c ? c.name : m.petitionId ? "Hall of the Sovereign" : d?.title ?? "Something new"}
                       {isNew && <span className="ml-1.5 text-[11px] font-bold uppercase tracking-wide text-vermilion">New</span>}
                     </p>
                     <span className="shrink-0 text-[11px] text-ink-3">{when(m.at)}</span>
@@ -115,7 +119,9 @@ export const MessagesTab: React.FC<{
                     {m.kind === "parcel"
                       ? `${ventureFor(m.companionId ?? "")?.name ?? "A venture"}${(m.count ?? 1) > 1 ? ` · ${m.count} deliveries` : ""}`
                       : m.kind === "letter"
-                        ? "A letter from her court"
+                        ? m.petitionId
+                          ? "A grave case"
+                          : "A letter from her court"
                         : m.kind === "note"
                           ? "A note"
                           : "Newly open to you"}
@@ -138,6 +144,11 @@ export const MessagesTab: React.FC<{
                   {d?.cta?.guide && (
                     <Button variant="quiet" size="sm" className="-ml-2 mt-0.5" onClick={() => openGuide(d.cta!.guide!)}>
                       {d.cta.label} ›
+                    </Button>
+                  )}
+                  {m.petitionId && nav && (
+                    <Button variant="quiet" size="sm" className="-ml-2 mt-0.5" onClick={() => nav.jump("sect", "throne")}>
+                      To the hall ›
                     </Button>
                   )}
                   {c && onOpenCompanionPage && (

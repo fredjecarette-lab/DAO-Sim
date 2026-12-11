@@ -57,7 +57,7 @@ export function stoneSinks(state: GameState, now = Date.now()): StoneSink[] {
   });
 
   // Sect halls.
-  const builds = BUILDINGS.filter((b) => (state.buildings[b.id] ?? 0) < b.maxLevel).map((b) => getBuildingUpgradeCost(b.id, state.buildings[b.id] ?? 0));
+  const builds = BUILDINGS.filter((b) => (state.buildings[b.id] ?? 0) < b.maxLevel).map((b) => getBuildingUpgradeCost(b.id, state.buildings[b.id] ?? 0, state));
   rows.push({
     id: "buildings",
     glyph: "殿",

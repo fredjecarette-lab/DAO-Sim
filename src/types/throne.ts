@@ -17,7 +17,16 @@ export interface OfficeDef {
   /** Companion ids who suit the office best: full bonus and their own lines. Anyone else gives 60%. */
   fits: string[];
   /** What the office gives at full fit (scaled by 0.6 for someone else). */
-  effects: Partial<BuffEffects> & { tributeMult?: number };
+  effects: Partial<BuffEffects> & {
+    tributeMult?: number;
+    /** Venture parcels' Spirit Stones (0.05 = +5%). */
+    ventureMult?: number;
+    /** Renown / Dread gained from rulings (0.25 = +25%). */
+    renownMult?: number;
+    dreadMult?: number;
+    /** Share of a ruling's region Order loss prevented (0.5 = halved). */
+    orderGuard?: number;
+  };
   /** Short fact line for the office (UI, ≤ 6 words), e.g. “Tribute +10%”. */
   perk: string;
   /** The seal scene: what a best fit says on taking the seal (by companion id), and a generic line. */

@@ -27,6 +27,8 @@ interface MountainSectMapProps {
   onOpenBuilding: (buildingId: string) => void;
   /** Opens the Sect style picker (small button under the map). */
   onOpenStyle?: () => void;
+  /** The Hall of the Sovereign (restored with Chapter III): audiences waiting, and what tapping it opens. */
+  throne?: { waiting: number; onOpen: () => void } | null;
 }
 
 /**
@@ -47,6 +49,11 @@ export const MOUNTAIN_SPOTS: Record<string, { x: number; y: number }> = {
   grand_gate: { x: 500, y: 1350 },
   spirit_kitchen: { x: 814, y: 1332 },
 };
+
+/** The Hall of the Sovereign (game/throne.ts): Cloudpeak's old main hall, on the central stair. */
+export const THRONE_SPOT = { x: 500, y: 1000 };
+/** Its painting on the medallion until throne/hall is painted. */
+export const THRONE_FALLBACK_ART = "/src/assets/images/bldg_pavilion_grand_1794998418477.webp";
 
 const SHORT_LABEL: Record<string, string> = {
   grand_gate: "Gate",
@@ -288,6 +295,7 @@ const StardustHalo: React.FC = () => {
 function sameSectMap(a: MountainSectMapProps, b: MountainSectMapProps): boolean {
   if (a.sectStyle !== b.sectStyle || a.buildings !== b.buildings) return false;
   if (a.arrivedVisitorsCount !== b.arrivedVisitorsCount || a.constructingId !== b.constructingId) return false;
+  if (Boolean(a.throne) !== Boolean(b.throne) || a.throne?.waiting !== b.throne?.waiting) return false;
   const strollKey = (cs: MountainSectMapProps["companions"]) =>
     cs.filter((c) => c.recruited && !c.staysInDomain).map((c) => `${c.id}:${c.portraitUrl}`).join("|");
   if (a.companions !== b.companions && strollKey(a.companions) !== strollKey(b.companions)) return false;
@@ -307,6 +315,7 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
   constructingId,
   onOpenBuilding,
   onOpenStyle,
+  throne,
 }) => {
   const theme = PAINT_THEMES[sectStyle] ?? PAINT_THEMES.inkwash;
   const paintedSect = artFor("maps", `sect_${sectStyle}`) ?? artFor("maps", "sect");
@@ -524,6 +533,7 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
             </button>
           );
         })}
+        {throne && <ThroneMedal waiting={throne.waiting} onOpen={throne.onOpen} paperHi={theme.paperHi} paper={theme.paper} ink={theme.ink} />}
       </div>
 
       {/* Toolbar under the painting: style + hint (no zoom: the map is part of the page) */}
@@ -552,5 +562,71 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
     </div>
   );
 }, sameSectMap);
+
+/** The Hall of the Sovereign's medallion: drawn like a restored hall, with the audiences waiting as its badge. */
+const ThroneMedal: React.FC<{ waiting: number; onOpen: () => void; paperHi: string; paper: string; ink: string }> = ({ waiting, onOpen, paperHi, paper, ink }) => {
+  const art = artFor("throne", "hall", true) ?? smallArt(THRONE_FALLBACK_ART) ?? THRONE_FALLBACK_ART;
+  const medal = `calc(${MEDAL_BASE} * 1.04)`;
+  return (
+    <button
+      type="button"
+      data-hall="throne"
+      onClick={(e) => tapThen(e.currentTarget, onOpen)}
+      aria-label={`Hall of the Sovereign${waiting > 0 ? `, ${waiting} ${waiting === 1 ? "audience" : "audiences"} waiting` : ""}`}
+      className="msm-btn group absolute z-20 flex min-h-[48px] min-w-[48px] flex-col items-center rounded-[14px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--gold,#a8853a)] focus-visible:ring-offset-2"
+      style={
+        {
+          left: `${(THRONE_SPOT.x / MAP_W) * 100}%`,
+          top: `${(THRONE_SPOT.y / MAP_H) * 100}%`,
+          transform: `translate(-50%, calc(${medal} / -2))`,
+          touchAction: "manipulation",
+          WebkitTapHighlightColor: "transparent",
+          "--tw-ring-offset-color": paper,
+        } as React.CSSProperties
+      }
+    >
+      <span className="msm-medal relative block shrink-0" style={{ width: medal, height: medal }}>
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-[12%] rounded-full"
+          style={{ background: `radial-gradient(circle closest-side, ${paperHi} 62%, ${paperHi}00 100%)`, opacity: 0.95 }}
+        />
+        <span
+          aria-hidden="true"
+          className="absolute inset-0 block overflow-hidden rounded-full"
+          style={{ WebkitMaskImage: brushMask(80), maskImage: brushMask(80), WebkitMaskSize: "100% 100%", maskSize: "100% 100%" }}
+        >
+          <DaoImg src={art} alt="" draggable={false} loading="eager" className="h-full w-full object-cover" />
+        </span>
+        <MedalRing tier="grand" ink={ink} />
+        {waiting > 0 && (
+          <span
+            aria-hidden="true"
+            data-badge=""
+            className="absolute left-[-4px] top-[-1px] grid h-[19px] min-w-[19px] place-items-center rounded-full px-1 text-[10.5px] font-bold tabular-nums leading-none text-white shadow-[0_0_0_1.5px_rgba(252,251,248,0.95),0_2px_4px_rgba(10,10,14,0.35)]"
+            style={{ background: "var(--vermilion, #a8322a)" }}
+          >
+            {waiting}
+          </span>
+        )}
+      </span>
+      <span
+        className="relative -mt-[5px] flex flex-col items-center whitespace-nowrap rounded-[4px] px-[7px] pb-[3px] pt-[3px] leading-none"
+        style={{
+          background: "#15151a",
+          color: "#fcfbf8",
+          boxShadow: "0 0 0 1px var(--gold-2, #d6bc7c), inset 0 0 0 2px #15151a, inset 0 0 0 2.6px rgba(214,188,124,0.35), 0 3px 6px -2px rgba(10,10,14,0.5)",
+        }}
+      >
+        <span className="font-heading font-bold tracking-[0.02em]" style={{ fontSize: "clamp(10.5px, 3.2cqw, 12.5px)" }}>
+          Throne
+        </span>
+        <span className="mt-[2px] font-bold tabular-nums" style={{ fontSize: "clamp(9px, 2.8cqw, 10.5px)", color: "#d6bc7c" }}>
+          {waiting > 0 ? `Audience · ${waiting}` : "Court"}
+        </span>
+      </span>
+    </button>
+  );
+};
 
 export default MountainSectMap;

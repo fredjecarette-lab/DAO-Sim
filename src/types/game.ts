@@ -1435,6 +1435,8 @@ export interface GameState {
   patronage?: Record<string, number>;
   /** Court patronage: each funded venture's deliveries and trouble (game/patronage.ts). */
   ventures?: Record<string, import("./patronage").VentureState>;
+  /** The Throne Audience: office holders, the daily audience, rulings heard, region Order (game/throne.ts). */
+  throne?: import("./throne").ThroneState;
   /** Crowned Favorite Consort / Lady inside the Inner Court */
   favoriteCompanionId?: string | null;
   /** Companion IDs with unread proactive doorstep whispers/notes */

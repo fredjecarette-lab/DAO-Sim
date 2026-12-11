@@ -33,6 +33,8 @@ import { PILLS, TECHNIQUES, REALM_TARGETS } from "../src/data/gameData";
 import { EXPEDITIONS } from "../src/data/expeditions";
 import { CITIES } from "../src/data/worldData";
 import { VENTURES } from "../src/data/patronage/ventures";
+import { OFFICES } from "../src/data/throne/offices";
+import { PETITIONS as AUDIENCE_PETITIONS } from "../src/data/throne/petitions";
 import { TROUBLE_OWN_PAINTING } from "../src/data/patronage/ventureArtFocus";
 import { TROUBLE_TYPES } from "../src/types/patronage";
 import { ELEMENTS } from "../src/data/cultivation/roots";
@@ -66,6 +68,8 @@ export const FIGURE_GATHER_POSES = [
   "farming_tend",
 ];
 /** Which of each companion's ten main talks get a CG (components/FullscreenDialogueModal.tsx). */
+/** Petitioners' cut-out figures for the Throne Audience (petitioners/<figure>, docs/gemini-content/THRONE_BRIEF.md). */
+export const PETITIONER_FIGURES = ["farmer_elder", "merchant", "widow", "soldier", "monk", "scholar", "bandit", "demon_envoy", "righteous_envoy", "child"];
 export const KEY_TALKS = ["t01", "t05", "t10"];
 export const WARDROBE_STANCES = ["sovereign", "blade", "ascend", "tea", "ease"];
 
@@ -125,6 +129,12 @@ export function buildCatalogue(): Record<string, string[]> {
       ...TROUBLE_TYPES.map((t) => `trouble_${t}`),
       ...TROUBLE_OWN_PAINTING.map((id) => `trouble_${id}`),
     ],
+    // The Throne Audience (game/throne.ts, docs/gemini-content/THRONE_BRIEF.md): the hall and the appointment rite
+    // (16:9), a cut-out seal per office, a cut-out full figure per kind of petitioner, and a painting for a case.
+    throne: ["hall", "seal_rite"],
+    seals: OFFICES.map((o) => o.id),
+    petitioners: uniq([...PETITIONER_FIGURES, ...AUDIENCE_PETITIONS.map((p) => p.petitioner.figure)]),
+    audience: AUDIENCE_PETITIONS.map((p) => p.id),
     // Skilling outfits (data/skills/outfits.ts, docs/gemini-content/OUTFITS_BRIEF.md): one cut-out per piece.
     outfits: OUTFITS.flatMap((o) => OUTFIT_PIECES.map((p) => outfitArtId(o.skill, p))),
     // Collection Log keepsakes (data/collection, docs/gemini-content/TROPHIES_BRIEF.md): one cut-out per creature.

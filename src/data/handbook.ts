@@ -546,6 +546,48 @@ export const HANDBOOK: HandbookChapter[] = [
     ],
   },
   {
+    id: "throne",
+    glyph: "朝",
+    title: "The Throne",
+    summary: "Offices, the daily audience, and what your rulings change",
+    sections: [
+      {
+        heading: "The Hall of the Sovereign",
+        paras: [
+          "Cloudpeak's old main hall is restored when **Chapter III** begins: the **Throne** on the Sect map. Its sheet shows the offices and their holders, and the audience waiting.",
+        ],
+      },
+      {
+        heading: "Offices",
+        items: [
+          "**Grand Chancellor** (Chapter III): +10% Spirit Stone income, +5% stones from venture parcels.",
+          "**Minister of Justice** (Chapter III): +25% Dread from rulings, and a region loses only half the Order a ruling costs it.",
+          "**Grand Physician** (Chapter III): 15% shorter breakthrough injuries, pill toxicity fades 15% faster.",
+          "**Spymaster** (Chapter IV): some rulings exist only when the Spymaster has found something out.",
+          "**Envoy to the Sects** (Chapter IV): +25% Renown from rulings.",
+          "Who can serve: a companion living at Cloudpeak (not in their own domain), not strained, with at least one bond scene shared and **Trust 30**. One office each. Each office has its best fits (marked 宜 in the picker): they give the full effect and speak their own lines; anyone else gives **60%**. Taking the seal plays a short scene; dismissing someone costs **5 Trust**.",
+        ],
+      },
+      {
+        heading: "The daily audience",
+        items: [
+          "One audience convenes each real day (local date); up to **two** can wait, so a missed day isn't lost. Seek Fate doesn't hurry it.",
+          "A petitioner comes from a region whose hunting ground you have opened. The office holders the case concerns each speak and back a ruling (its number on their seal); the Empress, if you have a Principal Consort, has her say.",
+          "Then you rule. Rulings lean to a path like story choices (仙 Immortal, 魔 Heavenly Demon, 衡 Fated Villain); some cost Spirit Stones.",
+        ],
+      },
+      {
+        heading: "What rulings change",
+        items: [
+          "Renown, Dread, Influence and Spirit Stones, as the ruling says.",
+          "**Trust**: a holder whose ruling you chose gains 2, one you overruled loses 1; some rulings move others' Trust too.",
+          "**Region Order** (0-100, starting at 50): at **70** or more, that region's petitions pay +10% stones and its hunting grounds +10% spoils. At 30 or less it is in unrest.",
+          "Every ruling is remembered: the story, courts and epilogue may recall it later.",
+        ],
+      },
+    ],
+  },
+  {
     id: "companions",
     glyph: "緣",
     title: "Visitors and companions",

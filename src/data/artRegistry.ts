@@ -14,6 +14,8 @@
 //   cities/<cityId>.webp, domains/<realmId>.webp   cities and the ten domains (world map place sheet)
 //   (places: docs/gemini-content/PLACES_BRIEF.md; all 16:9 landscapes)
 //   ventures/<companionId>.webp, ventures/trouble_<type>.webp   court patronage (VENTURES_BRIEF.md; 16:9)
+//   throne/hall, throne/seal_rite, audience/<petitionId>   the Throne Audience (THRONE_BRIEF.md; 16:9)
+//   seals/<officeId>, petitioners/<figure>   office seals (cut-out squares) and petitioners (cut-out full figures)
 
 // Vite fills this in at build time; outside Vite (engine tests, scripts) there's simply no art.
 let FILES: Record<string, string> = {};
@@ -30,7 +32,7 @@ try {
 // Small icon copies (192 px, written by the build: vite.config.ts smallArtCopies) of the pictures lists draw tiny.
 let SMALL_FILES: Record<string, string> = {};
 try {
-  SMALL_FILES = import.meta.glob("../art/gemini/{items,gear,skills,outfits,creatures,techniques,spots,blessings,roots,trophies,keepsakes,treasures,ventures}/**/*.{webp,png,jpg}", {
+  SMALL_FILES = import.meta.glob("../art/gemini/{items,gear,skills,outfits,creatures,techniques,spots,blessings,roots,trophies,keepsakes,treasures,ventures,seals}/**/*.{webp,png,jpg}", {
     eager: true,
     query: "?small",
     import: "default",
@@ -48,7 +50,7 @@ for (const [path, url] of Object.entries(SMALL_FILES)) {
 // scene, a banner, a tile. Full-screen paintings keep the original.
 let MID_FILES: Record<string, string> = {};
 try {
-  MID_FILES = import.meta.glob("../art/gemini/{zones,figures,props,cities,domains,expeditions,invaders,ventures}/**/*.{webp,png,jpg}", {
+  MID_FILES = import.meta.glob("../art/gemini/{zones,figures,props,cities,domains,expeditions,invaders,ventures,throne,audience,petitioners}/**/*.{webp,png,jpg}", {
     eager: true,
     query: "?mid",
     import: "default",

@@ -50,6 +50,12 @@ import { answerTrouble, fundVenture, markTroubleSeen, troubleToAnnounce } from "
 import { collectParcel, stepVentures } from "./game/ventureReturns";
 import { combatLevel } from "./game/martialEngine";
 import { TroubleCard, TroubleScene } from "./components/companions/VentureScenes";
+import { ThroneHallSheet } from "./components/sect/ThroneHall";
+import { AudienceScene, SealScene } from "./components/sect/AudienceScene";
+import { appoint as appointOffice, audiencesWaiting, dismiss as dismissOffice, holdAudience, nextPetition, stepThrone } from "./game/throne";
+import { PETITIONS } from "./data/throne/petitions";
+import type { OfficeId } from "./types/throne";
+
 import { VenturesLedger } from "./components/companions/VenturesLedger";
 import { StonesSheet } from "./components/shell/StonesSheet";
 import { SamsaraModal } from "./components/SamsaraModal";
@@ -165,6 +171,9 @@ import { holdWedding, markMomentSeen, prepare, propose, takeConsort } from "./ga
 import { JOINT_SCENES, getCompanionPack } from "./data/companions";
 import { personalize } from "./game/playerName";
 
+/** Throne Audience petitions by id (the audience scene keeps its case after the ruling marks it heard). */
+const PETITIONS_BY_ID = new Map(PETITIONS.map((p) => [p.id, p]));
+
 
 /**
  * Applies the time since `prev.lastTickAt` (capped at SKILL_TUNING.offlineCapHours): stones, technique mastery, life skills,
@@ -202,6 +211,8 @@ function catchUpTimeAway(
   next = stepCultivation(next, cappedSec * 1000, now);
   // Court patronage: troubles that came and deliveries made while away (wall clock, not capped).
   next = stepVentures(next, now);
+  // The Throne: an audience convenes each local day (two can wait).
+  next = stepThrone(next, now);
   let combatSummary: string | undefined;
   if (next.activeCombat?.outcome === "ongoing" && next.activeCombat.autoBattle !== false) {
     const stepSec = (next.activeCombat.speed ?? 1) === 2 ? 0.5 : 0.95;
@@ -583,6 +594,10 @@ export default function App() {
   const [venturesOpen, setVenturesOpen] = useState(false);
   const [stonesOpen, setStonesOpen] = useState(false);
   const [troubleSceneId, setTroubleSceneId] = useState<string | null>(null);
+  // The Throne (game/throne.ts): the Hall of the Sovereign's sheet, a Seal scene, the audience being held.
+  const [throneOpen, setThroneOpen] = useState(false);
+  const [sealScene, setSealScene] = useState<{ office: OfficeId; companionId: string } | null>(null);
+  const [audienceId, setAudienceId] = useState<string | null>(null);
   const [breakthroughOpen, setBreakthroughOpen] = useState(false);
   const [minigame, setMinigame] = useState<{
     id: MinigameId;
@@ -834,7 +849,8 @@ export default function App() {
           tickNow
         );
         // Court patronage (deliveries and troubles run on the wall clock): every ten seconds is plenty.
-        return runSteward ? stepVentures(ticked, tickNow) : ticked;
+        // The Throne's daily audience runs on the local date (game/throne.ts).
+        return runSteward ? stepThrone(stepVentures(ticked, tickNow), tickNow) : ticked;
       });
     }, 1000);
     return () => window.clearInterval(id);
@@ -1095,6 +1111,10 @@ export default function App() {
         const skill = sub.startsWith("life:") ? (sub.slice(5) as IdleSkillId) : null;
         setLifeSkillOpen(skill && SKILL_DEFS[skill] ? skill : null);
       }
+    } else if (tab === "sect" && sub === "throne") {
+      // The Hall of the Sovereign: the sect map, with its sheet open.
+      setSectSubView("city");
+      setThroneOpen(true);
     } else if (tab === "sect" && sub) {
       // "gather:mining", "training:temper": a hall opened on one of its skills or tabs (skillPlaces.ts).
       const [view, inner] = sub.split(":");
@@ -3691,7 +3711,8 @@ export default function App() {
     journalOpen || menuOpen || breakthroughOpen || Boolean(minigame) || settingsOpen || samsaraOpen || creatorOpen ||
     guideOpen || Boolean(pivotalScene) || rootOpen || Boolean(activeChatId) || Boolean(activeDispatch) ||
     Boolean(lifeSkillOpen) || Boolean(skillSheet) || Boolean(gateGreetId) || Boolean(freeTalkId) ||
-    storyOpen || chronicleOpen || chapterCardIdx !== null || venturesOpen || stonesOpen || Boolean(troubleSceneId);
+    storyOpen || chronicleOpen || chapterCardIdx !== null || venturesOpen || stonesOpen || Boolean(troubleSceneId) ||
+    throneOpen || Boolean(sealScene) || Boolean(audienceId);
   // The breakthrough word pops up by itself once (after the breakthrough screen closes).
   // It no longer pops up by itself (playtest: too many pop-ups): it waits in Journal › Messages.
   const wordAuto = false;
@@ -4234,6 +4255,7 @@ export default function App() {
             onBrewPill={handleBrewPill}
             onConsumePill={handleConsumePill}
             onVisitGate={() => handleActionJump("sect", "gate")}
+            onOpenThrone={() => setThroneOpen(true)}
             onOpenCompanionPage={openCompanion}
             bountyActions={bountyActions}
             onStartGather={handleStartGather}
@@ -4525,6 +4547,35 @@ export default function App() {
           setTroubleSceneId(troubleKey);
         }}
       />
+      <ThroneHallSheet
+        open={throneOpen}
+        game={game}
+        onClose={() => setThroneOpen(false)}
+        onAudience={() => {
+          const p = nextPetition(game);
+          if (p && audiencesWaiting(game) > 0) setAudienceId(p.id);
+        }}
+        onAppoint={(office, id) => {
+          setGame((prev) => appointOffice(prev, office, id));
+          setSealScene({ office, companionId: id });
+        }}
+        onDismiss={(office) => setGame((prev) => dismissOffice(prev, office))}
+      />
+      {sealScene && game.companions.some((c) => c.id === sealScene.companionId) && (
+        <SealScene
+          c={game.companions.find((c) => c.id === sealScene.companionId)!}
+          office={sealScene.office}
+          onClose={() => setSealScene(null)}
+        />
+      )}
+      {audienceId && PETITIONS_BY_ID.get(audienceId) && (
+        <AudienceScene
+          game={game}
+          petition={PETITIONS_BY_ID.get(audienceId)!}
+          onRule={(id, i) => setGame((prev) => holdAudience(prev, id, i))}
+          onClose={() => setAudienceId(null)}
+        />
+      )}
       {troubleSceneComp && (
         <TroubleScene
           c={troubleSceneComp}

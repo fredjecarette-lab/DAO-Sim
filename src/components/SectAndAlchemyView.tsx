@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { audiencesWaiting, hallRestored } from "../game/throne";
 import { sectWalkers } from "../game/sectWalkers";
 import { SmoothCollapse } from "./ui/SmoothCollapse";
 import { LifeSkillsView, type LifeSkillsViewProps } from "./skills/LifeSkillsView";
@@ -253,6 +254,8 @@ interface SectAndAlchemyViewProps {
   onAssignBuildingMaster?: (buildingId: string, companionId: string | null, mode: "asked" | "ordered") => void;
   onRequestHallPetition?: () => void;
   onResolveHallPetition?: (decision: "asked" | "ordered" | "dismiss") => void;
+  /** The Hall of the Sovereign's sheet (game/throne.ts), shown on the map once Chapter III begins. */
+  onOpenThrone?: () => void;
   onOpenPavilion?: () => void;
   onOpenExpeditions?: (view: "raids" | "fame") => void;
   onSeekRumor?: () => void;
@@ -331,6 +334,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
   onOpenBuilding,
   onRequestHallPetition,
   onResolveHallPetition,
+  onOpenThrone,
 }) => {
   const [styleOpen, setStyleOpen] = useState(false);
   const [hallsOpen, setHallsOpen] = useState(false);
@@ -453,6 +457,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
             constructingId={buildJob?.targetId ?? null}
             onOpenBuilding={onOpenBuilding}
             onOpenStyle={() => setStyleOpen(true)}
+            throne={onOpenThrone && hallRestored(game) ? { waiting: audiencesWaiting(game), onOpen: onOpenThrone } : null}
           />
         </div>
         {arrivedVisitorsCount > 0 && (

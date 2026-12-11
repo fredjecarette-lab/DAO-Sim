@@ -8,6 +8,7 @@ import { PETITIONS } from "../data/petitions";
 import { ownedCount, removeItems, skillLevel } from "./skillsEngine";
 import { zoneUnlocked } from "./martialEngine";
 import { grantLanterns } from "./lanterns";
+import { orderBoost } from "./throneBonus";
 
 export const petitionDone = (state: GameState, id: string) => (state.petitionsDone ?? []).includes(id);
 
@@ -35,7 +36,8 @@ export function grantPetition(state: GameState, id: string): GameState | null {
   for (const d of p.deliver) next = removeItems(next, d.kind, d.key, d.qty);
   next = {
     ...next,
-    stones: next.stones + (p.reward.stones ?? 0),
+    // A region in good Order (the Throne's rulings) rewards +10%.
+    stones: next.stones + Math.round((p.reward.stones ?? 0) * (1 + orderBoost(state, p.region))),
     petitionsDone: [...(next.petitionsDone ?? []), id],
     log: [`Day ${state.day}: Granted the petition of ${p.from}: ${p.title}.`, ...next.log].slice(0, 30),
   };

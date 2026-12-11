@@ -225,7 +225,7 @@ export const PETITIONS: PetitionDef[] = [
   {
     id: "p7_lieutenant_gao",
     region: 7,
-    from: "Lieutenant Gao Ren of the trench legions",
+    from: "Lieutenant Gao Peng of the trench legions",
     title: "Fourth Time Lucky",
     ask: "I have failed my breakthrough three times, and the third time I set my tent on fire. The legion calls me Lieutenant Kindling. Foundation pills for the fourth attempt, Sovereign, and salamander skin for a cloak, just in case.",
     needs: [{ skill: "alchemy", level: 56 }, { skill: "hunting", level: 55 }],

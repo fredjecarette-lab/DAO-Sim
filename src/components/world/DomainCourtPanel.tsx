@@ -29,6 +29,8 @@ import { DreamPanel } from "../companions/DreamPanel";
 import { courtReactions } from "../../game/household";
 import { personalize } from "../../game/playerName";
 import { quoteLine } from "../../hooks/useDomainActions";
+import { COURT_ORDER_GAIN, REALM_REGION } from "../../game/realmCourts";
+import { regionOrder } from "../../game/throneBonus";
 
 export interface DomainActions {
   handleHoldCourt: (realmId: string) => void;
@@ -83,6 +85,9 @@ export const DomainCourtPanel: React.FC<{
   const resName = (k: string) => RESOURCES[k as ResourceKey]?.name ?? k;
   const pillName = (k: string) => PILLS.find((x) => x.key === k)?.name ?? k;
   const atCourt = her.staysInDomain;
+  // Her realm's Order at the Throne, once you hold audiences (game/realmCourts.ts).
+  const throneRegion = REALM_REGION[realmId];
+  const throneOrder = game.throne && throneRegion !== undefined ? regionOrder(game, throneRegion) : null;
   const pactPages = (): WeddingPage[] => [
     { title: court.pact.name, stage: "proposal", text: personalize(`${court.pact.scene}\n\n${quoteLine(court.pact.vowLine)}`) },
   ];
@@ -144,7 +149,7 @@ export const DomainCourtPanel: React.FC<{
     <div className="space-y-4">
       {/* Where things stand */}
       <Panel>
-        <ScrollHeader title={court.courtName} meta={DOMAIN_STAGE_LABEL[stage]} />
+        <ScrollHeader title={court.courtName} meta={throneOrder === null ? DOMAIN_STAGE_LABEL[stage] : `${DOMAIN_STAGE_LABEL[stage]} · Order ${throneOrder}`} />
         <p className="text-[12.5px] leading-relaxed text-ink-2">{court.courtDesc}</p>
         <ol className="mt-3 grid grid-cols-4 gap-1.5" aria-label="Your bond with this domain">
           {DOMAIN_STAGE_ORDER.map((s, i) => (
@@ -177,7 +182,7 @@ export const DomainCourtPanel: React.FC<{
       {/* Petition before the court */}
       {petition && (
         <Panel animate>
-          <ScrollHeader title={petition.title} meta="Petition" />
+          <ScrollHeader title={petition.title} meta={throneOrder === null ? "Petition" : `Petition · Order +${COURT_ORDER_GAIN}`} />
           <Prose text={petition.text} />
           <div className="mt-3 space-y-2">
             {petition.options.map((opt, i) =>

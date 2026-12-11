@@ -63,6 +63,9 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   Throne Audience art (`throne/hall`, `throne/seal_rite` 16:9 "mid"; `seals/<office>` cut-out squares, small;
   `petitioners/<figure>` cut-out full figures, "mid"; `audience/<petition id>` 16:9 for a case of its own, else the
   region's painting): `THRONE_BRIEF.md`, from `npx tsx scripts/throne-brief.ts --zip <out>`.
+  The Sons of Destiny (`invaders/<realm id>`, cut-out figures facing left, "mid" in the realm duel) and blessings still
+  missing: `INVADERS_BRIEF.md`, from `npx tsx scripts/invaders-brief.ts --zip <out>`. **Everything still missing in one zip**
+  (each brief in its own numbered folder with references, plus a master FULL_BRIEF.md): `npx tsx scripts/full-brief.ts <out.zip>`.
 
 ## Writing (text-lint enforces most of it)
 - British spelling (colour, honour, armour), curly quotes (“ ” ‘ ’), no em dashes.

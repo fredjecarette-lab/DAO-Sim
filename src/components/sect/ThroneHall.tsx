@@ -1,23 +1,29 @@
 // The Hall of the Sovereign (game/throne.ts): a pull-down sheet from the sect map or the next-step slip. The throne's
 // painting, the day's audience, and the office seals with their holders; tapping a seal opens the appointment
-// picker (another sheet), best fits first. The Seal scene and the audience itself are full-screen scenes
-// (sect/AudienceScene.tsx).
+// picker (another sheet), best fits first (women first where tied); realm maidens whose realm is won sit at court
+// too. The Seal scene and the audience itself are full-screen scenes (sect/AudienceScene.tsx).
 import React, { useState } from "react";
 import type { GameState } from "../../types/game";
 import type { OfficeId } from "../../types/throne";
 import { OFFICES, officeDef } from "../../data/throne/offices";
 import { artFor } from "../../data/artRegistry";
 import { THRONE_RULES, audiencesWaiting, candidates, empressOf, getThrone, hallRestored, holderOf, isFit, nextPetition, officeOpen, throneFacts } from "../../game/throne";
-import { pressureShown } from "../../game/throneBonus";
+import { pressureShown, regionOrder } from "../../game/throneBonus";
+import { realmCourtsAtThrone } from "../../game/realmCourts";
+import { shortName } from "../../data/domains";
 import { roman } from "../story/storyShared";
 import { ArtSeal, Button, ProgressBar, Seal, Sheet, cx } from "../ui";
 import { DaoImg } from "../DaoImg";
 import { Portrait } from "../companions/shared";
 import { THRONE_FALLBACK_ART } from "./MountainSectMap";
 
-/** The throne painting drawn inside a page ("mid"): with an Empress, her seat at the throne's left; or the stand-in. */
+/** The throne painting drawn inside a page ("mid"): with an Empress, her seat at the throne's left; with three or more
+ *  realm courts allied, their sovereigns along the ministers' rows; or the stand-in. */
 export const throneHallArt = (game?: GameState) =>
-  (game && empressOf(game) ? artFor("throne", "hall_empress", "mid") : undefined) ?? artFor("throne", "hall", "mid") ?? THRONE_FALLBACK_ART;
+  (game && empressOf(game) ? artFor("throne", "hall_empress", "mid") : undefined) ??
+  (game && realmCourtsAtThrone(game, 0).length >= 3 ? artFor("throne", "hall_realms", "mid") : undefined) ??
+  artFor("throne", "hall", "mid") ??
+  THRONE_FALLBACK_ART;
 
 const personal = (name: string) => name.split(" ").slice(-2).join(" ");
 
@@ -26,9 +32,11 @@ export const ThroneHallSheet: React.FC<{
   game: GameState;
   onClose: () => void;
   onAudience: () => void;
+  /** Travel to a realm maiden's own court. */
+  onGoToCourt?: (realmId: string) => void;
   onAppoint: (office: OfficeId, companionId: string) => void;
   onDismiss: (office: OfficeId) => void;
-}> = ({ open, game, onClose, onAudience, onAppoint, onDismiss }) => {
+}> = ({ open, game, onClose, onAudience, onGoToCourt, onAppoint, onDismiss }) => {
   const [picking, setPicking] = useState<OfficeId | null>(null);
   const restored = hallRestored(game);
   const waiting = restored ? audiencesWaiting(game) : 0;
@@ -37,6 +45,7 @@ export const ThroneHallSheet: React.FC<{
   const next = restored ? nextPetition(game) : null;
   const noCase = banked > 0 && !next;
   const pressure = pressureShown(game);
+  const courts = realmCourtsAtThrone(game, Date.now());
   return (
     <>
       <Sheet open={open} onClose={onClose} title="Hall of the Sovereign" leading={<Seal glyph="朝" tone="gold" size={34} />} subtitle={facts || undefined}>
@@ -99,6 +108,38 @@ export const ThroneHallSheet: React.FC<{
               })}
             </ul>
           </div>
+          {courts.length > 0 && (
+            <div>
+              <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.1em] text-ink-3">Realm courts</p>
+              <ul className="grid grid-cols-4 gap-2">
+                {courts.map((r) => {
+                  const her = game.companions.find((c) => c.id === r.companionId);
+                  if (!her) return null;
+                  const order = r.region !== undefined ? regionOrder(game, r.region) : null;
+                  return (
+                    <li key={r.realmId} className="min-w-0">
+                      <button
+                        type="button"
+                        disabled={!onGoToCourt}
+                        onClick={() => onGoToCourt?.(r.realmId)}
+                        aria-label={`${r.courtName}${r.waiting === "case" ? ", a case waits" : r.waiting === "court" ? ", court ready" : ""}`}
+                        className="pressable flex w-full flex-col items-center gap-1"
+                      >
+                        <span className="relative">
+                          <Portrait c={her} round className={cx("h-11 w-11", r.waiting ? "ring-2 ring-gold" : "ring-1 ring-[color:var(--thread)]")} />
+                          {r.waiting && (
+                            <span className={cx("absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full ring-2 ring-paper", r.waiting === "case" ? "bg-vermilion" : "bg-gold")} />
+                          )}
+                        </span>
+                        <span className="w-full truncate text-center text-[11px] font-semibold leading-tight text-ink-2">{personal(shortName(her.name))}</span>
+                        {order !== null && <span className="text-[10.5px] tabular-nums leading-none text-ink-3">Order {order}</span>}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
         </div>
       </Sheet>
       <AppointSheet
@@ -152,7 +193,7 @@ const AppointSheet: React.FC<{
             </div>
           )}
           {list.length === 0 ? (
-            <p className="text-[12.5px] text-ink-3">Nobody at Cloudpeak yet</p>
+            <p className="text-[12.5px] text-ink-3">Nobody at court yet</p>
           ) : (
             <ul className="divide-y divide-[color:var(--hairline)]">
               {list.map(({ c, fit, block, holds }) => {

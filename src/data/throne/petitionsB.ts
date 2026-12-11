@@ -23,6 +23,7 @@ export const PETITIONS_B: AudiencePetition[] = [
       hanfeng: { line: "*He sniffs the ash, then his gourd, as if comparing.* “Commander, in the guard we drank worse to stay warm, and it never kept a man afloat either. Let them have their lamps. Take the cup before somebody tests it in deep water.”", leans: 0 },
       shenlian: { line: "*She dabs a fingertip in the ash and tastes it.* “Lotus husk, furnace soot and a pinch of chalk to make it sparkle. That came out of a bathhouse stove, child, not a temple. Bless the lamps if you must. Give me the cup.”", leans: 0 },
       sutang: { line: "*She sets down a teacup that is not hers.* “The ash is sold by the sack at the Gorge springs, Sect Master. Not by monks. By a family who sniff at fisherfolk.” *Sweetly.* “I asked.”", leans: 3 },
+      chilian: { line: "*She sniffs the ash and laughs.* “Bathhouse soot. The Wen springs on the eastern shelf, unless I am getting old.” *Lazily.* “The Wens have sold steam to fools for a century, boy. Let your shadows follow the sacks. I should like to know who taught them to sell it in my name, and now in yours.”", leans: 3 },
     },
     empress: {
       pure: "“They are frightened of the water. Take away the ash, not the lamps, or we teach them that comfort is a crime.”",
@@ -93,6 +94,8 @@ export const PETITIONS_B: AudiencePetition[] = [
       luchen: { line: "*He has stood very straight since the envoy came in.* “Big Brother {surname}, Envoy Lan judged my first sword trial under Azure Peak’s banner. He was fair to me.” *He swallows.* “He isn’t wrong to ask. Let them keep their face.”", leans: 1 },
       guwen: { line: "*He sets a Charter pill and a Cloudpeak pill side by side on his palm.* “I sat on the Charter’s examiners before I left the Sanctuary, Sovereign. Theirs is a third filler. I signed off on the filler. I would rather not sign off on it again.”", leans: 0 },
       zhaolinyu: { line: "*Her abacus is already moving.* “Five Charter elders, Sovereign, and three of them borrowed against their stalls last winter. From my family’s house, as it happens. Shall I tell you what a charter costs?”", leans: 2 },
+      linyue: { line: "*She holds a Cloudpeak pill up to the light, very carefully.* “The marsh children have coughed through three winters because a Charter pill costs a week’s wages, Senior Brother…” *Her voice steadies.* “Sell them at cost, from our own stalls, with one of us beside every stall. I’ll go first. I’m sorry. I mean, please let me go first.”", leans: 0 },
+      chilian: { line: "*She does not sit up; she rarely does for envoys.* “Three hundred years that Charter has bled my marsh, boy, and paid my court a courtesy tithe to look away.” *Steam curls lazily.* “Undersell them, stall by stall, until the last one folds its awning. I will lend you the bathhouses to celebrate in.”", leans: 3 },
     },
     empress: {
       pure: "“Medicine should not cost a fisherman his boat. Whatever we decide, decide it for the marsh folk, not for the Alliance and not for us.”",
@@ -100,6 +103,7 @@ export const PETITIONS_B: AudiencePetition[] = [
       wicked: "“Three hundred years of overcharging the poor, and they call it safety. I would enjoy watching their stalls close.”",
       brides: {
         qingxue: "*She does not look at the envoy.* “Instructor Lan taught me that a sword drawn for profit is a butcher’s knife. I wonder whether he still teaches it.”",
+        chilian: "“That Charter has squatted on my marsh markets for three hundred years. Whatever you rule, boy, rule it loudly. I want the stallholders to hear it in my steam.”",
       },
     },
     rulings: [
@@ -160,6 +164,8 @@ export const PETITIONS_B: AudiencePetition[] = [
       xiewuyou: { line: "*The fan opens slowly.* “My lord, the Classic of Rites holds that what lies beneath the earth belongs to Heaven.” *A smile.* “And who, these days, speaks for Heaven in the Cold-Iron Caverns? Claim it, and let them take it up with the Classic.”", leans: 3 },
       hanfeng: { line: "*He turns Pan’s hand over and looks at the knuckles.* “Commander, I’ve seen hands like these dig out men a rich man had already written off. He had a charter too. Give it to the diggers.”", leans: 0 },
       liuqing: { line: "*She does not look up from her nails.* “Third Young Master Qian owes two gambling houses and a poet, patron. He would sell his father’s left boot for a quiet week. A share in a gallery is nothing.”", leans: 2 },
+      fengzhi: { line: "*She taps her jade seal against her lips.* “Master Qian’s charter bears Our seal, Sect Master: eight galleries, eight stones on the board.” *A cool glance at Foreman Pan.* “The ninth is an empty point, and empty points go to whoever plays them well. Split the seam. Qian digs, the men who found it take a third, and Cloudpeak weighs every cart. It is decreed… fair enough to hold.”", leans: 1 },
+      yemo: { line: "*She is bored, so it is ‘we’.* “A hole in the ground, a charter that forgot it, and two parties who both dug.” *She studies a nail.* “When the Abyss finds a seam on nobody’s map, we take it, villain, and argue afterwards with whoever is left. Claim it. Nobody here will be sorry for long.”", leans: 3 },
     },
     empress: {
       pure: "“They went into the dark for their own and came out with a fortune. It would be a strange law that gave the fortune to the man who stayed at home.”",
@@ -167,6 +173,7 @@ export const PETITIONS_B: AudiencePetition[] = [
       wicked: "“Nobody’s map. How tempting. If no one owns it, I see no reason anyone else should.”",
       brides: {
         waner: "*She props her chin on one hand, delighted.* “A rich man and a poor man quarrelling over glitter in the dark. Whichever you choose, my saint, choose it slowly. I want to watch Qian’s face.”",
+        fengzhi: "“Master Qian has never once read a charter to the end. Rule it, my lord, and We will see that every guild in the Metropolis reads your ruling to the end.”",
       },
     },
     rulings: [
@@ -227,6 +234,9 @@ export const PETITIONS_B: AudiencePetition[] = [
       baizhan: { line: "*He looks at the sergeant’s fingers a long time.* “My brother starved at the Iron Gate, Sovereign. Paid in promises.” *A pause.* “Pay them. Feed them. Send them back proud.”", leans: 2 },
       guwen: { line: "*He has unwrapped the sergeant’s hand without asking.* “Frostbite to the second joint, Sovereign. I can save the fingers if he stays a month. I cannot save them on the road north in chains.”", leans: 0 },
       hanfeng: { line: "*He uncorks the gourd and hands it to the sergeant first.* “Commander, I got thrown off a post once, twenty years back. Nobody fed me either. Took me ten years to stop hating the whole guard.” *He takes the gourd back.* “Keep them.”", leans: 0 },
+      lengshuang: { line: "*The hall grows colder by a breath.* “The silk was bought for a wedding We never agreed to, and Our soldiers paid for it with their fingers.” *Her voice does not rise.* “Frostveil hangs deserters. Frostveil also pays its guard, and We failed that law first. Send them home under Cloudpeak’s word, Sect Master. We will meet them at the pass Ourselves. No rope. That is all.”", leans: 1 },
+      linyue: { line: "*She has knelt beside the sergeant and is warming his hands between hers before anyone tells her to.* “His fingers can still be saved, Senior Brother… some of them. Not on a march.” *Firmer.* “Let them stay. Pay Grandmother Ulan, and let them guard the roads where we can change their bandages.”", leans: 0 },
+      qingxue: { line: "*Formal, precise.* “Sect Master {surname}. Point one: they did not desert a battle; they left a wedding that never paid them. Point two: Frostveil will hang them only if no one stands between. Point three: send them home under Cloudpeak’s word.” *A pause.* “Our word should be worth forty men’s lives. Let us find out.”", leans: 1 },
     },
     empress: {
       pure: "“They left because they were hungry, not because they were cowards. Feed them first. Judge them after, if anyone still wants to.”",
@@ -235,6 +245,7 @@ export const PETITIONS_B: AudiencePetition[] = [
       brides: {
         qingxue: "*Quietly.* “Azure Peak once sealed a well over a child to keep its records tidy. I will not have Cloudpeak hang hungry men for the same reason.”",
         sutang: "*She is counting yaks on her fingers.* “Forty men, one herd, two weeks. Whatever you decide, Sect Master, decide it before Grandmother Ulan runs out of patience. She has a very big ladle.”",
+        lengshuang: "“They are Our soldiers, unpaid because of Our wedding silk. Whatever you rule, my lord, We will pay Grandmother Ulan for every yak Ourselves.”",
       },
     },
     rulings: [
@@ -294,6 +305,8 @@ export const PETITIONS_B: AudiencePetition[] = [
       luchen: { line: "*He has gone red to the ears.* “Big Brother {surname}, a duel of honour against a man who can’t lift a sword isn’t honour! If somebody has to stand on that ice, let it be one of us.”", leans: 2 },
       duguxue: { line: "*She tests her edge on a thumbnail.* “A lord who bets his house, loses, and wants blood instead. I like him already. Send me.” *A pause.* “I will not kill him much.”", leans: 2 },
       xiewuyou: { line: "*He fans himself, though the hall is cold.* “My lord, I confess I placed a small wager on that duel myself. On you, through Wei, as it happens.” *Mildly.* “I would be honoured to buy out my fellow creditors.”", leans: 3 },
+      lengshuang: { line: "*A silence long enough to frost the windows.* “That duel was fought over Us, Sect Master, and no lord asked Our leave to bet on it.” *She looks at Wei Jinbao, and he forgets to sweat.* “It was a lie Heaven wrote, and nothing staked on a lie stands. Return every stake. Let the lords keep their estates, and their shame. That is all.”", leans: 0 },
+      waner: { line: "*She is sitting up very straight, which is a bad sign.* “A duel of honour on the ice, my saint, and the man called out has never held a sword~ No, better.” *A slow smile.* “Stand for him. Let Lord Tuoba draw on Cloudpeak in front of all Frostveil. Some plays only need one scene.”", leans: 2 },
     },
     empress: {
       pure: "“No one should lose a house or a life over a duel Heaven staged. Give back the stakes, and let the lake be only a lake.”",
@@ -301,6 +314,7 @@ export const PETITIONS_B: AudiencePetition[] = [
       wicked: "“A lord who wants to duel a bookkeeper should meet someone who is not one. I will watch from the shore.”",
       brides: {
         waner: "*She laughs behind her sleeve.* “You were the long odds, my saint. I bet on you too. Not with Wei. With Su Qingxue.” *Sweetly.* “She still owes me.”",
+        lengshuang: "“We were the prize in that duel, though no lord wrote Our name in his book. Rule as you like, my lord. Only do not rule that We were ever his to lose.”",
       },
     },
     rulings: [
@@ -360,6 +374,9 @@ export const PETITIONS_B: AudiencePetition[] = [
       xiewuyou: { line: "*He folds the fan.* “My lord, half the banners on the Wastes are farm boys with borrowed spears. Empty granaries are how wars recruit.” *Lightly.* “Bread is cheaper than persuasion. Feed the villages for nothing.”", leans: 0 },
       guwen: { line: "*He crumbles a millet head between his fingers.* “Smut on the lower stalks already, Sovereign. Bring this in and half of it is food, half a winter of bellyaches. Clean grain is safer, and faster.”", leans: 1 },
       hanfeng: { line: "*He takes the sheaf from the widow very gently.* “Recruiters came through my village too, Commander, when I was fifteen. Nobody ever made them pay for it.” *He hands it to you.* “I’d like to see it once.”", leans: 3 },
+      fengling: { line: "*She laughs, and it is not a pleasant laugh.* “The war-god’s recruiters. They came through my mother’s baggage train too, Sovereign, every spring, and took every boy who could carry a pot.” *A fist comes down on the arm of her chair.* “Catch them. Put sickles in their soft hands and a banner-sergeant behind each one, and let them reap till the frost. We’ll see how they like a harvest.”", leans: 3 },
+      yaoling: { line: "“Mm-hm.” *She runs a sheaf through her fingers and murmurs to it.* “Smut on the lower stalks, but the heads are still listening.” *To you, bright:* “Send our disciples, Sunlight, and ask nothing for it. I’ll go too and sort the sick stalks from the good. Millet only ever wants to be eaten.”", leans: 0 },
+      zhaolinyu: { line: "*Click.* “Noted. Hired hands at harvest rates, perhaps four hundred stones, and a third of the crop in a Cloudpeak granary.” *Click.* “Let’s call it the widows’ insurance. Next spring, when the legions come begging for grain, we sell it back to them at our price.”", leans: 2 },
     },
     empress: {
       pure: "“There is no clever answer to hunger. Send hands, send bread, and send them today.”",
@@ -367,6 +384,7 @@ export const PETITIONS_B: AudiencePetition[] = [
       wicked: "“The recruiters took the sons and left the millet. Let them learn which is heavier.”",
       brides: {
         linyue: "*She takes the widow’s hands in hers.* “My brother and I went hungry the winter before the Fairy found us. Nobody came.” *To you, softly.* “Somebody should come, Sect Master.”",
+        fengling: "“Recruiters took the boys of my mother’s baggage train every spring. Reap that millet however you like, Sovereign, but let the widows see somebody made the recruiters sweat.”",
       },
     },
     rulings: [
@@ -425,6 +443,8 @@ export const PETITIONS_B: AudiencePetition[] = [
       yanluo: { line: "*He is counting under his breath, and stops.* “Sect Master, I kept the Abyss ledger two hundred years. Every hostage who ran had been written down the week before, in someone else’s hand.” *He resumes counting.* “Return him in irons. Then find the hand.”", leans: 1 },
       baizhan: { line: "*He says it to the floor.* “Boy’s fourteen. Somebody signed him away before he could read the paper.” *A long breath.* “Send him home, Sovereign.”", leans: 0 },
       qingcheng: { line: "*She sets a single silver coin on the arm of her chair.* “Found in the gravedigger’s hut, Sect Master. Upper Realm mint. The Cardinal pays in these.” *Pleasantly.* “The boy did not run. He was bought.”", leans: 3 },
+      fengling: { line: "*She grins, all teeth.* “I sent that captain, Sovereign, and I knew you’d have the boy before he knew it himself.” *She leans forward.* “Twelve sons for twelve banners. I keep them because I can’t trust their fathers. If Cloudpeak keeps them, I don’t have to trust anybody. Take all twelve. Teach them letters. Feed them better than I do.”", leans: 2 },
+      shenyi: { line: "*She rises without meaning to.* “This one was given away before she could read the paper, as he was.” *Her voice is very steady.* “Send him home, Sect Master, and ask the War-Queen to end the custom. A child should not be the seal on someone else’s treaty.”", leans: 0 },
     },
     empress: {
       pure: "“He is fourteen. Whatever bargain his father made, the boy never signed it. Send him home.”",
@@ -433,6 +453,7 @@ export const PETITIONS_B: AudiencePetition[] = [
       brides: {
         chilian: "*She winds a lock of red hair around one finger.* “Feng Ling sends a mercenary to ask nicely. How unlike her.” *To you.* “She is testing whether you bite. Bite a little.”",
         sutang: "*Quietly, from behind the tea tray.* “Old Shen has been hiding that boy in an open grave so the patrols won’t look, Sect Master. He takes him soup every night. Please don’t let it have been for nothing.”",
+        fengling: "“My custom, my captain, my runaway.” *A belly laugh.* “Rule it, Sovereign, and I’ll keep to it. Only don’t rule that I was wrong to keep my banners honest.”",
       },
     },
     rulings: [

@@ -1,0 +1,126 @@
+// One zip for Gemini with every picture the game still lacks: runs each brief script and packs the briefs and their
+// references into numbered folders under a master FULL_BRIEF.md.
+//   npx tsx scripts/full-brief.ts <out.zip>
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+
+const ROOT = path.resolve(import.meta.dirname, "..");
+const ART = path.join(ROOT, "src/art/gemini");
+const DOCS = path.join(ROOT, "docs/gemini-content");
+const out = path.resolve(process.argv[2] ?? "full_gemini_brief.zip");
+const stage = fs.mkdtempSync(path.join(path.dirname(out), "fullbrief-"));
+
+const tsx = (script: string, ...args: string[]) =>
+  execFileSync("npx", ["tsx", path.join("scripts", script), ...args], { cwd: ROOT, encoding: "utf8" }).trim().split("\n").filter(Boolean);
+const unzipTo = (zip: string, dir: string) => {
+  fs.mkdirSync(dir, { recursive: true });
+  execFileSync("unzip", ["-qo", zip, "-d", dir]);
+  fs.rmSync(zip, { force: true });
+  for (const f of execFileSync("find", [dir, "-name", ".gitkeep"], { encoding: "utf8" }).split("\n").filter(Boolean)) fs.rmSync(f);
+};
+const copy = (from: string, to: string) => {
+  if (!fs.existsSync(from)) return false;
+  fs.mkdirSync(path.dirname(to), { recursive: true });
+  fs.copyFileSync(from, to);
+  return true;
+};
+const idsIn = (md: string, cat: string) => [...new Set([...md.matchAll(new RegExp("`" + cat + "/([a-z0-9_]+)", "g"))].map((m) => m[1]))];
+const count = (lines: string[]) => Number(lines.join(" ").match(/(\d+) (pictures|invaders)/)?.[1] ?? 0);
+
+type Part = { dir: string; title: string; brief: string; n: number; note: string };
+const parts: Part[] = [];
+
+// 1. The Throne Audience (its script packs the office holders' portraits and a hall reference).
+{
+  const zip = path.join(stage, "throne.zip");
+  const log = tsx("throne-brief.ts", "--zip", zip);
+  unzipTo(zip, path.join(stage, "01_throne"));
+  const n = Number(log.join(" ").match(/(\d+) (missing|pictures|still)/)?.[1] ?? 0) || idsIn(fs.readFileSync(path.join(DOCS, "THRONE_BRIEF.md"), "utf8"), "(?:throne|seals|petitioners|audience)").length;
+  parts.push({ dir: "01_throne", title: "The Throne Audience", brief: "THRONE_BRIEF.md", n, note: "the hall, the eight office seals, petitioners, grave cases" });
+}
+// 2. The Sons of Destiny + a blessing.
+{
+  const zip = path.join(stage, "inv.zip");
+  const log = tsx("invaders-brief.ts", "--zip", zip);
+  unzipTo(zip, path.join(stage, "02_sons_of_destiny"));
+  const m = log.join(" ").match(/(\d+) invaders, (\d+) blessings/);
+  parts.push({ dir: "02_sons_of_destiny", title: "The Sons of Destiny", brief: "INVADERS_BRIEF.md", n: Number(m?.[1] ?? 0) + Number(m?.[2] ?? 0), note: "the ten realm bosses the player duels, and one Shrine blessing" });
+}
+// 3. Treasure trail treasures (style: a few finished item icons).
+{
+  const n = count(tsx("treasures-brief.ts"));
+  const dir = path.join(stage, "03_treasures");
+  copy(path.join(DOCS, "TREASURES_BRIEF.md"), path.join(dir, "TREASURES_BRIEF.md"));
+  const items = fs.readdirSync(path.join(ART, "items")).filter((f) => f.endsWith(".webp")).slice(0, 4);
+  for (const f of items) copy(path.join(ART, "items", f), path.join(dir, "references", f));
+  parts.push({ dir: "03_treasures", title: "Treasure trail treasures", brief: "TREASURES_BRIEF.md", n, note: "the old wanderer's treasures in the Collection Log" });
+}
+// 4. Keepsakes made together (references: each companion's cut-out figure).
+{
+  const n = count(tsx("keepsakes-brief.ts"));
+  const dir = path.join(stage, "04_keepsakes");
+  const md = fs.readFileSync(path.join(DOCS, "KEEPSAKES_BRIEF.md"), "utf8");
+  copy(path.join(DOCS, "KEEPSAKES_BRIEF.md"), path.join(dir, "KEEPSAKES_BRIEF.md"));
+  for (const id of idsIn(md, "keepsakes"))
+    for (const e of ["webp", "png"]) if (copy(path.join(ART, "figures/companions", `${id}.${e}`), path.join(dir, "references/figures/companions", `${id}.${e}`))) break;
+  parts.push({ dir: "04_keepsakes", title: "Keepsakes", brief: "KEEPSAKES_BRIEF.md", n, note: "what the player and each companion made together" });
+}
+// 5. Trophies (references: the painting of the creature each comes from).
+{
+  const n = count(tsx("trophies-brief.ts"));
+  const dir = path.join(stage, "05_trophies");
+  const md = fs.readFileSync(path.join(DOCS, "TROPHIES_BRIEF.md"), "utf8");
+  copy(path.join(DOCS, "TROPHIES_BRIEF.md"), path.join(dir, "TROPHIES_BRIEF.md"));
+  for (const id of idsIn(md, "trophies"))
+    for (const e of ["webp", "png"]) if (copy(path.join(ART, "creatures", `${id}.${e}`), path.join(dir, "references/creatures", `${id}.${e}`))) break;
+  parts.push({ dir: "05_trophies", title: "Trophies", brief: "TROPHIES_BRIEF.md", n, note: "a keepsake from each creature, for the Collection Log" });
+}
+// 6. Item icons still missing (talismans).
+{
+  const zip = path.join(stage, "items.zip");
+  const log = tsx("items-brief.ts", "--zip", zip);
+  unzipTo(zip, path.join(stage, "06_items"));
+  parts.push({ dir: "06_items", title: "Item icons", brief: "ITEMS_BRIEF.md", n: Number(log.join(" ").match(/(\d+) icons/)?.[1] ?? 0), note: "the last talisman icons" });
+}
+
+const total = parts.reduce((s, p) => s + p.n, 0);
+const readme = [
+  `# Sovereign of the Fated Dao: the full art brief (${total} pictures)`,
+  "",
+  "Hello Gemini! This zip holds every picture the game still needs, in six parts. Each part has its own brief (the",
+  "`.md` file in its folder) with the exact ids, sizes and style, and a `references/` folder with pictures already in",
+  "the game to match. Please read each part's brief before painting it.",
+  "",
+  "| Part | Folder | Brief | Pictures | What |",
+  "|---|---|---|---|---|",
+  ...parts.map((p, i) => `| ${i + 1} | \`${p.dir}/\` | \`${p.brief}\` | ${p.n} | ${p.title}: ${p.note} |`),
+  "",
+  "## Order",
+  "Please paint the parts in this order (the first ones are seen most). Send each part, or a few at a time, as its",
+  "own zip as soon as it is ready; no need to wait for the whole set.",
+  "",
+  "## What to send back",
+  "One folder per kind, exactly as each brief's “What to deliver” says, for example:",
+  "```",
+  "throne/hall.webp",
+  "seals/chancellor.webp",
+  "petitioners/<figure>.webp",
+  "audience/<case id>.webp",
+  "invaders/<realm id>.webp",
+  "blessings/<id>.webp",
+  "treasures/<id>.webp",
+  "keepsakes/<id>.webp",
+  "trophies/<id>.webp",
+  "items/<id>.webp",
+  "```",
+  "Names must match the ids exactly (the game finds each picture by its file name). WebP or PNG, full quality; cut-outs",
+  "with a transparent background where the brief says so.",
+  "",
+].join("\n");
+fs.writeFileSync(path.join(stage, "FULL_BRIEF.md"), readme);
+fs.rmSync(out, { force: true });
+execFileSync("zip", ["-qr", out, "."], { cwd: stage });
+fs.rmSync(stage, { recursive: true, force: true });
+console.log(parts.map((p) => `${p.dir}: ${p.n}`).join("\n"));
+console.log(`total ${total} → ${out} (${(fs.statSync(out).size / 1e6).toFixed(1)} MB)`);

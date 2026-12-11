@@ -21,6 +21,8 @@ export const PETITIONS_A: AudiencePetition[] = [
       hanfeng: { line: "*He looks the old toad up and down.* “I’ve seen men called monsters because someone wanted their post. Two hundred years tending steam, and the boy needed a villain for his song. Heh. Give him a roof, Sect Master, and a bell on the door.”", leans: 0 },
       shenlian: { line: "“Peach-blossom qi in the wound, child. It sours the blood of anything the boy decides is ugly.” *She sniffs.* “I can draw it out. I’d like to keep a little, for study.”", leans: 3 },
       xiewuyou: { line: "*His fan opens a finger’s width.* “The Annals of Ash say the hunted hare knows every burrow. He knows the Gorge’s vents and its mistress’s moods, my lord. Shelter is cheap; gratitude is dear. Let us buy the dear thing cheaply.”", leans: 2 },
+      waner: { line: "*She leans forward, delighted.* “A hero chases his monster across a river, and the monster lands in our lap~ Send him home with a part to play, my saint. Every vent in the Gorge, whispering to us, and the boy never learns why his luck keeps running out.”", leans: 2 },
+      chilian: { line: "*Steam curls off her sleeve.* “Old Gama is mine, boy. He kept my springs warm before your sect had a roof.” *A lazy smile.* “Keep him at your gate until I send for him, which I will, in my own time. If the peach-blossom child wants him, he can come to my steam and ask, and we will see who looks away first.”", leans: 1 },
     },
     empress: {
       pure: "“He came to us bleeding and asked only not to die. That is the smallest thing anyone can ask of a throne.”",
@@ -86,6 +88,8 @@ export const PETITIONS_A: AudiencePetition[] = [
       shenlian: { line: "“I have an elixir that would burn the chill out of a whole hamlet in a night, child.” *She smiles too sweetly.* “It is the reason they expelled me. It also works.”", leans: 3 },
       guwen: { line: "“Hm. Fog-chill spreads by breath and by bedding.” *His hand drifts towards a wrist that is not there.* “A quarantine without medicine is only a slower burial. Send pills, Brother, and send them today.”", leans: 1 },
       hanfeng: { line: "“A full belly holds the line, Sect Master, and so does a guarded log. Shut the road, put two of ours on the ford, and feed whoever waits on the wrong side.”", leans: 0 },
+      linyue: { line: "*She is already counting doses on her fingers.* “Two hundred… I can brew forty a night, Senior Brother, if someone keeps the fire for me.” *Firmer.* “Fog-chill sounds like a kettle in the chest. Please send the pills down today. Logs don’t cure anybody.”", leans: 1 },
+      yunxi: { line: "“That road ends at my lowest terrace, Sect Master, and the pilgrims coughing on it are the same ones who leave lamps at my shrines.” *Her voice cools by a single degree.* “Close it, and Azure Mist will remember who shut the door on its sick. Send the medicine, and it will remember that too, for a great deal longer.”", leans: 1 },
     },
     empress: {
       pure: "“There are children on that road. Send the pills first and count the cost after.”",
@@ -154,6 +158,8 @@ export const PETITIONS_A: AudiencePetition[] = [
       hanfeng: { line: "“Fifteen. Heh. At fifteen I’d have rowed a tiger across for a copper.” *He rubs his jaw.* “A season on the gate wall, Sect Master. Let him see what he nearly let in.”", leans: 1 },
       yanluo: { line: "*He turns a page of his ledger.* “A boy paid in a seal he cannot read, by a client who meant him to drown on the way home. The guilty party is above the clouds. I do not hang the oar for the hand.”", leans: 0 },
       huaqian: { line: "*From behind a pillar.* “He rowed well.” *A pause.* “Asked nothing. Spare him.”", leans: 0 },
+      chilian: { line: "*She stretches.* “Every boatman on my marsh tells me who he rows, boy. Ah Shui simply forgot to mention the woman with the seal.” *Steam curls from her cup.* “Keep the seal. Let him row for anyone who pays, and tell you who. One more mouth on my marsh reporting to Cloudpeak is only good manners.”", leans: 2 },
+      lengshuang: { line: "*A long silence, used deliberately.* “In Frostveil, a boy who opens a gate to a knife stands on the wall until he knows what a knife looks like.” *She does not look at the grandmother.* “A season. Then home, his name clean. We do not hang children for the hands that used them. That is all.”", leans: 1 },
     },
     empress: {
       pure: "“He was a child holding an oar. Heaven used him. We need not use him too.”",
@@ -161,6 +167,7 @@ export const PETITIONS_A: AudiencePetition[] = [
       wicked: "“Whoever rowed death to the Sovereign’s window rows it back for us, or never rows again.”",
       brides: {
         sutang: "“Ah Shui! He sells crayfish on the causeway, Sect Master, and between you and me he overcharges, but he’d never hurt anyone. Two cups of tea says he cried the whole way back.”",
+        chilian: "“Ah Shui? The crayfish boy. He has rowed my bath guests across the marsh since he was nine, boy, and cheated every one of them honestly. Send him home to his grandmother before I have to come and fetch him.”",
       },
     },
     rulings: [
@@ -219,6 +226,9 @@ export const PETITIONS_A: AudiencePetition[] = [
       yanluo: { line: "*He does not look up from his ledger.* “I have the names of eleven of them. Two of the names are in red ink.”", leans: 3 },
       hanfeng: { line: "*He uncorks his gourd.* “I was a guard who got thrown out, Sect Master. Some of these lads were guards who got thrown out first. Give them a wall to stand on.”", leans: 2 },
       xiewuyou: { line: "“A bandit pardoned is grateful for a season, my lord. A bandit employed is grateful for as long as the wages last. Pay them, and keep the wages small enough to need.”", leans: 2 },
+      lengshuang: { line: "“Thirty blades, laid down because a friend asked them to.” *Her gaze is very cold, and not unkind.* “A pardon given freely is forgotten by spring. A pardon earned with an axe is kept for life. A year on the old road, Sect Master. Then their names are clean, and We would call them citizens.”", leans: 1 },
+      waner: { line: "*She claps once, softly.* “Thirty reformed bandits in their best stolen robes~ My saint, you can’t waste a chorus like that on a tea house. Swear them in as road wardens and let them owe you. Bandits in your colours make the most devoted audience there is.”", leans: 2 },
+      yunxi: { line: "“The old road through the thickets runs to my gate, Sect Master, and no one has walked it safely in ten years.” *She sets her cup down, unhurried.* “Let them clear it. A year of axes will teach them more than a pardon, and at the end of it Little Yue may visit me without an escort.”", leans: 1 },
     },
     empress: {
       pure: "“If we turn away a man for asking to be better, we teach the valley not to ask.”",
@@ -226,6 +236,7 @@ export const PETITIONS_A: AudiencePetition[] = [
       wicked: "“Pardon them, by all means. Then let them wonder, every night, whether you meant it.”",
       brides: {
         qingxue: "“Sect Master {surname}, one of them robbed Azure Peak’s tribute cart when I was twelve. I remember his face. I also remember that he let the cart-boy keep his shoes.”",
+        yunxi: "“The old road to my gate, cleared at last? I would forgive a great many bandits for that, my lord. Thirty seems a modest number.”",
       },
     },
     rulings: [
@@ -285,6 +296,8 @@ export const PETITIONS_A: AudiencePetition[] = [
       zhaolinyu: { line: "*An abacus bead clicks.* “Noted. Four months, two hundred men, deep-gallery rates. Let’s call it two thousand stones, and the Fang quarry is worth six. Pay them, Sect Master, and buy the mountain with the change.”", leans: 1 },
       xiewuyou: { line: "“The Fang boy believes you forgave him, my lord. The miners believe he still owes them. Let everyone keep believing. A debt that points elsewhere costs us nothing.”", leans: 2 },
       baizhan: { line: "*A nod first.* “Brother. I’ve walked caravans past quarry towns that went unpaid. Road’s long. They remember who fed them on it.”", leans: 0 },
+      fengzhi: { line: "*She taps her jade seal against her lips.* “The Fang debts. Heaven wrote that boy to rescue Us at a lantern festival, Sect Master. We have waited eight years to see him rescue anyone.” *A cool smile.* “Lend him the coin, and let him count it out to Foreman Pan in Our market square, stone by stone, before the whole Metropolis. It is decreed… that he will enjoy it.”", leans: 2 },
+      qingcheng: { line: "*She opens her red ledger at a page already marked.* “Two hundred picks outside the walls make a poor bargaining position, Sect Master, for the men holding the picks.” *Pleasantly.* “Pay them in full, and take the quarry as collateral. Every guild in the Metropolis will learn that Cloudpeak pays its debts and keeps the receipts.”", leans: 1 },
     },
     empress: {
       pure: "“Men who dig in the dark for four months should not have to walk this far to be paid.”",
@@ -292,6 +305,7 @@ export const PETITIONS_A: AudiencePetition[] = [
       wicked: "“He brought two hundred picks to a negotiation. I like him. Pay him in fear, then hire him.”",
       brides: {
         waner: "“Oh, my saint. You bought a boy’s debts and inherited his miners. Every villain’s second act~ Pay them. I want the Metropolis to wonder why.”",
+        fengzhi: "“The Fang debts were Our city’s shame, my lord, and now they are your purse. Settle them where the whole Metropolis can watch. We have waited eight years to see that boy pay for anything.”",
       },
     },
     rulings: [
@@ -352,6 +366,8 @@ export const PETITIONS_A: AudiencePetition[] = [
       qingcheng: { line: "*She turns the jade seal over once.* “The cloud crest is Azure Peak’s. This one is the Tribunal’s, from the very ledger series I walked out with. The boy has two employers, Sect Master, and the arithmetic of neither. Let me teach him.”", leans: 3 },
       luchen: { line: "*He flushes.* “Big Brother {surname}, Azure Peak tried to buy me the same way! They pick the ones with nothing. Send him home. Let them see we don’t butcher boys.”", leans: 0 },
       baizhan: { line: "“Brother. A caravan that catches a thief and lets him walk gets robbed twice.” *A nod.* “Keep him. Work him. Watch him.”", leans: 1 },
+      qingxue: { line: "*Formal, clipped.* “Sect Master {surname}. Point one: that crest is Azure Peak’s, and I know the elder who signs such notes. Point two: the boy was chosen because he had nothing, as I was. Point three: send him home with his notes and a courteous letter.” *Colder.* “Let Azure Peak read its own handwriting, returned.”", leans: 0 },
+      shenyi: { line: "“This one knows the second seal.” *She does not touch it.* “The Tribunal gives them to boys it means to forget. If he goes home, he goes to a cell.” *Earnestly.* “Keep him at the bellows a year, under guard and under your protection, Sect Master. Let him learn a trade nobody can take from him.”", leans: 1 },
     },
     empress: {
       pure: "“He is someone’s apprentice and someone’s son. Send him back better than he came.”",
@@ -419,6 +435,9 @@ export const PETITIONS_A: AudiencePetition[] = [
       guwen: { line: "“Hm. I treated half these families for cauldron-ache: dizziness, bleeding gums, dreams of bronze.” *Dry as old paper.* “Hunters are cured by venison. Farmers are cured by soil. Give them the stream, Brother.”", leans: 0 },
       xiewuyou: { line: "“The Annals of Ash say a refugee given land becomes a farmer, my lord, and a refugee given a lease becomes a subject. We are short of subjects.”", leans: 2 },
       baizhan: { line: "*A nod first.* “Brother. Hunters and farmers have shared streams since there were streams. Draw a line and they’ll fight over it a week, then marry across it.”", leans: 1 },
+      xuanji: { line: "*She pours before she answers, and her hand is not quite steady.* “Those were the Sanctuary’s terraces, young man, and my springs watered them for two hundred years.” *A long sip.* “Give them the stream and pay the hunters for it. The cauldron’s poison will wash out of the soil in three springs, if I tend it, and then any family that wishes may go home.” *Quietly.* “Mm. We’ll see how many do.”", leans: 0 },
+      yaoling: { line: "“Mm-hm.” *She takes a pinch of the grey dust and sniffs it sadly.* “Silver-leaf ginseng. My cousins, in a way.” *Brighter.* “When I was a sprout, hunters and herb-folk shared every stream in this valley. Divide it, Sunlight! The farmers plant one bank, the hunters keep their paths, and I’ll tell the bamboo to behave.”", leans: 1 },
+      zhaolinyu: { line: "*Click.* “Noted. Sixty families, no land, and a stream nobody can agree on.” *Click.* “Let’s call it a lease: tenants on the Mystic Herb Terrace, rent paid in herbs, and a clause that lets them buy the ground in ten years. A farmer with a deed is grateful. A farmer working towards one is punctual.”", leans: 2 },
     },
     empress: {
       pure: "“Heaven’s gift ate their fields. The least the rest of us can do is give them new ones.”",
@@ -426,6 +445,7 @@ export const PETITIONS_A: AudiencePetition[] = [
       wicked: "“Their sect let a pot eat them. Let the Sanctuary learn what that costs.”",
       brides: {
         linyue: "“Senior Brother... I came down a hill once with nothing, and someone gave me a gate to stand behind. Please give them a stream.”",
+        xuanji: "“Those terraces drank from my springs for two hundred years, my lord. Settle the families kindly, and I will wash the soil clean for them. Mm. Then we’ll see.”",
       },
     },
     rulings: [
@@ -485,6 +505,8 @@ export const PETITIONS_A: AudiencePetition[] = [
       hanfeng: { line: "*He looks at the baby for a long moment.* “I’ve watched houses fight over a dead man’s purse while his widow went hungry, Sect Master. Give the boy his father’s spring, and let the old woman visit.”", leans: 0 },
       liuqing: { line: "*A soft hum.* “A spring, a son and a box of pearls, patron. Shall we say the Tang house would pay rather a lot to keep two of the three?”", leans: 2 },
       luchen: { line: "“Big Brother {surname}, Master always said you judge a house by how it treats its widows! The Tang house has told us everything already!”", leans: 0 },
+      chilian: { line: "*She laughs, low, and the steam over her cup curls.* “The Tang house? Its matriarch has pinched her daughters-in-law since before your grandfather was weaned, boy.” *She holds out a hand, palm up.* “Send it to me. My court will hear it before the new moon, and old Madam Tang will learn how it feels to be judged by a woman who outranks her.”", leans: 1 },
+      lengshuang: { line: "“A mother keeps her son.” *Flatly, as if reading out a law.* “The spring is his inheritance, and the pearls were her mother’s labour.” *A silence.* “We have known uncles who thought a dead man’s child was theirs to raise. Give the boy his spring, and leave him in his mother’s arms. That is all.”", leans: 0 },
     },
     empress: {
       pure: "“No one takes a child from his mother in this hall. Begin from there.”",

@@ -62,6 +62,7 @@ export const TierScene: React.FC<{ c: Companion; game: GameState; tier: number; 
       stage="proposal"
       art={ventureArt(c.id) ?? c.portraitUrl}
       artStyle={ventureArt(c.id) ? ventureArtStyle(c.id, tier + 1) : undefined}
+      wide={!!ventureArt(c.id)}
       glyph={grand ? "慶" : "業"}
       title={grand ? "Grand opening" : t.title}
       onClose={onClose}
@@ -116,6 +117,7 @@ export const TroubleScene: React.FC<{
       stage="proposal"
       art={troubleArt(c.id) ?? c.portraitUrl}
       artStyle={troubleArt(c.id) ? { objectPosition: ventureArtPosition(troubleArtId(c.id) ?? c.id) } : undefined}
+      wide={!!troubleArt(c.id)}
       glyph="禍"
       title={tr.title}
       onClose={onClose}

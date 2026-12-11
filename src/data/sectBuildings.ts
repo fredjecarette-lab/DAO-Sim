@@ -1,4 +1,5 @@
 import { pickFresh, remember } from "../game/freshPick";
+import { throneWorksMult } from "../game/throneBonus";
 // Sect buildings (Phase 4): upgrade costs (stones + materials + time), what each level
 // unlocks, and the Library / Training Grounds activities. Tune numbers freely.
 
@@ -189,10 +190,11 @@ const UPGRADE_MATERIALS: Record<string, MatLine[]> = {
   spirit_kitchen: [{ res: WOOD, base: 3 }, { res: ["copper_ore", "cold_iron", "starsteel", "heaven_jade"], base: 2 }],
 };
 
-export function getBuildingUpgradeCost(buildingId: string, currentLevel: number): ItemCost {
+/** What the next level costs; with `state`, the Master of Works' discount on the stones (game/throneBonus.ts). */
+export function getBuildingUpgradeCost(buildingId: string, currentLevel: number, state?: Pick<GameState, "throne" | "companions">): ItemCost {
   const def = BUILDINGS.find((b) => b.id === buildingId);
   if (!def) return {};
-  const stones = Math.round(def.baseCostStones * Math.pow(def.costMult, currentLevel));
+  const stones = Math.round(def.baseCostStones * Math.pow(def.costMult, currentLevel) * (state ? throneWorksMult(state) : 1));
   const target = currentLevel + 1;
   // Constructing (Lv.1) costs only stones so a new sect can get started.
   if (target <= 1) return { stones };

@@ -137,9 +137,38 @@ import { VENTURES } from "../src/data/patronage/ventures";
 import { collectLifeBonuses } from "../src/data/skills/bonuses";
 import { OFFICES } from "../src/data/throne/offices";
 import { PETITIONS as AUDIENCES } from "../src/data/throne/petitions";
-import { appoint, audiencesWaiting, candidates, courtVoices, dismiss, empressSay, holdAudience, nextPetition, officeOpen, rulingResult, rulingsShown, sealLine, serveBlock, stepThrone, THRONE_RULES } from "../src/game/throne";
-import { regionOrder, throneTributeMult } from "../src/game/throneBonus";
-import type { AudiencePetition } from "../src/types/throne";
+import {
+  answerVeto,
+  appoint,
+  audiencesWaiting,
+  candidates,
+  courtVoices,
+  deferToEmpress,
+  dismiss,
+  empressLean,
+  empressSay,
+  holdAudience,
+  markClimaxSeen,
+  nextPetition,
+  officeOpen,
+  petitionAvailable,
+  petitionCase,
+  resolveClimax,
+  rulingFacts,
+  rulingResult,
+  rulingsShown,
+  sealLine,
+  serveBlock,
+  stepThrone,
+  storyChoicePressure,
+  THRONE_RULES,
+  vetoDue,
+} from "../src/game/throne";
+import { getPressure, peakPressure, regionOrder, throneCampaignBonus, throneTributeMult, withPressure } from "../src/game/throneBonus";
+import { getBuildingUpgradeCost } from "../src/data/sectBuildings";
+import { CLIMAXES } from "../src/data/throne/climaxes";
+import { cabinetEpilogue } from "../src/data/throne/cabinetEpilogue";
+import type { AudiencePetition, ClimaxScene } from "../src/types/throne";
 
 import { REGION_SPECIALTIES } from "../src/data/regionSpecialties";
 import { gatheringInRegion } from "../src/data/regions";
@@ -3298,7 +3327,7 @@ const trustOf = (s: GameState, id: string) => s.companions.find((c) => c.id === 
 
 test("throne: offices fit real companions, each with a seal line", () => {
   const ids = new Set(fresh().companions.map((c) => c.id));
-  assert.equal(OFFICES.length, 5);
+  assert.equal(OFFICES.length, 8);
   for (const o of OFFICES) {
     assert.ok(o.sealLines.generic && o.perk && o.seal.length === 1, o.id);
     for (const f of o.fits) {
@@ -3454,10 +3483,246 @@ test("throne: an old save loads with an empty court; a bad one is made safe", ()
   const loaded = normalizeState(old);
   assert.deepEqual(loaded.throne, { offices: {}, banked: 0, heard: [], rulings: {} });
   const bad = normalizeState({ ...old, throne: { offices: { chancellor: 5, envoy: "luchen", marshal: "x" }, banked: 9, heard: "no", rulings: { a: 1, b: "x" }, order: [120, -4, "x"] } });
-  assert.deepEqual(bad.throne, { offices: { envoy: "luchen" }, banked: 2, heard: [], rulings: { a: 1 }, order: [100, 0, 50] });
+  assert.deepEqual(bad.throne, { offices: { envoy: "luchen", marshal: "x" }, banked: 2, heard: [], rulings: { a: 1 }, order: [100, 0, 50] });
   const s = atChapter(serving(fresh(), "luchen"), 4);
   const kept = normalizeState(JSON.parse(JSON.stringify(appoint(s, "envoy", "luchen"))));
   assert.equal(kept.throne?.offices.envoy, "luchen");
+});
+
+
+// ── Throne phases 2-3: the full cabinet, the Alliance, grave and unrest cases, the Empress, climaxes ──
+/** Two more cases: a grave Alliance one and an unrest one (the real ones are written separately). */
+const POLITICS: AudiencePetition[] = [
+  {
+    id: "t_warrant",
+    title: "Warrant",
+    region: 5,
+    minChapter: 4,
+    alliance: 30,
+    grave: true,
+    petitioner: { name: "Envoy Lan", figure: "righteous_envoy" },
+    text: "A warrant.",
+    offices: ["envoy"],
+    voices: { envoy: { line: "Envoy.", leans: 1 } },
+    overrides: {},
+    rulings: [
+      { label: "Refuse", path: "demon", outcome: "Refused.", pressure: 12 },
+      { label: "Trial", path: "right", outcome: "Tried.", pressure: -8 },
+      { label: "Receipts", path: "villain", outcome: "Published.", pressure: -4 },
+      { label: "Hand over", outcome: "Given.", pressure: -15 },
+    ],
+  },
+  {
+    id: "t_conclave",
+    title: "Conclave",
+    region: 0,
+    minChapter: 9,
+    alliance: 90,
+    grave: true,
+    petitioner: { name: "Envoy Lan", figure: "righteous_envoy" },
+    text: "The Conclave.",
+    offices: [],
+    voices: {},
+    overrides: {},
+    rulings: [{ label: "Answer", outcome: "Answered." }],
+  },
+  {
+    id: "t_unrest",
+    title: "Riot in {region}",
+    region: 0,
+    minChapter: 3,
+    unrest: true,
+    petitioner: { name: "Headman of {region}", figure: "farmer_elder" },
+    text: "The granaries of {region} burn.",
+    offices: [],
+    voices: {},
+    overrides: {},
+    rulings: [
+      { label: "Feed {region}", path: "right", outcome: "Fed.", order: 20 },
+      { label: "Hang the ringleaders", path: "demon", outcome: "Hanged.", order: 10, dread: 3 },
+    ],
+  },
+];
+const withOrder = (s: GameState, zi: number, n: number): GameState => {
+  const order = Array.from({ length: ZONES.length }, (_, i) => (i === zi ? n : regionOrder(s, i)));
+  return { ...s, throne: { ...(s.throne ?? { offices: {}, banked: 0, heard: [], rulings: {} }), order } };
+};
+const wedTo = (s: GameState, id: string): GameState => ({
+  ...serving(s, id),
+  household: { consorts: [], principalId: id },
+  companions: serving(s, id).companions.map((c) => (c.id === id ? { ...c, affection: 60 } : c)),
+});
+const affOf = (s: GameState, id: string) => s.companions.find((c) => c.id === id)!.affection;
+
+test("throne: the Marshal, the Master of Works and the Astrologer give their bonuses", () => {
+  const s0 = atChapter(serving(fresh(), "tieshan", "yanming", "moqing", "luchen"), 6);
+  assert.ok(officeOpen(s0, "marshal") && officeOpen(s0, "works") && !officeOpen(s0, "astrologer"));
+  assert.ok(officeOpen(atChapter(s0, 9), "astrologer"));
+  assert.equal(throneCampaignBonus(s0), 0);
+  assert.ok(Math.abs(throneCampaignBonus(appoint(s0, "marshal", "tieshan")) - 0.08) < 1e-9);
+  assert.ok(Math.abs(throneCampaignBonus(appoint(s0, "marshal", "luchen")) - 0.048) < 1e-9, "60% for someone else");
+  const works = appoint(s0, "works", "yanming");
+  const base = getBuildingUpgradeCost("spirit_vein", 4).stones ?? 0;
+  assert.equal(getBuildingUpgradeCost("spirit_vein", 4, works).stones, Math.round(base * 0.92));
+  assert.equal(getBuildingUpgradeCost("spirit_vein", 4, s0).stones, base, "no Master of Works: full price");
+  const sky = appoint(atChapter(s0, 9), "astrologer", "moqing");
+  assert.ok(Math.abs(collectLifeBonuses(sky).breakBonus - collectLifeBonuses(atChapter(s0, 9)).breakBonus - 3) < 1e-9);
+  for (const id of ["marshal", "works", "astrologer"] as const) assert.ok(OFFICES.find((o) => o.id === id)!.perk);
+});
+
+test("throne: Alliance pressure moves with rulings, demonic stances and the Envoy", () => {
+  let s = stepThrone(atChapter(serving(fresh(), "luchen", "xiewuyou"), 4), new Date(2027, 0, 1, 12).getTime());
+  const p = TEST_CASES[0];
+  assert.equal(rulingResult(s, p, 1).pressure, THRONE_RULES.demonRulingPressure, "a demon ruling without its own pressure: +2");
+  assert.equal(rulingResult(s, p, 0).pressure, 0);
+  assert.equal(rulingResult(s, POLITICS[0], 0).pressure, 12, "its own pressure wins");
+  const ruled = holdAudience(s, p.id, 1, TEST_CASES);
+  assert.equal(getPressure(ruled), 2);
+  assert.ok(rulingFacts(s, p, rulingResult(s, p, 1)).includes("Alliance +2"));
+  assert.equal(storyChoicePressure(s, "demon")?.pressure, 3);
+  assert.equal(storyChoicePressure(s, "right"), s.throne);
+  // The Envoy eases it by one each new audience day (60% from someone else); never below 0.
+  s = { ...s, throne: withPressure(s.throne!, 10) };
+  const day2 = new Date(2027, 0, 2, 12).getTime();
+  assert.equal(getPressure(stepThrone(appoint(s, "envoy", "luchen"), day2)), 9);
+  assert.ok(Math.abs(getPressure(stepThrone(appoint(s, "envoy", "xiewuyou"), day2)) - 9.4) < 1e-9);
+  assert.equal(getPressure(stepThrone(s, day2)), 10, "no Envoy");
+  assert.equal(withPressure(s.throne!, -50).pressure, 0);
+  assert.equal(withPressure(s.throne!, 500).pressure, 100);
+});
+
+test("throne: Alliance cases come by the peak pressure, from any region; the Conclave waits for Chapter IX", () => {
+  const s = atChapter(fresh(), 4);
+  assert.ok(!petitionAvailable(s, POLITICS[0]), "no pressure yet");
+  const hot = { ...s, throne: withPressure(s.throne!, 30) };
+  assert.ok(petitionAvailable(hot, POLITICS[0]), "region 5 isn't open, but Alliance cases ignore regions");
+  const eased = { ...hot, throne: withPressure(hot.throne!, -20) };
+  assert.equal(getPressure(eased), 10);
+  assert.equal(peakPressure(eased), 30);
+  assert.ok(petitionAvailable(eased, POLITICS[0]), "easing the pressure keeps the case");
+  const boiling = { ...s, throne: withPressure(s.throne!, 95) };
+  assert.ok(!petitionAvailable(boiling, POLITICS[1]), "the Conclave waits for Chapter IX");
+  assert.ok(petitionAvailable(atChapter(boiling, 9), POLITICS[1]));
+});
+
+test("throne: a grave case jumps the queue and sends one letter", () => {
+  const now = new Date(2027, 0, 3, 12).getTime();
+  let s = atChapter(fresh(), 4);
+  s = { ...s, inbox: [], throne: withPressure(s.throne!, 40) };
+  const pool = [...TEST_CASES, ...POLITICS];
+  assert.equal(nextPetition(s, pool)?.id, "t_warrant", "grave before the earlier chapter's case");
+  s = stepThrone(s, now, pool);
+  const letters = (s.inbox ?? []).filter((m) => m.petitionId === "t_warrant");
+  assert.equal(letters.length, 1);
+  assert.equal(letters[0].kind, "letter");
+  assert.ok(letters[0].text && !letters[0].text.includes("{"));
+  s = stepThrone(stepThrone(s, now + 1000, pool), now + 86400e3, pool);
+  assert.equal((s.inbox ?? []).filter((m) => m.petitionId === "t_warrant").length, 1, "once per case");
+  assert.deepEqual(s.throne?.letters, ["t_warrant"]);
+});
+
+test("throne: an unrest case comes for a region in unrest, named in its texts, and moves that Order", () => {
+  const s0 = stepThrone(atChapter(fresh(), 3), Date.now());
+  const p = POLITICS[2];
+  assert.ok(!petitionAvailable(s0, p), "no region in unrest");
+  const s = withOrder(s0, 0, 20);
+  assert.ok(petitionAvailable(s, p));
+  const c = petitionCase(s, p);
+  assert.equal(c.region, 0);
+  assert.equal(c.title, `Riot in ${ZONES[0].name}`);
+  assert.ok(c.rulings[0].label.includes(ZONES[0].name) && !JSON.stringify(c).includes("{region}"));
+  const after = holdAudience(s, p.id, 0, POLITICS);
+  assert.equal(regionOrder(after, 0), 40);
+  assert.equal(after.throne?.unrestFor?.t_unrest, 0);
+  assert.equal(petitionCase(after, p).region, 0, "still set where it was heard");
+});
+
+test("throne: the Empress decides by her nature when left to", () => {
+  const s = stepThrone(atChapter(fresh(), 4), Date.now());
+  const p = TEST_CASES[0];
+  assert.equal(empressLean(s, p), null, "no Empress");
+  assert.equal(empressLean(wedTo(s, "qingxue"), p), 0, "pure: the Immortal ruling");
+  assert.equal(empressLean(wedTo(s, "chilian"), p), 1, "wicked: the Heavenly Demon's");
+  assert.equal(empressLean({ ...wedTo(s, "fengzhi"), stones: 5000 }, p), 2, "grey: no Fated Villain ruling, so the plain one");
+  assert.equal(empressLean({ ...wedTo(s, "fengzhi"), stones: 0 }, p), 0, "can't pay: the next she would give");
+  const wed = wedTo(s, "chilian");
+  const after = deferToEmpress(wed, p.id, TEST_CASES);
+  assert.equal(after.throne?.rulings.t_first, 1);
+  assert.equal(affOf(after, "chilian"), 60 + THRONE_RULES.deferAffection);
+  assert.deepEqual(after.throne?.deferred, ["t_first"]);
+  assert.equal(deferToEmpress(s, p.id, TEST_CASES), s, "no Empress, nothing happens");
+});
+
+test("throne: the Empress stays a grave ruling once a chapter", () => {
+  let s = atChapter(fresh(), 4);
+  s = stepThrone(wedTo({ ...s, throne: withPressure(s.throne!, 40) }, "qingxue"), new Date(2027, 0, 4, 12).getTime());
+  s = { ...s, throne: { ...s.throne!, banked: 2 } };
+  const p = POLITICS[0];
+  assert.equal(empressLean(s, p), 1);
+  assert.ok(vetoDue(s, p, 0) && !vetoDue(s, p, 1), "only against her lean");
+  assert.ok(!vetoDue(s, TEST_CASES[0], 1), "only on a grave case");
+  const ruled = answerVeto(s, p.id, 0, false, POLITICS);
+  assert.equal(ruled.throne?.rulings.t_warrant, 0);
+  assert.equal(affOf(ruled, "qingxue"), 60 + THRONE_RULES.vetoAffection);
+  assert.equal(ruled.throne?.vetoChapter, 4);
+  const other = { ...p, id: "t_warrant2" };
+  assert.ok(!vetoDue(ruled, other, 0), "once a chapter");
+  assert.ok(vetoDue(atChapter(ruled, 5), other, 0), "again next chapter");
+  const yielded = answerVeto(s, p.id, 0, true, POLITICS);
+  assert.equal(yielded.throne?.rulings.t_warrant, 1, "her ruling");
+  assert.equal(trustOf(yielded, "qingxue"), 50 + THRONE_RULES.yieldTrust);
+  assert.deepEqual(yielded.throne?.deferred, ["t_warrant"]);
+});
+
+test("throne: climax pages resolve their speakers at play time, with fallbacks", () => {
+  const scene: ClimaxScene = {
+    beatId: "t_beat",
+    pages: [
+      { speaker: "narrator", text: "Dawn." },
+      { speaker: "qingmo", text: "Qing Mo by name.", fallback: "A chronicler speaks." },
+      { speaker: "astrologer", text: "The Astrologer.", fallback: "The stars are read." },
+      { speaker: "marshal", text: "The Marshal." },
+      { speaker: "empress", text: "The Empress.", fallback: "The second seat is empty." },
+    ],
+  };
+  const empty = atChapter(fresh(), 10);
+  const bare = resolveClimax({ ...empty, companions: empty.companions.map((c) => (c.id === "qingmo" ? { ...c, recruited: false } : c)) }, scene);
+  assert.deepEqual(bare.map((l) => [l.c?.id, l.text]), [[undefined, "Dawn."], [undefined, "A chronicler speaks."], [undefined, "The stars are read."], [undefined, "The second seat is empty."]], "no Marshal, no fallback: skipped");
+  let s = appoint(appoint(serving(empty, "qingmo", "tieshan"), "astrologer", "qingmo"), "marshal", "tieshan");
+  s = wedTo(s, "chilian");
+  const full = resolveClimax(s, scene);
+  assert.equal(full.length, 4, "Qing Mo by name and as Astrologer: one page");
+  assert.equal(full[1].c?.id, "qingmo");
+  assert.equal(full[1].role, "Court Astrologer");
+  assert.ok(full[1].text.includes("Qing Mo by name.") && full[1].text.includes("The Astrologer."));
+  assert.equal(full[2].c?.id, "tieshan");
+  assert.deepEqual([full[3].c?.id, full[3].role], ["chilian", "Empress"]);
+  assert.ok(markClimaxSeen(s, "t_beat").throne?.climaxSeen?.includes("t_beat"));
+  // The written climaxes: real beats, every speaking page with a narration to fall back on.
+  for (const c of CLIMAXES) {
+    assert.ok(MAIN_STORY_CHAPTERS.some((ch) => ch.beats.some((b) => b.id === c.beatId)), `climax for unknown beat ${c.beatId}`);
+    for (const pg of c.pages) assert.ok(pg.speaker === "narrator" || pg.fallback, `${c.beatId}: ${pg.speaker} has no fallback`);
+    assert.ok(resolveClimax(empty, c).length > 0);
+  }
+});
+
+test("throne: the epilogue names the cabinet", () => {
+  let s = appoint(atChapter(serving(fresh(), "xiewuyou"), 4), "chancellor", "xiewuyou");
+  s = { ...s, throne: { ...s.throne!, heard: ["x"], pressure: 70 } };
+  const rows = cabinetEpilogue(s);
+  assert.ok(rows.some((r) => r.office === "chancellor" && r.text.includes(s.companions.find((c) => c.id === "xiewuyou")!.name)));
+  assert.ok(rows.every((r) => !r.text.includes("{")));
+  assert.equal(cabinetEpilogue(atChapter(fresh(), 4)).length, 0, "an unused throne says nothing");
+});
+
+test("throne: a phase-1 save loads and keeps the new fields", () => {
+  const old = JSON.parse(JSON.stringify(defaultState()));
+  old.throne = { offices: { chancellor: "xiewuyou" }, day: "2027-01-01", banked: 1, heard: ["aud_toad"], rulings: { aud_toad: 2 }, order: [55] };
+  const loaded = normalizeState(old);
+  assert.deepEqual(loaded.throne, old.throne);
+  assert.equal(getPressure(loaded), 0);
+  const later = { ...old.throne, pressure: 34.4, pressurePeak: 50, vetoChapter: 9, deferred: ["a"], letters: ["b"], climaxSeen: ["ch10_b5"], unrestFor: { u: 3 } };
+  assert.deepEqual(normalizeState({ ...old, throne: later }).throne, later);
 });
 
 // ----------------------------------------------------------------------------- report

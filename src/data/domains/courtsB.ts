@@ -525,6 +525,14 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
             demon: 1,
             req: { minAffection: 65 },
           },
+          {
+            label: "Write to the two captains' sons studying at Cloudpeak, and let the boys divide the shields",
+            outcome: `Two sureties at Cloudpeak, fourteen and fifteen, send back a division so fair and so pompously argued that both captains are too embarrassed to object. Feng Ling reads it out in the mess tent, voice and all. “Your school is ruining my banners,” she says. “Send me more of it.”`,
+            affection: 3,
+            trust: 4,
+            awe: 2,
+            req: { flag: "aud_b_surety_twelve" },
+          },
         ],
       },
       {

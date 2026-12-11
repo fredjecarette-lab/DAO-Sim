@@ -43,7 +43,7 @@ export function useSectActions(
       const lvl = prev.buildings[buildingId] ?? 0;
       if (lvl >= def.maxLevel) return prev;
       const assignedMaster = prev.buildingMasters?.[buildingId];
-      const cost = getBuildingUpgradeCost(buildingId, lvl);
+      const cost = getBuildingUpgradeCost(buildingId, lvl, prev);
       if (!canPay(prev, cost)) return prev;
       sound.meditate();
       const nextLvl = lvl + 1;

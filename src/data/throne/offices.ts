@@ -1,4 +1,4 @@
-// The Throne Audience's offices (phase 1): who suits each seal, what it gives, and what a holder says on taking it.
+// The Throne Audience's eight offices: who suits each seal, what it gives, and what a holder says on taking it.
 // Fits are companion ids; a fitting holder gives the full effect, anyone else 60% (game/throneBonus.ts).
 import type { OfficeDef, OfficeId } from "../../types/throne";
 
@@ -88,8 +88,8 @@ export const OFFICES: OfficeDef[] = [
     seal: "使",
     minChapter: 4,
     fits: ["luchen", "baizhan", "qingxue"],
-    effects: { renownMult: 0.25 },
-    perk: "Renown +25%",
+    effects: { renownMult: 0.25, pressurePerDay: -1 },
+    perk: "Renown +25% · Alliance −1/day",
     sealLines: {
       luchen:
         "“Big Brother {surname}!” *He takes the seal in both hands, eyes shining.* “Master always said a sword that speaks for many must be kept clean. I'll carry Cloudpeak's word to every sect, and I won't bend it once!”",
@@ -99,6 +99,63 @@ export const OFFICES: OfficeDef[] = [
         "*She accepts the seal with a precise, formal bow.* “Sect Master {surname}. First, I will speak for Cloudpeak truthfully. Second, I will not flatter Azure Peak. Third…” *She hesitates.* “Third, thank you. That is all.”",
       generic:
         "*They take the seal and bow to the four directions, as envoys do.* “The Envoy's seal. Cloudpeak's word will be heard in every sect hall, and heard with respect.”",
+    },
+  },
+  {
+    id: "marshal",
+    name: "Marshal of Hosts",
+    seal: "帥",
+    minChapter: 6,
+    fits: ["yanfeiyan", "lingxiao", "tieshan", "qinshuang"],
+    effects: { campaignMult: 0.08 },
+    perk: "Campaign power +8%",
+    sealLines: {
+      yanfeiyan:
+        "*He takes the seal in a fist that has held too many rosters.* “How many?” *He answers himself.* “All of them, now. Noted, carry on.” *Then, lower.* “Has the host eaten, my lord? Good. Then I'll take it.”",
+      lingxiao:
+        "*He receives the seal on both palms and bows to the exact depth the old manuals prescribe.* “The Marshal's seal. The hosts will be kept in good order, Sect Master, and I will report daily.” *A pause.* “Briefly. I know you dislike long reports.”",
+      tieshan:
+        "*He turns the seal over once, the way he checks a shield for cracks.* “Hm. Heavy.” *He tucks it away.* “I'll stand in front, Sect Master. That's most of the job. And somebody has to see the men are fed.”",
+      qinshuang:
+        "“The Marshal's seal? Mine?” *She snatches it and holds it up like a trophy.* “That's one! Every host in the realm, and I'm counting.” *Then, red to the ears.* “…Thank you. That doesn't count as going soft.”",
+      generic:
+        "*They take the seal and grip it like a banner pole.* “The Marshal's seal. When Cloudpeak marches, it will march in step, Sovereign, and come home in step.”",
+    },
+  },
+  {
+    id: "works",
+    name: "Master of Works",
+    seal: "工",
+    minChapter: 6,
+    fits: ["yanming", "xiuyin", "tieshan"],
+    effects: { worksDiscount: 0.08 },
+    perk: "Hall upgrades −8%",
+    sealLines: {
+      yanming:
+        "*She hefts the seal and laughs from the belly.* “Lighter than my hammer, Sovereign. Don't think that means I'll go easy on your halls.” *She raps a pillar with her knuckles.* “Hear that? Badly tempered. Leave it with me.”",
+      xiuyin:
+        "*She holds the seal level on her palm, as if measuring it.* “Every hall is an array, Sect Master, if the beams are laid at the right intervals. Lovely… efficient, I mean.” *A small bow.* “Not one stone wasted. …mm.”",
+      tieshan:
+        "*He looks at the seal, then up at the cracked eaves.* “Walls I know. Mostly from the outside, climbing.” *Deadpan.* “I'll make ours hard to climb, Sect Master.”",
+      generic:
+        "*They take the seal with dusty, careful hands.* “The Master of Works. Every beam and every stair at Cloudpeak is mine to mend now, and none of them will fall on you.”",
+    },
+  },
+  {
+    id: "astrologer",
+    name: "Court Astrologer",
+    seal: "星",
+    minChapter: 9,
+    fits: ["moqing", "qingmo"],
+    effects: { breakBonus: 3 },
+    perk: "Breakthrough +3%",
+    sealLines: {
+      moqing:
+        "*He holds the seal up against the sky beyond the doors, as if checking it against the stars.* “The heavens wrote this day down for me long ago, young master. I laughed at it then.” *A wry smile.* “It was written. Now let us see what we write.”",
+      qingmo:
+        "*She examines the seal's base before she accepts it, as one checks a document's provenance.* “Strictly speaking, astrology is a footnote to the Annals. A long footnote.” *She takes it.* “Accepted, Sect Master. The record will show you chose well.”",
+      generic:
+        "*They take the seal and turn its carved star to the window.* “The Astrologer's seal. When the sky shifts against Cloudpeak, you will hear of it before the sky does.”",
     },
   },
 ];

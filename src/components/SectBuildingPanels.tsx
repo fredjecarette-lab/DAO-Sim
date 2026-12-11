@@ -80,7 +80,7 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
   const name = BUILDING_SHORT_NAME[buildingId] ?? def.name;
   const level = game.buildings[buildingId] ?? 0;
   const isMax = level >= def.maxLevel;
-  const cost = getBuildingUpgradeCost(buildingId, level);
+  const cost = getBuildingUpgradeCost(buildingId, level, game);
   const lines = costLines(game, cost);
   const affordable = lines.every((l) => l.ok);
   const busy = Boolean(buildJob);

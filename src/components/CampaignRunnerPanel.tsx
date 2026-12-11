@@ -14,6 +14,7 @@ import { SCROLL_RECIPES } from "../data/craftingData";
 import { campaignFinale, evaluateCampaignPrep, getCampaignStages, PROVISION_LEVEL_SPAN } from "../data/worldData";
 import { Button, InkIcon, ItemIcon, Panel, ProgressBar, Seal, Sheet, Stagger, cx } from "./ui";
 import { duelBelt } from "../game/duelSupplies";
+import { throneCampaignBonus } from "../game/throneBonus";
 import { ArtThumb, About, Tag } from "./world/parts";
 import { FRONTIER_ART } from "./world/art";
 
@@ -333,6 +334,7 @@ export const CampaignStageRunner: React.FC<CampaignStageRunnerProps> = ({
           Squad HP {campaign.heroHpPct}%
         </Tag>
         {campaign.heroAtkBuffPct > 0 && <Tag tone="jade">Morale +{campaign.heroAtkBuffPct}% ATK</Tag>}
+        {throneCampaignBonus(game) > 0 && <Tag tone="jade">Marshal +{Math.round(throneCampaignBonus(game) * 100)}% ATK</Tag>}
         {campaign.bossWeakenPct > 0 && <Tag tone="jade">Boss −{campaign.bossWeakenPct}%</Tag>}
         {campaign.bossWeakenPct < 0 && <Tag tone="vermilion">Ambushed: boss +{Math.abs(campaign.bossWeakenPct)}%</Tag>}
         {campaign.bonusStones > 0 && <Tag tone="gold">+{campaign.bonusStones} loot stones</Tag>}

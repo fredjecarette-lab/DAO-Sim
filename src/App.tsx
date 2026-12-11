@@ -52,7 +52,8 @@ import { combatLevel } from "./game/martialEngine";
 import { TroubleCard, TroubleScene } from "./components/companions/VentureScenes";
 import { ThroneHallSheet } from "./components/sect/ThroneHall";
 import { AudienceScene, SealScene } from "./components/sect/AudienceScene";
-import { appoint as appointOffice, audiencesWaiting, dismiss as dismissOffice, holdAudience, nextPetition, stepThrone } from "./game/throne";
+import { answerVeto, appoint as appointOffice, audiencesWaiting, deferToEmpress, dismiss as dismissOffice, holdAudience, markClimaxSeen, nextPetition, stepThrone, storyChoicePressure } from "./game/throne";
+import { throneCampaignBonus } from "./game/throneBonus";
 import { PETITIONS } from "./data/throne/petitions";
 import type { OfficeId } from "./types/throne";
 
@@ -1817,8 +1818,8 @@ export default function App() {
       !isGrove && prev.activeCampaign
         ? (prev.activeCampaign.bossWeakenPct ?? 0) / 100
         : 0;
-    // A campaign's morale (its stage tactics) sharpens every blow in the throne duel.
-    const moraleMult = !isGrove && prev.activeCampaign ? 1 + (prev.activeCampaign.heroAtkBuffPct ?? 0) / 100 : 1;
+    // A campaign's morale (its stage tactics) sharpens every blow in the throne duel; so does the Marshal of Hosts.
+    const moraleMult = !isGrove && prev.activeCampaign ? 1 + (prev.activeCampaign.heroAtkBuffPct ?? 0) / 100 + throneCampaignBonus(prev) : 1;
     let weakenPct = techElem === "Fire" ? 0.06 : 0;
     let heroDmgMult = 1 + metalStrikeBonus;
     let heroActionLabel = "Qi Sword Slash";
@@ -3354,6 +3355,8 @@ export default function App() {
       const consequenced = applyChoiceConsequence(prev, chosen?.setFlag);
       return {
         ...prev,
+        // A demonic stance stirs the Righteous Alliance (game/throne.ts).
+        throne: storyChoicePressure(prev, chosen?.type),
         companions: consequenced.companions,
         lastReactions: chosen?.setFlag ? consequenced.lastReactions : prev.lastReactions,
         stones: prev.stones + storyStones,
@@ -4573,6 +4576,8 @@ export default function App() {
           game={game}
           petition={PETITIONS_BY_ID.get(audienceId)!}
           onRule={(id, i) => setGame((prev) => holdAudience(prev, id, i))}
+          onDefer={(id) => setGame((prev) => deferToEmpress(prev, id))}
+          onAnswerVeto={(id, i, yieldToHer) => setGame((prev) => answerVeto(prev, id, i, yieldToHer))}
           onClose={() => setAudienceId(null)}
         />
       )}
@@ -4669,6 +4674,7 @@ export default function App() {
         onSeenBeat={(id) =>
           setGame((prev) => (prev.storyBeatsSeen?.includes(id) ? prev : { ...prev, storyBeatsSeen: [...(prev.storyBeatsSeen ?? []), id] }))
         }
+        onClimaxSeen={(id) => setGame((prev) => markClimaxSeen(prev, id))}
         open={storyOpen}
         onClose={() => setStoryOpen(false)}
         game={game}

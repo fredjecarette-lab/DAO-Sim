@@ -28,7 +28,7 @@ import { tierForLevel } from "../../game/combatMath";
 import { canSponsor, nextPatronageCost, patronageTier, troubleBlocks, ventureFor } from "../../game/patronage";
 import { eligibleBrides, getHousehold } from "../../game/household";
 import { conditionName, objectiveText } from "../story/storyShared";
-import { audiencesWaiting, emptySeal } from "../../game/throne";
+import { audiencesWaiting, emptySeal, nextPetition } from "../../game/throne";
 
 export type NextStepAction =
   | { kind: "jump"; tab: JumpTarget; sub?: string }
@@ -197,7 +197,7 @@ export function buildBlocker(game: GameState, id: string): "max" | "busy" | "cos
   const lvl = game.buildings[id] ?? 0;
   if (lvl >= def.maxLevel) return "max";
   if (getJob(game, "build")) return "busy";
-  if (!canPay(game, getBuildingUpgradeCost(id, lvl))) return "cost";
+  if (!canPay(game, getBuildingUpgradeCost(id, lvl, game))) return "cost";
   // A Hall Master speeds the work but is no longer required (timedActions.ts hallBuildFactor).
   return null;
 }
@@ -272,12 +272,14 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
   // The Throne (game/throne.ts): an audience waiting in the Hall of the Sovereign, else an open office with no holder.
   const audiences = audiencesWaiting(game);
   const seal = audiences > 0 ? undefined : emptySeal(game);
+  // A grave case (game/throne.ts) waits first, in a stronger tone.
+  const grave = audiences > 0 && Boolean(nextPetition(game)?.grave);
   if (audiences > 0 || seal) {
     out.push({
       id: audiences > 0 ? "audience" : "seal",
       glyph: audiences > 0 ? "朝" : seal!.seal,
-      tone: "gold",
-      title: audiences > 0 ? `Audience · ${audiences} waiting` : "A seal waits",
+      tone: grave ? "vermilion" : "gold",
+      title: audiences > 0 ? (grave ? "A grave case waits" : `Audience · ${audiences} waiting`) : "A seal waits",
       sub: audiences > 0 ? "Hall of the Sovereign" : `${seal!.name} · ${seal!.perk}`,
       cta: "Go",
       action: { kind: "jump", tab: "sect", sub: "throne" },

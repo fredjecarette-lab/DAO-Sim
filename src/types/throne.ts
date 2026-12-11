@@ -4,8 +4,8 @@
 // domain courts, story and epilogue can read, and move renown, dread, tribute, trust and a region's Order.
 import type { BuffEffects } from "./skills";
 
-/** Phase 1 offices; Marshal, Works and Astrologer follow later. */
-export type OfficeId = "chancellor" | "justice" | "physician" | "spymaster" | "envoy";
+/** The eight offices (Chancellor, Justice, Physician at ch III; Spymaster, Envoy at IV; Marshal, Works at VI; Astrologer at IX). */
+export type OfficeId = "chancellor" | "justice" | "physician" | "spymaster" | "envoy" | "marshal" | "works" | "astrologer";
 
 export interface OfficeDef {
   id: OfficeId;
@@ -26,6 +26,12 @@ export interface OfficeDef {
     dreadMult?: number;
     /** Share of a ruling's region Order loss prevented (0.5 = halved). */
     orderGuard?: number;
+    /** Campaign power in the throne duel (0.08 = +8%), on top of the march's morale. */
+    campaignMult?: number;
+    /** Hall upgrades' Spirit Stone cost (0.08 = −8%). */
+    worksDiscount?: number;
+    /** Righteous Alliance pressure each audience day (−1 = falls by one). */
+    pressurePerDay?: number;
   };
   /** Short fact line for the office (UI, ≤ 6 words), e.g. “Tribute +10%”. */
   perk: string;
@@ -54,6 +60,8 @@ export interface AudienceRuling {
   /** Trust change for office holders, by office (or companion id). */
   trust?: Partial<Record<OfficeId, number>> & Record<string, number | undefined>;
   setFlag?: string;
+  /** Change to the Righteous Alliance's pressure on Cloudpeak (0-100). */
+  pressure?: number;
   /** The ruling only shows if this office is held (the Spymaster finds things out). */
   req?: { office?: OfficeId };
 }
@@ -78,6 +86,15 @@ export interface AudiencePetition {
   /** The Empress's line, by her nature; optional brides' own lines by companion id. */
   empress?: { pure: string; grey: string; wicked: string; brides?: Record<string, string> };
   rulings: AudienceRuling[];
+  /** An Alliance case: it comes only once Alliance pressure reaches this (30 protest, 60 ultimatum, 90 the Conclave). */
+  alliance?: number;
+  /** A grave case: jumps the queue, sends a letter to Messages, and the Empress may stay the ruling (once a chapter). */
+  grave?: boolean;
+  /** An unrest case: not tied to one region; it comes for a region whose Order has fallen to 30 or below, and its text
+   *  may use {region} for that region's name. Its `region` field is ignored. */
+  unrest?: boolean;
+  /** A grave case's letter to Messages when it comes (one short in-world line); a generic one otherwise. */
+  letter?: string;
   /** What an office holder says after: pleased if the ruling was the one they backed, displeased if not. */
   reactions?: Partial<Record<OfficeId, [pleased: string, displeased: string]>>;
 }
@@ -95,4 +112,34 @@ export interface ThroneState {
   rulings: Record<string, number>;
   /** Order per region (index into ZONES), 0-100, 50 when unset. */
   order?: number[];
+  /** Righteous Alliance pressure, 0-100 (0 when unset). */
+  pressure?: number;
+  /** The highest pressure ever reached: Alliance cases come by it (a ruling that eases pressure keeps their sequel). */
+  pressurePeak?: number;
+  /** Chapter (1-based) in which the Empress last stayed a ruling. */
+  vetoChapter?: number;
+  /** Petition ids the Empress decided (the player deferred or yielded to her). */
+  deferred?: string[];
+  /** Unrest cases heard: petition id → the region (index into ZONES) it was for. */
+  unrestFor?: Record<string, number>;
+  /** Grave cases whose letter has gone to Messages. */
+  letters?: string[];
+  /** Chapter climaxes played as court scenes (beat ids). */
+  climaxSeen?: string[];
+}
+
+/** A chapter climax played as a court scene before the beat's choices (src/data/throne/climaxes.ts). */
+export interface ClimaxPage {
+  /** Who speaks: an office (its holder at play time), "empress" (the Principal Consort), a companion id, or "narrator". */
+  speaker: OfficeId | "empress" | "narrator" | (string & {});
+  text: string;
+  /** Narration used instead when the office or Empress is empty (or the companion is not recruited). */
+  fallback?: string;
+}
+
+export interface ClimaxScene {
+  /** The main-story beat id (src/data/mainStory.ts) it plays before. */
+  beatId: string;
+  title?: string;
+  pages: ClimaxPage[];
 }

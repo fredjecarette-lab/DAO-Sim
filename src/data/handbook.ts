@@ -549,12 +549,12 @@ export const HANDBOOK: HandbookChapter[] = [
     id: "throne",
     glyph: "朝",
     title: "The Throne",
-    summary: "Offices, the daily audience, and what your rulings change",
+    summary: "Offices, the daily audience, the Alliance and the Empress",
     sections: [
       {
         heading: "The Hall of the Sovereign",
         paras: [
-          "Cloudpeak's old main hall is restored when **Chapter III** begins: the **Throne** on the Sect map. Its sheet shows the offices and their holders, and the audience waiting.",
+          "Cloudpeak's old main hall is restored when **Chapter III** begins: the **Throne** on the Sect map. Its sheet shows the eight offices and their holders, the audience waiting, and the Righteous Alliance's pressure once it rises.",
         ],
       },
       {
@@ -564,7 +564,10 @@ export const HANDBOOK: HandbookChapter[] = [
           "**Minister of Justice** (Chapter III): +25% Dread from rulings, and a region loses only half the Order a ruling costs it.",
           "**Grand Physician** (Chapter III): 15% shorter breakthrough injuries, pill toxicity fades 15% faster.",
           "**Spymaster** (Chapter IV): some rulings exist only when the Spymaster has found something out.",
-          "**Envoy to the Sects** (Chapter IV): +25% Renown from rulings.",
+          "**Envoy to the Sects** (Chapter IV): +25% Renown from rulings, and the Alliance's pressure falls by 1 each audience day.",
+          "**Marshal of Hosts** (Chapter VI): +8% power in a campaign's throne duel.",
+          "**Master of Works** (Chapter VI): hall upgrades cost 8% fewer Spirit Stones.",
+          "**Court Astrologer** (Chapter IX): +3% breakthrough chance.",
           "Who can serve: a companion living at Cloudpeak (not in their own domain), not strained, with at least one bond scene shared and **Trust 30**. One office each. Each office has its best fits (marked 宜 in the picker): they give the full effect and speak their own lines; anyone else gives **60%**. Taking the seal plays a short scene; dismissing someone costs **5 Trust**.",
         ],
       },
@@ -574,6 +577,23 @@ export const HANDBOOK: HandbookChapter[] = [
           "One audience convenes each real day (local date); up to **two** can wait, so a missed day isn't lost. Seek Fate doesn't hurry it.",
           "A petitioner comes from a region whose hunting ground you have opened. The office holders the case concerns each speak and back a ruling (its number on their seal); the Empress, if you have a Principal Consort, has her say.",
           "Then you rule. Rulings lean to a path like story choices (仙 Immortal, 魔 Heavenly Demon, 衡 Fated Villain); some cost Spirit Stones.",
+          "**Grave cases** come before any other and send a letter to Journal › Messages when they arrive (once each).",
+          "**Unrest**: when a region's Order falls to **30** or less, an unrest case can come from it; its ruling moves that region's Order.",
+        ],
+      },
+      {
+        heading: "The Empress",
+        items: [
+          "Your Principal Consort sits at the throne's left and speaks in every audience.",
+          "**Let the Empress decide**: she gives the ruling her nature leans to (pure: the Immortal one; wicked: the Heavenly Demon; grey: the Fated Villain's or the plain one). +2 Affection, and the case is remembered as hers.",
+          "**Her stay**: once a chapter, on a grave case, she may stop a ruling against her lean. Rule as you said (−3 Affection) or yield to her (her ruling, +3 Trust).",
+        ],
+      },
+      {
+        heading: "The Righteous Alliance",
+        items: [
+          "**Pressure** (0-100) rises with Heavenly Demon rulings (+2 unless the ruling says otherwise) and demonic story choices (+3), and falls with conciliatory rulings and the Envoy.",
+          "At **30**, **60** and **90** the Alliance sends its own cases: a protest, an ultimatum, and from Chapter IX the Conclave itself. They come by the highest pressure ever reached, so easing it later doesn't take them back.",
         ],
       },
       {
@@ -582,7 +602,13 @@ export const HANDBOOK: HandbookChapter[] = [
           "Renown, Dread, Influence and Spirit Stones, as the ruling says.",
           "**Trust**: a holder whose ruling you chose gains 2, one you overruled loses 1; some rulings move others' Trust too.",
           "**Region Order** (0-100, starting at 50): at **70** or more, that region's petitions pay +10% stones and its hunting grounds +10% spoils. At 30 or less it is in unrest.",
-          "Every ruling is remembered: the story, courts and epilogue may recall it later.",
+          "Every ruling is remembered: the story, domain courts and epilogue may recall it later, and the epilogue tells what became of your cabinet.",
+        ],
+      },
+      {
+        heading: "Court scenes",
+        items: [
+          "At the climaxes of Chapters X to XII the court gathers before you choose: your office holders and the Empress speak in a full-screen scene. An empty seat is told as narration. It plays once; the story scroll can replay it while the scene is open.",
         ],
       },
     ],

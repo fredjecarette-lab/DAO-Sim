@@ -1,4 +1,4 @@
-# Gemini brief: the Throne Audience (17 pictures)
+# Gemini brief: the Throne Audience (27 pictures)
 
 Hello Gemini! This is a standalone brief: everything you need is in this zip. Please send your work back as zips
 with the folder layout under “What to deliver”.
@@ -7,8 +7,10 @@ with the folder layout under “What to deliver”.
 
 ## What they are for
 The Sovereign rules Cloudpeak from the Hall of the Sovereign. He gives his companions offices (Chancellor,
-Minister of Justice, Grand Physician, Spymaster, Envoy), each with a carved seal; once a day an audience convenes:
-a villager, merchant or envoy kneels before the throne with a case, the ministers argue, and he rules.
+Minister of Justice, Grand Physician, Spymaster, Envoy, Marshal of Hosts, Master of Works, Court Astrologer), each
+with a carved seal; once a day an audience convenes: a villager, merchant or envoy kneels before the throne with a
+case, the ministers argue, his Empress speaks from the seat at his left, and he rules. Grave cases (the Righteous
+Alliance's warrants, the Conclave) get a painting of their own.
 
 ## Style
 - The same hand-painted Chinese ink-and-watercolour (guofeng) look as the companions in `references/companions/`.
@@ -18,19 +20,25 @@ a villager, merchant or envoy kneels before the throne with a case, the minister
 - **Seals (seals/):** 1024 × 1024 px, square, **cut out on a transparent background**, the seal alone, three-quarter
   view so the handle and the carved face both show. The glyph on the face may be the one given; no other text.
   Drawn very small (about 40 px), so: strong silhouette, clear material.
+- **Grave cases (audience/):** 1600 × 900 px (16:9), landscape, the case's moment as a full scene. The Sovereign
+  and his companions need not appear (if they do, from behind or far off); the petitioners and the place are the
+  subject. Shown inside the audience scene, so keep the subject in the middle 70%.
 - **Petitioners (petitioners/):** 1000 × 1250 px (4:5), **cut out on a transparent background**, one full figure,
   head to feet, feet on the bottom edge, three-quarter view facing left (towards the throne). Strangers, not
   companions; nobody from the references.
 - Tasteful and atmospheric; no text, no frame, no signature.
 
-## The hall (2)
+## The hall (3)
 ### `throne/hall.webp`
 - **Paint:** Cloudpeak's old main hall, restored: a long hall of dark lacquered pillars and jade floor tiles, morning light falling through high lattice windows onto an empty dragon-jade throne at the top of nine steps. Two rows of carved seats face each other down the length of the hall for the ministers, empty and waiting. Incense haze, gold leaf on the beams, the mountain mist visible through the open doors at the far end. Grand but lived in: a brazier lit, a scroll left on a seat.
+
+### `throne/hall_empress.webp`
+- **Paint:** The same hall as throne/hall, same view and light, with one change: a second, slightly lower seat of carved phoenix-jade set at the throne's left (our left as we face it), a silk cushion and a fan resting on it. Both seats empty, the Empress's as grand as the Sovereign's but softer, vermilion and gold where his is jade and black.
 
 ### `throne/seal_rite.webp`
 - **Paint:** An appointment in the same hall: a figure kneels on the jade floor at the foot of the throne steps, both hands raised to receive a carved seal on a red silk cord from the Sovereign's hand (only his sleeve and hand in frame, at the top of the steps). Seen from the side, a little low. The kneeling figure is seen from behind or in shadow so that it could be anyone, man or woman. Incense smoke curls between them; the ministers' seats blur in the background.
 
-## The office seals (5)
+## The office seals (8)
 ### `seals/chancellor.webp` · Grand Chancellor (相)
 - **Cut from:** white jade with a gold rim, a coiled dragon handle
 - **Carved glyph:** 相
@@ -50,6 +58,18 @@ a villager, merchant or envoy kneels before the throne with a case, the minister
 ### `seals/envoy.webp` · Envoy to the Sects (使)
 - **Cut from:** bronze with a verdigris bloom, a crane in flight as its handle, a silk tassel
 - **Carved glyph:** 使
+
+### `seals/marshal.webp` · Marshal of Hosts (帥)
+- **Cut from:** dark bronze with a red-lacquered top, a crouching tiger handle, a tasselled war-cord
+- **Carved glyph:** 帥
+
+### `seals/works.webp` · Master of Works (工)
+- **Cut from:** grey granite banded in iron, a carpenter's square and plumb-line crossed as its handle
+- **Carved glyph:** 工
+
+### `seals/astrologer.webp` · Court Astrologer (星)
+- **Cut from:** deep blue lapis flecked with gold like stars, a small armillary sphere as its handle
+- **Carved glyph:** 星
 
 ## The petitioners (10)
 ### `petitioners/farmer_elder.webp`
@@ -82,8 +102,33 @@ a villager, merchant or envoy kneels before the throne with a case, the minister
 ### `petitioners/child.webp`
 - **Paint:** A village child of about ten in a too-big jacket, holding a basket with something wrapped in cloth, standing very straight and very frightened.
 
+## The grave cases (6)
+### `audience/aud_c_citadel.webp` · A Banner for Starfall Citadel
+- **The case:** Starfall Citadel, the city of lens-grinders and chart-makers that grew beneath the Court, has watched the Echo hosts march out of the Eclipse past its walls for a month. Its magistrates sent to Grand Astrologer Heng for protection and received a horoscope. Now Magistrate Lou kneels with the city’s keys on a cushion. “Take us under Cloudpeak’s banner, Sovereign. Tax us, garrison us, rename the streets if you must. We have read every star above our city, and yours is the only one still moving.”
+- **Petitioner:** Magistrate Lou of Starfall Citadel
+
+### `audience/aud_c_drafts.webp` · Drafts at the Gate
+- **The case:** Two hundred figures stand at the Mountain Gate in the rain, and the rain goes through some of them. They are Echoes, but not the eight perfect heroes of Heaven’s last sentence: they are the drafts the Script wrote first and threw away in the Relic Ruins, Sons of Destiny from eras nobody remembers, half-written and fading. Their spokesman still has ink on his cuffs. “The Echo hosts burn every draft they find, Sovereign, to keep the sentence clean. We are not asking to be heroes. We are asking to be finished, somewhere they cannot reach.”
+- **Petitioner:** An Echo of a forgotten Son of Destiny
+
+### `audience/aud_al_warrant.webp` · The Envoy’s Warrant
+- **The case:** Envoy Lan Shouzheng of Azure Peak bows exactly as deep as courtesy demands, a grey-bearded swordsman with a warrant sealed in white wax. “The Righteous Alliance asks Cloudpeak to surrender the Blood-Lotus assassin Hua Qian for trial. Four sect elders bear her marks. We ask politely, Sect Master Mo. I have been instructed to ask only once.” Behind a pillar, Hua Qian is sharpening nothing in particular.
+- **Petitioner:** Envoy Lan Shouzheng of Azure Peak
+
+### `audience/aud_al_surety.webp` · A Brother for Surety
+- **The case:** Envoy Lan Shouzheng kneels, which he has never done in this hall, and stays there. “The Conclave no longer trusts Cloudpeak’s word, Sect Master Mo. It asks for a surety: one of your sworn brothers, to live at Azure Peak as the Alliance’s guest until it is satisfied of your conduct.” He names him without looking up. “Lu Chen. They chose him because he once trained under our banner, and would be comfortable. I argued against it. I was outvoted.”
+- **Petitioner:** Envoy Lan Shouzheng of Azure Peak
+
+### `audience/aud_al_conclave.webp` · The Conclave at the Stair
+- **The case:** Thirty sect banners stand in the Bamboo Hollows at the foot of Cloudpeak’s stair, and their cookfires can be seen from the throne. Envoy Lan Shouzheng climbs alone with the Conclave’s summons. “Azure Peak’s Grand Elder bids Sect Master Mo come down by the third dawn, kneel before the Conclave of the Righteous and renounce the demonic path, or the Alliance climbs.” He sets the scroll on the lowest step. “I have read it four times. It does not improve.”
+- **Petitioner:** Envoy Lan Shouzheng of Azure Peak
+
+### `audience/aud_al_chair.webp` · The Empty Jade Chair
+- **The case:** Since the Conclave, Azure Peak’s Grand Elder has gone into seclusion and not come out, and thirty sects cannot agree who speaks for the Righteous Alliance. Envoy Lan Shouzheng sets the Conclave’s chairing seal, a square of white jade, on the throne’s lowest step. “They sent me, Sect Master Mo, because I am the only one of us who has never lied to you. It is not a great distinction.” He straightens. “The sects ask what Cloudpeak wishes done with the Alliance.”
+- **Petitioner:** Envoy Lan Shouzheng of Azure Peak
+
 ## References
-- `references/companions/`: the companions who may hold the offices (Xie Wuyou, Zhao Linyu, Liu Qing, Yan Luo, Han Feng, Dugu Xue, Gu Wen, Shen Lian, Lin Yue, Yao Ling, Gu Qingcheng, Su Tang, Hua Qian, Lu Chen, Bai Zhan, Su Qingxue),
+- `references/companions/`: the companions who may hold the offices (Xie Wuyou, Zhao Linyu, Liu Qing, Yan Luo, Han Feng, Dugu Xue, Gu Wen, Shen Lian, Lin Yue, Yao Ling, Gu Qingcheng, Su Tang, Hua Qian, Lu Chen, Bai Zhan, Su Qingxue, Yan Feiyan, Ling Xiao, Tie Shan, Qin Shuang, Yan Ming, Xiu Yin, Mo Qing, Qing Mo),
   for the style only; none of them is in these pictures.
 - `references/hall_style.webp`: an existing painting of Cloudpeak's grand halls, for the architecture and palette.
 
@@ -91,7 +136,9 @@ a villager, merchant or envoy kneels before the throne with a case, the minister
 ```
 throne-batch-N.zip
   throne/hall.webp
+  throne/hall_empress.webp
   throne/seal_rite.webp
+  audience/<petition id>.webp
   seals/<office>.webp        (transparent)
   petitioners/<figure>.webp  (transparent)
 ```

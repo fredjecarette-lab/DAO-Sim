@@ -1,8 +1,10 @@
 // The Throne's story moments (game/throne.ts), full screen with ✕ (WeddingFrame, like the ventures' scenes):
 // the Seal scene, when a companion takes an office's seal; and the audience: the case, the court's say (each holder
 // backs a ruling, shown with its numbered seal), the Empress, the rulings (path seals like story choices), then the
-// outcome with the holders' reactions and one fact line. Art is drop-in: throne/seal_rite, audience/<id>, the
-// region's zones/<id>, throne/hall; petitioners/<figure> and seals/<office> cut-outs. Nothing breaks when missing.
+// outcome with the holders' reactions and one fact line. With an Empress the throne may leave the case to her, and on
+// a grave case she may stay a ruling against her lean (once a chapter): her word, then yours. Art is drop-in:
+// throne/seal_rite, audience/<id>, throne/conclave (the Conclave), the region's zones/<id>, throne/hall(_empress);
+// petitioners/<figure> and seals/<office> cut-outs. Nothing breaks when missing.
 import React, { useState } from "react";
 import type { Companion, GameState } from "../../types/game";
 import type { AudiencePetition, OfficeId } from "../../types/throne";
@@ -10,9 +12,15 @@ import { officeDef } from "../../data/throne/offices";
 import { artFor } from "../../data/artRegistry";
 import { ZONES } from "../../data/martial/zones";
 import {
+  THRONE_RULES,
   courtVoices,
+  empressLean,
+  empressOf,
   empressSay,
   isFit,
+  natureOf,
+  petitionCase,
+  vetoDue,
   rulingAffordable,
   rulingFacts,
   rulingResult,
@@ -27,6 +35,7 @@ import { Portrait } from "../companions/shared";
 import { WeddingFrame, WeddingProse } from "../companions/WeddingPages";
 import { sceneText } from "../ui/SceneText";
 import { throneHallArt } from "./ThroneHall";
+import { empressVetoLine } from "../../data/throne/empress";
 
 const NUM = ["一", "二", "三", "四", "五", "六"];
 const PATH_SEAL = { right: { glyph: "仙", tone: "jade" }, demon: { glyph: "魔", tone: "vermilion" }, villain: { glyph: "衡", tone: "gold" } } as const;
@@ -71,35 +80,77 @@ export const SealScene: React.FC<{ c: Companion; office: OfficeId; onClose: () =
   );
 };
 
-/** The case's painting: its own, else its region's, else the hall. */
-const caseArt = (p: AudiencePetition) =>
-  artFor("audience", p.id) ?? (ZONES[p.region] ? artFor("zones", ZONES[p.region].id, "mid") : undefined) ?? throneHallArt();
+/** The case's painting: its own; the Conclave's banners; an Alliance case in the hall; else its region's, else the hall. */
+const caseArt = (game: GameState, p: AudiencePetition) =>
+  artFor("audience", p.id) ??
+  (p.alliance !== undefined && p.alliance >= THRONE_RULES.conclaveAt ? artFor("throne", "conclave", "mid") : undefined) ??
+  (p.alliance === undefined && ZONES[p.region] ? artFor("zones", ZONES[p.region].id, "mid") : undefined) ??
+  throneHallArt(game);
 
-/** One audience, from the case to the outcome. `onRule` applies the ruling; the scene keeps showing what came of it. */
+/** Who gave the ruling: you, the Empress (left to her), her ruling after her stay, or yours over it. */
+type RuledBy = "throne" | "empress" | "yielded" | "overruled";
+
+/** One audience, from the case to the outcome. The callbacks apply the ruling; the scene keeps showing what came of it. */
 export const AudienceScene: React.FC<{
   game: GameState;
   petition: AudiencePetition;
   onRule: (petitionId: string, ruling: number) => void;
+  /** Let the Empress decide (game/throne.ts deferToEmpress). */
+  onDefer: (petitionId: string) => void;
+  /** Her stay answered: your ruling, or hers. */
+  onAnswerVeto: (petitionId: string, ruling: number, yieldToHer: boolean) => void;
   onClose: () => void;
-}> = ({ game, petition: p, onRule, onClose }) => {
-  const [done, setDone] = useState<{ i: number; res: RulingResult; facts: string[]; voices: ReturnType<typeof courtVoices> } | null>(null);
+}> = ({ game, petition, onRule, onDefer, onAnswerVeto, onClose }) => {
+  // An unrest case is set in its region once, as it opens.
+  const [p] = useState(() => petitionCase(game, petition));
+  const [done, setDone] = useState<{ i: number; res: RulingResult; facts: string[]; voices: ReturnType<typeof courtVoices>; by: RuledBy } | null>(null);
+  const [veto, setVeto] = useState<{ i: number; lean: number } | null>(null);
   const voices = done?.voices ?? courtVoices(game, p);
   const empress = empressSay(game, p);
+  const consort = empressOf(game);
+  const lean = consort ? empressLean(game, p) : null;
   const shown = rulingsShown(game, p);
   /** A ruling's number as shown (hidden ones skipped). */
   const numberOf = (i: number) => shown.findIndex((x) => x.i === i);
   const figure = artFor("petitioners", p.petitioner.figure, "mid");
-  const region = ZONES[p.region]?.name;
-  const pick = (i: number) => {
+  const region = p.alliance !== undefined ? "Righteous Alliance" : ZONES[p.region]?.name;
+  const bondWord = consort?.gender === "male" ? "Brotherhood" : "Affection";
+  const sign = (n: number) => (n > 0 ? `+${n}` : `−${Math.abs(n)}`);
+  const finish = (i: number, by: RuledBy) => {
     const res = rulingResult(game, p, i);
-    setDone({ i, res, facts: rulingFacts(game, p, res), voices });
+    const facts = rulingFacts(game, p, res);
+    if (consort && by !== "throne") {
+      const who = personal(consort.name);
+      if (by === "empress") facts.push(`${who} ${bondWord} ${sign(THRONE_RULES.deferAffection)}`);
+      if (by === "overruled") facts.push(`${who} ${bondWord} ${sign(THRONE_RULES.vetoAffection)}`);
+      if (by === "yielded") facts.push(`${who} Trust ${sign(THRONE_RULES.yieldTrust)}`);
+    }
+    setVeto(null);
+    setDone({ i, res, facts, voices, by });
+  };
+  const pick = (i: number) => {
+    if (lean !== null && vetoDue(game, p, i)) {
+      setVeto({ i, lean });
+      return;
+    }
+    finish(i, "throne");
     onRule(p.id, i);
+  };
+  const defer = () => {
+    if (lean === null) return;
+    finish(lean, "empress");
+    onDefer(p.id);
+  };
+  const answer = (yieldToHer: boolean) => {
+    if (!veto) return;
+    finish(yieldToHer ? veto.lean : veto.i, yieldToHer ? "yielded" : "overruled");
+    onAnswerVeto(p.id, veto.i, yieldToHer);
   };
   const chosen = done ? p.rulings[done.i] : null;
   return (
     <WeddingFrame
       stage="proposal"
-      art={caseArt(p)}
+      art={caseArt(game, p)}
       wide
       glyph="朝"
       title={p.title}
@@ -162,7 +213,9 @@ export const AudienceScene: React.FC<{
 
       {done && chosen ? (
         <div className="anim-unroll mt-4 border-l-2 border-gold/60 pl-3">
-          <p className="mb-1.5 text-[12.5px] font-semibold text-ink-2">{chosen.label}</p>
+          <p className="mb-1.5 text-[12.5px] font-semibold text-ink-2">
+            {done.by === "empress" || done.by === "yielded" ? `The Empress rules · ${chosen.label}` : chosen.label}
+          </p>
           <WeddingProse text={personalize(chosen.outcome)} />
           {done.voices.some((v) => v.leans !== undefined && p.reactions?.[v.office]) && (
             <ul className="mt-3 space-y-2">
@@ -182,6 +235,36 @@ export const AudienceScene: React.FC<{
             </ul>
           )}
           {done.facts.length > 0 && <p className="mt-3 text-[12px] font-semibold text-jade">{done.facts.join(" · ")}</p>}
+        </div>
+      ) : veto && consort ? (
+        <div className="anim-unroll mt-4">
+          <Label className="text-vermilion">The Empress stays your hand</Label>
+          <div className="flex items-start gap-2.5">
+            <Portrait c={consort} round className="h-11 w-11 ring-2 ring-gold" />
+            <p className="min-w-0 flex-1 text-[13.5px] leading-relaxed text-ink">
+              <WeddingInline text={personalize(empressVetoLine(natureOf(consort), p.id))} />
+            </p>
+          </div>
+          <p className="mt-3 text-[12px] text-ink-3">
+            Yours · <span className="font-semibold text-ink-2">{p.rulings[veto.i].label}</span>
+          </p>
+          <p className="text-[12px] text-ink-3">
+            Hers · <span className="font-semibold text-ink-2">{p.rulings[veto.lean].label}</span>
+          </p>
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            <Button variant="quiet" block onClick={() => answer(false)}>
+              Rule as you said
+            </Button>
+            <Button variant="gold" block onClick={() => answer(true)}>
+              Yield to her
+            </Button>
+          </div>
+          <p className="mt-1.5 grid grid-cols-2 gap-2 text-center text-[11px] text-ink-3">
+            <span>
+              {bondWord} {sign(THRONE_RULES.vetoAffection)}
+            </span>
+            <span>Trust {sign(THRONE_RULES.yieldTrust)}</span>
+          </p>
         </div>
       ) : (
         <div className="mt-4 space-y-2">
@@ -224,6 +307,22 @@ export const AudienceScene: React.FC<{
               </button>
             );
           })}
+          {consort && lean !== null && (
+            <button
+              type="button"
+              data-defer
+              onClick={defer}
+              className="pressable flex min-h-[52px] w-full items-center gap-2.5 rounded-lg border border-dashed border-gold/60 px-3 py-2 text-left hover:border-vermilion"
+            >
+              <Portrait c={consort} round className="h-7 w-7 ring-2 ring-gold" />
+              <span className="min-w-0 flex-1">
+                <span className="block text-[13.5px] font-semibold leading-snug text-ink">Let the Empress decide</span>
+                <span className="block text-[11.5px] text-ink-3">
+                  {bondWord} {sign(THRONE_RULES.deferAffection)}
+                </span>
+              </span>
+            </button>
+          )}
         </div>
       )}
     </WeddingFrame>

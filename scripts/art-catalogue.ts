@@ -131,7 +131,7 @@ export function buildCatalogue(): Record<string, string[]> {
     ],
     // The Throne Audience (game/throne.ts, docs/gemini-content/THRONE_BRIEF.md): the hall and the appointment rite
     // (16:9), a cut-out seal per office, a cut-out full figure per kind of petitioner, and a painting for a case.
-    throne: ["hall", "seal_rite"],
+    throne: ["hall", "hall_empress", "conclave", "seal_rite"],
     seals: OFFICES.map((o) => o.id),
     petitioners: uniq([...PETITIONER_FIGURES, ...AUDIENCE_PETITIONS.map((p) => p.petitioner.figure)]),
     audience: AUDIENCE_PETITIONS.map((p) => p.id),

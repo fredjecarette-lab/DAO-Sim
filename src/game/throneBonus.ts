@@ -23,6 +23,16 @@ export const THRONE_RULES = {
   orderBoost: 0.1,
   /** The Hall of the Sovereign is restored when this chapter begins (1-based). */
   hallChapter: 3,
+  /** Righteous Alliance pressure: a Heavenly Demon ruling with no pressure of its own, a demonic story choice. */
+  demonRulingPressure: 2,
+  demonStoryPressure: 3,
+  /** An Alliance case at this threshold (the Conclave) waits for this chapter too. */
+  conclaveAt: 90,
+  conclaveChapter: 9,
+  /** The Empress: Affection when the throne defers to her; when her stay is overruled; Trust when you yield. */
+  deferAffection: 2,
+  vetoAffection: -3,
+  yieldTrust: 3,
 };
 
 export const emptyThrone = (): ThroneState => ({ offices: {}, banked: 0, heard: [], rulings: {} });
@@ -46,7 +56,36 @@ export function normalizeThrone(raw: unknown): ThroneState {
     heard: Array.isArray(t.heard) ? t.heard.filter((x): x is string => typeof x === "string") : [],
     rulings,
     ...(Array.isArray(t.order) ? { order: t.order.map((n) => (typeof n === "number" ? Math.max(0, Math.min(100, n)) : THRONE_RULES.orderBase)) } : {}),
+    ...(typeof t.pressure === "number" && Number.isFinite(t.pressure) ? { pressure: clampPressure(t.pressure) } : {}),
+    ...(typeof t.pressurePeak === "number" && Number.isFinite(t.pressurePeak) ? { pressurePeak: clampPressure(t.pressurePeak) } : {}),
+    ...(typeof t.vetoChapter === "number" ? { vetoChapter: t.vetoChapter } : {}),
+    ...(strings(t.deferred) ? { deferred: strings(t.deferred) } : {}),
+    ...(strings(t.letters) ? { letters: strings(t.letters) } : {}),
+    ...(strings(t.climaxSeen) ? { climaxSeen: strings(t.climaxSeen) } : {}),
+    ...(t.unrestFor && typeof t.unrestFor === "object"
+      ? { unrestFor: Object.fromEntries(Object.entries(t.unrestFor).filter(([, v]) => typeof v === "number")) as Record<string, number> }
+      : {}),
   };
+}
+
+/** A list of strings from a save, or undefined when it isn't one. */
+const strings = (v: unknown): string[] | undefined => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : undefined);
+
+const clampPressure = (n: number) => Math.max(0, Math.min(100, n));
+
+/** The Righteous Alliance's pressure on Cloudpeak (0-100). */
+export const getPressure = (s: Pick<GameState, "throne">): number => s.throne?.pressure ?? 0;
+/** The highest pressure ever reached (Alliance cases come by it). */
+export const peakPressure = (s: Pick<GameState, "throne">): number => Math.max(s.throne?.pressurePeak ?? 0, getPressure(s));
+/** The pressure shown (whole points). */
+export const pressureShown = (s: Pick<GameState, "throne">): number => Math.round(getPressure(s));
+
+/** The throne with the Alliance's pressure moved by `n` (kept within 0-100). */
+export function withPressure(t: ThroneState, n: number): ThroneState {
+  if (!n) return t;
+  const pressure = clampPressure((t.pressure ?? 0) + n);
+  const peak = Math.max(t.pressurePeak ?? 0, t.pressure ?? 0, pressure);
+  return { ...t, pressure, ...(peak > 0 ? { pressurePeak: peak } : {}) };
 }
 
 /** The companion holding an office, while they are at Cloudpeak. */
@@ -66,7 +105,7 @@ export function officeScale(state: Pick<GameState, "throne" | "companions">, off
   return c ? fitMult(office, c.id) : 0;
 }
 
-const THRONE_KEYS = new Set(["tributeMult", "ventureMult", "renownMult", "dreadMult", "orderGuard"]);
+const THRONE_KEYS = new Set(["tributeMult", "ventureMult", "renownMult", "dreadMult", "orderGuard", "campaignMult", "worksDiscount", "pressurePerDay"]);
 
 /** The offices' ordinary bonuses (BuffEffects), scaled by fit; added in collectLifeBonuses. */
 export function throneEffects(state: GameState): BuffEffects[] {
@@ -82,7 +121,7 @@ export function throneEffects(state: GameState): BuffEffects[] {
   return out;
 }
 
-type ThroneKey = "tributeMult" | "ventureMult" | "renownMult" | "dreadMult" | "orderGuard";
+type ThroneKey = "tributeMult" | "ventureMult" | "renownMult" | "dreadMult" | "orderGuard" | "campaignMult" | "worksDiscount" | "pressurePerDay";
 /** Sum of one throne-only effect over the filled offices (scaled by fit). */
 export function throneValue(state: Pick<GameState, "throne" | "companions">, key: ThroneKey): number {
   if (!state.throne) return 0;
@@ -93,6 +132,10 @@ export function throneValue(state: Pick<GameState, "throne" | "companions">, key
 export const throneTributeMult = (state: GameState) => 1 + throneValue(state, "tributeMult");
 /** Venture parcels' Spirit Stones multiplier. */
 export const throneVentureMult = (state: GameState) => 1 + throneValue(state, "ventureMult");
+/** The Marshal of Hosts' share of campaign power in the throne duel (0.08 = +8%). */
+export const throneCampaignBonus = (state: Pick<GameState, "throne" | "companions">) => throneValue(state, "campaignMult");
+/** Hall upgrades' Spirit Stone cost multiplier (the Master of Works). */
+export const throneWorksMult = (state: Pick<GameState, "throne" | "companions">) => 1 - throneValue(state, "worksDiscount");
 
 /** A region's Order (0-100; 50 until a ruling moves it). */
 export function regionOrder(state: Pick<GameState, "throne">, zi: number): number {

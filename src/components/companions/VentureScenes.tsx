@@ -23,19 +23,23 @@ import { Prose } from "../journal/FateLedger";
 import { Button, Seal, cx } from "../ui";
 import { DaoImg } from "../DaoImg";
 import { WeddingFrame } from "./WeddingPages";
-import { ventureArtFilter, ventureArtPosition } from "../../data/patronage/ventureArtFocus";
+import { troubleNeedsOwnPainting, ventureArtFilter, ventureArtPosition } from "../../data/patronage/ventureArtFocus";
 
 /** The venture's painting: "mid" inside a page, the original full screen, `true` for a small row picture. */
 export const ventureArt = (id: string, size: boolean | "mid" = false) => artFor("ventures", id, size);
-/** The trouble's painting (shared by kind), else the venture's. */
-export const troubleArt = (id: string) => {
+/**
+ * Which painting the trouble scene shows: its own (ventures/trouble_<companion id>) if painted; else the shared one
+ * of its kind, unless that one doesn't fit this story (TROUBLE_OWN_PAINTING), where her venture's painting stands in.
+ */
+const troubleArtId = (id: string): string | undefined => {
+  if (artFor("ventures", `trouble_${id}`)) return `trouble_${id}`;
   const type = ventureStory(id)?.trouble.type;
-  return (type && artFor("ventures", `trouble_${type}`)) || ventureArt(id);
+  if (type && !troubleNeedsOwnPainting(id) && artFor("ventures", `trouble_${type}`)) return `trouble_${type}`;
+  return ventureArt(id) ? id : undefined;
 };
-/** Which painting id the trouble scene shows (for its crop). */
-const troubleArtId = (id: string) => {
-  const type = ventureStory(id)?.trouble.type;
-  return type && artFor("ventures", `trouble_${type}`) ? `trouble_${type}` : id;
+export const troubleArt = (id: string) => {
+  const art = troubleArtId(id);
+  return art ? artFor("ventures", art) : undefined;
 };
 /** The venture painting's crop and tint: a sketch until funded, colour with each round. */
 export const ventureArtStyle = (id: string, tiersFunded: number, y?: string): React.CSSProperties => ({
@@ -111,7 +115,7 @@ export const TroubleScene: React.FC<{
       c={c}
       stage="proposal"
       art={troubleArt(c.id) ?? c.portraitUrl}
-      artStyle={troubleArt(c.id) ? { objectPosition: ventureArtPosition(troubleArtId(c.id)) } : undefined}
+      artStyle={troubleArt(c.id) ? { objectPosition: ventureArtPosition(troubleArtId(c.id) ?? c.id) } : undefined}
       glyph="禍"
       title={tr.title}
       onClose={onClose}

@@ -31,6 +31,7 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
       huaqian: { line: "*From the rafters.* “Four marks. Four contracts.” *A pause.* “Three signed by elders. Ask whose.”", leans: 2 },
       yanluo: { line: "*He closes his ledger on one finger.* “The Alliance asks us to carry out its sentence and keep its own hands clean. I did that work for two hundred years, Sect Master. Never again for strangers.”", leans: 0 },
       hanfeng: { line: "“Heh. They handed me over once, Commander, to keep a prince’s friends happy.” *He sets the gourd down.* “We don’t give up our own. Not to anyone.”", leans: 0 },
+      chilian: { line: "*She does not sit up.* “Hua Qian is a child of my Gorge, boy. Blood-Lotus born, Blood-Lotus trained, and the Alliance’s elders paid her in my bathhouses.” *Steam rises from her cup like a warning.* “Nobody walks into my steam with a warrant. Show the envoy the door, and let him tell Azure Peak whose daughter it asked for.”", leans: 0 },
     },
     empress: {
       pure: "“If she has done wrong, let her answer for it, but here, where someone will listen to the answer.”",
@@ -39,6 +40,7 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
       brides: {
         qingxue: "*Her voice is very even.* “Instructor Lan taught me the first sword form, the week after the well-lid. He taught me that a warrant is a promise of justice.” *Now she looks at him.* “Let him keep that promise here, in front of me.”",
         huaqian: "*The Empress’s seat is empty. Then it is not.* “Me.” *She studies the envoy.* “Trial. Here. I answer.”",
+        chilian: "“The Alliance wants a Gorge girl for its gallows? Let it come down into my steam and ask me for her. I will be in the bath. I will take my time.”",
       },
     },
     rulings: [
@@ -105,6 +107,8 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
       hanfeng: { line: "“Heh. They grow shoots and pay their dues, Sect Master. In the guard we had worse in our own barracks.” *He shrugs.* “They took our banner. Means they’re ours.”", leans: 2 },
       guwen: { line: "“Hm.” *He reads the list as he would a case history.* “I sealed a dantian once, at the Sanctuary’s order. The man thanked me, and never slept a whole night again. Ask me to do it forty-one times, Brother, and I will ask you to find another physician.”", leans: 0 },
       shenlian: { line: "*She laughs, low.* “The Sanctuary threw me out for an elixir, child, and now it wants to cut forty-one people’s meridians for their grandmothers’ habits. Send them my regards. Then send them home.”", leans: 3 },
+      xuanji: { line: "*She pours, slowly, and the steam smells of bamboo.* “The Sanctuary’s elders have not walked anywhere in forty years, young man. They send letters and call it seeing.” *She sets the pot down.* “Invite them. Let them climb to the hamlet, eat its shoots and look forty-one people in the face.” *Mildly.* “Mm. We’ll see if they still want the list.”", leans: 0 },
+      chilian: { line: "“Gorge folk. I know half those names; their grandmothers bathed in my springs.” *Languidly.* “They took your banner, boy, and paid your dues. Swear them to Cloudpeak: your law, your business, and nobody else’s, least of all a sanctuary that hasn’t left its bamboo in forty years.”", leans: 2 },
     },
     empress: {
       pure: "“They came here to stop being what they were. If we seal them now, we tell everyone that nobody is ever allowed to change.”",
@@ -113,6 +117,7 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
       brides: {
         qingxue: "*She reads the list once, frowning.* “Point one: the black circle marks a path, not a crime. Point two: I was taught otherwise. Point three…” *She stops.* “Instructor Lan, you went to see them yourself. Once, you would not have.”",
         chilian: "*She lounges, unimpressed.* “Ash-Vein? Old Mother Tan’s brood. They left my Gorge because they were too soft for it, boy. The Sanctuary is afraid of farmers.”",
+        xuanji: "“The Sanctuary’s elders sent me that same list, my lord, and I poured tea on it. Do better than tea. But not much better.”",
       },
     },
     rulings: [
@@ -258,6 +263,8 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
       tieshan: { line: "*Few words.* “Lu Chen eats at my table.” *A pause.* “Keep the envoy instead. Feed him well.”", leans: 3 },
       qingcheng: { line: "*She closes her red ledger on a pressed slip of paper.* “Seven sureties taken by the Alliance in forty years, Sect Master. Two came home. Five fell in training, each in a year a Son of Destiny needed a rival to defeat.” *Pleasantly.* “Let them produce the five first.”", leans: 2 },
       huaqian: { line: "*From the rafters.* “Their sureties.” *A pause.* “Ask where they sleep. Underground.”", leans: 2 },
+      fengling: { line: "*She snorts.* “I keep twelve sureties, Sovereign. I know exactly what a hostage is for, and so does the Alliance.” *She jerks her chin at the envoy, not unkindly.* “A trade, then. One of theirs at our table for as long as Lu Chen eats at theirs. If they won’t send one, they never meant to be fair.”", leans: 1 },
+      yunxi: { line: "“Azure Peak keeps its guests in the north pavilion, where the snow comes in through the shutters.” *Her voice cools.* “I have seen who comes out of it, Sect Master. Agree only to an exchange. Let one of their own sleep under Cloudpeak’s roof as long, and see how quickly the Conclave is satisfied.”", leans: 1 },
     },
     empress: {
       pure: "“He wants to go because he is brave. Make sure he comes back because we asked him to.”",
@@ -266,6 +273,7 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
       brides: {
         qingxue: "*She stands, which an Empress need not.* “Instructor Lan. I lived sixteen years at Azure Peak as its proof of virtue.” *Her voice does not rise.* “A guest of the Alliance learns to smile at the right elders. I will not have him taught that.”",
         sutang: "“Lu Chen? At Azure Peak?” *The chatter stops dead.* “No. He’d tell them the truth about everything. They’d hate him for it. Sect Master. No.”",
+        yunxi: "“Azure Peak is my neighbour, my lord, and I know its north pavilion. Whatever you decide, do not let them keep him past the first snow.”",
       },
     },
     rulings: [
@@ -337,6 +345,7 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
       luchen: { line: "*He is very pale, and very steady.* “Big Brother {surname}, half the boys down there sparred with me at Azure Peak. They think they’re saving the world!” *Formally.* “Let me carry Cloudpeak’s terms down to them. Please.”", leans: 2 },
       qingxue: { line: "*Formal, precise.* “Sect Master {surname}. Point one: the Grand Elder will not kneel. Point two: the banners below will lower themselves, if they are given a reason to. Point three: I will carry the reason down myself.”", leans: 2 },
       baizhan: { line: "*A nod first.* “Thirty sects, Brother. Thirty roads home.” *A pause.* “Give them a paper to carry back. They’ll take it.”", leans: 2 },
+      fengling: { line: "“A champion!” *She grins like a girl at a fair.* “Twelve banners say I take their Sword Elder before he finishes his bow, Sovereign, and I’ve already taken the bets.” *Then, plainly:* “Better one duel than four thousand boys dead in the bamboo. Name me.”", leans: 0 },
     },
     empress: {
       pure: "“There are children of thirty sects down there who believe they are saving the world from a demon. Show them a man instead.”",
@@ -419,6 +428,7 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
       duguxue: { line: "“Thirty sects and nobody to lead them. By the Tomb, that’s not an alliance, that’s a herd.” *She grins.* “Break the chair. Make them come up one at a time. Takes a month, saves a century.”", leans: 3 },
       moqing: { line: "*He turns the astrolabe once in his fingers.* “It was written that the righteous would kneel to Heaven’s chosen and call it virtue, young master.” *A small, mischievous smile.* “It was written. I find I like the past tense.”", leans: 0 },
       qingmo: { line: "*She is writing in the margin of her Annals, fast.* “Strictly speaking, the Alliance never had a chair; the Grand Elder simply sat in it. The record suggests whoever picks it up next will also simply sit.” *She looks up.* “Unless the sects write the rules first.”", leans: 0 },
+      huaqing: { line: "*She regards the white jade square without interest.* “I have presided over thirty councils of quarrelling sects in three thousand years, Sect Master. They quarrel better with someone sitting above them.” *Crisply.* “Keep the seal. Preside. I shall show you which of them to seat nearest the door.”", leans: 2 },
     },
     empress: {
       pure: "“They are frightened and leaderless, and they came to us. Let us not teach them that the only cure for a bad master is a stronger one.”",
@@ -564,6 +574,7 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
       hanfeng: { line: "“He climbed the whole stair on that knee, Commander.” *Gruffly.* “A man who does that to confess isn’t a rioter. He’s a sergeant who lost his officers. Give him back his village.”", leans: 0 },
       qingcheng: { line: "*She reads the tally stick like a page.* “Notched with a Jade Metropolis assessor’s knife, Sect Master, not one of ours. Someone has been collecting in your name and banking in theirs.”", leans: 1 },
       sutang: { line: "“You didn’t hear it from me, but the chief assessor in {region} bought a second house this spring. With a pond.” *Darkly.* “Who needs a pond?”", leans: 1 },
+      fengzhi: { line: "*She takes the tally stick and taps it against her lips, as she does her seal.* “A Metropolis assessor’s knife. Our assessors answer to Us, Sect Master, and this one has been keeping a second book in your name.” *Coolly.* “Find him, and hang those who notched it in the ashes they made. It is decreed.”", leans: 1 },
     },
     empress: {
       pure: "“He climbed all those steps to be hanged so the others would not be. That is not a criminal. That is a headman.”",
@@ -639,6 +650,7 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
       shenlian: { line: "*She sniffs the charm and wrinkles her nose.* “Rice glue and cinnabar, child. The cinnabar is poison if they make you eat it, and I would wager they do.” *Coldly.* “Burn the lot.”", leans: 3 },
       yaoling: { line: "“Mm-hm.” *She already has the girl on her knee, braiding her hair.* “When I was a sprout, frightened villages planted a tree for every fear. Trees are free, Sunlight. Let’s give them trees.”", leans: 0 },
       duguxue: { line: "*She stands up.* “They take little girls and call it mercy?” *Her hand is on her sword.* “By the Tomb. Burn it.”", leans: 3 },
+      yemo: { line: "*She turns the charm over, and her face goes still.* “An Abyss printer’s mark. We sold brides to the sky for a thousand years, villain, until I ended it, and I hanged the last priest who argued.” *Quietly, as ‘I’:* “Arrest the preachers and try them in the market square, where the mothers can watch. I want them judged, not merely burned.”", leans: 2 },
     },
     empress: {
       pure: "“A child walked three days to ask us for her sister. Whatever else we do, the sister comes home today.”",

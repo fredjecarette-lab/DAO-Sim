@@ -4554,6 +4554,10 @@ export default function App() {
         open={throneOpen}
         game={game}
         onClose={() => setThroneOpen(false)}
+        onGoToCourt={(realmId) => {
+          setThroneOpen(false);
+          handleActionJump("expeditions", `court:${realmId}`);
+        }}
         onAudience={() => {
           const p = nextPetition(game);
           if (p && audiencesWaiting(game) > 0) setAudienceId(p.id);

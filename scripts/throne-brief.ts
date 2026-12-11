@@ -16,6 +16,8 @@ import { PETITIONS } from "../src/data/throne/petitions";
 import { createFullCompanionRoster } from "../src/data/companionsRoster";
 import { COMPANION_ART_SETS } from "../src/data/companionIllustrations";
 import { PETITIONER_FIGURES, existingArt } from "./art-catalogue";
+import { REALM_REGION } from "../src/game/realmCourts";
+import { DOMAIN_COURTS } from "../src/data/domains";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const OUT = path.join(ROOT, "docs/gemini-content/THRONE_BRIEF.md");
@@ -29,6 +31,8 @@ const PAINT: Record<string, string> = {
     "The same hall as throne/hall, same view and light, with one change: a second, slightly lower seat of carved phoenix-jade set at the throne's left (our left as we face it), a silk cushion and a fan resting on it. Both seats empty, the Empress's as grand as the Sovereign's but softer, vermilion and gold where his is jade and black.",
   conclave:
     "The same hall as throne/hall, filled by the Righteous Alliance: dozens of white and pale-blue sect banners on tall poles crowd the length of the hall between the ministers' seats, each with a different sect's emblem (sword, crane, lotus, mountain), their bearers' shadows long on the jade floor. The throne at the top of the nine steps is still empty; the hall feels besieged and very quiet. Cold morning light, incense smoke torn by a draught from the open doors.",
+  hall_realms:
+    "The same hall as throne/hall on an audience day of the allied realms: along both rows of ministers' seats sit the realm sovereigns, a row of women in their own realms' colours (a misty white fairy, a crimson hot-spring demoness, a princess in merchant gold, a frost queen in white fur, a war-queen in lacquered armour, an empress in black and violet, a saintess under stars), each with a small banner of her realm behind her seat. Seen from the far end of the hall, small figures, faces not detailed (so any of them may be absent on a given day). The throne at the top of the steps is empty, waiting. Warm, festive, proud: silk banners, lanterns lit.",
   seal_rite: "An appointment in the same hall: a figure kneels on the jade floor at the foot of the throne steps, both hands raised to receive a carved seal on a red silk cord from the Sovereign's hand (only his sleeve and hand in frame, at the top of the steps). Seen from the side, a little low. The kneeling figure is seen from behind or in shadow so that it could be anyone, man or woman. Incense smoke curls between them; the ministers' seats blur in the background.",
 };
 
@@ -57,7 +61,7 @@ const PETITIONER: Record<string, string> = {
   child: "A village child of about ten in a too-big jacket, holding a basket with something wrapped in cloth, standing very straight and very frightened.",
 };
 
-const hallRows = (["hall", "hall_empress", "seal_rite"] as const).filter((id) => !has("throne", id));
+const hallRows = (["hall", "hall_empress", "hall_realms", "seal_rite"] as const).filter((id) => !has("throne", id));
 /** A grave case's text as a painting prompt: the player and the region named plainly, no stage directions. */
 const prompt = (t: string) =>
   t
@@ -67,10 +71,16 @@ const prompt = (t: string) =>
     .replace(/\{region\}/g, "a troubled valley")
     .replace(/\*/g, "");
 const graveRows = PETITIONS.filter((p) => p.grave && !has("audience", p.id));
+/** Each realm's own case: the first ordinary case in the region of a realm's court where its sovereign speaks. */
+const realmCases = DOMAIN_COURTS.flatMap((d) => {
+  const p = PETITIONS.find((x) => !x.grave && x.alliance === undefined && x.region === REALM_REGION[d.realmId] && x.overrides?.[d.companionId]);
+  return p ? [{ p, maiden: roster.get(d.companionId)?.name ?? d.companionId, realm: d.courtName }] : [];
+});
+const realmRows = realmCases.filter((r) => !has("audience", r.p.id));
 const sealRows = OFFICES.filter((o) => !has("seals", o.id));
 const figures = [...new Set([...PETITIONER_FIGURES, ...PETITIONS.map((p) => p.petitioner.figure)])];
 const figureRows = figures.filter((f) => !has("petitioners", f));
-const total = hallRows.length + sealRows.length + figureRows.length + graveRows.length;
+const total = hallRows.length + sealRows.length + figureRows.length + graveRows.length + realmRows.length;
 const fitIds = [...new Set(OFFICES.flatMap((o) => o.fits))].filter((id) => roster.has(id));
 
 const md = `# Gemini brief: the Throne Audience (${total} pictures)
@@ -115,6 +125,12 @@ ${figureRows.map((f) => `### \`petitioners/${f}.webp\`\n- **Paint:** ${PETITIONE
 ${graveRows.length ? `## The grave cases (${graveRows.length})
 ${graveRows.map((p) => `### \`audience/${p.id}.webp\` · ${p.title}\n- **The case:** ${prompt(p.text)}\n- **Petitioner:** ${p.petitioner.name}`).join("\n\n")}
 ` : ""}
+${realmRows.length ? `## Each realm's own case (${realmRows.length})
+A case from each allied realm, heard at the Throne with that realm's sovereign present. Paint the place and the matter
+of the case (same format as the grave cases); the sovereign may stand at one side, small, recognisable by her colours
+(see \`references/companions/\`), but the case is the subject.
+${realmRows.map((r) => `### \`audience/${r.p.id}.webp\` · ${r.p.title} (${r.realm})\n- **The case:** ${prompt(r.p.text)}\n- **Petitioner:** ${r.p.petitioner.name}\n- **Her realm's sovereign:** ${r.maiden}`).join("\n\n")}
+` : ""}
 ## References
 - \`references/companions/\`: the companions who may hold the offices (${fitIds.map((id) => roster.get(id)!.name).join(", ")}),
   for the style only; none of them is in these pictures.
@@ -125,6 +141,7 @@ ${graveRows.map((p) => `### \`audience/${p.id}.webp\` · ${p.title}\n- **The cas
 throne-batch-N.zip
   throne/hall.webp
   throne/hall_empress.webp
+  throne/hall_realms.webp
   throne/seal_rite.webp
   audience/<petition id>.webp
   seals/<office>.webp        (transparent)
@@ -136,7 +153,7 @@ If the hall looks like a place where a villain could rule well, it's right.
 `;
 fs.writeFileSync(OUT, md.replace(/\n{3,}/g, "\n\n"));
 console.log(
-  `Wrote ${path.relative(ROOT, OUT)}: ${total} pictures (${hallRows.length} hall, ${sealRows.length} seals, ${figureRows.length} petitioners, ${graveRows.length} grave cases).`
+  `Wrote ${path.relative(ROOT, OUT)}: ${total} pictures (${hallRows.length} hall, ${sealRows.length} seals, ${figureRows.length} petitioners, ${graveRows.length} grave cases, ${realmRows.length} realm cases).`
 );
 
 const zi = process.argv.indexOf("--zip");

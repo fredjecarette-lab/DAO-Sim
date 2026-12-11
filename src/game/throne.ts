@@ -7,6 +7,8 @@
 // Phase 2-3: the Righteous Alliance's pressure (rulings, demonic story choices, the Envoy) brings its own cases;
 // grave cases jump the queue and send a letter; a region in unrest sends an unrest case; the Empress can be left to
 // decide, and once a chapter she may stay a grave ruling she disagrees with.
+// The court is built around its women: most best fits are women (src/data/throne/offices.ts), and the realm maidens
+// who keep their own domains sit at court on audience days once their realm is won (throneBonus.ts maidenAtCourt).
 import type { Companion, GameState } from "../types/game";
 import type { AudiencePetition, AudienceRuling, ClimaxScene, CourtVoice, OfficeDef, OfficeId, ThroneState } from "../types/throne";
 import type { CompanionNature } from "../types/companionStory";
@@ -21,9 +23,10 @@ import { zoneUnlocked } from "./martialEngine";
 import { getHousehold } from "./household";
 import { addToInbox } from "./inbox";
 import { computeRomanceStage } from "../data/gameData";
-import { THRONE_RULES, fitMult, getThrone, peakPressure, holderOf, isFit, pressureShown, regionOrder, throneValue, withPressure } from "./throneBonus";
+import { REALM_REGION } from "./realmCourts";
+import { THRONE_RULES, atCourt, fitMult, getThrone, isRealmMaiden, maidenAtCourt, peakPressure, holderOf, isFit, pressureShown, regionOrder, throneValue, withPressure } from "./throneBonus";
 
-export { THRONE_RULES, getPressure, getThrone, holderOf, isFit, peakPressure, regionOrder } from "./throneBonus";
+export { THRONE_RULES, atCourt, getPressure, getThrone, holderOf, isFit, isRealmMaiden, maidenAtCourt, peakPressure, regionOrder } from "./throneBonus";
 
 /** The story chapter, 1-based (“Chapter III” = 3). */
 export const storyChapter = (state: Pick<GameState, "storyChapterIndex">) => (state.storyChapterIndex ?? 0) + 1;
@@ -40,10 +43,13 @@ export function officeOf(state: Pick<GameState, "throne">, companionId: string):
   return (Object.keys(offices) as OfficeId[]).find((k) => offices[k] === companionId);
 }
 
-/** Why a companion can't take an office now (short, for the picker), or null when they can. */
-export function serveBlock(c: Companion): string | null {
-  if (!c.recruited) return "Not met";
-  if (c.staysInDomain) return "In their domain";
+/** Why a companion can't take an office now (short, for the picker), or null when they can. A realm maiden who keeps
+ *  her domain may serve once she sits at court (her realm won or wed to you); the rest is the same. */
+export function serveBlock(c: Companion, state?: { realmStatus?: GameState["realmStatus"] }): string | null {
+  if (c.staysInDomain) {
+    if (!isRealmMaiden(c)) return "In their domain";
+    if (!maidenAtCourt(state, c)) return "Realm not won";
+  } else if (!c.recruited) return "Not met";
   if (c.strained) return "Strained";
   if (bondRung(c) < THRONE_RULES.rungMin) return "Needs a bond scene";
   if (c.trust < THRONE_RULES.trustMin) return `Trust ${THRONE_RULES.trustMin}`;
@@ -59,19 +65,24 @@ export interface Candidate {
   holds?: OfficeId;
 }
 
-/** Everyone at Cloudpeak who could be asked, best fits first, then those who can serve, then by Trust. */
+/** Everyone at court who could be asked (realm maidens who sit at court too): best fits first, in the office's order
+ *  (women first), then those who can serve, women before men where tied, then by Trust. */
 export function candidates(state: GameState, office: OfficeId): Candidate[] {
+  const fits = officeDef(office).fits;
+  const rank = (x: Candidate) => (x.fit ? 2 : 0) + (x.block || x.holds ? 0 : 1);
   return state.companions
-    .filter((c) => c.recruited && !c.staysInDomain)
+    .filter((c) => atCourt(state, c))
     .map((c) => {
       const holds = officeOf(state, c.id);
-      return { c, fit: isFit(office, c.id), block: serveBlock(c), holds: holds && holds !== office ? holds : undefined };
+      return { c, fit: isFit(office, c.id), block: serveBlock(c, state), holds: holds && holds !== office ? holds : undefined };
     })
-    .sort((a, b) => {
-      const ra = (a.block || a.holds ? 0 : 2) + (a.fit ? 1 : 0);
-      const rb = (b.block || b.holds ? 0 : 2) + (b.fit ? 1 : 0);
-      return rb - ra || b.c.trust - a.c.trust;
-    });
+    .sort(
+      (a, b) =>
+        rank(b) - rank(a) ||
+        (a.fit && b.fit ? fits.indexOf(a.c.id) - fits.indexOf(b.c.id) : 0) ||
+        Number(b.c.gender === "female") - Number(a.c.gender === "female") ||
+        b.c.trust - a.c.trust
+    );
 }
 
 const bumpTrust = (companions: Companion[], deltas: Record<string, number>): Companion[] =>
@@ -83,7 +94,7 @@ const logLine = (state: GameState, text: string) => [`Day ${state.day}: ${text}`
 export function appoint(state: GameState, office: OfficeId, companionId: string): GameState {
   const c = state.companions.find((x) => x.id === companionId);
   const t = getThrone(state);
-  if (!c || !officeOpen(state, office) || serveBlock(c) || t.offices[office] === companionId) return state;
+  if (!c || !officeOpen(state, office) || serveBlock(c, state) || t.offices[office] === companionId) return state;
   const held = officeOf(state, companionId);
   if (held) return state;
   const prev = t.offices[office];
@@ -285,6 +296,8 @@ export interface RulingResult {
   flags: string[];
   /** Change to the Righteous Alliance's pressure. */
   pressure: number;
+  /** A realm maiden whose counsel you followed in her own realm's case warms to you. */
+  affection: Record<string, number>;
 }
 
 /** What a ruling would do now, with the offices' effects applied. */
@@ -304,6 +317,11 @@ export function rulingResult(state: GameState, p: AudiencePetition, i: number): 
     if (holder) add(holder.id, n);
   }
   for (const k of Object.keys(trust)) if (!trust[k]) delete trust[k];
+  // Her realm's case, her counsel followed: the realm maiden warms to you (her court lies in that region).
+  const affection: Record<string, number> = {};
+  const region = caseRegion(state, p);
+  for (const v of courtVoices(state, p))
+    if (v.leans === i && isRealmMaiden(v.c) && REALM_REGION[v.c.homeRealmId] === region) affection[v.c.id] = THRONE_RULES.counselAffection;
   return {
     renown: Math.round(renown > 0 ? renown * (1 + throneValue(state, "renownMult")) : renown),
     dread: Math.round(dread > 0 ? dread * (1 + throneValue(state, "dreadMult")) : dread),
@@ -313,6 +331,7 @@ export function rulingResult(state: GameState, p: AudiencePetition, i: number): 
     trust,
     flags: [`aud_${p.id}_${i}`, ...(r.setFlag ? [r.setFlag] : [])],
     pressure: r.pressure ?? (r.path === "demon" ? THRONE_RULES.demonRulingPressure : 0),
+    affection,
   };
 }
 
@@ -335,7 +354,7 @@ export function holdAudience(state: GameState, petitionId: string, i: number, po
     order,
     ...(p.unrest ? { unrestFor: { ...(t.unrestFor ?? {}), [p.id]: region } } : {}),
   };
-  return {
+  const ruled: GameState = {
     ...state,
     throne,
     stones: state.stones + res.stones,
@@ -349,6 +368,7 @@ export function holdAudience(state: GameState, petitionId: string, i: number, po
     storyFlags: [...state.storyFlags, ...res.flags.filter((f) => !state.storyFlags.includes(f))],
     log: logLine(state, `Audience: ${p.title}.`),
   };
+  return Object.entries(res.affection).reduce((g, [id, n]) => bumpBond(g, id, { affection: n }), ruled);
 }
 
 /** A companion's Affection or Trust moved (the Empress's). */
@@ -416,6 +436,10 @@ export function rulingFacts(state: GameState, p: AudiencePetition, res: RulingRe
     const c = state.companions.find((x) => x.id === id);
     if (c) out.push(`${c.name} Trust ${sign(n)}`);
   }
+  for (const [id, n] of Object.entries(res.affection ?? {})) {
+    const c = state.companions.find((x) => x.id === id);
+    if (c) out.push(`${c.name} Affection ${sign(n)}`);
+  }
   return out;
 }
 
@@ -439,7 +463,7 @@ export function throneFacts(state: GameState, pool: AudiencePetition[] = PETITIO
 export function emptySeal(state: GameState): OfficeDef | undefined {
   if (!hallRestored(state)) return undefined;
   const t = getThrone(state);
-  const able = state.companions.some((c) => !serveBlock(c) && !officeOf(state, c.id));
+  const able = state.companions.some((c) => !serveBlock(c, state) && !officeOf(state, c.id));
   return able ? openOffices(state).find((o) => !t.offices[o.id] || !holderOf(state, o.id)) : undefined;
 }
 
@@ -455,8 +479,9 @@ export interface ClimaxLine {
 }
 
 /** A climax's pages as they play now: an office speaks through its holder, "empress" through the Principal Consort,
- *  a companion id only once recruited; an empty seat reads its fallback narration, or is skipped without one. Two
- *  pages in a row from the same person (Qing Mo by name, then as Astrologer) become one. */
+ *  a companion id only once at court (recruited, or a realm maiden who sits at court); an empty seat reads its
+ *  fallback narration, or is skipped without one. Two pages in a row from the same person (Qing Mo by name, then as
+ *  Astrologer) become one. */
 export function resolveClimax(state: GameState, scene: ClimaxScene): ClimaxLine[] {
   const out: ClimaxLine[] = [];
   for (const page of scene.pages) {
@@ -468,7 +493,7 @@ export function resolveClimax(state: GameState, scene: ClimaxScene): ClimaxLine[
         ? holderOf(state, office.id)
         : page.speaker === "empress"
           ? empressOf(state)
-          : state.companions.find((x) => x.id === page.speaker && x.recruited);
+          : state.companions.find((x) => x.id === page.speaker && atCourt(state, x));
       if (c) line = { c, role: office ? office.name : page.speaker === "empress" ? "Empress" : undefined, text: page.text };
       else if (page.fallback) line = { text: page.fallback };
     }

@@ -1,4 +1,4 @@
-# Gemini brief: the Throne Audience (27 pictures)
+# Gemini brief: the Throne Audience (37 pictures)
 
 Hello Gemini! This is a standalone brief: everything you need is in this zip. Please send your work back as zips
 with the folder layout under “What to deliver”.
@@ -28,12 +28,15 @@ Alliance's warrants, the Conclave) get a painting of their own.
   companions; nobody from the references.
 - Tasteful and atmospheric; no text, no frame, no signature.
 
-## The hall (3)
+## The hall (4)
 ### `throne/hall.webp`
 - **Paint:** Cloudpeak's old main hall, restored: a long hall of dark lacquered pillars and jade floor tiles, morning light falling through high lattice windows onto an empty dragon-jade throne at the top of nine steps. Two rows of carved seats face each other down the length of the hall for the ministers, empty and waiting. Incense haze, gold leaf on the beams, the mountain mist visible through the open doors at the far end. Grand but lived in: a brazier lit, a scroll left on a seat.
 
 ### `throne/hall_empress.webp`
 - **Paint:** The same hall as throne/hall, same view and light, with one change: a second, slightly lower seat of carved phoenix-jade set at the throne's left (our left as we face it), a silk cushion and a fan resting on it. Both seats empty, the Empress's as grand as the Sovereign's but softer, vermilion and gold where his is jade and black.
+
+### `throne/hall_realms.webp`
+- **Paint:** The same hall as throne/hall on an audience day of the allied realms: along both rows of ministers' seats sit the realm sovereigns, a row of women in their own realms' colours (a misty white fairy, a crimson hot-spring demoness, a princess in merchant gold, a frost queen in white fur, a war-queen in lacquered armour, an empress in black and violet, a saintess under stars), each with a small banner of her realm behind her seat. Seen from the far end of the hall, small figures, faces not detailed (so any of them may be absent on a given day). The throne at the top of the steps is empty, waiting. Warm, festive, proud: silk banners, lanterns lit.
 
 ### `throne/seal_rite.webp`
 - **Paint:** An appointment in the same hall: a figure kneels on the jade floor at the foot of the throne steps, both hands raised to receive a carved seal on a red silk cord from the Sovereign's hand (only his sleeve and hand in frame, at the top of the steps). Seen from the side, a little low. The kneeling figure is seen from behind or in shadow so that it could be anyone, man or woman. Incense smoke curls between them; the ministers' seats blur in the background.
@@ -127,8 +130,57 @@ Alliance's warrants, the Conclave) get a painting of their own.
 - **The case:** Since the Conclave, Azure Peak’s Grand Elder has gone into seclusion and not come out, and thirty sects cannot agree who speaks for the Righteous Alliance. Envoy Lan Shouzheng sets the Conclave’s chairing seal, a square of white jade, on the throne’s lowest step. “They sent me, Sect Master Mo, because I am the only one of us who has never lied to you. It is not a great distinction.” He straightens. “The sects ask what Cloudpeak wishes done with the Alliance.”
 - **Petitioner:** Envoy Lan Shouzheng of Azure Peak
 
+## Each realm's own case (9)
+A case from each allied realm, heard at the Throne with that realm's sovereign present. Paint the place and the matter
+of the case (same format as the grave cases); the sovereign may stand at one side, small, recognisable by her colours
+(see `references/companions/`), but the case is the subject.
+### `audience/aud_fogchill.webp` · Fog-Chill on the Road (The Lotus Pavilion of Azure Mist)
+- **The case:** Physician Gou bows between coughs. “The fog-chill is back, Sovereign, and this time it rides the valley road. The pilgrims climbing to Cloudpeak since the tournament carry it from hamlet to hamlet. The woodcutters want the road shut with logs; the inns want it open and the coughing kept quiet; I want a week’s sleep and two hundred doses I cannot brew.”
+- **Petitioner:** Physician Gou of the valley road
+- **Her realm's sovereign:** Fairy Yun Xi
+
+### `audience/aud_lantern.webp` · The Boy Who Rowed the Knife (The Crimson Steam Throne)
+- **The case:** Granny Hong sets a lotus lamp on the throne’s lowest step as if the hall were a pond. “On the night of the lantern festival my grandson Ah Shui rowed a woman up the marsh channel to Cloudpeak’s cliff. She paid him in a jade seal from above the clouds, and he thought it was his lucky night. Your watch took him three days ago. He is fifteen, Sovereign, and very stupid, and all I have.”
+- **Petitioner:** Granny Hong, lantern-keeper of the causeway
+- **Her realm's sovereign:** Demoness Chi Lian
+
+### `audience/aud_fangdebt.webp` · The Ledger Under the Mountain (The Emerald Spire of the Metropolis)
+- **The case:** Foreman Pan has washed the cold-iron dust off his hands for the audience and missed his eyebrows. “Sovereign, the Fang clan owed my gangs four months’ wages for the deep galleries. Now the whole city says the Fang debts are yours, bought quietly and held tight. So I have come to collect from the man who holds them. Politely. With two hundred picks waiting outside the city, also politely.”
+- **Petitioner:** Foreman Pan of the Metropolis quarry gangs
+- **Her realm's sovereign:** Princess Feng Zhi
+
+### `audience/aud_withered.webp` · Fields the Cauldron Ate (The Sunken Spring Pavilion)
+- **The case:** Elder Bo holds out a handful of grey dust that was once silver-leaf ginseng. “Three generations my family farmed the Sanctuary’s outer terraces, Sovereign. Since the cauldron fell, nothing grows there but bronze-coloured weeds. Sixty families came down the hill to your Bamboo Hollows and broke ground by the stream, and Hunter Wen’s people say that ground has been theirs since their great-grandfathers’ day.”
+- **Petitioner:** Elder Bo of the Sanctuary terraces
+- **Her realm's sovereign:** Matron Xuan Ji
+
+### `audience/aud_b_deserters.webp` · Deserters in the Snow (The Frozen Citadel)
+- **The case:** Sergeant Bao Shi has frost-black fingertips and a wedding-guard sash he has turned inside out. Forty of the guard walked off the southern pass after a winter unpaid, every coin in Frostveil spent on silk and sentries for a wedding, and they now shelter in Grandmother Ulan’s yak camp, eating her herd. “Marshal Yan says you feed soldiers before you speak to them,” he says. “Frostveil hangs deserters. We came to see which of you was right about us.”
+- **Petitioner:** Sergeant Bao Shi of the Frostveil wedding guard
+- **Her realm's sovereign:** Queen Leng Shuang
+
+### `audience/aud_c_foundlings.webp` · The Cardinal’s Foundlings (The Obsidian Throne of the Velvet Abyss)
+- **The case:** Cardinal Yin fled upward through the crack in the sky and left his legions behind in the dark. Three hundred of them have hidden in the silk galleries of the Underways ever since: foundlings, every one, raised in the Cardinal’s barracks as he raised Ye Xuan and taught that they were meant for something. Lieutenant Wu Ji, twenty and already grey at the temples, kneels in a coat with the Cardinal’s sigil cut off. “The Velvet court wants our heads for the coup. We were told what to be from the cradle, Sovereign. We would like someone to tell us we can stop.”
+- **Petitioner:** Lieutenant Wu Ji of the Cardinal’s broken legions
+- **Her realm's sovereign:** Empress Ye Mo
+
+### `audience/aud_b_millet.webp` · Millet Left Standing (The War Tent of the Twelve Banners)
+- **The case:** Widow Kang brings a sheaf of millet so ripe it has begun to rot on the stalk. The war-god’s recruiters went through the villages on the edge of the Ashen Blade Wastes in spring and took every son who could hold a spear; there is no one left to bring the harvest in, and the first frost is ten days off. “Quartermaster Su says the legions have grain to spare, but not for widows,” she says. “They call you the villain of the age. I came to see whether villains can reap.”
+- **Petitioner:** Widow Kang of the Wastes’ edge villages
+- **Her realm's sovereign:** War-Queen Feng Ling
+
+### `audience/aud_c_edict.webp` · The Patriarch’s Last Edict (The Cloud Throne of the Upper Heavens)
+- **The case:** Elder Yun unrolls an edict on the hall floor. It bears Patriarch Cang’s own jade seal and grants the sounding grounds of the cloud whales, which his islands have fished for nine hundred years, to House Shangguan of the Citadel, with the islands thrown in. House Shangguan’s men arrived with it a week ago and began driving piers. “The seal is true,” the old man says. “But it is dated three days after the Patriarch received you among his stopped clocks, Sovereign, and he wrote nothing more in his own name after that.”
+- **Petitioner:** Elder Yun of the cloud-island fisherfolk
+- **Her realm's sovereign:** Empress Hua Qing
+
+### `audience/aud_c_wardens.webp` · The Wardens Who Took Off Their Lacquer (The Scarlet Throne at the Edge of the Sky)
+- **The case:** At the last inn before the Desk, forty Correction wardens have hung their red lacquer on the innkeeper’s pegs and refuse to put it back on. For an age they patrolled the margins of the Script and erased whatever it disliked; now the margins are full of ash and nobody sends them orders. Their spokesman kneels with a cracked mask held in both hands. “We would like to be something else, Sovereign. We were never written as anything else. We are told you know the trick.”
+- **Petitioner:** Third-of-the-Margin, a Correction warden
+- **Her realm's sovereign:** Matriarch Chi Yue
+
 ## References
-- `references/companions/`: the companions who may hold the offices (Xie Wuyou, Zhao Linyu, Liu Qing, Yan Luo, Han Feng, Dugu Xue, Gu Wen, Shen Lian, Lin Yue, Yao Ling, Gu Qingcheng, Su Tang, Hua Qian, Lu Chen, Bai Zhan, Su Qingxue, Yan Feiyan, Ling Xiao, Tie Shan, Qin Shuang, Yan Ming, Xiu Yin, Mo Qing, Qing Mo),
+- `references/companions/`: the companions who may hold the offices (Ye Wan'er, Princess Feng Zhi, Zhao Linyu, Liu Qing, Xie Wuyou, Queen Leng Shuang, Empress Ye Mo, Shen Yi, Dugu Xue, Yan Luo, Han Feng, Lin Yue, Shen Lian, Yao Ling, Matron Xuan Ji, Gu Wen, Gu Qingcheng, Su Tang, Hua Qian, Demoness Chi Lian, Empress Hua Qing, Su Qingxue, Ming Yue, Lu Chen, Bai Zhan, War-Queen Feng Ling, Matriarch Chi Yue, Qin Shuang, Bai Ruoxi, Yan Feiyan, Ling Xiao, Xiu Yin, Yan Ming, Fairy Yun Xi, Tie Shan, Saintess Xing Lan, Qing Mo, Shu Yao, Mo Qing),
   for the style only; none of them is in these pictures.
 - `references/hall_style.webp`: an existing painting of Cloudpeak's grand halls, for the architecture and palette.
 
@@ -137,6 +189,7 @@ Alliance's warrants, the Conclave) get a painting of their own.
 throne-batch-N.zip
   throne/hall.webp
   throne/hall_empress.webp
+  throne/hall_realms.webp
   throne/seal_rite.webp
   audience/<petition id>.webp
   seals/<office>.webp        (transparent)

@@ -1,3 +1,4 @@
+import { COURT_ORDER_GAIN, REALM_REGION, realmCourtsAtThrone, withCourtOrder } from "../src/game/realmCourts";
 import { spawnSync } from "node:child_process";
 // Engine tests: save loading, story consequences and mending, epilogue coverage, hunting and
 // offline progress. No browser needed.
@@ -135,7 +136,7 @@ import { clearReadInbox, markInboxRead } from "../src/game/inbox";
 import { itemSellPrice, type OfferKind } from "../src/game/skillsEngine";
 import { VENTURES } from "../src/data/patronage/ventures";
 import { collectLifeBonuses } from "../src/data/skills/bonuses";
-import { OFFICES } from "../src/data/throne/offices";
+import { OFFICES, REALM_MAIDENS } from "../src/data/throne/offices";
 import { PETITIONS as AUDIENCES } from "../src/data/throne/petitions";
 import {
   answerVeto,
@@ -148,6 +149,7 @@ import {
   empressLean,
   empressSay,
   holdAudience,
+  holderOf,
   markClimaxSeen,
   nextPetition,
   officeOpen,
@@ -3338,6 +3340,33 @@ test("throne: offices fit real companions, each with a seal line", () => {
   }
 });
 
+test("throne: the court's heart is its women: every office has women among its best fits, listed first", () => {
+  const byId = new Map(fresh().companions.map((c) => [c.id, c]));
+  const woman = (id: string) => byId.get(id)?.gender === "female";
+  for (const o of OFFICES) {
+    const women = o.fits.filter(woman);
+    assert.ok(women.length >= 3, `${o.id}: only ${women.length} women among its fits`);
+    assert.ok(women.length > o.fits.length - women.length, `${o.id}: the men outnumber the women`);
+    assert.ok(woman(o.fits[0]), `${o.id}: a woman should head its fits`);
+  }
+  // Every realm maiden suits at least one office, and her seal line knows her (the realm sits at Cloudpeak).
+  assert.equal(REALM_MAIDENS.length, 10);
+  for (const id of REALM_MAIDENS) {
+    assert.ok(byId.get(id)?.staysInDomain && woman(id), `${id}: not a realm maiden`);
+    assert.ok(OFFICES.some((o) => o.fits.includes(id) && o.sealLines[id]), `${id}: fits no office`);
+  }
+});
+
+test("throne: every case lets the women speak: two or more women's own lines among its offices' fits", () => {
+  const byId = new Map(fresh().companions.map((c) => [c.id, c]));
+  for (const p of AUDIENCES) {
+    const fits = new Set(p.offices.flatMap((o) => OFFICES.find((x) => x.id === o)!.fits));
+    const women = Object.keys(p.overrides).filter((id) => byId.get(id)?.gender === "female" && fits.has(id));
+    assert.ok(women.length >= 2, `${p.id}: only ${women.length} women's lines among its offices`);
+    for (const [id, v] of Object.entries(p.overrides)) assert.ok(v.leans !== undefined && v.leans >= 0 && v.leans < p.rulings.length, `${p.id}: ${id} has no valid lean`);
+  }
+});
+
 test("throne: petitions are well formed (indices, regions, offices, speakers)", () => {
   const ids = new Set(fresh().companions.map((c) => c.id));
   const offices = new Set(OFFICES.map((o) => o.id));
@@ -3380,7 +3409,58 @@ test("throne: who can serve, and when offices open", () => {
   assert.ok(serveBlock({ ...xie(), recruited: false }));
   assert.equal(candidates(s, "chancellor")[0].c.id, "xiewuyou");
   assert.ok(candidates(s, "chancellor")[0].fit);
+  // The picker: best fits first in the office's order (women first), then women before men where tied.
+  const both = atChapter(serving(fresh(), "xiewuyou", "zhaolinyu", "luchen", "linyue"), 3);
+  assert.deepEqual(candidates(both, "chancellor").slice(0, 4).map((x) => x.c.id), ["zhaolinyu", "xiewuyou", "linyue", "luchen"]);
   assert.equal(appoint(s, "envoy", "xiewuyou"), s, "an office not open yet");
+});
+
+test("throne: a realm maiden sits at court once her realm is won, though she keeps her domain", () => {
+  const s0 = atChapter(fresh(), 6);
+  const first = getCompanionPack("lengshuang")?.milestones.find((m) => m.stageNum === 1)?.id;
+  const ready = (s: GameState): GameState => ({
+    ...s,
+    companions: s.companions.map((c) => (c.id === "lengshuang" ? { ...c, trust: 50, completedMilestones: first ? [first] : [] } : c)),
+  });
+  const queen = (s: GameState) => s.companions.find((c) => c.id === "lengshuang")!;
+  const away = ready(s0);
+  assert.ok(queen(away).staysInDomain && !queen(away).recruited);
+  assert.equal(serveBlock(queen(away), away), "Realm not won");
+  assert.ok(!candidates(away, "justice").some((x) => x.c.id === "lengshuang"), "unwon: not in the picker");
+  assert.equal(appoint(away, "justice", "lengshuang"), away);
+  const won: GameState = { ...away, realmStatus: { ...away.realmStatus, frostveil_domain: "allied" } };
+  assert.equal(serveBlock(queen(won), won), null);
+  const top = candidates(won, "justice")[0];
+  assert.deepEqual([top.c.id, top.fit, top.block], ["lengshuang", true, null], "a won realm's queen heads the Justice picker");
+  const seated = appoint(won, "justice", "lengshuang");
+  assert.equal(seated.throne?.offices.justice, "lengshuang");
+  assert.equal(holderOf(seated, "justice")?.id, "lengshuang");
+  assert.ok(queen(seated).staysInDomain, "she keeps her own court");
+  // The other rules still hold: Trust, a bond scene, not strained.
+  assert.ok(serveBlock({ ...queen(won), trust: 10 }, won));
+  assert.ok(serveBlock({ ...queen(won), completedMilestones: [] }, won));
+  // Without the realm: only when wed to you (Affection alone doesn't seat her; her court and seat open together).
+  assert.ok(serveBlock({ ...queen(away), affection: 90 }, away));
+  assert.equal(serveBlock({ ...queen(away), recruited: true }, away), null);
+  // A realm lost again: she no longer sits at court, and her seat is empty.
+  const lost: GameState = { ...seated, realmStatus: { ...seated.realmStatus, frostveil_domain: "destroyed" } };
+  assert.equal(holderOf(lost, "justice"), undefined);
+  // Her climax page plays once she sits at court.
+  const scene: ClimaxScene = { beatId: "t_q", pages: [{ speaker: "lengshuang", text: "The Queen.", fallback: "Frost." }] };
+  assert.equal(resolveClimax(away, scene)[0].text, "Frost.");
+  assert.equal(resolveClimax(won, scene)[0].c?.id, "lengshuang");
+  // Her realm's case (Frostveil): following her counsel warms her; another realm's case doesn't.
+  const deserters = AUDIENCES.find((x) => x.id === "aud_b_deserters")!;
+  const lean = deserters.overrides?.lengshuang?.leans;
+  assert.ok(lean !== undefined, "the Snow Queen speaks in Frostveil's case");
+  const ready5 = { ...seated, throne: { ...seated.throne!, banked: 2 } };
+  assert.equal(rulingResult(ready5, deserters, lean!).affection.lengshuang, THRONE_RULES.counselAffection);
+  const other = (lean! + 1) % deserters.rulings.length;
+  assert.equal(rulingResult(ready5, deserters, other).affection.lengshuang, undefined);
+  // A case judged at her own court steadies Frostveil's Order at the Throne.
+  const zi = REALM_REGION.frostveil_domain;
+  assert.equal(regionOrder(withCourtOrder(seated, "frostveil_domain"), zi), regionOrder(seated, zi) + COURT_ORDER_GAIN);
+  assert.deepEqual(realmCourtsAtThrone(won, Date.now()).map((r) => r.realmId), ["frostveil_domain"]);
 });
 
 test("throne: one office each; replacing and dismissing cost Trust", () => {
@@ -3555,11 +3635,11 @@ const wedTo = (s: GameState, id: string): GameState => ({
 const affOf = (s: GameState, id: string) => s.companions.find((c) => c.id === id)!.affection;
 
 test("throne: the Marshal, the Master of Works and the Astrologer give their bonuses", () => {
-  const s0 = atChapter(serving(fresh(), "tieshan", "yanming", "moqing", "luchen"), 6);
+  const s0 = atChapter(serving(fresh(), "qinshuang", "yanming", "moqing", "luchen"), 6);
   assert.ok(officeOpen(s0, "marshal") && officeOpen(s0, "works") && !officeOpen(s0, "astrologer"));
   assert.ok(officeOpen(atChapter(s0, 9), "astrologer"));
   assert.equal(throneCampaignBonus(s0), 0);
-  assert.ok(Math.abs(throneCampaignBonus(appoint(s0, "marshal", "tieshan")) - 0.08) < 1e-9);
+  assert.ok(Math.abs(throneCampaignBonus(appoint(s0, "marshal", "qinshuang")) - 0.08) < 1e-9);
   assert.ok(Math.abs(throneCampaignBonus(appoint(s0, "marshal", "luchen")) - 0.048) < 1e-9, "60% for someone else");
   const works = appoint(s0, "works", "yanming");
   const base = getBuildingUpgradeCost("spirit_vein", 4).stones ?? 0;

@@ -22,6 +22,9 @@ export const PETITIONS_C: AudiencePetition[] = [
       yanfeiyan: { line: "*He counts on his fingers and stops at eight.* “Eight hundred walked out of the Iron Gate, my lord. Twenty-two hundred stayed. Nobody ever let us walk for them.” *Hoarse.* “Same road for both. The dead don’t keep score.”", leans: 0 },
       tieshan: { line: "*He sets down the cold bun he was saving.* “Buried men from both legions at the forge town. Same size holes.” *A pause.* “Pave the road, Sect Master. Wide enough for two.”", leans: 0 },
       hanfeng: { line: "“Heh. Two old armies on one road in the dark, with wine in them? That’s a third war by midnight.” *He taps his gourd.* “One night each, Commander, and a full gourd for whoever keeps the peace.”", leans: 1 },
+      fengling: { line: "*She is quiet, which nobody here has seen before.* “I count my dead, Sovereign. Every banner, every name, every year on this night.” *Then, like a drum:* “Let them walk together. My banners carry the legions’ names, and the legions carry mine. If the dead can share a road, the living can share a lantern.”", leans: 0 },
+      yanming: { line: "*She rubs her hammer-callus with a thumb.* “I forged for both sides of that ground, Sovereign: the war-god’s spearheads in spring, the War-Queen’s sabres by autumn.” *A rueful laugh.* “Both hosts on one road is a fire waiting for a draught. One night each. I’ll forge the lantern hooks for both.”", leans: 1 },
+      duguxue: { line: "*She laughs, short and hard.* “The dead of the Wastes don’t ask permission to walk, Sovereign. They never did at the Tomb either.” *She taps her hilt.* “Let both hosts walk together. If anyone draws on the road, I’ll be there, and by the Tomb they won’t draw twice.”", leans: 0 },
     },
     empress: {
       pure: "“The dead have stopped fighting. The least the living can do is walk beside them.”",
@@ -89,6 +92,8 @@ export const PETITIONS_C: AudiencePetition[] = [
       tieshan: { line: "*He looks at the headwoman’s blackened hands for a long moment.* “Held a breach once. Three days. So a forge town could leave.” *Plainly.* “Better if nobody has to. Build the wall, Sect Master. I’ll carry stone.”", leans: 0 },
       yanming: { line: "“Ha! Slag on slag, that was always a flawed fold.” *She cracks her knuckles.* “Build it in ashsteel and hollow it, Sovereign. A lake of fire that size could run fifty forges for nothing. Let the town pay us for the heat instead of fearing it.”", leans: 2 },
       xiewuyou: { line: "*The fan opens a finger’s width.* “The Annals of Ash say a cracked wall is an argument nobody has finished. The War-Queen cuts, the monks pray, the town trembles.” *Smiling.* “My lord, let us be the only party in the Trench with a plan, and let them all owe us for it.”", leans: 2 },
+      fengling: { line: "“My quartermasters said that? Good. They’re right.” *She shrugs a plated shoulder.* “I’ve moved camps under fire, Sovereign. A forge town is only a camp that forgot it can walk. Carry them up the ledge, give them a month, and keep the scale coming. Walls crack again. Hammers don’t.”", leans: 1 },
+      xiuyin: { line: "*She has drawn the wall in the air with one finger, twice.* “Slag holds heat badly… unevenly, I mean. The crack follows the fold lines.” *Very quietly.* “Rebuild it in ashsteel, laid as a ward-array. Six nodes, mm. It would hold a thousand years and never glow at night.”", leans: 0 },
     },
     empress: {
       pure: "“Two hundred families sleep under that wall every night. Build it, and build it well.”",
@@ -156,6 +161,8 @@ export const PETITIONS_C: AudiencePetition[] = [
       yanluo: { line: "*He closes his ledger, which he rarely does.* “I stood behind the Empress’s chair on the night of the eclipse, Sect Master. I know which of these boys held torches and which held knives.” *Evenly.* “Eleven held knives. Send the Velvet court eleven. Pardon the children.”", leans: 1 },
       lingxiao: { line: "*He is very still.* “I was handed an order for my own heroic death, and I would have carried it out.” *He looks at the lieutenant.* “I burned Riverbend on orders like theirs, Sect Master. These men have burned nothing yet. Give them a banner that lets them ask why.”", leans: 2 },
       qingcheng: { line: "*She sets a slim cipher book on the arm of her chair.* “The lieutenant’s, Sect Master. He sent it to my people unasked, a week before he came here.” *Pleasantly.* “A man who brings the receipts first has earned a clean page. Pardon them.”", leans: 0 },
+      yemo: { line: "*She smiles, and it is the smile the Velvet court fears most.* “We want heads for the coup, yes. Eleven of them held knives on the night of the eclipse, and we know all eleven names.” *Then, plainly, as ‘I’:* “The rest were children raised in a barracks. I am cruel in public, villain. I am not a fool. Give me the eleven, and let the others find out what they would like to be.”", leans: 1 },
+      fengling: { line: "*She looks the lieutenant over like a recruit at muster.* “Three hundred foundlings drilled from the cradle, and they want somebody to tell them what for.” *A bark of a laugh.* “I was a camp brat with no father, Sovereign. Banners made me. Swear them into the host, and in a year they’ll have a reason of their own.”", leans: 2 },
     },
     empress: {
       pure: "“They were raised as weapons and never told. Someone must be the first to tell them they are not.”",
@@ -225,6 +232,9 @@ export const PETITIONS_C: AudiencePetition[] = [
       yanfeiyan: { line: "“How many?” *He listens.* “Six hundred. Untrained, half-fed, and taken under a lie.” *Hoarse.* “I broke a grain city open because a minister lied about a seal, my lord. Don’t make me look at that minister’s face on our side. Send them home.”", leans: 0 },
       xiewuyou: { line: "*He studies the scroll with real admiration.* “A forgery made with a genuine seal. Someone in our own quartermaster’s hall has ambition, my lord.” *The fan closes.* “Ambition is useful. Leave him where he is, and let him be guilty later.”", leans: 2 },
       guwen: { line: "“Hm.” *He reaches for Mother Zhu’s wrist before he thinks.* “Spinner’s cough. Her girls will have it too; everyone down there does.” *Dryly.* “Lightning on a silk-lung is a very short course of treatment, Brother. Send them home.”", leans: 0 },
+      yemo: { line: "*She is interested now; she says ‘I’.* “Someone in your house forged your will with your own seal, villain, among my spinners. In the Abyss I would have his hands before supper.” *A languid shrug.* “Hang him for the seal. As for the levy, the girls are already on the stair. A sovereign should be seen to be obeyed, even when he never gave the order.”", leans: 3 },
+      ruoxi: { line: "“Six hundred.” *She counts it twice on her fingers, as if it might shrink.* “Volunteers fight. Conscripts run. Ask each one. Keep those who say yes. Pay them like soldiers. Send the rest home.”", leans: 1 },
+      qinshuang: { line: "“Taken under a lie? That doesn’t count!” *She is on her feet.* “A host you have to steal isn’t a host, it’s a herd. Send them home, and I’ll train the ones who come back on their own.” *Fiercely.* “That’s a promise. I keep score.”", leans: 0 },
     },
     empress: {
       pure: "“No child should climb toward Heaven because a scroll told her to. Send them home.”",
@@ -232,6 +242,7 @@ export const PETITIONS_C: AudiencePetition[] = [
       wicked: "“Someone wrote an order in your name, and six hundred families obeyed it without a murmur. I find that very encouraging.”",
       brides: {
         meiying: "“Darling liar, someone has been wearing your face, and not even well.” *She purrs.* “Let me find him. I will wear his for a week, and see how he likes it.”",
+        yemo: "“A forger with your seal among my spinners. We have hanged men for less, villain, and enjoyed it. Rule as you like. I only ask to watch.”",
       },
     },
     rulings: [
@@ -290,6 +301,8 @@ export const PETITIONS_C: AudiencePetition[] = [
       lingxiao: { line: "“I commanded the sky above the Citadel for a hundred and fifty years, Sect Master. Nothing from below ever flew it.” *A short pause.* “A hundred drakes would change that by spring. If we are going to climb, I would rather we arrived.”", leans: 0 },
       yanming: { line: "*She whistles.* “Wyrm eggs in my forge-bed? They’d hatch hot, imprint on the first hammer they hear, and think I’m their mother.” *A big laugh.* “Sovereign, I have always wanted a hundred children who like fire.”", leans: 2 },
       moqing: { line: "*Two fingers tap the table, slowly.* “She has slept through four Corrections, young master. She will sleep through a hundred eggs taken on the right night.” *Mildly.* “On the wrong night, she will not. I would advise the right one.”", leans: 2 },
+      fengling: { line: "“My drake-masters!” *She beams like a proud mother.* “Best riders in the Wastes, Sovereign, and they’ve begged me for a real sky for years.” *She waves the Abbot away.* “Huo has said the thing at the bottom is waking every spring for forty years. Pay them. A hundred drakes on the stair, and the Citadel will hear us coming.”", leans: 0 },
+      xinglan: { line: "*She cuts in before the lieutenant has finished.* “The stars name an hour, the mother sleeps through it, the eggs hatch in a forge-bed. I’ve read the page.” *A pause, faintly surprised.* “It’s one of the few I don’t mind. Take the eggs at the hour, Sect Master, and leave her the hatchlings.”", leans: 2 },
     },
     empress: {
       pure: "“They are children too, of a kind. Must every child in the world be taken for a war?”",
@@ -297,6 +310,7 @@ export const PETITIONS_C: AudiencePetition[] = [
       wicked: "“Something enormous sleeps under the Trench, and you are asking whether to wake it. You know my answer.”",
       brides: {
         chilian: "“Wyrms are cousins to my springs, boy. Their mother kept the Gorge warm long before I did.” *Steam curls off her sleeve.* “Take eggs if you must. Take a hatchling from under her while she dreams, and you will learn what heat is.”",
+        fengling: "“My drake-masters! Pay them, Sovereign, and I’ll ride the first hatchling up the stair myself.”",
       },
     },
     rulings: [
@@ -358,6 +372,8 @@ export const PETITIONS_C: AudiencePetition[] = [
       moqing: { line: "*His fingers stop tapping.* “I taught a girl to read the sky once, young master, and then I taught her to keep quiet about it. It was the worst lesson I ever gave anyone.” *Gently.* “Let this one keep talking.”", leans: 0 },
       qingmo: { line: "“Strictly speaking, ‘unreading’ is the Starfall term for scraping an astrologer’s memory until only the approved charts remain.” *Her brush is already moving.* “The record suggests we keep her, keep her charts, and send Heng the footnotes a day late.”", leans: 2 },
       luchen: { line: "“Big Brother {surname}! Master always said a true word is a guest in every house!” *He flushes.* “She told the truth. We can’t hand her back for that. We just can’t.”", leans: 0 },
+      xinglan: { line: "*She has read the girl’s charts upside down from across the hall.* “Correct. Correct. A rounding error in the ninth house, but correct.” *Crisply.* “Heng has edited my margins for five hundred years, Sect Master, and he unreads anyone who reads ahead of him. Keep her here and let her read aloud. Starfall should hear its own sky from someone who isn’t afraid of it.”", leans: 0 },
+      huaqing: { line: "*She does not trouble to look at the charts.* “A guarantee is the cheapest thing a throne can give, Sect Master, and the one it is most often held to.” *Dryly.* “Send her home with ours. If Heng unreads her after that, he unreads Cloudpeak, and I should very much like to watch him try.”", leans: 1 },
     },
     empress: {
       pure: "“She told the truth and was called a heretic for it. Let her tell it here.”",
@@ -424,6 +440,9 @@ export const PETITIONS_C: AudiencePetition[] = [
       lingxiao: { line: "*He speaks to the captain first.* “Captain. You took your wing at Hollow Pass, under my command.” *She salutes before she can stop herself.* “Sect Master, they are good riders, badly led by me for a long time. Let me lead them better.”", leans: 1 },
       baizhan: { line: "*He nods first.* “Hungry riders on a pilgrim road.” *Then the words.* “Seen it on every pass, Brother. Doesn’t end in tolls. Ends in graves. Pay them, or send them home. Don’t make them rob for us.”", leans: 0 },
       luchen: { line: "“Big Brother {surname}, they guarded the stair against us, but they never cheated on the climb! Master always said a fair enemy is half a friend.” *Earnestly.* “Pay them. Make them the other half!”", leans: 1 },
+      huaqing: { line: "“Those riders guarded my ascent for six centuries before the Tribunal borrowed them and forgot to pay.” *Crisp as frost.* “I should not like to see good riders turn bandit for want of a master, Sect Master. Pay their wages and take them into your service. I shall send you their muster rolls. I kept copies.”", leans: 1 },
+      ruoxi: { line: "*She listens to the captain, then nods once, respect for respect.* “Two wings robbed pilgrims. Hang them.” *Flatly.* “The rest held. Pay them. One rule. Everyone sees it.”", leans: 3 },
+      waner: { line: "*She tilts her head, enjoying the captain enormously.* “She hates you, my saint, and she climbed your stair anyway~ That’s a woman with a sense of theatre.” *Lightly.* “Let her riders keep the ascent and collect the pilgrims’ toll in your name. Bandits become tax collectors with a single line of dialogue.”", leans: 2 },
     },
     empress: {
       pure: "“They are soldiers whose masters left them on a mountain. Send them home, and pay their passage.”",
@@ -431,6 +450,7 @@ export const PETITIONS_C: AudiencePetition[] = [
       wicked: "“Two wings robbing pilgrims in the Tribunal’s colours. Hang them in those colours, and the other wings will choose ours.”",
       brides: {
         shenyi: "“This one flew with Captain Ruo’s wing once, as a girl.” *She folds her hands, very formally.* “She is honest and she is proud, and she would not have come here unless her riders were starving. This one requests that we pay them.”",
+        huaqing: "“They guarded my ascent for six centuries, my lord. Whatever you rule, rule it so the riders remember whose stair it was before the Tribunal.”",
       },
     },
     rulings: [
@@ -493,6 +513,7 @@ export const PETITIONS_C: AudiencePetition[] = [
       qingmo: { line: "*She lifts the edict to the light, and her mouth thins.* “Strictly speaking, this is my ink. Binding ink, from the Annals’ own well.” *Very cool.* “Someone in my archive ground it for them. Give me a night, Sovereign. The ink will tell me who, and then I shall tell everyone.”", leans: 2 },
       qingcheng: { line: "*She does not even rise.* “The third assistant seal-keeper of the Jade Hall, Sect Master. He sold the Patriarch’s impressions by the dozen in my day, and I kept the receipts.” *Pleasantly.* “House Shangguan is only the buyer. I would so enjoy reading the seller’s name aloud.”", leans: 2 },
       hanfeng: { line: "“Heh. Great houses and their bits of paper. I was thrown out of the palace guard for arresting a man with a seal like that.” *He uncorks the gourd.* “Pull up their piers, Commander. Give the old man his whales back.”", leans: 0 },
+      huaqing: { line: "*Her voice drops a single degree, which in the Citadel has emptied halls.* “House Shangguan has wanted the whale-sounding islands since the Patriarch still had his beard, Sect Master. I refused them myself, twice.” *She does not look at the edict.* “Void it. Return the grounds. House Shangguan will hear of the ruling from me, in person.”", leans: 0 },
     },
     empress: {
       pure: "“Nine hundred years of fishing weigh more than one forged sheet of silk. Give them back their islands.”",
@@ -563,6 +584,9 @@ export const PETITIONS_C: AudiencePetition[] = [
       xiewuyou: { line: "*He takes the cushion before anyone else can, and weighs the keys.* “The Annals of Ash say a city that offers its keys has already chosen its master; refusing only teaches it to choose another.” *Smiling.* “Take them, my lord. Kindly.”", leans: 0 },
       luchen: { line: "“Big Brother {surname}, they came to us because nobody else would come!” *Earnestly.* “Master always said you don’t take a man’s house for pulling him out of the river. Protect them, and give the keys back.”", leans: 1 },
       tieshan: { line: "*He looks at the keys, then at the magistrate.* “Held a town once. Didn’t own it. Didn’t need to.” *A pause.* “Walls first, Sect Master. Banners after.”", leans: 3 },
+      xinglan: { line: "*She cuts the magistrate off, kindly, which surprises everyone and herself most.* “I’ve read every page about that city. Lens-grinders, chart-makers, and not one hero among them.” *Quietly.* “In none of those pages does anyone defend it for nothing. Give them back their keys, Sect Master, and hold the walls anyway. I’d like to read that line once.”", leans: 1 },
+      fengzhi: { line: "*She taps her jade seal against her lips.* “A city that offers its keys has already chosen its sovereign, Sect Master. Refusing them only insults the choice.” *A cool smile.* “Take the keys and tax it lightly. In ten years Starfall Citadel will be the second jewel on your board, and We shall have taught its magistrates tariffs.”", leans: 0 },
+      chiyue: { line: "*She watches the Echo hosts on the map as if they were children playing in her garden.* “They march out of my Eclipse past that city’s walls every night, boy. I could tell you which gate they will try first.” *A lazy shrug.* “Garrison the walls now. Argue about banners after the war, when there is someone left to argue with.”", leans: 3 },
     },
     empress: {
       pure: "“They came to us frightened, with their keys in their hands. Give the keys back, and stand on their walls.”",
@@ -636,6 +660,9 @@ export const PETITIONS_C: AudiencePetition[] = [
       guwen: { line: "“Hm.” *He takes the spokesman’s wrist, and his fingers sink a little way into it.* “Pulse of a man. Density of a rumour.” *Quietly.* “They’re dying of being unfinished, Brother. I have never treated that. I would like to try.”", leans: 0 },
       moqing: { line: "*He lifts his blindfold a finger’s width, which he does for almost nothing.* “Young master, I watched the Script throw these away for five centuries, every one a star put out before it was lit.” *He lowers it.* “Give them a sky. Heaven will look straight through them.”", leans: 2 },
       hanfeng: { line: "“I’ve seen deserters at a gate before, Commander. Most were what they said. One wasn’t, and he opened the gate at night.” *A long drink.* “Shelter them. Outside the wall. With a lantern on every one.”", leans: 1 },
+      xinglan: { line: "*She has gone very pale.* “I know some of these faces. Heaven offered me to them, draft after draft, and threw each one away when he didn’t scan.” *Her voice catches, and she lets it.* “Let them in, Sect Master. Help them finish. Nobody should be left half-written in the rain. I would know.”", leans: 0 },
+      shuyao: { line: "*Her lanterns burn low and steady as she looks at them.* “If it please you, this one has kept lanterns for those who waited too long.” *Softly.* “Set them outside the wall, under the lamps, and let her light one for each. The unfinished fade more slowly by lantern light. She would sit with them, if she may.”", leans: 1 },
+      linyue: { line: "*She has put her hand to the spokesman’s chest, and it has gone a little way in.* “There’s a heartbeat, Senior Brother. Faint, like someone far away…” *She does not take her hand back.* “Please let them in. I can’t mend what was never finished, but I can sit with them while they finish.”", leans: 0 },
     },
     empress: {
       pure: "“They were made and thrown away before they ever lived. We will not be the second hand to throw them away.”",
@@ -644,6 +671,7 @@ export const PETITIONS_C: AudiencePetition[] = [
       brides: {
         chiyue: "“The attic is full of them, boy. I sat with a few, in my first ten thousand years. They tell very bad stories and are terribly grateful for an audience.” *Bone-dry.* “Let them in. Someone ought to finish something.”",
         shuyao: "“This one kept a lantern for the people the Script killed off its page.” *Very softly.* “These are the ones it never put on a page at all. If it please you, let them in.”",
+        xinglan: "“Heaven offered me to some of those drafts, my lord. Rule as you must. Only don’t let them be erased in the rain. I know the feeling.”",
       },
     },
     rulings: [
@@ -705,6 +733,7 @@ export const PETITIONS_C: AudiencePetition[] = [
       moqing: { line: "*His fingers tap once and stop.* “Young master, I spent five centuries reading other people’s skies and calling it a duty.” *Mildly.* “It was eavesdropping. Give each book back to its owner, and let us all stop.”", leans: 0 },
       sutang: { line: "*The chatter stops dead.* “Mine’s in there. I saw it on a shelf. I didn’t read it.” *Flat.* “Keep them where nobody like me can get at them, Sect Master. Including me.”", leans: 1 },
       xiuyin: { line: "“A library is only an array for… for memory, mm.” *She corrects herself.* “For keeping. I could draw the seals so that no one opens a book but its owner. Lovely… efficient, I mean.”", leans: 1 },
+      xinglan: { line: "*She does not open a single book, and it visibly costs her.* “I have read every life Heaven ever wrote, Sect Master, without asking one of them.” *She pushes the stack back towards the clerk.* “Return them, each to its owner, and let them decide what to do with their own pages. It’s the only ending I’ve ever wanted for anyone.”", leans: 0 },
     },
     empress: {
       pure: "“Every one of those books is somebody. Give them back.”",
@@ -712,6 +741,7 @@ export const PETITIONS_C: AudiencePetition[] = [
       wicked: "“The whole of the Provinces, bound in leather and laid at our feet. I would read the first page of every one tonight.”",
       brides: {
         waner: "“I ate a page of mine, my saint. It tasted of bad stage directions~” *She trails one finger down the stack.* “Let me eat the dull ones. I promise to leave you all the good endings.”",
+        xinglan: "“I have read every book in that stack without asking. Don’t make my mistake, my lord.”",
       },
     },
     rulings: [
@@ -772,6 +802,9 @@ export const PETITIONS_C: AudiencePetition[] = [
       yanluo: { line: "*He already has the warden rolls open, somehow.* “I took three hundred heads, Sect Master, and kept the ledger. These took whole names and kept nothing.” *A dry pause.* “I am inclined to be merciful. Not before I have read the ledger aloud to each of them.”", leans: 1 },
       tieshan: { line: "*He puts a bowl of the innkeeper’s noodles in front of the kneeling warden.* “Eat first.” *To you.* “Those mountains need finishing, Sect Master. These need a reason to get up in the morning. Fits.”", leans: 2 },
       luchen: { line: "“Big Brother {surname}, they want to be someone else! That’s… that’s the whole reason we came all this way!” *He stops, red to the ears.* “Strike their names. Let them choose. Please.”", leans: 0 },
+      chiyue: { line: "*She laughs, and the lanterns lean away from her.* “Lacquered clerks. For thirty thousand years they erased everyone who looked up, boy, and they stood in a row at the edge of my Eclipse to watch me burn.” *Unhurried.* “Strike their names and let them choose new ones. Nothing in creation will annoy Heaven more. I’ll buy their first round at the inn.”", leans: 0 },
+      lengshuang: { line: "“Forty wardens. Forty ledgers of what they erased.” *A long, cold silence.* “Some erased what they were told. Some erased what they liked. Frostveil judges the hand, not the order. Read the rolls, Sect Master, and judge each by its own page. That is all.”", leans: 1 },
+      yunxi: { line: "“For a hundred years I kept terraces that the mist half unmade every winter, Sect Master.” *She looks at the cracked mask with something like sympathy.* “Unfinished mountains need patient hands. Put them to the work, in your colours. Making instead of unmaking is a gentle thing to learn.”", leans: 2 },
     },
     empress: {
       pure: "“They asked to be something else. That is all any of us ever asked of the Script.”",
@@ -779,6 +812,7 @@ export const PETITIONS_C: AudiencePetition[] = [
       wicked: "“Heaven’s erasers, kneeling in an inn. Give them back their red, and let them erase whatever we point at.”",
       brides: {
         qingmo: "“Strictly speaking, my Annals erased more people than these forty ever did, and nobody asked me to kneel.” *Her brush is moving on the nearest napkin.* “Strike their names. I will write the new ones myself. Carefully.”",
+        chiyue: "“The lacquered clerks at my doorstep, asking to be someone else? Oh, boy. Give them whatever they want. Heaven will choke on it.”",
       },
     },
     rulings: [

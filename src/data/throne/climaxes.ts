@@ -1,6 +1,7 @@
 // Chapter climaxes played as court scenes (src/types/throne.ts ClimaxScene), keyed by main-story beat id.
-// A page's speaker is an office (its holder at play time), "empress", a companion id (only if recruited) or
-// "narrator"; every other page has a `fallback` narration so the scene reads whole with empty seats.
+// A page's speaker is an office (its holder at play time), "empress", a companion id (only if at court: recruited,
+// or a realm maiden who sits at court once her realm is won) or "narrator"; every other page has a `fallback`
+// narration so the scene reads whole with empty seats.
 // Office lines never assume the holder's gender; each speaks in its office's voice. All lines read true on the
 // three paths (Immortal, Heavenly Demon, Fated Villain) and on every outcome of the chapters before.
 import type { ClimaxScene } from "../../types/throne";
@@ -72,6 +73,18 @@ export const CLIMAXES: ClimaxScene[] = [
         text: "“Three nights watching them from the stair, Sovereign, and this is what I learned.” *A slip of paper, the ink still damp.* “They never speak to one another. They don’t need to: all eight hang from one golden thread, the way puppets share a hand. Strike one and the rest flinch.” *A fingertip rests on the last name on the slip.* “And Jiang Wuya’s keeps to the rear and does nothing. In my trade, the one who does nothing is the one to watch.”",
         fallback:
           "Your scouts come back from three nights on the stair with one report between them. The Echoes never speak to one another; all eight hang from a single golden thread, as puppets share a hand. And Jiang Wuya’s keeps to the rear and does nothing at all, which frightens the scouts more than the rest of the host together.",
+      },
+      {
+        speaker: "fengling",
+        text: "*The War-Queen has brought her drums up the stair, and her banner-sergeants stand behind the second row of seats as if they had always sat there.* “Duan Lie’s copy is down there in the gold, Sovereign. Heaven scheduled my surrender to him.” *A belly laugh turns heads all along the slab.* “I had other appointments then, and I have one now. Give me his flank, and the Script can watch what it wrote me for.”",
+        fallback:
+          "Drums come up the stair behind the council all night: banners from whatever realms stand with Cloudpeak, each asking only where to stand. Nobody tells them to go home, and by dawn the second row of seats has standing room behind it.",
+      },
+      {
+        speaker: "lengshuang",
+        text: "*The Snow Queen has said nothing all council, and the red stone under her seat has frosted white.* “Qin Haoran’s is the fourth banner from the left.” *She does not point; she has never needed to.* “The Script promised him Our hand. We will give it to him.” *A silence, used like a blade.* “Once. That is all.”",
+        fallback:
+          "The Script has drawn up its heroes against the women it once wrote for them, and some of those women are a realm away tonight. The court sets a cup on the slab for each of them, untouched, and leaves room for them on the line.",
       },
       {
         speaker: "chilian",
@@ -192,6 +205,12 @@ export const CLIMAXES: ClimaxScene[] = [
         text: "“The sects will ask me what you wrote.” *A hand rests on the Envoy’s seal.* “The Alliance, the old courts, the little sects in the hills. I will tell them the truth, whatever it is, Sovereign. I would only like to say that I was standing here when you wrote it.”",
         fallback:
           "Soon every sect in the Nine Provinces will want to know what was written here. Your court means to tell them the truth, whatever it turns out to be, and to say that it was standing behind you when you wrote it.",
+      },
+      {
+        speaker: "huaqing",
+        text: "*The Empress of the Upper Heavens climbs the nine steps as if they were hers, and for a moment nobody is quite sure they are not.* “Three thousand years on the Cloud Throne, and I never once stood behind anyone.” *She stands behind you.* “The realms you won have sent their crowns up this stair, Sovereign. Not one of us came to advise you.” *Dryly.* “We came to make certain the ending mentions us.”",
+        fallback:
+          "Behind your court come the realms: whatever crowns and banners stand with Cloudpeak, climbing the nine steps in their turn and halting a respectful step below the desk. None of them offers advice. They have come to be in the ending.",
       },
       {
         speaker: "marshal",

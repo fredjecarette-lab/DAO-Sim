@@ -3,7 +3,7 @@
 import type { Companion, GameState } from "../types/game";
 import type { BuffEffects } from "../types/skills";
 import type { OfficeDef, OfficeId, ThroneState } from "../types/throne";
-import { OFFICES, OFFICE_IDS, officeDef } from "../data/throne/offices";
+import { OFFICES, OFFICE_IDS, REALM_MAIDENS, officeDef } from "../data/throne/offices";
 
 export const THRONE_RULES = {
   /** A holder who isn't one of the office's best fits gives this share. */
@@ -13,6 +13,8 @@ export const THRONE_RULES = {
   trustMin: 30,
   /** Bond scenes shared (Bond Ladder rungs) before someone can hold an office. */
   rungMin: 1,
+  /** A realm maiden's counsel followed in her own realm's case. */
+  counselAffection: 2,
   dismissTrust: -5,
   backedTrust: 2,
   overruledTrust: -1,
@@ -88,19 +90,37 @@ export function withPressure(t: ThroneState, n: number): ThroneState {
   return { ...t, pressure, ...(peak > 0 ? { pressurePeak: peak } : {}) };
 }
 
-/** The companion holding an office, while they are at Cloudpeak. */
-export function holderOf(state: Pick<GameState, "throne" | "companions">, office: OfficeId): Companion | undefined {
+/** What the court needs to know of the realms (who has been won). */
+export type CourtState = Pick<GameState, "throne" | "companions"> & { realmStatus?: GameState["realmStatus"] };
+
+export const isRealmMaiden = (c: Pick<Companion, "id">) => REALM_MAIDENS.includes(c.id);
+
+/** A realm maiden who keeps her own domain still sits at Cloudpeak's court on audience days once her realm is won
+ *  (allied or dominated) or she is wed to the Sovereign: her court and her seat at Cloudpeak open together. */
+export function maidenAtCourt(state: { realmStatus?: GameState["realmStatus"] } | undefined, c: Companion): boolean {
+  if (!isRealmMaiden(c)) return false;
+  const st = state?.realmStatus?.[c.homeRealmId];
+  return st === "allied" || st === "dominated" || c.recruited;
+}
+
+/** Can this companion take part in the court: living at Cloudpeak, or a realm maiden who sits at court. */
+export function atCourt(state: { realmStatus?: GameState["realmStatus"] } | undefined, c: Companion): boolean {
+  return c.staysInDomain ? maidenAtCourt(state, c) : c.recruited;
+}
+
+/** The companion holding an office, while they are at court. */
+export function holderOf(state: CourtState, office: OfficeId): Companion | undefined {
   const id = getThrone(state).offices[office];
   if (!id) return undefined;
   const c = state.companions.find((x) => x.id === id);
-  return c && c.recruited && !c.staysInDomain ? c : undefined;
+  return c && atCourt(state, c) ? c : undefined;
 }
 
 export const isFit = (office: OfficeId, companionId: string) => officeDef(office).fits.includes(companionId);
 export const fitMult = (office: OfficeId, companionId: string) => (isFit(office, companionId) ? 1 : THRONE_RULES.otherFit);
 
 /** How much of the office's effect applies now: 0 when empty, else 1 or 0.6. */
-export function officeScale(state: Pick<GameState, "throne" | "companions">, office: OfficeId): number {
+export function officeScale(state: CourtState, office: OfficeId): number {
   const c = holderOf(state, office);
   return c ? fitMult(office, c.id) : 0;
 }
@@ -123,7 +143,7 @@ export function throneEffects(state: GameState): BuffEffects[] {
 
 type ThroneKey = "tributeMult" | "ventureMult" | "renownMult" | "dreadMult" | "orderGuard" | "campaignMult" | "worksDiscount" | "pressurePerDay";
 /** Sum of one throne-only effect over the filled offices (scaled by fit). */
-export function throneValue(state: Pick<GameState, "throne" | "companions">, key: ThroneKey): number {
+export function throneValue(state: CourtState, key: ThroneKey): number {
   if (!state.throne) return 0;
   return OFFICES.reduce((sum, o: OfficeDef) => sum + (o.effects[key] ?? 0) * officeScale(state, o.id), 0);
 }
@@ -133,9 +153,9 @@ export const throneTributeMult = (state: GameState) => 1 + throneValue(state, "t
 /** Venture parcels' Spirit Stones multiplier. */
 export const throneVentureMult = (state: GameState) => 1 + throneValue(state, "ventureMult");
 /** The Marshal of Hosts' share of campaign power in the throne duel (0.08 = +8%). */
-export const throneCampaignBonus = (state: Pick<GameState, "throne" | "companions">) => throneValue(state, "campaignMult");
+export const throneCampaignBonus = (state: CourtState) => throneValue(state, "campaignMult");
 /** Hall upgrades' Spirit Stone cost multiplier (the Master of Works). */
-export const throneWorksMult = (state: Pick<GameState, "throne" | "companions">) => 1 - throneValue(state, "worksDiscount");
+export const throneWorksMult = (state: CourtState) => 1 - throneValue(state, "worksDiscount");
 
 /** A region's Order (0-100; 50 until a ruling moves it). */
 export function regionOrder(state: Pick<GameState, "throne">, zi: number): number {

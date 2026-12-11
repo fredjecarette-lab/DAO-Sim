@@ -2,6 +2,7 @@
 // One painting per venture (ventures/<companion id>: the venture panel's header, the ledger rows and the funding
 // scenes) and one per kind of trouble, shared by every venture that meets it (ventures/trouble_<type>). Until a
 // venture painting exists the scenes show none; a trouble without its picture falls back to the venture's.
+// Troubles no shared picture fits (TROUBLE_OWN_PAINTING) get one of their own: ventures/trouble_<companion id>.
 //
 //   npx tsx scripts/ventures-brief.ts                 (writes the brief)
 //   npx tsx scripts/ventures-brief.ts --zip <out.zip> (also packs it with each companion's portrait and figure)
@@ -14,6 +15,7 @@ import { TROUBLE_TYPES, type TroubleType } from "../src/types/patronage";
 import { createFullCompanionRoster } from "../src/data/companionsRoster";
 import { COMPANION_ART_SETS } from "../src/data/companionIllustrations";
 import { existingArt } from "./art-catalogue";
+import { TROUBLE_OWN_PAINTING } from "../src/data/patronage/ventureArtFocus";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const OUT = path.join(ROOT, "docs/gemini-content/VENTURES_BRIEF.md");
@@ -53,7 +55,8 @@ const TROUBLE_SHOT: Record<TroubleType, string> = {
 
 const ventureRows = VENTURES.filter((v) => !have.has(v.companionId));
 const troubleRows = TROUBLE_TYPES.filter((t) => !have.has(`trouble_${t}`));
-const total = ventureRows.length + troubleRows.length;
+const ownRows = TROUBLE_OWN_PAINTING.filter((id) => !have.has(`trouble_${id}`));
+const total = ventureRows.length + troubleRows.length + ownRows.length;
 
 const md = `# Gemini brief: court patronage (${total} paintings)
 
@@ -111,18 +114,35 @@ ${troubleRows
   })
   .join("\n\n")}
 
+## Troubles with a painting of their own (${ownRows.length})
+These stories don't fit any shared trouble painting, so each gets its own. Paint the venture's place (as in its
+venture painting, \`references/ventures/<id>.webp\` where it exists) at the moment the trouble strikes. The companion
+may appear, looking exactly like their references, but the trouble is the subject.
+${ownRows
+  .map((id) => {
+    const t = VENTURE_STORIES[id]?.trouble;
+    const v = VENTURES.find((x) => x.companionId === id);
+    return [
+      `### \`ventures/trouble_${id}.webp\` · ${t?.title ?? id}`,
+      `- **Venture:** ${v?.name ?? id} (${roster.get(id)?.name ?? id})`,
+      `- **Paint:** ${t ? narration(t.scene) : ""}`,
+    ].join("\n");
+  })
+  .join("\n\n")}
+
 ## What to deliver
 \`\`\`
 ventures-batch-N.zip
   ventures/<companion id>.webp     (the file names above, exactly)
   ventures/trouble_<type>.webp
+  ventures/trouble_<companion id>.webp
 \`\`\`
 
 ## Thank you
 If a venture painting looks like the place she promised in her pitch, grown up and full of life, it's right.
 `;
 fs.writeFileSync(OUT, md);
-console.log(`Wrote ${path.relative(ROOT, OUT)}: ${total} paintings (${ventureRows.length} ventures, ${troubleRows.length} troubles).`);
+console.log(`Wrote ${path.relative(ROOT, OUT)}: ${total} paintings (${ventureRows.length} ventures, ${troubleRows.length} troubles, ${ownRows.length} own troubles).`);
 
 const zi = process.argv.indexOf("--zip");
 if (zi > 0 && process.argv[zi + 1]) {
@@ -132,8 +152,15 @@ if (zi > 0 && process.argv[zi + 1]) {
   const comps = path.join(tmp, "references/companions");
   fs.mkdirSync(comps, { recursive: true });
   const fromUrl = (u: string) => path.join(ROOT, u.replace(/^\//, ""));
-  for (const v of ventureRows) {
-    const id = v.companionId;
+  const vdir = path.join(tmp, "references/ventures");
+  for (const id of ownRows) {
+    const art = path.join(ROOT, "src/art/gemini/ventures", `${id}.webp`);
+    if (fs.existsSync(art)) {
+      fs.mkdirSync(vdir, { recursive: true });
+      fs.copyFileSync(art, path.join(vdir, `${id}.webp`));
+    }
+  }
+  for (const id of new Set([...ventureRows.map((v) => v.companionId), ...ownRows])) {
     const fig = path.join(ROOT, "src/art/gemini/figures/companions", `${id}.webp`);
     if (fs.existsSync(fig)) fs.copyFileSync(fig, path.join(comps, `${id}_figure.webp`));
     const portrait = COMPANION_ART_SETS[id]?.[0] ?? roster.get(id)?.portraitUrl;

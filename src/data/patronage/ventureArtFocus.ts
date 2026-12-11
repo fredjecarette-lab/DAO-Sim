@@ -13,6 +13,18 @@ export const VENTURE_ART_FOCUS: Record<string, number> = {
   trouble_sabotage: 50, trouble_scandal: 95, trouble_storm: 50,
 };
 
+/**
+ * Troubles the shared painting of their kind doesn't fit (owner, Dec 2026: Yun Xi's drained spring showed the
+ * sabotage painting's wrecked loom room). Each gets a painting of its own, ventures/trouble_<companion id>; until it
+ * exists, the scene shows her venture's own painting (the place under threat) instead of the shared one.
+ */
+export const TROUBLE_OWN_PAINTING = [
+  "yunxi", "chilian", "shenlian", "liuqing", "qinshuang", "huaqing", "yingxue", "xinglan", "xuanji", "duguxue",
+  "ruoxi", "moqing", "meiying", "shuyao",
+] as const;
+const OWN = new Set<string>(TROUBLE_OWN_PAINTING);
+export const troubleNeedsOwnPainting = (companionId: string): boolean => OWN.has(companionId);
+
 /** `object-position` for a venture painting id (a companion id or trouble_<type>). */
 export const ventureArtPosition = (artId: string, y = "50%"): string => `${VENTURE_ART_FOCUS[artId] ?? 50}% ${y}`;
 

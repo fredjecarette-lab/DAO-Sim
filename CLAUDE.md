@@ -57,7 +57,8 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   `props/gather/<item id>`, `props/craft/<station>`, cut out; until one exists the scene keeps its drawing): `PROPS_BRIEF.md`,
   from `npx tsx scripts/props-brief.ts --zip <out>`.
   Court patronage paintings (`ventures/<companion id>`, 16:9: panel header "mid", ledger row small, funding scene full;
-  `ventures/trouble_<type>`, one per kind of trouble, shared by every venture): `VENTURES_BRIEF.md`, from
+  `ventures/trouble_<type>`, one per kind of trouble, shared by every venture; the troubles no shared picture fits,
+  `TROUBLE_OWN_PAINTING` in ventureArtFocus.ts, use `ventures/trouble_<companion id>`, else her venture painting): `VENTURES_BRIEF.md`, from
   `npx tsx scripts/ventures-brief.ts --zip <out>`.
 
 ## Writing (text-lint enforces most of it)

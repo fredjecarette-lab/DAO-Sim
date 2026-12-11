@@ -26,7 +26,7 @@ import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import { personalize } from "../../game/playerName";
 import { Portrait } from "../companions/shared";
 import { ParchmentDialog } from "../cultivate/ParchmentDialog";
-import { Button, FoldToggle, ProgressBar, Seal, Sheet, SmoothCollapse, cx } from "../ui";
+import { ArtSeal, Button, FoldToggle, ProgressBar, Seal, Sheet, SmoothCollapse, cx } from "../ui";
 import { cardMustWait } from "../../utils/windowNav";
 
 type SetGame = React.Dispatch<React.SetStateAction<GameState>>;
@@ -174,7 +174,7 @@ const ActiveTrailPanel: React.FC<{ game: GameState; setGame: SetGame; onGo: (tab
       ) : null}
       <div className="flex items-center gap-1.5 border-t border-[color:var(--hairline)] pt-2.5">
         {others.map((k) => (
-          <Seal key={k} glyph={TRAIL_TIER[k].glyph} tone="muted" size={20} label={TRAIL_TIER[k].name} />
+          <ArtSeal key={k} category="trails" id={k} glyph={TRAIL_TIER[k].glyph} tone="muted" size={20} label={TRAIL_TIER[k].name} />
         ))}
         <button type="button" onClick={() => setGame(abandonTrail)} className="ml-auto text-[11.5px] font-semibold text-ink-3">
           Set aside
@@ -242,7 +242,7 @@ const TrailsSheet: React.FC<{ game: GameState; setGame: SetGame; open: boolean; 
       }}
       title={a ? TRAIL_TIER[a.tier].name : "Treasure Trails"}
       subtitle={a ? (comp ? `with ${comp.name}` : undefined) : undefined}
-      leading={<Seal glyph={a ? TRAIL_TIER[a.tier].glyph : "謎"} tone="gold" size={34} />}
+      leading={a ? <ArtSeal category="trails" id={a.tier} glyph={TRAIL_TIER[a.tier].glyph} tone="gold" size={34} /> : <Seal glyph="謎" tone="gold" size={34} />}
     >
       <div className="space-y-4 pb-2">
         {a && (
@@ -259,7 +259,7 @@ const TrailsSheet: React.FC<{ game: GameState; setGame: SetGame; open: boolean; 
           <div className="flex flex-col items-center gap-2 py-3 text-center">
             <div className="flex gap-2">
               {TRAIL_TIERS.map((k) => (
-                <Seal key={k} glyph={TRAIL_TIER[k].glyph} tone="muted" size={32} />
+                <ArtSeal key={k} category="trails" id={k} glyph={TRAIL_TIER[k].glyph} tone="muted" size={32} />
               ))}
             </div>
             <p className="text-[12.5px] text-ink-3">None in hand · found hunting, gathering, crafting</p>
@@ -275,7 +275,7 @@ const TrailsSheet: React.FC<{ game: GameState; setGame: SetGame; open: boolean; 
                   onClick={() => setPicking(opening === k ? null : k)}
                   className="pressable flex w-full items-center gap-3 text-left"
                 >
-                  <Seal glyph={TRAIL_TIER[k].glyph} tone="gold" size={34} />
+                  <ArtSeal category="trails" id={k} glyph={TRAIL_TIER[k].glyph} tone="gold" size={34} />
                   <span className="min-w-0 flex-1">
                     <span className="block font-heading text-[15px] font-bold text-ink">{TRAIL_TIER[k].name}</span>
                     <span className="block text-[11.5px] text-ink-3">
@@ -332,7 +332,7 @@ const SlipCard: React.FC<{ game: GameState; setGame: SetGame; hold?: boolean; on
       closeLabel="Later"
       title={def ? `A ${def.name}` : ""}
       subtitle="A treasure trail · sealed, addressed to nobody"
-      leading={<Seal glyph={def?.glyph ?? "謎"} tone="gold" size={40} stamp="moment" />}
+      leading={shown && def ? <ArtSeal category="trails" id={shown} glyph={def.glyph} tone="gold" size={40} stamp="moment" /> : <Seal glyph="謎" tone="gold" size={40} stamp="moment" />}
       footer={
         <div className="grid grid-cols-2 gap-2">
           <Button variant="ghost" onClick={() => setShown(null)}>

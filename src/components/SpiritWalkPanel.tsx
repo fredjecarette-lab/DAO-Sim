@@ -4,7 +4,7 @@ import { Footprints, Pause, Play } from "lucide-react";
 import { getProtagonistPortraitUrl } from "../data/gameData";
 import { Companion, CostumeDef, ProtagonistPoseId, SpiritWalkEncounter } from "../types/game";
 import { DaoImg } from "./DaoImg";
-import { Button, InkIcon, Panel, Seal } from "./ui";
+import { ArtSeal, Button, InkIcon, Panel, Seal } from "./ui";
 import { ChoiceList } from "./cultivate/ChoiceList";
 import { GLIDE_MS, InkLandscape, SCENE_H, pathY } from "./walk/InkLandscape";
 
@@ -92,7 +92,7 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
                       style={{ transform: `translate3d(${heroX + 62}px, ${footAt(heroX + 62) - 34}px, 0) translateX(-50%)`, transition: move }}
                     >
                       <div className="anim-float flex flex-col items-center">
-                        <Seal glyph={KIND_GLYPH[activeEncounter.kind] ?? "遇"} tone="vermilion" size={24} stamp="moment" />
+                        <ArtSeal category="encounters" id={activeEncounter.kind} glyph={KIND_GLYPH[activeEncounter.kind] ?? "遇"} tone="vermilion" size={24} stamp="moment" />
                         <span className="mt-0.5 block h-3 w-px bg-[#15151a]/60" />
                       </div>
                     </div>
@@ -231,7 +231,7 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
                 className="h-14 w-14 shrink-0 rounded-md object-cover object-top shadow-[0_0_0_1px_var(--thread)]"
               />
             ) : (
-              <Seal glyph={KIND_GLYPH[activeEncounter.kind] ?? "遇"} tone="ink" size={40} stamp="moment" />
+              <ArtSeal category="encounters" id={activeEncounter.kind} glyph={KIND_GLYPH[activeEncounter.kind] ?? "遇"} tone="ink" size={40} stamp="moment" />
             )}
             <div className="min-w-0 flex-1">
               <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-vermilion">{activeEncounter.subtitle}</p>

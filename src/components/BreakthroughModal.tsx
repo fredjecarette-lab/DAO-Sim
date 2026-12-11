@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { formatNum } from "../utils/formatNum";
 import { createPortal } from "react-dom";
 import { Check, X } from "lucide-react";
-import { Button, InkIcon, Seal, Stagger, motion } from "./ui";
+import { ArtSeal, Button, InkIcon, Seal, Stagger, motion } from "./ui";
 import { GameState } from "../types/game";
 import { REALMS } from "../data/gameData";
 import {
@@ -361,7 +361,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
             <DarkPanel>
               <DarkHeader title={trib.name} meta={`${bolts} strikes`} />
               <div className="flex items-start gap-2.5">
-                <Seal glyph={trib.glyph} tone="vermilion" size={30} />
+                <ArtSeal category="tribulations" id={trib.type} glyph={trib.glyph} tone="vermilion" size={30} />
                 <p className="min-w-0 flex-1 text-[12px] leading-relaxed text-[#b6b3aa]">
                   {trib.howTo} Withstood <b className="text-[#8fd6b4]">+{BREAKTHROUGH_TUNING.perBoltBlocked}%</b> · missed{" "}
                   <b className="text-[#f0a3a0]">−{Math.abs(BREAKTHROUGH_TUNING.perBoltMissed)}%</b> · failure: −

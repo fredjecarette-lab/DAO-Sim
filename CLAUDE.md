@@ -64,7 +64,10 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   `petitioners/<figure>` cut-out full figures, "mid"; `audience/<petition id>` 16:9 for a case of its own, else the
   region's painting): `THRONE_BRIEF.md`, from `npx tsx scripts/throne-brief.ts --zip <out>`.
   The Sons of Destiny (`invaders/<realm id>`, cut-out figures facing left, "mid" in the realm duel) and blessings still
-  missing: `INVADERS_BRIEF.md`, from `npx tsx scripts/invaders-brief.ts --zip <out>`. **Everything still missing in one zip**
+  missing: `INVADERS_BRIEF.md`, from `npx tsx scripts/invaders-brief.ts --zip <out>`. The guardian cubs (`cubs/<zone id>`, cut-out squares, Character › Pets and the Collection Log): `CUBS_BRIEF.md`,
+  from `npx tsx scripts/cubs-brief.ts --zip <out>`. Icons that stood as seals, drawn with `ArtSeal` (picture if any, else the seal):
+  the Dao Tree (`dao/branch_<key>`, `dao/<node or keystone id>`), `pastimes/<id>`, `tribulations/<type>`, `trails/<tier>`,
+  `encounters/<kind>`: `ICONS_BRIEF.md`, from `npx tsx scripts/icons-brief.ts --zip <out>`. **Everything still missing in one zip**
   (each brief in its own numbered folder with references, plus a master FULL_BRIEF.md): `npx tsx scripts/full-brief.ts <out.zip>`.
 
 ## Writing (text-lint enforces most of it)

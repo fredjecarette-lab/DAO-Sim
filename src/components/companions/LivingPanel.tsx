@@ -20,7 +20,7 @@ import {
 } from "../../game/livingTogether";
 import { getCompanionCourtingProfile } from "../../data/gameData";
 import { Prose } from "../journal/FateLedger";
-import { Button, Panel, ScrollHeader, Seal, Sheet, cx } from "../ui";
+import { ArtSeal, Button, Panel, ScrollHeader, Sheet, cx } from "../ui";
 import { usePref } from "../../game/prefs";
 
 const CLOSE_LABEL: Record<ClosenessKind, { label: string; glyph: string }> = {
@@ -93,7 +93,7 @@ export const LivingPanel: React.FC<{
               onClick={() => scene && setOpen({ kind: "hangout", activity: h.id, title: scene.title, scene: scene.scene, options: scene.options })}
               className="pressable flex min-h-[64px] items-center gap-2.5 rounded-md border border-ink/12 bg-paper-4/80 px-3 py-2.5 text-left disabled:opacity-50"
             >
-              <Seal glyph={h.glyph} tone={known === "loves" ? "vermilion" : "ink"} size={28} />
+              <ArtSeal category="pastimes" id={h.id} glyph={h.glyph} tone={known === "loves" ? "vermilion" : "ink"} size={28} />
               <span className="min-w-0 flex-1">
                 <span className="block text-[12.5px] font-semibold leading-snug text-ink">{h.name}</span>
                 <span

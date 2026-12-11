@@ -83,12 +83,19 @@ const parts: Part[] = [];
   unzipTo(zip, path.join(stage, "06_items"));
   parts.push({ dir: "06_items", title: "Item icons", brief: "ITEMS_BRIEF.md", n: Number(log.join(" ").match(/(\d+) icons/)?.[1] ?? 0), note: "the last talisman icons" });
 }
+// 7. Guardian cubs (references: each cub's guardian).
+{
+  const zip = path.join(stage, "cubs.zip");
+  const log = tsx("cubs-brief.ts", "--zip", zip);
+  unzipTo(zip, path.join(stage, "07_cubs"));
+  parts.push({ dir: "07_cubs", title: "Guardian cubs", brief: "CUBS_BRIEF.md", n: count(log), note: "the little beast each guardian leaves behind" });
+}
 
 const total = parts.reduce((s, p) => s + p.n, 0);
 const readme = [
   `# Sovereign of the Fated Dao: the full art brief (${total} pictures)`,
   "",
-  "Hello Gemini! This zip holds every picture the game still needs, in six parts. Each part has its own brief (the",
+  "Hello Gemini! This zip holds every picture the game still needs, in parts. Each part has its own brief (the",
   "`.md` file in its folder) with the exact ids, sizes and style, and a `references/` folder with pictures already in",
   "the game to match. Please read each part's brief before painting it.",
   "",
@@ -113,6 +120,7 @@ const readme = [
   "keepsakes/<id>.webp",
   "trophies/<id>.webp",
   "items/<id>.webp",
+  "cubs/<zone id>.webp",
   "```",
   "Names must match the ids exactly (the game finds each picture by its file name). WebP or PNG, full quality; cut-outs",
   "with a transparent background where the brief says so.",

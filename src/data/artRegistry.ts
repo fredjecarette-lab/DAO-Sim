@@ -3,6 +3,7 @@
 // every asset, its file name and a prompt.
 //
 //   creatures/<monsterId>.svg        hunting-ground creatures (World › Hunt, Bestiary)
+//   cubs/<zoneId>.webp               a guardian's cub (Character › Pets; CUBS_BRIEF.md; cut-out squares)
 //   zones/<zoneId>.svg               the fourteen regions: hunting grounds and the gathering crafts' regions
 //   gear/slot/<slot>.svg             one icon per equipment slot (weapon, offhand, head, …)
 //   gear/recipe/<recipeId>.svg       a specific piece (e.g. legendary_<zoneId>)
@@ -32,7 +33,7 @@ try {
 // Small icon copies (192 px, written by the build: vite.config.ts smallArtCopies) of the pictures lists draw tiny.
 let SMALL_FILES: Record<string, string> = {};
 try {
-  SMALL_FILES = import.meta.glob("../art/gemini/{items,gear,skills,outfits,creatures,techniques,spots,blessings,roots,trophies,keepsakes,treasures,ventures,seals}/**/*.{webp,png,jpg}", {
+  SMALL_FILES = import.meta.glob("../art/gemini/{items,gear,skills,outfits,creatures,techniques,spots,blessings,roots,trophies,keepsakes,treasures,ventures,seals,cubs}/**/*.{webp,png,jpg}", {
     eager: true,
     query: "?small",
     import: "default",

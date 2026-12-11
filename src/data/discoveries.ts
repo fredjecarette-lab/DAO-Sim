@@ -4,6 +4,7 @@
 
 import type { GameState, JumpTarget } from "../types/game";
 import { canSponsor, patronageTier, ventureFor } from "../game/patronage";
+import { hallRestored } from "../game/throne";
 import { CHOICE_CONSEQUENCES } from "./consequences/choices";
 import { PAIR_ARCS } from "./companions";
 import { ZONES } from "./martial/zones";
@@ -159,6 +160,16 @@ export const DISCOVERIES: Discovery[] = [
       return PAIR_ARCS.some((a) => ids.has(a.a) && ids.has(a.b));
     },
     cta: { label: "See the Living Pulse", tab: "companions", sub: "pulse" },
+  },
+  {
+    id: "throne",
+    glyph: "朝",
+    tone: "gold",
+    title: "The Hall of the Sovereign",
+    quote: "“A sect with a throne is a court. A court needs ministers, and someone at the door.”",
+    body: "Cloudpeak's old main hall stands again. Give your companions offices there (each seal suits some of them best), and once a day an audience convenes: a petitioner brings a case, your ministers argue, and you rule. Rulings move your name, your people's Trust and a region's Order.",
+    when: (g) => hallRestored(g),
+    cta: { label: "Enter the hall", tab: "sect", sub: "throne" },
   },
   {
     id: "patronage",

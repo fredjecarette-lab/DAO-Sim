@@ -60,6 +60,9 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   `ventures/trouble_<type>`, one per kind of trouble, shared by every venture; the troubles no shared picture fits,
   `TROUBLE_OWN_PAINTING` in ventureArtFocus.ts, use `ventures/trouble_<companion id>`, else her venture painting): `VENTURES_BRIEF.md`, from
   `npx tsx scripts/ventures-brief.ts --zip <out>`.
+  Throne Audience art (`throne/hall`, `throne/seal_rite` 16:9 "mid"; `seals/<office>` cut-out squares, small;
+  `petitioners/<figure>` cut-out full figures, "mid"; `audience/<petition id>` 16:9 for a case of its own, else the
+  region's painting): `THRONE_BRIEF.md`, from `npx tsx scripts/throne-brief.ts --zip <out>`.
 
 ## Writing (text-lint enforces most of it)
 - British spelling (colour, honour, armour), curly quotes (“ ” ‘ ’), no em dashes.
@@ -78,6 +81,8 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
 ## Where things are
 - State: `GameState` in `src/types/game.ts`; app shell and actions: `src/App.tsx`.
 - Systems: `src/game/` (bounties, bond ladder, inner circle, expeditions, …); content in `src/data/`.
+- Throne Audience (offices, daily audience, region Order): `src/game/throne.ts` + `throneBonus.ts`, data in
+  `src/data/throne/` (petitions written in `petitionsA.ts`/`petitionsB.ts`), UI `sect/ThroneHall.tsx` + `AudienceScene.tsx`.
 - Free talk (typing freely to a companion, Gemini): `src/ai/freeTalk.ts` + `FreeTalkScreen`. Its own thread
   (`GameState.freeTalk`); it reads the story but must never change stats, story or chronicle. The app calls
   Gemini with the player's key (prefs `geminiKey`, never in the save); the dev server falls back to

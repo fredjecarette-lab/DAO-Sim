@@ -13,6 +13,7 @@ import { ZONES } from "../../data/martial/zones";
 import { PETITIONS } from "../../data/petitions";
 import { deliverHave, needMet, openPetitions, petitionReady } from "../../game/petitions";
 import { skillLevel } from "../../game/skillsEngine";
+import { orderBoost } from "../../game/throneBonus";
 import { formatNum } from "../../utils/formatNum";
 import { ParchmentDialog } from "../cultivate/ParchmentDialog";
 import { LanternArt } from "../skills/Lanterns";
@@ -28,7 +29,7 @@ const itemName = (d: PetitionDef["deliver"][number]) =>
     ? SCROLL_RECIPES.find((x) => x.key === d.key)?.name
     : RESOURCES[d.key as keyof typeof RESOURCES]?.name;
 
-const Offer: React.FC<{ p: PetitionDef }> = ({ p }) => (
+const Offer: React.FC<{ p: PetitionDef; boost?: number }> = ({ p, boost = 0 }) => (
   <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] font-semibold text-gold">
     {(p.reward.lanterns ?? 0) > 0 && (
       <span className="flex items-center gap-1">
@@ -40,7 +41,12 @@ const Offer: React.FC<{ p: PetitionDef }> = ({ p }) => (
         <LanternArt size="great" px={15} lit={false} />×{p.reward.greatLanterns}
       </span>
     )}
-    {(p.reward.stones ?? 0) > 0 && <span className="tabular-nums">◆ {formatNum(p.reward.stones ?? 0)}</span>}
+    {(p.reward.stones ?? 0) > 0 && (
+      <span className="tabular-nums">
+        ◆ {formatNum(Math.round((p.reward.stones ?? 0) * (1 + boost)))}
+        {boost > 0 && <span className="ml-1 text-jade">Order ▲</span>}
+      </span>
+    )}
   </span>
 );
 
@@ -94,7 +100,7 @@ const PetitionCard: React.FC<{ game: GameState; p: PetitionDef; onGrant: () => v
       <div className="mt-2.5 flex items-center gap-2 border-t border-[color:var(--hairline)] pt-2">
         <span className="min-w-0 flex-1">
           <span className="block text-[10.5px] uppercase tracking-[0.08em] text-ink-3">They offer</span>
-          <Offer p={p} />
+          <Offer p={p} boost={orderBoost(game, p.region)} />
         </span>
         <Button variant={ready ? "gold" : "ghost"} size="sm" disabled={!ready} fx={ready ? "shimmer" : undefined} onClick={onGrant}>
           Grant it

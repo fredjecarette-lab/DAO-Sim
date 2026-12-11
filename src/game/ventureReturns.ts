@@ -9,6 +9,7 @@ import type { CropKey, GameState, GearInstance, PillKey, ResourceKey, ScrollKey 
 import type { PatronageVenture, VentureGood, VentureState } from "../types/patronage";
 import { PATRONAGE_RULES, patronageTier, stepTroubles, ventureFor } from "./patronage";
 import { addToInbox, uncollected, type InboxItem } from "./inbox";
+import { throneVentureMult } from "./throneBonus";
 import { PILLS } from "../data/gameData";
 import { RESOURCES, SCROLL_RECIPES, createGearInstance, rollDropRarity } from "../data/craftingData";
 import { CROP_DEFS } from "../data/skills/farming";
@@ -194,7 +195,8 @@ export function collectParcel(state: GameState, itemId: string): GameState {
   const scrolls = { ...next.scrolls };
   const dishes = { ...(next.lifeSkills?.dishes ?? {}) };
   for (const g of m.goods ?? []) {
-    if (g.kind === "stones") next.stones += g.n;
+    // The Grand Chancellor keeps a sharper eye on the takings (game/throneBonus.ts).
+    if (g.kind === "stones") next.stones += Math.round(g.n * throneVentureMult(state));
     else if (g.kind === "insight") next.insightPoints = (next.insightPoints ?? 0) + g.n;
     else if (g.kind === "pill") pills[g.id as PillKey] = (pills[g.id as PillKey] ?? 0) + g.n;
     else if (g.kind === "herb") herbs[g.id as CropKey] = (herbs[g.id as CropKey] ?? 0) + g.n;

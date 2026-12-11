@@ -20,6 +20,7 @@ import { SKILL_TUNING } from "../data/skills/tuning";
 const OFFLINE_HOURS = SKILL_TUNING.offlineCapHours;
 import { huntPerks } from "../data/martial/huntCompanions";
 import { gazetteerHuntXp, gazetteerSpoils } from "./gazetteerPerks";
+import { orderBoost } from "./throneBonus";
 import { stanceArtTotals } from "../data/martial/stanceArts";
 import type { Companion } from "../types/game";
 import { TROPHIES, TROPHY_DUPLICATE_KILLS, trophyChance } from "../data/collection";
@@ -506,6 +507,13 @@ export function huntProfile(state: GameState, rates = calculateEconomyRates(stat
     if (!xp && !spoils) return;
     const cur = zoneBonus[zi] ?? { dmg: 0, spoils: 0 };
     zoneBonus[zi] = { dmg: cur.dmg, spoils: cur.spoils + spoils, xp };
+  });
+  // A region in good Order (the Throne's rulings, game/throneBonus.ts): more spoils on its grounds.
+  ZONES.forEach((_z, zi) => {
+    const boost = orderBoost(state, zi);
+    if (!boost) return;
+    const cur = zoneBonus[zi] ?? { dmg: 0, spoils: 0 };
+    zoneBonus[zi] = { ...cur, spoils: cur.spoils + boost };
   });
   // Guardian marks (data/martial/guardianMarks.ts): felled often enough, a guardian's ground fears you.
   const kills0 = getMartial(state).kills;

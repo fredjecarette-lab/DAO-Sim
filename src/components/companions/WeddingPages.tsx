@@ -32,7 +32,8 @@ export const WeddingProse: React.FC<{ text: string }> = ({ text }) => (
 
 /** The full-screen frame: the painting for `stage` on top, `children` beneath, `footer` pinned. */
 export const WeddingFrame: React.FC<{
-  c: Companion;
+  /** The companion whose painting stands in when `art` is missing (none: the dark frame alone). */
+  c?: Companion;
   stage: WeddingStage;
   title: string;
   onClose: () => void;
@@ -56,11 +57,11 @@ export const WeddingFrame: React.FC<{
       <div className={`relative w-full overflow-hidden bg-[#17181d] ${wide ? "pt-[var(--hero-top,0px)]" : "h-[calc(46dvh+var(--hero-top,0px))]"}`}>
         {wide ? (
           <div className="relative aspect-[16/9] w-full overflow-hidden">
-            <DaoImg key={art ?? stage} src={art ?? weddingArt(c.id, stage, c.portraitUrl) ?? c.portraitUrl} alt={c.name} className="h-full w-full object-cover" style={artStyle} />
+            <DaoImg key={art ?? stage} src={art ?? (c ? weddingArt(c.id, stage, c.portraitUrl) ?? c.portraitUrl : "")} alt={c?.name ?? title} className="h-full w-full object-cover" style={artStyle} />
           </div>
         ) : (
           <>
-            <DaoImg key={art ?? stage} src={art ?? weddingArt(c.id, stage, c.portraitUrl) ?? c.portraitUrl} alt={c.name} className="h-full w-full object-cover object-top" style={artStyle} />
+            <DaoImg key={art ?? stage} src={art ?? (c ? weddingArt(c.id, stage, c.portraitUrl) ?? c.portraitUrl : "")} alt={c?.name ?? title} className="h-full w-full object-cover object-top" style={artStyle} />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#14151a]/90 via-transparent to-[#14151a]/40" />
           </>
         )}

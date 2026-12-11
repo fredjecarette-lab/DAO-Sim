@@ -8,6 +8,7 @@ import { outfitXpBonus } from "./outfits";
 import type { GameState, GatheringSkillId, IdleSkillId } from "../../types/game";
 import { ledgerEffects } from "../../game/consequences";
 import { patronageEffects } from "../../game/patronage";
+import { throneEffects } from "../../game/throneBonus";
 import { bondLadderEffects } from "../../game/bondLadder";
 import type { BuffEffects } from "../../types/skills";
 import { BLESSINGS, getMeditationSpot } from "./inner";
@@ -87,6 +88,8 @@ export function collectLifeBonuses(state: GameState, now = Date.now(), trace?: B
   // The Fate Ledger: permanent effects of your story choices.
   ledgerEffects(state.storyFlags ?? []).forEach((e) => put("Your story choices", e));
   patronageEffects(state).forEach((e) => put("Patronage", e));
+  // The Throne: office holders' bonuses (the Grand Physician's care).
+  throneEffects(state).forEach((e) => put("Your court", e));
   // Bond Ladder: each companion's signature perk, growing with her milestone scenes.
   bondLadderEffects(state).forEach((e) => put("Companions’ gifts", e));
   // Regional specialties: each one written at least once keeps a small bonus for good.

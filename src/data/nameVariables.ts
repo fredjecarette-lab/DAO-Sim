@@ -14,11 +14,13 @@ import { DOMAIN_COURTS } from "./domains";
 import { MAIDEN_QUESTLINES } from "./skillsAndQuests";
 import { VENTURES } from "./patronage/ventures";
 import { ZONES } from "./martial/zones";
+import { OFFICES } from "./throne/offices";
+import { PETITIONS } from "./throne/petitions";
 
 export const NAME_VARIABLE_ROOTS: unknown[] = [
   COMPANION_PACKS, COURT_SCENES, JOINT_SCENES, PAIR_ARCS, REACH_OUTS,
   CHOICE_CONSEQUENCES, MEND_SCENES, COMPANION_ENDINGS, EPILOGUE_TEXT,
   MAIN_STORY_CHAPTERS, CHAPTER_RECALLS, DISPATCH_TEMPLATES, DOMAIN_COURTS, MAIDEN_QUESTLINES,
-  VENTURES, ZONES,
+  VENTURES, ZONES, OFFICES, PETITIONS,
 ];
 for (const root of NAME_VARIABLE_ROOTS) installNameVariables(root);

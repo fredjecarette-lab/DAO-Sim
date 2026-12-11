@@ -135,6 +135,12 @@ import { clearReadInbox, markInboxRead } from "../src/game/inbox";
 import { itemSellPrice, type OfferKind } from "../src/game/skillsEngine";
 import { VENTURES } from "../src/data/patronage/ventures";
 import { collectLifeBonuses } from "../src/data/skills/bonuses";
+import { OFFICES } from "../src/data/throne/offices";
+import { PETITIONS as AUDIENCES } from "../src/data/throne/petitions";
+import { appoint, audiencesWaiting, candidates, courtVoices, dismiss, empressSay, holdAudience, nextPetition, officeOpen, rulingResult, rulingsShown, sealLine, serveBlock, stepThrone, THRONE_RULES } from "../src/game/throne";
+import { regionOrder, throneTributeMult } from "../src/game/throneBonus";
+import type { AudiencePetition } from "../src/types/throne";
+
 import { REGION_SPECIALTIES } from "../src/data/regionSpecialties";
 import { gatheringInRegion } from "../src/data/regions";
 import { RESOURCES, RESOURCE_LIST, SCROLL_RECIPES } from "../src/data/craftingData";
@@ -3237,6 +3243,221 @@ test("the slip says when a hunting ground is outgrown, and names an elite or gua
   // A fresh fighter on the first ground: nothing to say about it.
   const novice = { ...s, martial: { ...getMartial(s), kills: { [ZONES[0].monsters[0].id]: 3 }, recent: [{ at: 1, monsterId: ZONES[0].monsters[0].id, text: "" }] } } as typeof s;
   assert.ok(!["hunt_outgrown", "hunt_guardian", "hunt_elite"].includes(huntStep(novice)?.id ?? ""));
+});
+
+
+// ----------------------------------------------------------------------------- the Throne Audience
+/** Two test cases (the real petitions are written separately). */
+const TEST_CASES: AudiencePetition[] = [
+  {
+    id: "t_first",
+    title: "Test case",
+    region: 0,
+    minChapter: 3,
+    petitioner: { name: "Old farmer", figure: "farmer_elder" },
+    text: "A case.",
+    offices: ["envoy", "justice", "chancellor"],
+    voices: { envoy: { line: "Envoy.", leans: 0 }, justice: { line: "Justice.", leans: 1 } },
+    overrides: { yanluo: { line: "Yan Luo.", leans: 2 } },
+    empress: { pure: "Pure.", grey: "Grey.", wicked: "Wicked.", brides: { qingxue: "Qingxue's own." } },
+    rulings: [
+      { label: "Be kind", path: "right", outcome: "Kind.", renown: 4, order: 30 },
+      { label: "Be hard", path: "demon", outcome: "Hard.", dread: 4, order: -10, trust: { xiewuyou: 3 }, setFlag: "aud_t_first_hard" },
+      { label: "Pay", outcome: "Paid.", stones: -1000, influence: 2 },
+      { label: "Spy", outcome: "Spied.", influence: 5, req: { office: "spymaster" } },
+    ],
+  },
+  {
+    id: "t_later",
+    title: "Later case",
+    region: 0,
+    minChapter: 4,
+    needs: { recruited: ["luchen"] },
+    petitioner: { name: "Merchant", figure: "merchant" },
+    text: "Another.",
+    offices: ["chancellor"],
+    voices: {},
+    overrides: {},
+    rulings: [{ label: "Yes", outcome: "Yes." }],
+  },
+];
+
+/** A companion able to serve: recruited, at Cloudpeak, Trust 50, her first bond scene shared. */
+function serving(s: GameState, ...ids: string[]): GameState {
+  return {
+    ...s,
+    companions: s.companions.map((c) => {
+      if (!ids.includes(c.id)) return c;
+      const first = getCompanionPack(c.id)?.milestones.find((m) => m.stageNum === 1)?.id;
+      return { ...c, recruited: true, staysInDomain: false, strained: undefined, trust: 50, completedMilestones: first ? [first] : [] };
+    }),
+  };
+}
+const atChapter = (s: GameState, n: number): GameState => ({ ...s, storyChapterIndex: n - 1 });
+const trustOf = (s: GameState, id: string) => s.companions.find((c) => c.id === id)!.trust;
+
+test("throne: offices fit real companions, each with a seal line", () => {
+  const ids = new Set(fresh().companions.map((c) => c.id));
+  assert.equal(OFFICES.length, 5);
+  for (const o of OFFICES) {
+    assert.ok(o.sealLines.generic && o.perk && o.seal.length === 1, o.id);
+    for (const f of o.fits) {
+      assert.ok(ids.has(f), `${o.id}: unknown fit ${f}`);
+      assert.ok(o.sealLines[f], `${o.id}: no seal line for ${f}`);
+      assert.equal(sealLine(o.id, f), o.sealLines[f]);
+    }
+  }
+});
+
+test("throne: petitions are well formed (indices, regions, offices, speakers)", () => {
+  const ids = new Set(fresh().companions.map((c) => c.id));
+  const offices = new Set(OFFICES.map((o) => o.id));
+  const seen = new Set<string>();
+  for (const p of [...AUDIENCES, ...TEST_CASES]) {
+    assert.ok(!seen.has(p.id), `duplicate petition ${p.id}`);
+    seen.add(p.id);
+    assert.ok(p.region >= 0 && p.region < ZONES.length, `${p.id}: region`);
+    assert.ok(p.minChapter >= 3, `${p.id}: before the hall stands`);
+    assert.ok(p.rulings.length >= 1 && p.text.trim(), `${p.id}: empty`);
+    for (const o of p.offices) assert.ok(offices.has(o), `${p.id}: office ${o}`);
+    const ok = (n?: number) => n === undefined || (n >= 0 && n < p.rulings.length);
+    for (const v of Object.values(p.voices)) assert.ok(ok(v?.leans), `${p.id}: lean out of range`);
+    for (const [id, v] of Object.entries(p.overrides)) {
+      assert.ok(ids.has(id), `${p.id}: override for unknown ${id}`);
+      assert.ok(ok(v.leans), `${p.id}: ${id} lean out of range`);
+    }
+    for (const id of Object.keys(p.empress?.brides ?? {})) assert.ok(ids.has(id), `${p.id}: bride ${id}`);
+    for (const r of p.rulings) {
+      assert.ok(r.label && r.outcome, `${p.id}: ruling text`);
+      for (const k of Object.keys(r.trust ?? {})) assert.ok(offices.has(k as never) || ids.has(k), `${p.id}: trust for ${k}`);
+      if (r.req?.office) assert.ok(offices.has(r.req.office), `${p.id}: req office`);
+    }
+  }
+});
+
+test("throne: who can serve, and when offices open", () => {
+  let s = atChapter(serving(fresh(), "xiewuyou"), 2);
+  const xie = () => s.companions.find((c) => c.id === "xiewuyou")!;
+  assert.ok(!officeOpen(s, "chancellor"), "the hall stands from Chapter III");
+  s = atChapter(s, 3);
+  assert.ok(officeOpen(s, "chancellor") && officeOpen(s, "justice") && officeOpen(s, "physician"));
+  assert.ok(!officeOpen(s, "spymaster") && !officeOpen(s, "envoy"));
+  assert.ok(officeOpen(atChapter(s, 4), "envoy"));
+  assert.equal(serveBlock(xie()), null);
+  assert.ok(serveBlock({ ...xie(), trust: 20 }));
+  assert.ok(serveBlock({ ...xie(), strained: { line: "", since: 0 } }));
+  assert.ok(serveBlock({ ...xie(), completedMilestones: [] }), "needs a bond scene");
+  assert.ok(serveBlock({ ...xie(), staysInDomain: true }));
+  assert.ok(serveBlock({ ...xie(), recruited: false }));
+  assert.equal(candidates(s, "chancellor")[0].c.id, "xiewuyou");
+  assert.ok(candidates(s, "chancellor")[0].fit);
+  assert.equal(appoint(s, "envoy", "xiewuyou"), s, "an office not open yet");
+});
+
+test("throne: one office each; replacing and dismissing cost Trust", () => {
+  let s = atChapter(serving(fresh(), "xiewuyou", "zhaolinyu"), 3);
+  s = appoint(s, "chancellor", "xiewuyou");
+  assert.equal(s.throne?.offices.chancellor, "xiewuyou");
+  assert.equal(appoint(s, "justice", "xiewuyou"), s, "one office per companion");
+  const before = trustOf(s, "xiewuyou");
+  s = appoint(s, "chancellor", "zhaolinyu");
+  assert.equal(s.throne?.offices.chancellor, "zhaolinyu");
+  assert.equal(trustOf(s, "xiewuyou"), before + THRONE_RULES.dismissTrust);
+  s = dismiss(s, "chancellor");
+  assert.equal(s.throne?.offices.chancellor, undefined);
+  assert.equal(trustOf(s, "zhaolinyu"), 50 + THRONE_RULES.dismissTrust);
+});
+
+test("throne: office bonuses reach the economy, scaled by fit", () => {
+  const s0 = atChapter(serving(fresh(), "xiewuyou", "luchen", "guwen"), 3);
+  assert.equal(throneTributeMult(s0), 1);
+  const fit = appoint(s0, "chancellor", "xiewuyou");
+  const other = appoint(s0, "chancellor", "luchen");
+  assert.ok(Math.abs(throneTributeMult(fit) - 1.1) < 1e-9);
+  assert.ok(Math.abs(throneTributeMult(other) - 1.06) < 1e-9, "60% for someone else");
+  const withVein = (x: GameState) => ({ ...x, buildings: { ...x.buildings, spirit_vein: 3 } });
+  assert.ok(calculateEconomyRates(withVein(fit)).stonesPerSec > calculateEconomyRates(withVein(s0)).stonesPerSec);
+  const doc = appoint(s0, "physician", "guwen");
+  assert.ok(Math.abs(collectLifeBonuses(doc).injuryReduce - collectLifeBonuses(s0).injuryReduce - 0.15) < 1e-9);
+});
+
+test("throne: one audience a local day once the hall stands, two at most", () => {
+  const day = (d: number) => new Date(2027, 0, d, 12).getTime();
+  const early = atChapter(fresh(), 2);
+  assert.equal(stepThrone(early, day(1)), early, "no hall yet");
+  let s = stepThrone(atChapter(fresh(), 3), day(1));
+  assert.equal(s.throne?.banked, 1, "the first comes at once");
+  assert.equal(stepThrone(s, day(1) + 3600e3), s, "same day: nothing new");
+  s = stepThrone(stepThrone(stepThrone(s, day(2)), day(3)), day(4));
+  assert.equal(s.throne?.banked, THRONE_RULES.bankMax);
+  assert.equal(audiencesWaiting(s, TEST_CASES), 2);
+  assert.equal(audiencesWaiting(s, []), 0, "no case, nothing waiting");
+});
+
+test("throne: the next case is the earliest open one whose needs are met", () => {
+  let s = stepThrone(atChapter(fresh(), 4), Date.now());
+  s = { ...s, companions: s.companions.map((c) => (c.id === "luchen" ? { ...c, recruited: false } : c)) };
+  assert.equal(nextPetition(s, TEST_CASES)?.id, "t_first");
+  const heard = { ...s, throne: { ...s.throne!, heard: ["t_first"] } };
+  assert.equal(nextPetition(heard, TEST_CASES), null, "Lu Chen not met yet");
+  const met = serving(heard, "luchen");
+  assert.equal(nextPetition(met, TEST_CASES)?.id, "t_later");
+  assert.equal(nextPetition(atChapter(met, 3), TEST_CASES), null, "a later chapter's case waits");
+  // A region not open yet keeps its cases back.
+  const far = [{ ...TEST_CASES[0], id: "t_far", region: 5 }];
+  assert.equal(nextPetition(s, far), null);
+});
+
+test("throne: a ruling moves fame, Order, Trust and flags; costs and hidden rulings are kept", () => {
+  let s = atChapter(serving(fresh(), "luchen", "yanluo", "xiewuyou"), 4);
+  s = stepThrone(appoint(appoint(s, "envoy", "luchen"), "justice", "yanluo"), Date.now());
+  const p = TEST_CASES[0];
+  const voices = courtVoices(s, p);
+  assert.deepEqual(voices.map((v) => [v.office, v.c.id, v.leans]), [["envoy", "luchen", 0], ["justice", "yanluo", 2]], "Yan Luo speaks his own line; no Chancellor");
+  assert.equal(rulingsShown(s, p).length, 3, "the Spymaster's ruling stays hidden");
+  assert.equal(empressSay(s, p), null, "no Empress yet");
+  const wed = { ...s, household: { consorts: [], principalId: "qingxue" } };
+  assert.equal(empressSay(wed, p)?.line, "Qingxue's own.");
+  // Ruling 1 (hard): Dread +25% from Yan Luo, Order loss halved, both holders overruled, Xie Wuyou's own +3.
+  const r = rulingResult(s, p, 1);
+  assert.equal(r.dread, 5);
+  assert.equal(r.order, -5);
+  assert.deepEqual(r.trust, { luchen: -1, yanluo: -1, xiewuyou: 3 });
+  const after = holdAudience(s, p.id, 1, TEST_CASES);
+  assert.equal(after.fame.dread, s.fame.dread + 5);
+  assert.equal(regionOrder(after, 0), 45);
+  assert.equal(trustOf(after, "xiewuyou"), 53);
+  assert.ok(after.storyFlags.includes("aud_t_first_1") && after.storyFlags.includes("aud_t_first_hard"));
+  assert.equal(after.throne?.banked, 0);
+  assert.deepEqual(after.throne?.heard, ["t_first"]);
+  assert.equal(after.throne?.rulings.t_first, 1);
+  assert.equal(holdAudience(after, p.id, 0, TEST_CASES), after, "heard once");
+  // Ruling 0 (kind): Renown +25% from the Envoy, Order clamped at 100, the Envoy backed.
+  const high = { ...s, throne: { ...s.throne!, order: [90] } };
+  const kind = holdAudience(high, p.id, 0, TEST_CASES);
+  assert.equal(kind.fame.renown, s.fame.renown + 5);
+  assert.equal(regionOrder(kind, 0), 100);
+  assert.equal(trustOf(kind, "luchen"), 50 + THRONE_RULES.backedTrust);
+  // A ruling that costs stones waits for them; the hidden one can't be given.
+  const poor = { ...s, stones: 500 };
+  assert.equal(holdAudience(poor, p.id, 2, TEST_CASES), poor);
+  assert.equal(holdAudience({ ...s, stones: 5000 }, p.id, 2, TEST_CASES).stones, 4000);
+  assert.equal(holdAudience(s, p.id, 3, TEST_CASES), s, "no Spymaster");
+  // No audience waiting: nothing happens.
+  const none = { ...s, throne: { ...s.throne!, banked: 0 } };
+  assert.equal(holdAudience(none, p.id, 0, TEST_CASES), none);
+});
+
+test("throne: an old save loads with an empty court; a bad one is made safe", () => {
+  const old = JSON.parse(JSON.stringify(defaultState()));
+  delete old.throne;
+  const loaded = normalizeState(old);
+  assert.deepEqual(loaded.throne, { offices: {}, banked: 0, heard: [], rulings: {} });
+  const bad = normalizeState({ ...old, throne: { offices: { chancellor: 5, envoy: "luchen", marshal: "x" }, banked: 9, heard: "no", rulings: { a: 1, b: "x" }, order: [120, -4, "x"] } });
+  assert.deepEqual(bad.throne, { offices: { envoy: "luchen" }, banked: 2, heard: [], rulings: { a: 1 }, order: [100, 0, 50] });
+  const s = atChapter(serving(fresh(), "luchen"), 4);
+  const kept = normalizeState(JSON.parse(JSON.stringify(appoint(s, "envoy", "luchen"))));
+  assert.equal(kept.throne?.offices.envoy, "luchen");
 });
 
 // ----------------------------------------------------------------------------- report

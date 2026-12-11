@@ -8,6 +8,7 @@ import { fameBonuses } from "./fameRanks";
 import { householdBonuses } from "../game/household";
 import { dreamBonuses } from "../game/dreams";
 import { bondEconomy, bondRung } from "../game/bondLadder";
+import { normalizeThrone, throneTributeMult } from "../game/throneBonus";
 import { PAIR_ARCS_B } from "./companions/pairArcsB";
 import { defaultMartial, findMonster } from "../game/martialEngine";
 import { domainRuleStonesPerSec } from "./domains";
@@ -2544,6 +2545,7 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
     pastLives: Array.isArray(parsed.pastLives) ? parsed.pastLives : [],
     patronage: parsed.patronage && typeof parsed.patronage === "object" ? parsed.patronage : {},
     ventures: parsed.ventures && typeof parsed.ventures === "object" ? parsed.ventures : {},
+    throne: normalizeThrone(parsed.throne),
     seenDiscoveries: Array.isArray(parsed.seenDiscoveries) ? parsed.seenDiscoveries : [],
     recentEventIds: Array.isArray(parsed.recentEventIds) ? parsed.recentEventIds : [],
     socialDay: parsed.socialDay && typeof parsed.socialDay === "object" ? parsed.socialDay : undefined,
@@ -2897,7 +2899,9 @@ function computeEconomyRates(state: GameState) {
       favoriteStonesPerSec +
       hallMasterBonuses.stonesPerSec) *
     skillBonuses.stonesMult *
-    fameBonuses(state.fame).stonesMult;
+    fameBonuses(state.fame).stonesMult *
+    // The Grand Chancellor's tribute (game/throneBonus.ts).
+    throneTributeMult(state);
 
   const rawCompanionPower = partyCompanions.reduce((sum, c) => {
     const cGear = computeCompanionGearStats(

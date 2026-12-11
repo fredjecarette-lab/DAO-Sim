@@ -28,6 +28,7 @@ import { tierForLevel } from "../../game/combatMath";
 import { canSponsor, nextPatronageCost, patronageTier, troubleBlocks, ventureFor } from "../../game/patronage";
 import { eligibleBrides, getHousehold } from "../../game/household";
 import { conditionName, objectiveText } from "../story/storyShared";
+import { audiencesWaiting, emptySeal } from "../../game/throne";
 
 export type NextStepAction =
   | { kind: "jump"; tab: JumpTarget; sub?: string }
@@ -266,6 +267,20 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       sub: `Missing: ${breakStage.missing.join(", ")}`,
       cta: place ? place.cta : "Cultivate",
       action: place ? { kind: "jump", tab: "sect", sub: place.sub } : { kind: "jump", tab: "cultivate", sub: "abode" },
+    });
+  }
+  // The Throne (game/throne.ts): an audience waiting in the Hall of the Sovereign, else an open office with no holder.
+  const audiences = audiencesWaiting(game);
+  const seal = audiences > 0 ? undefined : emptySeal(game);
+  if (audiences > 0 || seal) {
+    out.push({
+      id: audiences > 0 ? "audience" : "seal",
+      glyph: audiences > 0 ? "朝" : seal!.seal,
+      tone: "gold",
+      title: audiences > 0 ? `Audience · ${audiences} waiting` : "A seal waits",
+      sub: audiences > 0 ? "Hall of the Sovereign" : `${seal!.name} · ${seal!.perk}`,
+      cta: "Go",
+      action: { kind: "jump", tab: "sect", sub: "throne" },
     });
   }
   // Phase 8: one-time spirit root awakening.

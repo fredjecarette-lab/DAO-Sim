@@ -37,7 +37,6 @@ import {
 import { costLines } from "../data/sectBuildings";
 import { Button, FadeSwitch, InkIcon, ItemIcon, Panel, ProgressBar, RibbonTabs, ribbonTapJustHappened, ScrollHeader, Seal, SmoothCollapse, StatTile, Stagger, cx } from "./ui";
 import { CombatPanel } from "./world/CombatPanel";
-import { duelBelt } from "../game/duelSupplies";
 import { PartyBar } from "./world/PartyBar";
 import { About, ArtThumb, LockedList, PowerCheck, SupplyChips, Tag } from "./world/parts";
 import { useSleek } from "../utils/uiStyle";
@@ -151,7 +150,6 @@ interface ExpeditionsViewProps {
     growBonus: number;
   };
   scrolls: Record<ScrollKey, number>;
-  qiPillCount: number;
   /** All pills (for expedition supplies). */
   pills?: Record<PillKey, number>;
   storyCombatHint?: {
@@ -169,8 +167,6 @@ interface ExpeditionsViewProps {
     action: "strike" | "palm" | "guard" | "dodge" | "combo" | "retreat"
   ) => void;
   /** Use a duel supply from the belt (`${kind}:${key}`; game/duelSupplies.ts). */
-  onUseCombatItem: (supplyId: string) => void;
-  onToggleAutoBattle?: () => void;
   onToggleCombatSpeed?: () => void;
   onToggleAutoScrolls?: () => void;
   onResolveVictory: (verdict: "help" | "takeover" | "destroy") => void;
@@ -232,7 +228,6 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
   maidenQuests = {},
   domainBonuses,
   scrolls,
-  qiPillCount,
   pills,
   storyCombatHint,
   onTogglePartyMember,
@@ -241,8 +236,6 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
   onOpenCooking,
   onOpenSkill,
   onCombatAction,
-  onUseCombatItem,
-  onToggleAutoBattle,
   onToggleCombatSpeed,
   onToggleAutoScrolls,
   onResolveVictory,
@@ -591,12 +584,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                 // Who really fights this duel (its own list: your hunting companion in a grove or guardian duel, your
                 // party in a campaign), not the campaign party (playtest: companions showed up uninvited).
                 partyMembers={companions.filter((c) => activeCombat.partyIds.includes(c.id))}
-                scrolls={scrolls}
-                qiPillCount={qiPillCount}
-                supplies={duelBelt(gameState, activeCombat.playerMaxHp)}
                 onCombatAction={onCombatAction}
-                onUseCombatItem={onUseCombatItem}
-                onToggleAutoBattle={onToggleAutoBattle}
                 onToggleCombatSpeed={onToggleCombatSpeed}
                 onToggleAutoScrolls={onToggleAutoScrolls}
                 onResolveVictory={onResolveVictory}

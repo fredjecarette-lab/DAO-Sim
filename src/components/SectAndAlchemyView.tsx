@@ -380,8 +380,9 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
   const hallsSummary = (() => {
     const states = BUILDINGS.map((b) => hallState(b.id, buildings[b.id] ?? 0)).filter(Boolean) as NonNullable<HallState>[];
     const working = states.filter((st) => st.label === "Working" || st.label === "Restoring").length;
-    const upgrades = states.filter((st) => st.label === "Upgrade" || st.label === "Restore").length;
-    return [readyPlots > 0 && `${readyPlots} ready`, working > 0 && `${working} working`, upgrades > 0 && `${upgrades} to upgrade`]
+    // Every hall you can pay for, the Herb Terrace included even while its herbs wait (the Stones sheet counts the same).
+    const upgrades = BUILDINGS.filter((b) => upgradeReady[b.id]).length;
+    return [readyPlots > 0 && `${readyPlots} ${readyPlots === 1 ? "herb" : "herbs"} ready`, working > 0 && `${working} working`, upgrades > 0 && `${upgrades} to upgrade`]
       .filter(Boolean)
       .join(" · ");
   })();
@@ -990,7 +991,9 @@ const BuildingScreen: React.FC<
                   className="h-8 w-8 shrink-0 rounded-full border border-gold object-cover object-top"
                 />
                 <span className="min-w-0 flex-1">
+                  {/* Labelled, so the Hall Master reads apart from who works beside you on the craft strip (audit). */}
                   <span className="flex items-center gap-1.5 text-[12.5px] font-semibold text-ink">
+                    <span className="shrink-0 text-[11px] font-bold uppercase tracking-[0.06em] text-ink-3">Master</span>
                     <span className="truncate">{masterComp.name}</span>
                     <TierBadge tier={masterFit.tier} />
                   </span>
@@ -1003,7 +1006,9 @@ const BuildingScreen: React.FC<
             ) : (
               <>
                 <Seal glyph="監" tone="muted" size={26} />
-                <span className="min-w-0 flex-1 text-[12.5px] text-ink-3">No Hall Master</span>
+                <span className="min-w-0 flex-1 text-[12.5px] text-ink-3">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.06em]">Master</span> · none
+                </span>
                 <span className="shrink-0 text-[12.5px] font-semibold cta-link text-vermilion">Choose ›</span>
               </>
             )}

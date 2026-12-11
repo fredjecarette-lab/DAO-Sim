@@ -1,6 +1,7 @@
 // Cultivation actions moved out of App.tsx unchanged. Each handler only needs the game state.
 
 import { fightCampaignStage } from "../game/campaignSkirmish";
+import { mandateStones } from "../game/mandateReward";
 import { combatLevel } from "../game/martialEngine";
 import { COSTUMES, REALMS, REALM_TARGETS, TECHNIQUES, calculateEconomyRates, isCostumeEligible, computeRomanceStage, createDailyQuests, defaultState, generateSectPulseEvent } from "../data/gameData";
 import { MARKS_TUNING, computeMarks } from "../game/daoMarks";
@@ -283,11 +284,12 @@ export function useCultivationActions(
       if (!q || q.claimed || q.progress < q.target) return prev;
       const r = REALMS[prev.realmIndex] ?? REALMS[0];
       const qiBonus = qiFromPct(prev, q.rewardQiPct / 100);
-      queueRewardBurst("stones", q.rewardStones, 0);
+      const stonesPaid = mandateStones(prev, q);
+      queueRewardBurst("stones", stonesPaid, 0);
       queueRewardBurst("qi", qiBonus, 110);
       return {
         ...prev,
-        stones: prev.stones + q.rewardStones,
+        stones: prev.stones + stonesPaid,
         ...qiGainFields(prev, qiBonus),
         fame: {
           ...prev.fame,
@@ -299,7 +301,7 @@ export function useCultivationActions(
         log: appendLog(
           prev.log,
           prev.day,
-          `Mandate completed: ${q.title} (+${q.rewardStones} Stones, +${qiBonus} Qi).`
+          `Mandate completed: ${q.title} (+${stonesPaid} Stones, +${qiBonus} Qi).`
         ),
       };
     });

@@ -215,7 +215,8 @@ const HUAQIAN_LIFE: CompanionTalk[] = [
   talk(
     "huaqian_life07",
     "A Number for the Cardinal",
-    { afterTalk: "huaqian_life06", restHours: 48, minChapter: 9 },
+    // Cardinal Yin meets one fate: Leng Shuang's judgment (lengshuang_life06) takes him from the cell, so this closes.
+    { afterTalk: "huaqian_life06", restHours: 48, minChapter: 9, notFlag: ["lengshuang_life_yin_judged", "lengshuang_life_yin_frozen"] },
     "Hua Qian met the man who paid for your death. Whatever she did with him, she walked out of the white-jade cell lighter than she walked in.",
     st(
       "*The Upper Citadel, after the Tribunal's fall. In a white-jade cell beneath the Hall of Judgement sits Cardinal Yin, his gold-threaded robes stripped of their seals: very old now, and very ordinary.* *Hua Qian stands in the doorway. She has been standing there an hour.* “Him.” *Perfectly calm.* “Paid to kill you. Before you were anyone.” *She does not go in.*",

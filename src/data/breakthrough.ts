@@ -197,6 +197,59 @@ export function breakthroughStage(state: GameState): { stage: "none" | "prepare"
   return { stage: missing.length ? "prepare" : "ready", missing };
 }
 
+/** Where each kind of offering is made: the Sect screen to open, and the button's words. */
+export const BREAKTHROUGH_PLACE: Record<BreakthroughSource, { sub: string; cta: string; place: string }> = {
+  alchemy: { sub: "alchemy", cta: "Alchemy Hall", place: "the Alchemy Hall" },
+  farm: { sub: "farm", cta: "Herb Terrace", place: "the Herb Terrace" },
+  scrolls: { sub: "scrolls", cta: "Workshop", place: "the Talisman Workshop" },
+  forge: { sub: "forge", cta: "Forge", place: "the Artifact Forge" },
+};
+
+export interface BreakthroughReadiness {
+  stage: "none" | "prepare" | "ready";
+  /** Every requirement, the peak layer first: what the Abode's chips, the Path and the slip all count. */
+  parts: { key: string; label: string; ok: boolean; item?: BreakthroughItem }[];
+  readyCount: number;
+  /** Everything in hand, the Qi included (the only "ready to ascend"). */
+  ready: boolean;
+  qiReady: boolean;
+  /** Offerings still missing, in words ("Foundation Pill", "Spirit Lotus ×2"). */
+  missing: string[];
+  /** The first offering still missing (to send you where it is made). */
+  firstMissing: BreakthroughItem | null;
+  isMaxRealm: boolean;
+}
+
+/**
+ * The one reading of "can I break through?" for every screen (the Abode's ring and card, the Path's milestone, the
+ * Next-step slip): the peak layer and each offering, how many are in hand, and the first one still missing.
+ */
+export function breakthroughReadiness(state: GameState): BreakthroughReadiness {
+  const check = checkBreakthrough(state);
+  const parts = [
+    { key: "qi", label: "Peak layer full", ok: check.qiReady },
+    ...check.items.map((it) => ({
+      key: `${it.kind}_${it.key}`,
+      label: it.kind === "gear" ? it.name : it.need > 1 ? `${it.name} ×${it.need}` : it.name,
+      ok: it.ok,
+      item: it,
+    })),
+  ];
+  const stage = breakthroughStage(state);
+  return {
+    stage: stage.stage,
+    parts: check.isMaxRealm ? [] : parts,
+    readyCount: parts.filter((p) => p.ok).length,
+    ready: check.ready,
+    qiReady: check.qiReady,
+    missing: check.items
+      .filter((i) => !i.ok)
+      .map((i) => (i.kind === "gear" ? i.name : i.need > 1 ? `${i.name} ×${i.need - Math.min(i.have, i.need)}` : i.name)),
+    firstMissing: check.items.find((i) => !i.ok) ?? null,
+    isMaxRealm: check.isMaxRealm,
+  };
+}
+
 /** Removes the consumed breakthrough items from the state (gear is only checked, never taken). */
 export function consumeBreakthroughItems<T extends Pick<GameState, "pills" | "herbs" | "scrolls">>(
   state: T,

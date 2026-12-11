@@ -501,7 +501,7 @@ export const BagTab: React.FC<BagTabProps> = ({
       : "Scroll";
 
   return (
-    <>
+    <div className="space-y-4">
     {lifeActions && <LanternPanel game={game} onLight={lifeActions.lightLantern} />}
     <Panel animate>
       <ScrollHeader title="Satchel" meta={`${items.length} kinds`} />
@@ -609,7 +609,7 @@ export const BagTab: React.FC<BagTabProps> = ({
         {sheetItem && renderDetail(sheetItem)}
       </Sheet>
       <SmeltSheet open={smeltOpen} onClose={() => setSmeltOpen(false)} game={game} fuseMakes={fuseMakes} care={gearCare} />
-    </>
+    </div>
   );
 };
 

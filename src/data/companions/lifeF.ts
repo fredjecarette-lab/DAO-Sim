@@ -2565,10 +2565,11 @@ const lengshuang: CompanionTalk[] = [
   life(
     "lengshuang_life06",
     "The Hand That Wrote the Letters",
-    { recruited: false, afterTalk: "lengshuang_life05", restHours: 36, minChapter: 10 },
+    // Cardinal Yin meets one fate: if Hua Qian already killed him in this cell (huaqian_life07), this closes.
+    { recruited: false, afterTalk: "lengshuang_life05", restHours: 36, minChapter: 10, notFlag: "huaqian_life_yin_dead" },
     "In the Upper Citadel, Leng Shuang finally stood before Cardinal Yin, whose hand wrote her uncles' letters. You stood beside her and let her decide.",
     S(
-      `*The Upper Citadel, after the Tribunal's fall. In a white jade cell beneath the Patriarch's hall, Cardinal Yin sits on a stone bench in stained white robes, older than he looked from a distance. He looks up as the Snow Queen enters, and for the first time in his long life he seems unsure of his lines.* “Queen Leng Shuang.” *A thin smile.* “You were a very difficult girl to write.”`,
+      `*The Upper Citadel, after the Tribunal's fall. In a white-jade cell beneath the Hall of Judgement, Cardinal Yin sits on a stone bench in stained white robes, older than he looked from a distance. He looks up as the Snow Queen enters, and for the first time in his long life he seems unsure of his lines.* “Queen Leng Shuang.” *A thin smile.* “You were a very difficult girl to write.”`,
       o("noble", "Stand at her shoulder. Say nothing", "Stand at her shoulder. This is her room. Say nothing.",
         `*She doesn't look at you. She knows where you are.* *She walks to the Cardinal and looks down at him for a long time.* “You wrote 'ensure the girl is ready to kneel'.” *Her voice is perfectly level.* “We have kept that letter for ten years.” *She takes it from her sleeve and holds it before his face.* “Read it to Us. Aloud.”`,
         "He stood at my shoulder and let me speak. Ten years, and I spoke first. My words. My cell.", { trust: 3 }),

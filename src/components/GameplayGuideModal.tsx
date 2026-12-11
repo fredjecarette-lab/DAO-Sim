@@ -173,8 +173,8 @@ export const GameplayGuideModal: React.FC<GameplayGuideModalProps> = ({ isOpen, 
     open={isOpen}
     onClose={onClose}
     z={z}
-    title="Cultivator’s Handbook"
-    closeLabel="Close gameplay guide"
+    title="Guide"
+    closeLabel="Close the Guide"
     leading={<Seal glyph="道" tone="vermilion" size={30} />}
     hero={
       <div className="relative h-28 w-full overflow-hidden bg-lacquer-2">
@@ -191,7 +191,7 @@ export const GameplayGuideModal: React.FC<GameplayGuideModalProps> = ({ isOpen, 
     <RibbonTabs<GuideTab>
       tabs={[
         { id: "overview", label: "Overview" },
-        { id: "handbook", label: "Handbook" },
+        { id: "handbook", label: "Chapters" },
       ]}
       value={tab}
       onChange={setTab}

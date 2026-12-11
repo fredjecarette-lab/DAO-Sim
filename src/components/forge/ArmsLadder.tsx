@@ -118,11 +118,12 @@ const Reach: React.FC<{ l: Ladder }> = ({ l }) => {
 
 /** The forge's panel: the rungs around yours, the whole ladder a tap away. */
 export const ArmsLadderPanel: React.FC<{ game: GameState; onShowLine?: (zi: number) => void }> = ({ game, onShowLine }) => {
+  // Folded by default (the header says your tier); opened once, it stays open (audit: the forge page was a wall).
   const [open, setOpen] = useState(() => {
     try {
-      return localStorage.getItem("dao:arms-ladder-open") !== "0";
+      return localStorage.getItem("dao:arms-ladder-open") === "1";
     } catch {
-      return true;
+      return false;
     }
   });
   const [all, setAll] = useState(false);

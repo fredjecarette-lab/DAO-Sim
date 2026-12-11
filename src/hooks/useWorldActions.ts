@@ -5,7 +5,7 @@ import { rollGroveSpoils } from "../game/groveSpoils";
 import { showAcquisitions } from "../components/AcquiredStamp";
 import { campaignCalled } from "../game/campaignGate";
 import { queueReactions } from "../game/livingTogether";
-import { REALMS, REALM_TARGETS, TRAINING_MISSIONS, calculateEconomyRates, computeRomanceStage } from "../data/gameData";
+import { REALM_TARGETS, TRAINING_MISSIONS, calculateEconomyRates, computeRomanceStage } from "../data/gameData";
 import { awardDuelXp, combatLevel, duelMaxHp, huntProfile, findDuelTarget, findMonster, guardianMarkOnWin, huntCompanion, recordBossVictory } from "../game/martialEngine";
 import { CUB_BY_ZONE } from "../data/martial/guardianMarks";
 import { recordFinds } from "../game/collectionLog";
@@ -19,6 +19,7 @@ import type { GameState } from "../types/game";
 import type { Dispatch, SetStateAction } from "react";
 import { clampStat, appendLog, advanceQuestProgress, addDiscoveries, queueRewardBurst } from "../game/engine";
 import { getTool } from "../data/skills/tools";
+import { DOMAIN_TRIBUTE_QI_PCT, domainTributeCooldownMs } from "../game/domainTribute";
 import { addPillToxicity, inSeclusion, qiFromPct, qiGainFields } from "../game/cultivationEngine";
 import { duelRoomFor, duelSupplyOf, spendDuelSupply } from "../game/duelSupplies";
 
@@ -630,38 +631,37 @@ export function useWorldActions(
       sound.harvest();
       const rates = calculateEconomyRates(prev);
       const scale = rates.skillBonuses.domainBonusMult;
-      const r = REALMS[prev.realmIndex] ?? REALMS[0];
-      const cooldownMs = Math.max(
-        20000,
-        (90 - rates.skillBonuses.domainCooldownReductionSec) * 1000
-      );
+      // A tribute, not a tap (audit, Dec 2026: every 90 s it gave ~24x idle Qi and skipped whole realms).
+      const cooldownMs = domainTributeCooldownMs(rates.skillBonuses.domainCooldownReductionSec);
 
-      const stonesGift = Math.round(target.rewardStones * 0.45 * scale);
-      const qiGift = qiFromPct(prev, 0.18 * scale);
+      // Stones keep pace with the sect's income (half an hour of it); a little Qi; herbs sized for the long wait.
+      const stonesGift = Math.round(Math.max(target.rewardStones * 3, rates.stonesPerSec * 1800) * scale);
+      const qiGift = qiFromPct(prev, DOMAIN_TRIBUTE_QI_PCT * scale);
       const nextHerbs = { ...prev.herbs };
       const nextPills = { ...prev.pills };
       let extraText = "";
+      const n = (base: number) => Math.round(base * 5 * scale);
 
       if (realmId === "azure_mist_valley") {
-        nextHerbs.grass += Math.round(4 * scale);
-        extraText = `+${Math.round(4 * scale)} Spirit Grass`;
+        nextHerbs.grass += n(4);
+        extraText = `+${n(4)} Spirit Grass`;
       } else if (realmId === "crimson_lotus_gorge") {
-        nextHerbs.orchid += Math.round(2 * scale);
+        nextHerbs.orchid += n(2);
         nextPills.lotusIncense += 1;
-        extraText = `+${Math.round(2 * scale)} Blood Orchids, +1 Velvet Incense`;
+        extraText = `+${n(2)} Blood Orchids, +1 Velvet Incense`;
       } else if (realmId === "jade_merchant_city") {
-        extraText = `+${Math.round(10 * scale)} Court Influence`;
+        extraText = `+${n(6)} Court Influence`;
       } else if (realmId === "emerald_bamboo_sanctuary") {
-        nextHerbs.lotus += Math.round(2 * scale);
+        nextHerbs.lotus += n(2);
         nextPills.breakPill += 1;
-        extraText = `+${Math.round(2 * scale)} Jade Lotuses, +1 Breakthrough Elixir`;
+        extraText = `+${n(2)} Jade Lotuses, +1 Breakthrough Elixir`;
       } else if (realmId === "frostveil_domain") {
-        nextHerbs.lotus += Math.round(2 * scale);
-        extraText = `+${Math.round(2 * scale)} Jade Lotuses & Astral Qi`;
+        nextHerbs.lotus += n(2);
+        extraText = `+${n(2)} Jade Lotuses & Astral Qi`;
       } else if (realmId === "ashen_blade_wastes") {
-        nextHerbs.orchid += Math.round(3 * scale);
+        nextHerbs.orchid += n(3);
         nextPills.demonPill += 1;
-        extraText = `+${Math.round(3 * scale)} Orchids, +1 Blood-Marrow Pill`;
+        extraText = `+${n(3)} Orchids, +1 Blood-Marrow Pill`;
       } else if (realmId === "velvet_abyss_citadel") {
         nextPills.lotusIncense += 1;
         nextPills.demonPill += 1;
@@ -682,7 +682,7 @@ export function useWorldActions(
         pills: nextPills,
         fame:
           realmId === "jade_merchant_city"
-            ? { ...prev.fame, influence: prev.fame.influence + Math.round(10 * scale) }
+            ? { ...prev.fame, influence: prev.fame.influence + Math.round(30 * scale) }
             : prev.fame,
         domainBenefitCooldowns: {
           ...prev.domainBenefitCooldowns,

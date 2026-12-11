@@ -1,11 +1,11 @@
 // World › Hunt: the hunting grounds (Martial Path). Your hunting stats, style and food on top,
 // the hunt running in your activity slot, then the fourteen zones with their creatures.
 
-import { TrailsRow } from "../trails/Trails";
+import { openTrails } from "../trails/Trails";
 import { SmoothCollapse } from "../ui/SmoothCollapse";
 import { TROPHIES } from "../../data/collection";
 import { CUB_ODDS, GUARDIAN_MARKS, marksFor, nextMark } from "../../data/martial/guardianMarks";
-import { CollectionLogRow } from "../collection/CollectionLog";
+import { openCollectionLog } from "../collection/CollectionLog";
 import { scrollToWork } from "../../utils/scrollToWork";
 import { dishHeal } from "../../game/combatMath";
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -442,8 +442,17 @@ export const HuntingGrounds: React.FC<{
         <SmoothCollapse open={Boolean(setupOpen)}>
         {setupEl}
         </SmoothCollapse>
-        <CollectionLogRow game={game} className="mt-2.5" />
-        <TrailsRow game={game} className="mt-2" />
+        {/* The Log and Trails live in Character › Life; a small link each here (audit: they were on both pages). */}
+        <div className="mt-1 flex gap-4 pl-[42px] text-[12px] font-semibold text-gold">
+          <button type="button" className="pressable min-h-[36px]" onClick={() => openCollectionLog()}>
+            Collection Log ›
+          </button>
+          {game.trails && (
+            <button type="button" className="pressable min-h-[36px]" onClick={openTrails}>
+              Treasure Trails ›
+            </button>
+          )}
+        </div>
       </Panel>
 
       {/* ------------------------------------------------ the hunt in progress */}
@@ -551,6 +560,10 @@ const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfil
                 ≈ {formatNum(Math.round(styleRate.perHour))} {STYLE_META[m.style].name} XP/h
                 {styleRate.msToNext !== null && ` · Lv.${styleRate.nextLevel} in ${formatEta(styleRate.msToNext)}`}
               </span>
+              {/* Like crafting's "outgrown": this creature teaches less once you're past it (martialEngine.huntXpFade). */}
+              {(fp.xpFade < 1 || fp.xpPace < 0.9) && (
+                <Tag className="shrink-0">Outgrown · {Math.round(fp.xpFade * fp.xpPace * 100)}% XP</Tag>
+              )}
             </div>
           )}
         </div>

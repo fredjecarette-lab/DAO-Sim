@@ -2,6 +2,7 @@
 // next tier would. A full page (a big record you browse), opened from the Companions roster, the menu and the
 // Spirit Stones sheet; each row goes to her venture on her page.
 import React, { useMemo } from "react";
+import { ChevronDown } from "lucide-react";
 import type { GameState } from "../../types/game";
 import type { BuffEffects } from "../../types/skills";
 import { VENTURES } from "../../data/patronage/ventures";
@@ -100,11 +101,76 @@ export const VenturesLedger: React.FC<{ open: boolean; game: GameState; onClose:
   const tiers = VENTURES.reduce((n, v) => n + patronageTier(game, v.companionId), 0);
   const bonus = effectsLine(patronageEffects(game));
   const ret = returnsPerDay(game);
+  // One row: her venture, her face, the funded dots and what comes next; a row goes to her venture on her page.
+  const renderRow = ({ v, rank }: Row) => {
+    const c = game.companions.find((x) => x.id === v.companionId);
+    if (!c) return null;
+    const tier = patronageTier(game, v.companionId);
+    const cost = nextPatronageCost(game, v.companionId);
+    const ans = troubleAnswer(game, v.companionId);
+    const art = ventureArt(v.companionId, true);
+    const male = c.gender === "male";
+    const status =
+      rank === 6
+        ? "Not yet met"
+        : rank === 0
+          ? `Trouble · ${ventureStory(v.companionId)?.trouble.title ?? ""}`
+          : rank === 5
+            ? `${v.special.name} · ${v.special.effectText}`
+            : rank === 4
+              ? `Needs ${PATRONAGE_RULES.minAffection} ${male ? "Brotherhood" : "Affection"} · ${c.affection}`
+              : rank === 3
+                ? "Settling in"
+                : `${fmtStones(cost!)}◆ · ${v.tiers[tier].effectText}${tier === 2 ? ` + ${v.special.name}` : ""}`;
+    return (
+      <li key={v.companionId}>
+        <button
+          type="button"
+          disabled={rank === 6}
+          onClick={() => onGo(v.companionId)}
+          className={cx("pressable flex w-full items-center gap-3 py-2.5 text-left", rank === 6 && "opacity-50")}
+        >
+          <span className="relative h-12 w-12 shrink-0">
+            {art ? (
+              <img src={art} alt="" loading="lazy" decoding="async" className="h-12 w-12 rounded-lg object-cover" style={ventureArtStyle(v.companionId, tier)} />
+            ) : (
+              <Portrait c={c} src={c.portraitUrl} alt="" className="h-12 w-12 rounded-lg" />
+            )}
+            {art && <Portrait c={c} src={c.portraitUrl} alt="" round className="absolute -bottom-1 -right-1 h-6 w-6 border-2 border-paper-2" />}
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-[13px] font-semibold leading-snug text-ink">{v.name}</span>
+            <span className="flex items-center gap-1.5 text-[11.5px] text-ink-3">
+              <span className="shrink-0">{c.name}</span>
+              <span aria-label={`${tier} of 3 funded`} className="flex shrink-0 gap-0.5">
+                {[0, 1, 2].map((i) => (
+                  <span key={i} className={cx("h-1.5 w-1.5 rounded-full", i < tier ? "bg-jade" : "bg-ink/20")} />
+                ))}
+              </span>
+              {ans && <span className="min-w-0 truncate text-ink-3">· {ans.memory}</span>}
+            </span>
+            <span
+              className={cx(
+                "block truncate text-[11.5px] font-semibold",
+                rank === 0 ? "text-vermilion" : rank === 1 ? "text-gold" : rank === 5 ? "text-jade" : "text-ink-3"
+              )}
+            >
+              {status}
+            </span>
+          </span>
+          {rank !== 6 && <span className="shrink-0 text-[16px] text-ink-3">›</span>}
+        </button>
+      </li>
+    );
+  };
+  const live = rows.filter((r) => r.rank !== 4 && r.rank !== 6);
+  const locked = rows.filter((r) => r.rank === 4);
+  const unmet = rows.filter((r) => r.rank === 6);
   return (
     <FullScreenPage open={open} onClose={onClose} title="Ventures">
       <div className="space-y-4 pb-6">
         <Panel>
-          <ScrollHeader title="Your patronage" meta={`${funded}/${VENTURES.length} · ${tiers} tiers`} />
+          <ScrollHeader title="Your patronage" meta={`${funded}/${VENTURES.length} funded · ${tiers}/${VENTURES.length * 3} tiers`} />
           {bonus.length ? (
             <div className="flex flex-wrap gap-1.5">
               {bonus.map((b) => (
@@ -124,69 +190,29 @@ export const VenturesLedger: React.FC<{ open: boolean; game: GameState; onClose:
         </Panel>
         <Panel>
           <ScrollHeader title="Every venture" meta={`${PATRONAGE_RULES.costs.map(fmtStones).join(" · ")}◆`} />
-          <ul className="divide-y divide-[color:var(--hairline)]">
-            {rows.map(({ v, rank }) => {
-              const c = game.companions.find((x) => x.id === v.companionId);
-              if (!c) return null;
-              const tier = patronageTier(game, v.companionId);
-              const cost = nextPatronageCost(game, v.companionId);
-              const ans = troubleAnswer(game, v.companionId);
-              const art = ventureArt(v.companionId, true);
-              const male = c.gender === "male";
-              const status =
-                rank === 6
-                  ? "Not yet met"
-                  : rank === 0
-                    ? `Trouble · ${ventureStory(v.companionId)?.trouble.title ?? ""}`
-                    : rank === 5
-                      ? `${v.special.name} · ${v.special.effectText}`
-                      : rank === 4
-                        ? `Needs ${PATRONAGE_RULES.minAffection} ${male ? "Brotherhood" : "Affection"} · ${c.affection}`
-                        : rank === 3
-                          ? "Settling in"
-                          : `${fmtStones(cost!)}◆ · ${v.tiers[tier].effectText}${tier === 2 ? ` + ${v.special.name}` : ""}`;
-              return (
-                <li key={v.companionId}>
-                  <button
-                    type="button"
-                    disabled={rank === 6}
-                    onClick={() => onGo(v.companionId)}
-                    className={cx("pressable flex w-full items-center gap-3 py-2.5 text-left", rank === 6 && "opacity-50")}
-                  >
-                    <span className="relative h-12 w-12 shrink-0">
-                      {art ? (
-                        <img src={art} alt="" loading="lazy" decoding="async" className="h-12 w-12 rounded-lg object-cover" style={ventureArtStyle(v.companionId, tier)} />
-                      ) : (
-                        <Portrait c={c} src={c.portraitUrl} alt="" className="h-12 w-12 rounded-lg" />
-                      )}
-                      {art && <Portrait c={c} src={c.portraitUrl} alt="" round className="absolute -bottom-1 -right-1 h-6 w-6 border-2 border-paper-2" />}
-                    </span>
+          {live.length ? (
+            <ul className="divide-y divide-[color:var(--hairline)]">{live.map(renderRow)}</ul>
+          ) : (
+            <p className="text-[12px] text-ink-3">None open yet</p>
+          )}
+          {/* Ventures that wait on a bond or a meeting fold away under one line each (audit: 34 of 41 rows). */}
+          {[
+            { label: "Locked", list: locked },
+            { label: "Not yet met", list: unmet },
+          ].map(
+            (g) =>
+              g.list.length > 0 && (
+                <details key={g.label} className="group mt-1 border-t border-[color:var(--hairline)]">
+                  <summary className="pressable flex min-h-[44px] cursor-pointer list-none items-center gap-2 text-[12.5px] font-semibold text-ink-2 [&::-webkit-details-marker]:hidden">
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[13px] font-semibold leading-snug text-ink">{v.name}</span>
-                      <span className="flex items-center gap-1.5 text-[11.5px] text-ink-3">
-                        <span className="shrink-0">{c.name}</span>
-                        <span aria-label={`${tier} of 3 funded`} className="flex shrink-0 gap-0.5">
-                          {[0, 1, 2].map((i) => (
-                            <span key={i} className={cx("h-1.5 w-1.5 rounded-full", i < tier ? "bg-jade" : "bg-ink/20")} />
-                          ))}
-                        </span>
-                        {ans && <span className="min-w-0 truncate text-ink-3">· {ans.memory}</span>}
-                      </span>
-                      <span
-                        className={cx(
-                          "block truncate text-[11.5px] font-semibold",
-                          rank === 0 ? "text-vermilion" : rank === 1 ? "text-gold" : rank === 5 ? "text-jade" : "text-ink-3"
-                        )}
-                      >
-                        {status}
-                      </span>
+                      {g.label} <span className="tabular-nums text-ink-3">({g.list.length})</span>
                     </span>
-                    {rank !== 6 && <span className="shrink-0 text-[16px] text-ink-3">›</span>}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
+                    <ChevronDown className="h-4 w-4 shrink-0 text-ink-3 transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
+                  </summary>
+                  <ul className="divide-y divide-[color:var(--hairline)]">{g.list.map(renderRow)}</ul>
+                </details>
+              )
+          )}
         </Panel>
       </div>
     </FullScreenPage>

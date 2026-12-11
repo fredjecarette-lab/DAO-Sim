@@ -1,7 +1,14 @@
 // Shared helpers for the main story's screens (Cultivate tile, story scroll, Chronicle, Journal).
-import { BUILDINGS } from "../../data/gameData";
+import { BUILDINGS, REALMS, calculateEconomyRates } from "../../data/gameData";
 import { RESOURCES, SCROLL_RECIPES } from "../../data/craftingData";
-import { MAIN_STORY_CHAPTERS, evaluateStoryObjective, storyObjectiveProgress } from "../../data/storyQuests";
+import {
+  MAIN_STORY_CHAPTERS,
+  evaluateStoryObjective,
+  storyObjectiveProgress,
+  storyStoneReward,
+  type StoryConditionStatus,
+  type StoryObjectiveStatus,
+} from "../../data/storyQuests";
 import { artFor } from "../../data/artRegistry";
 import { gateGapMs } from "../../data/companionsRoster";
 import { domainArt } from "../world/art";
@@ -12,7 +19,7 @@ export const roman = (n: number) => ROMAN[n - 1] ?? String(n);
 /** A chapter's name without its number (“Chapter II · The Exiled Genius” → “The Exiled Genius”). */
 export const chapterName = (c: MainStoryChapterDef) => c.title.replace(/^Chapter [IVXLC]+ · /, "");
 
-/** Short names for a beat's extra conditions (`also`), shown under the objective bar. */
+/** Short names for a scene's conditions, shown under the objective bar and on the slip. */
 const OBJECTIVE_NAMES: Record<StoryObjectiveType, string> = {
   realm: "Realm",
   power: "Power",
@@ -34,19 +41,94 @@ const OBJECTIVE_NAMES: Record<StoryObjectiveType, string> = {
   heart_demons: "Heart Demons",
   bond: "Affection",
   flag: "Story mark",
+  combat_level: "Combat Lv.",
+  bond_scenes: "Bond scenes",
 };
 
-export function extraConditions(beat: MainStoryBeatDef, game: GameState, playerPower: number) {
-  return (beat.also ?? []).map((c) => {
-    const current = storyObjectiveProgress(c.objectiveType, c.targetId, game, playerPower);
-    const name =
-      c.objectiveType === "building"
-        ? BUILDINGS.find((b) => b.id === c.targetId)?.name ?? OBJECTIVE_NAMES.building
-        : c.objectiveType === "bond"
-          ? `${game.companions.find((x) => x.id === c.targetId)?.name ?? ""} affection`.trim()
-          : OBJECTIVE_NAMES[c.objectiveType];
-    return { name, current: Math.min(current, c.target), target: c.target, met: current >= c.target };
+/** A condition's short name ("Acupoints", "Grand Mountain Gate", "Lin Yue affection"). */
+export function conditionName(c: Pick<StoryConditionStatus, "objectiveType" | "targetId">, game: GameState): string {
+  const who = () => game.companions.find((x) => x.id === c.targetId);
+  if (c.objectiveType === "building") return BUILDINGS.find((b) => b.id === c.targetId)?.name ?? OBJECTIVE_NAMES.building;
+  if (c.objectiveType === "bond") {
+    const x = who();
+    return `${x?.name ?? ""} ${x?.gender === "male" ? "brotherhood" : "affection"}`.trim();
+  }
+  if (c.objectiveType === "bond_scenes" && c.targetId) return `Bond scenes with ${who()?.name ?? "her"}`;
+  return OBJECTIVE_NAMES[c.objectiveType];
+}
+
+/** "Reach Golden Core, Layer 3" for a layer count (realm × 9 + layer). */
+const layerWords = (n: number) => {
+  const realm = Math.max(0, Math.floor((n - 1) / 9));
+  const layer = n - realm * 9;
+  return `${REALMS[realm]?.name ?? "the next realm"}${layer >= 9 ? " Peak (Layer 9)" : `, Layer ${layer}`}`;
+};
+
+/** A condition in words, from its numbers (used when `more` raised it past the authored words). */
+function conditionWords(c: StoryConditionStatus, game: GameState): string {
+  const t = c.target.toLocaleString();
+  switch (c.objectiveType) {
+    case "realm":
+      return `Break through to ${REALMS[c.target]?.name ?? "the next realm"}`;
+    case "layer":
+      return `Reach ${layerWords(c.target)}`;
+    case "acupoints":
+      return `Open ${t} acupoints`;
+    case "life_total":
+      return `Raise your life skills to a combined level ${t}`;
+    case "combat_level":
+      return `Reach Combat Lv.${t}`;
+    case "bond_scenes":
+      return c.targetId ? `Share ${t} bond scenes with ${game.companions.find((x) => x.id === c.targetId)?.name ?? "her"}` : `Share ${t} bond scenes in all`;
+    case "building":
+      return `Raise the ${conditionName(c, game)} to Lv.${t}`;
+    case "chats":
+      return `Hold ${t} conversations in total`;
+    case "groves":
+      return `Win ${t} grove duels in total`;
+    case "brewed":
+      return `Brew ${t} pills in total`;
+    case "forged":
+      return `Forge ${t} artifacts in total`;
+    case "harvested":
+      return `Harvest ${t} herbs in total`;
+    case "meditates":
+      return `Meditate ${t} times`;
+    case "recruited":
+      return `Recruit ${t} companions`;
+    case "bond": {
+      const x = game.companions.find((y) => y.id === c.targetId);
+      return `Reach ${t} ${x?.gender === "male" ? "brotherhood" : "affection"} with ${x?.name ?? "her"}`;
+    }
+    default:
+      return `${conditionName(c, game)} ${t}`;
+  }
+}
+
+const VERB = /^(Break|Reach|Open|Raise|Share|Hold|Win|Brew|Forge|Harvest|Meditate|Recruit) /;
+
+/**
+ * What the scene asks, in words: the authored line, or (when a goal asks for fresh progress past its authored
+ * target, `more`) a line written from the targets in force, so it never names a goal already passed.
+ */
+export function objectiveText(beat: MainStoryBeatDef, status: Pick<StoryObjectiveStatus, "conditions">, game: GameState): string {
+  if (!status.conditions.some((c) => c.raised)) return beat.objectiveLabel;
+  const parts = status.conditions.map((c, i) => {
+    const w = conditionWords(c, game);
+    // "… and open 10 acupoints" (a verb goes lower case after the first; a name keeps its capital).
+    return i > 0 && VERB.test(w) ? w.charAt(0).toLowerCase() + w.slice(1) : w;
   });
+  return parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}` : parts[0];
+}
+
+/** Every condition of the scene with a short name, for the lists under the objective bar. */
+export function sceneConditions(beat: MainStoryBeatDef, game: GameState, playerPower: number) {
+  return evaluateStoryObjective(beat, game, playerPower).conditions.map((c) => ({ ...c, name: conditionName(c, game) }));
+}
+
+/** The extra conditions (`also`) with their progress. */
+export function extraConditions(beat: MainStoryBeatDef, game: GameState, playerPower: number) {
+  return sceneConditions(beat, game, playerPower).slice(1);
 }
 
 /**
@@ -82,10 +164,13 @@ function recruitWaitText(beat: MainStoryBeatDef, game: GameState, playerPower: n
   return hours <= 1 ? "The next guest arrives within the hour" : `The next guest arrives in about ${hours} hours`;
 }
 
-export function rewardLine(beat: MainStoryBeatDef): string {
+/** The scene's Stones as you would receive them now (data/storyQuests.ts storyStoneReward). */
+export const sceneStones = (beat: MainStoryBeatDef, game: GameState) => storyStoneReward(beat, calculateEconomyRates(game).stonesPerSec, game.realmIndex);
+
+export function rewardLine(beat: MainStoryBeatDef, game: GameState): string {
   return [
     `+${beat.rewardInsight} Insight`,
-    `+${beat.rewardStones.toLocaleString()} Stones`,
+    `+${sceneStones(beat, game).toLocaleString()} Stones`,
     ...Object.entries(beat.rewardResources ?? {}).map(([k, n]) => `+${n} ${RESOURCES[k as ResourceKey].name}`),
     ...Object.entries(beat.rewardScrolls ?? {}).map(([k, n]) => `+${n} ${SCROLL_RECIPES.find((r) => r.key === k)?.name ?? k}`),
   ].join(" · ");
@@ -94,7 +179,7 @@ export function rewardLine(beat: MainStoryBeatDef): string {
 export interface CurrentStory {
   chapter: MainStoryChapterDef;
   beat: MainStoryBeatDef;
-  progress: { current: number; target: number; met: boolean };
+  progress: StoryObjectiveStatus;
 }
 
 /** Where the main story stands, or null once all twelve chapters are written. */

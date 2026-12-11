@@ -5,14 +5,18 @@
 // - Gather / craft / deliver: handed in from your stores when you claim it (resources, pills,
 //   dishes, herbs or an unequipped forged piece), so nothing has to be tracked along the way.
 // - A claimed bounty is replaced at once; one free swap per real day.
+// - Only jobs you could take up now are offered (a craft you work at the level it asks, or the goods already half in
+//   hand), and an offer left untouched for a day is replaced (audit, Dec 2026: a dewflower delivery sat for a week
+//   in front of a player with no seeds and Foraging 2).
 
-import type { GameState, GearInstance, GearRarity } from "../types/game";
+import type { GameState, GearInstance, GearRarity, IdleSkillId } from "../types/game";
 import { BOUNTY_POOL, type BountyDraft } from "../data/bounties";
-import { FORGE_RECIPES, RESOURCES } from "../data/craftingData";
+import { FORGE_RECIPES, GATHERING_NODES, RESOURCES } from "../data/craftingData";
 import { CROPS, PILLS, REALMS, calculateEconomyRates } from "../data/gameData";
 import { DISHES } from "../data/skills/recipes";
 import { findMonster, getMartial, zoneUnlocked } from "./martialEngine";
 import { dateKey } from "./socialClock";
+import { levelForXp } from "../data/skills/xp";
 
 export interface ActiveBounty {
   id: string;
@@ -100,11 +104,11 @@ export function bountyProgress(state: GameState, slot: ActiveBounty): { done: nu
   return { done: Math.min(done, need), need, ready: done >= need };
 }
 
-export const BOUNTY_TUNING = { incomeMinutes: 25, insightEvery: 5, giverAffection: 3 };
+export const BOUNTY_TUNING = { incomeMinutes: 75, insightEvery: 3, giverAffection: 3, staleMs: 24 * 3600_000 };
 
-/** What a bounty pays: stones worth about 25 minutes of your passive income (never less than the old flat
- *  price, so it stays worth doing late on; review: it shrank to a minute or two), Renown, a Dao Insight on
- *  every fifth one, and Affection with the companion who asked. */
+/** What a bounty pays: stones worth about an hour and a quarter of your passive income (never less than the old
+ *  flat price; audit, Dec 2026: 25 minutes of it was not worth the trip), Renown, a Dao Insight on every third
+ *  one, and Affection with the companion who asked. */
 export function bountyReward(
   b: BountyDraft,
   state?: Pick<GameState, "bounties"> & Parameters<typeof calculateEconomyRates>[0]
@@ -122,14 +126,53 @@ export function bountyReward(
   };
 }
 
-/** A bounty you could actually work on now: realm reached and its hunting ground open. */
-function available(state: GameState, b: BountyDraft): boolean {
+const lvl = (state: GameState, skill: IdleSkillId) => levelForXp(state.skillXp?.[skill] ?? 0);
+const PILL_BY_KEY = new Map(PILLS.map((p) => [p.key as string, p]));
+const DISH_BY_ID = new Map(DISHES.map((d) => [d.id, d]));
+const GEAR_BY_ID = new Map(FORGE_RECIPES.map((r) => [r.id, r]));
+
+/** Whether you could bring it in yourself now: a spot you can work that yields it, or the craft at the level it asks. */
+function canMake(state: GameState, k: string): boolean {
+  if (k in RESOURCES) {
+    const spots = GATHERING_NODES.filter(
+      (n) => n.primaryDrop.key === k || n.bonusDrop?.key === k || n.extraDrops?.some((d) => (d.kind ?? "resource") === "resource" && d.key === k)
+    );
+    // Not gathered (a hunting ground's drop, a hall's yield): nothing to judge by.
+    if (!spots.length) return true;
+    return spots.some((n) => (n.reqRealm ?? 0) <= state.realmIndex && lvl(state, n.skill as IdleSkillId) >= n.reqLevel);
+  }
+  const pill = PILL_BY_KEY.get(k);
+  if (pill) return lvl(state, "alchemy") >= pill.reqSkillLevel;
+  const dish = DISH_BY_ID.get(k);
+  if (dish) return lvl(state, "cooking") >= dish.reqLevel;
+  const crop = CROPS[k as keyof typeof CROPS];
+  if (crop) return lvl(state, "farming") >= crop.reqLevel;
+  const gear = GEAR_BY_ID.get(k);
+  if (gear) return lvl(state, "forging") >= gear.reqSkillLevel;
+  return true;
+}
+
+/** A bounty you could actually work on now: realm reached, its hunting ground open, or its goods within reach. */
+export function bountyAvailable(state: GameState, b: BountyDraft): boolean {
   if (b.minRealm > state.realmIndex) return false;
   if (b.kind === "slay") {
     const m = findMonster(b.target);
     return Boolean(m && m.monster.rank <= 8 && zoneUnlocked(state, m.zi));
   }
-  return true;
+  return bountyHave(state, b) * 2 >= bountyAmount(b) || canMake(state, b.target);
+}
+
+/** An offer left a day without being met (or half met) gives way to another. */
+export function bountyStale(state: GameState, slot: ActiveBounty, now = Date.now()): boolean {
+  if (now - (slot.since ?? 0) < BOUNTY_TUNING.staleMs) return false;
+  const p = bountyProgress(state, slot);
+  return !p.ready && p.done * 2 < p.need;
+}
+
+/** Whether the board wants topping up (an empty place, or a stale offer). */
+export function bountiesNeedRefill(state: GameState, now = Date.now()): boolean {
+  const slots = getBounties(state).slots;
+  return slots.length < BOUNTY_SLOTS || slots.some((s) => !bountyDef(s.id) || bountyStale(state, s, now));
 }
 
 function newSlot(state: GameState, b: BountyDraft, now: number): ActiveBounty {
@@ -138,7 +181,7 @@ function newSlot(state: GameState, b: BountyDraft, now: number): ActiveBounty {
 
 /** Pick a fresh bounty: something near your level, not on the board and not just finished. */
 function drawBounty(state: GameState, taken: Set<string>, recent: string[]): BountyDraft | null {
-  const ok = BOUNTY_POOL.filter((b) => !taken.has(b.id) && available(state, b));
+  const ok = BOUNTY_POOL.filter((b) => !taken.has(b.id) && bountyAvailable(state, b));
   const fresh = ok.filter((b) => !recent.includes(b.id));
   const pool = fresh.length ? fresh : ok;
   if (!pool.length) return null;
@@ -150,19 +193,24 @@ function drawBounty(state: GameState, taken: Set<string>, recent: string[]): Bou
   return pool[pool.length - 1];
 }
 
-/** Top the board up to three offers (call whenever the board is shown). */
+/** Top the board up to three offers, replacing stale ones (call whenever the board is shown). */
 export function refillBounties(state: GameState, now = Date.now()): GameState {
   const bs = getBounties(state);
-  const slots = bs.slots.filter((s) => bountyDef(s.id));
+  const stale = bs.slots.filter((s) => bountyDef(s.id) && bountyStale(state, s, now)).map((s) => s.id);
+  const slots = bs.slots.filter((s) => bountyDef(s.id) && !stale.includes(s.id));
   if (slots.length >= BOUNTY_SLOTS && slots.length === bs.slots.length) return state;
-  const taken = new Set(slots.map((s) => s.id));
+  // Stale offers stay out of the draw this time (and are remembered as recent).
+  const taken = new Set([...slots.map((s) => s.id), ...stale]);
+  const recent = [...stale, ...bs.recent].slice(0, 12);
   while (slots.length < BOUNTY_SLOTS) {
-    const b = drawBounty(state, taken, bs.recent);
+    const b = drawBounty(state, taken, recent);
     if (!b) break;
     taken.add(b.id);
     slots.push(newSlot(state, b, now));
   }
-  return { ...state, bounties: { ...bs, slots } };
+  // Nothing else to offer: the stale ones stay another day.
+  for (const id of stale) if (slots.length < BOUNTY_SLOTS) slots.push({ ...bs.slots.find((s) => s.id === id)!, since: now });
+  return { ...state, bounties: { ...bs, slots, recent } };
 }
 
 /** Hand in a finished bounty: items are taken, the reward paid, and a new offer takes its place. */

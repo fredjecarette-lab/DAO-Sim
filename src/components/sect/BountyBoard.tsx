@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { SmoothCollapse } from "../ui/SmoothCollapse";
 import { formatNum } from "../../utils/formatNum";
 import type { GameState } from "../../types/game";
-import { BOUNTY_SLOTS, bountyAmount, bountyDef, bountyProgress, bountyReward, canSwapBounty, getBounties } from "../../game/bounties";
+import { bountiesNeedRefill, bountyAmount, bountyDef, bountyProgress, bountyReward, canSwapBounty, getBounties } from "../../game/bounties";
 import { findMonster } from "../../game/martialEngine";
 import { FORGE_RECIPES, RESOURCES } from "../../data/craftingData";
 import { CROPS, PILLS } from "../../data/gameData";
@@ -59,11 +59,12 @@ function targetName(kind: string, key: string): string {
  */
 export const BountyBoard: React.FC<{ game: GameState; actions: BountyActions }> = ({ game, actions }) => {
   const bs = getBounties(game);
-  // Keep the board full (new games, and after a realm opens new jobs).
+  // Keep the board full (new games, after a realm opens new jobs) and fresh (an offer a day old gives way).
+  const needsRefill = bountiesNeedRefill(game);
   useEffect(() => {
-    if (bs.slots.length < BOUNTY_SLOTS) actions.refill();
+    if (needsRefill) actions.refill();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [bs.slots.length, game.realmIndex]);
+  }, [needsRefill, bs.slots.length, game.realmIndex]);
   const canSwap = canSwapBounty(game);
   const comps = new Map(game.companions.map((c) => [c.id, c]));
   const [open, setOpen] = useState<string | null>(null);

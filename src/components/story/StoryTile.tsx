@@ -1,7 +1,7 @@
 import React from "react";
 import type { GameState } from "../../types/game";
 import { ProgressBar, Seal, cx } from "../ui";
-import { chapterName, currentStory, extraConditions, recruitHint, sceneCompanions } from "./storyShared";
+import { chapterName, currentStory, objectiveText, recruitHint, sceneCompanions } from "./storyShared";
 import { SceneCast } from "./SceneCast";
 import { useGameNav } from "../shell/navContext";
 
@@ -23,19 +23,16 @@ export const StoryTile: React.FC<{
   const wait = story && !ready ? recruitHint(story.beat, game, playerPower) : null;
   // Every condition of the scene (the main one and its "also"s): a ✓ for each one done, so "57/57" beside a full
   // bar no longer hides the part still open (playtest: "Reach Nascent Soul … and recruit 7 co…" read as done).
-  const parts = story && !ready
-    ? [
-        { current: story.progress.current, target: story.progress.target },
-        ...extraConditions(story.beat, game, playerPower).map((e) => ({ current: e.current, target: e.target })),
-      ]
-    : [];
+  const parts = story && !ready ? story.progress.conditions : [];
   const partsLabel = parts.map((x, i) => (
     <React.Fragment key={i}>
       {i > 0 && " · "}
-      {x.current >= x.target ? <span className="font-bold text-jade">✓</span> : `${Math.min(x.current, x.target)}/${x.target}`}
+      {x.met ? <span className="font-bold text-jade">✓</span> : `${Math.min(x.current, x.target)}/${x.target}`}
     </React.Fragment>
   ));
-  const partsFrac = parts.length ? parts.reduce((sum, x) => sum + Math.min(1, x.current / Math.max(1, x.target)), 0) / parts.length : 0;
+  // The bar follows the first condition still open (the one the slip names and sends you to).
+  const focus = story?.progress.focus;
+  const partsFrac = focus ? Math.min(1, focus.current / Math.max(1, focus.target)) : 0;
   return (
     // A div acting as the button, so the “Greet at the Gate ›” link inside it can be a real button of its own.
     <div
@@ -68,7 +65,7 @@ export const StoryTile: React.FC<{
         {unread && <span className="block text-[12px] font-semibold text-vermilion">A new scene · read it</span>}
         {story && !ready && (
           <span className="mt-0.5 flex items-start gap-2">
-            <span className="min-w-0 flex-1 line-clamp-2 text-[12px] leading-snug text-ink-3">{story.beat.objectiveLabel}</span>
+            <span className="min-w-0 flex-1 line-clamp-2 text-[12px] leading-snug text-ink-3">{objectiveText(story.beat, story.progress, game)}</span>
             <span className="shrink-0 pt-px text-[11px] tabular-nums text-ink-3">{partsLabel}</span>
           </span>
         )}

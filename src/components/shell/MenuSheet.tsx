@@ -52,7 +52,7 @@ export const MenuSheet: React.FC<MenuSheetProps> = ({
   onOpenVentures,
 }) => (
   <Sheet open={open} onClose={onClose} title="Menu">
-    <Row icon="guide" label="Gameplay Guide" onClick={onOpenGuide} />
+    <Row icon="guide" label="Guide" onClick={onOpenGuide} />
     <Row
       icon={muted ? "soundOff" : "soundOn"}
       label={muted ? "Sound off" : "Sound on"}

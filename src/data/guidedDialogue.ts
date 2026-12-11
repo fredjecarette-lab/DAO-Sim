@@ -934,7 +934,7 @@ export const ENCOUNTER_DECK: Encounter[] = [
   },
   {
     title: "The Exiled Apothecary",
-    text: "An apothecary expelled from Cinnabar Pill Valley begs for refuge at your gate. In exchange he offers a tattered scroll for “Heavenly Blossom Dual-Qi Nectar.” Shen Lian, if she were here, would recognise her own handwriting on it.",
+    text: "An apothecary expelled from the Bamboo Sanctuary begs for refuge at your gate. In exchange he offers a tattered scroll for “Heavenly Blossom Dual-Qi Nectar.” Shen Lian, if she were here, would recognise her own handwriting on it.",
     choices: [
       {
         tag: "[Immortal] Take him in, reform his habits and give him the herb terrace",
@@ -3191,6 +3191,10 @@ function outsideWaitLost(t: CompanionTalk, c: Companion, state: GameState): bool
   });
 }
 
+/** Whether a talk's `notFlag` (one flag or several) is set. */
+const anyFlagSet = (f: string | string[] | undefined, state: GameState) =>
+  Boolean(f) && (Array.isArray(f) ? f : [f as string]).some((x) => state.storyFlags.includes(x));
+
 /**
  * Why a talk will never be offered now, or null. Each of these lets the talks after it go on:
  * - "outgrown": an early talk she is well past (game/bondPacing.ts);
@@ -3201,7 +3205,7 @@ function outsideWaitLost(t: CompanionTalk, c: Companion, state: GameState): bool
 export function talkPassed(t: CompanionTalk, c: Companion, state: GameState, done: Set<string>): TalkPassed {
   if (talkOutgrown(t, c, state)) return "outgrown";
   const u = t.unlock;
-  if (u.notFlag && state.storyFlags.includes(u.notFlag)) return "closed";
+  if (anyFlagSet(u.notFlag, state)) return "closed";
   if (u.flag && flagClosed(u.flag, state)) return "closed";
   const line = talkLine(c.id, t);
   const i = line.findIndex((x) => x.id === t.id);
@@ -3243,7 +3247,7 @@ export function isTalkUnlocked(
   if (u.minAffection && companion.affection < u.minAffection) return false;
   if (u.minTrust && companion.trust < u.minTrust) return false;
   if (u.flag && !state.storyFlags.includes(u.flag)) return false;
-  if (u.notFlag && state.storyFlags.includes(u.notFlag)) return false;
+  if (anyFlagSet(u.notFlag, state)) return false;
   if (u.minQuestStage && (state.companionQuests?.[companion.id] ?? 0) < u.minQuestStage) return false;
   if (u.alignment && !u.alignment.includes(getAlignmentTypeFromState(state))) return false;
   if (u.minMilestones && milestonesDone(companion, state) < u.minMilestones) return false;

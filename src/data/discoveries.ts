@@ -9,6 +9,10 @@ import { PAIR_ARCS } from "./companions";
 import { ZONES } from "./martial/zones";
 import { MARTIAL_TUNING } from "./martial/tuning";
 import { canSpendTime, closenessKinds } from "../game/livingTogether";
+import { mandateStatus } from "../game/gardenMandate";
+import { eligibleBrides, getHousehold } from "../game/household";
+import { getWork, mateMap } from "../game/workTogether";
+import { WORK_TOGETHER } from "./companions/workTogether";
 
 export interface Discovery {
   id: string;
@@ -29,6 +33,14 @@ export const DISCOVERY_COOLDOWN_MS = 10 * 60 * 1000;
 
 const consequenceFlags = new Set(CHOICE_CONSEQUENCES.map((c) => c.flag));
 const recruited = (g: GameState) => g.companions.filter((c) => c.recruited);
+const xp = (g: GameState, skill: string) => (g.skillXp as Record<string, number> | undefined)?.[skill] ?? 0;
+const biggestPile = (g: GameState) => Math.max(0, ...Object.values(g.resources ?? {}).map((n) => n ?? 0));
+const anyTalk = (t: Record<string, unknown[]> | undefined) => Object.values(t ?? {}).some((x) => x.length > 0);
+/** The companion you have talked with most in Free talk. */
+const freeTalker = (g: GameState) =>
+  Object.entries(g.freeTalk ?? {})
+    .filter(([id, t]) => t.length > 0 && g.companions.some((c) => c.id === id && c.recruited))
+    .sort((a, b) => b[1].length - a[1].length)[0]?.[0];
 
 export const DISCOVERIES: Discovery[] = [
   {
@@ -170,6 +182,124 @@ export const DISCOVERIES: Discovery[] = [
     body: "A won realm has a ruler and a court. Visit it from the World map: hold audiences, answer petitions and, in time, win its sovereign's heart. Their fate there shapes your epilogue.",
     when: (g) => g.conqueredRealms.length >= 1,
     cta: { label: "Open the World map", tab: "expeditions", sub: "world" },
+  },
+  // Systems that had no card (audit, Dec 2026: about ten were never touched). Short: one line, then Go.
+  {
+    id: "bounties",
+    glyph: "賞",
+    tone: "gold",
+    title: "Sect Bounties",
+    quote: "“The notice board by the hall is never empty for long.”",
+    body: "Three commissions wait on the Sect screen, below the map: slay, gather or make, then hand in for Stones and Renown.",
+    when: (g) => g.storyChapterIndex >= 1 && (g.bounties?.completed ?? 0) === 0,
+    cta: { label: "To the board", tab: "sect", sub: "city" },
+  },
+  {
+    id: "shrine",
+    glyph: "祀",
+    tone: "gold",
+    title: "The Ancestral Shrine",
+    quote: "“The old ones by the gate will take what you cannot use.”",
+    body: "Offer surplus materials at the Shrine by the Mountain Gate for Devotion and Dao Rites; Devotion keeps its blessings burning.",
+    when: (g) => xp(g, "rites") === 0 && biggestPile(g) >= 300,
+    cta: { label: "To the Shrine", tab: "sect", sub: "gate:offer" },
+  },
+  {
+    id: "spirit_walk",
+    glyph: "行",
+    tone: "jade",
+    title: "The Spirit Walk",
+    quote: "“Walk the mountain roads, and the road answers.”",
+    body: "Stride out with your party: companions, steles, herbs and skirmishes wait along the way.",
+    when: (g) => g.storyChapterIndex >= 1 && (g.spiritWalkSteps ?? 0) === 0,
+    cta: { label: "Take a walk", tab: "cultivate", sub: "walk" },
+  },
+  {
+    id: "expeditions",
+    glyph: "探",
+    tone: "jade",
+    title: "Secret Realms",
+    quote: "“Some doors open only for three walking together.”",
+    body: "Send up to three companions into a secret realm; they come home with materials, and sometimes a blueprint or a spirit pet.",
+    when: (g) => recruited(g).length >= 1 && !g.expeditions?.active && Object.keys(g.expeditions?.runs ?? {}).length === 0,
+    cta: { label: "See the realms", tab: "expeditions", sub: "training" },
+  },
+  {
+    id: "spellcraft",
+    glyph: "法",
+    tone: "ink",
+    title: "Three ways to fight",
+    quote: "“Steel for beasts, the flying sword for the swift, spells for spirits.”",
+    body: "Change your style on the hunting grounds: each trains its own art, and the right one strikes harder.",
+    when: (g) => xp(g, "spellcraft") === 0 && Math.max(xp(g, "blade"), xp(g, "flyingsword")) >= 5000,
+    cta: { label: "To the hunt", tab: "expeditions", sub: "groves" },
+  },
+  {
+    id: "tempering",
+    glyph: "煉",
+    tone: "vermilion",
+    title: "Body Tempering",
+    quote: "“Hide, ore and fire: the body is a blade as well.”",
+    body: "At the Training Grounds, temper flesh and bone with hides, ores and cores for power and health.",
+    when: (g) => (g.buildings?.martial_arena ?? 0) >= 1 && xp(g, "tempering") < 200,
+    cta: { label: "To the Training Grounds", tab: "sect", sub: "training:temper" },
+  },
+  {
+    id: "work_together",
+    glyph: "協",
+    tone: "jade",
+    title: "Side by side",
+    quote: "“The hours pass quicker with someone beside you.”",
+    body: "Ask a companion to work beside you at a craft: quicker at their own, and the shared hours bring scenes and a keepsake.",
+    when: (g) => {
+      const w = getWork(g);
+      if (Object.keys(mateMap(w)).length || Object.keys(w.hours ?? {}).length) return false;
+      return recruited(g).some((c) => WORK_TOGETHER[c.id] && xp(g, WORK_TOGETHER[c.id].craft) > 0);
+    },
+    cta: { label: "To the Spirit Vein", tab: "sect", sub: "gather" },
+  },
+  {
+    id: "inner_circle",
+    glyph: "親",
+    tone: "vermilion",
+    title: "Your Inner Circle",
+    quote: "“Not everyone can sit closest to you.”",
+    body: "Pin up to five companions on their pages: they are the ones who seek you out and write first.",
+    when: (g) => recruited(g).length >= 6 && (g.innerCircle ?? []).length === 0,
+    cta: { label: "To your court", tab: "companions" },
+  },
+  {
+    id: "garden_mandate",
+    glyph: "圃",
+    tone: "jade",
+    title: "A mandate for the garden",
+    quote: "“Give me the seeds and leave the terraces to me.”",
+    body: "Your Herb Terrace master can now harvest and replant from seeds you choose, even while you are away.",
+    when: (g) => !(g.gardenMandate?.seeds?.length) && mandateStatus(g).ok,
+    cta: { label: "To the Herb Terrace", tab: "sect", sub: "farm" },
+  },
+  {
+    id: "group_talk",
+    glyph: "談",
+    tone: "vermilion",
+    title: "Talk together",
+    quote: "“Two voices answer differently from one.”",
+    body: "In Free talk, invite a second companion to join the conversation.",
+    when: (g) => anyTalk(g.freeTalk) && !anyTalk(g.groupTalk) && recruited(g).length >= 2,
+    cta: { label: "Go to them", companion: freeTalker },
+  },
+  {
+    id: "wedding",
+    glyph: "囍",
+    tone: "vermilion",
+    title: "A question to ask",
+    quote: "“Five times she has let you closer. She is waiting for the sixth.”",
+    body: "You can ask her to be your Principal Consort: the proposal waits on her page.",
+    when: (g) => {
+      const h = getHousehold(g);
+      return !h.principalId && !h.wedding && eligibleBrides(g).length > 0;
+    },
+    cta: { label: "Go to her", companion: (g) => eligibleBrides(g)[0]?.id },
   },
 ];
 

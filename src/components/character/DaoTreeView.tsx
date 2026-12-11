@@ -87,6 +87,16 @@ export const DaoTreeView: React.FC<DaoTreeViewProps> = ({ game, onUpgradeSkill, 
   const branchInfos = infos.filter((i) => i.def.branch === branch);
   const tiers = [0, 1, 2, 3].map((t) => branchInfos.filter((i) => daoSkillTier(i.def) === t));
   const sleek = useSleek();
+  // The next keystone's progress sits on its own row in the list (it was also a "Next:" block at the top: audit).
+  const nextBar = nextKeystone ? (
+    <ProgressBar
+      value={(totalRanks - prevReq) / Math.max(1, nextKeystone.reqRanks - prevReq)}
+      tone="gold"
+      size="sm"
+      label="Progress to the next keystone"
+      className="mt-1.5"
+    />
+  ) : null;
 
   return (
     <div className="space-y-4">
@@ -97,29 +107,6 @@ export const DaoTreeView: React.FC<DaoTreeViewProps> = ({ game, onUpgradeSkill, 
           <StatTile label="Ranks" value={`${totalRanks}/${maxRanks}`} />
           <StatTile label="Keystones" value={`${keystonesDone}/${DAO_KEYSTONES.length}`} tone="gold" />
         </div>
-        {nextKeystone && (
-          <div className="mt-2.5">
-            <div className="mb-1 flex items-baseline justify-between gap-2 text-[12px]">
-              <span className="truncate font-semibold text-ink">Next: {nextKeystone.title.split("·")[1]?.trim() ?? nextKeystone.title}</span>
-              <span className="shrink-0 tabular-nums text-ink-3">
-                {totalRanks}/{nextKeystone.reqRanks} ranks
-              </span>
-            </div>
-            <ProgressBar
-              value={(totalRanks - prevReq) / Math.max(1, nextKeystone.reqRanks - prevReq)}
-              tone="gold"
-              size="sm"
-              label="Progress to the next keystone"
-            />
-            {sleek ? (
-              <div className="mt-1.5 flex flex-wrap gap-1">
-                <EffectPills text={nextKeystone.effectSummary} />
-              </div>
-            ) : (
-              <p className="mt-1 text-[11.5px] text-jade">{nextKeystone.effectSummary}</p>
-            )}
-          </div>
-        )}
       </Panel>
 
       <FilterChips
@@ -161,7 +148,8 @@ export const DaoTreeView: React.FC<DaoTreeViewProps> = ({ game, onUpgradeSkill, 
       </Panel>
 
       <Panel>
-        <ScrollHeader title="Dao Insight" meta={`${game.insightPoints} to spend`} />
+        {/* The count is in the tile above (audit: shown twice). */}
+        <ScrollHeader title="Dao Insight" />
         <details className="group rounded-lg bg-paper-4 px-3 py-1.5">
           <summary className="flex min-h-[40px] cursor-pointer list-none items-center justify-between text-[12.5px] font-semibold text-ink">
             Earning Insight
@@ -181,7 +169,7 @@ export const DaoTreeView: React.FC<DaoTreeViewProps> = ({ game, onUpgradeSkill, 
       </Panel>
 
       <Panel>
-        <ScrollHeader title="Keystones" meta={`${totalRanks} ranks invested`} />
+        <ScrollHeader title="Keystones" />
         <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
           {DAO_KEYSTONES.map((ks) => {
             const unlocked = totalRanks >= ks.reqRanks;
@@ -196,9 +184,10 @@ export const DaoTreeView: React.FC<DaoTreeViewProps> = ({ game, onUpgradeSkill, 
                     prose={ks.desc}
                   >
                     <span className="mt-1 flex flex-wrap gap-1">
-                      <Tag tone={unlocked ? "jade" : "gold"}>{unlocked ? "Active" : `${ks.reqRanks} ranks`}</Tag>
+                      <Tag tone={unlocked ? "jade" : "gold"}>{unlocked ? "Active" : ks === nextKeystone ? `${totalRanks}/${ks.reqRanks} ranks` : `${ks.reqRanks} ranks`}</Tag>
                       <EffectPills text={ks.effectSummary} tone={unlocked ? "jade" : "ink"} />
                     </span>
+                    {ks === nextKeystone && nextBar}
                   </FoldTitle>
                 </li>
               );
@@ -209,11 +198,12 @@ export const DaoTreeView: React.FC<DaoTreeViewProps> = ({ game, onUpgradeSkill, 
                   <div className="flex items-baseline justify-between gap-2">
                     <span className={cx("text-[13px] font-semibold", unlocked ? "text-ink" : "text-ink-2")}>{ks.title}</span>
                     <span className={cx("shrink-0 text-[11.5px] font-semibold tabular-nums", unlocked ? "text-jade" : "text-gold")}>
-                      {unlocked ? "Active" : `${ks.reqRanks} ranks`}
+                      {unlocked ? "Active" : ks === nextKeystone ? `${totalRanks}/${ks.reqRanks} ranks` : `${ks.reqRanks} ranks`}
                     </span>
                   </div>
                   <p className="text-[12px] font-medium text-jade">{ks.effectSummary}</p>
                   <p className="text-[11.5px] leading-snug text-ink-3">{ks.desc}</p>
+                  {ks === nextKeystone && nextBar}
                 </div>
               </li>
             );

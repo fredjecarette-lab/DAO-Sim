@@ -6,7 +6,7 @@ import type { Companion, GameState } from "../../types/game";
 import { getCompanionCourtingProfile } from "../../data/gameData";
 import { getDynamicCompanionOverviewArt } from "../../data/companionIllustrations";
 import { Button, Panel, cx } from "../ui";
-import { Portrait, StatChip } from "./shared";
+import { BondIcon, Portrait, StatChip, bondTone } from "./shared";
 import { idleThought, nextAuthoredTalk } from "../../data/guidedDialogue";
 import { Tag } from "../world/parts";
 import { useSleek } from "../../utils/uiStyle";
@@ -99,8 +99,8 @@ export const CompanionCard: React.FC<CompanionCardProps> = ({
               </span>
               <span className="mt-0.5 block truncate text-[12px] text-ink-3">{c.title}</span>
               <span className="mt-1.5 flex flex-wrap items-center gap-1">
-                <Tag tone="vermilion">
-                  <Heart className="h-3 w-3 fill-current" aria-hidden="true" />
+                <Tag tone={bondTone(c)}>
+                  <BondIcon c={c} className="h-3 w-3" />
                   {court.hearts}/10
                 </Tag>
                 {status ? (
@@ -166,8 +166,8 @@ export const CompanionCard: React.FC<CompanionCardProps> = ({
             {c.formalRank ? <span className="text-jade"> · {c.formalRank}</span> : null}
           </p>
           <div className="mt-1.5 flex min-w-0 items-center gap-1.5 text-[11.5px] text-ink-2">
-            <Heart className="h-3.5 w-3.5 shrink-0 fill-vermilion text-vermilion" aria-hidden="true" />
-            <span className="shrink-0 font-bold tabular-nums text-vermilion">{court.hearts}/10</span>
+            <BondIcon c={c} className={cx("h-3.5 w-3.5", c.gender === "male" ? "text-jade" : "text-vermilion")} />
+            <span className={cx("shrink-0 font-bold tabular-nums", c.gender === "male" ? "text-jade" : "text-vermilion")}>{court.hearts}/10</span>
             <span className="truncate text-ink-3">· {court.dispositionStage}</span>
           </div>
           {status && <p className="mt-1 truncate text-[11.5px] font-semibold text-vermilion">{status}</p>}

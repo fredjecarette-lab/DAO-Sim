@@ -5,7 +5,10 @@ import { spawnSync } from "node:child_process";
 //   npm test        (or: npx tsx scripts/test-engine.ts)
 
 import { TRAIL_LINES, TRAIL_RIDDLES, TRAIL_TREASURES } from "../src/data/trails";
-import { TRAIL_TUNING, abandonTrail, handOver, knowsCraft, openSlip, rollSlipForGathering, rollSlipForKills, searchNeeded, stepRiddle, stepTrail } from "../src/game/trails";
+import { TRAIL_SKILL_GAIN, TRAIL_TIER, TRAIL_TUNING, abandonTrail, handOver, knowsCraft, makeSteps, openSlip, rollSlipForGathering, rollSlipForKills, searchNeeded, stepRiddle, stepTrail } from "../src/game/trails";
+import { DOMAIN_TRIBUTE_QI_PCT, domainTributeCooldownMs } from "../src/game/domainTribute";
+import { mandateStones } from "../src/game/mandateReward";
+import { offerSurplus, surplusOf } from "../src/game/surplus";
 import { WORK_TOGETHER } from "../src/data/companions/workTogether";
 import { WORK_CRAFTS, setWorkmate, stepWorkTogether, workXpBonus } from "../src/game/workTogether";
 import { guardianMarkOnWin } from "../src/game/martialEngine";
@@ -93,7 +96,8 @@ import { stepLifeSkills } from "../src/game/skillsEngine";
 import type { Companion, DialogueTone, GameState, GearInstance, GearRarity } from "../src/types/game";
 import { COMPANION_TALKS, REACH_OUTS, loadCompanionTalks } from "../src/data/companions";
 import { WEDDING_BOND_SCENES } from "../src/data/domains";
-import { buildBlocker, getNextSteps } from "../src/components/shell/nextStep";
+import { buildBlocker, getNextSteps, huntStep } from "../src/components/shell/nextStep";
+import { evaluateStoryObjective, storyConditions, syncStoryBase } from "../src/data/storyQuests";
 import { campaignStance, getActiveBondCommissions } from "../src/data/storyQuests";
 import { taleRestLabel, taleRestLeft, taleRestMs } from "../src/game/taleRest";
 import { WEDDING_LINES } from "../src/data/household";
@@ -141,7 +145,7 @@ import { SOCIAL_PACING, canAutoWhisper, canMessage, canObserve, countSocial, tal
 import { COMPANION_LIVING } from "../src/data/companions";
 import { closenessContent, closenessKinds, hangoutToday, queueReactions, shareCloseness, spendTime } from "../src/game/livingTogether";
 import { GEAR_LINE_RECIPES } from "../src/data/martial/gearLines";
-import { refillBounties, getBounties, bountyDef, bountyAmount, bountySpareGear, claimBounty, swapBounty } from "../src/game/bounties";
+import { refillBounties, getBounties, bountyDef, bountyAmount, bountySpareGear, claimBounty, swapBounty, bountyAvailable, bountyReward, bountiesNeedRefill, BOUNTY_TUNING } from "../src/game/bounties";
 import { BOUNTY_POOL } from "../src/data/bounties";
 import { BOND_LADDER } from "../src/data/companions/bondLadder";
 import { getCompanionPack } from "../src/data/companions";
@@ -154,7 +158,7 @@ import { CROPS as GARDEN_CROPS } from "../src/data/gameData";
 import { SECRET_GROVES as ALL_GROVES } from "../src/data/craftingData";
 import { CITIES as ALL_CITIES } from "../src/data/worldData";
 import { MASTERY, masteryTotals } from "../src/data/skills/mastery";
-import { XP_TABLE } from "../src/data/skills/xp";
+import { XP_TABLE, levelForXp } from "../src/data/skills/xp";
 import { skillOwnSpeed } from "../src/data/skills/bonuses";
 import { SKILL_DEFS } from "../src/data/skills/skillDefs";
 
@@ -771,6 +775,86 @@ test("treasure trails: a craft's slip asks for it, and a companion who knows the
   assert.equal(searchNeeded(a), TRAIL_TUNING.searchMs * TRAIL_TUNING.knowSearch);
   const back = abandonTrail(withHer);
   assert.equal(back.trails?.crafts?.bamboo, "mining", "a slip set aside lost its craft");
+});
+
+test("treasure trails: a skill riddle asks a few levels above yours, and an old stuck one comes within reach", () => {
+  const base = normalizeState(JSON.parse(JSON.stringify(defaultState())));
+  // A smith at Forging 6 (the owner's save, Dec 2026: a Bamboo slip asked Forging Lv.15 and sat for five days).
+  const smith = { ...base, skillXp: { ...base.skillXp, forging: XP_TABLE[6], mining: XP_TABLE[20] } } as typeof base;
+  for (let i = 0; i < 40; i += 1) {
+    for (const st of makeSteps(smith, "bamboo", () => true, "forging")) {
+      if (st.kind !== "skill") continue;
+      const cur = levelForXp(smith.skillXp[st.skill] ?? 0);
+      assert.ok(st.n <= Math.max(cur, Math.min(TRAIL_TIER.bamboo.skillLevel, cur + TRAIL_SKILL_GAIN.bamboo)), `asked ${st.skill} Lv.${st.n} at ${cur}`);
+    }
+  }
+  const stuck = {
+    ...smith,
+    trails: { active: { tier: "bamboo", steps: [{ kind: "hunt", zone: ZONES[0].id }, { kind: "skill", skill: "forging", n: 15 }], at: 1, startedAt: 0 } },
+  } as typeof base;
+  const eased = stepTrail(stuck, 1000, Date.now());
+  const step = eased.trails!.active!.steps[1];
+  assert.ok(step.kind === "skill" && step.n === 6 + TRAIL_SKILL_GAIN.bamboo, "the old riddle was not brought within reach");
+  const reached = stepTrail({ ...eased, skillXp: { ...eased.skillXp, forging: XP_TABLE[8] } } as typeof base, 1000, Date.now());
+  assert.ok(!reached.trails?.active && reached.trails?.casket, "reaching the eased level did not finish the trail");
+});
+
+test("domain tribute: hours apart and a small share of Qi (no longer every 90 seconds)", () => {
+  assert.ok(domainTributeCooldownMs(0) >= 3 * 3_600_000, "the wait is a few hours");
+  assert.ok(domainTributeCooldownMs(5 * 15 * 60) >= 2.5 * 3_600_000, "the Dao Tree shortens it, within bounds");
+  assert.ok(domainTributeCooldownMs(1e9) >= 2.5 * 3_600_000, "never down to minutes");
+  assert.ok(DOMAIN_TRIBUTE_QI_PCT <= 0.05, "the Qi share stays small");
+});
+
+test("sect bounties: only reachable jobs are offered, stale ones rotate, and the pay keeps up with income", () => {
+  const base = refillBounties(defaultState());
+  const dew = BOUNTY_POOL.find((b) => b.id === "b_deliver_dewflower")!;
+  const grown = { ...base, realmIndex: Math.max(base.realmIndex, dew.minRealm) } as typeof base;
+  assert.ok(!bountyAvailable(grown, dew), "a dewflower delivery offered with Farming 1");
+  assert.ok(bountyAvailable({ ...grown, herbs: { ...grown.herbs, dewflower: bountyAmount(dew) } } as typeof base, dew), "goods in hand make it reachable");
+  assert.ok(bountyAvailable({ ...grown, skillXp: { ...grown.skillXp, farming: XP_TABLE[20] } } as typeof base, dew), "the craft at its level makes it reachable");
+  for (let i = 0; i < 20; i += 1) {
+    for (const sl of getBounties(refillBounties({ ...grown, bounties: undefined } as typeof base)).slots) {
+      assert.ok(bountyAvailable(grown, bountyDef(sl.id)!), `${sl.id} offered out of reach`);
+    }
+  }
+  // An offer left a day goes; one half met stays.
+  const now = Date.now();
+  const old = getBounties(base).slots.map((sl) => ({ ...sl, since: now - BOUNTY_TUNING.staleMs - 1000 }));
+  const staleState = { ...base, bounties: { ...getBounties(base), slots: old } } as typeof base;
+  assert.ok(bountiesNeedRefill(staleState, now), "a day-old board does not ask to refill");
+  const rotated = refillBounties(staleState, now);
+  const kept = getBounties(rotated).slots.filter((sl) => old.some((o) => o.id === sl.id && o.since === sl.since));
+  assert.equal(kept.length, 0, "stale offers stayed on the board");
+  assert.equal(getBounties(rotated).slots.length, 3);
+  // Pay: about an hour and a quarter of income.
+  const rich = { ...base, buildings: { ...base.buildings, spirit_vein: 12 } } as typeof base;
+  const perSec = calculateEconomyRates(rich).stonesPerSec;
+  const job = BOUNTY_POOL.find((b) => b.kind === "slay")!;
+  assert.ok(bountyReward(job, rich).stones >= perSec * 60 * 70, "a bounty pays well under an hour of income");
+});
+
+test("mandates pay minutes of income, never less than their old price", () => {
+  const base = defaultState();
+  const q = base.dailyQuests[0];
+  assert.ok(mandateStones(base, q) >= q.rewardStones);
+  const rich = { ...base, buildings: { ...base.buildings, spirit_vein: 12 } } as typeof base;
+  const perSec = calculateEconomyRates(rich).stonesPerSec;
+  assert.ok(mandateStones(rich, q) >= Math.floor(perSec * 60 * q.rewardStones * 0.5 * 0.95), "a mandate pays far below its income share");
+});
+
+test("surplus: offer all but N at the Shrine, treasures untouched", () => {
+  const base = normalizeState(JSON.parse(JSON.stringify(defaultState())));
+  const treasure = (Object.keys(RESOURCES) as (keyof typeof RESOURCES)[]).find((k) => RESOURCES[k].category === "Treasure")!;
+  const s = { ...base, resources: { ...base.resources, pheasant_plume: 52_667, beast_hide: 900, [treasure]: 5000 } } as typeof base;
+  assert.deepEqual(surplusOf(s, 1000).map((l) => l.key), ["pheasant_plume"], "only piles above the mark, no treasures");
+  const after = offerSurplus(s, 1000)!;
+  assert.equal(after.resources.pheasant_plume, 1000, "keeps what you asked to keep");
+  assert.equal(after.resources.beast_hide, 900);
+  assert.equal(after.resources[treasure], 5000, "a treasure was offered");
+  assert.ok(after.lifeSkills.devotion > s.lifeSkills.devotion, "no Devotion for the offering");
+  assert.ok((after.skillXp.rites ?? 0) > (s.skillXp.rites ?? 0), "no Dao Rites XP");
+  assert.equal(offerSurplus(after, 1000), null, "nothing left above the mark");
 });
 
 test("sect map: those holding a post stroll first, then the closest bonds, never more than the map holds", () => {
@@ -2764,6 +2848,20 @@ async function pacingTests() {
   const heard = (id: string, n: number) => ({
     [id]: { lastCompletedEpisodeDay: 1, completedEpisodes: Array.from({ length: n }, (_, i) => `${id}_t${String(i + 1).padStart(2, "0")}`) },
   });
+  test("Cardinal Yin meets one fate: Hua Qian's cell and Leng Shuang's judgment exclude each other", () => {
+    const s = fresh();
+    const done = new Set<string>();
+    const talk = (cid: string, id: string) => (COMPANION_TALKS[cid] ?? []).find((t) => t.id === id)!;
+    const hq = talk("huaqian", "huaqian_life07");
+    const ls = talk("lengshuang", "lengshuang_life06");
+    assert.ok(hq && ls, "the two talks exist");
+    const comp = (id: string) => s.companions.find((c) => c.id === id)!;
+    const flagged = (f: string) => ({ ...s, storyFlags: [...s.storyFlags, f] }) as GameState;
+    assert.equal(talkPassed(ls, comp("lengshuang"), flagged("huaqian_life_yin_dead"), done), "closed", "Leng Shuang found him alive after Hua Qian killed him");
+    assert.equal(talkPassed(hq, comp("huaqian"), flagged("lengshuang_life_yin_frozen"), done), "closed", "Hua Qian found him in the cell after he was frozen");
+    assert.equal(talkPassed(hq, comp("huaqian"), flagged("lengshuang_life_yin_judged"), done), "closed", "Hua Qian found him in the cell after he was taken to Frostveil");
+    assert.notEqual(talkPassed(ls, comp("lengshuang"), flagged("huaqian_life_yin_spared"), done), "closed", "a spared Cardinal can still face Leng Shuang");
+  });
   test("a bond scene waits for her talks and rests after the one before", () => {
     const s = fresh();
     const c = s.companions.find((x) => x.id === "linyue")!;
@@ -3071,6 +3169,76 @@ async function pacingTests() {
     assert.equal(computeRomanceStage({ ...w, completedMilestones: ["m1", "m2", "m3", "m4"], kissCount: 1, trystCount: 1 }), "Dao Companion");
   });
 }
+// ----------------------------------------------------------------------------- story goals and the slip
+test("a scene of two goals shows and routes by the first one still open", () => {
+  let s = fresh();
+  const ci = MAIN_STORY_CHAPTERS.findIndex((c) => c.beats.some((b) => b.id === "ch2_b5"));
+  s = { ...s, storyChapterIndex: ci, storyBeatIndex: MAIN_STORY_CHAPTERS[ci].beats.findIndex((b) => b.id === "ch2_b5") };
+  s.companions = s.companions.map((c) => (c.id === "linyue" ? { ...c, recruited: true, affection: 60 } : c));
+  s = syncStoryBase(s, 0);
+  const ev = evaluateStoryObjective(MAIN_STORY_CHAPTERS[ci].beats[s.storyBeatIndex], s, 0);
+  assert.equal(ev.focus.objectiveType, "acupoints", "Lin Yue's affection is met; the acupoints are not");
+  assert.equal(ev.current, 0);
+  const story = getNextSteps(s).find((x) => x.id === "story")!;
+  assert.deepEqual(story.action, { kind: "jump", tab: "cultivate", sub: "meridians" }, "the slip goes to the meridians, not the Journal");
+  assert.ok(story.sub.includes("Acupoints 0/"), story.sub);
+});
+
+test("a story goal already passed asks fresh progress when its scene begins; an old save's finished scene stays finished", () => {
+  const base = fresh();
+  // Every scene from Chapter II on keeps at least one goal that asks for fresh progress (a domain's campaign is its own).
+  MAIN_STORY_CHAPTERS.slice(1).forEach((ch) =>
+    ch.beats.forEach((b) => assert.ok(b.objectiveType === "conquered" || storyConditions(b).some((c) => c.more), `${b.id} can be met before it begins`))
+  );
+  // A strong cultivator (realm 8, every counter high) reaches each later scene: none is done on arrival.
+  const strong = { ...base, realmIndex: 8, qi: 0, counters: { ...base.counters, brewed: 500, forged: 500, chats: 500, groves: 500, harvested: 500, meditates: 500 }, skillXp: Object.fromEntries(Object.keys(base.skillXp).map((k) => [k, XP_TABLE[40]])) as typeof base.skillXp };
+  let premet = 0;
+  MAIN_STORY_CHAPTERS.forEach((ch, ci) =>
+    ch.beats.forEach((b, bi) => {
+      if (ci === 0) return;
+      const s = syncStoryBase({ ...strong, storyChapterIndex: ci, storyBeatIndex: bi, storyBase: { key: "earlier", at: {} } }, 0);
+      if (evaluateStoryObjective(b, s, 0).met) premet++;
+    })
+  );
+  assert.equal(premet, 0, "scenes done the moment they begin");
+  // The realm scene asks for the next realm, and its words say so.
+  const ci = MAIN_STORY_CHAPTERS.findIndex((c) => c.beats.some((b) => b.id === "ch2_b6"));
+  const bi = MAIN_STORY_CHAPTERS[ci].beats.findIndex((b) => b.id === "ch2_b6");
+  const arrived = syncStoryBase({ ...base, realmIndex: 4, storyChapterIndex: ci, storyBeatIndex: bi, storyBase: { key: "earlier", at: {} } }, 0);
+  const ev = evaluateStoryObjective(MAIN_STORY_CHAPTERS[ci].beats[bi], arrived, 0);
+  assert.equal(ev.target, 5);
+  assert.ok(!ev.met);
+  assert.equal(evaluateStoryObjective(MAIN_STORY_CHAPTERS[ci].beats[bi], { ...arrived, realmIndex: 5 }, 0).met, true);
+  // A save from before baselines, its scene already done: still done.
+  const old = syncStoryBase({ ...base, realmIndex: 4, storyChapterIndex: ci, storyBeatIndex: bi }, 0);
+  assert.ok(evaluateStoryObjective(MAIN_STORY_CHAPTERS[ci].beats[bi], old, 0).met);
+  // Never past the top: at the last realm the last scene can still be written.
+  const last = MAIN_STORY_CHAPTERS.length - 1;
+  const top = syncStoryBase({ ...base, realmIndex: REALMS.length - 1, storyChapterIndex: last, storyBeatIndex: MAIN_STORY_CHAPTERS[last].beats.length - 1, storyBase: { key: "earlier", at: {} } }, 0);
+  assert.ok(evaluateStoryObjective(MAIN_STORY_CHAPTERS[last].beats[top.storyBeatIndex], top, 0).met);
+});
+
+test("the slip says when a hunting ground is outgrown, and names an elite or guardian ready and unbeaten", () => {
+  const s = fresh();
+  const lv = XP_TABLE[25];
+  const hunter = {
+    ...s,
+    realmIndex: 4,
+    skillXp: { ...s.skillXp, blade: lv, might: lv, ironbody: lv, vitality: lv },
+    martial: { ...getMartial(s), kills: { [ZONES[0].monsters[0].id]: 900, [ZONES[0].elite.id]: 10 }, bossesDefeated: [ZONES[0].id], recent: [{ at: 1, monsterId: ZONES[0].monsters[0].id, text: "" }] },
+  } as typeof s;
+  const out = huntStep(hunter)!;
+  assert.equal(out?.id, "hunt_outgrown");
+  assert.deepEqual(out.action, { kind: "jump", tab: "expeditions", sub: "groves" });
+  assert.ok(getNextSteps(hunter).some((x) => x.id === "hunt_outgrown"));
+  // The guardian is ready (its elite felled often enough) but still stands.
+  const ready = { ...hunter, martial: { ...hunter.martial!, bossesDefeated: [] } } as typeof s;
+  assert.equal(huntStep(ready)?.id, "hunt_guardian");
+  // A fresh fighter on the first ground: nothing to say about it.
+  const novice = { ...s, martial: { ...getMartial(s), kills: { [ZONES[0].monsters[0].id]: 3 }, recent: [{ at: 1, monsterId: ZONES[0].monsters[0].id, text: "" }] } } as typeof s;
+  assert.ok(!["hunt_outgrown", "hunt_guardian", "hunt_elite"].includes(huntStep(novice)?.id ?? ""));
+});
+
 // ----------------------------------------------------------------------------- report
 costarTests().then(aiHandlerTests).then(pacingTests).then(() => {
   for (const f of failures) console.log(f);

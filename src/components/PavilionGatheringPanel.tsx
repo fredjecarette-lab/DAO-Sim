@@ -14,7 +14,7 @@ import {
 } from "../types/game";
 import { DaoImg } from "./DaoImg";
 import { Button, Panel, ScrollHeader, Stagger, cx } from "./ui";
-import { InkChoice, Portrait } from "./companions/shared";
+import { BondIcon, InkChoice, Portrait } from "./companions/shared";
 import { aiReady } from "../ai/transport";
 import { useSleek } from "../utils/uiStyle";
 import { Tag } from "./world/parts";
@@ -218,8 +218,10 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
                       <Portrait c={c} className="h-10 w-10 border border-[color:var(--thread)]" />
                       <span className="min-w-0 flex-1">
                         <span className="line-clamp-2 text-[12.5px] font-semibold leading-snug text-ink">{c.name}</span>
-                        <span className="block truncate text-[11px] tabular-nums text-ink-3">
-                          {sleek ? `♥ ${c.affection}` : `${c.gender === "male" ? "Brother" : "Lady"} · ♥ ${c.affection}`}
+                        <span className="flex min-w-0 items-center gap-1 truncate text-[11px] tabular-nums text-ink-3">
+                          {!sleek && <span>{c.gender === "male" ? "Brother" : "Lady"} ·</span>}
+                          <BondIcon c={c} className={cx("h-3 w-3", c.gender === "male" ? "text-jade" : "text-vermilion")} />
+                          <span aria-label={c.gender === "male" ? "Brotherhood" : "Affection"}>{c.affection}</span>
                         </span>
                       </span>
                       {chosen && (

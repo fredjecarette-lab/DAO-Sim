@@ -26,6 +26,7 @@ import {
 } from "../game/skillsEngine";
 import { getTool } from "../data/skills/tools";
 import { setWorkmate } from "../game/workTogether";
+import { offerSurplus } from "../game/surplus";
 
 export interface LifeSkillActions {
   /** Light an Insight Lantern for a skill (game/lanterns.ts). */
@@ -47,6 +48,8 @@ export interface LifeSkillActions {
   eatDish: (dishId: string) => void;
   setProvision: (dishId: string | null) => void;
   offer: (kind: OfferKind, key: string, qty: number) => void;
+  /** Offer every material above `keep` of it at the Shrine (game/surplus.ts). */
+  offerSurplus: (keep: number) => void;
   sell: (kind: OfferKind, key: string, qty: number) => void;
   chooseSpot: (spotId: string) => void;
   toggleBlessing: (id: string) => void;
@@ -114,6 +117,7 @@ export function useLifeSkillActions(setGame: Dispatch<SetStateAction<GameState>>
     eatDish: (dishId) => run((g) => eatDish(g, dishId), () => sound.harvest()),
     setProvision: (dishId) => run((g) => setProvisionDish(g, dishId)),
     offer: (kind, key, qty) => run((g) => offerItems(g, kind, key, qty), () => sound.meditate()),
+    offerSurplus: (keep) => run((g) => offerSurplus(g, keep), () => sound.meditate()),
     sell: (kind, key, qty) =>
       run(
         (g) => {

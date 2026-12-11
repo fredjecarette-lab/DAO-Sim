@@ -74,7 +74,7 @@ export const DAO_SKILLS: DaoSkillDef[] = [
     branch: "guile",
     name: "Nine-Provinces Vassalage",
     desc: "Strengthens the blessings of allied and dominated domains and shortens the wait between tributes.",
-    effectPerRank: "+25% Domain Bonuses & -8s Reap Cooldown / rank",
+    effectPerRank: "+25% Domain Bonuses & -15 min Reap wait / rank",
     maxRank: 5,
     requires: { skillId: "velvet_facade", rank: 2 },
   },
@@ -450,7 +450,7 @@ export function computeSkillBonuses(
   const jealousyMult = Math.max(0.25, 1 - pavilionHarmony * 0.14);
   const affectionMult = 1 + pavilionHarmony * 0.15;
   const domainBonusMult = 1 + domainSovereignty * 0.25;
-  const domainCooldownReductionSec = domainSovereignty * 8;
+  const domainCooldownReductionSec = domainSovereignty * 15 * 60;
   const raidSpoilMult = 1 + fatedPlunder * 0.18;
   const strikeDamageMult = 1 + swordIntent * 0.08 + fatedPlunder * 0.06;
 

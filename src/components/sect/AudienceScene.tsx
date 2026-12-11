@@ -67,7 +67,7 @@ export const SealScene: React.FC<{ c: Companion; office: OfficeId; onClose: () =
       <Label>{c.name}</Label>
       <WeddingProse text={personalize(sealLine(office, c.id))} />
       <div className="anim-unroll mt-4 flex items-center gap-3 rounded-xl border border-gold/50 bg-gold/10 p-3">
-        <ArtSeal category="seals" id={office} glyph={d.seal} tone="gold" size={44} stamp="moment" />
+        <ArtSeal category="seals" id={office} glyph={d.seal} tone="gold" size={64} stamp="moment" />
         <div className="min-w-0 flex-1">
           <p className="font-heading text-[15px] leading-snug text-ink">{d.name}</p>
           <p className="text-[12px] font-semibold text-jade">

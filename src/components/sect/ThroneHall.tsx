@@ -84,9 +84,9 @@ export const ThroneHallSheet: React.FC<{
                         !isOpen && "opacity-55"
                       )}
                     >
-                      <ArtSeal category="seals" id={o.id} glyph={o.seal} tone={!isOpen ? "muted" : c ? "gold" : "ink"} size={32} />
+                      <ArtSeal category="seals" id={o.id} glyph={o.seal} tone={!isOpen ? "muted" : c ? "gold" : "ink"} size={48} />
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate font-heading text-[13px] font-bold leading-snug text-ink">{o.name}</span>
+                        <span className="block font-heading text-[13px] font-bold leading-tight text-ink">{o.name}</span>
                         {!isOpen ? (
                           <span className="block truncate text-[11.5px] font-semibold text-ink-3">Chapter {roman(o.minChapter)}</span>
                         ) : c ? (
@@ -176,7 +176,7 @@ const AppointSheet: React.FC<{
       onClose={onClose}
       title={def?.name ?? ""}
       subtitle={def?.perk}
-      leading={def ? <ArtSeal category="seals" id={def.id} glyph={def.seal} tone="gold" size={34} /> : undefined}
+      leading={def ? <ArtSeal category="seals" id={def.id} glyph={def.seal} tone="gold" size={44} /> : undefined}
     >
       {office && def && (
         <div className="space-y-3">

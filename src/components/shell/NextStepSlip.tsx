@@ -11,6 +11,8 @@ interface NextStepSlipProps {
   onOpenSettings?: () => void;
   onOpenEpilogue?: () => void;
   onOpenStory?: () => void;
+  /** The ventures ledger (a venture's next tier is affordable). */
+  onOpenVentures?: () => void;
   /** Step ids the screen already shows itself (e.g. the Abode's breakthrough button). */
   skip?: string[];
 }
@@ -27,6 +29,7 @@ export const NextStepSlip: React.FC<NextStepSlipProps> = ({
   onOpenSettings,
   onOpenEpilogue,
   onOpenStory,
+  onOpenVentures,
   skip,
 }) => {
   const [snoozed, setSnoozed] = useState(readSnoozes);
@@ -45,6 +48,10 @@ export const NextStepSlip: React.FC<NextStepSlipProps> = ({
     else if (step.action.kind === "settings") onOpenSettings?.();
     else if (step.action.kind === "epilogue") onOpenEpilogue?.();
     else if (step.action.kind === "story") onOpenStory?.();
+    else if (step.action.kind === "ventures") {
+      if (onOpenVentures) onOpenVentures();
+      else onJump("companions", "active");
+    }
     else if (step.action.kind === "breakthrough") {
       onJump("cultivate", "abode");
       onBreakthrough();

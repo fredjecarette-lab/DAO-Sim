@@ -6,13 +6,18 @@ import {
   EncounterChoice,
   GameState,
   MainStoryBeatDef,
+  StoryCondition,
   StoryDispatchEvent,
 } from "../types/game";
 import { getIdleSkillLevel } from "./craftingData";
 import { getCompanionPack } from "./companions";
 import { missingCostars } from "./companions/costars";
 import { layerOf } from "./cultivation/layers";
+import { ACUPOINT_ORDER, parseAcupoint } from "./cultivation/meridians";
 import { levelForXp } from "./skills/xp";
+import { SKILL_ORDER } from "./skills/skillDefs";
+import { combatLevelOf } from "../game/combatMath";
+import { bondRung } from "../game/bondLadder";
 
 // The main story (12 chapters) lives in ./mainStory; re-exported here for existing imports.
 export { MAIN_STORY_CHAPTERS } from "./mainStory";
@@ -2444,26 +2449,142 @@ export function storyObjectiveProgress(
       return state.companions.find((c) => c.id === targetId)?.affection ?? 0;
     case "flag":
       return targetId && state.storyFlags.includes(targetId) ? 1 : 0;
+    case "combat_level":
+      return storyCombatLevel(state);
+    case "bond_scenes":
+      return bondCompanions(state, targetId).reduce((n, c) => n + bondRung(c), 0);
   }
   return 0;
 }
 
-export function evaluateStoryObjective(
-  beat: MainStoryBeatDef,
-  state: GameState,
-  playerPower: number
-): { current: number; target: number; met: boolean } {
-  let current = storyObjectiveProgress(beat.objectiveType, beat.targetId, state, playerPower);
-  // "Resolve 2 domains (Crimson Lotus Gorge)": with a targetId, that realm must be among them (Session 6).
-  if (beat.objectiveType === "conquered" && beat.targetId && !state.realmStatus?.[beat.targetId]) current = Math.min(current, beat.target - 1);
-  const extraMet = (beat.also ?? []).every(
-    (c) => storyObjectiveProgress(c.objectiveType, c.targetId, state, playerPower) >= c.target
-  );
-  return {
-    current: Math.min(beat.target, current),
-    target: beat.target,
-    met: current >= beat.target && extraMet,
-  };
+/** Combat Level as World › Hunt reckons it (martialEngine.combatLevel, which this file can't import). */
+function storyCombatLevel(state: GameState): number {
+  const lv = (id: string) => levelForXp((state.skillXp as Record<string, number> | undefined)?.[id] ?? 0);
+  return combatLevelOf(Math.max(lv("blade"), lv("flyingsword"), lv("spellcraft")), lv("might"), lv("ironbody"), lv("vitality"));
+}
+
+/** Companions you can share bond scenes with now (one, with a targetId). */
+const bondCompanions = (state: GameState, targetId?: string) =>
+  state.companions.filter((c) => (c.recruited || c.staysInDomain) && (!targetId || c.id === targetId));
+
+/** The highest realm (Eternal Dao Monarch). */
+const TOP_REALM = Math.max(...REALM_UNLOCK_ROADMAP.map((r) => r.realmIndex));
+
+/**
+ * The most a goal's `more` can ask now, so it never asks for the impossible: the last realm and layer, the acupoints
+ * your realm opens, the bond scenes your companions still have, a hall's top level.
+ */
+function moreCap(c: StoryCondition, state: GameState): number {
+  switch (c.objectiveType) {
+    case "realm":
+      return TOP_REALM;
+    case "layer":
+      return TOP_REALM * 9 + 9;
+    case "acupoints":
+      return ACUPOINT_ORDER.filter((id) => (parseAcupoint(id)?.channel.reqRealm ?? 99) <= state.realmIndex).length;
+    case "bond_scenes":
+      return bondCompanions(state, c.targetId).reduce(
+        (n, x) => n + (getCompanionPack(x.id)?.milestones ?? []).filter((m) => m.stageNum >= 1 && m.stageNum <= 5).length,
+        0
+      );
+    case "building":
+      // Every hall a story goal names goes to Lv.10 at least (gameData BUILDINGS, which this file can't import).
+      return 10;
+    case "combat_level":
+      return 99;
+    case "life_total":
+      return SKILL_ORDER.length * 99;
+    default:
+      return Infinity;
+  }
+}
+
+/** A scene's conditions: the main one, then its `also`s. */
+export function storyConditions(beat: MainStoryBeatDef): StoryCondition[] {
+  return [{ objectiveType: beat.objectiveType, target: beat.target, targetId: beat.targetId, more: beat.more }, ...(beat.also ?? [])];
+}
+
+const condKey = (c: Pick<StoryCondition, "objectiveType" | "targetId">) => `${c.objectiveType}:${c.targetId ?? ""}`;
+/** The scene a baseline belongs to: the beat, in this life (a rebirth starts the story again). */
+export const storyBaseKey = (beat: MainStoryBeatDef, state: Pick<GameState, "samsaraCount">) => `${beat.id}#${state.samsaraCount ?? 0}`;
+
+export interface StoryConditionStatus {
+  objectiveType: StoryCondition["objectiveType"];
+  targetId?: string;
+  current: number;
+  /** The target in force: the authored one, or more than it when `more` asks for fresh progress. */
+  target: number;
+  met: boolean;
+  /** The target was raised past the authored one (its words are then written from the numbers). */
+  raised: boolean;
+}
+
+/** Each condition of a scene with its progress and the target in force now. */
+export function storyConditionStatus(beat: MainStoryBeatDef, state: GameState, playerPower: number): StoryConditionStatus[] {
+  const base = state.storyBase?.key === storyBaseKey(beat, state) ? state.storyBase.at : undefined;
+  return storyConditions(beat).map((c) => {
+    let current = storyObjectiveProgress(c.objectiveType, c.targetId, state, playerPower);
+    // "Resolve 2 domains (Crimson Lotus Gorge)": with a targetId, that realm must be among them (Session 6).
+    if (c.objectiveType === "conquered" && c.targetId && !state.realmStatus?.[c.targetId]) current = Math.min(current, c.target - 1);
+    let target = c.target;
+    if (c.more) {
+      // Until the scene's baseline is written (syncStoryBase, on the scene's first render), it is where you stand now.
+      const from = base?.[condKey(c)] ?? current;
+      target = Math.max(c.target, Math.min(from + c.more, moreCap(c, state)));
+    }
+    return { objectiveType: c.objectiveType, targetId: c.targetId, current: Math.min(current, target), target, met: current >= target, raised: target > c.target };
+  });
+}
+
+export interface StoryObjectiveStatus {
+  /** Progress of the focus condition (the first one still open, else the main one). */
+  current: number;
+  target: number;
+  met: boolean;
+  /** The first condition still open (the main one once all are met): what the slip and the tile show and route to. */
+  focus: StoryConditionStatus;
+  conditions: StoryConditionStatus[];
+}
+
+export function evaluateStoryObjective(beat: MainStoryBeatDef, state: GameState, playerPower: number): StoryObjectiveStatus {
+  const conditions = storyConditionStatus(beat, state, playerPower);
+  const focus = conditions.find((c) => !c.met) ?? conditions[0];
+  return { current: focus.current, target: focus.target, met: conditions.every((c) => c.met), focus, conditions };
+}
+
+/**
+ * Writes where the current scene's goals stand as it begins (GameState.storyBase), so a `more` goal asks for progress
+ * made from here. Same state back when nothing changes. A save from before baselines whose scene was already done
+ * keeps it done (its baseline is set so `more` asks nothing).
+ */
+export function syncStoryBase(state: GameState, playerPower: number): GameState {
+  const beat = STORY_CHAPTERS_FOR_STANCE[state.storyChapterIndex]?.beats[state.storyBeatIndex];
+  if (!beat) return state;
+  const key = storyBaseKey(beat, state);
+  if (state.storyBase?.key === key) return state;
+  const conds = storyConditions(beat).filter((c) => c.more);
+  const firstEver = !state.storyBase;
+  const authoredMet = storyConditions(beat).every((c) => {
+    const v = storyObjectiveProgress(c.objectiveType, c.targetId, state, playerPower);
+    return v >= c.target && !(c.objectiveType === "conquered" && c.targetId && !state.realmStatus?.[c.targetId]);
+  });
+  const at: Record<string, number> = {};
+  for (const c of conds) {
+    const v = storyObjectiveProgress(c.objectiveType, c.targetId, state, playerPower);
+    at[condKey(c)] = firstEver && authoredMet ? v - (c.more ?? 0) : v;
+  }
+  return { ...state, storyBase: { key, at } };
+}
+
+/**
+ * A scene's Stone reward: the written amount, or a share of your Stone income when that is more (a flat 220 meant
+ * nothing at 19,000 an hour). The share grows with your realm and the scene's weight (its Insight): five minutes of
+ * income per realm per Insight, at most an hour and a half, so the first chapters keep their written rewards.
+ */
+export function storyStoneReward(beat: MainStoryBeatDef, stonesPerSec: number, realmIndex: number): number {
+  const minutes = Math.min(90, 5 * Math.max(0, realmIndex) * Math.max(1, Math.min(3, beat.rewardInsight)));
+  const income = Math.round((Math.max(0, stonesPerSec) * minutes * 60) / 50) * 50;
+  return Math.max(beat.rewardStones, Number.isFinite(income) ? income : 0);
 }
 
 export function pickEligibleDispatch(state: GameState): StoryDispatchEvent | null {

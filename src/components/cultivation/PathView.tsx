@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import type { GameState, ResourceKey } from "../../types/game";
 import { REALMS, TECHNIQUES, calculateEconomyRates } from "../../data/gameData";
 import { RESOURCES } from "../../data/craftingData";
-import { checkBreakthrough } from "../../data/breakthrough";
+import { breakthroughReadiness, checkBreakthrough } from "../../data/breakthrough";
 import { formatDuration } from "../../data/timedActions";
 import { CULTIVATION_TUNING as T } from "../../data/cultivation/tuning";
 import { foundationGrade } from "../../data/cultivation/bonuses";
@@ -66,6 +66,7 @@ export const PathView: React.FC<PathViewProps> = ({
   const toNextLayer = rates.qiPerSec > 0 ? ((lp.size - lp.into) / rates.qiPerSec) * 1000 : 0;
   const isMax = game.realmIndex >= REALMS.length - 1;
   const check = isMax ? null : checkBreakthrough(game);
+  const readiness = breakthroughReadiness(game);
   const target = game.realmIndex + 1;
   const nextHeart = Array.from({ length: REALMS.length - target }, (_, i) => target + i).find(
     (r) => hasHeartDemon(r) && !c.heartDemonsPassed.includes(r)
@@ -84,9 +85,10 @@ export const PathView: React.FC<PathViewProps> = ({
     milestones.push({
       glyph: "破",
       title: `Break through to ${REALMS[target].name}`,
+      // Counted as the Abode's Breakthrough card counts (the peak layer and each offering: data/breakthrough.ts).
       sub: `${tribulationFor(target, c.roots).name}${hasHeartDemon(target) && !c.heartDemonsPassed.includes(target) ? " + Heart Demon" : ""} · ${
-        check.items.filter((i) => i.ok).length
-      }/${check.items.length} offerings ready`,
+        readiness.readyCount
+      }/${readiness.parts.length} ready`,
     });
   if (nextHeart && nextHeart !== target) milestones.push({ glyph: "魔", title: `Heart Demon trial`, sub: `on the way to ${REALMS[nextHeart].name}` });
   if (c.coreGrade === 0 && game.realmIndex < 5)

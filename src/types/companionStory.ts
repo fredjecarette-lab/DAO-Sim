@@ -208,7 +208,8 @@ export interface CompanionTalk {
     /** Requires she/he has joined the sect (default true; false = also while a visitor/domain sovereign). */
     recruited?: boolean;
     flag?: string;
-    notFlag?: string;
+    /** Closed for good once this flag (or any of these) is set; the talks after it go on. */
+    notFlag?: string | string[];
     /**
      * A story flag this talk waits for WITHOUT holding up the talks after it (like a co-star who
      * hasn't joined yet): later talks go ahead, and this one plays once the flag is set.

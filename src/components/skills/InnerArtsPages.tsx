@@ -15,6 +15,7 @@ import type { LifeSkillActions } from "../../hooks/useLifeSkillActions";
 import { Button, FilterChips, InkIcon, ItemIcon, Panel, ProgressBar, ScrollHeader, ArtSeal, Seal, Stagger, StatTile, cx } from "../ui";
 import type { ItemKind } from "../ui";
 import { fmtNum } from "./skillUi";
+import { DEFAULT_SURPLUS_KEEP, SURPLUS_KEEP, surplusTotals } from "../../game/surplus";
 
 // --- Meditation ------------------------------------------------------------------------
 
@@ -133,6 +134,9 @@ export const RitesPage: React.FC<{ game: GameState; tab: "offer" | "blessings"; 
   const drain = active.reduce((s, id) => s + (BLESSINGS.find((b) => b.id === id)?.costPerMin ?? 0), 0);
   const [filter, setFilter] = useState<OfferFilter>("materials");
   const rows = useMemo(() => offerableRows(game, filter), [game, filter]);
+  const [keep, setKeep] = useState<string>(String(DEFAULT_SURPLUS_KEEP));
+  const surplus = useMemo(() => surplusTotals(game, Number(keep)), [game, keep]);
+  const anySurplus = useMemo(() => surplusTotals(game, SURPLUS_KEEP[0]).pieces > 0, [game]);
 
   const header = (
     <Panel animate>
@@ -201,6 +205,26 @@ export const RitesPage: React.FC<{ game: GameState; tab: "offer" | "blessings"; 
   return (
     <div className="space-y-4">
       {header}
+      {anySurplus && (
+        // Piles from the hunting grounds and gathering spots, offered in one go (audit, Dec 2026: no sink for them).
+        <Panel>
+          <ScrollHeader title="Surplus" meta={`${fmtNum(surplus.pieces)} pieces`} />
+          <FilterChips<string>
+            label="Keep of each"
+            value={keep}
+            onChange={setKeep}
+            options={SURPLUS_KEEP.map((k) => ({ id: String(k), label: `Keep ${fmtNum(k)}` }))}
+          />
+          <div className="flex items-center gap-2">
+            <span className="min-w-0 flex-1 text-[11.5px] tabular-nums text-ink-3">
+              {surplus.kinds} material{surplus.kinds === 1 ? "" : "s"} · {fmtNum(surplus.value)} worth · treasures kept
+            </span>
+            <Button variant="gold" size="sm" disabled={surplus.pieces === 0} onClick={() => actions.offerSurplus(Number(keep))}>
+              Offer surplus
+            </Button>
+          </div>
+        </Panel>
+      )}
       <Panel>
         <ScrollHeader title="Make an offering" />
         <FilterChips<OfferFilter>

@@ -3,7 +3,7 @@ import { flushSync } from "react-dom";
 import { clampGlide } from "../../utils/foldMotion";
 import React from "react";
 import { sceneText } from "../ui/SceneText";
-import { Check, ChevronDown, Lock } from "lucide-react";
+import { Check, ChevronDown, Heart, Lock, Swords } from "lucide-react";
 import { usePref } from "../../game/prefs";
 import { bondScenePace } from "../../game/bondPacing";
 import type {
@@ -158,6 +158,17 @@ const STAT_TONE = {
   violet: "bg-[#593b8b]/10 text-[#593b8b]",
   ink: "bg-ink/8 text-ink-2",
 };
+
+/** The bond's colour: vermilion hearts (Affection) for women, jade swords (Brotherhood) for men. */
+export const bondTone = (c: Pick<Companion, "gender">): "jade" | "vermilion" => (c.gender === "male" ? "jade" : "vermilion");
+
+/** The bond mark beside hearts and bond counts: a heart for women, crossed swords for men (takes the text colour). */
+export const BondIcon: React.FC<{ c: Pick<Companion, "gender">; className?: string }> = ({ c, className }) =>
+  c.gender === "male" ? (
+    <Swords className={cx("shrink-0", className)} aria-hidden="true" />
+  ) : (
+    <Heart className={cx("shrink-0 fill-current", className)} aria-hidden="true" />
+  );
 
 /** Compact relationship stat chip (Affection 30, Trust 25 …). */
 export const StatChip: React.FC<{ label: string; value: React.ReactNode; tone?: keyof typeof STAT_TONE }> = ({

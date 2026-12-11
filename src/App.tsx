@@ -16,7 +16,7 @@ import { BUILDINGS, CROPS, ENCOUNTERS, PILLS, pavilionGatheringWarmth, pavilionG
 import { getBuildingStageArt } from "./data/buildingIllustrations";
 import { worldScreenArt } from "./components/world/art";
 import { admitStoryCompanions, buildLocalGatheringTurn } from "./data/companionsRoster";
-import { MAIN_STORY_CHAPTERS, evaluateStoryObjective, getCompanionBondQuest, pickEligibleDispatch, laterText } from "./data/storyQuests";
+import { MAIN_STORY_CHAPTERS, evaluateStoryObjective, getCompanionBondQuest, pickEligibleDispatch, laterText, storyStoneReward, syncStoryBase } from "./data/storyQuests";
 import { taleRestLeft } from "./game/taleRest";
 import {
   SCENE_BACKDROPS,
@@ -998,6 +998,11 @@ export default function App() {
     economy.costume.id,
     game.protagonist.poseId
   );
+
+  // A story goal that asks for fresh progress counts from where you stood when its scene began (storyQuests.ts).
+  useEffect(() => {
+    setGame((prev) => syncStoryBase(prev, calculateEconomyRates(prev).playerPower));
+  }, [game.storyChapterIndex, game.storyBeatIndex, game.samsaraCount]);
 
   // The main story waits for the player to read on (the story tile glows); when a scene becomes
   // ready, a slip says so once, on whichever screen the player is on, and opens the story scroll.
@@ -3317,11 +3322,13 @@ export default function App() {
       }
 
       const extras = storyExtras(bt);
+      // Stones scale with your income (a flat 220 meant nothing mid-game).
+      const storyStones = storyStoneReward(bt, calculateEconomyRates(prev).stonesPerSec, prev.realmIndex);
       const summaryMsg = chosen
-        ? `${bt.title}: ${chosen.outcomeText} (+${bt.rewardInsight} Dao Insight, +${bt.rewardStones} Stones${extras ? `, ${extras}` : ""})`
-        : `${bt.title}, written into your story. +${bt.rewardInsight} Dao Insight, +${bt.rewardStones} Stones${extras ? `, ${extras}` : ""}.`;
+        ? `${bt.title}: ${chosen.outcomeText} (+${bt.rewardInsight} Dao Insight, +${storyStones.toLocaleString()} Stones${extras ? `, ${extras}` : ""})`
+        : `${bt.title}, written into your story. +${bt.rewardInsight} Dao Insight, +${storyStones.toLocaleString()} Stones${extras ? `, ${extras}` : ""}.`;
 
-      queueRewardBurst("stones", bt.rewardStones, 0);
+      queueRewardBurst("stones", storyStones, 0);
       queueRewardBurst("insight", bt.rewardInsight, 110);
 
       const consequenced = applyChoiceConsequence(prev, chosen?.setFlag);
@@ -3329,7 +3336,7 @@ export default function App() {
         ...prev,
         companions: consequenced.companions,
         lastReactions: chosen?.setFlag ? consequenced.lastReactions : prev.lastReactions,
-        stones: prev.stones + bt.rewardStones,
+        stones: prev.stones + storyStones,
         insightPoints: prev.insightPoints + bt.rewardInsight,
         righteous: prev.righteous + (chosen?.r ?? 0),
         demon: prev.demon + (chosen?.d ?? 0),
@@ -3368,7 +3375,7 @@ export default function App() {
         protagonistFilter: economy.costume.portraitFilter,
         protagonistName: game.protagonist.name,
         narrative: `${beat.narrator}\n\n${chosen.outcomeText}`,
-        statLine: `+${beat.rewardInsight} Dao Insight · +${beat.rewardStones} Spirit Stones${
+        statLine: `+${beat.rewardInsight} Dao Insight · +${storyStoneReward(beat, economy.stonesPerSec, game.realmIndex).toLocaleString()} Spirit Stones${
           storyExtras(beat) ? ` · ${storyExtras(beat)}` : ""
         }${chosen.setFlag ? ` · Remembered: ${getFlagDisplayName(chosen.setFlag)}` : ""}`,
         sealText: isEnding
@@ -3958,6 +3965,7 @@ export default function App() {
         onOpenSettings={() => setSettingsOpen(true)}
         onOpenEpilogue={openEpilogue}
         onOpenStory={() => setStoryOpen(true)}
+        onOpenVentures={() => setVenturesOpen(true)}
       />
       <DiscoveryCard discovery={discovery} onClose={closeDiscovery} onGo={followDiscovery} />
       <MomentDialog game={game} open={momentOpen} onClose={closeMoment} />

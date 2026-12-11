@@ -1,6 +1,6 @@
 import { hasMetCompanion } from "../data/companions/costars";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Grid2x2, Grid3x3, LayoutGrid, List, SlidersHorizontal, Landmark } from "lucide-react";
+import { SlidersHorizontal, Landmark } from "lucide-react";
 import {
   REALM_TARGETS,
   TailoredGiftKey,
@@ -30,7 +30,6 @@ import { RosterGrid, type RosterView } from "./companions/RosterGrid";
 
 const ROSTER_VIEW_KEY = "dao:roster-view";
 const ROSTER_VIEW_LABEL: Record<RosterView, string> = { list: "List", grid2: "Portraits · 2 a row", grid3: "Portraits · 3 a row", grid4: "Portraits · 4 a row" };
-const ROSTER_VIEW_NEXT: Record<RosterView, RosterView> = { list: "grid2", grid2: "grid3", grid3: "grid4", grid4: "list" };
 import { CompanionPage, type CompanionPageTab } from "./companions/CompanionPage";
 import { GateMeetingModal } from "./companions/GateMeetingModal";
 import { getArrivalScene } from "../data/guidedDialogue";
@@ -401,11 +400,13 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
     return { arrived: arrived || c.recruited || Boolean(c.staysInDomain), hasQuest, milestoneReady, canTalk };
   };
 
-  const filterOptions: { id: RosterFilter; label: string; count: number }[] = [
+  const allFilterOptions: { id: RosterFilter; label: string; count: number }[] = [
     { id: "active", label: "My Sect", count: activeCompanions.length },
     { id: "upcoming", label: "Yet to meet", count: upcomingCompanions.length },
     { id: "domains", label: "Sovereigns", count: domainCompanions.length },
   ];
+  // Empty chips hide (the one you're on stays).
+  const filterOptions = allFilterOptions.filter((o) => o.count > 0 || o.id === filter);
   const refined = realmFilter !== "all" || genderFilter !== "all";
   const resetRefine = () => {
     setRealmFilter("all");
@@ -447,32 +448,26 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
           <button
             type="button"
             onClick={onOpenVentures}
-            aria-label="Ventures"
-            title="Ventures"
-            className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-full text-gold"
+            className="pressable inline-flex min-h-[44px] shrink-0 items-center px-0.5 text-[12.5px] font-semibold"
           >
-            <Landmark className="h-[18px] w-[18px]" />
+            <span className="inline-flex h-8 items-center gap-1.5 rounded-full border border-gold/45 bg-gold/10 px-3 text-gold">
+              <Landmark className="h-3.5 w-3.5" aria-hidden="true" />
+              Ventures
+            </span>
           </button>
         )}
-        <button
-          type="button"
-          onClick={() => setRosterView(ROSTER_VIEW_NEXT[rosterView])}
-          aria-label={`Roster view: ${ROSTER_VIEW_LABEL[rosterView]}. Tap for ${ROSTER_VIEW_LABEL[ROSTER_VIEW_NEXT[rosterView]]}`}
-          className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-full text-ink-2"
-        >
-          {rosterView === "list" ? <List className="h-[18px] w-[18px]" /> : rosterView === "grid2" ? <Grid2x2 className="h-[18px] w-[18px]" /> : rosterView === "grid3" ? <Grid3x3 className="h-[18px] w-[18px]" /> : <LayoutGrid className="h-[18px] w-[18px]" />}
-        </button>
+        {/* View (list or portraits) lives in the Refine sheet, so the chips never clip (audit). */}
         <button
           type="button"
           onClick={() => setShowFilters(true)}
           aria-label="Refine roster"
           className={cx(
-            "pressable relative grid h-11 w-11 shrink-0 place-items-center rounded-full",
+            "pressable relative grid h-11 w-10 shrink-0 place-items-center rounded-full",
             refined ? "text-vermilion" : "text-ink-2"
           )}
         >
           <SlidersHorizontal className="h-[18px] w-[18px]" />
-          {refined && <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-vermilion" aria-hidden="true" />}
+          {refined && <span className="absolute right-1.5 top-2 h-2 w-2 rounded-full bg-vermilion" aria-hidden="true" />}
         </button>
       </div>
 

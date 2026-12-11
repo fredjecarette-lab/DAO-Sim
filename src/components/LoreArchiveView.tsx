@@ -16,7 +16,6 @@ import {
   InkIcon,
   Panel,
   ProgressBar,
-  RibbonTabs,
   ScrollHeader,
   Seal,
   Sheet,
@@ -106,6 +105,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
   const [subFilter, setSubFilter] = useState<string>("ALL");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [selectedEntryId, setSelectedEntryId] = useState<string | null>(null);
+  const [catPick, setCatPick] = useState(false);
   const [lightbox, setLightbox] = useState<{ plates: LightboxPlate[]; index: number } | null>(null);
 
   useEffect(() => {
@@ -310,6 +310,13 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
     );
 
   const catIndex = Math.max(0, categoryList.findIndex((c) => c.id === activeCategory));
+  const pickCategory = (id: LoreCategoryId) => {
+    setActiveCategory(id);
+    setSubFilter("ALL");
+    setSearchQuery("");
+    setSelectedEntryId(null);
+    setCatPick(false);
+  };
 
   return (
     // data-no-art-seen: browsing the archive never counts as having seen a picture (game/artSeen.ts).
@@ -317,7 +324,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
       {!hideHeader && (
         <Panel>
           <ScrollHeader
-            title="Archive Pavilion"
+            title="Compendium"
             meta={`${compendiumCount(game.discoveredIds)}/${TOTAL_COMPENDIUM_TARGETS}`}
             right={
               <span className="text-[11.5px] font-semibold text-jade">
@@ -337,21 +344,6 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
             )}
           </div>
         </Panel>
-      )}
-
-      {categoryList.length > 1 && (
-        <RibbonTabs<LoreCategoryId>
-          label="Archive categories"
-          value={activeCategory}
-          onChange={(id) => {
-            setActiveCategory(id);
-            setSubFilter("ALL");
-            setSearchQuery("");
-            setSelectedEntryId(null);
-          }}
-          tabs={categoryList.map((c) => ({ id: c.id, label: c.shortLabel }))}
-          className="mb-0"
-        />
       )}
 
       <FadeSwitch switchKey={activeCategory} index={catIndex} className="space-y-4">
@@ -374,16 +366,37 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
           </div>
           <div className="px-3.5 pb-3 pt-1">
             <About>{categoryMeta.loreIntro}</About>
-            {subCategories.length > 2 && (
-              <FilterChips
-                label="Filter records"
-                value={subFilter}
-                onChange={(v) => {
-                  setSubFilter(v);
-                  setSelectedEntryId(null);
-                }}
-                options={subCategories.map((sub) => ({ id: sub, label: sub === "ALL" ? "All" : sub }))}
-              />
+            {/* The category is a picker chip at the head of the filter row, so the Archive has two rows of tabs at
+                most (audit: four rows). */}
+            {(categoryList.length > 1 || subCategories.length > 2) && (
+              <div className="mb-2 flex items-center gap-1">
+                {categoryList.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => setCatPick(true)}
+                    aria-label={`Archive category: ${categoryMeta.shortLabel}`}
+                    className="pressable inline-flex min-h-[44px] shrink-0 items-center px-0.5 text-[12.5px] font-semibold"
+                  >
+                    <span className="inline-flex h-8 items-center gap-1 rounded-full border border-gold/50 bg-gold/10 px-3 text-ink">
+                      {categoryMeta.shortLabel}
+                      <span aria-hidden="true" className="text-[11px] text-ink-3">▾</span>
+                    </span>
+                  </button>
+                )}
+                {subCategories.length > 2 && (
+                  <div className="min-w-0 flex-1 [&>div]:mb-0">
+                    <FilterChips
+                      label="Filter records"
+                      value={subFilter}
+                      onChange={(v) => {
+                        setSubFilter(v);
+                        setSelectedEntryId(null);
+                      }}
+                      options={subCategories.map((sub) => ({ id: sub, label: sub === "ALL" ? "All" : sub }))}
+                    />
+                  </div>
+                )}
+              </div>
             )}
             <label className="relative block">
               <span className="sr-only">Search the archive</span>
@@ -499,6 +512,27 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
           </Panel>
         )}
       </FadeSwitch>
+
+      <Sheet open={catPick} onClose={() => setCatPick(false)} title="Records">
+        <ul className="divide-y divide-[color:var(--hairline)]">
+          {categoryList.map((c) => (
+            <li key={c.id}>
+              <button
+                type="button"
+                aria-pressed={c.id === activeCategory}
+                onClick={() => pickCategory(c.id)}
+                className="pressable flex min-h-[52px] w-full items-center gap-3 py-2 text-left"
+              >
+                <span className="min-w-0 flex-1">
+                  <span className={cx("block text-[13.5px] font-semibold", c.id === activeCategory ? "text-gold" : "text-ink")}>{c.label}</span>
+                  <span className="block truncate text-[11.5px] text-ink-3">{c.subtitle}</span>
+                </span>
+                {c.id === activeCategory && <span className="shrink-0 text-[13px] font-bold text-gold">✓</span>}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </Sheet>
 
       {/* Record detail */}
       <Sheet

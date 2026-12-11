@@ -4,8 +4,6 @@ import { Segmented } from "../ui/Segmented";
 import { About } from "../world/parts";
 import { fameStanding } from "../../data/fameRanks";
 import React, { useState } from "react";
-import { TOOL_KIND, getTool, type ToolSkill } from "../../data/skills/tools";
-import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import type { AlignmentInfo, EquipPos, EquipSlot, GameState } from "../../types/game";
 import type { CombatStyle } from "../../types/martial";
 import { calculateEconomyRates } from "../../data/gameData";
@@ -19,7 +17,6 @@ import { ArmsLadderRow } from "../forge/ArmsLadder";
 import { Button, EmptyState, InkIcon, ItemIcon, Panel, ProgressBar, ScrollHeader, Stagger, StatTile, TickNumber, cx } from "../ui";
 import { gearStatLine, rarityColor, wornByMap } from "./gear";
 import { AboutScriptLink } from "../story/AboutScriptLink";
-import { useSleek } from "../../utils/uiStyle";
 
 export interface HeroStats {
   power: number;
@@ -45,7 +42,7 @@ interface HeroTabProps {
   /** Switch fighting style (each style keeps its own loadout). */
   onSetStyle?: (style: CombatStyle) => void;
   onAutoEquip?: () => void;
-  /** Open a skill's page (Tools row). */
+  /** Open a skill's page (was the Tools row; tools now live in each skill's record). */
   onOpenSkill?: (skill: string) => void;
 }
 
@@ -80,9 +77,7 @@ export const HeroTab: React.FC<HeroTabProps> = ({
   onGoForge,
   onSetStyle,
   onAutoEquip,
-  onOpenSkill,
 }) => {
-  const sleek = useSleek();
   // The slot whose pull-down picker is open; `sheetSlot` keeps its contents while the sheet slides shut.
   const [openSlot, setOpenSlot] = useState<EquipPos | null>(null);
   const [sheetSlot, setSheetSlot] = useState<EquipPos | null>(null);
@@ -264,47 +259,12 @@ export const HeroTab: React.FC<HeroTabProps> = ({
         </div>
       </Panel>
 
+      {/* Tools live in each gathering skill's record (Life) and the Bag; the heart's path and fame share one panel,
+          each count once with its next standing beside it (audit: Hero was overloaded, Renown/Dread shown twice). */}
       <Panel>
-        <ScrollHeader title="Tools" meta={sleek ? undefined : "Gathering & farming"} />
-        <div className="grid grid-cols-2 gap-2">
-          {(Object.keys(TOOL_KIND) as ToolSkill[]).map((sk) => {
-            const tool = getTool(game.lifeSkills?.equippedTools?.[sk]);
-            return (
-              <button
-                key={sk}
-                type="button"
-                onClick={() => onOpenSkill?.(sk)}
-                className="pressable flex min-h-[68px] items-center gap-2.5 rounded-md border border-ink/12 bg-paper-4/80 px-2.5 py-2 text-left"
-              >
-                {/* The tool's own picture (playtest: only its name showed); an empty slot keeps its kind's glyph. */}
-                {tool ? (
-                  <ItemIcon kind="tool" itemKey={tool.id} size={44} className="shrink-0" bare />
-                ) : (
-                  <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-dashed border-ink-2/35 font-heading text-[18px] text-ink-3">
-                    {TOOL_KIND[sk].glyph}
-                  </span>
-                )}
-                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                  <span className="w-full truncate text-[11.5px] font-semibold text-ink-3">{SKILL_DEFS[sk].name}</span>
-                  {/* Two lines, never cut: “Copper Pick…” hid which tool it was. */}
-                  <span className={cx("line-clamp-2 w-full text-[13px] font-bold leading-tight", tool ? "text-ink" : "text-ink-3")}>
-                    {tool ? tool.name : "No tool"}
-                  </span>
-                  {tool && (
-                    <span className="text-[11px] text-jade">
-                      +{Math.round((sk === "farming" ? tool.speed * 0.6 : tool.speed) * 100)}% {sk === "farming" ? "growth" : "speed"}
-                    </span>
-                  )}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </Panel>
-
-      <Panel>
-        <ScrollHeader title="Path of the Heart" right={<AboutScriptLink />} />
-        <p className="-mt-1 mb-2.5 text-[12.5px] font-semibold text-ink-2">{alignment.label}</p>
+        <ScrollHeader title="Standing" right={<AboutScriptLink />} />
+        <p className="-mt-1 font-heading text-[16px] font-bold leading-snug text-ink">{publicTitle}</p>
+        <p className="mb-2.5 text-[12.5px] font-semibold text-ink-2">{alignment.label}</p>
         <div className="grid grid-cols-2 gap-3">
           <div>
             <div className="mb-1 flex justify-between text-[12px]">
@@ -321,33 +281,21 @@ export const HeroTab: React.FC<HeroTabProps> = ({
             <ProgressBar tone="vermilion" size="sm" value={game.demon / maxMorality} label="Heavenly Demon standing" />
           </div>
         </div>
-      </Panel>
-
-      <Panel>
-        <ScrollHeader title="Fame & Renown" />
-        <p className="-mt-1 mb-2.5 font-heading text-[16px] font-bold text-ink">{publicTitle}</p>
-        <div className="grid grid-cols-3 gap-2">
-          <StatTile label="Renown" value={game.fame.renown} tone="jade" />
-          <StatTile label="Dread" value={game.fame.dread} tone="vermilion" />
-          <StatTile label="Influence" value={game.fame.influence} tone="gold" />
-        </div>
         {(() => {
           const st = fameStanding(game.fame);
-          const row = (label: string, cur: typeof st.renown, next: typeof st.nextRenown) => (
-            <li className="flex items-baseline justify-between gap-2 py-1">
-              <span className="min-w-0 text-[12.5px] text-ink-2">
-                <b className="text-ink">{cur ? cur.title : sleek ? label.split(" · ")[0] : label}</b>
-                {cur && !sleek ? <span className="text-ink-3"> · {cur.text}</span> : null}
-              </span>
-              <span className="shrink-0 text-[11.5px] tabular-nums text-ink-3">{/* The count itself is in the tile above: here only the next standing. */}
-                {next ? `Next at ${next.at}` : "highest"}</span>
-            </li>
+          // The count, then the next standing's mark after it ("150/200"); the standing held below.
+          const val = (v: number, next: typeof st.nextRenown) => (
+            <>
+              {v}
+              {next && <span className="text-[11px] font-semibold text-ink-3">/{next.at}</span>}
+            </>
           );
           return (
-            <ul className="mt-2 divide-y divide-[color:var(--hairline)]">
-              {row("Renown · no standing yet", st.renown, st.nextRenown)}
-              {row("Dread · no standing yet", st.dread, st.nextDread)}
-            </ul>
+            <div className="mt-3 grid grid-cols-3 gap-2">
+              <StatTile label="Renown" value={val(game.fame.renown, st.nextRenown)} sub={st.renown?.title ?? (st.nextRenown ? undefined : "highest")} tone="jade" />
+              <StatTile label="Dread" value={val(game.fame.dread, st.nextDread)} sub={st.dread?.title ?? (st.nextDread ? undefined : "highest")} tone="vermilion" />
+              <StatTile label="Influence" value={game.fame.influence} tone="gold" />
+            </div>
           );
         })()}
         <About label="How it works" className="-mb-1">

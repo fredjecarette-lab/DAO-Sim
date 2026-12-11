@@ -138,15 +138,17 @@ export const CommissionsPanel: React.FC<{
   const nav = useGameNav();
   const sleek = useSleek();
   // Folds away under its header, remembered (owner, Dec 2026); the header still says how many wait and are ready.
+  // Folded while nothing is ready (audit), open when one is, unless you folded it yourself.
+  const ready = commissions.filter((c) => c.canComplete).length;
   const [open, setOpen] = useState(() => {
     try {
-      return localStorage.getItem("dao:commissions-open") !== "0";
+      const v = localStorage.getItem("dao:commissions-open");
+      return v === "1" || (v !== "0" && ready > 0);
     } catch {
-      return true;
+      return ready > 0;
     }
   });
   if (commissions.length === 0) return null;
-  const ready = commissions.filter((c) => c.canComplete).length;
   const toggle = () => {
     setOpen((o) => {
       try {

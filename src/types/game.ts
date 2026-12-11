@@ -1135,7 +1135,20 @@ export type StoryObjectiveType =
   /** Affection with one companion (targetId = companion id). */
   | "bond"
   /** A story flag is set (targetId = flag); target 1. */
-  | "flag";
+  | "flag"
+  /** Combat Level (World › Hunt). */
+  | "combat_level"
+  /** Bond scenes shared, all companions together (targetId = one companion's only). */
+  | "bond_scenes";
+
+/** One condition of a story scene. `more`: it also asks this much progress made since the scene began
+ *  (the target becomes the larger of the two), so a goal already passed still asks something when it is reached. */
+export interface StoryCondition {
+  objectiveType: StoryObjectiveType;
+  target: number;
+  targetId?: string;
+  more?: number;
+}
 
 export interface MainStoryChoice {
   label: string;
@@ -1165,8 +1178,10 @@ export interface MainStoryBeatDef {
   rewardScrolls?: Partial<Record<ScrollKey, number>>;
   rewardPills?: Partial<Record<PillKey, number>>;
   choices?: MainStoryChoice[];
+  /** Progress asked since the scene began, on top of the target (StoryCondition.more). */
+  more?: number;
   /** Extra conditions that must also be met (shown as part of the objective label). */
-  also?: { objectiveType: StoryObjectiveType; target: number; targetId?: string }[];
+  also?: StoryCondition[];
 }
 
 export interface MainStoryChapterDef {
@@ -1322,6 +1337,9 @@ export interface GameState {
   /** Endings reached in any life (each pays its Dao Marks once; game/daoMarks.ts). */
   endingsSeen?: string[];
   fateCharge?: { have: number; at: number };
+  /** Where each of the current story scene's goals stood when the scene began (data/storyQuests.ts syncStoryBase):
+   *  `key` names the scene (beat id # life), `at` holds the values by condition. Optional: older saves have none. */
+  storyBase?: { key: string; at: Record<string, number> };
   /** Sect day each conquered realm was last patrolled (a return campaign: once a day, stones only). */
   patrolDays?: Record<string, number>;
   /** Hall appointments already rewarded, as "hallId:companionId" (the bond reward is paid once per pair). */

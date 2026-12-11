@@ -5,7 +5,7 @@ import { chapterRecall } from "../../data/mainStory";
 import { personalize } from "../../game/playerName";
 import { sceneText } from "../ui/SceneText";
 import { Button, ProgressBar, Seal } from "../ui";
-import { extraConditions, recruitHint, rewardLine, roman, sceneCompanions, type CurrentStory } from "./storyShared";
+import { objectiveText, recruitHint, rewardLine, roman, sceneCompanions, sceneConditions, type CurrentStory } from "./storyShared";
 import { SceneCast } from "./SceneCast";
 
 /**
@@ -21,7 +21,9 @@ export const StoryScene: React.FC<{
   onGreetAtGate?: () => void;
 }> = ({ game, playerPower, story, onClaim, onGreetAtGate }) => {
   const { chapter, beat, progress } = story;
-  const extras = extraConditions(beat, game, playerPower);
+  // With more than one condition, each gets its own line; the bar and the count follow the first one still open.
+  const conds = sceneConditions(beat, game, playerPower);
+  const extras = conds.length > 1 ? conds : [];
   const wait = progress.met ? null : recruitHint(beat, game, playerPower);
   const echo =
     (game.samsaraCount ?? 0) > 0 &&
@@ -72,7 +74,7 @@ export const StoryScene: React.FC<{
 
       <div className="mt-4 rounded-lg border border-[color:var(--thread)] bg-paper-4 px-3 py-2.5">
         <div className="mb-1.5 flex items-baseline justify-between gap-2 text-[12.5px] font-semibold text-ink">
-          <span className="min-w-0">{beat.objectiveLabel}</span>
+          <span className="min-w-0">{objectiveText(beat, progress, game)}</span>
           <span className="shrink-0 tabular-nums">
             {Math.min(progress.current, progress.target)}/{progress.target}
           </span>
@@ -105,7 +107,7 @@ export const StoryScene: React.FC<{
           ) : (
             <p className="mt-1.5 text-[11.5px] italic text-ink-3">{wait.text}</p>
           ))}
-        <p className="mt-2 text-[11.5px] font-semibold text-jade">Reward: {rewardLine(beat)}</p>
+        <p className="mt-2 text-[11.5px] font-semibold text-jade">Reward: {rewardLine(beat, game)}</p>
       </div>
 
       {progress.met &&

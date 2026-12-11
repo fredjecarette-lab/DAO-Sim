@@ -85,7 +85,8 @@ export const WorkmateButton: React.FC<{ game: GameState; skill: IdleSkillId; onP
           <span className="grid h-[40px] w-[40px] place-items-center rounded-full border border-dashed border-ink/30 text-[18px] text-ink-3">+</span>
         )}
         <span className={cx("max-w-[52px] truncate text-[9.5px] font-bold uppercase tracking-[0.06em]", loves ? "text-gold" : "text-ink-3")}>
-          {mate ? mate.name.split(" ").slice(-1)[0] : "Beside"}
+          {/* Always "Beside": the face says who; the hall header's "Master" is the other post (audit). */}
+          Beside
         </span>
       </button>
       <Sheet

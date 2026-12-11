@@ -1,6 +1,8 @@
 import { PetitionsPanel } from "./Petitions";
 import React from "react";
 import { todayKey } from "../../game/engine";
+import { mandateStones } from "../../game/mandateReward";
+import { formatNum } from "../../utils/formatNum";
 import type { DailyQuest, GameState } from "../../types/game";
 import { Button, Panel, ProgressBar, ScrollHeader, Seal, Stagger } from "../ui";
 
@@ -12,8 +14,9 @@ interface MandatesTabProps {
   onGrantPetition?: (id: string) => void;
 }
 
-const Row: React.FC<{ q: DailyQuest; onClaim: () => void; className?: string; style?: React.CSSProperties }> = ({
+const Row: React.FC<{ q: DailyQuest; stones: number; onClaim: () => void; className?: string; style?: React.CSSProperties }> = ({
   q,
+  stones,
   onClaim,
   className = "",
   style,
@@ -26,7 +29,7 @@ const Row: React.FC<{ q: DailyQuest; onClaim: () => void; className?: string; st
         <div className="text-[13.5px] font-semibold leading-snug text-ink">{q.title}</div>
         <div className="text-[11.5px] leading-snug text-ink-3">{q.desc}</div>
         <div className="mt-1 text-[11px] font-semibold tabular-nums text-jade">
-          +{q.rewardStones} stones · +{q.rewardQiPct}% Qi · +{q.rewardFame} fame
+          +{formatNum(stones)} stones · +{q.rewardQiPct}% Qi · +{q.rewardFame} fame
         </div>
         {!q.claimed && !ready && (
           <ProgressBar className="mt-1.5" size="sm" value={q.progress / Math.max(1, q.target)} label={q.title} />
@@ -57,7 +60,7 @@ export const MandatesTab: React.FC<MandatesTabProps> = ({ game, onClaimQuest, on
       <ScrollHeader title="Today's Mandates" meta={`${game.dailyQuests.filter((q) => q.claimed).length}/${game.dailyQuests.length}`} />
       <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
         {game.dailyQuests.map((q) => (
-          <Row key={q.id} q={q} onClaim={() => onClaimQuest(q.id)} />
+          <Row key={q.id} q={q} stones={mandateStones(game, q)} onClaim={() => onClaimQuest(q.id)} />
         ))}
       </Stagger>
       {allClaimed && (

@@ -12,7 +12,7 @@ import {
 import { MAIN_STORY_CHAPTERS, evaluateStoryObjective, getActiveBondCommissions } from "../../data/storyQuests";
 import { taleRestLabel, taleRestLine } from "../../game/taleRest";
 import { daoAffordableCount } from "../../data/skillsAndQuests";
-import { breakthroughStage } from "../../data/breakthrough";
+import { breakthroughReadiness, BREAKTHROUGH_PLACE } from "../../data/breakthrough";
 import { readyBountyCount } from "../../game/bounties";
 import { expeditionDef } from "../../game/expeditions";
 import type { GameState, JumpTarget } from "../../types/game";
@@ -20,6 +20,14 @@ import { ENDING_FLAGS } from "../../game/consequences";
 import { canPay, getBuildingUpgradeCost } from "../../data/sectBuildings";
 import { getJob } from "../../data/timedActions";
 import { plotOpen } from "../../data/garden";
+import { ZONES } from "../../data/martial/zones";
+import { monsterLevel } from "../../data/martial/tuning";
+import { combatLevel, findMonster, getMartial, huntXpFade, isGuardianUnlocked, monsterUnlocked, zoneLockReason, zoneUnlocked } from "../../game/martialEngine";
+import { evaluateCampaignPrep } from "../../data/worldData";
+import { tierForLevel } from "../../game/combatMath";
+import { canSponsor, nextPatronageCost, patronageTier, troubleBlocks, ventureFor } from "../../game/patronage";
+import { eligibleBrides, getHousehold } from "../../game/household";
+import { conditionName, objectiveText } from "../story/storyShared";
 
 export type NextStepAction =
   | { kind: "jump"; tab: JumpTarget; sub?: string }
@@ -27,7 +35,8 @@ export type NextStepAction =
   | { kind: "breakthrough" }
   | { kind: "settings" }
   | { kind: "epilogue" }
-  | { kind: "story" };
+  | { kind: "story" }
+  | { kind: "ventures" };
 
 export interface NextStep {
   id: string;
@@ -79,20 +88,105 @@ export function journalTabFor(counts: ReturnType<typeof getJournalCounts>): "man
   return "path";
 }
 
-/** Where a story goal is worked on. */
-function storyRoute(type: string): NextStepAction {
+/** Where a story goal is worked on (the slip routes by the first condition still open). */
+export function storyRoute(type: string): NextStepAction {
   const to = (tab: JumpTarget, sub: string): NextStepAction => ({ kind: "jump", tab, sub });
-  if (type === "realm" || type === "layer" || type === "meditates") return to("cultivate", "abode");
+  if (type === "realm" || type === "layer" || type === "meditates" || type === "heart_demons") return to("cultivate", "abode");
   if (type === "acupoints") return to("cultivate", "meridians");
   if (type === "building") return to("sect", "city");
   if (type === "recruited") return to("sect", "gate");
   if (type === "conquered" || type === "power") return to("expeditions", "raids");
   if (type === "groves") return to("expeditions", "groves");
+  if (type === "combat_level") return to("expeditions", "groves");
   if (type === "brewed") return to("sect", "alchemy");
   if (type === "forged") return to("sect", "forge");
+  if (type === "scribed") return to("sect", "scrolls");
   if (type === "harvested") return to("sect", "farm");
-  if (type === "life_total") return to("character", "life");
+  if (type === "life_total" || type === "gather_level") return to("character", "life");
+  if (type === "bond" || type === "affection" || type === "bond_scenes" || type === "chats") return to("companions", "active");
   return to("journal", "path");
+}
+
+/** The hunting ground you are working: the hunt running now, else the last creature felled. */
+function currentGround(game: GameState): number | null {
+  const task = game.activeTask as { kind?: string; zoneId?: string } | null;
+  if (task?.kind === "hunt" && task.zoneId) {
+    const zi = ZONES.findIndex((z) => z.id === task.zoneId);
+    if (zi >= 0) return zi;
+  }
+  const last = getMartial(game).recent?.[0]?.monsterId;
+  const hit = last ? findMonster(last) : null;
+  return hit ? hit.zi : null;
+}
+
+/** Below this share of a creature's XP, a ground is outgrown (martialEngine.huntXpFade). */
+const OUTGROWN_XP = 0.5;
+
+/**
+ * The hunting nudge, or null: a guardian or elite ready and never beaten on your ground, the ground outgrown (its
+ * strongest creature gives under half its XP) with the next one open, or the campaign ahead needing a higher Combat
+ * Level or gear of a later ground's tier.
+ */
+export function huntStep(game: GameState): NextStep | null {
+  const m = getMartial(game);
+  const cl = combatLevel(game);
+  const hunt: NextStepAction = { kind: "jump", tab: "expeditions", sub: "groves" };
+  const zi = currentGround(game);
+  if (zi !== null) {
+    const zone = ZONES[zi];
+    if (isGuardianUnlocked(game, zi) && !m.bossesDefeated.includes(zone.id))
+      return { id: "hunt_guardian", glyph: "王", tone: "vermilion", title: `${zone.boss.name} awaits`, sub: `Guardian of ${zone.name.replace(/^The /, "the ")} · Lv.${monsterLevel(zi, 10)}`, cta: "Hunt", action: hunt };
+    if (monsterUnlocked(game, zone, zone.elite) && !(m.kills[zone.elite.id] ?? 0))
+      return { id: "hunt_elite", glyph: "獸", tone: "gold", title: `${zone.elite.name} stirs`, sub: `Elite of ${zone.name.replace(/^The /, "the ")} · Lv.${monsterLevel(zi, 9)}`, cta: "Hunt", action: hunt };
+    const next = ZONES[zi + 1];
+    if (next && huntXpFade(cl, monsterLevel(zi, 8)) < OUTGROWN_XP) {
+      const open = zoneUnlocked(game, zi + 1);
+      const lock = open ? null : zoneLockReason(game, zi + 1);
+      return {
+        id: "hunt_outgrown",
+        glyph: "獵",
+        tone: "jade",
+        title: `${zone.name} is outgrown`,
+        sub: open ? `${next.name} is open · Combat Lv.${cl}` : lock ?? `Combat Lv.${cl}`,
+        cta: "Go",
+        action: hunt,
+      };
+    }
+  }
+  // This chapter's campaign, while it is not yet resolved: its Combat Level and its gear tier.
+  const target = REALM_TARGETS.filter((t) => !game.realmStatus?.[t.id] && !game.conqueredRealms.includes(t.id) && (t.minChapter ?? 1) <= game.storyChapterIndex + 1).sort(
+    (a, b) => (a.minChapter ?? 1) - (b.minChapter ?? 1)
+  )[0];
+  if (target) {
+    const level = target.recommendedLevel ?? target.recommendedPower;
+    if (cl < level)
+      return { id: "hunt_campaign", glyph: "征", tone: "ink", title: `Train for ${target.name}`, sub: `Combat Lv.${cl}/${level} · World › Hunt`, cta: "Hunt", action: hunt };
+    const prep = evaluateCampaignPrep(game, target, cl);
+    const ground = ZONES[Math.min(ZONES.length - 1, tierForLevel(level) - 1)];
+    if (!prep.gearOk && ground && ZONES.indexOf(ground) > (zi ?? -1))
+      return {
+        id: "hunt_gear",
+        glyph: "甲",
+        tone: "ink",
+        title: `Gear for ${target.name}`,
+        sub: `${prep.gearPieces}/${prep.needPieces} pieces of Tier ${prep.gearTier} · ${ground.name}`,
+        cta: "Hunt",
+        action: hunt,
+      };
+  }
+  return null;
+}
+
+/** The cheapest venture tier you could fund now, or null. */
+export function fundableVenture(game: GameState): { id: string; name: string; tier: number; cost: number } | null {
+  let best: { id: string; name: string; tier: number; cost: number } | null = null;
+  for (const c of game.companions) {
+    if (!ventureFor(c.id) || !canSponsor(c) || troubleBlocks(game, c.id)) continue;
+    const cost = nextPatronageCost(game, c.id);
+    if (cost === null || cost > game.stones || (best && best.cost <= cost)) continue;
+    best = { id: c.id, name: c.name, tier: patronageTier(game, c.id) + 1, cost };
+  }
+  return best;
 }
 
 /** Why a hall can't start its next level now, or null when it can. */
@@ -110,7 +204,7 @@ export function buildBlocker(game: GameState, id: string): "max" | "busy" | "cos
 /** All current suggestions in priority order (first = most important). */
 export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
   const realm = REALMS[game.realmIndex] ?? REALMS[0];
-  const breakStage = breakthroughStage(game);
+  const breakStage = breakthroughReadiness(game);
   const { beat, status } = storyState(game);
   const out: NextStep[] = [];
 
@@ -161,14 +255,17 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       action: { kind: "breakthrough" },
     });
   } else if (breakStage.stage === "prepare") {
+    // To the hall that makes the first thing still missing (the Abode only shows the list).
+    const first = breakStage.firstMissing;
+    const place = first ? BREAKTHROUGH_PLACE[first.source] : null;
     out.push({
       id: "breakthrough",
       glyph: "備",
       tone: "ink",
       title: "Prepare for breakthrough",
       sub: `Missing: ${breakStage.missing.join(", ")}`,
-      cta: "Cultivate",
-      action: { kind: "jump", tab: "cultivate", sub: "abode" },
+      cta: place ? place.cta : "Cultivate",
+      action: place ? { kind: "jump", tab: "sect", sub: place.sub } : { kind: "jump", tab: "cultivate", sub: "abode" },
     });
   }
   // Phase 8: one-time spirit root awakening.
@@ -253,6 +350,31 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       });
     }
   }
+  // A wedding to ask for (her fifth bond scene shared, no Principal Consort yet), or one ready to be held.
+  const household = getHousehold(game);
+  const bride = !household.principalId && !household.wedding ? eligibleBrides(game)[0] : undefined;
+  if (bride) {
+    out.push({
+      id: "wedding",
+      glyph: "囍",
+      tone: "vermilion",
+      title: `Ask ${bride.name} to wed`,
+      sub: "Principal Consort · Household",
+      cta: "Go",
+      action: { kind: "jump", tab: "companions", sub: "active" },
+    });
+  } else if (household.wedding?.step === "prepared" && (household.wedding.readyAt ?? 0) <= now) {
+    const her = game.companions.find((c) => c.id === household.wedding?.brideId);
+    out.push({
+      id: "wedding",
+      glyph: "囍",
+      tone: "vermilion",
+      title: "The wedding is ready",
+      sub: her ? `${her.name} · Household` : "Household",
+      cta: "Go",
+      action: { kind: "jump", tab: "companions", sub: "active" },
+    });
+  }
   const herbs = game.plots.filter((p) => p.crop && now >= p.endTime).length;
   if (herbs > 0) {
     out.push({
@@ -320,15 +442,32 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
     });
   }
   if (beat && status && !status.met) {
+    // The first condition still open: its count, and where it is worked on (a scene of two goals showed the first
+    // one's “30/30” and sent you there while the other stood at 4/8).
+    const f = status.focus;
     out.push({
       id: "story",
       glyph: "道",
       tone: "ink",
-      title: beat.objectiveLabel,
-      sub: `${beat.title} · ${status.current}/${status.target}`,
+      title: objectiveText(beat, status, game),
+      sub: `${beat.title} · ${status.conditions.length > 1 ? `${conditionName(f, game)} ` : ""}${f.current.toLocaleString()}/${f.target.toLocaleString()}`,
       cta: "Go",
-      // Straight to where the goal is worked on (the Dao Path for the rest).
-      action: storyRoute(beat.objectiveType),
+      action: storyRoute(f.objectiveType),
+    });
+  }
+  const huntNudge = huntStep(game);
+  if (huntNudge) out.push(huntNudge);
+  // Stones enough for a venture's next tier (the court's big sink): to the ledger.
+  const venture = fundableVenture(game);
+  if (venture) {
+    out.push({
+      id: "venture",
+      glyph: "商",
+      tone: "gold",
+      title: `Fund ${venture.name}'s venture`,
+      sub: `Tier ${venture.tier} · ${venture.cost.toLocaleString()} Stones`,
+      cta: "Fund",
+      action: { kind: "ventures" },
     });
   }
   // A build only when it can really start: paid for in full, the builders free, and a Hall Master named

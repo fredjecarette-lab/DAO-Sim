@@ -105,8 +105,11 @@ const SkillGrid: React.FC<{ game: GameState; onOpenSkill: (s: IdleSkillId) => vo
 
   return (
     <div className="space-y-4">
-      <CollectionLogRow game={game} />
-      <TrailsRow game={game} />
+      {/* The Log and Trails side by side (the Hunt keeps only a link to each). */}
+      <div className={cx("grid gap-2", game.trails && "grid-cols-2")}>
+        <CollectionLogRow game={game} />
+        <TrailsRow game={game} />
+      </div>
       <Panel animate>
         <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1">

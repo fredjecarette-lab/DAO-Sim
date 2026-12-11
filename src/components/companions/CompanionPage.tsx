@@ -1,4 +1,5 @@
 import { gearFightStats } from "../../game/martialEngine";
+import { formatDuration } from "../../data/timedActions";
 import { levelForTier } from "../../game/combatMath";
 import { RARITY_STYLE } from "../../data/craftingData";
 import React, { useEffect, useRef, useState } from "react";
@@ -93,7 +94,7 @@ import {
   getMilestoneGaps,
   giftCount,
   herbReqsMet,
-  isMilestoneMet, TapClamp } from "./shared";
+  isMilestoneMet, TapClamp, BondIcon, bondTone } from "./shared";
 
 export type CompanionPageTab = "stats" | "gifts" | "quests" | "gear" | "history";
 
@@ -631,7 +632,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
               onClick={() => p.onReapDomainBenefit(c.homeRealmId)}
               icon={<Sparkles className="h-4 w-4" />}
             >
-              {cooldownSec > 0 ? `Domain tribute in ${cooldownSec}s` : `Reap ${c.domainBenefitLabel}`}
+              {cooldownSec > 0 ? `Tribute in ${formatDuration(cooldownSec * 1000)}` : `Reap ${c.domainBenefitLabel}`}
             </Button>
           )}
         </Panel>
@@ -1238,13 +1239,20 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
               {bestHall ? <span className="font-semibold text-[#8a6418]"> · {bestHall}</span> : null}
               {c.formalRank ? <span className="font-semibold text-jade"> · {c.formalRank}</span> : null}
             </p>
+            {!sleek && (
             <div className="mt-2 flex items-center gap-1.5">
-              <Heart className="h-3.5 w-3.5 shrink-0 fill-vermilion text-vermilion" aria-hidden="true" />
-              <ProgressBar value={court.hearts / 10} tone="vermilion" size="sm" label={`${court.hearts} of 10 hearts`} />
-              <span className="shrink-0 text-[11.5px] font-bold tabular-nums text-vermilion">{court.hearts}/10</span>
+              <BondIcon c={c} className={cx("h-3.5 w-3.5", c.gender === "male" ? "text-jade" : "text-vermilion")} />
+              <ProgressBar value={court.hearts / 10} tone={bondTone(c)} size="sm" label={`${court.hearts} of 10 hearts`} />
+              <span className={cx("shrink-0 text-[11.5px] font-bold tabular-nums", c.gender === "male" ? "text-jade" : "text-vermilion")}>{court.hearts}/10</span>
             </div>
+            )}
             {sleek ? (
-              <div className="mt-1.5 flex flex-wrap gap-1">
+              /* Sleek: hearts as one pill beside her stage; the Affection tile below holds the number (audit: shown twice). */
+              <div className="mt-2 flex flex-wrap gap-1">
+                <Tag tone={bondTone(c)}>
+                  <BondIcon c={c} className="h-3 w-3" />
+                  <span aria-label={`${court.hearts} of 10 hearts`}>{court.hearts}/10</span>
+                </Tag>
                 <Tag>{court.dispositionStage}</Tag>
                 {readiness.rawHearts > readiness.hearts && (
                   <Tag tone="gold">Tale {["I", "II", "III", "IV", "V"][Math.min(4, readiness.questStage)]}</Tag>
@@ -1305,7 +1313,9 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
         {!canTalk && <div className="h-0.5" />}
       </Panel>
 
-      {nextWithHer && (
+      {/* Only what acts at once or elsewhere (a bond scene, her court): steps of her tale sit on the Story tab, which
+          wears a dot when one is ready (audit: the card repeated the chapter). */}
+      {nextWithHer && nextWithHer.act !== toStory && (
         <Panel animate className={cx(!sleek && "border-l-4 border-gold")}>
           <div className="flex items-center gap-3">
             <div className="min-w-0 flex-1">
@@ -1414,7 +1424,6 @@ const MendBanner: React.FC<{ c: Companion; day: number; onMend: (optionIndex: nu
   const progress = Math.min(need, s.progress ?? 0);
   const ready = mendReady(c);
   const today = s.date === dateKey();
-  const her = c.gender === "male" ? "him" : "her";
   const checks = [
     { label: `Gifts today ${today ? s.giftsToday ?? 0 : 0}/${MEND_TUNING.giftsPerDay}`, done: today && (s.giftsToday ?? 0) >= MEND_TUNING.giftsPerDay },
     { label: "Talked today", done: today && Boolean(s.talkedToday) },
@@ -1422,48 +1431,45 @@ const MendBanner: React.FC<{ c: Companion; day: number; onMend: (optionIndex: nu
   ];
   return (
     <Panel className="border-l-4 border-vermilion">
-      <div className="flex items-start gap-2.5">
+      {/* A fact line, a bar and today's three ways; what hurt her folds to one line (tap to read it). */}
+      <div className="flex items-center gap-2.5">
         <Seal glyph="隙" tone="vermilion" size={30} />
         <div className="min-w-0 flex-1">
-          <div className="text-[13px] font-bold text-vermilion">Strained</div>
-          <Prose text={s.line} className="mt-0.5" />
-        </div>
-      </div>
-      <div className="mt-2.5">
-        <div className="mb-1 flex justify-between text-[11.5px] text-ink-3">
-          <span>{ready ? `${c.name} is ready to talk it through` : `Winning ${her} back`}</span>
-          <span className="tabular-nums">
-            {progress}/{need}
-          </span>
-        </div>
-        <ProgressBar value={progress / need} tone={ready ? "jade" : "vermilion"} size="sm" label="Mending" />
-      </div>
-      {!ready && (
-        <>
-          <p className="mt-2 text-[11.5px] leading-snug text-ink-3">
-            New talks wait until mended · a loved gift counts more · gatherings at the Pavilion
-          </p>
-          <div className="mt-1.5 flex flex-wrap gap-1.5">
-            {checks.map((ch) => (
-              <ReqChip key={ch.label} label={ch.label} met={ch.done} />
-            ))}
+          <div className="flex items-baseline justify-between gap-2 text-[13px] font-bold text-vermilion">
+            <span>{ready ? "Ready to mend" : "Strained"}</span>
+            <span className="text-[11.5px] font-semibold tabular-nums text-ink-3">
+              {progress}/{need}
+            </span>
           </div>
-        </>
+          <ProgressBar value={progress / need} tone={ready ? "jade" : "vermilion"} size="sm" label="Mending" className="mt-1" />
+        </div>
+      </div>
+      <TapClamp lines={1} className="mt-2 text-[12px] leading-snug text-ink-2">
+        {sceneText(s.line.replace(/\n+/g, " "), "text-ink-3")}
+      </TapClamp>
+      {!ready && (
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {checks.map((ch) => (
+            <ReqChip key={ch.label} label={ch.label} met={ch.done} />
+          ))}
+        </div>
       )}
-      <Button
-        variant={ready ? "primary" : "ghost"}
-        fx={ready ? "shimmer" : undefined}
-        size="sm"
-        block
-        className="mt-2.5"
-        disabled={!ready}
-        onClick={() => {
-          setReply(null);
-          setOpen(true);
-        }}
-      >
-        {ready ? "Make amends" : "Keep showing up for " + her}
-      </Button>
+      {/* Only once she's ready: a greyed "keep showing up" button said nothing the chips don't. */}
+      {ready && (
+        <Button
+          variant="primary"
+          fx="shimmer"
+          size="sm"
+          block
+          className="mt-2.5"
+          onClick={() => {
+            setReply(null);
+            setOpen(true);
+          }}
+        >
+          Make amends
+        </Button>
+      )}
       <Sheet open={open} onClose={close} title="Making amends">
         <div className="space-y-4">
           <Prose text={scene.opening} />

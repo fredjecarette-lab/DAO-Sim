@@ -47,6 +47,7 @@ import {
   ScrollHeader,
   ArtSeal,
   Seal,
+  Sheet,
   Stagger,
   cx,
 } from "./ui";
@@ -369,6 +370,9 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
     { id: "tools", label: "Tools" },
   ];
   const filterIndex = Math.max(0, filterOptions.findIndex((o) => o.id === slotFilter));
+  // The set line (Classic, a hunting ground's line, Tools) is one picker chip at the head of the kind row, so the
+  // blueprints have one filter row, not two (audit).
+  const [linePick, setLinePick] = useState(false);
   const lineZone = slotFilter.startsWith("line:") ? ZONES[Number(slotFilter.slice(5))] : null;
 
   // A second row narrows the list by kind (playtest: "only swords", "only pickaxes" instead of a long list),
@@ -524,13 +528,59 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
       <Panel>
         <ScrollHeader title="Blueprints" meta={status} right={<SkillLink skill="forging" xp={skillXp.forging ?? 0} />} />
         {toolbar}
-        <FilterChips label="Blueprints" value={slotFilter} onChange={setSlotFilter} options={filterOptions} />
+        <div className="mb-2 flex items-center gap-1">
+          <button
+            type="button"
+            onClick={() => setLinePick(true)}
+            aria-label={`Blueprint line: ${filterOptions[filterIndex]?.label}`}
+            className="pressable inline-flex min-h-[44px] shrink-0 items-center px-0.5 text-[12.5px] font-semibold"
+          >
+            <span className="inline-flex h-8 items-center gap-1 rounded-full border border-gold/50 bg-gold/10 px-3 text-ink">
+              {filterOptions[filterIndex]?.label}
+              <span aria-hidden="true" className="text-[11px] text-ink-3">▾</span>
+            </span>
+          </button>
+          <div className="min-w-0 flex-1 [&>div]:mb-0">
+            <FilterChips label="Kind" value={kind} onChange={setKind} options={kindOptions} />
+          </div>
+        </div>
         {lineZone && (
           <ClampText className="mb-1 text-[#593b8b]">
             {lineZone.gear?.setName ?? lineZone.name}: {lineZone.gear?.desc ?? "forged from this hunting ground's spoils."} Set bonus at 2 / 4 / 6 pieces.
           </ClampText>
         )}
-        <FilterChips className="mt-0.5" label="Kind" value={kind} onChange={setKind} options={kindOptions} />
+        <Sheet open={linePick} onClose={() => setLinePick(false)} title="Blueprints">
+          <ul className="divide-y divide-[color:var(--hairline)]">
+            {filterOptions.map((o) => {
+              const zi = o.id.startsWith("line:") ? Number(o.id.slice(5)) : null;
+              const sub =
+                zi !== null
+                  ? ZONES[zi]?.gear?.setName ?? ZONES[zi]?.name
+                  : o.id === "tools"
+                  ? "Gathering tools"
+                  : "The forge's own";
+              return (
+                <li key={o.id}>
+                  <button
+                    type="button"
+                    aria-pressed={o.id === slotFilter}
+                    onClick={() => {
+                      setSlotFilter(o.id);
+                      setLinePick(false);
+                    }}
+                    className="pressable flex min-h-[52px] w-full items-center gap-3 py-2 text-left"
+                  >
+                    <span className="min-w-0 flex-1">
+                      <span className={cx("block text-[13.5px] font-semibold", o.id === slotFilter ? "text-gold" : "text-ink")}>{o.label}</span>
+                      {sub && <span className="block truncate text-[11.5px] text-ink-3">{sub}</span>}
+                    </span>
+                    {o.id === slotFilter && <span className="shrink-0 text-[13px] font-bold text-gold">✓</span>}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </Sheet>
         <FadeSwitch switchKey={slotFilter} index={filterIndex}>
           {slotFilter === "tools" && (
             <ToolRecipeList
@@ -593,9 +643,15 @@ const BlueprintTeaser: React.FC<{ cityLocked: number; linesLocked: number; legen
   ].filter(Boolean) as { glyph: string; title: string; sub: string }[];
   if (rows.length === 0) return null;
   return (
-    <div className="mt-3 rounded-lg border border-dashed border-ink/20 bg-paper-3/50 px-3 py-2.5">
-      <p className="text-[11.5px] font-semibold text-ink-2">More blueprints await</p>
-      <ul className="mt-1.5 space-y-1.5">
+    // Folded to one line (audit: the forge page was a wall).
+    <details className="group mt-3 rounded-lg border border-dashed border-ink/20 bg-paper-3/50 px-3">
+      <summary className="pressable flex min-h-[40px] cursor-pointer list-none items-center justify-between text-[11.5px] font-semibold text-ink-2 [&::-webkit-details-marker]:hidden">
+        <span>
+          More blueprints <span className="tabular-nums text-ink-3">({cityLocked + linesLocked + legendaries})</span>
+        </span>
+        <span aria-hidden="true" className="text-ink-3 transition-transform duration-200 group-open:rotate-180">▾</span>
+      </summary>
+      <ul className="space-y-1.5 pb-2.5">
         {rows.map((r) => (
           <li key={r.title} className="flex items-center gap-2.5 opacity-80">
             <span
@@ -612,7 +668,7 @@ const BlueprintTeaser: React.FC<{ cityLocked: number; linesLocked: number; legen
           </li>
         ))}
       </ul>
-    </div>
+    </details>
   );
 };
 

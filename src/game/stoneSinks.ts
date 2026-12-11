@@ -44,12 +44,13 @@ export function stoneSinks(state: GameState, now = Date.now()): StoneSink[] {
   const here = state.companions.filter((c) => (c.recruited || c.staysInDomain) && VENTURES.some((v) => v.companionId === c.id));
   const open = here.filter((c) => canSponsor(c) && nextPatronageCost(state, c.id) !== null && !troubleBlocks(state, c.id));
   const ventureCosts = open.map((c) => nextPatronageCost(state, c.id)!);
-  const tiersLeft = VENTURES.reduce((n, v) => n + 3 - patronageTier(state, v.companionId), 0);
+  // Same counts as the ledger's header (funded tiers of all), so the two never disagree.
+  const tiersFunded = VENTURES.reduce((n, v) => n + patronageTier(state, v.companionId), 0);
   rows.push({
     id: "ventures",
     glyph: "業",
     title: "Ventures",
-    line: `${open.length} open · ${tiersLeft} tiers left${ventureCosts.length ? ` · from ${k(min(ventureCosts)!)}◆` : ""}`,
+    line: `${open.length} open · ${tiersFunded}/${VENTURES.length * 3} tiers${ventureCosts.length ? ` · from ${k(min(ventureCosts)!)}◆` : ""}`,
     ready: ventureCosts.filter((c) => c <= s).length,
     cheapest: min(ventureCosts),
     go: "ventures",
@@ -61,7 +62,7 @@ export function stoneSinks(state: GameState, now = Date.now()): StoneSink[] {
     id: "buildings",
     glyph: "殿",
     title: "Halls",
-    line: builds.length ? `${builds.length} to raise · from ${k(min(builds.map((c) => c.stones ?? 0))!)}◆ + materials` : "All at their peak",
+    line: builds.length ? `${builds.length} to upgrade · from ${k(min(builds.map((c) => c.stones ?? 0))!)}◆ + materials` : "All at their peak",
     ready: builds.filter((c) => canPay(state, c)).length,
     cheapest: min(builds.map((c) => c.stones ?? 0)),
     go: { tab: "sect", sub: "city" },

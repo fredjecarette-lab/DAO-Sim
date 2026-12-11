@@ -449,7 +449,7 @@ export const EPILOGUE_TEXT: EpilogueText = {
     huaqian_life_yin_dead:
       "Cardinal Yin died in a white-jade cell with a petal blade, quickly, which was more than he gave anyone. Hua Qian never cleaned that blade again. She hung it over the Shadow Hall door, and the Hall's new disciples learn on their first day whose it was.",
     huaqian_life_yin_spared:
-      "Cardinal Yin lived out his years in a white-jade cell, waiting for a blade that never came. Hua Qian never went back. She says not coming was the cruellest thing she ever did, and the only one she is proud of.",
+      "Hua Qian left Cardinal Yin in his white-jade cell without a cut, waiting for a blade that never came, and never went back to see what became of him. She says not coming was the cruellest thing she ever did, and the only one she is proud of.",
 
     xiewuyou_fire_refused:
       "The Azure Peak granary near Qingyun still stands. It is Cloudpeak's now, and every spring it sells rice to the three villages at cost, under a sign Xie Wuyou wrote himself: ‘Outbid.’",

@@ -178,6 +178,23 @@ const craftItems = (zi: number, craft: IdleSkillId) => {
 
 const pick = <T>(xs: T[]): T | undefined => xs[Math.floor(Math.random() * xs.length)];
 
+/** Levels above your own a skill riddle asks, by tier (it once asked Forging Lv.15 of a smith at 6: a trail stuck for days). */
+export const TRAIL_SKILL_GAIN: Record<TrailTier, number> = { bamboo: 2, jade: 3, gold: 4 };
+
+/** The level a skill riddle asks: a few above yours, never past the tier's mark (already there: met at once). */
+export function skillAskFor(state: GameState, tier: TrailTier, skill: IdleSkillId): number {
+  const cap = TRAIL_TIER[tier].skillLevel;
+  const cur = skillLevel(state, skill);
+  return cur >= cap ? cap : Math.min(cap, cur + TRAIL_SKILL_GAIN[tier]);
+}
+
+/** A skill for a riddle: one you train and have not yet taken past the tier's mark, else one you train, else any. */
+function skillToAsk(state: GameState, tier: TrailTier): IdleSkillId {
+  const trained = SKILLS_ASKED.filter((k) => skillLevel(state, k) >= 3);
+  const growing = trained.filter((k) => skillLevel(state, k) < TRAIL_TIER[tier].skillLevel);
+  return pick(growing) ?? pick(trained) ?? pick(SKILLS_ASKED) ?? "mining";
+}
+
 /** The hunting grounds and gathering regions open to you, within (or else nearest below) a tier. */
 function placesFor(state: GameState, tier: TrailTier, canHunt: (zi: number) => boolean): { hunt: number[]; gather: number[] } {
   const [lo, hi] = TRAIL_TIER[tier].zones;
@@ -213,7 +230,10 @@ export function makeSteps(state: GameState, tier: TrailTier, canHunt: (zi: numbe
     else if (kind === "item") {
       const zi = pick(places.gather.filter((z) => ITEMS_BY_ZONE[z]?.length))!;
       steps.push({ kind, key: pick(ITEMS_BY_ZONE[zi])! as ResourceKey, n: def.bring });
-    } else steps.push({ kind: "skill", skill: pick(SKILLS_ASKED) ?? "mining", n: def.skillLevel });
+    } else {
+      const skill = skillToAsk(state, tier);
+      steps.push({ kind: "skill", skill, n: skillAskFor(state, tier, skill) });
+    }
   }
   // A slip found at a craft asks for it once: something it brings in, or else the craft itself.
   if (craft) {
@@ -221,7 +241,7 @@ export function makeSteps(state: GameState, tier: TrailTier, canHunt: (zi: numbe
     const ask: TrailStep | undefined = zones.length
       ? { kind: "item", key: pick(craftItems(pick(zones)!, craft))! as ResourceKey, n: def.bring }
       : SKILLS_ASKED.includes(craft)
-        ? { kind: "skill", skill: craft, n: def.skillLevel }
+        ? { kind: "skill", skill: craft, n: skillAskFor(state, tier, craft) }
         : undefined;
     if (ask) {
       // Not beside a riddle of its own kind, if there is room.
@@ -381,7 +401,17 @@ export function stepTrail(state: GameState, elapsedMs: number, now = Date.now())
   const a = t.active;
   const step = a?.steps[a.at];
   if (!a || !step || step.kind === "item") return state;
-  if (step.kind === "skill") return stepMet(state, step) ? advance(state, now) : state;
+  if (step.kind === "skill") {
+    if (stepMet(state, step)) return advance(state, now);
+    // A riddle from before the fix asking far past your level: bring it within reach (levels only rise, so a fresh
+    // riddle never trips this).
+    const fair = skillAskFor(state, a.tier, step.skill);
+    if (step.n > skillLevel(state, step.skill) + TRAIL_SKILL_GAIN[a.tier] && fair < step.n) {
+      const steps = a.steps.map((s, i) => (i === a.at ? { ...step, n: fair } : s));
+      return { ...state, trails: { ...t, active: { ...a, steps } } };
+    }
+    return state;
+  }
   if (!stepMet(state, step)) return state;
   const searchMs = (a.searchMs ?? 0) + elapsedMs;
   if (searchMs >= searchNeeded(a)) return advance(state, now);

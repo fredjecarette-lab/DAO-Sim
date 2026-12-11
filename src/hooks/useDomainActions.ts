@@ -24,6 +24,7 @@ import {
 } from "../data/domains";
 import { appendLog, clampStat, queueRewardBurst } from "../game/engine";
 import { sound } from "../utils/sound";
+import { withCourtOrder } from "../game/realmCourts";
 
 const addFlag = (flags: string[], f?: string) => (f && !flags.includes(f) ? [...flags, f] : flags);
 
@@ -115,7 +116,8 @@ export function useDomainActions(game: GameState, setGame: Dispatch<SetStateActi
       if (!opt || !petitionOptionVisible(opt, her, prev)) return prev;
       sound.breakthrough();
       if (opt.stones && opt.stones > 0) queueRewardBurst("stones", opt.stones, 0);
-      return {
+      // Her realm's region steadies at the Throne too (game/realmCourts.ts).
+      return withCourtOrder({
         ...prev,
         stones: Math.max(0, prev.stones + (opt.stones ?? 0)),
         righteous: prev.righteous + (opt.righteous ?? 0),
@@ -134,7 +136,7 @@ export function useDomainActions(game: GameState, setGame: Dispatch<SetStateActi
           lastScene: { title: pet.title, text: `${opt.label}\n\n${laterText(opt.outcome, opt.outcomeAfter, prev.storyFlags)}` },
         }),
         log: appendLog(prev.log, prev.day, `Judged "${pet.title}" at ${court.courtName}: ${opt.label}.`),
-      };
+      }, realmId);
     });
   };
 

@@ -11,6 +11,10 @@ export const VENTURE_ART_FOCUS: Record<string, number> = {
   yingxue: 30,
   trouble_extortion: 85, trouble_fire: 55, trouble_plague: 50, trouble_raid: 35, trouble_rival: 65,
   trouble_sabotage: 50, trouble_scandal: 95, trouble_storm: 50,
+  // Troubles with their own painting: where the companion stands.
+  trouble_chilian: 20, trouble_duguxue: 72, trouble_huaqing: 40, trouble_liuqing: 75, trouble_meiying: 65,
+  trouble_moqing: 62, trouble_qinshuang: 30, trouble_ruoxi: 60, trouble_shenlian: 60, trouble_shuyao: 55,
+  trouble_xinglan: 40, trouble_xuanji: 30, trouble_yingxue: 55, trouble_yunxi: 70,
 };
 
 /**

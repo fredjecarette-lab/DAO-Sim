@@ -1,3 +1,4 @@
+import { scrollPageTop, settle } from "../utils/pageScroll";
 import { hasMetCompanion } from "../data/companions/costars";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { SlidersHorizontal, Landmark } from "lucide-react";
@@ -275,6 +276,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   const openCompanion = openId ? compMap.get(openId) ?? null : null;
 
   const prevOpenIdRef = useRef(openId);
+  const rosterScrollRef = useRef(0);
   const prevSubTabRef = useRef(subTab);
   const prevPageTabRef = useRef(pageTab);
   const pageOpenedRef = useRef<string | null>(null);
@@ -299,29 +301,27 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   }, [openId, requestedPageTab]);
 
   useLayoutEffect(() => {
+    const wasOpen = Boolean(prevOpenIdRef.current);
     const openChanged = prevOpenIdRef.current !== openId;
     const subChanged = prevSubTabRef.current !== subTab;
     prevOpenIdRef.current = openId;
     prevSubTabRef.current = subTab;
     if (!openChanged && !subChanged) return;
     if (!openChanged && ribbonTapJustHappened()) return;
-    const resetTop = () => {
-      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-      document.documentElement.scrollTop = 0;
-      document.body.scrollTop = 0;
-    };
-    resetTop();
-    const raf = window.requestAnimationFrame(resetTop);
-    return () => window.cancelAnimationFrame(raf);
+    // A profile opens at its top; back from it returns to where you were in the roster (playtest: it jumped to the top).
+    if (openChanged && !subChanged && !openId && wasOpen) {
+      const y = rosterScrollRef.current;
+      return settle(() => window.scrollTo({ top: y, left: 0, behavior: "auto" }));
+    }
+    if (openChanged && openId && !wasOpen) rosterScrollRef.current = window.scrollY;
+    return settle(() => scrollPageTop());
   }, [openId, subTab]);
 
   useEffect(() => {
     if (prevPageTabRef.current === pageTab) return;
     prevPageTabRef.current = pageTab;
     if (ribbonTapJustHappened()) return;
-    if (window.scrollY > 180) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    scrollPageTop();
   }, [pageTab]);
 
   // Inner Court Sisterhoods, Rivalries & Pillow-Sisters (female-only romance web).

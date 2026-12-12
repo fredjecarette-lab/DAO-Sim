@@ -77,6 +77,7 @@ import {
   Panel,
   ProgressBar,
   RibbonTabs,
+  focusRibbon,
   ScrollHeader,
   Seal,
   Sheet,
@@ -378,7 +379,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
           title="Waiting at your gate"
           body={getArrivalScene(c, gameState) ?? `Greet ${c.name} at the gate.`}
           action={
-            <Button variant="primary" size="sm" onClick={() => p.onTab("quests")}>
+            <Button variant="primary" size="sm" onClick={() => { focusRibbon(); p.onTab("quests"); }}>
               Story ›
             </Button>
           }
@@ -396,7 +397,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
         title="No bond yet"
         body={`Shown once ${c.gender === "male" ? "he joins" : "she joins"} or ${c.gender === "male" ? "his" : "her"} domain opens.`}
         action={
-          <Button variant="ghost" size="sm" onClick={() => p.onTab("quests")}>
+          <Button variant="ghost" size="sm" onClick={() => { focusRibbon(); p.onTab("quests"); }}>
             Story ›
           </Button>
         }
@@ -1132,7 +1133,10 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
   );
 
   // The one thing to do with her now, first come first: a bond scene, a questline step, her dream, her tale.
-  const toStory = () => p.onTab("quests");
+  const toStory = () => {
+    focusRibbon();
+    p.onTab("quests");
+  };
   const nextWithHer: { text: string; cta: string; act: () => void } | null = (() => {
     if (canTalk && nextScene && isMilestoneMet(nextScene, c, gameState, alignment) && p.onTriggerMilestone)
       return { text: `Bond scene: ${nextScene.title}`, cta: "Share it", act: () => p.onTriggerMilestone?.(c.id, nextScene) };

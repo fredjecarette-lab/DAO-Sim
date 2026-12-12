@@ -1,3 +1,4 @@
+import { scrollPageTop, settle } from "../utils/pageScroll";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useSleek } from "../utils/uiStyle";
 import { INSCRIPTION_TUNING, inscriptionBonus } from "../data/cultivation/inscriptions";
@@ -188,11 +189,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
     if (prevSubViewRef.current === subView) return;
     prevSubViewRef.current = subView;
     if (ribbonTapJustHappened()) return;
-    if (window.scrollY > 120) {
-      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-      document.documentElement.scrollTop = 0;
-      document.body.scrollTop = 0;
-    }
+    return settle(() => scrollPageTop());
   }, [subView]);
   const [abodeImgError, setAbodeImgError] = useState(false);
 

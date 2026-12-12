@@ -6,13 +6,7 @@
 // (Sect halls) or a sheet that scrolls on its own (a skill opened from Character › Life), and the old jump only
 // moved the window and stopped at the block. Now it moves whichever one scrolls, and when the work block sits in
 // the page's first screen (under the building and the level) it goes all the way to the top.
-function scrollParent(el: HTMLElement | null): HTMLElement | null {
-  for (let p = el?.parentElement ?? null; p && p !== document.body; p = p.parentElement) {
-    const oy = getComputedStyle(p).overflowY;
-    if ((oy === "auto" || oy === "scroll") && p.scrollHeight > p.clientHeight + 1) return p;
-  }
-  return null;
-}
+import { scrollParent, topBarBottom } from "./pageScroll";
 
 export function scrollToWork(): void {
   if (typeof window === "undefined") return;
@@ -23,7 +17,7 @@ export function scrollToWork(): void {
       if (!el) return;
       const box = scrollParent(el);
       const r = el.getBoundingClientRect();
-      const top = box ? box.getBoundingClientRect().top : document.querySelector("[data-app-topbar]")?.getBoundingClientRect().bottom ?? 72;
+      const top = box ? box.getBoundingClientRect().top : topBarBottom() || 72;
       const scrolled = box ? box.scrollTop : window.scrollY;
       const viewH = box ? box.clientHeight : window.innerHeight;
       // Where the block sits in the page, and where to go: the very top when it is in the first screen.

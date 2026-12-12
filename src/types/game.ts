@@ -516,6 +516,8 @@ export interface CombatState {
   lastFoeMissed?: boolean;
   targetId: string;
   mode?: "realm" | "grove";
+  /** A venture duel's foe level, set when it starts (martialEngine.ventureDuelDef). Optional: other duels. */
+  foeLevel?: number;
   playerHp: number;
   playerMaxHp: number;
   enemyHp: number;
@@ -1260,7 +1262,9 @@ export type PendingMoment =
   /** Hours worked side by side at a companion's favoured craft (game/workTogether.ts): scene 0 or 1. */
   | { kind: "work"; companionId: string; index: number }
   /** A treasure trail's casket, opened (game/trails.ts: the casket is in GameState.trails). */
-  | { kind: "trail" };
+  | { kind: "trail" }
+  /** A venture's delivery with gear or a note in it (game/ventureReturns.ts): its parcel in the inbox. */
+  | { kind: "parcel"; itemId: string };
 
 export interface GameState {
   realmIndex: number;
@@ -1279,6 +1283,8 @@ export interface GameState {
   companionQuests: Record<string, number>;
   /** When each companion's latest tale chapter was finished (ms): the next one opens after a rest (game/taleRest.ts). */
   taleFinishedAt?: Record<string, number>;
+  /** Keepsakes given by tales ("tale:<id>", chapter IV) and court tales ("court:<id>", sworn): game/taleKeepsake.ts. */
+  taleKeepsakes?: string[];
   recruitProgress: Record<string, number>;
   storyChapterIndex: number;
   storyBeatIndex: number;

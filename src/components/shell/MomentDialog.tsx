@@ -23,6 +23,16 @@ import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import { STATION_BUILDING } from "../../data/timedActions";
 import { regionIndexOf } from "../../data/regions";
 import { gatherNodeId } from "../../data/skills/state";
+import type { GearInstance } from "../../types/game";
+import type { VentureGoodKind } from "../../types/patronage";
+import type { ItemKind } from "../ui/ItemIcon";
+import { ventureFor } from "../../game/patronage";
+import { goodName } from "../../game/ventureReturns";
+import { RARITY_STYLE } from "../../data/craftingData";
+import { ventureArtStyle } from "../companions/VentureScenes";
+import { emitGearCelebration } from "../skills/craftLoot";
+
+const RARITY_ORDER = ["Common", "Spirit", "Earth", "Heaven", "Immortal", "Legendary"];
 
 export const MomentDialog: React.FC<{ game: GameState; open: boolean; onClose: () => void }> = ({ game, open, onClose }) => {
   const p = game.pendingMoment;
@@ -89,6 +99,7 @@ export const MomentDialog: React.FC<{ game: GameState; open: boolean; onClose: (
   }
 
   if (p.kind === "trail") return <CasketScene game={game} open={open} onClose={onClose} />;
+  if (p.kind === "parcel") return <ParcelCard game={game} open={open} onClose={onClose} itemId={p.itemId} />;
   if (p.kind === "work") return <WorkScene game={game} open={open} onClose={onClose} companionId={p.companionId} index={p.index} />;
 
   const m = GATHERING_MOMENTS[p.region];
@@ -150,6 +161,91 @@ export const MomentDialog: React.FC<{ game: GameState; open: boolean; onClose: (
         </div>
       </div>
       <p className="mt-3 border-t border-[color:var(--hairline)] pt-2 text-[12px] font-semibold text-jade">{reward}</p>
+    </ParchmentDialog>
+  );
+};
+
+/** What a parcel good is drawn as (ItemIcon kinds). */
+const GOOD_ICON: Partial<Record<VentureGoodKind, ItemKind>> = { pill: "pill", resource: "resource", herb: "crop", seed: "seed", scroll: "scroll", dish: "dish" };
+
+/** A venture's delivery with gear or a note in it (game/ventureReturns.ts): a small centred card with her portrait,
+ *  her venture's painting, what came and Collect. Plain parcels wait in Journal › Messages. */
+const ParcelCard: React.FC<{ game: GameState; open: boolean; onClose: () => void; itemId: string }> = ({ game, open, onClose, itemId }) => {
+  const m = (game.inbox ?? []).find((x) => x.id === itemId);
+  const comp = m?.companionId ? game.companions.find((c) => c.id === m.companionId) : undefined;
+  const v = comp ? ventureFor(comp.id) : undefined;
+  if (!m || !comp || !v || m.claimed) return null;
+  const art = artFor("ventures", comp.id, true);
+  const gear = m.gear ?? [];
+  const collect = () => {
+    // The best piece gets its grade's moment as it goes into the bag.
+    const best = gear.reduce<GearInstance | undefined>((a, b) => (!a || RARITY_ORDER.indexOf(b.rarity) > RARITY_ORDER.indexOf(a.rarity) ? b : a), undefined);
+    if (best) emitGearCelebration(best);
+    onClose();
+  };
+  return (
+    <ParchmentDialog
+      open={open}
+      onClose={collect}
+      placement="center"
+      closeLabel="Collect"
+      title={v.name}
+      subtitle={`${comp.name} · ${m.count ?? 1} ${(m.count ?? 1) === 1 ? "delivery" : "deliveries"}`}
+      leading={
+        <span className="block h-11 w-11 shrink-0 overflow-hidden rounded-full ring-1 ring-gold/60">
+          <DaoImg src={comp.portraitUrl} alt={comp.name} className="h-full w-full object-cover object-top" />
+        </span>
+      }
+      footer={
+        <Button variant="gold" block fx="shimmer" onClick={collect}>
+          Collect
+        </Button>
+      }
+    >
+      <div className="space-y-3">
+        {art && (
+          <div className="aspect-[16/7] overflow-hidden rounded-lg">
+            <img src={art} alt="" decoding="async" className="h-full w-full object-cover" style={ventureArtStyle(comp.id, Math.max(1, game.patronage?.[comp.id] ?? 1))} />
+          </div>
+        )}
+        {m.text && <p className="text-[13.5px] italic leading-relaxed text-ink-2">{personalize(m.text)}</p>}
+        {gear.length > 0 && (
+          <ul className="space-y-2">
+            {gear.map((g) => (
+              <li key={g.uid} className="flex items-center gap-2.5">
+                <ItemIcon kind="gear" itemKey={g.slot} artKey={g.recipeId} rarity={g.rarity} size={44} />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[13.5px] font-semibold" style={{ color: RARITY_STYLE[g.rarity]?.text }}>
+                    {g.name}
+                  </span>
+                  <span className="block text-[11.5px] text-ink-3">
+                    {g.rarity} · +{g.stats.power} Power
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+        {(m.goods ?? []).length > 0 && (
+          <ul aria-label="Goods" className="flex flex-wrap gap-1.5">
+            {(m.goods ?? []).map((g) => {
+              const icon = GOOD_ICON[g.kind];
+              return (
+                <li key={`${g.kind}:${g.id ?? ""}`} className="flex items-center gap-1.5 rounded-full bg-paper-4 py-1 pl-1 pr-2.5 text-[12.5px] font-semibold text-ink-2">
+                  {icon && g.id ? (
+                    <ItemIcon kind={icon} itemKey={g.id} size={22} />
+                  ) : (
+                    <span aria-hidden="true" className="grid h-[22px] w-[22px] place-items-center text-[14px] text-gold">
+                      {g.kind === "stones" ? "◆" : "悟"}
+                    </span>
+                  )}
+                  <span className="tabular-nums">{formatNum(g.n)}</span> {g.kind === "stones" ? "Stones" : goodName(g)}
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
     </ParchmentDialog>
   );
 };

@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { sceneText } from "./ui/SceneText";
 import { Moon, Sparkles, Heart, Crown, Eye, EyeOff, Maximize2 } from "lucide-react";
-import { Button, InkIcon } from "./ui";
+import { Button, InkIcon, ItemIcon } from "./ui";
+import { emitGearCelebration } from "./skills/craftLoot";
 import { ParchmentDialog } from "./cultivate/ParchmentDialog";
 import { PivotalSceneData } from "../data/companionIllustrations";
 import { DaoImg } from "./DaoImg";
@@ -43,6 +44,13 @@ const PivotalSceneBody: React.FC<{
   const shownStatLine = showChoiceEffects ? scene.statLine : withoutStatNumbers(scene.statLine);
   // Tap the picture to see it full screen (the CG is the reward of a pivotal scene: let it shine).
   const [enlarged, setEnlarged] = useState(false);
+  // A keepsake the scene leaves gets its grade's moment once the scene has opened.
+  useEffect(() => {
+    const k = scene.keepsake;
+    if (!open || !scene.celebrate || !k) return;
+    const t = window.setTimeout(() => emitGearCelebration(k), 700);
+    return () => window.clearTimeout(t);
+  }, [scene.id, open]);
   const isEventCg = Boolean(scene.isFullEventCg);
   const hasPortraits = Boolean(
     scene.protagonistPortrait || scene.companionPortrait || scene.secondCompanionPortrait
@@ -261,6 +269,30 @@ const PivotalSceneBody: React.FC<{
         <blockquote className="mt-3 border-l-[3px] border-gold pl-3 font-heading text-[13px] italic leading-relaxed text-[#593b8b]">
           &ldquo;{scene.innerThought}&rdquo;
         </blockquote>
+      )}
+      {scene.keepsake && (
+        <div className="mt-4 flex items-center gap-3 rounded-xl border border-gold/50 bg-gold/10 p-3">
+          <ItemIcon kind="gear" itemKey={scene.keepsake.slot} artKey={scene.keepsake.recipeId} rarity={scene.keepsake.rarity} size={52} />
+          <div className="min-w-0 flex-1">
+            <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-gold">Keepsake</p>
+            <p className="font-heading text-[15px] leading-snug text-ink">{scene.keepsake.name}</p>
+            <p className="mt-0.5 text-[12px] font-semibold text-jade">{scene.keepsake.note}</p>
+          </div>
+        </div>
+      )}
+      {scene.action && (
+        <Button
+          variant="gold"
+          block
+          className="mt-3"
+          onClick={() => {
+            const run = scene.action!.run;
+            onClose();
+            run();
+          }}
+        >
+          {scene.action.label}
+        </Button>
       )}
       <Lightbox
         plates={enlarged ? [{ title: scene.title, subtitle: scene.subtitle, imageUrl: scene.backdropUrl }] : null}

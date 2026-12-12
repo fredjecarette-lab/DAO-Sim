@@ -289,6 +289,8 @@ interface CombatArenaStageProps {
   weaponName: string;
   enemyName: string;
   enemyKind: "guardian" | "beast";
+  /** What the foe is called under its bar, when not a guardian or a beast (a venture's champion). */
+  enemyLabel?: string;
   enemyAtk: number;
   partyMembers: Companion[];
   techName: string;
@@ -326,6 +328,7 @@ export const CombatArenaStage: React.FC<CombatArenaStageProps> = ({
   weaponName,
   enemyName,
   enemyKind,
+  enemyLabel,
   enemyAtk,
   partyMembers,
   techName,
@@ -611,7 +614,7 @@ export const CombatArenaStage: React.FC<CombatArenaStageProps> = ({
               </div>
               <ProgressBar value={enemyPct / 100} tone="vermilion" size="lg" label="Enemy health" className="mt-0.5" />
               <div className="mt-1.5 flex justify-between text-[10px] text-ink-3">
-                <span>{enemyKind === "guardian" ? "Guardian" : "Spirit Beast"}</span>
+                <span>{enemyLabel ?? (enemyKind === "guardian" ? "Guardian" : "Spirit Beast")}</span>
                 <span className="tabular-nums">ATK {enemyAtk}</span>
               </div>
             </div>

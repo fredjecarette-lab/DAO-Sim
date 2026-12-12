@@ -14,7 +14,8 @@ import { SOCIAL_PACING, canAutoWhisper, canRumor, countSocial, dateKey } from ".
 import { pickEligibleDispatch } from "../data/storyQuests";
 import { CITIES, REALM_OUTPOSTS, getCampaignStages } from "../data/worldData";
 import { generateHallPetition, rememberPetition } from "../data/sectBuildings";
-import { Companion, CropKey, IdleSkillId, PillKey, ResourceKey } from "../types/game";
+import { Companion, CropKey, GearInstance, IdleSkillId, PillKey, ResourceKey } from "../types/game";
+import { COURT_KEEPSAKE_STAGE, grantKeepsake, hasKeepsake, makeKeepsake } from "../game/taleKeepsake";
 import { sound } from "../utils/sound";
 import type { GameState } from "../types/game";
 import type { Dispatch, SetStateAction } from "react";
@@ -580,33 +581,50 @@ export function useCultivationActions(
     });
   };
 
-  const handleAdvanceMaidenQuest = (companionId: string) => {
+  /** Her next court stage, if it can be done now (its index), else -1. */
+  const courtStageReady = (prev: GameState, companionId: string): number => {
     const questDef = MAIDEN_QUESTLINES.find((q) => q.companionId === companionId);
-    if (!questDef) return;
+    const comp = prev.companions.find((c) => c.id === companionId);
+    if (!questDef || !comp) return -1;
+    const rStatus = prev.realmStatus[questDef.realmId];
+    if (rStatus !== "allied" && rStatus !== "dominated") return -1;
+    const stage = prev.maidenQuests[companionId] ?? 0;
+    if (stage >= 3) return -1;
+    // One step of her court quest per real day (playtest: sworn in five minutes).
+    if (prev.maidenQuestDay?.[companionId] === dateKey()) return -1;
+    const step = questDef.steps[stage];
+    if (!step) return -1;
+    const rates = calculateEconomyRates(prev);
+    if (comp.affection < step.reqAffection) return -1;
+    if (step.reqStones && prev.stones < step.reqStones) return -1;
+    if (step.reqIncense && (prev.pills.lotusIncense ?? 0) < step.reqIncense) return -1;
+    if (step.reqPower && rates.playerPower < step.reqPower) return -1;
+    if (step.reqHerbs) {
+      const entries = Object.entries(step.reqHerbs) as [CropKey, number][];
+      if (!entries.every(([k, req]) => (prev.herbs[k] ?? 0) >= req)) return -1;
+    }
+    return stage;
+  };
+
+  /** One stage of a sovereign's court tale. Returns what App shows as its scene (null when it can't be done). */
+  const handleAdvanceMaidenQuest = (companionId: string): { stepIndex: number; keepsake: GearInstance | null } | null => {
+    const questDef = MAIDEN_QUESTLINES.find((q) => q.companionId === companionId);
+    if (!questDef) return null;
+    const ready = courtStageReady(game, companionId);
+    const readyComp = game.companions.find((c) => c.id === companionId);
+    if (ready < 0 || !readyComp) return null;
+    // Sworn: her keepsake (game/taleKeepsake.ts).
+    const keepsake =
+      ready + 1 >= COURT_KEEPSAKE_STAGE && !hasKeepsake(game, "court", companionId) ? makeKeepsake(game, readyComp, "court") : null;
+    sound.breakthrough();
+    queueRewardBurst("insight", questDef.steps[ready].insightGain, 0);
     setGame((prev) => {
       const comp = prev.companions.find((c) => c.id === companionId);
       if (!comp) return prev;
-      const rStatus = prev.realmStatus[questDef.realmId];
-      if (rStatus !== "allied" && rStatus !== "dominated") return prev;
-
-      const stage = prev.maidenQuests[companionId] ?? 0;
-      if (stage >= 3) return prev;
-      // One step of her court quest per real day (playtest: sworn in five minutes).
-      if (prev.maidenQuestDay?.[companionId] === dateKey()) return prev;
+      const stage = courtStageReady(prev, companionId);
+      if (stage !== ready) return prev;
       const step = questDef.steps[stage];
-      if (!step) return prev;
 
-      const rates = calculateEconomyRates(prev);
-      if (comp.affection < step.reqAffection) return prev;
-      if (step.reqStones && prev.stones < step.reqStones) return prev;
-      if (step.reqIncense && (prev.pills.lotusIncense ?? 0) < step.reqIncense) return prev;
-      if (step.reqPower && rates.playerPower < step.reqPower) return prev;
-      if (step.reqHerbs) {
-        const entries = Object.entries(step.reqHerbs) as [CropKey, number][];
-        if (!entries.every(([k, req]) => (prev.herbs[k] ?? 0) >= req)) return prev;
-      }
-
-      sound.breakthrough();
       const nextHerbs = { ...prev.herbs };
       if (step.reqHerbs) {
         for (const [k, req] of Object.entries(step.reqHerbs) as [CropKey, number][]) {
@@ -615,9 +633,8 @@ export function useCultivationActions(
       }
       const nextStage = stage + 1;
       const completed = nextStage >= 3;
-      queueRewardBurst("insight", step.insightGain, 0);
 
-      return {
+      const after: GameState = {
         ...prev,
         stones: prev.stones - (step.reqStones ?? 0),
         herbs: nextHerbs,
@@ -659,7 +676,9 @@ export function useCultivationActions(
             : `Completed "${step.title}" for ${comp.name} (+${step.insightGain} Dao Insight).`
         ),
       };
+      return keepsake ? grantKeepsake(after, companionId, "court", keepsake) : after;
     });
+    return { stepIndex: ready, keepsake };
   };
 
   const handleTriggerSamsara = (heirloomUid?: string) => {

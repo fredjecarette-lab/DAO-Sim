@@ -6,7 +6,8 @@ import { showAcquisitions } from "../components/AcquiredStamp";
 import { campaignCalled } from "../game/campaignGate";
 import { queueReactions } from "../game/livingTogether";
 import { REALM_TARGETS, TRAINING_MISSIONS, calculateEconomyRates, computeRomanceStage } from "../data/gameData";
-import { awardDuelXp, combatLevel, duelMaxHp, findDuelTarget, findMonster, guardianMarkOnWin, huntCompanion, recordBossVictory } from "../game/martialEngine";
+import { awardDuelXp, combatLevel, duelMaxHp, findDuelTarget, findMonster, guardianMarkOnWin, huntCompanion, isVentureDuel, recordBossVictory } from "../game/martialEngine";
+import { canDuelTrouble, ventureDuelCombat, winVentureDuel } from "../game/ventureDuel";
 import { CUB_BY_ZONE } from "../data/martial/guardianMarks";
 import { recordFinds } from "../game/collectionLog";
 import { TROPHIES } from "../data/collection";
@@ -360,10 +361,28 @@ export function useWorldActions(
     });
   };
 
+  /** A venture's trouble settled with steel (game/ventureDuel.ts): the trouble-maker's champion, about your level. */
+  const handleStartVentureDuel = (companionId: string): boolean => {
+    if (inSeclusion(game) || game.activeCombat) return false;
+    const rates = calculateEconomyRates(game);
+    const c = huntCompanion(game);
+    const fight = ventureDuelCombat(game, companionId, duelMaxHp(game, rates), c ? [c.id] : [], duelSpeedPref());
+    if (!fight) return false;
+    sound.meditate();
+    setGame((prev) => (prev.activeCombat || !canDuelTrouble(prev, companionId) ? prev : { ...prev, activeCombat: fight }));
+    return true;
+  };
+
   const handleResolveGroveVictory = () => {
     setGame((prev) => {
       const combat = prev.activeCombat;
       if (!combat || combat.outcome !== "victory" || combat.mode !== "grove") return prev;
+      // A venture's trouble-maker: its own spoils, never a grove's or a guardian's.
+      if (isVentureDuel(combat.targetId)) {
+        sound.harvest();
+        const won = winVentureDuel(prev);
+        return { ...won, dailyQuests: advanceQuestProgress(won.dailyQuests, "combat", 1) };
+      }
       const grove = findDuelTarget(combat.targetId);
       if (!grove) return { ...prev, activeCombat: null };
 
@@ -656,6 +675,7 @@ export function useWorldActions(
     handleLaunchCampaignBoss,
     handleAbandonCampaign,
     handleStartGroveCombat,
+    handleStartVentureDuel,
     handleResolveGroveVictory,
     handleToggleCombatSpeed,
     handleStartMission,

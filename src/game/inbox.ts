@@ -24,6 +24,8 @@ export interface InboxItem {
   count?: number;
   /** The goods have gone into your bag. */
   claimed?: boolean;
+  /** A delivery with gear or a note in it still to be shown as a card (game/ventureReturns.ts queueParcelMoment). */
+  momentDue?: boolean;
 }
 
 /** A parcel whose goods still wait to be collected (never pruned or cleared). */

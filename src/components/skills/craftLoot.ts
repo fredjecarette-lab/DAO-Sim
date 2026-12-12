@@ -8,6 +8,7 @@ import { RARITY_STYLE } from "../../data/craftingData";
 import { emitGradeCelebration, emitItemBurst } from "../RewardFlyOverlay";
 import { jobItemArt } from "./CraftStage";
 import { windowOpen } from "../../utils/windowNav";
+import { resolveItemArt } from "../ui/ItemIcon";
 import { CRAFT_FAILED_EVENT, FAIL_RULES } from "../../data/skills/failure";
 
 /** Grades that earn a moment of their own (purple and up); lower grades tint their loot row. */
@@ -51,4 +52,18 @@ export function emitCraftLoot(job: TimedJob, qty: number, gear: { name: string; 
     return;
   }
   emitItemBurst([{ src, name, qty }], origin, { lift: onScreen ? 70 : 40, size: 30 });
+}
+
+/** A piece given by the story (a tale's keepsake, a venture duel's spoils): its grade's moment, wherever you are
+ *  (the overlay sits above scenes), then it joins the loot feed. */
+export function emitGearCelebration(g: { name: string; rarity: GearRarity; slot: string; recipeId: string }): void {
+  if (typeof window === "undefined" || document.hidden) return;
+  const src = resolveItemArt("gear", g.slot, g.recipeId).src;
+  const item = [{ src, name: g.name, qty: 1, color: RARITY_STYLE[g.rarity]?.text }];
+  if (!CELEBRATED.includes(g.rarity)) {
+    emitItemBurst(item, { x: window.innerWidth / 2, y: window.innerHeight * 0.5 }, { lift: 40, size: 30 });
+    return;
+  }
+  emitGradeCelebration({ src, name: g.name, grade: GRADE_LABEL[g.rarity], color: RARITY_STYLE[g.rarity].border });
+  window.setTimeout(() => emitItemBurst(item, { x: window.innerWidth / 2, y: window.innerHeight * 0.42 }, { lift: 20, size: 56, placed: true }), 1900);
 }

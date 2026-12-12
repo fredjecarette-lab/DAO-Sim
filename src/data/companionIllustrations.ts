@@ -1,5 +1,6 @@
-import { ChatMessage, Companion, DialogueTone } from "../types/game";
+import { ChatMessage, Companion, DialogueTone, EquipSlot, GearInstance, GearRarity } from "../types/game";
 import { artFor } from "./artRegistry";
+import { levelForTier } from "../game/combatMath";
 
 export type CharacterIllustrationMood =
   | "courtyard"
@@ -53,6 +54,32 @@ export interface PivotalSceneData {
   statLine?: string;
   sealText: string;
   isFadeToBlack?: boolean;
+  /** A piece of gear the scene leaves (a tale's keepsake: game/taleKeepsake.ts), shown with its icon. */
+  keepsake?: SceneKeepsake;
+  /** Its grade gets its moment as the scene opens (not on a replay). */
+  celebrate?: boolean;
+  /** A way on from the scene (a sovereign sworn: to her court, for the pact). */
+  action?: { label: string; run: () => void };
+}
+
+export interface SceneKeepsake {
+  name: string;
+  slot: EquipSlot;
+  recipeId: string;
+  rarity: GearRarity;
+  /** "Heaven · Treasure · Lv 22 · +40 Power". */
+  note: string;
+}
+
+const SLOT_WORD: Partial<Record<EquipSlot, string>> = { weapon: "Weapon", armor: "Robe", treasure: "Treasure" };
+export function keepsakeOf(g: GearInstance): SceneKeepsake {
+  return {
+    name: g.name,
+    slot: g.slot,
+    recipeId: g.recipeId,
+    rarity: g.rarity,
+    note: `${g.rarity} · ${SLOT_WORD[g.slot] ?? g.slot} · Lv ${levelForTier(g.tier)} · +${g.stats.power} Power`,
+  };
 }
 
 export const SCENE_BACKDROPS = {

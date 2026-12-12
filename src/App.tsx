@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { SmoothCollapse } from "./components/ui/SmoothCollapse";
-import { awardDuelXp, companionWeaponAttack, findDuelTarget, findMonster, getMartial, grantCampaignWrit, guardianMarkOnWin, huntProfile } from "./game/martialEngine";
+import { awardDuelXp, companionWeaponAttack, findDuelTarget, findMonster, isVentureDuel, getMartial, grantCampaignWrit, guardianMarkOnWin, huntProfile } from "./game/martialEngine";
 import { GroveRunCard, addToRun, type GroveRun } from "./components/world/GroveRunCard";
 import { rollGroveSpoils } from "./game/groveSpoils";
 import { foeRating, hitDamage, landChance } from "./game/combatMath";
@@ -23,13 +23,14 @@ import {
   MILESTONE_SCENE_CGS,
   PivotalSceneData,
   getCompanionArtByStage,
+  keepsakeOf,
   lingeriePortrait,
   resolveJointSceneCg,
   resolveMilestoneIllustration,
 } from "./data/companionIllustrations";
 import { GATHERING_NODES, RESOURCES, SCROLL_RECIPES, SECRET_GROVES } from "./data/craftingData";
 import { CITIES, REALM_OUTPOSTS, SECT_HOME_TRAVEL_SEC, getLocationDisplayName } from "./data/worldData";
-import { ChatMessage, CombatState, Companion, CropKey, DialogueOption, DialogueTone, GameState, GatheringOccasion, JumpTarget, MilestoneSceneDef, PillKey, ResourceKey, ScrollKey, StoryDispatchEvent, TabId } from "./types/game";
+import { ChatMessage, CombatState, Companion, CropKey, DialogueOption, DialogueTone, GameState, GatheringOccasion, GearInstance, JumpTarget, MilestoneSceneDef, PillKey, ResourceKey, ScrollKey, StoryDispatchEvent, TabId } from "./types/game";
 import { sound } from "./utils/sound";
 import { ABODE_IMAGE, CultivateView, CultivateSubView, CULTIVATE_SUBVIEWS, StoryFlashNotice } from "./components/CultivateView";
 import { StartupScreen } from "./components/StartupScreen";
@@ -48,6 +49,9 @@ import { SOCIAL_PACING, canAutoWhisper, canMessage, canRumor, countSocial, talke
 import { encounterFits, getArrivalScene, nextAuthoredTalk } from "./data/guidedDialogue";
 import { answerTrouble, fundVenture, markTroubleSeen, troubleToAnnounce } from "./game/patronage";
 import { collectParcel, stepVentures } from "./game/ventureReturns";
+import { ventureDuelCompanion } from "./game/ventureDuel";
+import type { TroubleChoice } from "./types/patronage";
+import { KEEPSAKE_CHAPTER, grantKeepsake, grantMissedKeepsakes, hasKeepsake, makeKeepsake } from "./game/taleKeepsake";
 import { combatLevel } from "./game/martialEngine";
 import { TroubleCard, TroubleScene } from "./components/companions/VentureScenes";
 import { ThroneHallSheet } from "./components/sect/ThroneHall";
@@ -117,7 +121,7 @@ import { useMartialActions } from "./hooks/useMartialActions";
 import { addMendProgress, applyChoiceConsequence, ENDING_FLAGS, endingFlag, mendBond } from "./game/consequences";
 import { useDomainActions } from "./hooks/useDomainActions";
 import { addToInbox, clearInboxHints, markInboxRead, pruneInbox } from "./game/inbox";
-import { taleArt } from "./components/companions/taleArt";
+import { courtTaleArt, taleArt } from "./components/companions/taleArt";
 import { useWorldActions } from "./hooks/useWorldActions";
 import { useCompanionActions } from "./hooks/useCompanionActions";
 import { canPlantCrop, gainFarmingHarvest, meditationTapXp } from "./game/skillsEngine";
@@ -137,6 +141,7 @@ import { CollectionLogHost } from "./components/collection/CollectionLog";
 import { TrailsHost } from "./components/trails/Trails";
 import { TotalLevelCard } from "./components/skills/TotalLevelCard";
 import { grantPetition } from "./game/petitions";
+import { MAIDEN_QUESTLINES } from "./data/skillsAndQuests";
 import { claimableLooks, freshLooks, useWardrobeAnnouncement } from "./components/character/useWardrobeNews";
 import type { GatheringSkillId, IdleSkillId } from "./types/game";
 import { setCraftLootListener, stepGateVisitors } from "./game/engine";
@@ -507,6 +512,7 @@ export default function App() {
     handleLaunchCampaignBoss,
     handleAbandonCampaign,
     handleStartGroveCombat,
+    handleStartVentureDuel,
     handleResolveGroveVictory,
     handleToggleCombatSpeed,
     handleStartMission,
@@ -612,6 +618,10 @@ export default function App() {
     if (!import.meta.env.DEV) return;
     (window as unknown as { __daoMinigame?: unknown }).__daoMinigame = (id: MinigameId, params?: MinigameParams) =>
       setMinigame({ id, title: `Test: ${id}`, bonusLabel: "a test", params, onDone: () => {} });
+  }, []);
+  // Tales finished before keepsakes existed leave theirs once, on load (game/taleKeepsake.ts).
+  useEffect(() => {
+    setGame((prev) => grantMissedKeepsakes(prev));
   }, []);
   const [compRosterFilter, setCompRosterFilter] = useState<RosterFilter>("active");
   const [expSubView, setExpSubView] = useState<ExpSubView>("world");
@@ -1712,7 +1722,7 @@ export default function App() {
       ? REALM_TARGETS.find((t) => t.id === combat.targetId) ?? null
       : null;
     const grove = isGrove
-      ? findDuelTarget(combat.targetId)
+      ? findDuelTarget(combat.targetId, combat.foeLevel)
       : null;
     if (!target && !grove) return { ...prev, activeCombat: null };
 
@@ -2127,7 +2137,8 @@ export default function App() {
   repeatGroveRef.current = handleHuntGroveAgain;
   useEffect(() => {
     const c = game.activeCombat;
-    if (!c || c.mode !== "grove" || !groveRepeatPref()) return;
+    // A venture's trouble is fought once, never farmed (game/ventureDuel.ts).
+    if (!c || c.mode !== "grove" || isVentureDuel(c.targetId) || !groveRepeatPref()) return;
     // A defeat ends the run once its card is closed (below), so the two cards never stack.
     if (c.outcome === "defeat") {
       runEndKind.current = "defeat";
@@ -3408,7 +3419,7 @@ export default function App() {
   };
 
   /** A chapter of her tale as a full-screen scene (also replayed from her page): her own painting, never cards. */
-  const showTaleScene = (comp: Companion, stepIndex: number, replay = false, stonesPaid?: number) => {
+  const showTaleScene = (comp: Companion, stepIndex: number, replay = false, stonesPaid?: number, keepsake?: GearInstance | null) => {
     const questDef = getCompanionBondQuest(comp, game);
     const step = questDef.steps[stepIndex];
     if (!step) return;
@@ -3437,6 +3448,45 @@ export default function App() {
         ? undefined
         : `+${step.rewardInsight} Dao Insight · +${stonesPaid ?? step.rewardStones} Stones · +${step.affGain} ${comp.gender === "male" ? "Brotherhood" : "Affection"}`,
       sealText: replay ? "Memory Scroll" : stageNum >= totalStages ? "Covenant Fulfilled" : `Tale ${roman(stageNum)}`,
+      ...(keepsake ? { keepsake: keepsakeOf(keepsake), celebrate: true } : {}),
+    });
+  };
+
+  /** A sovereign's court tale, one stage a day (useCultivationActions.handleAdvanceMaidenQuest): its scene, full
+   *  screen like her tale; the last stage is her oath, with her keepsake and the way to her court for the pact. */
+  const showCourtTaleScene = (comp: Companion, stepIndex: number, keepsake?: GearInstance | null) => {
+    const questDef = MAIDEN_QUESTLINES.find((q) => q.companionId === comp.id);
+    const step = questDef?.steps[stepIndex];
+    if (!questDef || !step) return;
+    const stageNum = stepIndex + 1;
+    const sworn = stageNum >= questDef.steps.length;
+    const painted = courtTaleArt(comp, stageNum);
+    const domain = artFor("domains", questDef.realmId, "mid");
+    setPivotalScene({
+      id: `court_scene_${comp.id}_${stepIndex}_${Date.now()}`,
+      kind: sworn ? "elevation" : "recruit",
+      title: step.title.replace(/^[IVXL]+\.\s*/, ""),
+      subtitle: `${comp.name} · ${questDef.title}`,
+      backdropUrl: painted ?? domain ?? SCENE_BACKDROPS.pavilion,
+      isFullEventCg: Boolean(painted),
+      companionId: comp.id,
+      companionName: comp.name,
+      companionPortrait: getCompanionArtByStage(comp, Math.min(3, Math.max(0, stageNum - 1))),
+      protagonistPortrait: protagonistPortraitUrl,
+      protagonistFilter: economy.costume.portraitFilter,
+      protagonistName: game.protagonist.name,
+      narrative: step.desc,
+      statLine: `+${step.insightGain} Dao Insight · +${step.affGain} ${comp.gender === "male" ? "Brotherhood" : "Affection"}${step.trustGain ? ` · +${step.trustGain} Trust` : ""}`,
+      sealText: sworn ? "Sworn" : `Court ${roman(stageNum)}`,
+      ...(keepsake ? { keepsake: keepsakeOf(keepsake), celebrate: true } : {}),
+      ...(sworn
+        ? {
+            action: {
+              label: "To her court",
+              run: () => handleActionJump("expeditions", `court:${questDef.realmId}`),
+            },
+          }
+        : {}),
     });
   };
 
@@ -3491,6 +3541,8 @@ export default function App() {
     queueRewardBurst("stones", stonesReward, 0);
     queueRewardBurst("insight", step.rewardInsight, 110);
     const nextStage = stage + 1;
+    // Chapter IV leaves a piece of her: a named keepsake to wear (game/taleKeepsake.ts).
+    const keepsake = nextStage === KEEPSAKE_CHAPTER && !hasKeepsake(game, "tale", companionId) ? makeKeepsake(game, comp, "tale") : null;
 
     const sceneMsg: ChatMessage = {
       id: `bond_${companionId}_${Date.now()}`,
@@ -3540,7 +3592,7 @@ export default function App() {
           ? [...prev.storyFlags, step.setFlag]
           : prev.storyFlags;
 
-      return {
+      const after: GameState = {
         ...prev,
         stones: prev.stones - (step.reqStones ?? 0) + stonesReward,
         herbs: nextHerbs,
@@ -3575,9 +3627,10 @@ export default function App() {
           `${comp.name} Bond Quest (${nextStage}/${totalStages}) "${step.title}" completed (+${step.rewardInsight} Dao Insight, +${stonesReward} Stones)!`
         ),
       };
+      return keepsake ? grantKeepsake(after, companionId, "tale", keepsake) : after;
     });
 
-    showTaleScene(comp, nextStage - 1, false, stonesReward);
+    showTaleScene(comp, nextStage - 1, false, stonesReward, keepsake);
   };
 
   const handleResolveDispatch = (dispatchId: string, choiceIndex: number) => {
@@ -3728,11 +3781,13 @@ export default function App() {
   const momentBlocked =
     journalOpen || menuOpen || breakthroughOpen || Boolean(minigame) || settingsOpen || samsaraOpen || creatorOpen ||
     guideOpen || Boolean(pivotalScene) || rootOpen || Boolean(activeChatId) || Boolean(activeDispatch) || Boolean(gateGreetId) ||
-    Boolean(freeTalkId) || storyOpen || chronicleOpen || chapterCardIdx !== null || Boolean(discovery) || wordShown;
+    Boolean(freeTalkId) || storyOpen || chronicleOpen || chapterCardIdx !== null || Boolean(discovery) || wordShown ||
+    // Scenes of the court (a venture's trouble, a seal rite, an audience) are never interrupted either.
+    Boolean(troubleSceneId) || Boolean(sealScene) || Boolean(audienceId);
   // Moments that come by themselves (a hall memory, a gathering moment, a scene at work) take their turn like the
   // other cards, so hall memories don't chain one straight after another; the ones you just caused open at once.
   const pm = game.pendingMoment;
-  const momentKey = !pm || momentBlocked ? null : pm.kind === "hall" ? `hall:${pm.buildingId}` : pm.kind === "gather" ? `gather:${pm.nodeId}` : pm.kind === "work" ? `work:${pm.companionId}:${pm.index}` : null;
+  const momentKey = !pm || momentBlocked ? null : pm.kind === "hall" ? `hall:${pm.buildingId}` : pm.kind === "gather" ? `gather:${pm.nodeId}` : pm.kind === "work" ? `work:${pm.companionId}:${pm.index}` : pm.kind === "parcel" ? `parcel:${pm.itemId}` : null;
   const momentTurn = useCardTurn(momentKey);
   const momentOpen = Boolean(pm) && !momentBlocked && (momentKey == null || momentTurn);
   const closeMoment = () => setGame((prev) => resolveMoment(prev));
@@ -3835,6 +3890,17 @@ export default function App() {
   const troubleTurn = useCardTurn(troubleKey);
   const troubleCardComp = troubleKey && troubleTurn ? game.companions.find((c) => c.id === troubleKey) ?? null : null;
   const troubleSceneComp = troubleSceneId ? game.companions.find((c) => c.id === troubleSceneId) ?? null : null;
+  /** Answer a venture's trouble; steel is a real duel, fought in the Hunt (game/ventureDuel.ts). */
+  const handleTroubleAnswer = (id: string, kind: TroubleChoice) => {
+    if (kind !== "duel") {
+      setGame((prev) => answerTrouble(prev, id, kind, combatLevel(prev)));
+      return;
+    }
+    if (!handleStartVentureDuel(id)) return;
+    setTroubleSceneId(null);
+    setVenturesOpen(false);
+    handleActionJump("expeditions", "groves");
+  };
   /** From the ledger: her page, scrolled to her venture. */
   const goToVenture = (cid: string) => {
     setVenturesOpen(false);
@@ -4355,7 +4421,12 @@ export default function App() {
             onToggleCombatSpeed={handleToggleCombatSpeed}
             onToggleAutoScrolls={handleToggleAutoScrolls}
             onResolveVictory={handleResolveVictory}
-            onResolveGroveVictory={handleResolveGroveVictory}
+            onResolveGroveVictory={() => {
+              // A venture's trouble-maker felled: the trouble's outcome plays next (game/ventureDuel.ts).
+              const c = game.activeCombat;
+              handleResolveGroveVictory();
+              if (c?.outcome === "victory" && isVentureDuel(c.targetId)) setTroubleSceneId(ventureDuelCompanion(c.targetId));
+            }}
             onHuntGroveAgain={handleHuntGroveAgain}
             onGroveRepeatChange={handleGroveRepeatChange}
             groveRunWins={groveRun?.wins ?? 0}
@@ -4408,7 +4479,11 @@ export default function App() {
             onMentorCompanion={handleMentorCompanion}
             onAdvanceRecruitQuest={handleAdvanceRecruitQuest}
             onReapDomainBenefit={handleReapDomainBenefit}
-            onAdvanceMaidenQuest={handleAdvanceMaidenQuest}
+            onAdvanceMaidenQuest={(cid) => {
+              const comp = game.companions.find((x) => x.id === cid);
+              const done = handleAdvanceMaidenQuest(cid);
+              if (comp && done) showCourtTaleScene(comp, done.stepIndex, done.keepsake);
+            }}
             onAdvanceCompanionBondQuest={handleAdvanceCompanionBondQuest}
             onOpenChat={(id) => {
               setChatError(null);
@@ -4426,7 +4501,7 @@ export default function App() {
             onAutoEquipCompanion={handleAutoEquipCompanion}
             onMendBond={(id, i) => setGame((prev) => mendBond(prev, id, i))}
             onFundVenture={(id, answer) =>
-              setGame((prev) => (answer ? answerTrouble(prev, id, answer, combatLevel(prev)) : fundVenture(prev, id)))
+              answer ? handleTroubleAnswer(id, answer) : setGame((prev) => fundVenture(prev, id))
             }
             onOpenVentures={() => setVenturesOpen(true)}
             onSpendTime={(id, activity, i) => setGame((prev) => spendTime(prev, id, activity, i))}
@@ -4581,7 +4656,7 @@ export default function App() {
         <TroubleScene
           c={troubleSceneComp}
           game={game}
-          onAnswer={(id, k) => setGame((prev) => answerTrouble(prev, id, k, combatLevel(prev)))}
+          onAnswer={handleTroubleAnswer}
           onClose={() => setTroubleSceneId(null)}
         />
       )}

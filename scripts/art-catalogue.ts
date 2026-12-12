@@ -10,7 +10,8 @@ import { WORK_TOGETHER } from "../src/data/companions/workTogether";
 import { OUTFITS, OUTFIT_PIECES, outfitArtId } from "../src/data/skills/outfits";
 import { TROPHIES } from "../src/data/collection";
 import { GUARDIAN_CUBS } from "../src/data/martial/guardianMarks";
-import { DAO_KEYSTONES, DAO_SKILLS } from "../src/data/skillsAndQuests";
+import { DAO_KEYSTONES, DAO_SKILLS, MAIDEN_QUESTLINES } from "../src/data/skillsAndQuests";
+import { companionArtIds } from "../src/data/companionWardrobe";
 import { BRANCHES } from "../src/data/daoBranches";
 import { HANGOUTS } from "../src/game/livingTogether";
 import { TRIBULATIONS } from "../src/data/cultivation/tribulations";
@@ -73,10 +74,11 @@ export const FIGURE_GATHER_POSES = [
   // The Herb Terrace (components/sect/GardenStage.tsx) when you tend the beds yourself.
   "farming_tend",
 ];
-/** Which of each companion's ten main talks get a CG (components/FullscreenDialogueModal.tsx). */
 /** Petitioners' cut-out figures for the Throne Audience (petitioners/<figure>, docs/gemini-content/THRONE_BRIEF.md). */
 export const PETITIONER_FIGURES = ["farmer_elder", "merchant", "widow", "soldier", "monk", "scholar", "bandit", "demon_envoy", "righteous_envoy", "child"];
-export const KEY_TALKS = ["t01", "t05", "t10"];
+/** Every main talk (t01…t10) and every married-life talk (life01…life10) can have its own CG; the dialogue screen
+ *  shows artFor("talks", <talk id>) while the talk plays. */
+export const KEY_TALKS = [...Array(10)].flatMap((_, i) => [`t${String(i + 1).padStart(2, "0")}`, `life${String(i + 1).padStart(2, "0")}`]);
 export const WARDROBE_STANCES = ["sovereign", "blade", "ascend", "tea", "ease"];
 
 const uniq = (xs: string[]) => [...new Set(xs.filter(Boolean))];
@@ -125,7 +127,13 @@ export function buildCatalogue(): Record<string, string[]> {
     // Her tale's four chapters (components/companions/taleArt.ts): <id>_1…4, 16:9 like the bond scenes.
     // The turning-point talks in the dialogue screen (her first real talk, the middle one, the last), 4:5.
     talks: roster.flatMap((c) => KEY_TALKS.map((t) => `${c.id}_${t}`)),
-    tale: roster.flatMap((c) => (getCompanionPack(c.id)?.bondQuest?.steps ?? []).map((_, i) => `${c.id}_${i + 1}`)),
+    tale: [
+      ...roster.flatMap((c) => (getCompanionPack(c.id)?.bondQuest?.steps ?? []).map((_, i) => `${c.id}_${i + 1}`)),
+      // A sovereign's court tale (components/companions/taleArt.ts courtTaleArt): <id>_court1…3, 16:9.
+      ...MAIDEN_QUESTLINES.flatMap((q) => q.steps.map((_, i) => `${q.companionId}_court${i + 1}`)),
+    ],
+    // More looks (data/companionWardrobe.ts, COMPANION_ART_BRIEF.md): outfits (3:4), boudoir portraits (3:4), nights (4:5).
+    ...companionArtIds(roster),
     joint: uniq(JOINT_SCENES.map((j) => j.id)),
     // A bride's four great moments (docs/gemini-content/WEDDINGS_BRIEF.md): proposal (a realm sovereign's pact),
     // wedding, wedding night, morning after; 4:5 portrait.

@@ -55,7 +55,7 @@ import { personalize } from "../game/playerName";
 import { useWindowReady } from "./ui/useWindowReady";
 import { DaoImg } from "./DaoImg";
 import { ArtView } from "./ArtView";
-import { resolveConversationMoodIllustration } from "../data/companionIllustrations";
+import { nightPainting, resolveConversationMoodIllustration } from "../data/companionIllustrations";
 import { Button, InkIcon, Panel, ProgressBar, ScrollHeader, Seal, StatTile } from "./ui";
 import { Collapse, GiftTile, InfoRow, InkChoice } from "./companions/shared";
 
@@ -190,7 +190,10 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
   // talk has ended (its closing line showing) her mood portraits come back at once, without leaving the
   // conversation (playtest: the CG stayed until the conversation was reopened).
   const talkCg = dynamicBeat.episodeConcluded ? undefined : artFor("talks", dynamicBeat.episodeId);
-  const art = talkCg ? { ...moodArt, portraitUrl: talkCg, imageClassName: "object-cover object-top", imageFilter: undefined } : moodArt;
+  // When a turn draws the curtain (after her first night), one of her night paintings fills the screen instead.
+  const nightCg = lastTurnFade ? nightPainting(companion, (companion.trystCount ?? 0) + messages.length) : undefined;
+  const sceneCg = nightCg ?? talkCg;
+  const art = sceneCg ? { ...moodArt, portraitUrl: sceneCg, imageClassName: "object-cover object-top", imageFilter: undefined } : moodArt;
   const artKey = `${art.portraitUrl}_${art.mood}`;
   const firstArtKey = useRef(artKey);
 

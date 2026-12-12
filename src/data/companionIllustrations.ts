@@ -1,5 +1,6 @@
 import { ChatMessage, Companion, DialogueTone, EquipSlot, GearInstance, GearRarity } from "../types/game";
 import { artFor } from "./artRegistry";
+import { BOUDOIR_THEMES, LOOK_OUTFITS, NIGHT_THEMES } from "./companionWardrobe";
 import { levelForTier } from "../game/combatMath";
 
 export type CharacterIllustrationMood =
@@ -899,12 +900,35 @@ export function lingerieUnlocked(c: Pick<Companion, "id" | "gender" | "completed
   return hasLingeriePose(c) && (c.completedMilestones?.length ?? 0) >= LINGERIE_MIN_MILESTONES;
 }
 
-/** Every lingerie portrait she has: her ladder's pose 4, then the extra ones. */
+/** Every lingerie portrait she has: her ladder's pose 4, then the extra ones, then her painted boudoir portraits. */
 export function lingeriePortraits(c: Pick<Companion, "id" | "gender">): string[] {
   if (c.gender !== "female") return [];
   const ladder = COMPANION_ART_SETS[c.id] ?? [];
   const base = ladder.length > LINGERIE_POSE_INDEX ? [ladder[LINGERIE_POSE_INDEX]] : [];
-  return [...base, ...(COMPANION_LINGERIE[c.id] ?? [])];
+  return [...base, ...(COMPANION_LINGERIE[c.id] ?? []), ...boudoirPortraits(c).map((p) => p.url)];
+}
+
+// ----------------------------------------------------------------------------- more looks (companionWardrobe.ts)
+type Plate = { url: string; label: string };
+const painted = (category: string, id: string, slots: { id: string; name: string }[]): Plate[] =>
+  slots.flatMap((s) => {
+    const url = artFor(category, `${id}_${s.id}`);
+    return url ? [{ url, label: s.name }] : [];
+  });
+
+/** Her other outfits (looks/<id>_<outfit>), everyday looks rotated with her usual poses. */
+export const outfitLooks = (c: Pick<Companion, "id">): Plate[] => painted("looks", c.id, LOOK_OUTFITS);
+/** Her boudoir portraits (boudoir/<id>_<theme>), women; shown with her lingerie after her first night. */
+export const boudoirPortraits = (c: Pick<Companion, "id" | "gender">): Plate[] =>
+  c.gender === "female" ? painted("boudoir", c.id, BOUDOIR_THEMES) : [];
+/** Her night paintings with the Sovereign (nights/<id>_<theme>, 4:5), women, after her first night. */
+export const nightPaintings = (c: Pick<Companion, "id" | "gender">): Plate[] =>
+  c.gender === "female" ? painted("nights", c.id, NIGHT_THEMES) : [];
+/** One night painting for a talk that draws the curtain, rotating by `seed`; none before her first night. */
+export function nightPainting(c: Pick<Companion, "id" | "gender" | "completedMilestones">, seed: number): string | undefined {
+  if (!lingerieUnlocked(c)) return undefined;
+  const list = nightPaintings(c);
+  return list.length ? list[Math.abs(Math.floor(seed)) % list.length].url : undefined;
 }
 
 /** One lingerie portrait, rotating by `seed` (e.g. turns in the talk, or nights shared). */
@@ -1211,6 +1235,7 @@ export function resolveConversationMoodIllustration(
   const allowed = [...Array(poseCount).keys()].filter((i) => i !== lingerieIdx && i <= cap);
   const nearestAllowed = (want: number) => [...allowed].reverse().find((i) => i <= want) ?? allowed[0] ?? 0;
   let useLingerie = false;
+  let outfit: Plate | undefined;
 
   if (poseCount > 1 && allowed.length > 0) {
     if (female && (isFade || effectiveTone === "sultry")) {
@@ -1227,8 +1252,13 @@ export function resolveConversationMoodIllustration(
       if (canLingerie) useLingerie = true;
       else poseIndex = nearestAllowed(3);
     } else {
+      // Everyday: her usual poses, then her other outfits once painted (a new one each talk turn and each day).
       const base = nearestAllowed(poseIndex);
-      poseIndex = allowed[(allowed.indexOf(base) + companionTurns) % allowed.length];
+      const looks = outfitLooks(c);
+      const turn = allowed.indexOf(base) + companionTurns + (looks.length ? Math.floor(Date.now() / 86_400_000) : 0);
+      const k = turn % (allowed.length + looks.length);
+      if (k >= allowed.length) outfit = looks[k - allowed.length];
+      else poseIndex = allowed[k];
     }
   } else {
     poseIndex = Math.max(0, Math.min(poseCount - 1, poseIndex));
@@ -1253,14 +1283,14 @@ export function resolveConversationMoodIllustration(
   }
 
   const variant = variants.find((v) => v.mood === targetMood) ?? variants[0];
-  const resolvedUrl = useLingerie ? lingeriePortrait(c, companionTurns + (c.trystCount ?? 0)) : getCompanionArtByStage(c, poseIndex);
+  const resolvedUrl = useLingerie ? lingeriePortrait(c, companionTurns + (c.trystCount ?? 0)) : outfit?.url ?? getCompanionArtByStage(c, poseIndex);
   const clampedIdx = Math.max(0, Math.min(poseCount - 1, poseIndex));
 
   return {
     ...variant,
     portraitUrl: resolvedUrl,
     lookIndex: clampedIdx,
-    lookLabel: getCompanionLookLabel(clampedIdx, poseCount, c.gender),
+    lookLabel: outfit?.label ?? getCompanionLookLabel(clampedIdx, poseCount, c.gender),
     moodReason,
   };
 }

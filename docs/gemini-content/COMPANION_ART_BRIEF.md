@@ -1,4 +1,4 @@
-# Gemini brief: the companions, in full (2 pictures)
+# Gemini brief: the companions, in full (0 pictures)
 
 Names only: you already hold every companion's portraits, bond scenes and earlier paintings, and Mo Xuanye's
 wardrobe, so no references are packed. Keep every face, hair, eye colour and build exactly as in your earlier
@@ -15,7 +15,7 @@ pictures of them. Same hand-painted Chinese ink-and-watercolour (guofeng) style.
 | 4 | Outfits | 0 | 3:4, at least 900 × 1200 |
 | 5 | Boudoir portraits | 0 | 3:4, at least 900 × 1200 |
 | 6 | Nights | 0 | 4:5, 1080 × 1350 |
-| 7 | Relics and repaints | 2 | square 1024 |
+| 7 | Relics and repaints | 0 | square 1024 |
 
 All the women and men are adults. The intimate parts (5 and 6) are sensual and romantic, never explicit: bare
 shoulders, slipping silk, steam, an embrace, a kiss about to happen; no nudity and nothing graphic.
@@ -100,15 +100,10 @@ talks (faces upper middle). He is seen from behind or in profile, her face leads
 | Companion | id | | Themes |
 |---|---|---|---|
 
-## 7. Relics and repaints (2)
+## 7. Relics and repaints (0)
 Square 1024 × 1024, the single object on a fully transparent background, centred, about 75%; any glow inside the
 object only (no halo, no cream paper, no holes in pale parts). Relics are legendary gear icons that must read at 64 px.
 Repaints: your existing picture at the same path, same object, with only the fault fixed.
-
-| File | What it is | Fix |
-|---|---|---|
-| `trophies/ashen_wastes_unburied_marshal.webp` | Unburied Marshal's Seal: a bronze command seal | Cream glow cloud around it |
-| `trophies/coldiron_caverns_frost_golem.webp` | Rime of the Kneeling Sentinel: a slab of never-melting frost with gold inlay | Cream glow cloud around it |
 
 ## What to send back
 Zips with exactly these paths: `tale/…`, `talks/…`, `looks/…`, `boudoir/…`, `nights/…`, `figures/gather/…`,

@@ -509,7 +509,7 @@ export const HANDBOOK: HandbookChapter[] = [
       {
         heading: "Building",
         items: [
-          "Halls go from **Ruins** to **Restored** (Lv 1–3) to **Grand** (Lv 4+). One build at a time; builds finish offline.",
+          "Halls go from **Ruins** to **Restored** (Lv 1–3) to **Grand** (Lv 4+). One build at a time; builds finish offline. **Hurry** pays the builders to finish now: an hour of your Stone income for each hour still to go.",
           "Builds take real time, like any idle game: about **3 minutes** to restore a hall, 12 minutes for Lv 2, 35 minutes for Lv 3, 1½ hours for Lv 4, 4 hours for Lv 5, overnight for Lv 6–7 and up to **2 days** for the grandest levels. A well-suited Hall Master cuts it by up to about a third, and winning the Reinforce minigame speeds up the rest.",
           "Once companions have joined, a hall without a **Hall Master** still rebuilds, but 40% slower; a master who fits the hall makes it faster than ever.",
         ],

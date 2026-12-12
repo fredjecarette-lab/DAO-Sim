@@ -338,7 +338,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
                       {node.hiddenSpot && !isActive && <span className="shrink-0 text-[11px] font-bold text-gold">Hidden</span>}
                       {isActive && <span className="shrink-0 text-[11px] font-bold text-vermilion">Active</span>}
                     </div>
-                    <MetaLine parts={[`Lv.${node.reqLevel}`, fmtSec(node.durationMs / sp.mult), xpLabel(node.xp, level, node.reqLevel)]} />
+                    <MetaLine parts={[`Lv.${node.reqLevel}`, fmtSec(node.durationMs / sp.mult), xpLabel(node.xp, level, node.reqLevel, node.skill)]} />
                     <p className="sleek-hide text-[11.5px] leading-snug text-ink-3">
                       <span className="font-semibold text-ink-2">{node.name}</span> · {node.desc}
                     </p>
@@ -531,7 +531,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
                         {node.name} · {ZONES[regionIndexOf(node)]?.name}
                       </div>
                       <div className="text-[11.5px] tabular-nums text-ink-3">
-                        {fmtSec(node.durationMs / sp.mult)} · {xpLabel(node.xp, level, node.reqLevel)}
+                        {fmtSec(node.durationMs / sp.mult)} · {xpLabel(node.xp, level, node.reqLevel, node.skill)}
                       </div>
                     </div>
                     {open ? (

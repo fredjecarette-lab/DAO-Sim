@@ -59,8 +59,11 @@ const SECOND_FOR_SLOT: Partial<Record<EquipSlot, "mining" | "logging" | "hunting
   cape: "hunting",
   hands: "hunting",
 };
-/** Forging level needed for each zone's line, and the Artifact Forge hall level. */
-export const LINE_FORGING_LEVEL = [1, 7, 14, 21, 28, 35, 42, 49, 56, 63, 70, 77, 84, 91];
+/** The level of each zone's ground, which its line answers to (its materials open around it). */
+export const LINE_GROUND_LEVEL = [1, 7, 14, 21, 28, 35, 42, 49, 56, 63, 70, 77, 84, 91];
+/** Forging level needed for each zone's line: three quarters of the ground's level (week review, Dec 2026: the forge
+ *  trailed the hunt by several grounds). The Artifact Forge hall level is lineForgeHall. */
+export const LINE_FORGING_LEVEL = LINE_GROUND_LEVEL.map((l) => Math.max(1, Math.round(l * 0.75)));
 const lineForgeHall = (zi: number) => Math.min(10, 1 + Math.floor(zi * 0.7));
 
 function lineStats(zi: number, slot: EquipSlot, mult = 1): GearStats {

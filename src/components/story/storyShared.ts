@@ -6,6 +6,7 @@ import {
   evaluateStoryObjective,
   storyObjectiveProgress,
   storyStoneReward,
+  storyRestLeft,
   type StoryConditionStatus,
   type StoryObjectiveStatus,
 } from "../../data/storyQuests";
@@ -151,6 +152,12 @@ export function recruitHint(beat: MainStoryBeatDef, game: GameState, playerPower
 const GUEST_AT_GATE = "A guest is waiting at the Mountain Gate";
 
 function recruitWaitText(beat: MainStoryBeatDef, game: GameState, playerPower: number): string | null {
+  // Goals met, the story resting after the last scene (data/storyQuests.ts STORY_REST_MS).
+  const rest = storyRestLeft(game);
+  if (rest > 0 && evaluateStoryObjective(beat, game, playerPower).conditions.every((c) => c.met)) {
+    const min = Math.ceil(rest / 60_000);
+    return `The tale resumes in ${min < 60 ? `${min} min` : "an hour"}`;
+  }
   const conds = [{ objectiveType: beat.objectiveType, target: beat.target, targetId: beat.targetId }, ...(beat.also ?? [])];
   const need = conds.find((c) => c.objectiveType === "recruited" && storyObjectiveProgress("recruited", undefined, game, playerPower) < c.target);
   if (!need) return null;

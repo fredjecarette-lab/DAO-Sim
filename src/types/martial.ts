@@ -94,6 +94,9 @@ export interface MonsterStats {
 export interface MartialState {
   /** Your health while hunting (kept between fights; refills when you stop). */
   hp: number;
+  /** When `hp` was last set (each hunting step, a stop, a fall-back): out of the hunt it comes back over time
+   *  (MARTIAL_TUNING.restRegenPerSec). Older saves have none and start a hunt at full health. */
+  hpAt?: number;
   /** Fighting style in use (gear loadout follows it). */
   style: CombatStyle;
   /** Eat the provision dish when health falls below this share of max (0.2–0.9). */

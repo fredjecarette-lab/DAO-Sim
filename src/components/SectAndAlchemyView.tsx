@@ -51,7 +51,7 @@ import {
 import { BuildingVectorIcon, SECT_STYLE_OPTIONS } from "./InteractiveSectMap";
 import { MountainSectMap, STROLL_ROUTES } from "./sect/MountainSectMap";
 import { VisualSpiritGarden } from "./VisualSpiritGarden";
-import { JobProgressCard, STATION_GLYPH } from "./JobProgressCard";
+import { JobProgressCard, STATION_GLYPH, buildHurry } from "./JobProgressCard";
 import { JobStation, TimedJob } from "../data/timedActions";
 import { CompendiumAndSamsaraPanel, ForgePanel, GatherPanel, ScrollsPanel } from "./CraftingAndGatheringView";
 import { CollectionTab } from "./journal/CollectionTab";
@@ -227,6 +227,8 @@ interface SectAndAlchemyViewProps {
   onFocusJob: (station: JobStation) => void;
   onChangeSectStyle: (style: SectStyleId) => void;
   onUpgradeBuilding: (buildingId: string) => void;
+  /** Pay stones to finish the running build now. */
+  onHurryBuild?: () => void;
   onSelectSeed: (key: CropKey) => void;
   onTapPlot: (index: number) => void;
   onWaterAll: () => void;
@@ -333,6 +335,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
   arrivedVisitorsCount,
   jobs,
   onFocusJob,
+  onHurryBuild,
   onChangeSectStyle,
   bountyActions,
   onVisitGate,
@@ -442,7 +445,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
         </div>
       )}
 
-      {buildJob && <JobProgressCard station="build" job={buildJob} idleHint="" onFocus={onFocusJob} />}
+      {buildJob && <JobProgressCard station="build" job={buildJob} idleHint="" onFocus={onFocusJob} hurry={buildHurry(game, onHurryBuild)} />}
 
       {/* The painted map */}
       <Panel padding="none" animate>
@@ -650,6 +653,7 @@ const BuildingScreen: React.FC<
   jobs,
   onFocusJob,
   onUpgradeBuilding,
+  onHurryBuild,
   onSelectSeed,
   onTapPlot,
   onWaterAll,
@@ -769,6 +773,7 @@ const BuildingScreen: React.FC<
           buildJob={jobFor("build")}
           onUpgrade={onUpgradeBuilding}
           onFocusJob={onFocusJob}
+          onHurryBuild={onHurryBuild}
         >
           {buildingId === "herb_terrace" && <SoilUpgradesSection game={game} onUpgradeSoil={onUpgradeSoil} />}
         </BuildingUpgradesPanel>

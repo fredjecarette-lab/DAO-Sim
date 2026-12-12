@@ -193,7 +193,7 @@ import type { SectPulseEvent } from "../src/types/game";
 import { SOCIAL_PACING, canAutoWhisper, canMessage, canObserve, countSocial, talkedRecently } from "../src/game/socialClock";
 import { COMPANION_LIVING } from "../src/data/companions";
 import { closenessContent, closenessKinds, hangoutToday, queueReactions, shareCloseness, spendTime } from "../src/game/livingTogether";
-import { GEAR_LINE_RECIPES } from "../src/data/martial/gearLines";
+import { GEAR_LINE_RECIPES, LINE_GROUND_LEVEL } from "../src/data/martial/gearLines";
 import { refillBounties, getBounties, bountyDef, bountyAmount, bountySpareGear, claimBounty, swapBounty, bountyAvailable, bountyReward, bountiesNeedRefill, BOUNTY_TUNING } from "../src/game/bounties";
 import { BOUNTY_POOL } from "../src/data/bounties";
 import { BOND_LADDER } from "../src/data/companions/bondLadder";
@@ -342,10 +342,11 @@ test("campaign preparation counts: a full kit and supplies, each gap costs on th
   const bare = evaluateCampaignPrep({ ...base, pills: { ...base.pills, qiPill: 0 } }, target, 10);
   assert.ok(!bare.gearOk && !bare.suppliesOk && !bare.provisionsOk, "a bare cultivator passes nothing");
   const marchBare = campaignMarchStart(bare);
-  // Three pieces are not a kit; the kit is of the boss's tier, and pieces count only once you can wear them.
+  // Two pieces are not a kit; a piece of the boss's tier or the one below counts, only once you can wear it.
   const tier = bare.gearTier;
-  assert.equal(tier, 2, "the first campaign boss (Lv.11) asks for tier 2");
-  const recipes = FORGE_RECIPES.filter((r) => r.tier === tier && !r.legendary && r.slot);
+  assert.equal(tier, 1, "the first campaign boss (Lv.11, tier 2) takes tier 1 or better");
+  // Pieces one tier above the asked one (they count, and need Lv.12 to wear).
+  const recipes = FORGE_RECIPES.filter((r) => r.tier === tier + 1 && !r.legendary && r.slot);
   const bySlot = new Map<string, (typeof recipes)[number]>();
   for (const r of recipes) if (!bySlot.has(r.slot)) bySlot.set(r.slot, r);
   const kit = (n: number) => {
@@ -355,7 +356,7 @@ test("campaign preparation counts: a full kit and supplies, each gap costs on th
   };
   const unworn = kit(6);
   assert.ok(!evaluateCampaignPrep({ ...unworn, skillXp: base.skillXp }, target, 10).gearOk, "pieces above your level counted");
-  assert.ok(!evaluateCampaignPrep(kit(3), target, 10).gearOk, "three pieces passed the gear check");
+  assert.ok(!evaluateCampaignPrep(kit(2), target, 10).gearOk, "two pieces passed the gear check");
   const fed = { ...kit(6), lifeSkills: { ...base.lifeSkills, provisionDishId: "grilled_minnow", dishes: { ...base.lifeSkills.dishes, grilled_minnow: 9 } } } as typeof base;
   const ready = evaluateCampaignPrep({ ...fed, pills: { ...base.pills, qiPill: 9 }, scrolls: { ...base.scrolls, shieldTalisman: 3 } }, target, 10);
   assert.ok(ready.gearOk && ready.suppliesOk && ready.provisionsOk, JSON.stringify({ g: ready.gearPieces, n: ready.needPieces, d: ready.dishCount }));
@@ -638,7 +639,7 @@ test("lanterns, gazetteers and petitions: earned, sealed, granted", () => {
 test("skilling outfits turn up while you work and add experience", () => {
   const base = normalizeState(JSON.parse(JSON.stringify(defaultState())));
   assert.equal(outfitXpBonus(base, "cooking"), 0, "an empty garb gives experience");
-  // Cooking at your level turns up pieces (about one per four hours); a night of Lv.1 minnows at Lv.40 hardly any.
+  // Cooking at your level turns up pieces (about one per twenty hours); a night of Lv.1 minnows at Lv.40 hardly any.
   const at = (lvl: number) => ({ ...base, skillXp: { ...base.skillXp, cooking: XP_TABLE[lvl] }, resources: Object.fromEntries(Object.keys(base.resources).map((k) => [k, 1e6])), herbs: Object.fromEntries(Object.keys(base.herbs).map((k) => [k, 1e6])) }) as typeof base;
   const cookFor = (s0: typeof base, dishId: string, orders: number) => {
     let s = s0;
@@ -648,10 +649,10 @@ test("skilling outfits turn up while you work and add experience", () => {
     }
     return s;
   };
-  // A dish at the cook's level (Lv.40 levels slowly, so it stays fitting): about nine pieces' worth of chances.
+  // A dish at the cook's level (Lv.40 levels slowly, so it stays fitting): about seven pieces' worth of chances.
   const fitting = DISHES.filter((d) => d.reqLevel <= 40).at(-1)!;
-  const done = cookFor(at(40), fitting.id, 3);
-  assert.ok(outfitOwned(done, "cooking").length >= 1, "36 hours of fitting cooking found nothing");
+  const done = cookFor(at(40), fitting.id, 12);
+  assert.ok(outfitOwned(done, "cooking").length >= 1, "six days of fitting cooking found nothing");
   assert.ok(outfitXpBonus(done, "cooking") >= 0.01, "a piece gave no experience");
   let outgrown = 0;
   for (let t = 0; t < 20; t++) outgrown += outfitOwned(cookFor(at(60), DISHES[0].id, 1), "cooking").length;
@@ -2581,7 +2582,8 @@ test("every region has its main spot per craft, extras by its land, and each ext
   const needs = new Map<string, number[]>();
   const add = (mats: Record<string, number> | undefined, level: number) =>
     Object.keys(mats ?? {}).forEach((k) => needs.set(k, [...(needs.get(k) ?? []), level]));
-  FORGE_RECIPES.forEach((r) => add(r.materials as Record<string, number>, r.reqSkillLevel));
+  // A gear line answers to its ground's level (its Forging ask is three quarters of it).
+  FORGE_RECIPES.forEach((r) => add(r.materials as Record<string, number>, r.line !== undefined && !r.legendary ? LINE_GROUND_LEVEL[r.line] : r.reqSkillLevel));
   SCROLL_RECIPES.forEach((r) => add(r.materials as Record<string, number>, r.reqSkillLevel));
   PILLS.forEach((p) => add((p as { materials?: Record<string, number> }).materials, p.reqSkillLevel));
   DISHES.forEach((d) => add(d.materials as Record<string, number>, d.reqLevel));

@@ -22,9 +22,11 @@ export const SKILL_TUNING = {
    *  Meditation run around the clock: worked full time, a gathering skill or fighting art reaches about Lv.30 on day 1,
    *  Lv.50 on day 3, Lv.70 in a week and Lv.99 in about two weeks (owner, Dec 2026: "getting to 99 if you only do one
    *  skill within a week or 2 is fine since you probably need to spread your time"); Meditation, always on, about a
-   *  month (measured with scripts/paceSim.ts). */
+   *  month (measured with scripts/paceSim.ts). Crafts are held back by their materials and recipe tiers more than by
+   *  XP (week review, Dec 2026: at full XP they still reach only about Lv.60 in a week), so their opening is gentler
+   *  (about Lv.15-20 after the first day) and the late levels quicken to match the other skills. */
   xpPace: {
-    craft: [[1, 0.35], [15, 0.42], [30, 0.63], [38, 0.81], [45, 1]],
+    craft: [[1, 0.6], [15, 0.7], [30, 1], [70, 1.2], [82, 1.8], [90, 2.6], [99, 3]],
     gather: [[1, 0.35], [15, 0.42], [24, 0.58], [32, 0.38], [45, 0.48], [55, 0.45], [62, 0.53], [70, 0.72], [76, 0.95], [82, 1.8], [88, 3.8], [94, 7], [99, 9]],
     combat: [[1, 0.35], [15, 0.42], [24, 0.62], [32, 0.6], [45, 0.82], [55, 0.82], [62, 0.97], [70, 1.5], [78, 1.7], [84, 2.8], [88, 4.2], [93, 5.2], [99, 6.5]],
     meditation: [[1, 1], [30, 1], [40, 0.88], [50, 0.97], [58, 0.82], [64, 0.97], [70, 1.1], [76, 1.45], [82, 1.9], [88, 2.7], [93, 3.2], [99, 3.9]],

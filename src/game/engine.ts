@@ -15,8 +15,8 @@ import { GARDEN_TUNING, emptyPlot, harvestPlot, plotOpen } from "../data/garden"
 import { mandateStatus, tendGardenMandate } from "./gardenMandate";
 import { LIBRARY_STUDIES, TRAINING_DRILLS } from "../data/sectBuildings";
 import { TimedJob, jobUnitsDue } from "../data/timedActions";
-import { outgrownXpMult } from "../data/skills/xp";
-import { afterClassicCraftUnit, craftFailChance, finishLifeCraftUnit, gainFarmingHarvest, stepLifeSkills } from "./skillsEngine";
+import { outgrownXpMult, paceXpMult } from "../data/skills/xp";
+import { addSkillXp, afterClassicCraftUnit, craftFailChance, finishLifeCraftUnit, gainFarmingHarvest, stepLifeSkills } from "./skillsEngine";
 import { getMeditationSpot } from "../data/skills/inner";
 import { effectiveComprehension } from "../data/cultivation/bonuses";
 import { CULTIVATION_TUNING } from "../data/cultivation/tuning";
@@ -97,11 +97,15 @@ export function stepGatheringAndStewards(
   // The garden mandate (S-rank Herb Terrace master): harvests and replants from her seed list, online on the
   // pulse and over the time away (elapsedMs is the capped gap then). It replaces the steward's garden round.
   const mandateOn = Boolean(prev.gardenMandate?.seeds.length) && mandateStatus(prev).ok;
-  if (mandateOn && (runStewardPulse || elapsedMs > 10_000)) {
+  // A Garden Steward keeps the terraces over the time away too, the same way with your chosen seed (week review,
+  // Dec 2026: the garden stood still offline, so Farming and the cauldron starved most of the day).
+  const stewardAway = !mandateOn && !runStewardPulse && elapsedMs > 10_000 && Boolean(prev.stewards?.garden) && Boolean(CROPS[prev.selectedSeed]);
+  if ((mandateOn && (runStewardPulse || elapsedMs > 10_000)) || stewardAway) {
     const now = Date.now();
     const terrace = prev.buildings.herb_terrace ?? 0;
     const doubleChance = Math.min(0.95, 0.25 + terrace * 0.12 + rates.skillBonuses.doubleHarvestBonus);
-    const r = tendGardenMandate(prev, now, now - elapsedMs, rates.growTimeMult, doubleChance);
+    const tended = stewardAway ? { ...prev, gardenMandate: { seeds: [prev.selectedSeed] } } : prev;
+    const r = tendGardenMandate(tended, now, now - elapsedMs, rates.growTimeMult, doubleChance);
     if (r) {
       nextPlots = r.plots;
       nextHerbs = r.herbs;
@@ -339,14 +343,11 @@ function finishClassicJob(prev: GameState, job: TimedJob, focusNote: string): Ga
       rates.skillBonuses.rareForgeBonus
     );
     const item = createGearInstance(recipe, rarity);
-    return {
+    // Through addSkillXp with the pace curve, like every craft (it skipped both, and the level rewards with them).
+    const forgeLv = getIdleSkillLevel(prev.skillXp.forging ?? 0);
+    const forgeXp = Math.round(recipe.xp * rates.skillBonuses.skillXpMult * outgrownXpMult(forgeLv, recipe.reqSkillLevel) * paceXpMult("forging", forgeLv));
+    return addSkillXp({
       ...prev,
-      skillXp: {
-        ...prev.skillXp,
-        forging:
-          (prev.skillXp.forging ?? 0) +
-          Math.round(recipe.xp * rates.skillBonuses.skillXpMult * outgrownXpMult(getIdleSkillLevel(prev.skillXp.forging ?? 0), recipe.reqSkillLevel)),
-      },
       inventoryGear: [item, ...prev.inventoryGear],
       counters: { ...prev.counters, forged: (prev.counters?.forged ?? 0) + 1 },
       dailyQuests: advanceQuestProgress(prev.dailyQuests, "forge", 1),
@@ -360,7 +361,7 @@ function finishClassicJob(prev: GameState, job: TimedJob, focusNote: string): Ga
       ),
       // A masterwork is shown as a moment of its own (MomentDialog).
       ...(item.masterLore && !prev.pendingMoment ? { pendingMoment: { kind: "masterwork" as const, gearUid: item.uid } } : {}),
-    };
+    }, "forging", forgeXp);
   }
   if (job.station === "scribe") {
     const recipe = SCROLL_RECIPES.find((r) => r.key === job.targetId);
@@ -378,17 +379,13 @@ function finishClassicJob(prev: GameState, job: TimedJob, focusNote: string): Ga
     // A regional specialty written for the first time keeps its permanent bonus.
     const spec = SPECIALTY_BY_KEY.get(key);
     const firstSpecialty = Boolean(spec) && !(prev.specialtiesMade ?? []).includes(key);
-    return {
+    const scribeLv = getIdleSkillLevel(prev.skillXp.scribing ?? 0);
+    const scribeXp = Math.round(recipe.xp * rates.skillBonuses.skillXpMult * outgrownXpMult(scribeLv, recipe.reqSkillLevel) * paceXpMult("scribing", scribeLv));
+    return addSkillXp({
       ...prev,
       resources,
       ...(firstSpecialty ? { specialtiesMade: [...(prev.specialtiesMade ?? []), key] } : null),
       scrolls: { ...prev.scrolls, [key]: (prev.scrolls[key] ?? 0) + 1 },
-      skillXp: {
-        ...prev.skillXp,
-        scribing:
-          (prev.skillXp.scribing ?? 0) +
-          Math.round(recipe.xp * rates.skillBonuses.skillXpMult * outgrownXpMult(getIdleSkillLevel(prev.skillXp.scribing ?? 0), recipe.reqSkillLevel)),
-      },
       counters: { ...prev.counters, scribed: (prev.counters?.scribed ?? 0) + 1 },
       dailyQuests: advanceQuestProgress(prev.dailyQuests, "scribe", 1),
       discoveredIds: addDiscoveries(prev.discoveredIds, [`scroll:${key}`]),
@@ -398,7 +395,7 @@ function finishClassicJob(prev: GameState, job: TimedJob, focusNote: string): Ga
         `Scribed ${recipe.name}${focusNote}${saveMats ? " (materials preserved!)" : ""}.` +
           (firstSpecialty && spec ? ` The first of its kind: ${effectsText(spec.permanent)} for good.` : "")
       ),
-    };
+    }, "scribing", scribeXp);
   }
   if (job.station === "library") {
     const def = LIBRARY_STUDIES.find((d) => d.id === job.targetId);

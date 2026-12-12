@@ -17,6 +17,7 @@ import { groveCreatureArt } from "../../data/groveCreatures";
 import { ZONES } from "../../data/martial/zones";
 import type { GroveSpoils } from "../../game/groveSpoils";
 import { groveRepeatPref, setGroveRepeatPref } from "../../utils/duelPrefs";
+import { TROUBLE_EXTRA } from "../../game/patronage";
 import { RARITY_STYLE, RESOURCES } from "../../data/craftingData";
 import { RELIC_BY_REALM } from "../../data/martial/campaignRelics";
 import { FAVOUR_SHRUGGED } from "../../data/invaderLines";
@@ -117,7 +118,13 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
   const ongoing = combat.outcome === "ongoing";
   const enemyAtk = target?.enemyAtk ?? grove?.enemyAtk ?? 12;
   const enemyName = target ? target.enemyName : grove?.enemyName ?? "";
+  // A venture's trouble-maker (game/ventureDuel.ts): fought once, at her venture, never farmed.
+  const venture = Boolean(grove?.id.startsWith("venture_"));
   const enemyArt = (() => {
+    if (grove && venture) {
+      const pool = INVADER_STAND_IN.map((id) => artFor("creatures", id)).filter((x): x is string => !!x);
+      return pool.length ? { src: pool[hashId(grove.id) % pool.length], silhouette: true } : undefined;
+    }
     if (grove) {
       // A zone guardian (an old save mid-duel) wears its own creature painting.
       const src = grove.id.startsWith("zoneboss_")
@@ -135,13 +142,15 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
   })();
   const placeName = target?.name ?? grove?.name ?? "";
   // Behind the fight: a grove's hunting ground, a guardian's own ground, a realm's domain painting.
-  const arenaBackdrop = grove
+  const arenaBackdrop = grove && venture
+    ? artFor("ventures", grove.id.slice("venture_".length), "mid") ?? artFor("zones", "bamboo_hollows", "mid")
+    : grove
     ? artFor("zones", grove.id.startsWith("zoneboss_") ? grove.id.slice(9) : GROVE_ZONE[grove.id] ?? "bamboo_hollows", "mid")
     : target
     ? artFor("domains", target.id, "mid")
     : undefined;
   // Farming a grove or a guardian: the duel repeats after each win until you stop (App.tsx).
-  const repeatable = Boolean(grove && onHuntGroveAgain);
+  const repeatable = Boolean(grove && onHuntGroveAgain && !venture);
   const [repeat, setRepeatState] = useState(groveRepeatPref);
   const setRepeat = (next: boolean) => {
     setRepeatState(next);
@@ -178,10 +187,10 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
     <Panel animate className="space-y-4">
       {/* Header */}
       <div className="flex items-start gap-2.5">
-        <Seal glyph={target ? "征" : "獵"} size={30} />
+        <Seal glyph={target ? "征" : venture ? "禍" : "獵"} size={30} />
         <div className="min-w-0 flex-1">
           <div className="truncate text-[11px] font-bold uppercase tracking-[0.1em] text-vermilion">
-            {target ? "Realm invasion" : "Grove hunt"} · Round {combat.turn}
+            {target ? "Realm invasion" : venture ? "Trouble" : "Grove hunt"} · Round {combat.turn}
             {weaken > 0 ? ` · Foe −${weaken}% ATK` : ""}
           </div>
           <h3 className="line-clamp-2 font-heading text-[16px] font-extrabold leading-snug text-ink">{placeName}</h3>
@@ -230,6 +239,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
         weaponName={weaponName}
         enemyName={enemyName}
         enemyKind={target ? "guardian" : "beast"}
+        enemyLabel={venture ? "Champion" : undefined}
         enemyArt={enemyArt}
         enemyAtk={enemyAtk}
         partyMembers={partyMembers}
@@ -257,16 +267,16 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
         open={combat.outcome === "victory" && Boolean(grove) && !(repeatable && repeat)}
         onClose={() => onResolveGroveVictory?.()}
         closeLabel="Claim"
-        title={grove ? (grove.id.startsWith("zoneboss_") ? `${grove.enemyName} has fallen!` : "Grove cleared!") : ""}
+        title={grove ? (venture ? "Settled with steel" : grove.id.startsWith("zoneboss_") ? `${grove.enemyName} has fallen!` : "Grove cleared!") : ""}
         subtitle={grove?.name}
         glyph="勝"
         footer={
           grove ? (
-            <div className="grid grid-cols-2 gap-2">
-              <Button fx="shimmer" variant="ghost" onClick={() => onResolveGroveVictory?.()}>
+            <div className={cx("grid gap-2", !venture && "grid-cols-2")}>
+              <Button fx="shimmer" variant={venture ? "gold" : "ghost"} onClick={() => onResolveGroveVictory?.()}>
                 Claim
               </Button>
-              {onHuntGroveAgain ? (
+              {onHuntGroveAgain && !venture ? (
                 <Button variant="jade" onClick={() => onHuntGroveAgain(grove.id)}>
                   Claim &amp; hunt again
                 </Button>
@@ -278,7 +288,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
         {grove && (
           <>
             <p className="text-[12.5px] text-ink-3">
-              {grove.id.startsWith("zoneboss_") ? "Opens the next ground at its realm" : "Fighting skills trained"}
+              {venture ? `${TROUBLE_EXTRA.duel.text} · Fighting skills trained` : grove.id.startsWith("zoneboss_") ? "Opens the next ground at its realm" : "Fighting skills trained"}
             </p>
             {spoils && (
               <SpoilChips
@@ -464,6 +474,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
         <p className="text-[12.5px] leading-relaxed text-ink-2">
           Too strong for now · raise your style and Iron Body, better gear, bring pills and talismans
         </p>
+        {venture && <p className="mt-1 text-[12.5px] font-semibold text-ink">Nothing lost · the trouble waits for your answer</p>}
       </SpoilsCard>
     </Panel>
   );

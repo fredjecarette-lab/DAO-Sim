@@ -16,7 +16,8 @@ import { getMartial } from "../game/martialEngine";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { HuntingGrounds } from "./world/HuntingGrounds";
 import { GroveList } from "./world/GroveList";
-import { findDuelTarget } from "../game/martialEngine";
+import { findDuelTarget, isVentureDuel } from "../game/martialEngine";
+import { ventureDuelSpoils } from "../game/ventureDuel";
 import { shortName } from "../data/domains";
 import { REALM_TARGETS, TRAINING_MISSIONS } from "../data/gameData";
 import { WorldTravelView } from "./WorldTravelView";
@@ -309,7 +310,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
       : null;
   const activeGrove =
     activeCombat && isGroveCombat
-      ? findDuelTarget(activeCombat.targetId)
+      ? findDuelTarget(activeCombat.targetId, activeCombat.foeLevel)
       : null;
 
   // Duels and campaigns are measured against your Combat Level (the Martial overhaul), not your realm or sect.
@@ -529,7 +530,13 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
               <CombatPanel
                 combatStyle={getMartial(gameState).style}
                 combat={activeCombat}
-                spoils={activeCombat.outcome === "victory" && activeCombat.mode === "grove" ? rollGroveSpoils(gameState, activeCombat) : null}
+                spoils={
+                  activeCombat.outcome !== "victory" || activeCombat.mode !== "grove"
+                    ? null
+                    : isVentureDuel(activeCombat.targetId)
+                      ? { stones: 0, resources: [], gear: ventureDuelSpoils(gameState, activeCombat) }
+                      : rollGroveSpoils(gameState, activeCombat)
+                }
                 guardianMark={
                   activeCombat.outcome === "victory" && activeCombat.targetId.startsWith("zoneboss_")
                     ? guardianMarkOnWin(gameState, activeCombat.targetId.slice("zoneboss_".length))

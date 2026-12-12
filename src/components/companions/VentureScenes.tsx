@@ -18,6 +18,7 @@ import {
 } from "../../game/patronage";
 import { artFor } from "../../data/artRegistry";
 import { combatLevel } from "../../game/martialEngine";
+import { ventureDuelLevel } from "../../game/ventureDuel";
 import { ParchmentDialog } from "../cultivate/ParchmentDialog";
 import { Prose } from "../journal/FateLedger";
 import { Button, Seal, cx } from "../ui";
@@ -110,6 +111,7 @@ export const TroubleScene: React.FC<{
   const tr = story.trouble;
   const shown = answered ?? (picked ? tr.options.find((o) => o.kind === picked) : undefined);
   const lv = combatLevel(game);
+  const duelLv = ventureDuelLevel(game);
   const him = c.gender === "male";
   return (
     <WeddingFrame
@@ -149,7 +151,8 @@ export const TroubleScene: React.FC<{
                 type="button"
                 disabled={!ready.ok}
                 onClick={() => {
-                  setPicked(o.kind);
+                  // Steel is fought out first (game/ventureDuel.ts): the answer is given only by winning.
+                  if (o.kind !== "duel") setPicked(o.kind);
                   onAnswer(c.id, o.kind);
                 }}
                 className={cx(
@@ -162,7 +165,8 @@ export const TroubleScene: React.FC<{
                   <span className="block text-[13.5px] font-semibold leading-snug text-ink">{o.label}</span>
                   <span className="block text-[11.5px] text-ink-3">
                     {o.kind === "pay" && `${PATRONAGE_RULES.troublePay.toLocaleString()}◆ · `}
-                    {ready.ok ? extra : `Needs ${ready.need}`}
+                    {o.kind === "duel" && `Duel · Lv ${duelLv} · `}
+                    {ready.ok ? (o.kind === "duel" ? `${extra} · gear` : extra) : `Needs ${ready.need}`}
                   </span>
                 </span>
               </button>

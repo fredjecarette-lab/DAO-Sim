@@ -159,6 +159,7 @@ export function stepVentures(state: GameState, now = Date.now(), rnd: () => numb
     let gear: GearInstance[] = parcel?.gear ? [...parcel.gear] : [];
     let deliveries = vs.deliveries ?? 0;
     let note: string | undefined;
+    const gearBefore = gear.length;
     for (let i = 0; i < n; i++) {
       const d = rollDelivery(next, v, tier, rnd);
       goods = mergeGoods(goods, d.goods);
@@ -169,18 +170,35 @@ export function stepVentures(state: GameState, now = Date.now(), rnd: () => numb
     const nextVs: VentureState = { ...vs, lastReturnAt: vs.lastReturnAt + due * RETURN_EVERY_MS, deliveries };
     next = { ...next, ventures: { ...(next.ventures ?? {}), [id]: nextVs } };
     if (n < 1) continue;
+    // Gear or a note in it: it comes as a small card too (queueParcelMoment); plain goods wait in Messages.
+    const worthACard = gear.length > gearBefore || Boolean(note);
     if (parcel) {
       next = {
         ...next,
         inbox: (next.inbox ?? []).map((m) =>
-          m.id === parcel.id ? { ...m, at: now, read: false, goods, gear, count: (m.count ?? 0) + n, text: note ?? m.text } : m
+          m.id === parcel.id
+            ? { ...m, at: now, read: false, goods, gear, count: (m.count ?? 0) + n, text: note ?? m.text, ...(worthACard ? { momentDue: true } : {}) }
+            : m
         ),
       };
     } else {
-      next = addToInbox(next, { kind: "parcel", companionId: id, at: now, goods, gear, count: n, ...(note ? { text: note } : {}) });
+      next = addToInbox(next, { kind: "parcel", companionId: id, at: now, goods, gear, count: n, ...(note ? { text: note } : {}), ...(worthACard ? { momentDue: true } : {}) });
     }
   }
-  return next;
+  return queueParcelMoment(next);
+}
+
+/** One delivery card at a time, and only when no other moment waits: the first parcel with gear or a note in it
+ *  becomes the waiting moment (MomentDialog); the rest wait their turn, and plain parcels stay in Messages. */
+export function queueParcelMoment(state: GameState): GameState {
+  if (state.pendingMoment) return state;
+  const due = (state.inbox ?? []).find((m) => uncollected(m) && m.momentDue);
+  if (!due) return state;
+  return {
+    ...state,
+    pendingMoment: { kind: "parcel", itemId: due.id },
+    inbox: (state.inbox ?? []).map((m) => (m.id === due.id ? { ...m, momentDue: false } : m)),
+  };
 }
 
 /** Collect a parcel: its goods go into your bag (stones and Insight straight to you). */
@@ -214,8 +232,14 @@ export function collectParcel(state: GameState, itemId: string): GameState {
     scrolls,
     lifeSkills: next.lifeSkills ? { ...next.lifeSkills, dishes } : next.lifeSkills,
     inventoryGear: [...(next.inventoryGear ?? []), ...(m.gear ?? [])],
-    inbox: (next.inbox ?? []).map((x) => (x.id === itemId ? { ...x, claimed: true, read: true } : x)),
+    inbox: (next.inbox ?? []).map((x) => (x.id === itemId ? { ...x, claimed: true, read: true, momentDue: false } : x)),
   };
+  // Collected from Messages while its card waited: the card goes (the next hall memory, if any, takes its place).
+  const pm = next.pendingMoment;
+  if (pm?.kind === "parcel" && pm.itemId === itemId) {
+    const [nextHall, ...restHalls] = next.hallMemoryQueue ?? [];
+    next = { ...next, pendingMoment: nextHall ? { kind: "hall", buildingId: nextHall } : undefined, hallMemoryQueue: nextHall ? restHalls : next.hallMemoryQueue };
+  }
   return next;
 }
 

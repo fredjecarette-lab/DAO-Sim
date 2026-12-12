@@ -10,7 +10,7 @@ import { COMBAT, STANCE_SHARES, levelForTier, tierForLevel, typicalWeapon, VITAL
 import { ZONES } from "../data/martial/zones";
 import { REALMS, calculateEconomyRates } from "../data/gameData";
 import { DISHES, getDish } from "../data/skills/recipes";
-import { XP_TABLE, earlyXpMult, levelForXp } from "../data/skills/xp";
+import { XP_TABLE, paceXpMult, levelForXp } from "../data/skills/xp";
 import { FORGE_RECIPES, RESOURCES, SECRET_GROVES, createGearInstance, getEffectiveGearStats, rollDropRarity } from "../data/craftingData";
 import { LEGENDARY_RECIPES, SET_BONUS, gearDropRecipe } from "../data/martial/gearLines";
 import { addSkillXp } from "./skillsEngine";
@@ -397,8 +397,8 @@ export function combatLevel(state: GameState): number {
 export function grantCombatXp(state: GameState, xp: number, now = Date.now()): GameState {
   const m = getMartial(state);
   const sh = STANCE_SHARES[m.stance ?? "balanced"];
-  // The first levels of each art take their time, as the crafts' do (data/skills/xp.ts earlyXpMult).
-  const part = (skill: string, share: number) => Math.round(xp * share * earlyXpMult(skill, skillLv(state, skill)));
+  // Each art levels at the pace of SKILL_TUNING.xpPace (data/skills/xp.ts paceXpMult).
+  const part = (skill: string, share: number) => Math.round(xp * share * paceXpMult(skill, skillLv(state, skill)));
   let next = addSkillXp(state, m.style, part(m.style, sh.style), now);
   next = addSkillXp(next, "might", part("might", sh.might), now);
   next = addSkillXp(next, "ironbody", part("ironbody", sh.ironbody), now);
@@ -410,7 +410,7 @@ export function grantCombatXp(state: GameState, xp: number, now = Date.now()): G
 export function combatXpSpread(state: GameState): number {
   const m = getMartial(state);
   const sh = STANCE_SHARES[m.stance ?? "balanced"];
-  const at = (skill: string) => earlyXpMult(skill, skillLv(state, skill));
+  const at = (skill: string) => paceXpMult(skill, skillLv(state, skill));
   return sh.style * at(m.style) + sh.might * at("might") + sh.ironbody * at("ironbody") + VITALITY_SHARE * at("vitality");
 }
 

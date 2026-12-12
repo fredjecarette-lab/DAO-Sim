@@ -5,7 +5,7 @@ import { FAIL_RULES } from "../../data/skills/failure";
 import type { JobStation } from "../../data/timedActions";
 import type { GameState } from "../../types/game";
 import { formatEta, type XpRate } from "../../game/xpTracker";
-import { outgrownDropMult, outgrownXpMult } from "../../data/skills/xp";
+import { outgrownDropMult, outgrownXpMult, paceXpMult } from "../../data/skills/xp";
 // Small shared pieces for the Life Skills screens.
 import React, { useState } from "react";
 import { Info } from "lucide-react";
@@ -147,9 +147,11 @@ export const NewTag: React.FC<{ className?: string }> = ({ className }) => (
 );
 
 /** “+24 XP”, or “+6 XP · 35% yield” for a spot far below your level (data/skills/xp.ts outgrownXpMult, outgrownDropMult). */
-export const xpLabel = (xp: number, level: number, req: number) => {
+/** What one action teaches you now: the spot's XP at your level's pace (SKILL_TUNING.xpPace), less if outgrown. */
+export const xpLabel = (xp: number, level: number, req: number, skill?: string) => {
   const m = outgrownXpMult(level, req);
-  return m < 1 ? `+${Math.max(1, Math.round(xp * m))} XP · ${Math.round(outgrownDropMult(level, req) * 100)}% yield` : `+${xp} XP`;
+  const got = Math.max(1, Math.round(xp * m * (skill ? paceXpMult(skill, level) : 1)));
+  return m < 1 ? `+${got} XP · ${Math.round(outgrownDropMult(level, req) * 100)}% yield` : `+${got} XP`;
 };
 
 /** A small muted “Outgrown” mark on a spot far below your level (it teaches and yields less). */

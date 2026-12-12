@@ -107,18 +107,28 @@ export function migrateLegacyXp(xp: number): number {
 
 /** XP share for work `req` levels deep at skill level `level`: full within T.outgrownGrace levels, then a
  *  twentieth less a level, to a quarter. */
-/** The crafts and gathering skills whose opening levels teach slower (SKILL_TUNING.earlyXpStart). */
-const EARLY_SLOW = new Set([
-  "mining", "logging", "foraging", "fishing", "hunting", "farming", "alchemy", "forging", "scribing", "cooking",
-  // The fighting arts too (owner, Dec 2026: “the same for hunting, I feel overpowered quickly”).
-  "blade", "flyingsword", "spellcraft", "might", "ironbody", "vitality",
-]);
+/** Which pace each skill follows (SKILL_TUNING.xpPace); skills not listed earn full XP at every level. */
+const PACE_FAMILY: Record<string, keyof typeof T.xpPace> = {
+  farming: "craft", alchemy: "craft", forging: "craft", scribing: "craft", cooking: "craft",
+  mining: "gather", logging: "gather", foraging: "gather", fishing: "gather", hunting: "gather",
+  blade: "combat", flyingsword: "combat", spellcraft: "combat", might: "combat", ironbody: "combat", vitality: "combat",
+  meditation: "meditation",
+};
 
-/** XP share earned at `level` in `skill`: below SKILL_TUNING.earlyXpUntil the crafts and the fighting arts teach a little slower. */
-export function earlyXpMult(skill: string, level: number): number {
-  if (!EARLY_SLOW.has(skill) || level >= T.earlyXpUntil) return 1;
-  const t = Math.max(0, level - 1) / Math.max(1, T.earlyXpUntil - 1);
-  return T.earlyXpStart + (1 - T.earlyXpStart) * Math.pow(t, T.earlyXpEase);
+/** XP share earned at `level` in `skill` (SKILL_TUNING.xpPace). */
+export function paceXpMult(skill: string, level: number): number {
+  const fam = PACE_FAMILY[skill];
+  if (!fam) return 1;
+  const pts = T.xpPace[fam];
+  if (level <= pts[0][0]) return pts[0][1];
+  for (let i = 1; i < pts.length; i++) {
+    const [l1, m1] = pts[i];
+    if (level <= l1) {
+      const [l0, m0] = pts[i - 1];
+      return m0 + ((m1 - m0) * (level - l0)) / Math.max(1, l1 - l0);
+    }
+  }
+  return pts[pts.length - 1][1];
 }
 
 export function outgrownXpMult(level: number, req: number): number {

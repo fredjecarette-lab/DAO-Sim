@@ -6,7 +6,7 @@ import type { GameState, IdleSkillId } from "../types/game";
 import { GATHERING_NODES } from "../data/craftingData";
 import { gatherNodeId } from "../data/skills/state";
 import { getMeditationSpot } from "../data/skills/inner";
-import { XP_TABLE, earlyXpMult, outgrownXpMult } from "../data/skills/xp";
+import { XP_TABLE, paceXpMult, outgrownXpMult } from "../data/skills/xp";
 import { SKILL_TUNING } from "../data/skills/tuning";
 import type { JobStation } from "../data/timedActions";
 import { STANCE_SHARES, VITALITY_SHARE } from "./combatMath";
@@ -36,7 +36,7 @@ export function xpPerHour(state: GameState, skill: IdleSkillId, now = Date.now()
     const sh = STANCE_SHARES[m.stance ?? "balanced"];
     const share =
       skill === "vitality" ? VITALITY_SHARE : skill === "might" ? sh.might : skill === "ironbody" ? sh.ironbody : skill === m.style ? sh.style : 0;
-    return fp.xpPerHour * share * earlyXpMult(skill, skillLevel(state, skill));
+    return fp.xpPerHour * share * paceXpMult(skill, skillLevel(state, skill));
   }
   if (skill === "meditation") {
     const spot = getMeditationSpot(state.lifeSkills.meditationSpot);

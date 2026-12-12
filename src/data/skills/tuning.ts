@@ -16,13 +16,18 @@ export const SKILL_TUNING = {
   xpGrowth: 1.035,
   maxLevel: 99,
 
-  /** The opening levels of the crafts and gathering skills teach slower (owner, Dec 2026: "I don't want to put some in
-   *  and the next day be level 30"): XP earned at Lv.1 is × earlyXpStart, easing up to full XP at earlyXpUntil.
-   *  Applied to what you earn (not the table), so levels already reached stay; later levels are untouched. */
-  earlyXpStart: 0.35,
-  earlyXpUntil: 45,
-  /** How long the slowdown holds before easing off (2: stays near earlyXpStart, then lifts towards earlyXpUntil). */
-  earlyXpEase: 2,
+  /** How fast levels come, as the share of XP earned at each level (straight lines between [level, share] points).
+   *  Applied to what you earn (not the table), so levels already reached stay. Crafts: the opening levels teach slower
+   *  (owner, Dec 2026: "I don't want to put some in and the next day be level 30"). Gathering, the fighting arts and
+   *  Meditation run around the clock, so they follow the story's clock: worked full time, a skill reaches about Lv.52 in
+   *  a week, Lv.64 when half the companions have come, Lv.84 when all have, and Lv.99 near the story's end (owner,
+   *  Dec 2026: "not lvl 99 overall and met half the companions"; measured with scripts/paceSim.ts). */
+  xpPace: {
+    craft: [[1, 0.35], [15, 0.42], [30, 0.63], [38, 0.81], [45, 1]],
+    gather: [[1, 0.35], [15, 0.42], [24, 0.5], [32, 0.2], [40, 0.18], [50, 0.155], [60, 0.135], [70, 0.13], [80, 0.15], [88, 0.15], [94, 0.17], [99, 0.17]],
+    combat: [[1, 0.35], [15, 0.42], [24, 0.55], [32, 0.3], [40, 0.3], [50, 0.27], [60, 0.25], [72, 0.23], [82, 0.26], [90, 0.26], [99, 0.28]],
+    meditation: [[1, 1], [50, 1], [56, 0.68], [64, 0.66], [72, 0.6], [80, 0.72], [99, 0.77]],
+  } as Record<"craft" | "gather" | "combat" | "meditation", [number, number][]>,
 
   // --- Offline -------------------------------------------------------------
   /** Max hours of offline progress (gathering, meditation, overseers…). */

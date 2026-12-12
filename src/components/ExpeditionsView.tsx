@@ -1,3 +1,4 @@
+import { scrollPageTop, settle } from "../utils/pageScroll";
 import { SecretRealms, type ExpeditionActions } from "./world/SecretRealms";
 import { rollGroveSpoils } from "../game/groveSpoils";
 import { campaignGroundIndex, guardianMarkOnWin } from "../game/martialEngine";
@@ -258,11 +259,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
     if (prevSubViewRef.current === subView) return;
     prevSubViewRef.current = subView;
     if (ribbonTapJustHappened()) return;
-    if (window.scrollY > 120) {
-      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-      document.documentElement.scrollTop = 0;
-      document.body.scrollTop = 0;
-    }
+    return settle(() => scrollPageTop());
   }, [subView]);
 
   useEffect(() => {

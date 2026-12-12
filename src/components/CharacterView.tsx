@@ -1,3 +1,4 @@
+import { scrollPageTop, settle } from "../utils/pageScroll";
 import React, { useLayoutEffect, useRef, useState } from "react";
 import {
   REALMS,
@@ -103,7 +104,7 @@ export const CharacterView: React.FC<CharacterViewProps> = (props) => {
     if (prevSubViewRef.current === subView) return;
     prevSubViewRef.current = subView;
     if (ribbonTapJustHappened()) return;
-    if (window.scrollY > 120) window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    return settle(() => scrollPageTop());
   }, [subView]);
 
   const spareGear = game.inventoryGear.some(

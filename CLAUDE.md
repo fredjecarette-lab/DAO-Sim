@@ -129,6 +129,11 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   repaint the page every frame and stuttered on the phone); no per-frame JS layout reads. In the work scenes, never
   animate inside an SVG that also holds a painted picture (each frame redraws the picture): pictures go on still
   layers (`gp-still`), live bits (glints, buds) are HTML on their own (gatherStage.css, “Layers”).
+- Scrolling goes through `utils/pageScroll.ts` (window or the sheet a thing sits in; jumps, not smooth scrolls): a new page,
+  hall or profile opens at its top; back to a list (roster, Life grid, Sect map) returns to where you were; starting work
+  calls `scrollToWork()`; a tab tap keeps the tab row in view (a row low on the screen comes up under the top bar), and a
+  tab switched from elsewhere on the page (a "Tools ›" link) calls `focusRibbon()` first. Tab content fills at least the
+  screen below its row (RibbonTabs sets it) so a short tab never drops the row below the screen.
 - Anything that unrolls brings itself into view: `SmoothCollapse` and `ChoicePicker` scroll the page or sheet just
   enough when the opened part would end below the screen, and so does every `<details>` (utils/reveal.ts).
 - Folds: a toggled block uses `SmoothCollapse` (ui; builds its contents, then slides out, keeps them while folding

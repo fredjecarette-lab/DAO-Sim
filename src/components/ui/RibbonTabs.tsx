@@ -1,5 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { cx } from "./cx";
+import { bottomNavTop, bringToTop, keepInView, scrollParent, settle, topBarBottom } from "../../utils/pageScroll";
 
 export interface RibbonTab<T extends string> {
   id: T;
@@ -18,6 +19,17 @@ export interface RibbonTabsProps<T extends string> {
 }
 
 let lastRibbonTap = 0;
+let focusNext = false;
+
+/**
+ * Call just before switching a tab from somewhere else on the page (the craft's "Tools ›", a header's
+ * "Upgrades"): the row then comes up under the top bar so the new tab's content is in view, and the views that
+ * reset the scroll on a tab change leave it alone.
+ */
+export function focusRibbon(): void {
+  lastRibbonTap = Date.now();
+  focusNext = true;
+}
 
 /**
  * True for a moment after the player tapped a ribbon tab. Views that reset the scroll when their
@@ -28,11 +40,17 @@ export function ribbonTapJustHappened(): boolean {
   return Date.now() - lastRibbonTap < 700;
 }
 
-/** If the tab row has scrolled up under the top bar, bring it back just below the bar. */
-function keepRowInView(row: HTMLElement) {
-  const bar = document.querySelector("[data-app-topbar]")?.getBoundingClientRect().bottom ?? 0;
-  const top = row.getBoundingClientRect().top;
-  if (top < bar + 4) window.scrollBy({ top: top - bar - 8, left: 0, behavior: "auto" });
+/**
+ * The tab's content fills at least the screen below the row, so the row can always come up under the top bar: a
+ * short tab (Tools) no longer clamps the page and drops the row (and what you opened) below the screen.
+ */
+function fillBelow(row: HTMLElement) {
+  const body = row.nextElementSibling as HTMLElement | null;
+  if (!body) return;
+  const box = scrollParent(row);
+  const view = box ? box.clientHeight : bottomNavTop() - topBarBottom();
+  const h = Math.max(0, Math.round(view - row.offsetHeight - 24));
+  if (body.style.minHeight !== `${h}px`) body.style.minHeight = `${h}px`;
 }
 
 /**
@@ -86,18 +104,28 @@ export function RibbonTabs<T extends string>({
     return () => ro.disconnect();
   }, [value, tabsKey]);
 
-  // After a tap, keep the row (and so the new tab's content) in view instead of jumping to the page top.
+  // After a tap, keep the row (and so the new tab's content) in view instead of jumping to the page top; after a
+  // switch from elsewhere on the page (focusRibbon), bring the row up under the top bar.
   const firstRef = useRef(true);
   useLayoutEffect(() => {
+    if (rowRef.current) fillBelow(rowRef.current);
+  }, [value, tabsKey]);
+  useLayoutEffect(() => {
+    const row = rowRef.current;
     if (firstRef.current) {
       firstRef.current = false;
-      return;
+      if (!focusNext) return;
     }
-    const row = rowRef.current;
     if (!row || !ribbonTapJustHappened()) return;
-    keepRowInView(row);
-    const raf = requestAnimationFrame(() => keepRowInView(row));
-    return () => cancelAnimationFrame(raf);
+    const focus = focusNext;
+    focusNext = false;
+    // A row low on the screen (under a craft's scene) comes up too: the tab you tapped is what you want to see.
+    const low = row.getBoundingClientRect().top > topBarBottom() + (bottomNavTop() - topBarBottom()) * 0.45;
+    return settle(() => {
+      fillBelow(row);
+      if (focus || low) bringToTop(row);
+      else keepInView(row);
+    });
   }, [value]);
 
   // Keep the active ribbon in view without scrolling the page vertically.

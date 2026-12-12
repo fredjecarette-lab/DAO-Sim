@@ -1,3 +1,4 @@
+import { scrollPageTop, settle } from "../utils/pageScroll";
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { audiencesWaiting, hallRestored } from "../game/throne";
 import { sectWalkers } from "../game/sectWalkers";
@@ -71,6 +72,7 @@ import {
   InkIcon,
   Panel,
   RibbonTabs,
+  focusRibbon,
   ribbonTapJustHappened,
   ScrollHeader,
   Seal,
@@ -282,18 +284,19 @@ export const SectAndAlchemyView: React.FC<SectAndAlchemyViewProps> = (props) => 
 
   const prevSubViewRef = useRef<SectSubView>(subView);
 
+  // A hall opens at its top; back to the map returns to where you were on it.
+  const mapScrollRef = useRef(0);
   useLayoutEffect(() => {
-    if (prevSubViewRef.current === subView) return;
+    const was = prevSubViewRef.current;
+    if (was === subView) return;
     prevSubViewRef.current = subView;
     if (ribbonTapJustHappened()) return;
-    const resetTop = () => {
-      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-      document.documentElement.scrollTop = 0;
-      document.body.scrollTop = 0;
-    };
-    resetTop();
-    const raf = window.requestAnimationFrame(resetTop);
-    return () => window.cancelAnimationFrame(raf);
+    if (subView === "city") {
+      const y = mapScrollRef.current;
+      return settle(() => window.scrollTo({ top: y, left: 0, behavior: "auto" }));
+    }
+    if (was === "city") mapScrollRef.current = window.scrollY;
+    return settle(() => scrollPageTop());
   }, [subView]);
 
   const screen =
@@ -718,14 +721,17 @@ const BuildingScreen: React.FC<
   useEffect(() => {
     if (prevTabRef.current !== tab) {
       prevTabRef.current = tab;
-      if (!ribbonTapJustHappened() && window.scrollY > 140) window.scrollTo({ top: 0, behavior: "smooth" });
+      if (!ribbonTapJustHappened()) scrollPageTop();
     }
   }, [tab]);
 
   const stageArt = getBuildingStageArt(buildingId, level);
   const jobFor = (station: JobStation) => jobs.find((j) => j.station === station) ?? null;
   const queueFor = (station: JobStation) => jobs.filter((j) => j.station === station);
-  const openUpgrades = () => setTab("upgrades");
+  const openUpgrades = () => {
+    focusRibbon();
+    setTab("upgrades");
+  };
 
   const recruited = companions.filter((c) => c.recruited && !c.staysInDomain);
   const masterSlot = game.buildingMasters?.[buildingId] ?? null;

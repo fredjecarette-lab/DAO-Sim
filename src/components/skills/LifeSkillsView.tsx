@@ -1,5 +1,6 @@
 // Character › Life: the skill grid (all 12 skills) and each skill's own screen.
 
+import { scrollPageTop, settle } from "../../utils/pageScroll";
 import { TrailsRow } from "../trails/Trails";
 import { WorkmateButton } from "./Workmate";
 import { CollectionLogRow } from "../collection/CollectionLog";
@@ -7,7 +8,7 @@ import { nextTotalLevelMilestone, totalLevelMilestonesReached } from "../../data
 import { ZONES } from "../../data/martial/zones";
 import { COMBAT, levelForTier } from "../../game/combatMath";
 import { formatNum } from "../../utils/formatNum";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gatherNodeId } from "../../data/skills/state";
 import type { EquipPos, GameState, GatheringSkillId, IdleSkillId, JumpTarget, PillKey, ScrollKey } from "../../types/game";
 import { SKILL_PLACE } from "./skillPlaces";
@@ -22,7 +23,7 @@ import { SKILL_TUNING } from "../../data/skills/tuning";
 import { levelProgress } from "../../data/skills/xp";
 import { currentActivity, skillLevel, totalSkillLevel } from "../../game/skillsEngine";
 import type { LifeSkillActions } from "../../hooks/useLifeSkillActions";
-import { BackLink, Button, FadeSwitch, InkIcon, ItemIcon, Panel, ProgressBar, RibbonTabs, ScrollHeader, Seal, Stagger, cx } from "../ui";
+import { BackLink, Button, FadeSwitch, focusRibbon, InkIcon, ItemIcon, Panel, ProgressBar, RibbonTabs, ScrollHeader, Seal, Stagger, cx } from "../ui";
 import { CROPS, calculateEconomyRates } from "../../data/gameData";
 import { CROP_ORDER, farmingGrowBonus, farmingHarvestXp } from "../../data/skills/farming";
 import { formatDuration } from "../../data/timedActions";
@@ -77,14 +78,19 @@ export const LifeSkillsView: React.FC<LifeSkillsViewProps> = (props) => {
   // Scroll all the way to the top when a skill screen opens/closes. It used to stay put
   // when the page was scrolled less than 120 px, so a craft opened from a hall could open part-way down (playtest);
   // once more on the next frame, after the new screen has laid out.
-  useEffect(() => {
-    const top = () => {
-      if (window.scrollY > 0) window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-    };
-    top();
-    const raf = window.requestAnimationFrame(top);
-    return () => window.cancelAnimationFrame(raf);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  // Back to the grid returns to where you were in it.
+  const prevSkill = useRef(openSkill);
+  const gridScroll = useRef(0);
+  useLayoutEffect(() => {
+    const was = prevSkill.current;
+    prevSkill.current = openSkill;
+    if (was === openSkill) return;
+    if (!openSkill && was) {
+      const y = gridScroll.current;
+      return settle(() => window.scrollTo({ top: y, left: 0, behavior: "auto" }));
+    }
+    if (openSkill && !was) gridScroll.current = window.scrollY;
+    return settle(() => scrollPageTop());
   }, [openSkill]);
 
   return (
@@ -291,7 +297,7 @@ export const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; i
         onPlayLive={props.onPlayLive}
         onOpenSkill={(s) => onOpenSkill(s)}
         heroPortrait={props.heroPortrait}
-        onShowTools={() => setTab("tools")}
+        onShowTools={() => { focusRibbon(); setTab("tools"); }}
       />
     );
   else if (SKILL_DEFS[skill].group === "combat") content = <CombatSkillPage game={game} skill={skill} onGoHunt={props.onGoHunt} />;
@@ -370,7 +376,7 @@ export const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; i
           onPlayLive={props.onPlayLive}
           onOpenSkill={(s) => onOpenSkill(s)}
           heroPortrait={props.heroPortrait}
-          onShowTools={() => setTab("tools")}
+          onShowTools={() => { focusRibbon(); setTab("tools"); }}
         />
       )}
       {station && !isGatheringSkill(skill) && SKILL_DEFS[skill].group !== "combat" && skill !== "farming" && skill !== "meditation" && skill !== "rites" && (

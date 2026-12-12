@@ -19,14 +19,15 @@ export const SKILL_TUNING = {
   /** How fast levels come, as the share of XP earned at each level (straight lines between [level, share] points).
    *  Applied to what you earn (not the table), so levels already reached stay. Crafts: the opening levels teach slower
    *  (owner, Dec 2026: "I don't want to put some in and the next day be level 30"). Gathering, the fighting arts and
-   *  Meditation run around the clock, so they follow the story's clock: worked full time, a skill reaches about Lv.52 in
-   *  a week, Lv.64 when half the companions have come, Lv.84 when all have, and Lv.99 near the story's end (owner,
-   *  Dec 2026: "not lvl 99 overall and met half the companions"; measured with scripts/paceSim.ts). */
+   *  Meditation run around the clock: worked full time, a gathering skill or fighting art reaches about Lv.30 on day 1,
+   *  Lv.50 on day 3, Lv.70 in a week and Lv.99 in about two weeks (owner, Dec 2026: "getting to 99 if you only do one
+   *  skill within a week or 2 is fine since you probably need to spread your time"); Meditation, always on, about a
+   *  month (measured with scripts/paceSim.ts). */
   xpPace: {
     craft: [[1, 0.35], [15, 0.42], [30, 0.63], [38, 0.81], [45, 1]],
-    gather: [[1, 0.35], [15, 0.42], [24, 0.5], [32, 0.2], [40, 0.18], [50, 0.155], [60, 0.135], [70, 0.13], [80, 0.15], [88, 0.15], [94, 0.17], [99, 0.17]],
-    combat: [[1, 0.35], [15, 0.42], [24, 0.55], [32, 0.3], [40, 0.3], [50, 0.27], [60, 0.25], [72, 0.23], [82, 0.26], [90, 0.26], [99, 0.28]],
-    meditation: [[1, 1], [50, 1], [56, 0.68], [64, 0.66], [72, 0.6], [80, 0.72], [99, 0.77]],
+    gather: [[1, 0.35], [15, 0.42], [24, 0.58], [32, 0.38], [45, 0.48], [55, 0.45], [62, 0.53], [70, 0.72], [76, 0.95], [82, 1.8], [88, 3.8], [94, 7], [99, 9]],
+    combat: [[1, 0.35], [15, 0.42], [24, 0.62], [32, 0.6], [45, 0.82], [55, 0.82], [62, 0.97], [70, 1.5], [78, 1.7], [84, 2.8], [88, 4.2], [93, 5.2], [99, 6.5]],
+    meditation: [[1, 1], [30, 1], [40, 0.88], [50, 0.97], [58, 0.82], [64, 0.97], [70, 1.1], [76, 1.45], [82, 1.9], [88, 2.7], [93, 3.2], [99, 3.9]],
   } as Record<"craft" | "gather" | "combat" | "meditation", [number, number][]>,
 
   // --- Offline -------------------------------------------------------------

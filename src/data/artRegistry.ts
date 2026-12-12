@@ -18,6 +18,7 @@
 //   ventures/<companionId>.webp, ventures/trouble_<type>.webp   court patronage (VENTURES_BRIEF.md; 16:9)
 //   throne/hall, throne/hall_empress, throne/conclave, throne/seal_rite, audience/<petitionId>   the Throne Audience (THRONE_BRIEF.md; 16:9)
 //   seals/<officeId>, petitioners/<figure>   office seals (cut-out squares) and petitioners (cut-out full figures)
+//   looks/<companionId>_<outfit>, boudoir/<companionId>_<theme>, nights/<companionId>_<theme>   more of each companion (companionWardrobe.ts)
 
 // Vite fills this in at build time; outside Vite (engine tests, scripts) there's simply no art.
 let FILES: Record<string, string> = {};

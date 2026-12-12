@@ -1,5 +1,5 @@
 import { hasMetCompanion as metById } from "./companions/costars";
-import { artFor } from "./artRegistry";
+import { artFor, artUrls } from "./artRegistry";
 import { regionMastery, regionNotes } from "../game/gatheringLore";
 import { NOTE_THRESHOLDS } from "./gatheringLore";
 import { REGION_GATHERING } from "./skills/secondSpots";
@@ -36,6 +36,9 @@ import {
   LINGERIE_POSE_INDEX,
   hasLingeriePose,
   lingeriePortraits,
+  outfitLooks,
+  boudoirPortraits,
+  nightPaintings,
   lingerieUnlocked,
   MILESTONE_CG_GALLERY,
   SCENE_BACKDROPS,
@@ -289,9 +292,17 @@ function galleryPoses(comp: GameState["companions"][number]): { url: string; lab
     .map((url, i) => ({ url, label: getCompanionLookLabel(i, ladder.length, comp.gender), i }))
     .filter((p) => !hasLingeriePose(comp) || p.i !== LINGERIE_POSE_INDEX)
     .map(({ url, label }) => ({ url, label }));
-  if (!lingerieUnlocked(comp)) return everyday;
-  const silk = lingeriePortraits(comp);
-  return [...everyday, ...silk.map((url, n) => ({ url, label: silk.length > 1 ? `Candlelit Silk ${["I", "II", "III", "IV"][n] ?? n + 1}` : "Candlelit Silk" }))];
+  const looks = outfitLooks(comp);
+  if (!lingerieUnlocked(comp)) return [...everyday, ...looks];
+  const boudoir = boudoirPortraits(comp);
+  const silk = lingeriePortraits(comp).filter((url) => !boudoir.some((b) => b.url === url));
+  return [
+    ...everyday,
+    ...looks,
+    ...silk.map((url, n) => ({ url, label: silk.length > 1 ? `Candlelit Silk ${["I", "II", "III", "IV"][n] ?? n + 1}` : "Candlelit Silk" })),
+    ...boudoir,
+    ...nightPaintings(comp),
+  ];
 }
 
 const WEDDING_STAGES = [
@@ -356,6 +367,7 @@ export function galleryUniverse(): string[] {
     ...storyPlates().map((p) => p.url),
     ...Object.values(COMPANION_ART_SETS).flat(),
     ...Object.values(COMPANION_LINGERIE).flat(),
+    ...artUrls(["looks", "boudoir", "nights"]),
     ...MILESTONE_CG_GALLERY.map((p) => p.imageUrl),
     ...SCENE_BACKDROP_GALLERY.map((p) => p.imageUrl),
     ...ITEM_GALLERY_PLATES.map((p) => p.imageUrl),
@@ -1225,7 +1237,11 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
     const artSet = galleryPoses(comp);
     const all = artSet.length > 0 ? artSet : [{ url: comp.portraitUrl, label: "Portrait" }];
     // Lingerie plates stay out of the count until her first night (they are not spoiled as a total).
-    const total = (COMPANION_ART_SETS[comp.id]?.length ?? 1) - (hasLingeriePose(comp) && !lingerieUnlocked(comp) ? 1 : 0) + (lingerieUnlocked(comp) ? COMPANION_LINGERIE[comp.id]?.length ?? 0 : 0);
+    const total =
+      (COMPANION_ART_SETS[comp.id]?.length ?? 1) -
+      (hasLingeriePose(comp) && !lingerieUnlocked(comp) ? 1 : 0) +
+      outfitLooks(comp).length +
+      (lingerieUnlocked(comp) ? (COMPANION_LINGERIE[comp.id]?.length ?? 0) + boudoirPortraits(comp).length + nightPaintings(comp).length : 0);
     const poses = all.filter((p) => seenPlate(p.url));
     const galleryImages: LoreGalleryPlate[] = poses.map((p) => ({
       label: p.label,

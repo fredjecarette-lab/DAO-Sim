@@ -1,0 +1,109 @@
+// More looks for every companion, as drop-in art (src/art/gemini/<category>/<id>_<slot>.webp): painted once, they
+// join her rotation with no code. Brief: docs/gemini-content/COMPANION_ART_BRIEF.md (scripts/companion-art-brief.ts).
+//
+//   looks/<id>_<outfit>     3:4 portrait in another outfit; an everyday look, rotated with her usual poses.
+//   boudoir/<id>_<theme>    3:4 intimate portrait (women); with her lingerie, only after her first night.
+//   nights/<id>_<theme>     4:5 painting of a night with the Sovereign (women); fills the talk when it draws the
+//                           curtain, after her first night. Tasteful: suggestion, never explicit.
+
+export interface LookSlot {
+  id: string;
+  name: string;
+  /** What to paint, for a woman and for a man (the brief). */
+  her: string;
+  him: string;
+}
+
+/** Everyday outfits, for every companion. Order is the rotation order. */
+export const LOOK_OUTFITS: LookSlot[] = [
+  {
+    id: "festival",
+    name: "Lantern Festival",
+    her: "her best festival hanfu in her own colours, a paper lantern in hand, hair dressed with festival pins, lanterns and night market behind",
+    him: "his best festival robes in his own colours, a paper lantern or wine jar in hand, lanterns and night market behind",
+  },
+  {
+    id: "winter",
+    name: "Winter Furs",
+    her: "a fur-trimmed winter cloak over layered robes, snow in her hair, breath misting, a snowy courtyard with plum blossom",
+    him: "a heavy fur-collared winter coat, snow on his shoulders, a snowy mountain path",
+  },
+  {
+    id: "summer",
+    name: "Summer Gauze",
+    her: "light summer gauze robes, sleeves pushed up, a round fan, barefoot on a lotus-pond veranda in warm light",
+    him: "light summer robes loosely tied, a fan or fishing rod, a willow-shaded riverbank",
+  },
+  {
+    id: "travel",
+    name: "On the Road",
+    her: "practical travelling clothes, a wide bamboo hat with a veil, a bundle or sword on her back, a mountain road",
+    him: "travelling clothes, bamboo hat, pack and weapon, a dusty mountain road",
+  },
+  {
+    id: "court",
+    name: "Court Regalia",
+    her: "full ceremonial court dress, layered brocade, a gold headdress and long trailing sleeves, a palace hall",
+    him: "full ceremonial court robes and official cap or crown, a palace hall",
+  },
+  {
+    id: "battle",
+    name: "War Dress",
+    her: "battle attire suited to how she fights (armour, a cultivator's combat robes or an assassin's blacks), weapon ready, wind and banners",
+    him: "battle armour suited to how he fights, weapon ready, wind and banners",
+  },
+];
+
+/** Intimate portraits (women only): shown with her lingerie, after her first night. */
+export const BOUDOIR_THEMES: LookSlot[] = [
+  {
+    id: "hotspring",
+    name: "Hot Spring",
+    her: "at a steaming mountain hot spring at night, a thin white bathing robe slipping from one shoulder, hair up and damp, a shy or teasing glance over her shoulder; steam and water veil her",
+    him: "",
+  },
+  {
+    id: "redsilk",
+    name: "Red Silk",
+    her: "reclining on a canopy bed in a sheer crimson silk robe, loosely tied, candlelight and half-drawn bed curtains, an inviting look",
+    him: "",
+  },
+  {
+    id: "hisrobe",
+    name: "His Robe",
+    her: "the morning after, wearing only the Sovereign's oversized black-and-gold outer robe, sleeves past her hands, tousled hair, sitting by a window at dawn with a warm smile",
+    him: "",
+  },
+];
+
+/** Night paintings with the Sovereign (women only), 4:5. He is seen from behind or in profile; she leads. */
+export const NIGHT_THEMES: LookSlot[] = [
+  {
+    id: "curtain",
+    name: "The Curtain",
+    her: "in his arms at the edge of a canopy bed, his hand drawing the red silk curtain closed, her robe slipping from her shoulders, candlelight; a kiss about to happen",
+    him: "",
+  },
+  {
+    id: "moonbath",
+    name: "Moonlit Spring",
+    her: "sharing a moonlit hot spring with him, her back against his chest, his arms around her waist under the water, steam, bare shoulders, eyes half closed",
+    him: "",
+  },
+  {
+    id: "dawn",
+    name: "Dawn Together",
+    her: "waking in bed beside him at dawn, tangled in silk sheets, her head on his chest and her hair spread over him, soft light through paper screens",
+    him: "",
+  },
+];
+
+/** The catalogue ids (art-intake, art-coverage): <companion id>_<slot>. */
+export function companionArtIds(roster: { id: string; gender?: string }[]) {
+  const women = roster.filter((c) => c.gender === "female");
+  return {
+    looks: roster.flatMap((c) => LOOK_OUTFITS.map((o) => `${c.id}_${o.id}`)),
+    boudoir: women.flatMap((c) => BOUDOIR_THEMES.map((t) => `${c.id}_${t.id}`)),
+    nights: women.flatMap((c) => NIGHT_THEMES.map((t) => `${c.id}_${t.id}`)),
+  };
+}

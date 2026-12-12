@@ -4347,7 +4347,6 @@ export default function App() {
             onChangeSubView={setExpSubView}
             onTogglePartyMember={handleTogglePartyMember}
             onStartCombat={handleStartCombat}
-            onStartGroveCombat={handleStartGroveCombat}
             martialActions={martialActions}
             onOpenCooking={() => openSkillInPlace("cooking")}
             onOpenSkill={openSkillInPlace}

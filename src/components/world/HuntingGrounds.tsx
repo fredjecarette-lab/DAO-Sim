@@ -90,7 +90,7 @@ export const RISK: Record<string, { label: string; cls: string }> = {
 export const RISK_TONE: Record<string, "ink" | "jade" | "gold" | "vermilion"> = { trivial: "ink", easy: "jade", fair: "gold", hard: "vermilion", deadly: "vermilion" };
 
 /** Safe / Risky / Short idle badge: can this hunt run overnight on your health and food? */
-const IdleBadge: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfile>; fp: ReturnType<typeof fightPreview> }> = ({ game, prof, fp }) => {
+export const IdleBadge: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfile>; fp: ReturnType<typeof fightPreview> }> = ({ game, prof, fp }) => {
   const e = idleEndurance(game, prof, fp);
   const autoEat = getMartial(game).autoEat;
   const look =

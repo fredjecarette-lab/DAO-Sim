@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { DaoImg } from "../DaoImg";
+import { ZoomPane } from "../ZoomPane";
 import { AnimatePresence, EASE_INK, InkIcon, motion } from "../ui";
 
 export interface LightboxPlate {
@@ -19,7 +20,7 @@ interface LightboxProps {
 
 /**
  * Full-screen artwork viewer (portalled above sheets). Swipe or use the arrows / keys to
- * flip between plates; each flip slides the plate in from the side it came from.
+ * flip between plates; each flip slides the plate in from the side it came from. Pinch or double-tap to zoom (ZoomPane).
  */
 export const Lightbox: React.FC<LightboxProps> = ({ plates, index, onIndex, onClose }) => {
   const open = Boolean(plates && plates[index]);
@@ -110,6 +111,8 @@ export const Lightbox: React.FC<LightboxProps> = ({ plates, index, onIndex, onCl
               }
             }}
           >
+            <ZoomPane resetKey={`${index}-${plate.imageUrl}`}>
+            <div className="flex h-full w-full items-center justify-center px-3 pb-6">
             <AnimatePresence initial={false} mode="popLayout">
               <motion.div
                 key={`${index}-${plate.imageUrl}`}
@@ -129,6 +132,8 @@ export const Lightbox: React.FC<LightboxProps> = ({ plates, index, onIndex, onCl
                 />
               </motion.div>
             </AnimatePresence>
+            </div>
+            </ZoomPane>
 
             {count > 1 && (
               <>
@@ -139,7 +144,7 @@ export const Lightbox: React.FC<LightboxProps> = ({ plates, index, onIndex, onCl
                     go(-1);
                   }}
                   aria-label="Previous illustration"
-                  className="pressable absolute left-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-gold-2/40 bg-[#17181d]/85 text-[#fbfaf6]"
+                  className="pressable absolute left-2 top-1/2 z-[1] grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-gold-2/40 bg-[#17181d]/85 text-[#fbfaf6]"
                 >
                   <InkIcon name="back" size={20} />
                 </button>
@@ -150,7 +155,7 @@ export const Lightbox: React.FC<LightboxProps> = ({ plates, index, onIndex, onCl
                     go(1);
                   }}
                   aria-label="Next illustration"
-                  className="pressable absolute right-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-gold-2/40 bg-[#17181d]/85 text-[#fbfaf6]"
+                  className="pressable absolute right-2 top-1/2 z-[1] grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-gold-2/40 bg-[#17181d]/85 text-[#fbfaf6]"
                 >
                   <InkIcon name="chevronRight" size={20} />
                 </button>

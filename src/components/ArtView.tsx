@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import { Minimize2 } from "lucide-react";
 import { DaoImg } from "./DaoImg";
+import { ZoomPane } from "./ZoomPane";
 
 export interface ArtViewImage {
   src: string;
@@ -10,8 +11,8 @@ export interface ArtViewImage {
 
 /**
  * The illustration on its own, whole and uncropped, with the conversation hidden (the eye button in a
- * chat's header, a picture icon). Several images (group talk) stand side by side. Tap anywhere, the eye, or the phone's
- * back button to return to the conversation.
+ * chat's header, a picture icon). Several images (group talk) stand side by side. Pinch to look closer (ZoomPane); tap anywhere
+ * while zoomed out, the eye, or the phone's back button to return to the conversation.
  */
 export const ArtView: React.FC<{ images: ArtViewImage[]; onClose: () => void }> = ({ images, onClose }) => {
   // Back / Escape closes only this view, not the conversation underneath.
@@ -33,7 +34,9 @@ export const ArtView: React.FC<{ images: ArtViewImage[]; onClose: () => void }> 
       aria-label="Illustration"
       onClick={onClose}
     >
-      <div className="absolute inset-0 flex" style={{ paddingTop: "var(--safe-top)", paddingBottom: "var(--safe-bottom)" }}>
+      <div className="absolute inset-0" style={{ top: "var(--safe-top)", bottom: "var(--safe-bottom)" }}>
+        <ZoomPane doubleTap={false}>
+        <div className="flex h-full w-full">
         {images.map((img, i) => (
           <DaoImg
             key={`${img.src}_${i}`}
@@ -43,6 +46,8 @@ export const ArtView: React.FC<{ images: ArtViewImage[]; onClose: () => void }> 
             style={img.filter ? { filter: img.filter } : undefined}
           />
         ))}
+        </div>
+        </ZoomPane>
       </div>
       <button
         type="button"

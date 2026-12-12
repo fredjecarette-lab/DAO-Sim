@@ -2,6 +2,8 @@
 
 import { workmate } from "../../game/workTogether";
 import { mateWorkPoses } from "../../data/workPoses";
+import { rosterPortrait } from "../../data/companionIllustrations";
+import { smallArt } from "../../utils/smallArt";
 import { useSleek } from "../../utils/uiStyle";
 import { SmoothCollapse } from "../ui/SmoothCollapse";
 import { scrollToWork } from "../../utils/scrollToWork";
@@ -303,11 +305,11 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
   if (part !== "top" && tab === "overseer") return <OverseerTab game={game} skill={skill} actions={actions} />;
 
   const speedOf = (node: GatheringNodeDef) => gatherSpeedBreakdown(game, skill, node.id, rates.gatherSpeedMult, rates.lifeBonuses);
-  // This craft's overseer, shown working in the scene (beside you at the same spot, or alone while you are elsewhere).
+  // This craft's overseer: shown in the panel as their portrait, never in the scene (only the companion beside you
+  // works there with you).
   const overseerSlot = game.lifeSkills.overseers?.[skill];
   const overseer = overseerSlot ? game.companions.find((c) => c.id === overseerSlot.companionId && c.recruited) ?? null : null;
   const overseerNode = overseerSlot ? nodes.find((n) => n.id === overseerSlot.nodeId) ?? null : null;
-  const overseerFigure = overseer ? artFor("figures/companions", overseer.id, "mid") : undefined;
   const active = activeNode ? speedOf(activeNode) : null;
   const activeMs = activeNode && active ? Math.max(600, activeNode.durationMs / active.mult) : 0;
   // Where the current action stands, read when the bar mounts (it then runs on its own).
@@ -400,14 +402,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
             heroPortrait={heroPortrait}
             backdrop={artFor("zones", ZONES[regionIndexOf(activeNode)]?.id ?? "", "mid")}
             region={ZONES[regionIndexOf(activeNode)]?.id}
-            // Two different posts: the companion beside you (a step behind you), and this craft's overseer when they
-            // run this same spot (further back, on their own). One companion holding both shows once, beside you.
-            worker={mate && mateFigure ? { figure: mateFigure, name: mate.name, alone: false, poses: mateWorkPoses(mate.id, skill) } : undefined}
-            overseer={
-              overseer && overseerFigure && overseerNode?.id === activeNode.id && overseer.id !== mate?.id
-                ? { figure: overseerFigure, name: overseer.name, poses: mateWorkPoses(overseer.id, skill) }
-                : undefined
-            }
+            worker={mate && mateFigure ? { figure: mateFigure, name: mate.name, poses: mateWorkPoses(mate.id, skill) } : undefined}
           />
           <div className="flex items-center gap-3">
             {/* The scene above shows what you gather; no icon repeating it here. */}
@@ -421,6 +416,13 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
                 {fmtSec(activeMs)} per action · Mastery {active.masteryLevel}/{SKILL_TUNING.masteryMaxLevel}
               </div>
             </div>
+            {overseer && overseerNode && (
+              <div className="flex w-[64px] shrink-0 flex-col items-center gap-0.5 text-center" title={`Overseer ${overseer.name} · ${nodeItemName(overseerNode)}`}>
+                <DaoImg src={smallArt(rosterPortrait(overseer)) ?? rosterPortrait(overseer)} alt={overseer.name} className="h-10 w-10 rounded-full border border-gold object-cover object-top" />
+                <span className="text-[9.5px] font-bold uppercase tracking-[0.06em] text-ink-3">Overseer</span>
+                <span className="w-full truncate text-[10.5px] leading-tight text-ink-2">{nodeItemName(overseerNode)}</span>
+              </div>
+            )}
           </div>
           <CycleBar
             key={`${activeNode.id}_${Math.round(activeMs)}_${syncKey}`}
@@ -442,23 +444,31 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
             {SKILL_TUNING.liveBaseActions}–{SKILL_TUNING.liveBaseActions + SKILL_TUNING.liveQualityActions} rounds at once.
           </AboutNote>
         </Panel>
-      ) : overseer && overseerNode && overseerFigure && overseerSlot ? (
+      ) : overseer && overseerNode && overseerSlot ? (
+        // The overseer at work while you are not: their portrait, not a scene (the scene is yours and your companion's).
         <Panel animate>
-          <GatherStage
-            className="mb-3"
-            game={game}
-            node={overseerNode}
-            actionMs={Math.max(600, overseerNode.durationMs / (speedOf(overseerNode).mult * overseerSpeed(overseer.level)))}
-            elapsedMs={overseerSlot.progressMs}
-            backdrop={artFor("zones", ZONES[regionIndexOf(overseerNode)]?.id ?? "", "mid")}
-            region={ZONES[regionIndexOf(overseerNode)]?.id}
-            worker={{ figure: overseerFigure, name: overseer.name, alone: true, poses: mateWorkPoses(overseer.id, skill) }}
-          />
-          <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-gold">Overseer</div>
-          <div className="truncate text-[15px] font-bold leading-tight text-ink">
-            {overseer.name} · {nodeItemName(overseerNode)}
+          <div className="flex items-center gap-3">
+            <DaoImg
+              src={smallArt(rosterPortrait(overseer)) ?? rosterPortrait(overseer)}
+              alt={overseer.name}
+              className="h-[108px] w-[84px] shrink-0 rounded-lg border border-gold/60 object-cover object-top"
+            />
+            <div className="min-w-0 flex-1">
+              <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-gold">Overseer</div>
+              <div className="truncate text-[15px] font-bold leading-tight text-ink">{overseer.name}</div>
+              <div className="truncate text-[11.5px] text-ink-3">
+                {nodeItemName(overseerNode)} · {overseerNode.name}
+              </div>
+              <CycleBar
+                key={`${overseerNode.id}_${syncKey}`}
+                className="mt-2"
+                durationMs={Math.max(600, overseerNode.durationMs / (speedOf(overseerNode).mult * overseerSpeed(overseer.level)))}
+                elapsedMs={overseerSlot.progressMs}
+                label={`${overseer.name} at work`}
+              />
+            </div>
           </div>
-          <p className="text-[11.5px] leading-snug text-ink-3">
+          <p className="mt-2 text-[11.5px] leading-snug text-ink-3">
             {otherActive ? (otherActive === "hunt" ? "You are out hunting · " : "You are gathering elsewhere · ") : ""}Pick a material to join them or work alone
           </p>
         </Panel>

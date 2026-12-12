@@ -1,11 +1,12 @@
 // Painted poses for the work scenes (gathering: components/skills/GatherStage.tsx; crafting: CraftStage.tsx; the
-// Herb Terrace: sect/GardenStage.tsx), as drop-in art. Brief: docs/gemini-content/WORK_POSES_BRIEF.md
-// (scripts/work-poses-brief.ts).
+// Herb Terrace: sect/GardenStage.tsx), as drop-in art. Brief: docs/gemini-content/COMPANION_ART_BRIEF.md
+// part 1 (scripts/companion-art-brief.ts).
 //
 //   figures/gather/<skill>_rest    the Sovereign takes a breather at this craft (shown now and then, and while idle)
 //   figures/gather/<skill>_yield   he looks over what he just got (shown now and then when an action yields)
 //   figures/work/<companion>_1     a companion at their own craft: the wind-up …
-//   figures/work/<companion>_2     … and the action; swapped in rhythm beside you, or on their own as an overseer.
+//   figures/work/<companion>_2     … and the action; swapped in rhythm beside you (the only other figure in a work
+//                                  scene: overseers and Hall Masters show in their panels, not there).
 // Until a companion's pair is painted they stand in their fighting figure (figures/companions/<id>).
 import type { IdleSkillId } from "../types/game";
 import { artFor } from "./artRegistry";

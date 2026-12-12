@@ -11,8 +11,9 @@ import { resolveItemArt } from "../ui";
 import { windowOpen } from "../../utils/windowNav";
 import { CRAFT_FAILED_EVENT, FAIL_RULES } from "../../data/skills/failure";
 
-/** Grades that earn a moment of their own (purple and up); lower grades tint their loot row. */
-const CELEBRATED: GearRarity[] = ["Heaven", "Immortal", "Legendary"];
+/** Grades that earn a moment of their own (blue and up; owner, Dec 2026: “let’s start celebrating from blue”); lower
+ * grades tint their loot row. Forging and fusing share it. */
+const CELEBRATED: GearRarity[] = ["Earth", "Heaven", "Immortal", "Legendary"];
 const GRADE_LABEL: Record<GearRarity, string> = {
   Common: "Common",
   Spirit: "Spirit grade",
@@ -38,7 +39,7 @@ export function emitCraftLoot(job: TimedJob, qty: number, gear: { name: string; 
     emitItemBurst([{ src, name: `${word[0].toUpperCase()}${word.slice(1)} ${name}`, qty: failed, color: "#8d8778" }], origin, { lift: onScreen ? 30 : 20, size: 26 });
   }
   if (qty <= 0) return;
-  // Forged gear: one row per piece, tinted by its grade; a Heaven-grade (or better) piece gets its moment first,
+  // Forged gear: one row per piece, tinted by its grade; an Earth-grade (or better) piece gets its moment first,
   // then flies to the feed from the middle of the screen.
   if (gear.length) {
     const best = gear.reduce((a, b) => (CELEBRATED.indexOf(b.rarity) > CELEBRATED.indexOf(a.rarity) ? b : a), gear[0]);
@@ -54,13 +55,10 @@ export function emitCraftLoot(job: TimedJob, qty: number, gear: { name: string; 
   emitItemBurst([{ src, name, qty }], origin, { lift: onScreen ? 70 : 40, size: 30 });
 }
 
-/** Fused grades that earn the moment (owner, Dec 2026: “when merging and I get a blue or higher”): Earth and up. */
-const FUSE_CELEBRATED: GearRarity[] = ["Earth", "Heaven", "Immortal", "Legendary"];
-
 /** A fuse made these pieces: the best of them gets the forge's grade moment when it is Earth grade or better. */
 export function emitFuseCelebration(pieces: { name: string; rarity: GearRarity; recipeId?: string; slot?: string }[]): void {
   if (typeof window === "undefined" || document.hidden || !pieces.length) return;
-  const rank = (r: GearRarity) => FUSE_CELEBRATED.indexOf(r);
+  const rank = (r: GearRarity) => CELEBRATED.indexOf(r);
   const best = pieces.reduce((a, b) => (rank(b.rarity) > rank(a.rarity) ? b : a), pieces[0]);
   if (rank(best.rarity) < 0) return;
   const src = best.slot ? resolveItemArt("gear", best.slot, best.recipeId).src ?? undefined : undefined;

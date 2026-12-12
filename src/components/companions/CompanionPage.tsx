@@ -857,9 +857,16 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
               </Button>
             </>
           ) : (
-            <p className="mt-3 flex items-center gap-1.5 text-[12.5px] font-semibold text-jade">
-              <Check className="h-4 w-4" /> Done · swear the pact at Her Court ({homeRealm?.name})
-            </p>
+            <>
+              <p className="mt-3 flex items-center gap-1.5 text-[12.5px] font-semibold text-jade">
+                <Check className="h-4 w-4" /> Sworn · the pact waits at Her Court ({homeRealm?.name})
+              </p>
+              {p.onGoToCourt && (
+                <Button variant="gold" size="md" block className="mt-3" onClick={() => p.onGoToCourt?.(questDef.realmId)}>
+                  To her court
+                </Button>
+              )}
+            </>
           )}
         </Panel>
       )}

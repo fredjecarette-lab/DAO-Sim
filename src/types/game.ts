@@ -516,6 +516,8 @@ export interface CombatState {
   lastFoeMissed?: boolean;
   targetId: string;
   mode?: "realm" | "grove";
+  /** A venture duel's foe level, set when it starts (martialEngine.ventureDuelDef). Optional: other duels. */
+  foeLevel?: number;
   playerHp: number;
   playerMaxHp: number;
   enemyHp: number;
@@ -547,6 +549,10 @@ export interface CombatState {
   enemyTelegraph?: boolean;
   lastPlayerDodged?: boolean;
   lastActionKind?: "strike" | "palm" | "guard" | "dodge" | "combo" | "item";
+  /** A realm duel: the Son of Destiny's latest words over the stage (data/invaderLines.ts), keyed by when they came. */
+  speech?: { kind: "taunt" | "surge" | "fall"; stamp: number; shrugged?: boolean; heal?: number };
+  /** His luck has flared once this duel (game/invaderVoice.ts). */
+  favourSpent?: boolean;
   battleLog: string[];
   outcome: "ongoing" | "victory" | "defeat";
   postResolved: boolean;
@@ -1068,6 +1074,8 @@ export interface ForgeRecipeDef {
   line?: number;
   dropOnly?: boolean;
   legendary?: boolean;
+  /** A Son of Destiny's Fated Relic: the realm whose first conquest gives it (data/martial/campaignRelics.ts). */
+  relicOf?: string;
 }
 
 export interface ScrollDef {
@@ -1260,7 +1268,9 @@ export type PendingMoment =
   /** Hours worked side by side at a companion's favoured craft (game/workTogether.ts): scene 0 or 1. */
   | { kind: "work"; companionId: string; index: number }
   /** A treasure trail's casket, opened (game/trails.ts: the casket is in GameState.trails). */
-  | { kind: "trail" };
+  | { kind: "trail" }
+  /** A venture's delivery with gear or a note in it (game/ventureReturns.ts): its parcel in the inbox. */
+  | { kind: "parcel"; itemId: string };
 
 export interface GameState {
   realmIndex: number;
@@ -1279,6 +1289,8 @@ export interface GameState {
   companionQuests: Record<string, number>;
   /** When each companion's latest tale chapter was finished (ms): the next one opens after a rest (game/taleRest.ts). */
   taleFinishedAt?: Record<string, number>;
+  /** Keepsakes given by tales ("tale:<id>", chapter IV) and court tales ("court:<id>", sworn): game/taleKeepsake.ts. */
+  taleKeepsakes?: string[];
   recruitProgress: Record<string, number>;
   storyChapterIndex: number;
   storyBeatIndex: number;
@@ -1378,6 +1390,8 @@ export interface GameState {
   gathering: GatheringSession | null;
   livingEvents: SectPulseEvent[];
   storyFlags: string[];
+  /** Chapters whose heirloom has been given (game/storyHeirloom.ts). Optional: older saves have none. */
+  storyHeirlooms?: string[];
   /** Main-story scenes completed, with the choice made (index into the beat's choices), for the
    *  Chronicle. Optional: old saves (their earlier scenes are rebuilt from where the story stands). */
   storyLog?: { beatId: string; choice?: number; at: number }[];

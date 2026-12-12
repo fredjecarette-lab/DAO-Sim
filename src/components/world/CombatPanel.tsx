@@ -17,7 +17,12 @@ import { groveCreatureArt } from "../../data/groveCreatures";
 import { ZONES } from "../../data/martial/zones";
 import type { GroveSpoils } from "../../game/groveSpoils";
 import { groveRepeatPref, setGroveRepeatPref } from "../../utils/duelPrefs";
+import { TROUBLE_EXTRA } from "../../game/patronage";
 import { RARITY_STYLE, RESOURCES } from "../../data/craftingData";
+import { RELIC_BY_REALM } from "../../data/martial/campaignRelics";
+import { FAVOUR_SHRUGGED } from "../../data/invaderLines";
+import { invaderLine } from "../../game/invaderVoice";
+import { formatNum } from "../../utils/formatNum";
 /** A realm's invader in their own painting (`invaders/<realm id>`), else an echo of them that haunts the Relic Ruins,
  *  else an ink silhouette of one of their kind. */
 const INVADER_ECHO: Record<string, string> = { azure_mist_valley: "relic_ruins_exiled_genius_echo", ashen_blade_wastes: "relic_ruins_war_god_echo" };
@@ -54,6 +59,8 @@ interface CombatPanelProps {
   onResolveVictory: (verdict: "help" | "takeover" | "destroy") => void;
   /** A return campaign on a conquered realm: no verdict, just the patrol's spoils. */
   patrol?: boolean;
+  /** Each verdict's Stones (and a patrol's) as you would receive them now (game/campaignSpoils.ts campaignStones). */
+  verdictStones?: Partial<Record<"help" | "takeover" | "destroy" | "patrol", number>>;
   /** The stance you took in this campaign's chapter (data/storyQuests.ts campaignStance). */
   stance?: { verdict: "help" | "takeover" | "destroy"; label: string } | null;
   onResolveGroveVictory: () => void;
@@ -101,6 +108,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
   onToggleAutoScrolls,
   onResolveVictory,
   patrol,
+  verdictStones,
   stance,
   onResolveGroveVictory,
   onHuntGroveAgain,
@@ -110,7 +118,13 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
   const ongoing = combat.outcome === "ongoing";
   const enemyAtk = target?.enemyAtk ?? grove?.enemyAtk ?? 12;
   const enemyName = target ? target.enemyName : grove?.enemyName ?? "";
+  // A venture's trouble-maker (game/ventureDuel.ts): fought once, at her venture, never farmed.
+  const venture = Boolean(grove?.id.startsWith("venture_"));
   const enemyArt = (() => {
+    if (grove && venture) {
+      const pool = INVADER_STAND_IN.map((id) => artFor("creatures", id)).filter((x): x is string => !!x);
+      return pool.length ? { src: pool[hashId(grove.id) % pool.length], silhouette: true } : undefined;
+    }
     if (grove) {
       // A zone guardian (an old save mid-duel) wears its own creature painting.
       const src = grove.id.startsWith("zoneboss_")
@@ -128,13 +142,15 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
   })();
   const placeName = target?.name ?? grove?.name ?? "";
   // Behind the fight: a grove's hunting ground, a guardian's own ground, a realm's domain painting.
-  const arenaBackdrop = grove
+  const arenaBackdrop = grove && venture
+    ? artFor("ventures", grove.id.slice("venture_".length), "mid") ?? artFor("zones", "bamboo_hollows", "mid")
+    : grove
     ? artFor("zones", grove.id.startsWith("zoneboss_") ? grove.id.slice(9) : GROVE_ZONE[grove.id] ?? "bamboo_hollows", "mid")
     : target
     ? artFor("domains", target.id, "mid")
     : undefined;
   // Farming a grove or a guardian: the duel repeats after each win until you stop (App.tsx).
-  const repeatable = Boolean(grove && onHuntGroveAgain);
+  const repeatable = Boolean(grove && onHuntGroveAgain && !venture);
   const [repeat, setRepeatState] = useState(groveRepeatPref);
   const setRepeat = (next: boolean) => {
     setRepeatState(next);
@@ -148,16 +164,33 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
   const [fanfareSeen, setFanfareSeen] = useState(false);
   const conquest = combat.outcome === "victory" && Boolean(target) && !patrol;
   const weaken = Math.round((combat.enemyWeakenPct ?? 0) * 100);
+  // The Son of Destiny's words over the stage (game/invaderVoice.ts); an old line is not replayed on coming back.
+  const sp = target && combat.speech && Date.now() - combat.speech.stamp < 6000 ? combat.speech : null;
+  const speechText = sp && target ? invaderLine(target.id, sp.kind) : null;
+  const speech =
+    sp && target && speechText
+      ? {
+          id: `${sp.kind}-${sp.stamp}`,
+          speaker: target.enemyName,
+          text: speechText,
+          ...(sp.kind === "surge"
+            ? sp.shrugged
+              ? { note: FAVOUR_SHRUGGED, noteTone: "jade" as const }
+              : { note: `Heaven’s favour · +${formatNum(sp.heal ?? 0)} HP`, noteTone: "vermilion" as const }
+            : {}),
+        }
+      : null;
+  const relic = target ? RELIC_BY_REALM.get(target.id) : undefined;
 
 
   return (
     <Panel animate className="space-y-4">
       {/* Header */}
       <div className="flex items-start gap-2.5">
-        <Seal glyph={target ? "征" : "獵"} size={30} />
+        <Seal glyph={target ? "征" : venture ? "禍" : "獵"} size={30} />
         <div className="min-w-0 flex-1">
           <div className="truncate text-[11px] font-bold uppercase tracking-[0.1em] text-vermilion">
-            {target ? "Realm invasion" : "Grove hunt"} · Round {combat.turn}
+            {target ? "Realm invasion" : venture ? "Trouble" : "Grove hunt"} · Round {combat.turn}
             {weaken > 0 ? ` · Foe −${weaken}% ATK` : ""}
           </div>
           <h3 className="line-clamp-2 font-heading text-[16px] font-extrabold leading-snug text-ink">{placeName}</h3>
@@ -206,6 +239,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
         weaponName={weaponName}
         enemyName={enemyName}
         enemyKind={target ? "guardian" : "beast"}
+        enemyLabel={venture ? "Champion" : undefined}
         enemyArt={enemyArt}
         enemyAtk={enemyAtk}
         partyMembers={partyMembers}
@@ -215,6 +249,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
         critChancePct={critChancePct}
         lifestealPct={lifestealPct}
         combatStyle={combatStyle}
+        speech={speech}
       />
 
       {/* Battle log */}
@@ -232,16 +267,16 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
         open={combat.outcome === "victory" && Boolean(grove) && !(repeatable && repeat)}
         onClose={() => onResolveGroveVictory?.()}
         closeLabel="Claim"
-        title={grove ? (grove.id.startsWith("zoneboss_") ? `${grove.enemyName} has fallen!` : "Grove cleared!") : ""}
+        title={grove ? (venture ? "Settled with steel" : grove.id.startsWith("zoneboss_") ? `${grove.enemyName} has fallen!` : "Grove cleared!") : ""}
         subtitle={grove?.name}
         glyph="勝"
         footer={
           grove ? (
-            <div className="grid grid-cols-2 gap-2">
-              <Button fx="shimmer" variant="ghost" onClick={() => onResolveGroveVictory?.()}>
+            <div className={cx("grid gap-2", !venture && "grid-cols-2")}>
+              <Button fx="shimmer" variant={venture ? "gold" : "ghost"} onClick={() => onResolveGroveVictory?.()}>
                 Claim
               </Button>
-              {onHuntGroveAgain ? (
+              {onHuntGroveAgain && !venture ? (
                 <Button variant="jade" onClick={() => onHuntGroveAgain(grove.id)}>
                   Claim &amp; hunt again
                 </Button>
@@ -253,7 +288,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
         {grove && (
           <>
             <p className="text-[12.5px] text-ink-3">
-              {grove.id.startsWith("zoneboss_") ? "Opens the next ground at its realm" : "Fighting skills trained"}
+              {venture ? `${TROUBLE_EXTRA.duel.text} · Fighting skills trained` : grove.id.startsWith("zoneboss_") ? "Opens the next ground at its realm" : "Fighting skills trained"}
             </p>
             {spoils && (
               <SpoilChips
@@ -339,6 +374,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
         <p className="text-[12.5px] leading-relaxed text-ink-2">
           Your verdict stands · ride out again tomorrow
         </p>
+        {verdictStones?.patrol ? <SpoilChips stones={verdictStones.patrol} /> : null}
       </SpoilsCard>
 
       {/* The verdict: a choice in a centred card over the won duel (it used to grow the panel by several hundred
@@ -370,12 +406,21 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
               const o = target.outcomes;
               const title = v.id === "help" ? o.help.title : v.id === "takeover" ? o.takeover.title : o.destroy.title;
               const summary = v.id === "help" ? o.help.summary : v.id === "takeover" ? o.takeover.summary : o.destroy.summary;
+              const st = formatNum(verdictStones?.[v.id] ?? o[v.id].stones);
               const reward =
                 v.id === "help"
-                  ? `+${o.help.stones} Stones · +${o.help.fame} Renown · +${o.help.righteous} Immortal`
+                  ? `+${st} Stones · +${o.help.fame} Renown · +${o.help.righteous} Immortal`
                   : v.id === "takeover"
-                  ? `${o.takeover.persuadeNote} · +${o.takeover.stones} Stones · +${o.takeover.influence} Influence`
-                  : `+${o.destroy.stones} Stones · +${o.destroy.herbs} Herbs · +${o.destroy.qiPct}% Qi · +${o.destroy.dread} Dread`;
+                  ? `${o.takeover.persuadeNote} · +${st} Stones · +${o.takeover.influence} Influence`
+                  : `+${st} Stones · +${o.destroy.herbs} Herbs · +${o.destroy.qiPct}% Qi · +${o.destroy.dread} Dread`;
+              // What becomes of his Fated Relic (game/campaignSpoils.ts).
+              const relicFate = relic
+                ? v.id === "help"
+                  ? `${relic.name} · given up, balanced`
+                  : v.id === "takeover"
+                  ? `${relic.name} · claimed, +Power`
+                  : `${relic.name} · shattered, a tier lower + rare materials`
+                : null;
               const verb = v.id === "help" ? "Support" : v.id === "takeover" ? "Take over" : "Destroy";
               return (
                 <button
@@ -403,6 +448,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
                     >
                       {reward}
                     </span>
+                    {relicFate && <span className="mt-0.5 block text-[11.5px] font-semibold text-[#8a6418]">Relic: {relicFate}</span>}
                   </span>
                 </button>
               );
@@ -428,17 +474,32 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
         <p className="text-[12.5px] leading-relaxed text-ink-2">
           Too strong for now · raise your style and Iron Body, better gear, bring pills and talismans
         </p>
+        {venture && <p className="mt-1 text-[12.5px] font-semibold text-ink">Nothing lost · the trouble waits for your answer</p>}
       </SpoilsCard>
     </Panel>
   );
 };
 
 /** The realm falls: its painting, the conquest seal and the foe brought low, full screen over the fight. */
-const ConquestFanfare: React.FC<{ target: RealmTarget; onDone: () => void }> = ({ target, onDone }) =>
-  createPortal(
+const ConquestFanfare: React.FC<{ target: RealmTarget; onDone: () => void }> = ({ target, onDone }) => {
+  // The defeated Son of Destiny, brought to his knees and dimmed, if he has a painting (invaders/<realm id>).
+  const fallen = artFor("invaders", target.id, "mid");
+  const lastWord = invaderLine(target.id, "fall");
+  return createPortal(
     <div role="dialog" aria-modal="true" aria-label={`${target.name} conquered`} className="cq-scene fixed inset-0 z-[58] overflow-hidden bg-[#120e0b]" onClick={onDone}>
       {artFor("domains", target.id) && <img src={artFor("domains", target.id)} alt="" decoding="async" className="cq-art absolute inset-0 h-full w-full object-cover" />}
       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/30" aria-hidden="true" />
+      {fallen && (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center">
+          <img
+            src={fallen}
+            alt=""
+            decoding="async"
+            className="cq-fallen h-[44dvh] max-h-[420px] w-auto object-contain object-bottom"
+            style={{ filter: "brightness(0.5) saturate(0.55)" }}
+          />
+        </div>
+      )}
       <button type="button" onClick={onDone} aria-label="Close" className="absolute right-3 top-[calc(env(safe-area-inset-top)+12px)] z-[2] grid h-11 w-11 place-items-center rounded-full bg-black/40 text-white">
         <InkIcon name="close" size={18} />
       </button>
@@ -458,6 +519,11 @@ const ConquestFanfare: React.FC<{ target: RealmTarget; onDone: () => void }> = (
         <p className="cq-rise mt-2 max-w-[22rem] text-[14px] leading-relaxed text-white/85" style={{ animationDelay: "1.6s" }}>
           {target.enemyName} kneels in the throne hall. {target.rulerName} waits on your word.
         </p>
+        {lastWord && (
+          <p className="cq-rise mt-2 max-w-[22rem] font-heading text-[13.5px] italic leading-relaxed text-[#e8b954]/90" style={{ animationDelay: "1.8s" }}>
+            “{lastWord}”
+          </p>
+        )}
         <div className="cq-rise mt-8 w-full max-w-[18rem]" style={{ animationDelay: "2.1s" }}>
           <Button variant="gold" block fx="shimmer" onClick={onDone}>
             Pass judgement
@@ -467,3 +533,4 @@ const ConquestFanfare: React.FC<{ target: RealmTarget; onDone: () => void }> = (
     </div>,
     document.body
   );
+};

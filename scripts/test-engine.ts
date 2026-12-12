@@ -1,4 +1,11 @@
+import { applyWarSpoils, campaignStones, rollWarSpoils } from "../src/game/campaignSpoils";
+import { HEAVENS_FAVOUR_HEAL, heavensFavour, withInvaderTaunt, wornGearAvgTier } from "../src/game/invaderVoice";
+import { INVADER_LINES } from "../src/data/invaderLines";
+import { HERO_POSITIONS } from "../src/data/martial/slots";
+import { tierForLevel as cmTierForLevel } from "../src/game/combatMath";
 import { COURT_ORDER_GAIN, REALM_REGION, realmCourtsAtThrone, withCourtOrder } from "../src/game/realmCourts";
+import { chapterHeirloom, grantChapterHeirloom } from "../src/game/storyHeirloom";
+import { STORY_HEIRLOOMS } from "../src/data/storyHeirlooms";
 import { spawnSync } from "node:child_process";
 // Engine tests: save loading, story consequences and mending, epilogue coverage, hunting and
 // offline progress. No browser needed.
@@ -12,7 +19,7 @@ import { mandateStones } from "../src/game/mandateReward";
 import { offerSurplus, surplusOf } from "../src/game/surplus";
 import { WORK_TOGETHER } from "../src/data/companions/workTogether";
 import { WORK_CRAFTS, setWorkmate, stepWorkTogether, workXpBonus } from "../src/game/workTogether";
-import { guardianMarkOnWin } from "../src/game/martialEngine";
+import { combatLevel, findDuelTarget, guardianMarkOnWin } from "../src/game/martialEngine";
 import { totalLevelMilestonesReached } from "../src/data/skills/totalLevel";
 import { SKILL_ORDER } from "../src/data/skills/skillDefs";
 import { LOG_SLOTS, TROPHIES } from "../src/data/collection";
@@ -131,6 +138,11 @@ import {
   troubleToAnnounce,
 } from "../src/game/patronage";
 import { collectParcel, deliveryPreview, goodExists, stepVentures } from "../src/game/ventureReturns";
+import { canDuelTrouble, ventureDuelCombat, ventureDuelSpoils, winVentureDuel } from "../src/game/ventureDuel";
+import { grantKeepsake, grantMissedKeepsakes, keepsakeLevel, keepsakeObject, keepsakeRecipe, makeKeepsake } from "../src/game/taleKeepsake";
+import { COMPANION_SLOTS } from "../src/data/martial/slots";
+import { MAIDEN_QUESTLINES } from "../src/data/skillsAndQuests";
+import { tierForLevel } from "../src/game/combatMath";
 import { VENTURE_STORIES } from "../src/data/patronage/ventureTroubles";
 import { clearReadInbox, markInboxRead } from "../src/game/inbox";
 import { itemSellPrice, type OfferKind } from "../src/game/skillsEngine";
@@ -1616,6 +1628,106 @@ test("ventures send goods back over time, offline too, and stay well below their
     const month = perDelivery * (24 / PATRONAGE_RULES.returnEveryHours) * 30;
     assert.ok(month < invested * 0.25, `${v.companionId}: a month of returns (${Math.round(month)}) is too close to its cost`);
   }
+});
+
+test("a venture's delivery with gear or a note comes as one card at a time; plain parcels stay in Messages", () => {
+  const { s: s0, id } = patron();
+  const t0 = 1_800_000_000_000;
+  const every = PATRONAGE_RULES.returnEveryHours * HOUR_MS;
+  const funded = fundVenture(s0, id, t0);
+  // The first delivery carries her note: it becomes the waiting card.
+  let s = stepVentures(funded, t0 + every + 1000, () => 0.99);
+  const p = (s.inbox ?? []).find((m) => m.kind === "parcel" && m.companionId === id)!;
+  assert.ok(p.text, "the first delivery brings a note");
+  assert.deepEqual(s.pendingMoment, { kind: "parcel", itemId: p.id });
+  // Closing the card collects it, once.
+  const shut = resolveMoment(s);
+  assert.equal(shut.pendingMoment, undefined);
+  assert.ok((shut.inbox ?? []).find((m) => m.id === p.id)?.claimed);
+  // A plain delivery (no gear, no note) never pops up.
+  const plain = stepVentures(shut, t0 + 2 * every + 1000, () => 0.99);
+  assert.equal(plain.pendingMoment, undefined, "plain goods wait in Messages");
+  // Never over another moment: it waits its turn, then comes.
+  const busy = stepVentures({ ...funded, pendingMoment: { kind: "hall", buildingId: "x" } }, t0 + every + 1000, () => 0.99);
+  assert.equal(busy.pendingMoment?.kind, "hall");
+  const freed = stepVentures({ ...busy, pendingMoment: undefined }, t0 + every + 2000, () => 0.99);
+  assert.equal(freed.pendingMoment?.kind, "parcel");
+  // Collected from Messages first: its card goes too.
+  const p2 = (freed.inbox ?? []).find((m) => m.kind === "parcel" && !m.claimed)!;
+  assert.equal(collectParcel(freed, p2.id).pendingMoment, undefined);
+});
+
+test("a venture's trouble settled with steel is a real duel: won, it answers and drops gear; lost, it waits", () => {
+  const { s: s0, id } = patron();
+  const story = VENTURE_STORIES[id];
+  const duelId = VENTURE_STORIES[id]?.trouble.options.some((o) => o.kind === "duel")
+    ? id
+    : Object.keys(VENTURE_STORIES).find((k) => VENTURE_STORIES[k].trouble.options.some((o) => o.kind === "duel"));
+  assert.ok(story && duelId, "some venture offers the duel");
+  const cid = duelId!;
+  const t0 = 1_800_000_000_000;
+  let s: GameState = { ...s0, companions: s0.companions.map((c) => (c.id === cid ? { ...c, recruited: true, affection: 60 } : c)) };
+  s = stepVentures(fundVenture(s, cid, t0), t0 + 24 * HOUR_MS, () => 0.99);
+  assert.ok(troubleOpen(s, cid));
+  // No flat gate any more, and no answer without the fight.
+  assert.equal(answerTrouble(s, cid, "duel", 99), s, "the duel answer comes only from winning it");
+  assert.ok(canDuelTrouble(s, cid));
+  const fight = ventureDuelCombat(s, cid, 500, [], 1, t0)!;
+  assert.equal(fight.targetId, `venture_${cid}`);
+  assert.equal(fight.mode, "grove");
+  assert.equal(fight.foeLevel, combatLevel(s) + PATRONAGE_RULES.duelLevelAbove, "about your own level");
+  const def = findDuelTarget(fight.targetId, fight.foeLevel)!;
+  assert.ok(def && def.enemyName.includes(VENTURE_STORIES[cid].trouble.rival));
+  assert.ok(findDuelTarget(fight.targetId, 60)!.enemyMaxHp > def.enemyMaxHp, "the champion scales with your level");
+  const inFight: GameState = { ...s, activeCombat: fight };
+  assert.ok(!canDuelTrouble(inFight, cid), "one fight at a time");
+  // Never a grove's or a guardian's spoils.
+  assert.equal(rollGroveSpoils(inFight, { ...fight, outcome: "victory" }), null);
+  // Lost: nothing changes but the fight; the trouble still waits.
+  const lost = { ...inFight, activeCombat: { ...fight, outcome: "defeat" as const } };
+  assert.equal(winVentureDuel(lost), lost);
+  assert.ok(troubleOpen({ ...lost, activeCombat: null }, cid));
+  // Won: answered with steel, its buff, and one piece of elite-table gear (the one the card showed).
+  const won: GameState = { ...inFight, activeCombat: { ...fight, outcome: "victory" } };
+  const shown = ventureDuelSpoils(won, fight)!;
+  const after = winVentureDuel(won);
+  assert.equal(after.activeCombat, null);
+  assert.equal(after.ventures?.[cid]?.trouble?.choice, "duel");
+  assert.equal(after.inventoryGear.length, won.inventoryGear.length + 1);
+  assert.equal(after.inventoryGear[0].recipeId, shown.recipe.id);
+  assert.equal(after.inventoryGear[0].rarity, shown.rarity);
+  assert.ok(patronageEffects(after).some((e) => (e.huntAttack ?? 0) > 0), "the duel's buff");
+  assert.equal(after.counters?.groves ?? 0, won.counters?.groves ?? 0, "not counted as a grove");
+});
+
+test("tale keepsakes: chapter IV and a sworn court leave a named piece to wear, once, sized by the chapter's gate", () => {
+  const base = fresh();
+  // Every companion has a keepsake of their own, on a slot a companion can wear, at every tier.
+  for (const c of base.companions) {
+    const obj = keepsakeObject(c.id, "tale");
+    assert.ok(obj.object !== "Keepsake Pendant", `${c.id}: no keepsake object`);
+    assert.ok(COMPANION_SLOTS.includes(obj.slot), `${c.id}: ${obj.slot} can't be worn by a companion`);
+    for (let t = 1; t <= 14; t++) assert.ok(keepsakeRecipe(obj, t), `${c.id}: no recipe at tier ${t}`);
+  }
+  for (const q of MAIDEN_QUESTLINES) assert.ok(keepsakeObject(q.companionId, "court").object !== "Court Seal", `${q.companionId}: no court keepsake`);
+  const ly = base.companions.find((c) => c.id === "linyue")!;
+  const g = makeKeepsake(base, ly, "tale")!;
+  assert.equal(g.name, "Lin Yue’s Jade Hairpin");
+  assert.equal(g.rarity, "Heaven");
+  assert.ok(g.locked && g.masterLore, "kept, with its line of story");
+  assert.equal(g.tier, tierForLevel(keepsakeLevel(base, ly, "tale")), "tier from the chapter's gate level");
+  let s = grantKeepsake(base, "linyue", "tale", g);
+  assert.equal(s.inventoryGear.length, base.inventoryGear.length + 1);
+  assert.equal(grantKeepsake(s, "linyue", "tale", makeKeepsake(s, ly, "tale")!), s, "once only");
+  const yx = base.companions.find((c) => c.id === "yunxi")!;
+  assert.equal(makeKeepsake(base, yx, "court")!.rarity, "Immortal");
+  // Saves from before: tales past chapter IV and sworn courts get theirs once on load; the rest nothing.
+  const old: GameState = { ...base, companionQuests: { linyue: 4, waner: 3 }, maidenQuests: { yunxi: 3, chilian: 2 } };
+  const got = grantMissedKeepsakes(old);
+  assert.deepEqual([...(got.taleKeepsakes ?? [])].sort(), ["court:yunxi", "tale:linyue"]);
+  assert.equal(got.inventoryGear.length, old.inventoryGear.length + 2);
+  assert.equal(grantMissedKeepsakes(got), got, "only once");
+  assert.equal(normalizeState(JSON.parse(JSON.stringify(got))).taleKeepsakes?.length, 2, "saves keep the record");
 });
 
 // ----------------------------------------------------------------------------- who's in a scene
@@ -3812,9 +3924,95 @@ test("throne: a phase-1 save loads and keeps the new fields", () => {
   assert.deepEqual(normalizeState({ ...old, throne: later }).throne, later);
 });
 
+test("campaigns: each Son of Destiny's Fated Relic, the war chest, income-scaled stones, his words and Heaven's favour", () => {
+  const base = fresh();
+  // One relic per realm, at the tier its campaign boss asks; a shattered one a tier lower; ids known to the forge.
+  for (const t of REALM_TARGETS) {
+    const tier = cmTierForLevel(t.recommendedPower);
+    const rel = FORGE_RECIPES.find((r) => r.id === `relic_${t.id}`);
+    const shard = FORGE_RECIPES.find((r) => r.id === `relic_${t.id}_shattered`);
+    assert.ok(rel && shard, `${t.id} has a relic and its shattered form`);
+    assert.equal(rel!.tier, tier, `${t.id}: the relic is the boss's tier`);
+    assert.equal(shard!.tier, Math.max(1, tier - 1), `${t.id}: shattered is a tier lower`);
+    assert.ok(rel!.legendary && rel!.dropOnly && rel!.relicOf === t.id);
+    assert.ok(INVADER_LINES[t.id]?.taunt && INVADER_LINES[t.id].surge && INVADER_LINES[t.id].fall, `${t.id} speaks`);
+  }
+  const t = REALM_TARGETS[0];
+  // The first conquest: the relic by verdict, a war chest of the tier's materials and one piece of its gear.
+  const given = rollWarSpoils(base, t, "help");
+  const claimed = rollWarSpoils(base, t, "takeover");
+  const shattered = rollWarSpoils(base, t, "destroy");
+  assert.equal(given.relic?.kind, "given");
+  assert.equal(given.relic?.gear.rarity, "Legendary");
+  assert.equal(given.relic?.gear.tier, cmTierForLevel(t.recommendedPower));
+  assert.deepEqual(given.relic?.gear.affixes?.map((a) => a.stat), ["attack", "defense", "hp"], "Support leaves it balanced");
+  assert.equal(claimed.relic?.gear.affixes?.[0].stat, "power", "Take over claims a strong Power bonus");
+  const powerAffix = claimed.relic!.gear.affixes![0].value;
+  assert.ok(powerAffix > given.relic!.gear.affixes!.reduce((m, a) => Math.max(m, a.stat === "attack" ? a.value : 0), 0), "the claimed Power is strong");
+  assert.equal(shattered.relic?.kind, "shattered");
+  assert.equal(shattered.relic?.gear.tier, cmTierForLevel(t.recommendedPower) - 1, "Destroy shatters it a tier lower");
+  const qty = (sp: typeof given) => sp.chest.reduce((n, c) => n + c.qty, 0);
+  assert.ok(qty(shattered) > qty(given), "and adds rare materials");
+  assert.ok(given.chest.every((c) => c.qty > 0) && given.gear?.tier === cmTierForLevel(t.recommendedPower), "a war chest of the realm's tier");
+  assert.ok(given.nextZone, "the campaign leads to a hunting ground");
+  const won = applyWarSpoils(base, given);
+  assert.equal(won.inventoryGear.length, base.inventoryGear.length + 2, "relic and chest gear in the bag");
+  for (const c of given.chest) assert.equal(won.resources[c.key], (base.resources[c.key] ?? 0) + c.qty);
+  // A prepared march (4/4) bumps the chest's gear a grade: with a roll of 0.99 an elite drop is Common, so Spirit.
+  const marched = { ...base, activeCampaign: { realmId: t.id, stageIndex: 2, preparedScore: 4, unpreparedPenalty: false, heroHpPct: 100, heroAtkBuffPct: 0, bossWeakenPct: 0, bonusStones: 0, stageLog: [] } };
+  assert.equal(rollWarSpoils(marched, t, "help", () => 0.99).gear?.rarity, "Spirit");
+  assert.equal(rollWarSpoils(base, t, "help", () => 0.99).gear?.rarity, "Common");
+  // A patrol: stones, and only now and then an echo of the relic at Heaven grade.
+  const held = { ...base, conqueredRealms: [t.id] };
+  assert.equal(rollWarSpoils(held, t, "help", () => 0.5).relic, undefined);
+  const echo = rollWarSpoils(held, t, "help", () => 0.01).relic;
+  assert.ok(echo?.kind === "echo" && echo.gear.rarity === "Heaven" && !echo.gear.legendary, "a patrol's echo");
+  // Stones keep pace with income once it outgrows the written amount (never below it).
+  assert.ok(campaignStones(base, t, "help") >= t.outcomes.help.stones);
+  const rich = { ...base, realmIndex: 6, stones: 0 };
+  const rates = calculateEconomyRates(rich);
+  assert.ok(campaignStones(rich, t, "help") >= Math.round(rates.stonesPerSec * 90 * 60 * 0.9), "a verdict is worth an hour and a half of income at a high realm");
+  assert.ok(campaignStones(rich, t, "patrol") < campaignStones(rich, t, "help"), "a patrol pays less");
+  // Heaven's favour: once, at half health, a heal unless your worn gear averages his tier.
+  const duel = { targetId: t.id, playerHp: 100, playerMaxHp: 100, enemyHp: 600, enemyMaxHp: 1000, turn: 3, partyIds: [], comboReady: false, battleLog: [], outcome: "ongoing" as const, postResolved: false };
+  assert.equal(heavensFavour(base, duel, t, 600), null, "not above half");
+  const surge = heavensFavour(base, duel, t, 450);
+  assert.ok(surge && !surge.shrugged && surge.enemyHp === 450 + Math.round(1000 * HEAVENS_FAVOUR_HEAL), JSON.stringify(surge));
+  assert.equal(heavensFavour(base, { ...duel, favourSpent: true }, t, 450), null, "only once");
+  assert.equal(heavensFavour(base, duel, t, 0), null, "not on the killing blow");
+  const tier = cmTierForLevel(t.recommendedPower);
+  const lv = XP_TABLE[40];
+  const kit = HERO_POSITIONS.map((pos) => createGearInstance(FORGE_RECIPES.find((r) => r.tier === tier && r.slot === (pos === "ring2" ? "ring" : pos) && !r.legendary)!, "Common"));
+  const geared = { ...base, skillXp: { ...base.skillXp, blade: lv, flyingsword: lv, spellcraft: lv, ironbody: lv }, inventoryGear: kit, protagonistGear: Object.fromEntries(HERO_POSITIONS.map((pos, i) => [pos, kit[i].uid])) } as typeof base;
+  assert.ok(wornGearAvgTier(geared) >= tier);
+  const shrug = heavensFavour(geared, duel, t, 450);
+  assert.ok(shrug?.shrugged && shrug.enemyHp === 450 && shrug.heal === 0, "your gear shrugs it off");
+  // His taunt opens the duel, in the log too.
+  const opened = withInvaderTaunt(duel, t);
+  assert.equal(opened.speech?.kind, "taunt");
+  assert.ok(opened.battleLog[0].startsWith(t.enemyName));
+});
+
 // ----------------------------------------------------------------------------- report
 costarTests().then(aiHandlerTests).then(pacingTests).then(() => {
   for (const f of failures) console.log(f);
   console.log(`\n${passed} passed, ${failures.length} failed`);
   process.exit(failures.length ? 1 : 0);
+});
+
+test("story: closing a chapter leaves its named heirloom once, worth wearing", () => {
+  for (const ch of MAIN_STORY_CHAPTERS) assert.ok(STORY_HEIRLOOMS[ch.id], `${ch.id} has an heirloom`);
+  const s = fresh();
+  const piece = chapterHeirloom(s, "ch1_ashes_of_cloudpeak");
+  assert.ok(piece);
+  assert.equal(piece!.name, "Cloudpeak Ash-Sword");
+  assert.equal(piece!.rarity, "Immortal");
+  assert.equal(piece!.slot, "weapon");
+  assert.ok(piece!.masterLore);
+  const after = grantChapterHeirloom(s, "ch1_ashes_of_cloudpeak", piece);
+  assert.equal(after.inventoryGear.length, s.inventoryGear.length + 1);
+  assert.equal(chapterHeirloom(after, "ch1_ashes_of_cloudpeak"), null, "only once");
+  assert.equal(grantChapterHeirloom(after, "ch1_ashes_of_cloudpeak", piece), after);
+  const loaded = normalizeState(JSON.parse(JSON.stringify(after)));
+  assert.deepEqual(loaded.storyHeirlooms, ["ch1_ashes_of_cloudpeak"]);
 });

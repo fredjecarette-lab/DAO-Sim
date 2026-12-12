@@ -26,6 +26,7 @@ import type { Companion } from "../types/game";
 import { TROPHIES, TROPHY_DUPLICATE_KILLS, trophyChance } from "../data/collection";
 import { CUB_ODDS, GUARDIAN_MARKS, marksFor } from "../data/martial/guardianMarks";
 import { queueReactions } from "./livingTogether";
+import { ventureFor, ventureStory } from "./patronage";
 import { GUARDIAN_MARK_FALLBACK, GUARDIAN_MARK_LINES } from "../data/companions/guardianMarkLines";
 import { getCollection, recordFinds } from "./collectionLog";
 
@@ -1004,8 +1005,39 @@ export function findZoneBossDuel(id: string): SecretGroveDef | null {
   return bossDuelDef(zoneIndexOf(id.slice("zoneboss_".length)));
 }
 
-/** Any duel target: a Secret Grove beast or a zone guardian. */
-export function findDuelTarget(id: string): SecretGroveDef | null {
+/** A venture's trouble settled with steel (court patronage, game/ventureDuel.ts): `venture_<companion id>`. */
+export const VENTURE_DUEL_PREFIX = "venture_";
+export const isVentureDuel = (id: string | undefined): boolean => Boolean(id?.startsWith(VENTURE_DUEL_PREFIX));
+
+/** The trouble-maker's champion, a duel foe of `level` (set when the duel starts: about your own Combat Level). */
+export function ventureDuelDef(companionId: string, level: number): SecretGroveDef | null {
+  const v = ventureFor(companionId);
+  const tr = ventureStory(companionId)?.trouble;
+  if (!v || !tr) return null;
+  const lv = Math.max(1, Math.round(level));
+  const foe = duelFoe(lv);
+  return {
+    id: `${VENTURE_DUEL_PREFIX}${companionId}`,
+    name: v.name,
+    tierLabel: `Trouble · Lv ${lv}`,
+    enemyName: `Champion of ${tr.rival}`,
+    recommendedPower: lv,
+    recommendedLevel: lv,
+    enemyMaxHp: foe.hp,
+    enemyAtk: foe.atk,
+    minGateLevel: 0,
+    rewardStones: 0,
+    drops: [],
+    gearDropChance: 1,
+    gearDropTier: Math.max(0, Math.min(ZONES.length - 1, tierForLevel(lv) - 1)),
+    desc: tr.title,
+  };
+}
+
+/** Any duel target: a Secret Grove beast, a zone guardian or a venture's trouble-maker (`level`: the foe's, kept on
+ *  the fight as CombatState.foeLevel). */
+export function findDuelTarget(id: string, level?: number): SecretGroveDef | null {
+  if (isVentureDuel(id)) return ventureDuelDef(id.slice(VENTURE_DUEL_PREFIX.length), level ?? 1);
   return SECRET_GROVES.find((g) => g.id === id) ?? findZoneBossDuel(id);
 }
 

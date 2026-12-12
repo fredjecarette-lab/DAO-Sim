@@ -1,7 +1,11 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { chapterHeirloom, grantChapterHeirloom } from "./game/storyHeirloom";
 import { SmoothCollapse } from "./components/ui/SmoothCollapse";
-import { awardDuelXp, companionWeaponAttack, findDuelTarget, findMonster, getMartial, grantCampaignWrit, guardianMarkOnWin, huntProfile } from "./game/martialEngine";
+import { awardDuelXp, companionWeaponAttack, findDuelTarget, findMonster, isVentureDuel, getMartial, grantCampaignWrit, guardianMarkOnWin, huntProfile } from "./game/martialEngine";
+import { heavensFavour, invaderFall } from "./game/invaderVoice";
+import { applyWarSpoils, rollWarSpoils, type WarSpoils } from "./game/campaignSpoils";
 import { GroveRunCard, addToRun, type GroveRun } from "./components/world/GroveRunCard";
+import { WarSpoilsCard } from "./components/world/WarSpoilsCard";
 import { rollGroveSpoils } from "./game/groveSpoils";
 import { foeRating, hitDamage, landChance } from "./game/combatMath";
 import { MARTIAL_TUNING } from "./data/martial/tuning";
@@ -23,13 +27,14 @@ import {
   MILESTONE_SCENE_CGS,
   PivotalSceneData,
   getCompanionArtByStage,
+  keepsakeOf,
   lingeriePortrait,
   resolveJointSceneCg,
   resolveMilestoneIllustration,
 } from "./data/companionIllustrations";
 import { GATHERING_NODES, RESOURCES, SCROLL_RECIPES, SECRET_GROVES } from "./data/craftingData";
 import { CITIES, REALM_OUTPOSTS, SECT_HOME_TRAVEL_SEC, getLocationDisplayName } from "./data/worldData";
-import { ChatMessage, CombatState, Companion, CropKey, DialogueOption, DialogueTone, GameState, GatheringOccasion, JumpTarget, MilestoneSceneDef, PillKey, ResourceKey, ScrollKey, StoryDispatchEvent, TabId } from "./types/game";
+import { ChatMessage, CombatState, Companion, CropKey, DialogueOption, DialogueTone, GameState, GatheringOccasion, GearInstance, JumpTarget, MilestoneSceneDef, PillKey, ResourceKey, ScrollKey, StoryDispatchEvent, TabId } from "./types/game";
 import { sound } from "./utils/sound";
 import { ABODE_IMAGE, CultivateView, CultivateSubView, CULTIVATE_SUBVIEWS, StoryFlashNotice } from "./components/CultivateView";
 import { StartupScreen } from "./components/StartupScreen";
@@ -48,6 +53,9 @@ import { SOCIAL_PACING, canAutoWhisper, canMessage, canRumor, countSocial, talke
 import { encounterFits, getArrivalScene, nextAuthoredTalk } from "./data/guidedDialogue";
 import { answerTrouble, fundVenture, markTroubleSeen, troubleToAnnounce } from "./game/patronage";
 import { collectParcel, stepVentures } from "./game/ventureReturns";
+import { ventureDuelCompanion } from "./game/ventureDuel";
+import type { TroubleChoice } from "./types/patronage";
+import { KEEPSAKE_CHAPTER, grantKeepsake, grantMissedKeepsakes, hasKeepsake, makeKeepsake } from "./game/taleKeepsake";
 import { combatLevel } from "./game/martialEngine";
 import { TroubleCard, TroubleScene } from "./components/companions/VentureScenes";
 import { ThroneHallSheet } from "./components/sect/ThroneHall";
@@ -63,7 +71,7 @@ import { SamsaraModal } from "./components/SamsaraModal";
 import { RewardFlyOverlay, msSinceTap, setLootCountResolver } from "./components/RewardFlyOverlay";
 import { heldCountByName } from "./game/heldCount";
 import { SKILL_PLACE } from "./components/skills/skillPlaces";
-import { emitCraftLoot } from "./components/skills/craftLoot";
+import { emitCraftLoot, emitFuseCelebration } from "./components/skills/craftLoot";
 import { WhereToFindSheet } from "./components/shell/WhereToFindSheet";
 import { CharacterCreatorModal } from "./components/CharacterCreatorModal";
 import { FullscreenDialogueModal } from "./components/FullscreenDialogueModal";
@@ -117,7 +125,7 @@ import { useMartialActions } from "./hooks/useMartialActions";
 import { addMendProgress, applyChoiceConsequence, ENDING_FLAGS, endingFlag, mendBond } from "./game/consequences";
 import { useDomainActions } from "./hooks/useDomainActions";
 import { addToInbox, clearInboxHints, markInboxRead, pruneInbox } from "./game/inbox";
-import { taleArt } from "./components/companions/taleArt";
+import { courtTaleArt, taleArt } from "./components/companions/taleArt";
 import { useWorldActions } from "./hooks/useWorldActions";
 import { useCompanionActions } from "./hooks/useCompanionActions";
 import { canPlantCrop, gainFarmingHarvest, meditationTapXp } from "./game/skillsEngine";
@@ -137,6 +145,7 @@ import { CollectionLogHost } from "./components/collection/CollectionLog";
 import { TrailsHost } from "./components/trails/Trails";
 import { TotalLevelCard } from "./components/skills/TotalLevelCard";
 import { grantPetition } from "./game/petitions";
+import { MAIDEN_QUESTLINES } from "./data/skillsAndQuests";
 import { claimableLooks, freshLooks, useWardrobeAnnouncement } from "./components/character/useWardrobeNews";
 import type { GatheringSkillId, IdleSkillId } from "./types/game";
 import { setCraftLootListener, stepGateVisitors } from "./game/engine";
@@ -507,6 +516,7 @@ export default function App() {
     handleLaunchCampaignBoss,
     handleAbandonCampaign,
     handleStartGroveCombat,
+    handleStartVentureDuel,
     handleResolveGroveVictory,
     handleToggleCombatSpeed,
     handleStartMission,
@@ -613,6 +623,10 @@ export default function App() {
     (window as unknown as { __daoMinigame?: unknown }).__daoMinigame = (id: MinigameId, params?: MinigameParams) =>
       setMinigame({ id, title: `Test: ${id}`, bonusLabel: "a test", params, onDone: () => {} });
   }, []);
+  // Tales finished before keepsakes existed leave theirs once, on load (game/taleKeepsake.ts).
+  useEffect(() => {
+    setGame((prev) => grantMissedKeepsakes(prev));
+  }, []);
   const [compRosterFilter, setCompRosterFilter] = useState<RosterFilter>("active");
   const [expSubView, setExpSubView] = useState<ExpSubView>("world");
 
@@ -653,6 +667,8 @@ export default function App() {
   // Phase 8: one-time spirit root awakening (new characters after creation; old saves on load).
 
   const [pivotalScene, setPivotalScene] = useState<PivotalSceneData | null>(null);
+  /** A won campaign's spoils of war, shown in their card once the verdict scene closes (game/campaignSpoils.ts). */
+  const [warSpoils, setWarSpoils] = useState<WarSpoils | null>(null);
   // Main story: the scroll to read and continue the current scene, the Chronicle (the story so far)
   // and the full-screen title card when a new chapter begins.
   const [storyOpen, setStoryOpen] = useState(false);
@@ -1712,7 +1728,7 @@ export default function App() {
       ? REALM_TARGETS.find((t) => t.id === combat.targetId) ?? null
       : null;
     const grove = isGrove
-      ? findDuelTarget(combat.targetId)
+      ? findDuelTarget(combat.targetId, combat.foeLevel)
       : null;
     if (!target && !grove) return { ...prev, activeCombat: null };
 
@@ -1936,9 +1952,11 @@ export default function App() {
     }${totalHeal > 0 ? ` · +${totalHeal} HP` : ""}`;
 
     const stamp = Date.now();
-    const nextEnemyHp = Math.max(0, combat.enemyHp - totalDmg);
-    if (nextEnemyHp <= 0) {
+    const rawEnemyHp = Math.max(0, combat.enemyHp - totalDmg);
+    if (rawEnemyHp <= 0) {
       if (!silent) sound.breakthrough();
+      // The Son of Destiny's last word (data/invaderLines.ts).
+      const fall = target ? invaderFall(target, stamp) : null;
       return {
         ...supplyState,
         activeCombat: {
@@ -1965,7 +1983,9 @@ export default function App() {
           lastSkillText: `${enemyName} falls before ${prev.protagonist.name}'s blade!`,
           enemyWeakenPct: totalWeakenPct,
           outcome: "victory",
+          ...(fall ? { speech: fall.speech } : {}),
           battleLog: [
+            ...(fall?.log ?? []),
             `${enemyName} collapses!`,
             roundLine,
             ...safetyLogs,
@@ -1974,6 +1994,12 @@ export default function App() {
         },
       };
     }
+
+    // At half health his luck flares once: Heaven's favour mends him, unless your gear is up to his tier.
+    const favour = target ? heavensFavour(prev, combat, target, rawEnemyHp, stamp) : null;
+    const nextEnemyHp = favour ? favour.enemyHp : rawEnemyHp;
+    const favourState: Partial<CombatState> = favour ? { favourSpent: true, speech: favour.speech } : {};
+    const favourLog = favour?.log ?? [];
 
     const wasTelegraphed = Boolean(combat.enemyTelegraph);
     const heavyMult = wasTelegraphed ? 1.6 : 1;
@@ -2035,9 +2061,11 @@ export default function App() {
           lastSkillText: `${enemyName} overwhelmed your guard!`,
           enemyWeakenPct: totalWeakenPct,
           outcome: "defeat",
+          ...favourState,
           battleLog: [
             "You were forced to fall back!",
             counterLine,
+            ...favourLog,
             roundLine,
             ...safetyLogs,
             ...combat.battleLog,
@@ -2074,7 +2102,8 @@ export default function App() {
         activeActorId: actingId,
         lastSkillText: skillBanner,
         enemyWeakenPct: totalWeakenPct,
-        battleLog: [counterLine, roundLine, ...safetyLogs, ...combat.battleLog].slice(0, 14),
+        ...favourState,
+        battleLog: [counterLine, ...favourLog, roundLine, ...safetyLogs, ...combat.battleLog].slice(0, 14),
       },
     };
   };
@@ -2127,7 +2156,8 @@ export default function App() {
   repeatGroveRef.current = handleHuntGroveAgain;
   useEffect(() => {
     const c = game.activeCombat;
-    if (!c || c.mode !== "grove" || !groveRepeatPref()) return;
+    // A venture's trouble is fought once, never farmed (game/ventureDuel.ts).
+    if (!c || c.mode !== "grove" || isVentureDuel(c.targetId) || !groveRepeatPref()) return;
     // A defeat ends the run once its card is closed (below), so the two cards never stack.
     if (c.outcome === "defeat") {
       runEndKind.current = "defeat";
@@ -2211,6 +2241,9 @@ export default function App() {
         : verdict === "takeover"
         ? target.outcomes.takeover.title
         : target.outcomes.destroy.title;
+    // The spoils of war, rolled once from the state before the verdict (game/campaignSpoils.ts), granted below and
+    // shown in their card once the verdict scene closes.
+    const spoils = rollWarSpoils(game, target, verdict);
 
     setGame((prev) => {
       const cbt = prev.activeCombat;
@@ -2219,25 +2252,31 @@ export default function App() {
       const rates = calculateEconomyRates(prev);
       const shadowLvl = prev.buildings.shadow_hall ?? 0;
       const gateLvl = prev.buildings.grand_gate ?? 0;
-      const spoilMult = (1 + shadowLvl * 0.15) * rates.skillBonuses.raidSpoilMult;
       const fameMult = (1 + gateLvl * 0.15) * rates.skillBonuses.fameMult;
       const r = REALMS[prev.realmIndex] ?? REALMS[0];
       const firstConquest = !prev.conqueredRealms.includes(target.id);
 
       // A return campaign is a patrol: the verdict stands, nothing about the realm or its ruler changes, no
-      // levels, Qi, alignment or bond; it pays half the aid spoils (review: verdicts could be re-picked forever,
+      // levels, Qi, alignment or bond; it pays half the aid spoils, now and then an echo of the relic (review: verdicts could be re-picked forever,
       // even razing a wed consort's realm, at full reward).
       if (!firstConquest) {
-        const patrolStones = Math.round(target.outcomes.help.stones * 0.5 * spoilMult) + (prev.activeCampaign?.bonusStones ?? 0);
+        const patrolStones = spoils.stones;
         queueRewardBurst("stones", patrolStones, 0);
-        return {
-          ...prev,
-          stones: prev.stones + patrolStones,
-          patrolDays: { ...(prev.patrolDays ?? {}), [target.id]: prev.day },
-          activeCombat: null,
-          activeCampaign: null,
-          log: appendLog(prev.log, prev.day, `Patrolled ${target.name}: order kept, ${patrolStones} Spirit Stones in spoils.`),
-        };
+        return applyWarSpoils(
+          {
+            ...prev,
+            stones: prev.stones + patrolStones,
+            patrolDays: { ...(prev.patrolDays ?? {}), [target.id]: prev.day },
+            activeCombat: null,
+            activeCampaign: null,
+            log: appendLog(
+              prev.log,
+              prev.day,
+              `Patrolled ${target.name}: order kept, ${patrolStones} Spirit Stones in spoils${spoils.relic ? `, and an ${spoils.relic.gear.name} in the dust` : ""}.`
+            ),
+          },
+          spoils
+        );
       }
 
       let stonesEarned = 0;
@@ -2252,7 +2291,7 @@ export default function App() {
 
       if (verdict === "help") {
         const out = target.outcomes.help;
-        stonesEarned = Math.round(out.stones * spoilMult);
+        stonesEarned = spoils.stones;
         const fameGain = Math.round(out.fame * fameMult);
         nextRight += out.righteous;
         nextFame.renown += fameGain;
@@ -2260,7 +2299,7 @@ export default function App() {
         verdictMsg = `Aided ${target.name} and supported ${target.rulerName} (+${stonesEarned} Stones, +${fameGain} Renown${firstConquest ? ", +2 Dao Insight" : ""}).`;
       } else if (verdict === "takeover") {
         const out = target.outcomes.takeover;
-        stonesEarned = Math.round(out.stones * spoilMult);
+        stonesEarned = spoils.stones;
         const infGain = Math.round((out.influence + shadowLvl * 2) * rates.skillBonuses.fameMult);
         nextRight += out.righteous;
         nextDemon += out.demon;
@@ -2272,7 +2311,7 @@ export default function App() {
         verdictMsg = `Took over ${target.name} and persuaded ${target.rulerName} (+${stonesEarned} Stones, +${target.tributePerSec} Stones/s${firstConquest ? ", +2 Dao Insight" : ""}).`;
       } else {
         const out = target.outcomes.destroy;
-        stonesEarned = Math.round(out.stones * spoilMult);
+        stonesEarned = spoils.stones;
         const dreadGain = Math.round(out.dread * fameMult);
         const qiGain = qiFromPct(prev, out.qiPct / 100);
         nextQi = gainQi(prev, qiGain).qi;
@@ -2306,8 +2345,7 @@ export default function App() {
           ? [...prev.storyFlags, "conquered_first_realm"]
           : prev.storyFlags;
 
-      const campaignSpoils = prev.activeCampaign?.bonusStones ?? 0;
-      queueRewardBurst("stones", stonesEarned + campaignSpoils, 0);
+      queueRewardBurst("stones", stonesEarned, 0);
       if (firstConquest) {
         queueRewardBurst("insight", 2, 120);
       }
@@ -2317,7 +2355,7 @@ export default function App() {
 
       const won: GameState = {
         ...prev,
-        stones: prev.stones + stonesEarned + campaignSpoils,
+        stones: prev.stones + stonesEarned,
         qi: nextQi,
         herbs: nextHerbs,
         righteous: nextRight,
@@ -2365,24 +2403,30 @@ export default function App() {
         log: appendLog(
           prev.log,
           prev.day,
-          `${verdictMsg}${
-            campaignSpoils > 0 ? ` (+${campaignSpoils} Campaign War-Spoils)` : ""
-          }${firstConquest ? ` · ${target.name} unlocked as a World Destination & Idle Outpost!` : ""}`
+          `${verdictMsg}${spoils.relic ? ` · ${target.enemyName}'s relic: ${spoils.relic.gear.name}` : ""}${
+            firstConquest ? ` · ${target.name} unlocked as a World Destination & Idle Outpost!` : ""
+          }`
         ),
       };
       // A first conquest opens the hunting ground of the campaign's level (a writ from its new ruler): the
       // campaign leads on to the next hunt (owner, Dec 2026: “campaign, hunting and crafting need to work together”).
-      return firstConquest ? grantCampaignWrit(won, target.recommendedPower) : won;
+      const withSpoils = applyWarSpoils(won, spoils);
+      return firstConquest ? grantCampaignWrit(withSpoils, target.recommendedPower) : withSpoils;
     });
 
-    // A patrol has no verdict scene (the realm's verdict was given on the first conquest).
-    if (game.conqueredRealms.includes(target.id)) return;
+    // A patrol has no verdict scene (the realm's verdict was given on the first conquest); its card shows only an echo.
+    if (game.conqueredRealms.includes(target.id)) {
+      if (spoils.relic) setWarSpoils(spoils);
+      return;
+    }
+    setWarSpoils(spoils);
     setPivotalScene({
       id: `verdict_${target.id}_${Date.now()}`,
       kind: "verdict",
       title: verdictTitle,
       subtitle: target.name,
-      backdropUrl: SCENE_BACKDROPS.dragon,
+      // The realm's own painting (the ink dragon while it has none).
+      backdropUrl: artFor("domains", target.id) ?? SCENE_BACKDROPS.dragon,
       companionId: rulerComp?.id,
       companionName: target.rulerName,
       companionPortrait: rulerComp?.portraitUrl,
@@ -3288,6 +3332,8 @@ export default function App() {
       beat.choices && choiceIndex !== undefined ? beat.choices[choiceIndex] : undefined;
     if (beat.choices && !chosen) return;
     const isChapterEnd = game.storyBeatIndex >= chapter.beats.length - 1;
+    // Closing a chapter leaves its heirloom (game/storyHeirloom.ts): rolled once here, so the reveal shows the piece given.
+    const heirloom = isChapterEnd ? chapterHeirloom(game, chapter.id) : null;
 
     sound.breakthrough();
 
@@ -3339,7 +3385,7 @@ export default function App() {
         nextBeatIdx = 0;
       }
 
-      const extras = storyExtras(bt);
+      const extras = [storyExtras(bt), isChapterEnd && heirloom ? `the ${heirloom.name}` : ""].filter(Boolean).join(", ");
       // Stones scale with your income (a flat 220 meant nothing mid-game).
       const storyStones = storyStoneReward(bt, calculateEconomyRates(prev).stonesPerSec, prev.realmIndex);
       const summaryMsg = chosen
@@ -3349,9 +3395,9 @@ export default function App() {
       queueRewardBurst("stones", storyStones, 0);
       queueRewardBurst("insight", bt.rewardInsight, 110);
 
-      const consequenced = applyChoiceConsequence(prev, chosen?.setFlag);
+      const consequenced = applyChoiceConsequence(grantChapterHeirloom(prev, ch.id, isChapterEnd ? heirloom : null), chosen?.setFlag);
       return {
-        ...prev,
+        ...consequenced,
         // A demonic stance stirs the Righteous Alliance (game/throne.ts).
         throne: storyChoicePressure(prev, chosen?.type),
         companions: consequenced.companions,
@@ -3379,6 +3425,10 @@ export default function App() {
       };
     });
 
+    if (heirloom) {
+      // The heirloom's grade moment, over the chapter's closing scene.
+      window.setTimeout(() => emitFuseCelebration([{ name: heirloom.name, rarity: heirloom.rarity, recipeId: heirloom.recipeId, slot: heirloom.slot }]), 900);
+    }
     if (chosen) {
       const isEnding = Boolean(chosen.setFlag && (ENDING_FLAGS as string[]).includes(chosen.setFlag));
       const shortTitle = chapter.title.replace(/^Chapter [IVXLC]+ · /, "");
@@ -3397,7 +3447,7 @@ export default function App() {
         narrative: `${beat.narrator}\n\n${chosen.outcomeText}`,
         statLine: `+${beat.rewardInsight} Dao Insight · +${storyStoneReward(beat, economy.stonesPerSec, game.realmIndex).toLocaleString()} Spirit Stones${
           storyExtras(beat) ? ` · ${storyExtras(beat)}` : ""
-        }${chosen.setFlag ? ` · Remembered: ${getFlagDisplayName(chosen.setFlag)}` : ""}`,
+        }${heirloom ? ` · Heirloom: ${heirloom.name}` : ""}${chosen.setFlag ? ` · Remembered: ${getFlagDisplayName(chosen.setFlag)}` : ""}`,
         sealText: isEnding
           ? `${getFlagDisplayName(chosen.setFlag!).replace(/^Ending: /, "")}, written`
           : isChapterEnd
@@ -3408,7 +3458,7 @@ export default function App() {
   };
 
   /** A chapter of her tale as a full-screen scene (also replayed from her page): her own painting, never cards. */
-  const showTaleScene = (comp: Companion, stepIndex: number, replay = false, stonesPaid?: number) => {
+  const showTaleScene = (comp: Companion, stepIndex: number, replay = false, stonesPaid?: number, keepsake?: GearInstance | null) => {
     const questDef = getCompanionBondQuest(comp, game);
     const step = questDef.steps[stepIndex];
     if (!step) return;
@@ -3437,6 +3487,45 @@ export default function App() {
         ? undefined
         : `+${step.rewardInsight} Dao Insight · +${stonesPaid ?? step.rewardStones} Stones · +${step.affGain} ${comp.gender === "male" ? "Brotherhood" : "Affection"}`,
       sealText: replay ? "Memory Scroll" : stageNum >= totalStages ? "Covenant Fulfilled" : `Tale ${roman(stageNum)}`,
+      ...(keepsake ? { keepsake: keepsakeOf(keepsake), celebrate: true } : {}),
+    });
+  };
+
+  /** A sovereign's court tale, one stage a day (useCultivationActions.handleAdvanceMaidenQuest): its scene, full
+   *  screen like her tale; the last stage is her oath, with her keepsake and the way to her court for the pact. */
+  const showCourtTaleScene = (comp: Companion, stepIndex: number, keepsake?: GearInstance | null) => {
+    const questDef = MAIDEN_QUESTLINES.find((q) => q.companionId === comp.id);
+    const step = questDef?.steps[stepIndex];
+    if (!questDef || !step) return;
+    const stageNum = stepIndex + 1;
+    const sworn = stageNum >= questDef.steps.length;
+    const painted = courtTaleArt(comp, stageNum);
+    const domain = artFor("domains", questDef.realmId, "mid");
+    setPivotalScene({
+      id: `court_scene_${comp.id}_${stepIndex}_${Date.now()}`,
+      kind: sworn ? "elevation" : "recruit",
+      title: step.title.replace(/^[IVXL]+\.\s*/, ""),
+      subtitle: `${comp.name} · ${questDef.title}`,
+      backdropUrl: painted ?? domain ?? SCENE_BACKDROPS.pavilion,
+      isFullEventCg: Boolean(painted),
+      companionId: comp.id,
+      companionName: comp.name,
+      companionPortrait: getCompanionArtByStage(comp, Math.min(3, Math.max(0, stageNum - 1))),
+      protagonistPortrait: protagonistPortraitUrl,
+      protagonistFilter: economy.costume.portraitFilter,
+      protagonistName: game.protagonist.name,
+      narrative: step.desc,
+      statLine: `+${step.insightGain} Dao Insight · +${step.affGain} ${comp.gender === "male" ? "Brotherhood" : "Affection"}${step.trustGain ? ` · +${step.trustGain} Trust` : ""}`,
+      sealText: sworn ? "Sworn" : `Court ${roman(stageNum)}`,
+      ...(keepsake ? { keepsake: keepsakeOf(keepsake), celebrate: true } : {}),
+      ...(sworn
+        ? {
+            action: {
+              label: "To her court",
+              run: () => handleActionJump("expeditions", `court:${questDef.realmId}`),
+            },
+          }
+        : {}),
     });
   };
 
@@ -3491,6 +3580,8 @@ export default function App() {
     queueRewardBurst("stones", stonesReward, 0);
     queueRewardBurst("insight", step.rewardInsight, 110);
     const nextStage = stage + 1;
+    // Chapter IV leaves a piece of her: a named keepsake to wear (game/taleKeepsake.ts).
+    const keepsake = nextStage === KEEPSAKE_CHAPTER && !hasKeepsake(game, "tale", companionId) ? makeKeepsake(game, comp, "tale") : null;
 
     const sceneMsg: ChatMessage = {
       id: `bond_${companionId}_${Date.now()}`,
@@ -3540,7 +3631,7 @@ export default function App() {
           ? [...prev.storyFlags, step.setFlag]
           : prev.storyFlags;
 
-      return {
+      const after: GameState = {
         ...prev,
         stones: prev.stones - (step.reqStones ?? 0) + stonesReward,
         herbs: nextHerbs,
@@ -3575,9 +3666,10 @@ export default function App() {
           `${comp.name} Bond Quest (${nextStage}/${totalStages}) "${step.title}" completed (+${step.rewardInsight} Dao Insight, +${stonesReward} Stones)!`
         ),
       };
+      return keepsake ? grantKeepsake(after, companionId, "tale", keepsake) : after;
     });
 
-    showTaleScene(comp, nextStage - 1, false, stonesReward);
+    showTaleScene(comp, nextStage - 1, false, stonesReward, keepsake);
   };
 
   const handleResolveDispatch = (dispatchId: string, choiceIndex: number) => {
@@ -3728,11 +3820,13 @@ export default function App() {
   const momentBlocked =
     journalOpen || menuOpen || breakthroughOpen || Boolean(minigame) || settingsOpen || samsaraOpen || creatorOpen ||
     guideOpen || Boolean(pivotalScene) || rootOpen || Boolean(activeChatId) || Boolean(activeDispatch) || Boolean(gateGreetId) ||
-    Boolean(freeTalkId) || storyOpen || chronicleOpen || chapterCardIdx !== null || Boolean(discovery) || wordShown;
+    Boolean(freeTalkId) || storyOpen || chronicleOpen || chapterCardIdx !== null || Boolean(discovery) || wordShown ||
+    // Scenes of the court (a venture's trouble, a seal rite, an audience) are never interrupted either.
+    Boolean(troubleSceneId) || Boolean(sealScene) || Boolean(audienceId);
   // Moments that come by themselves (a hall memory, a gathering moment, a scene at work) take their turn like the
   // other cards, so hall memories don't chain one straight after another; the ones you just caused open at once.
   const pm = game.pendingMoment;
-  const momentKey = !pm || momentBlocked ? null : pm.kind === "hall" ? `hall:${pm.buildingId}` : pm.kind === "gather" ? `gather:${pm.nodeId}` : pm.kind === "work" ? `work:${pm.companionId}:${pm.index}` : null;
+  const momentKey = !pm || momentBlocked ? null : pm.kind === "hall" ? `hall:${pm.buildingId}` : pm.kind === "gather" ? `gather:${pm.nodeId}` : pm.kind === "work" ? `work:${pm.companionId}:${pm.index}` : pm.kind === "parcel" ? `parcel:${pm.itemId}` : null;
   const momentTurn = useCardTurn(momentKey);
   const momentOpen = Boolean(pm) && !momentBlocked && (momentKey == null || momentTurn);
   const closeMoment = () => setGame((prev) => resolveMoment(prev));
@@ -3835,6 +3929,17 @@ export default function App() {
   const troubleTurn = useCardTurn(troubleKey);
   const troubleCardComp = troubleKey && troubleTurn ? game.companions.find((c) => c.id === troubleKey) ?? null : null;
   const troubleSceneComp = troubleSceneId ? game.companions.find((c) => c.id === troubleSceneId) ?? null : null;
+  /** Answer a venture's trouble; steel is a real duel, fought in the Hunt (game/ventureDuel.ts). */
+  const handleTroubleAnswer = (id: string, kind: TroubleChoice) => {
+    if (kind !== "duel") {
+      setGame((prev) => answerTrouble(prev, id, kind, combatLevel(prev)));
+      return;
+    }
+    if (!handleStartVentureDuel(id)) return;
+    setTroubleSceneId(null);
+    setVenturesOpen(false);
+    handleActionJump("expeditions", "groves");
+  };
   /** From the ledger: her page, scrolled to her venture. */
   const goToVenture = (cid: string) => {
     setVenturesOpen(false);
@@ -4347,7 +4452,6 @@ export default function App() {
             onChangeSubView={setExpSubView}
             onTogglePartyMember={handleTogglePartyMember}
             onStartCombat={handleStartCombat}
-            onStartGroveCombat={handleStartGroveCombat}
             martialActions={martialActions}
             onOpenCooking={() => openSkillInPlace("cooking")}
             onOpenSkill={openSkillInPlace}
@@ -4355,7 +4459,12 @@ export default function App() {
             onToggleCombatSpeed={handleToggleCombatSpeed}
             onToggleAutoScrolls={handleToggleAutoScrolls}
             onResolveVictory={handleResolveVictory}
-            onResolveGroveVictory={handleResolveGroveVictory}
+            onResolveGroveVictory={() => {
+              // A venture's trouble-maker felled: the trouble's outcome plays next (game/ventureDuel.ts).
+              const c = game.activeCombat;
+              handleResolveGroveVictory();
+              if (c?.outcome === "victory" && isVentureDuel(c.targetId)) setTroubleSceneId(ventureDuelCompanion(c.targetId));
+            }}
             onHuntGroveAgain={handleHuntGroveAgain}
             onGroveRepeatChange={handleGroveRepeatChange}
             groveRunWins={groveRun?.wins ?? 0}
@@ -4408,7 +4517,11 @@ export default function App() {
             onMentorCompanion={handleMentorCompanion}
             onAdvanceRecruitQuest={handleAdvanceRecruitQuest}
             onReapDomainBenefit={handleReapDomainBenefit}
-            onAdvanceMaidenQuest={handleAdvanceMaidenQuest}
+            onAdvanceMaidenQuest={(cid) => {
+              const comp = game.companions.find((x) => x.id === cid);
+              const done = handleAdvanceMaidenQuest(cid);
+              if (comp && done) showCourtTaleScene(comp, done.stepIndex, done.keepsake);
+            }}
             onAdvanceCompanionBondQuest={handleAdvanceCompanionBondQuest}
             onOpenChat={(id) => {
               setChatError(null);
@@ -4426,7 +4539,7 @@ export default function App() {
             onAutoEquipCompanion={handleAutoEquipCompanion}
             onMendBond={(id, i) => setGame((prev) => mendBond(prev, id, i))}
             onFundVenture={(id, answer) =>
-              setGame((prev) => (answer ? answerTrouble(prev, id, answer, combatLevel(prev)) : fundVenture(prev, id)))
+              answer ? handleTroubleAnswer(id, answer) : setGame((prev) => fundVenture(prev, id))
             }
             onOpenVentures={() => setVenturesOpen(true)}
             onSpendTime={(id, activity, i) => setGame((prev) => spendTime(prev, id, activity, i))}
@@ -4581,7 +4694,7 @@ export default function App() {
         <TroubleScene
           c={troubleSceneComp}
           game={game}
-          onAnswer={(id, k) => setGame((prev) => answerTrouble(prev, id, k, combatLevel(prev)))}
+          onAnswer={handleTroubleAnswer}
           onClose={() => setTroubleSceneId(null)}
         />
       )}
@@ -4646,6 +4759,15 @@ export default function App() {
         />
       )}
 
+      <WarSpoilsCard
+        spoils={warSpoils}
+        open={Boolean(warSpoils) && !pivotalScene}
+        onClose={() => setWarSpoils(null)}
+        onOpenHunt={() => {
+          setWarSpoils(null);
+          handleActionJump("expeditions", "groves");
+        }}
+      />
       <PivotalSceneModal
         scene={pivotalScene}
         onClose={() => {

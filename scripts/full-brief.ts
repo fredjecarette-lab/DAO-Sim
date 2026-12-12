@@ -97,6 +97,13 @@ const parts: Part[] = [];
   unzipTo(zip, path.join(stage, "08_icons"));
   parts.push({ dir: "08_icons", title: "Icons", brief: "ICONS_BRIEF.md", n: count(log), note: "the Dao Tree, pastimes, tribulations, trail slips and Spirit Walk encounters" });
 }
+// 9. The Fated Relics (references: the Son of Destiny who carried each).
+{
+  const zip = path.join(stage, "relics.zip");
+  const log = tsx("relics-brief.ts", "--zip", zip);
+  unzipTo(zip, path.join(stage, "09_relics"));
+  parts.push({ dir: "09_relics", title: "Fated Relics", brief: "RELICS_BRIEF.md", n: Number(log.join(" ").match(/(\d+) relics/)?.[1] ?? 0), note: "each Son of Destiny's legendary, taken at his realm's first conquest" });
+}
 
 const total = parts.reduce((s, p) => s + p.n, 0);
 const readme = [

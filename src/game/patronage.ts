@@ -33,8 +33,9 @@ export const PATRONAGE_RULES = {
   /** Leaning on your name needs this much Dread or Renown, and adds this much more. */
   fameNeed: 25,
   fameGain: 10,
-  /** Settling it with steel needs this Combat level. */
-  duelLevel: 15,
+  /** Settling it with steel is a real duel (game/ventureDuel.ts): the trouble-maker's champion stands this many
+   *  levels above your Combat Level. */
+  duelLevelAbove: 1,
   /** Leaving it to her. */
   trustAffection: 6,
   trustTrust: 5,
@@ -144,16 +145,19 @@ export function troubleOptionReady(state: GameState, kind: TroubleChoice, combat
   if (kind === "pay") return state.stones >= R.troublePay ? { ok: true } : { ok: false, need: `${R.troublePay.toLocaleString()}◆` };
   if (kind === "dread") return (state.fame?.dread ?? 0) >= R.fameNeed ? { ok: true } : { ok: false, need: `Dread ${R.fameNeed}` };
   if (kind === "renown") return (state.fame?.renown ?? 0) >= R.fameNeed ? { ok: true } : { ok: false, need: `Renown ${R.fameNeed}` };
-  if (kind === "duel") return combatLv >= R.duelLevel ? { ok: true } : { ok: false, need: `Combat Lv.${R.duelLevel}` };
+  // Steel is a real duel (game/ventureDuel.ts): one fight at a time.
+  if (kind === "duel") return state.activeCombat ? { ok: false, need: "the duel at hand to end" } : { ok: true };
   return { ok: true };
 }
 
-/** Answer the trouble. `combatLv` comes from the caller (martialEngine is too heavy to import here). */
-export function answerTrouble(state: GameState, id: string, kind: TroubleChoice, combatLv: number, now = Date.now()): GameState {
+/** Answer the trouble. `combatLv` comes from the caller (martialEngine is too heavy to import here). The duel
+ *  answer is given only by winning its fight (`won`, game/ventureDuel.ts). */
+export function answerTrouble(state: GameState, id: string, kind: TroubleChoice, combatLv: number, now = Date.now(), won = false): GameState {
   const vs = state.ventures?.[id];
   const story = ventureStory(id);
   const opt = story?.trouble.options.find((o) => o.kind === kind);
-  if (!vs?.trouble || !vs.trouble.open || vs.trouble.choice || !opt || !troubleOptionReady(state, kind, combatLv).ok) return state;
+  if (!vs?.trouble || !vs.trouble.open || vs.trouble.choice || !opt) return state;
+  if (kind === "duel" ? !won : !troubleOptionReady(state, kind, combatLv).ok) return state;
   const R = PATRONAGE_RULES;
   let next: GameState = {
     ...state,

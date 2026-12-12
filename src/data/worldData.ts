@@ -804,6 +804,9 @@ const CAMPAIGN_STAGE_FLAVOR: Record<string, { s1Sub: string; s1: string; s2Sub: 
   },
 };
 
+/** The Combat Level a choice's `reqPowerRatio` asks (the check in CampaignRunnerPanel and useCultivationActions). */
+export const powerRatioLevel = (t: RealmTarget, ratio: number) => t.recommendedPower + Math.round((ratio - 1) * 10);
+
 /** One choice per realm that cashes in what its rumours promise (review: all ten shared the same six). */
 const CAMPAIGN_BESPOKE: Record<string, (t: RealmTarget) => CampaignChoiceOutcome> = {
   azure_mist_valley: (t) => ({
@@ -826,7 +829,7 @@ const CAMPAIGN_BESPOKE: Record<string, (t: RealmTarget) => CampaignChoiceOutcome
   }),
   jade_merchant_city: (t) => ({
     label: "Break the heiress's caravan formation",
-    hint: "Needs 90% of the recommended Power · foe −15% HP",
+    hint: `Needs Combat Lv.${powerRatioLevel(t, 0.9)} · foe −15% HP`,
     tone: "martial",
     reqPowerRatio: 0.9,
     bossHpDamagePct: 15,
@@ -866,9 +869,9 @@ const CAMPAIGN_BESPOKE: Record<string, (t: RealmTarget) => CampaignChoiceOutcome
     bossAtkWeakenPct: 20,
     resultText: `The altars his patron built crack one by one, and the demon blood in ${t.enemyName}'s veins runs slow and cold.`,
   }),
-  immortal_citadel: () => ({
+  immortal_citadel: (t) => ({
     label: "Read the Tribunal's ledgers aloud on the Stair",
-    hint: "Needs 90% of the recommended Power · foe −12% ATK, +Renown",
+    hint: `Needs Combat Lv.${powerRatioLevel(t, 0.9)} · foe −12% ATK, +Renown`,
     tone: "tactical",
     reqPowerRatio: 0.9,
     bossAtkWeakenPct: 12,
@@ -884,9 +887,9 @@ const CAMPAIGN_BESPOKE: Record<string, (t: RealmTarget) => CampaignChoiceOutcome
     bossAtkWeakenPct: 10,
     resultText: `The charts slip free and drift up to their own stars. ${t.enemyName} reaches for a destiny to read and finds an empty sky.`,
   }),
-  crimson_eclipse_abyss: () => ({
+  crimson_eclipse_abyss: (t) => ({
     label: "Call the echoes of your court to your banner",
-    hint: "Needs 95% of the recommended Power · +18% ATK, +10% HP",
+    hint: `Needs Combat Lv.${powerRatioLevel(t, 0.95)} · +18% ATK, +10% HP`,
     tone: "martial",
     reqPowerRatio: 0.95,
     heroAtkBuffPct: 18,
@@ -931,7 +934,7 @@ export function getCampaignStages(target: RealmTarget): [CampaignStageDef, Campa
       },
       {
         label: "Shadow-Flank with Cultivation Technique",
-        hint: "Needs 95% of the recommended Power · +12% ATK",
+        hint: `Needs Combat Lv.${powerRatioLevel(target, 0.95)} · +12% ATK`,
         tone: "martial",
         reqPowerRatio: 0.95,
         heroAtkBuffPct: 12,
@@ -981,7 +984,7 @@ export function getCampaignStages(target: RealmTarget): [CampaignStageDef, Campa
       },
       {
         label: "Cut the Enemy Supply Caravan",
-        hint: "Always open · foe −8% HP, −10% HP, +Stones",
+        hint: "Always open · −10% HP, foe −8% HP, +Stones",
         tone: "risky",
         hpDeltaPct: -10,
         bossHpDamagePct: 8,

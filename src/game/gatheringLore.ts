@@ -3,6 +3,7 @@
 
 import { markCasketShown } from "./trails";
 import { resolveWorkScene } from "./workTogether";
+import { collectParcel } from "./ventureReturns";
 import type { GameState, GatheringNodeDef } from "../types/game";
 import { GATHERING_NODES, RESOURCES } from "../data/craftingData";
 import { regionIndexOf } from "../data/regions";
@@ -61,6 +62,11 @@ export function resolveMoment(state: GameState, now = Date.now()): GameState {
   if (p.kind === "hall") return { ...cleared, insightPoints: cleared.insightPoints + 1 };
   if (p.kind === "work") return resolveWorkScene(cleared, p.companionId, p.index, now);
   if (p.kind === "trail") return markCasketShown(cleared);
+  // A venture's delivery card: closing it collects the parcel (or just goes, if it was collected meanwhile).
+  if (p.kind === "parcel") {
+    const got = collectParcel(state, p.itemId);
+    return got === state ? cleared : got;
+  }
   if (p.kind !== "gather") return cleared;
   const moment = GATHERING_MOMENTS[p.region];
   const node = GATHERING_NODES.find((n) => n.id === p.nodeId);

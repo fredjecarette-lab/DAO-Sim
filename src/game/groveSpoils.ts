@@ -7,7 +7,7 @@ import { ZONES } from "../data/martial/zones";
 import { trophyChance } from "../data/collection";
 import { CUB_ODDS } from "../data/martial/guardianMarks";
 import { calculateEconomyRates } from "../data/gameData";
-import { findDuelTarget, getMartial, rollGroveKill, zoneIndexOf } from "./martialEngine";
+import { findDuelTarget, getMartial, isVentureDuel, rollGroveKill, zoneIndexOf } from "./martialEngine";
 import type { CombatState, ForgeRecipeDef, GameState, GearRarity, ResourceKey } from "../types/game";
 
 export interface GroveSpoils {
@@ -21,7 +21,7 @@ export interface GroveSpoils {
 }
 
 /** A small seeded generator (mulberry32). */
-function seeded(seed: number): () => number {
+export function seeded(seed: number): () => number {
   let a = seed >>> 0;
   return () => {
     a = (a + 0x6d2b79f5) >>> 0;
@@ -40,6 +40,8 @@ function fightSeed(state: GameState, combat: CombatState): number {
 }
 
 export function rollGroveSpoils(state: GameState, combat: CombatState): GroveSpoils | null {
+  // A venture's trouble-maker has its own spoils (game/ventureDuel.ts).
+  if (isVentureDuel(combat.targetId)) return null;
   const grove = findDuelTarget(combat.targetId);
   if (!grove) return null;
   const rnd = seeded(fightSeed(state, combat));

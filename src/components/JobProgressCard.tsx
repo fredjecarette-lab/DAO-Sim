@@ -6,11 +6,15 @@ import {
   STATION_LABELS,
   TimedJob,
   formatDuration,
+  hurryBuildCost,
   jobUnitsDue,
 } from "../data/timedActions";
 import { Button, ItemIcon, Panel, ProgressBar, Seal, TimedBar, cx } from "./ui";
 import type { SealTone } from "./ui";
 import { FORGE_RECIPES } from "../data/craftingData";
+import { formatNum } from "../utils/formatNum";
+import { calculateEconomyRates } from "../data/gameData";
+import type { GameState } from "../types/game";
 
 /** What a job makes, pictured (pill, talisman, dish, tool or gear); stations without an item keep their seal. */
 const JobPicture: React.FC<{ job: TimedJob; size: number; tone: SealTone }> = ({ job, size, tone }) => {
@@ -68,6 +72,8 @@ interface JobProgressCardProps {
   /** The page shows the station's status line itself ("Cauldron · idle · 0/3", ProductionStation): the card leaves
    *  out its idle line and queue count, so an idle station with a scene is just the scene. */
   statusShown?: boolean;
+  /** The builders can be hurried for stones (data/timedActions.ts hurryBuildCost). */
+  hurry?: { stonesPerSec: number; stones: number; onHurry: () => void };
 }
 
 /**
@@ -85,6 +91,7 @@ export const JobProgressCard: React.FC<JobProgressCardProps> = ({
   scene,
   keepWhenIdle,
   statusShown,
+  hurry,
 }) => {
   const now = useNow();
   const bonusPct = Math.round(ACTION_TUNING.activeBonus * 100);
@@ -173,6 +180,14 @@ export const JobProgressCard: React.FC<JobProgressCardProps> = ({
             Cancel
           </Button>
         )}
+        {hurry && remaining > 1000 && (() => {
+          const cost = hurryBuildCost(job, hurry.stonesPerSec, now);
+          return (
+            <Button variant="ghost" size="sm" disabled={hurry.stones < cost} onClick={hurry.onHurry} aria-label={`Hurry for ${cost.toLocaleString()} stones`}>
+              Hurry · {formatNum(cost)}
+            </Button>
+          );
+        })()}
         {!job.focused && (
           <Button
             variant="gold"
@@ -254,3 +269,8 @@ export const ActiveJobsStrip: React.FC<{
     </section>
   );
 };
+
+/** The hurry offer for a build card, when the page can pay for it. */
+export function buildHurry(game: GameState, onHurry?: () => void): JobProgressCardProps["hurry"] {
+  return onHurry ? { stonesPerSec: calculateEconomyRates(game).stonesPerSec, stones: game.stones, onHurry } : undefined;
+}

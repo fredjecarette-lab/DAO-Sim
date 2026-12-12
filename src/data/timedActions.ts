@@ -141,6 +141,17 @@ export function stationDurationMs(baseSec: number, stationLevel: number): number
   return Math.round(baseSec * 1000 * stationLevelMult(stationLevel));
 }
 
+/**
+ * Hurrying the builders: the stones to finish a build now, an hour of your Stone income for each hour still to go
+ * (week review, Dec 2026: stones piled up with nothing to buy while one build at a time ran for a day). At least 100.
+ */
+export const HURRY_INCOME_PER_HOUR = 1;
+export function hurryBuildCost(job: Pick<TimedJob, "endsAt">, stonesPerSec: number, now = Date.now()): number {
+  const left = Math.max(0, job.endsAt - now) / 1000;
+  const raw = left * Math.max(0, stonesPerSec) * HURRY_INCOME_PER_HOUR;
+  return Math.max(100, Math.ceil(raw / 50) * 50);
+}
+
 export function buildDurationMs(nextLevel: number): number {
   const table = ACTION_TUNING.buildSec;
   const sec = table[Math.max(1, Math.min(table.length - 1, nextLevel))];

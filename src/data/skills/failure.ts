@@ -16,10 +16,12 @@ export interface FailRule {
   sure: string;
 }
 
+// Spans halved (week review, Dec 2026: working at the edge of your level lost a fifth of everything all week; now the
+// risk is real at a new recipe and gone a dozen levels on).
 export const FAIL_RULES: Partial<Record<JobStation, FailRule>> = {
-  cooking: { base: 0.35, span: 24, word: "burnt", verb: "Burns", sure: "steady" },
-  alchemy: { base: 0.22, span: 20, word: "spoiled", verb: "Spoils", sure: "sure" },
-  scribe: { base: 0.18, span: 18, word: "smudged", verb: "Smudges", sure: "clean" },
+  cooking: { base: 0.35, span: 12, word: "burnt", verb: "Burns", sure: "steady" },
+  alchemy: { base: 0.22, span: 10, word: "spoiled", verb: "Spoils", sure: "sure" },
+  scribe: { base: 0.18, span: 9, word: "smudged", verb: "Smudges", sure: "clean" },
 };
 
 /** Each level of the station's hall takes this share off the chance, down to hallFloor of it. */

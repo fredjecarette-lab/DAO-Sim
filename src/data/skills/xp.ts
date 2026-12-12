@@ -109,7 +109,7 @@ export function migrateLegacyXp(xp: number): number {
  *  twentieth less a level, to a quarter. */
 /** Which pace each skill follows (SKILL_TUNING.xpPace); skills not listed earn full XP at every level. */
 const PACE_FAMILY: Record<string, keyof typeof T.xpPace> = {
-  farming: "craft", alchemy: "craft", forging: "craft", scribing: "craft", cooking: "craft",
+  farming: "craft", alchemy: "craft", forging: "craft", scribing: "craft", cooking: "craft", tempering: "craft", rites: "craft",
   mining: "gather", logging: "gather", foraging: "gather", fishing: "gather", hunting: "gather",
   blade: "combat", flyingsword: "combat", spellcraft: "combat", might: "combat", ironbody: "combat", vitality: "combat",
   meditation: "meditation",

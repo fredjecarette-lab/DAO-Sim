@@ -3,7 +3,7 @@
 // Uses the game's real engine (stepLifeSkills for Meditation and gathering, fightPreview + grantCombatXp for the
 // hunt). The player checks in at least twice a day, so with the 12-hour offline cap every idle stream runs around
 // the clock. Cultivation follows the active player of scripts/cultivationSim.ts (2 h live a day, 8 h seclusion);
-// companions follow the Mountain Gate's visitor timer (GATE_TUNING). Prints, by day: companions met, the chapter the
+// companions arrive with the chapters of the story that name them. Prints, by day: companions met, the chapter the
 // realm allows, Meditation, one gathering skill worked full time, the fighting arts hunted full time, and what the
 // story itself asks for at that chapter (life_total, combat_level objectives in data/mainStory.ts).
 
@@ -12,8 +12,10 @@ import { REALMS } from "../src/data/gameData";
 import { XP_TABLE, levelForXp } from "../src/data/skills/xp";
 import { MEDITATION_SPOTS } from "../src/data/skills/inner";
 import { TOOLS } from "../src/data/skills/tools";
-import { GATE_TUNING } from "../src/data/companionsRoster";
+import { defaultState } from "../src/data/gameData";
+import { introOf, storyBringsIn } from "../src/data/storyIntro";
 import { MAIN_STORY_CHAPTERS } from "../src/data/mainStory";
+import { STORY_REST_MS } from "../src/data/storyQuests";
 import { ZONES } from "../src/data/martial/zones";
 import { gatherNodeId } from "../src/data/skills/state";
 import { startGathering, stepLifeSkills } from "../src/game/skillsEngine";
@@ -41,22 +43,30 @@ const chapterEndRealm = MAIN_STORY_CHAPTERS.map((ch) => {
   const last = ch.beats[ch.beats.length - 1] as { objectiveType: string; target: number };
   return last.objectiveType === "realm" ? last.target : 99;
 });
+// The story's rest between scenes from Chapter II (STORY_REST_MS): at best one scene an hour over sixteen waking hours.
+const scenesBy = (t: number) => {
+  const ch1 = MAIN_STORY_CHAPTERS[0].beats.length;
+  const awake = Math.floor(t / D) * 16 * H + Math.min(t % D, 16 * H);
+  return ch1 + Math.floor(awake / (STORY_REST_MS / 1000));
+};
 const chapterAt = (t: number) => {
   const r = realmAt(t);
-  const done = chapterEndRealm.filter((x) => x <= r).length;
-  return Math.min(MAIN_STORY_CHAPTERS.length, done + 1);
-};
-// Visitors at the Mountain Gate: the first few at once, a few over the first days, then one a day.
-const metBy = (t: number) => {
-  let n = 0;
-  let at = 0;
-  while (n < 41) {
-    const gap = n < GATE_TUNING.earlyCount ? GATE_TUNING.earlyGapMinutes * 60 : n < GATE_TUNING.rampCount ? GATE_TUNING.rampGapHours * H : GATE_TUNING.gapHours * H;
-    if (n > 0) at += gap;
-    if (at > t) break;
-    n += 1;
+  const byRealm = chapterEndRealm.filter((x) => x <= r).length + 1;
+  let scenes = scenesBy(t);
+  let byRest = 1;
+  for (const ch of MAIN_STORY_CHAPTERS) {
+    if (scenes < ch.beats.length) break;
+    scenes -= ch.beats.length;
+    byRest += 1;
   }
-  return n;
+  return Math.min(MAIN_STORY_CHAPTERS.length, byRealm, byRest);
+};
+// Companions arrive with the story beat that names them (data/storyIntro.ts), so counted by the chapter reached:
+// everyone a chapter brings in is taken as met once you are in it (an upper bound), Lin Yue from the start.
+const ROSTER = defaultState().companions;
+const metBy = (t: number) => {
+  const ch = chapterAt(t);
+  return ROSTER.filter((c) => !storyBringsIn(c) || (introOf(c)?.chapterIndex ?? 99) < ch).length;
 };
 // What the story asks for in each chapter (the highest life_total and combat_level objectives).
 const storyAsks = MAIN_STORY_CHAPTERS.map((ch) => {

@@ -2543,13 +2543,27 @@ export interface StoryObjectiveStatus {
   met: boolean;
   /** The first condition still open (the main one once all are met): what the slip and the tile show and route to. */
   focus: StoryConditionStatus;
-  conditions: StoryConditionStatus[];
+  conditions: StoryConditionStatus[];  /** The rest after the last scene still to run (ms); the scene waits for it even when its goals are met. */
+  restLeft: number;
 }
 
-export function evaluateStoryObjective(beat: MainStoryBeatDef, state: GameState, playerPower: number): StoryObjectiveStatus {
+/**
+ * The rest between main story scenes, from Chapter II on (week review, Dec 2026: the first day brought fifteen scenes
+ * and twelve arrivals, so the court filled before anyone was known). Chapter I reads straight through.
+ */
+export const STORY_REST_MS = 60 * 60_000;
+
+/** How long until the next scene may be written (0 when it may). */
+export function storyRestLeft(state: Pick<GameState, "storyChapterIndex" | "storyBeatAt">, now = Date.now()): number {
+  if (state.storyChapterIndex < 1 || !state.storyBeatAt) return 0;
+  return Math.max(0, state.storyBeatAt + STORY_REST_MS - now);
+}
+
+export function evaluateStoryObjective(beat: MainStoryBeatDef, state: GameState, playerPower: number, now = Date.now()): StoryObjectiveStatus {
   const conditions = storyConditionStatus(beat, state, playerPower);
   const focus = conditions.find((c) => !c.met) ?? conditions[0];
-  return { current: focus.current, target: focus.target, met: conditions.every((c) => c.met), focus, conditions };
+  const restLeft = storyRestLeft(state, now);
+  return { current: focus.current, target: focus.target, met: conditions.every((c) => c.met) && restLeft === 0, focus, conditions, restLeft };
 }
 
 /**

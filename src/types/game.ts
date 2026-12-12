@@ -1352,6 +1352,8 @@ export interface GameState {
   /** Where each of the current story scene's goals stood when the scene began (data/storyQuests.ts syncStoryBase):
    *  `key` names the scene (beat id # life), `at` holds the values by condition. Optional: older saves have none. */
   storyBase?: { key: string; at: Record<string, number> };
+  /** When the last main story scene was written: the next one waits a rest after it (data/storyQuests.ts storyRestLeft). */
+  storyBeatAt?: number;
   /** Sect day each conquered realm was last patrolled (a return campaign: once a day, stones only). */
   patrolDays?: Record<string, number>;
   /** Hall appointments already rewarded, as "hallId:companionId" (the bond reward is paid once per pair). */

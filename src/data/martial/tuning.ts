@@ -20,7 +20,7 @@ export const MARTIAL_TUNING = {
   duelHpOfHunt: 1.8,
   duelHitsToFell: 5,
   /** A campaign boss faces your Tactician's weakening and your Support's heals, so it fells you in fewer blows. */
-  campaignHitsToFell: 3.5,
+  campaignHitsToFell: 2.5,
   duelRounds: 9,
   campaignRounds: 12,
   /** A typical fighter's damage per duel round in typical blows (misses, crits and the Lotus Palm every third round). */
@@ -70,16 +70,19 @@ export const MARTIAL_TUNING = {
   /** A felled guardian takes this long to rise again. Guardians are hunted like any creature since Dec 2026 (owner:
    *  “just do combat for hunts and bosses like normal, using the stats and equipment”), so the wait keeps each one
    *  an event and its spoils rare. */
-  guardianRespawnMs: 30_000,
+  guardianRespawnMs: 90_000,
   /** A guardian's kill gives this much more XP than its rank alone (it stands a while between falls). */
   guardianXpMult: 1.5,
   /** Extra stones on each guardian kill, as a share of the ground's reference Power. */
-  guardianStones: 0.1,
+  guardianStones: 0.03,
   /** A guardian kill drops a piece of its line this often (its legendary always on the first, then a fifth of these). */
   guardianGearChance: 1 / 8,
-  guardianLegendaryShare: 0.2,
+  guardianLegendaryShare: 0.05,
   /** Health regained during that pause (share of max): only creatures you have outgrown can be farmed without food. */
   respawnRegen: 0.03,
+  /** Out of the hunt your health comes back at this share of your maximum a second (full in about 17 minutes), so
+   *  stopping and starting again doesn't heal you at once (week review, Dec 2026: food only mattered on paper). */
+  restRegenPerSec: 0.001,
 
   /** A hunting writ opens a ground before your realm reaches it (its guardian beaten): about twelve hours of stone
    *  income at the realm before it (scripts/economySim.ts), doubled for each further realm you are short. Cultivation

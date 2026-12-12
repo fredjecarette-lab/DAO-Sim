@@ -54,13 +54,14 @@ const TIER_ROWS: {
 /** Forge-time tier of a tool (the engine's planCraft uses the same rule). */
 export const toolForgeTier = (tier: number) => Math.min(4, tier - 1);
 
-/** Tool tiers. Forging level = the gear-line forging level of the matching location tier; skill
+/** Tool tiers. Forging level = six tenths of the matching location's level; skill
  *  level = that location's level. Forging XP follows the shared crafting pace. Ids
  *  `tool_<skill>_<tier>` are unchanged for tiers 1-6, so old saves keep their tools. */
 export const TOOL_TIERS: ToolTierDef[] = TIER_ROWS.map((r, i) => {
   const tier = i + 1;
-  // Same levels as the hunting-ground gear lines (LINE_FORGING_LEVEL in martial/gearLines.ts).
-  const reqForging = NODE_TIER_LEVELS[r.node];
+  // Six tenths of the location's level (week review, Dec 2026: the forge, one tool at a time, trailed the skill by a
+  // tier or two, so a better pick came days after you could wield it). The XP stays that of the full level.
+  const reqForging = Math.max(1, Math.round(NODE_TIER_LEVELS[r.node] * 0.6));
   return {
     tier,
     metal: r.metal,
@@ -69,7 +70,7 @@ export const TOOL_TIERS: ToolTierDef[] = TIER_ROWS.map((r, i) => {
     speed: r.speed,
     doubleChance: r.doubleChance,
     stones: r.stones,
-    xp: autoCraftXp(forgeDurationMs(toolForgeTier(tier), 0) / 1000, reqForging),
+    xp: autoCraftXp(forgeDurationMs(toolForgeTier(tier), 0) / 1000, NODE_TIER_LEVELS[r.node]),
     materials: r.materials,
     buyPrice: r.buyPrice,
   };

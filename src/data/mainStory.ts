@@ -427,7 +427,9 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         more: 1,
         rewardInsight: 2,
         rewardStones: 390,
-        rewardPills: { foundationPill: 1 },
+        // The next scene asks for Foundation Establishment, whose offering is a Breakthrough Elixir (week review, Dec 2026:
+        // players stalled there not knowing it is brewed); one is given, the next are yours to brew.
+        rewardPills: { foundationPill: 1, breakPill: 1 },
         choices: [
           {
             label: "[Immortal] Release his peach-blossom luck into the Gorge",
@@ -518,9 +520,9 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         title: "Lot Forty-One",
         narrator:
           "At the Golden Vault auction house, lot forty-one is a cracked bronze mirror that no one wants. The Script says Fang Yi's new heavenly eye will see through the rust to a Heaven-forged treasure, that he will buy it for three copper coins, and that the room will laugh until it learns what he bought. You arrive early. Liu Qing, a courtesan broker who bought her own freedom and sells everyone else's secrets, tells you the auctioneer's habits for the price of a smile. Bai Zhan, the heiress's spear captain, watches you the way soldiers watch the sky before a storm.",
-        objectiveLabel: "Raise your life skills to a combined level 40",
+        objectiveLabel: "Raise your life skills to a combined level 100",
         objectiveType: "life_total",
-        target: 40,
+        target: 100,
         more: 12,
         rewardInsight: 2,
         rewardStones: 560,
@@ -628,7 +630,8 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         also: [{ objectiveType: "acupoints", target: 20 }],
         rewardInsight: 3,
         rewardStones: 720,
-        rewardScrolls: { insightScroll: 1 },
+        // Golden Core comes next and asks a Heaven-Stabilising Ward: the first is given, as the Elixir was.
+        rewardScrolls: { insightScroll: 1, breakTalisman: 1 },
       },
     ],
   },
@@ -662,9 +665,9 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         title: "The Herb Spirit's Question",
         narrator:
           "A barefoot girl with leaves in her hair is hiding in your herb terrace, chatting with your spirit grass. Yao Ling was a lingzhi for three hundred years before she became a person, and she ran from the Sanctuary because Mu Qingyang's cauldron dreams about her. “It wants me as an ingredient,” she says brightly, as if discussing the weather. “He doesn't know yet. Heaven's gifts are always hungry for someone.” Gu Wen, the Sanctuary's master physician, arrives an hour later to fetch her, listens, and quietly asks whether he may stay too.",
-        objectiveLabel: "Raise your life skills to a combined level 70",
+        objectiveLabel: "Raise your life skills to a combined level 160",
         objectiveType: "life_total",
-        target: 70,
+        target: 160,
         more: 12,
         rewardInsight: 2,
         rewardStones: 820,
@@ -1150,9 +1153,9 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         title: "The Ghost Bride's Lantern",
         narrator:
           "Shu Yao died at twenty-six on her wedding night, four centuries ago, and has walked the Abyss ever since with a soul-lantern in her hands. Inside it flicker the people the Script killed off the page: villains who had served their purpose, rivals who were inconvenient, girls who died so a hero could grieve. One light flares when it sees you. It was a disciple of Cloudpeak, she says: one who did not raise a sword against you. He has waited ten thousand years to tell you he is sorry he could not stop the others.",
-        objectiveLabel: "Raise your life skills to a combined level 150",
+        objectiveLabel: "Raise your life skills to a combined level 320",
         objectiveType: "life_total",
-        target: 150,
+        target: 320,
         more: 12,
         rewardInsight: 2,
         rewardStones: 2900,
@@ -1520,9 +1523,9 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         title: "Why You Were Reborn",
         narrator:
           "The rest of the truth is worse, and Xing Lan tells it gently. Your rebirth in the ruins was not luck. The Scribe wrote it: a starved mortal body, a burned sect, a villain's role, and a procession of heroes, each one a word in a single sentence meant to end with your death. Die inside the Script, and your name is written again, and you belong to it. Lin Feng, Chu Tianming, Fang Yi and all the rest were words in that sentence. However you dealt with them, it was never finished. The Scribe is running out of words.",
-        objectiveLabel: "Raise your life skills to a combined level 250",
+        objectiveLabel: "Raise your life skills to a combined level 520",
         objectiveType: "life_total",
-        target: 250,
+        target: 520,
         more: 12,
         rewardInsight: 3,
         rewardStones: 6100,
@@ -1685,9 +1688,9 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         title: "The Hero of Ten Thousand Fates",
         narrator:
           "When seven Echoes have fallen, the eighth, Jiang Wuya's, gathers their broken destinies into itself and becomes something new: the Hero of Ten Thousand Fates, every Son of Destiny in a single body, the Script's last and finest sentence. It speaks with all their voices at once. “The villain dies,” it says. “It is written.” You heard those words once before, in a burning hall ten thousand years ago. This time you answer them. When it falls, eight destinies spill across the Abyss like a broken string of suns.",
-        objectiveLabel: "Half-Step Immortal, Layer 7; life skills at combined level 400; all 60 acupoints",
+        objectiveLabel: "Half-Step Immortal, Layer 7; life skills at combined level 750; all 60 acupoints",
         objectiveType: "life_total",
-        target: 400,
+        target: 750,
         more: 12,
         also: [{ objectiveType: "acupoints", target: 60 }, { objectiveType: "layer", target: 106 }],
         rewardInsight: 3,

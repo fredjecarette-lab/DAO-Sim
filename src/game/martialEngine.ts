@@ -701,7 +701,14 @@ function foodQueue(state: GameState): { id: string; heal: number }[] {
 
 // ----------------------------------------------------------------------------- actions
 
-export function startHunt(state: GameState, zoneId: string, monsterId: string): GameState | null {
+/** Your hunting health now: what a hunt left you with, plus what has come back since (MARTIAL_TUNING.restRegenPerSec).
+ *  A save that never hunted, or one from before this was kept, starts at full health. */
+export function restedHp(m: MartialState, maxHp: number, now = Date.now()): number {
+  if (m.hp <= 0 || !m.hpAt) return maxHp;
+  return Math.min(maxHp, m.hp + (Math.max(0, now - m.hpAt) / 1000) * T.restRegenPerSec * maxHp);
+}
+
+export function startHunt(state: GameState, zoneId: string, monsterId: string, now = Date.now()): GameState | null {
   const zi = zoneIndexOf(zoneId);
   const zone = ZONES[zi];
   const found = findMonster(monsterId);
@@ -713,7 +720,7 @@ export function startHunt(state: GameState, zoneId: string, monsterId: string): 
   return {
     ...state,
     activeTask: { kind: "hunt", zoneId, monsterId, progressMs: 0 },
-    martial: { ...m, hp: fresh || m.hp <= 0 ? prof.maxHp : Math.min(m.hp, prof.maxHp) },
+    martial: { ...m, hp: fresh ? restedHp(m, prof.maxHp, now) : m.hp <= 0 ? prof.maxHp : Math.min(m.hp, prof.maxHp), hpAt: now },
     log: logLine(state, `Began hunting ${found.monster.name} in ${zone.name}.`),
   };
 }
@@ -723,7 +730,7 @@ export const groveOpen = (state: GameState, grove: SecretGroveDef) => (state.bui
 
 /** Hunt a Secret Grove's beast in the activity slot, like a ground's creature: it runs offline, each kill yields the
  *  grove's spoils (rollGroveKill). The hands-on duel stays for those who want to fight it themselves. */
-export function startGroveHunt(state: GameState, groveId: string): GameState | null {
+export function startGroveHunt(state: GameState, groveId: string, now = Date.now()): GameState | null {
   const found = groveHunt(groveId);
   if (!found?.grove || !groveOpen(state, found.grove)) return null;
   const prof = huntProfile(state);
@@ -732,14 +739,15 @@ export function startGroveHunt(state: GameState, groveId: string): GameState | n
   return {
     ...state,
     activeTask: { kind: "hunt", zoneId: found.zone.id, monsterId: groveId, progressMs: 0 },
-    martial: { ...m, hp: fresh || m.hp <= 0 ? prof.maxHp : Math.min(m.hp, prof.maxHp) },
+    martial: { ...m, hp: fresh ? restedHp(m, prof.maxHp, now) : m.hp <= 0 ? prof.maxHp : Math.min(m.hp, prof.maxHp), hpAt: now },
     log: logLine(state, `Began hunting ${found.monster.name} in ${found.grove.name}.`),
   };
 }
 
-export function stopHunt(state: GameState): GameState {
+export function stopHunt(state: GameState, now = Date.now()): GameState {
   if (state.activeTask?.kind !== "hunt") return state;
-  return { ...state, activeTask: null };
+  const m = getMartial(state);
+  return { ...state, activeTask: null, martial: { ...m, hpAt: now } };
 }
 
 export function setCombatStyle(state: GameState, style: CombatStyle): GameState {
@@ -932,7 +940,9 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
     counters: grove && report.kills > 0 ? { ...state.counters, groves: (state.counters?.groves ?? 0) + report.kills } : state.counters,
     martial: {
       ...m0,
-      hp: retreated ? p.maxHp : hp,
+      // Falling back leaves you spent: health comes back while you rest (restedHp), not at once.
+      hp: retreated ? Math.max(1, Math.round(hp)) : hp,
+      hpAt: retreated ? now - Math.max(0, total) : now,
       kills: report.kills > 0 ? { ...m0.kills, [monster.id]: kills0 + report.kills } : m0.kills,
       lastSpoils:
         report.kills > 0

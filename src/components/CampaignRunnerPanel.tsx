@@ -61,7 +61,7 @@ export const CampaignPrepCard: React.FC<CampaignPrepCardProps> = ({
       label: `Gear · T${report.gearTier}+`,
       value: `${report.gearPieces}/${report.needPieces} pieces`,
       ok: report.gearOk,
-      tip: `Wear ${report.needPieces} pieces of tier ${report.gearTier} or better (the boss's tier), ones your level lets you wear. Missing: −10% HP, foe +10%.`,
+      tip: `Wear ${report.needPieces} pieces of tier ${report.gearTier} or better (the boss's tier is one higher), ones your level lets you wear. Missing: −10% HP, foe +10%.`,
       fix: [
         ...(onOpenSkill ? [{ label: `Forge T${report.gearTier}`, go: () => onOpenSkill("forging") }] : []),
         ...(onHunt ? [{ label: "Hunt its line", go: onHunt }] : []),

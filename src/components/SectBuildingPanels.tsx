@@ -29,7 +29,7 @@ import {
   stationDurationMs,
 } from "../data/timedActions";
 import { Companion, GameState } from "../types/game";
-import { JobProgressCard } from "./JobProgressCard";
+import { JobProgressCard, buildHurry } from "./JobProgressCard";
 import { DaoImg } from "./DaoImg";
 import { getAllBuildingStages, getBuildingStageIndex } from "../data/buildingIllustrations";
 import { BackLink, Button, InkIcon, Panel, ScrollHeader, Seal, Sheet, StatTile, Stagger, cx } from "./ui";
@@ -62,6 +62,7 @@ interface BuildingUpgradesPanelProps {
   buildJob: TimedJob | null;
   onUpgrade: (buildingId: string) => void;
   onFocusJob: (station: JobStation) => void;
+  onHurryBuild?: () => void;
   /** Extra section shown under the upgrade (e.g. garden soil upgrades). The Hall Master is chosen from the hall's
    *  header strip, on every tab (owner, Dec 2026: one Hall Master control, not three). */
   children?: React.ReactNode;
@@ -73,6 +74,7 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
   buildJob,
   onUpgrade,
   onFocusJob,
+  onHurryBuild,
   children,
 }) => {
   const def = BUILDINGS.find((b) => b.id === buildingId);
@@ -106,7 +108,7 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
 
   return (
     <div className="space-y-4">
-      {buildJob && <JobProgressCard station="build" job={buildJob} idleHint="" onFocus={onFocusJob} />}
+      {buildJob && <JobProgressCard station="build" job={buildJob} idleHint="" onFocus={onFocusJob} hurry={buildHurry(game, onHurryBuild)} />}
 
       {/* Main action: restore / upgrade */}
       <Panel animate>

@@ -601,20 +601,20 @@ export const CITIES: CityDef[] = BASE_CITIES.map((c) => ({
 
 // What each campaign asks of you before the march (playtest, Nov 2026: “campaigns need proper attention to gear, not
 // just easy peasy”: one T1 piece anywhere, mastery Lv.1 and one pill used to pass). Gear: that many worn pieces, that
-// you can wear, of the boss's tier (the tier of its Combat Level). Provisions: dishes of your chosen food, which heal
+// you can wear, of the boss's tier (the tier of its Combat Level) or the one below. Provisions: dishes of your chosen food, which heal
 // you in the duel (they replaced technique mastery: fighting runs only on fighting, Dec 2026). Supplies rise with it.
 // Each check you miss costs you on the march (campaignMarchStart).
 export const REALM_CAMPAIGN_PREP: Record<string, CampaignPrepSpec> = {
-  azure_mist_valley: { minGearPieces: 5, minDishes: 3, minPills: 3, minScrolls: 1 },
-  crimson_lotus_gorge: { minGearPieces: 6, minDishes: 4, minPills: 4, minScrolls: 2 },
-  jade_merchant_city: { minGearPieces: 7, minDishes: 5, minPills: 5, minScrolls: 2 },
-  emerald_bamboo_sanctuary: { minGearPieces: 7, minDishes: 5, minPills: 5, minScrolls: 2 },
-  frostveil_domain: { minGearPieces: 8, minDishes: 6, minPills: 6, minScrolls: 3 },
-  ashen_blade_wastes: { minGearPieces: 8, minDishes: 7, minPills: 6, minScrolls: 3 },
-  velvet_abyss_citadel: { minGearPieces: 9, minDishes: 8, minPills: 7, minScrolls: 4 },
-  immortal_citadel: { minGearPieces: 9, minDishes: 8, minPills: 8, minScrolls: 4 },
-  starfall_celestial_court: { minGearPieces: 10, minDishes: 9, minPills: 9, minScrolls: 5 },
-  crimson_eclipse_abyss: { minGearPieces: 10, minDishes: 10, minPills: 10, minScrolls: 5 },
+  azure_mist_valley: { minGearPieces: 3, minDishes: 3, minPills: 3, minScrolls: 1 },
+  crimson_lotus_gorge: { minGearPieces: 4, minDishes: 4, minPills: 4, minScrolls: 2 },
+  jade_merchant_city: { minGearPieces: 5, minDishes: 5, minPills: 5, minScrolls: 2 },
+  emerald_bamboo_sanctuary: { minGearPieces: 5, minDishes: 5, minPills: 5, minScrolls: 2 },
+  frostveil_domain: { minGearPieces: 6, minDishes: 6, minPills: 6, minScrolls: 3 },
+  ashen_blade_wastes: { minGearPieces: 6, minDishes: 7, minPills: 6, minScrolls: 3 },
+  velvet_abyss_citadel: { minGearPieces: 7, minDishes: 8, minPills: 7, minScrolls: 4 },
+  immortal_citadel: { minGearPieces: 7, minDishes: 8, minPills: 8, minScrolls: 4 },
+  starfall_celestial_court: { minGearPieces: 8, minDishes: 9, minPills: 9, minScrolls: 5 },
+  crimson_eclipse_abyss: { minGearPieces: 8, minDishes: 10, minPills: 10, minScrolls: 5 },
 };
 
 export interface CampaignPrepReport {
@@ -655,8 +655,10 @@ export function evaluateCampaignPrep(
     minPills: 1,
     minScrolls: 0,
   };
-  // Every worn piece you can wear counts (all twelve slots): a full kit, not one good sword. The tier is the boss's.
-  const gearTier = tierForLevel(target.recommendedPower);
+  // Every worn piece you can wear counts (all twelve slots): a full kit, not one good sword. A piece of the boss's tier
+  // or the one below counts (week review, Dec 2026: drops land on a random one of thirteen pieces and forging trails the
+  // fight, so a kit of the boss's own tier came days after the level, and the campaign stalled the story).
+  const gearTier = Math.max(1, tierForLevel(target.recommendedPower) - 1);
   const equippedTiers = Object.values(game.protagonistGear ?? {}).map((uid) => {
     const item = uid ? game.inventoryGear.find((g) => g.uid === uid) : null;
     return item && canWear(game, item) ? item.tier ?? 0 : 0;

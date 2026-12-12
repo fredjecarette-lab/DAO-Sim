@@ -1578,11 +1578,14 @@ export const REALM_TARGETS: RealmTarget[] = [
 // by its chapter; the boss is a real duel for a player near the recommended Power, and the spoils grow with it.
 const CAMPAIGN_REALM_BY_CHAPTER: Record<number, number> = { 2: 1, 3: 3, 4: 4, 5: 4, 6: 5, 7: 6, 8: 7, 9: 8, 10: 9, 11: 10 };
 export const CAMPAIGN_TUNING = { recOfRef: 0.8 };
+const CAMPAIGN_LEVEL_BY_CHAPTER: Record<number, number> = { 2: 11, 3: 22, 4: 29, 5: 35, 6: 41, 7: 47 };
 for (const t of REALM_TARGETS) {
   const r = CAMPAIGN_REALM_BY_CHAPTER[t.minChapter ?? 2] ?? 1;
   // The Martial overhaul: a campaign boss has a Combat Level (a few levels into the realm's hunting ground) and is a
   // duel foe of that level who faces your whole party (game/combatMath.ts). The spoils still grow with the realm.
-  const level = 4 + 7 * r;
+  // Spaced one ground apart through the early chapters (week review, Dec 2026: chapters 4 and 5 shared a level, so the
+  // Emerald Bamboo Sanctuary was a free claim), then a few levels into the realm's ground as before.
+  const level = CAMPAIGN_LEVEL_BY_CHAPTER[t.minChapter ?? 2] ?? 4 + 7 * r;
   const foe = duelFoe(level, MARTIAL_TUNING.campaignRounds, 3, MARTIAL_TUNING.campaignHitsToFell);
   const pay = Math.max(1, (MARTIAL_TUNING.refPower[r] * CAMPAIGN_TUNING.recOfRef) / t.recommendedPower);
   t.recommendedPower = level;

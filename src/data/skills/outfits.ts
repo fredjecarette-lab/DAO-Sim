@@ -33,10 +33,11 @@ export const OUTFITS: OutfitDef[] = [
 export const OUTFIT_BY_SKILL = new Map(OUTFITS.map((o) => [o.skill, o]));
 export const OUTFIT_PIECE_XP = 0.01;
 export const OUTFIT_SET_XP = 0.02;
-/** Chance per second of the craft's work that a missing piece turns up: about one per four hours of fitting work
- *  (it was one per ninety minutes, and one night's bulk order of Lv.1 minnows found the whole garb: playtest). Outgrown
- *  work finds less, by the same share as its experience (skillsEngine.rollOutfit). */
-export const OUTFIT_CHANCE_PER_SECOND = 1 / 14400;
+/** Chance per second of the craft's work that a missing piece turns up: about one per twenty hours of fitting work
+ *  (one per four hours found 38 of the 40 pieces in five days, as every station works around the clock: week review,
+ *  Dec 2026; now spread over about three weeks). Outgrown work finds less, by the same share as its experience
+ *  (skillsEngine.rollOutfit). */
+export const OUTFIT_CHANCE_PER_SECOND = 1 / 72000;
 
 /** The pieces of a craft's garb you own. */
 export const outfitOwned = (state: GameState, skill: IdleSkillId): OutfitPiece[] =>

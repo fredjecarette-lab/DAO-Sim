@@ -16,7 +16,7 @@ import { sound } from "../utils/sound";
 import { GARDEN_TUNING, emptyPlot, getSoilUpgrade, harvestPlot } from "../data/garden";
 import { LIBRARY_STUDIES, canPay, generateHallPetition, rememberPetition, getBuildingUpgradeCost, getCompanionHallFit, payCost } from "../data/sectBuildings";
 import { MinigameResult } from "../components/minigames/types";
-import { ACTION_TUNING, brewDurationMs, buildDurationMs, createJob, forgeDurationMs, getJob, hallBuildFactor, scribeDurationMs, stationDurationMs, stationFull, nextJobStart } from "../data/timedActions";
+import { ACTION_TUNING, brewDurationMs, buildDurationMs, createJob, forgeDurationMs, getJob, hallBuildFactor, hurryBuildCost, scribeDurationMs, stationDurationMs, stationFull, nextJobStart } from "../data/timedActions";
 import type { GameState } from "../types/game";
 import type { Dispatch, SetStateAction } from "react";
 import { DAILY_GIFT_LIMIT, clampStat, appendLog, advanceQuestProgress, queueRewardBurst } from "../game/engine";
@@ -73,6 +73,24 @@ export function useSectActions(
             lvl === 0 ? "restoring the ruins of" : "reconstructing"
           } ${def.name} to Lv.${nextLvl}.`
         ),
+      };
+    });
+  };
+
+  /** Pay the builders to finish the running build now (data/timedActions.ts hurryBuildCost). */
+  const handleHurryBuild = () => {
+    setGame((prev) => {
+      const job = getJob(prev, "build");
+      const now = Date.now();
+      if (!job || job.endsAt <= now) return prev;
+      const cost = hurryBuildCost(job, calculateEconomyRates(prev).stonesPerSec, now);
+      if (prev.stones < cost) return prev;
+      sound.harvest();
+      return {
+        ...prev,
+        stones: prev.stones - cost,
+        jobs: (prev.jobs ?? []).map((j) => (j.id === job.id ? { ...j, endsAt: now, durationMs: Math.max(1, now - j.startedAt) } : j)),
+        log: appendLog(prev.log, prev.day, `Paid the builders ${cost.toLocaleString()} stones to finish ${job.label} at once.`),
       };
     });
   };
@@ -890,6 +908,7 @@ export function useSectActions(
   return {
     bountyActions,
     handleUpgradeBuilding,
+    handleHurryBuild,
     handleAssignBuildingMaster,
     handleRequestHallPetition,
     handleResolveHallPetition,

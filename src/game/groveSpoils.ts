@@ -4,6 +4,7 @@
 import { FORGE_RECIPES, rollDropRarity } from "../data/craftingData";
 import { LEGENDARY_RECIPES, gearDropRecipe } from "../data/martial/gearLines";
 import { ZONES } from "../data/martial/zones";
+import { MARTIAL_TUNING } from "../data/martial/tuning";
 import { trophyChance } from "../data/collection";
 import { CUB_ODDS } from "../data/martial/guardianMarks";
 import { calculateEconomyRates } from "../data/gameData";
@@ -62,7 +63,7 @@ export function rollGroveSpoils(state: GameState, combat: CombatState): GroveSpo
   if (rnd() < grove.gearDropChance + rates.skillBonuses.groveGearBonus) {
     // Zone guardians drop their own line, and sometimes (always the first time) their legendary.
     const firstGuardianWin = !getMartial(state).bossesDefeated.includes(combat.targetId.slice(9));
-    const recipe = firstGuardianWin || rnd() < 0.2 ? LEGENDARY_RECIPES[guardianZi] : gearDropRecipe(guardianZi) ?? FORGE_RECIPES[0];
+    const recipe = firstGuardianWin || rnd() < MARTIAL_TUNING.guardianLegendaryShare ? LEGENDARY_RECIPES[guardianZi] : gearDropRecipe(guardianZi) ?? FORGE_RECIPES[0];
     const rarity = recipe.legendary
       ? "Legendary"
       : // Found gear rolls the drop table, below the forge's (craftingData › rollDropRarity); a guardian's a little richer.

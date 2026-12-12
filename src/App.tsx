@@ -466,6 +466,7 @@ export default function App() {
   } = useCultivationActions(game, setGame);
   const {
     handleUpgradeBuilding,
+    handleHurryBuild,
     handleChangeSectStyle,
     handleSelectSeed,
     handleBuySeed,
@@ -3418,6 +3419,7 @@ export default function App() {
         pills: nextPills,
         scrolls: nextScrolls,
         storyFlags: nextFlags,
+        storyBeatAt: Date.now(),
         storyLog: [...(prev.storyLog ?? []), { beatId: bt.id, choice: chosen ? choiceIndex : undefined, at: Date.now() }],
         storyChapterIndex: nextChapterIdx,
         storyBeatIndex: nextBeatIdx,
@@ -4347,6 +4349,7 @@ export default function App() {
             onFocusJob={openStationFocus}
             onChangeSectStyle={handleChangeSectStyle}
             onUpgradeBuilding={handleUpgradeBuilding}
+            onHurryBuild={handleHurryBuild}
             onSelectSeed={handleSelectSeed}
             onTapPlot={handleTapPlot}
             onWaterAll={openGardenTend}

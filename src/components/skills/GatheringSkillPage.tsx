@@ -400,12 +400,13 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
             heroPortrait={heroPortrait}
             backdrop={artFor("zones", ZONES[regionIndexOf(activeNode)]?.id ?? "", "mid")}
             region={ZONES[regionIndexOf(activeNode)]?.id}
-            worker={
-              overseer && overseerFigure && overseerNode?.id === activeNode.id
-                ? { figure: overseerFigure, name: overseer.name, alone: false, poses: mateWorkPoses(overseer.id, skill) }
-                : mate && mateFigure
-                  ? { figure: mateFigure, name: mate.name, alone: false, poses: mateWorkPoses(mate.id, skill) }
-                  : undefined
+            // Two different posts: the companion beside you (a step behind you), and this craft's overseer when they
+            // run this same spot (further back, on their own). One companion holding both shows once, beside you.
+            worker={mate && mateFigure ? { figure: mateFigure, name: mate.name, alone: false, poses: mateWorkPoses(mate.id, skill) } : undefined}
+            overseer={
+              overseer && overseerFigure && overseerNode?.id === activeNode.id && overseer.id !== mate?.id
+                ? { figure: overseerFigure, name: overseer.name, poses: mateWorkPoses(overseer.id, skill) }
+                : undefined
             }
           />
           <div className="flex items-center gap-3">

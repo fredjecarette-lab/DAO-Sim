@@ -65,7 +65,9 @@ export function resolveItemArt(
   const gearType = kind === "gear" && artKey ? weaponTypeOf(artKey) : null;
   const dropIn =
     kind === "gear"
-      ? (artKey && artFor("gear/recipe", artKey, small)) || (gearType && artFor("gear/type", gearType, small)) || artFor("gear/slot", key, small)
+      ? (artKey && (artFor("gear/recipe", artKey, small) || (artKey.endsWith("_shattered") && artFor("gear/recipe", artKey.slice(0, -10), small)))) ||
+        (gearType && artFor("gear/type", gearType, small)) ||
+        artFor("gear/slot", key, small)
       : artFor(`items/${kind === "seed" ? "crop" : kind}`, key, small);
   if (dropIn) return { src: dropIn };
   const legacy = legacyItemArt(kind, key);

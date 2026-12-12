@@ -1,6 +1,7 @@
 import { SecretRealms, type ExpeditionActions } from "./world/SecretRealms";
 import { rollGroveSpoils } from "../game/groveSpoils";
 import { campaignGroundIndex, guardianMarkOnWin } from "../game/martialEngine";
+import { campaignStones } from "../game/campaignSpoils";
 import { ZONES } from "../data/martial/zones";
 import { combatLevel } from "../game/martialEngine";
 import { campaignCallBeat, campaignCalled } from "../game/campaignGate";
@@ -536,6 +537,16 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                 }
                 companions={companions}
                 patrol={Boolean(activeTarget && conqueredRealms.includes(activeTarget.id))}
+                verdictStones={
+                  activeTarget && activeCombat.outcome === "victory"
+                    ? {
+                        help: campaignStones(gameState, activeTarget, "help") + (gameState.activeCampaign?.bonusStones ?? 0),
+                        takeover: campaignStones(gameState, activeTarget, "takeover") + (gameState.activeCampaign?.bonusStones ?? 0),
+                        destroy: campaignStones(gameState, activeTarget, "destroy") + (gameState.activeCampaign?.bonusStones ?? 0),
+                        patrol: campaignStones(gameState, activeTarget, "patrol") + (gameState.activeCampaign?.bonusStones ?? 0),
+                      }
+                    : undefined
+                }
                 stance={
                   activeTarget
                     ? campaignStance(gameState, activeTarget.minChapter ?? 2) ?? pathStance(getAlignment(gameState.righteous, gameState.demon).type)

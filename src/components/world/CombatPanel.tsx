@@ -18,6 +18,10 @@ import { ZONES } from "../../data/martial/zones";
 import type { GroveSpoils } from "../../game/groveSpoils";
 import { groveRepeatPref, setGroveRepeatPref } from "../../utils/duelPrefs";
 import { RARITY_STYLE, RESOURCES } from "../../data/craftingData";
+import { RELIC_BY_REALM } from "../../data/martial/campaignRelics";
+import { FAVOUR_SHRUGGED } from "../../data/invaderLines";
+import { invaderLine } from "../../game/invaderVoice";
+import { formatNum } from "../../utils/formatNum";
 /** A realm's invader in their own painting (`invaders/<realm id>`), else an echo of them that haunts the Relic Ruins,
  *  else an ink silhouette of one of their kind. */
 const INVADER_ECHO: Record<string, string> = { azure_mist_valley: "relic_ruins_exiled_genius_echo", ashen_blade_wastes: "relic_ruins_war_god_echo" };
@@ -54,6 +58,8 @@ interface CombatPanelProps {
   onResolveVictory: (verdict: "help" | "takeover" | "destroy") => void;
   /** A return campaign on a conquered realm: no verdict, just the patrol's spoils. */
   patrol?: boolean;
+  /** Each verdict's Stones (and a patrol's) as you would receive them now (game/campaignSpoils.ts campaignStones). */
+  verdictStones?: Partial<Record<"help" | "takeover" | "destroy" | "patrol", number>>;
   /** The stance you took in this campaign's chapter (data/storyQuests.ts campaignStance). */
   stance?: { verdict: "help" | "takeover" | "destroy"; label: string } | null;
   onResolveGroveVictory: () => void;
@@ -101,6 +107,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
   onToggleAutoScrolls,
   onResolveVictory,
   patrol,
+  verdictStones,
   stance,
   onResolveGroveVictory,
   onHuntGroveAgain,
@@ -148,6 +155,23 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
   const [fanfareSeen, setFanfareSeen] = useState(false);
   const conquest = combat.outcome === "victory" && Boolean(target) && !patrol;
   const weaken = Math.round((combat.enemyWeakenPct ?? 0) * 100);
+  // The Son of Destiny's words over the stage (game/invaderVoice.ts); an old line is not replayed on coming back.
+  const sp = target && combat.speech && Date.now() - combat.speech.stamp < 6000 ? combat.speech : null;
+  const speechText = sp && target ? invaderLine(target.id, sp.kind) : null;
+  const speech =
+    sp && target && speechText
+      ? {
+          id: `${sp.kind}-${sp.stamp}`,
+          speaker: target.enemyName,
+          text: speechText,
+          ...(sp.kind === "surge"
+            ? sp.shrugged
+              ? { note: FAVOUR_SHRUGGED, noteTone: "jade" as const }
+              : { note: `Heaven’s favour · +${formatNum(sp.heal ?? 0)} HP`, noteTone: "vermilion" as const }
+            : {}),
+        }
+      : null;
+  const relic = target ? RELIC_BY_REALM.get(target.id) : undefined;
 
 
   return (
@@ -215,6 +239,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
         critChancePct={critChancePct}
         lifestealPct={lifestealPct}
         combatStyle={combatStyle}
+        speech={speech}
       />
 
       {/* Battle log */}
@@ -339,6 +364,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
         <p className="text-[12.5px] leading-relaxed text-ink-2">
           Your verdict stands · ride out again tomorrow
         </p>
+        {verdictStones?.patrol ? <SpoilChips stones={verdictStones.patrol} /> : null}
       </SpoilsCard>
 
       {/* The verdict: a choice in a centred card over the won duel (it used to grow the panel by several hundred
@@ -370,12 +396,21 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
               const o = target.outcomes;
               const title = v.id === "help" ? o.help.title : v.id === "takeover" ? o.takeover.title : o.destroy.title;
               const summary = v.id === "help" ? o.help.summary : v.id === "takeover" ? o.takeover.summary : o.destroy.summary;
+              const st = formatNum(verdictStones?.[v.id] ?? o[v.id].stones);
               const reward =
                 v.id === "help"
-                  ? `+${o.help.stones} Stones · +${o.help.fame} Renown · +${o.help.righteous} Immortal`
+                  ? `+${st} Stones · +${o.help.fame} Renown · +${o.help.righteous} Immortal`
                   : v.id === "takeover"
-                  ? `${o.takeover.persuadeNote} · +${o.takeover.stones} Stones · +${o.takeover.influence} Influence`
-                  : `+${o.destroy.stones} Stones · +${o.destroy.herbs} Herbs · +${o.destroy.qiPct}% Qi · +${o.destroy.dread} Dread`;
+                  ? `${o.takeover.persuadeNote} · +${st} Stones · +${o.takeover.influence} Influence`
+                  : `+${st} Stones · +${o.destroy.herbs} Herbs · +${o.destroy.qiPct}% Qi · +${o.destroy.dread} Dread`;
+              // What becomes of his Fated Relic (game/campaignSpoils.ts).
+              const relicFate = relic
+                ? v.id === "help"
+                  ? `${relic.name} · given up, balanced`
+                  : v.id === "takeover"
+                  ? `${relic.name} · claimed, +Power`
+                  : `${relic.name} · shattered, a tier lower + rare materials`
+                : null;
               const verb = v.id === "help" ? "Support" : v.id === "takeover" ? "Take over" : "Destroy";
               return (
                 <button
@@ -403,6 +438,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
                     >
                       {reward}
                     </span>
+                    {relicFate && <span className="mt-0.5 block text-[11.5px] font-semibold text-[#8a6418]">Relic: {relicFate}</span>}
                   </span>
                 </button>
               );
@@ -434,11 +470,25 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
 };
 
 /** The realm falls: its painting, the conquest seal and the foe brought low, full screen over the fight. */
-const ConquestFanfare: React.FC<{ target: RealmTarget; onDone: () => void }> = ({ target, onDone }) =>
-  createPortal(
+const ConquestFanfare: React.FC<{ target: RealmTarget; onDone: () => void }> = ({ target, onDone }) => {
+  // The defeated Son of Destiny, brought to his knees and dimmed, if he has a painting (invaders/<realm id>).
+  const fallen = artFor("invaders", target.id, "mid");
+  const lastWord = invaderLine(target.id, "fall");
+  return createPortal(
     <div role="dialog" aria-modal="true" aria-label={`${target.name} conquered`} className="cq-scene fixed inset-0 z-[58] overflow-hidden bg-[#120e0b]" onClick={onDone}>
       {artFor("domains", target.id) && <img src={artFor("domains", target.id)} alt="" decoding="async" className="cq-art absolute inset-0 h-full w-full object-cover" />}
       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/30" aria-hidden="true" />
+      {fallen && (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center">
+          <img
+            src={fallen}
+            alt=""
+            decoding="async"
+            className="cq-fallen h-[44dvh] max-h-[420px] w-auto object-contain object-bottom"
+            style={{ filter: "brightness(0.5) saturate(0.55)" }}
+          />
+        </div>
+      )}
       <button type="button" onClick={onDone} aria-label="Close" className="absolute right-3 top-[calc(env(safe-area-inset-top)+12px)] z-[2] grid h-11 w-11 place-items-center rounded-full bg-black/40 text-white">
         <InkIcon name="close" size={18} />
       </button>
@@ -458,6 +508,11 @@ const ConquestFanfare: React.FC<{ target: RealmTarget; onDone: () => void }> = (
         <p className="cq-rise mt-2 max-w-[22rem] text-[14px] leading-relaxed text-white/85" style={{ animationDelay: "1.6s" }}>
           {target.enemyName} kneels in the throne hall. {target.rulerName} waits on your word.
         </p>
+        {lastWord && (
+          <p className="cq-rise mt-2 max-w-[22rem] font-heading text-[13.5px] italic leading-relaxed text-[#e8b954]/90" style={{ animationDelay: "1.8s" }}>
+            “{lastWord}”
+          </p>
+        )}
         <div className="cq-rise mt-8 w-full max-w-[18rem]" style={{ animationDelay: "2.1s" }}>
           <Button variant="gold" block fx="shimmer" onClick={onDone}>
             Pass judgement
@@ -467,3 +522,4 @@ const ConquestFanfare: React.FC<{ target: RealmTarget; onDone: () => void }> = (
     </div>,
     document.body
   );
+};

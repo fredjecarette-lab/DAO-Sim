@@ -300,6 +300,9 @@ interface CombatArenaStageProps {
   combatStyle?: CombatStyle;
   /** The foe's painting; `silhouette` draws it as an ink shape (a stand-in of its kind). */
   enemyArt?: { src: string; silhouette?: boolean };
+  /** A Son of Destiny's words (game/invaderVoice.ts): a band over the stage that fades in and out by itself, laid
+   *  over the fight so nothing moves. `id` changes for each new line. */
+  speech?: { id: string; speaker: string; text: string; note?: string; noteTone?: "jade" | "vermilion" } | null;
 }
 
 /** Your pose for the blow, by fighting style (figures/hero). */
@@ -336,6 +339,7 @@ export const CombatArenaStage: React.FC<CombatArenaStageProps> = ({
   combatStyle,
   enemyArt,
   backdrop,
+  speech,
 }) => {
   const stamp = combat.roundStamp ?? combat.turn;
   const heroSlot =
@@ -436,6 +440,20 @@ export const CombatArenaStage: React.FC<CombatArenaStageProps> = ({
         )}
         {/* (A ground line used to sit a fixed 58 px from the bottom; with the result line below the fighters it ran
             through the Spirit labels: playtest. The figures' floor shadows ground them instead.) */}
+
+        {speech && (
+          <div
+            key={speech.id}
+            role="status"
+            className="cv-speech pointer-events-none absolute inset-x-2 top-2 z-20 rounded-md bg-[#14100d]/80 px-2.5 py-1.5 text-left shadow-md"
+          >
+            <span className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[#e8b954]">{speech.speaker}</span>
+            <span className="line-clamp-2 block text-[12.5px] italic leading-snug text-[#fbfaf6]">“{speech.text}”</span>
+            {speech.note && (
+              <span className={`mt-0.5 block text-[11px] font-semibold ${speech.noteTone === "jade" ? "text-[#8fd6b4]" : "text-[#f2a0a8]"}`}>{speech.note}</span>
+            )}
+          </div>
+        )}
 
         {/* Status badges */}
         <div className="relative z-10 flex min-h-[22px] flex-wrap items-center gap-1">

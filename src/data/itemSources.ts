@@ -4,7 +4,7 @@
 // and in the Archive. A test checks that every item names at least one source.
 import type { CropKey, ForgeRecipeDef, JumpTarget, ResourceKey } from "../types/game";
 import { FORGE_RECIPES, GATHERING_NODES, SCROLL_RECIPES, SECRET_GROVES } from "./craftingData";
-import { CROPS, PILLS } from "./gameData";
+import { CROPS, PILLS, REALM_TARGETS } from "./gameData";
 import { RARE_FIND } from "./skills/nodes";
 import { SKILL_DEFS } from "./skills/skillDefs";
 import { DISHES } from "./skills/recipes";
@@ -102,7 +102,10 @@ function resourceSources(key: string): ItemSource[] {
 function gearSources(r: ForgeRecipeDef): ItemSource[] {
   const zone = r.line != null ? ZONES[r.line] : undefined;
   const out: ItemSource[] = [];
-  if (r.dropOnly || r.legendary) {
+  const realm = r.relicOf ? REALM_TARGETS.find((t) => t.id === r.relicOf) : undefined;
+  if (realm) {
+    out.push({ text: `Taken from ${realm.enemyName} on the first conquest of ${mid(realm.name)}; a patrol may find its echo`, tab: "expeditions", sub: "raids", cta: "To the campaigns" });
+  } else if (r.dropOnly || r.legendary) {
     if (zone) out.push({ text: `Carried by ${zone.boss.name}, guardian of ${mid(zone.name)}`, ...HUNT });
   } else {
     const city = r.cityExclusive ? CITIES.find((c) => c.id === r.cityExclusive || c.exclusiveRecipeId === r.id) : undefined;

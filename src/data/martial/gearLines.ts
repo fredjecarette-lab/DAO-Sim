@@ -7,6 +7,7 @@ import type { CombatStyle } from "../../types/martial";
 import { MARTIAL_TUNING as M } from "./tuning";
 import { ZONES } from "./zones";
 import { REGION_GATHERING } from "../skills/secondSpots";
+import { CAMPAIGN_RELICS } from "./campaignRelics";
 
 /** Share of a line's budget per slot: Power, hunting stats and cultivation extras. */
 export const SLOT_SHAPE: Record<EquipSlot, { power: number; atk?: number; def?: number; hp?: number; mats: number; noun: string }> = {
@@ -171,6 +172,32 @@ export const LEGENDARY_RECIPES: ForgeRecipeDef[] = ZONES.map((zone, zi) => {
     legendary: true,
   };
 });
+
+/** The Sons of Destiny's Fated Relics (data/martial/campaignRelics.ts): drop only, ×1.4 a normal piece like a guardian's
+ *  legendary, at the tier of the realm's campaign boss. A Destroy verdict shatters it: one tier lower. */
+export const RELIC_RECIPES: ForgeRecipeDef[] = CAMPAIGN_RELICS.flatMap((rel) =>
+  [false, true].map((shattered): ForgeRecipeDef => {
+    const zi = shattered ? Math.max(0, rel.zi - 1) : rel.zi;
+    return {
+      id: `relic_${rel.realmId}${shattered ? "_shattered" : ""}`,
+      name: shattered ? `Shattered ${rel.name}` : rel.name,
+      slot: rel.slot,
+      tier: zi + 1,
+      minForgeLevel: 99,
+      reqSkillLevel: 99,
+      xp: 0,
+      costStones: 0,
+      materials: {},
+      baseStats: lineStats(zi, rel.slot, 1.4),
+      affinityTag: rel.slot === "weapon" ? STYLE_TAG[rel.style ?? "blade"] : rel.slot === "armor" || rel.slot === "cape" ? "robe" : "jade",
+      desc: shattered ? `${rel.desc} You broke it, and its shards still hold some of the luck.` : rel.desc,
+      style: rel.slot === "weapon" ? rel.style ?? "blade" : undefined,
+      dropOnly: true,
+      legendary: true,
+      relicOf: rel.realmId,
+    };
+  })
+);
 
 /** A random piece of a zone's line (hunting drops). */
 export function gearDropRecipe(zi: number): ForgeRecipeDef | undefined {

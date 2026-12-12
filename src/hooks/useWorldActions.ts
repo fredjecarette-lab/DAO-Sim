@@ -1,5 +1,6 @@
 // World actions moved out of App.tsx unchanged. Each handler only needs the game state.
 
+import { withInvaderTaunt } from "../game/invaderVoice";
 import { duelSpeedPref, setDuelSpeedPref } from "../utils/duelPrefs";
 import { rollGroveSpoils } from "../game/groveSpoils";
 import { showAcquisitions } from "../components/AcquiredStamp";
@@ -61,7 +62,7 @@ export function useWorldActions(
       const maxHp = duelMaxHp(prev, rates);
       return {
         ...prev,
-        activeCombat: {
+        activeCombat: withInvaderTaunt({
           targetId,
           playerHp: maxHp,
           playerMaxHp: maxHp,
@@ -90,7 +91,7 @@ export function useWorldActions(
           ],
           outcome: "ongoing",
           postResolved: false,
-        },
+        }, target),
       };
     });
   };
@@ -266,7 +267,7 @@ export function useWorldActions(
 
       return {
         ...prev,
-        activeCombat: {
+        activeCombat: withInvaderTaunt({
           targetId: target.id,
           playerHp: startHp,
           playerMaxHp: maxHp,
@@ -295,7 +296,7 @@ export function useWorldActions(
           ],
           outcome: "ongoing",
           postResolved: false,
-        },
+        }, target),
       };
     });
   };

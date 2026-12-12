@@ -1,5 +1,5 @@
 import { duelFoe } from "../game/combatMath";
-import { GEAR_LINE_RECIPES, LEGENDARY_RECIPES } from "./martial/gearLines";
+import { GEAR_LINE_RECIPES, LEGENDARY_RECIPES, RELIC_RECIPES } from "./martial/gearLines";
 import { asMasterwork } from "./masterworks";
 import {
   Companion,
@@ -797,7 +797,7 @@ const BASE_SCROLL_RECIPES: ScrollDef[] = [
 ];
 
 /** Forge recipes: original gear + Phase 7 gear. Crafting XP follows the shared crafting pace. */
-export const FORGE_RECIPES: ForgeRecipeDef[] = [...BASE_FORGE_RECIPES, ...LIFE_FORGE_RECIPES, ...GEAR_LINE_RECIPES, ...LEGENDARY_RECIPES].map((r) => ({
+export const FORGE_RECIPES: ForgeRecipeDef[] = [...BASE_FORGE_RECIPES, ...LIFE_FORGE_RECIPES, ...GEAR_LINE_RECIPES, ...LEGENDARY_RECIPES, ...RELIC_RECIPES].map((r) => ({
   ...r,
   xp: Math.max(r.xp, autoCraftXp(forgeDurationMs(r.minForgeLevel, 0) / 1000, r.reqSkillLevel)),
 }));
@@ -1090,7 +1090,6 @@ export function rollAffixes(recipe: ForgeRecipeDef, rarity: GearRarity): GearAff
   const [lo, hi] = AFFIX_COUNT[rarity];
   const n = lo + Math.floor(Math.random() * (hi - lo + 1));
   if (n <= 0) return [];
-  const budget = Math.max(20, recipe.baseStats.power);
   const pool: GearAffixStat[] = ["attack", "defense", "hp", "critChanceBonus", "lifestealPct", "spoilsPct", "qiPerSecBonus", "breakBonus", "power"];
   const picks: GearAffix[] = [];
   const used = new Set<GearAffixStat>();
@@ -1099,20 +1098,24 @@ export function rollAffixes(recipe: ForgeRecipeDef, rarity: GearRarity): GearAff
     if (used.has(stat)) continue;
     used.add(stat);
     const q = 0.6 + Math.random() * 0.6; // roll quality
-    const tierK = Math.max(1, recipe.tier);
-    const value =
-      stat === "attack" ? Math.round(budget * 0.12 * q)
-      : stat === "defense" ? Math.round(budget * 0.1 * q)
-      : stat === "hp" ? Math.round(budget * 0.6 * q)
-      : stat === "critChanceBonus" ? Number((0.01 + 0.004 * tierK * q).toFixed(3))
-      : stat === "lifestealPct" ? Math.max(1, Math.round((1 + tierK * 0.4) * q))
-      : stat === "spoilsPct" ? Math.max(1, Math.round((2 + tierK) * q))
-      : stat === "qiPerSecBonus" ? Number((budget * 0.004 * q).toFixed(2))
-      : stat === "breakBonus" ? Math.max(1, Math.round((1 + tierK * 0.5) * q))
-      : Math.round(budget * 0.15 * q);
-    picks.push({ stat, value });
+    picks.push({ stat, value: affixValue(recipe, stat, q) });
   }
   return picks;
+}
+
+/** One bonus stat's size on a piece, at roll quality `q` (0.6-1.2 for a random roll). */
+export function affixValue(recipe: ForgeRecipeDef, stat: GearAffixStat, q: number): number {
+  const budget = Math.max(20, recipe.baseStats.power);
+  const tierK = Math.max(1, recipe.tier);
+  return stat === "attack" ? Math.round(budget * 0.12 * q)
+    : stat === "defense" ? Math.round(budget * 0.1 * q)
+    : stat === "hp" ? Math.round(budget * 0.6 * q)
+    : stat === "critChanceBonus" ? Number((0.01 + 0.004 * tierK * q).toFixed(3))
+    : stat === "lifestealPct" ? Math.max(1, Math.round((1 + tierK * 0.4) * q))
+    : stat === "spoilsPct" ? Math.max(1, Math.round((2 + tierK) * q))
+    : stat === "qiPerSecBonus" ? Number((budget * 0.004 * q).toFixed(2))
+    : stat === "breakBonus" ? Math.max(1, Math.round((1 + tierK * 0.5) * q))
+    : Math.round(budget * 0.15 * q);
 }
 
 export function getEffectiveGearStats(gear: GearInstance): GearStats {

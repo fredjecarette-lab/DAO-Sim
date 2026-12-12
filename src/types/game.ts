@@ -547,6 +547,10 @@ export interface CombatState {
   enemyTelegraph?: boolean;
   lastPlayerDodged?: boolean;
   lastActionKind?: "strike" | "palm" | "guard" | "dodge" | "combo" | "item";
+  /** A realm duel: the Son of Destiny's latest words over the stage (data/invaderLines.ts), keyed by when they came. */
+  speech?: { kind: "taunt" | "surge" | "fall"; stamp: number; shrugged?: boolean; heal?: number };
+  /** His luck has flared once this duel (game/invaderVoice.ts). */
+  favourSpent?: boolean;
   battleLog: string[];
   outcome: "ongoing" | "victory" | "defeat";
   postResolved: boolean;
@@ -1068,6 +1072,8 @@ export interface ForgeRecipeDef {
   line?: number;
   dropOnly?: boolean;
   legendary?: boolean;
+  /** A Son of Destiny's Fated Relic: the realm whose first conquest gives it (data/martial/campaignRelics.ts). */
+  relicOf?: string;
 }
 
 export interface ScrollDef {

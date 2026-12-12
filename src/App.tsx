@@ -1,7 +1,10 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { SmoothCollapse } from "./components/ui/SmoothCollapse";
 import { awardDuelXp, companionWeaponAttack, findDuelTarget, findMonster, getMartial, grantCampaignWrit, guardianMarkOnWin, huntProfile } from "./game/martialEngine";
+import { heavensFavour, invaderFall } from "./game/invaderVoice";
+import { applyWarSpoils, rollWarSpoils, type WarSpoils } from "./game/campaignSpoils";
 import { GroveRunCard, addToRun, type GroveRun } from "./components/world/GroveRunCard";
+import { WarSpoilsCard } from "./components/world/WarSpoilsCard";
 import { rollGroveSpoils } from "./game/groveSpoils";
 import { foeRating, hitDamage, landChance } from "./game/combatMath";
 import { MARTIAL_TUNING } from "./data/martial/tuning";
@@ -653,6 +656,8 @@ export default function App() {
   // Phase 8: one-time spirit root awakening (new characters after creation; old saves on load).
 
   const [pivotalScene, setPivotalScene] = useState<PivotalSceneData | null>(null);
+  /** A won campaign's spoils of war, shown in their card once the verdict scene closes (game/campaignSpoils.ts). */
+  const [warSpoils, setWarSpoils] = useState<WarSpoils | null>(null);
   // Main story: the scroll to read and continue the current scene, the Chronicle (the story so far)
   // and the full-screen title card when a new chapter begins.
   const [storyOpen, setStoryOpen] = useState(false);
@@ -1936,9 +1941,11 @@ export default function App() {
     }${totalHeal > 0 ? ` · +${totalHeal} HP` : ""}`;
 
     const stamp = Date.now();
-    const nextEnemyHp = Math.max(0, combat.enemyHp - totalDmg);
-    if (nextEnemyHp <= 0) {
+    const rawEnemyHp = Math.max(0, combat.enemyHp - totalDmg);
+    if (rawEnemyHp <= 0) {
       if (!silent) sound.breakthrough();
+      // The Son of Destiny's last word (data/invaderLines.ts).
+      const fall = target ? invaderFall(target, stamp) : null;
       return {
         ...supplyState,
         activeCombat: {
@@ -1965,7 +1972,9 @@ export default function App() {
           lastSkillText: `${enemyName} falls before ${prev.protagonist.name}'s blade!`,
           enemyWeakenPct: totalWeakenPct,
           outcome: "victory",
+          ...(fall ? { speech: fall.speech } : {}),
           battleLog: [
+            ...(fall?.log ?? []),
             `${enemyName} collapses!`,
             roundLine,
             ...safetyLogs,
@@ -1974,6 +1983,12 @@ export default function App() {
         },
       };
     }
+
+    // At half health his luck flares once: Heaven's favour mends him, unless your gear is up to his tier.
+    const favour = target ? heavensFavour(prev, combat, target, rawEnemyHp, stamp) : null;
+    const nextEnemyHp = favour ? favour.enemyHp : rawEnemyHp;
+    const favourState: Partial<CombatState> = favour ? { favourSpent: true, speech: favour.speech } : {};
+    const favourLog = favour?.log ?? [];
 
     const wasTelegraphed = Boolean(combat.enemyTelegraph);
     const heavyMult = wasTelegraphed ? 1.6 : 1;
@@ -2035,9 +2050,11 @@ export default function App() {
           lastSkillText: `${enemyName} overwhelmed your guard!`,
           enemyWeakenPct: totalWeakenPct,
           outcome: "defeat",
+          ...favourState,
           battleLog: [
             "You were forced to fall back!",
             counterLine,
+            ...favourLog,
             roundLine,
             ...safetyLogs,
             ...combat.battleLog,
@@ -2074,7 +2091,8 @@ export default function App() {
         activeActorId: actingId,
         lastSkillText: skillBanner,
         enemyWeakenPct: totalWeakenPct,
-        battleLog: [counterLine, roundLine, ...safetyLogs, ...combat.battleLog].slice(0, 14),
+        ...favourState,
+        battleLog: [counterLine, ...favourLog, roundLine, ...safetyLogs, ...combat.battleLog].slice(0, 14),
       },
     };
   };
@@ -2211,6 +2229,9 @@ export default function App() {
         : verdict === "takeover"
         ? target.outcomes.takeover.title
         : target.outcomes.destroy.title;
+    // The spoils of war, rolled once from the state before the verdict (game/campaignSpoils.ts), granted below and
+    // shown in their card once the verdict scene closes.
+    const spoils = rollWarSpoils(game, target, verdict);
 
     setGame((prev) => {
       const cbt = prev.activeCombat;
@@ -2219,25 +2240,31 @@ export default function App() {
       const rates = calculateEconomyRates(prev);
       const shadowLvl = prev.buildings.shadow_hall ?? 0;
       const gateLvl = prev.buildings.grand_gate ?? 0;
-      const spoilMult = (1 + shadowLvl * 0.15) * rates.skillBonuses.raidSpoilMult;
       const fameMult = (1 + gateLvl * 0.15) * rates.skillBonuses.fameMult;
       const r = REALMS[prev.realmIndex] ?? REALMS[0];
       const firstConquest = !prev.conqueredRealms.includes(target.id);
 
       // A return campaign is a patrol: the verdict stands, nothing about the realm or its ruler changes, no
-      // levels, Qi, alignment or bond; it pays half the aid spoils (review: verdicts could be re-picked forever,
+      // levels, Qi, alignment or bond; it pays half the aid spoils, now and then an echo of the relic (review: verdicts could be re-picked forever,
       // even razing a wed consort's realm, at full reward).
       if (!firstConquest) {
-        const patrolStones = Math.round(target.outcomes.help.stones * 0.5 * spoilMult) + (prev.activeCampaign?.bonusStones ?? 0);
+        const patrolStones = spoils.stones;
         queueRewardBurst("stones", patrolStones, 0);
-        return {
-          ...prev,
-          stones: prev.stones + patrolStones,
-          patrolDays: { ...(prev.patrolDays ?? {}), [target.id]: prev.day },
-          activeCombat: null,
-          activeCampaign: null,
-          log: appendLog(prev.log, prev.day, `Patrolled ${target.name}: order kept, ${patrolStones} Spirit Stones in spoils.`),
-        };
+        return applyWarSpoils(
+          {
+            ...prev,
+            stones: prev.stones + patrolStones,
+            patrolDays: { ...(prev.patrolDays ?? {}), [target.id]: prev.day },
+            activeCombat: null,
+            activeCampaign: null,
+            log: appendLog(
+              prev.log,
+              prev.day,
+              `Patrolled ${target.name}: order kept, ${patrolStones} Spirit Stones in spoils${spoils.relic ? `, and an ${spoils.relic.gear.name} in the dust` : ""}.`
+            ),
+          },
+          spoils
+        );
       }
 
       let stonesEarned = 0;
@@ -2252,7 +2279,7 @@ export default function App() {
 
       if (verdict === "help") {
         const out = target.outcomes.help;
-        stonesEarned = Math.round(out.stones * spoilMult);
+        stonesEarned = spoils.stones;
         const fameGain = Math.round(out.fame * fameMult);
         nextRight += out.righteous;
         nextFame.renown += fameGain;
@@ -2260,7 +2287,7 @@ export default function App() {
         verdictMsg = `Aided ${target.name} and supported ${target.rulerName} (+${stonesEarned} Stones, +${fameGain} Renown${firstConquest ? ", +2 Dao Insight" : ""}).`;
       } else if (verdict === "takeover") {
         const out = target.outcomes.takeover;
-        stonesEarned = Math.round(out.stones * spoilMult);
+        stonesEarned = spoils.stones;
         const infGain = Math.round((out.influence + shadowLvl * 2) * rates.skillBonuses.fameMult);
         nextRight += out.righteous;
         nextDemon += out.demon;
@@ -2272,7 +2299,7 @@ export default function App() {
         verdictMsg = `Took over ${target.name} and persuaded ${target.rulerName} (+${stonesEarned} Stones, +${target.tributePerSec} Stones/s${firstConquest ? ", +2 Dao Insight" : ""}).`;
       } else {
         const out = target.outcomes.destroy;
-        stonesEarned = Math.round(out.stones * spoilMult);
+        stonesEarned = spoils.stones;
         const dreadGain = Math.round(out.dread * fameMult);
         const qiGain = qiFromPct(prev, out.qiPct / 100);
         nextQi = gainQi(prev, qiGain).qi;
@@ -2306,8 +2333,7 @@ export default function App() {
           ? [...prev.storyFlags, "conquered_first_realm"]
           : prev.storyFlags;
 
-      const campaignSpoils = prev.activeCampaign?.bonusStones ?? 0;
-      queueRewardBurst("stones", stonesEarned + campaignSpoils, 0);
+      queueRewardBurst("stones", stonesEarned, 0);
       if (firstConquest) {
         queueRewardBurst("insight", 2, 120);
       }
@@ -2317,7 +2343,7 @@ export default function App() {
 
       const won: GameState = {
         ...prev,
-        stones: prev.stones + stonesEarned + campaignSpoils,
+        stones: prev.stones + stonesEarned,
         qi: nextQi,
         herbs: nextHerbs,
         righteous: nextRight,
@@ -2365,24 +2391,30 @@ export default function App() {
         log: appendLog(
           prev.log,
           prev.day,
-          `${verdictMsg}${
-            campaignSpoils > 0 ? ` (+${campaignSpoils} Campaign War-Spoils)` : ""
-          }${firstConquest ? ` · ${target.name} unlocked as a World Destination & Idle Outpost!` : ""}`
+          `${verdictMsg}${spoils.relic ? ` · ${target.enemyName}'s relic: ${spoils.relic.gear.name}` : ""}${
+            firstConquest ? ` · ${target.name} unlocked as a World Destination & Idle Outpost!` : ""
+          }`
         ),
       };
       // A first conquest opens the hunting ground of the campaign's level (a writ from its new ruler): the
       // campaign leads on to the next hunt (owner, Dec 2026: “campaign, hunting and crafting need to work together”).
-      return firstConquest ? grantCampaignWrit(won, target.recommendedPower) : won;
+      const withSpoils = applyWarSpoils(won, spoils);
+      return firstConquest ? grantCampaignWrit(withSpoils, target.recommendedPower) : withSpoils;
     });
 
-    // A patrol has no verdict scene (the realm's verdict was given on the first conquest).
-    if (game.conqueredRealms.includes(target.id)) return;
+    // A patrol has no verdict scene (the realm's verdict was given on the first conquest); its card shows only an echo.
+    if (game.conqueredRealms.includes(target.id)) {
+      if (spoils.relic) setWarSpoils(spoils);
+      return;
+    }
+    setWarSpoils(spoils);
     setPivotalScene({
       id: `verdict_${target.id}_${Date.now()}`,
       kind: "verdict",
       title: verdictTitle,
       subtitle: target.name,
-      backdropUrl: SCENE_BACKDROPS.dragon,
+      // The realm's own painting (the ink dragon while it has none).
+      backdropUrl: artFor("domains", target.id) ?? SCENE_BACKDROPS.dragon,
       companionId: rulerComp?.id,
       companionName: target.rulerName,
       companionPortrait: rulerComp?.portraitUrl,
@@ -4646,6 +4678,15 @@ export default function App() {
         />
       )}
 
+      <WarSpoilsCard
+        spoils={warSpoils}
+        open={Boolean(warSpoils) && !pivotalScene}
+        onClose={() => setWarSpoils(null)}
+        onOpenHunt={() => {
+          setWarSpoils(null);
+          handleActionJump("expeditions", "groves");
+        }}
+      />
       <PivotalSceneModal
         scene={pivotalScene}
         onClose={() => {

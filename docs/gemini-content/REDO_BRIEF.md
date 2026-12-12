@@ -21,8 +21,6 @@ and fix only what is described.
 
 | File | What it is | Fix |
 |---|---|---|
-| `trophies/ashen_wastes_unburied_marshal.webp` | Unburied Marshal's Seal: a bronze command seal | Cream glow cloud around it |
-| `trophies/coldiron_caverns_frost_golem.webp` | Rime of the Kneeling Sentinel: a slab of never-melting frost with gold inlay | Cream glow cloud around it |
 
 ## What to deliver
 A zip with `trophies/<id>.webp`, `treasures/<id>.webp` and `techniques/taiyi_harmony.webp`, the same paths as above.

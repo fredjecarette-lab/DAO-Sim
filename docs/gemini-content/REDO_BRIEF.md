@@ -21,18 +21,8 @@ and fix only what is described.
 
 | File | What it is | Fix |
 |---|---|---|
-| `trophies/cloud_sea_taixu.webp` | Song-Pearl of Taixu: a fist-sized pearl in gold filigree that still hums a whale's song | Cream glow cloud around it; paint the pearl and setting alone |
-| `trophies/cloud_sea_verdict_sentinel.webp` | Blank Verdict Scroll: a white-jade scroll whose verdict was chiselled away | The white scroll is full of holes; it must be solid white jade |
-| `trophies/frostveil_steppe_white_calamity.webp` | Moon-Swallower's Jade Fang: a white-jade fang in a gold cap | Cream glow cloud around it |
-| `trophies/frostveil_steppe_frostfang_runner.webp` | Runner's Never-Warm Fang: a young wolf's icy fang | Cream glow cloud around it |
 | `trophies/ashen_wastes_unburied_marshal.webp` | Unburied Marshal's Seal: a bronze command seal | Cream glow cloud around it |
 | `trophies/coldiron_caverns_frost_golem.webp` | Rime of the Kneeling Sentinel: a slab of never-melting frost with gold inlay | Cream glow cloud around it |
-| `trophies/roc_peaks_kunlei.webp` | Ancestor's Hatching Shell: a cracked gold-and-white egg shell | Cream glow cloud around it |
-| `trophies/starfall_ruins_mandate_orrery.webp` | The Scribe's Outdated Plan: Heaven's plan for this era, stale and smudged | Cream glow cloud around it |
-| `trophies/unwritten_edge_last_correction.webp` | Writ of the Last Correction: a sentence in Heaven's red ink | Cream glow cloud around it |
-| `treasures/tt_pearl_of_first_rain.webp` | Pearl of First Rain: a clear pearl holding a swirl of rain, on a small carved stand | Cream halo around it; the stand has a hole |
-| `treasures/tt_thunder_sparrow.webp` | Thunder Sparrow: a plump brown sparrow with little lightning sparks | Cream halo around it |
-| `techniques/taiyi_harmony.webp` | Taiyi Dual-Harmony Method (Wood): two entwined living branches forming a circle, a cultivation technique of bonds | Painted on a square cream sheet with grey splotches in the corners; paint the wreath alone on transparency |
 
 ## What to deliver
 A zip with `trophies/<id>.webp`, `treasures/<id>.webp` and `techniques/taiyi_harmony.webp`, the same paths as above.

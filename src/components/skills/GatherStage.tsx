@@ -15,6 +15,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { GameState, GatheringNodeDef, GatheringSkillId, ResourceKey } from "../../types/game";
 import { artFor } from "../../data/artRegistry";
+import { heroExtraPoses } from "../../data/workPoses";
 import { RESOURCES } from "../../data/craftingData";
 import { CROPS } from "../../data/gameData";
 import { resolveItemArt } from "../ui/ItemIcon";
@@ -64,6 +65,10 @@ const CONTACT = 0.55;
 const strokesPer = (actionMs: number, skill: GatheringSkillId) =>
   skill === "fishing" || skill === "hunting" ? Math.max(1, Math.min(4, Math.round(actionMs / 1800))) : Math.max(1, Math.min(6, Math.round(actionMs / 1250)));
 
+/** An extra stance (breather, or a look at the yield) lasts this long, and comes at most this often. */
+const EXTRA_HOLD_MS = 1500;
+const EXTRA_EVERY_MS = 7000;
+
 /** Where you stand: up to the rock, the trunk or the herbs; back on the bank, or in cover away from the snare. */
 const HERO_LEFT: Record<GatheringSkillId, string> = { mining: "21%", logging: "34%", foraging: "29%", fishing: "6%", hunting: "8%" };
 /** Where the painted rod's tip sits in each fishing pose (fractions of the picture), so the line hangs from it. */
@@ -97,7 +102,8 @@ export interface GatherStageProps {
   region?: string;
   /** A companion working here too (the craft's overseer, in their painted cut-out); `alone`: they work it
    *  in your place, while you are elsewhere. */
-  worker?: { figure: string; name: string; alone: boolean };
+  /** Who works here with you (or alone): their figure, and their two work poses at their own craft once painted. */
+  worker?: { figure: string; name: string; alone: boolean; poses?: [string, string] };
   className?: string;
 }
 
@@ -113,6 +119,11 @@ interface Rig {
   line: SVGPathElement | null;
   poseA: HTMLImageElement | null;
   poseB: HTMLImageElement | null;
+  /** The extra stances showing now and then: a breather, and a look over the yield. */
+  poseRest: HTMLImageElement | null;
+  poseYield: HTMLImageElement | null;
+  mateA: HTMLImageElement | null;
+  mateB: HTMLImageElement | null;
 }
 
 function useReducedMotion(): boolean {
@@ -126,7 +137,7 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
   const skill = node.skill;
   const key = node.primaryDrop.key;
   const reduced = useReducedMotion();
-  const rig = useRef<Rig>({ world: null, hero: null, tool: null, spot: null, flash: null, fx: null, float: null, rod: null, line: null, poseA: null, poseB: null }).current;
+  const rig = useRef<Rig>({ world: null, hero: null, tool: null, spot: null, flash: null, fx: null, float: null, rod: null, line: null, poseA: null, poseB: null, poseRest: null, poseYield: null, mateA: null, mateB: null }).current;
   const rock = useRef<RockRefs>({ cracks: [], glints: null });
   const tree = useRef<TreeRefs>({ crown: null, notch: null });
   const plant = useRef<PlantRefs>({ buds: [], sway: null });
@@ -155,8 +166,15 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
   // A painted prop for what you work on, when Gemini has painted it (props/gather/<item id>, the snare as "snare");
   // until then the drawn one (gatherArt.tsx).
   const propArt = artFor("props/gather", skill === "hunting" ? "snare" : key, "mid");
-  const poseA = worker?.alone ? undefined : artFor("figures/gather", poseIdA, "mid");
-  const poseB = worker?.alone ? undefined : artFor("figures/gather", poseIdB, "mid");
+  // Alone, an overseer works in their own two poses when painted (else stands in their figure).
+  const poseA = worker?.alone ? worker.poses?.[0] : artFor("figures/gather", poseIdA, "mid");
+  const poseB = worker?.alone ? worker.poses?.[1] : artFor("figures/gather", poseIdB, "mid");
+  // Your breather and your look at the yield, now and then (not for an overseer alone).
+  const extra = worker?.alone ? {} : heroExtraPoses(skill);
+  const holdUntil = useRef(0);
+  const lastExtra = useRef(performance.now());
+  const extras = useRef(0);
+  const matePoses = worker && !worker.alone ? worker.poses : undefined;
   const paintedRod = skill === "fishing" && !!poseA;
 
   // A level reached while you watch: the moment lands on you (sceneFx.levelBurst).
@@ -172,6 +190,11 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
       const world = rig.world;
       const a = rig.poseA;
       if (!world || !a || !rig.line || !rig.float) return;
+      // A breather or a look at the catch: the rod is out of hand, no line.
+      if (performance.now() < holdUntil.current) {
+        rig.line.setAttribute("d", "");
+        return;
+      }
       const k = rig.poseB ? Number(getComputedStyle(rig.poseB).opacity) || 0 : 0;
       const img = boxIn(a, world);
       const tx = img.x + img.w * (ROD_TIP.cast.x + (ROD_TIP.reel.x - ROD_TIP.cast.x) * k);
@@ -195,8 +218,15 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
     const H = world.clientHeight;
     const groundY = H - 9;
     const final = k === n;
+    // An extra stance is showing: this stroke is a pause.
+    if (performance.now() < holdUntil.current) return;
     // The action pose replaces the wind-up (one shows at a time; the cut-outs differ in outline).
     const swap = () => {
+      // The companion beside you works in their own rhythm, a little behind yours.
+      if (rig.mateA && rig.mateB) {
+        play(rig.mateB, [{ opacity: 0 }, { opacity: 0, offset: 0.38 }, { opacity: 1, offset: 0.44 }, { opacity: 1, offset: 0.8 }, { opacity: 0, offset: 0.86 }], { duration: STROKE_MS, delay: 280 });
+        play(rig.mateA, [{ opacity: 1 }, { opacity: 1, offset: 0.38 }, { opacity: 0, offset: 0.44 }, { opacity: 0, offset: 0.8 }, { opacity: 1, offset: 0.86 }], { duration: STROKE_MS, delay: 280 });
+      }
       if (!rig.poseB) return;
       play(rig.poseB, [{ opacity: 0 }, { opacity: 0, offset: 0.38 }, { opacity: 1, offset: 0.44 }, { opacity: 1, offset: 0.8 }, { opacity: 0, offset: 0.86 }], { duration: STROKE_MS });
       play(rig.poseA, [{ opacity: 1 }, { opacity: 1, offset: 0.38 }, { opacity: 0, offset: 0.44 }, { opacity: 0, offset: 0.8 }, { opacity: 1, offset: 0.86 }], { duration: STROKE_MS });
@@ -301,10 +331,29 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
     }
   };
 
+  /** Now and then (at most every few seconds), after a yield: a breather, or a look at what came in. */
+  const showExtra = () => {
+    const now = performance.now();
+    if (reduced || now - lastExtra.current < EXTRA_EVERY_MS || !rig.poseA) return;
+    const breather = extras.current % 3 === 2;
+    const x = breather ? rig.poseRest ?? rig.poseYield : rig.poseYield ?? rig.poseRest;
+    const a = rig.poseA;
+    if (!x || !a) return;
+    lastExtra.current = now;
+    extras.current += 1;
+    holdUntil.current = now + EXTRA_HOLD_MS;
+    // The stance fades in over the work poses, holds, and gives way again.
+    rig.poseB?.getAnimations().forEach((an) => an.cancel());
+    a.getAnimations().forEach((an) => an.cancel());
+    play(x, [{ opacity: 0 }, { opacity: 1, offset: 0.1 }, { opacity: 1, offset: 0.88 }, { opacity: 0 }], { duration: EXTRA_HOLD_MS });
+    play(a, [{ opacity: 0 }, { opacity: 0, offset: 0.88 }, { opacity: 1 }], { duration: EXTRA_HOLD_MS });
+  };
+
   /** The action completes: the spot gives up the real yield, then mends. */
   const yieldNow = (items: { src?: string; name: string; qty: number }[]) => {
     const world = rig.world;
     if (!world) return;
+    window.setTimeout(showExtra, 260);
     const groundY = world.clientHeight - 9;
     const sp = boxIn(rig.spot, world);
     if (skill === "mining") {
@@ -477,7 +526,14 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
           >
             <div className="hs-shadow" style={{ width: 52 }} />
             <div className="hs-idle" style={{ animationDelay: "-1.1s" }}>
-              <img src={worker.figure} alt={worker.name} decoding="async" className="object-contain object-bottom" style={{ height: 100, width: 80 }} />
+              {matePoses ? (
+                <div className="relative" style={{ height: 104, width: 104 * 0.8 }}>
+                  <img ref={(el) => void (rig.mateA = el)} src={matePoses[0]} alt={worker.name} decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom" />
+                  <img ref={(el) => void (rig.mateB = el)} src={matePoses[1]} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom opacity-0" />
+                </div>
+              ) : (
+                <img src={worker.figure} alt={worker.name} decoding="async" className="object-contain object-bottom" style={{ height: 100, width: 80 }} />
+              )}
             </div>
           </div>
         )}
@@ -491,6 +547,8 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
                 <div className="relative" style={{ height: 124, width: 124 * 0.8 }}>
                   <img ref={(el) => void (rig.poseA = el)} src={poseA} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom" />
                   {poseB && <img ref={(el) => void (rig.poseB = el)} src={poseB} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom opacity-0" />}
+                  {extra.rest && <img ref={(el) => void (rig.poseRest = el)} src={extra.rest} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom opacity-0" />}
+                  {extra.yield && <img ref={(el) => void (rig.poseYield = el)} src={extra.yield} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom opacity-0" />}
                 </div>
               ) : worker?.alone ? (
                 <div className="relative" style={{ height: 120, width: 120 * 0.8 }}>

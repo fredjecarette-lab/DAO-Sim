@@ -59,6 +59,7 @@ import { CompanionCard } from "./companions/CompanionCard";
 import { BountyBoard, type BountyActions } from "./sect/BountyBoard";
 import { getBuildingStageArt } from "../data/buildingIllustrations";
 import { artFor } from "../data/artRegistry";
+import { mateWorkPoses } from "../data/workPoses";
 import {
   Button,
   ChoicePicker,
@@ -785,7 +786,7 @@ const BuildingScreen: React.FC<
             onHarvestAll={onHarvestAll}
             onBuySeed={onBuySeed}
             heroPortrait={lifeView?.heroPortrait}
-            tenderFigure={[masterComp?.id, game.stewards.garden].map((id) => id && artFor("figures/companions", id, "mid")).find(Boolean) || artFor("figures/gather", "farming_tend") || artFor("figures/hero", "walk")}
+            tenderFigure={[masterComp?.id, game.stewards.garden].map((id) => id && (mateWorkPoses(id, "farming")?.[1] ?? artFor("figures/companions", id, "mid"))).find(Boolean) || artFor("figures/gather", "farming_tend") || artFor("figures/hero", "walk")}
           />
             {tab !== "seeds" && onSetGardenMandate && <GardenMandatePanel game={game} onSetMandate={onSetGardenMandate} />}
             {tab !== "seeds" && <GardenKeeperPanel game={game} onAssignSteward={onAssignSteward} />}

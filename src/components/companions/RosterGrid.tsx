@@ -7,6 +7,7 @@
 import React from "react";
 import type { Companion } from "../../types/game";
 import { DaoImg } from "../DaoImg";
+import { rosterPortrait } from "../../data/companionIllustrations";
 import { smallArt } from "../../utils/smallArt";
 import { Seal, cx } from "../ui";
 
@@ -60,7 +61,7 @@ export const RosterGrid: React.FC<{ tiles: RosterGridTile[]; cols: 2 | 3 | 4 }> 
             >
               {status && <span aria-hidden="true" className="roster-sheen pointer-events-none absolute inset-0 z-[1]" />}
               <DaoImg
-                src={(cols >= 3 ? smallArt(c.portraitUrl) : c.portraitUrl) ?? c.portraitUrl}
+                src={(cols >= 3 ? smallArt(rosterPortrait(c)) : rosterPortrait(c)) ?? c.portraitUrl}
                 alt=""
                 className="h-full w-full object-cover object-top"
               />

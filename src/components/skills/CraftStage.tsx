@@ -29,6 +29,7 @@ import "./craftStage.css";
 import { GOLD } from "./gatherArt";
 import { Grain } from "./grain";
 import { artFor } from "../../data/artRegistry";
+import { heroExtraPoses, mateWorkPoses } from "../../data/workPoses";
 import { SpiritPetFigure } from "./SpiritPetFigure";
 
 /** Gemini's cut-out poses at each station (figures/gather/<id>): the wind-up and the action, swapped on every
@@ -54,6 +55,9 @@ const BACKDROP_FRAME: Partial<Record<JobStation, React.CSSProperties>> = {
 };
 
 /** One beat of work (a toss, a palm push, a hammer blow, a brush stroke). */
+/** Holding up the finished piece lasts this long, and comes at most this often. */
+const YIELD_HOLD_MS = 1600;
+const YIELD_EVERY_MS = 8000;
 const BEAT_MS: Partial<Record<JobStation, number>> = { cooking: 1500, alchemy: 1800, forge: 1100, scribe: 1300, tempering: 1700 };
 
 const svgUrl = (svg: string) => `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
@@ -455,6 +459,12 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
   const tool = useRef<HTMLDivElement>(null);
   const poseRefA = useRef<HTMLImageElement>(null);
   const poseRefB = useRef<HTMLImageElement>(null);
+  const poseRefYield = useRef<HTMLImageElement>(null);
+  const mateRefA = useRef<HTMLImageElement>(null);
+  const mateRefB = useRef<HTMLImageElement>(null);
+  /** The finished-piece stance is showing until then (beats leave the poses alone meanwhile); and when it last did. */
+  const holdUntil = useRef(0);
+  const lastShown = useRef(0);
   const spot = useRef<HTMLDivElement>(null);
   const wok = useRef<SVGGElement | null>(null);
   const food = useRef<(SVGGElement | null)[]>([]);
@@ -502,8 +512,13 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
   const beat = (k: number) => {
     const w = world.current;
     if (!w) return;
+    // The companion beside you at their own craft, a little behind your beat.
+    if (mateRefA.current && mateRefB.current && !reduced) {
+      play(mateRefB.current, [{ opacity: 0 }, { opacity: 0, offset: 0.25 }, { opacity: 1, offset: 0.32 }, { opacity: 1, offset: 0.75 }, { opacity: 0, offset: 0.82 }], { duration: 1000, delay: 300 });
+      play(mateRefA.current, [{ opacity: 1 }, { opacity: 1, offset: 0.25 }, { opacity: 0, offset: 0.32 }, { opacity: 0, offset: 0.75 }, { opacity: 1, offset: 0.82 }], { duration: 1000, delay: 300 });
+    }
     // The painted poses: the action pose shows through the middle of the beat.
-    if (poseRefA.current && poseRefB.current && !reduced) {
+    if (poseRefA.current && poseRefB.current && !reduced && performance.now() >= holdUntil.current) {
       play(poseRefB.current, [{ opacity: 0 }, { opacity: 0, offset: 0.25 }, { opacity: 1, offset: 0.32 }, { opacity: 1, offset: 0.75 }, { opacity: 0, offset: 0.82 }], { duration: 1000 });
       play(poseRefA.current, [{ opacity: 1 }, { opacity: 1, offset: 0.25 }, { opacity: 0, offset: 0.32 }, { opacity: 0, offset: 0.75 }, { opacity: 1, offset: 0.82 }], { duration: 1000 });
     }
@@ -659,6 +674,17 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
     const w = world.current;
     if (!w || windowOpen() || document.hidden) return;
     const sp = boxIn(spot.current, w);
+    // Now and then you hold up what you made (figures/gather/<skill>_yield), a moment before going on.
+    const now = performance.now();
+    const yp = poseRefYield.current;
+    if (yp && poseRefA.current && !reduced && now - lastShown.current > YIELD_EVERY_MS) {
+      lastShown.current = now;
+      holdUntil.current = now + YIELD_HOLD_MS;
+      poseRefB.current?.getAnimations().forEach((a) => a.cancel());
+      poseRefA.current.getAnimations().forEach((a) => a.cancel());
+      play(yp, [{ opacity: 0 }, { opacity: 1, offset: 0.1 }, { opacity: 1, offset: 0.88 }, { opacity: 0 }], { duration: YIELD_HOLD_MS });
+      play(poseRefA.current, [{ opacity: 0 }, { opacity: 0, offset: 0.88 }, { opacity: 1 }], { duration: YIELD_HOLD_MS });
+    }
     // The finished piece itself flies from the station into the loot feed (craftLoot.ts, raised by the engine
     // when the unit is done, so the last one shows too); here the station plays its finishing flourish.
     if (station === "cooking") {
@@ -751,6 +777,11 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
   const mateSkill = MATE_CRAFT[station];
   const mate = mateSkill ? workmate(game, mateSkill) : undefined;
   const mateFigure = mate ? artFor("figures/companions", mate.id, "mid") : undefined;
+  // At their own craft, once painted, they work in their own two poses.
+  const matePoses = mate ? mateWorkPoses(mate.id, mateSkill) : undefined;
+  // Your breather while the station is idle, and the finished piece held up now and then.
+  const extra = heroExtraPoses(STATION_SKILL[station]);
+  const resting = !job && !!extra.rest;
   const HERO_LEFT: Record<string, string> = { cooking: "24%", alchemy: "20%", forge: "18%", scribe: "26%", tempering: "calc(50% - 40px)" };
 
   return (
@@ -850,7 +881,14 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
           <div className="pointer-events-none absolute z-[1]" style={{ left: `calc(${HERO_LEFT[station]} - 58px)`, bottom: 14 }}>
             <div className="hs-shadow" style={{ width: 52 }} />
             <div className="hs-idle" style={{ animationDelay: "-1.1s" }}>
-              <img src={mateFigure} alt={mate?.name ?? ""} decoding="async" className="object-contain object-bottom" style={{ height: 100, width: 80 }} />
+              {matePoses ? (
+                <div className="relative" style={{ height: 104, width: 104 * 0.8 }}>
+                  <img ref={mateRefA} src={matePoses[0]} alt={mate?.name ?? ""} decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom" />
+                  <img ref={mateRefB} src={matePoses[1]} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom opacity-0" />
+                </div>
+              ) : (
+                <img src={mateFigure} alt={mate?.name ?? ""} decoding="async" className="object-contain object-bottom" style={{ height: 100, width: 80 }} />
+              )}
             </div>
           </div>
         )}
@@ -862,8 +900,10 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
             <div className="hs-idle">
               {poseA ? (
                 <div className="relative" style={{ height: 124, width: 124 * 0.8 }}>
-                  <img ref={poseRefA} src={poseA} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom" />
+                  <img ref={poseRefA} src={poseA} alt="" decoding="async" className={cx("absolute inset-0 h-full w-full object-contain object-bottom transition-opacity duration-500", resting && "opacity-0")} />
                   {poseB && <img ref={poseRefB} src={poseB} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom opacity-0" />}
+                  {extra.rest && <img src={extra.rest} alt="" decoding="async" className={cx("absolute inset-0 h-full w-full object-contain object-bottom transition-opacity duration-500", !resting && "opacity-0")} />}
+                  {extra.yield && <img ref={poseRefYield} src={extra.yield} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom opacity-0" />}
                   {station === "tempering" && <div ref={(el) => void (temper.current.aura = el)} className="tm-aura absolute inset-0" />}
                 </div>
               ) : (

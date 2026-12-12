@@ -1,11 +1,11 @@
-# Gemini brief: the companions, in full (1181 pictures)
+# Gemini brief: the companions, in full (1283 pictures)
 
 Names only: you already hold every companion's portraits, bond scenes and earlier paintings, and Mo Xuanye's
 wardrobe, so no references are packed. Keep every face, hair, eye colour and build exactly as in your earlier
 pictures of them. Same hand-painted Chinese ink-and-watercolour (guofeng) style. No text, seals or frames.
 
 > Generated from the game data by `scripts/companion-art-brief.ts`; ids are exact. Pictures that already exist are left out.
-> Send it back in as many zips as you like, each with these exact paths. Order of priority: parts 1 to 6.
+> Send it back in as many zips as you like, each with these exact paths. Order of priority: parts 1 to 7.
 
 | Part | What | Pictures | Shape |
 |---|---|---|---|
@@ -14,7 +14,8 @@ pictures of them. Same hand-painted Chinese ink-and-watercolour (guofeng) style.
 | 3 | Outfits | 246 | 3:4, at least 900 × 1200 |
 | 4 | Boudoir portraits | 93 | 3:4, at least 900 × 1200 |
 | 5 | Nights | 93 | 4:5, 1080 × 1350 |
-| 6 | Relics and repaints | 22 | square 1024 |
+| 6 | Work poses | 102 | 4:5 cut-out, 1000 × 1250 |
+| 7 | Relics and repaints | 22 | square 1024 |
 
 All the women and men are adults. The intimate parts (4 and 5) are sensual and romantic, never explicit: bare
 shoulders, slipping silk, steam, an embrace, a kiss about to happen; no nudity and nothing graphic.
@@ -1110,7 +1111,91 @@ talks (faces upper middle). He is seen from behind or in profile, her face leads
 | Saintess Xing Lan | `xinglan` | woman | all |
 | Matriarch Chi Yue | `chiyue` | woman | all |
 
-## 6. Relics and repaints (22)
+## 6. Work poses (102)
+Cut-out figures for the gathering and crafting scenes, exactly like your earlier ones in `figures/gather/` (Mo Xuanye at
+work) and `figures/companions/`: one full figure, side view facing right (the work is on the right), on a
+**1000 × 1250 transparent canvas, feet on the line 60 px above the bottom**, same scale as before. No ground, no
+shadow, no text. Shown about 110 px tall, so a clear silhouette. The tools are in the figure's hands; the game
+draws the rock, tree, cauldron and effects itself. Fishing poses: the rod in the same place as in his
+`fishing_cast` / `fishing_reel` (the game draws the line from its tip).
+
+### Mo Xuanye: two more stances per craft (20)
+Same jade novice robes as his work poses. `_rest` shows now and then and while a station stands idle; `_yield`
+when an action brings something in.
+
+| File | Craft | The pose |
+|---|---|---|
+| `figures/gather/mining_rest.webp` | Mining | leaning on his pickaxe, wiping his brow with a sleeve |
+| `figures/gather/mining_yield.webp` | Mining | holding up a fresh chunk of ore to the light, turning it |
+| `figures/gather/logging_rest.webp` | Woodcutting | axe resting on his shoulder, catching his breath |
+| `figures/gather/logging_yield.webp` | Woodcutting | lifting a cut log onto his shoulder, satisfied |
+| `figures/gather/foraging_rest.webp` | Herb Foraging | crouched, sniffing a herb sprig, basket at his side |
+| `figures/gather/foraging_yield.webp` | Herb Foraging | standing, holding up a bundle of herbs, basket on his arm |
+| `figures/gather/fishing_rest.webp` | Spirit Fishing | seated on the bank, rod propped beside him, a gourd of tea |
+| `figures/gather/fishing_yield.webp` | Spirit Fishing | holding up a fresh catch by the gills, rod in the other hand |
+| `figures/gather/hunting_rest.webp` | Beast Trapping | kneeling in cover, a coil of snare cord in his lap, watching |
+| `figures/gather/hunting_yield.webp` | Beast Trapping | carrying a trapped catch over his shoulder, snare cord in hand |
+| `figures/gather/cooking_rest.webp` | Cooking | tasting from a ladle, eyes closed, judging the broth |
+| `figures/gather/cooking_yield.webp` | Cooking | presenting a finished steaming dish in both hands |
+| `figures/gather/alchemy_rest.webp` | Alchemy | seated cross-legged, eyes closed, a hand over the cauldron's warmth |
+| `figures/gather/alchemy_yield.webp` | Alchemy | holding a fresh glowing pill between two fingers, studying it |
+| `figures/gather/forging_rest.webp` | Forging | wiping his hands on a cloth, hammer set on the anvil |
+| `figures/gather/forging_yield.webp` | Forging | raising a finished blade, sighting along its edge |
+| `figures/gather/scribing_rest.webp` | Scribing | brush held aside, reading over the talisman sheet |
+| `figures/gather/scribing_yield.webp` | Scribing | holding up a finished talisman, its script faintly glowing |
+| `figures/gather/tempering_rest.webp` | Body Tempering | standing still, breathing out a long plume of qi, eyes closed |
+| `figures/gather/tempering_yield.webp` | Body Tempering | flexing a fist, a sheen of hardened qi over his forearm |
+
+### Each companion at their own craft (82)
+Each companion works one craft beside him; until now they stood there in their fighting stance. Two poses each,
+in their usual outfit (sleeves tied back, an apron or smock if it suits them), in character: a demoness forges
+with swagger, a healer forages with care. `_1` is the wind-up, `_2` the action; the game swaps them in rhythm.
+
+| Companion | id | Craft | The two poses |
+|---|---|---|---|
+| Lin Yue | `linyue` | Herb Foraging | `figures/work/linyue_1.webp`: reaching for a herb · `figures/work/linyue_2.webp`: gathering it into a basket |
+| Ye Wan'er | `waner` | Alchemy | `figures/work/waner_1.webp`: feeding qi into a cauldron, palm out · `figures/work/waner_2.webp`: tending the fire, adding an ingredient |
+| Su Qingxue | `qingxue` | Forging | `figures/work/qingxue_1.webp`: hammer raised over the anvil · `figures/work/qingxue_2.webp`: hammer striking, sparks |
+| Shen Lian | `shenlian` | Alchemy | `figures/work/shenlian_1.webp`: feeding qi into a cauldron, palm out · `figures/work/shenlian_2.webp`: tending the fire, adding an ingredient |
+| Bai Ruoxi | `ruoxi` | Spirit Fishing | `figures/work/ruoxi_1.webp`: casting the line · `figures/work/ruoxi_2.webp`: reeling in, rod bent |
+| Gu Qingcheng | `qingcheng` | Scribing | `figures/work/qingcheng_1.webp`: dipping the brush · `figures/work/qingcheng_2.webp`: writing a talisman stroke |
+| Su Tang | `sutang` | Cooking | `figures/work/sutang_1.webp`: stirring the wok · `figures/work/sutang_2.webp`: tossing the wok, ingredients in the air |
+| Lu Chen | `luchen` | Woodcutting | `figures/work/luchen_1.webp`: axe drawn back · `figures/work/luchen_2.webp`: axe biting into a trunk |
+| Han Feng | `hanfeng` | Mining | `figures/work/hanfeng_1.webp`: pick raised overhead · `figures/work/hanfeng_2.webp`: pick striking the rock |
+| Fairy Yun Xi | `yunxi` | Farming | `figures/work/yunxi_1.webp`: watering a herb bed · `figures/work/yunxi_2.webp`: kneeling, tending the sprouts |
+| Ming Yue | `mingyue` | Woodcutting | `figures/work/mingyue_1.webp`: axe drawn back · `figures/work/mingyue_2.webp`: axe biting into a trunk |
+| Hua Qian | `huaqian` | Beast Trapping | `figures/work/huaqian_1.webp`: setting a snare, crouched · `figures/work/huaqian_2.webp`: waiting in cover, alert |
+| Xie Wuyou | `xiewuyou` | Scribing | `figures/work/xiewuyou_1.webp`: dipping the brush · `figures/work/xiewuyou_2.webp`: writing a talisman stroke |
+| Demoness Chi Lian | `chilian` | Herb Foraging | `figures/work/chilian_1.webp`: reaching for a herb · `figures/work/chilian_2.webp`: gathering it into a basket |
+| Zhao Linyu | `zhaolinyu` | Mining | `figures/work/zhaolinyu_1.webp`: pick raised overhead · `figures/work/zhaolinyu_2.webp`: pick striking the rock |
+| Liu Qing | `liuqing` | Spirit Fishing | `figures/work/liuqing_1.webp`: casting the line · `figures/work/liuqing_2.webp`: reeling in, rod bent |
+| Bai Zhan | `baizhan` | Beast Trapping | `figures/work/baizhan_1.webp`: setting a snare, crouched · `figures/work/baizhan_2.webp`: waiting in cover, alert |
+| Princess Feng Zhi | `fengzhi` | Cooking | `figures/work/fengzhi_1.webp`: stirring the wok · `figures/work/fengzhi_2.webp`: tossing the wok, ingredients in the air |
+| Yao Ling | `yaoling` | Farming | `figures/work/yaoling_1.webp`: watering a herb bed · `figures/work/yaoling_2.webp`: kneeling, tending the sprouts |
+| Xiu Yin | `xiuyin` | Woodcutting | `figures/work/xiuyin_1.webp`: axe drawn back · `figures/work/xiuyin_2.webp`: axe biting into a trunk |
+| Gu Wen | `guwen` | Alchemy | `figures/work/guwen_1.webp`: feeding qi into a cauldron, palm out · `figures/work/guwen_2.webp`: tending the fire, adding an ingredient |
+| Matron Xuan Ji | `xuanji` | Farming | `figures/work/xuanji_1.webp`: watering a herb bed · `figures/work/xuanji_2.webp`: kneeling, tending the sprouts |
+| Qin Shuang | `qinshuang` | Mining | `figures/work/qinshuang_1.webp`: pick raised overhead · `figures/work/qinshuang_2.webp`: pick striking the rock |
+| Ying Xue | `yingxue` | Beast Trapping | `figures/work/yingxue_1.webp`: setting a snare, crouched · `figures/work/yingxue_2.webp`: waiting in cover, alert |
+| Yan Feiyan | `yanfeiyan` | Woodcutting | `figures/work/yanfeiyan_1.webp`: axe drawn back · `figures/work/yanfeiyan_2.webp`: axe biting into a trunk |
+| Queen Leng Shuang | `lengshuang` | Spirit Fishing | `figures/work/lengshuang_1.webp`: casting the line · `figures/work/lengshuang_2.webp`: reeling in, rod bent |
+| Dugu Xue | `duguxue` | Forging | `figures/work/duguxue_1.webp`: hammer raised over the anvil · `figures/work/duguxue_2.webp`: hammer striking, sparks |
+| Yan Ming | `yanming` | Forging | `figures/work/yanming_1.webp`: hammer raised over the anvil · `figures/work/yanming_2.webp`: hammer striking, sparks |
+| Tie Shan | `tieshan` | Mining | `figures/work/tieshan_1.webp`: pick raised overhead · `figures/work/tieshan_2.webp`: pick striking the rock |
+| War-Queen Feng Ling | `fengling` | Cooking | `figures/work/fengling_1.webp`: stirring the wok · `figures/work/fengling_2.webp`: tossing the wok, ingredients in the air |
+| Mei Ying | `meiying` | Herb Foraging | `figures/work/meiying_1.webp`: reaching for a herb · `figures/work/meiying_2.webp`: gathering it into a basket |
+| Shu Yao | `shuyao` | Spirit Fishing | `figures/work/shuyao_1.webp`: casting the line · `figures/work/shuyao_2.webp`: reeling in, rod bent |
+| Yan Luo | `yanluo` | Beast Trapping | `figures/work/yanluo_1.webp`: setting a snare, crouched · `figures/work/yanluo_2.webp`: waiting in cover, alert |
+| Empress Ye Mo | `yemo` | Scribing | `figures/work/yemo_1.webp`: dipping the brush · `figures/work/yemo_2.webp`: writing a talisman stroke |
+| Shen Yi | `shenyi` | Spirit Fishing | `figures/work/shenyi_1.webp`: casting the line · `figures/work/shenyi_2.webp`: reeling in, rod bent |
+| Qing Mo | `qingmo` | Scribing | `figures/work/qingmo_1.webp`: dipping the brush · `figures/work/qingmo_2.webp`: writing a talisman stroke |
+| Ling Xiao | `lingxiao` | Forging | `figures/work/lingxiao_1.webp`: hammer raised over the anvil · `figures/work/lingxiao_2.webp`: hammer striking, sparks |
+| Mo Qing | `moqing` | Alchemy | `figures/work/moqing_1.webp`: feeding qi into a cauldron, palm out · `figures/work/moqing_2.webp`: tending the fire, adding an ingredient |
+| Empress Hua Qing | `huaqing` | Farming | `figures/work/huaqing_1.webp`: watering a herb bed · `figures/work/huaqing_2.webp`: kneeling, tending the sprouts |
+| Saintess Xing Lan | `xinglan` | Herb Foraging | `figures/work/xinglan_1.webp`: reaching for a herb · `figures/work/xinglan_2.webp`: gathering it into a basket |
+| Matriarch Chi Yue | `chiyue` | Cooking | `figures/work/chiyue_1.webp`: stirring the wok · `figures/work/chiyue_2.webp`: tossing the wok, ingredients in the air |
+
+## 7. Relics and repaints (22)
 Square 1024 × 1024, the single object on a fully transparent background, centred, about 75%; any glow inside the
 object only (no halo, no cream paper, no holes in pale parts). Relics are legendary gear icons that must read at 64 px.
 Repaints: your existing picture at the same path, same object, with only the fault fixed.
@@ -1144,5 +1229,6 @@ Repaints: your existing picture at the same path, same object, with only the fau
 | `techniques/taiyi_harmony.webp` | Taiyi Dual-Harmony Method (Wood): two entwined living branches forming a circle, a cultivation technique of bonds | Painted on a square cream sheet with grey splotches in the corners; paint the wreath alone on transparency |
 
 ## What to send back
-Zips with exactly these paths: `tale/…`, `talks/…`, `looks/…`, `boudoir/…`, `nights/…`, `gear/recipe/…`,
+Zips with exactly these paths: `tale/…`, `talks/…`, `looks/…`, `boudoir/…`, `nights/…`, `figures/gather/…`,
+`figures/work/…`, `gear/recipe/…`,
 `trophies/…`, `treasures/…`, `techniques/…`. Whole companions per zip where you can.

@@ -20,14 +20,15 @@ export function invaderLine(realmId: string, kind: "taunt" | "surge" | "fall"): 
 /** "Lin Feng: “…”" for the battle log. */
 const logLine = (target: RealmTarget, text: string) => `${target.enemyName}: “${text}”`;
 
-/** The average tier of what you wear, over all twelve places (an empty one, or one you cannot wear yet, counts 0). */
+/** The average tier of what you wear, over the pieces you wear and can wear (an empty place doesn't pull it down);
+ *  fewer than four such pieces is no kit at all (0), so one fine ring can't stand in for armour. */
 export function wornGearAvgTier(state: GameState): number {
-  const tiers = HERO_POSITIONS.map((pos) => {
+  const tiers = HERO_POSITIONS.flatMap((pos) => {
     const uid = state.protagonistGear?.[pos];
     const g = uid ? state.inventoryGear.find((x) => x.uid === uid) : undefined;
-    return g && canWear(state, g) ? g.tier ?? 0 : 0;
+    return g && canWear(state, g) ? [g.tier ?? 0] : [];
   });
-  return tiers.reduce((a, b) => a + b, 0) / HERO_POSITIONS.length;
+  return tiers.length < 4 ? 0 : tiers.reduce((a, b) => a + b, 0) / tiers.length;
 }
 
 /** A realm duel's opening: his taunt over the stage and in the log. */

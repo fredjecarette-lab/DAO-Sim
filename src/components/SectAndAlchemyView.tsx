@@ -60,6 +60,7 @@ import { BountyBoard, type BountyActions } from "./sect/BountyBoard";
 import { getBuildingStageArt } from "../data/buildingIllustrations";
 import { artFor } from "../data/artRegistry";
 import { mateWorkPoses } from "../data/workPoses";
+import { workmate } from "../game/workTogether";
 import {
   Button,
   ChoicePicker,
@@ -729,6 +730,8 @@ const BuildingScreen: React.FC<
   const recruited = companions.filter((c) => c.recruited && !c.staysInDomain);
   const masterSlot = game.buildingMasters?.[buildingId] ?? null;
   const masterComp = masterSlot ? companions.find((c) => c.id === masterSlot.companionId && c.recruited) ?? null : null;
+  // The companion working the Herb Terrace beside you (game/workTogether.ts).
+  const gardenMate = workmate(game, "farming");
   const masterFit = masterComp && masterSlot ? getCompanionHallFit(masterComp, buildingId, masterSlot.mode, Math.max(1, game.buildings[buildingId] ?? 0)) : null;
 
   const craftHall = CRAFT_HALL[buildingId];
@@ -786,7 +789,9 @@ const BuildingScreen: React.FC<
             onHarvestAll={onHarvestAll}
             onBuySeed={onBuySeed}
             heroPortrait={lifeView?.heroPortrait}
-            tenderFigure={[masterComp?.id, game.stewards.garden].map((id) => id && (mateWorkPoses(id, "farming")?.[1] ?? artFor("figures/companions", id, "mid"))).find(Boolean) || artFor("figures/gather", "farming_tend") || artFor("figures/hero", "walk")}
+            // Only you and the companion working beside you walk the beds (the Hall Master and the steward show in their panels).
+            tenderFigure={artFor("figures/gather", "farming_tend") || artFor("figures/hero", "walk")}
+            mateFigure={gardenMate ? mateWorkPoses(gardenMate.id, "farming")?.[0] ?? artFor("figures/companions", gardenMate.id, "mid") : undefined}
           />
             {tab !== "seeds" && onSetGardenMandate && <GardenMandatePanel game={game} onSetMandate={onSetGardenMandate} />}
             {tab !== "seeds" && <GardenKeeperPanel game={game} onAssignSteward={onAssignSteward} />}

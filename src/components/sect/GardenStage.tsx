@@ -33,8 +33,10 @@ export interface GardenStageProps {
   terraceLevel: number;
   growTimeMult: number;
   heroPortrait?: string;
-  /** A painted cut-out of whoever tends the beds (the Garden Steward, or you); wins over the portrait. */
+  /** Your painted cut-out tending the beds; wins over the portrait. */
   figure?: string;
+  /** The companion working the beds beside you (their farming pose once painted, else their figure), a step behind. */
+  mateFigure?: string;
   /** Your save, for the spirit pet that follows you along the path (when you own the farming one). */
   game?: GameState;
   className?: string;
@@ -81,7 +83,7 @@ const CAN = (
   </svg>
 );
 
-export const GardenStage: React.FC<GardenStageProps> = ({ plots, herbs, terraceLevel, growTimeMult, heroPortrait, figure, game, className }) => {
+export const GardenStage: React.FC<GardenStageProps> = ({ plots, herbs, terraceLevel, growTimeMult, heroPortrait, figure, mateFigure, game, className }) => {
   const now = Date.now();
   const world = useRef<HTMLDivElement>(null);
   const fx = useRef<HTMLDivElement>(null);
@@ -239,6 +241,15 @@ export const GardenStage: React.FC<GardenStageProps> = ({ plots, herbs, terraceL
             </div>
           </div>
         </div>
+        {/* The companion beside you, a step behind on the path */}
+        {mateFigure && (
+          <div className="gd-walker absolute z-[1]" style={{ left: `calc(${heroX} - 58px)`, bottom: 22, transitionDelay: "0.2s" }}>
+            <div className="hs-shadow" style={{ width: 46 }} />
+            <div className="relative" style={{ width: 76, height: 96 }}>
+              <img src={mateFigure} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom" />
+            </div>
+          </div>
+        )}
         {/* Your spirit pet, hopping along a step behind you */}
         {game && (
           <SpiritPetFigure

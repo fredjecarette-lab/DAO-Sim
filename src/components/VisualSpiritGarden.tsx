@@ -30,6 +30,8 @@ interface VisualSpiritGardenProps {
   heroPortrait?: string;
   /** The painted cut-out of whoever tends the beds (Garden Steward, or you). */
   tenderFigure?: string;
+  /** The companion working the beds beside you (game/workTogether.ts). */
+  mateFigure?: string;
   /** Your save (the farming spirit pet in the scene). */
   game?: GameState;
 }
@@ -350,6 +352,7 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
   onBuySeed,
   heroPortrait,
   tenderFigure,
+  mateFigure,
   game,
 }) => {
   const [now, setNow] = useState(() => Date.now());
@@ -424,7 +427,7 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
   return (
     <Panel animate>
       <ScrollHeader title="Herb terraces" meta={`Lv.${herbTerraceLevel} · ${Math.round(100 / growTimeMult)}% speed`} />
-      <GardenStage className="mb-2.5" plots={plots} herbs={herbs} terraceLevel={herbTerraceLevel} growTimeMult={growTimeMult} heroPortrait={heroPortrait} figure={tenderFigure} game={game} />
+      <GardenStage className="mb-2.5" plots={plots} herbs={herbs} terraceLevel={herbTerraceLevel} growTimeMult={growTimeMult} heroPortrait={heroPortrait} figure={tenderFigure} mateFigure={mateFigure} game={game} />
 
       {/* Main actions: tend, harvest and plant the empty plots */}
       <div className="grid grid-cols-3 gap-2">

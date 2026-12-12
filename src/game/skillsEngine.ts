@@ -45,7 +45,7 @@ import {
   stationLevelMult,
 } from "../data/timedActions";
 import { SKILL_TUNING as T } from "../data/skills/tuning";
-import { levelForXp, outgrownDropMult, outgrownXpMult } from "../data/skills/xp";
+import { earlyXpMult, levelForXp, outgrownDropMult, outgrownXpMult } from "../data/skills/xp";
 import { FAIL_RULES, failChance, sureLevel } from "../data/skills/failure";
 import { gazetteerRareMult } from "./gazetteerPerks";
 import { OUTFIT_BY_SKILL, OUTFIT_CHANCE_PER_SECOND, OUTFIT_PIECES, outfitArtId, outfitOwned } from "../data/skills/outfits";
@@ -132,7 +132,7 @@ export function totalSkillLevel(state: GameState): number {
 export function skillXpMult(state: GameState, skill: IdleSkillId, b?: LifeBonuses): number {
   const bonuses = b ?? collectLifeBonuses(state);
   const rates = calculateEconomyRates(state);
-  return rates.skillBonuses.skillXpMult * (1 + skillOwnXpBonus(state, skill, bonuses));
+  return rates.skillBonuses.skillXpMult * (1 + skillOwnXpBonus(state, skill, bonuses)) * earlyXpMult(skill, skillLevel(state, skill));
 }
 
 // -----------------------------------------------------------------------------
@@ -360,7 +360,7 @@ export function performGatherActions(
   }
 
   if (opts.player) {
-    const xpMult = rates.skillBonuses.skillXpMult * (1 + skillOwnXpBonus(state, node.skill, b));
+    const xpMult = rates.skillBonuses.skillXpMult * (1 + skillOwnXpBonus(state, node.skill, b)) * earlyXpMult(node.skill, skillLevel(state, node.skill));
     gains.xp = Math.round(node.xp * count * xpMult * outgrownXpMult(skillLevel(state, node.skill), node.reqLevel));
     const masteryXp = (node.durationMs / 1000) * T.masteryXpPerSec * count;
     next = {

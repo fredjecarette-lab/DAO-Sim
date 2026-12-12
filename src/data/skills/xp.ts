@@ -107,6 +107,16 @@ export function migrateLegacyXp(xp: number): number {
 
 /** XP share for work `req` levels deep at skill level `level`: full within T.outgrownGrace levels, then a
  *  twentieth less a level, to a quarter. */
+/** The crafts and gathering skills whose opening levels teach slower (SKILL_TUNING.earlyXpStart). */
+const EARLY_SLOW = new Set(["mining", "logging", "foraging", "fishing", "hunting", "farming", "alchemy", "forging", "scribing", "cooking"]);
+
+/** XP share earned at `level` in `skill`: below SKILL_TUNING.earlyXpUntil the crafts teach a little slower. */
+export function earlyXpMult(skill: string, level: number): number {
+  if (!EARLY_SLOW.has(skill) || level >= T.earlyXpUntil) return 1;
+  const t = Math.max(0, level - 1) / Math.max(1, T.earlyXpUntil - 1);
+  return T.earlyXpStart + (1 - T.earlyXpStart) * Math.pow(t, T.earlyXpEase);
+}
+
 export function outgrownXpMult(level: number, req: number): number {
   const over = level - Math.max(1, req) - T.outgrownGrace;
   return over <= 0 ? 1 : Math.max(T.outgrownFloor, 1 - over * T.outgrownStep);

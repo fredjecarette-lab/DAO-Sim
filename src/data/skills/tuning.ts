@@ -16,6 +16,14 @@ export const SKILL_TUNING = {
   xpGrowth: 1.035,
   maxLevel: 99,
 
+  /** The opening levels of the crafts and gathering skills teach slower (owner, Dec 2026: "I don't want to put some in
+   *  and the next day be level 30"): XP earned at Lv.1 is × earlyXpStart, easing up to full XP at earlyXpUntil.
+   *  Applied to what you earn (not the table), so levels already reached stay; later levels are untouched. */
+  earlyXpStart: 0.35,
+  earlyXpUntil: 45,
+  /** How long the slowdown holds before easing off (2: stays near earlyXpStart, then lifts towards earlyXpUntil). */
+  earlyXpEase: 2,
+
   // --- Offline -------------------------------------------------------------
   /** Max hours of offline progress (gathering, meditation, overseers…). */
   offlineCapHours: 12,

@@ -215,8 +215,19 @@ export function fuseGear(state: GameState, uids: string[]): GameState {
   return { ...r.state, log: logLine(state, `Fused three ${r.piece.baseName ?? r.piece.name} into one of ${r.to} quality!`) };
 }
 
+/** What a fuse would make (nothing changes): the raised piece, or null. */
+export function fuseOutcome(state: GameState, uids: string[]): GearInstance | null {
+  return fuseOnce(state, uids)?.piece ?? null;
+}
+
 /** Fuse every group once over (pieces made now wait for the next call). One log line. */
 export function fuseAll(state: GameState): GameState {
+  return fuseAllWithPieces(state).state;
+}
+
+/** Fuse all, and the pieces it made (for the celebration). */
+export function fuseAllWithPieces(state: GameState): { state: GameState; pieces: GearInstance[] } {
+  const pieces: GearInstance[] = [];
   let next = state;
   let used = 0;
   const made: Partial<Record<GearRarity, number>> = {};
@@ -226,13 +237,14 @@ export function fuseAll(state: GameState): GameState {
       const r = fuseOnce(next, grp.uids.slice(i, i + SMELT_TUNING.fuseCount));
       if (!r) continue;
       next = r.state;
+      pieces.push(r.piece);
       used += SMELT_TUNING.fuseCount;
       made[r.to] = (made[r.to] ?? 0) + 1;
     }
   }
-  if (used === 0) return state;
+  if (used === 0) return { state, pieces };
   const list = RARITY_STEPS.filter((k) => made[k]).map((k) => `${made[k]} ${k}`);
-  return { ...next, log: logLine(state, `Fused ${used} pieces into ${used / SMELT_TUNING.fuseCount}: ${list.join(", ")}.`) };
+  return { state: { ...next, log: logLine(state, `Fused ${used} pieces into ${used / SMELT_TUNING.fuseCount}: ${list.join(", ")}.`) }, pieces };
 }
 
 /** Keep (lock) a piece, or let it go again. */

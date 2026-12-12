@@ -9,7 +9,8 @@ import { getMartial } from "../game/martialEngine";
 import { claimBounty, refillBounties, swapBounty } from "../game/bounties";
 import type { EquipPos } from "../types/game";
 import { FORGE_RECIPES, GATHERING_NODES, SCROLL_RECIPES, getIdleSkillLevel, isCompanionFavoredGear } from "../data/craftingData";
-import { fuseAll, fuseGear, smeltGear, toggleGearLock } from "../game/gearSmelt";
+import { fuseAllWithPieces, fuseGear, fuseOutcome, smeltGear, toggleGearLock } from "../game/gearSmelt";
+import { emitFuseCelebration } from "../components/skills/craftLoot";
 import { CropKey, EquipSlot, PillKey, ResourceKey, ScrollKey, SectStyleId, StewardStationId } from "../types/game";
 import { sound } from "../utils/sound";
 import { GARDEN_TUNING, emptyPlot, getSoilUpgrade, harvestPlot } from "../data/garden";
@@ -592,13 +593,18 @@ export function useSectActions(
       sound.harvest();
       setGame((prev) => smeltGear(prev, uids));
     },
+    // A fuse that makes an Earth-grade piece or better gets the forge's grade moment (craftLoot.ts).
     fuse: (uids) => {
       sound.meditate();
+      const made = fuseOutcome(game, uids);
       setGame((prev) => fuseGear(prev, uids));
+      if (made) emitFuseCelebration([made]);
     },
     fuseAll: () => {
       sound.meditate();
-      setGame((prev) => fuseAll(prev));
+      const { pieces } = fuseAllWithPieces(game);
+      setGame((prev) => fuseAllWithPieces(prev).state);
+      emitFuseCelebration(pieces);
     },
     toggleLock: (uid) => setGame((prev) => toggleGearLock(prev, uid)),
   };

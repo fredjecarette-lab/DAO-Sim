@@ -117,7 +117,7 @@ import { BUILDINGS } from "../src/data/gameData";
 import { bondGate, bondGateText, flagClosed, getCompanionMilestones, nextAuthoredTalk, openOptions } from "../src/data/guidedDialogue";
 import { namedCompanions } from "../src/data/companions/costars";
 import { reforgeCost, rerollGear, upgradeGear } from "../src/game/reforge";
-import { SMELT_TUNING, canSmelt, fuseAll, fuseGear, fuseGroups, fusePickFor, smeltGear, smeltYield, spareGear, toggleGearLock } from "../src/game/gearSmelt";
+import { SMELT_TUNING, canSmelt, fuseAll, fuseAllWithPieces, fuseGear, fuseGroups, fuseOutcome, fusePickFor, smeltGear, smeltYield, spareGear, toggleGearLock } from "../src/game/gearSmelt";
 import {
   PATRONAGE_RULES,
   answerTrouble,
@@ -1436,6 +1436,13 @@ test("re-forging raises rarity step by step, costs what it says, and re-rolls bo
     assert.equal(groups[0].rarity, "Common");
     const after = fuseAll(s);
     assert.match(after.log[0], /Fused 3 pieces into 1: 1 Spirit/);
+    // The pieces it made (for the grade moment) match the state, and a preview of one fuse changes nothing.
+    const withPieces = fuseAllWithPieces(s);
+    assert.deepEqual(withPieces.pieces.map((g) => g.rarity), ["Spirit"]);
+    assert.equal(withPieces.state.inventoryGear.length, after.inventoryGear.length);
+    const three = x.slice(0, 3).map((g) => g.uid);
+    assert.equal(fuseOutcome(s, three)?.rarity, "Spirit");
+    assert.equal(fuseOutcome(s, three.slice(0, 2)), null);
     assert.equal(after.inventoryGear.length, s.inventoryGear.length - 2);
     const next = fuseGroups(after);
     assert.equal(next.length, 1, "the new Spirit piece makes three free Spirit pieces, for the next call");

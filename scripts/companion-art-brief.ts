@@ -5,7 +5,9 @@
 //   3. outfits         looks/<id>_<outfit>         3:4    (data/companionWardrobe.ts LOOK_OUTFITS)
 //   4. boudoir         boudoir/<id>_<theme>        3:4    women, after her first night
 //   5. nights          nights/<id>_<theme>         4:5    women, when a talk draws the curtain
-//   6. relics and repaints (RELICS_BRIEF.md, REDO_BRIEF.md tables)
+//   6. work poses       figures/work/<id>_1/_2 (a companion at their own craft), figures/gather/<skill>_rest/_yield
+//                       (the Sovereign's extra stances); 4:5 cut-outs (data/workPoses.ts)
+//   7. relics and repaints (RELICS_BRIEF.md, REDO_BRIEF.md tables)
 // Writes docs/gemini-content/COMPANION_ART_BRIEF.md; lists only what's still missing.
 //   npx tsx scripts/companion-art-brief.ts
 import fs from "node:fs";
@@ -16,6 +18,9 @@ import { COMPANION_TALKS, loadCompanionTalks } from "../src/data/companions";
 import { MAIDEN_QUESTLINES } from "../src/data/skillsAndQuests";
 import { BOUDOIR_THEMES, LOOK_OUTFITS, NIGHT_THEMES } from "../src/data/companionWardrobe";
 import { KEY_TALKS, existingArt } from "./art-catalogue";
+import { HERO_EXTRA_POSES, HERO_SCENE_SKILLS, MATE_POSE_NOTES, heroRestId, heroYieldId } from "../src/data/workPoses";
+import { WORK_TOGETHER } from "../src/data/companions/workTogether";
+import { SKILL_DEFS } from "../src/data/skills/skillDefs";
 
 await loadCompanionTalks();
 
@@ -71,7 +76,23 @@ const boudoir = needs("boudoir", women, BOUDOIR_THEMES);
 const nights = needs("nights", women, NIGHT_THEMES);
 const count = (r: ReturnType<typeof needs>) => r.reduce((n, x) => n + x.ids.length, 0);
 
-// 6. Relics and repaints: their own briefs' tables, if anything there is still missing.
+// 6. Work poses: the Sovereign's extra stances, and each companion's pair at their own craft.
+const heroPoseRows = HERO_SCENE_SKILLS.flatMap((k) =>
+  ([["rest", heroRestId(k), HERO_EXTRA_POSES[k].rest], ["yield", heroYieldId(k), HERO_EXTRA_POSES[k].yield]] as const)
+    .filter(([, id]) => missing("figures/gather", id))
+    .map(([, id, what]) => `| \`figures/gather/${id}.webp\` | ${SKILL_DEFS[k as keyof typeof SKILL_DEFS]?.name ?? k} | ${what} |`),
+);
+const mateRows = roster.flatMap((c) => {
+  const craft = WORK_TOGETHER[c.id]?.craft;
+  if (!craft) return [];
+  const [a, b] = MATE_POSE_NOTES[craft] ?? ["at work", "at work"];
+  const ids = [1, 2].filter((n) => missing("figures/work", `${c.id}_${n}`));
+  if (!ids.length) return [];
+  return [`| ${c.name} | \`${c.id}\` | ${SKILL_DEFS[craft]?.name ?? craft} | \`figures/work/${c.id}_1.webp\`: ${a} · \`figures/work/${c.id}_2.webp\`: ${b} |`];
+});
+const mateCount = roster.reduce((n, c) => n + (WORK_TOGETHER[c.id] ? [1, 2].filter((k) => missing("figures/work", `${c.id}_${k}`)).length : 0), 0);
+
+// 7. Relics and repaints: their own briefs' tables, if anything there is still missing.
 const tableOf = (file: string, cat: (row: string) => [string, string] | null) => {
   const f = path.join(DOCS, file);
   if (!fs.existsSync(f)) return { head: [] as string[], rows: [] as string[] };
@@ -91,7 +112,7 @@ const slotOf = (l: string): [string, string] | null => {
 const relics = tableOf("RELICS_BRIEF.md", slotOf);
 const redo = tableOf("REDO_BRIEF.md", () => null);
 
-const total = courtRows.length + talkCount + count(looks) + count(boudoir) + count(nights) + relics.rows.length + redo.rows.length;
+const total = courtRows.length + talkCount + count(looks) + count(boudoir) + count(nights) + heroPoseRows.length + mateCount + relics.rows.length + redo.rows.length;
 const themeRows = (slots: typeof LOOK_OUTFITS, withHim: boolean) =>
   slots.map((s) => `| \`${s.id}\` | ${s.name} | ${s.her} |${withHim ? ` ${s.him} |` : ""}`);
 
@@ -103,7 +124,7 @@ const md = [
   "pictures of them. Same hand-painted Chinese ink-and-watercolour (guofeng) style. No text, seals or frames.",
   "",
   "> Generated from the game data by `scripts/companion-art-brief.ts`; ids are exact. Pictures that already exist are left out.",
-  "> Send it back in as many zips as you like, each with these exact paths. Order of priority: parts 1 to 6.",
+  "> Send it back in as many zips as you like, each with these exact paths. Order of priority: parts 1 to 7.",
   "",
   "| Part | What | Pictures | Shape |",
   "|---|---|---|---|",
@@ -112,7 +133,8 @@ const md = [
   `| 3 | Outfits | ${count(looks)} | 3:4, at least 900 × 1200 |`,
   `| 4 | Boudoir portraits | ${count(boudoir)} | 3:4, at least 900 × 1200 |`,
   `| 5 | Nights | ${count(nights)} | 4:5, 1080 × 1350 |`,
-  `| 6 | Relics and repaints | ${relics.rows.length + redo.rows.length} | square 1024 |`,
+  `| 6 | Work poses | ${heroPoseRows.length + mateCount} | 4:5 cut-out, 1000 × 1250 |`,
+  `| 7 | Relics and repaints | ${relics.rows.length + redo.rows.length} | square 1024 |`,
   "",
   "All the women and men are adults. The intimate parts (4 and 5) are sensual and romantic, never explicit: bare",
   "shoulders, slipping silk, steam, an embrace, a kiss about to happen; no nudity and nothing graphic.",
@@ -169,7 +191,32 @@ const md = [
   "|---|---|---|---|",
   ...whoRows(nights, NIGHT_THEMES.length),
   "",
-  `## 6. Relics and repaints (${relics.rows.length + redo.rows.length})`,
+  `## 6. Work poses (${heroPoseRows.length + mateCount})`,
+  "Cut-out figures for the gathering and crafting scenes, exactly like your earlier ones in `figures/gather/` (Mo Xuanye at",
+  "work) and `figures/companions/`: one full figure, side view facing right (the work is on the right), on a",
+  "**1000 × 1250 transparent canvas, feet on the line 60 px above the bottom**, same scale as before. No ground, no",
+  "shadow, no text. Shown about 110 px tall, so a clear silhouette. The tools are in the figure's hands; the game",
+  "draws the rock, tree, cauldron and effects itself. Fishing poses: the rod in the same place as in his",
+  "`fishing_cast` / `fishing_reel` (the game draws the line from its tip).",
+  "",
+  `### Mo Xuanye: two more stances per craft (${heroPoseRows.length})`,
+  "Same jade novice robes as his work poses. `_rest` shows now and then and while a station stands idle; `_yield`",
+  "when an action brings something in.",
+  "",
+  "| File | Craft | The pose |",
+  "|---|---|---|",
+  ...heroPoseRows,
+  "",
+  `### Each companion at their own craft (${mateCount})`,
+  "Each companion works one craft beside him; until now they stood there in their fighting stance. Two poses each,",
+  "in their usual outfit (sleeves tied back, an apron or smock if it suits them), in character: a demoness forges",
+  "with swagger, a healer forages with care. `_1` is the wind-up, `_2` the action; the game swaps them in rhythm.",
+  "",
+  "| Companion | id | Craft | The two poses |",
+  "|---|---|---|---|",
+  ...mateRows,
+  "",
+  `## 7. Relics and repaints (${relics.rows.length + redo.rows.length})`,
   "Square 1024 × 1024, the single object on a fully transparent background, centred, about 75%; any glow inside the",
   "object only (no halo, no cream paper, no holes in pale parts). Relics are legendary gear icons that must read at 64 px.",
   "Repaints: your existing picture at the same path, same object, with only the fault fixed.",
@@ -177,7 +224,8 @@ const md = [
   ...(relics.rows.length ? [...relics.head, ...relics.rows, ""] : []),
   ...(redo.rows.length ? [...redo.head, ...redo.rows, ""] : []),
   "## What to send back",
-  "Zips with exactly these paths: `tale/…`, `talks/…`, `looks/…`, `boudoir/…`, `nights/…`, `gear/recipe/…`,",
+  "Zips with exactly these paths: `tale/…`, `talks/…`, `looks/…`, `boudoir/…`, `nights/…`, `figures/gather/…`,",
+  "`figures/work/…`, `gear/recipe/…`,",
   "`trophies/…`, `treasures/…`, `techniques/…`. Whole companions per zip where you can.",
   "",
 ].join("\n");

@@ -12,6 +12,7 @@ import { TROPHIES } from "../src/data/collection";
 import { GUARDIAN_CUBS } from "../src/data/martial/guardianMarks";
 import { DAO_KEYSTONES, DAO_SKILLS, MAIDEN_QUESTLINES } from "../src/data/skillsAndQuests";
 import { companionArtIds } from "../src/data/companionWardrobe";
+import { HERO_SCENE_SKILLS, heroRestId, heroYieldId } from "../src/data/workPoses";
 import { BRANCHES } from "../src/data/daoBranches";
 import { HANGOUTS } from "../src/game/livingTogether";
 import { TRIBULATIONS } from "../src/data/cultivation/tribulations";
@@ -118,7 +119,9 @@ export function buildCatalogue(): Record<string, string[]> {
     // figures on a transparent background, side view, all on one 4:5 canvas with the feet on one line.
     "figures/hero": FIGURE_HERO_POSES,
     "figures/companions": roster.map((c) => c.id),
-    "figures/gather": FIGURE_GATHER_POSES,
+    "figures/gather": [...FIGURE_GATHER_POSES, ...HERO_SCENE_SKILLS.flatMap((k) => [heroRestId(k), heroYieldId(k)])],
+    // A companion at their own craft (data/workPoses.ts): wind-up _1 and action _2, cut out like the Sovereign's.
+    "figures/work": roster.filter((c) => WORK_TOGETHER[c.id]).flatMap((c) => [`${c.id}_1`, `${c.id}_2`]),
     // Painted props for the gathering and crafting scenes (docs/gemini-content/PROPS_BRIEF.md): the rock you mine,
     // the tree you fell, the herb patch you pick (by the spot's main yield), the snare; and the craft stations.
     "props/gather": uniq([...GATHERING_NODES.filter((n) => n.skill === "mining" || n.skill === "logging" || n.skill === "foraging").map((n) => n.primaryDrop.key), "snare"]),

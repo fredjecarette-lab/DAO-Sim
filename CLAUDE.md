@@ -73,7 +73,9 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   (`talks/<id>_t01..t10`, `_life01..10`), outfits (`looks/<id>_<outfit>`, rotated with her everyday poses), boudoir
   portraits (`boudoir/<id>_<theme>`, with her lingerie after her first night) and nights (`nights/<id>_<theme>`, 4:5, fill
   the talk when it draws the curtain); slots in `src/data/companionWardrobe.ts`: `COMPANION_ART_BRIEF.md`, from
-  `npx tsx scripts/companion-art-brief.ts`. **Everything still missing in one zip**
+  `npx tsx scripts/companion-art-brief.ts`. The same brief lists the work poses (`src/data/workPoses.ts`): the
+  Sovereign's breather and yield stances per craft (`figures/gather/<skill>_rest`, `_yield`) and each companion's two
+  poses at their own craft (`figures/work/<id>_1`, `_2`; until painted they stand in their fighting figure). **Everything still missing in one zip**
   (each brief in its own numbered folder with references, plus a master FULL_BRIEF.md): `npx tsx scripts/full-brief.ts <out.zip>`.
 
 ## Writing (text-lint enforces most of it)

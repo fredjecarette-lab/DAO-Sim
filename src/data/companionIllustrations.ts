@@ -916,6 +916,26 @@ const painted = (category: string, id: string, slots: { id: string; name: string
     return url ? [{ url, label: s.name }] : [];
   });
 
+/**
+ * The character list's picture: one of the everyday looks the bond allows (her usual poses, never lingerie, and her
+ * other outfits once painted), a different one each day, each companion on their own day. Outfits come as their
+ * 1080 px copy (the list draws them small).
+ */
+export function rosterPortrait(c: Companion, day = Math.floor(Date.now() / 86_400_000)): string {
+  if (!c.recruited) return c.portraitUrl;
+  const ladder = COMPANION_ART_SETS[c.id] ?? [];
+  const lingerieIdx = hasLingeriePose(c) ? LINGERIE_POSE_INDEX : -1;
+  const cap = c.gender !== "female" ? Infinity : c.affection >= 55 && c.trust >= 45 ? Infinity : c.affection >= 35 && c.trust >= 25 ? 3 : 1;
+  const pool = [
+    ...ladder.filter((_, i) => i !== lingerieIdx && i <= cap),
+    ...LOOK_OUTFITS.flatMap((o) => artFor("looks", `${c.id}_${o.id}`, "mid") ?? []),
+  ];
+  if (pool.length === 0) return c.portraitUrl;
+  let h = 0;
+  for (const ch of c.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return pool[(day + h) % pool.length];
+}
+
 /** Her other outfits (looks/<id>_<outfit>), everyday looks rotated with her usual poses. */
 export const outfitLooks = (c: Pick<Companion, "id">): Plate[] => painted("looks", c.id, LOOK_OUTFITS);
 /** Her boudoir portraits (boudoir/<id>_<theme>), women; shown with her lingerie after her first night. */

@@ -1,6 +1,7 @@
 // A gathering skill: locations (idle action + live minigame), tools, overseer.
 
 import { workmate } from "../../game/workTogether";
+import { mateWorkPoses } from "../../data/workPoses";
 import { useSleek } from "../../utils/uiStyle";
 import { SmoothCollapse } from "../ui/SmoothCollapse";
 import { scrollToWork } from "../../utils/scrollToWork";
@@ -401,9 +402,9 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
             region={ZONES[regionIndexOf(activeNode)]?.id}
             worker={
               overseer && overseerFigure && overseerNode?.id === activeNode.id
-                ? { figure: overseerFigure, name: overseer.name, alone: false }
+                ? { figure: overseerFigure, name: overseer.name, alone: false, poses: mateWorkPoses(overseer.id, skill) }
                 : mate && mateFigure
-                  ? { figure: mateFigure, name: mate.name, alone: false }
+                  ? { figure: mateFigure, name: mate.name, alone: false, poses: mateWorkPoses(mate.id, skill) }
                   : undefined
             }
           />
@@ -450,7 +451,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
             elapsedMs={overseerSlot.progressMs}
             backdrop={artFor("zones", ZONES[regionIndexOf(overseerNode)]?.id ?? "", "mid")}
             region={ZONES[regionIndexOf(overseerNode)]?.id}
-            worker={{ figure: overseerFigure, name: overseer.name, alone: true }}
+            worker={{ figure: overseerFigure, name: overseer.name, alone: true, poses: mateWorkPoses(overseer.id, skill) }}
           />
           <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-gold">Overseer</div>
           <div className="truncate text-[15px] font-bold leading-tight text-ink">

@@ -60,8 +60,9 @@ export const MARTIAL_TUNING = {
   rankHits: [0, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 22, 36],
   /** Share of your health a fight costs at reference Power, by rank (food and lifesteal cover the rest). Raised in
    *  Nov 2026 (playtest: “normal enemies barely damage me, food is irrelevant”): past the first ranks a fight costs
-   *  more than the pause between fights gives back, so a long hunt needs dishes. */
-  rankDamage: [0, 0.06, 0.065, 0.07, 0.075, 0.08, 0.085, 0.09, 0.095, 0.18, 0.4],
+   *  more than the pause between fights gives back, so a long hunt needs dishes. Raised again in Dec 2026 (owner: “I
+   *  feel overpowered quickly and I want food to be important”): at your level a fight costs about twice the breather. */
+  rankDamage: [0, 0.11, 0.12, 0.13, 0.14, 0.15, 0.16, 0.17, 0.18, 0.27, 0.5],
   /** Creatures swing this often. */
   monsterAttackMs: 2800,
   /** Pause between two fights (looting, next creature). */
@@ -77,8 +78,8 @@ export const MARTIAL_TUNING = {
   /** A guardian kill drops a piece of its line this often (its legendary always on the first, then a fifth of these). */
   guardianGearChance: 1 / 8,
   guardianLegendaryShare: 0.2,
-  /** Health regained during that pause (share of max): the weakest creatures can be farmed without food. */
-  respawnRegen: 0.05,
+  /** Health regained during that pause (share of max): only creatures you have outgrown can be farmed without food. */
+  respawnRegen: 0.03,
 
   /** A hunting writ opens a ground before your realm reaches it (its guardian beaten): about twelve hours of stone
    *  income at the realm before it (scripts/economySim.ts), doubled for each further realm you are short. Cultivation

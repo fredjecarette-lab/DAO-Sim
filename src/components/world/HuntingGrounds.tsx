@@ -23,6 +23,7 @@ import { DISHES, getDish } from "../../data/skills/recipes";
 import {
   bestiaryTier,
   combatLevel,
+  combatXpSpread,
   combatGear,
   fightPreview,
   getMartial,
@@ -796,7 +797,7 @@ const MonsterSheet: React.FC<{
               <StatTile label="Fight" value={fmtSec(fp.fightMs)} />
               <StatTile label="Health lost" value={`${Math.round((fp.dmgPerFight / prof.maxHp) * 100)}%`} tone={fp.risk === "hard" || fp.risk === "deadly" ? "vermilion" : undefined} />
               <StatTile label="Kills / hour" value={n(fp.killsPerHour)} />
-              <StatTile label="XP / hour" value={n(fp.xpPerHour)} tone="jade" />
+              <StatTile label="XP / hour" value={n(fp.xpPerHour * combatXpSpread(game))} tone="jade" />
               <StatTile label="Danger" value={RISK[fp.risk].label} />
             </div>
           {(fp.xpFade < 1 || fp.xpPace < 0.9) && (

@@ -10,7 +10,7 @@ import { COMBAT, STANCE_SHARES, levelForTier, tierForLevel, typicalWeapon, VITAL
 import { ZONES } from "../data/martial/zones";
 import { REALMS, calculateEconomyRates } from "../data/gameData";
 import { DISHES, getDish } from "../data/skills/recipes";
-import { XP_TABLE, levelForXp } from "../data/skills/xp";
+import { XP_TABLE, earlyXpMult, levelForXp } from "../data/skills/xp";
 import { FORGE_RECIPES, RESOURCES, SECRET_GROVES, createGearInstance, getEffectiveGearStats, rollDropRarity } from "../data/craftingData";
 import { LEGENDARY_RECIPES, SET_BONUS, gearDropRecipe } from "../data/martial/gearLines";
 import { addSkillXp } from "./skillsEngine";
@@ -397,10 +397,21 @@ export function combatLevel(state: GameState): number {
 export function grantCombatXp(state: GameState, xp: number, now = Date.now()): GameState {
   const m = getMartial(state);
   const sh = STANCE_SHARES[m.stance ?? "balanced"];
-  let next = addSkillXp(state, m.style, Math.round(xp * sh.style), now);
-  next = addSkillXp(next, "might", Math.round(xp * sh.might), now);
-  next = addSkillXp(next, "ironbody", Math.round(xp * sh.ironbody), now);
-  return addSkillXp(next, "vitality", Math.round(xp * VITALITY_SHARE), now);
+  // The first levels of each art take their time, as the crafts' do (data/skills/xp.ts earlyXpMult).
+  const part = (skill: string, share: number) => Math.round(xp * share * earlyXpMult(skill, skillLv(state, skill)));
+  let next = addSkillXp(state, m.style, part(m.style, sh.style), now);
+  next = addSkillXp(next, "might", part("might", sh.might), now);
+  next = addSkillXp(next, "ironbody", part("ironbody", sh.ironbody), now);
+  return addSkillXp(next, "vitality", part("vitality", VITALITY_SHARE), now);
+}
+
+/** All the XP a fight's `xp` gives across your arts (stance shares × each art's early-level pace), as a multiple of
+ *  `xp`: what the hunt shows as gained. */
+export function combatXpSpread(state: GameState): number {
+  const m = getMartial(state);
+  const sh = STANCE_SHARES[m.stance ?? "balanced"];
+  const at = (skill: string) => earlyXpMult(skill, skillLv(state, skill));
+  return sh.style * at(m.style) + sh.might * at("might") + sh.ironbody * at("ironbody") + VITALITY_SHARE * at("vitality");
 }
 
 export function setCombatStance(state: GameState, stance: CombatStance): GameState {
@@ -882,8 +893,7 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
   const killXp = ms.xp * fp.xpPace * fp.xpFade * (1 + p.xpBonus + (p.zoneBonus[zi]?.xp ?? 0));
   report.xp = Math.round(killXp * report.kills);
   // What you see is all of it: the stance spreads a kill's XP over your style, Might, Iron Body and Vitality (×3 in all).
-  const sh = STANCE_SHARES[m0.stance ?? "balanced"];
-  const shownXp = (sh.style + sh.might + sh.ironbody + VITALITY_SHARE);
+  const shownXp = combatXpSpread(prev);
 
   // Write back.
   let state: GameState = {

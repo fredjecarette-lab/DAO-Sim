@@ -7,6 +7,7 @@ import type { GearRarity } from "../../types/game";
 import { RARITY_STYLE } from "../../data/craftingData";
 import { emitGradeCelebration, emitItemBurst } from "../RewardFlyOverlay";
 import { jobItemArt } from "./CraftStage";
+import { resolveItemArt } from "../ui";
 import { windowOpen } from "../../utils/windowNav";
 import { CRAFT_FAILED_EVENT, FAIL_RULES } from "../../data/skills/failure";
 
@@ -51,4 +52,23 @@ export function emitCraftLoot(job: TimedJob, qty: number, gear: { name: string; 
     return;
   }
   emitItemBurst([{ src, name, qty }], origin, { lift: onScreen ? 70 : 40, size: 30 });
+}
+
+/** Fused grades that earn the moment (owner, Dec 2026: “when merging and I get a blue or higher”): Earth and up. */
+const FUSE_CELEBRATED: GearRarity[] = ["Earth", "Heaven", "Immortal", "Legendary"];
+
+/** A fuse made these pieces: the best of them gets the forge's grade moment when it is Earth grade or better. */
+export function emitFuseCelebration(pieces: { name: string; rarity: GearRarity; recipeId?: string; slot?: string }[]): void {
+  if (typeof window === "undefined" || document.hidden || !pieces.length) return;
+  const rank = (r: GearRarity) => FUSE_CELEBRATED.indexOf(r);
+  const best = pieces.reduce((a, b) => (rank(b.rarity) > rank(a.rarity) ? b : a), pieces[0]);
+  if (rank(best.rarity) < 0) return;
+  const src = best.slot ? resolveItemArt("gear", best.slot, best.recipeId).src ?? undefined : undefined;
+  const more = pieces.filter((p) => p.rarity === best.rarity).length;
+  emitGradeCelebration({
+    src,
+    name: more > 1 ? `${best.name} · ×${more}` : best.name,
+    grade: GRADE_LABEL[best.rarity],
+    color: RARITY_STYLE[best.rarity].border,
+  });
 }

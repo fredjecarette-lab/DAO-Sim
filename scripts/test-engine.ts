@@ -1,4 +1,6 @@
 import { COURT_ORDER_GAIN, REALM_REGION, realmCourtsAtThrone, withCourtOrder } from "../src/game/realmCourts";
+import { chapterHeirloom, grantChapterHeirloom } from "../src/game/storyHeirloom";
+import { STORY_HEIRLOOMS } from "../src/data/storyHeirlooms";
 import { spawnSync } from "node:child_process";
 // Engine tests: save loading, story consequences and mending, epilogue coverage, hunting and
 // offline progress. No browser needed.
@@ -3817,4 +3819,21 @@ costarTests().then(aiHandlerTests).then(pacingTests).then(() => {
   for (const f of failures) console.log(f);
   console.log(`\n${passed} passed, ${failures.length} failed`);
   process.exit(failures.length ? 1 : 0);
+});
+
+test("story: closing a chapter leaves its named heirloom once, worth wearing", () => {
+  for (const ch of MAIN_STORY_CHAPTERS) assert.ok(STORY_HEIRLOOMS[ch.id], `${ch.id} has an heirloom`);
+  const s = fresh();
+  const piece = chapterHeirloom(s, "ch1_ashes_of_cloudpeak");
+  assert.ok(piece);
+  assert.equal(piece!.name, "Cloudpeak Ash-Sword");
+  assert.equal(piece!.rarity, "Immortal");
+  assert.equal(piece!.slot, "weapon");
+  assert.ok(piece!.masterLore);
+  const after = grantChapterHeirloom(s, "ch1_ashes_of_cloudpeak", piece);
+  assert.equal(after.inventoryGear.length, s.inventoryGear.length + 1);
+  assert.equal(chapterHeirloom(after, "ch1_ashes_of_cloudpeak"), null, "only once");
+  assert.equal(grantChapterHeirloom(after, "ch1_ashes_of_cloudpeak", piece), after);
+  const loaded = normalizeState(JSON.parse(JSON.stringify(after)));
+  assert.deepEqual(loaded.storyHeirlooms, ["ch1_ashes_of_cloudpeak"]);
 });

@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { chapterHeirloom, grantChapterHeirloom } from "./game/storyHeirloom";
 import { SmoothCollapse } from "./components/ui/SmoothCollapse";
 import { awardDuelXp, companionWeaponAttack, findDuelTarget, findMonster, getMartial, grantCampaignWrit, guardianMarkOnWin, huntProfile } from "./game/martialEngine";
 import { GroveRunCard, addToRun, type GroveRun } from "./components/world/GroveRunCard";
@@ -63,7 +64,7 @@ import { SamsaraModal } from "./components/SamsaraModal";
 import { RewardFlyOverlay, msSinceTap, setLootCountResolver } from "./components/RewardFlyOverlay";
 import { heldCountByName } from "./game/heldCount";
 import { SKILL_PLACE } from "./components/skills/skillPlaces";
-import { emitCraftLoot } from "./components/skills/craftLoot";
+import { emitCraftLoot, emitFuseCelebration } from "./components/skills/craftLoot";
 import { WhereToFindSheet } from "./components/shell/WhereToFindSheet";
 import { CharacterCreatorModal } from "./components/CharacterCreatorModal";
 import { FullscreenDialogueModal } from "./components/FullscreenDialogueModal";
@@ -3288,6 +3289,8 @@ export default function App() {
       beat.choices && choiceIndex !== undefined ? beat.choices[choiceIndex] : undefined;
     if (beat.choices && !chosen) return;
     const isChapterEnd = game.storyBeatIndex >= chapter.beats.length - 1;
+    // Closing a chapter leaves its heirloom (game/storyHeirloom.ts): rolled once here, so the reveal shows the piece given.
+    const heirloom = isChapterEnd ? chapterHeirloom(game, chapter.id) : null;
 
     sound.breakthrough();
 
@@ -3339,7 +3342,7 @@ export default function App() {
         nextBeatIdx = 0;
       }
 
-      const extras = storyExtras(bt);
+      const extras = [storyExtras(bt), isChapterEnd && heirloom ? `the ${heirloom.name}` : ""].filter(Boolean).join(", ");
       // Stones scale with your income (a flat 220 meant nothing mid-game).
       const storyStones = storyStoneReward(bt, calculateEconomyRates(prev).stonesPerSec, prev.realmIndex);
       const summaryMsg = chosen
@@ -3349,9 +3352,9 @@ export default function App() {
       queueRewardBurst("stones", storyStones, 0);
       queueRewardBurst("insight", bt.rewardInsight, 110);
 
-      const consequenced = applyChoiceConsequence(prev, chosen?.setFlag);
+      const consequenced = applyChoiceConsequence(grantChapterHeirloom(prev, ch.id, isChapterEnd ? heirloom : null), chosen?.setFlag);
       return {
-        ...prev,
+        ...consequenced,
         // A demonic stance stirs the Righteous Alliance (game/throne.ts).
         throne: storyChoicePressure(prev, chosen?.type),
         companions: consequenced.companions,
@@ -3379,6 +3382,10 @@ export default function App() {
       };
     });
 
+    if (heirloom) {
+      // The heirloom's grade moment, over the chapter's closing scene.
+      window.setTimeout(() => emitFuseCelebration([{ name: heirloom.name, rarity: heirloom.rarity, recipeId: heirloom.recipeId, slot: heirloom.slot }]), 900);
+    }
     if (chosen) {
       const isEnding = Boolean(chosen.setFlag && (ENDING_FLAGS as string[]).includes(chosen.setFlag));
       const shortTitle = chapter.title.replace(/^Chapter [IVXLC]+ · /, "");
@@ -3397,7 +3404,7 @@ export default function App() {
         narrative: `${beat.narrator}\n\n${chosen.outcomeText}`,
         statLine: `+${beat.rewardInsight} Dao Insight · +${storyStoneReward(beat, economy.stonesPerSec, game.realmIndex).toLocaleString()} Spirit Stones${
           storyExtras(beat) ? ` · ${storyExtras(beat)}` : ""
-        }${chosen.setFlag ? ` · Remembered: ${getFlagDisplayName(chosen.setFlag)}` : ""}`,
+        }${heirloom ? ` · Heirloom: ${heirloom.name}` : ""}${chosen.setFlag ? ` · Remembered: ${getFlagDisplayName(chosen.setFlag)}` : ""}`,
         sealText: isEnding
           ? `${getFlagDisplayName(chosen.setFlag!).replace(/^Ending: /, "")}, written`
           : isChapterEnd

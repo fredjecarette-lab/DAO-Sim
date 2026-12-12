@@ -1378,6 +1378,8 @@ export interface GameState {
   gathering: GatheringSession | null;
   livingEvents: SectPulseEvent[];
   storyFlags: string[];
+  /** Chapters whose heirloom has been given (game/storyHeirloom.ts). Optional: older saves have none. */
+  storyHeirlooms?: string[];
   /** Main-story scenes completed, with the choice made (index into the beat's choices), for the
    *  Chronicle. Optional: old saves (their earlier scenes are rebuilt from where the story stands). */
   storyLog?: { beatId: string; choice?: number; at: number }[];

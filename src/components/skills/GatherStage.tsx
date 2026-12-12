@@ -104,6 +104,9 @@ export interface GatherStageProps {
    *  in your place, while you are elsewhere. */
   /** Who works here with you (or alone): their figure, and their two work poses at their own craft once painted. */
   worker?: { figure: string; name: string; alone: boolean; poses?: [string, string] };
+  /** This craft's overseer, when they run the same spot you are at: a separate post from the companion beside you, so
+   *  they stand further back on their own, never in the companion's place. */
+  overseer?: { figure: string; name: string; poses?: [string, string] };
   className?: string;
 }
 
@@ -124,6 +127,8 @@ interface Rig {
   poseYield: HTMLImageElement | null;
   mateA: HTMLImageElement | null;
   mateB: HTMLImageElement | null;
+  ovA: HTMLImageElement | null;
+  ovB: HTMLImageElement | null;
 }
 
 function useReducedMotion(): boolean {
@@ -133,11 +138,11 @@ function useReducedMotion(): boolean {
 
 // ---------------------------------------------------------------------------------- the scene
 
-export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, elapsedMs, heroPortrait, backdrop, region, worker, className }) => {
+export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, elapsedMs, heroPortrait, backdrop, region, worker, overseer, className }) => {
   const skill = node.skill;
   const key = node.primaryDrop.key;
   const reduced = useReducedMotion();
-  const rig = useRef<Rig>({ world: null, hero: null, tool: null, spot: null, flash: null, fx: null, float: null, rod: null, line: null, poseA: null, poseB: null, poseRest: null, poseYield: null, mateA: null, mateB: null }).current;
+  const rig = useRef<Rig>({ world: null, hero: null, tool: null, spot: null, flash: null, fx: null, float: null, rod: null, line: null, poseA: null, poseB: null, poseRest: null, poseYield: null, mateA: null, mateB: null, ovA: null, ovB: null }).current;
   const rock = useRef<RockRefs>({ cracks: [], glints: null });
   const tree = useRef<TreeRefs>({ crown: null, notch: null });
   const plant = useRef<PlantRefs>({ buds: [], sway: null });
@@ -226,6 +231,11 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
       if (rig.mateA && rig.mateB) {
         play(rig.mateB, [{ opacity: 0 }, { opacity: 0, offset: 0.38 }, { opacity: 1, offset: 0.44 }, { opacity: 1, offset: 0.8 }, { opacity: 0, offset: 0.86 }], { duration: STROKE_MS, delay: 280 });
         play(rig.mateA, [{ opacity: 1 }, { opacity: 1, offset: 0.38 }, { opacity: 0, offset: 0.44 }, { opacity: 0, offset: 0.8 }, { opacity: 1, offset: 0.86 }], { duration: STROKE_MS, delay: 280 });
+      }
+      // The overseer at the same spot keeps their own, slower rhythm.
+      if (rig.ovA && rig.ovB) {
+        play(rig.ovB, [{ opacity: 0 }, { opacity: 0, offset: 0.38 }, { opacity: 1, offset: 0.44 }, { opacity: 1, offset: 0.8 }, { opacity: 0, offset: 0.86 }], { duration: STROKE_MS, delay: 560 });
+        play(rig.ovA, [{ opacity: 1 }, { opacity: 1, offset: 0.38 }, { opacity: 0, offset: 0.44 }, { opacity: 0, offset: 0.8 }, { opacity: 1, offset: 0.86 }], { duration: STROKE_MS, delay: 560 });
       }
       if (!rig.poseB) return;
       play(rig.poseB, [{ opacity: 0 }, { opacity: 0, offset: 0.38 }, { opacity: 1, offset: 0.44 }, { opacity: 1, offset: 0.8 }, { opacity: 0, offset: 0.86 }], { duration: STROKE_MS });
@@ -518,7 +528,27 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
           </svg>
         )}
 
-        {/* The overseer working beside you (behind, a step back) */}
+        {/* The overseer of this craft, working the same spot on their own post: further back, smaller */}
+        {overseer && (
+          <div
+            className="pointer-events-none absolute z-0"
+            style={{ left: skill === "fishing" || skill === "hunting" ? `calc(${HERO_LEFT[skill]} + 40px)` : "1%", bottom: 24 }}
+          >
+            <div className="hs-shadow" style={{ width: 42 }} />
+            <div className="hs-idle" style={{ animationDelay: "-2.3s" }}>
+              {overseer.poses ? (
+                <div className="relative" style={{ height: 84, width: 84 * 0.8 }}>
+                  <img ref={(el) => void (rig.ovA = el)} src={overseer.poses[0]} alt={overseer.name} decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom" />
+                  <img ref={(el) => void (rig.ovB = el)} src={overseer.poses[1]} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom opacity-0" />
+                </div>
+              ) : (
+                <img src={overseer.figure} alt={overseer.name} decoding="async" className="object-contain object-bottom" style={{ height: 82, width: 66 }} />
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* The companion working beside you (behind, a step back) */}
         {worker && !worker.alone && (
           <div
             className="pointer-events-none absolute z-[1]"

@@ -228,7 +228,9 @@ export function checkOptionRequirements(
     }
   }
   if (req.flag && !state.storyFlags.includes(req.flag)) {
-    return { met: false, reason: `Needs: ${getFlagDisplayName(req.flag)}` };
+    // A choice still to come says where it is made, so the lock reads as a road ahead, not a missing piece.
+    const at = choiceSourceTitle(req.flag);
+    return { met: false, reason: at ? `Opens with a choice in “${at}”` : `Needs: ${getFlagDisplayName(req.flag)}` };
   }
   if (req.notFlag && state.storyFlags.includes(req.notFlag)) {
     return { met: false, reason: `Already Chosen` };
@@ -2939,8 +2941,9 @@ export function getDynamicConversationBeat(
 // player made the other way can never open, so it is hidden: the scene remembers what you did, and
 // does not keep showing you what you didn't (Session 6).
 
-let flagSetters: Map<string, { talk: string; stage: number }[]> | null = null;
-let mainFlagAt: Map<string, number> | null = null;
+let flagSetters: Map<string, { talk: string; stage: number; title: string }[]> | null = null;
+let mainFlagAt: Map<string, { pos: number; title: string }> | null = null;
+let courtFlagAt: Map<string, { petition?: string; arc?: string; step?: number; title: string }[]> | null = null;
 function setterIndex() {
   if (!flagSetters) {
     flagSetters = new Map();
@@ -2948,13 +2951,13 @@ function setterIndex() {
       for (const t of talks)
         t.stages.forEach((st, i) =>
           st.options.forEach((o) => {
-            if (o.setFlag) flagSetters!.set(o.setFlag, [...(flagSetters!.get(o.setFlag) ?? []), { talk: t.id, stage: i }]);
+            if (o.setFlag) flagSetters!.set(o.setFlag, [...(flagSetters!.get(o.setFlag) ?? []), { talk: t.id, stage: i, title: t.title }]);
           })
         );
     // Talks load in the background; don't cache an empty index.
     if (flagSetters.size === 0) {
       flagSetters = null;
-      return new Map<string, { talk: string; stage: number }[]>();
+      return new Map<string, { talk: string; stage: number; title: string }[]>();
     }
   }
   return flagSetters;
@@ -2963,26 +2966,48 @@ function mainFlagIndex() {
   if (!mainFlagAt) {
     mainFlagAt = new Map();
     MAIN_STORY_CHAPTERS.forEach((ch, ci) =>
-      ch.beats.forEach((b, bi) => b.choices?.forEach((c) => c.setFlag && mainFlagAt!.set(c.setFlag, ci * 1000 + bi)))
+      ch.beats.forEach((b, bi) => b.choices?.forEach((c) => c.setFlag && mainFlagAt!.set(c.setFlag, { pos: ci * 1000 + bi, title: b.title })))
     );
   }
   return mainFlagAt;
 }
-
-/** A flag set by a player's choice in a talk or the main story (not by a system milestone). */
-export function isChoiceFlag(flag: string): boolean {
-  return mainFlagIndex().has(flag) || setterIndex().has(flag);
+/** Flags set by one answer of a domain court's petition, or one choice of a pair arc's step. */
+function courtFlagIndex() {
+  if (!courtFlagAt) {
+    const m = new Map<string, { petition?: string; arc?: string; step?: number; title: string }[]>();
+    const add = (f: string | undefined, v: { petition?: string; arc?: string; step?: number; title: string }) => f && m.set(f, [...(m.get(f) ?? []), v]);
+    for (const court of [...DOMAIN_COURTS_A, ...DOMAIN_COURTS_B])
+      for (const pet of court.petitions) for (const opt of pet.options) add(opt.setFlag, { petition: pet.id, title: pet.title });
+    for (const arc of PAIR_ARCS) arc.steps.forEach((st, i) => st.choices.forEach((ch) => add(ch.setFlag, { arc: arc.id, step: i, title: arc.title })));
+    courtFlagAt = m;
+  }
+  return courtFlagAt;
 }
 
-/** True when a flag is unset and can no longer be set: its choice has been made the other way. */
+/** A flag set by a player's choice in a talk, the main story, a domain court or a pair arc (not by a system milestone). */
+export function isChoiceFlag(flag: string): boolean {
+  return mainFlagIndex().has(flag) || setterIndex().has(flag) || courtFlagIndex().has(flag);
+}
+
+/** Where a choice flag is chosen (the beat, talk, petition or pair arc's title), for a lock's reason. */
+function choiceSourceTitle(flag: string): string | undefined {
+  return mainFlagIndex().get(flag)?.title ?? setterIndex().get(flag)?.[0]?.title ?? courtFlagIndex().get(flag)?.[0]?.title;
+}
+
+/** True when a flag is unset and can no longer be set: every choice that could set it has been made the other way. */
 export function flagClosed(flag: string, state: GameState, here?: { talk: string; stage: number }): boolean {
   if (state.storyFlags.includes(flag)) return false;
   const beat = mainFlagIndex().get(flag);
-  if (beat !== undefined) return state.storyChapterIndex * 1000 + state.storyBeatIndex > beat;
+  const talks = setterIndex().get(flag) ?? [];
+  const courts = courtFlagIndex().get(flag) ?? [];
+  if (beat === undefined && talks.length === 0 && courts.length === 0) return false;
+  if (beat !== undefined && state.storyChapterIndex * 1000 + state.storyBeatIndex <= beat.pos) return false;
   const done = new Set(Object.values(state.companionStoryProgress ?? {}).flatMap((p) => p.completedEpisodes ?? []));
-  // Closed only once every talk that could set it has passed (a flag may be offered in two talks).
-  const ws = setterIndex().get(flag) ?? [];
-  return ws.length > 0 && ws.every((w) => done.has(w.talk) || (here && w.talk === here.talk && w.stage < here.stage));
+  // A flag may be offered in two talks: closed only once every one has passed.
+  if (!talks.every((w) => done.has(w.talk) || (here && w.talk === here.talk && w.stage < here.stage))) return false;
+  return courts.every((c) =>
+    c.petition ? state.storyFlags.includes(`petition_${c.petition}`) : (state.pairArcs?.[c.arc!]?.step ?? 0) > (c.step ?? 0)
+  );
 }
 
 /** A stage's options without the roads not taken (never empties a stage). */

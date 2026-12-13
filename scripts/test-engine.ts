@@ -645,12 +645,14 @@ test("skilling outfits turn up while you work and add experience", () => {
   const cookFor = (s0: typeof base, dishId: string, orders: number) => {
     let s = s0;
     for (let i = 0; i < orders; i++) {
+      // Each order starts at the cook's original level: a bulk order levels fast, and an outgrown dish finds less.
+      s = { ...s, skillXp: { ...s.skillXp, cooking: s0.skillXp.cooking } };
       const q = startCraft(s, "cooking", dishId, BULK_ORDER)!;
       s = completeFinishedJobs(q, q.jobs![0].endsAt + 1);
     }
     return s;
   };
-  // A dish at the cook's level (Lv.40 levels slowly, so it stays fitting): about seven pieces' worth of chances.
+  // A dish at the cook's level, kept at Lv.40: about seven pieces' worth of chances.
   const fitting = DISHES.filter((d) => d.reqLevel <= 40).at(-1)!;
   const done = cookFor(at(40), fitting.id, 12);
   assert.ok(outfitOwned(done, "cooking").length >= 1, "six days of fitting cooking found nothing");

@@ -121,6 +121,8 @@ export interface ArtGalleryPlate {
   imageUrl: string;
 }
 
+/** The older stand-in scene paintings (before each companion's bond scenes and each shared night were painted).
+ *  The gallery keeps one only once it has been seen; the painted ones come from the data (loreArchive.ts). */
 export const MILESTONE_CG_GALLERY: ArtGalleryPlate[] = [
   {
     id: "cg_lantern_terrace",
@@ -230,96 +232,6 @@ export const MILESTONE_CG_GALLERY: ArtGalleryPlate[] = [
     subtitle: "Shared Night · Matriarch Chi Yue & Empress Ye Mo",
     imageUrl: MILESTONE_SCENE_CGS.jointChiyueYemo,
   },
-  ...(
-    [
-      ["two_who_walked_out", "Two Who Walked Out (Three-Way)", "Shared Night · Princess Feng Zhi & Gu Qingcheng"],
-      ["two_furs_one_fire", "Two Furs, One Fire (Three-Way)", "Shared Night · Ying Xue & Qin Shuang"],
-      ["first_snow_spar", "First Snow Spar (Three-Way)", "Shared Night · Bai Ruoxi & Su Qingxue"],
-      ["sparks_off_the_anvil", "Sparks off the Anvil (Three-Way)", "Shared Night · Yan Ming & Dugu Xue"],
-      ["tribute_on_the_tiger_pelt", "Tribute on the Tiger Pelt (Three-Way)", "Shared Night · War-Queen Feng Ling & Yan Ming"],
-      ["nine_masks_at_the_lantern_festival", "Nine Masks at the Lantern Festival (Three-Way)", "Shared Night · Mei Ying & Ye Wan'er"],
-      ["peaches_and_old_wine", "Peaches and Old Wine (Three-Way)", "Shared Night · Matron Xuan Ji & Shen Lian"],
-      ["two_fated_brides", "Two Fated Brides (Three-Way)", "Shared Night · Shen Yi & Su Qingxue"],
-      ["the_unwritten_page", "The Unwritten Page (Three-Way)", "Shared Night · Qing Mo & Saintess Xing Lan"],
-      ["the_contract_she_bought", "The Contract She Bought (Three-Way)", "Shared Night II · Liu Qing & Ming Yue"],
-      ["the_veil_lifted", "The Veil Lifted (Three-Way)", "Shared Night II · Shu Yao & Mei Ying"],
-      ["leaves_and_ink", "Leaves and Ink (Three-Way)", "Shared Night II · Yao Ling & Xiu Yin"],
-      ["the_saint_falls_on_purpose", "The Saint Falls on Purpose (Three-Way)", "Shared Night II · Su Qingxue & Ye Wan'er"],
-      ["the_rematch", "The Rematch (Three-Way)", "Shared Night II · Qin Shuang & Ying Xue"],
-    ] as const
-  )
-    .map(([sceneId, title, subtitle]): ArtGalleryPlate | null => {
-      const imageUrl = artFor("joint", sceneId);
-      return imageUrl ? { id: `cg_joint_${sceneId}`, title, subtitle, imageUrl } : null;
-    })
-    .filter((entry): entry is ArtGalleryPlate => entry !== null),
-  ...(
-    [
-      ["linyue_m5", "A Thread No Script Can Read", "Milestone V · Lin Yue (Dao Partner)"],
-      ["waner_m5", "The Devotee in Crimson", "Milestone V · Ye Wan'er (Corrupted Devotee)"],
-      ["qingxue_m4", "Sword Set Aside", "Milestone IV · Su Qingxue (Intimate)"],
-      ["qingxue_m5", "Two Swords, One Path", "Milestone V · Su Qingxue (Dao Partner)"],
-      ["shenlian_m4", "Twin Cauldron, After Midnight", "Milestone IV · Shen Lian (Intimate)"],
-      ["shenlian_m5", "Consort of the Nine Tripods", "Milestone V · Shen Lian (Imperial Concubine)"],
-      ["ruoxi_m4", "Winner Chooses", "Milestone IV · Bai Ruoxi (Intimate)"],
-      ["ruoxi_m5", "Right Flank", "Milestone V · Bai Ruoxi (Dao Partner)"],
-      ["qingcheng_m4", "Clause Three", "Milestone IV · Gu Qingcheng (Intimate)"],
-      ["yunxi_m4", "The Mist Bath Pavilion", "Milestone IV · Fairy Yun Xi (Intimate)"],
-      ["fengzhi_m4", "The Observatory After Midnight", "Milestone IV · Princess Feng Zhi (Intimate)"],
-      ["fengzhi_m5", "The Shadow Empress", "Milestone V · Princess Feng Zhi (Corrupted Devotee)"],
-      ["xuanji_m4", "Warm Spring, Late Hour", "Milestone IV · Matron Xuan Ji (Intimate)"],
-      ["xuanji_m5", "One Scandal, Allowed", "Milestone V · Matron Xuan Ji (Imperial Concubine)"],
-      ["chilian_m4", "Crimson Silk, Rising Steam", "Milestone IV · Demoness Chi Lian (Intimate)"],
-      ["huaqing_m4", "Crown Off", "Milestone IV · Empress Hua Qing (Intimate)"],
-      ["huaqing_m5", "Two Thrones, One Gate", "Milestone V · Empress Hua Qing (Dao Partner)"],
-      ["xinglan_m4", "Unforeseen", "Milestone IV · Saintess Xing Lan (Intimate)"],
-      ["xinglan_m5", "A Story With Two Authors", "Milestone V · Saintess Xing Lan (Dao Partner)"],
-      ["chiyue_m4", "Eclipse", "Milestone IV · Matriarch Chi Yue (Intimate)"],
-      ["chiyue_m5", "Partner at the Edge of Heaven", "Milestone V · Matriarch Chi Yue (Dao Partner)"],
-      ["fengling_m4", "The Tiger-Pelt Divan", "Milestone IV · War-Queen Feng Ling (Intimate)"],
-      ["fengling_m5", "Thirteen Banners, One Oath", "Milestone V · War-Queen Feng Ling (Elevation)"],
-      ["lengshuang_m4", "The Hearth in the Ice Palace", "Milestone IV · Queen Leng Shuang (Intimate)"],
-      ["lengshuang_m5", "Two Thrones, One Winter", "Milestone V · Queen Leng Shuang (Elevation)"],
-      ["yemo_m4", "The Empress Dismisses Her Court", "Milestone IV · Empress Ye Mo (Intimate)"],
-      ["yemo_m5", "Consort, Both Ways", "Milestone V · Empress Ye Mo (Elevation)"],
-      ["linyue_m1", "The Bitterest Tea in Cloudpeak", "Milestone I · Lin Yue"],
-      ["linyue_m2", "Rain on the Herb Terrace", "Milestone II · Lin Yue (First Kiss)"],
-      ["linyue_m3", "Night Watch in the Sickroom", "Milestone III · Lin Yue"],
-      ["waner_m1", "Commentary From the Balcony", "Milestone I · Ye Wan'er"],
-      ["waner_m2", "A Kiss for the Critic", "Milestone II · Ye Wan'er (First Kiss)"],
-      ["waner_m3", "Without the Fan", "Milestone III · Ye Wan'er"],
-      ["qingxue_m1", "The Inspection Notebook", "Milestone I · Su Qingxue"],
-      ["qingxue_m3", "The Girl Under the Well-Lid", "Milestone III · Su Qingxue"],
-      ["shenlian_m1", "A Thorough Examination", "Milestone I · Shen Lian"],
-      ["shenlian_m2", "Taste Test", "Milestone II · Shen Lian (First Kiss)"],
-      ["shenlian_m3", "How Old Are You, Really?", "Milestone III · Shen Lian"],
-      ["ruoxi_m1", "Forty-Seven Marks on the Wall", "Milestone I · Bai Ruoxi"],
-      ["ruoxi_m2", "The Prize for One Point", "Milestone II · Bai Ruoxi (First Kiss)"],
-      ["ruoxi_m3", "Bandages", "Milestone III · Bai Ruoxi"],
-      ["qingcheng_m1", "An Audit of the Sect", "Milestone I · Gu Qingcheng"],
-      ["qingcheng_m2", "Terms of a Kiss", "Milestone II · Gu Qingcheng (First Kiss)"],
-      ["qingcheng_m3", "A Gift at Sixteen", "Milestone III · Gu Qingcheng"],
-      ["sutang_m1", "Gossip Hour", "Milestone I · Su Tang"],
-      ["sutang_m2", "The Secret She Doesn't Sell", "Milestone II · Su Tang (First Kiss)"],
-      ["sutang_m3", "What the Maid Remembers", "Milestone III · Su Tang"],
-      ["sutang_m4", "The Kettle Can Wait", "Milestone IV · Su Tang (Intimate)"],
-      ["sutang_m5", "Lady of the Teacup Court", "Milestone V · Su Tang (Imperial Concubine)"],
-      ["yunxi_m1", "The Tea Ceremony Correction", "Milestone I · Fairy Yun Xi"],
-      ["yunxi_m2", "A Hundred Years Without a Kiss", "Milestone II · Fairy Yun Xi (First Kiss)"],
-      ["yunxi_m3", "The Orphans She Raised", "Milestone III · Fairy Yun Xi"],
-      ["chilian_m1", "Whoever Looks Away Pours", "Milestone I · Demoness Chi Lian"],
-      ["chilian_m2", "Kneel, Boy", "Milestone II · Demoness Chi Lian (First Kiss)"],
-      ["chilian_m3", "Everyone in My Line Leaves", "Milestone III · Demoness Chi Lian"],
-      ["fengzhi_m1", "Weiqi at Dusk", "Milestone I · Princess Feng Zhi"],
-      ["fengzhi_m2", "The Seal Pressed Twice", "Milestone II · Princess Feng Zhi (First Kiss)"],
-      ["fengzhi_m3", "Unpinned", "Milestone III · Princess Feng Zhi"],
-    ] as const
-  )
-    .map(([milestoneId, title, subtitle]): ArtGalleryPlate | null => {
-      const imageUrl = artFor("milestones", milestoneId);
-      return imageUrl ? { id: `cg_ms_${milestoneId}`, title, subtitle, imageUrl } : null;
-    })
-    .filter((entry): entry is ArtGalleryPlate => entry !== null),
 ];
 
 const JOINT_PAIR_CGS: Record<string, { url: string; badge: string }> = {

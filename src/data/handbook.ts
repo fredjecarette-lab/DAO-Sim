@@ -521,7 +521,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "**Spirit Vein**: stones/s and +15% Qi per level; unlocks the Sect Spirit Vein spot and Qi arrays.",
           "**Herb Terrace**: faster crops, more double harvests, better soil.",
           "**Alchemy Hall**, **Forge**, **Talisman Workshop**, **Spirit Kitchen**: faster jobs, more queue slots, bigger Forge batches, rarer gear (Forge), material refunds (Workshop).",
-          "**Archive Pavilion**: stronger meditation, studies, new techniques, and the sect’s records in its **Codex** tab: the Archive (lore), the Bestiary, your Collection of found items and the Gallery.",
+          "**Archive Pavilion**: stronger meditation, studies, new techniques, and the sect’s records in its **Codex** tab: the Archive (lore), the Bestiary, your Collection of found items and the Gallery (every painting you have seen: bond scenes, talks, tales, shared nights, weddings, dreams, portraits).",
           "**Training Grounds**: +45 Power per level, drills and tempering.",
           "**Inner Pavilion**: the companion Qi aura (it adds to the Taiyi method), +1 Affection per gift every three levels, and Pavilion Gatherings (two guests): +4% to every bond a gathering builds per level.",
           "**Shadow Hall**: bigger raid spoils and rumours.",
@@ -652,7 +652,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "Her five bond scenes are the five **rungs** (her page › Story, where you share and replay them; her page opens on Story, with a “Next up” line for the one thing to do, and Spend the day and gifts under Together). Locked rungs show a hint of what is to come.",
           "From the second rung, each companion gives a **signature gift** that grows with every rung: more Qi, crafting or gathering speed, breakthrough chance, stone income, Renown, hunting strength… The label says exactly what it does.",
           "At the fifth rung she gives you her **keepsake**. Her gifts (her page › Together) hint at what she loves, and loved gifts get her own reply.",
-          "**Shared nights**: two women who are close (courting, or friends and sisters) may invite you to join them, once you have shared the first night with each and both love you enough. The invitation comes in Companions › Pulse. Her page › Story lists them: what each still needs, “ready, watch the Pulse”, and Replay for the ones you have lived; their paintings go to Scripture Tower › Gallery.",
+          "**Shared nights**: two women who are close (courting, or friends and sisters) may invite you to join them, once you have shared the first night with each and both love you enough. The invitation comes in Companions › Pulse. Her page › Story lists them: what each still needs, “ready, watch the Pulse”, and Replay for the ones you have lived; their paintings go to Archive Pavilion › Codex › Gallery.",
         ],
       },
       {

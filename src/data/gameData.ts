@@ -1991,6 +1991,7 @@ export function defaultState(): GameState {
     companionQuests: {},
     recruitProgress: {},
     storyChapterIndex: 0,
+    realmQiRev: 1,
     storyBeatIndex: 0,
     pendingDispatches: [],
     seenDispatchIds: [],
@@ -2239,13 +2240,18 @@ export function normalizeState(input: Partial<GameState>): GameState {
       cultivation: { ...m.cultivation, layerSeen: next.realmIndex * 10 + layerOfQi(next.realmIndex, m.qi) },
     };
   } else {
+    // Dec 2026 recalibration: a save from before it keeps the same fraction of its realm.
+    const r = next.realmIndex;
+    const was = CULTIVATION_TUNING.realmQiNov2026[r];
+    const qi = (parsed.realmQiRev ?? 0) < 1 && was > 0 ? (next.qi / was) * CULTIVATION_TUNING.realmQi[r] : next.qi;
     next = {
       ...next,
       meridianLevel: 0,
-      qi: Math.max(0, Math.min(REALMS[next.realmIndex]?.maxQi ?? 0, next.qi)),
+      qi: Math.max(0, Math.min(REALMS[r]?.maxQi ?? 0, qi)),
       cultivation: normalizeCultivation(parsed.cultivation),
     };
   }
+  next = { ...next, realmQiRev: 1 };
   // Phase 7: saves from before Life Skills get their skills migrated once.
   if (!parsed.lifeSkills || typeof parsed.lifeSkills !== "object") {
     next = migrateLegacySkills(next, parsed);

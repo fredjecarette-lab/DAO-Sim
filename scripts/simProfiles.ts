@@ -36,7 +36,23 @@ export function profile(r: number, opts: { lifeSkills: boolean } = { lifeSkills:
     coreGrade: r >= 5 ? 5 : 0,
     daoHeart: 20 + r * 4,
   };
+  g.skills = typicalTree(r);
   return g;
+}
+
+/**
+ * Dao Tree ranks a typical cultivator has bought on the Qi branch by realm r: a fair share of their Insight,
+ * the rest spent elsewhere. Realm Qi totals are calibrated with it (Dec 2026), so ignoring the tree is slower.
+ */
+export function typicalTree(r: number): Record<string, number> {
+  if (r < 1) return { spirit_breath: 1 };
+  const t: Record<string, number> = {
+    spirit_breath: Math.min(5, 2 + Math.floor(r / 2)),
+    lotus_focus: Math.min(5, 1 + Math.floor(r / 3)),
+    tribulation_ward: 2,
+  };
+  if (r >= 4) t.immortal_dantian = Math.min(5, 1 + Math.floor((r - 4) / 3));
+  return t;
 }
 
 

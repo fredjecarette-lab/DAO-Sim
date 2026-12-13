@@ -198,7 +198,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "**Technique mastery**: +3% per mastery level, earned just by cultivating with it.",
           "**Spirit Vein**: +15% per level.",
           "**Acupoints**: +4% each (Cultivate › Meridians).",
-          "**Meditation spot**: up to ×1.75 (unlocked by Meditation level).",
+          "**Meditation spot**: up to ×3.4 (unlocked by Meditation level); each new spot is 10–20% denser than the last.",
           "**Spirit root** matching your technique’s element.",
           "**Companions**: the Inner Pavilion aura (+8% per level), formal ranks, a Crowned Favourite (×1.16) and dual cultivation (90 min of Qi at once, then +25% for 45 min).",
           "**Dao Tree** Qi nodes and keystones, won domains (+8% each), the Compendium, Dao Rites blessings and the Meditation skill (+0.4% per level).",
@@ -288,7 +288,7 @@ export const HANDBOOK: HandbookChapter[] = [
       {
         heading: "Meditation spots",
         paras: [
-          "Where you sit changes your Qi (×1.0 at the Quiet Cave up to ×1.75 at the Heart of the Dao) and how fast the Meditation skill grows. New spots open with Meditation level, and some need a building, an outpost or a one-time offering. Several also give Insight over time or mastery speed.",
+          "Where you sit changes your Qi (×1.0 at the Quiet Cave, ×2.3 at the Heart of the Dao, ×3.4 at the Unwritten Page) and how fast the Meditation skill grows. New spots open with Meditation level, and some need a building, an outpost or a one-time offering. Several also give Insight over time or mastery speed.",
         ],
       },
       {
@@ -417,6 +417,7 @@ export const HANDBOOK: HandbookChapter[] = [
         items: [
           "Five branches: **Qi, Guile, Martial, Craft, Inner Arts**, 26 nodes. A rank costs rank × (tier + 1) Insight, so first ranks are cheap.",
           "Deeper tiers open with your realm.",
+          "Realms are paced for a cultivator who keeps spending: leaving the Qi branch empty makes each realm take about twice as long, and a full Qi branch takes a third off.",
           "**Keystones** reward total ranks: 8 (3rd party slot, +10% Qi), 16 (+15% gathering, rarer forging), 26 (+15% Qi, +20% stones), 40 (4th party slot, +12% breakthrough), 60 (+25% Power and Qi), 85 (+10 foundation, safer seclusion), 115 (+10% life XP, +15% Qi).",
         ],
         tip: "Spreading cheap first ranks reaches the keystones fastest; 8 and 26 total ranks are the big early ones.",

@@ -16,6 +16,7 @@ import { layerOf } from "../src/data/cultivation/layers";
 import { startSeclusion, stepCultivation, qiFromPct } from "../src/game/cultivationEngine";
 import { getTechniqueMasteryThreshold } from "../src/data/gameData";
 import type { GameState } from "../src/types/game";
+import { profile } from "./simProfiles";
 
 const fmt = (sec: number) =>
   sec < 120 ? `${Math.round(sec)}s` : sec < 3600 * 2 ? `${(sec / 60).toFixed(1)}m` : sec < 86400 * 2 ? `${(sec / 3600).toFixed(1)}h` : `${(sec / 86400).toFixed(1)}d`;
@@ -26,34 +27,6 @@ const fmt = (sec: number) =>
 // Early realms smoothed Nov 2026 (each realm about ×2–3 the last).
 const TARGET_HOURS = [0.04, 0.2, 0.48, 1.46, 5, 13.9, 30, 85, 160, 250, 375, 540, 740, 2000];
 
-function profile(r: number, opts: { lifeSkills: boolean } = { lifeSkills: true }): GameState {
-  const g = defaultState();
-  g.protagonist.customized = true;
-  g.realmIndex = r;
-  const vein = r < 4 ? 1 + Math.floor(r * 0.7) : Math.min(15, Math.round(1 + r * 1.1));
-  const tower = Math.min(12, r);
-  g.buildings = { ...g.buildings, spirit_vein: vein, scripture_tower: tower, jade_pavilion: Math.round(r * 0.6) };
-  const tech = TECHNIQUES.filter((t) => !t.cityExclusive && t.unlockRealm <= r && t.unlockTowerLevel <= tower).sort(
-    (a, b) => b.qiPerSecMult - a.qiPerSecMult
-  )[0];
-  g.activeTechniqueId = tech.id;
-  g.unlockedTechniques = [tech.id];
-  g.techniqueMastery = { [tech.id]: getTechniqueMasteryThreshold(r >= 6 ? 10 : Math.min(9, 3 + r)) };
-  const medLvl = opts.lifeSkills ? (r < 4 ? 2 + r * 4 : Math.min(99, 8 + r * 7)) : 1;
-  g.skillXp = { ...g.skillXp, meditation: XP_TABLE[medLvl] };
-  const spot = MEDITATION_SPOTS.filter((s) => !s.reqOutpost && !s.attune && s.reqLevel <= medLvl && s.reqRealm <= r && (!s.reqBuilding || vein >= s.reqBuilding.level)).slice(-1)[0];
-  g.lifeSkills = { ...g.lifeSkills, meditationSpot: spot.id };
-  const el = (tech.element ?? "Earth").toLowerCase() as "earth";
-  g.cultivation = {
-    ...g.cultivation,
-    roots: [{ element: el, purity: 2 }],
-    rootChoicePending: false,
-    acupoints: nextFreeAcupoints([], r, Math.min(60, Math.floor(r < 4 ? r * 2 : r * 4.5))),
-    coreGrade: r >= 5 ? 5 : 0,
-    daoHeart: 20 + r * 4,
-  };
-  return g;
-}
 
 function midRate(r: number): number {
   const g = profile(r);

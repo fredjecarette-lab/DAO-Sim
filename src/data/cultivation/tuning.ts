@@ -12,23 +12,27 @@ export const CULTIVATION_TUNING = {
    * Total Qi to fill each realm (all 9 layers). Index = realm (REALMS in gameData).
    * Early realms are quick (a quick start); every realm after Foundation takes a lot longer.
    * Old saves (pre-Phase 8) are mapped by their fraction of the old realm total.
+   * Dec 2026: recalibrated with the steeper meditation spots and a typical Dao Tree spend (scripts/simProfiles.ts
+   * typicalTree), so a cultivator who uses both keeps the old pace and one who ignores them is slower.
    */
   realmQi: [
-    150, // Mortal Body (a couple of minutes)
-    7_000, // Qi Condensation I
-    50_000, // Qi Condensation II
-    380_000, // Qi Condensation III
-    5_800_000, // Foundation Establishment
-    68_000_000, // Golden Core (smoothed Nov 2026: each realm about ×2–3 the last instead of jumps of ×4–7)
-    415_000_000, // Nascent Soul (story realms shortened Nov 2026: ×0.9 … ×0.55 through True Immortal)
-    3_230_000_000, // Soul Transformation
-    16_800_000_000, // Void Tribulation
-    59_000_000_000, // Dao Sovereign
-    227_000_000_000, // Mahayana Ascension
-    1_080_000_000_000, // Half-Step Immortal
-    3_250_000_000_000, // True Immortal (reaching the next realm ends the main story)
-    31_000_000_000_000, // Eternal Dao Monarch (final realm: its 9 layers are the endgame; recalibrated Nov 2026)
+    170, // Mortal Body (a couple of minutes)
+    9_100, // Qi Condensation I
+    76_000, // Qi Condensation II
+    580_000, // Qi Condensation III
+    13_000_000, // Foundation Establishment
+    160_000_000, // Golden Core (smoothed Nov 2026: each realm about ×2–3 the last instead of jumps of ×4–7)
+    1_100_000_000, // Nascent Soul (story realms shortened Nov 2026: ×0.9 … ×0.55 through True Immortal)
+    9_500_000_000, // Soul Transformation
+    49_000_000_000, // Void Tribulation
+    190_000_000_000, // Dao Sovereign
+    840_000_000_000, // Mahayana Ascension
+    4_000_000_000_000, // Half-Step Immortal
+    13_000_000_000_000, // True Immortal (reaching the next realm ends the main story)
+    140_000_000_000_000, // Eternal Dao Monarch (final realm: its 9 layers are the endgame; recalibrated Nov 2026)
   ],
+  /** Realm totals before the Dec 2026 recalibration: saves keep the same fraction of their realm (realmQiRev). */
+  realmQiNov2026: [150, 7_000, 50_000, 380_000, 5_800_000, 68_000_000, 415_000_000, 3_230_000_000, 16_800_000_000, 59_000_000_000, 227_000_000_000, 1_080_000_000_000, 3_250_000_000_000, 31_000_000_000_000],
   /** Old realm totals (before Phase 8), only used to migrate saves. */
   legacyRealmQi: [150, 600, 1500, 3200, 8000, 18000, 40000, 84000, 162000, 300000, 552000, 1008000, 1800000, 3360000],
   layers: 9,

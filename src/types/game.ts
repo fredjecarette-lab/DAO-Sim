@@ -1354,6 +1354,8 @@ export interface GameState {
   storyBase?: { key: string; at: Record<string, number> };
   /** When the last main story scene was written: the next one waits a rest after it (data/storyQuests.ts storyRestLeft). */
   storyBeatAt?: number;
+  /** Realm Qi totals the save's Qi was measured against (1 = Dec 2026 recalibration). */
+  realmQiRev?: number;
   /** Sect day each conquered realm was last patrolled (a return campaign: once a day, stones only). */
   patrolDays?: Record<string, number>;
   /** Hall appointments already rewarded, as "hallId:companionId" (the bond reward is paid once per pair). */

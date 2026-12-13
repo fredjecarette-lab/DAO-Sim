@@ -101,6 +101,7 @@ import { startHunt, stepHunt, zoneCreatures } from "../src/game/martialEngine";
 import { groveHunt, groveRespawnMs, groveStats, groveGroundIndex, huntFoeStats, rollGroveKill, startGroveHunt } from "../src/game/martialEngine";
 import { rollGroveSpoils } from "../src/game/groveSpoils";
 import { stepLifeSkills } from "../src/game/skillsEngine";
+import { CULTIVATION_TUNING } from "../src/data/cultivation/tuning";
 import type { Companion, DialogueTone, GameState, GearInstance, GearRarity } from "../src/types/game";
 import { COMPANION_TALKS, REACH_OUTS, loadCompanionTalks } from "../src/data/companions";
 import { WEDDING_BOND_SCENES } from "../src/data/domains";
@@ -2462,11 +2463,24 @@ test("every lingerie portrait in the rotation exists, three extras per woman", (
 test("shorter story realms: an old save past the new total loads full, ready to break through", () => {
   for (let r = 1; r < REALMS.length; r++) assert.ok(REALMS[r].maxQi > REALMS[r - 1].maxQi, `${REALMS[r].name} still needs more Qi than the realm before`);
   const a = fresh();
-  a.realmIndex = 12; // True Immortal, holding more Qi than the realm now needs (old total 5.9T)
-  a.qi = 5_900_000_000_000;
+  a.realmIndex = 12; // True Immortal, holding more Qi than the realm now needs
+  a.qi = REALMS[12].maxQi * 2;
   const b = normalizeState(JSON.parse(JSON.stringify(a)));
   assert.equal(b.qi, REALMS[12].maxQi);
   assertFinite(b);
+});
+
+test("realm Qi recalibration (Dec 2026): an older save keeps its share of the realm, once", () => {
+  const a = fresh();
+  a.realmIndex = 5;
+  a.qi = CULTIVATION_TUNING.realmQiNov2026[5] * 0.6;
+  delete (a as Partial<GameState>).realmQiRev;
+  const b = normalizeState(JSON.parse(JSON.stringify(a)));
+  assert.ok(Math.abs(b.qi / REALMS[5].maxQi - 0.6) < 1e-9, "same fraction of Golden Core");
+  assert.equal(b.realmQiRev, 1);
+  const c = normalizeState(JSON.parse(JSON.stringify(b)));
+  assert.equal(c.qi, b.qi, "no second rescale");
+  assert.equal(fresh().realmQiRev, 1, "a new game is already on the new totals");
 });
 
 test("the visitor timer never brings someone the main story introduces", () => {

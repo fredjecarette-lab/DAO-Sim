@@ -7,13 +7,19 @@ import { FullScreenPage } from "../ui";
 import { sceneText } from "../ui/SceneText";
 import { chapterArt, chronicleScenes, roman, sceneCompanions } from "./storyShared";
 import { SceneCast } from "./SceneCast";
-import { MotifRule } from "../companions/BookMotif";
+import { BOOK_THEMES, themeStyle, ThemeDivider, ThemeFrame } from "../companions/bookThemes";
+import { CHRONICLE_BOOK } from "../../data/chronicleBook";
 import { endingFlag } from "../../game/consequences";
 
 /**
  * The Chronicle: every scene of the main story you've lived, chapter by chapter, with the choices
- * you made and what came of them, to read like a novella. Opens at the chapter you're in.
+ * you made and what came of them, to read like a novella. Opens at the chapter you're in. The scenes are told in the
+ * book's own words (data/chronicleBook) where written, else in the story's narration; its pages are its own
+ * (bookThemes.tsx: parchment and a wave hem by day, black lacquer and gold at night).
  */
+const THEME = BOOK_THEMES.chronicle;
+const PAGE_STYLE = { ...themeStyle(THEME), "--book-ink-light": "#a8853a", "--book-ink-dark": "#d9b45e" } as React.CSSProperties;
+const told = (t: string) => sceneText(personalize(t));
 export const Chronicle: React.FC<{
   open: boolean;
   onClose: () => void;
@@ -45,7 +51,8 @@ export const Chronicle: React.FC<{
       onClose={onClose}
       title="The Chronicle"
       bodyRef={bodyRef}
-      className="book-type book-paper"
+      className="book-type book-paper book-themed book-ink"
+      style={PAGE_STYLE}
       toolbar={
         chapters.length > 1 ? (
           <div className="no-scrollbar flex gap-1.5 overflow-x-auto px-3 py-2">
@@ -66,13 +73,17 @@ export const Chronicle: React.FC<{
         ) : undefined
       }
     >
-      <div className="chronicle mx-auto max-w-2xl px-4 pb-16 pt-4">
+      <ThemeFrame theme={THEME} />
+      <div className="chronicle relative mx-auto max-w-2xl px-5 pb-16 pt-4">
         <header className="chronicle-frame mb-8 px-5 py-6 text-center">
           <span aria-hidden className="chronicle-seal mx-auto grid h-12 w-12 place-items-center font-heading text-[22px]">史</span>
           <h1 className="mt-3 font-heading text-[24px] uppercase tracking-[0.18em] text-ink">The Chronicle</h1>
           <p className="mt-1 text-[12px] italic text-ink-3">of the Sovereign of the Fated Dao</p>
-          <MotifRule motif="cloud" className="chronicle-rule mt-3" />
+          <ThemeDivider theme={THEME} className="mt-3" />
         </header>
+        {CHRONICLE_BOOK.prologue && scenes.length > 0 && (
+          <p className="mb-10 text-center font-heading text-[15.5px] italic leading-[1.8] text-ink-2">{told(CHRONICLE_BOOK.prologue)}</p>
+        )}
         {scenes.length === 0 && (
           <p className="mt-10 text-center text-[14px] italic leading-relaxed text-ink-3">
             Your story has only just begun.
@@ -80,6 +91,8 @@ export const Chronicle: React.FC<{
         )}
         {chapters.map((c) => {
           const painting = chapterArt(c.id);
+          const words = CHRONICLE_BOOK.chapters[c.id];
+          const finished = MAIN_STORY_CHAPTERS.indexOf(c) < game.storyChapterIndex;
           return (
             <section key={c.id} data-chapter={c.id} className="mb-12">
               <div className="chronicle-plate relative mb-8">
@@ -91,7 +104,8 @@ export const Chronicle: React.FC<{
               <p className="text-center text-[10.5px] font-bold uppercase tracking-[0.4em] text-[color:var(--gold)]">Chapter {roman(c.chapterNum)}</p>
               <h2 className="mt-1 text-center font-heading text-[27px] leading-tight tracking-[0.04em] text-ink">{c.title.replace(/^Chapter [IVXLC]+ · /, "")}</h2>
               <p className="mt-1 text-center text-[12px] italic text-ink-3">{c.realmTheme}</p>
-              <MotifRule motif="cloud" className="chronicle-rule mt-3" />
+              <ThemeDivider theme={THEME} className="mt-3" />
+              {words?.opening && <p className="mt-5 text-center text-[14.5px] italic leading-[1.8] text-ink-2">{told(words.opening)}</p>}
               {scenes
                 .filter((s) => s.chapter.id === c.id)
                 .map((s) => (
@@ -103,8 +117,15 @@ export const Chronicle: React.FC<{
                       </h3>
                       <SceneCast cast={sceneCompanions(s.beat, game.companions)} size="mini" />
                     </div>
-                    <p className="story-prose chronicle-prose mt-1.5 text-[15px] leading-[1.8] text-ink">{sceneText(personalize(s.beat.narrator))}</p>
-                    {s.choice && (
+                    <p className="story-prose chronicle-prose mt-1.5 text-[15px] leading-[1.8] text-ink">{told(CHRONICLE_BOOK.beats[s.beat.id] ?? s.beat.narrator)}</p>
+                    {s.choice && CHRONICLE_BOOK.choices[`${s.beat.id}:${s.choice.index}`] ? (
+                      <div className="chronicle-decree mt-4 px-4 py-3">
+                        <p className="text-[15px] leading-[1.8] text-ink">
+                          <span aria-hidden className="chronicle-stamp mr-2 inline-grid h-5 w-5 place-items-center align-[-3px] font-heading text-[11px]">令</span>
+                          {told(CHRONICLE_BOOK.choices[`${s.beat.id}:${s.choice.index}`])}
+                        </p>
+                      </div>
+                    ) : s.choice && (
                       <div className="chronicle-decree mt-4 px-4 py-3">
                         <p className="text-[12px] font-semibold text-vermilion">
                           <span aria-hidden className="chronicle-stamp mr-2 inline-grid h-5 w-5 place-items-center align-[-3px] font-heading text-[11px]">令</span>
@@ -115,6 +136,12 @@ export const Chronicle: React.FC<{
                     )}
                   </article>
                 ))}
+              {finished && words?.closing && (
+                <>
+                  <ThemeDivider theme={THEME} small className="mt-8" />
+                  <p className="mt-4 text-center text-[14.5px] italic leading-[1.8] text-ink-2">{told(words.closing)}</p>
+                </>
+              )}
             </section>
           );
         })}

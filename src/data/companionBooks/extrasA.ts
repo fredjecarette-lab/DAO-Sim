@@ -23,6 +23,7 @@ export const EXTRAS_A: Record<string, CompanionBookExtras> = {
       yunxi:
         "Fairy Yun Xi had raised her and Lin Feng in the mists of Azure Mist, and still braided Lin Yue's hair whenever she visited, as she had since Lin Yue was nine. Lin Yue had spent ten years being looked after by her, and wanted more than anything to be allowed to look after her in return.",
     },
+    design: { accent: "#1f6b62", accentDark: "#7fd1c4", motif: "lotus", glyph: "露" },
   },
 
   waner: {
@@ -46,6 +47,7 @@ export const EXTRAS_A: Record<string, CompanionBookExtras> = {
       xiewuyou:
         "Xie Wuyou was her co-conspirator: he built the trap, she made it beautiful, and they argued about the third act constantly. He was the only man on the mountain she had never tried to seduce, because, she said, he would only have taken notes.",
     },
+    design: { accent: "#9e1f3f", accentDark: "#f08aa0", motif: "moon", glyph: "戏" },
   },
 
   qingxue: {
@@ -65,6 +67,7 @@ export const EXTRAS_A: Record<string, CompanionBookExtras> = {
       yunxi:
         "Fairy Yun Xi had taught her the mist-step as a girl, when Azure Peak and Azure Mist were still friends, and had never once told her she was good. Qingxue had not visited the misted terraces in years, and still held her stance exactly as Yun Xi had corrected it.",
     },
+    design: { accent: "#1f5a96", accentDark: "#94c2ef", motif: "frost", glyph: "雪" },
   },
 
   shenlian: {
@@ -82,6 +85,7 @@ export const EXTRAS_A: Record<string, CompanionBookExtras> = {
       yaoling:
         "Yao Ling was her disciple: a lingzhi spirit a hundred and sixty years older than her teacher, who went barefoot, listened to herbs and blew holes in the Alchemy Hall ceiling. Shen Lian scolded her like a mother and would have burned the Nine Provinces down for her, and would have denied both.",
     },
+    design: { accent: "#a8361a", accentDark: "#f4a07e", motif: "flame", glyph: "丹" },
   },
 
   ruoxi: {
@@ -97,6 +101,7 @@ export const EXTRAS_A: Record<string, CompanionBookExtras> = {
       qinshuang:
         "Qin Shuang had fought her to a draw on a frozen river, and three years of challenge letters had followed, insulting and affectionate in equal measure. Ruoxi kept every one. The tally stood at seven bouts each, and she would not admit, under any pressure, that she looked forward to the next.",
     },
+    design: { accent: "#3f4880", accentDark: "#a9b2ec", motif: "blade", glyph: "傲" },
   },
 
   qingcheng: {
@@ -120,6 +125,7 @@ export const EXTRAS_A: Record<string, CompanionBookExtras> = {
       zhaolinyu:
         "Zhao Linyu of the Grand Auction House was the only client who haggled better than Qingcheng did, and so the only one she entirely respected. Every conversation between them was a negotiation, and both enjoyed it more than was quite decent.",
     },
+    design: { accent: "#6e2d78", accentDark: "#d4a0dc", motif: "peony", glyph: "契" },
   },
 
   sutang: {
@@ -137,5 +143,6 @@ export const EXTRAS_A: Record<string, CompanionBookExtras> = {
       zhaolinyu:
         "Zhao Linyu kept the ledgers of the Grand Auction House and Su Tang kept her ears open, and between the two of them very little was sold in the Metropolis without remark. Su Tang liked her enormously, chiefly because the heiress could not stay dignified when there was a really good story going.",
     },
+    design: { accent: "#5f6a1c", accentDark: "#c8d27a", motif: "plum", glyph: "名" },
   },
 };

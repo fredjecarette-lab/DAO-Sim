@@ -201,7 +201,7 @@ export interface ChronicleScene {
   chapter: MainStoryChapterDef;
   beat: MainStoryBeatDef;
   /** The choice made, when known (recorded from Nov 2026 on, or recovered from a story mark). */
-  choice?: { label: string; outcomeText: string };
+  choice?: { label: string; outcomeText: string; index: number };
   /** A choice was made but which one wasn't recorded (scenes played before the Chronicle existed). */
   choiceUnknown?: boolean;
 }
@@ -225,7 +225,7 @@ export function chronicleScenes(game: GameState): ChronicleScene[] {
         const byLog = rec?.choice !== undefined ? beat.choices[rec.choice] : undefined;
         const byFlag = beat.choices.find((c) => c.setFlag && game.storyFlags.includes(c.setFlag));
         const picked = byLog ?? byFlag;
-        if (picked) choice = { label: picked.label, outcomeText: picked.outcomeText };
+        if (picked) choice = { label: picked.label, outcomeText: picked.outcomeText, index: beat.choices.indexOf(picked) };
         else choiceUnknown = true;
       }
       out.push({ chapter, beat, choice, choiceUnknown });

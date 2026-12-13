@@ -12,6 +12,7 @@ export const EXTRAS_F: Record<string, CompanionBookExtras> = {
       xinglan:
         "For three hundred years Qing Mo had written to Xing Lan, the woman who read fate while she wrote it down: long letters of weather, politics and diagrams, and the only correspondence in the Upper Realm she had never once corrected. She addressed her as ‘esteemed correspondent’ and, in footnotes, as ‘that impossible girl’. She had always read the letters closely, and never the margins.",
     },
+    design: { accent: "#1f5550", accentDark: "#86cfc4", motif: "lotus", glyph: "墨" },
   },
 
   lingxiao: {
@@ -24,6 +25,7 @@ export const EXTRAS_F: Record<string, CompanionBookExtras> = {
       moqing:
         "Forty years ago a blind oracle had told a young marshal the day he would leave the Tribunal, to the hour, and the young marshal had laughed. He did not laugh about it now. Mo Qing was the only man under Heaven who had seen him coming, and there was one more date Ling Xiao meant to ask him for.",
     },
+    design: { accent: "#7a3b1c", accentDark: "#e5a27d", motif: "blade", glyph: "霄" },
   },
 
   moqing: {
@@ -40,6 +42,7 @@ export const EXTRAS_F: Record<string, CompanionBookExtras> = {
       xinglan:
         "He had found Xing Lan as a child beneath the Starfall Court and taught her to read the stars, and she had read further than he ever meant her to, all the way to the Script. He had known what Heaven meant to make of her and had not told her, and he had spent a long time since being gently, uselessly sorry.",
     },
+    design: { accent: "#2b4370", accentDark: "#9db6e6", motif: "crane", glyph: "宿" },
   },
 
   huaqing: {

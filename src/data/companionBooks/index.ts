@@ -1,4 +1,7 @@
-import type { ChoicePassages, CompanionBookExtras, CompanionBookText } from "./types";
+import { FLAVOUR_1 } from "./flavour1";
+import { FLAVOUR_2 } from "./flavour2";
+import { FLAVOUR_3 } from "./flavour3";
+import type { CompanionBookFlavour, ChoicePassages, CompanionBookExtras, CompanionBookText } from "./types";
 import { CHOICES_1 } from "./choices1";
 import { CHOICES_2 } from "./choices2";
 import { CHOICES_3 } from "./choices3";
@@ -21,7 +24,7 @@ import { EXTRAS_E } from "./extrasE";
 import { BOOKS_F } from "./booksF";
 import { EXTRAS_F } from "./extrasF";
 
-export type { BookDesign, BookMotif, BookPart, CompanionBookExtras, CompanionBookText } from "./types";
+export type { BookDesign, BookMotif, BookPart, CompanionBookExtras, CompanionBookFlavour, CompanionBookText } from "./types";
 
 /** Each companion's book prose, by companion id. */
 export const COMPANION_BOOKS: Record<string, CompanionBookText> = { ...BOOKS_A, ...BOOKS_B, ...BOOKS_C, ...BOOKS_D, ...BOOKS_E, ...BOOKS_F };
@@ -31,3 +34,7 @@ export const COMPANION_BOOK_EXTRAS: Record<string, CompanionBookExtras> = { ...E
 
 /** How she took each story choice, in her book: flag → companion id → passage. */
 export const CHOICE_PASSAGES: ChoicePassages = Object.assign({}, CHOICES_1, CHOICES_2, CHOICES_3, CHOICES_4, CHOICES_5, CHOICES_6, CHOICES_7, CHOICES_8);
+
+
+/** Her gift lead-ins and gathering openers, in her book's voice. */
+export const COMPANION_BOOK_FLAVOUR: Record<string, CompanionBookFlavour> = { ...FLAVOUR_1, ...FLAVOUR_2, ...FLAVOUR_3 };

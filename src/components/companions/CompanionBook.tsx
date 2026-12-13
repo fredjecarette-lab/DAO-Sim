@@ -3,6 +3,7 @@ import type { Companion, GameState } from "../../types/game";
 import { buildCompanionBook, type BookBlock, type BookChapter, type BookInterlude, type BookPlate } from "../../game/companionBook";
 import type { BookDesign } from "../../data/companionBooks";
 import { BookMotif, MotifRule } from "./BookMotif";
+import { bookThemeFor, capClass, themeStyle, ThemeDivider, ThemeFrame, type PageTheme } from "./bookThemes";
 import { loadCompanionTalks } from "../../data/companions";
 import { DaoImg } from "../DaoImg";
 import { Button, FullScreenPage, Panel } from "../ui";
@@ -58,14 +59,17 @@ export const CompanionBookPage: React.FC<{ open: boolean; onClose: () => void; g
     if (el && bodyRef.current) bodyRef.current.scrollTop = el.offsetTop - 8;
   };
   const motif = book?.design?.motif;
+  // A realm maiden's book has pages of its own (bookThemes.tsx); the rest wear their ink and ornament on the shared paper.
+  const theme = book?.cover ? bookThemeFor(c.id) : undefined;
+  const rule = (className?: string) => (theme ? <ThemeDivider theme={theme} className={className} /> : <MotifRule motif={motif} className={className} />);
   return (
     <FullScreenPage
       open={open}
       onClose={onClose}
       title={book?.title ?? c.name}
       bodyRef={bodyRef}
-      className={`book-type book-paper book-ink${book?.design ? " book-maiden" : ""}`}
-      style={inkVars(book?.design)}
+      className={`book-type book-paper book-ink${theme ? " book-themed" : ""}`}
+      style={theme ? { ...inkVars(book?.design), ...themeStyle(theme) } : inkVars(book?.design)}
       toolbar={
         book && book.parts.length > 1 ? (
           <div className="book-ink no-scrollbar flex gap-1.5 overflow-x-auto px-3 py-2" style={inkVars(book.design)}>
@@ -83,9 +87,9 @@ export const CompanionBookPage: React.FC<{ open: boolean; onClose: () => void; g
         ) : undefined
       }
     >
-      {book?.design && <MaidenFrame motif={book.design.motif} />}
+      {theme && <ThemeFrame theme={theme} />}
       {book && (
-        <div className="book-ink companion-book relative mx-auto max-w-2xl px-5 pb-16 pt-4" style={inkVars(book.design)}>
+        <div className={`book-ink companion-book ${capClass(theme)} relative mx-auto max-w-2xl px-5 pb-16 pt-4`} style={inkVars(book.design)}>
           <header className="relative mb-8 text-center">
             {book.cover && (
               <div aria-hidden className="book-cover -mx-5 -mt-4 mb-[-4.5rem] aspect-[16/8] overflow-hidden">
@@ -103,7 +107,7 @@ export const CompanionBookPage: React.FC<{ open: boolean; onClose: () => void; g
             </div>
             <h1 className="mt-3 font-heading text-[26px] leading-tight text-[color:var(--book-ink)]">{book.title}</h1>
             <p className="mt-1 text-[12px] italic text-ink-3">{c.name}</p>
-            <MotifRule motif={motif} className="mt-3" />
+            {rule("mt-3")}
             {book.prologue && <p className="story-prose mt-4 text-left text-[15px] leading-[1.75] text-ink">{sceneText(book.prologue)}</p>}
           </header>
           {book.parts.map((p) => (
@@ -111,7 +115,7 @@ export const CompanionBookPage: React.FC<{ open: boolean; onClose: () => void; g
               {p.plate && <Plate plate={p.plate} />}
               <p className="mt-6 text-center text-[11px] font-bold uppercase tracking-[0.3em] text-[color:var(--book-ink)]">Part {ROMAN[p.index]}</p>
               <h2 className="mt-1 text-center font-heading text-[24px] leading-tight text-ink">{p.title}</h2>
-              <MotifRule motif={motif} className="mt-3" />
+              {rule("mt-3")}
               {p.text && <p className="mt-4 text-center text-[14.5px] italic leading-[1.75] text-ink-2">{sceneText(p.text)}</p>}
               {p.items.map((it) =>
                 it.type === "chapter" ? (
@@ -119,12 +123,12 @@ export const CompanionBookPage: React.FC<{ open: boolean; onClose: () => void; g
                 ) : it.type === "plate" ? (
                   <Plate key={it.plate.key} plate={it.plate} />
                 ) : (
-                  <Interlude key={it.interlude.key} it={it.interlude} motif={motif} />
+                  <Interlude key={it.interlude.key} it={it.interlude} motif={motif} theme={theme} />
                 )
               )}
             </section>
           ))}
-          <MotifRule motif={motif} />
+          {rule()}
           {book.epilogue ? (
             <p className="mt-6 text-center font-heading text-[16px] italic leading-relaxed text-ink">{sceneText(book.epilogue)}</p>
           ) : (
@@ -140,18 +144,6 @@ export const CompanionBookPage: React.FC<{ open: boolean; onClose: () => void; g
     </FullScreenPage>
   );
 };
-
-/** A realm maiden's pages: a ruled frame in her ink, her ornament at its corners and faintly in the margin. It stays
- *  put while the page scrolls (fixed to the page, which is transformed, so it never covers the top bar). */
-const MaidenFrame: React.FC<{ motif: BookDesign["motif"] }> = ({ motif }) => (
-  <div aria-hidden className="pointer-events-none fixed inset-x-2 bottom-2 top-[58px] text-[color:var(--book-ink)]">
-    <div className="book-frame absolute inset-0" />
-    {["left-1 top-1", "right-1 top-1 rotate-90", "bottom-1 right-1 rotate-180", "bottom-1 left-1 -rotate-90"].map((pos) => (
-      <BookMotif key={pos} motif={motif} className={`absolute h-5 w-5 opacity-50 ${pos}`} />
-    ))}
-    <BookMotif motif={motif} className="absolute -bottom-6 -right-8 h-56 w-56 opacity-[0.06]" strokeWidth={1} />
-  </div>
-);
 
 const VARIANT_FRAME: Record<string, string> = {
   rift: "book-rift",
@@ -205,11 +197,15 @@ const Block: React.FC<{ b: BookBlock; first: boolean }> = ({ b, first }) => {
 };
 
 /** What happened between two chapters, as running prose: how she took a choice of yours, gifts, the notes she left. */
-const Interlude: React.FC<{ it: BookInterlude; motif?: BookDesign["motif"] }> = ({ it, motif }) => (
+const Interlude: React.FC<{ it: BookInterlude; motif?: BookDesign["motif"]; theme?: PageTheme }> = ({ it, motif, theme }) => (
   <aside className="mt-8">
-    <div aria-hidden className="mb-4 flex justify-center text-[color:var(--book-ink)] opacity-50">
-      {motif ? <BookMotif motif={motif} className="h-4 w-4" /> : <span className="text-[9px] tracking-[0.5em]">◆ ◆ ◆</span>}
-    </div>
+    {theme ? (
+      <ThemeDivider theme={theme} small className="mb-4" />
+    ) : (
+      <div aria-hidden className="mb-4 flex justify-center text-[color:var(--book-ink)] opacity-50">
+        {motif ? <BookMotif motif={motif} className="h-4 w-4" /> : <span className="text-[9px] tracking-[0.5em]">◆ ◆ ◆</span>}
+      </div>
+    )}
     <div className="space-y-4">
       {it.pieces.map((p, i) =>
         p.kind === "prose" ? (

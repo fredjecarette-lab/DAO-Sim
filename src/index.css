@@ -2612,3 +2612,56 @@ html[data-idle] .arms-rung-yours > button::after { animation-play-state: paused;
   color: #2b2117;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 }
+
+/* ---- Themed pages: a realm maiden's book and the Chronicle (components/companions/bookThemes.tsx) ----
+ * Her paper, a wash of colour, her pattern tile and the fibre; at night her own night paper and a brighter pattern. */
+.book-paper.book-themed {
+  background:
+    var(--bk-pattern) 0 0 / var(--bk-tile) var(--bk-tile),
+    var(--bk-glow),
+    var(--book-grain) 0 0 / 320px 320px,
+    var(--paper-noise),
+    linear-gradient(var(--bk-paper-a), var(--bk-paper-b)) !important;
+}
+:root[data-theme="dark"] .book-paper.book-themed {
+  background:
+    var(--bk-pattern-dark) 0 0 / var(--bk-tile) var(--bk-tile),
+    var(--bk-glow-dark),
+    linear-gradient(var(--bk-dark-a), var(--bk-dark-b)),
+    var(--book-grain) 0 0 / 320px 320px,
+    linear-gradient(#141210, #0b0a08) !important;
+}
+/* By lamplight the flourishes catch a little glow. */
+:root[data-theme="dark"] .bk-corner,
+:root[data-theme="dark"] .bk-divider {
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--book-ink) 45%, transparent));
+}
+/* A chapter's first letter, set in the theme's way. */
+.bk-cap-square .story-prose::first-letter {
+  border: 1px solid color-mix(in srgb, var(--book-ink) 55%, transparent);
+  padding: 0.06em 0.12em 0 0.1em;
+  margin-right: 0.14em;
+  line-height: 0.9;
+}
+.bk-cap-double .story-prose::first-letter {
+  border: 3px double color-mix(in srgb, var(--book-ink) 65%, transparent);
+  padding: 0.06em 0.14em 0.02em 0.12em;
+  margin-right: 0.14em;
+  line-height: 0.9;
+}
+.bk-cap-round .story-prose::first-letter {
+  border: 1px solid color-mix(in srgb, var(--book-ink) 50%, transparent);
+  background: color-mix(in srgb, var(--book-ink) 9%, transparent);
+  border-radius: 999px;
+  padding: 0.12em 0.2em 0.04em;
+  margin-right: 0.14em;
+  line-height: 0.9;
+}
+.bk-cap-tint .story-prose::first-letter {
+  background: color-mix(in srgb, var(--book-ink) 13%, transparent);
+  border-bottom: 2px solid color-mix(in srgb, var(--book-ink) 60%, transparent);
+  border-radius: 3px 3px 0 0;
+  padding: 0.08em 0.14em 0.02em;
+  margin-right: 0.14em;
+  line-height: 0.9;
+}

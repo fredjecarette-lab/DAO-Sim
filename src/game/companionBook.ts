@@ -16,7 +16,7 @@ import { dreamBeatById } from "./dreams";
 import { WEDDING_LINES } from "../data/household";
 import { SOVEREIGN_VOWS } from "../data/household/court";
 import { getDomainCourtByCompanion } from "../data/domains";
-import { CHOICE_PASSAGES, COMPANION_BOOKS, COMPANION_BOOK_EXTRAS, type BookDesign } from "../data/companionBooks";
+import { CHOICE_PASSAGES, COMPANION_BOOKS, COMPANION_BOOK_EXTRAS, COMPANION_BOOK_FLAVOUR, type BookDesign } from "../data/companionBooks";
 import { CONSEQUENCE_BY_FLAG, mendSceneFor } from "./consequences";
 import { journalOf, type JournalEntry, type JournalLine } from "./bookJournal";
 import { HANGOUTS } from "./livingTogether";
@@ -87,7 +87,7 @@ export interface CompanionBookView {
   /** Her story is complete: her fifth bond scene, her tale and her talks. */
   epilogue?: string;
   chapterCount: number;
-  /** Her book's own ink and ornament (the realm maidens). */
+  /** Her book's own ink, ornament and seal. */
   design?: BookDesign;
   /** A realm maiden's book opens on her realm. */
   cover?: string;
@@ -562,6 +562,7 @@ function bookFromJournal(state: GameState, c: Companion, entries: JournalEntry[]
   const she = h.he ? "he" : "she";
   const her = h.he ? "him" : "her";
   const wordLeads = leadIns(h.he);
+  const flavour = COMPANION_BOOK_FLAVOUR[id];
   const out: Omit<BookEvent, "seq">[] = [];
   const push = (key: string, at: number, build: () => BookChapter | null, items?: () => RawItem[]) =>
     out.push({ key, gate: 0, rank: 1, at, build, items });
@@ -578,7 +579,13 @@ function bookFromJournal(state: GameState, c: Companion, entries: JournalEntry[]
     const best = [...g].sort((a, b) => tasteRank(a.taste) - tasteRank(b.taste))[0];
     const names = [...new Set(g.map((x) => x.item))];
     const key = `j:gift:${g[0].at}`;
-    const lead = names.length > 1 ? `Over those days you brought ${her} gifts: ${joinAnd(names)}.` : `You brought ${her} a gift: ${names[0]}.`;
+    // Her own lead-in where it was written (data/companionBooks/flavour*.ts), else the plain one.
+    const own = flavour?.gifts[names.length > 1 ? "many" : "one"];
+    const lead = own?.length
+      ? personalize(pickLead(own, g[0].at).replace("{items}", joinAnd(names)).replace("{item}", names[0]))
+      : names.length > 1
+        ? `Over those days you brought ${her} gifts: ${joinAnd(names)}.`
+        : `You brought ${her} a gift: ${names[0]}.`;
     push(key, g[0].at, () => null, () =>
       best.text ? [{ type: "piece", key, piece: { kind: "quote", lead, text: personalize(best.text), thought: best.thought ? personalize(best.thought) : undefined } }] : []
     );
@@ -673,12 +680,16 @@ function bookFromJournal(state: GameState, c: Companion, entries: JournalEntry[]
       ]);
     } else if (e.k === "gathering") {
       const others = e.guests.filter((g) => g !== id);
+      const opener = flavour?.gatherings[e.occasion as keyof typeof flavour.gatherings];
       push(key, e.at, () => ({
-        ...chapterOf(key, GATHERING_LABEL[e.occasion] ?? "A gathering", others.length ? `With ${joinAnd(others.map(h.nameOf))}` : "Just the two of you", e.turns.flatMap((t): BookBlock[] => [
+        ...chapterOf(key, GATHERING_LABEL[e.occasion] ?? "A gathering", others.length ? `With ${joinAnd(others.map(h.nameOf))}` : "Just the two of you", [
+          ...(opener ? [{ kind: "prose" as const, text: personalize(opener) }] : []),
+          ...e.turns.flatMap((t): BookBlock[] => [
           ...(t.you ? [{ kind: "you" as const, text: t.you }] : []),
           ...(t.note ? [{ kind: "prose" as const, text: t.note }] : []),
           ...h.lineBlocks(t.lines),
-        ])),
+          ]),
+        ]),
         variant: "gathering",
         with: others,
       }));

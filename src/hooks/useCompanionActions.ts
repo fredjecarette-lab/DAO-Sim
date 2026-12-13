@@ -17,6 +17,7 @@ import { ChatMessage, CropKey, SectPulseChoice, SectPulseEvent } from "../types/
 import type { Companion, InterRomanceLink, ResourceKey } from "../types/game";
 import { PAIR_ARCS } from "../data/companions";
 import { addMendProgress } from "../game/consequences";
+import { journal, type JournalEntry } from "../game/bookJournal";
 import { arcOpen, arcProgress, arcRestRemaining, choiceVisible, stepGaps } from "../data/pairArcs";
 import { sound } from "../utils/sound";
 import type { GameState } from "../types/game";
@@ -168,7 +169,7 @@ export function useCompanionActions(
       const bothFemale =
         actorComp?.gender === "female" && targetComp?.gender === "female";
 
-      return {
+      const resolved: GameState = {
         ...prev,
         stones: prev.stones + (choice.stones ?? 0),
         righteous: prev.righteous + (choice.righteous ?? 0),
@@ -224,6 +225,19 @@ export function useCompanionActions(
         ),
         log: appendLog(prev.log, prev.day, `${ev.title}: ${choice.outcomeText}`),
       };
+      // Both their books: the scene, what you chose and how it ended.
+      const scene = (otherId: string): JournalEntry => ({
+        k: "court",
+        otherId,
+        kind: ev.kind,
+        title: ev.title,
+        summary: ev.summary,
+        lines: ev.dialogueLines?.map((l) => ({ who: l.speakerId, name: l.speakerName, text: l.text })),
+        you: choice.label,
+        outcome: choice.sceneText ? `${choice.sceneText}\n\n${choice.outcomeText}` : choice.outcomeText,
+        at: Date.now(),
+      });
+      return journal(journal(resolved, ev.actorId, scene(ev.targetId)), ev.targetId, scene(ev.actorId));
     });
 
     if (
@@ -451,7 +465,8 @@ export function useCompanionActions(
         ),
       };
       // A strained bond: gifts help win her back (one she loves counts more).
-      return addMendProgress(base, companionId, result.tasteLabel.includes("Loved") ? "lovedGift" : "gift");
+      const kept = journal(base, companionId, { k: "gift", item: itemDef.name, taste: result.tasteLabel, text: result.replyText, thought: result.innerThought, at: now });
+      return addMendProgress(kept, companionId, result.tasteLabel.includes("Loved") ? "lovedGift" : "gift");
     });
   };
 

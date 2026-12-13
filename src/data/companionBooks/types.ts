@@ -23,3 +23,46 @@ export interface CompanionBookText {
   /** The closing line once her story is complete (1–2 sentences). */
   epilogue: string;
 }
+
+/** The ornament drawn on her book (CompanionBook.tsx draws each): cover, part openers, quote cards. */
+export type BookMotif =
+  | "plum"
+  | "lotus"
+  | "bamboo"
+  | "frost"
+  | "flame"
+  | "wave"
+  | "cloud"
+  | "moon"
+  | "peony"
+  | "crane"
+  | "blade"
+  | "phoenix";
+
+/** Her book's own look: an ink colour and an ornament drawn from who she is. */
+export interface BookDesign {
+  /** Ink for her book on light paper (drop caps, rules, labels): a deep colour, contrast ≥ 4.5 on #f4ecdc. */
+  accent: string;
+  /** The same ink for dark mode: a lighter tint, contrast ≥ 4.5 on #1b1712. */
+  accentDark: string;
+  motif: BookMotif;
+  /** One Chinese character that stands for her (her seal on the cover), e.g. “霜”. */
+  glyph: string;
+}
+
+/**
+ * The rest of her book's prose: the passages for what happens between the written scenes, which differ from one
+ * game to the next (a rift and its mending, the people of the court she is tied to). Second person, past tense.
+ */
+export interface CompanionBookExtras {
+  /** Opens a rift, after a story choice of yours hurt her (whatever it was): the cold days (2–3 sentences). */
+  rift: string;
+  /** Closes it, once you made it right: how it felt between you after (2–3 sentences). */
+  mended: string;
+  /**
+   * What each companion she shares written scenes with is to her (friend, rival, sister, lover, enemy…), from her side:
+   * 1–3 sentences, shown before the first scene of the two of them in her book. Keyed by the other's id.
+   */
+  ties: Record<string, string>;
+  design: BookDesign;
+}

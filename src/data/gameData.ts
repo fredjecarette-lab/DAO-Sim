@@ -2494,6 +2494,7 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
     bookLog: isPlainRecord(parsed.bookLog) ? parsed.bookLog : undefined,
     bookNotes: isPlainRecord(parsed.bookNotes) ? parsed.bookNotes : undefined,
     talkReplies: isPlainRecord(parsed.talkReplies) ? parsed.talkReplies : undefined,
+    bookJournal: isPlainRecord(parsed.bookJournal) ? parsed.bookJournal : undefined,
     gatheringAiProse: parsed.gatheringAiProse !== undefined ? Boolean(parsed.gatheringAiProse) : true,
     techniqueMastery: sanitizeNumberRecord(parsed.techniqueMastery),
     companionChatMode: parsed.companionChatMode === "ai" ? "ai" : "scripted",

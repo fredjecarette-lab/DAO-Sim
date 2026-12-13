@@ -8,15 +8,19 @@
 // from the chat history still kept; when neither has them, the chapter shows her side alone.
 
 import type { ChatMessage, Companion, GameState } from "../types/game";
-import { COMPANION_MOMENTS, COMPANION_TALKS, JOINT_SCENES, getCompanionPack } from "../data/companions";
-import { getCompanionBondQuest } from "../data/storyQuests";
+import { COMPANION_MOMENTS, COMPANION_TALKS, JOINT_SCENES, PAIR_ARCS, getCompanionPack } from "../data/companions";
+import { getCompanionBondQuest, laterText } from "../data/storyQuests";
 import { MAIDEN_QUESTLINES } from "../data/skillsAndQuests";
 import { DREAMS, dreamFlag } from "../data/dreams";
 import { dreamBeatById } from "./dreams";
 import { WEDDING_LINES } from "../data/household";
 import { SOVEREIGN_VOWS } from "../data/household/court";
 import { getDomainCourtByCompanion } from "../data/domains";
-import { COMPANION_BOOKS } from "../data/companionBooks";
+import { COMPANION_BOOKS, COMPANION_BOOK_EXTRAS, type BookDesign } from "../data/companionBooks";
+import { CONSEQUENCE_BY_FLAG, mendSceneFor } from "./consequences";
+import { journalOf, type JournalEntry, type JournalLine } from "./bookJournal";
+import { HANGOUTS } from "./livingTogether";
+import { boudoirPortraits, nightPaintings, openLooks } from "../data/companionIllustrations";
 import { artFor } from "../data/artRegistry";
 import { personalize } from "./playerName";
 
@@ -24,7 +28,9 @@ export type BookBlock =
   | { kind: "prose"; text: string }
   | { kind: "you"; text: string }
   | { kind: "her"; text: string }
-  | { kind: "thought"; text: string };
+  | { kind: "thought"; text: string }
+  /** Someone else speaking (in her scenes with the court): their name, then the line. */
+  | { kind: "say"; who: string; name: string; text: string };
 
 export interface BookChapter {
   key: string;
@@ -34,21 +40,38 @@ export interface BookChapter {
   art?: string;
   /** A 16:9 painting (bond scenes, tales, shared nights); else 4:5. */
   wide?: boolean;
+  /** How the chapter is set: a rift or its mending, her scenes with the court, a day together. */
+  variant?: "rift" | "mend" | "court" | "together" | "gathering";
+  /** Others in the chapter (their small portraits by the title). */
+  with?: string[];
   blocks: BookBlock[];
 }
 
 export interface BookQuote {
   key: string;
+  /** Over the quote: “After your choice · The Unwritten Vow”, “Gifts · Moon Orchid”. */
+  label?: string;
   text: string;
   thought?: string;
+  /** How it landed: a story choice she took to heart (warm) or against you (cold). */
+  tone?: "warm" | "cold";
 }
 
-export type BookItem = { type: "chapter"; chapter: BookChapter } | { type: "quote"; quote: BookQuote };
+/** A full-page painting set between chapters (her in another outfit, a boudoir portrait). */
+export interface BookPlate {
+  key: string;
+  url: string;
+  caption: string;
+}
+
+export type BookItem = { type: "chapter"; chapter: BookChapter } | { type: "quote"; quote: BookQuote } | { type: "plate"; plate: BookPlate };
 
 export interface BookPartView {
   index: number;
   title: string;
   text?: string;
+  /** The part's frontispiece: her in another outfit. */
+  plate?: BookPlate;
   items: BookItem[];
 }
 
@@ -59,6 +82,8 @@ export interface CompanionBookView {
   /** Her story is complete: her fifth bond scene, her tale and her talks. */
   epilogue?: string;
   chapterCount: number;
+  /** Her book's own ink and ornament. */
+  design?: BookDesign;
 }
 
 /** A note she left you (a visit, a note under the door), kept for her book. */
@@ -83,7 +108,11 @@ interface BookEvent {
   seq: number;
   /** The bond scene this event is (closes a part), 1–5. */
   bond?: number;
+  /** When it happened, if the journal says (else bookLog, else story order). */
+  at?: number;
   build: () => BookChapter | null;
+  /** Instead of one chapter: what it puts in the book (quotes, a chapter and a plate…). */
+  items?: () => BookItem[];
 }
 
 const milestoneDefs = (id: string) => getCompanionPack(id)?.milestones ?? [];
@@ -102,6 +131,8 @@ export function bookEventKeys(state: GameState, c: Companion): string[] {
   if (isWed(state, id)) keys.push("wed");
   for (const js of JOINT_SCENES)
     if ((js.hostId === id || js.guestId === id) && (state.sceneLog?.[`joint_${js.id}`]?.count ?? 0) > 0) keys.push(`joint:${js.id}`);
+  for (const arc of PAIR_ARCS)
+    if (arc.a === id || arc.b === id) for (let n = 0; n < (state.pairArcs?.[arc.id]?.step ?? 0); n++) keys.push(`arc:${arc.id}:${n}`);
   return keys;
 }
 
@@ -203,8 +234,23 @@ export function buildCompanionBook(state: GameState, c: Companion): CompanionBoo
   const events: BookEvent[] = [];
   const ms = milestoneDefs(id);
   const keys = bookEventKeys(state, c);
+  const extras = COMPANION_BOOK_EXTRAS[id];
   let seq = 0;
   let runningGate = 0;
+  const nameOf = (who: string) => state.companions.find((x) => x.id === who)?.name ?? who;
+  // What another companion is to her, told before the first scene of the two of them in her book.
+  const tied = new Set<string>();
+  const tie = (other: string): BookBlock[] => {
+    if (tied.has(other)) return [];
+    tied.add(other);
+    const t = extras?.ties?.[other];
+    return t ? [{ kind: "prose", text: t }] : [];
+  };
+  const lineBlocks = (lines: JournalLine[] | undefined): BookBlock[] =>
+    (lines ?? []).flatMap((l): BookBlock[] => [
+      l.who === id ? { kind: "her", text: l.text } : l.who === "you" ? { kind: "you", text: l.text } : { kind: "say", who: l.who, name: l.name ?? nameOf(l.who), text: l.text },
+      ...(l.who === id && l.thought ? [{ kind: "thought" as const, text: l.thought }] : []),
+    ]);
 
   for (const key of keys) {
     const [kind, ref] = [key.slice(0, key.indexOf(":") < 0 ? key.length : key.indexOf(":")), key.slice(key.indexOf(":") + 1)];
@@ -304,18 +350,50 @@ export function buildCompanionBook(state: GameState, c: Companion): CompanionBoo
         seq,
         build: () =>
           chapterOf(key, other ? `A shared night · with ${other.name}` : "A shared night", js.title, [
+            ...(other ? tie(other.id) : []),
             { kind: "prose", text: js.invitation },
             { kind: "her", text: js.hostLine },
             { kind: "her", text: js.guestLine },
             { kind: "prose", text: js.scene },
           ], artFor("joint", js.id)),
       });
+    } else if (kind === "arc") {
+      const [arcId, nStr] = ref.split(":");
+      const n = Number(nStr);
+      const arc = PAIR_ARCS.find((x) => x.id === arcId);
+      const step = arc?.steps[n];
+      if (!arc || !step) continue;
+      const other = arc.a === id ? arc.b : arc.a;
+      const ch = step.choices[state.pairArcs?.[arc.id]?.choices?.[n] ?? -1];
+      const last = n === arc.steps.length - 1;
+      events.push({
+        key,
+        gate: Math.max(arc.minAffection ?? 0, step.req?.minAffection ?? 0),
+        rank: 1,
+        seq,
+        build: () => ({
+          ...chapterOf(key, `${arc.title} · ${roman(n + 1)}`, step.title, [
+            ...(n === 0 ? tie(other) : []),
+            { kind: "prose", text: step.scene },
+            ...(ch ? [{ kind: "you" as const, text: ch.label }, { kind: "prose" as const, text: laterText(ch.outcome, ch.outcomeAfter, state.storyFlags) }] : []),
+            ...(last ? [{ kind: "prose" as const, text: arc.epilogue }] : []),
+          ], artFor("arcs", `${arc.id}_${n + 1}`) ?? artFor("arcs", arc.id)),
+          variant: "court",
+          with: [other],
+        }),
+      });
     }
   }
 
+  // What the journal kept: the story choices that moved her, rifts and their mending, gifts, days together, her
+  // scenes with the court, gatherings. Amends wait for the mending they led to; gifts given in a row go together.
+  const journalEvents = bookFromJournal(state, c, journalOf(state, id), { tie, lineBlocks, nameOf, he });
+  for (const ev of journalEvents) events.push({ ...ev, seq: ++seq });
+
   // Story order for what came before the book kept times; then what it timed, as it happened.
-  const untimed = events.filter((e) => !times[e.key]).sort((a, b) => a.gate - b.gate || a.rank - b.rank || a.seq - b.seq);
-  const timed = events.filter((e) => times[e.key]).sort((a, b) => times[a.key] - times[b.key] || a.gate - b.gate || a.rank - b.rank || a.seq - b.seq);
+  const timeOf = (e: BookEvent) => e.at ?? times[e.key];
+  const untimed = events.filter((e) => !timeOf(e)).sort((a, b) => a.gate - b.gate || a.rank - b.rank || a.seq - b.seq);
+  const timed = events.filter((e) => timeOf(e)).sort((a, b) => timeOf(a)! - timeOf(b)! || a.gate - b.gate || a.rank - b.rank || a.seq - b.seq);
   const ordered = [...untimed, ...timed];
 
   // Her notes: those kept for the book, then what the visit log and the inbox still hold, without repeats.
@@ -337,7 +415,7 @@ export function buildCompanionBook(state: GameState, c: Companion): CompanionBoo
   // Place each note: a timed one after the last chapter that happened before it (a chapter's time is its recorded time,
   // or for older ones the time its words appear in the chat); an untimed one spread through the older chapters.
   const chatTime = (ev: BookEvent): number | undefined => {
-    if (times[ev.key]) return times[ev.key];
+    if (timeOf(ev)) return timeOf(ev);
     if (ev.key.startsWith("joint:")) return state.sceneLog?.[`joint_${ev.key.slice(6)}`]?.last;
     return undefined;
   };
@@ -373,11 +451,20 @@ export function buildCompanionBook(state: GameState, c: Companion): CompanionBoo
     text: text?.parts[i]?.text ? personalize(text.parts[i].text) : undefined,
     items: [],
   }));
+  // Each part after the first opens on her in another outfit (once you are friends; court dress once she is raised).
+  const looks = openLooks(c);
+  parts.forEach((p, i) => {
+    const look = i > 0 ? looks[(i - 1) % Math.max(1, looks.length)] : undefined;
+    if (look) p.plate = { key: `look_${i}`, url: look.url, caption: look.label };
+  });
   let part = 0;
   for (const q of afterIndex.get(-1) ?? []) parts[0].items.push({ type: "quote", quote: q });
   ordered.forEach((ev, i) => {
-    const chapter = ev.build();
-    if (chapter) parts[part].items.push({ type: "chapter", chapter });
+    if (ev.items) parts[part].items.push(...ev.items());
+    else {
+      const chapter = ev.build();
+      if (chapter) parts[part].items.push({ type: "chapter", chapter });
+    }
     for (const q of afterIndex.get(i) ?? []) parts[part].items.push({ type: "quote", quote: q });
     if (ev.bond) part = Math.min(5, Math.max(part, ev.bond));
   });
@@ -386,13 +473,163 @@ export function buildCompanionBook(state: GameState, c: Companion): CompanionBoo
   const heard = new Set(state.companionStoryProgress?.[id]?.completedEpisodes ?? []);
   const complete = (c.completedMilestones?.length ?? 0) >= 5 && (state.companionQuests?.[id] ?? 0) >= 4 && talks.every((t) => heard.has(t.id));
   const chapterCount = parts.reduce((s, p) => s + p.items.filter((x) => x.type === "chapter").length, 0);
+  // A part with only its frontispiece (no chapter, no quote) stays out.
+  for (const p of parts) if (p.items.length === 0) p.plate = undefined;
   return {
     title: text?.title ? personalize(text.title) : `${c.name}`,
     prologue: text?.prologue ? personalize(text.prologue) : undefined,
     parts: parts.filter((p) => p.items.length > 0),
     epilogue: complete && text?.epilogue ? personalize(text.epilogue) : undefined,
     chapterCount,
+    design: extras?.design,
   };
+}
+
+// ------------------------------------------------------------------------------------------------ the journal
+
+const NUMBER_WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+const counted = (n: number, one: string, many: string) => (n === 1 ? one : `${NUMBER_WORDS[n] ?? n} ${many}`);
+const joinAnd = (xs: string[]) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
+const GATHERING_LABEL: Record<string, string> = {
+  banquet: "A banquet",
+  hotspring: "At the hot spring",
+  council: "A council of the court",
+  tryst: "A night with the court",
+};
+const tasteRank = (t: string) => (/lov|ador|treasur/i.test(t) ? 0 : /lik|enjoy|pleas|warm/i.test(t) ? 1 : 2);
+
+interface JournalHelpers {
+  tie: (other: string) => BookBlock[];
+  lineBlocks: (lines: JournalLine[] | undefined) => BookBlock[];
+  nameOf: (id: string) => string;
+  he: boolean;
+}
+
+/** The journal as book events, each at the time it happened. */
+function bookFromJournal(state: GameState, c: Companion, entries: JournalEntry[], h: JournalHelpers): Omit<BookEvent, "seq">[] {
+  const id = c.id;
+  const extras = COMPANION_BOOK_EXTRAS[id];
+  const she = h.he ? "he" : "she";
+  const out: Omit<BookEvent, "seq">[] = [];
+  const push = (key: string, at: number, build: () => BookChapter | null, items?: () => BookItem[]) =>
+    out.push({ key, gate: 0, rank: 1, at, build, items });
+  let amends = { gift: 0, talk: 0, gathering: 0 };
+  let gifts: Extract<JournalEntry, { k: "gift" }>[] = [];
+  const nights = nightPaintings(c);
+  const boudoir = boudoirPortraits(c);
+  let nightCount = 0;
+
+  const flushGifts = () => {
+    if (gifts.length === 0) return;
+    const g = gifts;
+    gifts = [];
+    const best = [...g].sort((a, b) => tasteRank(a.taste) - tasteRank(b.taste))[0];
+    const names = [...new Set(g.map((x) => x.item))];
+    const key = `j:gift:${g[0].at}`;
+    push(key, g[0].at, () => null, () =>
+      best.text
+        ? [{ type: "quote", quote: { key, label: `${g.length > 1 ? "Gifts" : "A gift"} · ${joinAnd(names)}`, text: personalize(best.text), thought: best.thought ? personalize(best.thought) : undefined, tone: "warm" } }]
+        : []
+    );
+  };
+
+  for (const e of entries) {
+    if (e.k !== "gift") flushGifts();
+    const key = `j:${e.k}:${e.at}`;
+    if (e.k === "choice") {
+      const cons = CONSEQUENCE_BY_FLAG.get(e.flag);
+      const r = cons?.reactions.find((x) => x.companionId === id);
+      if (!cons || !r) continue;
+      if (e.strain) {
+        amends = { gift: 0, talk: 0, gathering: 0 };
+        push(key, e.at, () => ({
+          ...chapterOf(key, "A rift", cons.title, [
+            { kind: "prose", text: cons.ledger },
+            { kind: "her", text: r.line },
+            ...(extras?.rift ? [{ kind: "prose" as const, text: extras.rift }] : []),
+          ], undefined, false),
+          variant: "rift",
+        }));
+      } else {
+        push(key, e.at, () => null, () => [
+          { type: "quote", quote: { key, label: `After your choice · ${cons.title}`, text: personalize(r.line), tone: r.affection >= 0 ? "warm" : "cold" } },
+        ]);
+      }
+    } else if (e.k === "amend") {
+      amends[e.how === "lovedGift" ? "gift" : e.how]++;
+    } else if (e.k === "mend") {
+      const scene = mendSceneFor(c);
+      const opt = scene.options[e.option] ?? scene.options[0];
+      const took = [
+        amends.gift ? counted(amends.gift, "a gift", "gifts") : "",
+        amends.talk ? counted(amends.talk, "a talk", "talks") : "",
+        amends.gathering ? counted(amends.gathering, "an evening at the Pavilion", "evenings at the Pavilion") : "",
+      ].filter(Boolean);
+      amends = { gift: 0, talk: 0, gathering: 0 };
+      push(key, e.at, () => ({
+        ...chapterOf(key, "Making amends", "Making it right", [
+          ...(took.length ? [{ kind: "prose" as const, text: `It took ${joinAnd(took)} before ${she} would hear you out.` }] : []),
+          { kind: "prose", text: scene.opening },
+          { kind: "you", text: opt.label },
+          { kind: "her", text: opt.reply },
+          ...(extras?.mended ? [{ kind: "prose" as const, text: extras.mended }] : []),
+        ], undefined, false),
+        variant: "mend",
+      }));
+    } else if (e.k === "gift") {
+      gifts.push(e);
+    } else if (e.k === "together") {
+      const label =
+        e.kind === "hangout"
+          ? "A day together"
+          : e.kind === "kiss"
+          ? e.first ? "The first kiss" : "A kiss"
+          : e.kind === "night"
+          ? e.first ? "The first night" : "A night together"
+          : e.first ? "Sworn brothers" : "A shared jar";
+      const night = e.kind === "night" ? nightCount++ : -1;
+      const art = night >= 0 && nights.length ? nights[night % nights.length].url : undefined;
+      const plate = night >= 0 ? boudoir[night] : undefined;
+      const chapter = (): BookChapter => ({
+        ...chapterOf(key, label, e.title, [
+          { kind: "prose", text: e.scene },
+          ...(e.you ? [{ kind: "you" as const, text: e.you }] : []),
+          ...(e.reply ? [{ kind: "her" as const, text: e.reply }] : []),
+          ...(e.thought ? [{ kind: "thought" as const, text: e.thought }] : []),
+        ], art, false),
+        variant: "together",
+      });
+      push(key, e.at, chapter, () => [
+        { type: "chapter", chapter: chapter() },
+        ...(plate ? [{ type: "plate" as const, plate: { key: `${key}_plate`, url: plate.url, caption: plate.label } }] : []),
+      ]);
+    } else if (e.k === "court") {
+      push(key, e.at, () => ({
+        ...chapterOf(key, `The inner court · with ${h.nameOf(e.otherId)}`, e.title, [
+          ...h.tie(e.otherId),
+          { kind: "prose", text: e.summary },
+          ...h.lineBlocks(e.lines),
+          ...(e.you ? [{ kind: "you" as const, text: e.you }] : []),
+          { kind: "prose", text: e.outcome },
+        ]),
+        variant: "court",
+        with: [e.otherId],
+      }));
+    } else if (e.k === "gathering") {
+      const others = e.guests.filter((g) => g !== id);
+      push(key, e.at, () => ({
+        ...chapterOf(key, GATHERING_LABEL[e.occasion] ?? "A gathering", others.length ? `With ${joinAnd(others.map(h.nameOf))}` : "Just the two of you", e.turns.flatMap((t): BookBlock[] => [
+          ...(t.you ? [{ kind: "you" as const, text: t.you }] : []),
+          ...(t.note ? [{ kind: "prose" as const, text: t.note }] : []),
+          ...h.lineBlocks(t.lines),
+        ])),
+        variant: "gathering",
+        with: others,
+      }));
+    }
+  }
+  flushGifts();
+  return out;
 }
 
 function weddingChapter(state: GameState, c: Companion): BookChapter | null {
@@ -432,6 +669,7 @@ export function bookEventsBetween(prev: GameState, next: GameState, now = Date.n
     prev.companionQuests === next.companionQuests &&
     prev.maidenQuests === next.maidenQuests &&
     prev.sceneLog === next.sceneLog &&
+    prev.pairArcs === next.pairArcs &&
     prev.household === next.household &&
     prev.visitLog === next.visitLog &&
     prev.inbox === next.inbox &&

@@ -11,7 +11,8 @@ import type { ResourceKey } from "../types/game";
 import { bestiaryTier, monsterStats, zoneCreatures } from "../game/martialEngine";
 import { DOMAIN_COURTS, DOMAIN_STAGE_LABEL, courtProgress, domainStage, getDomainCourt } from "./domains";
 import { DREAMS } from "./dreams";
-import { getCompanionPack } from "./companions";
+import { COMPANION_TALKS, JOINT_SCENES, getCompanionPack } from "./companions";
+import { MAIDEN_QUESTLINES } from "./skillsAndQuests";
 import { MAIN_STORY_CHAPTERS } from "./mainStory";
 import {
   CROPS,
@@ -333,18 +334,42 @@ export function dreamPlates(id: string): { url: string; label: string }[] {
   ].filter((p) => p.url);
 }
 
-/** The CGs of her turning-point talks that exist (art/gemini/talks/<id>_t01|t05|t10). */
-export function talkPlates(id: string): { url: string; label: string }[] {
-  return [
-    ["t01", "Her first real talk"],
-    ["t05", "The middle of her story"],
-    ["t10", "Her last talk"],
-  ].map(([t, label]) => ({ url: artFor("talks", `${id}_${t}`) ?? "", label })).filter((p) => p.url);
+/** A gallery plate; `done` marks one whose scene has already played (seen before the gallery recorded it). */
+export type StoryPlate = { url: string; label: string; done?: boolean };
+
+const TALK_NUMBERS = Array.from({ length: 10 }, (_, i) => String(i + 1).padStart(2, "0"));
+
+/** Every talk painting she has (art/gemini/talks/<talk id>): named after the talk, in the order you heard them,
+ *  the rest in story order (her ten talks, then her ten days). */
+export function talkPlates(id: string, heard: string[] = []): StoryPlate[] {
+  const titles = new Map((COMPANION_TALKS[id] ?? []).map((t) => [t.id, t.title]));
+  const ids = [...TALK_NUMBERS.map((n) => `${id}_t${n}`), ...TALK_NUMBERS.map((n) => `${id}_life${n}`)];
+  const order = (tid: string) => (heard.includes(tid) ? heard.indexOf(tid) : heard.length + ids.indexOf(tid));
+  return ids
+    .map((tid) => ({ tid, url: artFor("talks", tid) ?? "", label: titles.get(tid) ?? (tid.includes("_life") ? `A day ${Number(tid.slice(-2))}` : `Talk ${Number(tid.slice(-2))}`), done: heard.includes(tid) }))
+    .filter((p) => p.url)
+    .sort((a, b) => order(a.tid) - order(b.tid))
+    .map(({ url, label, done }) => ({ url, label, done }));
 }
 
-/** Her tale's chapter paintings that exist (art/gemini/tale/<id>_1…4). */
-export function talePlates(id: string, titles: string[] = []): { url: string; label: string }[] {
-  return [1, 2, 3, 4].map((n) => ({ url: artFor("tale", `${id}_${n}`) ?? "", label: titles[n - 1] ?? `Chapter ${n}` })).filter((p) => p.url);
+/** Her tale's chapter paintings that exist (art/gemini/tale/<id>_1…4), then a sovereign's court tale (<id>_court1…3). */
+export function talePlates(id: string, titles: string[] = [], chaptersDone = 0, courtDone = 0): StoryPlate[] {
+  const court = MAIDEN_QUESTLINES.find((q) => q.companionId === id);
+  return [
+    ...[1, 2, 3, 4].map((n) => ({ url: artFor("tale", `${id}_${n}`) ?? "", label: titles[n - 1] ?? `Chapter ${n}`, done: chaptersDone >= n })),
+    ...[1, 2, 3].map((n) => ({
+      url: artFor("tale", `${id}_court${n}`) ?? "",
+      label: court?.steps[n - 1]?.title.replace(/^[IVXL]+\.\s*/, "") ?? `Court ${n}`,
+      done: courtDone >= n,
+    })),
+  ].filter((p) => p.url);
+}
+
+/** Her five bond scenes (art/gemini/milestones/<id>_m1…m5), in order, named after the scene. */
+export function bondPlates(id: string, done: string[] = []): StoryPlate[] {
+  return (getCompanionPack(id)?.milestones ?? [])
+    .map((m) => ({ url: artFor("milestones", m.id) ?? "", label: m.title, done: done.includes(m.id) }))
+    .filter((p) => p.url);
 }
 
 /** Story paintings outside the companions: the chapters of the tale and the regions' gathering moments. */
@@ -362,7 +387,9 @@ function storyPlates(): { id: string; url: string; title: string; subtitle: stri
 export function galleryUniverse(): string[] {
   const women = Object.keys(COMPANION_ART_SETS);
   return [
-    ...women.flatMap((id) => [...weddingPlates(id), ...dreamPlates(id), ...talePlates(id), ...talkPlates(id)].map((p) => p.url)),
+    ...women.flatMap((id) => [...weddingPlates(id), ...dreamPlates(id)].map((p) => p.url)),
+    // Every companion's talks, tales, bond scenes and shared nights (men's too).
+    ...artUrls(["talks", "tale", "milestones", "joint"]),
     ...Object.keys(DREAMS).flatMap((id) => dreamPlates(id).map((p) => p.url)),
     ...DOMAIN_COURTS.flatMap((d) => weddingPlates(d.companionId).map((p) => p.url)),
     ...storyPlates().map((p) => p.url),
@@ -1279,9 +1306,17 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
   for (const comp of state.companions) {
     if (!hasMetCompanion(state, comp)) continue;
     const taleTitles = (getCompanionPack(comp.id)?.bondQuest?.steps ?? []).map((st) => st.title);
-    const sets = [
-      { key: "talk", sub: "Tales", title: `${comp.name}: turning points`, plates: talkPlates(comp.id), hint: "Appears as you talk" },
-      { key: "tale", sub: "Tales", title: `${comp.name}: ${comp.gender === "male" ? "his" : "her"} tale`, plates: talePlates(comp.id, taleTitles), hint: "Appears as their tale unfolds" },
+    const heard = state.companionStoryProgress?.[comp.id]?.completedEpisodes ?? [];
+    const sets: { key: string; sub: string; title: string; plates: StoryPlate[]; hint: string }[] = [
+      { key: "bond", sub: "Milestone Event Scenes", title: `${comp.name}: bond scenes`, plates: bondPlates(comp.id, comp.completedMilestones), hint: "Appears as your bond grows" },
+      { key: "talk", sub: "Tales", title: `${comp.name}: talks`, plates: talkPlates(comp.id, heard), hint: "Appears as you talk" },
+      {
+        key: "tale",
+        sub: "Tales",
+        title: `${comp.name}: ${comp.gender === "male" ? "his" : "her"} tale`,
+        plates: talePlates(comp.id, taleTitles, state.companionQuests?.[comp.id] ?? 0, state.maidenQuests?.[comp.id] ?? 0),
+        hint: "Appears as their tale unfolds",
+      },
       ...(comp.gender !== "female" ? [] : [
       { key: "wed", sub: "Weddings", title: `${comp.name}: the wedding`, plates: weddingPlates(comp.id), hint: "Appears once you have wed her" },
       { key: "dream", sub: "Dreams Come True", title: `${comp.name}: ${DREAMS[comp.id]?.title ?? "her dream"}`, plates: dreamPlates(comp.id), hint: "Appears as her dream unfolds" },
@@ -1289,7 +1324,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
     ];
     for (const set of sets) {
       if (!set.plates.length) continue;
-      const seen = set.plates.filter((p) => seenPlate(p.url));
+      const seen = set.plates.filter((p) => p.done || seenPlate(p.url));
       entries.push({
         id: `art_${set.key}_${comp.id}`,
         category: "art_gallery",
@@ -1336,7 +1371,43 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
     });
   }
 
+  // Shared nights, in the order they come (data/companions/jointScenes.ts): each one's painting, once it has played.
+  const byId = (id: string) => state.companions.find((c) => c.id === id);
+  const nameOf = (id: string) => byId(id)?.name ?? id;
+  const known = (id: string) => {
+    const c = byId(id);
+    return Boolean(c && hasMetCompanion(state, c));
+  };
+  for (const js of JOINT_SCENES) {
+    const url = artFor("joint", js.id);
+    // Only nights between two women you know (no spoilers for the cast still to come).
+    if (!url || !known(js.hostId) || !known(js.guestId)) continue;
+    const seen = seenPlate(url) || (state.sceneLog?.[`joint_${js.id}`]?.count ?? 0) > 0;
+    const subtitle = `Shared night · ${nameOf(js.hostId)} & ${nameOf(js.guestId)}`;
+    entries.push({
+      id: `art_joint_${js.id}`,
+      category: "art_gallery",
+      subCategory: "Milestone Event Scenes",
+      title: js.title,
+      subtitle,
+      regionOrOrigin: "Inner Pavilion",
+      threatOrTier: "Shared night",
+      unlocked: seen,
+      galleryTotal: 1,
+      unlockHint: "Appears here once the night has happened",
+      summary: subtitle,
+      loreText: subtitle,
+      traitsOrSpecs: [subtitle],
+      spoilsOrEffects: "1 painting",
+      imageUrl: url,
+      galleryImages: [{ label: js.title, imageUrl: url, caption: subtitle }],
+      accentColor: "crimson",
+    });
+  }
+
+  // The older stand-in scene paintings: kept only once seen (the painted scenes above have replaced them).
   for (const cg of MILESTONE_CG_GALLERY) {
+    if (!seenPlate(cg.imageUrl)) continue;
     entries.push({
       id: `art_${cg.id}`,
       category: "art_gallery",

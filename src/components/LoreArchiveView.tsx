@@ -299,7 +299,9 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
                 aspect={aspect}
                 filter={entry.imageFilter}
                 onOpen={() =>
-                  (entry.galleryImages?.length ?? 0) > 1 ? openEntryLightbox(entry) : openPlateInGalleryLightbox(entry.imageUrl!, entry.title)
+                  (entry.galleryImages?.length ?? 0) > 1
+                    ? openEntryLightbox(entry)
+                    : openPlateInGalleryLightbox(entry.imageUrl!, entry.galleryImages?.[0]?.label || entry.title)
                 }
               />
             ) : null

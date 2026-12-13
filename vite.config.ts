@@ -66,14 +66,17 @@ async function writeSmallCopies(dir: string): Promise<void> {
  *   companion and pose figures, props, cities and domains, drawn inside a page (a scene, a banner, a tile). A phone
  *   decoded 8 MB per region painting for a 64 px banner, dropped it when it scrolled away and decoded it again on the
  *   way back: scrolling a skill's materials stuttered (Dec 2026). Full-screen paintings keep the original.
+ * - `?thumb` (432 px on the short side): the story paintings (book plates, tales, talks, bond scenes, dreams, nights,
+ *   weddings…) as the Gallery's tiles show them. The Gallery decoded 175 megapixels of originals to show 29 and its
+ *   first scroll dropped frames (Dec 2026); the lightbox and the books keep the originals.
  */
 function smallArtCopies() {
-  const SIZE: Record<string, number> = {small: 192, mid: 1080};
+  const SIZE: Record<string, number> = {small: 192, mid: 1080, thumb: 432};
   return {
     name: 'small-art-copies',
     enforce: 'pre' as const,
     async load(this: { emitFile: (f: { type: 'asset'; name: string; source: Buffer }) => string }, id: string) {
-      const m = /\?(small|mid)$/.exec(id);
+      const m = /\?(small|mid|thumb)$/.exec(id);
       if (!id.includes('/src/art/gemini/') || !m) return undefined;
       const file = id.slice(0, -m[0].length);
       if (process.env.NODE_ENV !== 'production' && !(globalThis as {__smallBuild?: boolean}).__smallBuild) {
@@ -84,11 +87,12 @@ function smallArtCopies() {
       let source: Buffer;
       try {
         const sharp = (await import('sharp')).default;
-        source = await sharp(file).resize({width: edge, height: edge, fit: 'inside', withoutEnlargement: true}).webp({quality: m[1] === 'mid' ? 88 : 86, alphaQuality: 100}).toBuffer();
+        // small and mid cap the long side; thumb sets the short side (a tile is cropped to its own shape).
+        source = await sharp(file).resize({width: edge, height: edge, fit: m[1] === 'thumb' ? 'outside' : 'inside', withoutEnlargement: true}).webp({quality: m[1] === 'small' ? 86 : m[1] === 'mid' ? 88 : 82, alphaQuality: 100}).toBuffer();
       } catch {
         source = fs.readFileSync(file);
       }
-      const ref = this.emitFile({type: 'asset', name: (m[1] === 'mid' ? 'm-' : 's-') + path.basename(file).replace(/\.(png|jpg)$/i, '.webp'), source});
+      const ref = this.emitFile({type: 'asset', name: ({small: 's-', mid: 'm-', thumb: 't-'} as Record<string, string>)[m[1]] + path.basename(file).replace(/\.(png|jpg)$/i, '.webp'), source});
       return `export default import.meta.ROLLUP_FILE_URL_${ref};`;
     },
   };

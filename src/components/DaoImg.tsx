@@ -34,8 +34,6 @@ export const DaoImg: React.FC<DaoImgProps> = ({
   ...rest
 }) => {
   const imgRef = useRef<HTMLImageElement | null>(null);
-  // "ready": show as is; "loading": invisible until it arrives; "in": fading in.
-  const [phase, setPhase] = useState<"ready" | "loading" | "in">("ready");
   const [attempt, setAttempt] = useState(0);
   const [retryTick, setRetryTick] = useState(0);
   const [failed, setFailed] = useState(false);
@@ -60,10 +58,14 @@ export const DaoImg: React.FC<DaoImgProps> = ({
       ? `${src}${src.includes("?") ? "&" : "?"}_r=${retryTick}`
       : src;
 
-  // Before the first paint of a new picture: already decoded (cached) shows straight away.
+  // Before the first paint of a new picture: already decoded (cached) shows straight away; else it stays invisible
+  // ("loading") until it arrives, then fades in ("in"). The attribute is set on the element directly, never through
+  // React state: a re-render of every tile as its picture arrived cost a phone frames in a long gallery (Dec 2026).
   useLayoutEffect(() => {
     const el = imgRef.current;
-    setPhase(el && el.complete && el.naturalWidth > 0 ? "ready" : "loading");
+    if (!el) return;
+    if (el.complete && el.naturalWidth > 0) el.removeAttribute("data-dao-img");
+    else el.setAttribute("data-dao-img", "loading");
   }, [effectiveSrc]);
 
   if (failed && fallback) {
@@ -74,12 +76,14 @@ export const DaoImg: React.FC<DaoImgProps> = ({
     <img
       {...rest}
       ref={imgRef}
-      data-dao-img={phase === "ready" ? undefined : phase}
       onLoad={(e) => {
         // Arrived while its window was still holding back (useWindowReady): the window's entrance is
         // the reveal, so no fade of its own.
-        const waiting = noFade || Boolean(e.currentTarget.closest("[data-window-wait]"));
-        setPhase((p) => (p === "loading" ? (waiting ? "ready" : "in") : p));
+        const el = e.currentTarget;
+        if (el.getAttribute("data-dao-img") === "loading") {
+          if (noFade || el.closest("[data-window-wait]")) el.removeAttribute("data-dao-img");
+          else el.setAttribute("data-dao-img", "in");
+        }
         rest.onLoad?.(e);
       }}
       src={effectiveSrc}

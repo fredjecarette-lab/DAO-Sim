@@ -27,6 +27,11 @@ import {
 import { About, ArtThumb } from "./world/parts";
 import { Lightbox, LightboxPlate } from "./world/Lightbox";
 import { pauseArtSeen } from "../game/artSeen";
+import { thumbFor } from "../data/artRegistry";
+import { smallArt } from "../utils/smallArt";
+
+/** A tile shows the painting's tile copy (432 px short side) or the portrait's small copy; the lightbox opens the original. */
+const tileArt = (url: string) => smallArt(thumbFor(url)) ?? url;
 
 interface LoreArchiveViewProps {
   game: GameState;
@@ -73,7 +78,8 @@ const PlateTile: React.FC<{
   >
     <span className={cx("relative block w-full overflow-hidden bg-[#18191e]", aspect)}>
       <DaoImg
-        src={src}
+        noFade
+        src={tileArt(src)}
         alt={alt}
         style={filter ? { filter } : undefined}
         className={cx(
@@ -510,7 +516,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
                     >
                       {entry.imageUrl ? (
                         <ArtThumb
-                          src={entry.imageUrl}
+                          src={tileArt(entry.imageUrl)}
                           alt=""
                           style={entry.imageFilter ? { filter: entry.imageFilter } : undefined}
                           className={cx("h-12 w-12", !entry.unlocked && "opacity-60 grayscale")}

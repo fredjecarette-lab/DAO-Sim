@@ -62,7 +62,7 @@ const PETITIONER: Record<string, string> = {
   child: "A village child of about ten in a too-big jacket, holding a basket with something wrapped in cloth, standing very straight and very frightened.",
 };
 
-const hallRows = (["hall", "hall_empress", "hall_realms", "seal_rite"] as const).filter((id) => !has("throne", id));
+const hallRows = (["hall", "hall_empress", "hall_realms", "conclave", "seal_rite"] as const).filter((id) => !has("throne", id));
 /** A grave case's text as a painting prompt: the player and the region named plainly, no stage directions. */
 const prompt = (t: string) =>
   t
@@ -144,6 +144,7 @@ ${otherRows.map((p) => `### \`audience/${p.id}.webp\` · ${p.title}\n- **The cas
 - \`references/companions/\`: the companions who may hold the offices (${fitIds.map((id) => roster.get(id)!.name).join(", ")}),
   for the style only; none of them is in these pictures.
 - \`references/hall_style.webp\`: an existing painting of Cloudpeak's grand halls, for the architecture and palette.
+- \`references/throne/\`: the Hall of the Sovereign as already painted; “the same hall as throne/hall” means this one.
 - \`references/regions/\`: the painting of each region a case happens in, to match the place.
 - \`references/finished_cases/\`: case paintings already in the game; please keep the same hand and format.
 
@@ -181,6 +182,13 @@ if (zi > 0 && process.argv[zi + 1]) {
   }
   const hall = path.join(ROOT, "src/assets/images/bldg_pavilion_grand_1794998418477.webp");
   if (fs.existsSync(hall)) fs.copyFileSync(hall, path.join(tmp, "references/hall_style.webp"));
+  // The hall as already painted ("the same hall as throne/hall"): the new hall pictures must match it.
+  const halls = path.join(tmp, "references/throne");
+  fs.mkdirSync(halls, { recursive: true });
+  for (const id of ["hall", "hall_empress", "hall_realms", "conclave", "seal_rite"]) {
+    const f = path.join(ROOT, "src/art/gemini/throne", `${id}.webp`);
+    if (fs.existsSync(f)) fs.copyFileSync(f, path.join(halls, `${id}.webp`));
+  }
   // The regions the other cases happen in, and finished case paintings to match.
   const art = path.join(ROOT, "src/art/gemini");
   const regions = path.join(tmp, "references/regions");

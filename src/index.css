@@ -1849,6 +1849,85 @@ img[data-dao-img="in"] {
   from { opacity: 0; transform: translateX(18px); }
   to { opacity: 1; transform: translateX(0); }
 }
+/* The Chronicle (story/Chronicle.tsx): the main story as imperial annals, in gold and vermilion (the companion books
+   are warmer, each in its own ink). A double gold frame, chapter numerals in gold seals, a boxed gold initial,
+   your choices as decrees under a vermilion stamp. */
+.chronicle {
+  --book-ink: var(--gold);
+}
+.chronicle-frame {
+  border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
+  outline-offset: 3px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--gold) 5%, var(--paper-4));
+}
+.chronicle-seal,
+.chronicle-stamp {
+  background: var(--vermilion);
+  color: var(--paper-4);
+  border-radius: 3px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+}
+.chronicle-plate > :first-child {
+  border: 1px solid color-mix(in srgb, var(--gold) 60%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.chronicle-numeral {
+  border-radius: 9999px;
+  border: 1px solid var(--gold);
+  outline: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  outline-offset: 2px;
+  background: var(--paper-4);
+  color: var(--gold);
+}
+.chronicle-prose {
+  text-align: justify;
+  hyphens: auto;
+}
+.chronicle .story-prose::first-letter {
+  color: var(--gold);
+  font-size: 2.9em;
+  padding: 0.04em 0.12em 0 0.1em;
+  margin-right: 0.12em;
+  border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  line-height: 0.9;
+}
+.chronicle-decree {
+  border-top: 1px solid color-mix(in srgb, var(--gold) 40%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--gold) 40%, transparent);
+  background: color-mix(in srgb, var(--vermilion) 4%, transparent);
+}
+
+/* Companion books (companions/CompanionBook.tsx): each book's own ink (data/companionBooks designs), a seal, and
+   tinted frames for a rift and its mending. */
+.book-ink {
+  --book-ink: var(--book-ink-light, var(--vermilion));
+}
+:root[data-theme="dark"] .book-ink {
+  --book-ink: var(--book-ink-dark, var(--vermilion-2));
+}
+.companion-book .story-prose::first-letter {
+  color: var(--book-ink);
+}
+.book-seal {
+  background: var(--book-ink);
+  color: var(--paper-4);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+}
+:root[data-theme="dark"] .book-seal {
+  color: #1b1712;
+}
+.book-rift {
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  border-left: 3px solid color-mix(in srgb, var(--ink) 35%, transparent);
+}
+.book-mend {
+  background: color-mix(in srgb, var(--book-ink) 7%, transparent);
+  border-left: 3px solid color-mix(in srgb, var(--book-ink) 55%, transparent);
+}
 /* A drop cap opens each scene, like a printed tale. */
 .story-prose::first-letter {
   float: left;

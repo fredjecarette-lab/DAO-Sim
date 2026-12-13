@@ -104,7 +104,9 @@ import { stepLifeSkills } from "../src/game/skillsEngine";
 import { CULTIVATION_TUNING } from "../src/data/cultivation/tuning";
 import type { Companion, DialogueTone, GameState, GearInstance, GearRarity } from "../src/types/game";
 import { COMPANION_TALKS, REACH_OUTS, loadCompanionTalks } from "../src/data/companions";
-import { COMPANION_BOOKS } from "../src/data/companionBooks";
+import { COMPANION_BOOKS, COMPANION_BOOK_EXTRAS } from "../src/data/companionBooks";
+import { journal, journalGathering } from "../src/game/bookJournal";
+import { PAIR_ARCS } from "../src/data/companions";
 import { bookEventsBetween, buildCompanionBook } from "../src/game/companionBook";
 import { WEDDING_BOND_SCENES } from "../src/data/domains";
 import { buildBlocker, getNextSteps, huntStep } from "../src/components/shell/nextStep";
@@ -3063,6 +3065,68 @@ async function pacingTests() {
     const back = normalizeState(JSON.parse(JSON.stringify({ ...s2, ...rec })));
     assert.equal(back.bookLog?.linyue?.["ep:linyue_m02"], 1000, "book times lost on load");
     assert.deepEqual(back.talkReplies?.linyue_t01, picks, "talk replies lost on load");
+  });
+
+  test("her book, as you live it: a rift and its mending, her court, gatherings, days together, pair tales, her own look", () => {
+    // Every companion: a rift, its mending, every tie the scenes call for, and a readable ink in both themes.
+    const lum = (hex: string) => {
+      const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const contrast = (a: string, b: string) => {
+      const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+      return (x + 0.05) / (y + 0.05);
+    };
+    const s0 = fresh();
+    for (const c of s0.companions) {
+      const e = COMPANION_BOOK_EXTRAS[c.id];
+      assert.ok(e?.rift && e.mended && e.design?.glyph && e.design.motif, `book extras missing for ${c.id}`);
+      assert.ok(contrast(e.design.accent, "#f4ecdc") >= 4.5 && contrast(e.design.accentDark, "#1b1712") >= 4.5, `${c.id}'s book ink is hard to read`);
+    }
+    const tieNeeded = new Set<string>();
+    for (const a of PAIR_ARCS) tieNeeded.add(`${a.a}>${a.b}`).add(`${a.b}>${a.a}`);
+    for (const k of tieNeeded) {
+      const [a, b] = k.split(">");
+      assert.ok(COMPANION_BOOK_EXTRAS[a]?.ties?.[b], `no tie for ${a} about ${b}`);
+    }
+
+    // Lin Yue: a choice that hurts her, three things you do to win her back, then making amends.
+    const hurt = CHOICE_CONSEQUENCES.find((x) => x.reactions.some((r) => r.companionId === "linyue" && r.strain && r.affection < 0))!;
+    let s = { ...s0, companions: s0.companions.map((c) => (c.id === "linyue" || c.id === "sutang" ? { ...c, recruited: true, affection: 60, trust: 60 } : c)) } as GameState;
+    s = applyChoiceConsequence(s, hurt.flag, 1000);
+    assert.ok(s.companions.find((c) => c.id === "linyue")!.strained, "the choice should strain her");
+    s = addMendProgress(s, "linyue", "lovedGift", 2000);
+    s = addMendProgress(s, "linyue", "talk", 3000);
+    for (let d = 1; !mendReady(s.companions.find((c) => c.id === "linyue")!) && d < 20; d++) {
+      s = addMendProgress(s, "linyue", "talk", 3000 + d * 86_400_000);
+      s = addMendProgress(s, "linyue", "gathering", 3000 + d * 86_400_000);
+    }
+    s = mendBond(s, "linyue", 0, 5_000_000_000);
+    assert.equal(s.companions.find((c) => c.id === "linyue")!.strained, undefined, "amends should end the rift");
+    // A court scene with Su Tang, then a gathering, then a day together.
+    s = journal(journal(s, "linyue", { k: "court", otherId: "sutang", kind: "tea", title: "Osmanthus", summary: "Cakes and rumours.", lines: [{ who: "sutang", name: "Su Tang", text: "Eat." }, { who: "linyue", name: "Lin Yue", text: "What's the third?" }], you: "Sit down.", outcome: "She laughs.", at: 6_000_000_000 }), "sutang", { k: "court", otherId: "linyue", kind: "tea", title: "Osmanthus", summary: "Cakes and rumours.", outcome: "She laughs.", at: 6_000_000_000 });
+    s = journalGathering({ ...s, gathering: { invitedIds: ["linyue", "sutang"], occasion: "council", turns: [{ id: "t", playerLine: "Speak freely.", beats: [{ id: "b", speakerId: "sutang", speakerName: "Su Tang", text: "Then I will." }], timestamp: 1 }], followUpChoices: [] } }, 7_000_000_000);
+    s = spendTime({ ...s, gathering: null }, "linyue", "tea", 0, 8_000_000_000);
+    const lin = s.companions.find((c) => c.id === "linyue")!;
+    const book = buildCompanionBook(s, lin);
+    const chapters = book.parts.flatMap((p) => p.items.flatMap((x) => (x.type === "chapter" ? [x.chapter] : [])));
+    const labels = chapters.map((c) => c.label);
+    assert.deepEqual(labels.slice(-5), ["A rift", "Making amends", "The inner court · with Su Tang", "A council of the court", "A day together"], `book order: ${labels.join(" / ")}`);
+    const mend = chapters.find((c) => c.variant === "mend")!;
+    assert.ok(/^It took a gift, .*talks and .*evening/.test(mend.blocks[0].text), `what it took: ${mend.blocks[0].text}`);
+    assert.ok(mend.blocks.some((b) => b.text === personalize(COMPANION_BOOK_EXTRAS.linyue.mended)), "her mending passage is missing");
+    const court = chapters.find((c) => c.variant === "court")!;
+    assert.equal(court.blocks[0].text, personalize(COMPANION_BOOK_EXTRAS.linyue.ties.sutang), "the tie should open her first scene with Su Tang");
+    assert.ok(court.blocks.some((b) => b.kind === "say" && b.name === "Su Tang") && court.blocks.some((b) => b.kind === "her"), "court lines: hers and Su Tang's");
+    assert.ok(book.design?.glyph, "her book's look");
+    // The pair tale: each step you took with another companion, with your choice.
+    const arc = PAIR_ARCS.find((a) => a.a === "linyue" || a.b === "linyue")!;
+    const sa = { ...s, pairArcs: { [arc.id]: { step: 1, lastAt: 1, choices: [0] } } } as GameState;
+    const arcCh = buildCompanionBook(sa, lin).parts.flatMap((p) => p.items.flatMap((x) => (x.type === "chapter" ? [x.chapter] : []))).find((c) => c.key === `arc:${arc.id}:0`);
+    assert.ok(arcCh?.blocks.some((b) => b.kind === "you" && b.text === arc.steps[0].choices[0].label), "the pair tale's step and your choice");
+    // The journal survives a save and a load.
+    const back = normalizeState(JSON.parse(JSON.stringify(s)));
+    assert.equal(back.bookJournal?.linyue?.length, s.bookJournal?.linyue?.length, "journal lost on load");
   });
 
   test("Cardinal Yin meets one fate: Hua Qian's cell and Leng Shuang's judgment exclude each other", () => {

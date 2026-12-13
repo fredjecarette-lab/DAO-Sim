@@ -1499,6 +1499,8 @@ export interface GameState {
   bookLog?: Record<string, Record<string, number>>;
   /** Her book: the notes and letters she left you, kept for good (the visit log and inbox only keep the latest). */
   bookNotes?: Record<string, import("../game/companionBook").BookNote[]>;
+  /** Her book's journal: choices that moved her, rifts and amends, gifts, days together, court scenes, gatherings. */
+  bookJournal?: Record<string, import("../game/bookJournal").JournalEntry[]>;
   /** Your reply in each part of each talk you finished (talk id → option ids), for her book. */
   talkReplies?: Record<string, string[]>;
   /** How the court took your latest story choice (shown on the Dao Path until dismissed). */

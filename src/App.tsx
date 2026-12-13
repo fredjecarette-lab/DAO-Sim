@@ -127,6 +127,7 @@ import { useDomainActions } from "./hooks/useDomainActions";
 import { addToInbox, clearInboxHints, markInboxRead, pruneInbox } from "./game/inbox";
 import { courtTaleArt, taleArt } from "./components/companions/taleArt";
 import { bookEventsBetween } from "./game/companionBook";
+import { journalGathering } from "./game/bookJournal";
 import { useWorldActions } from "./hooks/useWorldActions";
 import { useCompanionActions } from "./hooks/useCompanionActions";
 import { canPlantCrop, gainFarmingHarvest, meditationTapXp } from "./game/skillsEngine";
@@ -2669,7 +2670,7 @@ export default function App() {
       setGame((prev) => {
         const rates = calculateEconomyRates(prev);
         return {
-          ...prev,
+          ...journalGathering(prev),
           storyFlags: recordPavilionFlag(prev.storyFlags),
           counters: { ...prev.counters, gatherings: (prev.counters.gatherings ?? 0) + 1 },
           companions: applyGatheringDeltas(
@@ -2692,7 +2693,7 @@ export default function App() {
       setGame((prev) => {
         const rates = calculateEconomyRates(prev);
         return {
-          ...prev,
+          ...journalGathering(prev),
           storyFlags: recordPavilionFlag(prev.storyFlags),
           counters: { ...prev.counters, gatherings: (prev.counters.gatherings ?? 0) + 1 },
           companions: applyGatheringDeltas(
@@ -2826,7 +2827,7 @@ export default function App() {
 
   const handleEndGathering = () => {
     setGatheringError(null);
-    setGame((prev) => ({ ...prev, gathering: null }));
+    setGame((prev) => ({ ...journalGathering(prev), gathering: null }));
   };
 
   const handleSelectDialogueOption = async (

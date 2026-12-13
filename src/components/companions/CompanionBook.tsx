@@ -1,10 +1,13 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import type { Companion, GameState } from "../../types/game";
-import { buildCompanionBook, type BookBlock, type BookChapter, type BookQuote } from "../../game/companionBook";
+import { buildCompanionBook, type BookBlock, type BookChapter, type BookPlate, type BookQuote } from "../../game/companionBook";
+import type { BookDesign } from "../../data/companionBooks";
+import { BookMotif, MotifRule } from "./BookMotif";
 import { loadCompanionTalks } from "../../data/companions";
 import { DaoImg } from "../DaoImg";
 import { Button, FullScreenPage, Panel } from "../ui";
 import { sceneText } from "../ui/SceneText";
+import { smallArt } from "../../utils/smallArt";
 
 const ROMAN = ["I", "II", "III", "IV", "V", "VI"];
 
@@ -25,8 +28,8 @@ export const CompanionBookTile: React.FC<{ c: Companion; game: GameState }> = ({
     <>
       <Panel>
         <button type="button" onClick={() => setOpen(true)} className="pressable flex w-full items-center gap-3 text-left">
-          <span aria-hidden className="grid h-11 w-11 shrink-0 place-items-center rounded-md border border-gold/50 bg-paper-4 font-heading text-[20px] text-vermilion">
-            書
+          <span aria-hidden className="book-ink grid h-11 w-11 shrink-0 place-items-center rounded-md border border-[color:var(--book-ink)]/50 bg-paper-4 font-heading text-[20px] text-[color:var(--book-ink)]" style={inkVars(book.design)}>
+            {book.design?.glyph ?? "書"}
           </span>
           <span className="min-w-0 flex-1">
             <span className="block font-heading text-[15.5px] leading-snug text-ink">{book.title}</span>
@@ -42,13 +45,19 @@ export const CompanionBookTile: React.FC<{ c: Companion; game: GameState }> = ({
   );
 };
 
+/** Her book's ink, for both themes (index.css: .book-ink picks the dark one in the dark theme). */
+const inkVars = (d?: BookDesign): React.CSSProperties =>
+  ({ "--book-ink-light": d?.accent ?? "var(--vermilion)", "--book-ink-dark": d?.accentDark ?? "var(--vermilion-2)" }) as React.CSSProperties;
+
 export const CompanionBookPage: React.FC<{ open: boolean; onClose: () => void; game: GameState; c: Companion }> = ({ open, onClose, game, c }) => {
   const bodyRef = useRef<HTMLDivElement>(null);
   const book = useMemo(() => (open ? buildCompanionBook(game, c) : null), [open, game, c]);
+  const people = useMemo(() => new Map(game.companions.map((x) => [x.id, x])), [game.companions]);
   const jump = (i: number) => {
     const el = bodyRef.current?.querySelector(`[data-part="${i}"]`) as HTMLElement | null;
     if (el && bodyRef.current) bodyRef.current.scrollTop = el.offsetTop - 8;
   };
+  const motif = book?.design?.motif;
   return (
     <FullScreenPage
       open={open}
@@ -57,13 +66,13 @@ export const CompanionBookPage: React.FC<{ open: boolean; onClose: () => void; g
       bodyRef={bodyRef}
       toolbar={
         book && book.parts.length > 1 ? (
-          <div className="no-scrollbar flex gap-1.5 overflow-x-auto px-3 py-2">
+          <div className="book-ink no-scrollbar flex gap-1.5 overflow-x-auto px-3 py-2" style={inkVars(book.design)}>
             {book.parts.map((p) => (
               <button
                 key={p.index}
                 type="button"
                 onClick={() => jump(p.index)}
-                className="pressable shrink-0 rounded-full border border-gold/40 bg-paper-4 px-3 py-1 font-heading text-[13px] text-ink"
+                className="pressable shrink-0 rounded-full border border-[color:var(--book-ink)]/40 bg-paper-4 px-3 py-1 font-heading text-[13px] text-[color:var(--book-ink)]"
               >
                 {ROMAN[p.index]}
               </button>
@@ -73,29 +82,46 @@ export const CompanionBookPage: React.FC<{ open: boolean; onClose: () => void; g
       }
     >
       {book && (
-        <div className="mx-auto max-w-2xl px-5 pb-16 pt-4">
-          <header className="mb-8 text-center">
-            <DaoImg src={c.portraitUrl} alt="" className="mx-auto h-28 w-28 rounded-full border-2 border-gold/60 object-cover object-top" />
-            <h1 className="mt-3 font-heading text-[26px] leading-tight text-ink">{book.title}</h1>
+        <div className="book-ink companion-book mx-auto max-w-2xl px-5 pb-16 pt-4" style={inkVars(book.design)}>
+          <header className="relative mb-8 text-center">
+            <BookMotif motif={motif} className="pointer-events-none absolute left-1/2 top-0 h-40 w-40 -translate-x-1/2 text-[color:var(--book-ink)] opacity-[0.12]" strokeWidth={1.1} />
+            <div className="relative mx-auto h-28 w-28">
+              <DaoImg src={c.portraitUrl} alt="" className="h-28 w-28 rounded-full border-2 border-[color:var(--book-ink)]/60 object-cover object-top" />
+              {book.design?.glyph && (
+                <span aria-hidden className="book-seal absolute -bottom-1 -right-2 grid h-9 w-9 place-items-center rounded-[4px] font-heading text-[18px]">
+                  {book.design.glyph}
+                </span>
+              )}
+            </div>
+            <h1 className="mt-3 font-heading text-[26px] leading-tight text-[color:var(--book-ink)]">{book.title}</h1>
             <p className="mt-1 text-[12px] italic text-ink-3">{c.name}</p>
+            <MotifRule motif={motif} className="mt-3" />
             {book.prologue && <p className="story-prose mt-4 text-left text-[15px] leading-[1.75] text-ink">{sceneText(book.prologue)}</p>}
           </header>
           {book.parts.map((p) => (
             <section key={p.index} data-part={p.index} className="mb-10">
-              <p className="text-center text-[11px] font-bold uppercase tracking-[0.3em] text-vermilion">Part {ROMAN[p.index]}</p>
+              {p.plate && <Plate plate={p.plate} />}
+              <p className="mt-6 text-center text-[11px] font-bold uppercase tracking-[0.3em] text-[color:var(--book-ink)]">Part {ROMAN[p.index]}</p>
               <h2 className="mt-1 text-center font-heading text-[24px] leading-tight text-ink">{p.title}</h2>
-              <div className="mx-auto mt-3 h-px w-32 bg-[linear-gradient(90deg,transparent,var(--gold),transparent)]" />
+              <MotifRule motif={motif} className="mt-3" />
               {p.text && <p className="mt-4 text-center text-[14.5px] italic leading-[1.75] text-ink-2">{sceneText(p.text)}</p>}
               {p.items.map((it) =>
-                it.type === "chapter" ? <Chapter key={it.chapter.key} ch={it.chapter} /> : <Quote key={it.quote.key} q={it.quote} name={c.name} />
+                it.type === "chapter" ? (
+                  <Chapter key={it.chapter.key} ch={it.chapter} people={people} />
+                ) : it.type === "plate" ? (
+                  <Plate key={it.plate.key} plate={it.plate} />
+                ) : (
+                  <Quote key={it.quote.key} q={it.quote} name={c.name} design={book.design} />
+                )
               )}
             </section>
           ))}
+          <MotifRule motif={motif} />
           {book.epilogue ? (
             <p className="mt-6 text-center font-heading text-[16px] italic leading-relaxed text-ink">{sceneText(book.epilogue)}</p>
           ) : (
             <div className="mt-6 text-center">
-              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-vermilion">To be continued</p>
+              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[color:var(--book-ink)]">To be continued</p>
               <Button variant="quiet" size="sm" className="mt-2" onClick={onClose}>
                 Close the book
               </Button>
@@ -107,40 +133,77 @@ export const CompanionBookPage: React.FC<{ open: boolean; onClose: () => void; g
   );
 };
 
-const Chapter: React.FC<{ ch: BookChapter }> = ({ ch }) => (
-  <article className="mt-8">
-    {ch.art && (
-      <div className={`mx-auto mb-4 overflow-hidden rounded-md border border-[color:var(--thread)] ${ch.wide ? "aspect-video w-full" : "aspect-[4/5] w-4/5 max-w-sm"}`}>
-        <DaoImg src={ch.art} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
+const VARIANT_FRAME: Record<string, string> = {
+  rift: "book-rift",
+  mend: "book-mend",
+};
+
+const Chapter: React.FC<{ ch: BookChapter; people: Map<string, Companion> }> = ({ ch, people }) => {
+  const others = (ch.with ?? []).map((id) => people.get(id)).filter(Boolean) as Companion[];
+  return (
+    <article className={`mt-8 ${ch.variant && VARIANT_FRAME[ch.variant] ? `${VARIANT_FRAME[ch.variant]} rounded-md px-4 py-4` : ""}`}>
+      {ch.art && (
+        <div className={`mx-auto mb-4 overflow-hidden rounded-md border border-[color:var(--thread)] ${ch.wide ? "aspect-video w-full" : "aspect-[4/5] w-4/5 max-w-sm"}`}>
+          <DaoImg src={ch.art} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
+        </div>
+      )}
+      {others.length > 0 && (
+        <div className="mb-2 flex justify-center -space-x-2">
+          {others.slice(0, 5).map((o) => (
+            <DaoImg key={o.id} src={smallArt(o.portraitUrl) ?? o.portraitUrl ?? ""} alt={o.name} loading="lazy" className="h-9 w-9 rounded-full border-2 border-paper-4 object-cover object-top" />
+          ))}
+        </div>
+      )}
+      <p className="text-center text-[10.5px] font-bold uppercase tracking-[0.2em] text-ink-3">{ch.label}</p>
+      <h3 className="mt-0.5 text-center font-heading text-[19px] leading-snug text-[color:var(--book-ink)]">{ch.title}</h3>
+      <div className="mt-3 space-y-3">
+        {ch.blocks.map((b, i) => (
+          <Block key={i} b={b} first={i === 0} />
+        ))}
       </div>
-    )}
-    <p className="text-center text-[10.5px] font-bold uppercase tracking-[0.2em] text-ink-3">{ch.label}</p>
-    <h3 className="mt-0.5 text-center font-heading text-[19px] leading-snug text-[#8a6418]">{ch.title}</h3>
-    <div className="mt-3 space-y-3">
-      {ch.blocks.map((b, i) => (
-        <Block key={i} b={b} first={i === 0} />
-      ))}
-    </div>
-  </article>
-);
+    </article>
+  );
+};
 
 /** A drop cap opens each chapter (its first paragraph only). */
 const Block: React.FC<{ b: BookBlock; first: boolean }> = ({ b, first }) => {
   if (b.kind === "you")
     return (
-      <p className="border-l-2 border-vermilion/50 pl-3 text-[14.5px] leading-[1.7] text-ink-2">
+      <p className="border-l-2 border-[color:var(--book-ink)]/50 pl-3 text-[14.5px] leading-[1.7] text-ink-2">
         {sceneText(b.text)}
       </p>
     );
   if (b.kind === "thought") return <p className="px-4 text-center text-[13.5px] italic leading-[1.65] text-ink-3">{sceneText(b.text)}</p>;
+  if (b.kind === "say")
+    return (
+      <p className="text-[14.5px] leading-[1.7] text-ink-2">
+        <span className="mr-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-ink-3">{b.name}</span>
+        {sceneText(b.text)}
+      </p>
+    );
   return <p className={`${first ? "story-prose " : ""}text-[15px] leading-[1.75] text-ink`}>{sceneText(b.text)}</p>;
 };
 
-const Quote: React.FC<{ q: BookQuote; name: string }> = ({ q, name }) => (
-  <figure className="mx-auto mt-8 max-w-md rounded-md border border-gold/40 bg-paper-4 px-4 py-3 text-center">
-    <span aria-hidden className="font-heading text-[15px] text-vermilion">箋</span>
+const Quote: React.FC<{ q: BookQuote; name: string; design?: BookDesign }> = ({ q, name, design }) => (
+  <figure className={`mx-auto mt-8 max-w-md rounded-md border bg-paper-4 px-4 py-3 text-center ${q.tone === "cold" ? "border-ink-3/30" : "border-[color:var(--book-ink)]/35"}`}>
+    {design?.motif ? (
+      <BookMotif motif={design.motif} className="mx-auto h-5 w-5 text-[color:var(--book-ink)]" />
+    ) : (
+      <span aria-hidden className="font-heading text-[15px] text-vermilion">箋</span>
+    )}
+    {q.label && <p className="mt-1 text-[10.5px] font-bold uppercase tracking-[0.16em] text-ink-3">{q.label}</p>}
     <blockquote className="mt-1 text-[14px] italic leading-[1.7] text-ink">{sceneText(q.text)}</blockquote>
     {q.thought && <figcaption className="mt-2 text-[12px] leading-snug text-ink-3">{sceneText(q.thought)}</figcaption>}
     <span className="sr-only">{name}</span>
+  </figure>
+);
+
+/** A full-page painting between chapters, with its caption. */
+const Plate: React.FC<{ plate: BookPlate }> = ({ plate }) => (
+  <figure className="mx-auto mt-8 w-4/5 max-w-sm">
+    <div className="aspect-[3/4] overflow-hidden rounded-md border border-[color:var(--book-ink)]/40 shadow-sm">
+      <DaoImg src={plate.url} alt={plate.caption} loading="lazy" className="h-full w-full object-cover object-top" />
+    </div>
+    <figcaption className="mt-1.5 text-center text-[11px] italic text-ink-3">{plate.caption}</figcaption>
   </figure>
 );

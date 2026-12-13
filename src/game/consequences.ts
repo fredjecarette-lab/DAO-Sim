@@ -9,6 +9,7 @@ import { MEND_SCENES } from "../data/consequences/mends";
 import { COMPANION_ENDINGS } from "../data/consequences/endings";
 import { dateKey } from "./socialClock";
 import { MAIN_STORY_CHAPTERS } from "../data/mainStory";
+import { journal } from "./bookJournal";
 
 export const CONSEQUENCE_BY_FLAG = new Map(CHOICE_CONSEQUENCES.map((c) => [c.flag, c]));
 
@@ -23,7 +24,7 @@ export function applyChoiceConsequence(state: GameState, flag: string | undefine
   const reactions = c.reactions.filter((r) => present.has(r.companionId));
   if (reactions.length === 0) return { ...state, lastReactions: null };
   const byId = new Map(reactions.map((r) => [r.companionId, r]));
-  return {
+  const next: GameState = {
     ...state,
     companions: state.companions.map((comp) => {
       const r = byId.get(comp.id);
@@ -39,6 +40,11 @@ export function applyChoiceConsequence(state: GameState, flag: string | undefine
     }),
     lastReactions: { flag, at: now, reactions },
   };
+  // Her book: how she took it, and whether it hurt.
+  return reactions.reduce(
+    (s, r) => journal(s, r.companionId, { k: "choice", flag, strain: Boolean(r.strain && r.affection < 0) || undefined, at: now }),
+    next
+  );
 }
 
 /** Permanent world effects of every choice made (Fate Ledger), added to the life bonuses. */
@@ -113,7 +119,7 @@ export function addMendProgress(state: GameState, companionId: string, source: M
   if (gain === 0) return state;
   const need = s.need ?? MEND_TUNING.baseNeed;
   const progress = Math.min(need, (s.progress ?? 0) + gain);
-  return {
+  return journal({
     ...state,
     companions: state.companions.map((c) =>
       c.id === companionId ? { ...c, strained: { ...s, day: state.day, date: today, giftsToday, talkedToday, gatheredToday, progress, need } } : c
@@ -122,7 +128,7 @@ export function addMendProgress(state: GameState, companionId: string, source: M
       progress >= need && (s.progress ?? 0) < need
         ? [`Day ${state.day}: ${comp.name} is ready to talk it through. Make amends on the Companions page.`, ...state.log].slice(0, 30)
         : state.log,
-  };
+  }, companionId, { k: "amend", how: source, at: now });
 }
 
 export function mendReady(c: Companion): boolean {
@@ -131,18 +137,18 @@ export function mendReady(c: Companion): boolean {
 }
 
 /** The reconciliation scene (once the mending bar is full): the strain lifts. */
-export function mendBond(state: GameState, companionId: string, optionIndex: number): GameState {
+export function mendBond(state: GameState, companionId: string, optionIndex: number, now = Date.now()): GameState {
   const comp = state.companions.find((c) => c.id === companionId);
   if (!comp?.strained || !mendReady(comp)) return state;
   const scene = mendSceneFor(comp);
   const opt = scene.options[optionIndex] ?? scene.options[0];
-  return {
+  return journal({
     ...state,
     companions: state.companions.map((c) =>
       c.id === companionId ? { ...c, strained: undefined, affection: clamp(c.affection + opt.affection) } : c
     ),
     log: [`Day ${state.day}: You made amends with ${comp.name}.`, ...state.log].slice(0, 30),
-  };
+  }, companionId, { k: "mend", option: scene.options[optionIndex] ? optionIndex : 0, at: now });
 }
 
 // ----------------------------------------------------------------------------- epilogue

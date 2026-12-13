@@ -10,6 +10,7 @@ import { REALM_NAMES_SHORT } from "../data/cultivation/names";
 import { getCompanionCourtingProfile } from "../data/gameData";
 import { dateKey } from "./socialClock";
 import { missingCostars } from "../data/companions/costars";
+import { journal } from "./bookJournal";
 
 export const HANGOUTS: { id: HangoutId; name: string; glyph: string; blurb: string }[] = [
   { id: "tea", name: "Tea", glyph: "茶", blurb: "On the terrace" },
@@ -103,6 +104,7 @@ export function spendTime(state: GameState, id: string, activity: HangoutId, opt
   let next = withProgress(state, id, { hangoutDate: dateKey(now), tried });
   next = applyDeltas(next, id, o.deltas);
   next = remember(next, id, `${h.scene}\n\n${o.reply}`, o.thought, now);
+  next = journal(next, id, { k: "together", kind: "hangout", title: h.title, scene: h.scene, you: o.prompt, reply: o.reply, thought: o.thought, at: now });
   return { ...next, log: logLine(state, `${h.title}, with ${c.name}.`) };
 }
 
@@ -169,9 +171,11 @@ export function shareCloseness(state: GameState, id: string, kind: ClosenessKind
     const o = content.scene.options[optionIndex] ?? content.scene.options[0];
     next = applyDeltas(next, id, { affection: (o.deltas?.affection ?? 0) + 3, trust: (o.deltas?.trust ?? 0) + 2, awe: o.deltas?.awe });
     next = remember(next, id, `${content.scene.scene}\n\n${o.reply}`, o.thought, now, { isFadeToBlack: kind === "night" });
+    next = journal(next, id, { k: "together", kind, first: true, title: content.scene.title, scene: content.scene.scene, you: o.prompt, reply: o.reply, thought: o.thought, at: now });
   } else {
     next = applyDeltas(next, id, { affection: 1, trust: 1 });
     next = remember(next, id, content.vignette.text, content.vignette.thought, now, { isFadeToBlack: kind === "night" });
+    next = journal(next, id, { k: "together", kind, title: content.vignette.title, scene: content.vignette.text, thought: content.vignette.thought, at: now });
   }
   if (kind === "kiss") next = { ...next, companions: next.companions.map((x) => (x.id === id ? { ...x, kissCount: (x.kissCount ?? 0) + 1 } : x)) };
   const title = content.first ? content.scene.title : content.vignette.title;

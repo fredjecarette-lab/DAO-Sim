@@ -126,6 +126,7 @@ import { addMendProgress, applyChoiceConsequence, ENDING_FLAGS, endingFlag, mend
 import { useDomainActions } from "./hooks/useDomainActions";
 import { addToInbox, clearInboxHints, markInboxRead, pruneInbox } from "./game/inbox";
 import { courtTaleArt, taleArt } from "./components/companions/taleArt";
+import { bookEventsBetween } from "./game/companionBook";
 import { useWorldActions } from "./hooks/useWorldActions";
 import { useCompanionActions } from "./hooks/useCompanionActions";
 import { canPlantCrop, gainFarmingHarvest, meditationTapXp } from "./game/skillsEngine";
@@ -261,6 +262,15 @@ export default function App() {
     onArtSeen((keys) => setGame((prev) => ({ ...prev, seenArt: [...new Set([...(prev.seenArt ?? []), ...keys])] })));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  // Her book keeps when each story event happened and every note she left (game/companionBook.ts).
+  const bookPrev = useRef(game);
+  useEffect(() => {
+    const prev = bookPrev.current;
+    bookPrev.current = game;
+    if (prev === game) return;
+    const rec = bookEventsBetween(prev, game);
+    if (rec) setGame((g) => ({ ...g, ...rec }));
+  }, [game]);
   // Start-up screen: prepare every picture the main screens need before the game shows, so nothing
   // pops in while playing (maps, halls, portraits kept decoded; every small icon loaded). At least a
   // moment on screen so it doesn't flash, at most ~15 s on a slow phone, then it fades out.
@@ -3005,12 +3015,18 @@ export default function App() {
           }
         : prev.companionStoryProgress;
 
+      // Your reply in each part, kept for her book (game/companionBook.ts).
+      const talkReplies =
+        episodeMeta?.isFinalBeat && option.id
+          ? { ...(prev.talkReplies ?? {}), [episodeMeta.episodeId]: [...(inEp?.used ?? []), option.id] }
+          : prev.talkReplies;
       return {
         ...prev,
         righteous: prev.righteous + (deltas.righteous ?? 0),
         demon: prev.demon + (deltas.demon ?? 0),
         storyFlags: nextFlags,
         companionStoryProgress: nextStoryProgress,
+        talkReplies,
         companions: prev.companions.map((c) => {
           if (c.id !== companionId) return c;
           const next = {

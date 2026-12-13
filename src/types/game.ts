@@ -1495,6 +1495,12 @@ export interface GameState {
   lifeSkills: import("./skills").SkillsState;
   /** Scenes you have seen (court scenes, invitations): how often and when last, so they rest before repeating. */
   sceneLog?: Record<string, { count: number; last: number }>;
+  /** Her book (game/companionBook.ts): when each story event happened (companion id → event key → time). */
+  bookLog?: Record<string, Record<string, number>>;
+  /** Her book: the notes and letters she left you, kept for good (the visit log and inbox only keep the latest). */
+  bookNotes?: Record<string, import("../game/companionBook").BookNote[]>;
+  /** Your reply in each part of each talk you finished (talk id → option ids), for her book. */
+  talkReplies?: Record<string, string[]>;
   /** How the court took your latest story choice (shown on the Dao Path until dismissed). */
   lastReactions?: { flag: string; at: number; reactions: { companionId: string; affection: number; line: string; strain?: boolean }[] } | null;
   /** Phase 9: the Martial Path (hunting grounds, bestiary, loadouts). */

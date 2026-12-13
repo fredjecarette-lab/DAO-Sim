@@ -48,6 +48,7 @@ import { getCompanionPack } from "../../data/companions";
 import { bondReadiness, getArrivalScene } from "../../data/guidedDialogue";
 import { JourneyPanel } from "./JourneyPanel";
 import { SharedNightsPanel } from "./SharedNightsPanel";
+import { CompanionBookTile } from "./CompanionBook";
 import { DreamPanel } from "./DreamPanel";
 import { XP_TABLE } from "../../data/skills/xp";
 import { dateKey } from "../../game/socialClock";
@@ -759,6 +760,8 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
 
   const questsTab = (
     <div className="space-y-4">
+      {/* Her story read back like a book, once there is a chapter to read. */}
+      <CompanionBookTile c={c} game={gameState} />
       {!c.recruited && !c.staysInDomain && !arrivalInfo.arrived && (
         <Panel>
           <EmptyState glyph="待" title="Not arrived yet" body={arrivalInfo.requirementHint} />

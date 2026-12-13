@@ -653,6 +653,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "From the second rung, each companion gives a **signature gift** that grows with every rung: more Qi, crafting or gathering speed, breakthrough chance, stone income, Renown, hunting strength… The label says exactly what it does.",
           "At the fifth rung she gives you her **keepsake**. Her gifts (her page › Together) hint at what she loves, and loved gifts get her own reply.",
           "**Shared nights**: two women who are close (courting, or friends and sisters) may invite you to join them, once you have shared the first night with each and both love you enough. The invitation comes in Companions › Pulse. Her page › Story lists them: what each still needs, “ready, watch the Pulse”, and Replay for the ones you have lived; their paintings go to Archive Pavilion › Codex › Gallery.",
+          "**Her story** (his, for a sworn brother): the book at the top of her page › Story. Everything you have lived with her, read back like a novel: each talk, bond scene, tale chapter, dream, wedding and shared night as a chapter under its painting, your own replies in the margin, and the notes and messages she left you set in as little quotes. It grows as you go; once her tale is complete it closes with an ending.",
         ],
       },
       {

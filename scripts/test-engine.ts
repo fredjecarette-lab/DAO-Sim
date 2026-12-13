@@ -104,6 +104,8 @@ import { stepLifeSkills } from "../src/game/skillsEngine";
 import { CULTIVATION_TUNING } from "../src/data/cultivation/tuning";
 import type { Companion, DialogueTone, GameState, GearInstance, GearRarity } from "../src/types/game";
 import { COMPANION_TALKS, REACH_OUTS, loadCompanionTalks } from "../src/data/companions";
+import { COMPANION_BOOKS } from "../src/data/companionBooks";
+import { bookEventsBetween, buildCompanionBook } from "../src/game/companionBook";
 import { WEDDING_BOND_SCENES } from "../src/data/domains";
 import { buildBlocker, getNextSteps, huntStep } from "../src/components/shell/nextStep";
 import { evaluateStoryObjective, storyConditions, syncStoryBase } from "../src/data/storyQuests";
@@ -3022,6 +3024,47 @@ async function pacingTests() {
   const heard = (id: string, n: number) => ({
     [id]: { lastCompletedEpisodeDay: 1, completedEpisodes: Array.from({ length: n }, (_, i) => `${id}_t${String(i + 1).padStart(2, "0")}`) },
   });
+  test("her book: every companion has one, scenes in order, your replies, her notes, times kept from now on", () => {
+    const s0 = fresh();
+    for (const c of s0.companions) {
+      const b = COMPANION_BOOKS[c.id];
+      assert.ok(b, `no book prose for ${c.id}`);
+      assert.ok(b.title && b.prologue && b.epilogue && b.parts.length === 6 && b.parts.every((p) => p.title && p.text), `book prose for ${c.id} is incomplete`);
+    }
+    const t01 = COMPANION_TALKS.linyue.find((t) => t.id === "linyue_t01")!;
+    const picks = t01.stages.map((st) => st.options[0].id);
+    const ly = (st: typeof s0, ms: string[]) => ({ ...st, companions: st.companions.map((c) => (c.id === "linyue" ? { ...c, completedMilestones: ms } : c)) });
+    const s1 = {
+      ...ly(s0, ["linyue_m1"]),
+      companionStoryProgress: { linyue: { lastCompletedEpisodeDay: 1, completedEpisodes: ["linyue_t01", "linyue_m01"] } },
+      talkReplies: { linyue_t01: picks },
+      visitLog: { linyue: [{ text: "A note under the teacup.", at: 5 }] },
+    } as typeof s0;
+    const lin = s1.companions.find((c) => c.id === "linyue")!;
+    const book = buildCompanionBook(s1, lin);
+    const chapters = book.parts.flatMap((p) => p.items.filter((x) => x.type === "chapter").map((x) => (x as { chapter: { key: string; blocks: { kind: string; text: string }[] } }).chapter));
+    assert.deepEqual(chapters.map((c) => c.key), ["ep:linyue_t01", "ep:linyue_m01", "bond:linyue_m1"], "chapters out of story order");
+    assert.ok(chapters[0].blocks.some((b) => b.kind === "you" && b.text === personalize(t01.stages[0].options[0].prompt)), "your reply is missing");
+    assert.ok(book.parts.some((p) => p.items.some((x) => x.type === "quote")), "her note is missing");
+    // From now on each new scene and note carries its time; a scene heard later reads after the older ones.
+    const s2 = {
+      ...s1,
+      companionStoryProgress: { linyue: { lastCompletedEpisodeDay: 2, completedEpisodes: ["linyue_t01", "linyue_m01", "linyue_m02"] } },
+      saidNotes: { linyue: ["Please eat."] },
+    } as typeof s0;
+    const rec = bookEventsBetween(s1, s2, 1000)!;
+    assert.equal(rec.bookLog?.linyue?.["ep:linyue_m02"], 1000, "the new moment's time was not kept");
+    assert.equal(rec.bookNotes?.linyue?.[0]?.text, "Please eat.", "her new note was not kept");
+    assert.equal(bookEventsBetween(s2, s2), null, "nothing happened, yet something was recorded");
+    const book2 = buildCompanionBook({ ...s2, ...rec }, lin);
+    const keys2 = book2.parts.flatMap((p) => p.items.filter((x) => x.type === "chapter").map((x) => (x as { chapter: { key: string } }).chapter.key));
+    assert.equal(keys2.at(-1), "ep:linyue_m02", "the timed moment should come last");
+    // The book's records survive a save and a load.
+    const back = normalizeState(JSON.parse(JSON.stringify({ ...s2, ...rec })));
+    assert.equal(back.bookLog?.linyue?.["ep:linyue_m02"], 1000, "book times lost on load");
+    assert.deepEqual(back.talkReplies?.linyue_t01, picks, "talk replies lost on load");
+  });
+
   test("Cardinal Yin meets one fate: Hua Qian's cell and Leng Shuang's judgment exclude each other", () => {
     const s = fresh();
     const done = new Set<string>();

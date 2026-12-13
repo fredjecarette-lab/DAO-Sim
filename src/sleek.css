@@ -288,3 +288,17 @@
 :root[data-ui="sleek"] .iwm-locked .iwm-lock { color: #6b6455; }
 :root[data-ui="sleek"] .iwm-sub { color: #6b6455; }
 :root[data-ui="sleek"] .iwm-here .iwm-plaque { border-color: rgba(168, 50, 42, 0.6); }
+
+/* ---- Books ----
+ * Sleek keeps the books' serif, their ink and the realm maidens' and the Chronicle's own designs (patterns, flourishes,
+ * colours), but not the paper: no fibre, no grain, and the plain books lie on a clean page (owner, Dec 2026). */
+:root[data-ui="sleek"] :is(.book-type, .book-paper) {
+  --book-grain: none;
+  --paper-noise: none;
+}
+:root[data-ui="sleek"] .book-paper:not(.book-themed) {
+  background: var(--sleek-card) !important;
+}
+:root[data-ui="sleek"][data-theme="dark"] .book-paper:not(.book-themed) {
+  background: linear-gradient(#1d1e23, #16171b) !important;
+}

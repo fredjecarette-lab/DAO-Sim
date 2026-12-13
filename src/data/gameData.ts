@@ -2220,6 +2220,11 @@ function scrubNonFinite(parsed: Partial<GameState>): Partial<GameState> {
   return out as Partial<GameState>;
 }
 
+/** A JSON object (not an array or null): the shape of the save's keyed records. */
+function isPlainRecord<T>(v: T): v is T & Record<string, never> {
+  return typeof v === "object" && v !== null && !Array.isArray(v);
+}
+
 export function normalizeState(input: Partial<GameState>): GameState {
   const parsed = scrubNonFinite(input);
   // The story's name variables read the save's name, before any text is copied (Session 7).
@@ -2485,6 +2490,10 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
       ? parsed.seenArt.filter((x): x is string => typeof x === "string")
       : mergedCompanions.filter((c) => c.recruited).map((c) => c.portraitUrl),
     aiFreshProse: Boolean(parsed.aiFreshProse ?? false),
+    // Her book (game/companionBook.ts): plain records, dropped if malformed.
+    bookLog: isPlainRecord(parsed.bookLog) ? parsed.bookLog : undefined,
+    bookNotes: isPlainRecord(parsed.bookNotes) ? parsed.bookNotes : undefined,
+    talkReplies: isPlainRecord(parsed.talkReplies) ? parsed.talkReplies : undefined,
     gatheringAiProse: parsed.gatheringAiProse !== undefined ? Boolean(parsed.gatheringAiProse) : true,
     techniqueMastery: sanitizeNumberRecord(parsed.techniqueMastery),
     companionChatMode: parsed.companionChatMode === "ai" ? "ai" : "scripted",

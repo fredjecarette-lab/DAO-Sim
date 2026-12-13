@@ -67,6 +67,24 @@ for (const [path, url] of Object.entries(MID_FILES)) {
   if (m) MID_BY_KEY.set(m[1], url);
 }
 
+// Tile copies (432 px on the short side, vite.config.ts smallArtCopies) of the story paintings, for the Gallery's
+// tiles and other small previews of them: `thumbFor(url)`. The lightbox and the books keep the originals.
+let THUMB_FILES: Record<string, string> = {};
+try {
+  THUMB_FILES = import.meta.glob("../art/gemini/{books,tale,talks,story,chapters,milestones,joint,dreams,nights,boudoir,weddings,moments,looks}/**/*.{webp,png,jpg}", {
+    eager: true,
+    query: "?thumb",
+    import: "default",
+  }) as Record<string, string>;
+} catch {
+  THUMB_FILES = {};
+}
+const THUMB_BY_KEY = new Map<string, string>();
+for (const [path, url] of Object.entries(THUMB_FILES)) {
+  const m = /\.\.\/art\/gemini\/(.+)\.(webp|png|jpg)$/.exec(path);
+  if (m) THUMB_BY_KEY.set(m[1], url);
+}
+
 // A painting (webp/png/jpg) always wins over an SVG sketch with the same id, so a painted
 // replacement can simply be dropped next to the old placeholder.
 const RANK: Record<string, number> = { svg: 0, jpg: 1, png: 2, webp: 3 };
@@ -90,6 +108,17 @@ export function artFor(category: string, id: string, size: boolean | "mid" = fal
   if (!size || !url || url.endsWith(".svg")) return url;
   if (size === "mid") return MID_BY_KEY.get(key) ?? url;
   return SMALL_BY_KEY.get(key) ?? MID_BY_KEY.get(key) ?? url;
+}
+
+const KEY_OF_URL = new Map<string, string>();
+for (const [key, url] of BY_KEY) KEY_OF_URL.set(url, key);
+
+/** The tile copy of a drop-in painting, given its original URL (as stored in lore entries); else the mid or small
+ *  copy, else the URL itself. */
+export function thumbFor(url: string): string {
+  const key = KEY_OF_URL.get(url);
+  if (!key) return url;
+  return THUMB_BY_KEY.get(key) ?? MID_BY_KEY.get(key) ?? url;
 }
 
 /** How many drop-in images exist (for the art guide / debugging). */

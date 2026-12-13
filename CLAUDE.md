@@ -43,6 +43,9 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   Region paintings, figures, props, cities and domains also get a 1080 px copy: `artFor(category, id, "mid")` wherever
   one is drawn inside a page (a scene, a banner, a tile, a portrait in a list); only full-screen paintings use the
   original (a 1920 px painting in a 64 px banner was re-decoded on every scroll back). `Portrait` uses `smallArt`.
+  The story paintings (books, tales, talks, bond scenes, dreams, nights, weddings, chapters, looks…) also get a tile copy
+  (432 px short side): `thumbFor(originalUrl)` (artRegistry.ts) wherever one is drawn as a small tile (the Gallery);
+  the lightbox and the books keep the originals.
 - Briefs for Gemini: `docs/GEMINI_BRIEF*.md`, `docs/gemini-content/` (e.g. WARDROBE_BRIEF.md). `PLACES_BRIEF.md`
   (the 14 regions = hunting grounds + creatures, secret realms, domains, cities, spots; gathering spots
   lie in the regions, `src/data/regions.ts`) is generated from the

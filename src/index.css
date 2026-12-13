@@ -2731,7 +2731,6 @@ html[data-idle] .arms-rung-yours > button::after { animation-play-state: paused;
   background: linear-gradient(transparent, rgb(14 12 10 / 0.82));
   text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
 }
-.album-card-no { color: #fbfaf6; background: rgb(14 12 10 / 0.55); }
 .album-card-fill { background: var(--jade); }
 .album-card-foil .album-card-fill, .album-card-gold .album-card-fill { background: var(--gold); }
 .album-back {

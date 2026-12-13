@@ -14,7 +14,6 @@ import type { LightboxPlate } from "../world/Lightbox";
  * the ones still to find shown as card backs. Counts from data/collection.ts.
  */
 const pct = (a: number, b: number) => (b ? Math.floor((a / b) * 100) : 0);
-const no = (n: number) => `No. ${String(n).padStart(2, "0")}`;
 
 export const CollectionPanel: React.FC<{ entries: LoreArchiveEntry[]; onPickKind: (sub: string) => void }> = ({ entries, onPickKind }) => {
   const { seen, total, kinds } = useMemo(() => collectionCounts(entries), [entries]);
@@ -60,7 +59,7 @@ export const CollectionPanel: React.FC<{ entries: LoreArchiveEntry[]; onPickKind
 };
 
 /** A companion's album as a card on the shelf. */
-const AlbumCard: React.FC<{ c: Companion; n: number; album: Album; onOpen: () => void }> = ({ c, n, album, onOpen }) => {
+const AlbumCard: React.FC<{ c: Companion; album: Album; onOpen: () => void }> = ({ c, album, onOpen }) => {
   const full = album.seen >= album.total;
   const maiden = REALM_MAIDENS.includes(c.id);
   return (
@@ -76,7 +75,6 @@ const AlbumCard: React.FC<{ c: Companion; n: number; album: Album; onOpen: () =>
           <span className="block truncate font-heading text-[11.5px] font-bold leading-tight">{c.name}</span>
           <span className="block text-[10px] tabular-nums opacity-85">{album.seen}/{album.total}</span>
         </span>
-        <span className="album-card-no absolute left-1 top-1 rounded-[3px] px-1 text-[9px] font-bold tabular-nums">{no(n)}</span>
         {full && (
           <span aria-hidden className="absolute right-1 top-1">
             <Seal glyph="全" tone="gold" size={20} />
@@ -90,13 +88,10 @@ const AlbumCard: React.FC<{ c: Companion; n: number; album: Album; onOpen: () =>
   );
 };
 
-/** A card still to find: its back, numbered. */
-const CardBack: React.FC<{ n: number }> = ({ n }) => (
+/** A card still to find: its back. */
+const CardBack: React.FC = () => (
   <span className="album-back grid aspect-[3/4] place-items-center rounded-[5px]">
-    <span className="text-center">
-      <span aria-hidden className="block font-heading text-[18px] opacity-70">畫</span>
-      <span className="block text-[9.5px] font-bold tabular-nums opacity-70">{no(n)}</span>
-    </span>
+    <span aria-hidden className="font-heading text-[18px] opacity-70">畫</span>
   </span>
 );
 
@@ -109,18 +104,17 @@ export const AlbumShelf: React.FC<{
   const albums = useMemo(() => companionAlbums(entries), [entries]);
   const [openId, setOpenId] = useState<string | null>(null);
   const [lastId, setLastId] = useState<string | null>(null);
-  const shown = companions.map((c, i) => ({ c, n: i + 1, album: albums.get(c.id) })).filter((x) => x.album && met(x.c));
+  const shown = companions.map((c) => ({ c, album: albums.get(c.id) })).filter((x) => x.album && met(x.c));
   const unmet = companions.filter((c) => !met(c)).length;
   if (!shown.length) return null;
   const done = shown.filter((x) => x.album!.seen >= x.album!.total).length;
   const sheet = shown.find((x) => x.c.id === (openId ?? lastId));
-  let k = 0;
   return (
     <Panel>
       <ScrollHeader title="Albums" meta={`${done}/${shown.length} complete`} />
       <div className="grid grid-cols-4 gap-2">
-        {shown.map(({ c, n, album }) => (
-          <AlbumCard key={c.id} c={c} n={n} album={album!} onOpen={() => { setOpenId(c.id); setLastId(c.id); }} />
+        {shown.map(({ c, album }) => (
+          <AlbumCard key={c.id} c={c} album={album!} onOpen={() => { setOpenId(c.id); setLastId(c.id); }} />
         ))}
         {unmet > 0 && (
           <span className="block">
@@ -137,13 +131,11 @@ export const AlbumShelf: React.FC<{
         open={openId !== null}
         onClose={() => setOpenId(null)}
         title={sheet ? sheet.c.name : ""}
-        subtitle={sheet ? `${no(sheet.n)} · ${sheet.album!.seen}/${sheet.album!.total} · ${pct(sheet.album!.seen, sheet.album!.total)}%` : undefined}
+        subtitle={sheet ? `${sheet.album!.seen}/${sheet.album!.total} · ${pct(sheet.album!.seen, sheet.album!.total)}%` : undefined}
       >
         {sheet && (
           <div className="space-y-4">
             {sheet.album!.sets.map((set) => {
-              const start = k;
-              k += set.total;
               const plates: LightboxPlate[] = set.cards.map((card) => ({ title: `${sheet.c.name} · ${card.label}`, subtitle: set.label, imageUrl: card.url }));
               return (
                 <section key={set.key}>
@@ -156,12 +148,11 @@ export const AlbumShelf: React.FC<{
                       <button key={card.url + i} type="button" onClick={() => onOpenPlates(plates, i)} className="album-card pressable block" aria-label={card.label}>
                         <span className="relative block aspect-[3/4] overflow-hidden rounded-[5px]">
                           <DaoImg src={card.url} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
-                          <span className="album-card-no absolute left-1 top-1 rounded-[3px] px-1 text-[9px] font-bold tabular-nums">{no(start + i + 1)}</span>
                         </span>
                       </button>
                     ))}
                     {Array.from({ length: Math.max(0, set.total - set.cards.length) }, (_, i) => (
-                      <CardBack key={`b${i}`} n={start + set.cards.length + i + 1} />
+                      <CardBack key={`b${i}`} />
                     ))}
                   </div>
                 </section>

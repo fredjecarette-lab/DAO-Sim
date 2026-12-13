@@ -43,14 +43,27 @@ export function ribbonTapJustHappened(): boolean {
 /**
  * The tab's content fills at least the screen below the row, so the row can always come up under the top bar: a
  * short tab (Tools) no longer clamps the page and drops the row (and what you opened) below the screen.
+ * The room is added at the bottom of the block that holds the row and its content (min-height on that block), never
+ * inside the first thing under the row: that stretched the welcome-back card and other notices to a full screen
+ * (Dec 2026). A row wrapped on its own counts as its wrapper; inside a sheet's scroll box, the last block takes it.
  */
 function fillBelow(row: HTMLElement) {
-  const body = row.nextElementSibling as HTMLElement | null;
-  if (!body) return;
   const box = scrollParent(row);
   const view = box ? box.clientHeight : bottomNavTop() - topBarBottom();
   const h = Math.max(0, Math.round(view - row.offsetHeight - 24));
-  if (body.style.minHeight !== `${h}px`) body.style.minHeight = `${h}px`;
+  // The row, or the wrapper it sits alone in, whose siblings are the tab's content.
+  let anchor: HTMLElement = row;
+  while (!anchor.nextElementSibling && anchor.parentElement && anchor.parentElement !== box) anchor = anchor.parentElement;
+  const holder = anchor.parentElement;
+  if (!holder) return;
+  if (holder === box) {
+    let last = anchor.nextElementSibling as HTMLElement | null;
+    while (last?.nextElementSibling) last = last.nextElementSibling as HTMLElement;
+    if (last && last.style.minHeight !== `${h}px`) last.style.minHeight = `${h}px`;
+    return;
+  }
+  const want = `${Math.round(anchor.getBoundingClientRect().bottom - holder.getBoundingClientRect().top + h)}px`;
+  if (holder.style.minHeight !== want) holder.style.minHeight = want;
 }
 
 /**

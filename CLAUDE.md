@@ -75,7 +75,12 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   the talk when it draws the curtain); slots in `src/data/companionWardrobe.ts`: `COMPANION_ART_BRIEF.md`, from
   `npx tsx scripts/companion-art-brief.ts`. The same brief lists the work poses (`src/data/workPoses.ts`): the
   Sovereign's breather and yield stances per craft (`figures/gather/<skill>_rest`, `_yield`) and each companion's two
-  poses at their own craft (`figures/work/<id>_1`, `_2`; until painted they stand in their fighting figure). **Everything still missing in one zip**
+  poses at their own craft (`figures/work/<id>_1`, `_2`; until painted they stand in their fighting figure).
+  Paintings for the books alone (`src/data/bookArt`, 9:16 full screen, originals): `books/<companion id>_<n>` (3 per book,
+  4 for a realm maiden; each closes a part of her book), `books/chronicle_<id>` (after a Chronicle scene), and the themed
+  books' faint painted pages `bookpages/<book>`, `_dark` ("mid"): `BOOKS_BRIEF.md`, from `npx tsx scripts/books-brief.ts --zip <out>`.
+  The Chronicle's annals of the reign (conquests, rulings, arrivals, offices, weddings, breakthroughs) are recorded by
+  `src/game/reign.ts` and worded in `src/data/chronicleBook/annals*.ts`. **Everything still missing in one zip**
   (each brief in its own numbered folder with references, plus a master FULL_BRIEF.md): `npx tsx scripts/full-brief.ts <out.zip>`.
 
 ## Writing (text-lint enforces most of it)

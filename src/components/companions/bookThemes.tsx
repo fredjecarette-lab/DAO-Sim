@@ -1,4 +1,6 @@
 import React from "react";
+import { DaoImg } from "../DaoImg";
+import { artFor } from "../../data/artRegistry";
 
 /**
  * The page designs of the special books: each realm maiden's and the Chronicle's. A theme is her paper (a light and a
@@ -250,6 +252,21 @@ export function themeStyle(t: PageTheme): React.CSSProperties {
   return s;
 }
 
+/**
+ * A painted page, when Gemini has made one (art/gemini/bookpages/<book id>, and <book id>_dark for the night):
+ * it lies under a veil of the theme's paper in place of the drawn pattern (index.css .bk-painted). Set its
+ * class and style on the book's page beside themeStyle's.
+ */
+export function pageArt(bookId: string): { className: string; style: React.CSSProperties } {
+  // Each theme only with its own painting (a day painting under the night veil showed through too strongly).
+  const day = artFor("bookpages", bookId, "mid");
+  const night = artFor("bookpages", `${bookId}_dark`, "mid");
+  return {
+    className: `${day ? " bk-painted" : ""}${night ? " bk-painted-dark" : ""}`,
+    style: { ...(day ? { "--bk-art": `url("${day}")` } : {}), ...(night ? { "--bk-art-dark": `url("${night}")` } : {}) } as React.CSSProperties,
+  };
+}
+
 /** The class that sets a chapter's first letter in the theme's way (index.css .bk-cap-*). */
 export const capClass = (t?: PageTheme) => (t ? `bk-cap-${t.cap}` : "");
 
@@ -271,4 +288,18 @@ export const ThemeDivider: React.FC<{ theme: PageTheme; className?: string; smal
   <div aria-hidden className={`flex justify-center text-[color:var(--book-ink)] ${className}`}>
     <svg viewBox="0 0 240 28" className={`bk-divider ${small ? "h-5 w-44 opacity-70" : "h-7 w-60 opacity-85"}`} dangerouslySetInnerHTML={{ __html: `<g ${SVG_INK}>${theme.divider}</g>` }} />
   </div>
+);
+
+/**
+ * A painting made for a book alone (data/bookArt): its title, the painting as tall as the screen allows (9:16,
+ * a phone screen of its own), and a line beneath. Lazy, so it counts in the Gallery only once you read that far.
+ */
+export const BookPainting: React.FC<{ url: string; title: string; caption: string }> = ({ url, title, caption }) => (
+  <figure className="book-painting my-10">
+    <p className="text-center text-[10.5px] font-bold uppercase tracking-[0.32em] text-[color:var(--book-ink)]">{title}</p>
+    <div className="book-painting-frame mx-auto mt-2.5 aspect-[9/16]" style={{ width: "min(100%, calc((100dvh - 160px) * 9 / 16))" }}>
+      <DaoImg src={url} alt={title} loading="lazy" className="h-full w-full object-cover" />
+    </div>
+    <figcaption className="mx-auto mt-2.5 max-w-xs text-center text-[13.5px] italic leading-relaxed text-ink-2">{caption}</figcaption>
+  </figure>
 );

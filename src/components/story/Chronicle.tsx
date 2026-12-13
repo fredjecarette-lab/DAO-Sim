@@ -7,9 +7,12 @@ import { FullScreenPage } from "../ui";
 import { sceneText } from "../ui/SceneText";
 import { chapterArt, chronicleScenes, roman, sceneCompanions } from "./storyShared";
 import { SceneCast } from "./SceneCast";
-import { BOOK_THEMES, themeStyle, ThemeDivider, ThemeFrame } from "../companions/bookThemes";
+import { BOOK_THEMES, BookPainting, pageArt, themeStyle, ThemeDivider, ThemeFrame } from "../companions/bookThemes";
 import { CHRONICLE_BOOK } from "../../data/chronicleBook";
 import { endingFlag } from "../../game/consequences";
+import { annalEntries, type AnnalEntry } from "../../game/reign";
+import { CHRONICLE_PLATES, chroniclePlateId } from "../../data/bookArt";
+import { artFor } from "../../data/artRegistry";
 
 /**
  * The Chronicle: every scene of the main story you've lived, chapter by chapter, with the choices
@@ -18,8 +21,34 @@ import { endingFlag } from "../../game/consequences";
  * (bookThemes.tsx: parchment and a wave hem by day, black lacquer and gold at night).
  */
 const THEME = BOOK_THEMES.chronicle;
-const PAGE_STYLE = { ...themeStyle(THEME), "--book-ink-light": "#a8853a", "--book-ink-dark": "#d9b45e" } as React.CSSProperties;
+const PAINTED = pageArt("chronicle");
+const PAGE_STYLE = { ...themeStyle(THEME), ...PAINTED.style, "--book-ink-light": "#a8853a", "--book-ink-dark": "#d9b45e" } as React.CSSProperties;
 const told = (t: string) => sceneText(personalize(t));
+
+/** The Chronicle's own paintings that exist, by the beat they follow ("" for the prologue's). */
+function platesByBeat(): Map<string, { url: string; title: string; caption: string }> {
+  const out = new Map<string, { url: string; title: string; caption: string }>();
+  for (const p of CHRONICLE_PLATES) {
+    const url = artFor("books", chroniclePlateId(p));
+    if (url) out.set(p.beatId ?? "", { url, title: p.title, caption: personalize(p.caption) });
+  }
+  return out;
+}
+
+/** What the annals record between two scenes: a short column of entries, each with its seal. */
+const Annals: React.FC<{ entries: AnnalEntry[] }> = ({ entries }) => (
+  <aside className="chronicle-annals mt-5 py-1 pl-4 pr-1">
+    <p className="text-[10px] font-bold uppercase tracking-[0.32em] text-[color:var(--gold)]">From the annals</p>
+    <ul className="mt-2 space-y-2">
+      {entries.map((e) => (
+        <li key={e.key} className="flex gap-2.5">
+          <span aria-hidden className="chronicle-stamp mt-[3px] grid h-5 w-5 shrink-0 place-items-center font-heading text-[11px]">{e.glyph}</span>
+          <p className="min-w-0 text-[14px] leading-[1.7] text-ink-2">{sceneText(e.text)}</p>
+        </li>
+      ))}
+    </ul>
+  </aside>
+);
 export const Chronicle: React.FC<{
   open: boolean;
   onClose: () => void;
@@ -32,6 +61,24 @@ export const Chronicle: React.FC<{
   const chapters = MAIN_STORY_CHAPTERS.filter((c) => scenes.some((s) => s.chapter.id === c.id));
   const current = MAIN_STORY_CHAPTERS[game.storyChapterIndex];
   const currentBeat = current?.beats[game.storyBeatIndex];
+  const plates = open ? platesByBeat() : new Map<string, { url: string; title: string; caption: string }>();
+  // The annals fall after the last scene lived before them (scenes from before the story kept times follow the one before).
+  const annalsAfter = new Map<string, AnnalEntry[]>();
+  const annalsFirst: AnnalEntry[] = [];
+  if (open && scenes.length) {
+    const log = new Map((game.storyLog ?? []).map((e) => [e.beatId, e.at]));
+    let t = -Infinity;
+    const times = scenes.map((sc) => (t = Math.max(t, log.get(sc.beat.id) ?? t)));
+    for (const e of annalEntries(game)) {
+      let k = -1;
+      for (let i = 0; i < times.length; i++) if (times[i] <= e.at) k = i;
+      if (k < 0) annalsFirst.push(e);
+      else {
+        const id = scenes[k].beat.id;
+        annalsAfter.set(id, [...(annalsAfter.get(id) ?? []), e]);
+      }
+    }
+  }
 
   // Open at the latest chapter you've written in.
   useEffect(() => {
@@ -51,7 +98,7 @@ export const Chronicle: React.FC<{
       onClose={onClose}
       title="The Chronicle"
       bodyRef={bodyRef}
-      className="book-type book-paper book-themed book-ink"
+      className={`book-type book-paper book-themed book-ink${PAINTED.className}`}
       style={PAGE_STYLE}
       frame={<ThemeFrame theme={THEME} />}
       toolbar={
@@ -84,6 +131,8 @@ export const Chronicle: React.FC<{
         {CHRONICLE_BOOK.prologue && scenes.length > 0 && (
           <p className="mb-10 text-center font-heading text-[15.5px] italic leading-[1.8] text-ink-2">{told(CHRONICLE_BOOK.prologue)}</p>
         )}
+        {scenes.length > 0 && plates.get("") && <BookPainting {...plates.get("")!} />}
+        {annalsFirst.length > 0 && <Annals entries={annalsFirst} />}
         {scenes.length === 0 && (
           <p className="mt-10 text-center text-[14px] italic leading-relaxed text-ink-3">
             Your story has only just begun.
@@ -134,6 +183,8 @@ export const Chronicle: React.FC<{
                         <p className="mt-1 text-[14.5px] italic leading-[1.7] text-ink-2">{sceneText(personalize(s.choice.outcomeText))}</p>
                       </div>
                     )}
+                    {plates.get(s.beat.id) && <BookPainting {...plates.get(s.beat.id)!} />}
+                    {annalsAfter.get(s.beat.id) && <Annals entries={annalsAfter.get(s.beat.id)!} />}
                   </article>
                 ))}
               {finished && words?.closing && (

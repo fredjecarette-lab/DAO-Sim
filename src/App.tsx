@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { reignSignature, syncReign } from "./game/reign";
 import { chapterHeirloom, grantChapterHeirloom } from "./game/storyHeirloom";
 import { SmoothCollapse } from "./components/ui/SmoothCollapse";
 import { awardDuelXp, companionWeaponAttack, findDuelTarget, findMonster, isVentureDuel, getMartial, grantCampaignWrit, guardianMarkOnWin, huntProfile } from "./game/martialEngine";
@@ -272,6 +273,11 @@ export default function App() {
     const rec = bookEventsBetween(prev, game);
     if (rec) setGame((g) => ({ ...g, ...rec }));
   }, [game]);
+  // The annals of your reign: realms taken, rulings, arrivals, weddings, breakthroughs (game/reign.ts).
+  const reignSig = reignSignature(game);
+  useEffect(() => {
+    setGame((g) => syncReign(g, Date.now()));
+  }, [reignSig]);
   // Start-up screen: prepare every picture the main screens need before the game shows, so nothing
   // pops in while playing (maps, halls, portraits kept decoded; every small icon loaded). At least a
   // moment on screen so it doesn't flash, at most ~15 s on a slow phone, then it fades out.

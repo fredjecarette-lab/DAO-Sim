@@ -107,6 +107,16 @@ import type { Companion, DialogueTone, GameState, GearInstance, GearRarity } fro
 import { COMPANION_TALKS, REACH_OUTS, loadCompanionTalks } from "../src/data/companions";
 import { CHOICE_PASSAGES, COMPANION_BOOKS, COMPANION_BOOK_EXTRAS, COMPANION_BOOK_FLAVOUR } from "../src/data/companionBooks";
 import { CHRONICLE_BOOK } from "../src/data/chronicleBook";
+import { ANNALS } from "../src/data/chronicleBook/annals";
+import { BOOK_PLATES, CHRONICLE_PLATES, bookPlateId, chroniclePlateId } from "../src/data/bookArt";
+import { PROMPTS_1 } from "../src/data/bookArt/plates1";
+import { PROMPTS_2 } from "../src/data/bookArt/plates2";
+import { PROMPTS_3 } from "../src/data/bookArt/plates3";
+import { PROMPTS_4 } from "../src/data/bookArt/plates4";
+import { CHRONICLE_PROMPTS } from "../src/data/bookArt/chronicle";
+import { annalEntries, syncReign } from "../src/game/reign";
+import { collectionCounts, collectorRank, companionAlbums } from "../src/data/galleryCollection";
+const BOOK_PLATE_PROMPTS: Record<string, string> = { ...PROMPTS_1, ...PROMPTS_2, ...PROMPTS_3, ...PROMPTS_4, ...CHRONICLE_PROMPTS };
 import { BOOK_THEMES } from "../src/components/companions/bookThemes";
 import { journal, journalGathering } from "../src/game/bookJournal";
 import { PAIR_ARCS } from "../src/data/companions";
@@ -3498,6 +3508,59 @@ async function pacingTests() {
   });
 }
 // ----------------------------------------------------------------------------- story goals and the slip
+test("the books' own paintings and the annals of the reign are all written, and the reign is recorded", () => {
+  const s0 = fresh();
+  for (const c of s0.companions) {
+    const ps = BOOK_PLATES[c.id] ?? [];
+    const want = REALM_MAIDENS.includes(c.id) ? 4 : 3;
+    assert.equal(ps.length, want, `${c.id}: ${want} paintings in the book`);
+    assert.deepEqual(ps.map((p) => p.n), ps.map((_, i) => i + 1), `${c.id}: paintings numbered in order`);
+    for (const p of ps) {
+      assert.ok(p.part >= 0 && p.part <= 5, `${c.id}_${p.n}: part ${p.part}`);
+      assert.ok(p.title && p.caption, `${c.id}_${p.n}: title and caption`);
+      assert.ok(BOOK_PLATE_PROMPTS[bookPlateId(c.id, p.n)], `${c.id}_${p.n}: no prompt for Gemini`);
+    }
+    assert.ok(new Set(ps.map((p) => p.part)).size >= 3, `${c.id}: paintings spread across the book`);
+    assert.ok(ANNALS.arrival[c.id], `no annal for ${c.id}'s arrival`);
+  }
+  const beats = new Set(MAIN_STORY_CHAPTERS.flatMap((c) => c.beats.map((b) => b.id)));
+  assert.ok(CHRONICLE_PLATES.some((p) => p.id === "prologue"), "the Chronicle's prologue painting");
+  for (const p of CHRONICLE_PLATES) {
+    assert.ok(p.id === "prologue" || (p.beatId && beats.has(p.beatId)), `Chronicle painting ${p.id}: beat ${p.beatId}`);
+    assert.ok(BOOK_PLATE_PROMPTS[chroniclePlateId(p)], `Chronicle painting ${p.id}: no prompt`);
+  }
+  for (const id of [...REALM_MAIDENS, "chronicle"]) assert.ok(BOOK_PLATE_PROMPTS[`${id}_page`] && BOOK_PLATE_PROMPTS[`${id}_page_dark`], `${id}: painted page prompts`);
+  for (const r of REALM_TARGETS) assert.ok(ANNALS.conquest[r.id], `no annal for the conquest of ${r.id}`);
+  for (const p of AUDIENCES) p.rulings.forEach((_, i) => assert.ok(ANNALS.ruling[`${p.id}:${i}`], `no annal for ruling ${p.id}:${i}`));
+  for (const o of OFFICES) assert.ok(ANNALS.office[o.id]?.includes("{who}"), `office ${o.id}: an annal with {who}`);
+  for (let i = 1; i <= 13; i++) assert.ok(ANNALS.realm[String(i)], `no annal for realm ${i}`);
+  assert.ok(ANNALS.wedding.principal.length >= 2 && ANNALS.wedding.consort.length >= 2, "wedding annals");
+  // An old save starts its annals with what it holds and no events; what comes after is recorded with its time.
+  const seeded = syncReign(s0, 1000);
+  assert.deepEqual(seeded.reign?.events, [], "nothing recorded for what came before");
+  assert.equal(syncReign(seeded, 2000), seeded, "nothing new, the same state");
+  const won = syncReign({ ...seeded, conqueredRealms: [REALM_TARGETS[0].id] }, 5000);
+  assert.deepEqual(won.reign?.events, [{ key: `conquest:${REALM_TARGETS[0].id}`, at: 5000 }]);
+  assert.equal(annalEntries(won)[0]?.text, ANNALS.conquest[REALM_TARGETS[0].id]);
+});
+
+test("the Gallery counts as a collection: kinds, albums and a collector's rank", () => {
+  const s0 = fresh();
+  const entries = buildLoreArchiveEntries(s0);
+  const { seen, total, kinds } = collectionCounts(entries);
+  assert.ok(total > 0 && seen <= total, `collection ${seen}/${total}`);
+  assert.equal(kinds.reduce((n, k) => n + k.total, 0), total, "the kinds add up to the whole");
+  const albums = companionAlbums(entries);
+  for (const a of albums.values()) {
+    assert.equal(a.sets.reduce((n, x) => n + x.total, 0), a.total, `${a.id}: sets add up`);
+    for (const x of a.sets) assert.ok(x.cards.length <= x.total, `${a.id} ${x.label}: no more cards than the set holds`);
+  }
+  assert.equal(collectorRank(0).rank.title, "Ink Grinder");
+  assert.equal(collectorRank(0.3).rank.title, "Collector of Plates");
+  assert.equal(collectorRank(1).next, undefined, "the last rank has none after it");
+});
+
+
 test("a scene of two goals shows and routes by the first one still open", () => {
   let s = fresh();
   const ci = MAIN_STORY_CHAPTERS.findIndex((c) => c.beats.some((b) => b.id === "ch2_b5"));

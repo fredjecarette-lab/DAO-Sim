@@ -4,7 +4,9 @@ import {
   LoreArchiveEntry,
   LoreCategoryId,
   buildLoreArchiveEntries,
+  hasMetCompanion,
 } from "../data/loreArchive";
+import { AlbumShelf, CollectionPanel } from "./archive/CollectionAlbum";
 import { TOTAL_COMPENDIUM_TARGETS, compendiumCount, getCompendiumMilestones } from "../data/craftingData";
 import { GameState } from "../types/game";
 import { DaoImg } from "./DaoImg";
@@ -268,6 +270,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
   const artTaleEntries = useMemo(() => filteredEntries.filter((e) => e.subCategory === "Tales"), [filteredEntries]);
   const artWeddingEntries = useMemo(() => filteredEntries.filter((e) => e.subCategory === "Weddings"), [filteredEntries]);
   const artDreamEntries = useMemo(() => filteredEntries.filter((e) => e.subCategory === "Dreams Come True"), [filteredEntries]);
+  const artBookEntries = useMemo(() => filteredEntries.filter((e) => e.subCategory === "Book Illustrations"), [filteredEntries]);
   const artStoryEntries = useMemo(() => filteredEntries.filter((e) => e.subCategory === "Story Paintings"), [filteredEntries]);
   const artItemEntries = useMemo(
     () =>
@@ -423,10 +426,28 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
                 <EmptyState glyph="畫" title="No plates found" />
               </Panel>
             )}
+            {subFilter === "ALL" && !searchQuery.trim() && (
+              <>
+                <CollectionPanel
+                  entries={categoryEntries}
+                  onPickKind={(sub) => {
+                    setSubFilter(sub);
+                    setSelectedEntryId(null);
+                  }}
+                />
+                <AlbumShelf
+                  entries={categoryEntries}
+                  companions={gameRef.current.companions}
+                  met={(c) => hasMetCompanion(gameRef.current, c)}
+                  onOpenPlates={(plates, index) => setLightbox({ plates, index })}
+                />
+              </>
+            )}
             {gallerySection("Milestone scenes", artMilestoneEntries, "scenes", "grid grid-cols-1 gap-2.5 sm:grid-cols-2", "aspect-video")}
             {gallerySection("Tales", artTaleEntries, "tales", "grid grid-cols-1 gap-2.5 sm:grid-cols-2", "aspect-video")}
             {gallerySection("Weddings", artWeddingEntries, "brides", "grid grid-cols-2 gap-2.5 sm:grid-cols-3", "aspect-[4/5]")}
             {gallerySection("Dreams come true", artDreamEntries, "dreams", "grid grid-cols-2 gap-2.5 sm:grid-cols-3", "aspect-[4/5]")}
+            {gallerySection("Book illustrations", artBookEntries, "books", "grid grid-cols-3 gap-2", "aspect-[9/16]")}
             {gallerySection("Story paintings", artStoryEntries, "paintings", "grid grid-cols-1 gap-2.5 sm:grid-cols-2", "aspect-video")}
 
             {artCompanionEntries.some((e) => e.unlocked) && (

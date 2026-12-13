@@ -2671,3 +2671,73 @@ html[data-idle] .arms-rung-yours > button::after { animation-play-state: paused;
   -webkit-mask-image: linear-gradient(transparent, #000 26px, #000 calc(100% - 26px), transparent);
   mask-image: linear-gradient(transparent, #000 26px, #000 calc(100% - 26px), transparent);
 }
+
+/* A book's own painting (bookThemes.tsx BookPainting): a thin ink rule, a mat of paper, a soft lift. */
+.book-painting-frame {
+  padding: 5px;
+  border: 1px solid color-mix(in srgb, var(--book-ink, #8a6a3a) 55%, transparent);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--book-ink, #8a6a3a) 8%, transparent);
+  box-shadow: 0 10px 28px -14px rgb(0 0 0 / 0.55);
+}
+.book-painting-frame img { border-radius: 1px; }
+
+/* A painted page (bookThemes.tsx pageArt): the painting under a veil of the theme's paper, in place of the pattern. */
+.book-paper.book-themed.bk-painted {
+  background:
+    linear-gradient(color-mix(in srgb, var(--bk-paper-a) 84%, transparent), color-mix(in srgb, var(--bk-paper-b) 84%, transparent)),
+    var(--bk-art) center / cover no-repeat,
+    linear-gradient(var(--bk-paper-a), var(--bk-paper-b)) !important;
+}
+:root[data-theme="dark"] .book-paper.book-themed.bk-painted-dark {
+  background:
+    linear-gradient(color-mix(in srgb, var(--bk-dark-a) 80%, transparent), color-mix(in srgb, var(--bk-dark-b) 80%, transparent)),
+    var(--bk-art-dark) center / cover no-repeat,
+    linear-gradient(#141210, #0b0a08) !important;
+}
+
+/* The Chronicle's annals between scenes (story/Chronicle.tsx): a gold hairline down the left, set in. */
+.chronicle-annals {
+  border-left: 1.5px solid color-mix(in srgb, var(--gold) 55%, transparent);
+}
+
+/* The Gallery's albums (archive/CollectionAlbum.tsx): companions and paintings as cards. */
+.album-card {
+  border-radius: 7px;
+  padding: 3px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--ink-2) 22%, transparent), color-mix(in srgb, var(--ink-2) 8%, transparent));
+  box-shadow: 0 4px 10px -6px rgb(0 0 0 / 0.45);
+}
+.album-card-gold {
+  background: linear-gradient(160deg, #e9cf83, #a67c2a 45%, #f3dc95 70%, #8d6420);
+}
+.album-card-foil { position: relative; overflow: hidden; }
+.album-card-foil::after {
+  content: "";
+  position: absolute;
+  inset: -40% -60%;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 38%, rgb(255 236 170 / 0.55) 46%, rgb(190 230 255 / 0.4) 50%, rgb(255 190 230 / 0.35) 54%, transparent 62%);
+  transform: translateX(-60%);
+  animation: album-foil 4.5s ease-in-out infinite;
+}
+@keyframes album-foil {
+  0%, 35% { transform: translateX(-60%); }
+  70%, 100% { transform: translateX(60%); }
+}
+@media (prefers-reduced-motion: reduce) { .album-card-foil::after { animation: none; opacity: 0.4; transform: none; } }
+.album-card-shade {
+  color: #fbfaf6;
+  background: linear-gradient(transparent, rgb(14 12 10 / 0.82));
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
+}
+.album-card-no { color: #fbfaf6; background: rgb(14 12 10 / 0.55); }
+.album-card-fill { background: var(--jade); }
+.album-card-foil .album-card-fill, .album-card-gold .album-card-fill { background: var(--gold); }
+.album-back {
+  color: var(--ink-3);
+  border: 1px solid color-mix(in srgb, var(--ink-2) 22%, transparent);
+  background:
+    repeating-linear-gradient(45deg, color-mix(in srgb, var(--ink-2) 7%, transparent) 0 6px, transparent 6px 12px),
+    color-mix(in srgb, var(--ink-2) 6%, var(--paper-3, #efe6d2));
+}

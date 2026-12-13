@@ -3,7 +3,7 @@ import type { Companion, GameState } from "../../types/game";
 import { buildCompanionBook, type BookBlock, type BookChapter, type BookInterlude, type BookPlate } from "../../game/companionBook";
 import type { BookDesign } from "../../data/companionBooks";
 import { BookMotif, MotifRule } from "./BookMotif";
-import { bookThemeFor, capClass, themeStyle, ThemeDivider, ThemeFrame, type PageTheme } from "./bookThemes";
+import { BookPainting, bookThemeFor, pageArt, capClass, themeStyle, ThemeDivider, ThemeFrame, type PageTheme } from "./bookThemes";
 import { loadCompanionTalks } from "../../data/companions";
 import { DaoImg } from "../DaoImg";
 import { Button, FullScreenPage, Panel } from "../ui";
@@ -61,6 +61,7 @@ export const CompanionBookPage: React.FC<{ open: boolean; onClose: () => void; g
   const motif = book?.design?.motif;
   // A realm maiden's book has pages of its own (bookThemes.tsx); the rest wear their ink and ornament on the shared paper.
   const theme = book?.cover ? bookThemeFor(c.id) : undefined;
+  const painted = theme ? pageArt(c.id) : { className: "", style: {} };
   const rule = (className?: string) => (theme ? <ThemeDivider theme={theme} className={className} /> : <MotifRule motif={motif} className={className} />);
   return (
     <FullScreenPage
@@ -68,8 +69,8 @@ export const CompanionBookPage: React.FC<{ open: boolean; onClose: () => void; g
       onClose={onClose}
       title={book?.title ?? c.name}
       bodyRef={bodyRef}
-      className={`book-type book-paper book-ink${theme ? " book-themed" : ""}`}
-      style={theme ? { ...inkVars(book?.design), ...themeStyle(theme) } : inkVars(book?.design)}
+      className={`book-type book-paper book-ink${theme ? ` book-themed${painted.className}` : ""}`}
+      style={theme ? { ...inkVars(book?.design), ...themeStyle(theme), ...painted.style } : inkVars(book?.design)}
       frame={theme ? <ThemeFrame theme={theme} /> : undefined}
       toolbar={
         book && book.parts.length > 1 ? (
@@ -225,8 +226,9 @@ const Interlude: React.FC<{ it: BookInterlude; motif?: BookDesign["motif"]; them
   </aside>
 );
 
-/** A full-page painting between chapters, with its caption. */
-const Plate: React.FC<{ plate: BookPlate }> = ({ plate }) => (
+/** A full-page painting between chapters, with its caption. Her book's own paintings fill the page, as tall as the screen. */
+const Plate: React.FC<{ plate: BookPlate }> = ({ plate }) =>
+  plate.title ? <BookPainting url={plate.url} title={plate.title} caption={plate.caption} /> : (
   <figure className="mx-auto mt-8 w-4/5 max-w-sm">
     <div className="aspect-[3/4] overflow-hidden rounded-md border border-[color:var(--book-ink)]/40 shadow-sm">
       <DaoImg src={plate.url} alt={plate.caption} loading="lazy" className="h-full w-full object-cover object-top" />

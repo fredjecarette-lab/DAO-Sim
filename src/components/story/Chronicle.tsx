@@ -53,6 +53,7 @@ export const Chronicle: React.FC<{
       bodyRef={bodyRef}
       className="book-type book-paper book-themed book-ink"
       style={PAGE_STYLE}
+      frame={<ThemeFrame theme={THEME} />}
       toolbar={
         chapters.length > 1 ? (
           <div className="no-scrollbar flex gap-1.5 overflow-x-auto px-3 py-2">
@@ -73,7 +74,6 @@ export const Chronicle: React.FC<{
         ) : undefined
       }
     >
-      <ThemeFrame theme={THEME} />
       <div className="chronicle relative mx-auto max-w-2xl px-5 pb-16 pt-4">
         <header className="chronicle-frame mb-8 px-5 py-6 text-center">
           <span aria-hidden className="chronicle-seal mx-auto grid h-12 w-12 place-items-center font-heading text-[22px]">史</span>

@@ -2664,3 +2664,10 @@ html[data-idle] .arms-rung-yours > button::after { animation-play-state: paused;
 .book-voice {
   color: color-mix(in srgb, var(--book-ink) 62%, var(--ink));
 }
+/* A framed page's text scrolls inside its frame (FullScreenPage `frame`): inset from it, fading out at its head and
+ * foot before it reaches the corner flourishes. */
+.page-framed-body {
+  inset: 10px 8px;
+  -webkit-mask-image: linear-gradient(transparent, #000 26px, #000 calc(100% - 26px), transparent);
+  mask-image: linear-gradient(transparent, #000 26px, #000 calc(100% - 26px), transparent);
+}

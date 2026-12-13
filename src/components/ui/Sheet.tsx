@@ -263,6 +263,9 @@ export interface FullScreenPageProps {
   /** The page's own dress (a book's parchment: index.css .book-paper) and its variables. */
   className?: string;
   style?: React.CSSProperties;
+  /** A frame round the page (a themed book's: bookThemes.tsx ThemeFrame). The body then scrolls inside it, inset
+   *  from the frame and fading out at its head and foot, so the text never runs under the frame. */
+  frame?: React.ReactNode;
 }
 
 /** Full-screen paper page with a lacquer header (Journal etc.). Safe-area aware. */
@@ -276,12 +279,13 @@ export const FullScreenPage: React.FC<FullScreenPageProps> = ({
   bodyRef,
   className,
   style,
+  frame,
 }) => {
   useEscape(open, onClose);
   return createPortal(
     <AnimatePresence>
       {open && (
-        <PageLayer key="page" onClose={onClose} title={title} subtitle={subtitle} toolbar={toolbar} bodyRef={bodyRef} className={className} style={style}>
+        <PageLayer key="page" onClose={onClose} title={title} subtitle={subtitle} toolbar={toolbar} bodyRef={bodyRef} className={className} style={style} frame={frame}>
           {children}
         </PageLayer>
       )}
@@ -291,7 +295,7 @@ export const FullScreenPage: React.FC<FullScreenPageProps> = ({
 };
 
 /** The open page (mounts with each opening, so it can wait for its pictures: useWindowReady). */
-const PageLayer: React.FC<Omit<FullScreenPageProps, "open">> = ({ onClose, title, subtitle, toolbar, children, bodyRef, className, style }) => {
+const PageLayer: React.FC<Omit<FullScreenPageProps, "open">> = ({ onClose, title, subtitle, toolbar, children, bodyRef, className, style, frame }) => {
   const pageRef = useRef<HTMLDivElement>(null);
   const ready = useWindowReady(pageRef);
   // A page opens under the top bar, which stays usable; tapping it closes the page (utils/windowNav.ts).
@@ -340,16 +344,28 @@ const PageLayer: React.FC<Omit<FullScreenPageProps, "open">> = ({ onClose, title
           </button>
         </div>
       </header>
-      <div ref={bodyRef} className="smooth-scroll relative min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain">
-        <div aria-hidden="true" className="ink-mountains pointer-events-none absolute inset-x-0 top-0 aspect-[20/9] opacity-70" />
-        <div
-          className="relative mx-auto w-full max-w-3xl px-4 pt-3"
-          style={{ paddingBottom: "calc(24px + var(--safe-bottom))" }}
-        >
-          {toolbar}
-          {children}
+      {frame ? (
+        <div className="relative min-h-0 flex-1" style={{ marginBottom: "var(--safe-bottom)" }}>
+          <div ref={bodyRef} className="page-framed-body smooth-scroll absolute overflow-y-auto overflow-x-hidden overscroll-contain">
+            <div className="relative mx-auto w-full max-w-3xl px-4 pt-5 pb-8">
+              {toolbar}
+              {children}
+            </div>
+          </div>
+          {frame}
         </div>
-      </div>
+      ) : (
+        <div ref={bodyRef} className="smooth-scroll relative min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain">
+          <div aria-hidden="true" className="ink-mountains pointer-events-none absolute inset-x-0 top-0 aspect-[20/9] opacity-70" />
+          <div
+            className="relative mx-auto w-full max-w-3xl px-4 pt-3"
+            style={{ paddingBottom: "calc(24px + var(--safe-bottom))" }}
+          >
+            {toolbar}
+            {children}
+          </div>
+        </div>
+      )}
     </motion.div>
   );
 };

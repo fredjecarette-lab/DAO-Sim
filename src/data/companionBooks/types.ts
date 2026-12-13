@@ -64,7 +64,7 @@ export interface CompanionBookExtras {
    * 1–3 sentences, shown before the first scene of the two of them in her book. Keyed by the other's id.
    */
   ties: Record<string, string>;
-  /** Her book's own look: only the realm maidens (the ten with a court tale and a realm), the rest share one. */
+  /** Her book's own ink, ornament and seal (every companion; the realm maidens also have pages of their own, bookThemes.tsx). */
   design?: BookDesign;
 }
 
@@ -73,3 +73,18 @@ export interface CompanionBookExtras {
  * companion id. 3–5 sentences, book voice, with her reaction line woven in.
  */
 export type ChoicePassages = Record<string, Record<string, string>>;
+
+/**
+ * Small passages in her own book's voice for what happens often: the lead-in when you bring her gifts, and how a
+ * gathering of each kind opens from her side. `{item}` / `{items}` stand for the gift's name(s).
+ */
+export interface CompanionBookFlavour {
+  gifts: {
+    /** One gift: “You brought her {item}…” (2 variants, 1–2 sentences each). */
+    one: string[];
+    /** Several in a row: “…{items}…” (2 variants). */
+    many: string[];
+  };
+  /** One or two sentences opening a gathering she came to, by occasion (men have no “tryst”). */
+  gatherings: Partial<Record<"banquet" | "hotspring" | "council" | "tryst", string>>;
+}

@@ -105,7 +105,9 @@ import { stepLifeSkills } from "../src/game/skillsEngine";
 import { CULTIVATION_TUNING } from "../src/data/cultivation/tuning";
 import type { Companion, DialogueTone, GameState, GearInstance, GearRarity } from "../src/types/game";
 import { COMPANION_TALKS, REACH_OUTS, loadCompanionTalks } from "../src/data/companions";
-import { CHOICE_PASSAGES, COMPANION_BOOKS, COMPANION_BOOK_EXTRAS } from "../src/data/companionBooks";
+import { CHOICE_PASSAGES, COMPANION_BOOKS, COMPANION_BOOK_EXTRAS, COMPANION_BOOK_FLAVOUR } from "../src/data/companionBooks";
+import { CHRONICLE_BOOK } from "../src/data/chronicleBook";
+import { BOOK_THEMES } from "../src/components/companions/bookThemes";
 import { journal, journalGathering } from "../src/game/bookJournal";
 import { PAIR_ARCS } from "../src/data/companions";
 import { bookEventsBetween, buildCompanionBook } from "../src/game/companionBook";
@@ -3083,8 +3085,9 @@ async function pacingTests() {
     for (const c of s0.companions) {
       const e = COMPANION_BOOK_EXTRAS[c.id];
       assert.ok(e?.rift && e.mended, `book extras missing for ${c.id}`);
-      // Only the realm maidens' books have their own look; the rest share one.
-      assert.equal(Boolean(e.design), REALM_MAIDENS.includes(c.id), `${c.id}: a book of its own look is for the realm maidens`);
+      // Every book has its own ink, ornament and seal; the realm maidens' have pages of their own too.
+      assert.ok(e.design, `${c.id}'s book has no look of its own`);
+      if (REALM_MAIDENS.includes(c.id)) assert.ok(BOOK_THEMES[c.id], `${c.id}'s book has no pages of its own`);
       if (e.design) assert.ok(e.design.glyph && e.design.motif && contrast(e.design.accent, "#f4ecdc") >= 4.5 && contrast(e.design.accentDark, "#1b1712") >= 4.5, `${c.id}'s book ink is hard to read`);
     }
     // Every story choice she reacts to is told in her book's prose.
@@ -3095,6 +3098,23 @@ async function pacingTests() {
       }
     for (const [flag, by] of Object.entries(CHOICE_PASSAGES))
       for (const who of Object.keys(by)) assert.ok(CONSEQUENCE_BY_FLAG.get(flag)?.reactions.some((r) => r.companionId === who), `a passage for ${who} after ${flag}, who has no reaction there`);
+    // Her own words for gifts and gatherings, and the Chronicle told in full.
+    for (const c of s0.companions) {
+      const f = COMPANION_BOOK_FLAVOUR[c.id];
+      assert.ok(f && f.gifts.one.length >= 2 && f.gifts.many.length >= 2, `no gift lines for ${c.id}`);
+      for (const t of f.gifts.one) assert.equal(t.split("{item}").length, 2, `${c.id}: one {item} per gift line`);
+      for (const t of f.gifts.many) assert.equal(t.split("{items}").length, 2, `${c.id}: one {items} per gift line`);
+      const occ = c.gender === "male" ? ["banquet", "hotspring", "council"] : ["banquet", "hotspring", "council", "tryst"];
+      assert.deepEqual(Object.keys(f.gatherings).sort(), occ.sort(), `${c.id}'s gathering openers`);
+    }
+    assert.ok(CHRONICLE_BOOK.prologue, "the Chronicle has no prologue");
+    for (const ch of MAIN_STORY_CHAPTERS) {
+      assert.ok(CHRONICLE_BOOK.chapters[ch.id]?.opening && CHRONICLE_BOOK.chapters[ch.id]?.closing, `the Chronicle's ${ch.id} has no opening or closing`);
+      for (const b of ch.beats) {
+        assert.ok(CHRONICLE_BOOK.beats[b.id], `the Chronicle does not tell ${b.id}`);
+        (b.choices ?? []).forEach((_, i) => assert.ok(CHRONICLE_BOOK.choices[`${b.id}:${i}`], `the Chronicle does not tell choice ${b.id}:${i}`));
+      }
+    }
     const tieNeeded = new Set<string>();
     for (const a of PAIR_ARCS) tieNeeded.add(`${a.a}>${a.b}`).add(`${a.b}>${a.a}`);
     for (const k of tieNeeded) {
@@ -3130,7 +3150,7 @@ async function pacingTests() {
     const court = chapters.find((c) => c.variant === "court")!;
     assert.equal(court.blocks[0].text, personalize(COMPANION_BOOK_EXTRAS.linyue.ties.sutang), "the tie should open her first scene with Su Tang");
     assert.ok(court.blocks.some((b) => b.kind === "say" && b.name === "Su Tang") && court.blocks.some((b) => b.kind === "her"), "court lines: hers and Su Tang's");
-    assert.ok(!book.design && !book.cover, "Lin Yue's book keeps the shared look");
+    assert.ok(book.design && !book.cover, "Lin Yue's book has her ink but the shared pages");
     const rift = chapters.find((c) => c.variant === "rift")!;
     assert.equal(rift.blocks[0].text, personalize(CHOICE_PASSAGES[hurt.flag].linyue), "the rift opens with how she took it");
     const yx = s.companions.find((c) => c.id === "yunxi")!;

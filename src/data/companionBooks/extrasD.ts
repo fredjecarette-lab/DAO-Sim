@@ -29,6 +29,7 @@ export const EXTRAS_D: Record<string, CompanionBookExtras> = {
       yingxue:
         "Ying Xue was the Queen's ranger, as quiet as Qin Shuang was loud, and she seemed to find Qin Shuang endlessly funny, which Qin Shuang resented at the top of her voice. The ranger noticed everything, including things Qin Shuang had not yet noticed about herself, and said them in that flat voice at the worst possible moment.",
     },
+    design: { accent: "#4a2e8c", accentDark: "#b9a6f0", motif: "cloud", glyph: "雷" },
   },
 
   // Ying Xue · the Snow Queen's tomb tracker
@@ -42,6 +43,7 @@ export const EXTRAS_D: Record<string, CompanionBookExtras> = {
       qinshuang:
         "Qin Shuang was loud, quick to blush and very easy to tease, which made her, to Ying Xue's mind, the most entertaining creature Frostveil had ever produced. The ranger had a hunter's patience, and a habit of watching what she wanted for a long while before she moved.",
     },
+    design: { accent: "#74500f", accentDark: "#e0b45c", motif: "moon", glyph: "狼" },
   },
 
   // Yan Feiyan · Marshal of the Northern Iron Legion (Brotherhood)
@@ -55,6 +57,7 @@ export const EXTRAS_D: Record<string, CompanionBookExtras> = {
       tieshan:
         "Tie Shan had been his wall at Broken Ford, the winter they both ate half-rations while Yan Feiyan begged the old court for grain thirty-one times. Thirty-two, Tie Shan would say; he had counted. They were old soldiers of the same starving war, and neither ever had to explain hunger to the other.",
     },
+    design: { accent: "#53561a", accentDark: "#c4c46c", motif: "blade", glyph: "糧" },
   },
 
   // Queen Leng Shuang · Frostveil
@@ -88,6 +91,7 @@ export const EXTRAS_D: Record<string, CompanionBookExtras> = {
       yanming:
         "Yan Ming had mended every blade Dugu Xue broke since she was fifteen, and taken each one back the way a mother takes a muddy child. She was the nearest thing Xue had to someone who stood beside her without being asked, and Xue, who noticed everything about Yan Ming, had never once said so.",
     },
+    design: { accent: "#88193f", accentDark: "#f0a2bf", motif: "plum", glyph: "劍" },
   },
 
   // Yan Ming · forge-mistress of the Ashen Wastes
@@ -101,5 +105,6 @@ export const EXTRAS_D: Record<string, CompanionBookExtras> = {
       fengling:
         "Yan Ming had forged War-Queen Feng Ling's war-crown and refused, ever since, to make her a second, which the War-Queen took as a personal insult and the smith as the start of a beautiful friendship. Feng Ling was loud, rude and impossible to embarrass, and Yan Ming had never liked a customer better than one who argued back.",
     },
+    design: { accent: "#963210", accentDark: "#f4a37c", motif: "flame", glyph: "鐘" },
   },
 };

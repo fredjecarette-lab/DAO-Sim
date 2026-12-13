@@ -16,7 +16,7 @@ import { chapterArt } from "../story/storyShared";
 
 /**
  * The Archive Pavilion's Library: every book you have so far, on shelves. The Chronicle (the main story), then the
- * realm maidens' books (bound in their own realm and ink), then the rest of the court's (one shared binding).
+ * realm maidens' books (bound over their realm), then the rest of the court's; each in its own ink and ornament.
  */
 export const BookLibrary: React.FC<{ game: GameState; onOpenChronicle?: () => void }> = ({ game, onOpenChronicle }) => {
   const [ready, setReady] = useState(false);
@@ -51,14 +51,14 @@ export const BookLibrary: React.FC<{ game: GameState; onOpenChronicle?: () => vo
       {maidens.length > 0 && (
         <Shelf title="Realm maidens">
           {maidens.map((c) => (
-            <CompanionCover key={c.id} c={c} design={COMPANION_BOOK_EXTRAS[c.id]?.design} onOpen={() => ready && setOpenId(c.id)} />
+            <CompanionCover key={c.id} c={c} maiden design={COMPANION_BOOK_EXTRAS[c.id]?.design} onOpen={() => ready && setOpenId(c.id)} />
           ))}
         </Shelf>
       )}
       {court.length > 0 && (
         <Shelf title="The court">
           {court.map((c) => (
-            <CompanionCover key={c.id} c={c} onOpen={() => ready && setOpenId(c.id)} />
+            <CompanionCover key={c.id} c={c} design={COMPANION_BOOK_EXTRAS[c.id]?.design} onOpen={() => ready && setOpenId(c.id)} />
           ))}
         </Shelf>
       )}
@@ -68,57 +68,70 @@ export const BookLibrary: React.FC<{ game: GameState; onOpenChronicle?: () => vo
   );
 };
 
-/** A shelf: its name, the covers three to a row, and the plank under them. */
+/** A shelf: its name, the covers four to a row, and the plank under them. */
 const Shelf: React.FC<{ title: string; wide?: boolean; children: React.ReactNode }> = ({ title, wide, children }) => (
   <section>
     <h3 className="mb-3 font-heading text-[17px] text-ink">{title}</h3>
-    <div className={wide ? "" : "grid grid-cols-3 gap-3"}>{children}</div>
+    <div className={wide ? "" : "grid grid-cols-4 gap-2"}>{children}</div>
     <div aria-hidden className="mt-2 h-1.5 rounded-sm bg-[linear-gradient(#7a5733,#4b331c)] shadow-[0_3px_6px_-2px_rgba(0,0,0,0.45)]" />
   </section>
 );
 
 const bookTitle = (c: Companion) => personalize(COMPANION_BOOKS[c.id]?.title ?? c.name);
 
-/** A companion's book: a realm maiden's is bound in her realm's painting and her ink; the rest share a lacquer-red cloth. */
-const CompanionCover: React.FC<{ c: Companion; design?: BookDesign; onOpen: () => void }> = ({ c, design, onOpen }) => {
-  const realm = design ? artFor("domains", c.homeRealmId, "mid") : undefined;
+/** A companion's book, bound in her own ink with her ornament and seal: a realm maiden's over a painting of her realm,
+ *  the rest in cloth of that ink with a gilt frame. */
+const CompanionCover: React.FC<{ c: Companion; design?: BookDesign; maiden?: boolean; onOpen: () => void }> = ({ c, design, maiden, onOpen }) => {
+  const realm = maiden ? artFor("domains", c.homeRealmId, "mid") : undefined;
   const portrait = smallArt(c.portraitUrl) ?? c.portraitUrl ?? "";
   const ink = design?.accent ?? "#7a2318";
+  const seal = design?.glyph && (
+    <span
+      aria-hidden
+      className="absolute bottom-1.5 right-1.5 grid h-5 w-5 place-items-center rounded-[2px] font-heading text-[11px] text-[#fbf3dd]"
+      style={{ background: ink, boxShadow: "0 0 0 1px rgba(251,243,221,0.55) inset" }}
+    >
+      {design.glyph}
+    </span>
+  );
   return (
     <button type="button" onClick={onOpen} className="pressable block w-full text-left" aria-label={`${bookTitle(c)}, ${c.name}`}>
       <div
         className="book-cover-tile"
         style={{
-          background: design
+          background: realm
             ? `linear-gradient(160deg, ${ink}, #120e0a)`
-            : "repeating-linear-gradient(45deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 5px), linear-gradient(160deg, #7a2318, #3d110c)",
+            : `repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 5px), linear-gradient(160deg, ${ink}, color-mix(in srgb, ${ink} 45%, #0d0a07))`,
         }}
       >
         {realm && <DaoImg src={realm} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}
-        {design && <div className="absolute inset-0" style={{ background: `linear-gradient(to top, ${ink} 6%, color-mix(in srgb, ${ink} 45%, transparent) 45%, transparent 75%)` }} />}
-        {!design && <div className="absolute inset-[5px] left-[17px] rounded-[2px] border border-[#d8b46a]/45" />}
+        {realm && <div className="absolute inset-0" style={{ background: `linear-gradient(to top, ${ink} 6%, color-mix(in srgb, ${ink} 45%, transparent) 45%, transparent 75%)` }} />}
+        {!realm && <div className="absolute inset-[4px] left-[14px] rounded-[2px] border" style={{ borderColor: "rgba(216,180,106,0.5)" }} />}
+        {!realm && design && (
+          <span className="absolute left-[56%] top-[54%] -translate-x-1/2 -translate-y-1/2" style={{ color: "rgba(240,214,150,0.5)" }}>
+            <BookMotif motif={design.motif} className="h-11 w-11" strokeWidth={1.1} />
+          </span>
+        )}
         <span className="book-binding" />
         {/* The title slip, pasted near the head of the cover. */}
-        <div className="book-slip absolute left-[19px] right-2 top-2.5 rounded-[2px] px-1.5 py-1 text-center" style={design ? { borderTop: `2px solid ${ink}` } : undefined}>
-          <span className="line-clamp-3 font-heading text-[11.5px] leading-[1.15]">{bookTitle(c)}</span>
+        <div className="book-slip absolute left-[16px] right-1.5 top-2 rounded-[2px] px-1 py-0.5 text-center" style={{ borderTop: `2px solid ${ink}` }}>
+          <span className="line-clamp-3 font-heading text-[9.5px] leading-[1.15]">{bookTitle(c)}</span>
         </div>
-        {design ? (
-          <>
-            <BookMotif motif={design.motif} className="absolute right-2 top-[42%] h-5 w-5 text-[#fbf3dd]/80" />
-            <span
-              aria-hidden
-              className="absolute bottom-2 right-2 grid h-7 w-7 place-items-center rounded-[3px] font-heading text-[15px] text-[#fbf3dd]"
-              style={{ background: ink, boxShadow: "0 0 0 1px rgba(251,243,221,0.55) inset" }}
-            >
-              {design.glyph}
-            </span>
-            <DaoImg src={portrait} alt="" loading="lazy" className="absolute bottom-2 left-[19px] h-10 w-10 rounded-full border-2 object-cover object-top" style={{ borderColor: "rgba(251,243,221,0.8)" }} />
-          </>
-        ) : (
-          <DaoImg src={portrait} alt="" loading="lazy" className="absolute bottom-[14%] left-1/2 h-14 w-14 -translate-x-[40%] rounded-full border-2 border-[#d8b46a]/70 object-cover object-top" />
+        {realm && design && (
+          <span className="absolute right-1.5 top-[46%]" style={{ color: "rgba(251,243,221,0.8)" }}>
+            <BookMotif motif={design.motif} className="h-4 w-4" />
+          </span>
         )}
+        <DaoImg
+          src={portrait}
+          alt=""
+          loading="lazy"
+          className="absolute bottom-1.5 left-[16px] h-8 w-8 rounded-full border-[1.5px] object-cover object-top"
+          style={{ borderColor: realm ? "rgba(251,243,221,0.8)" : "rgba(216,180,106,0.75)" }}
+        />
+        {seal}
       </div>
-      <p className="mt-1.5 line-clamp-1 text-center text-[12px] text-ink-2">{c.name}</p>
+      <p className="mt-1 line-clamp-1 text-center text-[11px] text-ink-2">{c.name.split(" ").slice(-2).join(" ")}</p>
     </button>
   );
 };

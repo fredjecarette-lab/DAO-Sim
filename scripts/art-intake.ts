@@ -45,6 +45,7 @@ const SPEC = (cat: string): Spec => {
   if (cat === "zones") return { ratio: 16 / 9, min: 1280, view: "cg" };
   if (cat === "moments" || cat === "ventures" || cat === "throne" || cat === "audience") return { ratio: 16 / 9, min: 1280, view: "cg" };
   if (cat === "petitioners") return { ratio: 4 / 5, min: 1000, view: "creature" };
+  if (cat === "books" || cat === "bookpages") return { ratio: 9 / 16, min: 1080, view: "portrait" };
   if (cat === "weddings" || cat === "dreams" || cat === "talks" || cat === "nights") return { ratio: 4 / 5, min: 1000, view: "portrait" };
   if (cat === "looks" || cat === "boudoir") return { ratio: 3 / 4, min: 1200, view: "portrait" };
   if (cat === "expeditions" || cat === "cities" || cat === "domains" || cat === "chapters" || cat === "story" || cat === "tale") return { ratio: 16 / 9, min: 1280, view: "cg" };
@@ -124,7 +125,7 @@ for (const src of files) {
       const longest = Math.max(item.w ?? 0, item.h ?? 0);
       if (longest < spec.min) item.notes.push(`small: ${item.w}×${item.h} (aim for ${spec.min}+ on the long side)`);
       if (spec.ratio && item.w && item.h && Math.abs(item.w / item.h / spec.ratio - 1) > 0.08)
-        item.notes.push(`shape ${item.w}×${item.h} (expected ${spec.ratio === 1 ? "square" : spec.ratio > 1 ? "16:9" : "3:4"})`);
+        item.notes.push(`shape ${item.w}×${item.h} (expected ${spec.ratio === 1 ? "square" : spec.ratio > 1 ? "16:9" : spec.ratio < 0.6 ? "9:16" : "3:4"})`);
       if (cat === "maps" && item.w && item.h) {
         const want = id === "world" ? 2600 / 1000 : 1560 / 1000;
         if (Math.abs(item.h / item.w / want - 1) > 0.02) item.problems.push(`map frame must be 1000 × ${Math.round(want * 1000)} (overlays are placed in those units)`);

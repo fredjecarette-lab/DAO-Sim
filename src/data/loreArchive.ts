@@ -1,5 +1,6 @@
 import { hasMetCompanion as metById } from "./companions/costars";
 import { artFor, artUrls } from "./artRegistry";
+import { BOOK_PLATES, CHRONICLE_PLATES, bookPlateId, chroniclePlateId } from "./bookArt";
 import { regionMastery, regionNotes } from "../game/gatheringLore";
 import { NOTE_THRESHOLDS } from "./gatheringLore";
 import { REGION_GATHERING } from "./skills/secondSpots";
@@ -372,6 +373,18 @@ export function bondPlates(id: string, done: string[] = []): StoryPlate[] {
     .filter((p) => p.url);
 }
 
+/** The paintings made for her book alone (art/gemini/books/<id>_<n>), in reading order; collected as you read past them. */
+export function bookPlates(id: string): StoryPlate[] {
+  return (BOOK_PLATES[id] ?? [])
+    .map((p) => ({ url: artFor("books", bookPlateId(id, p.n)) ?? "", label: p.title }))
+    .filter((p) => p.url);
+}
+
+/** The Chronicle's own paintings (art/gemini/books/chronicle_<id>), in reading order. */
+export function chroniclePlates(): StoryPlate[] {
+  return CHRONICLE_PLATES.map((p) => ({ url: artFor("books", chroniclePlateId(p)) ?? "", label: p.title })).filter((p) => p.url);
+}
+
 /** Story paintings outside the companions: the chapters of the tale and the regions' gathering moments. */
 function storyPlates(): { id: string; url: string; title: string; subtitle: string }[] {
   return [
@@ -393,6 +406,9 @@ export function galleryUniverse(): string[] {
     ...Object.keys(DREAMS).flatMap((id) => dreamPlates(id).map((p) => p.url)),
     ...DOMAIN_COURTS.flatMap((d) => weddingPlates(d.companionId).map((p) => p.url)),
     ...storyPlates().map((p) => p.url),
+    // The books' own paintings.
+    ...Object.keys(BOOK_PLATES).flatMap((id) => bookPlates(id).map((p) => p.url)),
+    ...chroniclePlates().map((p) => p.url),
     ...Object.values(COMPANION_ART_SETS).flat(),
     ...Object.values(COMPANION_LINGERIE).flat(),
     ...artUrls(["looks", "boudoir", "nights"]),
@@ -1317,6 +1333,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
         plates: talePlates(comp.id, taleTitles, state.companionQuests?.[comp.id] ?? 0, state.maidenQuests?.[comp.id] ?? 0),
         hint: "Appears as their tale unfolds",
       },
+      { key: "book", sub: "Book Illustrations", title: `${comp.name}: ${comp.gender === "male" ? "his" : "her"} book`, plates: bookPlates(comp.id), hint: "Appears as you read the book" },
       ...(comp.gender !== "female" ? [] : [
       { key: "wed", sub: "Weddings", title: `${comp.name}: the wedding`, plates: weddingPlates(comp.id), hint: "Appears once you have wed her" },
       { key: "dream", sub: "Dreams Come True", title: `${comp.name}: ${DREAMS[comp.id]?.title ?? "her dream"}`, plates: dreamPlates(comp.id), hint: "Appears as her dream unfolds" },
@@ -1346,6 +1363,32 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
         companionRef: comp,
       });
     }
+  }
+
+  // The Chronicle's own paintings, one set.
+  {
+    const plates = chroniclePlates();
+    const seen = plates.filter((p) => seenPlate(p.url));
+    if (plates.length)
+      entries.push({
+        id: "art_book_chronicle",
+        category: "art_gallery",
+        subCategory: "Book Illustrations",
+        title: "The Chronicle",
+        subtitle: `${seen.length}/${plates.length} seen`,
+        regionOrOrigin: "The Nine Provinces",
+        threatOrTier: "Book Illustrations",
+        unlocked: seen.length > 0,
+        unlockHint: "Appears as you read the Chronicle",
+        galleryTotal: plates.length,
+        summary: "Your story, retold.",
+        loreText: "Your story, retold.",
+        traitsOrSpecs: seen.map((p, i) => `Plate ${i + 1}: ${p.label}`),
+        spoilsOrEffects: `${seen.length} painting${seen.length === 1 ? "" : "s"}`,
+        imageUrl: seen[0]?.url,
+        galleryImages: seen.map((p) => ({ label: p.label, imageUrl: p.url, caption: `The Chronicle · ${p.label}` })),
+        accentColor: "amber",
+      });
   }
 
   // The tale's chapter paintings and the regions' rare gathering moments.

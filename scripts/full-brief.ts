@@ -104,6 +104,13 @@ const parts: Part[] = [];
   unzipTo(zip, path.join(stage, "09_relics"));
   parts.push({ dir: "09_relics", title: "Fated Relics", brief: "RELICS_BRIEF.md", n: Number(log.join(" ").match(/(\d+) relics/)?.[1] ?? 0), note: "each Son of Destiny's legendary, taken at his realm's first conquest" });
 }
+// 10. Paintings for the books (references: chapter paintings, the maidens' realms).
+{
+  const zip = path.join(stage, "books.zip");
+  const log = tsx("books-brief.ts", "--zip", zip);
+  unzipTo(zip, path.join(stage, "10_books"));
+  parts.push({ dir: "10_books", title: "Paintings for the books", brief: "BOOKS_BRIEF.md", n: count(log), note: "full-screen plates found only in the companions' books and the Chronicle, and the themed books' painted pages" });
+}
 
 const total = parts.reduce((s, p) => s + p.n, 0);
 const readme = [
@@ -136,6 +143,7 @@ const readme = [
   "items/<id>.webp",
   "cubs/<zone id>.webp",
   "dao/<id>.webp, pastimes/<id>.webp, tribulations/<id>.webp, trails/<id>.webp, encounters/<id>.webp",
+  "books/<id>.webp, bookpages/<id>.webp",
   "```",
   "Names must match the ids exactly (the game finds each picture by its file name). WebP or PNG, full quality; cut-outs",
   "with a transparent background where the brief says so.",

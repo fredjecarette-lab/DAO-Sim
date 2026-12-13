@@ -33,6 +33,8 @@ import { SPIRIT_PETS } from "../src/data/skills/milestones";
 import { WEDDING_LINES } from "../src/data/household";
 import { DOMAIN_COURTS } from "../src/data/domains";
 import { DREAMS } from "../src/data/dreams";
+import { BOOK_PLATES, CHRONICLE_PLATES, bookPlateId, chroniclePlateId } from "../src/data/bookArt";
+import { REALM_MAIDENS } from "../src/data/throne/offices";
 import { getCompanionPack } from "../src/data/companions";
 import { DISHES } from "../src/data/skills/recipes";
 import { TOOLS } from "../src/data/skills/tools";
@@ -146,6 +148,13 @@ export function buildCatalogue(): Record<string, string[]> {
     weddings: uniq([...Object.keys(WEDDING_LINES), ...DOMAIN_COURTS.map((d) => d.companionId)]).flatMap((id) =>
       ["proposal", "wedding", "night", "morning"].map((s) => `${id}_${s}`),
     ),
+    // The books' own paintings (data/bookArt, docs/gemini-content/BOOKS_BRIEF.md), 9:16: <companion>_<n> in her
+    // book, chronicle_<id> in the Chronicle; and the painted pages of the themed books (bookpages/<book>, _dark).
+    books: [
+      ...Object.entries(BOOK_PLATES).flatMap(([id, ps]) => ps.map((p) => bookPlateId(id, p.n))),
+      ...CHRONICLE_PLATES.map((p) => chroniclePlateId(p)),
+    ],
+    bookpages: [...REALM_MAIDENS, "chronicle"].flatMap((id) => [id, `${id}_dark`]),
     // Gathering moments (data/gatheringLore.ts): one event painting per region, by zone id (16:9).
     moments: ZONES.map((z) => z.id),
     // Court patronage (data/patronage, docs/gemini-content/VENTURES_BRIEF.md): each venture, and one picture per

@@ -16,6 +16,7 @@ import { dreamBeatById } from "./dreams";
 import { WEDDING_LINES } from "../data/household";
 import { SOVEREIGN_VOWS } from "../data/household/court";
 import { getDomainCourtByCompanion } from "../data/domains";
+import { BOOK_PLATES, bookPlateId } from "../data/bookArt";
 import { CHOICE_PASSAGES, COMPANION_BOOKS, COMPANION_BOOK_EXTRAS, COMPANION_BOOK_FLAVOUR, type BookDesign } from "../data/companionBooks";
 import { CONSEQUENCE_BY_FLAG, mendSceneFor } from "./consequences";
 import { journalOf, type JournalEntry, type JournalLine } from "./bookJournal";
@@ -65,6 +66,8 @@ export interface BookPlate {
   key: string;
   url: string;
   caption: string;
+  /** A painting made for her book alone (data/bookArt): drawn full height, with its title; it counts in the Gallery. */
+  title?: string;
 }
 
 export type BookItem = { type: "chapter"; chapter: BookChapter } | { type: "interlude"; interlude: BookInterlude } | { type: "plate"; plate: BookPlate };
@@ -497,6 +500,14 @@ export function buildCompanionBook(state: GameState, c: Companion): CompanionBoo
       }
     }
   });
+
+  // Her book's own paintings (data/bookArt), each at the end of its part once you have read that far.
+  for (const spec of BOOK_PLATES[id] ?? []) {
+    const p = parts[spec.part];
+    const url = artFor("books", bookPlateId(id, spec.n));
+    if (p && url && p.items.some((x) => x.type === "chapter"))
+      p.items.push({ type: "plate", plate: { key: `book_${spec.n}`, url, caption: personalize(spec.caption), title: spec.title } });
+  }
 
   const talks = (COMPANION_TALKS[id] ?? []).filter((t) => t.kind !== "life" && t.kind !== "echo");
   const heard = new Set(state.companionStoryProgress?.[id]?.completedEpisodes ?? []);

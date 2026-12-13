@@ -1438,6 +1438,8 @@ export interface GameState {
   pairArcs?: Record<string, PairArcProgress>;
   /** Gallery pictures shown to the player at least once (paths; see src/game/artSeen.ts). */
   seenArt?: string[];
+  /** The annals of your reign, for the Chronicle (src/game/reign.ts). Optional: begins when a save first loads. */
+  reign?: import("../game/reign").ReignState;
   /** Memories of earlier lives, saved at each Samsara (newest last). */
   pastLives?: PastLife[];
   /** Living Together progress per companion (see src/game/livingTogether.ts). */

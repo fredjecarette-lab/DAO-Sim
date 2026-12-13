@@ -2528,3 +2528,87 @@ html[data-idle] .arms-rung-yours > button::after { animation-play-state: paused;
   -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent);
   mask-image: linear-gradient(to bottom, #000 45%, transparent);
 }
+
+/* ---- A book's page (her story, the Chronicle, the Library) ----
+ * Opening a book feels like opening a book in either interface: parchment with its fibre, the serif and the brush
+ * face, even under Sleek (sleek.css leaves .book-type alone). The page carries both: FullScreenPage className. */
+.book-type {
+  --font-heading: "Dao Arrows", "Yuji Syuku", "Shippori Mincho", Georgia, serif;
+  --font-body: "Dao Arrows", "Spectral", Georgia, "Times New Roman", serif;
+  --font-button: "Dao Arrows", "Cormorant Garamond", "Spectral", Georgia, serif;
+  --book-grain: url("./art/parchment-grain.webp");
+  font-family: var(--font-body);
+  letter-spacing: normal;
+  font-feature-settings: normal;
+}
+.book-paper {
+  --book-grain: url("./art/parchment-grain.webp");
+  background:
+    var(--book-grain) 0 0 / 320px 320px,
+    var(--paper-noise),
+    linear-gradient(#fbf6e8, #efe4cb) !important;
+}
+:root[data-theme="dark"] .book-paper {
+  /* Night reading: warm ink-brown paper, the fibre barely there. */
+  background:
+    linear-gradient(rgba(23, 20, 15, 0.93), rgba(23, 20, 15, 0.93)),
+    var(--book-grain) 0 0 / 320px 320px,
+    linear-gradient(#211d17, #16140f) !important;
+}
+.book-paper .ink-mountains {
+  opacity: 0.35;
+}
+/* A realm maiden's book: her ink washes the head and foot of every page. */
+.book-paper.book-maiden {
+  background:
+    radial-gradient(130% 38% at 50% 0%, color-mix(in srgb, var(--book-ink) 16%, transparent), transparent 72%),
+    radial-gradient(130% 30% at 50% 100%, color-mix(in srgb, var(--book-ink) 12%, transparent), transparent 72%),
+    var(--book-grain) 0 0 / 320px 320px,
+    var(--paper-noise),
+    linear-gradient(#fbf6e8, #efe4cb) !important;
+}
+:root[data-theme="dark"] .book-paper.book-maiden {
+  background:
+    radial-gradient(130% 38% at 50% 0%, color-mix(in srgb, var(--book-ink) 14%, transparent), transparent 72%),
+    radial-gradient(130% 30% at 50% 100%, color-mix(in srgb, var(--book-ink) 10%, transparent), transparent 72%),
+    linear-gradient(rgba(23, 20, 15, 0.93), rgba(23, 20, 15, 0.93)),
+    var(--book-grain) 0 0 / 320px 320px,
+    linear-gradient(#211d17, #16140f) !important;
+}
+/* …and a ruled frame round the page, in her ink, with her ornament at the corners. */
+.book-frame {
+  border: 1px solid color-mix(in srgb, var(--book-ink) 34%, transparent);
+  box-shadow: inset 0 0 0 3px transparent, inset 0 0 0 4px color-mix(in srgb, var(--book-ink) 16%, transparent);
+  border-radius: 6px;
+}
+
+/* ---- The Library's covers (Archive Pavilion › Library) ---- */
+.book-cover-tile {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 3px 7px 7px 3px;
+  box-shadow:
+    inset 6px 0 8px -4px rgba(0, 0, 0, 0.45),
+    0 1px 2px rgba(0, 0, 0, 0.25),
+    0 6px 14px -6px rgba(0, 0, 0, 0.45);
+}
+/* The thread binding on the left edge: four stitches and the thread round the spine. */
+.book-cover-tile .book-binding {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 13px;
+  background:
+    radial-gradient(circle, rgba(250, 240, 215, 0.85) 1.2px, transparent 1.6px) 6px 14% / 3px 3px no-repeat,
+    radial-gradient(circle, rgba(250, 240, 215, 0.85) 1.2px, transparent 1.6px) 6px 38% / 3px 3px no-repeat,
+    radial-gradient(circle, rgba(250, 240, 215, 0.85) 1.2px, transparent 1.6px) 6px 62% / 3px 3px no-repeat,
+    radial-gradient(circle, rgba(250, 240, 215, 0.85) 1.2px, transparent 1.6px) 6px 86% / 3px 3px no-repeat,
+    linear-gradient(90deg, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.05));
+  border-right: 1px solid rgba(250, 240, 215, 0.25);
+}
+/* The pasted title slip. */
+.book-slip {
+  background: var(--book-grain, url("./art/parchment-grain.webp")) 0 0 / 160px 160px, linear-gradient(#fbf5e4, #efe3c6);
+  color: #2b2117;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}

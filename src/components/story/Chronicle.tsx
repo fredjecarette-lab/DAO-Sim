@@ -45,6 +45,7 @@ export const Chronicle: React.FC<{
       onClose={onClose}
       title="The Chronicle"
       bodyRef={bodyRef}
+      className="book-type book-paper"
       toolbar={
         chapters.length > 1 ? (
           <div className="no-scrollbar flex gap-1.5 overflow-x-auto px-3 py-2">

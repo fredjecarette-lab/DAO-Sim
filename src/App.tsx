@@ -4342,6 +4342,7 @@ export default function App() {
 
         {currentTab === "sect" && (
           <SectAndAlchemyView
+            onOpenChronicle={() => setChronicleOpen(true)}
             game={game}
             onEquipGear={handleEquipProtagonist}
             playerPower={economy.playerPower}

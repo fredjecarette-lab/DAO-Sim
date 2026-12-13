@@ -134,7 +134,8 @@ function recipe(zi: number, slot: EquipSlot, style?: CombatStyle): ForgeRecipeDe
     minForgeLevel: lineForgeHall(zi),
     reqSkillLevel: LINE_FORGING_LEVEL[zi],
     xp: 0,
-    costStones: Math.round(M.refPower[zi] * 0.25 * sh.power),
+    // ×3 in Dec 2026: a whole set cost 6–24 minutes of income mid-game and stones piled up (scripts/economySim.ts).
+    costStones: Math.round(M.refPower[zi] * 0.75 * sh.power),
     materials: lineMaterials(zi, slot),
     baseStats: lineStats(zi, slot),
     affinityTag: slot === "weapon" && style ? STYLE_TAG[style] : slot === "armor" || slot === "cape" ? "robe" : "jade",

@@ -2522,3 +2522,9 @@ html[data-idle] .arms-rung-yours > button::after { animation-play-state: paused;
 }
 @keyframes huntGold { 0% { opacity: 0; } 12% { opacity: 1; } 40% { opacity: 0.75; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .hunt-gold-flash { animation-duration: 1ms; } }
+
+/* A realm maiden's book opens on her realm, fading into the page under her portrait. */
+.book-cover {
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent);
+  mask-image: linear-gradient(to bottom, #000 45%, transparent);
+}

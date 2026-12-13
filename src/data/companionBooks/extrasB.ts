@@ -17,7 +17,6 @@ export const EXTRAS_B: Record<string, CompanionBookExtras> = {
       lingxiao:
         "Ling Xiao had commanded ten thousand in the Upper Citadel and walked away from all of them, and to Lu Chen that made him the most interesting man alive. He sparred with the Marshal to learn, lost, and asked a question between every blow; the Marshal answered in as few words as a man can, and kept telling him to guard his left.",
     },
-    design: { accent: "#1f4a8a", accentDark: "#8fb4ee", motif: "blade", glyph: "義" },
   },
 
   // =====================================================================================
@@ -33,7 +32,6 @@ export const EXTRAS_B: Record<string, CompanionBookExtras> = {
       luchen:
         "To Han Feng, Lu Chen was the kid, the greenhorn, a boy with a sword art of the spirit and a head full of his dead master's sayings, which was exactly the kind he had buried. So he knocked him down every morning, to keep him from being buried too. The kid kept getting up, and that was the part the old guard could not quite account for.",
     },
-    design: { accent: "#6e4416", accentDark: "#d6a66a", motif: "bamboo", glyph: "守" },
   },
 
   // =====================================================================================
@@ -65,7 +63,6 @@ export const EXTRAS_B: Record<string, CompanionBookExtras> = {
       liuqing:
         "Liu Qing was the older girl on the pleasure boat who taught Ming Yue where to put her fingers on the strings, hid her from the worst customers and bought their freedom beside her. Then came a quarrel on a dock, and four years without a word. Liu Qing lied for a living, easily and kindly, and hers was still the one voice Ming Yue listened for in every room, and the one whose smallest lie rang loudest.",
     },
-    design: { accent: "#4e3a8c", accentDark: "#b7a6ee", motif: "moon", glyph: "弦" },
   },
 
   // =====================================================================================
@@ -89,7 +86,6 @@ export const EXTRAS_B: Record<string, CompanionBookExtras> = {
       yanluo:
         "Yan Luo was an executioner of the Abyss, grave as a shut door, and he sharpened his blade with the same patience Hua Qian kept for hers. She respected few people and no trades; she found she respected his. On a bench in the Shadow Hall, silence between them was a professional courtesy, and neither of them wasted it.",
     },
-    design: { accent: "#8a1f42", accentDark: "#ee9ab4", motif: "plum", glyph: "留" },
   },
 
   // =====================================================================================
@@ -105,7 +101,6 @@ export const EXTRAS_B: Record<string, CompanionBookExtras> = {
       waner:
         "Ye Wan'er had seen through you in a single night, and Xie Wuyou, who had spent his life reading patterns other men missed, admired a quick eye when he met one. Disgraced minister and enchantress, they drafted rumours together the way other people set riddles at a feast, and each privately thought the other the most dangerous person at the table.",
     },
-    design: { accent: "#2c5236", accentDark: "#97c9a2", motif: "crane", glyph: "弈" },
   },
 
   // =====================================================================================

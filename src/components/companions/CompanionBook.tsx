@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import type { Companion, GameState } from "../../types/game";
-import { buildCompanionBook, type BookBlock, type BookChapter, type BookPlate, type BookQuote } from "../../game/companionBook";
+import { buildCompanionBook, type BookBlock, type BookChapter, type BookInterlude, type BookPlate } from "../../game/companionBook";
 import type { BookDesign } from "../../data/companionBooks";
 import { BookMotif, MotifRule } from "./BookMotif";
 import { loadCompanionTalks } from "../../data/companions";
@@ -84,6 +84,11 @@ export const CompanionBookPage: React.FC<{ open: boolean; onClose: () => void; g
       {book && (
         <div className="book-ink companion-book mx-auto max-w-2xl px-5 pb-16 pt-4" style={inkVars(book.design)}>
           <header className="relative mb-8 text-center">
+            {book.cover && (
+              <div aria-hidden className="book-cover -mx-5 -mt-4 mb-[-4.5rem] aspect-[16/8] overflow-hidden">
+                <DaoImg src={book.cover} alt="" className="h-full w-full object-cover" />
+              </div>
+            )}
             <BookMotif motif={motif} className="pointer-events-none absolute left-1/2 top-0 h-40 w-40 -translate-x-1/2 text-[color:var(--book-ink)] opacity-[0.12]" strokeWidth={1.1} />
             <div className="relative mx-auto h-28 w-28">
               <DaoImg src={c.portraitUrl} alt="" className="h-28 w-28 rounded-full border-2 border-[color:var(--book-ink)]/60 object-cover object-top" />
@@ -111,7 +116,7 @@ export const CompanionBookPage: React.FC<{ open: boolean; onClose: () => void; g
                 ) : it.type === "plate" ? (
                   <Plate key={it.plate.key} plate={it.plate} />
                 ) : (
-                  <Quote key={it.quote.key} q={it.quote} name={c.name} design={book.design} />
+                  <Interlude key={it.interlude.key} it={it.interlude} motif={motif} />
                 )
               )}
             </section>
@@ -184,18 +189,28 @@ const Block: React.FC<{ b: BookBlock; first: boolean }> = ({ b, first }) => {
   return <p className={`${first ? "story-prose " : ""}text-[15px] leading-[1.75] text-ink`}>{sceneText(b.text)}</p>;
 };
 
-const Quote: React.FC<{ q: BookQuote; name: string; design?: BookDesign }> = ({ q, name, design }) => (
-  <figure className={`mx-auto mt-8 max-w-md rounded-md border bg-paper-4 px-4 py-3 text-center ${q.tone === "cold" ? "border-ink-3/30" : "border-[color:var(--book-ink)]/35"}`}>
-    {design?.motif ? (
-      <BookMotif motif={design.motif} className="mx-auto h-5 w-5 text-[color:var(--book-ink)]" />
-    ) : (
-      <span aria-hidden className="font-heading text-[15px] text-vermilion">箋</span>
-    )}
-    {q.label && <p className="mt-1 text-[10.5px] font-bold uppercase tracking-[0.16em] text-ink-3">{q.label}</p>}
-    <blockquote className="mt-1 text-[14px] italic leading-[1.7] text-ink">{sceneText(q.text)}</blockquote>
-    {q.thought && <figcaption className="mt-2 text-[12px] leading-snug text-ink-3">{sceneText(q.thought)}</figcaption>}
-    <span className="sr-only">{name}</span>
-  </figure>
+/** What happened between two chapters, as running prose: how she took a choice of yours, gifts, the notes she left. */
+const Interlude: React.FC<{ it: BookInterlude; motif?: BookDesign["motif"] }> = ({ it, motif }) => (
+  <aside className="mt-8">
+    <div aria-hidden className="mb-4 flex justify-center text-[color:var(--book-ink)] opacity-50">
+      {motif ? <BookMotif motif={motif} className="h-4 w-4" /> : <span className="text-[9px] tracking-[0.5em]">◆ ◆ ◆</span>}
+    </div>
+    <div className="space-y-4">
+      {it.pieces.map((p, i) =>
+        p.kind === "prose" ? (
+          <p key={i} className="text-[15px] leading-[1.75] text-ink">
+            {sceneText(p.text)}
+          </p>
+        ) : (
+          <div key={i}>
+            {p.lead && <p className="text-[15px] leading-[1.75] text-ink">{sceneText(p.lead)}</p>}
+            <blockquote className="mt-1.5 border-l-2 border-[color:var(--book-ink)]/45 pl-3 text-[14.5px] italic leading-[1.7] text-ink">{sceneText(p.text)}</blockquote>
+            {p.thought && <p className="mt-1 pl-3 text-[13px] italic leading-snug text-ink-3">{sceneText(p.thought)}</p>}
+          </div>
+        )
+      )}
+    </div>
+  </aside>
 );
 
 /** A full-page painting between chapters, with its caption. */

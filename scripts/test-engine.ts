@@ -92,6 +92,7 @@ import {
   MEND_TUNING,
   addMendProgress,
   applyChoiceConsequence,
+  CONSEQUENCE_BY_FLAG,
   ledgerEffects,
   mendBond,
   mendReady,
@@ -104,7 +105,7 @@ import { stepLifeSkills } from "../src/game/skillsEngine";
 import { CULTIVATION_TUNING } from "../src/data/cultivation/tuning";
 import type { Companion, DialogueTone, GameState, GearInstance, GearRarity } from "../src/types/game";
 import { COMPANION_TALKS, REACH_OUTS, loadCompanionTalks } from "../src/data/companions";
-import { COMPANION_BOOKS, COMPANION_BOOK_EXTRAS } from "../src/data/companionBooks";
+import { CHOICE_PASSAGES, COMPANION_BOOKS, COMPANION_BOOK_EXTRAS } from "../src/data/companionBooks";
 import { journal, journalGathering } from "../src/game/bookJournal";
 import { PAIR_ARCS } from "../src/data/companions";
 import { bookEventsBetween, buildCompanionBook } from "../src/game/companionBook";
@@ -3047,7 +3048,8 @@ async function pacingTests() {
     const chapters = book.parts.flatMap((p) => p.items.filter((x) => x.type === "chapter").map((x) => (x as { chapter: { key: string; blocks: { kind: string; text: string }[] } }).chapter));
     assert.deepEqual(chapters.map((c) => c.key), ["ep:linyue_t01", "ep:linyue_m01", "bond:linyue_m1"], "chapters out of story order");
     assert.ok(chapters[0].blocks.some((b) => b.kind === "you" && b.text === personalize(t01.stages[0].options[0].prompt)), "your reply is missing");
-    assert.ok(book.parts.some((p) => p.items.some((x) => x.type === "quote")), "her note is missing");
+    const note = book.parts.flatMap((p) => p.items.flatMap((x) => (x.type === "interlude" ? x.interlude.pieces : []))).find((x) => x.kind === "quote");
+    assert.ok(note?.kind === "quote" && note.text === "A note under the teacup." && note.lead, "her note is missing, or how it came");
     // From now on each new scene and note carries its time; a scene heard later reads after the older ones.
     const s2 = {
       ...s1,
@@ -3080,9 +3082,19 @@ async function pacingTests() {
     const s0 = fresh();
     for (const c of s0.companions) {
       const e = COMPANION_BOOK_EXTRAS[c.id];
-      assert.ok(e?.rift && e.mended && e.design?.glyph && e.design.motif, `book extras missing for ${c.id}`);
-      assert.ok(contrast(e.design.accent, "#f4ecdc") >= 4.5 && contrast(e.design.accentDark, "#1b1712") >= 4.5, `${c.id}'s book ink is hard to read`);
+      assert.ok(e?.rift && e.mended, `book extras missing for ${c.id}`);
+      // Only the realm maidens' books have their own look; the rest share one.
+      assert.equal(Boolean(e.design), REALM_MAIDENS.includes(c.id), `${c.id}: a book of its own look is for the realm maidens`);
+      if (e.design) assert.ok(e.design.glyph && e.design.motif && contrast(e.design.accent, "#f4ecdc") >= 4.5 && contrast(e.design.accentDark, "#1b1712") >= 4.5, `${c.id}'s book ink is hard to read`);
     }
+    // Every story choice she reacts to is told in her book's prose.
+    for (const cons of CHOICE_CONSEQUENCES)
+      for (const r of cons.reactions) {
+        const t = CHOICE_PASSAGES[cons.flag]?.[r.companionId];
+        assert.ok(t && t.split(/[.!?…]["”’]?\s/).length >= 3, `no passage for ${r.companionId} after ${cons.flag}`);
+      }
+    for (const [flag, by] of Object.entries(CHOICE_PASSAGES))
+      for (const who of Object.keys(by)) assert.ok(CONSEQUENCE_BY_FLAG.get(flag)?.reactions.some((r) => r.companionId === who), `a passage for ${who} after ${flag}, who has no reaction there`);
     const tieNeeded = new Set<string>();
     for (const a of PAIR_ARCS) tieNeeded.add(`${a.a}>${a.b}`).add(`${a.b}>${a.a}`);
     for (const k of tieNeeded) {
@@ -3118,7 +3130,22 @@ async function pacingTests() {
     const court = chapters.find((c) => c.variant === "court")!;
     assert.equal(court.blocks[0].text, personalize(COMPANION_BOOK_EXTRAS.linyue.ties.sutang), "the tie should open her first scene with Su Tang");
     assert.ok(court.blocks.some((b) => b.kind === "say" && b.name === "Su Tang") && court.blocks.some((b) => b.kind === "her"), "court lines: hers and Su Tang's");
-    assert.ok(book.design?.glyph, "her book's look");
+    assert.ok(!book.design && !book.cover, "Lin Yue's book keeps the shared look");
+    const rift = chapters.find((c) => c.variant === "rift")!;
+    assert.equal(rift.blocks[0].text, personalize(CHOICE_PASSAGES[hurt.flag].linyue), "the rift opens with how she took it");
+    const yx = s.companions.find((c) => c.id === "yunxi")!;
+    const yb = buildCompanionBook(s, yx);
+    assert.ok(yb.design?.glyph, "a realm maiden's book has her own look");
+    // Her word after your breakthrough: told with the moment it answered, once.
+    let sw = queueReactions({ ...s, companions: s.companions.map((c) => (c.id === "linyue" ? c : { ...c, recruited: false })) }, "breakthrough", 9_000_000_000, 1);
+    sw = { ...sw, reactionDay: {} };
+    const pieces = buildCompanionBook(sw, sw.companions.find((c) => c.id === "linyue")!).parts.flatMap((p) => p.items.flatMap((x) => (x.type === "interlude" ? x.interlude.pieces : [])));
+    const word = sw.saidNotes?.linyue?.at(-1);
+    if (word) {
+      const told = pieces.filter((x) => x.kind === "quote" && x.text === personalize(word));
+      assert.equal(told.length, 1, "her word should be told once");
+      assert.ok(told[0].kind === "quote" && /breakthrough/.test(told[0].lead ?? ""), `how her word came: ${told[0].kind === "quote" ? told[0].lead : ""}`);
+    }
     // The pair tale: each step you took with another companion, with your choice.
     const arc = PAIR_ARCS.find((a) => a.a === "linyue" || a.b === "linyue")!;
     const sa = { ...s, pairArcs: { [arc.id]: { step: 1, lastAt: 1, choices: [0] } } } as GameState;

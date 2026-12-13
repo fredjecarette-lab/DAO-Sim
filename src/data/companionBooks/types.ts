@@ -64,5 +64,12 @@ export interface CompanionBookExtras {
    * 1–3 sentences, shown before the first scene of the two of them in her book. Keyed by the other's id.
    */
   ties: Record<string, string>;
-  design: BookDesign;
+  /** Her book's own look: only the realm maidens (the ten with a court tale and a realm), the rest share one. */
+  design?: BookDesign;
 }
+
+/**
+ * How she took one of your story choices, told in the book (replaces her bare reaction line): by choice flag, then
+ * companion id. 3–5 sentences, book voice, with her reaction line woven in.
+ */
+export type ChoicePassages = Record<string, Record<string, string>>;

@@ -1,4 +1,13 @@
-import type { CompanionBookExtras, CompanionBookText } from "./types";
+import type { ChoicePassages, CompanionBookExtras, CompanionBookText } from "./types";
+import { CHOICES_1 } from "./choices1";
+import { CHOICES_2 } from "./choices2";
+import { CHOICES_3 } from "./choices3";
+import { CHOICES_4 } from "./choices4";
+import { CHOICES_5 } from "./choices5";
+import { CHOICES_6 } from "./choices6";
+import { CHOICES_7 } from "./choices7";
+import { CHOICES_8 } from "./choices8";
+
 import { BOOKS_A } from "./booksA";
 import { EXTRAS_A } from "./extrasA";
 import { BOOKS_B } from "./booksB";
@@ -19,3 +28,6 @@ export const COMPANION_BOOKS: Record<string, CompanionBookText> = { ...BOOKS_A, 
 
 /** Each companion's rift, mending, ties and book design, by companion id. */
 export const COMPANION_BOOK_EXTRAS: Record<string, CompanionBookExtras> = { ...EXTRAS_A, ...EXTRAS_B, ...EXTRAS_C, ...EXTRAS_D, ...EXTRAS_E, ...EXTRAS_F };
+
+/** How she took each story choice, in her book: flag → companion id → passage. */
+export const CHOICE_PASSAGES: ChoicePassages = Object.assign({}, CHOICES_1, CHOICES_2, CHOICES_3, CHOICES_4, CHOICES_5, CHOICES_6, CHOICES_7, CHOICES_8);

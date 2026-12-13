@@ -284,6 +284,8 @@ export function queueReactions(state: GameState, event: ReactionEvent, now = Dat
   if (notes.length === 0) return state;
   const saidNotes = { ...(state.saidNotes ?? {}) };
   for (const n of notes) saidNotes[n.companionId] = [...(saidNotes[n.companionId] ?? []), n.text].slice(-40);
+  // Her book tells it with the moment it answered.
+  state = notes.reduce((s2, n) => journal(s2, n.companionId, { k: "word", event, text: n.text, thought: n.thought, at: now }), state);
   // Word not yet read keeps its place; the new notes join it (one per companion).
   const prev = state.companionWord && !state.companionWord.seen ? state.companionWord : null;
   const merged = prev ? [...prev.notes, ...notes.filter((n) => !prev.notes.some((o) => o.companionId === n.companionId))] : notes;

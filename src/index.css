@@ -2659,3 +2659,8 @@ html[data-idle] .arms-rung-yours > button::after { animation-play-state: paused;
   margin-right: 0.14em;
   line-height: 0.9;
 }
+/* Her own words in a book (her lines in its chapters, the quotes between them): text ink leaning towards her ink,
+ * dark enough to read in long passages (her ink alone passes 4.5:1 on the page; this mix is darker still). */
+.book-voice {
+  color: color-mix(in srgb, var(--book-ink) 62%, var(--ink));
+}

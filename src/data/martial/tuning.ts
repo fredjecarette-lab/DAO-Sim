@@ -32,6 +32,8 @@ export const MARTIAL_TUNING = {
   /** A Support companion's heal per round, as a share of your health. */
   duelSupportHeal: 0.05,
 
+  /** Most of a fight's cost lifesteal can heal back (Dec 2026), so food always matters. */
+  lifestealMaxShare: 0.5,
   /** Crit chance and lifesteal of a typical fighter (game/combatMath.ts builds creatures with them). */
   baseCrit: 0.1,
   baseLeech: 0.025,

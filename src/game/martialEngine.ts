@@ -645,7 +645,9 @@ export function fightPreview(p: HuntProfile, monster: MonsterDef, ms: MonsterSta
   const fightMs = swings * p.attackMs;
   const foeSwings = Math.floor(fightMs / (ms.attackMs * (1 + (p.foeSlow ?? 0))));
   const taken = foeSwings * foeAccuracy * ms.atk * (1 - (p.guard ?? 0));
-  const dmgPerFight = Math.max(0, taken - p.lifesteal * ms.hp);
+  // Lifesteal heals back at most part of what a fight costs, so even the best kit still eats (Dec 2026: Heaven-grade gear
+  // of your own tier cancelled every blow, guardian included).
+  const dmgPerFight = Math.max(taken * (1 - T.lifestealMaxShare), taken - p.lifesteal * ms.hp);
   const respawn = respawnFor(monster);
   const cycle = fightMs + respawn;
   const share = dmgPerFight / Math.max(1, p.maxHp);

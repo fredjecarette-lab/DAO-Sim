@@ -135,7 +135,8 @@ import { BREAKTHROUGH_FAIL_LOSS, afterBreakthroughFailure, inscriptionCost, writ
 import { qiAtLayerStart, realmQiTotal } from "../src/data/cultivation/layers";
 import { BREAKTHROUGH_TUNING, finalBreakthroughChance, rawBreakthroughChance } from "../src/data/breakthrough";
 import { BUILDINGS } from "../src/data/gameData";
-import { bondGate, bondGateText, flagClosed, getCompanionMilestones, nextAuthoredTalk, openOptions } from "../src/data/guidedDialogue";
+import { bondGate, bondGateText, checkOptionRequirements, flagClosed, getCompanionMilestones, nextAuthoredTalk, openOptions } from "../src/data/guidedDialogue";
+import { DOMAIN_COURTS } from "../src/data/domains";
 import { namedCompanions } from "../src/data/companions/costars";
 import { reforgeCost, rerollGear, upgradeGear } from "../src/game/reforge";
 import { SMELT_TUNING, canSmelt, fuseAll, fuseAllWithPieces, fuseGear, fuseGroups, fuseOutcome, fusePickFor, smeltGear, smeltYield, spareGear, toggleGearLock } from "../src/game/gearSmelt";
@@ -1821,6 +1822,14 @@ async function costarTests() {
     const late: GameState = { ...s0, storyChapterIndex: 3, storyBeatIndex: 0 };
     assert.equal(flagClosed("lin_feng_harvested", late), true);
     assert.equal(flagClosed("lin_feng_harvested", s0), false);
+    // A choice still ahead says where it is made (Lin Yue's first talk can come before her gate beat is claimed).
+    const lin = s0.companions.find((c) => c.id === "linyue")!;
+    assert.match(checkOptionRequirements({ flag: "lin_yue_anchor_held" }, lin, s0).reason ?? "", /^Opens with a choice in “The Thread That Stayed Black”$/);
+    // A domain court's answer: closed once that petition is judged the other way.
+    const pet = DOMAIN_COURTS.flatMap((c) => c.petitions).find((p) => p.options.some((o) => o.setFlag))!;
+    const petFlag = pet.options.find((o) => o.setFlag)!.setFlag!;
+    assert.equal(flagClosed(petFlag, s0), false, "a petition not yet judged keeps its answer open");
+    assert.equal(flagClosed(petFlag, { ...s0, storyFlags: [`petition_${pet.id}`] }), true, "a petition judged the other way closes it");
   });
   test("the Sovereign's name follows character creation everywhere", () => {
     assert.deepEqual(nameParts("Li Wei"), { full: "Li Wei", surname: "Li", given: "Wei" });

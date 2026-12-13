@@ -193,7 +193,8 @@ const Block: React.FC<{ b: BookBlock; first: boolean }> = ({ b, first }) => {
         {sceneText(b.text)}
       </p>
     );
-  return <p className={`${first ? "story-prose " : ""}text-[15px] leading-[1.75] text-ink`}>{sceneText(b.text)}</p>;
+  // Her own words take on her ink (book-voice, index.css); the narration stays in plain ink.
+  return <p className={`${first ? "story-prose " : ""}text-[15px] leading-[1.75] ${b.kind === "her" ? "book-voice" : "text-ink"}`}>{sceneText(b.text)}</p>;
 };
 
 /** What happened between two chapters, as running prose: how she took a choice of yours, gifts, the notes she left. */
@@ -215,7 +216,7 @@ const Interlude: React.FC<{ it: BookInterlude; motif?: BookDesign["motif"]; them
         ) : (
           <div key={i}>
             {p.lead && <p className="text-[15px] leading-[1.75] text-ink">{sceneText(p.lead)}</p>}
-            <blockquote className="mt-1.5 border-l-2 border-[color:var(--book-ink)]/45 pl-3 text-[14.5px] italic leading-[1.7] text-ink">{sceneText(p.text)}</blockquote>
+            <blockquote className="mt-1.5 border-l-2 border-[color:var(--book-ink)]/45 pl-3 text-[14.5px] italic leading-[1.7] book-voice">{sceneText(p.text)}</blockquote>
             {p.thought && <p className="mt-1 pl-3 text-[13px] italic leading-snug text-ink-3">{sceneText(p.thought)}</p>}
           </div>
         )

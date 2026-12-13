@@ -501,12 +501,28 @@ export function buildCompanionBook(state: GameState, c: Companion): CompanionBoo
     }
   });
 
-  // Her book's own paintings (data/bookArt), each at the end of its part once you have read that far.
+  // Her book's own paintings (data/bookArt): one tied to a moment stands right after its chapter once that moment is in
+  // the book (bookArt/types.ts `after`); the rest close their part once you have read that far.
+  const anchors = bookAnchors(parts, ms.map((m) => m.id));
   for (const spec of BOOK_PLATES[id] ?? []) {
-    const p = parts[spec.part];
     const url = artFor("books", bookPlateId(id, spec.n));
-    if (p && url && p.items.some((x) => x.type === "chapter"))
-      p.items.push({ type: "plate", plate: { key: `book_${spec.n}`, url, caption: personalize(spec.caption), title: spec.title } });
+    if (!url) continue;
+    const plate: BookItem = { type: "plate", plate: { key: `book_${spec.n}`, url, caption: personalize(spec.caption), title: spec.title } };
+    if (spec.after) {
+      if (spec.after === "open") {
+        if (parts[0].items.length) parts[0].items.unshift(plate);
+        continue;
+      }
+      const at = anchors.get(spec.after);
+      if (!at) continue;
+      const items = parts[at.part].items;
+      let i = items.indexOf(at.item) + 1;
+      while (items[i]?.type === "plate") i++;
+      items.splice(i, 0, plate);
+    } else {
+      const p = parts[spec.part];
+      if (p && p.items.some((x) => x.type === "chapter")) p.items.push(plate);
+    }
   }
 
   const talks = (COMPANION_TALKS[id] ?? []).filter((t) => t.kind !== "life" && t.kind !== "echo");
@@ -524,6 +540,33 @@ export function buildCompanionBook(state: GameState, c: Companion): CompanionBoo
     design: extras?.design,
     cover: extras?.design ? artFor("domains", c.homeRealmId, "mid") : undefined,
   };
+}
+
+/** Where each moment a painting can follow sits in her book (bookArt/types.ts `after`): bond scenes, tale chapters, the
+ *  wedding, her dream, and the kisses, nights, shared nights and court nights in the order the book tells them. */
+function bookAnchors(parts: BookPartView[], milestoneIds: string[]): Map<string, { part: number; item: BookItem }> {
+  const out = new Map<string, { part: number; item: BookItem }>();
+  const count: Record<string, number> = {};
+  const mark = (k: string, part: number, item: BookItem) => {
+    if (!out.has(k)) out.set(k, { part, item });
+  };
+  const next = (kind: string) => (count[kind] = (count[kind] ?? 0) + 1);
+  parts.forEach((p, pi) =>
+    p.items.forEach((item) => {
+      if (item.type !== "chapter") return;
+      const { key, label } = item.chapter;
+      if (key.startsWith("bond:")) {
+        const n = milestoneIds.indexOf(key.slice(5)) + 1;
+        if (n > 0) mark(`bond:${n}`, pi, item);
+      } else if (/^(tale|court|dream):\d+$/.test(key)) mark(key, pi, item);
+      else if (key === "wed" || key === "pact") mark("wed", pi, item);
+      else if (key.startsWith("joint:")) mark(`joint:${next("joint")}`, pi, item);
+      else if (/kiss/i.test(label)) mark(`kiss:${next("kiss")}`, pi, item);
+      else if (/^(The first night|A night together)$/.test(label)) mark(`night:${next("night")}`, pi, item);
+      else if (label === GATHERING_LABEL.tryst) mark(`tryst:${next("tryst")}`, pi, item);
+    }),
+  );
+  return out;
 }
 
 // ------------------------------------------------------------------------------------------------ the journal

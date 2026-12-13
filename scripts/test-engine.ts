@@ -109,14 +109,10 @@ import { CHOICE_PASSAGES, COMPANION_BOOKS, COMPANION_BOOK_EXTRAS, COMPANION_BOOK
 import { CHRONICLE_BOOK } from "../src/data/chronicleBook";
 import { ANNALS } from "../src/data/chronicleBook/annals";
 import { BOOK_PLATES, CHRONICLE_PLATES, bookPlateId, chroniclePlateId } from "../src/data/bookArt";
-import { PROMPTS_1 } from "../src/data/bookArt/plates1";
-import { PROMPTS_2 } from "../src/data/bookArt/plates2";
-import { PROMPTS_3 } from "../src/data/bookArt/plates3";
-import { PROMPTS_4 } from "../src/data/bookArt/plates4";
-import { CHRONICLE_PROMPTS } from "../src/data/bookArt/chronicle";
+import { BOOK_PROMPTS } from "../src/data/bookArt/prompts";
 import { annalEntries, syncReign } from "../src/game/reign";
 import { collectionCounts, collectorRank, companionAlbums } from "../src/data/galleryCollection";
-const BOOK_PLATE_PROMPTS: Record<string, string> = { ...PROMPTS_1, ...PROMPTS_2, ...PROMPTS_3, ...PROMPTS_4, ...CHRONICLE_PROMPTS };
+const BOOK_PLATE_PROMPTS: Record<string, string> = BOOK_PROMPTS;
 import { BOOK_THEMES } from "../src/components/companions/bookThemes";
 import { journal, journalGathering } from "../src/game/bookJournal";
 import { PAIR_ARCS } from "../src/data/companions";
@@ -3512,15 +3508,18 @@ test("the books' own paintings and the annals of the reign are all written, and 
   const s0 = fresh();
   for (const c of s0.companions) {
     const ps = BOOK_PLATES[c.id] ?? [];
-    const want = REALM_MAIDENS.includes(c.id) ? 4 : 3;
-    assert.equal(ps.length, want, `${c.id}: ${want} paintings in the book`);
+    const want = c.gender === "male" ? 7 : REALM_MAIDENS.includes(c.id) ? 13 : 12;
+    assert.ok(ps.length >= want, `${c.id}: ${ps.length} paintings in the book, want ${want}`);
     assert.deepEqual(ps.map((p) => p.n), ps.map((_, i) => i + 1), `${c.id}: paintings numbered in order`);
     for (const p of ps) {
       assert.ok(p.part >= 0 && p.part <= 5, `${c.id}_${p.n}: part ${p.part}`);
       assert.ok(p.title && p.caption, `${c.id}_${p.n}: title and caption`);
       assert.ok(BOOK_PLATE_PROMPTS[bookPlateId(c.id, p.n)], `${c.id}_${p.n}: no prompt for Gemini`);
+      if (p.after) assert.match(p.after, /^(open|wed|(bond|tale|court|dream|kiss|night|joint|tryst):\d+)$/, `${c.id}_${p.n}: anchor ${p.after}`);
     }
-    assert.ok(new Set(ps.map((p) => p.part)).size >= 3, `${c.id}: paintings spread across the book`);
+    assert.ok(ps.some((p) => p.after === "open"), `${c.id}: a frontispiece`);
+    if (c.gender !== "male") for (const a of ["kiss:1", "night:1", "night:2", "wed"]) assert.ok(ps.some((p) => p.after === a), `${c.id}: a painting after ${a}`);
+    else assert.ok(!ps.some((p) => p.kind === "intimate" || /^(kiss|night)/.test(p.after ?? "")), `${c.id}: brotherhood only`);
     assert.ok(ANNALS.arrival[c.id], `no annal for ${c.id}'s arrival`);
   }
   const beats = new Set(MAIN_STORY_CHAPTERS.flatMap((c) => c.beats.map((b) => b.id)));

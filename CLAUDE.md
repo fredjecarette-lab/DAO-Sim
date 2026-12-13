@@ -78,7 +78,9 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   poses at their own craft (`figures/work/<id>_1`, `_2`; until painted they stand in their fighting figure).
   Paintings for the books alone (`src/data/bookArt`, 9:16 full screen, originals): `books/<companion id>_<n>` (3 per book,
   4 for a realm maiden; each closes a part of her book), `books/chronicle_<id>` (after a Chronicle scene), and the themed
-  books' faint painted pages `bookpages/<book>`, `_dark` ("mid"): `BOOKS_BRIEF.md`, from `npx tsx scripts/books-brief.ts --zip <out>`.
+  books' faint painted pages `bookpages/<book>`, `_dark` ("mid"): `BOOKS_BRIEF.md`, from `npx tsx scripts/books-brief.ts --zip <out>` (`--except <an earlier BOOKS_BRIEF.md>` zips only what
+  that brief didn't ask for). A plate's `after` ties it to a moment (frontispiece, tale/bond/court/dream chapter, first kiss,
+  each night, wedding); `kind: "intimate"` plates follow her kisses and nights.
   The Chronicle's annals of the reign (conquests, rulings, arrivals, offices, weddings, breakthroughs) are recorded by
   `src/game/reign.ts` and worded in `src/data/chronicleBook/annals*.ts`. **Everything still missing in one zip**
   (each brief in its own numbered folder with references, plus a master FULL_BRIEF.md): `npx tsx scripts/full-brief.ts <out.zip>`.

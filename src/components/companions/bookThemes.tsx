@@ -258,9 +258,9 @@ export function themeStyle(t: PageTheme): React.CSSProperties {
  * class and style on the book's page beside themeStyle's.
  */
 export function pageArt(bookId: string): { className: string; style: React.CSSProperties } {
-  // Each theme only with its own painting (a day painting under the night veil showed through too strongly).
+  // The night painting by night when there is one, else the day's (lighter under the night veil, which is fine).
   const day = artFor("bookpages", bookId, "mid");
-  const night = artFor("bookpages", `${bookId}_dark`, "mid");
+  const night = artFor("bookpages", `${bookId}_dark`, "mid") ?? day;
   return {
     className: `${day ? " bk-painted" : ""}${night ? " bk-painted-dark" : ""}`,
     style: { ...(day ? { "--bk-art": `url("${day}")` } : {}), ...(night ? { "--bk-art-dark": `url("${night}")` } : {}) } as React.CSSProperties,

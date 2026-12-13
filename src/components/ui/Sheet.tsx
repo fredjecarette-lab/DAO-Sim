@@ -260,6 +260,9 @@ export interface FullScreenPageProps {
   children: React.ReactNode;
   /** Ref to the scrolling body (e.g. to reset scroll on tab change). */
   bodyRef?: React.Ref<HTMLDivElement>;
+  /** The page's own dress (a book's parchment: index.css .book-paper) and its variables. */
+  className?: string;
+  style?: React.CSSProperties;
 }
 
 /** Full-screen paper page with a lacquer header (Journal etc.). Safe-area aware. */
@@ -271,12 +274,14 @@ export const FullScreenPage: React.FC<FullScreenPageProps> = ({
   toolbar,
   children,
   bodyRef,
+  className,
+  style,
 }) => {
   useEscape(open, onClose);
   return createPortal(
     <AnimatePresence>
       {open && (
-        <PageLayer key="page" onClose={onClose} title={title} subtitle={subtitle} toolbar={toolbar} bodyRef={bodyRef}>
+        <PageLayer key="page" onClose={onClose} title={title} subtitle={subtitle} toolbar={toolbar} bodyRef={bodyRef} className={className} style={style}>
           {children}
         </PageLayer>
       )}
@@ -286,7 +291,7 @@ export const FullScreenPage: React.FC<FullScreenPageProps> = ({
 };
 
 /** The open page (mounts with each opening, so it can wait for its pictures: useWindowReady). */
-const PageLayer: React.FC<Omit<FullScreenPageProps, "open">> = ({ onClose, title, subtitle, toolbar, children, bodyRef }) => {
+const PageLayer: React.FC<Omit<FullScreenPageProps, "open">> = ({ onClose, title, subtitle, toolbar, children, bodyRef, className, style }) => {
   const pageRef = useRef<HTMLDivElement>(null);
   const ready = useWindowReady(pageRef);
   // A page opens under the top bar, which stays usable; tapping it closes the page (utils/windowNav.ts).
@@ -297,7 +302,7 @@ const PageLayer: React.FC<Omit<FullScreenPageProps, "open">> = ({ onClose, title
       role="dialog"
       aria-modal="true"
       aria-label={typeof title === "string" ? title : undefined}
-      className="fixed inset-x-0 bottom-0 z-40 flex flex-col"
+      className={`fixed inset-x-0 bottom-0 z-40 flex flex-col ${className ?? ""}`}
       // A full page: opaque from its first visible frame, rising a little into place. It waits (unseen)
       // until its pictures and lettering are ready, so it never rises half-drawn.
       initial={{ opacity: 0, transform: "translateY(28px)" }}
@@ -315,6 +320,7 @@ const PageLayer: React.FC<Omit<FullScreenPageProps, "open">> = ({ onClose, title
         backfaceVisibility: "hidden",
         backgroundImage:
           "var(--paper-noise), radial-gradient(120% 60% at 50% 0%, var(--paper-4) 0%, var(--paper) 55%, var(--paper-3) 100%)",
+        ...style,
       }}
     >
       {/* The page's own title strip, in paper under the lacquer top bar (like a sheet's header). */}

@@ -1,3 +1,4 @@
+import { BookLibrary } from "./companions/BookLibrary";
 import { scrollPageTop, settle } from "../utils/pageScroll";
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { audiencesWaiting, hallRestored } from "../game/throne";
@@ -148,6 +149,8 @@ const SCREEN_TABS: Record<string, { id: string; label: string }[]> = {
   scripture_tower: [
     { id: "study", label: "Study" },
     { id: "codex", label: "Codex" },
+    // Every book you have: the Chronicle and the court's stories (companions/BookLibrary.tsx).
+    { id: "books", label: "Books" },
   ],
   martial_arena: [
     { id: "train", label: "Train" },
@@ -266,6 +269,8 @@ interface SectAndAlchemyViewProps {
   onOpenExpeditions?: (view: "raids" | "fame") => void;
   onSeekRumor?: () => void;
   onOpenCompanionChat?: (companionId: string) => void;
+  /** The Chronicle (the main story read back), from the Archive Pavilion's Books. */
+  onOpenChronicle?: () => void;
 }
 
 /** Whether each building's next level is affordable right now. */
@@ -681,6 +686,7 @@ const BuildingScreen: React.FC<
   onOpenExpeditions,
   onSeekRumor,
   onOpenCompanionChat,
+  onOpenChronicle,
   lifeActions,
   onOpenLifeSkill,
   lifeView,
@@ -854,6 +860,7 @@ const BuildingScreen: React.FC<
           </div>
         );
       case "scripture_tower":
+        if (tab === "books") return <BookLibrary game={game} onOpenChronicle={onOpenChronicle} />;
         if (tab === "study") {
           return (
             <LibraryPanel

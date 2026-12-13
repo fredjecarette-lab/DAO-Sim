@@ -64,6 +64,8 @@ export const CompanionBookPage: React.FC<{ open: boolean; onClose: () => void; g
       onClose={onClose}
       title={book?.title ?? c.name}
       bodyRef={bodyRef}
+      className={`book-type book-paper book-ink${book?.design ? " book-maiden" : ""}`}
+      style={inkVars(book?.design)}
       toolbar={
         book && book.parts.length > 1 ? (
           <div className="book-ink no-scrollbar flex gap-1.5 overflow-x-auto px-3 py-2" style={inkVars(book.design)}>
@@ -81,8 +83,9 @@ export const CompanionBookPage: React.FC<{ open: boolean; onClose: () => void; g
         ) : undefined
       }
     >
+      {book?.design && <MaidenFrame motif={book.design.motif} />}
       {book && (
-        <div className="book-ink companion-book mx-auto max-w-2xl px-5 pb-16 pt-4" style={inkVars(book.design)}>
+        <div className="book-ink companion-book relative mx-auto max-w-2xl px-5 pb-16 pt-4" style={inkVars(book.design)}>
           <header className="relative mb-8 text-center">
             {book.cover && (
               <div aria-hidden className="book-cover -mx-5 -mt-4 mb-[-4.5rem] aspect-[16/8] overflow-hidden">
@@ -137,6 +140,18 @@ export const CompanionBookPage: React.FC<{ open: boolean; onClose: () => void; g
     </FullScreenPage>
   );
 };
+
+/** A realm maiden's pages: a ruled frame in her ink, her ornament at its corners and faintly in the margin. It stays
+ *  put while the page scrolls (fixed to the page, which is transformed, so it never covers the top bar). */
+const MaidenFrame: React.FC<{ motif: BookDesign["motif"] }> = ({ motif }) => (
+  <div aria-hidden className="pointer-events-none fixed inset-x-2 bottom-2 top-[58px] text-[color:var(--book-ink)]">
+    <div className="book-frame absolute inset-0" />
+    {["left-1 top-1", "right-1 top-1 rotate-90", "bottom-1 right-1 rotate-180", "bottom-1 left-1 -rotate-90"].map((pos) => (
+      <BookMotif key={pos} motif={motif} className={`absolute h-5 w-5 opacity-50 ${pos}`} />
+    ))}
+    <BookMotif motif={motif} className="absolute -bottom-6 -right-8 h-56 w-56 opacity-[0.06]" strokeWidth={1} />
+  </div>
+);
 
 const VARIANT_FRAME: Record<string, string> = {
   rift: "book-rift",

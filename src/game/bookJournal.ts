@@ -26,6 +26,8 @@ export type JournalEntry =
   | { k: "together"; kind: "hangout" | "kiss" | "night" | "oath"; first?: boolean; title: string; scene: string; you?: string; reply?: string; thought?: string; at: number }
   /** A scene of hers with another companion in the inner court (the Pulse), with what you chose. */
   | { k: "court"; otherId: string; kind: string; title: string; summary: string; lines?: JournalLine[]; you?: string; outcome: string; at: number }
+  /** Her word after a big moment of yours (a breakthrough, a guardian felled, coming home): the court's word. */
+  | { k: "word"; event: string; text: string; thought?: string; at: number }
   /** A gathering she was at: who came and what was said. */
   | { k: "gathering"; occasion: string; guests: string[]; turns: { you?: string; note?: string; lines: JournalLine[]; fade?: boolean }[]; at: number };
 

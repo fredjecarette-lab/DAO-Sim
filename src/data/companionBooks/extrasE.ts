@@ -12,7 +12,6 @@ export const EXTRAS_E: Record<string, CompanionBookExtras> = {
       yanluo:
         "He called Yan Luo “the butcher” and never once turned his back on him. Something from Redcinder lay between them, thirty years old, and Tie Shan had never asked what the headsman's ledger said about it.",
     },
-    design: { accent: "#4b5420", accentDark: "#c3cc85", motif: "bamboo", glyph: "盾" },
   },
 
   fengling: {
@@ -44,7 +43,6 @@ export const EXTRAS_E: Record<string, CompanionBookExtras> = {
       yemo:
         "For four hundred years Empress Ye Mo had been her mistress, her mark and her favourite audience; Mei Ying flattered her, schemed under her nose and stole her earrings, and the Empress let her, because a court without a fox in it is a dull court. Neither of them had ever trusted the other. Both would have been insulted to be asked.",
     },
-    design: { accent: "#5b3a8c", accentDark: "#bba4ea", motif: "plum", glyph: "狐" },
   },
 
   shuyao: {
@@ -57,7 +55,6 @@ export const EXTRAS_E: Record<string, CompanionBookExtras> = {
       yemo:
         "Empress Ye Mo had let a dead bride with her lantern still lit drift into the Abyss four hundred years ago, and given her the soul-lanterns to keep: out of curiosity, the Empress said, not kindness. Shu Yao had served her ever since with perfect courtesy, and had never once been thanked.",
     },
-    design: { accent: "#1f5c5a", accentDark: "#86cfc8", motif: "moon", glyph: "燈" },
   },
 
   yanluo: {
@@ -72,7 +69,6 @@ export const EXTRAS_E: Record<string, CompanionBookExtras> = {
       tieshan:
         "Tie Shan called him “the butcher” and would not ladle him stew, and Yan Luo did not dispute the charge. He knew which name from Redcinder stood in his ledger. He had been waiting thirty years for someone to ask him to read it aloud.",
     },
-    design: { accent: "#7a1a24", accentDark: "#ee8f95", motif: "blade", glyph: "判" },
   },
 
   yemo: {
@@ -106,6 +102,5 @@ export const EXTRAS_E: Record<string, CompanionBookExtras> = {
       yanluo:
         "She carried the Upper Tribunal's death warrant for the headsman of the Velvet Abyss, signed and sealed, and the Tribunal expected it served. He was everything she had been raised to execute, a blade that judged by its own law. He was also the only other executioner she had ever met who could recite the name of every life he had taken.",
     },
-    design: { accent: "#1f4f8a", accentDark: "#93bbee", motif: "crane", glyph: "律" },
   },
 };

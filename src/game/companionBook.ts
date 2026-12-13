@@ -16,7 +16,7 @@ import { dreamBeatById } from "./dreams";
 import { WEDDING_LINES } from "../data/household";
 import { SOVEREIGN_VOWS } from "../data/household/court";
 import { getDomainCourtByCompanion } from "../data/domains";
-import { COMPANION_BOOKS, COMPANION_BOOK_EXTRAS, type BookDesign } from "../data/companionBooks";
+import { CHOICE_PASSAGES, COMPANION_BOOKS, COMPANION_BOOK_EXTRAS, type BookDesign } from "../data/companionBooks";
 import { CONSEQUENCE_BY_FLAG, mendSceneFor } from "./consequences";
 import { journalOf, type JournalEntry, type JournalLine } from "./bookJournal";
 import { HANGOUTS } from "./livingTogether";
@@ -47,14 +47,17 @@ export interface BookChapter {
   blocks: BookBlock[];
 }
 
-export interface BookQuote {
+/**
+ * What happened between two chapters, told as running prose: how she took a story choice, gifts, the notes she left
+ * (each led in by a line saying how it came: a letter, a visit, word after your breakthrough).
+ */
+export type InterludePiece =
+  | { kind: "prose"; text: string }
+  | { kind: "quote"; lead?: string; text: string; thought?: string };
+
+export interface BookInterlude {
   key: string;
-  /** Over the quote: “After your choice · The Unwritten Vow”, “Gifts · Moon Orchid”. */
-  label?: string;
-  text: string;
-  thought?: string;
-  /** How it landed: a story choice she took to heart (warm) or against you (cold). */
-  tone?: "warm" | "cold";
+  pieces: InterludePiece[];
 }
 
 /** A full-page painting set between chapters (her in another outfit, a boudoir portrait). */
@@ -64,7 +67,9 @@ export interface BookPlate {
   caption: string;
 }
 
-export type BookItem = { type: "chapter"; chapter: BookChapter } | { type: "quote"; quote: BookQuote } | { type: "plate"; plate: BookPlate };
+export type BookItem = { type: "chapter"; chapter: BookChapter } | { type: "interlude"; interlude: BookInterlude } | { type: "plate"; plate: BookPlate };
+/** While building: interlude pieces wait to be joined with their neighbours. */
+type RawItem = BookItem | { type: "piece"; key: string; piece: InterludePiece };
 
 export interface BookPartView {
   index: number;
@@ -82,8 +87,10 @@ export interface CompanionBookView {
   /** Her story is complete: her fifth bond scene, her tale and her talks. */
   epilogue?: string;
   chapterCount: number;
-  /** Her book's own ink and ornament. */
+  /** Her book's own ink and ornament (the realm maidens). */
   design?: BookDesign;
+  /** A realm maiden's book opens on her realm. */
+  cover?: string;
 }
 
 /** A note she left you (a visit, a note under the door), kept for her book. */
@@ -91,7 +98,11 @@ export interface BookNote {
   text: string;
   thought?: string;
   at: number;
+  /** How it came: a visit, a letter or note, her word after a big moment, or she sought you out. */
+  src?: NoteSource;
 }
+
+export type NoteSource = "visit" | "letter" | "note" | "word" | "sought";
 
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
 const roman = (n: number) => ROMAN[n - 1] ?? String(n);
@@ -111,8 +122,8 @@ interface BookEvent {
   /** When it happened, if the journal says (else bookLog, else story order). */
   at?: number;
   build: () => BookChapter | null;
-  /** Instead of one chapter: what it puts in the book (quotes, a chapter and a plate…). */
-  items?: () => BookItem[];
+  /** Instead of one chapter: what it puts in the book (interlude pieces, a chapter and a plate…). */
+  items?: () => RawItem[];
 }
 
 const milestoneDefs = (id: string) => getCompanionPack(id)?.milestones ?? [];
@@ -396,21 +407,22 @@ export function buildCompanionBook(state: GameState, c: Companion): CompanionBoo
   const timed = events.filter((e) => timeOf(e)).sort((a, b) => timeOf(a)! - timeOf(b)! || a.gate - b.gate || a.rank - b.rank || a.seq - b.seq);
   const ordered = [...untimed, ...timed];
 
-  // Her notes: those kept for the book, then what the visit log and the inbox still hold, without repeats.
-  const seen = new Set<string>();
+  // Her notes: those kept for the book, then what the visit log and the inbox still hold, without repeats. Her word
+  // after a big moment is told from the journal (which knows the moment), so it is not repeated here.
+  const seen = new Set<string>(journalOf(state, id).flatMap((e) => (e.k === "word" ? [e.text.trim()] : [])));
   const notes: (BookNote & { timed: boolean })[] = [];
-  const addNote = (n: { text: string; thought?: string; at?: number }) => {
+  const addNote = (n: { text: string; thought?: string; at?: number; src?: NoteSource }) => {
     const k = n.text.trim();
     if (!k || seen.has(k)) return;
     seen.add(k);
-    notes.push({ text: n.text, thought: n.thought, at: n.at ?? 0, timed: Boolean(n.at) });
+    notes.push({ text: n.text, thought: n.thought, at: n.at ?? 0, src: n.src, timed: Boolean(n.at) });
   };
   for (const n of state.bookNotes?.[id] ?? []) addNote(n);
-  for (const n of state.visitLog?.[id] ?? []) addNote(n);
-  for (const n of state.inbox ?? []) if ((n.kind === "note" || n.kind === "letter") && n.companionId === id) addNote({ text: n.text ?? "", thought: n.thought, at: n.at });
+  for (const n of state.visitLog?.[id] ?? []) addNote({ ...n, src: "visit" });
+  for (const n of state.inbox ?? []) if ((n.kind === "note" || n.kind === "letter") && n.companionId === id) addNote({ text: n.text ?? "", thought: n.thought, at: n.at, src: n.kind === "letter" ? "letter" : "note" });
   // When she sought you out (her words that opened a visit).
-  for (const m of chat) if (m.isProactive && m.role === "companion") addNote({ text: m.text, thought: m.innerThought, at: m.timestamp });
-  for (const t of state.saidNotes?.[id] ?? []) addNote({ text: t });
+  for (const m of chat) if (m.isProactive && m.role === "companion") addNote({ text: m.text, thought: m.innerThought, at: m.timestamp, src: "sought" });
+  for (const t of state.saidNotes?.[id] ?? []) addNote({ text: t, src: "word" });
 
   // Place each note: a timed one after the last chapter that happened before it (a chapter's time is its recorded time,
   // or for older ones the time its words appear in the chat); an untimed one spread through the older chapters.
@@ -425,22 +437,27 @@ export function buildCompanionBook(state: GameState, c: Companion): CompanionBoo
     lastKnown = Math.max(lastKnown, chatTime(ev) ?? 0);
     chapterTimes.push(lastKnown);
   }
-  const afterIndex = new Map<number, BookQuote[]>();
-  const put = (i: number, q: BookQuote) => afterIndex.set(i, [...(afterIndex.get(i) ?? []), q]);
+  const afterIndex = new Map<number, RawItem[]>();
+  const put = (i: number, item: RawItem) => afterIndex.set(i, [...(afterIndex.get(i) ?? []), item]);
   const untimedNotes = notes.filter((n) => !n.timed);
+  const leads = leadIns(he);
   notes.forEach((n, ni) => {
-    const q: BookQuote = { key: `note_${ni}`, text: personalize(n.text), thought: n.thought ? personalize(n.thought) : undefined };
+    const item: RawItem = {
+      type: "piece",
+      key: `note_${ni}`,
+      piece: { kind: "quote", lead: pickLead(leads[n.src ?? "word"], ni), text: personalize(n.text), thought: n.thought ? personalize(n.thought) : undefined },
+    };
     if (n.timed) {
       let i = -1;
       chapterTimes.forEach((t, ci) => {
         if (t && t <= n.at) i = ci;
       });
       if (i < 0 && chapterTimes.every((t) => !t)) i = Math.floor(((ni + 1) / (notes.length + 1)) * ordered.length) - 1;
-      put(i, q);
+      put(i, item);
     } else {
       const k = untimedNotes.indexOf(n);
       const span = Math.max(1, untimed.length || ordered.length);
-      put(Math.floor(((k + 1) / (untimedNotes.length + 1)) * span) - 1, q);
+      put(Math.floor(((k + 1) / (untimedNotes.length + 1)) * span) - 1, item);
     }
   });
 
@@ -458,15 +475,27 @@ export function buildCompanionBook(state: GameState, c: Companion): CompanionBoo
     if (look) p.plate = { key: `look_${i}`, url: look.url, caption: look.label };
   });
   let part = 0;
-  for (const q of afterIndex.get(-1) ?? []) parts[0].items.push({ type: "quote", quote: q });
+  const raw: RawItem[][] = parts.map(() => []);
+  raw[0].push(...(afterIndex.get(-1) ?? []));
   ordered.forEach((ev, i) => {
-    if (ev.items) parts[part].items.push(...ev.items());
+    if (ev.items) raw[part].push(...ev.items());
     else {
       const chapter = ev.build();
-      if (chapter) parts[part].items.push({ type: "chapter", chapter });
+      if (chapter) raw[part].push({ type: "chapter", chapter });
     }
-    for (const q of afterIndex.get(i) ?? []) parts[part].items.push({ type: "quote", quote: q });
+    raw[part].push(...(afterIndex.get(i) ?? []));
     if (ev.bond) part = Math.min(5, Math.max(part, ev.bond));
+  });
+  // What happened between two chapters reads as one passage.
+  parts.forEach((p, i) => {
+    for (const it of raw[i]) {
+      if (it.type !== "piece") p.items.push(it);
+      else {
+        const last = p.items[p.items.length - 1];
+        if (last?.type === "interlude") last.interlude.pieces.push(it.piece);
+        else p.items.push({ type: "interlude", interlude: { key: it.key, pieces: [it.piece] } });
+      }
+    }
   });
 
   const talks = (COMPANION_TALKS[id] ?? []).filter((t) => t.kind !== "life" && t.kind !== "echo");
@@ -482,6 +511,7 @@ export function buildCompanionBook(state: GameState, c: Companion): CompanionBoo
     epilogue: complete && text?.epilogue ? personalize(text.epilogue) : undefined,
     chapterCount,
     design: extras?.design,
+    cover: extras?.design ? artFor("domains", c.homeRealmId, "mid") : undefined,
   };
 }
 
@@ -498,6 +528,26 @@ const GATHERING_LABEL: Record<string, string> = {
 };
 const tasteRank = (t: string) => (/lov|ador|treasur/i.test(t) ? 0 : /lik|enjoy|pleas|warm/i.test(t) ? 1 : 2);
 
+/** How a note of hers came to you, said a few ways so a run of them doesn't read alike. */
+function leadIns(he: boolean): Record<string, string[]> {
+  const She = he ? "He" : "She";
+  const she = he ? "he" : "she";
+  const her = he ? "his" : "her";
+  const him = he ? "him" : "her";
+  return {
+    visit: [`${She} came by without warning.`, `One afternoon ${she} sought you out.`, `${She} found you between one task and the next.`, `${She} stopped by, and lingered.`],
+    sought: [`${She} came looking for you.`, `That day ${she} found you first.`, `${She} sought you out.`],
+    letter: [`A letter came, in ${her} hand.`, `${She} wrote to you.`, `A folded letter waited on your desk.`],
+    note: [`${She} left a note where you would find it.`, `A note, tucked under your door.`, `A few lines from ${him}, left on your desk.`],
+    word: [`${She} sent word.`, `Word came from ${him}.`, `A message came from ${him}.`],
+    breakthrough: [`When word of your breakthrough reached ${him}, ${she} wrote.`, `Your breakthrough had the court talking. From ${him}:`],
+    breakthroughFailed: [`When your breakthrough failed, ${she} sent word.`, `The day your breakthrough slipped away, a few lines came from ${him}.`],
+    welcomeBack: [`You came home after a long absence, and ${she} wrote.`, `You had been away a long while. ${She} sent word.`],
+    guardianWon: [`Word of the guardian you brought down reached ${him}.`, `When you felled the guardian, ${she} sent word.`],
+  };
+}
+const pickLead = (xs: string[], n: number) => xs[Math.abs(Math.floor(n)) % xs.length];
+
 interface JournalHelpers {
   tie: (other: string) => BookBlock[];
   lineBlocks: (lines: JournalLine[] | undefined) => BookBlock[];
@@ -510,8 +560,10 @@ function bookFromJournal(state: GameState, c: Companion, entries: JournalEntry[]
   const id = c.id;
   const extras = COMPANION_BOOK_EXTRAS[id];
   const she = h.he ? "he" : "she";
+  const her = h.he ? "him" : "her";
+  const wordLeads = leadIns(h.he);
   const out: Omit<BookEvent, "seq">[] = [];
-  const push = (key: string, at: number, build: () => BookChapter | null, items?: () => BookItem[]) =>
+  const push = (key: string, at: number, build: () => BookChapter | null, items?: () => RawItem[]) =>
     out.push({ key, gate: 0, rank: 1, at, build, items });
   let amends = { gift: 0, talk: 0, gathering: 0 };
   let gifts: Extract<JournalEntry, { k: "gift" }>[] = [];
@@ -526,10 +578,9 @@ function bookFromJournal(state: GameState, c: Companion, entries: JournalEntry[]
     const best = [...g].sort((a, b) => tasteRank(a.taste) - tasteRank(b.taste))[0];
     const names = [...new Set(g.map((x) => x.item))];
     const key = `j:gift:${g[0].at}`;
+    const lead = names.length > 1 ? `Over those days you brought ${her} gifts: ${joinAnd(names)}.` : `You brought ${her} a gift: ${names[0]}.`;
     push(key, g[0].at, () => null, () =>
-      best.text
-        ? [{ type: "quote", quote: { key, label: `${g.length > 1 ? "Gifts" : "A gift"} · ${joinAnd(names)}`, text: personalize(best.text), thought: best.thought ? personalize(best.thought) : undefined, tone: "warm" } }]
-        : []
+      best.text ? [{ type: "piece", key, piece: { kind: "quote", lead, text: personalize(best.text), thought: best.thought ? personalize(best.thought) : undefined } }] : []
     );
   };
 
@@ -540,19 +591,20 @@ function bookFromJournal(state: GameState, c: Companion, entries: JournalEntry[]
       const cons = CONSEQUENCE_BY_FLAG.get(e.flag);
       const r = cons?.reactions.find((x) => x.companionId === id);
       if (!cons || !r) continue;
+      // How she took it, told in her book's prose; without it, what you did and her own words.
+      const passage = CHOICE_PASSAGES[e.flag]?.[id];
       if (e.strain) {
         amends = { gift: 0, talk: 0, gathering: 0 };
         push(key, e.at, () => ({
           ...chapterOf(key, "A rift", cons.title, [
-            { kind: "prose", text: cons.ledger },
-            { kind: "her", text: r.line },
+            ...(passage ? [{ kind: "prose" as const, text: passage }] : [{ kind: "prose" as const, text: cons.ledger }, { kind: "her" as const, text: r.line }]),
             ...(extras?.rift ? [{ kind: "prose" as const, text: extras.rift }] : []),
           ], undefined, false),
           variant: "rift",
         }));
       } else {
         push(key, e.at, () => null, () => [
-          { type: "quote", quote: { key, label: `After your choice · ${cons.title}`, text: personalize(r.line), tone: r.affection >= 0 ? "warm" : "cold" } },
+          { type: "piece", key, piece: passage ? { kind: "prose", text: personalize(passage) } : { kind: "quote", lead: personalize(cons.ledger), text: personalize(r.line) } },
         ]);
       }
     } else if (e.k === "amend") {
@@ -615,6 +667,10 @@ function bookFromJournal(state: GameState, c: Companion, entries: JournalEntry[]
         variant: "court",
         with: [e.otherId],
       }));
+    } else if (e.k === "word") {
+      push(key, e.at, () => null, () => [
+        { type: "piece", key, piece: { kind: "quote", lead: pickLead(wordLeads[e.event] ?? wordLeads.word, e.at), text: personalize(e.text), thought: e.thought ? personalize(e.thought) : undefined } },
+      ]);
     } else if (e.k === "gathering") {
       const others = e.guests.filter((g) => g !== id);
       push(key, e.at, () => ({
@@ -696,10 +752,12 @@ export function bookEventsBetween(prev: GameState, next: GameState, now = Date.n
     ]);
     const kept = new Set((bookNotes?.[c.id] ?? []).map((n) => n.text));
     const newNotes: BookNote[] = [
-      ...(next.visitLog?.[c.id] ?? []).map((n) => ({ text: n.text, thought: n.thought, at: n.at ?? now })),
-      ...(next.inbox ?? []).filter((n) => (n.kind === "note" || n.kind === "letter") && n.companionId === c.id).map((n) => ({ text: n.text ?? "", thought: n.thought, at: n.at ?? now })),
-      ...(next.saidNotes?.[c.id] ?? []).map((t) => ({ text: t, at: now })),
-      ...(next.chatHistory?.[c.id] ?? []).filter((m) => m.isProactive && m.role === "companion").map((m) => ({ text: m.text, thought: m.innerThought, at: m.timestamp ?? now })),
+      ...(next.visitLog?.[c.id] ?? []).map((n): BookNote => ({ text: n.text, thought: n.thought, at: n.at ?? now, src: "visit" })),
+      ...(next.inbox ?? [])
+        .filter((n) => (n.kind === "note" || n.kind === "letter") && n.companionId === c.id)
+        .map((n): BookNote => ({ text: n.text ?? "", thought: n.thought, at: n.at ?? now, src: n.kind === "letter" ? "letter" : "note" })),
+      ...(next.saidNotes?.[c.id] ?? []).map((t): BookNote => ({ text: t, at: now, src: "word" })),
+      ...(next.chatHistory?.[c.id] ?? []).filter((m) => m.isProactive && m.role === "companion").map((m): BookNote => ({ text: m.text, thought: m.innerThought, at: m.timestamp ?? now, src: "sought" })),
     ].filter((n) => n.text && !oldNotes.has(n.text) && !kept.has(n.text));
     if (newNotes.length) {
       bookNotes = { ...(bookNotes ?? {}), [c.id]: [...(bookNotes?.[c.id] ?? []), ...newNotes].slice(-BOOK_NOTE_CAP) };

@@ -18,7 +18,6 @@ export const EXTRAS_C: Record<string, CompanionBookExtras> = {
       sutang:
         "Su Tang poured tea at Cloudpeak and heard everything in the Provinces before it happened, which made her, in Linyu's professional opinion, criminally underpriced. The girl gave her gossip away for nothing, and Linyu, who bought rumours by the bushel, found that baffling and rather endearing.",
     },
-    design: { accent: "#7a5608", accentDark: "#e0b85a", motif: "peony", glyph: "金" },
   },
 
   // ===================================================================================== LIU QING
@@ -33,7 +32,6 @@ export const EXTRAS_C: Record<string, CompanionBookExtras> = {
       qingcheng:
         "Gu Qingcheng had walked out of the Upper Court with its cipher ledgers sewn into her sleeves; Liu Qing had bought her way off a pleasure boat with other people's secrets. They traded ciphers the way other women traded hairpins, two spymistresses who liked each other a great deal and kept careful count of who owed whom.",
     },
-    design: { accent: "#8e2350", accentDark: "#eb93b6", motif: "wave", glyph: "柳" },
   },
 
   // ===================================================================================== BAI ZHAN
@@ -50,7 +48,6 @@ export const EXTRAS_C: Record<string, CompanionBookExtras> = {
       zhaolinyu:
         "He had sworn over old merchant Zhao's body to keep the man's daughter alive, and for ten years he had kept the oath in the plainest way he knew: a step to her left, between her and the carts. He called her Young Mistress, never let her pay for his drinks, and would not have admitted that he would have done it without any oath at all.",
     },
-    design: { accent: "#34475c", accentDark: "#a3b8cf", motif: "blade", glyph: "槍" },
   },
 
   // ===================================================================================== FENG ZHI
@@ -82,7 +79,6 @@ export const EXTRAS_C: Record<string, CompanionBookExtras> = {
       xiuyin:
         "Xiu Yin spoke to the Matron, to Gu Wen, even to you, and to Yao Ling hardly at all; but every dusk her flute played under the Scripture Tower's eaves, and Yao Ling's leaves rustled when it did. She had not yet wondered why.",
     },
-    design: { accent: "#2e6a24", accentDark: "#94d27f", motif: "lotus", glyph: "芝" },
   },
 
   // ===================================================================================== XIU YIN
@@ -99,7 +95,6 @@ export const EXTRAS_C: Record<string, CompanionBookExtras> = {
       yaoling:
         "Xiu Yin wrote the herb spirit's name in the margins of her array notes, and burned the pages after. Near anyone else she could at least finish a sentence; near Yao Ling she could not begin one, and so she said nothing, and played the flute at dusk, and called it practice.",
     },
-    design: { accent: "#1d5f68", accentDark: "#82c9cf", motif: "bamboo", glyph: "笛" },
   },
 
   // ===================================================================================== GU WEN
@@ -112,6 +107,5 @@ export const EXTRAS_C: Record<string, CompanionBookExtras> = {
       shenlian:
         "Twenty years ago, a physician of twenty-one, he had stood before the Sanctuary's elders and testified about Shen Lian's dual-qi elixirs, and they had expelled her on his word. She swore she had never forgiven him, and still sent him her best pills and her worst insults; he accepted both without comment, as a physician accepts a symptom.",
     },
-    design: { accent: "#97381a", accentDark: "#ee9f7d", motif: "crane", glyph: "脈" },
   },
 };

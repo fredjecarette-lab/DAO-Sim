@@ -928,7 +928,7 @@ export function rosterPortrait(c: Companion, day = Math.floor(Date.now() / 86_40
   const cap = c.gender !== "female" ? Infinity : c.affection >= 55 && c.trust >= 45 ? Infinity : c.affection >= 35 && c.trust >= 25 ? 3 : 1;
   const pool = [
     ...ladder.filter((_, i) => i !== lingerieIdx && i <= cap),
-    ...LOOK_OUTFITS.flatMap((o) => artFor("looks", `${c.id}_${o.id}`, "mid") ?? []),
+    ...openLooks(c, "mid").map((p) => p.url),
   ];
   if (pool.length === 0) return c.portraitUrl;
   let h = 0;
@@ -936,8 +936,26 @@ export function rosterPortrait(c: Companion, day = Math.floor(Date.now() / 86_40
   return pool[(day + h) % pool.length];
 }
 
-/** Her other outfits (looks/<id>_<outfit>), everyday looks rotated with her usual poses. */
+/** Every outfit painted for her (looks/<id>_<outfit>), ungated: use openLooks wherever she is shown. */
 export const outfitLooks = (c: Pick<Companion, "id">): Plate[] => painted("looks", c.id, LOOK_OUTFITS);
+
+/** Bond scenes after which she is raised in your court (her elevation, the scene a wedding also needs). */
+const RAISED_SCENES = 5;
+
+/**
+ * The outfits she is seen in (owner, Dec 2026: ceremonial dress showed on a new game). None while you are strangers;
+ * her everyday outfits once you are friends (Affection 35, Trust 25); Court Regalia, which reads as ceremony and
+ * bridal dress, only once she is raised in your court (a formal rank, or her fifth bond scene).
+ */
+export function openLooks(c: Pick<Companion, "id" | "affection" | "trust" | "formalRank" | "completedMilestones">, size?: "mid"): Plate[] {
+  if (!(c.affection >= 35 && c.trust >= 25)) return [];
+  const raised = Boolean(c.formalRank) || (c.completedMilestones?.length ?? 0) >= RAISED_SCENES;
+  return LOOK_OUTFITS.flatMap((o) => {
+    if (o.id === "court" && !raised) return [];
+    const url = artFor("looks", `${c.id}_${o.id}`, size);
+    return url ? [{ url, label: o.name }] : [];
+  });
+}
 /** Her boudoir portraits (boudoir/<id>_<theme>), women; shown with her lingerie after her first night. */
 export const boudoirPortraits = (c: Pick<Companion, "id" | "gender">): Plate[] =>
   c.gender === "female" ? painted("boudoir", c.id, BOUDOIR_THEMES) : [];
@@ -1272,10 +1290,11 @@ export function resolveConversationMoodIllustration(
       if (canLingerie) useLingerie = true;
       else poseIndex = nearestAllowed(3);
     } else {
-      // Everyday: her usual poses, then her other outfits once painted (a new one each talk turn and each day).
+      // Everyday: her usual poses, then the outfits the bond allows; a new one each day, not each line she says
+      // (owner, Dec 2026: the portrait changed with every reply).
       const base = nearestAllowed(poseIndex);
-      const looks = outfitLooks(c);
-      const turn = allowed.indexOf(base) + companionTurns + (looks.length ? Math.floor(Date.now() / 86_400_000) : 0);
+      const looks = openLooks(c);
+      const turn = allowed.indexOf(base) + Math.floor(Date.now() / 86_400_000);
       const k = turn % (allowed.length + looks.length);
       if (k >= allowed.length) outfit = looks[k - allowed.length];
       else poseIndex = allowed[k];

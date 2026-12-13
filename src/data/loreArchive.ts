@@ -36,6 +36,7 @@ import {
   LINGERIE_POSE_INDEX,
   hasLingeriePose,
   lingeriePortraits,
+  openLooks,
   outfitLooks,
   boudoirPortraits,
   nightPaintings,
@@ -292,7 +293,7 @@ function galleryPoses(comp: GameState["companions"][number]): { url: string; lab
     .map((url, i) => ({ url, label: getCompanionLookLabel(i, ladder.length, comp.gender), i }))
     .filter((p) => !hasLingeriePose(comp) || p.i !== LINGERIE_POSE_INDEX)
     .map(({ url, label }) => ({ url, label }));
-  const looks = outfitLooks(comp);
+  const looks = openLooks(comp);
   if (!lingerieUnlocked(comp)) return [...everyday, ...looks];
   const boudoir = boudoirPortraits(comp);
   const silk = lingeriePortraits(comp).filter((url) => !boudoir.some((b) => b.url === url));

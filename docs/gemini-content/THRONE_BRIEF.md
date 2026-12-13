@@ -32,6 +32,7 @@ Alliance's warrants, the Conclave) get a painting of their own.
 - `references/companions/`: the companions who may hold the offices (Ye Wan'er, Princess Feng Zhi, Zhao Linyu, Liu Qing, Queen Leng Shuang, Empress Ye Mo, Shen Yi, Dugu Xue, Lin Yue, Shen Lian, Yao Ling, Matron Xuan Ji, Gu Qingcheng, Su Tang, Hua Qian, Demoness Chi Lian, Empress Hua Qing, Su Qingxue, Ming Yue, War-Queen Feng Ling, Matriarch Chi Yue, Qin Shuang, Bai Ruoxi, Xiu Yin, Yan Ming, Fairy Yun Xi, Saintess Xing Lan, Qing Mo, Shu Yao),
   for the style only; none of them is in these pictures.
 - `references/hall_style.webp`: an existing painting of Cloudpeak's grand halls, for the architecture and palette.
+- `references/throne/`: the Hall of the Sovereign as already painted; “the same hall as throne/hall” means this one.
 - `references/regions/`: the painting of each region a case happens in, to match the place.
 - `references/finished_cases/`: case paintings already in the game; please keep the same hand and format.
 

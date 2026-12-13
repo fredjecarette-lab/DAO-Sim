@@ -198,6 +198,15 @@ export function buildCatalogue(): Record<string, string[]> {
   };
 }
 
+/** Ids drawn with a founding picture from src/assets/images (itemIllustrations.ts, the first five robes in gameData.ts),
+ *  not missing though no drop-in exists: the three founding herbs, two pills, the five first robes' three stances. */
+export const FOUNDING_ART: Record<string, string[]> = {
+  "items/crop": ["grass", "lotus", "orchid"],
+  "items/seed": ["grass", "lotus", "orchid"],
+  "items/pill": ["demonPill", "lotusIncense"],
+  hero: ["jade", "marshal", "snow", "obsidian", "monarch"].flatMap((o) => ["sovereign", "blade", "ascend"].map((s) => `hero_${o}_${s}`)),
+};
+
 /** Ids that already have a picture, per category. */
 export function existingArt(): Map<string, Set<string>> {
   const out = new Map<string, Set<string>>();
@@ -226,12 +235,13 @@ if (process.argv[1] && /art-catalogue\.ts$/.test(process.argv[1])) {
   let total = 0;
   let done = 0;
   for (const [c, ids] of Object.entries(cat)) {
-    const got = ids.filter((id) => have.get(c)?.has(id)).length;
+    const painted = (id: string) => have.get(c)?.has(id) || FOUNDING_ART[c]?.includes(id);
+    const got = ids.filter(painted).length;
     total += ids.length;
     done += got;
     console.log(`${c.padEnd(18)} ${String(got).padStart(4)} / ${ids.length}`);
     if (showMissing && got < ids.length) {
-      const miss = ids.filter((id) => !have.get(c)?.has(id));
+      const miss = ids.filter((id) => !painted(id));
       console.log("   missing: " + miss.join(", "));
     }
   }

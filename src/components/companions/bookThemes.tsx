@@ -256,12 +256,12 @@ export const capClass = (t?: PageTheme) => (t ? `bk-cap-${t.cap}` : "");
 const SVG_INK = "fill='none' stroke='currentColor' stroke-width='0.9' stroke-linecap='round' stroke-linejoin='round'";
 
 /** The page's frame: a ruled border and the theme's flourish in each corner (mirrored, so it always faces inward).
- *  It stays put while the page scrolls (fixed to the page, which is transformed, so it never covers the top bar). */
+ *  Passed to FullScreenPage as its `frame`: the text scrolls inside it (index.css .page-framed-body). */
 export const ThemeFrame: React.FC<{ theme: PageTheme }> = ({ theme }) => (
-  <div aria-hidden className="pointer-events-none fixed inset-x-2 bottom-2 top-[58px] z-0 text-[color:var(--book-ink)]">
+  <div aria-hidden className="pointer-events-none absolute inset-1.5 text-[color:var(--book-ink)]">
     <div className="book-frame absolute inset-0" />
     {["left-0 top-0", "right-0 top-0 -scale-x-100", "bottom-0 left-0 -scale-y-100", "bottom-0 right-0 -scale-100"].map((pos) => (
-      <svg key={pos} viewBox="0 0 80 80" className={`bk-corner absolute h-14 w-14 opacity-75 ${pos}`} dangerouslySetInnerHTML={{ __html: `<g ${SVG_INK}>${theme.corner}</g>` }} />
+      <svg key={pos} viewBox="0 0 80 80" className={`bk-corner absolute h-11 w-11 opacity-75 ${pos}`} dangerouslySetInnerHTML={{ __html: `<g ${SVG_INK}>${theme.corner}</g>` }} />
     ))}
   </div>
 );

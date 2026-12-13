@@ -70,6 +70,7 @@ export const CompanionBookPage: React.FC<{ open: boolean; onClose: () => void; g
       bodyRef={bodyRef}
       className={`book-type book-paper book-ink${theme ? " book-themed" : ""}`}
       style={theme ? { ...inkVars(book?.design), ...themeStyle(theme) } : inkVars(book?.design)}
+      frame={theme ? <ThemeFrame theme={theme} /> : undefined}
       toolbar={
         book && book.parts.length > 1 ? (
           <div className="book-ink no-scrollbar flex gap-1.5 overflow-x-auto px-3 py-2" style={inkVars(book.design)}>
@@ -87,7 +88,6 @@ export const CompanionBookPage: React.FC<{ open: boolean; onClose: () => void; g
         ) : undefined
       }
     >
-      {theme && <ThemeFrame theme={theme} />}
       {book && (
         <div className={`book-ink companion-book ${capClass(theme)} relative mx-auto max-w-2xl px-5 pb-16 pt-4`} style={inkVars(book.design)}>
           <header className="relative mb-8 text-center">

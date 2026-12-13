@@ -2530,16 +2530,10 @@ html[data-idle] .arms-rung-yours > button::after { animation-play-state: paused;
 }
 
 /* ---- A book's page (her story, the Chronicle, the Library) ----
- * Opening a book feels like opening a book in either interface: parchment with its fibre, the serif and the brush
- * face, even under Sleek (sleek.css leaves .book-type alone). The page carries both: FullScreenPage className. */
+ * Opening a book feels like opening a book: parchment with its fibre (Classic; Sleek keeps the page clean, sleek.css).
+ * Books read in the interface's own type. The page carries both classes: FullScreenPage className. */
 .book-type {
-  --font-heading: "Dao Arrows", "Yuji Syuku", "Shippori Mincho", Georgia, serif;
-  --font-body: "Dao Arrows", "Spectral", Georgia, "Times New Roman", serif;
-  --font-button: "Dao Arrows", "Cormorant Garamond", "Spectral", Georgia, serif;
   --book-grain: url("./art/parchment-grain.webp");
-  font-family: var(--font-body);
-  letter-spacing: normal;
-  font-feature-settings: normal;
 }
 .book-paper {
   --book-grain: url("./art/parchment-grain.webp");

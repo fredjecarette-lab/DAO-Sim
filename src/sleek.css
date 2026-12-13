@@ -230,20 +230,19 @@
 /* ---- Type: one family, lighter weights ----
    Inter at 700-800 reads heavy on a phone; Sleek draws bold as 600 and semibold as 560, titles at 600. The classic
    rules tighten the brush face by -0.045em, far too tight for Inter: titles get a light -0.012em instead
-   (small capitals labels keep their own tracking).
-   A book's pages (.book-type: her story, the Chronicle, the Library) keep the classic type: they are left out here. */
-:root[data-ui="sleek"] :is(h1, h2, h3, h4, .font-heading):not(.book-type *) {
+   (small capitals labels keep their own tracking). The books read in it too (owner, Dec 2026: one type per interface). */
+:root[data-ui="sleek"] :is(h1, h2, h3, h4, .font-heading) {
   font-weight: 600;
   font-synthesis: none;
 }
-:root[data-ui="sleek"] :is(h1, h2, h3, h4, .font-heading):not(.uppercase, .book-type *) {
+:root[data-ui="sleek"] :is(h1, h2, h3, h4, .font-heading):not(.uppercase) {
   letter-spacing: -0.012em;
 }
-:root[data-ui="sleek"] :is(.font-black, .font-extrabold):not(.book-type *) { font-weight: 630; }
-:root[data-ui="sleek"] .font-bold:not(.book-type *) { font-weight: 590; }
-:root[data-ui="sleek"] .font-semibold:not(.book-type *) { font-weight: 520; }
-:root[data-ui="sleek"] :is(b, strong):not(.book-type *) { font-weight: 600; }
-:root[data-ui="sleek"] .uppercase:not(.book-type *) { letter-spacing: 0.06em; }
+:root[data-ui="sleek"] :is(.font-black, .font-extrabold) { font-weight: 630; }
+:root[data-ui="sleek"] .font-bold { font-weight: 590; }
+:root[data-ui="sleek"] .font-semibold { font-weight: 520; }
+:root[data-ui="sleek"] :is(b, strong) { font-weight: 600; }
+:root[data-ui="sleek"] .uppercase { letter-spacing: 0.06em; }
 
 /* ---- The sect map: inset with rounded corners, like the world map ---- */
 :root[data-ui="sleek"] .sect-map-frame {
@@ -290,7 +289,7 @@
 :root[data-ui="sleek"] .iwm-here .iwm-plaque { border-color: rgba(168, 50, 42, 0.6); }
 
 /* ---- Books ----
- * Sleek keeps the books' serif, their ink and the realm maidens' and the Chronicle's own designs (patterns, flourishes,
+ * Sleek keeps the books' ink and the realm maidens' and the Chronicle's own designs (patterns, flourishes,
  * colours), but not the paper: no fibre, no grain, and the plain books lie on a clean page (owner, Dec 2026). */
 :root[data-ui="sleek"] :is(.book-type, .book-paper) {
   --book-grain: none;

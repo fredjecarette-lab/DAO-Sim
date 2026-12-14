@@ -6,6 +6,7 @@ import { combatLevel } from "../game/martialEngine";
 import { COSTUMES, REALMS, REALM_TARGETS, TECHNIQUES, calculateEconomyRates, isCostumeEligible, computeRomanceStage, createDailyQuests, defaultState, generateSectPulseEvent } from "../data/gameData";
 import { MARKS_TUNING, computeMarks } from "../game/daoMarks";
 import { endingFlag, endingTier } from "../game/consequences";
+import { oathNeeds, oathStep, payOath } from "../game/realmOath";
 import { DAO_SKILLS, MAIDEN_QUESTLINES, daoRankCost, daoSkillReqRealm, getInsightRefineCost } from "../data/skillsAndQuests";
 import { createInitialResources, createInitialScrolls } from "../data/craftingData";
 import { generateSpiritWalkEncounter } from "../data/spiritWalkData";
@@ -592,17 +593,11 @@ export function useCultivationActions(
     if (stage >= 3) return -1;
     // One step of her court quest per real day (playtest: sworn in five minutes).
     if (prev.maidenQuestDay?.[companionId] === dateKey()) return -1;
-    const step = questDef.steps[stage];
+    // The stage as it stands now: stones in step with income, and her realm's offerings (game/realmOath.ts).
+    const step = oathStep(prev, companionId, stage);
     if (!step) return -1;
     const rates = calculateEconomyRates(prev);
-    if (comp.affection < step.reqAffection) return -1;
-    if (step.reqStones && prev.stones < step.reqStones) return -1;
-    if (step.reqIncense && (prev.pills.lotusIncense ?? 0) < step.reqIncense) return -1;
-    if (step.reqPower && rates.playerPower < step.reqPower) return -1;
-    if (step.reqHerbs) {
-      const entries = Object.entries(step.reqHerbs) as [CropKey, number][];
-      if (!entries.every(([k, req]) => (prev.herbs[k] ?? 0) >= req)) return -1;
-    }
+    if (!oathNeeds(prev, step, comp.affection, rates.playerPower).every((n) => n.met)) return -1;
     return stage;
   };
 
@@ -623,27 +618,13 @@ export function useCultivationActions(
       if (!comp) return prev;
       const stage = courtStageReady(prev, companionId);
       if (stage !== ready) return prev;
-      const step = questDef.steps[stage];
-
-      const nextHerbs = { ...prev.herbs };
-      if (step.reqHerbs) {
-        for (const [k, req] of Object.entries(step.reqHerbs) as [CropKey, number][]) {
-          nextHerbs[k] -= req;
-        }
-      }
+      const step = oathStep(prev, companionId, stage)!;
       const nextStage = stage + 1;
       const completed = nextStage >= 3;
+      const paid = payOath(prev, step);
 
       const after: GameState = {
-        ...prev,
-        stones: prev.stones - (step.reqStones ?? 0),
-        herbs: nextHerbs,
-        pills: step.reqIncense
-          ? {
-              ...prev.pills,
-              lotusIncense: (prev.pills.lotusIncense ?? 0) - step.reqIncense,
-            }
-          : prev.pills,
+        ...paid,
         insightPoints: prev.insightPoints + step.insightGain,
         maidenQuests: {
           ...prev.maidenQuests,

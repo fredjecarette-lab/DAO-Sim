@@ -1,6 +1,7 @@
 // Domain court actions: hold court (tribute + news + a petition), judge petitions,
 // swear a pact, and wed a domain maiden to rule her realm. You must be in her realm.
 
+import { courtReq } from "../game/realmOath";
 import { laterText } from "../data/storyQuests";
 import { installDreams } from "../data/dreams";
 import { advanceDream, dreamProgress, getDream, tellDream } from "../game/dreams";
@@ -145,7 +146,7 @@ export function useDomainActions(game: GameState, setGame: Dispatch<SetStateActi
       const court = getDomainCourt(realmId);
       if (!court || prev.currentLocationId !== realmId || domainStage(prev, realmId) !== "sworn") return prev;
       const her = prev.companions.find((c) => c.id === court.companionId);
-      const r = court.pact.req;
+      const r = courtReq(prev, court, "pact");
       if (!her || her.affection < r.affection || her.trust < r.trust || prev.stones < r.stones) return prev;
       const res = { ...prev.resources };
       for (const [k, n] of Object.entries(r.resources ?? {}) as [ResourceKey, number][]) {
@@ -178,7 +179,7 @@ export function useDomainActions(game: GameState, setGame: Dispatch<SetStateActi
       const court = getDomainCourt(realmId);
       if (!court || prev.currentLocationId !== realmId || domainStage(prev, realmId) !== "pact") return prev;
       const her = prev.companions.find((c) => c.id === court.companionId);
-      const r = court.wedding.req;
+      const r = courtReq(prev, court, "wedding");
       if (!her || her.affection < r.affection || her.trust < r.trust || prev.stones < r.stones) return prev;
       // The order of firsts (bible §2): the wedding and its night come after the first night (bond scene 4).
       if ((her.completedMilestones?.length ?? 0) < WEDDING_BOND_SCENES) return prev;

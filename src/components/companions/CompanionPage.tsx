@@ -22,6 +22,7 @@ import {
   getCompanionRecruitSteps,
 } from "../../data/gameData";
 import { MAIDEN_QUESTLINES } from "../../data/skillsAndQuests";
+import { courtReq, oathNeeds, oathStep } from "../../game/realmOath";
 import { getCompanionBondQuest } from "../../data/storyQuests";
 import { taleRestLabel, taleRestLeft, taleRestLine } from "../../game/taleRest";
 import { DAILY_GIFT_LIMIT } from "../../game/engine";
@@ -231,30 +232,14 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
   /* ---------- realm maiden questline */
   const questDef = MAIDEN_QUESTLINES.find((q) => q.companionId === c.id);
   const questStage = p.maidenQuests[c.id] ?? 0;
-  const activeQuestStep = questDef && questStage < 3 ? questDef.steps[questStage] : null;
-  const maidenReqs: { label: string; met: boolean }[] = [];
-  if (activeQuestStep) {
-    maidenReqs.push({ label: `Aff ${activeQuestStep.reqAffection}`, met: c.affection >= activeQuestStep.reqAffection });
-    if (activeQuestStep.reqStones)
-      maidenReqs.push({ label: `${activeQuestStep.reqStones} Stones`, met: stones >= activeQuestStep.reqStones });
-    if (activeQuestStep.reqIncense)
-      maidenReqs.push({ label: `${activeQuestStep.reqIncense} Incense`, met: incenseCount >= activeQuestStep.reqIncense });
-    if (activeQuestStep.reqPower)
-      maidenReqs.push({ label: `${activeQuestStep.reqPower} Power`, met: playerPower >= activeQuestStep.reqPower });
-    (Object.entries(activeQuestStep.reqHerbs ?? {}) as [CropKey, number][]).forEach(([k, amt]) =>
-      maidenReqs.push({ label: `${amt} ${CROPS[k].name}`, met: (herbs[k] ?? 0) >= amt })
-    );
-  }
+  // The stage as it stands now (game/realmOath.ts): stones in step with income, her realm's offerings.
+  const activeQuestStep = questDef && questStage < 3 ? oathStep(gameState, c.id, questStage) ?? null : null;
+  const maidenReqs: { label: string; met: boolean }[] = activeQuestStep ? oathNeeds(gameState, activeQuestStep, c.affection, playerPower) : [];
   // One step of her court quest per real day.
   const questDoneToday = gameState.maidenQuestDay?.[c.id] === dateKey();
   if (activeQuestStep && questDoneToday) maidenReqs.push({ label: "Tomorrow", met: false });
   const canAffordQuest = activeQuestStep
-    ? !questDoneToday &&
-      c.affection >= activeQuestStep.reqAffection &&
-      (activeQuestStep.reqStones === undefined || stones >= activeQuestStep.reqStones) &&
-      (activeQuestStep.reqIncense === undefined || incenseCount >= activeQuestStep.reqIncense) &&
-      (activeQuestStep.reqPower === undefined || playerPower >= activeQuestStep.reqPower) &&
-      herbReqsMet(activeQuestStep.reqHerbs, herbs)
+    ? !questDoneToday && maidenReqs.every((r) => r.met)
     : false;
 
   /* ---------- personal bond questline */
@@ -1159,8 +1144,8 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
         gameState.stones >= r.stones &&
         Object.entries(r.resources ?? {}).every(([k, n]) => ((gameState.resources as Record<string, number>)[k] ?? 0) >= (n ?? 0)) &&
         Object.entries(r.pills ?? {}).every(([k, n]) => ((gameState.pills as Record<string, number>)[k] ?? 0) >= (n ?? 0));
-      if (stage === "sworn" && ready(court.pact.req)) return { text: `${court.courtName}: pact ready`, cta: "Her court", act: goCourt };
-      if (stage === "pact" && ready(court.wedding.req, WEDDING_BOND_SCENES)) return { text: `${court.courtName}: wedding ready`, cta: "Her court", act: goCourt };
+      if (stage === "sworn" && ready(courtReq(gameState, court, "pact"))) return { text: `${court.courtName}: pact ready`, cta: "Her court", act: goCourt };
+      if (stage === "pact" && ready(courtReq(gameState, court, "wedding"), WEDDING_BOND_SCENES)) return { text: `${court.courtName}: wedding ready`, cta: "Her court", act: goCourt };
       if (dreamP.told && !dreamP.done && c.recruited) {
         const n = dreamNeed(gameState, c.id, dreamP.step);
         const step = getDream(c.id)?.steps[dreamP.step];

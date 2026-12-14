@@ -87,7 +87,7 @@ export function useMartialActions(
     setStance: (stance) => setGame((prev) => setCombatStance(prev, stance)),
     setEatAt: (eatAt) => setGame((prev) => setEatAt(prev, eatAt)),
     toggleAutoEat: () => setGame((prev) => setEatAt(prev, getMartial(prev).eatAt, !getMartial(prev).autoEat)),
-    toggleMoveOnMastered: () => setGame((prev) => setMoveOnMastered(prev, getMartial(prev).moveOnMastered === false)),
+    toggleMoveOnMastered: () => setGame((prev) => setMoveOnMastered(prev, getMartial(prev).moveOnMastered !== true)),
     setProvision: (dishId) => setGame((prev) => setProvisionDish(prev, dishId)),
     setCompanion: (companionId) => setGame((prev) => setHuntCompanion(prev, companionId)),
     challengeGuardian: (zoneId) => {

@@ -744,17 +744,18 @@ export function startHunt(state: GameState, zoneId: string, monsterId: string, n
 }
 
 /**
- * Move on when mastered (MartialState.moveOnMastered, on unless turned off): once the creature an idle hunt is on is
+ * Move on when mastered (MartialState.moveOnMastered, off unless you turn it on): once the creature an idle hunt is on is
  * mastered and gives under half its XP, the hunt moves to the next stronger creature not yet mastered, on the same
  * ground and then the next open ones, that it can hold through a night on your food (idleEndurance "safe"). Guardians
  * and groves are left to you. Unchanged when there is nowhere to go (owner, Dec 2026: “I master every enemy, then
- * move on”, and a night on a mastered creature earned a tenth of its XP).
+ * move on”, and a night on a mastered creature earned a tenth of its XP). Off by default: the owner masters each
+ * creature by hand and wants to choose when to move on.
  */
 export function climbAfterMastery(state: GameState, now = Date.now()): GameState {
   const task = state.activeTask;
   if (task?.kind !== "hunt") return state;
   const m = getMartial(state);
-  if (m.moveOnMastered === false || (m.kills[task.monsterId] ?? 0) < MASTERY_KILLS) return state;
+  if (m.moveOnMastered !== true || (m.kills[task.monsterId] ?? 0) < MASTERY_KILLS) return state;
   const found = findMonster(task.monsterId);
   if (!found || found.grove || found.monster.rank >= 10) return state;
   const p = huntProfile(state);
@@ -858,7 +859,7 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
   const cycleMs = fp.fightMs + respawnFor(monster);
   const isGuardian = !grove && monster.rank >= 10;
   // With Move on when mastered, stop at the kill that masters it so the hunt can move on (climbAfterMastery).
-  const stopAt = !grove && !isGuardian && m0.moveOnMastered !== false && kills0 < MASTERY_KILLS ? MASTERY_KILLS - kills0 : Infinity;
+  const stopAt = !grove && !isGuardian && m0.moveOnMastered === true && kills0 < MASTERY_KILLS ? MASTERY_KILLS - kills0 : Infinity;
 
   let hp = m0.hp > 0 ? Math.min(m0.hp, p.maxHp) : p.maxHp;
   let total = task.progressMs + elapsedMs;

@@ -29,6 +29,8 @@ interface Moment {
   boudoir?: "hotspring" | "redsilk" | "hisrobe";
   /** Or one of her night paintings with you (nights/<id>_<theme>). */
   night?: "curtain" | "dawn" | "moonbath";
+  /** Its own painting (walkintimate/<id>_<slot>, companionWardrobe WALK_INTIMATE_THEMES), before the shared one. */
+  own?: "moonspring" | "waterfall" | "storm" | "ribbon" | "borrowedrobe";
   build: (c: Companion) => { title: string; text: string; choices: SpiritWalkChoice[] };
 }
 
@@ -365,6 +367,7 @@ const INTIMATE: Moment[] = [
   },
   {
     id: "her_moon_spring",
+    own: "moonspring",
     boudoir: "hotspring",
     build: (c) => ({
       title: "Moonlight on the Water",
@@ -391,6 +394,7 @@ const INTIMATE: Moment[] = [
   },
   {
     id: "her_storm_shelter",
+    own: "storm",
     boudoir: "redsilk",
     build: (c) => ({
       title: "Shelter from the Storm",
@@ -456,6 +460,7 @@ const INTIMATE: Moment[] = [
   },
   {
     id: "her_waterfall_pool",
+    own: "waterfall",
     boudoir: "hotspring",
     build: (c) => ({
       title: "Behind the Waterfall",
@@ -469,6 +474,7 @@ const INTIMATE: Moment[] = [
   },
   {
     id: "her_red_ribbon",
+    own: "ribbon",
     boudoir: "redsilk",
     build: (c) => ({
       title: "The Red Ribbon",
@@ -482,6 +488,7 @@ const INTIMATE: Moment[] = [
   },
   {
     id: "her_borrowed_robe",
+    own: "borrowedrobe",
     boudoir: "hisrobe",
     build: (c) => ({
       title: "The Borrowed Robe",
@@ -497,6 +504,7 @@ const INTIMATE: Moment[] = [
 
 /** The art a moment shows for her, if painted (and, for an outfit, one she is seen in). */
 function momentArt(m: Moment, c: Companion): SpiritWalkEncounter["art"] {
+  if (m.own && artFor("walkintimate", `${c.id}_${m.own}`)) return { category: "walkintimate", id: `${c.id}_${m.own}` };
   if (m.boudoir) return artFor("boudoir", `${c.id}_${m.boudoir}`) ? { category: "boudoir", id: `${c.id}_${m.boudoir}` } : undefined;
   if (m.night) return artFor("nights", `${c.id}_${m.night}`) ? { category: "nights", id: `${c.id}_${m.night}` } : undefined;
   if (m.look && artFor("looks", `${c.id}_${m.look}`) && openLooks(c).length > 0) return { category: "looks", id: `${c.id}_${m.look}` };

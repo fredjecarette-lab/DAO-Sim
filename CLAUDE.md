@@ -80,6 +80,10 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   1,000-li gift), `roads/<zone>_1/_2` and `steles/<zone>_0/_1` (16:9): `WALK_BRIEF.md`, from `npx tsx scripts/walk-brief.ts --zip <out>`.
   Each companion's eight walk stories (`src/data/walkTidbits`) take a painting each (`walkstories/<story id>`, 16:9, "mid";
   until painted, the outfit the story names): `WALK_STORIES_BRIEF.md`, from `npx tsx scripts/walk-stories-brief.ts --zip <out>`.
+  The Walk's intimate moments that shared a boudoir portrait get her own (`walkintimate/<id>_<moment>`, 4:5, women; slots
+  `WALK_INTIMATE_THEMES` in companionWardrobe.ts). **All of the Walk in one names-only brief** (Gemini holds the references):
+  `WALK_FULL_BRIEF.md`, from `npx tsx scripts/walk-full-brief.ts`; it tells Gemini to show the lingerie and skin (an earlier
+  batch came back covered up) and gives each woman five different sets.
   Companions in full (names only, Gemini holds their art): court tales (`tale/<id>_court1..3`), a CG for every talk
   (`talks/<id>_t01..t10`, `_life01..10`), outfits (`looks/<id>_<outfit>`, rotated with her everyday poses), boudoir
   portraits (`boudoir/<id>_<theme>`, with her lingerie after her first night) and nights (`nights/<id>_<theme>`, 4:5, fill

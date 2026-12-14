@@ -2,6 +2,7 @@ import { getCompanionPack } from "./companions";
 import { pickFresh } from "../game/freshPick";
 import { GameState, SpiritWalkEncounter } from "../types/game";
 import { REALMS } from "./gameData";
+import { WALK_MOMENT_TUNING, generateWalkMoment } from "./walkMoments";
 
 interface WalkTemplate {
   id: string;
@@ -1080,15 +1081,24 @@ const WALK_TEMPLATES: WalkTemplate[] = [
 ];
 
 export function generateSpiritWalkEncounter(state: GameState): SpiritWalkEncounter {
+  const tag = () => `${Date.now()}_${Math.random().toString(36).slice(2, 5)}`;
+  // Half the encounters are moments with the one walking beside you (data/walkMoments.ts).
+  const mate = state.walkWith ? state.companions.find((c) => c.id === state.walkWith && c.recruited) : undefined;
+  if (mate && Math.random() < WALK_MOMENT_TUNING.withShare) {
+    const moment = generateWalkMoment(state, mate);
+    if (moment) return { ...moment, id: `walk_with_${mate.id}_${tag()}` };
+  }
   const eligible = WALK_TEMPLATES.filter((t) => !t.condition || t.condition(state));
-  const picked =
-    pickFresh(eligible, (t) => `walk:${t.id}`, state.recentEventIds, 10) ??
-    WALK_TEMPLATES.find((t) => t.id === "walk_dao_stele") ??
-    WALK_TEMPLATES[0];
-  const built = picked.build(state);
-  return {
-    ...built,
-    id: `walk_${picked.id}_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
-    templateKey: `walk:${picked.id}`,
-  };
+  // Not a chance meeting with the one already at your side.
+  for (let tries = 0; tries < 4; tries += 1) {
+    const picked =
+      pickFresh(eligible, (t) => `walk:${t.id}`, state.recentEventIds, 10) ??
+      WALK_TEMPLATES.find((t) => t.id === "walk_dao_stele") ??
+      WALK_TEMPLATES[0];
+    const built = picked.build(state);
+    if (mate && built.speakerId === mate.id && tries < 3) continue;
+    return { ...built, id: `walk_${picked.id}_${tag()}`, templateKey: `walk:${picked.id}` };
+  }
+  const stele = WALK_TEMPLATES.find((t) => t.id === "walk_dao_stele") ?? WALK_TEMPLATES[0];
+  return { ...stele.build(state), id: `walk_${stele.id}_${tag()}`, templateKey: `walk:${stele.id}` };
 }

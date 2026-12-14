@@ -153,7 +153,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "**Selling** materials, dishes, pills and talismans to city merchants.",
           "**Domains you won**: Reap Benefit (a tribute every 4 h, sooner with Vassalage) and Hold Court (tribute piles up for 24 h).",
           "Story beats, Fate Encounters (Seek Fate holds three draws, one returning every 4 hours), rumours, court events, hall petitions and gathering spots such as the Spirit-Stone Vein (mining).",
-          "Meditate taps (25% chance of +2) and Spirit Walk strides (35% chance of +3).",
+          "Meditate taps (25% chance of +2), Spirit Walk strides (35% chance of +3) and its encounters, paid in step with your income.",
         ],
       },
       {
@@ -213,6 +213,15 @@ export const HANDBOOK: HandbookChapter[] = [
           "**Seclusion**: ×2 to ×3 Qi for hours (see Spirit roots, spots and seclusion).",
         ],
         tip: "Qi past the realm’s peak is not wasted: it goes into your dantian reserve and pours into the next realm after a breakthrough.",
+      },
+      {
+        heading: "The Spirit Walk",
+        items: [
+          "**Stride** along the ridge (Cultivate › Walk), or turn on **Auto** to keep walking while you watch. Each stride gives a little Qi and sometimes 3 stones.",
+          "Every **six to ten strides** something waits on the road: a stele, a herb patch, a skirmish, a wanderer, a companion met by chance. Your choice decides what you take away.",
+          "What it pays grows with you: Qi and stones in step with your income, skill XP with the skill’s level, herbs and materials with your realm. Bonds stay as written.",
+          "**Walking with**: take one companion along (or walk alone). Half the encounters are then moments with them. A woman you have kissed may walk with you as a lover; after her first night, now and then the road leads somewhere private, with her boudoir portrait. A brother walks as a brother: bouts, wine and old grudges.",
+        ],
       },
     ],
   },

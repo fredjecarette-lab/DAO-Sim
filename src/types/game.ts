@@ -586,6 +586,12 @@ export interface SpiritWalkEncounter {
   speakerId?: string;
   text: string;
   choices: SpiritWalkChoice[];
+  /** A moment with the companion walking beside you (data/walkMoments.ts): her id. */
+  withId?: string;
+  /** Its painting (drop-in art, resolved when shown so a new build's file names still match). Opens full screen. */
+  art?: { category: string; id: string };
+  /** One of her intimate moments (after her first night). */
+  intimate?: boolean;
 }
 
 export type QuestActionType =
@@ -1410,6 +1416,10 @@ export interface GameState {
   gatheringAiProse?: boolean;
   spiritWalkSteps?: number;
   activeWalkEvent?: SpiritWalkEncounter | null;
+  /** Who walks the ridge with you (a companion id; none walks alone). Half the encounters are then with them. */
+  walkWith?: string;
+  /** The stride of the last ridge encounter: the next one comes some strides later. */
+  walkLastEncounterAt?: number;
   /** Running timed actions (one per station). See data/timedActions.ts */
   jobs: import("../data/timedActions").TimedJob[];
   /** Breakthrough failure injury: Qi gain is slowed until this timestamp. */

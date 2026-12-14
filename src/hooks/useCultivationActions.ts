@@ -3,14 +3,16 @@
 import { fightCampaignStage } from "../game/campaignSkirmish";
 import { mandateStones } from "../game/mandateReward";
 import { combatLevel } from "../game/martialEngine";
-import { COSTUMES, REALMS, REALM_TARGETS, TECHNIQUES, calculateEconomyRates, isCostumeEligible, computeRomanceStage, createDailyQuests, defaultState, generateSectPulseEvent } from "../data/gameData";
+import { COSTUMES, CROPS, REALMS, REALM_TARGETS, TECHNIQUES, calculateEconomyRates, isCostumeEligible, computeRomanceStage, createDailyQuests, defaultState, generateSectPulseEvent } from "../data/gameData";
 import { MARKS_TUNING, computeMarks } from "../game/daoMarks";
 import { endingFlag, endingTier } from "../game/consequences";
 import { oathNeeds, oathStep, payOath } from "../game/realmOath";
 import { DAO_SKILLS, MAIDEN_QUESTLINES, daoRankCost, daoSkillReqRealm, getInsightRefineCost } from "../data/skillsAndQuests";
-import { createInitialResources, createInitialScrolls } from "../data/craftingData";
+import { RESOURCES, createInitialResources, createInitialScrolls } from "../data/craftingData";
 import { generateSpiritWalkEncounter } from "../data/spiritWalkData";
 import { remember } from "../game/freshPick";
+import { scaleWalkChoice, walkEncounterDue, walkMessage, walkRewardLine } from "../game/walkRewards";
+import { SKILL_DEFS } from "../data/skills/skillDefs";
 import { SOCIAL_PACING, canAutoWhisper, canRumor, countSocial, dateKey } from "../game/socialClock";
 import { pickEligibleDispatch } from "../data/storyQuests";
 import { CITIES, REALM_OUTPOSTS, getCampaignStages } from "../data/worldData";
@@ -113,9 +115,8 @@ export function useCultivationActions(
       queueRewardBurst("qi", strideQi, 0);
       queueRewardBurst("stones", foundStone, 100);
 
-      // Trigger a ridge encounter roughly every 3–4 strides
-      const shouldEncounter = nextSteps % 3 === 0 || Math.random() < 0.28;
-      const encounter = shouldEncounter ? generateSpiritWalkEncounter(prev) : null;
+      // A ridge encounter about every nine strides (game/walkRewards.ts): rarer, so each is a find.
+      const encounter = walkEncounterDue(prev, nextSteps) ? generateSpiritWalkEncounter(prev) : null;
       if (encounter) {
         sound.message();
       }
@@ -126,6 +127,7 @@ export function useCultivationActions(
         stones: prev.stones + foundStone,
         spiritWalkSteps: nextSteps,
         activeWalkEvent: encounter,
+        walkLastEncounterAt: encounter ? nextSteps : prev.walkLastEncounterAt,
         recentEventIds: encounter?.templateKey ? remember(prev.recentEventIds, encounter.templateKey) : prev.recentEventIds,
         log: encounter
           ? appendLog(prev.log, prev.day, `Spirit Walk (${nextSteps} li): ${encounter.title}.`)
@@ -134,13 +136,26 @@ export function useCultivationActions(
     });
   };
 
+  /** Who walks the ridge with you (none: alone). */
+  const handleSetWalkWith = (companionId: string | null) => {
+    setGame((prev) => ({ ...prev, walkWith: companionId && prev.companions.some((c) => c.id === companionId && c.recruited) ? companionId : undefined }));
+  };
+
   const handleResolveWalkEncounter = (choiceIdx: number) => {
     sound.harvest();
     setGame((prev) => {
       const ev = prev.activeWalkEvent;
       if (!ev) return prev;
-      const ch = ev.choices[choiceIdx];
-      if (!ch) return prev;
+      const written = ev.choices[choiceIdx];
+      if (!written) return prev;
+      // Grown to your realm and income (game/walkRewards.ts); the bonds stay as written.
+      const ch = scaleWalkChoice(prev, written);
+      const bondWith = ch.companionId ? prev.companions.find((c) => c.id === ch.companionId) : undefined;
+      const rewardLine = walkRewardLine(ch, {
+        skill: (id) => SKILL_DEFS[id]?.name ?? id,
+        item: (k) => RESOURCES[k as ResourceKey]?.name ?? CROPS[k as CropKey]?.name ?? k,
+        bond: bondWith?.gender === "male" ? "Brotherhood" : "Affection",
+      });
 
       const r = REALMS[prev.realmIndex] ?? REALMS[0];
       const nextHerbs = { ...prev.herbs };
@@ -198,7 +213,7 @@ export function useCultivationActions(
         storyFlags: nextFlags,
         companions: nextCompanions,
         activeWalkEvent: null,
-        log: appendLog(prev.log, prev.day, `[Spirit Walk] ${ch.msg}`),
+        log: appendLog(prev.log, prev.day, `[Spirit Walk] ${walkMessage(ch.msg)}${rewardLine ? ` (${rewardLine})` : ""}`),
       };
     });
   };
@@ -674,6 +689,7 @@ export function useCultivationActions(
   return {
     handleSpiritWalkStride,
     handleResolveWalkEncounter,
+    handleSetWalkWith,
     handleUpgradeSkill,
     handleRefineInsight,
     handleSelectTechnique,

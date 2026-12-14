@@ -221,7 +221,7 @@ export const DISCOVERIES: Discovery[] = [
     tone: "jade",
     title: "The Spirit Walk",
     quote: "“Walk the mountain roads, and the road answers.”",
-    body: "Stride out with your party: companions, steles, herbs and skirmishes wait along the way.",
+    body: "Stride out alone or with a companion at your side: steles, herbs, skirmishes and quiet moments wait along the way.",
     when: (g) => g.storyChapterIndex >= 1 && (g.spiritWalkSteps ?? 0) === 0,
     cta: { label: "Take a walk", tab: "cultivate", sub: "walk" },
   },

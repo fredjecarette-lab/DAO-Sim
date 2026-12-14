@@ -472,6 +472,7 @@ export default function App() {
   const {
     handleSpiritWalkStride,
     handleResolveWalkEncounter,
+    handleSetWalkWith,
     handleUpgradeSkill,
     handleRefineInsight,
     handleSelectTechnique,
@@ -4349,6 +4350,7 @@ export default function App() {
               if (!inSeclusion(game)) handleSpiritWalkStride();
             }}
             onResolveWalkEncounter={handleResolveWalkEncounter}
+            onSetWalkWith={handleSetWalkWith}
             onOpenCompanionChat={openCompanionChat}
           />
         )}

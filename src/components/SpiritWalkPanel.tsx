@@ -6,6 +6,12 @@ import { Companion, CostumeDef, ProtagonistPoseId, SpiritWalkEncounter } from ".
 import { DaoImg } from "./DaoImg";
 import { ArtSeal, Button, InkIcon, Panel, Seal } from "./ui";
 import { ChoiceList } from "./cultivate/ChoiceList";
+import { ParchmentDialog } from "./cultivate/ParchmentDialog";
+import { ChoicePicker } from "./ui/ChoicePicker";
+import { Portrait } from "./companions/shared";
+import { artFor } from "../data/artRegistry";
+import { personalize } from "../game/playerName";
+import { smallArt } from "../utils/smallArt";
 import { GLIDE_MS, InkLandscape, SCENE_H, pathY } from "./walk/InkLandscape";
 
 const KIND_GLYPH: Record<SpiritWalkEncounter["kind"], string> = {
@@ -28,6 +34,9 @@ interface SpiritWalkPanelProps {
   storyObjectiveLabel?: string;
   onStride: () => void;
   onResolveEncounter: (choiceIdx: number) => void;
+  /** Who walks the ridge with you (a companion id), and choosing them. */
+  walkWith?: string;
+  onSetWalkWith: (companionId: string | null) => void;
 }
 
 export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
@@ -42,6 +51,8 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
   storyObjectiveLabel,
   onStride,
   onResolveEncounter,
+  walkWith,
+  onSetWalkWith,
 }) => {
   const [autoStroll, setAutoStroll] = useState(false);
   // The latest stride, read by the timer: the parent passes a new function on every game tick (each second), and a
@@ -74,6 +85,17 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
     ? allCompanions.find((c) => c.id === activeEncounter.speakerId) ?? null
     : null;
 
+  // The one walking beside you (in place of the party's small dots), and everyone you could take.
+  const mate = walkWith ? allCompanions.find((c) => c.id === walkWith && c.recruited) : undefined;
+  const sect = allCompanions.filter((c) => c.recruited);
+  // A painted moment (one of hers) opens full screen as it comes; closing it leaves it waiting below.
+  const momentArt = activeEncounter?.art ? artFor(activeEncounter.art.category, activeEncounter.art.id, "mid") : undefined;
+  const [momentOpen, setMomentOpen] = useState(false);
+  useEffect(() => {
+    setMomentOpen(Boolean(momentArt));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeEncounter?.id]);
+
   return (
     <div className="space-y-4">
       <Panel padding="none" animate>
@@ -100,8 +122,22 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
                     </div>
                   )}
 
-                  {/* Party companions follow as small ink-ringed dots */}
-                  {partyCompanions.slice(0, 2).map((comp, idx) => {
+                  {/* The one you chose walks a step behind you */}
+                  {mate && (
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute left-0 top-0"
+                      style={{ transform: `translate3d(${heroX - 58}px, ${footAt(heroX - 58) - 42 - strideBob}px, 0) translateX(-50%)`, transition: move }}
+                    >
+                      <DaoImg
+                        src={smallArt(mate.portraitUrl) ?? mate.portraitUrl}
+                        alt=""
+                        className="h-10 w-10 rounded-full object-cover object-top shadow-[0_0_0_1px_#d6bc7c,0_0_0_2.5px_#f8f7f3,0_0_0_3.5px_#15151a,0_3px_8px_rgba(21,21,26,0.4)]"
+                      />
+                    </div>
+                  )}
+                  {/* Otherwise the party follows as small ink-ringed dots */}
+                  {(mate ? [] : partyCompanions).slice(0, 2).map((comp, idx) => {
                     const sx = heroX - 64 - idx * 30;
                     return (
                       <div
@@ -215,13 +251,31 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
             {autoStroll ? "Pause" : "Auto"}
           </Button>
         </div>
+        {sect.length > 0 && (
+          <div className="px-3.5 pb-3.5">
+            <ChoicePicker
+              label="Walking with"
+              value={mate?.id ?? ""}
+              onChange={(v) => onSetWalkWith(v || null)}
+              options={[
+                { value: "", label: "Alone", sub: "Walking with no one", icon: <Seal glyph="獨" size={32} /> },
+                ...sect.map((c) => ({
+                  value: c.id,
+                  label: c.name,
+                  sub: `${c.romanceStage ?? ""}${c.romanceStage ? " · " : ""}${c.gender === "male" ? "Brotherhood" : "Affection"} ${Math.round(c.affection)}`,
+                  icon: <Portrait c={c} round className="h-8 w-8 border border-ink-2/30" />,
+                })),
+              ]}
+            />
+          </div>
+        )}
         <details className="group border-t border-[color:var(--hairline)] px-3.5 text-[12.5px] text-ink-2">
           <summary className="pressable flex min-h-[44px] cursor-pointer list-none items-center justify-between font-semibold text-ink-2 [&::-webkit-details-marker]:hidden">
             About
             <InkIcon name="chevronRight" size={14} className="text-ink-3 transition-transform group-open:rotate-90" />
           </summary>
           <p className="pb-3 leading-relaxed text-ink-3">
-            Qi · wild ore and herbs · steles · travelling companions · Auto strides every couple of seconds
+            Qi each stride · an encounter every nine or so · rewards grow with your realm · take a companion: half the encounters are with them, closer as you grow closer · Auto strides every couple of seconds
           </p>
         </details>
       </Panel>
@@ -244,7 +298,17 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
               <h3 className="font-heading text-[16px] font-bold leading-snug text-ink">{activeEncounter.title}</h3>
             </div>
           </div>
-          <p className="mt-2 text-[13px] leading-relaxed text-ink-2">{activeEncounter.text}</p>
+          {momentArt && (
+            <button
+              type="button"
+              onClick={() => setMomentOpen(true)}
+              aria-label="Look again"
+              className="pressable mt-3 block w-full overflow-hidden rounded-md shadow-[0_0_0_1px_var(--thread)]"
+            >
+              <img src={momentArt} alt="" decoding="async" className="aspect-[4/3] w-full object-cover object-top" />
+            </button>
+          )}
+          <p className="mt-2 text-[13px] leading-relaxed text-ink-2">{personalize(activeEncounter.text)}</p>
           <ChoiceList
             className="mt-3"
             rowAttr="data-walk-choice"
@@ -252,6 +316,43 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
             onChoose={onResolveEncounter}
           />
         </Panel>
+      )}
+
+      {/* A painted moment with her: full screen, like every story moment that shows a painting. */}
+      {activeEncounter && momentArt && (
+        <ParchmentDialog
+          open={momentOpen}
+          onClose={() => setMomentOpen(false)}
+          fullscreen
+          z={56}
+          closeLabel="Close"
+          title={activeEncounter.title}
+          subtitle={activeEncounter.subtitle}
+          leading={
+            encounterSpeaker ? (
+              <span className="h-11 w-11 shrink-0 overflow-hidden rounded-full ring-1 ring-gold/60">
+                <DaoImg src={smallArt(encounterSpeaker.portraitUrl) ?? encounterSpeaker.portraitUrl} alt={encounterSpeaker.name} className="h-full w-full object-cover object-top" />
+              </span>
+            ) : undefined
+          }
+          hero={
+            <div className="relative h-[56dvh] overflow-hidden">
+              <img src={momentArt} alt="" decoding="async" className="absolute inset-0 h-full w-full object-cover object-top" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[var(--paper-2)] to-transparent" />
+            </div>
+          }
+        >
+          <p className="text-[13.5px] leading-relaxed text-ink">{personalize(activeEncounter.text)}</p>
+          <ChoiceList
+            className="mt-3"
+            rowAttr="data-walk-moment-choice"
+            choices={activeEncounter.choices.map((c) => ({ label: c.label, tone: c.tone }))}
+            onChoose={(i) => {
+              setMomentOpen(false);
+              onResolveEncounter(i);
+            }}
+          />
+        </ParchmentDialog>
       )}
     </div>
   );

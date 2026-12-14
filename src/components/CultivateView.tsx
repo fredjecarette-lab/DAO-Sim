@@ -94,6 +94,8 @@ interface CultivateViewProps {
   onResolveChoice: (index: number) => void;
   onSpiritWalkStride: () => void;
   onResolveWalkEncounter: (choiceIdx: number) => void;
+  /** Who walks the ridge with you (null: alone). */
+  onSetWalkWith: (companionId: string | null) => void;
   onOpenCompanionChat: (companionId: string) => void;
   /** Opens the main-story scroll (the story tile on the Abode page). */
   onOpenStory?: () => void;
@@ -174,6 +176,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
   onResolveChoice,
   onSpiritWalkStride,
   onResolveWalkEncounter,
+  onSetWalkWith,
   onOpenCompanionChat,
   onOpenStory,
   onOpenMandates,
@@ -772,6 +775,8 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
             storyObjectiveLabel={currentBeat?.objectiveLabel}
             onStride={onSpiritWalkStride}
             onResolveEncounter={onResolveWalkEncounter}
+            walkWith={gameState.walkWith}
+            onSetWalkWith={onSetWalkWith}
           />
         )}
       </FadeSwitch>

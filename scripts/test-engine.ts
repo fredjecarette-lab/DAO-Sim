@@ -4355,3 +4355,95 @@ test("story: closing a chapter leaves its named heirloom once, worth wearing", (
   const loaded = normalizeState(JSON.parse(JSON.stringify(after)));
   assert.deepEqual(loaded.storyHeirlooms, ["ch1_ashes_of_cloudpeak"]);
 });
+
+// The Walk (Dec 2026): rarer encounters, rewards grown to your realm, moments with the one beside you.
+import { WALK_MOMENTS, generateWalkMoment, walkIntimate } from "../src/data/walkMoments";
+import { WALK_REWARD_TUNING, scaleWalkChoice, walkEncounterDue, walkMessage } from "../src/game/walkRewards";
+import { generateSpiritWalkEncounter } from "../src/data/spiritWalkData";
+import { hasLingeriePose, LINGERIE_MIN_MILESTONES } from "../src/data/companionIllustrations";
+
+test("walk: encounters come after a gap, the first one early", () => {
+  const T = WALK_REWARD_TUNING;
+  assert.equal(walkEncounterDue({ spiritWalkSteps: 0 }, 1, 0), false);
+  assert.equal(walkEncounterDue({ spiritWalkSteps: 2 }, T.firstAt, 0.99), true, "the first comes at once");
+  for (let gap = 1; gap < T.minGap; gap += 1) assert.equal(walkEncounterDue({ spiritWalkSteps: 10, walkLastEncounterAt: 10 }, 10 + gap, 0), false);
+  assert.equal(walkEncounterDue({ spiritWalkSteps: 20, walkLastEncounterAt: 10 }, 10 + T.minGap, 0), true);
+  assert.equal(walkEncounterDue({ spiritWalkSteps: 20, walkLastEncounterAt: 10 }, 10 + T.minGap, 0.99), false);
+  // Rarer than before (every 4th stride): about one in nine on average.
+  let st: { spiritWalkSteps: number; walkLastEncounterAt?: number } = { spiritWalkSteps: 0 };
+  let hits = 0;
+  for (let n = 1; n <= 9000; n += 1) {
+    if (walkEncounterDue(st, n)) { hits += 1; st = { spiritWalkSteps: n, walkLastEncounterAt: n }; } else st = { ...st, spiritWalkSteps: n };
+  }
+  assert.ok(hits > 700 && hits < 1300, `about 1000 encounters in 9000 strides, got ${hits}`);
+});
+
+test("walk: rewards grow with the realm, never below what is written", () => {
+  const written = { label: "x", tone: "neutral" as const, msg: "x", qi: 25, stones: 30, skillXp: { skill: "might" as const, amount: 30 }, herbs: { grass: 2 }, affection: 5 };
+  const early = fresh();
+  const late = { ...fresh(), realmIndex: 6, qi: 1e9 };
+  const a = scaleWalkChoice(early, written);
+  const b = scaleWalkChoice(late, written);
+  for (const ch of [a, b]) {
+    assert.ok((ch.qi ?? 0) >= 25 && (ch.stones ?? 0) >= 30 && (ch.skillXp?.amount ?? 0) >= 30);
+    assert.equal(ch.affection, 5, "bonds stay as written");
+  }
+  assert.ok((b.qi ?? 0) > (a.qi ?? 0), `Qi grows: ${a.qi} → ${b.qi}`);
+  assert.ok(((b.herbs as Record<string, number>).grass ?? 0) > 2, "herbs grow with the realm");
+});
+
+test("walk: the old reward note leaves the message", () => {
+  assert.equal(walkMessage("She smiles. (+5 Affection, +20 Stones)"), "She smiles.");
+  assert.equal(walkMessage("You rest by the stream (+15 Qi)"), "You rest by the stream.");
+  assert.equal(walkMessage("Nothing to strip here."), "Nothing to strip here.");
+});
+
+test("walk: every moment is well formed", () => {
+  for (const [tier, list] of Object.entries(WALK_MOMENTS)) {
+    assert.ok(list.length >= 4, `${tier} has moments`);
+    const ids = new Set<string>();
+    for (const m of list) {
+      assert.ok(!ids.has(m.id), `unique ${m.id}`);
+      ids.add(m.id);
+      const c = fresh().companions.find((x) => x.gender === (tier === "himEveryday" ? "male" : "female"))!;
+      const b = m.build(c);
+      assert.ok(b.title && b.text && b.choices.length >= 2, `${m.id} builds`);
+      for (const ch of b.choices) assert.ok(ch.label && ch.tone && ch.msg, `${m.id} choice`);
+    }
+  }
+});
+
+test("walk: moments follow how far she has come", () => {
+  const s = fresh();
+  const man = { ...s.companions.find((c) => c.gender === "male")!, recruited: true, kissCount: 9 };
+  for (let i = 0; i < 40; i += 1) {
+    const m = generateWalkMoment(s, man, i / 40);
+    assert.ok(m && !m.intimate && WALK_MOMENTS.himEveryday.some((x) => `walkwith:${x.id}` === m.templateKey));
+  }
+  const base = s.companions.find((c) => c.gender === "female" && hasLingeriePose(c))!;
+  const stranger = { ...base, recruited: true, kissCount: 0, formalRank: undefined, completedMilestones: [] };
+  for (let i = 0; i < 40; i += 1) {
+    const k = generateWalkMoment(s, stranger, i / 40)?.templateKey;
+    assert.ok(WALK_MOMENTS.herEveryday.some((x) => `walkwith:${x.id}` === k), `${stranger.id} at ${i}: ${k}`);
+  }
+  const kissed = { ...stranger, kissCount: 1 };
+  const rk = generateWalkMoment(s, kissed, 0.01)?.templateKey;
+  assert.ok(WALK_MOMENTS.romance.some((x) => `walkwith:${x.id}` === rk), `a kissed woman can walk in romance (${rk})`);
+  const lover = { ...kissed, completedMilestones: Array.from({ length: LINGERIE_MIN_MILESTONES }, (_, i) => `m${i}`) };
+  assert.ok(walkIntimate(lover));
+  const night = generateWalkMoment(s, lover, 0.01)!;
+  assert.ok(night.intimate && night.withId === lover.id);
+  if (night.art) assert.equal(night.art.category, "boudoir");
+  assert.ok(!generateWalkMoment(s, lover, 0.99)?.intimate, "not every time");
+});
+
+test("walk: no chance meeting with the one beside you; walkWith survives a reload", () => {
+  const s = fresh();
+  const mate = s.companions.find((c) => c.gender === "female")!;
+  const st = { ...s, walkWith: mate.id, companions: s.companions.map((c) => ({ ...c, recruited: true })) };
+  for (let i = 0; i < 200; i += 1) {
+    const e = generateSpiritWalkEncounter(st);
+    if (!e.withId) assert.notEqual(e.speakerId, mate.id);
+  }
+  assert.equal(normalizeState(JSON.parse(JSON.stringify(st))).walkWith, mate.id);
+});

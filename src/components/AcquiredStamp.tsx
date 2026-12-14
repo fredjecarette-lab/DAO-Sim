@@ -144,7 +144,7 @@ const LearnedScroll: React.FC<{ l: Learned; onDone: () => void }> = ({ l, onDone
         />
       ))}
       <div className="acq-scroll absolute left-1/2 top-[26%] flex -translate-x-1/2 items-stretch" style={{ ["--scroll-w" as string]: `${w}px` }}>
-        <span className="acq-roller w-3 rounded-full bg-gradient-to-b from-[#6b3a1c] via-[#3b2010] to-[#6b3a1c] shadow-[0_0_0_1px_rgba(232,185,84,0.7)]" />
+        <span className="acq-ride-l relative z-[1] flex"><span className="acq-roller w-3 rounded-full bg-gradient-to-b from-[#6b3a1c] via-[#3b2010] to-[#6b3a1c] shadow-[0_0_0_1px_rgba(232,185,84,0.7)]" /></span>
         <div className="acq-paper relative overflow-hidden shadow-[0_14px_36px_-10px_rgba(0,0,0,0.75)]"
           // Parchment in both themes (inline, so the dark theme generator leaves it alone).
           style={{ background: "linear-gradient(180deg, #f6eedb, #efe3c8)" }}>
@@ -164,7 +164,7 @@ const LearnedScroll: React.FC<{ l: Learned; onDone: () => void }> = ({ l, onDone
             </span>
           </div>
         </div>
-        <span className="acq-roller w-3 rounded-full bg-gradient-to-b from-[#6b3a1c] via-[#3b2010] to-[#6b3a1c] shadow-[0_0_0_1px_rgba(232,185,84,0.7)]" />
+        <span className="acq-ride-r relative z-[1] flex"><span className="acq-roller w-3 rounded-full bg-gradient-to-b from-[#6b3a1c] via-[#3b2010] to-[#6b3a1c] shadow-[0_0_0_1px_rgba(232,185,84,0.7)]" /></span>
       </div>
     </div>
   );

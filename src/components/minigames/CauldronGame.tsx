@@ -308,7 +308,7 @@ export const CauldronGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
               </span>
             </div>
             <div className="mg-meter">
-              <div className="mg-meter-fill" data-tone="fire" style={{ width: `${timePct}%` }} />
+              <div className="mg-meter-fill" data-tone="fire" style={{ width: "100%", transform: `scaleX(${Math.max(0, Math.min(1, timePct / 100))})` }} />
             </div>
           </div>
 

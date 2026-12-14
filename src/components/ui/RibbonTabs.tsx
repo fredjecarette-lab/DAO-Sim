@@ -202,8 +202,9 @@ export function RibbonTabs<T extends string>({
       {bar && (
         <span
           aria-hidden="true"
-          className="ribbon-bar pointer-events-none absolute bottom-0 left-0 h-[3px] rounded-full bg-vermilion"
-          style={{ width: bar.w, transform: `translateX(${bar.x}px)` }}
+          className="ribbon-bar pointer-events-none absolute bottom-0 left-0 h-[3px] w-[100px] origin-left rounded-full bg-vermilion"
+          // Moved and sized by transform alone (a width transition re-laid the row on every tap).
+          style={{ transform: `translateX(${bar.x}px) scaleX(${bar.w / 100})` }}
         />
       )}
     </div>

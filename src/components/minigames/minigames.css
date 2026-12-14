@@ -10,7 +10,7 @@
  *   .mg-tile     a tile in a grid (garden, forage, mine, craft): data-state="good" | "bad" | "lit"
  *   .mg-hold     the big round hold / tap button: data-active while held
  *   .mg-pill     a secondary button (round pill)
- *   .mg-meter    a bar: <div class="mg-meter"><div class="mg-meter-fill" style="width:…"/></div>
+ *   .mg-meter    a bar: <div class="mg-meter"><div class="mg-meter-fill" style="width:100%; transform:scaleX(…)"/></div>
  *   .mg-caption  the quiet status line under a stage
  */
 
@@ -187,7 +187,8 @@
   inset: 0 auto 0 0;
   border-radius: inherit;
   background: linear-gradient(90deg, #b88a35, #ecc66e);
-  transition: width 200ms linear;
+  transform-origin: left center;
+  transition: transform 200ms linear;
 }
 .mg-meter-fill[data-tone="jade"] { background: linear-gradient(90deg, #2f7d61, #6fc4a0); }
 .mg-meter-fill[data-tone="fire"] { background: linear-gradient(90deg, #a8322a, #e8894a); }

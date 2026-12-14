@@ -3,6 +3,7 @@ import { formatNum } from "../utils/formatNum";
 import { itemSellPrice } from "../game/skillsEngine";
 import type { OfferKind } from "../game/skillsEngine";
 import React, { useEffect, useRef, useState } from "react";
+import { scrollPageTop, settle } from "../utils/pageScroll";
 import {
   CityDef,
   CropKey,
@@ -155,6 +156,11 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
   useEffect(() => {
     setInside(false);
   }, [here]);
+
+  // Entering a city or a realm's court opens at its top (it kept the map's scroll and landed at the bottom: owner, Dec 2026).
+  useEffect(() => {
+    if (showInterior) return settle(() => scrollPageTop());
+  }, [showInterior, here]);
 
   // A companion's Next up asked for her court.
   useEffect(() => {

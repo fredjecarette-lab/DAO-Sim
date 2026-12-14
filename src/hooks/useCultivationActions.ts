@@ -133,10 +133,11 @@ export function useCultivationActions(
         walkLastEncounterAt: encounter ? nextSteps : prev.walkLastEncounterAt,
         recentEventIds: encounter?.templateKey ? remember(prev.recentEventIds, encounter.templateKey) : prev.recentEventIds,
         // Stories told and paintings shown, so the untold and unshown come first (data/walkMoments.ts).
-        walkSeen:
-          encounter?.templateKey && isWalkSeenKey(encounter.templateKey) && !prev.walkSeen?.includes(encounter.templateKey)
-            ? [...(prev.walkSeen ?? []), encounter.templateKey].slice(-2000)
-            : prev.walkSeen,
+        // Kept in the order last shown, so what was shown longest ago comes back first.
+        walkSeen: (() => {
+          const k = encounter?.seenKey ?? encounter?.templateKey;
+          return k && isWalkSeenKey(k) ? [...(prev.walkSeen ?? []).filter((x) => x !== k), k].slice(-2000) : prev.walkSeen;
+        })(),
         log: encounter
           ? appendLog(prev.log, prev.day, `Spirit Walk (${nextSteps} li): ${encounter.title}.`)
           : prev.log,

@@ -592,6 +592,8 @@ export interface SpiritWalkEncounter {
   art?: { category: string; id: string; wide?: boolean };
   /** One of her intimate moments (after her first night). */
   intimate?: boolean;
+  /** What the Walk notes as seen for this moment (GameState.walkSeen), when not its templateKey. */
+  seenKey?: string;
   /** A moment with the one walking beside you, and what kind (written into their book when you choose). */
   moment?: "story" | "memory" | "everyday" | "romance" | "intimate";
 }

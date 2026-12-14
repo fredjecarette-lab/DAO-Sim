@@ -112,6 +112,14 @@ const parts: Part[] = [];
   parts.push({ dir: "10_books", title: "Paintings for the books", brief: "BOOKS_BRIEF.md", n: count(log), note: "full-screen plates found only in the companions' books and the Chronicle, and the themed books' painted pages" });
 }
 
+// 11. The Sworn paintings (references: each sovereign's figure, court garb, last court painting and realm).
+{
+  const zip = path.join(stage, "sworn.zip");
+  const log = tsx("sworn-brief.ts", "--zip", zip);
+  unzipTo(zip, path.join(stage, "11_sworn"));
+  parts.push({ dir: "11_sworn", title: "Sworn paintings", brief: "SWORN_BRIEF.md", n: count(log), note: "each realm sovereign at her oath, behind the Sworn ceremony" });
+}
+
 const total = parts.reduce((s, p) => s + p.n, 0);
 const readme = [
   `# Sovereign of the Fated Dao: the full art brief (${total} pictures)`,
@@ -144,6 +152,7 @@ const readme = [
   "cubs/<zone id>.webp",
   "dao/<id>.webp, pastimes/<id>.webp, tribulations/<id>.webp, trails/<id>.webp, encounters/<id>.webp",
   "books/<id>.webp, bookpages/<id>.webp",
+  "sworn/<companion id>.webp",
   "```",
   "Names must match the ids exactly (the game finds each picture by its file name). WebP or PNG, full quality; cut-outs",
   "with a transparent background where the brief says so.",

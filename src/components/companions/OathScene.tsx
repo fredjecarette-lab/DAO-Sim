@@ -29,6 +29,8 @@ export interface OathSceneData {
     title: string;
     line: string;
     realmName: string;
+    /** Her Sworn painting (sworn/<id>, 9:16 full screen), when painted. */
+    art?: string;
     /** Her realm's painting (the ceremony's backdrop when the stage has none). */
     realmArt?: string;
     keepsake?: SceneKeepsake | null;
@@ -91,7 +93,7 @@ export const OathScene: React.FC<{ scene: OathSceneData; onClose: () => void }> 
 const SwornCeremony: React.FC<{ scene: OathSceneData; onClose: () => void }> = ({ scene, onClose }) => {
   const s = scene.sworn!;
   const c = scene.companion;
-  const art = scene.art ?? s.realmArt ?? c.portraitUrl;
+  const art = s.art ?? scene.art ?? s.realmArt ?? c.portraitUrl;
   // Her keepsake gets its grade's moment once the seal has landed.
   useEffect(() => {
     const k = s.keepsake;

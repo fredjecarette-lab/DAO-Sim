@@ -105,6 +105,8 @@ export function buildCatalogue(): Record<string, string[]> {
     invaders: REALM_TARGETS.map((r) => r.id),
     // The little beast a guardian leaves behind (Character › Pets, Collection Log), cut out like a creature.
     cubs: GUARDIAN_CUBS.map((c) => c.zoneId),
+    // A realm sovereign sworn to you (OathScene's Sworn ceremony; SWORN_BRIEF.md): 9:16, full screen.
+    sworn: MAIDEN_QUESTLINES.map((q) => q.companionId),
     // Icons that stood as seals (scripts/icons-brief.ts; cut-out squares through ArtSeal): the Dao Tree's branches,
     // nodes and keystones; pastimes with a companion; tribulations; treasure-trail slips; Spirit Walk encounters.
     dao: [...BRANCHES.map((b) => `branch_${b.key}`), ...DAO_SKILLS.map((d) => d.id), ...DAO_KEYSTONES.map((k) => k.id)],

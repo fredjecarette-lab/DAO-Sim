@@ -57,7 +57,8 @@ them: close and far, dawn and night, rain and sun.
   when it exists, else that kind of clothes in their colours).
 - The Sovereign (the player, \`references/hero.webp\`) may appear when the text has them act (a hand held out, a
   shoulder to lean on), seen from behind or at the edge of the frame; the companion leads.
-- Tasteful and warm. No text, no frame, no seals or signatures.
+- Tasteful and warm. **No text of any kind:** no captions, subtitles, speech bubbles, quoted lines or inset boxes (the
+  game shows the story's words). No frame, no white border, no seals or signatures.
 
 ## The canvas
 **1600 × 900 px** (16:9), landscape. Keep faces and the key object in the middle 80% (narrow phones crop the sides).

@@ -589,9 +589,11 @@ export interface SpiritWalkEncounter {
   /** A moment with the companion walking beside you (data/walkMoments.ts): her id. */
   withId?: string;
   /** Its painting (drop-in art, resolved when shown so a new build's file names still match). Opens full screen. */
-  art?: { category: string; id: string };
+  art?: { category: string; id: string; wide?: boolean };
   /** One of her intimate moments (after her first night). */
   intimate?: boolean;
+  /** A moment with the one walking beside you, and what kind (written into their book when you choose). */
+  moment?: "story" | "memory" | "everyday" | "romance" | "intimate";
 }
 
 export type QuestActionType =
@@ -1420,6 +1422,8 @@ export interface GameState {
   walkWith?: string;
   /** The stride of the last ridge encounter: the next one comes some strides later. */
   walkLastEncounterAt?: number;
+  /** Walk moments seen (stories told, paintings shown), so the untold and unshown come first. */
+  walkSeen?: string[];
   /** Running timed actions (one per station). See data/timedActions.ts */
   jobs: import("../data/timedActions").TimedJob[];
   /** Breakthrough failure injury: Qi gain is slowed until this timestamp. */

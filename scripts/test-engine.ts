@@ -4357,7 +4357,8 @@ test("story: closing a chapter leaves its named heirloom once, worth wearing", (
 });
 
 // The Walk (Dec 2026): rarer encounters, rewards grown to your realm, moments with the one beside you.
-import { WALK_MOMENTS, generateWalkMoment, walkIntimate } from "../src/data/walkMoments";
+import { WALK_MEMORY_FRAMES, WALK_MOMENTS, generateWalkMoment, isWalkSeenKey, walkIntimate, walkMemories, walkTidbitsFor } from "../src/data/walkMoments";
+import { WALK_TIDBITS } from "../src/data/walkTidbits";
 import { WALK_REWARD_TUNING, scaleWalkChoice, walkEncounterDue, walkMessage } from "../src/game/walkRewards";
 import { generateSpiritWalkEncounter } from "../src/data/spiritWalkData";
 import { hasLingeriePose, LINGERIE_MIN_MILESTONES } from "../src/data/companionIllustrations";
@@ -4417,24 +4418,24 @@ test("walk: moments follow how far she has come", () => {
   const s = fresh();
   const man = { ...s.companions.find((c) => c.gender === "male")!, recruited: true, kissCount: 9 };
   for (let i = 0; i < 40; i += 1) {
-    const m = generateWalkMoment(s, man, i / 40);
+    const m = generateWalkMoment(s, man, i / 40, 0.5);
     assert.ok(m && !m.intimate && WALK_MOMENTS.himEveryday.some((x) => `walkwith:${x.id}` === m.templateKey));
   }
   const base = s.companions.find((c) => c.gender === "female" && hasLingeriePose(c))!;
   const stranger = { ...base, recruited: true, kissCount: 0, formalRank: undefined, completedMilestones: [] };
   for (let i = 0; i < 40; i += 1) {
-    const k = generateWalkMoment(s, stranger, i / 40)?.templateKey;
+    const k = generateWalkMoment(s, stranger, i / 40, 0.5)?.templateKey;
     assert.ok(WALK_MOMENTS.herEveryday.some((x) => `walkwith:${x.id}` === k), `${stranger.id} at ${i}: ${k}`);
   }
   const kissed = { ...stranger, kissCount: 1 };
-  const rk = generateWalkMoment(s, kissed, 0.01)?.templateKey;
+  const rk = generateWalkMoment(s, kissed, 0.01, 0.5)?.templateKey;
   assert.ok(WALK_MOMENTS.romance.some((x) => `walkwith:${x.id}` === rk), `a kissed woman can walk in romance (${rk})`);
   const lover = { ...kissed, completedMilestones: Array.from({ length: LINGERIE_MIN_MILESTONES }, (_, i) => `m${i}`) };
   assert.ok(walkIntimate(lover));
-  const night = generateWalkMoment(s, lover, 0.01)!;
+  const night = generateWalkMoment(s, lover, 0.01, 0.5)!;
   assert.ok(night.intimate && night.withId === lover.id);
-  if (night.art) assert.equal(night.art.category, "boudoir");
-  assert.ok(!generateWalkMoment(s, lover, 0.99)?.intimate, "not every time");
+  if (night.art) assert.ok(["boudoir", "nights"].includes(night.art.category));
+  assert.ok(!generateWalkMoment(s, lover, 0.99, 0.5)?.intimate, "not every time");
 });
 
 test("walk: no chance meeting with the one beside you; walkWith survives a reload", () => {
@@ -4446,4 +4447,52 @@ test("walk: no chance meeting with the one beside you; walkWith survives a reloa
     if (!e.withId) assert.notEqual(e.speakerId, mate.id);
   }
   assert.equal(normalizeState(JSON.parse(JSON.stringify(st))).walkWith, mate.id);
+});
+
+test("walk: every companion has four stories of their own, well formed", () => {
+  const s = fresh();
+  const ids = new Set<string>();
+  for (const c of s.companions) {
+    const list = WALK_TIDBITS[c.id] ?? [];
+    assert.equal(list.length, 4, `${c.id} has four stories`);
+    assert.deepEqual(list.map((t) => t.minAffection).sort((x, y) => x - y), [0, 0, 35, 60], `${c.id} opens 0, 0, 35, 60`);
+    for (const t of list) {
+      assert.ok(t.id.startsWith(`${c.id}_`) && !ids.has(t.id), `unique id ${t.id}`);
+      ids.add(t.id);
+      assert.ok(t.title && t.text.length > 120, `${t.id} has a story`);
+      assert.ok(!t.look || ["festival", "winter", "summer", "travel", "battle"].includes(t.look), `${t.id} look`);
+      assert.deepEqual(t.choices.map((ch) => ch.tone).sort(), ["demon", "neutral", "right"], `${t.id} one choice per tone`);
+      for (const ch of t.choices) assert.ok(ch.label && ch.msg && !/\(\+\d/.test(ch.msg), `${t.id} choice`);
+    }
+  }
+});
+
+test("walk: untold stories come first, then now and then again", () => {
+  const s = fresh();
+  const c = { ...s.companions.find((x) => x.gender === "male")!, recruited: true, affection: 80 };
+  const all = walkTidbitsFor(c);
+  assert.equal(all.length, 4);
+  assert.equal(walkTidbitsFor({ ...c, affection: 10 }).length, 2, "two at first meeting");
+  const m = generateWalkMoment(s, c, 0.9, 0.01)!;
+  assert.ok(m.templateKey?.startsWith("walktid:") && isWalkSeenKey(m.templateKey!) && m.choices.every((ch) => ch.companionId === c.id));
+  const told = { ...s, walkSeen: all.map((t) => `walktid:${t.id}`) };
+  assert.ok(!generateWalkMoment(told, c, 0.9, 0.2)!.templateKey!.startsWith("walktid:"), "all told: not at 0.2");
+  assert.ok(generateWalkMoment(told, c, 0.9, 0.01)!.templateKey!.startsWith("walktid:"), "but retold now and then");
+  assert.deepEqual(walkMemories(s, c), [], "nothing lived yet, nothing to remember");
+  for (const f of WALK_MEMORY_FRAMES) for (const who of [c, { ...c, gender: "female" as const }]) {
+    const w = who.gender === "female" ? { she: "she", She: "She", her: "her", hers: "her", him: "her" } : { she: "he", She: "He", her: "his", hers: "his", him: "him" };
+    assert.ok(f.text(who, w, "‘The Broken Sword’").includes("The Broken Sword"));
+  }
+});
+
+test("walk: a moment on the ridge is written into their book", async () => {
+  const { journal } = await import("../src/game/bookJournal");
+  const { buildCompanionBook } = await import("../src/game/companionBook");
+  const s = fresh();
+  const c = { ...s.companions[0], recruited: true };
+  const st = journal({ ...s, companions: s.companions.map((x) => (x.id === c.id ? c : x)) }, c.id, {
+    k: "walk", kind: "story", title: "The Yellow Dog Test", scene: "A dog follows you.", you: "Feed the dog", outcome: "It followed you home.", at: Date.now(),
+  });
+  const book = JSON.stringify(buildCompanionBook(st, c));
+  assert.ok(book.includes("The Yellow Dog Test") && book.includes("Feed the dog") && book.includes("It followed you home."), "the walk chapter is in the book");
 });

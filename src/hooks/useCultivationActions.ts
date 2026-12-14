@@ -10,8 +10,11 @@ import { oathNeeds, oathStep, payOath } from "../game/realmOath";
 import { DAO_SKILLS, MAIDEN_QUESTLINES, daoRankCost, daoSkillReqRealm, getInsightRefineCost } from "../data/skillsAndQuests";
 import { RESOURCES, createInitialResources, createInitialScrolls } from "../data/craftingData";
 import { generateSpiritWalkEncounter } from "../data/spiritWalkData";
+import { isWalkSeenKey } from "../data/walkMoments";
+import { journal } from "../game/bookJournal";
 import { remember } from "../game/freshPick";
 import { scaleWalkChoice, walkEncounterDue, walkMessage, walkRewardLine } from "../game/walkRewards";
+import { personalize } from "../game/playerName";
 import { SKILL_DEFS } from "../data/skills/skillDefs";
 import { SOCIAL_PACING, canAutoWhisper, canRumor, countSocial, dateKey } from "../game/socialClock";
 import { pickEligibleDispatch } from "../data/storyQuests";
@@ -129,6 +132,11 @@ export function useCultivationActions(
         activeWalkEvent: encounter,
         walkLastEncounterAt: encounter ? nextSteps : prev.walkLastEncounterAt,
         recentEventIds: encounter?.templateKey ? remember(prev.recentEventIds, encounter.templateKey) : prev.recentEventIds,
+        // Stories told and paintings shown, so the untold and unshown come first (data/walkMoments.ts).
+        walkSeen:
+          encounter?.templateKey && isWalkSeenKey(encounter.templateKey) && !prev.walkSeen?.includes(encounter.templateKey)
+            ? [...(prev.walkSeen ?? []), encounter.templateKey].slice(-2000)
+            : prev.walkSeen,
         log: encounter
           ? appendLog(prev.log, prev.day, `Spirit Walk (${nextSteps} li): ${encounter.title}.`)
           : prev.log,
@@ -201,7 +209,7 @@ export function useCultivationActions(
       queueRewardBurst("qi", ch.qi ?? 0, 90);
       queueRewardBurst("herbs", herbSum, 170);
 
-      return {
+      const next: GameState = {
         ...prev,
         ...qiGainFields(prev, (ch.qi ?? 0)),
         stones: prev.stones + (ch.stones ?? 0),
@@ -213,8 +221,12 @@ export function useCultivationActions(
         storyFlags: nextFlags,
         companions: nextCompanions,
         activeWalkEvent: null,
-        log: appendLog(prev.log, prev.day, `[Spirit Walk] ${walkMessage(ch.msg)}${rewardLine ? ` (${rewardLine})` : ""}`),
+        log: appendLog(prev.log, prev.day, `[Spirit Walk] ${walkMessage(personalize(ch.msg))}${rewardLine ? ` (${rewardLine})` : ""}`),
       };
+      // A moment with the one beside you goes into their book (game/bookJournal.ts), as it was shown.
+      return ev.withId && ev.moment
+        ? journal(next, ev.withId, { k: "walk", kind: ev.moment, title: ev.title, scene: ev.text, you: written.label, outcome: walkMessage(written.msg), art: ev.art, at: Date.now() })
+        : next;
     });
   };
 

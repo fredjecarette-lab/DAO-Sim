@@ -90,6 +90,7 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
   const sect = allCompanions.filter((c) => c.recruited);
   // A painted moment (one of hers) opens full screen as it comes; closing it leaves it waiting below.
   const momentArt = activeEncounter?.art ? artFor(activeEncounter.art.category, activeEncounter.art.id, "mid") : undefined;
+  const momentWide = Boolean(activeEncounter?.art?.wide);
   const [momentOpen, setMomentOpen] = useState(false);
   useEffect(() => {
     setMomentOpen(Boolean(momentArt));
@@ -305,14 +306,14 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
               aria-label="Look again"
               className="pressable mt-3 block w-full overflow-hidden rounded-md shadow-[0_0_0_1px_var(--thread)]"
             >
-              <img src={momentArt} alt="" decoding="async" className="aspect-[4/3] w-full object-cover object-top" />
+              <img src={momentArt} alt="" decoding="async" className={`${momentWide ? "aspect-video" : "aspect-[4/3]"} w-full object-cover object-top`} />
             </button>
           )}
           <p className="mt-2 text-[13px] leading-relaxed text-ink-2">{personalize(activeEncounter.text)}</p>
           <ChoiceList
             className="mt-3"
             rowAttr="data-walk-choice"
-            choices={activeEncounter.choices.map((c) => ({ label: c.label, tone: c.tone }))}
+            choices={activeEncounter.choices.map((c) => ({ label: personalize(c.label), tone: c.tone }))}
             onChoose={onResolveEncounter}
           />
         </Panel>
@@ -336,7 +337,7 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
             ) : undefined
           }
           hero={
-            <div className="relative h-[56dvh] overflow-hidden">
+            <div className={`relative overflow-hidden ${momentWide ? "aspect-video" : "h-[56dvh]"}`}>
               <img src={momentArt} alt="" decoding="async" className="absolute inset-0 h-full w-full object-cover object-top" />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[var(--paper-2)] to-transparent" />
             </div>
@@ -346,7 +347,7 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
           <ChoiceList
             className="mt-3"
             rowAttr="data-walk-moment-choice"
-            choices={activeEncounter.choices.map((c) => ({ label: c.label, tone: c.tone }))}
+            choices={activeEncounter.choices.map((c) => ({ label: personalize(c.label), tone: c.tone }))}
             onChoose={(i) => {
               setMomentOpen(false);
               onResolveEncounter(i);

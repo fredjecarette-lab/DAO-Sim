@@ -271,7 +271,7 @@ export const HuntingGrounds: React.FC<{
 
             {/* Move on when mastered (martialEngine.climbAfterMastery), and what your mastered creatures give. */}
             <div className="mt-3 rounded-md border border-ink/10 bg-paper-2/70 p-2.5">
-              <Toggle on={m.moveOnMastered !== false} onChange={() => actions.toggleMoveOnMastered()} label="Move on when mastered" className="w-full" />
+              <Toggle on={m.moveOnMastered === true} onChange={() => actions.toggleMoveOnMastered()} label="Move on when mastered" className="w-full" />
               <div className="mt-1 text-[11.5px] text-ink-3">
                 {masteredCount(game)} mastered · +{Math.round(masteryXpBonus(game) * 100)}% hunting XP
               </div>

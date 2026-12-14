@@ -103,7 +103,7 @@ export interface MartialState {
   eatAt: number;
   autoEat: boolean;
   /** An idle hunt moves on to the next stronger creature once the one it is on is mastered and outgrown
-   *  (martialEngine.climbAfterMastery). Optional: on unless turned off. */
+   *  (martialEngine.climbAfterMastery). Optional: off unless turned on. */
   moveOnMastered?: boolean;
   /** Kills per monster id (bestiary). */
   kills: Record<string, number>;

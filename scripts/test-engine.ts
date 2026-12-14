@@ -683,21 +683,21 @@ test("skilling outfits turn up while you work and add experience", () => {
   assert.ok(saved.lanterns?.insight === 2 && saved.gazetteers?.bamboo_hollows === 1 && saved.petitionsDone?.[0] === "x", "lanterns, gazetteers or petitions lost on load");
 });
 
-test("mastery: a lasting XP bonus, and an idle hunt moves on once its creature is mastered and outgrown", () => {
+test("mastery: a lasting XP bonus, and (when chosen) an idle hunt moves on once its creature is mastered and outgrown", () => {
   const z0 = ZONES[0];
   const [kit, viper] = z0.monsters;
   const g = hunter(2) as GameState;
   g.martial = { ...g.martial!, kills: { [kit.id]: MASTERY_KILLS - 1 } };
   assert.equal(masteryXpBonus(g), 0);
-  const hunting = startHunt(g, z0.id, kit.id)!;
+  const hunting = startHunt(setMoveOnMastered(g, true), z0.id, kit.id)!;
   assert.ok(hunting, "could not start the hunt");
   const after = stepLifeSkills(hunting, 10 * 60_000);
   assert.ok((after.martial!.kills[kit.id] ?? 0) >= MASTERY_KILLS, "the first creature was not mastered");
   assert.equal(after.activeTask?.kind === "hunt" && after.activeTask.monsterId, viper.id, "the hunt did not move on");
   assert.ok((after.martial!.kills[viper.id] ?? 0) > 0, "the rest of the time was not spent on the next creature");
   assert.ok(Math.abs(masteryXpBonus(after) - 0.01) < 1e-9, "one mastered creature should add 1% hunting XP");
-  // Turned off, it stays on the mastered creature.
-  const stay = stepLifeSkills(setMoveOnMastered(hunting, false), 10 * 60_000);
+  // Off (the default), it stays on the mastered creature.
+  const stay = stepLifeSkills(startHunt(g, z0.id, kit.id)!, 10 * 60_000);
   assert.equal(stay.activeTask?.kind === "hunt" && stay.activeTask.monsterId, kit.id, "it moved on while turned off");
   // The bonus is capped.
   const many = { ...g, martial: { ...g.martial!, kills: Object.fromEntries(ZONES.flatMap((z) => z.monsters.map((m) => [m.id, MASTERY_KILLS]))) } } as GameState;

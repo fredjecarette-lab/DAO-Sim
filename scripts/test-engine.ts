@@ -4515,3 +4515,113 @@ test("walk: her private pictures take turns, none repeats before the rest have s
   const again = generateWalkMoment(st, lover, 0.01, 0.5)!;
   assert.equal(again.seenKey ?? again.templateKey, shown[0], "then the one shown longest ago");
 });
+
+// Walk III (Dec 2026): roads to the regions, finds on the way, li together, walking while away.
+import { WALK_ROUTES, routeFor } from "../src/data/walkRoutes";
+import { WALK_TOGETHER } from "../src/data/walkTogether";
+import { WALK_JOURNEY_TUNING, applyWalkOutcome, journeyLength, startJourney, stepWalkTask, walkStride } from "../src/game/walkEngine";
+import { bountyProgress } from "../src/game/bounties";
+
+/** Strides until the road is walked, taking each encounter's first choice as it comes. */
+function walkOn(start: GameState, strides: number, onEncounter?: (e: NonNullable<GameState["activeWalkEvent"]>) => void): GameState {
+  let st = start;
+  for (let i = 0; i < strides; i += 1) {
+    while (st.activeWalkEvent) {
+      const ev = st.activeWalkEvent;
+      onEncounter?.(ev);
+      st = applyWalkOutcome(st, ev, ev.choices[0]);
+    }
+    st = walkStride(st, { tapQi: 10 }).state;
+  }
+  while (st.activeWalkEvent) {
+    const ev = st.activeWalkEvent;
+    onEncounter?.(ev);
+    st = applyWalkOutcome(st, ev, ev.choices[0]);
+  }
+  return st;
+}
+
+test("walk III: a road to every region, well formed", () => {
+  assert.deepEqual(WALK_ROUTES.map((r) => r.zoneId), ZONES.map((z) => z.id));
+  for (const r of WALK_ROUTES) {
+    assert.ok(r.road && r.departure.length > 150 && r.arrival.text.length > 300, `${r.zoneId} is told`);
+    assert.equal(r.waypoints.length, 2);
+    assert.equal(r.steles.length, 2);
+    for (const s of r.steles) assert.ok(s.title && s.inscription.length > 20 && s.note.length > 100, `${r.zoneId} stele ${s.title}`);
+    assert.ok(r.fitLine.includes("{mate}"), `${r.zoneId} fit line names the companion`);
+  }
+});
+
+test("walk III: every companion has three road scenes at 100, 300 and 1,000 li", () => {
+  for (const c of fresh().companions) {
+    const list = WALK_TOGETHER[c.id] ?? [];
+    assert.deepEqual(list.map((m) => m.li), [100, 300, 1000], `${c.id}`);
+    for (const m of list) {
+      assert.ok(m.title && m.text.length > 400, `${c.id} ${m.li} is a scene`);
+      assert.deepEqual(m.choices.map((ch) => ch.tone).sort(), ["demon", "neutral", "right"], `${c.id} ${m.li} one choice per tone`);
+      assert.equal(Boolean(m.keepsake), m.li === 1000, `${c.id} keepsake only at 1,000 li`);
+    }
+  }
+});
+
+test("walk III: a journey is told as you set out, at two waypoints and at its end, then pays its chest", () => {
+  const s = fresh();
+  assert.equal(startJourney(s, "unwritten_edge"), null, "a road opens with its region");
+  let st = startJourney(s, "bamboo_hollows")!;
+  assert.ok(st && st.walkJourney && st.activeWalkEvent?.kind === "road", "setting out comes first");
+  const len = journeyLength(0);
+  const stages: string[] = [];
+  const stones0 = st.stones;
+  const insight0 = st.insightPoints;
+  const gear0 = st.inventoryGear.length;
+  st = walkOn(st, len, (e) => {
+    if (e.kind === "road") stages.push(e.title);
+  });
+  const r = routeFor("bamboo_hollows")!;
+  assert.deepEqual(stages, [r.road, r.waypoints[0].name, r.waypoints[1].name, r.arrival.name]);
+  assert.equal(st.walkJourney, null, "the road is walked");
+  assert.equal(st.walkFinds?.journeys?.bamboo_hollows, 1);
+  assert.ok(st.stones > stones0 && st.inventoryGear.length === gear0 + 1, "the chest: stones and a piece of the region's gear");
+  assert.ok(st.insightPoints >= insight0 + 1, "the first arrival brings Insight");
+  assert.ok((st.resources[ZONES[0].material] ?? 0) > 0, "and the region's material");
+});
+
+test("walk III: li together bring their scene once each, the keepsake at 1,000", () => {
+  const s = fresh();
+  const mate = s.companions[0];
+  let st: GameState = { ...s, walkWith: mate.id, companions: s.companions.map((c) => (c.id === mate.id ? { ...c, recruited: true } : c)) };
+  const scenes: string[] = [];
+  st = walkOn(st, 1000, (e) => {
+    if (e.kind === "together") scenes.push(e.milestone!);
+  });
+  assert.deepEqual(scenes, [`${mate.id}:100`, `${mate.id}:300`, `${mate.id}:1000`]);
+  assert.equal(st.walkTogether?.[mate.id], 1000);
+  assert.ok(st.walkFinds?.keepsakes?.[mate.id]?.name, "what they gave you is kept");
+});
+
+test("walk III: walking while away strides on, keeps what waits within bounds, counts for the mandate", () => {
+  const s = fresh();
+  let st: GameState = { ...s, activeTask: { kind: "walk", progressMs: 0 }, dailyQuests: [{ id: "q_walk", title: "", desc: "", action: "walk", target: 30, progress: 0, claimed: false, rewardStones: 1, rewardQiPct: 1, rewardFame: 1 }] };
+  st = startJourney(st, "bamboo_hollows")!;
+  const steps0 = st.spiritWalkSteps ?? 0;
+  st = stepWalkTask(st, 2 * 3600_000);
+  const walked = (st.spiritWalkSteps ?? 0) - steps0;
+  assert.equal(walked, (2 * 3600_000) / WALK_JOURNEY_TUNING.idleMsPerLi);
+  assert.ok((st.walkQueue?.length ?? 0) <= WALK_JOURNEY_TUNING.queueHardMax);
+  assert.equal(st.walkJourney, null, "the road was walked to its end");
+  assert.ok(st.activeWalkEvent && st.walkQueue?.some((e) => e.spoils), "its end waits for you, chest and all");
+  assert.equal(st.dailyQuests[0].progress, 30);
+  assert.equal(st.activeTask?.kind, "walk");
+  const back = normalizeState(JSON.parse(JSON.stringify(st)));
+  assert.equal(back.activeTask?.kind, "walk", "and survives a reload");
+  assertFinite(back);
+});
+
+test("walk III: a journey bounty counts arrivals from when it was posted", () => {
+  const b = BOUNTY_POOL.find((x) => x.kind === "journey" && x.target === "bamboo_hollows")!;
+  assert.ok(b && bountyAvailable(fresh(), b));
+  const s = { ...fresh(), walkFinds: { journeys: { bamboo_hollows: 2 } } };
+  const slot = { id: b.id, baseline: 2, since: 0 };
+  assert.equal(bountyProgress(s, slot).ready, false);
+  assert.equal(bountyProgress({ ...s, walkFinds: { journeys: { bamboo_hollows: 3 } } }, slot).ready, true);
+});

@@ -471,6 +471,8 @@ export default function App() {
   // Action handlers that only touch the game state live in src/hooks/.
   const {
     handleSpiritWalkStride,
+    handleStartJourney,
+    handleToggleWalkTask,
     handleResolveWalkEncounter,
     handleSetWalkWith,
     handleUpgradeSkill,
@@ -4228,8 +4230,22 @@ export default function App() {
           onOpen: () => handleActionJump("expeditions", "groves"),
         }
       : null;
+  // Walking while away (game/walkEngine.ts): the road you are on, or the ridge.
+  const walkTask = game.activeTask?.kind === "walk";
+  const onWalkPage = currentTab === "cultivate" && cultivateSubView === "walk";
+  const activeWalkInfo: ActiveGatherInfo | null =
+    walkTask && !onWalkPage
+      ? {
+          itemKey: "spirit_walk",
+          label: game.walkJourney ? `Walking · ${ZONES.find((z) => z.id === game.walkJourney?.zoneId)?.name ?? "the road"}` : "Walking · Cloudpeak ridge",
+          owned: game.spiritWalkSteps ?? 0,
+          picture: <Seal glyph="行" size={28} tone="jade" />,
+          onOpen: () => handleActionJump("cultivate", "walk"),
+        }
+      : null;
   const activeGatherInfo: ActiveGatherInfo | null =
     activeHuntInfo ??
+    activeWalkInfo ??
     (activeGatherNode && !onOwnGatherPage
       ? {
           itemKey: activeGatherNode.primaryDrop.key,
@@ -4351,6 +4367,8 @@ export default function App() {
             }}
             onResolveWalkEncounter={handleResolveWalkEncounter}
             onSetWalkWith={handleSetWalkWith}
+            onStartJourney={handleStartJourney}
+            onToggleWalkTask={handleToggleWalkTask}
             onOpenCompanionChat={openCompanionChat}
           />
         )}

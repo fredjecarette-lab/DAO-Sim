@@ -94,6 +94,15 @@ export function buildAwaySummary(
     gains.unshift(`Hunted: ${(at.kills - bt.kills).toLocaleString()} creatures slain${eaten > 0 ? `, ${eaten} dishes eaten` : ""}`);
   }
   if (bt && at && at.deaths > bt.deaths) gains.unshift("Fell back from the hunt: out of food. Cook more or hunt something easier.");
+  // The Spirit Walk, walked while away (game/walkEngine.ts).
+  const walked = (after.spiritWalkSteps ?? 0) - (before.spiritWalkSteps ?? 0);
+  if (walked > 0) {
+    const waiting = (after.walkQueue?.length ?? 0) + (after.activeWalkEvent ? 1 : 0);
+    const reached = Object.entries(after.walkFinds?.journeys ?? {}).filter(([z, n]) => n > (before.walkFinds?.journeys?.[z] ?? 0)).length;
+    gains.unshift(
+      `Walked ${walked.toLocaleString()} li${reached ? " and reached the road’s end" : ""}${waiting ? `, ${waiting} waiting on the road` : ""}`
+    );
+  }
   const newGear = (after.inventoryGear?.length ?? 0) - (before.inventoryGear?.length ?? 0);
   if (newGear > 0) gains.push(`+${newGear} new gear`);
   // Phase 8: cultivation lines.

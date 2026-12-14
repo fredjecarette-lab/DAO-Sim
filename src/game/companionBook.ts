@@ -750,12 +750,14 @@ function bookFromJournal(state: GameState, c: Companion, entries: JournalEntry[]
         e.kind === "story" ? (h.he ? "On the ridge · his story" : "On the ridge · her story")
         : e.kind === "memory" ? "On the ridge · remembering"
         : e.kind === "intimate" ? "On the ridge · alone together"
+        : e.kind === "together" ? "On the road together"
         : "On the ridge";
       const chapter = (): BookChapter => ({
         ...chapterOf(key, label, e.title, [
           { kind: "prose", text: e.scene },
           { kind: "you", text: e.you },
           { kind: "prose", text: e.outcome },
+          ...(e.keepsake ? [{ kind: "prose" as const, text: `To mark the road, ${h.he ? "he" : "she"} gave you something: ${e.keepsake.name}. ${e.keepsake.desc}` }] : []),
         ], url, Boolean(e.art?.wide)),
         variant: "together",
       });

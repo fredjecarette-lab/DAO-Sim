@@ -276,7 +276,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
   const level = skillLevel(game, skill);
   const seen = useSeenLevel(skill, level);
   const activeNode = nodes.find((n) => n.id === gatherNodeId(game.activeTask)) ?? null;
-  const otherActive = game.activeTask && !activeNode ? (gatherNodeId(game.activeTask) ?? "hunt") : null;
+  const otherActive = game.activeTask && !activeNode ? (gatherNodeId(game.activeTask) ?? game.activeTask.kind) : null;
   // By region (with the paintings and lore) or one plain list of every material and when it opens.
   const [view, setView] = useState<"regions" | "list">(() => {
     try {
@@ -469,7 +469,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
             </div>
           </div>
           <p className="mt-2 text-[11.5px] leading-snug text-ink-3">
-            {otherActive ? (otherActive === "hunt" ? "You are out hunting · " : "You are gathering elsewhere · ") : ""}Pick a material to join them or work alone
+            {otherActive ? (otherActive === "hunt" ? "You are out hunting · " : otherActive === "walk" ? "You are on the Spirit Walk · " : "You are gathering elsewhere · ") : ""}Pick a material to join them or work alone
           </p>
         </Panel>
       ) : otherActive ? (
@@ -477,7 +477,9 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
         <p className="px-1 text-[12px] leading-snug text-ink-2">
           {otherActive === "hunt"
             ? "Out hunting · starting here ends the hunt"
-            : "Gathering elsewhere · starting here moves you"}
+            : otherActive === "walk"
+              ? "On the Spirit Walk · starting here ends the walk"
+              : "Gathering elsewhere · starting here moves you"}
         </p>
       ) : null}
     </>

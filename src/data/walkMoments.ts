@@ -4,11 +4,20 @@
 // Three tiers, by how far the two of you have come:
 //   everyday   anyone in your sect (a sister's or a brother's version);
 //   romance    women, once you have kissed (a painted outfit of hers that suits the scene, when she has one);
-//   intimate   women, after her first night (her boudoir portraits: hot spring, red silk, his robe), full screen.
+//   intimate   women, after her first night (her boudoir portraits: hot spring, red silk, his robe; her night
+//              paintings with you: the curtain, dawn, the moon bath), full screen.
+// Besides the tiers, two kinds of their own (owner, Dec 2026: “use all the art we have … extra tidbits of personal
+// stories for each character”):
+//   tidbits    four stories of each companion's own (data/walkTidbits), opened by Affection, each told once first;
+//   memories   a talk, a chapter of their tale or a bond scene you have lived together, remembered on the road and
+//              shown with its painting (the ones not yet shown on the Walk first).
 // Rewards here are the base; the Walk scales them to your realm when you choose (useCultivationActions).
 import type { Companion, GameState, SpiritWalkChoice, SpiritWalkEncounter } from "../types/game";
 import { artFor } from "./artRegistry";
 import { lingerieUnlocked, openLooks } from "./companionIllustrations";
+import { COMPANION_TALKS, getCompanionPack } from "./companions";
+import { WALK_TIDBITS } from "./walkTidbits";
+import type { WalkTidbit } from "./walkTidbits/types";
 import { bondRung } from "../game/bondLadder";
 import { pickFresh } from "../game/freshPick";
 
@@ -18,6 +27,8 @@ interface Moment {
   /** A painted outfit of hers that suits the scene (looks/<id>_<outfit>), or a boudoir portrait. */
   look?: string;
   boudoir?: "hotspring" | "redsilk" | "hisrobe";
+  /** Or one of her night paintings with you (nights/<id>_<theme>). */
+  night?: "curtain" | "dawn" | "moonbath";
   build: (c: Companion) => { title: string; text: string; choices: SpiritWalkChoice[] };
 }
 
@@ -34,7 +45,16 @@ export const WALK_MOMENT_TUNING = {
   intimate: 0.25,
   /** Of the rest, a romantic one once you have kissed. */
   romance: 0.45,
+  /** Of the moments that are not intimate: one of their own stories, while some are still untold … */
+  tidbit: 0.35,
+  /** … and once all are told, now and then one again. */
+  tidbitRetold: 0.08,
+  /** A memory of something lived together, with its painting, when there is one to remember. */
+  memory: 0.3,
 };
+
+/** Moment keys the Walk notes as seen (GameState.walkSeen), so untold stories and unshown paintings come first. */
+export const isWalkSeenKey = (key: string) => key.startsWith("walktid:") || key.startsWith("walkart:");
 
 // ---------------------------------------------------------------------------------------------------------------
 // Everyday, a sister of the sect
@@ -100,6 +120,30 @@ const HER_EVERYDAY: Moment[] = [
       ],
     }),
   },
+  {
+    id: "her_kite_string",
+    build: (c) => ({
+      title: "A Kite on the Ridge",
+      text: `Village children below have lost a kite to the updraught, and it comes skating over the ridge, string trailing. ${c.name} catches the string on the first try and looks very pleased with herself. “I've never flown one,” she admits. “There was never a spare afternoon.” The kite tugs in her hands like something alive.`,
+      choices: [
+        { label: "Show her how to let the wind take it", tone: "right", r: 2, qi: 18, companionId: c.id, affection: 3, trust: 3, msg: `She flew it until the light went orange, then walked it down to the children herself.` },
+        { label: "Cut the string and let it fly to the peaks", tone: "demon", d: 2, qi: 22, companionId: c.id, affection: 4, msg: `She gasped, then laughed as it vanished into the clouds. “That was terrible of you,” she said, delighted.` },
+        { label: "Fly it with her, your hands over hers", tone: "neutral", qi: 20, companionId: c.id, affection: 5, msg: `The kite climbed. Neither of you looked at it much.` },
+      ],
+    }),
+  },
+  {
+    id: "her_rain_umbrella",
+    build: (c) => ({
+      title: "One Umbrella",
+      text: `The rain arrives all at once, the way mountain rain does. ${c.name} has an oiled-paper umbrella, and it is not quite big enough for two. She holds it out over both of you anyway, arm stretched high, her own shoulder getting soaked. “Don't say anything,” she warns. “It's fine. I'm a cultivator.”`,
+      choices: [
+        { label: "Take the umbrella and hold it over her", tone: "right", r: 2, qi: 18, companionId: c.id, trust: 5, msg: `You walked home with one wet shoulder, and she kept stealing looks at it.` },
+        { label: "Pull her close so it covers you both", tone: "demon", d: 1, qi: 20, companionId: c.id, affection: 5, msg: `It covered you both perfectly well after that. She did not complain once.` },
+        { label: "Dry her sleeve with a breath of Qi", tone: "neutral", qi: 22, companionId: c.id, affection: 3, trust: 2, skillXp: { skill: "meditation", amount: 24 }, msg: `Steam rose off her sleeve. “Show-off,” she said, smiling into the rain.` },
+      ],
+    }),
+  },
 ];
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -151,6 +195,30 @@ const HIM_EVERYDAY: Moment[] = [
         { label: "Tell him to decide on mercy", tone: "right", r: 5, qi: 18, companionId: c.id, trust: 5, msg: `He took the banner down and folded it, and walked lighter after.` },
         { label: "Tell him you'll collect it together", tone: "demon", d: 5, qi: 18, companionId: c.id, awe: 4, affection: 2, msg: `${c.name} smiled like a drawn blade. “Together, then.”` },
         { label: "Ask him to tell it from the start", tone: "neutral", qi: 16, companionId: c.id, affection: 3, trust: 3, msg: `It was a long story. You heard all of it.` },
+      ],
+    }),
+  },
+  {
+    id: "him_dice_on_a_drum",
+    build: (c) => ({
+      title: "Dice on a Drum",
+      text: `Porters resting at the pass have a dice game going on an upturned drum. ${c.name} watches two throws, then sits down without being asked and puts a copper on the skin. “Watch,” he murmurs to you. “The big one's loaded the bone. I've seen that trick in four provinces.”`,
+      choices: [
+        { label: "Win it back for the porters he cheated", tone: "right", r: 3, qi: 16, companionId: c.id, trust: 5, stones: 20, msg: `The cheat left lighter, the porters cheered, and ${c.name} bought them all wine with the winnings.` },
+        { label: "Let the cheat win, then take it all at once", tone: "demon", d: 3, qi: 18, companionId: c.id, affection: 4, stones: 30, msg: `${c.name} laughed all the way down the mountain about the look on that man's face.` },
+        { label: "Just play, and lose gracefully", tone: "neutral", qi: 20, companionId: c.id, affection: 3, trust: 2, msg: `You lost four coppers and won a story ${c.name} has told at every dinner since.` },
+      ],
+    }),
+  },
+  {
+    id: "him_broken_strap",
+    build: (c) => ({
+      title: "A Broken Strap",
+      text: `${c.name}'s scabbard strap snaps on the climb, and he swears at it with real feeling. He sits on a rock to mend it, needle and waxed thread from his sleeve, and his hands are surprisingly neat. “My father mended harness,” he says, not looking up. “He'd be ashamed of this knot.”`,
+      choices: [
+        { label: "Hold the scabbard steady for him", tone: "right", r: 2, qi: 18, companionId: c.id, trust: 5, msg: `He finished the knot and tested it twice, and said it was the best he had ever tied.` },
+        { label: "Offer him a better strap from your own gear", tone: "demon", d: 1, qi: 18, companionId: c.id, affection: 4, msg: `He refused twice, then took it, and wore it like a medal ever after.` },
+        { label: "Ask him to teach you the knot", tone: "neutral", qi: 16, companionId: c.id, affection: 2, trust: 3, skillXp: { skill: "tempering", amount: 24 }, msg: `Yours came out worse than his. He seemed very satisfied about that.` },
       ],
     }),
   },
@@ -221,6 +289,58 @@ const ROMANCE: Moment[] = [
         { label: "Take the pin out entirely", tone: "demon", d: 3, qi: 22, companionId: c.id, affection: 6, msg: `Her hair came down over her shoulders. She did not ask for the pin back for some time.` },
         { label: "Set it straight, and kiss the nape of her neck", tone: "right", r: 2, qi: 22, companionId: c.id, affection: 5, trust: 3, msg: `She shivered, laughed, and walked on with her ears red.` },
         { label: "Fix it slowly, and say nothing at all", tone: "neutral", qi: 18, companionId: c.id, affection: 3, trust: 4, msg: `When you were done she leaned back against you, just for a moment.` },
+      ],
+    }),
+  },
+  {
+    id: "her_after_the_skirmish",
+    look: "battle",
+    build: (c) => ({
+      title: "After the Skirmish",
+      text: `Bandits on the ridge, a short fight, and then quiet. ${c.name} is still in her battle gear, breathing hard, a bright scratch along her cheek. She wipes her blade, sheathes it, and only then turns and kisses you, hard, as if she had been saving it through every exchange. “Don't you dare get hurt,” she says against your mouth.`,
+      choices: [
+        { label: "Kiss her back just as hard", tone: "demon", d: 2, qi: 30, companionId: c.id, affection: 6, msg: `The bandits' fire burned down beside you. Neither of you noticed when.` },
+        { label: "Tend the scratch on her cheek first", tone: "right", r: 2, qi: 26, companionId: c.id, affection: 3, trust: 5, msg: `She let you, scowling, and leaned into your hand when you were done.` },
+        { label: "Tell her she fought beautifully", tone: "neutral", qi: 28, companionId: c.id, affection: 4, trust: 3, skillXp: { skill: "might", amount: 28 }, msg: `She pretended not to care, then asked you to describe it again, slowly.` },
+      ],
+    }),
+  },
+  {
+    id: "her_fireflies",
+    look: "summer",
+    build: (c) => ({
+      title: "Fireflies",
+      text: `Summer dusk, and the meadow below the ridge fills with fireflies until it looks like the stars have come down to graze. ${c.name} wades into them barefoot, arms out, and they settle on her sleeves and in her hair. She turns, lit up gold, and holds out a hand to you without a word.`,
+      choices: [
+        { label: "Take her hand and walk into the light", tone: "right", r: 1, qi: 28, companionId: c.id, affection: 5, trust: 3, msg: `You stood among the fireflies until they went to sleep, and so, nearly, did she.` },
+        { label: "Catch one and tuck it behind her ear", tone: "demon", d: 1, qi: 26, companionId: c.id, affection: 6, msg: `It glowed there all the way home. She would not let you take it out.` },
+        { label: "Stay at the edge and watch her", tone: "neutral", qi: 24, companionId: c.id, affection: 4, trust: 3, msg: `She caught you watching and came back to you, glowing, to ask why.` },
+      ],
+    }),
+  },
+  {
+    id: "her_first_snow",
+    look: "winter",
+    build: (c) => ({
+      title: "First Snow",
+      text: `The first snow of the year starts while you are halfway up the ridge. ${c.name} stops, face tipped up, and catches a flake on her tongue like a child. Then she sees you looking. “There's a custom,” she says. “Whoever you're with at the first snow, you stay with all year.” She is very obviously making this up.`,
+      choices: [
+        { label: "Say you'll keep the custom", tone: "right", r: 2, qi: 26, companionId: c.id, affection: 4, trust: 5, msg: `She held you to it, and checked, now and then, all year.` },
+        { label: "Say a year isn't nearly long enough", tone: "demon", d: 2, qi: 28, companionId: c.id, affection: 6, msg: `She went red to the ears and walked into you twice on the way down.` },
+        { label: "Ask where she heard that custom", tone: "neutral", qi: 24, companionId: c.id, affection: 4, trust: 2, msg: `“Very old book,” she said. “Lost. Burnt. Don't look for it.”` },
+      ],
+    }),
+  },
+  {
+    id: "her_lantern_wish",
+    look: "festival",
+    build: (c) => ({
+      title: "A Wish on Paper",
+      text: `On the festival night the villages below send sky lanterns up past the ridge, hundreds of them. ${c.name} has brought one of her own, with a wish written inside that she will not let you read. She lights it and lets it go. “If you guess it,” she says, watching it rise, “I'll tell you whether you're right.”`,
+      choices: [
+        { label: "Guess that it was about you both", tone: "demon", d: 1, qi: 28, companionId: c.id, affection: 6, msg: `She would not say whether you were right. She did not have to.` },
+        { label: "Tell her not to tell you, so it comes true", tone: "right", r: 2, qi: 26, companionId: c.id, affection: 4, trust: 5, msg: `She squeezed your hand and kept her wish, and you watched it until it was a star.` },
+        { label: "Light one of your own beside hers", tone: "neutral", qi: 26, companionId: c.id, affection: 5, trust: 3, msg: `The two lanterns drifted up together, and she said that was a good omen.` },
       ],
     }),
   },
@@ -295,23 +415,252 @@ const INTIMATE: Moment[] = [
       ],
     }),
   },
+  {
+    id: "her_drawn_curtain",
+    night: "curtain",
+    build: (c) => ({
+      title: "The Drawn Curtain",
+      text: `You take a room at the inn below the ridge, the last one, with a bed hung in heavy curtains. ${c.name} closes the shutters on the rain and turns down the lamp until only its bead of flame is left. Then she takes the curtain's edge in one hand and holds it open for you. “Well?” she says. “I'm not drawing it alone.”`,
+      choices: [
+        { label: "Step inside and draw it shut", tone: "demon", d: 2, qi: 58, companionId: c.id, affection: 6, trust: 3, msg: `The curtain fell closed. The lamp burned out on its own, unwatched.` },
+        { label: "Blow out the lamp first", tone: "neutral", qi: 52, companionId: c.id, affection: 5, trust: 4, msg: `In the dark she found you before you found the bed. Neither of you minded.` },
+        { label: "Kiss her hand that holds the curtain", tone: "right", r: 2, qi: 50, companionId: c.id, affection: 4, trust: 6, msg: `She laughed softly at your manners, and then she pulled you in by the collar.` },
+      ],
+    }),
+  },
+  {
+    id: "her_ridge_dawn",
+    night: "dawn",
+    build: (c) => ({
+      title: "Dawn on the Ridge",
+      text: `You sleep in the open, wrapped in one cloak, because there was only one and neither of you argued. You wake before the sun. ${c.name} is already awake, chin on your chest, watching the light climb the peaks. “Don't move,” she whispers. “If you move it's morning, and I want it to be last night a little longer.”`,
+      choices: [
+        { label: "Hold her closer and keep the night", tone: "demon", d: 2, qi: 52, companionId: c.id, affection: 6, trust: 2, msg: `Morning waited. On the ridge, for once, it had no choice.` },
+        { label: "Lie still and watch the sun with her", tone: "neutral", qi: 48, companionId: c.id, affection: 5, trust: 4, msg: `The sun came up gold over Cloudpeak. She said it was the best one yet.` },
+        { label: "Tell her there will be many more nights", tone: "right", r: 2, qi: 46, companionId: c.id, affection: 4, trust: 6, msg: `She made you promise. You did, and she held you to it with a kiss.` },
+      ],
+    }),
+  },
+  {
+    id: "her_moon_bath",
+    night: "moonbath",
+    build: (c) => ({
+      title: "The Moon Bath",
+      text: `Late on the ridge you find a still pool that holds the whole full moon. ${c.name} steps out of her robe without a word and wades in until the moon breaks into silver around her waist. She looks back over her shoulder. “They say the moon's light is pure yin,” she says. “Come and balance it.”`,
+      choices: [
+        { label: "Wade in after her", tone: "demon", d: 2, qi: 64, companionId: c.id, affection: 6, trust: 3, msg: `The moon broke into a thousand pieces around you both, and mended slowly by dawn.` },
+        { label: "Join her, and guide the moonlight into her meridians", tone: "right", r: 3, qi: 60, companionId: c.id, affection: 4, trust: 5, msg: `Yin and yang turned slow circles in the water until she whispered your name.` },
+        { label: "Sit on the bank and let her come back to you", tone: "neutral", qi: 54, companionId: c.id, affection: 5, trust: 4, msg: `She came back dripping silver, and the bank turned out to be soft enough.` },
+      ],
+    }),
+  },
+  {
+    id: "her_waterfall_pool",
+    boudoir: "hotspring",
+    build: (c) => ({
+      title: "Behind the Waterfall",
+      text: `A thin waterfall falls past a ledge, and behind it is a warm pool, steaming, hidden from the trail. ${c.name} found it on a walk without you and has been waiting to show you. She is already in the water when you duck through the falls, hair loose, bare shoulders beaded with spray. “My secret,” she says. “Now it's ours.”`,
+      choices: [
+        { label: "Join her behind the curtain of water", tone: "demon", d: 2, qi: 60, companionId: c.id, affection: 6, trust: 3, msg: `The falls kept the world out. What happened behind them, they kept too.` },
+        { label: "Promise you'll tell no one", tone: "right", r: 2, qi: 54, companionId: c.id, affection: 4, trust: 6, msg: `She sealed the promise with a kiss, and then with rather more than that.` },
+        { label: "Sit on the ledge and let her swim to you", tone: "neutral", qi: 52, companionId: c.id, affection: 5, trust: 4, msg: `She swam to you slowly, smiling, and pulled you in by the ankle.` },
+      ],
+    }),
+  },
+  {
+    id: "her_red_ribbon",
+    boudoir: "redsilk",
+    build: (c) => ({
+      title: "The Red Ribbon",
+      text: `At the ridge pavilion that night there is a length of red silk ribbon tied to your door handle, and another on the bed curtain, and another on the lamp. ${c.name} sits among the cushions in red silk of her own, the last ribbon looped loosely around her wrist. “I thought,” she says, “you might like to untie something.”`,
+      choices: [
+        { label: "Untie the ribbon at her wrist", tone: "demon", d: 2, qi: 60, companionId: c.id, affection: 7, msg: `It came loose easily. So, in time, did everything else.` },
+        { label: "Gather all the ribbons first, one by one", tone: "neutral", qi: 56, companionId: c.id, affection: 5, trust: 4, msg: `She laughed at your patience, and then stopped laughing, and the lamp burned low.` },
+        { label: "Tie one round your own wrist to match", tone: "right", r: 2, qi: 54, companionId: c.id, affection: 5, trust: 5, msg: `She kissed the knot, and kept hers on long after the night was over.` },
+      ],
+    }),
+  },
+  {
+    id: "her_borrowed_robe",
+    boudoir: "hisrobe",
+    build: (c) => ({
+      title: "The Borrowed Robe",
+      text: `You come back from washing at the spring to find your camp robe missing, and ${c.name} sitting by the fire in it, knees drawn up, the hem far too long, nothing else in sight. She sips her tea. “It was cold,” she says innocently. “You weren't using it.” She makes no move at all to give it back.`,
+      choices: [
+        { label: "Come and claim it back", tone: "demon", d: 2, qi: 54, companionId: c.id, affection: 6, trust: 2, msg: `You claimed it. She made sure it took you a very long time.` },
+        { label: "Sit beside her and share the warmth", tone: "right", r: 2, qi: 50, companionId: c.id, affection: 5, trust: 5, msg: `She opened the robe enough to fit you both. The fire was hardly needed.` },
+        { label: "Tell her it looks better on her", tone: "neutral", qi: 50, companionId: c.id, affection: 5, trust: 4, msg: `“I know,” she said, and let it slip from one shoulder to prove it.` },
+      ],
+    }),
+  },
 ];
 
 /** The art a moment shows for her, if painted (and, for an outfit, one she is seen in). */
 function momentArt(m: Moment, c: Companion): SpiritWalkEncounter["art"] {
   if (m.boudoir) return artFor("boudoir", `${c.id}_${m.boudoir}`) ? { category: "boudoir", id: `${c.id}_${m.boudoir}` } : undefined;
+  if (m.night) return artFor("nights", `${c.id}_${m.night}`) ? { category: "nights", id: `${c.id}_${m.night}` } : undefined;
   if (m.look && artFor("looks", `${c.id}_${m.look}`) && openLooks(c).length > 0) return { category: "looks", id: `${c.id}_${m.look}` };
   return undefined;
 }
 
-/** A moment with the companion beside you, by how far you have come; null if she has none to give. */
-export function generateWalkMoment(state: GameState, c: Companion, roll = Math.random()): Built | null {
+// ---------------------------------------------------------------------------------------------------------------
+// Memories: something you lived together, remembered on the road, with its painting.
+// ---------------------------------------------------------------------------------------------------------------
+interface Memory {
+  category: "talks" | "tale" | "milestones";
+  id: string;
+  /** Its title (a talk, a tale chapter, a bond scene), when known. */
+  label?: string;
+}
+
+/** Everything you have lived with them that has a painting: talks heard, tale chapters done, bond scenes. */
+export function walkMemories(state: GameState, c: Companion): Memory[] {
+  const out: Memory[] = [];
+  const titles = new Map((COMPANION_TALKS[c.id] ?? []).map((t) => [t.id, t.title]));
+  for (const tid of state.companionStoryProgress?.[c.id]?.completedEpisodes ?? []) {
+    if (artFor("talks", tid)) out.push({ category: "talks", id: tid, label: titles.get(tid) });
+  }
+  const pack = getCompanionPack(c.id);
+  const steps = pack?.bondQuest?.steps ?? [];
+  const chapters = Math.min(4, state.companionQuests?.[c.id] ?? 0);
+  for (let n = 1; n <= chapters; n += 1) {
+    if (artFor("tale", `${c.id}_${n}`)) out.push({ category: "tale", id: `${c.id}_${n}`, label: steps[n - 1]?.title });
+  }
+  for (const m of pack?.milestones ?? []) {
+    if (c.completedMilestones?.includes(m.id) && artFor("milestones", m.id)) out.push({ category: "milestones", id: m.id, label: m.title });
+  }
+  return out;
+}
+
+type Words = { she: string; She: string; her: string; hers: string; him: string };
+const words = (c: Companion): Words =>
+  c.gender === "female" ? { she: "she", She: "She", her: "her", hers: "her", him: "her" } : { she: "he", She: "He", her: "his", hers: "his", him: "him" };
+
+/** How a memory is brought up on the road; `ref` is its title in quotes, or a plain phrase when it has none. */
+const MEMORY_FRAMES: { title: string; text: (c: Companion, w: Words, ref: string) => string }[] = [
+  {
+    title: "Remembered on the Road",
+    text: (c, w, ref) => `The trail climbs past a cairn of grey stones, and ${c.name} stops to set one more on top. “Do you remember ${ref}?” ${w.she} asks. You do. It comes back whole: the light, the words, the way ${w.she} looked at you then. ${w.She} smiles as if ${w.she} can see it on your face.`,
+  },
+  {
+    title: "An Old Day Returns",
+    text: (c, w, ref) => `Mist fills the valley below until only the peaks show, like islands. ${c.name} watches it a long while. “It felt like this, back at ${ref},” ${w.she} says. “Not the weather. The feeling.” The memory rises between you, clear as a painting.`,
+  },
+  {
+    title: "Word for Word",
+    text: (c, w, ref) => `${c.name} is quiet for half a li, then laughs out loud at nothing. When you ask, ${w.she} shakes ${w.her} head. “I was thinking of ${ref}. Of what you said.” ${w.She} repeats it word for word, and you realise ${w.she} has kept it all this time.`,
+  },
+  {
+    title: "Told Better Than It Happened",
+    text: (c, w, ref) => `A shepherd boy on the trail asks where you two are going. ${c.name} tells him instead about ${ref}, and tells it better than it happened. The boy listens open-mouthed. When he has gone, ${c.name} glances at you. “What? It's mine to embellish.”`,
+  },
+  {
+    title: "A Keepsake",
+    text: (c, w, ref) =>
+      c.gender === "female"
+        ? `At a rest stop ${c.name} opens a small book and a pressed flower slips out of it. “From ${ref},” she says, a little embarrassed, tucking it back. “I keep things. Don't look at me like that.”`
+        : `At a rest stop ${c.name} runs a thumb along a small notch cut into his scabbard. “That one's for ${ref},” he says. “I mark the days worth keeping. There aren't many.”`,
+  },
+  {
+    title: "The Same Pine",
+    text: (c, w, ref) => `An old pine leans over the trail, half its roots in the air. ${c.name} pats its bark as you pass. “I sat under a tree like this after ${ref},” ${w.she} says, “and decided you were worth the trouble.” ${w.She} walks on before you can answer.`,
+  },
+];
+
+const MEMORY_CHOICES = (c: Companion, w: Words): SpiritWalkChoice[][] => [
+  [
+    { label: `Tell ${w.him} what you remember most`, tone: "right", r: 1, qi: 22, companionId: c.id, trust: 4, msg: `You told ${w.him}, and ${w.she} listened as if hearing it for the first time.` },
+    { label: "Say the best part is still to come", tone: "demon", d: 1, qi: 24, companionId: c.id, affection: 5, msg: `${w.She} laughed, and walked closer to you for the rest of the climb.` },
+    { label: "Walk on in easy silence", tone: "neutral", qi: 20, companionId: c.id, affection: 2, trust: 2, msg: `Neither of you spoke for a while. Neither of you needed to.` },
+  ],
+  [
+    { label: `Thank ${w.him} for that day`, tone: "right", r: 2, qi: 20, companionId: c.id, trust: 5, msg: `${w.She} waved it off, but ${w.she} was smiling a li later.` },
+    { label: "Tease that you remember it differently", tone: "demon", d: 1, qi: 22, companionId: c.id, affection: 4, trust: 1, msg: `The argument about who said what lasted to the next ridge, and was the best part of the walk.` },
+    { label: `Ask what it meant to ${w.him}`, tone: "neutral", qi: 22, companionId: c.id, affection: 2, trust: 3, msg: `${w.She} thought about it honestly, and told you more than you expected.` },
+  ],
+];
+
+/** A memory moment: one not yet shown on the Walk first. */
+function memoryMoment(state: GameState, c: Companion, list: Memory[]): Built | null {
+  const seen = new Set(state.walkSeen ?? []);
+  const key = (m: Memory) => `walkart:${m.category}/${m.id}`;
+  const fresh = list.filter((m) => !seen.has(key(m)));
+  const m = fresh.length ? fresh[Math.floor(Math.random() * fresh.length)] : pickFresh(list, key, state.recentEventIds, Math.min(8, list.length - 1));
+  if (!m) return null;
+  const w = words(c);
+  const ref = m.label
+    ? `‘${m.label}’`
+    : m.category === "tale"
+      ? `that part of ${w.her} tale`
+      : m.category === "milestones"
+        ? "that day between you"
+        : m.id.includes("_life")
+          ? "one of your ordinary days together"
+          : "that talk of yours";
+  const frame = MEMORY_FRAMES[Math.floor(Math.random() * MEMORY_FRAMES.length)];
+  const sets = MEMORY_CHOICES(c, w);
+  return {
+    kind: "companion",
+    title: frame.title,
+    subtitle: `${c.name} · Remembering`,
+    speakerId: c.id,
+    text: frame.text(c, w, ref),
+    choices: sets[Math.floor(Math.random() * sets.length)],
+    withId: c.id,
+    art: { category: m.category, id: m.id, wide: m.category !== "talks" || undefined },
+    moment: "memory",
+    templateKey: key(m),
+  };
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Tidbits: their own stories (data/walkTidbits), the untold ones first.
+// ---------------------------------------------------------------------------------------------------------------
+export const walkTidbitsFor = (c: Companion): WalkTidbit[] => (WALK_TIDBITS[c.id] ?? []).filter((t) => (c.affection ?? 0) >= t.minAffection);
+
+function tidbitMoment(c: Companion, t: WalkTidbit): Built {
+  const art = t.look && artFor("looks", `${c.id}_${t.look}`) && openLooks(c).length > 0 ? { category: "looks", id: `${c.id}_${t.look}` } : undefined;
+  return {
+    kind: "companion",
+    title: t.title,
+    subtitle: `${c.name} · ${c.gender === "female" ? "Her" : "His"} story`,
+    speakerId: c.id,
+    text: t.text,
+    choices: t.choices.map((ch) => ({ ...ch, companionId: c.id })),
+    withId: c.id,
+    art,
+    moment: "story",
+    templateKey: `walktid:${t.id}`,
+  };
+}
+
+/**
+ * A moment with the companion beside you, by how far you have come; null if they have none to give.
+ * `roll` picks the tier (intimate, romance, everyday); `kindRoll` whether it is a story of theirs or a memory instead.
+ */
+export function generateWalkMoment(state: GameState, c: Companion, roll = Math.random(), kindRoll = Math.random()): Built | null {
   const female = c.gender === "female";
   const T = WALK_MOMENT_TUNING;
-  // The deepest tier she has reached sometimes; otherwise the one below it, and so on.
+  const seen = new Set(state.walkSeen ?? []);
+  // The deepest tier she has reached sometimes.
+  const intimate = female && walkIntimate(c) && roll < T.intimate;
+  if (!intimate) {
+    const tidbits = walkTidbitsFor(c);
+    const untold = tidbits.filter((t) => !seen.has(`walktid:${t.id}`));
+    if (untold.length && kindRoll < T.tidbit) return tidbitMoment(c, untold[Math.floor(Math.random() * untold.length)]);
+    if (!untold.length && tidbits.length && kindRoll < T.tidbitRetold) {
+      const t = pickFresh(tidbits, (x) => `walktid:${x.id}`, state.recentEventIds, Math.min(4, tidbits.length - 1));
+      if (t) return tidbitMoment(c, t);
+    }
+    if (kindRoll >= 1 - T.memory) {
+      const memories = walkMemories(state, c);
+      const m = memories.length ? memoryMoment(state, c, memories) : null;
+      if (m) return m;
+    }
+  }
   let pool: Moment[];
   let tier: "everyday" | "romance" | "intimate";
-  if (female && walkIntimate(c) && roll < T.intimate) {
+  if (intimate) {
     pool = INTIMATE;
     tier = "intimate";
   } else if (female && walkKissed(c) && roll < T.intimate + (1 - T.intimate) * T.romance) {
@@ -335,9 +684,11 @@ export function generateWalkMoment(state: GameState, c: Companion, roll = Math.r
     withId: c.id,
     art,
     intimate: tier === "intimate" || undefined,
+    moment: tier,
     templateKey: `walkwith:${m.id}`,
   };
 }
 
 /** Every moment id (tests: each tier has moments, every choice is well formed). */
 export const WALK_MOMENTS = { herEveryday: HER_EVERYDAY, himEveryday: HIM_EVERYDAY, romance: ROMANCE, intimate: INTIMATE };
+export const WALK_MEMORY_FRAMES = MEMORY_FRAMES;

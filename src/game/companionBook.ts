@@ -742,6 +742,24 @@ function bookFromJournal(state: GameState, c: Companion, entries: JournalEntry[]
       push(key, e.at, () => null, () => [
         { type: "piece", key, piece: { kind: "quote", lead: pickLead(wordLeads[e.event] ?? wordLeads.word, e.at), text: personalize(e.text), thought: e.thought ? personalize(e.thought) : undefined } },
       ]);
+    } else if (e.k === "walk") {
+      // A moment on the ridge (data/walkMoments.ts), with the painting it showed; a memory's painting is already
+      // in the book with the scene it remembers.
+      const url = e.art && e.kind !== "memory" ? artFor(e.art.category, e.art.id) : undefined;
+      const label =
+        e.kind === "story" ? (h.he ? "On the ridge · his story" : "On the ridge · her story")
+        : e.kind === "memory" ? "On the ridge · remembering"
+        : e.kind === "intimate" ? "On the ridge · alone together"
+        : "On the ridge";
+      const chapter = (): BookChapter => ({
+        ...chapterOf(key, label, e.title, [
+          { kind: "prose", text: e.scene },
+          { kind: "you", text: e.you },
+          { kind: "prose", text: e.outcome },
+        ], url, Boolean(e.art?.wide)),
+        variant: "together",
+      });
+      push(key, e.at, chapter);
     } else if (e.k === "gathering") {
       const others = e.guests.filter((g) => g !== id);
       const opener = flavour?.gatherings[e.occasion as keyof typeof flavour.gatherings];

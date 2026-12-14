@@ -17,7 +17,7 @@ import { totalLevelMilestonesReached } from "./totalLevel";
 import { SKILL_ORDER } from "./skillDefs";
 import { DAO_SEALS, SEAL_SET_REWARDS, SEAL_SKILL_BONUS, SPIRIT_PETS } from "./milestones";
 import { SKILL_DEFS } from "./skillDefs";
-import { getTool } from "./tools";
+import { getTool, toolSpeedOf } from "./tools";
 import { SKILL_TUNING as T } from "./tuning";
 import { levelForXp, masteryLevel } from "./xp";
 import { masteryTotals } from "./mastery";
@@ -190,7 +190,7 @@ export function gatherSpeedBreakdown(
 ) {
   const tool = getTool(state.lifeSkills?.equippedTools?.[skill]);
   const mLvl = masteryLevel(state.lifeSkills?.mastery?.[nodeId] ?? 0);
-  const toolSpeed = tool?.speed ?? 0;
+  const toolSpeed = toolSpeedOf(state, tool);
   const masterySpeed = (mLvl - 1) * T.masterySpeedPerLevel;
   const own = skillOwnSpeed(state, skill);
   // The Novice chapter of the spot's regional gazetteer (game/gazetteers.ts).

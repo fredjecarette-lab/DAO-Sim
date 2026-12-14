@@ -10,7 +10,7 @@ import {
   RealmTarget,
   ResourceKey,
 } from "../types/game";
-import { TOOLS } from "./skills/tools";
+import { FORGED_TOOL_SPEED, TOOLS } from "./skills/tools";
 import { SKILL_DEFS } from "./skills/skillDefs";
 import { REALM_TARGETS, getTechniqueMasteryLevel } from "./gameData";
 import { tierForLevel } from "../game/combatMath";
@@ -553,7 +553,7 @@ const toolStock = (tier: number, prefix: string): MerchantStockItem[] =>
     name: t.name,
     qty: 1,
     costStones: t.buyPrice ?? 0,
-    desc: `${SKILL_DEFS[t.skill].name} tool: +${Math.round(t.speed * 100)}% speed. Wield at Lv.${t.reqSkill}.`,
+    desc: `${SKILL_DEFS[t.skill].name} tool: +${Math.round(t.speed * 100)}% speed (one you forge: +${Math.round((t.speed + FORGED_TOOL_SPEED) * 100)}%). Wield at Lv.${t.reqSkill}.`,
   }));
 const mat = (id: string, key: ResourceKey, name: string, qty: number, cost: number, desc: string): MerchantStockItem => ({
   id,

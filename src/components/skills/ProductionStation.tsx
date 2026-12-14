@@ -174,7 +174,8 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
           onManageGear={props.onManageGear}
           onUpgradeForgeHouse={props.onOpenUpgrades ?? (() => undefined)}
           openLines={ZONES.map((_, zi) => zi).filter((zi) => zoneUnlocked(game, zi))}
-          toolsOwned={game.lifeSkills.toolsOwned}
+          toolsOwned={game.lifeSkills.toolsOwned.filter((id) => !game.lifeSkills.toolsBought?.includes(id))}
+          toolsBought={game.lifeSkills.toolsBought}
         />
       )}
       {station === "scribe" && (

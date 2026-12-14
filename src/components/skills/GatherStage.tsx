@@ -545,8 +545,8 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
                 <div className="relative" style={{ height: 124, width: 124 * 0.8 }}>
                   <img ref={(el) => void (rig.poseA = el)} src={poseA} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom" />
                   {poseB && <img ref={(el) => void (rig.poseB = el)} src={poseB} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom opacity-0" />}
-                  {extra.rest && <img ref={(el) => void (rig.poseRest = el)} src={extra.rest} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom opacity-0" />}
-                  {extra.yield && <img ref={(el) => void (rig.poseYield = el)} src={extra.yield} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom opacity-0" />}
+                  {extra.rest && <img ref={(el) => void (rig.poseRest = el)} src={extra.rest} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom opacity-0" style={extra.restStyle} />}
+                  {extra.yield && <img ref={(el) => void (rig.poseYield = el)} src={extra.yield} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom opacity-0" style={extra.yieldStyle} />}
                 </div>
               ) : (
                 <div className="hs-vignette relative" style={{ width: 80, height: 112 }}>

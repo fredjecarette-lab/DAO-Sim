@@ -4,7 +4,7 @@
 // (Lv.7 … Lv.91) unlocks a new seed. Garden rules (quality, soil) live in ../garden.ts.
 
 import type { CropDef, CropKey, GameState } from "../../types/game";
-import { getTool } from "./tools";
+import { getTool, toolSpeedOf } from "./tools";
 import { autoCraftXp } from "./recipes";
 import { levelForXp } from "./xp";
 
@@ -144,7 +144,7 @@ export function farmingGrowBonus(state: Pick<GameState, "skillXp" | "lifeSkills"
   const pet = state.lifeSkills?.pets?.includes(FARMING_PET_ID) ? FARMING_TUNING.petGrowSpeed : 0;
   // An equipped Spirit Hoe: crops grow faster (60% of the tool's speed).
   const hoe = getTool(state.lifeSkills?.equippedTools?.farming);
-  return (lvl - 1) * FARMING_TUNING.growSpeedPerLevel + pet + (hoe ? hoe.speed * 0.6 : 0);
+  return (lvl - 1) * FARMING_TUNING.growSpeedPerLevel + pet + (hoe ? toolSpeedOf(state, hoe) * 0.6 : 0);
 }
 
 /** Credited XP for a save from before the Farming skill (past harvests count). */

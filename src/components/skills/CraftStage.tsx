@@ -902,8 +902,8 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
                 <div className="relative" style={{ height: 124, width: 124 * 0.8 }}>
                   <img ref={poseRefA} src={poseA} alt="" decoding="async" className={cx("absolute inset-0 h-full w-full object-contain object-bottom transition-opacity duration-500", resting && "opacity-0")} />
                   {poseB && <img ref={poseRefB} src={poseB} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom opacity-0" />}
-                  {extra.rest && <img src={extra.rest} alt="" decoding="async" className={cx("absolute inset-0 h-full w-full object-contain object-bottom transition-opacity duration-500", !resting && "opacity-0")} />}
-                  {extra.yield && <img ref={poseRefYield} src={extra.yield} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom opacity-0" />}
+                  {extra.rest && <img src={extra.rest} alt="" decoding="async" className={cx("absolute inset-0 h-full w-full object-contain object-bottom transition-opacity duration-500", !resting && "opacity-0")} style={extra.restStyle} />}
+                  {extra.yield && <img ref={poseRefYield} src={extra.yield} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom opacity-0" style={extra.yieldStyle} />}
                   {station === "tempering" && <div ref={(el) => void (temper.current.aura = el)} className="tm-aura absolute inset-0" />}
                 </div>
               ) : (

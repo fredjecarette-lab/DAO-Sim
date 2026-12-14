@@ -39,8 +39,9 @@ const TIER_ROWS: {
   materials: Partial<Record<ResourceKey, number>>;
   buyPrice?: number;
 }[] = [
-  { node: 0, metal: "Copper", speed: 0.05, doubleChance: 0, stones: 15, materials: { copper_ore: 3, spirit_bamboo: 2 }, buyPrice: 60 },
-  { node: 1, metal: "Cold Iron", speed: 0.1, doubleChance: 0.02, stones: 60, materials: { cold_iron: 4, ironwood: 2 }, buyPrice: 260 },
+  // Merchants charge well over the forge's price (owner, Dec 2026: buying was so cheap nobody forged; was 60 / 260).
+  { node: 0, metal: "Copper", speed: 0.05, doubleChance: 0, stones: 15, materials: { copper_ore: 3, spirit_bamboo: 2 }, buyPrice: 300 },
+  { node: 1, metal: "Cold Iron", speed: 0.1, doubleChance: 0.02, stones: 60, materials: { cold_iron: 4, ironwood: 2 }, buyPrice: 1500 },
   { node: 3, metal: "Starsteel", speed: 0.15, doubleChance: 0.04, stones: 200, materials: { starsteel: 4, thunder_wood: 2, spirit_crystal: 1 } },
   { node: 5, metal: "Heaven Jade", speed: 0.22, doubleChance: 0.06, stones: 500, materials: { heaven_jade: 4, immortal_wood: 2, spirit_crystal: 2 } },
   { node: 6, metal: "Void", speed: 0.3, doubleChance: 0.08, stones: 900, materials: { void_essence: 4, wutong_wood: 2 } },
@@ -120,3 +121,15 @@ export const TOOLS: ToolDef[] = (Object.keys(TOOL_KIND) as ToolSkill[]).flatMap(
 export function getTool(id: string | undefined | null): ToolDef | undefined {
   return id ? TOOLS.find((t) => t.id === id) : undefined;
 }
+
+/** A tool you forged yourself is fitted to your hand: this much more speed than one bought from a merchant
+ *  (owner, Dec 2026: “encourage forging them instead”). */
+export const FORGED_TOOL_SPEED = 0.05;
+
+type ToolOwner = { lifeSkills?: { toolsOwned?: string[]; toolsBought?: string[] } | null };
+/** Owned and forged by you (not bought). */
+export const isOwnMake = (state: ToolOwner, id: string) =>
+  Boolean(state.lifeSkills?.toolsOwned?.includes(id)) && !state.lifeSkills?.toolsBought?.includes(id);
+/** A tool's speed in your hands: its own, and FORGED_TOOL_SPEED more if you forged it. */
+export const toolSpeedOf = (state: ToolOwner, tool: ToolDef | undefined) =>
+  tool ? tool.speed + (isOwnMake(state, tool.id) ? FORGED_TOOL_SPEED : 0) : 0;

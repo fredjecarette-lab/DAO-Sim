@@ -64,7 +64,7 @@ import { CROP_DEFS, cropUnlocked, farmingHarvestXp } from "../data/skills/farmin
 import { BLESSINGS, MEDITATION_SPOTS, getMeditationSpot } from "../data/skills/inner";
 import { milestoneReward, petForSkill } from "../data/skills/milestones";
 import { SKILL_DEFS } from "../data/skills/skillDefs";
-import { TOOLS, getTool } from "../data/skills/tools";
+import { TOOLS, getTool, isOwnMake } from "../data/skills/tools";
 import {
   DISHES,
   TEMPERING_SESSIONS,
@@ -799,7 +799,7 @@ export function planCraft(state: GameState, station: JobStation, targetId: strin
         unitMs: Math.round(forgeDurationMs(Math.min(4, tool.tier - 1), bld("artifact_forge")) / speed),
         unitCost: { stones: tool.stones, resources: tool.materials },
         xp: fade(tool.xp, tool.reqForging),
-        blocked: need(tool.reqForging) ?? (state.lifeSkills.toolsOwned.includes(tool.id) ? "Already owned" : null),
+        blocked: need(tool.reqForging) ?? (isOwnMake(state, tool.id) ? "Already owned" : null),
       };
     }
     const r = FORGE_RECIPES.find((x) => x.id === targetId);
@@ -1007,6 +1007,7 @@ export function finishLifeCraftUnit(prev: GameState, job: TimedJob): GameState |
       lifeSkills: {
         ...prev.lifeSkills,
         toolsOwned: owned,
+        toolsBought: (prev.lifeSkills.toolsBought ?? []).filter((id) => id !== tool.id),
         equippedTools: autoEquip ? { ...prev.lifeSkills.equippedTools, [tool.skill]: tool.id } : prev.lifeSkills.equippedTools,
       },
       discoveredIds: discover(prev.discoveredIds, [`tool:${tool.id}`]),

@@ -12,7 +12,9 @@ import {
 import { MAIN_STORY_CHAPTERS, evaluateStoryObjective, getActiveBondCommissions } from "../../data/storyQuests";
 import { taleRestLabel, taleRestLine } from "../../game/taleRest";
 import { daoAffordableCount } from "../../data/skillsAndQuests";
-import { breakthroughReadiness, BREAKTHROUGH_PLACE } from "../../data/breakthrough";
+import { breakthroughReadiness, BREAKTHROUGH_PLACE, type BreakthroughItem } from "../../data/breakthrough";
+import { CROP_DEFS } from "../../data/skills/farming";
+import type { CropKey } from "../../types/game";
 import { readyBountyCount } from "../../game/bounties";
 import { expeditionDef } from "../../game/expeditions";
 import type { GameState, JumpTarget } from "../../types/game";
@@ -202,6 +204,18 @@ export function buildBlocker(game: GameState, id: string): "max" | "busy" | "cos
   return null;
 }
 
+/** What to do about a missing breakthrough offering, short ("plant one · 18 min", "harvest it", "growing · 12 min"). */
+function missingHint(game: GameState, item: BreakthroughItem, now: number): string | null {
+  if (item.source !== "farm") return item.source === "alchemy" ? "brew it" : item.source === "forge" ? "forge it" : "write it";
+  const crop = CROP_DEFS[item.key as CropKey];
+  if (!crop) return null;
+  const plots = (game.plots ?? []).filter((p) => p.crop === item.key);
+  if (plots.some((p) => p.endTime <= now)) return "harvest it";
+  const growing = plots.filter((p) => p.endTime > now).map((p) => p.endTime - now);
+  if (growing.length) return `growing · ${Math.max(1, Math.ceil(Math.min(...growing) / 60_000))} min`;
+  return `plant one · ${Math.round(crop.time / 60_000)} min`;
+}
+
 /** All current suggestions in priority order (first = most important). */
 export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
   const realm = REALMS[game.realmIndex] ?? REALMS[0];
@@ -256,15 +270,20 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       action: { kind: "breakthrough" },
     });
   } else if (breakStage.stage === "prepare") {
-    // To the hall that makes the first thing still missing (the Abode only shows the list).
+    // To the hall that makes the first thing still missing (the Abode only shows the list), with what to do there.
+    // Once the dantian reserve is full too, idle Qi is lost, so the slip says so (owner's save, Dec 2026: Qi sat full
+    // for hours over one Jade Lotus while seeds waited in the bag).
     const first = breakStage.firstMissing;
     const place = first ? BREAKTHROUGH_PLACE[first.source] : null;
+    const c = game.cultivation;
+    const overflowing = Boolean(c) && c!.reserve >= calculateEconomyRates(game).cultivation.reserveCap - 1;
+    const hint = first ? missingHint(game, first, now) : null;
     out.push({
       id: "breakthrough",
       glyph: "備",
-      tone: "ink",
-      title: "Prepare for breakthrough",
-      sub: `Missing: ${breakStage.missing.join(", ")}`,
+      tone: overflowing ? "gold" : "ink",
+      title: overflowing ? "Qi going to waste" : "Prepare for breakthrough",
+      sub: `Missing: ${breakStage.missing.join(", ")}${hint ? ` · ${hint}` : ""}`,
       cta: place ? place.cta : "Cultivate",
       action: place ? { kind: "jump", tab: "sect", sub: place.sub } : { kind: "jump", tab: "cultivate", sub: "abode" },
     });

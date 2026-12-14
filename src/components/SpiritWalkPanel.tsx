@@ -44,14 +44,16 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
   onResolveEncounter,
 }) => {
   const [autoStroll, setAutoStroll] = useState(false);
+  // The latest stride, read by the timer: the parent passes a new function on every game tick (each second), and a
+  // timer restarted with it never reached its 2.2 s, so Auto did nothing.
+  const stride = useRef(onStride);
+  stride.current = onStride;
 
   useEffect(() => {
     if (!autoStroll || activeEncounter) return;
-    const id = window.setInterval(() => {
-      onStride();
-    }, 2200);
+    const id = window.setInterval(() => stride.current(), 2200);
     return () => window.clearInterval(id);
-  }, [autoStroll, activeEncounter, onStride]);
+  }, [autoStroll, activeEncounter]);
 
   // Measured scene width: the tiled ink layers cover it and the walkers sit on the path.
   const sceneRef = useRef<HTMLDivElement>(null);
@@ -203,7 +205,11 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
             variant={autoStroll ? "jade" : "ghost"}
             size="lg"
             aria-pressed={autoStroll}
-            onClick={() => setAutoStroll((prev) => !prev)}
+            onClick={() => {
+              // The first stride at once, so the tap is answered; then one every couple of seconds.
+              if (!autoStroll && !activeEncounter) onStride();
+              setAutoStroll(!autoStroll);
+            }}
             icon={autoStroll ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
           >
             {autoStroll ? "Pause" : "Auto"}

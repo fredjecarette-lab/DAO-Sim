@@ -33,9 +33,35 @@ export const HERO_EXTRA_POSES: Record<HeroSceneSkill, { rest: string; yield: str
 export const heroRestId = (skill: string) => `${skill}_rest`;
 export const heroYieldId = (skill: string) => `${skill}_yield`;
 
-/** The Sovereign's extra stances at a craft, where painted ("mid" copies, drawn in a scene). */
-export function heroExtraPoses(skill: string): { rest?: string; yield?: string } {
-  return { rest: artFor("figures/gather", heroRestId(skill), "mid"), yield: artFor("figures/gather", heroYieldId(skill), "mid") };
+/** Stances painted at a larger figure scale than his work poses (the head measured against the work poses'), so
+ *  he would grow when one fades in (owner, Dec 2026). Each is drawn this much smaller, feet on the same ground. */
+export const HERO_POSE_SCALE: Record<string, number> = {
+  alchemy_rest: 0.74,
+  alchemy_yield: 0.78,
+  foraging_rest: 0.74,
+  hunting_rest: 0.72,
+  cooking_rest: 0.88,
+  fishing_rest: 0.88,
+};
+/** Style for a pose picture: scaled down to match the work poses where painted bigger (still, never animated). */
+export const heroPoseStyle = (poseId: string): { transform: string; transformOrigin: string } | undefined => {
+  const s = HERO_POSE_SCALE[poseId];
+  return s ? { transform: `scale(${s})`, transformOrigin: "50% 100%" } : undefined;
+};
+
+/** The Sovereign's extra stances at a craft, where painted ("mid" copies, drawn in a scene), with their scale. */
+export function heroExtraPoses(skill: string): {
+  rest?: string;
+  yield?: string;
+  restStyle?: ReturnType<typeof heroPoseStyle>;
+  yieldStyle?: ReturnType<typeof heroPoseStyle>;
+} {
+  return {
+    rest: artFor("figures/gather", heroRestId(skill), "mid"),
+    yield: artFor("figures/gather", heroYieldId(skill), "mid"),
+    restStyle: heroPoseStyle(heroRestId(skill)),
+    yieldStyle: heroPoseStyle(heroYieldId(skill)),
+  };
 }
 
 /** A companion's two work poses at this craft: only at their own craft, and only once both are painted. */

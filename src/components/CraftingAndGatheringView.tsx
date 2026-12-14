@@ -30,7 +30,7 @@ import {
   StewardStationId,
 } from "../types/game";
 import { LoreArchiveView } from "./LoreArchiveView";
-import { TOOLS, TOOL_KIND } from "../data/skills/tools";
+import { FORGED_TOOL_SPEED, TOOLS, TOOL_KIND } from "../data/skills/tools";
 import { GATHERING_SKILLS, SKILL_DEFS } from "../data/skills/skillDefs";
 import { currentActivity } from "../game/skillsEngine";
 import { LoreCategoryId } from "../data/loreArchive";
@@ -243,7 +243,10 @@ interface ForgePanelProps {
   onUpgradeForgeHouse: () => void;
   onForgeItem: (recipeId: string) => void;
   /** Gathering tools already owned (Tools filter). */
+  /** Tools you forged yourself (a bought one can still be forged, for the forged bonus). */
   toolsOwned?: string[];
+  /** Tools bought from a merchant. */
+  toolsBought?: string[];
   /** Hunting-ground gear lines you can see (zones opened). */
   openLines?: number[];
   /** Equipment, tempering and salvage live in Character › Hero / Bag. */
@@ -347,6 +350,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
   onForgeItem,
   onManageGear,
   toolsOwned = [],
+  toolsBought = [],
   openLines = [0],
   status,
   toolbar,
@@ -589,6 +593,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
               stones={stones}
               resources={resources}
               toolsOwned={toolsOwned}
+              toolsBought={toolsBought}
               busy={busy}
               onForge={onForgeItem}
             />
@@ -679,13 +684,17 @@ const ToolRecipeList: React.FC<{
   stones: number;
   resources: Record<ResourceKey, number>;
   toolsOwned: string[];
+  toolsBought: string[];
   busy: boolean;
   onForge: (toolId: string) => void;
-}> = ({ tools, forgingLevel, stones, resources, toolsOwned, busy, onForge }) => {
+}> = ({ tools, forgingLevel, stones, resources, toolsOwned, toolsBought, busy, onForge }) => {
   const { now, later } = splitSoon(tools, (t) => forgingLevel >= t.reqForging);
   const sleek = useSleek();
   const row = (tool: (typeof TOOLS)[number]) => {
     const owned = toolsOwned.includes(tool.id);
+    const bought = !owned && toolsBought.includes(tool.id);
+    // What the tool gives once forged here: its own speed and the forged bonus.
+    const forgedPct = Math.round((tool.speed + FORGED_TOOL_SPEED) * 100);
     const skillOk = forgingLevel >= tool.reqForging;
     const matsOk = Object.entries(tool.materials).every(([k, amt]) => (resources[k as ResourceKey] ?? 0) >= (amt ?? 0));
     const canCraft = !owned && skillOk && matsOk && stones >= tool.stones && !busy;
@@ -699,9 +708,10 @@ const ToolRecipeList: React.FC<{
           tags={
             <>
               <Tag tone="gold">{SKILL_DEFS[tool.skill].name}</Tag>
-              <Tag>+{Math.round(tool.speed * 100)}% speed</Tag>
+              <Tag>+{forgedPct}% speed</Tag>
               {tool.doubleChance ? <Tag>+{Math.round(tool.doubleChance * 100)}% double</Tag> : null}
               <Tag>Wield Lv.{tool.reqSkill}</Tag>
+              {bought && <Tag>Bought · +{Math.round(tool.speed * 100)}%</Tag>}
             </>
           }
           batch={{ count: 1, all: false }}
@@ -725,10 +735,13 @@ const ToolRecipeList: React.FC<{
           <div className="min-w-0 flex-1">
             <div className="truncate text-[14px] font-bold leading-tight text-ink">{tool.name}</div>
             <div className="text-[11.5px] font-semibold text-gold">
-              {SKILL_DEFS[tool.skill].name} · +{Math.round(tool.speed * 100)}% speed
+              {SKILL_DEFS[tool.skill].name} · +{forgedPct}% speed
               {tool.doubleChance ? ` · +${Math.round(tool.doubleChance * 100)}% double` : ""} · +{tool.xp} XP
             </div>
-            <p className="text-[11.5px] leading-snug text-ink-3">Wield at {SKILL_DEFS[tool.skill].name} Lv.{tool.reqSkill}</p>
+            <p className="text-[11.5px] leading-snug text-ink-3">
+              Wield at {SKILL_DEFS[tool.skill].name} Lv.{tool.reqSkill}
+              {bought ? ` · bought one: +${Math.round(tool.speed * 100)}%` : ""}
+            </p>
           </div>
         </div>
         <div className="mt-2 flex items-center gap-2">

@@ -228,7 +228,7 @@ import { skillOwnSpeed } from "../src/data/skills/bonuses";
 import { SKILL_DEFS } from "../src/data/skills/skillDefs";
 
 import { createGearInstance, getEffectiveGearStats, getGearSalvageEssence, RARITY_MULT, RESOURCES as ALL_RESOURCES } from "../src/data/craftingData";
-import { TOOLS as ALL_TOOLS } from "../src/data/skills/tools";
+import { TOOLS as ALL_TOOLS, FORGED_TOOL_SPEED, isOwnMake, toolSpeedOf } from "../src/data/skills/tools";
 import { acquisitionsBetween } from "../src/game/acquisitions";
 import { hallBuildFactor, UNMASTERED_BUILD_FACTOR } from "../src/data/timedActions";
 import { passesGate } from "../src/game/storyGate";
@@ -726,6 +726,22 @@ test("hurrying the builders costs a premium that grows with the hall's level", (
   assert.ok(hurryBuildCost(job(4), 1, now, 5) > 40_000, "a Lv.5 hall was too cheap to rush");
   assert.ok(hurryBuildCost(job(0.05), 0.5, now, 1) >= 500, "even the first restoration has a price");
   assert.ok(hurryBuildCost(job(1), 1, now, 6) > hurryBuildCost(job(1), 1, now, 2));
+});
+
+test("a tool you forge works better than one bought, and a bought one can still be forged", () => {
+  const base = fresh();
+  const copper = ALL_TOOLS.find((t) => t.tier === 1 && t.buyPrice)!;
+  // Merchants charge well over the forge's price.
+  for (const t of ALL_TOOLS) if (t.buyPrice) assert.ok(t.buyPrice >= t.stones * 10, `${t.id} sells too cheap`);
+  const bought = { ...base, lifeSkills: { ...base.lifeSkills, toolsOwned: [copper.id], toolsBought: [copper.id] } } as typeof base;
+  const forged = { ...base, lifeSkills: { ...base.lifeSkills, toolsOwned: [copper.id], toolsBought: [] } } as typeof base;
+  // Older saves (no bought list) count what they own as forged.
+  const old = { ...base, lifeSkills: { ...base.lifeSkills, toolsOwned: [copper.id], toolsBought: undefined } } as typeof base;
+  assert.ok(!isOwnMake(bought, copper.id) && isOwnMake(forged, copper.id) && isOwnMake(old, copper.id));
+  assert.ok(Math.abs(toolSpeedOf(forged, copper) - toolSpeedOf(bought, copper) - FORGED_TOOL_SPEED) < 1e-9);
+  const rich = { ...bought, stones: 1e6, resources: { ...bought.resources, ...Object.fromEntries(Object.keys(copper.materials).map((k) => [k, 99])) } } as typeof base;
+  assert.ok(!planCraft(rich, "forge", copper.id)?.blocked, "a bought tool should be forgeable anew");
+  assert.equal(planCraft({ ...rich, lifeSkills: forged.lifeSkills } as typeof base, "forge", copper.id)?.blocked, "Already owned");
 });
 
 test("the Collection Log: keepsakes from the hunt, gear from the bag, ranks and the rare-find card", () => {

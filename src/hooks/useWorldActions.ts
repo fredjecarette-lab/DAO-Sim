@@ -137,6 +137,7 @@ export function useWorldActions(
         nextLife = {
           ...prev.lifeSkills,
           toolsOwned: [...prev.lifeSkills.toolsOwned, item.itemKey],
+          toolsBought: [...(prev.lifeSkills.toolsBought ?? []), item.itemKey],
           equippedTools:
             tool && (!cur || cur.tier < tool.tier) && lvl >= tool.reqSkill
               ? { ...prev.lifeSkills.equippedTools, [tool.skill]: tool.id }

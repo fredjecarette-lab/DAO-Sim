@@ -68,6 +68,7 @@ export function normalizeSkillsState(raw: unknown): SkillsState {
   return {
     mastery: numRecord(r.mastery),
     toolsOwned: strArray(r.toolsOwned),
+    toolsBought: strArray(r.toolsBought),
     equippedTools: isObj(r.equippedTools) ? (r.equippedTools as SkillsState["equippedTools"]) : {},
     dishes: numRecord(r.dishes),
     provisionDishId: typeof r.provisionDishId === "string" ? r.provisionDishId : null,

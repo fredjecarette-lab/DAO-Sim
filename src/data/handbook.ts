@@ -476,7 +476,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "The extra spots' materials are wanted at home: a region's gems go into its jewellery, its extra woods into wards, greaves and boots, its beast parts into crowns, mantles and bracers, and its herbs and fish into dishes and pills of that level. All of them go into the region's specialty talisman.",
           "Every region has a **specialty**: a talisman written at the Talisman Desk from what all five crafts gather there (every spot) and the region's hunting trophy. Using one gives a strong buff for an hour; the first one you write of each kind adds a small bonus for good (14 to collect).",
           "Working one location builds its **mastery** (faster, more double drops).",
-          "**Tools** from the Forge add up to +75% speed. Win the gathering minigame for an instant bundle of actions.",
+          "**Tools** from the Forge add up to +80% speed. A tool you forge yourself works **+5% faster** than the same one bought in a city (and merchants charge well over the forge's cost); a bought tool can still be forged anew. Win the gathering minigame for an instant bundle of actions.",
           "Each gathering page lists its materials **by region** or as **all materials** (one list, in the order they open, with the level each needs), and shows the tool **in your hand**, your total speed and double-find chance; open **Where your speed comes from** to see every source (tool, spot mastery, the skill’s building, pet and root, meals and blessings, companions, cultivation, and the bonuses shared by all gathering crafts).",
           "Assign a companion as **overseer** of a skill: they gather at 25–50% of your speed alongside you (materials only, no XP).",
         ],

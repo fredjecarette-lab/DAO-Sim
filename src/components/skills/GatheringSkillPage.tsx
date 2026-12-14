@@ -20,7 +20,7 @@ import { masteryTotals } from "../../data/skills/mastery";
 import { masteryProgress } from "../../data/skills/xp";
 import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import { SKILL_TUNING } from "../../data/skills/tuning";
-import { TOOLS, getTool, type ToolSkill } from "../../data/skills/tools";
+import { FORGED_TOOL_SPEED, TOOLS, getTool, toolSpeedOf, type ToolSkill } from "../../data/skills/tools";
 import { canUseNode, overseerSpeed, skillLevel } from "../../game/skillsEngine";
 import { NewTag, OutgrownTag, xpLabel } from "./skillUi";
 import { GazetteerStrip } from "../world/Gazetteer";
@@ -628,12 +628,15 @@ export const ToolsTab: React.FC<{ game: GameState; skill: ToolSkill; actions: Li
       <ScrollHeader title="Tools" meta={equipped ? equipped.name : "None equipped"} />
       <p className="mb-2 text-[12px] leading-snug text-ink-3">
         {skill === "farming"
-          ? "Forged at the Artifact Forge · a better hoe grows every crop faster"
-          : "Forged at the Artifact Forge · first two tiers sold in cities · better tools: faster, more doubles"}
+          ? "Forged at the Artifact Forge · a better hoe grows every crop faster · forged beats bought"
+          : "Forged at the Artifact Forge · first two tiers sold in cities · forged beats bought"}
       </p>
       <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
         {tools.map((t) => {
           const owned = game.lifeSkills.toolsOwned.includes(t.id);
+          const bought = owned && Boolean(game.lifeSkills.toolsBought?.includes(t.id));
+          // Owned: what it gives in your hand; not yet owned: what a forged one gives.
+          const sp = owned ? toolSpeedOf(game, t) : t.speed + FORGED_TOOL_SPEED;
           const isEq = equipped?.id === t.id;
           const canWield = level >= t.reqSkill;
           return (
@@ -642,8 +645,9 @@ export const ToolsTab: React.FC<{ game: GameState; skill: ToolSkill; actions: Li
               <div className="min-w-0 flex-1">
                 <div className="truncate text-[13.5px] font-bold text-ink">{t.name}</div>
                 <div className="text-[11.5px] text-ink-3">
-                  {skill === "farming" ? `+${pct(t.speed * 0.6)} growth` : `+${pct(t.speed)} speed`}
+                  {skill === "farming" ? `+${pct(sp * 0.6)} growth` : `+${pct(sp)} speed`}
                   {t.doubleChance && skill !== "farming" ? ` · +${pct(t.doubleChance)} double` : ""} · wield Lv.{t.reqSkill}
+                  {bought ? " · bought" : ""}
                 </div>
               </div>
               {isEq ? (

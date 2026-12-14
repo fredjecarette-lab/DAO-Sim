@@ -104,7 +104,7 @@ export function useLifeSkillActions(setGame: Dispatch<SetStateAction<GameState>>
           const bought: GameState = {
             ...g,
             stones: g.stones - tool.buyPrice,
-            lifeSkills: { ...g.lifeSkills, toolsOwned: [...g.lifeSkills.toolsOwned, toolId] },
+            lifeSkills: { ...g.lifeSkills, toolsOwned: [...g.lifeSkills.toolsOwned, toolId], toolsBought: [...(g.lifeSkills.toolsBought ?? []), toolId] },
             discoveredIds: g.discoveredIds.includes(`tool:${toolId}`) ? g.discoveredIds : [...g.discoveredIds, `tool:${toolId}`],
           };
           return equipTool(bought, toolId) ?? bought;

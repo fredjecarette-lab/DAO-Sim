@@ -91,6 +91,9 @@ export interface SkillsState {
   mastery: Record<string, number>;
   /** Tool ids crafted / bought. */
   toolsOwned: string[];
+  /** Of those, the ones bought from a merchant rather than forged (a forged tool works better: tools.ts
+   *  FORGED_TOOL_SPEED). Optional: older saves count every tool they own as forged. */
+  toolsBought?: string[];
   /** Equipped tool per gathering skill. */
   /** Equipped tool per gathering skill (and Farming's hoe). */
   equippedTools: Partial<Record<GatheringSkillId | "farming", string>>;

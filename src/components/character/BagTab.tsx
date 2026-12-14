@@ -29,7 +29,7 @@ import { GATHERING_NODES } from "../../data/craftingData";
 import { RARE_FIND } from "../../data/skills/nodes";
 import { NEW_RESOURCE_DEFS } from "../../data/skills/items";
 import { DISHES, DishDef } from "../../data/skills/recipes";
-import { TOOLS, ToolDef } from "../../data/skills/tools";
+import { TOOLS, ToolDef, isOwnMake, toolSpeedOf } from "../../data/skills/tools";
 import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import { itemSellPrice } from "../../game/skillsEngine";
 import type { LifeSkillActions } from "../../hooks/useLifeSkillActions";
@@ -433,8 +433,9 @@ export const BagTab: React.FC<BagTabProps> = ({
         return (
           <>
             <p className="text-[13px] leading-relaxed text-ink-2">
-              +{Math.round(t.speed * 100)}% speed
+              +{Math.round(toolSpeedOf(game, t) * 100)}% speed
               {t.doubleChance ? ` · +${Math.round(t.doubleChance * 100)}% double drops` : ""} · wield at {SKILL_DEFS[t.skill].name} Lv.{t.reqSkill}
+              {isOwnMake(game, t.id) ? " · forged" : " · bought"}
             </p>
             <div className="mt-3 grid grid-cols-2 gap-2">
               <Button variant="jade" size="sm" disabled={equipped} onClick={() => lifeActions?.equipTool(t.id)}>

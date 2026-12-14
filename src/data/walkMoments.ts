@@ -619,7 +619,12 @@ function memoryMoment(state: GameState, c: Companion, list: Memory[]): Built | n
 export const walkTidbitsFor = (c: Companion): WalkTidbit[] => (WALK_TIDBITS[c.id] ?? []).filter((t) => (c.affection ?? 0) >= t.minAffection);
 
 function tidbitMoment(c: Companion, t: WalkTidbit): Built {
-  const art = t.look && artFor("looks", `${c.id}_${t.look}`) && openLooks(c).length > 0 ? { category: "looks", id: `${c.id}_${t.look}` } : undefined;
+  // Its own painting if there is one, else the outfit it is told in, once they have been seen in it.
+  const art = artFor("walkstories", t.id)
+    ? { category: "walkstories", id: t.id, wide: true }
+    : t.look && artFor("looks", `${c.id}_${t.look}`) && openLooks(c).length > 0
+      ? { category: "looks", id: `${c.id}_${t.look}` }
+      : undefined;
   return {
     kind: "companion",
     title: t.title,

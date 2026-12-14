@@ -48,6 +48,7 @@ import {
   ArtSeal,
   Seal,
   Sheet,
+  SmoothCollapse,
   Stagger,
   cx,
 } from "./ui";
@@ -107,6 +108,14 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
   void onStartGather;
   void onStopGather;
   const owned = RESOURCE_LIST.filter((r) => (resources[r.key] ?? 0) > 0);
+  const byCount = [...owned].sort((a, b) => (resources[b.key] ?? 0) - (resources[a.key] ?? 0));
+  const materialTile = (res: (typeof owned)[number]) => (
+    <div key={res.key} className="min-w-0">
+      <ItemIcon kind="resource" itemKey={res.key} />
+      <div className="mt-0.5 line-clamp-2 break-words text-[11px] leading-tight text-ink-3">{res.name}</div>
+      <div className="text-[11.5px] font-bold leading-none tabular-nums text-ink">{formatNum(resources[res.key] ?? 0)}</div>
+    </div>
+  );
   const [allMaterials, setAllMaterials] = useState(false);
   // The work-crew steward (the Garden Keeper is chosen at the Herb Terrace). Each craft's own overseer is set on its page.
   const crew = STEWARD_STATIONS.find((st) => st.id === "workshop");
@@ -194,18 +203,13 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
       <Panel>
         <ScrollHeader title="Materials" meta={`${owned.length} kinds`} />
         {owned.length === 0 && <p className="text-[12px] text-ink-3">Nothing gathered yet.</p>}
-        <Stagger className="grid grid-cols-5 gap-x-1.5 gap-y-2">
-          {(allMaterials ? owned : [...owned].sort((a, b) => (resources[b.key] ?? 0) - (resources[a.key] ?? 0)).slice(0, 10)).map((res) => {
-            const count = resources[res.key] ?? 0;
-            return (
-              <div key={res.key} className="min-w-0">
-                <ItemIcon kind="resource" itemKey={res.key} />
-                <div className="mt-0.5 line-clamp-2 break-words text-[11px] leading-tight text-ink-3">{res.name}</div>
-                <div className="text-[11.5px] font-bold leading-none tabular-nums text-ink">{formatNum(count)}</div>
-              </div>
-            );
-          })}
-        </Stagger>
+        {/* The rest fold out below the ten (in the same order), so nothing already shown moves or reshuffles. */}
+        <Stagger className="grid grid-cols-5 gap-x-1.5 gap-y-2">{byCount.slice(0, 10).map(materialTile)}</Stagger>
+        {byCount.length > 10 && (
+          <SmoothCollapse open={allMaterials}>
+            <div className="grid grid-cols-5 gap-x-1.5 gap-y-2 pt-2">{byCount.slice(10).map(materialTile)}</div>
+          </SmoothCollapse>
+        )}
         {owned.length > 10 && (
           <button
             type="button"

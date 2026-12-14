@@ -134,7 +134,7 @@ import { computeMarks, effectiveMarks, marksBonuses } from "../src/game/daoMarks
 import { rebirthState } from "../src/hooks/useCultivationActions";
 import { BREAKTHROUGH_FAIL_LOSS, afterBreakthroughFailure, inscriptionCost, writeInscription } from "../src/game/cultivationEngine";
 import { qiAtLayerStart, realmQiTotal } from "../src/data/cultivation/layers";
-import { BREAKTHROUGH_TUNING, finalBreakthroughChance, rawBreakthroughChance } from "../src/data/breakthrough";
+import { BREAKTHROUGH_TUNING, checkBreakthrough, finalBreakthroughChance, rawBreakthroughChance } from "../src/data/breakthrough";
 import { BUILDINGS } from "../src/data/gameData";
 import { bondGate, bondGateText, checkOptionRequirements, flagClosed, getCompanionMilestones, nextAuthoredTalk, openOptions } from "../src/data/guidedDialogue";
 import { DOMAIN_COURTS } from "../src/data/domains";
@@ -702,6 +702,20 @@ test("mastery: a lasting XP bonus, and (when chosen) an idle hunt moves on once 
   // The bonus is capped.
   const many = { ...g, martial: { ...g.martial!, kills: Object.fromEntries(ZONES.flatMap((z) => z.monsters.map((m) => [m.id, MASTERY_KILLS]))) } } as GameState;
   assert.equal(masteryXpBonus(many), 0.5);
+});
+
+test("the breakthrough slip says when Qi goes to waste and what to do about a missing herb", () => {
+  const base = normalizeState(JSON.parse(JSON.stringify(defaultState())));
+  const now = 2_000_000_000_000;
+  const full = { ...base, realmIndex: 2, qi: CULTIVATION_TUNING.realmQi[2], pills: { ...base.pills, qiPill: 3 }, herbs: { ...base.herbs, lotus: 0 }, seeds: { ...base.seeds, lotus: 2 } } as GameState;
+  assert.ok(checkBreakthrough(full).items.some((i) => i.key === "lotus" && !i.ok), "the test expects a missing Jade Lotus");
+  const calm = getNextSteps({ ...full, cultivation: { ...full.cultivation!, reserve: 0 } }, now).find((x) => x.id === "breakthrough");
+  assert.equal(calm?.title, "Prepare for breakthrough");
+  assert.match(calm!.sub, /Jade Lotus · plant one · 18 min/);
+  const waste = getNextSteps({ ...full, cultivation: { ...full.cultivation!, reserve: 1e12 } }, now).find((x) => x.id === "breakthrough");
+  assert.equal(waste?.title, "Qi going to waste");
+  const ready = getNextSteps({ ...full, plots: [{ crop: "lotus", watered: false, endTime: now - 1, level: 0 }] } as GameState, now).find((x) => x.id === "breakthrough");
+  assert.match(ready!.sub, /harvest it/);
 });
 
 test("hurrying the builders costs a premium that grows with the hall's level", () => {

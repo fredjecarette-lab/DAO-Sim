@@ -128,6 +128,14 @@ const parts: Part[] = [];
   parts.push({ dir: "12_walk", title: "The Spirit Walk's roads", brief: "WALK_BRIEF.md", n: count(log), note: "each region's own walk strip, companions on the road, their 1,000-li keepsakes, waypoints and steles" });
 }
 
+// 13. The companions' walk stories (references: each one's portrait, figure and the outfits the stories name).
+{
+  const zip = path.join(stage, "walkstories.zip");
+  const log = tsx("walk-stories-brief.ts", "--zip", zip);
+  unzipTo(zip, path.join(stage, "13_walk_stories"));
+  parts.push({ dir: "13_walk_stories", title: "Walk stories", brief: "WALK_STORIES_BRIEF.md", n: count(log), note: "a painting for each companion's own stories, told on the Spirit Walk" });
+}
+
 const total = parts.reduce((s, p) => s + p.n, 0);
 const readme = [
   `# Sovereign of the Fated Dao: the full art brief (${total} pictures)`,

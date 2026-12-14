@@ -17,6 +17,7 @@ import { BRANCHES } from "../src/data/daoBranches";
 import { HANGOUTS } from "../src/game/livingTogether";
 import { TRIBULATIONS } from "../src/data/cultivation/tribulations";
 import { TRAIL_TIERS } from "../src/game/trails";
+import { WALK_TIDBITS } from "../src/data/walkTidbits";
 import fs from "node:fs";
 import path from "node:path";
 // The game data first: the roster and the dreams reach it through a cycle that only resolves in this order.
@@ -99,6 +100,8 @@ export function buildCatalogue(): Record<string, string[]> {
     steles: ZONES.flatMap((z) => [`${z.id}_0`, `${z.id}_1`]),
     together: roster.map((c) => c.id),
     roadgifts: roster.map((c) => c.id),
+    // A painting for each companion's own walk stories (data/walkTidbits): WALK_STORIES_BRIEF.md.
+    walkstories: Object.values(WALK_TIDBITS).flat().map((t) => t.id),
     maps: ["world", ...SECT_STYLES],
     cultivation: ["meridian_body"],
     minigames: MINIGAMES,

@@ -92,6 +92,9 @@ ${WALK_LAYERS.map((l) => `| \`${l}\` | ${LAYER_SPEC[l].size} | ${LAYER_SPEC[l].b
 
 - **The near layer's path must follow the red line** in \`references/walk/walk_near_path_guide.png\`: the hero's feet are
   placed on that curve, in every region (a bamboo track, a frozen trail, a causeway of black glass… but on that line).
+  The line only marks the place: never paint it red, and never copy the guide's sketched trees.
+- No dark bars or borders at the left and right ends; nothing solid below the far shapes; fore has no pale or dark
+  blocks, only low growth along its bottom strip.
 - Keep the upper half of the near and fore layers empty (the hero, the companion and the sky show there).
 - Soft ink, not busy: the game adds its own drifting mist and stardust on top.
 - Exact sizes, please: the game tiles them.

@@ -113,7 +113,9 @@ closer they grow.
 - Every companion must look **exactly** like their references (face, hair, colours, figure).
 - Mo Xuanye may appear where the scene has him; usually seen from behind, half turned or at the frame's edge, so the
   companion leads.
-- No text, no frames, no seals or signatures. Stele characters are carved but illegible.
+- **No text of any kind:** no captions, subtitles, speech bubbles, quoted lines from the story, labels or inset boxes
+  (the game shows the words). No frames, no white borders, no seals or signatures. Stele characters are carved but
+  illegible.
 - Story CGs, not poses: every scene shows someone **doing** something, in a real place, with depth, light and weather.
   Vary angle, distance, time of day and palette from picture to picture.
 
@@ -135,6 +137,12 @@ region painting. **Sky, far and mid matter most**; near and fore are welcome but
 | \`fore\` | 1680 × 560 | transparent except the bottom ~15% | low foreground: grass, reeds, stones, ice, ash |
 
 Keep the upper half of near and fore empty (the walkers and the sky show there). Soft ink, not busy: the game adds mist.
+
+- **The red line of the guide is only a position:** paint the path itself as that region's earth, stone, ice or ash,
+  like the common near layer. Never paint the red line, and never copy the guide's sketched trees.
+- **The edges:** no dark bars or borders at the left and right ends; the right edge runs straight into the left.
+- **Transparent where the table says:** nothing solid below the far shapes, and fore has no pale or dark blocks, only
+  low growth along its bottom strip.
 
 ${strips
   .map(({ zone, route, layers }) =>

@@ -7,6 +7,7 @@
 // wedding and dream placed by the bond it waited for). Your replies come from GameState.talkReplies, or for older talks
 // from the chat history still kept; when neither has them, the chapter shows her side alone.
 
+import { maidenOath } from "../data/domains/oath";
 import type { ChatMessage, Companion, GameState } from "../types/game";
 import { COMPANION_MOMENTS, COMPANION_TALKS, JOINT_SCENES, PAIR_ARCS, getCompanionPack } from "../data/companions";
 import { getCompanionBondQuest, laterText } from "../data/storyQuests";
@@ -317,10 +318,19 @@ export function buildCompanionBook(state: GameState, c: Companion): CompanionBoo
         rank: 0,
         seq,
         build: () =>
-          chapterOf(key, `${q.title} · ${roman(n)}`, step.title.replace(/^[IVXL]+\.\s*/, ""), [
-            { kind: "prose", text: step.desc },
-            { kind: "prose", text: step.rewardText },
-          ], artFor("tale", `${id}_court${n}`)),
+          chapterOf(
+            key,
+            `${q.title} · ${roman(n)}`,
+            step.title.replace(/^[IVXL]+\.\s*/, ""),
+            // Told as its scene where written (data/domains/oath), else the stage's summary.
+            maidenOath(id)?.stages[n - 1]?.length
+              ? maidenOath(id)!.stages[n - 1].flatMap((pg) => pg.text.split(/\n\n+/).map((t) => ({ kind: "prose" as const, text: t })))
+              : [
+                  { kind: "prose", text: step.desc },
+                  { kind: "prose", text: step.rewardText },
+                ],
+            artFor("tale", `${id}_court${n}`)
+          ),
       });
     } else if (kind === "pact") {
       const court = getDomainCourtByCompanion(id);

@@ -697,6 +697,11 @@ export interface MaidenQuestStep {
   reqHerbs?: Partial<Record<CropKey, number>>;
   reqIncense?: number;
   reqPower?: number;
+  /** Set at play time by game/realmOath.ts (oathStep): her realm's materials, a dish, pills and talismans. */
+  reqResources?: Partial<Record<ResourceKey, number>>;
+  reqDishes?: Record<string, number>;
+  reqPills?: Partial<Record<PillKey, number>>;
+  reqScrolls?: Partial<Record<ScrollKey, number>>;
   rewardText: string;
   affGain: number;
   trustGain?: number;

@@ -183,9 +183,13 @@ import { bondSceneDone } from "./ai/freeTalk";
 import { holdWedding, markMomentSeen, prepare, propose, takeConsort } from "./game/household";
 import { JOINT_SCENES, getCompanionPack } from "./data/companions";
 import { personalize } from "./game/playerName";
+import { maidenOath } from "./data/domains/oath";
+import { OathScene, type OathSceneData } from "./components/companions/OathScene";
 
 /** Throne Audience petitions by id (the audience scene keeps its case after the ruling marks it heard). */
 const PETITIONS_BY_ID = new Map(PETITIONS.map((p) => [p.id, p]));
+/** The fewest rounds a realm's Son of Destiny lasts in his showdown, however strong you are (runCombatRound). */
+const SHOWDOWN_MIN_ROUNDS = 8;
 
 
 /**
@@ -685,6 +689,7 @@ export default function App() {
   // Phase 8: one-time spirit root awakening (new characters after creation; old saves on load).
 
   const [pivotalScene, setPivotalScene] = useState<PivotalSceneData | null>(null);
+  const [oathScene, setOathScene] = useState<OathSceneData | null>(null);
   /** A won campaign's spoils of war, shown in their card once the verdict scene closes (game/campaignSpoils.ts). */
   const [warSpoils, setWarSpoils] = useState<WarSpoils | null>(null);
   // Main story: the scroll to read and continue the current scene, the Chronicle (the story so far)
@@ -1970,7 +1975,11 @@ export default function App() {
     }${totalHeal > 0 ? ` · +${totalHeal} HP` : ""}`;
 
     const stamp = Date.now();
-    const rawEnemyHp = Math.max(0, combat.enemyHp - totalDmg);
+    // A Son of Destiny's showdown lasts at least SHOWDOWN_MIN_ROUNDS rounds however strong you are (owner, Dec 2026:
+    // the realm's fall should not be over in a second): each round he can lose at most his share of them, so the
+    // taunt, his luck's flare at half health and his last word all play.
+    const showdownFloor = target ? Math.ceil(combat.enemyMaxHp * Math.max(0, 1 - combat.turn / SHOWDOWN_MIN_ROUNDS)) : 0;
+    const rawEnemyHp = Math.max(Math.min(combat.enemyHp, showdownFloor), Math.max(0, combat.enemyHp - totalDmg));
     if (rawEnemyHp <= 0) {
       if (!silent) sound.breakthrough();
       // The Son of Destiny's last word (data/invaderLines.ts).
@@ -2451,7 +2460,10 @@ export default function App() {
       protagonistPortrait: protagonistPortraitUrl,
       protagonistFilter: economy.costume.portraitFilter,
       protagonistName: game.protagonist.name,
-      narrative: verdictText,
+      // Her own word on your verdict (data/domains/oath), after what became of her realm.
+      narrative: maidenOath(target.linkedCompanionId)?.verdict[verdict]
+        ? `${verdictText}\n\n${personalize(maidenOath(target.linkedCompanionId)!.verdict[verdict])}`
+        : verdictText,
       statLine:
         verdict === "takeover"
           ? `Domain Dominated · ${target.rulerName} Pledges Tribute`
@@ -3526,6 +3538,32 @@ export default function App() {
     const sworn = stageNum >= questDef.steps.length;
     const painted = courtTaleArt(comp, stageNum);
     const domain = artFor("domains", questDef.realmId, "mid");
+    const affWord = comp.gender === "male" ? "Brotherhood" : "Affection";
+    const statLine = `+${step.insightGain} Dao Insight · +${step.affGain} ${affWord}${step.trustGain ? ` · +${step.trustGain} Trust` : ""}`;
+    // Written as scenes (data/domains/oath): pages over the stage's painting, and the Sworn ceremony after the vow.
+    const writing = maidenOath(comp.id);
+    const pages = writing?.stages[stepIndex];
+    if (writing && pages?.length) {
+      setOathScene({
+        companion: comp,
+        stepIndex,
+        stageTitle: step.title.replace(/^[IVXL]+\.\s*/, ""),
+        pages,
+        art: painted ?? domain,
+        statLine,
+        sworn: sworn
+          ? {
+              title: writing.swornTitle,
+              line: writing.swornLine,
+              realmName: REALM_TARGETS.find((t) => t.id === questDef.realmId)?.name ?? "",
+              realmArt: artFor("domains", questDef.realmId),
+              keepsake: keepsake ? keepsakeOf(keepsake) : null,
+              onToCourt: () => handleActionJump("expeditions", `court:${questDef.realmId}`),
+            }
+          : undefined,
+      });
+      return;
+    }
     setPivotalScene({
       id: `court_scene_${comp.id}_${stepIndex}_${Date.now()}`,
       kind: sworn ? "elevation" : "recruit",
@@ -3553,6 +3591,15 @@ export default function App() {
         : {}),
     });
   };
+
+  // Dev only: open a realm sovereign's court stage from the console or a test script (window.__daoOath("yunxi", 2)).
+  useEffect(() => {
+    if (!import.meta.env.DEV) return;
+    (window as unknown as { __daoOath?: unknown }).__daoOath = (id: string, stepIndex: number) => {
+      const comp = game.companions.find((c) => c.id === id);
+      if (comp) showCourtTaleScene(comp, stepIndex, null);
+    };
+  });
 
   const handleAdvanceCompanionBondQuest = (companionId: string) => {
     const comp = game.companions.find((c) => c.id === companionId);
@@ -4795,6 +4842,7 @@ export default function App() {
           handleActionJump("expeditions", "groves");
         }}
       />
+      {oathScene && <OathScene scene={oathScene} onClose={() => setOathScene(null)} />}
       <PivotalSceneModal
         scene={pivotalScene}
         onClose={() => {

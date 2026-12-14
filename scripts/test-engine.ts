@@ -228,6 +228,9 @@ import { skillOwnSpeed } from "../src/data/skills/bonuses";
 import { SKILL_DEFS } from "../src/data/skills/skillDefs";
 
 import { createGearInstance, getEffectiveGearStats, getGearSalvageEssence, RARITY_MULT, RESOURCES as ALL_RESOURCES } from "../src/data/craftingData";
+import { courtReq, courtStones, oathNeeds, oathStep, payOath } from "../src/game/realmOath";
+import { maidenOath } from "../src/data/domains/oath";
+import { getDish } from "../src/data/skills/recipes";
 import { TOOLS as ALL_TOOLS, FORGED_TOOL_SPEED, isOwnMake, toolSpeedOf } from "../src/data/skills/tools";
 import { acquisitionsBetween } from "../src/game/acquisitions";
 import { hallBuildFactor, UNMASTERED_BUILD_FACTOR } from "../src/data/timedActions";
@@ -742,6 +745,37 @@ test("a tool you forge works better than one bought, and a bought one can still 
   const rich = { ...bought, stones: 1e6, resources: { ...bought.resources, ...Object.fromEntries(Object.keys(copper.materials).map((k) => [k, 99])) } } as typeof base;
   assert.ok(!planCraft(rich, "forge", copper.id)?.blocked, "a bought tool should be forgeable anew");
   assert.equal(planCraft({ ...rich, lifeSkills: forged.lifeSkills } as typeof base, "forge", copper.id)?.blocked, "Already owned");
+});
+
+test("a realm sovereign's oath, pact and wedding cost a real offering, and every oath is written as scenes", () => {
+  const base = fresh();
+  for (const q of MAIDEN_QUESTLINES) {
+    const court = getDomainCourtByCompanion(q.companionId)!;
+    assert.ok(court, `no court for ${q.companionId}`);
+    const steps = [0, 1, 2].map((i) => oathStep(base, q.companionId, i)!);
+    steps.forEach((st, i) => assert.ok((st.reqStones ?? 0) >= (q.steps[i].reqStones ?? 0) * 5, `${q.companionId} stage ${i + 1} too cheap`));
+    assert.ok(steps[0].reqResources && Object.keys(steps[0].reqResources).length > 0, `${q.companionId}: no realm materials`);
+    assert.ok(steps[1].reqDishes && Object.keys(steps[1].reqDishes).every((d) => getDish(d)), `${q.companionId}: no real dish`);
+    assert.ok(steps[2].reqPills || steps[2].reqScrolls, `${q.companionId}: nothing crafted for the vow`);
+    assert.ok(courtReq(base, court, "pact").stones >= court.pact.req.stones * 2.5);
+    assert.ok(courtReq(base, court, "wedding").stones >= court.wedding.req.stones * 2.5);
+    // Paying spends exactly what the needs list asks.
+    const rich = { ...base, stones: 1e9, resources: Object.fromEntries(Object.keys(base.resources).map((k) => [k, 999])), pills: Object.fromEntries(Object.keys(base.pills).map((k) => [k, 99])), scrolls: Object.fromEntries(Object.keys(base.scrolls).map((k) => [k, 99])), herbs: Object.fromEntries(Object.keys(base.herbs).map((k) => [k, 99])), lifeSkills: { ...base.lifeSkills, dishes: Object.fromEntries(Object.keys(steps[1].reqDishes!).map((k) => [k, 9])) } } as unknown as typeof base;
+    for (const st of steps) {
+      assert.ok(oathNeeds(rich, st, 100, 1e9).every((n) => n.met), `${q.companionId}: needs unmet for a rich sect`);
+      const after = payOath(rich, st);
+      assert.equal(after.stones, rich.stones - (st.reqStones ?? 0));
+      assert.ok(!oathNeeds(after, st, 100, 1e9).every((n) => n.met) || (st.reqStones ?? 0) * 2 <= rich.stones);
+    }
+    // Written as scenes: 3 pages, 3 pages, then 4 for the vow; a voice for each verdict; the ceremony's words.
+    const w = maidenOath(q.companionId);
+    assert.ok(w, `${q.companionId}: oath not written`);
+    assert.deepEqual(w!.stages.map((p) => p.length), [3, 3, 4], `${q.companionId}: page counts`);
+    for (const v of ["help", "takeover", "destroy"] as const) assert.ok(w!.verdict[v]?.length > 20, `${q.companionId}: no ${v} voice`);
+    assert.ok(w!.swornTitle.split(/\s+/).length <= 6 && w!.swornLine.length > 10);
+  }
+  // Income raises the price: a sect earning a hundred times more pays more for the same stage.
+  assert.ok(courtStones({ ...base, stones: 0 } as typeof base, 100, 5, 3) >= 500);
 });
 
 test("the Collection Log: keepsakes from the hunt, gear from the bag, ranks and the rare-find card", () => {

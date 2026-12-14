@@ -1,6 +1,7 @@
 // "Her Court": what you do when you travel to a domain maiden's realm. Hold court for tribute
 // and news, judge a petition beside her, swear a pact, wed her and rule her domain.
 
+import { courtReq } from "../../game/realmOath";
 import React, { useState } from "react";
 import { formatNum } from "../../utils/formatNum";
 import { sceneText } from "../ui/SceneText";
@@ -233,7 +234,7 @@ export const DomainCourtPanel: React.FC<{
 
       {stage === "sworn" &&
         (() => {
-          const { chips, ok } = reqChips(court.pact.req);
+          const { chips, ok } = reqChips(courtReq(game, court, "pact"));
           return (
             <Panel>
               <ScrollHeader title={court.pact.name} meta="Pact" />
@@ -252,7 +253,7 @@ export const DomainCourtPanel: React.FC<{
 
       {stage === "pact" &&
         (() => {
-          const { chips, ok } = reqChips(court.wedding.req, WEDDING_BOND_SCENES);
+          const { chips, ok } = reqChips(courtReq(game, court, "wedding"), WEDDING_BOND_SCENES);
           return (
             <Panel>
               <ScrollHeader title={court.wedding.name} meta="Wedding" />

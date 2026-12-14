@@ -1,4 +1,4 @@
-# Gemini brief: the companions' walk stories (6 paintings)
+# Gemini brief: the companions' walk stories (0 paintings)
 
 Hello Gemini! This is a standalone brief: everything you need is in this zip. Please send your work back as zips
 with the folder layout under “What to deliver”.
@@ -37,41 +37,7 @@ them: close and far, dawn and night, rain and sun.
 **1600 × 900 px** (16:9), landscape. Keep faces and the key object in the middle 80% (narrow phones crop the sides).
 
 ## The stories
-### Bai Ruoxi (`ruoxi`, she)
 
-#### `walkstories/ruoxi_ninety_one_steps.webp` · Ninety-One Steps
-- **Told:** from the start
-- **The story:** An old stone stair climbs the ridge, worn hollow in the middle. Bai Ruoxi takes it at a run, counting under her breath, and waits for you at the top. “Ninety-one.” She is not out of breath. “The Bai clan stair had three hundred and four. Grandmother made me run it every dawn with a bucket of snow on my head. Spill, start again.” She looks down the stair. “I spilled for two years. Then never. Again?”
-
-### Gu Qingcheng (`qingcheng`, she)
-
-#### `walkstories/qingcheng_pricing_view.webp` · Pricing the View
-- **Told:** from the start
-- **The story:** At the lookout the whole valley lies open: terraces, rivers and a dozen mortal villages. Gu Qingcheng studies it the way other women study jewellery. “A habit, Sect Master. At fourteen I had to know the price of every gift that came to the Empress's door. Silk by touch, jade by sound, men by their shoes.” She tilts her head. “This view? Priceless. Which only means no one has been foolish enough to sell it yet.”
-
-### Su Tang (`sutang`, she)
-
-#### `walkstories/sutang_thirty_three_coppers.webp` · Thirty-Three Coppers
-- **Told:** Affection 35
-- **The story:** Rain drives you both under an overhang, and Su Tang wrings out her sleeves in silence, which is rare. At fourteen, she says, she ran away with thirty-three coppers. She got as far as the river ferry, where the ferryman asked her name for his book. “I said ‘Tang’. He waited for the rest. There wasn't any.” She walked back in the dark. Lin Yue was on the tea-house step with a lantern. “She didn't ask. She just said the kettle was on.”
-
-### Hua Qian (`huaqian`, she)
-
-#### `walkstories/huaqian_sign_for_safe.webp` · The Sign for Safe
-- **Told:** Affection 90
-- **The story:** Night on the ridge, no moon, and Hua Qian walks with her hand in yours, which she has never done in the open. At a ledge she stops. The guild children had a sign, she says: two fingers, then a closed fist, pressed into a palm. Safe. Room's clear. “Used it a thousand times. Lied every time.” She turns your hand over and presses it in, slow. Two fingers. A fist. “Safe.” A breath. “First time I meant it.”
-
-### Mei Ying (`meiying`, she)
-
-#### `walkstories/meiying_persimmons.webp` · Unripe Persimmons
-- **Told:** Affection 15
-- **The story:** An abandoned farm on the ridge still keeps its persimmon tree, heavy with fruit still hard and pale. Mei Ying has one in her hand before you can warn her, and bites. Her whole face folds. “Every autumn, darling,” she says thickly. “Nine hundred autumns. I know they want frost first. I cannot wait.” She takes a second, defiant bite. “My mother said impatience would be the death of me. So far it has only ever been the death of my mouth.”
-
-### Mo Qing (`moqing`, he)
-
-#### `walkstories/moqing_kitchen_string.webp` · A String to the Kitchen
-- **Told:** Affection 45 · **Outfit:** winter (references/moqing/look_winter.webp)
-- **The story:** Snow on the ridge path; Mo Qing walks with a hand on your sleeve. “The first month after I tied on the silk, I walked into every wall of the Starfall Court.” He smiles. “A kitchen girl tied a string from my door to the scullery, so I could find breakfast. I followed it for a year. I never asked her name; a Chief Astrologer did not speak to scullery girls.” His fingers tighten. “She is long dead. Every New Year I leave a cup of tea at a kitchen door, for her.”
 
 ## What to deliver
 ```

@@ -42,6 +42,7 @@ import {
   outfitLooks,
   boudoirPortraits,
   nightPaintings,
+  walkIntimatePaintings,
   lingerieUnlocked,
   MILESTONE_CG_GALLERY,
   SCENE_BACKDROPS,
@@ -305,6 +306,7 @@ function galleryPoses(comp: GameState["companions"][number]): { url: string; lab
     ...silk.map((url, n) => ({ url, label: silk.length > 1 ? `Candlelit Silk ${["I", "II", "III", "IV"][n] ?? n + 1}` : "Candlelit Silk" })),
     ...boudoir,
     ...nightPaintings(comp),
+    ...walkIntimatePaintings(comp),
   ];
 }
 
@@ -411,7 +413,7 @@ export function galleryUniverse(): string[] {
     ...chroniclePlates().map((p) => p.url),
     ...Object.values(COMPANION_ART_SETS).flat(),
     ...Object.values(COMPANION_LINGERIE).flat(),
-    ...artUrls(["looks", "boudoir", "nights"]),
+    ...artUrls(["looks", "boudoir", "nights", "walkintimate"]),
     ...MILESTONE_CG_GALLERY.map((p) => p.imageUrl),
     ...SCENE_BACKDROP_GALLERY.map((p) => p.imageUrl),
     ...ITEM_GALLERY_PLATES.map((p) => p.imageUrl),

@@ -1,6 +1,6 @@
 import { ChatMessage, Companion, DialogueTone, EquipSlot, GearInstance, GearRarity } from "../types/game";
 import { artFor } from "./artRegistry";
-import { BOUDOIR_THEMES, LOOK_OUTFITS, NIGHT_THEMES } from "./companionWardrobe";
+import { BOUDOIR_THEMES, LOOK_OUTFITS, NIGHT_THEMES, WALK_INTIMATE_THEMES } from "./companionWardrobe";
 import { levelForTier } from "../game/combatMath";
 
 export type CharacterIllustrationMood =
@@ -874,6 +874,9 @@ export const boudoirPortraits = (c: Pick<Companion, "id" | "gender">): Plate[] =
 /** Her night paintings with the Sovereign (nights/<id>_<theme>, 4:5), women, after her first night. */
 export const nightPaintings = (c: Pick<Companion, "id" | "gender">): Plate[] =>
   c.gender === "female" ? painted("nights", c.id, NIGHT_THEMES) : [];
+/** Her own paintings from the Walk's intimate moments (walkintimate/<id>_<theme>, 4:5), women, after her first night. */
+export const walkIntimatePaintings = (c: Pick<Companion, "id" | "gender">): Plate[] =>
+  c.gender === "female" ? painted("walkintimate", c.id, WALK_INTIMATE_THEMES) : [];
 /** One night painting for a talk that draws the curtain, rotating by `seed`; none before her first night. */
 export function nightPainting(c: Pick<Companion, "id" | "gender" | "completedMilestones">, seed: number): string | undefined {
   if (!lingerieUnlocked(c)) return undefined;

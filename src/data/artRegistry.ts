@@ -72,7 +72,7 @@ for (const [path, url] of Object.entries(MID_FILES)) {
 // tiles and other small previews of them: `thumbFor(url)`. The lightbox and the books keep the originals.
 let THUMB_FILES: Record<string, string> = {};
 try {
-  THUMB_FILES = import.meta.glob("../art/gemini/{books,tale,talks,story,chapters,milestones,joint,dreams,nights,boudoir,weddings,moments,looks}/**/*.{webp,png,jpg}", {
+  THUMB_FILES = import.meta.glob("../art/gemini/{books,tale,talks,story,chapters,milestones,joint,dreams,nights,boudoir,walkintimate,weddings,moments,looks}/**/*.{webp,png,jpg}", {
     eager: true,
     query: "?thumb",
     import: "default",

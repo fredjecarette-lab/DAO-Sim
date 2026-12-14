@@ -98,6 +98,43 @@ export const NIGHT_THEMES: LookSlot[] = [
   },
 ];
 
+/**
+ * Her own paintings for the Walk's intimate moments that shared a boudoir portrait (walkintimate/<id>_<slot>, 4:5,
+ * women, after her first night); until painted, the moment shows the boudoir portrait it shared.
+ */
+export const WALK_INTIMATE_THEMES: LookSlot[] = [
+  {
+    id: "moonspring",
+    name: "Moonlit Spring",
+    her: "sitting at the edge of a steaming spring under the full moon, feet in the water, a thin bathing robe slipped off one shoulder, inviting him to cultivate with her",
+    him: "",
+  },
+  {
+    id: "waterfall",
+    name: "Behind the Falls",
+    her: "in a warm pool hidden behind a thin waterfall, hair loose and wet, bare shoulders beaded with spray, turning to him as he ducks through the falls",
+    him: "",
+  },
+  {
+    id: "storm",
+    name: "Storm Shelter",
+    her: "in a hunter's lodge in a storm, wringing the rain from her hair by the fire, rain-soaked, a red-curtained bed behind her, a frank look at him",
+    him: "",
+  },
+  {
+    id: "ribbon",
+    name: "Red Ribbons",
+    her: "among cushions in a candlelit ridge pavilion hung with red silk ribbons, in red lingerie of her own, the last ribbon looped loosely around her wrist for him to untie",
+    him: "",
+  },
+  {
+    id: "borrowedrobe",
+    name: "The Borrowed Robe",
+    her: "by a campfire wrapped in his black-and-gold robe, far too big for her, knees drawn up, the robe slipping open over her lingerie, sipping tea with an innocent look",
+    him: "",
+  },
+];
+
 /** The catalogue ids (art-intake, art-coverage): <companion id>_<slot>. */
 export function companionArtIds(roster: { id: string; gender?: string }[]) {
   const women = roster.filter((c) => c.gender === "female");
@@ -105,5 +142,6 @@ export function companionArtIds(roster: { id: string; gender?: string }[]) {
     looks: roster.flatMap((c) => LOOK_OUTFITS.map((o) => `${c.id}_${o.id}`)),
     boudoir: women.flatMap((c) => BOUDOIR_THEMES.map((t) => `${c.id}_${t.id}`)),
     nights: women.flatMap((c) => NIGHT_THEMES.map((t) => `${c.id}_${t.id}`)),
+    walkintimate: women.flatMap((c) => WALK_INTIMATE_THEMES.map((t) => `${c.id}_${t.id}`)),
   };
 }

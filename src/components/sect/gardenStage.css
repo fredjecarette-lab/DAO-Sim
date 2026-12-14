@@ -29,7 +29,7 @@
   opacity: 0.85;
 }
 /* You walk the path from bed to bed. */
-.gd-walker { transition: left 1.4s cubic-bezier(0.45, 0, 0.35, 1); }
+.gd-walker { transition: transform 1.4s cubic-bezier(0.45, 0, 0.35, 1); }
 .gd-drop { position: absolute; width: 3px; height: 4px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: #dff2fa; box-shadow: 0 0 2px rgba(160, 210, 235, 0.9); pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
   .gd-plant, .gd-ripe, .gd-glow, .gd-sparkle { animation: none; }

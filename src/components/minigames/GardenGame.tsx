@@ -182,7 +182,7 @@ export const GardenGame: React.FC<MinigameProps> = ({ onComplete }) => {
         <span className="mg-em">sparkling</span> spirit fruit.
       </p>
       <div className="mg-meter w-full max-w-[340px]">
-        <div className="mg-meter-fill" data-tone="jade" style={{ width: `${timePct}%` }} />
+        <div className="mg-meter-fill" data-tone="jade" style={{ width: "100%", transform: `scaleX(${Math.max(0, Math.min(1, timePct / 100))})` }} />
       </div>
       <div className="mg-stage w-full max-w-[360px]">
         <div className="gd-grid">

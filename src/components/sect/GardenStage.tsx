@@ -200,10 +200,15 @@ export const GardenStage: React.FC<GardenStageProps> = ({ plots, herbs, terraceL
     </div>
   );
   // Your place on the path: just behind the bed you tend.
-  const heroX = `calc(${((FRONT.indexOf(at) + 0.5) / FRONT.length) * 100}% - ${figure ? 42 : 46}px)`;
+  // Where you stand on the path, as a share of the stage's width: the walkers slide there by transform (a moving `left`
+  // re-laid the scene every frame). Their tracks overhang the stage, so it clips rather than hides: a hidden overflow can be
+  // scrolled, and a scroll-into-view once slid the whole garden sideways.
+  const heroPct = ((FRONT.indexOf(at) + 0.5) / FRONT.length) * 100;
+  const heroOff = figure ? 42 : 46;
+  const track = (bottom: number, delay?: string): React.CSSProperties => ({ bottom, transform: `translateX(${heroPct}%)`, transitionDelay: delay });
 
   return (
-    <div className={cx("hs-stage gs-stage relative h-[150px] overflow-hidden rounded-md border border-ink/15", className)} aria-hidden="true">
+    <div className={cx("hs-stage gs-stage relative h-[150px] overflow-clip rounded-md border border-ink/15", className)} aria-hidden="true">
       <div ref={world} className="absolute inset-0">
         <div className="absolute inset-0 overflow-hidden">
           <div className="hs-tile gs-sky cs-sky" style={{ left: 0, width: "100%", backgroundImage: `url(${backdrop})`, backgroundSize: "140%", backgroundPosition: "50% 45%" }} />
@@ -216,7 +221,8 @@ export const GardenStage: React.FC<GardenStageProps> = ({ plots, herbs, terraceL
           {BACK.map((i) => bedAt(i, true))}
         </div>
         {/* You, on the path between the terraces */}
-        <div className="gd-walker absolute z-[2]" style={{ left: heroX, bottom: 20 }}>
+        <div className="gd-walker pointer-events-none absolute inset-x-0 z-[2]" style={track(20)}>
+        <div className="absolute bottom-0" style={{ left: -heroOff }}>
           <div className="hs-shadow" style={{ width: 54 }} />
           <div ref={heroRef} className={cx("hs-idle", "gd-walk")}>
             {figure ? (
@@ -241,24 +247,23 @@ export const GardenStage: React.FC<GardenStageProps> = ({ plots, herbs, terraceL
             </div>
           </div>
         </div>
+        </div>
         {/* The companion beside you, a step behind on the path */}
         {mateFigure && (
-          <div className="gd-walker absolute z-[1]" style={{ left: `calc(${heroX} - 58px)`, bottom: 22, transitionDelay: "0.2s" }}>
-            <div className="hs-shadow" style={{ width: 46 }} />
-            <div className="relative" style={{ width: 76, height: 96 }}>
-              <img src={mateFigure} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom" />
+          <div className="gd-walker pointer-events-none absolute inset-x-0 z-[1]" style={track(22, "0.2s")}>
+            <div className="absolute bottom-0" style={{ left: -heroOff - 58 }}>
+              <div className="hs-shadow" style={{ width: 46 }} />
+              <div className="relative" style={{ width: 76, height: 96 }}>
+                <img src={mateFigure} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom" />
+              </div>
             </div>
           </div>
         )}
         {/* Your spirit pet, hopping along a step behind you */}
         {game && (
-          <SpiritPetFigure
-            game={game}
-            skill="farming"
-            size={36}
-            className="gd-walker z-[2]"
-            style={{ left: `calc(${heroX} - 22px)`, bottom: 18, transitionDelay: "0.35s" }}
-          />
+          <div className="gd-walker pointer-events-none absolute inset-x-0 z-[2]" style={track(18, "0.35s")}>
+            <SpiritPetFigure game={game} skill="farming" size={36} style={{ left: -heroOff - 22, bottom: 0 }} />
+          </div>
         )}
         {/* The front terrace */}
         <div className="absolute inset-x-[2%] z-[3] flex items-end justify-around" style={{ bottom: 4 }}>

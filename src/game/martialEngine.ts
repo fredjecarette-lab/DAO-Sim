@@ -338,6 +338,22 @@ export function bestiaryTier(kills: number): number {
   return T.loreKills.filter((k) => kills >= k).length;
 }
 
+/** Kills that master a creature (its last lore count). */
+export const MASTERY_KILLS = T.loreKills[T.loreKills.length - 1];
+
+/** How many creatures you have mastered. */
+export function masteredCount(state: Pick<GameState, "martial">): number {
+  const kills = state.martial?.kills ?? {};
+  let n = 0;
+  for (const id in kills) if (kills[id] >= MASTERY_KILLS) n += 1;
+  return n;
+}
+
+/** The lasting hunting XP bonus your mastered creatures give (MARTIAL_TUNING.masteryXpEach, capped). */
+export function masteryXpBonus(state: Pick<GameState, "martial">): number {
+  return Math.min(T.masteryXpCap, masteredCount(state) * T.masteryXpEach);
+}
+
 export function masteryDamage(kills: number): number {
   const tier = bestiaryTier(kills);
   return tier >= 3 ? T.masteryDamage[2] : tier >= 2 ? T.masteryDamage[1] : 0;
@@ -588,7 +604,7 @@ export function huntProfile(state: GameState, rates = calculateEconomyRates(stat
     guard: Math.min(0.6, cp.guard),
     foeSlow: cp.weaken,
     mendPerKill: cp.mend + arts.regen,
-    xpBonus: cp.insight,
+    xpBonus: cp.insight + masteryXpBonus(state),
     foodSave: Math.min(0.6, cp.provision),
     bane,
   };
@@ -727,6 +743,48 @@ export function startHunt(state: GameState, zoneId: string, monsterId: string, n
   };
 }
 
+/**
+ * Move on when mastered (MartialState.moveOnMastered, on unless turned off): once the creature an idle hunt is on is
+ * mastered and gives under half its XP, the hunt moves to the next stronger creature not yet mastered, on the same
+ * ground and then the next open ones, that it can hold through a night on your food (idleEndurance "safe"). Guardians
+ * and groves are left to you. Unchanged when there is nowhere to go (owner, Dec 2026: “I master every enemy, then
+ * move on”, and a night on a mastered creature earned a tenth of its XP).
+ */
+export function climbAfterMastery(state: GameState, now = Date.now()): GameState {
+  const task = state.activeTask;
+  if (task?.kind !== "hunt") return state;
+  const m = getMartial(state);
+  if (m.moveOnMastered === false || (m.kills[task.monsterId] ?? 0) < MASTERY_KILLS) return state;
+  const found = findMonster(task.monsterId);
+  if (!found || found.grove || found.monster.rank >= 10) return state;
+  const p = huntProfile(state);
+  const cur = fightPreview(p, found.monster, huntFoeStats(found), m.kills[found.monster.id] ?? 0);
+  if (cur.xpFade * cur.xpPace >= CLIMB_BELOW_XP) return state;
+  for (let zi = found.zi; zi < ZONES.length && zoneUnlocked(state, zi); zi += 1) {
+    const zone = ZONES[zi];
+    for (const mon of zoneCreatures(zone)) {
+      if (mon.rank >= 10 || (zi === found.zi && mon.rank <= found.monster.rank)) continue;
+      const kills = m.kills[mon.id] ?? 0;
+      if (kills >= MASTERY_KILLS || !monsterUnlocked(state, zone, mon)) continue;
+      const fp = fightPreview(p, mon, monsterStats(zi, mon.rank), kills);
+      if (fp.risk === "hard" || fp.risk === "deadly" || idleEndurance(state, p, fp).verdict !== "safe") continue;
+      const next = startHunt(state, zone.id, mon.id, now);
+      if (!next) continue;
+      const nm = getMartial(next);
+      const line = `${found.monster.name} mastered · on to ${mon.name}`;
+      return {
+        ...next,
+        martial: { ...nm, recent: [{ at: now, monsterId: mon.id, text: line }, ...nm.recent].slice(0, T.recentKept) },
+        log: logLine(state, `${found.monster.name} mastered: the hunt moved on to ${mon.name} in ${zone.name}.`),
+      };
+    }
+  }
+  return state;
+}
+
+/** Below this share of its XP a mastered creature is left for the next one (climbAfterMastery). */
+const CLIMB_BELOW_XP = 0.5;
+
 /** Is this grove open to you (its Mountain Gate level)? */
 export const groveOpen = (state: GameState, grove: SecretGroveDef) => (state.buildings?.grand_gate ?? 0) >= grove.minGateLevel;
 
@@ -761,6 +819,10 @@ export function setEatAt(state: GameState, eatAt: number, autoEat?: boolean): Ga
   return withMartial(state, { eatAt: Math.max(0.2, Math.min(0.9, eatAt)), autoEat: autoEat ?? m.autoEat });
 }
 
+export function setMoveOnMastered(state: GameState, on: boolean): GameState {
+  return withMartial(state, { moveOnMastered: on });
+}
+
 // ----------------------------------------------------------------------------- the hunt, step by step
 
 export interface HuntStepReport {
@@ -774,6 +836,8 @@ export interface HuntStepReport {
   /** Keepsakes the creature yielded (Collection Log), and whether the first was new to the log. */
   trophies?: number;
   newTrophy?: boolean;
+  /** Time not spent: the step stopped at the kill that mastered the creature (climbAfterMastery runs, then the rest). */
+  leftMs?: number;
 }
 
 /** Advance the hunt in the activity slot by `elapsedMs` (live ticks and offline catch-up). */
@@ -793,6 +857,8 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
   const fp = fightPreview(p, monster, ms, kills0);
   const cycleMs = fp.fightMs + respawnFor(monster);
   const isGuardian = !grove && monster.rank >= 10;
+  // With Move on when mastered, stop at the kill that masters it so the hunt can move on (climbAfterMastery).
+  const stopAt = !grove && !isGuardian && m0.moveOnMastered !== false && kills0 < MASTERY_KILLS ? MASTERY_KILLS - kills0 : Infinity;
 
   let hp = m0.hp > 0 ? Math.min(m0.hp, p.maxHp) : p.maxHp;
   let total = task.progressMs + elapsedMs;
@@ -827,7 +893,7 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
 
   // A cycle is the fight, then the walk to the next creature. The kill (and its spoils) counts the moment
   // the fight ends; the walk follows as negative progress ([-respawnMs, 0) while walking).
-  while (total >= fp.fightMs && report.kills + report.deaths < T.maxFightsPerStep) {
+  while (total >= fp.fightMs && report.kills + report.deaths < T.maxFightsPerStep && report.kills < stopAt) {
     // Not enough health for this fight: eat (if allowed), otherwise fall back before it kills you.
     while (hp <= fp.dmgPerFight && m0.autoEat && eat()) {
       /* keep eating */
@@ -891,6 +957,7 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
       /* eat up to the threshold */
     }
   }
+  if (!retreated && report.kills >= stopAt && total > 0) report.leftMs = total;
   report.stones += grove ? groveStones : Math.round(stonesPerKill * report.kills);
   // A keepsake already in the log goes to the Treasure Pavilion for stones.
   const trophyId = `trophy:${monster.id}`;
@@ -918,7 +985,7 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
     resources,
     inventoryGear: newGear.length > 0 ? [...newGear, ...prev.inventoryGear] : prev.inventoryGear,
     lifeSkills: { ...prev.lifeSkills, dishes },
-    activeTask: retreated ? null : { ...task, progressMs: Math.min(total, fp.fightMs) },
+    activeTask: retreated ? null : { ...task, progressMs: report.kills >= stopAt ? Math.min(total, 0) : Math.min(total, fp.fightMs) },
   };
   const recent = [...m0.recent];
   if (report.kills > 0)

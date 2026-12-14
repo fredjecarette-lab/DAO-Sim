@@ -33,6 +33,9 @@ import {
   findMonster,
   huntFoeStats,
   masteryDamage,
+  masteredCount,
+  masteryXpBonus,
+  MASTERY_KILLS,
   monsterStats,
   monsterUnlocked,
   respawnFor,
@@ -264,6 +267,14 @@ export const HuntingGrounds: React.FC<{
                   )}
                 </p>
               )}
+            </div>
+
+            {/* Move on when mastered (martialEngine.climbAfterMastery), and what your mastered creatures give. */}
+            <div className="mt-3 rounded-md border border-ink/10 bg-paper-2/70 p-2.5">
+              <Toggle on={m.moveOnMastered !== false} onChange={() => actions.toggleMoveOnMastered()} label="Move on when mastered" className="w-full" />
+              <div className="mt-1 text-[11.5px] text-ink-3">
+                {masteredCount(game)} mastered · +{Math.round(masteryXpBonus(game) * 100)}% hunting XP
+              </div>
             </div>
 
             {/* The companion hunting beside you (one at most). */}
@@ -667,11 +678,12 @@ const MonsterRow: React.FC<{
               <Tag tone={RISK_TONE[fp.risk]}>{RISK[fp.risk].label}</Tag>
               {fp.matchup !== "even" && <Tag tone={fp.matchup === "weak" ? "jade" : "vermilion"}>{fp.matchup === "weak" ? "Weak ▲" : "Resists ▼"}</Tag>}
               {(fp.xpFade < 1 || fp.xpPace < 0.9) && <Tag>{Math.round(fp.xpFade * fp.xpPace * 100)}% XP</Tag>}
+              {kills >= MASTERY_KILLS && <Tag tone="gold">Mastered</Tag>}
             </span>
           ) : (
           <span className="block text-[11.5px] tabular-nums text-ink-3">
             {unlocked
-              ? `Lv ${ms.level} · HP ${n(ms.hp)} · ATK ${n(ms.atk)}${kills ? ` · ${n(kills)} slain` : ""}${fp.xpFade < 1 || fp.xpPace < 0.9 ? ` · outgrown, XP ${Math.round(fp.xpFade * fp.xpPace * 100)}%` : ""}`
+              ? `Lv ${ms.level} · HP ${n(ms.hp)} · ATK ${n(ms.atk)}${kills ? ` · ${n(kills)} slain` : ""}${kills >= MASTERY_KILLS ? " · mastered" : ""}${fp.xpFade < 1 || fp.xpPace < 0.9 ? ` · outgrown, XP ${Math.round(fp.xpFade * fp.xpPace * 100)}%` : ""}`
               : lockText}
           </span>
           )}
@@ -817,7 +829,9 @@ const MonsterSheet: React.FC<{
             {mon.weak && <span className="rounded-full bg-jade/12 px-2 py-0.5 font-semibold text-jade">Weak to {STYLE_META[mon.weak].name}</span>}
             {mon.resist && <span className="rounded-full bg-vermilion/10 px-2 py-0.5 font-semibold text-vermilion">Resists {STYLE_META[mon.resist].name}</span>}
             {masteryDamage(kills) > 0 && (
-              <span className="rounded-full bg-gold/15 px-2 py-0.5 font-semibold text-[#8a6418]">Mastery +{Math.round(masteryDamage(kills) * 100)}% damage</span>
+              <span className="rounded-full bg-gold/15 px-2 py-0.5 font-semibold text-[#8a6418]">
+                {kills >= MASTERY_KILLS ? "Mastered" : "Mastery"} +{Math.round(masteryDamage(kills) * 100)}% damage
+              </span>
             )}
           </div>
 

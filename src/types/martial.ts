@@ -102,6 +102,9 @@ export interface MartialState {
   /** Eat the provision dish when health falls below this share of max (0.2–0.9). */
   eatAt: number;
   autoEat: boolean;
+  /** An idle hunt moves on to the next stronger creature once the one it is on is mastered and outgrown
+   *  (martialEngine.climbAfterMastery). Optional: on unless turned off. */
+  moveOnMastered?: boolean;
   /** Kills per monster id (bestiary). */
   kills: Record<string, number>;
   /** Zone ids whose guardian you have defeated. */

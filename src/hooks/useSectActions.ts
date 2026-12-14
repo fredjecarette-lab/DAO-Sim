@@ -83,7 +83,7 @@ export function useSectActions(
       const job = getJob(prev, "build");
       const now = Date.now();
       if (!job || job.endsAt <= now) return prev;
-      const cost = hurryBuildCost(job, calculateEconomyRates(prev).stonesPerSec, now);
+      const cost = hurryBuildCost(job, calculateEconomyRates(prev).stonesPerSec, now, (prev.buildings?.[job.targetId] ?? 0) + 1);
       if (prev.stones < cost) return prev;
       sound.harvest();
       return {

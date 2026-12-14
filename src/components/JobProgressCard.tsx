@@ -73,7 +73,7 @@ interface JobProgressCardProps {
    *  out its idle line and queue count, so an idle station with a scene is just the scene. */
   statusShown?: boolean;
   /** The builders can be hurried for stones (data/timedActions.ts hurryBuildCost). */
-  hurry?: { stonesPerSec: number; stones: number; onHurry: () => void };
+  hurry?: { stonesPerSec: number; stones: number; onHurry: () => void; buildings?: Record<string, number> };
 }
 
 /**
@@ -181,7 +181,7 @@ export const JobProgressCard: React.FC<JobProgressCardProps> = ({
           </Button>
         )}
         {hurry && remaining > 1000 && (() => {
-          const cost = hurryBuildCost(job, hurry.stonesPerSec, now);
+          const cost = hurryBuildCost(job, hurry.stonesPerSec, now, (hurry.buildings?.[job.targetId] ?? 0) + 1);
           return (
             <Button variant="ghost" size="sm" disabled={hurry.stones < cost} onClick={hurry.onHurry} aria-label={`Hurry for ${cost.toLocaleString()} stones`}>
               Hurry · {formatNum(cost)}
@@ -272,5 +272,5 @@ export const ActiveJobsStrip: React.FC<{
 
 /** The hurry offer for a build card, when the page can pay for it. */
 export function buildHurry(game: GameState, onHurry?: () => void): JobProgressCardProps["hurry"] {
-  return onHurry ? { stonesPerSec: calculateEconomyRates(game).stonesPerSec, stones: game.stones, onHurry } : undefined;
+  return onHurry ? { stonesPerSec: calculateEconomyRates(game).stonesPerSec, stones: game.stones, onHurry, buildings: game.buildings } : undefined;
 }

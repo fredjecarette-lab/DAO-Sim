@@ -6,7 +6,7 @@ import { masteryTotals } from "../data/skills/mastery";
 
 import { rollSlipForGathering, stepTrail } from "./trails";
 import { REALMS, PILLS, calculateEconomyRates } from "../data/gameData";
-import { findMonster, stepHunt } from "./martialEngine";
+import { climbAfterMastery, findMonster, stepHunt } from "./martialEngine";
 import { gatherNodeId } from "../data/skills/state";
 import { gainQi, qiFromPct } from "./qi";
 import { pillEffectiveness } from "../data/cultivation/bonuses";
@@ -412,7 +412,13 @@ export function stepLifeSkills(prev: GameState, elapsedMs: number, now = Date.no
 
   // 1) Your one main action: hunting (Martial Path) or gathering.
   if (state.activeTask?.kind === "hunt" && playerMs > 0) {
-    state = stepHunt(state, playerMs, now).state;
+    // A step stops at the kill that masters its creature, so the hunt can move on (climbAfterMastery) and spend the rest.
+    let left = playerMs;
+    for (let i = 0; i < 8 && left > 0 && state.activeTask?.kind === "hunt"; i += 1) {
+      const r = stepHunt(state, left, now);
+      state = r.report.kills > 0 ? climbAfterMastery(r.state, now) : r.state;
+      left = r.report.leftMs ?? 0;
+    }
   } else if (state.activeTask && playerMs > 0) {
     const node = GATHERING_NODES.find((n) => n.id === gatherNodeId(state.activeTask));
     if (node) {

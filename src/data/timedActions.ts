@@ -142,14 +142,22 @@ export function stationDurationMs(baseSec: number, stationLevel: number): number
 }
 
 /**
- * Hurrying the builders: the stones to finish a build now, an hour of your Stone income for each hour still to go
- * (week review, Dec 2026: stones piled up with nothing to buy while one build at a time ran for a day). At least 100.
+ * Hurrying the builders: the stones to finish a build now. For each hour still to go, three hours of your Stone income,
+ * and never less than HURRY_FLOOR_PER_HOUR (growing with the hall's level), since most stones come from quests,
+ * mandates and the hunt rather than idle income; and at least HURRY_MIN_PER_LEVEL × the level for a whole build
+ * (owner, Dec 2026: “I rushed every hall with very little cost”; it was one hour of income per hour, at least 100).
  */
-export const HURRY_INCOME_PER_HOUR = 1;
-export function hurryBuildCost(job: Pick<TimedJob, "endsAt">, stonesPerSec: number, now = Date.now()): number {
-  const left = Math.max(0, job.endsAt - now) / 1000;
-  const raw = left * Math.max(0, stonesPerSec) * HURRY_INCOME_PER_HOUR;
-  return Math.max(100, Math.ceil(raw / 50) * 50);
+export const HURRY_INCOME_PER_HOUR = 3;
+export const HURRY_FLOOR_PER_HOUR = 4000;
+export const HURRY_FLOOR_GROWTH = 1.4;
+export const HURRY_MIN_PER_LEVEL = 500;
+export function hurryBuildCost(job: Pick<TimedJob, "endsAt" | "durationMs">, stonesPerSec: number, now = Date.now(), targetLevel = 1): number {
+  const leftMs = Math.max(0, job.endsAt - now);
+  const level = Math.max(1, targetLevel);
+  const perHour = Math.max(Math.max(0, stonesPerSec) * 3600 * HURRY_INCOME_PER_HOUR, HURRY_FLOOR_PER_HOUR * HURRY_FLOOR_GROWTH ** (level - 1));
+  const byTime = (leftMs / 3_600_000) * perHour;
+  const minimum = (leftMs / Math.max(1, job.durationMs)) * HURRY_MIN_PER_LEVEL * level;
+  return Math.max(100, Math.ceil(Math.max(byTime, minimum) / 50) * 50);
 }
 
 export function buildDurationMs(nextLevel: number): number {

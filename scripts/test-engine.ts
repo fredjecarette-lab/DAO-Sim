@@ -4449,13 +4449,13 @@ test("walk: no chance meeting with the one beside you; walkWith survives a reloa
   assert.equal(normalizeState(JSON.parse(JSON.stringify(st))).walkWith, mate.id);
 });
 
-test("walk: every companion has four stories of their own, well formed", () => {
+test("walk: every companion has eight stories of their own, well formed", () => {
   const s = fresh();
   const ids = new Set<string>();
   for (const c of s.companions) {
     const list = WALK_TIDBITS[c.id] ?? [];
-    assert.equal(list.length, 4, `${c.id} has four stories`);
-    assert.deepEqual(list.map((t) => t.minAffection).sort((x, y) => x - y), [0, 0, 35, 60], `${c.id} opens 0, 0, 35, 60`);
+    assert.equal(list.length, 8, `${c.id} has eight stories`);
+    assert.deepEqual(list.map((t) => t.minAffection).sort((x, y) => x - y), [0, 0, 15, 35, 45, 60, 75, 90], `${c.id} opens 0, 0, 15, 35, 45, 60, 75, 90`);
     for (const t of list) {
       assert.ok(t.id.startsWith(`${c.id}_`) && !ids.has(t.id), `unique id ${t.id}`);
       ids.add(t.id);
@@ -4471,8 +4471,9 @@ test("walk: untold stories come first, then now and then again", () => {
   const s = fresh();
   const c = { ...s.companions.find((x) => x.gender === "male")!, recruited: true, affection: 80 };
   const all = walkTidbitsFor(c);
-  assert.equal(all.length, 4);
+  assert.equal(all.length, 7, "all but the one at 90");
   assert.equal(walkTidbitsFor({ ...c, affection: 10 }).length, 2, "two at first meeting");
+  assert.equal(walkTidbitsFor({ ...c, affection: 95 }).length, 8, "all eight when closest");
   const m = generateWalkMoment(s, c, 0.9, 0.01)!;
   assert.ok(m.templateKey?.startsWith("walktid:") && isWalkSeenKey(m.templateKey!) && m.choices.every((ch) => ch.companionId === c.id));
   const told = { ...s, walkSeen: all.map((t) => `walktid:${t.id}`) };

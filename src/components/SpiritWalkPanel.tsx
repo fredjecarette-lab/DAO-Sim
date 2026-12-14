@@ -126,7 +126,7 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
       <Panel padding="none" animate>
         {/* Shan-shui ink-wash ridge: parallax layers glide one stride at a time */}
         <div ref={sceneRef} className="relative w-full overflow-hidden" style={{ height: SCENE_H, background: "#f2f0ea" }}>
-          <InkLandscape walkSteps={walkSteps} width={sceneW}>
+          <InkLandscape walkSteps={walkSteps} width={sceneW} region={journey?.zoneId} progress={journey ? journey.li / Math.max(1, journey.length) : 0}>
             {(nearX, glide) => {
               const heroX = Math.round(sceneW * 0.47);
               const footAt = (sx: number) => Math.round(pathY(nearX + sx));
@@ -376,6 +376,7 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
           {activeEncounter.inscription && <Inscription text={activeEncounter.inscription} />}
           <EncounterText text={activeEncounter.text} className="mt-2 text-[13px] leading-relaxed text-ink-2" />
           {activeEncounter.spoils && <RoadSpoils spoils={activeEncounter.spoils} />}
+          {activeEncounter.keepsake && activeEncounter.withId && <RoadGift id={activeEncounter.withId} gift={activeEncounter.keepsake} />}
           <ChoiceList
             className="mt-3"
             rowAttr="data-walk-choice"
@@ -413,6 +414,7 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
           {activeEncounter.inscription && <Inscription text={activeEncounter.inscription} />}
           <EncounterText text={activeEncounter.text} className="mt-2 text-[13.5px] leading-relaxed text-ink" />
           {activeEncounter.spoils && <RoadSpoils spoils={activeEncounter.spoils} />}
+          {activeEncounter.keepsake && activeEncounter.withId && <RoadGift id={activeEncounter.withId} gift={activeEncounter.keepsake} />}
           <ChoiceList
             className="mt-3"
             rowAttr="data-walk-moment-choice"
@@ -630,8 +632,11 @@ const RoadJournal: React.FC<{ game: GameState; allCompanions: Companion[] }> = (
                         <span className="shrink-0 text-[11px] tabular-nums text-ink-3">{formatNum(li)} li</span>
                       </span>
                       {gift ? (
-                        <span className="block text-[11.5px] leading-snug text-ink-2">
+                        <span className="mt-0.5 flex items-start gap-2 text-[11.5px] leading-snug text-ink-2">
+                          {artFor("roadgifts", c!.id, true) && <img src={artFor("roadgifts", c!.id, true)} alt="" decoding="async" className="h-9 w-9 shrink-0 object-contain" />}
+                          <span>
                           <span className="font-semibold text-gold">{gift.name}</span> · {personalize(gift.desc)}
+                          </span>
                         </span>
                       ) : (
                         <span className="block text-[11px] text-ink-3">
@@ -647,5 +652,20 @@ const RoadJournal: React.FC<{ game: GameState; allCompanions: Companion[] }> = (
         )}
       </div>
     </details>
+  );
+};
+
+/** What they give you at 1,000 li: its picture (roadgifts/<id>) once painted, its name and a line. */
+const RoadGift: React.FC<{ id: string; gift: { name: string; desc: string } }> = ({ id, gift }) => {
+  const url = artFor("roadgifts", id);
+  return (
+    <div className="mt-3 flex items-center gap-3 rounded-md bg-paper-3 p-3 shadow-[0_0_0_1px_var(--thread)]">
+      {url ? <img src={url} alt="" decoding="async" className="h-16 w-16 shrink-0 object-contain" /> : <Seal glyph="贈" size={40} tone="gold" />}
+      <span className="min-w-0">
+        <span className="block text-[10.5px] font-bold uppercase tracking-[0.1em] text-gold">To mark the road</span>
+        <span className="block font-heading text-[14px] font-bold text-ink">{gift.name}</span>
+        <span className="block text-[12px] leading-snug text-ink-2">{personalize(gift.desc)}</span>
+      </span>
+    </div>
   );
 };

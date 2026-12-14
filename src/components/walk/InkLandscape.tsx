@@ -15,6 +15,20 @@ const WALK_ART = {
   fore: artFor("walk", "fore"),
 };
 
+type WalkLayer = keyof typeof WALK_ART;
+const LAYERS: WalkLayer[] = ["sky", "far", "mid", "near", "fore"];
+
+/**
+ * A region's own strip (walk/<zone id>_<layer>, same sizes as the ridge's), shown on the road there; any layer not yet
+ * painted keeps the ridge's.
+ */
+function regionLayers(region?: string): typeof WALK_ART {
+  if (!region) return WALK_ART;
+  const out = { ...WALK_ART };
+  for (const l of LAYERS) out[l] = artFor("walk", `${region}_${l}`) ?? WALK_ART[l];
+  return out;
+}
+
 /** The scene's pictures, for warming up before the Walk tab first opens (App). */
 export const walkSceneArt = (): (string | undefined)[] => [walkPaper, ...Object.values(WALK_ART)];
 
@@ -913,6 +927,8 @@ const SCENE_CSS = `
 @keyframes swTwinkle { 0%,100% { opacity: .25 } 50% { opacity: 1 } }
 @keyframes swDrift { 0%,100% { transform: translate3d(-14px,0,0) } 50% { transform: translate3d(14px,0,0) } }
 @keyframes swFall { to { stroke-dashoffset: -34 } }
+@keyframes swRegion { from { opacity: 0 } }
+.sw-region { animation: swRegion 1.6s ease-out backwards; transition: opacity 1.2s ease-out, transform 1.2s ease-out; will-change: transform, opacity; }
 @keyframes swScarf { 0%,100% { transform: rotate(0deg) skewY(0deg) } 50% { transform: rotate(-5deg) skewY(4deg) } }
 .sw-twinkle { animation: swTwinkle 3.6s ease-in-out infinite; }
 .sw-drift { animation: swDrift 18s ease-in-out infinite; }
@@ -920,7 +936,7 @@ const SCENE_CSS = `
 .sw-fall path { animation: swFall 1.1s linear infinite; }
 .sw-scarf { animation: swScarf 2.2s ease-in-out infinite; transform-origin: 100% 30%; }
 @media (prefers-reduced-motion: reduce) {
-  .sw-twinkle, .sw-drift, .sw-drift-slow, .sw-fall path, .sw-scarf { animation: none !important; }
+  .sw-twinkle, .sw-drift, .sw-drift-slow, .sw-fall path, .sw-scarf, .sw-region { animation: none !important; }
 }
 `;
 
@@ -930,10 +946,18 @@ export interface InkLandscapeProps {
   width: number;
   /** Rendered between the near ridge and the foreground rocks (walkers, markers). */
   children?: (nearX: number, glide: boolean) => React.ReactNode;
+  /** On the road to a region (its zone id): its own strip, or until that is painted, its painting rising behind the
+   *  hills as you near it (`progress` 0-1 along the road). */
+  region?: string;
+  progress?: number;
 }
 
 /** The painted scene itself: paper, sky, four parallax layers, mist and a seal. */
-export const InkLandscape: React.FC<InkLandscapeProps> = ({ walkSteps, width, children }) => {
+export const InkLandscape: React.FC<InkLandscapeProps> = ({ walkSteps, width, children, region, progress = 0 }) => {
+  const art = useMemo(() => regionLayers(region), [region]);
+  // No painted sky of its own yet: the region's painting shows faintly through the sky, stronger as you near it.
+  const backdrop = region && art.sky === WALK_ART.sky ? artFor("zones", region, "mid") : undefined;
+  const pct = Math.max(0, Math.min(1, progress));
   const reduced = usePrefersReducedMotion();
   const far = useTravel(FAR.start + walkSteps * FAR.speed, FAR, reduced);
   const mid = useTravel(MID.start + walkSteps * MID.speed, MID, reduced);
@@ -960,7 +984,7 @@ export const InkLandscape: React.FC<InkLandscapeProps> = ({ walkSteps, width, ch
           </radialGradient>
         </defs>
         <rect width="100%" height="100%" fill={`url(#${gid}sky)`} />
-        {WALK_ART.sky && <image href={WALK_ART.sky} width="100%" height="100%" preserveAspectRatio="xMidYMid slice" />}
+        {art.sky && <image href={art.sky} width="100%" height="100%" preserveAspectRatio="xMidYMid slice" />}
         <circle cx="62%" cy="62" r="46" fill={`url(#${gid}moon)`} />
         <circle cx="62%" cy="62" r="17" fill={C.paper2} stroke={C.gold} strokeOpacity={0.55} strokeWidth={0.8} />
         <g fill={C.gold} opacity={0.8}>
@@ -989,7 +1013,7 @@ export const InkLandscape: React.FC<InkLandscapeProps> = ({ walkSteps, width, ch
         </g>
       </svg>
 
-      <TiledLayer layer={FAR} travel={far} width={width} render={renderFar} art={WALK_ART.far} />
+      <TiledLayer layer={FAR} travel={far} width={width} render={renderFar} art={art.far} />
       {/* high cloud band drifting between far and mid */}
       <svg aria-hidden="true" focusable="false" className="sw-drift pointer-events-none absolute -inset-x-6 top-[118px] h-[60px] w-[calc(100%+48px)]" preserveAspectRatio="none" viewBox="0 0 400 60">
         <defs>
@@ -1001,10 +1025,27 @@ export const InkLandscape: React.FC<InkLandscapeProps> = ({ walkSteps, width, ch
         <ellipse cx="70" cy="34" rx="90" ry="9" fill={`url(#${gid}cl)`} />
         <ellipse cx="300" cy="26" rx="110" ry="8" fill={`url(#${gid}cl)`} />
       </svg>
-      <TiledLayer layer={MID} travel={mid} width={width} render={renderMid} art={WALK_ART.mid} />
-      <TiledLayer layer={NEAR} travel={near} width={width} render={renderNear} art={WALK_ART.near} />
+      <TiledLayer layer={MID} travel={mid} width={width} render={renderMid} art={art.mid} />
+      {backdrop && (
+        // The region ahead: its painting rises over the home hills as the road goes on, and pans with the walk.
+        <img
+          key={region}
+          src={backdrop}
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          className="sw-region pointer-events-none absolute left-0 top-0 h-[82%] w-[140%] max-w-none object-cover"
+          style={{
+            opacity: 0.18 + 0.72 * pct,
+            transform: `translateX(${-28.5 * pct}%)`,
+            WebkitMaskImage: "linear-gradient(to bottom, #000 55%, transparent)",
+            maskImage: "linear-gradient(to bottom, #000 55%, transparent)",
+          }}
+        />
+      )}
+      <TiledLayer layer={NEAR} travel={near} width={width} render={renderNear} art={art.near} />
       {children?.(near.x, near.glide)}
-      <TiledLayer layer={FORE} travel={fore} width={width} render={renderFore} art={WALK_ART.fore} />
+      <TiledLayer layer={FORE} travel={fore} width={width} render={renderFore} art={art.fore} />
       {/* ground mist + paper fibres */}
       <div
         aria-hidden="true"

@@ -74,6 +74,10 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   Son of Destiny's legendary from a realm's first conquest): `RELICS_BRIEF.md`, from `npx tsx scripts/relics-brief.ts --zip <out>`.
   The Sworn paintings (`sworn/<companion id>`, 9:16 full screen, the Sworn ceremony after a realm sovereign's third
   court stage; until painted it shows `tale/<id>_court3`): `SWORN_BRIEF.md`, from `npx tsx scripts/sworn-brief.ts --zip <out>`.
+  The Spirit Walk's roads (`src/game/walkEngine.ts`): each region's own walk strip (`walk/<zone>_<sky|far|mid|near|fore>`,
+  same sizes as the common strip, seamless; per layer, the common one stands in; without a region sky the region painting
+  fades in behind the hills), `together/<companion id>` (4:5, li together), `roadgifts/<companion id>` (cut-out icon, the
+  1,000-li gift), `roads/<zone>_1/_2` and `steles/<zone>_0/_1` (16:9): `WALK_BRIEF.md`, from `npx tsx scripts/walk-brief.ts --zip <out>`.
   Companions in full (names only, Gemini holds their art): court tales (`tale/<id>_court1..3`), a CG for every talk
   (`talks/<id>_t01..t10`, `_life01..10`), outfits (`looks/<id>_<outfit>`, rotated with her everyday poses), boudoir
   portraits (`boudoir/<id>_<theme>`, with her lingerie after her first night) and nights (`nights/<id>_<theme>`, 4:5, fill

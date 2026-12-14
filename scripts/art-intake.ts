@@ -42,7 +42,8 @@ const SPEC = (cat: string): Spec => {
   if (cat === "maps") return { min: 1000, view: "map" };
   if (cat === "minigames" || cat === "hero") return { ratio: 3 / 4, min: 1200, view: "portrait" };
   if (cat === "milestones" || cat === "joint") return { ratio: 16 / 9, min: 1280, view: "cg" };
-  if (cat === "zones") return { ratio: 16 / 9, min: 1280, view: "cg" };
+  if (cat === "zones" || cat === "roads" || cat === "steles") return { ratio: 16 / 9, min: 1280, view: "cg" };
+  if (cat === "together") return { ratio: 4 / 5, min: 1000, view: "portrait" };
   if (cat === "moments" || cat === "ventures" || cat === "throne" || cat === "audience") return { ratio: 16 / 9, min: 1280, view: "cg" };
   if (cat === "petitioners") return { ratio: 4 / 5, min: 1000, view: "creature" };
   if (cat === "books" || cat === "bookpages" || cat === "sworn") return { ratio: 9 / 16, min: 1080, view: "portrait" };

@@ -120,6 +120,14 @@ const parts: Part[] = [];
   parts.push({ dir: "11_sworn", title: "Sworn paintings", brief: "SWORN_BRIEF.md", n: count(log), note: "each realm sovereign at her oath, behind the Sworn ceremony" });
 }
 
+// 12. The Spirit Walk's roads (references: the region paintings, the walk strip and its guides, the walkers).
+{
+  const zip = path.join(stage, "walk.zip");
+  const log = tsx("walk-brief.ts", "--zip", zip);
+  unzipTo(zip, path.join(stage, "12_walk"));
+  parts.push({ dir: "12_walk", title: "The Spirit Walk's roads", brief: "WALK_BRIEF.md", n: count(log), note: "each region's own walk strip, companions on the road, their 1,000-li keepsakes, waypoints and steles" });
+}
+
 const total = parts.reduce((s, p) => s + p.n, 0);
 const readme = [
   `# Sovereign of the Fated Dao: the full art brief (${total} pictures)`,

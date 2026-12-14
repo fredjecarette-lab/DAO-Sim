@@ -2,7 +2,12 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { formatNum } from "../utils/formatNum";
 import { Footprints, Pause, Play } from "lucide-react";
 import { getProtagonistPortraitUrl } from "../data/gameData";
-import { Companion, CostumeDef, ProtagonistPoseId, SpiritWalkEncounter } from "../types/game";
+import { Companion, CostumeDef, GameState, ProtagonistPoseId, SpiritWalkEncounter } from "../types/game";
+import { journeyRoads, roadJournal, steleKey, TOGETHER_MILESTONES } from "../game/walkEngine";
+import { routeFor } from "../data/walkRoutes";
+import { ZONES } from "../data/martial/zones";
+import { SpoilChips } from "./world/SpoilsCard";
+import { ProgressBar } from "./ui";
 import { DaoImg } from "./DaoImg";
 import { ArtSeal, Button, InkIcon, Panel, Seal } from "./ui";
 import { ChoiceList } from "./cultivate/ChoiceList";
@@ -20,6 +25,9 @@ const KIND_GLYPH: Record<SpiritWalkEncounter["kind"], string> = {
   forage: "草",
   skirmish: "戰",
   omen: "兆",
+  road: "路",
+  beast: "獸",
+  together: "伴",
 };
 
 interface SpiritWalkPanelProps {
@@ -37,6 +45,11 @@ interface SpiritWalkPanelProps {
   /** Who walks the ridge with you (a companion id), and choosing them. */
   walkWith?: string;
   onSetWalkWith: (companionId: string | null) => void;
+  game: GameState;
+  /** Set out for a region (its zone id), or turn back (null). */
+  onStartJourney: (zoneId: string | null) => void;
+  /** Walk while away (the one main activity), or stop. */
+  onToggleWalkTask: () => void;
 }
 
 export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
@@ -53,7 +66,17 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
   onResolveEncounter,
   walkWith,
   onSetWalkWith,
+  game,
+  onStartJourney,
+  onToggleWalkTask,
 }) => {
+  const journey = game.walkJourney ?? null;
+  const route = journey ? routeFor(journey.zoneId) : undefined;
+  const journeyZone = journey ? ZONES.find((z) => z.id === journey.zoneId) : undefined;
+  const roads = journeyRoads(game).filter((r) => r.open && r.route);
+  const walkingAway = game.activeTask?.kind === "walk";
+  const waiting = game.walkQueue?.length ?? 0;
+  const together = game.walkTogether ?? {};
   const [autoStroll, setAutoStroll] = useState(false);
   // The latest stride, read by the timer: the parent passes a new function on every game tick (each second), and a
   // timer restarted with it never reached its 2.2 s, so Auto did nothing.
@@ -91,6 +114,7 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
   // A painted moment (one of hers) opens full screen as it comes; closing it leaves it waiting below.
   const momentArt = activeEncounter?.art ? artFor(activeEncounter.art.category, activeEncounter.art.id, "mid") : undefined;
   const momentWide = Boolean(activeEncounter?.art?.wide);
+  const momentCutout = Boolean(activeEncounter?.art?.cutout);
   const [momentOpen, setMomentOpen] = useState(false);
   useEffect(() => {
     setMomentOpen(Boolean(momentArt));
@@ -200,9 +224,9 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
           {/* Distance plaque: paper slip with a gold hairline */}
           <div className="absolute left-3 top-3 rounded-[3px] bg-[#f8f7f3]/92 px-2.5 py-1.5 shadow-[0_0_0_1px_#d6bc7c,inset_0_0_0_2px_#f8f7f3,inset_0_0_0_2.5px_rgba(214,188,124,0.45),0_1px_4px_rgba(21,21,26,0.12)]">
             <p className="whitespace-nowrap text-[10.5px] font-semibold uppercase leading-[14px] tracking-[0.12em] text-[#43434b]">
-              Cloudpeak ridge <span aria-hidden="true">·</span>{" "}
+              {route && journey ? route.road : "Cloudpeak ridge"} <span aria-hidden="true">·</span>{" "}
               <span className="font-bold normal-case tracking-normal tabular-nums text-[#15151a]">
-                {formatNum(walkSteps)} li
+                {journey ? `${formatNum(journey.li)} / ${formatNum(journey.length)} li` : `${formatNum(walkSteps)} li`}
               </span>
               {autoStroll && !activeEncounter && (
                 <span className="ml-1.5 font-semibold normal-case tracking-normal text-jade">· strolling</span>
@@ -252,6 +276,29 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
             {autoStroll ? "Pause" : "Auto"}
           </Button>
         </div>
+        {journey && route && journeyZone && (
+          <div className="px-3.5 pb-3.5">
+            <JourneyBanner zoneId={journey.zoneId} road={route.road} place={journeyZone.name} li={journey.li} length={journey.length} fit={Boolean(journey.fit)} mateName={journey.mate ? allCompanions.find((c) => c.id === journey.mate)?.name : undefined} onTurnBack={() => onStartJourney(null)} />
+          </div>
+        )}
+        {!journey && roads.length > 0 && (
+          <div className="px-3.5 pb-3.5">
+            <ChoicePicker
+              label="The road"
+              value=""
+              onChange={(v) => v && onStartJourney(v)}
+              options={[
+                { value: "", label: "Cloudpeak ridge", sub: "No road · the ridge", icon: <Seal glyph="峰" size={32} /> },
+                ...roads.map((r) => ({
+                  value: r.zone.id,
+                  label: r.route!.road,
+                  sub: `${r.zone.name} · ${r.length} li${r.arrivals ? ` · reached ×${r.arrivals}` : " · new"}`,
+                  icon: <RegionThumb zoneId={r.zone.id} />,
+                })),
+              ]}
+            />
+          </div>
+        )}
         {sect.length > 0 && (
           <div className="px-3.5 pb-3.5">
             <ChoicePicker
@@ -263,20 +310,32 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
                 ...sect.map((c) => ({
                   value: c.id,
                   label: c.name,
-                  sub: `${c.romanceStage ?? ""}${c.romanceStage ? " · " : ""}${c.gender === "male" ? "Brotherhood" : "Affection"} ${Math.round(c.affection)}`,
+                  sub: `${c.romanceStage ?? ""}${c.romanceStage ? " · " : ""}${c.gender === "male" ? "Brotherhood" : "Affection"} ${Math.round(c.affection)}${together[c.id] ? ` · ${formatNum(together[c.id])} li together` : ""}`,
                   icon: <Portrait c={c} round className="h-8 w-8 border border-ink-2/30" />,
                 })),
               ]}
             />
           </div>
         )}
+        <div className="px-3.5 pb-3.5">
+          <Button variant={walkingAway ? "jade" : "ghost"} className="w-full" aria-pressed={walkingAway} onClick={onToggleWalkTask} icon={<Footprints className="h-4 w-4" />}>
+            {walkingAway
+              ? "Walking while away · Stop"
+              : game.activeTask?.kind === "hunt"
+                ? "Walk while away · ends the hunt"
+                : game.activeTask?.kind === "gather"
+                  ? "Walk while away · ends gathering"
+                  : "Walk while away"}
+          </Button>
+        </div>
+        <RoadJournal game={game} allCompanions={allCompanions} />
         <details className="group border-t border-[color:var(--hairline)] px-3.5 text-[12.5px] text-ink-2">
           <summary className="pressable flex min-h-[44px] cursor-pointer list-none items-center justify-between font-semibold text-ink-2 [&::-webkit-details-marker]:hidden">
             About
             <InkIcon name="chevronRight" size={14} className="text-ink-3 transition-transform group-open:rotate-90" />
           </summary>
           <p className="pb-3 leading-relaxed text-ink-3">
-            Qi each stride · an encounter every nine or so · rewards grow with your realm · take a companion: half the encounters are with them, closer as you grow closer · Auto strides every couple of seconds
+            Qi each stride · an encounter every nine or so · rewards grow with your realm · take a companion: half the encounters are with them, closer as you grow closer · Auto strides every couple of seconds · a road leads to each region you can hunt: steles, creatures and finds on the way, a chest at its end · {TOGETHER_MILESTONES.join(", ")} li together with someone: a scene of your own · Walk while away: a li every ten seconds, as your main activity
           </p>
         </details>
       </Panel>
@@ -306,16 +365,24 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
               aria-label="Look again"
               className="pressable mt-3 block w-full overflow-hidden rounded-md shadow-[0_0_0_1px_var(--thread)]"
             >
-              <img src={momentArt} alt="" decoding="async" className={`${momentWide ? "aspect-video" : "aspect-[4/3]"} w-full object-cover object-top`} />
+              <img
+                src={momentArt}
+                alt=""
+                decoding="async"
+                className={`${momentWide ? "aspect-video" : "aspect-[4/3]"} w-full ${momentCutout ? "bg-paper-3 object-contain p-2" : "object-cover object-top"}`}
+              />
             </button>
           )}
-          <p className="mt-2 text-[13px] leading-relaxed text-ink-2">{personalize(activeEncounter.text)}</p>
+          {activeEncounter.inscription && <Inscription text={activeEncounter.inscription} />}
+          <EncounterText text={activeEncounter.text} className="mt-2 text-[13px] leading-relaxed text-ink-2" />
+          {activeEncounter.spoils && <RoadSpoils spoils={activeEncounter.spoils} />}
           <ChoiceList
             className="mt-3"
             rowAttr="data-walk-choice"
             choices={activeEncounter.choices.map((c) => ({ label: personalize(c.label), tone: c.tone }))}
             onChoose={onResolveEncounter}
           />
+          {waiting > 0 && <p className="mt-2 text-[11.5px] text-ink-3">{waiting} more waiting on the road</p>}
         </Panel>
       )}
 
@@ -337,13 +404,15 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
             ) : undefined
           }
           hero={
-            <div className={`relative overflow-hidden ${momentWide ? "aspect-video" : "h-[56dvh]"}`}>
-              <img src={momentArt} alt="" decoding="async" className="absolute inset-0 h-full w-full object-cover object-top" />
+            <div className={`relative overflow-hidden ${momentWide ? "aspect-video" : momentCutout ? "h-[44dvh] bg-paper-3" : "h-[56dvh]"}`}>
+              <img src={momentArt} alt="" decoding="async" className={`absolute inset-0 h-full w-full ${momentCutout ? "object-contain p-4" : "object-cover object-top"}`} />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[var(--paper-2)] to-transparent" />
             </div>
           }
         >
-          <p className="text-[13.5px] leading-relaxed text-ink">{personalize(activeEncounter.text)}</p>
+          {activeEncounter.inscription && <Inscription text={activeEncounter.inscription} />}
+          <EncounterText text={activeEncounter.text} className="mt-2 text-[13.5px] leading-relaxed text-ink" />
+          {activeEncounter.spoils && <RoadSpoils spoils={activeEncounter.spoils} />}
           <ChoiceList
             className="mt-3"
             rowAttr="data-walk-moment-choice"
@@ -356,5 +425,227 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
         </ParchmentDialog>
       )}
     </div>
+  );
+};
+
+/** Paragraphs of an encounter (the road's lore is written in more than one). */
+const EncounterText: React.FC<{ text: string; className?: string }> = ({ text, className }) => (
+  <div className={`space-y-2 ${className ?? ""}`}>
+    {personalize(text)
+      .split(/\n\s*\n/)
+      .map((para, i) => (
+        <p key={i}>{para}</p>
+      ))}
+  </div>
+);
+
+/** Words carved in stone: a grey slab with the verse cut into it. */
+const Inscription: React.FC<{ text: string }> = ({ text }) => (
+  <figure className="mt-3 overflow-hidden rounded-md bg-[#5d5b57] px-4 py-4 text-center shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08),inset_0_2px_10px_rgba(0,0,0,0.35)] dark:bg-[#3a3936]">
+    <span aria-hidden="true" className="font-seal mb-2 block text-[15px] leading-none text-[#ecebe6]/55">碑</span>
+    {/* Written with “ / ” between the lines of the verse: each line cut on its own. */}
+    <blockquote className="font-heading text-[14.5px] italic leading-relaxed text-[#ecebe6] [text-shadow:0_1px_0_rgba(0,0,0,0.6),0_-1px_0_rgba(255,255,255,0.12)]">
+      {personalize(text)
+        .split(/\s+\/\s+/)
+        .map((line, i) => (
+          <span key={i} className="block">
+            {line}
+          </span>
+        ))}
+    </blockquote>
+  </figure>
+);
+
+/** A journey's chest, as the spoils card shows it. */
+const RoadSpoils: React.FC<{ spoils: NonNullable<SpiritWalkEncounter["spoils"]> }> = ({ spoils }) => (
+  <div className="mt-3 rounded-md bg-paper-3 p-3 shadow-[0_0_0_1px_var(--thread)]">
+    <p className="mb-2 text-[10.5px] font-bold uppercase tracking-[0.1em] text-gold">The road’s end</p>
+    <SpoilChips
+      stones={spoils.stones}
+      resources={spoils.chest}
+      gear={spoils.gear ? { name: spoils.gear.name, rarity: spoils.gear.rarity, slot: spoils.gear.slot, artKey: spoils.gear.recipeId } : null}
+      extra={
+        <>
+          {spoils.insight ? <li className="rounded-full bg-jade/12 px-2.5 py-1 text-[12.5px] font-semibold text-jade">+{spoils.insight} Dao Insight</li> : null}
+          {spoils.slip ? <li className="rounded-full bg-vermilion/10 px-2.5 py-1 text-[12.5px] font-semibold text-vermilion">A sealed slip</li> : null}
+        </>
+      }
+    />
+  </div>
+);
+
+/** A region's painting, small (the road picker). */
+const RegionThumb: React.FC<{ zoneId: string }> = ({ zoneId }) => {
+  const url = artFor("zones", zoneId, true);
+  return url ? (
+    <img src={url} alt="" decoding="async" className="h-8 w-12 rounded object-cover shadow-[0_0_0_1px_var(--thread)]" />
+  ) : (
+    <Seal glyph="路" size={32} />
+  );
+};
+
+/** The road you are on: the region's painting, how far, the two waypoints. */
+const JourneyBanner: React.FC<{
+  zoneId: string;
+  road: string;
+  place: string;
+  li: number;
+  length: number;
+  fit: boolean;
+  mateName?: string;
+  onTurnBack: () => void;
+}> = ({ zoneId, road, place, li, length, fit, mateName, onTurnBack }) => {
+  const url = artFor("zones", zoneId, "mid");
+  return (
+    <div className="overflow-hidden rounded-md shadow-[0_0_0_1px_var(--thread)]">
+      <div className="relative h-24">
+        {url && <img src={url} alt="" decoding="async" className="absolute inset-0 h-full w-full object-cover" />}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+        <div className="absolute inset-x-3 bottom-2 text-[#f8f7f3]">
+          <p className="font-heading text-[15px] font-bold leading-tight [text-shadow:0_1px_3px_rgba(0,0,0,0.6)]">{road}</p>
+          <p className="text-[11px] opacity-90">
+            To {place}
+            {fit && mateName ? ` · ${mateName} knows this country` : ""}
+          </p>
+        </div>
+      </div>
+      <div className="flex items-center gap-3 bg-paper-3 px-3 py-2">
+        <div className="relative flex-1">
+          <ProgressBar value={li / Math.max(1, length)} size="sm" label={`${li} of ${length} li`} />
+          {[1 / 3, 2 / 3].map((f) => (
+            <span
+              key={f}
+              aria-hidden="true"
+              className={`absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rotate-45 border border-paper-3 ${li / length >= f ? "bg-jade" : "bg-ink-3/50"}`}
+              style={{ left: `${f * 100}%` }}
+            />
+          ))}
+        </div>
+        <span className="shrink-0 text-[11.5px] font-semibold tabular-nums text-ink-2">
+          {formatNum(li)} / {formatNum(length)} li
+        </span>
+        <button type="button" onClick={onTurnBack} className="pressable shrink-0 text-[11.5px] font-semibold text-ink-3 underline-offset-2 hover:underline">
+          Turn back
+        </button>
+      </div>
+    </div>
+  );
+};
+
+/** The Road journal: steles read, creatures seen, regions reached, what they gave you. */
+const RoadJournal: React.FC<{ game: GameState; allCompanions: Companion[] }> = ({ game, allCompanions }) => {
+  const j = roadJournal(game);
+  const finds = game.walkFinds ?? {};
+  const read = new Set(finds.steles ?? []);
+  const steles = ZONES.flatMap((z) => (routeFor(z.id)?.steles ?? []).map((s, i) => ({ key: steleKey(z.id, i), s, road: routeFor(z.id)!.road }))).filter((x) => read.has(x.key));
+  const beasts = (finds.beasts ?? []).flatMap((id) => {
+    for (const z of ZONES) {
+      const m = [...z.monsters, ...(z.elite ? [z.elite] : [])].find((x) => x.id === id);
+      if (m) return [m];
+    }
+    return [];
+  });
+  const together = Object.entries(game.walkTogether ?? {})
+    .map(([id, li]) => ({ c: allCompanions.find((c) => c.id === id), li }))
+    .filter((x) => x.c && x.li > 0)
+    .sort((a, b) => b.li - a.li);
+  if (!j.steles && !j.beasts && !j.journeys && !together.length) return null;
+  return (
+    <details className="group border-t border-[color:var(--hairline)] px-3.5 text-[12.5px] text-ink-2">
+      <summary className="pressable flex min-h-[44px] cursor-pointer list-none items-center justify-between font-semibold text-ink-2 [&::-webkit-details-marker]:hidden">
+        <span>
+          Road journal{" "}
+          <span className="font-normal text-ink-3">
+            · 碑 {j.steles}/{j.totalSteles} · 獸 {j.beasts}/{j.totalBeasts} · 路 {j.regions}/{ZONES.length}
+          </span>
+        </span>
+        <InkIcon name="chevronRight" size={14} className="text-ink-3 transition-transform group-open:rotate-90" />
+      </summary>
+      <div className="space-y-4 pb-4">
+        {steles.length > 0 && (
+          <section>
+            <p className="mb-1.5 text-[10.5px] font-bold uppercase tracking-[0.1em] text-ink-3">Steles read</p>
+            <ul className="space-y-1">
+              {steles.map(({ key, s, road }) => (
+                <li key={key}>
+                  <details className="group/st">
+                    <summary className="pressable flex min-h-[36px] cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden">
+                      <span className="font-semibold text-ink">{s.title}</span>
+                      <span className="text-[11px] text-ink-3">{road}</span>
+                    </summary>
+                    <Inscription text={s.inscription} />
+                    <p className="mt-2 text-[12.5px] leading-relaxed text-ink-2">{personalize(s.note)}</p>
+                  </details>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {beasts.length > 0 && (
+          <section>
+            <p className="mb-1.5 text-[10.5px] font-bold uppercase tracking-[0.1em] text-ink-3">Seen on the road</p>
+            <ul className="grid grid-cols-5 gap-2">
+              {beasts.map((m) => {
+                const url = artFor("creatures", m.id, true);
+                return (
+                  <li key={m.id} className="text-center">
+                    <div className="aspect-square overflow-hidden rounded-md bg-paper-3 shadow-[0_0_0_1px_var(--thread)]">
+                      {url ? <img src={url} alt="" decoding="async" className="h-full w-full object-contain" /> : <Seal glyph="獸" size={28} />}
+                    </div>
+                    <p className="mt-0.5 truncate text-[10px] text-ink-3">{m.name}</p>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
+        {j.journeys > 0 && (
+          <section>
+            <p className="mb-1.5 text-[10.5px] font-bold uppercase tracking-[0.1em] text-ink-3">Roads walked</p>
+            <ul className="grid grid-cols-2 gap-2">
+              {Object.entries(finds.journeys ?? {}).map(([zid, n]) => (
+                <li key={zid} className="flex items-center gap-2">
+                  <RegionThumb zoneId={zid} />
+                  <span className="min-w-0">
+                    <span className="block truncate text-[12px] font-semibold text-ink">{ZONES.find((z) => z.id === zid)?.name ?? zid}</span>
+                    <span className="block text-[11px] text-ink-3">×{n}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {together.length > 0 && (
+          <section>
+            <p className="mb-1.5 text-[10.5px] font-bold uppercase tracking-[0.1em] text-ink-3">Li together</p>
+            <ul className="space-y-2">
+              {together.map(({ c, li }) => {
+                const gift = finds.keepsakes?.[c!.id];
+                return (
+                  <li key={c!.id} className="flex items-start gap-2.5">
+                    <Portrait c={c!} round className="h-9 w-9 shrink-0 border border-ink-2/30" />
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-baseline justify-between gap-2">
+                        <span className="truncate font-semibold text-ink">{c!.name}</span>
+                        <span className="shrink-0 text-[11px] tabular-nums text-ink-3">{formatNum(li)} li</span>
+                      </span>
+                      {gift ? (
+                        <span className="block text-[11.5px] leading-snug text-ink-2">
+                          <span className="font-semibold text-gold">{gift.name}</span> · {personalize(gift.desc)}
+                        </span>
+                      ) : (
+                        <span className="block text-[11px] text-ink-3">
+                          {TOGETHER_MILESTONES.filter((m) => li >= m).length}/{TOGETHER_MILESTONES.length} scenes
+                        </span>
+                      )}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
+      </div>
+    </details>
   );
 };

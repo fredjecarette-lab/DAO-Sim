@@ -1,4 +1,5 @@
 import { regionIndexOf } from "../data/regions";
+import { stepWalkTask } from "./walkEngine";
 import { masteryTotals } from "../data/skills/mastery";
 // Phase 7: Life Skills & Inner Arts — pure game logic.
 // Every function takes a GameState and returns a new one (no React, no side effects
@@ -419,6 +420,9 @@ export function stepLifeSkills(prev: GameState, elapsedMs: number, now = Date.no
       state = r.report.kills > 0 ? climbAfterMastery(r.state, now) : r.state;
       left = r.report.leftMs ?? 0;
     }
+  } else if (state.activeTask?.kind === "walk") {
+    // Walking the Spirit Walk while away (game/walkEngine.ts).
+    if (playerMs > 0) state = stepWalkTask(state, playerMs);
   } else if (state.activeTask && playerMs > 0) {
     const node = GATHERING_NODES.find((n) => n.id === gatherNodeId(state.activeTask));
     if (node) {
@@ -1065,7 +1069,7 @@ export function currentActivity(state: GameState, skill: IdleSkillId, now = Date
   if (state.activeTask?.kind === "hunt" && (skill === "ironbody" || skill === "might" || skill === "vitality" || skill === state.martial?.style)) {
     return `Hunting ${findMonster(state.activeTask.monsterId)?.monster.name ?? ""}`.trim();
   }
-  const node = state.activeTask ? GATHERING_NODES.find((n) => n.id === gatherNodeId(state.activeTask)) : null;
+  const node = state.activeTask?.kind === "gather" ? GATHERING_NODES.find((n) => n.id === gatherNodeId(state.activeTask)) : null;
   // Named by what is being gathered (Cloudpeak Bamboo), not the place.
   if (node && node.skill === skill) return RESOURCES[node.primaryDrop.key]?.name ?? node.name;
   const over = (state.lifeSkills.overseers as Record<string, { nodeId: string } | undefined>)[skill];

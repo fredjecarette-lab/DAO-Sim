@@ -573,14 +573,28 @@ export interface SpiritWalkChoice {
   awe?: number;
   skillXp?: { skill: IdleSkillId; amount: number };
   setFlag?: string;
+  /** Dao Insight (not scaled): a stele read for the first time, a road's first arrival. */
+  insight?: number;
+  /** A sealed trail slip of this tier (if you could hold one). */
+  trailSlip?: "bamboo" | "jade" | "gold";
   msg: string;
+}
+
+/** What a journey's end gives (game/walkEngine.ts), rolled when you arrive so the card shows exactly that. */
+export interface WalkSpoils {
+  stones: number;
+  chest: { key: ResourceKey; qty: number }[];
+  gear?: GearInstance;
+  /** The first arrival on this road: Dao Insight and a sealed slip. */
+  insight?: number;
+  slip?: "bamboo" | "jade" | "gold";
 }
 
 export interface SpiritWalkEncounter {
   id: string;
   /** Which kind of encounter it was (for "recently seen"). */
   templateKey?: string;
-  kind: "companion" | "stele" | "forage" | "skirmish" | "omen";
+  kind: "companion" | "stele" | "forage" | "skirmish" | "omen" | "road" | "beast" | "together";
   title: string;
   subtitle: string;
   speakerId?: string;
@@ -589,13 +603,48 @@ export interface SpiritWalkEncounter {
   /** A moment with the companion walking beside you (data/walkMoments.ts): her id. */
   withId?: string;
   /** Its painting (drop-in art, resolved when shown so a new build's file names still match). Opens full screen. */
-  art?: { category: string; id: string; wide?: boolean };
+  art?: { category: string; id: string; wide?: boolean; cutout?: boolean };
   /** One of her intimate moments (after her first night). */
   intimate?: boolean;
   /** What the Walk notes as seen for this moment (GameState.walkSeen), when not its templateKey. */
   seenKey?: string;
   /** A moment with the one walking beside you, and what kind (written into their book when you choose). */
-  moment?: "story" | "memory" | "everyday" | "romance" | "intimate";
+  moment?: "story" | "memory" | "everyday" | "romance" | "intimate" | "together";
+  /** Words carved in stone (a stele), shown as an inscription. */
+  inscription?: string;
+  /** On a journey (game/walkEngine.ts): the region's zone id. */
+  zoneId?: string;
+  /** What it adds to the Road journal when you choose: a stele read, a creature seen. */
+  find?: { stele?: string; beast?: string };
+  /** A journey's end: its spoils, granted whichever way you choose. */
+  spoils?: WalkSpoils;
+  /** Li walked together: the milestone (“cid:li”) and, at 1,000 li, what they give you. */
+  milestone?: string;
+  keepsake?: { name: string; desc: string };
+}
+
+/** A journey on foot to one of the fourteen regions (game/walkEngine.ts). */
+export interface WalkJourney {
+  zoneId: string;
+  /** Li to go in all, and walked so far. */
+  length: number;
+  li: number;
+  at: number;
+  /** Who set out with you, and whether the road is their kind of country. */
+  mate?: string;
+  fit?: boolean;
+  /** Waypoints passed (0-2). */
+  stage: number;
+}
+
+/** The Road journal: what the Walk has found. */
+export interface WalkFinds {
+  steles?: string[];
+  beasts?: string[];
+  /** Arrivals per region. */
+  journeys?: Record<string, number>;
+  /** Given at 1,000 li together. */
+  keepsakes?: Record<string, { name: string; desc: string; at: number }>;
 }
 
 export type QuestActionType =
@@ -608,7 +657,8 @@ export type QuestActionType =
   | "mission"
   | "forge"
   | "scribe"
-  | "gather";
+  | "gather"
+  | "walk";
 
 export interface DailyQuest {
   id: string;
@@ -1125,7 +1175,13 @@ export interface SecretGroveDef {
   desc: string;
 }
 
-export type ActiveIdleTask = GatherTask | import("./martial").HuntTask;
+export type ActiveIdleTask = GatherTask | import("./martial").HuntTask | WalkTask;
+
+/** Walking the Spirit Walk while you do other things or are away (game/walkEngine.ts). */
+export interface WalkTask {
+  kind: "walk";
+  progressMs: number;
+}
 
 export interface GatherTask {
   kind: "gather";
@@ -1426,6 +1482,15 @@ export interface GameState {
   walkLastEncounterAt?: number;
   /** Walk moments seen (stories told, paintings shown), so the untold and unshown come first. */
   walkSeen?: string[];
+  /** The road you are on (game/walkEngine.ts); none on the ridge. */
+  walkJourney?: WalkJourney | null;
+  /** Li walked with each companion, and the milestones reached (“cid:li”). */
+  walkTogether?: Record<string, number>;
+  walkMilestones?: string[];
+  /** The Road journal. */
+  walkFinds?: WalkFinds;
+  /** Encounters waiting on the road (walking while away, or two at once). */
+  walkQueue?: SpiritWalkEncounter[];
   /** Running timed actions (one per station). See data/timedActions.ts */
   jobs: import("../data/timedActions").TimedJob[];
   /** Breakthrough failure injury: Qi gain is slowed until this timestamp. */

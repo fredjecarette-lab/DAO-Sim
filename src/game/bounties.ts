@@ -15,6 +15,7 @@ import { FORGE_RECIPES, GATHERING_NODES, RESOURCES } from "../data/craftingData"
 import { CROPS, PILLS, REALMS, calculateEconomyRates } from "../data/gameData";
 import { DISHES } from "../data/skills/recipes";
 import { findMonster, getMartial, zoneUnlocked } from "./martialEngine";
+import { ZONES } from "../data/martial/zones";
 import { dateKey } from "./socialClock";
 import { levelForXp } from "../data/skills/xp";
 
@@ -59,7 +60,7 @@ const isGear = (key: string) => GEAR_IDS.has(key);
 /** What you hold of a hand-in target right now. */
 export function bountyHave(state: GameState, b: BountyDraft): number {
   const k = b.target;
-  if (b.kind === "slay") return 0;
+  if (b.kind === "slay" || b.kind === "journey") return 0;
   if (k in RESOURCES) return Math.floor(state.resources?.[k as keyof typeof state.resources] ?? 0);
   if (PILL_KEYS.has(k)) return state.pills?.[k as keyof typeof state.pills] ?? 0;
   if (DISH_IDS.has(k)) return state.lifeSkills?.dishes?.[k] ?? 0;
@@ -100,7 +101,9 @@ export function bountyProgress(state: GameState, slot: ActiveBounty): { done: nu
   if (!b) return { done: 0, need: 1, ready: false };
   const need = bountyAmount(b);
   const done =
-    b.kind === "slay" ? Math.max(0, (getMartial(state).kills[b.target] ?? 0) - slot.baseline) : bountyHave(state, b);
+    b.kind === "slay" ? Math.max(0, (getMartial(state).kills[b.target] ?? 0) - slot.baseline)
+    : b.kind === "journey" ? Math.max(0, (state.walkFinds?.journeys?.[b.target] ?? 0) - slot.baseline)
+    : bountyHave(state, b);
   return { done: Math.min(done, need), need, ready: done >= need };
 }
 
@@ -114,7 +117,7 @@ export function bountyReward(
   state?: Pick<GameState, "bounties"> & Parameters<typeof calculateEconomyRates>[0]
 ): { stones: number; renown: number; insight: number; affection: number } {
   const tier = b.minRealm + 1;
-  const kindMult = b.kind === "slay" ? 1 : b.kind === "gather" ? 1 : b.kind === "craft" ? 1.35 : 1.2;
+  const kindMult = b.kind === "slay" ? 1 : b.kind === "gather" ? 1 : b.kind === "craft" ? 1.35 : b.kind === "journey" ? 1.25 : 1.2;
   const flat = (40 + 22 * Math.pow(tier, 1.8)) * kindMult;
   const income = state ? calculateEconomyRates(state).stonesPerSec * 60 * BOUNTY_TUNING.incomeMinutes * kindMult : 0;
   const done = state?.bounties?.completed ?? 0;
@@ -159,6 +162,11 @@ export function bountyAvailable(state: GameState, b: BountyDraft): boolean {
     const m = findMonster(b.target);
     return Boolean(m && m.monster.rank <= 8 && zoneUnlocked(state, m.zi));
   }
+  // A road on the Spirit Walk: it opens with the region's hunting ground.
+  if (b.kind === "journey") {
+    const zi = ZONES.findIndex((z) => z.id === b.target);
+    return zi >= 0 && zoneUnlocked(state, zi);
+  }
   return bountyHave(state, b) * 2 >= bountyAmount(b) || canMake(state, b.target);
 }
 
@@ -176,7 +184,11 @@ export function bountiesNeedRefill(state: GameState, now = Date.now()): boolean 
 }
 
 function newSlot(state: GameState, b: BountyDraft, now: number): ActiveBounty {
-  return { id: b.id, baseline: b.kind === "slay" ? getMartial(state).kills[b.target] ?? 0 : 0, since: now };
+  const baseline =
+    b.kind === "slay" ? getMartial(state).kills[b.target] ?? 0
+    : b.kind === "journey" ? state.walkFinds?.journeys?.[b.target] ?? 0
+    : 0;
+  return { id: b.id, baseline, since: now };
 }
 
 /** Pick a fresh bounty: something near your level, not on the board and not just finished. */
@@ -222,7 +234,7 @@ export function claimBounty(state: GameState, index: number, now = Date.now()): 
   const need = bountyAmount(b);
   let next: GameState = { ...state };
   const k = b.target;
-  if (b.kind !== "slay") {
+  if (b.kind !== "slay" && b.kind !== "journey") {
     if (k in RESOURCES) next.resources = { ...next.resources, [k]: (next.resources[k as keyof typeof next.resources] ?? 0) - need };
     else if (PILL_KEYS.has(k)) next.pills = { ...next.pills, [k]: (next.pills[k as keyof typeof next.pills] ?? 0) - need };
     else if (DISH_IDS.has(k))

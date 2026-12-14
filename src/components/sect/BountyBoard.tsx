@@ -4,6 +4,8 @@ import { formatNum } from "../../utils/formatNum";
 import type { GameState } from "../../types/game";
 import { bountiesNeedRefill, bountyAmount, bountyDef, bountyProgress, bountyReward, canSwapBounty, getBounties } from "../../game/bounties";
 import { findMonster } from "../../game/martialEngine";
+import { artFor } from "../../data/artRegistry";
+import { ZONES } from "../../data/martial/zones";
 import { FORGE_RECIPES, RESOURCES } from "../../data/craftingData";
 import { CROPS, PILLS } from "../../data/gameData";
 import { DISHES } from "../../data/skills/recipes";
@@ -24,10 +26,16 @@ const KIND: Record<string, { glyph: string; tone: SealTone; verb: string }> = {
   gather: { glyph: "採", tone: "jade", verb: "Bring" },
   craft: { glyph: "製", tone: "gold", verb: "Make and bring" },
   deliver: { glyph: "送", tone: "ink", verb: "Deliver" },
+  journey: { glyph: "路", tone: "jade", verb: "Walk to" },
 };
 
 /** The bounty's target, pictured: the creature to slay, or the item to bring (its own painting). */
 function TargetPicture({ kind, target, size }: { kind: string; target: string; size: number }) {
+  if (kind === "journey") {
+    // The region's painting (a road on the Spirit Walk).
+    const url = artFor("zones", target, true);
+    return url ? <img src={url} alt="" decoding="async" className="rounded object-cover shadow-[0_0_0_1px_var(--thread)]" style={{ width: size, height: size }} /> : null;
+  }
   if (kind === "slay") {
     const m = findMonster(target)?.monster;
     return m ? <CreatureArt monster={m} size={size} tone="vermilion" /> : null;
@@ -43,6 +51,7 @@ function TargetPicture({ kind, target, size }: { kind: string; target: string; s
 
 function targetName(kind: string, key: string): string {
   if (kind === "slay") return findMonster(key)?.monster.name ?? key;
+  if (kind === "journey") return ZONES.find((z) => z.id === key)?.name ?? key;
   return (
     RESOURCES[key as keyof typeof RESOURCES]?.name ??
     PILLS.find((p) => p.key === key)?.name ??
@@ -101,7 +110,11 @@ export const BountyBoard: React.FC<{ game: GameState; actions: BountyActions }> 
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[13px] font-bold leading-snug text-ink">
-                      {b.kind === "slay" ? `${k.verb} ${targetName(b.kind, b.target)} ×${bountyAmount(b)}` : `${k.verb} ${bountyAmount(b)} ${targetName(b.kind, b.target)}`}
+                      {b.kind === "slay"
+                        ? `${k.verb} ${targetName(b.kind, b.target)} ×${bountyAmount(b)}`
+                        : b.kind === "journey"
+                          ? `${k.verb} ${targetName(b.kind, b.target)}`
+                          : `${k.verb} ${bountyAmount(b)} ${targetName(b.kind, b.target)}`}
                     </span>
                     {sleek ? (
                       <span className="mt-1 flex flex-wrap gap-1">
@@ -130,13 +143,13 @@ export const BountyBoard: React.FC<{ game: GameState; actions: BountyActions }> 
                     className={sleek ? "shrink-0 !text-vermilion" : undefined}
                     onClick={() => actions.claim(i)}
                   >
-                    {b.kind === "slay" ? "Claim" : "Hand in"}
+                    {b.kind === "slay" || b.kind === "journey" ? "Claim" : "Hand in"}
                   </Button>
                 ) : (
                   // Progress, not a button: a dead "In progress" button weighed as much as Swap.
                   <span
                     className="flex w-14 shrink-0 flex-col items-end gap-1"
-                    aria-label={`${p.done} of ${p.need}${b.kind === "slay" ? " slain" : " in stores"}`}
+                    aria-label={`${p.done} of ${p.need}${b.kind === "slay" ? " slain" : b.kind === "journey" ? " reached" : " in stores"}`}
                   >
                     <span className="text-[12px] font-bold tabular-nums text-ink-2">
                       {formatNum(p.done)}/{formatNum(p.need)}

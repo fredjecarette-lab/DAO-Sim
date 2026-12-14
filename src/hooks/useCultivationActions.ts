@@ -9,11 +9,10 @@ import { endingFlag, endingTier } from "../game/consequences";
 import { oathNeeds, oathStep, payOath } from "../game/realmOath";
 import { DAO_SKILLS, MAIDEN_QUESTLINES, daoRankCost, daoSkillReqRealm, getInsightRefineCost } from "../data/skillsAndQuests";
 import { RESOURCES, createInitialResources, createInitialScrolls } from "../data/craftingData";
-import { generateSpiritWalkEncounter } from "../data/spiritWalkData";
-import { isWalkSeenKey } from "../data/walkMoments";
+import { abandonJourney, applyWalkOutcome, startJourney, walkStride } from "../game/walkEngine";
 import { journal } from "../game/bookJournal";
 import { remember } from "../game/freshPick";
-import { scaleWalkChoice, walkEncounterDue, walkMessage, walkRewardLine } from "../game/walkRewards";
+import { scaleWalkChoice, walkMessage, walkRewardLine } from "../game/walkRewards";
 import { personalize } from "../game/playerName";
 import { SKILL_DEFS } from "../data/skills/skillDefs";
 import { SOCIAL_PACING, canAutoWhisper, canRumor, countSocial, dateKey } from "../game/socialClock";
@@ -110,39 +109,27 @@ export function useCultivationActions(
     sound.meditate();
     setGame((prev) => {
       if (prev.activeWalkEvent) return prev;
-      const r = REALMS[prev.realmIndex] ?? REALMS[0];
-      const rates = calculateEconomyRates(prev);
-      const nextSteps = (prev.spiritWalkSteps ?? 0) + 1;
-      const strideQi = Math.max(4, Math.round(rates.tapQi * 0.55));
-      const foundStone = Math.random() < 0.35 ? 3 : 0;
-      queueRewardBurst("qi", strideQi, 0);
-      queueRewardBurst("stones", foundStone, 100);
-
-      // A ridge encounter about every nine strides (game/walkRewards.ts): rarer, so each is a find.
-      const encounter = walkEncounterDue(prev, nextSteps) ? generateSpiritWalkEncounter(prev) : null;
-      if (encounter) {
-        sound.message();
-      }
-
-      return {
-        ...prev,
-        ...qiGainFields(prev, strideQi),
-        stones: prev.stones + foundStone,
-        spiritWalkSteps: nextSteps,
-        activeWalkEvent: encounter,
-        walkLastEncounterAt: encounter ? nextSteps : prev.walkLastEncounterAt,
-        recentEventIds: encounter?.templateKey ? remember(prev.recentEventIds, encounter.templateKey) : prev.recentEventIds,
-        // Stories told and paintings shown, so the untold and unshown come first (data/walkMoments.ts).
-        // Kept in the order last shown, so what was shown longest ago comes back first.
-        walkSeen: (() => {
-          const k = encounter?.seenKey ?? encounter?.templateKey;
-          return k && isWalkSeenKey(k) ? [...(prev.walkSeen ?? []).filter((x) => x !== k), k].slice(-2000) : prev.walkSeen;
-        })(),
-        log: encounter
-          ? appendLog(prev.log, prev.day, `Spirit Walk (${nextSteps} li): ${encounter.title}.`)
-          : prev.log,
-      };
+      // One li (game/walkEngine.ts): Qi, a find now and then, li together, the journey's stages, an encounter.
+      const r = walkStride(prev);
+      queueRewardBurst("qi", r.qi, 0);
+      queueRewardBurst("stones", r.stones, 100);
+      if (r.encounters.length) sound.message();
+      return r.state;
     });
+  };
+
+  /** Set out on the road to a region (game/walkEngine.ts), or turn back. */
+  const handleStartJourney = (zoneId: string | null) => {
+    setGame((prev) => (zoneId ? startJourney(prev, zoneId) ?? prev : abandonJourney(prev)));
+  };
+
+  /** Walk while away: the Walk becomes your one main activity (like gathering or hunting), or stops. */
+  const handleToggleWalkTask = () => {
+    setGame((prev) =>
+      prev.activeTask?.kind === "walk"
+        ? { ...prev, activeTask: null }
+        : { ...prev, activeTask: { kind: "walk", progressMs: 0 } }
+    );
   };
 
   /** Who walks the ridge with you (none: alone). */
@@ -224,10 +211,25 @@ export function useCultivationActions(
         activeWalkEvent: null,
         log: appendLog(prev.log, prev.day, `[Spirit Walk] ${walkMessage(personalize(ch.msg))}${rewardLine ? ` (${rewardLine})` : ""}`),
       };
+      // Insight, a slip, the Road journal, a journey's chest, a keepsake; then the next waiting encounter.
+      const after = applyWalkOutcome(next, ev, ch);
+      if (ev.spoils) {
+        queueRewardBurst("stones", ev.spoils.stones, 240);
+      }
       // A moment with the one beside you goes into their book (game/bookJournal.ts), as it was shown.
       return ev.withId && ev.moment
-        ? journal(next, ev.withId, { k: "walk", kind: ev.moment, title: ev.title, scene: ev.text, you: written.label, outcome: walkMessage(written.msg), art: ev.art, at: Date.now() })
-        : next;
+        ? journal(after, ev.withId, {
+            k: "walk",
+            kind: ev.moment,
+            title: ev.title,
+            scene: ev.text,
+            you: written.label,
+            outcome: walkMessage(written.msg),
+            art: ev.art,
+            ...(ev.keepsake ? { keepsake: ev.keepsake } : {}),
+            at: Date.now(),
+          })
+        : after;
     });
   };
 
@@ -701,6 +703,8 @@ export function useCultivationActions(
 
   return {
     handleSpiritWalkStride,
+    handleStartJourney,
+    handleToggleWalkTask,
     handleResolveWalkEncounter,
     handleSetWalkWith,
     handleUpgradeSkill,

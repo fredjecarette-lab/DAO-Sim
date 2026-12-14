@@ -96,6 +96,8 @@ interface CultivateViewProps {
   onResolveWalkEncounter: (choiceIdx: number) => void;
   /** Who walks the ridge with you (null: alone). */
   onSetWalkWith: (companionId: string | null) => void;
+  onStartJourney: (zoneId: string | null) => void;
+  onToggleWalkTask: () => void;
   onOpenCompanionChat: (companionId: string) => void;
   /** Opens the main-story scroll (the story tile on the Abode page). */
   onOpenStory?: () => void;
@@ -177,6 +179,8 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
   onSpiritWalkStride,
   onResolveWalkEncounter,
   onSetWalkWith,
+  onStartJourney,
+  onToggleWalkTask,
   onOpenCompanionChat,
   onOpenStory,
   onOpenMandates,
@@ -334,7 +338,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
           { id: "abode", label: "Abode" },
           { id: "path", label: "Path", badge: c.rootChoicePending ? true : undefined },
           { id: "meridians", label: "Meridians" },
-          { id: "walk", label: "Walk", badge: gameState.activeWalkEvent ? true : undefined },
+          { id: "walk", label: "Walk", badge: gameState.activeWalkEvent || gameState.walkQueue?.length ? true : undefined },
         ]}
       />
       {header}
@@ -777,6 +781,9 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
             onResolveEncounter={onResolveWalkEncounter}
             walkWith={gameState.walkWith}
             onSetWalkWith={onSetWalkWith}
+            game={gameState}
+            onStartJourney={onStartJourney}
+            onToggleWalkTask={onToggleWalkTask}
           />
         )}
       </FadeSwitch>

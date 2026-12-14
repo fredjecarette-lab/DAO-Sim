@@ -1955,6 +1955,30 @@ export function createDailyQuests(day = 1): DailyQuest[] {
       rewardQiPct: 28,
       rewardFame: 14,
     },
+    {
+      id: "q_walk",
+      title: "The Ridge Road",
+      desc: "Walk 30 li on the Spirit Walk, by your own feet or while away.",
+      action: "walk",
+      target: 30,
+      progress: 0,
+      claimed: false,
+      rewardStones: 50,
+      rewardQiPct: 22,
+      rewardFame: 7,
+    },
+    {
+      id: "q_walk_far",
+      title: "A Long Way on Foot",
+      desc: "Walk 80 li on the Spirit Walk; a road to a region counts.",
+      action: "walk",
+      target: 80,
+      progress: 0,
+      claimed: false,
+      rewardStones: 90,
+      rewardQiPct: 30,
+      rewardFame: 12,
+    },
   ];
 
   if (day <= 1) {

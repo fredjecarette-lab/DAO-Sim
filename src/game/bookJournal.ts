@@ -29,7 +29,7 @@ export type JournalEntry =
   /** Her word after a big moment of yours (a breakthrough, a guardian felled, coming home): the court's word. */
   | { k: "word"; event: string; text: string; thought?: string; at: number }
   /** A moment on the Spirit Walk with her at your side: her story, a memory, a romantic or a private hour. */
-  | { k: "walk"; kind: "story" | "memory" | "everyday" | "romance" | "intimate"; title: string; scene: string; you: string; outcome: string; art?: { category: string; id: string; wide?: boolean }; at: number }
+  | { k: "walk"; kind: "story" | "memory" | "everyday" | "romance" | "intimate" | "together"; title: string; scene: string; you: string; outcome: string; art?: { category: string; id: string; wide?: boolean }; keepsake?: { name: string; desc: string }; at: number }
   /** A gathering she was at: who came and what was said. */
   | { k: "gathering"; occasion: string; guests: string[]; turns: { you?: string; note?: string; lines: JournalLine[]; fade?: boolean }[]; at: number };
 

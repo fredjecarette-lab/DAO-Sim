@@ -31,6 +31,16 @@ jobs:
       APP_VERSION_CODE: ${{ github.run_number }}
       APP_VERSION_NAME: 1.0.${{ github.run_number }}
     steps:
+      # The APK carries all the art (1.6 GB by December 2026). The checkout, the web build, its copy in the
+      # Android project and Gradle's packaging filled the runner's disk (app-1.0.465 failed with "No space
+      # left on device"), so drop the big preinstalled tools this build never uses.
+      - name: Make room on the build machine
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost \
+            /opt/hostedtoolcache/CodeQL /usr/share/swift /usr/local/share/powershell /usr/local/share/chromium
+          df -h /
+
       - uses: actions/checkout@v5
 
       - uses: actions/setup-node@v5
@@ -52,7 +62,10 @@ jobs:
           npm test
 
       - name: Build the game for the app and copy it into the Android project
-        run: npm run android:sync
+        run: |
+          npm run android:sync
+          rm -rf dist
+          df -h /
 
       - name: Build the APK
         working-directory: android
@@ -61,6 +74,7 @@ jobs:
           ./gradlew --no-daemon assembleRelease
           mkdir -p ../out
           cp app/build/outputs/apk/release/app-release.apk "../out/FatedDao-${APP_VERSION_NAME}.apk"
+          df -h /
 
       # Only main makes "the latest version". A hand-run build from any other branch is published as a
       # pre-release marked TEST BUILD, so it can never replace the real latest release (in November 2026

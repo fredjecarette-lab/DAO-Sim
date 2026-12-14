@@ -72,6 +72,8 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   the Dao Tree (`dao/branch_<key>`, `dao/<node or keystone id>`), `pastimes/<id>`, `tribulations/<type>`, `trails/<tier>`,
   `encounters/<kind>`: `ICONS_BRIEF.md`, from `npx tsx scripts/icons-brief.ts --zip <out>`. The Fated Relics (`gear/recipe/relic_<realm id>`, the
   Son of Destiny's legendary from a realm's first conquest): `RELICS_BRIEF.md`, from `npx tsx scripts/relics-brief.ts --zip <out>`.
+  The Sworn paintings (`sworn/<companion id>`, 9:16 full screen, the Sworn ceremony after a realm sovereign's third
+  court stage; until painted it shows `tale/<id>_court3`): `SWORN_BRIEF.md`, from `npx tsx scripts/sworn-brief.ts --zip <out>`.
   Companions in full (names only, Gemini holds their art): court tales (`tale/<id>_court1..3`), a CG for every talk
   (`talks/<id>_t01..t10`, `_life01..10`), outfits (`looks/<id>_<outfit>`, rotated with her everyday poses), boudoir
   portraits (`boudoir/<id>_<theme>`, with her lingerie after her first night) and nights (`nights/<id>_<theme>`, 4:5, fill

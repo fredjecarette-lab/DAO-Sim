@@ -45,7 +45,7 @@ const SPEC = (cat: string): Spec => {
   if (cat === "zones") return { ratio: 16 / 9, min: 1280, view: "cg" };
   if (cat === "moments" || cat === "ventures" || cat === "throne" || cat === "audience") return { ratio: 16 / 9, min: 1280, view: "cg" };
   if (cat === "petitioners") return { ratio: 4 / 5, min: 1000, view: "creature" };
-  if (cat === "books" || cat === "bookpages") return { ratio: 9 / 16, min: 1080, view: "portrait" };
+  if (cat === "books" || cat === "bookpages" || cat === "sworn") return { ratio: 9 / 16, min: 1080, view: "portrait" };
   if (cat === "weddings" || cat === "dreams" || cat === "talks" || cat === "nights") return { ratio: 4 / 5, min: 1000, view: "portrait" };
   if (cat === "looks" || cat === "boudoir") return { ratio: 3 / 4, min: 1200, view: "portrait" };
   if (cat === "expeditions" || cat === "cities" || cat === "domains" || cat === "chapters" || cat === "story" || cat === "tale") return { ratio: 16 / 9, min: 1280, view: "cg" };

@@ -3557,6 +3557,7 @@ export default function App() {
               line: writing.swornLine,
               realmName: REALM_TARGETS.find((t) => t.id === questDef.realmId)?.name ?? "",
               realmArt: artFor("domains", questDef.realmId),
+              art: artFor("sworn", comp.id),
               keepsake: keepsake ? keepsakeOf(keepsake) : null,
               onToCourt: () => handleActionJump("expeditions", `court:${questDef.realmId}`),
             }

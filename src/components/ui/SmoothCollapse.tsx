@@ -42,8 +42,9 @@ export const SmoothCollapse: React.FC<{ open: boolean; children: React.ReactNode
     run.current?.finish();
     if (open) {
       // Measured while still shut (the contents already laid out at full height inside).
-      revealOpened((el.previousElementSibling as HTMLElement | null) ?? el, body);
-      run.current = foldOpen(el, body, () => (run.current = null), ms);
+      revealOpened((el.previousElementSibling as HTMLElement | null) ?? el, body, () => {
+        run.current = foldOpen(el, body, () => (run.current = null), ms);
+      });
     } else {
       run.current = foldClose(
         el,

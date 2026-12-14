@@ -43,8 +43,12 @@ export function revealSpan(anchor: HTMLElement, top: number, bottom: number, mar
   else window.scrollBy({ top: by, behavior });
 }
 
-/** For a block that is about to open: `head` is what was tapped (or the block's top), `body` the opened content. */
-export function revealOpened(head: HTMLElement, body: HTMLElement, margin?: number) {
+/**
+ * For a block that is about to open: `head` is what was tapped (or the block's top), `body` the opened content, laid
+ * out but still shut. Measures where it will end, lets `open` give it its room, then scrolls: scrolling first did
+ * nothing at the foot of a page (the page wasn't any longer yet), so a picker there unrolled under the bottom nav.
+ */
+export function revealOpened(head: HTMLElement, body: HTMLElement, open: () => void, margin?: number) {
   const top = head.getBoundingClientRect().top;
   // The content is laid out at full height even while its fold is still shut (only clipped), so its bottom is
   // where the opened block will end.
@@ -52,5 +56,6 @@ export function revealOpened(head: HTMLElement, body: HTMLElement, margin?: numb
   // A list with its own scroll (max-height) ends at its box, not at its content.
   const own = getComputedStyle(body).overflowY;
   const bottom = r.top + (own === "auto" || own === "scroll" ? body.offsetHeight : body.scrollHeight);
+  open();
   revealSpan(head, top, bottom, margin);
 }

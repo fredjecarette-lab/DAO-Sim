@@ -149,7 +149,9 @@ const WAYPOINT_CHOICES: Omit<SpiritWalkChoice, "companionId">[][] = [
 function waypoint(state: GameState, route: RouteLore, j: WalkJourney, n: 0 | 1, rng: () => number): SpiritWalkEncounter {
   const wp = route.waypoints[n];
   const mate = j.mate ? state.companions.find((c) => c.id === j.mate) : undefined;
-  const moment = artFor("moments", j.zoneId) ? "moments" : "zones";
+  // Its own painting (roads/<zone>_1, _2) once there is one; else the region's gathering moment, else the region.
+  const own = artFor("roads", `${j.zoneId}_${n + 1}`);
+  const moment = own ? "roads" : artFor("moments", j.zoneId) ? "moments" : "zones";
   return {
     id: `walk_way_${j.zoneId}_${n}_${tag(rng)}`,
     kind: "road",
@@ -157,7 +159,7 @@ function waypoint(state: GameState, route: RouteLore, j: WalkJourney, n: 0 | 1, 
     subtitle: `${route.road} · ${n === 0 ? "a third of the way" : "two thirds of the way"}`,
     text: wp.text,
     zoneId: j.zoneId,
-    art: { category: moment, id: j.zoneId, wide: true },
+    art: { category: moment, id: own ? `${j.zoneId}_${n + 1}` : j.zoneId, wide: true },
     choices: WAYPOINT_CHOICES[n].map((c) => (mate && c.tone !== "demon" ? { ...c, companionId: mate.id, affection: 1 } : { ...c })),
   };
 }
@@ -231,7 +233,8 @@ function steleFind(state: GameState, route: RouteLore, zoneId: string, rng: () =
     inscription: s.inscription,
     zoneId,
     find: { stele: steleKey(zoneId, i) },
-    art: { category: "zones", id: zoneId, wide: true },
+    // The stone itself (steles/<zone>_<i>) once painted; else the region.
+    art: artFor("steles", `${zoneId}_${i}`) ? { category: "steles", id: `${zoneId}_${i}`, wide: true } : { category: "zones", id: zoneId, wide: true },
     choices: [
       { label: "Read it slowly, twice", tone: "neutral", qi: 25, ...(insight ? { insight } : {}), msg: first ? "The words stay with you long after the stone is behind you." : "You know the words now; they still say something new." },
       { label: "Copy it into your journal", tone: "right", r: 1, ...(insight ? { insight } : {}), skillXp: { skill: "scribing", amount: 30 }, msg: "Your brush keeps the strokes as the stone does." },
@@ -340,7 +343,12 @@ function togetherScene(state: GameState, c: Companion, li: number): SpiritWalkEn
   if (!mark) return null;
   const scene = (WALK_TOGETHER[c.id] ?? []).find((s) => s.li === mark);
   if (!scene) return null;
-  const look = artFor("looks", `${c.id}_travel`) && openLooks(c).length > 0 ? { category: "looks", id: `${c.id}_travel` } : undefined;
+  // The two of you on the road (together/<id>) once painted; else their travelling clothes, once those are open.
+  const look = artFor("together", c.id)
+    ? { category: "together", id: c.id }
+    : artFor("looks", `${c.id}_travel`) && openLooks(c).length > 0
+      ? { category: "looks", id: `${c.id}_travel` }
+      : undefined;
   return {
     id: `walk_together_${c.id}_${mark}_${Date.now()}`,
     kind: "together",

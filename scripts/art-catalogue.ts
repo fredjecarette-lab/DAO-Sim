@@ -86,10 +86,19 @@ export const WARDROBE_STANCES = ["sovereign", "blade", "ascend", "tea", "ease"];
 
 const uniq = (xs: string[]) => [...new Set(xs.filter(Boolean))];
 
+export const WALK_LAYERS = ["sky", "far", "mid", "near", "fore"];
+
 export function buildCatalogue(): Record<string, string[]> {
   const roster = createFullCompanionRoster();
   return {
-    walk: ["sky", "far", "mid", "near", "fore"],
+    // The Spirit Walk's ink strip, and each region's own (seen on the road there): docs/gemini-content/WALK_BRIEF.md.
+    walk: ["sky", "far", "mid", "near", "fore", ...ZONES.flatMap((z) => WALK_LAYERS.map((l) => `${z.id}_${l}`))],
+    // The Walk's roads (game/walkEngine.ts): two waypoints and two steles per region, a painting of each companion on
+    // the road with you (li together), and what they give you at 1,000 li.
+    roads: ZONES.flatMap((z) => [`${z.id}_1`, `${z.id}_2`]),
+    steles: ZONES.flatMap((z) => [`${z.id}_0`, `${z.id}_1`]),
+    together: roster.map((c) => c.id),
+    roadgifts: roster.map((c) => c.id),
     maps: ["world", ...SECT_STYLES],
     cultivation: ["meridian_body"],
     minigames: MINIGAMES,

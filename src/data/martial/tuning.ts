@@ -123,9 +123,13 @@ export const MARTIAL_TUNING = {
   eliteUnlockKills: 80,
   bossUnlockEliteKills: 6,
 
-  /** Bestiary: lore revealed at these kill counts; damage bonus against that creature at 100 / 1000. */
+  /** Bestiary: lore revealed at these kill counts; damage bonus against that creature at 100 / 500 (the last is mastery). */
   loreKills: [1, 100, 500],
   masteryDamage: [0, 0.03, 0.08],
+  /** Each creature you have mastered (its last lore count) adds this to all hunting XP, up to masteryXpCap (owner, Dec
+   *  2026: mastering every creature before moving on cost about twice the time with nothing lasting to show for it). */
+  masteryXpEach: 0.01,
+  masteryXpCap: 0.5,
 
   /** Guardian duels: Power recommended vs the zone reference, and duel stats per recommended Power. */
   bossPower: 1.35,

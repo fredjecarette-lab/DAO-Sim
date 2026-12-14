@@ -4,7 +4,7 @@
 import type { Dispatch, SetStateAction } from "react";
 import type { EquipPos, GameState } from "../types/game";
 import type { CombatStyle, CombatStance } from "../types/martial";
-import { buyGroundWrit, getMartial, isGuardianUnlocked, setCombatStance, setCombatStyle, setEatAt, setHuntCompanion, startGroveHunt, startHunt, stopHunt, zoneIndexOf } from "../game/martialEngine";
+import { buyGroundWrit, getMartial, isGuardianUnlocked, setCombatStance, setCombatStyle, setEatAt, setMoveOnMastered, setHuntCompanion, startGroveHunt, startHunt, stopHunt, zoneIndexOf } from "../game/martialEngine";
 import { setProvisionDish } from "../game/skillsEngine";
 import { claimGazetteer } from "../game/gazetteers";
 import { sound } from "../utils/sound";
@@ -19,6 +19,8 @@ export interface MartialActions {
   setStance: (stance: CombatStance) => void;
   setEatAt: (eatAt: number) => void;
   toggleAutoEat: () => void;
+  /** Move on when mastered (martialEngine.climbAfterMastery). */
+  toggleMoveOnMastered: () => void;
   setProvision: (dishId: string | null) => void;
   challengeGuardian: (zoneId: string) => void;
   /** The one companion hunting beside you (null: hunt alone). */
@@ -85,6 +87,7 @@ export function useMartialActions(
     setStance: (stance) => setGame((prev) => setCombatStance(prev, stance)),
     setEatAt: (eatAt) => setGame((prev) => setEatAt(prev, eatAt)),
     toggleAutoEat: () => setGame((prev) => setEatAt(prev, getMartial(prev).eatAt, !getMartial(prev).autoEat)),
+    toggleMoveOnMastered: () => setGame((prev) => setMoveOnMastered(prev, getMartial(prev).moveOnMastered === false)),
     setProvision: (dishId) => setGame((prev) => setProvisionDish(prev, dishId)),
     setCompanion: (companionId) => setGame((prev) => setHuntCompanion(prev, companionId)),
     challengeGuardian: (zoneId) => {

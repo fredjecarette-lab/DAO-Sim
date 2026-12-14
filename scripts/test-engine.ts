@@ -4496,3 +4496,22 @@ test("walk: a moment on the ridge is written into their book", async () => {
   const book = JSON.stringify(buildCompanionBook(st, c));
   assert.ok(book.includes("The Yellow Dog Test") && book.includes("Feed the dog") && book.includes("It followed you home."), "the walk chapter is in the book");
 });
+
+test("walk: her private pictures take turns, none repeats before the rest have shown", () => {
+  const s = fresh();
+  const base = s.companions.find((c) => c.gender === "female" && hasLingeriePose(c))!;
+  const lover = { ...base, recruited: true, kissCount: 3, completedMilestones: Array.from({ length: LINGERIE_MIN_MILESTONES }, (_, i) => `m${i}`) };
+  let st = { ...s, walkSeen: [] as string[] };
+  const shown: string[] = [];
+  for (let i = 0; i < WALK_MOMENTS.intimate.length; i += 1) {
+    const m = generateWalkMoment(st, lover, 0.01, 0.5)!;
+    assert.ok(m.intimate);
+    // Without painted art (tests run outside the app) each scene stands for its picture.
+    const k = m.seenKey ?? m.templateKey!;
+    assert.ok(!shown.includes(k), `no repeat before all have shown: ${k}`);
+    shown.push(k);
+    st = { ...st, walkSeen: [...st.walkSeen.filter((x) => x !== k), k], recentEventIds: [...(st.recentEventIds ?? []), m.templateKey!] };
+  }
+  const again = generateWalkMoment(st, lover, 0.01, 0.5)!;
+  assert.equal(again.seenKey ?? again.templateKey, shown[0], "then the one shown longest ago");
+});

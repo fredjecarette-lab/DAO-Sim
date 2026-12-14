@@ -634,6 +634,19 @@ function tidbitMoment(c: Companion, t: WalkTidbit): Built {
   };
 }
 
+/** Her private picture shown longest ago on the Walk (never shown first), then a scene for it not seen lately. */
+function intimateTurn(state: GameState, c: Companion): Moment | undefined {
+  const seen = state.walkSeen ?? [];
+  const keyOf = (m: Moment) => {
+    const a = momentArt(m, c);
+    return a ? `walkart:${a.category}/${a.id}` : `walkwith:${m.id}`;
+  };
+  const order = (m: Moment) => seen.indexOf(keyOf(m));
+  const next = Math.min(...INTIMATE.map(order));
+  const turn = INTIMATE.filter((m) => order(m) === next);
+  return pickFresh(turn, (x) => `walkwith:${x.id}`, state.recentEventIds, Math.max(0, turn.length - 1));
+}
+
 /**
  * A moment with the companion beside you, by how far you have come; null if they have none to give.
  * `roll` picks the tier (intimate, romance, everyday); `kindRoll` whether it is a story of theirs or a memory instead.
@@ -670,7 +683,7 @@ export function generateWalkMoment(state: GameState, c: Companion, roll = Math.r
     pool = female ? HER_EVERYDAY : HIM_EVERYDAY;
     tier = "everyday";
   }
-  const m = pickFresh(pool, (x) => `walkwith:${x.id}`, state.recentEventIds, Math.min(4, pool.length - 1));
+  const m = intimate ? intimateTurn(state, c) : pickFresh(pool, (x) => `walkwith:${x.id}`, state.recentEventIds, Math.min(4, pool.length - 1));
   if (!m) return null;
   const b = m.build(c);
   const art = momentArt(m, c);
@@ -686,6 +699,8 @@ export function generateWalkMoment(state: GameState, c: Companion, roll = Math.r
     intimate: tier === "intimate" || undefined,
     moment: tier,
     templateKey: `walkwith:${m.id}`,
+    // Her private pictures take turns: the one shown longest ago (or never) comes next.
+    seenKey: intimate && art ? `walkart:${art.category}/${art.id}` : undefined,
   };
 }
 

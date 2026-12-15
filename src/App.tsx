@@ -1748,6 +1748,9 @@ export default function App() {
   ): GameState => {
     const combat = prev.activeCombat;
     if (!combat || combat.outcome !== "ongoing") return prev;
+    // Safety net (owner, Dec 2026: no fight that goes on at 0): a side already at 0 ends the duel now.
+    if (combat.enemyHp <= 0) return { ...prev, activeCombat: { ...combat, enemyHp: 0, outcome: "victory" } };
+    if (combat.playerHp <= 0) return { ...prev, activeCombat: { ...combat, playerHp: 0, outcome: "defeat" } };
 
     const isGrove = combat.mode === "grove";
     const target = !isGrove

@@ -10,6 +10,7 @@ import { scrollToWork } from "../../utils/scrollToWork";
 import { dishHeal } from "../../game/combatMath";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { formatNum } from "../../utils/formatNum";
+import { activeHuntView } from "../../game/huntView";
 import type { GameState, IdleSkillId, ResourceKey } from "../../types/game";
 import type { CombatStyle, MonsterDef, ZoneDef } from "../../types/martial";
 import { GEAR_LINE_RECIPES } from "../../data/martial/gearLines";
@@ -524,24 +525,12 @@ const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfil
     const r = stageRef.current?.getBoundingClientRect();
     if (items.length && r) emitItemBurst(items, { x: r.left + r.width * 0.76, y: r.top + r.height * 0.6 });
   }, [m.lastSpoils]);
-  if (!hunt) return null;
-  // A ground's creature, or a grove's beast on the idle hunt (martialEngine.groveHunt).
-  const target = findMonster(hunt.monsterId);
-  if (!target) return null;
+  // A ground's creature, or a grove's beast on the idle hunt (martialEngine.groveHunt): where the fight is, the walk, your
+  // health (game/huntView.ts, shared with the combat scene check).
+  const view = activeHuntView(game, prof);
+  if (!hunt || !view) return null;
+  const { target, ms, fp, respawn, cycle, walking, cyclePos, shownHp, hpShare } = view;
   const { zone, monster: mon, grove } = target;
-  const ms = huntFoeStats(target);
-  const fp = fightPreview(prof, mon, ms, m.kills[mon.id] ?? 0);
-  const respawn = respawnFor(mon);
-  const cycle = fp.fightMs + respawn;
-  // The engine settles a fight the moment it ends (damage, the kill, spoils, the breather), then the walk to
-  // the next creature runs as negative progress. Show the damage as it lands through the fight instead.
-  const walking = hunt.progressMs < 0;
-  const cyclePos = walking ? fp.fightMs + respawn + hunt.progressMs : hunt.progressMs;
-  const storedHp = Math.min(m.hp || prof.maxHp, prof.maxHp);
-  const fightShare = walking ? 0 : Math.min(1, hunt.progressMs / fp.fightMs);
-  const liveHp = Math.min(prof.maxHp, storedHp - fp.dmgPerFight * fightShare);
-  const shownHp = Math.max(0, liveHp);
-  const hpShare = Math.max(0, Math.min(1, shownHp / prof.maxHp));
   const styleRate = xpRate(game, m.style);
   return (
     <Panel animate className="border-l-4 border-vermilion">
@@ -590,10 +579,10 @@ const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfil
           heroPortrait={heroPortrait}
           heroFigure={heroFigure}
           heroMs={prof.attackMs}
-          foeMs={ms.attackMs * (1 + prof.foeSlow)}
-          fightDone={walking ? 1 : Math.min(1, hunt.progressMs / fp.fightMs)}
+          foeMs={view.foeMs}
+          fightDone={view.fightDone}
           hit={fp.hit}
-          foeHit={fp.dmgPerFight / Math.max(1, Math.floor(fp.fightMs / (ms.attackMs * (1 + prof.foeSlow))))}
+          foeHit={view.foeHit}
           combatStyle={prof.style}
           progressMs={cyclePos}
           fightMs={fp.fightMs}

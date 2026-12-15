@@ -239,6 +239,11 @@ const NO_RIG: Rig = {
 
 type Later = (ms: number, fn: () => void) => void;
 
+/** How long a creature may stand at 0 while the fight goes on before the scene puts itself back in step. */
+const WATCHDOG_MS = 2000;
+/** How far the scene's walk may drift from the game's before it is re-timed. */
+const RESYNC_MS = 3000;
+
 /** Box of an element relative to the scene. */
 function boxIn(el: HTMLElement | null, world: HTMLElement | null) {
   if (!el || !world) return { x: 0, y: 0, w: 0, h: 0 };
@@ -265,6 +270,8 @@ function setBar(rig: Rig, live: Live, v: number, instant = false) {
     }
   }
   if (rig.barNum) rig.barNum.textContent = live.foeMaxHp > 0 ? fmtHp(live.bar * live.foeMaxHp) : "";
+  // For the combat scene check (scripts/combat-scene-check.ts): the creature's health as shown.
+  rig.world?.setAttribute("data-foe", live.bar.toFixed(3));
 }
 
 /** Where the fight should be now (0..1 done), carried forward from the last tick for at most ~1 s. */
@@ -640,6 +647,9 @@ export const HuntStage: React.FC<HuntStageProps> = ({
   // Without a clock, a full fight bar means the creature is down and you are walking on.
   const propWalking = hasClock ? progressMs >= fightMs : fightDone >= 1;
   const walkElapsed = hasClock ? Math.max(0, progressMs - fightMs) : 0;
+  // The game clock as of this render, for the watchdog below (its loop outlives a render).
+  const clockNow = useRef({ walking: false, walkElapsed: 0, respawn: 0 });
+  clockNow.current = { walking: propWalking, walkElapsed, respawn };
   const perk = companion?.perks[0];
   const ownArt = artFor("creatures", monster.id) ?? groveCreatureArt(monster.id);
   const standIn = ownArt ? undefined : creatureStandIn(monster);
@@ -674,6 +684,8 @@ export const HuntStage: React.FC<HuntStageProps> = ({
   // must not be shown twice; that is the only guard needed. It was "since the last walk began", which with a grove's
   // eight-minute return swallowed the next kill: the alpha stood at 0 and the fight went on (owner, Dec 2026).
   const fightSince = useRef(-1e9);
+  // When the scene's walk ends and the next creature steps into the fight (performance.now()).
+  const walkEnds = useRef(0);
   const panMs = useRef(1200);
   const tile = useRef(0);
   const strip = useRef<HTMLDivElement>(null);
@@ -693,9 +705,12 @@ export const HuntStage: React.FC<HuntStageProps> = ({
     const walkAt = died ? WALK_AT : 0;
     const L = Math.max(walkAt + ENTER_MS + 300, len);
     panMs.current = Math.max(500, L - 120 - walkAt);
+    walkEnds.current = performance.now() + L;
     if (died) {
       setSeq((n) => n + 1);
-      setScene({ phase: "dying", died: true });
+      // At once, so another effect of the same render (a kill counted on waking) does not show a second death.
+      sceneRef.current = { phase: "dying", died: true };
+      setScene(sceneRef.current);
       at(walkAt, () => setScene({ phase: "walk", died: true }));
     } else setScene({ phase: "walk", died: false });
     at(L - ENTER_MS, () => setScene({ phase: "enter", died: false }));
@@ -739,6 +754,29 @@ export const HuntStage: React.FC<HuntStageProps> = ({
       runSequence(Math.max(1800, respawn - walkElapsed), true);
       return;
     }
+    // Keep the walk in step with the game's (a phone that slept wakes with every timer late or early): the game
+    // already fights, so the creature steps in now; or the game's walk ends well before or after the scene's.
+    if (hasClock && (sc.phase === "walk" || sc.phase === "enter")) {
+      if (!propWalking && progressMs > RESYNC_MS) {
+        if (sc.phase === "walk") {
+          clearSeq();
+          setScene({ phase: "enter", died: false });
+          at(ENTER_MS, () => setScene({ phase: "fight", died: false }));
+        }
+        return;
+      }
+      if (propWalking && sc.phase === "walk") {
+        const gameLeft = respawn - walkElapsed;
+        if (Math.abs(walkEnds.current - now - gameLeft) > RESYNC_MS) {
+          // Re-time the rest of the walk (the fallen creature stays as it lies).
+          const L = Math.max(ENTER_MS + 300, gameLeft);
+          clearSeq();
+          walkEnds.current = now + L;
+          at(L - ENTER_MS, () => setScene({ phase: "enter", died: false }));
+          at(L, () => setScene({ phase: "fight", died: false }));
+        }
+      }
+    }
     // The fight ends before the next tick: time the death to the moment it does.
     if (hasClock && !propWalking && sc.phase === "fight") {
       const left = fightMs - progressMs;
@@ -762,7 +800,8 @@ export const HuntStage: React.FC<HuntStageProps> = ({
     if (kills == null || before == null || kills <= before) return;
     if (sceneRef.current.phase !== "fight") return;
     if (performance.now() - fightSince.current < 2500) return;
-    runSequence(respawn, true);
+    // Counted late (a phone waking): only the rest of the walk is left.
+    runSequence(propWalking ? Math.max(1800, respawn - walkElapsed) : respawn, true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [kills]);
 
@@ -815,7 +854,28 @@ export const HuntStage: React.FC<HuntStageProps> = ({
       };
       later(Math.max(700, every * 0.5), allyLoop);
     }
+    // Watchdog (owner, Dec 2026: “can we be sure no more such bugs creep in”): a creature never stands at 0 while the
+    // fight goes on. Whatever let the scene fall out of step with the game, within ~2 s it follows the clock again:
+    // the walk if the game has moved on to it, else the health the fight has really left.
+    let zeroSince = 0;
+    const watch = () => {
+      const t = performance.now();
+      if (live.bar > 0.001) zeroSince = 0;
+      else if (!zeroSince) zeroSince = t;
+      else if (t - zeroSince >= WATCHDOG_MS && sceneRef.current.phase === "fight") {
+        zeroSince = 0;
+        const c = clockNow.current;
+        if (c.walking) {
+          runSequence(Math.max(1800, c.respawn - c.walkElapsed), true);
+          return;
+        }
+        setBar(rig, live, Math.max(0.02, 1 - doneNow(live)));
+      }
+      later(500, watch);
+    };
+    later(500, watch);
     return () => timers.forEach((id) => window.clearTimeout(id));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fighting, heroMs, foeMs, perk, style, reduced, rig, live]);
 
   // The killing blow lands as the death begins.
@@ -896,7 +956,7 @@ export const HuntStage: React.FC<HuntStageProps> = ({
   };
 
   return (
-    <div className={cx("hs-stage relative h-[172px] overflow-hidden rounded-md border border-ink/15", walking && "hs-walking", className)} aria-hidden="true">
+    <div className={cx("hs-stage relative h-[172px] overflow-hidden rounded-md border border-ink/15", walking && "hs-walking", className)} aria-hidden="true" data-phase={scene.phase} data-deaths={seq}>
       <div ref={(el) => void (rig.world = el)} className="absolute inset-0">
         {/* Backdrop and near ground */}
         <div className="absolute inset-0 overflow-hidden">

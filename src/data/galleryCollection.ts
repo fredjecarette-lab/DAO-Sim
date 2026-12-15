@@ -9,6 +9,7 @@ export const CARD_KINDS: { sub: string; label: string; glyph: string }[] = [
   { sub: "Milestone Event Scenes", label: "Bond scenes", glyph: "緣" },
   { sub: "Tales", label: "Talks & tales", glyph: "話" },
   { sub: "Book Illustrations", label: "Books", glyph: "書" },
+  { sub: "The Spirit Walk", label: "The Walk", glyph: "行" },
   { sub: "Weddings", label: "Weddings", glyph: "囍" },
   { sub: "Dreams Come True", label: "Dreams", glyph: "夢" },
   { sub: "Story Paintings", label: "Story", glyph: "史" },
@@ -77,9 +78,10 @@ const SET_LABEL: Record<string, string> = {
   Weddings: "Wedding",
   "Dreams Come True": "Dream",
   "Book Illustrations": "Book",
+  "The Spirit Walk": "Walk",
 };
 
-/** Each companion's album: every set of theirs in the Gallery (portraits, bond scenes, talks, tale, book, wedding, dream). */
+/** Each companion's album: every set of theirs in the Gallery (portraits, bond scenes, talks, tale, book, walk, wedding, dream). */
 export function companionAlbums(entries: LoreArchiveEntry[]): Map<string, Album> {
   const out = new Map<string, Album>();
   for (const e of entries) {

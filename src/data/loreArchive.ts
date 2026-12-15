@@ -1,6 +1,8 @@
 import { hasMetCompanion as metById } from "./companions/costars";
 import { artFor, artUrls } from "./artRegistry";
 import { BOOK_PLATES, CHRONICLE_PLATES, bookPlateId, chroniclePlateId } from "./bookArt";
+import { WALK_TIDBITS } from "./walkTidbits";
+import { WALK_ROUTES } from "./walkRoutes";
 import { regionMastery, regionNotes } from "../game/gatheringLore";
 import { NOTE_THRESHOLDS } from "./gatheringLore";
 import { REGION_GATHERING } from "./skills/secondSpots";
@@ -306,7 +308,6 @@ function galleryPoses(comp: GameState["companions"][number]): { url: string; lab
     ...silk.map((url, n) => ({ url, label: silk.length > 1 ? `Candlelit Silk ${["I", "II", "III", "IV"][n] ?? n + 1}` : "Candlelit Silk" })),
     ...boudoir,
     ...nightPaintings(comp),
-    ...walkIntimatePaintings(comp),
   ];
 }
 
@@ -387,6 +388,23 @@ export function chroniclePlates(): StoryPlate[] {
   return CHRONICLE_PLATES.map((p) => ({ url: artFor("books", chroniclePlateId(p)) ?? "", label: p.title })).filter((p) => p.url);
 }
 
+/** Their paintings from the Spirit Walk: their road stories, the two of you on the road, and (after her first night) the Walk's intimate moments. */
+export function walkPlates(comp: GameState["companions"][number]): StoryPlate[] {
+  return [
+    ...(WALK_TIDBITS[comp.id] ?? []).map((t) => ({ url: artFor("walkstories", t.id) ?? "", label: t.title })),
+    { url: artFor("together", comp.id) ?? "", label: "On the road together" },
+    ...(lingerieUnlocked(comp) ? walkIntimatePaintings(comp) : []),
+  ].filter((p) => p.url);
+}
+
+/** A road's paintings: its two waypoints and its steles. */
+function roadPlates(route: (typeof WALK_ROUTES)[number]): StoryPlate[] {
+  return [
+    ...route.waypoints.map((w, i) => ({ url: artFor("roads", `${route.zoneId}_${i + 1}`) ?? "", label: w.name })),
+    ...route.steles.map((st, i) => ({ url: artFor("steles", `${route.zoneId}_${i}`) ?? "", label: st.title })),
+  ].filter((p) => p.url);
+}
+
 /** Story paintings outside the companions: the chapters of the tale and the regions' gathering moments. */
 function storyPlates(): { id: string; url: string; title: string; subtitle: string }[] {
   return [
@@ -413,7 +431,9 @@ export function galleryUniverse(): string[] {
     ...chroniclePlates().map((p) => p.url),
     ...Object.values(COMPANION_ART_SETS).flat(),
     ...Object.values(COMPANION_LINGERIE).flat(),
-    ...artUrls(["looks", "boudoir", "nights", "walkintimate"]),
+    ...artUrls(["looks", "boudoir", "nights"]),
+    // The Walk's own paintings (kept once tapped, ArtReveal).
+    ...artUrls(["walkintimate", "walkstories", "together", "roads", "steles"]),
     ...MILESTONE_CG_GALLERY.map((p) => p.imageUrl),
     ...SCENE_BACKDROP_GALLERY.map((p) => p.imageUrl),
     ...ITEM_GALLERY_PLATES.map((p) => p.imageUrl),
@@ -1336,6 +1356,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
         hint: "Appears as their tale unfolds",
       },
       { key: "book", sub: "Book Illustrations", title: `${comp.name}: ${comp.gender === "male" ? "his" : "her"} book`, plates: bookPlates(comp.id), hint: "Appears as you read the book" },
+      { key: "walk", sub: "The Spirit Walk", title: `${comp.name}: on the road`, plates: walkPlates(comp), hint: "Appears as you walk together" },
       ...(comp.gender !== "female" ? [] : [
       { key: "wed", sub: "Weddings", title: `${comp.name}: the wedding`, plates: weddingPlates(comp.id), hint: "Appears once you have wed her" },
       { key: "dream", sub: "Dreams Come True", title: `${comp.name}: ${DREAMS[comp.id]?.title ?? "her dream"}`, plates: dreamPlates(comp.id), hint: "Appears as her dream unfolds" },
@@ -1391,6 +1412,33 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
         galleryImages: seen.map((p) => ({ label: p.label, imageUrl: p.url, caption: `The Chronicle · ${p.label}` })),
         accentColor: "amber",
       });
+  }
+
+  // The Walk's roads: each road's waypoints and steles, kept as you tap them on the way.
+  for (const route of WALK_ROUTES) {
+    const plates = roadPlates(route);
+    if (!plates.length) continue;
+    const seen = plates.filter((p) => seenPlate(p.url));
+    const zone = ZONES.find((z) => z.id === route.zoneId);
+    entries.push({
+      id: `art_road_${route.zoneId}`,
+      category: "art_gallery",
+      subCategory: "The Spirit Walk",
+      title: route.road,
+      subtitle: `${seen.length}/${plates.length} seen`,
+      regionOrOrigin: zone?.name ?? "The Nine Provinces",
+      threatOrTier: "The Spirit Walk",
+      unlocked: seen.length > 0,
+      unlockHint: "Appears as you walk the road",
+      galleryTotal: plates.length,
+      summary: route.departure,
+      loreText: route.departure,
+      traitsOrSpecs: seen.map((p, i) => `Plate ${i + 1}: ${p.label}`),
+      spoilsOrEffects: `${seen.length} painting${seen.length === 1 ? "" : "s"}`,
+      imageUrl: seen[0]?.url,
+      galleryImages: seen.map((p) => ({ label: p.label, imageUrl: p.url, caption: `${route.road} · ${p.label}` })),
+      accentColor: "jade",
+    });
   }
 
   // The tale's chapter paintings and the regions' rare gathering moments.

@@ -2,7 +2,9 @@
 // once it has been shown to you somewhere in the game. One capturing listener on the document notices
 // every <img> that finishes loading; if its file is one of the gallery's pictures, it is recorded
 // (and saved in GameState.seenArt). Pictures inside an element marked `data-no-art-seen` (the Lore
-// Archive itself) never count, so browsing the gallery can't unlock it.
+// Archive itself) never count, so browsing the gallery can't unlock it. The books' and the Walk's own paintings
+// wait to be tapped instead (`data-art-tap`, components/ArtReveal.tsx): a faint gold edge marks one not yet kept,
+// and seeing it whole keeps it.
 
 /** A stable key for a picture: its path, without origin or query ("/src/assets/images/x.webp"). */
 export function artKey(src: string): string {
@@ -31,6 +33,13 @@ export function seedSeenArt(keys: Iterable<string>): void {
 
 export function hasSeenArt(url: string): boolean {
   return seen.has(artKey(url));
+}
+
+/** A gallery picture not kept yet (marked new where it waits to be tapped). */
+export function isNewArt(url: string | undefined): boolean {
+  if (!url) return false;
+  const k = artKey(url);
+  return Boolean(universe?.has(k)) && !seen.has(k);
 }
 
 /** Called with newly seen picture keys (batched), so the game can save them. */
@@ -68,7 +77,7 @@ export function installArtSeenCapture(doc: Document = document): void {
     "load",
     (e) => {
       const t = e.target;
-      if (paused > 0 || !(t instanceof HTMLImageElement) || t.closest("[data-no-art-seen]")) return;
+      if (paused > 0 || !(t instanceof HTMLImageElement) || t.closest("[data-no-art-seen], [data-art-tap]")) return;
       markArtSeen(t.currentSrc || t.src);
     },
     true

@@ -12,7 +12,9 @@ import {
 import { PILLS } from "../data/gameData";
 import { SCROLL_RECIPES } from "../data/craftingData";
 import { campaignFinale, evaluateCampaignPrep, getCampaignStages, PROVISION_LEVEL_SPAN } from "../data/worldData";
-import { Button, InkIcon, ItemIcon, Panel, ProgressBar, Seal, Sheet, Stagger, cx } from "./ui";
+import { Button, InkIcon, ItemIcon, ProgressBar, Seal, Sheet, Stagger, cx } from "./ui";
+import { bookThemeFor, capClass, ThemeDivider, ThemeFrame } from "./companions/bookThemes";
+import { keepInView } from "../utils/pageScroll";
 import { duelBelt } from "../game/duelSupplies";
 import { throneCampaignBonus } from "../game/throneBonus";
 import { ArtThumb, About, Tag } from "./world/parts";
@@ -244,7 +246,8 @@ const SkirmishPlayback: React.FC<{ target: RealmTarget; skirmish: CampaignSkirmi
   );
 };
 
-/** Running campaign: stage path of seals, modifiers, the current encounter and its choices. */
+/** Running campaign, inside its scene (world/CampaignScene.tsx): stage path of seals, modifiers, the current page of
+ *  the march (her frame and drop cap) and its choices. */
 export const CampaignStageRunner: React.FC<CampaignStageRunnerProps> = ({
   game,
   campaign,
@@ -281,32 +284,27 @@ export const CampaignStageRunner: React.FC<CampaignStageRunnerProps> = ({
     return { ok: true };
   };
 
-  return (
-    <Panel animate>
-      {/* Header */}
-      <div className="flex items-start gap-2">
-        <div className="min-w-0 flex-1">
-          <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-vermilion">
-            Campaign · {["I", "II", "III"][Math.min(2, shownStage)]} of III
-          </div>
-          <h3 className="line-clamp-2 font-heading text-[18px] font-extrabold leading-snug text-ink">{target.name}</h3>
-        </div>
-        <Button variant="quiet" size="sm" onClick={onAbandonCampaign} className="-mr-1 shrink-0 text-ink-3">
-          Withdraw
-        </Button>
-      </div>
+  const theme = bookThemeFor(target.linkedCompanionId);
+  const pageRef = useRef<HTMLElement>(null);
+  const pageKey = playing ? `fight-${playing.at}` : String(campaign.stageIndex);
+  // A new page (the fight, the next stage) shows from its top when the last one had scrolled up past it.
+  useEffect(() => {
+    keepInView(pageRef.current, 12);
+  }, [pageKey]);
 
+  return (
+    <div className="space-y-4">
       {/* Path of seals */}
-      <ol className="mt-3 flex items-start" aria-label="Campaign stages">
+      <ol className="flex items-start" aria-label="Campaign stages">
         {STAGES.map((st, idx) => {
           const done = shownStage > idx || (playing !== null && shownStage === idx);
           const active = shownStage === idx && !done;
           return (
             <li key={st.label} className="relative flex flex-1 flex-col items-center" aria-current={active ? "step" : undefined}>
               {idx > 0 && (
-                <span aria-hidden="true" className="absolute right-1/2 top-[17px] mr-[20px] h-[3px] w-[calc(100%-40px)] overflow-hidden rounded-full bg-ink-2/15">
+                <span aria-hidden="true" className="absolute right-1/2 top-[19px] mr-[22px] h-[3px] w-[calc(100%-44px)] overflow-hidden rounded-full bg-[color:var(--book-ink)]/15">
                   <span
-                    className="block h-full origin-left rounded-full bg-jade transition-transform duration-500 ease-out"
+                    className="block h-full origin-left rounded-full bg-[color:var(--book-ink)] transition-transform duration-500 ease-out"
                     style={{ transform: `scaleX(${shownStage >= idx ? 1 : 0})` }}
                   />
                 </span>
@@ -316,7 +314,7 @@ export const CampaignStageRunner: React.FC<CampaignStageRunnerProps> = ({
                   key={`${st.glyph}-${done ? "d" : active ? "a" : "f"}`}
                   glyph={done ? "成" : st.glyph}
                   tone={done ? "jade" : active ? "vermilion" : "muted"}
-                  size={36}
+                  size={40}
                   stamp={active || done}
                 />
               </span>
@@ -329,7 +327,7 @@ export const CampaignStageRunner: React.FC<CampaignStageRunnerProps> = ({
       </ol>
 
       {/* Modifiers */}
-      <div className="mt-3 flex flex-wrap gap-1.5">
+      <div className="flex flex-wrap justify-center gap-1.5">
         <Tag tone={campaign.heroHpPct >= 60 ? "jade" : campaign.heroHpPct >= 30 ? "gold" : "vermilion"}>
           Squad HP {campaign.heroHpPct}%
         </Tag>
@@ -340,55 +338,65 @@ export const CampaignStageRunner: React.FC<CampaignStageRunnerProps> = ({
         {campaign.bonusStones > 0 && <Tag tone="gold">+{campaign.bonusStones} loot stones</Tag>}
       </div>
 
-      {/* Current encounter */}
-      <div key={playing ? `fight-${playing.at}` : campaign.stageIndex} className="anim-unroll mt-3 border-t border-[color:var(--hairline)] pt-3">
-        {playing ? (
-          <SkirmishPlayback target={target} skirmish={playing} hpPct={campaign.heroHpPct} onMarchOn={() => setSeenAt(playing.at)} />
-        ) : currentStage ? (
-          <>
-            <h4 className="font-heading text-[15px] font-extrabold text-ink">{currentStage.subtitle || currentStage.title}</h4>
-            <p className="mt-1 text-[12.5px] leading-relaxed text-ink-2">{currentStage.narrative}</p>
-            <Stagger className="mt-3 space-y-2">
-              {currentStage.choices.map((ch, idx) => {
-                const check = canPickChoice(ch);
-                return (
-                  <button
-                    key={ch.label}
-                    type="button"
-                    disabled={!check.ok}
-                    onClick={() => onResolveChoice(idx)}
-                    className="pressable flex min-h-[52px] w-full items-center gap-2.5 rounded-lg border border-ink-2/20 bg-paper-4 px-3 py-2.5 text-left hover:border-gold disabled:cursor-not-allowed disabled:opacity-50"
-                  >
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-[13px] font-bold text-ink">{ch.label}</span>
-                      <span className="mt-0.5 block text-[11.5px] leading-snug text-ink-3">
-                        {check.ok ? ch.hint : <><span className="font-semibold text-vermilion">{check.reason}</span> · {ch.hint}</>}
+      {/* The page of the march: framed in her flourishes, its tale set like her book. */}
+      <section ref={pageRef} key={pageKey} className={cx("cs-page cs-turn relative scroll-mt-4 px-5 pb-6 pt-7", capClass(theme))}>
+        {theme && <ThemeFrame theme={theme} />}
+        <div className="relative">
+          {playing ? (
+            <SkirmishPlayback target={target} skirmish={playing} hpPct={campaign.heroHpPct} onMarchOn={() => setSeenAt(playing.at)} />
+          ) : currentStage ? (
+            <>
+              <p className="text-center text-[11px] font-bold uppercase tracking-[0.26em] text-[color:var(--book-ink)]">{STAGES[campaign.stageIndex]?.label}</p>
+              <h2 className="mt-1 text-center font-heading text-[22px] leading-tight text-ink">{currentStage.subtitle || currentStage.title}</h2>
+              {theme && <ThemeDivider theme={theme} small className="mt-2" />}
+              <p className="story-prose mt-4 text-[15px] leading-[1.75] text-ink">{currentStage.narrative}</p>
+              <Stagger className="mt-5 space-y-2">
+                {currentStage.choices.map((ch, idx) => {
+                  const check = canPickChoice(ch);
+                  return (
+                    <button
+                      key={ch.label}
+                      type="button"
+                      disabled={!check.ok}
+                      onClick={() => onResolveChoice(idx)}
+                      className="cs-choice pressable flex min-h-[56px] w-full items-center gap-3 rounded-md px-3 py-2.5 text-left disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      <span aria-hidden className="cs-choice-mark grid h-7 w-7 shrink-0 place-items-center rounded-[4px] font-heading text-[13px]">
+                        {["壹", "貳", "參", "肆"][idx] ?? "·"}
                       </span>
-                    </span>
-                    <span className="shrink-0 text-gold">
-                      <InkIcon name="chevronRight" size={18} />
-                    </span>
-                  </button>
-                );
-              })}
-            </Stagger>
-          </>
-        ) : (
-          <>
-            <h4 className="font-heading text-[15px] font-extrabold text-ink">{campaignFinale(target.id).place}</h4>
-            <p className="mt-1 text-[12.5px] leading-relaxed text-ink-2">
-              <b className="text-ink">{target.enemyName}</b> makes {campaignFinale(target.id).them === "them" ? "their" : campaignFinale(target.id).them === "her" ? "her" : "his"} last stand while{" "}
-              <b className="text-ink">{target.rulerName}</b> watches. Defeat {campaignFinale(target.id).them} to deliver your verdict.
-            </p>
-            <Button variant="primary" block className="btn-martial-surge mt-3" onClick={onLaunchBossDuel}>
-              Confront {target.enemyName}
-            </Button>
-          </>
-        )}
-      </div>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-[13.5px] font-bold text-ink">{ch.label}</span>
+                        <span className="mt-0.5 block text-[11.5px] leading-snug text-ink-3">
+                          {check.ok ? ch.hint : <><span className="font-semibold text-vermilion">{check.reason}</span> · {ch.hint}</>}
+                        </span>
+                      </span>
+                      <span className="shrink-0 text-[color:var(--book-ink)]">
+                        <InkIcon name="chevronRight" size={18} />
+                      </span>
+                    </button>
+                  );
+                })}
+              </Stagger>
+            </>
+          ) : (
+            <>
+              <p className="text-center text-[11px] font-bold uppercase tracking-[0.26em] text-[color:var(--book-ink)]">Throne Duel</p>
+              <h2 className="mt-1 text-center font-heading text-[22px] leading-tight text-ink">{campaignFinale(target.id).place}</h2>
+              {theme && <ThemeDivider theme={theme} small className="mt-2" />}
+              <p className="story-prose mt-4 text-[15px] leading-[1.75] text-ink">
+                {target.enemyName} makes {campaignFinale(target.id).them === "them" ? "their" : campaignFinale(target.id).them === "her" ? "her" : "his"} last stand while{" "}
+                {target.rulerName} watches. Defeat {campaignFinale(target.id).them} to deliver your verdict.
+              </p>
+              <Button variant="primary" block className="btn-martial-surge mt-5" onClick={onLaunchBossDuel}>
+                Confront {target.enemyName}
+              </Button>
+            </>
+          )}
+        </div>
+      </section>
 
       {campaign.stageLog.length > 0 && (
-        <About label={`Campaign log (${campaign.stageLog.length})`} className="mt-1">
+        <About label={`Campaign log (${campaign.stageLog.length})`}>
           <ul className="space-y-1">
             {campaign.stageLog.map((line, i) => (
               <li key={i}>· {line}</li>
@@ -396,6 +404,12 @@ export const CampaignStageRunner: React.FC<CampaignStageRunnerProps> = ({
           </ul>
         </About>
       )}
-    </Panel>
+
+      <div className="text-center">
+        <Button variant="quiet" size="sm" onClick={onAbandonCampaign} className="text-ink-3">
+          Withdraw
+        </Button>
+      </div>
+    </div>
   );
 };

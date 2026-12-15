@@ -33,6 +33,8 @@ const hashId = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0
 type CombatAction = "strike" | "palm" | "guard" | "dodge" | "combo" | "retreat";
 
 interface CombatPanelProps {
+  /** Its cards' layer, when the duel is fought inside a scene (a campaign's: world/CampaignScene.tsx). */
+  dialogZ?: number;
   /** Your fighting style (for the strike effect). */
   combatStyle?: import("../../types/martial").CombatStyle;
   combat: CombatState;
@@ -87,6 +89,7 @@ const GROVE_ZONE: Record<string, string> = {
 };
 
 export const CombatPanel: React.FC<CombatPanelProps> = ({
+  dialogZ,
   combatStyle,
   combat,
   target,
@@ -264,6 +267,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
       {/* A won grove or guardian duel: its spoils in a small centred card over the fight, not a block under it (the
           page used to jump down to it and back up for the next duel: playtest). Closing it claims them. */}
       <SpoilsCard
+        z={dialogZ}
         open={combat.outcome === "victory" && Boolean(grove) && !(repeatable && repeat)}
         onClose={() => onResolveGroveVictory?.()}
         closeLabel="Claim"
@@ -359,6 +363,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
       </SpoilsCard>
 
       <SpoilsCard
+        z={dialogZ}
         open={combat.outcome === "victory" && Boolean(target) && Boolean(patrol)}
         onClose={() => onResolveVictory("help")}
         closeLabel="Take the spoils"
@@ -386,6 +391,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
         </Button>
       )}
       <SpoilsCard
+        z={dialogZ}
         open={conquest && fanfareSeen && verdictOpen}
         onClose={() => setVerdictOpen(false)}
         closeLabel="Decide later"
@@ -458,6 +464,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
       </SpoilsCard>
 
       <SpoilsCard
+        z={dialogZ}
         open={combat.outcome === "defeat"}
         onClose={() => onCombatAction("retreat")}
         closeLabel="Return"

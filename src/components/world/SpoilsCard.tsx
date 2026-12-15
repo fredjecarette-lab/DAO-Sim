@@ -20,10 +20,13 @@ export const SpoilsCard: React.FC<{
   closeLabel?: string;
   footer?: React.ReactNode;
   wide?: boolean;
+  /** Above a scene (a campaign's duel is fought in one: world/CampaignScene.tsx). */
+  z?: number;
   children: React.ReactNode;
-}> = ({ open, onClose, title, subtitle, glyph, tone = "jade", closeLabel = "Close", footer, wide, children }) => (
+}> = ({ open, onClose, title, subtitle, glyph, tone = "jade", closeLabel = "Close", footer, wide, z, children }) => (
   <ParchmentDialog
     open={open}
+    z={z}
     onClose={onClose}
     placement="center"
     width={wide ? "lg" : "md"}

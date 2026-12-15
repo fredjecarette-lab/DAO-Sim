@@ -23,6 +23,8 @@ import { shortName } from "../data/domains";
 import { REALM_TARGETS, TRAINING_MISSIONS } from "../data/gameData";
 import { WorldTravelView } from "./WorldTravelView";
 import { CampaignPrepCard, CampaignStageRunner } from "./CampaignRunnerPanel";
+import { CampaignScene } from "./world/CampaignScene";
+import { domainArt, FRONTIER_ART } from "./world/art";
 import { MAIDEN_QUESTLINES } from "../data/skillsAndQuests";
 import { formatDuration } from "../data/timedActions";
 import {
@@ -253,6 +255,8 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
   };
   const [now, setNow] = useState(() => Date.now());
   const [prepTargetId, setPrepTargetId] = useState<string | null>(null);
+  /** The realm whose campaign scene you stepped out of (✕); it waits on the Campaigns tab. */
+  const [steppedOut, setSteppedOut] = useState<string | null>(null);
   const prevSubViewRef = useRef(subView);
 
   useLayoutEffect(() => {
@@ -483,6 +487,72 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
     );
   };
 
+  // A campaign plays as a scene of its own once you embark (world/CampaignScene.tsx), its throne duel too; ✕ steps out
+  // to this tab, where it waits (the card below the party).
+  const campaign = gameState.activeCampaign ?? null;
+  const campTarget = campaign ? REALM_TARGETS.find((t) => t.id === campaign.realmId) ?? null : null;
+  const campaignDuel = Boolean(campaign && activeTarget && activeTarget.id === campaign.realmId);
+  const sceneOpen = Boolean(campaign && campTarget) && subView === "raids" && (!activeCombat || campaignDuel) && steppedOut !== campaign?.realmId;
+
+  const combatPanel =
+    activeCombat && (activeTarget || activeGrove) ? (
+        <CombatPanel
+      dialogZ={campaignDuel ? 57 : undefined}
+        combatStyle={getMartial(gameState).style}
+        combat={activeCombat}
+        spoils={
+          activeCombat.outcome !== "victory" || activeCombat.mode !== "grove"
+            ? null
+            : isVentureDuel(activeCombat.targetId)
+              ? { stones: 0, resources: [], gear: ventureDuelSpoils(gameState, activeCombat) }
+              : rollGroveSpoils(gameState, activeCombat)
+        }
+        guardianMark={
+          activeCombat.outcome === "victory" && activeCombat.targetId.startsWith("zoneboss_")
+            ? guardianMarkOnWin(gameState, activeCombat.targetId.slice("zoneboss_".length))
+            : null
+        }
+        companions={companions}
+        patrol={Boolean(activeTarget && conqueredRealms.includes(activeTarget.id))}
+        verdictStones={
+          activeTarget && activeCombat.outcome === "victory"
+            ? {
+                help: campaignStones(gameState, activeTarget, "help") + (gameState.activeCampaign?.bonusStones ?? 0),
+                takeover: campaignStones(gameState, activeTarget, "takeover") + (gameState.activeCampaign?.bonusStones ?? 0),
+                destroy: campaignStones(gameState, activeTarget, "destroy") + (gameState.activeCampaign?.bonusStones ?? 0),
+                patrol: campaignStones(gameState, activeTarget, "patrol") + (gameState.activeCampaign?.bonusStones ?? 0),
+              }
+            : undefined
+        }
+        stance={
+          activeTarget
+            ? campaignStance(gameState, activeTarget.minChapter ?? 2) ?? pathStance(getAlignment(gameState.righteous, gameState.demon).type)
+            : null
+        }
+        target={activeTarget}
+        grove={activeGrove}
+        protagonistName={protagonistName}
+        costumeId={protagonistCostumeId}
+        weaponName={protagonistWeaponName}
+        techName={activeTechniqueName}
+        techElement={activeTechniqueElement}
+        techMasteryLevel={activeTechniqueMasteryLevel}
+        critChancePct={critChancePct}
+        lifestealPct={lifestealPct}
+        // Who really fights this duel (its own list: your hunting companion in a grove or guardian duel, your
+        // party in a campaign), not the campaign party (playtest: companions showed up uninvited).
+        partyMembers={companions.filter((c) => activeCombat.partyIds.includes(c.id))}
+        onCombatAction={onCombatAction}
+        onToggleCombatSpeed={onToggleCombatSpeed}
+        onToggleAutoScrolls={onToggleAutoScrolls}
+        onResolveVictory={onResolveVictory}
+        onResolveGroveVictory={onResolveGroveVictory}
+        onHuntGroveAgain={onHuntGroveAgain}
+        onRepeatChange={onGroveRepeatChange}
+        runWins={groveRunWins}
+      />
+    ) : null;
+
   return (
     <div>
       <RibbonTabs<ExpSubView>
@@ -523,62 +593,9 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
 
         {(subView === "raids" || subView === "groves") && (
           <>
-            {activeCombat && (activeTarget || activeGrove) ? (
-              <CombatPanel
-                combatStyle={getMartial(gameState).style}
-                combat={activeCombat}
-                spoils={
-                  activeCombat.outcome !== "victory" || activeCombat.mode !== "grove"
-                    ? null
-                    : isVentureDuel(activeCombat.targetId)
-                      ? { stones: 0, resources: [], gear: ventureDuelSpoils(gameState, activeCombat) }
-                      : rollGroveSpoils(gameState, activeCombat)
-                }
-                guardianMark={
-                  activeCombat.outcome === "victory" && activeCombat.targetId.startsWith("zoneboss_")
-                    ? guardianMarkOnWin(gameState, activeCombat.targetId.slice("zoneboss_".length))
-                    : null
-                }
-                companions={companions}
-                patrol={Boolean(activeTarget && conqueredRealms.includes(activeTarget.id))}
-                verdictStones={
-                  activeTarget && activeCombat.outcome === "victory"
-                    ? {
-                        help: campaignStones(gameState, activeTarget, "help") + (gameState.activeCampaign?.bonusStones ?? 0),
-                        takeover: campaignStones(gameState, activeTarget, "takeover") + (gameState.activeCampaign?.bonusStones ?? 0),
-                        destroy: campaignStones(gameState, activeTarget, "destroy") + (gameState.activeCampaign?.bonusStones ?? 0),
-                        patrol: campaignStones(gameState, activeTarget, "patrol") + (gameState.activeCampaign?.bonusStones ?? 0),
-                      }
-                    : undefined
-                }
-                stance={
-                  activeTarget
-                    ? campaignStance(gameState, activeTarget.minChapter ?? 2) ?? pathStance(getAlignment(gameState.righteous, gameState.demon).type)
-                    : null
-                }
-                target={activeTarget}
-                grove={activeGrove}
-                protagonistName={protagonistName}
-                costumeId={protagonistCostumeId}
-                weaponName={protagonistWeaponName}
-                techName={activeTechniqueName}
-                techElement={activeTechniqueElement}
-                techMasteryLevel={activeTechniqueMasteryLevel}
-                critChancePct={critChancePct}
-                lifestealPct={lifestealPct}
-                // Who really fights this duel (its own list: your hunting companion in a grove or guardian duel, your
-                // party in a campaign), not the campaign party (playtest: companions showed up uninvited).
-                partyMembers={companions.filter((c) => activeCombat.partyIds.includes(c.id))}
-                onCombatAction={onCombatAction}
-                onToggleCombatSpeed={onToggleCombatSpeed}
-                onToggleAutoScrolls={onToggleAutoScrolls}
-                onResolveVictory={onResolveVictory}
-                onResolveGroveVictory={onResolveGroveVictory}
-                onHuntGroveAgain={onHuntGroveAgain}
-                onRepeatChange={onGroveRepeatChange}
-                runWins={groveRunWins}
-              />
-            ) : subView === "raids" ? (
+            {combatPanel && !campaignDuel ? (
+              combatPanel
+            ) : subView === "raids" && !campaignDuel ? (
               // The campaign party; the Hunt tab has its own companion (one, under your food).
               <PartyBar
                 heroName={protagonistName}
@@ -595,21 +612,42 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
               />
             ) : null}
 
-            {subView === "raids" && !activeCombat && gameState.activeCampaign && (() => {
-              const campTarget = REALM_TARGETS.find((t) => t.id === gameState.activeCampaign?.realmId);
-              if (!campTarget) return null;
-              return (
-                <CampaignStageRunner
-                  game={gameState}
-                  campaign={gameState.activeCampaign}
-                  target={campTarget}
-                  playerPower={combatPow}
-                  onResolveChoice={onResolveCampaignChoice}
-                  onLaunchBossDuel={onLaunchCampaignBoss}
-                  onAbandonCampaign={onAbandonCampaign}
-                />
-              );
-            })()}
+            {subView === "raids" && campaign && campTarget && (
+              <>
+                {sceneOpen && (
+                  <CampaignScene game={gameState} campaign={campaign} target={campTarget} duel={campaignDuel} onClose={() => setSteppedOut(campaign.realmId)}>
+                    {campaignDuel ? (
+                      combatPanel
+                    ) : (
+                      <CampaignStageRunner
+                        game={gameState}
+                        campaign={campaign}
+                        target={campTarget}
+                        playerPower={combatPow}
+                        onResolveChoice={onResolveCampaignChoice}
+                        onLaunchBossDuel={onLaunchCampaignBoss}
+                        onAbandonCampaign={onAbandonCampaign}
+                      />
+                    )}
+                  </CampaignScene>
+                )}
+                {(!activeCombat || campaignDuel) && (
+                  <Panel>
+                    <button type="button" onClick={() => setSteppedOut(null)} className="pressable flex w-full items-center gap-3 text-left">
+                      <ArtThumb src={domainArt(campTarget.id, "mid") ?? FRONTIER_ART} alt="" className="h-14 w-14" />
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-[11px] font-bold uppercase tracking-[0.12em] text-vermilion">
+                          Campaign · {campaignDuel ? "III" : ["I", "II", "III"][Math.min(2, campaign.stageIndex)]} of III
+                        </span>
+                        <span className="block font-heading text-[16px] leading-snug text-ink">{campTarget.name}</span>
+                        <span className="block text-[12px] text-ink-3">{campaignDuel ? "Duel under way" : `Squad HP ${campaign.heroHpPct}%`}</span>
+                      </span>
+                      <span className="shrink-0 text-[13px] font-semibold text-vermilion">Return ›</span>
+                    </button>
+                  </Panel>
+                )}
+              </>
+            )}
 
             {subView === "raids" && !gameState.activeCampaign && !activeCombat && (
               <>
@@ -839,6 +877,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
         onOpenSkill={onOpenSkill}
         onEmbark={(realmId) => {
           setPrepTargetId(null);
+          setSteppedOut(null);
           onStartCampaign(realmId);
         }}
       />

@@ -1259,6 +1259,18 @@ test("groves on the idle hunt: kills yield a duel's spoils, run offline, and fal
   assert.ok(hungry.report.deaths === 1 && hungry.state.activeTask === null, "a grove hunt without food did not fall back");
   const fed = stepHunt(startGroveHunt({ ...mid, lifeSkills: { ...mid.lifeSkills, dishes: { [dish.id]: 200 } } } as GameState, grove.id)!, 6 * 3_600_000);
   assert.ok(fed.report.eaten > 0 && fed.report.kills > hungry.report.kills && fed.state.activeTask?.kind === "hunt", "food did not carry the grove hunt on");
+  // Live, a second at a time: no fight begins on health it cannot survive (the scene showed 0 and fought on, the food
+  // eaten only once the fight was over). Eat first, or fall back before stepping in.
+  let tick = startGroveHunt({ ...mid, lifeSkills: { ...mid.lifeSkills, dishes: { [dish.id]: 6 } } } as GameState, grove.id)!;
+  // Its blows land softer as the hunt trains you, so the fight's cost is read afresh each second.
+  const gfp = () => fightPreview(huntProfile(tick), groveHunt(grove.id)!.monster, huntFoeStats(groveHunt(grove.id)!));
+  let fellBack = false;
+  for (let i = 0; i < 4 * 3600 && tick.activeTask?.kind === "hunt"; i++) {
+    tick = stepHunt(tick, 1000).state;
+    if (tick.activeTask?.kind !== "hunt") fellBack = true;
+    else if (tick.activeTask.progressMs >= 0) assert.ok(getMartial(tick).hp > gfp().dmgPerFight, `a fight began on ${Math.round(getMartial(tick).hp)} health, ${Math.round(gfp().dmgPerFight)} needed`);
+  }
+  assert.ok(fellBack, "six dishes carried a middling fighter through four hours of the alpha");
 });
 
 test("romances on load: the bible's pairs win, arc-made pairs stay, a break-up stays broken", () => {

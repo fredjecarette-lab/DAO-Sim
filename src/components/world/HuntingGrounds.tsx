@@ -564,14 +564,13 @@ const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfil
           )}
           {/* The XP tracker for your style (game/xpTracker.ts): its pace here and when it levels. */}
           {styleRate && (
-            <div className="xp-pace relative mt-0.5 flex min-w-0 items-center gap-1.5 text-[11px] font-semibold tabular-nums text-jade">
+            <div className="xp-pace relative mt-0.5 flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] font-semibold tabular-nums text-jade">
               {/* XP drops for your style rise from its pace line as each kill teaches it. */}
               <XpDrops skill={m.style} xp={game.skillXp[m.style] ?? 0} className="pointer-events-none absolute -top-1 right-0 z-[6] flex -translate-y-full flex-col items-end gap-0.5" />
               <span className="xp-pace-dot h-1.5 w-1.5 shrink-0 rounded-full bg-jade" aria-hidden="true" />
-              <span className="truncate">
-                ≈ {formatNum(Math.round(styleRate.perHour))} {STYLE_META[m.style].name} XP/h
-                {styleRate.msToNext !== null && ` · Lv.${styleRate.nextLevel} in ${formatEta(styleRate.msToNext)}`}
-              </span>
+              {/* Whole, on two lines if need be: the phone cut the time to the next level off (owner, Dec 2026). */}
+              <span className="whitespace-nowrap">≈ {formatNum(Math.round(styleRate.perHour))} {STYLE_META[m.style].name} XP/h{styleRate.msToNext !== null && " ·"}</span>
+              {styleRate.msToNext !== null && <span className="whitespace-nowrap">Lv.{styleRate.nextLevel} in {formatEta(styleRate.msToNext)}</span>}
               {/* Like crafting's "outgrown": this creature teaches less once you're past it (martialEngine.huntXpFade). */}
               {(fp.xpFade < 1 || fp.xpPace < 0.9) && (
                 <Tag className="shrink-0">Outgrown · {Math.round(fp.xpFade * fp.xpPace * 100)}% XP</Tag>

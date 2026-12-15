@@ -72,12 +72,11 @@ export const SkillXpStrip: React.FC<{ xp: number; label?: string; className?: st
 
 /** “≈ 16.6K XP/h · Lv.13 in 42m”: the XP tracker's line, with a slow pulse while work is under way. */
 export const XpPace: React.FC<{ rate: XpRate; className?: string; short?: boolean }> = ({ rate, className, short }) => (
-  <div className={cx("xp-pace flex min-w-0 items-center gap-1.5 text-[11px] font-semibold tabular-nums text-jade", className)}>
+  <div className={cx("xp-pace flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] font-semibold tabular-nums text-jade", className)}>
     <span className="xp-pace-dot h-1.5 w-1.5 shrink-0 rounded-full bg-jade" aria-hidden="true" />
-    <span className="truncate">
-      {short ? "" : `≈ ${fmtNum(Math.round(rate.perHour))} XP/h · `}
-      {rate.msToNext === null ? "at the summit" : `Lv.${rate.nextLevel} in ${formatEta(rate.msToNext)}`}
-    </span>
+    {/* Whole, on two lines if need be (it was cut off on the phone). */}
+    {!short && <span className="whitespace-nowrap">≈ {fmtNum(Math.round(rate.perHour))} XP/h ·</span>}
+    <span className="whitespace-nowrap">{rate.msToNext === null ? "at the summit" : `Lv.${rate.nextLevel} in ${formatEta(rate.msToNext)}`}</span>
   </div>
 );
 

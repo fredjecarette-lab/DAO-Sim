@@ -892,9 +892,22 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
   let groveStones = 0;
   const groveGear: string[] = [];
 
+  // Ready for the next fight before it starts, not when it ends (owner, Dec 2026: the scene ran your health to 0 and
+  // the fight went on, the food eaten only once it was over): eat if allowed, else fall back before stepping in.
+  const ready = (): boolean => {
+    while (hp <= fp.dmgPerFight && m0.autoEat && eat()) {
+      /* keep eating */
+    }
+    return hp > fp.dmgPerFight;
+  };
+  if (task.progressMs >= 0 && !ready()) {
+    report.deaths += 1;
+    retreated = true;
+  }
+
   // A cycle is the fight, then the walk to the next creature. The kill (and its spoils) counts the moment
   // the fight ends; the walk follows as negative progress ([-respawnMs, 0) while walking).
-  while (total >= fp.fightMs && report.kills + report.deaths < T.maxFightsPerStep && report.kills < stopAt) {
+  while (!retreated && total >= fp.fightMs && report.kills + report.deaths < T.maxFightsPerStep && report.kills < stopAt) {
     // Not enough health for this fight: eat (if allowed), otherwise fall back before it kills you.
     while (hp <= fp.dmgPerFight && m0.autoEat && eat()) {
       /* keep eating */
@@ -924,6 +937,11 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
       hp = Math.min(p.maxHp, hp + p.maxHp * (T.respawnRegen + p.mendPerKill));
       while (m0.autoEat && hp < p.maxHp * m0.eatAt && eat()) {
         /* eat up to the threshold */
+      }
+      if (!ready()) {
+        report.deaths += 1;
+        retreated = true;
+        break;
       }
       continue;
     }
@@ -956,6 +974,11 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
     hp = Math.min(p.maxHp, hp + p.maxHp * (T.respawnRegen + p.mendPerKill));
     while (m0.autoEat && hp < p.maxHp * m0.eatAt && eat()) {
       /* eat up to the threshold */
+    }
+    if (!ready()) {
+      report.deaths += 1;
+      retreated = true;
+      break;
     }
   }
   if (!retreated && report.kills >= stopAt && total > 0) report.leftMs = total;

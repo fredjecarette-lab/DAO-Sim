@@ -217,14 +217,14 @@ const SkillCard: React.FC<{ game: GameState; skill: IdleSkillId; onOpen: () => v
         <SkillSeal skill={skill} size={34} />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[13px] font-bold leading-tight text-ink">{def.name}</span>
-          <span className="flex items-baseline justify-between gap-1 text-[12px] font-bold tabular-nums text-gold">
+          <span className="flex flex-wrap items-baseline justify-between gap-x-1 text-[12px] font-bold tabular-nums text-gold">
             <span>
               Lv.{p.level}
               {max && <span className="ml-1 text-vermilion">印</span>}
             </span>
             {/* The XP tracker: when the work under way brings the next level (game/xpTracker.ts). */}
             {rate?.msToNext != null && (
-              <span className="xp-eta truncate text-[10.5px] font-semibold text-jade">↑ {formatEta(rate.msToNext)}</span>
+              <span className="xp-eta whitespace-nowrap text-[10.5px] font-semibold text-jade">↑ {formatEta(rate.msToNext)}</span>
             )}
           </span>
         </span>

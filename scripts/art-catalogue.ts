@@ -117,6 +117,8 @@ export function buildCatalogue(): Record<string, string[]> {
     invaders: REALM_TARGETS.map((r) => r.id),
     // The little beast a guardian leaves behind (Character › Pets, Collection Log), cut out like a creature.
     cubs: GUARDIAN_CUBS.map((c) => c.zoneId),
+    // A campaign's three stages, the full-screen backdrop of each turn (world/CampaignScene.tsx; CAMPAIGN_BRIEF.md): 9:16.
+    campaign: REALM_TARGETS.flatMap((r) => [1, 2, 3].map((n) => `${r.id}_${n}`)),
     // A realm sovereign sworn to you (OathScene's Sworn ceremony; SWORN_BRIEF.md): 9:16, full screen.
     sworn: MAIDEN_QUESTLINES.map((q) => q.companionId),
     // Icons that stood as seals (scripts/icons-brief.ts; cut-out squares through ArtSeal): the Dao Tree's branches,

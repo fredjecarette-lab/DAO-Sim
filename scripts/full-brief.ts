@@ -136,6 +136,14 @@ const parts: Part[] = [];
   parts.push({ dir: "13_walk_stories", title: "Walk stories", brief: "WALK_STORIES_BRIEF.md", n: count(log), note: "a painting for each companion's own stories, told on the Spirit Walk" });
 }
 
+// 14. The campaign paintings (references: each realm's painting, its Son of Destiny and its sovereign).
+{
+  const zip = path.join(stage, "campaign.zip");
+  const log = tsx("campaign-brief.ts", "--zip", zip);
+  unzipTo(zip, path.join(stage, "14_campaign"));
+  parts.push({ dir: "14_campaign", title: "Campaign paintings", brief: "CAMPAIGN_BRIEF.md", n: count(log), note: "a full-screen painting behind each of a campaign's three stages" });
+}
+
 const total = parts.reduce((s, p) => s + p.n, 0);
 const readme = [
   `# Sovereign of the Fated Dao: the full art brief (${total} pictures)`,
@@ -169,6 +177,7 @@ const readme = [
   "dao/<id>.webp, pastimes/<id>.webp, tribulations/<id>.webp, trails/<id>.webp, encounters/<id>.webp",
   "books/<id>.webp, bookpages/<id>.webp",
   "sworn/<companion id>.webp",
+  "campaign/<realm id>_<1|2|3>.webp",
   "```",
   "Names must match the ids exactly (the game finds each picture by its file name). WebP or PNG, full quality; cut-outs",
   "with a transparent background where the brief says so.",

@@ -22,7 +22,7 @@ import { ventureDuelSpoils } from "../game/ventureDuel";
 import { shortName } from "../data/domains";
 import { REALM_TARGETS, TRAINING_MISSIONS } from "../data/gameData";
 import { WorldTravelView } from "./WorldTravelView";
-import { CampaignPrepCard, CampaignStageRunner } from "./CampaignRunnerPanel";
+import { CampaignPrepCard } from "./CampaignRunnerPanel";
 import { CampaignScene } from "./world/CampaignScene";
 import { domainArt, FRONTIER_ART } from "./world/art";
 import { MAIDEN_QUESTLINES } from "../data/skillsAndQuests";
@@ -615,21 +615,17 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
             {subView === "raids" && campaign && campTarget && (
               <>
                 {sceneOpen && (
-                  <CampaignScene game={gameState} campaign={campaign} target={campTarget} duel={campaignDuel} onClose={() => setSteppedOut(campaign.realmId)}>
-                    {campaignDuel ? (
-                      combatPanel
-                    ) : (
-                      <CampaignStageRunner
-                        game={gameState}
-                        campaign={campaign}
-                        target={campTarget}
-                        playerPower={combatPow}
-                        onResolveChoice={onResolveCampaignChoice}
-                        onLaunchBossDuel={onLaunchCampaignBoss}
-                        onAbandonCampaign={onAbandonCampaign}
-                      />
-                    )}
-                  </CampaignScene>
+                  <CampaignScene
+                    game={gameState}
+                    campaign={campaign}
+                    target={campTarget}
+                    playerPower={combatPow}
+                    duelPanel={campaignDuel ? combatPanel : undefined}
+                    onResolveChoice={onResolveCampaignChoice}
+                    onLaunchBossDuel={onLaunchCampaignBoss}
+                    onAbandonCampaign={onAbandonCampaign}
+                    onClose={() => setSteppedOut(campaign.realmId)}
+                  />
                 )}
                 {(!activeCombat || campaignDuel) && (
                   <Panel>

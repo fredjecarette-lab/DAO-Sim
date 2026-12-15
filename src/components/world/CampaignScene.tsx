@@ -1,40 +1,71 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import "./campaign.css";
-import type { CampaignState, GameState, RealmTarget } from "../../types/game";
+import type { CampaignChoiceOutcome, CampaignSkirmish, CampaignState, GameState, RealmTarget } from "../../types/game";
 import { artFor } from "../../data/artRegistry";
 import { COMPANION_BOOK_EXTRAS } from "../../data/companionBooks";
-import { bookThemeFor, pageArt, themeStyle, ThemeDivider } from "../companions/bookThemes";
+import { PILLS } from "../../data/gameData";
+import { SCROLL_RECIPES } from "../../data/craftingData";
+import { campaignFinale, getCampaignStages } from "../../data/worldData";
+import { throneCampaignBonus } from "../../game/throneBonus";
+import { bookThemeFor, capClass, pageArt, themeStyle, ThemeDivider, ThemeFrame } from "../companions/bookThemes";
 import { DaoImg } from "../DaoImg";
-import { InkIcon } from "../ui";
+import { Button, InkIcon, Seal, Stagger, cx } from "../ui";
 import { smallArt } from "../../utils/smallArt";
 
-const ROMAN = ["I", "II", "III"];
-
 /**
- * A campaign once you embark: a scene of its own over the whole screen (it covers the top bar, like every story
- * scene), dressed in the realm maiden's own pages (her book's paper, pattern, ink and flourishes, bookThemes.tsx).
- * The realm's painting heads it with the Son of Destiny standing in it, her portrait and seal beneath. ✕ steps out
- * to the Campaigns tab; the campaign waits there (ExpeditionsView's “Return” card).
- *
- * `duel`: the throne duel is fought inside it, under a slim head (the duel has its own arena painting).
+ * A campaign once you embark: a scene of its own over the whole screen (it covers the top bar, like every story scene),
+ * played as one window per turn, never a long page: the banner raised over the realm, a title card as each stage
+ * opens, the stage and its choices, the stage fought, the throne hall, the duel. Each window stands on the stage's own
+ * painting (`campaign/<realm id>_<1|2|3>`, 9:16; until painted, the realm's) and wears the realm maiden's colours and
+ * flourishes (her book's design, bookThemes.tsx). ✕ steps out to the Campaigns tab, where it waits.
  */
-export const CampaignScene: React.FC<{
+
+const STAGES = [
+  { glyph: "關", label: "Vanguard Pass" },
+  { glyph: "亂", label: "Inner Crisis" },
+  { glyph: "座", label: "Throne Duel" },
+];
+const ROMAN = ["I", "II", "III"];
+const LINE_GAP = 0.55;
+const TITLE_MS = 2600;
+
+/** The painting behind a stage (1-3): its own when Gemini has made one, else the realm's. */
+const stageArt = (realmId: string, stage: number) => artFor("campaign", `${realmId}_${stage}`) ?? artFor("domains", realmId);
+
+interface Props {
   game: GameState;
   campaign: CampaignState;
   target: RealmTarget;
-  duel?: boolean;
+  playerPower: number;
+  /** The throne duel while it is fought (CombatPanel): the scene shows it in place of the march. */
+  duelPanel?: React.ReactNode;
+  onResolveChoice: (choiceIndex: number) => void;
+  onLaunchBossDuel: () => void;
+  onAbandonCampaign: () => void;
   onClose: () => void;
-  children: React.ReactNode;
-}> = ({ game, campaign, target, duel, onClose, children }) => {
+}
+
+export const CampaignScene: React.FC<Props> = ({ game, campaign, target, playerPower, duelPanel, onResolveChoice, onLaunchBossDuel, onAbandonCampaign, onClose }) => {
   const ruler = game.companions.find((c) => c.id === target.linkedCompanionId);
   const design = COMPANION_BOOK_EXTRAS[target.linkedCompanionId]?.design;
   const theme = bookThemeFor(target.linkedCompanionId);
   const painted = theme ? pageArt(target.linkedCompanionId) : { className: "", style: {} };
-  const banner = artFor("domains", target.id, "mid");
   const foe = artFor("invaders", target.id, "mid");
-  const stage = ROMAN[Math.min(2, campaign.stageIndex)];
-  const bodyRef = useRef<HTMLDivElement>(null);
+  const [stage1, stage2] = getCampaignStages(target);
+  const finale = campaignFinale(target.id);
+
+  // Where the march stands: a fresh campaign opens on the banner; the last stage fought plays back once; each stage
+  // opens on its title card.
+  const begun = campaign.stageIndex > 0 || campaign.stageLog.length > 0;
+  const [opened, setOpened] = useState(begun || Boolean(duelPanel));
+  const [seenAt, setSeenAt] = useState(campaign.skirmish?.at ?? 0);
+  const [titled, setTitled] = useState(begun ? campaign.stageIndex : -1);
+  const playing = campaign.skirmish && campaign.skirmish.at !== seenAt ? campaign.skirmish : null;
+  const stage = campaign.stageIndex;
+  const view = duelPanel ? "duel" : !opened ? "opening" : playing ? "battle" : titled !== stage ? "title" : stage >= 2 ? "finale" : "stage";
+  const paint =
+    view === "opening" ? artFor("domains", target.id) : stageArt(target.id, view === "battle" && playing ? playing.stageIndex + 1 : Math.min(3, stage + 1));
 
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
@@ -43,10 +74,12 @@ export const CampaignScene: React.FC<{
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
-  // The duel opens at its top: the arena, not the march above it.
+  // A title card stands a moment, then opens the stage (or at a tap).
   useEffect(() => {
-    if (duel) bodyRef.current?.scrollTo({ top: 0, left: 0, behavior: "auto" });
-  }, [duel]);
+    if (view !== "title") return;
+    const t = window.setTimeout(() => setTitled(stage), TITLE_MS);
+    return () => window.clearTimeout(t);
+  }, [view, stage]);
 
   const style = {
     "--book-ink-light": design?.accent ?? "var(--vermilion)",
@@ -54,15 +87,26 @@ export const CampaignScene: React.FC<{
     ...(theme ? themeStyle(theme) : {}),
     ...painted.style,
   } as React.CSSProperties;
+  const card = `cs-card book-paper book-ink${theme ? ` book-themed${painted.className}` : ""}`;
+
+  const canPick = (ch: CampaignChoiceOutcome): { ok: boolean; reason?: string } => {
+    if (ch.reqPill && (game.pills?.[ch.reqPill] ?? 0) <= 0) return { ok: false, reason: `Needs 1 ${PILLS.find((p) => p.key === ch.reqPill)?.name ?? ch.reqPill}` };
+    if (ch.reqScroll && (game.scrolls?.[ch.reqScroll] ?? 0) <= 0)
+      return { ok: false, reason: `Needs 1 ${SCROLL_RECIPES.find((s) => s.key === ch.reqScroll)?.name ?? ch.reqScroll}` };
+    if (ch.reqInfluence && (game.fame?.influence ?? 0) < ch.reqInfluence)
+      return { ok: false, reason: `Needs ${ch.reqInfluence} Influence (you have ${Math.floor(game.fame?.influence ?? 0)})` };
+    // A strength check as Combat Levels: a ratio of 0.9 asks a level below the campaign's (the Martial overhaul).
+    const needLv = ch.reqPowerRatio ? target.recommendedPower + Math.round((ch.reqPowerRatio - 1) * 10) : 0;
+    if (ch.reqPowerRatio && playerPower < needLv) return { ok: false, reason: `Needs Combat Lv ${needLv}` };
+    return { ok: true };
+  };
+
+  const seals = <StageSeals shown={playing ? playing.stageIndex : stage} playing={Boolean(playing)} campaign={campaign} game={game} />;
 
   return createPortal(
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label={target.name}
-      className={`campaign-scene cq-scene book-type book-paper book-ink fixed inset-0 z-[56] flex flex-col${theme ? ` book-themed${painted.className}` : ""}`}
-      style={style}
-    >
+    <div role="dialog" aria-modal="true" aria-label={target.name} className="campaign-scene book-ink fixed inset-0 z-[56] overflow-clip bg-[#0d0b09]" style={style}>
+      {paint && <img key={paint} src={paint} alt="" decoding="async" className="cs-paint absolute inset-0 h-full w-full object-cover" />}
+      <div aria-hidden className={cx("cs-shade absolute inset-0", view === "title" && "cs-shade-deep")} />
       <button
         type="button"
         onClick={onClose}
@@ -71,63 +115,299 @@ export const CampaignScene: React.FC<{
       >
         <InkIcon name="close" size={18} />
       </button>
-      <div ref={bodyRef} className="smooth-scroll relative min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain">
-        {duel ? (
-          <header className="mx-auto max-w-2xl px-16 pt-[calc(env(safe-area-inset-top)+16px)] text-center">
-            <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[color:var(--book-ink)]">Campaign · III of III</p>
-            <h1 className="mt-0.5 font-heading text-[21px] leading-tight text-ink">{target.name}</h1>
-            {theme && <ThemeDivider theme={theme} small className="mt-2" />}
-          </header>
-        ) : (
-          <header className="relative">
-            {/* The realm, and the man Heaven sent to take it, standing in it. */}
-            <div className="cs-banner relative overflow-hidden" style={{ height: "min(46vh, 340px)" }}>
-              {banner && <DaoImg src={banner} alt="" noFade className="cq-art absolute inset-0 h-full w-full object-cover" />}
-              {foe && (
-                <img
-                  src={foe}
-                  alt=""
-                  decoding="async"
-                  className="cs-foe absolute bottom-[10%] right-[-4%] h-[86%] w-auto max-w-[62%] object-contain object-bottom"
-                />
-              )}
-              <div aria-hidden className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/45 to-transparent" />
+
+      <div
+        key={view === "battle" ? `battle-${playing?.at}` : `${view}-${stage}`}
+        className="cs-window absolute inset-0 flex flex-col"
+        style={{ paddingTop: "env(safe-area-inset-top)", paddingBottom: "var(--safe-bottom)" }}
+      >
+        {view === "opening" && (
+          <>
+            {foe && <img src={foe} alt="" decoding="async" className="cs-foe pointer-events-none absolute bottom-[38%] right-[-8%] h-[50%] w-auto max-w-[70%] object-contain object-bottom" />}
+            <div className="cs-dark relative px-5 pt-5">
+              <span className="cq-seal inline-block">
+                <Seal glyph="征" tone="vermilion" size={52} stamp />
+              </span>
             </div>
-            <div className="relative mx-auto -mt-14 max-w-2xl px-5 text-center">
-              <div className="cq-seal relative mx-auto h-24 w-24">
-                {ruler?.portraitUrl ? (
-                  <DaoImg
-                    src={smallArt(ruler.portraitUrl) ?? ruler.portraitUrl}
-                    alt={target.rulerName}
-                    className="cs-medallion h-24 w-24 rounded-full object-cover object-top"
-                  />
-                ) : (
-                  <span className="cs-medallion block h-24 w-24 rounded-full bg-paper-4" />
-                )}
-                {design?.glyph && (
-                  <span aria-hidden className="book-seal absolute -bottom-1 -right-2 grid h-9 w-9 place-items-center rounded-[4px] font-heading text-[18px]">
-                    {design.glyph}
-                  </span>
-                )}
+            <div className="flex-1" />
+            <section className={cx(card, "relative mx-3 mb-3 px-5 pb-5 pt-14 text-center")}>
+              {theme && <ThemeFrame theme={theme} />}
+              <Medallion url={ruler?.portraitUrl} glyph={design?.glyph} alt={target.rulerName} />
+              <div className="relative">
+                <p className="cq-rise text-[11px] font-bold uppercase tracking-[0.28em] text-[color:var(--book-ink)]" style={{ animationDelay: "0.3s" }}>
+                  {target.realmTier}
+                </p>
+                <h1 className="cq-rise mt-0.5 font-heading text-[26px] leading-tight text-ink" style={{ animationDelay: "0.4s" }}>
+                  {target.name}
+                </h1>
+                <p className="cq-rise mt-1 text-[12.5px] italic text-ink-3" style={{ animationDelay: "0.55s" }}>
+                  {target.rulerName} · against {target.enemyName}
+                </p>
+                {theme && <ThemeDivider theme={theme} small className="cq-rise mt-2" />}
+                <p className="cq-rise mt-3 text-left text-[14px] italic leading-[1.7] text-ink-2" style={{ animationDelay: "0.8s" }}>
+                  {target.miniStory}
+                </p>
+                <div className="cq-rise mt-4" style={{ animationDelay: "1.1s" }}>
+                  <Button variant="primary" block className="btn-martial-surge" onClick={() => setOpened(true)}>
+                    Raise the banner
+                  </Button>
+                </div>
               </div>
-              <p className="cq-rise mt-3 text-[11px] font-bold uppercase tracking-[0.24em] text-[color:var(--book-ink)]" style={{ animationDelay: "0.5s" }}>
-                Campaign · {stage} of III
-              </p>
-              <h1 className="cq-rise mt-0.5 font-heading text-[26px] leading-tight text-ink" style={{ animationDelay: "0.65s" }}>
-                {target.name}
-              </h1>
-              <p className="cq-rise mt-1 text-[12.5px] italic text-ink-3" style={{ animationDelay: "0.8s" }}>
-                {target.rulerName} · against {target.enemyName}
-              </p>
-              {theme && <ThemeDivider theme={theme} className="cq-rise mt-3" />}
-            </div>
-          </header>
+            </section>
+          </>
         )}
-        <div className="relative mx-auto max-w-2xl px-4 pt-4" style={{ paddingBottom: "calc(40px + var(--safe-bottom))" }}>
-          {children}
-        </div>
+
+        {view === "title" && (
+          <button type="button" onClick={() => setTitled(stage)} className="cs-dark relative flex flex-1 flex-col items-center justify-center px-8 text-center" aria-label="Go on">
+            <span className="relative grid place-items-center">
+              <span aria-hidden className="cq-ray cs-ray absolute h-64 w-64 rounded-full" />
+              <span className="cq-seal relative">
+                <Seal glyph={STAGES[Math.min(2, stage)].glyph} tone="vermilion" size={96} stamp />
+              </span>
+            </span>
+            <p className="cq-rise mt-7 text-[12px] font-bold uppercase tracking-[0.32em] text-[color:var(--book-ink)]" style={{ animationDelay: "0.8s" }}>
+              {ROMAN[Math.min(2, stage)]} · {STAGES[Math.min(2, stage)].label}
+            </p>
+            <h2 className="cq-rise mt-2 font-heading text-[30px] leading-tight text-white" style={{ animationDelay: "1s" }}>
+              {stage === 0 ? stage1.subtitle : stage === 1 ? stage2.subtitle : finale.place}
+            </h2>
+            {theme && <ThemeDivider theme={theme} className="cq-rise mt-4" />}
+            <p className="cq-rise mt-3 text-[13px] italic text-white/75" style={{ animationDelay: "1.3s" }}>
+              {target.name}
+            </p>
+          </button>
+        )}
+
+        {view === "stage" && (
+          <>
+            {seals}
+            <div className="min-h-6 flex-1" />
+            <section className={cx(card, "relative mx-3 mb-3 flex min-h-0 flex-col", capClass(theme))} style={{ maxHeight: "78%" }}>
+              {theme && <ThemeFrame theme={theme} />}
+              <div className="relative min-h-0 overflow-y-auto overscroll-contain px-5 pb-3 pt-6">
+                {(() => {
+                  const s = stage === 0 ? stage1 : stage2;
+                  return (
+                    <>
+                      <p className="text-center text-[11px] font-bold uppercase tracking-[0.26em] text-[color:var(--book-ink)]">{STAGES[stage].label}</p>
+                      <h2 className="mt-1 text-center font-heading text-[22px] leading-tight text-ink">{s.subtitle || s.title}</h2>
+                      {theme && <ThemeDivider theme={theme} small className="mt-2" />}
+                      <p className="story-prose mt-3 text-[14.5px] leading-[1.7] text-ink">{s.narrative}</p>
+                      <Stagger className="mt-4 space-y-2">
+                        {s.choices.map((ch, idx) => {
+                          const check = canPick(ch);
+                          return (
+                            <button
+                              key={ch.label}
+                              type="button"
+                              disabled={!check.ok}
+                              onClick={() => onResolveChoice(idx)}
+                              className="cs-choice pressable flex min-h-[52px] w-full items-center gap-3 rounded-md px-3 py-2 text-left disabled:cursor-not-allowed disabled:opacity-50"
+                            >
+                              <span aria-hidden className="cs-choice-mark grid h-7 w-7 shrink-0 place-items-center rounded-[4px] font-heading text-[13px]">
+                                {["壹", "貳", "參", "肆"][idx] ?? "·"}
+                              </span>
+                              <span className="min-w-0 flex-1">
+                                <span className="block text-[13.5px] font-bold leading-snug text-ink">{ch.label}</span>
+                                <span className="mt-0.5 block text-[11.5px] leading-snug text-ink-3">
+                                  {check.ok ? ch.hint : <><span className="font-semibold text-vermilion">{check.reason}</span> · {ch.hint}</>}
+                                </span>
+                              </span>
+                              <span className="shrink-0 text-[color:var(--book-ink)]">
+                                <InkIcon name="chevronRight" size={18} />
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </Stagger>
+                      <Withdraw onAbandon={onAbandonCampaign} />
+                    </>
+                  );
+                })()}
+              </div>
+            </section>
+          </>
+        )}
+
+        {view === "battle" && playing && (
+          <>
+            {seals}
+            <div className="flex-1" />
+            <Battle target={target} skirmish={playing} hpPct={campaign.heroHpPct} onMarchOn={() => setSeenAt(playing.at)} />
+          </>
+        )}
+
+        {view === "finale" && (
+          <>
+            {seals}
+            {foe && <img src={foe} alt="" decoding="async" className="cs-foe pointer-events-none absolute bottom-[34%] right-[-8%] h-[50%] w-auto max-w-[70%] object-contain object-bottom" />}
+            <div className="flex-1" />
+            <section className={cx(card, "relative mx-3 mb-3 px-5 pb-3 pt-6", capClass(theme))}>
+              {theme && <ThemeFrame theme={theme} />}
+              <div className="relative">
+                <p className="text-center text-[11px] font-bold uppercase tracking-[0.26em] text-[color:var(--book-ink)]">Throne Duel</p>
+                <h2 className="mt-1 text-center font-heading text-[22px] leading-tight text-ink">{finale.place}</h2>
+                {theme && <ThemeDivider theme={theme} small className="mt-2" />}
+                <p className="story-prose mt-3 text-[14.5px] leading-[1.7] text-ink">
+                  {target.enemyName} makes {finale.them === "them" ? "their" : finale.them === "her" ? "her" : "his"} last stand while {target.rulerName} watches.
+                  Defeat {finale.them} to deliver your verdict.
+                </p>
+                <Button variant="primary" block className="btn-martial-surge mt-4" onClick={onLaunchBossDuel}>
+                  Confront {target.enemyName}
+                </Button>
+                <Withdraw onAbandon={onAbandonCampaign} />
+              </div>
+            </section>
+          </>
+        )}
+
+        {view === "duel" && (
+          <>
+            <header className="cs-dark px-16 pt-4 text-center">
+              <p className="text-[11px] font-bold uppercase tracking-[0.26em] text-[color:var(--book-ink)]">III · Throne Duel</p>
+              <h1 className="mt-0.5 font-heading text-[20px] leading-tight text-white">{finale.place}</h1>
+              {theme && <ThemeDivider theme={theme} small className="mt-1.5" />}
+            </header>
+            <div className="smooth-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-4 pt-3">{duelPanel}</div>
+          </>
+        )}
       </div>
     </div>,
     document.body
+  );
+};
+
+/** Her portrait, ringed in her ink, half over the card's top edge, with her seal. */
+const Medallion: React.FC<{ url?: string; glyph?: string; alt: string }> = ({ url, glyph, alt }) => (
+  <div className="absolute left-1/2 top-0 z-[1] h-24 w-24 -translate-x-1/2 -translate-y-1/2">
+    <div className="cq-seal relative h-24 w-24">
+      {url ? (
+        <DaoImg src={smallArt(url) ?? url} alt={alt} className="cs-medallion h-24 w-24 rounded-full object-cover object-top" />
+      ) : (
+        <span className="cs-medallion block h-24 w-24 rounded-full bg-paper-4" />
+      )}
+      {glyph && (
+        <span aria-hidden className="book-seal absolute -bottom-1 -right-2 grid h-9 w-9 place-items-center rounded-[4px] font-heading text-[18px]">
+          {glyph}
+        </span>
+      )}
+    </div>
+  </div>
+);
+
+const Withdraw: React.FC<{ onAbandon: () => void }> = ({ onAbandon }) => (
+  <div className="mt-1 text-center">
+    <Button variant="quiet" size="sm" onClick={onAbandon} className="text-ink-3">
+      Withdraw
+    </Button>
+  </div>
+);
+
+/** The march so far, over the painting: three seals on a line in her ink, and what the squad carries. */
+const StageSeals: React.FC<{ shown: number; playing: boolean; campaign: CampaignState; game: GameState }> = ({ shown, playing, campaign, game }) => {
+  const marshal = throneCampaignBonus(game);
+  const chips = [
+    `Squad ${campaign.heroHpPct}%`,
+    campaign.heroAtkBuffPct > 0 ? `Morale +${campaign.heroAtkBuffPct}%` : "",
+    marshal > 0 ? `Marshal +${Math.round(marshal * 100)}%` : "",
+    campaign.bossWeakenPct > 0 ? `Boss −${campaign.bossWeakenPct}%` : campaign.bossWeakenPct < 0 ? `Ambushed +${Math.abs(campaign.bossWeakenPct)}%` : "",
+    campaign.bonusStones > 0 ? `+${campaign.bonusStones} stones` : "",
+  ].filter(Boolean);
+  return (
+    <div className="cs-dark relative pl-4 pr-16 pt-3">
+      <ol className="flex items-start" aria-label="Campaign stages">
+        {STAGES.map((st, idx) => {
+          const done = shown > idx || (playing && shown === idx);
+          const active = shown === idx && !done;
+          return (
+            <li key={st.label} className="relative flex flex-1 flex-col items-center" aria-current={active ? "step" : undefined}>
+              {idx > 0 && (
+                <span aria-hidden className="absolute right-1/2 top-[16px] mr-[19px] h-[2px] w-[calc(100%-38px)] overflow-hidden rounded-full bg-white/20">
+                  <span
+                    className="block h-full origin-left bg-[color:var(--book-ink)] transition-transform duration-500 ease-out"
+                    style={{ transform: `scaleX(${shown >= idx ? 1 : 0})` }}
+                  />
+                </span>
+              )}
+              <Seal
+                key={`${st.glyph}-${done ? "d" : active ? "a" : "f"}`}
+                glyph={done ? "成" : st.glyph}
+                tone={done ? "jade" : active ? "vermilion" : "muted"}
+                size={34}
+                stamp={active || done}
+              />
+              <span className={cx("mt-1 text-center text-[10.5px] leading-tight", active ? "font-bold text-white" : "font-medium text-white/65")}>{st.label}</span>
+            </li>
+          );
+        })}
+      </ol>
+      <div className="mt-2 flex flex-wrap justify-center gap-1.5">
+        {chips.map((c) => (
+          <span key={c} className="rounded-full bg-black/50 px-2 py-0.5 text-[11px] font-semibold tabular-nums text-white/90">
+            {c}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+/** A stage as it was fought, over its painting: the lines clash, the bars drain, the tale comes in line by line, the seal falls. */
+const Battle: React.FC<{ target: RealmTarget; skirmish: CampaignSkirmish; hpPct: number; onMarchOn: () => void }> = ({ target, skirmish, hpPct, onMarchOn }) => {
+  const [before, after] = skirmish.squad ?? [Math.min(120, hpPct + skirmish.loss), hpPct];
+  const doneAt = 0.6 + skirmish.lines.length * LINE_GAP;
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const t = window.setTimeout(() => setReady(true), doneAt * 1000);
+    return () => window.clearTimeout(t);
+  }, [doneAt]);
+  // The squad bar starts where the stage found it and drains to what it left.
+  const full = Math.max(100, before);
+  const ours = Math.max(0.05, Math.min(1, after / Math.max(1, before)));
+  return (
+    <section className="cs-dark cs-glass relative mx-3 mb-3 rounded-md px-4 pb-4 pt-4">
+      <span className="cs-stamp absolute -top-7 right-4" style={{ animationDelay: `${doneAt - 0.3}s` }}>
+        <Seal glyph={skirmish.rout ? "潰" : "破"} tone="vermilion" size={58} stamp />
+      </span>
+      <p className="text-[11px] font-bold uppercase tracking-[0.26em] text-[color:var(--book-ink)]">{STAGES[skirmish.stageIndex]?.label}</p>
+      <h2 className="mt-0.5 pr-16 font-heading text-[19px] leading-tight text-white">{skirmish.title}</h2>
+      <div className="cs-clash mt-3 space-y-1.5">
+        <div>
+          <div className="mb-0.5 flex justify-between text-[11px] font-semibold text-white/90">
+            <span>Your banner</span>
+            <span className="tabular-nums">
+              {before}% → {after}%
+            </span>
+          </div>
+          <div className="h-2 overflow-hidden rounded-full bg-white/20">
+            <div className="h-full" style={{ width: `${(before / full) * 100}%` }}>
+              <div className="cs-bar h-full rounded-full bg-jade" style={{ ["--cs-to" as string]: ours }} />
+            </div>
+          </div>
+        </div>
+        <div>
+          <div className="mb-0.5 text-[11px] font-semibold text-white/90">{target.enemyName}’s line</div>
+          <div className="h-2 overflow-hidden rounded-full bg-white/20">
+            <div className="cs-bar h-full rounded-full bg-vermilion" style={{ ["--cs-to" as string]: 0 }} />
+          </div>
+        </div>
+      </div>
+      <ul className="mt-3 space-y-1.5">
+        {skirmish.lines.map((line, i) => (
+          <li
+            key={i}
+            className={cx("cs-line text-[13px] leading-relaxed", i === skirmish.lines.length - 1 ? "font-semibold text-white" : "text-white/80")}
+            style={{ animationDelay: `${0.6 + i * LINE_GAP}s` }}
+          >
+            {line}
+          </li>
+        ))}
+      </ul>
+      <div className="cs-after mt-4" style={{ animationDelay: `${doneAt}s` }}>
+        <Button variant="primary" block disabled={!ready} onClick={onMarchOn}>
+          {skirmish.stageIndex >= 1 ? "On to the throne hall" : "March on"}
+        </Button>
+      </div>
+    </section>
   );
 };

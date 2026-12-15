@@ -21,6 +21,16 @@ export const HANGOUTS: { id: HangoutId; name: string; glyph: string; blurb: stri
   { id: "market", name: "Market", glyph: "市", blurb: "Down in the valley" },
 ];
 
+const hangoutName = (activity: HangoutId) => HANGOUTS.find((x) => x.id === activity)?.name ?? "";
+
+/** The label beside a line in the talk log: its own, or for older saves an activity's scene it opens with. */
+export function chatOrigin(companionId: string, msg: ChatMessage): string | undefined {
+  if (msg.origin) return msg.origin;
+  if (!msg.id.startsWith("living_") || msg.isFadeToBlack) return undefined;
+  const h = livingPack(companionId)?.hangouts.find((x) => msg.text.startsWith(x.scene));
+  return h ? hangoutName(h.activity) : undefined;
+}
+
 export const FEELING_LABEL = { loves: "Loves this", likes: "Enjoys this", dislikes: "Not their favourite" } as const;
 
 export interface LivingProgress {
@@ -103,7 +113,7 @@ export function spendTime(state: GameState, id: string, activity: HangoutId, opt
   const tried = [...new Set([...(livingProgress(state, id).tried ?? []), activity])];
   let next = withProgress(state, id, { hangoutDate: dateKey(now), tried });
   next = applyDeltas(next, id, o.deltas);
-  next = remember(next, id, `${h.scene}\n\n${o.reply}`, o.thought, now);
+  next = remember(next, id, `${h.scene}\n\n${o.reply}`, o.thought, now, { origin: hangoutName(activity) });
   next = journal(next, id, { k: "together", kind: "hangout", title: h.title, scene: h.scene, you: o.prompt, reply: o.reply, thought: o.thought, at: now });
   return { ...next, log: logLine(state, `${h.title}, with ${c.name}.`) };
 }

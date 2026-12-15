@@ -208,7 +208,7 @@ import { buildLocalGatheringTurn, generateSectPulseEvent } from "../src/data/com
 import type { SectPulseEvent } from "../src/types/game";
 import { SOCIAL_PACING, canAutoWhisper, canMessage, canObserve, countSocial, talkedRecently } from "../src/game/socialClock";
 import { COMPANION_LIVING } from "../src/data/companions";
-import { closenessContent, closenessKinds, hangoutToday, queueReactions, shareCloseness, spendTime } from "../src/game/livingTogether";
+import { chatOrigin, closenessContent, closenessKinds, hangoutToday, queueReactions, shareCloseness, spendTime } from "../src/game/livingTogether";
 import { GEAR_LINE_RECIPES, LINE_GROUND_LEVEL } from "../src/data/martial/gearLines";
 import { refillBounties, getBounties, bountyDef, bountyAmount, bountySpareGear, claimBounty, swapBounty, bountyAvailable, bountyReward, bountiesNeedRefill, BOUNTY_TUNING } from "../src/game/bounties";
 import { BOUNTY_POOL } from "../src/data/bounties";
@@ -1421,6 +1421,11 @@ test("living together: one activity a day, first kiss then vignettes, reactions 
     assert.equal(once, s, "one activity per real day");
     assert.ok(!hangoutToday(s, "linyue", t0 + 86_400_000), "tomorrow is a new day");
     assert.deepEqual(s.living?.linyue?.tried, ["tea"], "their page remembers what you tried");
+    // The talk log labels the activity, also for lines saved before the label existed.
+    const teaLine = s.chatHistory.linyue!.at(-1)!;
+    assert.equal(teaLine.origin, "Tea");
+    assert.equal(chatOrigin("linyue", { ...teaLine, origin: undefined }), "Tea", "older saves: found by the scene");
+    assert.equal(chatOrigin("linyue", { id: "u_1", role: "user", text: "Hello", timestamp: 1 }), undefined);
     // Closeness: the night only after the first kiss; first a scene, then vignettes, once a day.
     const c = () => s.companions.find((x) => x.id === "linyue")!;
     const kinds = closenessKinds(s, c());

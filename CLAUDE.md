@@ -9,6 +9,10 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
 - `npx tsx scripts/text-lint.ts`: house style (below)
 - `npx vite build`
 - Dev server: `npx tsx server.ts` (port 3000). Playwright and Chromium are preinstalled.
+- After touching the hunting scene (`HuntStage.tsx`), the hunt engine (`stepHunt`) or the Hunt panel: `npm run combat-check`
+  (about 25 min; `ONLY=<words>` for one scenario). It runs the real engine and scene under a fast clock (grounds, guardians,
+  groves, phone sleeps) and fails if a creature stands at 0, the scene walks while the game fights, or a kill shows no
+  death (or a death has no kill). The scene reads the hunt through `game/huntView.ts`, as the lab does (`src/dev/CombatCheckLab.tsx`).
 
 ## Releases (read before merging or building)
 - **Only `main` makes a real release.** Every push to `main` builds the APK and publishes it as the latest

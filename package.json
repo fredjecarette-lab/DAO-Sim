@@ -20,6 +20,7 @@
     "map-guides": "tsx scripts/map-guides.ts",
     "dark-theme": "tsx scripts/dark-theme.ts",
     "test": "tsx scripts/test-engine.ts",
+    "combat-check": "tsx scripts/combat-scene-check.ts",
     "audit:dialogue": "tsx scripts/dialogue-audit.ts",
     "audit:text": "tsx scripts/text-lint.ts"
   },

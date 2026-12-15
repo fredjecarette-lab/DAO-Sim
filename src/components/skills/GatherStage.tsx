@@ -42,7 +42,7 @@ import {
   type SnareRefs,
   type TreeRefs,
 } from "./gatherArt";
-import { SpiritPetFigure } from "./SpiritPetFigure";
+import { PET_CORNER, SpiritPetFigure } from "./SpiritPetFigure";
 import "../world/huntStage.css";
 import "./gatherStage.css";
 
@@ -73,14 +73,6 @@ const EXTRA_EVERY_MS = 7000;
 const HERO_LEFT: Record<GatheringSkillId, string> = { mining: "21%", logging: "34%", foraging: "29%", fishing: "6%", hunting: "8%" };
 /** Where the painted rod's tip sits in each fishing pose (fractions of the picture), so the line hangs from it. */
 const ROD_TIP = { cast: { x: 0.966, y: 0.144 }, reel: { x: 0.858, y: 0.23 } };
-/** Where your spirit pet keeps you company: in front of you, the otter out in the water. */
-const PET_AT: Record<GatheringSkillId, React.CSSProperties> = {
-  mining: { left: "calc(21% - 34px)", bottom: 3 },
-  logging: { left: "calc(34% - 34px)", bottom: 3 },
-  foraging: { left: "calc(29% - 34px)", bottom: 3 },
-  hunting: { left: "1%", bottom: 3 },
-  fishing: { left: "50%", bottom: 4 },
-};
 /** The spot's box (the drawings keep their own aspect inside it). */
 const SPOT_BOX: Record<GatheringSkillId, React.CSSProperties> = {
   mining: { right: "8%", bottom: 6, width: 138, height: 98 },
@@ -599,8 +591,8 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
           ))}
         </div>
 
-        {/* Your spirit pet of this skill: at your feet, or (the otter) out in the water */}
-        <SpiritPetFigure game={game} skill={skill} className="z-[2]" style={PET_AT[skill]} size={skill === "fishing" ? 40 : 46} />
+        {/* Your spirit pet of this craft keeps watch from the corner (as on the meditation card), not underfoot */}
+        <SpiritPetFigure game={game} skill={skill} className="z-[2]" style={PET_CORNER} size={44} />
 
         <div ref={(el) => void (rig.fx = el)} className="gs-fx pointer-events-none absolute inset-0 z-[3]" />
       </div>

@@ -13,6 +13,7 @@ import { artFor } from "../data/artRegistry";
 import { ZONES } from "../data/martial/zones";
 import { regionIndexOf } from "../data/regions";
 import type { GameState, GatheringSkillId } from "../types/game";
+import { SPIRIT_PETS } from "../data/skills/milestones";
 
 const hero = "/src/assets/images/hero_jade_blade_1794906357124.webp"; // served as a file by server.ts
 const SKILLS: GatheringSkillId[] = ["mining", "logging", "foraging", "fishing", "hunting"];
@@ -34,7 +35,7 @@ const Stage: React.FC<{ skill: GatheringSkillId; ms: number; tier: number }> = (
     }, 1000);
     return () => window.clearInterval(id);
   }, [ms, node]);
-  const game = { lifeSkills: { lastGather: last } } as unknown as GameState;
+  const game = { lifeSkills: { lastGather: last, pets: SPIRIT_PETS.map((x) => x.id) } } as unknown as GameState;
   return (
     <div style={{ marginBottom: 16 }}>
       <div style={{ font: "12px sans-serif", color: "#555", marginBottom: 4 }}>

@@ -9,6 +9,8 @@ import { ZONES } from "../data/martial/zones";
 import { SpoilChips } from "./world/SpoilsCard";
 import { ProgressBar } from "./ui";
 import { DaoImg } from "./DaoImg";
+import { ArtReveal, NewArtMark } from "./ArtReveal";
+import { isNewArt } from "../game/artSeen";
 import { ArtSeal, Button, InkIcon, Panel, Seal } from "./ui";
 import { ChoiceList } from "./cultivate/ChoiceList";
 import { ParchmentDialog } from "./cultivate/ParchmentDialog";
@@ -115,6 +117,8 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
   const momentArt = activeEncounter?.art ? artFor(activeEncounter.art.category, activeEncounter.art.id, "mid") : undefined;
   const momentWide = Boolean(activeEncounter?.art?.wide);
   const momentCutout = Boolean(activeEncounter?.art?.cutout);
+  // The original, kept in the Gallery once tapped and seen whole (ArtReveal).
+  const momentFull = activeEncounter?.art ? artFor(activeEncounter.art.category, activeEncounter.art.id) : undefined;
   const [momentOpen, setMomentOpen] = useState(false);
   useEffect(() => {
     setMomentOpen(Boolean(momentArt));
@@ -363,7 +367,7 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
               type="button"
               onClick={() => setMomentOpen(true)}
               aria-label="Look again"
-              className="pressable mt-3 block w-full overflow-hidden rounded-md shadow-[0_0_0_1px_var(--thread)]"
+              className="pressable relative mt-3 block w-full overflow-hidden rounded-md shadow-[0_0_0_1px_var(--thread)]"
             >
               <img
                 src={momentArt}
@@ -371,6 +375,7 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
                 decoding="async"
                 className={`${momentWide ? "aspect-video" : "aspect-[4/3]"} w-full ${momentCutout ? "bg-paper-3 object-contain p-2" : "object-cover object-top"}`}
               />
+              {isNewArt(momentFull) && <NewArtMark />}
             </button>
           )}
           {activeEncounter.inscription && <Inscription text={activeEncounter.inscription} />}
@@ -406,7 +411,9 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
           }
           hero={
             <div className={`relative overflow-hidden ${momentWide ? "aspect-video" : momentCutout ? "h-[44dvh] bg-paper-3" : "h-[56dvh]"}`}>
-              <img src={momentArt} alt="" decoding="async" className={`absolute inset-0 h-full w-full ${momentCutout ? "object-contain p-4" : "object-cover object-top"}`} />
+              <ArtReveal full={momentFull ?? momentArt} label={activeEncounter.title} className="absolute inset-0 h-full w-full">
+                <img src={momentArt} alt="" decoding="async" className={`absolute inset-0 h-full w-full ${momentCutout ? "object-contain p-4" : "object-cover object-top"}`} />
+              </ArtReveal>
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[var(--paper-2)] to-transparent" />
             </div>
           }

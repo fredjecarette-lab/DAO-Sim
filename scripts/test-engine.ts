@@ -51,7 +51,8 @@ import { NAME_VARIABLE_ROOTS } from "../src/data/nameVariables";
 import { COMPANION_ART_SETS, COMPANION_LINGERIE, LINGERIE_POSE_INDEX, lingeriePortraits, resolveConversationMoodIllustration } from "../src/data/companionIllustrations";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { VENTURE_ART_FOCUS } from "../src/data/patronage/ventureArtFocus";
-import { artKey, hasSeenArt, markArtSeen, setGalleryUniverse } from "../src/game/artSeen";
+import { artKey, hasSeenArt, isNewArt, markArtSeen, setGalleryUniverse } from "../src/game/artSeen";
+import { artFor } from "../src/data/artRegistry";
 import { buildLoreArchiveEntries, galleryUniverse } from "../src/data/loreArchive";
 import { DEFAULT_PLAYER_NAME, installNameVariables, nameParts, personalize, setPlayerName } from "../src/game/playerName";
 import { CHOICE_CONSEQUENCES } from "../src/data/consequences/choices";
@@ -2046,6 +2047,22 @@ test("the gallery fills up: a plate shows only once its picture has been seen", 
   assert.equal(folio.galleryTotal, ly.length - 1, "her lingerie is not counted before her first night");
   const sneak = { ...met, seenArt: [ly[LINGERIE_POSE_INDEX]] };
   assert.ok(!art(sneak).find((e) => e.id === "art_comp_linyue")!.unlocked, "a lingerie plate stays out before her first night even if seen");
+});
+
+test("the books' and the Walk's paintings wait to be tapped, then fill the Walk's gallery sets", () => {
+  setGalleryUniverse(galleryUniverse());
+  const story = artFor("walkstories", (WALK_TIDBITS.linyue ?? [])[0]?.id ?? "");
+  const road = artFor("roads", `${WALK_ROUTES[0].zoneId}_1`);
+  for (const url of [story, road]) {
+    if (!url) continue;
+    assert.ok(isNewArt(url), `${url} is not marked new before it is tapped`);
+    markArtSeen(url);
+    assert.ok(!isNewArt(url) && hasSeenArt(url), "seen whole, it is kept");
+  }
+  const met = { ...defaultState(), recruitProgress: { ...defaultState().recruitProgress, linyue: 1 } };
+  const art = buildLoreArchiveEntries({ ...met, seenArt: [story, road].filter(Boolean) as string[] });
+  if (story) assert.ok(art.find((e) => e.id === "art_walk_linyue")?.unlocked, "her road set opens with a seen story");
+  if (road) assert.ok(art.find((e) => e.id === `art_road_${WALK_ROUTES[0].zoneId}`)?.unlocked, "the road's set opens with a seen waypoint");
 });
 
 test("a shared night waits for the first night with both women (order of firsts)", () => {

@@ -1,5 +1,6 @@
 import React from "react";
 import { DaoImg } from "../DaoImg";
+import { ArtReveal } from "../ArtReveal";
 import { artFor } from "../../data/artRegistry";
 
 /**
@@ -292,13 +293,15 @@ export const ThemeDivider: React.FC<{ theme: PageTheme; className?: string; smal
 
 /**
  * A painting made for a book alone (data/bookArt): its title, the painting as tall as the screen allows (9:16,
- * a phone screen of its own), and a line beneath. Lazy, so it counts in the Gallery only once you read that far.
+ * a phone screen of its own), and a line beneath. It waits to be tapped (ArtReveal): seen whole, it is kept in the Gallery.
  */
 export const BookPainting: React.FC<{ url: string; title: string; caption: string }> = ({ url, title, caption }) => (
   <figure className="book-painting my-10">
     <p className="text-center text-[10.5px] font-bold uppercase tracking-[0.32em] text-[color:var(--book-ink)]">{title}</p>
     <div className="book-painting-frame mx-auto mt-2.5 aspect-[9/16]" style={{ width: "min(100%, calc((100dvh - 160px) * 9 / 16))" }}>
-      <DaoImg src={url} alt={title} loading="lazy" className="h-full w-full object-cover" />
+      <ArtReveal full={url} label={title} className="h-full w-full">
+        <DaoImg src={url} alt={title} loading="lazy" className="h-full w-full object-cover" />
+      </ArtReveal>
     </div>
     <figcaption className="mx-auto mt-2.5 max-w-xs text-center text-[13.5px] italic leading-relaxed text-ink-2">{caption}</figcaption>
   </figure>

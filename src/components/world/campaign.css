@@ -107,6 +107,12 @@
     radial-gradient(90% 45% at 50% 45%, color-mix(in srgb, var(--book-ink-dark, #e8b954) 22%, transparent), transparent 70%),
     rgb(0 0 0 / 0.62);
 }
+/* A title card laid over a talk: night falls over her picture, her ink glowing in it. */
+.cs-veil {
+  background:
+    radial-gradient(90% 45% at 50% 45%, color-mix(in srgb, var(--book-ink-dark, #e8b954) 24%, transparent), transparent 70%),
+    rgb(8 7 6 / 0.95);
+}
 /* Over the painting her ink is always its bright night tint. */
 .cs-dark {
   --book-ink: var(--book-ink-dark, #e8b954);
@@ -167,6 +173,24 @@
   border: 1px solid color-mix(in srgb, var(--book-ink) 55%, transparent);
   background: color-mix(in srgb, var(--book-ink) 9%, transparent);
   color: var(--book-ink);
+}
+
+/* ---- A realm maiden's talk (FullscreenDialogueModal): her notes edged and named in her ink, her answer bar ---- */
+.maiden-talk .talk-her {
+  border-color: color-mix(in srgb, var(--book-ink) 36%, transparent);
+}
+.maiden-talk .talk-her-name {
+  color: var(--book-ink);
+}
+.maiden-talk .talk-answer {
+  background: var(--book-ink);
+  color: var(--paper-4);
+}
+:root[data-theme="dark"] .maiden-talk .talk-answer {
+  color: #1b1712;
+}
+.maiden-talk .talk-answer svg {
+  color: inherit;
 }
 
 @media (prefers-reduced-motion: reduce) {

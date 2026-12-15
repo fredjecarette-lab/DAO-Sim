@@ -1935,7 +1935,8 @@ img[data-dao-img="in"] {
 :root[data-theme="dark"] .book-ink {
   --book-ink: var(--book-ink-dark, var(--vermilion-2));
 }
-.companion-book .story-prose::first-letter {
+.companion-book .story-prose::first-letter,
+.court-of-her .story-prose::first-letter {
   color: var(--book-ink);
 }
 .book-seal {

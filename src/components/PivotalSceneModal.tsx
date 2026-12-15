@@ -8,6 +8,8 @@ import { PivotalSceneData } from "../data/companionIllustrations";
 import { DaoImg } from "./DaoImg";
 import { usePref, withoutStatNumbers } from "../game/prefs";
 import { Lightbox } from "./world/Lightbox";
+import { maidenLook } from "./companions/maidenLook";
+import { MaidenScene } from "./companions/MaidenScene";
 
 interface PivotalSceneModalProps {
   scene: PivotalSceneData | null;
@@ -29,6 +31,10 @@ export const PivotalSceneModal: React.FC<PivotalSceneModalProps> = ({
   if (scene) lastRef.current = scene;
   const sc = scene ?? lastRef.current;
   if (!sc) return null;
+  // A realm maiden's own scene (her tale, her court, her bond scenes) is played in her colours, as her campaign is;
+  // a scene shared with another companion keeps the house look.
+  const look = sc.secondCompanionId || sc.kind === "joint" ? undefined : maidenLook(sc.companionId);
+  if (look) return scene ? <MaidenScene scene={scene} look={look} onClose={onClose} /> : null;
   return <PivotalSceneBody scene={sc} open={Boolean(scene)} onClose={onClose} showPortraits={showPortraits} setShowPortraits={setShowPortraits} />;
 };
 

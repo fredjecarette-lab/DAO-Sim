@@ -670,7 +670,10 @@ export const HuntStage: React.FC<HuntStageProps> = ({
   const sceneRef = useRef(scene);
   sceneRef.current = scene;
   const seqTimers = useRef<number[]>([]);
-  const lastSeqAt = useRef(-1e9);
+  // When the creature last stepped in to fight. A death shown just before the game counts it (the blow is foreseen)
+  // must not be shown twice; that is the only guard needed. It was "since the last walk began", which with a grove's
+  // eight-minute return swallowed the next kill: the alpha stood at 0 and the fight went on (owner, Dec 2026).
+  const fightSince = useRef(-1e9);
   const panMs = useRef(1200);
   const tile = useRef(0);
   const strip = useRef<HTMLDivElement>(null);
@@ -687,7 +690,6 @@ export const HuntStage: React.FC<HuntStageProps> = ({
   /** A creature falls (or is simply gone): walk on for `len` ms, then the next one steps in. */
   const runSequence = (len: number, died: boolean) => {
     clearSeq();
-    lastSeqAt.current = performance.now();
     const walkAt = died ? WALK_AT : 0;
     const L = Math.max(walkAt + ENTER_MS + 300, len);
     panMs.current = Math.max(500, L - 120 - walkAt);
@@ -722,10 +724,12 @@ export const HuntStage: React.FC<HuntStageProps> = ({
   // Follow the game clock: note where the fight is, foresee the killing blow, catch up on a walk.
   useEffect(() => {
     const now = performance.now();
-    const done = hasClock ? clamp(progressMs / fightMs, 0, 1) : clamp(fightDone, 0, 1);
+    // On the walk the next creature is still unhurt (a scene that steps in a moment early must not show it at 0).
+    const done = hasClock ? (propWalking ? 0 : clamp(progressMs / fightMs, 0, 1)) : clamp(fightDone, 0, 1);
     live.sync = { done, at: now, perMs: hasClock ? 1 / fightMs : 0 };
     const sc = sceneRef.current;
-    const recent = now - lastSeqAt.current < respawn + 300;
+    // The scene stepped in a moment before the game's walk ended: let the clock catch up.
+    const recent = now - fightSince.current < 2500;
     if (sc.phase === "fight") {
       const v = 1 - done;
       // Only a blow lowers the bar (impact); the clock just lifts it back if the scene fell out of step.
@@ -742,7 +746,6 @@ export const HuntStage: React.FC<HuntStageProps> = ({
         const id = window.setTimeout(() => {
           if (sceneRef.current.phase !== "fight") return;
           if (performance.now() - live.sync.at > 2200) return; // the game stopped ticking
-          if (performance.now() - lastSeqAt.current < respawn + 300) return;
           runSequence(respawn, true);
         }, Math.max(0, left));
         return () => window.clearTimeout(id);
@@ -758,10 +761,14 @@ export const HuntStage: React.FC<HuntStageProps> = ({
     lastKills.current = kills;
     if (kills == null || before == null || kills <= before) return;
     if (sceneRef.current.phase !== "fight") return;
-    if (performance.now() - lastSeqAt.current < respawn + 1500) return;
+    if (performance.now() - fightSince.current < 2500) return;
     runSequence(respawn, true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [kills]);
+
+  useLayoutEffect(() => {
+    if (scene.phase === "fight") fightSince.current = performance.now();
+  }, [scene]);
 
   // Health bar per phase: empties as it dies, refills as the next one steps in.
   useLayoutEffect(() => {

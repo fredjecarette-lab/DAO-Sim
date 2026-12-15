@@ -40,8 +40,23 @@ export const HERO_POSE_SCALE: Record<string, number> = {
   alchemy_yield: 0.78,
   foraging_rest: 0.74,
   hunting_rest: 0.72,
-  cooking_rest: 0.88,
   fishing_rest: 0.88,
+  // The standing ones fill the whole picture, so he stood a head taller than at his standing work (the kitchen's held-up
+  // dish most of all; owner, Dec 2026): drawn to the height of his stirring and channelling poses. Tempering's own
+  // stances are painted larger, so its rest and yield already match.
+  cooking_rest: 0.93,
+  cooking_yield: 0.93,
+  fishing_yield: 0.93,
+  foraging_yield: 0.93,
+  forging_rest: 0.93,
+  forging_yield: 0.93,
+  hunting_yield: 0.93,
+  logging_rest: 0.93,
+  logging_yield: 0.93,
+  mining_rest: 0.93,
+  mining_yield: 0.93,
+  scribing_rest: 0.93,
+  scribing_yield: 0.93,
 };
 /** Style for a pose picture: scaled down to match the work poses where painted bigger (still, never animated). */
 export const heroPoseStyle = (poseId: string): { transform: string; transformOrigin: string } | undefined => {

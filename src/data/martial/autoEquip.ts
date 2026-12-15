@@ -1,17 +1,17 @@
-// Auto-equip: the strongest gear you own, per slot, for you (in your fighting style) or for one
+// Auto-equip: the strongest gear you own, per slot, for you (in your fighting style: its own weapon first) or for one
 // companion. Never takes a piece someone else is wearing.
 
 import { canWear } from "../../game/martialEngine";
 import type { Companion, EquipPos, EquipSlot, GameState, GearInstance } from "../../types/game";
 import type { CombatStyle } from "../../types/martial";
 import { getEffectiveGearStats, isCompanionFavoredGear } from "../craftingData";
-import { MARTIAL_TUNING as T } from "./tuning";
 import { COMPANION_SLOTS, HERO_POSITIONS, posSlot } from "./slots";
 
 /** One number to compare two pieces for the same slot (Power plus hunting and cultivation extras). */
 export function gearScore(g: GearInstance, style?: CombatStyle): number {
   const s = getEffectiveGearStats(g);
-  const atkWeight = g.slot === "weapon" && g.style && style && g.style !== style ? T.offStyleWeapon : 1;
+  // A weapon of another stance lends no attack in a fight (martialEngine.huntProfile), so none here either.
+  const atkWeight = g.slot === "weapon" && g.style && style && g.style !== style ? 0 : 1;
   return (
     s.power +
     (s.attack ?? 0) * 6 * atkWeight +
@@ -44,9 +44,14 @@ export function bestHeroLoadout(state: GameState, style: CombatStyle): Partial<R
   for (const pos of HERO_POSITIONS) {
     const slot = posSlot(pos);
     // Only what your level lets you wear (the Martial overhaul's gear tiers).
-    const best = free
-      .filter((g) => g.slot === slot && !used.has(g.uid) && canWear(state, g))
-      .sort((a, b) => gearScore(b, style) - gearScore(a, style))[0];
+    let pool = free.filter((g) => g.slot === slot && !used.has(g.uid) && canWear(state, g));
+    // Your stance's own weapon when you have one (owner, Dec 2026: it took the strongest blade into a flying-sword
+    // fight); a weapon of no stance serves any. Another stance's only if there is nothing else.
+    if (slot === "weapon") {
+      const fits = pool.filter((g) => !g.style || g.style === style);
+      if (fits.length) pool = fits;
+    }
+    const best = pool.sort((a, b) => gearScore(b, style) - gearScore(a, style))[0];
     if (best) {
       out[pos] = best.uid;
       used.add(best.uid);

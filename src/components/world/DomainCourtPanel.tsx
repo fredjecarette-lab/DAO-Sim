@@ -32,6 +32,8 @@ import { personalize } from "../../game/playerName";
 import { quoteLine } from "../../hooks/useDomainActions";
 import { COURT_ORDER_GAIN, REALM_REGION } from "../../game/realmCourts";
 import { regionOrder } from "../../game/throneBonus";
+import { maidenLook } from "../companions/maidenLook";
+import { capClass, ThemeDivider, ThemeFrame } from "../companions/bookThemes";
 
 export interface DomainActions {
   handleHoldCourt: (realmId: string) => void;
@@ -50,7 +52,7 @@ const STAGE_GLYPH: Record<DomainStage, string> = { aligned: "盟", sworn: "誓",
 const Prose: React.FC<{ text: string }> = ({ text }) => (
   <div className="space-y-2">
     {text.split(/\n\n+/).map((para, i) => (
-      <p key={i} className="text-[13px] leading-relaxed text-ink-2">
+      <p key={i} className={cx("text-[13px] leading-relaxed text-ink-2", i === 0 && "story-prose")}>
         {sceneText(para, "text-ink-3")}
       </p>
     ))}
@@ -146,10 +148,17 @@ export const DomainCourtPanel: React.FC<{
     return { chips, ok: chips.every((c) => c.met) };
   };
 
+  // Her court wears her colours (her book's paper, ink and flourishes), as her campaign, talks and scenes do.
+  const look = maidenLook(her.id);
+  const herPaper = look ? cx("relative", look.paper, capClass(look.theme)) : undefined;
+  const frame = look && <ThemeFrame theme={look.theme} />;
+  const divider = look && <ThemeDivider theme={look.theme} small className="-mt-1 mb-2" />;
+
   return (
-    <div className="space-y-4">
+    <div className="court-of-her book-ink space-y-4" style={look?.style}>
       {/* Where things stand */}
-      <Panel>
+      <Panel className={herPaper}>
+        {frame}
         <ScrollHeader title={court.courtName} meta={throneOrder === null ? DOMAIN_STAGE_LABEL[stage] : `${DOMAIN_STAGE_LABEL[stage]} · Order ${throneOrder}`} />
         <p className="text-[12.5px] leading-relaxed text-ink-2">{court.courtDesc}</p>
         <ol className="mt-3 grid grid-cols-4 gap-1.5" aria-label="Your bond with this domain">
@@ -171,8 +180,10 @@ export const DomainCourtPanel: React.FC<{
 
       {/* Last scene */}
       {p.lastScene && (
-        <Panel animate>
+        <Panel animate className={herPaper}>
+          {frame}
           <ScrollHeader title={p.lastScene.title} />
+          {divider}
           <Prose text={p.lastScene.text} />
           <Button variant="quiet" size="sm" className="mt-2 text-ink-3" onClick={() => actions.handleDismissCourtScene(realmId)}>
             Close
@@ -182,8 +193,10 @@ export const DomainCourtPanel: React.FC<{
 
       {/* Petition before the court */}
       {petition && (
-        <Panel animate>
+        <Panel animate className={herPaper}>
+          {frame}
           <ScrollHeader title={petition.title} meta={throneOrder === null ? "Petition" : `Petition · Order +${COURT_ORDER_GAIN}`} />
+          {divider}
           <Prose text={petition.text} />
           <div className="mt-3 space-y-2">
             {petition.options.map((opt, i) =>

@@ -59,6 +59,12 @@ import { ArtView } from "./ArtView";
 import { nightPainting, resolveConversationMoodIllustration } from "../data/companionIllustrations";
 import { Button, InkIcon, Panel, ProgressBar, ScrollHeader, Seal, StatTile } from "./ui";
 import { Collapse, GiftTile, InfoRow, InkChoice } from "./companions/shared";
+import "./world/campaign.css";
+import { maidenLook, ThemeCorner } from "./companions/maidenLook";
+import { ThemeDivider, type PageTheme } from "./companions/bookThemes";
+
+/** Talks whose title card has played this session (a realm maiden's talk opens on one, once). */
+const TITLED_TALKS = new Set<string>();
 
 /** One chip of the next-step checklist: "Trust 18 of 24" until met, then "Trust 24" with a tick. */
 function gateNeedLabel(n: BondGateNeed): string {
@@ -197,6 +203,23 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
   const art = sceneCg ? { ...moodArt, portraitUrl: sceneCg, imageClassName: "object-cover object-top", imageFilter: undefined } : moodArt;
   const artKey = `${art.portraitUrl}_${art.mood}`;
   const firstArtKey = useRef(artKey);
+  // A realm maiden talks in her own colours (her book's paper, ink and flourishes), as her campaign and scenes do;
+  // a new talk of hers opens on a title card: her seal, the talk's name, her divider.
+  const look = maidenLook(companion.id);
+  const titleKey = `${companion.id}:${dynamicBeat.episodeId}:${gameState.day}`;
+  const freshTalk =
+    Boolean(look) && !dynamicBeat.episodeConcluded && dynamicBeat.beatNumber === 1 && dynamicBeat.options.length > 0 && Boolean(dynamicBeat.sceneTitle);
+  const [, setTitleTick] = useState(0);
+  const showTitle = freshTalk && ready && !TITLED_TALKS.has(titleKey);
+  const endTitle = () => {
+    TITLED_TALKS.add(titleKey);
+    setTitleTick((n) => n + 1);
+  };
+  useEffect(() => {
+    if (!showTitle) return;
+    const t = window.setTimeout(endTitle, 2400);
+    return () => window.clearTimeout(t);
+  }, [showTitle, titleKey]);
 
   const courtingProfile = getCompanionCourtingProfile(companion, gameState);
 
@@ -506,13 +529,37 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
       aria-labelledby="companion-chat-name"
     >
       <div
-        className="relative flex h-[100dvh] w-full max-w-2xl flex-col overflow-hidden"
-        style={{
-          backgroundColor: "var(--paper)",
-          backgroundImage:
-            "var(--paper-noise), radial-gradient(120% 70% at 50% 100%, #fbfaf6 0%, var(--paper) 55%, #e4d3ae 100%)",
-        }}
+        className={`relative flex h-[100dvh] w-full max-w-2xl flex-col overflow-hidden${look ? ` maiden-talk ${look.paper}` : ""}`}
+        style={
+          look
+            ? look.style
+            : {
+                backgroundColor: "var(--paper)",
+                backgroundImage:
+                  "var(--paper-noise), radial-gradient(120% 70% at 50% 100%, #fbfaf6 0%, var(--paper) 55%, #e4d3ae 100%)",
+              }
+        }
       >
+        {showTitle && (
+          <button
+            type="button"
+            onClick={endTitle}
+            aria-label="Go on"
+            className="cs-window cs-dark cs-veil absolute inset-0 z-40 flex flex-col items-center justify-center px-8 text-center"
+          >
+            <span className="relative grid place-items-center">
+              <span aria-hidden className="cq-ray cs-ray absolute h-56 w-56 rounded-full" />
+              <span className="cq-seal book-seal relative grid h-20 w-20 place-items-center rounded-[6px] font-heading text-[40px]">{look?.glyph ?? "緣"}</span>
+            </span>
+            <p className="cq-rise relative mt-6 text-[12px] font-bold uppercase tracking-[0.3em] text-[color:var(--book-ink)]" style={{ animationDelay: "0.7s" }}>
+              {companion.name}
+            </p>
+            <h2 className="cq-rise relative mt-2 font-heading text-[28px] leading-tight text-white" style={{ animationDelay: "0.9s" }}>
+              {dynamicBeat.sceneTitle}
+            </h2>
+            {look && <ThemeDivider theme={look.theme} className="cq-rise relative mt-4" />}
+          </button>
+        )}
         {/* ===== Character illustration: ink-washed scene that fades into the paper below ===== */}
         <div
           key={artKey}
@@ -567,9 +614,14 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
             <div className={`min-w-0 flex-1 drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)] ${toolsOpen ? "invisible" : ""}`}>
               <h2
                 id="companion-chat-name"
-                className="truncate font-heading text-[19px] font-extrabold leading-tight text-[#fcfbf8]"
+                className="flex items-center gap-1.5 truncate font-heading text-[19px] font-extrabold leading-tight text-[#fcfbf8]"
               >
-                {companion.name}
+                {look?.glyph && (
+                  <span aria-hidden className="book-seal grid h-6 w-6 shrink-0 place-items-center rounded-[3px] text-[13px] font-normal">
+                    {look.glyph}
+                  </span>
+                )}
+                <span className="truncate">{companion.name}</span>
               </h2>
               <span
                 className={`mt-0.5 inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-px text-[11.5px] font-semibold tabular-nums ${
@@ -844,12 +896,13 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                 type="button"
                 onClick={() => setSceneExpanded((v) => !v)}
                 aria-expanded={sceneExpanded}
-                className="anim-panel-enter block w-full rounded-lg border border-[color:var(--thread)] bg-paper-2/94 px-3.5 py-2.5 text-left shadow-[0_3px_12px_rgba(40,25,10,0.22)]"
+                className="talk-her anim-panel-enter relative block w-full rounded-lg border border-[color:var(--thread)] bg-paper-2/94 px-3.5 py-2.5 text-left shadow-[0_3px_12px_rgba(40,25,10,0.22)]"
               >
+                {look && <ThemeCorner theme={look.theme} className="absolute -left-px -top-px h-7 w-7 opacity-60" />}
                 <span className="flex items-start gap-2">
                   <Seal glyph="景" size={20} className="mt-px" />
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[11px] font-bold uppercase leading-snug tracking-[0.08em] text-vermilion">
+                    <span className="talk-her-name block text-[11px] font-bold uppercase leading-snug tracking-[0.08em] text-vermilion">
                       {dynamicBeat.sceneTitle}
                     </span>
                     <span className="block text-[11px] text-ink-3">{art.moodReason}</span>
@@ -880,6 +933,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                   thought={showThoughts ? companion.lastThought || courtingProfile.dispositionStage : undefined}
                   // Her last real thought is an inner thought; the fallback is a mood label (Session 7).
                   thoughtLabel={companion.lastThought ? "Inner thought" : "Mood"}
+                  theme={look?.theme}
                   italic
                   isLastCompanionBubble={!isSendingChat}
                   isResponseOpen={isResponseOpen}
@@ -910,6 +964,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                           stats={showChoiceEffects ? msg.statSummary : withoutStatNumbers(msg.statSummary)}
                           isProactive={msg.isProactive}
                           origin={chatOrigin(companion.id, msg)}
+                          theme={look?.theme}
                           quiet
                         />
                       ))}
@@ -929,6 +984,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                       stats={showChoiceEffects ? msg.statSummary : withoutStatNumbers(msg.statSummary)}
                       isProactive={msg.isProactive}
                       origin={chatOrigin(companion.id, msg)}
+                      theme={look?.theme}
                       isLastCompanionBubble={isLastCompanion}
                       isResponseOpen={isResponseOpen}
                       choiceCount={choiceCount}
@@ -959,6 +1015,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                   speaker={`${companion.name} · ${dynamicBeat.sceneTitle}`}
                   tone="companion"
                   text={dynamicBeat.sceneNarrative}
+                  theme={look?.theme}
                   isLastCompanionBubble
                   isResponseOpen={isResponseOpen}
                   choiceCount={choiceCount}
@@ -987,12 +1044,15 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
         {/* ===== Bottom drawer (chat tab): heart event, gift pouch, reply choices / AI input ===== */}
         {activeChatTab === "chat" && (readyMilestones.length > 0 || isGiftDrawerOpen || isResponseOpen) && (
           <div
-            className="anim-sheet-up relative z-10 rounded-t-2xl border-t border-[color:var(--thread)] bg-paper-2 px-3 pt-2.5 shadow-[0_-10px_28px_rgba(40,25,10,0.22)]"
+            className={`anim-sheet-up relative z-10 rounded-t-2xl border-t border-[color:var(--thread)] bg-paper-2 px-3 pt-2.5 shadow-[0_-10px_28px_rgba(40,25,10,0.22)]${
+              look ? ` talk-drawer ${look.paper}` : ""
+            }`}
             style={{
               paddingBottom: "calc(var(--safe-bottom-ui) + 14px)",
               backgroundImage: "var(--paper-noise)",
             }}
           >
+            {look && <ThemeDivider theme={look.theme} small className="-mt-1 mb-1" />}
             {/* Ready milestone / heart event */}
             {readyMilestones.length > 0 && (
               <div className="mb-2 space-y-1.5">
@@ -1300,6 +1360,8 @@ interface BubbleProps {
   onToggleResponse?: () => void;
   /** Re-reading an archived day: no entrance animation. */
   quiet?: boolean;
+  /** A realm maiden's design: her notes take her ink and a corner of her flourish. */
+  theme?: PageTheme;
 }
 
 /** One chat message as a paper note (companion), jade-ink note (you) or crimson note (fade to black). */
@@ -1328,6 +1390,7 @@ const Bubble: React.FC<BubbleProps> = ({
   floatingBatch,
   onToggleResponse,
   quiet = false,
+  theme,
 }) => {
   const isUser = tone === "user";
   const clickable = Boolean(isLastCompanionBubble && onToggleResponse);
@@ -1369,13 +1432,14 @@ const Bubble: React.FC<BubbleProps> = ({
             ? "rounded-tl-sm border-vermilion/30 bg-[#f8e4e0]/96 text-[#611521]"
             : isUser
             ? "rounded-tr-sm border-jade/30 bg-[#e6f0e6]/96 text-[#123d2d]"
-            : "rounded-tl-sm border-[color:var(--thread)] bg-paper-4/96 text-ink"
+            : "talk-her rounded-tl-sm border-[color:var(--thread)] bg-paper-4/96 text-ink"
         } ${clickable ? "pressable cursor-pointer ring-2 ring-gold/80 hover:shadow-[0_6px_18px_rgba(40,25,10,0.28)]" : ""}`}
       >
+        {theme && tone === "companion" && <ThemeCorner theme={theme} className="absolute -left-px -top-px h-7 w-7 opacity-60" />}
         <div className="mb-0.5 flex items-center justify-between gap-2">
           <span
             className={`truncate font-heading text-[12.5px] font-bold ${
-              isUser ? "text-jade" : tone === "fade" ? "text-vermilion" : "text-gold"
+              isUser ? "text-jade" : tone === "fade" ? "text-vermilion" : "talk-her-name text-gold"
             }`}
           >
             {isUser ? (
@@ -1406,7 +1470,7 @@ const Bubble: React.FC<BubbleProps> = ({
 
         {/* Tap the last companion note to open / close the reply drawer */}
         {clickable && (
-          <div className="mt-2.5 flex min-h-[40px] items-center justify-between gap-2 rounded-md bg-ink px-3 py-1.5 text-[12.5px] font-semibold text-paper-2">
+          <div className="talk-answer mt-2.5 flex min-h-[40px] items-center justify-between gap-2 rounded-md bg-ink px-3 py-1.5 text-[12.5px] font-semibold text-paper-2">
             <span className="flex min-w-0 items-center gap-1.5">
               <MessageSquare className="h-3.5 w-3.5 shrink-0 text-gold-2" />
               <span className="truncate">

@@ -3,15 +3,13 @@ import { createPortal } from "react-dom";
 import "./campaign.css";
 import type { CampaignChoiceOutcome, CampaignSkirmish, CampaignState, GameState, RealmTarget } from "../../types/game";
 import { artFor } from "../../data/artRegistry";
-import { COMPANION_BOOK_EXTRAS } from "../../data/companionBooks";
 import { PILLS } from "../../data/gameData";
 import { SCROLL_RECIPES } from "../../data/craftingData";
 import { campaignFinale, getCampaignStages } from "../../data/worldData";
 import { throneCampaignBonus } from "../../game/throneBonus";
-import { bookThemeFor, capClass, pageArt, themeStyle, ThemeDivider, ThemeFrame } from "../companions/bookThemes";
-import { DaoImg } from "../DaoImg";
+import { capClass, ThemeDivider, ThemeFrame } from "../companions/bookThemes";
+import { maidenLook, Medallion } from "../companions/maidenLook";
 import { Button, InkIcon, Seal, Stagger, cx } from "../ui";
-import { smallArt } from "../../utils/smallArt";
 
 /**
  * A campaign once you embark: a scene of its own over the whole screen (it covers the top bar, like every story scene),
@@ -48,9 +46,8 @@ interface Props {
 
 export const CampaignScene: React.FC<Props> = ({ game, campaign, target, playerPower, duelPanel, onResolveChoice, onLaunchBossDuel, onAbandonCampaign, onClose }) => {
   const ruler = game.companions.find((c) => c.id === target.linkedCompanionId);
-  const design = COMPANION_BOOK_EXTRAS[target.linkedCompanionId]?.design;
-  const theme = bookThemeFor(target.linkedCompanionId);
-  const painted = theme ? pageArt(target.linkedCompanionId) : { className: "", style: {} };
+  const look = maidenLook(target.linkedCompanionId);
+  const theme = look?.theme;
   const foe = artFor("invaders", target.id, "mid");
   const [stage1, stage2] = getCampaignStages(target);
   const finale = campaignFinale(target.id);
@@ -81,13 +78,8 @@ export const CampaignScene: React.FC<Props> = ({ game, campaign, target, playerP
     return () => window.clearTimeout(t);
   }, [view, stage]);
 
-  const style = {
-    "--book-ink-light": design?.accent ?? "var(--vermilion)",
-    "--book-ink-dark": design?.accentDark ?? "var(--vermilion-2)",
-    ...(theme ? themeStyle(theme) : {}),
-    ...painted.style,
-  } as React.CSSProperties;
-  const card = `cs-card book-paper book-ink${theme ? ` book-themed${painted.className}` : ""}`;
+  const style = look?.style;
+  const card = `cs-card ${look?.paper ?? "book-paper book-ink"}`;
 
   const canPick = (ch: CampaignChoiceOutcome): { ok: boolean; reason?: string } => {
     if (ch.reqPill && (game.pills?.[ch.reqPill] ?? 0) <= 0) return { ok: false, reason: `Needs 1 ${PILLS.find((p) => p.key === ch.reqPill)?.name ?? ch.reqPill}` };
@@ -132,7 +124,7 @@ export const CampaignScene: React.FC<Props> = ({ game, campaign, target, playerP
             <div className="flex-1" />
             <section className={cx(card, "relative mx-3 mb-3 px-5 pb-5 pt-14 text-center")}>
               {theme && <ThemeFrame theme={theme} />}
-              <Medallion url={ruler?.portraitUrl} glyph={design?.glyph} alt={target.rulerName} />
+              <Medallion url={ruler?.portraitUrl} glyph={look?.glyph} alt={target.rulerName} />
               <div className="relative">
                 <p className="cq-rise text-[11px] font-bold uppercase tracking-[0.28em] text-[color:var(--book-ink)]" style={{ animationDelay: "0.3s" }}>
                   {target.realmTier}
@@ -278,23 +270,6 @@ export const CampaignScene: React.FC<Props> = ({ game, campaign, target, playerP
 };
 
 /** Her portrait, ringed in her ink, half over the card's top edge, with her seal. */
-const Medallion: React.FC<{ url?: string; glyph?: string; alt: string }> = ({ url, glyph, alt }) => (
-  <div className="absolute left-1/2 top-0 z-[1] h-24 w-24 -translate-x-1/2 -translate-y-1/2">
-    <div className="cq-seal relative h-24 w-24">
-      {url ? (
-        <DaoImg src={smallArt(url) ?? url} alt={alt} className="cs-medallion h-24 w-24 rounded-full object-cover object-top" />
-      ) : (
-        <span className="cs-medallion block h-24 w-24 rounded-full bg-paper-4" />
-      )}
-      {glyph && (
-        <span aria-hidden className="book-seal absolute -bottom-1 -right-2 grid h-9 w-9 place-items-center rounded-[4px] font-heading text-[18px]">
-          {glyph}
-        </span>
-      )}
-    </div>
-  </div>
-);
-
 const Withdraw: React.FC<{ onAbandon: () => void }> = ({ onAbandon }) => (
   <div className="mt-1 text-center">
     <Button variant="quiet" size="sm" onClick={onAbandon} className="text-ink-3">

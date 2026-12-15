@@ -1,0 +1,214 @@
+import React, { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import "../world/campaign.css";
+import type { PivotalSceneData } from "../../data/companionIllustrations";
+import { sceneText } from "../ui/SceneText";
+import { Button, InkIcon, ItemIcon, cx } from "../ui";
+import { DaoImg } from "../DaoImg";
+import { Lightbox } from "../world/Lightbox";
+import { emitGearCelebration } from "../skills/craftLoot";
+import { usePref, withoutStatNumbers } from "../../game/prefs";
+import { capClass, ThemeDivider, ThemeFrame } from "./bookThemes";
+import { type MaidenLook, Medallion } from "./maidenLook";
+
+/**
+ * A realm maiden's own moments (her tale, her court, her bond scenes, her pact and wedding) in her campaign's manner:
+ * windows over her painting, never one long page. Each opens on a title card (her seal, the moment's name, her
+ * divider) that stands a moment or goes at a tap; then the moment on her paper with her flourishes, her portrait set
+ * over its edge. A landscape painting is shown whole in a thin frame of her ink above it; a tall one is the backdrop.
+ */
+
+const TITLE_MS = 2400;
+
+export const MaidenWindow: React.FC<{
+  look: MaidenLook;
+  /** Changes for each new moment: a new key opens on its title card again. */
+  momentKey: string;
+  art?: string;
+  /** "wide": a 16:9 painting shown whole above the words; "tall": a portrait painting behind everything. */
+  plate: "wide" | "tall";
+  artFilter?: string;
+  title: string;
+  eyebrow?: string;
+  portrait?: string;
+  portraitAlt: string;
+  onClose: () => void;
+  footer: React.ReactNode;
+  children: React.ReactNode;
+}> = ({ look, momentKey, art, plate, artFilter, title, eyebrow, portrait, portraitAlt, onClose, footer, children }) => {
+  const [titled, setTitled] = useState<string | null>(null);
+  const [enlarged, setEnlarged] = useState(false);
+  const showTitle = titled !== momentKey;
+  const { theme } = look;
+
+  useEffect(() => {
+    if (!showTitle) return;
+    const t = window.setTimeout(() => setTitled(momentKey), TITLE_MS);
+    return () => window.clearTimeout(t);
+  }, [showTitle, momentKey]);
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && !enlarged && closeRef.current();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [enlarged]);
+
+  return createPortal(
+    <div role="dialog" aria-modal="true" aria-label={title} className="campaign-scene book-ink fixed inset-0 z-[60] overflow-clip bg-[#0d0b09]" style={look.style}>
+      {art && (
+        <img
+          key={art}
+          src={art}
+          alt=""
+          decoding="async"
+          className={cx("cs-paint absolute inset-0 h-full w-full object-cover", plate === "tall" && "object-top")}
+          style={{ filter: artFilter }}
+        />
+      )}
+      <div aria-hidden className={cx("cs-shade absolute inset-0", showTitle && "cs-shade-deep")} />
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label="Close"
+        className="pressable absolute right-3 top-[calc(env(safe-area-inset-top)+10px)] z-[3] grid h-11 w-11 place-items-center rounded-full bg-black/45 text-white backdrop-blur-[2px]"
+      >
+        <InkIcon name="close" size={18} />
+      </button>
+
+      <div
+        key={showTitle ? `title-${momentKey}` : `read-${momentKey}`}
+        className="cs-window absolute inset-0 flex flex-col"
+        style={{ paddingTop: "env(safe-area-inset-top)", paddingBottom: "var(--safe-bottom)" }}
+      >
+        {showTitle ? (
+          <button type="button" onClick={() => setTitled(momentKey)} className="cs-dark relative flex flex-1 flex-col items-center justify-center px-8 text-center" aria-label="Go on">
+            <span className="relative grid place-items-center">
+              <span aria-hidden className="cq-ray cs-ray absolute h-64 w-64 rounded-full" />
+              <span className="cq-seal book-seal relative grid h-24 w-24 place-items-center rounded-[6px] font-heading text-[48px]">{look.glyph ?? "緣"}</span>
+            </span>
+            {eyebrow && (
+              <p className="cq-rise mt-7 text-[12px] font-bold uppercase tracking-[0.3em] text-[color:var(--book-ink)]" style={{ animationDelay: "0.8s" }}>
+                {eyebrow}
+              </p>
+            )}
+            <h2 className={cx("cq-rise font-heading text-[30px] leading-tight text-white", eyebrow ? "mt-2" : "mt-7")} style={{ animationDelay: "1s" }}>
+              {title}
+            </h2>
+            <ThemeDivider theme={theme} className="cq-rise mt-4" />
+          </button>
+        ) : (
+          <>
+            {art && plate === "wide" ? (
+              // The painting whole, in a thin frame of her ink (tap to see it full screen).
+              <button type="button" onClick={() => setEnlarged(true)} aria-label="Enlarge the painting" className="book-painting-frame cs-dark mx-3 mt-16 shrink-0 cursor-zoom-in">
+                <DaoImg src={art} alt={title} className="aspect-video w-full object-cover" style={{ filter: artFilter }} />
+              </button>
+            ) : art ? (
+              <button type="button" onClick={() => setEnlarged(true)} aria-label="Enlarge the painting" className="min-h-[40%] flex-1 cursor-zoom-in" />
+            ) : null}
+            <div className={cx("flex-1", plate === "wide" ? "min-h-[60px]" : "min-h-[56px]")} />
+            <section
+              className={cx("cs-card relative mx-3 mb-3 flex min-h-0 flex-col", look.paper, capClass(theme))}
+              style={{ maxHeight: plate === "wide" && art ? "calc(100% - 56.25vw - 140px)" : "58%", minHeight: plate === "wide" ? "40%" : undefined }}
+            >
+              <ThemeFrame theme={theme} />
+              <Medallion url={portrait} glyph={look.glyph} alt={portraitAlt} size={76} />
+              <div className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-2 pt-11">
+                {eyebrow && <p className="text-center text-[11px] font-bold uppercase tracking-[0.24em] text-[color:var(--book-ink)]">{eyebrow}</p>}
+                <h2 className="mt-1 text-center font-heading text-[22px] leading-tight text-ink">{title}</h2>
+                <ThemeDivider theme={theme} small className="mt-2" />
+                <div className="mt-3">{children}</div>
+              </div>
+              <div className="relative shrink-0 px-5 pb-4 pt-2">{footer}</div>
+            </section>
+          </>
+        )}
+      </div>
+      <Lightbox plates={enlarged && art ? [{ title, subtitle: eyebrow ?? "", imageUrl: art }] : null} index={0} onIndex={() => {}} onClose={() => setEnlarged(false)} />
+    </div>,
+    document.body
+  );
+};
+
+/** Her prose: the first letter set in her book's way, *actions* in italics, paragraphs apart. */
+export const MaidenProse: React.FC<{ text: string }> = ({ text }) => (
+  <div className="space-y-3">
+    {text.split(/\n\n+/).map((para, i) => (
+      <p key={i} className={cx("whitespace-pre-line text-[14.5px] leading-[1.7] text-ink", i === 0 && "story-prose")}>
+        {sceneText(para, "text-ink-3")}
+      </p>
+    ))}
+  </div>
+);
+
+/** A pivotal scene of hers (PivotalSceneModal hands a maiden's here). */
+export const MaidenScene: React.FC<{ scene: PivotalSceneData; look: MaidenLook; onClose: () => void }> = ({ scene, look, onClose }) => {
+  const showChoiceEffects = usePref("showChoiceEffects");
+  const statLine = showChoiceEffects ? scene.statLine : withoutStatNumbers(scene.statLine);
+  // A keepsake the scene leaves gets its grade's moment once the scene has opened.
+  useEffect(() => {
+    const k = scene.keepsake;
+    if (!scene.celebrate || !k) return;
+    const t = window.setTimeout(() => emitGearCelebration(k), 700);
+    return () => window.clearTimeout(t);
+  }, [scene.id]);
+  const eyebrow = scene.sealText && !scene.subtitle?.includes(scene.sealText) ? `${scene.sealText} · ${scene.subtitle}` : scene.subtitle;
+  return (
+    <MaidenWindow
+      look={look}
+      momentKey={scene.id}
+      art={scene.backdropUrl}
+      plate="wide"
+      artFilter={scene.isFadeToBlack ? "sepia(0.12) brightness(0.9) contrast(1.06)" : undefined}
+      title={scene.title}
+      eyebrow={eyebrow}
+      portrait={scene.companionPortrait}
+      portraitAlt={scene.companionName ?? ""}
+      onClose={onClose}
+      footer={
+        <>
+          {statLine && <p className="mb-2 text-center text-[12px] font-semibold tabular-nums text-jade">{statLine}</p>}
+          {scene.action ? (
+            <div className="grid grid-cols-2 gap-2">
+              <Button variant="ghost" onClick={onClose}>
+                Continue
+              </Button>
+              <Button
+                variant="gold"
+                onClick={() => {
+                  const run = scene.action!.run;
+                  onClose();
+                  run();
+                }}
+              >
+                {scene.action.label}
+              </Button>
+            </div>
+          ) : (
+            <Button variant="primary" block onClick={onClose}>
+              Continue
+            </Button>
+          )}
+        </>
+      }
+    >
+      <MaidenProse text={scene.narrative} />
+      {scene.innerThought && (
+        <blockquote className="book-voice mt-3 border-l-[3px] border-[color:var(--book-ink)] pl-3 font-heading text-[13.5px] italic leading-relaxed">
+          &ldquo;{scene.innerThought}&rdquo;
+        </blockquote>
+      )}
+      {scene.keepsake && (
+        <div className="cs-choice mt-4 flex items-center gap-3 rounded-lg p-3">
+          <ItemIcon kind="gear" itemKey={scene.keepsake.slot} artKey={scene.keepsake.recipeId} rarity={scene.keepsake.rarity} size={52} />
+          <div className="min-w-0 flex-1">
+            <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[color:var(--book-ink)]">Keepsake</p>
+            <p className="font-heading text-[15px] leading-snug text-ink">{scene.keepsake.name}</p>
+            <p className="mt-0.5 text-[12px] font-semibold text-jade">{scene.keepsake.note}</p>
+          </div>
+        </div>
+      )}
+    </MaidenWindow>
+  );
+};

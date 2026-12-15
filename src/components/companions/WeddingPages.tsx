@@ -8,6 +8,8 @@ import { Button, Seal } from "../ui";
 import { sceneText } from "../ui/SceneText";
 import { DaoImg } from "../DaoImg";
 import { weddingArt, type WeddingStage } from "./weddingArt";
+import { maidenLook } from "./maidenLook";
+import { MaidenProse, MaidenWindow } from "./MaidenScene";
 
 export interface WeddingPage {
   title: string;
@@ -96,6 +98,31 @@ export const WeddingPages: React.FC<{ c: Companion; pages: WeddingPage[]; onClos
   const page = pages[Math.min(i, pages.length - 1)];
   if (!page) return null;
   const last = i >= pages.length - 1;
+  const next = (
+    <Button variant="gold" fx={last ? "shimmer" : undefined} block onClick={() => (last ? onClose() : setI(i + 1))}>
+      {last ? doneLabel : pages[i + 1].title}
+    </Button>
+  );
+  // A realm sovereign's pact and wedding play in her colours, a window to each page, like her campaign.
+  const look = maidenLook(c.id);
+  if (look)
+    return (
+      <MaidenWindow
+        look={look}
+        momentKey={`${c.id}_${i}_${page.title}`}
+        art={page.art ?? weddingArt(c.id, page.stage, c.portraitUrl) ?? c.portraitUrl}
+        plate="tall"
+        title={page.title}
+        eyebrow={c.name}
+        portrait={c.portraitUrl}
+        portraitAlt={c.name}
+        onClose={onClose}
+        footer={next}
+      >
+        <MaidenProse text={page.text} />
+        {page.extra}
+      </MaidenWindow>
+    );
   return (
     <WeddingFrame
       c={c}

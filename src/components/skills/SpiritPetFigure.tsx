@@ -33,6 +33,10 @@ export function ownedPet(game: GameState, skill: IdleSkillId): { id: string; nam
   return src ? { id: pet.id, name: pet.name, src } : undefined;
 }
 
+/** Where the pet sits in a work scene: the bottom-right corner, apart from you, as on the meditation card (owner,
+ *  Dec 2026: nicer than a clump of you and an animal). */
+export const PET_CORNER: React.CSSProperties = { right: 10, bottom: 6 };
+
 export const SpiritPetFigure: React.FC<{
   game: GameState;
   skill: IdleSkillId;

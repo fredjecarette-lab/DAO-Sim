@@ -12,10 +12,11 @@ import { FORGE_RECIPES, SCROLL_RECIPES } from "../data/craftingData";
 import { DISHES } from "../data/skills/recipes";
 import type { TimedJob } from "../data/timedActions";
 import type { GameState } from "../types/game";
+import { SPIRIT_PETS } from "../data/skills/milestones";
 
 const hero = "/src/assets/images/hero_jade_blade_1794906357124.webp"; // served as a file by server.ts
 const TARGET: Record<string, string> = { cooking: DISHES[0].id, alchemy: PILLS[0].key, forge: FORGE_RECIPES[0].id, scribe: SCROLL_RECIPES[0].key };
-const game = { buildings: { alchemy_hall: 5, artifact_forge: 5, talisman_pavilion: 5, spirit_kitchen: 5, martial_arena: 5 } } as unknown as GameState;
+const game = { buildings: { alchemy_hall: 5, artifact_forge: 5, talisman_pavilion: 5, spirit_kitchen: 5, martial_arena: 5 }, lifeSkills: { pets: SPIRIT_PETS.map((x) => x.id) } } as unknown as GameState;
 
 const Stage: React.FC<{ station: TimedJob["station"]; ms: number; target?: string }> = ({ station, ms, target }) => {
   const make = (): TimedJob => {

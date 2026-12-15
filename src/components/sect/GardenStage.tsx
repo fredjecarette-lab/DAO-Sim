@@ -16,7 +16,7 @@ import { windowOpen } from "../../utils/windowNav";
 import { Seal, cx } from "../ui";
 import { boxIn, dropItems, play, puffs, spawn, removeOnEnd } from "../skills/sceneFx";
 import { BedArt, CropPlant } from "./gardenArt";
-import { SpiritPetFigure } from "../skills/SpiritPetFigure";
+import { PET_CORNER, SpiritPetFigure } from "../skills/SpiritPetFigure";
 import "../world/huntStage.css";
 import "../skills/gatherStage.css";
 import "../skills/craftStage.css";
@@ -259,16 +259,12 @@ export const GardenStage: React.FC<GardenStageProps> = ({ plots, herbs, terraceL
             </div>
           </div>
         )}
-        {/* Your spirit pet, hopping along a step behind you */}
-        {game && (
-          <div className="gd-walker pointer-events-none absolute inset-x-0 z-[2]" style={track(18, "0.35s")}>
-            <SpiritPetFigure game={game} skill="farming" size={36} style={{ left: -heroOff - 22, bottom: 0 }} />
-          </div>
-        )}
         {/* The front terrace */}
         <div className="absolute inset-x-[2%] z-[3] flex items-end justify-around" style={{ bottom: 4 }}>
           {FRONT.map((i) => bedAt(i, false))}
         </div>
+        {/* Your spirit pet keeps watch from the corner, as in every work scene */}
+        {game && <SpiritPetFigure game={game} skill="farming" className="z-[4]" style={PET_CORNER} size={40} />}
         <div ref={fx} className="pointer-events-none absolute inset-0 z-[4]" />
       </div>
     </div>

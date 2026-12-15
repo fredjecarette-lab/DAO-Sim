@@ -30,7 +30,7 @@ import { GOLD } from "./gatherArt";
 import { Grain } from "./grain";
 import { artFor } from "../../data/artRegistry";
 import { heroExtraPoses, mateWorkPoses } from "../../data/workPoses";
-import { SpiritPetFigure } from "./SpiritPetFigure";
+import { PET_CORNER, SpiritPetFigure } from "./SpiritPetFigure";
 
 /** Gemini's cut-out poses at each station (figures/gather/<id>): the wind-up and the action, swapped on every
  *  beat as in the gathering scene. Until they are painted, your portrait stands in its vignette. */
@@ -935,12 +935,13 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
           </div>
         )}
 
-        {/* Your spirit pet of this craft, at your feet (in front of the workmate) */}
+        {/* Your spirit pet of this craft keeps watch from the corner (as on the meditation card) */}
         <SpiritPetFigure
           game={game}
           skill={STATION_SKILL[station]}
           className="z-[2]"
-          style={station === "tempering" ? { left: "calc(50% - 128px)", bottom: 8 } : { left: `calc(${HERO_LEFT[station]} - 38px)`, bottom: 3 }}
+          style={PET_CORNER}
+          size={44}
         />
 
         <div ref={fx} className="gs-fx pointer-events-none absolute inset-0 z-[3]" />

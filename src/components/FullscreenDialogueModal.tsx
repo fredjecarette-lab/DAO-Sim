@@ -5,6 +5,7 @@ import { artFor } from "../data/artRegistry";
 import { sceneText } from "./ui/SceneText";
 import { hasMetCompanion } from "../data/companions/costars";
 import { knownTastes } from "../game/giftKnowledge";
+import { chatOrigin } from "../game/livingTogether";
 import { bondGate, knownLovedGifts, type BondGateNeed } from "../data/guidedDialogue";
 import { createPortal } from "react-dom";
 import {
@@ -908,6 +909,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                           thought={showThoughts && msg.role === "companion" ? msg.innerThought : undefined}
                           stats={showChoiceEffects ? msg.statSummary : withoutStatNumbers(msg.statSummary)}
                           isProactive={msg.isProactive}
+                          origin={chatOrigin(companion.id, msg)}
                           quiet
                         />
                       ))}
@@ -926,6 +928,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                       thought={showThoughts && msg.role === "companion" ? msg.innerThought : undefined}
                       stats={showChoiceEffects ? msg.statSummary : withoutStatNumbers(msg.statSummary)}
                       isProactive={msg.isProactive}
+                      origin={chatOrigin(companion.id, msg)}
                       isLastCompanionBubble={isLastCompanion}
                       isResponseOpen={isResponseOpen}
                       choiceCount={choiceCount}
@@ -1284,6 +1287,8 @@ interface BubbleProps {
   stats?: string;
   italic?: boolean;
   isProactive?: boolean;
+  /** Where the line came from, when not the talk itself ("Herb walk"). */
+  origin?: string;
   isLastCompanionBubble?: boolean;
   isResponseOpen?: boolean;
   choiceCount?: number;
@@ -1315,6 +1320,7 @@ const Bubble: React.FC<BubbleProps> = ({
   stats,
   italic,
   isProactive,
+  origin,
   isLastCompanionBubble,
   isResponseOpen,
   choiceCount = 4,
@@ -1381,6 +1387,7 @@ const Bubble: React.FC<BubbleProps> = ({
               speaker
             )}
             {isProactive ? <span className="font-body font-semibold text-ink-3"> · sought you out</span> : null}
+            {origin ? <span className="font-body font-semibold text-ink-3"> · {origin}</span> : null}
           </span>
 
         </div>

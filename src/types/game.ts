@@ -353,6 +353,8 @@ export interface ChatMessage {
   statSummary?: string;
   isFadeToBlack?: boolean;
   isProactive?: boolean;
+  /** Where a line outside the talk itself came from, shown beside the name ("Herb walk"). */
+  origin?: string;
 }
 
 export type GatheringOccasion = "banquet" | "hotspring" | "council" | "tryst";

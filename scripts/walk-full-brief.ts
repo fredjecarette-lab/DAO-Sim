@@ -281,5 +281,13 @@ File names exactly as above.
 ## Thank you
 If the player feels they have truly travelled, and truly grown close to the one beside them, it's right.
 `;
-fs.writeFileSync(OUT, md);
+// Leave out the parts that are done: their sections and their rows in the overview table.
+const brief = md
+  .split("\n---\n")
+  .filter((part) => !/^\s*## \d\. .*\(0\)\s*$/m.test(part))
+  .join("\n---\n")
+  .split("\n")
+  .filter((line) => !/^\| \d \| .* \| 0 \| .* \|$/.test(line))
+  .join("\n");
+fs.writeFileSync(OUT, brief);
 console.log(`Wrote ${path.relative(ROOT, OUT)}: ${total} pictures (${Object.entries(n).map(([k, v]) => `${v} ${k}`).join(", ")}).`);

@@ -29,6 +29,7 @@ import { canWear, grantCombatXp, setCombatStance, huntProfile, fightPreview, idl
 import { dishHeal, duelFoe, typicalHp } from "../src/game/combatMath";
 import { DUEL_AUTO, autoDuelPicks, campaignSupplyCounts, duelBelt, duelDish, duelSupplyOf, spendDuelSupply, type DuelMoment } from "../src/game/duelSupplies";
 import { MARTIAL_TUNING } from "../src/data/martial/tuning";
+import { bestHeroLoadout } from "../src/data/martial/autoEquip";
 import { buyGroundWrit, companionWeaponAttack, gearFightStats, getMartial, groundWritCost, zoneUnlocked } from "../src/game/martialEngine";
 import { HUNT_PERKS, huntPerks } from "../src/data/martial/huntCompanions";
 import assert from "node:assert/strict";
@@ -4659,4 +4660,26 @@ test("walk III: a journey bounty counts arrivals from when it was posted", () =>
   const slot = { id: b.id, baseline: 2, since: 0 };
   assert.equal(bountyProgress(s, slot).ready, false);
   assert.equal(bountyProgress({ ...s, walkFinds: { journeys: { bamboo_hollows: 3 } } }, slot).ready, true);
+});
+
+test("auto-equip takes your stance's own weapon over a stronger one of another stance", () => {
+  const best = bestHeroLoadout;
+  const base = fresh();
+  const blade = FORGE_RECIPES.filter((r) => r.slot === "weapon" && r.style === "blade" && (r.tier ?? 1) <= 2).sort((a, b) => (b.tier ?? 1) - (a.tier ?? 1))[0];
+  const fly = FORGE_RECIPES.find((r) => r.slot === "weapon" && r.style === "flyingsword" && (r.tier ?? 1) === 1)!;
+  assert.ok(blade && fly, "a blade and a flying sword to try");
+  const strongBlade = createGearInstance(blade, "Immortal");
+  const plainFly = createGearInstance(fly, "Common");
+  const s = (style: "blade" | "flyingsword" | "spellcraft") =>
+    ({
+      ...base,
+      skillXp: { ...base.skillXp, blade: 200_000, flyingsword: 200_000, spellcraft: 200_000, ironbody: 200_000 },
+      inventoryGear: [strongBlade, plainFly],
+      protagonistGear: {},
+      martial: { ...getMartial(base), style },
+    }) as typeof base;
+  assert.equal(best(s("flyingsword"), "flyingsword").weapon, plainFly.uid, "flying swords: its own weapon");
+  assert.equal(best(s("blade"), "blade").weapon, strongBlade.uid, "blade: the blade");
+  // No weapon of your stance: the best you have rather than none.
+  assert.ok(best(s("spellcraft"), "spellcraft").weapon, "spellcraft: still a weapon");
 });

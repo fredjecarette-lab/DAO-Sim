@@ -50,7 +50,7 @@ const FLOW_STEPS = [
   {
     step: "Scroll V",
     title: "Explore Cities & Conquer Ten Realms",
-    desc: "World › Hunt: fourteen hunting grounds with ten creatures each. Hunting runs in your activity slot (instead of gathering), even offline, eating cooked food; it trains Blade Arts, Flying Sword or Spellcraft and Iron Body, fills the Bestiary, and drops materials and gear. Each ground has an elite and a guardian, hunted like the rest; its first fall opens the next ground. Gear comes in 12 slots and in a set per ground (bonuses at 2/4/6 pieces); Auto-equip picks your best, also per companion. Win the 10 Outer Realms through Campaigns, then hold court with their rulers. World › Expeditions sends a squad into secret realms for rare materials, blueprints, legendary pieces and spirit pets.",
+    desc: "World › Hunt: fourteen hunting grounds with ten creatures each. Hunting runs in your activity slot (instead of gathering), even offline, eating cooked food; it trains Blade Arts, Flying Sword or Spellcraft and Iron Body, fills the Bestiary, and drops materials and gear. Each ground has an elite and a guardian, hunted like the rest; its first fall opens the next ground. Gear comes in 12 slots and in a set per ground (bonuses at 2/4/6 pieces); Auto-equip picks your best (your stance’s own weapon first), also per companion. Win the 10 Outer Realms through Campaigns, then hold court with their rulers. World › Expeditions sends a squad into secret realms for rare materials, blueprints, legendary pieces and spirit pets.",
     sceneUrl: "/src/assets/images/expedition_dragon_inkwash_1794843255056.webp",
     icon: Swords,
     tone: "text-[#593b8b]",

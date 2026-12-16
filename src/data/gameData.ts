@@ -1,4 +1,5 @@
 import { PAIR_ARCS_A } from "./companions/pairArcsA";
+import { seedItemTally } from "../game/itemTally";
 import { getCompanionPack } from "./companions";
 import { MARTIAL_TUNING } from "./martial/tuning";
 import { duelFoe } from "../game/combatMath";
@@ -2314,7 +2315,8 @@ export function normalizeState(input: Partial<GameState>): GameState {
     },
     selectedSeed: isCropKey(next.selectedSeed) ? next.selectedSeed : "grass",
   };
-  return next;
+  // The item lore's tally (game/itemTally.ts): an older save starts from what it holds.
+  return seedItemTally(next);
 }
 
 function normalizeStateCore(parsed: Partial<GameState>): GameState {

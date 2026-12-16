@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { markLoreSeen, tallyGains } from "./game/itemTally";
 import { reignSignature, syncReign } from "./game/reign";
 import { chapterHeirloom, grantChapterHeirloom } from "./game/storyHeirloom";
 import { SmoothCollapse } from "./components/ui/SmoothCollapse";
@@ -206,7 +207,7 @@ function catchUpTimeAway(
   const hasIdleCombat = prev.activeCombat?.outcome === "ongoing";
   if (!(elapsedSec >= 20 || (hasIdleCombat && elapsedSec >= 2))) {
     // Timed actions that finished while the app was closed
-    return { next: stepTravel(completeFinishedJobs(prev, now), now), summary: null };
+    return { next: tallyGains(prev, stepTravel(completeFinishedJobs(prev, now), now)), summary: null };
   }
   const cappedSec = Math.min(elapsedSec, SKILL_TUNING.offlineCapHours * 3600);
   const rates = calculateEconomyRates(prev);
@@ -249,7 +250,7 @@ function catchUpTimeAway(
           : `Idle battle advanced +${roundsDone} rounds.`;
     }
   }
-  const finalState = stepGateVisitors(stepTravel(completeFinishedJobs(next, now), now), now);
+  const finalState = tallyGains(prev, stepGateVisitors(stepTravel(completeFinishedJobs(next, now), now), now));
   const built = elapsedSec >= 60 || combatSummary ? buildAwaySummary(prev, finalState, elapsedText, now, combatSummary) : null;
   const summary = built && overCap ? { ...built, capHours: SKILL_TUNING.offlineCapHours } : built;
   return { next: finalState, summary };
@@ -882,12 +883,16 @@ export default function App() {
           lastTickAt: tickNow,
         };
         // Life skills, then Phase 8 cultivation (idle Qi, layer-ups, seclusion, acupoints, toxicity).
-        const ticked = stepTravel(
-          completeFinishedJobs(
-            stepGateVisitors(stepCultivation(stepGatheringAndStewards(baseTick, 1000, runSteward), 1000, tickNow), tickNow),
+        // What the second brought in counts toward each item's lore (game/itemTally.ts).
+        const ticked = tallyGains(
+          prev,
+          stepTravel(
+            completeFinishedJobs(
+              stepGateVisitors(stepCultivation(stepGatheringAndStewards(baseTick, 1000, runSteward), 1000, tickNow), tickNow),
+              tickNow
+            ),
             tickNow
-          ),
-          tickNow
+          )
         );
         // Court patronage (deliveries and troubles run on the wall clock): every ten seconds is plenty.
         // The Throne's daily audience runs on the local date (game/throne.ts).
@@ -1641,8 +1646,11 @@ export default function App() {
         queueRewardBurst("herbs", yieldCount, 0);
         const nextPlots = prev.plots.map((p, i) => (i === index ? emptyPlot(p) : p));
         const trained = gainFarmingHarvest(prev, [{ crop: harvested, grade: res?.grade }]);
+        // Hand harvests count toward the herb's lore (game/itemTally.ts).
+        const tally = { ...(prev.itemTally ?? {}), [`crop:${harvested}`]: (prev.itemTally?.[`crop:${harvested}`] ?? 0) + yieldCount };
         return {
           ...trained,
+          itemTally: tally,
           herbs: {
             ...prev.herbs,
             [harvested]: (prev.herbs[harvested] ?? 0) + yieldCount,
@@ -4406,6 +4414,7 @@ export default function App() {
             onTemperGear={handleTemperGear}
             onReforgeGear={(uid, mode) => setGame((prev) => (mode === "reroll" ? rerollGear(prev, uid) : upgradeGear(prev, uid)))}
             gearCare={gearCare}
+            onLoreSeen={(kind, id) => setGame((prev) => markLoreSeen(prev, kind, id))}
             onConsumePill={handleConsumePill}
             onUseScroll={handleUseUtilityScroll}
             onJump={handleActionJump}

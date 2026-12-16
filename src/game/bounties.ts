@@ -14,7 +14,7 @@ import { BOUNTY_POOL, type BountyDraft } from "../data/bounties";
 import { FORGE_RECIPES, GATHERING_NODES, RESOURCES } from "../data/craftingData";
 import { CROPS, PILLS, REALMS, calculateEconomyRates } from "../data/gameData";
 import { DISHES } from "../data/skills/recipes";
-import { findMonster, getMartial, zoneUnlocked } from "./martialEngine";
+import { MASTERY_KILLS, findMonster, getMartial, zoneUnlocked } from "./martialEngine";
 import { ZONES } from "../data/martial/zones";
 import { dateKey } from "./socialClock";
 import { levelForXp } from "../data/skills/xp";
@@ -198,7 +198,12 @@ function drawBounty(state: GameState, taken: Set<string>, recent: string[]): Bou
   const pool = fresh.length ? fresh : ok;
   if (!pool.length) return null;
   // Weighted toward your current realm (older jobs still turn up now and then).
-  const w = (b: BountyDraft) => 1 + 4 / (1 + Math.max(0, state.realmIndex - b.minRealm));
+  // A creature you have already mastered is drawn far less often (save review, Dec 2026: a slay job on a creature
+  // with 2,000 kills asked for nothing new).
+  const kills = getMartial(state).kills;
+  const w = (b: BountyDraft) =>
+    (1 + 4 / (1 + Math.max(0, state.realmIndex - b.minRealm))) *
+    (b.kind === "slay" && (kills[b.target] ?? 0) >= MASTERY_KILLS ? 0.15 : 1);
   const total = pool.reduce((t, b) => t + w(b), 0);
   let r = Math.random() * total;
   for (const b of pool) if ((r -= w(b)) <= 0) return b;

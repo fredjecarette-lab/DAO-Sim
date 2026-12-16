@@ -1843,7 +1843,7 @@ const shenyi: CompanionStoryPack = {
         title: "I. The Farmer's Field",
         chapterTheme: "arrival",
         storyPrompt:
-          "Shen Yi asks to see the lower-realm village where she carried out her first execution. Bring seed, Spirit Ginseng and stones to rebuild what the Tribunal burned, and walk the field with her while she learns the name of the man she killed.",
+          "Shen Yi asks to see the lower-realm village where she carried out her first execution. Bring seed, Cliff Spirit Ginseng and stones to rebuild what the Tribunal burned, and walk the field with her while she learns the name of the man she killed.",
         completionReply:
           "*His widow doesn't recognise her. Shen Yi kneels in the mud in her white robes anyway and states her name, her rank and her crime, by the rites.* *Afterwards she stands at the field's edge, very straight.* “The rites have no form for this. No form for being wrong.” *She looks at you.* “This one will have to write one.”",
         innerThought: "I knelt in the dirt and the sky didn't fall. I don't know why I thought it would.",

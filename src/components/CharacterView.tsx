@@ -86,6 +86,8 @@ interface CharacterViewProps {
   onReforgeGear?: (uid: string, mode: "reroll" | "upgrade") => void;
   /** Bag: smelt, fuse and keep spare gear. */
   gearCare: import("../hooks/useSectActions").GearCareActions;
+  /** An item's new lore notes were read (Bag). */
+  onLoreSeen?: (kind: import("../game/itemTally").LoreKind, id: string) => void;
   onConsumePill: (key: PillKey) => void;
   onUseScroll: (key: ScrollKey, companionId?: string) => void;
   onJump: (tab: JumpTarget, sub?: string) => void;
@@ -157,6 +159,7 @@ export const CharacterView: React.FC<CharacterViewProps> = (props) => {
           onUseScroll={props.onUseScroll}
           onJump={props.onJump}
           lifeActions={props.life.actions}
+          onLoreSeen={props.onLoreSeen}
         />
       )}
       {subView === "life" && <LifeSkillsView {...props.life} record onJump={props.onJump} />}

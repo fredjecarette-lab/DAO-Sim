@@ -1,7 +1,7 @@
 // Inner Arts screens: Meditation (spots) and Dao Rites (offerings + blessings).
 
-import React, { useMemo, useState } from "react";
-import { Lock } from "lucide-react";
+import React, { useMemo, useRef, useState } from "react";
+import { Lock, SlidersHorizontal } from "lucide-react";
 import type { CropKey, GameState, PillKey, ResourceKey, ScrollKey } from "../../types/game";
 import { CROPS, PILLS, REALMS } from "../../data/gameData";
 import { RESOURCES, SCROLL_RECIPES } from "../../data/craftingData";
@@ -12,7 +12,7 @@ import { SKILL_TUNING } from "../../data/skills/tuning";
 import { blessingSlots, itemOfferValue, skillLevel } from "../../game/skillsEngine";
 import type { OfferKind } from "../../game/skillsEngine";
 import type { LifeSkillActions } from "../../hooks/useLifeSkillActions";
-import { Button, FilterChips, InkIcon, ItemIcon, Panel, ProgressBar, ScrollHeader, ArtSeal, Seal, Stagger, StatTile, cx } from "../ui";
+import { AmountPicker, Button, FilterChips, InkIcon, ItemIcon, Panel, ProgressBar, ScrollHeader, ArtSeal, Seal, Stagger, StatTile, cx } from "../ui";
 import type { ItemKind } from "../ui";
 import { fmtNum } from "./skillUi";
 import { DEFAULT_SURPLUS_KEEP, SURPLUS_KEEP, surplusTotals } from "../../game/surplus";
@@ -135,6 +135,12 @@ export const RitesPage: React.FC<{ game: GameState; tab: "offer" | "blessings"; 
   const [filter, setFilter] = useState<OfferFilter>("materials");
   const rows = useMemo(() => offerableRows(game, filter), [game, filter]);
   const [keep, setKeep] = useState<string>(String(DEFAULT_SURPLUS_KEEP));
+  // The row whose amount is being chosen on the wheel (ui/AmountPicker), kept while the sheet closes.
+  const [pickKey, setPickKey] = useState<string | null>(null);
+  const lastPick = useRef<(typeof rows)[number] | null>(null);
+  const picked = rows.find((r) => `${r.kind}-${r.key}` === pickKey) ?? null;
+  if (picked) lastPick.current = picked;
+  const pick = picked ?? lastPick.current;
   const surplus = useMemo(() => surplusTotals(game, Number(keep)), [game, keep]);
   const anySurplus = useMemo(() => surplusTotals(game, SURPLUS_KEEP[0]).pieces > 0, [game]);
 
@@ -245,7 +251,7 @@ export const RitesPage: React.FC<{ game: GameState; tab: "offer" | "blessings"; 
           <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
             {rows.map((r) => (
               <li key={`${r.kind}-${r.key}`} className="flex items-center gap-2.5 py-2 first:pt-0 last:pb-0">
-                <ItemIcon kind={r.icon} itemKey={r.key} size={38} />
+                <ItemIcon kind={r.icon} itemKey={r.key} size={38} info />
                 <div className="min-w-0 flex-1">
                   <div className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">{r.name}</div>
                   <div className="text-[11px] tabular-nums text-ink-3">
@@ -255,9 +261,9 @@ export const RitesPage: React.FC<{ game: GameState; tab: "offer" | "blessings"; 
                 <Button variant="ghost" size="sm" onClick={() => actions.offer(r.kind, r.key, 1)} aria-label={`Offer one ${r.name}`}>
                   1
                 </Button>
-                {r.have >= 10 && (
-                  <Button variant="ghost" size="sm" onClick={() => actions.offer(r.kind, r.key, 10)} aria-label={`Offer ten ${r.name}`}>
-                    10
+                {r.have > 2 && (
+                  <Button variant="ghost" size="sm" className="!px-2.5" onClick={() => setPickKey(`${r.kind}-${r.key}`)} aria-label={`Choose how many ${r.name} to offer`}>
+                    <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
                   </Button>
                 )}
                 <Button variant="gold" size="sm" onClick={() => actions.offer(r.kind, r.key, r.have)} aria-label={`Offer all ${r.name}`}>
@@ -267,6 +273,18 @@ export const RitesPage: React.FC<{ game: GameState; tab: "offer" | "blessings"; 
             ))}
           </Stagger>
         )}
+        <AmountPicker
+          open={Boolean(picked)}
+          onClose={() => setPickKey(null)}
+          title={pick?.name ?? ""}
+          leading={pick ? <ItemIcon kind={pick.icon} itemKey={pick.key} size={40} /> : undefined}
+          subtitle={pick ? `×${fmtNum(pick.have)} held · ${pick.value} each` : undefined}
+          max={pick?.have ?? 1}
+          initial={Math.max(1, Math.floor((pick?.have ?? 2) / 2))}
+          summary={(n) => (pick ? `${fmtNum(n * pick.value)} worth` : null)}
+          confirmLabel={(n) => `Offer ×${n.toLocaleString("en-GB")}`}
+          onConfirm={(n) => pick && actions.offer(pick.kind, pick.key, n)}
+        />
       </Panel>
     </div>
   );

@@ -28,13 +28,14 @@ import { travelPlan } from "../data/worldTravel";
 import { spendableLayerQi } from "../game/cultivationEngine";
 import { calculateEconomyRates } from "../data/gameData";
 import { DaoImg } from "./DaoImg";
-import { Lock } from "lucide-react";
+import { Lock, SlidersHorizontal } from "lucide-react";
 import {
   BackLink,
   Button,
   EmptyState,
   FadeSwitch,
   InkIcon,
+  AmountPicker,
   ItemIcon,
   Panel,
   ProgressBar,
@@ -855,6 +856,12 @@ const SellPanel: React.FC<{
 }> = ({ game, merchantName, onSell }) => {
   const [filter, setFilter] = useState<SellFilter>("materials");
   const rows = offerableRows(game, filter);
+  // The row whose amount is being chosen on the wheel (ui/AmountPicker), kept while the sheet closes.
+  const [pickKey, setPickKey] = useState<string | null>(null);
+  const lastPick = useRef<(typeof rows)[number] | null>(null);
+  const picked = rows.find((r) => `${r.kind}-${r.key}` === pickKey) ?? null;
+  if (picked) lastPick.current = picked;
+  const pick = picked ?? lastPick.current;
   return (
     <Panel>
       <ScrollHeader title="Sell surplus" meta={merchantName} />
@@ -878,7 +885,7 @@ const SellPanel: React.FC<{
             const price = itemSellPrice(r.kind, r.key);
             return (
               <li key={`${r.kind}-${r.key}`} className="flex items-center gap-2.5 py-2 first:pt-0 last:pb-0">
-                <ItemIcon kind={r.icon} itemKey={r.key} size={38} />
+                <ItemIcon kind={r.icon} itemKey={r.key} size={38} info />
                 <div className="min-w-0 flex-1">
                   <div className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">{r.name}</div>
                   <div className="text-[11px] tabular-nums text-ink-3">
@@ -888,6 +895,11 @@ const SellPanel: React.FC<{
                 <Button variant="ghost" size="sm" onClick={() => onSell?.(r.kind, r.key, 1)} aria-label={`Sell one ${r.name}`}>
                   1
                 </Button>
+                {r.have > 2 && (
+                  <Button variant="ghost" size="sm" className="!px-2.5" onClick={() => setPickKey(`${r.kind}-${r.key}`)} aria-label={`Choose how many ${r.name} to sell`}>
+                    <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+                  </Button>
+                )}
                 <Button variant="gold" size="sm" onClick={() => onSell?.(r.kind, r.key, r.have)} aria-label={`Sell all ${r.name} for ${price * r.have} stones`}>
                   All
                 </Button>
@@ -896,6 +908,18 @@ const SellPanel: React.FC<{
           })}
         </Stagger>
       )}
+      <AmountPicker
+        open={Boolean(picked)}
+        onClose={() => setPickKey(null)}
+        title={pick?.name ?? ""}
+        leading={pick ? <ItemIcon kind={pick.icon} itemKey={pick.key} size={40} /> : undefined}
+        subtitle={pick ? `×${formatNum(pick.have)} held · ${itemSellPrice(pick.kind, pick.key)} stones each` : undefined}
+        max={pick?.have ?? 1}
+        initial={Math.max(1, Math.floor((pick?.have ?? 2) / 2))}
+        summary={(n) => (pick ? `${formatNum(n * itemSellPrice(pick.kind, pick.key))} stones` : null)}
+        confirmLabel={(n) => `Sell ×${n.toLocaleString("en-GB")}`}
+        onConfirm={(n) => pick && onSell?.(pick.kind, pick.key, n)}
+      />
     </Panel>
   );
 };

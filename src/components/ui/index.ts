@@ -13,6 +13,7 @@
  *  EmptyState    placeholder for empty or locked lists
  *  ChoicePicker  the game's own select: a button that unrolls portraits or icons in place
  *  Sheet         bottom sheet dialog (detail views, pickers, menus)
+ *  AmountPicker  how many: big number, a ruler wheel to drag or fling, − / +, quick picks
  *  FullScreenPage full-screen paper page with lacquer header (Journal)
  *  InkIcon       ink-brush icon set
  *  ItemIcon      item tile: real illustration via itemIllustrations.ts, or a parchment
@@ -40,6 +41,7 @@ export { InkIcon } from "./InkIcons";
 export { FoldToggle } from "./FoldToggle";
 export { SmoothCollapse } from "./SmoothCollapse";
 export { ChoicePicker } from "./ChoicePicker";
+export { AmountPicker } from "./AmountPicker";
 export type { ChoiceOption } from "./ChoicePicker";
 /** ItemIcon: the one item tile (art from itemIllustrations.ts, glyph placeholder otherwise). */
 export { ItemIcon, resolveItemArt } from "./ItemIcon";

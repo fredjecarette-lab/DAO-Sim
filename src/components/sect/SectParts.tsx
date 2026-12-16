@@ -18,6 +18,7 @@ import { Button, InkIcon, ItemIcon, Panel, ScrollHeader, Seal, Stagger, cx } fro
 import type { ItemKind } from "../ui";
 import { showWhereToFind, type SourceKind } from "../../data/itemSources";
 import { useCraftBatch } from "../skills/craftBatch";
+import { openItemInfo, type ItemInfoRequest } from "../../utils/itemInfo";
 
 /** Maps a cost line id ("res:copper_ore", "herb:grass", "pill:qiPill" …) to its item art. */
 export function costLineItem(id: string): { kind: ItemKind; key: string } | null {
@@ -418,20 +419,24 @@ export const SleekNeeds: React.FC<{ needs: NeedSpec[]; times: number }> = ({ nee
       const need = n.need * times;
       const short = n.have < need;
       const findable = short && !n.stones && Boolean(n.itemKey) && n.kind != null && (SOURCE_KINDS as string[]).includes(n.kind);
+      // Short: where to find it. Enough: what it is (the item's sheet).
+      const about = !findable && !n.stones && Boolean(n.itemKey) && n.kind != null;
       const find = (e: React.SyntheticEvent) => {
         e.stopPropagation();
-        showWhereToFind(n.kind as SourceKind, n.itemKey!, n.label);
+        if (findable) showWhereToFind(n.kind as SourceKind, n.itemKey!, n.label);
+        else openItemInfo(n.kind!, n.itemKey!);
       };
+      const tap = findable || about;
       return (
         <span
           key={n.stones ? "stones" : `${n.kind}:${n.itemKey}`}
           title={`${n.label}: needs ${need.toLocaleString()}, you have ${n.have.toLocaleString()}`}
           aria-label={`${n.label}: needs ${need}, you have ${n.have}${findable ? ", tap to see where to find it" : ""}`}
-          {...(findable ? { role: "button", tabIndex: 0, onClick: find, onKeyDown: (e: React.KeyboardEvent) => (e.key === "Enter" || e.key === " ") && find(e) } : {})}
+          {...(tap ? { role: "button", tabIndex: 0, onClick: find, onKeyDown: (e: React.KeyboardEvent) => (e.key === "Enter" || e.key === " ") && find(e) } : {})}
           className={cx(
             "inline-flex h-6 items-center gap-1 rounded-md pl-0.5 pr-1.5 text-[12px] font-semibold tabular-nums",
             short ? "bg-vermilion/10 text-vermilion" : "text-ink",
-            findable && "pressable cursor-pointer"
+            tap && "pressable cursor-pointer"
           )}
         >
           {n.stones || !n.kind || !n.itemKey ? <StoneCoin size={18} /> : <ItemIcon kind={n.kind} itemKey={n.itemKey} size={18} className="rounded-full" />}
@@ -470,7 +475,10 @@ export const SleekCraftRow: React.FC<{
   onOpen?: () => void;
   /** A picker or note under the row (whom a manual is for). */
   below?: React.ReactNode;
-}> = ({ icon, name, tags, desc, needs, batch, costs, action, extra, lock, dim, onOpen, below }) => {
+  /** The item the row makes: a tap on its icon opens the item's sheet (picture, lore: utils/itemInfo.ts), apart
+   *  from the name, which unfolds the description. */
+  info?: ItemInfoRequest;
+}> = ({ icon, name, tags, desc, needs, batch, costs, action, extra, lock, dim, onOpen, below, info }) => {
   const [open, setOpen] = useState(false);
   const station = useCraftBatch();
   const b = batch ?? station;
@@ -487,13 +495,23 @@ export const SleekCraftRow: React.FC<{
   return (
     <li className="py-2.5 first:pt-1 last:pb-0">
       <div className={cx("flex items-center gap-3", dim && "opacity-60")}>
+        {info && (
+          <button
+            type="button"
+            aria-label="About this item"
+            onClick={() => openItemInfo(info.kind, info.key, info.artKey)}
+            className="item-info-tap pressable shrink-0 rounded-lg"
+          >
+            {icon}
+          </button>
+        )}
         <button
           type="button"
           aria-expanded={!onOpen && desc ? open : undefined}
           onClick={() => (onOpen ? onOpen() : desc && setOpen((o) => !o))}
           className="flex min-w-0 flex-1 items-center gap-3 text-left"
         >
-          <span className="shrink-0">{icon}</span>
+          {!info && <span className="shrink-0">{icon}</span>}
           <span className="min-w-0 flex-1">
             <span className="block truncate text-[14px] font-semibold leading-tight text-ink">{name}</span>
             {tags && <span className="mt-1 flex flex-wrap items-center gap-1">{tags}</span>}

@@ -85,6 +85,7 @@ export const AlchemyPanel: React.FC<AlchemyPanelProps> = ({
           dim={!unlocked}
           onOpen={() => setDetail(pill.key)}
           icon={<ItemIcon kind="pill" itemKey={pill.key} size={44} />}
+          info={{ kind: "pill", key: pill.key }}
           name={
             <>
               {pill.name}

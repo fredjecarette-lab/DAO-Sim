@@ -111,7 +111,7 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
   const byCount = [...owned].sort((a, b) => (resources[b.key] ?? 0) - (resources[a.key] ?? 0));
   const materialTile = (res: (typeof owned)[number]) => (
     <div key={res.key} className="min-w-0">
-      <ItemIcon kind="resource" itemKey={res.key} />
+      <ItemIcon kind="resource" itemKey={res.key} info />
       <div className="mt-0.5 line-clamp-2 break-words text-[11px] leading-tight text-ink-3">{res.name}</div>
       <div className="text-[11.5px] font-bold leading-none tabular-nums text-ink">{formatNum(resources[res.key] ?? 0)}</div>
     </div>
@@ -288,7 +288,7 @@ const FreshGearRow: React.FC<{
   const diff = fresh.stats.power - (current?.stats.power ?? 0);
   return (
     <div className="ui-panel anim-unroll flex items-center gap-3 px-3 py-2">
-      <ItemIcon kind="gear" itemKey={fresh.slot} artKey={fresh.recipeId} size={40} rarity={fresh.rarity} />
+      <ItemIcon kind="gear" itemKey={fresh.slot} artKey={fresh.recipeId} size={40} rarity={fresh.rarity} info />
       <div className="min-w-0 flex-1">
         <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-gold">Just forged</div>
         <div className="truncate text-[13.5px] font-bold leading-tight text-ink">{fresh.name}</div>
@@ -471,6 +471,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
           key={recipe.id}
           dim={!available}
           icon={<ItemIcon kind="gear" itemKey={recipe.slot} artKey={recipe.id} size={44} rarity={tierRarity(recipe.tier)} />}
+          info={{ kind: "gear", key: recipe.slot, artKey: recipe.id }}
           name={recipe.name}
           tags={
             <>
@@ -494,7 +495,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
     return (
       <li key={recipe.id} className="py-3 last:pb-0">
         <div className={cx("flex items-start gap-3", !available && "opacity-70")}>
-          <ItemIcon kind="gear" itemKey={recipe.slot} artKey={recipe.id} size={50} rarity={tierRarity(recipe.tier)} />
+          <ItemIcon kind="gear" itemKey={recipe.slot} artKey={recipe.id} size={50} rarity={tierRarity(recipe.tier)} info />
           <div className="min-w-0 flex-1">
             <div className="text-[14px] font-bold leading-tight text-ink">{recipe.name}</div>
             <div className="text-[11.5px] font-semibold text-gold">
@@ -708,6 +709,7 @@ const ToolRecipeList: React.FC<{
           key={tool.id}
           dim={!skillOk}
           icon={<ItemIcon kind="tool" itemKey={tool.id} size={44} />}
+          info={{ kind: "tool", key: tool.id }}
           name={tool.name}
           tags={
             <>
@@ -735,7 +737,7 @@ const ToolRecipeList: React.FC<{
     return (
       <li key={tool.id} className="py-3 last:pb-0">
         <div className={cx("flex items-start gap-3", !skillOk && "opacity-70")}>
-          <ItemIcon kind="tool" itemKey={tool.id} size={50} />
+          <ItemIcon kind="tool" itemKey={tool.id} size={50} info />
           <div className="min-w-0 flex-1">
             <div className="truncate text-[14px] font-bold leading-tight text-ink">{tool.name}</div>
             <div className="text-[11.5px] font-semibold text-gold">
@@ -845,6 +847,7 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
           key={recipe.key}
           dim={!(houseOk && skillOk)}
           icon={<ItemIcon kind="scroll" itemKey={recipe.key} size={44} />}
+          info={{ kind: "scroll", key: recipe.key }}
           name={recipe.name}
           desc={recipe.desc}
           tags={
@@ -901,7 +904,7 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
     return (
       <li key={recipe.key} className="py-3 last:pb-0">
         <div className={cx("flex items-start gap-3", !(houseOk && skillOk) && "opacity-70")}>
-          <ItemIcon kind="scroll" itemKey={recipe.key} size={50} />
+          <ItemIcon kind="scroll" itemKey={recipe.key} size={50} info />
           <div className="min-w-0 flex-1">
             <div className="flex items-baseline gap-2">
               <span className="min-w-0 text-[14px] font-bold leading-tight text-ink">{recipe.name}</span>

@@ -279,6 +279,7 @@ const CookingList: React.FC<{
           key={d.id}
           dim={!unlocked}
           icon={<ItemIcon kind="dish" itemKey={d.id} size={44} />}
+          info={{ kind: "dish", key: d.id }}
           name={
             <>
               {d.name}
@@ -329,7 +330,7 @@ const CookingList: React.FC<{
     return (
       <li key={d.id} className="py-3 last:pb-0">
         <div className={cx("flex items-start gap-3", !unlocked && "opacity-70")}>
-          <ItemIcon kind="dish" itemKey={d.id} size={50} />
+          <ItemIcon kind="dish" itemKey={d.id} size={50} info />
           <div className="min-w-0 flex-1">
             <div className="flex items-baseline gap-2">
               <span className="min-w-0 truncate text-[14px] font-bold leading-tight text-ink">{d.name}</span>

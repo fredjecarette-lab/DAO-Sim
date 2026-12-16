@@ -43,6 +43,7 @@ export { ChoicePicker } from "./ChoicePicker";
 export type { ChoiceOption } from "./ChoicePicker";
 /** ItemIcon: the one item tile (art from itemIllustrations.ts, glyph placeholder otherwise). */
 export { ItemIcon, resolveItemArt } from "./ItemIcon";
+export { ArtHero, ItemHero, rarityGlow } from "./ItemHero";
 export type { ItemKind } from "./ItemIcon";
 export type { InkIconName } from "./InkIcons";
 export { cx } from "./cx";

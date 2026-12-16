@@ -67,7 +67,8 @@ import { EXTRA_MATERIALS } from "../src/data/skills/secondSpots";
 import { GATHERER_NOTES, GATHERING_MOMENTS } from "../src/data/gatheringLore";
 import { regionNotes, resolveMoment, rollGatheringMoment } from "../src/game/gatheringLore";
 import { HALL_SIGNATURE_COMPANIONS } from "../src/data/sectBuildings";
-import { completeFinishedJobs, stepGatheringAndStewards } from "../src/game/engine";
+import { GEAR_LINE_LORE } from "../src/data/martial/gearLore";
+import { completeFinishedJobs, setCraftLootListener, stepGatheringAndStewards } from "../src/game/engine";
 import { GARDEN_MANDATE, mandateStatus } from "../src/game/gardenMandate";
 import { BULK_ORDER, createJob, stationBatchMax } from "../src/data/timedActions";
 import { craftFailChance, planCraft, startCraft } from "../src/game/skillsEngine";
@@ -625,6 +626,37 @@ test("failure fades with level: a new recipe burns, a mastered one never does, a
   const failed = done.counters.failedCrafts ?? 0;
   assert.ok(failed > 40 && failed < 220, `${failed} of 400 burnt`);
   assert.ok(made >= 400 - failed && made < 400, `made ${made} with ${failed} burnt`);
+});
+
+test("a finished forge celebrates the piece it made, not the oldest in the bag", () => {
+  const base = normalizeState(JSON.parse(JSON.stringify(defaultState())));
+  const recipes = FORGE_RECIPES.filter((r) => r.tier === 1 && r.slot && !r.legendary);
+  const old = createGearInstance(recipes[0], "Spirit");
+  const r = recipes.find((x) => x.slot !== recipes[0].slot) ?? recipes[1];
+  const rich = { ...base, stones: 1e9, inventoryGear: [old], resources: Object.fromEntries(Object.keys(base.resources).map((k) => [k, 1e6])) } as typeof base;
+  const q = startCraft(rich, "forge", r.id, 1);
+  assert.ok(q, `could not forge ${r.id}`);
+  const seen: { recipeId?: string }[][] = [];
+  const g = globalThis as { window?: unknown };
+  const had = g.window;
+  g.window = { setTimeout: (f: () => void) => f() };
+  setCraftLootListener((_job, _qty, gear) => seen.push(gear));
+  try {
+    completeFinishedJobs(q!, q!.jobs![0].endsAt);
+  } finally {
+    setCraftLootListener(null);
+    g.window = had;
+  }
+  assert.equal(seen.length, 1, "no celebration");
+  assert.deepEqual(seen[0].map((x) => x.recipeId), [r.id], "celebrated the wrong piece");
+});
+
+test("every hunting-ground piece has its own line of lore", () => {
+  const lines = FORGE_RECIPES.filter((r) => r.id.startsWith("line_"));
+  assert.ok(lines.length >= 182);
+  for (const r of lines) assert.ok(GEAR_LINE_LORE[r.id], `${r.id} has no lore`);
+  for (const id of Object.keys(GEAR_LINE_LORE)) assert.ok(lines.some((r) => r.id === id), `lore for a piece that doesn't exist: ${id}`);
+  assert.equal(new Set(Object.values(GEAR_LINE_LORE)).size, Object.keys(GEAR_LINE_LORE).length, "two pieces share a line");
 });
 
 test("lanterns, gazetteers and petitions: earned, sealed, granted", () => {

@@ -9,7 +9,7 @@ import type { ActiveBondCommission } from "../../data/storyQuests";
 import type { CropKey, PillKey, ResourceKey } from "../../types/game";
 import { RESOURCES } from "../../data/craftingData";
 import { CROP_ORDER } from "../../data/skills/farming";
-import { Button, ItemIcon, Panel, ScrollHeader, Sheet, Stagger, cx } from "../ui";
+import { Button, ItemHero, ItemIcon, Panel, ScrollHeader, Sheet, Stagger, cx } from "../ui";
 import { AboutNote, CommissionsPanel, LaterFold, LockNote, NeedChip, SkillLink, SleekCraftRow, SubHeading, recipeNeeds, splitSoon } from "./SectParts";
 import { Tag } from "../world/parts";
 import { useSleek } from "../../utils/uiStyle";
@@ -213,8 +213,8 @@ export const AlchemyPanel: React.FC<AlchemyPanelProps> = ({
         onClose={() => setDetail(null)}
         title={detailPill?.name ?? ""}
         subtitle={detailPill ? `Owned ${pills[detailPill.key] ?? 0}` : undefined}
-        leading={detailPill ? <ItemIcon kind="pill" itemKey={detailPill.key} size={44} /> : undefined}
       >
+        {detailPill && <ItemHero key={detailPill.key} kind="pill" itemKey={detailPill.key} alt={detailPill.name} />}
         {detailPill && (
           <div className="space-y-3 text-[13px] leading-relaxed text-ink-2">
             <p>{detailPill.desc}</p>

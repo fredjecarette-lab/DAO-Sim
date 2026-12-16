@@ -16,6 +16,7 @@ import { realmNightsOf } from "../data/realmNights";
 import type { RealmNightDef, RealmNightSet } from "../data/realmNights/types";
 import { lingerieUnlocked } from "../data/companionIllustrations";
 import { appendLog, clampStat } from "./engine";
+import { journal } from "./bookJournal";
 
 export const HALL_TUNING = {
   /** Favour for holding court, × her stage. */
@@ -114,14 +115,14 @@ export function unheardTopics(state: GameState, realmId: string): number {
 }
 
 /** Ask her about something: favour, Affection and Trust the first time; heard again for free. */
-export function askTopic(state: GameState, realmId: string, topicId: string): GameState | null {
+export function askTopic(state: GameState, realmId: string, topicId: string, now = Date.now()): GameState | null {
   const hall = realmHall(realmId);
   const t = hall?.topics.find((x) => x.id === topicId);
   if (!hall || !t || !topicOpen(state, realmId, t)) return null;
   if (topicHeard(state, realmId, topicId)) return state;
   const courts = withFavour(state, realmId, HALL_TUNING.topic);
   const after = courts![realmId];
-  return {
+  return journal({
     ...state,
     companions: state.companions.map((c) => {
       if (c.id !== hall.companionId) return c;
@@ -130,7 +131,7 @@ export function askTopic(state: GameState, realmId: string, topicId: string): Ga
       return next;
     }),
     domainCourts: { ...courts, [realmId]: { ...after, topicsHeard: [...(after.topicsHeard ?? []), topicId] } },
-  };
+  }, hall.companionId, { k: "realm", kind: "topic", realmId, id: topicId, at: now });
 }
 
 // ---------- Strolls through her realm ----------
@@ -171,26 +172,24 @@ export function takeStroll(state: GameState, realmId: string, now: number): { st
   if (find) resources[find.key] = (resources[find.key] ?? 0) + find.qty;
   const place = hall.places.find((p) => p.id === stroll.placeId);
   const her = state.companions.find((c) => c.id === hall.companionId);
-  return {
-    stroll,
-    place,
-    find,
-    state: {
-      ...state,
-      resources,
-      companions: state.companions.map((c) => {
-        if (c.id !== hall.companionId) return c;
-        const next = { ...c, affection: clampStat(c.affection + 2) };
-        next.romanceStage = computeRomanceStage(next);
-        return next;
-      }),
-      domainCourts: {
-        ...courts,
-        [realmId]: { ...after, strollAt: now, strollsTaken: taken.includes(stroll.id) ? taken : [...taken, stroll.id] },
-      },
-      log: appendLog(state.log, state.day, `Walked ${place?.name ?? "her realm"} with ${her?.name ?? "her"}.`),
+  const after2: GameState = {
+    ...state,
+    resources,
+    companions: state.companions.map((c) => {
+      if (c.id !== hall.companionId) return c;
+      const next = { ...c, affection: clampStat(c.affection + 2) };
+      next.romanceStage = computeRomanceStage(next);
+      return next;
+    }),
+    domainCourts: {
+      ...courts,
+      [realmId]: { ...after, strollAt: now, strollsTaken: taken.includes(stroll.id) ? taken : [...taken, stroll.id] },
     },
+    log: appendLog(state.log, state.day, `Walked ${place?.name ?? "her realm"} with ${her?.name ?? "her"}.`),
   };
+  // A walk goes into her book the first time; the same path again is only a walk.
+  const kept = taken.includes(stroll.id) ? after2 : journal(after2, hall.companionId, { k: "realm", kind: "stroll", realmId, id: stroll.id, at: now });
+  return { stroll, place, find, state: kept };
 }
 
 // ---------- Her realm's regalia ----------
@@ -357,14 +356,14 @@ export function unspentNights(state: GameState, realmId: string): number {
 }
 
 /** A night spent with her: the first time favour, Affection and trust; again, only the memory. */
-export function spendNight(state: GameState, realmId: string, nightId: string): GameState | null {
+export function spendNight(state: GameState, realmId: string, nightId: string, answer?: number, now = Date.now()): GameState | null {
   const hall = realmHall(realmId);
   const n = realmNights(realmId).find((x) => x.id === nightId);
   if (!hall || !n || nightBlock(state, realmId, n)) return null;
   if (nightSeen(state, realmId, nightId)) return state;
   const courts = withFavour(state, realmId, HALL_TUNING.night);
   const after = courts![realmId];
-  return {
+  return journal({
     ...state,
     companions: state.companions.map((c) => {
       if (c.id !== hall.companionId) return c;
@@ -373,5 +372,5 @@ export function spendNight(state: GameState, realmId: string, nightId: string): 
       return next;
     }),
     domainCourts: { ...courts, [realmId]: { ...after, nightsSeen: [...(after.nightsSeen ?? []), nightId] } },
-  };
+  }, hall.companionId, { k: "realm", kind: "night", realmId, id: nightId, answer, at: now });
 }

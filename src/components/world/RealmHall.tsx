@@ -400,7 +400,7 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
               portrait={her.portraitUrl}
               herName={her.name}
               first={!nightSeen(game, realmId, n.id)}
-              onDone={() => actions.handleSpendNight(realmId, n.id)}
+              onDone={(answer) => actions.handleSpendNight(realmId, n.id, answer)}
               onClose={() => setMoment(null)}
             />
           );
@@ -661,7 +661,7 @@ const NightScene: React.FC<{
   portrait?: string;
   herName: string;
   first: boolean;
-  onDone: () => void;
+  onDone: (answer: number) => void;
   onClose: () => void;
 }> = ({ night: n, companionId, look, portrait, herName, first, onDone, onClose }) => {
   const [step, setStep] = useState(0);
@@ -700,7 +700,7 @@ const NightScene: React.FC<{
                 type="button"
                 onClick={() => {
                   setAnswer(i);
-                  onDone();
+                  onDone(i);
                   next();
                 }}
                 className="cs-choice pressable flex min-h-[48px] w-full items-center gap-3 rounded-md px-3 py-2 text-left"

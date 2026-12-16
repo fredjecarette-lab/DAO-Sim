@@ -16,7 +16,9 @@ import { DREAMS, dreamFlag } from "../data/dreams";
 import { dreamBeatById } from "./dreams";
 import { WEDDING_LINES } from "../data/household";
 import { SOVEREIGN_VOWS } from "../data/household/court";
-import { getDomainCourtByCompanion } from "../data/domains";
+import { courtProgress, getDomainCourtByCompanion } from "../data/domains";
+import { realmHallOf } from "../data/realmHalls";
+import { realmNightsOf } from "../data/realmNights";
 import { BOOK_PLATES, bookPlateId } from "../data/bookArt";
 import { CHOICE_PASSAGES, COMPANION_BOOKS, COMPANION_BOOK_EXTRAS, COMPANION_BOOK_FLAVOUR, type BookDesign } from "../data/companionBooks";
 import { CONSEQUENCE_BY_FLAG, mendSceneFor } from "./consequences";
@@ -411,7 +413,7 @@ export function buildCompanionBook(state: GameState, c: Companion): CompanionBoo
 
   // What the journal kept: the story choices that moved her, rifts and their mending, gifts, days together, her
   // scenes with the court, gatherings. Amends wait for the mending they led to; gifts given in a row go together.
-  const journalEvents = bookFromJournal(state, c, journalOf(state, id), { tie, lineBlocks, nameOf, he });
+  const journalEvents = bookFromJournal(state, c, withRealmBackfill(state, c, journalOf(state, id)), { tie, lineBlocks, nameOf, he });
   for (const ev of journalEvents) events.push({ ...ev, seq: ++seq });
 
   // Story order for what came before the book kept times; then what it timed, as it happened.
@@ -762,6 +764,48 @@ function bookFromJournal(state: GameState, c: Companion, entries: JournalEntry[]
         variant: "together",
       });
       push(key, e.at, chapter);
+    } else if (e.k === "realm") {
+      // In her realm's hall (game/realmHall.ts): told from the hall's own words, with its paintings.
+      const hall = realmHallOf(id);
+      if (!hall || hall.realmId !== e.realmId) continue;
+      const rkey = `j:realm:${e.kind}:${e.id}`;
+      if (e.kind === "topic") {
+        const t = hall.topics.find((x) => x.id === e.id);
+        if (!t) continue;
+        push(rkey, e.at, () => ({
+          ...chapterOf(rkey, "In her hall", t.title, t.text.split(/\n\n+/).map((x) => ({ kind: "prose" as const, text: x }))),
+          variant: "together",
+        }));
+      } else if (e.kind === "stroll") {
+        const st = hall.strolls.find((x) => x.id === e.id);
+        const place = st && hall.places.find((p) => p.id === st.placeId);
+        if (!st || !place) continue;
+        push(rkey, e.at, () => ({
+          ...chapterOf(rkey, "Her realm · a walk", place.name, [
+            { kind: "prose", text: place.desc },
+            ...st.text.split(/\n\n+/).map((x) => ({ kind: "prose" as const, text: x })),
+          ], artFor("realmplaces", `${e.realmId}_${place.id}`), true),
+          variant: "together",
+        }));
+      } else {
+        const n = realmNightsOf(id).find((x) => x.id === e.id);
+        if (!n) continue;
+        const front = artFor("realmnights", `${id}_${n.set}_front`);
+        const back = artFor("realmnights", `${id}_${n.set}_back`);
+        const a = e.answer != null ? n.answers[e.answer] : undefined;
+        const chapter = (): BookChapter => ({
+          ...chapterOf(rkey, "Her chambers · a night", n.title, [
+            ...n.pages.map((x) => ({ kind: "prose" as const, text: x })),
+            ...(a ? [{ kind: "prose" as const, text: n.ask }, { kind: "you" as const, text: a.label }, { kind: "prose" as const, text: a.reply }] : []),
+            { kind: "prose", text: n.close },
+          ], front ?? back, false),
+          variant: "together",
+        });
+        push(rkey, e.at, chapter, () => [
+          { type: "chapter", chapter: chapter() },
+          ...(front && back ? [{ type: "plate" as const, plate: { key: `${rkey}_plate`, url: back, caption: n.title } }] : []),
+        ]);
+      }
     } else if (e.k === "gathering") {
       const others = e.guests.filter((g) => g !== id);
       const opener = flavour?.gatherings[e.occasion as keyof typeof flavour.gatherings];
@@ -781,6 +825,25 @@ function bookFromJournal(state: GameState, c: Companion, entries: JournalEntry[]
   }
   flushGifts();
   return out;
+}
+
+/** What was heard, walked and spent in her hall before the hall wrote to her book (Dec 2026): placed at the last
+ * walk there, in the hall's order. */
+function withRealmBackfill(state: GameState, c: Companion, entries: JournalEntry[]): JournalEntry[] {
+  const hall = realmHallOf(c.id);
+  if (!hall) return entries;
+  const cp = courtProgress(state, hall.realmId);
+  const kept = new Set(entries.flatMap((e) => (e.k === "realm" ? [`${e.kind}:${e.id}`] : [])));
+  const at = cp.strollAt || Math.max(0, ...entries.map((e) => e.at));
+  const add: JournalEntry[] = [];
+  const back = (kind: "topic" | "stroll" | "night", ids: string[] | undefined) => {
+    for (const x of ids ?? []) if (!kept.has(`${kind}:${x}`)) add.push({ k: "realm", kind, realmId: hall.realmId, id: x, at });
+  };
+  back("topic", cp.topicsHeard);
+  back("stroll", cp.strollsTaken);
+  back("night", cp.nightsSeen);
+  if (!add.length) return entries;
+  return [...entries, ...add].sort((a, b) => a.at - b.at);
 }
 
 function weddingChapter(state: GameState, c: Companion): BookChapter | null {

@@ -154,7 +154,7 @@ export const BUILDING_WORKS_UNBUILT = new Set<string>([
 export const BUILDING_FOR: Record<string, string> = {
   herb_terrace: "Plant · tend · harvest herbs",
   alchemy_hall: "Brew pills · Qi, breakthroughs, battle",
-  artifact_forge: "Forge gear · temper · smelt · fuse",
+  artifact_forge: "Forge gear · refine it: temper, fuse, smelt",
   scripture_tower: "Study manuals · Grand Archive",
   martial_arena: "Level up companions · Body Tempering",
   talisman_pavilion: "Scribe talismans",
@@ -408,7 +408,10 @@ export function getBuildingPerks(buildingId: string, companions: Companion[] = [
       perLevel.push(SPEED_LINE, QUEUE_LINE, SKILL_LINE("Spirit Fishing"));
       break;
     case "artifact_forge": {
-      perLevel.push(SPEED_LINE, FORGE_QUEUE_LINE, "Each level: +4% chance of rarer gear");
+      perLevel.push(SPEED_LINE, FORGE_QUEUE_LINE, "Each level: +4% chance of rarer gear", "Each level: temper 3% cheaper (to 30%), smelting +6% Essence");
+      // The Refinery's later arts (game/refinery.ts REFINE_TUNING.passAt / holdAt).
+      add(3, "Refinery: pass on temper");
+      add(5, "Refinery: hold a stat when re-forging");
       const byLevel = new Map<number, string[]>();
       FORGE_RECIPES.filter((r) => r.line === undefined && !r.dropOnly).forEach((r) => byLevel.set(r.minForgeLevel, [...(byLevel.get(r.minForgeLevel) ?? []), r.name]));
       byLevel.forEach((names, lvl) => add(lvl, `Tier ${lvl + 1} recipes: ${names.join(", ")}`));

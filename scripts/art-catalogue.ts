@@ -124,6 +124,9 @@ export function buildCatalogue(): Record<string, string[]> {
     sworn: MAIDEN_QUESTLINES.map((q) => q.companionId),
     // A sect hall's later looks, Lv.7 and Lv.10 (data/hallAscent.ts; HALLS_BRIEF.md): 16:9, banner and stage-up moment.
     halls: Object.keys(HALL_ASCENT).flatMap((id) => [`${id}_3`, `${id}_4`]),
+    // The Forge's Refinery (forge/RefinePanel.tsx; REFINE_BRIEF.md): the anvil's painting (16:9) and its arts' icons.
+    refinery: ["bench"],
+    refine: ["anvil", "temper", "reforge", "raise", "fuse", "pass", "smelt", "breakdown"],
     // Icons that stood as seals (scripts/icons-brief.ts; cut-out squares through ArtSeal): the Dao Tree's branches,
     // nodes and keystones; pastimes with a companion; tribulations; treasure-trail slips; Spirit Walk encounters.
     dao: [...BRANCHES.map((b) => `branch_${b.key}`), ...DAO_SKILLS.map((d) => d.id), ...DAO_KEYSTONES.map((k) => k.id)],

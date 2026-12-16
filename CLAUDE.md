@@ -85,6 +85,9 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   The sect halls' later looks (`halls/<hall id>_3` at Lv.7, `_4` at Lv.10, 16:9 "mid"; written in `src/data/hallAscent.ts`;
   until painted, the grand painting in a warmer light; a hall reaching a new look plays a moment, `game/hallStages.ts`):
   `HALLS_BRIEF.md`, from `npx tsx scripts/halls-brief.ts --zip <out>`.
+  The Forge's Refinery (Forge › Refine, `components/forge/RefinePanel.tsx`; rules `game/refinery.ts`): the anvil's painting
+  `refinery/bench` (16:9 "mid") and its arts' icons `refine/<art>` (cut-out squares, `ArtSeal`): `REFINE_BRIEF.md`, from
+  `npx tsx scripts/refine-brief.ts --zip <out>`.
   The Spirit Walk's roads (`src/game/walkEngine.ts`): each region's own walk strip (`walk/<zone>_<sky|far|mid|near|fore>`,
   same sizes as the common strip, seamless; per layer, the common one stands in; without a region sky the region painting
   fades in behind the hills), `together/<companion id>` (4:5, li together), `roadgifts/<companion id>` (cut-out icon, the

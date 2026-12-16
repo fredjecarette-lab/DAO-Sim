@@ -82,8 +82,6 @@ interface CharacterViewProps {
   onSetStyle?: (style: import("../types/martial").CombatStyle) => void;
   onAutoEquip?: () => void;
   onEquipCompanion: (companionId: string, slot: EquipSlot, uid: string | null) => void;
-  onTemperGear: (uid: string) => void;
-  onReforgeGear?: (uid: string, mode: "reroll" | "upgrade") => void;
   /** Bag: smelt, fuse and keep spare gear. */
   gearCare: import("../hooks/useSectActions").GearCareActions;
   /** An item's new lore notes were read (Bag). */
@@ -152,8 +150,6 @@ export const CharacterView: React.FC<CharacterViewProps> = (props) => {
           game={game}
           onEquip={props.onEquip}
           onEquipCompanion={props.onEquipCompanion}
-          onTemper={props.onTemperGear}
-          onReforge={props.onReforgeGear}
           gearCare={props.gearCare}
           onConsumePill={props.onConsumePill}
           onUseScroll={props.onUseScroll}

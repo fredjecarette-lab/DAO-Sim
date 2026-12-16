@@ -67,6 +67,7 @@ import { EXTRA_MATERIALS } from "../src/data/skills/secondSpots";
 import { GATHERER_NOTES, GATHERING_MOMENTS } from "../src/data/gatheringLore";
 import { regionNotes, resolveMoment, rollGatheringMoment } from "../src/game/gatheringLore";
 import { HALL_STAGE_GIFT, hallStageOf, hallStageRange, hallStagesFor } from "../src/game/hallStages";
+import { breakDownGear, breakdownYield, holdCost, passSources, passTemper, passedTemper, rerollHolding, temperCostAt, temperGear } from "../src/game/refinery";
 import { HALL_SIGNATURE_COMPANIONS } from "../src/data/sectBuildings";
 import { GEAR_LINE_LORE } from "../src/data/martial/gearLore";
 import { ITEM_LORE } from "../src/data/itemLore";
@@ -147,7 +148,7 @@ import { bondGate, bondGateText, checkOptionRequirements, flagClosed, getCompani
 import { DOMAIN_COURTS } from "../src/data/domains";
 import { namedCompanions } from "../src/data/companions/costars";
 import { reforgeCost, rerollGear, upgradeGear } from "../src/game/reforge";
-import { SMELT_TUNING, canSmelt, fuseAll, fuseAllWithPieces, fuseGear, fuseGroups, fuseOutcome, fusePickFor, smeltGear, smeltYield, spareGear, toggleGearLock } from "../src/game/gearSmelt";
+import { SMELT_TUNING, canSmelt, forgeLevelOf, fuseAll, fuseAllWithPieces, fuseGear, fuseGroups, fuseOutcome, fusePickFor, smeltGear, smeltYield, spareGear, toggleGearLock } from "../src/game/gearSmelt";
 import {
   PATRONAGE_RULES,
   answerTrouble,
@@ -1605,6 +1606,67 @@ test("re-forging raises rarity step by step, costs what it says, and re-rolls bo
     assert.equal(after.stones - s.stones, y.stones);
     assert.match(after.log[0], /Smelted/);
     assert.equal(smeltGear(s, [worn.uid, kept.uid]), s, "nothing to smelt: unchanged");
+  });
+
+  test("the Refinery: a higher Forge tempers cheaper and smelts more Essence", () => {
+    const g = piece("weapon", "Spirit", 50, 3);
+    const low = { ...bag([g]), buildings: { ...fresh().buildings, artifact_forge: 0 } };
+    const high = { ...low, buildings: { ...low.buildings, artifact_forge: 10 } };
+    assert.deepEqual(temperCostAt(low, g), { essence: 8, stones: 100 });
+    assert.deepEqual(temperCostAt(high, g), { essence: 6, stones: 70 }, "−30% at Forge Lv.10");
+    assert.ok(smeltYield(g, 10).essence > smeltYield(g, 0).essence);
+    const rich = { ...high, stones: 1e6, resources: { ...high.resources, refining_essence: 100 } };
+    const t = temperGear(rich, g.uid);
+    assert.equal(t.inventoryGear[0].temperLevel, 4);
+    assert.equal(rich.stones - t.stones, 70);
+    assert.equal(temperGear({ ...rich, inventoryGear: [{ ...g, temperLevel: 10 }] }, g.uid).inventoryGear[0].temperLevel, 10, "+10 is the top");
+  });
+
+  test("the Refinery: passing temper folds the old piece in, keeps 80%, and waits for Forge Lv.3", () => {
+    const old = piece("weapon", "Common", 50, 10);
+    const fresh2 = piece("weapon", "Spirit", 80, 2);
+    const kept = { ...piece("weapon", "Common", 50, 9), locked: true };
+    const base = { ...bag([old, fresh2, kept]), stones: 1e6 };
+    base.resources = { ...base.resources, refining_essence: 1000 };
+    const lv2 = { ...base, buildings: { ...base.buildings, artifact_forge: 2 } };
+    assert.equal(passTemper(lv2, old.uid, fresh2.uid), lv2, "Forge Lv.3 first");
+    const lv3 = { ...base, buildings: { ...base.buildings, artifact_forge: 3 } };
+    assert.equal(passedTemper(old, fresh2), 8);
+    assert.deepEqual(passSources(lv3, fresh2).map((g) => g.uid), [old.uid], "never a kept piece");
+    const after = passTemper(lv3, old.uid, fresh2.uid);
+    assert.deepEqual(after.inventoryGear.map((g) => g.uid).sort(), [fresh2.uid, kept.uid].sort());
+    assert.equal(after.inventoryGear.find((g) => g.uid === fresh2.uid)!.temperLevel, 8);
+    assert.equal(passTemper(lv3, fresh2.uid, old.uid), lv3, "nothing to gain: unchanged");
+  });
+
+  test("the Refinery: holding a stat keeps it through a re-forge, from Forge Lv.5", () => {
+    const g = piece("weapon", "Heaven", 80);
+    const held = g.affixes![0];
+    const s = { ...bag([g]), stones: 1e9, buildings: { ...fresh().buildings, artifact_forge: 5 } };
+    s.resources = Object.fromEntries(Object.keys(s.resources).map((k) => [k, 1e6])) as typeof s.resources;
+    for (let i = 0; i < 20; i++) {
+      const r = rerollHolding(s, g.uid, held.stat);
+      const a = r.inventoryGear[0].affixes!;
+      assert.deepEqual(a[0], held);
+      assert.equal(new Set(a.map((x) => x.stat)).size, a.length, "no stat twice");
+      assert.ok(a.length <= 3, "no more bonus stats than a Heaven piece rolls");
+    }
+    const lv4 = { ...s, buildings: { ...s.buildings, artifact_forge: 4 } };
+    assert.equal(rerollHolding(lv4, g.uid, held.stat), lv4);
+    assert.ok(holdCost(g).stones > 0 && holdCost(g).essence > 0);
+  });
+
+  test("the Refinery: breaking down gives part of the blueprint's materials, never from worn or kept pieces", () => {
+    const a = piece("weapon", "Common", 50);
+    const worn = piece("armor", "Common", 50);
+    const s = { ...bag([a, worn]), protagonistGear: { armor: worn.uid } };
+    const y = breakdownYield(a, forgeLevelOf(s));
+    const recipe = GEAR_LINE_RECIPES.find((r) => r.id === a.recipeId)!;
+    for (const [k, n] of Object.entries(y)) assert.ok(n! >= 1 && n! < (recipe.materials as Record<string, number>)[k]);
+    const after = breakDownGear(s, [a.uid, worn.uid]);
+    assert.deepEqual(after.inventoryGear.map((g) => g.uid), [worn.uid]);
+    for (const [k, n] of Object.entries(y)) assert.equal((after.resources[k as keyof typeof after.resources] ?? 0) - (s.resources[k as keyof typeof after.resources] ?? 0), n);
+    assert.match(after.log[0], /Broke down/);
   });
 
   test("smelt spares leaves the best unworn piece of each slot, and never kept, legendary or finer pieces", () => {

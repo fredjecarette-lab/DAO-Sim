@@ -144,6 +144,14 @@ const parts: Part[] = [];
   parts.push({ dir: "14_campaign", title: "Campaign paintings", brief: "CAMPAIGN_BRIEF.md", n: count(log), note: "a full-screen painting behind each of a campaign's three stages" });
 }
 
+// 15. The sect halls' later looks (references: each hall's ruins, restored and grand paintings).
+{
+  const zip = path.join(stage, "halls.zip");
+  const log = tsx("halls-brief.ts", "--zip", zip);
+  unzipTo(zip, path.join(stage, "15_halls"));
+  parts.push({ dir: "15_halls", title: "Sect halls", brief: "HALLS_BRIEF.md", n: count(log), note: "each hall's Lv.7 and Lv.10 looks, the same place grown grander" });
+}
+
 const total = parts.reduce((s, p) => s + p.n, 0);
 const readme = [
   `# Sovereign of the Fated Dao: the full art brief (${total} pictures)`,

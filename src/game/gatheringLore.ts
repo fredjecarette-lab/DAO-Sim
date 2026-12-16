@@ -2,6 +2,7 @@
 // whether a region's moment happens during a stretch of gathering.
 
 import { markCasketShown } from "./trails";
+import { HALL_STAGE_GIFT, type HallStage, hallMomentFor } from "./hallStages";
 import { resolveWorkScene } from "./workTogether";
 import { collectParcel } from "./ventureReturns";
 import type { GameState, GatheringNodeDef } from "../types/game";
@@ -56,10 +57,11 @@ export function resolveMoment(state: GameState, now = Date.now()): GameState {
   const [nextHall, ...restHalls] = state.hallMemoryQueue ?? [];
   const cleared: GameState = {
     ...state,
-    pendingMoment: nextHall ? { kind: "hall", buildingId: nextHall } : undefined,
+    pendingMoment: nextHall ? hallMomentFor(nextHall) : undefined,
     hallMemoryQueue: nextHall ? restHalls : state.hallMemoryQueue,
   };
   if (p.kind === "hall") return { ...cleared, insightPoints: cleared.insightPoints + 1 };
+  if (p.kind === "hallStage") return { ...cleared, insightPoints: cleared.insightPoints + (HALL_STAGE_GIFT[p.stage as HallStage] ?? 0) };
   if (p.kind === "work") return resolveWorkScene(cleared, p.companionId, p.index, now);
   if (p.kind === "trail") return markCasketShown(cleared);
   // A venture's delivery card: closing it collects the parcel (or just goes, if it was collected meanwhile).

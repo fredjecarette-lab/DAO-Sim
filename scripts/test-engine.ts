@@ -66,6 +66,7 @@ import { DISHES } from "../src/data/skills/recipes";
 import { EXTRA_MATERIALS } from "../src/data/skills/secondSpots";
 import { GATHERER_NOTES, GATHERING_MOMENTS } from "../src/data/gatheringLore";
 import { regionNotes, resolveMoment, rollGatheringMoment } from "../src/game/gatheringLore";
+import { HALL_STAGE_GIFT, hallStageOf, hallStageRange, hallStagesFor } from "../src/game/hallStages";
 import { HALL_SIGNATURE_COMPANIONS } from "../src/data/sectBuildings";
 import { GEAR_LINE_LORE } from "../src/data/martial/gearLore";
 import { ITEM_LORE } from "../src/data/itemLore";
@@ -3018,6 +3019,33 @@ test("a hall restored for the first time brings back a memory, one after another
   assert.deepEqual(s.pendingMoment, { kind: "hall", buildingId: "artifact_forge" });
   s = resolveMoment(s);
   assert.equal(s.pendingMoment, undefined);
+});
+
+test("a hall reaching a new look (Lv.4, 7, 10) plays its moment and gives Insight; levels between are quiet", () => {
+  assert.deepEqual([0, 1, 3, 4, 6, 7, 9, 10, 15].map(hallStageOf), [0, 1, 1, 2, 2, 3, 3, 4, 4]);
+  assert.equal(hallStageRange(2, 12), "Lv.4–6");
+  assert.equal(hallStageRange(4, 12), "Lv.10+");
+  assert.equal(hallStagesFor(6).length, 3, "a hall that stops before Lv.7 has no later look");
+  let s = fresh();
+  s.buildings = { ...s.buildings, spirit_kitchen: 2 };
+  const quiet = { ...createJob("build", "spirit_kitchen", "Upgrade", 1000, 0), endsAt: 1 };
+  s = completeFinishedJobs({ ...s, jobs: [quiet] }, 10);
+  assert.equal(s.pendingMoment, undefined, "Lv.3 is no new look");
+  const up = { ...createJob("build", "spirit_kitchen", "Upgrade", 1000, 0), endsAt: 1 };
+  s = completeFinishedJobs({ ...s, jobs: [up] }, 10);
+  assert.equal(s.buildings.spirit_kitchen, 4);
+  assert.deepEqual(s.pendingMoment, { kind: "hallStage", buildingId: "spirit_kitchen", stage: 2 });
+  const before = s.insightPoints;
+  s = resolveMoment(s);
+  assert.equal(s.insightPoints, before + HALL_STAGE_GIFT[2]);
+  assert.equal(s.pendingMoment, undefined);
+  // A stage-up behind another moment waits in the hall queue and comes back as itself.
+  s.buildings = { ...s.buildings, spirit_kitchen: 9, artifact_forge: 0 };
+  const a = { ...createJob("build", "artifact_forge", "Restore", 1000, 0), endsAt: 1 };
+  const b = { ...createJob("build", "spirit_kitchen", "Upgrade", 1000, 0), endsAt: 1 };
+  s = completeFinishedJobs({ ...s, jobs: [a, b] }, 10);
+  s = resolveMoment(s);
+  assert.deepEqual(s.pendingMoment, { kind: "hallStage", buildingId: "spirit_kitchen", stage: 4 });
 });
 
 test("the verdict screen knows the stance you took in the campaign's chapter", () => {

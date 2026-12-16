@@ -10,7 +10,9 @@ import { GATHERING_NODES, RESOURCES } from "../../data/craftingData";
 import { ZONES } from "../../data/martial/zones";
 import { HALL_MEMORIES } from "../../data/hallMemories";
 import { BUILDINGS } from "../../data/gameData";
-import { getBuildingStageArt } from "../../data/buildingIllustrations";
+import { getAllBuildingStages, getBuildingStageArt } from "../../data/buildingIllustrations";
+import { HALL_ASCENT } from "../../data/hallAscent";
+import { HALL_STAGE_GIFT, type HallStage } from "../../game/hallStages";
 import { artFor } from "../../data/artRegistry";
 import { personalize } from "../../game/playerName";
 import { DaoImg } from "../DaoImg";
@@ -94,6 +96,49 @@ export const MomentDialog: React.FC<{ game: GameState; open: boolean; onClose: (
       >
         <p className="text-[13.5px] leading-relaxed text-ink">{personalize(mem.text)}</p>
         <p className="mt-3 border-t border-[color:var(--hairline)] pt-2 text-[12px] font-semibold text-jade">+1 Dao Insight</p>
+      </ParchmentDialog>
+    );
+  }
+
+  if (p.kind === "hallStage") {
+    const hall = BUILDINGS.find((b) => b.id === p.buildingId);
+    const st = getAllBuildingStages(p.buildingId)?.[p.stage];
+    const ascent = HALL_ASCENT[p.buildingId];
+    const line = p.stage === 2 ? ascent?.moment2 : p.stage === 3 ? ascent?.moment3 : ascent?.moment4;
+    if (!hall || !st) return null;
+    const gift = HALL_STAGE_GIFT[p.stage as HallStage] ?? 0;
+    return (
+      <ParchmentDialog
+        hero={
+          <div className="relative h-[38dvh] overflow-hidden">
+            <img
+              src={st.imageUrl}
+              alt=""
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover"
+              style={{ objectPosition: st.objectPosition ?? "center", filter: st.imageFilter }}
+            />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[var(--paper-2)] to-transparent" />
+          </div>
+        }
+        open={open}
+        onClose={onClose}
+        fullscreen
+        z={56}
+        closeLabel="Go on"
+        title={st.stageLabel}
+        subtitle={`${hall.name} · Lv.${game.buildings[p.buildingId] ?? 0}`}
+        leading={<Seal glyph="昇" tone="gold" size={40} stamp="moment" />}
+        footer={
+          <Button variant="primary" block onClick={onClose}>
+            Go on
+          </Button>
+        }
+      >
+        {line && <p className="text-[13.5px] leading-relaxed text-ink">{personalize(line)}</p>}
+        {gift > 0 && (
+          <p className="mt-3 border-t border-[color:var(--hairline)] pt-2 text-[12px] font-semibold text-jade">+{gift} Dao Insight</p>
+        )}
       </ParchmentDialog>
     );
   }

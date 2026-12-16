@@ -149,6 +149,22 @@ export const BUILDING_WORKS_UNBUILT = new Set<string>([
 ]);
 
 /** One line on what you do inside each building. */
+/** What each hall is for, at a glance (the hall banner shows it in every mode; owner, Dec 2026: “some sect houses
+ *  confuse me, like training, not sure what to do”). */
+export const BUILDING_FOR: Record<string, string> = {
+  herb_terrace: "Plant · tend · harvest herbs",
+  alchemy_hall: "Brew pills · Qi, breakthroughs, battle",
+  artifact_forge: "Forge gear · temper · smelt · fuse",
+  scripture_tower: "Study manuals · Grand Archive",
+  martial_arena: "Level up companions · Body Tempering",
+  talisman_pavilion: "Scribe talismans",
+  spirit_vein: "Stones and Qi · ore, timber, beasts",
+  grand_gate: "Visitors · Dao Rites · domains and groves",
+  jade_pavilion: "Gatherings and incense with companions",
+  shadow_hall: "Raid spoils · Influence",
+  spirit_kitchen: "Cook dishes · Spirit Fishing",
+};
+
 export const BUILDING_ACTIVITY: Record<string, string> = {
   herb_terrace: "Plant seeds, tend plots and harvest spirit herbs.",
   alchemy_hall: "Brew herbs and beast parts into pills for Qi, breakthroughs, battle and companions.",

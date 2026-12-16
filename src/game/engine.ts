@@ -4,6 +4,7 @@
 import { rollSlipForCrafting } from "./trails";
 import { syncCollection } from "./collectionLog";
 import { HALL_MEMORIES } from "../data/hallMemories";
+import { hallStageEntry, hallStageOf, queueHallMoment } from "./hallStages";
 import { BUILDINGS, CROPS, PILLS, calculateEconomyRates, computeRomanceStage } from "../data/gameData";
 import { admitGateVisitors } from "../data/companionsRoster";
 import { FORGE_RECIPES, GATHERING_NODES, SCROLL_RECIPES, createGearInstance, getIdleSkillLevel, rollGearRarity } from "../data/craftingData";
@@ -465,13 +466,12 @@ function finishClassicJob(prev: GameState, job: TimedJob, focusNote: string): Ga
     const nextLvl = Math.min(def.maxLevel, lvl + 1);
     // The first restoration brings back a memory of what the hall was (data/hallMemories.ts).
     const memory = lvl === 0 && HALL_MEMORIES[def.id];
+    // A new look (Lv.4, 7, 10: game/hallStages.ts) shows its painting and gives a little Dao Insight.
+    const stage = hallStageOf(nextLvl);
+    const newLook = !memory && stage >= 2 && stage > hallStageOf(lvl);
     return {
       ...prev,
-      ...(memory
-        ? prev.pendingMoment
-          ? { hallMemoryQueue: [...(prev.hallMemoryQueue ?? []), def.id] }
-          : { pendingMoment: { kind: "hall" as const, buildingId: def.id } }
-        : {}),
+      ...(memory ? queueHallMoment(prev, def.id) : newLook ? queueHallMoment(prev, hallStageEntry(def.id, stage)) : {}),
       buildings: { ...prev.buildings, [def.id]: nextLvl },
       fame: { ...prev.fame, influence: prev.fame.influence + 4 },
       log: appendLog(prev.log, prev.day, `${def.name} ${lvl === 0 ? "constructed" : "upgraded"} to Lv.${nextLvl}${focusNote}.`),

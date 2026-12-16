@@ -6,6 +6,7 @@
 // small, pleasant returns (scripts/test-engine.ts checks the value).
 
 import type { CropKey, GameState, GearInstance, PillKey, ResourceKey, ScrollKey } from "../types/game";
+import { hallMomentFor } from "./hallStages";
 import type { PatronageVenture, VentureGood, VentureState } from "../types/patronage";
 import { PATRONAGE_RULES, patronageTier, stepTroubles, ventureFor } from "./patronage";
 import { addToInbox, uncollected, type InboxItem } from "./inbox";
@@ -238,7 +239,7 @@ export function collectParcel(state: GameState, itemId: string): GameState {
   const pm = next.pendingMoment;
   if (pm?.kind === "parcel" && pm.itemId === itemId) {
     const [nextHall, ...restHalls] = next.hallMemoryQueue ?? [];
-    next = { ...next, pendingMoment: nextHall ? { kind: "hall", buildingId: nextHall } : undefined, hallMemoryQueue: nextHall ? restHalls : next.hallMemoryQueue };
+    next = { ...next, pendingMoment: nextHall ? hallMomentFor(nextHall) : undefined, hallMemoryQueue: nextHall ? restHalls : next.hallMemoryQueue };
   }
   return next;
 }

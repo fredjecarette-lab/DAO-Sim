@@ -1581,7 +1581,7 @@ export default function App() {
       id: STATION_MINIGAME[station],
       title: station === "build" ? `Reinforce: ${job.label}` : `Focus: ${job.label}`,
       bonusLabel: `+${Math.round(ACTION_TUNING.activeBonus * 100)}% speed on this job`,
-      params: station === "build" ? { difficulty: 0.3 } : craftParamsForJob(job),
+      params: STATION_MINIGAME[station] === "craft" ? craftParamsForJob(job) : { difficulty: 0.3 },
       onDone: (result) => handleFocusJob(station, result.success),
     });
   };
@@ -3913,7 +3913,7 @@ export default function App() {
   // Moments that come by themselves (a hall memory, a gathering moment, a scene at work) take their turn like the
   // other cards, so hall memories don't chain one straight after another; the ones you just caused open at once.
   const pm = game.pendingMoment;
-  const momentKey = !pm || momentBlocked ? null : pm.kind === "hall" ? `hall:${pm.buildingId}` : pm.kind === "gather" ? `gather:${pm.nodeId}` : pm.kind === "work" ? `work:${pm.companionId}:${pm.index}` : pm.kind === "parcel" ? `parcel:${pm.itemId}` : null;
+  const momentKey = !pm || momentBlocked ? null : pm.kind === "hall" ? `hall:${pm.buildingId}` : pm.kind === "hallStage" ? `hallStage:${pm.buildingId}:${pm.stage}` : pm.kind === "gather" ? `gather:${pm.nodeId}` : pm.kind === "work" ? `work:${pm.companionId}:${pm.index}` : pm.kind === "parcel" ? `parcel:${pm.itemId}` : null;
   const momentTurn = useCardTurn(momentKey);
   const momentOpen = Boolean(pm) && !momentBlocked && (momentKey == null || momentTurn);
   const closeMoment = () => setGame((prev) => resolveMoment(prev));

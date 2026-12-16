@@ -8,6 +8,7 @@ import { QiMeterGame } from "./QiMeterGame";
 import { CauldronGame } from "./CauldronGame";
 import { GardenGame } from "./GardenGame";
 import { BuildGame } from "./BuildGame";
+import { SparGame } from "./SparGame";
 import { TribulationGame } from "./TribulationGame";
 import { MiningGame } from "./MiningGame";
 import { WoodcuttingGame } from "./WoodcuttingGame";
@@ -25,6 +26,7 @@ export const MINIGAMES: Record<MinigameId, React.FC<MinigameProps>> = {
   craft: CauldronGame,
   garden: GardenGame,
   build: BuildGame,
+  spar: SparGame,
   tribulation: TribulationGame,
   mine: MiningGame,
   chop: WoodcuttingGame,
@@ -181,6 +183,7 @@ const GLYPH: Partial<Record<MinigameId, string>> = {
   craft: "丹",
   garden: "苗",
   build: "築",
+  spar: "武",
   tribulation: "雷",
   mine: "礦",
   chop: "伐",

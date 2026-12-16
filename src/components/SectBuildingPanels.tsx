@@ -6,6 +6,7 @@ import { BUILDINGS, pavilionGatheringSeats, pavilionGatheringWarmth, pavilionGif
 import { MAX_SOIL_LEVEL, getSoilUpgrade, plotGrade } from "../data/garden";
 import {
   BUILDING_ACTIVITY,
+  BUILDING_FOR,
   BUILDING_SHORT_NAME,
   BUILDING_WORKS_UNBUILT,
   CostLine,
@@ -32,6 +33,7 @@ import { Companion, GameState } from "../types/game";
 import { JobProgressCard, buildHurry } from "./JobProgressCard";
 import { DaoImg } from "./DaoImg";
 import { getAllBuildingStages, getBuildingStageIndex } from "../data/buildingIllustrations";
+import { HALL_STAGE_GIFT, HALL_STAGE_LEVELS } from "../game/hallStages";
 import { BackLink, Button, InkIcon, Panel, ScrollHeader, Seal, Sheet, StatTile, Stagger, cx } from "./ui";
 import { AboutNote, BuildFirstNotice, ClampText, CostChipRow, LaterFold, LockNote, SubHeading, splitSoon } from "./sect/SectParts";
 
@@ -105,6 +107,18 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
   const stages = getAllBuildingStages(buildingId);
   const currentStageIndex = getBuildingStageIndex(level);
   const canUpgrade = !isMax && !busy && affordable;
+  // The hall's ladder: what each level opens, with its new looks (Lv.4, 7, 10) among them (owner, Dec 2026: “hard
+  // to know what the point of upgrading is”).
+  const ladder = [
+    ...perks.milestones,
+    ...(stages ?? [])
+      .filter((st) => st.stageIndex >= 2)
+      .map((st) => ({
+        level: HALL_STAGE_LEVELS[st.stageIndex],
+        text: `New look: ${st.stageLabel} · +${HALL_STAGE_GIFT[st.stageIndex]} Dao Insight`,
+      })),
+  ].sort((a, b) => a.level - b.level);
+  const nextUnlock = ladder.find((m) => m.level > level);
 
   return (
     <div className="space-y-4">
@@ -122,9 +136,15 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
             <dd className="min-w-0 flex-1 text-ink">{def.effectSummary(level)}</dd>
           </div>
           {!isMax && (
-            <div className="flex gap-3 pt-1.5">
+            <div className="flex gap-3 py-1.5">
               <dt className="w-10 shrink-0 font-semibold text-ink-3">Next</dt>
               <dd className="min-w-0 flex-1 font-semibold text-jade">{def.effectSummary(level + 1)}</dd>
+            </div>
+          )}
+          {nextUnlock && (
+            <div className="flex gap-3 pt-1.5">
+              <dt className="w-10 shrink-0 font-semibold text-gold">Lv.{nextUnlock.level}</dt>
+              <dd className="min-w-0 flex-1 font-semibold text-ink">{nextUnlock.text}</dd>
             </div>
           )}
         </dl>
@@ -185,13 +205,13 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
 
       {stages && (
         <Panel>
-          <ScrollHeader title="Restoration stages" meta={`${currentStageIndex + 1}/3`} />
-          <Stagger className="grid grid-cols-3 gap-2">
+          <ScrollHeader title="Restoration stages" meta={`${currentStageIndex + 1}/${stages.length}`} />
+          <Stagger className="no-scrollbar smooth-scroll -mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-0.5">
             {stages.map((st) => {
               const isCurrent = st.stageIndex === currentStageIndex;
               const isUnlocked = currentStageIndex >= st.stageIndex;
               return (
-                <div key={`${buildingId}_stage_${st.stageIndex}`} className="min-w-0">
+                <div key={`${buildingId}_stage_${st.stageIndex}`} className="w-[118px] shrink-0 snap-start">
                   <div
                     className={cx(
                       "relative aspect-[4/3] overflow-hidden rounded-lg border bg-lacquer",
@@ -229,7 +249,7 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
         </Panel>
       )}
 
-      {(perks.perLevel.length > 0 || perks.milestones.length > 0) && (
+      {(perks.perLevel.length > 0 || ladder.length > 0) && (
         <Panel>
           <ScrollHeader title="Perks" />
           {perks.perLevel.length > 0 && (
@@ -241,9 +261,9 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
               ))}
             </ul>
           )}
-          {perks.milestones.length > 0 && (
+          {ladder.length > 0 && (
             <ul className="divide-y divide-[color:var(--hairline)]">
-              {perks.milestones.map((m, i) => {
+              {ladder.map((m, i) => {
                 const reached = level >= m.level;
                 return (
                   <li key={`${m.level}_${i}`} className="flex items-center gap-2.5 py-2">
@@ -596,7 +616,10 @@ export const TrainingGroundsPanel: React.FC<{
           title="Drills"
           meta={<span className={job ? "font-semibold text-jade" : undefined}>{job ? "Grounds · 1/1" : level > 0 ? "Grounds · idle · 0/1" : `${TRAINING_DRILLS.length}`}</span>}
         />
-        <AboutNote label="How it works">Pills raise a companion’s level · finishes while you are away</AboutNote>
+        {/* What a level is for, in plain sight (owner, Dec 2026: “not sure what to do” at the Training Grounds). */}
+        <p className="-mt-1 mb-1 text-[12px] leading-snug text-ink-3">
+          Higher level · hits harder beside you · faster overseer and Hall Master
+        </p>
         <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
           {drills.now.map(drillRow)}
         </Stagger>
@@ -745,6 +768,7 @@ export const BuildingHeader: React.FC<{
         )}
         <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(28,20,14,0.92)_0%,rgba(28,20,14,0.45)_60%,rgba(28,20,14,0.12)_100%)]" />
         {overlay}
+        {usable && def && <LevelPips level={level} max={def.maxLevel} />}
         {stageLabel && !compact && (
           <span className="absolute right-2.5 top-2.5 max-w-[50%] truncate rounded-full bg-[#16171c]/75 px-2.5 py-1 text-[11px] font-semibold text-gold-2 shadow-[0_0_0_1px_rgba(217,180,101,0.45)]">
             {stageLabel}
@@ -762,7 +786,7 @@ export const BuildingHeader: React.FC<{
               {usable ? `Lv.${level}` : "Ruins"}
             </span>
           </div>
-          {!compact && <p className="sleek-hide truncate text-[12px] leading-snug text-[#eadcc0]/90">{BUILDING_ACTIVITY[buildingId]}</p>}
+          <p className="truncate text-[12px] leading-snug text-[#eadcc0]/90">{BUILDING_FOR[buildingId] ?? BUILDING_ACTIVITY[buildingId]}</p>
         </div>
       </div>
       {children}
@@ -770,3 +794,24 @@ export const BuildingHeader: React.FC<{
     </>
   );
 };
+
+/** One pip per level along the banner's top: gold up to the hall's level, a diamond where a new look begins. */
+const LevelPips: React.FC<{ level: number; max: number }> = ({ level, max }) => (
+  <span aria-hidden="true" className="absolute left-3 top-2.5 flex items-center gap-[3px]">
+    {Array.from({ length: max }, (_, i) => {
+      const n = i + 1;
+      const lit = n <= level;
+      const look = (HALL_STAGE_LEVELS as readonly number[]).includes(n) && n > 1;
+      return (
+        <span
+          key={n}
+          className={cx("block", look ? "h-[7px] w-[7px] rotate-45 rounded-[1px]" : "h-[5px] w-[5px] rounded-full")}
+          style={{
+            background: lit ? "var(--gold-2, #d6bc7c)" : "rgba(249,248,243,0.22)",
+            boxShadow: lit ? "0 0 4px rgba(214,188,124,0.7)" : "inset 0 0 0 1px rgba(249,248,243,0.35)",
+          }}
+        />
+      );
+    })}
+  </span>
+);

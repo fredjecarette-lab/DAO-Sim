@@ -18,6 +18,7 @@ import { HANGOUTS } from "../src/game/livingTogether";
 import { TRIBULATIONS } from "../src/data/cultivation/tribulations";
 import { TRAIL_TIERS } from "../src/game/trails";
 import { WALK_TIDBITS } from "../src/data/walkTidbits";
+import { HALL_ASCENT } from "../src/data/hallAscent";
 import fs from "node:fs";
 import path from "node:path";
 // The game data first: the roster and the dreams reach it through a cycle that only resolves in this order.
@@ -121,6 +122,8 @@ export function buildCatalogue(): Record<string, string[]> {
     campaign: REALM_TARGETS.flatMap((r) => [1, 2, 3].map((n) => `${r.id}_${n}`)),
     // A realm sovereign sworn to you (OathScene's Sworn ceremony; SWORN_BRIEF.md): 9:16, full screen.
     sworn: MAIDEN_QUESTLINES.map((q) => q.companionId),
+    // A sect hall's later looks, Lv.7 and Lv.10 (data/hallAscent.ts; HALLS_BRIEF.md): 16:9, banner and stage-up moment.
+    halls: Object.keys(HALL_ASCENT).flatMap((id) => [`${id}_3`, `${id}_4`]),
     // Icons that stood as seals (scripts/icons-brief.ts; cut-out squares through ArtSeal): the Dao Tree's branches,
     // nodes and keystones; pastimes with a companion; tribulations; treasure-trail slips; Spirit Walk encounters.
     dao: [...BRANCHES.map((b) => `branch_${b.key}`), ...DAO_SKILLS.map((d) => d.id), ...DAO_KEYSTONES.map((k) => k.id)],

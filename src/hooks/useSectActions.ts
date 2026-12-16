@@ -881,6 +881,10 @@ export function useSectActions(
         demon: prev.demon + (mode === "ordered" ? 5 : 0),
         buildingMasters: nextMasters,
         companions: nextCompanions,
+        // The petition paid this pair's bond reward: a later appointment to the same hall does not pay it again.
+        hallAppointments: (prev.hallAppointments ?? []).includes(`${pet.buildingId}:${comp.id}`)
+          ? prev.hallAppointments
+          : [...(prev.hallAppointments ?? []), `${pet.buildingId}:${comp.id}`],
         activeHallPetition: null,
         log: appendLog(
           prev.log,

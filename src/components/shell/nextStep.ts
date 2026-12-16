@@ -477,6 +477,42 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       action: { kind: "jump", tab: "character", sub: "skills" },
     });
   }
+  // Save review, Dec 2026: with the story waiting on brews, idle builders never reached the slip (it shows only the
+  // first step), and eleven halls stood at Lv.1 beside 117,000 stones.
+  // A build only when it can really start: paid for in full, the builders free, and a Hall Master named
+  // once you have companions (review: the slip pushed builds it couldn't start, above the story).
+  const startable = BUILDINGS.find((b) => buildBlocker(game, b.id) === null);
+  // A hall without a master while a companion has no post: worth naming one (the work goes faster).
+  const posted = new Set(Object.values(game.buildingMasters ?? {}).map((m) => m?.companionId));
+  const freeHand = game.companions.some((c) => c.recruited && !c.staysInDomain && !posted.has(c.id));
+  const needsMaster = !startable && freeHand && BUILDINGS.find((b) => (game.buildings[b.id] ?? 0) < b.maxLevel && !game.buildingMasters?.[b.id]?.companionId);
+  let buildStep: NextStep | null = null;
+  if (startable) {
+    const lvl = game.buildings[startable.id] ?? 0;
+    buildStep = {
+      id: "build",
+      glyph: "築",
+      tone: "gold",
+      title: `${lvl === 0 ? "Restore" : "Upgrade"} ${startable.name}`,
+      sub: "Builders free · you can pay",
+      cta: "Go",
+      action: { kind: "jump", tab: "sect", sub: "city" },
+    };
+  } else if (needsMaster) {
+    buildStep = {
+      id: "hall_master",
+      glyph: "師",
+      tone: "gold",
+      title: `Name a Hall Master for ${needsMaster.name}`,
+      sub: "Halls rise faster with one",
+      cta: "Go",
+      action: { kind: "jump", tab: "sect", sub: "city" },
+    };
+  }
+  // In the first realms the story leads; later it often waits hours on a brew or a level, so a build that can
+  // start now goes first.
+  const buildFirst = game.realmIndex >= 2;
+  if (buildStep && buildFirst) out.push(buildStep);
   if (beat && status && !status.met) {
     // The first condition still open: its count, and where it is worked on (a scene of two goals showed the first
     // one's “30/30” and sent you there while the other stood at 4/8).
@@ -491,6 +527,7 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       action: storyRoute(f.objectiveType),
     });
   }
+  if (buildStep && !buildFirst) out.push(buildStep);
   const huntNudge = huntStep(game);
   if (huntNudge) out.push(huntNudge);
   // Stones enough for a venture's next tier (the court's big sink): to the ledger.
@@ -504,35 +541,6 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       sub: `Tier ${venture.tier} · ${venture.cost.toLocaleString()} Stones`,
       cta: "Fund",
       action: { kind: "ventures" },
-    });
-  }
-  // A build only when it can really start: paid for in full, the builders free, and a Hall Master named
-  // once you have companions (review: the slip pushed builds it couldn't start, above the story).
-  const startable = BUILDINGS.find((b) => buildBlocker(game, b.id) === null);
-  // A hall without a master while a companion has no post: worth naming one (the work goes faster).
-  const posted = new Set(Object.values(game.buildingMasters ?? {}).map((m) => m?.companionId));
-  const freeHand = game.companions.some((c) => c.recruited && !c.staysInDomain && !posted.has(c.id));
-  const needsMaster = !startable && freeHand && BUILDINGS.find((b) => (game.buildings[b.id] ?? 0) < b.maxLevel && !game.buildingMasters?.[b.id]?.companionId);
-  if (startable) {
-    const lvl = game.buildings[startable.id] ?? 0;
-    out.push({
-      id: "build",
-      glyph: "築",
-      tone: "gold",
-      title: `${lvl === 0 ? "Restore" : "Upgrade"} ${startable.name}`,
-      sub: "Builders free · you can pay",
-      cta: "Go",
-      action: { kind: "jump", tab: "sect", sub: "city" },
-    });
-  } else if (needsMaster) {
-    out.push({
-      id: "hall_master",
-      glyph: "師",
-      tone: "gold",
-      title: `Name a Hall Master for ${needsMaster.name}`,
-      sub: "Halls rise faster with one",
-      cta: "Go",
-      action: { kind: "jump", tab: "sect", sub: "city" },
     });
   }
   if (out.length === 0) {

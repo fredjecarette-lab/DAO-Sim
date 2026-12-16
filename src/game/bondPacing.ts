@@ -127,8 +127,8 @@ export function bondScenePace(m: MilestoneSceneDef, c: Companion, state: GameSta
 }
 
 /**
- * Records when each companion's bond scenes were shared: a new scene is stamped now; a companion seen for the
- * first time (older save) is stamped at 0, so nothing already earned is held back. Returns the same state
+ * Records when each companion's bond scenes were shared: a new scene is stamped now, a companion's first one too;
+ * a save from before this was tracked is stamped at 0, so nothing already earned is held back. Returns the same state
  * when nothing changed.
  */
 export function stampBondScenes(state: GameState, now = Date.now()): GameState {
@@ -138,7 +138,9 @@ export function stampBondScenes(state: GameState, now = Date.now()): GameState {
     const rec = state.bondSceneAt?.[c.id];
     if (rec ? rec.count === n : n === 0) continue;
     next ??= { ...(state.bondSceneAt ?? {}) };
-    next[c.id] = { count: n, at: !rec ? 0 : n > rec.count ? now : rec.at };
+    // No record yet: an older save that never tracked scenes is stamped at 0 (nothing earned is held back); a save
+    // that already tracks them is seeing this companion's first scene, which starts the gap like any other.
+    next[c.id] = { count: n, at: !rec ? (state.bondSceneAt ? now : 0) : n > rec.count ? now : rec.at };
   }
   return next ? { ...state, bondSceneAt: next } : state;
 }

@@ -1,5 +1,7 @@
 import { SKILL_PLACE } from "../skills/skillPlaces";
 import { gearLore } from "../../data/martial/gearLore";
+import { hasNewLore, type LoreKind } from "../../game/itemTally";
+import { ItemLoreNotes } from "./ItemLoreNotes";
 import { dishHeal } from "../../game/combatMath";
 import { Toggle } from "../ui/Toggle";
 import { formatNum } from "../../utils/formatNum";
@@ -108,6 +110,8 @@ interface BagTabProps {
   onJump: (tab: JumpTarget, sub?: string) => void;
   /** Phase 7: dishes and tools. */
   lifeActions?: LifeSkillActions;
+  /** An item's newly opened lore notes were read (game/itemTally.ts markLoreSeen). */
+  onLoreSeen?: (kind: LoreKind, id: string) => void;
 }
 
 function buildItems(game: GameState): BagItem[] {
@@ -172,6 +176,19 @@ function buildItems(game: GameState): BagItem[] {
 const iconKind = (it: BagItem): ItemKind =>
   it.kind === "herb" ? "crop" : it.kind === "material" ? "resource" : it.kind;
 const iconKey = (it: BagItem): string => (it.kind === "gear" ? it.gear.slot : it.key);
+/** The item's lore entry (game/itemTally.ts), if its kind has one. */
+const loreOf = (it: BagItem): { kind: LoreKind; id: string } | null =>
+  it.kind === "gear"
+    ? it.gear.recipeId
+      ? { kind: "gear", id: it.gear.recipeId }
+      : null
+    : it.kind === "material"
+    ? { kind: "resource", id: it.key }
+    : it.kind === "herb"
+    ? { kind: "crop", id: it.key }
+    : it.kind === "pill" || it.kind === "scroll" || it.kind === "dish"
+    ? { kind: it.kind, id: it.key }
+    : null;
 
 const MATERIAL_SOURCE: Record<ResourceDef["category"], { text: string; tab: JumpTarget; sub: string; cta: string }> = {
   Ore: { text: "the Spirit Vein mines", tab: "sect", sub: "gather", cta: "Go to the mines" },
@@ -196,6 +213,7 @@ export const BagTab: React.FC<BagTabProps> = ({
   onUseScroll,
   onJump,
   lifeActions,
+  onLoreSeen,
 }) => {
   const [pickedFilter, setPickedFilter] = useState<BagFilter>(readBagFilter);
   const setFilter = (f: BagFilter) => {
@@ -227,8 +245,13 @@ export const BagTab: React.FC<BagTabProps> = ({
   const sheetItem = selected ?? lastSelected.current;
   const companions = game.companions.filter((c) => c.recruited && !c.staysInDomain);
 
+  // The notes read before this opening, so the ones just opened can be marked as new in the sheet.
+  const [loreReadAt, setLoreReadAt] = useState(0);
   const open = (i: BagItem) => {
     setSelKey(`${i.kind}:${i.key}`);
+    const lore = loreOf(i);
+    setLoreReadAt(lore ? game.itemLoreSeen?.[`${lore.kind}:${lore.id}`] ?? 0 : 0);
+    if (lore && hasNewLore(game, lore.kind, lore.id)) onLoreSeen?.(lore.kind, lore.id);
     setConfirmSmelt(false);
     setCompanionPick(companions[0]?.id ?? "");
   };
@@ -549,15 +572,18 @@ export const BagTab: React.FC<BagTabProps> = ({
           {shown.map((it) => {
             const isWorn = it.kind === "gear" && worn.has(it.gear.uid);
             const isKept = it.kind === "gear" && Boolean(it.gear.locked);
+            const lore = loreOf(it);
+            const newLore = Boolean(lore && hasNewLore(game, lore.kind, lore.id));
             return (
               <li key={`${it.kind}:${it.key}`} className="min-w-0">
                 <button
                   type="button"
                   onClick={() => open(it)}
                   data-bag-item={it.kind}
-                  aria-label={`${it.name}${it.count > 1 ? `, ${it.count}` : ""}${isWorn ? ", equipped" : ""}${isKept ? ", kept" : ""}`}
-                  className="pressable block w-full text-center"
+                  aria-label={`${it.name}${it.count > 1 ? `, ${it.count}` : ""}${isWorn ? ", equipped" : ""}${isKept ? ", kept" : ""}${newLore ? ", new lore" : ""}`}
+                  className="pressable relative block w-full text-center"
                 >
+                  {newLore && <span aria-hidden="true" className="lore-new-dot absolute -right-0.5 -top-0.5 z-[1] h-2.5 w-2.5 rounded-full bg-gold ring-2 ring-paper" />}
                   <ItemIcon
                     kind={iconKind(it)}
                     itemKey={iconKey(it)}
@@ -611,6 +637,7 @@ export const BagTab: React.FC<BagTabProps> = ({
           />
         )}
         {sheetItem && renderDetail(sheetItem)}
+        {sheetItem && loreOf(sheetItem) && <ItemLoreNotes game={game} lore={loreOf(sheetItem)!} readAt={loreReadAt} />}
       </Sheet>
       <SmeltSheet open={smeltOpen} onClose={() => setSmeltOpen(false)} game={game} fuseMakes={fuseMakes} care={gearCare} />
     </div>

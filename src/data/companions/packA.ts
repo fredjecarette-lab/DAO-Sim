@@ -1541,7 +1541,7 @@ const SHENLIAN: CompanionStoryPack = {
         title: "II. A Furnace for Two",
         chapterTheme: "duty",
         storyPrompt:
-          "The first dual-qi elixir in twenty years needs two cultivators circulating qi through one furnace, palms together, breath matched, for six hours. Gather Blood Orchids and Spirit Ginseng and sit across the cauldron from her.",
+          "The first dual-qi elixir in twenty years needs two cultivators circulating qi through one furnace, palms together, breath matched, for six hours. Gather Blood Orchids and Cliff Spirit Ginseng and sit across the cauldron from her.",
         completionReply:
           "*By the sixth hour your palms are slick against hers and her breath is matching yours without trying. The pill rises gold.* “Perfect,” *she says, not looking at the pill.* “Do you understand now why the elders called it indecent? It isn't the alchemy. It's that you can't lie to someone whose qi is inside your meridians.”",
         innerThought: "Six hours of his qi in my channels. Calm as a mountain lake, and so deep I couldn't feel the bottom. What is he?",
@@ -2171,7 +2171,7 @@ const HUAQIAN: CompanionStoryPack = {
         title: "II. The Second Moon",
         chapterTheme: "duty",
         storyPrompt:
-          "You find Hua Qian on the roof, coughing blood into a black sleeve: the contract poison, waking with the second full moon. She tells you, in eleven words, what it is. Bring Blood Orchids, Spirit Ginseng and Qi Pills so the Alchemy Hall can slow it.",
+          "You find Hua Qian on the roof, coughing blood into a black sleeve: the contract poison, waking with the second full moon. She tells you, in eleven words, what it is. Bring Blood Orchids, Cliff Spirit Ginseng and Qi Pills so the Alchemy Hall can slow it.",
         completionReply:
           "*The Alchemy Hall's tonic steadies her breathing. Hua Qian sits on the alchemy bench, watching you over the rim of the cup.* “Could have let it take me. Problem solved.” *You tell her that's not the kind of problem you solve. She looks away.* “...Stupid target.”",
         innerThought: "Nobody has ever paid to keep me alive. Only to keep me useful. I don't know the difference yet. I want to learn it.",

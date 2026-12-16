@@ -205,8 +205,10 @@ export function stepGatheringAndStewards(
         outpost.gatherCycleSec * 1000 * (isDestroyed ? 1.8 : 1)
       );
       const totalMs = (prog.progressMs ?? 0) + elapsedMs;
-      const completedCycles = Math.min(300, Math.floor(totalMs / cycleMs));
-      const remMs = totalMs % cycleMs;
+      // Every cycle of the time away counts (the time away is already capped at the offline window): a cap of 300
+      // cycles kept one hour of twelve and dropped the rest (save review, Dec 2026).
+      const completedCycles = Math.floor(totalMs / cycleMs);
+      const remMs = totalMs - completedCycles * cycleMs;
 
       if (completedCycles > 0) {
         if (nextResources === prev.resources) nextResources = { ...nextResources };
@@ -217,10 +219,14 @@ export function stepGatheringAndStewards(
 
         if (outpost.secondaryDrop) {
           let secEarned = 0;
-          for (let i = 0; i < completedCycles; i += 1) {
-            if (Math.random() < outpost.secondaryDrop.chance) {
-              secEarned += outpost.secondaryDrop.qty;
+          if (completedCycles <= 200) {
+            for (let i = 0; i < completedCycles; i += 1) {
+              if (Math.random() < outpost.secondaryDrop.chance) secEarned += outpost.secondaryDrop.qty;
             }
+          } else {
+            // A long time away: the expected share, its fraction rolled.
+            const expected = completedCycles * outpost.secondaryDrop.chance;
+            secEarned = (Math.floor(expected) + (Math.random() < expected % 1 ? 1 : 0)) * outpost.secondaryDrop.qty;
           }
           if (secEarned > 0) {
             if (outpost.secondaryDrop.kind === "herb") {

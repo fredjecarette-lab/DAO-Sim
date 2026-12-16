@@ -68,6 +68,9 @@ import { GATHERER_NOTES, GATHERING_MOMENTS } from "../src/data/gatheringLore";
 import { regionNotes, resolveMoment, rollGatheringMoment } from "../src/game/gatheringLore";
 import { HALL_SIGNATURE_COMPANIONS } from "../src/data/sectBuildings";
 import { GEAR_LINE_LORE } from "../src/data/martial/gearLore";
+import { ITEM_LORE } from "../src/data/itemLore";
+import { hasNewLore, itemLoreView, markLoreSeen, tallyGains } from "../src/game/itemTally";
+import { REALM_OUTPOSTS } from "../src/data/worldData";
 import { completeFinishedJobs, setCraftLootListener, stepGatheringAndStewards } from "../src/game/engine";
 import { GARDEN_MANDATE, mandateStatus } from "../src/game/gardenMandate";
 import { BULK_ORDER, createJob, stationBatchMax } from "../src/data/timedActions";
@@ -278,6 +281,18 @@ const storyFlags = [...JSON.stringify(MAIN_STORY_CHAPTERS).matchAll(/"setFlag":"
 const companionIds = new Set(defaultState().companions.map((c) => c.id));
 
 // ----------------------------------------------------------------------------- saves
+test("a realm outpost gathers for the whole time away, not one hour of it", () => {
+  const s = fresh();
+  const [rid, op] = Object.entries(REALM_OUTPOSTS)[0];
+  const key = op.primaryDrop.key;
+  const base = { ...s, realmOutposts: { [rid]: { active: true, progressMs: 0 } }, resources: { ...s.resources, [key]: 0 } } as typeof s;
+  const away = 12 * 3600_000;
+  const after = stepGatheringAndStewards(base, away, false);
+  const cycles = Math.floor(away / (op.gatherCycleSec * 1000));
+  assert.ok(cycles > 300, "twelve hours is more than 300 cycles");
+  assert.ok((after.resources[key as keyof typeof after.resources] ?? 0) >= op.primaryDrop.qty * cycles, "every cycle paid");
+  assert.equal(after.realmOutposts?.[rid]?.progressMs, away - cycles * op.gatherCycleSec * 1000);
+});
 test("a new game survives a save/load round trip", () => {
   const a = fresh();
   const b = normalizeState(JSON.parse(JSON.stringify(a)));
@@ -657,6 +672,41 @@ test("every hunting-ground piece has its own line of lore", () => {
   for (const r of lines) assert.ok(GEAR_LINE_LORE[r.id], `${r.id} has no lore`);
   for (const id of Object.keys(GEAR_LINE_LORE)) assert.ok(lines.some((r) => r.id === id), `lore for a piece that doesn't exist: ${id}`);
   assert.equal(new Set(Object.values(GEAR_LINE_LORE)).size, Object.keys(GEAR_LINE_LORE).length, "two pieces share a line");
+});
+
+test("item lore: the tally counts what comes in, opens notes II and III, and every item has its notes", () => {
+  const base = normalizeState(JSON.parse(JSON.stringify(defaultState())));
+  assert.ok(base.itemTally, "a fresh save has no tally");
+  const more = { ...base, resources: { ...base.resources, copper_ore: (base.resources.copper_ore ?? 0) + 150 } } as typeof base;
+  const t = tallyGains(base, more);
+  assert.equal((t.itemTally?.["resource:copper_ore"] ?? 0) - (base.itemTally?.["resource:copper_ore"] ?? 0), 150);
+  assert.equal(tallyGains(base, base), base, "nothing came in, yet the state changed");
+  const v = itemLoreView({ itemTally: { "resource:copper_ore": 150 } }, "resource", "copper_ore")!;
+  assert.equal(v.tier, 1);
+  assert.equal(v.notes.length, 1);
+  assert.deepEqual(v.next, { have: 150, need: 1000 });
+  assert.ok(hasNewLore({ itemTally: { "resource:copper_ore": 150 } }, "resource", "copper_ore"));
+  const seen = markLoreSeen({ ...base, itemTally: { "resource:copper_ore": 150 } } as typeof base, "resource", "copper_ore");
+  assert.ok(!hasNewLore(seen, "resource", "copper_ore"));
+  // Gear counts by recipe when a new piece arrives.
+  const r = FORGE_RECIPES.find((x) => x.slot && x.tier === 1)!;
+  const g = tallyGains(base, { ...base, inventoryGear: [createGearInstance(r, "Spirit"), ...base.inventoryGear] } as typeof base);
+  assert.equal(g.itemTally?.[`gear:${r.id}`], (base.itemTally?.[`gear:${r.id}`] ?? 0) + 1);
+  // An older save starts from what it holds.
+  const old = normalizeState({ ...JSON.parse(JSON.stringify(defaultState())), itemTally: undefined, herbs: { grass: 640 } });
+  assert.equal(old.itemTally?.["crop:grass"], 640);
+  // Every item has notes II and III, and every note belongs to an item.
+  const ids = [
+    ...RESOURCE_LIST.map((x) => `resource:${x.key}`),
+    ...Object.keys(GARDEN_CROPS).map((k) => `crop:${k}`),
+    ...PILLS.map((p) => `pill:${p.key}`),
+    ...SCROLL_RECIPES.map((x) => `scroll:${x.key}`),
+    ...DISHES.map((d) => `dish:${d.id}`),
+    ...FORGE_RECIPES.filter((x) => x.slot).map((x) => `gear:${x.id}`),
+  ];
+  for (const id of ids) assert.ok(ITEM_LORE[id]?.length === 2 && ITEM_LORE[id].every((n) => n.length > 20), `${id} has no lore`);
+  const known = new Set(ids);
+  for (const k of Object.keys(ITEM_LORE)) assert.ok(known.has(k), `lore for no item: ${k}`);
 });
 
 test("lanterns, gazetteers and petitions: earned, sealed, granted", () => {
@@ -2831,7 +2881,7 @@ test("an Immortal piece is a masterwork with a stable name and lore; legendaries
   assert.equal(asMasterwork({ ...createGearInstance(leg, "Legendary"), rarity: "Immortal" }).masterLore, undefined);
 });
 
-test("a hall rebuilds without a Hall Master, only slower; the next-step card offers it below the story", () => {
+test("a hall rebuilds without a Hall Master, only slower; the next-step card offers it below the story, then above it", () => {
   const s = fresh();
   s.stones = 1e9;
   s.resources = Object.fromEntries(Object.keys(s.resources).map((k) => [k, 1e6])) as typeof s.resources;
@@ -2843,7 +2893,10 @@ test("a hall rebuilds without a Hall Master, only slower; the next-step card off
   assert.equal(hallBuildFactor(s, b.id, null), UNMASTERED_BUILD_FACTOR);
   const ids = getNextSteps(s).map((x) => x.id);
   assert.ok(ids.includes("build"), "a build is offered without a Hall Master");
-  if (ids.includes("story")) assert.ok(ids.indexOf("story") < ids.indexOf("build"));
+  if (ids.includes("story")) assert.ok(ids.indexOf("story") < ids.indexOf("build"), "the first realms: the story leads");
+  // Later the story often waits hours on a brew: a build that can start goes first (save review, Dec 2026).
+  const later = getNextSteps({ ...s, realmIndex: 4 }).map((x) => x.id);
+  if (later.includes("story")) assert.ok(later.indexOf("build") < later.indexOf("story"));
   // A master who fits makes it faster than the plain pace.
   s.buildingMasters = { ...(s.buildingMasters ?? {}), [b.id]: { companionId: "linyue", mode: "asked" } } as typeof s.buildingMasters;
   assert.ok(hallBuildFactor(s, b.id, "S") < 1);
@@ -3386,6 +3439,10 @@ async function pacingTests() {
     const stamped = stampBondScenes(s, now);
     assert.deepEqual(stamped.bondSceneAt?.linyue, { count: 1, at: 0 });
     assert.equal(stampBondScenes(stamped, now), stamped, "nothing new: same state");
+    // A save that already tracks scenes: a companion's first one starts the gap too (it was stamped 0, so the
+    // second scene never waited).
+    const tracked = stampBondScenes({ ...s, bondSceneAt: { hanfeng: { count: 0, at: 0 } } }, now);
+    assert.deepEqual(tracked.bondSceneAt?.linyue, { count: 1, at: now });
     const later = { ...stamped, companions: stamped.companions.map((x) => (x.id === "linyue" ? { ...x, completedMilestones: [m1.id, m2.id] } : x)) };
     const lc = later.companions.find((x) => x.id === "linyue")!;
     const m3 = getCompanionMilestones(lc)[2];

@@ -2767,3 +2767,9 @@ html[data-idle] .arms-rung-yours > button::after { animation-play-state: paused;
     repeating-linear-gradient(45deg, color-mix(in srgb, var(--ink-2) 7%, transparent) 0 6px, transparent 6px 12px),
     color-mix(in srgb, var(--ink-2) 6%, var(--paper-3, #efe6d2));
 }
+
+/* Item lore (character/ItemLoreNotes.tsx): a note just opened, and the Bag tile's mark for one. */
+.lore-fresh {
+  background: rgb(176 131 43 / 0.1);
+  box-shadow: inset 2px 0 0 rgb(176 131 43 / 0.55);
+}

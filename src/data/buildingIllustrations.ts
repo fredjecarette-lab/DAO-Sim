@@ -1,16 +1,19 @@
+import { artFor } from "./artRegistry";
+import { HALL_ASCENT } from "./hallAscent";
+import { type HallStage, hallStageOf, hallStageRange, hallStagesFor } from "../game/hallStages";
+
 export interface BuildingStageArt {
-  stageIndex: 0 | 1 | 2;
+  stageIndex: HallStage;
   stageLabel: string;
   reqDesc: string;
   imageUrl: string;
   objectPosition?: string;
   imageFilter?: string;
+  /** A later look (Lv.7, Lv.10) not painted yet: it shows the grand painting in a warmer light. */
+  standIn?: boolean;
 }
 
-const BUILDING_STAGE_ART: Record<
-  string,
-  [BuildingStageArt, BuildingStageArt, BuildingStageArt]
-> = {
+const BUILDING_STAGE_ART: Record<string, [BuildingStageArt, BuildingStageArt, BuildingStageArt]> = {
   spirit_vein: [
     {
       stageIndex: 0,
@@ -233,32 +236,60 @@ const BUILDING_STAGE_ART: Record<
   ],
 };
 
-export function getBuildingStageIndex(level: number): 0 | 1 | 2 {
-  if (level <= 0) return 0;
-  if (level < 4) return 1;
-  return 2;
+/** Each hall's last level (kept here so this file needs nothing from gameData). */
+const HALL_MAX_LEVEL: Record<string, number> = {
+  spirit_vein: 15, herb_terrace: 12, alchemy_hall: 12, scripture_tower: 12, martial_arena: 15, jade_pavilion: 12,
+  shadow_hall: 12, grand_gate: 10, artifact_forge: 10, talisman_pavilion: 10, spirit_kitchen: 10,
+};
+
+/** Warmer, richer light on the grand painting while a later look waits for its own. */
+const STAND_IN_FILTER: Partial<Record<HallStage, string>> = {
+  3: "saturate(1.18) contrast(1.06) sepia(0.12)",
+  4: "saturate(1.3) contrast(1.1) sepia(0.18) brightness(1.05)",
+};
+
+export function getBuildingStageIndex(level: number): HallStage {
+  return hallStageOf(level);
 }
 
-export function getBuildingStageArt(
-  buildingId: string,
-  level: number
-): BuildingStageArt {
-  const stages = BUILDING_STAGE_ART[buildingId];
+function laterStage(buildingId: string, stage: 3 | 4, grand: BuildingStageArt): BuildingStageArt {
+  const ascent = HALL_ASCENT[buildingId];
+  const painted = artFor("halls", `${buildingId}_${stage}`, "mid");
+  return {
+    stageIndex: stage,
+    stageLabel: (stage === 3 ? ascent?.label3 : ascent?.label4) ?? grand.stageLabel,
+    reqDesc: hallStageRange(stage, HALL_MAX_LEVEL[buildingId] ?? 12),
+    imageUrl: painted ?? grand.imageUrl,
+    objectPosition: painted ? undefined : grand.objectPosition,
+    imageFilter: painted ? undefined : [grand.imageFilter, STAND_IN_FILTER[stage]].filter(Boolean).join(" "),
+    standIn: !painted,
+  };
+}
+
+/** Every look a hall can reach, ruins to the last, with the level range of each. */
+export function getAllBuildingStages(buildingId: string): BuildingStageArt[] | null {
+  const base = BUILDING_STAGE_ART[buildingId];
+  if (!base) return null;
+  const max = HALL_MAX_LEVEL[buildingId] ?? 12;
+  return hallStagesFor(max).map((st): BuildingStageArt =>
+    st === 3 || st === 4
+      ? laterStage(buildingId, st, base[2])
+      : { ...base[st as 0 | 1 | 2], reqDesc: st === 0 ? base[0].reqDesc : hallStageRange(st, max) }
+  );
+}
+
+export function getBuildingStageArt(buildingId: string, level: number): BuildingStageArt {
+  const stages = getAllBuildingStages(buildingId);
+  const stage = hallStageOf(level);
   if (!stages) {
     return {
-      stageIndex: getBuildingStageIndex(level),
+      stageIndex: stage,
       stageLabel: level === 0 ? "In Ruins" : level < 4 ? "Restored" : "Grand Sanctum",
       reqDesc: `Lv.${level}`,
       imageUrl: "/src/assets/images/sect_village_vista_1794841687084.webp",
     };
   }
-  return stages[getBuildingStageIndex(level)];
-}
-
-export function getAllBuildingStages(
-  buildingId: string
-): [BuildingStageArt, BuildingStageArt, BuildingStageArt] | null {
-  return BUILDING_STAGE_ART[buildingId] ?? null;
+  return stages[Math.min(stage, stages.length - 1)];
 }
 
 export const BUILDING_GALLERY_PLATES: {

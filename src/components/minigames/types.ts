@@ -8,6 +8,7 @@ export type MinigameId =
   | "craft"
   | "garden"
   | "build"
+  | "spar"
   | "tribulation"
   | "mine"
   | "chop"

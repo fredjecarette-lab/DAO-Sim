@@ -82,6 +82,9 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   The campaign paintings (`campaign/<realm id>_<1|2|3>`, 9:16 full screen, originals: the backdrop of each stage's
   windows in `world/CampaignScene.tsx`; until painted, the realm's painting): `CAMPAIGN_BRIEF.md`, from
   `npx tsx scripts/campaign-brief.ts --zip <out>`.
+  The sect halls' later looks (`halls/<hall id>_3` at Lv.7, `_4` at Lv.10, 16:9 "mid"; written in `src/data/hallAscent.ts`;
+  until painted, the grand painting in a warmer light; a hall reaching a new look plays a moment, `game/hallStages.ts`):
+  `HALLS_BRIEF.md`, from `npx tsx scripts/halls-brief.ts --zip <out>`.
   The Spirit Walk's roads (`src/game/walkEngine.ts`): each region's own walk strip (`walk/<zone>_<sky|far|mid|near|fore>`,
   same sizes as the common strip, seamless; per layer, the common one stands in; without a region sky the region painting
   fades in behind the hills), `together/<companion id>` (4:5, li together), `roadgifts/<companion id>` (cut-out icon, the

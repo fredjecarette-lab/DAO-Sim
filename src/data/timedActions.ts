@@ -94,15 +94,15 @@ export const STATION_LABELS: Record<JobStation, string> = {
   tempering: "Tempering Chamber",
 };
 
-export const STATION_MINIGAME: Record<JobStation, "craft" | "build"> = {
+export const STATION_MINIGAME: Record<JobStation, "craft" | "build" | "spar"> = {
   alchemy: "craft",
   forge: "craft",
   scribe: "craft",
   build: "build",
   library: "craft",
-  training: "build",
+  training: "spar",
   cooking: "craft",
-  tempering: "build",
+  tempering: "spar",
 };
 
 /** Sect building that houses each crafting station (its level = speed, batch size, queue slots). */

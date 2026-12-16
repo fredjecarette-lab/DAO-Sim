@@ -157,7 +157,7 @@ const StrollWalker: React.FC<{ route: (typeof STROLL_ROUTES)[number]; delay: num
 /** Base medallion size: follows the map width (cqw), clamped for phones and tablets. */
 const MEDAL_BASE = "clamp(56px, 19cqw, 74px)";
 
-type Tier = "ruins" | "dormant" | "restored" | "grand";
+type Tier = "ruins" | "dormant" | "restored" | "grand" | "exalted" | "sovereign";
 
 
 /** Brushed ink-wash medallion masks, baked from the original turbulence filter (scripts/bake-art.mjs). */
@@ -207,11 +207,35 @@ const MedalRing: React.FC<{ tier: Tier; ink: string }> = ({ tier, ink }) => (
         <path d="M 73 10.2 A 46 46 0 1 1 58 4.7" fill="none" stroke={ink} strokeWidth="2.4" strokeLinecap="round" opacity="0.82" />
         <path d="M 73 10.2 A 46 46 0 0 1 95.3 42" fill="none" stroke={ink} strokeWidth="4" strokeLinecap="round" opacity="0.85" />
         <path d="M 12 74 A 46 46 0 0 0 34 93.2" fill="none" stroke={ink} strokeWidth="3.2" strokeLinecap="round" opacity="0.5" />
-        {tier === "grand" && (
+        {(tier === "grand" || tier === "exalted" || tier === "sovereign") && (
           <>
-            <circle cx="50" cy="50" r="49.6" fill="none" style={{ stroke: "var(--gold-2, #d6bc7c)" }} strokeWidth="1.3" />
+            <circle cx="50" cy="50" r="49.6" fill="none" style={{ stroke: "var(--gold-2, #d6bc7c)" }} strokeWidth={tier === "grand" ? 1.3 : 2} />
             <circle cx="50" cy="0.4" r="1.9" style={{ fill: "var(--gold, #a8853a)" }} />
             <circle cx="50" cy="99.6" r="1.9" style={{ fill: "var(--gold, #a8853a)" }} />
+          </>
+        )}
+        {/* Lv.7: a second, jade ring and side studs; Lv.10: four gold studs and a vermilion inner line. */}
+        {(tier === "exalted" || tier === "sovereign") && (
+          <>
+            <circle cx="50" cy="50" r="53" fill="none" style={{ stroke: "var(--jade, #2f7d62)" }} strokeWidth="1.2" opacity="0.85" />
+            <circle cx="0.4" cy="50" r="1.9" style={{ fill: "var(--gold, #a8853a)" }} />
+            <circle cx="99.6" cy="50" r="1.9" style={{ fill: "var(--gold, #a8853a)" }} />
+          </>
+        )}
+        {tier === "sovereign" && (
+          <>
+            <circle cx="50" cy="50" r="47.4" fill="none" style={{ stroke: "var(--vermilion, #a8322a)" }} strokeWidth="1" opacity="0.8" />
+            {[45, 135, 225, 315].map((a) => (
+              <rect
+                key={a}
+                x={50 + 53 * Math.cos((a * Math.PI) / 180) - 2.2}
+                y={50 + 53 * Math.sin((a * Math.PI) / 180) - 2.2}
+                width="4.4"
+                height="4.4"
+                transform={`rotate(45 ${50 + 53 * Math.cos((a * Math.PI) / 180)} ${50 + 53 * Math.sin((a * Math.PI) / 180)})`}
+                style={{ fill: "var(--gold-2, #d6bc7c)" }}
+              />
+            ))}
           </>
         )}
       </>
@@ -367,7 +391,7 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
           const spot = MOUNTAIN_SPOTS[b.id];
           const lvl = buildings[b.id] ?? 0;
           const usable = lvl > 0 || BUILDING_WORKS_UNBUILT.has(b.id);
-          const tier: Tier = lvl <= 0 ? (usable ? "dormant" : "ruins") : lvl >= 4 ? "grand" : "restored";
+          const tier: Tier = lvl <= 0 ? (usable ? "dormant" : "ruins") : lvl >= 10 ? "sovereign" : lvl >= 7 ? "exalted" : lvl >= 4 ? "grand" : "restored";
           const constructing = constructingId === b.id;
           const affordable = Boolean(upgradeReady[b.id]) && !constructing;
           const maxed = lvl >= b.maxLevel;
@@ -375,7 +399,7 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
           const visitors = b.id === "grand_gate" ? arrivedVisitorsCount : 0;
           const name = SHORT_LABEL[b.id] ?? BUILDING_SHORT_NAME[b.id] ?? b.name;
           const art = getBuildingStageArt(b.id, lvl);
-          const scale = tier === "ruins" ? 0.86 : tier === "dormant" ? 0.92 : tier === "grand" ? 1.1 : 1;
+          const scale = tier === "ruins" ? 0.86 : tier === "dormant" ? 0.92 : tier === "sovereign" ? 1.16 : tier === "exalted" ? 1.13 : tier === "grand" ? 1.1 : 1;
           const medal = `calc(${MEDAL_BASE} * ${scale})`;
           const imgFilter =
             [art.imageFilter, tier === "ruins" ? "grayscale(1) contrast(0.92) brightness(1.06)" : tier === "dormant" ? "grayscale(0.55) contrast(0.95)" : ""]

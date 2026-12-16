@@ -1338,6 +1338,8 @@ export type PendingMoment =
   | { kind: "gather"; region: number; nodeId: string }
   | { kind: "masterwork"; gearUid: string }
   | { kind: "hall"; buildingId: string }
+  /** A hall reached a new look (game/hallStages.ts): its painting and a gift of Dao Insight. */
+  | { kind: "hallStage"; buildingId: string; stage: number }
   /** Hours worked side by side at a companion's favoured craft (game/workTogether.ts): scene 0 or 1. */
   | { kind: "work"; companionId: string; index: number }
   /** A treasure trail's casket, opened (game/trails.ts: the casket is in GameState.trails). */

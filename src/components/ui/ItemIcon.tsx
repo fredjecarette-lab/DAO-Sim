@@ -66,7 +66,11 @@ export function resolveItemArt(
   const gearType = kind === "gear" && artKey ? weaponTypeOf(artKey) : null;
   const dropIn =
     kind === "gear"
-      ? (artKey && (artFor("gear/recipe", artKey, small) || (artKey.endsWith("_shattered") && artFor("gear/recipe", artKey.slice(0, -10), small)))) ||
+      ? (artKey &&
+          (artFor("gear/recipe", artKey, small) ||
+            (artKey.endsWith("_shattered") && artFor("gear/recipe", artKey.slice(0, -10), small)) ||
+            // A regalia piece's ranks share one picture (data/martial/regalia.ts).
+            (artKey.startsWith("regalia_") && artFor("gear/recipe", artKey.replace(/_\d$/, ""), small)))) ||
         (gearType && artFor("gear/type", gearType, small)) ||
         artFor("gear/slot", key, small)
       : artFor(`items/${kind === "seed" ? "crop" : kind}`, key, small);

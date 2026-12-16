@@ -1,5 +1,6 @@
 import { duelFoe } from "../game/combatMath";
 import { GEAR_LINE_RECIPES, LEGENDARY_RECIPES, RELIC_RECIPES } from "./martial/gearLines";
+import { REGALIA_RECIPES } from "./martial/regalia";
 import { asMasterwork } from "./masterworks";
 import {
   Companion,
@@ -797,7 +798,7 @@ const BASE_SCROLL_RECIPES: ScrollDef[] = [
 ];
 
 /** Forge recipes: original gear + Phase 7 gear. Crafting XP follows the shared crafting pace. */
-export const FORGE_RECIPES: ForgeRecipeDef[] = [...BASE_FORGE_RECIPES, ...LIFE_FORGE_RECIPES, ...GEAR_LINE_RECIPES, ...LEGENDARY_RECIPES, ...RELIC_RECIPES].map((r) => ({
+export const FORGE_RECIPES: ForgeRecipeDef[] = [...BASE_FORGE_RECIPES, ...LIFE_FORGE_RECIPES, ...GEAR_LINE_RECIPES, ...LEGENDARY_RECIPES, ...RELIC_RECIPES, ...REGALIA_RECIPES].map((r) => ({
   ...r,
   xp: Math.max(r.xp, autoCraftXp(forgeDurationMs(r.minForgeLevel, 0) / 1000, r.reqSkillLevel)),
 }));

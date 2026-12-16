@@ -10,6 +10,8 @@ import { ArtThumb, PlaceBanner } from "./parts";
 import { artFor } from "../../data/artRegistry";
 import { FRONTIER_ART, SECT_ART, cityArt, domainArt } from "./art";
 import type { WorldMapNode } from "./InkWorldMap";
+import { realmHall } from "../../data/realmHalls";
+import { DOMAIN_STAGE_LABEL, courtProgress, domainStage } from "../../data/domains";
 
 /** Short plaque names for the ten realms on the travel map. */
 export const REALM_SHORT: Record<string, string> = {
@@ -90,6 +92,17 @@ export const PlaceSheet: React.FC<PlaceSheetProps> = ({
           {ownArt && <PlaceBanner src={ownArt} className="-mt-1 aspect-[16/9] w-full" />}
           {node.kind === "realm" && realm && (
             <p className="text-[12.5px] leading-relaxed text-ink-2">{realm.desc}</p>
+          )}
+          {node.kind === "realm" && realm && realmHall(realm.id) && domainStage(game, realm.id) && (
+            // Her realm, entered as her hall (RealmHall.tsx): its name, your bond and her favour at a glance.
+            <div className="flex items-center gap-2.5 rounded-lg bg-paper-4 px-3 py-2">
+              <Seal glyph="宮" tone="jade" size={26} />
+              <p className="min-w-0 flex-1 text-[12.5px] leading-snug text-ink-2">
+                <b className="text-ink">{realmHall(realm.id)!.hallName}</b>
+                <br />
+                {DOMAIN_STAGE_LABEL[domainStage(game, realm.id)!]} · 恩 {courtProgress(game, realm.id).favour ?? 0}
+              </p>
+            </div>
           )}
           {node.kind === "city" && city && <p className="text-[12.5px] leading-relaxed text-ink-2">{cityDesc(game, city)}</p>}
 

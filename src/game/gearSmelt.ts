@@ -74,7 +74,8 @@ const isSpecial = (g: GearInstance) => Boolean(g.legendary || g.rarity === "Lege
 
 /** Can this piece be smelted on its own? Never a worn or locked one. */
 export function canSmelt(state: GameState, g: GearInstance): boolean {
-  return !g.locked && !wornUids(state).has(g.uid);
+  // A realm's regalia is hers to give, not ore (game/realmHall.ts).
+  return !g.locked && !wornUids(state).has(g.uid) && !g.recipeId.startsWith("regalia_");
 }
 
 const power = (g: GearInstance) => getEffectiveGearStats(g).power;

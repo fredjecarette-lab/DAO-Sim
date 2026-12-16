@@ -26,6 +26,8 @@ import {
 import { appendLog, clampStat, queueRewardBurst } from "../game/engine";
 import { sound } from "../utils/sound";
 import { withCourtOrder } from "../game/realmCourts";
+import { askTopic, claimRegalia, courtFavour, HALL_TUNING, readPlaceNote, takeStroll } from "../game/realmHall";
+import type { RegaliaSlot } from "../data/realmHalls/types";
 
 const addFlag = (flags: string[], f?: string) => (f && !flags.includes(f) ? [...flags, f] : flags);
 
@@ -93,6 +95,8 @@ export function useDomainActions(game: GameState, setGame: Dispatch<SetStateActi
           ? updateCompanion(prev.companions, her.id, (c) => ({ ...c, affection: clampStat(c.affection + DOMAIN_TUNING.missedYouAffection) }))
           : prev.companions,
         domainCourts: patchCourt(prev, realmId, {
+          favour: (p.favour ?? 0) + courtFavour(prev, realmId),
+          favourEarned: (p.favourEarned ?? 0) + courtFavour(prev, realmId),
           visits: p.visits + 1,
           lastVisitAt: now,
           newsRead: news ? [...p.newsRead, news.id] : p.newsRead,
@@ -132,6 +136,8 @@ export function useDomainActions(game: GameState, setGame: Dispatch<SetStateActi
           corruption: clampStat(c.corruption + (opt.corruption ?? 0), -100, 100),
         })),
         domainCourts: patchCourt(prev, realmId, {
+          favour: (p.favour ?? 0) + HALL_TUNING.petition,
+          favourEarned: (p.favourEarned ?? 0) + HALL_TUNING.petition,
           openPetition: null,
           resolvedPetitions: [...p.resolvedPetitions, pet.id],
           lastScene: { title: pet.title, text: `${opt.label}\n\n${laterText(opt.outcome, opt.outcomeAfter, prev.storyFlags)}` },
@@ -279,7 +285,35 @@ export function useDomainActions(game: GameState, setGame: Dispatch<SetStateActi
     });
   };
 
+  /** Her hall (game/realmHall.ts): read a place's next note, ask her about something, stroll her realm, her regalia. */
+  const handleReadPlaceNote = (realmId: string, placeId: string) => {
+    setGame((prev) => readPlaceNote(prev, realmId, placeId) ?? prev);
+  };
+  const handleAskTopic = (realmId: string, topicId: string) => {
+    setGame((prev) => askTopic(prev, realmId, topicId) ?? prev);
+  };
+  const handleTakeStroll = (realmId: string) => {
+    setGame((prev) => {
+      const r = takeStroll(prev, realmId, Date.now());
+      if (!r) return prev;
+      sound.harvest();
+      return r.state;
+    });
+  };
+  const handleClaimRegalia = (realmId: string, slot: RegaliaSlot) => {
+    setGame((prev) => {
+      const r = claimRegalia(prev, realmId, slot);
+      if (!r) return prev;
+      sound.breakthrough();
+      return r.state;
+    });
+  };
+
   return {
+    handleReadPlaceNote,
+    handleAskTopic,
+    handleTakeStroll,
+    handleClaimRegalia,
     handleTellDream,
     handleAdvanceDream,
     handleHoldCourt,

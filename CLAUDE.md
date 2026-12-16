@@ -88,6 +88,11 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   The Forge's Refinery (Forge › Refine, `components/forge/RefinePanel.tsx`; rules `game/refinery.ts`): the anvil's painting
   `refinery/bench` (16:9 "mid") and its arts' icons `refine/<art>` (cut-out squares, `ArtSeal`): `REFINE_BRIEF.md`, from
   `npx tsx scripts/refine-brief.ts --zip <out>`.
+  The realm maidens' halls (`components/world/RealmHall.tsx`, her realm entered from the map is this scene, with its outpost, trader and people as rooms; rules
+  `game/realmHall.ts`: favour, notes, topics, strolls, regalia; words in `src/data/realmHalls/<realm>.ts`): rooms
+  `realmhall/<realm>_<hall|throne|chamber|treasury|market>` (9:16, originals as backdrops, "mid" on doors), places
+  `realmplaces/<realm>_<place>` (16:9), regalia icons `gear/recipe/regalia_<realm>_<slot>` (one picture for all three
+  ranks; recipes in `data/martial/regalia.ts`): `REALM_HALLS_BRIEF.md`, from `npx tsx scripts/realm-halls-brief.ts --zip <out>`.
   The Spirit Walk's roads (`src/game/walkEngine.ts`): each region's own walk strip (`walk/<zone>_<sky|far|mid|near|fore>`,
   same sizes as the common strip, seamless; per layer, the common one stands in; without a region sky the region painting
   fades in behind the hills), `together/<companion id>` (4:5, li together), `roadgifts/<companion id>` (cut-out icon, the

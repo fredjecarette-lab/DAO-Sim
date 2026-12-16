@@ -618,7 +618,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
             <BlueprintTeaser
               cityLocked={FORGE_RECIPES.filter((r) => r.cityExclusive && !unlockedRecipes.includes(r.id)).length}
               linesLocked={Math.max(0, ZONES.filter((z) => z.gear).length - openLines.length)}
-              legendaries={FORGE_RECIPES.filter((r) => r.legendary || r.dropOnly).length}
+              legendaries={FORGE_RECIPES.filter((r) => (r.legendary || r.dropOnly) && !r.regaliaOf).length}
             />
           )}
         </FadeSwitch>

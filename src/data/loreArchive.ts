@@ -1016,7 +1016,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
     });
   }
 
-  for (const recipe of FORGE_RECIPES.filter((r) => r.line === undefined || r.legendary)) {
+  for (const recipe of FORGE_RECIPES.filter((r) => (r.line === undefined || r.legendary) && !r.regaliaOf)) {
     const isUnlocked = discovered.has(`recipe:${recipe.id}`) || recipe.tier <= 1;
     const bs = recipe.baseStats;
     entries.push({

@@ -1143,6 +1143,9 @@ export interface ForgeRecipeDef {
   legendary?: boolean;
   /** A Son of Destiny's Fated Relic: the realm whose first conquest gives it (data/martial/campaignRelics.ts). */
   relicOf?: string;
+  /** A piece of a realm maiden's regalia (data/martial/regalia.ts): the realm, and its rank (1-3). */
+  regaliaOf?: string;
+  regaliaRank?: number;
 }
 
 export interface ScrollDef {
@@ -1656,6 +1659,16 @@ export interface DomainCourtProgress {
   lastScene?: { title: string; text: string } | null;
   /** Growth greetings already played (ids, see DomainCourtDef.growthGreetings). */
   growthSeen?: string[];
+  /** Her hall (game/realmHall.ts): her favour to spend on her realm's regalia, and all ever earned. */
+  favour?: number;
+  favourEarned?: number;
+  /** Notes read at each place of her realm (place id → 1-3). */
+  placesRead?: Record<string, number>;
+  /** Things she has told you about (topic ids). */
+  topicsHeard?: string[];
+  /** The last stroll through her realm with her, and the strolls taken (ids). */
+  strollAt?: number;
+  strollsTaken?: string[];
 }
 
 export interface HallMasterAssignment {

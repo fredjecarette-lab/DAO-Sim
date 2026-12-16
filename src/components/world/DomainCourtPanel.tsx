@@ -34,8 +34,13 @@ import { COURT_ORDER_GAIN, REALM_REGION } from "../../game/realmCourts";
 import { regionOrder } from "../../game/throneBonus";
 import { maidenLook } from "../companions/maidenLook";
 import { capClass, ThemeDivider, ThemeFrame } from "../companions/bookThemes";
+import { courtFavour } from "../../game/realmHall";
 
 export interface DomainActions {
+  handleReadPlaceNote: (realmId: string, placeId: string) => void;
+  handleAskTopic: (realmId: string, topicId: string) => void;
+  handleTakeStroll: (realmId: string) => void;
+  handleClaimRegalia: (realmId: string, slot: import("../../data/realmHalls/types").RegaliaSlot) => void;
   handleHoldCourt: (realmId: string) => void;
   handleResolveDomainPetition: (realmId: string, optionIndex: number) => void;
   handleSwearPact: (realmId: string) => void;
@@ -65,7 +70,9 @@ export const DomainCourtPanel: React.FC<{
   now: number;
   actions: DomainActions;
   onTalk: (companionId: string) => void;
-}> = ({ game, realmId, now, actions, onTalk }) => {
+  /** Inside her hall (RealmHall.tsx): the hall shows her court's name and your bond, so the first window goes. */
+  bare?: boolean;
+}> = ({ game, realmId, now, actions, onTalk, bare }) => {
   const [pages, setPages] = useState<WeddingPage[] | null>(null);
   const court = getDomainCourt(realmId);
   const stage = domainStage(game, realmId);
@@ -157,7 +164,7 @@ export const DomainCourtPanel: React.FC<{
   return (
     <div className="court-of-her book-ink space-y-4" style={look?.style}>
       {/* Where things stand */}
-      <Panel className={herPaper}>
+      {!bare && <Panel className={herPaper}>
         {frame}
         <ScrollHeader title={court.courtName} meta={throneOrder === null ? DOMAIN_STAGE_LABEL[stage] : `${DOMAIN_STAGE_LABEL[stage]} · Order ${throneOrder}`} />
         <p className="text-[12.5px] leading-relaxed text-ink-2">{court.courtDesc}</p>
@@ -176,7 +183,7 @@ export const DomainCourtPanel: React.FC<{
             You rule here as {court.playerTitle}. {her.name} is your {court.consortTitle}.
           </p>
         )}
-      </Panel>
+      </Panel>}
 
       {/* Last scene */}
       {p.lastScene && (
@@ -212,15 +219,17 @@ export const DomainCourtPanel: React.FC<{
       )}
 
       {/* Hold court */}
-      <Panel>
-        <ScrollHeader title="Hold court" meta={p.visits > 0 ? `${p.visits} visits` : "First visit"} />
+      <Panel className={bare ? herPaper : undefined}>
+
+        {bare && frame}
+        <ScrollHeader title="Hold court" meta={p.visits > 0 ? `${p.visits} ${p.visits === 1 ? "visit" : "visits"}` : "First visit"} />
         {!atCourt && p.wed ? (
           <p className="text-[12.5px] leading-relaxed text-ink-2">
             {her.name} lives at Cloudpeak · her stewards send tribute
           </p>
         ) : (
           <p className="text-[12.5px] leading-relaxed text-ink-2">
-            Tribute ≈ +{tribute.stones} Stones · news · petitions
+            Tribute ≈ +{tribute.stones} Stones · +{courtFavour(game, realmId)} favour · news · petitions
           </p>
         )}
         <div className="mt-3 flex gap-2">
@@ -235,7 +244,9 @@ export const DomainCourtPanel: React.FC<{
 
       {/* Next step: questline → pact → wedding */}
       {stage === "aligned" && (
-        <Panel>
+        <Panel className={bare ? herPaper : undefined}>
+
+          {bare && frame}
           <ScrollHeader title="Win her trust" />
           <p className="text-[12.5px] leading-relaxed text-ink-2">
             {maidenQuestDone(game, her.id)
@@ -249,7 +260,9 @@ export const DomainCourtPanel: React.FC<{
         (() => {
           const { chips, ok } = reqChips(courtReq(game, court, "pact"));
           return (
-            <Panel>
+            <Panel className={bare ? herPaper : undefined}>
+
+              {bare && frame}
               <ScrollHeader title={court.pact.name} meta="Pact" />
               <p className="text-[12.5px] leading-relaxed text-ink-2">{court.pact.desc}</p>
               <div className="mt-2 flex flex-wrap gap-1.5">
@@ -268,7 +281,9 @@ export const DomainCourtPanel: React.FC<{
         (() => {
           const { chips, ok } = reqChips(courtReq(game, court, "wedding"), WEDDING_BOND_SCENES);
           return (
-            <Panel>
+            <Panel className={bare ? herPaper : undefined}>
+
+              {bare && frame}
               <ScrollHeader title={court.wedding.name} meta="Wedding" />
               <p className="text-[12.5px] leading-relaxed text-ink-2">{court.wedding.desc}</p>
               <div className="mt-2 flex flex-wrap gap-1.5">
@@ -290,7 +305,9 @@ export const DomainCourtPanel: React.FC<{
         })()}
 
       {stage === "wed" && (
-        <Panel>
+        <Panel className={bare ? herPaper : undefined}>
+
+          {bare && frame}
           <ScrollHeader title="Where she lives" />
           <p className="text-[12.5px] leading-relaxed text-ink-2">
             {atCourt
@@ -316,7 +333,9 @@ export const DomainCourtPanel: React.FC<{
 
       {/* Chronicle */}
       {p.newsRead.length > 0 && (
-        <Panel>
+        <Panel className={bare ? herPaper : undefined}>
+
+          {bare && frame}
           <Collapse title={`News · ${p.newsRead.length}/${court.news.length}`}>
             <ul className="space-y-2.5">
               {court.news

@@ -53,6 +53,8 @@ import { FRONTIER_ART, SECT_ART, cityArt, cityShortName } from "./world/art";
 import { InkWorldMap, WorldMapNode } from "./world/InkWorldMap";
 import { PlaceSheet, REALM_SHORT } from "./world/PlaceSheet";
 import { DomainCourtPanel } from "./world/DomainCourtPanel";
+import { RealmHall } from "./world/RealmHall";
+import { realmHall } from "../data/realmHalls";
 import type { DomainActions } from "./world/DomainCourtPanel";
 import { getDomainCourt, shortName } from "../data/domains";
 
@@ -235,8 +237,9 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
   // Shared interior blocks
   // ---------------------------------------------------------------------------
 
-  const renderMerchant = (merchantName: string, greeting: string, stock: MerchantStockItem[]) => (
-    <Panel>
+  /** `bare`: without its Panel, for a window of her paper in her realm's scene (RealmHall.tsx). */
+  const wrapPanel = (bare: boolean, node: React.ReactNode) => (bare ? <>{node}</> : <Panel>{node}</Panel>);
+  const renderMerchant = (merchantName: string, greeting: string, stock: MerchantStockItem[], bare = false) => wrapPanel(bare, <>
       <ScrollHeader title={merchantName} meta={`${stock.length} wares`} />
       <p className="-mt-1 mb-2 text-[12px] italic leading-snug text-ink-3">&ldquo;{greeting}&rdquo;</p>
       <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
@@ -265,11 +268,9 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
           );
         })}
       </Stagger>
-    </Panel>
-  );
+    </>);
 
-  const renderPeople = (npcs: WorldNpcDef[]) => (
-    <Panel>
+  const renderPeople = (npcs: WorldNpcDef[], bare = false) => wrapPanel(bare, <>
       <ScrollHeader title="People" meta={`${npcs.length}`} />
       <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
         {npcs.map((npc) => {
@@ -328,8 +329,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
           );
         })}
       </Stagger>
-    </Panel>
-  );
+    </>);
 
   const interiorHeader = (title: string, subtitle: string, art: string, artClass?: string) => (
     <Panel padding="none" animate>
@@ -469,28 +469,10 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
     const atMax = !progress.active && activeOutpostCount >= MAX_ACTIVE_OUTPOSTS;
     const hasCourt = Boolean(domainActions && getDomainCourt(currentRealm.id) && !isDestroyed);
     const tabNow: RealmTab = realmTab === "court" && !hasCourt ? "outpost" : realmTab;
-
-    return (
-      <div className="space-y-4">
-        {backRow}
-        {interiorHeader(currentRealm.name, statusLabel, rulerComp?.portraitUrl ?? FRONTIER_ART, "object-[50%_20%]")}
-        <RibbonTabs<RealmTab>
-          label="Realm quarters"
-          value={tabNow}
-          onChange={setRealmTab}
-          tabs={[
-            ...(hasCourt ? [{ id: "court" as const, label: "Her Court" }] : []),
-            { id: "outpost", label: "Outpost" },
-            { id: "merchant", label: "Trader" },
-            { id: "npcs", label: "People" },
-          ]}
-        />
-        <FadeSwitch switchKey={tabNow} index={REALM_TABS.indexOf(tabNow)}>
-          {tabNow === "court" && domainActions && (
-            <DomainCourtPanel game={game} realmId={currentRealm.id} now={now} actions={domainActions} onTalk={onVisitDomain} />
-          )}
-          {tabNow === "outpost" && (
-            <Panel>
+    const outpostBody = (bare: boolean) =>
+      wrapPanel(
+        bare,
+        <>
               <ScrollHeader title={currentRealmOutpost.outpostName} meta={`${activeOutpostCount}/${MAX_ACTIVE_OUTPOSTS} active`} />
               <div className="flex items-center gap-3">
                 <ItemIcon kind="resource" itemKey={currentRealmOutpost.primaryDrop.key} size={48} />
@@ -528,8 +510,53 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
                   </Button>
                 )}
               </div>
-            </Panel>
+        </>
+      );
+
+    // A realm whose sovereign holds court is entered as her realm: a scene of its own over the whole screen, in her
+    // colours (world/RealmHall.tsx), with her outpost, trader and people among its rooms. ✕ goes back to the map.
+    if (hasCourt && domainActions && realmHall(currentRealm.id)) {
+      return (
+        <RealmHall
+          game={game}
+          realmId={currentRealm.id}
+          now={now}
+          actions={domainActions}
+          onTalk={onVisitDomain}
+          onClose={() => setInside(false)}
+          quarters={{
+            outpost: { name: currentRealmOutpost.outpostName, note: progress.active ? `${progress.totalCycles}× gathered` : "Idle", body: outpostBody(true) },
+            market: {
+              name: currentRealmOutpost.merchantName,
+              note: `${currentRealmOutpost.merchantStock.length} wares`,
+              body: renderMerchant(currentRealmOutpost.merchantName, `Allied wares from ${currentRealm.name}, Sect Master!`, currentRealmOutpost.merchantStock, true),
+            },
+            people: { name: "People", note: `${currentRealmOutpost.npcs.length} here`, body: renderPeople(currentRealmOutpost.npcs, true) },
+          }}
+        />
+      );
+    }
+
+    return (
+      <div className="space-y-4">
+        {backRow}
+        {interiorHeader(currentRealm.name, statusLabel, rulerComp?.portraitUrl ?? FRONTIER_ART, "object-[50%_20%]")}
+        <RibbonTabs<RealmTab>
+          label="Realm quarters"
+          value={tabNow}
+          onChange={setRealmTab}
+          tabs={[
+            ...(hasCourt ? [{ id: "court" as const, label: "Her Court" }] : []),
+            { id: "outpost", label: "Outpost" },
+            { id: "merchant", label: "Trader" },
+            { id: "npcs", label: "People" },
+          ]}
+        />
+        <FadeSwitch switchKey={tabNow} index={REALM_TABS.indexOf(tabNow)}>
+          {tabNow === "court" && domainActions && (
+            <DomainCourtPanel game={game} realmId={currentRealm.id} now={now} actions={domainActions} onTalk={onVisitDomain} />
           )}
+          {tabNow === "outpost" && outpostBody(false)}
           {tabNow === "merchant" &&
             (isDestroyed ? (
               <Panel>

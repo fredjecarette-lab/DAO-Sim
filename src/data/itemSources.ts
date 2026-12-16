@@ -103,7 +103,10 @@ function gearSources(r: ForgeRecipeDef): ItemSource[] {
   const zone = r.line != null ? ZONES[r.line] : undefined;
   const out: ItemSource[] = [];
   const realm = r.relicOf ? REALM_TARGETS.find((t) => t.id === r.relicOf) : undefined;
-  if (realm) {
+  const court = r.regaliaOf ? REALM_TARGETS.find((t) => t.id === r.regaliaOf) : undefined;
+  if (court) {
+    out.push({ text: `Granted by ${court.rulerName} from her treasury in ${mid(court.name)}, for her favour`, ...MAP });
+  } else if (realm) {
     out.push({ text: `Taken from ${realm.enemyName} on the first conquest of ${mid(realm.name)}; a patrol may find its echo`, tab: "expeditions", sub: "raids", cta: "To the campaigns" });
   } else if (r.dropOnly || r.legendary) {
     if (zone) out.push({ text: `Carried by ${zone.boss.name}, guardian of ${mid(zone.name)}`, ...HUNT });

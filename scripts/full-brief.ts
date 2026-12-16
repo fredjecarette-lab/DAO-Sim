@@ -160,6 +160,14 @@ const parts: Part[] = [];
   parts.push({ dir: "16_refinery", title: "Refinery", brief: "REFINE_BRIEF.md", n: count(log), note: "the Forge's anvil painting and an icon for each of its arts" });
 }
 
+// 17. The realm maidens' halls (references: each realm's painting, its sovereign, its throne-duel stage).
+{
+  const zip = path.join(stage, "realmhalls.zip");
+  const log = tsx("realm-halls-brief.ts", "--zip", zip);
+  unzipTo(zip, path.join(stage, "17_realm_halls"));
+  parts.push({ dir: "17_realm_halls", title: "Realm halls", brief: "REALM_HALLS_BRIEF.md", n: count(log), note: "each maiden's rooms, the five places of her realm, and her realm's regalia" });
+}
+
 const total = parts.reduce((s, p) => s + p.n, 0);
 const readme = [
   `# Sovereign of the Fated Dao: the full art brief (${total} pictures)`,

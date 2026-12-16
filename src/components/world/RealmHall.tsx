@@ -32,7 +32,14 @@ import {
   topicOpen,
   unheardTopics,
   unreadNotes,
+  nightBlock,
+  nightSeen,
+  NIGHT_STAGE,
+  realmNights,
+  unspentNights,
 } from "../../game/realmHall";
+import type { RealmNightDef } from "../../data/realmNights/types";
+import { markArtSeen } from "../../game/artSeen";
 import { formatDuration } from "../../data/timedActions";
 import { formatNum } from "../../utils/formatNum";
 import { personalize } from "../../game/playerName";
@@ -59,7 +66,7 @@ type Quarter = "market" | "outpost" | "people";
 export type HallQuarters = Record<Quarter, { name: string; note: string; body: React.ReactNode }>;
 const QUARTER_GLYPH: Record<Quarter, string> = { market: "市", outpost: "營", people: "民" };
 const ARRIVE_MS = 2400;
-type Moment = { kind: "topic"; id: string } | { kind: "stroll"; id: string; find: { key: ResourceKey; qty: number } | null } | { kind: "regalia"; slot: RegaliaSlot };
+type Moment = { kind: "topic"; id: string } | { kind: "stroll"; id: string; find: { key: ResourceKey; qty: number } | null } | { kind: "regalia"; slot: RegaliaSlot } | { kind: "night"; id: string };
 
 const STAGE_GLYPH: Record<DomainStage, string> = { aligned: "盟", sworn: "誓", pact: "契", wed: "囍" };
 const STAGE_SHORT: Record<DomainStage, string> = { aligned: "Aligned", sworn: "Sworn", pact: "Pact", wed: "Wed" };
@@ -75,6 +82,10 @@ export function hallArt(realmId: string, room: string, tile = false): string | u
 const placeArt = (realmId: string, placeId: string, tile = false) => artFor("realmplaces", `${realmId}_${placeId}`, tile ? "mid" : false);
 /** One of her portraits of her realm (4:5), when painted (game/realmHall.ts hallPortraits). */
 const portraitArt = (companionId: string, key: string, tile = false) => artFor("realmportraits", portraitArtId(companionId, key), tile ? "mid" : false);
+/** Her night's paintings (3:4): the front view, else the back one, and the other way round. */
+const nightArt = (companionId: string, n: RealmNightDef, side: "front" | "back", tile = false) =>
+  artFor("realmnights", `${companionId}_${n.set}_${side}`, tile ? "mid" : false) ??
+  artFor("realmnights", `${companionId}_${n.set}_${side === "front" ? "back" : "front"}`, tile ? "mid" : false);
 const realmArt = (realmId: string, tile = false) => artFor("domains", realmId, tile ? "mid" : false);
 
 export interface RealmHallProps {
@@ -258,6 +269,9 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
             </div>
           </section>
         )}
+        {room === "chambers" && realmNights(realmId).length > 0 && (
+          <Nights game={game} realmId={realmId} companionId={her.id} look={look} card={card} onOpen={(id) => setMoment({ kind: "night", id })} />
+        )}
         {room === "chambers" && <Portraits game={game} realmId={realmId} companionId={her.id} look={look} card={card} herPortrait={her.portraitUrl} />}
 
         {room === "realm" && <RealmRoom game={game} hall={hall} look={look} card={card} realmId={realmId} now={now} short={short} onPlace={(id) => go("place", id)} onStroll={() => {
@@ -374,6 +388,24 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
           );
         })()}
 
+      {moment?.kind === "night" &&
+        (() => {
+          const n = realmNights(realmId).find((x) => x.id === moment.id);
+          if (!n) return null;
+          return (
+            <NightScene
+              night={n}
+              companionId={her.id}
+              look={look}
+              portrait={her.portraitUrl}
+              herName={her.name}
+              first={!nightSeen(game, realmId, n.id)}
+              onDone={() => actions.handleSpendNight(realmId, n.id)}
+              onClose={() => setMoment(null)}
+            />
+          );
+        })()}
+
       {moment?.kind === "regalia" &&
         (() => {
           const g = heldRegalia(game, realmId)[moment.slot];
@@ -463,6 +495,7 @@ const HallRoom: React.FC<{
   const courtReady = courtReadyIn(game, realmId, now) === 0 && !p.openPetition;
   const notes = unreadNotes(game, realmId);
   const topics = unheardTopics(game, realmId);
+  const nightsWaiting = unspentNights(game, realmId);
   const strollReady = strollReadyIn(game, realmId, now) === 0;
   const claimable = REGALIA_SLOTS.filter((s) => !regaliaBlock(game, realmId, s)).length;
   const held = Object.keys(heldRegalia(game, realmId)).length;
@@ -481,8 +514,14 @@ const HallRoom: React.FC<{
       title: "Her Chambers",
       glyph: "閨",
       art: hallArt(realmId, "chamber", true) ?? herPortrait,
-      note: [topics ? `${topics} to ask` : `${(p.topicsHeard ?? []).length}/${hall.topics.length} heard`, `${hallPortraits(game, realmId).filter((x) => x.open).length}/7 portraits`].join(" · "),
-      hot: topics > 0,
+      note: [
+        topics ? `${topics} to ask` : `${(p.topicsHeard ?? []).length}/${hall.topics.length} heard`,
+        nightsWaiting ? `${nightsWaiting === 1 ? "A night" : `${nightsWaiting} nights`} waiting` : "",
+        `${hallPortraits(game, realmId).filter((x) => x.open).length}/7 portraits`,
+      ]
+        .filter(Boolean)
+        .join(" · "),
+      hot: topics > 0 || nightsWaiting > 0,
     },
     {
       room: "realm",
@@ -558,6 +597,155 @@ const HallRoom: React.FC<{
         </div>
       )}
     </>
+  );
+};
+
+const NIGHT_NUM = ["壹", "貳", "參"];
+const NIGHT_NEEDS = (n: RealmNightDef, block: "first" | "stage") => (block === "first" ? "After your first night" : `Needs ${STAGE_SHORT[NIGHT_STAGE[n.set]]}`);
+
+/** Her nights in her chambers: three, deeper each time, each over two paintings of her (data/realmNights). */
+const Nights: React.FC<{ game: GameState; realmId: string; companionId: string; look: MaidenLook; card: string; onOpen: (id: string) => void }> = ({
+  game,
+  realmId,
+  companionId,
+  look,
+  card,
+  onOpen,
+}) => (
+  <section className={cx(card, "mx-3 mt-4 px-4 pb-4 pt-5")}>
+    <ThemeFrame theme={look.theme} />
+    <div className="relative">
+      <p className="text-center text-[11px] font-bold uppercase tracking-[0.24em] text-[color:var(--book-ink)]">Her nights</p>
+      <ThemeDivider theme={look.theme} small className="mt-2" />
+      <div className="mt-3 grid grid-cols-3 gap-2">
+        {realmNights(realmId).map((n, i) => {
+          const block = nightBlock(game, realmId, n);
+          const seen = nightSeen(game, realmId, n.id);
+          const art = !block ? nightArt(companionId, n, "front", true) : undefined;
+          return (
+            <button
+              key={n.id}
+              type="button"
+              disabled={!!block}
+              onClick={() => onOpen(n.id)}
+              className={cx("rh-portrait pressable relative grid aspect-[3/4] place-items-center overflow-hidden rounded-md text-center disabled:cursor-not-allowed", block && "rh-portrait-locked")}
+            >
+              {art && <img src={art} alt="" decoding="async" className="absolute inset-0 h-full w-full object-cover object-top" />}
+              {art ? (
+                <span className="cs-dark absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/50 to-transparent px-1.5 pb-1.5 pt-6 text-left">
+                  <span className="block font-heading text-[12px] leading-tight text-white">{n.title}</span>
+                  <span className="mt-0.5 block text-[10px] font-semibold text-white/75">{seen ? "Again" : `New · +${HALL_TUNING.night} favour`}</span>
+                </span>
+              ) : (
+                <span className="relative flex flex-col items-center gap-1 p-1.5">
+                  <span className="grid h-7 w-7 place-items-center rounded-[4px] font-heading text-[14px] text-ink-3">
+                    {block ? <InkIcon name="lock" size={14} /> : NIGHT_NUM[i]}
+                  </span>
+                  <span className="text-[10.5px] font-semibold leading-tight text-ink-2">{block ? NIGHT_NEEDS(n, block) : n.title}</span>
+                </span>
+              )}
+              {!block && !seen && <span aria-hidden className="rh-dot absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-vermilion" />}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+);
+
+/** A night with her, read a page at a time over her paintings: four pages, her question, your answer, the dawn. */
+const NightScene: React.FC<{
+  night: RealmNightDef;
+  companionId: string;
+  look: MaidenLook;
+  portrait?: string;
+  herName: string;
+  first: boolean;
+  onDone: () => void;
+  onClose: () => void;
+}> = ({ night: n, companionId, look, portrait, herName, first, onDone, onClose }) => {
+  const [step, setStep] = useState(0);
+  const [answer, setAnswer] = useState<number | null>(null);
+  const [rewarded] = useState(first);
+  const front = nightArt(companionId, n, "front");
+  const back = nightArt(companionId, n, "back");
+  // Pages I-II and her question over the front painting; III-IV and the dawn over the back one.
+  const art = step < 2 || step === 4 ? front : back;
+  useEffect(() => {
+    if (art) markArtSeen(art);
+  }, [art]);
+  const pages = n.pages.length;
+  const asking = step === pages;
+  const ending = step > pages;
+  const chosen = answer !== null ? n.answers[answer] : null;
+  const next = () => setStep((s) => s + 1);
+  return (
+    <MaidenWindow
+      look={look}
+      momentKey={`night-${n.id}`}
+      pageKey={`${step}`}
+      art={art}
+      plate="tall"
+      title={n.title}
+      eyebrow={`A night with ${shortName(herName)}`}
+      portrait={portrait}
+      portraitAlt={herName}
+      onClose={onClose}
+      footer={
+        asking ? (
+          <div className="space-y-2">
+            {n.answers.map((a, i) => (
+              <button
+                key={i}
+                type="button"
+                onClick={() => {
+                  setAnswer(i);
+                  onDone();
+                  next();
+                }}
+                className="cs-choice pressable flex min-h-[48px] w-full items-center gap-3 rounded-md px-3 py-2 text-left"
+              >
+                <span aria-hidden className="cs-choice-mark grid h-7 w-7 shrink-0 place-items-center rounded-[4px] font-heading text-[13px]">
+                  {NIGHT_NUM[i]}
+                </span>
+                <span className="text-[13.5px] font-semibold leading-snug text-ink">{personalize(a.label)}</span>
+              </button>
+            ))}
+          </div>
+        ) : ending ? (
+          <>
+            {rewarded && <p className="mb-2 text-center text-[12px] font-semibold tabular-nums text-jade">+{HALL_TUNING.night} favour · +4 Affection · +3 Trust</p>}
+            <Button variant="primary" block onClick={onClose}>
+              Dawn
+            </Button>
+          </>
+        ) : (
+          <div className="flex items-center gap-3">
+            <span className="flex gap-1.5" aria-label={`Page ${step + 1} of ${pages}`}>
+              {n.pages.map((_, i) => (
+                <span key={i} className={cx("h-1.5 w-1.5 rounded-full", i <= step ? "bg-[color:var(--book-ink)]" : "bg-ink-3/30")} />
+              ))}
+            </span>
+            <Button variant="primary" className="flex-1" onClick={next}>
+              Go on
+            </Button>
+          </div>
+        )
+      }
+    >
+      {asking ? (
+        <MaidenProse text={personalize(n.ask)} />
+      ) : ending && chosen ? (
+        <div className="space-y-3">
+          <p className="text-[12.5px] font-semibold italic leading-snug text-ink-3">{personalize(chosen.label)}</p>
+          <MaidenProse text={personalize(chosen.reply)} />
+          <ThemeDivider theme={look.theme} small />
+          <MaidenProse text={personalize(n.close)} />
+        </div>
+      ) : (
+        <MaidenProse text={personalize(n.pages[step] ?? "")} />
+      )}
+    </MaidenWindow>
   );
 };
 

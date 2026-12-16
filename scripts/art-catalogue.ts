@@ -133,6 +133,8 @@ export function buildCatalogue(): Record<string, string[]> {
     realmhall: REALM_HALLS.flatMap((h) => ["hall", "throne", "chamber", "treasury", "market"].map((r) => `${h.realmId}_${r}`)),
     realmplaces: REALM_HALLS.flatMap((h) => h.places.map((p) => `${h.realmId}_${p.id}`)),
     // Her portraits of her realm, found there (game/realmHall.ts hallPortraits): 4:5.
+    // Her nights in her realm (data/realmNights): two paintings per night, 3:4.
+    realmnights: REALM_HALLS.flatMap((h) => ["robe", "silk", "couture"].flatMap((n) => ["front", "back"].map((v) => `${h.companionId}_${n}_${v}`))),
     realmportraits: REALM_HALLS.flatMap((h) => [...h.places.map((p) => p.id), "regalia", "secret"].map((k) => `${h.companionId}_${k}`)),
     refine: ["anvil", "temper", "reforge", "raise", "fuse", "pass", "smelt", "breakdown"],
     // Icons that stood as seals (scripts/icons-brief.ts; cut-out squares through ArtSeal): the Dao Tree's branches,

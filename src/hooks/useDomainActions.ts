@@ -26,7 +26,7 @@ import {
 import { appendLog, clampStat, queueRewardBurst } from "../game/engine";
 import { sound } from "../utils/sound";
 import { withCourtOrder } from "../game/realmCourts";
-import { askTopic, claimRegalia, courtFavour, HALL_TUNING, readPlaceNote, takeStroll } from "../game/realmHall";
+import { askTopic, claimRegalia, courtFavour, HALL_TUNING, readPlaceNote, spendNight, takeStroll } from "../game/realmHall";
 import type { RegaliaSlot } from "../data/realmHalls/types";
 
 const addFlag = (flags: string[], f?: string) => (f && !flags.includes(f) ? [...flags, f] : flags);
@@ -300,6 +300,9 @@ export function useDomainActions(game: GameState, setGame: Dispatch<SetStateActi
       return r.state;
     });
   };
+  const handleSpendNight = (realmId: string, nightId: string) => {
+    setGame((prev) => spendNight(prev, realmId, nightId) ?? prev);
+  };
   const handleClaimRegalia = (realmId: string, slot: RegaliaSlot) => {
     setGame((prev) => {
       const r = claimRegalia(prev, realmId, slot);
@@ -314,6 +317,7 @@ export function useDomainActions(game: GameState, setGame: Dispatch<SetStateActi
     handleAskTopic,
     handleTakeStroll,
     handleClaimRegalia,
+    handleSpendNight,
     handleTellDream,
     handleAdvanceDream,
     handleHoldCourt,

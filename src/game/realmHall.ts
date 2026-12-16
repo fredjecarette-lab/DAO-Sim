@@ -12,6 +12,9 @@ import { REALM_OUTPOSTS } from "../data/worldData";
 import { REGALIA_RARITY, REGALIA_SLOTS, regaliaId, regaliaLine, regaliaRecipe } from "../data/martial/regalia";
 import { createGearInstance } from "../data/craftingData";
 import { calculateEconomyRates, computeRomanceStage } from "../data/gameData";
+import { realmNightsOf } from "../data/realmNights";
+import type { RealmNightDef, RealmNightSet } from "../data/realmNights/types";
+import { lingerieUnlocked } from "../data/companionIllustrations";
 import { appendLog, clampStat } from "./engine";
 
 export const HALL_TUNING = {
@@ -22,6 +25,8 @@ export const HALL_TUNING = {
   note: 4,
   topic: 6,
   stroll: 8,
+  /** A night in her chambers, the first time. */
+  night: 25,
   strollCooldownMs: 3 * 3_600_000,
   /** Courts held before a place's second and third notes open. */
   noteVisits: [0, 3, 8],
@@ -327,3 +332,46 @@ export function hallPortraits(state: GameState, realmId: string): HallPortrait[]
 }
 
 export const portraitArtId = (companionId: string, key: string) => `${companionId}_${key}`;
+
+// ---------- Her nights in her chambers (data/realmNights) ----------
+
+/** The bond each night waits for; every night also waits for your first night together (her lingerie portraits). */
+export const NIGHT_STAGE: Record<RealmNightSet, DomainStage> = { robe: "sworn", silk: "pact", couture: "wed" };
+
+export function realmNights(realmId: string): RealmNightDef[] {
+  const hall = realmHall(realmId);
+  return hall ? realmNightsOf(hall.companionId) : [];
+}
+
+/** Why a night is not open yet: "first" (no night together yet), "stage" (her bond), or null. */
+export function nightBlock(state: GameState, realmId: string, n: RealmNightDef): "first" | "stage" | null {
+  const hall = realmHall(realmId);
+  const her = hall && state.companions.find((c) => c.id === hall.companionId);
+  if (!her || !lingerieUnlocked(her)) return "first";
+  return stageAtLeast(domainStage(state, realmId), NIGHT_STAGE[n.set]) ? null : "stage";
+}
+export const nightSeen = (state: GameState, realmId: string, id: string) => (courtProgress(state, realmId).nightsSeen ?? []).includes(id);
+
+export function unspentNights(state: GameState, realmId: string): number {
+  return realmNights(realmId).filter((n) => !nightBlock(state, realmId, n) && !nightSeen(state, realmId, n.id)).length;
+}
+
+/** A night spent with her: the first time favour, Affection and trust; again, only the memory. */
+export function spendNight(state: GameState, realmId: string, nightId: string): GameState | null {
+  const hall = realmHall(realmId);
+  const n = realmNights(realmId).find((x) => x.id === nightId);
+  if (!hall || !n || nightBlock(state, realmId, n)) return null;
+  if (nightSeen(state, realmId, nightId)) return state;
+  const courts = withFavour(state, realmId, HALL_TUNING.night);
+  const after = courts![realmId];
+  return {
+    ...state,
+    companions: state.companions.map((c) => {
+      if (c.id !== hall.companionId) return c;
+      const next = { ...c, affection: clampStat(c.affection + 4), trust: clampStat(c.trust + 3) };
+      next.romanceStage = computeRomanceStage(next);
+      return next;
+    }),
+    domainCourts: { ...courts, [realmId]: { ...after, nightsSeen: [...(after.nightsSeen ?? []), nightId] } },
+  };
+}

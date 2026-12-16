@@ -129,7 +129,7 @@ import { bookEventsBetween, buildCompanionBook } from "../src/game/companionBook
 import { WEDDING_BOND_SCENES } from "../src/data/domains";
 import { REALM_HALLS } from "../src/data/realmHalls";
 import { REGALIA_RECIPES, regaliaId } from "../src/data/martial/regalia";
-import { askTopic, claimRegalia, hallPortraits, heldRegalia, notesOpen, readPlaceNote, regaliaBlock, regaliaCost, takeStroll } from "../src/game/realmHall";
+import { askTopic, claimRegalia, hallPortraits, heldRegalia, nightBlock, nightSeen, realmNights, spendNight, notesOpen, readPlaceNote, regaliaBlock, regaliaCost, takeStroll } from "../src/game/realmHall";
 import { buildBlocker, getNextSteps, huntStep } from "../src/components/shell/nextStep";
 import { evaluateStoryObjective, storyConditions, syncStoryBase } from "../src/data/storyQuests";
 import { campaignStance, getActiveBondCommissions } from "../src/data/storyQuests";
@@ -4880,6 +4880,45 @@ test("realm halls: every realm maiden has a hall with five places, eight topics,
     for (const p of h.places) assert.ok(!["hall", "throne", "chamber", "treasury"].includes(p.id), `${h.realmId}: place id ${p.id} clashes with a room's painting`);
   }
   assert.equal(REGALIA_RECIPES.length, REALM_HALLS.length * 15);
+});
+
+test("realm nights: three per realm maiden, each painted, opening with the bond after the first night", () => {
+  for (const h of REALM_HALLS) {
+    const nights = realmNights(h.realmId);
+    assert.deepEqual(nights.map((n) => n.set), ["robe", "silk", "couture"], h.companionId);
+    for (const n of nights) {
+      assert.equal(n.id, `${h.companionId}_${n.set}`);
+      assert.equal(n.pages.length, 4, n.id);
+      assert.equal(n.answers.length, 3, n.id);
+      assert.ok(n.ask && n.close && n.answers.every((a) => a.label && a.reply), n.id);
+      assert.ok(["front", "back"].some((v) => existsSync(`src/art/gemini/realmnights/${h.companionId}_${n.set}_${v}.webp`)), `${n.id} painted`);
+    }
+  }
+  const h = REALM_HALLS.find((x) => x.realmId === "azure_mist_valley")!;
+  const realmId = h.realmId;
+  const base = fresh();
+  let s: GameState = {
+    ...base,
+    realmStatus: { ...base.realmStatus, [realmId]: "allied" },
+    domainCourts: { [realmId]: { visits: 0, lastVisitAt: 0, pact: false, wed: false, newsRead: [], resolvedPetitions: [] } },
+  };
+  const robe = realmNights(realmId)[0];
+  assert.equal(nightBlock(s, realmId, robe), "first", "nothing before your first night");
+  s = { ...s, companions: s.companions.map((c) => (c.id === h.companionId ? { ...c, completedMilestones: ["a", "b", "c", "d"] } : c)) };
+  const silk = realmNights(realmId)[1];
+  assert.equal(nightBlock(s, realmId, robe), "stage", "the robe night waits for her oath");
+  s = { ...s, maidenQuests: { ...(s.maidenQuests ?? {}), [h.companionId]: 99 } };
+  assert.equal(nightBlock(s, realmId, silk), "stage", "the silk night waits for the pact");
+  assert.equal(nightBlock(s, realmId, robe), null);
+  {
+    const her0 = s.companions.find((c) => c.id === h.companionId)!;
+    const after = spendNight(s, realmId, robe.id)!;
+    assert.ok(nightSeen(after, realmId, robe.id));
+    assert.equal(after.domainCourts![realmId].favour, 25);
+    assert.ok(after.companions.find((c) => c.id === h.companionId)!.affection > her0.affection);
+    assert.equal(spendNight(after, realmId, robe.id), after, "again: only the memory");
+  }
+  assert.equal(spendNight(s, realmId, silk.id), null);
 });
 
 test("realm halls: favour from notes, topics and strolls; regalia bought, ascended in place and worn as a set", () => {

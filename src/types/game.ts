@@ -1669,6 +1669,8 @@ export interface DomainCourtProgress {
   /** The last stroll through her realm with her, and the strolls taken (ids). */
   strollAt?: number;
   strollsTaken?: string[];
+  /** Her nights in her chambers spent with you (data/realmNights ids). */
+  nightsSeen?: string[];
 }
 
 export interface HallMasterAssignment {

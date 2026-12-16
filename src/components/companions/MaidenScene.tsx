@@ -35,7 +35,9 @@ export const MaidenWindow: React.FC<{
   onClose: () => void;
   footer: React.ReactNode;
   children: React.ReactNode;
-}> = ({ look, momentKey, art, plate, artFilter, title, eyebrow, portrait, portraitAlt, onClose, footer, children }) => {
+  /** A moment read in pages: each new page opens its words at the top. */
+  pageKey?: string;
+}> = ({ look, momentKey, art, plate, artFilter, title, eyebrow, portrait, portraitAlt, onClose, footer, children, pageKey }) => {
   const [titled, setTitled] = useState<string | null>(null);
   const [enlarged, setEnlarged] = useState(false);
   const showTitle = titled !== momentKey;
@@ -114,7 +116,7 @@ export const MaidenWindow: React.FC<{
             >
               <ThemeFrame theme={theme} />
               <Medallion url={portrait} glyph={look.glyph} alt={portraitAlt} size={76} />
-              <div className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-2 pt-11">
+              <div key={pageKey} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-2 pt-11">
                 {eyebrow && <p className="text-center text-[11px] font-bold uppercase tracking-[0.24em] text-[color:var(--book-ink)]">{eyebrow}</p>}
                 <h2 className="mt-1 text-center font-heading text-[22px] leading-tight text-ink">{title}</h2>
                 <ThemeDivider theme={theme} small className="mt-2" />
@@ -135,7 +137,7 @@ export const MaidenWindow: React.FC<{
 export const MaidenProse: React.FC<{ text: string }> = ({ text }) => (
   <div className="space-y-3">
     {text.split(/\n\n+/).map((para, i) => (
-      <p key={i} className={cx("whitespace-pre-line text-[14.5px] leading-[1.7] text-ink", i === 0 && "story-prose")}>
+      <p key={i} className={cx("whitespace-pre-line text-[14.5px] leading-[1.7] text-ink", i === 0 && !/^\s*[“‘"]/.test(para) && "story-prose")}>
         {sceneText(para, "text-ink-3")}
       </p>
     ))}

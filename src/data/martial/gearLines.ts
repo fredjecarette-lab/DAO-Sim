@@ -25,7 +25,7 @@ export const SLOT_SHAPE: Record<EquipSlot, { power: number; atk?: number; def?: 
 };
 
 const STYLE_NOUN: Record<CombatStyle, string> = { blade: "Sword", flyingsword: "Flying Sword", spellcraft: "Talisman Brush" };
-const STYLE_TAG: Record<CombatStyle, string> = { blade: "sword", flyingsword: "sword", spellcraft: "jade" };
+export const STYLE_TAG: Record<CombatStyle, string> = { blade: "sword", flyingsword: "sword", spellcraft: "jade" };
 
 /** A second material per zone: gathered at the location tier of the same realm (see skills/nodes.ts),
  *  so each line needs that zone's monster spoils plus that tier's mining, woodcutting or hunting. */
@@ -66,7 +66,7 @@ export const LINE_GROUND_LEVEL = [1, 7, 14, 21, 28, 35, 42, 49, 56, 63, 70, 77, 
 export const LINE_FORGING_LEVEL = LINE_GROUND_LEVEL.map((l) => Math.max(1, Math.round(l * 0.75)));
 const lineForgeHall = (zi: number) => Math.min(10, 1 + Math.floor(zi * 0.7));
 
-function lineStats(zi: number, slot: EquipSlot, mult = 1): GearStats {
+export function lineStats(zi: number, slot: EquipSlot, mult = 1): GearStats {
   const R = M.refPower[zi];
   const sh = SLOT_SHAPE[slot];
   const s: GearStats = {

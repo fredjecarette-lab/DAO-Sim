@@ -19,6 +19,8 @@ import { TRIBULATIONS } from "../src/data/cultivation/tribulations";
 import { TRAIL_TIERS } from "../src/game/trails";
 import { WALK_TIDBITS } from "../src/data/walkTidbits";
 import { HALL_ASCENT } from "../src/data/hallAscent";
+import { REALM_HALLS } from "../src/data/realmHalls";
+import { regaliaArtId } from "../src/data/martial/regalia";
 import fs from "node:fs";
 import path from "node:path";
 // The game data first: the roster and the dreams reach it through a cycle that only resolves in this order.
@@ -126,6 +128,10 @@ export function buildCatalogue(): Record<string, string[]> {
     halls: Object.keys(HALL_ASCENT).flatMap((id) => [`${id}_3`, `${id}_4`]),
     // The Forge's Refinery (forge/RefinePanel.tsx; REFINE_BRIEF.md): the anvil's painting (16:9) and its arts' icons.
     refinery: ["bench"],
+    // A realm maiden's hall (world/RealmHall.tsx; REALM_HALLS_BRIEF.md): its rooms, full-screen 9:16 backdrops, and
+    // the five places of her realm, 16:9.
+    realmhall: REALM_HALLS.flatMap((h) => ["hall", "throne", "chamber", "treasury", "market"].map((r) => `${h.realmId}_${r}`)),
+    realmplaces: REALM_HALLS.flatMap((h) => h.places.map((p) => `${h.realmId}_${p.id}`)),
     refine: ["anvil", "temper", "reforge", "raise", "fuse", "pass", "smelt", "breakdown"],
     // Icons that stood as seals (scripts/icons-brief.ts; cut-out squares through ArtSeal): the Dao Tree's branches,
     // nodes and keystones; pastimes with a companion; tribulations; treasure-trail slips; Spirit Walk encounters.
@@ -202,7 +208,7 @@ export function buildCatalogue(): Record<string, string[]> {
     treasures: TRAIL_TREASURES.map((t) => t.id),
     "gear/slot": uniq(FORGE_RECIPES.map((r) => r.slot)),
     "gear/type": WEAPON_TYPES,
-    "gear/recipe": uniq(FORGE_RECIPES.map((r) => r.id)),
+    "gear/recipe": uniq(FORGE_RECIPES.map((r) => (r.regaliaOf ? regaliaArtId(r.id) : r.id))),
     "items/resource": Object.keys(RESOURCES),
     "items/crop": Object.keys(CROP_DEFS),
     "items/seed": Object.keys(CROP_DEFS),

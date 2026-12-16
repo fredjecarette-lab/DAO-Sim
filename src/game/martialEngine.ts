@@ -13,6 +13,7 @@ import { DISHES, getDish } from "../data/skills/recipes";
 import { XP_TABLE, paceXpMult, levelForXp } from "../data/skills/xp";
 import { FORGE_RECIPES, RESOURCES, SECRET_GROVES, createGearInstance, getEffectiveGearStats, rollDropRarity } from "../data/craftingData";
 import { LEGENDARY_RECIPES, SET_BONUS, gearDropRecipe } from "../data/martial/gearLines";
+import { REGALIA_SET, regaliaRealmOf } from "../data/martial/regalia";
 import { addSkillXp } from "./skillsEngine";
 import { collectLifeBonuses } from "../data/skills/bonuses";
 import { SKILL_TUNING } from "../data/skills/tuning";
@@ -468,6 +469,8 @@ export function combatGear(state: GameState) {
     lifesteal: 0,
     spoilsPct: 0,
     sets: {} as Record<number, number>,
+    /** Worn pieces of each realm's regalia (data/martial/regalia.ts). */
+    regalia: {} as Record<string, number>,
     weaponTier: { blade: 0, flyingsword: 0, spellcraft: 0 } as Record<CombatStyle, number>,
     armorTierSum: 0,
     tooHigh: [] as GearInstance[],
@@ -497,6 +500,8 @@ export function combatGear(state: GameState) {
     out.lifesteal += eff.lifestealPct ?? 0;
     out.spoilsPct += eff.spoilsPct ?? 0;
     if (g.line !== undefined) out.sets[g.line] = (out.sets[g.line] ?? 0) + 1;
+    const realm = regaliaRealmOf(g.recipeId);
+    if (realm) out.regalia[realm] = (out.regalia[realm] ?? 0) + 1;
   }
   return out;
 }
@@ -527,6 +532,15 @@ export function huntProfile(state: GameState, rates = calculateEconomyRates(stat
       hpPct += SET_BONUS[1].hpPct;
     }
     if (n >= 6) zoneBonus[Number(line)] = { dmg: SET_BONUS[2].zoneDamage, spoils: SET_BONUS[2].zoneSpoils };
+  }
+  // A realm maiden's regalia: 2 / 3 / 5 pieces of one realm's set.
+  for (const n of Object.values(gear.regalia)) {
+    for (const b of REGALIA_SET) {
+      if (n < b.pieces) continue;
+      attackPct += "attackPct" in b ? b.attackPct : 0;
+      defensePct += "defensePct" in b ? b.defensePct : 0;
+      hpPct += "hpPct" in b ? b.hpPct : 0;
+    }
   }
   // A region's gazetteer chapters (game/gazetteers.ts): more experience (Adept) and spoils (Master) on its grounds.
   ZONES.forEach((_z, zi) => {

@@ -127,6 +127,9 @@ import { journal, journalGathering } from "../src/game/bookJournal";
 import { PAIR_ARCS } from "../src/data/companions";
 import { bookEventsBetween, buildCompanionBook } from "../src/game/companionBook";
 import { WEDDING_BOND_SCENES } from "../src/data/domains";
+import { REALM_HALLS } from "../src/data/realmHalls";
+import { REGALIA_RECIPES, regaliaId } from "../src/data/martial/regalia";
+import { askTopic, claimRegalia, heldRegalia, notesOpen, readPlaceNote, regaliaBlock, regaliaCost, takeStroll } from "../src/game/realmHall";
 import { buildBlocker, getNextSteps, huntStep } from "../src/components/shell/nextStep";
 import { evaluateStoryObjective, storyConditions, syncStoryBase } from "../src/data/storyQuests";
 import { campaignStance, getActiveBondCommissions } from "../src/data/storyQuests";
@@ -4861,4 +4864,80 @@ test("auto-equip takes your stance's own weapon over a stronger one of another s
   assert.equal(best(s("blade"), "blade").weapon, strongBlade.uid, "blade: the blade");
   // No weapon of your stance: the best you have rather than none.
   assert.ok(best(s("spellcraft"), "spellcraft").weapon, "spellcraft: still a weapon");
+});
+
+test("realm halls: every realm maiden has a hall with five places, eight topics, six strolls and five regalia", () => {
+  assert.equal(REALM_HALLS.length, DOMAIN_COURTS.length);
+  for (const h of REALM_HALLS) {
+    assert.ok(DOMAIN_COURTS.some((c) => c.realmId === h.realmId && c.companionId === h.companionId), `${h.realmId}: its court`);
+    assert.equal(h.places.length, 5, `${h.realmId} places`);
+    assert.equal(h.topics.length, 8, `${h.realmId} topics`);
+    for (const st of ["aligned", "sworn", "pact", "wed"]) assert.equal(h.topics.filter((t) => t.stage === st).length, 2, `${h.realmId}: two topics at ${st}`);
+    assert.equal(h.strolls.length, 6, `${h.realmId} strolls`);
+    for (const s of h.strolls) assert.ok(h.places.some((p) => p.id === s.placeId), `${h.realmId}: stroll ${s.id} at a real place`);
+    assert.deepEqual(h.regalia.pieces.map((p) => p.slot), ["weapon", "head", "armor", "cape", "hands"]);
+    assert.equal(new Set([...h.places.map((p) => p.id), ...h.topics.map((t) => t.id), ...h.strolls.map((s) => s.id)]).size, 19, `${h.realmId}: ids unique`);
+    for (const p of h.places) assert.ok(!["hall", "throne", "chamber", "treasury"].includes(p.id), `${h.realmId}: place id ${p.id} clashes with a room's painting`);
+  }
+  assert.equal(REGALIA_RECIPES.length, REALM_HALLS.length * 15);
+});
+
+test("realm halls: favour from notes, topics and strolls; regalia bought, ascended in place and worn as a set", () => {
+  const h = REALM_HALLS.find((x) => x.realmId === "azure_mist_valley")!;
+  const realmId = h.realmId;
+  const base = fresh();
+  let s: GameState = {
+    ...base,
+    currentLocationId: realmId,
+    activeTravel: null,
+    stones: 50_000_000,
+    skillXp: { ...base.skillXp, blade: 200_000_000, flyingsword: 200_000_000, spellcraft: 200_000_000, ironbody: 200_000_000, might: 200_000_000, vitality: 200_000_000 },
+    realmStatus: { ...base.realmStatus, [realmId]: "allied" },
+    resources: { ...base.resources, [REALM_OUTPOSTS[realmId].primaryDrop.key]: 10_000 },
+    domainCourts: { [realmId]: { visits: 0, lastVisitAt: 0, pact: false, wed: false, newsRead: [], resolvedPetitions: [] } },
+  };
+  // Notes: one open at first; a second read is refused.
+  assert.equal(notesOpen(s, realmId), 1);
+  s = readPlaceNote(s, realmId, h.places[0].id)!;
+  assert.equal(s.domainCourts![realmId].favour, 4);
+  assert.equal(readPlaceNote(s, realmId, h.places[0].id), null, "note II waits for the bond");
+  // Topics: aligned ones open, favour once.
+  const t = h.topics.find((x) => x.stage === "aligned")!;
+  s = askTopic(s, realmId, t.id)!;
+  s = askTopic(s, realmId, t.id)!;
+  assert.equal(s.domainCourts![realmId].favour, 10);
+  assert.equal(askTopic(s, realmId, h.topics.find((x) => x.stage === "wed")!.id), null, "a wedded topic waits");
+  // A stroll: favour and goods, then a rest.
+  const r = takeStroll(s, realmId, 1_000)!;
+  assert.ok(r && r.find && r.find.qty > 0);
+  s = r.state;
+  assert.equal(s.domainCourts![realmId].favour, 18);
+  assert.equal(takeStroll(s, realmId, 2_000), null, "she walks again later");
+  // Regalia: the crown is open at once; the weapon waits for the pact.
+  s = { ...s, domainCourts: { ...s.domainCourts, [realmId]: { ...s.domainCourts![realmId], favour: 5_000 } } };
+  assert.equal(regaliaBlock(s, realmId, "weapon"), "stage");
+  assert.equal(regaliaBlock(s, realmId, "head"), null);
+  const c1 = regaliaCost(s, realmId, "head", 1);
+  const got = claimRegalia(s, realmId, "head")!;
+  assert.ok(got.gear.locked && got.gear.legendary && got.gear.rarity === "Immortal");
+  assert.equal(got.state.domainCourts![realmId].favour, 5_000 - c1.favour);
+  s = got.state;
+  assert.equal(regaliaBlock(s, realmId, "head"), "stage", "rank II waits for the pact");
+  // Pact: ascend the crown in place (same uid, temper kept).
+  s = { ...s, domainCourts: { ...s.domainCourts, [realmId]: { ...s.domainCourts![realmId], pact: true } }, maidenQuests: { ...(s.maidenQuests ?? {}), [h.companionId]: 99 } };
+  s = { ...s, inventoryGear: s.inventoryGear.map((g) => (g.uid === got.gear.uid ? { ...g, temperLevel: 3 } : g)) };
+  const up = claimRegalia(s, realmId, "head")!;
+  assert.equal(up.gear.uid, got.gear.uid);
+  assert.equal(up.gear.temperLevel, 3);
+  assert.equal(up.gear.recipeId, regaliaId(realmId, "head", 2));
+  assert.equal(up.state.inventoryGear.filter((g) => g.recipeId.startsWith(`regalia_${realmId}_head`)).length, 1);
+  s = up.state;
+  for (const slot of ["hands", "cape", "armor", "weapon"] as const) s = claimRegalia(s, realmId, slot)!.state;
+  assert.equal(Object.keys(heldRegalia(s, realmId)).length, 5);
+  // Worn together they bless the hunt.
+  const worn = Object.values(heldRegalia(s, realmId));
+  const without = huntProfile({ ...s, protagonistGear: {} });
+  const withSet = huntProfile({ ...s, protagonistGear: Object.fromEntries(worn.map((g) => [g!.slot, g!.uid])) });
+  assert.ok(withSet.atk > without.atk && withSet.maxHp > without.maxHp, "the set makes you stronger");
+  assertFinite(s);
 });

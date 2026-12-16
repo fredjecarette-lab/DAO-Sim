@@ -1,0 +1,295 @@
+// A realm maiden's hall (components/world/RealmHall.tsx, content in data/realmHalls): her favour, earned at her court,
+// by reading her realm's places, by asking her about things and by strolling her realm with her; spent at her
+// treasury on her realm's regalia (data/martial/regalia.ts), five pieces in three ranks.
+// Saves keep loading: every field lives in DomainCourtProgress and is optional.
+
+import type { DomainStage } from "../types/companionStory";
+import type { GameState, GearInstance, ResourceKey } from "../types/game";
+import { courtProgress, domainStage, DOMAIN_STAGE_ORDER, getDomainCourt, stageAtLeast } from "../data/domains";
+import { realmHall } from "../data/realmHalls";
+import type { RealmPlaceDef, RealmStrollDef, RealmTopicDef, RegaliaSlot } from "../data/realmHalls/types";
+import { REALM_OUTPOSTS } from "../data/worldData";
+import { REGALIA_RARITY, REGALIA_SLOTS, regaliaId, regaliaLine, regaliaRecipe } from "../data/martial/regalia";
+import { createGearInstance } from "../data/craftingData";
+import { calculateEconomyRates, computeRomanceStage } from "../data/gameData";
+import { appendLog, clampStat } from "./engine";
+
+export const HALL_TUNING = {
+  /** Favour for holding court, × her stage. */
+  court: 10,
+  stageMult: { aligned: 1, sworn: 1.2, pact: 1.4, wed: 1.6 } as Record<DomainStage, number>,
+  petition: 15,
+  note: 4,
+  topic: 6,
+  stroll: 8,
+  strollCooldownMs: 3 * 3_600_000,
+  /** Courts held before a place's second and third notes open. */
+  noteVisits: [0, 3, 8],
+  noteStage: ["aligned", "sworn", "pact"] as DomainStage[],
+};
+
+const favourOf = (state: GameState, realmId: string) => courtProgress(state, realmId).favour ?? 0;
+export { favourOf };
+
+/** Favour added to a realm's court (both what can be spent and what was ever earned). */
+export function withFavour(state: GameState, realmId: string, n: number): GameState["domainCourts"] {
+  const p = courtProgress(state, realmId);
+  const add = Math.max(0, Math.round(n));
+  return { ...(state.domainCourts ?? {}), [realmId]: { ...p, favour: (p.favour ?? 0) + add, favourEarned: (p.favourEarned ?? 0) + add } };
+}
+
+export function courtFavour(state: GameState, realmId: string): number {
+  const stage = domainStage(state, realmId) ?? "aligned";
+  return Math.round(HALL_TUNING.court * HALL_TUNING.stageMult[stage]);
+}
+
+// ---------- Places and their notes ----------
+
+/** How many notes of a place are open now (1-3). */
+export function notesOpen(state: GameState, realmId: string): number {
+  const stage = domainStage(state, realmId);
+  const visits = courtProgress(state, realmId).visits;
+  let n = 0;
+  for (let i = 0; i < 3; i++) {
+    if (stageAtLeast(stage, HALL_TUNING.noteStage[i]) && visits >= HALL_TUNING.noteVisits[i]) n = i + 1;
+  }
+  return n;
+}
+
+/** What opens the next note of a place, compactly ("Sworn · 3 courts"), or null when all are open. */
+export function nextNoteNeeds(state: GameState, realmId: string): string | null {
+  const open = notesOpen(state, realmId);
+  if (open >= 3) return null;
+  const stage = HALL_TUNING.noteStage[open];
+  const need = HALL_TUNING.noteVisits[open];
+  const visits = courtProgress(state, realmId).visits;
+  const parts: string[] = [];
+  if (!stageAtLeast(domainStage(state, realmId), stage)) parts.push(stage === "sworn" ? "Sworn" : "Pact");
+  if (visits < need) parts.push(`${visits}/${need} courts`);
+  return parts.join(" · ");
+}
+
+export const notesRead = (state: GameState, realmId: string, placeId: string) => courtProgress(state, realmId).placesRead?.[placeId] ?? 0;
+
+/** Read the next open note of a place: favour the first time. */
+export function readPlaceNote(state: GameState, realmId: string, placeId: string): GameState | null {
+  const hall = realmHall(realmId);
+  const place = hall?.places.find((p) => p.id === placeId);
+  if (!hall || !place || !domainStage(state, realmId)) return null;
+  const read = notesRead(state, realmId, placeId);
+  if (read >= notesOpen(state, realmId)) return null;
+  const p = courtProgress(state, realmId);
+  const courts = withFavour(state, realmId, HALL_TUNING.note);
+  const after = courts![realmId];
+  return {
+    ...state,
+    domainCourts: { ...courts, [realmId]: { ...after, placesRead: { ...(p.placesRead ?? {}), [placeId]: read + 1 } } },
+  };
+}
+
+/** Lore notes waiting to be read across her realm's places. */
+export function unreadNotes(state: GameState, realmId: string): number {
+  const hall = realmHall(realmId);
+  if (!hall || !domainStage(state, realmId)) return 0;
+  const open = notesOpen(state, realmId);
+  return hall.places.reduce((n, pl) => n + Math.max(0, open - notesRead(state, realmId, pl.id)), 0);
+}
+
+// ---------- Things to ask her about ----------
+
+export function topicOpen(state: GameState, realmId: string, t: RealmTopicDef): boolean {
+  return stageAtLeast(domainStage(state, realmId), t.stage);
+}
+export const topicHeard = (state: GameState, realmId: string, id: string) => (courtProgress(state, realmId).topicsHeard ?? []).includes(id);
+
+export function unheardTopics(state: GameState, realmId: string): number {
+  const hall = realmHall(realmId);
+  if (!hall) return 0;
+  return hall.topics.filter((t) => topicOpen(state, realmId, t) && !topicHeard(state, realmId, t.id)).length;
+}
+
+/** Ask her about something: favour, Affection and Trust the first time; heard again for free. */
+export function askTopic(state: GameState, realmId: string, topicId: string): GameState | null {
+  const hall = realmHall(realmId);
+  const t = hall?.topics.find((x) => x.id === topicId);
+  if (!hall || !t || !topicOpen(state, realmId, t)) return null;
+  if (topicHeard(state, realmId, topicId)) return state;
+  const courts = withFavour(state, realmId, HALL_TUNING.topic);
+  const after = courts![realmId];
+  return {
+    ...state,
+    companions: state.companions.map((c) => {
+      if (c.id !== hall.companionId) return c;
+      const next = { ...c, affection: clampStat(c.affection + 1), trust: clampStat(c.trust + 1) };
+      next.romanceStage = computeRomanceStage(next);
+      return next;
+    }),
+    domainCourts: { ...courts, [realmId]: { ...after, topicsHeard: [...(after.topicsHeard ?? []), topicId] } },
+  };
+}
+
+// ---------- Strolls through her realm ----------
+
+export function strollReadyIn(state: GameState, realmId: string, now: number): number {
+  const at = courtProgress(state, realmId).strollAt ?? 0;
+  return at ? Math.max(0, at + HALL_TUNING.strollCooldownMs - now) : 0;
+}
+
+/** The next stroll: one not yet taken (in order), else one chosen by the day. */
+export function nextStroll(state: GameState, realmId: string): RealmStrollDef | undefined {
+  const hall = realmHall(realmId);
+  if (!hall?.strolls.length) return undefined;
+  const taken = courtProgress(state, realmId).strollsTaken ?? [];
+  return hall.strolls.find((s) => !taken.includes(s.id)) ?? hall.strolls[(state.day + taken.length) % hall.strolls.length];
+}
+
+/** What a stroll finds: a few of her realm's own goods. */
+export function strollFind(state: GameState, realmId: string): { key: ResourceKey; qty: number } | null {
+  const drop = REALM_OUTPOSTS[realmId]?.primaryDrop;
+  if (!drop) return null;
+  const stage = domainStage(state, realmId) ?? "aligned";
+  return { key: drop.key as ResourceKey, qty: Math.max(2, Math.round(drop.qty * 6 * HALL_TUNING.stageMult[stage])) };
+}
+
+export function takeStroll(state: GameState, realmId: string, now: number): { state: GameState; stroll: RealmStrollDef; place?: RealmPlaceDef; find: { key: ResourceKey; qty: number } | null } | null {
+  const hall = realmHall(realmId);
+  const stage = domainStage(state, realmId);
+  if (!hall || !stage || state.currentLocationId !== realmId || state.activeTravel) return null;
+  if (strollReadyIn(state, realmId, now) > 0) return null;
+  const stroll = nextStroll(state, realmId);
+  if (!stroll) return null;
+  const find = strollFind(state, realmId);
+  const courts = withFavour(state, realmId, HALL_TUNING.stroll);
+  const after = courts![realmId];
+  const taken = after.strollsTaken ?? [];
+  const resources = { ...state.resources };
+  if (find) resources[find.key] = (resources[find.key] ?? 0) + find.qty;
+  const place = hall.places.find((p) => p.id === stroll.placeId);
+  const her = state.companions.find((c) => c.id === hall.companionId);
+  return {
+    stroll,
+    place,
+    find,
+    state: {
+      ...state,
+      resources,
+      companions: state.companions.map((c) => {
+        if (c.id !== hall.companionId) return c;
+        const next = { ...c, affection: clampStat(c.affection + 2) };
+        next.romanceStage = computeRomanceStage(next);
+        return next;
+      }),
+      domainCourts: {
+        ...courts,
+        [realmId]: { ...after, strollAt: now, strollsTaken: taken.includes(stroll.id) ? taken : [...taken, stroll.id] },
+      },
+      log: appendLog(state.log, state.day, `Walked ${place?.name ?? "her realm"} with ${her?.name ?? "her"}.`),
+    },
+  };
+}
+
+// ---------- Her realm's regalia ----------
+
+const SLOT_WEIGHT: Record<RegaliaSlot, number> = { weapon: 1.6, armor: 1.3, head: 1, cape: 1, hands: 1 };
+const SLOT_FAVOUR: Record<RegaliaSlot, number> = { weapon: 160, armor: 100, head: 60, cape: 60, hands: 60 };
+const INCOME_HOURS = [0, 2, 4, 8];
+/** The stage a slot's first rank opens at; ranks II and III open at the pact and the wedding. */
+const SLOT_STAGE: Record<RegaliaSlot, DomainStage> = { head: "aligned", hands: "aligned", cape: "sworn", armor: "sworn", weapon: "pact" };
+const RANK_STAGE: DomainStage[] = ["aligned", "aligned", "pact", "wed"];
+
+export function regaliaStageNeeded(slot: RegaliaSlot, rank: number): DomainStage {
+  const a = SLOT_STAGE[slot];
+  const b = RANK_STAGE[rank] ?? "wed";
+  return DOMAIN_STAGE_ORDER.indexOf(a) >= DOMAIN_STAGE_ORDER.indexOf(b) ? a : b;
+}
+
+/** Every regalia piece of a realm you hold (worn or not), by slot. */
+export function heldRegalia(state: GameState, realmId: string): Partial<Record<RegaliaSlot, GearInstance>> {
+  const out: Partial<Record<RegaliaSlot, GearInstance>> = {};
+  for (const g of state.inventoryGear) {
+    const r = regaliaRecipe(g.recipeId);
+    if (!r || r.regaliaOf !== realmId) continue;
+    const slot = r.slot as RegaliaSlot;
+    const cur = out[slot];
+    if (!cur || (regaliaRecipe(cur.recipeId)?.regaliaRank ?? 0) < (r.regaliaRank ?? 0)) out[slot] = g;
+  }
+  return out;
+}
+
+export const rankOf = (g?: GearInstance) => (g ? regaliaRecipe(g.recipeId)?.regaliaRank ?? 0 : 0);
+
+export interface RegaliaCost {
+  favour: number;
+  stones: number;
+  material?: { key: ResourceKey; qty: number };
+}
+
+export function regaliaCost(state: GameState, realmId: string, slot: RegaliaSlot, rank: number): RegaliaCost {
+  const w = SLOT_WEIGHT[slot];
+  const zi = regaliaLine(realmId, rank);
+  const perSec = Math.max(0, calculateEconomyRates(state).stonesPerSec || 0);
+  const floor = 15_000 * (zi + 1) * rank * w;
+  const income = perSec * 3600 * INCOME_HOURS[rank] * w;
+  const stones = Math.round(Math.max(floor, Number.isFinite(income) ? income : 0) / 500) * 500;
+  const drop = REALM_OUTPOSTS[realmId]?.primaryDrop;
+  return {
+    favour: SLOT_FAVOUR[slot] * rank,
+    stones,
+    material: drop ? { key: drop.key as ResourceKey, qty: Math.round(30 * rank * w) } : undefined,
+  };
+}
+
+export type RegaliaBlock = "stage" | "favour" | "stones" | "material" | "max" | "absent";
+
+/** Why the next rank of a slot can't be had now (null: it can). */
+export function regaliaBlock(state: GameState, realmId: string, slot: RegaliaSlot): RegaliaBlock | null {
+  if (state.currentLocationId !== realmId || state.activeTravel) return "absent";
+  const rank = rankOf(heldRegalia(state, realmId)[slot]) + 1;
+  if (rank > 3) return "max";
+  if (!stageAtLeast(domainStage(state, realmId), regaliaStageNeeded(slot, rank))) return "stage";
+  const c = regaliaCost(state, realmId, slot, rank);
+  if (favourOf(state, realmId) < c.favour) return "favour";
+  if (state.stones < c.stones) return "stones";
+  if (c.material && (state.resources[c.material.key] ?? 0) < c.material.qty) return "material";
+  return null;
+}
+
+/** Receive (rank I) or ascend (II, III) a piece of her realm's regalia. Ascending keeps the piece: its temper, lock, wearer. */
+export function claimRegalia(state: GameState, realmId: string, slot: RegaliaSlot): { state: GameState; gear: GearInstance } | null {
+  if (!REGALIA_SLOTS.includes(slot) || regaliaBlock(state, realmId, slot)) return null;
+  const hall = realmHall(realmId);
+  const court = getDomainCourt(realmId);
+  const held = heldRegalia(state, realmId)[slot];
+  const rank = rankOf(held) + 1;
+  const recipe = regaliaRecipe(regaliaId(realmId, slot, rank));
+  if (!hall || !recipe) return null;
+  const cost = regaliaCost(state, realmId, slot, rank);
+  const fresh = createGearInstance(recipe, REGALIA_RARITY[rank]);
+  const gear: GearInstance = held
+    ? { ...fresh, uid: held.uid, temperLevel: held.temperLevel, locked: true, createdAt: held.createdAt }
+    : { ...fresh, locked: true };
+  const p = courtProgress(state, realmId);
+  const resources = { ...state.resources };
+  if (cost.material) resources[cost.material.key] = (resources[cost.material.key] ?? 0) - cost.material.qty;
+  const her = state.companions.find((c) => c.id === hall.companionId);
+  return {
+    gear,
+    state: {
+      ...state,
+      stones: state.stones - cost.stones,
+      resources,
+      inventoryGear: held ? state.inventoryGear.map((g) => (g.uid === held.uid ? gear : g)) : [...state.inventoryGear, gear],
+      domainCourts: { ...(state.domainCourts ?? {}), [realmId]: { ...p, favour: (p.favour ?? 0) - cost.favour } },
+      log: appendLog(
+        state.log,
+        state.day,
+        held ? `${her?.name ?? "She"} ascended your ${held.baseName ?? held.name}: ${gear.name}.` : `${her?.name ?? "She"} granted you ${gear.name} from ${court?.courtName ?? "her treasury"}.`
+      ),
+    },
+  };
+}
+
+/** Regalia pieces of a realm held, for the set's count shown at her treasury. */
+export function regaliaHeldCount(state: GameState, realmId: string): number {
+  return Object.keys(heldRegalia(state, realmId)).length;
+}

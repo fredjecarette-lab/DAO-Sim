@@ -293,3 +293,37 @@ export function claimRegalia(state: GameState, realmId: string, slot: RegaliaSlo
 export function regaliaHeldCount(state: GameState, realmId: string): number {
   return Object.keys(heldRegalia(state, realmId)).length;
 }
+
+// ---------- Her portraits: Easter eggs of her realm ----------
+// `realmportraits/<companion>_<place id | regalia | secret>` (4:5): her at each place of her realm (the first walk
+// there with her, or all three of its notes read), in her realm's regalia (all five pieces held), and one unguarded
+// (every note read and everything asked). Seen whole, each is kept in the Gallery (components/ArtReveal.tsx).
+
+export interface HallPortrait {
+  key: string;
+  title: string;
+  /** What opens it, compactly, while it is locked. */
+  hint: string;
+  open: boolean;
+}
+
+export function hallPortraits(state: GameState, realmId: string): HallPortrait[] {
+  const hall = realmHall(realmId);
+  if (!hall) return [];
+  const p = courtProgress(state, realmId);
+  const walked = new Set((p.strollsTaken ?? []).map((id) => hall.strolls.find((s) => s.id === id)?.placeId));
+  const allNotes = hall.places.every((pl) => notesRead(state, realmId, pl.id) >= 3);
+  const allTopics = hall.topics.every((t) => topicHeard(state, realmId, t.id));
+  return [
+    ...hall.places.map((pl) => ({
+      key: pl.id,
+      title: pl.name,
+      hint: `Walk ${pl.name.replace(/^The /, "the ")} with her`,
+      open: walked.has(pl.id) || notesRead(state, realmId, pl.id) >= 3,
+    })),
+    { key: "regalia", title: hall.regalia.setName, hint: "All five pieces of her regalia", open: regaliaHeldCount(state, realmId) >= 5 },
+    { key: "secret", title: "Unguarded", hint: "Every note read, everything asked", open: allNotes && allTopics },
+  ];
+}
+
+export const portraitArtId = (companionId: string, key: string) => `${companionId}_${key}`;

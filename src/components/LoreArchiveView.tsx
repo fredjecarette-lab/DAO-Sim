@@ -278,6 +278,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
   const artDreamEntries = useMemo(() => filteredEntries.filter((e) => e.subCategory === "Dreams Come True"), [filteredEntries]);
   const artBookEntries = useMemo(() => filteredEntries.filter((e) => e.subCategory === "Book Illustrations"), [filteredEntries]);
   const artWalkEntries = useMemo(() => filteredEntries.filter((e) => e.subCategory === "The Spirit Walk"), [filteredEntries]);
+  const artRealmEntries = useMemo(() => filteredEntries.filter((e) => e.subCategory === "Her Realm"), [filteredEntries]);
   const artStoryEntries = useMemo(() => filteredEntries.filter((e) => e.subCategory === "Story Paintings"), [filteredEntries]);
   const artItemEntries = useMemo(
     () =>
@@ -456,6 +457,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
             {gallerySection("Dreams come true", artDreamEntries, "dreams", "grid grid-cols-2 gap-2.5 sm:grid-cols-3", "aspect-[4/5]")}
             {gallerySection("Book illustrations", artBookEntries, "books", "grid grid-cols-3 gap-2", "aspect-[9/16]")}
             {gallerySection("The Spirit Walk", artWalkEntries, "sets", "grid grid-cols-1 gap-2.5 sm:grid-cols-2", "aspect-video")}
+            {gallerySection("Her realm", artRealmEntries, "maidens", "grid grid-cols-2 gap-2.5 sm:grid-cols-3", "aspect-[4/5]")}
             {gallerySection("Story paintings", artStoryEntries, "paintings", "grid grid-cols-1 gap-2.5 sm:grid-cols-2", "aspect-video")}
 
             {artCompanionEntries.some((e) => e.unlocked) && (

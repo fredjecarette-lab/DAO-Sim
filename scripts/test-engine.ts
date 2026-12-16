@@ -129,7 +129,7 @@ import { bookEventsBetween, buildCompanionBook } from "../src/game/companionBook
 import { WEDDING_BOND_SCENES } from "../src/data/domains";
 import { REALM_HALLS } from "../src/data/realmHalls";
 import { REGALIA_RECIPES, regaliaId } from "../src/data/martial/regalia";
-import { askTopic, claimRegalia, heldRegalia, notesOpen, readPlaceNote, regaliaBlock, regaliaCost, takeStroll } from "../src/game/realmHall";
+import { askTopic, claimRegalia, hallPortraits, heldRegalia, notesOpen, readPlaceNote, regaliaBlock, regaliaCost, takeStroll } from "../src/game/realmHall";
 import { buildBlocker, getNextSteps, huntStep } from "../src/components/shell/nextStep";
 import { evaluateStoryObjective, storyConditions, syncStoryBase } from "../src/data/storyQuests";
 import { campaignStance, getActiveBondCommissions } from "../src/data/storyQuests";
@@ -4913,6 +4913,9 @@ test("realm halls: favour from notes, topics and strolls; regalia bought, ascend
   s = r.state;
   assert.equal(s.domainCourts![realmId].favour, 18);
   assert.equal(takeStroll(s, realmId, 2_000), null, "she walks again later");
+  // Her portraits: the walked place's is found; regalia and the secret wait.
+  assert.equal(hallPortraits(s, realmId).length, 7);
+  assert.deepEqual(hallPortraits(s, realmId).filter((x) => x.open).map((x) => x.key), [h.strolls.find((x) => x.id === s.domainCourts![realmId].strollsTaken![0])!.placeId]);
   // Regalia: the crown is open at once; the weapon waits for the pact.
   s = { ...s, domainCourts: { ...s.domainCourts, [realmId]: { ...s.domainCourts![realmId], favour: 5_000 } } };
   assert.equal(regaliaBlock(s, realmId, "weapon"), "stage");
@@ -4934,6 +4937,8 @@ test("realm halls: favour from notes, topics and strolls; regalia bought, ascend
   s = up.state;
   for (const slot of ["hands", "cape", "armor", "weapon"] as const) s = claimRegalia(s, realmId, slot)!.state;
   assert.equal(Object.keys(heldRegalia(s, realmId)).length, 5);
+  assert.ok(hallPortraits(s, realmId).find((x) => x.key === "regalia")!.open, "all five pieces find her portrait in regalia");
+  assert.ok(!hallPortraits(s, realmId).find((x) => x.key === "secret")!.open);
   // Worn together they bless the hunt.
   const worn = Object.values(heldRegalia(s, realmId));
   const without = huntProfile({ ...s, protagonistGear: {} });

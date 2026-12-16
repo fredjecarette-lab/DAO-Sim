@@ -257,7 +257,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
     if (step.reqTrust) reqs.push({ label: `Trust ${step.reqTrust}`, met: c.trust >= step.reqTrust });
     if (step.reqStones) reqs.push({ label: `${step.reqStones} Stones`, met: stones >= step.reqStones });
     if (step.reqPills) reqs.push({ label: `${step.reqPills} Qi Pill`, met: qiPillCount >= step.reqPills });
-    if (step.reqIncense) reqs.push({ label: `${step.reqIncense} Incense`, met: incenseCount >= step.reqIncense });
+    if (step.reqIncense) reqs.push({ label: `${step.reqIncense} Velvet Lotus Incense`, met: incenseCount >= step.reqIncense });
     if (step.reqPower) reqs.push({ label: `${step.reqPower} Pwr`, met: playerPower >= step.reqPower });
     if (step.reqForgedCount) reqs.push({ label: `${step.reqForgedCount} Forged`, met: forgedCount >= step.reqForgedCount });
     (Object.entries(step.reqHerbs ?? {}) as [CropKey, number][]).forEach(([k, amt]) =>

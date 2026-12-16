@@ -71,7 +71,7 @@ function bondQuestRows(game: GameState, playerPower: number) {
         step.reqStones && game.stones < step.reqStones ? `${formatNum(step.reqStones)} Stones` : "",
         step.reqPower && playerPower < step.reqPower ? `${formatNum(step.reqPower)} Power` : "",
         step.reqPills && (game.pills.qiPill ?? 0) < step.reqPills ? `${step.reqPills} Qi Pill` : "",
-        step.reqIncense && (game.pills.lotusIncense ?? 0) < step.reqIncense ? `${step.reqIncense} Incense` : "",
+        step.reqIncense && (game.pills.lotusIncense ?? 0) < step.reqIncense ? `${step.reqIncense} Velvet Lotus Incense` : "",
         step.reqForgedCount && Math.max(game.counters?.forged ?? 0, game.inventoryGear.length) < step.reqForgedCount ? `${step.reqForgedCount}+ artifacts forged` : "",
         ...(Object.entries(step.reqHerbs ?? {}) as [CropKey, number][]).filter(([k, n]) => (game.herbs[k] ?? 0) < n).map(([k, n]) => `${n} ${CROPS[k].name}`),
         ...(Object.entries(step.reqResources ?? {}) as [ResourceKey, number][])

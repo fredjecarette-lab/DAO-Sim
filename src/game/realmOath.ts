@@ -75,7 +75,7 @@ export function oathNeeds(state: GameState, step: MaidenQuestStep, affection: nu
   const lines: NeedLine[] = [{ label: `Aff ${step.reqAffection}`, met: affection >= step.reqAffection }];
   if (step.reqStones) lines.push({ label: `${step.reqStones.toLocaleString("en-GB")} Stones`, met: state.stones >= step.reqStones });
   if (step.reqPower) lines.push({ label: `${step.reqPower} Power`, met: playerPower >= step.reqPower });
-  if (step.reqIncense) lines.push({ label: `${step.reqIncense} Lotus Incense`, met: (state.pills.lotusIncense ?? 0) >= step.reqIncense });
+  if (step.reqIncense) lines.push({ label: `${step.reqIncense} Velvet Lotus Incense`, met: (state.pills.lotusIncense ?? 0) >= step.reqIncense });
   for (const [k, n] of Object.entries(step.reqHerbs ?? {}) as [CropKey, number][])
     lines.push({ label: `${n} ${CROPS[k]?.name ?? k}`, met: (state.herbs[k] ?? 0) >= n });
   for (const [k, n] of Object.entries(step.reqResources ?? {}) as [ResourceKey, number][])

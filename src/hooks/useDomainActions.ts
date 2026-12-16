@@ -300,8 +300,8 @@ export function useDomainActions(game: GameState, setGame: Dispatch<SetStateActi
       return r.state;
     });
   };
-  const handleSpendNight = (realmId: string, nightId: string) => {
-    setGame((prev) => spendNight(prev, realmId, nightId) ?? prev);
+  const handleSpendNight = (realmId: string, nightId: string, answer?: number) => {
+    setGame((prev) => spendNight(prev, realmId, nightId, answer) ?? prev);
   };
   const handleClaimRegalia = (realmId: string, slot: RegaliaSlot) => {
     setGame((prev) => {

@@ -4919,6 +4919,24 @@ test("realm nights: three per realm maiden, each painted, opening with the bond 
     assert.equal(spendNight(after, realmId, robe.id), after, "again: only the memory");
   }
   assert.equal(spendNight(s, realmId, silk.id), null);
+  // Her book keeps the night (with what you said), a thing you asked her, and what came before the hall wrote to it.
+  {
+    const t = h.topics[0];
+    let b = spendNight(s, realmId, robe.id, 1, 5000)!;
+    b = askTopic(b, realmId, t.id, 6000)!;
+    const chaptersOf = (st: GameState) =>
+      buildCompanionBook(st, st.companions.find((c) => c.id === h.companionId)!).parts.flatMap((p) =>
+        p.items.flatMap((x) => (x.type === "chapter" ? [x.chapter] : []))
+      );
+    const ch = chaptersOf(b);
+    const night = ch.find((c) => c.key === `j:realm:night:${robe.id}`);
+    assert.ok(night && night.title === robe.title, "the night is missing from her book");
+    assert.ok(night!.blocks.some((x) => x.kind === "you" && x.text === personalize(robe.answers[1].label)), "your answer is missing");
+    assert.ok(ch.some((c) => c.key === `j:realm:topic:${t.id}`), "what you asked her is missing");
+    const older = { ...b, bookJournal: {}, domainCourts: { ...b.domainCourts, [realmId]: { ...b.domainCourts![realmId], strollsTaken: [h.strolls[0].id] } } };
+    const ch2 = chaptersOf(older);
+    for (const k of [`night:${robe.id}`, `topic:${t.id}`, `stroll:${h.strolls[0].id}`]) assert.ok(ch2.some((c) => c.key === `j:realm:${k}`), `${k} not brought into her book`);
+  }
 });
 
 test("realm halls: favour from notes, topics and strolls; regalia bought, ascended in place and worn as a set", () => {

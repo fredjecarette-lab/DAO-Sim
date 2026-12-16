@@ -30,6 +30,9 @@ export type JournalEntry =
   | { k: "word"; event: string; text: string; thought?: string; at: number }
   /** A moment on the Spirit Walk with her at your side: her story, a memory, a romantic or a private hour. */
   | { k: "walk"; kind: "story" | "memory" | "everyday" | "romance" | "intimate" | "together"; title: string; scene: string; you: string; outcome: string; art?: { category: string; id: string; wide?: boolean }; keepsake?: { name: string; desc: string }; at: number }
+  /** In her realm's hall (game/realmHall.ts): a thing you asked her, a walk through her realm, a night in her chambers
+   * (with the answer you gave). Only ids: the words are in data/realmHalls and data/realmNights. */
+  | { k: "realm"; kind: "topic" | "stroll" | "night"; realmId: string; id: string; answer?: number; at: number }
   /** A gathering she was at: who came and what was said. */
   | { k: "gathering"; occasion: string; guests: string[]; turns: { you?: string; note?: string; lines: JournalLine[]; fade?: boolean }[]; at: number };
 

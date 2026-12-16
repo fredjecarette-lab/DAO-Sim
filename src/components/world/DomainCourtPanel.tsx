@@ -40,7 +40,7 @@ export interface DomainActions {
   handleReadPlaceNote: (realmId: string, placeId: string) => void;
   handleAskTopic: (realmId: string, topicId: string) => void;
   handleTakeStroll: (realmId: string) => void;
-  handleSpendNight: (realmId: string, nightId: string) => void;
+  handleSpendNight: (realmId: string, nightId: string, answer?: number) => void;
   handleClaimRegalia: (realmId: string, slot: import("../../data/realmHalls/types").RegaliaSlot) => void;
   handleHoldCourt: (realmId: string) => void;
   handleResolveDomainPetition: (realmId: string, optionIndex: number) => void;

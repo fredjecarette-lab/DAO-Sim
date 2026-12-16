@@ -470,7 +470,7 @@ export const COMPANION_ART_SETS: Partial<Record<string, string[]>> = {
     "/src/assets/images/char_waner_base_1794906402409.webp",
     "/src/assets/images/char_waner_alt1_1794906627171.webp",
     "/src/assets/images/waner_shadow_alt2_1794995945314.webp",
-    "/src/assets/images/waner_evening_alt3_1794995946921.webp",
+    "/src/assets/images/waner_candlelight_alt4_1794995948234.webp", // evening_alt3 had four arms (owner, Dec 2026)
     "/src/assets/images/waner_lingerie_alt4.webp",
   ],
   qingxue: [

@@ -1,7 +1,8 @@
 // Brief for Gemini: the realm maidens' halls (components/world/RealmHall.tsx, words in src/data/realmHalls):
 // - `realmhall/<realm>_hall`, `_throne`, `_chamber`, `_treasury`: 9:16, the full-screen backdrop of each room;
 // - `realmplaces/<realm>_<place id>`: 16:9, the five places of her realm (backdrop, tile and strolls);
-// - `gear/recipe/regalia_<realm>_<slot>`: cut-out squares, the five pieces of her realm's regalia.
+// - `gear/recipe/regalia_<realm>_<slot>`: cut-out squares, the five pieces of her realm's regalia;
+// - `realmportraits/<her id>_<place|regalia|secret>`: 4:5, her portraits found in her realm.
 // Until painted, rooms show the realm's painting (domains/<realm>) and regalia their slot's drawing.
 // Writes docs/gemini-content/REALM_HALLS_BRIEF.md; lists only what's still missing.
 //   npx tsx scripts/realm-halls-brief.ts [--zip <out.zip>]
@@ -18,7 +19,7 @@ const cell = (s: string) => s.replace(/\|/g, "/").replace(/\n/g, " ");
 /** The writers' notes name a shape; the brief's format lines rule, so drop it from the description. */
 const noShape = (s: string) => s.replace(/\s*(?:Vertical |Portrait |Landscape )?(?:9:16|4:5|16:9)(?: portrait| landscape)?[,.;]?/gi, "").replace(/;\s*$/, ".").trim();
 
-type Row = { file: string; kind: "room" | "place" | "regalia"; what: string; realmId: string };
+type Row = { file: string; kind: "room" | "place" | "regalia" | "portrait"; what: string; realmId: string };
 
 const TREASURY = (name: string, setName: string) =>
   `${name}'s treasury vault, empty of people: the five pieces of the ${setName} displayed on stands and racks in her realm's colours (a weapon, a crown or headpiece, a robe of armour on a form, a mantle, a pair of gauntlets), lamplight on lacquer and gold, treasure chests, her realm's emblem carved above.`;
@@ -41,6 +42,16 @@ function build() {
     for (const piece of h.regalia.pieces) {
       const id = `regalia_${h.realmId}_${piece.slot}`;
       if (!artFile("gear/recipe", id)) rows.push({ file: `gear/recipe/${id}`, kind: "regalia", what: `**${piece.name}** (${piece.slot}). ${piece.art}`, realmId: h.realmId });
+    }
+    // Her portraits, found in her realm (game/realmHall.ts hallPortraits): one per place, her regalia, and unguarded.
+    const portraits: [string, string][] = [
+      ...h.places.map((p): [string, string] => [p.id, `**${name} at ${p.name}**, walking it with the Sovereign: a pose of her own there (not standing to attention), the place behind her as in \`realmplaces/${h.realmId}_${p.id}\` (${noShape(p.desc)})`]),
+      ["regalia", `**${name} in her ${h.regalia.setName}**, the realm's regalia worn by herself for once, every piece in her colours (${h.regalia.pieces.map((x) => x.name).join(", ")}), proud and armed, a sovereign at war.`],
+      ["secret", `**${name}, unguarded**: alone with the Sovereign late in her private chambers, crown and court robes set aside, hair down, in a silk robe or lingerie (skin shown, tasteful), relaxed and warm, smiling at him: the woman no one in her court ever sees.`],
+    ];
+    for (const [key, what] of portraits) {
+      const id = `${h.companionId}_${key}`;
+      if (!artFile("realmportraits", id)) rows.push({ file: `realmportraits/${id}`, kind: "portrait", what, realmId: h.realmId });
     }
   }
   const by = (k: Row["kind"]) => rows.filter((r) => r.kind === k);
@@ -109,7 +120,23 @@ function build() {
       ""
     );
   }
-  L.push("## What to deliver", "```", "realmhall/<realm id>_<hall|throne|chamber|treasury|market>.webp", "realmplaces/<realm id>_<place id>.webp", "gear/recipe/regalia_<realm id>_<slot>.webp", "```", "");
+  const portraits = by("portrait");
+  if (portraits.length) {
+    L.push(
+      `## 4. Her portraits (${portraits.length}): \`realmportraits/<her id>_<place id|regalia|secret>.webp\``,
+      "",
+      "- **Format:** **portrait 4:5, 1080 × 1350 or larger**, full bleed. Secrets the player finds in her realm: each a",
+      "  **different pose** of her, never her standard standing figure. Her face, hair and outfit exactly as",
+      "  `references/<realm id>/sovereign`; the setting in her realm's colours (`references/<realm id>/realm`).",
+      "- She fills most of the frame (knees up or full figure); the Sovereign at most a hand, a shoulder or a shadow.",
+      "",
+      "| File | Realm | What to paint |",
+      "|---|---|---|",
+      ...portraits.map((r) => `| \`${r.file}.webp\` | ${cell(realmName(r.realmId))} | ${cell(r.what)} |`),
+      ""
+    );
+  }
+  L.push("## What to deliver", "```", "realmhall/<realm id>_<hall|throne|chamber|treasury|market>.webp", "realmplaces/<realm id>_<place id>.webp", "gear/recipe/regalia_<realm id>_<slot>.webp", "realmportraits/<her id>_<place id|regalia|secret>.webp", "```", "");
   return { md: L.join("\n"), rows };
 }
 

@@ -15,7 +15,9 @@ import {
   courtFavour,
   favourOf,
   HALL_TUNING,
+  hallPortraits,
   heldRegalia,
+  portraitArtId,
   nextNoteNeeds,
   nextStroll,
   notesOpen,
@@ -39,6 +41,7 @@ import { capClass, ThemeDivider, ThemeFrame } from "../companions/bookThemes";
 import { maidenLook, Medallion, ThemeCorner, type MaidenLook } from "../companions/maidenLook";
 import { MaidenProse, MaidenWindow } from "../companions/MaidenScene";
 import { DomainCourtPanel, type DomainActions } from "./DomainCourtPanel";
+import { ArtReveal } from "../ArtReveal";
 import { REALM_SHORT } from "./PlaceSheet";
 
 /**
@@ -70,6 +73,8 @@ export function hallArt(realmId: string, room: string, tile = false): string | u
 }
 /** A place of her realm (16:9): the original behind its room, a smaller copy on its tile. */
 const placeArt = (realmId: string, placeId: string, tile = false) => artFor("realmplaces", `${realmId}_${placeId}`, tile ? "mid" : false);
+/** One of her portraits of her realm (4:5), when painted (game/realmHall.ts hallPortraits). */
+const portraitArt = (companionId: string, key: string, tile = false) => artFor("realmportraits", portraitArtId(companionId, key), tile ? "mid" : false);
 const realmArt = (realmId: string, tile = false) => artFor("domains", realmId, tile ? "mid" : false);
 
 export interface RealmHallProps {
@@ -253,6 +258,7 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
             </div>
           </section>
         )}
+        {room === "chambers" && <Portraits game={game} realmId={realmId} companionId={her.id} look={look} card={card} herPortrait={her.portraitUrl} />}
 
         {room === "realm" && <RealmRoom game={game} hall={hall} look={look} card={card} realmId={realmId} now={now} short={short} onPlace={(id) => go("place", id)} onStroll={() => {
           const s = nextStroll(game, realmId);
@@ -345,8 +351,8 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
             <MaidenWindow
               look={look}
               momentKey={`stroll-${s.id}`}
-              art={(at && placeArt(realmId, at.id)) ?? realmArt(realmId)}
-              plate="wide"
+              art={(at && portraitArt(her.id, at.id)) ?? (at && placeArt(realmId, at.id)) ?? realmArt(realmId)}
+              plate={at && portraitArt(her.id, at.id) ? "tall" : "wide"}
               title={at?.name ?? "A walk"}
               eyebrow={`A walk with ${short}`}
               portrait={her.portraitUrl}
@@ -475,7 +481,7 @@ const HallRoom: React.FC<{
       title: "Her Chambers",
       glyph: "閨",
       art: hallArt(realmId, "chamber", true) ?? herPortrait,
-      note: topics ? `${topics} to ask` : `${(p.topicsHeard ?? []).length}/${hall.topics.length} heard`,
+      note: [topics ? `${topics} to ask` : `${(p.topicsHeard ?? []).length}/${hall.topics.length} heard`, `${hallPortraits(game, realmId).filter((x) => x.open).length}/7 portraits`].join(" · "),
       hot: topics > 0,
     },
     {
@@ -552,6 +558,53 @@ const HallRoom: React.FC<{
         </div>
       )}
     </>
+  );
+};
+
+/** Her portraits of her realm: Easter eggs found by walking it with her, wearing her regalia, learning all of it. */
+const Portraits: React.FC<{ game: GameState; realmId: string; companionId: string; look: MaidenLook; card: string; herPortrait?: string }> = ({
+  game,
+  realmId,
+  companionId,
+  look,
+  card,
+  herPortrait,
+}) => {
+  const list = hallPortraits(game, realmId);
+  const found = list.filter((x) => x.open).length;
+  return (
+    <section className={cx(card, "mx-3 mt-4 px-4 pb-4 pt-5")}>
+      <ThemeFrame theme={look.theme} />
+      <div className="relative">
+        <p className="text-center text-[11px] font-bold uppercase tracking-[0.24em] text-[color:var(--book-ink)]">Her portraits · {found}/{list.length}</p>
+        <ThemeDivider theme={look.theme} small className="mt-2" />
+        <div className="mt-3 grid grid-cols-3 gap-2">
+          {list.map((x) => {
+            const full = portraitArt(companionId, x.key);
+            const tile = portraitArt(companionId, x.key, true) ?? full;
+            if (x.open && full) {
+              return (
+                <ArtReveal key={x.key} full={full} label={x.title} className="rh-portrait aspect-[4/5] rounded-md">
+                  <img src={tile} alt={x.title} decoding="async" className="h-full w-full object-cover object-top" />
+                  <span className="cs-dark absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-1.5 pb-1 pt-4 text-[10.5px] font-semibold leading-tight text-white">{x.title}</span>
+                </ArtReveal>
+              );
+            }
+            return (
+              <div key={x.key} className={cx("rh-portrait relative grid aspect-[4/5] place-items-center overflow-hidden rounded-md p-1.5 text-center", !x.open && "rh-portrait-locked")}>
+                {x.open && herPortrait && <img src={herPortrait} alt="" decoding="async" className="absolute inset-0 h-full w-full object-cover object-top opacity-40" />}
+                <span className="relative flex flex-col items-center gap-1">
+                  <span className={cx("grid h-7 w-7 place-items-center rounded-[4px] font-heading text-[14px]", x.open ? "book-seal" : "text-ink-3")}>
+                    {x.open ? "畫" : <InkIcon name="lock" size={14} />}
+                  </span>
+                  <span className="line-clamp-3 text-[10.5px] font-semibold leading-tight text-ink-2">{x.open ? x.title : x.hint}</span>
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
   );
 };
 

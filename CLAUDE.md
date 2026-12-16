@@ -92,7 +92,8 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   `game/realmHall.ts`: favour, notes, topics, strolls, regalia; words in `src/data/realmHalls/<realm>.ts`): rooms
   `realmhall/<realm>_<hall|throne|chamber|treasury|market>` (9:16, originals as backdrops, "mid" on doors), places
   `realmplaces/<realm>_<place>` (16:9), regalia icons `gear/recipe/regalia_<realm>_<slot>` (one picture for all three
-  ranks; recipes in `data/martial/regalia.ts`): `REALM_HALLS_BRIEF.md`, from `npx tsx scripts/realm-halls-brief.ts --zip <out>`.
+  ranks; recipes in `data/martial/regalia.ts`), her portraits found in her realm `realmportraits/<companion id>_<place|regalia|secret>`
+  (4:5, `hallPortraits` in realmHall.ts; a wall in Her Chambers, the walk's moment, the Gallery's "Her realm"): `REALM_HALLS_BRIEF.md`, from `npx tsx scripts/realm-halls-brief.ts --zip <out>`.
   The Spirit Walk's roads (`src/game/walkEngine.ts`): each region's own walk strip (`walk/<zone>_<sky|far|mid|near|fore>`,
   same sizes as the common strip, seamless; per layer, the common one stands in; without a region sky the region painting
   fades in behind the hills), `together/<companion id>` (4:5, li together), `roadgifts/<companion id>` (cut-out icon, the

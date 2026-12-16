@@ -66,3 +66,13 @@
 .rh-head {
   background: linear-gradient(to bottom, rgb(8 7 6 / 0.82), rgb(8 7 6 / 0.55) 60%, transparent);
 }
+
+/* Her portraits of her realm: a painting kept, one found but not yet painted, one still hidden. */
+.rh-portrait {
+  border: 1px solid color-mix(in srgb, var(--book-ink) 40%, transparent);
+  background: color-mix(in srgb, var(--book-ink) 8%, var(--paper-4));
+}
+.rh-portrait-locked {
+  border-style: dashed;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}

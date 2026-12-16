@@ -11,7 +11,7 @@ import { ZONES } from "../../data/martial/zones";
 import { artFor } from "../../data/artRegistry";
 import { getCollection } from "../../game/collectionLog";
 import { SKILL_PLACE } from "../skills/skillPlaces";
-import { ArtSeal, Button, ItemIcon, Panel, ScrollHeader, Seal, Sheet, Stagger, cx } from "../ui";
+import { ArtHero, ArtSeal, Button, ItemIcon, Panel, resolveItemArt, ScrollHeader, Seal, Sheet, Stagger, cx } from "../ui";
 
 type Pick = { kind: "pet"; pet: SpiritPetDef } | { kind: "cub"; cub: GuardianCub };
 
@@ -39,6 +39,32 @@ const Unknown: React.FC<{ skill?: string; glyph?: string }> = ({ skill, glyph })
     <span className="relative font-seal text-[22px] text-ink-3">?</span>
   </span>
 );
+
+/** The large picture at the top of the sheet; one not found yet stands as a shadow, as an unmet creature does. */
+const PickHero: React.FC<{ pick: Pick; found: boolean }> = ({ pick, found }) => {
+  const src = pick.kind === "pet" ? resolveItemArt("pet", pick.pet.id).src : artFor("cubs", pick.cub.zoneId);
+  const name = pick.kind === "pet" ? pick.pet.name : pick.cub.name;
+  const fallback = found ? (
+    pick.kind === "pet" ? (
+      <ItemIcon kind="pet" itemKey={pick.pet.id} size={112} edgeColor="#b0832b" />
+    ) : (
+      <CubArt cub={pick.cub} size={112} />
+    )
+  ) : (
+    <span className="block h-28 w-28">
+      <Unknown skill={pick.kind === "pet" ? pick.pet.skill : undefined} glyph={pick.kind === "pet" ? SKILL_DEFS[pick.pet.skill].glyph : pick.cub.glyph} />
+    </span>
+  );
+  return (
+    <ArtHero
+      src={src}
+      alt={found ? name : "Not found yet"}
+      glow={found ? undefined : "rgba(120,110,95,0.22)"}
+      imgStyle={found ? undefined : { filter: "brightness(0) opacity(0.5)" }}
+      fallback={fallback}
+    />
+  );
+};
 
 const Tile: React.FC<{ found: boolean; name: string; hint: string; onClick: () => void; children: React.ReactNode }> = ({ found, name, hint, onClick, children }) => (
   <li className="min-w-0">
@@ -116,22 +142,8 @@ export const PetsTab: React.FC<{ game: GameState; onJump: (tab: JumpTarget, sub?
               : `Guardian cub · ${zoneOf(shown.cub)?.name ?? ""}`
             : undefined
         }
-        leading={
-          shown ? (
-            found ? (
-              shown.kind === "pet" ? (
-                <ItemIcon kind="pet" itemKey={shown.pet.id} size={56} edgeColor="#b0832b" />
-              ) : (
-                <CubArt cub={shown.cub} size={56} />
-              )
-            ) : (
-              <span className="block h-14 w-14">
-                <Unknown skill={shown.kind === "pet" ? shown.pet.skill : undefined} glyph={shown.kind === "pet" ? SKILL_DEFS[shown.pet.skill].glyph : shown.cub.glyph} />
-              </span>
-            )
-          ) : undefined
-        }
       >
+        {shown && <PickHero key={shown.kind === "pet" ? shown.pet.id : shown.cub.id} pick={shown} found={found} />}
         {shown?.kind === "pet" && (
           <>
             {found && <p className="text-[13px] italic leading-relaxed text-ink-2">{shown.pet.desc}</p>}

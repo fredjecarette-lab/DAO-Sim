@@ -24,7 +24,7 @@ const GRADE_LABEL: Record<GearRarity, string> = {
 };
 
 
-export function emitCraftLoot(job: TimedJob, qty: number, gear: { name: string; rarity: GearRarity }[] = [], failed = 0): void {
+export function emitCraftLoot(job: TimedJob, qty: number, gear: { name: string; rarity: GearRarity; slot?: string; recipeId?: string }[] = [], failed = 0): void {
   if (typeof window === "undefined" || document.hidden) return;
   const name = job.label.replace(/\s*[×x]\s*\d+$/, "");
   const src = jobItemArt(job);
@@ -43,9 +43,11 @@ export function emitCraftLoot(job: TimedJob, qty: number, gear: { name: string; 
   // then flies to the feed from the middle of the screen.
   if (gear.length) {
     const best = gear.reduce((a, b) => (CELEBRATED.indexOf(b.rarity) > CELEBRATED.indexOf(a.rarity) ? b : a), gear[0]);
-    const items = gear.map((g) => ({ src, name: g.name, qty: 1, color: RARITY_STYLE[g.rarity]?.text }));
+    // Each piece with its own picture (a masterwork or a set piece may differ from the order's recipe).
+    const art = (g: (typeof gear)[number]) => (g.slot ? resolveItemArt("gear", g.slot, g.recipeId).src ?? src : src);
+    const items = gear.map((g) => ({ src: art(g), name: g.name, qty: 1, color: RARITY_STYLE[g.rarity]?.text }));
     if (CELEBRATED.includes(best.rarity) && !windowOpen()) {
-      emitGradeCelebration({ src, name: best.name, grade: GRADE_LABEL[best.rarity], color: RARITY_STYLE[best.rarity].border });
+      emitGradeCelebration({ src: art(best), name: best.name, grade: GRADE_LABEL[best.rarity], color: RARITY_STYLE[best.rarity].border });
       window.setTimeout(() => emitItemBurst(items, { x: window.innerWidth / 2, y: window.innerHeight * 0.42 }, { lift: 20, size: 56, placed: true }), 1900);
       return;
     }

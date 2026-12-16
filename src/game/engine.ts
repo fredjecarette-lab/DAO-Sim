@@ -476,7 +476,7 @@ function finishClassicJob(prev: GameState, job: TimedJob, focusNote: string): Ga
 
 /** Completes every job whose timer has run out. Returns the same object if nothing finished. */
 /** Told when craft units finish while you are playing (App shows them flying into the loot feed). */
-export type CraftLootListener = (job: TimedJob, qty: number, gear: { name: string; rarity: GearRarity }[], failed?: number) => void;
+export type CraftLootListener = (job: TimedJob, qty: number, gear: { name: string; rarity: GearRarity; slot?: string; recipeId?: string }[], failed?: number) => void;
 let craftLootListener: CraftLootListener | null = null;
 export function setCraftLootListener(fn: CraftLootListener | null): void {
   craftLootListener = fn;
@@ -500,7 +500,9 @@ export function completeFinishedJobs(prev: GameState, now: number): GameState {
   };
   for (const job of progressed) {
     const due = job.endsAt <= now ? job.count ?? 1 : jobUnitsDue(job, now);
-    const gearBefore = next.inventoryGear.length;
+    // The pieces this job adds, by id (forged gear goes in at the front of the bag: a slice from the old end took the
+    // oldest piece instead, so every forge celebrated the same old item; owner, Dec 2026).
+    const gearBefore = job.station === "forge" ? new Set(next.inventoryGear.map((g) => g.uid)) : null;
     const failedBefore = next.counters?.failedCrafts ?? 0;
     batchRates = due - (job.unitsDone ?? 0) > 1 ? calculateEconomyRates(next) : null;
     try {
@@ -516,7 +518,7 @@ export function completeFinishedJobs(prev: GameState, now: number): GameState {
     if (failed > 0 && job.endsAt > now) {
       next = { ...next, jobs: (next.jobs ?? []).map((j) => (j.id === job.id ? { ...j, failed: (j.failed ?? 0) + failed } : j)) };
     }
-    const gear = job.station === "forge" ? next.inventoryGear.slice(gearBefore).map((g) => ({ name: g.name, rarity: g.rarity })) : [];
+    const gear = gearBefore ? next.inventoryGear.filter((g) => !gearBefore.has(g.uid)).map((g) => ({ name: g.name, rarity: g.rarity, slot: g.slot, recipeId: g.recipeId })) : [];
     // Just finished (not a catch-up after time away): show the pieces arriving. Async, as this runs inside a
     // state updater.
     const fresh = due - (job.unitsDone ?? 0);

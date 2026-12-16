@@ -1,4 +1,5 @@
 import { SKILL_PLACE } from "../skills/skillPlaces";
+import { gearLore } from "../../data/martial/gearLore";
 import { dishHeal } from "../../game/combatMath";
 import { Toggle } from "../ui/Toggle";
 import { formatNum } from "../../utils/formatNum";
@@ -19,7 +20,7 @@ import type {
   ScrollDef,
   ScrollKey,
 } from "../../types/game";
-import { Button, ChoicePicker, EmptyState, FilterChips, ItemIcon, ItemKind, Panel, ScrollHeader, Seal, Sheet, Stagger } from "../ui";
+import { Button, ChoicePicker, EmptyState, FilterChips, ItemHero, ItemIcon, ItemKind, Panel, ScrollHeader, Seal, Sheet, Stagger } from "../ui";
 import { Portrait } from "../companions/shared";
 import { SLOT_LABEL, gearStatLine, temperCost, wornByMap } from "./gear";
 import { itemRarity } from "../../data/itemRarity";
@@ -252,8 +253,10 @@ export const BagTab: React.FC<BagTabProps> = ({
         const companionCanWear = g.slot === "weapon" || g.slot === "armor" || g.slot === "treasure";
         const canTemper =
           g.temperLevel < 10 && (game.resources.refining_essence ?? 0) >= cost.essence && game.stones >= cost.stones;
+        const lore = gearLore(g.recipeId);
         return (
           <>
+            {lore && <p className="mb-2 text-[13px] italic leading-relaxed text-ink-2">{lore}</p>}
             {g.masterLore && (
               <div className="mb-2.5 rounded-md border border-gold/40 bg-gold/10 px-3 py-2">
                 <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#8a6418]">Masterwork · {g.baseName}</div>
@@ -432,7 +435,8 @@ export const BagTab: React.FC<BagTabProps> = ({
         const equipped = game.lifeSkills?.equippedTools?.[t.skill] === t.id;
         return (
           <>
-            <p className="text-[13px] leading-relaxed text-ink-2">
+            <p className="text-[13px] italic leading-relaxed text-ink-2">{t.desc}</p>
+            <p className="mt-1 text-[12.5px] font-semibold text-jade">
               +{Math.round(toolSpeedOf(game, t) * 100)}% speed
               {t.doubleChance ? ` · +${Math.round(t.doubleChance * 100)}% double drops` : ""} · wield at {SKILL_DEFS[t.skill].name} Lv.{t.reqSkill}
               {isOwnMake(game, t.id) ? " · forged" : " · bought"}
@@ -595,18 +599,17 @@ export const BagTab: React.FC<BagTabProps> = ({
             </>
           ) : undefined
         }
-        leading={
-          sheetItem ? (
-            <ItemIcon
-              kind={iconKind(sheetItem)}
-              itemKey={iconKey(sheetItem)}
-              artKey={sheetItem.kind === "gear" ? sheetItem.gear.recipeId : undefined}
-              size={48}
-              rarity={sheetItem.kind === "gear" ? sheetItem.gear.rarity : undefined}
-            />
-          ) : undefined
-        }
       >
+        {sheetItem && (
+          <ItemHero
+            key={`${sheetItem.kind}:${sheetItem.key}`}
+            kind={iconKind(sheetItem)}
+            itemKey={iconKey(sheetItem)}
+            artKey={sheetItem.kind === "gear" ? sheetItem.gear.recipeId : undefined}
+            rarity={sheetItem.kind === "gear" ? sheetItem.gear.rarity : undefined}
+            alt={sheetItem.name}
+          />
+        )}
         {sheetItem && renderDetail(sheetItem)}
       </Sheet>
       <SmeltSheet open={smeltOpen} onClose={() => setSmeltOpen(false)} game={game} fuseMakes={fuseMakes} care={gearCare} />

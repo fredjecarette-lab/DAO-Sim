@@ -23,6 +23,7 @@ import { getTool } from "../../data/skills/tools";
 import { SPIRIT_PETS } from "../../data/skills/milestones";
 import { cx } from "./cx";
 import { smallArt } from "../../utils/smallArt";
+import { openItemInfo } from "../../utils/itemInfo";
 
 const LEGACY_CROPS = new Set<string>(["grass", "lotus", "orchid"]);
 
@@ -166,6 +167,9 @@ export interface ItemIconProps {
    *  where a tile in the tile read as an unfinished inner square (playtest). */
   bare?: boolean;
   className?: string;
+  /** A tap opens the item's sheet (what it is, how many you hold, its lore: utils/itemInfo.ts). Only where the icon
+   *  is not inside another button. */
+  info?: boolean;
 }
 
 /**
@@ -191,6 +195,7 @@ export const ItemIcon: React.FC<ItemIconProps> = ({
   className,
   rarity,
   bare: bareProp,
+  info,
 }) => {
   // Icons drawn small use the 192 px copy (a phone decoded the full 1024 px painting for each: scrolling stuttered).
   // A tile that fills its grid cell (the Bag, collections: about 70 px) is small too: the Bag decoded every
@@ -209,7 +214,7 @@ export const ItemIcon: React.FC<ItemIconProps> = ({
       </span>
     </span>
   );
-  return (
+  const tile = (
     <span
       title={r && !bare ? `${itemName(kind, itemKey)} · ${r}` : itemName(kind, itemKey)}
       className={cx(
@@ -266,5 +271,19 @@ export const ItemIcon: React.FC<ItemIconProps> = ({
       )}
       {marker && <span className="absolute left-0.5 top-0.5">{marker}</span>}
     </span>
+  );
+  if (!info) return tile;
+  return (
+    <button
+      type="button"
+      aria-label={`About ${kind === "gear" ? FORGE_RECIPES.find((x) => x.id === artKey)?.name ?? "this piece" : itemName(kind, itemKey)}`}
+      onClick={(e) => {
+        e.stopPropagation();
+        openItemInfo(kind, itemKey, artKey);
+      }}
+      className={cx("item-info-tap pressable relative block shrink-0 rounded-lg", !size && "w-full")}
+    >
+      {tile}
+    </button>
   );
 };

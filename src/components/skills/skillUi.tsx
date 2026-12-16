@@ -8,13 +8,13 @@ import { formatEta, type XpRate } from "../../game/xpTracker";
 import { outgrownDropMult, outgrownXpMult, paceXpMult } from "../../data/skills/xp";
 // Small shared pieces for the Life Skills screens.
 import React, { useState } from "react";
-import { Info } from "lucide-react";
+import { Info, SlidersHorizontal } from "lucide-react";
 import { formatNum } from "../../utils/formatNum";
 import type { IdleSkillId } from "../../types/game";
 import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import { levelProgress } from "../../data/skills/xp";
 import { SKILL_TUNING } from "../../data/skills/tuning";
-import { Chip, ProgressBar, ArtSeal, Seal, cx } from "../ui";
+import { AmountPicker, Chip, ProgressBar, ArtSeal, Seal, cx } from "../ui";
 import type { SealTone } from "../ui";
 
 export function fmtNum(n: number): string {
@@ -81,7 +81,8 @@ export const XpPace: React.FC<{ rate: XpRate; className?: string; short?: boolea
 );
 
 /** ×1 / ×5 / ×10 / Max batch size chips for crafting queues, with an optional ⓘ that unfolds how orders work. A bulk
- *  station (`all`: dishes, pills, talismans) offers ×1 / ×10 / ×100 / All instead, `max` standing for “all you can”. */
+ *  station (`all`: dishes, pills, talismans) offers ×1 / ×10 / ×100 / All instead, `max` standing for “all you can”.
+ *  The last chip opens the amount wheel (ui/AmountPicker) for any other number; a number chosen there shows on it. */
 export const BatchPicker: React.FC<{ value: number; max: number; onChange: (n: number) => void; info?: React.ReactNode; all?: boolean }> = ({
   value,
   max,
@@ -90,7 +91,11 @@ export const BatchPicker: React.FC<{ value: number; max: number; onChange: (n: n
   all,
 }) => {
   const [open, setOpen] = useState(false);
+  const [picking, setPicking] = useState(false);
   const options = all ? [1, 10, 100, max] : Array.from(new Set([1, 5, 10, max].filter((n) => n <= max))).sort((a, b) => a - b);
+  const custom = !options.includes(value);
+  // A bulk order's “All” is open-ended; the wheel goes to a round 5,000.
+  const wheelMax = all ? BULK_WHEEL_MAX : max;
   return (
     <div className="mb-1">
       <div className="flex items-center gap-1">
@@ -102,6 +107,15 @@ export const BatchPicker: React.FC<{ value: number; max: number; onChange: (n: n
             </Chip>
           ))}
         </div>
+        {/* Outside the scrolling row, so the wheel and a number chosen on it always show. */}
+        {wheelMax > 2 && (
+          <Chip selected={custom} onClick={() => setPicking(true)} aria-label="Choose an amount" className="!px-0">
+            <span className="inline-flex items-center gap-1">
+              <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+              {custom ? `×${formatNum(value)}` : null}
+            </span>
+          </Chip>
+        )}
         {info && (
           <button
             type="button"
@@ -122,9 +136,22 @@ export const BatchPicker: React.FC<{ value: number; max: number; onChange: (n: n
           <p className="px-0.5 pb-1 text-[11.5px] leading-snug text-ink-3">{info}</p>
         </SmoothCollapse>
       )}
+      <AmountPicker
+        open={picking}
+        onClose={() => setPicking(false)}
+        title="Order size"
+        subtitle={all ? undefined : `Up to ×${max} an order`}
+        max={wheelMax}
+        initial={Math.min(value >= max && all ? 1 : value, wheelMax)}
+        confirmLabel={(n) => `Make ×${n.toLocaleString("en-GB")}`}
+        onConfirm={onChange}
+      />
     </div>
   );
 };
+
+/** The wheel's top for a bulk station (its “All” has no fixed top). */
+const BULK_WHEEL_MAX = 5000;
 
 /** How often a recipe still goes wrong for you, and the level from which it never does (data/skills/failure.ts):
  *  “Burns 18% · steady at Lv.25”. Nothing once it is sure. */

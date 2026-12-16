@@ -40,6 +40,8 @@ import { Button, ChoicePicker, FilterChips, FoldToggle, EmptyState, InkIcon, Ite
 import { MetaLine, fmtSec } from "./skillUi";
 import { Lock } from "lucide-react";
 import { AboutNote } from "../sect/SectParts";
+import { openItemInfo } from "../../utils/itemInfo";
+import type { ItemKind } from "../ui";
 import { GatherStage } from "./GatherStage";
 
 export type GatherTab = "locations" | "tools" | "overseer";
@@ -112,7 +114,7 @@ const EdgePanel: React.FC<{
     <Panel padding="sm">
       <div className="flex items-center gap-3">
         {tool ? (
-          <ItemIcon kind="tool" itemKey={tool.id} size={36} />
+          <ItemIcon kind="tool" itemKey={tool.id} size={36} info />
         ) : (
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-dashed border-ink-2/35 text-ink-3">
             <Lock className="h-3.5 w-3.5" aria-hidden="true" />
@@ -173,6 +175,19 @@ const EdgePanel: React.FC<{
   );
 };
 
+/** A chip that opens the item's sheet when tapped (utils/itemInfo.ts). */
+const tapInfo = (kind: ItemKind, key: string) => ({
+  role: "button" as const,
+  tabIndex: 0,
+  onClick: (e: React.SyntheticEvent) => {
+    e.stopPropagation();
+    openItemInfo(kind, key);
+  },
+  onKeyDown: (e: React.KeyboardEvent) => {
+    if (e.key === "Enter" || e.key === " ") openItemInfo(kind, key);
+  },
+});
+
 /** Small drop icons with chances. */
 const DropRow: React.FC<{ node: GatheringNodeDef }> = ({ node }) => {
   const items: { key: string; kind: "resource" | "crop" | "seed" | "stones"; label: string; chance: number }[] = [
@@ -192,7 +207,11 @@ const DropRow: React.FC<{ node: GatheringNodeDef }> = ({ node }) => {
         <span
           key={`${it.kind}-${it.key}`}
           title={`${it.label} ${it.chance >= 1 ? "" : pct(it.chance)}`}
-          className="inline-flex h-7 items-center gap-1 rounded-full border border-ink-2/20 bg-paper-4 pl-[3px] pr-2 text-[11px] font-semibold tabular-nums text-ink-2"
+          {...(it.kind !== "stones" ? tapInfo(it.kind, it.key) : {})}
+          className={cx(
+            "inline-flex h-7 items-center gap-1 rounded-full border border-ink-2/20 bg-paper-4 pl-[3px] pr-2 text-[11px] font-semibold tabular-nums text-ink-2",
+            it.kind !== "stones" && "pressable cursor-pointer"
+          )}
         >
           {it.kind === "stones" ? (
             <span className="grid h-5 w-5 place-items-center rounded-full bg-[radial-gradient(circle_at_40%_35%,#f3dc9c,#b0832b)] text-[#5a3d0c]">
@@ -205,7 +224,11 @@ const DropRow: React.FC<{ node: GatheringNodeDef }> = ({ node }) => {
           {it.chance >= 1 ? "" : pct(it.chance)}
         </span>
       ))}
-      <span title={`Rare: ${RESOURCES[rare]?.name}`} className="inline-flex h-7 items-center gap-1 rounded-full border border-gold/40 bg-[#f6f3ec] pl-[3px] pr-2 text-[11px] font-semibold text-gold">
+      <span
+        title={`Rare: ${RESOURCES[rare]?.name}`}
+        {...tapInfo("resource", rare)}
+        className="pressable inline-flex h-7 cursor-pointer items-center gap-1 rounded-full border border-gold/40 bg-[#f6f3ec] pl-[3px] pr-2 text-[11px] font-semibold text-gold"
+      >
         <ItemIcon kind="resource" itemKey={rare} size={20} className="rounded-full" />
         <span className="sr-only">{RESOURCES[rare]?.name}</span>
         rare
@@ -329,7 +352,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
             return (
               <li key={node.id} className={cx("py-3 first:pt-0 last:pb-0", !open && "opacity-70")}>
                 <div className="flex items-start gap-3">
-                  <ItemIcon kind="resource" itemKey={node.primaryDrop.key} size={46} />
+                  <ItemIcon kind="resource" itemKey={node.primaryDrop.key} size={46} info />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline justify-between gap-2">
                       <span className="min-w-0 text-[14px] font-bold leading-tight text-ink">{nodeItemName(node)}</span>
@@ -519,7 +542,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
                 return (
                   <li key={node.id} className={cx("flex items-center gap-3 py-2.5 first:pt-1 last:pb-1", !open && !isNext && "opacity-60")}>
                     <span className={cx("shrink-0", !open && "grayscale-[0.6]")}>
-                      <ItemIcon kind="resource" itemKey={node.primaryDrop.key} size={40} />
+                      <ItemIcon kind="resource" itemKey={node.primaryDrop.key} size={40} info />
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-baseline gap-2">
@@ -643,7 +666,7 @@ export const ToolsTab: React.FC<{ game: GameState; skill: ToolSkill; actions: Li
           const canWield = level >= t.reqSkill;
           return (
             <li key={t.id} className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0">
-              <ItemIcon kind="tool" itemKey={t.id} size={44} marker={isEq ? <Seal glyph="裝" tone="jade" size={16} /> : undefined} />
+              <ItemIcon kind="tool" itemKey={t.id} size={44} marker={isEq ? <Seal glyph="裝" tone="jade" size={16} /> : undefined} info />
               <div className="min-w-0 flex-1">
                 <div className="truncate text-[13.5px] font-bold text-ink">{t.name}</div>
                 <div className="text-[11.5px] text-ink-3">

@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { markLoreSeen, tallyGains } from "./game/itemTally";
+import { ItemInfoSheet } from "./components/character/ItemInfoSheet";
 import { reignSignature, syncReign } from "./game/reign";
 import { chapterHeirloom, grantChapterHeirloom } from "./game/storyHeirloom";
 import { SmoothCollapse } from "./components/ui/SmoothCollapse";
@@ -4938,6 +4939,7 @@ export default function App() {
         onDefer={() => setActiveDispatch(null)}
       />
 
+      <ItemInfoSheet game={game} onLoreSeen={(kind, id) => setGame((prev) => markLoreSeen(prev, kind, id))} />
       <GameplayGuideModal
         isOpen={guideOpen}
         onClose={() => {

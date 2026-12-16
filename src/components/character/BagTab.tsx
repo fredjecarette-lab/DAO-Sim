@@ -86,7 +86,7 @@ const SELF_USE_PILLS: PillKey[] = [
 ];
 
 /** Where a material can be gathered (gathering locations that drop it). */
-function gatherSourcesOf(key: string) {
+export function gatherSourcesOf(key: string) {
   return GATHERING_NODES.filter(
     (n) =>
       n.primaryDrop.key === key ||

@@ -1,6 +1,7 @@
 import { hasMetCompanion as metById } from "./companions/costars";
 import { artFor, artUrls } from "./artRegistry";
 import { realmHallOf } from "./realmHalls";
+import { realmNightsOf } from "./realmNights";
 import { BOOK_PLATES, CHRONICLE_PLATES, bookPlateId, chroniclePlateId } from "./bookArt";
 import { WALK_TIDBITS } from "./walkTidbits";
 import { WALK_ROUTES } from "./walkRoutes";
@@ -407,6 +408,13 @@ export function realmPortraitPlates(comp: GameState["companions"][number]): Stor
     .filter((p) => p.url);
 }
 
+/** Her nights in her realm (realm maidens): two paintings a night, kept once seen in her chambers. */
+export function realmNightPlates(comp: GameState["companions"][number]): StoryPlate[] {
+  return realmNightsOf(comp.id)
+    .flatMap((n) => (["front", "back"] as const).map((side) => ({ url: artFor("realmnights", `${comp.id}_${n.set}_${side}`) ?? "", label: n.title })))
+    .filter((p) => p.url);
+}
+
 /** A road's paintings: its two waypoints and its steles. */
 function roadPlates(route: (typeof WALK_ROUTES)[number]): StoryPlate[] {
   return [
@@ -445,7 +453,7 @@ export function galleryUniverse(): string[] {
     // The Walk's own paintings (kept once tapped, ArtReveal).
     ...artUrls(["walkintimate", "walkstories", "together", "roads", "steles"]),
     // Her portraits found in her realm (kept once tapped in her chambers).
-    ...artUrls(["realmportraits"]),
+    ...artUrls(["realmportraits", "realmnights"]),
     ...MILESTONE_CG_GALLERY.map((p) => p.imageUrl),
     ...SCENE_BACKDROP_GALLERY.map((p) => p.imageUrl),
     ...ITEM_GALLERY_PLATES.map((p) => p.imageUrl),
@@ -1370,6 +1378,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       { key: "book", sub: "Book Illustrations", title: `${comp.name}: ${comp.gender === "male" ? "his" : "her"} book`, plates: bookPlates(comp.id), hint: "Appears as you read the book" },
       { key: "walk", sub: "The Spirit Walk", title: `${comp.name}: on the road`, plates: walkPlates(comp), hint: "Appears as you walk together" },
       { key: "realm", sub: "Her Realm", title: `${comp.name}: her realm`, plates: realmPortraitPlates(comp), hint: "Found in her realm" },
+      { key: "realmnight", sub: "Her Realm", title: `${comp.name}: her nights`, plates: realmNightPlates(comp), hint: "Spent in her chambers" },
       ...(comp.gender !== "female" ? [] : [
       { key: "wed", sub: "Weddings", title: `${comp.name}: the wedding`, plates: weddingPlates(comp.id), hint: "Appears once you have wed her" },
       { key: "dream", sub: "Dreams Come True", title: `${comp.name}: ${DREAMS[comp.id]?.title ?? "her dream"}`, plates: dreamPlates(comp.id), hint: "Appears as her dream unfolds" },

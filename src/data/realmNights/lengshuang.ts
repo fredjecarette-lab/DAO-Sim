@@ -1,0 +1,91 @@
+// Queen Leng Shuang's three nights in her chambers in the Frozen Citadel (Frostveil Shattered Star Domain).
+// Written to her paintings (realmnights/lengshuang_<set>_<front|back>) and to her canon: realmHalls/frostveil_domain.ts,
+// domains/courtsA.ts, companions/packB.ts, talksB.ts, lifeF.ts (Leng Rui), dreams/dreamsG.ts.
+// robe: what lies under the crown (the girl her uncles' letters named). silk: the night she drove the Frost Heart
+// to the ninth layer, by her own hand. couture: the newest name on the tower beam, a daughter's.
+
+import type { RealmNightDef } from "./types";
+
+export const REALM_NIGHTS_LENGSHUANG: RealmNightDef[] = [
+  {
+    id: "lengshuang_robe",
+    set: "robe",
+    title: "Eleven Pins",
+    pages: [
+      `*Her bedchamber in the Frozen Citadel is not the warm room. It is the queen’s room, and it looks it: pillars of blue ice veined with fallen stars, bronze braziers burning on tall stands between them, mist curling off the floor where the heat meets the cold.* *She is waiting on a long chaise heaped with white fur, and she has not taken off the crown.* *She has taken off everything else. The court robes lie folded on a stool as if a maid had done it; no maid has been in this room tonight. What remains is ice-blue lace worked with snowflakes, a high collar fastened at her throat, fine silver straps crossing her breastbone and chains of crystal drops swinging at her ribs, her hips, her bare ankle.* “Sit,” *she says.* “Not there. Where you can see Us.”`,
+      `*The great crown rises from her silver hair in spikes of starsteel and frost-crystal, heavier than any helm you have worn, and she holds her head beneath it as though it weighed nothing at all.* “In the warm room I take it off at the door,” *she says.* “You have never seen it come off. No one has. My maids leave it on its cushion at night and find it on its cushion at dawn, and in ten years not one of them has seen what lies between.” *Her bare hand rests on her knee, very still, the silver cuff at her wrist catching the brazier light.* “I wore it to bed tonight so that you would.” *A silence, measured to the heartbeat.* “Lift it off. Slowly. It is pinned in eleven places, and I will not have it said that We were hurried.”`,
+      `*Eleven pins. When the last comes free and the weight lifts into your hands, she breathes out as though she has held that breath since she was twenty-two.* *There is a red groove across her brow where the band has sat every day for ten years. She does not let you look at it long.* *She rises, crosses to the hearth at the far end of the chamber and kneels on the grey fur before the fire with her back to you, in a nightgown of sheer silver lace she must have laid out hours ago. It hides nothing. Beaded chains slip from her shoulders; snowflakes drift through the lace over the curve of her hips, and the firelight shows you every line of her through it.* *In her hair sits only a thin circlet of silver frost, small as a child’s.* *Beyond the tall windows the northern lights are moving, green over a crescent moon.*`,
+      `“My mother’s,” *she says, without turning, when your eyes go to the circlet.* “She set it on me at eight, for the Frost Festival, and told me I was a princess of Frostveil and must never let anyone carry me off.” *The fire cracks.* “Then she died, and my uncles carried me everywhere. To festivals. On their shoulders.” *She looks back at you over one bare shoulder, grey eyes steady and not steady at all.* “The letters I found in Elder Uncle’s study never once called me the princess. Nor the heir. ‘The girl.’ ‘The girl will be ready.’” *Her hands lie flat on her thighs.* “The crown is how I stopped being the girl. I have never taken it off before anyone because I do not know who is underneath it. I am afraid it is still her.”`,
+    ],
+    ask: `“So look at me, Sovereign. Without it, what do you see: a queen, or the girl in my uncles’ letters?”`,
+    answers: [
+      {
+        label: "Say her name, with no title at all",
+        reply: `*She goes still the way a lake freezes: all at once, all the way down.* “No one says it bare.” *Her voice is very quiet.* “Ministers say Majesty. Ying Xue says Majesty and makes it an insult. My uncles said ‘girl’, and their letters said it for them.” *She turns on the fur to face you, the lace sliding on her skin.* “Say it again.” *You do.* *She closes her eyes for exactly one breath, as she did the first time you held her hand.* “It sounds like a woman,” *she says.* “Not a queen. Not a girl. I did not know there was a third thing to be.” *She holds out her bare hand.* “Come and meet her. That is all.”`,
+      },
+      {
+        label: "Neither. I see the woman who wrote thirty-one drafts",
+        reply: `*Colour climbs from the lace at her throat to the groove the crown left.* “You were not meant to count them.” *But she does not look away.* “The girl in those letters would have knelt at the first draft. The queen would never have written one.” *She weighs it with the gravity of treaty terms.* “Thirty drafts of orders and one of asking. That is the proportion, then. Thirty parts crown, one part…” *She stops.* “I have no word for the one part.” *She reaches back, finds your hand and draws it to the clasp at her shoulder.* “You find one. You are better with words than I am. I shall be here. Unpinned.”`,
+      },
+      {
+        label: "Set her crown on your own head instead",
+        reply: `*She stares at you: the Queen of Frostveil on her knees by the fire, while you sit on her chaise wearing her crown.* *Then she laughs. Not the small, horrified breath you once surprised out of her in a corridor; a real laugh, low and astonished, that she does not try to stop.* “It is too large for you as well.” *She rises and comes to you, lace whispering, and straightens it on your brow with careful fingers.* “Now you know. It makes no one a queen. It only makes the head ache.” *She lifts it off you, sets it on the floor like a cooking pot, and settles into your lap.* “Leave it there until morning. Let it see what it has been missing.”`,
+      },
+    ],
+    close: `*The braziers burn down one by one between the ice pillars. The crown lies on the floor where she set it, and for once nobody keeps watch over it.* *Near dawn you wake to find her lying against you with her mother’s circlet still in her hair, one bare hand spread over your heart, breathing slow.* *The groove on her brow has faded. The Star Horn sounds for a falling star, and she sleeps straight through it. She has never once slept through the Star Horn.*`,
+  },
+  {
+    id: "lengshuang_silk",
+    set: "silk",
+    title: "The Ninth Layer",
+    pages: [
+      `*Since the pact she no longer waits for you crowned. Tonight she lies back against a drift of white fur and embroidered cushions before the fire, one knee drawn up, silver hair spilled loose over the pillows, wearing almost nothing and wearing it like a decree.* *The lace is pale as hoarfrost, snowflakes worked into the cups so fine they look breathed onto her skin, and a fringe of seed-pearl chains hangs beneath her breasts and stirs each time she breathes. The briefs are the same lace, cut high on her hips. Her hands are bare. Both of them.* “Ying Xue chose it,” *she says.* “She has been told that she did not.” *Her eyes travel over you the way they travel over a border map.* “Come here. I have something to say, and I want to be warm when I say it.”`,
+      `*When you are beside her she takes your hand and lays it flat on her breastbone, between the lace and the pearls.* “Feel.” *Even this close to the fire there is a coin of cold under her skin, over her heart.* “The physicians tell the court the Frost Heart is a slow art that takes its tithe over decades. They are kind men, and they are wrong. I know the night it took it.” *Her fingers stay over yours.* “I found the scroll in the sealed archive at fourteen. It was the only strength in this citadel no one had to give me leave to take. Three layers in eight years, slowly, as the scroll commands.” *A pause.* “The scroll says the ninth layer takes a lifetime.”`,
+      `*She rises onto her knees on the furs and turns away from you, towards the fire, as if what comes next must be said to it first.* *The firelight runs down the long pale line of her back: the thin straps, the pearl chains looped beneath the clasp, the lace that hugs the curve of her hips and leaves the rest to the warmth. She sits back on her heels, bare soles towards you, and looks over her shoulder with the stillness you have learned means everything underneath is moving.* “The night of the warrants I came in from the lake and my hands would not stop shaking. I could not hold a brush. There were seals to set before dawn.” *Her voice does not change, which is how you know.* “So I sat on the floor of this room and drove the art from the third layer to the ninth. In one night.”`,
+      `“At dawn my hands were steady, and I could not feel them. I sealed the decrees. I put on the crown. When they laid my uncles in the ice I felt nothing at all, and I had wanted that more than I have wanted anything before or since.” *She watches the flames.* “The physicians count my decades from that winter. I had my stone quarried the same week. I knew.” *Her shoulders are very straight.* “Nobody did this to me, Sovereign. Not the prophecy, not the Tribunal. I chose to be cold rather than feel it.” *She turns her face back to you, and for once the ice has gone from it entirely.* “Now you have made me warmer, and it is all coming back. Not my fingertips yet. Everything else. Last week I wept at a minstrel’s song about a goatherd and said it was the wind.”`,
+    ],
+    ask: `“If you had been here that night, on the floor of this room, would you have stopped me?”`,
+    answers: [
+      {
+        label: "Yes. I’d have taken your hands first",
+        reply: `*She is quiet a long time.* “You would have had to fight me for them.” *A breath.* “And I would have lost, and hated you, and lived.” *She kneels up and takes both your hands and presses them where her own shook that night, flat against her stomach, over the lace.* “No one in this citadel would have dared. That was the whole of it. Not one soul in Frostveil would touch a queen’s hands without leave.” *Her eyes close.* “You would have. Without asking. And I would have let you, because I was twenty-two and drowning.” *Low:* “Do it now, then. Ten years late. I am still letting you.”`,
+      },
+      {
+        label: "No. I’d have sat on the floor with you",
+        reply: `*Her shoulders ease, the way they do when Captain Ruan reports the pass clear.* “Not stopped.” *She turns the word over.* “Stayed.” *She lowers herself back onto the furs beside you, lace and pearls cool against your arm.* “You would have let me do it. You would have been here at dawn when I could not feel my hands, and you would have known what it cost when no one else in the world did.” *A long silence.* “That is worse. It is also better.” *She lays your palm back over the cold place on her breastbone.* “That is what you are doing now, I think. Sitting on the floor with me. Ten years after.”`,
+      },
+      {
+        label: "You froze to survive. Now thaw to live",
+        reply: `*A short, astonished breath.* “Thaw to live.” *She says it the way she says the law.* “That is no highland saying.” *You admit you have just made it up.* “Then We shall decree it, and it will be one by spring.” *Her voice breaks a little on the ‘We’, and she lets it.* “The thaw is not gentle, Sovereign. In the highlands it brings the avalanches. Everything the winter held comes down at once.” *She sets her chin.* “If I weep over goatherds, you will say nothing. If I weep over my uncles, you will say nothing. If I laugh, you may remark on it. Briefly. That is all.”`,
+      },
+    ],
+    close: `*She does not weep that night. She falls asleep with her cheek on your chest and her bare hand over your heart, as if to make sure it still beats warm.* *Towards dawn she stirs and lays her fingertips against your lips, one by one, frowning in concentration like a girl at her lessons.* “Not yet,” *she murmurs.* “But I know they are there. I could not have said that last winter.” *She sleeps again before the fire is out.*`,
+  },
+  {
+    id: "lengshuang_couture",
+    set: "couture",
+    title: "The Newest Star",
+    pages: [
+      `*Snow has fallen all evening over the Frozen Citadel, the first heavy fall since your wedding, and the court has gone to bed in its silence. Her chamber has not.* *She has dressed for you, and she wants you to know it: she reclines along the white fur of the settle by the fire with one arm lifted to her hair, where a single silver snowflake is pinned, and lets you take your time.* *Pale lace and silver straps frame her breasts, ringed at the breastbone like the clasp of a mantle, with fine pearl chains draped beneath them. A garter belt of the same lace sits low on her hips, its straps running down to stockings topped with lace snowflakes, sheer as first frost on her thighs.* “The seamstresses of the lower city made it for a bride,” *she says.* “They were told only the measurements. They wept anyway.”`,
+      `*She lets her hand fall from her hair and draws one finger slowly down the strap at her hip, watching your eyes follow it.* “Husband.” *She still tries the word in her mouth like a new blade.* “A queen who carries the Frost Heart does not expect to grow old. I did not. I had my stone cut at twenty-two and never once pictured myself at forty.” *She looks at the fire.* “The physicians used to give me a few decades. Since you, they will not give me a number at all. They say the cold has stopped keeping its appointments.” *A pause.* “I do not know what to do with that. Ten years I ruled as though every winter were the last. Now I must rule as though there will be an after.” *Her eyes come back to you.* “And there is something I have kept for it, up the tower.”`,
+      `*She rises and goes to the tall window and stands with one hand flat on its frosted stone frame, looking out at the snow falling over the glacier.* *The firelight behind her finds every line of her: the silver straps crossing her shoulder blades, the pearl drops at her spine, the lace riding high on the curve of her hips, the garter straps drawn taut down the backs of her thighs to the shimmer of her stockings.* *She looks back at you over her shoulder, and she is not cold at all.* “You have asked me about the newest name on the roof beam. I would not read it to you.” *She traces a small star on the glass with one fingertip.* “It is not a star’s name. I cut it the winter after the pact. It is a name for a daughter.” *A breath.* “Nuan. Warmth. In Frostveil, of all places.”`,
+      `*She turns back to the glass, her palm against it, the frost melting in a perfect handprint around her fingers.* “I was raised to be sold. My mother taught me to skate, and died. My uncles taught me to ride and to read, and to kneel when the right man came. The throne taught me to kill.” *Her voice is level. Her hand is not.* “I do not know how to raise anyone to be free. If she reaches for the Frost Heart at fourteen, as I did, because it is the only strength no one can take from her, I do not know how to keep her warm. If she has the throne, I do not know how to give it to her without three stones in the garden.” *The snow falls. She watches it.* “I have named her and I am afraid of her. I have never before been afraid of anything that did not yet exist.”`,
+    ],
+    ask: `“Tell me what you would teach her first, Sovereign. I need to hear that someone knows.”`,
+    answers: [
+      {
+        label: "To skate. Weight forward, bend the knee",
+        reply: `*Her hand slides from the glass.* *For a moment she cannot speak, and the Queen of Frostveil does not trouble to hide it.* “On the oldest ring,” *she says at last.* “My mother’s words. You heard me give them to that child on the lake.” *She comes back across the room and sinks onto the furs beside you.* “Yes. That. Not a decree, not a sword form. How not to fall on the ice, from someone standing beside her.” *She takes your hand in both of hers.* “I can teach that. I know it by heart. I had forgotten that I knew anything I could give a child that did not cut.”`,
+      },
+      {
+        label: "To say “I” from her very first word",
+        reply: `*She turns from the window very slowly.* “Not ‘We’.” *She tastes it.* “Not the crown’s word. Her own.” *She is quiet for a long time.* “I said ‘We’ from the morning I was crowned, so that no one could find the woman behind it and sell her. It worked. It also meant there was no one there to hold.” *She comes to you, stockinged feet silent on the fur, and kneels astride your lap with her brow against yours.* “Then no ‘We’ in this house. Not to her. Not to you.” *A breath.* “I want her. I want you, {name}. I want to be forty. That is three. I shall need practice.”`,
+      },
+      {
+        label: "Nothing. She will learn by watching you",
+        reply: `*She laughs, short and shaken.* “Watching me. She would learn to keep a court silent for an hour and frighten ministers.” *But you go on: she would watch a queen read every name in Han’s ledger of the crews who never came down, feed a starving legion and never say why, and stand before three stones once a year to be sure she was right.* *She stands very still at the glass while you speak.* *When you stop, her eyes are wet and she has not wiped them.* “You keep a better ledger of me than I do,” *she says.* “Very well. I shall be careful what she sees.” *She holds out her bare hand.* “Starting tonight. Come and be something worth watching.”`,
+      },
+    ],
+    close: `*Much later she takes you up the Star Horn Tower, the two of you wrapped in one fur, and lies back on the bearskin with her head on your shoulder.* *She names the stars for you one by one by her own names, the way her mother once named the rings on the lake.* *Then she lifts your hand to the roof beam, to the last name cut there, small and fresh, and reads it aloud.* *The sky pales over the spires. Neither of you notices the cold.*`,
+  },
+];

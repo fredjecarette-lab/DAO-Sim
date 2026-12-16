@@ -48,7 +48,6 @@ import { ExpeditionsView, ExpSubView } from "./components/ExpeditionsView";
 import { CompanionsView, CompSubTab, RosterFilter, type CompanionPageTab } from "./components/CompanionsView";
 import { GameNavContext } from "./components/shell/navContext";
 import { SettingsModal } from "./components/SettingsModal";
-import { rerollGear, upgradeGear } from "./game/reforge";
 import { pickFresh, remember } from "./game/freshPick";
 import { queueReactions, shareCloseness, spendTime } from "./game/livingTogether";
 import { SOCIAL_PACING, canAutoWhisper, canMessage, canRumor, countSocial, talkedRecently } from "./game/socialClock";
@@ -512,7 +511,7 @@ export default function App() {
     handleEquipCompanion,
     handleAutoEquipHero,
     handleAutoEquipCompanion,
-    handleTemperGear,
+
     gearCare,
     handleScribeScroll,
     handleUseUtilityScroll,
@@ -4411,8 +4410,6 @@ export default function App() {
             onSetStyle={martialActions.setStyle}
             onAutoEquip={handleAutoEquipHero}
             onEquipCompanion={handleEquipCompanion}
-            onTemperGear={handleTemperGear}
-            onReforgeGear={(uid, mode) => setGame((prev) => (mode === "reroll" ? rerollGear(prev, uid) : upgradeGear(prev, uid)))}
             gearCare={gearCare}
             onLoreSeen={(kind, id) => setGame((prev) => markLoreSeen(prev, kind, id))}
             onConsumePill={handleConsumePill}
@@ -4449,6 +4446,7 @@ export default function App() {
             innerReq={sectInnerReq}
             onSetGardenMandate={(seeds) => setGame((prev) => ({ ...prev, gardenMandate: { seeds } }))}
             onInnerReqUsed={() => setSectInnerReq(null)}
+            gearCare={gearCare}
             jobs={game.jobs ?? []}
             onFocusJob={openStationFocus}
             onChangeSectStyle={handleChangeSectStyle}

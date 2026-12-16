@@ -26,24 +26,28 @@ export interface SmeltYield {
   material?: { key: ResourceKey; amount: number };
 }
 
-/** What melting this piece gives back. */
-export function smeltYield(g: GearInstance): SmeltYield {
+/** Refining Essence from smelting grows with the Forge: +6% a level (game/refinery.ts). */
+export const SMELT_ESSENCE_PER_FORGE_LEVEL = 0.06;
+export const forgeLevelOf = (state: Pick<GameState, "buildings">) => state.buildings?.artifact_forge ?? 0;
+
+/** What melting this piece gives back (at this Forge level). */
+export function smeltYield(g: GearInstance, forgeLevel = 0): SmeltYield {
   const T = SMELT_TUNING;
   const mat = ZONES[zoneOf(g)]?.material;
   const step = Math.max(0, RARITY_STEPS.indexOf(g.rarity)) + (g.rarity === "Legendary" ? RARITY_STEPS.length : 1);
   const amount = (T.material[g.rarity] ?? 1) + Math.floor((g.temperLevel ?? 0) / T.temperPerMaterial);
   return {
-    essence: getGearSalvageEssence(g),
+    essence: Math.round(getGearSalvageEssence(g) * (1 + SMELT_ESSENCE_PER_FORGE_LEVEL * forgeLevel)),
     stones: Math.round(value(g) * T.stones * step),
     ...(mat ? { material: { key: mat, amount } } : {}),
   };
 }
 
 /** The yields of several pieces added together (materials by key). */
-export function totalYield(pieces: GearInstance[]): { essence: number; stones: number; materials: Partial<Record<ResourceKey, number>> } {
+export function totalYield(pieces: GearInstance[], forgeLevel = 0): { essence: number; stones: number; materials: Partial<Record<ResourceKey, number>> } {
   const out = { essence: 0, stones: 0, materials: {} as Partial<Record<ResourceKey, number>> };
   for (const g of pieces) {
-    const y = smeltYield(g);
+    const y = smeltYield(g, forgeLevel);
     out.essence += y.essence;
     out.stones += y.stones;
     if (y.material) out.materials[y.material.key] = (out.materials[y.material.key] ?? 0) + y.material.amount;
@@ -113,7 +117,7 @@ export function smeltGear(state: GameState, uids: string[]): GameState {
   const want = new Set(uids);
   const pieces = state.inventoryGear.filter((g) => want.has(g.uid) && canSmelt(state, g));
   if (pieces.length === 0) return state;
-  const y = totalYield(pieces);
+  const y = totalYield(pieces, forgeLevelOf(state));
   const gone = new Set(pieces.map((g) => g.uid));
   const resources = { ...state.resources, refining_essence: (state.resources.refining_essence ?? 0) + y.essence };
   (Object.entries(y.materials) as [ResourceKey, number][]).forEach(([k, n]) => (resources[k] = (resources[k] ?? 0) + n));

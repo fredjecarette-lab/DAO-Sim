@@ -24,9 +24,8 @@ import type {
 } from "../../types/game";
 import { Button, ChoicePicker, EmptyState, FilterChips, ItemHero, ItemIcon, ItemKind, Panel, ScrollHeader, Seal, Sheet, Stagger } from "../ui";
 import { Portrait } from "../companions/shared";
-import { SLOT_LABEL, gearStatLine, temperCost, wornByMap } from "./gear";
+import { SLOT_LABEL, gearStatLine, wornByMap } from "./gear";
 import { itemRarity } from "../../data/itemRarity";
-import { canAfford, canReroll, nextRarity, reforgeCost } from "../../game/reforge";
 import { RARITY_STYLE, RESOURCES } from "../../data/craftingData";
 import { GATHERING_NODES } from "../../data/craftingData";
 import { RARE_FIND } from "../../data/skills/nodes";
@@ -37,7 +36,8 @@ import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import { itemSellPrice } from "../../game/skillsEngine";
 import type { LifeSkillActions } from "../../hooks/useLifeSkillActions";
 import type { GearCareActions } from "../../hooks/useSectActions";
-import { canSmelt, fuseBase, fuseGroups, fuseMatches, fusePickFor, smeltYield, spareGear, totalYield } from "../../game/gearSmelt";
+import { canSmelt, fuseGroups, fuseMatches, spareGear } from "../../game/gearSmelt";
+import { focusRefine } from "../forge/refineFocus";
 
 type BagFilter = "all" | "gear" | "pills" | "herbs" | "materials" | "scrolls" | "dishes";
 
@@ -100,10 +100,7 @@ interface BagTabProps {
   game: GameState;
   onEquip: (slot: EquipPos, uid: string | null) => void;
   onEquipCompanion: (companionId: string, slot: EquipSlot, uid: string | null) => void;
-  onTemper: (uid: string) => void;
-  /** Re-forge: new bonus stats, or one rarity step up (a late-game Spirit Stone sink). */
-  onReforge?: (uid: string, mode: "reroll" | "upgrade") => void;
-  /** Spare gear: smelt, fuse three alike, keep (game/gearSmelt.ts). */
+  /** Keep a piece (game/gearSmelt.ts); the rest of a piece's care is at the Forge's Refinery (forge/RefinePanel.tsx). */
   gearCare: GearCareActions;
   onConsumePill: (key: PillKey) => void;
   onUseScroll: (key: ScrollKey, companionId?: string) => void;
@@ -206,8 +203,6 @@ export const BagTab: React.FC<BagTabProps> = ({
   game,
   onEquip,
   onEquipCompanion,
-  onTemper,
-  onReforge,
   gearCare,
   onConsumePill,
   onUseScroll,
@@ -225,8 +220,6 @@ export const BagTab: React.FC<BagTabProps> = ({
     }
   };
   const [selKey, setSelKey] = useState<string | null>(null);
-  const [confirmSmelt, setConfirmSmelt] = useState(false);
-  const [smeltOpen, setSmeltOpen] = useState(false);
   const [companionPick, setCompanionPick] = useState("");
 
   const items = useMemo(() => buildItems(game), [game]);
@@ -252,13 +245,17 @@ export const BagTab: React.FC<BagTabProps> = ({
     const lore = loreOf(i);
     setLoreReadAt(lore ? game.itemLoreSeen?.[`${lore.kind}:${lore.id}`] ?? 0 : 0);
     if (lore && hasNewLore(game, lore.kind, lore.id)) onLoreSeen?.(lore.kind, lore.id);
-    setConfirmSmelt(false);
     setCompanionPick(companions[0]?.id ?? "");
   };
   const close = () => setSelKey(null);
   const groups = useMemo(() => fuseGroups(game), [game]);
   const fuseMakes = groups.reduce((n, g) => n + Math.floor(g.count / 3), 0);
   const anySpare = useMemo(() => spareGear(game, "Earth").length > 0, [game]);
+  // Everything done to a piece after it is made happens at the Forge's Refinery.
+  const toRefinery = (uid?: string) => {
+    if (uid) focusRefine(uid);
+    go("sect", "forge:refine");
+  };
   const go = (tab: JumpTarget, sub?: string) => {
     close();
     onJump(tab, sub);
@@ -270,12 +267,15 @@ export const BagTab: React.FC<BagTabProps> = ({
         const g = it.gear;
         const holder = worn.get(g.uid);
         const mine = holder?.holder === "You";
-        const cost = temperCost(g);
         const wornAt = (Object.entries(game.protagonistGear) as [EquipPos, string][]).find(([, u]) => u === g.uid)?.[0];
         const equipAt: EquipPos = g.slot === "ring" && game.protagonistGear.ring && !game.protagonistGear.ring2 ? "ring2" : g.slot;
         const companionCanWear = g.slot === "weapon" || g.slot === "armor" || g.slot === "treasure";
-        const canTemper =
-          g.temperLevel < 10 && (game.resources.refining_essence ?? 0) >= cost.essence && game.stones >= cost.stones;
+        const fuseReady = fuseMatches(game, g.uid).length >= 3;
+        const refineHint = [
+          fuseReady ? "Fuse ready" : "",
+          g.temperLevel < 10 ? `Temper +${g.temperLevel}/10` : "Tempered +10",
+          canSmelt(game, g) ? "Smelt" : "",
+        ].filter(Boolean).join(" · ");
         const lore = gearLore(g.recipeId);
         return (
           <>
@@ -289,8 +289,7 @@ export const BagTab: React.FC<BagTabProps> = ({
             <p className="text-[12.5px] font-semibold text-jade">{gearStatLine(g)}</p>
             <p className="mt-1 text-[12px] text-ink-3">
               {holder ? `Worn by ${holder.holder}` : "Not worn"}
-              {g.locked ? " · Kept" : ""} · Tempered +{g.temperLevel}/10 · Refining Essence{" "}
-              {game.resources.refining_essence ?? 0}
+              {g.locked ? " · Kept" : ""} · Tempered +{g.temperLevel}/10
             </p>
             <div className="mt-3 grid grid-cols-2 gap-2">
               {mine ? (
@@ -302,11 +301,24 @@ export const BagTab: React.FC<BagTabProps> = ({
                   Equip
                 </Button>
               )}
-              <Button variant="gold" size="sm" disabled={!canTemper} onClick={() => onTemper(g.uid)}>
-                {g.temperLevel >= 10 ? "Max temper" : `Temper · ${cost.essence}E ${cost.stones}◆`}
+              <Button
+                variant="ghost"
+                size="sm"
+                aria-pressed={Boolean(g.locked)}
+                onClick={() => gearCare.toggleLock(g.uid)}
+              >
+                <span className="inline-flex items-center gap-1.5">
+                  <Seal glyph="鎖" tone={g.locked ? "ink" : "muted"} size={18} className={g.locked ? undefined : "opacity-60"} />
+                  {g.locked ? "Kept" : "Keep"}
+                </span>
               </Button>
             </div>
-            {onReforge && <ReforgePanel game={game} g={g} onReforge={onReforge} />}
+            <Button variant="gold" size="sm" block fx={fuseReady ? "shimmer" : undefined} className="mt-2" onClick={() => toRefinery(g.uid)}>
+              <span className="flex w-full flex-col items-center leading-tight">
+                <span>Refine at the Forge ›</span>
+                <span className="text-[11px] font-normal opacity-80">{refineHint}</span>
+              </span>
+            </Button>
             {companions.length > 0 && companionCanWear && (
               <div className="mt-2 flex items-start gap-2">
                 <ChoicePicker
@@ -331,15 +343,6 @@ export const BagTab: React.FC<BagTabProps> = ({
                 </Button>
               </div>
             )}
-            <GearCare
-              game={game}
-              g={g}
-              confirm={confirmSmelt}
-              setConfirm={setConfirmSmelt}
-              care={gearCare}
-              onFused={(uid, to) => (to === "Immortal" ? close() : setSelKey(`gear:${uid}`))}
-              onSmelted={close}
-            />
             <p className="mt-2 text-[11.5px] text-ink-3">From the Artifact Forge · Secret Grove spoils</p>
           </>
         );
@@ -548,18 +551,9 @@ export const BagTab: React.FC<BagTabProps> = ({
         ]}
       />
       {filter === "gear" && (fuseMakes > 0 || anySpare) && (
-        <div className="mb-3 grid grid-cols-2 gap-2">
-          {fuseMakes > 0 && (
-            <Button variant="gold" size="sm" fx="shimmer" onClick={gearCare.fuseAll}>
-              Fuse all · {fuseMakes}
-            </Button>
-          )}
-          {anySpare && (
-            <Button variant="ghost" size="sm" className={fuseMakes > 0 ? "" : "col-span-2"} onClick={() => setSmeltOpen(true)}>
-              Smelt spares
-            </Button>
-          )}
-        </div>
+        <Button variant={fuseMakes > 0 ? "gold" : "ghost"} size="sm" block fx={fuseMakes > 0 ? "shimmer" : undefined} className="mb-3" onClick={() => toRefinery()}>
+          {fuseMakes > 0 ? `Refinery · ${fuseMakes} to fuse ›` : "Refinery · smelt spares ›"}
+        </Button>
       )}
       {shown.length === 0 ? (
         <EmptyState
@@ -639,237 +633,8 @@ export const BagTab: React.FC<BagTabProps> = ({
         {sheetItem && renderDetail(sheetItem)}
         {sheetItem && loreOf(sheetItem) && <ItemLoreNotes game={game} lore={loreOf(sheetItem)!} readAt={loreReadAt} />}
       </Sheet>
-      <SmeltSheet open={smeltOpen} onClose={() => setSmeltOpen(false)} game={game} fuseMakes={fuseMakes} care={gearCare} />
     </div>
   );
 };
 
 const fmtStones = (v: number) => formatNum(v);
-
-/** Re-forging: new bonus stats for this piece, or one rarity step up. */
-const ReforgePanel: React.FC<{ game: GameState; g: GearInstance; onReforge: (uid: string, mode: "reroll" | "upgrade") => void }> = ({
-  game,
-  g,
-  onReforge,
-}) => {
-  const to = nextRarity(g);
-  const reroll = canReroll(g) ? reforgeCost(g, "reroll") : null;
-  const up = to ? reforgeCost(g, "upgrade") : null;
-  if (!reroll && !up) return null;
-  const costText = (c: ReturnType<typeof reforgeCost>) =>
-    [`${fmtStones(c.stones)}◆`, `${c.essence} Essence`, c.material ? `${c.material.amount} ${RESOURCES[c.material.key]?.name ?? c.material.key} (have ${game.resources[c.material.key] ?? 0})` : ""]
-      .filter(Boolean)
-      .join(" · ");
-  return (
-    <div className="mt-3 rounded-md border border-[color:var(--thread)] bg-paper-4/70 p-2.5">
-      <div className="text-[12px] font-bold text-ink">Re-forge</div>
-      <p className="sleek-hide text-[11.5px] leading-snug text-ink-3">Melt and strike again: new bonus stats, or a finer grade</p>
-      <div className="mt-2 space-y-1.5">
-        {reroll && (
-          <Button variant="ghost" size="sm" block disabled={!canAfford(game, reroll)} onClick={() => onReforge(g.uid, "reroll")}>
-            <span className="flex w-full flex-col items-center leading-tight">
-              <span>New bonus stats</span>
-              <span className="text-[11px] font-normal text-ink-3">{costText(reroll)}</span>
-            </span>
-          </Button>
-        )}
-        {up && to && (
-          <Button variant="gold" size="sm" block fx="shimmer" disabled={!canAfford(game, up)} onClick={() => onReforge(g.uid, "upgrade")}>
-            <span className="flex w-full flex-col items-center leading-tight">
-              <span>Raise to {to}</span>
-              <span className="text-[11px] font-normal opacity-80">{costText(up)}</span>
-            </span>
-          </Button>
-        )}
-      </div>
-    </div>
-  );
-};
-
-const resName = (k: string) => RESOURCES[k as keyof typeof RESOURCES]?.name ?? k;
-
-/** A piece's own care: fuse three alike, keep it, or smelt it (tap twice). */
-const GearCare: React.FC<{
-  game: GameState;
-  g: GearInstance;
-  confirm: boolean;
-  setConfirm: (v: boolean) => void;
-  care: GearCareActions;
-  onFused: (uid: string, to: GearRarity) => void;
-  onSmelted: () => void;
-}> = ({ game, g, confirm, setConfirm, care, onFused, onSmelted }) => {
-  const smeltable = canSmelt(game, g);
-  const y = smeltYield(g);
-  const matches = fuseMatches(game, g.uid);
-  const to = nextRarity(g);
-  const pick = fusePickFor(game, g.uid);
-  const yieldText = [
-    `+${y.essence} Essence`,
-    y.material ? `+${y.material.amount} ${resName(y.material.key)}` : "",
-    y.stones ? `+${fmtStones(y.stones)}◆` : "",
-  ]
-    .filter(Boolean)
-    .join(" · ");
-  return (
-    <>
-      {pick.length === 3 && to && (
-        <Button
-          variant="gold"
-          size="sm"
-          block
-          fx="shimmer"
-          className="mt-2"
-          onClick={() => {
-            const base = fuseBase(game, pick);
-            care.fuse(pick);
-            if (base) onFused(base.uid, to);
-          }}
-        >
-          <span className="flex w-full flex-col items-center leading-tight">
-            <span>Fuse 3 → {to}</span>
-            <span className="text-[11px] font-normal opacity-80">3 of {matches.length} alike</span>
-          </span>
-        </Button>
-      )}
-      <div className="mt-2 flex gap-2">
-        <Button
-          variant="ghost"
-          size="sm"
-          className="shrink-0"
-          aria-pressed={Boolean(g.locked)}
-          onClick={() => {
-            setConfirm(false);
-            care.toggleLock(g.uid);
-          }}
-        >
-          <span className="inline-flex items-center gap-1.5">
-            <Seal glyph="鎖" tone={g.locked ? "ink" : "muted"} size={18} className={g.locked ? undefined : "opacity-60"} />
-            {g.locked ? "Kept" : "Keep"}
-          </span>
-        </Button>
-        {smeltable && (
-          <Button
-            variant={confirm ? "primary" : "ghost"}
-            size="sm"
-            className="min-w-0 flex-1"
-            onClick={() => {
-              if (!confirm) return setConfirm(true);
-              care.smelt([g.uid]);
-              onSmelted();
-            }}
-          >
-            <span className="flex w-full flex-col items-center leading-tight">
-              <span>{confirm ? "Tap again to smelt" : "Smelt"}</span>
-              <span className="text-[11px] font-normal opacity-80">{yieldText}</span>
-            </span>
-          </Button>
-        )}
-      </div>
-    </>
-  );
-};
-
-/** Yield as small chips: essence, creature materials, stones. */
-const YieldChips: React.FC<{ y: ReturnType<typeof totalYield> }> = ({ y }) => {
-  const chip = "inline-flex items-center gap-1 rounded-full border border-ink/15 bg-paper-4/60 py-0.5 pl-1 pr-2.5 text-[12px] font-semibold tabular-nums text-ink-2";
-  return (
-    <div className="flex flex-wrap gap-1.5">
-      <span className={chip} title="Refining Essence">
-        <ItemIcon kind="resource" itemKey="refining_essence" size={22} />+{y.essence}
-      </span>
-      {Object.entries(y.materials).map(([k, n]) => (
-        <span key={k} className={chip} title={resName(k)}>
-          <ItemIcon kind="resource" itemKey={k} size={22} />+{n} {resName(k)}
-        </span>
-      ))}
-      {y.stones > 0 && <span className={`${chip} pl-2.5`}>+{fmtStones(y.stones)}◆</span>}
-    </div>
-  );
-};
-
-const SMELT_UPTO_KEY = "fated-dao:smelt-upto";
-const SMELT_GRADES: GearRarity[] = ["Common", "Spirit", "Earth"];
-const readUpTo = (): GearRarity => {
-  try {
-    const v = localStorage.getItem(SMELT_UPTO_KEY) as GearRarity | null;
-    return v && SMELT_GRADES.includes(v) ? v : "Common";
-  } catch {
-    return "Common";
-  }
-};
-const PREVIEW_MAX = 30;
-
-/** Smelt spares: every spare up to a grade at once (the best of each slot, worn and kept pieces stay). */
-const SmeltSheet: React.FC<{ open: boolean; onClose: () => void; game: GameState; fuseMakes: number; care: GearCareActions }> = ({
-  open,
-  onClose,
-  game,
-  fuseMakes,
-  care,
-}) => {
-  const [upTo, setUpToState] = useState<GearRarity>(readUpTo);
-  const setUpTo = (r: GearRarity) => {
-    setUpToState(r);
-    try {
-      localStorage.setItem(SMELT_UPTO_KEY, r);
-    } catch {
-      /* private window: just not remembered */
-    }
-  };
-  const lists = useMemo(
-    () => (open ? Object.fromEntries(SMELT_GRADES.map((r) => [r, spareGear(game, r)])) : {}) as Partial<Record<GearRarity, GearInstance[]>>,
-    [open, game]
-  );
-  const list = lists[upTo] ?? [];
-  const y = totalYield(list);
-  return (
-    <Sheet
-      open={open}
-      onClose={onClose}
-      title="Smelt spares"
-      subtitle="Best per slot, worn and kept stay"
-      footer={
-        <Button
-          variant="primary"
-          block
-          disabled={list.length === 0}
-          onClick={() => {
-            care.smelt(list.map((g) => g.uid));
-            onClose();
-          }}
-        >
-          Smelt {list.length}
-        </Button>
-      }
-    >
-      <FilterChips<GearRarity>
-        label="Highest grade to smelt"
-        value={upTo}
-        onChange={setUpTo}
-        options={SMELT_GRADES.map((r) => ({ id: r, label: `Up to ${r}`, count: lists[r]?.length ?? 0 }))}
-      />
-      {fuseMakes > 0 && (
-        <Button variant="gold" size="sm" block className="mb-3" onClick={care.fuseAll}>
-          Fuse first · {fuseMakes}
-        </Button>
-      )}
-      {list.length === 0 ? (
-        <p className="text-[12.5px] text-ink-3">Nothing spare at this grade</p>
-      ) : (
-        <>
-          <YieldChips y={y} />
-          <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Pieces to smelt">
-            {list.slice(0, PREVIEW_MAX).map((g) => (
-              <li key={g.uid} title={g.name}>
-                <ItemIcon kind="gear" itemKey={g.slot} artKey={g.recipeId} rarity={g.rarity} size={36} />
-              </li>
-            ))}
-            {list.length > PREVIEW_MAX && (
-              <li className="flex h-9 items-center px-1 text-[12px] font-semibold text-ink-3">+{list.length - PREVIEW_MAX}</li>
-            )}
-          </ul>
-        </>
-      )}
-    </Sheet>
-  );
-};

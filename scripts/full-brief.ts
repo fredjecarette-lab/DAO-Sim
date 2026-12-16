@@ -152,6 +152,14 @@ const parts: Part[] = [];
   parts.push({ dir: "15_halls", title: "Sect halls", brief: "HALLS_BRIEF.md", n: count(log), note: "each hall's Lv.7 and Lv.10 looks, the same place grown grander" });
 }
 
+// 16. The Forge's Refinery (references: the Forge, the forging and tempering icons).
+{
+  const zip = path.join(stage, "refine.zip");
+  const log = tsx("refine-brief.ts", "--zip", zip);
+  unzipTo(zip, path.join(stage, "16_refinery"));
+  parts.push({ dir: "16_refinery", title: "Refinery", brief: "REFINE_BRIEF.md", n: count(log), note: "the Forge's anvil painting and an icon for each of its arts" });
+}
+
 const total = parts.reduce((s, p) => s + p.n, 0);
 const readme = [
   `# Sovereign of the Fated Dao: the full art brief (${total} pictures)`,

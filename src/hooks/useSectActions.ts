@@ -7,9 +7,11 @@ import { rememberGift } from "../game/giftKnowledge";
 import { bestCompanionLoadout, bestHeroLoadout } from "../data/martial/autoEquip";
 import { getMartial } from "../game/martialEngine";
 import { claimBounty, refillBounties, swapBounty } from "../game/bounties";
-import type { EquipPos } from "../types/game";
+import type { EquipPos, GearAffixStat } from "../types/game";
 import { FORGE_RECIPES, GATHERING_NODES, SCROLL_RECIPES, getIdleSkillLevel, isCompanionFavoredGear } from "../data/craftingData";
 import { fuseAllWithPieces, fuseGear, fuseOutcome, smeltGear, toggleGearLock } from "../game/gearSmelt";
+import { breakDownGear, passTemper, rerollHolding, temperGear } from "../game/refinery";
+import { rerollGear, upgradeGear } from "../game/reforge";
 import { emitFuseCelebration } from "../components/skills/craftLoot";
 import { CropKey, EquipSlot, PillKey, ResourceKey, ScrollKey, SectStyleId, StewardStationId } from "../types/game";
 import { sound } from "../utils/sound";
@@ -29,6 +31,12 @@ export interface GearCareActions {
   fuse: (uids: string[]) => void;
   fuseAll: () => void;
   toggleLock: (uid: string) => void;
+  /** The Forge's Refinery (game/refinery.ts, reforge.ts). */
+  temper: (uid: string) => void;
+  reforge: (uid: string, mode: "reroll" | "upgrade") => void;
+  rerollHolding: (uid: string, hold: GearAffixStat) => void;
+  passTemper: (fromUid: string, toUid: string) => void;
+  breakDown: (uids: string[]) => void;
 }
 
 export function useSectActions(
@@ -574,35 +582,8 @@ export function useSectActions(
   };
 
   const handleTemperGear = (uid: string) => {
-    setGame((prev) => {
-      const item = prev.inventoryGear.find((g) => g.uid === uid);
-      if (!item || item.temperLevel >= 10) return prev;
-      const essenceCost = (item.temperLevel + 1) * 2;
-      const stoneCost = (item.temperLevel + 1) * 25;
-      if (
-        (prev.resources.refining_essence ?? 0) < essenceCost ||
-        prev.stones < stoneCost
-      ) {
-        return prev;
-      }
-      sound.harvest();
-      return {
-        ...prev,
-        stones: prev.stones - stoneCost,
-        resources: {
-          ...prev.resources,
-          refining_essence: prev.resources.refining_essence - essenceCost,
-        },
-        inventoryGear: prev.inventoryGear.map((g) =>
-          g.uid === uid ? { ...g, temperLevel: g.temperLevel + 1 } : g
-        ),
-        log: appendLog(
-          prev.log,
-          prev.day,
-          `Tempered ${item.name} to +${item.temperLevel + 1}!`
-        ),
-      };
-    });
+    sound.harvest();
+    setGame((prev) => temperGear(prev, uid));
   };
 
   // Spare gear: smelt it down, fuse three alike into a finer one, or keep it (game/gearSmelt.ts).
@@ -625,6 +606,29 @@ export function useSectActions(
       emitFuseCelebration(pieces);
     },
     toggleLock: (uid) => setGame((prev) => toggleGearLock(prev, uid)),
+    temper: (uid) => handleTemperGear(uid),
+    // Raising a piece's grade gets the forge's grade moment, as a fuse does.
+    reforge: (uid, mode) => {
+      sound.meditate();
+      if (mode === "upgrade") {
+        const raised = upgradeGear(game, uid).inventoryGear.find((g) => g.uid === uid);
+        setGame((prev) => upgradeGear(prev, uid));
+        const before = game.inventoryGear.find((g) => g.uid === uid);
+        if (raised && before && raised.rarity !== before.rarity) emitFuseCelebration([raised]);
+      } else setGame((prev) => rerollGear(prev, uid));
+    },
+    rerollHolding: (uid, hold) => {
+      sound.meditate();
+      setGame((prev) => rerollHolding(prev, uid, hold));
+    },
+    passTemper: (fromUid, toUid) => {
+      sound.meditate();
+      setGame((prev) => passTemper(prev, fromUid, toUid));
+    },
+    breakDown: (uids) => {
+      sound.harvest();
+      setGame((prev) => breakDownGear(prev, uids));
+    },
   };
 
   const handleScribeScroll = (key: ScrollKey, count = 1) => {

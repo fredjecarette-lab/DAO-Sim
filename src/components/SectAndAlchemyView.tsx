@@ -1,4 +1,7 @@
 import { BookLibrary } from "./companions/BookLibrary";
+import { RefinePanel } from "./forge/RefinePanel";
+import { fuseGroups } from "../game/gearSmelt";
+import type { GearCareActions } from "../hooks/useSectActions";
 import { scrollPageTop, settle } from "../utils/pageScroll";
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { audiencesWaiting, hallRestored } from "../game/throne";
@@ -143,7 +146,11 @@ const SCREEN_TABS: Record<string, { id: string; label: string }[]> = {
     { id: "seeds", label: "Seeds" },
   ],
   alchemy_hall: [{ id: "brew", label: "Brew" }],
-  artifact_forge: [{ id: "forge", label: "Forge" }],
+  // Refine: the Refinery, everything done to a piece after it is made (forge/RefinePanel.tsx).
+  artifact_forge: [
+    { id: "forge", label: "Forge" },
+    { id: "refine", label: "Refine" },
+  ],
   talisman_pavilion: [{ id: "scribe", label: "Scribe" }],
   // The records (Archive, Bestiary, Collection, Gallery) share one Codex tab, picked with chips inside it.
   scripture_tower: [
@@ -154,7 +161,8 @@ const SCREEN_TABS: Record<string, { id: string; label: string }[]> = {
   ],
   martial_arena: [
     { id: "train", label: "Train" },
-    { id: "temper", label: "Temper" },
+    // Body Tempering (the id stays "temper" for old links); “Body” so it isn't taken for tempering gear.
+    { id: "temper", label: "Body" },
   ],
   spirit_vein: [{ id: "gather", label: "Gather" }],
   grand_gate: [
@@ -223,6 +231,8 @@ interface SectAndAlchemyViewProps {
   /** Open the hall on this tab or skill once ("temper", "mining"…), from a jump like "training:temper". */
   innerReq?: string | null;
   onInnerReqUsed?: () => void;
+  /** The Forge's Refinery: temper, re-forge, fuse, smelt… (hooks/useSectActions.ts). */
+  gearCare?: GearCareActions;
   onChangeSubView?: (view: SectSubView) => void;
   /** Running timed actions (brew / forge / scribe / build). */
   jobs: TimedJob[];
@@ -696,6 +706,7 @@ const BuildingScreen: React.FC<
   innerReq,
   onInnerReqUsed,
   onSetGardenMandate,
+  gearCare,
 }) => {
   const level = buildings[buildingId] ?? 0;
   const def = BUILDINGS.find((b) => b.id === buildingId);
@@ -709,7 +720,12 @@ const BuildingScreen: React.FC<
     level < (def?.maxLevel ?? 0) &&
     !jobs.some((j) => j.station === "build") &&
     canPay(game, getBuildingUpgradeCost(buildingId, level, game));
-  const tabs = [...(SCREEN_TABS[buildingId] ?? []), { id: "upgrades", label: "Upgrades", badge: canUpgrade }];
+  // The Refinery shows a dot while three alike pieces wait to be fused.
+  const refineBadge = buildingId === "artifact_forge" && fuseGroups(game).length > 0;
+  const tabs = [
+    ...(SCREEN_TABS[buildingId] ?? []).map((t) => (t.id === "refine" ? { ...t, badge: refineBadge } : t)),
+    { id: "upgrades", label: "Upgrades", badge: canUpgrade },
+  ];
   const [tab, setTab] = useState<string>(isCodexSub(initialTab) ? "codex" : initialTab ?? tabs[0].id);
   const [codexSub, setCodexSub] = useState<CodexSub>(isCodexSub(initialTab) ? initialTab : "codex");
   const [pickerOpen, setPickerOpen] = useState(false);
@@ -835,6 +851,7 @@ const BuildingScreen: React.FC<
           />
         );
       case "artifact_forge":
+        if (tab === "refine" && gearCare) return <RefinePanel game={game} care={gearCare} />;
         return productionStation("forge");
       case "talisman_pavilion":
         return productionStation("scribe");

@@ -71,6 +71,18 @@ export function glossaryKey(state: GameState): string {
   return `${state.storyChapterIndex}|${state.realmIndex}|${met}|${playerName().full}`;
 }
 
+/** How the story names the realms in passing (“Azure Mist”, “Frostveil”). */
+const REALM_SHORT: Record<string, string[]> = {
+  azure_mist_valley: ["Azure Mist"],
+  crimson_lotus_gorge: ["Crimson Lotus"],
+  emerald_bamboo_sanctuary: ["Bamboo Sanctuary"],
+  frostveil_domain: ["Frostveil"],
+  velvet_abyss_citadel: ["Velvet Abyss"],
+  immortal_citadel: ["Upper Realm"],
+  starfall_celestial_court: ["Starfall"],
+  crimson_eclipse_abyss: ["Crimson Eclipse"],
+};
+
 export function buildGlossary(state: GameState): Glossary {
   const entries = new Map<string, GlossaryEntry>();
   const forms = new Map<string, string>();
@@ -119,14 +131,15 @@ export function buildGlossary(state: GameState): Glossary {
 
   // Realms and their Sons of Destiny.
   for (const r of REALM_TARGETS) {
-    add({ id: `r:${r.id}`, name: r.name, kind: "realm", title: r.realmTier, text: r.desc, art: artFor("domains", r.id, "mid") });
+    add({ id: `r:${r.id}`, name: r.name, kind: "realm", title: r.realmTier, text: r.desc, art: artFor("domains", r.id, "mid") }, REALM_SHORT[r.id] ?? []);
     add({ id: `f:${r.id}`, name: r.enemyName, kind: "foe", title: r.enemyTitle, text: r.miniStory, art: artFor("invaders", r.id, "mid"), tall: true });
   }
   // The Archive's factions and histories, once recorded (Cloudpeak, the Righteous Alliance, the Upper Tribunal…).
   for (const a of buildLoreArchiveEntries(state)) {
     if (!a.unlocked || a.category !== "world") continue;
     if (a.id !== "world_cloudpeak_sect" && a.subCategory !== "Factions & Histories") continue;
-    add({ id: `a:${a.id}`, name: a.title, kind: a.id.startsWith("world_fall") ? "lore" : "faction", title: a.subtitle, text: a.loreText, art: a.imageUrl }, noThe(a.title));
+    const short = a.id === "world_cloudpeak_sect" ? ["Cloudpeak"] : [];
+    add({ id: `a:${a.id}`, name: a.title, kind: a.id.startsWith("world_fall") ? "lore" : "faction", title: a.subtitle, text: a.loreText, art: a.imageUrl }, [...noThe(a.title), ...short]);
   }
   for (const city of CITIES) {
     add({ id: `t:${city.id}`, name: city.name, kind: "city", title: city.subtitle, text: city.desc, art: artFor("cities", city.id, "mid") });

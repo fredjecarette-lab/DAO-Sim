@@ -1,5 +1,5 @@
 import React from "react";
-import { LoreScope } from "../ui/LoreText";
+import { LoreLinked, LoreScope } from "../ui/LoreText";
 import type { GameState, JumpTarget } from "../../types/game";
 import { FEATURE_INFO, featuresOpenedBy } from "../../game/storyUnlocks";
 import { storyRoute } from "../shell/nextStep";
@@ -79,7 +79,7 @@ export const StoryScene: React.FC<{
       {recall && (
         <p className="mt-3 border-l-2 border-gold/60 pl-2.5 text-[13px] italic leading-relaxed text-ink-2">
           <span className="font-semibold not-italic text-[#8a6418]">Remembered · </span>
-          {recall}
+          <LoreLinked text={recall} />
         </p>
       )}
 

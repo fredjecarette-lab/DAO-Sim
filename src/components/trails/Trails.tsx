@@ -55,15 +55,14 @@ export const TrailsRow: React.FC<{ game: GameState; className?: string }> = ({ g
     <button
       type="button"
       onClick={openTrails}
-      className={cx("log-row pressable flex min-h-[48px] w-full items-center gap-2.5 rounded-lg border border-gold/35 px-2.5 py-1.5 text-left", className)}
+      className={cx("log-row pressable relative flex min-h-[48px] w-full items-center gap-2 rounded-lg border border-gold/35 px-2.5 py-1.5 text-left", className)}
     >
       <Seal glyph="謎" tone={a || held.length ? "gold" : "muted"} size={30} />
       <span className="min-w-0 flex-1">
-        <span className="block text-[12.5px] font-bold text-ink">Treasure Trails</span>
+        <span className="block truncate text-[12.5px] font-bold text-ink">Treasure Trails</span>
         <span className="block truncate text-[11px] text-ink-3">{note}</span>
       </span>
-      {(a || held.length > 0) && <span className="h-2 w-2 shrink-0 rounded-full bg-gold shadow-[0_0_6px_var(--gold)]" />}
-      <span className="shrink-0 text-[15px] text-ink-3" aria-hidden="true">›</span>
+      {(a || held.length > 0) && <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-gold shadow-[0_0_6px_var(--gold)]" />}
     </button>
   );
 };

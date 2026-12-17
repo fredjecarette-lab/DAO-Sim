@@ -254,10 +254,10 @@ export const RitesPage: React.FC<{ game: GameState; tab: "offer" | "blessings"; 
               // "1", the amount wheel and "All" line up down the list (a slot stays where the wheel is not needed).
               <li
                 key={`${r.kind}-${r.key}`}
-                className="grid grid-cols-[38px_minmax(0,1fr)_44px_44px_52px] items-center gap-x-2 py-2 first:pt-0 last:pb-0"
+                className="grid grid-cols-[38px_minmax(0,1fr)_40px_40px_48px] items-center gap-x-1.5 py-2 first:pt-0 last:pb-0"
               >
                 <ItemIcon kind={r.icon} itemKey={r.key} size={38} info />
-                <div className="min-w-0 pl-0.5">
+                <div className="min-w-0 pl-1">
                   <div className="truncate text-[13px] font-semibold leading-snug text-ink">{r.name}</div>
                   <div className="truncate text-[11px] tabular-nums text-ink-3">
                     ×{fmtNum(r.have)} · {r.value} each

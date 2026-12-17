@@ -1,14 +1,14 @@
 // Entwined Fates: questlines in which two companions' stories collide. One step at a time,
 // each a scene with choices; steps rest a day between them so the arcs unfold over weeks.
 
-import React from "react";
+import React, { useState } from "react";
 import { sceneText } from "../ui/SceneText";
 import type { Companion, GameState } from "../../types/game";
 import type { PairArc } from "../../types/companionStory";
 import { arcProgress, arcRestRemaining, choiceLockHint, choiceVisible, stepGaps, visibleArcs } from "../../data/pairArcs";
 import { REALMS } from "../../data/gameData";
 import { formatDuration } from "../../data/timedActions";
-import { Button, Panel, ScrollHeader } from "../ui";
+import { Button, FoldToggle, Panel, ScrollHeader, SmoothCollapse } from "../ui";
 import { Collapse, PortraitPair, ReqChip } from "./shared";
 import { AboutScriptLink } from "../story/AboutScriptLink";
 
@@ -45,6 +45,18 @@ export const PairArcsPanel: React.FC<{
   const list = visibleArcs(gameState).filter(({ arc }) => !onlyFor || arc.a === onlyFor || arc.b === onlyFor);
   const open = list.filter((x) => x.status !== "done");
   const done = list.filter((x) => x.status === "done");
+  // One arc open at a time (owner, Dec 2026: every arc's whole scene at once made a very long page). Until you
+  // pick one, the first whose scene is ready opens, else the first; the rest show their titles.
+  const [picked, setPicked] = useState<string | null | undefined>(undefined);
+  const readyOf = (arc: PairArc) => {
+    const step = arc.steps[arcProgress(gameState, arc.id).step];
+    return !!step && arcRestRemaining(gameState, arc, now) === 0 && stepGaps(gameState, arc, step).every((g) => g.met);
+  };
+  const openId = picked !== undefined ? picked : (open.find(({ arc }) => readyOf(arc)) ?? open[0])?.arc.id ?? null;
+  const advance = (arcId: string, i: number) => {
+    setPicked(arcId); // keep it open to show how the step turned out
+    onAdvance(arcId, i);
+  };
   if (list.length === 0) return null;
 
   return (
@@ -63,17 +75,32 @@ export const PairArcsPanel: React.FC<{
           const rest = arcRestRemaining(gameState, arc, now);
           const gaps = stepGaps(gameState, arc, step);
           const ready = rest === 0 && gaps.every((g) => g.met);
+          const isOpen = openId === arc.id;
           return (
             <div key={arc.id} className="py-3 first:pt-0 last:pb-0">
-              <div className="flex items-center gap-3">
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                onClick={() => setPicked(isOpen ? null : arc.id)}
+                className="pressable flex w-full items-center gap-3 text-left"
+              >
                 <PortraitPair a={a} b={b} />
-                <div className="min-w-0 flex-1">
-                  <div className="font-heading text-[15px] leading-snug text-ink">{arc.title}</div>
-                  <div className="text-[11.5px] text-ink-3">
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate font-heading text-[15px] leading-snug text-ink">{arc.title}</span>
+                  <span className="block truncate text-[11.5px] tabular-nums text-ink-3">
                     {KIND_LABEL[arc.kind]} · step {p.step + 1}/{arc.steps.length}
-                  </div>
-                </div>
-              </div>
+                    {ready ? (
+                      <span className="font-semibold text-vermilion"> · Ready</span>
+                    ) : rest > 0 ? (
+                      ` · next in ${formatDuration(rest)}`
+                    ) : null}
+                  </span>
+                </span>
+                <FoldToggle open={isOpen} />
+              </button>
+              <SmoothCollapse open={isOpen}>
+              {isOpen && (
+              <div className="pt-0.5">
               {p.step === 0 && <p className="mt-2 text-[12.5px] italic leading-relaxed text-ink-2">{arc.summary}</p>}
               {p.lastOutcome && p.step > 0 && (
                 <p className="mt-2 border-l-2 border-jade/50 pl-2.5 text-[12px] leading-relaxed text-ink-3">{p.lastOutcome}</p>
@@ -101,7 +128,7 @@ export const PairArcsPanel: React.FC<{
                           block
                           size="sm"
                           className="!h-auto !min-h-[40px] whitespace-normal py-2 text-left"
-                          onClick={() => onAdvance(arc.id, i)}
+                          onClick={() => advance(arc.id, i)}
                         >
                           {ch.req ? "✦ " : ""}
                           {ch.label}
@@ -116,6 +143,9 @@ export const PairArcsPanel: React.FC<{
                   </div>
                 </>
               )}
+              </div>
+              )}
+              </SmoothCollapse>
             </div>
           );
         })}

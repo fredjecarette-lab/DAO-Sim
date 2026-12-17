@@ -1657,6 +1657,18 @@ export interface DomainCourtProgress {
   resolvedPetitions: string[];
   /** Last scene played at court (greeting + report, pact, wedding…), shown until the next one. */
   lastScene?: { title: string; text: string } | null;
+  /** A court just held (game/realmHall.ts holdCourt): her greeting, the news, and the tribute waiting to be claimed. */
+  pendingCourt?: {
+    greeting: string;
+    stones: number;
+    resourceKey?: string;
+    resourceQty?: number;
+    favour: number;
+    insight?: number;
+    news?: { title: string; text: string };
+    /** Affection she gives for having missed you. */
+    missed?: number;
+  } | null;
   /** Growth greetings already played (ids, see DomainCourtDef.growthGreetings). */
   growthSeen?: string[];
   /** Her hall (game/realmHall.ts): her favour to spend on her realm's regalia, and all ever earned. */

@@ -216,12 +216,16 @@ const TARGETS: Record<RewardBurstKind, string[]> = {
   awe: ['[data-reward-target="stat-awe"]'],
 };
 
-/** The first visible target of this kind (inside the viewport), or null. */
+/** The first visible target of this kind (inside the viewport and not covered by a scene over it), or null. */
 function findTarget(kind: RewardBurstKind): HTMLElement | null {
   for (const sel of TARGETS[kind]) {
     for (const el of Array.from(document.querySelectorAll(sel))) {
       const r = el.getBoundingClientRect();
-      if (r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight) return el as HTMLElement;
+      if (!(r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight)) continue;
+      // Under a full-screen scene (a realm maiden's hall covers the top bar) it cannot be seen land.
+      const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      if (top && !el.contains(top) && !top.contains(el)) continue;
+      return el as HTMLElement;
     }
   }
   return null;

@@ -1,3 +1,4 @@
+import { subTabOpen } from "../game/storyUnlocks";
 import { scrollPageTop, settle } from "../utils/pageScroll";
 import { SecretRealms, type ExpeditionActions } from "./world/SecretRealms";
 import { rollGroveSpoils } from "../game/groveSpoils";
@@ -570,7 +571,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
             label: "Expeditions",
             badge: activeMissions.length + (gameState.expeditions?.active && now >= gameState.expeditions.active.endsAt ? 1 : 0),
           },
-        ]}
+        ].filter((t) => subTabOpen(gameState, "expeditions", t.id)) as { id: ExpSubView; label: string; badge?: number | boolean }[]}
       />
 
       <FadeSwitch switchKey={subView} index={EXP_ORDER.indexOf(subView)} className="space-y-4">

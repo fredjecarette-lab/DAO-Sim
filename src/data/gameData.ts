@@ -1,4 +1,6 @@
 import { PAIR_ARCS_A } from "./companions/pairArcsA";
+import { STORY_VERSION, migrateStoryPlace } from "../game/storyUnlocks";
+import { LEGACY_BEAT_ORDER } from "./story/legacyBeatOrder";
 import { seedItemTally } from "../game/itemTally";
 import { getCompanionPack } from "./companions";
 import { MARTIAL_TUNING } from "./martial/tuning";
@@ -2016,6 +2018,7 @@ export function defaultState(): GameState {
     companionQuests: {},
     recruitProgress: {},
     storyChapterIndex: 0,
+    storyVersion: STORY_VERSION,
     realmQiRev: 1,
     storyBeatIndex: 0,
     pendingDispatches: [],
@@ -2413,10 +2416,13 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
     maidenQuests,
     companionQuests: { ...(parsed.companionQuests ?? {}) },
     recruitProgress: { ...(parsed.recruitProgress ?? {}) },
-    storyChapterIndex:
-      typeof parsed.storyChapterIndex === "number" ? parsed.storyChapterIndex : 0,
-    storyBeatIndex:
-      typeof parsed.storyBeatIndex === "number" ? parsed.storyBeatIndex : 0,
+    // A save from before the story-led chapters (no storyVersion) is mapped to the same scene in today's order.
+    ...(() => {
+      const ch = typeof parsed.storyChapterIndex === "number" ? parsed.storyChapterIndex : 0;
+      const bi = typeof parsed.storyBeatIndex === "number" ? parsed.storyBeatIndex : 0;
+      const place = parsed.storyVersion === STORY_VERSION ? { chapterIndex: ch, beatIndex: bi } : migrateStoryPlace(ch, bi, LEGACY_BEAT_ORDER);
+      return { storyChapterIndex: place.chapterIndex, storyBeatIndex: place.beatIndex, storyVersion: STORY_VERSION };
+    })(),
     // At most two waiting rumours (the newest); the others come back later as usual.
     pendingDispatches: Array.isArray(parsed.pendingDispatches) ? parsed.pendingDispatches.slice(-2) : [],
     seenDispatchIds: Array.isArray(parsed.seenDispatchIds)

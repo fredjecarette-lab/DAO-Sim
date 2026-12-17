@@ -1,3 +1,4 @@
+import { subTabOpen } from "../game/storyUnlocks";
 import { scrollPageTop, settle } from "../utils/pageScroll";
 import React, { useLayoutEffect, useRef, useState } from "react";
 import {
@@ -124,7 +125,7 @@ export const CharacterView: React.FC<CharacterViewProps> = (props) => {
           { id: "pets", label: "Pets" },
           { id: "skills", label: "Dao Tree" },
           { id: "arts", label: "Arts" },
-        ]}
+        ].filter((t) => subTabOpen(game, "character", t.id)) as { id: CharacterSubView; label: string; badge?: number }[]}
       />
       <FadeSwitch switchKey={subView} index={SUB_ORDER.indexOf(subView)}>
       {subView === "hero" && (

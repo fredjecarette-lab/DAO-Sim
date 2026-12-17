@@ -22,6 +22,7 @@ import { bondRung } from "../game/bondLadder";
 // The main story (12 chapters) lives in ./mainStory; re-exported here for existing imports.
 export { MAIN_STORY_CHAPTERS } from "./mainStory";
 import { MAIN_STORY_CHAPTERS as STORY_CHAPTERS_FOR_STANCE } from "./mainStory";
+import { storyDeedDone } from "../game/storyUnlocks";
 
 // The original 12 hand-written bond quests were superseded by the story packs (every companion
 // now has an authored bondQuest), so they were removed. getCompanionBondQuest keeps a generic
@@ -2453,6 +2454,8 @@ export function storyObjectiveProgress(
       return storyCombatLevel(state);
     case "bond_scenes":
       return bondCompanions(state, targetId).reduce((n, c) => n + bondRung(c), 0);
+    case "did":
+      return storyDeedDone(state, targetId);
   }
   return 0;
 }
@@ -2552,11 +2555,15 @@ export interface StoryObjectiveStatus {
  * and twelve arrivals, so the court filled before anyone was known). Chapter I reads straight through.
  */
 export const STORY_REST_MS = 60 * 60_000;
+/** Chapters II and III rest less (the story-led tale opens a system in most of their scenes, Dec 2026). */
+export const EARLY_REST_MS = 20 * 60_000;
 
-/** How long until the next scene may be written (0 when it may). */
-export function storyRestLeft(state: Pick<GameState, "storyChapterIndex" | "storyBeatAt">, now = Date.now()): number {
+/** How long until the next scene may be written (0 when it may). A scene that teaches a system (`quick`) never waits. */
+export function storyRestLeft(state: Pick<GameState, "storyChapterIndex" | "storyBeatAt" | "storyBeatIndex">, now = Date.now()): number {
   if (state.storyChapterIndex < 1 || !state.storyBeatAt) return 0;
-  return Math.max(0, state.storyBeatAt + STORY_REST_MS - now);
+  if (STORY_CHAPTERS_FOR_STANCE[state.storyChapterIndex]?.beats[state.storyBeatIndex]?.quick) return 0;
+  const rest = state.storyChapterIndex <= 2 ? EARLY_REST_MS : STORY_REST_MS;
+  return Math.max(0, state.storyBeatAt + rest - now);
 }
 
 export function evaluateStoryObjective(beat: MainStoryBeatDef, state: GameState, playerPower: number, now = Date.now()): StoryObjectiveStatus {

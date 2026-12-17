@@ -13,6 +13,7 @@ import {
 import { artFor } from "../../data/artRegistry";
 import { gateGapMs } from "../../data/companionsRoster";
 import { domainArt } from "../world/art";
+import { DEED_WORDS, type StoryDeed } from "../../game/storyUnlocks";
 import type { Companion, GameState, MainStoryBeatDef, MainStoryChapterDef, ResourceKey, StoryObjectiveType } from "../../types/game";
 
 export const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
@@ -44,6 +45,7 @@ const OBJECTIVE_NAMES: Record<StoryObjectiveType, string> = {
   flag: "Story mark",
   combat_level: "Combat Lv.",
   bond_scenes: "Bond scenes",
+  did: "Done",
 };
 
 /** A condition's short name ("Acupoints", "Grand Mountain Gate", "Lin Yue affection"). */
@@ -55,6 +57,7 @@ export function conditionName(c: Pick<StoryConditionStatus, "objectiveType" | "t
     return `${x?.name ?? ""} ${x?.gender === "male" ? "brotherhood" : "affection"}`.trim();
   }
   if (c.objectiveType === "bond_scenes" && c.targetId) return `Bond scenes with ${who()?.name ?? "her"}`;
+  if (c.objectiveType === "did") return DEED_WORDS[c.targetId as StoryDeed] ?? OBJECTIVE_NAMES.did;
   return OBJECTIVE_NAMES[c.objectiveType];
 }
 
@@ -183,6 +186,14 @@ export function rewardLine(beat: MainStoryBeatDef, game: GameState): string {
   ].join(" · ");
 }
 
+/** The scene's narration as your earlier choices left things (its first `variants` entry whose flag is set). */
+export function beatNarration(beat: MainStoryBeatDef, flags: readonly string[]): string {
+  return beat.variants?.find((v) => flags.includes(v.flag))?.narrator ?? beat.narrator;
+}
+
+/** A choice's words without an older "[Immortal] " path tag (the seal shows the path). */
+export const choiceWords = (label: string) => label.replace(/^\[[^\]]+\]\s*/, "");
+
 export interface CurrentStory {
   chapter: MainStoryChapterDef;
   beat: MainStoryBeatDef;
@@ -225,7 +236,7 @@ export function chronicleScenes(game: GameState): ChronicleScene[] {
         const byLog = rec?.choice !== undefined ? beat.choices[rec.choice] : undefined;
         const byFlag = beat.choices.find((c) => c.setFlag && game.storyFlags.includes(c.setFlag));
         const picked = byLog ?? byFlag;
-        if (picked) choice = { label: picked.label, outcomeText: picked.outcomeText, index: beat.choices.indexOf(picked) };
+        if (picked) choice = { label: choiceWords(picked.label), outcomeText: picked.outcomeText, index: beat.choices.indexOf(picked) };
         else choiceUnknown = true;
       }
       out.push({ chapter, beat, choice, choiceUnknown });

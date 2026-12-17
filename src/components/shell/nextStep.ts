@@ -1,5 +1,6 @@
 // "What should I do next?": one prioritised suggestion for the Next-step slip,
 // plus the Journal badge count.
+import { DEED_PLACE, hallScreen, placeOpen, type StoryDeed } from "../../game/storyUnlocks";
 import { unreadMessages } from "../../game/inbox";
 import {
   BUILDINGS,
@@ -92,8 +93,14 @@ export function journalTabFor(counts: ReturnType<typeof getJournalCounts>): "man
 }
 
 /** Where a story goal is worked on (the slip routes by the first condition still open). */
-export function storyRoute(type: string): NextStepAction {
+export function storyRoute(type: string, targetId?: string): NextStepAction {
   const to = (tab: JumpTarget, sub: string): NextStepAction => ({ kind: "jump", tab, sub });
+  // A do-it task: where that system is (game/storyUnlocks.ts); a hall goal: that hall.
+  if (type === "did" && targetId && targetId in DEED_PLACE) {
+    const p = DEED_PLACE[targetId as StoryDeed];
+    return to(p.tab, p.sub);
+  }
+  if (type === "building" && targetId && hallScreen(targetId)) return to("sect", hallScreen(targetId)!);
   if (type === "realm" || type === "layer" || type === "meditates" || type === "heart_demons") return to("cultivate", "abode");
   if (type === "acupoints") return to("cultivate", "meridians");
   if (type === "building") return to("sect", "city");
@@ -524,7 +531,7 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       title: objectiveText(beat, status, game),
       sub: `${beat.title} · ${status.conditions.length > 1 ? `${conditionName(f, game)} ` : ""}${f.current.toLocaleString()}/${f.target.toLocaleString()}`,
       cta: "Go",
-      action: storyRoute(f.objectiveType),
+      action: storyRoute(f.objectiveType, f.targetId),
     });
   }
   if (buildStep && !buildFirst) out.push(buildStep);
@@ -567,5 +574,6 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       action: { kind: "settings" },
     });
   }
-  return out;
+  // A story-led game suggests only what the tale has opened (game/storyUnlocks.ts).
+  return game.storyLed ? out.filter((st) => st.action.kind !== "jump" || placeOpen(game, st.action.tab, st.action.sub)) : out;
 }

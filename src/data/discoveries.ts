@@ -2,6 +2,7 @@
 // relevant. Each shows once (seenDiscoveries), at most one every few minutes, and never while
 // another screen is open.
 
+import { featureOpen, type StoryFeature } from "../game/storyUnlocks";
 import type { GameState, JumpTarget } from "../types/game";
 import { canSponsor, patronageTier, ventureFor } from "../game/patronage";
 import { hallRestored } from "../game/throne";
@@ -315,10 +316,37 @@ export const DISCOVERIES: Discovery[] = [
 ];
 
 /** The next card to show, or null. */
+/** In a story-led game a card waits until the tale has opened what it is about (game/storyUnlocks.ts). */
+const DISCOVERY_FEATURE: Record<string, StoryFeature> = {
+  meridians: "meridians",
+  food: "kitchen",
+  guardian: "hunt",
+  reforge: "refine",
+  gatherings: "gatherings",
+  pairarcs: "pulse",
+  throne: "throne",
+  patronage: "companions",
+  courts: "campaigns",
+  bounties: "shadow",
+  shrine: "travel",
+  spirit_walk: "walk",
+  expeditions: "realms",
+  spellcraft: "hunt",
+  tempering: "training",
+  work_together: "gather",
+  inner_circle: "gatherings",
+  garden_mandate: "garden",
+  group_talk: "companions",
+  wedding: "gatherings",
+  closeness: "companions",
+  spendtime: "companions",
+  strained: "companions",
+};
+
 export function nextDiscovery(g: GameState, now = Date.now()): Discovery | null {
   if (now - (g.lastDiscoveryAt ?? 0) < DISCOVERY_COOLDOWN_MS) return null;
   const seen = new Set(g.seenDiscoveries ?? []);
-  return DISCOVERIES.find((d) => !seen.has(d.id) && d.when(g)) ?? null;
+  return DISCOVERIES.find((d) => !seen.has(d.id) && d.when(g) && (!DISCOVERY_FEATURE[d.id] || featureOpen(g, DISCOVERY_FEATURE[d.id]))) ?? null;
 }
 
 export function markDiscoverySeen(g: GameState, id: string, now = Date.now()): GameState {

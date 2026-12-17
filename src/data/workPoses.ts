@@ -61,17 +61,14 @@ export const HERO_POSE_SCALE: Record<string, number> = {
   tempering_rest: 0.93,
   tempering_yield: 0.93,
 };
-/** Seated stances whose robes spread down to the picture's foot: lifted this share of the figure's box so he sits on
- *  the floor rather than in it (owner, Dec 2026: “rest pose in alchemy sinks through the floor”). */
-export const HERO_POSE_LIFT: Record<string, number> = {
-  alchemy_rest: 0.06,
-};
+/** Stances painted from the knee up, with no feet: drawn on the floor line he stood sunk to the knees (owner, Dec 2026:
+ *  “the one where he is looking at the item” in alchemy). Kept out of the scene, and asked of Gemini again full length. */
+export const HERO_POSE_CROPPED = new Set<string>(["alchemy_yield"]);
 /** Style for a pose picture: scaled down to match the work poses where painted bigger (still, never animated). */
 export const heroPoseStyle = (poseId: string): { transform: string; transformOrigin: string } | undefined => {
   const s = HERO_POSE_SCALE[poseId];
-  const lift = HERO_POSE_LIFT[poseId];
-  if (!s && !lift) return undefined;
-  return { transform: `${lift ? `translateY(-${lift * 100}%) ` : ""}scale(${s ?? 1})`, transformOrigin: "50% 100%" };
+  if (!s) return undefined;
+  return { transform: `scale(${s})`, transformOrigin: "50% 100%" };
 };
 
 /** The Sovereign's extra stances at a craft, where painted ("mid" copies, drawn in a scene), with their scale. */
@@ -83,7 +80,7 @@ export function heroExtraPoses(skill: string): {
 } {
   return {
     rest: artFor("figures/gather", heroRestId(skill), "mid"),
-    yield: artFor("figures/gather", heroYieldId(skill), "mid"),
+    yield: HERO_POSE_CROPPED.has(heroYieldId(skill)) ? undefined : artFor("figures/gather", heroYieldId(skill), "mid"),
     restStyle: heroPoseStyle(heroRestId(skill)),
     yieldStyle: heroPoseStyle(heroYieldId(skill)),
   };

@@ -18,7 +18,7 @@ import { COMPANION_TALKS, loadCompanionTalks } from "../src/data/companions";
 import { MAIDEN_QUESTLINES } from "../src/data/skillsAndQuests";
 import { BOUDOIR_THEMES, LOOK_OUTFITS, NIGHT_THEMES } from "../src/data/companionWardrobe";
 import { KEY_TALKS, existingArt } from "./art-catalogue";
-import { HERO_EXTRA_POSES, HERO_SCENE_SKILLS, MATE_POSE_NOTES, heroRestId, heroYieldId } from "../src/data/workPoses";
+import { HERO_EXTRA_POSES, HERO_POSE_CROPPED, HERO_SCENE_SKILLS, MATE_POSE_NOTES, heroRestId, heroYieldId } from "../src/data/workPoses";
 import { WORK_TOGETHER } from "../src/data/companions/workTogether";
 import { SKILL_DEFS } from "../src/data/skills/skillDefs";
 
@@ -79,8 +79,8 @@ const count = (r: ReturnType<typeof needs>) => r.reduce((n, x) => n + x.ids.leng
 // 6. Work poses: the Sovereign's extra stances, and each companion's pair at their own craft.
 const heroPoseRows = HERO_SCENE_SKILLS.flatMap((k) =>
   ([["rest", heroRestId(k), HERO_EXTRA_POSES[k].rest], ["yield", heroYieldId(k), HERO_EXTRA_POSES[k].yield]] as const)
-    .filter(([, id]) => missing("figures/gather", id))
-    .map(([, id, what]) => `| \`figures/gather/${id}.webp\` | ${SKILL_DEFS[k as keyof typeof SKILL_DEFS]?.name ?? k} | ${what} |`),
+    .filter(([, id]) => missing("figures/gather", id) || HERO_POSE_CROPPED.has(id))
+    .map(([, id, what]) => `| \`figures/gather/${id}.webp\` | ${SKILL_DEFS[k as keyof typeof SKILL_DEFS]?.name ?? k} | ${what}${HERO_POSE_CROPPED.has(id) ? " (redraw: the last one was cut off at the knees; full length, feet on the ground)" : ""} |`),
 );
 const mateRows = roster.flatMap((c) => {
   const craft = WORK_TOGETHER[c.id]?.craft;

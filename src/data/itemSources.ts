@@ -1,7 +1,7 @@
 // Where to find an item (playtest: "I can't find where to get a demon beast core"): the gathering spots
 // that yield it, the creatures, grove beasts and secret realms that give it, the city stalls that sell it, or the
-// hall that makes it, each with a way to go there. Shown when you tap a missing ingredient (WhereToFindSheet)
-// and in the Archive. A test checks that every item names at least one source.
+// hall that makes it, each with a way to go there. Shown in every item's sheet (character/ItemInfoSheet.tsx, first
+// when you tap a missing ingredient) and in the Archive. A test checks that every item names at least one source.
 import type { CropKey, ForgeRecipeDef, JumpTarget, ResourceKey } from "../types/game";
 import { FORGE_RECIPES, GATHERING_NODES, SCROLL_RECIPES, SECRET_GROVES } from "./craftingData";
 import { CROPS, PILLS, REALM_TARGETS } from "./gameData";
@@ -11,9 +11,12 @@ import { DISHES } from "./skills/recipes";
 import { TOOLS } from "./skills/tools";
 import { ZONES } from "./martial/zones";
 import { regionIndexOf } from "./regions";
-import { CITIES } from "./worldData";
+import { CITIES, REALM_OUTPOSTS } from "./worldData";
+import { SECONDARY } from "./martial/gearLines";
+import { RELIC_BY_REALM } from "./martial/campaignRelics";
 import { EXPEDITIONS } from "./expeditions";
 import { SKILL_PLACE } from "../components/skills/skillPlaces";
+import { openItemInfo } from "../utils/itemInfo";
 
 export interface ItemSource {
   text: string;
@@ -26,7 +29,7 @@ export interface ItemSource {
 
 export type SourceKind = "resource" | "crop" | "seed" | "pill" | "scroll" | "dish" | "tool" | "gear";
 
-const MAX_SOURCES = 6;
+const MAX_SOURCES = 8;
 const HUNT = { tab: "expeditions" as JumpTarget, sub: "groves", cta: "To the hunting grounds" };
 const GROVES = { tab: "expeditions" as JumpTarget, sub: "groves", cta: "To the groves" };
 const REALMS = { tab: "expeditions" as JumpTarget, sub: "training", cta: "To the secret realms" };
@@ -49,6 +52,36 @@ function shops(kind: SourceKind, key: string): ItemSource[] {
   if (!cities.length) return [];
   const names = cities.slice(0, 2).map((c) => c.name);
   return [{ text: `Sold in ${names.join(" and ")}${cities.length > 2 ? ` and ${cities.length - 2} more` : ""}`, ...MAP }];
+}
+
+/** A realm's own outpost: its trader's stall, and what its people gather (and send as her court's tribute). */
+function outposts(kind: SourceKind, key: string): ItemSource[] {
+  const want = SHOP_KIND[kind];
+  const out: ItemSource[] = [];
+  for (const o of Object.values(REALM_OUTPOSTS)) {
+    const realm = REALM_TARGETS.find((t) => t.id === o.realmId);
+    const to = { tab: "expeditions" as JumpTarget, sub: `court:${o.realmId}`, cta: "To her realm" };
+    const where = realm ? mid(realm.name) : o.outpostName;
+    if (want && o.merchantStock.some((m) => m.kind === want && m.itemKey === key)) out.push({ text: `Sold by ${o.merchantName} in ${where}`, ...to });
+    const gathered = (kind === "resource" && (o.primaryDrop.key === key || (o.secondaryDrop?.kind === "resource" && o.secondaryDrop.key === key))) ||
+      (kind === "crop" && o.secondaryDrop?.kind === "herb" && o.secondaryDrop.key === key);
+    if (gathered) out.push({ text: `Gathered at ${o.outpostName} in ${where}${o.primaryDrop.key === key ? ", and in her tribute" : ""}`, ...to });
+  }
+  return out.slice(0, 2);
+}
+
+/** A hunting ground's spoils and second material also fill campaign war chests and Spirit Walk journeys there. */
+function chestsAndRoads(key: string): ItemSource[] {
+  const zis = ZONES.map((z, i) => (z.material === key || SECONDARY[i] === key ? i : -1)).filter((i) => i >= 0);
+  if (!zis.length) return [];
+  const out: ItemSource[] = [];
+  const realms = REALM_TARGETS.filter((t) => {
+    const zi = RELIC_BY_REALM.get(t.id)?.zi;
+    return zi != null && zis.includes(zi);
+  });
+  if (realms.length) out.push({ text: `War chest of the campaign against ${mid(realms[0].name)}${realms.length > 1 ? ` and ${realms.length - 1} more` : ""}`, tab: "expeditions", sub: "raids", cta: "To the campaigns" });
+  out.push({ text: `Found on Spirit Walk journeys through ${mid(ZONES[zis[0]].name)}`, tab: "cultivate", sub: "walk", cta: "To the Walk" });
+  return out;
 }
 
 /** Secret realms whose squads bring it home. */
@@ -95,7 +128,7 @@ function resourceSources(key: string): ItemSource[] {
   // Grove duels.
   const groves = SECRET_GROVES.filter((g) => g.drops.some((d) => d.key === key));
   if (groves.length) out.push({ text: `Won from the ${groves.map((g) => g.enemyName).slice(0, 2).join(", ")} (${groves.map((g) => g.name).slice(0, 2).join(", ")})`, ...GROVES });
-  out.push(...realms(key), ...shops("resource", key));
+  out.push(...realms(key), ...shops("resource", key), ...outposts("resource", key), ...chestsAndRoads(key));
   return out;
 }
 
@@ -130,6 +163,7 @@ export function whereToFind(kind: SourceKind, key: string): ItemSource[] {
       ...gatheredHerb("herb", key),
       ...realms(key),
       ...shops("crop", key),
+      ...outposts("crop", key),
     ];
   } else if (kind === "seed") {
     const c = CROPS[key as CropKey];
@@ -137,19 +171,25 @@ export function whereToFind(kind: SourceKind, key: string): ItemSource[] {
       { text: "The seed stall on the Herb Terrace", need: c ? `Farming Lv.${c.reqLevel}` : undefined, ...place("farming") },
       ...gatheredHerb("seed", key),
       ...shops("seed", key),
+      ...outposts("seed", key),
     ];
   } else if (kind === "pill") {
     const p = PILLS.find((x) => x.key === key);
-    out = [{ text: "Brewed in the Alchemy Hall", need: p ? `Alchemy Lv.${p.reqSkillLevel}` : undefined, ...place("alchemy") }, ...shops("pill", key)];
+    out = [{ text: "Brewed in the Alchemy Hall", need: p ? `Alchemy Lv.${p.reqSkillLevel}` : undefined, ...place("alchemy") }, ...shops("pill", key), ...outposts("pill", key)];
   } else if (kind === "scroll") {
     const s = SCROLL_RECIPES.find((x) => x.key === key);
-    out = [{ text: "Written at the Talisman Workshop", need: s ? `Scribing Lv.${s.reqSkillLevel}` : undefined, ...place("scribing") }, ...shops("scroll", key)];
+    out = [{ text: "Written at the Talisman Workshop", need: s ? `Scribing Lv.${s.reqSkillLevel}` : undefined, ...place("scribing") }, ...shops("scroll", key), ...outposts("scroll", key)];
   } else if (kind === "dish") {
     const d = DISHES.find((x) => x.id === key);
     out = [{ text: "Cooked in the Spirit Kitchen", need: d ? `Cooking Lv.${d.reqLevel}` : undefined, ...place("cooking") }];
   } else if (kind === "tool") {
     const t = TOOLS.find((x) => x.id === key);
-    if (t) out = [{ text: "Forged at the Artifact Forge", need: `Forging Lv.${t.reqForging}`, ...place("forging") }, ...shops("tool", key)];
+    if (t)
+      out = [
+        { text: "Forged at the Artifact Forge", need: `Forging Lv.${t.reqForging}`, ...place("forging") },
+        ...shops("tool", key),
+        ...outposts("tool", key),
+      ];
   } else if (kind === "gear") {
     const r = FORGE_RECIPES.find((x) => x.id === key);
     if (r) out = gearSources(r);
@@ -159,10 +199,14 @@ export function whereToFind(kind: SourceKind, key: string): ItemSource[] {
   return out.slice(0, MAX_SOURCES);
 }
 
-/** Ask the app to show where an ingredient comes from (WhereToFindSheet listens). */
-export function showWhereToFind(kind: SourceKind, key: string, name: string): void {
-  if (typeof window === "undefined") return;
-  window.dispatchEvent(new CustomEvent("dao:where-to-find", { detail: { kind, key, name } }));
+/** Show where an ingredient comes from: its item sheet, opened with where to get it first (ItemInfoSheet). */
+export function showWhereToFind(kind: SourceKind, key: string, _name?: string): void {
+  if (kind === "gear") {
+    const r = FORGE_RECIPES.find((x) => x.id === key);
+    if (r) openItemInfo("gear", r.slot, r.id, true);
+    return;
+  }
+  openItemInfo(kind, key, undefined, true);
 }
 
 export type { ResourceKey };

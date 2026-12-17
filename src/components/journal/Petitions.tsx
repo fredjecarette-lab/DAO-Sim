@@ -88,7 +88,7 @@ const PetitionCard: React.FC<{ game: GameState; p: PetitionDef; onGrant: () => v
           const ok = have >= d.qty;
           return (
             <li key={d.key} className="flex items-center gap-1.5 rounded-full bg-paper-4 py-0.5 pl-0.5 pr-2.5 text-[12px] font-semibold text-ink-2">
-              <ItemIcon kind={d.kind} itemKey={d.key} size={22} rarity={null} />
+              <ItemIcon kind={d.kind} itemKey={d.key} size={22} rarity={null} info />
               <span className={cx("tabular-nums", ok ? "text-jade" : "text-ink-3")}>
                 {formatNum(Math.min(have, d.qty))}/{formatNum(d.qty)}
               </span>

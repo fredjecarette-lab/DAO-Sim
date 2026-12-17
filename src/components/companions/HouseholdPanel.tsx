@@ -146,8 +146,8 @@ export const HouseholdPanel: React.FC<{
             <>
               <div className="mt-2 flex flex-wrap gap-1">
                 <ReqChip label={`${formatNum(cost.stones)} Stones`} met={game.stones >= cost.stones} />
-                <ReqChip label={`${cost.lotus} Jade Lotus`} met={(game.herbs.lotus ?? 0) >= cost.lotus} />
-                <ReqChip label={`${cost.incense} Lotus Incense`} met={(game.pills.lotusIncense ?? 0) >= cost.incense} />
+                <ReqChip label={`${cost.lotus} Jade Lotus`} met={(game.herbs.lotus ?? 0) >= cost.lotus} item={{ kind: "crop", key: "lotus" }} />
+                <ReqChip label={`${cost.incense} Lotus Incense`} met={(game.pills.lotusIncense ?? 0) >= cost.incense} item={{ kind: "pill", key: "lotusIncense" }} />
               </div>
               <Button
                 variant="gold"

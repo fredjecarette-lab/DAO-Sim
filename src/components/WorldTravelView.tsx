@@ -251,7 +251,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
           const canAfford = game.stones >= item.costStones && !owned;
           return (
             <li key={item.id} className="flex items-center gap-3 py-2.5 last:pb-0">
-              <ItemIcon kind={MERCHANT_KIND[item.kind]} itemKey={item.itemKey} size={44} count={item.qty} />
+              <ItemIcon kind={MERCHANT_KIND[item.kind]} itemKey={item.itemKey} size={44} count={item.qty} info />
               <div className="min-w-0 flex-1">
                 <div className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">{item.name}</div>
                 <div className="line-clamp-2 text-[11.5px] leading-snug text-ink-3">{item.desc}</div>
@@ -478,7 +478,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
         <>
               <ScrollHeader title={currentRealmOutpost.outpostName} meta={`${activeOutpostCount}/${MAX_ACTIVE_OUTPOSTS} active`} />
               <div className="flex items-center gap-3">
-                <ItemIcon kind="resource" itemKey={currentRealmOutpost.primaryDrop.key} size={48} />
+                <ItemIcon kind="resource" itemKey={currentRealmOutpost.primaryDrop.key} size={48} info />
                 <p className="min-w-0 flex-1 text-[12.5px] leading-snug text-ink-2">
                   <b className="text-ink">
                     +{currentRealmOutpost.primaryDrop.qty} {primaryRes.name}
@@ -759,7 +759,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
                     }}
                     className={cx("flex items-center gap-3 py-2.5 first:pt-0 last:pb-0 transition-shadow duration-300", focusId === realm.id && "shadow-[inset_0_0_0_2px_var(--gold)]")}
                   >
-                    {outpost ? <ItemIcon kind="resource" itemKey={outpost.primaryDrop.key} size={44} /> : <Seal glyph="域" tone="muted" size={44} />}
+                    {outpost ? <ItemIcon kind="resource" itemKey={outpost.primaryDrop.key} size={44} info /> : <Seal glyph="域" tone="muted" size={44} />}
                     <div className="min-w-0 flex-1">
                       <div className="truncate text-[14px] font-semibold leading-tight text-ink">{realm.name}</div>
                       <div className="mt-1 flex flex-wrap items-center gap-1">
@@ -801,7 +801,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
                 >
                   <div className="flex items-center gap-3">
                     {outpost ? (
-                      <ItemIcon kind="resource" itemKey={outpost.primaryDrop.key} size={44} />
+                      <ItemIcon kind="resource" itemKey={outpost.primaryDrop.key} size={44} info />
                     ) : (
                       <Seal glyph="域" tone="muted" size={44} />
                     )}

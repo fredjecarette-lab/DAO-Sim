@@ -32,7 +32,8 @@ export type InkIconName =
   | "weapon"
   | "treasure"
   | "plus"
-  | "lock";
+  | "lock"
+  | "search";
 
 const M = 2.1; // main stroke
 const A = 1.35; // accent stroke
@@ -142,6 +143,7 @@ const ICONS: Record<InkIconName, React.ReactNode> = {
   ],
   plus: [P("M12 5.5v13", 2), P("M5.5 12h13", 1.7)],
   lock: [P("M6 11h12v9H6z", 1.8), P("M8.5 11V8.2a3.5 3.5 0 0 1 7 0V11", A)],
+  search: [P("M10.5 16.5a6 6 0 1 0 0-12 6 6 0 0 0 0 12z", 1.9), P("M15 15l5 5", 2.2), P("M8 9.2c.6-1 1.5-1.6 2.6-1.7", A)],
 };
 
 export interface InkIconProps extends Omit<React.SVGProps<SVGSVGElement>, "name"> {

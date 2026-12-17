@@ -1,6 +1,5 @@
 // Archive Pavilion › Collection: every Phase 7 item you have discovered (materials, dishes, tools, pets).
 import React, { useState } from "react";
-import { ChevronRight } from "lucide-react";
 import type { GameState, ResourceKey } from "../../types/game";
 import { RESOURCES } from "../../data/craftingData";
 import { DISHES } from "../../data/skills/recipes";
@@ -11,7 +10,7 @@ import { GATHERING_NODES } from "../../data/craftingData";
 import { RARE_FIND } from "../../data/skills/nodes";
 import { whereToFind, type ItemSource } from "../../data/itemSources";
 import { SKILL_PLACE } from "../skills/skillPlaces";
-import { useGameNav } from "../shell/navContext";
+import { SourceList } from "../shell/SourceList";
 import { ItemIcon, Panel, ProgressBar, ScrollHeader, Sheet, Stagger, cx } from "../ui";
 import type { ItemKind } from "../ui";
 
@@ -54,7 +53,6 @@ function entryDetails(e: Entry): { line?: string; desc: string; sources: ItemSou
 }
 
 const EntrySheet: React.FC<{ entry: Entry | null; known: boolean; onClose: () => void }> = ({ entry, known, onClose }) => {
-  const nav = useGameNav();
   const info = entry ? entryDetails(entry) : null;
   return (
     <Sheet
@@ -77,38 +75,7 @@ const EntrySheet: React.FC<{ entry: Entry | null; known: boolean; onClose: () =>
               {known ? info.desc : "Its page fills in once found"}
             </p>
           </div>
-          {info.sources.length > 0 && (
-            <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-gold">Found at</p>
-              <ul className="divide-y divide-[color:var(--hairline)]">
-                {info.sources.map((s) => (
-                  <li key={s.text}>
-                    <button
-                      type="button"
-                      disabled={!s.tab || !nav}
-                      onClick={() => {
-                        if (!s.tab || !nav) return;
-                        onClose();
-                        nav.jump(s.tab, s.sub);
-                      }}
-                      className="pressable flex min-h-[48px] w-full items-center gap-2 py-2 text-left"
-                    >
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-[13px] leading-snug text-ink">{s.text}</span>
-                        {s.need && <span className="block text-[11.5px] text-ink-3">{s.need}</span>}
-                      </span>
-                      {s.tab && nav && (
-                        <span className="flex shrink-0 items-center text-[12px] font-semibold text-vermilion">
-                          {s.cta ?? "Go"}
-                          <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                        </span>
-                      )}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+          <SourceList sources={info.sources} title="Found at" onGo={onClose} />
         </div>
       )}
     </Sheet>

@@ -65,24 +65,26 @@ export const NeedChip: React.FC<{
 }> = ({ kind, itemKey, stones, label, have, need, showName }) => {
   const ok = have >= need;
   const named = showName || (!ok && !stones);
-  // A missing ingredient can be tapped: a sheet says where to find it (data/itemSources.ts).
-  const findable = !ok && !stones && Boolean(itemKey) && kind != null && (SOURCE_KINDS as string[]).includes(kind);
+  // Every ingredient can be tapped for its sheet (data/itemSources.ts): a missing one opens on where to get it.
+  const tappable = !stones && Boolean(itemKey) && kind != null && (SOURCE_KINDS as string[]).includes(kind);
+  const findable = tappable && !ok;
   const find = (e: React.SyntheticEvent) => {
     e.stopPropagation();
     e.preventDefault();
-    showWhereToFind(kind as SourceKind, itemKey!, label);
+    if (findable) showWhereToFind(kind as SourceKind, itemKey!, label);
+    else openItemInfo(kind!, itemKey!);
   };
   return (
     <span
       title={`${label}: ${have.toLocaleString()} / ${need.toLocaleString()}`}
-      aria-label={`${label} ${have} of ${need}${findable ? ", tap to see where to find it" : ""}`}
-      {...(findable
+      aria-label={`${label} ${have} of ${need}${findable ? ", tap to see where to find it" : tappable ? ", tap for its page" : ""}`}
+      {...(tappable
         ? { role: "button", tabIndex: 0, onClick: find, onKeyDown: (e: React.KeyboardEvent) => (e.key === "Enter" || e.key === " ") && find(e) }
         : {})}
       className={cx(
         "need-chip inline-flex h-7 max-w-full items-center gap-1 rounded-full border pl-[3px] pr-2 text-[11.5px] font-semibold tabular-nums",
         ok ? "border-ink-2/20 bg-paper-4 text-ink" : "border-vermilion/35 bg-[#f8e6dd] text-vermilion",
-        findable && "pressable cursor-pointer"
+        tappable && "pressable cursor-pointer"
       )}
     >
       {stones || !kind || !itemKey ? (

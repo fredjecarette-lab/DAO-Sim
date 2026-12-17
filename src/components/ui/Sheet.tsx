@@ -33,6 +33,8 @@ export interface SheetProps {
   /** Sticky footer (action buttons). */
   footer?: React.ReactNode;
   className?: string;
+  /** Opened from inside a full-screen scene (z 55+): drawn above it instead of under it. */
+  overScene?: boolean;
 }
 
 /**
@@ -48,6 +50,7 @@ export const Sheet: React.FC<SheetProps> = ({
   children,
   footer,
   className,
+  overScene,
 }) => {
   useEscape(open, onClose);
   const titleId = useRef(`sheet-${Math.random().toString(36).slice(2, 8)}`).current;
@@ -64,6 +67,7 @@ export const Sheet: React.FC<SheetProps> = ({
           subtitle={subtitle}
           footer={footer}
           className={className}
+          overScene={overScene}
         >
           {children}
         </SheetLayer>
@@ -156,6 +160,7 @@ const SheetLayer: React.FC<Omit<SheetProps, "open"> & { titleId: string }> = ({
   children,
   footer,
   className,
+  overScene,
 }) => {
   const panelRef = useRef<HTMLDivElement>(null);
   // The page dims at once (the tap is felt); the sheet slides up when its pictures and lettering are
@@ -169,7 +174,7 @@ const SheetLayer: React.FC<Omit<SheetProps, "open"> & { titleId: string }> = ({
   const { wrapRef, veilRef, grab } = useDragToClose(onClose);
   return (
     <motion.div
-      className="fixed inset-0 z-50 flex items-end justify-center sm:items-center"
+      className={`fixed inset-0 ${overScene ? "z-[80]" : "z-50"} flex items-end justify-center sm:items-center`}
       initial={{ opacity: 1 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 1, pointerEvents: "none" }}

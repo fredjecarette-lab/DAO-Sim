@@ -94,6 +94,7 @@ import {
   InfoRow,
   Portrait,
   ReqChip,
+  type ReqItem,
   getMilestoneGaps,
   giftCount,
   herbReqsMet,
@@ -210,16 +211,16 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
   const recruitSteps = getCompanionRecruitSteps(c, realmStatus);
   const recruitStepIdx = gameState.recruitProgress[c.id] ?? 0;
   const currentRecruitStep = recruitSteps[recruitStepIdx];
-  const recruitReqs: { label: string; met: boolean }[] = [];
+  const recruitReqs: { label: string; met: boolean; item?: ReqItem }[] = [];
   if (currentRecruitStep) {
     if (currentRecruitStep.reqStones)
       recruitReqs.push({ label: `${currentRecruitStep.reqStones} Stones`, met: stones >= currentRecruitStep.reqStones });
     if (currentRecruitStep.reqPower)
       recruitReqs.push({ label: `${currentRecruitStep.reqPower} Power`, met: playerPower >= currentRecruitStep.reqPower });
     if (currentRecruitStep.reqPills)
-      recruitReqs.push({ label: `${currentRecruitStep.reqPills} Qi Pill`, met: qiPillCount >= currentRecruitStep.reqPills });
+      recruitReqs.push({ label: `${currentRecruitStep.reqPills} Qi Pill`, met: qiPillCount >= currentRecruitStep.reqPills, item: { kind: "pill", key: "qiPill" } });
     (Object.entries(currentRecruitStep.reqHerbs ?? {}) as [CropKey, number][]).forEach(([k, amt]) =>
-      recruitReqs.push({ label: `${amt} ${CROPS[k].name}`, met: (herbs[k] ?? 0) >= amt })
+      recruitReqs.push({ label: `${amt} ${CROPS[k].name}`, met: (herbs[k] ?? 0) >= amt, item: { kind: "crop", key: k } })
     );
   }
   const canAdvanceRecruit = currentRecruitStep
@@ -234,7 +235,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
   const questStage = p.maidenQuests[c.id] ?? 0;
   // The stage as it stands now (game/realmOath.ts): stones in step with income, her realm's offerings.
   const activeQuestStep = questDef && questStage < 3 ? oathStep(gameState, c.id, questStage) ?? null : null;
-  const maidenReqs: { label: string; met: boolean }[] = activeQuestStep ? oathNeeds(gameState, activeQuestStep, c.affection, playerPower) : [];
+  const maidenReqs: { label: string; met: boolean; item?: ReqItem }[] = activeQuestStep ? oathNeeds(gameState, activeQuestStep, c.affection, playerPower) : [];
   // One step of her court quest per real day.
   const questDoneToday = gameState.maidenQuestDay?.[c.id] === dateKey();
   if (activeQuestStep && questDoneToday) maidenReqs.push({ label: "Tomorrow", met: false });
@@ -248,7 +249,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
   /** What the current bond-quest step asks for (each with whether it is met). */
   const bondReqsFor = (step: NonNullable<ReturnType<typeof getCompanionBondQuest>>["steps"][number]) => {
     const forgedCount = Math.max(gameState.counters?.forged ?? 0, gameState.inventoryGear?.length ?? 0);
-    const reqs: { label: string; met: boolean; onFind?: () => void }[] = [
+    const reqs: { label: string; met: boolean; item?: ReqItem; onFind?: () => void }[] = [
       { label: `${affShort} ${step.reqAffection}`, met: c.affection >= step.reqAffection },
     ];
     // The rest after her last chapter (game/taleRest.ts): only the start waits, the items can be gathered meanwhile.
@@ -256,8 +257,8 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
     if (rest) reqs.unshift({ label: rest, met: false });
     if (step.reqTrust) reqs.push({ label: `Trust ${step.reqTrust}`, met: c.trust >= step.reqTrust });
     if (step.reqStones) reqs.push({ label: `${step.reqStones} Stones`, met: stones >= step.reqStones });
-    if (step.reqPills) reqs.push({ label: `${step.reqPills} Qi Pill`, met: qiPillCount >= step.reqPills });
-    if (step.reqIncense) reqs.push({ label: `${step.reqIncense} Velvet Lotus Incense`, met: incenseCount >= step.reqIncense });
+    if (step.reqPills) reqs.push({ label: `${step.reqPills} Qi Pill`, met: qiPillCount >= step.reqPills, item: { kind: "pill", key: "qiPill" } });
+    if (step.reqIncense) reqs.push({ label: `${step.reqIncense} Velvet Lotus Incense`, met: incenseCount >= step.reqIncense, item: { kind: "pill", key: "lotusIncense" } });
     if (step.reqPower) reqs.push({ label: `${step.reqPower} Pwr`, met: playerPower >= step.reqPower });
     if (step.reqForgedCount) reqs.push({ label: `${step.reqForgedCount} Forged`, met: forgedCount >= step.reqForgedCount });
     (Object.entries(step.reqHerbs ?? {}) as [CropKey, number][]).forEach(([k, amt]) =>

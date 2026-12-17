@@ -14,7 +14,7 @@ import type { IdleSkillId } from "../../types/game";
 import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import { levelProgress } from "../../data/skills/xp";
 import { SKILL_TUNING } from "../../data/skills/tuning";
-import { AmountPicker, Chip, ProgressBar, ArtSeal, Seal, cx } from "../ui";
+import { AmountPicker, ProgressBar, ArtSeal, Seal, cx } from "../ui";
 import type { SealTone } from "../ui";
 
 export function fmtNum(n: number): string {
@@ -80,9 +80,10 @@ export const XpPace: React.FC<{ rate: XpRate; className?: string; short?: boolea
   </div>
 );
 
-/** ×1 / ×5 / ×10 / Max batch size chips for crafting queues, with an optional ⓘ that unfolds how orders work. A bulk
- *  station (`all`: dishes, pills, talismans) offers ×1 / ×10 / ×100 / All instead, `max` standing for “all you can”.
- *  The last chip opens the amount wheel (ui/AmountPicker) for any other number; a number chosen there shows on it. */
+/** The batch size: ×1 / ×5 / ×10 / ×max (a bulk station, `all`: dishes, pills, talismans, ×1 / ×10 / ×100 / All, “All”
+ *  standing for “all you can”) as one tray of equal segments that always fits the width (owner, Dec 2026: the amounts
+ *  on a single line needed a scroll), then the wheel (ui/AmountPicker) for any other number, shown on it once chosen,
+ *  and an optional ⓘ that unfolds how orders work. */
 export const BatchPicker: React.FC<{ value: number; max: number; onChange: (n: number) => void; info?: React.ReactNode; all?: boolean }> = ({
   value,
   max,
@@ -97,35 +98,56 @@ export const BatchPicker: React.FC<{ value: number; max: number; onChange: (n: n
   // A bulk order's “All” is open-ended; the wheel goes to a round 5,000.
   const wheelMax = all ? BULK_WHEEL_MAX : max;
   return (
-    <div className="mb-1">
-      <div className="flex items-center gap-1">
-        <div role="group" aria-label="Batch size" className="no-scrollbar -mx-1 flex min-w-0 flex-1 items-center gap-1 overflow-x-auto px-1">
-          <span className="mr-1 shrink-0 text-[12px] font-semibold text-ink-2">Make</span>
-          {options.map((n) => (
-            <Chip key={n} selected={value === n} onClick={() => onChange(n)}>
-              {all && n === max ? "All" : n === max && n > 10 ? `Max ×${n}` : `×${n}`}
-            </Chip>
-          ))}
+    <div className="mb-3">
+      <div className="flex items-center gap-2">
+        <div
+          role="radiogroup"
+          aria-label="Batch size"
+          className="grid min-w-0 flex-1 gap-0.5 rounded-lg border border-ink/15 bg-paper-2/60 p-0.5"
+          style={{ gridTemplateColumns: `repeat(${options.length + (wheelMax > 2 ? 1 : 0)}, minmax(0, 1fr))` }}
+        >
+          {options.map((n) => {
+            const on = value === n;
+            return (
+              <button
+                key={n}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                onClick={() => onChange(n)}
+                className={cx(
+                  "pressable min-h-[40px] min-w-0 truncate rounded-md px-1 text-[12.5px] font-bold tabular-nums transition-colors",
+                  on ? "bg-paper-4 text-ink shadow-[0_0_0_1px_var(--gold)]" : "text-ink-2"
+                )}
+              >
+                {all && n === max ? "All" : `×${formatNum(n)}`}
+              </button>
+            );
+          })}
+          {wheelMax > 2 && (
+            <button
+              type="button"
+              role="radio"
+              aria-checked={custom}
+              aria-label="Choose an amount"
+              onClick={() => setPicking(true)}
+              className={cx(
+                "pressable inline-flex min-h-[40px] min-w-0 items-center justify-center gap-1 rounded-md px-1 text-[12.5px] font-bold tabular-nums transition-colors",
+                custom ? "bg-paper-4 text-ink shadow-[0_0_0_1px_var(--gold)]" : "text-ink-2"
+              )}
+            >
+              <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              {custom ? <span className="truncate">×{formatNum(value)}</span> : null}
+            </button>
+          )}
         </div>
-        {/* Outside the scrolling row, so the wheel and a number chosen on it always show. */}
-        {wheelMax > 2 && (
-          <Chip selected={custom} onClick={() => setPicking(true)} aria-label="Choose an amount" className="!px-0">
-            <span className="inline-flex items-center gap-1">
-              <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
-              {custom ? `×${formatNum(value)}` : null}
-            </span>
-          </Chip>
-        )}
         {info && (
           <button
             type="button"
             aria-expanded={open}
             aria-label="How orders work"
             onClick={() => setOpen((o) => !o)}
-            className={cx(
-              "pressable grid h-11 w-11 shrink-0 place-items-center rounded-full",
-              open ? "text-vermilion" : "text-ink-3"
-            )}
+            className={cx("pressable -mr-2 grid h-11 w-9 shrink-0 place-items-center rounded-full", open ? "text-vermilion" : "text-ink-3")}
           >
             <Info className="h-[18px] w-[18px]" aria-hidden="true" />
           </button>
@@ -133,7 +155,7 @@ export const BatchPicker: React.FC<{ value: number; max: number; onChange: (n: n
       </div>
       {info && (
         <SmoothCollapse open={open}>
-          <p className="px-0.5 pb-1 text-[11.5px] leading-snug text-ink-3">{info}</p>
+          <p className="px-0.5 pt-2 text-[11.5px] leading-snug text-ink-3">{info}</p>
         </SmoothCollapse>
       )}
       <AmountPicker

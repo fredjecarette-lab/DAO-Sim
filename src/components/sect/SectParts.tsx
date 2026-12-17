@@ -14,7 +14,7 @@ import type { IdleSkillId } from "../../types/game";
 import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import { levelForXp } from "../../data/skills/xp";
 import { DaoImg } from "../DaoImg";
-import { Button, InkIcon, ItemIcon, Panel, ScrollHeader, Seal, Stagger, cx } from "../ui";
+import { Button, InkIcon, ItemIcon, Panel, ScrollHeader, Seal, Sheet, Stagger, cx } from "../ui";
 import type { ItemKind } from "../ui";
 import { showWhereToFind, type SourceKind } from "../../data/itemSources";
 import { useCraftBatch } from "../skills/craftBatch";
@@ -132,52 +132,82 @@ export const CostChipRow: React.FC<{ lines: CostLine[]; showNames?: boolean; cla
   );
 };
 
-/** Companion bond commissions for a workshop (alchemy / forge / scrolls). */
+/** A slim tile on a hall's page for a side matter (its commissions, the Ladder of Arms) that opens in a sheet, so the
+ *  page holds one job: its recipes (owner, Dec 2026: “a lot of menu options… maybe breaking it out in panels”). */
+export const HallTile: React.FC<{ glyph: string; title: string; sub: React.ReactNode; dot?: boolean; onClick: () => void }> = ({
+  glyph,
+  title,
+  sub,
+  dot,
+  onClick,
+}) => (
+  <button type="button" onClick={onClick} className="ui-panel pressable relative flex min-h-[56px] w-full min-w-0 items-center gap-2 px-2.5 py-2 text-left">
+    <span className="relative shrink-0">
+      <Seal glyph={glyph} tone="ink" size={26} />
+      {dot && <span className="gz-ready-dot absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-gold" aria-hidden="true" />}
+    </span>
+    <span className="min-w-0 flex-1">
+      <span className="block truncate text-[12.5px] font-bold leading-tight text-ink">{title}</span>
+      <span className="mt-0.5 block truncate text-[11px] font-semibold tabular-nums leading-tight text-ink-3">{sub}</span>
+    </span>
+  </button>
+);
+
+/** Hall tiles side by side (one fills the width). */
+export const HallTiles: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const n = React.Children.toArray(children).filter(Boolean).length;
+  if (!n) return null;
+  return <div className={cx("grid gap-2", n > 1 ? "grid-cols-2" : "grid-cols-1")}>{children}</div>;
+};
+
+/** Companion bond commissions for a workshop (alchemy / forge / scrolls): a tile with how many wait and are ready,
+ *  the requests in a sheet. Nothing when none wait. */
 export const CommissionsPanel: React.FC<{
+  commissions: ActiveBondCommission[];
+  deliverLabel: string;
+  onDeliver?: (companionId: string) => void;
+}> = (props) =>
+  props.commissions.length ? (
+    <HallTiles>
+      <CommissionsTile {...props} />
+    </HallTiles>
+  ) : null;
+
+export const CommissionsTile: React.FC<{
   commissions: ActiveBondCommission[];
   deliverLabel: string;
   onDeliver?: (companionId: string) => void;
 }> = ({ commissions, deliverLabel, onDeliver }) => {
   const nav = useGameNav();
   const sleek = useSleek();
-  // Folds away under its header, remembered (owner, Dec 2026); the header still says how many wait and are ready.
-  // Folded while nothing is ready (audit), open when one is, unless you folded it yourself.
+  const [open, setOpen] = useState(false);
   const ready = commissions.filter((c) => c.canComplete).length;
-  const [open, setOpen] = useState(() => {
-    try {
-      const v = localStorage.getItem("dao:commissions-open");
-      return v === "1" || (v !== "0" && ready > 0);
-    } catch {
-      return ready > 0;
-    }
-  });
   if (commissions.length === 0) return null;
-  const toggle = () => {
-    setOpen((o) => {
-      try {
-        localStorage.setItem("dao:commissions-open", o ? "0" : "1");
-      } catch {
-        /* private window: just this time */
-      }
-      return !o;
-    });
-  };
   return (
-    <Panel animate>
-      <button type="button" onClick={toggle} aria-expanded={open} className="pressable -mb-1 flex w-full items-center gap-2 text-left">
-        <ScrollHeader title="Commissions" meta={`${commissions.length} waiting${ready ? ` · ${ready} ready` : ""}`} className="mb-0 min-w-0 flex-1" />
-        {ready > 0 && !open && <span className="gz-ready-dot h-2.5 w-2.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />}
-        <FoldToggle open={open} />
-      </button>
-      <SmoothCollapse open={open}>
-      <Stagger as="ul" className="mt-3 divide-y divide-[color:var(--hairline)]">
+    <>
+      <HallTile
+        glyph="託"
+        title="Commissions"
+        sub={
+          <>
+            {ready ? <span className="text-jade">{ready} of {commissions.length} ready</span> : `${commissions.length} waiting`}
+          </>
+        }
+        dot={ready > 0}
+        onClick={() => setOpen(true)}
+      />
+      <Sheet open={open} onClose={() => setOpen(false)} title="Commissions" subtitle={`${commissions.length} waiting${ready ? ` · ${ready} ready` : ""}`}>
+      <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
         {commissions.map((cm) => (
           <li key={cm.companionId} className="py-2.5 first:pt-0 last:pb-0">
             <div className="flex items-center gap-3">
               {/* Tap for her page (Story); what the request needs is listed right below. */}
               <button
                 type="button"
-                onClick={() => nav?.jump("companions", `quest:${cm.companionId}`)}
+                onClick={() => {
+                  setOpen(false);
+                  nav?.jump("companions", `quest:${cm.companionId}`);
+                }}
                 className="pressable flex min-w-0 flex-1 items-center gap-3 text-left"
                 aria-label={`${cm.companionName}'s request: ${cm.stepTitle}`}
               >
@@ -208,8 +238,8 @@ export const CommissionsPanel: React.FC<{
           </li>
         ))}
       </Stagger>
-      </SmoothCollapse>
-    </Panel>
+      </Sheet>
+    </>
   );
 };
 

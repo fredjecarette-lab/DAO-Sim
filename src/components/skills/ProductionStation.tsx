@@ -368,7 +368,7 @@ const CookingList: React.FC<{
   };
   return (
     <Panel>
-      <ScrollHeader title="Spirit Dishes" meta={status} right={<SkillLink skill="cooking" xp={game.skillXp.cooking ?? 0} />} />
+      <ScrollHeader title="Dishes" meta={status} right={<SkillLink skill="cooking" xp={game.skillXp.cooking ?? 0} />} />
       {toolbar}
       <Stagger as="ul" className="mt-1 divide-y divide-[color:var(--hairline)]">
         {now.map(row)}

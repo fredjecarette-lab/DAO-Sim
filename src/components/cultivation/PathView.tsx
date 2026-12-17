@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { ItemLink } from "../shell/ItemLink";
+import { NeedChip } from "../sect/SectParts";
 import type { GameState, ResourceKey } from "../../types/game";
 import { REALMS, TECHNIQUES, calculateEconomyRates } from "../../data/gameData";
 import { RESOURCES } from "../../data/craftingData";
@@ -112,13 +112,24 @@ export const PathView: React.FC<PathViewProps> = ({
           {lp.peakFull ? "Peak · Qi full" : layerLabel(lp.layer)} · {formatQi(game.qi)} / {formatQi(realm.maxQi)} Qi
         </p>
         <ProgressBar className="mt-2" value={game.qi / realm.maxQi} tone={lp.peakFull ? "gold" : "jade"} label="Realm progress" />
+        {/* Six even tiles: a label and one value each (the foundation's score sits small beside its grade, not on a
+            third line that made its row taller), narrow padding so "Comprehension" fits whole. */}
         <div className="mt-3 grid grid-cols-3 gap-2">
-          <StatTile label="Foundation" value={grade.name} sub={`${Math.round(cb.foundation)}/100`} tone="gold" />
-          <StatTile label="Golden Core" value={c.coreGrade > 0 ? `${c.coreGrade}/9` : "—"} tone="gold" />
-          <StatTile label="Acupoints" value={`${c.acupoints.length}/${ACUPOINT_COUNT}`} tone="jade" />
-          <StatTile label="Dao Heart" value={Math.round(cb.daoHeart)} />
-          <StatTile label="Comprehension" value={Math.round(cb.comprehension)} />
-          <StatTile label="Toxicity" value={Math.round(tox)} tone={tox >= 40 ? "vermilion" : "ink"} />
+          <StatTile
+            className="!px-1"
+            label="Foundation"
+            value={
+              <>
+                {grade.name} <span className="text-[11px] font-semibold text-ink-3">{Math.round(cb.foundation)}</span>
+              </>
+            }
+            tone="gold"
+          />
+          <StatTile className="!px-1" label="Golden Core" value={c.coreGrade > 0 ? `${c.coreGrade}/9` : "—"} tone="gold" />
+          <StatTile className="!px-1" label="Acupoints" value={`${c.acupoints.length}/${ACUPOINT_COUNT}`} tone="jade" />
+          <StatTile className="!px-1" label="Dao Heart" value={Math.round(cb.daoHeart)} />
+          <StatTile className="!px-1" label="Comprehension" value={Math.round(cb.comprehension)} />
+          <StatTile className="!px-1" label="Toxicity" value={Math.round(tox)} tone={tox >= 40 ? "vermilion" : "ink"} />
         </div>
         <PathGlossary />
         <div className="mt-2.5 divide-y divide-[color:var(--hairline)] text-[13px]">
@@ -188,18 +199,20 @@ export const PathView: React.FC<PathViewProps> = ({
                       </p>
                     )}
                     {cost && (
-                      <p className={cx("text-[11.5px] text-ink-3", sleek && "mt-1")}>
-                        Purify:{" "}
-                        {Object.entries(cost.items).map(([k, q], i) => (
-                          <React.Fragment key={k}>
-                            {i > 0 && " + "}
-                            <ItemLink kind="resource" itemKey={k}>
-                              {q} {RESOURCES[k as ResourceKey]?.name ?? k}
-                            </ItemLink>
-                          </React.Fragment>
-                        ))}{" "}
-                        + {formatQi(cost.stones)} stones
-                      </p>
+                      // The purifying cost as icon + amount chips: a tap opens the item and where to find it.
+                      <span className={cx("flex flex-wrap items-center gap-1.5", sleek ? "mt-1.5" : "mt-1")}>
+                        {Object.entries(cost.items).map(([k, q]) => (
+                          <NeedChip
+                            key={k}
+                            kind="resource"
+                            itemKey={k}
+                            label={RESOURCES[k as ResourceKey]?.name ?? k}
+                            have={game.resources[k as ResourceKey] ?? 0}
+                            need={q}
+                          />
+                        ))}
+                        <NeedChip stones label="Spirit stones" have={game.stones} need={cost.stones} />
+                      </span>
                     )}
                   </div>
                   {cost && (

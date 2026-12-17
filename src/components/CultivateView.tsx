@@ -5,7 +5,7 @@ import { useSleek } from "../utils/uiStyle";
 import { INSCRIPTION_TUNING, inscriptionBonus } from "../data/cultivation/inscriptions";
 import { inscriptionCost, spendableLayerQi } from "../game/cultivationEngine";
 import { realmStageLabel } from "../data/cultivation/names";
-import { Check, Compass, Lock, Sparkles, X } from "lucide-react";
+import { Compass, Lock, Sparkles } from "lucide-react";
 import { REALMS, TECHNIQUES } from "../data/gameData";
 import { MAIN_STORY_CHAPTERS } from "../data/storyQuests";
 import { BREAKTHROUGH_PLACE, breakthroughReadiness } from "../data/breakthrough";
@@ -20,6 +20,7 @@ import { ChoiceList } from "./cultivate/ChoiceList";
 import { LayerRing } from "./cultivation/LayerRing";
 import { PathView } from "./cultivation/PathView";
 import { MeridiansView } from "./cultivation/MeridiansView";
+import { BreakthroughNeedChips } from "./cultivation/BreakthroughNeeds";
 import { SpotSheet } from "./cultivation/SpotSheet";
 import { SeclusionSheet } from "./cultivation/SeclusionSheet";
 import { formatQi, formatRate } from "./cultivation/format";
@@ -699,44 +700,13 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                       </dd>
                     </div>
                   </dl>
-                  <ul className="mt-2 flex flex-wrap gap-1.5">
-                    {reqs.map((r) => {
-                      const place = !r.ok && r.item ? BREAKTHROUGH_PLACE[r.item.source] : null;
-                      const chip = cx(
-                        "inline-flex max-w-full items-center gap-1 rounded-full border px-2.5 py-1 text-[11.5px] font-semibold",
-                        sleek && "!rounded-md border-transparent",
-                        r.ok ? "border-jade/35 bg-jade/10 text-jade" : "border-ink/20 bg-paper-4 text-ink-2"
-                      );
-                      const body = (
-                        <>
-                          {r.ok ? (
-                            <Check className="h-3 w-3 shrink-0" aria-label="ready" />
-                          ) : (
-                            <X className="h-3 w-3 shrink-0 text-vermilion" aria-label="missing" />
-                          )}
-                          <span className="truncate">{r.label}</span>
-                          {place && nav && <span aria-hidden="true" className="text-vermilion">›</span>}
-                        </>
-                      );
-                      return (
-                        <li key={r.key} className="max-w-full">
-                          {place && nav ? (
-                            // A missing offering: to the hall that makes it.
-                            <button
-                              type="button"
-                              onClick={() => nav.jump("sect", place.sub)}
-                              aria-label={`${r.label}: missing, made at ${place.place}`}
-                              className={cx("pressable", chip)}
-                            >
-                              {body}
-                            </button>
-                          ) : (
-                            <span className={chip}>{body}</span>
-                          )}
-                        </li>
-                      );
-                    })}
-                  </ul>
+                  {/* Each offering as its icon and have/need: a tap opens its sheet, where to find it first when missing. */}
+                  <BreakthroughNeedChips
+                    className="mt-2"
+                    qi={readiness.qiReady}
+                    items={reqs.flatMap((r) => (r.item ? [r.item] : []))}
+                    onGear={nav ? () => nav.jump("sect", BREAKTHROUGH_PLACE.forge.sub) : undefined}
+                  />
                   <p className={cx("mt-2.5 text-[12px] text-ink-3", sleek && "hidden")}>
                     {canBreak
                       ? `Qi full · still needed: ${missingNames.join(", ")}`

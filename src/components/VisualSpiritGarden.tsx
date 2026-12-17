@@ -1,4 +1,5 @@
 import React, { useEffect, useId, useState } from "react";
+import { Lock } from "lucide-react";
 import { formatNum } from "../utils/formatNum";
 import { CROPS } from "../data/gameData";
 import { CROP_ORDER, farmingHarvestXp } from "../data/skills/farming";
@@ -6,7 +7,7 @@ import { CropKey, PlotState, type GameState } from "../types/game";
 import { GrowthStage, getGrowthStage, plotGrade, plotOpen, plotUnlockTerrace } from "../data/garden";
 import { formatDuration } from "../data/timedActions";
 import { Button, ItemIcon, Panel, ProgressBar, ScrollHeader, Seal, Stagger, cx } from "./ui";
-import { AboutNote, StoneCoin } from "./sect/SectParts";
+import { AboutNote, LaterFold, StoneCoin, splitSoon } from "./sect/SectParts";
 import { GardenStage } from "./sect/GardenStage";
 
 interface VisualSpiritGardenProps {
@@ -335,6 +336,9 @@ const SOIL_BG = [
 
 const shortCropName = (key: CropKey) => CROPS[key].name.split(" ").pop() ?? CROPS[key].name;
 
+/** The count on a garden action, on the label's line ("Harvest 9"). */
+const ActionCount: React.FC<{ n: number }> = ({ n }) => <span className="tabular-nums opacity-85">{n}</span>;
+
 export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
   section = "plots",
   herbTerraceLevel,
@@ -368,6 +372,50 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
   const seedOpen = farmingLevel >= CROPS[selectedSeed].reqLevel;
   const plantable = seedOpen ? Math.min(emptyPlots.length, Math.max(0, Math.floor(seeds[selectedSeed] ?? 0))) : 0;
   const plantAll = () => emptyPlots.slice(0, plantable).forEach((i) => onTapPlot(i));
+  // The seed picker: every open seed and the next one to open.
+  const pickSeeds = splitSoon(CROP_KEYS, (k) => farmingLevel >= CROPS[k].reqLevel, 1).now;
+
+  // The seed merchant: one aligned row per seed (owner, Dec 2026: “clearly aligned buttons and text”): the herb's
+  // icon (a tap opens its sheet: what it is, what it is used for), the name and one fact line, and the price in a
+  // button of one width; seeds not yet open fold away after the next one.
+  const seedRows = splitSoon(CROP_KEYS, (k) => farmingLevel >= CROPS[k].reqLevel, 1);
+  const seedRow = (key: CropKey) => {
+    const crop = CROPS[key];
+    const unlocked = farmingLevel >= crop.reqLevel;
+    const affordable = unlocked && stones >= crop.cost;
+    const owned = seeds[key] ?? 0;
+    return (
+      <li key={key} className="grid grid-cols-[44px_minmax(0,1fr)_76px] items-center gap-x-3 py-2.5 first:pt-1 last:pb-1">
+        <span className={cx(!unlocked && "opacity-60 grayscale")}>
+          <ItemIcon kind="crop" itemKey={key} size={44} info />
+        </span>
+        <div className={cx("min-w-0", !unlocked && "opacity-60")}>
+          <div className="truncate text-[14px] font-semibold leading-tight text-ink">{crop.name}</div>
+          <div className="mt-0.5 truncate text-[11.5px] tabular-nums text-ink-3">
+            {formatDuration(crop.time * growTimeMult)} · +{formatNum(farmingHarvestXp(key))} XP · own {formatNum(owned)}
+          </div>
+        </div>
+        {unlocked ? (
+          <Button
+            variant={affordable ? "jade" : "ghost"}
+            size="sm"
+            className="w-full gap-1 px-1.5"
+            disabled={!affordable}
+            onClick={() => onBuySeed(key)}
+            aria-label={`Buy ${crop.name} seeds for ${crop.cost} spirit stones`}
+            icon={<StoneCoin size={16} />}
+          >
+            <span className="tabular-nums">{formatNum(crop.cost)}</span>
+          </Button>
+        ) : (
+          <span className="inline-flex min-h-[44px] items-center justify-end gap-1 text-[12px] font-semibold tabular-nums text-ink-3">
+            <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            Lv.{crop.reqLevel}
+          </span>
+        )}
+      </li>
+    );
+  };
 
   if (section === "seeds") {
     return (
@@ -375,51 +423,14 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
         <ScrollHeader
           title="Seed merchant"
           meta={
-            <span className="inline-flex items-center gap-1">
+            <span className="inline-flex items-center gap-1 tabular-nums">
               <StoneCoin size={14} />
               {formatNum(Math.floor(stones))}
             </span>
           }
         />
-        <p className="-mt-1 mb-2 text-[11.5px] leading-snug text-ink-3">
-          Farming Lv.{farmingLevel} · each realm tier opens a new seed
-        </p>
-        <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
-          {CROP_KEYS.map((key) => {
-            const crop = CROPS[key];
-            const unlocked = farmingLevel >= crop.reqLevel;
-            const affordable = unlocked && stones >= crop.cost;
-            const owned = seeds[key] ?? 0;
-            return (
-              <li key={key} className={cx("flex items-center gap-3 py-3 first:pt-0 last:pb-0", !unlocked && "opacity-60 grayscale")}>
-                <ItemIcon kind="crop" itemKey={key} size={52} />
-                <div className="min-w-0 flex-1">
-                  <div className="truncate text-[14px] font-bold leading-tight text-ink">{crop.name}</div>
-                  <div className="text-[11.5px] tabular-nums text-ink-3">
-                    {formatDuration(crop.time * growTimeMult)} · +{farmingHarvestXp(key)} XP · own {formatNum(owned)}
-                  </div>
-                  <p className="line-clamp-2 text-[11.5px] leading-snug text-ink-3">{crop.desc}</p>
-                  <p className="truncate text-[11px] leading-snug text-jade">{crop.uses}</p>
-                </div>
-                {unlocked ? (
-                  <Button
-                    variant={affordable ? "jade" : "ghost"}
-                    size="sm"
-                    disabled={!affordable}
-                    onClick={() => onBuySeed(key)}
-                    icon={<StoneCoin size={16} />}
-                  >
-                    <span className="tabular-nums">{crop.cost}</span>
-                  </Button>
-                ) : (
-                  <span className="shrink-0 rounded-md bg-paper-4 px-2 py-1 text-[11.5px] font-bold tabular-nums text-ink-3">
-                    Farming Lv.{crop.reqLevel}
-                  </span>
-                )}
-              </li>
-            );
-          })}
-        </Stagger>
+        <ul className="divide-y divide-[color:var(--hairline)]">{seedRows.now.map(seedRow)}</ul>
+        <LaterFold items={seedRows.later} render={seedRow} />
       </Panel>
     );
   }
@@ -429,38 +440,44 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
       <ScrollHeader title="Herb terraces" meta={`Lv.${herbTerraceLevel} · ${Math.round(100 / growTimeMult)}% speed`} />
       <GardenStage className="mb-2.5" plots={plots} herbs={herbs} terraceLevel={herbTerraceLevel} growTimeMult={growTimeMult} heroPortrait={heroPortrait} figure={tenderFigure} mateFigure={mateFigure} game={game} />
 
-      {/* Main actions: tend, harvest and plant the empty plots */}
+      {/* Main actions: tend, harvest and plant the empty plots; three equal buttons, each label on one line */}
       <div className="grid grid-cols-3 gap-2">
         <Button
+          size="sm"
+          className="gap-1.5 whitespace-nowrap px-2"
           variant={unwateredCount > 0 ? "jade" : "ghost"}
           disabled={unwateredCount === 0}
           onClick={onWaterAll}
         >
-          Tend{unwateredCount > 0 ? ` · ${unwateredCount}` : ""}
-        </Button>
-        <Button fx={readyCount > 0 ? "shimmer" : undefined} variant={readyCount > 0 ? "gold" : "ghost"} disabled={readyCount === 0} onClick={onHarvestAll}>
-          Harvest{readyCount > 0 ? ` · ${readyCount}` : ""}
+          Tend{unwateredCount > 0 && <ActionCount n={unwateredCount} />}
         </Button>
         <Button
+          size="sm"
+          className="gap-1.5 whitespace-nowrap px-2"
+          fx={readyCount > 0 ? "shimmer" : undefined}
+          variant={readyCount > 0 ? "gold" : "ghost"}
+          disabled={readyCount === 0}
+          onClick={onHarvestAll}
+        >
+          Harvest{readyCount > 0 && <ActionCount n={readyCount} />}
+        </Button>
+        <Button
+          size="sm"
+          className="gap-1.5 whitespace-nowrap px-2"
           variant={plantable > 0 ? "primary" : "ghost"}
           disabled={plantable === 0}
           onClick={plantAll}
           aria-label={`Plant ${CROPS[selectedSeed].name} in every empty plot`}
           title={emptyPlots.length > 0 && plantable === 0 ? `No ${CROPS[selectedSeed].name} seeds left` : undefined}
         >
-          Plant{plantable > 0 ? ` · ${plantable}` : ""}
+          Plant{plantable > 0 && <ActionCount n={plantable} />}
         </Button>
       </div>
 
-      {/* Seed to plant */}
-      <div
-        role="radiogroup"
-        aria-label="Seed to plant"
-        // A scrolling row clips anything outside it on every side: room around the chips, and the
-        // selected chip's highlight drawn inside its border (it was cut off at the top).
-        className="-mx-1.5 mt-2.5 flex snap-x gap-2 overflow-x-auto px-1.5 py-1 [scrollbar-width:thin]"
-      >
-        {CROP_KEYS.map((key) => {
+      {/* Seed to plant: the open seeds in a grid (icon, name, how many), the next one to open dimmed after them;
+          the rest wait in the Seeds tab, so nothing scrolls sideways. */}
+      <div role="radiogroup" aria-label="Seed to plant" className="mt-2.5 grid grid-cols-4 gap-2">
+        {pickSeeds.map((key) => {
           const active = selectedSeed === key;
           const crop = CROPS[key];
           const unlocked = farmingLevel >= crop.reqLevel;
@@ -472,23 +489,22 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
               role="radio"
               aria-checked={active}
               aria-disabled={!unlocked}
+              aria-label={unlocked ? `${crop.name}: ${owned} seeds` : `${crop.name}: needs Farming Lv.${crop.reqLevel}`}
               disabled={!unlocked}
               title={unlocked ? crop.name : `${crop.name}: needs Farming Lv.${crop.reqLevel}`}
               onClick={() => onSelectSeed(key)}
               className={cx(
-                "pressable flex min-h-[48px] w-[112px] shrink-0 snap-start items-center gap-1.5 rounded-lg border p-1.5 text-left transition-colors",
+                "pressable flex min-w-0 flex-col items-center gap-0.5 rounded-lg border px-1 pb-1 pt-1.5 transition-colors",
                 active ? "border-jade bg-[#e3efe7] shadow-[inset_0_0_0_1px_var(--jade)]" : "border-ink-2/20 bg-paper-4/60",
                 !unlocked && "cursor-not-allowed opacity-55 grayscale"
               )}
             >
-              <ItemIcon kind="seed" itemKey={key} size={34} />
-              <span className="min-w-0">
-                <span className={cx("block truncate text-[12px] font-semibold", active ? "text-jade" : "text-ink")}>
-                  {shortCropName(key)}
-                </span>
-                <span className="block whitespace-nowrap text-[11px] tabular-nums text-ink-3">
-                  {unlocked ? `${owned} seed${owned === 1 ? "" : "s"}` : `Lv.${crop.reqLevel}`}
-                </span>
+              <ItemIcon kind="seed" itemKey={key} size={30} />
+              <span className={cx("block w-full truncate text-center text-[11.5px] font-semibold leading-tight", active ? "text-jade" : "text-ink")}>
+                {shortCropName(key)}
+              </span>
+              <span className="block text-[11px] font-semibold leading-tight tabular-nums text-ink-3">
+                {unlocked ? formatNum(owned) : `Lv.${crop.reqLevel}`}
               </span>
             </button>
           );

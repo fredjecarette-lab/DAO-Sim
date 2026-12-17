@@ -647,7 +647,15 @@ const MonsterRow: React.FC<{
         className="pressable flex w-full items-center gap-2.5 py-2.5 text-left"
       >
         {unlocked ? (
-          <CreatureArt monster={monster} tone={hunting ? "vermilion" : isBoss ? "gold" : isElite ? "jade" : "ink"} size={34} />
+          // Sleek: mastery is a small gold seal on the creature's corner, so every row keeps one chip line.
+          <span className="relative shrink-0">
+            <CreatureArt monster={monster} tone={hunting ? "vermilion" : isBoss ? "gold" : isElite ? "jade" : "ink"} size={34} />
+            {sleek && kills >= MASTERY_KILLS && (
+              <span className="absolute -bottom-1 -right-1">
+                <Seal glyph="精" tone="gold" size={16} label="Mastered" />
+              </span>
+            )}
+          </span>
         ) : (
           <Seal glyph="?" tone="muted" size={34} />
         )}
@@ -658,15 +666,16 @@ const MonsterRow: React.FC<{
             </span>
             {isBoss && <span className="shrink-0 text-[11px] font-bold uppercase tracking-wider text-[#8a6418]">Guardian</span>}
             {isElite && <span className="shrink-0 text-[11px] font-bold uppercase tracking-wider text-jade">Elite</span>}
+            {sleek && hunting && <span className="shrink-0 text-[11px] font-bold uppercase tracking-wider text-vermilion">Hunting</span>}
           </span>
           {sleek && unlocked ? (
-            // Sleek: level, risk, matchup and an outgrown note as pills; health, attack and kills live in its sheet.
-            <span className="mt-1 flex flex-wrap items-center gap-1">
+            // Sleek: level, risk, matchup and an outgrown note as pills on one line; health, attack, kills and
+            // mastery live in its sheet.
+            <span className="mt-1 flex items-center gap-1 overflow-hidden">
               <Tag>Lv {ms.level}</Tag>
               <Tag tone={RISK_TONE[fp.risk]}>{RISK[fp.risk].label}</Tag>
               {fp.matchup !== "even" && <Tag tone={fp.matchup === "weak" ? "jade" : "vermilion"}>{fp.matchup === "weak" ? "Weak ▲" : "Resists ▼"}</Tag>}
               {(fp.xpFade < 1 || fp.xpPace < 0.9) && <Tag>{Math.round(fp.xpFade * fp.xpPace * 100)}% XP</Tag>}
-              {kills >= MASTERY_KILLS && <Tag tone="gold">Mastered</Tag>}
             </span>
           ) : (
           <span className="block text-[11.5px] tabular-nums text-ink-3">
@@ -684,8 +693,8 @@ const MonsterRow: React.FC<{
             )}
           </span>
         )}
-        {hunting && <span className="shrink-0 rounded-full bg-vermilion px-2 py-0.5 text-[11px] font-bold text-white">Hunting</span>}
-        {sleek && !hunting && unlocked && <InkIcon name="chevronRight" size={16} className="shrink-0 text-ink-3" />}
+        {!sleek && hunting && <span className="shrink-0 rounded-full bg-vermilion px-2 py-0.5 text-[11px] font-bold text-white">Hunting</span>}
+        {sleek && unlocked && <InkIcon name="chevronRight" size={16} className="shrink-0 text-ink-3" />}
       </button>
     </li>
   );

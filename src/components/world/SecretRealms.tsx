@@ -179,11 +179,11 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[14px] font-bold leading-snug text-ink">{e.name}</span>
                     {sleek ? (
-                      <span className="mt-1 flex flex-wrap items-center gap-1">
+                      // One chip line: time, price, prize (how often it was explored shows when it unfolds).
+                      <span className="mt-1 flex items-center gap-1 overflow-hidden">
                         <Tag>{formatDuration(expeditionDurationMs(e, missionTimeMult))}</Tag>
                         <Tag tone={afford ? "gold" : "vermilion"}>{formatNum(cost)} stones</Tag>
                         {prizes.learnable ? <Tag tone="gold">Blueprint</Tag> : prizes.pet ? <Tag tone="jade">Pet</Tag> : null}
-                        {runs > 0 && <Tag>{runs}× run</Tag>}
                       </span>
                     ) : (
                     <span className="block truncate text-[11.5px] text-ink-3">

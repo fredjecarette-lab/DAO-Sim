@@ -76,8 +76,8 @@ export const PartyBar: React.FC<PartyBarProps> = ({
         }
         className="mb-2"
       />
-      <div className="no-scrollbar smooth-scroll -mx-1 flex snap-x gap-1 overflow-x-auto px-1 pb-0.5">
-        <div className="flex w-[60px] shrink-0 snap-start flex-col items-center gap-1">
+      <div className="grid grid-cols-4 gap-x-2 gap-y-3">
+        <div className="flex min-w-0 flex-col items-center gap-1">
           <Avatar src={heroPortrait} filter={heroFilter} alt={heroName} ring="border-vermilion" />
           <span className="w-full truncate text-center text-[11px] font-semibold text-ink">{heroName}</span>
         </div>
@@ -92,7 +92,7 @@ export const PartyBar: React.FC<PartyBarProps> = ({
               aria-pressed={selected}
               onClick={() => onToggle(c.id)}
               title={`${c.name} · ${c.combatRole} Lv.${c.level}${busy ? " · training" : ""}`}
-              className="pressable relative flex min-h-[44px] w-[60px] shrink-0 snap-start flex-col items-center gap-1 disabled:cursor-default"
+              className="pressable relative flex min-h-[44px] min-w-0 flex-col items-center gap-1 disabled:cursor-default"
             >
               <Avatar
                 src={c.portraitUrl}
@@ -101,7 +101,7 @@ export const PartyBar: React.FC<PartyBarProps> = ({
                 dim={busy || (!selected && !locked && inParty >= maxPartySize)}
               />
               {selected && (
-                <span className="absolute right-0.5 top-0">
+                <span className="absolute left-1/2 top-0 ml-3">
                   <Seal glyph="從" tone="gold" size={18} stamp />
                 </span>
               )}
@@ -120,15 +120,9 @@ export const PartyBar: React.FC<PartyBarProps> = ({
       {!locked && fighters.length === 0 && (
         <p className="mt-1 text-[12px] text-ink-3">No allies yet · you fight alone</p>
       )}
-      {!locked && fighters.length > 0 && (
-        <p className="mt-1 text-[11.5px] text-ink-3">
-          Tap allies to bring them.
-          {synergy.label && (
-            <span className="font-semibold text-[#593b8b]">
-              {" "}
-              {synergy.label} +{synergy.bonusPct}%
-            </span>
-          )}
+      {!locked && fighters.length > 0 && synergy.label && (
+        <p className="mt-2 text-[11.5px] font-semibold text-[#593b8b]">
+          {synergy.label} +{synergy.bonusPct}%
         </p>
       )}
       {storyHint && !locked && (

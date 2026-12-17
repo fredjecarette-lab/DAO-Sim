@@ -26,7 +26,7 @@ import {
   SectPulseEvent,
 } from "../types/game";
 import { PavilionGatheringPanel } from "./PavilionGatheringPanel";
-import { Button, Chip, EmptyState, FadeSwitch, FilterChips, Panel, RibbonTabs, ribbonTapJustHappened, Sheet, Stagger, cx } from "./ui";
+import { Button, Chip, EmptyState, FadeSwitch, Panel, RibbonTabs, ribbonTapJustHappened, Sheet, Stagger, cx } from "./ui";
 import { CompanionCard, companionStatus } from "./companions/CompanionCard";
 import { RosterGrid, type RosterView } from "./companions/RosterGrid";
 
@@ -441,10 +441,14 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
         householdPanel
       )}
 
-      <div className="flex items-center gap-1">
-        <div className="min-w-0 flex-1 [&>div]:mb-0">
-          <FilterChips<RosterFilter> options={filterOptions} value={filter} onChange={setFilter} label="Roster filter" />
-        </div>
+      {/* The filters, Ventures and the refine button wrap as one row: nothing scrolls sideways or gets cut (owner,
+          Dec 2026). */}
+      <div role="group" aria-label="Roster filter" className="-mx-0.5 flex flex-wrap items-center gap-x-1">
+        {filterOptions.map((o) => (
+          <Chip key={o.id} selected={o.id === filter} count={o.count} onClick={() => setFilter(o.id)}>
+            {o.label}
+          </Chip>
+        ))}
         {onOpenVentures && (
           <button
             type="button"

@@ -262,17 +262,23 @@ const ArtsTab: React.FC<CharacterViewProps> = ({ game, onSelectTechnique, onJump
                   >
                     <ArtSeal category="techniques" id={tech.id} glyph={el.glyph} tone={unlocked ? el.tone : "muted"} size={36} />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[14px] font-semibold leading-tight text-ink">{tech.name}</span>
-                      <span className="mt-1 flex flex-wrap gap-1">
-                        {isActive && <Tag tone="vermilion">Active</Tag>}
+                      {/* One name line (Active as a mark beside it) and one chip line: element (jade when it
+                          matches your root), Qi, mastery. */}
+                      <span className="flex items-baseline gap-1.5">
+                        <span className="truncate text-[14px] font-semibold leading-tight text-ink">{tech.name}</span>
+                        {isActive && <span className="shrink-0 text-[11px] font-bold uppercase tracking-wider text-vermilion">Active</span>}
+                      </span>
+                      <span className="mt-1 flex items-center gap-1 overflow-hidden">
                         {unlocked ? (
                           <>
-                            <Tag tone={matches ? "jade" : "ink"}>{tech.element ?? "Earth"}{matches ? " · root" : ""}</Tag>
+                            <Tag tone={matches ? "jade" : "ink"}>{tech.element ?? "Earth"}</Tag>
                             <Tag tone="gold">×{Number(qiMult.toFixed(2))} Qi</Tag>
                             <Tag>{isMax ? "Perfected" : `Mastery ${level}/${TECHNIQUE_MAX_MASTERY}`}</Tag>
                           </>
                         ) : (
-                          <Tag>{lockText}</Tag>
+                          <Tag className="min-w-0 max-w-full">
+                            <span className="truncate">{lockText}</span>
+                          </Tag>
                         )}
                       </span>
                     </span>
@@ -282,6 +288,7 @@ const ArtsTab: React.FC<CharacterViewProps> = ({ game, onSelectTechnique, onJump
                     {open && (
                       <div className="pl-[48px] pt-2">
                         <div className="flex flex-wrap gap-1">
+                          {matches && unlocked && <Tag tone="jade">Your root</Tag>}
                           <Tag>{pathLabel}</Tag>
                           <Tag>×{tech.tapMult} meditate</Tag>
                           {tech.powerBonus > 0 && <Tag>+{tech.powerBonus} Power</Tag>}

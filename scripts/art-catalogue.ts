@@ -20,6 +20,7 @@ import { TRAIL_TIERS } from "../src/game/trails";
 import { WALK_TIDBITS } from "../src/data/walkTidbits";
 import { HALL_ASCENT } from "../src/data/hallAscent";
 import { REALM_HALLS } from "../src/data/realmHalls";
+import { ASCENT_REALMS } from "../src/data/cultivation/ascent";
 import { regaliaArtId } from "../src/data/martial/regalia";
 import fs from "node:fs";
 import path from "node:path";
@@ -128,6 +129,8 @@ export function buildCatalogue(): Record<string, string[]> {
     halls: Object.keys(HALL_ASCENT).flatMap((id) => [`${id}_3`, `${id}_4`]),
     // The Forge's Refinery (forge/RefinePanel.tsx; REFINE_BRIEF.md): the anvil's painting (16:9) and its arts' icons.
     refinery: ["bench"],
+    // The Ascent (cultivation/AscentPage.tsx; ASCENT_BRIEF.md): the summit header (16:9) and an emblem per realm (square).
+    ascent: ["summit", ...ASCENT_REALMS.map((r) => r.id)],
     // A realm maiden's hall (world/RealmHall.tsx; REALM_HALLS_BRIEF.md): its rooms, full-screen 9:16 backdrops, and
     // the five places of her realm, 16:9.
     realmhall: REALM_HALLS.flatMap((h) => ["hall", "throne", "chamber", "treasury", "market"].map((r) => `${h.realmId}_${r}`)),

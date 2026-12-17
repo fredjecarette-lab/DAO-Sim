@@ -82,7 +82,7 @@ export const CH05: MainStoryChapterDef = {
       quick: true,
       opens: ["refine"],
       rewardInsight: 1,
-      rewardStones: 540,
+      rewardStones: 790,
       rewardResources: { refining_essence: 10, cold_iron: 8 },
     },
     {

@@ -583,7 +583,7 @@ export const HANDBOOK: HandbookChapter[] = [
       {
         heading: "The Hall of the Sovereign",
         paras: [
-          "Cloudpeak's old main hall is restored when **Chapter III** begins: the **Throne** on the Sect map. Its sheet shows the eight offices and their holders, the audience waiting, and the Righteous Alliance's pressure once it rises.",
+          "Cloudpeak's old main hall is restored as the tale reaches it (**Chapter III**; in a new game, once the Spymaster's ledgers arrive in **Chapter IV**): the **Throne** on the Sect map. Its sheet shows the eight offices and their holders, the audience waiting, and the Righteous Alliance's pressure once it rises.",
         ],
       },
       {

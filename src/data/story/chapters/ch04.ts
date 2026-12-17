@@ -67,7 +67,7 @@ export const CH04: MainStoryChapterDef = {
       quick: true,
       opens: ["gatherings", "pulse"],
       rewardInsight: 1,
-      rewardStones: 370,
+      rewardStones: 490,
       rewardHerbs: { lotus: 2, orchid: 1 },
     },
     {
@@ -115,7 +115,7 @@ export const CH04: MainStoryChapterDef = {
       quick: true,
       opens: ["throne"],
       rewardInsight: 1,
-      rewardStones: 310,
+      rewardStones: 510,
       rewardResources: { spirit_ink: 6 },
     },
     {

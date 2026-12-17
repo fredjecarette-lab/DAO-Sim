@@ -1,4 +1,5 @@
 import { promptPreview } from "../utils/promptPreview";
+import { LoreScope, companionLoreId } from "./ui/LoreText";
 import { bondScenePace } from "../game/bondPacing";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { artFor } from "../data/artRegistry";
@@ -521,6 +522,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
   const affName = companion.gender === "male" ? "Brotherhood" : "Affection";
 
   return createPortal(
+    <LoreScope skip={[companionLoreId(companion.id)]}>
     <div
       ref={rootRef}
       className={`fixed inset-0 z-[56] flex justify-center bg-[#120e0a] ${ready ? "anim-window-rise" : "opacity-0"}`}
@@ -1333,7 +1335,8 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
       {artOnly && (
         <ArtView images={[{ src: art.portraitUrl, alt: companion.name, filter: art.imageFilter }]} onClose={() => setArtOnly(false)} />
       )}
-    </div>,
+    </div>
+    </LoreScope>,
     document.body
   );
 };

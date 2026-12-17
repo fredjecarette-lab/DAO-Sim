@@ -148,7 +148,7 @@ function viewOf(game: GameState, req: ItemInfoRequest): InfoView | null {
 }
 
 /** Whether a full-screen scene (z 55+: a realm hall, a story moment) is open, so the sheet must sit above it. */
-function sceneOpen(): boolean {
+export function sceneOpen(): boolean {
   if (typeof document === "undefined") return false;
   return Array.from(document.querySelectorAll<HTMLElement>("[role=dialog]")).some((el) => {
     // The layer's z-index may sit on the dialog or on a wrapper around it.

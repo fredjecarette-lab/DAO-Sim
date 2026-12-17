@@ -47,6 +47,9 @@ import { ITEM_ART } from "./data/itemIllustrations";
 import { getDynamicCompanionOverviewArt } from "./data/companionIllustrations";
 import { SectAndAlchemyView, SectSubView } from "./components/SectAndAlchemyView";
 import { ExpeditionsView, ExpSubView } from "./components/ExpeditionsView";
+import { GlossaryContext } from "./components/ui/LoreText";
+import { LoreSheet } from "./components/shell/LoreSheet";
+import { buildGlossary, glossaryKey } from "./game/glossary";
 import { CompanionsView, CompSubTab, RosterFilter, type CompanionPageTab } from "./components/CompanionsView";
 import { GameNavContext } from "./components/shell/navContext";
 import { SettingsModal } from "./components/SettingsModal";
@@ -4301,8 +4304,14 @@ export default function App() {
         }
       : null);
 
+  // Names you can tap in the story, books and talks (game/glossary.ts): rebuilt only when what it shows changes.
+  const glossaryDeps = glossaryKey(game);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const glossary = useMemo(() => buildGlossary(game), [glossaryDeps]);
+
   return (
     <GameNavContext.Provider value={{ jump: handleActionJump }}>
+    <GlossaryContext.Provider value={glossary}>
     <div className="dao-xuan-canvas flex min-h-dvh flex-col text-ink">
       <TopBar
         name={game.protagonist.name}
@@ -4992,6 +5001,7 @@ export default function App() {
 
       <ItemFinderSheet open={finderOpen} game={game} onClose={closeFinder} />
       <ItemInfoSheet game={game} onLoreSeen={(kind, id) => setGame((prev) => markLoreSeen(prev, kind, id))} />
+      <LoreSheet />
       <GameplayGuideModal
         isOpen={guideOpen}
         onClose={() => {
@@ -5118,6 +5128,7 @@ export default function App() {
       <AcquiredStamp />
       {boot.phase !== "done" && <StartupScreen done={boot.done} total={boot.total} leaving={boot.phase === "leaving"} />}
     </div>
+    </GlossaryContext.Provider>
     </GameNavContext.Provider>
   );
 }

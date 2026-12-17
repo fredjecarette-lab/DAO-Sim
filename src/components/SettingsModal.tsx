@@ -69,6 +69,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   );
   const [confirmReset, setConfirmReset] = useState(false);
   const showChoiceEffects = usePref("showChoiceEffects");
+  const loreLinks = usePref("loreLinks");
   const [textScale, setTextScale] = useState<TextScaleId>(readTextScale);
   const [theme, setTheme] = useState<ThemeId>(readTheme);
   const [uiStyle, setUiStyle] = useState<UiStyleId>(readUiStyle);
@@ -277,6 +278,12 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             onToggle={() => setPref("showChoiceEffects", !showChoiceEffects)}
             title="Show choice effects"
             sub="“+3 Affection” and such beside choices · off for pure roleplay"
+          />
+          <SwitchRow
+            on={loreLinks !== false}
+            onToggle={() => setPref("loreLinks", loreLinks === false)}
+            title="Tap names for lore"
+            sub="People, places and items in the story, books and talks"
           />
         </div>
       </section>

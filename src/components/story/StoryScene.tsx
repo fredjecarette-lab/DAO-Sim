@@ -1,4 +1,5 @@
 import React from "react";
+import { LoreScope } from "../ui/LoreText";
 import type { GameState, JumpTarget } from "../../types/game";
 import { FEATURE_INFO, featuresOpenedBy } from "../../game/storyUnlocks";
 import { storyRoute } from "../shell/nextStep";
@@ -45,6 +46,7 @@ export const StoryScene: React.FC<{
   const route = !progress.met && progress.restLeft === 0 ? storyRoute(progress.focus.objectiveType, progress.focus.targetId) : null;
   const go = route?.kind === "jump" && onGo && !progress.focus.met ? route : null;
   return (
+    <LoreScope>
     <div>
       <div className="flex items-center justify-between gap-3">
         <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-vermilion">Chapter {roman(chapter.chapterNum)}</p>
@@ -189,5 +191,6 @@ export const StoryScene: React.FC<{
           </Button>
         ))}
     </div>
+    </LoreScope>
   );
 };

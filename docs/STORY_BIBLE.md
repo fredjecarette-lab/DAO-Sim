@@ -102,7 +102,9 @@ Script pushes hardest (this is the in-world reason for Heart Demons and tribulat
   torture, no taking what isn't owed. His ruthlessness is aimed at the corrupt (the Script's enforcers, rotten elders,
   the judges above the clouds) and at the stolen luck the Sons of Destiny were fed. Companions adore him because they
   see the man behind the role the world wrote: he saved them from the parts the Script gave them.
-- **A badass.** Calm, overwhelming, always several moves ahead, dry humour, protective. He wins by being better
+- **A badass, like a Renegade (owner: "usually more badass and direct, but not outright evil").** He can scheme, be
+  a little selfish, take the bigger share and put his own people first; he can also be kind. Calm, overwhelming,
+  always several moves ahead, dry humour, protective. He wins by being better
   than the story written against him, not by becoming what it says he is.
 - **Tragic and misunderstood.** Ten thousand years ago his own disciples, whom he raised and loved, turned on him in
   a single night (the Script's Correction); the mountain burned and his name was erased. He carries it quietly: he

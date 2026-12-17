@@ -10,23 +10,27 @@
 // =============================================================================
 
 import type { MainStoryChapterDef } from "../types/game";
-import { CH01 } from "./story/chapters/ch01";
-import { CH02 } from "./story/chapters/ch02";
-import { CH03 } from "./story/chapters/ch03";
-import { CH04 } from "./story/chapters/ch04";
-import { CH05 } from "./story/chapters/ch05";
-import { CH06 } from "./story/chapters/ch06";
-import { CH07 } from "./story/chapters/ch07";
-import { CH08 } from "./story/chapters/ch08";
-import { CH09 } from "./story/chapters/ch09";
-import { CH10 } from "./story/chapters/ch10";
-import { CH11 } from "./story/chapters/ch11";
-import { CH12 } from "./story/chapters/ch12";
+import * as M01 from "./story/chapters/ch01";
+import * as M02 from "./story/chapters/ch02";
+import * as M03 from "./story/chapters/ch03";
+import * as M04 from "./story/chapters/ch04";
+import * as M05 from "./story/chapters/ch05";
+import * as M06 from "./story/chapters/ch06";
+import * as M07 from "./story/chapters/ch07";
+import * as M08 from "./story/chapters/ch08";
+import * as M09 from "./story/chapters/ch09";
+import * as M10 from "./story/chapters/ch10";
+import * as M11 from "./story/chapters/ch11";
+import * as M12 from "./story/chapters/ch12";
 
-export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [CH01, CH02, CH03, CH04, CH05, CH06, CH07, CH08, CH09, CH10, CH11, CH12];
+const CHAPTER_MODULES: Record<string, unknown>[] = [M01, M02, M03, M04, M05, M06, M07, M08, M09, M10, M11, M12];
+export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = CHAPTER_MODULES.map((m, i) => m[`CH${String(i + 1).padStart(2, "0")}`] as MainStoryChapterDef);
+type FlagMeta = Record<string, { label: string; desc: string }>;
+/** Flags a chapter file names or renames (its CHNN_FLAGS export), merged over the list below. */
+const CHAPTER_FLAGS: FlagMeta = Object.assign({}, ...CHAPTER_MODULES.map((m, i) => (m[`CH${String(i + 1).padStart(2, "0")}_FLAGS`] as FlagMeta | undefined) ?? {}));
 
 /** Display names for the flags the main story's choices set (merged into STORY_FLAG_META). */
-export const MAIN_STORY_FLAG_META: Record<string, { label: string; desc: string }> = {
+const BASE_FLAG_META: Record<string, { label: string; desc: string }> = {
   vow_unwritten: { label: "Vow of the Unwritten", desc: "You swore that no one would die to feed Heaven's story." },
   vow_devour: { label: "The Wolf Reads the Herd", desc: "You resolved to feed on the luck of Heaven's chosen." },
   vow_villain: { label: "The Courteous Villain", desc: "You chose to play the villain's role better than its author." },
@@ -92,6 +96,7 @@ export const MAIN_STORY_FLAG_META: Record<string, { label: string; desc: string 
   ending_script_devoured: { label: "Ending: The New Dao", desc: "You devoured the Script and became the Dao." },
   ending_pen_kept: { label: "Ending: The Hidden Author", desc: "You kept the pen, and every story now ends well for you." },
 };
+export const MAIN_STORY_FLAG_META: Record<string, { label: string; desc: string }> = { ...BASE_FLAG_META, ...CHAPTER_FLAGS };
 
 /**
  * The main story remembers (Session 6). At the start of each chapter, one line recalls how the last

@@ -3900,16 +3900,17 @@ test("a scene of two goals shows and routes by the first one still open", () => 
 
 test("a story goal already passed asks fresh progress when its scene begins; an old save's finished scene stays finished", () => {
   const base = fresh();
-  // Every scene from Chapter II on keeps at least one goal that asks for fresh progress (a domain's campaign is its own).
+  // Every scene from Chapter II on keeps at least one goal that asks for fresh progress (a domain's campaign is its own;
+  // a scene that teaches a system asks you to try it once, and in a story-led game it is closed until then).
   MAIN_STORY_CHAPTERS.slice(1).forEach((ch) =>
-    ch.beats.forEach((b) => assert.ok(b.objectiveType === "conquered" || storyConditions(b).some((c) => c.more), `${b.id} can be met before it begins`))
+    ch.beats.forEach((b) => assert.ok(b.objectiveType === "conquered" || (b.quick && b.opens?.length) || storyConditions(b).some((c) => c.more), `${b.id} can be met before it begins`))
   );
   // A strong cultivator (realm 8, every counter high) reaches each later scene: none is done on arrival.
   const strong = { ...base, realmIndex: 8, qi: 0, counters: { ...base.counters, brewed: 500, forged: 500, chats: 500, groves: 500, harvested: 500, meditates: 500 }, skillXp: Object.fromEntries(Object.keys(base.skillXp).map((k) => [k, XP_TABLE[40]])) as typeof base.skillXp };
   let premet = 0;
   MAIN_STORY_CHAPTERS.forEach((ch, ci) =>
     ch.beats.forEach((b, bi) => {
-      if (ci === 0) return;
+      if (ci === 0 || (b.quick && b.opens?.length)) return;
       const s = syncStoryBase({ ...strong, storyChapterIndex: ci, storyBeatIndex: bi, storyBase: { key: "earlier", at: {} } }, 0);
       if (evaluateStoryObjective(b, s, 0).met) premet++;
     })

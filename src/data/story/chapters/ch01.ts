@@ -82,14 +82,14 @@ export const CH01: MainStoryChapterDef = {
             "You speak the vow to an empty courtyard, the same words you once said to your first disciples on this stone, before any of them drew a sword. Your voice does not shake. Somewhere far above the clouds, a pen pauses over the page about a sister, and for the first time in a very long while it does not know what to write.",
         },
         {
-          label: "Swear to take back every fortune Heaven paid for in other lives",
+          label: "Swear to take back every fortune Heaven bought with other lives, and keep it",
           type: "demon",
           r: 0,
           d: 8,
           infamy: 6,
           setFlag: "vow_devour",
           outcomeText:
-            "Every gold thread in the Script was bought with someone else's: a sister here, a village there, a villain at the end of every chapter. You read it as a ledger now, and you have decided to collect. Your black thread darkens like iron cooling in water. Far above, someone feels a debt called in.",
+            "Every gold thread in the Script was bought with someone else's: a sister here, a village there, a villain at the end of every chapter. You read it as a ledger now, and you have decided to collect; Cloudpeak has bills of its own. Your black thread darkens like iron cooling in water. Far above, someone feels a debt called in.",
         },
         {
           label: "Learn every line, then play the villain better than its author",
@@ -148,7 +148,7 @@ export const CH01: MainStoryChapterDef = {
           infamy: 6,
           setFlag: "lin_yue_anchor_held",
           outcomeText:
-            "The three swordsmen paid to make it look like bandits leave their blades on your stair in pieces. Then you reach into her thread and close your fist round the knot where her brother's luck is tied. While you hold it, her death buys him nothing, and the Script has no reason left to spend her. She sleeps through all of it.",
+            "The three swordsmen paid to make it look like bandits leave their blades on your stair in pieces, and you mention, mildly, that the next man sent up it goes home without his arms. Then you reach into her thread and close your fist round the knot where her brother's luck is tied. While you hold it, her death buys him nothing, and the Script has no reason left to spend her. She sleeps through all of it.",
         },
         {
           label: "Rescue her with your gentlest smile, and let the valley tell the tale",

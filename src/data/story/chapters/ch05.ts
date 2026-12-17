@@ -143,14 +143,14 @@ export const CH05: MainStoryChapterDef = {
             "You open your hand and the fortune sinks back into bamboo, spring and terrace. By morning the Sanctuary's herbs stand a hand's height taller, and the farmers' fields with them. Mu Qingyang buries the cauldron under the oldest grove with his own hands, then asks Gu Wen to teach him medicine the slow way. Yao Ling plants a lingzhi on the grave, mostly to make a point.",
         },
         {
-          label: "Take back all the cauldron ate, and leave the boy his own two hands",
+          label: "Rip the stolen fortune out of the bronze and keep it",
           type: "demon",
           r: 0,
           d: 15,
           infamy: 14,
           setFlag: "mu_qingyang_harvested",
           outcomeText:
-            "You close your fist and the cauldron gives up a year of theft: the virtue of a hundred li of herbs, and the hunger it was saving for Yao Ling. It pours into you, dense and sweet as old honey, and the bronze cools into ordinary bronze. Mu Qingyang keeps his talent, loses his miracle, and is alive to complain about it. He complains surprisingly little.",
+            "You close your fist and the cauldron gives up a year of theft: the virtue of a hundred li of herbs, and the hunger it was saving for Yao Ling. It pours into you, dense and sweet as old honey, and you keep every drop; a pot has no use for it, and Cloudpeak has a sky to fight. The bronze cools into ordinary bronze. Mu Qingyang keeps his talent and his life, and loses his miracle. He complains surprisingly little.",
         },
         {
           label: "Carve a leash into the bronze, then hire the boy who holds it",

@@ -264,7 +264,7 @@ export const CH03: MainStoryChapterDef = {
           infamy: 12,
           setFlag: "chu_tianming_harvested",
           outcomeText:
-            "Peach-blossom luck is a theft: it takes the choosing out of a woman's heart. You pull it out of him by the root and seal it in your own thread, where it will never choose for anyone again. He walks out of the Gorge an ordinary, pretty wanderer; you walk out a shade more dangerous to look at.",
+            "Peach-blossom luck is a theft: it takes the choosing out of a woman's heart. You pull it out of him by the root and seal it in your own thread. It will never choose for anyone again, and it is, you admit, rather nice to own. He walks out of the Gorge an ordinary, pretty wanderer; you walk out a shade more dangerous to look at.",
         },
         {
           label: "Forgive him over wine, and aim his luck at the sects that looted Cloudpeak",

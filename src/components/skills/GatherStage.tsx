@@ -20,8 +20,7 @@ import { RESOURCES } from "../../data/craftingData";
 import { CROPS } from "../../data/gameData";
 import { resolveItemArt } from "../ui/ItemIcon";
 import { windowOpen } from "../../utils/windowNav";
-import { boxIn, debris, dropItems, leaf, levelBurst, play, puffs, ring, rustleLeaves, sparks, swingTrail } from "./sceneFx";
-import { useLevelBurst } from "./useLevelBurst";
+import { boxIn, debris, dropItems, leaf, play, puffs, ring, rustleLeaves, sparks, swingTrail } from "./sceneFx";
 import inkMountains from "../../art/ink-mountains.webp";
 import { Seal, cx } from "../ui";
 import { SceneWeather } from "../world/SceneWeather";
@@ -167,8 +166,6 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
   const matePoses = worker?.poses;
   const paintedRod = skill === "fishing" && !!poseA;
 
-  // A level reached while you watch: the moment lands on you (sceneFx.levelBurst).
-  useLevelBurst(skill, (level) => levelBurst(rig.fx, rig.world, rig.hero, level));
 
   // Fishing with the painted poses: the line runs from the rod tip in whichever pose shows to the float,
   // following the figure as it breathes, swaps pose and the float bobs.

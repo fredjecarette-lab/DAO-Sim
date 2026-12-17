@@ -7,7 +7,6 @@ import type { GameState, IdleSkillId } from "../../types/game";
 import { milestoneReward } from "../../data/skills/milestones";
 import { unlocksBetween, type SkillUnlock } from "../../data/skills/unlocks";
 import { MASTERY, type MasteryCheckpoint } from "../../data/skills/mastery";
-import { announceLevelUp } from "./useLevelBurst";
 
 export interface LevelUpAnnouncement {
   key: number;
@@ -29,8 +28,9 @@ export const ANNOUNCE_MS = 5600;
 export const ANNOUNCE_OPENS_MS = 7600;
 export const ANNOUNCE_QUIET_MS = 3200;
 export const announceMs = (n: LevelUpAnnouncement) => (n.quiet ? ANNOUNCE_QUIET_MS : n.opens.length || n.mastery ? ANNOUNCE_OPENS_MS : ANNOUNCE_MS);
-/** Plain levels take the top bar at most this often (playtest, Dec 2026: “bombarded with notifications”); the scene
- *  you watch still celebrates every level (useLevelBurst) and Life keeps the record. */
+/** Plain levels take the top bar at most this often (playtest, Dec 2026: “bombarded with notifications”); the work
+ *  page's own header shows every level as it comes and Life keeps the record (owner, Dec 2026: no level-up
+ *  flourish inside the scene). */
 const QUIET_GAP_MS = 4 * 60_000;
 let lastQuietAt = 0;
 
@@ -42,10 +42,6 @@ export function useLevelUpAnnouncement(game: GameState): LevelUpAnnouncement | n
     const fresh = ups.filter((u) => u.at > seenAt.current);
     if (fresh.length === 0) return;
     seenAt.current = fresh[0].at;
-    // Each skill's new level, for the scene you may be watching (it celebrates on you: useLevelBurst).
-    const bySkill = new Map<IdleSkillId, number>();
-    for (const u of fresh) bySkill.set(u.skill, Math.max(bySkill.get(u.skill) ?? 0, u.level));
-    bySkill.forEach((level, skill) => announceLevelUp({ skill, level }));
     // The highest new level (many level-ups can land in one offline catch-up).
     const top = fresh.reduce((a, b) => (b.level > a.level ? b : a), fresh[0]);
     const r = milestoneReward(top.level);

@@ -19,8 +19,7 @@ import { FORGE_RECIPES } from "../../data/craftingData";
 import { resolveItemArt } from "../ui/ItemIcon";
 import { windowOpen } from "../../utils/windowNav";
 import { Seal, cx } from "../ui";
-import { boxIn, dropItems, failWord, inkBlot, levelBurst, play, puffs, ring, smoke, sparks, spawn, removeOnEnd, swingTrail } from "./sceneFx";
-import { useLevelBurst } from "./useLevelBurst";
+import { boxIn, dropItems, failWord, inkBlot, play, puffs, ring, smoke, sparks, spawn, removeOnEnd, swingTrail } from "./sceneFx";
 import { CRAFT_FAILED_EVENT, FAIL_RULES } from "../../data/skills/failure";
 import { TemperBack, TemperFront, temperBeat, temperDone, temperTheme, type TemperRefs } from "./temperScene";
 import "../world/huntStage.css";
@@ -478,8 +477,6 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, station: idle
   // A painted station when one exists (src/art/gemini/props/craft/<station>.webp); tempering keeps its drawn ground.
   const stationArt = station === "tempering" ? undefined : artFor("props/craft", station, "mid");
   const painted = stationArt ? PAINTED[station] : undefined;
-  // A level reached while you watch: the moment lands on you (sceneFx.levelBurst).
-  useLevelBurst(station === "tempering" ? "tempering" : MATE_CRAFT[station], (level) => levelBurst(fx.current, world.current, hero.current, level));
   /** Where an effect starts on the station: the painting's hot spot, else the drawing's (fractions given). */
   const hotIn = (sp: { x: number; y: number; w: number; h: number }, fx: number, fy: number) =>
     painted ? { x: sp.x + sp.w * painted.hot.x, y: sp.y + sp.h * painted.hot.y } : { x: sp.x + sp.w * fx, y: sp.y + sp.h * fy };

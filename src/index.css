@@ -2783,11 +2783,8 @@ html[data-idle] .arms-rung-yours > button::after { animation-play-state: paused;
 /* A name you can tap for its lore (ui/LoreText.tsx, game/glossary.ts): a quiet dotted underline in the page's ink. */
 .lore-link {
   cursor: pointer;
-  text-decoration-line: underline;
-  text-decoration-style: dotted;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 3px;
-  text-decoration-color: color-mix(in srgb, var(--book-ink, var(--gold)) 65%, transparent);
+  /* The accent alone, a touch toward the text colour so it reads easily (no underline: owner, Dec 2026). */
+  color: color-mix(in srgb, var(--book-ink, var(--gold)) 82%, var(--ink));
   border-radius: 2px;
   -webkit-tap-highlight-color: transparent;
 }

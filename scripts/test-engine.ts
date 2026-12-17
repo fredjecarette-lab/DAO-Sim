@@ -1,5 +1,5 @@
 import { DEED_WORDS, FEATURE_INFO, STORY_VERSION, featureOpen, hallOpen, migrateStoryPlace, tabOpen, type StoryFeature } from "../src/game/storyUnlocks";
-import { LEGACY_BEAT_ORDER } from "../src/data/story/legacyBeatOrder";
+import { BEAT_ORDER_V2, LEGACY_BEAT_ORDER } from "../src/data/story/legacyBeatOrder";
 import { applyWarSpoils, campaignStones, rollWarSpoils } from "../src/game/campaignSpoils";
 import { HEAVENS_FAVOUR_HEAL, heavensFavour, withInvaderTaunt, wornGearAvgTier } from "../src/game/invaderVoice";
 import { INVADER_LINES } from "../src/data/invaderLines";
@@ -5078,4 +5078,26 @@ test("an older save keeps its place in the story when scenes are added around it
   assert.equal(loaded.storyVersion, STORY_VERSION);
   const again = normalizeState(JSON.parse(JSON.stringify(loaded)));
   assert.equal(again.storyBeatIndex, loaded.storyBeatIndex, "a migrated save is not migrated twice");
+});
+
+test("a story-led save from the first story-led order keeps its scene and everything it had open", () => {
+  // Every scene of the version-2 order maps to itself, or (moved to a later chapter) to the next scene that stayed.
+  BEAT_ORDER_V2.forEach((ids, ci) =>
+    ids.forEach((id, bi) => {
+      const to = migrateStoryPlace(ci, bi, BEAT_ORDER_V2);
+      const now = MAIN_STORY_CHAPTERS[to.chapterIndex].beats[to.beatIndex].id;
+      const stayed = ids.slice(bi).find((x) => MAIN_STORY_CHAPTERS[ci].beats.some((b) => b.id === x));
+      assert.equal(now, stayed ?? now, `${id} → ${now}`);
+    })
+  );
+  // A save in Chapter III past the old Throne scene: the throne stays open though its scene now comes in Chapter IV.
+  const ci = 2;
+  const bi = BEAT_ORDER_V2[ci].indexOf("ch3_b4");
+  const saved = { ...defaultState(), storyLed: true, storyVersion: 2, storyChapterIndex: ci, storyBeatIndex: bi };
+  const loaded = normalizeState(JSON.parse(JSON.stringify(saved)));
+  assert.equal(MAIN_STORY_CHAPTERS[ci].beats[loaded.storyBeatIndex].id, "ch3_b4");
+  assert.ok(featureOpen(loaded, "throne") && featureOpen(loaded, "talisman"), "what was open stays open");
+  assert.ok(!featureOpen(loaded, "refine") && !featureOpen(loaded, "gatherings"), "what wasn't open still waits");
+  // A new story-led game at the same place has the throne still closed.
+  assert.ok(!featureOpen({ ...loaded, storyKept: undefined }, "throne"));
 });

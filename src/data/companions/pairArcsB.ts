@@ -709,7 +709,7 @@ export const PAIR_ARCS_B: PairArc[] = [
           {
             label: "Keep one assassin alive for questioning. Your way.",
             outcome:
-              "You question him in the cellar of the Shadow Intelligence Hall. By morning you know where the Cardinal's last three treasuries are buried. Yan Luo takes notes and approves of your method. Tie Shan does not approve, but he brings the prisoner soup afterwards.",
+              "You question him in the cellar of the Shadow Intelligence Hall without laying a finger on him: you only tell him, one by one, what his own thread says he has done, until he stops pretending. By morning you know where the Cardinal's last three treasuries are buried. Yan Luo takes notes and approves of your method. Tie Shan approves of nothing done in cellars, but he brings the prisoner soup afterwards.",
             aTrust: -1,
             bAff: 3,
             demon: 2,

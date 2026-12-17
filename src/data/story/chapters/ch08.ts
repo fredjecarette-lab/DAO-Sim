@@ -9,7 +9,7 @@ export const CH08: MainStoryChapterDef = {
   chapterNum: 8,
   title: "Chapter VIII · The Velvet Throne",
   realmTheme: "Soul Transformation → Void Tribulation · Velvet Abyss Citadel",
-  unlockSummary: "Velvet Abyss Citadel · Cardinal Yin's coup · The lantern of erased souls",
+  unlockSummary: "Velvet Abyss Citadel · The Samsara Wheel · Cardinal Yin's coup · The lantern of erased souls",
   beats: [
     {
       id: "ch8_b1",
@@ -38,6 +38,20 @@ export const CH08: MainStoryChapterDef = {
       rewardInsight: 2,
       rewardStones: 2750,
       rewardPills: { lotusIncense: 2 },
+    },
+    {
+      id: "ch8_wheel",
+      title: "The Empty Spoke",
+      narrator:
+        "Mei Ying's words follow you home from the Abyss: the first whose eyes are older than mine. That night, as your new soul settles, the seal under your seclusion chamber wears through like old paper, and the ring of pale bronze beneath the floor turns up into the lamplight: a window onto the Wheel of Samsara, the door every soul walks through between one life and the next. It takes rank, riches and name, and lets a soul keep only what is worn into it, the Dao Marks of a life truly lived. Only a transformed soul can walk through it awake. Ten thousand years of the dead have polished its spokes bright, all but one. That spoke is grey with dust. It has turned empty since the night Cloudpeak burned, keeping a place for a soul that died and never arrived. When you touch it, the Wheel stops for the first time in ten thousand years, like an old servant who has kept a lamp lit in an empty room and hears the door. You need not turn it yet. Let your soul settle first.",
+      objectiveLabel: "Reach Soul Transformation, Layer 6",
+      objectiveType: "layer",
+      target: 69,
+      more: 2,
+      opens: ["samsara"],
+      rewardInsight: 2,
+      rewardStones: 2820,
+      rewardResources: { ghost_willow: 4, spirit_crystal: 6 },
     },
     {
       id: "ch8_b3",

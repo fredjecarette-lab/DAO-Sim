@@ -174,7 +174,7 @@ export const BOOKS_E: Record<string, CompanionBookText> = {
   yemo: {
     title: "The Ivory Tablet",
     prologue:
-      "She came to the Velvet Abyss twelve hundred years ago as tribute, a demoness in a gilded cage labelled like wine, and within a decade she owned the emperor's throne, his court and his tomb. Being very old and very clever, she had noticed that every few centuries a golden-threaded youth came for whatever the old powers held, and this era's was coming for her; tired, she had quietly written a succession plan. Then you bowed to her in the hall of black glass, and she looked past the bow to the butcher wearing it. “At last,” she said. “Someone interesting.”",
+      "She came to the Velvet Abyss twelve hundred years ago as tribute, a demoness in a gilded cage labelled like wine, and within a decade she owned the emperor's throne, his court and his tomb. Being very old and very clever, she had noticed that every few centuries a golden-threaded youth came for whatever the old powers held, and this era's was coming for her; tired, she had quietly written a succession plan. Then you bowed to her in the hall of black glass, and she looked past the bow to the predator wearing it. “At last,” she said. “Someone interesting.”",
     parts: [
       {
         title: "How Our Coup Goes",

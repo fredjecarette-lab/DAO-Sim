@@ -9,7 +9,8 @@ interface MenuSheetProps {
   onOpenGuide: () => void;
   onOpenSettings: () => void;
   onOpenWardrobe: () => void;
-  onOpenSamsara: () => void;
+  /** Unset while the tale hasn't shown the wheel yet (a story-led game). */
+  onOpenSamsara?: () => void;
   onOpenCodex: () => void;
   /** Every item by name, with where to get it (ItemFinderSheet). */
   onOpenFinder: () => void;
@@ -76,6 +77,6 @@ export const MenuSheet: React.FC<MenuSheetProps> = ({
     <Row icon="robe" label="Wardrobe" sub="Name, attire and pose" onClick={onOpenWardrobe} />
     {onOpenVentures && <Row icon="stones" label="Ventures" sub="Court patronage" onClick={onOpenVentures} />}
     <Row icon="archive" label="Archive & Codex" onClick={onOpenCodex} />
-    <Row icon="wheel" label="Samsara Wheel" sub="Rebirth and Dao Marks" onClick={onOpenSamsara} />
+    {onOpenSamsara && <Row icon="wheel" label="Samsara Wheel" sub="Rebirth and Dao Marks" onClick={onOpenSamsara} />}
   </Sheet>
 );

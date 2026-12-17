@@ -1268,7 +1268,7 @@ export const ZONES_B: ZoneDef[] = [
       lore: [
         "Three Immortal Monarchs who each swore to end the Matriarch of the Eclipse, raised by Heaven and fused into a single towering revenant with three crowned heads. It guards the pagoda's ninth floor, where the sky is thinnest.",
         "Each head commands a different art, and between them they have answered every sword ever raised against them. But they are stitched together by Heaven's script, and spellcraft that writes a single disagreement between the heads sets them fighting one another.",
-        "One of the three was your third disciple in your first life, the one who lit the first fire at Cloudpeak when the Correction came, and who rose to Monarch on the luck he was paid for it. When the revenant falls his head is the last to close its eyes. He looks at you as if he has waited ten thousand years to say something, and still cannot.",
+        "One of the three was your third disciple in your first life, one of the boys who carried a torch up Cloudpeak's stair when the Correction came, and who rose to Monarch on the luck he was paid for it. When the revenant falls his head is the last to close its eyes. He looks at you as if he has waited ten thousand years to say something, and still cannot.",
       ],
       drops: [
         { key: "pagoda_relic_shard", min: 4, max: 6, chance: 1 },
@@ -1366,7 +1366,7 @@ export const ZONES_B: ZoneDef[] = [
         lore: [
           "Tall, faceless figures in armour of red lacquer, Heaven's own enforcers, who patrol the margins of the Script. Wherever a story strays, wardens are sent to bring it back.",
           "A warden's armour is lacquered in the Scribe's red ink and shrugs off any spell written in another hand. Under the lacquer, though, there is only paper, and a heavy blade that cracks the shell finds nothing to stop it.",
-          "Every Correction in history was carried out by wardens: the accidents, the coincidences, the turning of disciples against their master. In your first life you cut down eleven of them before Cloudpeak burned, and some of the armour here still bears those scars. They are the same wardens, and they remember.",
+          "Every Correction in history was carried out by wardens: the accidents, the coincidences, the turning of disciples against their master. In your first life you cut down eleven wardens before Cloudpeak burned, and some of the armour here still bears those scars. They are the same wardens, and they remember.",
         ],
         drops: [
           { key: "script_ash", min: 1, max: 1, chance: 0.22 },

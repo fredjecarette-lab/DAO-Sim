@@ -60,11 +60,12 @@ export const NeedChip: React.FC<{
   label: string;
   have: number;
   need: number;
-  /** Show the item name after the art (upgrade costs). */
+  /** Show the item name after the art: only in a detail sheet (a formula's page). Elsewhere a chip is the icon and
+   *  the amount, and a tap opens the item's sheet: what it is and where to find it (owner, Dec 2026). */
   showName?: boolean;
 }> = ({ kind, itemKey, stones, label, have, need, showName }) => {
   const ok = have >= need;
-  const named = showName || (!ok && !stones);
+  const named = Boolean(showName);
   // Every ingredient can be tapped for its sheet (data/itemSources.ts): a missing one opens on where to get it.
   const tappable = !stones && Boolean(itemKey) && kind != null && (SOURCE_KINDS as string[]).includes(kind);
   const findable = tappable && !ok;
@@ -90,7 +91,7 @@ export const NeedChip: React.FC<{
       {stones || !kind || !itemKey ? (
         <StoneCoin size={20} />
       ) : (
-        <ItemIcon kind={kind} itemKey={itemKey} size={20} className="rounded-full" />
+        <ItemIcon kind={kind} itemKey={itemKey} size={22} className="rounded-full" />
       )}
       {named && (
         <span className={cx("min-w-0 truncate font-medium", ok ? "text-ink-2" : "max-w-[8.5rem] text-vermilion")}>{label}</span>
@@ -98,7 +99,6 @@ export const NeedChip: React.FC<{
       <span className="shrink-0">
         {stones ? formatNum(need) : `${formatNum(have)}/${formatNum(need)}`}
       </span>
-      {findable && <span aria-hidden="true" className="-mr-0.5 text-[11px] opacity-70">?</span>}
     </span>
   );
 };
@@ -265,7 +265,7 @@ const CommissionNeeds: React.FC<{ needs: CommissionNeed[] }> = ({ needs }) => {
         n.kind === "stones" ? (
           <NeedChip key="stones" stones label="Spirit Stones" have={n.have} need={n.need} />
         ) : (
-          <NeedChip key={`${n.kind}:${n.key}`} kind={NEED_KIND[n.kind]} itemKey={n.key} label={needName(n)} have={n.have} need={n.need} showName />
+          <NeedChip key={`${n.kind}:${n.key}`} kind={NEED_KIND[n.kind]} itemKey={n.key} label={needName(n)} have={n.have} need={n.need} />
         )
       )}
       {rest.map((n) => (

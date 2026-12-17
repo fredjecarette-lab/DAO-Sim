@@ -169,7 +169,7 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
             >
               Materials
             </SubHeading>
-            <CostChipRow lines={lines} showNames />
+            <CostChipRow lines={lines} />
           </>
         )}
 

@@ -85,6 +85,9 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   The sect halls' later looks (`halls/<hall id>_3` at Lv.7, `_4` at Lv.10, 16:9 "mid"; written in `src/data/hallAscent.ts`;
   until painted, the grand painting in a warmer light; a hall reaching a new look plays a moment, `game/hallStages.ts`):
   `HALLS_BRIEF.md`, from `npx tsx scripts/halls-brief.ts --zip <out>`.
+  The Ascent (Cultivate › Path › Ascent, `cultivation/AscentPage.tsx`; lore in `data/cultivation/ascent.ts`): the header
+  `ascent/summit` (16:9 "mid") and an emblem per realm `ascent/<realm id>` (square, cropped round, small): `ASCENT_BRIEF.md`,
+  from `npx tsx scripts/ascent-brief.ts`.
   The Forge's Refinery (Forge › Refine, `components/forge/RefinePanel.tsx`; rules `game/refinery.ts`): the anvil's painting
   `refinery/bench` (16:9 "mid") and its arts' icons `refine/<art>` (cut-out squares, `ArtSeal`): `REFINE_BRIEF.md`, from
   `npx tsx scripts/refine-brief.ts --zip <out>`.

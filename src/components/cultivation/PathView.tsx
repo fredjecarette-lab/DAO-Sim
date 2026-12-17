@@ -22,6 +22,7 @@ import { REALM_STAGES, realmStage, realmStageLabel } from "../../data/cultivatio
 import { SAMSARA_TEASER } from "../../data/samsaraTeaser";
 import { useSleek } from "../../utils/uiStyle";
 import { Tag } from "../world/parts";
+import { AscentPage } from "./AscentPage";
 
 export interface PathViewProps {
   game: GameState;
@@ -102,12 +103,14 @@ export const PathView: React.FC<PathViewProps> = ({
   if (nextTech) milestones.push({ glyph: "功", title: nextTech.name, sub: `at ${REALMS[nextTech.unlockRealm]?.name}` });
 
   const sleek = useSleek();
+  const [ascent, setAscent] = useState(false);
   return (
     <div className="space-y-4">
       <Panel animate>
         <ScrollHeader title="Your Path" meta={realmStageLabel(game.realmIndex)} />
         <h2 className="font-heading text-[20px] font-bold leading-tight text-ink">{realm.name}</h2>
-        <StageTrack realmIndex={game.realmIndex} sleek={sleek} />
+        <StageTrack realmIndex={game.realmIndex} sleek={sleek} onOpen={() => setAscent(true)} />
+        <AscentPage open={ascent} onClose={() => setAscent(false)} game={game} />
         <p className="mt-2 text-[12.5px] text-ink-3">
           {lp.peakFull ? "Peak · Qi full" : layerLabel(lp.layer)} · {formatQi(game.qi)} / {formatQi(realm.maxQi)} Qi
         </p>
@@ -322,11 +325,12 @@ export const PathView: React.FC<PathViewProps> = ({
 };
 
 /** Mortal → Spirit → Saint → Immortal, with where you stand and the next realm. */
-const StageTrack: React.FC<{ realmIndex: number; sleek?: boolean }> = ({ realmIndex, sleek }) => {
+const StageTrack: React.FC<{ realmIndex: number; sleek?: boolean; onOpen: () => void }> = ({ realmIndex, sleek, onOpen }) => {
   const st = realmStage(realmIndex);
   const next = REALMS[realmIndex + 1];
   return (
-    <div className="mt-1.5">
+    // The whole track opens the Ascent (every realm, stage and layer at a glance).
+    <button type="button" onClick={onOpen} className="pressable mt-1.5 block w-full text-left" aria-label="The Ascent: every realm">
       <ol className="flex items-center gap-1" aria-label="The four great stages">
         {REALM_STAGES.map((s, i) => (
           <li key={s.name} className="flex min-w-0 flex-1 flex-col items-center gap-0.5">
@@ -349,11 +353,14 @@ const StageTrack: React.FC<{ realmIndex: number; sleek?: boolean }> = ({ realmIn
           </li>
         ))}
       </ol>
-      <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
-        {sleek ? (next ? `Next: ${next.name}` : "The summit") : st.blurb}
-        {sleek ? null : next ? ` Next: ${next.name}.` : " The summit."}
+      <p className="mt-1.5 flex items-baseline justify-between gap-2 text-[11.5px] leading-snug text-ink-3">
+        <span>
+          {sleek ? (next ? `Next: ${next.name}` : "The summit") : st.blurb}
+          {sleek ? null : next ? ` Next: ${next.name}.` : " The summit."}
+        </span>
+        <span className="shrink-0 font-semibold text-gold">Ascent ›</span>
       </p>
-    </div>
+    </button>
   );
 };
 

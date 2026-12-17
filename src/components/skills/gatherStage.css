@@ -156,34 +156,3 @@
    (gs-fx) takes the short-lived chips, sparks and drops, so adding and removing them never repaints the scene. */
 .gp-still, .gp-live, .gs-stage .gs-sky, .gs-fx { will-change: transform; }
 
-/* A level reached in the scene (sceneFx.levelBurst): the pillar of light, the ground rings, the motes, the seal. */
-.lv-pillar {
-  position: absolute;
-  width: 58px;
-  pointer-events: none;
-  transform-origin: 50% 100%;
-  background: linear-gradient(to top, rgba(255, 228, 150, 0.7), rgba(255, 228, 150, 0.25) 55%, rgba(255, 228, 150, 0));
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 30%, #000 70%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 30%, #000 70%, transparent);
-}
-.lv-ring { position: absolute; width: 74px; height: 20px; border-radius: 50%; border: 2px solid #f1d796; box-shadow: 0 0 8px rgba(255, 214, 120, 0.7); pointer-events: none; }
-.lv-mote { position: absolute; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: #fff3c4; box-shadow: 0 0 6px 2px rgba(255, 210, 110, 0.85); pointer-events: none; }
-.lv-seal {
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  pointer-events: none;
-  color: #fff4d6;
-  font-family: var(--font-heading, serif);
-  line-height: 1;
-  background: radial-gradient(circle at 38% 32%, #c8463a, #8e2219 70%);
-  box-shadow: 0 0 0 1.5px #f1d796, 0 0 0 3px rgba(142, 34, 25, 0.9), 0 0 14px 2px rgba(255, 210, 120, 0.65), 0 3px 6px rgba(0, 0, 0, 0.4);
-  text-shadow: 0 1px 0 rgba(60, 10, 6, 0.8);
-}
-.lv-seal small { font-size: 8px; letter-spacing: 0.06em; opacity: 0.9; }
-.lv-seal b { font-size: 16px; font-weight: 700; margin-top: 1px; }

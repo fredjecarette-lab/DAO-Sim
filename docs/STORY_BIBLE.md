@@ -87,6 +87,43 @@ Script pushes hardest (this is the in-world reason for Heart Demons and tribulat
 - Use the realm/building/item names that exist in the game (see §6).
 
 
+## 2a. Who the "villain" really is (owner, Dec 2026: the heart of the story)
+
+> "I want the villain to be a badass and not morally corrupt. It is him against a corrupt system that paints him as
+> the villain. I love the tragic misunderstood character with huge trauma scars of an ancient past life; the reveal
+> that he is older than anyone is so cool."
+
+- **The corrupt one is the system.** The Heavenly Script feeds its chosen heroes on other people: a sister dies so a
+  genius can awaken in grief, a village burns so a sword can be found in its ashes, a girl is humiliated so a young
+  master can be slapped in front of her. The sects, the Tribunal and the rumour mills repeat what the Script writes.
+  It casts Mo Xuanye as the villain because he is the one man who can read it and refuses to pay its bills in other
+  people's lives.
+- **He is not evil, and never cruel to the innocent.** No harm to heroines, servants, children or bystanders; no
+  torture, no taking what isn't owed. His ruthlessness is aimed at the corrupt (the Script's enforcers, rotten elders,
+  the judges above the clouds) and at the stolen luck the Sons of Destiny were fed. Companions adore him because they
+  see the man behind the role the world wrote: he saved them from the parts the Script gave them.
+- **A badass, like a Renegade (owner: "usually more badass and direct, but not outright evil").** He can scheme, be
+  a little selfish, take the bigger share and put his own people first; he can also be kind. Calm, overwhelming,
+  always several moves ahead, dry humour, protective. He wins by being better
+  than the story written against him, not by becoming what it says he is.
+- **Tragic and misunderstood.** Ten thousand years ago his own disciples, whom he raised and loved, turned on him in
+  a single night (the Script's Correction); the mountain burned and his name was erased. He carries it quietly: he
+  remembers every name, an old song or a familiar sword form can stop him mid-step, he does not sleep easily, and he
+  never asks anyone to trust him (they do anyway). The world calls him "upstart", "demon", "villain of Cloudpeak"; he
+  lets them.
+- **Older than anyone.** The "upstart" is older than every sect that sneers at him, older than the Tribunal. Let the
+  reveal build: ancient beings and the perceptive sense it first (Yao Ling's "old roots, much older than you look",
+  tomb spirits, old artefacts that answer him, songs no one else remembers), a partial reveal mid-story (an ancient
+  being bows to him), and the full reveal at the Upper Tribunal, where Patriarch Cang, his first disciple, knows him.
+- **The three paths are three ways of fighting the Script, none of them evil:**
+  - *Immortal* (`right`): mercy. Release stolen luck back to the world, spare the hero, heal what the Script broke.
+  - *Heavenly Demon* (`demon`): ruthless justice. Take back what the Script stole and wield it, crush the corrupt,
+    be feared by those who deserve to fear him. Harvesting a Son of Destiny reclaims fortune paid for in other
+    people's lives; the young man is left ordinary, and alive.
+  - *Fated Villain* (`neutral`): the trickster. Play the villain on purpose, better than its author wrote it, so the
+    Script exposes itself; redirect luck to the people it was stolen from; turn heroes into allies.
+  Where older text below says "devours", "predator" or "eliminated", read it in this light.
+
 ## 2b. Genre dynamics the owner expects (villain-protagonist xianxia)
 
 These are the *dynamics* of the genre this game is inspired by — use them; do not copy any

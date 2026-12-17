@@ -43,6 +43,7 @@ export const HANDBOOK: HandbookChapter[] = [
         heading: "Why you are the villain",
         paras: [
           "You refused your role. The Script answered with a **Correction**: your disciples were turned against you, Cloudpeak burned and your name was scraped from every record. Now you wake again among the ruins in a weak mortal body, and this era’s Script has cast you as the villain once more.",
+          "You are not a bad man. The Script feeds its heroes on other people’s lives, and the sects and rumour mills repeat what it writes, so the one man who refuses to pay its bills is painted as the villain. You let them say it; your companions know better.",
           "Whenever you stray from it, Heaven pushes back: strange coincidences, envoys, “accidents”. Breakthroughs are where it pushes hardest, which is why your tribulations strike harder than they should and why your **Heart Demons** sound like someone reading aloud.",
         ],
       },
@@ -61,9 +62,9 @@ export const HANDBOOK: HandbookChapter[] = [
         heading: "The three paths",
         paras: ["What will you do with the Script? Every story choice and many words to your companions lean one way or the other: the **Immortal** and **Heavenly Demon** bars on Character › Hero keep count."],
         items: [
-          "**Immortal Path** (Immortal 15 or more ahead): prove a “villain” can protect what heroes abandon, and free people from their written fates.",
-          "**Heavenly Demon** (Heavenly Demon 15 or more ahead): harvest the Sons of Destiny’s luck and devour Heaven.",
-          "**Fated Villain** (both at 25 or more): wear the saint’s mask and play the Script better than its author.",
+          "**Immortal Path** (Immortal 15 or more ahead): mercy. Release stolen luck, spare the heroes and heal what the Script broke.",
+          "**Heavenly Demon** (Heavenly Demon 15 or more ahead): ruthless justice. Take back what the Script stole, crush the corrupt and be feared by those who deserve it.",
+          "**Fated Villain** (both at 25 or more): the trickster. Play the villain on purpose, better than its author wrote it, until the Script gives itself away.",
           "**Unaligned:** neither side has pulled ahead yet (or you have only just begun). Your path is still being written.",
         ],
         tip: "All three are worthy paths. Your path changes how scenes play out and how companions react, never whether the story makes sense; some companions warm to one path more than another.",
@@ -91,6 +92,13 @@ export const HANDBOOK: HandbookChapter[] = [
       {
         paras: [
           "Everything grows from two things: **Qi** (your cultivation, which raises your realm) and **Spirit Stones** (the money that builds your sect and buys almost everything). Both trickle in every second, even while the game is closed (up to 12 hours away).",
+        ],
+      },
+      {
+        heading: "The story leads",
+        paras: [
+          "In a new game the tale opens the game: the Sect, the World, the halls and the other tabs appear as the main story reaches them. Each scene that brings something new says so (**Opened**), gives you one thing to do there, and its **Go** takes you to it. The tab it opened glows until you have done it.",
+          "Scenes that teach something never wait; the others rest a while after the last (20 minutes in Chapters II and III, an hour after).",
         ],
       },
       {

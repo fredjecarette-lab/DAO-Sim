@@ -1,3 +1,4 @@
+import { subTabOpen } from "../game/storyUnlocks";
 import { scrollPageTop, settle } from "../utils/pageScroll";
 import { hasMetCompanion } from "../data/companions/costars";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -684,7 +685,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
           { id: "roster", label: "Roster", badge: unreadIds.length },
           { id: "pavilion", label: "Gatherings" },
           { id: "pulse", label: "Living Pulse", badge: unresolvedPulses },
-        ]}
+        ].filter((t) => subTabOpen(gameState, "companions", t.id)) as { id: CompSubTab; label: string; badge?: number }[]}
         value={subTab}
         onChange={setSubTab}
         label="Companions sections"

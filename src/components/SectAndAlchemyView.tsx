@@ -1,3 +1,4 @@
+import { featureOpen, hallOpen } from "../game/storyUnlocks";
 import { BookLibrary } from "./companions/BookLibrary";
 import { RefinePanel } from "./forge/RefinePanel";
 import { fuseGroups } from "../game/gearSmelt";
@@ -361,6 +362,8 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
 }) => {
   const [styleOpen, setStyleOpen] = useState(false);
   const [hallsOpen, setHallsOpen] = useState(false);
+  // A story-led game shows a hall once the tale reaches it (game/storyUnlocks.ts).
+  const hiddenHalls = new Set(BUILDINGS.filter((b) => !hallOpen(game, b.id)).map((b) => b.id));
   const buildJob = jobs.find((j) => j.station === "build") ?? null;
   const upgradeReady = upgradeReadyMap(game, buildings);
   const busyStations = new Set(jobs.map((j) => j.station));
@@ -480,10 +483,11 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
             constructingId={buildJob?.targetId ?? null}
             onOpenBuilding={onOpenBuilding}
             onOpenStyle={() => setStyleOpen(true)}
-            throne={onOpenThrone && hallRestored(game) ? { waiting: audiencesWaiting(game), onOpen: onOpenThrone } : null}
+            hidden={hiddenHalls}
+            throne={onOpenThrone && hallRestored(game) && featureOpen(game, "throne") ? { waiting: audiencesWaiting(game), onOpen: onOpenThrone } : null}
           />
         </div>
-        {arrivedVisitorsCount > 0 && (
+        {arrivedVisitorsCount > 0 && !hiddenHalls.has("grand_gate") && (
           <button
             type="button"
             onClick={onVisitGate}
@@ -501,7 +505,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
         )}
       </Panel>
 
-      {bountyActions && <BountyBoard game={game} actions={bountyActions} />}
+      {bountyActions && featureOpen(game, "shadow") && <BountyBoard game={game} actions={bountyActions} />}
 
       {/* The same halls as a list, folded: the map above is the way in; the list is for a quick look. */}
       <Panel padding="sm">
@@ -512,7 +516,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
             onClick={() => setHallsOpen((o) => !o)}
             className="pressable flex min-h-[44px] min-w-0 flex-1 items-center gap-2 text-left"
           >
-            <span className="font-heading text-[15px] font-extrabold text-ink">All halls ({BUILDINGS.length})</span>
+            <span className="font-heading text-[15px] font-extrabold text-ink">All halls ({BUILDINGS.length - hiddenHalls.size})</span>
             {hallsSummary && <span className="min-w-0 truncate text-[11.5px] font-semibold text-jade">{hallsSummary}</span>}
             <FoldToggle open={hallsOpen} className="ml-auto" />
           </button>
@@ -536,7 +540,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
               <p className="pt-1 text-[11.5px] text-ink-3">{hallBonuses.assignedCount} with a Hall Master</p>
             )}
         <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
-            {BUILDINGS.map((b) => {
+            {BUILDINGS.filter((b) => !hiddenHalls.has(b.id)).map((b) => {
               const lvl = buildings[b.id] ?? 0;
               const usable = lvl > 0 || BUILDING_WORKS_UNBUILT.has(b.id);
               const masterSlot = game.buildingMasters?.[b.id];
@@ -723,7 +727,9 @@ const BuildingScreen: React.FC<
   // The Refinery shows a dot while three alike pieces wait to be fused.
   const refineBadge = buildingId === "artifact_forge" && fuseGroups(game).length > 0;
   const tabs = [
-    ...(SCREEN_TABS[buildingId] ?? []).map((t) => (t.id === "refine" ? { ...t, badge: refineBadge } : t)),
+    ...(SCREEN_TABS[buildingId] ?? [])
+      .filter((t) => t.id !== "refine" || featureOpen(game, "refine"))
+      .map((t) => (t.id === "refine" ? { ...t, badge: refineBadge } : t)),
     { id: "upgrades", label: "Upgrades", badge: canUpgrade },
   ];
   const [tab, setTab] = useState<string>(isCodexSub(initialTab) ? "codex" : initialTab ?? tabs[0].id);

@@ -4,6 +4,7 @@ import { ProgressBar, Seal, cx } from "../ui";
 import { chapterName, currentStory, objectiveText, recruitHint, sceneCompanions } from "./storyShared";
 import { SceneCast } from "./SceneCast";
 import { useGameNav } from "../shell/navContext";
+import { storyRoute } from "../shell/nextStep";
 
 /**
  * The main story on the Cultivate screen (and the Journal): the scene you're in and what it asks;
@@ -33,6 +34,9 @@ export const StoryTile: React.FC<{
   // The bar follows the first condition still open (the one the slip names and sends you to).
   const focus = story?.progress.focus;
   const partsFrac = focus ? Math.min(1, focus.current / Math.max(1, focus.target)) : 0;
+  // Where the open goal is worked on: one tap there (the one clear next step).
+  const route = story && !ready && !unread && !wait && focus && !focus.met ? storyRoute(focus.objectiveType, focus.targetId) : null;
+  const go = route?.kind === "jump" && nav ? route : null;
   return (
     // A div acting as the button, so the “Greet at the Gate ›” link inside it can be a real button of its own.
     <div
@@ -93,6 +97,18 @@ export const StoryTile: React.FC<{
           ) : (
             <span className="mt-1 block text-[11.5px] italic text-ink-3">{wait.text}</span>
           ))}
+        {go && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              nav!.jump(go.tab, go.sub);
+            }}
+            className="pressable mt-0.5 block min-h-[32px] text-left text-[12.5px] font-semibold cta-link text-vermilion"
+          >
+            Go there ›
+          </button>
+        )}
         {!story && (
           <span className={cx("block text-[12px]", !game.epilogueSeen && game.storyFlags.some((f) => f.startsWith("ending_")) ? "font-semibold text-[#8a6418]" : "text-ink-3")}>
             {!game.epilogueSeen && game.storyFlags.some((f) => f.startsWith("ending_")) ? "Your ending is written · read the epilogue" : "Read the story you wrote"}

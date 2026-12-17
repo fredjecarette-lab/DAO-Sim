@@ -9,9 +9,9 @@ export const EPILOGUE_TEXT: EpilogueText = {
     ending_pen_broken:
       "Years have passed since the Pen of Heaven snapped, and the sky over the Nine Provinces is only a sky. Threads still glimmer in your Fate Sight, but they are all one colour now, pale and quiet, and none of them ends in a sentence. Heroes still rise and fall, and some of them were villains first; the difference is that nobody wrote it. Cloudpeak stands rebuilt on its ridge, and on the old tablet by the gate someone has chiselled your name back in, a little crooked. This is what became of the world you set free.",
     ending_script_devoured:
-      "Years have passed since you swallowed the Script, and the Heavenly Dao speaks with your voice now. Tribulations fall where you will them, luck pools where you allow it, and the seasons keep your hours. There are no more Sons of Destiny, only those you favour and those you do not, and the Nine Provinces learned the difference with remarkable speed. Cloudpeak's summit is the centre of the world, its shadow is very long, and your court lives gladly inside it. This is what became of the world you devoured.",
+      "Years have passed since you swallowed the Script, and the Heavenly Dao speaks with your voice now. Tribulations fall only where they are earned, luck pools where it was grown, and the seasons keep honest hours. There are no more Sons of Destiny, and no one's fortune is paid for with anyone else's life; the Nine Provinces took a generation to believe it, and then forgot they had ever lived otherwise. Cloudpeak's summit is the quiet centre of the world, and your court lives gladly beneath it. This is what became of the world you devoured.",
     ending_pen_kept:
-      "Years have passed since you tucked the Pen of Heaven into your sleeve, and the world believes nothing changed. Heroes still rise, villains still fall, and gold threads still shine on genius boys with old men in their rings. Only you can see the small notes in the margins, in a hand very like your own, that bend every story at its last page toward Cloudpeak. The storytellers call it the luckiest sect in history. This is what became of the world you quietly rewrote.",
+      "Years have passed since you tucked the Pen of Heaven into your sleeve, and the world believes nothing changed. Heroes still rise, villains still fall, and gold threads still shine on genius boys with old men in their rings. Only you can see the small notes in the margins, in a hand very like your own, that bend every story at its last page: the sister lives, the village stands, the villain goes home for supper. The storytellers call it the luckiest age in history. This is what became of the world you quietly rewrote.",
   },
 
   flagFates: {
@@ -19,37 +19,44 @@ export const EPILOGUE_TEXT: EpilogueText = {
     vow_unwritten:
       "The vow you spoke to an empty courtyard was carved, years later, over Cloudpeak's rebuilt gate. Children who cannot yet read it can recite it, and a surprising number of them mean it.",
     vow_devour:
-      "The hunger you first felt in the ruins never left you. In later years, cultivators across the Nine Provinces learned to dim their own luck when Cloudpeak's banner passed, the way a herd goes quiet when the wind changes.",
+      "The ledger you began in the ruins was closed, line by line, in the years that followed. Every fortune Heaven had bought with someone else's life was collected and spent on the people who had paid for it, and cultivators across the Nine Provinces learned that luck fed on a village now came with a bill from Cloudpeak.",
     vow_villain:
       "You played the courteous villain so well that the storytellers still cannot agree whether you were ever one. Most decide it makes a better tale either way, which pleases you more than it should.",
 
     lin_yue_sheltered:
       "The girl who would not let go of your sleeve grew into the finest healer in the south. The evening the Script set for her death is a small festival in Azure Mist now, when lamps are lit for everyone who was meant to die and didn't.",
     lin_yue_anchor_held:
-      "Lin Yue never asked how close her quiet room beside the vein had been to a cage, or chose not to. Her brother's luck stayed tethered to your courtyard for as long as there was a Script to tether it, and she tended Cloudpeak's sick all the while with steady, unasking hands.",
+      "The three broken swords from that night are set into Cloudpeak's stair where they fell. Lin Yue learned long afterwards what you had held in your fist while she slept: the knot that made her death worth something to the Script. Every year since, on that evening, she ties her sash round your wrist, to say the knot is hers now.",
     lin_yue_rescued_by_villain:
       "To the end of her days Lin Yue told anyone who would listen that the 'demon' of Cloudpeak was the kindest man alive. Enough of them believed her that the valley's songs about you are mostly gentle ones.",
 
     // ── Chapter II · The Exiled Genius ────────────────────────────────────────
+    ch2_fox_freed:
+      "Three mist foxes grew up in the Bamboo Hollows below Cloudpeak, and their grandchildren still steal the woodcutters' dumplings. The village has never known how close it came to burying two families for a hero's mount, and you have never seen a reason to tell it.",
+    ch2_fox_claimed:
+      "The mist fox meant for Lin Feng slept on Cloudpeak's stair for the rest of her long life, and growled at anything in Lin clan colours to the last. The luck you drew out of Heaven's goad paid for the stair's new steps, which she seemed to think only right.",
+    ch2_fox_staged:
+      "The woodcutters below Azure Mist still put on the play of the hero who came to tame a fox that lay down at someone else's feet. The fox is always played by the smallest child, and the yawn always gets the biggest laugh.",
+
     spared_lin_feng:
       "The sword you handed back hilt-first hangs above the Azure Mist arena, and every new champion bows to it before the first bout. Lin Feng has never said what that bow costs him; he simply makes it, every year.",
     lin_feng_broken_in_ring:
-      "The hand you broke in the final healed crooked, and Lin Feng learned to write with the other one. Azure Mist still tells the tale of the hero who fell from so high, and no one stages a final round there without thinking of it.",
+      "The hand you broke with the ring set clean within the month, as you had said it would, and the ring never fitted it again. Azure Mist still tells the tale of the hero who spent Heaven's luck on two easy wins, and no one stakes a borrowed fortune in its arena without thinking of it.",
     framed_lin_feng:
-      "The forged talisman found in Lin Feng's sleeve sits in the Azure Mist archive as proof of a scandal that never happened. In time Lin Feng stopped protesting his innocence; the elders took it for repentance, and you took it for wisdom.",
+      "The forged talisman found in Lin Feng's sleeve sits in the Azure Mist archive, labelled in Yun Xi's hand as the work of an old soul in a ring. Lin Feng asks to see it now and then. He says it reminds him whose voice he stopped listening to.",
 
     lin_feng_released:
       "Lin Feng grew old as a talented, ordinary swordsman who taught the valley's children and never once spoke to his ring. When he died, it was buried with him, and Elder Mo stayed silent to the last.",
     lin_feng_harvested:
       "Lin Feng lived out his years as an ordinary man with an empty ring, keeping an inn at the foot of Azure Mist. Travellers say he pours the best wine in the valley and never speaks of what he lost, though he looks toward Cloudpeak whenever it thunders.",
     lin_feng_exploited:
-      "Lin Feng grew again, as you knew he would, believing himself in your debt with every step he climbed. His sister wore his old luck like a quiet blessing: wherever Lin Yue walked, the sick recovered and the harvests came early.",
+      "Lin Feng climbed again on his own two feet, and the Script never tried to feed him a second time; it knew who would come to collect. His sister wore his old luck like a quiet blessing: wherever Lin Yue walked, the sick recovered and the harvests came early.",
 
     // ── Chapter III · Lotus and Lantern ───────────────────────────────────────
     hua_qian_spared:
       "The Blood-Lotus never collected on Hua Qian's contract, and the knife that had never missed was retired to a drawer at Cloudpeak. Now and then she still takes it out, looks at it, and puts it back.",
     hua_qian_bound:
-      "The Blood-Lotus learned what it had cost them to sell Hua Qian when their own ledger-keepers began to die in their sleep. For as long as your name stood, no one in the Nine Provinces hired a knife against Cloudpeak twice.",
+      "The brokers who sold Hua Qian learned what it had cost them when their own ledger came back up the chain in her hands. For as long as your name stood, no one in the Nine Provinces hired a knife against Cloudpeak twice, and the Blood-Lotus never sold another girl.",
     hua_qian_turned:
       "The report of your death that Hua Qian carried above the clouds was filed, sealed and believed for far longer than anyone would like to admit. Long afterward it was found in the Tribunal's archive, with corrections in your own hand.",
 
@@ -58,7 +65,7 @@ export const EPILOGUE_TEXT: EpilogueText = {
     chu_tianming_harvested:
       "Chu Tianming became a pretty, ordinary wanderer who sings in border taverns for his supper and is, for the first time in his life, sometimes refused. He says it is the most interesting thing that ever happened to him.",
     chu_tianming_exploited:
-      "Chu Tianming wandered for decades, stumbling onto lost treasures in the vaults of every sect that once mocked Cloudpeak. He never noticed that his luck had a toll-gate, or whose it was.",
+      "Chu Tianming wandered for decades, stumbling onto lost treasures in the vaults of every sect that once looted Cloudpeak. Each one went home to the mountain it had been carried off ten thousand years before, with a grateful letter, and he never once worked out why.",
 
     // ── Chapter IV · The Golden Ledger ────────────────────────────────────────
     mirror_returned:
@@ -73,7 +80,7 @@ export const EPILOGUE_TEXT: EpilogueText = {
     fang_yi_harvested:
       "Without his heavenly eye, Fang Yi went back to being the Fang clan's third son, and found it less terrible than he remembered. Cloudpeak's treasury, meanwhile, never again bought a fake.",
     fang_yi_exploited:
-      "Fang Yi appraised for Cloudpeak until his hair went white, grateful and terrified to the last. Not one forgery crossed your threshold in all those years, and not one of his debts was ever forgiven in private.",
+      "Fang Yi appraised for Cloudpeak until his hair went white, and not one forgery crossed your threshold in all those years. The promissory note from the banquet stayed in your sleeve, never presented; he learned that on his seventieth birthday, when you gave it to him wrapped as a present.",
 
     // ── Chapter V · Bamboo and Cauldron ───────────────────────────────────────
     mu_qingyang_released:
@@ -81,7 +88,7 @@ export const EPILOGUE_TEXT: EpilogueText = {
     mu_qingyang_harvested:
       "Mu Qingyang kept his talent and lost his miracle, and became merely an excellent alchemist, which is to say a rich one. He never brewed a nine-pattern pill again, and never forgot what his cauldron had been eating.",
     mu_qingyang_exploited:
-      "Mu Qingyang brewed for Cloudpeak all his life in a cauldron that answered to you, and the provinces never lacked for pills. He still believes you saved him. You did; it was also very good business.",
+      "Mu Qingyang brewed for Cloudpeak all his life in a cauldron that was never again allowed to eat anything that breathed, and the provinces never lacked for pills. He still believes the arrangement was his idea. You have never corrected him; it was also very good business.",
 
     correction_shielded:
       "The scar the written lightning left on your Golden Core never faded, and you never asked it to. Those who stood in the courtyard that night tell every new disciple, so that none of them ever wonders who will stand in front.",
@@ -97,6 +104,9 @@ export const EPILOGUE_TEXT: EpilogueText = {
       "The Frost Emperor's blade hung at your hip through every war that followed, cold enough to frost its scabbard. Qin Haoran kept your courteous note, framed, which tells you more about him than any duel did.",
     frost_sword_cracked:
       "The flaw you left in the Frost Emperor's sword waited patiently for the worst possible moment, and found it on a frozen lake. Frostveil's smiths still study the broken blade and cannot see what broke it.",
+
+    ch6_sword_to_ying_xue:
+      "Ying Xue carried the Frost Emperor's sword for the rest of her life, and never once drew it for a destiny. Frostveil's rangers still swear their oaths on it, at the door of a tomb she kept alone for three winters.",
 
     qin_haoran_released:
       "Qin Haoran went home engaged to no one and, a few years later, married a woman who beat him at weiqi. Every winter he sends Frostveil a letter thanking the Queen for not marrying him.",
@@ -160,6 +170,8 @@ export const EPILOGUE_TEXT: EpilogueText = {
       "You and Dugu Xue fought to the edge of death more times than either of you counted, and never once crossed it. The Wastes called it madness; she called it the only honest conversation of her life.",
     dugu_xue_intrigued:
       "Dugu Xue never stopped trying to learn what else you were hiding. By the end she knew more of your feints than anyone alive, and treasured each one like a scar.",
+    ch7_dugu_xue_page_read:
+      "Dugu Xue never did marry the war-god. She spent her life looking for the hand that wrote her page, sword raised to the sky, and the sky, by every account, learned to be nervous of her.",
 
     duan_lie_released:
       "Duan Lie took your advice and tried farming, and a war-god's patience turned out to suit millet very well. His fields lie on the plain of dropped flags, where the banners rotted into good soil.",
@@ -176,9 +188,11 @@ export const EPILOGUE_TEXT: EpilogueText = {
     lantern_souls_freed:
       "The thousand lights that rose over the Abyss came down as rain in a thousand places, and in each one someone erased from the page was remembered again. Every year on that night the Velvet Abyss lights lanterns and lets them go.",
     lantern_souls_devoured:
-      "The hatred of a thousand erased souls became part of you, and it never quite settled. On quiet nights you can still hear them, grateful and unappeased, asking whether the Script has paid enough yet.",
+      "The grievance of a thousand erased souls rode with you to the end of the Script, and was read aloud, name by name, before the pen that wrote them out. On quiet nights you can still hear them, no longer angry, only checking that the reading was finished.",
     lantern_souls_sworn:
       "The dead kept watch for Cloudpeak in every graveyard of the Nine Provinces, and Shu Yao kept their ledger. No secret buried in your lands ever stayed buried for long.",
+    ch8_lantern_names_restored:
+      "A thousand names erased from the page stand in Cloudpeak's annals still, each beside the page the Script tore out. Scholars come from every province to read them, and the first entry is written in your own hand.",
 
     ye_xuan_released:
       "Ye Xuan took back his own name and a seat at the Empress's table, and in time became the Abyss's most patient diplomat. He never learned to like Ye Mo, but he learned to trust her, which in the Velvet Abyss is rarer.",
@@ -196,13 +210,17 @@ export const EPILOGUE_TEXT: EpilogueText = {
       "Heaven's final hero lived on without a destiny, a perfectly mannered man with nothing left to be perfect for. He tends the Citadel's gardens now, and sometimes stands at the edge of the clouds, looking down at a world that never needed him.",
     jiang_wuya_exploited:
       "Jiang Wuya kept his halo and turned it on the Tribunal, tearing down his grandfather's house with the righteous fury Heaven had grown for you. The heavens remember him as the hero who cleansed the Citadel, which is true, as far as it goes.",
+    ch9_wuya_bride:
+      "Shen Yi never married the hero she was written for, though she offered him her hand off the floor of the Jade Hall and he took it. They spar every morning on the Citadel's terraces, and in forty years he has never won, and never once asked Heaven for help.",
 
     cang_released:
       "Patriarch Cang was buried beneath Cloudpeak's gate, the first disciple brought home after ten thousand years. His stopped clocks were given to the sect's children, who wound them, and they run still. Cardinal Yin stood trial on the Verdict Stair, the first trial the Tribunal ever lost, and spends his years copying out the ledgers he once falsified.",
     cang_devoured:
       "Ten millennia of stolen time settled in your soul like silt. In long seclusions you sometimes catch yourself remembering a life you never lived, and an old man's apology in a hall of stopped clocks. Cardinal Yin, who saw what became of his master, confessed to everything before anyone asked, and was sent to the Abyss to answer to Empress Ye Mo.",
     cang_kept:
-      "Cang sat his throne for centuries more, serving his new author with the same quiet diligence. Every year his report on the Tribunal's affairs reaches your desk, and every year it ends the same way: ‘Thank you, Master.’ Cardinal Yin copies it out for him on a lower stool, and has learned to hide your initial in the first stroke of every order.",
+      "Cang sat his throne for centuries more, unwriting his own work one verdict at a time. Every year his report on the Tribunal's affairs reaches your desk, a little shorter than the last because there is less left to undo, and every year it ends the same way: ‘Thank you, Master.’ Cardinal Yin copies it out for him on a lower stool.",
+    ch9_cang_confessed:
+      "Cang lived out a short mortal life in the villages his heroes had burned, rebuilding them stone by stone. He never spoke of the Tribunal again, but on the first page of every village register he rebuilt, in the careful hand you once taught him, he wrote the names of the people it had lost.",
 
     // ── Chapter X · The Starfall Oracle ───────────────────────────────────────
     xing_lan_unbound:
@@ -211,6 +229,8 @@ export const EPILOGUE_TEXT: EpilogueText = {
       "The brightest fortune the Script ever wrote burned in your soul to the last, and Heaven's favourite daughter became the sharpest-tongued free woman in the Starfall Court. She tells anyone who asks that it was the best trade of her life.",
     xing_lan_allied:
       "Xing Lan kept her golden thread and her place in Heaven's favour, and used both to lie on your behalf for as long as there was anyone left to lie to. The two readers of the Script remained co-conspirators to the end, and now and then a good deal more.",
+    ch10_xing_lan_ended:
+      "Heaven's beloved Saintess lies in a tomb at Starfall that the Script itself sealed, and every year the Court mourns her with a night of falling stars. Xing Lan attends, veiled, a year older each time, and has never once been caught.",
 
     // ── Choices made with your companions (their own stories) ───────────────────
     linyue_spies_on_mo:
@@ -533,7 +553,7 @@ export const EPILOGUE_TEXT: EpilogueText = {
     chiyue_pact_free:
       "Matriarch Chi Yue watched with an old rebel's eye to see what you would make of your promise, and has never said whether you kept it. Chi Lian visits her in the wound every new moon now, and the scar in the sky glows a little warmer for it.",
     chiyue_pact_feast:
-      "Chi Yue came to collect her share of the Scribe's remains exactly as promised, and went home to the wound with the look of a woman who had finally finished dinner. Thirty thousand years of hunger made her a gracious guest, and a terrible enemy to anyone who forgot it.",
+      "Chi Yue took the Scribe's hand, the one that wrote her daughter's death, exactly as you promised, and it did not resist her. What she did with it she has told only Chi Lian. She went home to the wound with the look of a woman who has finally set something down, and stayed a terrible enemy to anyone who forgot what she had carried.",
     chiyue_pact_pen:
       "Chi Yue never got the pen, and never once complained. “He lied beautifully,” she tells Chi Lian, “and I got to see the ending,” and she counts it the best bargain of her thirty thousand years.",
 
@@ -543,6 +563,8 @@ export const EPILOGUE_TEXT: EpilogueText = {
       "The Script's last sentence lives in you now, eight heroes' stories folded into one soul. Some nights you dream their victories, and wake knowing exactly how each of them would have killed you.",
     echoes_exploited:
       "The Echo guard marched ahead of your banner for as long as you had somewhere to go, perfect and silent and unwritten. Children in the Nine Provinces play at being them, and squabble over who gets to be the villain.",
+    ch11_echoes_bestowed:
+      "Eight women the Script once wrote as prizes carried eight heroes' destinies to the end of their days, and spent them on nothing it would have recognised: a school, a harbour, a hot spring open to anyone, a frozen lake kept smooth for skating. No ballad has yet managed to cast any of them as a reward.",
 
     // ── The Throne Audience (rulings: aud_<petition id>_<ruling index>, and the rulings’ own flags) ──
     aud_toad_eyes:
@@ -732,6 +754,6 @@ export const EPILOGUE_TEXT: EpilogueText = {
     ending_script_devoured:
       "Even a god grows hungry for a story he has not read. From the seat where the Scribe once sat you look down at the Nine Provinces, and feel the old wheel stir beneath it, offering you the first page again.\n\n*The wheel turns.*",
     ending_pen_kept:
-      "Every story ends well for you now, which is exactly the trouble with them. One night you take the pen from your sleeve, turn it in the lamplight, and wonder how you would fare on a blank page.\n\n*The wheel turns.*",
+      "Every story ends well now, which is exactly the trouble with them. One night you take the pen from your sleeve, turn it in the lamplight, and wonder how you would fare on a blank page.\n\n*The wheel turns.*",
   },
 };

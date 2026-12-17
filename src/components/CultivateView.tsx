@@ -1,3 +1,4 @@
+import { subTabOpen } from "../game/storyUnlocks";
 import { scrollPageTop, settle } from "../utils/pageScroll";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useSleek } from "../utils/uiStyle";
@@ -339,7 +340,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
           { id: "path", label: "Path", badge: c.rootChoicePending ? true : undefined },
           { id: "meridians", label: "Meridians" },
           { id: "walk", label: "Walk", badge: gameState.activeWalkEvent || gameState.walkQueue?.length ? true : undefined },
-        ]}
+        ].filter((t) => subTabOpen(gameState, "cultivate", t.id)) as { id: CultivateSubView; label: string; badge?: boolean }[]}
       />
       {header}
 

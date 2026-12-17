@@ -1,3 +1,5 @@
+import { DEED_WORDS, FEATURE_INFO, STORY_VERSION, featureOpen, hallOpen, migrateStoryPlace, tabOpen, type StoryFeature } from "../src/game/storyUnlocks";
+import { LEGACY_BEAT_ORDER } from "../src/data/story/legacyBeatOrder";
 import { applyWarSpoils, campaignStones, rollWarSpoils } from "../src/game/campaignSpoils";
 import { HEAVENS_FAVOUR_HEAL, heavensFavour, withInvaderTaunt, wornGearAvgTier } from "../src/game/invaderVoice";
 import { INVADER_LINES } from "../src/data/invaderLines";
@@ -3898,16 +3900,17 @@ test("a scene of two goals shows and routes by the first one still open", () => 
 
 test("a story goal already passed asks fresh progress when its scene begins; an old save's finished scene stays finished", () => {
   const base = fresh();
-  // Every scene from Chapter II on keeps at least one goal that asks for fresh progress (a domain's campaign is its own).
+  // Every scene from Chapter II on keeps at least one goal that asks for fresh progress (a domain's campaign is its own;
+  // a scene that teaches a system asks you to try it once, and in a story-led game it is closed until then).
   MAIN_STORY_CHAPTERS.slice(1).forEach((ch) =>
-    ch.beats.forEach((b) => assert.ok(b.objectiveType === "conquered" || storyConditions(b).some((c) => c.more), `${b.id} can be met before it begins`))
+    ch.beats.forEach((b) => assert.ok(b.objectiveType === "conquered" || (b.quick && b.opens?.length) || storyConditions(b).some((c) => c.more), `${b.id} can be met before it begins`))
   );
   // A strong cultivator (realm 8, every counter high) reaches each later scene: none is done on arrival.
   const strong = { ...base, realmIndex: 8, qi: 0, counters: { ...base.counters, brewed: 500, forged: 500, chats: 500, groves: 500, harvested: 500, meditates: 500 }, skillXp: Object.fromEntries(Object.keys(base.skillXp).map((k) => [k, XP_TABLE[40]])) as typeof base.skillXp };
   let premet = 0;
   MAIN_STORY_CHAPTERS.forEach((ch, ci) =>
     ch.beats.forEach((b, bi) => {
-      if (ci === 0) return;
+      if (ci === 0 || (b.quick && b.opens?.length)) return;
       const s = syncStoryBase({ ...strong, storyChapterIndex: ci, storyBeatIndex: bi, storyBase: { key: "earlier", at: {} } }, 0);
       if (evaluateStoryObjective(b, s, 0).met) premet++;
     })
@@ -5029,4 +5032,46 @@ test("realm halls: favour from notes, topics and strolls; regalia bought, ascend
   const withSet = huntProfile({ ...s, protagonistGear: Object.fromEntries(worn.map((g) => [g!.slot, g!.uid])) });
   assert.ok(withSet.atk > without.atk && withSet.maxHp > without.maxHp, "the set makes you stronger");
   assertFinite(s);
+});
+
+test("a story-led game opens tabs and halls as the tale reaches them; older saves keep everything open", () => {
+  const s0 = { ...defaultState(), storyLed: true } as GameState;
+  assert.ok(tabOpen(s0, "cultivate"), "the Cultivate tab stands from the start");
+  assert.ok(!tabOpen(s0, "sect") && !tabOpen(s0, "expeditions"), "the Sect and World wait for their scenes");
+  assert.ok(!hallOpen(s0, "artifact_forge"));
+  const old = { ...defaultState(), storyLed: undefined } as GameState;
+  assert.ok(tabOpen(old, "sect") && tabOpen(old, "expeditions") && featureOpen(old, "throne"), "an older save keeps all open");
+  // Past the end of the tale everything is open.
+  const end = { ...s0, storyChapterIndex: MAIN_STORY_CHAPTERS.length, storyBeatIndex: 0 };
+  for (const f of Object.keys(FEATURE_INFO) as StoryFeature[]) assert.ok(featureOpen(end, f), f);
+  // Every feature is opened by exactly one scene; every do-it deed is known; teaching scenes never rest.
+  const openers = new Map<string, number>();
+  for (const ch of MAIN_STORY_CHAPTERS)
+    for (const b of ch.beats) {
+      for (const f of b.opens ?? []) openers.set(f, (openers.get(f) ?? 0) + 1);
+      for (const c of [{ objectiveType: b.objectiveType, targetId: b.targetId }, ...(b.also ?? [])])
+        if (c.objectiveType === "did") assert.ok(c.targetId && c.targetId in DEED_WORDS, `${b.id}: unknown deed ${c.targetId}`);
+    }
+  for (const f of Object.keys(FEATURE_INFO)) assert.equal(openers.get(f), 1, `${f} is opened by one scene`);
+  // A scene that opens a tab is reached with that tab open.
+  for (const [ci, ch] of MAIN_STORY_CHAPTERS.entries())
+    ch.beats.forEach((b, bi) => {
+      const at = { ...s0, storyChapterIndex: ci, storyBeatIndex: bi };
+      for (const f of b.opens ?? []) assert.ok(featureOpen(at, f), `${b.id} opens ${f}`);
+    });
+});
+
+test("an older save keeps its place in the story when scenes are added around it", () => {
+  LEGACY_BEAT_ORDER.forEach((ids, ci) =>
+    ids.forEach((id, bi) => {
+      const to = migrateStoryPlace(ci, bi, LEGACY_BEAT_ORDER);
+      assert.equal(MAIN_STORY_CHAPTERS[to.chapterIndex].beats[to.beatIndex].id, id);
+    })
+  );
+  const saved = JSON.stringify({ ...defaultState(), storyVersion: undefined, storyChapterIndex: 1, storyBeatIndex: 3 });
+  const loaded = normalizeState(JSON.parse(saved));
+  assert.equal(MAIN_STORY_CHAPTERS[1].beats[loaded.storyBeatIndex].id, LEGACY_BEAT_ORDER[1][3]);
+  assert.equal(loaded.storyVersion, STORY_VERSION);
+  const again = normalizeState(JSON.parse(JSON.stringify(loaded)));
+  assert.equal(again.storyBeatIndex, loaded.storyBeatIndex, "a migrated save is not migrated twice");
 });

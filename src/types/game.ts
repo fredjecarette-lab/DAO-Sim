@@ -1223,7 +1223,9 @@ export type StoryObjectiveType =
   /** Combat Level (World › Hunt). */
   | "combat_level"
   /** Bond scenes shared, all companions together (targetId = one companion's only). */
-  | "bond_scenes";
+  | "bond_scenes"
+  /** A system tried once (targetId = a StoryDeed, game/storyUnlocks.ts): the do-it task of a scene that opens it. */
+  | "did";
 
 /** One condition of a story scene. `more`: it also asks this much progress made since the scene began
  *  (the target becomes the larger of the two), so a goal already passed still asks something when it is reached. */
@@ -1235,6 +1237,7 @@ export interface StoryCondition {
 }
 
 export interface MainStoryChoice {
+  /** What you do (no path tag: the seal shows the path from `type`). Older text may still start with "[Immortal] ". */
   label: string;
   type: "right" | "demon" | "neutral";
   r: number;
@@ -1266,6 +1269,12 @@ export interface MainStoryBeatDef {
   more?: number;
   /** Extra conditions that must also be met (shown as part of the objective label). */
   also?: StoryCondition[];
+  /** Systems this scene brings into a story-led game (game/storyUnlocks.ts): they open as the scene begins. */
+  opens?: import("../game/storyUnlocks").StoryFeature[];
+  /** A scene that teaches a system: it needs no rest after the last scene. */
+  quick?: boolean;
+  /** The narration as an earlier choice left things: the first whose flag is set replaces `narrator`. */
+  variants?: { flag: string; narrator: string }[];
 }
 
 export interface MainStoryChapterDef {
@@ -1372,6 +1381,11 @@ export interface GameState {
   recruitProgress: Record<string, number>;
   storyChapterIndex: number;
   storyBeatIndex: number;
+  /** A game begun after the story-led restructure: tabs and systems open as the tale reaches them
+   *  (game/storyUnlocks.ts). Unset on older saves, which keep everything open. */
+  storyLed?: boolean;
+  /** The beat order the story indices refer to (2 = story-led chapters; unset = the order before, mapped on load). */
+  storyVersion?: number;
   pendingDispatches: StoryDispatchEvent[];
   seenDispatchIds: string[];
   autoStoryPopups: boolean;

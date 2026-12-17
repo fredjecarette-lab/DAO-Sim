@@ -1,11 +1,13 @@
 import React from "react";
-import type { GameState } from "../../types/game";
+import type { GameState, JumpTarget } from "../../types/game";
+import { FEATURE_INFO, featuresOpenedBy } from "../../game/storyUnlocks";
+import { storyRoute } from "../shell/nextStep";
 import { CHAPTER_ECHOES } from "../../data/companions";
 import { chapterRecall } from "../../data/mainStory";
 import { personalize } from "../../game/playerName";
 import { sceneText } from "../ui/SceneText";
 import { Button, ProgressBar, Seal } from "../ui";
-import { objectiveText, recruitHint, rewardLine, roman, sceneCompanions, sceneConditions, type CurrentStory } from "./storyShared";
+import { beatNarration, choiceWords, objectiveText, recruitHint, rewardLine, roman, sceneCompanions, sceneConditions, type CurrentStory } from "./storyShared";
 import { SceneCast } from "./SceneCast";
 
 /**
@@ -22,7 +24,9 @@ export const StoryScene: React.FC<{
   /** The beat's court scene (a chapter climax): waiting to play before the choices, or already seen. */
   court?: "waiting" | "seen";
   onCourt?: () => void;
-}> = ({ game, playerPower, story, onClaim, onGreetAtGate, court, onCourt }) => {
+  /** Close the scroll and go where the scene's task is done (or to a place it just opened). */
+  onGo?: (tab: JumpTarget, sub?: string) => void;
+}> = ({ game, playerPower, story, onClaim, onGreetAtGate, court, onCourt, onGo }) => {
   const { chapter, beat, progress } = story;
   // With more than one condition, each gets its own line; the bar and the count follow the first one still open.
   const conds = sceneConditions(beat, game, playerPower);
@@ -36,6 +40,10 @@ export const StoryScene: React.FC<{
       ? CHAPTER_ECHOES[chapter.chapterNum]
       : null;
   const recall = game.storyBeatIndex === 0 ? chapterRecall(chapter.chapterNum, game.storyFlags) : null;
+  // A story-led game: what this scene opens, and where its task is done.
+  const opened = game.storyLed ? featuresOpenedBy(beat) : [];
+  const route = !progress.met && progress.restLeft === 0 ? storyRoute(progress.focus.objectiveType, progress.focus.targetId) : null;
+  const go = route?.kind === "jump" && onGo && !progress.focus.met ? route : null;
   return (
     <div>
       <div className="flex items-center justify-between gap-3">
@@ -73,7 +81,25 @@ export const StoryScene: React.FC<{
         </p>
       )}
 
-      <p className="story-prose mt-3 text-[15px] leading-[1.7] text-ink">{sceneText(personalize(beat.narrator))}</p>
+      <p className="story-prose mt-3 text-[15px] leading-[1.7] text-ink">{sceneText(personalize(beatNarration(beat, game.storyFlags)))}</p>
+
+      {opened.length > 0 && (
+        <div className="mt-3 flex flex-wrap items-center gap-1.5">
+          <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-gold">Opened</span>
+          {opened.map((f) => (
+            <button
+              key={f}
+              type="button"
+              disabled={!onGo}
+              onClick={() => onGo?.(FEATURE_INFO[f].tab, FEATURE_INFO[f].sub)}
+              className="pressable inline-flex min-h-[32px] items-center gap-1.5 rounded-full border border-gold/50 bg-paper-4 py-0.5 pl-1 pr-2.5 text-[12px] font-semibold text-ink"
+            >
+              <Seal glyph={FEATURE_INFO[f].glyph} tone="gold" size={22} />
+              {FEATURE_INFO[f].label}
+            </button>
+          ))}
+        </div>
+      )}
 
       <div className="mt-4 rounded-lg border border-[color:var(--thread)] bg-paper-4 px-3 py-2.5">
         <div className="mb-1.5 flex items-baseline justify-between gap-2 text-[12.5px] font-semibold text-ink">
@@ -110,7 +136,14 @@ export const StoryScene: React.FC<{
           ) : (
             <p className="mt-1.5 text-[11.5px] italic text-ink-3">{wait.text}</p>
           ))}
-        <p className="mt-2 text-[11.5px] font-semibold text-jade">Reward: {rewardLine(beat, game)}</p>
+        <div className="mt-2 flex items-center justify-between gap-2">
+          <p className="min-w-0 text-[11.5px] font-semibold text-jade">Reward: {rewardLine(beat, game)}</p>
+          {go && (
+            <button type="button" onClick={() => onGo!(go.tab, go.sub)} className="pressable min-h-[32px] shrink-0 text-[13px] font-bold text-vermilion">
+              Go ›
+            </button>
+          )}
+        </div>
       </div>
 
       {progress.met && court === "waiting" && onCourt ? (
@@ -140,7 +173,12 @@ export const StoryScene: React.FC<{
                   tone={ch.type === "right" ? "jade" : ch.type === "demon" ? "vermilion" : "gold"}
                   size={24}
                 />
-                <span className="min-w-0 flex-1">{ch.label}</span>
+                <span className="min-w-0 flex-1">
+                  {choiceWords(ch.label)}
+                  <span className="mt-0.5 block text-[10.5px] font-bold uppercase tracking-[0.08em] text-ink-3">
+                    {ch.type === "right" ? "Immortal" : ch.type === "demon" ? "Heavenly Demon" : "Fated Villain"}
+                  </span>
+                </span>
                 <span className="text-vermilion">›</span>
               </button>
             ))}

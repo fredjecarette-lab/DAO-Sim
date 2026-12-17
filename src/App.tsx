@@ -84,6 +84,9 @@ import { CharacterView, CharacterSubView, normalizeCharacterSubView } from "./co
 import { TopBar, type ActiveGatherInfo } from "./components/shell/TopBar";
 import type { LifeSkillsViewProps } from "./components/skills/LifeSkillsView";
 import { BottomNav } from "./components/shell/BottomNav";
+import { PROLOGUE_BODY, PROLOGUE_HOOKS, PROLOGUE_THOUGHT, PROLOGUE_TITLE } from "./data/story/prologue";
+import { beatNarration } from "./components/story/storyShared";
+import { freshTabs, openSub, placeOpen, sectScreenOpen, tabOpen } from "./game/storyUnlocks";
 import { MenuSheet } from "./components/shell/MenuSheet";
 import { SkillScreen } from "./components/skills/LifeSkillsView";
 import { Sheet } from "./components/ui";
@@ -255,6 +258,12 @@ function catchUpTimeAway(
   const summary = built && overCap ? { ...built, capHours: SKILL_TUNING.offlineCapHours } : built;
   return { next: finalState, summary };
 }
+
+/** Sub-tab orders, for the first open one in a story-led game (game/storyUnlocks.ts openSub). */
+const CHARACTER_ORDER = ["hero", "bag", "life", "pets", "skills", "arts"] as const satisfies readonly CharacterSubView[];
+const EXP_ORDER = ["world", "raids", "groves"] as const satisfies readonly ExpSubView[];
+const COMP_ORDER = ["roster", "pavilion", "pulse"] as const satisfies readonly CompSubTab[];
+const MAIN_TABS: TabId[] = ["cultivate", "sect", "expeditions", "companions", "character"];
 
 export default function App() {
   const [game, setGame] = useState<GameState>(() => loadState());
@@ -717,9 +726,11 @@ export default function App() {
   const rootPromptShown = useRef(false);
   useEffect(() => {
     if (creatorOpen || pivotalScene || !game.protagonist.customized || !game.cultivation.rootChoicePending || rootPromptShown.current) return;
+    // A story-led game chooses its root in its own scene (Cultivate › Path, opened by the tale).
+    if (game.storyLed) return;
     rootPromptShown.current = true;
     setRootOpen(true);
-  }, [creatorOpen, pivotalScene, game.protagonist.customized, game.cultivation.rootChoicePending]);
+  }, [creatorOpen, pivotalScene, game.protagonist.customized, game.cultivation.rootChoicePending, game.storyLed]);
   const [muted, setMuted] = useState(() => {
     const m = Boolean(getPref("muted"));
     sound.muted = m;
@@ -1083,7 +1094,7 @@ export default function App() {
     setStoryFlash({
       title: bt.title,
       chapterTitle: ch.title,
-      text: bt.narrator,
+      text: beatNarration(bt, game.storyFlags),
       rewardLine: "",
     });
   }, [
@@ -1142,6 +1153,15 @@ export default function App() {
       tab = "character";
       sub = "hero";
     }
+    // The spirit root: the Path, with its choice open while the root still waits to be chosen.
+    let openRoot = false;
+    if (tab === "cultivate" && sub === "root") {
+      sub = "path";
+      openRoot = game.cultivation.rootChoicePending === true;
+    }
+    // A place the tale hasn't opened yet (a story-led game) stays shut.
+    if (game.storyLed && !placeOpen(game, tab, sub)) return;
+    if (openRoot) setRootOpen(true);
     setMenuOpen(false);
     if (tab === "journal") {
       setJournalTab(JOURNAL_TABS.includes(sub as JournalTab) ? (sub as JournalTab) : "path");
@@ -1189,6 +1209,20 @@ export default function App() {
       }
     }
   };
+
+  // Story-led games (game/storyUnlocks.ts): which bottom tabs stand, and which glow while their new scene's task is open.
+  const navOpen = useMemo(
+    () => Object.fromEntries(MAIN_TABS.map((t) => [t, tabOpen(game, t)])) as Record<TabId, boolean>,
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [game.storyLed, game.storyChapterIndex, game.storyBeatIndex]
+  );
+  const storyBeatNow = MAIN_STORY_CHAPTERS[game.storyChapterIndex]?.beats[game.storyBeatIndex];
+  const storyBeatDone = storyBeatNow ? evaluateStoryObjective(storyBeatNow, game, economy.playerPower).conditions.every((c) => c.met) : true;
+  const navFresh = useMemo(() => (game.storyLed ? freshTabs(storyBeatNow, storyBeatDone) : new Set<TabId>()), [game.storyLed, storyBeatNow, storyBeatDone]);
+  // A tab the tale hasn't reached (a link from elsewhere) shows the Abode instead.
+  useEffect(() => {
+    if (!navOpen[currentTab]) setCurrentTab("cultivate");
+  }, [navOpen, currentTab]);
 
   const handleSelectTab = (tab: TabId) => {
     setJournalOpen(false);
@@ -3290,6 +3324,8 @@ export default function App() {
         stones: firstCustom
           ? prev.stones + Math.max(0, origin.startingStones - 20)
           : prev.stones,
+        // A new game is story-led: tabs and systems open as the tale reaches them (game/storyUnlocks.ts).
+        ...(firstCustom && !prev.protagonist.customized ? { storyLed: true } : {}),
         righteous: firstCustom ? origin.startingRighteous : prev.righteous,
         demon: firstCustom ? origin.startingDemon : prev.demon,
         protagonist: {
@@ -3313,27 +3349,18 @@ export default function App() {
       setCreatorOpen(false);
       setCurrentTab("cultivate");
       setCultivateSubView("abode");
-      const openingHooks: Record<string, string> = {
-        fallen_noble:
-          "Your ancestral banner was torn down years ago, yet the poise of an immortal house still rests in your bones. Today, you claim this mist-veiled mountain courtyard to rebuild a dynasty on your own terms.",
-        demon_vessel:
-          "Beneath a calm disciple's robe, an ancient abyssal seal beats quietly inside your dantian. To the mortal world you walk the path of Cloudpeak; in secret, every spirit vein you refine feeds a dormant sovereign.",
-        orthodox_genius:
-          "Your crystalline sword meridians once drew murmurs from outer elders, until fate sent you to this secluded peak. Here, tempered by silence and discipline, your true sword intent will soon shake the Nine Provinces.",
-        shadow_scion:
-          "Raised amid velvet ledger-rooms and whispered bargains, you know empires bow to leverage as much as blades. With a satchel of spirit stones and keen eyes, you step onto Cloudpeak ready to turn every sect debt into power.",
-      };
       setPivotalScene({
         id: `prologue_${Date.now()}`,
         kind: "breakthrough",
-        title: `Awakening at Cloudpeak`,
+        title: PROLOGUE_TITLE,
         subtitle: `${origin.name} · ${trait.name}`,
         backdropUrl: SCENE_BACKDROPS.abode,
         protagonistPortrait: protagonistPortraitUrl,
         protagonistFilter: economy.costume.portraitFilter,
         protagonistName: cleanName,
-        narrative: `${openingHooks[origin.id] ?? openingHooks.fallen_noble}\n\nYou stand alone in the quiet stone courtyard as morning mist coils around the spirit vein. No companions follow you yet, but as you cultivate Qi, tend your herb terraces, and raise your sect's halls, fated wanderers and proud maidens will soon knock upon the Mountain Gate.`,
-        innerThought: `My name is ${cleanName}. From this single courtyard, the Nine Provinces will remember my Dao.`,
+        // The reborn founder, cast as this era's villain again (data/story/prologue.ts).
+        narrative: personalize(`${PROLOGUE_HOOKS[origin.id] ?? PROLOGUE_HOOKS.fallen_noble}\n\n${PROLOGUE_BODY}`),
+        innerThought: personalize(PROLOGUE_THOUGHT),
         statLine: `${origin.bonusLabel} · Trait: ${trait.name}`,
         sealText: "Prologue Begins",
       });
@@ -3497,7 +3524,7 @@ export default function App() {
         protagonistPortrait: protagonistPortraitUrl,
         protagonistFilter: economy.costume.portraitFilter,
         protagonistName: game.protagonist.name,
-        narrative: `${beat.narrator}\n\n${chosen.outcomeText}`,
+        narrative: `${beatNarration(beat, game.storyFlags)}\n\n${chosen.outcomeText}`,
         statLine: `+${beat.rewardInsight} Dao Insight · +${storyStoneReward(beat, economy.stonesPerSec, game.realmIndex).toLocaleString()} Spirit Stones${
           storyExtras(beat) ? ` · ${storyExtras(beat)}` : ""
         }${heirloom ? ` · Heirloom: ${heirloom.name}` : ""}${chosen.setFlag ? ` · Remembered: ${getFlagDisplayName(chosen.setFlag)}` : ""}`,
@@ -4339,7 +4366,7 @@ export default function App() {
             fateError={fateError}
             domainQiMult={economy.domainBonuses.qiMult}
             domainPowerBonus={economy.domainBonuses.powerBonus}
-            subView={cultivateSubView}
+            subView={openSub(game, "cultivate", cultivateSubView, CULTIVATE_SUBVIEWS)}
             onChangeSubView={setCultivateSubView}
             onMeditate={handleMeditate}
             onBreakthrough={handleBreakthrough}
@@ -4388,7 +4415,7 @@ export default function App() {
 
         {currentTab === "character" && (
           <CharacterView
-            subView={characterSubView}
+            subView={openSub(game, "character", characterSubView, CHARACTER_ORDER)}
             onChangeSubView={setCharacterSubView}
             game={game}
             stats={{
@@ -4444,7 +4471,7 @@ export default function App() {
             plots={game.plots}
             growTimeMult={economy.growTimeMult}
             gatherSpeedMult={economy.gatherSpeedMult}
-            subView={sectSubView}
+            subView={sectScreenOpen(game, sectSubView) ? sectSubView : "city"}
             onChangeSubView={setSectSubView}
             innerReq={sectInnerReq}
             onSetGardenMandate={(seeds) => setGame((prev) => ({ ...prev, gardenMandate: { seeds } }))}
@@ -4556,7 +4583,7 @@ export default function App() {
                 ? { title: beat.title, objectiveLabel: beat.objectiveLabel }
                 : null;
             })()}
-            subView={expSubView}
+            subView={openSub(game, "expeditions", expSubView, EXP_ORDER)}
             onChangeSubView={setExpSubView}
             onTogglePartyMember={handleTogglePartyMember}
             onStartCombat={handleStartCombat}
@@ -4620,7 +4647,7 @@ export default function App() {
             gathering={game.gathering}
             isHostingGathering={isHostingGathering}
             gatheringError={gatheringError}
-            subTab={compSubTab}
+            subTab={openSub(game, "companions", compSubTab, COMP_ORDER)}
             onChangeSubTab={setCompSubTab}
             rosterFilter={compRosterFilter}
             onChangeRosterFilter={setCompRosterFilter}
@@ -4688,6 +4715,8 @@ export default function App() {
         current={currentTab}
         onSelect={handleSelectTab}
         badges={{ companions: unreadCompCount }}
+        open={navOpen}
+        fresh={navFresh}
       />
 
       <DaoJournal
@@ -4888,7 +4917,10 @@ export default function App() {
       <PivotalSceneModal
         scene={pivotalScene}
         onClose={() => {
+          const wasPrologue = pivotalScene?.id.startsWith("prologue_");
           setPivotalScene(null);
+          // A story-led game goes from its prologue straight into the first scene (one clear next step).
+          if (wasPrologue && game.storyLed) setStoryOpen(true);
           if (epilogueNext.current) {
             epilogueNext.current = false;
             openEpilogue();

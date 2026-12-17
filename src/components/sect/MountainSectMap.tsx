@@ -27,6 +27,8 @@ interface MountainSectMapProps {
   onOpenBuilding: (buildingId: string) => void;
   /** Opens the Sect style picker (small button under the map). */
   onOpenStyle?: () => void;
+  /** Halls the story hasn't reached yet (a story-led game): left off the mountain. */
+  hidden?: ReadonlySet<string>;
   /** The Hall of the Sovereign (restored with Chapter III): audiences waiting, and what tapping it opens. */
   throne?: { waiting: number; onOpen: () => void } | null;
 }
@@ -320,6 +322,7 @@ function sameSectMap(a: MountainSectMapProps, b: MountainSectMapProps): boolean 
   if (a.sectStyle !== b.sectStyle || a.buildings !== b.buildings) return false;
   if (a.arrivedVisitorsCount !== b.arrivedVisitorsCount || a.constructingId !== b.constructingId) return false;
   if (Boolean(a.throne) !== Boolean(b.throne) || a.throne?.waiting !== b.throne?.waiting) return false;
+  if ([...(a.hidden ?? [])].join() !== [...(b.hidden ?? [])].join()) return false;
   const strollKey = (cs: MountainSectMapProps["companions"]) =>
     cs.filter((c) => c.recruited && !c.staysInDomain).map((c) => `${c.id}:${c.portraitUrl}`).join("|");
   if (a.companions !== b.companions && strollKey(a.companions) !== strollKey(b.companions)) return false;
@@ -340,6 +343,7 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
   onOpenBuilding,
   onOpenStyle,
   throne,
+  hidden,
 }) => {
   const theme = PAINT_THEMES[sectStyle] ?? PAINT_THEMES.inkwash;
   const paintedSect = artFor("maps", `sect_${sectStyle}`) ?? artFor("maps", "sect");
@@ -347,7 +351,7 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
   const strolling = companions.filter((c) => c.recruited && !c.staysInDomain).slice(0, STROLL_ROUTES.length);
 
   // Lower halls are drawn last so their seals sit above anything behind them.
-  const halls = BUILDINGS.filter((b) => MOUNTAIN_SPOTS[b.id]).sort(
+  const halls = BUILDINGS.filter((b) => MOUNTAIN_SPOTS[b.id] && !hidden?.has(b.id)).sort(
     (a, b) => MOUNTAIN_SPOTS[a.id].y - MOUNTAIN_SPOTS[b.id].y
   );
 

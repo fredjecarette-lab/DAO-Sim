@@ -25,9 +25,9 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
   },
   {
     flag: "vow_devour",
-    title: "The Wolf Reads the Herd",
+    title: "The Ledger of Stolen Luck",
     ledger:
-      "You decided that the heroes' gold threads are prey. Your black thread darkened, and the luck of this era began, very faintly, to lean toward Cloudpeak.",
+      "You read the Script as a ledger now: every gold thread was bought with someone else's life, and you have decided to collect. Your black thread darkened, and the luck of this era began, very faintly, to lean towards Cloudpeak.",
     effects: { powerMult: 0.03, heartWard: -0.02 },
     effectText: "+3% combat power, −2% Heart Demon ward",
     reactions: [
@@ -66,15 +66,15 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
   },
   {
     flag: "lin_yue_anchor_held",
-    title: "The Anchor in the Courtyard",
+    title: "The Tether in Your Fist",
     ledger:
-      "Lin Feng's luck anchor now sleeps in a quiet room beside your Spirit Vein. Whatever destiny he grows, a tether to it lives under your roof.",
+      "Three swordsmen paid to make Lin Yue's death look like bandits' work left their blades on your stair in pieces. Then you closed your fist round the knot where Lin Feng's luck is tied to her thread: while you hold it, her death buys him nothing, and the Script has no reason left to spend her.",
     effects: { qiMult: 0.03, heartWard: -0.02 },
     effectText: "+3% idle Qi, −2% Heart Demon ward",
     reactions: [
-      { companionId: "linyue", affection: 3, line: "“A room by the vein... it's so warm. Thank you. I'll earn it, I promise. I'll earn every night of it.”" },
-      { companionId: "sutang", affection: -5, strain: true, line: "*The chatter stops dead.* “I heard what you called her. A root. She's not a root. She's my friend. Don't say it where I can hear.”" },
-      { companionId: "waner", affection: 5, line: "“A tether with a heartbeat~ My saint, you've just made the dullest girl on the mountain the most interesting piece on the board.”" },
+      { companionId: "linyue", affection: 3, line: "“I slept through it? All of it?” *She looks at the broken swords on the stair, then at you.* “Next time... wake me. I'd like to have been frightened properly, with you there.”" },
+      { companionId: "sutang", affection: -5, strain: true, line: "*The chatter stops dead.* “You reached into her thread while she slept and never asked her. She's not a knot for anyone's fist, not even a kind one. Ask her next time, or don't let me hear of it.”" },
+      { companionId: "waner", affection: 5, line: "“Three swords in pieces, and Heaven's own string in your fist~ My saint, the quietest girl on the mountain is now the most interesting piece on the board.”" },
     ],
   },
   {
@@ -112,14 +112,14 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
   },
   {
     flag: "lin_feng_broken_in_ring",
-    title: "Lin Feng, Broken from Higher",
+    title: "The Third Fall",
     ledger:
-      "You let the hero win twice so the third fall would hurt more. His ring hand broke, and the first wisp of an era's luck found its way into your lungs.",
+      "You let the hero spend his borrowed luck on two easy wins, then struck the ring, not the boy, in the final. The hand that wore it broke clean, and the first wisp of an era's stolen luck came home to your lungs.",
     effects: { powerMult: 0.04, heartWard: -0.03 },
     effectText: "+4% combat power, −3% Heart Demon ward",
     reactions: [
-      { companionId: "linyue", affection: -5, strain: true, line: "*She sets his splint with shaking hands and does not look at you.* “You let him win so it would hurt more... I heard the bone go, Senior Brother. I'll be in the infirmary.”" },
-      { companionId: "qingxue", affection: -3, line: "“That was not a duel, {fullName}. That was butchery with manners. I will remember it.”" },
+      { companionId: "linyue", affection: -5, strain: true, line: "*She sets his splint with shaking hands and does not look at you.* “You let him spend it all on two wins first... I heard the bone go, Senior Brother. It's a clean break. I'll be in the infirmary.”" },
+      { companionId: "qingxue", affection: -3, line: "“You struck the ring, not the boy. I saw. You still let the whole valley watch him fall from that height, {fullName}. I will remember it.”" },
       { companionId: "luchen", affection: -3, line: "*Stiffly formal.* “Master always said... No. I do not want to say what Master always said, Sect Master.”" },
       { companionId: "hanfeng", affection: 2, line: "“I've seen that boy's kind get good men killed. Still, kid, a broken hand's a long debt. Don't make it a habit. Heh.”" },
       { companionId: "waner", affection: 5, line: "“Two little victories, then the fall from on high~ My saint, that was the best act I've seen in years.”" },
@@ -127,9 +127,9 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
   },
   {
     flag: "framed_lin_feng",
-    title: "The Hero Framed",
+    title: "Returned to Sender",
     ledger:
-      "The forged talisman the Script meant for your sleeve turned up in Lin Feng's. The elders praised your mercy as he was dragged away, and Azure Mist learned to doubt its golden boy.",
+      "The forged talisman the Script meant for your sleeve turned up in the sleeve it came from. The elders praised your mercy as Lin Feng was led away, and Azure Mist learned to doubt its golden boy.",
     effects: { gatherSpeed: 0.04, heartWard: -0.02 },
     effectText: "+4% gathering speed, −2% Heart Demon ward",
     reactions: [
@@ -173,9 +173,9 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
   },
   {
     flag: "lin_feng_exploited",
-    title: "The Leek Left to Grow",
+    title: "Lin Feng: Left to Grow",
     ledger:
-      "Lin Feng's luck flowed into his sister's thread, and you left him the ring and the hunger. He will rise again believing you merciful, and whatever he grows can be reaped later.",
+      "Lin Feng's luck flowed into his sister's thread, which was its price all along, and you left him the ring and the hunger. He will climb again believing you merciful, and if the Script feeds him a second time, you know where to collect.",
     effects: { doubleDrop: 0.03, gatherSpeed: 0.02 },
     effectText: "+3% double-drop chance, +2% gathering speed",
     reactions: [
@@ -206,14 +206,14 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
   },
   {
     flag: "hua_qian_bound",
-    title: "A Better Master Than Coin",
+    title: "A Knife Turned Upward",
     ledger:
-      "The Blood-Lotus's finest assassin now kills for Cloudpeak alone. Your enemies have begun to die in their sleep, and the Pavilion that sold her no longer takes contracts on you.",
+      "You read Hua Qian the broker's name from her own contract, and the line that ordered her silenced. She came back at dawn with blood on her cuffs and the Blood-Lotus ledger under her arm, and the Pavilion that sold her no longer sells anyone.",
     effects: { huntAttack: 0.05, heartWard: -0.02 },
     effectText: "+5% hunting attack, −2% Heart Demon ward",
     reactions: [
-      { companionId: "huaqian", affection: 7, line: "“Never sold again.” *She sheathes the knife, slowly.* “...Name the first.”" },
-      { companionId: "luchen", affection: -4, line: "“You gave her a new leash instead of a way out! Master always said a blade needs a hand, not a collar!”" },
+      { companionId: "huaqian", affection: 7, line: "“Never sold again.” *She lays the Blood-Lotus ledger on your desk, her cuffs still red.* “...There are other girls' names in it. Help me find them.”" },
+      { companionId: "luchen", affection: -4, line: "“You read her a name and she went out with her knife! Master always said a blade needs a hand to stay it, Sect Master, not a name to point it at!”" },
       { companionId: "xiewuyou", affection: 5, line: "“A blade that cannot be bought is worth more than a treasury, my lord. The Annals of Ash would call it a sound investment.”" },
       { companionId: "linyue", affection: -3, line: "“She'll come home with blood on her sleeves... I'll keep bandages by the door. That's all I can do, isn't it?”" },
       { companionId: "waner", affection: 3, line: "“Our own little knife in the dark~ My saint, you do know how to furnish a household.”" },
@@ -251,9 +251,9 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
   },
   {
     flag: "chu_tianming_harvested",
-    title: "Peach-Blossom Fortune, Inhaled",
+    title: "Chu Tianming: Harvested",
     ledger:
-      "You inhaled Chu Tianming's peach-blossom luck whole. He left the Gorge an ordinary, pretty wanderer, and you left it a shade more dangerous to look at.",
+      "You tore out Chu Tianming's peach-blossom charm, the luck that chose for every woman he met, and sealed it in your own thread where it will never choose for anyone again. He left the Gorge an ordinary, pretty wanderer, and you left it a shade more dangerous to look at.",
     effects: { tapQiMult: 0.04, heartWard: -0.02 },
     effectText: "+4% meditation Qi, −2% Heart Demon ward",
     reactions: [
@@ -266,9 +266,9 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
   },
   {
     flag: "chu_tianming_exploited",
-    title: "The Wanderer Pointed at Rivals",
+    title: "Chu Tianming: Sent Wandering",
     ledger:
-      "Forgiven over wine, Chu Tianming now wanders into the sects that mocked Cloudpeak, stumbling onto treasure the way heroes do. Each month, a share of it stumbles onto your doorstep.",
+      "Forgiven over wine, Chu Tianming now wanders into the sects that mocked Cloudpeak, stumbling onto treasure the way heroes do. Much of it was carried off your burning mountain ten thousand years ago, and each month a piece of it stumbles home.",
     effects: { huntSpoils: 0.04, doubleDrop: 0.02 },
     effectText: "+4% hunting spoils, +2% double-drop chance",
     reactions: [
@@ -360,9 +360,9 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
   },
   {
     flag: "fang_yi_exploited",
-    title: "The Appraiser on a Short Leash",
+    title: "Fang Yi: Your Appraiser",
     ledger:
-      "You forgave Fang Yi's debts in public and own them in private. His heavenly eye now appraises every auction in the Metropolis for Cloudpeak, grateful and terrified in equal measure.",
+      "You forgave Fang Yi's debts in public and kept the promissory note in your sleeve. His heavenly eye now appraises every auction in the Metropolis for Cloudpeak, and his first report, unasked, was on the Tribunal's own accounts.",
     effects: { huntSpoils: 0.04, craftSpeed: 0.03 },
     effectText: "+4% hunting spoils, +3% crafting speed",
     reactions: [
@@ -410,13 +410,13 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
   },
   {
     flag: "mu_qingyang_exploited",
-    title: "The Cauldron Kept Fed",
+    title: "Mu Qingyang: Your Alchemist",
     ledger:
-      "Mu Qingyang brews for Cloudpeak now, in a cauldron that answers to you. He thinks you saved him. You also own the most productive alchemist in the provinces.",
+      "One line carved into its lip, and the cauldron may never again eat anything that breathes. Mu Qingyang brews for Cloudpeak now, on wages, at a furnace that answers to you, and believes it was his idea.",
     effects: { craftSpeed: 0.05, heartWard: -0.02 },
     effectText: "+5% crafting speed, −2% Heart Demon ward",
     reactions: [
-      { companionId: "yaoling", affection: -6, strain: true, line: "*Her leaves curl shut.* “You kept it. The thing that was eating me. You're going to *feed* it... Don't call me for the harvest, Sunlight. I'm going to sit in the rain for a while.”" },
+      { companionId: "yaoling", affection: -6, strain: true, line: "*Her leaves curl shut.* “You kept it. The thing that was eating me. I know it can't eat anyone now... I can still hear it dreaming. Don't call me for the harvest, Sunlight. I'm going to sit in the rain for a while.”" },
       { companionId: "guwen", affection: -3, line: "“You've given my student a master instead of a cure. Hm. I'll be watching his pulse. And yours.”" },
       { companionId: "shenlian", affection: 4, line: "“The most productive furnace in the provinces under my roof? Child, I could kiss you. Possibly I will.”" },
       { companionId: "xiuyin", affection: -2, line: "“The cauldron's array is still open. It's still… hungry. Contained, I mean. Contained… mm.”" },
@@ -630,9 +630,9 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
   },
   {
     flag: "duan_lie_harvested",
-    title: "Ten Thousand Battles, Devoured",
+    title: "Duan Lie: Harvested",
     ledger:
-      "You drew the war-god's fortune into your soul, and for a moment every victory he ever won was yours to remember. He knelt, mortal and empty, on a field of dropped flags.",
+      "You took back the war-god's borrowed battles, every victory the Script bought with someone's son, and kept them: Cloudpeak has a sky to fight. He knelt, mortal and alive and lighter than he had been since seventeen, on a field of dropped flags.",
     effects: { powerMult: 0.04, huntAttack: 0.04, heartWard: -0.03 },
     effectText: "+4% combat power, +4% hunting attack, −3% Heart Demon ward",
     reactions: [
@@ -680,15 +680,15 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
   },
   {
     flag: "lantern_souls_devoured",
-    title: "The Resentment of the Erased",
+    title: "The Debt of the Erased",
     ledger:
-      "You gave every erased villain's hatred of the Script a body: your own. Your soul darkened and widened, and the lantern hall of the Velvet Abyss stands empty and cold.",
+      "A thousand erased souls poured their grievance against the Script into you, every page that killed them, sealed in your soul like an indictment to be read aloud before the pen that wrote it. Your soul darkened and widened with their witness, and the lantern hall of the Velvet Abyss stands quiet.",
     effects: { powerMult: 0.04, qiMult: 0.02, heartWard: -0.04 },
     effectText: "+4% combat power, +2% idle Qi, −4% Heart Demon ward",
     reactions: [
       { companionId: "shuyao", affection: 5, line: "“Dangerous. Hungry. This one has always liked that in a man.” *Softer:* “If it please you, do not tell the fox.”" },
-      { companionId: "luchen", affection: -6, strain: true, line: "*Formal and stiff.* “He waited ten thousand years to say sorry to you, Sect Master. And you burned him for fuel. I need to train alone for a while.”" },
-      { companionId: "linyue", affection: -4, line: "“Those girls were already used up once... I'm sorry. I can't look at you right now, Senior Brother.”" },
+      { companionId: "luchen", affection: -6, strain: true, line: "*Formal and stiff.* “He waited ten thousand years to say sorry to you, Sect Master, and you asked him to wait longer. I know why. I need to train alone for a while.”" },
+      { companionId: "linyue", affection: -4, line: "“Those girls only wanted to rest, and you asked them to stay and bear witness... I know it's just. I'm sorry. I can't look at you right now, Senior Brother.”" },
       { companionId: "yanluo", affection: 4, line: "“A just sentence, carried out. They hated the court that condemned them; you gave their hatred a ledger. My compliments.”" },
       { companionId: "meiying", affection: -2, line: "“Darling liar, she likes you *more* for it. I am trying very hard to forgive that.”" },
     ],
@@ -742,9 +742,9 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
   },
   {
     flag: "ye_xuan_exploited",
-    title: "Two Rulers and One Master",
+    title: "Two Rulers, One Guest",
     ledger:
-      "You brokered a peace in which Ye Xuan wears a prince's crown and Ye Mo keeps her throne. The Velvet Abyss has two rulers now, and one master.",
+      "You brokered a peace in which Ye Xuan wears a prince's crown and Ye Mo keeps her throne, and both owe you everything. The Velvet Abyss has two rulers now, and one guest whose letters they both answer first.",
     effects: { huntSpoils: 0.04, gatherSpeed: 0.03 },
     effectText: "+4% hunting spoils, +3% gathering speed",
     reactions: [
@@ -839,9 +839,9 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
   },
   {
     flag: "cang_kept",
-    title: "The Tribunal on a New Leash",
+    title: "The Penitent Patriarch",
     ledger:
-      "Patriarch Cang keeps his throne and his title, and you hold the leash the Script once held. The Upper Tribunal now rules in your name without knowing it.",
+      "Patriarch Cang keeps his throne and his title, and you hold the leash the Script once held. The Upper Tribunal's first verdict in your hand reversed every Correction he ever signed, and he will spend his stolen years undoing his own work, one ruling at a time.",
     effects: { gatherSpeed: 0.04, craftSpeed: 0.04, heartWard: -0.02 },
     effectText: "+4% gathering speed, +4% crafting speed, −2% Heart Demon ward",
     reactions: [
@@ -923,14 +923,14 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
   },
   {
     flag: "chiyue_pact_feast",
-    title: "A Share of the Scribe",
+    title: "Chi Yue's Pact: The Reckoning",
     ledger:
-      "You promised the oldest rebel in the world a share of Heaven's author. Chi Yue opened the road and follows you up it, as hungry as the day she tore the sky.",
+      "You promised the oldest rebel in the world the hand that wrote her daughter's death; you keep the pen. Chi Yue opened the road and follows you up it, as hungry as the day she tore the sky.",
     effects: { powerMult: 0.05, huntAttack: 0.03, heartWard: -0.03 },
     effectText: "+5% combat power, +3% hunting attack, −3% Heart Demon ward",
     reactions: [
       { companionId: "chiyue", affection: 8, line: "“At last, someone honest.” *Her laughter shakes the Abyss.* “Boy, I haven't been this hungry in thirty thousand years.”" },
-      { companionId: "chilian", affection: -6, strain: true, line: "*The steam goes cold.* “That hunger took my mother into the Eclipse, boy, and she never came back. You looked Grandmother in the eye and fed it. Leave me alone with the springs for a while.”" },
+      { companionId: "chilian", affection: -6, strain: true, line: "*The steam goes cold.* “You promised Grandmother the hand that wrote my mother into the Eclipse. I wanted it too, boy. But she'll climb after it the way Mother did. Leave me alone with the springs for a while.”" },
       { companionId: "yemo", affection: 3, line: "“Thrones are only chairs, she told me once. Now she wants the whole table. How very like her. How very like you.”" },
       { companionId: "xinglan", affection: -2, line: "“You're bargaining with the author's corpse before you've reached the last page. Bad habit. Effective. Bad habit.”" },
       { companionId: "waner", affection: 5, line: "“A feast with the woman who tore the sky~ My saint, save me a seat at the head of the table.”" },
@@ -1021,9 +1021,9 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
   },
   {
     flag: "ending_script_devoured",
-    title: "The Script, Devoured",
+    title: "Ending: The New Dao",
     ledger:
-      "You consumed the Script page by page until there was no author left but you. Heaven's laws now rewrite themselves in your voice, and the Nine Provinces wake beneath a new god.",
+      "You consumed the Script page by page until there was no author left but you, and then you stopped eating. Heaven's laws rewrite themselves in your voice, the first of them that no one's fortune is ever again paid for with someone else's life.",
     effects: { powerMult: 0.1, qiMult: 0.08, heartWard: -0.05 },
     effectText: "+10% combat power, +8% idle Qi, −5% Heart Demon ward",
     reactions: [
@@ -1037,9 +1037,9 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
   },
   {
     flag: "ending_pen_kept",
-    title: "The Pen in the Sleeve",
+    title: "Ending: The Hidden Author",
     ledger:
-      "You tucked the Pen of Heaven into your sleeve and let the world go on as before, except that every story, in every era, now ends well for one courteous young master from Cloudpeak.",
+      "You tucked the Pen of Heaven into your sleeve and let the world go on as before, except that in every era, now, the sister lives, the village stands, and the villain goes home for supper. No one knows who is writing, and a courteous young master from Cloudpeak gets a few good endings too.",
     effects: { skillXp: 0.06, huntSpoils: 0.08, craftSpeed: 0.06 },
     effectText: "+6% skill XP, +8% hunting spoils, +6% crafting speed",
     reactions: [

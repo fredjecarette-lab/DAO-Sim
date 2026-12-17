@@ -166,7 +166,10 @@ export const Chronicle: React.FC<{
                       </h3>
                       <SceneCast cast={sceneCompanions(s.beat, game.companions)} size="mini" />
                     </div>
-                    <p className="story-prose chronicle-prose mt-1.5 text-[15px] leading-[1.8] text-ink">{told(CHRONICLE_BOOK.beats[s.beat.id] ?? s.beat.narrator)}</p>
+                    <p className="story-prose chronicle-prose mt-1.5 text-[15px] leading-[1.8] text-ink">{told(
+                      // A scene your choices changed reads as it happened to you; else the Chronicle's book prose.
+                      s.beat.variants?.find((v) => game.storyFlags.includes(v.flag))?.narrator ?? CHRONICLE_BOOK.beats[s.beat.id] ?? s.beat.narrator
+                    )}</p>
                     {s.choice && CHRONICLE_BOOK.choices[`${s.beat.id}:${s.choice.index}`] ? (
                       <div className="chronicle-decree mt-4 px-4 py-3">
                         <p className="text-[15px] leading-[1.8] text-ink">

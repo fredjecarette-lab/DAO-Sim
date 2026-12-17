@@ -93,6 +93,14 @@ export const StoryScroll: React.FC<{
                 // A choice has its own outcome scene; close the scroll so it can play.
                 if (i !== undefined) onClose();
               }}
+              onGo={
+                nav
+                  ? (tab, sub) => {
+                      onClose();
+                      nav.jump(tab, sub);
+                    }
+                  : undefined
+              }
               court={climax ? (climaxSeen ? "seen" : "waiting") : undefined}
               onCourt={() => setCourt(true)}
             />

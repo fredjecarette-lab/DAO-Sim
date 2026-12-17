@@ -1,6 +1,6 @@
 import { PAIR_ARCS_A } from "./companions/pairArcsA";
-import { STORY_VERSION, migrateStoryPlace } from "../game/storyUnlocks";
-import { LEGACY_BEAT_ORDER } from "./story/legacyBeatOrder";
+import { STORY_VERSION, keptFeatures, migrateStoryPlace } from "../game/storyUnlocks";
+import { BEAT_ORDER_V2, LEGACY_BEAT_ORDER } from "./story/legacyBeatOrder";
 import { seedItemTally } from "../game/itemTally";
 import { getCompanionPack } from "./companions";
 import { MARTIAL_TUNING } from "./martial/tuning";
@@ -1727,7 +1727,7 @@ export const DIALOGUE_TOPICS: Record<
         },
         {
           tone: "villain",
-          label: "Assign him to frame a rival elder",
+          label: "Assign him to bury a rotten elder's reputation",
           prompt: "While the righteous elders preach virtue, take twenty shadow guards and plant their seal inside Lin Feng's camp.",
           localReply: "*He chuckles darkly, folding his arms.* Clean, ruthless, and profitable. Consider their reputation buried by sunrise.",
           localThought: "Serving a Sovereign who strikes first instead of whining about honour is refreshing.",
@@ -2420,8 +2420,18 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
     ...(() => {
       const ch = typeof parsed.storyChapterIndex === "number" ? parsed.storyChapterIndex : 0;
       const bi = typeof parsed.storyBeatIndex === "number" ? parsed.storyBeatIndex : 0;
-      const place = parsed.storyVersion === STORY_VERSION ? { chapterIndex: ch, beatIndex: bi } : migrateStoryPlace(ch, bi, LEGACY_BEAT_ORDER);
-      return { storyChapterIndex: place.chapterIndex, storyBeatIndex: place.beatIndex, storyVersion: STORY_VERSION };
+      if (parsed.storyVersion === STORY_VERSION) return { storyChapterIndex: ch, storyBeatIndex: bi, storyVersion: STORY_VERSION };
+      const order = parsed.storyVersion === 2 ? BEAT_ORDER_V2 : LEGACY_BEAT_ORDER;
+      const place = migrateStoryPlace(ch, bi, order);
+      const now = { storyLed: parsed.storyLed, storyChapterIndex: place.chapterIndex, storyBeatIndex: place.beatIndex };
+      // A story-led save keeps what it already had open where a scene moved further on.
+      const kept = parsed.storyLed ? keptFeatures(ch, bi, order, now) : [];
+      return {
+        storyChapterIndex: place.chapterIndex,
+        storyBeatIndex: place.beatIndex,
+        storyVersion: STORY_VERSION,
+        ...(kept.length ? { storyKept: [...new Set([...(parsed.storyKept ?? []), ...kept])] } : {}),
+      };
     })(),
     // At most two waiting rumours (the newest); the others come back later as usual.
     pendingDispatches: Array.isArray(parsed.pendingDispatches) ? parsed.pendingDispatches.slice(-2) : [],
@@ -3109,7 +3119,7 @@ export function getCompanionLine(
   }
   if (c.id === "waner") {
     if (alignType === "villain" || alignType === "demon") {
-      return `“Oh, how deliciously ruthless~ Watching you pretend to be a saint while ruining everyone else makes my heart race.”`;
+      return `“Oh, how deliciously ruthless~ Watching you play the saint while you ruin every hero Heaven sends makes my heart race.”`;
     }
     if (alignType === "right") {
       return `“So noble and upright~ Tell me, little immortal, how hard would it be to make you fall from grace?”`;

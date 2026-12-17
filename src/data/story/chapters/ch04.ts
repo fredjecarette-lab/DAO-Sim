@@ -16,7 +16,7 @@ export const CH04: MainStoryChapterDef = {
   chapterNum: 4,
   title: "Chapter IV · The Golden Ledger",
   realmTheme: "Foundation Establishment · Jade Merchant Metropolis",
-  unlockSummary: "Jade Merchant Metropolis · Shadow Hall & Archive · The Refinery · Word of the Upper Tribunal",
+  unlockSummary: "Jade Merchant Metropolis · Inner Pavilion & Throne · Shadow Hall & Archive · Word of the Upper Tribunal",
   beats: [
     {
       id: "ch4_b1",
@@ -42,6 +42,33 @@ export const CH04: MainStoryChapterDef = {
       rewardInsight: 2,
       rewardStones: 480,
       rewardResources: { spirit_quartz: 10, spirit_ink: 10 },
+    },
+    {
+      id: "ch3_pavilion",
+      title: "Tea in the Inner Pavilion",
+      narrator:
+        "Word of the banquet reaches Cloudpeak before you do: an engagement torn up before half a city, a young man vowing revenge, and in all that shouting not one person asking the bride what she wanted. That evening the Crimson-Jade Inner Pavilion opens its silk screens over the misted cliffs, and by nightfall it is the loudest room on the mountain. Bai Ruoxi has challenged Ming Yue's pipa to a duel no one understands. Su Tang is selling the banquet at two rumours for a copper. Ye Wan'er is betting on everything, the heiress included. Every woman here was written as somebody's prize: a hero's first love, a hero's reward, a hero's grief. Not one of them was written a scene in which she sits with other women and chooses anything. The Script counts strength in swords; yours is this room, and the small quarrels, hopes and gossip that run through it like a pulse. Light the lanterns and host them.",
+      variants: [
+        {
+          flag: "hua_qian_bound",
+          narrator:
+            "Word of the banquet reaches Cloudpeak before you do: an engagement torn up before half a city, a young man vowing revenge, and in all that shouting not one person asking the bride what she wanted. That evening the Crimson-Jade Inner Pavilion opens its silk screens over the misted cliffs, and by nightfall it is the loudest room on the mountain. Bai Ruoxi has challenged Ming Yue's pipa to a duel no one understands. Su Tang is selling the banquet at two rumours for a copper. Ye Wan'er is betting on everything, the heiress included, and Hua Qian sits with her back to the wall, the Blood-Lotus ledger in her lap, slowly learning that nobody here is for sale. Every woman in the room was written as somebody's prize. Not one was written a scene in which she sits with other women and chooses anything. The Script counts strength in swords; yours is this room, and the small quarrels, hopes and gossip that run through it like a pulse. Light the lanterns and host them.",
+        },
+        {
+          flag: "hua_qian_turned",
+          narrator:
+            "Word of the banquet reaches Cloudpeak before you do: an engagement torn up before half a city, a young man vowing revenge, and in all that shouting not one person asking the bride what she wanted. That evening the Crimson-Jade Inner Pavilion opens its silk screens over the misted cliffs, and by nightfall it is the loudest room on the mountain. Bai Ruoxi has challenged Ming Yue's pipa to a duel no one understands. Su Tang is selling the banquet at two rumours for a copper, and your funeral at three. Ye Wan'er is betting on everything, the heiress included. Every woman here was written as somebody's prize: a hero's first love, a hero's reward, a hero's grief. Not one of them was written a scene in which she sits with other women and chooses anything. The Script counts strength in swords; yours is this room, and the small quarrels, hopes and gossip that run through it like a pulse. Light the lanterns and host them.",
+        },
+      ],
+      objectiveLabel: "Host a gathering",
+      objectiveType: "did",
+      targetId: "gathering",
+      target: 1,
+      quick: true,
+      opens: ["gatherings", "pulse"],
+      rewardInsight: 1,
+      rewardStones: 490,
+      rewardHerbs: { lotus: 2, orchid: 1 },
     },
     {
       id: "ch4_b2",
@@ -70,15 +97,37 @@ export const CH04: MainStoryChapterDef = {
       rewardScrolls: { companionManual: 1 },
     },
     {
+      id: "ch3_throne",
+      title: "The Seat Under the Dust",
+      narrator:
+        "Gu Qingcheng's ledgers name the accidents. Within the week the accidents themselves are climbing your stair: a farmer whose field a young master trampled while chasing his destiny, a widow whose son was beaten for standing in a hero's way, a herb girl a righteous sect refused to hear. Each of them is a line in the spymaster's cipher, paid for and closed, and not one has ever been told so. They came expecting a demon, because the Righteous Alliance would not see them and a demon at least might listen. Su Tang sweeps out the Hall of the Sovereign for them, and under the dust of ages stands the throne where you once judged a sect of ten thousand. The armrests are worn smooth in the shape of your hands. The Script hands justice to whoever it is flattering this year; you never needed its permission. Sit, and hear the first of them.",
+      variants: [
+        {
+          flag: "lin_feng_released",
+          narrator:
+            "Gu Qingcheng's ledgers name the accidents. Within the week the accidents themselves are climbing your stair: a farmer whose field a young master trampled while chasing his destiny, a widow whose son was beaten for standing in a hero's way, and an old woman from Azure Mist, where the lotus springs run clear again, who has come to thank the demon of Cloudpeak and does not know how to begin. Each of the others is a line in the spymaster's cipher, paid for and closed, and not one has ever been told so. They came because the Righteous Alliance would not see them. Su Tang sweeps out the Hall of the Sovereign for them, and under the dust of ages stands the throne where you once judged a sect of ten thousand. The armrests are worn smooth in the shape of your hands. The Script hands justice to whoever it is flattering this year; you never needed its permission. Sit, and hear the first of them.",
+        },
+      ],
+      objectiveLabel: "Hold an audience on the throne",
+      objectiveType: "did",
+      targetId: "audience",
+      target: 1,
+      quick: true,
+      opens: ["throne"],
+      rewardInsight: 1,
+      rewardStones: 510,
+      rewardResources: { spirit_ink: 6 },
+    },
+    {
       id: "ch4_archive",
       title: "The Locked Shelf",
       narrator:
-        "Among Gu Qingcheng's ledgers is a receipt ten thousand years old: ‘Cloudpeak library, burned in full. Paid.’ It was not burned in full. Under the collapsed pagoda of the Scripture Tower, behind a lock that answers only your Qi, one shelf of jade slips survived the Correction. The manuals are in your own hand. In their margins, in a dozen younger hands, are your disciples' practice notes: ‘Master says breathe from the heel.’ ‘Master says I am too proud. Master is right.’ The righteous sects teach your arts today under other men's names, and the Script calls that history. Restore the tower, and give those slips a shelf again.",
+        "At the bottom of Gu Qingcheng's ledger chest lies a receipt ten thousand years old: ‘Cloudpeak library, burned in full. Paid.’ It was not burned in full. Under the collapsed pagoda of the Scripture Tower, behind a lock that answers only your Qi, one shelf of jade slips survived the Correction. The manuals are in your own hand. In their margins, in a dozen younger hands, are your disciples' practice notes: ‘Master says breathe from the heel.’ ‘Master says I am too proud. Master is right.’ The righteous sects teach your arts today under other men's names, and the Script calls that history. The shelf beside it Su Tang has already claimed for something new: a book for each person who has climbed your stair, filling a page at a time as you live it with them. Most of the pages are still blank. She has read every one that is not. Restore the tower, and give those slips a shelf again.",
       variants: [
         {
           flag: "chu_tianming_exploited",
           narrator:
-            "Among Gu Qingcheng's ledgers is a receipt ten thousand years old: ‘Cloudpeak library, burned in full. Paid.’ It was not burned in full. Under the collapsed pagoda of the Scripture Tower, behind a lock that answers only your Qi, one shelf of jade slips survived the Correction, and beside it waits the pile Chu Tianming's luck keeps tripping over and sending home. The manuals are in your own hand. In their margins, in a dozen younger hands, are your disciples' practice notes: ‘Master says breathe from the heel.’ ‘Master says I am too proud. Master is right.’ The righteous sects teach your arts under other men's names, and the Script calls that history. Restore the tower, and give those slips a shelf again.",
+            "At the bottom of Gu Qingcheng's ledger chest lies a receipt ten thousand years old: ‘Cloudpeak library, burned in full. Paid.’ It was not burned in full. Under the collapsed pagoda of the Scripture Tower, behind a lock that answers only your Qi, one shelf of jade slips survived the Correction, and beside it waits the pile Chu Tianming's luck keeps tripping over and sending home. The manuals are in your own hand. In their margins, in a dozen younger hands, are your disciples' practice notes: ‘Master says breathe from the heel.’ ‘Master says I am too proud. Master is right.’ The righteous sects teach your arts under other men's names, and the Script calls that history. The shelf beside it Su Tang has already claimed for something new: a book for each person who has climbed your stair, filling a page at a time as you live it with them. Most of the pages are still blank. She has read every one that is not. Restore the tower, and give those slips a shelf again.",
         },
       ],
       objectiveLabel: "Restore the Archive Pavilion (Lv.1)",
@@ -142,33 +191,6 @@ export const CH04: MainStoryChapterDef = {
             "Fang Yi wins his lot and his moment and walks out glowing. The real mirror is already in your sleeve. A fake that shows a man exactly what he wants to see will teach him more than the real one ever could. Let the leek grow a little taller.",
         },
       ],
-    },
-    {
-      id: "ch4_refine",
-      title: "An Appraiser's Eye",
-      narrator:
-        "Fang Yi's heavenly eye opened overnight. It sees where steel is weak, what a thing is worth and what it could become, and Heaven gave it to him for free. You learned the same sight the slow way, at an anvil, over more years than the Metropolis has stood: the hairline flaw in a fold, the temper a blade was begging for. Bai Zhan brings you his notched spear, half as a test. The Forge's new refinery waits back at Cloudpeak, quenching trough and all. An eye that was given can be taken back; an eye that was earned cannot. Put a piece of gear on the anvil and temper the flaw out of it.",
-      variants: [
-        {
-          flag: "mirror_claimed",
-          narrator:
-            "Fang Yi's heavenly eye opened overnight. It sees where steel is weak, what a thing is worth and what it could become, and Heaven gave it to him for free. You learned the same sight the slow way, at an anvil, over more years than the Metropolis has stood. Lot forty-one hangs over the Forge's new refinery now, and in its bronze every blade shows its hairline flaws, as if the mirror remembers whose bench it once hung above. Bai Zhan brings you his notched spear, half as a test. An eye that was given can be taken back; an eye that was earned cannot. Put a piece of gear on the anvil and temper the flaw out of it.",
-        },
-        {
-          flag: "mirror_swapped",
-          narrator:
-            "Fang Yi's heavenly eye opened overnight. It sees where steel is weak, what a thing is worth and what it could become, and Heaven gave it to him for free. It has not yet noticed that his famous mirror is a fake. You learned the same sight the slow way, at an anvil, over more years than the Metropolis has stood: the hairline flaw in a fold, the temper a blade was begging for. Bai Zhan brings you his notched spear, half as a test. The Forge's new refinery waits back at Cloudpeak. An eye that was given can be fooled; an eye that was earned cannot. Put a piece of gear on the anvil and temper the flaw out of it.",
-        },
-      ],
-      objectiveLabel: "Refine a piece of gear",
-      objectiveType: "did",
-      targetId: "refine",
-      target: 1,
-      quick: true,
-      opens: ["refine"],
-      rewardInsight: 1,
-      rewardStones: 540,
-      rewardResources: { refining_essence: 10, cold_iron: 8 },
     },
     {
       id: "ch4_b4",

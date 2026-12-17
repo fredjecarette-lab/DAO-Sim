@@ -583,7 +583,7 @@ export const HANDBOOK: HandbookChapter[] = [
       {
         heading: "The Hall of the Sovereign",
         paras: [
-          "Cloudpeak's old main hall is restored when **Chapter III** begins: the **Throne** on the Sect map. Its sheet shows the eight offices and their holders, the audience waiting, and the Righteous Alliance's pressure once it rises.",
+          "Cloudpeak's old main hall is restored as the tale reaches it (**Chapter III**; in a new game, once the Spymaster's ledgers arrive in **Chapter IV**): the **Throne** on the Sect map. Its sheet shows the eight offices and their holders, the audience waiting, and the Righteous Alliance's pressure once it rises.",
         ],
       },
       {
@@ -778,7 +778,7 @@ export const HANDBOOK: HandbookChapter[] = [
         items: [
           "From Soul Transformation on, you can be reborn for **Dao Marks**: 1 at Soul Transformation and 1 more per realm beyond, 1 per three story chapters lived, and 5 for each ending you reach for the first time. Each of your first five Marks gives +20% Qi, +15% Power and +12% gathering, permanently; later Marks give half that, and past fifteen a quarter.",
           "You keep life-skill levels, roots, Comprehension, half your Dao Heart, attuned spots, one heirloom gear piece, your discoveries, tamed pets and every look earned. Everything else starts over, and your companions remember the life before in echoes.",
-          "From Foundation Establishment, Your Path shows glimpses of the sealed Wheel before it opens.",
+          "From Foundation Establishment, Your Path shows glimpses of the sealed Wheel before it opens. In a new game the Wheel waits in the menu until the tale shows it to you, early in Chapter VIII.",
           "At the peak of **Eternal Dao Monarch** no realm is left: the Qi you gather there, and your dantian reserve, write **pages of the Unwritten** instead (Abode › Breakthrough). Each page gives +3% Qi and +2% Power for good, up to twenty pages, and each costs a little more than the last.",
         ],
       },

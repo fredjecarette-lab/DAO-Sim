@@ -193,9 +193,9 @@ export const PETITIONS_A: AudiencePetition[] = [
         setFlag: "aud_lantern_boatman",
       },
       {
-        label: "Flog him on the causeway, before every lantern-keeper",
+        label: "Send the oar above the clouds, to the hand that paid him",
         path: "demon",
-        outcome: "Ten strokes on the causeway, with the whole marsh watching. Ah Shui lives and limps, and no boatman on the Blood-Lotus water will take a stranger’s jade again, or meet a Cloudpeak eye.",
+        outcome: "Fate Sight follows the jade seal’s thread up past the clouds to the Tribunal clerk who signed it. By the next moon his seat is empty and Ah Shui’s oar hangs over his door. The boy goes home untouched, and no boatman on the Blood-Lotus water will take a stranger’s jade again, or meet a Cloudpeak eye.",
         dread: 6,
         order: 4,
         renown: -2,
@@ -302,7 +302,7 @@ export const PETITIONS_A: AudiencePetition[] = [
     empress: {
       pure: "“Men who dig in the dark for four months should not have to walk this far to be paid.”",
       grey: "“Pay them, and make certain the whole city knows whose coin it was.”",
-      wicked: "“He brought two hundred picks to a negotiation. I like him. Pay him in fear, then hire him.”",
+      wicked: "“He brought two hundred picks to a negotiation. I like him. Pay him with someone else’s gold, then hire him.”",
       brides: {
         waner: "“Oh, my saint. You bought a boy’s debts and inherited his miners. Every villain’s second act~ Pay them. I want the Metropolis to wonder why.”",
         fengzhi: "“The Fang debts were Our city’s shame, my lord, and now they are your purse. Settle them where the whole Metropolis can watch. We have waited eight years to see that boy pay for anything.”",
@@ -333,9 +333,9 @@ export const PETITIONS_A: AudiencePetition[] = [
         setFlag: "aud_fangdebt_leash",
       },
       {
-        label: "Remind Foreman Pan that men who threaten Cloudpeak are owed nothing",
+        label: "Open the Fang vaults, pay the miners out of them, and keep the rest",
         path: "demon",
-        outcome: "You do not raise your voice. Foreman Pan leaves the hall pale, and two hundred picks go back down the galleries unpaid and very quiet. The deep seams yield more cold iron that season than any in living memory, and nobody sings.",
+        outcome: "You do not raise your voice. By nightfall the Fang vaults stand open, two hundred picks are paid out of them to the last copper, and what is left climbs Cloudpeak’s stair. The Fang clan learns what it costs to owe the man who bought its debts. The deep seams yield more cold iron that season than any in living memory, and Foreman Pan never brings picks to a negotiation again.",
         dread: 6,
         stones: 1500,
         order: -6,
@@ -372,7 +372,7 @@ export const PETITIONS_A: AudiencePetition[] = [
     empress: {
       pure: "“He is someone’s apprentice and someone’s son. Send him back better than he came.”",
       grey: "“Two masters and one spy between them. I would hate to waste a thread like that.”",
-      wicked: "“Send his hands home first. The rest of him can follow when it likes.”",
+      wicked: "“Send his notes home first, burnt. Let Azure Peak wonder what follows them.”",
       brides: {
         qingxue: "“Sect Master {surname}, that is Elder Rui’s cloud crest. He taught me to read a blade’s temper. One: he always sends the poor ones. Two: he never sends for them back.”",
       },
@@ -392,9 +392,9 @@ export const PETITIONS_A: AudiencePetition[] = [
         stones: 500,
       },
       {
-        label: "Break his hands at the anvil and send him home to show them",
+        label: "Burn the notes on Elder Rui’s own anvil, and keep the boy",
         path: "demon",
-        outcome: "He goes back to Azure Peak with two splinted hands and no notes. Nobody else comes to the ravine asking to learn the trade, and Smith Tie works alone that year, faster than ever and very quietly.",
+        outcome: "You walk into Azure Peak’s forge hall at dawn and burn the notes on Elder Rui’s own anvil while he watches, both seals on top. The boy stays at the ravine bellows, and nobody else comes asking to learn the trade; Smith Tie works that year faster than ever, and very quietly.",
         dread: 6,
         order: 3,
         renown: -3,

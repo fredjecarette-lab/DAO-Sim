@@ -502,8 +502,8 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
             awe: 3,
           },
           {
-            label: "Let the Gorge's law stand. The boiling pool, up to the knees, until sunset.",
-            outcome: "They stand in the scalding spring until the sun goes down while the court watches. They'll walk again, eventually. Chi Lian presses against your side to watch with you, eyes bright. “Oh, I do like you,” she purrs.",
+            label: "Fate Sight finds the one who took Chu's silver, not his charm. The boiling pool, for him.",
+            outcome: "One of the nine was never charmed at all, only paid. The Gorge's oldest law is kept for him at sunset, once and quickly, and the other eight watch and never forget whose eyes found him. Chi Lian presses against your side to watch with you, eyes bright. “Oh, I do like you,” she purrs.",
             affection: 5,
             awe: 4,
             corruption: 4,
@@ -1224,8 +1224,8 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
             demon: 1,
           },
           {
-            label: "Brand his hands with blight-salt, so they never poison another root.",
-            outcome: "The sentence is carried out at the spring gate. No one in the Sanctuary will ever salt a garden again. Xuan Ji does not watch. That evening the tea she pours you is very slightly too cold.",
+            label: "Make his fields over to Widow Fu, and post his crime on the spring gate.",
+            outcome: "The sentence is posted at the spring gate, and Cao works his own fields for Widow Fu's wage. No one in the Sanctuary will ever salt a garden again. Xuan Ji does not watch. That evening the tea she pours you is very slightly too cold.",
             affection: -4,
             awe: 4,
             corruption: 3,

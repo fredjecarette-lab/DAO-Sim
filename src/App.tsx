@@ -86,7 +86,7 @@ import type { LifeSkillsViewProps } from "./components/skills/LifeSkillsView";
 import { BottomNav } from "./components/shell/BottomNav";
 import { PROLOGUE_BODY, PROLOGUE_HOOKS, PROLOGUE_THOUGHT, PROLOGUE_TITLE } from "./data/story/prologue";
 import { beatNarration } from "./components/story/storyShared";
-import { freshTabs, openSub, placeOpen, sectScreenOpen, tabOpen } from "./game/storyUnlocks";
+import { featureOpen, freshTabs, openSub, placeOpen, sectScreenOpen, tabOpen } from "./game/storyUnlocks";
 import { MenuSheet } from "./components/shell/MenuSheet";
 import { SkillScreen } from "./components/skills/LifeSkillsView";
 import { Sheet } from "./components/ui";
@@ -1158,6 +1158,11 @@ export default function App() {
     if (tab === "cultivate" && sub === "root") {
       sub = "path";
       openRoot = game.cultivation.rootChoicePending === true;
+    }
+    // The Samsara Wheel is a window of its own (the menu's, opened by the tale in a story-led game).
+    if (tab === "journal" && sub === "samsara") {
+      if (featureOpen(game, "samsara")) setSamsaraOpen(true);
+      return;
     }
     // A place the tale hasn't opened yet (a story-led game) stays shut.
     if (game.storyLed && !placeOpen(game, tab, sub)) return;
@@ -4769,10 +4774,14 @@ export default function App() {
           setCreatorTab("wardrobe");
           setCreatorOpen(true);
         }}
-        onOpenSamsara={() => {
-          setMenuOpen(false);
-          setSamsaraOpen(true);
-        }}
+        onOpenSamsara={
+          featureOpen(game, "samsara")
+            ? () => {
+                setMenuOpen(false);
+                setSamsaraOpen(true);
+              }
+            : undefined
+        }
         onOpenCodex={() => handleActionJump("sect", "compendium")}
         onOpenFinder={() => {
           setMenuOpen(false);

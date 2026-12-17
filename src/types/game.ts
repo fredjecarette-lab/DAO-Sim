@@ -1386,6 +1386,8 @@ export interface GameState {
   storyLed?: boolean;
   /** The beat order the story indices refer to (2 = story-led chapters; unset = the order before, mapped on load). */
   storyVersion?: number;
+  /** Story-led parts a save had open before a later version moved their scene further on (they stay open). */
+  storyKept?: string[];
   pendingDispatches: StoryDispatchEvent[];
   seenDispatchIds: string[];
   autoStoryPopups: boolean;

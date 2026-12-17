@@ -32,7 +32,8 @@ export type StoryFeature =
   | "shadow"
   | "archive"
   | "refine"
-  | "realms";
+  | "realms"
+  | "samsara";
 
 /** What each feature is called when it opens, the seal on its card, and where it is. */
 export const FEATURE_INFO: Record<StoryFeature, { label: string; glyph: string; tab: JumpTarget; sub: string }> = {
@@ -59,6 +60,7 @@ export const FEATURE_INFO: Record<StoryFeature, { label: string; glyph: string; 
   archive: { label: "Archive & Arts", glyph: "經", tab: "sect", sub: "library" },
   refine: { label: "Refinery", glyph: "煉", tab: "sect", sub: "forge:refine" },
   realms: { label: "Secret Realms", glyph: "秘", tab: "expeditions", sub: "training" },
+  samsara: { label: "Samsara Wheel", glyph: "輪", tab: "journal", sub: "samsara" },
 };
 
 /** Where each scene sits in the whole tale (chapter, scene) and the scene that opens each feature. */
@@ -75,13 +77,13 @@ export function storyPosition(state: Pick<GameState, "storyChapterIndex" | "stor
   return at < 0 ? ORDER.length : at;
 }
 
-type StoryPlace = Pick<GameState, "storyLed" | "storyChapterIndex" | "storyBeatIndex">;
+type StoryPlace = Pick<GameState, "storyLed" | "storyChapterIndex" | "storyBeatIndex" | "storyKept">;
 
 /** Is this part of the game open? Always, in a save from before the story-led tale. */
 export function featureOpen(state: StoryPlace, f: StoryFeature): boolean {
   if (!state.storyLed) return true;
   const at = OPENED_AT.get(f);
-  return at === undefined || at <= storyPosition(state);
+  return at === undefined || at <= storyPosition(state) || (state.storyKept?.includes(f) ?? false);
 }
 
 /** The scene that brings a feature (for "opens with the tale" hints). */
@@ -244,18 +246,37 @@ export function storyDeedDone(state: GameState, deed: string | undefined): numbe
 // -----------------------------------------------------------------------------
 
 /** The beat order the story indices now refer to (GameState.storyVersion). */
-export const STORY_VERSION = 2;
+export const STORY_VERSION = 3;
 
 /**
  * Where an older save stands in today's chapters: the same scene it was on (scenes added before it are behind you, so
  * a save never replays what it read; scenes added after it come in their turn).
  */
 export function migrateStoryPlace(chapterIndex: number, beatIndex: number, legacy: string[][]): { chapterIndex: number; beatIndex: number } {
-  const id = legacy[chapterIndex]?.[beatIndex];
+  const ids = legacy[chapterIndex];
   const chapter = MAIN_STORY_CHAPTERS[chapterIndex];
-  if (!id || !chapter) return { chapterIndex, beatIndex };
-  const at = chapter.beats.findIndex((b) => b.id === id);
-  return { chapterIndex, beatIndex: at < 0 ? beatIndex : at };
+  if (!ids?.[beatIndex] || !chapter) return { chapterIndex, beatIndex };
+  // The same scene; if it moved to another chapter, the next scene of the old order that stayed (it comes in its turn).
+  for (let i = beatIndex; i < ids.length; i++) {
+    const at = chapter.beats.findIndex((b) => b.id === ids[i]);
+    if (at >= 0) return { chapterIndex, beatIndex: at };
+  }
+  return { chapterIndex, beatIndex: Math.min(beatIndex, chapter.beats.length - 1) };
+}
+
+/**
+ * What a story-led save had open in an older order that the new order would close again (a scene moved later):
+ * those stay open, so nothing a player already uses disappears.
+ */
+export function keptFeatures(chapterIndex: number, beatIndex: number, legacy: string[][], now: StoryPlace): StoryFeature[] {
+  const byId = new Map(ORDER.map((o) => [o.beat.id, o.beat]));
+  const had = new Set<StoryFeature>();
+  legacy.forEach((ids, ci) =>
+    ids.forEach((id, bi) => {
+      if (ci < chapterIndex || (ci === chapterIndex && bi <= beatIndex)) byId.get(id)?.opens?.forEach((f) => had.add(f));
+    })
+  );
+  return [...had].filter((f) => !featureOpen({ ...now, storyKept: undefined }, f));
 }
 
 /** The sub-tab to show: the one asked for when it is open, else the first open one of the tab's own order. */

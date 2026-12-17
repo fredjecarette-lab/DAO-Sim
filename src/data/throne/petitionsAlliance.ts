@@ -609,9 +609,9 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
         order: 6,
       },
       {
-        label: "Flog the ringleaders at the ashes, and gather the full levy under guard",
+        label: "Burn the assessor’s house, and gather the honest arrears under guard",
         path: "demon",
-        outcome: "The ringleaders are flogged at the ashes of the tally house, Old Ge first, and the full levy is gathered under Cloudpeak spears. {region} pays to the last grain. Nobody burns anything again, and nobody sings at the harvest either.",
+        outcome: "The chief assessor’s house burns at midnight, second book, pond and all, and he is marched to the border in his nightrobe. Then the honest arrears are gathered under Cloudpeak spears, Old Ge paying first, and {region} pays to the last grain. Nobody burns anything again, and nobody sings at the harvest either.",
         stones: 1000,
         dread: 7,
         renown: -4,

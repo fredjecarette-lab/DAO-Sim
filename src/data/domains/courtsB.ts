@@ -469,8 +469,8 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
             setFlag: "fengling_freedmen",
           },
           {
-            label: "Hang them by banner law",
-            outcome: `The law is kept. The camp is orderly, and quiet, and the cooks no longer leave scraps out. Feng Ling writes thirty names in the ledger herself that night, very slowly, and does not ask you to read them.`,
+            label: "Hang the quartermaster who sold their rations, by banner law",
+            outcome: `The quartermaster who sold their rations to the Alliance hangs at dawn, and the thirty eat. The law is kept on the right neck; the camp is orderly, and very quiet, and no captain skims a sack again. Feng Ling writes his name in the ledger herself that night, very slowly. “He was one of mine,” she says, and does not ask you to read it.`,
             awe: 4,
             affection: -3,
             demon: 4,
@@ -555,7 +555,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
             setFlag: "fengling_letter_war",
           },
           {
-            label: "Keep the oxen and raid for three hundred more",
+            label: "Keep the oxen as the pass toll Frostveil has dodged for years",
             outcome: `The Wastes feast for a month. Frostveil's border garrison doubles. Feng Ling is delighted and a little worried. “We'll have a proper war with her one day. I'd rather choose the day myself.”`,
             awe: 3,
             demon: 4,
@@ -1512,8 +1512,8 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
             demon: 1,
           },
           {
-            label: "Turn them away into the void",
-            outcome: `They fall away into the dark, cursing your name and hers. The exiles cheer. Chi Yue does not. “Hm,” she says. “You've grown teeth.” She studies you a while. “I'm not sure I wanted you to grow these ones.”`,
+            label: "Turn them away: let the Alliance shelter its own",
+            outcome: `They are given one skiff and a map back to the sects that preached against the Abyss, and they go cursing your name and hers. The exiles cheer. Chi Yue does not. “Hm,” she says. “You've grown teeth.” She studies you a while. “I'm not sure I wanted you to grow these ones.”`,
             awe: 3,
             affection: -3,
             demon: 6,

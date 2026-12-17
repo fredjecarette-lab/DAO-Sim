@@ -13,7 +13,7 @@ export const CH05: MainStoryChapterDef = {
   chapterNum: 5,
   title: "Chapter V · Bamboo and Cauldron",
   realmTheme: "Foundation Establishment → Golden Core · Emerald Bamboo Sanctuary",
-  unlockSummary: "Emerald Bamboo Sanctuary · Secret realms · Mountain Gate Lv.2 · The first great Correction",
+  unlockSummary: "Emerald Bamboo Sanctuary · Secret realms & the Refinery · Mountain Gate Lv.2 · The first great Correction",
   beats: [
     {
       id: "ch5_b1",
@@ -52,6 +52,38 @@ export const CH05: MainStoryChapterDef = {
       rewardInsight: 1,
       rewardStones: 780,
       rewardResources: { spirit_crystal: 3 },
+    },
+    {
+      id: "ch4_refine",
+      title: "An Appraiser's Eye",
+      narrator:
+        "The party's first runner climbs out of your old vault under the Misty Bamboo Hollows with cobwebs on both sleeves and a sword wrapped in rotten silk: one of a rack that waited ten thousand years for its owner, and time has been unkind to their temper. In the Sanctuary, Mu Qingyang's cauldron makes every pill perfect without his lifting a finger, and Shen Lian calls it the laziest miracle she has ever seen. Heaven gives its heroes perfection for free and sends the bill to someone else. You learned to see a flaw the slow way, at an anvil, over more years than the Sanctuary has stood: the hairline crack in a fold, the temper a blade is begging for. The Forge's new refinery waits back at Cloudpeak, quenching trough and all. Put a piece of gear on the anvil and temper the flaw out of it.",
+      variants: [
+        {
+          flag: "fang_yi_exploited",
+          narrator:
+            "The party's first runner climbs out of your old vault under the Misty Bamboo Hollows with cobwebs on both sleeves and a sword wrapped in rotten silk: one of a rack that waited ten thousand years for its owner, and time has been unkind to their temper. You send Fang Yi a sketch of it, and his appraisal comes back with the evening courier: ‘Priceless. Ruined. Mendable, but only by whoever forged it.’ He has underlined the last part twice. Heaven gave him his eye for free and sent the bill to someone else; you learned the same sight the slow way, at an anvil, over more years than the Sanctuary has stood. The Forge's new refinery waits back at Cloudpeak, quenching trough and all. Put a piece of gear on the anvil and temper the flaw out of it.",
+        },
+        {
+          flag: "fang_yi_harvested",
+          narrator:
+            "The party's first runner climbs out of your old vault under the Misty Bamboo Hollows with cobwebs on both sleeves and a sword wrapped in rotten silk: one of a rack that waited ten thousand years for its owner, and time has been unkind to their temper. The eye you lifted out of Fang Yi finds every hairline crack in it at a glance, and stops there: Heaven gives its heroes the seeing for free, and never the mending. The mending you learned the slow way, at an anvil, over more years than the Sanctuary has stood: the fold that wants opening, the temper a blade is begging for. The Forge's new refinery waits back at Cloudpeak, quenching trough and all. Put a piece of gear on the anvil and temper the flaw out of it.",
+        },
+        {
+          flag: "mirror_claimed",
+          narrator:
+            "The party's first runner climbs out of your old vault under the Misty Bamboo Hollows with cobwebs on both sleeves and a sword wrapped in rotten silk: one of a rack that waited ten thousand years for its owner, and time has been unkind to their temper. You hang lot forty-one over the Forge's new refinery at Cloudpeak, and in its bronze the old blade shows every hairline flaw, as if the mirror remembers whose bench it once hung above. In the Sanctuary, Mu Qingyang's cauldron makes every pill perfect without his lifting a finger; Heaven gives its heroes perfection for free and sends the bill to someone else. You learned to see a flaw the slow way, at an anvil, over more years than the Sanctuary has stood. Put a piece of gear on the anvil and temper the flaw out of it.",
+        },
+      ],
+      objectiveLabel: "Refine a piece of gear",
+      objectiveType: "did",
+      targetId: "refine",
+      target: 1,
+      quick: true,
+      opens: ["refine"],
+      rewardInsight: 1,
+      rewardStones: 790,
+      rewardResources: { refining_essence: 10, cold_iron: 8 },
     },
     {
       id: "ch5_b2",

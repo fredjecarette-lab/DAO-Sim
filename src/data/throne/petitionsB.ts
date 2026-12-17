@@ -272,9 +272,9 @@ export const PETITIONS_B: AudiencePetition[] = [
         setFlag: "aud_b_deserters_bought",
       },
       {
-        label: "Return them in chains, and send Frostveil the bill for the yaks",
+        label: "Hold them in a Cloudpeak stockade until Frostveil pays their wages, the yaks and a fee",
         path: "demon",
-        outcome: "The forty go north in chains, and Frostveil pays handsomely for the courtesy and the yaks. Grandmother Ulan counts her silver in silence, and the steppe camps stop leaving their doors unbarred for strangers in sashes.",
+        outcome: "The forty sit in a Cloudpeak stockade, fed and very bored, while Frostveil’s court is sent a bill: their arrears, every yak, and a handsome sum for Cloudpeak’s trouble. It pays, late and furious. Grandmother Ulan counts her silver in silence, and the steppe camps stop leaving their doors unbarred for strangers in sashes.",
         dread: 5,
         stones: 1000,
         order: -5,
@@ -440,7 +440,7 @@ export const PETITIONS_B: AudiencePetition[] = [
       spymaster: { line: "“A boy of fourteen does not cross the Wastes alone in winter. Someone carried him. I would know who before we give him to anyone.”", leans: 3 },
     },
     overrides: {
-      yanluo: { line: "*He is counting under his breath, and stops.* “Sect Master, I kept the Abyss ledger two hundred years. Every hostage who ran had been written down the week before, in someone else’s hand.” *He resumes counting.* “Return him in irons. Then find the hand.”", leans: 1 },
+      yanluo: { line: "*He is counting under his breath, and stops.* “Sect Master, I kept the Abyss ledger two hundred years. Every hostage who ran had been written down the week before, in someone else’s hand.” *He resumes counting.* “Return him. Then find the hand, and put that in irons.”", leans: 1 },
       baizhan: { line: "*He says it to the floor.* “Boy’s fourteen. Somebody signed him away before he could read the paper.” *A long breath.* “Send him home, Sovereign.”", leans: 0 },
       qingcheng: { line: "*She sets a single silver coin on the arm of her chair.* “Found in the gravedigger’s hut, Sect Master. Upper Realm mint. The Cardinal pays in these.” *Pleasantly.* “The boy did not run. He was bought.”", leans: 3 },
       fengling: { line: "*She grins, all teeth.* “I sent that captain, Sovereign, and I knew you’d have the boy before he knew it himself.” *She leans forward.* “Twelve sons for twelve banners. I keep them because I can’t trust their fathers. If Cloudpeak keeps them, I don’t have to trust anybody. Take all twelve. Teach them letters. Feed them better than I do.”", leans: 2 },
@@ -449,7 +449,7 @@ export const PETITIONS_B: AudiencePetition[] = [
     empress: {
       pure: "“He is fourteen. Whatever bargain his father made, the boy never signed it. Send him home.”",
       grey: "“Twelve banners held by twelve boys. Whoever keeps the boys keeps the peace. I would rather it were us.”",
-      wicked: "“The War-Queen keeps her leashes short. Send the boy back in irons, and she will see that ours are shorter.”",
+      wicked: "“The War-Queen keeps her leashes short. Send the boy back, and the man who bought him in irons beside him; she will see that ours are shorter.”",
       brides: {
         chilian: "*She winds a lock of red hair around one finger.* “Feng Ling sends a mercenary to ask nicely. How unlike her.” *To you.* “She is testing whether you bite. Bite a little.”",
         sutang: "*Quietly, from behind the tea tray.* “Old Shen has been hiding that boy in an open grave so the patrols won’t look, Sect Master. He takes him soup every night. Please don’t let it have been for nothing.”",
@@ -466,9 +466,9 @@ export const PETITIONS_B: AudiencePetition[] = [
         order: -4,
       },
       {
-        label: "Return him in irons, and bill the Ninth Banner for his keep",
+        label: "Return him under guard, with the Cardinal’s go-between in irons, and bill the Ninth Banner",
         path: "demon",
-        outcome: "Gongsun Yao goes back to the War-Queen’s camp in irons, and the Ninth Banner pays Cloudpeak fifteen hundred stones for his board on the way. No banner-lord’s son runs again; most of them stop speaking above a whisper.",
+        outcome: "Gongsun Yao goes back to the War-Queen’s camp under Cloudpeak guard, and the Cardinal’s go-between who carried him across the Wastes walks beside him in irons, as a gift. The Ninth Banner pays Cloudpeak fifteen hundred stones for the boy’s board on the way. No banner-lord’s son is bought again, and nobody in the Wastes takes Upper Realm silver for a child.",
         dread: 6,
         stones: 1500,
         order: 4,

@@ -797,7 +797,7 @@ const xuanji: CompanionTalk[] = [
   life(
     "xuanji_life07",
     "The Patriarch's Cup",
-    { recruited: false, afterTalk: "xuanji_life06", restHours: 36, minChapter: 10 },
+    { recruited: false, afterTalk: "xuanji_life06", restHours: 36, minChapter: 10, notFlag: ["cang_released", "cang_devoured"] },
     "Xuan Ji asked to meet Patriarch Cang, whose seal was on her husband's verdict. She brought her own teapot to the Citadel.",
     S(
       `*The Upper Citadel, after the hall of stopped clocks. Xuan Ji has come up the thousand steps in her emerald robe with her own teapot wrapped in silk under one arm, refusing every offer to carry it.* “Mm. I'd like to see him, young man. The Patriarch.” *Her voice is mild.* “Judge Pei confessed it. Song Heng's verdict was written before the trial, on paper with the Upper Tribunal's seal.” *She shifts the teapot.* “I've never served tea to the man who killed my husband. I'd like to.”`,
@@ -812,7 +812,7 @@ const xuanji: CompanionTalk[] = [
         "He wanted to carry my pot. Nobody carries my pot. He'll learn. He never does.", { affection: 3 })
     ),
     S(
-      `*Whatever has become of Patriarch Cang (forgiven, devoured, or kept on a leash), he is still able to sit at a table. Xuan Ji sits across from him, unwraps her pot, and pours. He looks at the tea for a long time.* *She says, pleasantly,* “Bamboo Sanctuary leaf. My husband's favourite. Song Heng. You signed his death on paper before his trial.” *Cang's hand trembles. He drinks.* “I signed ten thousand of those,” *he says.* “I don't remember his.”`,
+      `*Whether Patriarch Cang still keeps his seat at your word or walked down the stair a mortal, he is still able to sit at a table. Xuan Ji sits across from him, unwraps her pot, and pours. He looks at the tea for a long time.* *She says, pleasantly,* “Bamboo Sanctuary leaf. My husband's favourite. Song Heng. You signed his death on paper before his trial.” *Cang's hand trembles. He drinks.* “I signed ten thousand of those,” *he says.* “I don't remember his.”`,
       o("noble", "Tell Cang her husband's name, slowly", "Tell him the name again, slowly, so he'll remember this one.",
         `*Cang looks at you, then at her.* “Song Heng,” *he repeats.* “Bamboo Formation Patriarch.” *Xuan Ji nods.* “He read one line of your Script. You killed him for it.” *Mm.* “Now you'll remember. That's all I came for.”`,
         "One name out of ten thousand. He'll carry it now. That's the only weight I could add.", { trust: 2, affection: 2 }),
@@ -828,8 +828,8 @@ const xuanji: CompanionTalk[] = [
       o("noble", "Finished is the best thing to feel", "Finished is the best thing anyone can feel after something like that.",
         `*She nods slowly.* “Finished.” *She tucks the pot under her arm.* “Then I'll go home and pour the first cup of the rest of my life.” *Mm.* “You'll pour it, actually. That's the arrangement.”`,
         "Finished. Not avenged. Better than avenged. I can go home light.", { trust: 3, affection: 1 }, { req: { flag: "cang_released" } }),
-      o("villain", "Feel what you like. He'll feel worse, for longer", "Feel what you like. He'll feel worse, for far longer.",
-        `*She looks down at the clouds.* “For far longer.” *Mm.* “You took his years back from him.” *A pause.* “Song Heng would say that's not justice, that's accounting.” *She smiles faintly.* “I'm a spring-keeper. I've always liked a good ledger.”`,
+      o("villain", "Feel what you like. He paid, in full", "Feel what you like. He paid for every name, in full.",
+        `*She looks down at the clouds.* “In full.” *Mm.* “You took his years back from him.” *A pause.* “Song Heng would say that's not justice, that's accounting.” *She smiles faintly.* “I'm a spring-keeper. I've always liked a good ledger.”`,
         "Accounting. He did the accounts. I poured. Between us, it balanced.", { awe: 2 }, { req: { flag: "cang_devoured" } }),
       o("charm", "He'll be pouring your tea in the Citadel forever", "The Tribunal answers to me now. He'll pour your tea every time you visit.",
         `*She considers that with great interest.* “The Patriarch of the Upper Tribunal, pouring my tea.” *Mm.* “He'll pour too early. They always do, up here.” *She takes your arm.* “Very well. I'll visit often. I'll complain every time.”`,

@@ -278,7 +278,7 @@ export const PathView: React.FC<PathViewProps> = ({
               return (
                 <li key={comp.id} className="flex min-h-[48px] items-center gap-2 py-1">
                   <span className="min-w-0 flex-1 line-clamp-2 text-[13px] font-semibold leading-snug text-ink">
-                    {comp.name} <span className="font-normal text-ink-3">· {comp.romanceStage}</span>
+                    {comp.name} <span className="font-normal text-ink-3">· {comp.romanceStage === "Corrupted Thrall" ? "Shadow-Sworn" : comp.romanceStage}</span>
                   </span>
                   <Button variant="ghost" size="sm" className="shrink-0" disabled={cd > 0 || secluded} onClick={() => onDualCultivate(comp.id)}>
                     {cd > 0 ? formatDuration(cd) : "Cultivate"}

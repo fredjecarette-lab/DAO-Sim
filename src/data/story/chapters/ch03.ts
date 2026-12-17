@@ -17,7 +17,7 @@ export const CH03: MainStoryChapterDef = {
   chapterNum: 3,
   title: "Chapter III · Lotus and Lantern",
   realmTheme: "Qi Condensation III → Foundation Establishment · Crimson Lotus Gorge",
-  unlockSummary: "Crimson Lotus Gorge · Alchemy, Kitchen, Gate & Throne · Talismans & the Inner Pavilion · The first Heart Demon",
+  unlockSummary: "Crimson Lotus Gorge · Alchemy, Kitchen & Gate · Talismans · The first Heart Demon",
   beats: [
     {
       id: "ch3_b1",
@@ -82,28 +82,6 @@ export const CH03: MainStoryChapterDef = {
       rewardInsight: 1,
       rewardStones: 300,
       rewardResources: { runic_sand: 8, cold_iron: 10 },
-    },
-    {
-      id: "ch3_throne",
-      title: "The Seat Under the Dust",
-      narrator:
-        "With the gate open, petitioners climb your stair: a farmer whose field a young master trampled while chasing his destiny, a widow whose son was beaten for standing in a hero's way, a herb girl a righteous sect refused to hear. They came expecting a demon, because the Righteous Alliance would not see them and a demon at least might listen. Su Tang sweeps out the Hall of the Sovereign for them, and under the dust of ages stands the throne where you once judged a sect of ten thousand. The armrests are worn smooth in the shape of your hands. The Script hands justice to whoever it is flattering this year; you never needed its permission. Sit, and hear the first of them.",
-      variants: [
-        {
-          flag: "lin_feng_released",
-          narrator:
-            "With the gate open, petitioners climb your stair: a farmer whose field a young master trampled while chasing his destiny, a widow whose son was beaten for standing in a hero's way, and an old woman from Azure Mist, where the lotus springs run clear again, who has come to thank the demon of Cloudpeak and does not know how to begin. They came because the Righteous Alliance would not see them. Su Tang sweeps out the Hall of the Sovereign for them, and under the dust of ages stands the throne where you once judged a sect of ten thousand. The armrests are worn smooth in the shape of your hands. The Script hands justice to whoever it is flattering this year; you never needed its permission. Sit, and hear the first of them.",
-        },
-      ],
-      objectiveLabel: "Hold an audience on the throne",
-      objectiveType: "did",
-      targetId: "audience",
-      target: 1,
-      quick: true,
-      opens: ["throne"],
-      rewardInsight: 1,
-      rewardStones: 310,
-      rewardResources: { spirit_ink: 6 },
     },
     {
       id: "ch3_b3",
@@ -196,33 +174,6 @@ export const CH03: MainStoryChapterDef = {
       rewardInsight: 2,
       rewardStones: 360,
       rewardResources: { beast_core: 6, spirit_quartz: 8 },
-    },
-    {
-      id: "ch3_pavilion",
-      title: "Tea in the Inner Pavilion",
-      narrator:
-        "The Crimson-Jade Inner Pavilion opens its silk screens over the misted cliffs, and by evening it is the loudest room on the mountain. Bai Ruoxi has challenged Ming Yue's pipa to a duel no one understands. Su Tang is selling rumours at two for a copper. Ye Wan'er is betting on everything. Every woman here was written as somebody's prize: a hero's first love, a hero's reward, a hero's grief. Not one of them was written a scene in which she sits with other women and chooses anything. The Script counts strength in swords; yours is this room, and the small quarrels, hopes and gossip that run through it like a pulse. Light the lanterns and host them.",
-      variants: [
-        {
-          flag: "hua_qian_bound",
-          narrator:
-            "The Crimson-Jade Inner Pavilion opens its silk screens over the misted cliffs, and by evening it is the loudest room on the mountain. Bai Ruoxi has challenged Ming Yue's pipa to a duel no one understands. Su Tang is selling rumours at two for a copper. Ye Wan'er is betting on everything, and Hua Qian sits with her back to the wall, the Blood-Lotus ledger in her lap, slowly learning that nobody here is for sale. Every woman in the room was written as somebody's prize. Not one was written a scene in which she sits with other women and chooses anything. The Script counts strength in swords; yours is this room, and the small quarrels, hopes and gossip that run through it like a pulse. Light the lanterns and host them.",
-        },
-        {
-          flag: "hua_qian_turned",
-          narrator:
-            "The Crimson-Jade Inner Pavilion opens its silk screens over the misted cliffs, and by evening it is the loudest room on the mountain. Bai Ruoxi has challenged Ming Yue's pipa to a duel no one understands. Su Tang is selling rumours at two for a copper, the best of them about your funeral. Ye Wan'er is betting on everything. Every woman here was written as somebody's prize: a hero's first love, a hero's reward, a hero's grief. Not one of them was written a scene in which she sits with other women and chooses anything. The Script counts strength in swords; yours is this room, and the small quarrels, hopes and gossip that run through it like a pulse. Light the lanterns and host them.",
-        },
-      ],
-      objectiveLabel: "Host a gathering",
-      objectiveType: "did",
-      targetId: "gathering",
-      target: 1,
-      quick: true,
-      opens: ["gatherings", "pulse"],
-      rewardInsight: 1,
-      rewardStones: 370,
-      rewardHerbs: { lotus: 2, orchid: 1 },
     },
     {
       id: "ch3_b5",

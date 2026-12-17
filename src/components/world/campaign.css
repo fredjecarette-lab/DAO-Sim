@@ -160,6 +160,20 @@
 .campaign-scene .story-prose::first-letter {
   color: var(--book-ink);
 }
+/* A window's words fade out under the top edge as they scroll, never run under the bar or her corners. */
+.cs-fade-top {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22px);
+  mask-image: linear-gradient(to bottom, transparent, #000 22px);
+}
+/* A window's buttons stand inside her corner flourishes (44 px drawings set 6 px in). */
+.cs-foot {
+  padding: 8px 44px 18px;
+}
+/* A short card of her court: its words clear her small corners (ThemeFrame small: 28 px, 4 px in). */
+.court-of-her .court-card {
+  padding-left: 32px !important;
+  padding-right: 32px !important;
+}
 /* A choice: a slip in her ink, numbered with a little seal. */
 .cs-choice {
   border: 1px solid color-mix(in srgb, var(--book-ink) 32%, transparent);

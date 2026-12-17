@@ -69,6 +69,8 @@ type Quarter = "market" | "outpost" | "people";
 export type HallQuarters = Record<Quarter, { name: string; note: string; body: React.ReactNode }>;
 const QUARTER_GLYPH: Record<Quarter, string> = { market: "市", outpost: "營", people: "民" };
 const ARRIVE_MS = 2400;
+/** The room's name, back, close and her favour stand in the top this many px; the rooms scroll below them. */
+const HEAD_PX = 92;
 type Moment = { kind: "topic"; id: string } | { kind: "stroll"; id: string; find: { key: ResourceKey; qty: number } | null } | { kind: "regalia"; slot: RegaliaSlot } | { kind: "night"; id: string } | { kind: "court"; start: "greet" | "petition" };
 /** Realms whose hall has already stamped her medallion in this session: after the first time it stands still. */
 const SEALED = new Set<string>();
@@ -228,11 +230,12 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
       <div
         ref={scroller}
         key={room + (placeId ?? "")}
-        className="cs-window smooth-scroll absolute inset-0 overflow-y-auto overscroll-contain"
-        style={{ paddingBottom: "calc(var(--safe-bottom) + 12px)" }}
+        // It starts under the room's name and her favour, so nothing scrolls beneath them (it fades out at its top).
+        className="cs-window cs-fade-top smooth-scroll absolute inset-x-0 bottom-0 overflow-y-auto overscroll-contain"
+        style={{ top: `calc(env(safe-area-inset-top) + ${HEAD_PX}px)`, paddingBottom: "calc(var(--safe-bottom) + 12px)" }}
       >
         {/* The painting shows above the windows; they scroll up over it. */}
-        <div aria-hidden style={{ height: room === "throne" ? "34vh" : room === "hall" ? "38vh" : "40vh" }} />
+        <div aria-hidden style={{ height: `calc(${room === "throne" ? 34 : room === "hall" ? 38 : 40}vh - ${HEAD_PX}px)` }} />
 
         {room === "hall" && (
           <HallRoom game={game} hall={hall} look={look} card={card} stage={stage} now={now} realmId={realmId} herPortrait={her.portraitUrl} herName={her.name} onGo={go} quarters={quarters} />

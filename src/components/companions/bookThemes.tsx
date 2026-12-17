@@ -275,11 +275,13 @@ const SVG_INK = "fill='none' stroke='currentColor' stroke-width='0.9' stroke-lin
 
 /** The page's frame: a ruled border and the theme's flourish in each corner (mirrored, so it always faces inward).
  *  Passed to FullScreenPage as its `frame`: the text scrolls inside it (index.css .page-framed-body). */
-export const ThemeFrame: React.FC<{ theme: PageTheme }> = ({ theme }) => (
-  <div aria-hidden className="pointer-events-none absolute inset-1.5 text-[color:var(--book-ink)]">
+/** Her frame and corner flourishes. `small` for a short card (a court card, a note): 28 px corners, so its words, set
+ * 32 px in (`.court-card`), clear them. */
+export const ThemeFrame: React.FC<{ theme: PageTheme; small?: boolean }> = ({ theme, small }) => (
+  <div aria-hidden className={`pointer-events-none absolute text-[color:var(--book-ink)] ${small ? "inset-1" : "inset-1.5"}`}>
     <div className="book-frame absolute inset-0" />
     {["left-0 top-0", "right-0 top-0 -scale-x-100", "bottom-0 left-0 -scale-y-100", "bottom-0 right-0 -scale-100"].map((pos) => (
-      <svg key={pos} viewBox="0 0 80 80" className={`bk-corner absolute h-11 w-11 opacity-75 ${pos}`} dangerouslySetInnerHTML={{ __html: `<g ${SVG_INK}>${theme.corner}</g>` }} />
+      <svg key={pos} viewBox="0 0 80 80" className={`bk-corner absolute opacity-75 ${small ? "h-7 w-7" : "h-11 w-11"} ${pos}`} dangerouslySetInnerHTML={{ __html: `<g ${SVG_INK}>${theme.corner}</g>` }} />
     ))}
   </div>
 );

@@ -14,11 +14,13 @@ export interface Prefs {
   geminiModel: string;
   /** Sound off (Menu, Settings): kept on this device, so it stays off after the app restarts. */
   muted?: boolean;
+  /** Names in the story, the books and talks can be tapped for their lore (game/glossary.ts). On unless turned off. */
+  loreLinks?: boolean;
   /** The last story scene whose “ready” slip was shown, so it is said once, not again at every launch. */
   storyFlashFor?: string;
 }
 
-const DEFAULTS: Prefs = { showChoiceEffects: false, geminiKey: "", geminiModel: "", muted: false, storyFlashFor: "" };
+const DEFAULTS: Prefs = { showChoiceEffects: false, geminiKey: "", geminiModel: "", muted: false, storyFlashFor: "", loreLinks: true };
 const KEY = "dao:prefs";
 const EVENT = "dao:prefs-changed";
 

@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { LoreScope, companionLoreId } from "../ui/LoreText";
 import type { Companion, GameState } from "../../types/game";
 import { buildCompanionBook, type BookBlock, type BookChapter, type BookInterlude, type BookPlate } from "../../game/companionBook";
 import type { BookDesign } from "../../data/companionBooks";
@@ -64,6 +65,7 @@ export const CompanionBookPage: React.FC<{ open: boolean; onClose: () => void; g
   const painted = theme ? pageArt(c.id) : { className: "", style: {} };
   const rule = (className?: string) => (theme ? <ThemeDivider theme={theme} className={className} /> : <MotifRule motif={motif} className={className} />);
   return (
+    <LoreScope skip={[companionLoreId(c.id)]}>
     <FullScreenPage
       open={open}
       onClose={onClose}
@@ -143,6 +145,7 @@ export const CompanionBookPage: React.FC<{ open: boolean; onClose: () => void; g
         </div>
       )}
     </FullScreenPage>
+    </LoreScope>
   );
 };
 

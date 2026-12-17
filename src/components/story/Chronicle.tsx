@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from "react";
+import { LoreScope } from "../ui/LoreText";
 import type { GameState } from "../../types/game";
 import { MAIN_STORY_CHAPTERS } from "../../data/storyQuests";
 import { personalize } from "../../game/playerName";
@@ -93,6 +94,7 @@ export const Chronicle: React.FC<{
   }, [open]);
 
   return (
+    <LoreScope>
     <FullScreenPage
       open={open}
       onClose={onClose}
@@ -227,5 +229,6 @@ export const Chronicle: React.FC<{
         )}
       </div>
     </FullScreenPage>
+    </LoreScope>
   );
 };

@@ -1,4 +1,5 @@
 import React from "react";
+import { LoreLinked } from "./LoreText";
 
 /** An action of the player's own: `*You admit you cannot whistle.*`, `*Your hand finds hers.*` */
 const PLAYER_ACTION = /^\*\s*(You|Your)\b/;
@@ -15,18 +16,18 @@ export function sceneText(text: string, actionClassName = "text-ink-3"): React.R
     if (!isAction) {
       // Text right after the player's own line starts on the next line: drop its leading space.
       const afterPlayer = i > 0 && PLAYER_ACTION.test(parts[i - 1]);
-      return <React.Fragment key={i}>{afterPlayer ? seg.replace(/^\s+/, "") : seg}</React.Fragment>;
+      return <LoreLinked key={i} text={afterPlayer ? seg.replace(/^\s+/, "") : seg} />;
     }
     if (PLAYER_ACTION.test(seg)) {
       return (
         <span key={i} className="my-1 block border-l-2 border-jade/60 pl-2 italic text-jade">
-          {seg.slice(1, -1).trim()}
+          <LoreLinked text={seg.slice(1, -1).trim()} />
         </span>
       );
     }
     return (
       <em key={i} className={actionClassName}>
-        {seg.slice(1, -1)}
+        <LoreLinked text={seg.slice(1, -1)} />
       </em>
     );
   });

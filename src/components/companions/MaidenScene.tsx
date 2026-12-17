@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { LoreScope } from "../ui/LoreText";
 import { createPortal } from "react-dom";
 import "../world/campaign.css";
 import type { PivotalSceneData } from "../../data/companionIllustrations";
@@ -60,6 +61,7 @@ export const MaidenWindow: React.FC<{
   }, [enlarged]);
 
   return createPortal(
+    <LoreScope>
     <div role="dialog" aria-modal="true" aria-label={title} className="campaign-scene book-ink fixed inset-0 z-[60] overflow-clip bg-[#0d0b09]" style={look.style}>
       {art && (
         <img
@@ -134,7 +136,8 @@ export const MaidenWindow: React.FC<{
         )}
       </div>
       <Lightbox plates={enlarged && art ? [{ title, subtitle: eyebrow ?? "", imageUrl: art }] : null} index={0} onIndex={() => {}} onClose={() => setEnlarged(false)} />
-    </div>,
+    </div>
+    </LoreScope>,
     document.body
   );
 };

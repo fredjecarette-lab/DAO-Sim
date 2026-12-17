@@ -12,6 +12,10 @@ import { RealmHall } from "../components/world/RealmHall";
 import { artFor } from "../data/artRegistry";
 import { Button } from "../components/ui";
 import type { GameState } from "../types/game";
+import { GlossaryContext } from "../components/ui/LoreText";
+import { LoreSheet } from "../components/shell/LoreSheet";
+import { ItemInfoSheet } from "../components/character/ItemInfoSheet";
+import { buildGlossary } from "../game/glossary";
 
 const params = new URLSearchParams(location.search);
 const v = params.get("v") ?? "maiden";
@@ -25,9 +29,22 @@ const LONG = Array.from({ length: 5 }, (_, i) =>
   `Paragraph ${i + 1}. The mist over the valley parts as she steps onto the terrace, robes trailing over wet stone. *She does not look at you at first.* “You came back,” she says at last, and the words hold a hundred years of waiting folded small. The cranes rise from the lake below, and somewhere a bell answers.`
 ).join("\n\n");
 
+const glossary = buildGlossary(game);
+// v=lore: a passage naming one entry of each kind the glossary knows.
+const LORE = (() => {
+  const byKind = new Map<string, string[]>();
+  for (const e of glossary.entries.values()) byKind.set(e.kind, [...(byKind.get(e.kind) ?? []), e.name]);
+  const pick = (k: string, i = 0) => byKind.get(k)?.[i] ?? k;
+  return [
+    `You ride out from ${pick("city")} at dawn with ${pick("companion")} at your side, the road bending toward ${pick("region")}. *Somewhere beyond ${pick("realm")}, ${pick("foe")} is watching.*`,
+    `“${pick("faction")} will not forgive this,” she says, and presses a ${pick("item")} into your palm. You think of ${pick("person")} and of ${pick("lore")}, and say nothing.`,
+    `Kinds: ${[...byKind.entries()].map(([k, v]) => `${k} ${v.length}`).join(", ")}.`,
+  ].join("\n\n");
+})();
+
 const Lab: React.FC = () => {
   const look = maidenLook(target.linkedCompanionId)!;
-  if (v === "maiden")
+  if (v === "maiden" || v === "lore")
     return (
       <MaidenWindow
         look={look}
@@ -41,7 +58,7 @@ const Lab: React.FC = () => {
         onClose={() => {}}
         footer={<Button variant="primary" block>Continue</Button>}
       >
-        <MaidenProse text={LONG} />
+        <MaidenProse text={v === "lore" ? LORE : LONG} />
       </MaidenWindow>
     );
   if (v === "campaign")
@@ -59,4 +76,10 @@ const Lab: React.FC = () => {
     );
   return <RealmHall game={game} realmId={realmId} now={Date.now()} actions={noop} onTalk={() => {}} onClose={() => {}} />;
 };
-createRoot(document.getElementById("root")!).render(<Lab />);
+createRoot(document.getElementById("root")!).render(
+  <GlossaryContext.Provider value={glossary}>
+    <Lab />
+    <ItemInfoSheet game={game} />
+    <LoreSheet />
+  </GlossaryContext.Provider>,
+);

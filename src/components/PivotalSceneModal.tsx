@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { LoreScope } from "./ui/LoreText";
 import { sceneText } from "./ui/SceneText";
 import { Moon, Sparkles, Heart, Crown, Eye, EyeOff, Maximize2 } from "lucide-react";
 import { Button, InkIcon, ItemIcon } from "./ui";
@@ -75,6 +76,7 @@ const PivotalSceneBody: React.FC<{
       : Sparkles;
 
   return (
+    <LoreScope>
     <ParchmentDialog
       open={open}
       onClose={onClose}
@@ -307,5 +309,6 @@ const PivotalSceneBody: React.FC<{
         onClose={() => setEnlarged(false)}
       />
     </ParchmentDialog>
+    </LoreScope>
   );
 };

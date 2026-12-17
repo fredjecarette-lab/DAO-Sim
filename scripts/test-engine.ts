@@ -1160,6 +1160,10 @@ test("every consequence belongs to a real story choice and real companions", () 
     assert.ok(storyFlags.includes(c.flag), `consequence for unknown flag ${c.flag}`);
     for (const r of c.reactions) assert.ok(companionIds.has(r.companionId), `${c.flag}: unknown companion ${r.companionId}`);
   }
+  // Every story choice (the endings aside) weighs on the world and the court: none is left without a consequence.
+  const withConsequence = new Set(CHOICE_CONSEQUENCES.map((c) => c.flag));
+  for (const f of storyFlags.filter((f) => !ENDING_FLAGS.includes(f as never)))
+    assert.ok(withConsequence.has(f), `story choice ${f} has no consequence (CHOICE_CONSEQUENCES)`);
 });
 
 test("mend scenes and endings point at real companions and fill every tier", () => {

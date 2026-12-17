@@ -1,7 +1,8 @@
 // Story-choice consequences: Fate Ledger effects and companion reactions (see types/consequence.ts).
 //
-// One entry per choice flag in mainStory.ts (66, including the three endings). Effects are small
-// and permanent, with trade-offs; reactions only fire for companions already in your court.
+// One entry per choice flag in the story chapters (src/data/story/chapters: 76, including the three endings;
+// a test checks none is missing). Effects are small and permanent, with trade-offs; reactions only fire for
+// companions already in your court.
 // Strain is always recoverable (see mends.ts), so no choice costs a companion for good.
 import type { ChoiceConsequence } from "../../types/consequence";
 
@@ -94,6 +95,51 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
   // ===========================================================================
   // CHAPTER II · The Exiled Genius
   // ===========================================================================
+  // ch2_hunt · The Mount Heaven Ordered
+  {
+    flag: "ch2_fox_freed",
+    title: "The Goad Drawn",
+    ledger:
+      "You drew Heaven's goad from the mist fox's neck and sent her home to her cubs, and eleven roofs in the woodcutters' village ate supper in peace. Lin Feng found an empty glade where his mount and his tragedy should have been, and the Bamboo Hollows have been gentler with your hunters ever since.",
+    effects: { heartWard: 0.04, huntSpoils: -0.02 },
+    effectText: "+4% Heart Demon ward, −2% hunting spoils",
+    reactions: [
+      { companionId: "linyue", affection: 5, line: "“You let her lick the wound herself, and go home to her little ones...” *She smiles at the mist.* “That's the right way, Senior Brother. A wound heals better when it's let.”" },
+      { companionId: "luchen", affection: 5, line: "“You didn't even keep her! Big Brother {surname}, Master always said a true swordsman never keeps a thing that came to him on a leash!”" },
+      { companionId: "sutang", affection: 3, line: "“Eleven roofs, and supper under every one. Between you and me, nobody in that village will ever know whom to thank. ...I'll know.”" },
+      { companionId: "waner", affection: -2, line: "“A needle of pure Heaven's gold, and you sent it off with a fox to her babies? My saint, you keep wasting the best props~”" },
+    ],
+  },
+  {
+    flag: "ch2_fox_claimed",
+    title: "The Hero's Mount",
+    ledger:
+      "You snapped Heaven's goad, kept the two families' worth of luck it was spun from, and the fox meant for Lin Feng followed you home. She sleeps on Cloudpeak's stair, hunts at your side, and growls at anything in Lin clan colours.",
+    effects: { huntAttack: 0.04, heartWard: -0.02 },
+    effectText: "+4% hunting attack, −2% Heart Demon ward",
+    reactions: [
+      { companionId: "waner", affection: 5, line: "“Heaven's gold in your pocket and the hero's own mount asleep on your stair~ My saint, you've started stealing the scenery.”" },
+      { companionId: "hanfeng", affection: 3, line: "“Beast that size, growling at Lin colours on our own stair? Best gate guard this mountain's had in years, kid. Heh. Feed her before me.”" },
+      { companionId: "luchen", affection: 3, line: "“She's ours? She's really ours? Big Brother {surname}, can I name her? ...She bit me. I'll name her tomorrow.”" },
+      { companionId: "linyue", affection: -3, line: "*She looks down at her sleeve.* “She growls at me, Senior Brother. These are the only clothes I brought from home... I'm sorry. I'll find something else to wear.”" },
+    ],
+  },
+  {
+    flag: "ch2_fox_staged",
+    title: "The Taming That Wasn't",
+    ledger:
+      "The whole village came out with snacks to watch Lin Feng tame a beast, and the fox yawned, walked past his raised blade and lay down at your feet. Azure Mist laughed until it cried, the golden boy's legend began with a joke, and the woodcutters have kept your table supplied ever since.",
+    effects: { huntSpoils: 0.03, heartWard: -0.01 },
+    effectText: "+3% hunting spoils, −1% Heart Demon ward",
+    reactions: [
+      { companionId: "waner", affection: 6, line: "“They brought SNACKS. My saint, you've invented an entire form of theatre, and I want a seat at every performance~”" },
+      { companionId: "sutang", affection: 4, line: "“The pose, the ringing voice, and then the yawn! Between you and me, I'll be telling this one at weddings till I'm ninety.”" },
+      { companionId: "hanfeng", affection: 3, line: "“Saw the boy's face when she walked past him. Twenty years in the guard, kid, never saw a cleaner rout. Heh.”" },
+      { companionId: "luchen", affection: -1, line: "“Big Brother {surname}, Master always said never laugh at a man with his sword raised. ...I laughed. I'm sorry. I'm going to go and polish something.”" },
+      { companionId: "linyue", affection: -3, line: "“They laughed at him until they cried... He's proud, Senior Brother. Pride bruises deeper than skin, and I'm the one who'll have to set it.”" },
+    ],
+  },
+
   // ch2_b4 · The Tournament Written for You
   {
     flag: "spared_lin_feng",
@@ -517,6 +563,20 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
       { companionId: "lengshuang", affection: 2, line: "“A cracked sword meant for Our 'destined' consort. We cannot decide whether to thank you. We are leaning toward it.”" },
     ],
   },
+  {
+    flag: "ch6_sword_to_ying_xue",
+    title: "The Doorkeeper's Sword",
+    ledger:
+      "You took the Frost Emperor's sword from his shade and laid it in the hands of the ranger who had kept his door alone for three winters. Ying Xue ranges ahead of your hunters with a blade that could freeze a province, and it was never yours to swing.",
+    effects: { huntAttack: 0.03, huntDefense: 0.03, powerMult: -0.01 },
+    effectText: "+3% hunting attack, +3% hunting defence, −1% combat power",
+    reactions: [
+      { companionId: "yingxue", affection: 7, line: "*She holds the hilt like it might bolt.* “Three winters on that door. Nobody ever asked who was cold.” *A sniff.* “...Wind's saying my name, Big Cat. Weird.”" },
+      { companionId: "lengshuang", affection: 4, line: "“Our ranger now carries a blade that could freeze Our throne. We find We trust her with it more than any man the prophecy sent.” *A pause.* “I find it.”" },
+      { companionId: "qinshuang", affection: 3, line: "“You gave it to HER?! Ha! My idiot cousin gets an empty block of ice and a ranger who can actually use the thing!”" },
+      { companionId: "xiewuyou", affection: -2, line: "“A province-freezing blade, my lord, placed in a hand that is not yours to move. Generous. Unwise. ...Very generous.”" },
+    ],
+  },
 
   // ch6_b5 · The Destined Duel on the Frozen Lake
   {
@@ -609,6 +669,21 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
       { companionId: "fengling", affection: 2, line: "“A man who loses on purpose is the most dangerous kind in a war camp. Ha! Keep him away from my banners.”" },
       { companionId: "xiewuyou", affection: 3, line: "“Sacrifice the first stone, take the whole corner. Elegant, my lord.”" },
       { companionId: "ruoxi", affection: -2, line: "“You threw a fight. I cannot respect that. ...I am trying.”" },
+    ],
+  },
+  {
+    flag: "ch7_dugu_xue_page_read",
+    title: "The Page She Was Written On",
+    ledger:
+      "You never drew; you showed Dugu Xue the page where a hundred cousins were written in as kindling and her name sat in the margin as Duan Lie's prize. She pointed her sword at the sky, and somewhere above the clouds the Script noticed it was being aimed at.",
+    effects: { huntAttack: 0.03, breakBonus: 2, heartWard: -0.02 },
+    effectText: "+3% hunting attack, +2% breakthrough chance, −2% Heart Demon ward",
+    reactions: [
+      { companionId: "duguxue", affection: 7, line: "“A hundred cousins. Kindling.” *She does not look away from the sky.* “...Not you. That one.”" },
+      { companionId: "tieshan", affection: 4, line: "“Showed her the page. Didn't make her choose. Good.” *He stirs the pot.* “Stew's on.”" },
+      { companionId: "fengling", affection: 3, line: "“She's pointing her sword at the SKY? Ha! Now that's a war I'd raise banners for!”" },
+      { companionId: "xiewuyou", affection: 4, line: "“You did not take the stone, my lord. You showed it the board, and it chose its own side.”" },
+      { companionId: "linyue", affection: -2, line: "“You showed her a hundred cousins dying on paper, and she didn't cry... Someone should be with her when she does, Senior Brother.”" },
     ],
   },
 
@@ -708,6 +783,21 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
       { companionId: "yanluo", affection: 2, line: "“Witnesses who cannot be bribed. Every court should be so fortunate.”" },
     ],
   },
+  {
+    flag: "ch8_lantern_names_restored",
+    title: "A Thousand Names Restored",
+    ledger:
+      "You sat with Shu Yao through the night and read every erased light its own name, and Cloudpeak's scribes wrote each one back into the annals beside the page the Script tore out. By dawn a thousand people existed again, the first of them in your own hand, and the long night of reading left you a little slower to strike.",
+    effects: { heartWard: 0.04, skillXp: 0.03, powerMult: -0.02 },
+    effectText: "+4% Heart Demon ward, +3% skill XP, −2% combat power",
+    reactions: [
+      { companionId: "shuyao", affection: 8, line: "“This one carried them for four hundred years and never knew half their names.” *The lantern trembles in her hands.* “You knew every one. If it please you, let her hold the ink.”" },
+      { companionId: "luchen", affection: 6, line: "“His name went in first, in your hand. Big Brother {surname}, I copied it out too. I wanted mine to sit beside yours.”" },
+      { companionId: "sutang", affection: 4, line: "“A thousand names by dawn! Between you and me, I read every one over your scribes' shoulders. Somebody ought to say them more than once.”" },
+      { companionId: "yanluo", affection: 3, line: "“A wrongful erasure, struck from the record and the names restored. The proper remedy. My compliments to the clerk.”" },
+      { companionId: "yemo", affection: -2, line: "“A thousand names in the annals that Our court found it convenient to forget. We will be answering their grandchildren's petitions for a century.”" },
+    ],
+  },
 
   // ch8_b5 · The Coup at the Eclipse
   {
@@ -805,6 +895,21 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
       { companionId: "lingxiao", affection: 1, line: "“Unorthodox tactics. Effective. I will not include them in the manual.”" },
     ],
   },
+  {
+    flag: "ch9_wuya_bride",
+    title: "The Bride Answered",
+    ledger:
+      "You bowed to Shen Yi and stepped back, and the bride the Script wrote to adore its final hero beat him in eleven strokes before all the heavens. His halo guttered out on the floor of the Jade Hall, and when she offered him her hand, he took it.",
+    effects: { breakBonus: 2, huntAttack: 0.03, powerMult: -0.01 },
+    effectText: "+2% breakthrough chance, +3% hunting attack, −1% combat power",
+    reactions: [
+      { companionId: "shenyi", affection: 8, line: "“This one was written to adore him. She answered him instead, in eleven strokes.” *She sheathes her sword with great care.* “No one has ever stepped aside for her before.”" },
+      { companionId: "lingxiao", affection: 4, line: "“Report: Saint-Son defeated by his own intended, eleven strokes, no wasted motion. That goes in the manual.”" },
+      { companionId: "huaqing", affection: 4, line: "“The bride declined the Patriarch's heir with a sword. I have waited three thousand years to see a woman refuse that family properly.”" },
+      { companionId: "moqing", affection: 3, line: "“His star guttered the moment she drew, young master. No destiny survives the woman written to love it saying no.”" },
+      { companionId: "xiewuyou", affection: -2, line: "“The decisive stone, my lord, and you handed it to another player. It won. I still dislike not seeing your hand on it.”" },
+    ],
+  },
 
   // ch9_b6 · The First Disciple
   {
@@ -850,6 +955,21 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
       { companionId: "qingcheng", affection: 5, line: "“The Tribunal, held in trust and unaware of its trustee. My lord, that is the most beautiful contract I've ever read.”" },
       { companionId: "xiewuyou", affection: 6, line: "“You did not take the throne, my lord. You took the hand that moves it. The Annals of Ash have no word for this; I shall invent one.”" },
       { companionId: "shenyi", affection: -2, line: "“He still sits where he sat when he sent us to die. This one will bow to him, because you ask it. She will not like it.”" },
+    ],
+  },
+  {
+    flag: "ch9_cang_confessed",
+    title: "The Verdict Read Aloud",
+    ledger:
+      "You put the verdict scroll back in your first disciple's hands, and for three days Cang read the Script's crimes and his own to two hundred judges. The Tribunal dissolved itself on the fourth, his bargain let go, and he walked down the stair a mortal to rebuild what his heroes burned; of his stolen years, you kept none.",
+    effects: { heartWard: 0.04, gatherSpeed: 0.03, qiMult: -0.02 },
+    effectText: "+4% Heart Demon ward, +3% gathering speed, −2% idle Qi",
+    reactions: [
+      { companionId: "qingcheng", affection: 6, line: "“Every bargain, in his own voice, before his own judges. My lord, I spent ten years building that ledger, and he read it better than I ever could.”" },
+      { companionId: "lingxiao", affection: 5, line: "“Report: the Tribunal dissolved by its own vote. The marshal has no enemy army left.” *He almost smiles.* “Requesting new orders, Sovereign. Gladly.”" },
+      { companionId: "shenyi", affection: 4, line: "“He read until his voice broke, and kept reading. This one did not think he had it in him. She would like to help him rebuild one village, if you permit.”" },
+      { companionId: "huaqing", affection: -5, strain: true, line: "*Crisp.* “Three days of reading, and he walks down the stair to lay bricks. I sat beside that man for three thousand years. Don't come to the Cloud Throne until I've decided what that was worth.”" },
+      { companionId: "xiewuyou", affection: -2, line: "“The whole Tribunal, swept off the board, my lord, when you could have held it. A board swept clean is a board nobody plays on.”" },
     ],
   },
 
@@ -899,6 +1019,21 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
       { companionId: "moqing", affection: 2, line: "“She'll lie to the stars and the stars will believe her. I taught her that by accident, young master.”" },
       { companionId: "xiewuyou", affection: 5, line: "“A double agent in Heaven's own heart. My lord, the board has never been this beautiful.”" },
       { companionId: "huaqing", affection: 2, line: "“Heaven's favourite, lying to Heaven for you. Even I would not have dared to ask her.”" },
+    ],
+  },
+  {
+    flag: "ch10_xing_lan_ended",
+    title: "The Saintess Written Out",
+    ledger:
+      "Before the whole Starfall Court the villain of Cloudpeak struck down Heaven's beloved Saintess, and the Script wrote her last page and closed her book. Xing Lan climbed out of her own tomb that night, one day older and entirely unwatched, and the world added one more murder to your name.",
+    effects: { skillXp: 0.03, breakBonus: 2, heartWard: -0.02 },
+    effectText: "+3% skill XP, +2% breakthrough chance, −2% Heart Demon ward",
+    reactions: [
+      { companionId: "xinglan", affection: 7, line: "“I attended my own funeral. The eulogy was dreadful; I'd have cut the second half.” *She is one day older and cannot stop smiling about it.* “Thank you for killing me so considerately.”" },
+      { companionId: "qingmo", affection: 4, line: "“Strictly speaking, I recorded her death in ordinary ink. It will fade within the year. She, I am told, will not.”" },
+      { companionId: "waner", affection: 5, line: "“You murdered Heaven's darling before her whole court, and she came to the funeral in a veil~ My saint, that is the best second act I've ever seen.”" },
+      { companionId: "huaqing", affection: 2, line: "“A staged death. I've arranged several. Never one the corpse enjoyed quite so much.”" },
+      { companionId: "moqing", affection: -5, strain: true, line: "“I heard the stars dim, young master, and I believed them. For one whole night I mourned her. Forgive an old man if he needs some days before he stops hearing it.”" },
     ],
   },
 
@@ -997,6 +1132,21 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
       { companionId: "shenyi", affection: -3, line: "“He kneels with the others, wearing Jiang Wuya's face. This one cannot look at your banner today.”" },
       { companionId: "qinshuang", affection: -2, line: "“My cousin's echo is carrying your FLAG?! That doesn't count as a win for anyone!”" },
       { companionId: "meiying", affection: 3, line: "“Eight perfect masks marching in step. Darling liar, I've never been so professionally jealous.”" },
+    ],
+  },
+  {
+    flag: "ch11_echoes_bestowed",
+    title: "The Prizes Crowned",
+    ledger:
+      "You gave each of the Echoes' eight destinies to the woman the Script once wrote as its prize, and for one breath it tried to rewrite them all as heroines and could not catch a single one. The luck of eight heroes walks in your court now, and none of it is in your hands.",
+    effects: { powerMult: 0.03, huntDefense: 0.03, qiMult: -0.02 },
+    effectText: "+3% combat power, +3% hunting defence, −2% idle Qi",
+    reactions: [
+      { companionId: "qingxue", affection: 6, line: "“One: it hums. Two: it was meant to win me. Three… it is mine now, Sect Master {surname}, and I intend to win something with it myself.”" },
+      { companionId: "chilian", affection: 6, line: "*She tucks it into her sleeve, steam rising off her cheeks.* “Chu Tianming's luck, like a stolen sweet. Don't tell Grandmother, boy. She'll want half.”" },
+      { companionId: "lengshuang", affection: 5, line: "“The fortune that was to make Us his bride now sits in Our own hand. We weighed it. We are keeping it.” *A pause.* “I am keeping it.”" },
+      { companionId: "shenyi", affection: 5, line: "“Jiang Wuya's star, in this one's hand. She was written as its reward. She will carry it as a sword instead.”" },
+      { companionId: "waner", affection: -3, line: "“Eight fortunes, and every one to the leading ladies? Nothing for the villainess, my saint~ I'm keeping score.”" },
     ],
   },
 

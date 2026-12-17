@@ -301,3 +301,10 @@
 :root[data-ui="sleek"][data-theme="dark"] .book-paper:not(.book-themed) {
   background: linear-gradient(#1d1e23, #16171b) !important;
 }
+
+/* A craft row's facts stay on one line under its name; a long last one fades at the edge instead of wrapping
+   under the button (SectParts SleekCraftRow). */
+.sleek-facts {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 14px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 14px), transparent);
+}

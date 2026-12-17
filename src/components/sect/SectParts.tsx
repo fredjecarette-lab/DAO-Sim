@@ -466,7 +466,7 @@ export const SleekNeeds: React.FC<{ needs: NeedSpec[]; times: number }> = ({ nee
           aria-label={`${n.label}: needs ${need}, you have ${n.have}${findable ? ", tap to see where to find it" : ""}`}
           {...(tap ? { role: "button", tabIndex: 0, onClick: find, onKeyDown: (e: React.KeyboardEvent) => (e.key === "Enter" || e.key === " ") && find(e) } : {})}
           className={cx(
-            "inline-flex h-6 items-center gap-1 rounded-md pl-0.5 pr-1.5 text-[12px] font-semibold tabular-nums",
+            "inline-flex h-6 items-center gap-1 rounded-md pl-0.5 pr-1 text-[12px] font-semibold tabular-nums",
             short ? "bg-vermilion/10 text-vermilion" : "text-ink",
             tap && "pressable cursor-pointer"
           )}
@@ -524,53 +524,80 @@ export const SleekCraftRow: React.FC<{
     ) : (
       <span className="ui-tag inline-flex h-6 items-center rounded-md bg-jade/12 px-1.5 text-[11px] font-semibold tabular-nums text-jade">×{formatNum(can)} ready</span>
     );
+  // Grid rows: the name, the facts (if any), the description (if any), then the needs.
+  const descRow = tags ? 3 : 2;
+  const needsRow = descRow + (desc && !onOpen ? 1 : 0);
   return (
+    // One grid for every row (owner, Dec 2026: “I love clearly aligned buttons and text”), three columns like a
+    // table: the icon; the name, its facts and what it needs, all on one left edge; the button and the count on one
+    // right edge. A long name takes two lines rather than an ellipsis; the facts stay on one line (a long last one
+    // fades); needs that run long wrap inside their own column, never under the button.
     <li className="py-2.5 first:pt-1 last:pb-0">
-      <div className={cx("flex items-center gap-3", dim && "opacity-60")}>
-        {info && (
-          <button
-            type="button"
-            aria-label="About this item"
-            onClick={() => openItemInfo(info.kind, info.key, info.artKey)}
-            className="item-info-tap pressable shrink-0 rounded-lg"
-          >
-            {icon}
-          </button>
-        )}
+      <div className={cx("grid grid-cols-[44px_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1", dim && "opacity-60")}>
+        <div className="col-start-1 self-start" style={{ gridRow: tags ? "1 / span 2" : "1" }}>
+          {info ? (
+            <button
+              type="button"
+              aria-label="About this item"
+              onClick={() => openItemInfo(info.kind, info.key, info.artKey)}
+              className="item-info-tap pressable block rounded-lg"
+            >
+              {icon}
+            </button>
+          ) : (
+            icon
+          )}
+        </div>
         <button
           type="button"
           aria-expanded={!onOpen && desc ? open : undefined}
           onClick={() => (onOpen ? onOpen() : desc && setOpen((o) => !o))}
-          className="flex min-w-0 flex-1 items-center gap-3 text-left"
+          className="col-start-2 min-w-0 text-left"
+          style={{ gridRow: "1" }}
         >
-          {!info && <span className="shrink-0">{icon}</span>}
-          <span className="min-w-0 flex-1">
-            <span className="block truncate text-[14px] font-semibold leading-tight text-ink">{name}</span>
-            {tags && <span className="mt-1 flex flex-wrap items-center gap-1">{tags}</span>}
-          </span>
+          <span className="line-clamp-2 text-[14px] font-semibold leading-tight text-ink">{name}</span>
         </button>
-        {extra}
-        {action ?? (lock ? <Lock className="h-4 w-4 shrink-0 text-ink-3" aria-hidden="true" /> : null)}
-      </div>
-      {desc && !onOpen && (
-        <SmoothCollapse open={open}>
-          <p className="pl-[56px] pt-1.5 text-[12px] leading-snug text-ink-3">{desc}</p>
-        </SmoothCollapse>
-      )}
-      {lock ? (
-        <p className="mt-1 pl-[56px] text-[11.5px] font-medium text-ink-3">Needs {lock}</p>
-      ) : needs ? (
-        <div className="mt-1.5 flex items-center gap-2 pl-[56px]">
-          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-1.5 gap-y-1">
-            {times > 1 && <span className="text-[11px] font-semibold tabular-nums text-ink-3">×{times}</span>}
-            <SleekNeeds needs={needs} times={times} />
-          </div>
-          {ready && <span className="shrink-0">{ready}</span>}
+        <div className="col-start-3 flex items-center justify-end gap-1.5" style={{ gridRow: "1" }}>
+          {extra}
+          {action ?? (lock ? <Lock className="h-4 w-4 shrink-0 text-ink-3" aria-hidden="true" /> : null)}
         </div>
-      ) : (
-        costs && <div className="mt-1 flex flex-wrap gap-x-1 pl-[56px]">{costs}</div>
-      )}
-      {below && <div className="pl-[56px]">{below}</div>}
+        {tags && (
+          <div className="sleek-facts col-span-2 col-start-2 flex min-w-0 flex-nowrap items-center gap-1 overflow-hidden" style={{ gridRow: "2" }}>
+            {tags}
+          </div>
+        )}
+        {desc && !onOpen && (
+          <div className="col-span-2 col-start-2 min-w-0" style={{ gridRow: String(descRow) }}>
+            <SmoothCollapse open={open}>
+              <p className="text-[12px] leading-snug text-ink-3">{desc}</p>
+            </SmoothCollapse>
+          </div>
+        )}
+        {lock ? (
+          <p className="col-span-2 col-start-2 text-[11.5px] font-medium text-ink-3" style={{ gridRow: String(needsRow) }}>
+            Needs {lock}
+          </p>
+        ) : needs ? (
+          <>
+            <div className="col-start-2 mt-0.5 flex min-w-0 flex-wrap items-center gap-x-1 gap-y-1" style={{ gridRow: String(needsRow) }}>
+              {times > 1 && <span className="text-[11px] font-semibold tabular-nums text-ink-3">×{times}</span>}
+              <SleekNeeds needs={needs} times={times} />
+            </div>
+            {ready && (
+              <span className="col-start-3 mt-0.5 justify-self-end self-start" style={{ gridRow: String(needsRow) }}>
+                {ready}
+              </span>
+            )}
+          </>
+        ) : (
+          costs && (
+            <div className="col-span-2 col-start-2 flex flex-wrap gap-x-1" style={{ gridRow: String(needsRow) }}>
+              {costs}
+            </div>
+          )
+        )}
+      </div>
+      {below && <div className="mt-2 pl-[56px]">{below}</div>}
     </li>
   );
 };

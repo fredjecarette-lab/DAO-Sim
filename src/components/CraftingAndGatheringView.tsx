@@ -507,11 +507,19 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
           dim={!available}
           icon={<ItemIcon kind="gear" itemKey={recipe.slot} artKey={recipe.id} size={44} rarity={tierRarity(recipe.tier)} />}
           info={{ kind: "gear", key: recipe.slot, artKey: recipe.id }}
-          name={recipe.name}
+          name={
+            available && beatsWorn(recipe) ? (
+              <>
+                <span className="text-jade" aria-label="Upgrade">▲ </span>
+                {recipe.name}
+              </>
+            ) : (
+              recipe.name
+            )
+          }
           tags={
             <>
               <Tag tone="gold">T{recipe.tier} {SLOT_LABEL[recipe.slot]}</Tag>
-              {available && beatsWorn(recipe) && <Tag tone="jade">▲ Upgrade</Tag>}
               <Tag>+{recipe.baseStats.power} Power</Tag>
               <Tag>+{recipe.xp} XP</Tag>
             </>

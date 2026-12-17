@@ -2,6 +2,7 @@
 // and news, judge a petition beside her, swear a pact, wed her and rule her domain.
 
 import { courtReq } from "../../game/realmOath";
+import "./campaign.css";
 import React, { useState } from "react";
 import { formatNum } from "../../utils/formatNum";
 import { sceneText } from "../ui/SceneText";
@@ -209,8 +210,9 @@ export const DomainCourtPanel: React.FC<{
 
   // Her court wears her colours (her book's paper, ink and flourishes), as her campaign, talks and scenes do.
   const look = maidenLook(her.id);
-  const herPaper = look ? cx("relative", look.paper, capClass(look.theme)) : undefined;
-  const frame = look && <ThemeFrame theme={look.theme} />;
+  // Short cards: her smaller corners, the words set in to clear them (owner, Dec 2026: titles sat on her flourish).
+  const herPaper = look ? cx("court-card relative", look.paper, capClass(look.theme)) : undefined;
+  const frame = look && <ThemeFrame theme={look.theme} small />;
   const divider = look && <ThemeDivider theme={look.theme} small className="-mt-1 mb-2" />;
 
   return (
@@ -424,7 +426,7 @@ export const DomainCourtPanel: React.FC<{
       )}
 
       {/* Her dream (game/dreams.ts): two of a sovereign's chapters need you here, at her court. */}
-      {her.recruited && <DreamPanel game={game} c={her} now={now} onTell={actions.handleTellDream} onAdvance={actions.handleAdvanceDream} atCourt />}
+      {her.recruited && <DreamPanel game={game} c={her} now={now} onTell={actions.handleTellDream} onAdvance={actions.handleAdvanceDream} atCourt className={bare ? herPaper : undefined} frame={bare ? frame : undefined} />}
 
       {/* Chronicle */}
       {p.newsRead.length > 0 && (

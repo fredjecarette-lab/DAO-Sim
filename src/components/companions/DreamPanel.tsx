@@ -76,7 +76,10 @@ export const DreamPanel: React.FC<{
   onAdvance: (id: string) => void;
   /** At her court: say so when a chapter needs you there. */
   atCourt?: boolean;
-}> = ({ game, c, now, onTell, onAdvance }) => {
+  /** At her court: her paper and her frame (DomainCourtPanel's short cards). */
+  className?: string;
+  frame?: React.ReactNode;
+}> = ({ game, c, now, onTell, onAdvance, className, frame }) => {
   const [pages, setPages] = useState<{ list: WeddingPage[]; done: string } | null>(null);
   const sleek = useSleek();
   const d = getDream(c.id);
@@ -88,14 +91,16 @@ export const DreamPanel: React.FC<{
     const lock = dreamLockHint(game, c);
     if (lock || !dreamReady(game, c)) {
       return (
-        <Panel>
+        <Panel className={className}>
+        {frame}
           <ScrollHeader title="Her dream" />
           <p className="text-[12.5px] leading-relaxed text-ink-3">{c.name} will tell you {lock ?? "in time"}.</p>
         </Panel>
       );
     }
     return (
-      <Panel animate>
+      <Panel animate className={className}>
+        {frame}
         <ScrollHeader title="Her dream" />
         <p className="text-[13px] leading-relaxed text-ink-2">{c.name} has something to tell you.</p>
         <Button
@@ -118,7 +123,8 @@ export const DreamPanel: React.FC<{
 
   if (p.done) {
     return (
-      <Panel>
+      <Panel className={className}>
+        {frame}
         <ScrollHeader title={d.title} meta="Come true" />
         <p className="text-[12.5px] leading-relaxed text-ink-2">{personalize(d.goal)}</p>
         <p className="mt-1.5 text-[12px] font-semibold text-gold">
@@ -136,7 +142,8 @@ export const DreamPanel: React.FC<{
   const step = d.steps[i];
   const need = dreamNeed(game, c.id, i, now, BUILDING_NAMES, REALM_NAMES);
   return (
-    <Panel animate>
+    <Panel animate className={className}>
+        {frame}
       <ScrollHeader title={d.title} meta={`${i}/5`} />
       {sleek ? (
         <TapClamp lines={2} className="text-[12.5px] leading-relaxed text-ink-3">{personalize(d.goal)}</TapClamp>

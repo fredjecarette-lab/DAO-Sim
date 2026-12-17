@@ -899,7 +899,8 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                 className="talk-her anim-panel-enter relative block w-full rounded-lg border border-[color:var(--thread)] bg-paper-2/94 px-3.5 py-2.5 text-left shadow-[0_3px_12px_rgba(40,25,10,0.22)]"
               >
                 {look && <ThemeCorner theme={look.theme} className="absolute -left-px -top-px h-7 w-7 opacity-60" />}
-                <span className="flex items-start gap-2">
+                {/* Her flourish hugs the corner; the first line starts beside it, not on it. */}
+                <span className={`flex items-start gap-2 ${look ? "pl-4" : ""}`}>
                   <Seal glyph="景" size={20} className="mt-px" />
                   <span className="min-w-0 flex-1">
                     <span className="talk-her-name block text-[11px] font-bold uppercase leading-snug tracking-[0.08em] text-vermilion">
@@ -1436,7 +1437,7 @@ const Bubble: React.FC<BubbleProps> = ({
         } ${clickable ? "pressable cursor-pointer ring-2 ring-gold/80 hover:shadow-[0_6px_18px_rgba(40,25,10,0.28)]" : ""}`}
       >
         {theme && tone === "companion" && <ThemeCorner theme={theme} className="absolute -left-px -top-px h-7 w-7 opacity-60" />}
-        <div className="mb-0.5 flex items-center justify-between gap-2">
+        <div className={`mb-0.5 flex items-center justify-between gap-2 ${theme && tone === "companion" ? "pl-4" : ""}`}>
           <span
             className={`truncate font-heading text-[12.5px] font-bold ${
               isUser ? "text-jade" : tone === "fade" ? "text-vermilion" : "talk-her-name text-gold"

@@ -139,7 +139,7 @@ export const CampaignScene: React.FC<Props> = ({ game, campaign, target, playerP
                 <p className="cq-rise mt-3 text-left text-[14px] italic leading-[1.7] text-ink-2" style={{ animationDelay: "0.8s" }}>
                   {target.miniStory}
                 </p>
-                <div className="cq-rise mt-4" style={{ animationDelay: "1.1s" }}>
+                <div className="cq-rise mx-6 mt-4" style={{ animationDelay: "1.1s" }}>
                   <Button variant="primary" block className="btn-martial-surge" onClick={() => setOpened(true)}>
                     Raise the banner
                   </Button>
@@ -173,10 +173,13 @@ export const CampaignScene: React.FC<Props> = ({ game, campaign, target, playerP
         {view === "stage" && (
           <>
             {seals}
+            {/* The window scrolls as a whole under the seals (owner, Dec 2026: no small box, no words under her corners). */}
+            <div className="cs-fade-top min-h-0 flex-1 overflow-y-auto overscroll-contain">
+            <div className="flex min-h-full flex-col">
             <div className="min-h-6 flex-1" />
-            <section className={cx(card, "relative mx-3 mb-3 flex min-h-0 flex-col", capClass(theme))} style={{ maxHeight: "78%" }}>
+            <section className={cx(card, "relative mx-3 mb-3", capClass(theme))}>
               {theme && <ThemeFrame theme={theme} />}
-              <div className="relative min-h-0 overflow-y-auto overscroll-contain px-5 pb-3 pt-6">
+              <div className="relative px-5 pb-5 pt-6">
                 {(() => {
                   const s = stage === 0 ? stage1 : stage2;
                   return (
@@ -218,6 +221,8 @@ export const CampaignScene: React.FC<Props> = ({ game, campaign, target, playerP
                 })()}
               </div>
             </section>
+            </div>
+            </div>
           </>
         )}
 
@@ -244,7 +249,7 @@ export const CampaignScene: React.FC<Props> = ({ game, campaign, target, playerP
                   {target.enemyName} makes {finale.them === "them" ? "their" : finale.them === "her" ? "her" : "his"} last stand while {target.rulerName} watches.
                   Defeat {finale.them} to deliver your verdict.
                 </p>
-                <Button variant="primary" block className="btn-martial-surge mt-4" onClick={onLaunchBossDuel}>
+                <Button variant="primary" block className="btn-martial-surge mx-auto mt-4 w-[calc(100%-48px)]" onClick={onLaunchBossDuel}>
                   Confront {target.enemyName}
                 </Button>
                 <Withdraw onAbandon={onAbandonCampaign} />

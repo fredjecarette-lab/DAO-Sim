@@ -103,31 +103,34 @@ export const MaidenWindow: React.FC<{
             <ThemeDivider theme={theme} className="cq-rise mt-4" />
           </button>
         ) : (
-          <>
-            {art && plate === "wide" ? (
-              // The painting whole, in a thin frame of her ink (tap to see it full screen).
-              <button type="button" onClick={() => setEnlarged(true)} aria-label="Enlarge the painting" className="book-painting-frame cs-dark mx-3 mt-16 shrink-0 cursor-zoom-in">
-                <DaoImg src={art} alt={title} className="aspect-video w-full object-cover" style={{ filter: artFilter }} />
-              </button>
-            ) : art ? (
-              <button type="button" onClick={() => setEnlarged(true)} aria-label="Enlarge the painting" className="min-h-[40%] flex-1 cursor-zoom-in" />
-            ) : null}
-            <div className={cx("flex-1", plate === "wide" ? "min-h-[60px]" : "min-h-[56px]")} />
-            <section
-              className={cx("cs-card relative mx-3 mb-3 flex min-h-0 flex-col", look.paper, capClass(theme))}
-              style={{ maxHeight: plate === "wide" && art ? "calc(100% - 56.25vw - 140px)" : "58%", minHeight: plate === "wide" ? "40%" : undefined }}
-            >
-              <ThemeFrame theme={theme} />
-              {seal !== "none" && <Medallion url={portrait} glyph={look.glyph} alt={portraitAlt} size={76} still={seal === "still"} />}
-              <div key={pageKey} className={cx("relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-2", seal === "none" ? "pt-6" : "pt-11")}>
-                {eyebrow && <p className="text-center text-[11px] font-bold uppercase tracking-[0.24em] text-[color:var(--book-ink)]">{eyebrow}</p>}
-                <h2 className="mt-1 text-center font-heading text-[22px] leading-tight text-ink">{title}</h2>
-                <ThemeDivider theme={theme} small className="mt-2" />
-                <div className="mt-3">{children}</div>
-              </div>
-              <div className="relative shrink-0 px-5 pb-4 pt-2">{footer}</div>
-            </section>
-          </>
+          // One column that scrolls as a whole (owner, Dec 2026: long words started low and scrolled in a small box under
+          // her flourishes): the painting rides up out of the way and the words get the whole screen; a short moment
+          // still sits at the foot of the screen.
+          <div key={pageKey} className="cs-fade-top min-h-0 flex-1 overflow-y-auto overscroll-contain">
+            <div className="flex min-h-full flex-col">
+              {art && plate === "wide" ? (
+                // The painting whole, in a thin frame of her ink (tap to see it full screen).
+                <button type="button" onClick={() => setEnlarged(true)} aria-label="Enlarge the painting" className="book-painting-frame cs-dark mx-3 mt-16 shrink-0 cursor-zoom-in">
+                  <DaoImg src={art} alt={title} className="aspect-video w-full object-cover" style={{ filter: artFilter }} />
+                </button>
+              ) : art ? (
+                <button type="button" onClick={() => setEnlarged(true)} aria-label="Enlarge the painting" className="min-h-[38vh] flex-1 cursor-zoom-in" />
+              ) : null}
+              <div className={cx("flex-1", seal === "none" ? "min-h-6" : "min-h-[56px]")} />
+              <section className={cx("cs-card relative mx-3 mb-3 flex flex-col", look.paper, capClass(theme))}>
+                <ThemeFrame theme={theme} />
+                {seal !== "none" && <Medallion url={portrait} glyph={look.glyph} alt={portraitAlt} size={76} still={seal === "still"} />}
+                <div className={cx("relative px-5 pb-2", seal === "none" ? "pt-6" : "pt-11")}>
+                  {eyebrow && <p className="text-center text-[11px] font-bold uppercase tracking-[0.24em] text-[color:var(--book-ink)]">{eyebrow}</p>}
+                  <h2 className="mt-1 text-center font-heading text-[22px] leading-tight text-ink">{title}</h2>
+                  <ThemeDivider theme={theme} small className="mt-2" />
+                  <div className="mt-3">{children}</div>
+                </div>
+                {/* Inside her corners, never over them. */}
+                <div className="cs-foot relative">{footer}</div>
+              </section>
+            </div>
+          </div>
         )}
       </div>
       <Lightbox plates={enlarged && art ? [{ title, subtitle: eyebrow ?? "", imageUrl: art }] : null} index={0} onIndex={() => {}} onClose={() => setEnlarged(false)} />

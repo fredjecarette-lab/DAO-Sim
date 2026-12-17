@@ -2,6 +2,7 @@ import React, { useRef, useState } from "react";
 import type { GameState, JumpTarget } from "../../types/game";
 import { Seal } from "../ui";
 import { getNextSteps } from "./nextStep";
+import { BreakthroughNeedChips } from "../cultivation/BreakthroughNeeds";
 
 interface NextStepSlipProps {
   game: GameState;
@@ -59,6 +60,8 @@ export const NextStepSlip: React.FC<NextStepSlipProps> = ({
   };
   // The breakthrough slip glows and shimmers; claims get a gentle sheen.
   const fx = step.id === "breakthrough" ? "fx-ascend" : step.cta === "Claim" ? "fx-shimmer" : "";
+  // Missing items: one line (seal, title, where to go), then their icon + amount chips under the title, the full width.
+  const needs = step.needs?.length ? step.needs : null;
   return (
     <button
       key={snoozeKey(step)}
@@ -68,7 +71,7 @@ export const NextStepSlip: React.FC<NextStepSlipProps> = ({
       aria-label={`Next step: ${step.title}. ${step.cta}. Swipe sideways to set it aside for now`}
       data-next-step={step.id}
       style={{ touchAction: "pan-y" }}
-      className={`next-step-slip pressable anim-unroll relative isolate mb-3 flex ${fx} min-h-[56px] w-full items-center gap-2.5 rounded-[2px_8px_8px_2px] border-l-4 border-vermilion bg-paper-4 px-3 py-2.5 text-left shadow-[0_1px_3px_rgba(20,20,30,0.15)]`}
+      className={`next-step-slip pressable anim-unroll relative isolate mb-3 flex ${fx} ${needs ? "flex-wrap gap-x-2.5 gap-y-1.5" : "gap-2.5"} min-h-[56px] w-full items-center rounded-[2px_8px_8px_2px] border-l-4 border-vermilion bg-paper-4 px-3 py-2.5 text-left shadow-[0_1px_3px_rgba(20,20,30,0.15)]`}
     >
       {fx && (
         <span aria-hidden="true" className="pointer-events-none absolute inset-0 -z-[1] overflow-hidden rounded-[inherit]">
@@ -77,12 +80,17 @@ export const NextStepSlip: React.FC<NextStepSlipProps> = ({
       )}
       <Seal key={step.id} glyph={step.glyph} tone={step.tone} size={28} stamp />
       <span className="min-w-0 flex-1">
-        <span className="line-clamp-2 text-[13.5px] font-bold leading-snug text-ink">{step.title}</span>
-        <span className="block text-[11.5px] leading-snug text-ink-3">{step.sub}</span>
+        <span className={`${needs ? "block truncate" : "line-clamp-2"} text-[13.5px] font-bold leading-snug text-ink`}>{step.title}</span>
+        {!needs && <span className="block text-[11.5px] leading-snug text-ink-3">{step.sub}</span>}
       </span>
       <span className="shrink-0 whitespace-nowrap pl-1 text-[13px] font-bold text-vermilion">
         {step.cta} ›
       </span>
+      {needs && (
+        <BreakthroughNeedChips items={needs} className="basis-full pl-[38px]">
+          {step.hint && <span className="text-[11.5px] font-semibold leading-tight text-ink-3">{step.hint}</span>}
+        </BreakthroughNeedChips>
+      )}
     </button>
   );
 };

@@ -250,23 +250,30 @@ export const RitesPage: React.FC<{ game: GameState; tab: "offer" | "blessings"; 
         ) : (
           <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
             {rows.map((r) => (
-              <li key={`${r.kind}-${r.key}`} className="flex items-center gap-2.5 py-2 first:pt-0 last:pb-0">
+              // A table row: icon, name and count on one left edge, then three button columns of fixed width, so
+              // "1", the amount wheel and "All" line up down the list (a slot stays where the wheel is not needed).
+              <li
+                key={`${r.kind}-${r.key}`}
+                className="grid grid-cols-[38px_minmax(0,1fr)_40px_40px_48px] items-center gap-x-1.5 py-2 first:pt-0 last:pb-0"
+              >
                 <ItemIcon kind={r.icon} itemKey={r.key} size={38} info />
-                <div className="min-w-0 flex-1">
-                  <div className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">{r.name}</div>
-                  <div className="text-[11px] tabular-nums text-ink-3">
+                <div className="min-w-0 pl-1">
+                  <div className="truncate text-[13px] font-semibold leading-snug text-ink">{r.name}</div>
+                  <div className="truncate text-[11px] tabular-nums text-ink-3">
                     ×{fmtNum(r.have)} · {r.value} each
                   </div>
                 </div>
-                <Button variant="ghost" size="sm" onClick={() => actions.offer(r.kind, r.key, 1)} aria-label={`Offer one ${r.name}`}>
+                <Button variant="ghost" size="sm" className="w-full !px-0" onClick={() => actions.offer(r.kind, r.key, 1)} aria-label={`Offer one ${r.name}`}>
                   1
                 </Button>
-                {r.have > 2 && (
-                  <Button variant="ghost" size="sm" className="!px-2.5" onClick={() => setPickKey(`${r.kind}-${r.key}`)} aria-label={`Choose how many ${r.name} to offer`}>
+                {r.have > 2 ? (
+                  <Button variant="ghost" size="sm" className="w-full !px-0" onClick={() => setPickKey(`${r.kind}-${r.key}`)} aria-label={`Choose how many ${r.name} to offer`}>
                     <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
                   </Button>
+                ) : (
+                  <span aria-hidden="true" />
                 )}
-                <Button variant="gold" size="sm" onClick={() => actions.offer(r.kind, r.key, r.have)} aria-label={`Offer all ${r.name}`}>
+                <Button variant="gold" size="sm" className="w-full !px-0" onClick={() => actions.offer(r.kind, r.key, r.have)} aria-label={`Offer all ${r.name}`}>
                   All
                 </Button>
               </li>

@@ -51,6 +51,10 @@ export interface NextStep {
   sub: string;
   /** Short link text on the right, e.g. "Claim", "Go". */
   cta: string;
+  /** Items still missing: the slip draws them as icon + amount chips (a tap opens where to find each) in place of
+   *  `sub`, followed by `hint`. */
+  needs?: BreakthroughItem[];
+  hint?: string;
   action: NextStepAction;
 }
 
@@ -291,6 +295,9 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       tone: overflowing ? "gold" : "ink",
       title: overflowing ? "Qi going to waste" : "Prepare for breakthrough",
       sub: `Missing: ${breakStage.missing.join(", ")}${hint ? ` · ${hint}` : ""}`,
+      needs: breakStage.parts.flatMap((p) => (p.item && !p.ok ? [p.item] : [])),
+      // Beside the chips only the garden's word says something new ("growing · 12 min"); "brew it" repeats the button.
+      hint: first?.source === "farm" && hint ? hint : undefined,
       cta: place ? place.cta : "Cultivate",
       action: place ? { kind: "jump", tab: "sect", sub: place.sub } : { kind: "jump", tab: "cultivate", sub: "abode" },
     });

@@ -14,7 +14,7 @@ import type { IdleSkillId } from "../../types/game";
 import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import { levelForXp } from "../../data/skills/xp";
 import { DaoImg } from "../DaoImg";
-import { Button, InkIcon, ItemIcon, Panel, ScrollHeader, Seal, Stagger, cx } from "../ui";
+import { Button, InkIcon, ItemIcon, Panel, ScrollHeader, Seal, Sheet, Stagger, cx } from "../ui";
 import type { ItemKind } from "../ui";
 import { showWhereToFind, type SourceKind } from "../../data/itemSources";
 import { useCraftBatch } from "../skills/craftBatch";
@@ -60,11 +60,12 @@ export const NeedChip: React.FC<{
   label: string;
   have: number;
   need: number;
-  /** Show the item name after the art (upgrade costs). */
+  /** Show the item name after the art: only in a detail sheet (a formula's page). Elsewhere a chip is the icon and
+   *  the amount, and a tap opens the item's sheet: what it is and where to find it (owner, Dec 2026). */
   showName?: boolean;
 }> = ({ kind, itemKey, stones, label, have, need, showName }) => {
   const ok = have >= need;
-  const named = showName || (!ok && !stones);
+  const named = Boolean(showName);
   // Every ingredient can be tapped for its sheet (data/itemSources.ts): a missing one opens on where to get it.
   const tappable = !stones && Boolean(itemKey) && kind != null && (SOURCE_KINDS as string[]).includes(kind);
   const findable = tappable && !ok;
@@ -90,7 +91,7 @@ export const NeedChip: React.FC<{
       {stones || !kind || !itemKey ? (
         <StoneCoin size={20} />
       ) : (
-        <ItemIcon kind={kind} itemKey={itemKey} size={20} className="rounded-full" />
+        <ItemIcon kind={kind} itemKey={itemKey} size={22} className="rounded-full" />
       )}
       {named && (
         <span className={cx("min-w-0 truncate font-medium", ok ? "text-ink-2" : "max-w-[8.5rem] text-vermilion")}>{label}</span>
@@ -98,7 +99,6 @@ export const NeedChip: React.FC<{
       <span className="shrink-0">
         {stones ? formatNum(need) : `${formatNum(have)}/${formatNum(need)}`}
       </span>
-      {findable && <span aria-hidden="true" className="-mr-0.5 text-[11px] opacity-70">?</span>}
     </span>
   );
 };
@@ -132,52 +132,82 @@ export const CostChipRow: React.FC<{ lines: CostLine[]; showNames?: boolean; cla
   );
 };
 
-/** Companion bond commissions for a workshop (alchemy / forge / scrolls). */
+/** A slim tile on a hall's page for a side matter (its commissions, the Ladder of Arms) that opens in a sheet, so the
+ *  page holds one job: its recipes (owner, Dec 2026: “a lot of menu options… maybe breaking it out in panels”). */
+export const HallTile: React.FC<{ glyph: string; title: string; sub: React.ReactNode; dot?: boolean; onClick: () => void }> = ({
+  glyph,
+  title,
+  sub,
+  dot,
+  onClick,
+}) => (
+  <button type="button" onClick={onClick} className="ui-panel pressable relative flex min-h-[56px] w-full min-w-0 items-center gap-2 px-2.5 py-2 text-left">
+    <span className="relative shrink-0">
+      <Seal glyph={glyph} tone="ink" size={26} />
+      {dot && <span className="gz-ready-dot absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-gold" aria-hidden="true" />}
+    </span>
+    <span className="min-w-0 flex-1">
+      <span className="block truncate text-[12.5px] font-bold leading-tight text-ink">{title}</span>
+      <span className="mt-0.5 block truncate text-[11px] font-semibold tabular-nums leading-tight text-ink-3">{sub}</span>
+    </span>
+  </button>
+);
+
+/** Hall tiles side by side (one fills the width). */
+export const HallTiles: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const n = React.Children.toArray(children).filter(Boolean).length;
+  if (!n) return null;
+  return <div className={cx("grid gap-2", n > 1 ? "grid-cols-2" : "grid-cols-1")}>{children}</div>;
+};
+
+/** Companion bond commissions for a workshop (alchemy / forge / scrolls): a tile with how many wait and are ready,
+ *  the requests in a sheet. Nothing when none wait. */
 export const CommissionsPanel: React.FC<{
+  commissions: ActiveBondCommission[];
+  deliverLabel: string;
+  onDeliver?: (companionId: string) => void;
+}> = (props) =>
+  props.commissions.length ? (
+    <HallTiles>
+      <CommissionsTile {...props} />
+    </HallTiles>
+  ) : null;
+
+export const CommissionsTile: React.FC<{
   commissions: ActiveBondCommission[];
   deliverLabel: string;
   onDeliver?: (companionId: string) => void;
 }> = ({ commissions, deliverLabel, onDeliver }) => {
   const nav = useGameNav();
   const sleek = useSleek();
-  // Folds away under its header, remembered (owner, Dec 2026); the header still says how many wait and are ready.
-  // Folded while nothing is ready (audit), open when one is, unless you folded it yourself.
+  const [open, setOpen] = useState(false);
   const ready = commissions.filter((c) => c.canComplete).length;
-  const [open, setOpen] = useState(() => {
-    try {
-      const v = localStorage.getItem("dao:commissions-open");
-      return v === "1" || (v !== "0" && ready > 0);
-    } catch {
-      return ready > 0;
-    }
-  });
   if (commissions.length === 0) return null;
-  const toggle = () => {
-    setOpen((o) => {
-      try {
-        localStorage.setItem("dao:commissions-open", o ? "0" : "1");
-      } catch {
-        /* private window: just this time */
-      }
-      return !o;
-    });
-  };
   return (
-    <Panel animate>
-      <button type="button" onClick={toggle} aria-expanded={open} className="pressable -mb-1 flex w-full items-center gap-2 text-left">
-        <ScrollHeader title="Commissions" meta={`${commissions.length} waiting${ready ? ` · ${ready} ready` : ""}`} className="mb-0 min-w-0 flex-1" />
-        {ready > 0 && !open && <span className="gz-ready-dot h-2.5 w-2.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />}
-        <FoldToggle open={open} />
-      </button>
-      <SmoothCollapse open={open}>
-      <Stagger as="ul" className="mt-3 divide-y divide-[color:var(--hairline)]">
+    <>
+      <HallTile
+        glyph="託"
+        title="Commissions"
+        sub={
+          <>
+            {ready ? <span className="text-jade">{ready} of {commissions.length} ready</span> : `${commissions.length} waiting`}
+          </>
+        }
+        dot={ready > 0}
+        onClick={() => setOpen(true)}
+      />
+      <Sheet open={open} onClose={() => setOpen(false)} title="Commissions" subtitle={`${commissions.length} waiting${ready ? ` · ${ready} ready` : ""}`}>
+      <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
         {commissions.map((cm) => (
           <li key={cm.companionId} className="py-2.5 first:pt-0 last:pb-0">
             <div className="flex items-center gap-3">
               {/* Tap for her page (Story); what the request needs is listed right below. */}
               <button
                 type="button"
-                onClick={() => nav?.jump("companions", `quest:${cm.companionId}`)}
+                onClick={() => {
+                  setOpen(false);
+                  nav?.jump("companions", `quest:${cm.companionId}`);
+                }}
                 className="pressable flex min-w-0 flex-1 items-center gap-3 text-left"
                 aria-label={`${cm.companionName}'s request: ${cm.stepTitle}`}
               >
@@ -208,8 +238,8 @@ export const CommissionsPanel: React.FC<{
           </li>
         ))}
       </Stagger>
-      </SmoothCollapse>
-    </Panel>
+      </Sheet>
+    </>
   );
 };
 
@@ -235,7 +265,7 @@ const CommissionNeeds: React.FC<{ needs: CommissionNeed[] }> = ({ needs }) => {
         n.kind === "stones" ? (
           <NeedChip key="stones" stones label="Spirit Stones" have={n.have} need={n.need} />
         ) : (
-          <NeedChip key={`${n.kind}:${n.key}`} kind={NEED_KIND[n.kind]} itemKey={n.key} label={needName(n)} have={n.have} need={n.need} showName />
+          <NeedChip key={`${n.kind}:${n.key}`} kind={NEED_KIND[n.kind]} itemKey={n.key} label={needName(n)} have={n.have} need={n.need} />
         )
       )}
       {rest.map((n) => (
@@ -436,7 +466,7 @@ export const SleekNeeds: React.FC<{ needs: NeedSpec[]; times: number }> = ({ nee
           aria-label={`${n.label}: needs ${need}, you have ${n.have}${findable ? ", tap to see where to find it" : ""}`}
           {...(tap ? { role: "button", tabIndex: 0, onClick: find, onKeyDown: (e: React.KeyboardEvent) => (e.key === "Enter" || e.key === " ") && find(e) } : {})}
           className={cx(
-            "inline-flex h-6 items-center gap-1 rounded-md pl-0.5 pr-1.5 text-[12px] font-semibold tabular-nums",
+            "inline-flex h-6 items-center gap-1 rounded-md pl-0.5 pr-1 text-[12px] font-semibold tabular-nums",
             short ? "bg-vermilion/10 text-vermilion" : "text-ink",
             tap && "pressable cursor-pointer"
           )}
@@ -494,53 +524,80 @@ export const SleekCraftRow: React.FC<{
     ) : (
       <span className="ui-tag inline-flex h-6 items-center rounded-md bg-jade/12 px-1.5 text-[11px] font-semibold tabular-nums text-jade">×{formatNum(can)} ready</span>
     );
+  // Grid rows: the name, the facts (if any), the description (if any), then the needs.
+  const descRow = tags ? 3 : 2;
+  const needsRow = descRow + (desc && !onOpen ? 1 : 0);
   return (
+    // One grid for every row (owner, Dec 2026: “I love clearly aligned buttons and text”), three columns like a
+    // table: the icon; the name, its facts and what it needs, all on one left edge; the button and the count on one
+    // right edge. A long name takes two lines rather than an ellipsis; the facts stay on one line (a long last one
+    // fades); needs that run long wrap inside their own column, never under the button.
     <li className="py-2.5 first:pt-1 last:pb-0">
-      <div className={cx("flex items-center gap-3", dim && "opacity-60")}>
-        {info && (
-          <button
-            type="button"
-            aria-label="About this item"
-            onClick={() => openItemInfo(info.kind, info.key, info.artKey)}
-            className="item-info-tap pressable shrink-0 rounded-lg"
-          >
-            {icon}
-          </button>
-        )}
+      <div className={cx("grid grid-cols-[44px_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1", dim && "opacity-60")}>
+        <div className="col-start-1 self-start" style={{ gridRow: tags ? "1 / span 2" : "1" }}>
+          {info ? (
+            <button
+              type="button"
+              aria-label="About this item"
+              onClick={() => openItemInfo(info.kind, info.key, info.artKey)}
+              className="item-info-tap pressable block rounded-lg"
+            >
+              {icon}
+            </button>
+          ) : (
+            icon
+          )}
+        </div>
         <button
           type="button"
           aria-expanded={!onOpen && desc ? open : undefined}
           onClick={() => (onOpen ? onOpen() : desc && setOpen((o) => !o))}
-          className="flex min-w-0 flex-1 items-center gap-3 text-left"
+          className="col-start-2 min-w-0 text-left"
+          style={{ gridRow: "1" }}
         >
-          {!info && <span className="shrink-0">{icon}</span>}
-          <span className="min-w-0 flex-1">
-            <span className="block truncate text-[14px] font-semibold leading-tight text-ink">{name}</span>
-            {tags && <span className="mt-1 flex flex-wrap items-center gap-1">{tags}</span>}
-          </span>
+          <span className="line-clamp-2 text-[14px] font-semibold leading-tight text-ink">{name}</span>
         </button>
-        {extra}
-        {action ?? (lock ? <Lock className="h-4 w-4 shrink-0 text-ink-3" aria-hidden="true" /> : null)}
-      </div>
-      {desc && !onOpen && (
-        <SmoothCollapse open={open}>
-          <p className="pl-[56px] pt-1.5 text-[12px] leading-snug text-ink-3">{desc}</p>
-        </SmoothCollapse>
-      )}
-      {lock ? (
-        <p className="mt-1 pl-[56px] text-[11.5px] font-medium text-ink-3">Needs {lock}</p>
-      ) : needs ? (
-        <div className="mt-1.5 flex items-center gap-2 pl-[56px]">
-          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-1.5 gap-y-1">
-            {times > 1 && <span className="text-[11px] font-semibold tabular-nums text-ink-3">×{times}</span>}
-            <SleekNeeds needs={needs} times={times} />
-          </div>
-          {ready && <span className="shrink-0">{ready}</span>}
+        <div className="col-start-3 flex items-center justify-end gap-1.5" style={{ gridRow: "1" }}>
+          {extra}
+          {action ?? (lock ? <Lock className="h-4 w-4 shrink-0 text-ink-3" aria-hidden="true" /> : null)}
         </div>
-      ) : (
-        costs && <div className="mt-1 flex flex-wrap gap-x-1 pl-[56px]">{costs}</div>
-      )}
-      {below && <div className="pl-[56px]">{below}</div>}
+        {tags && (
+          <div className="sleek-facts col-span-2 col-start-2 flex min-w-0 flex-nowrap items-center gap-1 overflow-hidden" style={{ gridRow: "2" }}>
+            {tags}
+          </div>
+        )}
+        {desc && !onOpen && (
+          <div className="col-span-2 col-start-2 min-w-0" style={{ gridRow: String(descRow) }}>
+            <SmoothCollapse open={open}>
+              <p className="text-[12px] leading-snug text-ink-3">{desc}</p>
+            </SmoothCollapse>
+          </div>
+        )}
+        {lock ? (
+          <p className="col-span-2 col-start-2 text-[11.5px] font-medium text-ink-3" style={{ gridRow: String(needsRow) }}>
+            Needs {lock}
+          </p>
+        ) : needs ? (
+          <>
+            <div className="col-start-2 mt-0.5 flex min-w-0 flex-wrap items-center gap-x-1 gap-y-1" style={{ gridRow: String(needsRow) }}>
+              {times > 1 && <span className="text-[11px] font-semibold tabular-nums text-ink-3">×{times}</span>}
+              <SleekNeeds needs={needs} times={times} />
+            </div>
+            {ready && (
+              <span className="col-start-3 mt-0.5 justify-self-end self-start" style={{ gridRow: String(needsRow) }}>
+                {ready}
+              </span>
+            )}
+          </>
+        ) : (
+          costs && (
+            <div className="col-span-2 col-start-2 flex flex-wrap gap-x-1" style={{ gridRow: String(needsRow) }}>
+              {costs}
+            </div>
+          )
+        )}
+      </div>
+      {below && <div className="mt-2 pl-[56px]">{below}</div>}
     </li>
   );
 };

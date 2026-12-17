@@ -33,6 +33,18 @@ const PAIR_TONE: Record<string, string> = {
   "Court Sisters": "text-jade",
 };
 
+/** Court bonds by kind, in first-seen order; `shared` is the note when every pair of that kind has the same one. */
+const groupPairs = (pairs: CourtPair[]) => {
+  const groups: { status: string; list: CourtPair[]; shared: string | null }[] = [];
+  for (const pair of pairs) {
+    const g = groups.find((x) => x.status === pair.status);
+    if (g) g.list.push(pair);
+    else groups.push({ status: pair.status, list: [pair], shared: null });
+  }
+  for (const g of groups) g.shared = g.list.every((x) => x.note === g.list[0].note) ? g.list[0].note : null;
+  return groups;
+};
+
 /** Living Pulse: autonomous courtyard scenes, court bonds and recorded story flags. */
 export const PulseTab: React.FC<PulseTabProps> = ({ gameState, events, pairs, compMap, onGenerate, onResolve, onAdvanceArc }) => {
   const waiting = events.filter((e) => !e.resolved).length;
@@ -125,24 +137,42 @@ export const PulseTab: React.FC<PulseTabProps> = ({ gameState, events, pairs, co
             None yet. They form as more ladies join.
           </p>
         ) : (
-          <ul className="divide-y divide-[color:var(--hairline)]">
-            {pairs.map((pair, i) => (
-              <li key={i} className="flex items-start gap-3 py-2.5 first:pt-0 last:pb-0">
-                <PortraitPair a={pair.a} b={pair.b} />
-                <div className="min-w-0 flex-1">
-                  <div className="text-[13px] font-semibold leading-snug text-ink">
-                    {pair.a.name} &amp; {pair.b.name}
-                  </div>
-                  <div className={`text-[11px] font-bold ${PAIR_TONE[pair.status] ?? "text-ink-2"}`}>{pair.status}</div>
-                  {sleek ? (
-                    <TapClamp lines={1} className="mt-0.5 text-[12px] leading-relaxed text-ink-3">{pair.note}</TapClamp>
-                  ) : (
-                    <p className="mt-0.5 text-[12px] leading-relaxed text-ink-3">{pair.note}</p>
-                  )}
+          // Grouped by kind of bond, its note said once when every pair shares it (owner, Dec 2026: the same
+          // "Court Sisters" line six times over).
+          <div className="space-y-3">
+            {groupPairs(pairs).map(({ status, list, shared }) => (
+              <div key={status}>
+                <div className="flex items-baseline gap-2">
+                  <span className={`text-[12px] font-bold ${PAIR_TONE[status] ?? "text-ink-2"}`}>{status}</span>
+                  <span className="text-[11.5px] tabular-nums text-ink-3">{list.length}</span>
                 </div>
-              </li>
+                {shared &&
+                  (sleek ? (
+                    <TapClamp lines={1} className="mt-0.5 text-[12px] leading-relaxed text-ink-3">{shared}</TapClamp>
+                  ) : (
+                    <p className="mt-0.5 text-[12px] leading-relaxed text-ink-3">{shared}</p>
+                  ))}
+                <ul className="mt-1.5 divide-y divide-[color:var(--hairline)]">
+                  {list.map((pair) => (
+                    <li key={`${pair.a.id}-${pair.b.id}`} className="flex items-center gap-3 py-2">
+                      <PortraitPair a={pair.a} b={pair.b} />
+                      <div className="min-w-0 flex-1">
+                        <div className="truncate text-[13px] font-semibold leading-snug text-ink">
+                          {pair.a.name} &amp; {pair.b.name}
+                        </div>
+                        {!shared &&
+                          (sleek ? (
+                            <TapClamp lines={1} className="text-[12px] leading-relaxed text-ink-3">{pair.note}</TapClamp>
+                          ) : (
+                            <p className="text-[12px] leading-relaxed text-ink-3">{pair.note}</p>
+                          ))}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
         )}
       </Panel>
 

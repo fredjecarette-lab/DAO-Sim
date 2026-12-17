@@ -3,7 +3,7 @@ import { formatNum } from "../utils/formatNum";
 import { ZONES } from "../data/martial/zones";
 import { FAIL_RULES, failChance, sureLevel } from "../data/skills/failure";
 import React, { useEffect, useRef, useState } from "react";
-import { ArmsLadderPanel } from "./forge/ArmsLadder";
+import { ArmsLadderTile } from "./forge/ArmsLadder";
 import { SLOT_NAMES } from "../data/martial/slots";
 import {
   FORGE_RECIPES,
@@ -39,7 +39,6 @@ import {
   ChoicePicker,
   EmptyState,
   FadeSwitch,
-  FilterChips,
   InkIcon,
   ItemIcon,
   Panel,
@@ -53,7 +52,7 @@ import {
   cx,
 } from "./ui";
 import { Portrait } from "./companions/shared";
-import { AboutNote, ClampText, CommissionsPanel, LaterFold, LockNote, NeedChip, SkillLink, SleekCraftRow, recipeNeeds, splitSoon } from "./sect/SectParts";
+import { AboutNote, ClampText, CommissionsPanel, CommissionsTile, HallTiles, LaterFold, LockNote, NeedChip, SkillLink, SleekCraftRow, recipeNeeds, splitSoon } from "./sect/SectParts";
 import { Tag } from "./world/parts";
 import { useSleek } from "../utils/uiStyle";
 
@@ -317,6 +316,22 @@ const FreshGearRow: React.FC<{
   );
 };
 
+/** A picker that opens a sheet: its name small above, the choice below, never wider than its column. */
+const PickerChip: React.FC<{ label: string; value: string; onClick: () => void }> = ({ label, value, onClick }) => (
+  <button
+    type="button"
+    onClick={onClick}
+    aria-label={`${label}: ${value}`}
+    className="pressable flex min-h-[44px] min-w-0 items-center gap-1 rounded-lg border border-gold/45 bg-gold/8 px-2.5 text-left"
+  >
+    <span className="min-w-0 flex-1">
+      <span className="block text-[10px] font-bold uppercase leading-none tracking-[0.08em] text-ink-3">{label}</span>
+      <span className="mt-0.5 block truncate text-[12.5px] font-bold leading-tight text-ink">{value}</span>
+    </span>
+    <span aria-hidden="true" className="shrink-0 text-[11px] text-ink-3">▾</span>
+  </button>
+);
+
 /** A recipe's stones + material inputs as NeedChips. */
 const InputChips: React.FC<{
   stones: number;
@@ -386,6 +401,9 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
   // A second row narrows the list by kind (playtest: "only swords", "only pickaxes" instead of a long list),
   // plus "Ready": what you can forge right now.
   const [kind, setKind] = useState<string>("all");
+  // “Ready”: only what you can forge now, a toggle beside the kind (Ready blades).
+  const [readyOnly, setReadyOnly] = useState(false);
+  const [kindPick, setKindPick] = useState(false);
   // The ladder's “Its blueprints” turns the list to that line and brings it into view.
   const blueprintsRef = useRef<HTMLDivElement>(null);
   const showLine = (zi: number) => {
@@ -426,21 +444,38 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
     if (slotFilter === "tools") {
       const kinds = Array.from(new Set(TOOLS.map((t) => t.skill)));
       return [
-        { id: "all", label: "All", count: TOOLS.length },
-        { id: "ready", label: "Ready", count: TOOLS.filter(toolReady).length },
+        { id: "all", label: "All kinds", count: TOOLS.length },
         ...kinds.map((k) => ({ id: k as string, label: `${TOOL_KIND[k].noun}s`, count: TOOLS.filter((t) => t.skill === k).length })),
       ];
     }
     const order = Object.keys(GEAR_KIND_LABEL);
     const kinds = Array.from(new Set(filteredRecipes.map(gearKind))).sort((a, b) => order.indexOf(a) - order.indexOf(b));
     return [
-      { id: "all", label: "All", count: filteredRecipes.length },
-      { id: "ready", label: "Ready", count: filteredRecipes.filter(recipeReady).length },
+      { id: "all", label: "All kinds", count: filteredRecipes.length },
       ...kinds.map((k) => ({ id: k, label: GEAR_KIND_LABEL[k] ?? k, count: filteredRecipes.filter((r) => gearKind(r) === k).length })),
     ];
   })();
-  const shownRecipes = filteredRecipes.filter((r) => (kind === "all" ? true : kind === "ready" ? recipeReady(r) : gearKind(r) === kind));
-  const shownTools = TOOLS.filter((t) => (kind === "all" ? true : kind === "ready" ? toolReady(t) : t.skill === kind));
+  const kindLabel = kindOptions.find((o) => o.id === kind)?.label ?? "All kinds";
+  const readyCount =
+    slotFilter === "tools"
+      ? TOOLS.filter((t) => (kind === "all" || t.skill === kind) && toolReady(t)).length
+      : filteredRecipes.filter((r) => (kind === "all" || gearKind(r) === kind) && recipeReady(r)).length;
+  const shownRecipes = filteredRecipes.filter((r) => (kind === "all" || gearKind(r) === kind) && (!readyOnly || recipeReady(r)));
+  const shownTools = TOOLS.filter((t) => (kind === "all" || t.skill === kind) && (!readyOnly || toolReady(t)));
+  // A blueprint above what you wear in its place (a weapon: of its own style) is marked, so an upgrade stands out.
+  const wornTier = (r: (typeof FORGE_RECIPES)[number]) => {
+    const tierOf = (pos: EquipPos) => gear.find((g) => g.uid === wornGear[pos])?.tier ?? 0;
+    if (r.slot === "ring") return Math.min(tierOf("ring"), tierOf("ring2"));
+    if (r.slot === "weapon") {
+      const w = gear.find((g) => g.uid === wornGear.weapon);
+      return w && (w.style ?? "blade") === (r.style ?? "blade") ? w.tier : null;
+    }
+    return tierOf(r.slot as EquipPos);
+  };
+  const beatsWorn = (r: (typeof FORGE_RECIPES)[number]) => {
+    const t = wornTier(r);
+    return t !== null && r.tier > t;
+  };
 
   const isAvailable = (recipe: (typeof FORGE_RECIPES)[number]) =>
     (!recipe.cityExclusive || unlockedRecipes.includes(recipe.id)) &&
@@ -472,7 +507,16 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
           dim={!available}
           icon={<ItemIcon kind="gear" itemKey={recipe.slot} artKey={recipe.id} size={44} rarity={tierRarity(recipe.tier)} />}
           info={{ kind: "gear", key: recipe.slot, artKey: recipe.id }}
-          name={recipe.name}
+          name={
+            available && beatsWorn(recipe) ? (
+              <>
+                <span className="text-jade" aria-label="Upgrade">▲ </span>
+                {recipe.name}
+              </>
+            ) : (
+              recipe.name
+            )
+          }
           tags={
             <>
               <Tag tone="gold">T{recipe.tier} {SLOT_LABEL[recipe.slot]}</Tag>
@@ -497,7 +541,10 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
         <div className={cx("flex items-start gap-3", !available && "opacity-70")}>
           <ItemIcon kind="gear" itemKey={recipe.slot} artKey={recipe.id} size={50} rarity={tierRarity(recipe.tier)} info />
           <div className="min-w-0 flex-1">
-            <div className="text-[14px] font-bold leading-tight text-ink">{recipe.name}</div>
+            <div className="text-[14px] font-bold leading-tight text-ink">
+              {recipe.name}
+              {available && beatsWorn(recipe) && <span className="ml-1.5 whitespace-nowrap text-[11px] font-bold text-jade">▲ Upgrade</span>}
+            </div>
             <div className="text-[11.5px] font-semibold text-gold">
               T{recipe.tier} {SLOT_LABEL[recipe.slot]}
               {recipe.style ? ` · ${recipe.style === "flyingsword" ? "Flying Sword" : recipe.style === "spellcraft" ? "Spellcraft" : "Blade"}` : ""} · +
@@ -529,36 +576,75 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
     <div className="space-y-4">
       <FreshGearRow gear={gear} worn={wornGear} onEquip={onEquipGear} onManageGear={onManageGear} />
 
-      {game && <ArmsLadderPanel game={game} onShowLine={showLine} />}
-
-      <CommissionsPanel commissions={commissions} deliverLabel="Deliver" onDeliver={onFulfillCommission} />
+      {/* Side matters as two tiles (their lists open in sheets): the page opens on its blueprints. */}
+      <HallTiles>
+        <CommissionsTile commissions={commissions} deliverLabel="Deliver" onDeliver={onFulfillCommission} />
+        {game && <ArmsLadderTile game={game} onShowLine={showLine} />}
+      </HallTiles>
 
       <div ref={blueprintsRef} className="scroll-mt-[72px]" />
       <Panel>
         <ScrollHeader title="Blueprints" meta={status} right={<SkillLink skill="forging" xp={skillXp.forging ?? 0} />} />
         {toolbar}
-        <div className="mb-2 flex items-center gap-1">
+        {/* Three pickers that always fit the width (owner, Dec 2026: rows that needed a scroll): the set, the kind
+            (a sheet of tiles) and Ready. */}
+        <div className="mb-3 grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] gap-2">
+          <PickerChip label="Set" value={filterOptions[filterIndex]?.label ?? ""} onClick={() => setLinePick(true)} />
+          <PickerChip label="Kind" value={kindLabel} onClick={() => setKindPick(true)} />
           <button
             type="button"
-            onClick={() => setLinePick(true)}
-            aria-label={`Blueprint line: ${filterOptions[filterIndex]?.label}`}
-            className="pressable inline-flex min-h-[44px] shrink-0 items-center px-0.5 text-[12.5px] font-semibold"
+            aria-pressed={readyOnly}
+            onClick={() => setReadyOnly((r) => !r)}
+            className={cx(
+              "pressable inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border px-3 text-[12.5px] font-bold",
+              readyOnly ? "border-jade bg-jade/12 text-jade" : "border-ink/20 bg-paper-4/60 text-ink-2"
+            )}
           >
-            <span className="inline-flex h-8 items-center gap-1 rounded-full border border-gold/50 bg-gold/10 px-3 text-ink">
-              {filterOptions[filterIndex]?.label}
-              <span aria-hidden="true" className="text-[11px] text-ink-3">▾</span>
-            </span>
+            {readyOnly ? "✓ " : ""}Ready <span className="tabular-nums opacity-70">{readyCount}</span>
           </button>
-          <div className="min-w-0 flex-1 [&>div]:mb-0">
-            <FilterChips label="Kind" value={kind} onChange={setKind} options={kindOptions} />
-          </div>
         </div>
+        <Sheet open={kindPick} onClose={() => setKindPick(false)} title="Kind" subtitle={filterOptions[filterIndex]?.label}>
+          <div className="grid grid-cols-3 gap-2">
+            {kindOptions.map((o) => {
+              const sample = slotFilter === "tools" ? TOOLS.find((t) => o.id === "all" || t.skill === o.id) : null;
+              const rec =
+                slotFilter === "tools"
+                  ? null
+                  : [...filteredRecipes].reverse().find((r) => (o.id === "all" || gearKind(r) === o.id) && isAvailable(r)) ??
+                    filteredRecipes.find((r) => o.id === "all" || gearKind(r) === o.id);
+              const on = o.id === kind;
+              return (
+                <button
+                  key={o.id}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => {
+                    setKind(o.id);
+                    setKindPick(false);
+                  }}
+                  className={cx(
+                    "pressable flex min-w-0 flex-col items-center gap-1 rounded-lg border px-1 py-2 text-center",
+                    on ? "border-gold bg-gold/10" : "border-ink/15"
+                  )}
+                >
+                  {rec ? (
+                    <ItemIcon kind="gear" itemKey={rec.slot} artKey={rec.id} size={44} rarity={tierRarity(rec.tier)} />
+                  ) : sample ? (
+                    <ItemIcon kind="tool" itemKey={sample.id} size={44} />
+                  ) : null}
+                  <span className={cx("w-full truncate text-[12px] font-bold", on ? "text-gold" : "text-ink")}>{o.label}</span>
+                  <span className="text-[11px] tabular-nums text-ink-3">{o.count}</span>
+                </button>
+              );
+            })}
+          </div>
+        </Sheet>
         {lineZone && (
           <ClampText className="mb-1 text-[#593b8b]">
             {lineZone.gear?.setName ?? lineZone.name}: {lineZone.gear?.desc ?? "forged from this hunting ground's spoils."} Set bonus at 2 / 4 / 6 pieces.
           </ClampText>
         )}
-        <Sheet open={linePick} onClose={() => setLinePick(false)} title="Blueprints">
+        <Sheet open={linePick} onClose={() => setLinePick(false)} title="Set">
           <ul className="divide-y divide-[color:var(--hairline)]">
             {filterOptions.map((o) => {
               const zi = o.id.startsWith("line:") ? Number(o.id.slice(5)) : null;
@@ -579,6 +665,13 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
                     }}
                     className="pressable flex min-h-[52px] w-full items-center gap-3 py-2 text-left"
                   >
+                    {(() => {
+                      // Each set shows one of its own pieces (a tool for Tools).
+                      if (o.id === "tools") return <ItemIcon kind="tool" itemKey={TOOLS[0].id} size={40} />;
+                      const pool = FORGE_RECIPES.filter((r) => !r.dropOnly && (zi === null ? r.line === undefined && !r.cityExclusive : r.line === zi));
+                      const r = pool.find((x) => x.slot === "armor") ?? pool[0];
+                      return r ? <ItemIcon kind="gear" itemKey={r.slot} artKey={r.id} size={40} rarity={tierRarity(r.tier)} /> : null;
+                    })()}
                     <span className="min-w-0 flex-1">
                       <span className={cx("block text-[13.5px] font-semibold", o.id === slotFilter ? "text-gold" : "text-ink")}>{o.label}</span>
                       {sub && <span className="block truncate text-[11.5px] text-ink-3">{sub}</span>}
@@ -589,6 +682,11 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
               );
             })}
           </ul>
+          <BlueprintTeaser
+            cityLocked={FORGE_RECIPES.filter((r) => r.cityExclusive && !unlockedRecipes.includes(r.id)).length}
+            linesLocked={Math.max(0, ZONES.filter((z) => z.gear).length - openLines.length)}
+            legendaries={FORGE_RECIPES.filter((r) => (r.legendary || r.dropOnly) && !r.regaliaOf).length}
+          />
         </Sheet>
         <FadeSwitch switchKey={slotFilter} index={filterIndex}>
           {slotFilter === "tools" && (
@@ -612,14 +710,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
             </>
           )}
           {slotFilter !== "tools" && shownRecipes.length === 0 && (
-            <p className="py-3 text-[12.5px] text-ink-3">{kind === "ready" ? "Nothing ready to forge yet" : "No blueprints of this kind"}</p>
-          )}
-          {slotFilter === "classic" && (
-            <BlueprintTeaser
-              cityLocked={FORGE_RECIPES.filter((r) => r.cityExclusive && !unlockedRecipes.includes(r.id)).length}
-              linesLocked={Math.max(0, ZONES.filter((z) => z.gear).length - openLines.length)}
-              legendaries={FORGE_RECIPES.filter((r) => (r.legendary || r.dropOnly) && !r.regaliaOf).length}
-            />
+            <p className="py-3 text-[12.5px] text-ink-3">{readyOnly ? "Nothing ready to forge yet" : "No blueprints of this kind"}</p>
           )}
         </FadeSwitch>
         {/* Gear lives in Character › Hero (equip, temper, salvage). */}
@@ -653,15 +744,12 @@ const BlueprintTeaser: React.FC<{ cityLocked: number; linesLocked: number; legen
   ].filter(Boolean) as { glyph: string; title: string; sub: string }[];
   if (rows.length === 0) return null;
   return (
-    // Folded to one line (audit: the forge page was a wall).
-    <details className="group mt-3 rounded-lg border border-dashed border-ink/20 bg-paper-3/50 px-3">
-      <summary className="pressable flex min-h-[40px] cursor-pointer list-none items-center justify-between text-[11.5px] font-semibold text-ink-2 [&::-webkit-details-marker]:hidden">
-        <span>
-          More blueprints <span className="tabular-nums text-ink-3">({cityLocked + linesLocked + legendaries})</span>
-        </span>
-        <span aria-hidden="true" className="text-ink-3 transition-transform duration-200 group-open:rotate-180">▾</span>
-      </summary>
-      <ul className="space-y-1.5 pb-2.5">
+    // In the Set sheet, under the sets you have (owner, Dec 2026: it sat folded at the foot of the list).
+    <section className="mt-3 border-t border-[color:var(--hairline)] pt-3">
+      <h3 className="mb-2 text-[11px] font-bold uppercase tracking-[0.08em] text-ink-3">
+        Not yet yours <span className="tabular-nums">· {cityLocked + linesLocked + legendaries}</span>
+      </h3>
+      <ul className="space-y-2">
         {rows.map((r) => (
           <li key={r.title} className="flex items-center gap-2.5 opacity-80">
             <span
@@ -678,7 +766,7 @@ const BlueprintTeaser: React.FC<{ cityLocked: number; linesLocked: number; legen
           </li>
         ))}
       </ul>
-    </details>
+    </section>
   );
 };
 

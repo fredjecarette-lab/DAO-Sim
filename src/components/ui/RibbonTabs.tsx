@@ -157,7 +157,7 @@ export function RibbonTabs<T extends string>({
       role="tablist"
       aria-label={label}
       className={cx(
-        "no-scrollbar smooth-scroll relative -mx-1 mb-3 flex snap-x snap-mandatory gap-1.5 overflow-x-auto px-1",
+        "no-scrollbar smooth-scroll relative -mx-1 mb-3 flex snap-x snap-mandatory gap-1 overflow-x-auto px-1",
         className
       )}
       style={moreRight ? { WebkitMaskImage: "linear-gradient(to right, #000 82%, transparent)", maskImage: "linear-gradient(to right, #000 82%, transparent)" } : undefined}
@@ -177,7 +177,7 @@ export function RibbonTabs<T extends string>({
               onChange(tab.id);
             }}
             className={cx(
-              "pressable relative flex min-h-[44px] min-w-max shrink-0 grow basis-0 snap-start items-center justify-center gap-1.5 whitespace-nowrap px-3 pb-1.5 pt-2 text-[13px] transition-colors",
+              "pressable relative flex min-h-[44px] min-w-max shrink-0 grow basis-0 snap-start items-center justify-center gap-1.5 whitespace-nowrap px-2 pb-1.5 pt-2 text-[13px] transition-colors",
               active
                 ? "font-bold text-vermilion"
                 : "font-semibold text-ink-2 hover:text-ink"

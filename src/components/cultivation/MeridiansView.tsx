@@ -102,7 +102,8 @@ export const MeridiansView: React.FC<MeridiansViewProps> = ({ game, onOpenAcupoi
             <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.1em] text-ink-3">
               {kind === "meridian" ? "Primary meridians" : "Extraordinary vessels"}
             </p>
-            <div className="no-scrollbar -mx-1 flex snap-x gap-1.5 overflow-x-auto px-1 pb-1">
+            {/* Every channel in view at once: four even tiles a row (12 meridians, 8 vessels), no sideways strip. */}
+            <div className="grid grid-cols-4 gap-1.5">
               {channels
                 .filter((x) => x.kind === kind)
                 .map((x) => {
@@ -116,13 +117,13 @@ export const MeridiansView: React.FC<MeridiansViewProps> = ({ game, onOpenAcupoi
                       onClick={() => setSelected(x.id)}
                       aria-pressed={sel}
                       className={cx(
-                        "pressable relative flex min-h-[48px] shrink-0 snap-start items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-left",
+                        "pressable relative flex min-h-[60px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-lg border px-0.5 py-1.5 text-center",
                         sel ? "border-vermilion bg-vermilion/10" : ready ? "border-gold/70 bg-gold/10" : "border-ink/15 bg-paper-2"
                       )}
                     >
-                      <ChannelGlyph channel={x} size={24} />
-                      <span className={cx("text-[12.5px] font-semibold leading-tight", done ? "text-jade" : "text-ink")}>
-                        {shortName(x.name)}
+                      <ChannelGlyph channel={x} size={22} />
+                      <span className="flex min-h-[2.3em] w-full items-center justify-center text-[11px] font-semibold leading-[1.15]">
+                        <span className={cx("line-clamp-2 break-words", done ? "text-jade" : "text-ink")}>{shortName(x.name)}</span>
                       </span>
                       {ready && <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-gold ring-2 ring-paper-2" aria-label="ready" />}
                     </button>

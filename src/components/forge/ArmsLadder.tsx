@@ -6,13 +6,14 @@
 import { requestJump } from "../../utils/windowNav";
 import React, { useState } from "react";
 import type { GameState } from "../../types/game";
+import { HallTile } from "../sect/SectParts";
 import { armsLadder, LADDER_SLOT_ORDER, setBonusesReached, type Ladder, type LadderTier } from "../../game/armsLadder";
 import { SET_BONUS } from "../../data/martial/gearLines";
 import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import { formatNum } from "../../utils/formatNum";
 import { FoldToggle } from "../ui/FoldToggle";
 import { SmoothCollapse } from "../ui/SmoothCollapse";
-import { Button, ItemIcon, Panel, ScrollHeader, Seal, Sheet, Stagger, StatTile, cx } from "../ui";
+import { Button, ItemIcon, Seal, Sheet, Stagger, StatTile, cx } from "../ui";
 
 const SLOT_WORD: Record<string, string> = {
   weapon: "Weapon",
@@ -116,47 +117,27 @@ const Reach: React.FC<{ l: Ladder }> = ({ l }) => {
   );
 };
 
-/** The forge's panel: the rungs around yours, the whole ladder a tap away. */
-export const ArmsLadderPanel: React.FC<{ game: GameState; onShowLine?: (zi: number) => void }> = ({ game, onShowLine }) => {
-  // Folded by default (the header says your tier); opened once, it stays open (audit: the forge page was a wall).
-  const [open, setOpen] = useState(() => {
-    try {
-      return localStorage.getItem("dao:arms-ladder-open") === "1";
-    } catch {
-      return false;
-    }
-  });
-  const [all, setAll] = useState(false);
-  const [sheetTier, setSheetTier] = useState<number | null>(null);
+/** The forge's tile beside its commissions: your tier, the whole ladder in its sheet (owner, Dec 2026: the forge
+ *  page stacked too much; it now opens on its blueprints). */
+export const ArmsLadderTile: React.FC<{ game: GameState; onShowLine?: (zi: number) => void }> = ({ game, onShowLine }) => {
+  const [open, setOpen] = useState(false);
   const l = armsLadder(game);
-  const at = Math.max(1, l.yours);
-  const near = l.tiers.filter((t) => t.tier >= at - 1 && t.tier <= at + 2);
-  const toggle = () =>
-    setOpen((o) => {
-      try {
-        localStorage.setItem("dao:arms-ladder-open", o ? "0" : "1");
-      } catch {
-        /* private window: just this time */
-      }
-      return !o;
-    });
   return (
-    <Panel animate>
-      <button type="button" onClick={toggle} aria-expanded={open} className="pressable -mb-1 flex w-full items-center gap-2 text-left">
-        <ScrollHeader title="Ladder of Arms" meta={l.yours ? `Tier ${l.yours} of ${l.tiers.length}` : `${l.tiers.length} tiers`} className="mb-0 min-w-0 flex-1" />
-        <FoldToggle open={open} />
-      </button>
-      <SmoothCollapse open={open}>
-        <div className="pt-3">
-          <Reach l={l} />
-          <Rungs l={l} tiers={all ? l.tiers : near} onOpen={setSheetTier} />
-          <Button variant="quiet" size="sm" block className="mt-1" onClick={() => setAll((a) => !a)}>
-            {all ? "Near yours" : `All ${l.tiers.length} tiers`}
-          </Button>
-        </div>
-      </SmoothCollapse>
-      <ArmsLadderSheet game={game} open={sheetTier !== null} startTier={sheetTier} onClose={() => setSheetTier(null)} onShowLine={onShowLine} />
-    </Panel>
+    <>
+      <HallTile
+        glyph="梯"
+        title="Ladder of Arms"
+        sub={l.yours ? `Tier ${l.yours} of ${l.tiers.length}` : `${l.tiers.length} tiers`}
+        onClick={() => setOpen(true)}
+      />
+      <ArmsLadderSheet
+        game={game}
+        open={open}
+        startTier={null}
+        onClose={() => setOpen(false)}
+        onShowLine={onShowLine}
+      />
+    </>
   );
 };
 

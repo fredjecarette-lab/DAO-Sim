@@ -541,13 +541,13 @@ export const BagTab: React.FC<BagTabProps> = ({
         value={filter}
         onChange={setFilter}
         options={[
+          { id: "all", label: "All", count: items.length },
           { id: "gear", label: "Gear", count: count("gear") },
           { id: "pills", label: "Pills", count: count("pills") },
           { id: "herbs", label: "Herbs", count: count("herbs") },
           { id: "materials", label: "Materials", count: count("materials") },
           { id: "scrolls", label: "Scrolls", count: count("scrolls") },
           { id: "dishes", label: "Dishes", count: count("dishes") },
-          { id: "all", label: "All", count: items.length },
         ]}
       />
       {filter === "gear" && (fuseMakes > 0 || anySpare) && (

@@ -314,9 +314,9 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
   // Story first, then time together, the bond's numbers, gear and the record (playtest: the page felt messy,
   // with bond scenes under History and the day's pastimes above everything).
   const tabs: { id: CompanionPageTab; label: string; badge?: boolean }[] = [
-    { id: "quests", label: "Story", badge: questActionable || (canTalk && milestoneReady) },
+    { id: "quests", label: "Story", badge: questActionable },
     { id: "gifts", label: "Together" },
-    { id: "stats", label: "Bond" },
+    { id: "stats", label: "Bond", badge: canTalk && milestoneReady },
     ...(showGearTab ? [{ id: "gear" as const, label: "Gear" }] : []),
     { id: "history", label: "History" },
   ];
@@ -861,17 +861,13 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
         </Panel>
       )}
 
-      {/* Story first (playtest): her tale's chapters, then her dream and her venture, then the bond scenes;
+      {/* Story first (playtest): her tale's chapters, then her dream and her venture;
           a tale told in full drops below them. */}
       {!taleTold && bondQuestPanel}
 
       {p.dreams && c.recruited && <DreamPanel game={gameState} c={c} now={Date.now()} onTell={p.dreams.onTell} onAdvance={p.dreams.onAdvance} />}
 
       {p.onFundVenture && (c.recruited || c.staysInDomain) && <PatronagePanel c={c} game={gameState} onFund={p.onFundVenture} />}
-
-      {canTalk && bondScenesPanel}
-
-      {c.gender === "female" && c.recruited && <SharedNightsPanel c={c} game={gameState} onReplay={p.onReplayJoint} />}
 
       {taleTold && bondQuestPanel}
 
@@ -1169,7 +1165,16 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
 
   const body =
     tab === "stats"
-      ? statsTab
+      ? (
+          // Her bond scenes and shared nights sit with the bond's numbers (owner, Dec 2026): Story keeps the book,
+          // her tale, dream and venture.
+          <div className="space-y-4">
+            {canTalk && !bondScenesAllShared && bondScenesPanel}
+            {c.gender === "female" && c.recruited && <SharedNightsPanel c={c} game={gameState} onReplay={p.onReplayJoint} />}
+            {statsTab}
+            {canTalk && bondScenesAllShared && bondScenesPanel}
+          </div>
+        )
       : tab === "gifts"
       ? giftsTab
       : tab === "quests"

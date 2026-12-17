@@ -186,7 +186,7 @@ export const HANDBOOK: HandbookChapter[] = [
       {
         paras: [
           "Qi is your cultivation. The thin green bar under the top bar is your Qi out of your current realm’s total. Fill it, then break through to the next realm. There are **14 realms**, from Mortal Body to Eternal Dao Monarch.",
-          "The 14 realms fall into four great **stages**: **Mortal** (Mortal Body to Qi Condensation III), **Spirit** (Foundation Establishment to Soul Transformation), **Saint** (Void Tribulation to Mahayana Ascension) and **Immortal** (Half-Step Immortal to Eternal Dao Monarch). Your Path shows the stage you are in and the next realm.",
+          "The 14 realms fall into four great **stages**: **Mortal** (Mortal Body to Qi Condensation III), **Spirit** (Foundation Establishment to Soul Transformation), **Saint** (Void Tribulation to Mahayana Ascension) and **Immortal** (Half-Step Immortal to Eternal Dao Monarch). Your Path shows the stage you are in and the next realm; tap it (**Ascent ›**) for the whole climb: every realm in its stage with what it means, your own seal glowing, and the nine layers of your realm.",
           "“Mortal Body · Early · Layer 1 · 10 / 150 Qi” means: you are in the first layer of the first realm, which needs 150 Qi in all. Your Path › “What do these mean?” explains every number on that screen.",
         ],
       },

@@ -60,6 +60,14 @@ const Lab: React.FC = () => {
         <MaidenProse text={v === "lore" ? LORE : LONG} />
       </MaidenWindow>
     );
+  if (v === "buttons")
+    return (
+      <div className="space-y-6 p-8">
+        <Button variant="gold" block fx="ascend">Attempt the breakthrough</Button>
+        <Button variant="gold" block fx="shimmer">Claim reward</Button>
+        <Button variant="primary" block fx="ascend">Swear the oath</Button>
+      </div>
+    );
   if (v === "campaign")
     return (
       <CampaignScene

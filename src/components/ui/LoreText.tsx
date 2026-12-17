@@ -29,11 +29,17 @@ export const LoreScope: React.FC<{ skip?: string[]; children: React.ReactNode }>
 /** The id of a companion's own entry, for `skip`. */
 export const companionLoreId = (id: string) => `c:${id}`;
 
-export const LoreLinked: React.FC<{ text: string }> = ({ text }) => {
+/** `before`: the passage's text ahead of this part; names already met there are not linked again. */
+export const LoreLinked: React.FC<{ text: string; before?: string }> = ({ text, before }) => {
   const g = useContext(GlossaryContext);
   const scope = useContext(ScopeContext);
   const enabled = usePref("loreLinks") !== false;
-  const segs = useMemo(() => (g && scope.on && enabled ? loreSegments(text, g, scope.skip) : [text]), [g, scope, enabled, text]);
+  const segs = useMemo(() => {
+    if (!g || !scope.on || !enabled) return [text];
+    const seen = new Set<string>();
+    if (before) loreSegments(before, g, scope.skip, seen);
+    return loreSegments(text, g, scope.skip, seen);
+  }, [g, scope, enabled, text, before]);
   if (segs.length === 1 && typeof segs[0] === "string") return <>{segs[0]}</>;
   return (
     <>

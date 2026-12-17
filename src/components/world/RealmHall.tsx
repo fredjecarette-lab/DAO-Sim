@@ -48,8 +48,10 @@ import { capClass, ThemeDivider, ThemeFrame } from "../companions/bookThemes";
 import { maidenLook, Medallion, ThemeCorner, type MaidenLook } from "../companions/maidenLook";
 import { MaidenProse, MaidenWindow } from "../companions/MaidenScene";
 import { DomainCourtPanel, type DomainActions } from "./DomainCourtPanel";
+import { CourtScene } from "./CourtScene";
 import { ArtReveal } from "../ArtReveal";
 import { REALM_SHORT } from "./PlaceSheet";
+import { useAnimatedNumber } from "../RewardFlyOverlay";
 
 /**
  * A realm maiden's hall: her court as a place you walk into, over the whole screen in her colours and flourishes
@@ -66,7 +68,9 @@ type Quarter = "market" | "outpost" | "people";
 export type HallQuarters = Record<Quarter, { name: string; note: string; body: React.ReactNode }>;
 const QUARTER_GLYPH: Record<Quarter, string> = { market: "市", outpost: "營", people: "民" };
 const ARRIVE_MS = 2400;
-type Moment = { kind: "topic"; id: string } | { kind: "stroll"; id: string; find: { key: ResourceKey; qty: number } | null } | { kind: "regalia"; slot: RegaliaSlot } | { kind: "night"; id: string };
+type Moment = { kind: "topic"; id: string } | { kind: "stroll"; id: string; find: { key: ResourceKey; qty: number } | null } | { kind: "regalia"; slot: RegaliaSlot } | { kind: "night"; id: string } | { kind: "court"; start: "greet" | "petition" };
+/** Realms whose hall has already stamped her medallion in this session: after the first time it stands still. */
+const SEALED = new Set<string>();
 
 const STAGE_GLYPH: Record<DomainStage, string> = { aligned: "盟", sworn: "誓", pact: "契", wed: "囍" };
 const STAGE_SHORT: Record<DomainStage, string> = { aligned: "Aligned", sworn: "Sworn", pact: "Pact", wed: "Wed" };
@@ -121,9 +125,15 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
   roomRef.current = room;
   const momentRef = useRef(moment);
   momentRef.current = moment;
+  const rootRef = useRef<HTMLDivElement>(null);
+  // Stones laid before the throne land on the hall's own counter (the top bar is under the hall).
+  const stonesShown = useAnimatedNumber(game.stones, 460, "stones");
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape" || momentRef.current) return;
+      // A talk or a scene opened over the hall takes its own Escape.
+      const dialogs = document.querySelectorAll('[role="dialog"]');
+      if (dialogs[dialogs.length - 1] !== rootRef.current) return;
       if (roomRef.current === "hall") closeRef.current();
       else setRoom(roomRef.current === "place" ? "realm" : "hall");
     };
@@ -180,7 +190,7 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
   const realmName = REALM_TARGETS.find((r) => r.id === realmId)?.name ?? court.courtName;
 
   return createPortal(
-    <div role="dialog" aria-modal="true" aria-label={hall.hallName} className="campaign-scene realm-hall book-ink fixed inset-0 z-[55] overflow-clip bg-[#0d0b09]" style={look.style}>
+    <div ref={rootRef} role="dialog" aria-modal="true" aria-label={hall.hallName} className="campaign-scene realm-hall book-ink fixed inset-0 z-[55] overflow-clip bg-[#0d0b09]" style={look.style}>
       {paint && <img key={paint} src={paint} alt="" decoding="async" className="cs-paint absolute inset-0 h-full w-full object-cover object-top" />}
       <div aria-hidden className="cs-shade rh-shade absolute inset-0" />
 
@@ -203,10 +213,16 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
           <InkIcon name="close" size={18} />
         </button>
       </header>
-      <span className="rh-favour cs-dark absolute right-3 z-[3] rounded-full bg-black/55 px-2.5 py-1 text-[12px] font-semibold tabular-nums text-white" style={{ top: "calc(env(safe-area-inset-top) + 60px)" }}>
-        <span className="mr-1 font-heading text-[color:var(--book-ink)]">恩</span>
-        {formatNum(favour)} favour
-      </span>
+      <div className="cs-dark absolute right-3 z-[3] flex gap-1.5" style={{ top: "calc(env(safe-area-inset-top) + 60px)" }}>
+        <span data-reward-target="stones" className="rounded-full bg-black/55 px-2.5 py-1 text-[12px] font-semibold tabular-nums text-white">
+          <span aria-hidden className="mr-1 text-[#f2c152]">◆</span>
+          {formatNum(stonesShown)}
+        </span>
+        <span className="rh-favour rounded-full bg-black/55 px-2.5 py-1 text-[12px] font-semibold tabular-nums text-white">
+          <span className="mr-1 font-heading text-[color:var(--book-ink)]">恩</span>
+          {formatNum(favour)} favour
+        </span>
+      </div>
 
       <div
         ref={scroller}
@@ -223,14 +239,26 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
 
         {room === "throne" && (
           <div className="mx-3">
-            <DomainCourtPanel game={game} realmId={realmId} now={now} actions={actions} onTalk={onTalk} bare />
+            <DomainCourtPanel
+              game={game}
+              realmId={realmId}
+              now={now}
+              actions={actions}
+              onTalk={onTalk}
+              bare
+              onHold={() => {
+                actions.handleHoldCourt(realmId);
+                setMoment({ kind: "court", start: "greet" });
+              }}
+              onHearPetition={() => setMoment({ kind: "court", start: "petition" })}
+            />
           </div>
         )}
 
         {room === "chambers" && (
           <section className={cx(card, "mx-3 px-5 pb-5 pt-12")}>
             <ThemeFrame theme={theme} />
-            <Medallion url={her.portraitUrl} glyph={look.glyph} alt={her.name} size={80} />
+            <Medallion url={her.portraitUrl} glyph={look.glyph} alt={her.name} size={80} still />
             <div className="relative">
               <p className="text-center text-[11px] font-bold uppercase tracking-[0.24em] text-[color:var(--book-ink)]">Ask her about</p>
               <ThemeDivider theme={theme} small className="mt-2" />
@@ -342,8 +370,8 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
               plate="tall"
               title={t.title}
               eyebrow={hall.hallName}
-              portrait={her.portraitUrl}
               portraitAlt={her.name}
+              seal="none"
               onClose={() => setMoment(null)}
               footer={
                 <Button variant="primary" block onClick={() => setMoment(null)}>
@@ -369,8 +397,8 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
               plate={at && portraitArt(her.id, at.id) ? "tall" : "wide"}
               title={at?.name ?? "A walk"}
               eyebrow={`A walk with ${short}`}
-              portrait={her.portraitUrl}
               portraitAlt={her.name}
+              seal="none"
               onClose={() => setMoment(null)}
               footer={
                 <>
@@ -406,6 +434,19 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
           );
         })()}
 
+      {moment?.kind === "court" && (
+        <CourtScene
+          game={game}
+          realmId={realmId}
+          look={look}
+          art={hallArt(realmId, "throne") ?? hallArt(realmId, "hall") ?? realmArt(realmId)}
+          start={moment.start}
+          onClaim={() => actions.handleClaimCourt(realmId)}
+          onRule={(i) => actions.handleResolveDomainPetition(realmId, i)}
+          onClose={() => setMoment(null)}
+        />
+      )}
+
       {moment?.kind === "regalia" &&
         (() => {
           const g = heldRegalia(game, realmId)[moment.slot];
@@ -422,6 +463,7 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
               eyebrow={`${hall.regalia.setName} · ${RANK_WORD[rank]}`}
               portrait={her.portraitUrl}
               portraitAlt={her.name}
+              seal="still"
               onClose={() => setMoment(null)}
               footer={
                 <Button variant="primary" block onClick={() => setMoment(null)}>
@@ -490,6 +532,11 @@ const HallRoom: React.FC<{
   quarters?: HallQuarters;
 }> = ({ game, hall, look, card, stage, now, realmId, herPortrait, herName, onGo, quarters }) => {
   const { theme } = look;
+  // Her medallion stamps in on the first arrival this session; coming back to the hall it stands still.
+  const [stamped] = useState(() => SEALED.has(realmId));
+  useEffect(() => {
+    SEALED.add(realmId);
+  }, [realmId]);
   const p = courtProgress(game, realmId);
   const stageIdx = DOMAIN_STAGE_ORDER.indexOf(stage);
   const courtReady = courtReadyIn(game, realmId, now) === 0 && !p.openPetition;
@@ -506,8 +553,8 @@ const HallRoom: React.FC<{
       title: "Throne Room",
       glyph: "座",
       art: hallArt(realmId, "throne", true) ?? hallArt(realmId, "hall", true) ?? realmArt(realmId, true),
-      note: p.openPetition ? "Petition waiting" : courtReady ? `Hold court · +${courtFavour(game, realmId)}` : `Court in ${formatDuration(courtReadyIn(game, realmId, now))}`,
-      hot: Boolean(p.openPetition) || courtReady,
+      note: p.pendingCourt ? "Tribute waiting" : p.openPetition ? "Petition waiting" : courtReady ? `Hold court · +${courtFavour(game, realmId)}` : `Court in ${formatDuration(courtReadyIn(game, realmId, now))}`,
+      hot: Boolean(p.pendingCourt) || Boolean(p.openPetition) || courtReady,
     },
     {
       room: "chambers",
@@ -544,12 +591,12 @@ const HallRoom: React.FC<{
     <>
       <section className={cx(card, "mx-3 px-5 pb-5 pt-14")}>
         <ThemeFrame theme={theme} />
-        <Medallion url={herPortrait} glyph={look.glyph} alt={herName} />
+        <Medallion url={herPortrait} glyph={look.glyph} alt={herName} still={stamped} />
         <div className="relative text-center">
-          <h2 className="cq-rise font-heading text-[24px] leading-tight text-ink" style={{ animationDelay: "0.2s" }}>
+          <h2 className={cx("font-heading text-[24px] leading-tight text-ink", !stamped && "cq-rise")} style={{ animationDelay: "0.2s" }}>
             {hall.hallName}
           </h2>
-          <ThemeDivider theme={theme} small className="cq-rise mt-2" />
+          <ThemeDivider theme={theme} small className={cx("mt-2", !stamped && "cq-rise")} />
           <ol className="mt-3 grid grid-cols-4 gap-1.5" aria-label="Your bond with her realm">
             {DOMAIN_STAGE_ORDER.map((s, i) => (
               <li key={s} className="flex flex-col items-center gap-1">
@@ -690,6 +737,7 @@ const NightScene: React.FC<{
       eyebrow={`A night with ${shortName(herName)}`}
       portrait={portrait}
       portraitAlt={herName}
+      seal="none"
       onClose={onClose}
       footer={
         asking ? (

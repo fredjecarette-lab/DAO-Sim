@@ -129,7 +129,7 @@ import { bookEventsBetween, buildCompanionBook } from "../src/game/companionBook
 import { WEDDING_BOND_SCENES } from "../src/data/domains";
 import { REALM_HALLS } from "../src/data/realmHalls";
 import { REGALIA_RECIPES, regaliaId } from "../src/data/martial/regalia";
-import { askTopic, claimRegalia, hallPortraits, heldRegalia, nightBlock, nightSeen, realmNights, spendNight, notesOpen, readPlaceNote, regaliaBlock, regaliaCost, takeStroll } from "../src/game/realmHall";
+import { askTopic, claimCourt, claimRegalia, holdCourt, hallPortraits, heldRegalia, nightBlock, nightSeen, realmNights, spendNight, notesOpen, readPlaceNote, regaliaBlock, regaliaCost, takeStroll } from "../src/game/realmHall";
 import { buildBlocker, getNextSteps, huntStep } from "../src/components/shell/nextStep";
 import { evaluateStoryObjective, storyConditions, syncStoryBase } from "../src/data/storyQuests";
 import { campaignStance, getActiveBondCommissions } from "../src/data/storyQuests";
@@ -4937,6 +4937,33 @@ test("realm nights: three per realm maiden, each painted, opening with the bond 
     const ch2 = chaptersOf(older);
     for (const k of [`night:${robe.id}`, `topic:${t.id}`, `stroll:${h.strolls[0].id}`]) assert.ok(ch2.some((c) => c.key === `j:realm:${k}`), `${k} not brought into her book`);
   }
+});
+
+test("holding court lays the tribute before the throne; claiming it pays out once", () => {
+  const realmId = "azure_mist_valley";
+  const base = fresh();
+  let s: GameState = {
+    ...base,
+    currentLocationId: realmId,
+    activeTravel: null,
+    realmStatus: { ...base.realmStatus, [realmId]: "allied" },
+    domainCourts: { [realmId]: { visits: 0, lastVisitAt: 0, pact: false, wed: false, newsRead: [], resolvedPetitions: [] } },
+  };
+  const stones0 = s.stones;
+  s = holdCourt(s, realmId, 10_000_000)!;
+  const t = s.domainCourts![realmId].pendingCourt!;
+  assert.ok(t && t.stones > 0 && t.favour > 0 && t.greeting, "nothing laid before the throne");
+  assert.equal(s.stones, stones0, "the tribute is paid before it is claimed");
+  assert.equal(s.domainCourts![realmId].visits, 1);
+  assert.equal(holdCourt(s, realmId, 10_000_001), null, "court again only later");
+  const c = claimCourt(s, realmId)!;
+  assert.equal(c.stones, stones0 + t.stones);
+  assert.equal(c.domainCourts![realmId].favour, t.favour);
+  assert.equal(c.domainCourts![realmId].pendingCourt, null);
+  assert.equal(claimCourt(c, realmId), null, "claimed twice");
+  // A tribute left unclaimed is taken at the next court.
+  const later = holdCourt(s, realmId, 10_000_000 + 13 * 3_600_000)!;
+  assert.ok(later.stones >= stones0 + t.stones, "the old tribute was lost");
 });
 
 test("realm halls: favour from notes, topics and strolls; regalia bought, ascended in place and worn as a set", () => {

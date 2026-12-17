@@ -37,7 +37,10 @@ export const MaidenWindow: React.FC<{
   children: React.ReactNode;
   /** A moment read in pages: each new page opens its words at the top. */
   pageKey?: string;
-}> = ({ look, momentKey, art, plate, artFilter, title, eyebrow, portrait, portraitAlt, onClose, footer, children, pageKey }) => {
+  /** Her medallion over the window: stamped in (the default), standing still, or left out where the painting
+   * above already shows her (owner, Dec 2026: it “kinda jumps every time”). */
+  seal?: "stamp" | "still" | "none";
+}> = ({ look, momentKey, art, plate, artFilter, title, eyebrow, portrait, portraitAlt, onClose, footer, children, pageKey, seal = "stamp" }) => {
   const [titled, setTitled] = useState<string | null>(null);
   const [enlarged, setEnlarged] = useState(false);
   const showTitle = titled !== momentKey;
@@ -115,8 +118,8 @@ export const MaidenWindow: React.FC<{
               style={{ maxHeight: plate === "wide" && art ? "calc(100% - 56.25vw - 140px)" : "58%", minHeight: plate === "wide" ? "40%" : undefined }}
             >
               <ThemeFrame theme={theme} />
-              <Medallion url={portrait} glyph={look.glyph} alt={portraitAlt} size={76} />
-              <div key={pageKey} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-2 pt-11">
+              {seal !== "none" && <Medallion url={portrait} glyph={look.glyph} alt={portraitAlt} size={76} still={seal === "still"} />}
+              <div key={pageKey} className={cx("relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-2", seal === "none" ? "pt-6" : "pt-11")}>
                 {eyebrow && <p className="text-center text-[11px] font-bold uppercase tracking-[0.24em] text-[color:var(--book-ink)]">{eyebrow}</p>}
                 <h2 className="mt-1 text-center font-heading text-[22px] leading-tight text-ink">{title}</h2>
                 <ThemeDivider theme={theme} small className="mt-2" />

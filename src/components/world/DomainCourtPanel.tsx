@@ -6,7 +6,10 @@ import React, { useState } from "react";
 import { formatNum } from "../../utils/formatNum";
 import { sceneText } from "../ui/SceneText";
 import type { GameState, PillKey, ResourceKey } from "../../types/game";
-import type { DomainStage } from "../../types/companionStory";
+import type { DomainPetitionOption, DomainStage } from "../../types/companionStory";
+import { SpoilChips } from "./SpoilsCard";
+import { captureRewardOrigin, emitItemBurst, emitStatBurst } from "../RewardFlyOverlay";
+import { queueRewardBurst } from "../../game/engine";
 import { RESOURCES } from "../../data/craftingData";
 import { PILLS } from "../../data/gameData";
 import {
@@ -22,7 +25,7 @@ import {
   shortName,
   WEDDING_BOND_SCENES,
 } from "../../data/domains";
-import { Button, EmptyState, Panel, ScrollHeader, Seal, cx } from "../ui";
+import { Button, EmptyState, Panel, ScrollHeader, Seal, cx, resolveItemArt } from "../ui";
 import { Collapse, ReqChip } from "../companions/shared";
 import { formatDuration } from "../../data/timedActions";
 import { WeddingPages, type WeddingPage } from "../companions/WeddingPages";
@@ -43,6 +46,7 @@ export interface DomainActions {
   handleSpendNight: (realmId: string, nightId: string, answer?: number) => void;
   handleClaimRegalia: (realmId: string, slot: import("../../data/realmHalls/types").RegaliaSlot) => void;
   handleHoldCourt: (realmId: string) => void;
+  handleClaimCourt: (realmId: string) => void;
   handleResolveDomainPetition: (realmId: string, optionIndex: number) => void;
   handleSwearPact: (realmId: string) => void;
   handleWedDomain: (realmId: string, residence: "domain" | "sect") => void;
@@ -53,6 +57,48 @@ export interface DomainActions {
 }
 
 const STAGE_GLYPH: Record<DomainStage, string> = { aligned: "盟", sworn: "誓", pact: "契", wed: "囍" };
+
+/** What opened a hidden choice at court (a petition option's req), in a few words. */
+export function reqNote(r: NonNullable<DomainPetitionOption["req"]>): string {
+  if (r.minAffection) return "her affection opened this";
+  if (r.minAwe) return "her awe opened this";
+  if (r.minCorruption) return "her darker side opened this";
+  return "your past deeds opened this";
+}
+
+type PendingCourt = NonNullable<NonNullable<GameState["domainCourts"]>[string]["pendingCourt"]>;
+
+/** The tribute flying from the claim button: stones to their counter, her realm's goods and the Insight into the
+ * loot feed, her Affection rising where you tapped. Call it just before claiming. */
+export function celebrateTribute(t: PendingCourt): void {
+  const origin = captureRewardOrigin() ?? { x: window.innerWidth / 2, y: window.innerHeight * 0.6 };
+  queueRewardBurst("stones", t.stones, 0);
+  if (t.resourceKey && t.resourceQty) {
+    const name = RESOURCES[t.resourceKey as ResourceKey]?.name ?? t.resourceKey;
+    emitItemBurst([{ src: resolveItemArt("resource", t.resourceKey).src, name, qty: t.resourceQty }], origin, { lift: 90, size: 30 });
+  }
+  if (t.insight) queueRewardBurst("insight", t.insight, 260);
+  if (t.missed) emitStatBurst([{ key: "affection", amount: t.missed, label: "Affection" }], origin);
+}
+
+/** The rest of a tribute, beside the stones and goods: her favour, the news's insight, her missing you. */
+export const TributeExtras: React.FC<{ t: PendingCourt }> = ({ t }) => (
+  <>
+    <li className="flex items-center gap-1.5 rounded-full bg-paper-4 py-1 pl-1.5 pr-2.5 text-[12.5px] font-semibold tabular-nums text-ink-2">
+      <span aria-hidden className="font-heading text-[14px] text-[color:var(--book-ink)]">恩</span>+{t.favour} favour
+    </li>
+    {t.insight ? (
+      <li className="flex items-center gap-1.5 rounded-full bg-paper-4 py-1 pl-1.5 pr-2.5 text-[12.5px] font-semibold tabular-nums text-ink-2">
+        <span aria-hidden className="font-heading text-[14px] text-jade">悟</span>+{t.insight} Insight
+      </li>
+    ) : null}
+    {t.missed ? (
+      <li className="flex items-center gap-1.5 rounded-full bg-vermilion/10 py-1 pl-1.5 pr-2.5 text-[12.5px] font-semibold tabular-nums text-vermilion">
+        <span aria-hidden>♥</span>+{t.missed} Affection
+      </li>
+    ) : null}
+  </>
+);
 
 /** Renders *actions* in italics. */
 const Prose: React.FC<{ text: string }> = ({ text }) => (
@@ -71,9 +117,12 @@ export const DomainCourtPanel: React.FC<{
   now: number;
   actions: DomainActions;
   onTalk: (companionId: string) => void;
-  /** Inside her hall (RealmHall.tsx): the hall shows her court's name and your bond, so the first window goes. */
+  /** Inside her hall (RealmHall.tsx): the hall shows her court's name and your bond, so the first window goes;
+   * holding court and hearing a petition play as her court's scene (onHold, onHearPetition). */
   bare?: boolean;
-}> = ({ game, realmId, now, actions, onTalk, bare }) => {
+  onHold?: () => void;
+  onHearPetition?: () => void;
+}> = ({ game, realmId, now, actions, onTalk, bare, onHold, onHearPetition }) => {
   const [pages, setPages] = useState<WeddingPage[] | null>(null);
   const court = getDomainCourt(realmId);
   const stage = domainStage(game, realmId);
@@ -187,7 +236,7 @@ export const DomainCourtPanel: React.FC<{
       </Panel>}
 
       {/* Last scene */}
-      {p.lastScene && (
+      {p.lastScene && !bare && (
         <Panel animate className={herPaper}>
           {frame}
           <ScrollHeader title={p.lastScene.title} />
@@ -199,8 +248,17 @@ export const DomainCourtPanel: React.FC<{
         </Panel>
       )}
 
-      {/* Petition before the court */}
-      {petition && (
+      {/* Petition before the court: in her hall, a door to her court's scene. */}
+      {petition && bare && onHearPetition && (
+        <Panel animate className={herPaper}>
+          {frame}
+          <ScrollHeader title={petition.title} meta={throneOrder === null ? "Petition" : `Petition · Order +${COURT_ORDER_GAIN}`} />
+          <Button fx="shimmer" variant="primary" block size="sm" onClick={onHearPetition}>
+            Hear the petition
+          </Button>
+        </Panel>
+      )}
+      {petition && !(bare && onHearPetition) && (
         <Panel animate className={herPaper}>
           {frame}
           <ScrollHeader title={petition.title} meta={throneOrder === null ? "Petition" : `Petition · Order +${COURT_ORDER_GAIN}`} />
@@ -209,9 +267,9 @@ export const DomainCourtPanel: React.FC<{
           <div className="mt-3 space-y-2">
             {petition.options.map((opt, i) =>
               petitionOptionVisible(opt, her, game) ? (
-                <Button key={i} variant={opt.req ? "gold" : "ghost"} block size="sm" className="!h-auto !min-h-[40px] whitespace-normal py-2 text-left" onClick={() => actions.handleResolveDomainPetition(realmId, i)}>
-                  {opt.req ? "✦ " : ""}
+                <Button key={i} variant="ghost" block size="sm" className="!h-auto !min-h-[40px] whitespace-normal py-2 text-left" onClick={() => actions.handleResolveDomainPetition(realmId, i)}>
                   {opt.label}
+                  {opt.req ? <span className="ml-1 text-[11px] font-normal text-ink-3">· {reqNote(opt.req)}</span> : null}
                 </Button>
               ) : null
             )}
@@ -233,14 +291,48 @@ export const DomainCourtPanel: React.FC<{
             Tribute ≈ +{tribute.stones} Stones · +{courtFavour(game, realmId)} favour · news · petitions
           </p>
         )}
-        <div className="mt-3 flex gap-2">
-          <Button fx={readyIn === 0 && !petition ? "shimmer" : undefined} variant="jade" size="sm" className="flex-1" disabled={readyIn > 0 || Boolean(petition)} onClick={() => actions.handleHoldCourt(realmId)}>
-            {petition ? "Petition waiting" : readyIn > 0 ? `Court again in ${formatDuration(readyIn)}` : "Hold court"}
-          </Button>
-          <Button variant="ghost" size="sm" onClick={() => onTalk(her.id)}>
-            Talk to {short}
-          </Button>
-        </div>
+        {p.pendingCourt ? (
+          // The tribute laid before the throne, waiting to be taken.
+          <div className="mt-3 rounded-md bg-paper-4/70 p-3">
+            <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[color:var(--book-ink)]">Tribute waiting</p>
+            <SpoilChips
+              stones={p.pendingCourt.stones}
+              resources={p.pendingCourt.resourceKey && p.pendingCourt.resourceQty ? [{ key: p.pendingCourt.resourceKey, qty: p.pendingCourt.resourceQty }] : []}
+              extra={<TributeExtras t={p.pendingCourt} />}
+            />
+            <Button
+              fx="shimmer"
+              variant="gold"
+              block
+              size="sm"
+              className="mt-3"
+              onClick={() => {
+                celebrateTribute(p.pendingCourt!);
+                actions.handleClaimCourt(realmId);
+              }}
+            >
+              Claim tribute
+            </Button>
+          </div>
+        ) : (
+          <div className="mt-3 flex gap-2">
+            <Button
+              fx={readyIn === 0 && !petition ? "shimmer" : undefined}
+              variant="jade"
+              size="sm"
+              className="flex-1"
+              disabled={readyIn > 0 || Boolean(petition)}
+              onClick={() => (onHold ? onHold() : actions.handleHoldCourt(realmId))}
+            >
+              {petition ? "Petition waiting" : readyIn > 0 ? `Court again in ${formatDuration(readyIn)}` : "Hold court"}
+            </Button>
+            {!bare && (
+              <Button variant="ghost" size="sm" onClick={() => onTalk(her.id)}>
+                Talk to {short}
+              </Button>
+            )}
+          </div>
+        )}
       </Panel>
 
       {/* Next step: questline → pact → wedding */}

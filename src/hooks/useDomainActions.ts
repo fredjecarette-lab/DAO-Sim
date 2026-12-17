@@ -3,30 +3,23 @@
 
 import { courtReq } from "../game/realmOath";
 import { laterText } from "../data/storyQuests";
-import { installDreams } from "../data/dreams";
 import { advanceDream, dreamProgress, getDream, tellDream } from "../game/dreams";
 import type { Dispatch, SetStateAction } from "react";
 import type { Companion, DomainCourtProgress, GameState, PillKey, ResourceKey } from "../types/game";
 import { computeRomanceStage } from "../data/gameData";
 import {
-  DOMAIN_TUNING,
   courtProgress,
-  courtReadyIn,
-  courtTribute,
   domainStage,
   getDomainCourt,
-  nextDomainNews,
-  nextDomainPetition,
   petitionOptionVisible,
   pick,
-  nextGrowthGreeting,
   shortName,
   WEDDING_BOND_SCENES,
 } from "../data/domains";
 import { appendLog, clampStat, queueRewardBurst } from "../game/engine";
 import { sound } from "../utils/sound";
 import { withCourtOrder } from "../game/realmCourts";
-import { askTopic, claimRegalia, courtFavour, HALL_TUNING, readPlaceNote, spendNight, takeStroll } from "../game/realmHall";
+import { askTopic, claimCourt, claimRegalia, HALL_TUNING, holdCourt, readPlaceNote, spendNight, takeStroll } from "../game/realmHall";
 import type { RegaliaSlot } from "../data/realmHalls/types";
 
 const addFlag = (flags: string[], f?: string) => (f && !flags.includes(f) ? [...flags, f] : flags);
@@ -53,59 +46,22 @@ export function useDomainActions(game: GameState, setGame: Dispatch<SetStateActi
 
   const handleHoldCourt = (realmId: string) => {
     setGame((prev) => {
-      const court = getDomainCourt(realmId);
-      const stage = domainStage(prev, realmId);
-      const now = Date.now();
-      if (!court || !stage || prev.currentLocationId !== realmId || prev.activeTravel) return prev;
-      if (courtReadyIn(prev, realmId, now) > 0) return prev;
-      const her = prev.companions.find((c) => c.id === court.companionId);
-      if (!her) return prev;
+      const next = holdCourt(prev, realmId, Date.now());
+      if (!next) return prev;
       sound.harvest();
+      return next;
+    });
+  };
 
-      const p = courtProgress(prev, realmId);
-      const tribute = courtTribute(prev, realmId, now);
-      const news = nextDomainNews(prev, court);
-      const petition = p.openPetition ? null : nextDomainPetition(prev, court);
-      const missedYou = p.lastVisitAt > 0 && now - p.lastVisitAt >= 8 * 3_600_000;
-      // A greeting that notices how far the Sovereign has come plays once, before the usual ones.
-      const growth = nextGrowthGreeting(prev, court, p.growthSeen);
-      installDreams();
-      const greeting = growth?.text ?? pick(court.greetings[stage], p.visits + prev.day) ?? "";
-
-      const parts = [
-        greeting,
-        `Tribute laid before you: +${tribute.stones} Spirit Stones${tribute.resourceKey && tribute.resourceQty > 0 ? ` and ${tribute.resourceQty} realm goods` : ""}.`,
-      ];
-      if (news) parts.push(`News of the realm: ${news.title}: ${news.text}`);
-      if (missedYou) parts.push(`${shortName(her.name)} missed you (+${DOMAIN_TUNING.missedYouAffection} Affection).`);
-
-      queueRewardBurst("stones", tribute.stones, 0);
-      const resources = { ...prev.resources };
-      if (tribute.resourceKey && tribute.resourceQty > 0) {
-        const k = tribute.resourceKey as ResourceKey;
-        resources[k] = (resources[k] ?? 0) + tribute.resourceQty;
-      }
-
-      return {
-        ...prev,
-        stones: prev.stones + tribute.stones,
-        resources,
-        insightPoints: prev.insightPoints + (news ? 1 : 0),
-        companions: missedYou
-          ? updateCompanion(prev.companions, her.id, (c) => ({ ...c, affection: clampStat(c.affection + DOMAIN_TUNING.missedYouAffection) }))
-          : prev.companions,
-        domainCourts: patchCourt(prev, realmId, {
-          favour: (p.favour ?? 0) + courtFavour(prev, realmId),
-          favourEarned: (p.favourEarned ?? 0) + courtFavour(prev, realmId),
-          visits: p.visits + 1,
-          lastVisitAt: now,
-          newsRead: news ? [...p.newsRead, news.id] : p.newsRead,
-          growthSeen: growth ? [...(p.growthSeen ?? []), growth.id] : p.growthSeen,
-          openPetition: p.openPetition ?? petition?.id ?? null,
-          lastScene: { title: `Court at ${court.courtName}`, text: parts.filter(Boolean).join("\n\n") },
-        }),
-        log: appendLog(prev.log, prev.day, `Held court at ${court.courtName} (+${tribute.stones} Stones${news ? `, news: ${news.title}` : ""}).`),
-      };
+  /** Take the tribute laid before her throne: it flies up to your stores. */
+  const handleClaimCourt = (realmId: string) => {
+    setGame((prev) => {
+      const t = courtProgress(prev, realmId).pendingCourt;
+      const next = claimCourt(prev, realmId);
+      if (!t || !next) return prev;
+      // The tribute flies to your stores from the button (DomainCourtPanel celebrateTribute).
+      sound.harvest();
+      return next;
     });
   };
 
@@ -321,6 +277,7 @@ export function useDomainActions(game: GameState, setGame: Dispatch<SetStateActi
     handleTellDream,
     handleAdvanceDream,
     handleHoldCourt,
+    handleClaimCourt,
     handleResolveDomainPetition,
     handleSwearPact,
     handleWedDomain,

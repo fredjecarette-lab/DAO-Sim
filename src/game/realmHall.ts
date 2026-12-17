@@ -5,7 +5,21 @@
 
 import type { DomainStage } from "../types/companionStory";
 import type { GameState, GearInstance, ResourceKey } from "../types/game";
-import { courtProgress, domainStage, DOMAIN_STAGE_ORDER, getDomainCourt, stageAtLeast } from "../data/domains";
+import {
+  courtProgress,
+  courtReadyIn,
+  courtTribute,
+  domainStage,
+  DOMAIN_STAGE_ORDER,
+  DOMAIN_TUNING,
+  getDomainCourt,
+  nextDomainNews,
+  nextDomainPetition,
+  nextGrowthGreeting,
+  pick,
+  stageAtLeast,
+} from "../data/domains";
+import { installDreams } from "../data/dreams";
 import { realmHall } from "../data/realmHalls";
 import type { RealmPlaceDef, RealmStrollDef, RealmTopicDef, RegaliaSlot } from "../data/realmHalls/types";
 import { REALM_OUTPOSTS } from "../data/worldData";
@@ -99,6 +113,84 @@ export function unreadNotes(state: GameState, realmId: string): number {
   if (!hall || !domainStage(state, realmId)) return 0;
   const open = notesOpen(state, realmId);
   return hall.places.reduce((n, pl) => n + Math.max(0, open - notesRead(state, realmId, pl.id)), 0);
+}
+
+// ---------- Holding court ----------
+
+/** Hold court: she greets you, the news is told, a petition may come before you, and her realm lays its tribute
+ * before the throne, waiting to be claimed (claimCourt). A tribute left unclaimed is taken at the next court. */
+export function holdCourt(state: GameState, realmId: string, now: number): GameState | null {
+  const court = getDomainCourt(realmId);
+  const stage = domainStage(state, realmId);
+  if (!court || !stage || state.currentLocationId !== realmId || state.activeTravel) return null;
+  if (courtReadyIn(state, realmId, now) > 0) return null;
+  const her = state.companions.find((c) => c.id === court.companionId);
+  if (!her) return null;
+  const s = courtProgress(state, realmId).pendingCourt ? claimCourt(state, realmId) ?? state : state;
+  const p = courtProgress(s, realmId);
+  const tribute = courtTribute(s, realmId, now);
+  const news = nextDomainNews(s, court);
+  const petition = p.openPetition ? null : nextDomainPetition(s, court);
+  const missedYou = p.lastVisitAt > 0 && now - p.lastVisitAt >= 8 * 3_600_000;
+  // A greeting that notices how far the Sovereign has come plays once, before the usual ones.
+  const growth = nextGrowthGreeting(s, court, p.growthSeen);
+  installDreams();
+  const greeting = growth?.text ?? pick(court.greetings[stage], p.visits + s.day) ?? "";
+  const goods = tribute.resourceKey && tribute.resourceQty > 0;
+  return {
+    ...s,
+    domainCourts: {
+      ...(s.domainCourts ?? {}),
+      [realmId]: {
+        ...p,
+        visits: p.visits + 1,
+        lastVisitAt: now,
+        newsRead: news ? [...p.newsRead, news.id] : p.newsRead,
+        growthSeen: growth ? [...(p.growthSeen ?? []), growth.id] : p.growthSeen,
+        openPetition: p.openPetition ?? petition?.id ?? null,
+        lastScene: null,
+        pendingCourt: {
+          greeting,
+          stones: tribute.stones,
+          ...(goods ? { resourceKey: tribute.resourceKey, resourceQty: tribute.resourceQty } : {}),
+          favour: courtFavour(s, realmId),
+          ...(news ? { news: { title: news.title, text: news.text }, insight: 1 } : {}),
+          ...(missedYou ? { missed: DOMAIN_TUNING.missedYouAffection } : {}),
+        },
+      },
+    },
+    log: appendLog(s.log, s.day, `Held court at ${court.courtName}${news ? ` (news: ${news.title})` : ""}.`),
+  };
+}
+
+/** Take the tribute laid before the throne: stones, her realm's goods, her favour, the news's insight, and the
+ * Affection of a woman who missed you. */
+export function claimCourt(state: GameState, realmId: string): GameState | null {
+  const court = getDomainCourt(realmId);
+  const p = courtProgress(state, realmId);
+  const t = p.pendingCourt;
+  if (!court || !t) return null;
+  const resources = { ...state.resources };
+  if (t.resourceKey && t.resourceQty) resources[t.resourceKey as ResourceKey] = (resources[t.resourceKey as ResourceKey] ?? 0) + t.resourceQty;
+  return {
+    ...state,
+    stones: state.stones + t.stones,
+    resources,
+    insightPoints: state.insightPoints + (t.insight ?? 0),
+    companions: t.missed
+      ? state.companions.map((c) => {
+          if (c.id !== court.companionId) return c;
+          const next = { ...c, affection: clampStat(c.affection + t.missed!) };
+          next.romanceStage = computeRomanceStage(next);
+          return next;
+        })
+      : state.companions,
+    domainCourts: {
+      ...(state.domainCourts ?? {}),
+      [realmId]: { ...p, favour: (p.favour ?? 0) + t.favour, favourEarned: (p.favourEarned ?? 0) + t.favour, pendingCourt: null },
+    },
+    log: appendLog(state.log, state.day, `Took the tribute at ${court.courtName} (+${t.stones} Stones).`),
+  };
 }
 
 // ---------- Things to ask her about ----------

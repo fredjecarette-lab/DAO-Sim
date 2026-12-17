@@ -61,10 +61,17 @@ export const HERO_POSE_SCALE: Record<string, number> = {
   tempering_rest: 0.93,
   tempering_yield: 0.93,
 };
+/** Seated stances whose robes spread down to the picture's foot: lifted this share of the figure's box so he sits on
+ *  the floor rather than in it (owner, Dec 2026: “rest pose in alchemy sinks through the floor”). */
+export const HERO_POSE_LIFT: Record<string, number> = {
+  alchemy_rest: 0.06,
+};
 /** Style for a pose picture: scaled down to match the work poses where painted bigger (still, never animated). */
 export const heroPoseStyle = (poseId: string): { transform: string; transformOrigin: string } | undefined => {
   const s = HERO_POSE_SCALE[poseId];
-  return s ? { transform: `scale(${s})`, transformOrigin: "50% 100%" } : undefined;
+  const lift = HERO_POSE_LIFT[poseId];
+  if (!s && !lift) return undefined;
+  return { transform: `${lift ? `translateY(-${lift * 100}%) ` : ""}scale(${s ?? 1})`, transformOrigin: "50% 100%" };
 };
 
 /** The Sovereign's extra stances at a craft, where painted ("mid" copies, drawn in a scene), with their scale. */

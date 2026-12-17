@@ -70,6 +70,8 @@ interface WorldTravelViewProps {
   onCompleteSideQuest: (questId: string) => void;
   onToggleRealmOutpost: (realmId: string) => void;
   onVisitDomain: (companionId: string) => void;
+  /** Talk with her where you stand (inside her hall): the talk opens over it and closing it brings you back. */
+  onTalkHere?: (companionId: string) => void;
   /** Domain courts (hold court, petitions, pact, wedding). */
   domainActions?: DomainActions;
   /** Phase 7: sell surplus items to the city merchant. */
@@ -123,6 +125,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
   onCompleteSideQuest,
   onToggleRealmOutpost,
   onVisitDomain,
+  onTalkHere,
   domainActions,
   openCourt,
   onCourtOpened,
@@ -522,7 +525,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
           realmId={currentRealm.id}
           now={now}
           actions={domainActions}
-          onTalk={onVisitDomain}
+          onTalk={onTalkHere ?? onVisitDomain}
           onClose={() => setInside(false)}
           quarters={{
             outpost: { name: currentRealmOutpost.outpostName, note: progress.active ? `${progress.totalCycles}× gathered` : "Idle", body: outpostBody(true) },

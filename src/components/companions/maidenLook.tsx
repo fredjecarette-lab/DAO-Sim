@@ -37,9 +37,10 @@ export function maidenLook(companionId?: string): MaidenLook | undefined {
 }
 
 /** Her portrait ringed in her ink with her glyph's seal, set half over the top edge of the window below it. */
-export const Medallion: React.FC<{ url?: string; glyph?: string; alt: string; size?: number }> = ({ url, glyph, alt, size = 96 }) => (
+export const Medallion: React.FC<{ url?: string; glyph?: string; alt: string; size?: number; still?: boolean }> = ({ url, glyph, alt, size = 96, still }) => (
   <div className="absolute left-1/2 top-0 z-[1] -translate-x-1/2 -translate-y-1/2" style={{ width: size, height: size }}>
-    <div className="cq-seal relative h-full w-full">
+    {/* Stamped in once; where it would play again on every window, it stands still. */}
+    <div className={still ? "relative h-full w-full" : "cq-seal relative h-full w-full"}>
       {url ? (
         <DaoImg src={smallArt(url) ?? url} alt={alt} className="cs-medallion h-full w-full rounded-full object-cover object-top" />
       ) : (

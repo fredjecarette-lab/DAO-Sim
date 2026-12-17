@@ -4577,6 +4577,10 @@ export default function App() {
             onStartMission={handleStartMission}
             onClaimMission={handleClaimMission}
             onVisitDomain={handleVisitDomain}
+            onTalkHere={(id) => {
+              setChatError(null);
+              setActiveChatId(id);
+            }}
             domainActions={domainActions}
             openCourt={courtReq}
             onCourtOpened={() => setCourtReq(null)}

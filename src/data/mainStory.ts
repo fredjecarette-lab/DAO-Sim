@@ -108,9 +108,9 @@ export const CHAPTER_RECALLS: Record<number, Record<string, string>> = {
     lin_yue_sheltered:
       "Lin Yue has stopped flinching at footsteps on the stair. The evening the Script set for her death came and went while she was grinding herbs in your kitchen, and she never knew.",
     lin_yue_anchor_held:
-      "There is a lamp in the quiet room beside the vein every night now. Lin Yue tends it, and her brother's luck, tethered to your courtyard, tugs at the edge of your Fate Sight whenever he draws his sword.",
+      "Three broken swords still lie on your stair where the Lin clan's men dropped them, and Lin Yue sleeps soundly without knowing why. Your fist stays closed round the knot in her thread. Whenever her brother draws his sword far away it tugs, and her death stays worth nothing to the Script.",
     lin_yue_rescued_by_villain:
-      "The valley still tells the story of the 'demon' who saved Lin Feng's sister, and every telling makes you a little kinder. Lin Yue tells it best. The Script, which wrote her evening very differently, has gone quiet about her for now.",
+      "The valley still tells the story of the ‘demon’ who saved Lin Feng's sister, and every telling makes you a little kinder. Lin Yue tells it best. The Script, which wrote her evening very differently, has gone quiet about her for now.",
   },
   3: {
     lin_feng_released:
@@ -118,15 +118,15 @@ export const CHAPTER_RECALLS: Record<number, Record<string, string>> = {
     lin_feng_harvested:
       "The first Son of Destiny's fortune still hums in your meridians like a second pulse. Below Azure Mist an ordinary young man is learning to live with an empty ring, and the Script has smeared his name and moved on.",
     lin_feng_exploited:
-      "Lin Yue walks in her brother's luck now: the sick she tends recover a little faster than they should. Lin Feng is climbing again, grateful and hungry, and you have marked his thread for a later season.",
+      "Lin Yue walks in her brother's luck now: the sick she tends recover a little faster than they should. Lin Feng is climbing again on his own two feet, and if the Script tries to feed him a second time, you will know exactly where to come and collect.",
   },
   4: {
     chu_tianming_released:
       "Every lotus in the Gorge bloomed at once the day you let Chu Tianming's charm go, and the springs still smell faintly of peach. He has gone to court someone the slow way, and for once the Script has nothing to say about it.",
     chu_tianming_harvested:
-      "The peach-blossom fortune you inhaled in the Gorge has not quite settled: envoys lose their place mid-sentence when you smile, and you have learned to smile carefully. Chu Tianming sings for his supper in border taverns, and is sometimes refused.",
+      "The peach-blossom charm you tore out in the Gorge has not quite settled: envoys lose their place mid-sentence when you smile, and you have learned to smile carefully. It has not chosen for anyone since. Chu Tianming sings for his supper in border taverns, and is sometimes refused.",
     chu_tianming_exploited:
-      "The first of Chu Tianming's lucky finds arrived this month: a sealed manual from a sect that once laughed at Cloudpeak, wrapped in a grateful letter. He has no idea whose doorstep his luck keeps tripping over.",
+      "The first of Chu Tianming's lucky finds arrived this month: a sealed manual in your own hand, carried off your burning mountain ten thousand years ago by a sect that still laughs at Cloudpeak, wrapped in a grateful letter. He has no idea whose doorstep his luck keeps tripping over.",
   },
   5: {
     fang_yi_released:
@@ -156,7 +156,7 @@ export const CHAPTER_RECALLS: Record<number, Record<string, string>> = {
     duan_lie_released:
       "Duan Lie wrote to ask what grows in stony ground. His ten thousand remembered battles are at rest, and the Wastes are quieter than they have been in a generation.",
     duan_lie_harvested:
-      "Sometimes, on the edge of sleep, you remember a battle you never fought: the war-god's victories, still settling in your soul. Duan Lie has gone home mortal and empty, and his twelve banners have scattered.",
+      "Sometimes, on the edge of sleep, you remember a battle you never fought: the war-god's borrowed victories, settling in your soul beside the names of the sons who paid for them. Duan Lie has gone home mortal and lighter, and his twelve banners have gone home to their villages.",
     duan_lie_exploited:
       "Duan Lie drills a war-god's army in your name now, against the sky that used him. He thinks the war was his idea. You have not corrected him.",
   },
@@ -166,7 +166,7 @@ export const CHAPTER_RECALLS: Record<number, Record<string, string>> = {
     ye_xuan_harvested:
       "The Abyss still bows when your name is spoken, to the guest who walked out of the eclipse carrying a bloodline Heaven spent nineteen years growing. The hidden emperor is only a foundling again.",
     ye_xuan_exploited:
-      "The Velvet Abyss has two thrones and one master, and both crowned heads write to you before they write to each other. Ye Xuan wears his prince's crown carefully, as if it might be taken back.",
+      "The Velvet Abyss has two thrones now, and both crowned heads answer your letters before they answer each other's. Ye Xuan wears his prince's crown carefully, as if it might be taken back, and Ye Mo watches him wear it with something very like pride.",
   },
   10: {
     cang_released:
@@ -174,7 +174,9 @@ export const CHAPTER_RECALLS: Record<number, Record<string, string>> = {
     cang_devoured:
       "Ten thousand years of stolen time sit heavy in your soul, and every clock in the Tribunal stopped at the hour Cang crumbled. Heaven has lost the hand that ruled the Upper Realm for it.",
     cang_kept:
-      "The Upper Tribunal still sits and still judges, and does not know whose verdicts it reads aloud. Cang knows. He signs each one with a hand that has stopped shaking.",
+      "The Upper Tribunal still sits and still judges, and does not know whose verdicts it reads aloud. Cang knows. He signs each one with a hand that has stopped shaking, and the first of them reversed every Correction he ever sealed.",
+    ch9_cang_confessed:
+      "The Verdict Hall stands empty, its chairs turned to the wall, and your first disciple is an old mortal now, carrying stones to a burned village. He read the Script's crimes aloud for three days. No one in the Upper Realm will ever be able to say they did not hear.",
   },
   11: {
     xing_lan_unbound:
@@ -183,6 +185,8 @@ export const CHAPTER_RECALLS: Record<number, Record<string, string>> = {
       "The brightest fortune the Script ever wrote burns in you now, and Xing Lan, free and sharp-tongued, has taken to correcting your posture. Heaven has no favourite daughter any more.",
     xing_lan_allied:
       "Xing Lan still wears her golden thread and lies to Heaven with it daily on your behalf. She reports that the Script suspects nothing, and that this is the funniest thing she has ever done.",
+    ch10_xing_lan_ended:
+      "Heaven's beloved Saintess is dead and buried with every honour, and the Script has closed her book with a flourish. Xing Lan, one day older each morning and entirely unwatched, has taken to reading her own eulogies aloud at breakfast.",
   },
   12: {
     echoes_released:
@@ -191,6 +195,8 @@ export const CHAPTER_RECALLS: Record<number, Record<string, string>> = {
       "Eight heroes' stories are folded into your soul, and some nights you dream their endings. The Script has spent its last heroes. Only the author is left.",
     echoes_exploited:
       "Heaven's perfect heroes march ahead of your banner, silent and unwritten. The Script has spent its last heroes on you. Only the author is left.",
+    ch11_echoes_bestowed:
+      "Eight women the Script once wrote as prizes carry eight heroes' destinies now, and not one of them has spent a thread the way it was meant to be spent. The Script has spent its last heroes. Only the author is left.",
   },
 };
 

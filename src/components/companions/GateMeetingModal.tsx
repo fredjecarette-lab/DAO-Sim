@@ -10,7 +10,7 @@ import { getCompanionRecruitSteps } from "../../data/companionsRoster";
 import { Button } from "../ui";
 import { ParchmentDialog } from "../cultivate/ParchmentDialog";
 import { DaoImg } from "../DaoImg";
-import { ReqChip } from "./shared";
+import { ReqChip, type ReqItem } from "./shared";
 
 interface GateMeetingModalProps {
   companion: Companion | null;
@@ -52,12 +52,12 @@ export const GateMeetingModal: React.FC<GateMeetingModalProps> = (p) => {
   const idx = Math.min(p.stepIndex, Math.max(0, steps.length - 1));
   const step = steps[idx];
   const last = idx + 1 >= steps.length;
-  const reqs: { label: string; met: boolean }[] = [];
+  const reqs: { label: string; met: boolean; item?: ReqItem }[] = [];
   if (step?.reqStones) reqs.push({ label: `${step.reqStones} Stones`, met: p.stones >= step.reqStones });
   if (step?.reqPower) reqs.push({ label: `${step.reqPower} Power`, met: p.playerPower >= step.reqPower });
-  if (step?.reqPills) reqs.push({ label: `${step.reqPills} Qi Pill`, met: p.qiPillCount >= step.reqPills });
+  if (step?.reqPills) reqs.push({ label: `${step.reqPills} Qi Pill`, met: p.qiPillCount >= step.reqPills, item: { kind: "pill", key: "qiPill" } });
   (Object.entries(step?.reqHerbs ?? {}) as [CropKey, number][]).forEach(([k, amt]) =>
-    reqs.push({ label: `${amt} ${CROPS[k].name}`, met: (p.herbs[k] ?? 0) >= amt })
+    reqs.push({ label: `${amt} ${CROPS[k].name}`, met: (p.herbs[k] ?? 0) >= amt, item: { kind: "crop", key: k } })
   );
   const canAdvance = Boolean(step) && reqs.every((r) => r.met);
   const pronoun = c.gender === "male" ? "him" : "her";

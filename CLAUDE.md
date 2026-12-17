@@ -187,6 +187,10 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
 - Skills: Character › Life is each skill's record (level, what each level opens, mastery) with a button to where it is
   worked; the work happens at that place (halls, Spirit Vein, Training Grounds, the Shrine at the Mountain Gate, the Abode,
   the hunting grounds): `src/components/skills/skillPlaces.ts`. Link "go do X" buttons to the place, not to Life.
+- Where an item comes from: `data/itemSources.ts` (`whereToFind`), shown in the one item sheet (`character/ItemInfoSheet.tsx`,
+  with a button to each place) and the Menu's Find an item (`shell/ItemFinderSheet.tsx`). Anywhere a needed item is named, make
+  it tappable: `ReqChip item={...}`, `NeedChip`, `ItemLink` (a name inside a line of text) or `ItemIcon info`. A new way to
+  gain an item (a shop, a drop, a chest) gets a line in `whereToFind`.
 - The player's guide: `src/data/handbook.ts` and `src/components/GameplayGuideModal.tsx`; update them when
   a system changes.
 - Ideas for later: `docs/BACKLOG.md`.

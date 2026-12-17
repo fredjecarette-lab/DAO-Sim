@@ -68,6 +68,8 @@ export function oathStep(state: GameState, companionId: string, stage: number): 
 export interface NeedLine {
   label: string;
   met: boolean;
+  /** The item it asks for, if any (its chip opens the item's sheet). */
+  item?: { kind: "resource" | "crop" | "pill" | "scroll" | "dish"; key: string };
 }
 
 /** Each requirement of an oath stage, met or not (her Affection first). */
@@ -75,17 +77,17 @@ export function oathNeeds(state: GameState, step: MaidenQuestStep, affection: nu
   const lines: NeedLine[] = [{ label: `Aff ${step.reqAffection}`, met: affection >= step.reqAffection }];
   if (step.reqStones) lines.push({ label: `${step.reqStones.toLocaleString("en-GB")} Stones`, met: state.stones >= step.reqStones });
   if (step.reqPower) lines.push({ label: `${step.reqPower} Power`, met: playerPower >= step.reqPower });
-  if (step.reqIncense) lines.push({ label: `${step.reqIncense} Velvet Lotus Incense`, met: (state.pills.lotusIncense ?? 0) >= step.reqIncense });
+  if (step.reqIncense) lines.push({ label: `${step.reqIncense} Velvet Lotus Incense`, met: (state.pills.lotusIncense ?? 0) >= step.reqIncense, item: { kind: "pill", key: "lotusIncense" } });
   for (const [k, n] of Object.entries(step.reqHerbs ?? {}) as [CropKey, number][])
-    lines.push({ label: `${n} ${CROPS[k]?.name ?? k}`, met: (state.herbs[k] ?? 0) >= n });
+    lines.push({ label: `${n} ${CROPS[k]?.name ?? k}`, met: (state.herbs[k] ?? 0) >= n, item: { kind: "crop", key: k } });
   for (const [k, n] of Object.entries(step.reqResources ?? {}) as [ResourceKey, number][])
-    lines.push({ label: `${n} ${RESOURCES[k]?.name ?? k}`, met: (state.resources[k] ?? 0) >= n });
+    lines.push({ label: `${n} ${RESOURCES[k]?.name ?? k}`, met: (state.resources[k] ?? 0) >= n, item: { kind: "resource", key: k } });
   for (const [k, n] of Object.entries(step.reqDishes ?? {}))
-    lines.push({ label: `${n} ${getDish(k)?.name ?? k}`, met: (state.lifeSkills?.dishes?.[k] ?? 0) >= n });
+    lines.push({ label: `${n} ${getDish(k)?.name ?? k}`, met: (state.lifeSkills?.dishes?.[k] ?? 0) >= n, item: { kind: "dish", key: k } });
   for (const [k, n] of Object.entries(step.reqPills ?? {}) as [PillKey, number][])
-    lines.push({ label: `${n} ${PILLS.find((p) => p.key === k)?.name ?? k}`, met: (state.pills[k] ?? 0) >= n });
+    lines.push({ label: `${n} ${PILLS.find((p) => p.key === k)?.name ?? k}`, met: (state.pills[k] ?? 0) >= n, item: { kind: "pill", key: k } });
   for (const [k, n] of Object.entries(step.reqScrolls ?? {}) as [ScrollKey, number][])
-    lines.push({ label: `${n} ${SCROLL_RECIPES.find((s) => s.key === k)?.name ?? k}`, met: (state.scrolls?.[k] ?? 0) >= n });
+    lines.push({ label: `${n} ${SCROLL_RECIPES.find((s) => s.key === k)?.name ?? k}`, met: (state.scrolls?.[k] ?? 0) >= n, item: { kind: "scroll", key: k } });
   return lines;
 }
 

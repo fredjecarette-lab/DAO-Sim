@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { ItemLink } from "../shell/ItemLink";
 import type { GameState, ResourceKey } from "../../types/game";
 import { REALMS, TECHNIQUES, calculateEconomyRates } from "../../data/gameData";
 import { RESOURCES } from "../../data/craftingData";
@@ -188,7 +189,16 @@ export const PathView: React.FC<PathViewProps> = ({
                     )}
                     {cost && (
                       <p className={cx("text-[11.5px] text-ink-3", sleek && "mt-1")}>
-                        Purify: {Object.entries(cost.items).map(([k, q]) => `${q} ${RESOURCES[k as ResourceKey]?.name ?? k}`).join(" + ")} + {formatQi(cost.stones)} stones
+                        Purify:{" "}
+                        {Object.entries(cost.items).map(([k, q], i) => (
+                          <React.Fragment key={k}>
+                            {i > 0 && " + "}
+                            <ItemLink kind="resource" itemKey={k}>
+                              {q} {RESOURCES[k as ResourceKey]?.name ?? k}
+                            </ItemLink>
+                          </React.Fragment>
+                        ))}{" "}
+                        + {formatQi(cost.stones)} stones
                       </p>
                     )}
                   </div>

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { showWhereToFind } from "../../data/itemSources";
 import { createPortal } from "react-dom";
 import "./campaign.css";
 import "./realmHall.css";
@@ -1015,9 +1016,14 @@ const Treasury: React.FC<{
                         {formatNum(cost.stones)} Stones
                       </span>
                       {cost.material && (
-                        <span className={cx("rounded-full px-2 py-0.5", (game.resources[cost.material.key] ?? 0) >= cost.material.qty ? "bg-jade/12 text-jade" : "bg-ink-2/10 text-ink-3")}>
+                        <button
+                          type="button"
+                          onClick={() => showWhereToFind("resource", cost.material!.key)}
+                          aria-label={`${cost.material.qty} ${matName}: where to find it`}
+                          className={cx("pressable rounded-full px-2 py-0.5 underline decoration-dotted underline-offset-2", (game.resources[cost.material.key] ?? 0) >= cost.material.qty ? "bg-jade/12 text-jade" : "bg-ink-2/10 text-ink-3")}
+                        >
                           {cost.material.qty} {matName}
-                        </span>
+                        </button>
                       )}
                     </div>
                     <Button

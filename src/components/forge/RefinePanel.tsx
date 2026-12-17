@@ -105,7 +105,7 @@ const Chips: React.FC<{ game: GameState; essence?: number; stones?: number; mats
     <div className="flex flex-wrap gap-1.5">
       {essence ? (
         <span className={cx(chip, tone(have("refining_essence") >= essence))} title="Refining Essence">
-          <ItemIcon kind="resource" itemKey="refining_essence" size={20} />
+          <ItemIcon kind="resource" itemKey="refining_essence" size={20} info />
           {sign}
           {essence}
           {!gain && <span className="font-normal opacity-70">/{formatNum(have("refining_essence"))}</span>}
@@ -113,7 +113,7 @@ const Chips: React.FC<{ game: GameState; essence?: number; stones?: number; mats
       ) : null}
       {(Object.entries(mats ?? {}) as [ResourceKey, number][]).map(([k, n]) => (
         <span key={k} className={cx(chip, tone(have(k) >= n))} title={resName(k)}>
-          <ItemIcon kind="resource" itemKey={k} size={20} />
+          <ItemIcon kind="resource" itemKey={k} size={20} info />
           {sign}
           {n} {resName(k)}
           {!gain && <span className="font-normal opacity-70">/{formatNum(have(k))}</span>}

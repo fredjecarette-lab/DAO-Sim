@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { ItemLink } from "../shell/ItemLink";
 import { useSleek } from "../../utils/uiStyle";
 import { Tag } from "../world/parts";
 import type { GameState, PillKey, ResourceKey } from "../../types/game";
@@ -197,7 +198,14 @@ export const MeridiansView: React.FC<MeridiansViewProps> = ({ game, onOpenAcupoi
                       <span className={game.stones >= cost.stones ? "" : "text-vermilion"}>{formatQi(cost.stones)} stones</span>
                       {" · "}
                       {formatDuration(cost.seconds * 1000)}
-                      {cost.item && ` · ${cost.item.qty}× ${itemName(cost.item.kind, cost.item.key)}`}
+                      {cost.item && (
+                        <>
+                          {" · "}
+                          <ItemLink kind={cost.item.kind} itemKey={cost.item.key}>
+                            {cost.item.qty}× {itemName(cost.item.kind, cost.item.key)}
+                          </ItemLink>
+                        </>
+                      )}
                     </p>
                   )}
                   {st === "locked" && <p className="text-[11.5px] text-ink-3">{sleek ? "After the previous" : "Needs the previous acupoint"}</p>}

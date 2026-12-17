@@ -19,6 +19,7 @@ import type { TailoredGiftKey } from "../../data/gameData";
 import { COMPANION_GIFT_CATALOG } from "../../data/gameData";
 import { DaoImg } from "../DaoImg";
 import { ItemIcon, cx } from "../ui";
+import { showWhereToFind, type SourceKind } from "../../data/itemSources";
 import "../../styles/sleek-companions.css";
 
 /* ------------------------------------------------------------------ helpers */
@@ -125,12 +126,18 @@ export const PortraitPair: React.FC<{ a?: Companion; b?: Companion; className?: 
   </span>
 );
 
-/** Requirement pill: jade with a tick when met, vermilion when still missing. */
-export const ReqChip: React.FC<{ label: string; met: boolean; /** Where it comes from (opens the where-to-find sheet). */ onFind?: () => void }> = ({
-  label,
-  met,
-  onFind,
-}) => {
+/** An item a requirement names: tapping the chip opens its sheet, on where to get it (data/itemSources.ts). */
+export type ReqItem = { kind: SourceKind; key: string };
+
+/** Requirement pill: jade with a tick when met, vermilion when still missing. Naming an item, it can be tapped. */
+export const ReqChip: React.FC<{
+  label: string;
+  met: boolean;
+  /** The item it asks for (opens its sheet). */
+  item?: ReqItem;
+  /** Or any other way to say where it comes from. */
+  onFind?: () => void;
+}> = ({ label, met, item, onFind }) => {
   const cls = cx(
     "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums",
     met ? "bg-jade/12 text-jade" : "bg-vermilion/10 text-vermilion"
@@ -141,9 +148,10 @@ export const ReqChip: React.FC<{ label: string; met: boolean; /** Where it comes
       {label}
     </>
   );
-  // A missing ingredient can be tapped to see where it is made or found.
-  return onFind && !met ? (
-    <button type="button" className={cx(cls, "underline decoration-dotted underline-offset-2")} onClick={onFind} aria-label={`${label}: where to find it`}>
+  const find = onFind ?? (item ? () => showWhereToFind(item.kind, item.key) : undefined);
+  // An ingredient can be tapped for its sheet: where it is made or found.
+  return find ? (
+    <button type="button" className={cx(cls, "pressable underline decoration-dotted underline-offset-2")} onClick={find} aria-label={`${label}: where to find it`}>
       {inner}
     </button>
   ) : (

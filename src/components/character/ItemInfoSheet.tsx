@@ -1,8 +1,9 @@
-// The one item sheet opened by tapping an item's icon outside the Bag (crafting, gathering, the forge, the shrine):
-// its picture, what it is, how many you hold and its lore notes (utils/itemInfo.ts). The Bag keeps its own sheet,
+// The one item sheet opened by tapping an item's icon or name outside the Bag (crafting, gathering, the forge, the
+// shrine, a missing ingredient, the item finder): its picture, what it is, how many you hold, where to get it (each
+// place a row that takes you there, data/itemSources.ts; first when opened from a shortfall) and its lore notes. The Bag keeps its own sheet,
 // with the actions for what you hold.
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import type { CropKey, GameState, PillKey, ResourceKey } from "../../types/game";
 import { CROPS, PILLS } from "../../data/gameData";
 import { FORGE_RECIPES, RARITY_STYLE, RESOURCES, SCROLL_RECIPES } from "../../data/craftingData";
@@ -20,7 +21,8 @@ import { formatNum } from "../../utils/formatNum";
 import { ItemHero, Sheet } from "../ui";
 import { SLOT_LABEL } from "./gear";
 import { ItemLoreNotes } from "./ItemLoreNotes";
-import { gatherSourcesOf } from "./BagTab";
+import { SourceList, ITEM_GO_EVENT } from "../shell/SourceList";
+import { whereToFind, type SourceKind } from "../../data/itemSources";
 import type { GearRarity } from "../../types/game";
 
 interface InfoView {
@@ -50,7 +52,7 @@ function viewOf(game: GameState, req: ItemInfoRequest): InfoView | null {
         desc: gearLore(r.id) ?? r.desc,
         italic: Boolean(gearLore(r.id)),
         effect: `+${formatNum(r.baseStats.power)} Power`,
-        facts: [r.dropOnly ? "Found, not forged" : "From the Artifact Forge"],
+        facts: [],
         held: game.inventoryGear.filter((g) => g.recipeId === r.id).length,
         lore: { kind: "gear", id: r.id },
       };
@@ -63,7 +65,7 @@ function viewOf(game: GameState, req: ItemInfoRequest): InfoView | null {
         kindLabel: "Pill",
         rarity: itemRarity("pill", key),
         desc: p.desc,
-        facts: ["From the Alchemy Hall"],
+        facts: [],
         held: game.pills[key as PillKey] ?? 0,
         lore: { kind: "pill", id: key },
       };
@@ -78,7 +80,7 @@ function viewOf(game: GameState, req: ItemInfoRequest): InfoView | null {
         kindLabel: seed ? "Seed" : "Spirit herb",
         rarity: itemRarity(kind, key),
         desc: seed ? `Grows ${c.name}.` : `${c.desc} Uses: ${c.uses}.`,
-        facts: [seed ? "From the seed shop" : "From the Spirit Garden"],
+        facts: [],
         held: seed ? game.seeds[key as CropKey] ?? 0 : game.herbs[key as CropKey] ?? 0,
         lore: seed ? null : { kind: "crop", id: key },
       };
@@ -86,7 +88,6 @@ function viewOf(game: GameState, req: ItemInfoRequest): InfoView | null {
     case "resource": {
       const r = RESOURCES[key as ResourceKey];
       if (!r) return null;
-      const nodes = gatherSourcesOf(key);
       const uses = NEW_RESOURCE_DEFS[key as keyof typeof NEW_RESOURCE_DEFS]?.uses;
       return {
         name: r.name,
@@ -94,10 +95,7 @@ function viewOf(game: GameState, req: ItemInfoRequest): InfoView | null {
         rarity: itemRarity("resource", key),
         desc: r.desc,
         effect: uses ? `Used for: ${uses}` : undefined,
-        facts: [
-          nodes.length ? `From ${nodes.slice(0, 3).map((n) => `${n.name} (${SKILL_DEFS[n.skill].name})`).join(", ")}` : "",
-          `Sells for ${formatNum(itemSellPrice("resource", key))} each`,
-        ].filter(Boolean),
+        facts: [`Sells for ${formatNum(itemSellPrice("resource", key))} each`],
         held: game.resources?.[key as ResourceKey] ?? 0,
         lore: { kind: "resource", id: key },
       };
@@ -111,7 +109,7 @@ function viewOf(game: GameState, req: ItemInfoRequest): InfoView | null {
         rarity: itemRarity("dish", key),
         desc: d.desc,
         effect: `Heals ${dishHeal(d)} in battle${d.effect?.buff ? ` · ${d.effect.buff.minutes}-min buff` : ""}`,
-        facts: [`From the Spirit Kitchen · sells for ${d.sellPrice}`],
+        facts: [`Sells for ${formatNum(d.sellPrice)} each`],
         held: game.lifeSkills?.dishes?.[d.id] ?? 0,
         lore: { kind: "dish", id: key },
       };
@@ -139,7 +137,7 @@ function viewOf(game: GameState, req: ItemInfoRequest): InfoView | null {
         kindLabel: s.kind === "combat" ? "Combat talisman" : s.kind === "companion" ? "Manual" : "Talisman",
         rarity: itemRarity("scroll", key),
         desc: s.desc,
-        facts: ["From the Talisman Pavilion"],
+        facts: [],
         held: game.scrolls?.[s.key] ?? 0,
         lore: { kind: "scroll", id: key },
       };
@@ -149,11 +147,25 @@ function viewOf(game: GameState, req: ItemInfoRequest): InfoView | null {
   }
 }
 
+/** Whether a full-screen scene (z 55+: a realm hall, a story moment) is open, so the sheet must sit above it. */
+function sceneOpen(): boolean {
+  if (typeof document === "undefined") return false;
+  return Array.from(document.querySelectorAll<HTMLElement>("[role=dialog]")).some((el) => {
+    // The layer's z-index may sit on the dialog or on a wrapper around it.
+    for (let n: HTMLElement | null = el; n && n !== document.body; n = n.parentElement) {
+      const z = parseInt(getComputedStyle(n).zIndex, 10);
+      if (!Number.isNaN(z)) return z >= 55;
+    }
+    return false;
+  });
+}
+
 /** Mounted once (App): listens for icon taps and shows the item. */
 export const ItemInfoSheet: React.FC<{ game: GameState; onLoreSeen?: (kind: LoreKind, id: string) => void }> = ({ game, onLoreSeen }) => {
   const [req, setReq] = useState<ItemInfoRequest | null>(null);
   const [open, setOpen] = useState(false);
   const [readAt, setReadAt] = useState(0);
+  const [overScene, setOverScene] = useState(false);
   // The newest game and callback, for the listener set up once.
   const live = useRef({ game, onLoreSeen });
   live.current = { game, onLoreSeen };
@@ -165,6 +177,7 @@ export const ItemInfoSheet: React.FC<{ game: GameState; onLoreSeen?: (kind: Lore
         const v = viewOf(g, r);
         if (!v) return;
         setReq(r);
+        setOverScene(sceneOpen());
         setOpen(true);
         const lore = v.lore;
         setReadAt(lore ? g.itemLoreSeen?.[`${lore.kind}:${lore.id}`] ?? 0 : 0);
@@ -174,10 +187,22 @@ export const ItemInfoSheet: React.FC<{ game: GameState; onLoreSeen?: (kind: Lore
   );
 
   const v = req ? viewOf(game, req) : null;
+  // Gear is looked up by its blueprint (the request's artKey); everything else by its key.
+  const sources = useMemo(
+    () => (req ? whereToFind(req.kind as SourceKind, req.kind === "gear" ? req.artKey ?? "" : req.key) : []),
+    [req]
+  );
+  // A row that sends you somewhere closes the sheet (SourceList), and so does going anywhere else from under it.
+  useEffect(() => {
+    const close = () => setOpen(false);
+    window.addEventListener(ITEM_GO_EVENT, close);
+    return () => window.removeEventListener(ITEM_GO_EVENT, close);
+  }, []);
   return (
     <Sheet
       open={open && Boolean(v)}
       onClose={() => setOpen(false)}
+      overScene={overScene}
       title={v?.name ?? ""}
       subtitle={
         v ? (
@@ -204,13 +229,21 @@ export const ItemInfoSheet: React.FC<{ game: GameState; onLoreSeen?: (kind: Lore
             rarity={req.kind === "gear" ? v.rarity : undefined}
             alt={v.name}
           />
-          {v.desc && <p className={`text-[13px] leading-relaxed text-ink-2${v.italic ? " italic" : ""}`}>{v.desc}</p>}
-          {v.effect && <p className="mt-1.5 text-[12.5px] font-semibold text-jade">{v.effect}</p>}
-          {v.facts.map((f) => (
-            <p key={f} className="mt-1 text-[12px] text-ink-3">
-              {f}
-            </p>
-          ))}
+          {req.find && <SourceList sources={sources} onGo={() => setOpen(false)} />}
+          <div className={req.find && sources.length ? "mt-4" : undefined}>
+            {v.desc && <p className={`text-[13px] leading-relaxed text-ink-2${v.italic ? " italic" : ""}`}>{v.desc}</p>}
+            {v.effect && <p className="mt-1.5 text-[12.5px] font-semibold text-jade">{v.effect}</p>}
+            {v.facts.map((f) => (
+              <p key={f} className="mt-1 text-[12px] text-ink-3">
+                {f}
+              </p>
+            ))}
+          </div>
+          {!req.find && sources.length > 0 && (
+            <div className="mt-4">
+              <SourceList sources={sources} onGo={() => setOpen(false)} />
+            </div>
+          )}
           {v.lore && <ItemLoreNotes game={game} lore={v.lore} readAt={readAt} />}
         </>
       )}

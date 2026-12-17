@@ -1,6 +1,7 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { markLoreSeen, tallyGains } from "./game/itemTally";
 import { ItemInfoSheet } from "./components/character/ItemInfoSheet";
+import { ItemFinderSheet } from "./components/shell/ItemFinderSheet";
 import { reignSignature, syncReign } from "./game/reign";
 import { chapterHeirloom, grantChapterHeirloom } from "./game/storyHeirloom";
 import { SmoothCollapse } from "./components/ui/SmoothCollapse";
@@ -74,7 +75,6 @@ import { RewardFlyOverlay, msSinceTap, setLootCountResolver } from "./components
 import { heldCountByName } from "./game/heldCount";
 import { SKILL_PLACE } from "./components/skills/skillPlaces";
 import { emitCraftLoot, emitFuseCelebration } from "./components/skills/craftLoot";
-import { WhereToFindSheet } from "./components/shell/WhereToFindSheet";
 import { CharacterCreatorModal } from "./components/CharacterCreatorModal";
 import { FullscreenDialogueModal } from "./components/FullscreenDialogueModal";
 import { PivotalSceneModal } from "./components/PivotalSceneModal";
@@ -670,6 +670,8 @@ export default function App() {
     () => !game.protagonist.customized
   );
   const [guideOpen, setGuideOpen] = useState(false);
+  const [finderOpen, setFinderOpen] = useState(false);
+  const closeFinder = useCallback(() => setFinderOpen(false), []);
   // “About the Script ›” and other links open the Guide at one chapter (handbook.ts openGuide), above any scene.
   const [guideChapter, setGuideChapter] = useState<string | null>(null);
   useEffect(() => {
@@ -4743,6 +4745,10 @@ export default function App() {
           setSamsaraOpen(true);
         }}
         onOpenCodex={() => handleActionJump("sect", "compendium")}
+        onOpenFinder={() => {
+          setMenuOpen(false);
+          setFinderOpen(true);
+        }}
         onOpenVentures={() => {
           setMenuOpen(false);
           setVenturesOpen(true);
@@ -4943,6 +4949,7 @@ export default function App() {
         onDefer={() => setActiveDispatch(null)}
       />
 
+      <ItemFinderSheet open={finderOpen} game={game} onClose={closeFinder} />
       <ItemInfoSheet game={game} onLoreSeen={(kind, id) => setGame((prev) => markLoreSeen(prev, kind, id))} />
       <GameplayGuideModal
         isOpen={guideOpen}
@@ -5068,7 +5075,6 @@ export default function App() {
       />
       <RewardFlyOverlay />
       <AcquiredStamp />
-      <WhereToFindSheet />
       {boot.phase !== "done" && <StartupScreen done={boot.done} total={boot.total} leaving={boot.phase === "leaving"} />}
     </div>
     </GameNavContext.Provider>

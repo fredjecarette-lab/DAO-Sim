@@ -9,13 +9,15 @@ export interface ItemInfoRequest {
   key: string;
   /** Gear: the recipe id (the key is its slot, as ItemIcon draws it). */
   artKey?: string;
+  /** Opened from a shortfall (a missing ingredient): where to get it comes first. */
+  find?: boolean;
 }
 
 type Listener = (req: ItemInfoRequest) => void;
 let listener: Listener | null = null;
 
-export function openItemInfo(kind: ItemKind, key: string, artKey?: string): void {
-  listener?.({ kind, key, artKey });
+export function openItemInfo(kind: ItemKind, key: string, artKey?: string, find?: boolean): void {
+  listener?.({ kind, key, artKey, find });
 }
 
 /** The sheet's hook-up; returns the unhook. */

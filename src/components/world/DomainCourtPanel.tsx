@@ -26,7 +26,7 @@ import {
   WEDDING_BOND_SCENES,
 } from "../../data/domains";
 import { Button, EmptyState, Panel, ScrollHeader, Seal, cx, resolveItemArt } from "../ui";
-import { Collapse, ReqChip } from "../companions/shared";
+import { Collapse, ReqChip, type ReqItem } from "../companions/shared";
 import { formatDuration } from "../../data/timedActions";
 import { WeddingPages, type WeddingPage } from "../companions/WeddingPages";
 import { DreamPanel } from "../companions/DreamPanel";
@@ -188,7 +188,7 @@ export const DomainCourtPanel: React.FC<{
     resources?: Partial<Record<ResourceKey, number>>;
     pills?: Partial<Record<PillKey, number>>;
   }, bondScenes = 0) => {
-    const chips = [
+    const chips: { label: string; met: boolean; item?: ReqItem }[] = [
       ...(bondScenes ? [{ label: `Bond scene ${bondScenes}`, met: (her.completedMilestones?.length ?? 0) >= bondScenes }] : []),
       { label: `Affection ${r.affection}`, met: her.affection >= r.affection },
       { label: `Trust ${r.trust}`, met: her.trust >= r.trust },
@@ -196,10 +196,12 @@ export const DomainCourtPanel: React.FC<{
       ...Object.entries(r.resources ?? {}).map(([k, n]) => ({
         label: `${n} ${resName(k)}`,
         met: (game.resources[k as ResourceKey] ?? 0) >= (n ?? 0),
+        item: { kind: "resource" as const, key: k },
       })),
       ...Object.entries(r.pills ?? {}).map(([k, n]) => ({
         label: `${n} ${pillName(k)}`,
         met: (game.pills[k as PillKey] ?? 0) >= (n ?? 0),
+        item: { kind: "pill" as const, key: k },
       })),
     ];
     return { chips, ok: chips.every((c) => c.met) };
@@ -360,7 +362,7 @@ export const DomainCourtPanel: React.FC<{
               <p className="text-[12.5px] leading-relaxed text-ink-2">{court.pact.desc}</p>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {chips.map((c) => (
-                  <ReqChip key={c.label} label={c.label} met={c.met} />
+                  <ReqChip key={c.label} label={c.label} met={c.met} item={c.item} />
                 ))}
               </div>
               <Button fx="shimmer" variant="gold" block size="sm" className="mt-3" disabled={!ok} onClick={() => { actions.handleSwearPact(realmId); setPages(pactPages()); }}>
@@ -381,7 +383,7 @@ export const DomainCourtPanel: React.FC<{
               <p className="text-[12.5px] leading-relaxed text-ink-2">{court.wedding.desc}</p>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {chips.map((c) => (
-                  <ReqChip key={c.label} label={c.label} met={c.met} />
+                  <ReqChip key={c.label} label={c.label} met={c.met} item={c.item} />
                 ))}
               </div>
               <p className="mt-2 text-[11.5px] text-ink-3">Choose where she lives · change it on any visit</p>

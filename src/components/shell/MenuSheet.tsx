@@ -11,6 +11,8 @@ interface MenuSheetProps {
   onOpenWardrobe: () => void;
   onOpenSamsara: () => void;
   onOpenCodex: () => void;
+  /** Every item by name, with where to get it (ItemFinderSheet). */
+  onOpenFinder: () => void;
   /** The ventures ledger (court patronage). */
   onOpenVentures?: () => void;
 }
@@ -49,10 +51,12 @@ export const MenuSheet: React.FC<MenuSheetProps> = ({
   onOpenWardrobe,
   onOpenSamsara,
   onOpenCodex,
+  onOpenFinder,
   onOpenVentures,
 }) => (
   <Sheet open={open} onClose={onClose} title="Menu">
     <Row icon="guide" label="Guide" onClick={onOpenGuide} />
+    <Row icon="search" label="Find an item" sub="Where each thing is made or found" onClick={onOpenFinder} />
     <Row
       icon={muted ? "soundOff" : "soundOn"}
       label={muted ? "Sound off" : "Sound on"}

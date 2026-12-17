@@ -36,7 +36,7 @@ try {
 // Small icon copies (192 px, written by the build: vite.config.ts smallArtCopies) of the pictures lists draw tiny.
 let SMALL_FILES: Record<string, string> = {};
 try {
-  SMALL_FILES = import.meta.glob("../art/gemini/{items,gear,skills,outfits,creatures,techniques,spots,blessings,roots,trophies,keepsakes,treasures,ventures,seals,cubs,dao,pastimes,tribulations,trails,encounters,roadgifts}/**/*.{webp,png,jpg}", {
+  SMALL_FILES = import.meta.glob("../art/gemini/{items,gear,skills,outfits,creatures,techniques,spots,blessings,roots,trophies,keepsakes,treasures,ventures,seals,cubs,dao,pastimes,tribulations,trails,encounters,roadgifts,ascent}/**/*.{webp,png,jpg}", {
     eager: true,
     query: "?small",
     import: "default",
@@ -54,7 +54,7 @@ for (const [path, url] of Object.entries(SMALL_FILES)) {
 // scene, a banner, a tile. Full-screen paintings keep the original.
 let MID_FILES: Record<string, string> = {};
 try {
-  MID_FILES = import.meta.glob("../art/gemini/{zones,figures,props,cities,domains,expeditions,invaders,ventures,throne,audience,petitioners,looks,bookpages,roads,steles,together,walkstories,halls,refinery,realmhall,realmplaces,realmportraits,realmnights}/**/*.{webp,png,jpg}", {
+  MID_FILES = import.meta.glob("../art/gemini/{zones,figures,props,cities,domains,expeditions,invaders,ventures,throne,audience,petitioners,looks,bookpages,roads,steles,together,walkstories,halls,refinery,realmhall,realmplaces,realmportraits,realmnights,ascent}/**/*.{webp,png,jpg}", {
     eager: true,
     query: "?mid",
     import: "default",

@@ -1,4 +1,4 @@
-# Gemini brief: the Ascent (15 pictures)
+# Gemini brief: the Ascent (0 pictures)
 
 Hello Gemini! A standalone brief. Send the pictures back as a zip in the folder `ascent/`.
 
@@ -6,38 +6,6 @@ Hello Gemini! A standalone brief. Send the pictures back as a zip in the folder 
 
 A new page shows the whole path of cultivation as a climb up a mountain: fourteen realms in four great stages
 (Mortal, Spirit, Saint, Immortal), each realm a seal on a gold thread, the player's own seal glowing.
-
-## 1. The header: `ascent/summit.webp`
-
-- **Format:** 16:9 landscape, 1920 × 1080, edge to edge, no text.
-- **What:** one sacred mountain rising through four bands of sky, bottom to top: misty mortal villages and rice
-  terraces at its foot; sect halls and spirit springs on its flanks; storm clouds with lightning around the
-  upper cliffs (tribulation); above the clouds a summit of white jade bathed in gold light, a faint stair of
-  light climbing to it. A tiny robed figure on the stair, seen from behind. Ink and watercolour, the game's style.
-
-## 2. One emblem per realm: `ascent/<id>.webp`
-
-- **Format:** square 1024 × 1024, a painted emblem filling the square (it is cropped to a **circle** and shown
-  at 44 px, so keep the subject centred and bold; no text, no frame, no transparent background needed).
-- **Style:** ink-and-watercolour (guofeng), one clear symbol each, the colours rising from earthy (Mortal)
-  through jade and gold (Spirit) to storm violet (Saint) and white-gold light (Immortal).
-
-| File | Realm | Paint |
-|---|---|---|
-| `ascent/mortal_body.webp` | Mortal Body | Flesh, bone and breath, tempered until they can hold Qi without cracking. Every immortal began here; most of the world never leaves. |
-| `ascent/qi_condensation_1.webp` | Qi Condensation I | The first thread of Qi gathered and kept in the dantian. A disciple can feel the world breathe for the first time. |
-| `ascent/qi_condensation_2.webp` | Qi Condensation II | Qi runs the meridians in a slow circuit. The body grows light and the senses sharpen past any mortal’s. |
-| `ascent/qi_condensation_3.webp` | Qi Condensation III | The Qi thickens into a mist within. Sects call it the threshold: one step from building a true foundation. |
-| `ascent/foundation.webp` | Foundation Establishment | The condensed Qi sets like stone poured beneath a hall. A life stretches past two centuries, and how well you built follows you. |
-| `ascent/golden_core.webp` | Golden Core | The foundation folds in on itself into a single golden core. Its grade is set once and colours everything after. |
-| `ascent/nascent_soul.webp` | Nascent Soul | The core cracks and a small soul in your likeness opens its eyes inside it. The body can now fall without the cultivator falling. |
-| `ascent/soul_transformation.webp` | Soul Transformation | The soul grows into the self and begins to touch the world’s own laws: wind, flame, the weight of a mountain. |
-| `ascent/void_tribulation.webp` | Void Tribulation | Heaven notices. Lightning comes to ask whether you should exist; those who answer well step through the void. |
-| `ascent/dao_sovereign.webp` | Dao Sovereign | A Dao of one’s own, spoken aloud and obeyed by the land around it. Sects rise and fall at a Sovereign’s word. |
-| `ascent/mahayana.webp` | Mahayana Ascension | The great vehicle: a Dao wide enough to carry others. The world’s rules part around such a cultivator like water round a stone. |
-| `ascent/half_step_immortal.webp` | Half-Step Immortal | One foot beyond the Heavens, one still in the world below. The Heavenly Script begins to read such names with care. |
-| `ascent/true_immortal.webp` | True Immortal | Free of birth and death. Few have stood here in ten thousand years, and the Script remembers every one of them. |
-| `ascent/eternal_dao_monarch.webp` | Eternal Dao Monarch | The summit of the path, where a Dao no longer follows what Heaven writes, but answers it. |
 
 ## What to deliver
 A zip with the files above in `ascent/`.

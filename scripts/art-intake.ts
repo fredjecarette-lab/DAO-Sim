@@ -36,7 +36,8 @@ const categories = Object.keys(catalogue).sort((a, b) => b.length - a.length); /
 
 // What each category should look like: shape (w/h), minimum longest side, and how it shows in game.
 type Spec = { ratio?: number; min: number; view: "icon" | "portrait" | "cg" | "banner" | "strip" | "map" | "creature" };
-const SPEC = (cat: string): Spec => {
+const SPEC = (cat: string, id = ""): Spec => {
+  if (cat === "ascent") return id === "summit" ? { ratio: 16 / 9, min: 1280, view: "cg" } : { ratio: 1, min: 512, view: "icon" };
   if (cat === "walk") return { min: 1200, view: "strip" };
   if (cat === "cultivation") return { ratio: 240 / 420, min: 1680, view: "portrait" };
   if (cat === "maps") return { min: 1000, view: "map" };
@@ -124,7 +125,7 @@ for (const src of files) {
     item.w = meta.width;
     item.h = meta.height;
     if (cat) {
-      const spec = SPEC(cat);
+      const spec = SPEC(cat, id);
       const longest = Math.max(item.w ?? 0, item.h ?? 0);
       if (longest < spec.min) item.notes.push(`small: ${item.w}×${item.h} (aim for ${spec.min}+ on the long side)`);
       if (spec.ratio && item.w && item.h && Math.abs(item.w / item.h / spec.ratio - 1) > 0.08)
@@ -212,7 +213,7 @@ for (const it of items) {
   groups.get(k)!.push(it);
 }
 const card = (it: Item) => {
-  const view = it.cat ? SPEC(it.cat).view : "icon";
+  const view = it.cat ? SPEC(it.cat, it.id).view : "icon";
   const small = view === "icon" ? `<img src="${imgUrl(it)}" style="width:24px;height:24px;object-fit:cover;border-radius:4px;margin-left:6px" title="actual list size">` : "";
   const flags = [...it.problems.map((p) => `<div class="bad">${esc(p)}</div>`), ...it.notes.map((n) => `<div class="warn">${esc(n)}</div>`)].join("");
   return `<figure class="${view === "strip" ? "wide" : ""}"><div class="pic"><img src="${imgUrl(it)}" style="${VIEW_CSS[view]}">${small}</div><figcaption><b>${esc(it.id)}</b> <span>${it.w ?? "?"}×${it.h ?? "?"}</span>${flags}</figcaption></figure>`;

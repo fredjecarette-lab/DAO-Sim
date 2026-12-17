@@ -38,7 +38,6 @@ const LORE = (() => {
   return [
     `You ride out from ${pick("city")} at dawn with ${pick("companion")} at your side, the road bending toward ${pick("region")}. *Somewhere beyond ${pick("realm")}, ${pick("foe")} is watching.*`,
     `“${pick("faction")} will not forgive this,” she says, and presses a ${pick("item")} into your palm. You think of ${pick("person")} and of ${pick("lore")}, and say nothing.`,
-    `Kinds: ${[...byKind.entries()].map(([k, v]) => `${k} ${v.length}`).join(", ")}.`,
   ].join("\n\n");
 })();
 

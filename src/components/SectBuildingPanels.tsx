@@ -34,8 +34,11 @@ import { JobProgressCard, buildHurry } from "./JobProgressCard";
 import { DaoImg } from "./DaoImg";
 import { getAllBuildingStages, getBuildingStageIndex } from "../data/buildingIllustrations";
 import { HALL_STAGE_GIFT, HALL_STAGE_LEVELS } from "../game/hallStages";
-import { BackLink, Button, InkIcon, Panel, ScrollHeader, Seal, Sheet, StatTile, Stagger, cx } from "./ui";
-import { AboutNote, BuildFirstNotice, ClampText, CostChipRow, LaterFold, LockNote, SubHeading, splitSoon } from "./sect/SectParts";
+import { BackLink, Button, InkIcon, Panel, ScrollHeader, Seal, Sheet, SmoothCollapse, StatTile, Stagger, cx } from "./ui";
+import { AboutNote, BuildFirstNotice, CostChipRow, LaterFold, LockNote, SleekNeeds, SubHeading, costLineItem, splitSoon, type NeedSpec } from "./sect/SectParts";
+import { useSleek } from "../utils/uiStyle";
+import { smallArt } from "../utils/smallArt";
+import { Lock } from "lucide-react";
 
 /** Compact "have / need" chips with item art for a cost. Red when short. (Also used by Expeditions.) */
 export const CostChips: React.FC<{ lines: CostLine[] }> = ({ lines }) => <CostChipRow lines={lines} />;
@@ -454,6 +457,77 @@ export const SoilUpgradesSection: React.FC<{
 };
 
 // ---------------------------------------------------------------------------
+// A study or drill row (Library, Training Grounds)
+// ---------------------------------------------------------------------------
+
+/**
+ * One study or drill as a table row (owner, Dec 2026: “I love clearly aligned buttons and text”): the seal; the name
+ * (a tap unfolds the description) and what it gives on one left edge; underneath, its costs on one line beside the
+ * action, which sits in a column of one width on the right edge, a lock and the level in its place while closed.
+ * Sleek draws the costs as icon and amount (a tap on one opens the item's sheet); Classic keeps the have/need chips.
+ */
+const HallWorkRow: React.FC<{
+  seal: React.ReactNode;
+  name: string;
+  desc: string;
+  reward: string;
+  lines: CostLine[];
+  /** "Archive Lv.2" while it is closed. */
+  lock?: string;
+  action: React.ReactNode;
+}> = ({ seal, name, desc, reward, lines, lock, action }) => {
+  const sleek = useSleek();
+  const [open, setOpen] = useState(false);
+  const needs: NeedSpec[] = lines.map((l) => {
+    const item = costLineItem(l.id);
+    return { kind: item?.kind, itemKey: item?.key, stones: l.id === "stones", label: l.label, have: l.have, need: l.need };
+  });
+  return (
+    <li className="py-3 last:pb-0">
+      <div className="grid grid-cols-[34px_minmax(0,1fr)_112px] items-center gap-x-3 gap-y-1">
+        <div className={cx("col-start-1 row-span-2 row-start-1 self-start", lock && "opacity-70")}>{seal}</div>
+        <button
+          type="button"
+          aria-expanded={open}
+          onClick={() => setOpen((o) => !o)}
+          className="col-span-2 col-start-2 row-start-1 min-w-0 text-left"
+        >
+          <span className="block truncate text-[14px] font-bold leading-tight text-ink">{name}</span>
+        </button>
+        <p className="col-span-2 col-start-2 row-start-2 truncate text-[11.5px] font-semibold text-jade">{reward}</p>
+        <div className="col-span-2 col-start-2 row-start-3 min-w-0">
+          <SmoothCollapse open={open}>
+            <p className="pb-1 text-[12px] leading-snug text-ink-3">{desc}</p>
+          </SmoothCollapse>
+        </div>
+        <div className="col-start-2 row-start-4 flex min-w-0 flex-wrap items-center gap-1">
+          {lines.length === 0 ? (
+            <span className="text-[11.5px] font-semibold text-jade">Free</span>
+          ) : sleek ? (
+            <SleekNeeds needs={needs} times={1} />
+          ) : (
+            <CostChipRow lines={lines} />
+          )}
+        </div>
+        <div className="col-start-3 row-start-4 flex justify-end">
+          {lock ? (
+            <span
+              aria-label={`Needs ${lock}`}
+              className="inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap text-[12px] font-semibold tabular-nums text-ink-3"
+            >
+              <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              {lock}
+            </span>
+          ) : (
+            action
+          )}
+        </div>
+      </div>
+    </li>
+  );
+};
+
+// ---------------------------------------------------------------------------
 // Library
 // ---------------------------------------------------------------------------
 
@@ -472,32 +546,26 @@ export const LibraryPanel: React.FC<{
             const ok = lines.every((l) => l.ok);
             const can = unlocked && ok && !job;
             return (
-              <li key={s.id} className="py-3 last:pb-0">
-                <div className="flex items-start gap-3">
-                  <Seal glyph="書" tone={unlocked ? "ink" : "muted"} size={34} />
-                  <div className="min-w-0 flex-1">
-                    <div className="text-[14px] font-bold leading-tight text-ink">{s.name}</div>
-                    <ClampText>{s.desc}</ClampText>
-                    <p className="mt-0.5 text-[11.5px] font-semibold text-jade">{describeStudyReward(s)}</p>
-                  </div>
-                </div>
-                <div className="mt-2 flex items-center justify-between gap-2">
-                  <CostChipRow className="min-w-0 flex-1" lines={lines} />
-                  {!unlocked ? (
-                    <LockNote>Archive Lv.{s.minLevel}</LockNote>
-                  ) : (
-                    <Button variant={can ? "primary" : "ghost"} size="sm" disabled={!can} onClick={() => onStartStudy(s.id)}>
-                      {job ? "Studying…" : `Study · ${formatDuration(stationDurationMs(s.durationSec, level))}`}
-                    </Button>
-                  )}
-                </div>
-              </li>
+              <HallWorkRow
+                key={s.id}
+                seal={<Seal glyph="書" tone={unlocked ? "ink" : "muted"} size={34} />}
+                name={s.name}
+                desc={s.desc}
+                reward={describeStudyReward(s)}
+                lines={lines}
+                lock={unlocked ? undefined : `Archive Lv.${s.minLevel}`}
+                action={
+                  <Button variant={can ? "primary" : "ghost"} size="sm" className="w-full whitespace-nowrap !px-2" disabled={!can} onClick={() => onStartStudy(s.id)}>
+                    {job ? "Studying…" : `Study · ${formatDuration(stationDurationMs(s.durationSec, level))}`}
+                  </Button>
+                }
+              />
             );
   };
   return (
     <div className="space-y-4">
-      {/* The desk's card stays when idle, laid out like a running study, so the page keeps still (playtest). */}
-      {(job || level > 0) && <JobProgressCard station="library" job={job} idleHint="The desk waits · choose a study below" keepWhenIdle onFocus={onFocusJob} />}
+      {/* The desk's card only while a study runs: idle, it took a whole card to say nothing (owner, Dec 2026). */}
+      {job && <JobProgressCard station="library" job={job} idleHint="" onFocus={onFocusJob} />}
       {level === 0 && <BuildFirstNotice name="The Archive" onOpenUpgrades={onOpenUpgrades} />}
       <Panel>
         <ScrollHeader
@@ -538,37 +606,31 @@ export const TrainingGroundsPanel: React.FC<{
             const ok = lines.every((l) => l.ok);
             const can = unlocked && ok && !job && Boolean(picked);
             return (
-              <li key={d.id} className="py-3 last:pb-0">
-                <div className="flex items-start gap-3">
-                  <Seal glyph="武" tone={unlocked ? "vermilion" : "muted"} size={34} />
-                  <div className="min-w-0 flex-1">
-                    <div className="text-[14px] font-bold leading-tight text-ink">{d.name}</div>
-                    <ClampText>{d.desc}</ClampText>
-                    <p className="mt-0.5 text-[11.5px] font-semibold text-jade">{describeDrillReward(d)}</p>
-                  </div>
-                </div>
-                <div className="mt-2 flex items-center justify-between gap-2">
-                  <CostChipRow className="min-w-0 flex-1" lines={lines} />
-                  {!unlocked ? (
-                    <LockNote>Grounds Lv.{d.minLevel}</LockNote>
-                  ) : (
-                    <Button
-                      variant={can ? "primary" : "ghost"}
-                      size="sm"
-                      disabled={!can}
-                      onClick={() => picked && onStartDrill(d.id, picked.id)}
-                    >
-                      {job ? "Training…" : !picked ? "No trainee" : `Train · ${formatDuration(stationDurationMs(d.durationSec, level))}`}
-                    </Button>
-                  )}
-                </div>
-              </li>
+              <HallWorkRow
+                key={d.id}
+                seal={<Seal glyph="武" tone={unlocked ? "vermilion" : "muted"} size={34} />}
+                name={d.name}
+                desc={d.desc}
+                reward={describeDrillReward(d)}
+                lines={lines}
+                lock={unlocked ? undefined : `Grounds Lv.${d.minLevel}`}
+                action={
+                  <Button
+                    variant={can ? "primary" : "ghost"}
+                    size="sm"
+                    className="w-full whitespace-nowrap !px-2"
+                    disabled={!can}
+                    onClick={() => picked && onStartDrill(d.id, picked.id)}
+                  >
+                    {job ? "Training…" : !picked ? "No trainee" : `Train · ${formatDuration(stationDurationMs(d.durationSec, level))}`}
+                  </Button>
+                }
+              />
             );
   };
-
   return (
     <div className="space-y-4">
-      {(job || level > 0) && <JobProgressCard station="training" job={job} idleHint="The yard waits · choose a drill below" keepWhenIdle onFocus={onFocusJob} />}
+      {job && <JobProgressCard station="training" job={job} idleHint="" onFocus={onFocusJob} />}
       {level === 0 && <BuildFirstNotice name="Training Grounds" onOpenUpgrades={onOpenUpgrades} />}
 
       <Panel>
@@ -576,11 +638,8 @@ export const TrainingGroundsPanel: React.FC<{
         {roster.length === 0 ? (
           <p className="text-[12px] text-ink-3">No companions yet · recruit at the Mountain Gate</p>
         ) : (
-          <div
-            role="radiogroup"
-            aria-label="Companion to train"
-            className="no-scrollbar smooth-scroll -mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-0.5"
-          >
+          // A portrait grid, four to a row, so every trainee is in view (a sideways strip showed two and a half).
+          <div role="radiogroup" aria-label="Companion to train" className="grid grid-cols-4 gap-2">
             {roster.map((c) => {
               const active = picked?.id === c.id;
               return (
@@ -589,21 +648,22 @@ export const TrainingGroundsPanel: React.FC<{
                   type="button"
                   role="radio"
                   aria-checked={active}
+                  aria-label={`${c.name}, Lv.${c.level}`}
                   onClick={() => setPickedId(c.id)}
                   className={cx(
-                    "pressable flex min-h-[52px] shrink-0 snap-start items-center gap-2 rounded-lg border py-1.5 pl-1.5 pr-3 text-left transition-colors",
+                    "pressable flex min-w-0 flex-col items-stretch gap-1 rounded-lg border p-1 pb-1.5 text-center transition-colors",
                     active ? "border-gold bg-paper-4 shadow-[0_0_0_1px_var(--gold)]" : "border-ink-2/20 bg-paper-4/50"
                   )}
                 >
                   <DaoImg
-                    src={c.portraitUrl}
+                    src={smallArt(c.portraitUrl) ?? c.portraitUrl}
                     alt=""
-                    className="h-10 w-9 shrink-0 rounded-md border border-ink-2/25 object-cover object-top"
+                    className="aspect-square w-full rounded-md border border-ink-2/25 object-cover object-top"
                   />
-                  <span>
-                    <span className="block text-[12.5px] font-semibold text-ink">{c.name}</span>
-                    <span className="block text-[11px] tabular-nums text-ink-3">Lv.{c.level}</span>
+                  <span className={cx("block truncate text-[11.5px] font-semibold leading-tight", active ? "text-gold" : "text-ink")}>
+                    {c.name}
                   </span>
+                  <span className="block text-[11px] leading-tight tabular-nums text-ink-3">Lv.{c.level}</span>
                 </button>
               );
             })}
@@ -617,9 +677,7 @@ export const TrainingGroundsPanel: React.FC<{
           meta={<span className={job ? "font-semibold text-jade" : undefined}>{job ? "Grounds · 1/1" : level > 0 ? "Grounds · idle · 0/1" : `${TRAINING_DRILLS.length}`}</span>}
         />
         {/* What a level is for, in plain sight (owner, Dec 2026: “not sure what to do” at the Training Grounds). */}
-        <p className="-mt-1 mb-1 text-[12px] leading-snug text-ink-3">
-          Higher level · hits harder beside you · faster overseer and Hall Master
-        </p>
+        <p className="-mt-1 truncate text-[11.5px] text-ink-3">Each level · harder hits · faster at work</p>
         <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
           {drills.now.map(drillRow)}
         </Stagger>

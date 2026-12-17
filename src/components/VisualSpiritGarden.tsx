@@ -392,7 +392,7 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
         <div className={cx("min-w-0", !unlocked && "opacity-60")}>
           <div className="truncate text-[14px] font-semibold leading-tight text-ink">{crop.name}</div>
           <div className="mt-0.5 truncate text-[11.5px] tabular-nums text-ink-3">
-            {formatDuration(crop.time * growTimeMult)} · +{formatNum(farmingHarvestXp(key))} XP · own {formatNum(owned)}
+            own {formatNum(owned)} · {formatDuration(crop.time * growTimeMult)} · +{formatNum(farmingHarvestXp(key))} XP
           </div>
         </div>
         {unlocked ? (
@@ -494,13 +494,13 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
               title={unlocked ? crop.name : `${crop.name}: needs Farming Lv.${crop.reqLevel}`}
               onClick={() => onSelectSeed(key)}
               className={cx(
-                "pressable flex min-w-0 flex-col items-center gap-0.5 rounded-lg border px-1 pb-1 pt-1.5 transition-colors",
+                "pressable flex min-w-0 flex-col items-center gap-0.5 rounded-lg border px-0.5 pb-1 pt-1.5 transition-colors",
                 active ? "border-jade bg-[#e3efe7] shadow-[inset_0_0_0_1px_var(--jade)]" : "border-ink-2/20 bg-paper-4/60",
                 !unlocked && "cursor-not-allowed opacity-55 grayscale"
               )}
             >
               <ItemIcon kind="seed" itemKey={key} size={30} />
-              <span className={cx("block w-full truncate text-center text-[11.5px] font-semibold leading-tight", active ? "text-jade" : "text-ink")}>
+              <span className={cx("block w-full truncate text-center text-[11px] font-semibold leading-tight", active ? "text-jade" : "text-ink")}>
                 {shortCropName(key)}
               </span>
               <span className="block text-[11px] font-semibold leading-tight tabular-nums text-ink-3">

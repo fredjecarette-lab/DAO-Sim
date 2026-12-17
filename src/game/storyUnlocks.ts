@@ -104,7 +104,7 @@ export function tabOpen(state: StoryPlace, tab: TabId): boolean {
 
 /** Sub-tabs under a bottom tab, by feature (sub-tabs not listed are always open). */
 const SUB_FEATURES: Record<string, Record<string, StoryFeature[]>> = {
-  cultivate: { path: ["path"], meridians: ["meridians"], walk: ["walk"] },
+  cultivate: { path: ["path"], root: ["path"], meridians: ["meridians"], walk: ["walk"] },
   character: { hero: ["forge"], bag: ["forge"], life: ["gather"], pets: ["hunt"], skills: ["dao"], arts: ["archive"] },
   companions: { roster: ["companions"], pavilion: ["gatherings"], pulse: ["pulse"] },
   expeditions: { world: ["travel", "campaigns", "realms"], raids: ["campaigns"], groves: ["hunt"], training: ["realms"] },
@@ -181,7 +181,7 @@ export const DEED_WORDS: Record<StoryDeed, string> = {
 
 /** Where a deed is done (the scene's "Go" button and the next-step slip). */
 export const DEED_PLACE: Record<StoryDeed, { tab: JumpTarget; sub: string }> = {
-  root: { tab: "cultivate", sub: "path" },
+  root: { tab: "cultivate", sub: "root" },
   dao: { tab: "character", sub: "skills" },
   equip: { tab: "character", sub: "hero" },
   hunt: { tab: "expeditions", sub: "groves" },

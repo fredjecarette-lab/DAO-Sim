@@ -1153,8 +1153,15 @@ export default function App() {
       tab = "character";
       sub = "hero";
     }
+    // The spirit root: the Path, with its choice open while the root still waits to be chosen.
+    let openRoot = false;
+    if (tab === "cultivate" && sub === "root") {
+      sub = "path";
+      openRoot = game.cultivation.rootChoicePending === true;
+    }
     // A place the tale hasn't opened yet (a story-led game) stays shut.
     if (game.storyLed && !placeOpen(game, tab, sub)) return;
+    if (openRoot) setRootOpen(true);
     setMenuOpen(false);
     if (tab === "journal") {
       setJournalTab(JOURNAL_TABS.includes(sub as JournalTab) ? (sub as JournalTab) : "path");

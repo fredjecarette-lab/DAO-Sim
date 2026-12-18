@@ -5140,3 +5140,38 @@ test("a story-led tale and mandates ask nothing of a hall the tale hasn't opened
     assert.ok(!qs.some((q) => q.action === "brew" || q.action === "scribe"), `day ${d}`);
   }
 });
+
+test("the seasons turn weekly, the festival goes round, in-season herbs bear more", async () => {
+  const { seasonNow, seasonHerbBonus, festivalHost, CROP_SEASON } = await import("../src/game/seasons");
+  const { takeFestival, wishRewards } = await import("../src/game/seasonFeasts");
+  const { SEASON_WRITING } = await import("../src/data/seasons");
+  const at = (y: number, m: number, d: number) => new Date(y, m - 1, d, 12).getTime();
+  assert.equal(seasonNow(at(2026, 12, 14)).season, "winter");
+  assert.equal(seasonNow(at(2026, 12, 20)).day, 7, "Sunday closes the week");
+  assert.equal(seasonNow(at(2026, 12, 21)).season, "spring");
+  assert.equal(seasonNow(at(2027, 1, 4)).season, "autumn");
+  assert.equal(seasonNow(at(2027, 1, 11)).season, "winter", "and round again");
+  assert.equal(seasonNow(at(2026, 12, 7)).season, "autumn", "before the first winter too");
+  assert.ok(seasonNow(at(2026, 12, 19)).festival && !seasonNow(at(2026, 12, 18)).festival, "lanterns on the weekend");
+  // Herbs: four a season, +25% (at least one) only in season.
+  for (const s of ["winter", "spring", "summer", "autumn"]) assert.equal(Object.values(CROP_SEASON).filter((x) => x === s).length, 4, s);
+  assert.equal(seasonHerbBonus("orchid", 8, at(2026, 12, 15)), 2);
+  assert.equal(seasonHerbBonus("orchid", 1, at(2026, 12, 15)), 1);
+  assert.equal(seasonHerbBonus("orchid", 8, at(2026, 12, 22)), 0);
+  // The festival: a different companion each week until all have gone.
+  const base = defaultState();
+  const mine = base.companions.slice(0, 3).map((c) => c.id).filter((id) => SEASON_WRITING[id]);
+  if (mine.length < 2) return; // the writing isn't in yet
+  let st = { ...base, companions: base.companions.map((c) => ({ ...c, recruited: mine.includes(c.id) })) };
+  const seen = new Set<string>();
+  for (let w = 0; w < mine.length; w++) {
+    const now = at(2026, 12, 19) + w * 7 * 86_400_000;
+    const host = festivalHost(st, now, (id) => Boolean(SEASON_WRITING[id]))!;
+    assert.ok(!seen.has(host.id), "a new host each week");
+    seen.add(host.id);
+    const stones = st.stones;
+    st = takeFestival(st, host.id, 0, now);
+    assert.ok(st.stones >= stones + wishRewards(st)[0].stones! * 0.5, "the sect's wish pays");
+    assert.equal(takeFestival(st, host.id, 0, now), st, "once a week");
+  }
+});

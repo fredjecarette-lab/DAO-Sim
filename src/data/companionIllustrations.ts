@@ -1,6 +1,7 @@
 import { ChatMessage, Companion, DialogueTone, EquipSlot, GearInstance, GearRarity } from "../types/game";
 import { artFor } from "./artRegistry";
-import { BOUDOIR_THEMES, LOOK_OUTFITS, NIGHT_THEMES, WALK_INTIMATE_THEMES } from "./companionWardrobe";
+import { BOUDOIR_THEMES, LOOK_OUTFITS, LOOK_WORN, NIGHT_THEMES, SEASON_BOUDOIR, SEASON_LOOKS, WALK_INTIMATE_THEMES } from "./companionWardrobe";
+import { seasonNow } from "../game/seasons";
 import { levelForTier } from "../game/combatMath";
 
 export type CharacterIllustrationMood =
@@ -817,16 +818,27 @@ export function lingeriePortraits(c: Pick<Companion, "id" | "gender">): string[]
   if (c.gender !== "female") return [];
   const ladder = COMPANION_ART_SETS[c.id] ?? [];
   const base = ladder.length > LINGERIE_POSE_INDEX ? [ladder[LINGERIE_POSE_INDEX]] : [];
-  return [...base, ...(COMPANION_LINGERIE[c.id] ?? []), ...boudoirPortraits(c).map((p) => p.url)];
+  // Her seasons' sets join the rotation in their own season (the Gallery keeps them all).
+  const season = seasonNow().season;
+  const boudoir = boudoirPortraits(c).filter((p) => !p.slot || !SEASON_BOUDOIR.some((b) => b.id === p.slot && b.season !== season));
+  return [...base, ...(COMPANION_LINGERIE[c.id] ?? []), ...boudoir.map((p) => p.url)];
 }
 
 // ----------------------------------------------------------------------------- more looks (companionWardrobe.ts)
-type Plate = { url: string; label: string };
+type Plate = { url: string; label: string; slot?: string };
 const painted = (category: string, id: string, slots: { id: string; name: string }[]): Plate[] =>
   slots.flatMap((s) => {
     const url = artFor(category, `${id}_${s.id}`);
-    return url ? [{ url, label: s.name }] : [];
+    return url ? [{ url, label: s.name, slot: s.id }] : [];
   });
+
+/** Whether a look is worn now: its season, or the Lantern Festival's days (data/companionWardrobe.ts LOOK_WORN). */
+export function lookWornNow(slot: string | undefined, now = Date.now()): boolean {
+  const when = slot ? LOOK_WORN[slot] : undefined;
+  if (!when) return true;
+  const s = seasonNow(now);
+  return when === "festival" ? s.festival : when === s.season;
+}
 
 /**
  * The character list's picture: one of the everyday looks the bond allows (her usual poses, never lingerie, and her
@@ -840,7 +852,7 @@ export function rosterPortrait(c: Companion, day = Math.floor(Date.now() / 86_40
   const cap = c.gender !== "female" ? Infinity : c.affection >= 55 && c.trust >= 45 ? Infinity : c.affection >= 35 && c.trust >= 25 ? 3 : 1;
   const pool = [
     ...ladder.filter((_, i) => i !== lingerieIdx && i <= cap),
-    ...openLooks(c, "mid").map((p) => p.url),
+    ...openLooks(c, "mid").filter((p) => lookWornNow(p.slot)).map((p) => p.url),
   ];
   if (pool.length === 0) return c.portraitUrl;
   let h = 0;
@@ -862,15 +874,21 @@ const RAISED_SCENES = 5;
 export function openLooks(c: Pick<Companion, "id" | "affection" | "trust" | "formalRank" | "completedMilestones">, size?: "mid"): Plate[] {
   if (!(c.affection >= 35 && c.trust >= 25)) return [];
   const raised = Boolean(c.formalRank) || (c.completedMilestones?.length ?? 0) >= RAISED_SCENES;
-  return LOOK_OUTFITS.flatMap((o) => {
+  return [...LOOK_OUTFITS, ...SEASON_LOOKS].flatMap((o) => {
     if (o.id === "court" && !raised) return [];
     const url = artFor("looks", `${c.id}_${o.id}`, size);
-    return url ? [{ url, label: o.name }] : [];
+    return url ? [{ url, label: o.name, slot: o.id }] : [];
   });
 }
-/** Her boudoir portraits (boudoir/<id>_<theme>), women; shown with her lingerie after her first night. */
+/** The looks she wears now: openLooks, each seasonal outfit only in its season (and the festival dress on its days). */
+export const looksNow = (c: Parameters<typeof openLooks>[0], size?: "mid", now = Date.now()): Plate[] =>
+  openLooks(c, size).filter((p) => lookWornNow(p.slot, now));
+/** Her boudoir portraits (boudoir/<id>_<theme>, then her seasons' sets), women; shown with her lingerie after her first night. */
 export const boudoirPortraits = (c: Pick<Companion, "id" | "gender">): Plate[] =>
-  c.gender === "female" ? painted("boudoir", c.id, BOUDOIR_THEMES) : [];
+  c.gender === "female" ? painted("boudoir", c.id, [...BOUDOIR_THEMES, ...SEASON_BOUDOIR]) : [];
+/** Her two boudoir paintings of a season (front, back), as painted. */
+export const seasonBoudoir = (c: Pick<Companion, "id">, season: string): (string | undefined)[] =>
+  [1, 2].map((n) => artFor("boudoir", `${c.id}_${season}_${n}`));
 /** Her night paintings with the Sovereign (nights/<id>_<theme>, 4:5), women, after her first night. */
 export const nightPaintings = (c: Pick<Companion, "id" | "gender">): Plate[] =>
   c.gender === "female" ? painted("nights", c.id, NIGHT_THEMES) : [];
@@ -1208,7 +1226,7 @@ export function resolveConversationMoodIllustration(
       // Everyday: her usual poses, then the outfits the bond allows; a new one each day, not each line she says
       // (owner, Dec 2026: the portrait changed with every reply).
       const base = nearestAllowed(poseIndex);
-      const looks = openLooks(c);
+      const looks = looksNow(c);
       const turn = allowed.indexOf(base) + Math.floor(Date.now() / 86_400_000);
       const k = turn % (allowed.length + looks.length);
       if (k >= allowed.length) outfit = looks[k - allowed.length];

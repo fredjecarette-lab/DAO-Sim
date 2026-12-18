@@ -229,6 +229,71 @@ export const BOOK_THEMES: Record<string, PageTheme> = {
 
 export const bookThemeFor = (id?: string): PageTheme | undefined => (id ? BOOK_THEMES[id] : undefined);
 
+const PLUM = [0, 72, 144, 216, 288].map((a) => `<circle cx='0' cy='-5' r='4' transform='rotate(${a})'/>`).join("") + "<circle r='1.6'/>";
+const MAPLE = "<path d='M0 10 V2 M0 2 L-9 -2 L-5 -4 L-8 -9 L-3 -7 L0 -13 L3 -7 L8 -9 L5 -4 L9 -2 Z'/>";
+const PAD = "<path d='M0 0 m-11 0 a11 7 0 1 0 22 0 a11 7 0 1 0 -22 0 M0 0 L9 -3'/>";
+
+/**
+ * The seasons' pages (game/seasons.ts): the Lantern Festival and Season's Eve wear the season, in her ink, for every
+ * companion without a theme of her own (a realm maiden keeps hers). Snow and plum, blossom and rain, lotus and
+ * fireflies, maple and the harvest moon.
+ */
+export const SEASON_THEMES: Record<"winter" | "spring" | "summer" | "autumn", PageTheme> = {
+  winter: {
+    paper: ["#f4f6f9", "#e2e8ef"],
+    paperDark: ["rgba(14,20,30,0.95)", "rgba(9,13,21,0.96)"],
+    glow: "radial-gradient(120% 40% at 50% 0%, rgba(70,100,150,0.12), transparent 70%)",
+    glowDark: "radial-gradient(120% 45% at 50% 0%, rgba(190,215,250,0.12), transparent 70%)",
+    tile: 120,
+    patternInk: "#3e5a82",
+    patternInkDark: "#cfe0f7",
+    pattern: (ink, night) => `<g ${stroke(ink, night ? 0.16 : 0.12)}>${g(30, 30, SNOW, 0.8)}${g(92, 84, SNOW, 0.55)}${g(70, 20, SNOW, 0.35)}${g(18, 98, SNOW, 0.4)}</g><g fill='${ink}' fill-opacity='${night ? 0.3 : 0.12}'>${dot(52, 60, 1.2)}${dot(108, 30, 1)}${dot(40, 112, 0.9)}</g>`,
+    corner: `${BRACKET}${g(24, 24, SNOW, 1)}<path d='M40 9 C48 6 54 12 62 9 L76 7'/><path d='M9 40 C6 48 12 54 9 62 L7 76'/>${g(54, 22, PLUM, 0.6)}${g(22, 54, PLUM, 0.5)}`,
+    divider: `${arms(26)}${g(120, 14, SNOW, 0.9)}${g(88, 14, PLUM, 0.45)}${g(152, 14, PLUM, 0.45)}`,
+    cap: "round",
+  },
+  spring: {
+    paper: ["#fbf5f4", "#f1e1e3"],
+    paperDark: ["rgba(30,16,22,0.95)", "rgba(20,10,15,0.96)"],
+    glow: "radial-gradient(120% 40% at 50% 0%, rgba(190,80,120,0.1), transparent 70%)",
+    glowDark: "radial-gradient(120% 45% at 50% 0%, rgba(245,170,200,0.12), transparent 70%)",
+    tile: 130,
+    patternInk: "#a2466b",
+    patternInkDark: "#f4b3ca",
+    pattern: (ink, night) => `<g ${stroke(ink, night ? 0.16 : 0.12)}>${g(34, 36, PLUM, 1.3)}${g(100, 98, PLUM, 1)}<path d='M0 70 C30 64 50 78 80 70 S110 62 130 70'/><path d='M84 20 l-4 10 M110 50 l-4 10 M20 110 l-4 10'/></g>`,
+    corner: `${BRACKET}<path d='M14 14 C26 22 34 30 44 46'/>${g(24, 22, PLUM, 1.1)}${g(40, 38, PLUM, 0.8)}${g(56, 16, PLUM, 0.6)}${g(16, 56, PLUM, 0.6)}`,
+    divider: `${arms(26)}<path d='M96 14 C106 8 114 20 124 14 C130 10 136 12 144 14' stroke-width='0.8'/>${g(120, 14, PLUM, 1)}${g(98, 12, PLUM, 0.5)}${g(142, 16, PLUM, 0.5)}`,
+    cap: "tint",
+  },
+  summer: {
+    paper: ["#f6f8ef", "#e6ecd9"],
+    paperDark: ["rgba(14,26,20,0.95)", "rgba(8,18,13,0.96)"],
+    glow: "radial-gradient(120% 40% at 50% 100%, rgba(60,120,80,0.12), transparent 70%)",
+    glowDark: "radial-gradient(110% 40% at 50% 100%, rgba(230,236,140,0.12), transparent 70%)",
+    tile: 140,
+    patternInk: "#2f6b4a",
+    patternInkDark: "#e6ec8c",
+    pattern: (ink, night) => `<g ${stroke(ink, night ? 0.15 : 0.12)}>${g(36, 50, LOTUS, 0.9)}${g(104, 110, PAD, 1)}${g(110, 40, PAD, 0.7)}<path d='M0 128 C30 122 50 134 80 128 S120 122 140 128'/></g><g fill='${ink}' fill-opacity='${night ? 0.45 : 0.14}'>${dot(70, 24, 1.4)}${dot(20, 100, 1.1)}${dot(124, 74, 1.3)}${dot(64, 92, 1)}</g>`,
+    corner: `${BRACKET}${g(26, 30, LOTUS, 0.9, -45)}${g(52, 18, PAD, 0.6)}${g(18, 54, PAD, 0.6, 90)}`,
+    divider: `${arms(26)}${g(120, 20, LOTUS, 0.8)}${g(92, 16, PAD, 0.5)}${g(148, 16, PAD, 0.5)}`,
+    cap: "square",
+  },
+  autumn: {
+    paper: ["#fbf3e6", "#f0dfc4"],
+    paperDark: ["rgba(30,18,10,0.95)", "rgba(20,12,6,0.96)"],
+    glow: "radial-gradient(120% 40% at 50% 0%, rgba(170,80,20,0.12), transparent 70%)",
+    glowDark: "radial-gradient(120% 45% at 50% 0%, rgba(240,170,90,0.14), transparent 70%)",
+    tile: 130,
+    patternInk: "#9a4a16",
+    patternInkDark: "#f0b066",
+    pattern: (ink, night) => `<g ${stroke(ink, night ? 0.15 : 0.12)}>${g(34, 40, MAPLE, 1.4, -20)}${g(100, 100, MAPLE, 1.1, 30)}${g(98, 30, LEAF, 0.7, 40)}${g(20, 104, LEAF, 0.6, -30)}</g><g fill='${ink}' fill-opacity='${night ? 0.2 : 0.08}'><circle cx='104' cy='34' r='9'/></g>`,
+    corner: `${BRACKET}${g(24, 26, MAPLE, 1.4, -45)}${g(52, 16, LEAF, 0.7, 10)}${g(16, 52, LEAF, 0.7, 80)}`,
+    divider: `${arms(26)}${g(120, 15, MAPLE, 1)}${g(92, 14, LEAF, 0.5, 180)}${g(148, 14, LEAF, 0.5)}`,
+    cap: "double",
+  },
+};
+
+
 const svgUrl = (size: number, inner: string) =>
   `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${size}' height='${size}' viewBox='0 0 ${size} ${size}'>${inner}</svg>`)}")`;
 

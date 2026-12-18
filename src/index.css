@@ -2795,3 +2795,50 @@ html[data-idle] .arms-rung-yours > button::after { animation-play-state: paused;
 
 /* The Ascent (cultivation/AscentPage.tsx): your realm's seal glows softly, still (no pulse). */
 .ascent-here { box-shadow: 0 0 12px color-mix(in srgb, var(--gold) 55%, transparent); }
+
+/* ---------------------------------------------------------------------------------------------- the seasons
+ * SeasonWeather (components/seasons/SeasonWeather.tsx): snow, blossom, fireflies, leaves over a scene, and a faint
+ * wash of the season's light. Transform and opacity only. */
+.sw-wash { opacity: 0.18; mix-blend-mode: soft-light; }
+.sw-winter .sw-wash { background: linear-gradient(180deg, #dbe8ff 0%, transparent 70%); opacity: 0.32; }
+.sw-spring .sw-wash { background: linear-gradient(180deg, #ffd6e4 0%, transparent 75%); }
+.sw-summer .sw-wash { background: linear-gradient(0deg, #ffd27a 0%, transparent 70%); }
+.sw-autumn .sw-wash { background: linear-gradient(180deg, #ffb35c 0%, transparent 80%); opacity: 0.24; }
+.sw-bit {
+  position: absolute;
+  top: -8%;
+  display: block;
+  will-change: transform, opacity;
+  animation: sw-fall linear infinite;
+}
+.sw-winter .sw-bit { width: 4px; height: 4px; border-radius: 999px; background: #fff; box-shadow: 0 0 3px rgba(255, 255, 255, 0.8); }
+.sw-spring .sw-bit { width: 7px; height: 5px; border-radius: 70% 0 70% 0; background: #f7b6cb; animation-name: sw-drift; }
+.sw-autumn .sw-bit { width: 8px; height: 6px; border-radius: 80% 0 80% 0; background: #d9762b; animation-name: sw-drift; }
+.sw-autumn .sw-bit:nth-child(3n) { background: #b5432a; }
+.sw-autumn .sw-bit:nth-child(4n) { background: #e0a83a; }
+.sw-summer .sw-bit { width: 4px; height: 4px; border-radius: 999px; background: #f4f19a; box-shadow: 0 0 6px 2px rgba(236, 240, 120, 0.7); animation-name: sw-glow; }
+@keyframes sw-fall {
+  0% { transform: translate3d(0, 0, 0) scale(var(--sw-s, 1)); opacity: 0; }
+  10% { opacity: 0.9; }
+  50% { transform: translate3d(10px, 85px, 0) scale(var(--sw-s, 1)); }
+  90% { opacity: 0.9; }
+  100% { transform: translate3d(-4px, 175px, 0) scale(var(--sw-s, 1)); opacity: 0; }
+}
+@keyframes sw-drift {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(var(--sw-s, 1)); opacity: 0; }
+  10% { opacity: 0.95; }
+  35% { transform: translate3d(18px, 60px, 0) rotate(120deg) scale(var(--sw-s, 1)); }
+  70% { transform: translate3d(-6px, 120px, 0) rotate(240deg) scale(var(--sw-s, 1)); }
+  90% { opacity: 0.9; }
+  100% { transform: translate3d(12px, 175px, 0) rotate(330deg) scale(var(--sw-s, 1)); opacity: 0; }
+}
+@keyframes sw-glow {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(var(--sw-s, 1)); opacity: 0; }
+  30% { opacity: 0.95; }
+  50% { transform: translate3d(14px, -10px, 0) scale(var(--sw-s, 1)); opacity: 0.4; }
+  70% { opacity: 1; }
+  85% { transform: translate3d(-8px, -18px, 0) scale(var(--sw-s, 1)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sw-bit { animation: none; opacity: 0.6; }
+}

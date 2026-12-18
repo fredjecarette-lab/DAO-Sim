@@ -88,6 +88,12 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   The Ascent (Cultivate › Path › Ascent, `cultivation/AscentPage.tsx`; lore in `data/cultivation/ascent.ts`): the header
   `ascent/summit` (16:9 "mid") and an emblem per realm `ascent/<realm id>` (square, cropped round, small): `ASCENT_BRIEF.md`,
   from `npx tsx scripts/ascent-brief.ts`.
+  The seasons (`game/seasons.ts`, one real week each; words in `data/seasons/<companion id>.ts`; UI `components/seasons/`):
+  the Abode in each season `seasons/<season>` (16:9 "mid"), the Lantern Festival `lantern/<companion id>` (16:9, full screen)
+  and its keepsake `keepsakes/lantern_<id>` (cut-out), two outfits a season `looks/<id>_<winter2|spring|spring2|summer2|autumn|autumn2>`
+  (worn only in their season; `LOOK_WORN` in companionWardrobe.ts) and two boudoir sets a season `boudoir/<id>_<season>_<1|2>`
+  (women, painted like the realm-night paintings; her Season's Eve plays over them): `SEASONS_BRIEF.md`, from
+  `npx tsx scripts/seasons-brief.ts --zip <out>`.
   The Forge's Refinery (Forge › Refine, `components/forge/RefinePanel.tsx`; rules `game/refinery.ts`): the anvil's painting
   `refinery/bench` (16:9 "mid") and its arts' icons `refine/<art>` (cut-out squares, `ArtSeal`): `REFINE_BRIEF.md`, from
   `npx tsx scripts/refine-brief.ts --zip <out>`.

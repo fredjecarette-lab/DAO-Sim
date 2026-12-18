@@ -1,4 +1,5 @@
 import React, { useEffect, useId, useState } from "react";
+import { SEASON_INFO, cropInSeason, currentSeason } from "../game/seasons";
 import { Lock } from "lucide-react";
 import { formatNum } from "../utils/formatNum";
 import { CROPS } from "../data/gameData";
@@ -392,6 +393,7 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
         <div className={cx("min-w-0", !unlocked && "opacity-60")}>
           <div className="truncate text-[14px] font-semibold leading-tight text-ink">{crop.name}</div>
           <div className="mt-0.5 truncate text-[11.5px] tabular-nums text-ink-3">
+            {cropInSeason(key) && <span className="font-semibold text-jade">{SEASON_INFO[currentSeason()].glyph} +25% · </span>}
             own {formatNum(owned)} · {formatDuration(crop.time * growTimeMult)} · +{formatNum(farmingHarvestXp(key))} XP
           </div>
         </div>
@@ -437,7 +439,7 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
 
   return (
     <Panel animate>
-      <ScrollHeader title="Herb terraces" meta={`Lv.${herbTerraceLevel} · ${Math.round(100 / growTimeMult)}% speed`} />
+      <ScrollHeader title="Herb terraces" meta={`${SEASON_INFO[currentSeason()].name} · Lv.${herbTerraceLevel} · ${Math.round(100 / growTimeMult)}% speed`} />
       <GardenStage className="mb-2.5" plots={plots} herbs={herbs} terraceLevel={herbTerraceLevel} growTimeMult={growTimeMult} heroPortrait={heroPortrait} figure={tenderFigure} mateFigure={mateFigure} game={game} />
 
       {/* Main actions: tend, harvest and plant the empty plots; three equal buttons, each label on one line */}

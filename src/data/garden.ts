@@ -3,6 +3,7 @@
 
 import { CropKey, PlotState, ResourceKey } from "../types/game";
 import { CROP_DEFS, isCropKey } from "./skills/farming";
+import { seasonHerbBonus } from "../game/seasons";
 
 export const GARDEN_TUNING = {
   /** Quality points for a plot that was tended at all. */
@@ -116,20 +117,25 @@ export interface HarvestResult {
   herbs: number;
   seedBack: number;
   grade: CropGrade;
+  /** Of `herbs`, the ones the season added (an in-season herb, game/seasons.ts). */
+  inSeason?: number;
 }
 
 /** Herbs (and seeds) from a ripe plot. `doubleChance` is the existing terrace/skill double-yield roll. */
 export function harvestPlot(
   plot: PlotState,
   terraceLevel: number,
-  doubleChance: number
+  doubleChance: number,
+  now = Date.now()
 ): HarvestResult | null {
   if (!plot.crop) return null;
   const g = plotGrade(plot, terraceLevel);
   const extra = Math.random() < doubleChance ? 1 : 0;
   // Hand-tended past Perfect: the grade can't rise, so +2 herbs instead.
   const tendBonus = plot.handTended && gradeForScore(plotQualityScore(plot, terraceLevel)).grade === "Perfect" ? 2 : 0;
-  return { crop: plot.crop, herbs: herbsForGrade(plot.crop, g) + extra + tendBonus, seedBack: g.seedBack, grade: g.grade };
+  const herbs = herbsForGrade(plot.crop, g) + extra + tendBonus;
+  const inSeason = seasonHerbBonus(plot.crop, herbs, now);
+  return { crop: plot.crop, herbs: herbs + inSeason, seedBack: g.seedBack, grade: g.grade, ...(inSeason ? { inSeason } : {}) };
 }
 
 /** A plot after harvest: empty, but it keeps its soil level. */

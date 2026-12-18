@@ -1,4 +1,8 @@
 import { subTabOpen } from "../game/storyUnlocks";
+import { currentSeason } from "../game/seasons";
+import { artFor } from "../data/artRegistry";
+import { SeasonChip } from "./seasons/SeasonScenes";
+import { SeasonWeather } from "./seasons/SeasonWeather";
 import { scrollPageTop, settle } from "../utils/pageScroll";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useSleek } from "../utils/uiStyle";
@@ -105,6 +109,10 @@ interface CultivateViewProps {
   onOpenStory?: () => void;
   /** Journal › Mandates (the “Mandate fulfilled” slip under the story tile). */
   onOpenMandates?: () => void;
+  /** The season sheet (the season's seal on the Abode's painting). */
+  onOpenSeason?: () => void;
+  /** The week's feasts, when one waits (components/seasons/SeasonScenes.tsx SeasonSlips). */
+  seasonSlips?: React.ReactNode;
 }
 
 /** One status line inside the Abode panel (injury, favourite, domain). */
@@ -186,6 +194,8 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
   onOpenCompanionChat,
   onOpenStory,
   onOpenMandates,
+  onOpenSeason,
+  seasonSlips,
 }) => {
   const [internalSubView, setInternalSubView] = useState<CultivateSubView>("abode");
   const subView = controlledSubView ?? internalSubView;
@@ -386,6 +396,8 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
               </Panel>
             )}
 
+            {seasonSlips}
+
             {onOpenStory && <StoryTile game={gameState} playerPower={playerPower} onOpen={onOpenStory} />}
 
             {/* Sleek: the Journal's count in the top bar already says it (one notice, not two). */}
@@ -408,7 +420,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
               <div className="relative h-28 w-full bg-lacquer-2">
                 {!abodeImgError ? (
                   <DaoImg
-                    src={ABODE_IMAGE}
+                    src={artFor("seasons", currentSeason(), "mid") ?? ABODE_IMAGE}
                     alt="Immortal Cave Abode overlooking misty peaks"
                     onError={() => setAbodeImgError(true)}
                     className="h-full w-full object-cover"
@@ -417,6 +429,8 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                   <div className="ink-mountains h-full w-full opacity-30" />
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#16171c]/90 via-[#16171c]/25 to-transparent" />
+                <SeasonWeather count={10} />
+                {onOpenSeason && <SeasonChip onOpen={onOpenSeason} />}
                 {/* Your Lotus Toad, if you have it, keeps the cave company */}
                 <SpiritPetFigure game={gameState} skill="meditation" size={50} style={{ right: 16, bottom: 12 }} />
                 <div className="absolute inset-x-3.5 bottom-3">

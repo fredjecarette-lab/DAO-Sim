@@ -135,12 +135,43 @@ export const WALK_INTIMATE_THEMES: LookSlot[] = [
   },
 ];
 
+/**
+ * The seasons' outfits (game/seasons.ts), two a season, beyond the six above: Winter Furs and Summer Gauze are the
+ * first set of their season. What each companion wears is written in data/seasons/<id>.ts (outfits) for the brief.
+ * A seasonal outfit is worn only in its season, the Lantern Festival dress only on festival days (rotations; the
+ * Gallery and her book keep them all).
+ */
+export const SEASON_LOOKS: { id: string; name: string }[] = [
+  { id: "winter2", name: "Winter Robes" },
+  { id: "spring", name: "Spring Outing" },
+  { id: "spring2", name: "Spring Rain" },
+  { id: "summer2", name: "Summer Evening" },
+  { id: "autumn", name: "Autumn Leaves" },
+  { id: "autumn2", name: "Harvest Moon" },
+];
+/** When a look is worn (absent: any day). */
+export const LOOK_WORN: Record<string, "winter" | "spring" | "summer" | "autumn" | "festival"> = {
+  festival: "festival",
+  winter: "winter",
+  winter2: "winter",
+  spring: "spring",
+  spring2: "spring",
+  summer: "summer",
+  summer2: "summer",
+  autumn: "autumn",
+  autumn2: "autumn",
+};
+/** Her two boudoir sets a season (boudoir/<id>_<season>_<1|2>, women, after her first night; painted as her realm-night paintings are). */
+export const SEASON_BOUDOIR: { id: string; name: string; season: "winter" | "spring" | "summer" | "autumn" }[] = (["winter", "spring", "summer", "autumn"] as const).flatMap((season) =>
+  [1, 2].map((n) => ({ id: `${season}_${n}`, name: `${season[0].toUpperCase()}${season.slice(1)} ${n === 1 ? "I" : "II"}`, season }))
+);
+
 /** The catalogue ids (art-intake, art-coverage): <companion id>_<slot>. */
 export function companionArtIds(roster: { id: string; gender?: string }[]) {
   const women = roster.filter((c) => c.gender === "female");
   return {
-    looks: roster.flatMap((c) => LOOK_OUTFITS.map((o) => `${c.id}_${o.id}`)),
-    boudoir: women.flatMap((c) => BOUDOIR_THEMES.map((t) => `${c.id}_${t.id}`)),
+    looks: roster.flatMap((c) => [...LOOK_OUTFITS, ...SEASON_LOOKS].map((o) => `${c.id}_${o.id}`)),
+    boudoir: women.flatMap((c) => [...BOUDOIR_THEMES, ...SEASON_BOUDOIR].map((t) => `${c.id}_${t.id}`)),
     nights: women.flatMap((c) => NIGHT_THEMES.map((t) => `${c.id}_${t.id}`)),
     walkintimate: women.flatMap((c) => WALK_INTIMATE_THEMES.map((t) => `${c.id}_${t.id}`)),
   };

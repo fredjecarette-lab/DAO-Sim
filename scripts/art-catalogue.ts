@@ -211,7 +211,11 @@ export function buildCatalogue(): Record<string, string[]> {
     // Collection Log keepsakes (data/collection, docs/gemini-content/TROPHIES_BRIEF.md): one cut-out per creature.
     trophies: Object.keys(TROPHIES),
     // Made together (data/companions/workTogether*.ts): the keepsake you make with each companion, a cut-out.
-    keepsakes: Object.keys(WORK_TOGETHER),
+    keepsakes: [...Object.keys(WORK_TOGETHER), ...roster.map((c) => `lantern_${c.id}`)],
+    // The seasons (game/seasons.ts, docs/gemini-content/SEASONS_BRIEF.md): the Abode in each season, and each
+    // companion's Lantern Festival painting.
+    seasons: ["winter", "spring", "summer", "autumn"],
+    lantern: roster.map((c) => c.id),
     // Treasure trails' casket treasures (data/trails/riddles.ts): one cut-out each.
     treasures: TRAIL_TREASURES.map((t) => t.id),
     "gear/slot": uniq(FORGE_RECIPES.map((r) => r.slot)),

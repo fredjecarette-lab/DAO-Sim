@@ -776,6 +776,16 @@ export const HANDBOOK: HandbookChapter[] = [
         ],
       },
       {
+        heading: "The seasons",
+        items: [
+          "**Winter, spring, summer and autumn** each last one real week, turning on Monday. The season's seal sits on the Abode's painting; tap it for the week.",
+          "When a season turns, the companion closest to you greets it. Each companion has **two outfits a season**, worn only then; the Lantern Festival dress only on its days.",
+          "**In-season herbs** (four a season) give **+25%** at every harvest.",
+          "**Lantern Festival**, Saturday and Sunday: a different companion takes you each week. Make a wish (stones for the sect, Qi for your Dao, or the bond) and keep the lantern she gives you.",
+          "**Season's Eve**, Monday to Wednesday: see the season in with a woman who has shared her first night with you, in her boudoir sets of the season.",
+        ],
+      },
+      {
         heading: "Samsara (rebirth)",
         items: [
           "From Soul Transformation on, you can be reborn for **Dao Marks**: 1 at Soul Transformation and 1 more per realm beyond, 1 per three story chapters lived, and 5 for each ending you reach for the first time. Each of your first five Marks gives +20% Qi, +15% Power and +12% gathering, permanently; later Marks give half that, and past fifteen a quarter.",

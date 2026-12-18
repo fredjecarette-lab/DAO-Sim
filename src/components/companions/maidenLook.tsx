@@ -1,6 +1,6 @@
 import React from "react";
 import { COMPANION_BOOK_EXTRAS } from "../../data/companionBooks";
-import { bookThemeFor, pageArt, themeStyle, type PageTheme } from "./bookThemes";
+import { SEASON_THEMES, bookThemeFor, pageArt, themeStyle, type PageTheme } from "./bookThemes";
 import { DaoImg } from "../DaoImg";
 import { smallArt } from "../../utils/smallArt";
 
@@ -33,6 +33,27 @@ export function maidenLook(companionId?: string): MaidenLook | undefined {
       ...painted.style,
     } as React.CSSProperties,
     paper: `book-paper book-themed book-ink${painted.className}`,
+  };
+}
+
+/**
+ * The look of a season's moment with her (the Lantern Festival, Season's Eve): a realm maiden's own look; anyone else
+ * wears the season's page (SEASON_THEMES) in her own ink and glyph (her book's design).
+ */
+export function seasonLook(companionId: string, season: keyof typeof SEASON_THEMES): MaidenLook {
+  const own = maidenLook(companionId);
+  if (own) return own;
+  const theme = SEASON_THEMES[season];
+  const design = COMPANION_BOOK_EXTRAS[companionId]?.design;
+  return {
+    theme,
+    glyph: design?.glyph,
+    style: {
+      "--book-ink-light": design?.accent ?? theme.patternInk,
+      "--book-ink-dark": design?.accentDark ?? theme.patternInkDark,
+      ...themeStyle(theme),
+    } as React.CSSProperties,
+    paper: "book-paper book-themed book-ink",
   };
 }
 

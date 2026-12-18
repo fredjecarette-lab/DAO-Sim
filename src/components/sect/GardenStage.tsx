@@ -6,6 +6,7 @@
 // illustration, lands with a glint and flies into the loot feed.
 // The scene re-renders with the game (about once a second); its own motion is CSS and the Web Animations API.
 
+import { SeasonWeather } from "../seasons/SeasonWeather";
 import React, { useEffect, useRef, useState } from "react";
 import type { CropKey, GameState, PlotState } from "../../types/game";
 import { CROPS } from "../../data/gameData";
@@ -215,6 +216,7 @@ export const GardenStage: React.FC<GardenStageProps> = ({ plots, herbs, terraceL
         </div>
         <div className="hs-wash cs-wash absolute inset-0" />
         <div className="hs-shade absolute inset-0" />
+        <SeasonWeather className="z-[3]" />
         {/* The back terrace: a stone retaining wall with its beds on top */}
         <div className="gd-terrace absolute inset-x-0" style={{ bottom: 44, height: 16 }} />
         <div className="absolute inset-x-[6%] flex items-end justify-around" style={{ bottom: 54 }}>

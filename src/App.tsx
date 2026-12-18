@@ -99,6 +99,9 @@ import { MomentDialog } from "./components/shell/MomentDialog";
 import { resolveMoment } from "./game/gatheringLore";
 import { fateCharges, spendFate } from "./game/fateCharges";
 import { VisitCard } from "./components/companions/VisitCard";
+import { EveScene, FestivalScene, SeasonCard, SeasonSheet, SeasonSlips } from "./components/seasons/SeasonScenes";
+import { eveTaken, markSeasonGreeted, seasonGreetDue, seasonNow } from "./game/seasons";
+import { lanternHost, shareEve, takeFestival } from "./game/seasonFeasts";
 import { FreeTalkScreen } from "./components/companions/FreeTalkScreen";
 import { CompanionWordCard, CompanionWordModal } from "./components/cultivate/CompanionWord";
 import { GateMeetingModal } from "./components/companions/GateMeetingModal";
@@ -643,6 +646,10 @@ export default function App() {
   const [troubleSceneId, setTroubleSceneId] = useState<string | null>(null);
   // The Throne (game/throne.ts): the Hall of the Sovereign's sheet, a Seal scene, the audience being held.
   const [throneOpen, setThroneOpen] = useState(false);
+  // The seasons (game/seasons.ts): the season sheet, a Lantern Festival (or its replay) and Season's Eve.
+  const [seasonOpen, setSeasonOpen] = useState(false);
+  const [festivalWith, setFestivalWith] = useState<{ id: string; replay: boolean } | null>(null);
+  const [eveWith, setEveWith] = useState<string | null>(null);
   const [sealScene, setSealScene] = useState<{ office: OfficeId; companionId: string } | null>(null);
   const [audienceId, setAudienceId] = useState<string | null>(null);
   const [breakthroughOpen, setBreakthroughOpen] = useState(false);
@@ -1711,7 +1718,7 @@ export default function App() {
           log: appendLog(
             trained.log,
             prev.day,
-            `Harvested ${yieldCount}x ${res?.grade ?? "Common"} ${CROPS[harvested].name}${seedBack > 0 ? ` (+${seedBack} seed)` : ""}.`
+            `Harvested ${yieldCount}x ${res?.grade ?? "Common"} ${CROPS[harvested].name}${res?.inSeason ? ` (${res.inSeason} in season)` : ""}${seedBack > 0 ? ` (+${seedBack} seed)` : ""}.`
           ),
         };
       }
@@ -3928,7 +3935,7 @@ export default function App() {
     guideOpen || Boolean(pivotalScene) || rootOpen || Boolean(activeChatId) || Boolean(activeDispatch) ||
     Boolean(lifeSkillOpen) || Boolean(skillSheet) || Boolean(gateGreetId) || Boolean(freeTalkId) ||
     storyOpen || chronicleOpen || chapterCardIdx !== null || venturesOpen || stonesOpen || Boolean(troubleSceneId) ||
-    throneOpen || Boolean(sealScene) || Boolean(audienceId);
+    throneOpen || Boolean(sealScene) || Boolean(audienceId) || seasonOpen || Boolean(festivalWith) || Boolean(eveWith);
   // The breakthrough word pops up by itself once (after the breakthrough screen closes).
   // It no longer pops up by itself (playtest: too many pop-ups): it waits in Journal › Messages.
   const wordAuto = false;
@@ -4052,6 +4059,12 @@ export default function App() {
       : null;
   const troubleTurn = useCardTurn(troubleKey);
   const troubleCardComp = troubleKey && troubleTurn ? game.companions.find((c) => c.id === troubleKey) ?? null : null;
+  // A new season: the companion closest to you greets it with a small card, taking its turn after the others.
+  const seasonKey =
+    boot.phase === "done" && seasonGreetDue(game) && !somethingOpen && !discovery && !wordShown && !momentOpen && !game.pendingVisit && !troubleKey
+      ? `season-${seasonNow().week}`
+      : null;
+  const seasonTurn = useCardTurn(seasonKey);
   const troubleSceneComp = troubleSceneId ? game.companions.find((c) => c.id === troubleSceneId) ?? null : null;
   /** Answer a venture's trouble; steel is a real duel, fought in the Hunt (game/ventureDuel.ts). */
   const handleTroubleAnswer = (id: string, kind: TroubleChoice) => {
@@ -4369,6 +4382,17 @@ export default function App() {
             realmIndex={game.realmIndex}
             onOpenStory={() => setStoryOpen(true)}
             onOpenMandates={() => handleActionJump("journal", "mandates")}
+            onOpenSeason={() => setSeasonOpen(true)}
+            seasonSlips={
+              <SeasonSlips
+                game={game}
+                onSeason={() => setSeasonOpen(true)}
+                onFestival={() => {
+                  const host = lanternHost(game);
+                  if (host) setFestivalWith({ id: host.id, replay: false });
+                }}
+              />
+            }
             totalRealms={REALMS.length}
             qi={game.qi}
             tapQi={economy.tapQi}
@@ -4809,6 +4833,52 @@ export default function App() {
         onJump={handleActionJump}
         onOpenVentures={() => setVenturesOpen(true)}
       />
+      <SeasonCard
+        game={game}
+        open={Boolean(seasonKey && seasonTurn)}
+        onLater={() => setGame((prev) => markSeasonGreeted(prev))}
+        onSeason={() => {
+          setGame((prev) => markSeasonGreeted(prev));
+          setSeasonOpen(true);
+        }}
+      />
+      <SeasonSheet
+        game={game}
+        open={seasonOpen}
+        onClose={() => setSeasonOpen(false)}
+        onFestival={() => {
+          const host = lanternHost(game);
+          if (!host) return;
+          setSeasonOpen(false);
+          setFestivalWith({ id: host.id, replay: false });
+        }}
+        onReplayFestival={(id) => {
+          setSeasonOpen(false);
+          setFestivalWith({ id, replay: true });
+        }}
+        onEve={(id) => {
+          setSeasonOpen(false);
+          setEveWith(id);
+        }}
+      />
+      {festivalWith && game.companions.some((c) => c.id === festivalWith.id) && (
+        <FestivalScene
+          game={game}
+          host={game.companions.find((c) => c.id === festivalWith.id)!}
+          replay={festivalWith.replay}
+          onWish={(wish) => setGame((prev) => takeFestival(prev, festivalWith.id, wish))}
+          onClose={() => setFestivalWith(null)}
+        />
+      )}
+      {eveWith && game.companions.some((c) => c.id === eveWith) && (
+        <EveScene
+          her={game.companions.find((c) => c.id === eveWith)!}
+          season={seasonNow().season}
+          first={!eveTaken(game)}
+          onDone={() => setGame((prev) => shareEve(prev, eveWith))}
+          onClose={() => setEveWith(null)}
+        />
+      )}
       <TroubleCard
         c={troubleCardComp}
         onLater={() => troubleKey && setGame((prev) => markTroubleSeen(prev, troubleKey))}

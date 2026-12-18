@@ -1576,6 +1576,12 @@ export interface GameState {
   unreadCompanionIds?: string[];
   /** A companion's spontaneous visit waiting to be shown as its own card (one at a time). */
   pendingVisit?: import("../components/companions/VisitCard").PendingVisit | null;
+  /** The seasons (game/seasons.ts): the last season greeted (its week), Lantern Festivals taken, Season's Eves shared. */
+  seasons?: {
+    greeted?: number;
+    festivals?: { week: number; id: string; wish: 0 | 1 | 2 }[];
+    nights?: { week: number; id: string; season: import("../data/seasons/types").Season }[];
+  };
   /**
    * Companions' short notes after a big moment (breakthrough, guardian beaten, home again). Shown as its
    * own pop-up and kept on the Cultivate dashboard, never dropped into a chat log where it could bury a waiting talk.

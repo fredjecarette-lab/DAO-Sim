@@ -2,6 +2,7 @@
 // Her three oath stages (MAIDEN_QUESTLINES), the pact and the wedding at her court ask for stones that keep pace with
 // your income (so they stay a real offering however rich the sect grows), and the oath asks for what her realm needs:
 // its own materials (stage I), a dish of your kitchen (II), and pills and talismans of your making (III).
+import { withoutClosedAsks } from "./storyUnlocks";
 import type { CropKey, GameState, MaidenQuestStep, PillKey, ResourceKey, ScrollKey } from "../types/game";
 import type { DomainCourtDef } from "../types/companionStory";
 import { MAIDEN_QUESTLINES } from "../data/skillsAndQuests";
@@ -62,7 +63,7 @@ export function oathStep(state: GameState, companionId: string, stage: number): 
     if (offer.pills) out.reqPills = offer.pills;
     if (offer.scrolls) out.reqScrolls = offer.scrolls;
   }
-  return out;
+  return withoutClosedAsks(state, out);
 }
 
 export interface NeedLine {

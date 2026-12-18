@@ -16,7 +16,8 @@ export const SourceList: React.FC<{ sources: ItemSource[]; title?: string; onGo?
       <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-gold">{title}</p>
       <ul className="divide-y divide-[color:var(--hairline)]">
         {sources.map((s) => {
-          const go = Boolean(s.tab && nav);
+          const go = Boolean(s.tab && nav && (nav.canGo?.(s.tab, s.sub) ?? true));
+          const later = Boolean(s.tab && nav && !go);
           return (
             <li key={s.text}>
               <button
@@ -34,6 +35,7 @@ export const SourceList: React.FC<{ sources: ItemSource[]; title?: string; onGo?
                   <span className="block text-[13px] leading-snug text-ink">{s.text}</span>
                   {s.need && <span className="mt-0.5 block text-[11.5px] text-ink-3">{s.need}</span>}
                 </span>
+                {later && <span className="shrink-0 text-[12px] font-semibold text-ink-3">Not yet</span>}
                 {go && (
                   <span className="flex shrink-0 items-center text-[12px] font-semibold text-vermilion">
                     {s.cta ?? "Go"}

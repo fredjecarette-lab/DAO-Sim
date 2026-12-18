@@ -135,6 +135,23 @@ export function hallOpen(state: StoryPlace, hallId: string): boolean {
   return !f || featureOpen(state, f);
 }
 
+/**
+ * A companion's ask without what a hall the tale hasn't opened would make (owner, Dec 2026: Chapter II tales and oaths
+ * asked for pills, talismans and dishes before the Alchemy Hall, Talisman Pavilion and Kitchen stood). Those items are
+ * left out until the hall opens; everything else stays.
+ */
+export function withoutClosedAsks<T extends object>(state: StoryPlace | undefined, step: T): T {
+  if (!state?.storyLed) return step;
+  const out = { ...step } as Record<string, unknown>;
+  if (!featureOpen(state, "alchemy")) {
+    delete out.reqPills;
+    delete out.reqIncense;
+  }
+  if (!featureOpen(state, "talisman")) delete out.reqScrolls;
+  if (!featureOpen(state, "kitchen")) delete out.reqDishes;
+  return out as T;
+}
+
 /** The features a scene opens that you didn't have before it (for its "Opened" seals). */
 export function featuresOpenedBy(beat: MainStoryBeatDef): StoryFeature[] {
   const i = ORDER.findIndex((o) => o.beat.id === beat.id);

@@ -22,7 +22,7 @@ import { bondRung } from "../game/bondLadder";
 // The main story (12 chapters) lives in ./mainStory; re-exported here for existing imports.
 export { MAIN_STORY_CHAPTERS } from "./mainStory";
 import { MAIN_STORY_CHAPTERS as STORY_CHAPTERS_FOR_STANCE } from "./mainStory";
-import { storyDeedDone } from "../game/storyUnlocks";
+import { storyDeedDone, withoutClosedAsks } from "../game/storyUnlocks";
 
 // The original 12 hand-written bond quests were superseded by the story packs (every companion
 // now has an authored bondQuest), so they were removed. getCompanionBondQuest keeps a generic
@@ -2696,7 +2696,13 @@ const HALL_DISPLAY_NAMES: Record<string, string> = {
  *   IV. Shadows of the Past & Personal Crisis (Unlocks Formal Elevation at 8♥)
  *   V. Red-Thread Sovereign Covenant
  */
-export function getCompanionBondQuest(
+export function getCompanionBondQuest(companion: Companion, state?: GameState): CompanionBondQuestDef {
+  const quest = writtenBondQuest(companion, state);
+  return state?.storyLed ? { ...quest, steps: quest.steps.map((st) => withoutClosedAsks(state, st)) } : quest;
+}
+
+/** Her tale as written (getCompanionBondQuest leaves out what a hall the tale hasn't opened would make). */
+function writtenBondQuest(
   companion: Companion,
   state?: GameState
 ): CompanionBondQuestDef {

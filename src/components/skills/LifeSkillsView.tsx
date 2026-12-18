@@ -1,6 +1,7 @@
 // Character › Life: the skill grid (all 12 skills) and each skill's own screen.
 
 import { scrollPageTop, settle } from "../../utils/pageScroll";
+import { placeOpen } from "../../game/storyUnlocks";
 import { TrailsRow } from "../trails/Trails";
 import { WorkmateButton } from "./Workmate";
 import { CollectionLogRow } from "../collection/CollectionLog";
@@ -443,9 +444,13 @@ const SkillRecord: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; inSheet?
             <p className="min-w-0 flex-1 text-[12px] leading-snug text-ink-2">
               Worked at <span className="font-semibold text-ink">{place.place}</span>
             </p>
-            <Button variant="primary" size="sm" className="shrink-0" onClick={go}>
-              {place.cta} ›
-            </Button>
+            {combat || !game.storyLed || placeOpen(game, place.tab, place.sub) ? (
+              <Button variant="primary" size="sm" className="shrink-0" onClick={go}>
+                {place.cta} ›
+              </Button>
+            ) : (
+              <span className="shrink-0 text-[12px] font-semibold text-ink-3">Not yet</span>
+            )}
           </div>
         )}
       </Panel>

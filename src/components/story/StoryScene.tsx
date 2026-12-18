@@ -94,9 +94,9 @@ export const StoryScene: React.FC<{
               type="button"
               disabled={!onGo}
               onClick={() => onGo?.(FEATURE_INFO[f].tab, FEATURE_INFO[f].sub)}
-              className="pressable inline-flex min-h-[32px] items-center gap-1.5 rounded-full border border-gold/50 bg-paper-4 py-0.5 pl-1 pr-2.5 text-[12px] font-semibold text-ink"
+              className="pressable inline-flex min-h-[32px] items-center gap-1.5 rounded-full border border-gold/50 bg-paper-4 py-0.5 pl-1.5 pr-2.5 text-[12px] font-semibold text-ink"
             >
-              <Seal glyph={FEATURE_INFO[f].glyph} tone="gold" size={22} />
+              <Seal glyph={FEATURE_INFO[f].glyph} tone="gold" size={17} />
               {FEATURE_INFO[f].label}
             </button>
           ))}

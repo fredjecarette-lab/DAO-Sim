@@ -129,7 +129,9 @@ no people, softly lit, like the game's other item icons.
 
 **Portrait 3:4, 1200 × 1600 or larger**, like the companions' existing outfit portraits (`looks/<id>_winter`,
 `looks/<id>_summer` exist: Winter Furs and Summer Gauze; the new ones must look clearly different from those).
-Full or three-quarter figure, the season around them. Two sets a season, distinct from each other.
+Full or three-quarter figure. **Let the season tell the picture:** the place, the weather, the light and what they
+are doing (snowfall and a fur collar, blossom and rain, heat and water, leaves and a harvest moon), and the clothes
+cut for the season. Two sets a season, distinct from each other.
 
 ### Lin Yue (`linyue`)
 
@@ -508,353 +510,357 @@ first night with the Sovereign and during her night seeing the season in.
 - **Style: paint these exactly like the boudoir paintings you made for the realm maidens' nights** (`realmnights/`,
   e.g. `yunxi_robe_front`, `chilian_silk_back`; the zip's `references/style/` has some): the same soft, painterly
   finish, candle and lantern light, rich colour, intimate framing, her face and expression the heart of it.
-- **Show the lingerie and her skin.** A previous batch covered the women up: please don't. Each set below names
-  what she wears (sheer silk, lace, a dudou, a robe sliding off, wet gauze, fur over bare skin…); paint it as
-  written, revealing and sensual, tasteful, never explicit. All eight sets of a woman must differ (colour, fabric,
-  cut, setting), in her own colours.
+- **Lace lingerie, always showing.** Every set is a lace lingerie set, clearly visible: that is the heart of each
+  picture. A previous batch covered the women up: please don't.
+- **The season frames it, never hides it.** One seasonal layer worn open, slipping off or sheer: an open fur coat in
+  winter, a sheer blossom gauze robe in spring, the lightest silk by the water in summer, an open brocade robe or a
+  shawl at the elbows in autumn. The place, weather and light show the season (snow at the window, blossom and rain,
+  moonlit water and fireflies, falling leaves and a harvest moon).
+- Paint each set as written below: revealing and sensual, tasteful, never explicit. All eight sets of a woman must
+  differ (colour, lace, cut, setting), in her own colours.
 - Set 1 and set 2 of a season belong to the same night: the same mood, a change of clothing or place between them.
 - She alone in the frame (the Sovereign at most as a hand or shoulder at the edge).
 
 ### Lin Yue (`linyue`)
 
-- `boudoir/linyue_winter_1.webp` (Winter I): Lin Yue kneels by a glowing brazier, a white fox-fur wrap slipping off her bare shoulders over a peach silk dudou embroidered with one pink lotus, braid half undone, snow at the window.
-- `boudoir/linyue_winter_2.webp` (Winter II): Lin Yue lies under a heavy quilt pulled to her waist by a frost-flowered window, in a sheer blush-pink silk night slip with two narrow straps, one candle, her loose braid across the pillow.
-- `boudoir/linyue_spring_1.webp` (Spring I): Lin Yue sits on a rain-dark veranda edge in a short sheer apricot gauze robe tied once over bare skin, petals stuck to her damp shoulders, a spring thunderstorm beyond.
-- `boudoir/linyue_spring_2.webp` (Spring II): Lin Yue leans on a pavilion rail above the herb terrace after the storm, in a pink lace bodice laced with ribbon and matching briefs tied with bows, apricot blossom drifting.
-- `boudoir/linyue_summer_1.webp` (Summer I): Lin Yue lies on a bamboo mat on a hot night veranda in a coral silk camisole and short coral wrap skirt, a round fan, fireflies, a white night-blooming flower opening beside her.
-- `boudoir/linyue_summer_2.webp` (Summer II): Lin Yue stands waist-deep in a moonlit lotus pool in a thin white gauze shift gone sheer and clinging, chestnut hair wet and loose, lantern light gold on her bare shoulders.
-- `boudoir/linyue_autumn_1.webp` (Autumn I): Lin Yue kneels at a low table before a round moon window in a dusky rose satin robe slipped from both shoulders, sash knotted twice, mooncakes, osmanthus wine and three cups, a huge golden moon.
-- `boudoir/linyue_autumn_2.webp` (Autumn II): Lin Yue sits among red maple leaves blown across a bed under an open lattice, in an amber silk dudou tied with gold cord and sheer peach stockings, knees drawn up, a paper lantern glowing.
+- `boudoir/linyue_winter_1.webp` (Winter I): Lin Yue kneels by a glowing brazier, a white fox-fur wrap slipping off her shoulders over a peach lace dudou embroidered with one pink lotus and matching briefs, braid half undone, snow at the window.
+- `boudoir/linyue_winter_2.webp` (Winter II): Lin Yue curls on a heavy quilt by a frost-flowered window, in a sheer blush-pink lace night slip on two narrow straps and thigh-high cream wool stockings, one candle, her loose braid across the pillow.
+- `boudoir/linyue_spring_1.webp` (Spring I): Lin Yue sits on a rain-dark veranda edge in a short sheer apricot gauze robe tied once over an apricot lace bralette and briefs, petals stuck to her damp shoulders, a spring thunderstorm beyond.
+- `boudoir/linyue_spring_2.webp` (Spring II): Lin Yue leans on a rain-wet pavilion rail above the herb terrace after the storm, in a pink lace bodice laced with ribbon and matching briefs tied with bows, apricot blossom drifting into her hair.
+- `boudoir/linyue_summer_1.webp` (Summer I): Lin Yue lies on a bamboo mat on a hot night veranda in a coral lace camisole and a short sheer wrap skirt over lace briefs, bare legs, a round fan, fireflies, a night-blooming flower opening.
+- `boudoir/linyue_summer_2.webp` (Summer II): Lin Yue stands waist-deep in a moonlit lotus pool, a white lace bralette and briefs under a thin gauze shift gone sheer and clinging, chestnut hair wet and loose, lantern light gold on her shoulders.
+- `boudoir/linyue_autumn_1.webp` (Autumn I): Lin Yue kneels at a low table before a round moon window, a dusky rose satin robe slipped from both shoulders over a rose lace balconette, sash knotted twice, mooncakes, osmanthus wine, a huge golden moon.
+- `boudoir/linyue_autumn_2.webp` (Autumn II): Lin Yue sits among red maple leaves blown across a bed under an open lattice, in an amber lace dudou tied with gold cord, matching briefs and sheer peach stockings, knees drawn up, a lantern glowing.
 
 ### Ye Wan'er (`waner`)
 
-- `boudoir/waner_winter_1.webp` (Winter I): Ye Wan'er lounges on a lacquered daybed by a glowing brazier in a crimson lace bodice under a sheer black silk robe fallen open, warming plum wine in a bronze pot, snow at the lattice.
-- `boudoir/waner_winter_2.webp` (Winter II): Ye Wan'er kneels at a frosted window wrapped in nothing but a white fur throw, held loosely at her breast and slipping from one bare shoulder and hip, black hair loose, gold pins, cold snowlight.
-- `boudoir/waner_spring_1.webp` (Spring I): Ye Wan'er reclines on a crimson rug under a flowering peach tree, in a black silk dudou with a gold phoenix and a sheer crimson skirt slit to the hip, petals on bare skin.
-- `boudoir/waner_spring_2.webp` (Spring II): Ye Wan'er sits on a carved windowsill in spring rain, a short black lace robe open over a crimson silk breast-band and matching high-cut briefs, painted fan, peach blossom blowing in past her.
-- `boudoir/waner_summer_1.webp` (Summer I): Ye Wan'er lies on the cool stone floor of a water pavilion on a hot night, in a sheer black gauze slip on two crimson ribbons, gold anklets, lanterns on the lotus pond.
-- `boudoir/waner_summer_2.webp` (Summer II): Ye Wan'er stands thigh-deep in a moonlit lotus pond in a crimson gauze bathing robe soaked dark and clinging, black hair streaming down her bare back, one hand on the steps’ rail, looking back.
-- `boudoir/waner_autumn_1.webp` (Autumn I): Ye Wan'er sits at a mirror stand in a wine-red satin robe slid down to her elbows over a black lace corset, folding paper offerings, a white paper opera mask, candles and red maple leaves.
-- `boudoir/waner_autumn_2.webp` (Autumn II): Ye Wan'er lies across black silk sheets in nothing but long gold body chains and a sheer crimson veil draped over her hips, paper offerings burning in a brazier, moonlight through autumn branches.
+- `boudoir/waner_winter_1.webp` (Winter I): Ye Wan'er lounges on a lacquered daybed by a glowing brazier in a crimson lace bodice and high-cut briefs, a sheer black silk robe fallen open, warming plum wine in a bronze pot, snow at the lattice.
+- `boudoir/waner_winter_2.webp` (Winter II): Ye Wan'er kneels at a frosted window in a gold lace balconette, garter belt and sheer black stockings, an open white fox fur coat sliding from one bare shoulder, black hair loose, gold pins, cold snowlight.
+- `boudoir/waner_spring_1.webp` (Spring I): Ye Wan'er reclines on a crimson rug under a flowering peach tree in a black lace dudou worked with a gold phoenix and matching briefs, a sheer crimson skirt slit to the hip, petals on bare skin.
+- `boudoir/waner_spring_2.webp` (Spring II): Ye Wan'er sits on a carved windowsill in spring rain, a short sheer black gauze robe stitched with peach blossom open over a crimson lace breast-band and high-cut briefs, painted fan, petals blowing in past her.
+- `boudoir/waner_summer_1.webp` (Summer I): Ye Wan'er lies on the cool stone floor of a water pavilion on a hot night in a black lace teddy cut high on the hip, held up by two crimson ribbons, gold anklets, lanterns on the lotus pond.
+- `boudoir/waner_summer_2.webp` (Summer II): Ye Wan'er stands thigh-deep in a moonlit lotus pond in a crimson lace bralette and high-cut briefs, an open gauze bathing robe soaked dark and clinging, hair streaming down her back, one hand on the rail, looking back.
+- `boudoir/waner_autumn_1.webp` (Autumn I): Ye Wan'er sits at a mirror stand in a wine-red velvet robe slid down to her elbows over a black lace corset and briefs, folding paper offerings, a white paper opera mask, candles and red maple leaves.
+- `boudoir/waner_autumn_2.webp` (Autumn II): Ye Wan'er lies across black silk sheets in a sheer crimson lace bodysuit under long gold body chains, a crimson veil over her hips, paper offerings burning in a brazier, moonlight through autumn branches.
 
 ### Su Qingxue (`qingxue`)
 
-- `boudoir/qingxue_winter_1.webp` (Winter I): Su Qingxue stands barefoot at an open window in falling snow, a short white silk robe untied over bare skin and held at her breast with one hand, silver hair loose, frost on the sill.
-- `boudoir/qingxue_winter_2.webp` (Winter II): Su Qingxue sits on a bed by a brazier in a silver-grey fur mantle over a thin ice-blue silk chemise, the window shut on the snow, her frost sword racked across the room.
-- `boudoir/qingxue_spring_1.webp` (Spring I): Su Qingxue kneels before a potted white plum in bloom in a pale blue silk dudou embroidered with silver frost-flowers and a sheer white gauze skirt, silver hair half pinned, spring rain on the screens.
-- `boudoir/qingxue_spring_2.webp` (Spring II): Su Qingxue lies back across white sheets dusted with plum petals in a white lace bodice laced down the front and narrow white lace briefs, arms over her head, frost ferns tracing the pillow, lamplight.
-- `boudoir/qingxue_summer_1.webp` (Summer I): Su Qingxue stands before a bronze mirror on a hot summer night in a deep sapphire silk slip on two thin straps, the first colour she has worn, silver hair loose, moths at the lantern.
-- `boudoir/qingxue_summer_2.webp` (Summer II): Su Qingxue sits on the rim of a great stone bath, legs in cold misting water, in a thin ice-blue silk wrap soaked through and clinging, silver hair dripping down her bare back.
-- `boudoir/qingxue_autumn_1.webp` (Autumn I): Su Qingxue sits cross-legged on her bed in a loose slate-blue silk sleeping robe fallen from one shoulder with nothing beneath, a notebook and brush in her lap, red maple leaves on the floor, candlelight.
-- `boudoir/qingxue_autumn_2.webp` (Autumn II): Su Qingxue leans against a moonlit veranda post with folded arms, in a silver silk camisole and short silver-white silk drawers, bare legs, a red maple leaf caught in her silver hair, cold autumn moon.
+- `boudoir/qingxue_winter_1.webp` (Winter I): Su Qingxue stands barefoot at an open window in falling snow, a short fur-lined white silk robe hanging open over a frost-white lace balconette and briefs, silver hair loose, frost on the sill.
+- `boudoir/qingxue_winter_2.webp` (Winter II): Su Qingxue sits on a bed by a brazier in a sheer ice-blue lace chemise, a silver-grey fur mantle open off her shoulders, the window shut on the snow, her frost sword racked across the room.
+- `boudoir/qingxue_spring_1.webp` (Spring I): Su Qingxue kneels before a potted white plum in bloom in a pale blue lace dudou embroidered with silver frost-flowers and lace briefs under a sheer white gauze skirt, spring rain on the screens.
+- `boudoir/qingxue_spring_2.webp` (Spring II): Su Qingxue lies back across white sheets dusted with plum petals in a white lace bodice laced down the front and narrow lace briefs, a gauze robe sprigged with blossom open beneath her, arms over her head, lamplight.
+- `boudoir/qingxue_summer_1.webp` (Summer I): Su Qingxue stands before a bronze mirror on a hot night in a sheer sapphire silk slip on two thin straps over a sapphire lace bralette and briefs, the first colour she has worn, moths at the lantern.
+- `boudoir/qingxue_summer_2.webp` (Summer II): Su Qingxue sits on the rim of a great stone bath, legs in cold misting water, in a pale aqua lace teddy under a soaked ice-blue silk wrap fallen open, silver hair dripping down her bare back.
+- `boudoir/qingxue_autumn_1.webp` (Autumn I): Su Qingxue sits cross-legged on her bed in a slate-blue silk sleeping robe fallen from one shoulder over a dove-grey lace bralette and briefs, notebook and brush in her lap, red maple leaves on the floor, candlelight.
+- `boudoir/qingxue_autumn_2.webp` (Autumn II): Su Qingxue leans on a moonlit veranda post in a silver lace camisole and short silver lace drawers, a maple-red shawl at her elbows, bare legs, a red maple leaf in her silver hair, cold autumn moon.
 
 ### Shen Lian (`shenlian`)
 
-- `boudoir/shenlian_winter_1.webp` (Winter I): A black fox fur draped over bare shoulders and a wine-red silk dudou embroidered with gold herbs, kneeling on a bearskin before a glowing furnace in a snowed-in alchemy hall.
-- `boudoir/shenlian_winter_2.webp` (Winter II): A sheer emerald silk under-robe hanging open to the waist, a thin gold chain slung low on her hips, sitting on the rim of a steaming herb bath, snow at the window.
-- `boudoir/shenlian_spring_1.webp` (Spring I): A band of pale jade lace across her breasts and a scrap of matching lace at her hips under an unbuttoned black silk physician’s coat, leaning in her herb garden’s doorway in spring rain.
-- `boudoir/shenlian_spring_2.webp` (Spring II): A translucent gauze slip shading from blush pink to emerald, one strap fallen, lying on a bed strewn with plum blossom, an open book on her bare stomach, rain on the lattice.
-- `boudoir/shenlian_summer_1.webp` (Summer I): Waist-deep in a moonlit lotus pool behind the Alchemy Hall in a wet pale green linen wrap clinging nearly sheer, hair loose and dripping, a cup of cooled tonic in hand.
-- `boudoir/shenlian_summer_2.webp` (Summer II): A band of wine-red silk across her breasts and a low-slung scrap of the same at her hips, stretched on a cool bamboo mat by open screens, a palm fan on her hip.
-- `boudoir/shenlian_autumn_1.webp` (Autumn I): A wine-red velvet bodice laced over a short black silk shift, black stockings to the thigh, perched on her apothecary bench among hanging roots and red maple leaves by candlelight.
-- `boudoir/shenlian_autumn_2.webp` (Autumn II): A long emerald silk robe sliding off both shoulders over nothing but a fine gold-and-jade waist chain, kneeling at a moonlit window heaped with red maple leaves.
+- `boudoir/shenlian_winter_1.webp` (Winter I): A black fox fur hanging open from bare shoulders over a wine-red lace dudou embroidered with gold herbs and matching briefs, kneeling on a bearskin before a glowing furnace in a snowed-in alchemy hall.
+- `boudoir/shenlian_winter_2.webp` (Winter II): An emerald lace balconette and high-cut briefs under a sheer fur-trimmed emerald silk robe hanging open, a thin gold chain low on her hips, on the rim of a steaming herb bath, snow at the window.
+- `boudoir/shenlian_spring_1.webp` (Spring I): A pale jade lace bandeau and high-cut lace briefs under a rain-damp black silk physician’s coat hanging open, leaning in her herb garden’s doorway in spring rain, plum blossom on the path.
+- `boudoir/shenlian_spring_2.webp` (Spring II): A blush-pink lace babydoll open over matching briefs, one strap fallen, a sheer gauze robe shading to emerald spread beneath her on a blossom-strewn bed, an open book on her bare stomach, rain on the lattice.
+- `boudoir/shenlian_summer_1.webp` (Summer I): Waist-deep in a moonlit lotus pool behind the Alchemy Hall, a soaked pale green linen wrap clinging sheer over a white lace bralette and briefs, hair loose and dripping, a cup of cooled tonic in hand.
+- `boudoir/shenlian_summer_2.webp` (Summer II): A gold lace bandeau and low-slung lace briefs, bare legs, stretched on a cool bamboo mat by open screens on a hot night, a palm fan on her hip, fireflies in the garden beyond.
+- `boudoir/shenlian_autumn_1.webp` (Autumn I): A black lace teddy laced up the front, black stockings to the thigh, a wine-red velvet robe open off her shoulders, perched on her apothecary bench among hanging roots and red maple leaves by candlelight.
+- `boudoir/shenlian_autumn_2.webp` (Autumn II): A russet lace bralette and briefs under a long emerald silk robe sliding off both shoulders, a fine gold-and-jade waist chain, kneeling at a moonlit window heaped with red maple leaves, the harvest moon above.
 
 ### Bai Ruoxi (`ruoxi`)
 
-- `boudoir/ruoxi_winter_1.webp` (Winter I): A white wolf pelt worn as a mantle over bare shoulders, thin bands of pale blue silk at her breasts and hips, sitting cross-legged by a roaring hearth, glaive across her knees.
-- `boudoir/ruoxi_winter_2.webp` (Winter II): Fresh from the bathhouse in a sheer silver-blue silk shift clinging damply, towelling her long black hair beside a brazier in her arena quarters, snow drifting past the open door.
-- `boudoir/ruoxi_spring_1.webp` (Spring I): A crisp cream breast-wrap and short ice-blue silk drawers, barefoot, kneeling on her bedroll in the arena quarters, plum petals blowing in through an open shutter with the rain.
-- `boudoir/ruoxi_spring_2.webp` (Spring II): Wrapped in nothing but her crimson-tasselled battle banner knotted at one hip, shoulders and long legs bare, standing at a rain-wet window with plum blossom caught in her hair.
-- `boudoir/ruoxi_summer_1.webp` (Summer I): Wading out of a cold mountain river at night in a soaked silver-white undershift gone nearly clear, black hair loose and streaming, moonlight on the water, her glaive planted on the bank.
-- `boudoir/ruoxi_summer_2.webp` (Summer II): A narrow pale blue silk band across her breasts and a scrap of silk tied at her hips with two strings, lying flat on cool arena flagstones under the stars, arms spread.
-- `boudoir/ruoxi_autumn_1.webp` (Autumn I): A short silver-grey lace slip on straps thin as bowstrings, the first lace she has ever worn, scowling on the bench by her weapon rack among blown-in red leaves, candlelit.
-- `boudoir/ruoxi_autumn_2.webp` (Autumn II): Bare beneath a cream quilt held loosely to her chest, one long leg free, an ice-blue ribbon in her hair, sitting up in a moonlit bed by an open window of falling leaves.
+- `boudoir/ruoxi_winter_1.webp` (Winter I): A white wolf pelt worn open as a mantle over bare shoulders, a pale blue lace bralette and high-cut briefs beneath, sitting cross-legged by a roaring hearth, glaive across her knees, snow at the door.
+- `boudoir/ruoxi_winter_2.webp` (Winter II): Fresh from the bathhouse in a sheer silver-blue lace chemise clinging damply and thigh-high white wool stockings, towelling her long black hair beside a brazier in her arena quarters, snow drifting past the open door.
+- `boudoir/ruoxi_spring_1.webp` (Spring I): A cream lace bandeau and short ice-blue lace drawers under a sheer gauze robe sprigged with plum blossom, kneeling barefoot on her bedroll in the arena quarters, petals blowing in through an open shutter with the rain.
+- `boudoir/ruoxi_spring_2.webp` (Spring II): A white lace bralette and briefs, her crimson-tasselled battle banner knotted loosely at one hip, shoulders and long legs bare, standing at a rain-wet window with plum blossom caught in her hair.
+- `boudoir/ruoxi_summer_1.webp` (Summer I): Wading out of a cold mountain river at night, a soaked silver-white undershift gone nearly clear over a black lace bralette and briefs, black hair streaming, moonlight on the water, her glaive planted on the bank.
+- `boudoir/ruoxi_summer_2.webp` (Summer II): A pale gold lace bandeau and string-tied lace briefs, a sheer white silk wrap spread beneath her, lying flat on cool arena flagstones under summer stars and fireflies, arms spread.
+- `boudoir/ruoxi_autumn_1.webp` (Autumn I): A short silver-grey lace slip on straps thin as bowstrings under a russet velvet robe slipping off one shoulder, scowling on the bench by her weapon rack among blown-in red leaves, candlelit.
+- `boudoir/ruoxi_autumn_2.webp` (Autumn II): A pale rose lace bralette and briefs, a maple-red shawl at her elbows, sitting up in a moonlit bed by an open window of falling leaves, one long leg over the edge, an ice-blue ribbon in her hair.
 
 ### Gu Qingcheng (`qingcheng`)
 
-- `boudoir/qingcheng_winter_1.webp` (Winter I): A black velvet robe edged in sable, open over a crimson silk corset and garters, reclining on a red lacquer daybed by a glowing brazier, a red ledger in her lap, snow at the lattice.
-- `boudoir/qingcheng_winter_2.webp` (Winter II): Hair down for once, a sheer black gauze robe over a red silk dudou stitched with a gold phoenix, sitting on the edge of a steaming cedar bath, snow on the lattice.
-- `boudoir/qingcheng_spring_1.webp` (Spring I): A jade-green silk slip cut high on the thigh and edged in oxblood lace, leaning in a rain-streaked balcony door of the Phoenix Pavilion, wet peach blossom on the rail.
-- `boudoir/qingcheng_spring_2.webp` (Spring II): Lying on red silk sheets in nothing but a sheer crimson scarf and a string of old gold coins knotted low at her hips, peach petals scattered, rain on the paper screens.
-- `boudoir/qingcheng_summer_1.webp` (Summer I): Stepping out of a lotus-tiled rooftop bathing pool at night in a wet gold silk wrap clinging to every curve, hair pinned high and dripping, harbour lights below.
-- `boudoir/qingcheng_summer_2.webp` (Summer II): A black lace bodice and a high-cut scrap of black lace at her hips, seated on a low rooftop table among scattered letters, fanning herself with sandalwood on a warm night.
-- `boudoir/qingcheng_autumn_1.webp` (Autumn I): A sheer amber silk shift belted with a red cord, bare legs crossed, perched on her ledger desk by candlelight among open account books, red maple leaves on the window.
-- `boudoir/qingcheng_autumn_2.webp` (Autumn II): Wrapped only in a long jade-green silk sash wound twice round her body and knotted at the hip, on a moonlit balcony under falling gold ginkgo leaves, amber wine in hand.
+- `boudoir/qingcheng_winter_1.webp` (Winter I): A black velvet robe edged in sable hanging open over a crimson lace corset, garters and sheer black stockings, reclining on a red lacquer daybed by a glowing brazier, a red ledger in her lap, snow at the lattice.
+- `boudoir/qingcheng_winter_2.webp` (Winter II): Hair down for once, an oxblood lace dudou stitched with a gold phoenix and matching lace briefs, a white fur stole slipping from her shoulders, on the edge of a steaming cedar bath, snow on the lattice.
+- `boudoir/qingcheng_spring_1.webp` (Spring I): A jade-green lace slip cut high on the thigh, a rain-damp gauze robe sprigged with peach blossom slipping off one shoulder, leaning in a balcony door of the Phoenix Pavilion, wet petals on the rail.
+- `boudoir/qingcheng_spring_2.webp` (Spring II): A peach lace bralette and high-cut briefs, a string of old gold coins knotted low at her hips, a sheer crimson scarf trailing from her elbows, lying on red silk sheets, petals scattered, rain on the paper screens.
+- `boudoir/qingcheng_summer_1.webp` (Summer I): Stepping out of a lotus-tiled rooftop bathing pool at night, an ivory lace bodysuit under a wet sheer gold silk wrap slipping off her shoulders, hair pinned high and dripping, harbour lights below.
+- `boudoir/qingcheng_summer_2.webp` (Summer II): A black lace bodice and high-cut black lace briefs, bare legs crossed, seated on a low rooftop table among scattered letters, fanning herself with sandalwood on a hot starry night.
+- `boudoir/qingcheng_autumn_1.webp` (Autumn I): An amber lace teddy under a russet brocade robe hanging open, a red cord loose at her waist, bare legs crossed on her ledger desk by candlelight among open account books, red maple leaves on the window.
+- `boudoir/qingcheng_autumn_2.webp` (Autumn II): A gold lace corset with garters and sheer stockings, a long jade silk sash looped loose about her elbows, on a moonlit balcony under falling gold ginkgo leaves, amber wine in hand.
 
 ### Su Tang (`sutang`)
 
-- `boudoir/sutang_winter_1.webp` (Winter I): A short apricot silk slip with thin straps under an open quilted jacket lined with rabbit fur, kneeling bare-legged by a glowing brazier in a little room hung with ribbons.
-- `boudoir/sutang_winter_2.webp` (Winter II): A peach dudou embroidered with plum blossom, tied in a bow at the small of her back, and thick cream woollen stockings to the thigh, at a frost-flowered window by lamplight.
-- `boudoir/sutang_spring_1.webp` (Spring I): A sheer blush-pink gauze robe hanging open over a mint-green silk bandeau and ribbon-tied briefs, kneeling over a tea tray on a petal-strewn veranda in soft spring rain.
-- `boudoir/sutang_spring_2.webp` (Spring II): A rain-soaked white cotton under-shift clinging to her, an oiled rain cape dropped at her feet, wringing out her braids in a doorway with an armful of wet ribbons.
-- `boudoir/sutang_summer_1.webp` (Summer I): A mint-green silk halter dudou tied with ribbons at the neck and loose peach silk drawers rolled high, lying on a cool bamboo mat under a mosquito net, a cold teacup at her throat.
-- `boudoir/sutang_summer_2.webp` (Summer II): Nothing but a long peach chiffon sash wound loosely round her, braids undone, knee-deep in a moonlit mountain stream with fireflies over the water.
-- `boudoir/sutang_autumn_1.webp` (Autumn I): An amber silk robe embroidered with osmanthus sprigs slipping off both shoulders over a sheer cream lace chemise, kneeling by a brazier with a basket of ledger pages.
-- `boudoir/sutang_autumn_2.webp` (Autumn II): A short russet and gold brocade bodice laced with ribbons and a sheer gold silk underskirt, dancing barefoot in a moonlit courtyard among swirling red maple leaves.
+- `boudoir/sutang_winter_1.webp` (Winter I): An apricot lace bralette and high-cut briefs under a quilted jacket lined with rabbit fur, hanging open and shoved to her elbows, kneeling bare-legged by a glowing brazier in a little room hung with ribbons, snow on the sill.
+- `boudoir/sutang_winter_2.webp` (Winter II): A peach lace dudou patterned with plum blossom, tied in a bow at the small of her back, matching lace briefs and thick cream woollen stockings to the thigh, at a frost-flowered window by lamplight, snow falling beyond.
+- `boudoir/sutang_spring_1.webp` (Spring I): A sheer blush-pink gauze robe embroidered with peach blossom, hanging open over a mint-green lace bandeau and ribbon-tied lace briefs, kneeling over a tea tray on a petal-strewn veranda in soft spring rain.
+- `boudoir/sutang_spring_2.webp` (Spring II): A short white lace shift, rain-soaked and clinging over peach lace briefs, an oiled rain cape slipping from her shoulders, wringing out her braids in a doorway with an armful of wet ribbons and blown petals.
+- `boudoir/sutang_summer_1.webp` (Summer I): A mint-green lace halter dudou tied with ribbons at the neck and loose peach lace drawers rolled high, bare legs on a cool bamboo mat under a mosquito net, a cold teacup at her throat.
+- `boudoir/sutang_summer_2.webp` (Summer II): A peach lace bralette and high-cut briefs, a long peach chiffon sash wound loose about her hips, braids undone, knee-deep in a moonlit mountain stream with fireflies drifting over the water.
+- `boudoir/sutang_autumn_1.webp` (Autumn I): An amber velvet robe embroidered with osmanthus sprigs, open and slipping off both shoulders over a cream lace balconette, garter belt and sheer stockings, kneeling by a brazier with a basket of ledger pages.
+- `boudoir/sutang_autumn_2.webp` (Autumn II): A russet lace corset laced up the front with ribbons and gold lace high-cut briefs, a maple-red shawl round her elbows, dancing barefoot in a moonlit courtyard among swirling red maple leaves.
 
 ### Fairy Yun Xi (`yunxi`)
 
-- `boudoir/yunxi_winter_1.webp` (Winter I): White fox fur held loosely over bare skin, one shoulder and a long leg bare, a silver anklet, curled by a glowing brazier while snow falls past the round window.
-- `boudoir/yunxi_winter_2.webp` (Winter II): An azure silk dudou embroidered with a white lotus, tied at neck and waist over a bare back, sheer white silk drawers, kneeling on a window seat above snowy terraces.
-- `boudoir/yunxi_spring_1.webp` (Spring I): A sheer white silk robe scattered with embroidered pear blossom, slipping from both shoulders, nothing beneath but a pale green sash, on a rain-dark veranda under a blossoming tree.
-- `boudoir/yunxi_spring_2.webp` (Spring II): A short slip of pale green silk soaked through by warm spring rain and clinging to every curve, barefoot on a mossy terrace wall at night, petals in her wet hair.
-- `boudoir/yunxi_summer_1.webp` (Summer I): A wrap of wet white gauze gone sheer against her skin, waist-deep among blue lotuses in a moonlit pool, her hair loose and floating on the water.
-- `boudoir/yunxi_summer_2.webp` (Summer II): A band of silver-thread mesh across her breasts and a low skirt of sheer teal silk slit to both hips, lying on a cool jade floor by open screens with a round fan.
-- `boudoir/yunxi_autumn_1.webp` (Autumn I): A sheer silver-grey silk nightgown on the thinnest straps, the full moon behind her showing everything beneath, at a balcony rail with red maple leaves blowing round her bare feet.
+- `boudoir/yunxi_winter_1.webp` (Winter I): An ice-blue lace bralette and high-cut briefs under a white fox fur held loosely open, one shoulder and a long leg bare, a silver anklet, curled by a glowing brazier while snow falls past the round window.
+- `boudoir/yunxi_winter_2.webp` (Winter II): An azure lace dudou worked with a white lotus, tied at neck and waist over a bare back, sheer white lace drawers and white wool stockings to the thigh, kneeling on a window seat above snowy terraces.
+- `boudoir/yunxi_spring_1.webp` (Spring I): A sheer white silk robe embroidered with pear blossom slipping from both shoulders over a blush-pink lace balconette and briefs, a pale green sash, on a rain-dark veranda under a blossoming pear tree.
+- `boudoir/yunxi_spring_2.webp` (Spring II): A short pale green lace slip soaked through by warm spring rain and clinging to every curve, bare legs, running barefoot along a mossy terrace wall at night, petals in her wet hair.
+- `boudoir/yunxi_summer_1.webp` (Summer I): A blue lace bandeau and high-cut briefs under a wrap of wet white gauze gone sheer against her skin, waist-deep among blue lotuses in a moonlit pool, her hair loose and floating on the water.
+- `boudoir/yunxi_summer_2.webp` (Summer II): A band of silver-thread lace across her breasts and low teal lace briefs under a sheer teal silk skirt slit to both hips, lying on a cool jade floor by open screens with a round fan.
+- `boudoir/yunxi_autumn_1.webp` (Autumn I): A sheer silver-grey lace nightgown on the thinnest straps, the full harvest moon behind her showing her whole line through it, at a balcony rail with red maple leaves blowing round her bare feet.
 - `boudoir/yunxi_autumn_2.webp` (Autumn II): A white lace bralette and briefs edged with silver thread, a moon-pale wool shawl slipping to her elbows, kneeling at a brazier of roasting lotus seeds among fallen leaves.
 
 ### Ming Yue (`mingyue`)
 
-- `boudoir/mingyue_winter_1.webp` (Winter I): A deep indigo quilted silk jacket worn open over bare skin and a fine silver crescent-moon body chain, warming her hands at a brazier, her pipa beside her.
-- `boudoir/mingyue_winter_2.webp` (Winter II): A slate-violet silk camisole and short drawers edged in silver thread, curled under heaped fur throws in a rooftop pavilion with snow drifting against the lattice.
-- `boudoir/mingyue_spring_1.webp` (Spring I): A sheer lavender gauze robe embroidered with silver moons over a silver-white lace bralette, restringing her pipa at a pavilion rail in spring rain.
-- `boudoir/mingyue_spring_2.webp` (Spring II): A deep plum lace bodice with garters and dark sheer stockings, lying on her front among scattered song sheets on a pavilion floor, rain silvering the lattice behind her.
-- `boudoir/mingyue_summer_1.webp` (Summer I): A wet midnight-blue gauze shift clinging to her, waist-deep in a moonlit mountain pool, her long black curls floating on the water around her.
-- `boudoir/mingyue_summer_2.webp` (Summer II): A silver silk dudou tied with a red cord and nothing else, bare legs drawn up, sitting in a small moored skiff among floating lotus lanterns.
-- `boudoir/mingyue_autumn_1.webp` (Autumn I): A wine-plum velvet robe slipping off her shoulders over a sheer black lace chemise, a cup of pear wine in hand at a round moon-viewing window.
-- `boudoir/mingyue_autumn_2.webp` (Autumn II): A smoke-grey silk slip with a deep open back, sitting on a rooftop rail under a huge full autumn moon, red maple leaves blowing past her.
+- `boudoir/mingyue_winter_1.webp` (Winter I): A deep indigo fur-lined silk jacket hanging open over a crimson lace balconette, high-cut briefs and a fine crescent-moon body chain, warming her hands at a rooftop brazier in falling snow, her pipa beside her.
+- `boudoir/mingyue_winter_2.webp` (Winter II): A slate-violet lace camisole and short lace drawers edged in silver thread, thigh-high grey wool stockings, curled on heaped fur throws in a rooftop pavilion, snow drifting against the lattice.
+- `boudoir/mingyue_spring_1.webp` (Spring I): A sheer lavender gauze robe embroidered with silver moons and blossom, open over a silver-white lace bralette and briefs, restringing her pipa at a pavilion rail in spring rain, plum petals on the boards.
+- `boudoir/mingyue_spring_2.webp` (Spring II): A deep plum lace bodice with garters and dark sheer stockings, a rain-damp lilac silk shawl slipping from her elbows, lying on her front among scattered song sheets on a pavilion floor, rain silvering the lattice.
+- `boudoir/mingyue_summer_1.webp` (Summer I): Waist-deep in a moonlit mountain pool, a soaked midnight-blue gauze shift clinging sheer over a pale blue lace bralette and briefs, her long black curls floating round her, fireflies on the bank.
+- `boudoir/mingyue_summer_2.webp` (Summer II): A jade lace dudou tied with a red cord and matching lace briefs, a wisp of white silk loose at her elbows, bare legs drawn up in a moored skiff among floating lotus lanterns.
+- `boudoir/mingyue_autumn_1.webp` (Autumn I): A wine-plum velvet robe slipping off her shoulders over a sheer black lace chemise, a cup of pear wine in hand at a round moon-viewing window, red maple leaves on the sill, a harvest moon.
+- `boudoir/mingyue_autumn_2.webp` (Autumn II): A smoke-grey lace bodysuit with a deep open back, a maple-red silk shawl around her elbows, sitting on a rooftop rail under the full autumn moon, red maple leaves blowing past her.
 
 ### Hua Qian (`huaqian`)
 
-- `boudoir/huaqian_winter_1.webp` (Winter I): A black silk wrap-bodice and high-cut briefs, a silver dagger sheath strapped to one bare thigh, a crimson-lined black cloak round her shoulders, sitting on a snowy windowsill at night.
-- `boudoir/huaqian_winter_2.webp` (Winter II): A short black lace slip tied with a crimson ribbon at the waist, curled under heaped dark furs on a wide bed beside a banked brazier, her mask set aside.
-- `boudoir/huaqian_spring_1.webp` (Spring I): A sheer blush-white gauze robe printed with plum blossom, open over a crimson silk dudou, kneeling at a low table with a teacup of fresh plum sprigs, mask off.
-- `boudoir/huaqian_spring_2.webp` (Spring II): A thin wet ivory silk shift clinging at the waterline, black hair loose and wet, in a steaming cedar tub strewn with plum petals by candlelight.
-- `boudoir/huaqian_summer_1.webp` (Summer I): Only a crimson silk breast-band and a short wrap of black gauze knotted at the hip, lying on warm roof tiles under summer stars, arms behind her head.
-- `boudoir/huaqian_summer_2.webp` (Summer II): A short indigo silk camisole and nothing else, sitting at the end of a moonlit lake jetty with her bare feet in the water, a blue thread tied round her wrist.
-- `boudoir/huaqian_autumn_1.webp` (Autumn I): A sheer wine-red silk chemise cut low at the back, silver pins in her loosened bun, kneeling on a window seat beneath a huge orange harvest moon, maple leaves on the sill.
-- `boudoir/huaqian_autumn_2.webp` (Autumn II): A black lace bralette and high-cut briefs with a fine silver chain at the hips under a loose open grey silk robe, kneeling among red leaves on a moonlit balcony.
+- `boudoir/huaqian_winter_1.webp` (Winter I): A black lace wrap-bodice and high-cut briefs, a silver dagger sheath strapped to one bare thigh, a crimson-lined black fur cloak hanging open from her shoulders, sitting on a snowy windowsill at night.
+- `boudoir/huaqian_winter_2.webp` (Winter II): A short crimson lace slip tied with a black ribbon at the waist, thigh-high grey wool stockings, curled on heaped dark furs on a wide bed beside a banked brazier, her mask set aside, snow at the shutters.
+- `boudoir/huaqian_spring_1.webp` (Spring I): A sheer blush-white gauze robe printed with plum blossom, open over a plum-pink lace dudou and briefs, kneeling at a low table with a teacup of fresh plum sprigs, mask off, rain on the screens.
+- `boudoir/huaqian_spring_2.webp` (Spring II): An ivory lace bralette and briefs under a thin wet silk shift clinging at the waterline, black hair loose and wet, in a steaming cedar tub strewn with plum petals by candlelight.
+- `boudoir/huaqian_summer_1.webp` (Summer I): A crimson lace breast-band and black lace briefs under a short wrap of sheer black gauze knotted at the hip, bare legs, lying on warm roof tiles under summer stars, arms behind her head.
+- `boudoir/huaqian_summer_2.webp` (Summer II): A short indigo lace camisole and matching briefs, sitting at the end of a moonlit lake jetty with bare feet in the water, fireflies over the reeds, a blue thread tied round her wrist.
+- `boudoir/huaqian_autumn_1.webp` (Autumn I): A wine-red lace chemise cut low at the back, a maple-red shawl around her elbows, silver pins in her loosened bun, kneeling on a window seat beneath a huge orange harvest moon, leaves on the sill.
+- `boudoir/huaqian_autumn_2.webp` (Autumn II): A black lace bralette and high-cut briefs with a fine silver chain at the hips under his loose grey silk robe hanging open, kneeling among fallen red leaves on a moonlit balcony.
 
 ### Demoness Chi Lian (`chilian`)
 
-- `boudoir/chilian_winter_1.webp` (Winter I): A stole of black fox fur over bare shoulders and a crimson silk sash knotted low on her hips, nothing else, lounging on wine velvet beside a brazier of red coals.
-- `boudoir/chilian_winter_2.webp` (Winter II): A thin shift of red silk gone dark and clinging in a steaming private spring, snow falling through an open lattice and melting in the air above her.
-- `boudoir/chilian_spring_1.webp` (Spring I): A sheer coral silk robe printed with red camellias, open to the waist over bare skin, one foot on her chair at a writing desk on a rain-dark veranda strewn with petals.
-- `boudoir/chilian_spring_2.webp` (Spring II): A black lace bodysuit cut high at the hips, red camellias pinned in her loose hair, stretched across crimson velvet cushions by a window streaming with warm rain.
-- `boudoir/chilian_summer_1.webp` (Summer I): A red gauze wrap soaked transparent, lying back on a wet black rock beside a waterfall pool in a lantern-lit grotto on a sultry summer night.
-- `boudoir/chilian_summer_2.webp` (Summer II): Ropes of fine gold chain and small coral beads draped over bare skin, a scrap of black silk tied at her hips, lounging on a cool marble ledge beneath a turning paper fan.
-- `boudoir/chilian_autumn_1.webp` (Autumn I): A black silk dudou embroidered with gold lotuses, tied at neck and waist, under a wine velvet robe falling open, perched on a moonlit balcony rail as red maple leaves blow past.
-- `boudoir/chilian_autumn_2.webp` (Autumn II): A crimson satin slip on thin gold straps, one strap fallen, curled in a moonlit window seat reading a letter, maple leaves scattered over the sill and floor.
+- `boudoir/chilian_winter_1.webp` (Winter I): An open black fox fur coat slipping from her shoulders over a crimson lace balconette and high-cut briefs, lounging on wine velvet beside a brazier of red coals, snow heaped against the barred lattice.
+- `boudoir/chilian_winter_2.webp` (Winter II): A black lace teddy under a thin red silk shift gone dark and clinging, waist-deep in her steaming private spring, snow falling through the open lattice and melting in the air above her.
+- `boudoir/chilian_spring_1.webp` (Spring I): A sheer coral gauze robe printed with red camellias, open to the waist over a coral lace bralette and briefs, one bare foot on her chair at a writing desk on a rain-dark veranda strewn with petals.
+- `boudoir/chilian_spring_2.webp` (Spring II): A black lace corset with garters and sheer black stockings, a rain-damp red silk wrap about her elbows, camellias in her loose hair, stretched across crimson velvet cushions by a window streaming with warm rain.
+- `boudoir/chilian_summer_1.webp` (Summer I): A scarlet lace bandeau and high-cut briefs under red gauze soaked transparent, lying back on a wet black rock beside a waterfall pool, bare legs in the water, in a lantern-lit grotto on a sultry night.
+- `boudoir/chilian_summer_2.webp` (Summer II): A gold lace triangle bra and tie-side briefs hung with ropes of fine gold chain and coral beads, lounging on a cool marble ledge beneath a turning paper fan, waterfall spray glittering in the lantern light.
+- `boudoir/chilian_autumn_1.webp` (Autumn I): A black lace dudou worked with gold lotuses and matching lace briefs under a wine velvet robe falling open, perched on a moonlit balcony rail beneath a harvest moon as red maple leaves blow past.
+- `boudoir/chilian_autumn_2.webp` (Autumn II): A crimson lace slip on thin gold straps, one strap fallen, a maple-red shawl loose around her elbows, curled in a moonlit window seat reading a letter, red leaves scattered over the sill and floor.
 
 ### Zhao Linyu (`zhaolinyu`)
 
-- `boudoir/zhaolinyu_winter_1.webp` (Winter I): Reclining on sable furs before a glowing brazier in the Golden Vault’s private chamber, in a short camisole of gold silk and gold-thread lace at her hips, pearls at her throat, firelight on bare legs.
-- `boudoir/zhaolinyu_winter_2.webp` (Winter II): Sitting in a steaming copper bath by a snowy lattice window, a gold-embroidered bath sheet slipping from wet bare shoulders and back, two gold pins in her piled hair, candlelight and falling snow.
-- `boudoir/zhaolinyu_spring_1.webp` (Spring I): Perched in the open window of her counting room in a sheer peach-gold silk slip on narrow straps, knees drawn up, spring rain and plum petals blowing onto her bare calves.
+- `boudoir/zhaolinyu_winter_1.webp` (Winter I): Reclining on sable furs before a glowing brazier in the Golden Vault’s private chamber, in a short gold lace camisole and gold-thread lace briefs, pearls at her throat, firelight on bare legs, snow at the sills.
+- `boudoir/zhaolinyu_winter_2.webp` (Winter II): Sitting in a steaming copper bath by a snowy lattice window in a pearl-white lace balconette and briefs, a gold-embroidered bath sheet slipping from wet shoulders, two gold pins in her piled hair, candlelight and falling snow.
+- `boudoir/zhaolinyu_spring_1.webp` (Spring I): Perched in the open window of her counting room in a sheer peach-gold lace slip on narrow straps, knees drawn up, a closed ledger on her knees, spring rain and plum petals blowing onto her bare calves.
 - `boudoir/zhaolinyu_spring_2.webp` (Spring II): Sitting on the edge of a cushioned auction dais strewn with plum blossom, in an ivory lace dudou stitched with gold peonies and a gauze skirt that hides nothing, bare feet swinging.
-- `boudoir/zhaolinyu_summer_1.webp` (Summer I): Kneeling on the Vault’s roof terrace among potted lotuses at dusk, a cream silk chemise wet through from a summer shower and clinging to her body, pearls at her throat, lanterns below.
-- `boudoir/zhaolinyu_summer_2.webp` (Summer II): Lying back in a shallow marble pool in her courtyard, a sheer gold gauze wrap fallen open over bare skin, gold anklets, a ripe peach in one hand, warm lantern light and summer heat shimmer.
-- `boudoir/zhaolinyu_autumn_1.webp` (Autumn I): On her moonlit balcony, a bronze satin robe sliding off both shoulders over black lace, ginkgo leaves blowing across the boards, her abacus abandoned on the rail.
-- `boudoir/zhaolinyu_autumn_2.webp` (Autumn II): Reclining on a chaise among stacked harvest ledgers, in a bodice of amber brocade laced with gold and sheer dark stockings, moonlight through the lattice, red maple leaves on the sill.
+- `boudoir/zhaolinyu_summer_1.webp` (Summer I): Kneeling on the Vault’s roof terrace among potted lotuses at dusk, a cream lace chemise wet through from a summer shower and clinging to her body, pearls at her throat, harbour lanterns below.
+- `boudoir/zhaolinyu_summer_2.webp` (Summer II): Lying back in a shallow marble pool in her courtyard, a sheer gold gauze wrap fallen open over an apricot lace bralette and high-cut briefs, gold anklets, a ripe peach in one hand, warm lantern light.
+- `boudoir/zhaolinyu_autumn_1.webp` (Autumn I): On her moonlit balcony, a bronze velvet robe sliding off both shoulders over a black lace bodysuit, ginkgo leaves blowing across the boards about her bare feet, her abacus abandoned on the rail.
+- `boudoir/zhaolinyu_autumn_2.webp` (Autumn II): Reclining on a chaise among stacked harvest ledgers, in an amber lace corset laced with gold, matching briefs, garter belt and sheer dark stockings, moonlight through the lattice, red maple leaves on the sill.
 
 ### Liu Qing (`liuqing`)
 
-- `boudoir/liuqing_winter_1.webp` (Winter I): On a fur rug beside a lacquered brazier, knees drawn up, a sheer plum silk robe open over a lilac lace band across her breasts and nothing else, a dark lantern hung at her door.
-- `boudoir/liuqing_winter_2.webp` (Winter II): On her stomach among silk cushions by a window over a frozen river, in a grey silk dudou embroidered with one white orchid and a low-slung skirt of sheer gauze, wine cup in hand.
-- `boudoir/liuqing_spring_1.webp` (Spring I): Kneeling at an open window in a short orchid-pink silk chemise with a lace hem, spring rain and white petals blowing across her bare thighs, folded letters scattered round her knees.
-- `boudoir/liuqing_spring_2.webp` (Spring II): Standing at dawn among open, empty birdcages on her balcony, wearing only a long sash of plum gauze wound loosely about her body, a lark on the sill, blossom drifting in.
-- `boudoir/liuqing_summer_1.webp` (Summer I): Lounging on a reed mat on the deck of a moored skiff under paper lanterns, in a lilac silk camisole and tiny matching shorts damp with summer heat, a fan held lazily.
-- `boudoir/liuqing_summer_2.webp` (Summer II): Standing waist-deep in a dark summer river at night, wet pale-plum gauze clinging to her body, hair loose and streaming, lantern light broken on the water round her.
-- `boudoir/liuqing_autumn_1.webp` (Autumn I): On a moon-viewing balcony with a wine jug, a wine-red velvet robe sliding off one shoulder over black lace, red maple leaves at her feet, the full autumn moon behind.
-- `boudoir/liuqing_autumn_2.webp` (Autumn II): Reclining on a daybed beside a brazier and a heap of red maple leaves, in silver-grey lace and sheer black stockings, moonlight through the lattice across her skin.
+- `boudoir/liuqing_winter_1.webp` (Winter I): On a fur rug beside a lacquered brazier, knees drawn up, an open plum velvet coat trimmed with white fox over a lilac lace bandeau and high-cut briefs, a dark lantern at her door, snow on the sill.
+- `boudoir/liuqing_winter_2.webp` (Winter II): On her stomach among silk cushions by a window over a frozen river, a dove-grey lace dudou worked with one white orchid, matching briefs under a low sheer gauze skirt, bare feet crossed, wine cup in hand.
+- `boudoir/liuqing_spring_1.webp` (Spring I): Kneeling at an open window in a short orchid-pink lace chemise, a sheer blossom-printed gauze wrap at her elbows, spring rain and white petals blowing across her bare thighs, folded letters round her knees.
+- `boudoir/liuqing_spring_2.webp` (Spring II): Standing at dawn among open, empty birdcages on her balcony, a plum lace bralette and high-cut briefs under a long sash of plum gauze wound loosely and slipping, a lark on the sill, blossom drifting.
+- `boudoir/liuqing_summer_1.webp` (Summer I): Lounging on a reed mat on the deck of a moored skiff under paper lanterns, in a lilac lace camisole and tiny matching lace shorts damp with summer heat, bare legs, fireflies in the reeds, a fan.
+- `boudoir/liuqing_summer_2.webp` (Summer II): Standing waist-deep in a dark summer river at night, a white lace bodysuit under a wet pale-plum gauze shift gone sheer and clinging, hair loose and streaming, lantern light broken on the water.
+- `boudoir/liuqing_autumn_1.webp` (Autumn I): On a moon-viewing balcony with a wine jug, a wine-red velvet robe sliding off one shoulder over a black lace corset and briefs, red maple leaves blowing round her bare feet, the full autumn moon behind.
+- `boudoir/liuqing_autumn_2.webp` (Autumn II): Reclining on a daybed beside a brazier and a heap of red maple leaves, a silver-grey lace bralette, garter belt and sheer black stockings, a maple-red shawl at her elbows, moonlight through the lattice.
 
 ### Princess Feng Zhi (`fengzhi`)
 
-- `boudoir/fengzhi_winter_1.webp` (Winter I): A robe of imperial purple velvet lined with white fur, open over bare skin, a thin gold chain low on her waist, kneeling at a brazier with a half-written letter.
-- `boudoir/fengzhi_winter_2.webp` (Winter II): A lavender silk slip on thin straps with a hem of gold lace, her mother’s phoenix pin in her hair, at a round window watching snow fall on the harbour.
-- `boudoir/fengzhi_spring_1.webp` (Spring I): A sheer jade-green silk robe embroidered with pear blossom, open over a purple silk bandeau and high-cut briefs, kneeling at a weiqi board by a rain-streaked window.
-- `boudoir/fengzhi_spring_2.webp` (Spring II): Nothing but his black silk outer robe, far too large for her, slipping off one shoulder and parted to the thigh, curled in a window seat as rain and petals blow against the glass.
-- `boudoir/fengzhi_summer_1.webp` (Summer I): A short lavender silk slip clinging in the heat, sitting at the edge of a moonlit rooftop pool high on the spire, her bare feet drawn up above the water.
-- `boudoir/fengzhi_summer_2.webp` (Summer II): A wet band of jade-green silk across her breasts and matching high-cut briefs with gold ties, a gold anklet, waist-deep in the moonlit rooftop pool.
-- `boudoir/fengzhi_autumn_1.webp` (Autumn I): A dudou of purple silk embroidered with a gold phoenix, tied at neck and waist over a bare back, on a moonlit balcony as golden ginkgo leaves blow past.
-- `boudoir/fengzhi_autumn_2.webp` (Autumn II): A sheer robe of gold gauze worn loose over nothing, sitting among cushions by moonlight peeling a pomelo in one long spiral, ginkgo leaves drifting across the floor.
+- `boudoir/fengzhi_winter_1.webp` (Winter I): A robe of imperial purple velvet lined with white fur, hanging open over a purple lace balconette and high-cut briefs, a thin gold chain low on her waist, kneeling at a brazier with a half-written letter.
+- `boudoir/fengzhi_winter_2.webp` (Winter II): A lavender lace chemise on thin straps hemmed in gold lace, thigh-high white wool stockings, her mother’s phoenix pin in her hair, at a round window watching snow fall on the harbour.
+- `boudoir/fengzhi_spring_1.webp` (Spring I): A sheer jade-green gauze robe embroidered with pear blossom, open over a violet lace bandeau and high-cut briefs, kneeling at a weiqi board by a rain-streaked window, petals on the sill.
+- `boudoir/fengzhi_spring_2.webp` (Spring II): His black silk outer robe, far too large for her, slipping off one shoulder and parted over an ivory lace teddy, curled in a window seat as rain and pear petals blow against the glass.
+- `boudoir/fengzhi_summer_1.webp` (Summer I): A lilac lace bralette and briefs under a short sheer silk slip clinging in the heat, at the edge of a moonlit rooftop pool high on the spire, bare feet drawn up, fanning herself.
+- `boudoir/fengzhi_summer_2.webp` (Summer II): A wet jade-green lace band and high-cut briefs with gold ties, a gold anklet, waist-deep in the moonlit rooftop pool, gripping his hand, the spire’s lanterns trembling on the water.
+- `boudoir/fengzhi_autumn_1.webp` (Autumn I): A purple lace dudou worked with a gold phoenix and matching briefs, a plum velvet robe slipping round her elbows, her back bare on a moonlit balcony as golden ginkgo leaves blow past.
+- `boudoir/fengzhi_autumn_2.webp` (Autumn II): A gold lace bralette edged in purple, garter belt and sheer stockings under a loose robe of gold gauze, among cushions by moonlight peeling a pomelo, ginkgo leaves drifting across the floor.
 
 ### Yao Ling (`yaoling`)
 
-- `boudoir/yaoling_winter_1.webp` (Winter I): Curled sleepily by a crackling fire in a paper-walled herb house among dormant pots, wrapped only in a thick white fur throw slipping from one bare shoulder, frost ferns on the screens.
-- `boudoir/yaoling_winter_2.webp` (Winter II): Sitting in a steaming wooden tub of herbal water by a snowy window, in a short emerald silk slip edged with leaf-shaped lace, soaked and clinging, her toes resting on the rim.
-- `boudoir/yaoling_spring_1.webp` (Spring I): Lying among blossoming herbs on the terrace at dawn in a pale-green gauze shift so sheer it is nearly nothing, dew beading her skin, tiny vines curling round her ankles.
-- `boudoir/yaoling_spring_2.webp` (Spring II): Laughing in the spring rain in a bamboo grove, soaked through, in a fresh green silk dudou embroidered with lingzhi and a sheer wrap skirt, hair full of wet petals.
-- `boudoir/yaoling_summer_1.webp` (Summer I): Lying in a lotus pond in summer heat, bare back to the viewer, only a sheer jade wrap at her hips among wide floating leaves, a pink lotus tucked behind her ear.
-- `boudoir/yaoling_summer_2.webp` (Summer II): Sitting beneath a thin waterfall in a hidden fern pool, in a wet white-and-green gauze camisole and short wrap gone transparent, droplets on her shoulders, sunlight through ferns.
-- `boudoir/yaoling_autumn_1.webp` (Autumn I): Sitting on a moonlit bed of moss among golden ginkgo leaves, an amber silk robe sliding down her back with nothing beneath, golden spore dust glittering on her bare shoulders.
-- `boudoir/yaoling_autumn_2.webp` (Autumn II): Curled in a hammock strung between bamboos under an autumn moon, russet lace across her breasts and hips under an open sheer olive-green robe, red leaves falling round her.
+- `boudoir/yaoling_winter_1.webp` (Winter I): Curled sleepily by a crackling fire in a paper-walled herb house among dormant pots, in a cream lace bralette and high-cut briefs, a thick white fur throw slipping open off one bare shoulder, frost ferns on the screens.
+- `boudoir/yaoling_winter_2.webp` (Winter II): Sitting in a steaming wooden tub of herbal water by a snowy window, in a short emerald lace slip patterned with leaves, soaked and clinging, her toes resting on the rim, the first snow falling beyond.
+- `boudoir/yaoling_spring_1.webp` (Spring I): Lying among blossoming herbs on the terrace at dawn in a pale-green lace teddy under an open gauze robe embroidered with peony buds, dew beading her skin, tiny vines curling round her ankles.
+- `boudoir/yaoling_spring_2.webp` (Spring II): Laughing in the spring rain in a bamboo grove, soaked through, in a spring-green lace dudou patterned with lingzhi and high-cut lace briefs, a sheer wrap skirt open at one side, hair full of wet petals.
+- `boudoir/yaoling_summer_1.webp` (Summer I): Lying on her front in a lotus pond in summer heat, in a jade lace bralette and high-cut briefs, a sheer jade wrap loose at her hips among wide floating leaves, a pink lotus behind her ear.
+- `boudoir/yaoling_summer_2.webp` (Summer II): Sitting beneath a thin waterfall in a hidden fern pool, in a white lace camisole edged with green and short lace drawers, soaked transparent, droplets on her bare shoulders, sunlight through ferns.
+- `boudoir/yaoling_autumn_1.webp` (Autumn I): Sitting on a moonlit bed of moss among golden ginkgo leaves, an amber velvet robe sliding down her back over a gold lace bralette and briefs, golden spore dust glittering on her bare shoulders.
+- `boudoir/yaoling_autumn_2.webp` (Autumn II): Curled in a hammock strung between bamboos under an autumn moon, a russet lace bralette and high-cut briefs under an open sheer olive-green robe, gold dust in her hair, red leaves falling round her.
 
 ### Xiu Yin (`xiuyin`)
 
-- `boudoir/xiuyin_winter_1.webp` (Winter I): A jade-green mantle lined with white fur over bare shoulders and a sheer pale-green silk slip beneath, kneeling by the brazier in her tower study, snow at the lattice, scrolls everywhere.
-- `boudoir/xiuyin_winter_2.webp` (Winter II): A moon-white silk chemise cut low at the back, a grey fox throw around her hips, curled on the window seat beside frost-feathered lattice, jade flute resting on her knee, falling snow beyond.
-- `boudoir/xiuyin_spring_1.webp` (Spring I): A sheer mist-green gauze robe open over a pale jade dudou embroidered with bamboo leaves, barefoot on the tower balcony in soft spring rain, pear blossom scattered on the wet boards.
-- `boudoir/xiuyin_spring_2.webp` (Spring II): A silver-grey camisole edged in fine lace and short silk drawers, kneeling on a rain-darkened bamboo mat by an open screen, pear petals blowing in around her bare knees.
-- `boudoir/xiuyin_summer_1.webp` (Summer I): Wet translucent celadon gauze clinging to her body, knee-deep in a bamboo-shaded stream at dusk, black hair loose down her bare back, fireflies drifting over the water.
-- `boudoir/xiuyin_summer_2.webp` (Summer II): A narrow band of sea-green silk across her breasts and a sheer silk wrap skirt low on her hips, lying on a cool jade mat in a lamplit room, a round fan in hand.
-- `boudoir/xiuyin_autumn_1.webp` (Autumn I): A deep pine-green velvet robe sliding off one shoulder over bare skin, kneeling among unrolled array scrolls and blown-in red maple leaves, a brush in hand, warm lamplight.
-- `boudoir/xiuyin_autumn_2.webp` (Autumn II): A jade-black lace bodice and high-cut lace briefs beneath a sheer grey silk shawl, sitting on the Scripture Tower roof under a full autumn moon, brush and paper beside her.
+- `boudoir/xiuyin_winter_1.webp` (Winter I): A jade-green mantle lined with white fur, worn open over bare shoulders and a pale-green lace chemise and briefs, kneeling by the brazier in her tower study, snow at the lattice, scrolls everywhere.
+- `boudoir/xiuyin_winter_2.webp` (Winter II): A moon-white lace teddy cut bare to the waist at the back, sheer white stockings, a grey fox throw slipping off one hip, curled on the window seat by frost-feathered lattice, jade flute on her knee, snow beyond.
+- `boudoir/xiuyin_spring_1.webp` (Spring I): A sheer mist-green gauze robe open over a pale jade lace dudou patterned with bamboo leaves and matching briefs, barefoot on the tower balcony in soft spring rain, pear blossom scattered on the wet boards.
+- `boudoir/xiuyin_spring_2.webp` (Spring II): A silver-grey lace camisole and short lace drawers, hair wrung out and loose, kneeling on a rain-darkened bamboo mat by an open screen, pear petals blowing in around her bare knees.
+- `boudoir/xiuyin_summer_1.webp` (Summer I): A celadon lace bralette and high-cut briefs under an open celadon gauze wrap soaked to the waist, knee-deep in a bamboo-shaded stream at dusk, black hair loose down her bare back, fireflies over the water.
+- `boudoir/xiuyin_summer_2.webp` (Summer II): A sea-green lace bandeau and matching briefs under a sheer silk wrap skirt knotted low and open at the hip, lying on a cool jade mat in a lamplit room, damp hair spread, a round fan in hand.
+- `boudoir/xiuyin_autumn_1.webp` (Autumn I): A deep pine-green velvet robe sliding off one shoulder over an ivory lace balconette, garter belt and sheer stockings, kneeling among unrolled array scrolls and blown-in red maple leaves, a brush in hand, warm lamplight.
+- `boudoir/xiuyin_autumn_2.webp` (Autumn II): A jade-black lace bodice and high-cut lace briefs, a sheer grey silk shawl hanging from her elbows and lifting in the wind, on the Scripture Tower roof under a huge harvest moon, brush and paper beside her.
 
 ### Matron Xuan Ji (`xuanji`)
 
-- `boudoir/xuanji_winter_1.webp` (Winter I): Xuan Ji kneeling by a glowing brazier in her snowed-in rooms, an emerald velvet robe lined with white fox slipping off both shoulders over bare skin, a fine gold chain at her waist.
-- `boudoir/xuanji_winter_2.webp` (Winter II): Xuan Ji waist-deep in a snow-ringed hot spring at night, a sheer white silk underrobe soaked translucent and clinging to her full figure, snowflakes in her loosened hair, lanterns on the rocks.
-- `boudoir/xuanji_spring_1.webp` (Spring I): Xuan Ji lounging on her veranda under blossoming peach trees in a peach-pink silk dudou embroidered with green leaves, tied at nape and waist, her back bare, petals on her skin.
-- `boudoir/xuanji_spring_2.webp` (Spring II): Xuan Ji at a rain-streaked bamboo screen at dawn, in a short open jacket of sheer mint gauze over a band of jade lace and matching lace at her hips, a teapot steaming.
-- `boudoir/xuanji_summer_1.webp` (Summer I): Xuan Ji sitting on a stone lotus-pond jetty at night with her feet in the water, wrapped only in lotus-white chiffon knotted at one hip, translucent in the lantern light.
-- `boudoir/xuanji_summer_2.webp` (Summer II): Xuan Ji floating on her back in a moonlit lotus pool in a scant halter and briefs of gold-beaded emerald mesh, her dark hair fanned out among the lotus pads.
-- `boudoir/xuanji_autumn_1.webp` (Autumn I): Xuan Ji on her daybed by an open moon window, an amber silk robe sliding off one shoulder with nothing beneath but a girdle of gold beads, ginkgo leaves on the sill.
-- `boudoir/xuanji_autumn_2.webp` (Autumn II): Xuan Ji reclining on a pale fur on her veranda under the harvest moon, in a sheer russet lace shift slit high to the hip, red maple leaves drifting over the boards.
+- `boudoir/xuanji_winter_1.webp` (Winter I): Xuan Ji kneeling by a glowing brazier in her snowed-in rooms, an emerald velvet robe lined with white fox slipping off both shoulders over a cream lace balconette and high-cut briefs, a fine gold chain at her waist.
+- `boudoir/xuanji_winter_2.webp` (Winter II): Xuan Ji waist-deep in a snow-ringed hot spring at night, a white lace bodysuit under an open white silk underrobe soaked translucent and clinging to her full figure, snowflakes in her loosened hair, lanterns on the rocks.
+- `boudoir/xuanji_spring_1.webp` (Spring I): Xuan Ji lounging on her veranda under blossoming peach trees in a peach-pink lace dudou embroidered with green leaves and matching briefs, tied at nape and waist, her back bare to the hips, petals on her skin.
+- `boudoir/xuanji_spring_2.webp` (Spring II): Xuan Ji kneeling bare-legged at a rain-streaked bamboo screen at dawn, a short open jacket of sheer mint gauze over a jade lace bandeau and high-cut jade lace briefs, a teapot steaming, wet blossom beyond.
+- `boudoir/xuanji_summer_1.webp` (Summer I): Xuan Ji sitting on a stone lotus-pond jetty at night with her feet in the water, in a lotus-pink lace bralette and briefs under lotus-white chiffon knotted loosely at one hip, translucent in the lantern light.
+- `boudoir/xuanji_summer_2.webp` (Summer II): Xuan Ji floating on her back in a moonlit lotus pool in a scant emerald lace halter and high-cut briefs beaded with gold, her dark hair fanned out among the lotus pads, lanterns swaying on the bank.
+- `boudoir/xuanji_autumn_1.webp` (Autumn I): Xuan Ji on her daybed by an open moon window, an amber velvet robe sliding off one shoulder over a gold lace corset and briefs, a girdle of gold beads at her hips, ginkgo leaves on the sill.
+- `boudoir/xuanji_autumn_2.webp` (Autumn II): Xuan Ji reclining on a pale fur on her veranda under the harvest moon, in a sheer russet lace shift slit high to the hip, a maple-red shawl at her elbows, red maple leaves drifting over the boards.
 
 ### Qin Shuang (`qinshuang`)
 
-- `boudoir/qinshuang_winter_1.webp` (Winter I): A black wolf pelt thrown over bare shoulders, a storm-blue silk breastband and short black wrap beneath, sitting cross-legged by a brazier with her sabre across her knees, snow beyond the door.
-- `boudoir/qinshuang_winter_2.webp` (Winter II): A short sleeveless violet-black silk shift slit to the hip, kneeling on a bearskin before a roaring hearth, the lightning-shaped scar showing down her bared back, firelight on her skin.
-- `boudoir/qinshuang_spring_1.webp` (Spring I): A soaked white cotton shirt knotted high at the midriff and clinging, short black silk shorts, barefoot on rain-drenched arena sand at night, face tipped up to a thundering sky.
-- `boudoir/qinshuang_spring_2.webp` (Spring II): A storm-blue dudou stitched with silver lightning, tied low at the back to bare her scar, lying on her stomach on a quilt beside a window thrown open to a spring storm.
-- `boudoir/qinshuang_summer_1.webp` (Summer I): A black leather-trimmed band across her breasts and a short wet wrap at her hips, waist-deep in a moonlit waterfall pool, spray beading on her shoulders, hair plastered down.
-- `boudoir/qinshuang_summer_2.webp` (Summer II): A thin-strapped violet silk slip clinging in the heat, sprawled on a cool bamboo mat by an open window at night, half a cold melon and her sabre beside her.
-- `boudoir/qinshuang_autumn_1.webp` (Autumn I): A black leather breastband buckled in silver like harness and a short black silk skirt, sitting on her bunk oiling her sabre by lamplight, red maple leaves scattered over the floor.
-- `boudoir/qinshuang_autumn_2.webp` (Autumn II): A black lace bodice laced up the front and sheer storm-blue stockings, perched on the moonlit Martial Arena roof in a gusting autumn wind, sabre propped beside her.
+- `boudoir/qinshuang_winter_1.webp` (Winter I): A black wolf pelt thrown open over bare shoulders, a steel-grey lace bralette and high-cut briefs beneath, sitting cross-legged by a brazier with her sabre across her knees, snow beyond the door.
+- `boudoir/qinshuang_winter_2.webp` (Winter II): A short violet-black lace chemise slit to the hip and thigh-high grey wool stockings, kneeling on a bearskin before a roaring hearth, the lightning-shaped scar showing down her bared back, snow at the shutters.
+- `boudoir/qinshuang_spring_1.webp` (Spring I): A soaked white cotton shirt hanging open and clinging over a scarlet lace bralette and high-cut briefs, barefoot on rain-drenched arena sand at night, face tipped up to a thundering spring sky.
+- `boudoir/qinshuang_spring_2.webp` (Spring II): A storm-blue lace dudou stitched with silver lightning and matching briefs, tied low to bare her scar, a rain-spattered silk robe at her elbows, lying on her stomach on a quilt by a window open on a spring storm.
+- `boudoir/qinshuang_summer_1.webp` (Summer I): A pale blue lace bandeau and high-cut briefs trimmed in black leather, a sheer silk wrap floating loose at her hips, waist-deep in a moonlit waterfall pool, spray beading on her shoulders, fireflies over the rocks.
+- `boudoir/qinshuang_summer_2.webp` (Summer II): A lilac lace slip on bowstring straps clinging in the heat, bare legs, sprawled on a cool bamboo mat by an open window at night, a palm fan, half a cold melon and her sabre beside her.
+- `boudoir/qinshuang_autumn_1.webp` (Autumn I): A bronze lace bustier buckled in silver like harness and high-cut lace briefs, an open russet brocade robe off her shoulders, sitting on her bunk oiling her sabre by lamplight, red maple leaves on the floor.
+- `boudoir/qinshuang_autumn_2.webp` (Autumn II): A black lace bodice laced up the front, sheer storm-blue stockings and a maple-red shawl at her elbows, perched on the moonlit Martial Arena roof in a gusting autumn wind, sabre propped beside her.
 
 ### Ying Xue (`yingxue`)
 
-- `boudoir/yingxue_winter_1.webp` (Winter I): Bare beneath her heavy white wolf-fur cloak, held loosely at the throat and falling open down the front, crouched before the deep brazier in her lodge, amber eyes glinting, snow at the shutters.
-- `boudoir/yingxue_winter_2.webp` (Winter II): A sleeveless silver-white silk shift threaded with frost-pale embroidery, sprawled across a heap of black bear pelts with a cup of mulled wine, snow piling against the shutters, firelight.
-- `boudoir/yingxue_spring_1.webp` (Spring I): An amber silk wrap tied loosely at one hip, bare shoulders and long bare legs, perched on a mossy rock above a moonlit snowmelt stream, early plum blossom on the branch above.
-- `boudoir/yingxue_spring_2.webp` (Spring II): A white lace breastband and low lace drawers under an open hunter’s leather vest, lounging in the hay of a stable loft while spring rain drums on the roof.
-- `boudoir/yingxue_summer_1.webp` (Summer I): A wet white linen breastband and hip-wrap clinging to her skin, rising from a glacier-fed pool at night, a cord of wolf teeth at her throat, cold mist on the water.
-- `boudoir/yingxue_summer_2.webp` (Summer II): A black silk halter tied at the nape, her back entirely bare, and short black silk drawers, lying on the warm stone roof of her lodge at night beneath a sky of stars.
-- `boudoir/yingxue_autumn_1.webp` (Autumn I): An unlaced amber suede jerkin over bare skin and a short fur-trimmed wrap skirt, sitting on her lodge doorstep at dusk among red larch needles and hanging game.
-- `boudoir/yingxue_autumn_2.webp` (Autumn II): A sheer black gauze robe slipping off both shoulders over bare skin, a fine silver chain around her waist, kneeling by the brazier in moonlight from the open door.
+- `boudoir/yingxue_winter_1.webp` (Winter I): A black lace bralette and high-cut briefs under her heavy white wolf-fur cloak, held loosely at the throat and falling open down the front, crouched before the deep brazier in her lodge, amber eyes glinting, snow at the shutters.
+- `boudoir/yingxue_winter_2.webp` (Winter II): A sleeveless silver-white lace shift threaded with frost-pale embroidery and grey wool stockings to the thigh, sprawled across black bear pelts with a cup of mulled wine, snow piling against the shutters, firelight.
+- `boudoir/yingxue_spring_1.webp` (Spring I): An amber lace bralette and high-cut briefs under an amber silk wrap tied loosely at one hip and falling open, long bare legs, perched on a mossy rock above a moonlit snowmelt stream, plum blossom above.
+- `boudoir/yingxue_spring_2.webp` (Spring II): A white lace breastband and low lace drawers under an open hunter’s leather vest, lounging in the hay of a stable loft while spring rain drums on the roof, wet plum petals on the sill.
+- `boudoir/yingxue_summer_1.webp` (Summer I): A silver lace bandeau and high-cut briefs clinging wet to her skin, rising from a glacier-fed pool at night, a cord of wolf teeth at her throat, white hair streaming, cold mist on the water.
+- `boudoir/yingxue_summer_2.webp` (Summer II): A black lace halter tied at the nape, her back entirely bare, and short black lace drawers, bare legs, lying on the warm stone roof of her lodge at night beneath a sky thick with stars.
+- `boudoir/yingxue_autumn_1.webp` (Autumn I): An amber suede jerkin unlaced to the waist over a russet lace balconette, a short fur-trimmed wrap skirt slit to the hip, sitting on her lodge doorstep at dusk among red larch needles and hanging game.
+- `boudoir/yingxue_autumn_2.webp` (Autumn II): A sheer black gauze robe slipping off both shoulders over a smoke-grey lace corset and briefs, a fine silver chain at her waist, kneeling by the brazier, the harvest moon filling the open door.
 
 ### Queen Leng Shuang (`lengshuang`)
 
-- `boudoir/lengshuang_winter_1.webp` (Winter I): Leng Shuang on white furs before the hearth of her warm room, a mantle of white fox thrown open over bare skin, a fine silver chain low on her hips, her crown on the mantel.
-- `boudoir/lengshuang_winter_2.webp` (Winter II): Leng Shuang barefoot in fresh snow on a moonlit citadel balcony, in a sheer ice-blue silk slip on thin straps, a white fur fallen at her feet, snow in her silver hair.
-- `boudoir/lengshuang_spring_1.webp` (Spring I): Leng Shuang on a window seat as icicles drip in thaw light, in a pale blue silk dudou stitched with silver snowdrops, back bare, her silver braid over one shoulder.
-- `boudoir/lengshuang_spring_2.webp` (Spring II): Leng Shuang in the steaming stone bath of her warm room, a white silk robe soaked translucent and clinging, one bare shoulder risen from the water, meltwater running down the frosted window.
-- `boudoir/lengshuang_summer_1.webp` (Summer I): Leng Shuang curled on a sunlit window seat at midnight under the white night sky, in a short slip of sheer white lawn, bare legs drawn up, cloudberries in a silver bowl.
-- `boudoir/lengshuang_summer_2.webp` (Summer II): Leng Shuang wading in a glacier pool on a high summer meadow, in wet bands of silver-grey gauze across her breasts and hips, wildflowers on the bank, pale midnight sun.
-- `boudoir/lengshuang_autumn_1.webp` (Autumn I): Leng Shuang at her writing desk by candlelight, a loose robe of silver-grey silk belted low and open to the waist, a half-written letter, gold larch needles on the sill.
-- `boudoir/lengshuang_autumn_2.webp` (Autumn II): Leng Shuang lying on a bearskin by an open window under a vast autumn moon, in a band of sapphire velvet and briefs of silver lace and nothing more, her crown beside her.
+- `boudoir/lengshuang_winter_1.webp` (Winter I): Leng Shuang on white furs before the hearth of her warm room, a mantle of white fox thrown open over a silver lace balconette and high-cut briefs, a fine silver chain low on her hips, snow at the shutters.
+- `boudoir/lengshuang_winter_2.webp` (Winter II): Leng Shuang barefoot in fresh snow on a moonlit citadel balcony, in a sheer ice-blue lace chemise on thin straps, the white fox mantle slipped to her elbows, snow in her silver hair.
+- `boudoir/lengshuang_spring_1.webp` (Spring I): Leng Shuang on a window seat as icicles drip in thaw light, a pale blue lace dudou stitched with silver snowdrops and matching briefs, a sheer white gauze robe slipping off her shoulders, silver braid loose.
+- `boudoir/lengshuang_spring_2.webp` (Spring II): Leng Shuang in the steaming stone bath of her warm room, a pearl-grey lace teddy under a white silk robe soaked translucent and clinging, one shoulder bare, meltwater running down the frosted window.
+- `boudoir/lengshuang_summer_1.webp` (Summer I): Leng Shuang curled on a sunlit window seat at midnight under the white night sky, a white lace bralette and briefs under a short slip of sheer lawn, bare legs drawn up, cloudberries in a silver bowl.
+- `boudoir/lengshuang_summer_2.webp` (Summer II): Leng Shuang wading waist-deep in a glacier pool on a high summer meadow, in a wet silver-grey lace bandeau and high-cut briefs, laughing, wildflowers on the bank, pale midnight sun gold on the water.
+- `boudoir/lengshuang_autumn_1.webp` (Autumn I): Leng Shuang at her writing desk by candlelight, a pale grey lace corset with garters and sheer stockings under a silver-grey velvet robe fallen open, a half-written letter, gold larch needles on the sill.
+- `boudoir/lengshuang_autumn_2.webp` (Autumn II): Leng Shuang lying on her front on a bearskin by an open window under a vast autumn moon, a sapphire lace bralette and silver lace briefs, a russet shawl loose at her elbows, her crown beside her.
 
 ### Dugu Xue (`duguxue`)
 
-- `boudoir/duguxue_winter_1.webp` (Winter I): By a roaring brazier in her bare room beside the Arena, a black fur throw round her shoulders and nothing beneath but a crimson silk breast-band, scars bare, sword in reach.
-- `boudoir/duguxue_winter_2.webp` (Winter II): At a snow-bright window, a short black silk underrobe hanging open and a red wool blanket wrapped round her hips, raven hair down, drinking sorghum straight from the jar.
-- `boudoir/duguxue_spring_1.webp` (Spring I): On a veranda under a plum tree in blossom at night, in a sheer black gauze slip tied at one shoulder with a crimson ribbon, petals on her bare scarred shoulders.
-- `boudoir/duguxue_spring_2.webp` (Spring II): Barefoot in a courtyard in warm spring rain, a thin crimson undershift soaked through and clinging, head tipped back and mouth open to the rain, laughing.
-- `boudoir/duguxue_summer_1.webp` (Summer I): Ankle-deep at the edge of a moonlit pool below a waterfall, a crimson dudou tied at her neck and a short black wrap at her hips, arms folded, scowling at the water.
-- `boudoir/duguxue_summer_2.webp` (Summer II): Sitting on a warm flat rock above the pool, a wet black gauze robe slipping off both shoulders, hair streaming, legs in the water, grinning in triumph.
-- `boudoir/duguxue_autumn_1.webp` (Autumn I): Lying across her bed among blown-in red maple leaves, in a black lace breast-band and briefs she plainly finds ridiculous, propped on one elbow, daring you to laugh.
-- `boudoir/duguxue_autumn_2.webp` (Autumn II): On her veranda under the harvest moon, a loose crimson silk sleeping robe with the sash undone, her brother’s broken sword across her bare knees, leaves drifting past.
+- `boudoir/duguxue_winter_1.webp` (Winter I): By a roaring brazier in her bare room beside the Arena, a black fur throw hanging open from her shoulders over a crimson lace bralette and briefs, scars bare, sword in reach, snow at the shutters.
+- `boudoir/duguxue_winter_2.webp` (Winter II): At a snow-bright window, a short black silk underrobe hanging open over a black lace balconette and high-cut briefs, thigh-high red wool stockings, raven hair down, drinking sorghum straight from the jar.
+- `boudoir/duguxue_spring_1.webp` (Spring I): On a veranda under a plum tree in blossom at night, a sheer black gauze slip tied at one shoulder with a crimson ribbon over a plum-red lace bandeau and briefs, petals on her scarred shoulders.
+- `boudoir/duguxue_spring_2.webp` (Spring II): Barefoot in a courtyard in warm spring rain, a thin crimson undershift soaked through and clinging over a white lace bodysuit, head tipped back and mouth open to the rain, laughing, petals on wet stone.
+- `boudoir/duguxue_summer_1.webp` (Summer I): Ankle-deep at the edge of a moonlit pool below a waterfall, in a crimson lace dudou tied at her neck and black lace tie-side briefs, bare legs, arms folded, scowling at the water.
+- `boudoir/duguxue_summer_2.webp` (Summer II): Sitting on a warm flat rock above the moonlit pool, a wine-red lace teddy under a wet black gauze robe slipping off both shoulders, hair streaming, legs in the water, grinning in triumph.
+- `boudoir/duguxue_autumn_1.webp` (Autumn I): Lying across her bed on an open russet brocade robe among blown-in red maple leaves, in a black lace breast-band and briefs she plainly finds ridiculous, propped on one elbow, daring you to laugh.
+- `boudoir/duguxue_autumn_2.webp` (Autumn II): On her veranda under the harvest moon, a rust-red lace chemise beneath a loose crimson silk sleeping robe with the sash undone, her brother’s broken sword across her bare knees, leaves drifting past.
 
 ### Yan Ming (`yanming`)
 
-- `boudoir/yanming_winter_1.webp` (Winter I): Kneeling on a sheepskin before the banked forge on the longest night, in a short charcoal linen shift unlaced to the waist, copper hair loose, ember light on bare skin.
-- `boudoir/yanming_winter_2.webp` (Winter II): In a steaming wooden tub beside the forge, a sheer amber silk robe slipping off her wet shoulders, copper hair piled up, a cup of ale on the rim, laughing.
-- `boudoir/yanming_spring_1.webp` (Spring I): At the anvil at night with spring rain on the forge roof, a tan leather apron tied over bare skin and a short rust-red wrap at her hips, hammering a tiny iron nail.
-- `boudoir/yanming_spring_2.webp` (Spring II): On the covered forge step watching spring rain, an ember-orange gauze robe hanging open, plum petals stuck to her bare legs, copper hair damp, grinning sideways.
-- `boudoir/yanming_summer_1.webp` (Summer I): On the floor mat of her stifling room under the eaves, in a thin copper silk breast-wrap and loose linen drawers, sweat-sheened, fanning herself by an open window as a storm gathers.
-- `boudoir/yanming_summer_2.webp` (Summer II): Thigh-deep in a cold mountain stream after a storm, a near-transparent saffron gauze shift soaked against her, copper hair dripping, holding up a rod of glittering sky glass.
-- `boudoir/yanming_autumn_1.webp` (Autumn I): At her small bronze mirror by lamplight, in a russet velvet robe open to the navel with nothing beneath, copper hair down, frowning at one grey strand, maple leaves on the sill.
-- `boudoir/yanming_autumn_2.webp` (Autumn II): Beneath a great bronze bell in a moonlit tower, in a black lace breast-band and briefs stitched with copper thread, leaning back against the bell’s lip, leaves blowing past.
+- `boudoir/yanming_winter_1.webp` (Winter I): Kneeling on a sheepskin before the banked forge on the longest night, in a charcoal lace bralette and high-cut briefs and thick oatmeal wool stockings to the thigh, copper hair loose, ember light on bare skin, snow at the shutters.
+- `boudoir/yanming_winter_2.webp` (Winter II): In a steaming wooden tub beside the forge, an amber lace teddy under a sheer amber silk robe slipping off her wet shoulders, copper hair piled up, a cup of ale on the rim, laughing, frost on the window.
+- `boudoir/yanming_spring_1.webp` (Spring I): At the anvil at night with spring rain on the forge roof, a rust-red lace bralette and high-cut briefs under a tan leather apron tied loose, its strings crossing her bare back, hammering a tiny iron nail.
+- `boudoir/yanming_spring_2.webp` (Spring II): On the covered forge step watching spring rain, an ember-orange gauze robe hanging open over an ivory lace balconette and briefs, plum petals stuck to her bare legs, copper hair damp, grinning sideways.
+- `boudoir/yanming_summer_1.webp` (Summer I): On the floor mat of her stifling room under the eaves, in a copper lace bandeau and short lace drawers, bare legs, sweat-sheened, fanning herself by an open window as a storm gathers.
+- `boudoir/yanming_summer_2.webp` (Summer II): Thigh-deep in a cold mountain stream after a storm, a short saffron lace shift soaked and clinging, bare legs, copper hair dripping, holding up a rod of glittering sky glass, lightning on the ridge.
+- `boudoir/yanming_autumn_1.webp` (Autumn I): At her small bronze mirror by lamplight, a russet velvet robe hanging open over an ember-red lace corset and briefs, copper hair down, frowning at one grey strand, maple leaves on the sill.
+- `boudoir/yanming_autumn_2.webp` (Autumn II): Beneath a great bronze bell in a moonlit tower, in a black lace breast-band and briefs stitched with copper thread, the russet velvet robe pooled by the door, leaning back against the bell’s lip, leaves blowing past.
 
 ### War-Queen Feng Ling (`fengling`)
 
-- `boudoir/fengling_winter_1.webp` (Winter I): Feng Ling sprawled on a tiger pelt by a roaring brazier, a black wolf-fur cloak thrown over her bare skin and open down the front, a red silk band tied low on her hips.
-- `boudoir/fengling_winter_2.webp` (Winter II): Feng Ling in a steaming rock pool warmed by volcanic vents, wearing only a soaked red linen undershirt clinging to her scarred, muscled body, grey ash-snow falling on her wet hair.
-- `boudoir/fengling_spring_1.webp` (Spring I): Feng Ling cross-legged on her divan in a crimson silk dudou embroidered with a gold phoenix, a blood-red orchid tucked in her loose wine-dark hair, her scarred arms bare.
-- `boudoir/fengling_spring_2.webp` (Spring II): Feng Ling barefoot in warm spring rain on black volcanic glass outside her tent, a sheer black gauze robe soaked against her bare body, laughing up at the sky.
-- `boudoir/fengling_summer_1.webp` (Summer I): Feng Ling on a sun-warmed rock beside a green crater lake at dusk, a short red silk wrap undone and fallen to her waist, wet wine-dark hair, bronze bracers still on.
-- `boudoir/fengling_summer_2.webp` (Summer II): Feng Ling waist-deep in a moonlit crater lake in a scant band and briefs of black lace edged with red, water beading on her muscles, a volcano glowing beyond.
-- `boudoir/fengling_autumn_1.webp` (Autumn I): Feng Ling at her map chest by candlelight, the red ledger open, wearing her red brocade arming doublet unlaced to the navel and nothing below it but bare, scarred legs.
-- `boudoir/fengling_autumn_2.webp` (Autumn II): Feng Ling on furs on the fortress roof under the harvest moon, in a harness of fine gold chains over a sheer ember-orange silk shift, her horned crown tipped beside her.
+- `boudoir/fengling_winter_1.webp` (Winter I): Feng Ling sprawled on a tiger pelt by a roaring brazier, a black wolf-fur cloak hanging open down the front over a red lace balconette and high-cut briefs, granary tallies round her, ash-snow beyond the tent flap.
+- `boudoir/fengling_winter_2.webp` (Winter II): Feng Ling in a steaming rock pool warmed by volcanic vents, a soaked red linen undershirt clinging over a wine-dark lace bralette, her scarred shoulders bare, grey ash-snow falling on her wet hair.
+- `boudoir/fengling_spring_1.webp` (Spring I): Feng Ling cross-legged on her divan in a crimson lace dudou worked with a gold phoenix and matching briefs, a sheer orchid-sewn gauze wrap at her elbows, a blood orchid in her hair, rain drumming on the tent.
+- `boudoir/fengling_spring_2.webp` (Spring II): Feng Ling barefoot in warm spring rain on black volcanic glass outside her tent, a sheer black gauze robe soaked against a gold lace bodysuit, laughing up at the sky, blood orchids burning red beyond.
+- `boudoir/fengling_summer_1.webp` (Summer I): Feng Ling on a sun-warmed rock beside a green crater lake at dusk, a short red silk wrap undone and fallen to her waist over a coral lace bandeau and briefs, wet hair, bronze bracers still on.
+- `boudoir/fengling_summer_2.webp` (Summer II): Feng Ling waist-deep in a moonlit crater lake in a scant band and briefs of black lace edged with red, water beading on her bare shoulders and muscles, a volcano glowing beyond.
+- `boudoir/fengling_autumn_1.webp` (Autumn I): Feng Ling at her map chest by candlelight, the red ledger open, her red brocade arming doublet unlaced to the navel over an ivory lace bralette and high-cut briefs, scarred legs bare, dry leaves on the rugs.
+- `boudoir/fengling_autumn_2.webp` (Autumn II): Feng Ling on furs on the fortress roof under the harvest moon, an ember-orange lace teddy beneath an open sheer silk shift and a harness of fine gold chains, her horned crown tipped beside her.
 
 ### Mei Ying (`meiying`)
 
-- `boudoir/meiying_winter_1.webp` (Winter I): Curled on a violet velvet chaise before a roaring fire of violet fox-fire, wearing only a long white fox-fur wrap over bare skin and silver anklets, nine tails fanned behind her.
-- `boudoir/meiying_winter_2.webp` (Winter II): Kneeling at a frost-patterned lattice window on a snowy night, in a sheer violet silk chemise stitched with silver, unglamoured, the scar on her jaw showing, one real tail round her knees.
-- `boudoir/meiying_spring_1.webp` (Spring I): Sitting among plum petals in a pavilion whose mirrors are all draped in violet cloth, in a pale lilac silk dudou embroidered with a silver fox and a wisp of a skirt.
-- `boudoir/meiying_spring_2.webp` (Spring II): On a silk cushion by a rain-streaked lattice, in a silver-grey lace bodice, garters and sheer stockings, an ivory brush in hand, her one ragged silver-violet tail across her lap.
-- `boudoir/meiying_summer_1.webp` (Summer I): Knee-deep in a still moonlit pool, a sheer violet gauze robe soaked and clinging to her, while her reflection in the black water shows a russet fox face.
-- `boudoir/meiying_summer_2.webp` (Summer II): Lying on a cool stone ledge on a hot starry night, wearing nothing but loops of amethyst beads across her hips and breasts, her own tail curled over her.
-- `boudoir/meiying_autumn_1.webp` (Autumn I): On a moon-viewing terrace carpeted with red maple leaves, a deep plum velvet robe sliding off both shoulders, a cup of wine in hand, the huge harvest moon behind her.
-- `boudoir/meiying_autumn_2.webp` (Autumn II): Bowing to the full moon at a terrace’s edge in a laced black-and-silver silk corset and sheer black stockings, her single silver-violet tail raised, maple leaves swirling round her.
+- `boudoir/meiying_winter_1.webp` (Winter I): Curled on a violet velvet chaise before roaring violet fox-fire, a long white fox-fur coat fallen open over a violet lace balconette and high-cut briefs, silver anklets, nine tails fanned behind her, snow at the lattice.
+- `boudoir/meiying_winter_2.webp` (Winter II): Kneeling at a frost-patterned lattice in snowlight, a sheer frost-white lace chemise and thigh-high violet wool stockings, a white fur stole slipping from her elbows, the scar on her jaw bare, one real tail round her knees.
+- `boudoir/meiying_spring_1.webp` (Spring I): Sitting among plum petals in a pavilion whose mirrors are draped in violet cloth, in a pale lilac lace dudou embroidered with a silver fox and wisp-thin lace briefs, a sheer blossom-embroidered gauze robe slipping off her shoulders.
+- `boudoir/meiying_spring_2.webp` (Spring II): On a cushion by a rain-streaked lattice, in a silver-grey lace bodice with garters and sheer stockings, a plum silk robe pushed back off her shoulders, an ivory brush in hand, her one ragged tail across her lap.
+- `boudoir/meiying_summer_1.webp` (Summer I): Knee-deep in a still moonlit pool, a sheer violet gauze robe soaked and clinging, open over an ink-blue lace bodysuit, her reflection in the black water a russet fox face, fireflies over the reeds.
+- `boudoir/meiying_summer_2.webp` (Summer II): Lying on a cool stone ledge on a hot starry night in a high-cut amethyst lace teddy, loops of amethyst beads spilled over it, bare legs, a silk fan at her hand, her tail curled over her.
+- `boudoir/meiying_autumn_1.webp` (Autumn I): On a moon-viewing terrace carpeted with red maple leaves, a deep plum velvet robe sliding off both shoulders over a dusk-rose lace bralette and briefs, wine cup in hand, the huge harvest moon behind her.
+- `boudoir/meiying_autumn_2.webp` (Autumn II): Bowing to the full moon at a terrace’s edge in a black-and-silver lace corset with garters and sheer black stockings, a maple-red silk shawl caught at her elbows, her single silver-violet tail raised, maple leaves swirling round her.
 
 ### Shu Yao (`shuyao`)
 
-- `boudoir/shuyao_winter_1.webp` (Winter I): Shu Yao wrapped in a white fox fur over bare shoulders and nothing else but a silver bell anklet, kneeling by a brazier in her shaded chamber, frost on the lantern-paper windows.
-- `boudoir/shuyao_winter_2.webp` (Winter II): Shu Yao in a sheer black gossamer robe open over a violet silk dudou stitched with tiny silver bells, sitting on a snow-lit windowsill among glowing silver lanterns, hair loose.
-- `boudoir/shuyao_spring_1.webp` (Spring I): Shu Yao in a damp pale-grey silk slip clinging to her hips and back, standing at a rain-streaked window among half-made lanterns drying on strings in the spring rain.
-- `boudoir/shuyao_spring_2.webp` (Spring II): Shu Yao in a lavender lace bralette laced at the front and lace briefs under a sheer lilac gossamer shawl, lying on silk bedding strewn with wisteria, a lantern burning low.
-- `boudoir/shuyao_summer_1.webp` (Summer I): Shu Yao waist-deep in a cold grotto spring at night, a thin white gauze shift soaked translucent against her skin, silver bells at her wrist, lanterns floating on the dark water.
-- `boudoir/shuyao_summer_2.webp` (Summer II): Shu Yao in fine black silk cords crossed over bare skin and knotted at her hips, hung with tiny silver bells, lying on a cool bamboo mat behind drawn curtains, a paper fan beside her.
-- `boudoir/shuyao_autumn_1.webp` (Autumn I): Shu Yao in a deep plum velvet robe sliding off both shoulders with nothing beneath, sitting at a moonlit lattice window, red maple leaves drifting onto the sill and floor.
-- `boudoir/shuyao_autumn_2.webp` (Autumn II): Shu Yao in a silver-grey satin camisole and a short lace-hemmed slip, kneeling among unlit lanterns and fallen leaves on a moonlit balcony, one red maple leaf tucked behind her ear.
+- `boudoir/shuyao_winter_1.webp` (Winter I): Shu Yao in a white fox fur far too large for her, hanging open over a black lace bralette and high-cut briefs, a silver bell anklet, kneeling by a brazier in her shaded chamber, frost on the lantern-paper windows.
+- `boudoir/shuyao_winter_2.webp` (Winter II): Shu Yao in a violet lace dudou stitched with tiny silver bells and matching briefs, a fur-trimmed black gossamer robe hanging open, sitting on a snow-lit windowsill among glowing silver lanterns, hair loose.
+- `boudoir/shuyao_spring_1.webp` (Spring I): Shu Yao in a rain-damp pale grey silk robe hanging open over a soft peach lace bralette and briefs, at a rain-streaked window among half-made lanterns drying on strings, plum petals on the sill.
+- `boudoir/shuyao_spring_2.webp` (Spring II): Shu Yao in a lavender lace bralette laced at the front and lace briefs, a sheer lilac gossamer shawl slipping from her shoulders, lying on silk bedding strewn with wisteria, a lantern burning low.
+- `boudoir/shuyao_summer_1.webp` (Summer I): Shu Yao waist-deep in a cold grotto spring at night, a thin white gauze shift soaked translucent over a midnight-blue lace bralette and briefs, silver bells at her wrist, lanterns floating on the dark water.
+- `boudoir/shuyao_summer_2.webp` (Summer II): Shu Yao in a silver-grey lace bodysuit criss-crossed with fine black silk cords hung with tiny silver bells, bare legs, lying on a cool bamboo mat behind drawn curtains, a paper fan beside her.
+- `boudoir/shuyao_autumn_1.webp` (Autumn I): Shu Yao in a deep plum velvet robe sliding off both shoulders over an amber lace balconette and briefs, sitting at a moonlit lattice window, red maple leaves drifting onto the sill and floor.
+- `boudoir/shuyao_autumn_2.webp` (Autumn II): Shu Yao in an ivory lace camisole and short lace drawers, a maple-red shawl at her elbows, kneeling among unlit lanterns and fallen leaves on a moonlit balcony, one red maple leaf tucked behind her ear.
 
 ### Empress Ye Mo (`yemo`)
 
-- `boudoir/yemo_winter_1.webp` (Winter I): Ye Mo lying on a black sable fur before a brazier of violet coals, a plum velvet robe slipped from both shoulders and open to the firelight, fine gold chains at her bare waist.
-- `boudoir/yemo_winter_2.webp` (Winter II): Ye Mo at a frosted lattice over the Rain Shaft as snow falls, in a sheer black lace chemise sewn with tiny gold peonies, plum silk stockings, a sable stole on bare shoulders.
-- `boudoir/yemo_spring_1.webp` (Spring I): Ye Mo among pink peony petals on violet silk sheets, in an orchid-pink silk dudou embroidered with one black peony, tied at nape and back, bare legs crossed, spring rain on the lattice.
-- `boudoir/yemo_spring_2.webp` (Spring II): Ye Mo standing barefoot in a night courtyard in spring rain, wrapped only in a translucent plum gauze shawl soaked and clinging to her skin, plum blossom pressed into the wet flagstones.
-- `boudoir/yemo_summer_1.webp` (Summer I): Ye Mo stretched on black glass beside a violet pool, in a black silk band across her breasts and low briefs of sheer plum gauze tied with gold beads, skin glossed with heat.
-- `boudoir/yemo_summer_2.webp` (Summer II): Ye Mo seated in a cool black-stone bath strewn with red orchids, seen from behind, wearing only fine gold chains at her waist and hips and her rings, hair in one long loose braid.
-- `boudoir/yemo_autumn_1.webp` (Autumn I): Ye Mo on plum and russet cushions beneath a round window holding a small autumn moon, in a black lace corset laced with violet ribbon and matching lace briefs, a bowl of red maple leaves.
+- `boudoir/yemo_winter_1.webp` (Winter I): Ye Mo lying on a black sable fur before a brazier of violet coals, a plum velvet robe slipped from both shoulders and open over a violet lace bralette and high-cut briefs, fine gold chains at her waist.
+- `boudoir/yemo_winter_2.webp` (Winter II): Ye Mo at a frosted lattice open on the Rain Shaft as snow drifts in, in a sheer black lace chemise sewn with tiny gold peonies, plum silk stockings to the thigh, a sable stole on bare shoulders.
+- `boudoir/yemo_spring_1.webp` (Spring I): Ye Mo among pink peony petals on violet silk sheets, in an orchid-pink lace chemise embroidered with one black peony, cut high at the thigh, straps fallen, bare legs crossed, spring rain on the lattice.
+- `boudoir/yemo_spring_2.webp` (Spring II): Ye Mo standing barefoot in a night courtyard in spring rain, a plum lace dudou and high-cut briefs under a translucent plum gauze shawl soaked and clinging, plum blossom pressed into the wet flagstones.
+- `boudoir/yemo_summer_1.webp` (Summer I): Ye Mo stretched on black glass beside a violet pool, in a black lace bandeau and low plum lace briefs tied at each hip with gold beads, a gilded fan, skin glossed with heat.
+- `boudoir/yemo_summer_2.webp` (Summer II): Ye Mo seated in a cool black-stone bath strewn with red orchids, seen from behind, in a gold lace bodysuit cut low at the back, fine gold chains at her waist and hips, hair in one long loose braid.
+- `boudoir/yemo_autumn_1.webp` (Autumn I): Ye Mo on plum and russet cushions beneath a round window holding a small autumn moon, in a black lace corset laced with violet ribbon and matching briefs, a maple-red shawl at her elbows, a bowl of red leaves.
 - `boudoir/yemo_autumn_2.webp` (Autumn II): Ye Mo before a tall black-glass mirror by moonlight, in a long open robe of sheer russet silk embroidered with gold peonies over a plum lace breast-band and briefs, red leaves at her feet.
 
 ### Shen Yi (`shenyi`)
 
-- `boudoir/shenyi_winter_1.webp` (Winter I): Shen Yi wound loosely in her own long white ceremonial ribbons over bare skin and nothing else, a red ribbon at her wrist, kneeling on a white fur throw by a round snow-lit window.
-- `boudoir/shenyi_winter_2.webp` (Winter II): Shen Yi in a long open nightrobe of sheer silver-blue silk over a white silk breastband and nothing more, kneeling to warm her hands at a brazier, her sword on its rack behind her.
-- `boudoir/shenyi_spring_1.webp` (Spring I): Shen Yi in a rain-soaked pale blue satin slip with ribbon-thin straps, wet hair down her back, at the balustrade of the cloud terrace at dusk as cranes dance on the cloud-sea.
-- `boudoir/shenyi_spring_2.webp` (Spring II): Shen Yi in a white lace bralette and white lace briefs, a red ribbon at her wrist, kneeling on silk bedding strewn with apricot blossom, a long handwritten list unfolded beside her.
-- `boudoir/shenyi_summer_1.webp` (Summer I): Shen Yi standing thigh-deep in a moonlit mountain pool under a waterfall, in a soaked white gauze shift gone completely sheer, her hair loose and streaming down her back.
-- `boudoir/shenyi_summer_2.webp` (Summer II): Shen Yi in a short silver-blue silk dudou tied with red cords and loose white silk shorts, legs bare, sitting barefoot on a warm bamboo veranda at night among drifting fireflies.
-- `boudoir/shenyi_autumn_1.webp` (Autumn I): Shen Yi in a deep indigo silk robe slipped from her shoulders to her elbows, nothing beneath, standing barefoot in gold ginkgo leaves in a private courtyard under the full moon.
-- `boudoir/shenyi_autumn_2.webp` (Autumn II): Shen Yi in a sheer midnight-blue chemise embroidered with tiny silver stars, leaning on a balcony rail above a moonlit cloud-sea, a cup of osmanthus wine in her hand.
+- `boudoir/shenyi_winter_1.webp` (Winter I): Shen Yi in an ivory lace bodysuit wound loosely with her white ceremonial ribbons, a red ribbon at her wrist, a white fox stole slipping from her shoulders, kneeling on a white fur throw by a round snow-lit window.
+- `boudoir/shenyi_winter_2.webp` (Winter II): Shen Yi in a dove-grey lace balconette and briefs under a sheer silver-blue nightrobe trimmed with white fur and hanging open, warming her hands at a brazier, her sword racked behind her, snow at the window.
+- `boudoir/shenyi_spring_1.webp` (Spring I): Shen Yi in a rain-soaked pale blue lace chemise with ribbon-thin straps, a damp sheer silk shawl at her elbows, wet hair down her back, at the cloud-terrace balustrade at dusk as cranes dance on the cloud-sea.
+- `boudoir/shenyi_spring_2.webp` (Spring II): Shen Yi in a white lace bralette and briefs, a sheer gauze robe sprigged with apricot blossom slipping from her shoulders, red ribbon at her wrist, kneeling on blossom-strewn silk bedding beside a long handwritten list.
+- `boudoir/shenyi_summer_1.webp` (Summer I): Shen Yi thigh-deep in a moonlit pool under a waterfall, a soaked white gauze shift gone sheer over a pale gold lace bralette and briefs, her hair loose and streaming, fireflies over the water.
+- `boudoir/shenyi_summer_2.webp` (Summer II): Shen Yi in a silver-blue lace dudou tied with red cords and high-cut lace briefs, bare legs, a paper fan in hand, sitting barefoot on a warm bamboo veranda at night among drifting fireflies.
+- `boudoir/shenyi_autumn_1.webp` (Autumn I): Shen Yi in a deep indigo silk robe slipped to her elbows over a red lace bralette and briefs, standing barefoot in gold ginkgo leaves in a private courtyard under the full autumn moon.
+- `boudoir/shenyi_autumn_2.webp` (Autumn II): Shen Yi in a sheer midnight-blue lace chemise embroidered with tiny silver stars, a maple-red shawl at her elbows, leaning on a balcony rail above a moonlit cloud-sea, osmanthus wine in hand.
 
 ### Qing Mo (`qingmo`)
 
-- `boudoir/qingmo_winter_1.webp` (Winter I): Qing Mo in a black scholar’s robe lined with sable, open over bare skin and nothing else, ink on her fingers, reading by a brazier among drifts of scrolls, snow at the window.
-- `boudoir/qingmo_winter_2.webp` (Winter II): Qing Mo in a slate-blue silk camisole and short silk drawers stitched with tiny lotuses, kneeling at a low desk by lamplight, ink lotuses painted down one bare arm, snow outside.
-- `boudoir/qingmo_spring_1.webp` (Spring I): Qing Mo in a sheer white silk under-robe, loosely tied and damp from the drizzle, standing among scrolls hung to air from cords, plum petals drifted across the floorboards.
-- `boudoir/qingmo_spring_2.webp` (Spring II): Qing Mo in a black lace bodice laced up the front and high-cut black lace briefs, reclining on a scholar’s daybed with a brush between her lips, rain streaming down the lattice.
-- `boudoir/qingmo_summer_1.webp` (Summer I): Qing Mo waist-deep in a moonlit lotus pond, wearing only ink lotuses painted from ankle to throat and a translucent grey gauze wrap slipping from her shoulders, pink blooms around her.
-- `boudoir/qingmo_summer_2.webp` (Summer II): Qing Mo in an indigo silk dudou tied low at the back, bare legs crossed and painted with ink lotuses, sitting on the cool stone floor of the archive at night with a folding fan.
-- `boudoir/qingmo_autumn_1.webp` (Autumn I): Qing Mo in a dark plum satin robe slipping from her shoulders over a short black silk slip, at a moonlit window among open books with red maple leaves pressed between the pages.
-- `boudoir/qingmo_autumn_2.webp` (Autumn II): Qing Mo in a sheer silver-white chemise embroidered all over with tiny black characters, lying across the open Annals on a moonlit floor strewn with gold ginkgo leaves.
+- `boudoir/qingmo_winter_1.webp` (Winter I): Qing Mo in a black scholar’s robe lined with sable, hanging open over an ivory lace bralette and briefs, ink on her fingers, reading by a brazier among drifts of scrolls, snow at the window.
+- `boudoir/qingmo_winter_2.webp` (Winter II): Qing Mo in a slate-blue lace camisole and short lace drawers stitched with tiny lotuses, grey wool stockings to the thigh, kneeling at a low desk by lamplight, ink lotuses down one bare arm, snow outside.
+- `boudoir/qingmo_spring_1.webp` (Spring I): Qing Mo in a sheer white silk under-robe, damp from the drizzle and hanging open over a pale grey lace bralette and briefs, among scrolls hung to air from cords, plum petals across the floorboards.
+- `boudoir/qingmo_spring_2.webp` (Spring II): Qing Mo in a black lace bodice laced up the front and high-cut black lace briefs, a plum-blossom gauze robe pushed off her shoulders, reclining on a scholar’s daybed, a brush between her lips, rain streaming down the lattice.
+- `boudoir/qingmo_summer_1.webp` (Summer I): Qing Mo waist-deep in a moonlit lotus pond, ink lotuses painted from ankle to throat, a mist-green lace bralette and briefs under a translucent grey gauze wrap slipping from her shoulders, pink blooms around her.
+- `boudoir/qingmo_summer_2.webp` (Summer II): Qing Mo in an indigo lace dudou tied low at the back and matching lace briefs, bare legs crossed and painted with ink lotuses, on the cool stone archive floor at night with a folding fan.
+- `boudoir/qingmo_autumn_1.webp` (Autumn I): Qing Mo in a dark plum satin robe slipped to her elbows over a short rust-red lace slip, at a moonlit window among open books with red maple leaves pressed between the pages.
+- `boudoir/qingmo_autumn_2.webp` (Autumn II): Qing Mo in a sheer silver-white lace chemise embroidered with tiny black characters, a maple-red shawl at her elbows, lying across the open Annals on a moonlit floor strewn with gold ginkgo leaves.
 
 ### Empress Hua Qing (`huaqing`)
 
-- `boudoir/huaqing_winter_1.webp` (Winter I): Hua Qing reclining on a white fox fur beside a green jade brazier, wearing only a long ivory silk robe lined with gold, unfastened and sliding from one shoulder, the frozen cloud sea beyond.
-- `boudoir/huaqing_winter_2.webp` (Winter II): Hua Qing at a frost-ferned window above the cloud sea, in a close slip of antique-gold silk with phoenixes at the hem, sheer gold stockings, a white fur stole on bare shoulders, one candle.
-- `boudoir/huaqing_spring_1.webp` (Spring I): Hua Qing on a low bench in her cloud-garden pavilion by lantern light, in a sea-green dudou worked with a gold phoenix and a wrap of sheer white gauze, barefoot, spring rain on the eaves.
-- `boudoir/huaqing_spring_2.webp` (Spring II): Hua Qing on a rain-wet jade bench between mulberry rows at night, in a short robe of translucent pale gold gauze soaked and clinging to her skin, loosely belted, hair down, the tall pillar behind.
-- `boudoir/huaqing_summer_1.webp` (Summer I): Hua Qing along a cool green jade daybed on a hot night, in a sheer ivory lace chemise slit high at both hips, a white feather fan, a bowl of dark mulberries, purple fingertips.
-- `boudoir/huaqing_summer_2.webp` (Summer II): Hua Qing in a white-jade pool under a summer moon, seen from behind, water to her waist, long wet strands of pearls over her bare shoulders and back, a gold phoenix pin in her hair.
-- `boudoir/huaqing_autumn_1.webp` (Autumn I): Hua Qing on a daybed strewn with yellow mulberry leaves under a harvest moon, in a russet-and-gold brocade corset laced with jade-green cord and sheer gold lace briefs, a ledger set aside.
-- `boudoir/huaqing_autumn_2.webp` (Autumn II): Hua Qing at an open lattice in moonlight, in a long sheer robe of smoke-grey silk embroidered with gold leaves, nothing beneath, its sash loose, a cup of osmanthus wine, leaves drifting in.
+- `boudoir/huaqing_winter_1.webp` (Winter I): Hua Qing reclining on a white fox fur beside a green jade brazier, a long gold-lined ivory silk robe sliding open from one shoulder over an ivory lace balconette and high-cut briefs, the frozen cloud sea beyond.
+- `boudoir/huaqing_winter_2.webp` (Winter II): Hua Qing at a frost-ferned window above the cloud sea, in a close antique-gold lace slip with phoenixes at the hem, sheer gold stockings, a white fur stole slipping from her shoulders, one candle.
+- `boudoir/huaqing_spring_1.webp` (Spring I): Hua Qing on a low bench in her cloud-garden pavilion by lantern light, a sea-green lace dudou worked with a gold phoenix and matching briefs, sheer white gauze loose at her hips, spring rain on the eaves.
+- `boudoir/huaqing_spring_2.webp` (Spring II): Hua Qing on a rain-wet jade bench between mulberry rows at night, a white lace bodysuit under a short pale gold gauze robe soaked and clinging, loosely belted, hair down, the tall pillar behind.
+- `boudoir/huaqing_summer_1.webp` (Summer I): Hua Qing along a cool green jade daybed on a hot night by open windows, in a sheer ivory lace chemise slit high at both hips, bare legs, a white feather fan, dark mulberries, purple fingertips.
+- `boudoir/huaqing_summer_2.webp` (Summer II): Hua Qing waist-deep in a white-jade pool under a summer moon, glancing back, in a mulberry-purple lace bralette and briefs, long wet strands of pearls over her shoulders and back, a gold phoenix pin.
+- `boudoir/huaqing_autumn_1.webp` (Autumn I): Hua Qing on a daybed strewn with yellow mulberry leaves under a harvest moon, a russet-and-gold lace corset laced with jade-green cord, sheer gold lace briefs, an open bronze velvet robe beneath her.
+- `boudoir/huaqing_autumn_2.webp` (Autumn II): Hua Qing at an open lattice in moonlight, a charcoal lace bralette, garter belt and grey stockings under a long open robe of sheer smoke-grey silk embroidered with gold leaves, osmanthus wine, leaves drifting in.
 
 ### Saintess Xing Lan (`xinglan`)
 
-- `boudoir/xinglan_winter_1.webp` (Winter I): Xing Lan curled in a nest of white furs by the frosted round window of the Lamp Tower, in a sheer lavender silk shift slipping off one shoulder, bare legs tucked under, the lamp glowing.
-- `boudoir/xinglan_winter_2.webp` (Winter II): Xing Lan kneeling on silver cushions under the open dome as snow and starlight fall, wrapped only in a long white ermine cloak open over bare skin, a silver crescent at her throat.
-- `boudoir/xinglan_spring_1.webp` (Spring I): Xing Lan lying among white orchid petals on violet sheets in a pale lilac dudou embroidered with silver stars, tied at neck and waist, hair loose, spring rain streaking the round window.
-- `boudoir/xinglan_spring_2.webp` (Spring II): Xing Lan on a rain-wet balcony of the Lamp Tower at lavender dawn, a sheer white gauze robe soaked through and clinging to her skin, one hand held out to catch the rain.
-- `boudoir/xinglan_summer_1.webp` (Summer I): Xing Lan stretched on the cool star-inlaid floor beneath the open dome on a hot night, in a short slip of violet silk cut high at the thigh, a silver chain at one ankle.
-- `boudoir/xinglan_summer_2.webp` (Summer II): Xing Lan in the crater pond at night among floating white orchids, water to her ribs, in a wet breast-band of frost-silver lace, meteors reflected around her, the village dark.
-- `boudoir/xinglan_autumn_1.webp` (Autumn I): Xing Lan on violet cushions strewn with star-charts and fallen leaves, in a dove-grey silk corset laced with silver ribbon and frost-white lace briefs, a brush between ink-stained fingers.
-- `boudoir/xinglan_autumn_2.webp` (Autumn II): Xing Lan at the Lamp Tower’s arched window under an autumn moon and a meteor shower, wearing only a long open robe of sheer smoke-violet silk, silver crescents in her hair.
+- `boudoir/xinglan_winter_1.webp` (Winter I): Xing Lan curled in a nest of white furs by the frosted round window of the Lamp Tower, in a lavender lace chemise slipping off one shoulder over matching high-cut briefs, bare legs tucked under, the lamp glowing.
+- `boudoir/xinglan_winter_2.webp` (Winter II): Xing Lan kneeling on silver cushions under the open dome as snow and starlight fall, in a frost-white lace balconette, garter belt and sheer stockings, a long white ermine cloak hanging open, a silver crescent at her throat.
+- `boudoir/xinglan_spring_1.webp` (Spring I): Xing Lan lying among white orchid petals on violet sheets in a pale lilac lace dudou embroidered with silver stars, tied at neck and waist, matching lace briefs, hair loose, spring rain streaking the round window.
+- `boudoir/xinglan_spring_2.webp` (Spring II): Xing Lan on a rain-wet balcony of the Lamp Tower at lavender dawn, a sheer white gauze robe stitched with orchids soaked and clinging over a silver-grey lace bralette and briefs, one hand held out to the rain.
+- `boudoir/xinglan_summer_1.webp` (Summer I): Xing Lan stretched on the cool star-inlaid floor beneath the open dome on a hot night, in a violet lace teddy cut high at the thigh, bare legs, a silver chain at one ankle, an almanac on her stomach.
+- `boudoir/xinglan_summer_2.webp` (Summer II): Xing Lan in the crater pond at night among floating white orchids, water to her ribs, in a wet frost-silver lace breast-band and high-cut briefs, fireflies on the bank, meteors reflected around her, the village dark.
+- `boudoir/xinglan_autumn_1.webp` (Autumn I): Xing Lan on violet cushions strewn with star-charts and fallen red leaves, in a dove-grey lace corset laced with silver ribbon and frost-white lace briefs, a maple-red shawl slipping to her elbows, a brush in ink-stained fingers.
+- `boudoir/xinglan_autumn_2.webp` (Autumn II): Xing Lan at the Lamp Tower’s arched window under an autumn moon and a meteor shower, a silver lace bodysuit cut high on the hip under a long open robe of sheer smoke-violet silk, silver crescents in her hair.
 
 ### Matriarch Chi Yue (`chiyue`)
 
-- `boudoir/chiyue_winter_1.webp` (Winter I): Chi Yue sprawled on a black bearskin before a fire of red coals in a short robe of crimson velvet fallen open from her shoulders, rings on every finger, a goblet, her black-and-grey hair loose.
-- `boudoir/chiyue_winter_2.webp` (Winter II): Chi Yue at her round window above snowy crags far below, in a long sheer gown of black lace slit to the hip with nothing beneath, a red fox stole on her bare shoulders.
-- `boudoir/chiyue_spring_1.webp` (Spring I): Chi Yue among scattered flame lily petals on crimson silk, in a rose-red silk dudou embroidered with a gold crescent moon and tied with black cord, bare legs crossed, ruby pins in her hair.
-- `boudoir/chiyue_spring_2.webp` (Spring II): Chi Yue in a sunken black-stone bath strewn with flame lily petals, a sheer rose gauze wrap clinging wet to every curve, hair pinned up with rubies, steam and candlelight.
-- `boudoir/chiyue_summer_1.webp` (Summer I): Chi Yue along the stone seat at her open round window in the heat, in a crimson silk breast-wrap and a low skirt of sheer black gauze slit to the hip, gold anklets, a goblet.
-- `boudoir/chiyue_summer_2.webp` (Summer II): Chi Yue standing waist-deep in a dark pool on a floating rubble-island, seen from behind, wearing only long strands of gold beads and rubies over wet bare skin, the eclipse red on the water.
-- `boudoir/chiyue_autumn_1.webp` (Autumn I): Chi Yue on heaped wine-red velvet and old-gold silk among fallen copper leaves, in a black brocade corset worked with gold moons and crimson lace briefs, a wine jar at her elbow.
-- `boudoir/chiyue_autumn_2.webp` (Autumn II): Chi Yue at her round window under a pale autumn moon beside the eclipse, in a long open robe of sheer old-gold silk embroidered with red maple leaves, nothing beneath it.
+- `boudoir/chiyue_winter_1.webp` (Winter I): Chi Yue sprawled on a black bearskin before a fire of red coals, a fur-lined crimson velvet robe fallen open from her shoulders over a black lace balconette, garter belt and sheer stockings, rings flashing, a goblet.
+- `boudoir/chiyue_winter_2.webp` (Winter II): Chi Yue at her open round window above snowy crags far below, a sheer black lace gown slit to the hip over a crimson lace bralette and briefs, a red fox fur coat hanging open.
+- `boudoir/chiyue_spring_1.webp` (Spring I): Chi Yue among flame lily petals on crimson silk, in a rose-red lace dudou worked with a gold crescent moon and matching briefs, a sheer lily-embroidered gauze robe slipping off her shoulders, bare legs crossed.
+- `boudoir/chiyue_spring_2.webp` (Spring II): Chi Yue in a sunken black-stone bath strewn with flame lily petals, a blush-pink lace teddy beneath a sheer rose gauze wrap clinging wet, hair pinned up with rubies, steam and candlelight.
+- `boudoir/chiyue_summer_1.webp` (Summer I): Chi Yue along the stone seat at her open round window in the heat, in a crimson lace bandeau and briefs under a low skirt of sheer black gauze slit to the hip, gold anklets, a goblet.
+- `boudoir/chiyue_summer_2.webp` (Summer II): Chi Yue waist-deep in a dark pool on a floating rubble-island, glancing over her shoulder, in a black lace bralette and high-cut briefs hung with long strands of gold beads and rubies, the eclipse red on the water.
+- `boudoir/chiyue_autumn_1.webp` (Autumn I): Chi Yue on heaped wine-red velvet and old-gold silk among fallen copper leaves, in a black lace corset worked with gold moons and crimson lace briefs, a velvet shawl slipping round her elbows, a wine jar near.
+- `boudoir/chiyue_autumn_2.webp` (Autumn II): Chi Yue at her round window under a pale autumn moon beside the eclipse, a garnet lace bralette, garter belt and sheer stockings under a long open robe of old-gold silk embroidered with red maples.
 
 ## What to deliver
 ```

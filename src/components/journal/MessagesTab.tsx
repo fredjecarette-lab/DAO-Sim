@@ -146,7 +146,7 @@ export const MessagesTab: React.FC<{
                       {d.cta.label} ›
                     </Button>
                   )}
-                  {m.petitionId && nav && (
+                  {m.petitionId && nav && (nav.canGo?.("sect", "throne") ?? true) && (
                     <Button variant="quiet" size="sm" className="-ml-2 mt-0.5" onClick={() => nav.jump("sect", "throne")}>
                       To the hall ›
                     </Button>

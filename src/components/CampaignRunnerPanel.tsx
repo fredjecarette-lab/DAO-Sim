@@ -55,30 +55,36 @@ export const CampaignPrepCard: React.FC<CampaignPrepCardProps> = ({
         ...(onHunt ? [{ label: "Hunt its line", go: onHunt }] : []),
       ],
     },
-    {
+    !report.waived.dishes && {
       label: "Provisions",
       value: report.dishTooWeak ? `${report.dishName}: too weak` : `${report.dishCount}/${report.spec.minDishes} ${report.dishName ?? "dishes"}`,
       ok: report.provisionsOk,
       tip: `Dishes of Cooking Lv.${Math.max(1, t.recommendedPower - PROVISION_LEVEL_SPAN)}+, eaten when hurt in the duel (your chosen food first). Missing: foe +5%.`,
       fix: onOpenSkill ? [{ label: "Cook", go: () => onOpenSkill("cooking") }] : [],
     },
-    {
+    !(report.waived.pills && report.waived.scrolls) && {
       label: "Supplies",
-      value: `${report.pillsCount}/${report.spec.minPills} pills · ${report.scrollsCount}/${report.spec.minScrolls} talismans`,
+      value: [
+        !report.waived.pills && `${report.pillsCount}/${report.spec.minPills} pills`,
+        !report.waived.scrolls && `${report.scrollsCount}/${report.spec.minScrolls} talismans`,
+      ]
+        .filter(Boolean)
+        .join(" · "),
       ok: report.suppliesOk,
-      tip: "Qi Pills or war pills; ward, strike or war talismans. Used in the duel. Missing: −15% HP on the march.",
+      tip: `${[!report.waived.pills && "Qi Pills or war pills", !report.waived.scrolls && "ward, strike or war talismans"].filter(Boolean).join("; ")}. Used in the duel. Missing: −15% HP on the march.`,
       fix: onOpenSkill
         ? [
-            { label: "Brew", go: () => onOpenSkill("alchemy") },
-            { label: "Scribe", go: () => onOpenSkill("scribing") },
+            ...(report.waived.pills ? [] : [{ label: "Brew", go: () => onOpenSkill("alchemy") }]),
+            ...(report.waived.scrolls ? [] : [{ label: "Scribe", go: () => onOpenSkill("scribing") }]),
           ]
         : [],
       belt: true,
     },
-  ];
+  ].filter((c): c is Exclude<typeof c, false> => Boolean(c));
+  const ready = checks.filter((c) => c.ok).length;
   // What the duel will reach for besides food (pill, ward, strike, siphon, war item).
   const belt = duelBelt(game, 0, false);
-  const tone = report.unpreparedRisk ? "vermilion" : report.score < 4 ? "gold" : "jade";
+  const tone = report.unpreparedRisk ? "vermilion" : ready < checks.length ? "gold" : "jade";
 
   return (
     <Sheet
@@ -108,9 +114,9 @@ export const CampaignPrepCard: React.FC<CampaignPrepCardProps> = ({
           <span className={cx("font-bold", tone === "jade" ? "text-jade" : tone === "gold" ? "text-[#8a6418]" : "text-vermilion")}>
             {report.ratingLabel}
           </span>
-          <span className="tabular-nums text-ink-3">{report.score}/4 ready</span>
+          <span className="tabular-nums text-ink-3">{ready}/{checks.length} ready</span>
         </div>
-        <ProgressBar value={report.score / 4} tone={tone} label="Readiness" />
+        <ProgressBar value={ready / checks.length} tone={tone} label="Readiness" />
       </div>
 
       <Stagger as="ul" className="mt-3 divide-y divide-[color:var(--hairline)]">

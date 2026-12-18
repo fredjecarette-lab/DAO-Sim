@@ -62,7 +62,7 @@ import { CHOICE_CONSEQUENCES } from "../src/data/consequences/choices";
 import { MEND_SCENES } from "../src/data/consequences/mends";
 import { COMPANION_ENDINGS } from "../src/data/consequences/endings";
 import { EPILOGUE_TEXT } from "../src/data/consequences/epilogue";
-import { REALM_TARGETS, PILLS } from "../src/data/gameData";
+import { REALM_TARGETS, PILLS, createDailyQuests } from "../src/data/gameData";
 import { GATHERING_NODES, FORGE_RECIPES, gearRarityOdds } from "../src/data/craftingData";
 import { DISHES } from "../src/data/skills/recipes";
 import { EXTRA_MATERIALS } from "../src/data/skills/secondSpots";
@@ -134,7 +134,7 @@ import { REGALIA_RECIPES, regaliaId } from "../src/data/martial/regalia";
 import { askTopic, claimCourt, claimRegalia, holdCourt, hallPortraits, heldRegalia, nightBlock, nightSeen, realmNights, spendNight, notesOpen, readPlaceNote, regaliaBlock, regaliaCost, takeStroll } from "../src/game/realmHall";
 import { buildBlocker, getNextSteps, huntStep } from "../src/components/shell/nextStep";
 import { evaluateStoryObjective, storyConditions, syncStoryBase } from "../src/data/storyQuests";
-import { campaignStance, getActiveBondCommissions } from "../src/data/storyQuests";
+import { campaignStance, getActiveBondCommissions, getCompanionBondQuest } from "../src/data/storyQuests";
 import { taleRestLabel, taleRestLeft, taleRestMs } from "../src/game/taleRest";
 import { WEDDING_LINES } from "../src/data/household";
 import { DREAMS, installDreams } from "../src/data/dreams";
@@ -5100,4 +5100,43 @@ test("a story-led save from the first story-led order keeps its scene and everyt
   assert.ok(!featureOpen(loaded, "refine") && !featureOpen(loaded, "gatherings"), "what wasn't open still waits");
   // A new story-led game at the same place has the throne still closed.
   assert.ok(!featureOpen({ ...loaded, storyKept: undefined }, "throne"));
+});
+
+test("a story-led campaign asks nothing of a hall the tale hasn't opened yet", () => {
+  const azure = REALM_TARGETS.find((t) => t.id === "azure_mist_valley")!;
+  const at = (id: string) => {
+    const ci = MAIN_STORY_CHAPTERS.findIndex((c) => c.beats.some((b) => b.id === id));
+    return { ...defaultState(), storyLed: true, storyChapterIndex: ci, storyBeatIndex: MAIN_STORY_CHAPTERS[ci].beats.findIndex((b) => b.id === id) };
+  };
+  // The first campaign (Chapter II): the Kitchen, Alchemy Hall and Talisman Pavilion are still shut.
+  const early = evaluateCampaignPrep(at("ch2_b4"), azure, 1);
+  assert.deepEqual(early.waived, { dishes: true, pills: true, scrolls: true });
+  assert.ok(early.provisionsOk && early.suppliesOk, "food, pills and talismans aren't held against you");
+  // Once the Talisman Pavilion has opened (Chapter III) all three are asked again.
+  const later = evaluateCampaignPrep(at("ch3_b4"), azure, 1);
+  assert.deepEqual(later.waived, { dishes: false, pills: false, scrolls: false });
+  assert.ok(!later.provisionsOk && !later.suppliesOk);
+  // An older save, from before the story-led tale, keeps the full checklist.
+  assert.equal(evaluateCampaignPrep({ ...at("ch2_b4"), storyLed: false }, azure, 1).waived.dishes, false);
+});
+
+test("a story-led tale and mandates ask nothing of a hall the tale hasn't opened yet", () => {
+  const at = (id: string) => {
+    const ci = MAIN_STORY_CHAPTERS.findIndex((c) => c.beats.some((b) => b.id === id));
+    return { ...defaultState(), storyLed: true, storyChapterIndex: ci, storyBeatIndex: MAIN_STORY_CHAPTERS[ci].beats.findIndex((b) => b.id === id) };
+  };
+  const early = at("ch2_b4");
+  const linyue = early.companions.find((c) => c.id === "linyue")!;
+  const [t1, t2] = getCompanionBondQuest(linyue, early).steps;
+  assert.equal(t1.reqPills, undefined, "no Qi Pill before the Alchemy Hall");
+  assert.equal(t2.reqScrolls, undefined, "no talisman before the Talisman Pavilion");
+  assert.ok(t1.reqResources, "the rest of the ask stays");
+  const later = at("ch3_b4");
+  const [l1, l2] = getCompanionBondQuest(linyue, later).steps;
+  assert.ok(l1.reqPills && l2.reqScrolls, "asked again once the halls stand");
+  // Mandates deal only what is open.
+  for (let d = 2; d < 30; d++) {
+    const qs = createDailyQuests(d, early);
+    assert.ok(!qs.some((q) => q.action === "brew" || q.action === "scribe"), `day ${d}`);
+  }
 });

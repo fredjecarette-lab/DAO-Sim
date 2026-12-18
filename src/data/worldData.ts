@@ -17,6 +17,7 @@ import { tierForLevel } from "../game/combatMath";
 import { canWear } from "../game/martialEngine";
 import { DISHES, getDish } from "./skills/recipes";
 import { campaignSupplyCounts } from "../game/duelSupplies";
+import { featureOpen } from "../game/storyUnlocks";
 
 export const SECT_HOME_TRAVEL_SEC = 8;
 export const MAX_ACTIVE_OUTPOSTS = 3;
@@ -619,6 +620,8 @@ export const REALM_CAMPAIGN_PREP: Record<string, CampaignPrepSpec> = {
 
 export interface CampaignPrepReport {
   spec: CampaignPrepSpec;
+  /** What isn't asked yet: the hall that makes it hasn't opened in this tale. */
+  waived: { dishes: boolean; pills: boolean; scrolls: boolean };
   /** Worn pieces of the needed tier, and how many are needed. */
   gearPieces: number;
   needPieces: number;
@@ -650,10 +653,23 @@ export function evaluateCampaignPrep(
   target: RealmTarget,
   playerPower: number
 ): CampaignPrepReport {
-  const spec = REALM_CAMPAIGN_PREP[target.id] ?? {
+  const base = REALM_CAMPAIGN_PREP[target.id] ?? {
     minDishes: 1,
     minPills: 1,
     minScrolls: 0,
+  };
+  // In a story-led game nothing is asked of a hall the tale hasn't opened yet (owner, Dec 2026: the first campaign
+  // asked for food, pills and talismans while the Kitchen, Alchemy Hall and Talisman Pavilion were still shut).
+  const waived = {
+    dishes: !featureOpen(game, "kitchen"),
+    pills: !featureOpen(game, "alchemy"),
+    scrolls: !featureOpen(game, "talisman"),
+  };
+  const spec: CampaignPrepSpec = {
+    ...base,
+    minDishes: waived.dishes ? 0 : base.minDishes,
+    minPills: waived.pills ? 0 : base.minPills,
+    minScrolls: waived.scrolls ? 0 : base.minScrolls,
   };
   // Every worn piece you can wear counts (all twelve slots): a full kit, not one good sword. A piece of the boss's tier
   // or the one below counts (week review, Dec 2026: drops land on a random one of thirteen pieces and forging trails the
@@ -700,10 +716,11 @@ export function evaluateCampaignPrep(
     ? "Critical gaps in gear, power, or supplies! Marching now risks an opening Ambush (-25% starting HP & +15% Enemy Boss Power)."
     : score < 4
     ? "Gaps remain: each one costs you on the march (see each line)."
-    : "Your blades, food, pills and talismans are battle-ready: the foe's scouts report it, and he wavers.";
+    : "Your squad is battle-ready: the foe's scouts report it, and he wavers.";
 
   return {
     spec,
+    waived,
     powerOk,
     gearOk,
     provisionsOk,

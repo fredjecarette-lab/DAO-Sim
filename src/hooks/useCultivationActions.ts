@@ -349,7 +349,7 @@ export function useCultivationActions(
         ...prev,
         lastMandateRefresh: todayKey(),
         day: nextDay,
-        dailyQuests: createDailyQuests(nextDay),
+        dailyQuests: createDailyQuests(nextDay, prev),
         log: appendLog(
           prev.log,
           nextDay,

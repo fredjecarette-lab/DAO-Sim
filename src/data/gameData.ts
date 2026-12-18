@@ -1,5 +1,5 @@
 import { PAIR_ARCS_A } from "./companions/pairArcsA";
-import { STORY_VERSION, keptFeatures, migrateStoryPlace } from "../game/storyUnlocks";
+import { STORY_VERSION, featureOpen, keptFeatures, migrateStoryPlace, type StoryFeature } from "../game/storyUnlocks";
 import { BEAT_ORDER_V2, LEGACY_BEAT_ORDER } from "./story/legacyBeatOrder";
 import { seedItemTally } from "../game/itemTally";
 import { getCompanionPack } from "./companions";
@@ -1764,8 +1764,30 @@ export function createInitialCompanions(): Companion[] {
   return createFullCompanionRoster();
 }
 
-export function createDailyQuests(day = 1): DailyQuest[] {
-  const pool: DailyQuest[] = [
+/** The part of the game each mandate's action needs (a story-led game deals only what the tale has opened). */
+const MANDATE_FEATURE: Record<string, StoryFeature> = {
+  brew: "alchemy",
+  scribe: "talisman",
+  forge: "forge",
+  gather: "gather",
+  combat: "hunt",
+  walk: "walk",
+  harvest: "garden",
+  chat: "companions",
+};
+
+const mandateOpen = (place: Parameters<typeof featureOpen>[0], q: DailyQuest) => !MANDATE_FEATURE[q.action] || featureOpen(place, MANDATE_FEATURE[q.action]);
+
+/** A story-led save's mandates for a hall the tale hasn't opened, swapped for open ones (sets dealt before Dec 2026). */
+function openMandates(state: GameState): GameState {
+  if (!state.storyLed || state.dailyQuests.every((q) => q.claimed || mandateOpen(state, q))) return state;
+  const spare = createDailyQuests(state.day, state).filter((q) => !state.dailyQuests.some((d) => d.action === q.action));
+  const dailyQuests = state.dailyQuests.flatMap((q) => (q.claimed || mandateOpen(state, q) ? [q] : spare.length ? [spare.shift()!] : []));
+  return { ...state, dailyQuests };
+}
+
+export function createDailyQuests(day = 1, place?: Parameters<typeof featureOpen>[0]): DailyQuest[] {
+  const all: DailyQuest[] = [
     {
       id: "q_meditate",
       title: "Morning Qi Circulation",
@@ -1983,9 +2005,11 @@ export function createDailyQuests(day = 1): DailyQuest[] {
       rewardFame: 12,
     },
   ];
+  // Owner, Dec 2026: mandates asked to brew and scribe while the Alchemy Hall and Talisman Pavilion were still shut.
+  const pool = place ? all.filter((q) => mandateOpen(place, q)) : all;
 
   if (day <= 1) {
-    return [pool[0], pool[1], pool[2], pool[3]];
+    return pool.slice(0, 4);
   }
   const startIdx = (day * 3) % pool.length;
   const picked: DailyQuest[] = [];
@@ -2290,6 +2314,7 @@ export function normalizeState(input: Partial<GameState>): GameState {
     next = migrateLegacySkills(next, parsed);
   }
   next = validateActiveTask(next);
+  next = openMandates(next);
   // Phase 9: a hunt pointing at a creature that no longer exists is dropped.
   if (next.activeTask?.kind === "hunt" && !findMonster(next.activeTask.monsterId)) next = { ...next, activeTask: null };
   // A gathering spot that was reworked away: the idle job ends instead of sitting on a place that no longer exists.

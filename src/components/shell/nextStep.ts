@@ -1,6 +1,6 @@
 // "What should I do next?": one prioritised suggestion for the Next-step slip,
 // plus the Journal badge count.
-import { DEED_PLACE, hallScreen, placeOpen, type StoryDeed } from "../../game/storyUnlocks";
+import { DEED_PLACE, hallOpen, hallScreen, placeOpen, type StoryDeed } from "../../game/storyUnlocks";
 import { unreadMessages } from "../../game/inbox";
 import {
   BUILDINGS,
@@ -495,11 +495,12 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
   // first step), and eleven halls stood at Lv.1 beside 117,000 stones.
   // A build only when it can really start: paid for in full, the builders free, and a Hall Master named
   // once you have companions (review: the slip pushed builds it couldn't start, above the story).
-  const startable = BUILDINGS.find((b) => buildBlocker(game, b.id) === null);
+  // Only halls the tale has opened (owner, Dec 2026: the card offered halls the Sect map still hid).
+  const startable = BUILDINGS.find((b) => hallOpen(game, b.id) && buildBlocker(game, b.id) === null);
   // A hall without a master while a companion has no post: worth naming one (the work goes faster).
   const posted = new Set(Object.values(game.buildingMasters ?? {}).map((m) => m?.companionId));
   const freeHand = game.companions.some((c) => c.recruited && !c.staysInDomain && !posted.has(c.id));
-  const needsMaster = !startable && freeHand && BUILDINGS.find((b) => (game.buildings[b.id] ?? 0) < b.maxLevel && !game.buildingMasters?.[b.id]?.companionId);
+  const needsMaster = !startable && freeHand && BUILDINGS.find((b) => hallOpen(game, b.id) && (game.buildings[b.id] ?? 0) < b.maxLevel && !game.buildingMasters?.[b.id]?.companionId);
   let buildStep: NextStep | null = null;
   if (startable) {
     const lvl = game.buildings[startable.id] ?? 0;

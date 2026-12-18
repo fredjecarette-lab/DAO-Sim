@@ -56,6 +56,7 @@ import { formatEta, xpRate } from "../../game/xpTracker";
 import { XpDrops } from "../skills/XpDrops";
 import { GazetteerStrip } from "./Gazetteer";
 import { gazetteerReady } from "../../game/gazetteers";
+import { featureOpen } from "../../game/storyUnlocks";
 import { artFor } from "../../data/artRegistry";
 import { CreatureArt, HuntStage } from "./HuntStage";
 import { HuntCompanionBlock, type HuntRef } from "./HuntCompanion";
@@ -261,7 +262,7 @@ export const HuntingGrounds: React.FC<{
               {totalFood === 0 && (
                 <p className="mt-1.5 text-[11.5px] leading-snug text-vermilion">
                   No food · you fall back at low health{" "}
-                  {onOpenCooking && (
+                  {onOpenCooking && featureOpen(game, "kitchen") && (
                     <button type="button" className="font-bold underline underline-offset-2" onClick={onOpenCooking}>
                       Cook something
                     </button>
@@ -898,8 +899,8 @@ const FoodSheet: React.FC<{
     <Sheet open={open} onClose={onClose} title="Hunting food" subtitle="Eaten first · then other dishes, best first">
       {owned.length === 0 ? (
         <div className="space-y-2">
-          <p className="text-[12.5px] text-ink-2">No cooked dishes · Spirit Kitchen</p>
-          {onOpenCooking && (
+          <p className="text-[12.5px] text-ink-2">No cooked dishes{featureOpen(game, "kitchen") ? " · Spirit Kitchen" : ""}</p>
+          {onOpenCooking && featureOpen(game, "kitchen") && (
             <Button variant="jade" block onClick={() => { onOpenCooking(); onClose(); }}>
               Go cook
             </Button>

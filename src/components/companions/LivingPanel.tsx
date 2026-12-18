@@ -22,6 +22,7 @@ import { getCompanionCourtingProfile } from "../../data/gameData";
 import { Prose } from "../journal/FateLedger";
 import { ArtSeal, Button, Panel, ScrollHeader, Sheet, cx } from "../ui";
 import { usePref } from "../../game/prefs";
+import { featureOpen } from "../../game/storyUnlocks";
 
 const CLOSE_LABEL: Record<ClosenessKind, { label: string; glyph: string }> = {
   kiss: { label: "Kiss", glyph: "吻" },
@@ -81,7 +82,7 @@ export const LivingPanel: React.FC<{
     <Panel>
       <ScrollHeader title="Spend the day" meta={spentToday ? "together today" : "one activity a day"} />
       <div className="grid grid-cols-2 gap-2.5">
-        {HANGOUTS.map((h) => {
+        {HANGOUTS.filter((h) => h.id !== "cooking" || featureOpen(game, "kitchen")).map((h) => {
           const scene = hangoutScene(c.id, h.id);
           const known = p.tried?.includes(h.id) ? scene?.feeling : undefined;
           return (

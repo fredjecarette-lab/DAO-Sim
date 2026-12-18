@@ -4310,7 +4310,7 @@ export default function App() {
   const glossary = useMemo(() => buildGlossary(game), [glossaryDeps]);
 
   return (
-    <GameNavContext.Provider value={{ jump: handleActionJump }}>
+    <GameNavContext.Provider value={{ jump: handleActionJump, canGo: (tab, sub) => !game.storyLed || placeOpen(game, tab, sub) }}>
     <GlossaryContext.Provider value={glossary}>
     <div className="dao-xuan-canvas flex min-h-dvh flex-col text-ink">
       <TopBar

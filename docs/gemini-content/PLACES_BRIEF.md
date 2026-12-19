@@ -2,7 +2,7 @@
 
 Hello Gemini! This is a standalone brief: you don't need the game's code. Everything you need is in this zip.
 Please send your work back as zips with the same folder layout (see “What to deliver”). There are
-**8 pictures** below; they can come over many batches, in the order of the parts.
+**0 pictures** below; they can come over many batches, in the order of the parts.
 
 > Generated from the game data by `scripts/places-brief.ts`; ids and names are exact. Pictures that already exist are not listed.
 
@@ -61,12 +61,7 @@ landscape, its seat of power in it.
 _All done._
 
 ## Part E: cities
-| File | City | Subtitle | Description |
-|---|---|---|---|
-| `cities/willow_ferry.webp` | Willow Lantern Ferry | River Bend below the Azure Mist · Silk, Pearls & Night Barges | A river town where the waters of the Azure Mist bend south, stitched together by nine lantern bridges and a raft of silk barges that never quite stay moored. Ferrymen charge by the soul, weavers hang spirit silk to dry on the willows, and after dark the smugglers pole upstream with their lamps hooded. |
-| `cities/inkstone_academy.webp` | Inkstone Academy | City of Examination Halls · Ink, Ivory & Banned Books | A grey city of libraries and examination halls built on a quarry of black inkstone, where ten thousand scribes grind talisman ink before dawn and the air tastes of soot. Every spring the examiners pass the obedient, fail the brilliant on purpose, and burn what the brilliant wrote. The booksellers of Ash Lane buy the ashes, and somehow sell whole books. |
-| `cities/thousand_bell_monastery.webp` | Thousand-Bell Monastery | Cliff-Stair Monastery Town · Bell Bronze, Storm Iron & Pilgrims' Relics | A monastery town clinging to a cliff stair of nine thousand steps, hung with ten thousand bronze bells that ring the hours for every province below. Pilgrims climb it on their knees, relic sellers crowd every landing, and the monks swear the bells were cast to drown out something Heaven says at night. |
-| `cities/moonwell_ghost_market.webp` | Moonwell Ghost Market | Night Market inside the Moon's Reflection · Memories, Star Cores & Grave Goods | A market that exists only while the full moon lies reflected in an old stone well. Climb down into the reflection and the stalls are there: lantern-lit, crowded, and mostly dead. Spirits sell the memories they could not take with them, fallen immortals pawn their relics for a night's warmth, and the grave merchants accept payment in years. |
+_All done._
 
 ## Part F: meditation spots (square vignettes)
 Where the Sovereign sits to cultivate. Square, see “Shapes”.
@@ -89,12 +84,7 @@ Earth ochre, Ice pale blue, Thunder violet-gold). Its path sets the mood: Immort
 Demon dark and hungry, Fated Villain beautiful with something hidden, Balanced calm. One clear motif, centred,
 on plain rice paper fading out at the edges.
 
-| File | Art | Element · path | What it is |
-|---|---|---|---|
-| `techniques/willow_current_art.webp` | Willow-Current Lantern Art | Wood · Balanced | The ferrymen's breathing art, taught at Willow Lantern Ferry: bend like the willow, carry like the river, never stand against the current. Wood arts mend you each round. |
-| `techniques/inkstone_burned_page_canon.webp` | Burned-Page Canon | Earth · Fated Villain | The banned art of Inkstone Academy, failed out of every genius who wrote it down: grind your Qi as fine as inkstone and write your own fate with it. Earth arts soften the blows you take. |
-| `techniques/hour_bell_bronze_sutra.webp` | Hour-Bell Bronze Sutra | Metal · Immortal (orthodox) | The monks' art of the Thousand-Bell Monastery: strike the body like a bell and let each breath ring true through every meridian. Metal arts add crits. |
-| `techniques/moonwell_sunken_moon_sutra.webp` | Sunken-Moon Grave Sutra | Earth · Heavenly Demon | Pawned in the Moonwell Ghost Market by a fallen immortal: sink your Qi like the moon into a well and drink the years the dead left behind. Earth arts soften the blows you take. |
+_All done._
 
 ## Part I: the twelve chapters of the main story (16:9 paintings)
 The main story has twelve chapters. Each gets one painting: shown behind the chapter's title card when the

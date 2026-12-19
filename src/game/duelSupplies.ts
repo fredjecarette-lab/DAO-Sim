@@ -126,8 +126,8 @@ export function duelDish(state: GameState, maxHp: number): DuelSupply | null {
   if (!dishes.length) return null;
   const best = dishes.reduce((a, b) => (b.rank > a.rank ? b : a));
   const chosen = dishes.find((d) => d.key === state.lifeSkills?.provisionDishId);
-  if (chosen && (chosen.rank >= maxHp * 0.1 || chosen.rank >= best.rank)) return chosen;
-  return best;
+  // The food you chose is eaten first while you hold it; only when it runs out does the best dish take over.
+  return chosen ?? best;
 }
 
 const bestOf = (list: DuelSupply[], role: DuelRole, pred: (s: DuelSupply) => boolean = () => true) =>

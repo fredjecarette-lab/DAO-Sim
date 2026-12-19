@@ -421,13 +421,14 @@ test("duel supplies: food first, a pill when still low, a ward before a Heavy St
     autoDuelPicks(kit, { hp: hp * maxHp, maxHp, foeHp: foe * 5000, foeMaxHp: 5000, shielded: false, heavyNext: false, campaign: false, now: 0, ...extra }).map((s) => s.key);
   // A fair fight going well uses nothing.
   assert.deepEqual(at(0.85, 0.6), []);
-  // Hurt: food first; the chosen minnow is too slight for this health, so the better dish in the bag.
+  // Hurt: food first, the food you chose while you hold it; once it runs out, the best dish in the bag.
   const hurt = at(0.4, 0.5);
-  assert.equal(hurt[0], "roast_game", JSON.stringify(hurt));
-  assert.equal(duelDish(kit, 200)?.key, "grilled_minnow", "your chosen food goes first when it is worth eating");
+  assert.equal(hurt[0], "grilled_minnow", JSON.stringify(hurt));
+  const noMinnow = { ...kit, lifeSkills: { ...kit.lifeSkills, dishes: { ...kit.lifeSkills.dishes, grilled_minnow: 0 } } } as typeof base;
+  assert.equal(duelDish(noMinnow, maxHp)?.key, "roast_game", "the best dish once the chosen one is gone");
   // Still low after eating: a Qi Pill too; with nothing to eat or swallow, the best ward.
   const low = at(0.05, 0.5);
-  assert.deepEqual(low, ["roast_game", "qiPill"]);
+  assert.deepEqual(low, ["grilled_minnow", "qiPill"]);
   const bare = { ...kit, pills: { ...kit.pills, qiPill: 0, furyPill: 0 }, lifeSkills: { ...kit.lifeSkills, dishes: {} } } as typeof base;
   assert.equal(autoDuelPicks(bare, { hp: 600, maxHp, foeHp: 2500, foeMaxHp: 5000, shielded: false, heavyNext: false, campaign: false, now: 0 })[0]?.key, "mountainWard");
   // A Heavy Strike coming: the best ward, not before it is needed.

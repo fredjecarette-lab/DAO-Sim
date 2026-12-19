@@ -1,10 +1,12 @@
 import { subTabOpen } from "../game/storyUnlocks";
 import { scrollPageTop, settle } from "../utils/pageScroll";
-import React, { useLayoutEffect, useRef, useState } from "react";
+import React, { useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   REALMS,
   TECHNIQUES,
   TECHNIQUE_MAX_MASTERY,
+  calculateEconomyRates,
+  getAlignment,
   getTechniqueMasteryLevel,
   getTechniqueMasteryQiBonus,
   getTechniqueMasteryThreshold,
@@ -32,7 +34,9 @@ import { BagTab } from "./character/BagTab";
 import { PetsTab } from "./character/PetsTab";
 import { ACUPOINT_COUNT } from "../data/cultivation/meridians";
 import { CULTIVATION_TUNING } from "../data/cultivation/tuning";
-import { MASTERY_TIERS, masteryTier } from "../data/cultivation/techniques";
+import { MASTERY_TIERS, masteryTier, pathResonance } from "../data/cultivation/techniques";
+import { elementOf, rootPower } from "../data/cultivation/roots";
+import { formatQi, formatRate } from "./cultivation/format";
 
 /** Element seal glyph + colour for technique cards. */
 const ELEMENT_STYLE: Record<NonNullable<TechniqueDef["element"]>, { glyph: string; tone: "ink" | "jade" | "vermilion" | "gold" }> = {
@@ -179,6 +183,58 @@ const SkillsTab: React.FC<CharacterViewProps> = ({ game, onUpgradeSkill, onRefin
 
 type ArtFilter = "open" | "learn" | "sealed";
 
+/** The art you cultivate now: what it gives you, plainly, and the better art if one is open. */
+const ActiveArtCard: React.FC<{
+  game: GameState;
+  tech: TechniqueDef;
+  align: ReturnType<typeof getAlignment>["type"];
+  best: { name: string; gain: string; onCultivate: () => void } | null;
+}> = ({ game, tech, align, best }) => {
+  const rates = calculateEconomyRates(game);
+  const el = ELEMENT_STYLE[tech.element ?? "Earth"];
+  const level = getTechniqueMasteryLevel(game.techniqueMastery[tech.id] ?? 0);
+  const mastery = Math.round(getTechniqueMasteryQiBonus(level) * 100);
+  const techEl = elementOf(tech.element);
+  const rootRaw = techEl ? Math.round(8 * rootPower(game.cultivation.roots, (e) => e === techEl)) : 0;
+  // Major Mastery: the art counts as a Common root of its element (data/cultivation/bonuses.ts).
+  const root = level >= 7 ? Math.max(16, rootRaw) : rootRaw;
+  const path = Math.round(pathResonance(tech.path, align) * 100);
+  const signed = (n: number) => (n > 0 ? `+${n}%` : n < 0 ? `−${-n}%` : "—");
+  return (
+    <div className="mb-3 rounded-xl border border-[color:var(--hairline)] bg-paper-4/60 p-3">
+      <div className="flex items-center gap-3">
+        <ArtSeal category="techniques" id={tech.id} glyph={el.glyph} tone={el.tone} size={44} />
+        <div className="min-w-0 flex-1">
+          <div className="line-clamp-2 font-heading text-[15px] font-bold leading-snug text-ink">{tech.name}</div>
+          <div className="text-[11.5px] text-ink-3">
+            <span className="font-bold uppercase tracking-wider text-vermilion">Active</span> · {tech.element ?? "Earth"} · {masteryTier(level).name}
+          </div>
+        </div>
+      </div>
+      <div className="mt-3 grid grid-cols-3 gap-2">
+        <StatTile label="Qi/s" value={formatRate(rates.qiPerSec)} tone="jade" />
+        <StatTile label="Meditate" value={`+${formatQi(rates.tapQi)}`} />
+        <StatTile label="Art" value={`×${Number(tech.qiPerSecMult.toFixed(2))}`} tone="gold" />
+        <StatTile label="Mastery" value={signed(mastery)} />
+        <StatTile label="Root" value={signed(root)} tone={root > 0 ? "jade" : undefined} />
+        <StatTile label="Path" value={signed(path)} tone={path > 0 ? "jade" : path < 0 ? "vermilion" : undefined} />
+      </div>
+      {best ? (
+        <div className="mt-3 flex items-center gap-2">
+          <p className="min-w-0 flex-1 text-[12px] leading-snug text-ink-2">
+            <b className="text-ink">{best.name}</b> · <span className="font-semibold text-jade">{best.gain} Qi/s</span>
+          </p>
+          <Button variant="jade" size="sm" className="shrink-0" onClick={best.onCultivate}>
+            Cultivate
+          </Button>
+        </div>
+      ) : (
+        <p className="mt-2.5 text-[11.5px] text-ink-3">Your best open art · mastery stays with each art</p>
+      )}
+    </div>
+  );
+};
+
 const ArtsTab: React.FC<CharacterViewProps> = ({ game, onSelectTechnique, onJump }) => {
   const towerLevel = game.buildings.scripture_tower ?? 0;
   const [artFilter, setArtFilter] = useState<ArtFilter>("open");
@@ -196,11 +252,26 @@ const ArtsTab: React.FC<CharacterViewProps> = ({ game, onSelectTechnique, onJump
     { id: "learn" as const, label: "To learn", count: count("learn") },
     { id: "sealed" as const, label: "Sealed", count: count("sealed") },
   ].filter((t) => t.id === "open" || t.count > 0);
-  // The art you cultivate now first.
   const sleek = useSleek();
-  const shownArts = arts
-    .filter((a) => a.kind === artFilter)
-    .sort((x, y) => Number(y.tech.id === game.activeTechniqueId) - Number(x.tech.id === game.activeTechniqueId));
+  const active = TECHNIQUES.find((t) => t.id === game.activeTechniqueId) ?? null;
+  // Your Qi/s with each open art in hand (its own mastery, roots and path), against the one you cultivate now. Only the
+  // ratio is shown, so it is worked out again only when something that moves it changes (not every Qi tick).
+  const openIds = arts.filter((a) => a.unlocked).map((a) => a.tech.id);
+  const align = getAlignment(game.righteous, game.demon).type;
+  const levelsKey = openIds.map((id) => getTechniqueMasteryLevel(game.techniqueMastery[id] ?? 0)).join(",");
+  const rootsKey = JSON.stringify(game.cultivation.roots);
+  const gain = useMemo(() => {
+    const base = calculateEconomyRates(game).qiPerSec || 1;
+    const out: Record<string, number> = {};
+    for (const id of openIds) out[id] = id === game.activeTechniqueId ? 0 : calculateEconomyRates({ ...game, activeTechniqueId: id }).qiPerSec / base - 1;
+    return out;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [game.activeTechniqueId, openIds.join(","), levelsKey, rootsKey, align, game.realmIndex]);
+  const bestId = openIds.reduce<string | null>((b, id) => (b === null || (gain[id] ?? 0) > (gain[b] ?? 0) ? id : b), null);
+  const best = bestId && bestId !== game.activeTechniqueId && (gain[bestId] ?? 0) >= 0.03 ? TECHNIQUES.find((t) => t.id === bestId) ?? null : null;
+  const pct = (g: number) => `${g >= 0 ? "+" : "−"}${Math.abs(Math.round(g * 100))}%`;
+  // The art you cultivate now has its own card above the list.
+  const shownArts = arts.filter((a) => a.kind === artFilter && a.tech.id !== game.activeTechniqueId);
   return (
     <div className="space-y-4">
       {/* The meridian chart lives in Cultivate › Meridians: here only what it gives, and the way there. */}
@@ -229,7 +300,16 @@ const ArtsTab: React.FC<CharacterViewProps> = ({ game, onSelectTechnique, onJump
             {MASTERY_TIERS.slice(1).map((t) => `Lv.${t.level} ${t.name} (${t.text})`).join(" · ")}.
           </p>
         </About>
+        {active && (
+          <ActiveArtCard
+            game={game}
+            tech={active}
+            align={align}
+            best={best ? { name: best.name, gain: pct(gain[best.id] ?? 0), onCultivate: () => onSelectTechnique(best.id) } : null}
+          />
+        )}
         <FilterChips label="Arts" value={artFilter} onChange={setArtFilter} options={artTabs} className="mb-3" />
+        {shownArts.length === 0 && <p className="text-[12px] text-ink-3">No other open arts yet</p>}
         <ul className="divide-y divide-[color:var(--hairline)]">
           {/* The art you cultivate now first and in full; the rest are slim rows that unfold (owner, Dec 2026: a
               page of 28 arts each with its full text was a long scroll). */}
@@ -275,8 +355,11 @@ const ArtsTab: React.FC<CharacterViewProps> = ({ game, onSelectTechnique, onJump
                       <span className="mt-1 flex items-center gap-1 overflow-hidden">
                         {unlocked ? (
                           <>
+                            {tech.id === best?.id && <Tag tone="gold">Best</Tag>}
+                            <Tag tone={(gain[tech.id] ?? 0) > 0.005 ? "jade" : (gain[tech.id] ?? 0) < -0.005 ? "vermilion" : "ink"}>
+                              {Math.abs(gain[tech.id] ?? 0) <= 0.005 ? "Same Qi/s" : `${pct(gain[tech.id] ?? 0)} Qi/s`}
+                            </Tag>
                             <Tag tone={matches ? "jade" : "ink"}>{tech.element ?? "Earth"}</Tag>
-                            <Tag tone="gold">×{Number(qiMult.toFixed(2))} Qi</Tag>
                             <Tag>{isMax ? "Perfected" : `Mastery ${level}/${TECHNIQUE_MAX_MASTERY}`}</Tag>
                           </>
                         ) : (
@@ -294,6 +377,7 @@ const ArtsTab: React.FC<CharacterViewProps> = ({ game, onSelectTechnique, onJump
                         <div className="flex flex-wrap gap-1">
                           {matches && unlocked && <Tag tone="jade">Your root</Tag>}
                           <Tag>{pathLabel}</Tag>
+                          <Tag>×{Number(qiMult.toFixed(2))} Qi</Tag>
                           <Tag>×{tech.tapMult} meditate</Tag>
                           {tech.powerBonus > 0 && <Tag>+{tech.powerBonus} Power</Tag>}
                           {tech.breakBonus > 0 && <Tag>+{tech.breakBonus}% break</Tag>}
@@ -339,7 +423,7 @@ const ArtsTab: React.FC<CharacterViewProps> = ({ game, onSelectTechnique, onJump
                     <span className="block truncate font-heading text-[14.5px] font-bold leading-snug text-ink">{tech.name}</span>
                     <span className={cx("block truncate text-[11.5px]", matches && unlocked ? "text-jade" : "text-ink-3")}>
                       {unlocked
-                        ? `${tech.element ?? "Earth"} · ×${Number(qiMult.toFixed(2))} Qi · Mastery ${level}/${TECHNIQUE_MAX_MASTERY}${matches ? " · your root" : ""}`
+                        ? `${tech.id === best?.id ? "Best · " : ""}${Math.abs(gain[tech.id] ?? 0) <= 0.005 ? "Same Qi/s" : `${pct(gain[tech.id] ?? 0)} Qi/s`} · ${tech.element ?? "Earth"} · Mastery ${level}/${TECHNIQUE_MAX_MASTERY}${matches ? " · your root" : ""}`
                         : lockText}
                     </span>
                   </span>

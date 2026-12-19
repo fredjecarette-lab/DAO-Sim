@@ -23,6 +23,8 @@ import { RELIC_BY_REALM } from "../../data/martial/campaignRelics";
 import { FAVOUR_SHRUGGED } from "../../data/invaderLines";
 import { invaderLine } from "../../game/invaderVoice";
 import { formatNum } from "../../utils/formatNum";
+import { FoodPicker } from "./FoodSheet";
+import type { GameState } from "../../types/game";
 /** A realm's invader in their own painting (`invaders/<realm id>`), else an echo of them that haunts the Relic Ruins,
  *  else an ink silhouette of one of their kind. */
 const INVADER_ECHO: Record<string, string> = { azure_mist_valley: "relic_ruins_exiled_genius_echo", ashen_blade_wastes: "relic_ruins_war_god_echo" };
@@ -71,6 +73,9 @@ interface CombatPanelProps {
   /** Wins so far in this run. */
   runWins?: number;
   onHuntGroveAgain?: (groveId: string) => void;
+  /** For the food tile: the dish eaten first in this duel (martialActions.setProvision). */
+  game?: GameState;
+  onPickFood?: (id: string | null) => void;
 }
 
 const VERDICTS = [
@@ -90,6 +95,8 @@ const GROVE_ZONE: Record<string, string> = {
 
 export const CombatPanel: React.FC<CombatPanelProps> = ({
   dialogZ,
+  game,
+  onPickFood,
   combatStyle,
   combat,
   target,
@@ -229,6 +236,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
             {repeat ? (runWins > 0 ? `Stop · ${runWins} won` : "Stop hunting") : "Keep hunting"}
           </Button>
         )}
+        {game && onPickFood && <FoodPicker game={game} onPick={onPickFood} overScene={dialogZ != null} />}
         <Button variant="quiet" size="sm" onClick={() => ongoing && onCombatAction("retreat")} className="ml-auto text-ink-2">
           Withdraw
         </Button>

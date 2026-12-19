@@ -428,6 +428,131 @@ const BASE_CITIES: CityDef[] = [
       },
     ],
   },
+  // Four more cities for the map's empty roads (owner, Dec 2026: the realms left the map's halls, so new cities fill it).
+  {
+    id: "willow_ferry",
+    name: "Willow Lantern Ferry",
+    subtitle: "River Bend below the Azure Mist · Silk, Pearls & Night Barges",
+    travelSec: 30,
+    minGateLevel: 4,
+    accentColor: "#2f8f86",
+    desc: "A river town where the waters of the Azure Mist bend south, stitched together by nine lantern bridges and a raft of silk barges that never quite stay moored. Ferrymen charge by the soul, weavers hang spirit silk to dry on the willows, and after dark the smugglers pole upstream with their lamps hooded.",
+    descLater: [
+      { minChapter: 9, text: "A river town of nine lantern bridges and silk barges where the Azure Mist bends south. Since the Velvet Abyss changed hands, the night barges have stopped carrying sealed jars downriver, and the weavers have begun dyeing a new silk they will only call Cloudpeak grey. The smugglers swear it is for the river trade. Nobody believes them, and everybody buys it." },
+    ],
+    exclusiveRecipeId: "willow_silkrunner_sash",
+    exclusiveRecipeCost: 700,
+    exclusiveTechniqueId: "willow_current_art",
+    exclusiveTechniqueCost: 920,
+    merchantName: "Ferry-Mother Lu",
+    merchantGreeting:
+      "Mind the third plank, Sovereign, it bites. Ghost willow, river pearls, cinnabar ore and golem heartstone the smugglers swear they found floating. Everything comes down the river to my landing sooner or later. Even you, it seems.",
+    merchantStock: [
+      { id: "wf_willow", kind: "resource", itemKey: "ghost_willow", name: "Ghost Willow Boughs", qty: 3, costStones: 330, desc: "Pale boughs cut from the bridge willows. Sashes, wards and talismans." },
+      { id: "wf_pearl", kind: "resource", itemKey: "river_pearl", name: "River Pearls", qty: 3, costStones: 300, desc: "Pearls from the ferry's spirit mussels, always cool to the touch." },
+      { id: "wf_heartstone", kind: "resource", itemKey: "golem_heartstone", name: "Golem Heartstone", qty: 3, costStones: 360, desc: "Cavern cores that came downriver on a night barge. Nobody asks how." },
+      { id: "wf_cinnabar", kind: "resource", itemKey: "cinnabar_ore", name: "Cinnabar Ore", qty: 3, costStones: 390, desc: "Blood-red ore for mid-tier gear and the weavers' dye vats." },
+      { id: "wf_ginseng", kind: "pill", itemKey: "ginsengPill", name: "Thousand-Year Ginseng Pill", qty: 1, costStones: 480, desc: "A ferryman's pill for long nights on cold water." },
+      { id: "wf_mandala", kind: "scroll", itemKey: "meditationScroll", name: "Still-Water Mandala", qty: 1, costStones: 360, desc: "Drawn by the bridge-keepers to calm the river, and the mind." },
+    ],
+    npcs: [
+      {
+        id: "npc_willow_ferryman",
+        name: "Ferryman Shao",
+        title: "Keeper of the Ninth Bridge",
+        greeting:
+          "One copper a crossing, Sovereign, two if you're carrying a grudge. Heroes cross free, or so they tell me. Strange how the bridges keep catching fire behind them.",
+        lore: "Four hundred years ago the ferry guild refused to carry a general's army across the river. He burned every bridge in reach to make them sorry. That night the guild hung nine new bridges from the willows, out of silk and lamplight, and the general went home without his war.",
+        rumor:
+          "River word: Duan Lie's legions ford the shallows below the ninth bridge at dawn, always in step, because the war-god says that is how it was done in his last life. Flood the shallows at dawn and see how much he really remembers.",
+        rumorRealmId: "ashen_blade_wastes",
+        quest: {
+          id: "sq_willow_lanterns",
+          npcName: "Ferryman Shao",
+          title: "Rehang the Lantern Bridges",
+          prompt: "Bring 3 Ghost Willow Boughs and 2 River Pearls so the bridge-keepers can rehang the lanterns the spring flood took.",
+          reqResources: { ghost_willow: 3, river_pearl: 2 },
+          rewardStones: 1100,
+          rewardInsight: 2,
+          rewardRenown: 16,
+          completionLine:
+            "“Look at them. All nine bridges lit at once. The last time that happened, a general went home without his war.” *He bows from the stern.* “You cross free, Sovereign. Always.”",
+        },
+      },
+      {
+        id: "npc_willow_smuggler",
+        name: "Ninth Sister Ru",
+        title: "Night-Barge Smuggler",
+        greeting: "I never saw you, Sovereign, and you never saw this barge. Now that we agree on that, what are you buying?",
+        lore: "Half the spirit silk in the Nine Provinces is woven on this bend and sold upstream under a Jade Metropolis seal. The weavers don't mind. The Metropolis pays them twice: once for the silk, and once for keeping quiet about it.",
+        rumor:
+          "Abyss word: Ye Xuan's blood altars drink from sealed jars that go downriver at night under Alliance lanterns. My barges won't carry them. Somebody's do. Sink that cargo before the coronation and his altars go thirsty.",
+        rumorRealmId: "velvet_abyss_citadel",
+      },
+    ],
+  },
+  {
+    id: "inkstone_academy",
+    name: "Inkstone Academy",
+    subtitle: "City of Examination Halls · Ink, Ivory & Banned Books",
+    travelSec: 32,
+    minGateLevel: 5,
+    accentColor: "#3c4566",
+    desc: "A grey city of libraries and examination halls built on a quarry of black inkstone, where ten thousand scribes grind talisman ink before dawn and the air tastes of soot. Every spring the examiners pass the obedient, fail the brilliant on purpose, and burn what the brilliant wrote. The booksellers of Ash Lane buy the ashes, and somehow sell whole books.",
+    descLater: [
+      { minChapter: 10, text: "A grey city of libraries and examination halls on a quarry of black inkstone. Since the Upper Tribunal fell, the presses have stopped printing prophecies, and the examiners have passed a candidate whose essay argued that Heaven can be wrong. They failed him first, out of habit. Then they read it again." },
+    ],
+    exclusiveRecipeId: "inkstone_vermilion_seal_ring",
+    exclusiveRecipeCost: 800,
+    exclusiveTechniqueId: "inkstone_burned_page_canon",
+    exclusiveTechniqueCost: 1060,
+    merchantName: "Ink-Master Tan",
+    merchantGreeting:
+      "Ivory for scroll rods, jade for seals, cinnabar for the vermilion that fails a man in one stroke. I sell to examiners and candidates alike, Sovereign. Ink doesn't care whom it condemns.",
+    merchantStock: [
+      { id: "ia_jade", kind: "resource", itemKey: "heaven_jade", name: "Nine-Heavens Jade", qty: 2, costStones: 560, desc: "Seal-grade jade, the kind the examiners press their verdicts with." },
+      { id: "ia_ivory", kind: "resource", itemKey: "frostfang_ivory", name: "Frostfang Ivory", qty: 3, costStones: 420, desc: "Northern ivory for scroll rods, seals and cold-forged gear." },
+      { id: "ia_opal", kind: "resource", itemKey: "frost_opal", name: "Frost Opals", qty: 2, costStones: 480, desc: "Set into the inkstones of the senior examiners, to keep the ink from drying." },
+      { id: "ia_cinnabar", kind: "resource", itemKey: "cinnabar_ore", name: "Vermilion Cinnabar", qty: 3, costStones: 400, desc: "Ground for the red ink of failing marks, and for gear." },
+      { id: "ia_clarity", kind: "pill", itemKey: "clarityPill", name: "Cloudcap Clarity Pill", qty: 1, costStones: 520, desc: "Swallowed before the spring examination. The examiners take two." },
+      { id: "ia_epiphany", kind: "scroll", itemKey: "insightScroll", name: "Epiphany Scroll", qty: 1, costStones: 640, desc: "Copied from an essay that failed. The best ones always do." },
+    ],
+    npcs: [
+      {
+        id: "npc_inkstone_examiner",
+        name: "Examiner Gongsun Ke",
+        title: "Proctor of the Third Hall",
+        greeting:
+          "I failed eleven geniuses this year, Sovereign. Each of them wrote something true. The Hall pays me by the failure, and it pays very well.",
+        lore: "The academy was founded to find talent for the Nine Provinces. Somewhere along the way it began finding talent for the Script instead: the examiners pass whoever the star-readers name and fail whoever might ask why. The best essays go into the furnace, and the furnace heats the Hall.",
+        rumor:
+          "Citadel word: the Saint-Son Jiang Wuya passed every examination in this hall without sitting one; his grandfather's seal sat them for him. Ask him a question no seal can answer, and watch the Tribunal's hero look for a proctor.",
+        rumorRealmId: "immortal_citadel",
+        quest: {
+          id: "sq_inkstone_shelf",
+          npcName: "Examiner Gongsun Ke",
+          title: "Save the Third Shelf",
+          prompt: "Bring 3 Frostfang Ivory and 2 Nine-Heavens Jade so the archivists can seal the banned scrolls in ivory cases before the spring burning.",
+          reqResources: { frostfang_ivory: 3, heaven_jade: 2 },
+          rewardStones: 1400,
+          rewardInsight: 3,
+          rewardInfluence: 18,
+          completionLine:
+            "“Sealed, every one, and logged as ‘ivory, decorative’.” *He smiles for the first time.* “Thirty years I have graded essays. That is the first lie I have written that I am proud of.”",
+        },
+      },
+      {
+        id: "npc_inkstone_bookseller",
+        name: "Old Madam Yan",
+        title: "Seller of Burned Books",
+        greeting: "Everything on this shelf was burned once, Sovereign. Ash remembers more than paper does, if you know how to ask it.",
+        lore: "Under the academy lies a book the examiners have burned every spring for ten thousand years. It always comes back. It is the history of a sect on a ridge in the south, and its last page is always blank.",
+        rumor:
+          "Starfall word: the Grand Astrologer's mandate charts are printed from blocks carved in this city, and the carvers hide one flaw in every block so they know their own work. Find the flaw, and his charts read a sky that isn't there.",
+        rumorRealmId: "starfall_celestial_court",
+      },
+    ],
+  },
   // Two cities for the second half of the journey (review: the map stopped growing after the fourth).
   {
     id: "ashfall_waystation",
@@ -543,6 +668,133 @@ const BASE_CITIES: CityDef[] = [
       },
     ],
   },
+  {
+    id: "thousand_bell_monastery",
+    name: "Thousand-Bell Monastery",
+    subtitle: "Cliff-Stair Monastery Town · Bell Bronze, Storm Iron & Pilgrims' Relics",
+    travelSec: 46,
+    minGateLevel: 9,
+    accentColor: "#8c6d3f",
+    desc: "A monastery town clinging to a cliff stair of nine thousand steps, hung with ten thousand bronze bells that ring the hours for every province below. Pilgrims climb it on their knees, relic sellers crowd every landing, and the monks swear the bells were cast to drown out something Heaven says at night.",
+    descLater: [
+      { minChapter: 12, text: "A monastery town on a cliff stair of nine thousand steps, hung with ten thousand bronze bells. Since the Echoes came, the monks ring the hours a beat late, and the pale warriors who climb the stair stop to listen and cannot remember why they came. The abbot says this was always the bells' true purpose. The relic sellers have raised their prices accordingly." },
+    ],
+    exclusiveRecipeId: "bell_stair_ward",
+    exclusiveRecipeCost: 3200,
+    exclusiveTechniqueId: "hour_bell_bronze_sutra",
+    exclusiveTechniqueCost: 4400,
+    merchantName: "Brother Almoner Kong",
+    merchantGreeting:
+      "Every relic on this landing is genuine, Sovereign. The finger bones alone would make three saints. Storm iron, roc talon, bell bronze from the old sealing towers. The monastery takes a tithe, and the bells take the rest.",
+    merchantStock: [
+      { id: "tb_iron", kind: "resource", itemKey: "storm_iron", name: "Storm Iron", qty: 4, costStones: 2400, desc: "Bell-founders' iron from the crags above the stair. It answers the hammer." },
+      { id: "tb_garnet", kind: "resource", itemKey: "thunder_garnet", name: "Thunder Garnets", qty: 3, costStones: 2600, desc: "Set in the bell clappers, so the lightning strikes the bells and spares the monks." },
+      { id: "tb_talon", kind: "resource", itemKey: "storm_talon", name: "Storm Talons", qty: 3, costStones: 2800, desc: "Roc talons left on the stair as offerings, resold with the monastery's blessing." },
+      { id: "tb_bronze", kind: "resource", itemKey: "seal_bronze", name: "Heaven-Sealing Bronze", qty: 1, costStones: 3600, desc: "A shard of an old sealing bell. Still humming. The rarest relic on the stair." },
+      { id: "tb_thunder", kind: "pill", itemKey: "thunderWarPill", name: "Thunder-Marrow War Pill", qty: 1, costStones: 3800, desc: "The warrior monks' pill, for nights when the bells are not enough." },
+      { id: "tb_bellward", kind: "scroll", itemKey: "ironBellWard", name: "Iron-Bell Body Ward", qty: 1, costStones: 2200, desc: "Inked in the bell-tower at the hour of the ox. The skin rings like bronze." },
+    ],
+    npcs: [
+      {
+        id: "npc_bell_abbot",
+        name: "Abbot Wuyin",
+        title: "Keeper of the Ten Thousand Bells",
+        greeting:
+          "Every soul who climbs this stair sets one bell ringing, young master. Yours are silent, all of them. I have read of such a thing once, in a book this monastery is not supposed to keep.",
+        lore: "The bells were cast after the sky was torn, to keep time when the sun could no longer be trusted. Each one rings an hour of a day that has not come yet. The monks have rung them for thirty thousand years, waiting for the hour the last bell names.",
+        rumor:
+          "Eclipse word: the pale warriors at Matriarch Chi Yue's palace march in perfect step, to a beat no living ear can hear. Ring a bell out of time and the Echo Legion forgets whose face it is wearing.",
+        rumorRealmId: "crimson_eclipse_abyss",
+        quest: {
+          id: "sq_bell_recast",
+          npcName: "Abbot Wuyin",
+          title: "Recast the Cracked Hour Bell",
+          prompt: "Bring 4 Storm Iron and 2 Thunder Garnets so the bell-founders can recast the hour bell the roc storm split.",
+          reqResources: { storm_iron: 4, thunder_garnet: 2 },
+          rewardStones: 6200,
+          rewardInsight: 3,
+          rewardRenown: 34,
+          completionLine:
+            "“It rings true.” *The abbot listens long after the note is gone.* “Strange. For you it rang twice: once for the man on the stair, and once for someone much older. I will not write down which.”",
+        },
+      },
+      {
+        id: "npc_bell_pilgrim",
+        name: "Grandmother Ma",
+        title: "Knee-Walker of the Stair",
+        greeting: "Four thousand steps on my knees, Sovereign, and five thousand to go. My grandson says it's foolish. My grandson has never seen what's at the top.",
+        lore: "Pilgrims hang a small bell at the step where they turn back. There are far more bells on the lower stair than the upper, and the monks say each of them is still climbing in its sleep.",
+        rumor:
+          "Starfall word: the Grand Astrologer sets his mandate charts by our hour bells, the only clocks he trusts above the clouds. Ring the noon bell at midnight and his charts will spend a whole night reading the wrong sky.",
+        rumorRealmId: "starfall_celestial_court",
+      },
+    ],
+  },
+  {
+    id: "moonwell_ghost_market",
+    name: "Moonwell Ghost Market",
+    subtitle: "Night Market inside the Moon's Reflection · Memories, Star Cores & Grave Goods",
+    travelSec: 50,
+    minGateLevel: 10,
+    accentColor: "#6b6fb0",
+    desc: "A market that exists only while the full moon lies reflected in an old stone well. Climb down into the reflection and the stalls are there: lantern-lit, crowded, and mostly dead. Spirits sell the memories they could not take with them, fallen immortals pawn their relics for a night's warmth, and the grave merchants accept payment in years.",
+    descLater: [
+      { flag: "ending_pen_broken", text: "A market that exists only while the full moon lies in an old stone well. The dead have begun to leave. Every full moon a few more stalls stand empty, their keepers gone on to wherever the Script used to keep them from. The grave merchants complain that trade is dying. The ghosts point out that this is rather the idea." },
+      { flag: "ending_script_devoured", text: "A market that exists only while the full moon lies in an old stone well. The ghosts bow toward the south when the moon is full, and the grave merchants keep one stall open that sells nothing at all, reserved, they say, for the new Dao, should it ever care to shop." },
+      { flag: "ending_pen_kept", text: "A market that exists only while the full moon lies in an old stone well. Every stall now keeps a blank page beside the till. The dead have heard that a young master from the south holds the pen, and nobody wants to be caught without paper if he comes to write them a better ending." },
+    ],
+    exclusiveRecipeId: "moonwell_memory_lantern",
+    exclusiveRecipeCost: 4200,
+    exclusiveTechniqueId: "moonwell_sunken_moon_sutra",
+    exclusiveTechniqueCost: 5600,
+    merchantName: "Grave-Broker Sang",
+    merchantGreeting:
+      "Living customers are rare down here, Sovereign, and rarer still the ones the moon lets back out. Star cores, astral gold, moonflowers picked on the other side. Pay in stones tonight. I'll only ask for years if you insist.",
+    merchantStock: [
+      { id: "mg_core", kind: "resource", itemKey: "fallen_star_core", name: "Fallen-Star Cores", qty: 3, costStones: 3600, desc: "Pawned by a fallen immortal who said the stars owed him." },
+      { id: "mg_gold", kind: "resource", itemKey: "astral_gold", name: "Starfall Astral Gold", qty: 3, costStones: 3900, desc: "Grave goods from the Starfall Court's lost dead. Faintly warm." },
+      { id: "mg_moonflower", kind: "resource", itemKey: "moonflower", name: "Moonflowers", qty: 3, costStones: 3400, desc: "Picked on the far side of the reflection, where they never close." },
+      { id: "mg_nightpearl", kind: "resource", itemKey: "night_pearl", name: "Abyssal Night-Pearl", qty: 1, costStones: 4400, desc: "A pearl a ghost carried down with it. It still lights the way." },
+      { id: "mg_pantao", kind: "pill", itemKey: "pantaoPill", name: "Peach of Immortality Pill", qty: 1, costStones: 5600, desc: "From an immortal's banquet, saved for a day that never came." },
+      { id: "mg_reaver", kind: "scroll", itemKey: "soulReaverSeal", name: "Nether Soul-Reaver Seal", qty: 1, costStones: 3200, desc: "Sold by the dead, who know exactly what it does." },
+    ],
+    npcs: [
+      {
+        id: "npc_moonwell_immortal",
+        name: "Bai Que",
+        title: "Fallen Immortal, Pawner of Halos",
+        greeting:
+          "I was an immortal once, Sovereign. Then I read a page I was not meant to, and Heaven took my name back. Now I sell my memories one at a time. The happy ones fetch less than you would think.",
+        lore: "Every Son of Destiny the Script ever used up comes here sooner or later, a ghost with a borrowed face and no story left. They wander the stalls asking who they were. The grave merchants tell them, for a price, and never the same answer twice.",
+        rumor:
+          "Eclipse word: the Echo Legion's faces were bought here by the thousand, from ghosts who no longer needed them. Call an Echo by the name its face was born with, and it remembers it was never alive.",
+        rumorRealmId: "crimson_eclipse_abyss",
+        quest: {
+          id: "sq_moonwell_memory",
+          npcName: "Bai Que",
+          title: "Redeem a Pawned Memory",
+          prompt: "Bring 3 Fallen-Star Cores and 2 Moonflowers so Bai Que can buy back the first memory he ever pawned.",
+          reqResources: { fallen_star_core: 3, moonflower: 2 },
+          rewardStones: 8400,
+          rewardInsight: 3,
+          rewardRenown: 40,
+          rewardResources: { night_pearl: 1 },
+          completionLine:
+            "“Ah. A garden, a woman laughing, a cup I broke.” *He weeps without tears; the dead cannot spare them.* “I sold it for one warm night. Take this pearl, Sovereign. It has lit my way for a thousand years, and I would like to see where it goes next.”",
+        },
+      },
+      {
+        id: "npc_moonwell_warden",
+        name: "Su Mian",
+        title: "Warden of the Well Rope",
+        greeting: "Keep hold of the rope, Sovereign. If the moon moves while you're below, you stay below. I've pulled up three emperors that way, and left two.",
+        lore: "A village dug the well to keep its dead close. One night the moon fell in and never quite climbed out, and ever since, at every full moon, the village's ancestors open their stalls and wait for someone to remember them.",
+        rumor:
+          "Citadel word: Cardinal Yin comes down this rope once a century to buy years for the Tribunal's elders, and pays in other people's luck. Burn his ledger and every elder on the Verdict Stair feels the years he owes.",
+        rumorRealmId: "immortal_citadel",
+      },
+    ],
+  },
 ];
 
 // --- Phase 7: life-skill wares (tools and gathering materials) added to each city merchant ---
@@ -584,6 +836,22 @@ export const LIFE_MERCHANT_WARES: Record<string, MerchantStockItem[]> = {
   starfall_citadel: [
     mat("sc_crystal", "spirit_crystal", "Spirit Crystals", 3, 120, "Crystals for tools, gear and tempering."),
     mat("sc_resin", "pine_resin", "Resin-Pine Amber", 4, 90, "Amber for talismans and tempering."),
+  ],
+  willow_ferry: [
+    mat("wf_eel", "mist_eel", "Mist Lake Eels", 4, 140, "Caught under the bridges at dusk, for the ferry's eel broth."),
+    mat("wf_sturgeon", "thunder_sturgeon", "Thunder Sturgeon", 2, 220, "A rapids sturgeon from upriver, for strong dishes."),
+  ],
+  inkstone_academy: [
+    mat("ia_quill", "vulture_quill", "Ash Vulture Quills", 3, 300, "The scribes' favourite pens, and a talisman-maker's."),
+    mat("ia_ink", "spirit_ink", "Academy Spirit Ink", 6, 120, "Ground before dawn by the ink-grinders, sold by the jar."),
+  ],
+  thousand_bell_monastery: [
+    mat("tb_edelweiss", "edelweiss", "Roc-Cliff Edelweiss", 3, 1500, "Picked by the pilgrims who climb past the last landing."),
+    mat("tb_ibex", "ibex_horn", "Cliff Ibex Horn", 2, 1600, "Shed on the stair by the ibex that follow the monks."),
+  ],
+  moonwell_ghost_market: [
+    mat("mg_moonpearl", "moon_pearl", "Moonlight Pearls", 2, 3000, "Fished from the well's reflection. They glow like the moon that made them."),
+    mat("mg_lantern", "ghost_lantern", "Ghost Lantern Flowers", 3, 2400, "The flowers the dead carry home. Pills, incense and talismans."),
   ],
 };
 

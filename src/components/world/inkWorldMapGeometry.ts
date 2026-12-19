@@ -32,6 +32,11 @@ export const PLACE_POS: Record<string, Pt> = {
   cloudsea_market: [790, 575],
   starfall_celestial_court: [290, 545],
   crimson_eclipse_abyss: [530, 270],
+  // The four later cities, in the painting's quiet margins.
+  willow_ferry: [140, 1640],
+  inkstone_academy: [845, 1470],
+  thousand_bell_monastery: [845, 1165],
+  moonwell_ghost_market: [155, 705],
 };
 
 export const PLACE_IDS = Object.keys(PLACE_POS);
@@ -58,6 +63,14 @@ export const ROADS: readonly (readonly [string, string, readonly Pt[]])[] = [
   ["ashfall_waystation", "velvet_abyss_citadel", [[200, 930]]],
   ["immortal_citadel", "cloudsea_market", [[790, 650]]],
   ["cloudsea_market", "starfall_celestial_court", [[700, 520], [470, 520]]],
+  ["azure_mist_valley", "willow_ferry", [[190, 1700]]],
+  ["willow_ferry", "jade_merchant_city", [[150, 1535]]],
+  ["crimson_lotus_gorge", "inkstone_academy", [[830, 1540]]],
+  ["inkstone_academy", "emerald_bamboo_sanctuary", [[830, 1375]]],
+  ["emerald_bamboo_sanctuary", "thousand_bell_monastery", [[830, 1240]]],
+  ["thousand_bell_monastery", "ashen_blade_wastes", [[830, 1080]]],
+  ["velvet_abyss_citadel", "moonwell_ghost_market", [[175, 790]]],
+  ["moonwell_ghost_market", "starfall_celestial_court", [[190, 615]]],
 ];
 
 /* ------------------------------------------------------------------ curves */

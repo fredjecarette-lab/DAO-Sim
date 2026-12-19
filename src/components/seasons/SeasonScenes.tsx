@@ -311,7 +311,7 @@ export const SeasonCard: React.FC<{ game: GameState; open: boolean; onLater: () 
   );
 };
 
-/** The season's painting with its weather drifting over it (snow, blossom, fireflies, leaves), as on the Abode. */
+/** The season's painting with its weather drifting over it (snow, cherry blossom, sun rays, small leaves), as on the Abode. */
 const SeasonPainting: React.FC<{ src: string; season: Season }> = ({ src, season }) => (
   <div className="relative aspect-video w-full overflow-hidden rounded-md">
     <DaoImg src={src} alt="" className="gp-still absolute inset-0 h-full w-full object-cover" />

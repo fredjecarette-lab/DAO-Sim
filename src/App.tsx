@@ -205,8 +205,10 @@ const SHOWDOWN_MIN_ROUNDS = 8;
 /**
  * Applies the time since `prev.lastTickAt` (capped at SKILL_TUNING.offlineCapHours): stones, technique mastery, life skills,
  * cultivation, background auto-battle, finished jobs, travel and gate arrivals. Returns the away
- * report when the player was gone for a minute or more (or a battle moved).
+ * report when the player was gone for an hour or more.
  */
+const AWAY_REPORT_SEC = 3600;
+
 function catchUpTimeAway(
   prev: GameState,
   now: number,
@@ -260,7 +262,9 @@ function catchUpTimeAway(
     }
   }
   const finalState = tallyGains(prev, stepGateVisitors(stepTravel(completeFinishedJobs(next, now), now), now));
-  const built = elapsedSec >= 60 || combatSummary ? buildAwaySummary(prev, finalState, elapsedText, now, combatSummary) : null;
+  // The report only after an hour away (owner: a dimmed screen or a quick switch of apps made it pop up
+  // all the time); shorter gaps still pay out everything, quietly.
+  const built = elapsedSec >= AWAY_REPORT_SEC ? buildAwaySummary(prev, finalState, elapsedText, now, combatSummary) : null;
   const summary = built && overCap ? { ...built, capHours: SKILL_TUNING.offlineCapHours } : built;
   return { next: finalState, summary };
 }

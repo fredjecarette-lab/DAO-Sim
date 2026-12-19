@@ -23,7 +23,7 @@ export interface SeasonWriting {
   outfits: Record<SeasonOutfitSlot, string>;
   /** The Lantern Festival she or he takes you to (one per companion; a different companion each week). */
   festival: FestivalDef;
-  /** Women only: two boudoir sets a season, for the painter (20–35 words each: the lingerie or near-nothing, the setting). */
+  /** Women only: two boudoir sets a season, for the painter (22–40 words each: a lace lingerie set always showing, one seasonal layer worn open, the setting). */
   boudoir?: Record<Season, [string, string]>;
   /** Women only: her night to see the season in (after her first night with you), over her two boudoir paintings. */
   nights?: Record<Season, SeasonNightDef>;

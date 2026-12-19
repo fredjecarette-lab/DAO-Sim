@@ -43,6 +43,7 @@ export function logCount(state: GameState, slot: LogSlot): number {
     const [skill, piece] = slot.ref.split(":") as [IdleSkillId, OutfitPiece];
     return (state.lifeSkills?.outfits?.[skill] ?? []).includes(piece) ? 1 : 0;
   }
+  if (slot.kind === "lantern") return (state.seasons?.festivals ?? []).filter((f) => f.id === slot.ref).length;
   return getCollection(state).got[slot.id] ?? 0;
 }
 

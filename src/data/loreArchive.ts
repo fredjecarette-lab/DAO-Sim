@@ -11,6 +11,7 @@ import { REGION_GATHERING } from "./skills/secondSpots";
 import { groveCreatureArt } from "./groveCreatures";
 import { installNameVariables } from "../game/playerName";
 import { artKey } from "../game/artSeen";
+import { seasonWriting } from "./seasons";
 import { ZONES } from "./martial/zones";
 import type { ResourceKey } from "../types/game";
 import { bestiaryTier, monsterStats, zoneCreatures } from "../game/martialEngine";
@@ -431,6 +432,7 @@ function storyPlates(): { id: string; url: string; title: string; subtitle: stri
       c.beats.map((b) => ({ id: `art_story_${b.id}`, url: artFor("story", b.id) ?? "", title: b.title, subtitle: c.title.replace(/^Chapter [IVXLC]+ · /, "") })),
     ),
     ...ZONES.map((z) => ({ id: `art_moment_${z.id}`, url: artFor("moments", z.id) ?? "", title: z.name, subtitle: "A rare gathering moment" })),
+    ...(["winter", "spring", "summer", "autumn"] as const).map((s) => ({ id: `art_season_${s}`, url: artFor("seasons", s) ?? "", title: `The Abode in ${s}`, subtitle: "The seasons" })),
   ].filter((p) => p.url);
 }
 
@@ -449,7 +451,7 @@ export function galleryUniverse(): string[] {
     ...chroniclePlates().map((p) => p.url),
     ...Object.values(COMPANION_ART_SETS).flat(),
     ...Object.values(COMPANION_LINGERIE).flat(),
-    ...artUrls(["looks", "boudoir", "nights"]),
+    ...artUrls(["looks", "boudoir", "nights", "lantern"]),
     // The Walk's own paintings (kept once tapped, ArtReveal).
     ...artUrls(["walkintimate", "walkstories", "together", "roads", "steles"]),
     // Her portraits found in her realm (kept once tapped in her chambers).
@@ -1379,6 +1381,15 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       { key: "walk", sub: "The Spirit Walk", title: `${comp.name}: on the road`, plates: walkPlates(comp), hint: "Appears as you walk together" },
       { key: "realm", sub: "Her Realm", title: `${comp.name}: her realm`, plates: realmPortraitPlates(comp), hint: "Found in her realm" },
       { key: "realmnight", sub: "Her Realm", title: `${comp.name}: her nights`, plates: realmNightPlates(comp), hint: "Spent in her chambers" },
+      {
+        key: "lantern",
+        sub: "The Seasons",
+        title: `${comp.name}: the Lantern Festival`,
+        plates: artFor("lantern", comp.id)
+          ? [{ url: artFor("lantern", comp.id)!, label: seasonWriting(comp.id)?.festival.title ?? "The Lantern Festival", done: (state.seasons?.festivals ?? []).some((f) => f.id === comp.id) }]
+          : [],
+        hint: "Kept at the Lantern Festival",
+      },
       ...(comp.gender !== "female" ? [] : [
       { key: "wed", sub: "Weddings", title: `${comp.name}: the wedding`, plates: weddingPlates(comp.id), hint: "Appears once you have wed her" },
       { key: "dream", sub: "Dreams Come True", title: `${comp.name}: ${DREAMS[comp.id]?.title ?? "her dream"}`, plates: dreamPlates(comp.id), hint: "Appears as her dream unfolds" },

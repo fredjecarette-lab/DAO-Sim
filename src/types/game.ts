@@ -1579,8 +1579,8 @@ export interface GameState {
   /** The seasons (game/seasons.ts): the last season greeted (its week), Lantern Festivals taken, Season's Eves shared. */
   seasons?: {
     greeted?: number;
-    festivals?: { week: number; id: string; wish: 0 | 1 | 2 }[];
-    nights?: { week: number; id: string; season: import("../data/seasons/types").Season }[];
+    festivals?: { week: number; id: string; wish: 0 | 1 | 2; at?: number }[];
+    nights?: { week: number; id: string; season: import("../data/seasons/types").Season; answer?: number; at?: number }[];
   };
   /**
    * Companions' short notes after a big moment (breakthrough, guardian beaten, home again). Shown as its

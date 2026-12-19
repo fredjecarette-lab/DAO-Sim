@@ -6,6 +6,7 @@
 // Pictures: src/art/gemini/trophies/<monsterId>.webp (docs/gemini-content/TROPHIES_BRIEF.md); until one exists the
 // creature's own painting stands in, in a gold frame.
 
+import { SEASON_WRITING } from "../seasons";
 import type { BuffEffects } from "../../types/skills";
 import type { TrophyDef } from "./types";
 import { TROPHIES_A } from "./trophiesA";
@@ -32,7 +33,7 @@ export const trophyChance = (rank: number) => 1 / (rank >= 10 ? TROPHY_ODDS.guar
 /** A keepsake you already have goes to the Treasure Pavilion: this many of the creature's kills' worth of stones. */
 export const TROPHY_DUPLICATE_KILLS = 60;
 
-export type LogSlotKind = "trophy" | "cub" | "gear" | "pet" | "outfit" | "joint" | "treasure";
+export type LogSlotKind = "trophy" | "cub" | "gear" | "pet" | "outfit" | "joint" | "treasure" | "lantern";
 
 export interface LogSlot {
   /** "trophy:<monsterId>", "cub:<zoneId>", "gear:<recipeId>", "pet:<petId>", "outfit:<skill>_<piece>". */
@@ -56,7 +57,7 @@ export interface LogPage {
   slots: LogSlot[];
 }
 
-export const LOG_SLOT_PREFIX: Record<LogSlotKind, string> = { trophy: "trophy:", cub: "cub:", gear: "gear:", pet: "pet:", outfit: "outfit:", joint: "joint:", treasure: "treasure:" };
+export const LOG_SLOT_PREFIX: Record<LogSlotKind, string> = { trophy: "trophy:", cub: "cub:", gear: "gear:", pet: "pet:", outfit: "outfit:", joint: "joint:", treasure: "treasure:", lantern: "lantern:" };
 
 function buildPages(): LogPage[] {
   const pages: LogPage[] = ZONES.map((zone, zi) => {
@@ -127,6 +128,19 @@ function buildPages(): LogPage[] {
       from: `${TIER_NAME[t.tier]} trail · casket`,
       ref: t.id,
       grand: t.tier === "gold",
+    })),
+  });
+  // The Lantern Festival's keepsakes, one from each companion who took you (game/seasons.ts).
+  pages.push({
+    id: "lanterns",
+    title: "Lanterns",
+    group: "crafts",
+    slots: Object.values(SEASON_WRITING).map((w): LogSlot => ({
+      id: `lantern:${w.id}`,
+      kind: "lantern",
+      name: w.festival.keepsake.name,
+      from: "Lantern Festival · {companion}",
+      ref: w.id,
     })),
   });
   return pages;

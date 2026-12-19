@@ -26,6 +26,8 @@ import { journalOf, type JournalEntry, type JournalLine } from "./bookJournal";
 import { HANGOUTS } from "./livingTogether";
 import { boudoirPortraits, nightPaintings, openLooks } from "../data/companionIllustrations";
 import { artFor } from "../data/artRegistry";
+import { seasonWriting } from "../data/seasons";
+import { SEASON_INFO, seasonWeekTime } from "./seasons";
 import { personalize } from "./playerName";
 
 export type BookBlock =
@@ -150,6 +152,9 @@ export function bookEventKeys(state: GameState, c: Companion): string[] {
     if ((js.hostId === id || js.guestId === id) && (state.sceneLog?.[`joint_${js.id}`]?.count ?? 0) > 0) keys.push(`joint:${js.id}`);
   for (const arc of PAIR_ARCS)
     if (arc.a === id || arc.b === id) for (let n = 0; n < (state.pairArcs?.[arc.id]?.step ?? 0); n++) keys.push(`arc:${arc.id}:${n}`);
+  // The seasons: each Lantern Festival you kept with her, each Season's Eve you shared.
+  for (const f of state.seasons?.festivals ?? []) if (f.id === id) keys.push(`lantern:${f.week}`);
+  for (const n of state.seasons?.nights ?? []) if (n.id === id) keys.push(`eve:${n.week}`);
   return keys;
 }
 
@@ -407,6 +412,63 @@ export function buildCompanionBook(state: GameState, c: Companion): CompanionBoo
           variant: "court",
           with: [other],
         }),
+      });
+    }
+  }
+
+  // The seasons' chapters (game/seasons.ts): the lanterns, then her nights seeing a season in.
+  for (const key of keys) {
+    const [kind, ref] = key.split(":");
+    if (kind !== "lantern" && kind !== "eve") continue;
+    const week = Number(ref);
+    const w = seasonWriting(id);
+    if (!w) continue;
+    if (kind === "lantern") {
+      const rec = state.seasons?.festivals?.find((f) => f.week === week && f.id === id);
+      if (!rec) continue;
+      const f = w.festival;
+      const wish = f.wishes[rec.wish];
+      events.push({
+        key,
+        gate: 0,
+        rank: 1,
+        seq: ++seq,
+        at: rec.at ?? seasonWeekTime(week, 6),
+        build: () =>
+          chapterOf(key, "The Lantern Festival", f.title, [
+            ...f.pages.map((x) => ({ kind: "prose" as const, text: x })),
+            { kind: "prose", text: f.ask },
+            ...(wish ? [{ kind: "you" as const, text: wish.label }, { kind: "prose" as const, text: wish.reply }] : []),
+            { kind: "prose", text: f.close },
+            { kind: "prose", text: `${he ? "He" : "She"} gave you ${f.keepsake.name}. ${f.keepsake.desc}` },
+          ], artFor("lantern", id)),
+      });
+    } else {
+      const rec = state.seasons?.nights?.find((n) => n.week === week && n.id === id);
+      const night = rec ? w.nights?.[rec.season] : undefined;
+      if (!rec || !night) continue;
+      const answer = rec.answer !== undefined ? night.answers[rec.answer] : undefined;
+      const [front, back] = [artFor("boudoir", `${id}_${rec.season}_1`), artFor("boudoir", `${id}_${rec.season}_2`)];
+      const label = `${SEASON_INFO[rec.season].name}’s Eve`;
+      events.push({
+        key,
+        gate: 0,
+        rank: 1,
+        seq: ++seq,
+        at: rec.at ?? seasonWeekTime(week, 1),
+        build: () => null,
+        items: () => [
+          {
+            type: "chapter",
+            chapter: chapterOf(key, label, night.title, [
+              ...night.pages.map((x) => ({ kind: "prose" as const, text: x })),
+              { kind: "prose", text: night.ask },
+              ...(answer ? [{ kind: "you" as const, text: answer.label }, { kind: "prose" as const, text: answer.reply }] : []),
+              { kind: "prose", text: night.close },
+            ], front, false),
+          },
+          ...(back ? [{ type: "plate" as const, plate: { key: `${key}_plate`, url: back, caption: label } }] : []),
+        ],
       });
     }
   }

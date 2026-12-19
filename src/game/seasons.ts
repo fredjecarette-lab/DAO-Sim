@@ -75,6 +75,9 @@ export function seasonNow(now = Date.now()): SeasonNow {
 
 export const currentSeason = (now = Date.now()): Season => seasonNow(now).season;
 
+/** About when a season's week fell (its Monday, plus `day` − 1 days, at noon UTC): for records kept without a time. */
+export const seasonWeekTime = (week: number, day = 1): number => (ANCHOR_DAY + week * 7 + day - 1) * 86_400_000 + 43_200_000;
+
 // ---------------------------------------------------------------------------------------------- the garden
 /** Each herb's season: four a season, one of the three founding herbs in three of them. */
 export const CROP_SEASON: Record<CropKey, Season> = {

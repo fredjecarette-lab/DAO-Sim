@@ -783,6 +783,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "**In-season herbs** (four a season) give **+25%** at every harvest.",
           "**Lantern Festival**, Saturday and Sunday: a different companion takes you each week. Make a wish (stones for the sect, Qi for your Dao, or the bond) and keep the lantern she gives you.",
           "**Season's Eve**, Monday to Wednesday: see the season in with a woman who has shared her first night with you, in her boudoir sets of the season.",
+          "Each lantern night and Season's Eve becomes a chapter of her book; the lanterns fill a **Lanterns** shelf in the Collection Log. The season's sheet shows everyone in the season's dress: tap one to see both outfits whole.",
         ],
       },
       {

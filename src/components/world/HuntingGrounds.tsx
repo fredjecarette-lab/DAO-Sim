@@ -20,7 +20,7 @@ import { MARTIAL_TUNING as T } from "../../data/martial/tuning";
 import { SET_BONUS } from "../../data/martial/gearLines";
 import { calculateEconomyRates } from "../../data/gameData";
 import { RESOURCES } from "../../data/craftingData";
-import { DISHES, getDish } from "../../data/skills/recipes";
+import { getDish } from "../../data/skills/recipes";
 import {
   bestiaryTier,
   combatLevel,
@@ -59,6 +59,7 @@ import { gazetteerReady } from "../../game/gazetteers";
 import { featureOpen } from "../../game/storyUnlocks";
 import { artFor } from "../../data/artRegistry";
 import { CreatureArt, HuntStage } from "./HuntStage";
+import { FoodSheet } from "./FoodSheet";
 import { HuntCompanionBlock, type HuntRef } from "./HuntCompanion";
 import { huntPerks } from "../../data/martial/huntCompanions";
 import { emitItemBurst } from "../RewardFlyOverlay";
@@ -435,24 +436,30 @@ export const HuntingGrounds: React.FC<{
     <div className="space-y-4">
       {/* ------------------------------------------------ your hunting setup: one line that opens it */}
       <Panel padding="sm">
+        <div className="flex items-center gap-2">
         <button
           type="button"
-          className="pressable flex w-full items-center gap-3 text-left"
+          className="pressable flex min-w-0 flex-1 items-center gap-3 text-left"
           onClick={() => setSetup(!setupOpen)}
           aria-expanded={setupOpen}
         >
           <Seal glyph={STYLE_META[m.style].glyph} tone={STYLE_META[m.style].tone} size={30} />
           <span className="min-w-0 flex-1">
             <span className="flex items-baseline gap-2">
-              <span className="font-heading text-[15.5px] leading-snug text-ink">The Martial Path</span>
-              <span className="shrink-0 text-[11.5px] tabular-nums text-ink-3">Combat Lv {combatLevel(game)}</span>
+              <span className="whitespace-nowrap font-heading text-[15.5px] leading-snug text-ink">The Martial Path</span>
+              <span className="min-w-0 truncate text-[11.5px] tabular-nums text-ink-3" title="Combat level">Lv {combatLevel(game)}</span>
             </span>
             <span className="block truncate text-[12px] font-semibold leading-snug text-ink-2">
               {STYLE_SHORT[m.style]} · <span className={cx(totalFood === 0 && "text-vermilion")}>{foodLabel}</span> · {companionLabel}
             </span>
           </span>
+        </button>
+        {/* Food at hand without opening the setup (owner, Dec 2026: pick it where you fight, not in the Bag). */}
+        <FoodButton dish={dish} count={dishCount} empty={totalFood === 0} onClick={() => setFoodOpen(true)} />
+        <button type="button" className="pressable shrink-0" onClick={() => setSetup(!setupOpen)} aria-label={setupOpen ? "Fold the setup" : "Open the setup"}>
           <FoldToggle open={setupOpen} />
         </button>
+        </div>
         <SmoothCollapse open={Boolean(setupOpen)}>
         {setupEl}
         </SmoothCollapse>
@@ -886,42 +893,22 @@ const MonsterSheet: React.FC<{
   );
 };
 
-const FoodSheet: React.FC<{
-  game: GameState;
-  open: boolean;
-  onClose: () => void;
-  onPick: (id: string | null) => void;
-  onOpenCooking?: () => void;
-}> = ({ game, open, onClose, onPick, onOpenCooking }) => {
-  const owned = DISHES.filter((d) => (game.lifeSkills?.dishes[d.id] ?? 0) > 0 && d.heal > 0).sort((a, b) => b.heal - a.heal);
-  const current = game.lifeSkills?.provisionDishId;
-  return (
-    <Sheet open={open} onClose={onClose} title="Hunting food" subtitle="Eaten first · then other dishes, best first">
-      {owned.length === 0 ? (
-        <div className="space-y-2">
-          <p className="text-[12.5px] text-ink-2">No cooked dishes{featureOpen(game, "kitchen") ? " · Spirit Kitchen" : ""}</p>
-          {onOpenCooking && featureOpen(game, "kitchen") && (
-            <Button variant="jade" block onClick={() => { onOpenCooking(); onClose(); }}>
-              Go cook
-            </Button>
-          )}
-        </div>
-      ) : (
-        <ul className="divide-y divide-[color:var(--hairline)]">
-          {owned.map((d) => (
-            <li key={d.id}>
-              <button type="button" className="pressable flex w-full items-center gap-2.5 py-2 text-left" onClick={() => { onPick(d.id); onClose(); }}>
-                <ItemIcon kind="dish" itemKey={d.id} size={36} />
-                <span className="min-w-0 flex-1">
-                  <span className="block text-[13px] font-bold text-ink">{d.name}</span>
-                  <span className="block text-[11.5px] text-ink-3">Heals {formatNum(dishHeal(d))} health · ×{formatNum(game.lifeSkills.dishes[d.id] ?? 0)}</span>
-                </span>
-                {current === d.id && <Seal glyph="選" tone="jade" size={24} />}
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-    </Sheet>
-  );
-};
+/** The food you eat in this fight, at a glance: its picture and how many are left; tap to choose another. */
+const FoodButton: React.FC<{ dish?: ReturnType<typeof getDish>; count: number; empty: boolean; onClick: () => void }> = ({ dish, count, empty, onClick }) => (
+  <button
+    type="button"
+    onClick={onClick}
+    aria-label={dish ? `Food: ${dish.name}, ${count} left. Choose food` : "Choose food"}
+    className={cx(
+      "pressable relative grid h-10 w-10 shrink-0 place-items-center rounded-lg border bg-paper-4",
+      empty ? "border-vermilion/50" : "border-ink/15"
+    )}
+  >
+    {dish ? <ItemIcon kind="dish" itemKey={dish.id} size={30} bare /> : <span className={cx("font-seal text-[18px] leading-none", empty ? "text-vermilion" : "text-ink-3")}>食</span>}
+    {dish && (
+      <span className="absolute -bottom-1 -right-1 min-w-[18px] rounded-full bg-ink px-1 text-center text-[9.5px] font-bold leading-[15px] tabular-nums text-paper-2">
+        {count > 999 ? "999+" : count}
+      </span>
+    )}
+  </button>
+);

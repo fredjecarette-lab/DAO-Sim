@@ -82,6 +82,8 @@ interface CharacterViewProps {
   onEquip: (slot: EquipPos, uid: string | null) => void;
   onSetStyle?: (style: import("../types/martial").CombatStyle) => void;
   onAutoEquip?: () => void;
+  /** Put on a gear set's pieces you own (Hero › Sets). */
+  onWearSet?: (key: string) => void;
   onEquipCompanion: (companionId: string, slot: EquipSlot, uid: string | null) => void;
   /** Bag: smelt, fuse and keep spare gear. */
   gearCare: import("../hooks/useSectActions").GearCareActions;
@@ -140,6 +142,8 @@ export const CharacterView: React.FC<CharacterViewProps> = (props) => {
           onEquip={props.onEquip}
           onSetStyle={props.onSetStyle}
           onAutoEquip={props.onAutoEquip}
+          onWearSet={props.onWearSet}
+          onGoHunt={() => props.onJump("expeditions", "groves")}
           onOpenSkill={(sk) => props.onJump("character", `life:${sk}`)}
           onOpenWardrobe={props.onOpenWardrobe}
           wardrobeClaimable={props.wardrobeClaimable}

@@ -533,6 +533,7 @@ export default function App() {
     handleEquipProtagonist,
     handleEquipCompanion,
     handleAutoEquipHero,
+    handleWearSet,
     handleAutoEquipCompanion,
 
     gearCare,
@@ -4566,6 +4567,7 @@ export default function App() {
             onEquip={handleEquipProtagonist}
             onSetStyle={martialActions.setStyle}
             onAutoEquip={handleAutoEquipHero}
+            onWearSet={handleWearSet}
             onEquipCompanion={handleEquipCompanion}
             gearCare={gearCare}
             onLoreSeen={(kind, id) => setGame((prev) => markLoreSeen(prev, kind, id))}

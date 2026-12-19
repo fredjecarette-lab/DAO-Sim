@@ -3,14 +3,16 @@ import { Sheet } from "../ui/Sheet";
 import { Segmented } from "../ui/Segmented";
 import { About } from "../world/parts";
 import { fameStanding } from "../../data/fameRanks";
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import type { AlignmentInfo, EquipPos, EquipSlot, GameState } from "../../types/game";
 import type { CombatStyle } from "../../types/martial";
 import { calculateEconomyRates } from "../../data/gameData";
 import { HERO_POSITIONS, posLabel, posSlot } from "../../data/martial/slots";
 import { ZONES } from "../../data/martial/zones";
 import { gearScore } from "../../data/martial/autoEquip";
-import { canWear, getMartial } from "../../game/martialEngine";
+import { canWear, getMartial, huntProfile, zoneUnlocked } from "../../game/martialEngine";
+import { canRaise, fightValue, heroSets, huntingZone, profileWith, setKeyOf, setShortName, setName, setTiers, type HeroSet } from "../../game/gearSets";
+import { Tag } from "../world/parts";
 import { gearRequirement } from "../../game/combatMath";
 import { DaoImg } from "../DaoImg";
 import { ArmsLadderRow } from "../forge/ArmsLadder";
@@ -42,6 +44,10 @@ interface HeroTabProps {
   /** Switch fighting style (each style keeps its own loadout). */
   onSetStyle?: (style: CombatStyle) => void;
   onAutoEquip?: () => void;
+  /** Put on a gear set's pieces you own (Sets). */
+  onWearSet?: (key: string) => void;
+  /** The hunting grounds, where the lines drop. */
+  onGoHunt?: () => void;
   /** Open a skill's page (was the Tools row; tools now live in each skill's record). */
   onOpenSkill?: (skill: string) => void;
 }
@@ -77,6 +83,8 @@ export const HeroTab: React.FC<HeroTabProps> = ({
   onGoForge,
   onSetStyle,
   onAutoEquip,
+  onWearSet,
+  onGoHunt,
 }) => {
   // The slot whose pull-down picker is open; `sheetSlot` keeps its contents while the sheet slides shut.
   const [openSlot, setOpenSlot] = useState<EquipPos | null>(null);
@@ -87,7 +95,10 @@ export const HeroTab: React.FC<HeroTabProps> = ({
   };
   const worn = wornByMap(game);
   const style = getMartial(game).style;
-  const sets = Object.entries(calculateEconomyRates(game).protoGearBonus.sets).filter(([, c]) => c >= 2);
+  const rates = useMemo(() => calculateEconomyRates(game), [game]);
+  // Your fighting stats as the hunt and duels read them (gear, sets, levels), and the sets you wear or could.
+  const prof = useMemo(() => huntProfile(game, rates), [game, rates]);
+  const setRows = useMemo(() => shownSets(game), [game]);
 
   const slotButton = (pos: EquipPos) => {
     const slot = posSlot(pos);
@@ -149,8 +160,41 @@ export const HeroTab: React.FC<HeroTabProps> = ({
         .filter((g) => g.slot === posSlot(sheetSlot) && g.uid !== sheetWorn?.uid)
         .sort((a, b) => gearScore(b, style) - gearScore(a, style))
     : [];
+  // What each piece would change: your attack, guard and health with it on instead (sets counted), and the best.
+  const swaps = useMemo(() => {
+    const out = new Map<string, { atk: number; def: number; hp: number; value: number; set?: string }>();
+    if (!sheetSlot) return { out, best: null as string | null };
+    const zone = huntingZone(game);
+    const baseV = fightValue(prof, zone);
+    let best: string | null = null;
+    let bestV = baseV * 1.002;
+    for (const g of pickerItems) {
+      if (!canWear(game, g)) continue;
+      const next = { ...game.protagonistGear };
+      (Object.keys(next) as EquipPos[]).forEach((p) => next[p] === g.uid && delete next[p]);
+      next[sheetSlot] = g.uid;
+      const p = profileWith(game, next, rates);
+      const v = fightValue(p, zone);
+      const key = setKeyOf(g);
+      const inSet = key ? Object.values(next).filter((u) => u && setKeyOf(game.inventoryGear.find((x) => x.uid === u) ?? { recipeId: "" }) === key).length : 0;
+      out.set(g.uid, {
+        atk: Math.round(p.atk - prof.atk),
+        def: Math.round(p.def - prof.def),
+        hp: Math.round(p.maxHp - prof.maxHp),
+        value: v,
+        set: key ? `${setShortName(key)} ${inSet}/${setTiers(key).slice(-1)[0].pieces}` : undefined,
+      });
+      if (v > bestV) {
+        bestV = v;
+        best = g.uid;
+      }
+    }
+    return { out, best };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sheetSlot, game, prof, rates]);
   const gearRow = (g: (typeof game.inventoryGear)[number], pos: EquipPos, mine: boolean) => {
     const holder = worn.get(g.uid);
+    const sw = mine ? undefined : swaps.out.get(g.uid);
     return (
       <li key={g.uid} className="flex items-center gap-2.5 py-2">
         <ItemIcon kind="gear" itemKey={g.slot} artKey={g.recipeId} glyph={SLOT_GLYPH[g.slot]} size={44} rarity={g.rarity} />
@@ -165,6 +209,22 @@ export const HeroTab: React.FC<HeroTabProps> = ({
             {holder && !mine ? <span className="font-normal text-ink-3"> · worn by {holder.holder}</span> : null}
           </div>
           <div className="text-[11px] leading-snug tabular-nums text-jade">{gearStatLine(g)}</div>
+          {/* Worn instead: what changes, and the set it adds to. */}
+          {sw && (
+            <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-semibold tabular-nums">
+              {swaps.best === g.uid && <Tag tone="jade">Best</Tag>}
+              {sw.set && <Tag tone="violet">{sw.set}</Tag>}
+              {sw.atk === 0 && sw.def === 0 && sw.hp === 0 ? (
+                <span className="text-ink-3">No change in a fight</span>
+              ) : (
+                <>
+                  <Delta label="Atk" v={sw.atk} />
+                  <Delta label="Def" v={sw.def} />
+                  <Delta label="HP" v={sw.hp} />
+                </>
+              )}
+            </div>
+          )}
         </div>
         {mine ? (
           <Button variant="ghost" size="sm" onClick={() => onEquip(pos, null)}>
@@ -229,10 +289,12 @@ export const HeroTab: React.FC<HeroTabProps> = ({
         )}
 
         <div className="mt-2.5 grid grid-cols-4 gap-2">{HERO_POSITIONS.map(slotButton)}</div>
-        {sets.length > 0 && (
-          <p className="mt-2 text-[11.5px] leading-snug text-[#593b8b]">
-            Sets: {sets.map(([line, c]) => `${ZONES[Number(line)]?.gear?.setName ?? ZONES[Number(line)]?.name} ×${c}`).join(" · ")}
-          </p>
+        {setRows.length > 0 && (
+          <ul className="mt-3 space-y-2" aria-label="Sets">
+            {setRows.map((s) => (
+              <SetRow key={s.key} s={s} onWear={onWearSet} onHunt={onGoHunt} />
+            ))}
+          </ul>
         )}
         {onAutoEquip && (
           <Button variant="jade" size="sm" block className="mt-2.5" onClick={onAutoEquip}>
@@ -242,13 +304,22 @@ export const HeroTab: React.FC<HeroTabProps> = ({
         {/* Where your gear stands among the fourteen tiers (forge/ArmsLadder.tsx). */}
         <ArmsLadderRow game={game} />
 
-        <div className="mt-3 grid grid-cols-4 gap-2">
+        {/* In a fight (hunt and duels): what your gear, sets and levels add up to. */}
+        <p className="mb-1.5 mt-3 text-[11px] font-bold uppercase tracking-[0.1em] text-ink-3">Fight · {STYLE_NAME[style]}</p>
+        <div className="grid grid-cols-3 gap-2">
+          <StatTile label="Attack" value={<TickNumber value={Math.round(prof.atk)} />} tone="vermilion" />
+          <StatTile label="Defence" value={<TickNumber value={Math.round(prof.def)} />} tone="jade" />
+          <StatTile label="Health" value={<TickNumber value={prof.maxHp} />} tone="jade" />
+          <StatTile label="Crit" value={`${Math.round(prof.crit * 100)}%`} />
+          <StatTile label="Lifesteal" value={`${Math.round(prof.lifesteal * 100)}%`} />
+          <StatTile label="Spoils" value={`+${Math.round(prof.spoilsPct)}%`} tone="gold" />
+        </div>
+        <p className="mb-1.5 mt-3 text-[11px] font-bold uppercase tracking-[0.1em] text-ink-3">Dao</p>
+        <div className="grid grid-cols-3 gap-2">
           <StatTile label="Power" value={<TickNumber value={stats.power} />} />
           <StatTile label="Qi/s" value={stats.qiPerSec < 100 ? stats.qiPerSec.toFixed(1) : formatQi(stats.qiPerSec)} tone="jade" />
-          <StatTile label="Crit" value={`${stats.critPct}%`} />
           <StatTile label="Break" value={`+${stats.breakBonus}%`} tone="gold" />
           <StatTile label="Meditate" value={`+${formatQi(stats.tapQi)}`} />
-          <StatTile label="Lifesteal" value={`${stats.lifestealPct}%`} />
           <StatTile label="Acupoints" value={game.cultivation.acupoints.length} />
           <StatTile
             label="Insight"
@@ -354,5 +425,80 @@ export const HeroTab: React.FC<HeroTabProps> = ({
           ))}
       </Sheet>
     </div>
+  );
+};
+
+/** A stat change in the picker: green up, red down, nothing when it doesn't move. */
+const Delta: React.FC<{ label: string; v: number }> = ({ label, v }) =>
+  v === 0 ? null : (
+    <span className={v > 0 ? "text-jade" : "text-vermilion"}>
+      {label} {v > 0 ? "+" : "−"}
+      {Math.abs(v).toLocaleString("en-GB")}
+    </span>
+  );
+
+/** The sets worth showing: those you wear, those you could lift with what you own, and the line of the ground you
+ *  hunt (or your highest open one) as the one to chase. At most four. */
+function shownSets(game: GameState): HeroSet[] {
+  const all = heroSets(game);
+  const rows = all.filter((s) => s.worn > 0 || canRaise(s) || s.reach >= 2);
+  let zone = huntingZone(game);
+  if (zone < 0) for (let zi = ZONES.length - 1; zi >= 0; zi--) if (zoneUnlocked(game, zi)) { zone = zi; break; }
+  const key = zone >= 0 ? `line:${zone}` : null;
+  if (key && ZONES[zone]?.gear && !rows.some((s) => s.key === key)) {
+    const own = all.find((s) => s.key === key);
+    const tiers = setTiers(key);
+    rows.push(
+      own ?? { key, name: setName(key), short: setShortName(key), worn: 0, reach: 0, full: tiers[tiers.length - 1].pieces, tiers, next: tiers[0], zone }
+    );
+  }
+  return rows.slice(0, 4);
+}
+
+/** One set: its pips (worn, owned, missing, with a gap at each bonus), the next bonus, and what to do about it. */
+const SetRow: React.FC<{ s: HeroSet; onWear?: (key: string) => void; onHunt?: () => void }> = ({ s, onWear, onHunt }) => {
+  const lit = s.tiers.filter((t) => s.worn >= t.pieces);
+  const raise = canRaise(s) && onWear;
+  return (
+    <li className="flex items-center gap-2.5 rounded-md bg-paper-4 px-2.5 py-2">
+      <div className="min-w-0 flex-1">
+        <div className="flex items-baseline justify-between gap-2">
+          <span className="truncate text-[12.5px] font-bold text-ink">{s.name}</span>
+          <span className="shrink-0 text-[11.5px] font-bold tabular-nums text-[#593b8b]">
+            {s.worn}/{s.full}
+          </span>
+        </div>
+        <div className="mt-1 flex items-center" aria-hidden="true">
+          {Array.from({ length: s.full }, (_, i) => (
+            <span
+              key={i}
+              className={cx(
+                "h-1.5 flex-1 rounded-full",
+                s.tiers.some((t) => t.pieces === i) ? "ml-1.5" : i > 0 && "ml-0.5",
+                i < s.worn ? "bg-[#593b8b]" : i < s.reach ? "bg-[#593b8b]/35" : "bg-ink/10"
+              )}
+            />
+          ))}
+        </div>
+        <div className="mt-1 text-[11px] leading-snug">
+          {lit.length > 0 && <span className="font-semibold text-[#593b8b]">{lit.map((t) => t.text).join(" · ")}</span>}
+          {s.next && (
+            <span className="text-ink-3">
+              {lit.length > 0 ? " · " : ""}
+              {s.next.pieces}: {s.next.text}
+            </span>
+          )}
+        </div>
+      </div>
+      {raise ? (
+        <Button variant="jade" size="sm" onClick={() => onWear!(s.key)}>
+          Wear
+        </Button>
+      ) : s.next && s.zone !== undefined && onHunt ? (
+        <Button variant="ghost" size="sm" onClick={onHunt}>
+          Hunt
+        </Button>
+      ) : null}
+    </li>
   );
 };

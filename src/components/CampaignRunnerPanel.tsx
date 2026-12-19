@@ -3,6 +3,7 @@ import { GameState, RealmTarget } from "../types/game";
 import { evaluateCampaignPrep, PROVISION_LEVEL_SPAN } from "../data/worldData";
 import { Button, ItemIcon, ProgressBar, Seal, Sheet, Stagger, cx } from "./ui";
 import { duelBelt } from "../game/duelSupplies";
+import { DISHES } from "../data/skills/recipes";
 import { ArtThumb } from "./world/parts";
 import { FRONTIER_ART } from "./world/art";
 
@@ -17,6 +18,8 @@ interface CampaignPrepCardProps {
   /** Where to fix a gap: the hunting grounds, or a craft's sheet (forge, kitchen, alchemy, talismans). */
   onHunt?: () => void;
   onOpenSkill?: (skill: import("../types/game").IdleSkillId) => void;
+  /** Choose the food eaten first in the duel (the same choice as the hunt's). */
+  onPickFood?: (dishId: string) => void;
 }
 
 /** Campaign preparation checklist, shown as a bottom sheet with one Embark action. */
@@ -29,6 +32,7 @@ export const CampaignPrepCard: React.FC<CampaignPrepCardProps> = ({
   onEmbark,
   onHunt,
   onOpenSkill,
+  onPickFood,
 }) => {
   const last = useRef<RealmTarget | null>(null);
   if (target) last.current = target;
@@ -61,6 +65,7 @@ export const CampaignPrepCard: React.FC<CampaignPrepCardProps> = ({
       ok: report.provisionsOk,
       tip: `Dishes of Cooking Lv.${Math.max(1, t.recommendedPower - PROVISION_LEVEL_SPAN)}+, eaten when hurt in the duel (your chosen food first). Missing: foe +5%.`,
       fix: onOpenSkill ? [{ label: "Cook", go: () => onOpenSkill("cooking") }] : [],
+      foods: true,
     },
     !(report.waived.pills && report.waived.scrolls) && {
       label: "Supplies",
@@ -138,6 +143,41 @@ export const CampaignPrepCard: React.FC<CampaignPrepCardProps> = ({
                   ))}
                 </div>
               )}
+              {"foods" in c && onPickFood && (() => {
+                // The dishes fit for this fight (and your choice if it isn't), best first: tap one to eat it first.
+                const fitFloor = t.recommendedPower - PROVISION_LEVEL_SPAN;
+                const chosen = game.lifeSkills?.provisionDishId;
+                const held = (id: string) => game.lifeSkills?.dishes?.[id] ?? 0;
+                const list = DISHES.filter((d) => d.heal > 0 && held(d.id) > 0 && (d.reqLevel >= fitFloor || d.id === chosen))
+                  .sort((a, b) => b.heal - a.heal)
+                  .slice(0, 8);
+                if (!list.length) return null;
+                return (
+                  <div className="mt-1.5 flex flex-wrap gap-1.5" role="radiogroup" aria-label="Food eaten first">
+                    {list.map((d) => {
+                      const on = d.id === chosen;
+                      const weak = d.reqLevel < fitFloor;
+                      return (
+                        <button
+                          key={d.id}
+                          type="button"
+                          role="radio"
+                          aria-checked={on}
+                          aria-label={`${d.name}, ${held(d.id)}${weak ? ", too weak" : ""}`}
+                          onClick={() => onPickFood(d.id)}
+                          className={cx(
+                            "pressable flex items-center gap-1 rounded-md py-0.5 pl-0.5 pr-1.5 text-[11px] font-semibold tabular-nums",
+                            on ? (weak ? "bg-vermilion/10 text-vermilion ring-1 ring-vermilion" : "bg-jade/12 text-jade ring-1 ring-jade") : "bg-paper-4 text-ink-2"
+                          )}
+                        >
+                          <ItemIcon kind="dish" itemKey={d.id} size={22} />
+                          {held(d.id)}
+                        </button>
+                      );
+                    })}
+                  </div>
+                );
+              })()}
               {!c.ok && <p className="mt-0.5 text-[11.5px] text-vermilion">{c.tip}</p>}
               {!c.ok && c.fix.length > 0 && (
                 <div className="mt-2 flex flex-wrap gap-2">

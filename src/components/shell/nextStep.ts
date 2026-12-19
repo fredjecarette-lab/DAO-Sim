@@ -109,7 +109,7 @@ export function storyRoute(type: string, targetId?: string): NextStepAction {
   if (type === "acupoints") return to("cultivate", "meridians");
   if (type === "building") return to("sect", "city");
   if (type === "recruited") return to("sect", "gate");
-  if (type === "conquered" || type === "power") return to("expeditions", "raids");
+  if (type === "conquered" || type === "power") return to("sovereigns", "");
   if (type === "groves") return to("expeditions", "groves");
   if (type === "combat_level") return to("expeditions", "groves");
   if (type === "brewed") return to("sect", "alchemy");
@@ -476,7 +476,7 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       title: domains > 1 ? `${domains} domain tributes ready` : "Domain tribute ready",
       sub: "Reap the gift of your realms",
       cta: "Reap",
-      action: { kind: "jump", tab: "expeditions", sub: "raids" },
+      action: { kind: "jump", tab: "sovereigns", sub: "" },
     });
   }
   const learnable = daoAffordableCount(game);

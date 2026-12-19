@@ -25,7 +25,7 @@ import type { RealmPlaceDef, RealmStrollDef, RealmTopicDef, RegaliaSlot } from "
 import { REALM_OUTPOSTS } from "../data/worldData";
 import { REGALIA_RARITY, REGALIA_SLOTS, regaliaId, regaliaLine, regaliaRecipe } from "../data/martial/regalia";
 import { createGearInstance } from "../data/craftingData";
-import { calculateEconomyRates, computeRomanceStage } from "../data/gameData";
+import { calculateEconomyRates, computeRomanceStage, REALM_TARGETS } from "../data/gameData";
 import { realmNightsOf } from "../data/realmNights";
 import type { RealmNightDef, RealmNightSet } from "../data/realmNights/types";
 import { lingerieUnlocked } from "../data/companionIllustrations";
@@ -465,4 +465,55 @@ export function spendNight(state: GameState, realmId: string, nightId: string, a
     }),
     domainCourts: { ...courts, [realmId]: { ...after, nightsSeen: [...(after.nightsSeen ?? []), nightId] } },
   }, hall.companionId, { k: "realm", kind: "night", realmId, id: nightId, answer, at: now });
+}
+
+// ---------- What waits in her hall (the Realms tab, its badge and the hall's doors) ----------
+
+export interface HallWaiting {
+  /** Her realm's tribute lies before the throne, unclaimed. */
+  tribute: boolean;
+  petition: boolean;
+  /** Court can be held again (hourly: shown on her card, not counted in the tab's badge). */
+  court: boolean;
+  topics: number;
+  nights: number;
+  notes: number;
+  /** A stroll is ready (like court: routine, not counted). */
+  stroll: boolean;
+  /** Regalia ranks you could take now. */
+  regalia: number;
+}
+
+/** What waits in her hall, wherever you stand (null: no hall, or her realm isn't yours). */
+export function hallWaiting(state: GameState, realmId: string, now: number): HallWaiting | null {
+  if (!realmHall(realmId) || !domainStage(state, realmId)) return null;
+  const p = courtProgress(state, realmId);
+  // Regalia can only be taken in her hall: judge it as if you stood there.
+  const there = state.currentLocationId === realmId && !state.activeTravel ? state : { ...state, currentLocationId: realmId, activeTravel: null };
+  return {
+    tribute: Boolean(p.pendingCourt),
+    petition: Boolean(p.openPetition),
+    court: courtReadyIn(state, realmId, now) === 0 && !p.openPetition,
+    topics: unheardTopics(state, realmId),
+    nights: unspentNights(state, realmId),
+    notes: unreadNotes(state, realmId),
+    stroll: strollReadyIn(state, realmId, now) === 0,
+    regalia: REGALIA_SLOTS.filter((s) => !regaliaBlock(there, realmId, s)).length,
+  };
+}
+
+/** Something new in her hall (not the hourly court or stroll): her card's mark and the Realms tab's badge. */
+export function hallHasNews(w: HallWaiting | null): boolean {
+  return Boolean(w && (w.tribute || w.petition || w.topics > 0 || w.nights > 0 || w.notes > 0 || w.regalia > 0));
+}
+
+/**
+ * Going to her from the Realms tab: her escort carries you to her realm at once (a journey you'd otherwise walk or
+ * fly, World › Map), so her court, strolls and treasury are open to you. Null when her realm isn't yours.
+ */
+export function journeyToRealm(state: GameState, realmId: string): GameState | null {
+  if (!getDomainCourt(realmId) || !domainStage(state, realmId)) return null;
+  if (state.currentLocationId === realmId && !state.activeTravel) return state;
+  const name = REALM_TARGETS.find((r) => r.id === realmId)?.name ?? realmId;
+  return { ...state, currentLocationId: realmId, activeTravel: null, log: appendLog(state.log, state.day, `Carried by her escort to ${name}.`) };
 }

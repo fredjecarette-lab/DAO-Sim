@@ -6,6 +6,7 @@ const ITEMS: { id: TabId; label: string; icon: InkIconName }[] = [
   { id: "cultivate", label: "Cultivate", icon: "cultivate" },
   { id: "sect", label: "Sect", icon: "sect" },
   { id: "expeditions", label: "World", icon: "world" },
+  { id: "sovereigns", label: "Realms", icon: "realms" },
   { id: "companions", label: "Companions", icon: "companions" },
   { id: "character", label: "Character", icon: "character" },
 ];
@@ -75,7 +76,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ current, onSelect, badges 
                 </span>
               )}
             </span>
-            <span className="relative max-w-full whitespace-nowrap px-0.5 text-[10.5px] font-semibold leading-none tracking-[-0.01em]">
+            <span className={cx("relative max-w-full whitespace-nowrap px-0.5 font-semibold leading-none", items.length > 5 ? "text-[9.75px] tracking-[-0.025em]" : "text-[10.5px] tracking-[-0.01em]")}>
               {item.label}
               {active && <span aria-hidden="true" className="nav-stroke absolute -bottom-[5px] left-1/2 h-[1.5px] w-7 -translate-x-1/2" />}
             </span>

@@ -11,6 +11,7 @@ export type InkIconName =
   | "cultivate"
   | "sect"
   | "world"
+  | "realms"
   | "companions"
   | "character"
   | "journal"
@@ -64,6 +65,13 @@ const ICONS: Record<InkIconName, React.ReactNode> = {
     P("M18 7.6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z", A),
     P("M3 7c2-1 3.5.2 5-.5", A),
     P("M2 21.2c6-.6 13 .4 20-.2", A),
+  ],
+  realms: [
+    P("M4.6 17.2 3.5 8.6l4.6 3.8L12 5.8l3.9 6.6 4.6-3.8-1.1 8.6", M),
+    P("M4.4 17.4c5-.8 10.2-.8 15.2 0", M),
+    P("M5.2 20.6c4.4-.5 9.2-.5 13.6 0", A),
+    P("M12 4.1v.1M3.4 7.3v.1M20.6 7.3v.1", 2.6),
+    P("M12 12.6v2", A),
   ],
   companions: [
     P("M8.5 10.2a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2z", 1.8),

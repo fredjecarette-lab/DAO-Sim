@@ -79,6 +79,15 @@ interface WorldTravelViewProps {
   /** Open this realm's court: inside if you are there, else its place on the map (travel from its sheet). */
   openCourt?: string | null;
   onCourtOpened?: () => void;
+  /** The Realms tab: only this sovereign's hall (you were carried there), closed with onHallClosed. */
+  hallOnly?: string | null;
+  onHallClosed?: () => void;
+  /** Her escort's journey line, played as the hall opens. */
+  journey?: string;
+  /** Back in her hall from her page: no arrival again. */
+  hallQuiet?: boolean;
+  /** Her page, opened from her hall (the Realms tab). */
+  onHerPage?: (companionId: string) => void;
 }
 
 type CityTab = "merchant" | "sell" | "guild" | "npcs";
@@ -129,6 +138,11 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
   domainActions,
   openCourt,
   onCourtOpened,
+  hallOnly,
+  onHallClosed,
+  journey,
+  hallQuiet,
+  onHerPage,
 }) => {
   const [inside, setInside] = useState(false);
   const [cityTab, setCityTab] = useState<CityTab>("merchant");
@@ -145,7 +159,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
     ? Math.min(100, ((travelTotalMs - Math.max(0, travelRemMs - 1000)) / travelTotalMs) * 100)
     : 0;
 
-  const here = game.currentLocationId || "sect";
+  const here = hallOnly || game.currentLocationId || "sect";
   // Phase 8 travel: walking time (Sword Flight from Foundation) or a Qi-paid teleport.
   const rates = calculateEconomyRates(game);
   const idleRate = rates.qiPerSec / Math.max(1, rates.cultivation.seclusionMult);
@@ -526,7 +540,10 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
           now={now}
           actions={domainActions}
           onTalk={onTalkHere ?? onVisitDomain}
-          onClose={() => setInside(false)}
+          onClose={() => (hallOnly ? onHallClosed?.() : setInside(false))}
+          journey={hallOnly ? journey : undefined}
+          quiet={Boolean(hallOnly && hallQuiet)}
+          onHerPage={hallOnly && onHerPage && rulerComp ? () => onHerPage(rulerComp.id) : undefined}
           quarters={{
             outpost: { name: currentRealmOutpost.outpostName, note: progress.active ? `${progress.totalCycles}× gathered` : "Idle", body: outpostBody(true) },
             market: {
@@ -584,6 +601,11 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
       </div>
     );
   };
+
+  const hasHall = (id: string) =>
+    Boolean(domainActions && getDomainCourt(id) && realmHall(id) && REALM_OUTPOSTS[id] && game.realmStatus?.[id] !== "destroyed");
+  // The Realms tab: her hall alone (nothing when it can't stand: the tab shows its list).
+  if (hallOnly) return currentRealm && hasHall(currentRealm.id) ? renderRealmInterior() : null;
 
   if (showInterior) {
     return (

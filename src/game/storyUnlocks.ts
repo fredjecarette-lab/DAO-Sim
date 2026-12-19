@@ -48,7 +48,7 @@ export const FEATURE_INFO: Record<StoryFeature, { label: string; glyph: string; 
   training: { label: "Training Grounds", glyph: "武", tab: "sect", sub: "training" },
   hunt: { label: "Hunt", glyph: "獵", tab: "expeditions", sub: "groves" },
   gather: { label: "Spirit Vein", glyph: "礦", tab: "sect", sub: "gather" },
-  campaigns: { label: "Campaigns", glyph: "征", tab: "expeditions", sub: "raids" },
+  campaigns: { label: "Realms", glyph: "征", tab: "sovereigns", sub: "" },
   alchemy: { label: "Alchemy Hall", glyph: "丹", tab: "sect", sub: "alchemy" },
   kitchen: { label: "Kitchen", glyph: "膳", tab: "sect", sub: "kitchen" },
   travel: { label: "World Map", glyph: "圖", tab: "expeditions", sub: "world" },
@@ -96,6 +96,7 @@ export function featureScene(f: StoryFeature): MainStoryBeatDef | undefined {
 const TAB_FEATURES: Partial<Record<TabId, StoryFeature[]>> = {
   sect: ["sect", "garden"],
   expeditions: ["hunt", "campaigns", "travel"],
+  sovereigns: ["campaigns"],
   companions: ["companions"],
   character: ["dao", "forge"],
 };
@@ -109,7 +110,7 @@ const SUB_FEATURES: Record<string, Record<string, StoryFeature[]>> = {
   cultivate: { path: ["path"], root: ["path"], meridians: ["meridians"], walk: ["walk"] },
   character: { hero: ["forge"], bag: ["forge"], life: ["gather"], pets: ["hunt"], skills: ["dao"], arts: ["archive"] },
   companions: { roster: ["companions"], pavilion: ["gatherings"], pulse: ["pulse"] },
-  expeditions: { world: ["travel", "campaigns", "realms"], raids: ["campaigns"], groves: ["hunt"], training: ["realms"] },
+  expeditions: { world: ["travel", "campaigns", "realms"], groves: ["hunt"], training: ["realms"] },
 };
 export function subTabOpen(state: StoryPlace, tab: string, sub: string): boolean {
   const fs = SUB_FEATURES[tab]?.[sub];

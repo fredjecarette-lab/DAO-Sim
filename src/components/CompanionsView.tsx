@@ -114,6 +114,8 @@ interface CompanionsViewProps {
   onGiftItem?: (companionId: string, giftKey: TailoredGiftKey) => void;
   /** Open the companion page on this tab (set by links such as a commission), then cleared. */
   requestedPageTab?: CompanionPageTab | null;
+  /** Her page's back link (the Realms tab: back to her hall). */
+  pageBackLabel?: string;
   onRequestedPageTabUsed?: () => void;
 }
 
@@ -177,6 +179,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   onGiftItem,
   requestedPageTab,
   onRequestedPageTabUsed,
+  pageBackLabel,
 }) => {
   const [internalOpenId, setInternalOpenId] = useState<string | null>(null);
   const openId = controlledOpenId !== undefined ? controlledOpenId : internalOpenId;
@@ -197,7 +200,8 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   );
   // Gate visitors are greeted at the Grand Gate (Sect map) now; an old "visitors" filter shows My Sect.
   const rawFilter = controlledFilter ?? internalFilter;
-  const filter: RosterFilter = rawFilter === "visitors" ? "active" : rawFilter;
+  // The sovereigns have the Realms tab now (owner, Dec 2026): an old "domains" filter shows My Sect.
+  const filter: RosterFilter = rawFilter === "visitors" || rawFilter === "domains" ? "active" : rawFilter;
   const setFilter = onChangeRosterFilter ?? setInternalFilter;
 
   const [realmFilter, setRealmFilter] = useState<string>("all");
@@ -250,7 +254,6 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   // questline, or her realm is yours (playtest: all ten showed after meeting the first).
   const sovereignKnown = (c: Companion) =>
     hasMetCompanion(gameState, c.id) || (maidenQuests[c.id] ?? 0) > 0 || isRealmDomainOpen(c.homeRealmId);
-  const domainCompanions = companions.filter((c) => Boolean(c.staysInDomain) && sovereignKnown(c));
 
   const gatheringEligible = companions.filter(
     (c) => c.recruited || (c.staysInDomain && isRealmDomainOpen(c.homeRealmId))
@@ -374,7 +377,8 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   }
 
   const favoriteComp = gameState.favoriteCompanionId ? compMap.get(gameState.favoriteCompanionId) ?? null : null;
-  const unreadIds = gameState.unreadCompanionIds ?? [];
+  // A sovereign's unread lines wait on her card in the Realms tab.
+  const unreadIds = (gameState.unreadCompanionIds ?? []).filter((id) => !compMap.get(id)?.staysInDomain);
   const circle = gameState.innerCircle ?? [];
 
   /** Per-card summary (quest available, milestone ready, talkable). */
@@ -404,7 +408,6 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   const allFilterOptions: { id: RosterFilter; label: string; count: number }[] = [
     { id: "active", label: "My Sect", count: activeCompanions.length },
     { id: "upcoming", label: "Yet to meet", count: upcomingCompanions.length },
-    { id: "domains", label: "Sovereigns", count: domainCompanions.length },
   ];
   // Empty chips hide (the one you're on stays).
   const filterOptions = allFilterOptions.filter((o) => o.count > 0 || o.id === filter);
@@ -651,6 +654,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
       tab={pageTab}
       onTab={setPageTab}
       onBack={() => setOpenId(null)}
+      backLabel={pageBackLabel}
       onOpenChat={onOpenChat}
       onOpenFreeTalk={onOpenFreeTalk}
       onGiftPill={onGiftPill}

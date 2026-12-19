@@ -60,7 +60,7 @@ function outposts(kind: SourceKind, key: string): ItemSource[] {
   const out: ItemSource[] = [];
   for (const o of Object.values(REALM_OUTPOSTS)) {
     const realm = REALM_TARGETS.find((t) => t.id === o.realmId);
-    const to = { tab: "expeditions" as JumpTarget, sub: `court:${o.realmId}`, cta: "To her realm" };
+    const to = { tab: "sovereigns" as JumpTarget, sub: `court:${o.realmId}`, cta: "To her realm" };
     const where = realm ? mid(realm.name) : o.outpostName;
     if (want && o.merchantStock.some((m) => m.kind === want && m.itemKey === key)) out.push({ text: `Sold by ${o.merchantName} in ${where}`, ...to });
     const gathered = (kind === "resource" && (o.primaryDrop.key === key || (o.secondaryDrop?.kind === "resource" && o.secondaryDrop.key === key))) ||
@@ -79,7 +79,7 @@ function chestsAndRoads(key: string): ItemSource[] {
     const zi = RELIC_BY_REALM.get(t.id)?.zi;
     return zi != null && zis.includes(zi);
   });
-  if (realms.length) out.push({ text: `War chest of the campaign against ${mid(realms[0].name)}${realms.length > 1 ? ` and ${realms.length - 1} more` : ""}`, tab: "expeditions", sub: "raids", cta: "To the campaigns" });
+  if (realms.length) out.push({ text: `War chest of the campaign against ${mid(realms[0].name)}${realms.length > 1 ? ` and ${realms.length - 1} more` : ""}`, tab: "sovereigns", sub: "", cta: "To the realms" });
   out.push({ text: `Found on Spirit Walk journeys through ${mid(ZONES[zis[0]].name)}`, tab: "cultivate", sub: "walk", cta: "To the Walk" });
   return out;
 }
@@ -140,7 +140,7 @@ function gearSources(r: ForgeRecipeDef): ItemSource[] {
   if (court) {
     out.push({ text: `Granted by ${court.rulerName} from her treasury in ${mid(court.name)}, for her favour`, ...MAP });
   } else if (realm) {
-    out.push({ text: `Taken from ${realm.enemyName} on the first conquest of ${mid(realm.name)}; a patrol may find its echo`, tab: "expeditions", sub: "raids", cta: "To the campaigns" });
+    out.push({ text: `Taken from ${realm.enemyName} on the first conquest of ${mid(realm.name)}; a patrol may find its echo`, tab: "sovereigns", sub: "", cta: "To the realms" });
   } else if (r.dropOnly || r.legendary) {
     if (zone) out.push({ text: `Carried by ${zone.boss.name}, guardian of ${mid(zone.name)}`, ...HUNT });
   } else {

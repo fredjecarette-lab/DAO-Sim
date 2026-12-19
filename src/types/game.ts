@@ -45,7 +45,7 @@ export type PillKey =
   | "pantaoPill"
   | "chaosLotusPill";
 
-export type TabId = "cultivate" | "sect" | "expeditions" | "companions" | "character";
+export type TabId = "cultivate" | "sect" | "expeditions" | "sovereigns" | "companions" | "character";
 
 /** Anything a link can open: a bottom-nav tab or the Dao Journal page. */
 export type JumpTarget = TabId | "journal";

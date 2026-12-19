@@ -57,7 +57,7 @@ export const CampaignPrepCard: React.FC<CampaignPrepCardProps> = ({
     },
     !report.waived.dishes && {
       label: "Provisions",
-      value: report.dishTooWeak ? `${report.dishName}: too weak` : `${report.dishCount}/${report.spec.minDishes} ${report.dishName ?? "dishes"}`,
+      value: report.dishTooWeak ? "Your dish: too weak" : `${report.dishCount}/${report.spec.minDishes} ${report.dishName ?? "dishes"}`,
       ok: report.provisionsOk,
       tip: `Dishes of Cooking Lv.${Math.max(1, t.recommendedPower - PROVISION_LEVEL_SPAN)}+, eaten when hurt in the duel (your chosen food first). Missing: foe +5%.`,
       fix: onOpenSkill ? [{ label: "Cook", go: () => onOpenSkill("cooking") }] : [],

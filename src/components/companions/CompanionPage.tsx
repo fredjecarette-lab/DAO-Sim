@@ -121,6 +121,8 @@ export interface CompanionPageProps {
   tab: CompanionPageTab;
   onTab: (tab: CompanionPageTab) => void;
   onBack: () => void;
+  /** The back link's words ("Her hall" in the Realms tab). */
+  backLabel?: string;
   onOpenChat: (companionId: string) => void;
   /** Free talk: typing freely, apart from the story (its own screen). */
   onOpenFreeTalk?: (companionId: string) => void;
@@ -1185,7 +1187,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
 
   return (
     <div className="space-y-4">
-      <BackLink label="All companions" onClick={p.onBack} aria-label="Back to all companions" />
+      <BackLink label={p.backLabel ?? "All companions"} onClick={p.onBack} aria-label={`Back to ${(p.backLabel ?? "all companions").toLowerCase()}`} />
 
       <Panel animate padding="none" className={cx(p.isActiveChat && "ring-2 ring-vermilion/55")}>
         <div className="flex gap-3.5 p-3.5">

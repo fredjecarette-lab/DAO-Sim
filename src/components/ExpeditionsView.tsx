@@ -2,9 +2,8 @@ import { subTabOpen } from "../game/storyUnlocks";
 import { scrollPageTop, settle } from "../utils/pageScroll";
 import { SecretRealms, type ExpeditionActions } from "./world/SecretRealms";
 import { rollGroveSpoils } from "../game/groveSpoils";
-import { campaignGroundIndex, guardianMarkOnWin } from "../game/martialEngine";
+import { guardianMarkOnWin } from "../game/martialEngine";
 import { campaignStones } from "../game/campaignSpoils";
-import { ZONES } from "../data/martial/zones";
 import { combatLevel } from "../game/martialEngine";
 import { campaignCallBeat, campaignCalled } from "../game/campaignGate";
 import { formatNum } from "../utils/formatNum";
@@ -20,13 +19,12 @@ import { HuntingGrounds } from "./world/HuntingGrounds";
 import { GroveList } from "./world/GroveList";
 import { findDuelTarget, isVentureDuel } from "../game/martialEngine";
 import { ventureDuelSpoils } from "../game/ventureDuel";
-import { shortName } from "../data/domains";
 import { REALM_TARGETS, TRAINING_MISSIONS } from "../data/gameData";
 import { WorldTravelView } from "./WorldTravelView";
+import { SovereignCards } from "./world/SovereignCards";
 import { CampaignPrepCard } from "./CampaignRunnerPanel";
 import { CampaignScene } from "./world/CampaignScene";
 import { domainArt, FRONTIER_ART } from "./world/art";
-import { MAIDEN_QUESTLINES } from "../data/skillsAndQuests";
 import { formatDuration } from "../data/timedActions";
 import {
   ActiveMission,
@@ -41,17 +39,13 @@ import {
   CropKey,
 } from "../types/game";
 import { costLines } from "../data/sectBuildings";
-import { Button, FadeSwitch, InkIcon, ItemIcon, Panel, ProgressBar, RibbonTabs, ribbonTapJustHappened, ScrollHeader, Seal, SmoothCollapse, StatTile, Stagger, cx } from "./ui";
+import { Button, FadeSwitch, InkIcon, ItemIcon, Panel, ProgressBar, RibbonTabs, ribbonTapJustHappened, ScrollHeader, Seal, StatTile, Stagger, cx } from "./ui";
 import { CombatPanel } from "./world/CombatPanel";
 import { PartyBar } from "./world/PartyBar";
-import { About, ArtThumb, LockedList, PowerCheck, SupplyChips, Tag } from "./world/parts";
+import { ArtThumb, LockedList, SupplyChips, Tag } from "./world/parts";
 import { useSleek } from "../utils/uiStyle";
 import { SleekCraftRow, SleekNeeds, type NeedSpec } from "./sect/SectParts";
 import type { CostLine } from "../data/sectBuildings";
-
-/** Sleek: how ready you are for a recommended Combat Lv (as the grove duels show it). */
-const readyTone = (yours: number, rec: number): "jade" | "gold" | "vermilion" =>
-  yours >= rec ? "jade" : yours >= rec - 3 ? "gold" : "vermilion";
 
 /** A supply line (data/sectBuildings costLines) as a Sleek need: the icon, the amount, red with "have N" when short. */
 const lineNeed = (l: CostLine): NeedSpec => {
@@ -60,46 +54,23 @@ const lineNeed = (l: CostLine): NeedSpec => {
   return { kind, itemKey: key, stones: l.id === "stones", label: l.label, have: l.have, need: l.need };
 };
 
-/**
- * Sleek: a realm campaign as one card. Ruler's portrait, the realm's name (a tap unfolds its story), facts as pills and
- * one quiet action; the domain's Talk and Reap sit on a single line under it once the realm is yours.
- */
-const SleekRealmCard: React.FC<{
-  name: string;
-  thumb?: string;
-  thumbAlt: string;
-  story: React.ReactNode;
-  tags: React.ReactNode;
-  action: React.ReactNode;
-  domain?: React.ReactNode;
-}> = ({ name, thumb, thumbAlt, story, tags, action, domain }) => {
-  const [open, setOpen] = useState(false);
-  return (
-    <Panel padding="sm">
-      <div className="flex items-center gap-3">
-        <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="flex min-w-0 flex-1 items-center gap-3 text-left">
-          <ArtThumb src={thumb} alt={thumbAlt} className="h-12 w-12" imgClassName="object-top" />
-          <span className="min-w-0 flex-1">
-            <span className="block truncate font-[family-name:var(--font-body)] text-[15px] font-semibold leading-tight text-ink">{name}</span>
-            <span className="mt-1 flex flex-wrap items-center gap-1">{tags}</span>
-          </span>
-        </button>
-        {action}
-      </div>
-      <SmoothCollapse open={open}>
-        <p className="pl-[60px] pt-2 text-[12px] leading-snug text-ink-3">{story}</p>
-      </SmoothCollapse>
-      {domain}
-    </Panel>
-  );
-};
-
 const EXP_ORDER: ExpSubView[] = ["world", "raids", "groves", "training"];
 
 /** "fame" moved to Character › Hero (App routes old links there). */
 export type ExpSubView = "world" | "raids" | "groves" | "training";
 
 interface ExpeditionsViewProps {
+  /** "realms": the Realms tab (the sovereigns, their campaigns and halls); "world": World (map, hunt, expeditions). */
+  section?: "world" | "realms";
+  /** The Realms tab: the sovereign's hall open now (with the journey there, when just arrived). */
+  realmHall?: { realmId: string; journey?: string; quiet?: boolean } | null;
+  onEnterRealm?: (realmId: string) => void;
+  onCloseRealmHall?: () => void;
+  onHerPage?: (companionId: string) => void;
+  /** A realm laid waste: its place on the World map. */
+  onRealmRuins?: (realmId: string) => void;
+  /** To World › Hunt (a campaign's prep sends you to train). */
+  onOpenHunt?: () => void;
   subView?: ExpSubView;
   onChangeSubView?: (view: ExpSubView) => void;
   protagonistName?: string;
@@ -185,6 +156,13 @@ interface ExpeditionsViewProps {
 }
 
 export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
+  section = "world",
+  realmHall,
+  onEnterRealm,
+  onCloseRealmHall,
+  onHerPage,
+  onRealmRuins,
+  onOpenHunt,
   subView: controlledSubView,
   onChangeSubView,
   protagonistName = "You",
@@ -322,173 +300,14 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
   const sleek = useSleek();
   // A realm opens with its Mountain Gate level and when the main story sends you there (game/campaignGate.ts).
   const realmOpen = (t: RealmTarget) => grandGateLevel >= t.minGateLevel && campaignCalled(gameState, t);
-  const openRealms = REALM_TARGETS.filter(realmOpen);
-  const lockedRealms = REALM_TARGETS.filter((t) => !realmOpen(t));
+  // Every realm you have won stays on the Realms tab, open or not; the rest wait sealed.
+  const realmWon = (t: RealmTarget) => conqueredRealms.includes(t.id) || Boolean(realmStatus[t.id]);
+  const shownRealms = REALM_TARGETS.filter((t) => realmOpen(t) || realmWon(t));
+  const lockedRealms = REALM_TARGETS.filter((t) => !realmOpen(t) && !realmWon(t));
+  const wonRealms = REALM_TARGETS.filter(realmWon).length;
   const prepTarget: RealmTarget | null = prepTargetId
     ? REALM_TARGETS.find((t) => t.id === prepTargetId) ?? null
     : null;
-
-  const renderRealm = (target: RealmTarget) => {
-    const recruited = recruitedRulers.includes(target.id);
-    const destroyed = destroyedRealms.includes(target.id);
-    const conquered = conqueredRealms.includes(target.id);
-    const rStatus =
-      realmStatus[target.id] ??
-      (destroyed ? "destroyed" : recruited ? "dominated" : conquered ? "allied" : undefined);
-    const domainActive = rStatus === "allied" || rStatus === "dominated";
-    const rulerComp = companions.find((c) => c.id === target.linkedCompanionId);
-    const localsLeft = companions.filter(
-      (c) => c.homeRealmId === target.id && !c.staysInDomain && !c.recruited
-    ).length;
-    const nextBenefitAt = domainBenefitCooldowns[target.id] ?? 0;
-    const cooldownSec = Math.max(0, Math.ceil((nextBenefitAt - now) / 1000));
-    const questDef = MAIDEN_QUESTLINES.find((q) => q.companionId === target.linkedCompanionId);
-    const questStage = questDef ? maidenQuests[questDef.companionId] ?? 0 : 0;
-    const courtP = gameState.domainCourts?.[target.id] ?? { pact: false, wed: false };
-
-    if (sleek) {
-      const patrolledToday = conquered && gameState.patrolDays?.[target.id] === gameState.day;
-      return (
-        <SleekRealmCard
-          key={target.id}
-          name={target.name}
-          thumb={rulerComp?.portraitUrl}
-          thumbAlt={target.rulerName}
-          story={
-            <>
-              {target.rulerName} · against <b className="text-ink">{target.enemyName}</b>. {target.miniStory}
-            </>
-          }
-          tags={
-            <>
-              <Tag tone="gold">{target.realmTier}</Tag>
-              <Tag tone={readyTone(combatPow, target.recommendedPower)}>Lv {target.recommendedPower} rec</Tag>
-              {rStatus === "dominated" && <Tag tone="violet">Vassal +{target.tributePerSec}/s</Tag>}
-              {rStatus === "allied" && <Tag tone="jade">Allied</Tag>}
-              {rStatus === "destroyed" && <Tag tone="vermilion">Ruins</Tag>}
-              {questDef && !courtP.pact && (
-                <Tag tone="violet">{questStage >= 3 ? "Sworn" : `Tale ${["I", "II", "III"][Math.min(2, questStage)]}`}</Tag>
-              )}
-              {courtP.wed ? <Tag tone="vermilion">Wed</Tag> : courtP.pact ? <Tag tone="jade">Pact</Tag> : null}
-              {localsLeft > 0 && <Tag>{localsLeft} to recruit</Tag>}
-            </>
-          }
-          action={
-            <Button
-              variant="ghost"
-              size="sm"
-              className={cx("shrink-0", !patrolledToday && combatPow >= target.recommendedPower && "!text-vermilion")}
-              disabled={patrolledToday}
-              onClick={() => setPrepTargetId(target.id)}
-            >
-              {conquered ? (patrolledToday ? "Done" : "Patrol") : "Plan"}
-            </Button>
-          }
-          domain={
-            domainActive && rulerComp ? (
-              <div className="mt-3 flex items-center gap-2 border-t border-[color:var(--hairline)] pt-3">
-                <span className="min-w-0 flex-1 truncate text-[12.5px] font-semibold text-ink">
-                  {shortName(rulerComp.name)}&apos;s domain
-                  <span className="font-medium text-ink-3"> · {rStatus === "dominated" ? "Dominated" : "Supported"}</span>
-                </span>
-                <Button variant="ghost" size="sm" className="shrink-0" onClick={() => onVisitDomain(rulerComp.id)}>
-                  {questDef && questStage < 3 ? `Tale ${questStage}/3` : "Talk"}
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className={cx("shrink-0 tabular-nums", cooldownSec === 0 && "!text-[#8a6418]")}
-                  disabled={cooldownSec > 0}
-                  onClick={() => onReapDomainBenefit(target.id)}
-                >
-                  {cooldownSec > 0 ? formatDuration(cooldownSec * 1000) : "Reap"}
-                </Button>
-              </div>
-            ) : undefined
-          }
-        />
-      );
-    }
-
-    return (
-      <Panel key={target.id} padding="sm">
-        <div className="flex gap-3">
-          <ArtThumb
-            src={rulerComp?.portraitUrl}
-            alt={target.rulerName}
-            className="h-[72px] w-[60px]"
-            imgClassName="object-top"
-          />
-          <div className="min-w-0 flex-1">
-            <h4 className="font-heading text-[15px] font-extrabold leading-snug text-ink">{target.name}</h4>
-            <p className="text-[11.5px] font-medium leading-snug text-[#8a6418]">
-              {target.realmTier} · {target.rulerName}
-            </p>
-            <PowerCheck rec={target.recommendedPower} yours={combatPow} level className="mt-0.5 block" />
-            <div className="mt-1 flex flex-wrap gap-1">
-              {rStatus === "dominated" && <Tag tone="violet">Vassal +{target.tributePerSec}/s</Tag>}
-              {rStatus === "allied" && <Tag tone="jade">Allied</Tag>}
-              {rStatus === "destroyed" && <Tag tone="vermilion">Ruins</Tag>}
-              {questDef && !courtP.pact && (
-                <Tag tone="violet">{questStage >= 3 ? "Sworn to you" : `Tale ${["I", "II", "III"][Math.min(2, questStage)]} of III`}</Tag>
-              )}
-              {courtP.wed ? <Tag tone="vermilion">Wed · you rule</Tag> : courtP.pact ? <Tag tone="jade">Pact bound</Tag> : null}
-              {localsLeft > 0 && <Tag>{localsLeft} to recruit</Tag>}
-              {/* A first conquest opens the next hunting ground (game/martialEngine › grantCampaignWrit). */}
-              {!conquered && (() => {
-                const z = ZONES[campaignGroundIndex(target.recommendedPower)];
-                return z && gameState.realmIndex < z.realmIndex ? <Tag tone="jade">Opens {z.name}</Tag> : null;
-              })()}
-            </div>
-          </div>
-        </div>
-
-        <Button
-          variant={combatPow >= target.recommendedPower ? "primary" : "ghost"}
-          block
-          size="sm"
-          className="mt-2.5"
-          disabled={conquered && gameState.patrolDays?.[target.id] === gameState.day}
-          onClick={() => setPrepTargetId(target.id)}
-        >
-          {conquered ? (gameState.patrolDays?.[target.id] === gameState.day ? "Patrolled today" : "Plan a patrol") : "Plan campaign"}
-        </Button>
-
-        <About label="Story" className="-mb-1">
-          <p>
-            Antagonist: <b className="text-ink">{target.enemyName}</b>. {target.miniStory}
-          </p>
-        </About>
-
-        {domainActive && rulerComp && (
-          <div className="mt-1 border-t border-[color:var(--hairline)] pt-2.5">
-            <div className="text-[12.5px] font-semibold text-ink">
-              {rulerComp.name}&apos;s domain
-              <span className="font-medium text-ink-3"> · {rStatus === "dominated" ? "Dominated" : "Supported"}</span>
-            </div>
-            <p className="mt-0.5 text-[11.5px] leading-snug text-ink-3">
-              {target.domainBenefitDesc ?? rulerComp.domainBenefitLabel}
-            </p>
-            <div className="mt-2 grid grid-cols-2 gap-2">
-              <Button variant="ghost" size="sm" onClick={() => onVisitDomain(rulerComp.id)}>
-                {questDef && questStage < 3 ? `Talk · her tale, ${questStage}/3` : `Talk to ${shortName(rulerComp.name)}`}
-              </Button>
-              <Button
-                variant="gold"
-                fx={cooldownSec > 0 ? undefined : "shimmer"}
-                size="sm"
-                disabled={cooldownSec > 0}
-                onClick={() => onReapDomainBenefit(target.id)}
-                className="tabular-nums"
-              >
-                {cooldownSec > 0 ? `Ready in ${formatDuration(cooldownSec * 1000)}` : "Reap gift"}
-              </Button>
-            </div>
-          </div>
-        )}
-      </Panel>
-    );
-  };
 
   // A campaign plays as a scene of its own once you embark (world/CampaignScene.tsx), its throne duel too; ✕ steps out
   // to this tab, where it waits (the card below the party).
@@ -556,23 +375,42 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
       />
     ) : null;
 
+  // The Realms tab shows realm duels (patrols, a campaign's), World its hunt's.
+  const showCombat = Boolean(combatPanel) && !campaignDuel && (section !== "realms" || !isGroveCombat);
+  const partyBar = (
+    <PartyBar
+      heroName={protagonistName}
+      heroPortrait={protagonistPortrait}
+      heroFilter={protagonistFilter}
+      fighters={sectFighters}
+      partyIds={partyIds}
+      busyIds={busyCompanionIds}
+      maxPartySize={maxPartySize}
+      playerPower={combatPow}
+      synergy={partySynergy}
+      storyHint={storyCombatHint}
+      onToggle={onTogglePartyMember}
+    />
+  );
+
   return (
     <div>
-      <RibbonTabs<ExpSubView>
-        label="World sections"
-        value={subView}
-        onChange={setSubView}
-        tabs={[
-          { id: "world", label: "World Map", badge: gameState.activeTravel ? true : undefined },
-          { id: "raids", label: "Campaigns" },
-          { id: "groves", label: "Hunt" },
-          {
-            id: "training",
-            label: "Expeditions",
-            badge: activeMissions.length + (gameState.expeditions?.active && now >= gameState.expeditions.active.endsAt ? 1 : 0),
-          },
-        ].filter((t) => subTabOpen(gameState, "expeditions", t.id)) as { id: ExpSubView; label: string; badge?: number | boolean }[]}
-      />
+      {section === "world" && (
+        <RibbonTabs<ExpSubView>
+          label="World sections"
+          value={subView}
+          onChange={setSubView}
+          tabs={[
+            { id: "world", label: "World Map", badge: gameState.activeTravel ? true : undefined },
+            { id: "groves", label: "Hunt" },
+            {
+              id: "training",
+              label: "Expeditions",
+              badge: activeMissions.length + (gameState.expeditions?.active && now >= gameState.expeditions.active.endsAt ? 1 : 0),
+            },
+          ].filter((t) => subTabOpen(gameState, "expeditions", t.id)) as { id: ExpSubView; label: string; badge?: number | boolean }[]}
+        />
+      )}
 
       <FadeSwitch switchKey={subView} index={EXP_ORDER.indexOf(subView)} className="space-y-4">
         {subView === "world" && (
@@ -597,23 +435,11 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
 
         {(subView === "raids" || subView === "groves") && (
           <>
-            {combatPanel && !campaignDuel ? (
+            {showCombat ? (
               combatPanel
-            ) : subView === "raids" && !campaignDuel ? (
-              // The campaign party; the Hunt tab has its own companion (one, under your food).
-              <PartyBar
-                heroName={protagonistName}
-                heroPortrait={protagonistPortrait}
-                heroFilter={protagonistFilter}
-                fighters={sectFighters}
-                partyIds={partyIds}
-                busyIds={busyCompanionIds}
-                maxPartySize={maxPartySize}
-                playerPower={combatPow}
-                synergy={partySynergy}
-                storyHint={storyCombatHint}
-                onToggle={onTogglePartyMember}
-              />
+            ) : subView === "raids" && !campaignDuel && campaign ? (
+              // The campaign party (below the sovereigns while no campaign is under way); the Hunt tab has its own companion.
+              partyBar
             ) : null}
 
             {subView === "raids" && campaign && campTarget && (
@@ -649,8 +475,26 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
               </>
             )}
 
-            {subView === "raids" && !gameState.activeCampaign && !activeCombat && (
+            {subView === "raids" && !showCombat && (
               <>
+                <ScrollHeader title="Sovereigns" meta={`${wonRealms}/${REALM_TARGETS.length}`} className="mb-0" />
+                {shownRealms.length === 0 && lockedRealms[0] && (
+                  // Nothing open yet: say when the story sends you (campaigns wait for it, game/campaignGate.ts).
+                  <p className="-mt-2 px-0.5 text-[12.5px] leading-snug text-ink-3">
+                    {lockedRealms[0].name} opens at “{campaignCallBeat(lockedRealms[0])?.title ?? `Chapter ${lockedRealms[0].minChapter}`}”
+                  </p>
+                )}
+                <SovereignCards
+                  game={gameState}
+                  now={now}
+                  realms={shownRealms}
+                  combatLevel={combatPow}
+                  onPlan={setPrepTargetId}
+                  onEnter={(id) => onEnterRealm?.(id)}
+                  onRuins={(id) => onRealmRuins?.(id)}
+                  onReap={onReapDomainBenefit}
+                  onReturnToCampaign={() => setSteppedOut(null)}
+                />
                 {domainBonuses && domainBonuses.activeCount > 0 && (
                   <Panel padding="sm">
                     <ScrollHeader title="Your domains" meta={`${domainBonuses.activeCount} active`} className="mb-2" />
@@ -661,14 +505,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                     </div>
                   </Panel>
                 )}
-                <ScrollHeader title="Realm campaigns" meta={`${openRealms.length}/${REALM_TARGETS.length} open`} className="mb-0 mt-1" />
-                {openRealms.length === 0 && lockedRealms[0] && (
-                  // Nothing open yet: say when the story sends you (campaigns wait for it, game/campaignGate.ts).
-                  <p className="-mt-2 px-0.5 text-[12.5px] leading-snug text-ink-3">
-                    {lockedRealms[0].name} opens at “{campaignCallBeat(lockedRealms[0])?.title ?? `Chapter ${lockedRealms[0].minChapter}`}”
-                  </p>
-                )}
-                <Stagger className="space-y-4">{openRealms.map(renderRealm)}</Stagger>
+                {!campaign && partyBar}
                 {lockedRealms.length > 0 && (
                   <LockedList
                     title="Sealed realms"
@@ -864,6 +701,31 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
         )}
       </FadeSwitch>
 
+      {section === "realms" && realmHall && (
+        // Her hall, over everything (the journey there plays first): WorldTravelView builds its market, outpost and people.
+        <WorldTravelView
+          key={realmHall.realmId}
+          game={gameState}
+          now={now}
+          grandGateLevel={grandGateLevel}
+          onStartTravel={onStartTravel}
+          onBuyMerchantItem={onBuyMerchantItem}
+          onSellItem={onSellItem}
+          onBuyCityRecipe={onBuyCityRecipe}
+          onLearnCityTechnique={onLearnCityTechnique}
+          onCompleteSideQuest={onCompleteSideQuest}
+          onToggleRealmOutpost={onToggleRealmOutpost}
+          onVisitDomain={onVisitDomain}
+          onTalkHere={onTalkHere}
+          domainActions={domainActions}
+          hallOnly={realmHall.realmId}
+          journey={realmHall.journey}
+          hallQuiet={realmHall.quiet}
+          onHallClosed={onCloseRealmHall}
+          onHerPage={onHerPage}
+        />
+      )}
+
       <CampaignPrepCard
         open={Boolean(prepTarget) && subView === "raids" && !activeCombat && !gameState.activeCampaign}
         game={gameState}
@@ -872,7 +734,8 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
         onCancel={() => setPrepTargetId(null)}
         onHunt={() => {
           setPrepTargetId(null);
-          setSubView("groves");
+          if (section === "realms") onOpenHunt?.();
+          else setSubView("groves");
         }}
         onOpenSkill={onOpenSkill}
         onEmbark={(realmId) => {

@@ -69,6 +69,8 @@ type Quarter = "market" | "outpost" | "people";
 export type HallQuarters = Record<Quarter, { name: string; note: string; body: React.ReactNode }>;
 const QUARTER_GLYPH: Record<Quarter, string> = { market: "市", outpost: "營", people: "民" };
 const ARRIVE_MS = 2400;
+/** The journey there, when she is visited from the Realms tab (before the arrival). */
+const JOURNEY_MS = 3400;
 /** The room's name, back, close and her favour stand in the top this many px; the rooms scroll below them. */
 const HEAD_PX = 92;
 type Moment = { kind: "topic"; id: string } | { kind: "stroll"; id: string; find: { key: ResourceKey; qty: number } | null } | { kind: "regalia"; slot: RegaliaSlot } | { kind: "night"; id: string } | { kind: "court"; start: "greet" | "petition" };
@@ -103,9 +105,15 @@ export interface RealmHallProps {
   onTalk: (companionId: string) => void;
   onClose: () => void;
   quarters?: HallQuarters;
+  /** Visited from the Realms tab: the journey there plays first (a line from data/realmJourneys.ts). */
+  journey?: string;
+  /** Her page (her book, gifts, tale), opened from the hall. */
+  onHerPage?: () => void;
+  /** Coming back (from her page): straight into the hall, no arrival. */
+  quiet?: boolean;
 }
 
-export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, actions, onTalk, onClose, quarters }) => {
+export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, actions, onTalk, onClose, quarters, journey, onHerPage, quiet }) => {
   const hall = realmHall(realmId);
   const court = getDomainCourt(realmId);
   const her = court ? game.companions.find((c) => c.id === court.companionId) : undefined;
@@ -114,13 +122,15 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
   const [placeId, setPlaceId] = useState<string | null>(null);
   const [moment, setMoment] = useState<Moment | null>(null);
   const scroller = useRef<HTMLDivElement>(null);
-  // Arriving: her seal, her realm's name and her hall's, a moment over the painting (or a tap).
-  const [arrived, setArrived] = useState(false);
+  // Arriving: her seal, her realm's name and her hall's, a moment over the painting (or a tap). From the Realms tab, the
+  // journey there comes first: her realm's painting rushing near, her escort's road drawn in her ink.
+  const [phase, setPhase] = useState<"journey" | "arrive" | "done">(quiet ? "done" : journey ? "journey" : "arrive");
+  const arrived = phase === "done";
   useEffect(() => {
-    if (arrived) return;
-    const t = window.setTimeout(() => setArrived(true), ARRIVE_MS);
+    if (phase === "done") return;
+    const t = window.setTimeout(() => setPhase(phase === "journey" ? "arrive" : "done"), phase === "journey" ? JOURNEY_MS : ARRIVE_MS);
     return () => window.clearTimeout(t);
-  }, [arrived]);
+  }, [phase]);
 
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
@@ -238,7 +248,7 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
         <div aria-hidden style={{ height: `calc(${room === "throne" ? 34 : room === "hall" ? 38 : 40}vh - ${HEAD_PX}px)` }} />
 
         {room === "hall" && (
-          <HallRoom game={game} hall={hall} look={look} card={card} stage={stage} now={now} realmId={realmId} herPortrait={her.portraitUrl} herName={her.name} onGo={go} quarters={quarters} />
+          <HallRoom game={game} hall={hall} look={look} card={card} stage={stage} now={now} realmId={realmId} herPortrait={her.portraitUrl} herName={her.name} onGo={go} quarters={quarters} onHerPage={onHerPage} />
         )}
 
         {room === "throne" && (
@@ -493,10 +503,40 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
           );
         })()}
 
-      {!arrived && (
+      {phase === "journey" && (
         <button
           type="button"
-          onClick={() => setArrived(true)}
+          onClick={() => setPhase("arrive")}
+          aria-label="Go on"
+          className="rh-arrive cs-dark absolute inset-0 z-[5] overflow-hidden text-center"
+        >
+          {realmArt(realmId) && <img src={realmArt(realmId)} alt="" decoding="async" className="rh-journey-art absolute inset-0 h-full w-full object-cover" />}
+          <span aria-hidden className="rh-journey-shade absolute inset-0" />
+          <span aria-hidden className="rh-mist rh-mist-a absolute inset-x-[-40%] top-[18%] h-[30%]" />
+          <span aria-hidden className="rh-mist rh-mist-b absolute inset-x-[-40%] top-[52%] h-[26%]" />
+          <span className="absolute inset-x-0 bottom-0 flex flex-col items-center px-8" style={{ paddingBottom: "calc(var(--safe-bottom) + 12vh)" }}>
+            <span className="cq-rise text-[11.5px] font-bold uppercase tracking-[0.32em] text-[color:var(--book-ink)]" style={{ animationDelay: "0.2s" }}>
+              Journey to
+            </span>
+            <span className="cq-rise mt-2 font-heading text-[28px] leading-tight text-white" style={{ animationDelay: "0.35s" }}>
+              {realmName}
+            </span>
+            <ThemeDivider theme={theme} className="cq-rise mt-3" />
+            <span className="cq-rise mt-3 max-w-[22rem] text-[14.5px] italic leading-[1.65] text-white/90" style={{ animationDelay: "0.7s" }}>
+              {personalize(journey ?? "")}
+            </span>
+            {/* Her escort's road: a line of her ink drawn across, her seal riding it. */}
+            <span aria-hidden className="relative mt-7 block h-8 w-56">
+              <span className="rh-road absolute inset-x-0 top-1/2 h-[2px] rounded-full" />
+              <span className="rh-rider book-seal absolute left-0 top-0 grid h-8 w-8 place-items-center rounded-[5px] font-heading text-[16px]">{look.glyph ?? "宮"}</span>
+            </span>
+          </span>
+        </button>
+      )}
+      {phase === "arrive" && (
+        <button
+          type="button"
+          onClick={() => setPhase("done")}
           aria-label="Go on"
           className="rh-arrive cs-dark cq-scene absolute inset-0 z-[4] flex flex-col items-center justify-center px-8 text-center"
         >
@@ -534,7 +574,8 @@ const HallRoom: React.FC<{
   herName: string;
   onGo: (r: Room) => void;
   quarters?: HallQuarters;
-}> = ({ game, hall, look, card, stage, now, realmId, herPortrait, herName, onGo, quarters }) => {
+  onHerPage?: () => void;
+}> = ({ game, hall, look, card, stage, now, realmId, herPortrait, herName, onGo, quarters, onHerPage }) => {
   const { theme } = look;
   // Her medallion stamps in on the first arrival this session; coming back to the hall it stands still.
   const [stamped] = useState(() => SEALED.has(realmId));
@@ -646,6 +687,19 @@ const HallRoom: React.FC<{
             </button>
           ))}
         </div>
+      )}
+      {onHerPage && (
+        // Her page (her book, her tale, gifts, gear): read in the Realms tab, back here when done.
+        <button type="button" onClick={onHerPage} className="rh-door cs-dark pressable mx-3 mt-3 flex min-h-[52px] w-[calc(100%-1.5rem)] items-center gap-3 rounded-lg px-3 py-2 text-left">
+          <span className="book-seal grid h-8 w-8 shrink-0 place-items-center rounded-[4px] font-heading text-[16px]">冊</span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-heading text-[15px] leading-tight text-white">{shortName(herName)}</span>
+            <span className="block text-[11px] font-semibold text-white/65">Her book · tale · gifts</span>
+          </span>
+          <span className="shrink-0 text-[color:var(--book-ink)]">
+            <InkIcon name="chevronRight" size={18} />
+          </span>
+        </button>
       )}
     </>
   );

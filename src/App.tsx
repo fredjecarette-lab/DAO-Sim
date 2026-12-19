@@ -112,7 +112,7 @@ import { getJournalCounts, journalTabFor } from "./components/shell/nextStep";
 import { DaoJournal, JOURNAL_TABS, JournalTab } from "./components/journal/DaoJournal";
 import { FadeSwitch, InkIcon, Seal } from "./components/ui";
 
-const TAB_ORDER: TabId[] = ["cultivate", "sect", "expeditions", "companions", "character"];
+const TAB_ORDER: TabId[] = ["cultivate", "sect", "expeditions", "sovereigns", "companions", "character"];
 import { MinigameHost } from "./components/minigames/MinigameHost";
 import { BreakthroughModal, BreakthroughOutcome, BreakthroughPerformance } from "./components/BreakthroughModal";
 import { BREAKTHROUGH_TUNING, checkBreakthrough, consumeBreakthroughItems, finalBreakthroughChance, rawBreakthroughChance } from "./data/breakthrough";
@@ -194,6 +194,9 @@ import { holdWedding, markMomentSeen, prepare, propose, takeConsort } from "./ga
 import { JOINT_SCENES, getCompanionPack } from "./data/companions";
 import { personalize } from "./game/playerName";
 import { maidenOath } from "./data/domains/oath";
+import { domainStage, getDomainCourtByCompanion } from "./data/domains";
+import { hallHasNews, hallWaiting, journeyToRealm } from "./game/realmHall";
+import { journeyLine } from "./data/realmJourneys";
 import { OathScene, type OathSceneData } from "./components/companions/OathScene";
 
 /** Throne Audience petitions by id (the audience scene keeps its case after the ruling marks it heard). */
@@ -273,7 +276,7 @@ function catchUpTimeAway(
 const CHARACTER_ORDER = ["hero", "bag", "life", "pets", "skills", "arts"] as const satisfies readonly CharacterSubView[];
 const EXP_ORDER = ["world", "raids", "groves"] as const satisfies readonly ExpSubView[];
 const COMP_ORDER = ["roster", "pavilion", "pulse"] as const satisfies readonly CompSubTab[];
-const MAIN_TABS: TabId[] = ["cultivate", "sect", "expeditions", "companions", "character"];
+const MAIN_TABS: TabId[] = ["cultivate", "sect", "expeditions", "sovereigns", "companions", "character"];
 
 export default function App() {
   const [game, setGame] = useState<GameState>(() => loadState());
@@ -678,6 +681,9 @@ export default function App() {
   }, []);
   const [compRosterFilter, setCompRosterFilter] = useState<RosterFilter>("active");
   const [expSubView, setExpSubView] = useState<ExpSubView>("world");
+  // The Realms tab: a sovereign's hall open (with her escort's journey there when just arrived), or her page.
+  const [realmHallOpen, setRealmHallOpen] = useState<{ realmId: string; journey?: string; quiet?: boolean } | null>(null);
+  const [realmPageId, setRealmPageId] = useState<string | null>(null);
 
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [samsaraOpen, setSamsaraOpen] = useState(false);
@@ -828,7 +834,7 @@ export default function App() {
   // Whoever you're with right now (her chat or her page) never carries an unread badge: anything that
   // lands while you're on her screen (a scene's reactions, a reach-out) counts as read, so backing
   // out never re-fires a notification for a scene you just finished.
-  const openCompanionId = activeChatId ?? companionPageId;
+  const openCompanionId = activeChatId ?? (currentTab === "sovereigns" ? realmPageId : companionPageId);
   const openCompanionRef = useRef<string | null>(null);
   openCompanionRef.current = openCompanionId;
   useEffect(() => {
@@ -1149,6 +1155,10 @@ export default function App() {
       tab = "sect";
       sub = "gate";
     }
+    if (tab === "companions" && sub === "domains") {
+      tab = "sovereigns";
+      sub = undefined;
+    }
     if (tab === "cultivate" && sub === "quests") {
       tab = "journal";
       sub = "path";
@@ -1166,6 +1176,10 @@ export default function App() {
     } else if (tab === "expeditions" && sub === "fame") {
       tab = "character";
       sub = "hero";
+    } else if (tab === "expeditions" && (sub === "raids" || sub?.startsWith("court:"))) {
+      // The campaigns and the sovereigns' courts have a tab of their own (owner, Dec 2026).
+      tab = "sovereigns";
+      sub = sub === "raids" ? undefined : sub;
     }
     // The spirit root: the Path, with its choice open while the root still waits to be chosen.
     let openRoot = false;
@@ -1207,9 +1221,11 @@ export default function App() {
       const [view, inner] = sub.split(":");
       setSectSubView(view as SectSubView);
       setSectInnerReq(inner ?? null);
-    } else if (tab === "expeditions" && sub?.startsWith("court:")) {
-      setExpSubView("world");
-      setCourtReq(sub.slice(6));
+    } else if (tab === "sovereigns") {
+      setRealmPageId(null);
+      const realmId = sub?.startsWith("court:") ? sub.slice(6) : null;
+      if (realmId && domainStage(game, realmId)) openRealmHall(realmId);
+      else setRealmHallOpen(null);
     } else if (tab === "expeditions" && sub) {
       setExpSubView(sub as ExpSubView);
     } else if (tab === "companions") {
@@ -1251,6 +1267,10 @@ export default function App() {
     if (tab === "cultivate") setCultivateSubView("abode");
     if (tab === "sect") setSectSubView("city");
     if (tab === "expeditions") setExpSubView("world");
+    if (tab === "sovereigns") {
+      setRealmHallOpen(null);
+      setRealmPageId(null);
+    }
     if (tab === "companions") {
       setCompSubTab("roster");
       setCompanionPageId(null);
@@ -2674,10 +2694,22 @@ export default function App() {
     }
   };
 
+  /** Go to a sovereign from the Realms tab: her escort carries you to her realm (game/realmHall › journeyToRealm) and
+   *  her hall opens, the journey there first. */
+  function openRealmHall(realmId: string, arrival: "journey" | "arrive" | "quiet" = "journey") {
+    if (!domainStage(game, realmId)) return;
+    setGame((prev) => journeyToRealm(prev, realmId) ?? prev);
+    setRealmPageId(null);
+    setRealmHallOpen({ realmId, journey: arrival === "journey" ? journeyLine(realmId) : undefined, quiet: arrival === "quiet" });
+    setCurrentTab("sovereigns");
+  }
+  /** Talk with a sovereign: in her hall (the talk opens over it); her chat alone if her realm isn't yours. */
   const handleVisitDomain = (companionId: string) => {
     setChatError(null);
+    const realmId = getDomainCourtByCompanion(companionId)?.realmId;
+    // The talk opens at once over her hall (no journey hidden under it).
+    if (realmId && domainStage(game, realmId)) openRealmHall(realmId, "quiet");
     setActiveChatId(companionId);
-    setCurrentTab("companions");
   };
 
   const applyGatheringDeltas = (
@@ -3403,7 +3435,7 @@ export default function App() {
     setSectSubView("city");
     setCompSubTab("roster");
     setCompRosterFilter("active");
-    setExpSubView("raids");
+    setExpSubView("world");
     setGame(fresh);
     setCreatorOpen(true);
   };
@@ -3879,7 +3911,13 @@ export default function App() {
   };
 
   // --- App shell: top bar, bottom nav, Journal, menu ---
-  const unreadCompCount = game.unreadCompanionIds?.length ?? 0;
+  // A sovereign's unread lines show on the Realms tab (her card), everyone else's on Companions.
+  const unreadIdsNow = game.unreadCompanionIds ?? [];
+  const sovereignIds = new Set(REALM_TARGETS.map((t) => t.linkedCompanionId));
+  const unreadCompCount = unreadIdsNow.filter((id) => !sovereignIds.has(id)).length;
+  const realmsBadge = REALM_TARGETS.filter(
+    (t) => unreadIdsNow.includes(t.linkedCompanionId ?? "") || hallHasNews(hallWaiting(game, t.id, Date.now()))
+  ).length;
   const journalCounts = getJournalCounts(game);
 
 
@@ -3909,6 +3947,13 @@ export default function App() {
       return;
     }
     setJournalOpen(false);
+    if (v?.staysInDomain) {
+      // A sovereign's page opens in the Realms tab.
+      setRealmHallOpen(null);
+      setRealmPageId(cid);
+      setCurrentTab("sovereigns");
+      return;
+    }
     setCompanionPageId(cid);
     setCompSubTab("roster");
     setCurrentTab("companions");
@@ -4027,9 +4072,11 @@ export default function App() {
     economy.lifeBonuses.breakBonus;
 
   const openCompanionChat = (cid: string) => {
+    setJournalOpen(false);
+    // A sovereign is talked with in her hall.
+    if (game.companions.find((c) => c.id === cid)?.staysInDomain) return handleVisitDomain(cid);
     setChatError(null);
     setActiveChatId(cid);
-    setJournalOpen(false);
     setCurrentTab("companions");
   };
 
@@ -4123,10 +4170,48 @@ export default function App() {
     </div>
   );
 
-  const combatSlip = currentTab !== "expeditions" && game.activeCombat && (
+  // The Realms tab is the campaigns' (World without them) and the sovereigns' halls; her page opens there too.
+  const realmsTabProps: Partial<React.ComponentProps<typeof ExpeditionsView>> = {
+    section: "realms",
+    subView: "raids",
+    onChangeSubView: undefined,
+    realmHall: realmHallOpen,
+    onEnterRealm: (realmId) => openRealmHall(realmId),
+    onCloseRealmHall: () => setRealmHallOpen(null),
+    onHerPage: (companionId) => {
+      setRealmHallOpen(null);
+      setRealmPageId(companionId);
+    },
+    onRealmRuins: (realmId) => {
+      setCurrentTab("expeditions");
+      setExpSubView("world");
+      setCourtReq(realmId);
+    },
+    onOpenHunt: () => handleActionJump("expeditions", "groves"),
+  };
+  const realmPageProps = (companionId: string): Partial<React.ComponentProps<typeof CompanionsView>> => ({
+    subTab: "roster",
+    onChangeSubTab: () => {},
+    pageBackLabel: "Her hall",
+    openCompanionId: companionId,
+    // Back from her page: her hall again (no journey: you are there).
+    onOpenCompanion: (id) => {
+      if (id) return setRealmPageId(id);
+      const realmId = getDomainCourtByCompanion(companionId)?.realmId;
+      setRealmPageId(null);
+      if (realmId && domainStage(game, realmId)) setRealmHallOpen({ realmId, quiet: true });
+    },
+    onGoToCourt: (realmId) => {
+      setRealmPageId(null);
+      if (domainStage(game, realmId)) openRealmHall(realmId, "arrive");
+    },
+  });
+
+  const onRealmDuel = game.activeCombat && game.activeCombat.mode !== "grove";
+  const combatSlip = currentTab !== (onRealmDuel ? "sovereigns" : "expeditions") && game.activeCombat && (
     <button
       type="button"
-      onClick={() => handleActionJump("expeditions", game.activeCombat?.mode === "grove" ? "groves" : "raids")}
+      onClick={() => (onRealmDuel ? handleActionJump("sovereigns") : handleActionJump("expeditions", "groves"))}
       className="pressable mb-3 flex min-h-[52px] w-full items-center gap-2.5 rounded-[2px_8px_8px_2px] border-l-4 border-vermilion bg-paper-4 px-3 py-2 text-left shadow-[0_1px_3px_rgba(20,20,30,0.15)]"
     >
       <Seal glyph="戰" tone="vermilion" size={26} />
@@ -4560,8 +4645,9 @@ export default function App() {
           />
         )}
 
-        {currentTab === "expeditions" && (
+        {(currentTab === "expeditions" || (currentTab === "sovereigns" && !realmPageId)) && (
           <ExpeditionsView
+            key={currentTab}
             protagonistName={game.protagonist.name}
             protagonistPortrait={protagonistPortraitUrl}
             protagonistFilter={economy.costume.portraitFilter}
@@ -4668,11 +4754,13 @@ export default function App() {
             onResolveCampaignChoice={handleResolveCampaignChoice}
             onLaunchCampaignBoss={handleLaunchCampaignBoss}
             onAbandonCampaign={handleAbandonCampaign}
+            {...(currentTab === "sovereigns" ? realmsTabProps : {})}
           />
         )}
 
-        {currentTab === "companions" && (
+        {(currentTab === "companions" || (currentTab === "sovereigns" && realmPageId)) && (
           <CompanionsView
+            key={currentTab}
             gameState={game}
             companions={game.companions}
             alignment={alignment}
@@ -4748,6 +4836,7 @@ export default function App() {
             onToggleFavoriteCompanion={handleToggleFavoriteCompanion}
             onToggleInnerCircle={(cid) => setGame((prev) => toggleInnerCircle(prev, cid) ?? prev)}
             onGiftItem={handleGiftTailoredItem}
+            {...(currentTab === "sovereigns" && realmPageId ? realmPageProps(realmPageId) : {})}
           />
         )}
         </FadeSwitch>
@@ -4756,7 +4845,7 @@ export default function App() {
       <BottomNav
         current={currentTab}
         onSelect={handleSelectTab}
-        badges={{ companions: unreadCompCount }}
+        badges={{ companions: unreadCompCount, sovereigns: realmsBadge }}
         open={navOpen}
         fresh={navFresh}
       />
@@ -4950,9 +5039,7 @@ export default function App() {
           onClose={() => setActiveChatId(null)}
           onOpenProfile={(cid) => {
             setActiveChatId(null);
-            setCompanionPageId(cid);
-            setCompSubTab("roster");
-            setCurrentTab("companions");
+            openCompanion(cid);
           }}
           onSelectDialogueOption={handleSelectDialogueOption}
           onTriggerMilestone={handleTriggerMilestone}

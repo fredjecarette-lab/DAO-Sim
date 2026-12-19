@@ -738,6 +738,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
           else setSubView("groves");
         }}
         onOpenSkill={onOpenSkill}
+        onPickFood={martialActions ? (id) => martialActions.setProvision(id) : undefined}
         onEmbark={(realmId) => {
           setPrepTargetId(null);
           setSteppedOut(null);

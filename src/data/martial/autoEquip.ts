@@ -5,6 +5,8 @@ import { canWear } from "../../game/martialEngine";
 import type { Companion, EquipPos, EquipSlot, GameState, GearInstance } from "../../types/game";
 import type { CombatStyle } from "../../types/martial";
 import { getEffectiveGearStats, isCompanionFavoredGear } from "../craftingData";
+import { calculateEconomyRates } from "../gameData";
+import { fightValue, heroSets, huntingZone, profileWith, withSetPieces } from "../../game/gearSets";
 import { COMPANION_SLOTS, HERO_POSITIONS, posSlot } from "./slots";
 
 /** One number to compare two pieces for the same slot (Power plus hunting and cultivation extras). */
@@ -58,6 +60,42 @@ export function bestHeroLoadout(state: GameState, style: CombatStyle): Partial<R
     }
   }
   return out;
+}
+
+/** The strongest pieces, then sets weighed in: a set's bonus can beat a slightly stronger stray piece (2 / 4 / 6
+ *  pieces of a ground's line, 2 / 3 / 5 of a maiden's regalia). Kept only when the loadout fights better as a whole. */
+export function smartHeroLoadout(state: GameState, style: CombatStyle): Partial<Record<EquipPos, string>> {
+  const base = bestHeroLoadout(state, style);
+  const rates = calculateEconomyRates(state);
+  const zone = huntingZone(state);
+  const score = (g: GearInstance) => gearScore(g, style);
+  let best = base;
+  let bestV = fightValue(profileWith(state, base, rates), zone);
+  const sets = heroSets(state);
+  // Two passes, so a line's pieces and a regalia's can share a loadout.
+  for (let pass = 0; pass < 2; pass++) {
+    const from = best;
+    for (const s of sets) {
+      for (const t of s.tiers) {
+        if (t.pieces > s.reach) break;
+        const cand = withSetPieces(state, from, s.key, t.pieces, score);
+        const v = fightValue(profileWith(state, cand, rates), zone);
+        if (v > bestV * 1.002) {
+          best = cand;
+          bestV = v;
+        }
+      }
+    }
+  }
+  return best;
+}
+
+/** Your loadout with a set's pieces put on, as many as its best bonus within reach asks (cheapest swaps first). */
+export function wearSetLoadout(state: GameState, style: CombatStyle, key: string): Partial<Record<EquipPos, string>> {
+  const s = heroSets(state).find((x) => x.key === key);
+  if (!s) return state.protagonistGear ?? {};
+  const goal = [...s.tiers].reverse().find((t) => t.pieces <= s.reach)?.pieces ?? s.reach;
+  return withSetPieces(state, state.protagonistGear ?? {}, key, Math.max(goal, s.worn), (g) => gearScore(g, style));
 }
 
 /** A companion's best weapon, robe and pendant (favored gear counts a little more). */

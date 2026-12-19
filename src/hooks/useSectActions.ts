@@ -4,7 +4,8 @@ import { canWear } from "../game/martialEngine";
 import { BUILDINGS, COSTUMES, CROPS, PILLS, REALMS, calculateEconomyRates, computeRomanceStage, isCostumeEligible } from "../data/gameData";
 import { BREAKTHROUGH_TUNING } from "../data/breakthrough";
 import { rememberGift } from "../game/giftKnowledge";
-import { bestCompanionLoadout, bestHeroLoadout } from "../data/martial/autoEquip";
+import { bestCompanionLoadout, smartHeroLoadout, wearSetLoadout } from "../data/martial/autoEquip";
+import { setName } from "../game/gearSets";
 import { getMartial } from "../game/martialEngine";
 import { claimBounty, refillBounties, swapBounty } from "../game/bounties";
 import type { EquipPos, GearAffixStat } from "../types/game";
@@ -503,13 +504,23 @@ export function useSectActions(
   const handleAutoEquipHero = () => {
     sound.harvest();
     setGame((prev) => {
-      const best = bestHeroLoadout(prev, getMartial(prev).style);
+      const best = smartHeroLoadout(prev, getMartial(prev).style);
       return {
         ...prev,
         protagonistGear: best,
         log: appendLog(prev.log, prev.day, `Auto-equipped your strongest gear (${Object.keys(best).length} pieces).`),
       };
     });
+  };
+
+  /** Put on a set's pieces you own, up to its best bonus within reach (Character › Hero, Sets). */
+  const handleWearSet = (key: string) => {
+    sound.harvest();
+    setGame((prev) => ({
+      ...prev,
+      protagonistGear: wearSetLoadout(prev, getMartial(prev).style, key),
+      log: appendLog(prev.log, prev.day, `Put on the ${setName(key)}.`),
+    }));
   };
 
   /** One companion's strongest weapon, robe and pendant from what nobody else wears. */
@@ -939,6 +950,7 @@ export function useSectActions(
     handleEquipProtagonist,
     handleEquipCompanion,
     handleAutoEquipHero,
+    handleWearSet,
     handleAutoEquipCompanion,
     handleTemperGear,
     gearCare,

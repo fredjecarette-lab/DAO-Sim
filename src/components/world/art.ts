@@ -57,6 +57,10 @@ const SHORT_NAMES: Record<string, string> = {
   starfall_citadel: "Starfall Citadel",
   ashfall_waystation: "Ashfall Waystation",
   cloudsea_market: "Cloud-Sea Market",
+  willow_ferry: "Willow Ferry",
+  inkstone_academy: "Inkstone Academy",
+  thousand_bell_monastery: "Thousand Bells",
+  moonwell_ghost_market: "Moonwell Market",
 };
 
 export function cityShortName(cityId: string, name: string): string {

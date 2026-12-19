@@ -65,6 +65,8 @@ interface ExpeditionsViewProps {
   /** The Realms tab: the sovereign's hall open now (with the journey there, when just arrived). */
   realmHall?: { realmId: string; journey?: string; quiet?: boolean } | null;
   onEnterRealm?: (realmId: string) => void;
+  /** A realm tapped on the World map: her hall on the Realms tab (or the tab itself, before her realm is yours). */
+  onOpenRealm?: (realmId: string) => void;
   onCloseRealmHall?: () => void;
   onHerPage?: (companionId: string) => void;
   /** A realm laid waste: its place on the World map. */
@@ -159,6 +161,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
   section = "world",
   realmHall,
   onEnterRealm,
+  onOpenRealm,
   onCloseRealmHall,
   onHerPage,
   onRealmRuins,
@@ -322,6 +325,8 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
       dialogZ={campaignDuel ? 57 : undefined}
         combatStyle={getMartial(gameState).style}
         combat={activeCombat}
+        game={gameState}
+        onPickFood={martialActions ? (id) => martialActions.setProvision(id) : undefined}
         spoils={
           activeCombat.outcome !== "victory" || activeCombat.mode !== "grove"
             ? null
@@ -416,6 +421,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
         {subView === "world" && (
           <WorldTravelView
             game={gameState}
+            onOpenRealm={onOpenRealm}
             now={now}
             grandGateLevel={grandGateLevel}
             onStartTravel={onStartTravel}

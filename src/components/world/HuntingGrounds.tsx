@@ -59,7 +59,7 @@ import { gazetteerReady } from "../../game/gazetteers";
 import { featureOpen } from "../../game/storyUnlocks";
 import { artFor } from "../../data/artRegistry";
 import { CreatureArt, HuntStage } from "./HuntStage";
-import { FoodSheet } from "./FoodSheet";
+import { FoodButton, FoodSheet } from "./FoodSheet";
 import { HuntCompanionBlock, type HuntRef } from "./HuntCompanion";
 import { huntPerks } from "../../data/martial/huntCompanions";
 import { emitItemBurst } from "../RewardFlyOverlay";
@@ -894,21 +894,3 @@ const MonsterSheet: React.FC<{
 };
 
 /** The food you eat in this fight, at a glance: its picture and how many are left; tap to choose another. */
-const FoodButton: React.FC<{ dish?: ReturnType<typeof getDish>; count: number; empty: boolean; onClick: () => void }> = ({ dish, count, empty, onClick }) => (
-  <button
-    type="button"
-    onClick={onClick}
-    aria-label={dish ? `Food: ${dish.name}, ${count} left. Choose food` : "Choose food"}
-    className={cx(
-      "pressable relative grid h-10 w-10 shrink-0 place-items-center rounded-lg border bg-paper-4",
-      empty ? "border-vermilion/50" : "border-ink/15"
-    )}
-  >
-    {dish ? <ItemIcon kind="dish" itemKey={dish.id} size={30} bare /> : <span className={cx("font-seal text-[18px] leading-none", empty ? "text-vermilion" : "text-ink-3")}>食</span>}
-    {dish && (
-      <span className="absolute -bottom-1 -right-1 min-w-[18px] rounded-full bg-ink px-1 text-center text-[9.5px] font-bold leading-[15px] tabular-nums text-paper-2">
-        {count > 999 ? "999+" : count}
-      </span>
-    )}
-  </button>
-);

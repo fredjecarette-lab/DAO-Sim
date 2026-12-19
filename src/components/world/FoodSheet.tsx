@@ -3,10 +3,10 @@
 import React from "react";
 import { dishHeal } from "../../game/combatMath";
 import { featureOpen } from "../../game/storyUnlocks";
-import { DISHES } from "../../data/skills/recipes";
+import { DISHES, getDish } from "../../data/skills/recipes";
 import type { GameState } from "../../types/game";
 import { formatNum } from "../../utils/formatNum";
-import { Button, ItemIcon, Seal, Sheet } from "../ui";
+import { Button, ItemIcon, Seal, Sheet, cx } from "../ui";
 
 export const FoodSheet: React.FC<{
   game: GameState;
@@ -14,11 +14,13 @@ export const FoodSheet: React.FC<{
   onClose: () => void;
   onPick: (id: string | null) => void;
   onOpenCooking?: () => void;
-}> = ({ game, open, onClose, onPick, onOpenCooking }) => {
+  /** Opened from inside a full-screen scene (a campaign's duel). */
+  overScene?: boolean;
+}> = ({ game, open, onClose, onPick, onOpenCooking, overScene }) => {
   const owned = DISHES.filter((d) => (game.lifeSkills?.dishes[d.id] ?? 0) > 0 && d.heal > 0).sort((a, b) => b.heal - a.heal);
   const current = game.lifeSkills?.provisionDishId;
   return (
-    <Sheet open={open} onClose={onClose} title="Food" subtitle="Eaten first · then other dishes, best first">
+    <Sheet open={open} onClose={onClose} overScene={overScene} title="Food" subtitle="Eaten first · then other dishes, best first">
       {owned.length === 0 ? (
         <div className="space-y-2">
           <p className="text-[12.5px] text-ink-2">No cooked dishes{featureOpen(game, "kitchen") ? " · Spirit Kitchen" : ""}</p>
@@ -45,5 +47,39 @@ export const FoodSheet: React.FC<{
         </ul>
       )}
     </Sheet>
+  );
+};
+
+/** The chosen dish as a small tile with its count (red 食 when the bag holds no food); tap to choose. */
+export const FoodButton: React.FC<{ dish?: ReturnType<typeof getDish>; count: number; empty: boolean; onClick: () => void }> = ({ dish, count, empty, onClick }) => (
+  <button
+    type="button"
+    onClick={onClick}
+    aria-label={dish ? `Food: ${dish.name}, ${count} left. Choose food` : "Choose food"}
+    className={cx(
+      "pressable relative grid h-10 w-10 shrink-0 place-items-center rounded-lg border bg-paper-4",
+      empty ? "border-vermilion/50" : "border-ink/15"
+    )}
+  >
+    {dish ? <ItemIcon kind="dish" itemKey={dish.id} size={30} bare /> : <span className={cx("font-seal text-[18px] leading-none", empty ? "text-vermilion" : "text-ink-3")}>食</span>}
+    {dish && (
+      <span className="absolute -bottom-1 -right-1 min-w-[18px] rounded-full bg-ink px-1 text-center text-[9.5px] font-bold leading-[15px] tabular-nums text-paper-2">
+        {count > 999 ? "999+" : count}
+      </span>
+    )}
+  </button>
+);
+
+/** The food tile wired to the sheet, for places that only need the choice (the duel's controls). */
+export const FoodPicker: React.FC<{ game: GameState; onPick: (id: string | null) => void; overScene?: boolean }> = ({ game, onPick, overScene }) => {
+  const [open, setOpen] = React.useState(false);
+  const dish = getDish(game.lifeSkills?.provisionDishId);
+  const count = dish ? game.lifeSkills.dishes[dish.id] ?? 0 : 0;
+  const total = Object.values(game.lifeSkills?.dishes ?? {}).reduce((s, v) => s + (v ?? 0), 0);
+  return (
+    <>
+      <FoodButton dish={dish && count > 0 ? dish : undefined} count={count} empty={total === 0} onClick={() => setOpen(true)} />
+      <FoodSheet game={game} open={open} onClose={() => setOpen(false)} onPick={onPick} overScene={overScene} />
+    </>
   );
 };

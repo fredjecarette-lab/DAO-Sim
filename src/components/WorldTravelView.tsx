@@ -88,6 +88,8 @@ interface WorldTravelViewProps {
   hallQuiet?: boolean;
   /** Her page, opened from her hall (the Realms tab). */
   onHerPage?: (companionId: string) => void;
+  /** A realm on the map: her hall on the Realms tab. */
+  onOpenRealm?: (realmId: string) => void;
 }
 
 type CityTab = "merchant" | "sell" | "guild" | "npcs";
@@ -143,6 +145,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
   journey,
   hallQuiet,
   onHerPage,
+  onOpenRealm,
 }) => {
   const [inside, setInside] = useState(false);
   const [cityTab, setCityTab] = useState<CityTab>("merchant");
@@ -751,124 +754,6 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
         />
       )}
 
-      {/* Realm outposts */}
-      <ScrollHeader
-        title="Realm outposts"
-        meta={completedRealms.length === 0 ? "none yet" : `${activeOutpostCount}/${MAX_ACTIVE_OUTPOSTS} active`}
-        className="mb-0 mt-1"
-      />
-      {completedRealms.length === 0 ? (
-        <p className="-mt-2 flex items-center gap-1.5 px-0.5 text-[12px] leading-snug text-ink-3">
-          <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          Needs a won campaign · traders, idle outpost
-        </p>
-      ) : (
-      <Panel>
-        {(
-          <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
-            {completedRealms.map((realm) => {
-              const outpost = REALM_OUTPOSTS[realm.id];
-              const isActive = Boolean(game.realmOutposts?.[realm.id]?.active);
-              const isHere = here === realm.id;
-              const status = game.realmStatus?.[realm.id] ?? "allied";
-              const travelingHere = activeTravel?.targetId === realm.id;
-              if (sleek)
-                return (
-                  <li
-                    key={realm.id}
-                    ref={(el) => {
-                      cardRefs.current[realm.id] = el;
-                    }}
-                    className={cx("flex items-center gap-3 py-2.5 first:pt-0 last:pb-0 transition-shadow duration-300", focusId === realm.id && "shadow-[inset_0_0_0_2px_var(--gold)]")}
-                  >
-                    {outpost ? <ItemIcon kind="resource" itemKey={outpost.primaryDrop.key} size={44} info /> : <Seal glyph="域" tone="muted" size={44} />}
-                    <div className="min-w-0 flex-1">
-                      <div className="truncate text-[14px] font-semibold leading-tight text-ink">{realm.name}</div>
-                      <div className="mt-1 flex flex-wrap items-center gap-1">
-                        <Tag tone={status === "dominated" ? "violet" : status === "destroyed" ? "vermilion" : "jade"}>
-                          <span className="capitalize">{status}</span>
-                        </Tag>
-                        <Tag>{formatDuration(planFor(realm.id).seconds * 1000)}</Tag>
-                        {isActive && <Tag tone="jade">Gathering</Tag>}
-                        {isHere && <Tag tone="vermilion">Here</Tag>}
-                      </div>
-                    </div>
-                    {isHere ? (
-                      <Button variant="ghost" size="sm" className="shrink-0" onClick={() => setInside(true)}>
-                        Enter
-                      </Button>
-                    ) : (
-                      <Button variant="ghost" size="sm" className="shrink-0" disabled={Boolean(activeTravel)} onClick={() => onStartTravel(realm.id, "realm")}>
-                        {travelingHere ? "En route" : "Travel"}
-                      </Button>
-                    )}
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className={cx("shrink-0", !isActive && activeOutpostCount < MAX_ACTIVE_OUTPOSTS && "!text-vermilion")}
-                      disabled={!isActive && activeOutpostCount >= MAX_ACTIVE_OUTPOSTS}
-                      onClick={() => onToggleRealmOutpost(realm.id)}
-                    >
-                      {isActive ? "Pause" : "Deploy"}
-                    </Button>
-                  </li>
-                );
-              return (
-                <li
-                  key={realm.id}
-                  ref={(el) => {
-                    cardRefs.current[realm.id] = el;
-                  }}
-                  className={cx("py-3 first:pt-0 last:pb-0 transition-shadow duration-300", focusId === realm.id && "shadow-[inset_0_0_0_2px_var(--gold)]")}
-                >
-                  <div className="flex items-center gap-3">
-                    {outpost ? (
-                      <ItemIcon kind="resource" itemKey={outpost.primaryDrop.key} size={44} info />
-                    ) : (
-                      <Seal glyph="域" tone="muted" size={44} />
-                    )}
-                    <div className="min-w-0 flex-1">
-                      <div className="truncate text-[13.5px] font-semibold text-ink">{realm.name}</div>
-                      <div className="flex flex-wrap items-center gap-1 text-[11.5px] text-ink-3">
-                        <span className="capitalize">{status}</span>
-                        <span aria-hidden="true">·</span>
-                        <span className="tabular-nums">{formatDuration(planFor(realm.id).seconds * 1000)}</span>
-                        {isActive && <Tag tone="jade">Gathering</Tag>}
-                        {isHere && <Tag tone="vermilion">Here</Tag>}
-                      </div>
-                    </div>
-                  </div>
-                  <div className="mt-2 grid grid-cols-2 gap-2">
-                    {isHere ? (
-                      <Button variant="ghost" size="sm" onClick={() => setInside(true)}>
-                        Enter
-                      </Button>
-                    ) : (
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        disabled={Boolean(activeTravel)}
-                        onClick={() => onStartTravel(realm.id, "realm")}
-                      >
-                        {travelingHere ? "On the road" : "Travel here"}
-                      </Button>
-                    )}
-                    <Button
-                      variant={isActive ? "ghost" : "primary"}
-                      size="sm"
-                      disabled={!isActive && activeOutpostCount >= MAX_ACTIVE_OUTPOSTS}
-                      onClick={() => onToggleRealmOutpost(realm.id)}
-                    >
-                      {isActive ? "Pause outpost" : "Deploy outpost"}
-                    </Button>
-                  </div>
-                </li>
-              );
-            })}
-          </Stagger>
-        )}
-      </Panel>
-      )}
       <PlaceSheet
         node={selected}
         game={game}
@@ -892,6 +777,15 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
           setFocusId(selected.id);
           setSelectedPlace(null);
         }}
+        onOpenRealm={
+          onOpenRealm && selected?.kind === "realm"
+            ? () => {
+                const id = selected.id;
+                setSelectedPlace(null);
+                onOpenRealm(id);
+              }
+            : undefined
+        }
       />
     </div>
   );

@@ -40,6 +40,8 @@ interface PlaceSheetProps {
   onTravel: (teleport: boolean) => void;
   /** Scroll to this place's card in the lists below the map. */
   onShowCard: () => void;
+  /** Her realm: the journey into her hall on the Realms tab (or the tab itself while her campaign waits). */
+  onOpenRealm?: () => void;
 }
 
 /** Details of a place picked on the ink travel map: travel, teleport or enter. */
@@ -55,6 +57,7 @@ export const PlaceSheet: React.FC<PlaceSheetProps> = ({
   onEnter,
   onTravel,
   onShowCard,
+  onOpenRealm,
 }) => {
   const city = node ? CITIES.find((c) => c.id === node.id) : undefined;
   const realm = node ? REALM_TARGETS.find((t) => t.id === node.id) : undefined;
@@ -76,6 +79,8 @@ export const PlaceSheet: React.FC<PlaceSheetProps> = ({
     ? `${node.status[0].toUpperCase()}${node.status.slice(1)} realm · ${REALM_OUTPOSTS[node.id]?.outpostName ?? "outpost"}`
     : "Unconquered realm";
   const isHere = node?.id === here;
+  // A realm with a sovereign (or one not yet won) is reached from the Realms tab; a ruined realm keeps its road.
+  const viaRealms = Boolean(node?.kind === "realm" && realm && onOpenRealm && (domainStage(game, realm.id) || !node.status));
   const teleportRealm = REALMS[6]?.name ?? "Nascent Soul";
 
   return (
@@ -106,7 +111,11 @@ export const PlaceSheet: React.FC<PlaceSheetProps> = ({
           )}
           {node.kind === "city" && city && <p className="text-[12.5px] leading-relaxed text-ink-2">{cityDesc(game, city)}</p>}
 
-          {isHere ? (
+          {viaRealms ? (
+            <Button variant="primary" size="lg" block onClick={onOpenRealm}>
+              {node.status ? "Journey to her hall ›" : "Her campaign · Realms ›"}
+            </Button>
+          ) : isHere ? (
             <div className="flex items-center gap-2.5 rounded-lg bg-paper-4 px-3 py-2">
               <Seal glyph="此" tone="vermilion" size={26} />
               <p className="min-w-0 flex-1 text-[13px] font-semibold text-ink">Here</p>
@@ -121,7 +130,7 @@ export const PlaceSheet: React.FC<PlaceSheetProps> = ({
               <Seal glyph="鎖" tone="muted" size={26} />
               <p className="min-w-0 flex-1 text-[12.5px] text-ink-2">
                 {node.kind === "realm"
-                  ? "Needs its campaign won · World › Campaigns"
+                  ? "Needs its campaign won · Realms"
                   : `Needs ${node.lockReason ?? "a higher Grand Gate"}`}
               </p>
             </div>
@@ -153,7 +162,7 @@ export const PlaceSheet: React.FC<PlaceSheetProps> = ({
             </div>
           ) : null}
 
-          {node.kind !== "sect" && !node.locked && (
+          {node.kind === "city" && !node.locked && (
             <Button variant="quiet" size="sm" block onClick={onShowCard}>
               Show in list ›
             </Button>

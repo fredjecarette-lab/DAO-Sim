@@ -88,6 +88,22 @@ export const ITEM_LORE_B4: Record<string, [string, string]> = {
     "The mantle floats higher when its wearer is content and drags in the dust when they sulk. Cloud-Sea merchants read their customers by the hems.",
     "Skywhales are said to sing to anyone wearing one. A merchant prince in such a mantle once crossed the whole Cloud Sea on a whale’s back, by invitation.",
   ],
+  "gear:willow_silkrunner_sash": [
+    "Every pocket is sewn to open only on the tide it was cut for. Ferry customs officers have learned to search a runner twice, six hours apart, and still come up empty.",
+    "Ghost-willow silk sways when there is no wind, toward whatever its wearer is hiding. Good smugglers learn to stand still. The best learn to hide nothing worth finding.",
+  ],
+  "gear:inkstone_vermilion_seal_ring": [
+    "The seal face is carved with a single character: fail. Examiners press it so often that the ring wears smooth, and a smooth ring is the proudest thing an old proctor owns.",
+    "Pressed in plain water instead of vermilion, the seal leaves a mark only the failed can see. Ash Lane booksellers swear by it for finding the essays worth saving.",
+  ],
+  "gear:bell_stair_ward": [
+    "The rim rings a heartbeat before a blow lands, never after. Monks who wear one move before they know why, and call it listening.",
+    "Each ward is cast from a bell a pilgrim left behind on the stair. On quiet nights it hums the note of the step where that pilgrim turned back.",
+  ],
+  "gear:moonwell_memory_lantern": [
+    "Lit in an empty room, it shows the room as it was remembered last: a table set for guests, a cradle, a quarrel. It has never shown anyone a room as it is.",
+    "The grave merchants will not buy one back at any price. They say a lantern that has seen your memories keeps them, and they have enough of those already.",
+  ],
   "gear:frost_wolf_cloak": [
     "The pelt sheds only in battle. Northern veterans count the white hairs on their tent floors to judge how close the last fight came.",
     "A frost wolf mantle buried with its wearer is said to dig itself out. Northern shepherds leave meat at old graves for the pelts that still keep watch.",

@@ -4756,6 +4756,8 @@ export default function App() {
             onResolveCampaignChoice={handleResolveCampaignChoice}
             onLaunchCampaignBoss={handleLaunchCampaignBoss}
             onAbandonCampaign={handleAbandonCampaign}
+            // A realm on the map: her hall (the journey there), else the Realms tab where her campaign waits.
+            onOpenRealm={(realmId) => (domainStage(game, realmId) ? openRealmHall(realmId) : setCurrentTab("sovereigns"))}
             {...(currentTab === "sovereigns" ? realmsTabProps : {})}
           />
         )}

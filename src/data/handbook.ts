@@ -97,7 +97,7 @@ export const HANDBOOK: HandbookChapter[] = [
       {
         heading: "The story leads",
         paras: [
-          "In a new game the tale opens the game: the Sect, the World, the halls and the other tabs appear as the main story reaches them. Each scene that brings something new says so (**Opened**), gives you one thing to do there, and its **Go** takes you to it. The tab it opened glows until you have done it. Until a hall stands, nothing asks for what it makes: campaigns, tales and mandates leave out dishes, pills or talismans until the Kitchen, Alchemy Hall or Talisman Pavilion is open.",
+          "In a new game the tale opens the game: the Sect, the World, the halls and the other tabs appear as the main story reaches them. Each scene that brings something new says so (**Opened**), gives you one thing to do there, and its **Go** takes you to it. The tab it opened glows until you have done it. Until a hall stands, nothing asks for what it makes: campaigns, tales and mandates leave out dishes, pills or talismans until the Kitchen, Alchemy Hall or Talisman Pavilion is open. Everything is open by **Chapter V** (the Samsara Wheel, rebirth, by Chapter IX); tapping something still shut says which chapter opens it. The Living Pulse (your court's whispers) opens with your first companion.",
           "Scenes that teach something never wait; the others rest a while after the last (20 minutes in Chapters II and III, an hour after).",
         ],
       },

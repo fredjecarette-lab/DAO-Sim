@@ -354,3 +354,21 @@ export function placeOpen(state: StoryPlace, tab: JumpTarget, sub?: string): boo
   }
   return subTabOpen(state, tab, sub.split(":")[0]);
 }
+
+/** For a place the tale hasn't opened: the scene that opens it and its chapter (a short "opens with" note). */
+export function placeOpensWith(state: StoryPlace, tab: JumpTarget, sub?: string): { label: string; chapter: number; title: string } | null {
+  if (!state.storyLed || placeOpen(state, tab, sub)) return null;
+  // Any one of a tab's (or sub-tab's) features opens it, so the first of them to come is the one that counts.
+  const first = (fs: StoryFeature[]) =>
+    fs.filter((f) => OPENED_AT.has(f)).reduce<StoryFeature | null>((a, b) => (!a || OPENED_AT.get(b)! < OPENED_AT.get(a)! ? b : a), null);
+  let f: StoryFeature | null = null;
+  if (tab !== "journal" && !tabOpen(state, tab as TabId)) f = first(TAB_FEATURES[tab as TabId] ?? []);
+  else if (sub && tab === "sect") {
+    const [screen, inner] = sub.split(":");
+    const hall = SECT_SCREEN_HALL[screen];
+    f = screen === "throne" ? "throne" : inner === "refine" ? "refine" : hall ? HALL_FEATURE[hall] ?? null : null;
+  } else if (sub) f = first(SUB_FEATURES[tab]?.[sub.split(":")[0]] ?? []);
+  const at = f ? OPENED_AT.get(f) : undefined;
+  if (!f || at === undefined) return null;
+  return { label: FEATURE_INFO[f].label, chapter: ORDER[at].ch + 1, title: ORDER[at].beat.title };
+}

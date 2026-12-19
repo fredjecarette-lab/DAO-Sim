@@ -2797,48 +2797,94 @@ html[data-idle] .arms-rung-yours > button::after { animation-play-state: paused;
 .ascent-here { box-shadow: 0 0 12px color-mix(in srgb, var(--gold) 55%, transparent); }
 
 /* ---------------------------------------------------------------------------------------------- the seasons
- * SeasonWeather (components/seasons/SeasonWeather.tsx): snow, blossom, fireflies, leaves over a scene, and a faint
+ * SeasonWeather (components/seasons/SeasonWeather.tsx): snow, cherry blossom, sun rays, small leaves over a scene, and a faint
  * wash of the season's light. Transform and opacity only. */
 .sw-wash { opacity: 0.18; mix-blend-mode: soft-light; }
 .sw-winter .sw-wash { background: linear-gradient(180deg, #dbe8ff 0%, transparent 70%); opacity: 0.32; }
 .sw-spring .sw-wash { background: linear-gradient(180deg, #ffd6e4 0%, transparent 75%); }
-.sw-summer .sw-wash { background: linear-gradient(0deg, #ffd27a 0%, transparent 70%); }
+.sw-summer .sw-wash { background: linear-gradient(200deg, #ffe39a 0%, transparent 65%); opacity: 0.3; }
 .sw-autumn .sw-wash { background: linear-gradient(180deg, #ffb35c 0%, transparent 80%); opacity: 0.24; }
-.sw-bit {
+/* Falling bits ride a column as tall as the scene (.sw-col falls its own height) and sway and tumble inside it
+ * (.sw-flake), so a tall scene and a small painting both get the whole fall. */
+.sw-col {
   position: absolute;
-  top: -8%;
-  display: block;
+  top: -6%;
+  height: 100%;
+  width: 0;
   will-change: transform, opacity;
   animation: sw-fall linear infinite;
 }
-.sw-winter .sw-bit { width: 4px; height: 4px; border-radius: 999px; background: #fff; box-shadow: 0 0 3px rgba(255, 255, 255, 0.8); }
-.sw-spring .sw-bit { width: 7px; height: 5px; border-radius: 70% 0 70% 0; background: #f7b6cb; animation-name: sw-drift; }
-.sw-autumn .sw-bit { width: 8px; height: 6px; border-radius: 80% 0 80% 0; background: #d9762b; animation-name: sw-drift; }
-.sw-autumn .sw-bit:nth-child(3n) { background: #b5432a; }
-.sw-autumn .sw-bit:nth-child(4n) { background: #e0a83a; }
-.sw-summer .sw-bit { width: 4px; height: 4px; border-radius: 999px; background: #f4f19a; box-shadow: 0 0 6px 2px rgba(236, 240, 120, 0.7); animation-name: sw-glow; }
-@keyframes sw-fall {
-  0% { transform: translate3d(0, 0, 0) scale(var(--sw-s, 1)); opacity: 0; }
-  10% { opacity: 0.9; }
-  50% { transform: translate3d(10px, 85px, 0) scale(var(--sw-s, 1)); }
-  90% { opacity: 0.9; }
-  100% { transform: translate3d(-4px, 175px, 0) scale(var(--sw-s, 1)); opacity: 0; }
+.sw-flake {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  will-change: transform;
+  animation: sw-sway ease-in-out infinite alternate;
 }
-@keyframes sw-drift {
-  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(var(--sw-s, 1)); opacity: 0; }
-  10% { opacity: 0.95; }
-  35% { transform: translate3d(18px, 60px, 0) rotate(120deg) scale(var(--sw-s, 1)); }
-  70% { transform: translate3d(-6px, 120px, 0) rotate(240deg) scale(var(--sw-s, 1)); }
-  90% { opacity: 0.9; }
-  100% { transform: translate3d(12px, 175px, 0) rotate(330deg) scale(var(--sw-s, 1)); opacity: 0; }
+.sw-winter .sw-flake { width: 4px; height: 4px; border-radius: 999px; background: #fff; box-shadow: 0 0 3px rgba(255, 255, 255, 0.8); animation-name: sw-sway-soft; }
+/* Spring: cherry blossom petals tumbling, now and then a whole flower. */
+.sw-spring .sw-flake { width: 8px; height: 10px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 12'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='0' y2='0'%3E%3Cstop offset='0' stop-color='%23fff4f7'/%3E%3Cstop offset='1' stop-color='%23f49ab8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M5 12C1.4 9.4 0 5.6 1.8 2.3 2.8.6 4 .8 5 2.6 6 .8 7.2.6 8.2 2.3 10 5.6 8.6 9.4 5 12Z' fill='url(%23g)'/%3E%3C/svg%3E") center / contain no-repeat; animation-name: sw-tumble; }
+.sw-spring .sw-col:nth-child(5n) .sw-flake { width: 13px; height: 13px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg fill='%23fbd3df'%3E%3Cpath id='p' d='M0 0C-4-3-4-8-1.5-10.5L0-9 1.5-10.5C4-8 4-3 0 0Z'/%3E%3Cuse href='%23p' transform='rotate(72)'/%3E%3Cuse href='%23p' transform='rotate(144)'/%3E%3Cuse href='%23p' transform='rotate(216)'/%3E%3Cuse href='%23p' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='2.2' fill='%23e86a92'/%3E%3C/svg%3E"); }
+/* Autumn: small leaves, mostly maple, in rust, red and gold. */
+.sw-autumn .sw-flake {
+  width: 12px; height: 12px; background: #c8642a;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l1.7 5 3.6-2.2-.9 4.7 5.1-.6-3 3.7 1.9 1.6-5.6 1.2-1.6 3.6-.3 4h-1.8l-.3-4-1.6-3.6-5.6-1.2 1.9-1.6-3-3.7 5.1.6-.9-4.7 3.6 2.2z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l1.7 5 3.6-2.2-.9 4.7 5.1-.6-3 3.7 1.9 1.6-5.6 1.2-1.6 3.6-.3 4h-1.8l-.3-4-1.6-3.6-5.6-1.2 1.9-1.6-3-3.7 5.1.6-.9-4.7 3.6 2.2z'/%3E%3C/svg%3E") center / contain no-repeat;
+  animation-name: sw-tumble;
+}
+.sw-autumn .sw-col:nth-child(3n) .sw-flake { background: #a8392a; }
+.sw-autumn .sw-col:nth-child(4n) .sw-flake { background: #d9a03a; -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5C18.5 7 18.5 16 12.6 21v2h-1.2v-2C5.5 16 5.5 7 12 1.5z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5C18.5 7 18.5 16 12.6 21v2h-1.2v-2C5.5 16 5.5 7 12 1.5z'/%3E%3C/svg%3E"); width: 9px; }
+/* Summer: soft rays of sun slanting in, golden motes drifting in the light. */
+.sw-sunray {
+  position: absolute;
+  top: -30%;
+  height: 160%;
+  display: block;
+  background: linear-gradient(90deg, transparent, rgba(255, 232, 160, 0.4) 30%, rgba(255, 246, 210, 0.62) 50%, rgba(255, 232, 160, 0.4) 70%, transparent);
+  mix-blend-mode: screen;
+  transform-origin: 50% 0;
+  transform: rotate(24deg);
+  will-change: transform, opacity;
+  animation: sw-ray 10s ease-in-out infinite;
+}
+.sw-glint {
+  position: absolute;
+  display: block;
+  width: 3px; height: 3px; border-radius: 999px;
+  background: #fff3c4; box-shadow: 0 0 5px 1px rgba(255, 226, 140, 0.8);
+  will-change: transform, opacity;
+  animation: sw-glow ease-in-out infinite;
+}
+@keyframes sw-fall {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  8% { opacity: 0.95; }
+  88% { opacity: 0.9; }
+  100% { transform: translate3d(0, 108%, 0); opacity: 0; }
+}
+@keyframes sw-sway {
+  0% { transform: translate3d(-14px, 0, 0) rotate(-35deg) scale(var(--sw-s, 1)); }
+  100% { transform: translate3d(14px, 0, 0) rotate(35deg) scale(var(--sw-s, 1)); }
+}
+@keyframes sw-sway-soft {
+  0% { transform: translate3d(-6px, 0, 0) scale(var(--sw-s, 1)); }
+  100% { transform: translate3d(6px, 0, 0) scale(var(--sw-s, 1)); }
+}
+@keyframes sw-tumble {
+  0% { transform: translate3d(-16px, 0, 0) rotate(-50deg) rotateY(0deg) scale(var(--sw-s, 1)); }
+  50% { transform: translate3d(0, 4px, 0) rotate(10deg) rotateY(160deg) scale(var(--sw-s, 1)); }
+  100% { transform: translate3d(16px, 0, 0) rotate(60deg) rotateY(320deg) scale(var(--sw-s, 1)); }
+}
+@keyframes sw-ray {
+  0%, 100% { transform: rotate(24deg) translate3d(0, 0, 0); opacity: 0.5; }
+  50% { transform: rotate(26deg) translate3d(8px, 0, 0); opacity: 1; }
 }
 @keyframes sw-glow {
   0%, 100% { transform: translate3d(0, 0, 0) scale(var(--sw-s, 1)); opacity: 0; }
-  30% { opacity: 0.95; }
-  50% { transform: translate3d(14px, -10px, 0) scale(var(--sw-s, 1)); opacity: 0.4; }
-  70% { opacity: 1; }
-  85% { transform: translate3d(-8px, -18px, 0) scale(var(--sw-s, 1)); }
+  30% { opacity: 0.9; }
+  60% { transform: translate3d(12px, -16px, 0) scale(var(--sw-s, 1)); opacity: 0.5; }
+  80% { opacity: 0.9; }
+  90% { transform: translate3d(4px, -26px, 0) scale(var(--sw-s, 1)); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sw-bit { animation: none; opacity: 0.6; }
+  .sw-col, .sw-flake, .sw-sunray, .sw-glint { animation: none; opacity: 0.6; }
 }

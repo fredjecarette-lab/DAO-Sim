@@ -179,6 +179,21 @@ for (const it of placeable) {
     }
   }
 }
+// White background left inside cut-outs (under an arm, inside a loop) shows as white patches in dark mode:
+// clear it on the pictures just placed (scripts/cutout-gaps.py; skips pictures without transparency).
+const placedWebp = DRY ? [] : placeable.filter((i) => i.out?.endsWith(".webp")).map((i) => i.out!);
+if (placedWebp.length) {
+  try {
+    const log = execFileSync("python3", ["-I", path.join(ROOT, "scripts/cutout-gaps.py"), ...placedWebp], { encoding: "utf8" });
+    for (const line of log.split("\n").filter(Boolean)) {
+      const it = placeable.find((i) => line.startsWith(`${i.cat}/${i.id}:`));
+      if (it) it.notes.push(`white gaps cleared (${line.split(": ")[1]})`);
+    }
+  } catch (e) {
+    console.warn("cutout-gaps.py did not run (python3 with numpy, scipy and Pillow needed):", (e as Error).message.split("\n")[0]);
+  }
+}
+
 if (!DRY && texts.length) {
   const tdir = path.join(ROOT, "docs/gemini-content/incoming", batch);
   fs.mkdirSync(tdir, { recursive: true });

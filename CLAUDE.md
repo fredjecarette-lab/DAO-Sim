@@ -36,7 +36,9 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   (src/data/artRegistry.ts); no code needed to wire it.
 - **A zip from Gemini:** `npm run art-intake -- <zip>` (add `--dry` to check first). It places each picture,
   flags names the game doesn't know (with the closest real id), and writes a review sheet to
-  `art-review/<zip>.html/.png` for the owner. `npm run art-coverage` lists what's still missing
+  `art-review/<zip>.html/.png` for the owner. It also clears white background left inside cut-outs (under an arm,
+  inside a rope loop: white patches in dark mode) with `scripts/cutout-gaps.py`; painted white that looks like a gap
+  goes in its EXCLUDE list. Run it once per picture (a second run can eat painted white beside a cleared gap). `npm run art-coverage` lists what's still missing
   (`-- --missing` for the ids). A test fails if any picture's id no longer exists in the data.
 - Other pictures (portraits, illustrations) live in `src/assets/images`; `npm run optimize-images` converts
   JPG/PNG to WebP at quality 90 without shrinking.

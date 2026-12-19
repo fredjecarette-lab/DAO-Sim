@@ -13,6 +13,7 @@ import { GEAR_LINE_RECIPES, LEGENDARY_RECIPES } from "../../data/martial/gearLin
 import { CUB_BY_ZONE } from "../../data/martial/guardianMarks";
 import { WORK_TOGETHER } from "../../data/companions/workTogether";
 import { TRAIL_TREASURES } from "../../data/trails/riddles";
+import { seasonWriting } from "../../data/seasons";
 
 const TREASURE_BY_ID = new Map(TRAIL_TREASURES.map((t) => [t.id, t]));
 import { findMonster } from "../../game/martialEngine";
@@ -35,6 +36,7 @@ function slotLine(slot: LogSlot): string | undefined {
   if (slot.kind === "outfit") return OUTFIT_BY_SKILL.get(slot.ref.split(":")[0] as never)?.flavour;
   if (slot.kind === "joint") return WORK_TOGETHER[slot.ref]?.keepsake.line;
   if (slot.kind === "treasure") return TREASURE_BY_ID.get(slot.ref)?.line;
+  if (slot.kind === "lantern") { const d = seasonWriting(slot.ref)?.festival.keepsake.desc; return d ? personalize(d) : undefined; }
   return RECIPES.get(slot.ref)?.desc;
 }
 
@@ -76,6 +78,19 @@ export const LogSlotArt: React.FC<{ slot: LogSlot; found: boolean; size?: number
           <img src={art} alt="" draggable={false} className={cx("h-full w-full object-contain p-1", !found && "opacity-25 grayscale")} />
         ) : (
           <Seal glyph={t?.glyph ?? "寶"} tone={found ? "gold" : "muted"} size={Math.round(size * 0.55)} />
+        )}
+      </span>
+    );
+  }
+  if (slot.kind === "lantern") {
+    // A Lantern Festival's keepsake (keepsakes/lantern_<companion id>), else its seal.
+    const art = artFor("keepsakes", `lantern_${slot.ref}`, small);
+    return (
+      <span className={cx("log-trophy relative grid place-items-center overflow-hidden rounded-lg", found ? "log-found" : "log-empty")} style={{ width: size, height: size }}>
+        {art ? (
+          <img src={art} alt="" draggable={false} className={cx("h-full w-full object-contain p-1", !found && "opacity-25 grayscale")} />
+        ) : (
+          <Seal glyph="燈" tone={found ? "gold" : "muted"} size={Math.round(size * 0.55)} />
         )}
       </span>
     );

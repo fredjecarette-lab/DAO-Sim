@@ -4875,7 +4875,7 @@ export default function App() {
           her={game.companions.find((c) => c.id === eveWith)!}
           season={seasonNow().season}
           first={!eveTaken(game)}
-          onDone={() => setGame((prev) => shareEve(prev, eveWith))}
+          onDone={(answer) => setGame((prev) => shareEve(prev, eveWith, answer))}
           onClose={() => setEveWith(null)}
         />
       )}

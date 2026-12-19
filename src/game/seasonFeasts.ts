@@ -35,7 +35,7 @@ export function takeFestival(state: GameState, hostId: string, wish: FestivalWis
   const r = wishRewards(state)[wish];
   let next: GameState = {
     ...state,
-    seasons: { ...state.seasons, festivals: [...(state.seasons?.festivals ?? []), { week, id: hostId, wish }] },
+    seasons: { ...state.seasons, festivals: [...(state.seasons?.festivals ?? []), { week, id: hostId, wish, at: now }] },
     companions: state.companions.map((c) =>
       c.id === hostId
         ? { ...c, affection: Math.min(100, c.affection + 2 + (r.affection ?? 0)), trust: Math.min(100, c.trust + (r.trust ?? 0)) }
@@ -53,8 +53,8 @@ export function eveCompanions(state: GameState): Companion[] {
   return state.companions.filter((c) => c.recruited && c.gender === "female" && lingerieUnlocked(c) && Boolean(seasonWriting(c.id)?.nights));
 }
 
-/** Share Season's Eve with her: once a season. */
-export function shareEve(state: GameState, id: string, now = Date.now()): GameState {
+/** Share Season's Eve with her: once a season; `answer` is what you told her (her book retells it). */
+export function shareEve(state: GameState, id: string, answer?: number, now = Date.now()): GameState {
   const s = seasonNow(now);
   if ((state.seasons?.nights ?? []).some((n) => n.week === s.week)) return state;
   const her = state.companions.find((c) => c.id === id);
@@ -62,7 +62,7 @@ export function shareEve(state: GameState, id: string, now = Date.now()): GameSt
   const season: Season = s.season;
   return {
     ...state,
-    seasons: { ...state.seasons, nights: [...(state.seasons?.nights ?? []), { week: s.week, id, season }] },
+    seasons: { ...state.seasons, nights: [...(state.seasons?.nights ?? []), { week: s.week, id, season, answer, at: now }] },
     companions: state.companions.map((c) =>
       c.id === id ? { ...c, affection: Math.min(100, c.affection + T.eveAffection), trust: Math.min(100, c.trust + T.eveTrust) } : c
     ),

@@ -850,18 +850,28 @@ export function rosterPortrait(c: Companion, day = Math.floor(Date.now() / 86_40
   const ladder = COMPANION_ART_SETS[c.id] ?? [];
   const lingerieIdx = hasLingeriePose(c) ? LINGERIE_POSE_INDEX : -1;
   const cap = c.gender !== "female" ? Infinity : c.affection >= 55 && c.trust >= 45 ? Infinity : c.affection >= 35 && c.trust >= 25 ? 3 : 1;
-  const pool = [
-    ...ladder.filter((_, i) => i !== lingerieIdx && i <= cap),
-    ...openLooks(c, "mid").filter((p) => lookWornNow(p.slot)).map((p) => p.url),
-  ];
+  const worn = openLooks(c, "mid").filter((p) => lookWornNow(p.slot));
+  const pool = [...ladder.filter((_, i) => i !== lingerieIdx && i <= cap), ...worn.map((p) => p.url)];
   if (pool.length === 0) return c.portraitUrl;
   let h = 0;
   for (const ch of c.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  // The season shows: two days in three she wears one of this season's outfits (owner, Dec 2026).
+  const season = worn.filter((p) => p.slot && LOOK_WORN[p.slot] && LOOK_WORN[p.slot] !== "festival");
+  if (season.length && (day + h) % 3 !== 0) return season[(day + h) % season.length].url;
   return pool[(day + h) % pool.length];
 }
 
+/** Her two outfits of a season (looks/<id>_<slot> worn in it), as painted; ungated (callers check openLooks). */
+export function seasonLooks(c: Pick<Companion, "id">, season: string, size?: "mid"): Plate[] {
+  return [...LOOK_OUTFITS, ...SEASON_LOOKS].flatMap((o) => {
+    if (LOOK_WORN[o.id] !== season) return [];
+    const url = artFor("looks", `${c.id}_${o.id}`, size);
+    return url ? [{ url, label: o.name, slot: o.id }] : [];
+  });
+}
+
 /** Every outfit painted for her (looks/<id>_<outfit>), ungated: use openLooks wherever she is shown. */
-export const outfitLooks = (c: Pick<Companion, "id">): Plate[] => painted("looks", c.id, LOOK_OUTFITS);
+export const outfitLooks = (c: Pick<Companion, "id">): Plate[] => painted("looks", c.id, [...LOOK_OUTFITS, ...SEASON_LOOKS]);
 
 /** Bond scenes after which she is raised in your court (her elevation, the scene a wedding also needs). */
 const RAISED_SCENES = 5;
@@ -1229,7 +1239,10 @@ export function resolveConversationMoodIllustration(
       const looks = looksNow(c);
       const turn = allowed.indexOf(base) + Math.floor(Date.now() / 86_400_000);
       const k = turn % (allowed.length + looks.length);
-      if (k >= allowed.length) outfit = looks[k - allowed.length];
+      // Two days in three, one of this season's outfits (owner, Dec 2026: the seasons should show).
+      const seasonal = looks.filter((p) => p.slot && LOOK_WORN[p.slot] && LOOK_WORN[p.slot] !== "festival");
+      if (seasonal.length && turn % 3 !== 0) outfit = seasonal[turn % seasonal.length];
+      else if (k >= allowed.length) outfit = looks[k - allowed.length];
       else poseIndex = allowed[k];
     }
   } else {

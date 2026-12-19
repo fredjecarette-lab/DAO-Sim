@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import type { Companion, GameState } from "../../types/game";
 import { artFor } from "../../data/artRegistry";
 import { CROPS } from "../../data/gameData";
 import { seasonWriting } from "../../data/seasons";
 import type { FestivalDef, Season, SeasonNightDef } from "../../data/seasons/types";
-import { lingeriePortrait, seasonBoudoir } from "../../data/companionIllustrations";
-import { markArtSeen } from "../../game/artSeen";
+import { lingeriePortrait, openLooks, seasonBoudoir, seasonLooks } from "../../data/companionIllustrations";
+import { isNewArt, markArtSeen } from "../../game/artSeen";
 import { personalize } from "../../game/playerName";
 import { SEASON_INFO, SEASON_TUNING, cropsOfSeason, eveShared, eveTaken, festivalTaken, keptLanterns, seasonGreeter, seasonNow } from "../../game/seasons";
 import { eveCompanions, lanternHost, wishRewards, type WishReward } from "../../game/seasonFeasts";
@@ -13,6 +14,8 @@ import { formatNum } from "../../utils/formatNum";
 import { smallArt } from "../../utils/smallArt";
 import { Button, ItemIcon, Seal, Sheet, cx } from "../ui";
 import { DaoImg } from "../DaoImg";
+import { ArtView } from "../ArtView";
+import { NewArtMark } from "../ArtReveal";
 import { sceneText } from "../ui/SceneText";
 import { ParchmentDialog } from "../cultivate/ParchmentDialog";
 import { ThemeDivider } from "../companions/bookThemes";
@@ -45,6 +48,25 @@ export function festivalArt(c: Companion): { url?: string; plate: "wide" | "tall
 
 /** The keepsake's icon (keepsakes/lantern_<id>), else none (a seal stands in). */
 export const lanternIcon = (id: string) => artFor("keepsakes", `lantern_${id}`, true);
+
+/** Her outfits of this season once the bond shows her looks (openLooks), else none; `pick` turns between the two. */
+function dressOf(c: Companion, season: Season, pick = 0): { url: string; full: string; label: string }[] {
+  if (!c.recruited || openLooks(c).length === 0) return [];
+  const mid = seasonLooks(c, season, "mid");
+  const full = seasonLooks(c, season);
+  const out = mid.map((p, i) => ({ url: p.url, full: full[i]?.url ?? p.url, label: p.label }));
+  return pick % 2 && out.length > 1 ? [out[1], out[0]] : out;
+}
+
+/** A small 3:4 picture of her in this season's dress, else her face. */
+const DressThumb: React.FC<{ c: Companion; season: Season; className?: string }> = ({ c, season, className = "" }) => {
+  const d = dressOf(c, season, seasonNow().week + c.id.length)[0];
+  return (
+    <span className={cx("block shrink-0 overflow-hidden rounded-md bg-paper-3", className)}>
+      <DaoImg src={d?.url ?? smallArt(c.portraitUrl) ?? c.portraitUrl} alt="" className="h-full w-full object-cover object-top" />
+    </span>
+  );
+};
 
 // ---------------------------------------------------------------------------------------------- one story, page by page
 const SeasonStory: React.FC<{
@@ -200,7 +222,7 @@ export const FestivalScene: React.FC<{
 };
 
 // ---------------------------------------------------------------------------------------------- Season's Eve
-export const EveScene: React.FC<{ her: Companion; season: Season; first: boolean; onDone: () => void; onClose: () => void }> = ({ her, season, first, onDone, onClose }) => {
+export const EveScene: React.FC<{ her: Companion; season: Season; first: boolean; onDone: (answer: number) => void; onClose: () => void }> = ({ her, season, first, onDone, onClose }) => {
   const n: SeasonNightDef | undefined = seasonWriting(her.id)?.nights?.[season];
   if (!n) return null;
   const [front, back] = seasonBoudoir(her, season);
@@ -221,7 +243,7 @@ export const EveScene: React.FC<{ her: Companion; season: Season; first: boolean
       plate="tall"
       portrait={her.portraitUrl}
       name={her.name}
-      onChoose={() => first && onDone()}
+      onChoose={(i) => first && onDone(i)}
       onClose={onClose}
       doneLabel="Dawn"
       after={
@@ -242,6 +264,11 @@ export const SeasonCard: React.FC<{ game: GameState; open: boolean; onLater: () 
   const who = seasonGreeter(game);
   const line = who ? seasonWriting(who.id)?.turn[s.season] : undefined;
   const painting = artFor("seasons", s.season, "mid");
+  // Its copy is drawn; the Gallery keeps the painting itself.
+  useEffect(() => {
+    const whole = artFor("seasons", s.season);
+    if (open && whole) markArtSeen(whole);
+  }, [open, s.season]);
   return (
     <ParchmentDialog
       open={open && Boolean(who)}
@@ -266,9 +293,7 @@ export const SeasonCard: React.FC<{ game: GameState; open: boolean; onLater: () 
         {painting && <DaoImg src={painting} alt="" className="aspect-video w-full rounded-md object-cover" />}
         {who && (
           <div className="flex items-start gap-3">
-            <span className="block h-11 w-11 shrink-0 overflow-hidden rounded-full ring-2 ring-gold/70">
-              <DaoImg src={smallArt(who.portraitUrl) ?? who.portraitUrl} alt="" className="h-full w-full object-cover object-top" />
-            </span>
+            <DressThumb c={who} season={s.season} className="h-[88px] w-[66px] ring-1 ring-gold/60" />
             <div className="min-w-0">
               <p className="text-[12px] font-bold text-ink-3">{who.name}</p>
               <p className="whitespace-pre-wrap text-[14px] leading-relaxed text-ink">
@@ -297,6 +322,10 @@ export const SeasonSheet: React.FC<{
   const s = seasonNow();
   const info = SEASON_INFO[s.season];
   const painting = artFor("seasons", s.season, "mid");
+  useEffect(() => {
+    const whole = artFor("seasons", s.season);
+    if (open && whole) markArtSeen(whole);
+  }, [open, s.season]);
   const host = lanternHost(game);
   const taken = festivalTaken(game);
   const eves = eveCompanions(game);
@@ -319,7 +348,7 @@ export const SeasonSheet: React.FC<{
 
         {/* The Lantern Festival */}
         <div className={row}>
-          <Seal glyph="燈" tone="gold" size={30} />
+          {host ? <DressThumb c={host} season={s.season} className="h-12 w-9" /> : <Seal glyph="燈" tone="gold" size={30} />}
           <span className="min-w-0 flex-1">
             <span className="block text-[14px] font-bold leading-tight text-ink">Lantern Festival</span>
             <span className="block truncate text-[11.5px] text-ink-3">
@@ -360,18 +389,24 @@ export const SeasonSheet: React.FC<{
           )}
         </div>
         {choosing && (eveDone || s.eve) && eves.length > 0 && (
-          <div className="grid grid-cols-4 gap-2">
-            {eves.map((c) => (
-              <button key={c.id} type="button" onClick={() => onEve(c.id)} className="pressable flex flex-col items-center gap-1">
-                <span className="relative block h-14 w-14 overflow-hidden rounded-full ring-2 ring-gold/60">
-                  <DaoImg src={smallArt(c.portraitUrl) ?? c.portraitUrl} alt="" className="h-full w-full object-cover object-top" />
-                  {eveShared(game, c.id, s.season) && <span className="absolute inset-x-0 bottom-0 bg-ink/60 text-center text-[9px] font-bold text-white">again</span>}
-                </span>
-                <span className="w-full truncate text-center text-[11px] font-semibold text-ink-2">{c.name.split(" ").slice(-1)[0]}</span>
-              </button>
-            ))}
+          <div className="grid grid-cols-3 gap-2">
+            {eves.map((c) => {
+              const set = seasonBoudoir(c, s.season)[0];
+              return (
+                <button key={c.id} type="button" onClick={() => onEve(c.id)} className="pressable flex min-w-0 flex-col gap-1">
+                  <span className="relative block aspect-[3/4] w-full overflow-hidden rounded-md ring-1 ring-gold/50">
+                    <DaoImg src={set ?? smallArt(c.portraitUrl) ?? c.portraitUrl} alt="" className="h-full w-full object-cover object-top" />
+                    {eveShared(game, c.id, s.season) && <span className="absolute inset-x-0 bottom-0 bg-ink/60 py-0.5 text-center text-[10px] font-bold text-white">Again</span>}
+                  </span>
+                  <span className="w-full truncate text-center text-[11.5px] font-semibold text-ink-2">{c.name.split(" ").slice(-1)[0]}</span>
+                </button>
+              );
+            })}
           </div>
         )}
+
+        {/* The season's dress */}
+        <SeasonDress game={game} season={s.season} />
 
         {/* The garden */}
         <div>
@@ -404,6 +439,11 @@ export const SeasonSheet: React.FC<{
             </div>
             {pickedW && picked && (
               <div className="mt-2 rounded-md bg-paper-4 p-2.5">
+                {artFor("lantern", picked, "mid") && (
+                  <button type="button" onClick={() => onReplayFestival(picked)} className="pressable mb-2 block w-full overflow-hidden rounded-md">
+                    <DaoImg src={artFor("lantern", picked, "mid")!} alt="" className="aspect-video w-full object-cover" />
+                  </button>
+                )}
                 <p className="font-heading text-[13.5px] font-bold text-ink">{pickedW.festival.keepsake.name}</p>
                 <p className="mt-0.5 text-[12px] leading-snug text-ink-2">{sceneText(personalize(pickedW.festival.keepsake.desc))}</p>
                 <button type="button" onClick={() => onReplayFestival(picked)} className="mt-1.5 text-[12px] font-bold cta-link text-vermilion">
@@ -415,6 +455,46 @@ export const SeasonSheet: React.FC<{
         )}
       </div>
     </Sheet>
+  );
+};
+
+/** Everyone in this season's dress: a picture each (the two outfits turn by week); tap for both, whole. */
+const SeasonDress: React.FC<{ game: GameState; season: Season }> = ({ game, season }) => {
+  const [viewing, setViewing] = useState<string | null>(null);
+  const [, bump] = useState(0);
+  const week = seasonNow().week;
+  const people = game.companions.flatMap((c) => {
+    const d = dressOf(c, season, week + c.id.length);
+    return d.length ? [{ c, d }] : [];
+  });
+  if (!people.length) return null;
+  const open = people.find((p) => p.c.id === viewing);
+  return (
+    <div>
+      <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.1em] text-ink-3">{SEASON_INFO[season].name}’s dress · {people.length}</p>
+      <div className="grid grid-cols-4 gap-2">
+        {people.map(({ c, d }) => (
+          <button
+            key={c.id}
+            type="button"
+            data-art-tap
+            onClick={() => {
+              d.forEach((x) => markArtSeen(x.full));
+              setViewing(c.id);
+              bump((n) => n + 1);
+            }}
+            className="pressable flex min-w-0 flex-col gap-1"
+          >
+            <span className="relative block aspect-[3/4] w-full overflow-hidden rounded-md">
+              <DaoImg src={d[0].url} alt="" className="h-full w-full object-cover object-top" />
+              {d.some((x) => isNewArt(x.full)) && <NewArtMark />}
+            </span>
+            <span className="w-full truncate text-center text-[10.5px] font-semibold text-ink-2">{c.name.split(" ").slice(-1)[0]}</span>
+          </button>
+        ))}
+      </div>
+      {open && createPortal(<ArtView images={open.d.map((x) => ({ src: x.full }))} onClose={() => setViewing(null)} />, document.body)}
+    </div>
   );
 };
 
@@ -443,7 +523,7 @@ export const SeasonSlips: React.FC<{ game: GameState; onFestival: () => void; on
     <>
       {host && (
         <button type="button" onClick={onFestival} className={slip}>
-          <DaoImg src={smallArt(host.portraitUrl) ?? host.portraitUrl} alt="" className="h-9 w-9 shrink-0 rounded-md object-cover object-top" />
+          <DressThumb c={host} season={s.season} className="h-12 w-9" />
           <span className="min-w-0 flex-1">
             <span className="block truncate text-[13.5px] font-bold text-ink">Lantern Festival</span>
             <span className="block truncate text-[11.5px] text-ink-3">{host.name} waits with a lantern</span>

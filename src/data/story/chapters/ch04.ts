@@ -65,7 +65,7 @@ export const CH04: MainStoryChapterDef = {
       targetId: "gathering",
       target: 1,
       quick: true,
-      opens: ["gatherings", "pulse"],
+      opens: ["gatherings"],
       rewardInsight: 1,
       rewardStones: 490,
       rewardHerbs: { lotus: 2, orchid: 1 },

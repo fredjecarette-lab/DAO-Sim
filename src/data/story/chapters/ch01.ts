@@ -125,7 +125,8 @@ export const CH01: MainStoryChapterDef = {
       objectiveLabel: "Take in your first companion at the Mountain Gate",
       objectiveType: "recruited",
       target: 1,
-      opens: ["companions"],
+      // The court's whispers (Living Pulse) start with your first companion: they are hers to overhear.
+      opens: ["companions", "pulse"],
       rewardInsight: 1,
       rewardStones: 80,
       rewardHerbs: { grass: 2 },

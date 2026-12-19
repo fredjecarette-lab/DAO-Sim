@@ -1,4 +1,4 @@
-import { DEED_WORDS, FEATURE_INFO, STORY_VERSION, featureOpen, hallOpen, migrateStoryPlace, tabOpen, type StoryFeature } from "../src/game/storyUnlocks";
+import { DEED_WORDS, FEATURE_INFO, STORY_VERSION, featureOpen, featureScene, hallOpen, migrateStoryPlace, placeOpensWith, tabOpen, type StoryFeature } from "../src/game/storyUnlocks";
 import { BEAT_ORDER_V2, LEGACY_BEAT_ORDER } from "../src/data/story/legacyBeatOrder";
 import { applyWarSpoils, campaignStones, rollWarSpoils } from "../src/game/campaignSpoils";
 import { HEAVENS_FAVOUR_HEAL, heavensFavour, withInvaderTaunt, wornGearAvgTier } from "../src/game/invaderVoice";
@@ -5064,6 +5064,19 @@ test("a story-led game opens tabs and halls as the tale reaches them; older save
       const at = { ...s0, storyChapterIndex: ci, storyBeatIndex: bi };
       for (const f of b.opens ?? []) assert.ok(featureOpen(at, f), `${b.id} opens ${f}`);
     });
+});
+
+test("story gates: every system opens by Chapter V (Samsara by IX), and a shut place says when it opens", () => {
+  const chapterOf = (f: StoryFeature) => MAIN_STORY_CHAPTERS.findIndex((c) => c.beats.some((b) => b.id === featureScene(f)?.id)) + 1;
+  for (const f of Object.keys(FEATURE_INFO) as StoryFeature[]) assert.ok(chapterOf(f) <= (f === "samsara" ? 9 : 5), `${f} opens in chapter ${chapterOf(f)}`);
+  // The court's whispers come with the first companion, so a whisper never waits where you can't reach it.
+  assert.equal(featureScene("pulse")?.id, featureScene("companions")?.id);
+  const s0 = { ...defaultState(), storyLed: true } as GameState;
+  assert.equal(placeOpensWith(s0, "sect", "shadow")?.label, "The Sect", "a shut tab names the tab first");
+  const note = placeOpensWith({ ...s0, storyChapterIndex: 2, storyBeatIndex: 0 }, "sect", "shadow");
+  assert.equal(note?.label, "Shadow Hall");
+  assert.equal(note?.chapter, 4);
+  assert.equal(placeOpensWith({ ...s0, storyLed: undefined } as GameState, "sect", "shadow"), null, "an older save has nothing shut");
 });
 
 test("an older save keeps its place in the story when scenes are added around it", () => {

@@ -1,3 +1,4 @@
+import { featureOpen } from "../game/storyUnlocks";
 // Cultivation actions moved out of App.tsx unchanged. Each handler only needs the game state.
 
 import { fightCampaignStage } from "../game/campaignSkirmish";
@@ -364,6 +365,7 @@ export function useCultivationActions(
         }
       }
       if (
+        featureOpen(nextState, "pulse") &&
         nextState.livingEvents.filter((e) => !e.resolved).length < SOCIAL_PACING.maxWaitingWhispers &&
         canAutoWhisper(nextState) &&
         (!nextState.lastPulseAt || Date.now() - nextState.lastPulseAt >= 3 * 3600_000)

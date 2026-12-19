@@ -89,7 +89,7 @@ import type { LifeSkillsViewProps } from "./components/skills/LifeSkillsView";
 import { BottomNav } from "./components/shell/BottomNav";
 import { PROLOGUE_BODY, PROLOGUE_HOOKS, PROLOGUE_THOUGHT, PROLOGUE_TITLE } from "./data/story/prologue";
 import { beatNarration } from "./components/story/storyShared";
-import { featureOpen, freshTabs, openSub, placeOpen, sectScreenOpen, tabOpen } from "./game/storyUnlocks";
+import { featureOpen, freshTabs, openSub, placeOpen, placeOpensWith, sectScreenOpen, tabOpen } from "./game/storyUnlocks";
 import { MenuSheet } from "./components/shell/MenuSheet";
 import { SkillScreen } from "./components/skills/LifeSkillsView";
 import { Sheet } from "./components/ui";
@@ -982,6 +982,8 @@ export default function App() {
     const id = window.setInterval(() => {
       setGame((prev) => {
         if (!prev.protagonist.customized) return prev;
+        // No whispers before the tale opens the Living Pulse (they would wait where you can't reach them).
+        if (!featureOpen(prev, "pulse")) return prev;
         const unresolved = prev.livingEvents.filter((e) => !e.resolved).length;
         if (unresolved >= SOCIAL_PACING.maxWaitingWhispers) return prev;
         const now = Date.now();
@@ -1145,6 +1147,13 @@ export default function App() {
   // Jumps asked for from deep inside a sheet (utils/windowNav › requestJump).
   const jumpRef = useRef<(target: JumpTarget, subTab?: string) => void>(() => {});
   useEffect(() => onJumpRequest((tab, sub) => jumpRef.current(tab as JumpTarget, sub)), []);
+  const [shutNote, setShutNote] = useState<string | null>(null);
+  const shutTimer = useRef<number | undefined>(undefined);
+  const showShutNote = (text: string) => {
+    setShutNote(text);
+    window.clearTimeout(shutTimer.current);
+    shutTimer.current = window.setTimeout(() => setShutNote(null), 2600);
+  };
   const handleActionJump = (target: JumpTarget, subTab?: string) => {
     // Any navigation closes an in-place skill sheet.
     setSkillSheet(null);
@@ -1193,8 +1202,13 @@ export default function App() {
       if (featureOpen(game, "samsara")) setSamsaraOpen(true);
       return;
     }
-    // A place the tale hasn't opened yet (a story-led game) stays shut.
-    if (game.storyLed && !placeOpen(game, tab, sub)) return;
+    // A place the tale hasn't opened yet (a story-led game) stays shut, with a short note of when it opens
+    // (owner, Dec 2026: a tap that did nothing read as broken).
+    if (game.storyLed && !placeOpen(game, tab, sub)) {
+      const when = placeOpensWith(game, tab, sub);
+      showShutNote(when ? `${when.label} · opens in Chapter ${roman(when.chapter)}` : "Opens later in the tale");
+      return;
+    }
     if (openRoot) setRootOpen(true);
     setMenuOpen(false);
     if (tab === "journal") {
@@ -4846,6 +4860,19 @@ export default function App() {
         </FadeSwitch>
       </main>
 
+      {shutNote && (
+        // A place the tale hasn't opened yet: when it opens, just above the bottom bar.
+        <div
+          role="status"
+          className="anim-fade pointer-events-none fixed inset-x-0 z-[31] flex justify-center px-4"
+          style={{ bottom: "calc(var(--nav-h) + max(var(--safe-bottom), 8px) + 10px)" }}
+        >
+          <span className="flex items-center gap-2 rounded-full border border-gold/50 bg-[#1f1a16] px-3.5 py-2 text-[12.5px] font-semibold text-[#f3e9d6] shadow-lg">
+            <span className="font-seal text-[14px] leading-none text-gold" aria-hidden="true">鎖</span>
+            {shutNote}
+          </span>
+        </div>
+      )}
       <BottomNav
         current={currentTab}
         onSelect={handleSelectTab}

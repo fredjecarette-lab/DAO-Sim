@@ -1,3 +1,4 @@
+import { SeasonWeather } from "./SeasonWeather";
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import type { Companion, GameState } from "../../types/game";
@@ -290,7 +291,7 @@ export const SeasonCard: React.FC<{ game: GameState; open: boolean; onLater: () 
       }
     >
       <div className="space-y-3 py-1">
-        {painting && <DaoImg src={painting} alt="" className="aspect-video w-full rounded-md object-cover" />}
+        {painting && <SeasonPainting src={painting} season={s.season} />}
         {who && (
           <div className="flex items-start gap-3">
             <DressThumb c={who} season={s.season} className="h-[88px] w-[66px] ring-1 ring-gold/60" />
@@ -309,6 +310,14 @@ export const SeasonCard: React.FC<{ game: GameState; open: boolean; onLater: () 
     </ParchmentDialog>
   );
 };
+
+/** The season's painting with its weather drifting over it (snow, blossom, fireflies, leaves), as on the Abode. */
+const SeasonPainting: React.FC<{ src: string; season: Season }> = ({ src, season }) => (
+  <div className="relative aspect-video w-full overflow-hidden rounded-md">
+    <DaoImg src={src} alt="" className="gp-still absolute inset-0 h-full w-full object-cover" />
+    <SeasonWeather season={season} count={14} />
+  </div>
+);
 
 // ---------------------------------------------------------------------------------------------- the season sheet
 export const SeasonSheet: React.FC<{
@@ -344,7 +353,7 @@ export const SeasonSheet: React.FC<{
       leading={<Seal glyph={info.glyph} tone={info.tone} size={32} />}
     >
       <div className="space-y-4">
-        {painting && <DaoImg src={painting} alt="" className="aspect-video w-full rounded-md object-cover" />}
+        {painting && <SeasonPainting src={painting} season={s.season} />}
 
         {/* The Lantern Festival */}
         <div className={row}>

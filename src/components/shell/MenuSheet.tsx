@@ -1,5 +1,6 @@
 import React from "react";
 import { InkIcon, InkIconName, Sheet } from "../ui";
+import { setPref, usePref } from "../../game/prefs";
 
 interface MenuSheetProps {
   open: boolean;
@@ -41,6 +42,12 @@ const Row: React.FC<{
   </button>
 );
 
+const Toggle: React.FC<{ on: boolean }> = ({ on }) => (
+  <span aria-hidden="true" className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${on ? "bg-jade" : "bg-ink-3/40"}`}>
+    <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-[left] ${on ? "left-[22px]" : "left-0.5"}`} />
+  </span>
+);
+
 /** The ☰ menu: rarely-used tools that used to crowd the header. */
 export const MenuSheet: React.FC<MenuSheetProps> = ({
   open,
@@ -54,7 +61,9 @@ export const MenuSheet: React.FC<MenuSheetProps> = ({
   onOpenCodex,
   onOpenFinder,
   onOpenVentures,
-}) => (
+}) => {
+  const noVibration = Boolean(usePref("noVibration"));
+  return (
   <Sheet open={open} onClose={onClose} title="Menu">
     <Row icon="guide" label="Guide" onClick={onOpenGuide} />
     <Row icon="search" label="Find an item" sub="Where each thing is made or found" onClick={onOpenFinder} />
@@ -62,16 +71,13 @@ export const MenuSheet: React.FC<MenuSheetProps> = ({
       icon={muted ? "soundOff" : "soundOn"}
       label={muted ? "Sound off" : "Sound on"}
       onClick={onToggleSound}
-      trailing={
-        <span
-          aria-hidden="true"
-          className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${muted ? "bg-ink-3/40" : "bg-jade"}`}
-        >
-          <span
-            className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-[left] ${muted ? "left-0.5" : "left-[22px]"}`}
-          />
-        </span>
-      }
+      trailing={<Toggle on={!muted} />}
+    />
+    <Row
+      icon="vibrate"
+      label={noVibration ? "Vibration off" : "Vibration on"}
+      onClick={() => setPref("noVibration", !noVibration)}
+      trailing={<Toggle on={!noVibration} />}
     />
     <Row icon="settings" label="Settings" sub="Theme · text size · backup · reset" onClick={onOpenSettings} />
     <Row icon="robe" label="Wardrobe" sub="Name, attire and pose" onClick={onOpenWardrobe} />
@@ -79,4 +85,5 @@ export const MenuSheet: React.FC<MenuSheetProps> = ({
     <Row icon="archive" label="Archive & Codex" onClick={onOpenCodex} />
     {onOpenSamsara && <Row icon="wheel" label="Samsara Wheel" sub="Rebirth and Dao Marks" onClick={onOpenSamsara} />}
   </Sheet>
-);
+  );
+};

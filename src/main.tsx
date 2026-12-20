@@ -68,6 +68,9 @@ if (import.meta.env.PROD && !IS_APP_BUILD && 'serviceWorker' in navigator) {
   });
 }
 
+// A soft tick on every tap, and the vibration switch (src/utils/haptics.ts).
+void import('./utils/haptics').then((m) => m.installTapHaptics());
+
 // Android app: back button closes dialogs instead of quitting (src/utils/nativeApp.ts).
 if (IS_APP_BUILD) {
   void import('./utils/nativeApp').then((m) => m.installNativeApp());

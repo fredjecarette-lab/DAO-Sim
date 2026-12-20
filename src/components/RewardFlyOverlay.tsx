@@ -316,8 +316,12 @@ export function setLootCountResolver(fn: ((name: string) => number | undefined) 
   heldCount = fn;
 }
 
-/** The feed's bottom edge: just above the bottom bar (or the screen's foot when it is hidden). */
+/** The feed's bottom edge: just above the bottom bar (or the screen's foot when it is hidden). A scene over the bar
+ *  (a realm's hall) keeps a strip at its foot for the feed (`data-loot-floor`), so its windows end above the loot. */
 function feedBase(): number {
+  const floors = document.querySelectorAll("[data-loot-floor]");
+  const floor = floors[floors.length - 1]?.getBoundingClientRect();
+  if (floor && floor.height > 0) return floor.top + 6 + ROW_H;
   const nav = document.querySelector("[data-app-bottomnav]");
   const r = nav?.getBoundingClientRect();
   return r && r.height > 0 && r.top < window.innerHeight ? r.top - 10 : window.innerHeight - 16;

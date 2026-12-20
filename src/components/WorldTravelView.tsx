@@ -56,7 +56,7 @@ import { DomainCourtPanel } from "./world/DomainCourtPanel";
 import { RealmHall } from "./world/RealmHall";
 import { realmHall } from "../data/realmHalls";
 import type { DomainActions } from "./world/DomainCourtPanel";
-import { getDomainCourt, shortName } from "../data/domains";
+import { getDomainCourt } from "../data/domains";
 
 interface WorldTravelViewProps {
   game: GameState;
@@ -524,11 +524,6 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
                 >
                   {progress.active ? "Pause outpost" : atMax ? `Max ${MAX_ACTIVE_OUTPOSTS} active` : "Start outpost"}
                 </Button>
-                {!isDestroyed && rulerComp && (
-                  <Button variant="ghost" size="sm" onClick={() => onVisitDomain(rulerComp.id)}>
-                    Talk to {shortName(rulerComp.name)}
-                  </Button>
-                )}
               </div>
         </>
       );

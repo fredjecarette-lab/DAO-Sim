@@ -417,7 +417,7 @@ export const HANDBOOK: HandbookChapter[] = [
       {
         heading: "Gear (Character › Hero)",
         items: [
-          "12 slots for you (weapon, off-hand, crown, pendant, robe, mantle, bracers, sash, greaves, boots, two rings); companions wear a weapon, robe and pendant. Gear only counts while equipped.",
+          "12 slots for you (weapon, off-hand, crown, pendant, robe, mantle, bracers, sash, greaves, boots, two rings), set around your figure on Character › Hero from the crown down to the boots; tap one to see the piece you wear (its lore and stats) and the others you could wear there. Companions wear a weapon, robe and pendant. Gear only counts while equipped.",
           "Rarity: Common, Spirit, Earth, Heaven, Immortal, Legendary (×1 to ×3.2 stats, more bonus stats).",
           "**Every item wears its rarity as a frame**: plain for Common, then jade (Spirit), blue (Earth), violet (Heaven), crimson (Immortal) and shimmering gold (Legendary); Heaven and up glow. Materials, herbs, pills, talismans, dishes and tools take theirs from how rare and advanced they are; the item's sheet names it.",
           "Wearing pieces from **one zone’s line** gives set bonuses at 2, 4 and 6 pieces; a realm maiden’s **regalia** at 2, 3 and 5.",

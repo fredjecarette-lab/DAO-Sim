@@ -1,0 +1,168 @@
+/* A painted moment's header (MomentHero): the painting settles in, the companion steps in, a few motes drift.
+   Only transform and opacity move; the motes are a dozen small spans that live only while the card is open, and
+   stop when motion is reduced. */
+
+.mh {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  isolation: isolate;
+  background: var(--color-paper-3, #e9e2d2);
+}
+.mh-paint {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 50% 60%;
+  animation: mhSettle 5.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  will-change: transform;
+}
+@keyframes mhSettle {
+  from { transform: scale(1.08); opacity: 0.4; }
+  to { transform: scale(1); opacity: 1; }
+}
+/* The paper rises over the painting's foot so the title reads. */
+.mh-fade {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 46%;
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--color-paper, #f6f0e2) 92%, transparent));
+  z-index: 2;
+  pointer-events: none;
+}
+.mh-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(60% 70% at 72% 70%, var(--mh-tint, rgba(232, 190, 100, 0.35)), transparent 70%);
+  animation: mhGlow 4.8s ease-in-out infinite alternate;
+}
+@keyframes mhGlow {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+.mh-figure {
+  position: absolute;
+  right: 2%;
+  bottom: -4%;
+  height: 112%;
+  width: auto;
+  max-width: 62%;
+  object-fit: contain;
+  object-position: bottom right;
+  z-index: 3;
+  filter: drop-shadow(0 6px 10px rgba(20, 12, 4, 0.35));
+  animation: mhStepIn 0.9s 0.15s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  will-change: transform, opacity;
+}
+@keyframes mhStepIn {
+  from { transform: translate3d(28px, 6px, 0); opacity: 0; }
+  to { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+/* A sunburst behind the seal for milestones: one element, turning slowly. */
+.mh-rays {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150%;
+  aspect-ratio: 1;
+  z-index: 1;
+  pointer-events: none;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 226, 150, 0.22) 0deg 7deg, transparent 7deg 20deg);
+  -webkit-mask-image: radial-gradient(circle, #000 18%, transparent 62%);
+  mask-image: radial-gradient(circle, #000 18%, transparent 62%);
+  animation: mhRays 28s linear infinite;
+  will-change: transform;
+}
+@keyframes mhRays {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+.mh-seal {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  z-index: 4;
+}
+
+/* Motes: each one sets --x (left, %), --d (delay), --t (duration), --s (size, px), --r (drift, px). */
+.mh-motes {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.mh-mote {
+  position: absolute;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 9999px;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation-duration: var(--t);
+  animation-delay: var(--d);
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+/* Rising: sparks of a fire, gold motes, ink. */
+.mh-rise .mh-mote {
+  bottom: -6px;
+  animation-name: mhRise;
+}
+@keyframes mhRise {
+  0% { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translate3d(var(--r), -190px, 0) scale(1); opacity: 0; }
+}
+/* Falling: leaves and petals, turning as they go. */
+.mh-fall .mh-mote {
+  top: -10px;
+  border-radius: 70% 10% 70% 10%;
+  animation-name: mhFall;
+}
+@keyframes mhFall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.95; }
+  100% { transform: translate3d(var(--r), 210px, 0) rotate(300deg); opacity: 0; }
+}
+.mh-sparks .mh-mote { background: radial-gradient(circle, #fff3c4 0%, #ffb648 45%, rgba(255, 120, 30, 0) 75%); }
+.mh-gold .mh-mote { background: radial-gradient(circle, #fffbe6 0%, #f3cf6a 45%, rgba(230, 180, 60, 0) 75%); }
+.mh-water .mh-mote { background: radial-gradient(circle, #ffffff 0%, #bfe6f2 45%, rgba(120, 190, 220, 0) 75%); }
+.mh-ink .mh-mote { background: radial-gradient(circle, rgba(40, 32, 24, 0.75) 0%, rgba(40, 32, 24, 0.35) 45%, rgba(40, 32, 24, 0) 75%); }
+.mh-leaves .mh-mote { background: linear-gradient(135deg, #9bc46a, #4f8a3c); }
+.mh-petals .mh-mote { background: linear-gradient(135deg, #ffe0ea, #f2a3bb); }
+.mh-violet .mh-mote { background: radial-gradient(circle, #f3e8ff 0%, #b58cf0 45%, rgba(123, 85, 199, 0) 75%); }
+
+/* The line they say, set like a spoken word under the painting. */
+.mh-quote {
+  position: relative;
+  padding-left: 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-ink-2, #4a3f33);
+  animation: mhLine 0.6s 0.45s ease-out both;
+}
+.mh-quote::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 3px;
+  bottom: 3px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, var(--color-gold, #c9a24a), transparent);
+}
+@keyframes mhLine {
+  from { transform: translate3d(0, 6px, 0); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.mh-chip-row { animation: mhLine 0.6s 0.65s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mh-paint, .mh-figure, .mh-glow, .mh-rays, .mh-mote, .mh-quote, .mh-chip-row { animation: none !important; }
+  .mh-mote { display: none; }
+}

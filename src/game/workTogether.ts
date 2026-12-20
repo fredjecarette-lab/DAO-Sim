@@ -11,6 +11,7 @@ import { WORK_TOGETHER, type WorkTogetherDef } from "../data/companions/workToge
 import { GATHERING_NODES } from "../data/craftingData";
 import type { JobStation } from "../data/timedActions";
 import { recordFinds } from "./collectionLog";
+import { callingXpBonus } from "./callings";
 
 /** The crafts a companion can work beside you at. */
 export const WORK_CRAFTS: IdleSkillId[] = ["mining", "logging", "foraging", "hunting", "fishing", "farming", "alchemy", "forging", "scribing", "cooking"];
@@ -87,6 +88,8 @@ export function workXpBonus(state: GameState, skill: IdleSkillId): number {
   if (mate) bonus += WORK_TOGETHER[mate.id]?.craft === skill ? WORK_TUNING.favouredXp : WORK_TUNING.otherXp;
   const got = state.collection?.got;
   if (got) for (const id of companionsFavouring(skill)) if (got[keepsakeSlotId(id)] > 0) bonus += WORK_TUNING.keepsakeXp;
+  // Gone to work at their invitation (game/callings.ts).
+  bonus += callingXpBonus(state, skill);
   return bonus;
 }
 

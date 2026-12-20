@@ -5221,3 +5221,41 @@ test("the Unwritten: every companion has four steps, they open with their tale a
   assert.equal(unwrittenEffects(st)?.qiMult, UNWRITTEN_TUNING.perThread);
   assert.equal(threadColour(base, lin.id), UNWRITTEN.linyue.start, "starts in the Script's colour");
 });
+
+test("callings: someone comes to you, spaced out, never over old records, and the invitation speeds the craft", async () => {
+  const { CALLINGS } = await import("../src/data/callings");
+  const { seedCallings, nextCalling, arriveCalling, answerCalling, dismissCalling, callingXpBonus, nextLogMoment, CALLING_TUNING } = await import("../src/game/callings");
+  const { WORK_TOGETHER } = await import("../src/data/companions/workTogether");
+  const base = defaultState();
+  for (const c of base.companions) {
+    const l = CALLINGS[c.id];
+    assert.ok(l, `${c.id} has callings`);
+    assert.ok(l.notice.kills.includes("{n}") && l.notice.level.includes("{skill}") && l.notice.ground.includes("{place}") && l.page.includes("{page}"), `${c.id} placeholders`);
+  }
+  const t0 = Date.parse("2026-12-20T12:00:00Z");
+  let st = { ...base, companions: base.companions.map((c) => (c.id === "linyue" ? { ...c, recruited: true } : c)) } as typeof base;
+  // An old save with a big record: nothing comes before seeding, and the old record is never remarked on.
+  st = { ...st, martial: { ...(st.martial as any), kills: { ...(st.martial?.kills ?? {}), x: 7_000 } } };
+  assert.equal(nextCalling(st, t0), null, "waits for seeding");
+  st = seedCallings(st);
+  assert.equal(st.callings?.tops?.kills, 5_000, "old record marked");
+  const first = nextCalling(st, t0);
+  assert.ok(!first || first.kind !== "notice", "no remark on an old record");
+  // A new record is.
+  st = { ...st, martial: { ...(st.martial as any), kills: { ...(st.martial?.kills ?? {}), x: 10_500 } } };
+  const call = nextCalling(st, t0);
+  assert.ok(call, "someone comes");
+  st = arriveCalling(st, call!);
+  assert.equal(nextCalling(st, t0 + 1000), null, "one at a time");
+  st = dismissCalling(st);
+  assert.equal(st.pendingCalling, null);
+  assert.equal(nextCalling(st, t0 + 1000), null, "an hour or more apart");
+  assert.ok((st.visitLog?.[call!.companionId] ?? []).length > 0, "kept in their history");
+  // Going to work at their invitation: beside you, faster for a while.
+  const craft = WORK_TOGETHER.linyue.craft as any;
+  st = { ...st, pendingCalling: { kind: "work", companionId: "linyue", skill: craft, text: "x", at: t0 } };
+  st = answerCalling(st, t0);
+  assert.equal(callingXpBonus(st, craft, t0 + 60_000), CALLING_TUNING.workBoost);
+  assert.equal(callingXpBonus(st, craft, t0 + CALLING_TUNING.workBoostMs + 1), 0, "the boost ends");
+  assert.equal(nextLogMoment(seedCallings(base)), null, "no log moment for what was already found");
+});

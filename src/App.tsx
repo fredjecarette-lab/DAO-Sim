@@ -100,6 +100,8 @@ import { MomentDialog } from "./components/shell/MomentDialog";
 import { resolveMoment } from "./game/gatheringLore";
 import { fateCharges, spendFate } from "./game/fateCharges";
 import { VisitCard } from "./components/companions/VisitCard";
+import { CallingCard } from "./components/companions/CallingCard";
+import { answerCalling, arriveCalling, dismissCalling, nextCalling, seedCallings } from "./game/callings";
 import { EveScene, FestivalScene, SeasonCard, SeasonSheet, SeasonSlips } from "./components/seasons/SeasonScenes";
 import { eveTaken, markSeasonGreeted, seasonGreetDue, seasonNow } from "./game/seasons";
 import { lanternHost, shareEve, takeFestival } from "./game/seasonFeasts";
@@ -1009,6 +1011,24 @@ export default function App() {
       });
     }, 120000);
     return () => window.clearInterval(id);
+  }, []);
+
+  // Someone comes to you (game/callings.ts): to a craft you let lie, to walk with you, with the court's unread notes,
+  // or with a word on your record. A few a day, an hour or more apart, never while a visit waits.
+  useEffect(() => {
+    const tick = () =>
+      setGame((prev) => {
+        if (!prev.protagonist.customized || prev.pendingVisit) return prev;
+        const seeded = seedCallings(prev);
+        const call = nextCalling(seeded);
+        return call ? arriveCalling(seeded, call) : seeded;
+      });
+    const first = window.setTimeout(tick, 45_000);
+    const id = window.setInterval(tick, 150_000);
+    return () => {
+      window.clearTimeout(first);
+      window.clearInterval(id);
+    };
   }, []);
 
   // Proactive Companion Reach-Outs (every 3 min check, with a 4-minute minimum cooldown so it feels organic)
@@ -4132,6 +4152,20 @@ export default function App() {
       ? `season-${seasonNow().week}`
       : null;
   const seasonTurn = useCardTurn(seasonKey);
+  // Someone come to you (CallingCard): takes its turn after a visit and the others.
+  const callKey =
+    game.pendingCalling && !somethingOpen && !discovery && !wordShown && !momentOpen && !game.pendingVisit && !troubleKey && !seasonKey
+      ? `call-${game.pendingCalling.at}`
+      : null;
+  const callTurn = useCardTurn(callKey);
+  const answerCall = () => {
+    const call = game.pendingCalling;
+    if (!call) return;
+    setGame((prev) => answerCalling(prev));
+    if (call.kind === "work" && call.skill) handleActionJump(SKILL_PLACE[call.skill].tab, SKILL_PLACE[call.skill].sub);
+    else if (call.kind === "walk") handleActionJump("cultivate", "walk");
+    else if (call.kind === "notes") setWordOpen(true);
+  };
   const troubleSceneComp = troubleSceneId ? game.companions.find((c) => c.id === troubleSceneId) ?? null : null;
   /** Answer a venture's trouble; steel is a real duel, fought in the Hunt (game/ventureDuel.ts). */
   const handleTroubleAnswer = (id: string, kind: TroubleChoice) => {
@@ -5281,6 +5315,12 @@ export default function App() {
         qiPillCount={game.pills.qiPill ?? 0}
         onAdvance={handleAdvanceRecruitQuest}
         onClose={() => setGateGreetId(null)}
+      />
+      <CallingCard
+        game={game}
+        call={callKey && callTurn ? game.pendingCalling ?? null : null}
+        onLater={() => setGame((prev) => dismissCalling(prev))}
+        onAnswer={answerCall}
       />
       <VisitCard
         visit={!somethingOpen && !discovery && !wordShown ? game.pendingVisit ?? null : null}

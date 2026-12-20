@@ -3,6 +3,7 @@
 // row that opens it (Character › Life, World › Hunt); and the small centred card when a creature yields a keepsake,
 // with what the companion beside you says about it.
 import React, { useEffect, useMemo, useState } from "react";
+import { LogMomentCard } from "./LogMomentCard";
 import type { GameState } from "../../types/game";
 import type { OutfitPiece } from "../../data/skills/outfits";
 import { OUTFIT_BY_SKILL } from "../../data/skills/outfits";
@@ -407,6 +408,8 @@ export const CollectionLogHost: React.FC<{ game: GameState; setGame: React.Dispa
   return (
     <>
       <RareFindCard game={game} setGame={setGame} hold={hold || Boolean(open)} />
+      {/* A page complete or a new rank: after the find that did it. */}
+      <LogMomentCard game={game} setGame={setGame} hold={hold || Boolean(open) || unshownFinds(game).length > 0} />
       <CollectionLogPage game={game} setGame={setGame} open={Boolean(open)} onClose={() => setOpen(null)} startPage={open?.page ?? null} />
     </>
   );

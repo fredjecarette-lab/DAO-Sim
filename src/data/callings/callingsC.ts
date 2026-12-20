@@ -1,0 +1,157 @@
+import type { CallingLines } from "./types";
+
+export const CALLINGS_C: Record<string, CallingLines> = {
+  guwen: {
+    invite: "Hm. The cauldron in the Alchemy Hall has gone cold, Brother, and so have your hands. Come and stir with me; I’ll take your pulse between batches.",
+    walk: "Doctor’s orders, Brother: fresh air and a long road. Walk the Spirit Walk with me for a few hundred li. I’ll bring the bad wine and my folio.",
+    notes: "The court wrote you a stack of notes after your breakthrough and you’ve left every one sealed. Unread letters are like unread symptoms, Brother. Open them.",
+    notice: {
+      kills: "{n} beasts fallen to your hand, Brother. I’ve stitched up fewer hunters in thirty years of practice. Let me see that sword arm before it starts complaining.",
+      gathered: "{n} things gathered and carried home. Your back has written me a letter of complaint, Brother. I’ve prescribed a hot bath and a whole day off.",
+      made: "{n} things made by your hands. If I’d worked at that pace at twenty, Brother, my folio would be twice as thick and I’d never have slept.",
+      level: "{skill} at {n}. Hm. I filled a whole folio to reach a level like that, and you did it between saving the world. Insufferable, Brother.",
+      ground: "Every creature of {place} has learned to fear you. The world will call it slaughter. I’ve seen the villages it spared, Brother. Good medicine.",
+    },
+    log: "Your Collection Log holds {n} entries now. A physician keeps case notes; you keep trophies. I suspect yours are tidier than mine, Brother.",
+    page: "{page}, every line filled. I’ve never finished a page of my folio without crossing something out. Hm. Show me how you managed it.",
+    total: "All your crafts together come to {n}. A strong pulse in every limb, Brother. Now mind you sleep as hard as you work.",
+  },
+
+  xuanji: {
+    notes: "Mm. Your court wrote such earnest notes after your breakthrough, young man, and you’ve let them go cold like a forgotten cup of tea. Read them. They meant every word.",
+    notice: {
+      kills: "{n} beasts, young man. The Sanctuary hears of these things. I poured a cup for every hundred and ran out of tea. Do be careful out there.",
+      gathered: "{n} harvests and hauls brought home. You gather like a squirrel before winter, young man. I find it rather endearing. Don’t tell anyone.",
+      made: "{n} things from your own hands. Two centuries I’ve watched craftsmen hurry. You never hurry, young man. That is why your work is good.",
+      level: "{skill} at {n}. Mm. It took me eighty years to learn patience like that. You seem to have arrived with it. How old are you, really?",
+      ground: "Every creature of {place} has learned your name. Mm. I hear you walked those grounds like a gardener pulling weeds. Thorough, young man, and unhurried.",
+    },
+    log: "{n} entries in your Collection Log. Some men collect grudges, young man. You collect keepsakes and cubs. I know which shelf I’d rather dust.",
+    page: "{page}, complete. A finished page is like a terrace in full leaf, young man. Sit and look at it a while before you start the next.",
+    total: "Your crafts together reach {n}, young man. I’ll brew the good tea when you visit. We’ll see if you can sit still long enough to drink it.",
+  },
+
+  qinshuang: {
+    invite: "Hey! There’s a new seam at the Spirit Vein and I’ve already scratched a tally on the wall. Bring a pick. Loser carries the ore. That’s you.",
+    walk: "The Spirit Walk! A race, obviously. First to the next stele wins. …Fine, we can walk. Slowly. Together. Don’t make that face, it’s a long road!",
+    notes: "Everyone wrote you notes after your breakthrough and you haven’t opened a single one! I wrote one too. It isn’t soppy. Read it. Read it NOW.",
+    notice: {
+      kills: "{n} kills on the hunting grounds? That’s more than all my duels! …That doesn’t count, beasts don’t fight fair. Fine, it counts. I’m catching up.",
+      gathered: "{n} hauls! I keep a tally on the vein wall and you’re ahead. You’re AHEAD. That ends today. Pick, now.",
+      made: "{n} things made? You’re brewing and hammering away while I’m still sharpening the same sabre. Make me something. Something that hits hard.",
+      level: "{skill} at {n}?! I was going to beat you to it. I still might! …Fine. That was impressive. Don’t look so smug about it.",
+      ground: "You cleared every creature of {place}! Without me! Next time take me along, or I’m challenging you to a rematch. Of the whole ground.",
+    },
+    log: "{n} entries in that Log of yours! I started one too. It has four. They’re all the times I beat you, and two of them don’t count.",
+    page: "{page}, all filled in! Show me. No, closer. Hm. Fine, it’s a good page. I’m still going to fill one faster.",
+    total: "Total level {n}. I added mine up and I’m behind. Behind! Spar me tonight so I feel better. And don’t you dare let me win.",
+  },
+
+  yingxue: {
+    invite: "Wind’s right. Fresh tracks in the woods past the Spirit Vein, this morning’s. Bring your snares, Big Cat. Quiet feet. I’ll point.",
+    walk: "Long road, the Spirit Walk. Good for tracking. Better with company. Walk it with me, Big Cat. I set the pace. You carry the jerky.",
+    notes: "Smelled ink on your desk. Whole stack of notes from your court, sealed since the breakthrough. Read them, Big Cat. People waited on you for that.",
+    notice: {
+      kills: "{n} kills. Clean ones, mostly. I read the tracks you left. You hunt like a man who means to feed someone. Good. Right reason.",
+      gathered: "{n} things carried home. Saw your cart. Ruts deep as a bear den. You forage like winter’s coming, Big Cat. It always is.",
+      made: "{n} things made with those paws. Don’t know crafts. Know good work by the smell. Yours smells like it’ll last, Big Cat.",
+      level: "{skill}, {n}. Heard the steward say it twice. Didn’t need to. Could smell the pride coming off you from the ridge, Big Cat.",
+      ground: "Every creature of {place}, tracked and taken. Nothing left there I can teach you, Big Cat. Find us harder ground. I’ll bring the snares.",
+    },
+    log: "{n} trophies and trinkets in your Log. A hunter’s wall, that. Mine is one fang and a knot. Yours is better. Don’t gloat.",
+    page: "{page}, every mark found. Took me seven winters to fill a page like that in my head. Took you less. Annoying. Proud of you.",
+    total: "A total of {n}, all your crafts. Big Cat’s grown claws on every paw. Wind says you’ve earned a rest. Wind’s right, for once.",
+  },
+
+  yanfeiyan: {
+    invite: "Noted, carry on, but carry an axe while you do it. The ironwood on the slopes by the Spirit Vein is ready, Brother. I’ve two buns and a felling plan.",
+    walk: "Marched half a border once with nothing in my pack. Walk the Spirit Walk with me, Brother. A proper road, full rations, and only us counting the li.",
+    notes: "Brother. Your court sent you dispatches after the breakthrough and they’re still sealed. A general who won’t read his reports loses the war. Read them. Noted?",
+    notice: {
+      kills: "{n} beasts down. That’s meat for the line all winter, Brother. The world calls you a butcher. My men call you supper. I know which I trust.",
+      gathered: "{n} loads hauled in. I’ve done the sums: that keeps eight hundred men warm and fed. Noted, carry on. Then sit down for once.",
+      made: "{n} things made by your hand, Brother. In my old legion we’d have made a quartermaster of you and never let you near a battlefield.",
+      level: "{skill} at {n}. Noted. My best sergeant took twenty years to master one trade. You’ve done it between saving kingdoms, Brother. Show-off.",
+      ground: "Every creature of {place}, accounted for. A clean campaign, Brother, and not one loss on our side. I’ve sat through worse victory feasts. Let’s have one.",
+    },
+    log: "{n} entries in your Log. Every one a little banner. I kept a list of my own once, Brother. Yours has the happier ending.",
+    page: "{page}, complete. A muster roll with every name present. You don’t know what that sight does to an old marshal, Brother.",
+    total: "All your crafts reckoned together: {n}. A lord who fells timber, cooks and fights. The men are starting to expect it of me. Thanks, Brother.",
+  },
+
+  lengshuang: {
+    notes: "The court wrote to you after your breakthrough, and We are told the notes lie unread. We do not permit sincere letters to gather frost. Read them. That is all.",
+    notice: {
+      kills: "{n} beasts fallen to you. Frostveil’s hunters would kneel for such a tally. We will not kneel. We will, however, take note. That is all.",
+      gathered: "{n} gathered and brought in. We counted twice, to be certain. Adequate. More than adequate. Do not let it go to your head.",
+      made: "{n} things made by your hand. We keep a craftsman for every need and would trade three of them for you. Do not repeat that.",
+      level: "{skill} at {n}. We were informed in council and did not smile. Our ministers believe otherwise. They are mistaken. That is all.",
+      ground: "Every creature of {place} yields to you. We have taken provinces with less thoroughness. We find it admirable, and faintly alarming.",
+    },
+    log: "Your Collection Log holds {n} entries. Our treasury is larger. Yours is more interesting. We would see it, in person, soon.",
+    page: "{page}, complete. A finished ledger pleases Us more than a crown does. We are pleased. You may note the date.",
+    total: "Your crafts together stand at {n}. We would grant a subject a title for that. For you, an evening on the lake. Come.",
+  },
+
+  duguxue: {
+    invite: "Bellows need a back. Artifact Forge, now. You pump, I hit things. Do it well and I’ll let you spar me after. Fair division.",
+    walk: "Spirit Walk. Long road, plenty on it to fight. Walk it with me. If nothing attacks us, we attack each other. Deal?",
+    notes: "Your court wrote you notes after the breakthrough. Still sealed. By the Tomb, even I read my letters. Then I burn them. Read yours.",
+    notice: {
+      kills: "{n} kills. Good number. Every one of them would have been somebody’s funeral if you hadn’t. Don’t let the gossips tell it differently.",
+      gathered: "{n} hauls of stuff. Ore, logs, fish, whatever. Boring. But your arms got stronger. I noticed. Spar me.",
+      made: "{n} things made. I made a few myself. Broke most of them. Yours don’t break. By the Tomb, I tested three.",
+      level: "{skill} at {n}. Ha. You get good at everything. Unfair. Find something you’re bad at and let me watch.",
+      ground: "Every creature of {place}, cut down to the last. Should’ve brought me. I’d have taken half. Probably more than half.",
+    },
+    log: "{n} entries in that Log. Trophies. Good. A fighter should keep count. Mine is one sword and a grudge. Yours is prettier.",
+    page: "{page}. Whole page, full. You don’t leave anything half done. I like that. In a blade. In a man.",
+    total: "Total {n}. Everything you touch, you master. My turn next. Arena wall, tonight. I’ll fight dirty.",
+  },
+
+  yanming: {
+    invite: "Sovereign! The Artifact Forge is roaring and I’ve a billet at cherry-red begging for a second hammer. Apron on, sleeves up. Let me see those arms work.",
+    walk: "Forge is banked and I’m sick of soot. Walk the Spirit Walk with me, Sovereign? A few hundred li of clean air. You can carry my bag. Ha!",
+    notes: "Your court’s notes from the breakthrough are still sealed on your desk, Sovereign. Steel left too long in the fire goes brittle. So do feelings. Go and read them.",
+    notice: {
+      kills: "{n} beasts down? Ha! You must have dulled a dozen edges. Bring me that blade before anything else, Sovereign. I want to see what it’s been through.",
+      gathered: "{n} things gathered! Your hands must be all calluses by now. In the right places this time? Come here and let me check. Ha!",
+      made: "{n} things made, Sovereign. That’s a smith’s life in a single season. My father would have hired you. I’d have stolen you from him.",
+      level: "{skill} at {n}! Ha! I knew those hands had it in them the first time I turned them over. Told you we’d fix that soft palm.",
+      ground: "Every creature of {place}, done! Bring me their hides and fangs, Sovereign. I’ll make you something so fine the beasts would be proud of it.",
+    },
+    log: "{n} entries in your Log! A proper smith keeps every first piece. You keep everything. Sentimental, Sovereign. I like it.",
+    page: "{page}, every slot full. Like a rack of blades without a crack among them. That’s the best sight I know, Sovereign. After cherry-red.",
+    total: "All your crafts together: {n}. Sovereign, that’s a master’s count. I’d ring a bell for it. One that doesn’t crack.",
+  },
+
+  tieshan: {
+    invite: "Good seam at the Spirit Vein, little brother. Knocked it twice. It holds. You swing, I clear. Stew after. Come.",
+    walk: "Long road, the Spirit Walk. Good for the legs. Walk it with me, little brother. I’ll carry the pot. You carry the talking.",
+    notes: "Court wrote you notes. After the breakthrough. Still sealed. They worked hard on those, little brother. Read them. I’ll make rice while you do.",
+    notice: {
+      kills: "{n} beasts. Heard the count. Big number. You hold the wall out there. Good. Now come home and eat, little brother.",
+      gathered: "{n} hauls. That’s a lot of carrying, little brother. Back sore? Sit. Stew’s ready. It’s always ready.",
+      made: "{n} things made. Good hands, little brother. I made a pot once. Still use it. Yours will last like that.",
+      level: "{skill}, {n}. Steady work. No shortcuts. That’s how you build a wall, little brother. I’m proud. Don’t make me say it twice.",
+      ground: "{place}. Every creature. Done. They’ll call it cruel. Folk there will sleep with the door open now. I know which is true.",
+    },
+    log: "{n} in your Log. Lot of keepsakes. Need a shelf? I’ll build one. Strong one. Knock twice, it holds.",
+    page: "{page}. Whole page. Nothing missing. Like a good wall, little brother. Every stone in its place.",
+    total: "All your crafts together: {n}. Big number. Bigger than me, little brother. Not many things are. Eat something.",
+  },
+
+  fengling: {
+    notes: "Ha! Your court wrote you notes after the breakthrough and you’ve left them sealed? Even I read my dispatches, pretty one, and I spell like a drunk mule. Read them.",
+    notice: {
+      kills: "{n} kills! Ha! My twelve banners never managed that in a season. You’d make a terrible mercenary, pretty one. You’d keep winning and never ask for pay.",
+      gathered: "{n} hauls brought in! You’d run a baggage train better than my quartermaster, pretty one. I’d steal you for it, if I hadn’t already.",
+      made: "{n} things made with those pretty hands. Ha! Can any of them cook? No? Then the War-Queen still wins one contest.",
+      level: "{skill} at {n}! The banners would carry you on their shields for that. I’ll settle for carrying you off. Ha!",
+      ground: "Every creature of {place}, put down. That’s a campaign, pretty one, not a hunt. I’d give you a banner of your own if you’d carry red.",
+    },
+    log: "{n} entries in your Log! I keep a ledger too. Mine is the names of the dead. Yours is better. Keep it growing, my warlord.",
+    page: "{page}, a full page! That’s a banner on every tower. Ha! I’d toast it in chilli oil, if you could stand the heat.",
+    total: "Your crafts all told: {n}. Ha! A warlord who can do everything. Come to the Wastes and I’ll find you something new to lose at.",
+  },
+};

@@ -56,17 +56,17 @@ export const BottomNav: React.FC<BottomNavProps> = ({ current, onSelect, badges 
             aria-current={active ? "page" : undefined}
             aria-label={badge > 0 ? `${item.label}, ${badge} new` : item.label}
             className={cx(
-              "pressable relative flex min-w-0 flex-col items-center justify-center gap-1 transition-colors",
+              "pressable relative flex min-w-0 flex-col items-center justify-center transition-colors",
               active ? "text-[#f3cf7a]" : "text-[#cdb98f] hover:text-[#f1eee6]"
             )}
           >
-            {/* Active: a soft lantern glow behind the icon and a thin brush stroke under the label
+            {/* Active: a soft lantern glow behind the icon and a thin brush stroke under it
                 (no marker on the top edge: it read as a bump on the gold border). */}
             {(active || glow) && (
-              <span aria-hidden="true" className={cx("nav-glow pointer-events-none absolute left-1/2 top-1 h-11 w-14 -translate-x-1/2 rounded-full", glow && "nav-fresh")} />
+              <span aria-hidden="true" className={cx("nav-glow pointer-events-none absolute left-1/2 top-1/2 h-12 w-14 -translate-x-1/2 -translate-y-1/2 rounded-full", glow && "nav-fresh")} />
             )}
             <span key={active ? "on" : "off"} className={cx("relative", active && "nav-pop")}>
-              <InkIcon name={item.icon} size={23} />
+              <InkIcon name={item.icon} size={27} />
               {glow && badge <= 0 && (
                 <span aria-hidden="true" className="absolute -right-1.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-[#f3cf7a] shadow-[0_0_6px_#f3cf7a]" />
               )}
@@ -75,10 +75,8 @@ export const BottomNav: React.FC<BottomNavProps> = ({ current, onSelect, badges 
                   {badge > 9 ? "9+" : badge}
                 </span>
               )}
-            </span>
-            <span className={cx("relative max-w-full whitespace-nowrap px-0.5 font-semibold leading-none", items.length > 5 ? "text-[9.75px] tracking-[-0.025em]" : "text-[10.5px] tracking-[-0.01em]")}>
-              {item.label}
-              {active && <span aria-hidden="true" className="nav-stroke absolute -bottom-[5px] left-1/2 h-[1.5px] w-7 -translate-x-1/2" />}
+              {/* No words under the icons (owner, Dec 2026: they speak for themselves); the name stays for screen readers. */}
+              {active && <span aria-hidden="true" className="nav-stroke absolute -bottom-[9px] left-1/2 h-[1.5px] w-7 -translate-x-1/2" />}
             </span>
           </button>
         );

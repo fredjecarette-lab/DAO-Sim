@@ -1,6 +1,7 @@
 import type { GameState } from "../types/game";
 import { ANNALS } from "../data/chronicleBook/annals";
 import { personalize } from "./playerName";
+import { shadowDeeds, shadowKind, shadowText } from "./shadow";
 
 /**
  * The annals of your reign, for the Chronicle: what you did as Sovereign (realms conquered, rulings given,
@@ -9,7 +10,8 @@ import { personalize } from "./playerName";
  * each action, so nothing that changes these needs to know about it.
  *
  * Keys: `conquest:<realm>`, `ruling:<petition>:<index>`, `arrival:<companion>`, `wedding:principal|consort:<id>`,
- * `realm:<index>`, `office:<office>:<companion>`, `unwritten:<companion>`. A save from before the annals starts with everything it
+ * `realm:<index>`, `office:<office>:<companion>`, `unwritten:<companion>`, `shadow:<at>` (a threat answered and won,
+ * game/shadow.ts). A save from before the annals starts with everything it
  * already holds known and no events (their times are lost), so its annals begin from the day it loads.
  */
 export interface ReignEvent {
@@ -33,6 +35,7 @@ export function reignKeys(state: GameState): string[] {
   for (let i = 1; i <= (state.realmIndex ?? 0); i++) keys.push(`realm:${i}`);
   for (const [office, id] of Object.entries(state.throne?.offices ?? {})) if (id) keys.push(`office:${office}:${id}`);
   for (const [id, p] of Object.entries(state.unwritten ?? {})) if (p.step >= 4) keys.push(`unwritten:${id}`);
+  for (const r of shadowDeeds(state)) keys.push(`shadow:${r.at}`);
   return keys;
 }
 
@@ -61,6 +64,7 @@ export function reignSignature(state: GameState): string {
     state.realmIndex,
     Object.entries(state.throne?.offices ?? {}).map(([o, id]) => `${o}=${id}`).join(","),
     Object.values(state.unwritten ?? {}).filter((p) => p.step >= 4).length,
+    shadowDeeds(state).length,
   ].join("|");
 }
 
@@ -73,7 +77,7 @@ export interface AnnalEntry {
   text: string;
 }
 
-const GLYPH: Record<string, string> = { conquest: "征", ruling: "判", arrival: "至", wedding: "婚", realm: "境", office: "印", unwritten: "命" };
+const GLYPH: Record<string, string> = { conquest: "征", ruling: "判", arrival: "至", wedding: "婚", realm: "境", office: "印", unwritten: "命", shadow: "護" };
 
 /** The annals' words for one recorded event ({who} named), or undefined when none are written. */
 export function annalText(key: string, state: GameState): string | undefined {
@@ -89,6 +93,10 @@ export function annalText(key: string, state: GameState): string | undefined {
   else if (kind === "unwritten") {
     const xs = ANNALS.unwritten ?? [];
     t = xs.length ? xs[seed % xs.length].replace(/\{who\}/g, nameOf(a)) : undefined;
+  } else if (kind === "shadow") {
+    const r = shadowDeeds(state).find((x) => String(x.at) === a);
+    const k = r && shadowKind(r.kind);
+    t = r && k ? shadowText(state, k.annal, r) : undefined;
   } else if (kind === "wedding") {
     const xs = a === "principal" ? ANNALS.wedding.principal : ANNALS.wedding.consort;
     t = xs.length ? xs[seed % xs.length].replace(/\{who\}/g, nameOf(b)) : undefined;

@@ -5259,3 +5259,47 @@ test("callings: someone comes to you, spaced out, never over old records, and th
   assert.equal(callingXpBonus(st, craft, t0 + CALLING_TUNING.workBoostMs + 1), 0, "the boost ends");
   assert.equal(nextLogMoment(seedCallings(base)), null, "no log moment for what was already found");
 });
+
+test("under your shadow: a threat is settled by real strength, won deeds reach the Chronicle and the two tellings", async () => {
+  const { SHADOW_KINDS } = await import("../src/data/shadow");
+  const { RUMOURS } = await import("../src/data/rumours");
+  const { nextThreat, arriveThreat, answerThreat, leaveThreat, expireThreat, shadowOdds, SHADOW_TUNING } = await import("../src/game/shadow");
+  const { rumoursOf } = await import("../src/game/rumours");
+  const { syncReign, annalEntries } = await import("../src/game/reign");
+  for (const k of SHADOW_KINDS) {
+    assert.ok(k.setup.includes("{foe}") && k.setup.includes("{region}"), `${k.id} setup`);
+    assert.equal(k.foes.length, 3, k.id);
+    if (k.ward === "people") assert.ok(![k.setup, ...k.won, k.fled, k.lost, k.left, k.hall, k.road].some((x) => x.includes("{who}")), `${k.id}: no {who}`);
+  }
+  for (const [kind, ts] of Object.entries(RUMOURS)) assert.equal((ts as unknown[]).length, 3, kind);
+  const t0 = Date.parse("2026-12-20T12:00:00Z");
+  const base = defaultState();
+  assert.equal(nextThreat(base, t0), null, "not before the hunt and a little strength");
+  // A strong fighter: everything at 60.
+  const xp = (lv: number) => Math.ceil(Array.from({ length: lv - 1 }, (_, i) => Math.floor(i + 1 + 300 * 2 ** ((i + 1) / 7)) / 4).reduce((s, n) => s + n, 0)) + 10;
+  let st: any = { ...base, storyFlags: [...base.storyFlags], skillXp: { ...base.skillXp, blade: xp(60), might: xp(60), ironbody: xp(60), vitality: xp(60) }, companions: base.companions.map((c) => (c.id === "linyue" ? { ...c, recruited: true } : c)) };
+  // Force a threat by hand (the feature gate is the story's).
+  const kind = SHADOW_KINDS.find((k) => k.ward === "people")!;
+  const weak = { kind: kind.id, zi: 0, foe: kind.foes[0], foeLevel: 2, at: t0, until: t0 + 3_600_000 };
+  assert.ok(shadowOdds(st, 2).flees, "a weak foe flees at your name");
+  st = arriveThreat(st, weak);
+  assert.equal(nextThreat(st, t0 + 1000), null, "one at a time");
+  const stones = st.stones;
+  st = answerThreat(st);
+  assert.equal(st.shadow.records.at(-1).outcome, "fled");
+  assert.ok(st.stones > stones, "spoils");
+  st = syncReign(syncReign(st, t0), t0 + 1);
+  assert.ok(annalEntries(st).some((e) => e.key === `shadow:${t0}` && e.text.length > 10), "in the Chronicle");
+  const word = rumoursOf(st).find((r) => r.key === `shadow:${t0}`);
+  assert.ok(word && word.hall && word.road && !/\{(foe|region|who)\}/.test(word.hall + word.road), "told two ways");
+  // A foe far above: beaten back (fixed roll, so no retrying).
+  const strong = { ...weak, foeLevel: 99, at: t0 + 10 };
+  assert.ok(shadowOdds(st, 99).chance <= 0.06);
+  // Unanswered: it passes without you.
+  let left = arriveThreat(st, strong);
+  left = expireThreat(left, strong.until + 1);
+  assert.equal(left.shadow!.records!.at(-1)!.outcome, "left");
+  assert.equal(left.shadow!.threat, null);
+  assert.equal(leaveThreat(st), st, "nothing to leave");
+  assert.ok(SHADOW_TUNING.fleeGap > 0);
+});

@@ -1427,6 +1427,8 @@ export interface GameState {
   household?: import("../game/household").HouseholdState;
   /** Each woman's dream, the life after max affection (game/dreams.ts), by companion id. */
   dreams?: Record<string, import("../game/dreams").DreamProgress>;
+  /** Each companion's turn from the Script's part to your side, by companion id (game/unwritten.ts). */
+  unwritten?: Record<string, import("../game/unwritten").UnwrittenProgress>;
   /** Times a companion sought you out (answered visit cards), newest last; kept out of her conversation. */
   visitLog?: Record<string, { text: string; thought?: string; at: number }[]>;
   /** The day (dateKey) each companion last had her Train / Corrupt session: once a day (it was free and

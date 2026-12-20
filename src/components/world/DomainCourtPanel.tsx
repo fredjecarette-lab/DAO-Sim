@@ -31,6 +31,7 @@ import { Collapse, ReqChip, type ReqItem } from "../companions/shared";
 import { formatDuration } from "../../data/timedActions";
 import { WeddingPages, type WeddingPage } from "../companions/WeddingPages";
 import { DreamPanel } from "../companions/DreamPanel";
+import { UnwrittenPanel } from "../companions/UnwrittenPanel";
 import { courtReactions } from "../../game/household";
 import { personalize } from "../../game/playerName";
 import { quoteLine } from "../../hooks/useDomainActions";
@@ -55,6 +56,8 @@ export interface DomainActions {
   handleDismissCourtScene: (realmId: string) => void;
   handleTellDream: (companionId: string) => void;
   handleAdvanceDream: (companionId: string) => void;
+  /** Share the waiting step of her Unwritten arc (game/unwritten.ts). */
+  handleShareUnwritten?: (companionId: string, choice: number) => void;
 }
 
 const STAGE_GLYPH: Record<DomainStage, string> = { aligned: "盟", sworn: "誓", pact: "契", wed: "囍" };
@@ -423,6 +426,11 @@ export const DomainCourtPanel: React.FC<{
             </Button>
           </div>
         </Panel>
+      )}
+
+      {/* Her thread (game/unwritten.ts): her turn from the Script's part to your side, at her court. */}
+      {actions.handleShareUnwritten && (
+        <UnwrittenPanel game={game} c={her} onShare={actions.handleShareUnwritten} className={bare ? herPaper : undefined} frame={bare ? frame : undefined} />
       )}
 
       {/* Her dream (game/dreams.ts): two of a sovereign's chapters need you here, at her court. */}

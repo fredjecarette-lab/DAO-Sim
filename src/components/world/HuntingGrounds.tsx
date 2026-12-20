@@ -35,6 +35,8 @@ import {
   huntFoeStats,
   masteryDamage,
   masteredCount,
+  groundMastered,
+  nextGroundAfter,
   masteryXpBonus,
   MASTERY_KILLS,
   monsterStats,
@@ -291,7 +293,7 @@ export const HuntingGrounds: React.FC<{
     () =>
       hunt && (
         <div data-work-top="">
-          <ActiveHunt game={game} prof={prof} heroPortrait={heroPortrait} onStop={actions.stopHunt} />
+          <ActiveHunt game={game} prof={prof} heroPortrait={heroPortrait} onStop={actions.stopHunt} onMoveOn={(zoneId, monId) => actions.startHunt(zoneId, monId)} />
         </div>
       ),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -343,8 +345,9 @@ export const HuntingGrounds: React.FC<{
                     {open ? (
                       <>
                         {zoneKills(game, zone) > 0 && <Tag>{formatNum(zoneKills(game, zone))} slain</Tag>}
+                        {groundMastered(game, zi) && <Tag tone="gold">Mastered</Tag>}
                         {huntZone === zi && <Tag tone="vermilion">Hunting</Tag>}
-                        {outgrown && <Tag>Outgrown</Tag>}
+                        {outgrown && !groundMastered(game, zi) && <Tag>Outgrown</Tag>}
                       </>
                     ) : (
                       <span className="truncate text-[11px] text-ink-3">{lock}</span>
@@ -355,7 +358,7 @@ export const HuntingGrounds: React.FC<{
                 <span className="min-w-0 flex-1">
                   <span className="block font-heading text-[15.5px] leading-snug text-ink">{zone.name}</span>
                   <span className="block text-[11.5px] leading-snug text-ink-3">
-                    Lv {first}–{last} · {open ? `${formatNum(zoneKills(game, zone))} slain${outgrown ? " · Outgrown" : ""}` : lock}
+                    Lv {first}–{last} · {open ? `${formatNum(zoneKills(game, zone))} slain${groundMastered(game, zi) ? " · Mastered" : outgrown ? " · Outgrown" : ""}` : lock}
                   </span>
                 </span>
               )}
@@ -497,14 +500,52 @@ export const HuntingGrounds: React.FC<{
   );
 };
 
+// A ground whose every creature is mastered (martialEngine.groundMastered): it says so, in the voice of whoever hunts
+// beside you, and offers the next ground (owner, Dec 2026: a night of kills went into a ground with nothing left to give).
+const MASTERED_LINES = [
+  "“Nothing here can teach you more. The next ground is waiting.”",
+  "“They scatter before you draw. Let's go where something still fights back.”",
+  "“You've learned every trick these creatures know. Shall we find new ones?”",
+];
+
+const GroundMastered: React.FC<{ game: GameState; zi: number; companionName?: string; onMoveOn: (zoneId: string, monsterId: string) => void }> = ({
+  game,
+  zi,
+  companionName,
+  onMoveOn,
+}) => {
+  const zone = ZONES[zi];
+  const next = nextGroundAfter(game, zi);
+  const nextZone = next ? ZONES[next.zi] : undefined;
+  const line = MASTERED_LINES[zi % MASTERED_LINES.length];
+  return (
+    <div className="mt-2.5 flex items-start gap-2.5 rounded-lg border border-gold/50 bg-gold/[0.07] p-2.5">
+      <Seal glyph="精" tone="gold" size={30} />
+      <div className="min-w-0 flex-1">
+        <div className="text-[12.5px] font-bold text-ink">{zone.name} mastered</div>
+        <p className="mt-0.5 text-[12px] italic leading-snug text-ink-2">
+          {companionName ? `${companionName}: ${line}` : `The creatures of ${zone.name} scatter at your step. Nothing here can teach you more.`}
+        </p>
+        {nextZone && !next?.open && <p className="mt-1 text-[11.5px] text-ink-3">Next · {nextZone.name} · {zoneLockReason(game, next!.zi)}</p>}
+        {next && nextZone && next.open && (
+          <Button size="sm" variant="gold" className="mt-2" onClick={() => onMoveOn(nextZone.id, next.monster.id)}>
+            On to {nextZone.name}
+          </Button>
+        )}
+      </div>
+    </div>
+  );
+};
+
 // ---------------------------------------------------------------------------------- rows & sheets
 
-const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfile>; heroPortrait?: string; onStop: () => void }> = ({
-  game,
-  prof,
-  heroPortrait,
-  onStop,
-}) => {
+const ActiveHunt: React.FC<{
+  game: GameState;
+  prof: ReturnType<typeof huntProfile>;
+  heroPortrait?: string;
+  onStop: () => void;
+  onMoveOn: (zoneId: string, monsterId: string) => void;
+}> = ({ game, prof, heroPortrait, onStop, onMoveOn }) => {
   const hunt = game.activeTask?.kind === "hunt" ? game.activeTask : null;
   const m = getMartial(game);
   const comp = huntCompanion(game);
@@ -579,6 +620,7 @@ const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfil
           Stop
         </Button>
       </div>
+      {!grove && groundMastered(game, target.zi) && <GroundMastered game={game} zi={target.zi} companionName={comp?.name} onMoveOn={onMoveOn} />}
       <div ref={stageRef} className="relative">
         {goldAt > 0 && <span key={goldAt} className="hunt-gold-flash pointer-events-none absolute inset-0 z-[7] mt-2.5 rounded-lg" aria-hidden="true" />}
         <HuntStage

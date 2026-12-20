@@ -3175,13 +3175,13 @@ export function getCompanionLine(
     return `“A man's oath isn't measured by pretty speeches. Call on me whenever the mountain storms gather.”`;
   }
   if (c.staysInDomain && c.domainStatus === "dominated") {
-    return `“You conquered my domain and still come back through my silk curtains... Very well, Master. What treasure or indulgence do you seek today?”`;
+    return `“You took my realm, then gave it back to its people. I still haven't decided whether to thank you or watch you more closely. Sit; I'll do both.”`;
   }
   if (c.staysInDomain && c.domainStatus === "allied") {
     return `“My realm owes its peace to your banner. Stay awhile in my pavilion; the tea is warm, and my gratitude runs deeper still.”`;
   }
   if (c.romanceStage === "Corrupted Thrall") {
-    return `“Command me as you wish, Master. Whether we burn the heavens or rule them in shadow, I belong to your Dao alone.”`;
+    return `“Let the world call you whatever it likes. I chose you with my eyes open, and I would choose you again.”`;
   }
   if (c.romanceStage === "Dao Companion") {
     return `“No matter how fierce the tribulation ahead, my hand stays clasped in yours across every realm.”`;

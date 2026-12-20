@@ -57,7 +57,7 @@ export function gazetteerTasks(zi: number, tier: GazetteerTier): GazetteerTask[]
   if (tier === 1) {
     return [
       t("elite", `Defeat its elite, ${z.elite.name}`, (s) => [Math.min(1, getMartial(s).kills[z.elite.id] ?? 0), 1]),
-      t("mastery", `Mastery 5 at ${Math.min(3, spots)} of its spots`, (s) => [spotsAt(s, zi, 5), Math.min(3, spots)]),
+      t("mastery", `Mastery 5 at ${Math.min(3, spots)} of its gathering spots`, (s) => [spotsAt(s, zi, 5), Math.min(3, spots)]),
       t("set", `Wear 3 pieces of the ${set}`, (s) => [setWorn(s, zi), 3]),
       t("slay", `Slay ${fmt(400)} of its creatures`, (s) => [kills(s, zi), 400]),
     ];
@@ -65,10 +65,16 @@ export function gazetteerTasks(zi: number, tier: GazetteerTier): GazetteerTask[]
   return [
     t("guardian", `Defeat its guardian, ${z.boss.name}`, (s) => [getMartial(s).bossesDefeated.includes(z.id) ? 1 : 0, 1]),
     t("slay", `Slay ${fmt(1000)} of its creatures`, (s) => [kills(s, zi), 1000]),
-    t("mastery", `Mastery 10 at ${Math.min(5, spots)} of its spots`, (s) => [spotsAt(s, zi, 10), Math.min(5, spots)]),
+    t("mastery", `Mastery 10 at ${Math.min(5, spots)} of its gathering spots`, (s) => [spotsAt(s, zi, 10), Math.min(5, spots)]),
     t("set", `Wear 6 pieces of the ${set}`, (s) => [setWorn(s, zi), 6]),
-    ...(spec ? [t("specialty", `Write its talisman, the ${spec.name}`, (s: GameState) => [(s.specialtiesMade ?? []).includes(spec.key) ? 1 : 0, 1] as [number, number])] : []),
+    ...(spec ? [t("specialty", `Scribe its talisman, the ${spec.name}`, (s: GameState) => [(s.specialtiesMade ?? []).includes(spec.key) ? 1 : 0, 1] as [number, number])] : []),
   ];
+}
+
+/** Where a task is done: on its grounds, at its gathering spots, or at the scribe's desk. */
+export function taskPlace(task: GazetteerTask): "hunting" | "gathering" | "scribing" {
+  const kind = task.id.split(":").pop();
+  return kind === "spots" || kind === "mastery" ? "gathering" : kind === "specialty" ? "scribing" : "hunting";
 }
 
 export const taskDone = (state: GameState, task: GazetteerTask) => {

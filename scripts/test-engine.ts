@@ -5189,3 +5189,35 @@ test("the seasons turn weekly, the festival goes round, in-season herbs bear mor
     assert.equal(takeFestival(st, host.id, 0, now), st, "once a week");
   }
 });
+
+test("the Unwritten: every companion has four steps, they open with their tale and bond, and the thread turns violet", async () => {
+  const { UNWRITTEN } = await import("../src/data/unwritten");
+  const { shareUnwritten, unwrittenReady, threadColour, unwrittenEffects, UNWRITTEN_TUNING } = await import("../src/game/unwritten");
+  const base = defaultState();
+  for (const c of base.companions) {
+    const arc = UNWRITTEN[c.id];
+    assert.ok(arc, `${c.id} has a thread`);
+    assert.equal(arc.steps.length, 4, c.id);
+    for (const st of arc.steps) {
+      assert.equal(st.options.length, 3, `${c.id} ${st.title}`);
+      assert.equal(new Set(st.options.map((o) => o.tone)).size, 3, `${c.id} ${st.title}: three tones`);
+      if (c.gender === "male") assert.ok(st.options.every((o) => ["noble", "charm", "villain"].includes(o.tone)), `${c.id}: brothers`);
+    }
+  }
+  const lin = base.companions.find((c) => c.id === "linyue")!;
+  let st = { ...base, companions: base.companions.map((c) => (c.id === "linyue" ? { ...c, recruited: true, completedMilestones: [] } : c)) };
+  assert.equal(unwrittenReady(st, st.companions.find((c) => c.id === "linyue")!), null, "nothing before her tale");
+  st = { ...st, companionQuests: { ...st.companionQuests, linyue: 4 }, companions: st.companions.map((c) => (c.id === "linyue" ? { ...c, completedMilestones: ["a", "b", "c"] as any } : c)) };
+  const t0 = Date.parse("2026-12-20T12:00:00Z");
+  const aff = st.companions.find((c) => c.id === "linyue")!.affection;
+  st = shareUnwritten(st, "linyue", 0, t0);
+  assert.equal(st.unwritten?.linyue?.step, 1);
+  assert.equal(shareUnwritten(st, "linyue", 0, t0 + 1000), st, "a rest between steps");
+  for (let i = 1; i < 4; i++) st = shareUnwritten(st, "linyue", i % 3, t0 + i * (UNWRITTEN_TUNING.restHours + 1) * 3_600_000);
+  assert.equal(st.unwritten?.linyue?.step, 4);
+  assert.equal(threadColour(st, "linyue"), "violet");
+  assert.ok(st.storyFlags.includes("unwritten_linyue"));
+  assert.ok(st.companions.find((c) => c.id === "linyue")!.affection >= Math.min(100, aff + 4 * UNWRITTEN_TUNING.affection) - 0.001);
+  assert.equal(unwrittenEffects(st)?.qiMult, UNWRITTEN_TUNING.perThread);
+  assert.equal(threadColour(base, lin.id), UNWRITTEN.linyue.start, "starts in the Script's colour");
+});

@@ -9,7 +9,7 @@ import { personalize } from "./playerName";
  * each action, so nothing that changes these needs to know about it.
  *
  * Keys: `conquest:<realm>`, `ruling:<petition>:<index>`, `arrival:<companion>`, `wedding:principal|consort:<id>`,
- * `realm:<index>`, `office:<office>:<companion>`. A save from before the annals starts with everything it
+ * `realm:<index>`, `office:<office>:<companion>`, `unwritten:<companion>`. A save from before the annals starts with everything it
  * already holds known and no events (their times are lost), so its annals begin from the day it loads.
  */
 export interface ReignEvent {
@@ -32,6 +32,7 @@ export function reignKeys(state: GameState): string[] {
   for (const id of h?.consorts ?? []) keys.push(`wedding:consort:${id}`);
   for (let i = 1; i <= (state.realmIndex ?? 0); i++) keys.push(`realm:${i}`);
   for (const [office, id] of Object.entries(state.throne?.offices ?? {})) if (id) keys.push(`office:${office}:${id}`);
+  for (const [id, p] of Object.entries(state.unwritten ?? {})) if (p.step >= 4) keys.push(`unwritten:${id}`);
   return keys;
 }
 
@@ -59,6 +60,7 @@ export function reignSignature(state: GameState): string {
     (state.household?.consorts ?? []).length,
     state.realmIndex,
     Object.entries(state.throne?.offices ?? {}).map(([o, id]) => `${o}=${id}`).join(","),
+    Object.values(state.unwritten ?? {}).filter((p) => p.step >= 4).length,
   ].join("|");
 }
 
@@ -71,7 +73,7 @@ export interface AnnalEntry {
   text: string;
 }
 
-const GLYPH: Record<string, string> = { conquest: "征", ruling: "判", arrival: "至", wedding: "婚", realm: "境", office: "印" };
+const GLYPH: Record<string, string> = { conquest: "征", ruling: "判", arrival: "至", wedding: "婚", realm: "境", office: "印", unwritten: "命" };
 
 /** The annals' words for one recorded event ({who} named), or undefined when none are written. */
 export function annalText(key: string, state: GameState): string | undefined {
@@ -84,7 +86,10 @@ export function annalText(key: string, state: GameState): string | undefined {
   else if (kind === "arrival") t = ANNALS.arrival[a];
   else if (kind === "realm") t = ANNALS.realm[a];
   else if (kind === "office") t = ANNALS.office[a]?.replace(/\{who\}/g, nameOf(b));
-  else if (kind === "wedding") {
+  else if (kind === "unwritten") {
+    const xs = ANNALS.unwritten ?? [];
+    t = xs.length ? xs[seed % xs.length].replace(/\{who\}/g, nameOf(a)) : undefined;
+  } else if (kind === "wedding") {
     const xs = a === "principal" ? ANNALS.wedding.principal : ANNALS.wedding.consort;
     t = xs.length ? xs[seed % xs.length].replace(/\{who\}/g, nameOf(b)) : undefined;
   }

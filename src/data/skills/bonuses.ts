@@ -13,6 +13,7 @@ import { bondLadderEffects } from "../../game/bondLadder";
 import type { BuffEffects } from "../../types/skills";
 import { BLESSINGS, getMeditationSpot } from "./inner";
 import { collectionRankEffects, cubEffects } from "../../game/collectionLog";
+import { unwrittenEffects } from "../../game/unwritten";
 import { totalLevelMilestonesReached } from "./totalLevel";
 import { SKILL_ORDER } from "./skillDefs";
 import { DAO_SEALS, SEAL_SET_REWARDS, SEAL_SKILL_BONUS, SPIRIT_PETS } from "./milestones";
@@ -102,6 +103,8 @@ export function collectLifeBonuses(state: GameState, now = Date.now(), trace?: B
   // The Collection Log: each collector's rank keeps a small bonus.
   collectionRankEffects(state).forEach((e) => put("Collection Log", e));
   put("Guardian cubs", cubEffects(state));
+  // Unwritten threads (game/unwritten.ts): every companion off the Script for good.
+  put("Unwritten threads", unwrittenEffects(state));
   let seals = 0;
   (Object.keys(SKILL_DEFS) as IdleSkillId[]).forEach((s) => {
     if (skillLevelOf(state, s) >= T.maxLevel) {

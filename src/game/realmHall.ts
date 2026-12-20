@@ -31,6 +31,7 @@ import type { RealmNightDef, RealmNightSet } from "../data/realmNights/types";
 import { lingerieUnlocked } from "../data/companionIllustrations";
 import { appendLog, clampStat } from "./engine";
 import { journal } from "./bookJournal";
+import { unwrittenReady } from "./unwritten";
 
 export const HALL_TUNING = {
   /** Favour for holding court, × her stage. */
@@ -482,6 +483,8 @@ export interface HallWaiting {
   stroll: boolean;
   /** Regalia ranks you could take now. */
   regalia: number;
+  /** Her thread is ready for its next step (the Throne Room). */
+  thread?: boolean;
 }
 
 /** What waits in her hall, wherever you stand (null: no hall, or her realm isn't yours). */
@@ -499,12 +502,20 @@ export function hallWaiting(state: GameState, realmId: string, now: number): Hal
     notes: unreadNotes(state, realmId),
     stroll: strollReadyIn(state, realmId, now) === 0,
     regalia: REGALIA_SLOTS.filter((s) => !regaliaBlock(there, realmId, s)).length,
+    thread: hallThreadReady(state, realmId, now),
   };
+}
+
+/** Her thread waits for its next step. */
+export function hallThreadReady(state: GameState, realmId: string, now: number): boolean {
+  const id = getDomainCourt(realmId)?.companionId;
+  const her = id ? state.companions.find((c) => c.id === id) : undefined;
+  return Boolean(her && unwrittenReady(state, her, now) !== null);
 }
 
 /** Something new in her hall (not the hourly court or stroll): her card's mark and the Realms tab's badge. */
 export function hallHasNews(w: HallWaiting | null): boolean {
-  return Boolean(w && (w.tribute || w.petition || w.topics > 0 || w.nights > 0 || w.notes > 0 || w.regalia > 0));
+  return Boolean(w && (w.tribute || w.petition || w.topics > 0 || w.nights > 0 || w.notes > 0 || w.regalia > 0 || w.thread));
 }
 
 /**

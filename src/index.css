@@ -2888,3 +2888,6 @@ html[data-idle] .arms-rung-yours > button::after { animation-play-state: paused;
 @media (prefers-reduced-motion: reduce) {
   .sw-col, .sw-flake, .sw-sunray, .sw-glint { animation: none; opacity: 0.6; }
 }
+
+/* Unwritten (components/companions/UnwrittenPanel.tsx): a thread no Script holds glows a little. */
+.unw-thread-free { box-shadow: 0 0 0 1px rgba(123, 85, 199, 0.35), 0 0 9px rgba(123, 85, 199, 0.55); }

@@ -18,6 +18,7 @@ import {
   HALL_TUNING,
   hallPortraits,
   heldRegalia,
+  hallThreadReady,
   portraitArtId,
   nextNoteNeeds,
   nextStroll,
@@ -609,6 +610,7 @@ const HallRoom: React.FC<{
   const strollReady = strollReadyIn(game, realmId, now) === 0;
   const claimable = REGALIA_SLOTS.filter((s) => !regaliaBlock(game, realmId, s)).length;
   const held = Object.keys(heldRegalia(game, realmId)).length;
+  const threadStirs = hallThreadReady(game, realmId, now);
   const firstPlace = hall.places[0];
   const doors: { room: Room; title: string; glyph: string; art?: string; note: string; hot: boolean }[] = [
     {
@@ -616,8 +618,8 @@ const HallRoom: React.FC<{
       title: "Throne Room",
       glyph: "座",
       art: hallArt(realmId, "throne", true) ?? hallArt(realmId, "hall", true) ?? realmArt(realmId, true),
-      note: p.pendingCourt ? "Tribute waiting" : p.openPetition ? "Petition waiting" : courtReady ? `Hold court · +${courtFavour(game, realmId)}` : `Court in ${formatDuration(courtReadyIn(game, realmId, now))}`,
-      hot: Boolean(p.pendingCourt) || Boolean(p.openPetition) || courtReady,
+      note: p.pendingCourt ? "Tribute waiting" : threadStirs ? "Her thread stirs" : p.openPetition ? "Petition waiting" : courtReady ? `Hold court · +${courtFavour(game, realmId)}` : `Court in ${formatDuration(courtReadyIn(game, realmId, now))}`,
+      hot: Boolean(p.pendingCourt) || Boolean(p.openPetition) || courtReady || threadStirs,
     },
     {
       room: "chambers",

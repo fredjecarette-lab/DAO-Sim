@@ -168,6 +168,14 @@ const parts: Part[] = [];
   parts.push({ dir: "17_realm_halls", title: "Realm halls", brief: "REALM_HALLS_BRIEF.md", n: count(log), note: "each maiden's rooms, the five places of her realm, and her realm's regalia" });
 }
 
+// 18. The Unwritten: each companion's open break with the Script, and their thread turning violet.
+{
+  const zip = path.join(stage, "unwritten.zip");
+  const log = tsx("unwritten-brief.ts", "--zip", zip);
+  unzipTo(zip, path.join(stage, "18_unwritten"));
+  parts.push({ dir: "18_unwritten", title: "The Unwritten", brief: "UNWRITTEN_BRIEF.md", n: count(log), note: "each companion breaking with the Script's part in the open, and their thread turning violet" });
+}
+
 const total = parts.reduce((s, p) => s + p.n, 0);
 const readme = [
   `# Sovereign of the Fated Dao: the full art brief (${total} pictures)`,

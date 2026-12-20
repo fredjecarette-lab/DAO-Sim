@@ -15,6 +15,8 @@ export interface ReignAnnals {
   wedding: { principal: string[]; consort: string[] };
   /** A breakthrough into a cultivation realm, by realm index (1-13, REALM_NAMES_SHORT): 1-2 sentences. */
   realm: Record<string, string>;
+  /** A companion's fate thread turned violet (game/unwritten.ts): variants, 1-2 sentences with {who}. */
+  unwritten?: string[];
 }
 
 import { ANNALS_RULINGS } from "./annalsRulings";

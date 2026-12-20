@@ -129,6 +129,11 @@ export const ANNALS_REST: Omit<ReignAnnals, "ruling"> = {
       "The seal 星 went to {who} as Court Astrologer, to read the sky over Cloudpeak and warn the throne before the heavens moved against it.",
   },
 
+  unwritten: [
+    "In those days {who} walked out of the part Heaven had written and did not look back. Where your Fate Sight had always seen the Script's colour, it saw violet: a thread no author held.",
+    "The Script lost {who} quietly, with no thunder and no envoy. One morning the thread that had tied {who} to its story was simply violet, and the choice to stand beside you had been made in the open.",
+    "{who} chose, in the open and with witnesses, the side the rumour mills had painted black. Your Fate Sight recorded what the histories would not: a thread gone violet, unwritten.",
+  ],
   wedding: {
     principal: [
       "You wed {who} before the whole court and raised her to Principal Consort, Empress of your reign. The red cord was tied and the phoenix seal given, and the hall bowed to two thrones where for ten thousand years there had been none.",

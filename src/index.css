@@ -50,7 +50,7 @@
   /* Shell metrics (top bar / bottom nav) used by layout. */
   --topbar-h: 56px;
   --qibar-h: 6px;
-  --nav-h: 62px;
+  --nav-h: 54px;
   /* Safe areas: the larger of Capacitor's injected insets (Android, capacitor.config.ts SystemBars) and the
      browser's own, so the camera cutout and the gesture bar are always cleared. */
   --safe-top: max(var(--safe-area-inset-top, 0px), env(safe-area-inset-top, 0px));

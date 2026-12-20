@@ -132,15 +132,14 @@ export const HeroTab: React.FC<HeroTabProps> = ({
       >
         {item ? (
           <>
-            <ItemIcon kind="gear" itemKey={slot} artKey={item.recipeId} glyph={SLOT_GLYPH[slot]} size={54} bare />
+            {/* The piece speaks for itself: no slot name under it (the empty slots keep theirs). */}
+            <ItemIcon kind="gear" itemKey={slot} artKey={item.recipeId} glyph={SLOT_GLYPH[slot]} size={offStyle ? 54 : 64} bare />
             {item.temperLevel > 0 && (
               <span className="absolute right-1 top-1 rounded bg-ink/75 px-1 text-[11px] font-bold tabular-nums text-paper-2">
                 +{item.temperLevel}
               </span>
             )}
-            <span className={cx("mt-0.5 w-full truncate text-[11px] font-semibold", offStyle ? "text-vermilion" : "text-ink-2")}>
-              {offStyle ? "Other style" : posLabel(pos)}
-            </span>
+            {offStyle && <span className="mt-0.5 w-full truncate text-[11px] font-semibold text-vermilion">Other style</span>}
           </>
         ) : (
           <>

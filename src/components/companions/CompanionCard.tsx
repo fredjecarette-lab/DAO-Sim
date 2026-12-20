@@ -1,3 +1,4 @@
+import { unwrittenReady } from "../../game/unwritten";
 import React from "react";
 import { REALM_TARGETS } from "../../data/gameData";
 import { talkedRecently } from "../../game/socialClock";
@@ -54,6 +55,8 @@ export function companionStatus(
     ? `New conversation: ${talk.title}`
     : o.milestoneReady
     ? "New heart event ready"
+    : unwrittenReady(gameState, c) !== null
+    ? `${c.gender === "male" ? "His" : "Her"} thread stirs`
     : !c.recruited && !c.staysInDomain && o.arrived
     ? "Waiting at your gate"
     : null;

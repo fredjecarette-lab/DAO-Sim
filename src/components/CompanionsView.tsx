@@ -109,6 +109,8 @@ interface CompanionsViewProps {
   onGoToCourt?: (realmId: string) => void;
   /** Her dream (game/dreams.ts): she tells it; you help with the next chapter. */
   dreams?: { onTell: (id: string) => void; onAdvance: (id: string) => void };
+  /** Share the waiting step of a companion's Unwritten arc (game/unwritten.ts). */
+  onShareUnwritten?: (companionId: string, choice: number) => void;
   /** Pin / unpin a companion in your Inner Circle. */
   onToggleInnerCircle?: (companionId: string) => void;
   onGiftItem?: (companionId: string, giftKey: TailoredGiftKey) => void;
@@ -173,6 +175,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   onToggleFavoriteCompanion,
   household,
   dreams,
+  onShareUnwritten,
   onReplayTale,
   onGoToCourt,
   onToggleInnerCircle,
@@ -665,6 +668,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
       onAdvanceMaidenQuest={onAdvanceMaidenQuest}
       onAdvanceCompanionBondQuest={onAdvanceCompanionBondQuest}
       dreams={dreams}
+      onShareUnwritten={onShareUnwritten}
       onReplayTale={onReplayTale}
       onGoToCourt={onGoToCourt}
       onEquipCompanionGear={onEquipCompanionGear}

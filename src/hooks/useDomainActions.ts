@@ -1,6 +1,7 @@
 // Domain court actions: hold court (tribute + news + a petition), judge petitions,
 // swear a pact, and wed a domain maiden to rule her realm. You must be in her realm.
 
+import { shareUnwritten } from "../game/unwritten";
 import { courtReq } from "../game/realmOath";
 import { laterText } from "../data/storyQuests";
 import { advanceDream, dreamProgress, getDream, tellDream } from "../game/dreams";
@@ -214,6 +215,11 @@ export function useDomainActions(game: GameState, setGame: Dispatch<SetStateActi
     setGame((prev) => ({ ...prev, domainCourts: patchCourt(prev, realmId, { lastScene: null }) }));
   };
 
+  /** She takes the next step of her turn to your side (game/unwritten.ts). */
+  const handleShareUnwritten = (companionId: string, choice: number) => {
+    setGame((prev) => shareUnwritten(prev, companionId, choice));
+  };
+
   /** She tells you her dream (game/dreams.ts). */
   const handleTellDream = (companionId: string) => {
     setGame((prev) => {
@@ -276,6 +282,7 @@ export function useDomainActions(game: GameState, setGame: Dispatch<SetStateActi
     handleSpendNight,
     handleTellDream,
     handleAdvanceDream,
+    handleShareUnwritten,
     handleHoldCourt,
     handleClaimCourt,
     handleResolveDomainPetition,

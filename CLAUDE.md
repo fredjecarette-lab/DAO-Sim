@@ -129,6 +129,9 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   books' faint painted pages `bookpages/<book>`, `_dark` ("mid"): `BOOKS_BRIEF.md`, from `npx tsx scripts/books-brief.ts --zip <out>` (`--except <an earlier BOOKS_BRIEF.md>` zips only what
   that brief didn't ask for). A plate's `after` ties it to a moment (frontispiece, tale/bond/court/dream chapter, first kiss,
   each night, wedding); `kind: "intimate"` plates follow her kisses and nights.
+  The Unwritten (each companion's four-step turn from the Script's part to the Sovereign's side, `game/unwritten.ts`; words in
+  `src/data/unwritten/`; UI `companions/UnwrittenPanel.tsx`, on their Story tab or a maiden's Throne Room): `unwritten/<id>_3`
+  (Choosing) and `unwritten/<id>` (Unwritten), 3:4: `UNWRITTEN_BRIEF.md`, from `npx tsx scripts/unwritten-brief.ts --zip <out>`.
   The Chronicle's annals of the reign (conquests, rulings, arrivals, offices, weddings, breakthroughs) are recorded by
   `src/game/reign.ts` and worded in `src/data/chronicleBook/annals*.ts`. **Everything still missing in one zip**
   (each brief in its own numbered folder with references, plus a master FULL_BRIEF.md): `npx tsx scripts/full-brief.ts <out.zip>`.

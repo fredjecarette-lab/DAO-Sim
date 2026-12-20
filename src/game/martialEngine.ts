@@ -350,6 +350,23 @@ export function masteredCount(state: Pick<GameState, "martial">): number {
   return n;
 }
 
+/** Every creature of a ground (its elite and guardian too) mastered: the ground has nothing left to teach (owner, Dec
+ *  2026: a whole night of kills went into a ground mastered long before, with nothing saying so). */
+export function groundMastered(state: Pick<GameState, "martial">, zi: number): boolean {
+  const zone = ZONES[zi];
+  const kills = state.martial?.kills ?? {};
+  return Boolean(zone) && zoneCreatures(zone).every((mon) => (kills[mon.id] ?? 0) >= MASTERY_KILLS);
+}
+
+/** The next ground after a mastered one, and the first creature there not yet mastered (null at the last ground). */
+export function nextGroundAfter(state: GameState, zi: number): { zi: number; open: boolean; monster: MonsterDef } | null {
+  const zone = ZONES[zi + 1];
+  if (!zone) return null;
+  const kills = getMartial(state).kills;
+  const monster = zoneCreatures(zone).find((mon) => (kills[mon.id] ?? 0) < MASTERY_KILLS) ?? zone.monsters[0];
+  return { zi: zi + 1, open: zoneUnlocked(state, zi + 1), monster };
+}
+
 /** The lasting hunting XP bonus your mastered creatures give (MARTIAL_TUNING.masteryXpEach, capped). */
 export function masteryXpBonus(state: Pick<GameState, "martial">): number {
   return Math.min(T.masteryXpCap, masteredCount(state) * T.masteryXpEach);

@@ -51,6 +51,8 @@ import { JourneyPanel } from "./JourneyPanel";
 import { SharedNightsPanel } from "./SharedNightsPanel";
 import { CompanionBookTile } from "./CompanionBook";
 import { DreamPanel } from "./DreamPanel";
+import { UnwrittenPanel } from "./UnwrittenPanel";
+import { unwrittenReady } from "../../game/unwritten";
 import { XP_TABLE } from "../../data/skills/xp";
 import { dateKey } from "../../game/socialClock";
 import { showWhereToFind } from "../../data/itemSources";
@@ -139,6 +141,8 @@ export interface CompanionPageProps {
   onReplayTale?: (companionId: string, stepIndex: number) => void;
   /** Her dream (game/dreams.ts). */
   dreams?: { onTell: (id: string) => void; onAdvance: (id: string) => void };
+  /** Share the waiting step of their Unwritten arc (game/unwritten.ts). */
+  onShareUnwritten?: (companionId: string, choice: number) => void;
   onEquipCompanionGear?: (companionId: string, slot: EquipSlot, uid: string | null) => void;
   /** Equip her strongest weapon, robe and pendant from gear nobody else wears. */
   onAutoEquipCompanion?: (companionId: string) => void;
@@ -296,8 +300,10 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
     Boolean(p.dreams) &&
     c.recruited &&
     ((!dreamP.told && dreamReady(gameState, c)) || (Boolean(dreamP.told) && !dreamP.done && Boolean(dreamNeed(gameState, c.id, dreamP.step)?.ok)));
+  const threadReady = Boolean(p.onShareUnwritten) && unwrittenReady(gameState, c) !== null;
   const questActionable =
     dreamActionable ||
+    threadReady ||
     (!c.recruited && !c.staysInDomain && arrivalInfo.arrived && Boolean(currentRecruitStep) && canAdvanceRecruit) ||
     Boolean(c.staysInDomain && questDef && domainOpen && activeQuestStep && canAffordQuest) ||
     Boolean(bondStep && p.onAdvanceCompanionBondQuest && bondReqsFor(bondStep).every((r) => r.met));
@@ -430,25 +436,8 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
             Sworn skill: <span className="font-semibold text-ink">{c.signatureSkill}</span>
           </p>
         )}
-        <div>
-          <div className="mb-1.5 flex items-center justify-between gap-2 text-[11.5px]">
-            <span className="font-semibold text-jade">{c.gender === "male" ? "Honourable" : "Pure"}</span>
-            <span className="tabular-nums text-ink-2">
-              Alignment {c.corruption > 0 ? `+${c.corruption}` : c.corruption}
-            </span>
-            <span className="font-semibold text-vermilion">{c.gender === "male" ? "Ruthless" : "Corrupted"}</span>
-          </div>
-          <div className="relative h-2 rounded-full bg-[linear-gradient(90deg,var(--jade),var(--gold),var(--vermilion))] opacity-80">
-            <span
-              aria-hidden="true"
-              className="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-paper-2 bg-ink shadow transition-[left] duration-300 ease-out"
-              style={{ left: `${Math.min(100, Math.max(0, ((c.corruption + 100) / 200) * 100))}%` }}
-            />
-          </div>
-        </div>
-
         {!c.strained && (
-          <blockquote className="mt-4 border-l-2 border-gold/60 pl-3 text-[13px] italic leading-relaxed text-ink-2">
+          <blockquote className="border-l-2 border-gold/60 pl-3 text-[13px] italic leading-relaxed text-ink-2">
             {getCompanionLine(c, alignment.type, gameState.storyFlags)}
           </blockquote>
         )}
@@ -607,7 +596,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
               onClick={() => p.onMentorCompanion(c.id, "corrupt")}
               icon={<Flame className="h-4 w-4 text-vermilion" />}
             >
-              Corrupt
+              Truths
             </Button>
           </div>
 
@@ -630,6 +619,8 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
     );
 
   const taleTold = Boolean(personalBondQuest && bondStage >= personalBondQuest.steps.length);
+  // Their thread (game/unwritten.ts): the turn from the Script's part to your side.
+  const threadPanel = p.onShareUnwritten && (c.recruited || c.staysInDomain) ? <UnwrittenPanel key="unwritten-thread" game={gameState} c={c} onShare={p.onShareUnwritten} /> : null;
   const bondQuestPanel = (() => {
     if (!(c.recruited && p.onAdvanceCompanionBondQuest)) return null;
     const bondDef = getCompanionBondQuest(c, gameState);
@@ -865,7 +856,11 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
 
       {/* Story first (playtest): her tale's chapters, then her dream and her venture;
           a tale told in full drops below them. */}
+      {threadReady && threadPanel}
+
       {!taleTold && bondQuestPanel}
+
+      {!threadReady && threadPanel}
 
       {p.dreams && c.recruited && <DreamPanel game={gameState} c={c} now={Date.now()} onTell={p.dreams.onTell} onAdvance={p.dreams.onAdvance} />}
 

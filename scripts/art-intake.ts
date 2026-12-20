@@ -51,6 +51,7 @@ const SPEC = (cat: string, id = ""): Spec => {
   if (cat === "realmplaces") return { ratio: 16 / 9, min: 1280, view: "cg" };
   if (cat === "books" || cat === "bookpages" || cat === "sworn" || cat === "campaign" || cat === "realmhall") return { ratio: 9 / 16, min: 1080, view: "portrait" };
   if (cat === "weddings" || cat === "dreams" || cat === "talks" || cat === "nights" || cat === "walkintimate" || cat === "realmportraits") return { ratio: 4 / 5, min: 1000, view: "portrait" };
+  if (cat === "unwritten") return { ratio: 3 / 4, min: 1200, view: "portrait" };
   if (cat === "realmnights") return { ratio: 3 / 4, min: 1000, view: "portrait" };
   if (cat === "looks" || cat === "boudoir") return { ratio: 3 / 4, min: 1200, view: "portrait" };
   if (cat === "expeditions" || cat === "cities" || cat === "domains" || cat === "chapters" || cat === "story" || cat === "tale") return { ratio: 16 / 9, min: 1280, view: "cg" };

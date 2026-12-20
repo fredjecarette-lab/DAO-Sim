@@ -11,6 +11,7 @@ import { REGION_GATHERING } from "./skills/secondSpots";
 import { groveCreatureArt } from "./groveCreatures";
 import { installNameVariables } from "../game/playerName";
 import { artKey } from "../game/artSeen";
+import { UNWRITTEN } from "./unwritten";
 import { seasonWriting } from "./seasons";
 import { ZONES } from "./martial/zones";
 import type { ResourceKey } from "../types/game";
@@ -456,6 +457,8 @@ export function galleryUniverse(): string[] {
     ...artUrls(["walkintimate", "walkstories", "together", "roads", "steles"]),
     // Her portraits found in her realm (kept once tapped in her chambers).
     ...artUrls(["realmportraits", "realmnights"]),
+    // The Unwritten: their open break with the Script, and the thread turned violet.
+    ...artUrls(["unwritten"]),
     ...MILESTONE_CG_GALLERY.map((p) => p.imageUrl),
     ...SCENE_BACKDROP_GALLERY.map((p) => p.imageUrl),
     ...ITEM_GALLERY_PLATES.map((p) => p.imageUrl),
@@ -1380,6 +1383,18 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       { key: "book", sub: "Book Illustrations", title: `${comp.name}: ${comp.gender === "male" ? "his" : "her"} book`, plates: bookPlates(comp.id), hint: "Appears as you read the book" },
       { key: "walk", sub: "The Spirit Walk", title: `${comp.name}: on the road`, plates: walkPlates(comp), hint: "Appears as you walk together" },
       { key: "realm", sub: "Her Realm", title: `${comp.name}: her realm`, plates: realmPortraitPlates(comp), hint: "Found in her realm" },
+      {
+        key: "unwritten",
+        sub: "The Unwritten",
+        title: `${comp.name}: ${comp.gender === "male" ? "his" : "her"} thread`,
+        plates: UNWRITTEN[comp.id]
+          ? [
+              { url: artFor("unwritten", `${comp.id}_3`) ?? "", label: UNWRITTEN[comp.id].steps[2].title, done: (state.unwritten?.[comp.id]?.step ?? 0) >= 3 },
+              { url: artFor("unwritten", comp.id) ?? "", label: UNWRITTEN[comp.id].steps[3].title, done: (state.unwritten?.[comp.id]?.step ?? 0) >= 4 },
+            ].filter((p) => p.url)
+          : [],
+        hint: "Appears as their thread turns",
+      },
       { key: "realmnight", sub: "Her Realm", title: `${comp.name}: her nights`, plates: realmNightPlates(comp), hint: "Spent in her chambers" },
       {
         key: "lantern",

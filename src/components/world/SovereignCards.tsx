@@ -56,6 +56,7 @@ export const SovereignCards: React.FC<{
       const marks: string[] = w
         ? [
             unread ? "A message" : "",
+            w.thread ? "Her thread" : "",
             w.tribute ? "Tribute" : w.petition ? "Petition" : w.court ? "Court" : "",
             w.topics ? `${w.topics} to ask` : "",
             w.nights ? (w.nights === 1 ? "A night" : `${w.nights} nights`) : "",

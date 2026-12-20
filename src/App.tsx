@@ -1,3 +1,4 @@
+import { shareUnwritten } from "./game/unwritten";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { markLoreSeen, tallyGains } from "./game/itemTally";
 import { ItemInfoSheet } from "./components/character/ItemInfoSheet";
@@ -4846,6 +4847,10 @@ export default function App() {
               onSeeMoment: () => setGame((prev) => markMomentSeen(prev)),
             }}
             dreams={{ onTell: domainActions.handleTellDream, onAdvance: domainActions.handleAdvanceDream }}
+            onShareUnwritten={(cid, choice) => {
+              sound.breakthrough();
+              setGame((prev) => shareUnwritten(prev, cid, choice));
+            }}
             onGoToCourt={(realmId) => handleActionJump("expeditions", `court:${realmId}`)}
             onReplayTale={(cid, i) => {
               const comp = game.companions.find((x) => x.id === cid);

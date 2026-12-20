@@ -13,6 +13,7 @@ import {
   gazetteerReady,
   gazetteerTasks,
   taskDone,
+  taskPlace,
 } from "../../game/gazetteers";
 import { formatNum } from "../../utils/formatNum";
 import { ParchmentDialog } from "../cultivate/ParchmentDialog";
@@ -34,6 +35,8 @@ export const GazetteerStrip: React.FC<{ game: GameState; zi: number; onClaim: (z
   const ready = gazetteerReady(game, zi);
   const tasks = next !== null ? gazetteerTasks(zi, next) : [];
   const done = tasks.filter((t) => taskDone(game, t)).length;
+  // What is left, by where it is done: “3/5” alone read as hunting left to do on a ground already mastered (owner, Dec 2026).
+  const left = [...new Set(tasks.filter((t) => !taskDone(game, t)).map(taskPlace))];
   return (
     <>
       <button
@@ -46,7 +49,7 @@ export const GazetteerStrip: React.FC<{ game: GameState; zi: number; onClaim: (z
         <span className="min-w-0 flex-1">
           <span className="block text-[11px] font-bold uppercase tracking-[0.08em] text-ink-3">Gazetteer</span>
           <span className="block truncate text-[12.5px] font-semibold text-ink">
-            {next === null ? "All sealed" : ready ? `${GAZETTEER_TIERS[next]} chapter ready to seal` : `${GAZETTEER_TIERS[next]} · ${done}/${tasks.length}`}
+            {next === null ? "All sealed" : ready ? `${GAZETTEER_TIERS[next]} chapter ready to seal` : `${GAZETTEER_TIERS[next]} · ${done}/${tasks.length} · ${left.join(", ")} left`}
           </span>
         </span>
         <span className="flex shrink-0 gap-1" aria-hidden="true">

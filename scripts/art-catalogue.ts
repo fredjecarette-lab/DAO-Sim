@@ -18,6 +18,7 @@ import { HANGOUTS } from "../src/game/livingTogether";
 import { TRIBULATIONS } from "../src/data/cultivation/tribulations";
 import { TRAIL_TIERS } from "../src/game/trails";
 import { WALK_TIDBITS } from "../src/data/walkTidbits";
+import { UNWRITTEN } from "../src/data/unwritten";
 import { HALL_ASCENT } from "../src/data/hallAscent";
 import { REALM_HALLS } from "../src/data/realmHalls";
 import { ASCENT_REALMS } from "../src/data/cultivation/ascent";
@@ -106,6 +107,8 @@ export function buildCatalogue(): Record<string, string[]> {
     roadgifts: roster.map((c) => c.id),
     // A painting for each companion's own walk stories (data/walkTidbits): WALK_STORIES_BRIEF.md.
     walkstories: Object.values(WALK_TIDBITS).flat().map((t) => t.id),
+    // The Unwritten (game/unwritten.ts): Choosing and the violet thread, per companion: UNWRITTEN_BRIEF.md.
+    unwritten: Object.keys(UNWRITTEN).flatMap((id) => [`${id}_3`, id]),
     maps: ["world", ...SECT_STYLES],
     cultivation: ["meridian_body"],
     minigames: MINIGAMES,

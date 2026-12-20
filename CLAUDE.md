@@ -155,6 +155,10 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
 - Systems: `src/game/` (bounties, bond ladder, inner circle, expeditions, …); content in `src/data/`.
 - Throne Audience (offices, daily audience, region Order): `src/game/throne.ts` + `throneBonus.ts`, data in
   `src/data/throne/` (petitions written in `petitionsA.ts`/`petitionsB.ts`), UI `sect/ThroneHall.tsx` + `AudienceScene.tsx`.
+- Companions come to you (`game/callings.ts`, words `data/callings/`, `CallingCard`), threats under your shadow settled by
+  combat level (`game/shadow.ts`, `data/shadow/`, `shadow/ShadowCard.tsx`) and the world's two tellings of your deeds, read
+  from the Chronicle's annals (`game/rumours.ts`, `data/rumours/`, `rumours/WordOfYou.tsx`); their cards share `MomentHero`
+  (painted header with motes, `companions/moments.css`).
 - Free talk (typing freely to a companion, Gemini): `src/ai/freeTalk.ts` + `FreeTalkScreen`. Its own thread
   (`GameState.freeTalk`); it reads the story but must never change stats, story or chronicle. The app calls
   Gemini with the player's key (prefs `geminiKey`, never in the save); the dev server falls back to

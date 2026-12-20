@@ -101,6 +101,9 @@ import { resolveMoment } from "./game/gatheringLore";
 import { fateCharges, spendFate } from "./game/fateCharges";
 import { VisitCard } from "./components/companions/VisitCard";
 import { CallingCard } from "./components/companions/CallingCard";
+import { ShadowCard, ShadowSlip } from "./components/shadow/ShadowCard";
+import { WordOfYouSheet, WordOfYouSlip } from "./components/rumours/WordOfYou";
+import { answerThreat, arriveThreat, closeShadowOutcome, expireThreat, leaveThreat, nextThreat } from "./game/shadow";
 import { answerCalling, arriveCalling, dismissCalling, nextCalling, seedCallings } from "./game/callings";
 import { EveScene, FestivalScene, SeasonCard, SeasonSheet, SeasonSlips } from "./components/seasons/SeasonScenes";
 import { eveTaken, markSeasonGreeted, seasonGreetDue, seasonNow } from "./game/seasons";
@@ -1025,6 +1028,24 @@ export default function App() {
       });
     const first = window.setTimeout(tick, 45_000);
     const id = window.setInterval(tick, 150_000);
+    return () => {
+      window.clearTimeout(first);
+      window.clearInterval(id);
+    };
+  }, []);
+
+  // Under your shadow (game/shadow.ts): a threat to someone you protect, every few hours; unanswered, it passes.
+  useEffect(() => {
+    const tick = () =>
+      setGame((prev) => {
+        if (!prev.protagonist.customized) return prev;
+        const now = Date.now();
+        const after = expireThreat(prev, now);
+        const t = nextThreat(after, now);
+        return t ? arriveThreat(after, t) : after;
+      });
+    const first = window.setTimeout(tick, 60_000);
+    const id = window.setInterval(tick, 180_000);
     return () => {
       window.clearTimeout(first);
       window.clearInterval(id);
@@ -4166,6 +4187,16 @@ export default function App() {
     else if (call.kind === "walk") handleActionJump("cultivate", "walk");
     else if (call.kind === "notes") setWordOpen(true);
   };
+  // A threat under your shadow (ShadowCard): its card takes its turn once; closed, it waits on the Abode.
+  const [shadowDeferred, setShadowDeferred] = useState<number | null>(null);
+  const [shadowReopen, setShadowReopen] = useState(false);
+  const [wordSheetOpen, setWordSheetOpen] = useState(false);
+  const threatAt = game.shadow?.threat?.at ?? null;
+  const shadowKey =
+    threatAt && threatAt !== shadowDeferred && !somethingOpen && !discovery && !wordShown && !momentOpen && !game.pendingVisit && !troubleKey && !seasonKey && !callKey
+      ? `shadow-${threatAt}`
+      : null;
+  const shadowTurn = useCardTurn(shadowKey);
   const troubleSceneComp = troubleSceneId ? game.companions.find((c) => c.id === troubleSceneId) ?? null : null;
   /** Answer a venture's trouble; steel is a real duel, fought in the Hunt (game/ventureDuel.ts). */
   const handleTroubleAnswer = (id: string, kind: TroubleChoice) => {
@@ -4523,14 +4554,24 @@ export default function App() {
             onOpenMandates={() => handleActionJump("journal", "mandates")}
             onOpenSeason={() => setSeasonOpen(true)}
             seasonSlips={
-              <SeasonSlips
-                game={game}
-                onSeason={() => setSeasonOpen(true)}
-                onFestival={() => {
-                  const host = lanternHost(game);
-                  if (host) setFestivalWith({ id: host.id, replay: false });
-                }}
-              />
+              <>
+                <ShadowSlip
+                  game={game}
+                  onOpen={() => {
+                    setShadowDeferred(threatAt);
+                    setShadowReopen(true);
+                  }}
+                />
+                <SeasonSlips
+                  game={game}
+                  onSeason={() => setSeasonOpen(true)}
+                  onFestival={() => {
+                    const host = lanternHost(game);
+                    if (host) setFestivalWith({ id: host.id, replay: false });
+                  }}
+                />
+                <WordOfYouSlip game={game} onOpen={() => setWordSheetOpen(true)} />
+              </>
             }
             totalRealms={REALMS.length}
             qi={game.qi}
@@ -5315,6 +5356,34 @@ export default function App() {
         qiPillCount={game.pills.qiPill ?? 0}
         onAdvance={handleAdvanceRecruitQuest}
         onClose={() => setGateGreetId(null)}
+      />
+      <ShadowCard
+        game={game}
+        open={Boolean((shadowKey && shadowTurn) || (shadowReopen && threatAt))}
+        onGo={() => {
+          setShadowReopen(false);
+          setGame((prev) => answerThreat(prev));
+        }}
+        onLeave={() => {
+          setShadowReopen(false);
+          setGame((prev) => leaveThreat(prev));
+        }}
+        onLater={() => {
+          setShadowReopen(false);
+          setShadowDeferred(threatAt);
+        }}
+        onDone={() => setGame((prev) => closeShadowOutcome(prev))}
+      />
+      <WordOfYouSheet
+        game={game}
+        open={wordSheetOpen}
+        onClose={() => {
+          setWordSheetOpen(false);
+          setGame((prev) => {
+            const top = Math.max(0, ...(prev.reign?.events ?? []).map((e) => e.at));
+            return top > (prev.rumoursSeen ?? 0) ? { ...prev, rumoursSeen: top } : prev;
+          });
+        }}
       />
       <CallingCard
         game={game}

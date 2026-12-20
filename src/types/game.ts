@@ -1433,6 +1433,10 @@ export interface GameState {
   callings?: import("../game/callings").CallingsState;
   /** The one who has come to you, waiting for your answer (CallingCard). */
   pendingCalling?: import("../game/callings").PendingCalling | null;
+  /** Under your shadow (game/shadow.ts): threats to those you protect, settled by your strength. */
+  shadow?: import("../game/shadow").ShadowState;
+  /** The newest word of you already looked at (game/rumours.ts; the Abode's slip shows a dot past it). */
+  rumoursSeen?: number;
   /** Times a companion sought you out (answered visit cards), newest last; kept out of her conversation. */
   visitLog?: Record<string, { text: string; thought?: string; at: number }[]>;
   /** The day (dateKey) each companion last had her Train / Corrupt session: once a day (it was free and

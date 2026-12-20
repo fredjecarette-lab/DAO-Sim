@@ -6,7 +6,7 @@ import React, { useMemo } from "react";
 import { DaoImg } from "../DaoImg";
 import "./moments.css";
 
-export type MoteKind = "sparks" | "gold" | "water" | "ink" | "leaves" | "petals" | "violet";
+export type MoteKind = "sparks" | "gold" | "water" | "ink" | "leaves" | "petals" | "violet" | "embers";
 
 const FALLING: MoteKind[] = ["leaves", "petals"];
 const TINT: Record<MoteKind, string> = {
@@ -17,6 +17,7 @@ const TINT: Record<MoteKind, string> = {
   leaves: "rgba(170, 210, 120, 0.28)",
   petals: "rgba(250, 190, 210, 0.32)",
   violet: "rgba(160, 120, 230, 0.34)",
+  embers: "rgba(230, 80, 50, 0.32)",
 };
 
 /** The motes each craft's moment drifts with. */
@@ -48,7 +49,9 @@ export const MomentHero: React.FC<{
   seal?: React.ReactNode;
   /** Fewer motes on a busy picture. */
   count?: number;
-}> = ({ painting, figure, motes = "gold", rays, seal, count = 12 }) => {
+  /** Laid over the painting (a blow, a flash). */
+  children?: React.ReactNode;
+}> = ({ painting, figure, motes = "gold", rays, seal, count = 12, children }) => {
   const fall = FALLING.includes(motes);
   // Spread out evenly (golden ratio), each with its own pace, so they never move in step.
   const dots = useMemo(
@@ -83,6 +86,7 @@ export const MomentHero: React.FC<{
       </div>
       <div className="mh-fade" aria-hidden="true" />
       {seal && <div className="mh-seal">{seal}</div>}
+      {children}
     </div>
   );
 };

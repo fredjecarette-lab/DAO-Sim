@@ -1,9 +1,9 @@
-import React from "react";
+import React, { useState } from "react";
 import { formatNum } from "../../utils/formatNum";
 import { shortName } from "../../data/domains";
 import type { Companion } from "../../types/game";
 import { DaoImg } from "../DaoImg";
-import { Panel, ScrollHeader, Seal, cx } from "../ui";
+import { InkIcon, Panel, ScrollHeader, Seal, SmoothCollapse, cx } from "../ui";
 
 interface PartyBarProps {
   heroName: string;
@@ -63,7 +63,41 @@ export const PartyBar: React.FC<PartyBarProps> = ({
   onToggle,
 }) => {
   const inParty = fighters.filter((c) => partyIds.includes(c.id)).length;
-  const shown = locked ? fighters.filter((c) => partyIds.includes(c.id)) : fighters;
+  const chosen = fighters.filter((c) => partyIds.includes(c.id));
+  // The rest wait in a fold (owner, Dec 2026: the list grows long with every companion); it starts open while a seat
+  // is free, shut once the party is full.
+  const bench = locked ? [] : fighters.filter((c) => !partyIds.includes(c.id));
+  const [benchOpen, setBenchOpen] = useState(() => inParty < maxPartySize && bench.length > 0);
+  const ally = (c: Companion) => {
+    const selected = partyIds.includes(c.id);
+    const busy = busyIds.has(c.id);
+    return (
+      <button
+        key={c.id}
+        type="button"
+        disabled={busy || locked}
+        aria-pressed={selected}
+        onClick={() => onToggle(c.id)}
+        title={`${c.name} · ${c.combatRole} Lv.${c.level}${busy ? " · training" : ""}`}
+        className="pressable relative flex min-h-[44px] min-w-0 flex-col items-center gap-1 disabled:cursor-default"
+      >
+        <Avatar
+          src={c.portraitUrl}
+          alt={c.name}
+          ring={selected ? "border-gold" : "border-ink-2/20"}
+          dim={busy || (!selected && !locked && inParty >= maxPartySize)}
+        />
+        {selected && (
+          <span className="absolute left-1/2 top-0 ml-3">
+            <Seal glyph="從" tone="gold" size={18} stamp />
+          </span>
+        )}
+        <span className={cx("w-full truncate text-center text-[11px]", selected ? "font-bold text-ink" : "font-medium text-ink-3")}>
+          {busy ? "Training" : shortName(c.name)}
+        </span>
+      </button>
+    );
+  };
   return (
     <Panel padding="sm">
       <ScrollHeader
@@ -81,42 +115,26 @@ export const PartyBar: React.FC<PartyBarProps> = ({
           <Avatar src={heroPortrait} filter={heroFilter} alt={heroName} ring="border-vermilion" />
           <span className="w-full truncate text-center text-[11px] font-semibold text-ink">{heroName}</span>
         </div>
-        {shown.map((c) => {
-          const selected = partyIds.includes(c.id);
-          const busy = busyIds.has(c.id);
-          return (
-            <button
-              key={c.id}
-              type="button"
-              disabled={busy || locked}
-              aria-pressed={selected}
-              onClick={() => onToggle(c.id)}
-              title={`${c.name} · ${c.combatRole} Lv.${c.level}${busy ? " · training" : ""}`}
-              className="pressable relative flex min-h-[44px] min-w-0 flex-col items-center gap-1 disabled:cursor-default"
-            >
-              <Avatar
-                src={c.portraitUrl}
-                alt={c.name}
-                ring={selected ? "border-gold" : "border-ink-2/20"}
-                dim={busy || (!selected && !locked && inParty >= maxPartySize)}
-              />
-              {selected && (
-                <span className="absolute left-1/2 top-0 ml-3">
-                  <Seal glyph="從" tone="gold" size={18} stamp />
-                </span>
-              )}
-              <span
-                className={cx(
-                  "w-full truncate text-center text-[11px]",
-                  selected ? "font-bold text-ink" : "font-medium text-ink-3"
-                )}
-              >
-                {busy ? "Training" : shortName(c.name)}
-              </span>
-            </button>
-          );
-        })}
+        {chosen.map(ally)}
       </div>
+      {bench.length > 0 && (
+        <>
+          <button
+            type="button"
+            onClick={() => setBenchOpen((o) => !o)}
+            aria-expanded={benchOpen}
+            className="pressable mt-3 flex w-full items-center justify-between rounded-lg border border-[color:var(--hairline)] px-3 py-2 text-[12.5px] font-semibold text-ink-2"
+          >
+            <span>
+              Allies <span className="font-medium tabular-nums text-ink-3">{bench.length}</span>
+            </span>
+            <InkIcon name="chevronRight" size={14} className={cx("text-ink-3 transition-transform", benchOpen && "rotate-90")} />
+          </button>
+          <SmoothCollapse open={benchOpen}>
+            <div className="grid grid-cols-4 gap-x-2 gap-y-3 pt-3">{bench.map(ally)}</div>
+          </SmoothCollapse>
+        </>
+      )}
       {!locked && fighters.length === 0 && (
         <p className="mt-1 text-[12px] text-ink-3">No allies yet · you fight alone</p>
       )}

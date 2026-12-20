@@ -7,7 +7,8 @@ import React, { useMemo, useState } from "react";
 import type { AlignmentInfo, EquipPos, EquipSlot, GameState } from "../../types/game";
 import type { CombatStyle } from "../../types/martial";
 import { calculateEconomyRates } from "../../data/gameData";
-import { HERO_POSITIONS, posLabel, posSlot } from "../../data/martial/slots";
+import { posLabel, posSlot } from "../../data/martial/slots";
+import { gearLore } from "../../data/martial/gearLore";
 import { ZONES } from "../../data/martial/zones";
 import { gearScore } from "../../data/martial/autoEquip";
 import { canWear, getMartial, huntProfile, zoneUnlocked } from "../../game/martialEngine";
@@ -16,7 +17,7 @@ import { Tag } from "../world/parts";
 import { gearRequirement } from "../../game/combatMath";
 import { DaoImg } from "../DaoImg";
 import { ArmsLadderRow } from "../forge/ArmsLadder";
-import { Button, EmptyState, InkIcon, ItemIcon, Panel, ProgressBar, ScrollHeader, Stagger, StatTile, TickNumber, cx } from "../ui";
+import { Button, EmptyState, InkIcon, ItemHero, ItemIcon, Panel, ProgressBar, ScrollHeader, Stagger, StatTile, TickNumber, cx } from "../ui";
 import { gearStatLine, rarityColor, wornByMap } from "./gear";
 import { AboutScriptLink } from "../story/AboutScriptLink";
 
@@ -69,6 +70,11 @@ const SLOT_GLYPH: Record<EquipSlot, string> = {
 };
 
 /** Character › Hero: paper-doll equipment around the portrait, stats, alignment and fame. */
+/** The worn-gear figure: each side read from the head down (crown and pendant, mantle and robe, the hands, bracers and
+ *  sash, the rings, greaves and boots). */
+const DOLL_LEFT: EquipPos[] = ["head", "cape", "weapon", "hands", "ring", "legs"];
+const DOLL_RIGHT: EquipPos[] = ["treasure", "armor", "offhand", "belt", "ring2", "feet"];
+
 export const HeroTab: React.FC<HeroTabProps> = ({
   game,
   stats,
@@ -115,7 +121,7 @@ export const HeroTab: React.FC<HeroTabProps> = ({
         aria-haspopup="dialog"
         aria-label={`${posLabel(pos)}: ${item ? item.name : "empty"}`}
         className={cx(
-          "pressable relative flex h-[84px] w-full flex-col items-center justify-center overflow-hidden rounded-lg px-0.5 text-center",
+          "pressable relative flex aspect-square w-full flex-col items-center justify-center overflow-hidden rounded-lg px-0.5 text-center",
           item ? "border-[1.5px] bg-paper-4" : "border-[1.5px] border-dashed border-ink-2/35 bg-paper-4/70",
           active && "ring-2 ring-vermilion ring-offset-1 ring-offset-paper-2"
         )}
@@ -133,19 +139,19 @@ export const HeroTab: React.FC<HeroTabProps> = ({
         {item ? (
           <>
             {/* The piece speaks for itself: no slot name under it (the empty slots keep theirs). */}
-            <ItemIcon kind="gear" itemKey={slot} artKey={item.recipeId} glyph={SLOT_GLYPH[slot]} size={offStyle ? 54 : 64} bare />
+            <ItemIcon kind="gear" itemKey={slot} artKey={item.recipeId} glyph={SLOT_GLYPH[slot]} size={offStyle ? 36 : 48} bare />
             {item.temperLevel > 0 && (
-              <span className="absolute right-1 top-1 rounded bg-ink/75 px-1 text-[11px] font-bold tabular-nums text-paper-2">
+              <span className="absolute right-0.5 top-0.5 rounded bg-ink/75 px-1 text-[10px] font-bold tabular-nums text-paper-2">
                 +{item.temperLevel}
               </span>
             )}
-            {offStyle && <span className="mt-0.5 w-full truncate text-[11px] font-semibold text-vermilion">Other style</span>}
+            {offStyle && <span className="w-full truncate text-[9.5px] font-semibold leading-tight text-vermilion">Other style</span>}
           </>
         ) : (
           <>
-            <span className="font-seal text-[22px] leading-none text-ink-3">{SLOT_GLYPH[slot]}</span>
-            <span className="mt-1 text-[11px] font-semibold text-ink-3">+ {posLabel(pos)}</span>
-            {hasSpare && <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-gold" aria-hidden="true" />}
+            <span className="font-seal text-[19px] leading-none text-ink-3">{SLOT_GLYPH[slot]}</span>
+            <span className="mt-0.5 w-full truncate text-[9.5px] font-semibold leading-tight text-ink-3">{posLabel(pos)}</span>
+            {hasSpare && <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-gold" aria-hidden="true" />}
           </>
         )}
       </button>
@@ -250,36 +256,8 @@ export const HeroTab: React.FC<HeroTabProps> = ({
   return (
     <div className="space-y-4">
       <Panel animate>
-        <div className="relative h-[150px] overflow-hidden rounded-md bg-lacquer-2 shadow-[0_0_0_1px_var(--thread),0_6px_16px_rgba(40,25,10,0.25)]">
-          <DaoImg
-            src={portraitUrl}
-            alt={game.protagonist.name}
-            style={{ filter: portraitFilter }}
-            className="h-full w-full object-cover object-[center_18%]"
-            fallback={
-              <span className="grid h-full w-full place-items-center font-heading text-3xl text-gold-2">
-                {game.protagonist.name.slice(0, 1)}
-              </span>
-            }
-          />
-          <button
-            type="button"
-            onClick={onOpenWardrobe}
-            aria-label={`Wardrobe: ${costumeName}${wardrobeClaimable ? `, ${wardrobeClaimable} new to claim` : ""}`}
-            className="pressable absolute bottom-2 right-2 flex items-center gap-1 rounded-full border border-gold/60 bg-paper-4/90 px-2.5 py-1 text-[11px] font-semibold text-ink-2"
-          >
-            <InkIcon name="robe" size={14} className="text-gold" /> Wardrobe
-            {!!wardrobeClaimable && (
-              <span className="ml-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-gold px-1 text-[10px] font-bold leading-none text-white">
-                {wardrobeClaimable}
-              </span>
-            )}
-          </button>
-        </div>
-
         {onSetStyle && (
           <Segmented<CombatStyle>
-            className="mt-3"
             label="Loadout"
             value={style}
             onChange={onSetStyle}
@@ -287,7 +265,38 @@ export const HeroTab: React.FC<HeroTabProps> = ({
           />
         )}
 
-        <div className="mt-2.5 grid grid-cols-4 gap-2">{HERO_POSITIONS.map(slotButton)}</div>
+        {/* Worn on the body (owner, Dec 2026, after RuneScape and Melvor): crown at the top, boots at the foot, the hands
+            at the sides, around your figure. */}
+        <div className={cx("grid grid-cols-[minmax(0,58px)_minmax(0,1fr)_minmax(0,58px)] gap-2", onSetStyle && "mt-3")}>
+          <div className="flex flex-col gap-2">{DOLL_LEFT.map(slotButton)}</div>
+          <div className="relative overflow-hidden rounded-md bg-lacquer-2 shadow-[0_0_0_1px_var(--thread),0_6px_16px_rgba(40,25,10,0.25)]">
+            <DaoImg
+              src={portraitUrl}
+              alt={game.protagonist.name}
+              style={{ filter: portraitFilter }}
+              className="absolute inset-0 h-full w-full object-cover object-top"
+              fallback={
+                <span className="grid h-full w-full place-items-center font-heading text-3xl text-gold-2">
+                  {game.protagonist.name.slice(0, 1)}
+                </span>
+              }
+            />
+            <button
+              type="button"
+              onClick={onOpenWardrobe}
+              aria-label={`Wardrobe: ${costumeName}${wardrobeClaimable ? `, ${wardrobeClaimable} new to claim` : ""}`}
+              className="pressable absolute bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full border border-gold/60 bg-paper-4/90 px-2.5 py-1 text-[11px] font-semibold text-ink-2"
+            >
+              <InkIcon name="robe" size={14} className="text-gold" /> Wardrobe
+              {!!wardrobeClaimable && (
+                <span className="ml-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-gold px-1 text-[10px] font-bold leading-none text-white">
+                  {wardrobeClaimable}
+                </span>
+              )}
+            </button>
+          </div>
+          <div className="flex flex-col gap-2">{DOLL_RIGHT.map(slotButton)}</div>
+        </div>
         {setRows.length > 0 && (
           <ul className="mt-3 space-y-2" aria-label="Sets">
             {setRows.map((s) => (
@@ -406,7 +415,20 @@ export const HeroTab: React.FC<HeroTabProps> = ({
             <div className="space-y-3">
               {sheetWorn && (
                 <div>
-                  <p className="mb-1 text-[11.5px] font-semibold text-ink-3">Worn</p>
+                  {/* The piece you wear, in full: its picture, its lore (no trip to the Bag for it). */}
+                  <ItemHero key={sheetWorn.uid} kind="gear" itemKey={sheetWorn.slot} artKey={sheetWorn.recipeId} rarity={sheetWorn.rarity} alt={sheetWorn.name} />
+                  {gearLore(sheetWorn.recipeId) && (
+                    <p className="mb-2 text-[13px] italic leading-relaxed text-ink-2">{gearLore(sheetWorn.recipeId)}</p>
+                  )}
+                  {sheetWorn.masterLore && (
+                    <div className="mb-2.5 rounded-md border border-gold/40 bg-gold/10 px-3 py-2">
+                      <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#8a6418]">Masterwork · {sheetWorn.baseName}</div>
+                      <p className="mt-0.5 text-[12.5px] italic leading-snug text-ink-2">{sheetWorn.masterLore}</p>
+                    </div>
+                  )}
+                  <p className="mb-1 text-[11.5px] font-semibold text-ink-3">
+                    Worn{setKeyOf(sheetWorn) ? ` · ${setName(setKeyOf(sheetWorn)!)}` : ""} · Tempered +{sheetWorn.temperLevel}/10
+                  </p>
                   <ul className="rounded-lg border border-jade/40 bg-jade/5 px-2.5">{gearRow(sheetWorn, sheetSlot, true)}</ul>
                 </div>
               )}

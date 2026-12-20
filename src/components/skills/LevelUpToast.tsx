@@ -2,6 +2,7 @@
 // moment, with a gold sheen sweeping across it, then settles back (TopBar renders it). Inspired by the way
 // a good idle game marks the moment without a pop-up in the way.
 import { useEffect, useRef, useState } from "react";
+import { haptic } from "../../utils/haptics";
 import { formatNum } from "../../utils/formatNum";
 import type { GameState, IdleSkillId } from "../../types/game";
 import { milestoneReward } from "../../data/skills/milestones";
@@ -63,6 +64,7 @@ export function useLevelUpAnnouncement(game: GameState): LevelUpAnnouncement | n
       lastQuietAt = now;
     }
     setNews(item);
+    if (!item.quiet) (item.mastery ? haptic.success : haptic.medium)();
     const t = window.setTimeout(() => setNews(null), announceMs(item));
     return () => window.clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps

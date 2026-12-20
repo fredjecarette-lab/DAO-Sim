@@ -14,6 +14,8 @@ export interface Prefs {
   geminiModel: string;
   /** Sound off (Menu, Settings): kept on this device, so it stays off after the app restarts. */
   muted?: boolean;
+  /** Vibration off (Menu): the tap tick and the bigger moments' buzzes (utils/haptics.ts). On unless turned off. */
+  noVibration?: boolean;
   /** Names in the story, the books and talks can be tapped for their lore (game/glossary.ts). On unless turned off. */
   loreLinks?: boolean;
   /** The last story scene whose “ready” slip was shown, so it is said once, not again at every launch. */

@@ -73,9 +73,13 @@ const ARRIVE_MS = 2400;
 const JOURNEY_MS = 3400;
 /** The room's name, back, close and her favour stand in the top this many px; the rooms scroll below them. */
 const HEAD_PX = 92;
+/** The strip at the foot where gathered loot lands (RewardFlyOverlay): the windows end above it (owner, Dec 2026). */
+const LOOT_FLOOR_PX = 50;
 type Moment = { kind: "topic"; id: string } | { kind: "stroll"; id: string; find: { key: ResourceKey; qty: number } | null } | { kind: "regalia"; slot: RegaliaSlot } | { kind: "night"; id: string } | { kind: "court"; start: "greet" | "petition" };
 /** Realms whose hall has already stamped her medallion in this session: after the first time it stands still. */
 const SEALED = new Set<string>();
+/** Realms entered this session: their opening (journey or arrival) has played. */
+const ENTERED = new Set<string>();
 
 const STAGE_GLYPH: Record<DomainStage, string> = { aligned: "盟", sworn: "誓", pact: "契", wed: "囍" };
 const STAGE_SHORT: Record<DomainStage, string> = { aligned: "Aligned", sworn: "Sworn", pact: "Pact", wed: "Wed" };
@@ -124,11 +128,18 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
   const scroller = useRef<HTMLDivElement>(null);
   // Arriving: her seal, her realm's name and her hall's, a moment over the painting (or a tap). From the Realms tab, the
   // journey there comes first: her realm's painting rushing near, her escort's road drawn in her ink.
-  const [phase, setPhase] = useState<"journey" | "arrive" | "done">(quiet ? "done" : journey ? "journey" : "arrive");
+  // One opening per realm a session (owner, Dec 2026: “just the load one when entering is enough”): the journey when
+  // she is visited from the Realms tab, else the arrival; back in the hall after a talk or her page, none.
+  const [phase, setPhase] = useState<"journey" | "arrive" | "done">(() =>
+    quiet || ENTERED.has(realmId) ? "done" : journey ? "journey" : "arrive"
+  );
   const arrived = phase === "done";
   useEffect(() => {
+    ENTERED.add(realmId);
+  }, [realmId]);
+  useEffect(() => {
     if (phase === "done") return;
-    const t = window.setTimeout(() => setPhase(phase === "journey" ? "arrive" : "done"), phase === "journey" ? JOURNEY_MS : ARRIVE_MS);
+    const t = window.setTimeout(() => setPhase("done"), phase === "journey" ? JOURNEY_MS : ARRIVE_MS);
     return () => window.clearTimeout(t);
   }, [phase]);
 
@@ -241,8 +252,8 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
         ref={scroller}
         key={room + (placeId ?? "")}
         // It starts under the room's name and her favour, so nothing scrolls beneath them (it fades out at its top).
-        className="cs-window cs-fade-top smooth-scroll absolute inset-x-0 bottom-0 overflow-y-auto overscroll-contain"
-        style={{ top: `calc(env(safe-area-inset-top) + ${HEAD_PX}px)`, paddingBottom: "calc(var(--safe-bottom) + 12px)" }}
+        className="cs-window cs-fade-top smooth-scroll absolute inset-x-0 overflow-y-auto overscroll-contain"
+        style={{ top: `calc(env(safe-area-inset-top) + ${HEAD_PX}px)`, bottom: `calc(var(--safe-bottom) + ${LOOT_FLOOR_PX}px)`, paddingBottom: 12 }}
       >
         {/* The painting shows above the windows; they scroll up over it. */}
         <div aria-hidden style={{ height: `calc(${room === "throne" ? 34 : room === "hall" ? 38 : 40}vh - ${HEAD_PX}px)` }} />
@@ -371,6 +382,13 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
           }} />
         )}
       </div>
+      {/* The floor where gathered loot lands, below the windows. */}
+      <div
+        aria-hidden
+        data-loot-floor=""
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] bg-gradient-to-t from-black/60 to-transparent"
+        style={{ height: `calc(var(--safe-bottom) + ${LOOT_FLOOR_PX}px)` }}
+      />
 
       {moment?.kind === "topic" &&
         (() => {
@@ -506,7 +524,7 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
       {phase === "journey" && (
         <button
           type="button"
-          onClick={() => setPhase("arrive")}
+          onClick={() => setPhase("done")}
           aria-label="Go on"
           className="rh-arrive cs-dark absolute inset-0 z-[5] overflow-hidden text-center"
         >

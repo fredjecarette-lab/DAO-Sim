@@ -39,7 +39,7 @@ export const ROUTES: RouteLore[] = [
     zoneId: "abyss_underways",
     road: "The Lantern-Fall Descent",
     departure:
-      "The road to the Velvet Abyss runs south through tea country and lantern towns, then drops. Within a day the sky narrows to a strip between cliffs, and the strip turns violet. Peddlers coming up carry lit lanterns at noon and will not meet your eye. “Going down to buy,” they ask, “or to settle a debt?” They laugh, and do not wait for the answer.",
+      "The road to the Velvet Abyss runs south through tea country and lantern towns, then drops. Within a day the sky narrows to a strip between cliffs, and the strip turns violet. Pedlars coming up carry lit lanterns at noon and will not meet your eye. “Going down to buy,” they ask, “or to settle a debt?” They laugh, and do not wait for the answer.",
     waypoints: [
       {
         name: "The Silk-Toll Gate",
@@ -77,7 +77,7 @@ export const ROUTES: RouteLore[] = [
     waypoints: [
       {
         name: "The Split-Pine Shrine",
-        text: "A roadside shrine built inside a pine that lightning split from crown to root, leaving both halves alive. Pilgrims call it the shrine of the Twice-Spared Immortal, after a hermit who sheltered in the tree as it was struck and walked out with his hair on end and forty years of rot burned from his meridians. Prayer strips hang from both halves, singed at the ends. The locals have a saying: shelter under the shrine in a storm, and you are asking.",
+        text: "A roadside shrine built inside a pine that lightning split from crown to root, leaving both halves alive. Pilgrims call it the shrine of the Twice-Spared Immortal, after a hermit who sheltered in the tree as it was struck and walked out with his hair on end and forty years of rot burned from his meridians. Prayer strips hang from both halves, singed at the ends. The locals have a saying: “Shelter under the shrine in a storm, and you are asking for it.”",
       },
       {
         name: "The Sentinel Milestones",
@@ -169,7 +169,7 @@ export const ROUTES: RouteLore[] = [
       },
     ],
     fitLine:
-      "{mate} kneels at the edge of a meadow where every blade of grass bears seven pale stars. “Seven-star grass. Breathe on it wrong and the stars fall.” Your companion cups one stem with great care. “So breathe gently. This is worth a pill hall.”",
+      "{mate} kneels at the edge of a meadow where every blade of grass bears seven pale stars. “Seven-star grass. Breathe on it wrong and the stars fall.” A careful hand cups one stem. “So breathe gently. This is worth a pill hall.”",
   },
   {
     zoneId: "relic_ruins",
@@ -203,7 +203,7 @@ export const ROUTES: RouteLore[] = [
       },
     ],
     fitLine:
-      "{mate} parts the deep pine needles under the old garden pines and whistles low. “Matsutake after rain, and nine-leaf grass gone wild.” Your companion's hand stops short. “Something here still weeds this garden. Pick politely.”",
+      "{mate} parts the deep pine needles under the old garden pines and whistles low. “Matsutake after rain, and nine-leaf grass gone wild.” The reaching hand stops short. “Something here still weeds this garden. Pick politely.”",
   },
   {
     zoneId: "unwritten_edge",

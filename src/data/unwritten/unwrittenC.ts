@@ -102,7 +102,7 @@ export const UNWRITTEN_C: UnwrittenArc[] = [
         title: "A Knot, Not a Contract",
         sight: "Violet from end to end: no gold strand, no poison, nothing owed",
         scene:
-          "*The plum tree on the ledge has flowered early. Hua Qian sits under it with her knees drawn up, on the first morning since she was six that no poison counts the days in her veins.*\n\n“Your sight.” *She doesn’t look at you.* “What colour. Now.”\n\n*You look. For as long as you have known her, her thread has been black, bitter with the contract, a gold strand wound through it like a hook on a line. The gold is gone, cut clean the night the guild hall burned. The black is draining out the way ink leaves water: slowly, then all at once.*\n\n*What is left is violet. Your colour. A thread no Script has ever held, because no Script can.*\n\n*You tell her. She is quiet a long time.* “Yours.”\n\n*You tell her no. Hers. It only looks like yours because you are the only other one.*\n\n*She unwinds a strip of old blade-wrap from the tree’s trunk, ties one end round her wrist and the other round yours, and pulls it snug with her teeth.*\n\n“Not a contract.” *Her forehead rests against your shoulder.* “Just a knot. Can cut it whenever.” *A pause.* “Won’t.”\n\n*At dusk she nearly follows you into your room. At the door she stops, and leaves a blossom on your sill instead.* “Not yet. Still counting knives.”",
+          "*The plum tree on the ledge has flowered early. Hua Qian sits under it with her knees drawn up, on the first morning since she was six that no poison counts the days in her veins.*\n\n“Your sight.” *She doesn’t look at you.* “What colour. Now.”\n\n*You look. For as long as you have known her, her thread has been black, bitter with the contract, a gold strand wound through it like a hook on a line. The gold is gone, cut clean the night the guild hall burned. The black is draining out the way ink leaves water: slowly, then all at once.*\n\n*What is left is violet. Your colour. A thread no Script has ever held, because no Script can.*\n\n*You tell her. She is quiet a long time.* “Yours.”\n\n*You tell her no: hers. It only looks like yours because yours is the only other thread that colour.*\n\n*She unwinds a strip of old blade-wrap from the tree’s trunk, ties one end round her wrist and the other round yours, and pulls it snug with her teeth.*\n\n“Not a contract.” *Her forehead rests against your shoulder.* “Just a knot. Can cut it whenever.” *A pause.* “Won’t.”\n\n*At dusk she nearly follows you into your room. At the door she stops, and leaves a blossom on your sill instead.* “Not yet. Still counting knives.”",
         options: [
           {
             tone: "noble",
@@ -425,7 +425,7 @@ export const UNWRITTEN_C: UnwrittenArc[] = [
         title: "Three Words",
         sight: "Grey, and the black knot drawn tight around her name",
         scene:
-          "*Qingcheng audits everything, so she finds it: a Tribunal letter in your Shadow Hall’s files, dated the week she arrived, sealed in Cardinal Yin’s grey wax.*\n\n*The terms are generous. Return the Phoenix Matriarch and her stolen ledgers, and Cloudpeak’s name will be struck from the Tribunal’s list of Corrections. One woman for a whole sect’s safety. Any ruler in the Nine Provinces would have signed by noon.*\n\n*She takes it to the red-bound ledger, and finds the other half of the bargain in the Tribunal’s own cipher, an entry she had never reached: ‘Gu, concubine-designate. Hand for the ledgers. On retrieval: Correct.’*\n\n*Pinned to the letter is your answer, in a clerk’s copy. Three words.*\n\n‘Not for sale.’\n\n*She brings you both pages and sets them down side by side, very precisely.*\n\n“You never told me, my lord.” *Her voice is perfectly even. Her hands are not.* “You let me sit at your table for months, free to sell you to anyone, and never once mentioned that I was the price of your safety.”\n\n*You tell her that a woman who stays because she owes you is a debtor, not an ally.*\n\n“The Empress traded me for ten years of peace.” *She looks at the three words.* “You were offered ten thousand, and you wouldn’t.”",
+          "*Qingcheng audits everything, so she finds it: a Tribunal letter in your Shadow Hall’s files, dated the week she arrived, sealed in Cardinal Yin’s grey wax.*\n\n*The terms are generous. Return the Phoenix Matriarch and her stolen ledgers, and Cloudpeak’s name will be struck from the Tribunal’s list of Corrections. One woman for a whole sect’s safety. Any ruler in the Nine Provinces would have signed by noon.*\n\n*She takes it to the red-bound ledger, and finds the other half of the bargain in the Tribunal’s own cipher, an entry she had never reached: ‘Gu, concubine-designate. Hand for the ledgers. On retrieval: Correct.’*\n\n*Pinned to the letter is your answer, in a clerk’s copy. Three words.*\n\n‘Not for sale.’\n\n*She brings you both pages and sets them down side by side, very precisely.*\n\n“You never told me, my lord.” *Her voice is perfectly even. Her hands are not.* “You let me sit at your table for months, free to sell you to anyone, and never once mentioned that I was the price of your safety.”\n\n*You tell her that a woman who stays because she owes you is a debtor, not an ally.*\n\n“The Empress traded me for ten years of peace.” *She looks at the three words.* “You were offered ten thousand years of it, and you wouldn’t.”",
         options: [
           {
             tone: "noble",
@@ -563,7 +563,7 @@ export const UNWRITTEN_C: UnwrittenArc[] = [
           },
           {
             tone: "charm",
-            label: "Let her say it twice; you won’t have heard",
+            label: "Pretend you missed the first one",
             prompt: "“Say it twice. I’ll pretend I didn’t hear the first one.”",
             reply: "*A startled, wet laugh.* “Liar.” *She clicks one bead, then another.* “Thank you. There. Twice. Interest paid.”",
             thought: "He made me laugh on my father’s page. Nobody has ever managed that.",
@@ -588,7 +588,7 @@ export const UNWRITTEN_C: UnwrittenArc[] = [
             label: "Tell Fang Yi to leave with his head high",
             prompt: "“Go home, young master. Keep your head high. That much is free.”",
             reply: "*Linyu watches him go, her hand slipping into yours under the table.* “You’re generous to bankrupts.” *Softer:* “It’s one of your better qualities.”",
-            thought: "Free. The one thing in the hall he could still afford, and he gave it to him.",
+            thought: "Free. The one thing in the hall Fang Yi could still afford, and he handed it over.",
           },
           {
             tone: "charm",
@@ -630,7 +630,7 @@ export const UNWRITTEN_C: UnwrittenArc[] = [
             tone: "intimate",
             label: "Hold her until the lamp burns down",
             prompt: "“Then stay here with me until the lamp burns down.”",
-            reply: "*She pulls your arm round her and settles in, gold thread and all.* “Lamp oil’s expensive.” *A pause.* “Let it burn.”",
+            reply: "*She pulls your arm round her and settles in, gold-stitched sleeves and all.* “Lamp oil’s expensive.” *A pause.* “Let it burn.”",
             thought: "Wasted a whole lamp doing nothing with him. Best spend of the year.",
           },
         ],

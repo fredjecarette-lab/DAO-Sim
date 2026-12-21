@@ -6,6 +6,7 @@ import type { GameState } from "../../types/game";
 import { ParchmentDialog } from "../cultivate/ParchmentDialog";
 import { Button, Seal } from "../ui";
 import { personalize } from "../../game/playerName";
+import { sceneText } from "../ui/SceneText";
 import { getShadow, oddsWord, shadowKind, shadowOdds, shadowText, SHADOW_TUNING, type ShadowRecord, type ShadowThreat } from "../../game/shadow";
 import { ZONES } from "../../data/martial/zones";
 import { artFor } from "../../data/artRegistry";
@@ -90,7 +91,7 @@ export const ShadowCard: React.FC<{
         }
       >
         <div className="space-y-3 py-1">
-          <p className="mh-quote whitespace-pre-wrap">{fill(text)}</p>
+          <p className="mh-quote whitespace-pre-wrap">{sceneText(fill(text))}</p>
           <div className="mh-chip-row flex flex-wrap gap-1.5 text-[11.5px] font-semibold">
             {good && (
               <>
@@ -161,7 +162,7 @@ export const ShadowCard: React.FC<{
       }
     >
       <div className="space-y-3 py-1">
-        <p className="mh-quote whitespace-pre-wrap">{fill(kind.setup)}</p>
+        <p className="mh-quote whitespace-pre-wrap">{sceneText(fill(kind.setup))}</p>
         <div className="mh-chip-row space-y-1.5">
           <div className="flex items-baseline justify-between gap-3 text-[12px]">
             <span className="shrink-0 whitespace-nowrap font-bold text-ink">You · Lv.{odds.level}</span>

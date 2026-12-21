@@ -84,11 +84,11 @@ export const SEASONS_QINSHUANG: SeasonWriting = {
       ask: "“So tell me straight. No feints. If I stop keeping score with you, what am I?”",
       answers: [
         {
-          label: "His woman, who still beats him some mornings",
+          label: "My woman, who still beats me some mornings",
           reply: `*She opens her mouth to object, and nothing comes out.* *She tries again.* “Your…” *She can’t say it. She goes silent and scarlet and stares at the fire, and her hand creeps out across the bearskin and closes on yours, very hard, like a grip on a hilt.* “Some mornings,” *she manages at last.* “Most mornings. I’m going to beat you most mornings.” *A long breath.* “Fine. That. I can be that. It’s not soft. It’s just… a different stance.” *She leans her hot shoulder into yours and doesn’t let go of your hand.*`,
         },
         {
-          label: "Keep score; he intends to keep winning",
+          label: "Keep score; you intend to keep winning",
           reply: `*Her head snaps round.* “Oh, you’re on.” *She snatches up the clean notebook and a stick of charcoal from the hearth and draws a stroke on the first page, so hard it nearly tears.* “That’s me. For winning the argument.” *You point out that she lost it.* “It doesn’t count!” *She is grinning now, fierce and bright, and she climbs into your lap with the notebook still in one hand.* “New rules. New year. Everything counts. Kisses count.” *She kisses you, hard.* “That’s two.” *A pause.* “…That one might be yours. I’ll review it.”`,
         },
         {
@@ -109,7 +109,7 @@ export const SEASONS_QINSHUANG: SeasonWriting = {
       ask: "“Next spring, when it comes. Should I go out and stand in it again? Or stay in here, with you, and let it shout?”",
       answers: [
         {
-          label: "Go out; he will stand in it beside her",
+          label: "Go out; you’ll stand in it beside her",
           reply: `“Beside me.” *She turns her head on her fists to look at you.* “Not behind. Not telling me to come in.” *You tell her that a woman who dares the sky every spring should not have to do it alone, and that you are fairly sure the thunder will think twice with both of you in the yard.* *She laughs, short and surprised.* “It’ll take one look at you and go and bother somebody else.” *She reaches back and finds your hand on the quilt.* “Deal. Next year, both of us. And if I flinch, you don’t say anything. You just stand closer.”`,
         },
         {
@@ -134,11 +134,11 @@ export const SEASONS_QINSHUANG: SeasonWriting = {
       ask: "“Tell me the truth. Does it bother you, that I have to fight for everything that comes easy to everybody else?”",
       answers: [
         {
-          label: "It is what he loves to watch",
+          label: "It’s what you love to watch",
           reply: `*She lifts her head off the mat.* “Watch.” *You tell her that there is nothing on this mountain you would rather watch than Qin Shuang refusing to sink: the jaw, the glare, the three heartbeats she fought for and will make five.* *She stares at you. Her mouth opens and closes.* “That’s not…” *She goes red to the collarbone and buries her face in her arms.* “You can’t just say that while I’ve got melon on my chin.” *A muffled pause.* “…Say it again. Slower. I wasn’t ready.”`,
         },
         {
-          label: "Nothing easy is worth having; he worked for her",
+          label: "Nothing easy is worth having; you worked for her",
           reply: `“For me.” *She sits up so fast she nearly upsets the melon.* “You did not work for me. I fell on you. Like a roof.” *You remind her of the first duel on the gate arch, the thirty exchanges, the loose stone, the hundred spars since, and the night she arrived soaked at your door, which you also had to earn.* *She opens her mouth to argue and finds she cannot.* “…Fine. You worked.” *A slow, wolfish grin.* “Good. Hard work’s the only kind that counts. Come here and keep working.”`,
         },
         {
@@ -159,11 +159,11 @@ export const SEASONS_QINSHUANG: SeasonWriting = {
       ask: "“If I go home for the first snow, will you come? And when they ask what you are to me… say it for me. I can’t.”",
       answers: [
         {
-          label: "Say it plainly: he is hers",
+          label: "Say it plainly: you are hers",
           reply: `*She jerks round to look at you.* *You say it again, plainly, the way you would say it in that hall: that you are hers, and she is yours, and anyone who wants to make a joke of it can step into the yard.* *She doesn’t go red. She goes white, then pink, then her eyes fill, which is much worse.* “Just like that.” *Her voice cracks.* “You just say it. Like it’s easy.” *She grabs your collar, pulls you in and presses her forehead hard against yours.* “Say it exactly like that. In the hall. And I’ll stand next to you and nod. Nodding I can do.”`,
         },
         {
-          label: "He will beat every Qin in the yard",
+          label: "You’ll beat every Qin in the yard",
           reply: `*She bursts out laughing so hard she nearly slides off the roof, and you have to catch her by the laces.* “Every Qin. Every one?” *She is wiping her eyes.* “Uncle Bao’s seven foot tall. Auntie Hu fights with a cleaver.” *You tell her that by the end of the first snow there will be nobody in the hold who needs to ask what you are, because they will all have tried to find out.* *Her grin turns fierce.* “Oh, they’ll hate you. They’ll love you. That’s how it works up there.” *She leans back against you in the wind.* “And I’ll stand by the yard wall and keep score. Out loud.”`,
         },
         {
@@ -171,7 +171,7 @@ export const SEASONS_QINSHUANG: SeasonWriting = {
           reply: `*She frowns.* “See it.” *You tell her the elders have heard a great many words in their lives and believed very few, but they have eyes, and they will see her walk into that hall unafraid, with you beside her, and no one ever talks a duellist out of what they saw with their own eyes.* *She is quiet for a while, watching the north.* “Don’t say anything. Just walk in. Like it’s ours.” *Slowly she nods.* “That’s a stance. That I can do.” *She takes your hand, and doesn’t hide it, though there is no one on the roof to hide it from.*`,
         },
       ],
-      close: `*The wind drops near midnight, and the cold comes down sharp and clear, and she says it smells like snow.* *She doesn’t let you climb down. She pulls your outer robe round you both on the ridge tiles, sabre across her knees, and talks about the hold until her voice goes slow.* *At dawn there is frost on every roof of Cloudpeak, and a letter on her bunk, answered, in her square impatient hand: “Coming. Bringing him.”*`,
+      close: `*The wind drops near midnight, and the cold comes down sharp and clear, and she says it smells like snow.* *She doesn’t let you climb down. She pulls your outer robe round you both on the ridge tiles, sabre across her knees, and talks about the hold until her voice goes slow.* *At dawn there is frost on every roof of Cloudpeak, and a letter on her bunk, answered, in her square impatient hand: ‘Coming. Bringing him.’*`,
     },
   },
 };

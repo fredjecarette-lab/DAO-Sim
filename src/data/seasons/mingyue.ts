@@ -109,7 +109,7 @@ export const SEASONS_MINGYUE: SeasonWriting = {
       ask: "“It wants an ending, darling, and I can’t choose. Home, the way a song should end? Or leave it hanging, and keep playing it forever?”",
       answers: [
         {
-          label: "Home. End it on his note",
+          label: "Home. End it on your note",
           reply: `“Home.” *She looks at the last line, then at you.* “On your note.” *She lifts the pipa, plays the song again from the beginning, and this time, at the place where it always stops, she lets it fall all the way down to that deep low note and rest there.* *The rain fills the silence after.* *You don’t move toward the door. You don’t move at all.* *She lets out a long, shaky breath.* “Nobody left.” *She sets the pipa down very gently.* “Darling, I think that’s the first song I’ve ever finished.”`,
         },
         {
@@ -139,11 +139,11 @@ export const SEASONS_MINGYUE: SeasonWriting = {
         },
         {
           label: "Say you’d wait on the bank with her clothes",
-          reply: `*She bursts out laughing, so hard the skiff rocks.* “With my clothes!” *She looks down at the silver silk and the red cord and nothing else.* “You wicked man. That’s not letting me go, that’s a siege.” *She wipes her eyes.* “I’d swim off with all my dignity, and the moon on the water, and a whole new life ahead of me. And then I’d have to swim back, darling, because I’m wearing a dudou.” *She leans down and kisses you, upside down, over the side.* “Fine. Keep the clothes. I’ll keep coming back.”`,
+          reply: `*She bursts out laughing, so hard the skiff rocks.* “With my clothes!” *She looks down at the jade lace and the wisp of white silk and nothing else.* “You wicked man. That’s not letting me go, that’s a siege.” *She wipes her eyes.* “I’d swim off with all my dignity, and the moon on the water, and a whole new life ahead of me. And then I’d have to swim back, darling, because I’m wearing a dudou.” *She leans down and kisses you, upside down, over the side.* “Fine. Keep the clothes. I’ll keep coming back.”`,
         },
         {
-          label: "Say he’d let her go; she’d return",
-          reply: `*She goes still.* “You’d let me go.” *You tell her: a door you can’t walk out of isn’t a door. She once said she chose her own cage and left it open. You meant to keep it that way.* *For a long moment she just looks at you.* “Every door on that boat was locked, darling. Every single one. I used to dream about doors.” *She lets out a breath.* “If you’d let me go, then I’ll never need to.” *She holds out her hand to pull you into the skiff.* “Come on. Teach me the next three breaths.”`,
+          label: "You’d let her go; she’d come back",
+          reply: `*She goes still.* “You’d let me go.” *You tell her: a door you can’t walk out of isn’t a door. She once said she chose her own cage and left it open. You mean to keep it that way.* *For a long moment she just looks at you.* “Every door on that boat was locked, darling. Every single one. I used to dream about doors.” *She lets out a breath.* “If you’d let me go, then I’ll never need to.” *She holds out her hand to pull you into the skiff.* “Come on. Teach me the next three breaths.”`,
         },
       ],
       close: `*The skiff drifts slowly round the pool among its lanterns, and she does not take her hand out of the water once.* *Later, the lanterns gutter and the boat bumps gently against the bank and stays there.* *At dawn she is floating on her back in the shallows by herself, perfectly still, counting out loud and grinning at the sky.* “Fifty, darling. Fifty-one.”`,
@@ -159,7 +159,7 @@ export const SEASONS_MINGYUE: SeasonWriting = {
       ask: "“So tell me the sum, darling. Everything I owe you. I want to hear it once, out loud, so I can finally stop counting.”",
       answers: [
         {
-          label: "Nothing. He keeps no ledger for her",
+          label: "Nothing. You keep no ledger for her",
           reply: `*She listens to you say it the way she listens to everything, head tilted, eyes half shut.* *Then she opens them.* “It’s in tune.” *She sounds almost frightened.* “Darling, it’s perfectly in tune. You mean it.” *She stares at you, then out at the red maples.* “Eighteen years of reckonings, and the one man with every reason to keep accounts doesn’t keep any.” *She pulls her knees up onto the rail and rests her chin on them.* “I don’t know what to do with my hands now. They’ve always been counting.” *She holds one out to you.* “Here. Hold it still.”`,
         },
         {

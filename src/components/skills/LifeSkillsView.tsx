@@ -500,15 +500,15 @@ const FarmingPage: React.FC<{ game: GameState }> = ({ game }) => {
 const COMBAT_SKILL_TEXT: Record<string, { title: string; text: (lvl: number) => string }> = {
   might: {
     title: "Force",
-    text: (lvl) => `Every landed blow hits harder, in every style: Might + 8, times your weapon (now ${lvl + 8}). Grows with every fight, most in the Fierce stance.`,
+    text: (lvl) => `Harder blows, every style · Might + 8 × weapon (now ${lvl + 8}) · Fierce stance trains it most`,
   },
   ironbody: {
     title: "Guard",
-    text: () => "Your guard in every style: foes land less often, and heavier armour opens. Grows with every fight, most in the Guarded stance.",
+    text: () => "Foes land less, every style · opens heavier armour · Guarded stance trains it most",
   },
   vitality: {
     title: "Health",
-    text: (lvl) => `Health in a fight: ${COMBAT.hpBase} + ${COMBAT.hpPerIron} a level (now ${COMBAT.hpBase + COMBAT.hpPerIron * lvl}, before armour). Grows a little with every fight.`,
+    text: (lvl) => `Health ${COMBAT.hpBase} + ${COMBAT.hpPerIron} a level (now ${COMBAT.hpBase + COMBAT.hpPerIron * lvl}, before armour) · grows with every fight`,
   },
 };
 
@@ -528,14 +528,14 @@ const CombatSkillPage: React.FC<{ game: GameState; skill: IdleSkillId; onGoHunt?
         <p className="text-[12.5px] leading-relaxed text-ink-2">
           {own
             ? own.text(lvl)
-            : `How often your blows land in this style; opens its heavier weapons. Grows with every fight in it, most in the Precise stance.`}
+            : "Blows land more often · opens heavier weapons · Precise stance trains it most"}
         </p>
         <p className="mt-2 text-[12px] text-ink-3">
-          {using ? "Hunting now: it grows as you fight" : "Party companions gain battle XP too"}
+          {using ? "Hunting now · grows as you fight" : "Party companions gain battle XP too"}
         </p>
         {onGoHunt && (
           <Button variant="primary" block className="mt-3" onClick={onGoHunt}>
-            {using ? "See the hunt" : "Go to the hunting grounds"}
+            {using ? "See the hunt" : "Hunt ›"}
           </Button>
         )}
       </Panel>

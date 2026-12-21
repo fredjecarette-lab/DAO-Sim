@@ -157,7 +157,7 @@ export const SEASONS_LINYUE: SeasonWriting = {
           reply: `*She lets out a long breath.* “Leave the door open.” *She looks at the cup by the window with the moon in it.* “Even if he never walks through it?” *You tell her that a door left open costs nothing, and a door shut is very hard to open again.* *She nods, then nods again, the way she nods at a dose she has checked twice.* “Then I’ll pour it. Every year. Not because I’m waiting. Because I’m the kind of person who leaves a door open.” *She tucks the maple leaf behind your ear.* “You leave them too, I think. For the right people. You just never let anyone see you do it.”`,
         },
         {
-          label: "Set it, and if he comes, he pours",
+          label: "Set it. If he comes, he pours",
           reply: `*She laughs, startled, and claps a hand over her mouth.* “At your table? Brother? Pouring?” *You tell her: if he ever comes, he sits at the villain’s table, he pours for his sister, and he listens to every word she wants to say to him. Then he may have his mooncake.* *Her eyes go wide and wet and gleeful all at once.* “He’d rather die.” *A pause.* “No. He wouldn’t. That’s the whole point.” *She leans across the maple leaves and kisses you, quick and fierce.* “I’ll set the cup. And I’ll make him pour. Ten years of medicine he spat out; he owes me a great deal of pouring.”`,
         },
         {

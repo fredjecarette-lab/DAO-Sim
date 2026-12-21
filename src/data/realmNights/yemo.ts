@@ -16,15 +16,15 @@ const robe: RealmNightDef = {
   ask: `“Leave it untouched tonight, and I can be poisoned like any girl in the bazaar; leave it a month, and I might taste honey again. Do you want me safe, villain, or do you want me able to taste you?”`,
   answers: [
     {
-      label: "Drink it. I want you unkillable.",
+      label: "“Drink it. I want you unkillable.”",
       reply: `*She laughs, low and pleased, and something in her shoulders comes down at last.* “Spoken like a man who reads ledgers.” *She reaches past you for the thimble and drinks it in one tilt, a drop of violet left on her lower lip.* “Twelve centuries of men have wanted me sweet. You want me alive.” *She licks the drop away, and her eyes go heavy.* “A secret: I hoped you would say that. I am not brave enough tonight to be mortal. I only wanted to know you would not think less of me for it.” *She pulls you down by the collar.* “So you will have to be the sweet thing in this room. I shan’t taste it. I shall remember it.”`,
     },
     {
-      label: "Leave it. I’ll taste for you.",
+      label: "“Leave it. I’ll taste for you.”",
       reply: `*Every line of her goes still.* “No.” *The word is not languid at all.* “He said that. Those words, the year he came to me.” *She turns to face you, the lace slipping from her shoulders, and takes your jaw in one gilded hand.* “I have a whole guild of tasters. I have exactly one of you. I will not bury you under a hawthorn stall.” *Then, slowly, the hand softens on your cheek.* “But I heard you say it. The Sovereign of Cloudpeak offered to be my taster.” *She pushes the cup to the very edge of the table, not over.* “Tonight it waits. Tomorrow I drink it. And you taste nothing in this palace but me.”`,
     },
     {
-      label: "Pour half for me. We drink together.",
+      label: "“Pour half for me. We drink together.”",
       reply: `*She stares at you as though you had proposed burning the palace for warmth.* “It would kill a minister.” *You remind her that you are not a minister.* *Slowly, wickedly, she smiles, and tips half the violet bead into the cup’s lid with one nail.* “Twelve centuries, and no one has shared my poison. My wine, my bed, my enemies. Never this.” *You drink together. It is bitter as old iron and burns all the way down.* *She watches your face and laughs, delighted, then kisses you while the taste is still on both your mouths.* “There. Now we are both a little bitter, and neither of us is alone in it.” *She reaches for the ivory tablet.* “That one is for your face.”`,
     },
   ],
@@ -44,15 +44,15 @@ const silk: RealmNightDef = {
   ask: `“Yan Luo has kept his verdict on that page for two hundred years, and I have never once unfolded it. You have read her line now, villain: what would you write beside her name?”`,
   answers: [
     {
-      label: "Guilty. And I’m still here.",
+      label: "“Guilty. And I’m still here.”",
       reply: `*She is silent so long that a candle gutters.* “Guilty.” *She tastes it like wine she cannot place.* “No one says that word to an empress. They say ‘regrettable’. They say ‘the times’.” *She holds out her hand without turning, and you take the brush from the table and put it in her fingers.* *She writes in the margin herself, beneath the fold, two characters: Remembered. Always.* “There. Guilty, and remembered, and kept.” *Then she turns on the cushions and looks at you, eyes very bright.* “You read the worst thing I ever did aloud in my own bed, and you are still sitting in it.” *She draws you down beside her.* “Stay there. That is all the verdict I can bear tonight.”`,
     },
     {
-      label: "Unfold Yan Luo’s verdict. I’ll hold your hand.",
+      label: "“Unfold Yan Luo’s verdict. I’ll hold your hand.”",
       reply: `*Her breath goes in and does not come out.* “Now?” *You turn the fold up and hold the ledger where she can see it, and your other hand out to her.* *She takes the hand first.* *Yan Luo’s square characters, two hundred years dry: ‘Guilty. Unrepeated.’* *She reads it three times.* “Unrepeated.” *Her fingers tighten on yours.* “He watched twelve centuries of me and found I never did it again.” *A laugh breaks out of her, unsteady, not at all imperial.* “Not necessary. Not forgiven. Unrepeated.” *She closes the ledger and holds it to her bare breast a moment.* “That I can live with. That I might even deserve.” *She pulls you close.* “Don’t let go yet.”`,
     },
     {
-      label: "Let her name be written somewhere kinder.",
+      label: "“Let her name be written somewhere kinder.”",
       reply: `*She turns her head slowly.* “Kinder.” *A dry, wounded little smile.* “Shu Yao lights a lantern for her every year on the day. I pay through Mei Ying, so it is never my coin.” *She looks at the folded corner.* “I have never once gone to see it burn.” *She stands, lace and bare skin and orchids, and reaches for a robe, then stops and lets it fall.* “Tomorrow, then. Dusk. I shall pay with my own hand and stand beneath it in front of the ghost, who will say nothing, which is worse.” *She kneels back down to you.* “And you will come, because I shall not manage it alone.” *A breath.* “Su Mian. There. I said it.”`,
     },
   ],
@@ -72,15 +72,15 @@ const couture: RealmNightDef = {
   ask: `“If I gave you a daughter, would you let her be no one? Not an heir, not a gift, not a weapon: a girl who may walk out of the Abyss by any road she likes, and never once look back at us.”`,
   answers: [
     {
-      label: "She’ll be no one, and entirely free.",
+      label: "“She’ll be no one, and entirely free.”",
       reply: `*Her breath goes out of her in something between a laugh and a sob, and she does not hide either.* “No one.” *She turns on the daybed and takes your face in both hands.* “The most dangerous thing in the Abyss: a girl that nobody owns.” *Her thumbs move along your cheekbones.* “I would give her a name that is not a wine. Something plain. Something a fisherman could shout across a river.” *She kisses you once, slowly.* “I have not chosen, mind. I said I would choose. I did not say when.” *A wicked, wet-eyed smile.* “But I have started to want to. That is new, and it is entirely your fault, and I intend to blame you for it nightly.”`,
     },
     {
-      label: "She’ll be whatever she decides to take.",
+      label: "“She’ll be whatever she decides to take.”",
       reply: `*She laughs aloud, the real one, head back, hair everywhere.* “You would raise a tyrant.” *You point out that the two of you would raise her.* *That stops her.* “Yes,” *she says slowly.* “That is exactly what I am afraid of. And exactly what I want.” *She folds her stockinged legs beneath her and leans into you, considering it like a game thirty moves deep.* “She would steal Mei Ying’s earrings by the age of six. She would argue with Yan Luo’s verdicts. She would bow beautifully and count exits.” *Her voice goes soft.* “And no one would ever carry her anywhere she did not want to go. Not even us.” *She finds the ruby at her throat.* “Undo this. I am thinking too far ahead.”`,
     },
     {
-      label: "Then choose her for you, not the throne.",
+      label: "“Then choose her for you, not the throne.”",
       reply: `*She goes very still, the way she does at the board when a move surprises her.* “For me.” *She says the word as though it were in a foreign script.* “I have wanted thrones, tombs, heads, revenge, a gate. All for the realm, or against something.” *She looks down at her own hands.* “Never one thing simply because I would like it.” *A long silence, and then, clearly:* “I want her.” *She laughs, shaky and astonished.* “Twelve centuries, and the most selfish sentence I have ever spoken, you got out of me in garters.” *She hooks one finger through the black ribbon at your waist.* “Write it on the tablet, villain. Not as a surprise. As a promise I have not decided when to keep.”`,
     },
   ],

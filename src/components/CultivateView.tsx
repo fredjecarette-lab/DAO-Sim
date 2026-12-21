@@ -36,6 +36,8 @@ import { CULTIVATION_TUNING } from "../data/cultivation/tuning";
 import { absorbInfo, inSeclusion } from "../game/cultivationEngine";
 import type { DeepCultivationActions } from "../hooks/useDeepCultivationActions";
 import { aiReady } from "../ai/transport";
+import { sceneText } from "./ui/SceneText";
+import { personalize } from "../game/playerName";
 
 export const ABODE_IMAGE = "/src/assets/images/abode_meditation_cave_1794843100710.webp";
 
@@ -386,7 +388,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                   meta={activeEvent.isDynamic ? "Woven fate" : "Sect chronicle"}
                 />
                 <h3 className="font-heading text-[16px] font-bold leading-snug text-ink">{activeEvent.title}</h3>
-                <p className="mt-1.5 text-[13px] leading-relaxed text-ink-2">{activeEvent.text}</p>
+                <p className="mt-1.5 text-[13px] leading-relaxed text-ink-2">{sceneText(personalize(activeEvent.text))}</p>
                 <ChoiceList
                   className="mt-3"
                   rowAttr="data-fate-choice"

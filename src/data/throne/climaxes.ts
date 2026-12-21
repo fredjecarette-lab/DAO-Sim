@@ -60,7 +60,7 @@ export const CLIMAXES: ClimaxScene[] = [
         speaker: "marshal",
         text: "*A spear point scratches the plain into the stone.* “Eight hosts, Sovereign, every one drawn up the way a storyteller would draw it: the hero in the centre, gold banners, no reserve. The Script means to set each of them against the woman it once wrote for him.” *The spear point taps twice.* “Let it. It paired them by its own pages and has never read ours. We hold the centre and let them come, and when the pairs meet, every hero meets someone who chose to be there.”",
         fallback:
-          "Your field captains scratch the plain into the stone with spear points: eight hosts, eight heroes in eight centres, gold banners and no reserve, drawn up like a storyteller’s battle. The Script means to set each hero against the woman it once wrote for him. The plan, when it comes, is very simple. Let it.",
+          "Your field captains scratch the plain into the stone with spear points: eight hosts, eight heroes in eight centres, gold banners and no reserve, drawn up like a storyteller’s battle. The Script means to set each hero against the woman it once wrote for him. The plan, when it comes, is very simple: let it.",
       },
       {
         speaker: "justice",
@@ -70,9 +70,9 @@ export const CLIMAXES: ClimaxScene[] = [
       },
       {
         speaker: "spymaster",
-        text: "“Three nights watching them from the stair, Sovereign, and this is what I learned.” *A slip of paper, the ink still damp.* “They never speak to one another. They don’t need to: all eight hang from one golden thread, the way puppets share a hand. Strike one and the rest flinch.” *A fingertip rests on the last name on the slip.* “And Jiang Wuya’s keeps to the rear and does nothing. In my trade, the one who does nothing is the one to watch.”",
+        text: "“Three nights watching them from the stair, Sovereign, and this is what I learned.” *A slip of paper, the ink still damp.* “They never speak to one another. They don’t need to: all eight hang from one golden thread, the way puppets share a hand. Strike one and the rest flinch.” *A fingertip rests on the last name on the slip.* “And Jiang Wuya’s Echo keeps to the rear and does nothing. In my trade, the one who does nothing is the one to watch.”",
         fallback:
-          "Your scouts come back from three nights on the stair with one report between them. The Echoes never speak to one another; all eight hang from a single golden thread, as puppets share a hand. And Jiang Wuya’s keeps to the rear and does nothing at all, which frightens the scouts more than the rest of the host together.",
+          "Your scouts come back from three nights on the stair with one report between them. The Echoes never speak to one another; all eight hang from a single golden thread, as puppets share a hand. And Jiang Wuya’s Echo keeps to the rear and does nothing at all, which frightens the scouts more than the rest of the host together.",
       },
       {
         speaker: "fengling",
@@ -160,7 +160,7 @@ export const CLIMAXES: ClimaxScene[] = [
       },
       {
         speaker: "empress",
-        text: "*The Empress drinks last and raises her cup to nothing; she sets it down beside yours.* “Everyone has toasted the war. I would rather toast the morning after it.” *She leans her weight against your shoulder.* “Come back to me, my lord. That is not a request.” *The fire burns low, and nobody else says anything at all.*",
+        text: "*The Empress raises her cup last, and does not drink; she sets it down beside yours.* “Everyone has toasted the war. I will toast the morning after it, when it comes.” *She leans her weight against your shoulder.* “Come back to me, my lord. That is not a request.” *The fire burns low, and nobody else says anything at all.*",
         fallback:
           "The fire burns low. Nobody says anything more, and nobody leaves, and when the jar comes round to you at last it is empty, and you find you do not mind.",
       },

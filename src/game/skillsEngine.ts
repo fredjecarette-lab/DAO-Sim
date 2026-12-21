@@ -1015,7 +1015,7 @@ export function finishLifeCraftUnit(prev: GameState, job: TimedJob): GameState |
         equippedTools: autoEquip ? { ...prev.lifeSkills.equippedTools, [tool.skill]: tool.id } : prev.lifeSkills.equippedTools,
       },
       discoveredIds: discover(prev.discoveredIds, [`tool:${tool.id}`]),
-      log: log(prev.log, prev.day, `Forged a ${tool.name}${autoEquip ? " and equipped it" : ""}.`),
+      log: log(prev.log, prev.day, `Forged ${/^[AEIOU]/.test(tool.name) ? "an" : "a"} ${tool.name}${autoEquip ? " and equipped it" : ""}.`),
     };
     next = countAction(next, "forging", 1);
     next = addSkillXp(next, "forging", Math.round(tool.xp * skillXpMult(next, "forging")));

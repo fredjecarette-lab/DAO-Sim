@@ -75,7 +75,7 @@ export const StoryDispatchModal: React.FC<StoryDispatchModalProps> = ({
           </Button>
         ) : (
           <Button variant="quiet" size="sm" block onClick={onDefer}>
-            Keep it in the Journal for later
+            Later
           </Button>
         )
       }

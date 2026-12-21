@@ -171,7 +171,7 @@ export const SEASONS_FENGZHI: SeasonWriting = {
         },
         {
           label: "Send him regards, and a bill for eight years",
-          reply: `*She stares at you, and then laughs so suddenly that a ginkgo leaf blows off the sill.* “A bill.” *She draws the letter out from under the purple silk, eyes glittering.* “Eight years of governance, itemised. The harbour he never built, the guilds he never broke, the Lower Ward he never visited. At Our rates.” *She is already reaching for a brush.* “He would have to open the imperial treasury to answer it. My brothers would choke.” *She writes the first line and reads it aloud, delighted.* “‘To one daughter, exiled: services rendered.’” *Then, more softly:* “And regards. Yes. Real ones. He will not know which part hurts.”`,
+          reply: `*She stares at you, and then laughs so suddenly that a ginkgo leaf blows off the sill.* “A bill.” *She draws the letter out from under the purple lace, eyes glittering.* “Eight years of governance, itemised. The harbour he never built, the guilds he never broke, the Lower Ward he never visited. At Our rates.” *She is already reaching for a brush.* “He would have to open the imperial treasury to answer it. My brothers would choke.” *She writes the first line and reads it aloud, delighted.* “‘To one daughter, exiled: services rendered.’” *Then, more softly:* “And regards. Yes. Real ones. He will not know which part hurts.”`,
         },
         {
           label: "Go, sit at his table, and come home",

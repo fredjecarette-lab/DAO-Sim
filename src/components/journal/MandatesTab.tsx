@@ -65,7 +65,7 @@ export const MandatesTab: React.FC<MandatesTabProps> = ({ game, onClaimQuest, on
       </Stagger>
       {allClaimed && (
         <Button variant="jade" size="sm" block className="mt-3" disabled={refreshedToday} onClick={onRefreshQuests}>
-          {refreshedToday ? "New mandates tomorrow" : "Receive the next mandates"}
+          {refreshedToday ? "New mandates tomorrow" : "New mandates"}
         </Button>
       )}
     </Panel>

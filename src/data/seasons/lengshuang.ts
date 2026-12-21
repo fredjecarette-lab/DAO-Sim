@@ -78,7 +78,7 @@ export const SEASONS_LENGSHUANG: SeasonWriting = {
       answers: [
         {
           label: "Your heart, and I like it better than snow",
-          reply: `*She is still for so long that snow gathers on her lashes.* “Better.” *She tastes the word as she would a minister’s claim.* “It is not even regular. It hurries when you look at me.” *You tell her that is precisely why.* *Colour rises in her face, and the snow melts faster on it, and she does not trouble to hide it.* “Very well.” *She draws your hand down and lays it flat over her breastbone, on the cold silk.* “Then listen to that instead, if you prefer it. I shall listen to the snow. Between us we shall hear everything.” *A breath.* “That is a fair division. That is all.”`,
+          reply: `*She is still for so long that snow gathers on her lashes.* “Better.” *She tastes the word as she would a minister’s claim.* “It is not even regular. It hurries when you look at me.” *You tell her that is precisely why.* *Colour rises in her face, and the snow melts faster on it, and she does not trouble to hide it.* “Very well.” *She draws your hand down and lays it flat over her breastbone, on the cold silk.* “Then listen to that instead, if you prefer it. I shall listen to the snow. Between us we shall hear everything.” *A breath.* “That is a fair division.”`,
         },
         {
           label: "Nothing at all. So no one is watching",

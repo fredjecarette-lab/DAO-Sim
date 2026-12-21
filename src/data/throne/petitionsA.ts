@@ -42,7 +42,7 @@ export const PETITIONS_A: AudiencePetition[] = [
         order: -3,
       },
       {
-        label: "Hold him at the gate until the Gorge answers for him",
+        label: "Hold him until the Gorge answers for him",
         outcome: "Letters go down to the Gorge and come back slowly, smelling of sulphur. Elder Gama waits forty days in a guest cell, eats his rations without complaint, and leaves with a clean name and a mild grudge.",
         influence: 2,
         order: 5,
@@ -56,7 +56,7 @@ export const PETITIONS_A: AudiencePetition[] = [
         setFlag: "aud_toad_eyes",
       },
       {
-        label: "Draw the hero’s peach-blossom qi from the wound and keep it",
+        label: "Draw out the hero’s qi, and keep it",
         path: "demon",
         outcome: "You draw the pink-gold thread out of the cut and roll it between your fingers. Elder Gama lives, leaves at once, and tells every vent in the Gorge that Cloudpeak eats heroes’ luck off its guests’ backs.",
         dread: 6,
@@ -108,7 +108,7 @@ export const PETITIONS_A: AudiencePetition[] = [
         influence: -3,
       },
       {
-        label: "Send Cloudpeak’s alchemists down with pills, at the sect’s cost",
+        label: "Send our alchemists down with pills",
         path: "right",
         outcome: "Your alchemists walk the valley road with baskets of pills and come back coughing, then cured, then insufferable about it. Physician Gou finally sleeps, through two festivals.",
         renown: 6,
@@ -116,7 +116,7 @@ export const PETITIONS_A: AudiencePetition[] = [
         stones: -1500,
       },
       {
-        label: "Brew the cure at Cloudpeak and sell it through the inns",
+        label: "Brew the cure here; sell it at the inns",
         path: "villain",
         outcome: "Every inn on the valley road sells Cloudpeak’s fog-chill pill at a fair price, with Cloudpeak’s seal on the paper. The poor buy it on credit, and the credit is held by you.",
         influence: 5,
@@ -181,11 +181,11 @@ export const PETITIONS_A: AudiencePetition[] = [
       },
       {
         label: "A season on the gate wall, then home",
-        outcome: "Ah Shui stands the night watch for a season, learns to tell an owl from a footstep, and goes home taller. Granny Hong sends a lamp up to the gate every festival since.",
+        outcome: "Ah Shui stands the night watch for a season, learns to tell an owl from a footstep, and goes home taller. Every festival since, Granny Hong has sent a lamp up to the gate.",
         order: 5,
       },
       {
-        label: "Keep the seal; let him row for anyone, and report to you",
+        label: "Keep the seal; let him row and report",
         path: "villain",
         outcome: "Ah Shui rows the marsh channel for whoever pays, and by morning you know who they were. Twice that year a jade seal from above the clouds crosses his palm; twice its owner is met at the top of the cliff.",
         influence: 6,
@@ -193,7 +193,7 @@ export const PETITIONS_A: AudiencePetition[] = [
         setFlag: "aud_lantern_boatman",
       },
       {
-        label: "Send the oar above the clouds, to the hand that paid him",
+        label: "Strike at the hand that paid him",
         path: "demon",
         outcome: "Fate Sight follows the jade seal’s thread up past the clouds to the Tribunal clerk who signed it. By the next moon his seat is empty and Ah Shui’s oar hangs over his door. The boy goes home untouched, and no boatman on the Blood-Lotus water will take a stranger’s jade again, or meet a Cloudpeak eye.",
         dread: 6,
@@ -254,7 +254,7 @@ export const PETITIONS_A: AudiencePetition[] = [
         stones: 600,
       },
       {
-        label: "Swear them in as Cloudpeak’s road wardens, in your debt",
+        label: "Swear them in as your road wardens",
         path: "villain",
         outcome: "Thirty grey threads loop once around your own and go quiet. By spring the travellers on the valley road complain only of the tolls, which are very fair, and of the wardens, who are very polite.",
         influence: 5,
@@ -262,7 +262,7 @@ export const PETITIONS_A: AudiencePetition[] = [
         setFlag: "aud_amnesty_wardens",
       },
       {
-        label: "Pardon the many; hang the two in red ink at the crossroads",
+        label: "Hang the two in red ink; pardon the rest",
         path: "demon",
         outcome: "Two ropes at the crossroads, twenty-eight pardons, and not a word of complaint from anyone. Ma Six-Fingers serves the hangman’s tea himself, and his hands only shake a little.",
         dread: 5,
@@ -325,7 +325,7 @@ export const PETITIONS_A: AudiencePetition[] = [
         stones: -1000,
       },
       {
-        label: "Make Fang Yi pay them himself, in public, with coin you lend him",
+        label: "Lend Fang Yi the coin to pay them, publicly",
         path: "villain",
         outcome: "Fang Yi pays the miners before the whole quarry, in coin you lent him at interest you set. They cheer him, he thanks you, and somewhere in his chest the leash grows one link shorter.",
         influence: 6,
@@ -333,7 +333,7 @@ export const PETITIONS_A: AudiencePetition[] = [
         setFlag: "aud_fangdebt_leash",
       },
       {
-        label: "Open the Fang vaults, pay the miners out of them, and keep the rest",
+        label: "Pay them from the Fang vaults; keep the rest",
         path: "demon",
         outcome: "You do not raise your voice. By nightfall the Fang vaults stand open, two hundred picks are paid out of them to the last copper, and what is left climbs Cloudpeak’s stair. The Fang clan learns what it costs to owe the man who bought its debts. The deep seams yield more cold iron that season than any in living memory, and Foreman Pan never brings picks to a negotiation again.",
         dread: 6,
@@ -379,7 +379,7 @@ export const PETITIONS_A: AudiencePetition[] = [
     },
     rulings: [
       {
-        label: "Send him home to Azure Peak with his notes and a courteous letter",
+        label: "Send him home with a courteous letter",
         path: "right",
         outcome: "The apprentice walks home with his notes, his life and a letter in your own hand thanking Azure Peak for its interest in Cloudpeak’s steel. The Alliance elders read it aloud twice, hunting for the insult, and cannot find one.",
         renown: 5,
@@ -392,7 +392,7 @@ export const PETITIONS_A: AudiencePetition[] = [
         stones: 500,
       },
       {
-        label: "Burn the notes on Elder Rui’s own anvil, and keep the boy",
+        label: "Burn the notes at Azure Peak; keep the boy",
         path: "demon",
         outcome: "You walk into Azure Peak’s forge hall at dawn and burn the notes on Elder Rui’s own anvil while he watches, both seals on top. The boy stays at the ravine bellows, and nobody else comes asking to learn the trade; Smith Tie works that year faster than ever, and very quietly.",
         dread: 6,
@@ -400,7 +400,7 @@ export const PETITIONS_A: AudiencePetition[] = [
         renown: -3,
       },
       {
-        label: "Feed him false temper marks, and let both masters pay for them",
+        label: "Feed both masters false temper marks",
         path: "villain",
         outcome: "The boy escapes, as arranged, with a roll of beautifully wrong temper marks. Azure Peak ruins a season of blades on them, the Tribunal pays him to copy more, and your Spymaster files the receipts from both.",
         influence: 7,
@@ -444,13 +444,13 @@ export const PETITIONS_A: AudiencePetition[] = [
       grey: "“Divide it fairly, and make sure both sides know who drew the line.”",
       wicked: "“Their sect let a pot eat them. Let the Sanctuary learn what that costs.”",
       brides: {
-        linyue: "“Senior Brother... I came down a hill once with nothing, and someone gave me a gate to stand behind. Please give them a stream.”",
+        linyue: "“Senior Brother… I came down a hill once with nothing, and someone gave me a gate to stand behind. Please give them a stream.”",
         xuanji: "“Those terraces drank from my springs for two hundred years, my lord. Settle the families kindly, and I will wash the soil clean for them. Mm. Then we’ll see.”",
       },
     },
     rulings: [
       {
-        label: "Grant the farmers the stream; pay the hunters from the treasury",
+        label: "Give the farmers the stream; pay the hunters",
         path: "right",
         outcome: "The hunters take their silver and grumble their way up the ridge, and by autumn the stream banks are green with ginseng that has never heard of a cauldron. Hunter Wen’s grandson trades a fox pelt for a basket of it and decides farmers are tolerable.",
         renown: 5,
@@ -458,7 +458,7 @@ export const PETITIONS_A: AudiencePetition[] = [
         stones: -800,
       },
       {
-        label: "Divide the stream: the farmers plant, the hunters keep their paths",
+        label: "Divide the stream between farmers and hunters",
         outcome: "A line of white stones runs along the stream, and every dawn a farmer and a hunter argue over it, then share breakfast. It is not peace. It is better than peace; it is a habit.",
         order: 6,
         influence: 2,
@@ -473,7 +473,7 @@ export const PETITIONS_A: AudiencePetition[] = [
         setFlag: "aud_withered_tenants",
       },
       {
-        label: "Send them home under your banner, and make the Sanctuary yield its own valleys",
+        label: "Make the Sanctuary yield valleys for them",
         path: "demon",
         outcome: "Your banner goes up the hill beside them. The Sanctuary elders, who let a cauldron eat their farmers’ fields, cede two sheltered valleys before the second cup of tea, and do not ask what would have happened after the third.",
         dread: 5,
@@ -518,7 +518,7 @@ export const PETITIONS_A: AudiencePetition[] = [
     },
     rulings: [
       {
-        label: "The spring and the pearls are the boy’s; his mother raises him",
+        label: "The boy inherits; his mother raises him",
         path: "right",
         outcome: "The boy keeps his father’s spring, his mother keeps the boy, and the pearls sit in a box she opens only to annoy her mother-in-law. The Tang house sulks loudly in every bathhouse in the Gorge.",
         renown: 5,
@@ -531,7 +531,7 @@ export const PETITIONS_A: AudiencePetition[] = [
         order: 5,
       },
       {
-        label: "Let the Tang keep the spring, for a price; bring the widow and her son to Cloudpeak",
+        label: "Sell the Tang their spring; take in the widow",
         path: "villain",
         outcome: "The Tang keep their spring and pay handsomely for the privilege. The widow climbs your stair with her son and her pearls, and in twenty years Cloudpeak will have a Tang heir who owes everything to you and nothing to the Tang.",
         influence: 6,
@@ -539,7 +539,7 @@ export const PETITIONS_A: AudiencePetition[] = [
         setFlag: "aud_pearls_heir",
       },
       {
-        label: "Hold the spring in Cloudpeak’s name until the boy is grown",
+        label: "Hold the spring until the boy is grown",
         path: "demon",
         outcome: "Cloudpeak’s guards stand at the Tang spring, and its takings climb your stair until the boy comes of age. The grandmother calls it theft; the cousin calls it nothing at all, because nobody asked him.",
         dread: 5,

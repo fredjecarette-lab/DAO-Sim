@@ -102,7 +102,7 @@ export const REALM_HALL_EMERALD_BAMBOO_SANCTUARY: RealmHallDef = {
       id: "xuanji_t_songheng",
       title: "The man who walked in circles",
       stage: "sworn",
-      text: "*She doesn’t pour at once, which is how you know.* “People think a formation patriarch must be a grave man. Song Heng fell into a spring drunk in his formal robes, and got lost in his own groves so often that the villages kept a lantern lit for him.” *Now she pours.* “He courted me for eleven years. Every spring he planted me a new path, and every spring I walked it and told him it went in circles. It did. He was keeping me walking beside him a little longer.” *She sips.* “His clan thought a spring-keeper beneath him. He told them the Sanctuary’s water was of more use than their bloodline, and they didn’t speak to him for forty years.” “Mm.” *A dry look.* “Song Ji still hasn’t forgiven me. I suspect he’s never forgiven his brother for being happy.”",
+      text: "*She doesn’t pour at once, which is how you know.* “People think a formation patriarch must be a grave man. Song Heng fell into a spring drunk in his formal robes, and got lost in his own groves so often that the villages kept a lantern lit for him.” *Now she pours.* “He courted me for eleven years. Every spring he planted me a new path, and every spring I walked it and told him it went in circles. It did. He was keeping me walking beside him a little longer.” *She sips.* “His clan thought a spring-keeper beneath him. He told them the Sanctuary’s water was of more use than their bloodline, and they didn’t speak to him for forty years. Mm.” *A dry look.* “Song Ji still hasn’t forgiven me. I suspect he’s never forgiven his brother for being happy.”",
     },
     {
       id: "xuanji_t_kept",

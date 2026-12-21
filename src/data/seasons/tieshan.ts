@@ -44,7 +44,7 @@ export const SEASONS_TIESHAN: SeasonWriting = {
       },
       {
         label: "That Tie Shan grows old and fat behind a wall",
-        reply: `*He stares at you, then laughs, one short bark like a door slamming, and then again, helplessly, until the children turn round.* “Old and fat.” *He wipes his eyes.* “Heaven had me down for an arrow at Ashfall, and you’re wishing me a belly and a rocking chair.” *He holds the big lantern up, bad shield and all, and lets it go.* “Done. I’ll hold you to it. Stew every night, and somebody else on the wall.” *Gruffly:* “...Thank you, Sect Master. Nobody ever wished me boring before.”`,
+        reply: `*He stares at you, then laughs, one short bark like a door slamming, and then again, helplessly, until the children turn round.* “Old and fat.” *He wipes his eyes.* “Heaven had me down for an arrow at Ashfall, and you’re wishing me a belly and a rocking chair.” *He holds the big lantern up, bad shield and all, and lets it go.* “Done. I’ll hold you to it. Stew every night, and somebody else on the wall.” *Gruffly:* “…Thank you, Sect Master. Nobody ever wished me boring before.”`,
       },
     ],
     close: `*When the last lantern is a red spark over the Wastes, he finds you on the stair with something wrapped in oilcloth.* “Made it in the forge this morning. Don’t make a fuss.” *It is a small iron lantern, its frame hand-hammered, one coal from the old fire banked inside it, still warm.* “Redcinder coal. Never goes out, if you feed it.” *He knocks twice on it.* “Solid.”`,

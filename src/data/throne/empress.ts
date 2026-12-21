@@ -16,7 +16,7 @@ export const EMPRESS_VETO: Record<CompanionNature, string[]> = {
   wicked: [
     "*She laughs, softly, and the hall goes still.* “Oh, my lord. So gentle. They came here to kneel before a throne, not a temple. Let me remind them which.”",
     "“No.” *She does not rise; she does not need to.* “Not this one. Give them that and they will be back for more by spring. Give them to me instead.”",
-    "*Her nails rest on the seal's edge, holding it from falling.* “Darling. You are kind to everyone. Be kind to me instead, and rule it my way.”",
+    "*Her nails rest on the seal’s edge, holding it from falling.* “Darling. You are kind to everyone. Be kind to me instead, and rule it my way.”",
   ],
 };
 

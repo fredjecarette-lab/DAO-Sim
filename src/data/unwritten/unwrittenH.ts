@@ -53,7 +53,7 @@ export const UNWRITTEN_H: UnwrittenArc[] = [
         sight: "Grey, knotted hard where her sister’s thread was cut away beside it",
         scene:
           "*The vault is quiet again. Qing Yan’s record lies open between you, and Qing Mo has not looked away from it in an hour.*\n\n" +
-          "“There’s a margin,” you say.\n\n" +
+          "“There’s a margin,” *you say.*\n\n" +
           "*She frowns. To her the page’s edge is blank vellum. To your Fate Sight it is crowded: a column of fine grey script in Heaven’s own hand, running beside the Son of Destiny’s miracle like the tally at the foot of a merchant’s bill.*\n\n" +
           "*You read it to her. A river that rose to save him: three ferrymen. A sword found in a fallen shrine: one hermit. The doubt of the court silenced: one archivist, Qing Yan, to be removed, and her sister to do the removing, so that the line stays tidy.*\n\n" +
           "*Qing Mo’s face does not change. Her hand on the table does.*\n\n" +
@@ -179,7 +179,7 @@ export const UNWRITTEN_H: UnwrittenArc[] = [
           "*He reads them the way he reads a battlefield: fast, then slowly, then again.*\n\n" +
           "*At dawn he finds you on the drill ground with the ledger under his arm.* “The Tribunal’s file on you is forty pages. It says you strip the lower provinces to feed your sect.” *He opens the ledger.* “Your grain goes down the mountain, not up. Three border villages draw on your stores in winter. Your outer disciples eat what your inner disciples eat. And the Sect Master’s ration is entered in the same column as a third-year sweeper’s.”\n\n" +
           "*He closes it.* “I have marched beside princes for a hundred and fifty years. Not one of them ate from the sweepers’ column. Not when anyone was counting.”\n\n" +
-          "“Nobody was counting,” you say.\n\n" +
+          "“Nobody was counting,” *you say.*\n\n" +
           "“I was.” *He watches the disciples run the forms he taught them, sloppy and fierce.* “The Tribunal’s file is very thorough. It cites eleven sources. I am no longer certain it has met you.”\n\n" +
           "*He hands the ledger back and salutes, not quite the Tribunal’s salute.* “I’ll want next quarter’s books as well, Sect Master.”",
         options: [
@@ -216,7 +216,7 @@ export const UNWRITTEN_H: UnwrittenArc[] = [
           "“You saw this,” *he says.* “When your Shadow Hall stole it.”\n\n" +
           "*You tell him the truth. Your Fate Sight showed you three thousand black threads tied behind his, like soldiers in file behind a standard. The cheapest move on the board was to let the coronation happen: it would have cost you nothing, and cost the Tribunal its finest legions, and Heaven would have paid for the Saint-Son’s awakening in other men’s blood, as it always does.*\n\n" +
           "“An enemy marshal and three legions, gone,” *he says slowly.* “For free.”\n\n" +
-          "“Nothing Heaven sells is free. Someone else always pays.”\n\n" +
+          "“Nothing Heaven sells is free,” *you tell him.* “Someone else always pays.”\n\n" +
           "*He folds the roster along its old creases, very carefully.* “Riverbend was four hundred. This would have been three thousand. And I would have died thinking it was glory.” *He looks up.* “They need to hear it. All of them. Tonight.”",
         options: [
           {
@@ -290,7 +290,7 @@ export const UNWRITTEN_H: UnwrittenArc[] = [
           "“What colour is my thread?”\n\n" +
           "*You look. Since the day he knelt on your threshold it has been black: a debt written to Heaven, owed in his own blood on a coronation floor. You watched the knot to Jiang Wuya slip, and the three thousand threads behind it come untied one by one as his legion chose.*\n\n" +
           "*Tonight the last of the black lets go, like ash lifting off a hearth when the door opens, and beneath it is a colour you know from your own hands. Violet. Tied to no hero, owed to no one.*\n\n" +
-          "“Violet,” you say. “The same as mine.”\n\n" +
+          "“Violet,” *you say.* “The same as mine.”\n\n" +
           "*He does not move. Down in the valley the bell finishes, three strokes late.*\n\n" +
           "“Then no one is owed my death.” *His voice is perfectly level.* “I had assumed I would spend my life repaying it. I find I can simply live it.” *He looks at you sidelong.* “Next to you, brother. If the post is open.”",
         options: [
@@ -374,7 +374,7 @@ export const UNWRITTEN_H: UnwrittenArc[] = [
           "*He came home from the Citadel tapping a delighted rhythm. Three nights later it has gone slow and uneven, and he asks you to describe a star he cannot read by memory: your own.*\n\n" +
           "*It is dimmer. Not much. A finger’s width of light gone from its edge. He makes you describe it twice, then a third time, as if the words might change.*\n\n" +
           "“A prophecy is paid for,” *he says.* “I always knew it in theory. Heaven speaks through the oracle, and the Script settles the cost somewhere below, out of sight.” *His hand finds the astrolabe and does not tap.* “When I moved that star, the cost should have fallen on the oracle who moved it. On me. It fell on you.”\n\n" +
-          "“I asked for the change,” you say. “It was mine to pay.”\n\n" +
+          "“I asked for the change,” *you say.* “It was mine to pay.”\n\n" +
           "*He turns his face to the lower provinces, where the small stars are.* “Seven hundred years of prophecies. Do you know, young master, I never once looked to see whose light went out when I spoke? A village here. A ferryman there. I told myself it was written.”\n\n" +
           "*He is silent a long while.*\n\n" +
           "“You could have let it fall on me. Or on some poor nameless light below. That is what Heaven does. That is what I did, for seven centuries, without looking.” *His fingers are not quite steady on the rings.* “You sent the bill to yourself.”",
@@ -533,11 +533,11 @@ export const UNWRITTEN_H: UnwrittenArc[] = [
           "*On the east rim of the Citadel lies a terrace of black jade, marked by a long star-shaped scorch that no polishing has ever lifted. Here, a thousand years ago, Wen Jue met a tribulation that should have been gentle, and did not walk away.*\n\n" +
           "*The Empress brings you there alone, without a guard.*\n\n" +
           "“You read threads,” *she says.* “Read this.”\n\n" +
-          "*Fate Sight finds it at once: an old thread, faded almost to nothing, lying across the scorch. It was not burned through, as lightning burns. It was cut, clean, like a line struck out with a ruler. And at the cut, faint as a watermark, the Script’s own note.*\n\n" +
-          "*You read it to her word for word, because she would know if you softened it.* ‘That the Empress stand alone when the Saint-Son comes, and be moved.’\n\n" +
+          "*Your Fate Sight finds it at once: an old thread, faded almost to nothing, lying across the scorch. It was not burned through, as lightning burns. It was cut, clean, like a line struck out with a ruler. And at the cut, faint as a watermark, the Script’s own note.*\n\n" +
+          "*You read it to her word for word, because she would know if you softened it.* “That the Empress stand alone when the Saint-Son comes, and be moved.”\n\n" +
           "*Hua Qing does not move.*\n\n" +
           "“It widowed me a thousand years in advance,” *she says at last,* “so that a boy would find me lonely enough.” *Her voice is perfectly level. Her hand on the jade rail is white.*\n\n" +
-          "“This era’s page has a part for me too,” you say. “The villain storms the Cloud Hall and burns your court, so the boy can avenge it.”\n\n" +
+          "“This era’s page has a part for me too,” *you say.* “The villain storms the Cloud Hall and burns your court, so the boy can avenge it.”\n\n" +
           "*She turns her head.* “And?”\n\n" +
           "“I took the stair. I left your court standing.”\n\n" +
           "*For the first time in three thousand years the Empress has nothing dry to say.*",
@@ -613,7 +613,7 @@ export const UNWRITTEN_H: UnwrittenArc[] = [
           "*The Empress has kept the other cup, the one with the thumbprint, and turns it in her fingers.*\n\n" +
           "“Before I swore, you told me what you saw,” *she says.* “A thread from my crown, all the way down the Verdict Stair, to a boy. Tell me what you see now. Exactly. I shall know if you are kind.”\n\n" +
           "*You look. The red is gone: not torn, not cut the way Wen Jue’s was cut, but let go of, as a hand lets go of a rail. What remains rises from her straight as a column of smoke and is the colour of the smoke itself, the colour of your own. Violet, tied to no stair, no Saint-Son and no page.*\n\n" +
-          "“Violet,” you say. “Unwritten. Nobody’s.”\n\n" +
+          "“Violet,” *you say.* “Unwritten. Nobody’s.”\n\n" +
           "*She sets the thumbprinted cup on the jade arm of the throne, exactly where she once wrote a name in ash.*\n\n" +
           "“For three thousand years,” *says the Empress,* “I have known every morning what Heaven expected of me before I rose.” *Very dry, not quite steady.* “Tomorrow I shall wake and have to decide. How appalling.” *A pause.* “Stay for breakfast. I may need advice.”",
         options: [
@@ -699,11 +699,11 @@ export const UNWRITTEN_H: UnwrittenArc[] = [
           "*She does it the way she does everything, in order and without mercy to herself. A stablehand, a scholar, a girl who braided her hair. Three centuries, three escapes, three accidents she watched from the observatory window.*\n\n" +
           "“I stopped after Mei-mei. They died because I wouldn’t be what I was written to be. I won’t make that trade again.”\n\n" +
           "*Your Fate Sight has rested on her thread since she began. Three knots in it, black, sewn in like stitches. Old stitches. Too old.*\n\n" +
-          "“When did Bao first help you run?” you ask.\n\n" +
+          "“When did Bao first help you run?” *you ask.*\n\n" +
           "“The year I turned ninety.”\n\n" +
           "“His thread was marked black at his birth. Lu Wen’s, the day he entered the Court. Mei-mei’s, years before she ever touched your hair.” *You hold her gaze.* “Heaven didn’t kill them because you ran, Xing Lan. It wrote their deaths first, then let you run into them. A lesson, prepared in advance.”\n\n" +
           "*She goes white to the lips.*\n\n" +
-          "“It sent me the same bill once,” you say. “Obey, or the people near you pay. I sent it back. I have been sending it back all this era. When it aims at the people around me, I stand where it’s aiming.”\n\n" +
+          "“It sent me the same bill once,” *you say.* “Obey, or the people near you pay. I sent it back. I have been sending it back all this era. When it aims at the people around me, I stand where it’s aiming.”\n\n" +
           "*She stares at you. For once she cannot finish your sentence.*",
         options: [
           {
@@ -824,7 +824,7 @@ export const UNWRITTEN_H: UnwrittenArc[] = [
           "*Chi Yue watches from her throne with a cup of eclipse-wine, waiting for the part she has looked forward to for ten thousand years: the boy, back at last as the villain Heaven always wanted, walking among his enemies’ remains and laughing.*\n\n" +
           "*He walks among them. He does not laugh.*\n\n" +
           "*He kneels beside one Echo after another, the ones that still have faces, and looks at each until he knows it. Then he says a name. Not the Echo’s: the hero’s whose face it wears, the young man the Script built, spent and threw away. He closes its eyes before the ink takes it.*\n\n" +
-          "“Lin Feng.” “Chu Tianming.” *Then older names, from eras she remembers and he should not.*\n\n" +
+          "“Lin Feng.” *A pause.* “Chu Tianming.” *Then older names, from eras she remembers and he should not.*\n\n" +
           "*Blood-Banner Marshal Tu clears his throat.* “Matriarch. Is he… mourning them?”\n\n" +
           "“Be quiet, Tu.”\n\n" +
           "*Her wine has gone warm in her hand.*\n\n" +
@@ -865,7 +865,7 @@ export const UNWRITTEN_H: UnwrittenArc[] = [
           "“You have not been given leave, boy.”\n\n" +
           "“No. But you’ve listened to her steam for three hundred years, and you’ve never read her page.” *You tell her anyway. The Script’s page for the Crimson Lotus Gorge: a flower-reaper’s heir named Chu Tianming, given peach-blossom luck to walk into the deepest spring, win the dangerous Chi blood’s heart and put it on a leash. Her granddaughter, written as a trophy, so that Heaven could at last tame the line it never tamed in her.*\n\n" +
           "*The ladder creaks under her grip.*\n\n" +
-          "“I could have let the page run,” you say. “It cost me nothing. Instead I wrote a paper ward on Lantern Night, one that lets a heart choose for itself, and hung it in her Gorge. She chose. He arrived on schedule, sword drawn, and found her laughing at him.”\n\n" +
+          "“I could have let the page run,” *you say.* “It cost me nothing. Instead I wrote a paper ward on Lantern Night, one that lets a heart choose for itself, and hung it in her Gorge. She chose. He arrived on schedule, sword drawn, and found her laughing at him.”\n\n" +
           "*A long silence.* “Laughing?”\n\n" +
           "“Laughing.”\n\n" +
           "*The Matriarch of the Crimson Eclipse rests her forehead against the rung of a dead Monarch’s ladder and laughs until her shoulders shake. It does not sound entirely like laughing.*\n\n" +
@@ -938,7 +938,7 @@ export const UNWRITTEN_H: UnwrittenArc[] = [
           "“Well, boy?” *She doesn’t look round.* “You’ve been staring at my thread since I poured.”\n\n" +
           "*You sit down beside her.*\n\n" +
           "*When you first saw it, it was the oldest black you had ever seen: not a Correction mark laid on a thread but the thread itself, dyed through, as if Heaven had written her ending before it wrote her name. Tonight the black is coming away in flakes, like old lacquer in a fire, drifting up into the scar. What lies beneath is not grey, nor gold, nor Heaven’s red. It is violet. Yours.*\n\n" +
-          "“Violet,” you say.\n\n" +
+          "“Violet,” *you say.*\n\n" +
           "*She is quiet a long time, which in thirty thousand years she has rarely been.*\n\n" +
           "“Every era it wrote me the same scene. The old witch at the top of the stair. I’ve read it so often I know where I’m meant to fall.” *Her mouth twists.* “I kept the stair just to spite it.”\n\n" +
           "*She laces her fingers through yours without asking and looks up at the wound she made.*\n\n" +

@@ -59,7 +59,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       choices: [
         { label: "Water the stone from your gourd", tone: "right", r: 1, qi: 20, trust: 4, msg: "She called you a sentimental saint, then watched, oddly quiet, until the earth had drunk every drop." },
         { label: "Ask whose window this one is meant to haunt", tone: "demon", d: 2, qi: 22, affection: 5, msg: "She said yours, delighted, and made you promise to watch it grow for a thousand years." },
-        { label: "Ring the spot with stones so no one treads on it", tone: "neutral", qi: 18, affection: 2, trust: 2, skillXp: { skill: "farming", amount: 25 }, msg: "She declared it the first act of a very long play and appointed you its gardener." },
+        { label: "Ring the spot with stones to guard it", tone: "neutral", qi: 18, affection: 2, trust: 2, skillXp: { skill: "farming", amount: 25 }, msg: "She declared it the first act of a very long play and appointed you its gardener." },
       ],
     },
     {
@@ -153,7 +153,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       id: "shenlian_bitter_root",
       minAffection: 0,
       title: "A Year of Bitter Roots",
-      text: "Shen Lian stops at a bank of ferns, digs out a knotted root with her thumbnail and holds it out to you. “Chew. Don't swallow, child.” It is unspeakably bitter. She watches your face with clinical delight. “Ling Su made me taste every herb in the Sanctuary raw for a year. I lost all taste for sweetness for a season, and never got my love of honey back.” She bites the root herself. “Best year of my life. Breathe through your nose.”",
+      text: "Shen Lian stops at a bank of ferns, digs out a knotted root with her thumbnail and holds it out to you. “Chew. Don't swallow, child.” It is unspeakably bitter. She watches your face with clinical delight. “Ling Su made me taste every herb in the Sanctuary raw for a year. For a season I could taste nothing sweet, and my love of honey never came back.” She bites the root herself. “Best year of my life. Breathe through your nose.”",
       choices: [
         { label: "Chew it to the end without pulling a face", tone: "right", r: 2, qi: 20, trust: 4, msg: "She took your pulse afterwards, purely for science, and said you had the tongue of an apothecary." },
         { label: "Tell her she owes you something sweet for that", tone: "demon", d: 2, qi: 18, affection: 5, msg: "She produced a candied lotus seed from nowhere and fed it to you herself, without any hurry at all." },
@@ -178,7 +178,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       title: "The Dyer's Daughter",
       text: "Rain hammers the pine you shelter under, and Shen Lian wrings out her emerald sleeve. Green runs onto her wrist. “Cheap dye. My father would have been ashamed.” She studies the stain. “He was a dyer in a river town. My first furnace was his indigo vat; I could judge its heat by hand before I could read.” She wipes her wrist clean. “The Sanctuary took me at twelve. He never once came to see what I became.”",
       choices: [
-        { label: "Say she keeps a fire he would have been proud of", tone: "right", r: 2, qi: 22, trust: 5, msg: "She called you a sentimental child, then rested her stained hand on your arm until the rain stopped." },
+        { label: "Say he'd be proud of the fire she keeps", tone: "right", r: 2, qi: 22, trust: 5, msg: "She called you a sentimental child, then rested her stained hand on your arm until the rain stopped." },
         { label: "Take her stained wrist and read its heat yourself", tone: "demon", d: 2, qi: 20, affection: 5, msg: "She told you drily that her pulse was not a fit subject for study, and did not pull away." },
         { label: "Ask her to teach you to judge heat by hand", tone: "neutral", qi: 18, affection: 2, trust: 2, skillXp: { skill: "alchemy", amount: 25 }, msg: "She held your palm over a rain-cooled stone and a sun-warmed one until you could tell them blind." },
       ],
@@ -192,7 +192,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       choices: [
         { label: "Hold her and let the silence say it", tone: "right", r: 3, qi: 24, affection: 3, trust: 5, msg: "She leaned into you and did not make a single joke until the snow stopped falling." },
         { label: "Tell her that pride is yours to carry now", tone: "demon", d: 2, qi: 22, affection: 6, msg: "She laughed softly, called you an arrogant child, and laced her cold fingers through yours." },
-        { label: "Ask whether she ever wrote to Gu Wen after", tone: "neutral", qi: 30, affection: 3, trust: 3, msg: "She said she wrote to him every winter since, insults on top and her best formula underneath." },
+        { label: "Ask whether she ever wrote to Gu Wen after", tone: "neutral", qi: 30, affection: 3, trust: 3, msg: "She said she had written to him every winter since, insults on top and her best formula underneath." },
       ],
     },
   ],
@@ -276,7 +276,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       text: "Finches nest in the broken rafters of a hillside shrine, and Gu Qingcheng stops to watch them. “The Patriarch gave me a songbird once. A golden cage, very fine. The kind of gift one gives a possession.” She is quiet a moment. “The night I left, I opened its door. It would not fly. It had never learned how.” Her fingers tighten on her sleeve. “I had no time. I left the door open and walked out. I still wonder whether it ever did.”",
       choices: [
         { label: "Tell her she learned, and so might the bird", tone: "right", r: 3, qi: 22, trust: 5, msg: "She said nothing to that, but stood with you watching the finches until the light turned gold." },
-        { label: "Say you would have taken the cage and his hand", tone: "demon", d: 2, qi: 20, affection: 5, msg: "Her laugh was low and pleased, and she told you she would hold you to the hand." },
+        { label: "Say you'd have taken the cage, and her hand", tone: "demon", d: 2, qi: 20, affection: 5, msg: "Her laugh was low and pleased, and she told you she would hold you to the hand." },
         { label: "Scatter grain for the finches before you go", tone: "neutral", qi: 26, affection: 2, trust: 3, msg: "The finches came down to eat, and she counted them under her breath like a ledger she liked." },
       ],
     },

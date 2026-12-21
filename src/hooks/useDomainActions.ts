@@ -99,7 +99,7 @@ export function useDomainActions(game: GameState, setGame: Dispatch<SetStateActi
           resolvedPetitions: [...p.resolvedPetitions, pet.id],
           lastScene: { title: pet.title, text: `${opt.label}\n\n${laterText(opt.outcome, opt.outcomeAfter, prev.storyFlags)}` },
         }),
-        log: appendLog(prev.log, prev.day, `Judged "${pet.title}" at ${court.courtName}: ${opt.label}.`),
+        log: appendLog(prev.log, prev.day, `Judged “${pet.title}” at ${court.courtName}: ${opt.label}.`),
       }, realmId);
     });
   };
@@ -132,7 +132,7 @@ export function useDomainActions(game: GameState, setGame: Dispatch<SetStateActi
           pact: true,
           lastScene: { title: court.pact.name, text: `${court.pact.scene}\n\n${quoteLine(court.pact.vowLine)}` },
         }),
-        log: appendLog(prev.log, prev.day, `Swore the ${court.pact.name} with ${her.name}. Her realm's tribute rises.`),
+        log: appendLog(prev.log, prev.day, `Swore the ${court.pact.name} with ${her.name}. Her realm’s tribute rises.`),
       };
     });
   };

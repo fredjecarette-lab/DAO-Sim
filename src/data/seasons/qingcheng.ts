@@ -78,11 +78,11 @@ export const SEASONS_QINGCHENG: SeasonWriting = {
       answers: [
         {
           label: `Nothing. Close the book`,
-          reply: `“Nothing.” *She says it as if you had offered her counterfeit coin.* “Nothing is not a number, my lord. Nothing is how men begin when they mean to collect later.” *You tell her that you have never once collected from her and never will, and that some things are not loans.* *She is quiet a long time, her hand still in the water.* “Gifts,” *she says at last, carefully, as if the word might cut.* “I was a gift once. I have never known how to receive one.” *She draws her hand from the bath and dries it on the gauze.* “Then I shall practise. Teach me.”`,
+          reply: `“Nothing.” *She says it as if you had offered her counterfeit coin.* “Nothing is not a number, my lord. Nothing is how men begin when they mean to collect later.” *You tell her that you have never once collected from her and never will, and that some things are not loans.* *She is quiet a long time, her hand still in the water.* “Gifts,” *she says at last, carefully, as if the word might cut.* “I was a gift once. I have never known how to receive one.” *She draws her hand from the bath and dries it on the fur stole.* “Then I shall practise. Teach me.”`,
         },
         {
           label: `Everything, with interest. I’ll collect tonight`,
-          reply: `*Her eyes come up, and something gleams in them that is not ledger-flat at all.* “Everything.” *She rises from the bath’s edge, gauze clinging damply to her calves.* “With interest.” *You tell her the rate is ruinous, compounded nightly, and that you have read her own contracts and learned from the best.* *She laughs, low and delighted, the first unguarded sound she has made all evening.* “Oh, you wicked man. You’ve made it a debt I understand.” *She steps close and slides her warm right hand inside your collar.* “Very well, my lord. I shall pay in instalments. Beginning now. Count carefully.”`,
+          reply: `*Her eyes come up, and something gleams in them that is not ledger-flat at all.* “Everything.” *She rises from the bath’s edge, the fur stole sliding from her shoulders.* “With interest.” *You tell her the rate is ruinous, compounded nightly, and that you have read her own contracts and learned from the best.* *She laughs, low and delighted, the first unguarded sound she has made all evening.* “Oh, you wicked man. You’ve made it a debt I understand.” *She steps close and slides her warm right hand inside your collar.* “Very well, my lord. I shall pay in instalments. Beginning now. Count carefully.”`,
         },
         {
           label: `Leave it open. A closed account is a finished one`,

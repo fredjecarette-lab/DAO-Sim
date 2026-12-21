@@ -317,7 +317,7 @@ export const HallMasterPicker: React.FC<{
   return (
     <Sheet open={open} onClose={onClose} title="Choose a Hall Master" subtitle={name}>
       {sorted.length === 0 ? (
-        <p className="text-[12.5px] leading-snug text-ink-3">No companions yet · greet visitors at the Mountain Gate</p>
+        <p className="text-[12.5px] leading-snug text-ink-3">No companions yet · see the Mountain Gate</p>
       ) : (
         <ul className="divide-y divide-[color:var(--hairline)]">
           {sorted.map((comp) => {
@@ -573,7 +573,7 @@ export const LibraryPanel: React.FC<{
           meta={<span className={job ? "font-semibold text-jade" : undefined}>{job ? "Desk · 1/1" : level > 0 ? "Desk · idle · 0/1" : `${LIBRARY_STUDIES.length}`}</span>}
         />
         <AboutNote label="How it works">
-          Ink, herbs and pills into Dao Insight, technique mastery and craft skill · finishes while you are away
+          Ink, herbs, pills → Insight, mastery, craft XP · offline too
         </AboutNote>
         <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
           {studies.now.map(studyRow)}
@@ -723,7 +723,7 @@ export const InnerPavilionPanel: React.FC<{
             onClick={onOpenPavilion}
             icon={<InkIcon name="companions" size={18} />}
           >
-            {level === 0 ? "Restore the Pavilion first" : residents.length === 0 ? "Recruit companions first" : "Host a gathering"}
+            {level === 0 ? "Needs the Pavilion" : residents.length === 0 ? "No companions yet" : "Host a gathering"}
           </Button>
         )}
         <AboutNote className="mt-1.5">
@@ -760,7 +760,7 @@ export const ShadowHallPanel: React.FC<{
         </div>
         {onSeekRumor && (
           <Button variant="primary" block className="mt-3" disabled={level === 0} onClick={onSeekRumor}>
-            {level === 0 ? "Restore the Shadow Hall first" : "Gather a mountain rumour"}
+            {level === 0 ? "Needs the Shadow Hall" : "Seek a rumour"}
           </Button>
         )}
         {onOpenExpeditions && (

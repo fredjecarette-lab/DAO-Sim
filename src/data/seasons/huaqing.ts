@@ -85,15 +85,15 @@ export const SEASONS_HUAQING: SeasonWriting = {
       ask: `“So I must know, as I know the terms of any treaty before I sign: when you see me afraid, villain, what will you do with it?”`,
       answers: [
         {
-          label: "Stand closer. You’ll be warmer.",
+          label: "Stand closer. You’ll be warmer",
           reply: `*She considers this as if it were a clause with a loophole in it, and finds none.* “Closer.” *You cross to the window and stand behind her, close enough that the fur and the frost and the warmth of you are all one thing, and she does not move away.* “That is all?” *You tell her that is all.* *Her hand comes off the sill and finds yours.* “No speech. No advice. No ‘Majesty, you must be tired.’” *She leans back, very slightly, against your chest.* “Eleven emperors offered me armies. You offer me a draught-screen.” *A breath that is almost a laugh.* “It is the better treaty. I shall sign it every winter.”`,
         },
         {
-          label: "Keep it from the court. Never from me.",
+          label: "Keep it from the court. Never from me",
           reply: `*She turns from the window, the fur slipping off one bare shoulder.* “Never from you.” *She tastes the terms.* “You would keep my fear as I keep the Treasury: sealed against the court, and open to one auditor.” *Her eyes narrow, interested.* “And what does the auditor receive, for his silence?” *You tell her: all of it. Every fear, as it comes, in this room.* *Something in her face gives, like ice on a step.* “That is a very large ledger, villain. I have three thousand years of entries.” *She takes your collar, very gently.* “Begin with tonight’s. I was afraid you would not come up the stair in this weather. You came.”`,
         },
         {
-          label: "Heat the Cloud Hall. Let them see you warm.",
+          label: "Heat the Cloud Hall. Let them see you warm",
           reply: `*She stares at you, then at the frost, then at you again.* “Heat the hall.” *She says it the way she once said ‘a lighter crown’.* “Let the ministers kneel in comfort. Let every one of them watch the Empress sit warm on the Cloud Throne and see, for the first time in three thousand years, whether her hands shake.” *A long silence.* “They will not,” *she says slowly, as if checking a sum.* “Not now. They have not shaken for some time.” *She lets out a breath that clouds the glass.* “Lü will be unbearable. He will think he has won.” *A small, dry smile.* “Let him. Write the order, villain. I shall seal it in the morning, before I can object.”`,
         },
       ],
@@ -110,15 +110,15 @@ export const SEASONS_HUAQING: SeasonWriting = {
       ask: `“So tell me, before I fly it tomorrow and the east wind does what it always does: when it catches at the top of that pillar, villain, what will you do?”`,
       answers: [
         {
-          label: "Climb it, and report the height on the way down.",
+          label: "Climb it, and report the height on the way down",
           reply: `*She stares at you through the rain, and then she laughs, and the laugh breaks in the middle into something that is not quite laughter.* “The height.” *She puts a wet hand over her eyes.* “Two hundred and eleven feet. He reported it as though it were a matter for the archive.” *When she takes the hand away her face is perfectly composed and wet with more than rain.* “You would do it as he did. Not to replace him. To finish the joke.” *She stands, and takes your face in her cold hands.* “Very well. Climb, and report, and I shall not speak to you for a day.” *Quietly:* “It will be the second best day of my reign.”`,
         },
         {
-          label: "Hold the string with you, so it never catches.",
+          label: "Hold the string with you, so it never catches",
           reply: `*She looks down at her own hands, as if seeing the string already in them.* “With me.” *A slow breath.* “It has always been one person to a kite. One to fly it, and one to watch. That is how it was in our house.” *You tell her there is room on a string for two pairs of hands, if they stand close.* *She is quiet a long while.* “He stood back and let me fly it,” *she says at last.* “He was too courteous to touch the string.” *She takes your hand, turns it over, and lays it on top of hers.* “You have never once been courteous to me, villain. Tomorrow, then. Both hands. And if it catches, it catches on us both.”`,
         },
         {
-          label: "Let it go. Some kites belong up there.",
+          label: "Let it go. Some kites belong up there",
           reply: `*She goes very still on the bench.* “Let it go.” *She looks up the pillar into the rain, where the top is lost in cloud.* “Leave it caught. Let it fly for ever at two hundred and eleven feet, where no one can fetch it and no one has to.” *For a long moment she says nothing at all.* “Wen Jue would have liked that,” *she says, very low.* “He always said I took things back too quickly. Crowns. Kites. Words.” *She stands, wet gauze clinging, and takes your arm.* “Then I shall fly it tomorrow, and if the east wind takes it, I shall bow to it, and walk inside, and have tea.” *A small, wry smile.* “You will make the tea. Badly. It is traditional.”`,
         },
       ],
@@ -135,15 +135,15 @@ export const SEASONS_HUAQING: SeasonWriting = {
       ask: `“Tell me plainly, since we are both in the state guests’ pool and it is too hot to lie: the Empress, or the girl on the hill? Which of us do you prefer?”`,
       answers: [
         {
-          label: "The girl. She’s the one who let me in.",
+          label: "The girl. She’s the one who let me in",
           reply: `*She is silent a moment, the water lapping at her waist.* “The girl.” *She turns slowly to face you, pearls swinging.* “The Empress opened the hall to you. The girl,” *she lifts her purple fingers,* “opened the bowl.” *Her mouth curves, slow and devastating.* “Yes. That is a fair reading.” *She wades toward you.* “Then I shall tell you a secret about her: she was never as frightened as the Empress thought. She was only twelve, and very tired of shoes.” *She lays a wet hand on your chest.* “She would like to be preferred. She has waited three thousand years. Do not tell the Empress; she would only take notes.”`,
         },
         {
-          label: "The Empress, eating mulberries with her hands.",
+          label: "The Empress, eating mulberries with her hands",
           reply: `*She laughs aloud, and the sound goes out over the cloud sea and does not come back.* “Both at once.” *She turns in the water, delighted.* “You refuse my choice and propose a merger.” *You tell her the Empress is at her most dangerous with purple fingers.* “She is,” *she agrees, with great dignity, and licks juice from her thumb.* “Lü would have a seizure.” *She wades to you, pearls dripping, and lays a stained fingertip on your lips.* “Very well. The Empress shall attend court tomorrow with purple fingers, and if any minister remarks on it, the girl shall have him reassigned to the silkworms.” *A slow, wicked smile.* “The girl is not as kind as I let you think.”`,
         },
         {
-          label: "There were never two of you.",
+          label: "There were never two of you",
           reply: `*She goes quite still, the water round her waist gone still too.* “Never two.” *She looks down at her own hands, the purple stains, the old rings.* “I have kept her in a drawer for three thousand years, villain, like the old crown.” *You tell her the girl chose the lighter crown, kept mulberries growing above the clouds, and feeds the silkworms on a day the court does not know; the Empress never put her away at all. She has only been very discreet.* *Hua Qing laughs, short and astonished, and puts her wet hand to her mouth.* “Discreet.” *She lowers it.* “Three thousand years of administration, and you have found a filing error.” *She takes your hand and draws you into the pool.* “Correct it, then. Slowly.”`,
         },
       ],
@@ -160,15 +160,15 @@ export const SEASONS_HUAQING: SeasonWriting = {
       ask: `“What do I owe you? Name the sum, so that I can write it down and sleep.”`,
       answers: [
         {
-          label: "Nothing. Close the book and sleep.",
+          label: "Nothing. Close the book and sleep",
           reply: `*She looks at you as though you had proposed burning the Treasury.* “Nothing.” *She says it the way other women say ‘never’.* “That is not a sum. That is an absence of sum.” *You tell her that is the point: some doors are meant to stay open.* *She is silent a long while, the moonlight on her face.* “An open door,” *she says at last,* “through which only one person may walk.” *She crosses to the daybed, takes up the ledger, and writes the last line, slowly, in her finest hand.* *Then she shows you: your name, and beside it, ‘Open.’* “There,” *she says, and her voice is not entirely steady.* “The first unbalanced account in three thousand years. I shall have to watch it closely.”`,
         },
         {
-          label: "Everything, in instalments. Nightly.",
+          label: "Everything, in instalments. Nightly",
           reply: `*Her eyebrows rise, very slowly.* “Everything.” *She considers the terms with the air of a woman reading a treaty she intends to sign.* “Payable nightly. With no end date.” *You confirm it.* *The corner of her mouth goes up.* “That is extortion, villain.” *She takes the brush from the sill and, without looking away from you, writes the line: your name, ‘Everything,’ and beneath it, ‘Instalments: nightly.’* “Lü would have you arrested,” *she says.* “I find I am going to pay it with great punctuality.” *She lets the grey silk slip from one shoulder, and the moon finds it.* “The first instalment falls due now. I am never late.”`,
         },
         {
-          label: "The truth, whenever it costs you.",
+          label: "The truth, whenever it costs you",
           reply: `*She goes still at the lattice.* “The truth.” *You watch her weigh it against every coin she has ever paid.* “That is the dearest thing in the Upper Heavens. Nobody here can afford it, least of all me.” *You tell her that is why it is the sum.* *She looks down at her hands for a long time.* “Then here is the first payment, since I would not like to fall behind.” *Very quietly:* “I was afraid this afternoon that if I could not price you, you were not real. That I had dreamt you, as a girl of twenty dreams of someone who will never tell her she must be tired.” *She lifts her eyes.* “That cost a great deal. Write it down for me. My hand is shaking.”`,
         },
       ],

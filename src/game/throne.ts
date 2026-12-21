@@ -149,7 +149,7 @@ export function sendGraveLetters(state: GameState, now = Date.now(), pool: Audie
 /** A grave case's letter: its own line, else a short generic one. */
 export function graveLetter(state: GameState, p: AudiencePetition): string {
   const c = petitionCase(state, p);
-  return c.letter ?? `${c.petitioner.name} waits at the doors of the Hall of the Sovereign. “${c.title}.” It will not keep.`;
+  return c.letter ?? `${c.petitioner.name} waits at the doors of the Hall of the Sovereign with the case of ‘${c.title}’. It will not keep.`;
 }
 
 /** The region in the worst unrest (Order 30 or below, its ground open), lowest Order first; null when none. */

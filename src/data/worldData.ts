@@ -1049,7 +1049,7 @@ const CAMPAIGN_STAGE_FLAVOR: Record<string, { s1Sub: string; s1: string; s2Sub: 
   },
   emerald_bamboo_sanctuary: {
     s1Sub: "The Bitter Springs",
-    s1: "The bamboo groves are yellowing at the roots. Righteous Alliance disciples guard the paths, hailing Mu Qingyang as the Sanctuary's savior, and refuse to notice that the springs go bitter wherever his cauldron has stood.",
+    s1: "The bamboo groves are yellowing at the roots. Righteous Alliance disciples guard the paths, hailing Mu Qingyang as the Sanctuary's saviour, and refuse to notice that the springs go bitter wherever his cauldron has stood.",
     s2Sub: "Matron Xuan Ji's Pill Gardens",
     s2: "Deep in the Sanctuary, Mu Qingyang's heaven-sent cauldron squats over the oldest spring, drinking it dry to refine pills that make him famous. Matron Xuan Ji stands among her dying gardens with Xiu Yin's formation flute in her hand, out of patience.",
   },

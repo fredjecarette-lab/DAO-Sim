@@ -63,11 +63,11 @@ export const SeclusionSheet: React.FC<SeclusionSheetProps> = ({ open, onClose, g
           }}
         >
           {block === "combat"
-            ? "Finish your battle first"
+            ? "In battle"
             : block === "travel"
-            ? "Arrive before secluding"
+            ? "Travelling"
             : block === "realm"
-            ? "Unlocks at Qi Condensation"
+            ? "Needs Qi Condensation"
             : `Enter seclusion · ${hours}h`}
         </Button>
       }
@@ -143,7 +143,7 @@ export const SeclusionSheet: React.FC<SeclusionSheetProps> = ({ open, onClose, g
         <section>
           <h3 className="mb-1 text-[12px] font-bold uppercase tracking-[0.08em] text-ink-3">Wards</h3>
           {ownedWards.length === 0 ? (
-            <p className="text-[12px] text-ink-3">None · a Jade Shield Talisman or Spirit-Gathering Array lowers risk</p>
+            <p className="text-[12px] text-ink-3">None · talismans and arrays lower the risk</p>
           ) : (
             <div className="flex flex-wrap gap-x-1">
               {ownedWards.map((w) => (
@@ -155,10 +155,7 @@ export const SeclusionSheet: React.FC<SeclusionSheetProps> = ({ open, onClose, g
           )}
         </section>
 
-        <p className="rounded-lg bg-paper-4 px-3 py-2 text-[12px] leading-relaxed text-ink-2">
-          <b>Pauses:</b> your gathering, meditating, Spirit Walk · <b>Keeps going:</b> crafting queues, overseers, garden steward,
-          outposts, blessings · Leave early, keep your gains · A deviation costs some bonus Qi and a short injury
-        </p>
+        <p className="text-[11.5px] text-ink-3">Pauses gathering, meditation, the Walk · crafts keep going · leave early, keep your gains</p>
       </div>
     </Sheet>
   );

@@ -19,7 +19,7 @@ export const UNWRITTEN_B: UnwrittenArc[] = [
         options: [
           {
             tone: "noble",
-            label: "Tell him: more than he would believe",
+            label: "Admit you lost more than he’d believe",
             prompt: "“More than you’d believe, Han Feng. That’s why I count.”",
             reply: "*He is quiet for a long time.* “Then count out loud next time, kid. Two of us, we’ll get there quicker.”",
             thought: "A demon doesn’t put a bowl under a pup’s leaking roof. Whatever the valley’s selling, I’m not buying.",
@@ -109,7 +109,7 @@ export const UNWRITTEN_B: UnwrittenArc[] = [
             label: "Tell him the thirty-second is off every list",
             prompt: "“Your thread’s gone violet, Han Feng. You’re off every list in Heaven. Nobody is owed you now.”",
             reply: "*He looks at his hand as if the colour might be on it.* “Off the list.” *Rough:* “Then I’ll put myself on yours, Brother. By choice. Only list I ever picked.”",
-            thought: "Twenty years owing Heaven a death, paid in full with a cup of water. Brother. Sat right in my mouth.",
+            thought: "Twenty years owing Heaven a death, paid in full with a cup of water. Brother. Came out like it lived there.",
           },
           {
             tone: "charm",
@@ -142,7 +142,7 @@ export const UNWRITTEN_B: UnwrittenArc[] = [
         title: "The Bottom Step",
         sight: "Red still, but slack, as if the far end had stopped pulling",
         scene:
-          "*Lin Feng’s followers are broken. Their ropes are cut from the springs, their borrowed robes are in the reeds, and every terrace family in Azure Mist is waiting behind its shutters for whatever conquerors do next.*\n\n*Yun Xi waits at the top of the hundred and eight terraces, where the guardian always waits. She has decided how she will receive him: courteous, cold and unbent. She has rehearsed it for an hour.*\n\n*He does not come up.*\n\n*At dusk she sends her mist down to look, and it brings back the picture: the young master of Cloudpeak sitting on the bottom step with his sleeves over his knees, as any petitioner sits until the guardian calls him. Behind him, twenty boys in torn Azure Peak robes, the ones who roped off her springs, are carrying water up the terraces in buckets to the lotuses they trampled. No one is guarding them. No one has been executed.*\n\n*It is full dark before she goes down herself.*\n\n“Young Master {surname}. A conqueror climbs.”\n\n*You look up at her, unhurried.* “It’s your stair, Lady Yun. I was told the custom is to wait until you’re called.”",
+          "*Lin Feng’s followers are broken. Their ropes are cut from the springs, their borrowed robes are in the reeds, and every terrace family in Azure Mist is waiting behind its shutters for whatever conquerors do next.*\n\n*Yun Xi waits at the top of the hundred and eight terraces, where the guardian always waits. She has decided how she will receive him: courteous, cold and unbent. She has rehearsed it for an hour.*\n\n*He does not come up.*\n\n*At dusk she sends her mist down to look, and it brings back the picture: the young master of Cloudpeak sitting on the bottom step with his sleeves over his knees, as any petitioner sits until the guardian calls him. Behind him, twenty boys in torn Azure Peak robes, the ones who roped off her springs, are carrying water up the terraces in buckets to the lotuses they trampled. No one is guarding them. No one has been executed.*\n\n*It is full dark before she goes down herself.*\n\n“Young Master {surname}. Conquerors usually climb.”\n\n*You look up at her, unhurried.* “It’s your stair, Lady Yun. I was told the custom is to wait until you’re called.”",
         options: [
           {
             tone: "noble",
@@ -175,21 +175,21 @@ export const UNWRITTEN_B: UnwrittenArc[] = [
         options: [
           {
             tone: "noble",
-            label: "Tell her the truth: a great deal, and you refused",
+            label: "Admit it would have paid a great deal",
             prompt: "“A great deal. Her brother would have grown fat on that grief, and I could have reaped him at his peak. I gave her a room instead.”",
             reply: "*Yun Xi is silent a long while.* “You tell me the price you refused, not the virtue.” *She sets the journal on the brazier.* “I believe the price. I will learn to believe the rest.”",
             thought: "He weighed her life and found everything else too light. The Script never weighed her at all.",
           },
           {
             tone: "charm",
-            label: "Say you got a healer who snores; worth it",
+            label: "Say you got a snoring healer out of it",
             prompt: "“I got a healer who snores through the wall and makes terrible tea. I keep her anyway.”",
             reply: "*A laugh escapes her, shocked out of a century of composure.* “She does snore. I never told her.” *Her fingers rest on the closed journal.* “Thank you for answering with her, and not with yourself.”",
             thought: "He grumbled about Little Yue the way family grumbles about family. A demon would have told me what he gave up.",
           },
           {
             tone: "villain",
-            label: "Say the voice in the ring owes her a debt",
+            label: "Say the voice owes her valley a debt",
             prompt: "“The thing that dictated this owes your valley a debt, Lady Yun. I collect debts.”",
             reply: "“Then collect it for me.” *The frost on the cedar thickens.* “I have spent a hundred years being gentle. I find I should like to watch someone be otherwise, on my behalf.”",
             thought: "I asked a man to be ruthless for me. I did not know I could. I am not ashamed of it.",
@@ -400,7 +400,7 @@ export const UNWRITTEN_B: UnwrittenArc[] = [
         options: [
           {
             tone: "noble",
-            label: "Say: twelve swords that might stand beside you",
+            label: "Say they may stand beside you someday",
             prompt: "“Twelve swords that may stand beside me someday, instead of twelve grudges. That is the gain.”",
             reply: "“That is a long game.” *She weighs it as she would a stance.* “Long games are not weak. I will think about it. Do not look pleased.”",
             thought: "A master who keeps his rivals whole so they can become allies. The north never taught me that move.",
@@ -483,7 +483,7 @@ export const UNWRITTEN_B: UnwrittenArc[] = [
         title: "Unbowed Frost, First Form",
         sight: "Violet, a clean cord with no knot in it, the colour of your own",
         scene:
-          "*Dawn in the arena, frost on the flagstones. She has asked you to stand at the edge, and not move, and not speak, and not make that face.*\n\n*She performs the first form of Unbowed Frost. Not her grandmother’s art; not the Bai art at all. Every cut is one she learned losing to you, folded into something new, and the frost rises off the stones behind her glaive like breath.*\n\n*Through your Fate Sight her thread is a hard grey cord, and the red knot sits in it as it always has: her grandmother’s art, tied off into Qin Haoran’s gold, the place where the Script spent her to feed a hero.*\n\n*On the last cut the knot simply fails. It does not snap. It runs out of anything to hold, as if the art it was tied around had been left behind in the north and the cord had walked on without it. The red drains away. What remains turns violet from end to end: your colour, the colour of a thread no Script is writing.*\n\n*She grounds the glaive, breathing hard.* “Well?”\n\n*She does not mean the form. She has seen your eyes.*\n\n“You are looking at me the way you looked at that card. Tell me straight. What did you see?”",
+          "*Dawn in the arena, frost on the flagstones. She has asked you to stand at the edge, and not move, and not speak, and not make that face.*\n\n*She performs the first form of Unbowed Frost. Not her grandmother’s art; not the Bai art at all. Every cut is one she learned losing to you, folded into something new, and the frost rises off the stones behind her glaive like breath.*\n\n*Through your Fate Sight her thread is a hard grey cord, and the red knot sits in it as it always has: her grandmother’s art, tied off into Qin Haoran’s gold, the place where the Script spent her to feed a hero.*\n\n*On the last cut the knot simply fails. It does not snap. It runs out of anything to hold, as if the art it was tied around had been left behind in the north and the cord had walked on without it. The red drains away. What remains turns violet from end to end: your colour, and no Script’s.*\n\n*She grounds the glaive, breathing hard.* “Well?”\n\n*She does not mean the form. She has seen your eyes.*\n\n“You are looking at me the way you looked at that card. Tell me straight. What did you see?”",
         options: [
           {
             tone: "noble",
@@ -610,11 +610,11 @@ export const UNWRITTEN_B: UnwrittenArc[] = [
         title: "What Violet Sounds Like",
         sight: "Violet from end to end; the strand east still holds, tied by her own hand",
         scene:
-          "*The courier left at noon with four years of songs in a lacquered box. Ming Yue has spent the evening on the rooftop with the pipa in her lap, not playing it, which for her is a kind of shouting.*\n\n*Through your Fate Sight her thread lies across the tiles in the moonlight. Red, as it has been since her first day, tied in that peach-blossom bow to Chu Tianming, though the bow has hung slack and rusty since the Red Lantern Pavilion. And beneath it, faint, the strand that runs east toward the Jade Metropolis, which no Script ever tied.*\n\n*She plucks one string. Only one. Not a chord, not a song: a single note of her own, the first she has played since the courier went.*\n\n*The bow comes apart. It does not tear; it unknots, loop by loop, like a sash undone by someone in no hurry, and drops away. The red bleeds out of the thread after it. What is left is violet, end to end: your colour, the colour of a thread no hand above the clouds is holding. The strand to the east stays exactly where it was.*\n\n“You’re listening very hard, darling.” *She does not look up.* “I can hear it. Tell me what it looks like. I want to know what I sound like now.”",
+          "*The courier left at noon with four years of songs in a lacquered box. Ming Yue has spent the evening on the rooftop with the pipa in her lap, not playing it, which for her is a kind of shouting.*\n\n*Through your Fate Sight her thread lies across the tiles in the moonlight. Red, as it has been since her first day, tied in that peach-blossom bow to Chu Tianming, though the bow has hung slack and rusty since the Red Lantern Pavilion. And beneath it, faint, the strand that runs east toward the Jade Metropolis, which no Script ever tied.*\n\n*She plucks one string. Only one. Not a chord, not a song: a single note of her own, the first she has played since the courier went.*\n\n*The bow comes apart. It does not tear; it unknots, loop by loop, like a sash undone by someone in no hurry, and drops away. The red bleeds out of the thread after it. What is left is violet, end to end, the same as your own, and no hand holds the far end of it. The strand to the east stays exactly where it was.*\n\n“You’re listening very hard, darling.” *She does not look up.* “I can hear it. Tell me what it looks like. I want to know what I sound like now.”",
         options: [
           {
             tone: "noble",
-            label: "Tell her: violet, and the east strand holds",
+            label: "Tell her the east strand still holds",
             prompt: "“Violet, Ming Yue. No one is writing you now. And the strand to the east is still there. You tied that one yourself.”",
             reply: "*She shuts her eyes, and a tear runs, and she lets it.* “Both still there.” *She plays the note again, softer.* “Two melodies, darling. I can play them both now, and no one is conducting.”",
             thought: "Violet. And Qing, still there in the east. Nobody wrote either. I chose them. I chose them both.",

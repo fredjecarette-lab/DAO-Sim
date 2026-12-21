@@ -46,7 +46,7 @@ export const TROPHIES_B: Record<string, TrophyDef> = {
   cloud_sea_sky_heron: { name: "Heron’s Empty Letter-Tube", line: "Worn smooth by three thousand evenings of carrying nothing at all to an empty tower." },
   cloud_sea_silver_mask: { name: "Split Silver Mask", line: "One-eyed silver, cast from a face in the Script, and split down the middle the day its wearer knelt." },
   cloud_sea_cloud_serpent: { name: "Serpent’s Horn-Stump", line: "The sawn stump where a dragon’s horn once grew; on the Tribunal’s wall, its other half is weeping." },
-  cloud_sea_cloud_wall_celestial: { name: "Shard of Rampart Light", line: "A piece of a shield that obeyed one law, none shall rise uninvited, and has now forgotten it." },
+  cloud_sea_cloud_wall_celestial: { name: "Shard of Rampart Light", line: "A piece of a shield that obeyed one law, ‘None shall rise uninvited’, and has now forgotten it." },
   cloud_sea_hound_lord: { name: "Chain from the Empty Kennel", line: "A length of chain from Cang’s empty kennel, bitten bright at one link where something lonely chewed for centuries." },
   cloud_sea_taixu: { name: "Song-Pearl of Taixu", line: "Born in the breath the chains went slack, a fist-sized pearl that still hums the whale’s one song." },
 
@@ -76,7 +76,7 @@ export const TROPHIES_B: Record<string, TrophyDef> = {
 
   // The Unwritten Edge
   unwritten_edge_ink_blot: { name: "Bottled Slip of the Pen", line: "A slip of the Scribe’s pen that sulks in its jar, until you write it a name and it is only ink." },
-  unwritten_edge_margin_crawler: { name: "Crawler’s Margin Note", line: "A crumbling paper shell bearing the note it once was: “he will refuse again,” dated ten thousand years ago." },
+  unwritten_edge_margin_crawler: { name: "Crawler’s Margin Note", line: "A crumbling paper shell bearing the note it once was, ‘He will refuse again’, dated ten thousand years ago." },
   unwritten_edge_wanderer_echo: { name: "The Wanderer’s Crossed List", line: "Every heroine the Script promised him, each name struck through by her own hand, not the Scribe’s." },
   unwritten_edge_correction_warden: { name: "Warden’s Scarred Pauldron", line: "Red-lacquered armour still bearing a cut from your first life; the paper beneath remembers your sword." },
   unwritten_edge_half_written_beast: { name: "Half a Tiger’s Sentence", line: "The torn-off line that was this beast’s hindquarters: “and then it,” with nothing after." },

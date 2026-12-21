@@ -123,7 +123,7 @@ export const PetitionsPanel: React.FC<{ game: GameState; onGrant: (id: string) =
         Letters from the regions you have opened
       </p>
       {open.length === 0 ? (
-        <p className="text-[12.5px] text-ink-3">No letters for now · new hunting grounds bring more</p>
+        <p className="text-[12.5px] text-ink-3">No letters for now</p>
       ) : (
         <Stagger as="ul" className="space-y-2.5">
           {open.map((p) => (

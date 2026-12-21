@@ -132,7 +132,7 @@ export const SEASONS_SHENLIAN: SeasonWriting = {
         },
         {
           label: `No. Insult him better. Give me the brush`,
-          reply: `*Her eyes light like a furnace catching.* “Oh, you’re wicked.” *She hands you the brush and leans over your shoulder, red silk against your arm, as you add a line about his beard looking like a bird’s nest left out in the rain.* *She laughs so hard she has to rest her forehead on your back.* “He’ll know it isn’t my hand. He’ll know exactly whose it is.” *She takes the brush back and, beneath your line, writes another of her own: ‘My Sovereign also sends his regards.’* “There. Twenty years of insults, and this is the first one that will truly ruin his summer.”`,
+          reply: `*Her eyes light like a furnace catching.* “Oh, you’re wicked.” *She hands you the brush and leans over your shoulder, warm and bare against your arm, as you add a line about his beard looking like a bird’s nest left out in the rain.* *She laughs so hard she has to rest her forehead on your back.* “He’ll know it isn’t my hand. He’ll know exactly whose it is.” *She takes the brush back and, beneath your line, writes another of her own: ‘My Sovereign also sends his regards.’* “There. Twenty years of insults, and this is the first one that will truly ruin his summer.”`,
         },
         {
           label: `Tell him: you were right, and it still cost me`,

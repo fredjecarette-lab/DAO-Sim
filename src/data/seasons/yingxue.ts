@@ -92,7 +92,7 @@ export const SEASONS_YINGXUE: SeasonWriting = {
           reply: `*One white eyebrow goes up.* “Bold.” *She sniffs the air, slowly, as if testing your claim.* “You know what happens to rangers who trust a body over a fire? They freeze. Usually around the third hour.” *She drains her cup, sets it aside, and crawls across the bear pelts towards you with a low, amused sound in her throat.* “Prove it, then. If I wake up cold, you’re sleeping in the snow.” *She pulls the fur up over both your heads.* “Rule seven,” *she murmurs against your neck.* “Warmest body doesn’t get to sleep first.”`,
         },
         {
-          label: "Ask her to teach him how she banks it",
+          label: "Ask her to teach you how she banks it",
           reply: `*Something in her face changes, sharpens, warms.* “Teach you.” *She sets the cup down and moves to the brazier, and you kneel beside her.* “Ash here. Not there. Bank it from the windward side.” *She takes your hand and shows you, the knuckles, the angle, the exact weight of a log that will last till the ox hour.* “Lu taught me like this. Hands on hands.” *She watches you lay the last stick.* “There. Now it’s not my fire, or yours. It’s ours.” *She sits back.* “Now I can sleep. Ours doesn’t go out.”`,
         },
       ],
@@ -109,11 +109,11 @@ export const SEASONS_YINGXUE: SeasonWriting = {
       ask: "“That mother wolf. Leaves the den, comes back, trusts it’s there. Is that what this is? You and me. A den?”",
       answers: [
         {
-          label: "Yes: a den, and he will be there",
+          label: "Yes: a den, and I’ll be there",
           reply: `*She is quiet a long time, listening to the rain.* *Then she sniffs, once, and nods, the way she nods at a track she has decided to follow all the way.* “Den.” *She tries the word again.* “Den. With a Big Cat in it.” *She rolls onto her side in the hay to face you.* “I’ll still go out. Every night if I want. Hunting.” *You tell her that is what dens are for: somewhere to come back to.* *Her mouth twitches.* “Then I’ll come back with something dead every time. That’s the rule. You stay. I hunt.” *A pause.* “Mostly I hunt. Sometimes I stay too.”`,
         },
         {
-          label: "No: they are the pack that hunts the trappers",
+          label: "No: we’re the pack that hunts the trappers",
           reply: `*Her eyes flare amber in the dark, and she grins, slow and sharp.* “Better.” *She sits up in the hay, vest falling open, lace pale on her skin.* “Not a den. Dens get dug out. A pack doesn’t sit still to be found.” *She leans close, her breath warm on your jaw.* “Trapper comes up this mountain, sniffing for us, we let him get right to the den mouth.” *Her teeth graze your ear.* “And then there’s nothing there but us, behind him.” *She laughs low in her throat and pulls you down into the hay.* “Pack, Big Cat. I like pack.”`,
         },
         {
@@ -134,11 +134,11 @@ export const SEASONS_YINGXUE: SeasonWriting = {
       ask: "“If I go first. Which star do I get?”",
       answers: [
         {
-          label: "None. She is not going first",
-          reply: `*She snorts.* “Not your call.” *But she doesn’t argue it. You tell her plainly that you will not be picking a star, not this summer and not any summer, because she is not going anywhere he cannot follow, and you have walked out of worse places than tombs.* *She is silent. Then she rolls onto her side on the warm stone and presses her forehead against your shoulder, hard, the way a wolf presses into a packmate.* “Arrogant,” *she mutters into your arm.* “Big Cat thinks he can argue with the snow.” *A pause.* “Keep thinking it.”`,
+          label: "None. You’re not going first",
+          reply: `*She snorts.* “Not your call.” *But she doesn’t argue it. You tell her plainly that you will not be picking a star, not this summer and not any summer, because she is not going anywhere you cannot follow, and you have walked out of worse places than tombs.* *She is silent. Then she rolls onto her side on the warm stone and presses her forehead against your shoulder, hard, the way a wolf presses into a packmate.* “Arrogant,” *she mutters into your arm.* “Big Cat thinks he can argue with the snow.” *A pause.* “Keep thinking it.”`,
         },
         {
-          label: "The brightest hunter’s star, and he would avenge her",
+          label: "The brightest hunter’s star, and I’d avenge you",
           reply: `*Her eyes glint.* “The brightest.” *You point it out: the hard white star low over the east ridge that every ranger knows as the Wolf’s Tooth. Hers. And you tell her that if anything ever puts her up there, ice or beast or Heaven itself, you will track it to its den and bring her its heart.* *Her grin is small and fierce and delighted.* “That’s my line.” *She props herself on one elbow, the halter strings sliding, and kisses you hard on the mouth.* “Good. Then I’ll go up easy. Knowing.” *She lies back.* “But I’m not going up. Just so you know. I like it down here.”`,
         },
         {
@@ -159,15 +159,15 @@ export const SEASONS_YINGXUE: SeasonWriting = {
       ask: "“So. Tell me I can stop. Or tell me to keep it. I’ll listen. This once.”",
       answers: [
         {
-          label: "Keep it, and add his share to it",
+          label: "Keep it, and add my share to it",
           reply: `*She stares at you.* *You kneel beside her and unknot the purse at your own belt, and lay a few spirit stones and a ring of yours in the hide beside her knives.* *She looks at the stones. At the ring. At you.* “…That’s not how a cache works.” *Her voice has gone rough.* “You don’t put anything in a cache you can’t eat or kill with.” *But she doesn’t take them out. She lays the floorboard back, slowly, and presses it down with both hands.* “Two people’s cache now,” *she says.* “If I go out that door with it, I have to take you. Rules.”`,
         },
         {
-          label: "Open it tonight and feast with him",
+          label: "Open it tonight and feast with me",
           reply: `*Her head comes up sharply.* “Eat it?” *You tell her that if her hands remember the belt, they should remember this too: one autumn night with the moon in the door, when she opened the cache with nothing chasing her and shared it because she wanted to.* *She stares into the hole a long moment.* *Then she laughs, low and wild, and hauls out the crock of fat and the dried meat.* “Heaven’s teeth. Fine.” *She tosses a strip to you and bites into another.* “Tomorrow I fill it again. Tonight I’m rich.” *She grins with her mouth full.* “Best meal in seven years.”`,
         },
         {
-          label: "Keep it: he will never ask her to be unready",
+          label: "Keep it: I’ll never ask you to be unready",
           reply: `*She goes still.* *You tell her that a ranger who stops being ready is a dead ranger, and that you did not fall for a woman who eats her belt; you fell for one who walked out of a tomb on her own feet. Keep the cache. Fill it every autumn. Show it to no one but you.* *Something in her shoulders drops, a weight set down.* “You’re not going to fix me.” *It is not a complaint.* *She lays the board back, presses it down, and sits on it, as if to keep it company.* “Good. I don’t want fixing. I want… that. What you said.” *A sniff.* “Wind’s turned.”`,
         },
       ],

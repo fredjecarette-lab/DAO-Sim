@@ -86,15 +86,15 @@ export const SEASONS_XINGLAN: SeasonWriting = {
       ask: `“How many winters do you want with me, {name}? Give me a number. A real one. I’ll write it down.”`,
       answers: [
         {
-          label: "Every one you have. I’ll count them.",
+          label: "Every one you have. I’ll count them",
           reply: `*She stares at you through the snow.* “That isn’t a number.” *You tell her it is: it is exactly the right number, and you will keep the tally.* *She is quiet a long moment.* “You’ll count them,” *she says.* “So I don’t have to.” *Her mouth trembles, and she presses it flat, and it trembles anyway.* “Five hundred years I counted everything. Heroes, drafts, the marks on a panel at nine.” *She pulls the ermine round you both, so that you are inside it with her, cold and bare and warm.* “Very well. You count. I’ll just have them.” *A sniff.* “Start with this one. It has a cold in it. Mark it down.”`,
         },
         {
-          label: "Ten thousand. Then we renegotiate.",
+          label: "Ten thousand. Then we renegotiate",
           reply: `*She laughs so suddenly she sneezes, and then laughs harder.* “Ten thousand!” *She wipes her nose on a corner of priceless ermine, outraged at herself.* “You can’t; I’m mortal now, I checked, I have a cold to prove it.” *You point out that you are the Sovereign of Cloudpeak and have overturned worse numbers.* *She looks at you with narrowed, streaming, delighted eyes.* “Ten thousand winters of me sneezing on you.” *She considers.* “Fine. Ten thousand, with a clause allowing for revision. I’ll draft it.” *She pulls you down into the fur and the snow.* “You’ll sign it in the morning. I want it in writing before I’m sensible again.”`,
         },
         {
-          label: "Don’t count winters. Count springs.",
+          label: "Don’t count winters. Count springs",
           reply: `*She goes still, a flake melting on her cheek.* “Springs.” *She turns it over as if it were a stone with something living under it.* “Every winter ends in one.” *You tell her: the winters are only the gaps. The springs are what you count toward.* *She looks out over the dome at the snow falling silver into the dark.* “I’ve read ten thousand years of Heaven’s calendars,” *she says slowly,* “and every one of them counted the winters. Deaths, famines, the cold years.” *A small, crooked smile.* “Not one counted the springs.” *She takes your hand under the ermine.* “Then here’s my number: the next one. And then the next. I’ll tell you when I run out.”`,
         },
       ],
@@ -111,15 +111,15 @@ export const SEASONS_XINGLAN: SeasonWriting = {
       ask: `“When nobody’s listening, {name}, and I’m nobody’s Saintess: what will you call me?”`,
       answers: [
         {
-          label: "Lan. Just Lan.",
+          label: "Lan. Just Lan",
           reply: `*For a moment she doesn’t move at all; then she turns round on the wet balcony, very slowly, as if someone had called her from across a lane.* “Say it again.” *You say it again.* *She closes her eyes.* “I answered,” *she says, astonished.* “I wasn’t sure I would. I turned round before I’d decided to.” *Rain runs down her face, and some of it isn’t rain.* “Five hundred years, and it was still there under all the others, like the first draft under a scraped page.” *She comes in out of the rain and stands dripping in front of you.* “Only you. Only in here, and at breakfast. If the Court hears it, I’ll have to have you executed.” *She kisses you.* “Again.”`,
         },
         {
-          label: "My little toad.",
+          label: "My little toad",
           reply: `*She whirls round, gauze flying, and points a dripping finger at you.* “No.” *You say it again, very gently.* *Her mouth opens, and closes, and then she begins, helplessly, to laugh, standing in the rain with her hand over her face.* “That is the least dignified name in the history of the Starfall Court.” *She peers at you between her fingers.* “It’s also the only one anyone ever gave me because they loved me, and not because of what I was for.” *She lowers the hand, flushed to the ears.* “Fine. Only in this room. And if you ever say it in front of Mo Qing I’ll put a frog in your bed, and I know exactly where to find one.” *She is still smiling.*`,
         },
         {
-          label: "Whatever name you sign in your margins.",
+          label: "Whatever name you sign in your margins",
           reply: `*She stops, rain dripping off her fingers, and looks at you with sudden scholarly suspicion.* “You’ve been reading my margins.” *You have; she leaves her books open everywhere.* *Colour floods her face.* “Then you know.” *She comes in from the balcony, takes a book from the shelf by the bed, and opens it at the back, where, very small, in her crisp hand, beside a note on a misdated eclipse, is written a single character: 蘭.* “I’ve been signing it there since I was nineteen,” *she says.* “Where Heaven wouldn’t look. Nobody ever read the margins but me.” *She closes the book softly.* “Then it’s already yours. You found it. It counts.”`,
         },
       ],
@@ -136,15 +136,15 @@ export const SEASONS_XINGLAN: SeasonWriting = {
       ask: `“Tell me honestly, before I lose my nerve: is it foolish, to want to be born a second time, at five hundred?”`,
       answers: [
         {
-          label: "Not foolish. I’ll be here when you come up.",
+          label: "Not foolish. I’ll be here when you come up",
           reply: `*She looks at you a long moment, the orchids turning slowly round her.* “Here.” *She nods, crisply, as if confirming an entry.* “The first face. Babies see one face first, you know; it’s in all the treatises.” *She takes a breath, a real one, the kind you take before a stair you have never climbed, and goes under.* *The water closes. The orchids rock. The silence lasts longer than you like.* *Then she comes up a pace away, gasping, hair streaming, and finds you, and laughs and laughs, with water running out of her mouth.* “Unburned,” *she says,* “and very wet, and nobody wrote that.” *She throws her arms round your neck.* “Your face, first. I knew it would be, and I was still surprised.”`,
         },
         {
-          label: "Foolish. Let’s go under together.",
+          label: "Foolish. Let’s go under together",
           reply: `*Her eyes widen, then narrow, delighted.* “Together.” *She looks at you as if you had defaced a manuscript in a way she approves of.* “That’s cheating. Nobody’s born in pairs.” *You point out that twins are.* *She makes a small, outraged sound that is almost a laugh.* “Twins. Heaven would have a fit.” *She takes both your hands under the water.* “On three, then. And if Heaven asks, we came up arguing.” *She counts to two and pulls you under early.* *You come up together, spluttering, tangled, orchids in both your hair, and she is laughing so hard she has to hold on to you.* “You were late,” *she says.* “I foresaw it.”`,
         },
         {
-          label: "You already were, the night you refused.",
+          label: "You already were, the night you refused",
           reply: `*She goes very still, the water lapping at her ribs.* “Refused.” *She says it as she once read it in a margin.* *You tell her she has been born twice already: once in fire, on Heaven’s page, and once the night she wrote her own word beside it.* *She looks down at the pond a long time.* “Then this isn’t being born,” *she says slowly.* “It’s only a swim.” *Her shoulders come down; the shaking stops.* “I came all the way down here to do something enormous, and you’ve made it small.” *She sounds almost cross.* *Then she lies back in the water, arms out among the orchids, floating, and looks up at the meteors.* “It’s much better small,” *she says.* “Come and float.”`,
         },
       ],
@@ -165,11 +165,11 @@ export const SEASONS_XINGLAN: SeasonWriting = {
           reply: `*She stares at you.* *Then she laughs, low and helpless, and leans her head back against the window frame with her eyes shut.* “That’s the last line?” *You tell her it is the last line, and also every line before it.* “It doesn’t scan,” *she says.* “It doesn’t end anything. It just goes on happening.” *She opens her eyes, and they are wet and very bright.* “I’ve read ten thousand endings, and not one of them had the heroine surprised on the last page. They were all too busy being satisfied.” *She crosses the room and puts the book into your hands, closed.* “Keep it. Don’t tell me what happens. I’ll find out.”`,
         },
         {
-          label: "There isn’t one. I burned the last page.",
+          label: "There isn’t one. I burned the last page",
           reply: `*Her eyebrows go up, slowly, and her whole face lights with a wicked scholarly joy.* “Burned it.” *She looks at you as if you had defaced the only copy of a classic and improved it.* “The villain refused, and then he set fire to the ending.” *She comes away from the window, robe falling open, and stands over you.* “That’s outrageous. That’s the most irresponsible thing anyone has ever done to a manuscript.” *She tosses the book onto the cushions behind her, unread.* “Fine. No last page. We’ll keep writing until the paper runs out, and then we’ll make more paper.” *She pulls you up by the collar.* “I was raised in a library. I know how.”`,
         },
         {
-          label: "It ends in an ordinary autumn, like this one.",
+          label: "It ends in an ordinary autumn, like this one",
           reply: `*She goes very still in the window.* “Ordinary.” *She looks out at the shower, at the leaves on the floor, at the ink on her own fingers.* “Not a throne. Not a wedding in the stars. An autumn.” *You tell her: leaves on a stair nobody sweeps, a book she hasn’t finished, and her, old, complaining about her knees.* *She laughs, short and startled.* “My knees.” *She thinks about it with the gravity she gives a chart.* “Heaven would never write that. It wouldn’t think it worth the ink.” *She comes and sits beside you among the cushions, leaves and charts and all.* “It’s the best ending I’ve ever been offered,” *she says.* “I’ll spend the whole book getting there.”`,
         },
       ],

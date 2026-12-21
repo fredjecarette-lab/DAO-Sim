@@ -114,7 +114,7 @@ export const SHADOW_A: ShadowKind[] = [
       "The attack has the carts surrounded when the sky over the narrows darkens. You do not draw. You simply let your strength out, the whole weight of it, and {foe} is pressed flat to the ground. You walk past to the caravan master. “Your medicine is late,” you say. “Go on. I will follow you to the border.”",
     ],
     fled:
-      "The attack falters when your qi rises over the ridge behind the torn banner, and {foe} melts away into the hills before you even crest it. You find the drovers already rolling, singing rude songs about whoever ran.",
+      "The attack falters as your qi rises over the far ridge, and {foe} melts away into the hills before you even crest it. You find the drovers already rolling, singing rude songs about whoever ran.",
     lost:
       "The narrows are a trap within a trap, and {foe} is stronger than any road thief has a right to be. You buy the caravan the time it needs to run, and you pay for it in blood. The drovers look back from the far ridge and see you still standing in the narrows.",
     left:

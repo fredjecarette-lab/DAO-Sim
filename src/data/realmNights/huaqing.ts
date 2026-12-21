@@ -16,15 +16,15 @@ const robe: RealmNightDef = {
   ask: `“For three thousand years I have told myself that an Empress could not go down that stair. You have climbed it, villain. Tell me plainly: was I right?”`,
   answers: [
     {
-      label: "You were right. And it cost you dearly.",
+      label: "“You were right. And it cost you dearly.”",
       reply: `*She considers that as she would a treaty with a clause she had not expected.* “Both.” *A slow nod.* “Every minister I ever asked gave me one or the other. ‘Your Majesty was right.’ ‘Your Majesty is grieving.’ Never both in one breath.” *She reaches up and draws the jade pin from her hair, and the last of it falls loose about her shoulders.* “I was right at thirty-one. I should be wrong at three thousand.” *She sets the pin in your palm and closes your fingers over it.* “The next time you go down to the Nine Provinces, I shall go with you, and you will hold this while I stand on that hillside and am wrong in public. It is long overdue.”`,
     },
     {
-      label: "No. You should have gone to her.",
+      label: "“No. You should have gone to her.”",
       reply: `*She does not flinch. She takes it as she would a verdict read aloud in her own hall.* “Yes.” *The single word sits between you for a long moment.* “Thank you for not being kind. Kindness I would have had to forgive.” *She looks down at her bare knees, at the phoenixes stitched on the silk.* “I was thirty-one and very frightened, and I called it policy. She would have known the difference at a glance. She sorted leaves without looking.” *Then she lifts her chin, every inch the Empress again, except for her eyes.* “The hillside is a day’s ride below the clouds. I have never once known the road.” *Quietly:* “You will show me. Before the mulberries fruit.”`,
     },
     {
-      label: "Tell me about her instead.",
+      label: "“Tell me about her instead.”",
       reply: `*Something in her face loosens, as if a clasp had been undone.* “Instead.” *She draws one bare foot up onto the coverlet and wraps an arm about her knee, three thousand years old and briefly twelve.* “She sang to the worms. Badly. She said they ate faster for it. She could tell a leaf’s age by its smell, and she never once in her life bowed lower than she meant.” *The faint smile again.* “The morning they came to take me up the stair, she straightened my collar and said, ‘Whatever they put on your head, child, keep your neck straight.’” *She laughs, very softly.* “I have kept it straight for three thousand years. I think now she meant something gentler.”`,
     },
   ],
@@ -44,19 +44,19 @@ const silk: RealmNightDef = {
   ask: `“You have a great many women to be kind to, villain, and I know exactly how kindness is done. From inside it, how shall I tell whether I am your consort or your policy?”`,
   answers: [
     {
-      label: "You can’t. Watch me for a few centuries.",
+      label: "“You can’t. Watch me for a few centuries.”",
       reply: `*She looks at you for a long moment, and then the corner of her mouth goes up.* “A treaty with an inspection clause.” *She turns on the daybed to face you, pearls swinging.* “That is the first honest answer to that question in the history of the Upper Heavens.” *She leans close.* “Yuan would have said, ‘Majesty, you are everything to me.’ Beautifully. At once. That is how I would have known.” *Her fingers find your collar.* “Very well. I shall inspect. Closely, frequently, and without notice.” *A wry breath.* “You will find me a very thorough inspector. I have three thousand years of practice and no intention of being kind about it.”`,
     },
     {
-      label: "I’m never kind to you. I argue.",
+      label: "“I’m never kind to you. I argue.”",
       reply: `*She opens her mouth to object, and stops.* “You are not.” *She counts it off on her fingers like articles of law.* “You rose at nineteen. You contradicted me in council in front of Lü. You made me laugh aloud in public, which no man has managed in three thousand years.” *Her eyes narrow, delighted.* “You keep me up. You ask questions I have to answer. You are inconvenient.” *She takes your hand and lays it flat on the bare small of her back, under the pearls.* “Yuan never once made me lose an argument.” *Very low:* “Kindness is what one gives the people one does not need. Go on being impossible. I shall know.”`,
     },
     {
-      label: "Did Yuan ever ask you this?",
+      label: "“Did Yuan ever ask you this?”",
       reply: `*She goes quite still.* “No.” *She turns the word over.* “Never. Not once in four hundred years.” *You say nothing; you let her get there.* *She gets there.* “He knew.” *Her hand finds the edge of the daybed and holds it.* “He knew, and he stayed, and he chose to call it kindness on his last morning.” *Her voice does not break; it thins.* “Then it was not thanks. It was forgiveness.” *She sits a long time with the moonlight on her bare shoulders.* “Six hundred years I have carried that sentence the wrong way up.” *She looks at you, eyes wet and perfectly composed.* “You are very dangerous. Come here.”`,
     },
   ],
-  close: `*The moon crosses the open window and sets behind the far peaks, and the sea of clouds turns from silver to grey to the faintest gold.* *The pearls come undone strand by strand and lie in a little heap on the sill beside the incense.* *Somewhere before dawn she says, against your shoulder, “Sealed,” as if closing a ledger, and then nothing else at all.* *She sleeps late. The Upper Heavens wait for her, and say nothing.*`,
+  close: `*The moon crosses the open window and sets behind the far peaks, and the sea of clouds turns from silver to grey to the faintest gold.* *The pearls come undone strand by strand and lie in a little heap on the sill beside the incense.* *Somewhere before dawn she says one word against your shoulder, as if closing a ledger:* “Sealed.” *Then nothing else at all.* *She sleeps late. The Upper Heavens wait for her, and say nothing.*`,
 };
 
 const couture: RealmNightDef = {
@@ -64,7 +64,7 @@ const couture: RealmNightDef = {
   set: "couture",
   title: "The Face She Kept",
   pages: [
-    `*The window stands open on the sea of clouds again, under a white crescent moon, and the daybed beneath it has been dressed in deep green velvet for the bride.* *Hua Qing sits on it with her hair loose to her waist, the golden phoenix pin at her temple, and the Treasury’s jewels on everything else.* *A bodice of teal silk crusted with gold lace and set with emeralds, jade drops trembling on a fringe of pearls beneath; a jewelled girdle low on her bare hips, with panels of sheer green-gold gauze split high on each thigh and tassels of gold swinging between them.* “Nine emeralds,” *she says.* “One for each province. Custom.” *She leans back on one hand, bare legs crossed at the knee.* “The Treasury insisted. An empress in the month of her wedding must wear the whole realm on her person. I find it heavy, and very drafty.”`,
+    `*The window stands open on the sea of clouds again, under a white crescent moon, and the daybed beneath it has been dressed in deep green velvet for the bride.* *Hua Qing sits on it with her hair loose to her waist, the golden phoenix pin at her temple, and the Treasury’s jewels on everything else.* *A bodice of teal silk crusted with gold lace and set with emeralds, jade drops trembling on a fringe of pearls beneath; a jewelled girdle low on her bare hips, with panels of sheer green-gold gauze split high on each thigh and tassels of gold swinging between them.* “Nine emeralds,” *she says.* “One for each province. Custom.” *She leans back on one hand, bare legs crossed at the knee.* “The Treasury insisted. An empress in the month of her wedding must wear the whole realm on her person. I find it heavy, and very draughty.”`,
     `*She reaches over and turns up the lamp, deliberately, until the light is very bright on her face.* “Look at me in this. Properly.” *You do.* *There are fine lines at the corners of her eyes and the faintest at her mouth.* “In the Upper Heavens everyone drinks the Elixir of the Unturned Year,” *she says.* “Cang wore twenty-five for three thousand years, over a soul that had no right to it. I stopped taking it at twenty-one, the day I signed the charter beside him.” *Dry:* “I decided that one face in the Tribunal would tell the truth about something. It aged until my breakthroughs froze it here.” *She does not look away from you.* “Forty, and a thousand griefs, and every one of them is written somewhere on it.”`,
     `*Later, the emeralds lie in a heap on the velvet like spilled taxes, and the moon has moved across the window.* *She has risen in the dark and dressed again, and stands at the window with one hand holding back the gauze curtain, the other lifting her hair up into its phoenix pin by habit.* *Ivory lace now, high at the throat in a little collar worked with jade-green leaves; strands of pearls falling from it down her bare back; ivory briefs laced with gold and hung with pearl chains; pale stockings patterned in gold to the thigh.* “Undyed,” *she says, looking back at you over her shoulder.* “The colour silk is when it comes off the cocoon, before anyone has decided what it ought to be.” *A small, wry smile.* “I had it made for tonight. I thought it suited the subject.”`,
     `*She looks out at the clouds again.* “The elixir is still in my Treasury. A flask of it, sealed, three thousand years old. One swallow and I would be twenty.” *Her fingers tighten on the curtain.* “Shen Yi is twenty-five. Half the women you keep look younger than my sword-fairy. You will look like this for ten thousand years, and I shall look like this beside you, at every rite, in every portrait in the Long Gallery.” *The pearls shift as she breathes.* “I have never once been vain. I have never needed to be. I was the Empress.” *She turns fully round, hair half pinned, lace and pearls and lamplight.* “I am not asking as the Empress. I am asking as a woman of forty in a very bright room.”`,
@@ -72,15 +72,15 @@ const couture: RealmNightDef = {
   ask: `“One swallow, husband, and I am twenty again, as young as the youngest woman you keep. Tell me truly: would you have me drink it?”`,
   answers: [
     {
-      label: "No. I married this face.",
+      label: "“No. I married this face.”",
       reply: `*She studies you as if looking for the clause that undoes it, and finds none.* “This face.” *She touches the lines at her own eyes, lightly, as if for the first time they might be a credential.* “It has been called severe in eleven languages. One emperor called it ‘a closed treaty’.” *She crosses the room to you, stockinged feet silent on the floor.* “Very well. I shall have the flask brought up from the Treasury in the morning and pour it on the mulberries in the cloud-garden.” *Dry, and pleased:* “The trees may as well be young for ever. They do not have to sit beside you at court.” *She takes your face in her hands.* “Look at it again. Slowly.”`,
     },
     {
-      label: "Drink it if you want it. Not for me.",
+      label: "“Drink it if you want it. Not for me.”",
       reply: `*She stops with her hand on the curtain.* “If I want it.” *She says it as though no one had ever proposed the idea.* “Three thousand years, and not one person has told me my face is my own business. The court thought it was theirs. Cang thought it was a rebuke.” *She looks at her reflection in the dark glass a long time.* “I have already been twenty,” *she says at last.* “I was frightened the entire time. I could not speak above a whisper in my own hall.” *She lets the curtain fall closed.* “No. I find I want nothing it offers.” *She turns back to you, and her smile is the slow devastating one.* “Except perhaps the look on your face just now.”`,
     },
     {
-      label: "Then let my face age beside yours.",
+      label: "“Then let my face age beside yours.”",
       reply: `*She stares at you, and for once the Empress of the Upper Heavens has nothing ready to say.* “You would let it.” *You tell her the lines can come as slowly as she likes, but that they will come.* *She crosses the room and lays two fingers at your temple, testing the skin like silk.* “Here first, I think. Where you frown at my ministers.” *Her voice is not quite steady.* “You will look dreadful. I insist upon it. I want the court to see the two of us growing distinguished together and be appalled.” *Then she presses her forehead to yours.* “No one has ever offered to grow old with me. They have only offered me a way not to.”`,
     },
   ],

@@ -23,7 +23,7 @@ export const SEASONS_ZHAOLINYU: SeasonWriting = {
     pages: [
       `*On lantern night the merchant quarter does something it does on no other night of the year: it shuts.* *Every counting house along the canal puts up its shutters at dusk, and the street is dark but for lanterns. Zhao Linyu meets you at the foot of the Moneychangers’ Bridge without a clerk or a spearman in sight, a plain paper lantern under one arm and an ink-stone in her sleeve.* “On time. Noted.” *Click.* “Everyone else goes to the Imperial Avenue for the princess’s dragons. Silk merchants, tourists, poets.” *She takes your arm, brisk.* “Here it’s only moneylenders, and moneylenders don’t wish for things, Sovereign. We write them off.”`,
       `*Along the canal steps, sober men in good dark silk kneel at the water with brushes. Each writes a single line on a lantern, sets it on the water, and walks away without looking back.* “One debt a year,” *she says.* “One you know will never be paid. You write the name and the sum, you let it go, and you never ask for it again. The canal keeps it.” *She uncaps her ink.* “It’s appalling business. Father did it every year. He said a man who can’t let one debt go ends up owned by all the others.” *Her brush hovers.* “I stopped the year he died. I had nothing to forgive with.” *A sidelong look.* “This year I find I have a surplus.”`,
-      `*She writes with her sleeve held up to shield the paper, quick, as if the line might change its mind. You see only the end of it, in her neatest hand: one cracked cup.* *She looks at it a long moment, then sets the lantern on the black water and gives it a small push with two fingers.* “Father,” *she says, very short.* “Ten years. And the price of the cup.” *The lantern turns once in the current and goes under the bridge.* *She breathes out and turns to you, brisk again, already lighting a second lantern from the first lamp on the rail.* “A debt written off leaves room on the page. Merchants fill the room with a wish. Your turn.”`,
+      `*She writes with her sleeve held up to shield the paper, quick, as if the line might change its mind. You see only the end of it, in her neatest hand: one cracked cup.* *She looks at it a long moment, then sets the lantern on the black water and gives it a small push with two fingers.* “Father,” *she says, very short.* “Ten years. And the price of the cup.” *The lantern turns once in the current and goes under the bridge.* *She breathes out and turns to you, brisk again, already lighting a second lantern from the first lamp on the rail.* “A debt written off leaves room on the page. Merchants fill the room with a wish. Yours next.”`,
     ],
     ask: `“The debt’s gone, so there’s space on the page. What do you write in it, Sovereign? Choose carefully. I’ll be auditing.”`,
     wishes: [
@@ -77,15 +77,15 @@ export const SEASONS_ZHAOLINYU: SeasonWriting = {
       ask: `“Everyone counts something when the night won’t end. I count coppers. What do you count?”`,
       answers: [
         {
-          label: "Her breaths, since she first came to bed",
+          label: "Your breaths, since you first came to bed",
           reply: `*She stares at you, then sinks a little lower in the water.* “That’s a terrible answer. It’s unprofitable, and it can’t be accurate. I breathe irregularly. I’ve been told.” *She addresses this to the bath sheet.* “How many?” *You tell her. She frowns, works a sum on her fingers under the water, and her ears go scarlet.* “That’s from the first night. You’ve kept a running total.” *Click: her nail against the copper.* “Noted. I’m adopting the method. Coppers are cold, and you…” *She stops, and her sentences go short.* “Come here. I want to be counted.”`,
         },
         {
-          label: "What Heaven owes him, with interest",
+          label: "What Heaven owes me, with interest",
           reply: `“Heaven.” *Her eyes light like a lamp turned up.* “You keep a ledger on Heaven.” *You tell her a little of it: the threads it cut, the names it struck out, the lucky boys it fed on other people’s fortunes.* *She listens the way she listens at an auction, perfectly still, pricing everything.* “The interest on that must be…” *She gives up.* “There isn’t a numeral for it.” *She rises out of the water, bath sheet and all, and leans over you, dripping on your chest.* “Let me keep that book. I’m very good at collecting. And Sovereign? I never forgive a bad debtor.”`,
         },
         {
-          label: "Names. Everyone he has ever lost",
+          label: "Names. Everyone I have ever lost",
           reply: `*She goes still in the water.* “How many?” *You do not answer with a number, and she does not ask again.* *She studies your face as she has studied ten thousand faces across a counter, and for once she cannot seem to price what she sees.* “Some of those are older than you are,” *she says quietly.* “Older than the Metropolis.” *She doesn’t ask how. She takes your hand under the water instead.* “Then we keep two ledgers. You count the ones you lost. I’ll count the ones you have.” *Her thumb moves on your knuckles.* “Mine’s shorter. It grows.”`,
         },
       ],
@@ -131,11 +131,11 @@ export const SEASONS_ZHAOLINYU: SeasonWriting = {
           reply: `“Everything is in a book.” *Automatic, crisp.* *You take the peach from the edge of the pool and put it back in her hand. You tell her there is no book: you don’t keep one on her, and you never will, because the day you could price her you’d have stopped looking.* *She turns the peach slowly.* “Unrecorded.” *She tries the word as though it might bite.* “Unaudited. Off the books entirely.” *A long breath.* “That’s either very romantic or extremely irregular.” *She leans back into the water and pulls you down with her.* “Both. I’ll allow both.”`,
         },
         {
-          label: "The controlling share, and she knows it",
+          label: "The controlling share, and you know it",
           reply: `*Her eyes narrow, then gleam.* “The controlling share.” *Click, though there is no abacus, only her tongue against her teeth.* “That’s a very specific term, Sovereign. Do you know what it entitles me to?” *She ticks it off on wet fingers.* “A voice in every decision. Access to the books. First refusal on your evenings.” *She swims the one stroke between you and settles in your lap.* “And the right to inspect the asset, thoroughly, whenever I please.” *Her mouth brushes your ear.* “Starting now. I’m very thorough. I’ve been told.”`,
         },
         {
-          label: "There are others in his house. Only one of her",
+          label: "There are others in my house. Only one of you",
           reply: `*She takes it without flinching; she asked for the figure.* *You go on. Nobody else in that house could take her place, because nobody else is Zhao Linyu: no one else reads you your own ledger, or fines you for calling her priceless, or keeps a chart and then shows it to you.* *She is quiet a long while.* “That isn’t exclusivity.” *You agree. It is something better.* “Irreplaceable.” *She weighs the word properly, as she weighs everything.* “Irreplaceable assets don’t need an exclusivity clause.” *She tears the soggy chart in half and lets it float.* “Father would have liked that. He loved a sound argument.”`,
         },
       ],
@@ -156,7 +156,7 @@ export const SEASONS_ZHAOLINYU: SeasonWriting = {
           reply: `*You do not give her a figure. You give her an inventory.* *The first time she laughed without checking who was listening. The night she fell asleep on your shoulder over the harbour tariffs. The way she says “noted” when she means “thank you”. The bead she clicks before every answer, except when she answers you.* *She listens with her eyes shut, as though taking dictation.* “Those aren’t assets,” *she whispers.* “They can’t be sold.” *You agree.* *She opens her eyes, wet.* “Then that’s what it was worth. Everything I can’t sell.” *She writes nothing down.*`,
         },
         {
-          label: "Not enough yet. He means to double it",
+          label: "Not enough yet. I mean to double it",
           reply: `*She blinks.* “Not enough.” *You tell her a year with her is a poor investment unless it compounds: next autumn you intend her column to be twice the length, and she is welcome to try to keep up.* *Her mouth twitches.* “You’re raising the rate.” *Click.* “On me. In my own counting room.” *She sets the black book aside, very deliberately, and reaches for the gold laces of her bodice.* “Then I’d better start paying down the balance tonight. With interest.” *She tugs one lace free.* “Itemised. Aloud.”`,
         },
         {

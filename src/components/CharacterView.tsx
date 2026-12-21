@@ -291,7 +291,7 @@ const ArtsTab: React.FC<CharacterViewProps> = ({ game, onSelectTechnique, onJump
           </div>
         </div>
         <Button variant="quiet" size="sm" className="-mb-1 -mr-1 ml-auto flex" onClick={() => onJump("cultivate", "meridians")}>
-          Open the meridian chart ›
+          Meridians ›
         </Button>
       </Panel>
 
@@ -456,7 +456,7 @@ const ArtsTab: React.FC<CharacterViewProps> = ({ game, onSelectTechnique, onJump
                         <div className="mt-2.5">
                           {unlocked ? (
                             <Button variant="jade" size="sm" onClick={() => onSelectTechnique(tech.id)}>
-                              Cultivate this art
+                              Cultivate
                             </Button>
                           ) : !cityLearned && cityName ? (
                             <Button variant="quiet" size="sm" onClick={() => onJump("expeditions", "world")}>

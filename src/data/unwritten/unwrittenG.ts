@@ -16,11 +16,11 @@ export const UNWRITTEN_G: UnwrittenArc[] = [
         title: "The Liar With No Lie",
         sight: "Red still, but fraying where her tail keeps curling toward you",
         scene:
-          "*For nine nights Mei Ying has followed you in borrowed faces: a kitchen girl, a moth, the third lantern on the left.* She came for the lie. Every villain has one, and she has made a nine-hundred-year profession of finding them.\n\n" +
+          "*For nine nights Mei Ying has followed you in borrowed faces: a kitchen girl, a moth, the third lantern on the left. She came for the lie. Every villain has one, and she has made a nine-hundred-year profession of finding them.*\n\n" +
           "*On the tenth night she gives up and sits on your windowsill as herself.*\n\n" +
           "“I’ve searched everything, darling liar. Your ledgers. Your herb terrace. That dreary little shrine where you burn incense for people with no names.” *She ticks them off on her claws.* “You gave the outer disciples your share of the Moonlight Pearls. You caught a cook stealing and let him keep the knife and the job. You say good night to the dead.”\n\n" +
           "*Her tail flicks, irritated.* “The Abyss says you swallow sects whole. I came expecting a feast. Where is it?”\n\n" +
-          "You tell her you have already eaten.\n\n" +
+          "*You tell her you have already eaten.*\n\n" +
           "“That,” *she says, pointing,* “is a lie. At last.” *For a moment she looks relieved. Then she doesn’t.* “It’s the only one I’ve caught. Nine hundred years, and I can’t find the trick in a man who isn’t doing one.”\n\n" +
           "*She stays on the sill until dawn, watching you work, and forgets to wear a face at all.*",
         options: [
@@ -52,12 +52,12 @@ export const UNWRITTEN_G: UnwrittenArc[] = [
         sight: "Red, knotted hard where the warren fire burned, the knot working loose",
         scene:
           "*She comes to you plain, no purr, no fox-fire, and sets a cup of wine down without drinking it.* “The hunters were Cardinal Yin’s. The fire was Cardinal Yin’s. Fine. Now show me the rest, darling liar. I know there’s a rest.”\n\n" +
-          "So you read her the page.\n\n" +
-          "A brave fox, saved on the Abyss road, falls for her saviour. On coup night she opens the Obsidian Palace’s back gate for him. Ye Mo goes to the chains. The ghost of the lantern hall is ‘freed’ and given to the hero as a prize. And the fox is rewarded: a pavilion in his courtyard, eleventh of twelve. The warren burned so that she would need saving. Her clan was the cost of a boy’s good first impression.\n\n" +
+          "*You read her the page.*\n\n" +
+          "*A brave fox, saved on the Abyss road, falls for her saviour. On coup night she opens the Obsidian Palace’s back gate for him. Ye Mo goes to the chains. The ghost of the lantern hall is ‘freed’ and given to the hero as a prize. And the fox is rewarded: a pavilion in his courtyard, eleventh of twelve. The warren burned so that she would need saving. Her clan was the cost of a boy’s good first impression.*\n\n" +
           "*She is very still.* “You knew all of it before I arrived.”\n\n" +
           "“Yes.”\n\n" +
           "“You could have let it run. Let the boy take the Abyss, then taken it from him with one hand. Half the court thinks that’s exactly what you’re doing.”\n\n" +
-          "“It would have cost the ghost,” you say. “And you.”\n\n" +
+          "“It would have cost the ghost,” *you say.* “And you.”\n\n" +
           "*Her hand finds the cup and doesn’t lift it.* “You said her first,” *she says, very quietly.* “Before me. You know about the lanterns.”",
         options: [
           {
@@ -87,13 +87,13 @@ export const UNWRITTEN_G: UnwrittenArc[] = [
         title: "Which Tail Is Real",
         sight: "Red snapping strand by strand, the loose ends curling toward your own",
         scene:
-          "*Ye Xuan comes to the Mountain Gate at noon with a red betrothal cord, two Alliance elders for witnesses, and a bronze mirror on a silk cushion.* “Heaven’s Truth-Seeing Mirror,” he announces to the whole crowd of disciples. “No more illusions, fox. I saved your life on the Abyss road. Heaven wrote you to me, and a debt of life is paid with a life.”\n\n" +
+          "*Ye Xuan comes to the Mountain Gate at noon with a red betrothal cord, two Alliance elders for witnesses, and a bronze mirror on a silk cushion.* “Heaven’s Truth-Seeing Mirror,” *he announces to the whole crowd of disciples.* “No more illusions, fox. I saved your life on the Abyss road. Heaven wrote you to me, and a debt of life is paid with a life.”\n\n" +
           "*Mei Ying looks at the mirror, and smiles, and casts nothing at all.*\n\n" +
           "“Good. Then you’ll see this isn’t a trick.” *Her voice is plain, which frightens the elders more than fox-fire would.* “You didn’t save me, young master. Cardinal Yin paid for the hunters. The man who told me so never once asked me to pay him back.”\n\n" +
           "*She walks to your side. Then, before two hundred witnesses, she unwinds one tail from the nine and wraps it twice around your wrist: the real one, silver-violet, ragged at the tip. Two hundred years she has hidden which.*\n\n" +
           "*Ye Xuan raises his mirror. It shows the fox, and you, and no red cord anywhere.*\n\n" +
           "*His certainty goes out of him like air, and he sits down hard on the gate steps.*\n\n" +
-          "“It’s an honest mirror, young master,” you tell him. “Keep it. It’s the best thing Heaven ever gave you.”",
+          "“It’s an honest mirror, young master,” *you tell him.* “Keep it. It’s the best thing Heaven ever gave you.”",
         options: [
           {
             tone: "noble",
@@ -124,7 +124,7 @@ export const UNWRITTEN_G: UnwrittenArc[] = [
         scene:
           "*The grave lanterns on the Herb Terrace are burning down. Her eight stolen tails lie in the earth beneath them with her clan’s names, and she sits on the terrace wall as she is: one tail, one scar, no glamour left to drop.*\n\n" +
           "“You always see it,” *she says.* “Tell me what you see now. Properly. Like a jeweller.”\n\n" +
-          "So you look. The red is gone. Not cut, not torn: simply finished, the way a lie finishes when no one is left to tell it to. What runs from her heart now is violet, a deep fox-fire violet, and it runs nowhere Heaven planned.\n\n" +
+          "*You look. The red is gone. Not cut, not torn: simply finished, the way a lie finishes when no one is left to tell it to. What runs from her heart now is violet, a deep fox-fire violet, and it runs nowhere Heaven planned.*\n\n" +
           "“Violet,” *she repeats.* “That’s your colour.”\n\n" +
           "“It belongs to no one. Mine was only the first. No Script holds it.”\n\n" +
           "*For a long while she says nothing. Then she laughs, small and astonished.* “Nine hundred years. Everything I owned I stole or pretended. This is the first thing that’s simply mine.”\n\n" +
@@ -207,7 +207,7 @@ export const UNWRITTEN_G: UnwrittenArc[] = [
         sight: "Red, knotted at the veil where a groom was called away and never sent back",
         scene:
           "*She asks it on the lantern bridge, in the rain, so softly that the rain nearly takes it.* “You read the Script, Sovereign. Tell this one why Wei Chenzhou never came back.”\n\n" +
-          "So you tell her. The cave, the waiting master, the destiny: all written for that night, on purpose. The Script needed its hero unmarried. A bride left at the altar was a single line in his story: ‘and he walked on, unburdened’. The cold that took her was not misfortune. It was punctuation.\n\n" +
+          "*You tell her. The cave, the waiting master, the destiny: all written for that night, on purpose. The Script needed its hero unmarried. A bride left at the altar was a single line in his story: ‘and he walked on, unburdened’. The cold that took her was not misfortune. It was punctuation.*\n\n" +
           "*Shu Yao goes perfectly still. Every lantern on the bridge goes out.*\n\n" +
           "*In the dark her voice comes, level.* “And the thread on this one’s veil. Any hand may tie it. You knew that too.”\n\n" +
           "“Yes.”\n\n" +
@@ -243,13 +243,13 @@ export const UNWRITTEN_G: UnwrittenArc[] = [
         sight: "Red unravelling from the veil, the vow-thread drawn round her own wrist",
         scene:
           "*Ye Xuan does not come to the ghost altar this time. He comes to Cloudpeak’s lotus pond at dusk, with a righteous elder at his shoulder and half the sect gathered to watch.*\n\n" +
-          "“The vow on your veil was left untied,” he declares. “Heaven’s rite says it belongs to the hand Heaven sends. I am that hand.” *He reaches for the hanging thread as a man reaches for something already his.*\n\n" +
+          "“The vow on your veil was left untied,” *he declares.* “Heaven’s rite says it belongs to the hand Heaven sends. I am that hand.” *He reaches for the hanging thread as a man reaches for something already his.*\n\n" +
           "*Shu Yao drifts back half a pace, out of reach. Then she takes the vow-thread from her veil herself and winds it, once, twice, three times, around her own pale wrist.*\n\n" +
           "“This one is not a parcel, young master,” *she says, so quietly that every disciple leans in.* “She does not come with a string for whoever arrives first.”\n\n" +
           "*She turns, before them all, and lays her cold hand in yours.* “She chooses. She chooses the Sovereign.”\n\n" +
           "*Every lantern on the pond flares gold at once.*\n\n" +
           "*The righteous elder looks at the light, then at Ye Xuan, and quietly takes one step away from him.*\n\n" +
-          "“But it was written,” Ye Xuan says.\n\n" +
+          "“But it was written,” *Ye Xuan says.*\n\n" +
           "“So was four hundred years at an altar,” *she answers.* “This one has read enough.”",
         options: [
           {
@@ -279,10 +279,10 @@ export const UNWRITTEN_G: UnwrittenArc[] = [
         title: "A Thread With No Altar",
         sight: "Violet: from her heart and from the vow round her wrist, the colour of yours",
         scene:
-          "*The silver bell by your door rings once, very softly, near midnight.* Shu Yao stands in the doorway without her veil, its ashes still in the hall below, and the unsent letter is gone from her hands at last.\n\n" +
+          "*The silver bell by your door rings once, very softly, near midnight. Shu Yao stands in the doorway without her veil, its ashes still in the hall below, and the unsent letter is gone from her hands at last.*\n\n" +
           "“Forgive this one. She cannot see her own thread.” *Archaic, formal, a little afraid.* “Would you tell her what colour it is now?”\n\n" +
-          "You look. The red that hung from her veil, waiting for a hand, is gone. What rises from her heart is violet, clear as lantern light through dark paper, and the vow-thread round her wrist has turned with it.\n\n" +
-          "“Violet,” you tell her.\n\n" +
+          "*You look. The red that hung from her veil, waiting for a hand, is gone. What rises from her heart is violet, clear as lantern light through dark paper, and the vow-thread round her wrist has turned with it.*\n\n" +
+          "“Violet,” *you tell her.*\n\n" +
           "*She considers this with great seriousness.* “That is the colour of yours.”\n\n" +
           "“Mine was the first. It belongs to no one. It means no Script holds you now, and none ever will again.”\n\n" +
           "*She holds up her wrist and looks at it for a long time, though she cannot see it.* “Not waiting,” *she whispers.* “Not written. Only walking.”\n\n" +
@@ -326,7 +326,7 @@ export const UNWRITTEN_G: UnwrittenArc[] = [
         title: "An Audit of the Accused",
         sight: "Black still, but the knot at his throat has slipped a finger’s width",
         scene:
-          "*For a month Yan Luo reads the sect’s books. Not the cultivation manuals: the punishment rolls, the debt ledgers, the kitchen accounts.* Framers always keep two sets. He has caught eleven men that way.\n\n" +
+          "*For a month Yan Luo reads the sect’s books. Not the cultivation manuals: the punishment rolls, the debt ledgers, the kitchen accounts. Framers always keep two sets. He has caught eleven men that way.*\n\n" +
           "*He sets his findings on your desk, squared to the edge.*\n\n" +
           "“An outer disciple accused of theft. You found the real thief in a day, cleared the boy in public, and put the thief to work in the Spirit Kitchen at a fair wage.” *He turns a page.* “Sons of Destiny shamed before half the Nine Provinces. Every one still breathing. Debts paid to the families of men you never met, under a seal no one is meant to trace.” *Another.* “I traced it.”\n\n" +
           "“And?”\n\n" +
@@ -361,11 +361,11 @@ export const UNWRITTEN_G: UnwrittenArc[] = [
         sight: "Black, fraying at the knot where Heaven tied his ending to a boy’s triumph",
         scene:
           "*On the step outside his door, with the kitchen knives his seven small students sharpened drying on a cloth beside him, Yan Luo asks it straight.* “Read me my sentence, Sect Master. The Script’s. All of it.”\n\n" +
-          "So you do. He takes the Cardinal’s gold. On coup night he stands aside. Ye Xuan climbs the palace steps and takes his head in one stroke, and the Abyss cheers, because a hero’s first triumph needs a traitor’s neck. A flourish. Half a line.\n\n" +
+          "*You read it to him. He takes the Cardinal’s gold. On coup night he stands aside. Ye Xuan climbs the palace steps and takes his head in one stroke, and the Abyss cheers, because a hero’s first triumph needs a traitor’s neck. A flourish. Half a line.*\n\n" +
           "*He nods slowly.* “And Gao Ren?”\n\n" +
-          "You tell him that too. The boy who picked a dead salt-seller’s fortune out of the scaffold dust was that era’s Son of Destiny. Gao Ren was framed so a hero could inherit. Yan Luo was the hand the Script used.\n\n" +
+          "*You tell him that too. The boy who picked a dead salt-seller’s fortune out of the scaffold dust was that era’s Son of Destiny. Gao Ren was framed so a hero could inherit. Yan Luo was the hand the Script used.*\n\n" +
           "*He is silent for a long time.* “It spent my blade feeding one hero. Then it wrote my neck to feed the next.” *He looks at you.* “You know the trade. Fatten the hero on my head, harvest him later, richer. Why didn’t you let it happen?”\n\n" +
-          "“I don’t fatten leeks on my people’s necks.”\n\n" +
+          "“I don’t fatten leeks on my people’s necks,” *you tell him.*\n\n" +
           "*Something in the headsman’s face, which has not moved in three hundred years, moves.*",
         options: [
           {
@@ -396,9 +396,9 @@ export const UNWRITTEN_G: UnwrittenArc[] = [
         sight: "Black torn clean through at the knot, the free end swinging toward yours",
         scene:
           "*A Tribunal envoy finds Yan Luo in the Headsman’s Ledger Hall, on a visit home to the Velvet Abyss, with a scroll sealed in gold and a crowd at his back: courtiers, merchants of the Bone Bazaar, two Alliance witnesses.*\n\n" +
-          "“By order of the Upper Tribunal,” he reads, “the demon of Cloudpeak is condemned. The sworn executioner of the Abyss will carry out the sentence.” *He holds out the scroll to Yan Luo.* “Procedure, headsman. You love procedure.”\n\n" +
+          "“By order of the Upper Tribunal,” *he reads,* “the demon of Cloudpeak is condemned. The sworn executioner of the Abyss will carry out the sentence.” *He holds out the scroll to Yan Luo.* “Procedure, headsman. You love procedure.”\n\n" +
           "*Yan Luo takes it. Reads it aloud, every word, as the rites require. Then he opens his own ledger at the page with your name and reads that too: every charge, every ruin, every village quietly fed.*\n\n" +
-          "“Verdict,” he says, to the whole hall. “Guilty of a great many things the Tribunal has never thought to charge. Not guilty of the one thing it does.” *He hands back the scroll.* “And you, envoy. Bearing false witness under a gold seal. Sentence: walk home, and tell them the headsman of the Abyss has stopped taking their work.”\n\n" +
+          "“Verdict,” *he says to the whole hall.* “Guilty of a great many things the Tribunal has never thought to charge. Not guilty of the one thing it does.” *He hands back the scroll.* “And you, envoy. Bearing false witness under a gold seal. Sentence: walk home, and tell them the headsman of the Abyss has stopped taking their work.”\n\n" +
           "*The envoy looks at the red blade. He walks home.*\n\n" +
           "*The Bone Bazaar will be repeating it by nightfall. Yan Luo makes a note.*",
         options: [
@@ -430,9 +430,9 @@ export const UNWRITTEN_G: UnwrittenArc[] = [
         sight: "Violet, no knot anywhere, running straight and level beside yours",
         scene:
           "*Late on the cliff above Cloudpeak, Yan Luo sharpens the new blade by lamplight, counting aloud. At three hundred he stops.* “You’re looking at my neck again, Sect Master. What do you see?”\n\n" +
-          "You tell him. The black is gone. Not cut by a hero, not loosened by mercy: gone, the way a sentence is gone when the court that passed it no longer has a say. What runs from him now is violet, plain and straight as a rule, and it is tied to nothing Heaven wrote.\n\n" +
+          "*You tell him. The black is gone. Not cut by a hero, not loosened by mercy: gone, the way a sentence is gone when the court that passed it no longer has a say. What runs from him now is violet, plain and straight as a rule, and it is tied to nothing Heaven wrote.*\n\n" +
           "“Violet.” *He frowns at the dark as if it owed him an explanation.* “That’s yours.”\n\n" +
-          "“Mine was only the first. No Script holds it.”\n\n" +
+          "“Mine first. Now yours, and no page can touch it.”\n\n" +
           "*He sets the blade down. From his coat he takes the flask of Abyssal blood-wine, his one cup a night, and pours it, carefully, into two cups.* “Procedure for brotherhood in the Nine Provinces: two cups, one vow.” *He hands you the fuller one.* “I only drink one ration. So you’ll have to take half of it.”\n\n" +
           "*He opens the ledger and writes beneath his own name: ‘Thread: his own. Sworn to: {name}.’*\n\n" +
           "*He lifts the cup.* “Brother.” *Gruff, unhurried.* “Don’t make me judge you.”",
@@ -476,8 +476,8 @@ export const UNWRITTEN_G: UnwrittenArc[] = [
         sight: "Black still, but the knot at its end has begun, very slightly, to give",
         scene:
           "*Ye Xuan’s banners are down. The war is over. Empress Ye Mo has read her spymaster’s report three times, which she has not done for anything in six hundred years.*\n\n" +
-          "The boy beaten, and walking. Not a single minister hanged, not a single maid taken. The Hall of Gifts as it was: twelve gilded cages over the throne, still empty. A conqueror always fills the cages first. She has watched it done for twelve centuries.\n\n" +
-          "“The Tribunal promised us a demon,” she says to the empty hall. “We were looking forward to it.”\n\n" +
+          "*The boy beaten, and walking. Not a single minister hanged, not a single maid taken. The Hall of Gifts as it was: twelve gilded cages over the throne, still empty. A conqueror always fills the cages first. She has watched it done for twelve centuries.*\n\n" +
+          "“The Tribunal promised us a demon,” *she says to the empty hall.* “We were looking forward to it.”\n\n" +
           "*From a drawer of black glass she takes a small ivory tablet, smooth and blank, and turns it in the lamplight. She does not mark it. Not yet. A tablet like this is only for surprises, and surprises must be confirmed.*\n\n" +
           "*Then the doors open, and the villain of Cloudpeak walks the length of the hall beneath the cages, alone, at an easy pace, and bows to her beautifully.*\n\n" +
           "*She watches him with her chin on her hand.* “Well, villain? You have won. Everyone takes something from the Abyss. We are waiting to learn what you take.”",
@@ -511,7 +511,7 @@ export const UNWRITTEN_G: UnwrittenArc[] = [
         scene:
           "*One mark on the ivory tablet. She keeps touching it.*\n\n" +
           "*Late, with the chessboard still scattered across the floor where she swept it, she speaks without turning.* “Every few centuries a golden child comes, and the whole world bends to help him take what the old powers hold. I have watched it happen four times. Read me my page, villain. I want to hear it from someone who isn’t frightened of me.”\n\n" +
-          "So you read it. Twelve hundred years of reign, written as a prologue. A throne made strong so that a boy could take it. An old emperor’s blood kept warm in a foundling’s veins, so that a ‘usurper’ could be unseated by an heir. Her ending in a single line: the empress in silver chains, her court handed round to the hero like sweets.\n\n" +
+          "*You read it to her. Twelve hundred years of reign, written as a prologue. A throne made strong so that a boy could take it. An old emperor’s blood kept warm in a foundling’s veins, so that a ‘usurper’ could be unseated by an heir. Her ending in a single line: the empress in silver chains, her court handed round to the hero like sweets.*\n\n" +
           "*She is silent a long time.* “Scenery,” *she says at last.* “Twelve centuries, and we were scenery.”\n\n" +
           "*Then she turns.* “You knew. You could have waited one night after the boy fell and bought this court cheap from the Tribunal. Why the chess?”\n\n" +
           "“Because the price was your people.”\n\n" +
@@ -547,7 +547,7 @@ export const UNWRITTEN_G: UnwrittenArc[] = [
           "*The Tribunal’s envoy reads his decree in the Hall of Gifts before the whole court, the eleven spared ministers kneeling in their rows.* “By the will of Heaven, the Empress of the Velvet Abyss shall abdicate in favour of the blood-heir.” *He smiles thinly.* “The Patriarch notes that Her Majesty has a succession plan already sealed in her own archive. Even the Empress knows she is tired.”\n\n" +
           "*The court does not breathe. It is true. She wrote it a century ago.*\n\n" +
           "*Ye Mo smiles.* “Yan Luo. Fetch it.”\n\n" +
-          "*He brings the sealed decree on a black cushion. She breaks the seal herself, glances at her own handwriting, and lays it on the brazier beside the Tribunal’s scroll.* They burn together.\n\n" +
+          "*He brings the sealed decree on a black cushion. She breaks the seal herself, glances at her own handwriting, and lays it on the brazier beside the Tribunal’s scroll. They burn together.*\n\n" +
           "“We were tired,” says the Empress of the Velvet Abyss, to every minister who owes her his neck. “I am not.” *She rises.* “Hear us. The Abyss is allied to Cloudpeak by our choosing. Not Heaven’s. Not the Patriarch’s. Ours.”\n\n" +
           "*She sweeps the ashes into a little jar and hands it to the envoy.* “For your master. He collects what is left of other people.”\n\n" +
           "*She does not look at you once until he is gone. Then she cannot stop.*",
@@ -581,9 +581,9 @@ export const UNWRITTEN_G: UnwrittenArc[] = [
         scene:
           "*After the rite beneath the cages, after the court has gone and Shu Yao’s blue lanterns have settled into the oldest one, Ye Mo finds you on the obsidian balcony above the Abyss.*\n\n" +
           "“You are looking at me with that sight of yours,” *she says.* “Don’t lie. You have the face of a man reading.”\n\n" +
-          "So you tell her. The black is gone. No knot at its end, nowhere for a chain to hang, no line in any boy’s story. Her thread runs violet now, dark as black orchid and twice as proud, and no Script holds it.\n\n" +
+          "*You tell her. The black is gone. No knot at its end, nowhere for a chain to hang, no line in any boy’s story. Her thread runs violet now, dark as black orchid and twice as proud, and no Script holds it.*\n\n" +
           "“Violet,” *she says slowly.* “Yours.”\n\n" +
-          "“No one’s. Mine was only the first.”\n\n" +
+          "“Yours. I only wore it first.”\n\n" +
           "*She takes out the ivory tablet and holds it a long time, nail poised over the next groove. Then, slowly, she scores the mark.* “That one I did not see coming. I didn’t know a thread could change colour at my age.”\n\n" +
           "*She leans on the balustrade beside you, shoulder to shoulder, the way equals stand.* “Twelve hundred years, I thought I was the author of my reign. I was a prologue.” *Her voice is soft and wholly unimperial.* “Tonight I am a first page. I find I want to read it slowly.”",
         options: [
@@ -627,11 +627,11 @@ export const UNWRITTEN_G: UnwrittenArc[] = [
         scene:
           "*Shen Yi has the Tribunal’s warrant open on her desk, its nine articles copied out in her immaculate hand. Beside each is a line for evidence. She has been filling them in, by the rites, since the day she arrived.*\n\n" +
           "*She asks you to sit, then stands herself, because the accused sits and the judge does not.*\n\n" +
-          "“Article Three,” she says. “‘He plunders the villages below his mountain.’” *Her voice is very level.* “At the farmer’s field, Li Dahe’s widow told this one that grain has come to her door every month since spring. Rice, salt, seed. Sealed with a cloud.” *She looks at you.* “Since spring, Sovereign. Before this one ever asked to see the field. Before you knew this one would ask.”\n\n" +
+          "“Article Three,” *she says.* “‘He plunders the villages below his mountain.’” *Her voice is very level.* “At the farmer’s field, Li Dahe’s widow told this one that grain has come to her door every month since spring. Rice, salt, seed. Sealed with a cloud.” *She looks at you.* “Since spring, Sovereign. Before this one ever asked to see the field. Before you knew this one would ask.”\n\n" +
           "“The Tribunal’s records reached my Shadow Hall in spring.”\n\n" +
           "“So you read the name of a man this one killed, and fed his family.” *Her hand tightens on the brush.* “And said nothing to the judge sent to condemn you.”\n\n" +
           "*She strikes Article Three through with one clean line. It is the fourth she has struck.*\n\n" +
-          "“This is highly irregular,” she says, and her voice is not quite level now.",
+          "“This is highly irregular,” *she says, and her voice is not quite level now.*",
         options: [
           {
             tone: "noble",
@@ -661,9 +661,9 @@ export const UNWRITTEN_G: UnwrittenArc[] = [
         sight: "Red, knotted round the farmer’s black so tightly the two look like one cord",
         scene:
           "*She brings you a page torn from the Correction Ledger, Patriarch Cang’s seal at its foot. Beside Li Dahe’s name, in a hand that is not the Tribunal’s, a margin note glows faintly gold.*\n\n" +
-          "“This one cannot read this script,” she says. “You can. Read it to her. Exactly, please.”\n\n" +
-          "So you read it. ‘For the Saint-Son’s bride: a wound, that he may heal it.’\n\n" +
-          "*She does not move.* Li Dahe was marked black so that a girl of nineteen would carry his face in her dreams for six years, and so that, at his coronation, Jiang Wuya could speak of destiny and lift the grief from her, and she would fall into his arms in gratitude. A farmer died to make a hero’s courtship easier.\n\n" +
+          "“This one cannot read this script,” *she says.* “You can. Read it to her. Exactly, please.”\n\n" +
+          "*You read it aloud.* “For the Saint-Son’s bride: a wound, that he may heal it.”\n\n" +
+          "*She does not move. Li Dahe was marked black so that a girl of nineteen would carry his face in her dreams for six years, and so that, at his coronation, Jiang Wuya could speak of destiny and lift the grief from her, and she would fall into his arms in gratitude. A farmer died to make a hero’s courtship easier.*\n\n" +
           "“You saw this,” *she says.* “In this one’s thread. The first day.”\n\n" +
           "“Yes.”\n\n" +
           "“Then you knew the lines. Any man who knew the wound could have played the healer. The role was open.” *Her voice cracks into bluntness.* “Why give me the records instead of the comfort?”\n\n" +
@@ -698,9 +698,9 @@ export const UNWRITTEN_G: UnwrittenArc[] = [
         sight: "Red snapping loose from Jiang Wuya’s gold, the end turning toward you",
         scene:
           "*Jiang Wuya comes to the Mountain Gate in Saint-Son’s white with four Tribunal elders and a betrothal deed under Patriarch Cang’s own seal. Half of Cloudpeak gathers to watch.*\n\n" +
-          "“A betrothal sealed before Heaven is not undone by a scene in a hall,” he announces. “Shen Yi is bewitched. I have come to free her and take her home.”\n\n" +
+          "“A betrothal sealed before Heaven is not undone by a scene in a hall,” *he announces.* “Shen Yi is bewitched. I have come to free her and take her home.”\n\n" +
           "*Shen Yi steps forward and bows to him, with perfect form.* “By the Pavilion’s rites, Saint-Son, a betrothed may ask one question before the deed is honoured. This one asks it.” *She straightens.* “Name one thing she loves.”\n\n" +
-          "“Heaven,” he says at once. “Duty. The Tribunal.” *He smiles, sure.* “Her destined husband.”\n\n" +
+          "“Heaven,” *he says at once.* “Duty. The Tribunal.” *He smiles, sure.* “Her destined husband.”\n\n" +
           "“Cranes,” says Shen Yi. *Gently.* “The cranes of the Sword Pavilion. She fed them every dawn for thirteen years. You walked past her each morning.”\n\n" +
           "*Behind her, a dozen disciples who have watched her at dawn on the cloud-terrace nod without meaning to. You say nothing at all.*\n\n" +
           "*She draws her sword, lays the deed on the gate stone, and splits Patriarch Cang’s seal with the pommel.* “This one declines.” *She sheathes, and walks to your side.* “And chooses.”\n\n" +
@@ -735,11 +735,11 @@ export const UNWRITTEN_G: UnwrittenArc[] = [
         scene:
           "*Dawn on the cloud-steps outside the Empress’s hall. She has resigned from the Tribunal and given away the ledger, and the sword at her hip bears no master’s name. The cranes are flying below you, over the cloud-sea.*\n\n" +
           "*She stops on the step above, so that her eyes are level with yours.* “By the rites, the accused may be asked one question. This one asks it.” *She swallows.* “What colour is she now?”\n\n" +
-          "You look. For six years a farmer’s black thread has been wound round her sword hand, tight as a binding. This morning it lies loose across her palm, and as you watch it slips away like a ribbon in the wind. And her own thread, red for a Saint-Son who never once looked at the cranes, is violet now: clear and bright as the sky before sunrise. No Script holds it.\n\n" +
+          "*You look. For six years a farmer’s black thread has been wound round her sword hand, tight as a binding. This morning it lies loose across her palm, and as you watch it slips away like a ribbon in the wind. And her own thread, red for a Saint-Son who never once looked at the cranes, is violet now: clear and bright as the sky before sunrise. No Script holds it.*\n\n" +
           "“Violet,” *she says.* “Like yours.”\n\n" +
           "“Mine was the first. You wrote yours yourself.”\n\n" +
           "*Her composure cracks, all at once, into blunt honesty.* “This one would like to kiss you, and a great deal more, and she is not ready, and she intends to say both.” *Scarlet.* “There. Said.”\n\n" +
-          "“Li Dahe,” she adds, softly, to the morning. She will go on saying it.",
+          "“Li Dahe,” *she adds softly, to the morning. She will go on saying it.*",
         options: [
           {
             tone: "noble",

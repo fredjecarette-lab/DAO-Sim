@@ -45,6 +45,7 @@ import { markArtSeen } from "../../game/artSeen";
 import { formatDuration } from "../../data/timedActions";
 import { formatNum } from "../../utils/formatNum";
 import { personalize } from "../../game/playerName";
+import { sceneText } from "../ui/SceneText";
 import { Button, InkIcon, ItemIcon, Seal, Stagger, cx } from "../ui";
 import { capClass, ThemeDivider, ThemeFrame } from "../companions/bookThemes";
 import { maidenLook, Medallion, ThemeCorner, type MaidenLook } from "../companions/maidenLook";
@@ -351,7 +352,7 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
               </div>
               <h2 className="mt-2 text-center font-heading text-[22px] leading-tight text-ink">{place.name}</h2>
               <ThemeDivider theme={theme} small className="mt-2" />
-              <p className="story-prose mt-3 text-[14.5px] italic leading-[1.7] text-ink-2">{personalize(place.desc)}</p>
+              <p className="story-prose mt-3 text-[14.5px] italic leading-[1.7] text-ink-2">{sceneText(personalize(place.desc))}</p>
               <PlaceNotes game={game} realmId={realmId} placeId={place.id} notes={place.notes} onRead={() => actions.handleReadPlaceNote(realmId, place.id)} />
             </div>
           </section>
@@ -670,7 +671,7 @@ const HallRoom: React.FC<{
               </li>
             ))}
           </ol>
-          <p className="story-prose mt-4 text-left text-[14px] italic leading-[1.7] text-ink-2">{personalize(hall.hallDesc)}</p>
+          <p className="story-prose mt-4 text-left text-[14px] italic leading-[1.7] text-ink-2">{sceneText(personalize(hall.hallDesc))}</p>
           <p className="mt-3 text-[11.5px] font-semibold text-ink-3">
             {DOMAIN_STAGE_LABEL[stage]} · {p.visits} {p.visits === 1 ? "court" : "courts"} · {formatNum(p.favourEarned ?? 0)} favour earned
           </p>
@@ -949,7 +950,7 @@ const RealmRoom: React.FC<{
             +{HALL_TUNING.stroll} favour · +2 Affection{find ? ` · ${RESOURCES[find.key]?.name ?? find.key} ×${find.qty}` : ""}
           </p>
           <Button fx={readyIn === 0 && !away ? "shimmer" : undefined} variant="gold" block className="mt-3" disabled={readyIn > 0 || away} onClick={onStroll}>
-            {readyIn > 0 ? `She walks again in ${formatDuration(readyIn)}` : "Walk together"}
+            {readyIn > 0 ? `Again in ${formatDuration(readyIn)}` : "Walk together"}
           </Button>
         </div>
       </section>
@@ -992,7 +993,7 @@ const PlaceNotes: React.FC<{ game: GameState; realmId: string; placeId: string; 
           return (
             <div key={i} className={cx("rh-note relative rounded-md px-4 pb-3 pt-3", i === read - 1 && "cq-rise")}>
               <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[color:var(--book-ink)]">Note {ROMAN[i]}</p>
-              <p className="mt-1 text-[14px] leading-[1.7] text-ink">{personalize(text)}</p>
+              <p className="mt-1 text-[14px] leading-[1.7] text-ink">{sceneText(personalize(text))}</p>
             </div>
           );
         }
@@ -1116,7 +1117,7 @@ const Treasury: React.FC<{
                     </Button>
                   </>
                 ) : (
-                  <p className="mt-2 text-center text-[11.5px] font-semibold text-jade">Exalted · the realm can give no more</p>
+                  <p className="mt-2 text-center text-[11.5px] font-semibold text-jade">Exalted · highest rank</p>
                 )}
               </div>
             );

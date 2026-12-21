@@ -29,7 +29,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       id: "luchen_crowd_cheered",
       minAffection: 75,
       title: "When the Crowd Cheered",
-      text: "From a ledge above the valley you watch a village fair, where two young men wrestle in a ring of cheering farmers. Lu Chen salutes no one. “Last month I beat an Azure Peak disciple in the open bout at the border market, Big Brother. Three moves. The crowd cheered, and I liked it.” He swallows. “I liked it a lot. The boy who killed Master liked it too. That's what frightens me. What if it's the same thing in me, only smaller, waiting?”",
+      text: "From a ledge above the valley you watch a village fair, where two young men wrestle in a ring of cheering farmers. For once, Lu Chen does not salute. “Last month I beat an Azure Peak disciple in the open bout at the border market, Big Brother. Three moves. The crowd cheered, and I liked it.” He swallows. “I liked it a lot. The boy who killed Master liked it too. That's what frightens me. What if it's the same thing in me, only smaller, waiting?”",
       choices: [
         { label: "Tell him the fear itself is the difference", tone: "right", r: 3, qi: 28, trust: 5, msg: "He turned that over for a long time, then saluted you slowly, the way he salutes his master's grave." },
         { label: "Tell him to enjoy winning, and choose whom he beats", tone: "demon", d: 2, qi: 30, affection: 4, msg: "He looked shocked, then thoughtful, and admitted Master had enjoyed beating bandits very much indeed." },
@@ -80,7 +80,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       title: "A Face Gone Missing",
       text: "Rain falls hard on a narrow cut in the ridge, and Han Feng walks it slowly, muttering. Names, you realise: thirty-one of them, in order. At the twenty-third he stops. “Young Sun. Cook's boy. Lisped, ate like a horse.” He taps the gourd twice and doesn't drink. “I've got the name, kid. Can't see his face any more. Twenty years I drank to keep them, and the drink's been taking them a face at a time.” He looks at you. “Scares me worse than any pass.”",
       choices: [
-        { label: "Ask him to describe each face, and keep them with him", tone: "right", r: 3, qi: 28, trust: 5, msg: "He talked through all thirty-one in the rain, and Young Sun's face came back somewhere near the end." },
+        { label: "Ask him to describe each face to you", tone: "right", r: 3, qi: 28, trust: 5, msg: "He talked through all thirty-one in the rain, and Young Sun's face came back somewhere near the end." },
         { label: "Tell him the prince owes him that face as well", tone: "demon", d: 2, qi: 30, affection: 4, msg: "He growled that the prince owed him thirty-one and a jaw, and walked on faster, angrier, steadier." },
         { label: "Suggest a painter draw them from his telling", tone: "neutral", qi: 26, affection: 3, trust: 3, msg: "He scoffed, then asked the next morning whether Cloudpeak had a painter who could keep his mouth shut." },
       ],
@@ -117,7 +117,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       text: "Beside a ruined shrine stands a stele worn smooth by centuries of rain. Xie Wuyou reads from it gravely: “The Annals of Ash say: the patient hunter waits for the hare to grow fat.” He lowers the fan. “There is nothing written there, my lord. There never was. My father was a village schoolmaster who ended every argument with the classics. At nine I could not win, so I wrote a classic of my own.” He smiles faintly. “He searched every library in the county for it.”",
       choices: [
         { label: "Ask him for his favourite line from them", tone: "right", r: 2, qi: 22, trust: 5, msg: "He recited it softly, ‘A son who argues is a son who listens,’ and did not say who had written it." },
-        { label: "Add a line of your own and dare him to quote it", tone: "demon", d: 2, qi: 26, affection: 4, msg: "He quoted it at the next council, perfectly straight-faced, and the elders all nodded wisely." },
+        { label: "Make up a line and dare him to quote it", tone: "demon", d: 2, qi: 26, affection: 4, msg: "He quoted it at the next council, perfectly straight-faced, and the elders all nodded wisely." },
         { label: "Ask whether his father ever found out", tone: "neutral", qi: 22, affection: 3, trust: 2, skillXp: { skill: "scribing", amount: 30 }, msg: "At the examination banquet, he said, and the old man laughed until he wept into the soup." },
       ],
     },
@@ -128,8 +128,8 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       text: "A dry storm walks along the far peaks, lightning without rain, and Xie Wuyou stops talking. His lips move. His fan is shut tight. “Forgive me, my lord. I count,” he says at last. “Flash, then thunder. Since that night I have counted every strike I have seen.” Another flash; he counts to six, and the thunder comes. He breathes. “If one ever comes with no thunder after it, I shall know it was sent. I have never told anyone that I am still waiting.”",
       choices: [
         { label: "Count the strikes aloud with him till it passes", tone: "right", r: 3, qi: 28, trust: 5, msg: "Your voices kept the same pace to the last strike, and his fan opened again, slowly." },
-        { label: "Tell him if Heaven sends one, you'll send it back", tone: "demon", d: 3, qi: 32, affection: 4, msg: "He looked at you a long moment and smiled the smile that makes whole courts go quiet." },
-        { label: "Point out the thunder has kept its count every time", tone: "neutral", qi: 26, affection: 3, trust: 3, skillXp: { skill: "meditation", amount: 30 }, msg: "“Every time,” he agreed, and he walked through the rest of the storm without counting once." },
+        { label: "Say you'll send any such strike back", tone: "demon", d: 3, qi: 32, affection: 4, msg: "He looked at you a long moment and smiled the smile that makes whole courts go quiet." },
+        { label: "Point out the thunder always comes", tone: "neutral", qi: 26, affection: 3, trust: 3, skillXp: { skill: "meditation", amount: 30 }, msg: "“Every time,” he agreed, and he walked through the rest of the storm without counting once." },
       ],
     },
     {
@@ -140,7 +140,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       text: "Spring lanterns float up from a village below, and Xie Wuyou watches them with his fan closed. “My son once asked why I never laughed aloud, my lord. He was five. I told him I would, when my work was done.” A lantern drifts past the ridge. “Last spring, on this path, you said something about the Grand Elder's beard and I laughed so loud a crow fell off its branch.” He looks at you. “The work is not done. I seem to have kept the promise anyway.”",
       choices: [
         { label: "Make him laugh again, on purpose", tone: "right", r: 3, qi: 34, affection: 6, msg: "It took you most of the descent and a very bad impression of a censor, but he did." },
-        { label: "Tell him the work will be done, and he'll laugh twice", tone: "demon", d: 2, qi: 36, trust: 5, msg: "He bowed low and said he would hold you to both, and his eyes were very bright." },
+        { label: "Promise the work finished, and another laugh", tone: "demon", d: 2, qi: 36, trust: 5, msg: "He bowed low and said he would hold you to both, and his eyes were very bright." },
         { label: "Ask what his son found funny", tone: "neutral", qi: 30, affection: 3, trust: 3, msg: "Ducks, he said, all ducks, without exception, and by the bottom of the ridge he was smiling." },
       ],
     },
@@ -154,7 +154,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       text: "Shepherds below the ridge are roasting a sheep in the summer dusk, and the smell climbs the slope. Bai Zhan's nose wrinkles. “Mutton.” A long pause. “Ten winters in the cavalry. Mutton soup. Mutton jerky. Mutton for New Year, mutton for funerals.” He walks faster. “Cook called Fat Gao swore he could make it taste like duck. Couldn't.” He almost smiles. “Made him swear on his ladle never to cook it for me again, Captain. He kept it. Only cook's oath I ever saw kept.”",
       choices: [
         { label: "Buy him millet cakes in the village instead", tone: "right", r: 2, qi: 16, affection: 4, msg: "He ate three in silence, nodded once, and paid for the next round before you could." },
-        { label: "Buy a leg of mutton and eat it in front of him", tone: "demon", d: 2, qi: 20, affection: 3, trust: 2, msg: "He watched every bite with a long flat look, and then, at last, barked his one short laugh." },
+        { label: "Eat a leg of mutton in front of him", tone: "demon", d: 2, qi: 20, affection: 3, trust: 2, msg: "He watched every bite with a long flat look, and then, at last, barked his one short laugh." },
         { label: "Ask what the cavalry should have eaten", tone: "neutral", qi: 18, trust: 4, skillXp: { skill: "cooking", amount: 25 }, msg: "Bean porridge with dried dates, he said, and talked longer about it than about any battle." },
       ],
     },
@@ -178,7 +178,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       choices: [
         { label: "Tell him a brother is what's left, and he's yours", tone: "right", r: 3, qi: 28, affection: 5, msg: "He nodded first, and it was a long while before he trusted himself with any words." },
         { label: "Tell him he'll guard you instead; you're more trouble", tone: "demon", d: 2, qi: 30, trust: 4, msg: "He barked his one short laugh and said that was true, and the pay had better be worse." },
-        { label: "Ask what he'd do with a day that needs no guarding", tone: "neutral", qi: 26, affection: 3, trust: 3, skillXp: { skill: "farming", amount: 30 }, msg: "He thought about it all the way down the slope and finally said he would grow something." },
+        { label: "Ask what he'd do with no one to guard", tone: "neutral", qi: 26, affection: 3, trust: 3, skillXp: { skill: "farming", amount: 30 }, msg: "He thought about it all the way down the slope and finally said he would grow something." },
       ],
     },
     {
@@ -223,9 +223,9 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       title: "One Breath of Envy",
       text: "On a cliff across the gorge a young hawk makes its first long glide, and the old one follows, then falls behind. Gu Wen watches without a word. Then: “Hm. A confession, Brother. Years ago at the Sanctuary, the first time Qingyang's pill came out cleaner than mine, I was proud of him.” His fingers find his own wrist. “And for one breath, before the pride, I was envious.” He lets go. “Only one breath. But I know what jealous old masters become. I'm afraid of that breath.”",
       choices: [
-        { label: "Tell him a man who fears that breath won't become it", tone: "right", r: 3, qi: 28, trust: 5, msg: "He took your wrist, counted, and wrote one line in the folio he would not let you read." },
+        { label: "Say a man who fears it won't become it", tone: "right", r: 3, qi: 28, trust: 5, msg: "He took your wrist, counted, and wrote one line in the folio he would not let you read." },
         { label: "Tell him envy is only ambition left unfed", tone: "demon", d: 2, qi: 30, affection: 4, msg: "“Hm. A dangerous prescription,” he said, and then, quietly, “but not a wrong one.”" },
-        { label: "Watch the old hawk with him until it catches up", tone: "neutral", qi: 26, affection: 3, trust: 3, skillXp: { skill: "meditation", amount: 30 }, msg: "The old hawk reached the far ridge at last, and Gu Wen breathed out as if he had been holding it." },
+        { label: "Watch with him until the old hawk catches up", tone: "neutral", qi: 26, affection: 3, trust: 3, skillXp: { skill: "meditation", amount: 30 }, msg: "The old hawk reached the far ridge at last, and Gu Wen breathed out as if he had been holding it." },
       ],
     },
     {

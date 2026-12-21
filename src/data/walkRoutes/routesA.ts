@@ -17,7 +17,7 @@ export const ROUTES: RouteLore[] = [
       },
       {
         name: "The Blank Shrine",
-        text: "A bamboo-roofed shrine no bigger than a wardrobe, kept by the woodcutters of Lower Qing village. Its tablet is blank. Every season they leave a bowl of rice and a fresh-cut stalk before it, and nobody can say for whom; their great-grandparents did it, so they do. The mist foxes eat the rice. The bears ignore the stalk. ‘The blank tablet keeps the hollows honest,’ the old saying goes, and no woodcutter has ever cut within sight of it.",
+        text: "A bamboo-roofed shrine no bigger than a wardrobe, kept by the woodcutters of Lower Qing village. Its tablet is blank. Every season they leave a bowl of rice and a fresh-cut stalk before it, and nobody can say for whom; their great-grandparents did it, so they do. The mist foxes eat the rice. The bears ignore the stalk. “The blank tablet keeps the hollows honest,” the old saying goes, and no woodcutter has ever cut within sight of it.",
       },
     ],
     arrival: {
@@ -53,7 +53,7 @@ export const ROUTES: RouteLore[] = [
       },
       {
         name: "The Last Waystation",
-        text: "A roadside altar under a cedar, with two plinths where stone guardian lions once sat. One lion is still there, broken in half. The other is not, and the drag-marks in the moss say it did not leave by being carried. Travellers used to leave jade antler and spirit quartz on the altar for a safe road; the offerings now lie scattered in a wide ring, untouched. ‘Bow to the empty plinth, not the broken one,’ valley folk say, and they will not tell you why.",
+        text: "A roadside altar under a cedar, with two plinths where stone guardian lions once sat. One lion is still there, broken in half. The other is not, and the drag-marks in the moss say it did not leave by being carried. Travellers used to leave jade antler and spirit quartz on the altar for a safe road; the offerings now lie scattered in a wide ring, untouched. “Bow to the empty plinth, not the broken one,” valley folk say, and they will not tell you why.",
       },
     ],
     arrival: {
@@ -89,7 +89,7 @@ export const ROUTES: RouteLore[] = [
       },
       {
         name: "The Swifts’ Crag",
-        text: "Where the hills split open into the ravine’s mouth, a single crag stands apart, and at dusk the razorwing swifts circle it by the thousand, always the same way round, though not one of them nests there. The noise is like rain on iron. Hill folk read the flock as a clock and a warning: ‘When the swifts fall silent, the boar is coming.’ A bronze plaque gleams at the summit, polished bright by wingtips, too high for anyone to have read it in a very long time.",
+        text: "Where the hills split open into the ravine’s mouth, a single crag stands apart, and at dusk the razorwing swifts circle it by the thousand, always the same way round, though not one of them nests there. The noise is like rain on iron. Hill folk read the flock as a clock and a warning: “When the swifts fall silent, the boar is coming.” A bronze plaque gleams at the summit, polished bright by wingtips, too high for anyone to have read it in a very long time.",
       },
     ],
     arrival: {
@@ -125,7 +125,7 @@ export const ROUTES: RouteLore[] = [
       },
       {
         name: "The Salt Shrine",
-        text: "A raised island of packed earth, ringed with sacks of salt gone hard as stone, where marsh guides sleep when the water rises. In its middle stands a tiny shrine to the Lady of the Springs, who is a goddess, a ghost or a bathhouse keeper, depending on who tells it. Offerings here are always salt, never coin. ‘Leeches fear salt, ghosts fear lamps, and nobody fears the Lady until it is too late,’ the guides say, and laugh, and glance toward the Gorge.",
+        text: "A raised island of packed earth, ringed with sacks of salt gone hard as stone, where marsh guides sleep when the water rises. In its middle stands a tiny shrine to the Lady of the Springs, who is a goddess, a ghost or a bathhouse keeper, depending on who tells it. Offerings here are always salt, never coin. “Leeches fear salt, ghosts fear lamps, and nobody fears the Lady until it is too late,” the guides say, and laugh, and glance toward the Gorge.",
       },
     ],
     arrival: {
@@ -157,7 +157,7 @@ export const ROUTES: RouteLore[] = [
     waypoints: [
       {
         name: "The Smugglers’ Teahouse",
-        text: "A crooked teahouse wedged into the cliff where the goat path leaves the trade road, selling bitter tea, rope and lamp oil, and no questions. Its walls are papered with harbour notices offering rewards for Black-Lamp smugglers, each one neatly annotated with the week’s price of heartstones. The owner is a one-eyed woman with a shuttered lamp on the counter. Ask her the way down and she charges you twice for the tea, then says: ‘Walk slowly, carry a light, take nothing that is kept.’",
+        text: "A crooked teahouse wedged into the cliff where the goat path leaves the trade road, selling bitter tea, rope and lamp oil, and no questions. Its walls are papered with harbour notices offering rewards for Black-Lamp smugglers, each one neatly annotated with the week’s price of heartstones. The owner is a one-eyed woman with a shuttered lamp on the counter. Ask her the way down and she charges you twice for the tea, then says: “Walk slowly, carry a light, take nothing that is kept.”",
       },
       {
         name: "The Sentry Door",

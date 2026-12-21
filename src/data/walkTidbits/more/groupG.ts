@@ -21,7 +21,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       text: "Dusk catches you in a pine wood on the ridge, where a woodcutter has left an unlit lantern on a hook. Ye Mo lights it with a flick of her nail before you can, and stands a while in its small glow. “Shu Yao lights one outside my door every night. Four hundred years.” The court has gone out of her voice. “Before her, I lit it myself, and told the court it was so assassins could see their way. The cage was very dark when they lowered it.”",
       choices: [
         { label: "Promise a lamp will burn wherever she sleeps", tone: "right", r: 2, qi: 20, trust: 5, msg: "She said that was a promise for children, and then asked, quite seriously, whether you meant it." },
-        { label: "Blow it out and stand close to her in the dark", tone: "demon", d: 2, qi: 22, affection: 5, msg: "She did not move for a long breath, then laughed low and called you the only assassin she ever invited." },
+        { label: "Blow it out and stand close in the dark", tone: "demon", d: 2, qi: 22, affection: 5, msg: "She did not move for a long breath, then laughed low and called you the only assassin she ever invited." },
         { label: "Trim the wick and carry it down for her", tone: "neutral", qi: 24, affection: 3, trust: 2, msg: "You carried it to the foot of the ridge, and she walked on the lit side the whole way." },
       ],
     },
@@ -44,8 +44,8 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       text: "Moonlight lies flat and silver on a high meadow, and Ye Mo steps out of her jewelled slippers into the grass. “In the cage they taught us one dance. For the emperor, or for whoever bought us.” She lifts her arms, and the old steps come back slow and exact, obsidian silk turning in the light. Then she stops in the middle of a turn. “Twelve hundred years, and I have never danced it for anyone who was not buying.” She looks at you. “Do not pay me. Just watch.”",
       choices: [
         { label: "Watch, and say nothing until she is finished", tone: "right", r: 2, qi: 26, trust: 4, affection: 4, msg: "She danced it to the end for the first time in twelve centuries, then came to sit against your shoulder." },
-        { label: "Take her hand and dance the second part with her", tone: "demon", d: 2, qi: 24, affection: 6, msg: "The dance had no second part, so she invented one on the spot, and kept your hand long after." },
-        { label: "Pick up her slippers and keep them from the dew", tone: "neutral", qi: 30, affection: 3, trust: 3, skillXp: { skill: "rites", amount: 30 }, msg: "She finished barefoot and wet to the ankle, and laughed when you handed back two perfectly dry slippers." },
+        { label: "Take her hand and dance the second part", tone: "demon", d: 2, qi: 24, affection: 6, msg: "The dance had no second part, so she invented one on the spot, and kept your hand long after." },
+        { label: "Keep her slippers out of the dew", tone: "neutral", qi: 30, affection: 3, trust: 3, skillXp: { skill: "rites", amount: 30 }, msg: "She finished barefoot and wet to the ankle, and laughed when you handed back two perfectly dry slippers." },
       ],
     },
   ],
@@ -69,7 +69,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       title: "A Borrowed Birthday",
       text: "Meltwater runs loud in every gully, and the first green shows through the snow. Shen Yi stops by a stream to look at it. “Foundlings have no birthdays. At seven this one chose one in secret: the day the ice breaks on the Pavilion cistern.” Her voice is careful. “Every year she has kept it with one rice ball, eaten alone, behind the bell tower.” A pause. “It was nine days ago. This one ate it by the Mountain Gate. You were asleep.”",
       choices: [
-        { label: "Promise she will never eat that rice ball alone again", tone: "right", r: 2, qi: 22, trust: 5, msg: "She said a promise of that size required a rite, and began drafting one on the spot." },
+        { label: "Promise she'll never eat it alone again", tone: "right", r: 2, qi: 22, trust: 5, msg: "She said a promise of that size required a rite, and began drafting one on the spot." },
         { label: "Declare today her birthday, by the Sect Master's decree", tone: "demon", d: 2, qi: 20, affection: 5, msg: "She objected that it was nine days wrong, then accepted every congratulation you could think of." },
         { label: "Buy rice balls in the village for you both", tone: "neutral", qi: 24, affection: 3, trust: 2, skillXp: { skill: "cooking", amount: 25 }, msg: "You ate them on the stream bank, and she judged yours slightly better made than her own." },
       ],
@@ -80,8 +80,8 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       title: "Without a Hand",
       text: "In a village below the ridge a smith is quenching a new blade, and Shen Yi stops at the hiss of the steam. She watches him lay it on the anvil to cool. “A sword has no conscience, Sect Master. It is only as just as the hand that holds it.” Her own hand rests on her hilt. “For nineteen years this one was a sword. She is afraid she has not stopped being one. That she is only waiting, very politely, for a new hand.”",
       choices: [
-        { label: "Tell her no hand ever made her judge the Tribunal", tone: "right", r: 3, qi: 26, trust: 5, msg: "She turned the words over for a long while, then took her hand from the hilt of her own accord." },
-        { label: "Take her sword hand and tell her it is hers alone", tone: "demon", d: 2, qi: 24, affection: 6, msg: "She looked at your fingers round hers and said, very quietly, that this one would decide what that meant." },
+        { label: "Say she judged the Tribunal by her own hand", tone: "right", r: 3, qi: 26, trust: 5, msg: "She turned the words over for a long while, then took her hand from the hilt of her own accord." },
+        { label: "Take her sword hand and call it hers", tone: "demon", d: 2, qi: 24, affection: 6, msg: "She looked at your fingers round hers and said, very quietly, that this one would decide what that meant." },
         { label: "Ask the smith what a blade needs besides a hand", tone: "neutral", qi: 28, affection: 2, trust: 3, skillXp: { skill: "forging", amount: 30 }, msg: "A good temper, the smith said, and a scabbard to rest in, and she wrote down both answers." },
       ],
     },
@@ -130,8 +130,8 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       text: "The trail skirts a narrow valley where every sound comes back twice. Qing Mo stands at its lip a long time before she speaks. “I am the only one who remembers Qing Yan. I have her name, her face, the way she skipped stones.” Her voice is level. “Her voice is going. I noticed it last winter. The record keeps names, never voices.” She draws a breath and calls her sister's name into the valley. It comes back twice, in her own voice.",
       choices: [
         { label: "Ask her to tell you how Qing Yan laughed", tone: "right", r: 2, qi: 26, trust: 5, msg: "She described the laugh so exactly that for a moment, on the valley's lip, you both nearly heard it." },
-        { label: "Call the name with her, so it returns in two voices", tone: "demon", d: 2, qi: 24, affection: 6, msg: "The valley gave the name back in both your voices, and she held your sleeve until the echo died." },
-        { label: "Suggest she set the voice down in writing, in detail", tone: "neutral", qi: 30, affection: 3, trust: 3, skillXp: { skill: "scribing", amount: 35 }, msg: "She filled four pages by the summit, and said it was the hardest entry she had ever made." },
+        { label: "Call the name with her, in two voices", tone: "demon", d: 2, qi: 24, affection: 6, msg: "The valley gave the name back in both your voices, and she held your sleeve until the echo died." },
+        { label: "Suggest she write the voice down in detail", tone: "neutral", qi: 30, affection: 3, trust: 3, skillXp: { skill: "scribing", amount: 35 }, msg: "She filled four pages by the summit, and said it was the hardest entry she had ever made." },
       ],
     },
     {
@@ -166,7 +166,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       title: "A Poem on the Wall",
       text: "Rain drives you into a teahouse on the pass, and on its smoky wall someone has painted a short poem about osmanthus wine and a lazy moon. Empress Hua Qing reads it, sets down her cup and says, perfectly flat, that it is a bad poem. “I wrote it. Two thousand years ago, under another name: the Hermit of the Lower Terrace.” She regards it with grim affection. “There are nineteen more, all worse. If you find them, villain, I shall deny each one personally.”",
       choices: [
-        { label: "Tell her the moon in it is not lazy, only patient", tone: "right", r: 2, qi: 20, trust: 5, msg: "She considered your reading at length and said it was wrong, and better than what she had meant." },
+        { label: "Say the moon is not lazy, only patient", tone: "right", r: 2, qi: 20, trust: 5, msg: "She considered your reading at length and said it was wrong, and better than what she had meant." },
         { label: "Recite it aloud to the whole teahouse", tone: "demon", d: 2, qi: 22, affection: 5, msg: "The teahouse applauded the hermit, and the Empress applauded too, with an expression of great and terrible patience." },
         { label: "Ask the owner what he would take for the wall", tone: "neutral", qi: 24, affection: 3, trust: 2, skillXp: { skill: "scribing", amount: 25 }, msg: "The owner would not sell, so you copied it out instead, and she corrected two of her own lines." },
       ],
@@ -179,7 +179,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       text: "A great pine has come down across the winter trail, roots and all, though no storm touched it. Empress Hua Qing stands looking at it. “Old trees do that. They are not felled. One morning they simply stop holding on.” She does not step over it. “Three thousand years I have feared one thing, villain. Not Cang. Not poison. That one morning I shall want to set the crown down, and it will be Heaven's wish and not mine, and I shall not know the difference.”",
       choices: [
         { label: "Promise to tell her the difference, if it comes", tone: "right", r: 3, qi: 28, trust: 5, msg: "She looked at you a long while and said it was the only counsel she had ever accepted without amendment." },
-        { label: "Tell her you would take the crown from Heaven first", tone: "demon", d: 2, qi: 26, affection: 6, msg: "She said that was treason against two thrones at once, and walked beside you as though it pleased her." },
+        { label: "Say you'd take the crown from Heaven first", tone: "demon", d: 2, qi: 26, affection: 6, msg: "She said that was treason against two thrones at once, and walked beside you as though it pleased her." },
         { label: "Clear the trunk from the trail together", tone: "neutral", qi: 30, affection: 2, trust: 3, skillXp: { skill: "logging", amount: 30 }, msg: "She took the far end of the saw without being asked, and did not once admit to being tired." },
       ],
     },
@@ -240,7 +240,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       text: "Snow lies new and unmarked on the ridge at dawn, and Xing Lan walks beside you without reciting the day's draft. At the first pine she stops. “I don't dream. The Script doesn't draft dreams, and I gave mine up at six.” She looks at the snow, not at you. “Last night I dreamed. It was very dull. You were peeling an orange, badly, and talking about the weather.” Her breath clouds. “I woke up and wept, {name}. I didn't know why. I think I know now.”",
       choices: [
         { label: "Promise her a hundred dull mornings like it", tone: "right", r: 2, qi: 30, trust: 4, affection: 4, msg: "She called a hundred an unambitious number, and amended it, with your agreement, to all of them." },
-        { label: "Ask if she would like to dream of you again tonight", tone: "demon", d: 2, qi: 26, affection: 6, msg: "She went pink to the ears and said she could not foresee it, which was, she admitted, the point." },
+        { label: "Ask if she'd like to dream of you tonight", tone: "demon", d: 2, qi: 26, affection: 6, msg: "She went pink to the ears and said she could not foresee it, which was, she admitted, the point." },
         { label: "Talk about the weather, badly, as in her dream", tone: "neutral", qi: 32, affection: 3, trust: 3, msg: "You discussed the snow with great tedium, and she laughed until she had to lean on the pine." },
       ],
     },
@@ -277,7 +277,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       title: "After the Climb",
       text: "A red moon lifts over the eastern ridge, and Chi Yue sits on a boulder with her chin in her hand, watching it climb. “Thirty thousand years I've been climbing, boy. Toward Heaven, toward whoever wrote that first page.” She is quiet a while. “Do you know what frightens me? Not losing. Winning. If the sky came down tomorrow, I'd have nothing to do with my mornings.” She laughs, short. “A goat-girl with no mountain. Imagine it.”",
       choices: [
-        { label: "Tell her you will make her mornings worth having", tone: "right", r: 2, qi: 28, trust: 5, msg: "She called it a reckless promise to make a woman with thirty thousand years of mornings, and accepted it." },
+        { label: "Promise to make her mornings worth having", tone: "right", r: 2, qi: 28, trust: 5, msg: "She called it a reckless promise to make a woman with thirty thousand years of mornings, and accepted it." },
         { label: "Tell her you'll find her a higher mountain", tone: "demon", d: 2, qi: 26, affection: 6, msg: "She grinned like a girl at the red moon, and asked which one you had in mind." },
         { label: "Ask what her mornings were before the climb", tone: "neutral", qi: 30, affection: 3, trust: 3, skillXp: { skill: "vitality", amount: 30 }, msg: "Goats, she said, and milk, and sleeping in the sun, and she looked as though she missed them." },
       ],
@@ -288,8 +288,8 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       title: "Look Back",
       text: "At the top of the trail, where it falls away toward Cloudpeak, Chi Yue stops you with a hand on your sleeve. “Ten thousand years ago you refused me, very politely, and bowed, and walked away along the rim.” Her voice is unhurried and very low. “I watched you all the way. You never once looked back.” She lets go. “Walk down ten paces, boy. Then turn round.” You do. She is standing exactly where you left her, smiling as you have never seen her smile.",
       choices: [
-        { label: "Walk back up to her, slowly, and take her hand", tone: "right", r: 2, qi: 30, trust: 4, affection: 4, msg: "She held on as if ten thousand years were nothing, and said that was the answer she had wanted then." },
-        { label: "Tell her you will never walk away from her again", tone: "demon", d: 3, qi: 28, affection: 6, msg: "Her eyes burned crimson and delighted, and she said she would hold you to it past the end of the world." },
+        { label: "Walk back up and take her hand", tone: "right", r: 2, qi: 30, trust: 4, affection: 4, msg: "She held on as if ten thousand years were nothing, and said that was the answer she had wanted then." },
+        { label: "Swear never to walk away from her again", tone: "demon", d: 3, qi: 28, affection: 6, msg: "Her eyes burned crimson and delighted, and she said she would hold you to it past the end of the world." },
         { label: "Bow to her, exactly as you did then", tone: "neutral", qi: 32, affection: 3, trust: 3, msg: "She bowed back for the first time in thirty thousand years, and laughed at herself all the way down." },
       ],
     },

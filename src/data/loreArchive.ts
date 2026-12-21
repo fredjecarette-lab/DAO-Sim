@@ -1583,7 +1583,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       galleryTotal: 1,
       unlockHint: "Appears here once you have seen it in the game",
       summary: `${scene.subtitle}: environmental backdrop displayed during cultivation, sect life, and dialogues.`,
-      loreText: `${scene.title} captures ${scene.subtitle.toLowerCase()} across shifting mists and lantern light.`,
+      loreText: `${scene.subtitle.split(" · ").join(", ")}, caught in shifting mist and lantern light.`,
       traitsOrSpecs: [scene.subtitle],
       spoilsOrEffects: "Environmental Scenic Illustration",
       imageUrl: scene.imageUrl,

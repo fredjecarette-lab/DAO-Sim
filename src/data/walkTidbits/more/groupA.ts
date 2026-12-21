@@ -43,7 +43,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       title: "A Letter That Says Happy",
       text: "At the wayside shrine where couriers collect letters for Azure Mist, Lin Yue stands holding one and does not put it in the box. “It's to Fairy Yun Xi. I write every new moon.” Her thumb smooths the seal. “This one says I'm happy. I wrote it a month ago and couldn't send it. Things go wrong when I'm happy... they always have.” She takes your hand and lays it over hers on the letter. “If I send it with you here, {name}, nothing can.”",
       choices: [
-        { label: "Post it with her, and wait until the courier comes", tone: "right", r: 3, qi: 36, trust: 6, msg: "The courier came at dusk, and she watched the letter go without once letting go of your hand." },
+        { label: "Post it with her and wait for the courier", tone: "right", r: 3, qi: 36, trust: 6, msg: "The courier came at dusk, and she watched the letter go without once letting go of your hand." },
         { label: "Add a line of your own before she sends it", tone: "demon", d: 2, qi: 38, affection: 6, msg: "She read your line, went scarlet to the ears, and sent it anyway, which she called the bravest thing she had done." },
         { label: "Point out that it's already a month late", tone: "neutral", qi: 34, affection: 4, trust: 3, msg: "She laughed, said Fairy Yun Xi would scold her for the delay, and posted it at once." },
       ],
@@ -91,7 +91,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       title: "The Song in the Dark",
       text: "A cold night on the ridge, stars thick as spilled salt, and Wan'er has her head on your shoulder under one cloak. “My mother sang to me in the dark. Only in the dark; Father's house had no ear for the ninth girl.” Her fan lies forgotten in her lap. “I learned every song. I've never sung one since.” A long breath. “No audience tonight. Just you.” Then, very low and a little off-key, Wan'er sings.",
       choices: [
-        { label: "Listen without a word until the song ends", tone: "right", r: 3, qi: 36, trust: 6, msg: "When it ended she stayed very quiet, then whispered that it was the first time one had ever been finished." },
+        { label: "Listen without a word until the song ends", tone: "right", r: 3, qi: 36, trust: 6, msg: "When it ended she stayed very quiet, then whispered that no one had ever heard one of her songs to the end before." },
         { label: "Ask her to sing it again, and closer", tone: "demon", d: 2, qi: 38, affection: 6, msg: "She sang it again against your throat, slower, and did not once ask how she had sounded." },
         { label: "Hum the tune back to her, badly", tone: "neutral", qi: 34, affection: 4, trust: 3, msg: "She corrected you on every note, laughing into your collar, until the two of you had it right." },
       ],
@@ -116,9 +116,9 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       title: "The Sweeper's Bun",
       text: "An old sweeper is clearing autumn leaves from a ruined shrine's steps, and Su Qingxue bows to him far more deeply than he expects. When you have passed, she explains. “Point one: at ten I ran from Azure Peak. I reached the bottom of the great stair and sat there until dawn, because I did not know where else to go.” She walks on. “Point two: the gate sweeper gave me a steamed bun and never reported it. Point three: I send him tea every winter. Unsigned.”",
       choices: [
-        { label: "Go back and press a coin into the sweeper's hand", tone: "right", r: 2, qi: 24, trust: 5, msg: "She watched you do it and said nothing, and walked a little closer for the rest of the day." },
-        { label: "Ask where she would have run, if she had kept going", tone: "demon", d: 2, qi: 26, affection: 5, msg: "She thought a long time, then said somewhere like Cloudpeak, and refused to number the remark." },
-        { label: "Ask whether the bun was any good", tone: "neutral", qi: 22, affection: 3, trust: 2, skillXp: { skill: "cooking", amount: 25 }, msg: "She said it was the best she has ever eaten, and that she has judged every bun since against it." },
+        { label: "Press a coin into the sweeper's hand", tone: "right", r: 2, qi: 24, trust: 5, msg: "She watched you do it and said nothing, and walked a little closer for the rest of the day." },
+        { label: "Ask where she'd have run to", tone: "demon", d: 2, qi: 26, affection: 5, msg: "She thought a long time, then said somewhere like Cloudpeak, and refused to number the remark." },
+        { label: "Ask whether the bun was any good", tone: "neutral", qi: 22, affection: 3, trust: 2, skillXp: { skill: "cooking", amount: 25 }, msg: "She said it was the best she had ever eaten, and that she had judged every bun since against it." },
       ],
     },
     {
@@ -176,8 +176,8 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       title: "Letter Unopened",
       text: "Far below, a river town has hung its dyed cloth along the bank to dry, long ribbons of indigo moving in the summer wind. Shen Lian watches them a long while. “When they made me senior disciple, I wrote to my father. It came back unopened.” Her fingers find a loose thread on her sleeve. “For a century I was proud he never cared. Then one night it struck me, child: I never once asked if he could read.” She lets the thread go. “Someday I'd like to find his vat.”",
       choices: [
-        { label: "Promise to go with her when she looks for it", tone: "right", r: 3, qi: 32, trust: 6, msg: "She said nothing for a long while, then told you which river it was, which she has told no one." },
-        { label: "Say you'll buy the whole town if the vat is gone", tone: "demon", d: 2, qi: 34, affection: 6, msg: "She laughed, called you a spoilt little Sovereign, and took your arm all the way down the slope." },
+        { label: "Promise to go with her to find it", tone: "right", r: 3, qi: 32, trust: 6, msg: "She said nothing for a long while, then told you which river it was, which she had told no one." },
+        { label: "Say you'll buy the town if the vat's gone", tone: "demon", d: 2, qi: 34, affection: 6, msg: "She laughed, called you a spoilt little Sovereign, and took your arm all the way down the slope." },
         { label: "Ask what colour she would dye first", tone: "neutral", qi: 28, affection: 3, trust: 3, msg: "She said indigo at once, and spent the rest of the walk describing the exact blue." },
       ],
     },
@@ -213,8 +213,8 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       text: "Snow lies thin on the trail, and Bai Ruoxi stops to rub her left foot through the boot, scowling. “Toes go white in the cold. Old injury.” She does not elaborate. Then she does. “Night I was expelled. Boots were clan-made. The elders took them back.” Flat. “Eleven li on snow. A yak herder gave me straw sandals. Would not take payment.” She stands. “I do not tell this. It sounds like pity. It is not. It is a fact about toes.”",
       choices: [
         { label: "Warm her foot in your hands at the next rest", tone: "right", r: 2, qi: 24, trust: 5, msg: "She endured it with her jaw set, glaring at the sky, and did not take her foot back for a long while." },
-        { label: "Say you'll walk to Frostveil and take the boots back", tone: "demon", d: 2, qi: 26, affection: 5, msg: "She snorted, then considered it seriously for half a li, which was its own kind of answer." },
-        { label: "Teach her to push qi into her toes against the cold", tone: "neutral", qi: 22, affection: 2, trust: 3, skillXp: { skill: "vitality", amount: 30 }, msg: "She had it in three tries, and spent the rest of the walk smugly flexing her toes." },
+        { label: "Offer to march on Frostveil for the boots", tone: "demon", d: 2, qi: 26, affection: 5, msg: "She snorted, then considered it seriously for half a li, which was its own kind of answer." },
+        { label: "Teach her to push qi into cold toes", tone: "neutral", qi: 22, affection: 2, trust: 3, skillXp: { skill: "vitality", amount: 30 }, msg: "She had it in three tries, and spent the rest of the walk smugly flexing her toes." },
       ],
     },
     {
@@ -224,7 +224,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       title: "A Student, One Day",
       text: "In a village below, two small girls are fighting with sticks for swords, badly and with great joy. Bai Ruoxi watches without blinking. “Left one drops her guard. Right one is brave.” A long silence. “I want a student. One day.” She says it like a defeat. “I would teach her the stair. Not the snow.” Her jaw works. “Grandmother was hard. I loved her anyway. I do not know how.” She looks at you. “Afraid I would be hard. And not loved anyway. Do not answer quickly.”",
       choices: [
-        { label: "Take your time, then tell her the girl would love her", tone: "right", r: 3, qi: 32, trust: 6, msg: "She looked at the village a long while after you answered, and her shoulders came down a little." },
+        { label: "Think it over, then say she'd be loved", tone: "right", r: 3, qi: 32, trust: 6, msg: "She looked at the village a long while after you answered, and her shoulders came down a little." },
         { label: "Go down and recruit the brave one on the spot", tone: "demon", d: 2, qi: 34, affection: 5, msg: "The girl's mother laughed you both off; Bai Ruoxi said next year, then, and plainly meant it." },
         { label: "Point out she has already corrected both guards", tone: "neutral", qi: 28, affection: 3, trust: 3, skillXp: { skill: "might", amount: 30 }, msg: "She frowned, conceded it was a habit, and called a correction down to the left one anyway." },
       ],
@@ -235,7 +235,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       title: "Face to Face",
       text: "Night on the ridge, a small fire, and Bai Ruoxi does something you have never seen: she lays her glaive down out of reach. Then she sits with her back against yours, as soldiers do on watch. Minutes pass. “Back to back is for fighting,” she says. “Every fire since Frostveil, I sat like this.” She turns around. Faces you. Her knees touch yours. “Not fighting now. Not with you.” She holds your eyes. “Do not make it soft. It already is.”",
       choices: [
-        { label: "Hold still and let her look as long as she likes", tone: "right", r: 3, qi: 36, trust: 6, msg: "She looked until the fire burned low, then leaned her forehead against yours and fell asleep." },
+        { label: "Hold still and let her look", tone: "right", r: 3, qi: 36, trust: 6, msg: "She looked until the fire burned low, then leaned her forehead against yours and fell asleep." },
         { label: "Pull her the last inch closer", tone: "demon", d: 2, qi: 38, affection: 6, msg: "She came the last inch on her own, glaring as if you had taken the initiative, and stayed." },
         { label: "Push the glaive a little further away", tone: "neutral", qi: 34, affection: 4, trust: 3, msg: "She watched you do it, snorted once, and did not reach for it all night." },
       ],
@@ -261,7 +261,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       text: "Drums rise from a village below, where the farmers dance the spring planting in two long lines. Gu Qingcheng watches with the expression of a creditor. “I will tell you the one thing I ever failed, Sect Master. Dance.” She sips from her flask. “Two years of lessons, to please the Patriarch. The dance mistress wept before the Empress. She said I danced like a woman auditing the floor.” A dry pause. “So he set me to copying instead. My feet bought my career.”",
       choices: [
         { label: "Ask her to dance one line with you anyway", tone: "right", r: 2, qi: 24, trust: 5, msg: "She danced it badly, precisely and with total dignity, and did not once look at her feet." },
-        { label: "Offer to pay handsomely to watch her audit a floor", tone: "demon", d: 2, qi: 26, affection: 5, msg: "She named a ruinous price, accepted your counter-offer, and audited the floor with you until sunset." },
+        { label: "Pay handsomely to watch her audit a floor", tone: "demon", d: 2, qi: 26, affection: 5, msg: "She named a ruinous price, accepted your counter-offer, and audited the floor with you until sunset." },
         { label: "Point out that she walks in perfect time", tone: "neutral", qi: 22, affection: 3, trust: 2, msg: "She considered this, conceded the point, and added a line to her ledger that she would not let you read." },
       ],
     },
@@ -272,8 +272,8 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       text: "Rain drums on the shrine roof where you wait out the storm, and Gu Qingcheng traces characters in the dust on the altar with one finger. Beautiful, even, perfect. She looks at them with distaste. “After I left the Citadel, I tried for a year to change my hand. I could not. Every letter I write, my lord, is in the hand the Patriarch owned.” She wipes them away. “I fear that was all I was ever worth. A hand.” Then, very evenly: “Tell me what else.”",
       choices: [
         { label: "Tell her what else, plainly, one item at a time", tone: "right", r: 3, qi: 32, trust: 6, msg: "She listened without interrupting, which she never does, and asked for the list again in writing." },
-        { label: "Take her hand and say it is yours now, not his", tone: "demon", d: 2, qi: 34, affection: 6, msg: "She called the terms unacceptable and did not withdraw her hand until the rain stopped." },
-        { label: "Write a line in the dust in your own poor hand", tone: "neutral", qi: 28, affection: 3, trust: 3, skillXp: { skill: "scribing", amount: 30 }, msg: "She corrected four of your strokes, then left your clumsy line on the altar for the next pilgrim." },
+        { label: "Take her hand: it's yours now, not his", tone: "demon", d: 2, qi: 34, affection: 6, msg: "She called the terms unacceptable and did not withdraw her hand until the rain stopped." },
+        { label: "Write a line in your own poor hand", tone: "neutral", qi: 28, affection: 3, trust: 3, skillXp: { skill: "scribing", amount: 30 }, msg: "She corrected four of your strokes, then left your clumsy line on the altar for the next pilgrim." },
       ],
     },
     {
@@ -285,7 +285,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       choices: [
         { label: "Tell her you don't need to search, and never will", tone: "right", r: 3, qi: 36, trust: 6, msg: "She looked at you a long moment, then laughed softly and admitted she had hoped you would say exactly that." },
         { label: "Search, slowly and very thoroughly", tone: "demon", d: 2, qi: 38, affection: 6, msg: "You found nothing in either sleeve, and she declared the audit satisfactory, a little out of breath." },
-        { label: "Ask where she keeps her coin purse now", tone: "neutral", qi: 34, affection: 4, trust: 3, stones: 30, msg: "She said in your pocket, my lord, and slipped it there before you could object." },
+        { label: "Ask where she keeps her coin purse now", tone: "neutral", qi: 34, affection: 4, trust: 3, stones: 30, msg: "“In your pocket, my lord,” she said, and slipped it there before you could object." },
       ],
     },
   ],

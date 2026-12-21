@@ -35,7 +35,7 @@ export const WORK_TOGETHER_D: Record<string, WorkTogetherDef> = {
       },
       {
         title: "Rain on Lantern Paper",
-        text: "The rain begins in the tenth hour, and you share one oiled umbrella on the bank while the drops tick and hiss on her lantern paper. Shu Yao does not drift away to keep herself dry. Her cool fingers rest on your wrist, and for once she does not pretend she was always standing there. The float dips. The line sings tight. She sets her hands over yours on the rod, cold as river stones, and together you bring up a fish as long as your forearm, its scales flashing every colour of her lanterns. She laughs, so softly the rain nearly takes it. “This one has waited at a great many water’s edges,” she says, watching the far bank as if something has finally left it. “This is the first she did not want to leave.”",
+        text: "One evening the rain catches you on the bank, and you share one oiled umbrella on the bank while the drops tick and hiss on her lantern paper. Shu Yao does not drift away to keep herself dry. Her cool fingers rest on your wrist, and for once she does not pretend she was always standing there. The float dips. The line sings tight. She sets her hands over yours on the rod, cold as river stones, and together you bring up a fish as long as your forearm, its scales flashing every colour of her lanterns. She laughs, so softly the rain nearly takes it. “This one has waited at a great many water’s edges,” she says, watching the far bank as if something has finally left it. “This is the first she did not want to leave.”",
       },
     ],
     keepsake: {
@@ -55,7 +55,7 @@ export const WORK_TOGETHER_D: Record<string, WorkTogetherDef> = {
       },
       {
         title: "The Second Cup",
-        text: "Ten hours of snares, and the evening fire spits fat from the hare you are both turning. Yan Luo skins the second with clean, patient strokes and pegs the hide out to dry beside your own, which he corrects without comment. Then he does something no one in the Abyss has seen: he uncorks his blood-wine, pours his one cup, and pours another. He hands it to you. “One cup only. That is my rule.” He considers the second cup. “It appears I have amended it.” He opens the ledger and shows you the new column. It is headed Kept, and there are already eleven marks in it. “Two hundred years I filled one side of this book,” he says. “You have given me cause to start the other.” Then he laughs, low, and every bird in the trees takes flight.",
+        text: "Weeks of snares later, the evening fire spits fat from the hare you are both turning. Yan Luo skins the second with clean, patient strokes and pegs the hide out to dry beside your own, which he corrects without comment. Then he does something no one in the Abyss has seen: he uncorks his blood-wine, pours his one cup, and pours another. He hands it to you. “One cup only. That is my rule.” He considers the second cup. “It appears I have amended it.” He opens the ledger and shows you the new column. It is headed Kept, and there are already eleven marks in it. “Two hundred years I filled one side of this book,” he says. “You have given me cause to start the other.” Then he laughs, low, and every bird in the trees takes flight.",
       },
     ],
     keepsake: {
@@ -75,7 +75,7 @@ export const WORK_TOGETHER_D: Record<string, WorkTogetherDef> = {
       },
       {
         title: "Two Hands, One Seal",
-        text: "By the tenth hour the pavilion smells of orchid and cinnabar, and Ye Mo has stopped saying “we” entirely. She draws your hand to the paper and sets hers over it, one gilded nail resting on your knuckle. “Together,” she says. “I want to see who leads.” Neither of you does. The brush moves as if it has always known the stroke, and the seal blazes so bright the lamp gutters. She is very close; her shoulder rests against yours and she does not move it. She takes the ivory tablet from her sleeve, the one where she tallies every time you surprise her, and lifts her stylus. Then she sets it down unmarked. “No,” she murmurs. “That one I’ll keep somewhere you can’t count it, villain.”",
+        text: "Late in her visit the pavilion smells of orchid and cinnabar, and Ye Mo has stopped saying “we” entirely. She draws your hand to the paper and sets hers over it, one gilded nail resting on your knuckle. “Together,” she says. “I want to see who leads.” Neither of you does. The brush moves as if it has always known the stroke, and the seal blazes so bright the lamp gutters. She is very close; her shoulder rests against yours and she does not move it. She takes the ivory tablet from her sleeve, the one where she tallies every time you surprise her, and lifts her stylus. Then she sets it down unmarked. “No,” she murmurs. “That one I’ll keep somewhere you can’t count it, villain.”",
       },
     ],
     keepsake: {
@@ -115,7 +115,7 @@ export const WORK_TOGETHER_D: Record<string, WorkTogetherDef> = {
       },
       {
         title: "An Annotation Too High",
-        text: "Midnight, the tenth hour, and only one lamp left burning. Qing Mo has given up on paper and is drawing small ink lotuses up the inside of your wrist while you brush. “Annotations,” she says, as she always does. Tonight they climb past your elbow. You finish a seal; she reads it with a critic’s frown. “In my Annals your name will not sit still. The ink crawls whenever I write you.” She dips her brush, takes your palm, and writes a single character in it, small and careful, the way she would write a word she meant to keep. It does not crawl. She closes your fingers over it before you can read it. “A footnote,” she says, a little unsteadily, rising with her sleeves held very straight. “You may read it after I’ve gone to bed. Not before.”",
+        text: "Midnight, and only one lamp left burning. Qing Mo has given up on paper and is drawing small ink lotuses up the inside of your wrist while you brush. “Annotations,” she says, as she always does. Tonight they climb past your elbow. You finish a seal; she reads it with a critic’s frown. “In my Annals your name will not sit still. The ink crawls whenever I write you.” She dips her brush, takes your palm, and writes a single character in it, small and careful, the way she would write a word she meant to keep. It does not crawl. She closes your fingers over it before you can read it. “A footnote,” she says, a little unsteadily, rising with her sleeves held very straight. “You may read it after I’ve gone to bed. Not before.”",
       },
     ],
     keepsake: {
@@ -135,7 +135,7 @@ export const WORK_TOGETHER_D: Record<string, WorkTogetherDef> = {
       },
       {
         title: "A Brother’s Beat",
-        text: "By the tenth hour neither of you counts any more. Your hammer and his sledge fall in a rhythm that needs no word, and the starsteel moves under it like river clay. Ling Xiao wipes soot from his jaw with the back of his wrist. “In the Legions we had a name for this,” he says. “Two men at an anvil who no longer need to count. A brother’s beat.” He does not look up from the work, and you do not make him. Late, the blade cools on the rack: plain, sound, unnamed. “Soldiers name weapons for what they have killed,” he says. “This one has killed nothing. Leave it nameless a while.” Then, so dry you nearly miss it: “Though if it cuts a weed, I expect a full report.”",
+        text: "These days neither of you counts any more. Your hammer and his sledge fall in a rhythm that needs no word, and the starsteel moves under it like river clay. Ling Xiao wipes soot from his jaw with the back of his wrist. “In the Legions we had a name for this,” he says. “Two men at an anvil who no longer need to count. A brother’s beat.” He does not look up from the work, and you do not make him. Late, the blade cools on the rack: plain, sound, unnamed. “Soldiers name weapons for what they have killed,” he says. “This one has killed nothing. Leave it nameless a while.” Then, so dry you nearly miss it: “Though if it cuts a weed, I expect a full report.”",
       },
     ],
     keepsake: {
@@ -155,7 +155,7 @@ export const WORK_TOGETHER_D: Record<string, WorkTogetherDef> = {
       },
       {
         title: "The Hour of the Rat",
-        text: "Midnight, the hour he loves best, and the tenth hour you have brewed together. Tonight Mo Qing does not tell you anything at all. He sits with his tea, two fingers tapping a slow rhythm on the bench, and lets you work the fire alone. The cauldron hums. You add the herbs when the sound turns, without thinking about it, and the pill that rises is round and pale as a pearl. He listens to it settle in the dish, and his fingers go still. “Your hands remember things your head was made to forget,” he says softly. “I watched the sky for two hundred years waiting for one star.” He pours you a cup, very carefully. “I did not expect it to brew such a fine pill. Drink, young master. You have earned it.”",
+        text: "Midnight, the hour he loves best, and you have brewed together many times now. Tonight Mo Qing does not tell you anything at all. He sits with his tea, two fingers tapping a slow rhythm on the bench, and lets you work the fire alone. The cauldron hums. You add the herbs when the sound turns, without thinking about it, and the pill that rises is round and pale as a pearl. He listens to it settle in the dish, and his fingers go still. “Your hands remember things your head was made to forget,” he says softly. “I watched the sky for two hundred years waiting for one star.” He pours you a cup, very carefully. “I did not expect it to brew such a fine pill. Drink, young master. You have earned it.”",
       },
     ],
     keepsake: {
@@ -175,7 +175,7 @@ export const WORK_TOGETHER_D: Record<string, WorkTogetherDef> = {
       },
       {
         title: "The Row She Planted",
-        text: "Harvest, after ten hours on the terraces, and her row has come up taller than any other, the leaves glowing faintly jade in the evening light. Hua Qing cuts the stems with brisk, exact strokes and lays them in your basket. Afterwards she sits on the terrace wall beside you and pours celestial nectar into two plain clay cups. She does not tell you what she feels; she has never once done that. Instead she tells you what she will do. “I will come back next season,” she says. “And the one after that. You will keep this row for me, villain, and you will not let anyone else weed it.” Her hand settles over yours on the wall, dry and warm, and stays there. “That,” she says, “was not a request.”",
+        text: "Harvest, after a season on the terraces, and her row has come up taller than any other, the leaves glowing faintly jade in the evening light. Hua Qing cuts the stems with brisk, exact strokes and lays them in your basket. Afterwards she sits on the terrace wall beside you and pours celestial nectar into two plain clay cups. She does not tell you what she feels; she has never once done that. Instead she tells you what she will do. “I will come back next season,” she says. “And the one after that. You will keep this row for me, villain, and you will not let anyone else weed it.” Her hand settles over yours on the wall, dry and warm, and stays there. “That,” she says, “was not a request.”",
       },
     ],
     keepsake: {
@@ -195,7 +195,7 @@ export const WORK_TOGETHER_D: Record<string, WorkTogetherDef> = {
       },
       {
         title: "Marginalia in the Moss",
-        text: "The baskets are full by the tenth hour, and Xing Lan lies back in the moss among them, watching the first stars come out. A meteor slides across the sky, uncatalogued. You begin to say something about it, and she does not finish your sentence. You finish it yourself, and she turns her head to look at you. “I could have said that,” she admits. “I didn’t want to.” Then, before she has planned it: “I like hearing how you end things.” She goes very quiet, startled by herself. She tucks a sprig of the star-herb behind your ear. “Marginalia,” she says. She begins her next line and stops halfway, eyes on yours, leaving a space in it. She has never once left anyone an opening. She is leaving you one now.",
+        text: "The baskets are full by nightfall, and Xing Lan lies back in the moss among them, watching the first stars come out. A meteor slides across the sky, uncatalogued. You begin to say something about it, and she does not finish your sentence. You finish it yourself, and she turns her head to look at you. “I could have said that,” she admits. “I didn’t want to.” Then, before she has planned it: “I like hearing how you end things.” She goes very quiet, startled by herself. She tucks a sprig of the star-herb behind your ear. “Marginalia,” she says. She begins her next line and stops halfway, eyes on yours, leaving a space in it. She has never once left anyone an opening. She is leaving you one now.",
       },
     ],
     keepsake: {
@@ -215,7 +215,7 @@ export const WORK_TOGETHER_D: Record<string, WorkTogetherDef> = {
       },
       {
         title: "Eclipse-Wine Glaze",
-        text: "Late, after ten hours at the stove together, the kitchen is warm and dim and smells of star anise. Chi Yue sits on the counter with her ankles crossed, glazing spirit pork with eclipse-wine until it shines red as a blood moon. She feeds you a piece from her own chopsticks and watches you chew. “Ten thousand years ago you refused my alliance and my dinner,” she says. “Very politely. Now look at you, eating out of my hand.” There is a smear of glaze on her thumb; she holds it out, eyes crimson and amused, until you take her wrist. She lets you. When she speaks again it is softly, without a single flourish. “It’s good, cooking for someone who will still be here tomorrow. I’d forgotten.”",
+        text: "Late, after many evenings at the stove together, the kitchen is warm and dim and smells of star anise. Chi Yue sits on the counter with her ankles crossed, glazing spirit pork with eclipse-wine until it shines red as a blood moon. She feeds you a piece from her own chopsticks and watches you chew. “Ten thousand years ago you refused my alliance and my dinner,” she says. “Very politely. Now look at you, eating out of my hand.” There is a smear of glaze on her thumb; she holds it out, eyes crimson and amused, until you take her wrist. She lets you. When she speaks again it is softly, without a single flourish. “It’s good, cooking for someone who will still be here tomorrow. I’d forgotten.”",
       },
     ],
     keepsake: {

@@ -93,6 +93,7 @@ const US_UK: [RegExp, string][] = [
   [/\bhonor(s|ed|able)?\b/i, "honour"],
   [/\bfavor(s|ed|ite|ites)?\b/i, "favour"],
   [/\barmor(s|ed|y)?\b/i, "armour"],
+  [/\bsavior(s)?\b/i, "saviour"],
   [/\bcenter(s|ed)?\b/i, "centre"],
   [/\bdefense(s)?\b/i, "defence"],
   [/\brealiz(e|ed|es|ing)\b/i, "realise"],

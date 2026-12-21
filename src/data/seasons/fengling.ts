@@ -102,7 +102,7 @@ export const SEASONS_FENGLING: SeasonWriting = {
       ask: `“Say it, villain. Not ‘fierce’, not ‘magnificent’. Am I pretty, or am I just a great deal of woman?”`,
       answers: [
         {
-          label: "Straighten the orchid. “There, pretty.”",
+          label: "Straighten her orchid: “There, pretty”",
           reply: `*You reach up and set the orchid straight behind her ear, and say it, exactly as her mother did.* *She does not move.* *For a long moment the War-Queen of the Ashen Wastes stands in the rain with her arms still folded, and her face does something you have never seen it do, and she turns it away so you won’t see it again.* “Gods,” *she says thickly.* “Gods. You remembered the words.” *She drags a wet wrist across her eyes; it makes no difference in the rain.* “Fine. Pretty. I heard. Don’t say it again tonight or I’ll make a fool of myself.” *A breath.* “Say it again tomorrow.”`,
         },
         {

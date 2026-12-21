@@ -44,7 +44,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       title: "Come Home When Tired",
       text: "The sun goes down red over the ridge, and Yan Feiyan sits on a ledge with his helmet in his lap. “Mother wrote once a year, while she could. Same last line every time: ‘Come home when you're tired.’” He turns the helmet. “Never was. Not tired enough.” Then, quieter: “When the legion's grey and fed and doesn't need me, I want a field below the Gate, My Lord. Eight hundred rows. Harvest to whoever's hungry.” He clears his throat hard. “Noted. Carry on.”",
       choices: [
-        { label: "Promise him the field, and the first plough", tone: "right", r: 3, qi: 24, affection: 4, trust: 4, msg: "He gripped your forearm hard and said nothing, which for Yan Feiyan was a long speech." },
+        { label: "Promise him the field, and the first plough", tone: "right", r: 3, qi: 24, affection: 4, trust: 4, msg: "He gripped your forearm hard and, for once, could not find a single word." },
         { label: "Tell him he'll have it once Heaven is conquered", tone: "demon", d: 2, qi: 26, affection: 5, msg: "He grinned, gap-toothed, and said the legion had better start marching on the sky, then." },
         { label: "Ask what he'd plant in the eight hundred and first", tone: "neutral", qi: 20, affection: 3, trust: 3, skillXp: { skill: "farming", amount: 35 }, msg: "“Beans, for the cook's kid,” he decided after a long think, and laughed at himself all the way down." },
       ],
@@ -60,7 +60,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       choices: [
         { label: "Fell it now, before it falls on a pilgrim", tone: "right", r: 2, qi: 18, trust: 4, skillXp: { skill: "logging", amount: 30 }, msg: "You brought it down cleanly across the slope, and he split it for the gate's woodpile before dark." },
         { label: "Knock twice on his shield and call it hollow", tone: "demon", d: 2, qi: 22, affection: 5, msg: "He gave you a long, deadpan look, then laughed one short bark, like a door slamming." },
-        { label: "Ask what his father did with stones that rang false", tone: "neutral", qi: 20, affection: 2, trust: 3, msg: "“Garden walls,” he said, “where nobody has to stand behind them,” and you walked on smiling." },
+        { label: "Ask what his father did with false stones", tone: "neutral", qi: 20, affection: 2, trust: 3, msg: "“Garden walls,” he said, “where nobody has to stand behind them,” and you walked on smiling." },
       ],
     },
     {
@@ -70,7 +70,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       title: "A Slow Hand",
       text: "At a cold summer stream Tie Shan rolls up his sleeves and lies flat on a rock, one huge hand in the water. He doesn't move for a long time. “River boys learn this before they learn to swim,” he murmurs. “Slow hand. Tickle the belly. Trout thinks it's weed.” A flick, and a fat trout lands on the bank. He looks deeply satisfied. “Mother fed six of us on what I brought home. Best thing I was ever good at.” He reaches back in. “Two more. You look thin, Sect Master.”",
       choices: [
-        { label: "Help him cook them his way over a small fire", tone: "right", r: 2, qi: 20, trust: 4, skillXp: { skill: "cooking", amount: 30 }, msg: "He salted them with ash and sage and watched until you had eaten every bite of the biggest." },
+        { label: "Help him cook them his way", tone: "right", r: 2, qi: 20, trust: 4, skillXp: { skill: "cooking", amount: 30 }, msg: "He salted them with ash and sage and watched until you had eaten every bite of the biggest." },
         { label: "Snatch his trout and dare him to take it back", tone: "demon", d: 2, qi: 24, affection: 5, msg: "He chased you two bends downstream, laughing, and declared the fish a fair spoil of war." },
         { label: "Try it yourself, with a slow hand", tone: "neutral", qi: 18, trust: 3, skillXp: { skill: "fishing", amount: 30 }, msg: "Your first trout escaped, your second did not, and he nodded once as if you had passed inspection." },
       ],
@@ -120,7 +120,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       text: "Lanterns are going up in the village below for a harvest festival, and the smell of hot sugar drifts all the way to the ridge. Yan Luo's nose wrinkles. “Sugared haws.” He walks on, a little faster. “The magistrate I served gave his headsman one after every sentence. To sweeten the work, he said.” A long, dry pause. “I ate two hundred and six. I have not been able to look at a hawthorn since. Procedure has its costs, Sect Master.”",
       choices: [
         { label: "Fetch him something savoury from the stalls instead", tone: "right", r: 2, qi: 20, affection: 4, msg: "You came back with salted pancakes, and he ate two with grave approval and noted the stall's name." },
-        { label: "Buy a haw and eat it slowly in front of him", tone: "demon", d: 2, qi: 22, affection: 5, msg: "He watched like a judge hearing a confession, then laughed once, low, and unsettled a passing farmer." },
+        { label: "Eat a haw, slowly, in front of him", tone: "demon", d: 2, qi: 22, affection: 5, msg: "He watched like a judge hearing a confession, then laughed once, low, and unsettled a passing farmer." },
         { label: "Ask how he can count them so exactly", tone: "neutral", qi: 18, trust: 4, skillXp: { skill: "scribing", amount: 30 }, msg: "“I kept a ledger,” he said, as if it were obvious, and admitted the habit had begun with the haws." },
       ],
     },
@@ -181,7 +181,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       text: "By a waterfall on the north face you find Ling Xiao writing on a slip of bamboo, and he puts it away with the speed of a man sheathing a blade. A pause. Then, stiffly: “Poetry. One poem a campaign, since my first command. A hundred and fifty years.” He takes it out again. “They are all about weather. Field commanders think about weather.” He holds it out like a report. “This one concerns mist. It is not good. I would value an honest assessment.”",
       choices: [
         { label: "Read it carefully and praise its one true line", tone: "right", r: 2, qi: 20, trust: 5, skillXp: { skill: "scribing", amount: 30 }, msg: "He listened as if receiving a citation, then went back to the waterfall to write a second verse." },
-        { label: "Demand he read all of them aloud at the next feast", tone: "demon", d: 2, qi: 24, affection: 5, msg: "He went very still, then asked, with perfect gravity, whether that was an order or a threat." },
+        { label: "Make him read them all at the next feast", tone: "demon", d: 2, qi: 24, affection: 5, msg: "He went very still, then asked, with perfect gravity, whether that was an order or a threat." },
         { label: "Tell him plainly it needs less mist", tone: "neutral", qi: 22, affection: 3, trust: 2, msg: "“Understood,” he said, struck out two lines, and looked oddly relieved to have been told straight." },
       ],
     },
@@ -230,7 +230,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       text: "Snow falls on the ridge in fat, slow flakes, settling on Mo Qing's black blindfold. He doesn't brush them off. “May I tell you a secret, young master? I am not as blind as I pretend at night.” He smiles. “I dream in colour. Every night. Red lanterns, green tea, the blue of a Starfall morning.” His fingers tap a slow rhythm. “It's the only place I let myself look. Lately the dreams have a mountain in them. Very green. Rather noisy.”",
       choices: [
         { label: "Describe the snow to him, colour by colour", tone: "right", r: 2, qi: 20, trust: 5, msg: "He listened with his face turned up into the flakes, and later swore that night's dream was white." },
-        { label: "Tell him the noisy mountain is his now, like it or not", tone: "demon", d: 2, qi: 24, affection: 5, msg: "He laughed into his sleeve and said a prophet should never be told his own future so plainly." },
+        { label: "Tell him the noisy mountain is his now", tone: "demon", d: 2, qi: 24, affection: 5, msg: "He laughed into his sleeve and said a prophet should never be told his own future so plainly." },
         { label: "Brush the snow from his blindfold", tone: "neutral", qi: 18, affection: 3, trust: 2, skillXp: { skill: "meditation", amount: 25 }, msg: "He let you, and for a moment the rhythm under his fingers slowed to something like contentment." },
       ],
     },
@@ -238,7 +238,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       id: "moqing_facing_east",
       minAffection: 60,
       title: "Only Weather",
-      text: "A ledge at dawn, the sky turning from ash to gold. Mo Qing sits facing east with his tea untouched. “My master asked to be buried facing the sunrise. ‘Nights are for the young,’ he said. ‘Let me see the morning first.’” He taps a slow, steady rhythm. “I was too busy reading omens to visit him for three hundred years.” A breath. “When this is over, young master, I'd like to take the blindfold off on an ordinary morning and see nothing in the sky at all. No omens. Only weather.”",
+      text: "A ledge at dawn, the sky turning from ash to gold. Mo Qing sits facing east with his tea untouched. “My master asked to be buried facing the sunrise. ‘Nights are for the young,’ he said. ‘Let me see the morning first.’” His fingers keep time on the rim of the cup. “I was too busy reading omens to visit him for three hundred years.” A breath. “When this is over, young master, I'd like to take the blindfold off on an ordinary morning and see nothing in the sky at all. No omens. Only weather.”",
       choices: [
         { label: "Promise him that morning, and to share it", tone: "right", r: 3, qi: 24, affection: 3, trust: 4, msg: "He reached for your hand without fumbling, as if he had always known exactly where it was." },
         { label: "Swear to make Heaven too afraid to send omens", tone: "demon", d: 2, qi: 26, affection: 5, msg: "He laughed so hard he spilled his tea, and said his master would have adored you." },

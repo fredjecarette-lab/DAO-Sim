@@ -21,7 +21,7 @@ export const REALM_NIGHTS_CHILIAN: RealmNightDef[] = [
       },
       {
         label: "Pour it into the spring for her",
-        reply: `*She lets you take it. The wine goes into the spring in one dark ribbon and spreads red among the petals, and the steam above it smells for a moment of the Gorge vintage.* “...Oh.” *She watches it thin and vanish.* “She used to swim in this pool, you know. With a cup in her hand, singing badly.” *Her jaw tightens.* “I’ve never mourned her. You can’t mourn someone who might walk in tomorrow and ask why the wine’s cold.” *A long breath, not quite steady.* “I think I just did. Don’t look at me for a moment.” *You don’t.* “...There. Now look. I want to see what you thought of it.”`,
+        reply: `*She lets you take it. The wine goes into the spring in one dark ribbon and spreads red among the petals, and the steam above it smells for a moment of the Gorge vintage.* “…Oh.” *She watches it thin and vanish.* “She used to swim in this pool, you know. With a cup in her hand, singing badly.” *Her jaw tightens.* “I’ve never mourned her. You can’t mourn someone who might walk in tomorrow and ask why the wine’s cold.” *A long breath, not quite steady.* “I think I just did. Don’t look at me for a moment.” *You don’t.* “…There. Now look. I want to see what you thought of it.”`,
       },
       {
         label: "Warm a second cup beside it",

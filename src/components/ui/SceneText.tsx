@@ -5,7 +5,8 @@ import { LoreLinked } from "./LoreText";
 const PLAYER_ACTION = /^\*\s*(You|Your)\b/;
 
 /**
- * Story prose in the house style: *actions* in italics, “speech” plain. The player's own beats
+ * Story prose in the house style: *actions* in italics, “speech” in full ink and a touch heavier than the
+ * narration around it (scene-speech / scene-narr, index.css). The player's own beats
  * (actions starting with "You"/"Your") get their own line in jade with a side rule, so it is always
  * clear when the Sovereign acts or speaks and when she answers (Nov 2026 playtest).
  */
@@ -18,7 +19,24 @@ export function sceneText(text: string, actionClassName = "text-ink-3"): React.R
     if (!isAction) {
       // Text right after the player's own line starts on the next line: drop its leading space.
       const afterPlayer = i > 0 && PLAYER_ACTION.test(parts[i - 1]);
-      return <LoreLinked key={i} text={afterPlayer ? seg.replace(/^\s+/, "") : seg} before={before(i)} />;
+      const body = afterPlayer ? seg.replace(/^\s+/, "") : seg;
+      // “Speech” stands out from the narration around it (Dec 2026 playtest: “make it clear when we have dialogue”).
+      const bits = body.split(/(“[^“”]*”)/g).filter(Boolean);
+      if (bits.length === 1 && !bits[0].startsWith("“")) return <LoreLinked key={i} text={body} before={before(i)} />;
+      let lead = before(i) ?? "";
+      return (
+        <React.Fragment key={i}>
+          {bits.map((b, j) => {
+            const prior = lead;
+            lead += b;
+            return (
+              <span key={j} className={b.startsWith("“") ? "scene-speech" : "scene-narr"}>
+                <LoreLinked text={b} before={prior || undefined} />
+              </span>
+            );
+          })}
+        </React.Fragment>
+      );
     }
     if (PLAYER_ACTION.test(seg)) {
       return (
@@ -34,3 +52,19 @@ export function sceneText(text: string, actionClassName = "text-ink-3"): React.R
     );
   });
 }
+
+/** A passage of story: paragraphs on blank lines, *actions*, “speech” and the player's own beats as sceneText draws them. */
+export const StoryText: React.FC<{ text: string; className?: string; paraClassName?: string; actionClassName?: string }> = ({
+  text,
+  className,
+  paraClassName = "text-[13.5px] leading-relaxed text-ink",
+  actionClassName,
+}) => (
+  <div className={["space-y-2", className].filter(Boolean).join(" ")}>
+    {text.split(/\n\n+/).map((para, i) => (
+      <p key={i} className={paraClassName}>
+        {sceneText(para, actionClassName)}
+      </p>
+    ))}
+  </div>
+);

@@ -3,6 +3,8 @@ import { createPortal } from "react-dom";
 import "./campaign.css";
 import type { CampaignChoiceOutcome, CampaignSkirmish, CampaignState, GameState, RealmTarget } from "../../types/game";
 import { artFor } from "../../data/artRegistry";
+import { personalize } from "../../game/playerName";
+import { sceneText } from "../ui/SceneText";
 import { PILLS } from "../../data/gameData";
 import { SCROLL_RECIPES } from "../../data/craftingData";
 import { campaignFinale, getCampaignStages } from "../../data/worldData";
@@ -137,7 +139,7 @@ export const CampaignScene: React.FC<Props> = ({ game, campaign, target, playerP
                 </p>
                 {theme && <ThemeDivider theme={theme} small className="cq-rise mt-2" />}
                 <p className="cq-rise mt-3 text-left text-[14px] italic leading-[1.7] text-ink-2" style={{ animationDelay: "0.8s" }}>
-                  {target.miniStory}
+                  {sceneText(personalize(target.miniStory))}
                 </p>
                 <div className="cq-rise mx-6 mt-4" style={{ animationDelay: "1.1s" }}>
                   <Button variant="primary" block className="btn-martial-surge" onClick={() => setOpened(true)}>
@@ -187,7 +189,7 @@ export const CampaignScene: React.FC<Props> = ({ game, campaign, target, playerP
                       <p className="text-center text-[11px] font-bold uppercase tracking-[0.26em] text-[color:var(--book-ink)]">{STAGES[stage].label}</p>
                       <h2 className="mt-1 text-center font-heading text-[22px] leading-tight text-ink">{s.subtitle || s.title}</h2>
                       {theme && <ThemeDivider theme={theme} small className="mt-2" />}
-                      <p className="story-prose mt-3 text-[14.5px] leading-[1.7] text-ink">{s.narrative}</p>
+                      <p className="story-prose mt-3 text-[14.5px] leading-[1.7] text-ink">{sceneText(personalize(s.narrative))}</p>
                       <Stagger className="mt-4 space-y-2">
                         {s.choices.map((ch, idx) => {
                           const check = canPick(ch);

@@ -36,7 +36,7 @@ export const SHADOW_B: ShadowKind[] = [
       "The ring closes on {who}, blades out, every face certain. The Script has promised them this. Then the sky over {region} darkens with your qi, and their certainty breaks before their swords do. You leave {foe} just enough breath to carry a message home: whatever their young master was promised, {who} was never his to own.",
     ],
     fled: "Halfway to {region} you let your intent unfold, once, the way a man lets a sleeve fall back from a blade. When you arrive, {who} stands alone on the road, holding the warrant {foe} dropped in the scramble to leave.",
-    lost: "There are too many of {foe}, and they fight with borrowed luck: every killing blow you throw meets a stumble, a gust, a lucky parry. You are driven back bleeding. But {who} saw you cut through half a retinue to get there, and refuse to kneel to a page of Heaven’s writing.",
+    lost: "There are too many of {foe}, and they fight with borrowed luck: every killing blow you throw meets a stumble, a gust, a lucky parry. You are driven back bleeding. But {who} saw you cut through half a retinue to get there, and now refuses to kneel to a page of Heaven’s writing.",
     left: "You stay where you are. {who} comes back a week later, alone, with a new scar along one wrist, and does not speak of the young master’s men. Nor do you.",
     annal:
       "In {region} {foe} came with the Script’s warrant for {who}; the Sovereign tore it up in person, and the young master’s claim was never pressed again.",
@@ -113,7 +113,7 @@ export const SHADOW_B: ShadowKind[] = [
       "Someone from {who}’s past has come to {region}: an old master with a contract, or a clan with a debt it swears was never paid. With them ride {foe}. They mean to drag {who} back to the life {who} left behind, by force if the papers are not enough.",
     won: [
       "The old master unrolls the contract with great ceremony. You do not read it. You look at {who}, then at {foe}, then back at the master. “That contract was with someone who no longer exists,” you say. “This one stands with Cloudpeak.” The fight after that is a formality. You return the contract folded into a small paper crane.",
-      "{who} has drawn steel and is about to lose, badly and proudly, when you arrive. You do not take the fight away. You stand at {who}’s back and let {foe} learn what that means: every blow that should land, doesn’t. When the old master finally runs, {who} is the one who gets to stop the old master at the gate.",
+      "{who} has drawn steel and is about to lose, badly and proudly, when you arrive. You do not take the fight away. You stand at {who}’s back and let {foe} learn what that means: every blow that should land, doesn’t. When the old master finally runs, it is {who} who blocks the gate.",
     ],
     fled: "The old master in {region} hears whose name stands behind {who} now and goes very pale. By the time you arrive, the dust of {foe} is still settling on the road home, and the debt lies torn in two on the inn table.",
     lost: "The old master planned for you. Wards in the inn floor turn your qi to lead, and the hired blades of {foe} take you apart a piece at a time. You are driven out bleeding. But {who} saw you walk into the trap with your eyes open, and will not forget it.",

@@ -45,7 +45,7 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
     },
     rulings: [
       {
-        label: "Refuse, and see the envoy out past the Hall of Justice",
+        label: "Refuse; walk the envoy past the Hall of Justice",
         path: "demon",
         outcome: "Envoy Lan is walked out past the Hall of Justice’s open doors and what hangs inside them. He does not hurry and he does not look away, and the letter he sends home is three lines long. That night Hua Qian leaves a single crimson petal on your pillow, which from her is a sonnet.",
         dread: 6,
@@ -54,16 +54,16 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
         setFlag: "aud_alliance_spurned",
       },
       {
-        label: "Hold the trial at Cloudpeak, before the Alliance, and judge it yourself",
+        label: "Try her here, before the Alliance",
         path: "right",
-        outcome: "The trial lasts one afternoon. Hua Qian answers every question with the truth, which nobody in the hall was prepared for, and you rule her sentence served in Cloudpeak’s service. Envoy Lan leaves without a prisoner and with a great deal to think about. From the rafters, later: “You put me on trial.” *A pause.* “Nobody ever bothered.”",
+        outcome: "The trial lasts one afternoon. Hua Qian answers every question with the truth, which nobody in the hall was prepared for, and you rule her sentence served in Cloudpeak’s service. Envoy Lan leaves without a prisoner and with a great deal to think about. Later, from the rafters, Hua Qian: “You put me on trial.” *A pause.* “Nobody ever bothered.”",
         renown: 6,
         pressure: -8,
         trust: { huaqian: 2 },
         setFlag: "aud_alliance_hearing",
       },
       {
-        label: "Thank the envoy, then publish the elders’ receipts in the Jade Metropolis",
+        label: "Thank the envoy; publish the elders’ receipts",
         path: "villain",
         outcome: "You send Envoy Lan home with tea, gifts and your deepest sympathy. A week later every teahouse in the Jade Metropolis is reading which three elders bought the marks they now wear. The Alliance withdraws its warrant to discuss, among itself and at length, who signed what.",
         influence: 8,
@@ -122,7 +122,7 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
     },
     rulings: [
       {
-        label: "Invite the Sanctuary’s elders to walk the hamlet, under Cloudpeak’s escort",
+        label: "Invite the Sanctuary’s elders to walk the hamlet",
         path: "right",
         outcome: "Three Sanctuary elders spend a nervous day in Ash-Vein Hamlet, are fed until they can barely stand, and go home with baskets of bamboo shoots and not one seal broken. Their report calls the hamlet “regrettably ordinary”. Envoy Lan sends you a private note that says only: “Thank you.”",
         renown: 5,
@@ -139,7 +139,7 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
         trust: { physician: -2 },
       },
       {
-        label: "Swear the hamlet to Cloudpeak: our banner, our law, our business",
+        label: "Swear the hamlet to Cloudpeak",
         path: "villain",
         outcome: "Ash-Vein Hamlet swears to Cloudpeak in a muddy field, forty-one blood cultivators kneeling in their farming clothes. You write to the Sanctuary that the hamlet is a Cloudpeak holding, answerable to Cloudpeak’s justice alone. The Sanctuary reads the letter twice and does not reply, which is a reply.",
         influence: 6,
@@ -147,7 +147,7 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
         pressure: 6,
       },
       {
-        label: "Send the envoy home with the hamlet’s blood cultivators as his honour guard",
+        label: "Send the envoy home with a blood-cultivator guard",
         path: "demon",
         outcome: "Envoy Lan rides back through the Bamboo Hollows with twelve blood cultivators walking beside his horse, perfectly polite, eyes red as embers. He reaches the Sanctuary without a scratch, and that, everyone agrees, is the frightening part.",
         dread: 6,
@@ -206,14 +206,14 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
         setFlag: "aud_alliance_tithe",
       },
       {
-        label: "Refuse the tithe; open the gate and the books to any Alliance elder who will climb",
+        label: "Refuse; open the gate and the books",
         path: "right",
         outcome: "You send the iron-bound letter back with an invitation: any elder of the Conclave may climb Cloudpeak’s stair, unannounced, and read any book in the sect. Four do. They find nothing worth a tithe, and one of them stays a week to study in the Scripture Tower. The Conclave’s demand is quietly tabled.",
         renown: 6,
         pressure: -4,
       },
       {
-        label: "Pay the first instalment in marked stones, and follow where they go",
+        label: "Pay in marked stones, and follow them",
         path: "villain",
         outcome: "The marked stones travel from the Conclave’s treasury to the Blood-Lotus guild in eleven days, in payment for the death of a marsh sect master who had declined to join the Alliance. You send the Conclave a copy of the guild’s receipt and a note trusting that the matter will not arise again. It does not, and neither does the tithe.",
         stones: -1000,
@@ -223,7 +223,7 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
         req: { office: "spymaster" },
       },
       {
-        label: "Melt the iron-bound letter into a nail and send it for the Conclave’s door",
+        label: "Melt the letter into a nail for their door",
         path: "demon",
         outcome: "Envoy Lan carries home a single black nail on a silk cushion, with your compliments. The Conclave names Cloudpeak a demonic sect before every hall in the Nine Provinces, as promised. Several of the halls, you notice, do not repeat it.",
         dread: 6,
@@ -258,7 +258,7 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
     overrides: {
       luchen: { line: "*He steps forward before anyone can stop him, very straight.* “Big Brother {surname}, let me go! Master always said a sworn brother’s life is the oath’s to spend.” *Quieter.* “I know their halls and their sword forms. I’ll be fine. And I’ll be listening.”", leans: 0 },
       baizhan: { line: "*He looks at Lu Chen a long time, then nods once.* “He’ll go whatever you say, Brother.” *A pause.* “Then send me with him. Road’s long both ways.”", leans: 0 },
-      yanfeiyan: { line: "*Hoarse.* “The Northern Legion sent nine sons to the capital as surety, My Lord. How many came home?” *He does not wait.* “None. Noted. We send nobody.”", leans: 3 },
+      yanfeiyan: { line: "*Hoarse.* “The Northern Legion sent nine sons to the capital as surety, my lord. How many came home?” *He does not wait.* “None. Noted. We send nobody.”", leans: 3 },
       lingxiao: { line: "“A surety is a blade held at a throat, politely.” *He sets his halberd’s butt down once.* “I served men who kept them, Sovereign. The sureties always outlived their usefulness first. Do not send him.”", leans: 3 },
       tieshan: { line: "*Few words.* “Lu Chen eats at my table.” *A pause.* “Keep the envoy instead. Feed him well.”", leans: 3 },
       qingcheng: { line: "*She closes her red ledger on a pressed slip of paper.* “Seven sureties taken by the Alliance in forty years, Sect Master. Two came home. Five fell in training, each in a year a Son of Destiny needed a rival to defeat.” *Pleasantly.* “Let them produce the five first.”", leans: 2 },
@@ -278,7 +278,7 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
     },
     rulings: [
       {
-        label: "Send Lu Chen, at his own asking, for one season and an honour guard",
+        label: "Send Lu Chen for one season, as he asks",
         path: "right",
         outcome: "Lu Chen rides out with an honour guard, waving all the way down the stair. His letters come every week, cheerful and long and full of the Alliance’s sword forms, its quarrels and exactly which elders voted for what. At the season’s end Azure Peak sends him home with its thanks and, somewhat to its own surprise, its trust.",
         renown: 6,
@@ -287,14 +287,14 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
         setFlag: "aud_alliance_surety",
       },
       {
-        label: "Agree only to an exchange: one of Azure Peak’s own lives at Cloudpeak as long",
+        label: "Only in exchange for one of theirs",
         outcome: "The Conclave haggles for a month, then sends a sullen young swordswoman of Azure Peak to sit at Cloudpeak’s table while Lu Chen sits at theirs. By midsummer she has sparred with half your sect and lost to most of it, and writes home asking to stay.",
         influence: 4,
         pressure: -10,
         setFlag: "aud_alliance_exchange",
       },
       {
-        label: "Agree gladly, as soon as the Alliance returns the sureties it already holds",
+        label: "Agree, once they return the sureties they hold",
         path: "villain",
         outcome: "Your acceptance is warm, generous and copied to every sect that ever gave the Alliance a surety. It asks only that the seven be brought to Cloudpeak first, as a gesture. The Conclave can produce two. Five sects begin asking where their children are buried, and the Conclave is far too busy answering to remember Lu Chen.",
         influence: 8,
@@ -304,7 +304,7 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
         req: { office: "spymaster" },
       },
       {
-        label: "Refuse, and keep the envoy at Cloudpeak as the Alliance’s surety instead",
+        label: "Refuse; keep the envoy as surety instead",
         path: "demon",
         outcome: "Envoy Lan is given a good room, good tea and a guard who never leaves. He spends the season teaching your outer disciples Azure Peak’s first sword form, very correctly, and is sent home thinner and politer. The Conclave does not ask for Lu Chen again; it asks for its sects’ muster rolls.",
         dread: 7,
@@ -336,7 +336,7 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
       envoy: { line: "“The Conclave has climbed too high to climb down without a treaty to stand on. Go down, give them one, and let them call it their victory.”", leans: 2 },
     },
     overrides: {
-      yanfeiyan: { line: "*He has been counting cookfires since dawn.* “Four thousand, give or take, My Lord. Half are boys fed on sermons.” *Hoarse.* “I won’t have them starve on our stair. Send me down. One man, one fight, all their dinners.”", leans: 0 },
+      yanfeiyan: { line: "*He has been counting cookfires since dawn.* “Four thousand, give or take, my lord. Half are boys fed on sermons.” *Hoarse.* “I won’t have them starve on our stair. Send me down. One man, one fight, all their dinners.”", leans: 0 },
       lingxiao: { line: "“Thirty banners, three days, one approach.” *He reports it flatly.* “By custom their Sword Elder must answer a challenge to single combat. Issue it, Sovereign, and give me the stair.”", leans: 0 },
       tieshan: { line: "*He knocks twice on the nearest pillar, listens, and nods.* “Good stair. Holds.” *A pause.* “Send me down, Sect Master. Nobody passes my shield, champion or not.”", leans: 0 },
       qinshuang: { line: "“A champion? Finally!” *She is already on her feet.* “That’s fifty-one challenges you owe me, so this one’s mine.” *Red to the ears.* “I won’t lose. Not with you watching.”", leans: 0 },
@@ -358,7 +358,7 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
     },
     rulings: [
       {
-        label: "Issue a challenge: your Marshal against their champion, the loser’s banners furled",
+        label: "Your Marshal against their champion, banners at stake",
         outcome: "At the third dawn Azure Peak’s Sword Elder and your Marshal meet on the lowest step while thirty sects watch in silence. It is over in eleven exchanges, and the Sword Elder is carried back to his banners alive, which nobody on either side expected. The Conclave furls its colours by noon and goes home arguing about whose idea the march had been.",
         renown: 8,
         pressure: -25,
@@ -367,7 +367,7 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
         req: { office: "marshal" },
       },
       {
-        label: "Put the Alliance on trial at the foot of the stair, its own ledgers read to its own banners",
+        label: "Put the Alliance on trial before its banners",
         path: "villain",
         outcome: "You go down at the third dawn with a chair, a table and a stack of the Alliance’s own ledgers, and your Spymaster reads until noon: the sureties who never came home, the assassins’ contracts, the year of Ash Creek. Long before the reading ends, eleven banners have gone home. The Grand Elder is not seen in public again.",
         influence: 10,
@@ -378,7 +378,7 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
         req: { office: "spymaster" },
       },
       {
-        label: "Go down alone and offer a treaty: no march, no kneeling, each sect its own judge",
+        label: "Go down alone and offer a treaty",
         path: "right",
         outcome: "You walk down the stair alone, unarmed, and sit on the bottom step until the Conclave sends someone to talk to you. By dusk there is a treaty, the Concord of Cloudpeak: no sect marches on another without a public hearing, and Cloudpeak keeps its throne, its people and its name. Envoy Lan signs first, and his hand does not shake.",
         renown: 10,
@@ -387,7 +387,7 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
         setFlag: "aud_alliance_concord",
       },
       {
-        label: "Go down at the second dawn, a day early, and break them on their own banners",
+        label: "Go down a day early and break them",
         path: "demon",
         outcome: "At the second dawn you walk into the Bamboo Hollows alone, and the threads of four thousand cultivators go taut in your hand. Nobody dies who does not draw. By noon the hollows are full of abandoned banners, and the sects that ran will spend a generation telling their children what came down Cloudpeak’s stair.",
         dread: 15,
@@ -441,7 +441,7 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
     },
     rulings: [
       {
-        label: "Return the seal: let the sects choose a new Conclave, Cloudpeak one voice among equals",
+        label: "Return the seal; let the sects choose",
         path: "right",
         outcome: "The white jade goes back down the stair in Lan’s hands. Thirty sects sit in a circle in the Bamboo Hollows for nine days and argue, and on the tenth they choose a Conclave of seven, with one seat for Cloudpeak and an oath to keep their annals open. It is slow, quarrelsome and entirely their own, which is how you know it might last.",
         renown: 8,
@@ -449,7 +449,7 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
         setFlag: "aud_alliance_reformed",
       },
       {
-        label: "Name Envoy Lan Grand Elder, sworn to open the Alliance’s annals to every sect",
+        label: "Make Envoy Lan Grand Elder; open the annals",
         outcome: "Lan Shouzheng refuses twice, as courtesy demands, and the third time does not refuse. His first act as Grand Elder is to open Azure Peak’s annals in the public square, Ash Creek and all. His second is to climb Cloudpeak’s stair and bow exactly as deep as courtesy demands, and then, for the first time, a little lower.",
         renown: 6,
         influence: 4,
@@ -467,7 +467,7 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
         setFlag: "aud_alliance_chair",
       },
       {
-        label: "Break the seal on the step, and let each sect kneel to Cloudpeak alone",
+        label: "Break the seal; let each sect kneel alone",
         path: "demon",
         outcome: "You close your hand and the white jade breaks along an old flaw. Over the next month the sects climb the stair one by one to kneel, each alone, each careful not to meet the others on the way. A handful refuse and go east, beyond your reach, to preach against Cloudpeak for as long as anyone will listen.",
         dread: 10,
@@ -515,7 +515,7 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
     },
     rulings: [
       {
-        label: "Send Cloudpeak disciples to escort the caravans, at the sect’s cost",
+        label: "Send disciples to escort the caravans",
         path: "right",
         outcome: "Pairs of Cloudpeak disciples walk beside every cart through {region} for a season, bored, sunburnt and unrobbed. The bandits drift elsewhere. Master Wen’s caravans come back, and with them the price of salt falls by a third.",
         stones: -800,
@@ -523,14 +523,14 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
         order: 8,
       },
       {
-        label: "Toll the roads, and pay road wardens from the toll",
+        label: "Toll the roads to pay for wardens",
         outcome: "Toll posts go up at every ford in {region}, and the wardens paid from them are diligent, honest and slightly too fond of their whistles. The caravans run again. The poor walk the goat tracks rather than pay, and grumble about Cloudpeak in the hills.",
         stones: 600,
         renown: -2,
         order: 6,
       },
       {
-        label: "Hire the strongest band to keep the others off the roads",
+        label: "Hire the strongest band to police the rest",
         path: "villain",
         outcome: "Black Kite and his forty knives take Cloudpeak’s coin, and the roads of {region} with it. The smaller bands are gone within the month, one way or another. Caravans pass unharmed; they also pass a little lighter, and nobody asks Black Kite what he skims.",
         influence: 4,
@@ -538,7 +538,7 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
         order: 10,
       },
       {
-        label: "Hang every bandit taken at the crossroads, and leave them hanging",
+        label: "Hang every bandit taken, and leave them hanging",
         path: "demon",
         outcome: "Your wardens take nineteen men in a week and hang them at the crossroads of {region}, where the crows find them. The roads are as quiet as a shrine after. Caravans travel by day, quickly, and do not look up.",
         dread: 6,
@@ -586,7 +586,7 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
     },
     rulings: [
       {
-        label: "Forgive the riot and the arrears, and halve the levy for a year",
+        label: "Forgive the riot; halve the levy for a year",
         path: "right",
         outcome: "The arrears are forgiven, the levy of {region} halved for a year, and nobody hanged. Old Ge rides home on a Cloudpeak mule, complaining about it the whole way, and the hills send the honest half of the next harvest up the stair a week early.",
         stones: -1200,
@@ -594,7 +594,7 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
         order: 10,
       },
       {
-        label: "Find the second notch’s owner, and hang the assessors in the ashes",
+        label: "Find the second notch; hang the assessors",
         outcome: "The second notch belongs to the chief assessor and his brother-in-law, who collected twice for two years and banked the difference in the Metropolis. They are hanged in the ashes of the tally house, and the honest levy is paid on time by farmers who watched.",
         stones: 800,
         dread: 3,
@@ -602,14 +602,14 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
         req: { office: "spymaster" },
       },
       {
-        label: "Pardon the farmers, and make Old Ge tally-keeper, answerable to you",
+        label: "Pardon them; make Old Ge your tally-keeper",
         path: "villain",
         outcome: "Old Ge is made tally-keeper of {region}, answerable to Cloudpeak for the levy, every notch of it. He is scrupulous, beloved and terrified of you. The hills pay; they also learn that the hand on the tally stick is one of their own now, and that it answers upward.",
         influence: 5,
         order: 6,
       },
       {
-        label: "Burn the assessor’s house, and gather the honest arrears under guard",
+        label: "Burn the assessor’s house; collect under guard",
         path: "demon",
         outcome: "The chief assessor’s house burns at midnight, second book, pond and all, and he is marched to the border in his nightrobe. Then the honest arrears are gathered under Cloudpeak spears, Old Ge paying first, and {region} pays to the last grain. Nobody burns anything again, and nobody sings at the harvest either.",
         stones: 1000,
@@ -662,7 +662,7 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
     },
     rulings: [
       {
-        label: "Free the taken girls, scatter the Mouth, and raise a free shrine in its place",
+        label: "Free the girls and raise a free shrine",
         path: "right",
         outcome: "Your wardens find the sky brides in a locked granary, hungry and frightened and alive, and bring every one of them home. A free shrine goes up where the Mouth’s hall stood, with a Cloudpeak physician on its steps. Xiao Yu’s sister ties the first ribbon on its gate.",
         stones: -1000,
@@ -670,7 +670,7 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
         order: 8,
       },
       {
-        label: "Follow the charm money to whoever pays the preachers, and take their network",
+        label: "Follow the charm money; take the network",
         path: "villain",
         outcome: "The charm money runs to a printer, then a treasurer, then a courier with Velvet Abyss silver in his boots. The girls come home. The preachers stay, chastened, and now sell charms with Cloudpeak’s seal on the back for a copper, and bring every whisper in {region} to your Spymaster.",
         influence: 6,
@@ -678,13 +678,13 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
         req: { office: "spymaster" },
       },
       {
-        label: "Arrest the preachers and try them in the market square of {region}",
+        label: "Try the preachers in the market square",
         outcome: "The preachers are tried in the market square before the families they robbed, and the families do most of the talking. The Mouth’s high priest is sentenced to ten years breaking stone, the girls come home, and the charms are burned in a heap that smells, oddly, of cheap glue.",
         dread: 3,
         order: 12,
       },
       {
-        label: "Burn the Mouth’s hall, and nail its charms to the town gate",
+        label: "Burn their hall; nail the charms to the gate",
         path: "demon",
         outcome: "The Mouth of Mercy’s hall burns at midnight, its preachers marched out first, and its charms are nailed to the gate of {region} by the hundred. The girls come home. The frightened stop fearing Heaven quite so much; they have found something nearer to fear.",
         dread: 8,

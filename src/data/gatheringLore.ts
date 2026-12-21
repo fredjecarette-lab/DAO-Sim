@@ -94,7 +94,7 @@ export const GATHERER_NOTES: GathererNote[][] = [
   ],
   // 13 · The Unwritten Edge
   [
-    { title: "Sketches", text: "Past the last region the world has not been decided. Stones, trees and rivers wait like sketches for their colour." },
+    { title: "Sketches", text: "Past the last of the known lands the world has not been decided. Stones, trees and rivers wait like sketches for their colour." },
     { title: "Exactly One", text: "Each craft finds exactly one place here: one seam, one reed bank, one pond. The Edge gives what it has been told to give, and no more." },
     { title: "The Jade Someone Finished", text: "One bed of jade at the Edge is finished in every detail, written by a hand that is not the Scribe’s: the same hand as the rings of the Bamboo Core in the Hollows. You wrote this once, before the Correction, to prove that someone else could hold the pen." },
   ],

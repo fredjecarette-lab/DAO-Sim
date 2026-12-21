@@ -15,6 +15,7 @@ import { HALL_ASCENT } from "../../data/hallAscent";
 import { HALL_STAGE_GIFT, type HallStage } from "../../game/hallStages";
 import { artFor } from "../../data/artRegistry";
 import { personalize } from "../../game/playerName";
+import { sceneText } from "../ui/SceneText";
 import { DaoImg } from "../DaoImg";
 import { Button, ItemIcon, Seal } from "../ui";
 import { WORK_TUNING, workDef } from "../../game/workTogether";
@@ -95,7 +96,7 @@ export const MomentDialog: React.FC<{ game: GameState; open: boolean; onClose: (
           </Button>
         }
       >
-        <p className="text-[13.5px] leading-relaxed text-ink">{personalize(mem.text)}</p>
+        <p className="text-[13.5px] leading-relaxed text-ink">{sceneText(personalize(mem.text))}</p>
         <p className="mt-3 border-t border-[color:var(--hairline)] pt-2 text-[12px] font-semibold text-jade">+1 Dao Insight</p>
       </ParchmentDialog>
     );
@@ -136,7 +137,7 @@ export const MomentDialog: React.FC<{ game: GameState; open: boolean; onClose: (
           </Button>
         }
       >
-        {line && <p className="text-[13.5px] leading-relaxed text-ink">{personalize(line)}</p>}
+        {line && <p className="text-[13.5px] leading-relaxed text-ink">{sceneText(personalize(line))}</p>}
         {gift > 0 && (
           <p className="mt-3 border-t border-[color:var(--hairline)] pt-2 text-[12px] font-semibold text-jade">+{gift} Dao Insight</p>
         )}
@@ -203,8 +204,8 @@ export const MomentDialog: React.FC<{ game: GameState; open: boolean; onClose: (
       <div className="flex gap-3">
         {!hero && figure && <img src={figure} alt="" decoding="async" className="-ml-1 h-36 w-28 shrink-0 object-contain object-bottom" />}
         <div className="min-w-0 space-y-2.5 text-[13.5px] leading-relaxed text-ink">
-          <p>{personalize(m.text)}</p>
-          {comp && m.withCompanion ? <p>{personalize(m.withCompanion)}</p> : m.alone ? <p className="italic text-ink-2">{personalize(m.alone)}</p> : null}
+          <p>{sceneText(personalize(m.text))}</p>
+          {comp && m.withCompanion ? <p>{sceneText(personalize(m.withCompanion))}</p> : m.alone ? <p className="italic text-ink-2">{sceneText(personalize(m.alone))}</p> : null}
         </div>
       </div>
       <p className="mt-3 border-t border-[color:var(--hairline)] pt-2 text-[12px] font-semibold text-jade">{reward}</p>
@@ -255,7 +256,7 @@ const ParcelCard: React.FC<{ game: GameState; open: boolean; onClose: () => void
             <img src={art} alt="" decoding="async" className="h-full w-full object-cover" style={ventureArtStyle(comp.id, Math.max(1, game.patronage?.[comp.id] ?? 1))} />
           </div>
         )}
-        {m.text && <p className="text-[13.5px] italic leading-relaxed text-ink-2">{personalize(m.text)}</p>}
+        {m.text && <p className="text-[13.5px] italic leading-relaxed text-ink-2">{sceneText(personalize(m.text))}</p>}
         {gear.length > 0 && (
           <ul className="space-y-2">
             {gear.map((g) => (
@@ -351,7 +352,7 @@ const WorkScene: React.FC<{ game: GameState; open: boolean; onClose: () => void;
         </Button>
       }
     >
-      <p className="text-[13.5px] leading-relaxed text-ink">{personalize(scene.text)}</p>
+      <p className="text-[13.5px] leading-relaxed text-ink">{sceneText(personalize(scene.text))}</p>
       {keepsake && (
         <div className="mt-3 rounded-md border border-gold/40 bg-gold/5 px-3 py-2">
           <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-gold">Made together</div>
@@ -405,7 +406,7 @@ const CasketScene: React.FC<{ game: GameState; open: boolean; onClose: () => voi
       }
     >
       {words?.finish ? (
-        <p className="text-[13.5px] leading-relaxed text-ink">{personalize(words.finish)}</p>
+        <p className="text-[13.5px] leading-relaxed text-ink">{sceneText(personalize(words.finish))}</p>
       ) : (
         <p className="text-[13.5px] leading-relaxed text-ink">The last riddle gives up its secret: a small lacquered casket, its seal still warm, as if someone set it down a moment ago.</p>
       )}

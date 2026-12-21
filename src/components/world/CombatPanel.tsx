@@ -395,7 +395,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
       {conquest && target && !fanfareSeen && <ConquestFanfare target={target} onDone={() => setFanfareSeen(true)} />}
       {combat.outcome === "victory" && target && !patrol && !verdictOpen && (
         <Button variant="gold" fx="shimmer" block onClick={() => setVerdictOpen(true)}>
-          Choose your verdict
+          Verdict
         </Button>
       )}
       <SpoilsCard
@@ -487,9 +487,9 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
         }
       >
         <p className="text-[12.5px] leading-relaxed text-ink-2">
-          Too strong for now · raise your style and Iron Body, better gear, bring pills and talismans
+          Too strong for now · train, gear up, bring pills
         </p>
-        {venture && <p className="mt-1 text-[12.5px] font-semibold text-ink">Nothing lost · the trouble waits for your answer</p>}
+        {venture && <p className="mt-1 text-[12.5px] font-semibold text-ink">Nothing lost · the trouble waits</p>}
       </SpoilsCard>
     </Panel>
   );

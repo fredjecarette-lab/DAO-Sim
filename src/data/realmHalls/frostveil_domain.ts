@@ -109,19 +109,19 @@ export const REALM_HALL_FROSTVEIL_DOMAIN: RealmHallDef = {
       id: "lengshuang_t_hands",
       title: "What bare hands mean",
       stage: "pact",
-      text: "*She looks down at her hands, both bare, as if they belonged to someone she is only beginning to know.* “In the highlands a hand is not a thing you show. Gauntlets at table, gauntlets at prayer, gauntlets in bed if the winter is hard. A bare hand held out means: here is the part of me the cold can take. Take it first.” *She turns her palm up between you.* “Mothers do it for children. Old soldiers do it for one another, once, before a battle they do not expect to see the end of. A woman does it for a man exactly once, and the whole valley knows what it means by supper.” *A glacial look, entirely ruined by the colour in her face.* “We did it in Our own throne room, before the court. The ministers still do not know what they saw. Captain Ruan knew at once. That is all.”",
+      text: "*She looks down at her hands, both bare, as if they belonged to someone she is only beginning to know.* “In the highlands a hand is not a thing you show. Gauntlets at table, gauntlets at prayer, gauntlets in bed if the winter is hard. A bare hand held out means: here is the part of me the cold can take. Take it first.” *She turns her palm up between you.* “Mothers do it for children. Old soldiers do it for one another, once, before a battle they do not expect to see the end of. A woman does it for a man exactly once, and the whole valley knows what it means by supper.” *A glacial look, entirely ruined by the colour in her face.* “We did it in Our own throne room, before the court. The ministers still do not know what they saw. Captain Ruan knew at once.”",
     },
     {
       id: "lengshuang_t_crown",
       title: "The dawn she crowned herself",
       stage: "pact",
-      text: "“There was no one to crown Us.” *She says it simply, the crown on the table between you.* “The priests had fled, the ministers were hiding, and the three men whose duty it was lay on the lake. So at dawn I walked into this hall alone, lifted it off its cushion and put it on.” *Her mouth tightens.* “It was too large. It had been fitted for my uncles’ heads. I packed the band with a ribbon of my mother’s, so it would not slip while I gave my first decree.” *She turns the crown over and shows you the inside of the band: a strip of faded blue silk.* “Han’s father reforged the crown that spring. I had the ribbon moved into the new one.” *Quietly:* “The first person to kneel to me was Old Qiu, with a bowl of congee. She told me to eat it before I fainted. I did. That is all.”",
+      text: "“There was no one to crown Us.” *She says it simply, the crown on the table between you.* “The priests had fled, the ministers were hiding, and the three men whose duty it was lay on the lake. So at dawn I walked into this hall alone, lifted it off its cushion and put it on.” *Her mouth tightens.* “It was too large. It had been fitted for my uncles’ heads. I packed the band with a ribbon of my mother’s, so it would not slip while I gave my first decree.” *She turns the crown over and shows you the inside of the band: a strip of faded blue silk.* “Han’s father reforged the crown that spring. I had the ribbon moved into the new one.” *Quietly:* “The first person to kneel to me was Old Qiu, with a bowl of congee. She told me to eat it before I fainted. I did.”",
     },
     {
       id: "lengshuang_t_warmroom",
       title: "Who built the warm room",
       stage: "wed",
-      text: "*She is lying with her head on your chest before the hearth, and she answers without lifting it.* “Queen Leng Yuhan. Three hundred years ago.” *Her bare fingers trace slow circles over your heart.* “She built it for the smith she swore herself to on the lake, so he would have somewhere warm to wait for her. Her council broke the vow before the hearth was ever lit. She sealed the door and never came here again.” *A pause.* “I found it at twelve, hiding from my uncles. I lit the hearth myself and sat beside it every winter for twenty years, alone, keeping it for no one.” *She lifts her head at last, silver hair spilling over you both, and her eyes are warm and very unqueenly.* “It was built for a husband, husband. It has waited a long time for its purpose.” *She settles back down.* “Do not move. You are the purpose. That is all.”",
+      text: "*She is lying with her head on your chest before the hearth, and she answers without lifting it.* “Queen Leng Yuhan. Three hundred years ago.” *Her bare fingers trace slow circles over your heart.* “She built it for the smith she swore herself to on the lake, so he would have somewhere warm to wait for her. Her council broke the vow before the hearth was ever lit. She sealed the door and never came here again.” *A pause.* “I found it at twelve, hiding from my uncles. I lit the hearth myself and sat beside it every winter for twenty years, alone, keeping it for no one.” *She lifts her head at last, silver hair spilling over you both, and her eyes are warm and very unqueenly.* “It was built for a husband, husband. It has waited a long time for its purpose.” *She settles back down.* “Do not move. You are the purpose.”",
     },
     {
       id: "lengshuang_t_laughed",
@@ -135,7 +135,7 @@ export const REALM_HALL_FROSTVEIL_DOMAIN: RealmHallDef = {
     {
       id: "lengshuang_s_skaters",
       placeId: "lake",
-      text: "*Children are skating on the oldest rings of the lake, and at the sight of the Queen every one of them stops dead, except the smallest, who cannot stop at all and slides straight into your shins.* *She sits down hard on the ice and stares up at the crown in mute horror.* *Leng Shuang regards her for a long, glacial moment.* “Your weight is on your heels,” *she says.* “Lean forward. Bend the knee. Again.” *The girl goes, wobbling, and does not fall.* *The Queen watches her all the way to the far ring.* “My mother told me the same,” *she says, not looking at you.* “On the same ring. That is all.”",
+      text: "*Children are skating on the oldest rings of the lake, and at the sight of the Queen every one of them stops dead, except the smallest, who cannot stop at all and slides straight into your shins.* *She sits down hard on the ice and stares up at the crown in mute horror.* *Leng Shuang regards her for a long, glacial moment.* “Your weight is on your heels,” *she says.* “Lean forward. Bend the knee. Again.” *The girl goes, wobbling, and does not fall.* *The Queen watches her all the way to the far ring.* “My mother told me the same,” *she says, not looking at you.* “On the same ring.”",
     },
     {
       id: "lengshuang_s_warden",
@@ -160,7 +160,7 @@ export const REALM_HALL_FROSTVEIL_DOMAIN: RealmHallDef = {
     {
       id: "lengshuang_s_book",
       placeId: "pass",
-      text: "*In the watch-house at the north pass Captain Ruan lays the Book of Crossings open on the table at the page headed ‘Fools’, and stands back with the face of a man who has done nothing whatsoever.* *Your name is written there eleven times in a row.* *Leng Shuang reads down the column with one gauntleted finger.* “Eleven,” *she says.* “In snowstorms. Alone.” *Ruan studies the ceiling.* *She takes the brush from the ink and, beneath your last entry, in her stiff and perfect court hand, adds a line of her own: ‘Arrived warm. Was expected.’* “That is all, Captain,” *she says, and Ruan bows very low, to hide his face.*",
+      text: "*In the watch-house at the north pass Captain Ruan lays the Book of Crossings open on the table at the page headed ‘Fools’, and stands back with the face of a man who has done nothing whatsoever.* *It is your name, eleven times in a row.* *Leng Shuang reads down the column with one gauntleted finger.* “Eleven,” *she says.* “In snowstorms. Alone.” *Ruan studies the ceiling.* *She takes the brush from the ink and, beneath your last entry, in her stiff and perfect court hand, adds a line of her own: ‘Arrived warm. Was expected.’* “That is all, Captain,” *she says, and Ruan bows very low, to hide his face.*",
     },
   ],
 

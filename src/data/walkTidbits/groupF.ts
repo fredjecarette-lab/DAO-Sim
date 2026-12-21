@@ -20,7 +20,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       title: "They Called Her Mouse",
       text: "Thaw on the lower trail, all mud and meltwater. Ying Xue sits on a rock greasing her boots with tallow, working it into every seam. “First boots I ever owned squeaked. Took them off a dead tomb robber. Twelve years old.” She sniffs. “Every step, squeak. Band called me Mouse for a winter.” She works the tallow harder. “Greased them with bear fat till they shut up. Smelled like bear till spring. Nobody called me Mouse again.”",
       choices: [
-        { label: "Promise her Forge boots that never squeak", tone: "right", r: 1, qi: 16, affection: 2, trust: 3, msg: "She did not say thank you; she left a fat grouse on your doorstep that evening instead." },
+        { label: "Promise her forge-made boots that never squeak", tone: "right", r: 1, qi: 16, affection: 2, trust: 3, msg: "She did not say thank you; she left a fat grouse on your doorstep that evening instead." },
         { label: "Call her Mouse, once, to see what happens", tone: "demon", d: 2, qi: 22, affection: 5, msg: "Her knife was at your collar before the word was out, and she was grinning when she put it away." },
         { label: "Borrow the tallow for your own boots", tone: "neutral", qi: 20, affection: 2, trust: 2, msg: "Your boots went silent beside hers, and she declared you fit to hunt downwind of her." },
       ],
@@ -44,7 +44,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       text: "A snow squall pins you both under an overhang on the high ledge. Ying Xue sits close, her cloak over both your knees, humming something low and tuneless. “Ma's song. For when the wind gets in the tents.” Sniff. “Sing it with someone, means you share a fire till spring. Ranger rule.” She stops partway. “Never learned the second verse. Ma died first. Been making one up for years.” She watches the snow, not you. “Bad one. Needs a second voice.”",
       choices: [
         { label: "Ask her to teach you the first verse", tone: "right", r: 2, qi: 20, affection: 4, trust: 2, msg: "You learned it badly, as is proper, and she leaned on you through the whole squall." },
-        { label: "Tell her the second verse is yours to share now", tone: "demon", d: 2, qi: 22, affection: 6, msg: "She stared, sniffed the air, said “Wind's turned,” and did not leave your arm until the snow stopped." },
+        { label: "Say the second verse is yours to share", tone: "demon", d: 2, qi: 22, affection: 6, msg: "She stared, sniffed the air, said “Wind's turned,” and did not leave your arm until the snow stopped." },
         { label: "Keep the snow off and let her hum it through", tone: "neutral", qi: 28, affection: 2, trust: 3, msg: "She hummed the first verse twice and her made-up second once, very quietly, while the squall blew past." },
       ],
     },
@@ -178,7 +178,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       title: "Quick, Not Brave",
       text: "Rain drums on the pine you shelter under, and Yan Ming holds her hands to the little fire. Across her right palm runs a shiny scar the width of a ladle. “I tell people it's from a bet.” She turns the hand over. “Twelve. A crucible tipped toward Da's apprentice, Little Dou. I grabbed it.” She grins, but it's a small one. “Everyone said brave. I wasn't. I was quick. Brave is what they call you when they didn't see you shake after.”",
       choices: [
-        { label: "Tell her quick and shaking still counts as brave", tone: "right", r: 2, qi: 20, trust: 5, msg: "She went quiet, which she seldom does, and then bumped your shoulder hard enough to hurt." },
+        { label: "Tell her quick and shaking still counts as brave", tone: "right", r: 2, qi: 20, trust: 5, msg: "She went quiet, which she seldom did, and then bumped your shoulder hard enough to hurt." },
         { label: "Take her scarred hand and keep it", tone: "demon", d: 2, qi: 22, affection: 5, msg: "She grumbled that you would grade her calluses next, and did not take her hand back until the rain stopped." },
         { label: "Ask what became of Little Dou", tone: "neutral", qi: 22, affection: 2, trust: 2, msg: "She said Little Dou kept every finger, became a farrier, and still sent her a horseshoe each spring." },
       ],
@@ -192,7 +192,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       choices: [
         { label: "Drive the nail into the old pine with her", tone: "right", r: 2, qi: 26, affection: 4, trust: 2, msg: "The nail rang true into the pine, and she said, low, that it was the cleanest note she had heard." },
         { label: "Guess the wish aloud, and be right", tone: "demon", d: 2, qi: 24, affection: 6, msg: "She went red to the ears, called you a cheat, and said your name instead of Sovereign all night." },
-        { label: "Hammer a wish of your own into a second nail", tone: "neutral", qi: 30, trust: 3, skillXp: { skill: "forging", amount: 30 }, msg: "She inspected your nail, called the work passable, and drove the two in side by side." },
+        { label: "Hammer your own wish into a second nail", tone: "neutral", qi: 30, trust: 3, skillXp: { skill: "forging", amount: 30 }, msg: "She inspected your nail, called the work passable, and drove the two in side by side." },
       ],
     },
   ],
@@ -207,7 +207,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       choices: [
         { label: "Ask her to teach you the old marching beat", tone: "right", r: 1, qi: 20, trust: 3, msg: "She drummed it on your shoulder, then on a stump, and you were marching in step by the next bend." },
         { label: "Tap out the charge and watch her stand", tone: "demon", d: 2, qi: 22, affection: 5, msg: "She was on her feet before she knew it, laughed from the belly, and called you a dirty cheat." },
-        { label: "Offer to do the sums on her next supply list", tone: "neutral", qi: 18, affection: 2, trust: 2, stones: 25, msg: "You tallied her rice and arrows in an hour, and she paid you in spirit stones she called war tribute." },
+        { label: "Offer to tally her next supply list", tone: "neutral", qi: 18, affection: 2, trust: 2, stones: 25, msg: "You tallied her rice and arrows in an hour, and she paid you in spirit stones she called war tribute." },
       ],
     },
     {
@@ -230,7 +230,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       choices: [
         { label: "Guide her hand through the stroke order", tone: "right", r: 2, qi: 20, trust: 5, skillXp: { skill: "scribing", amount: 30 }, msg: "Her character came out straight on the third try, and she glared at it as if it had surrendered." },
         { label: "Ask what she called the Snow Queen last time", tone: "demon", d: 2, qi: 22, affection: 5, msg: "She told you word for word, and you laughed so hard she had to keep you out of the stream." },
-        { label: "Praise the strength of her brush, if not its shape", tone: "neutral", qi: 18, affection: 3, trust: 2, msg: "She agreed that strength was what counted, and wrote three more characters with real violence." },
+        { label: "Praise her brush's strength, if not its shape", tone: "neutral", qi: 18, affection: 3, trust: 2, msg: "She agreed that strength was what counted, and wrote three more characters with real violence." },
       ],
     },
     {
@@ -239,8 +239,8 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       title: "A Door That Locks",
       text: "Summer evening, and from the ledge you can see a farmstead far below: one roof, a dog, washing on a line. Feng Ling watches it a long while. “Ma used to point at houses like that from the baggage carts. Said one day we'd have a door that locked from the inside.” Her thumb works at a callus. “She never got one. I've taken twelve banners since, and I still sleep in a tent.” Quietly: “I'd like a door, pretty one. One door. Somewhere you know the way to.”",
       choices: [
-        { label: "Promise her a door, and a key she alone holds", tone: "right", r: 2, qi: 26, affection: 4, trust: 3, msg: "She looked at you a long while, then laughed from the belly to cover how pleased she was." },
-        { label: "Tell her you'll find that door, and never knock", tone: "demon", d: 2, qi: 24, affection: 6, msg: "She grinned that a war-queen expected nothing less from a besieger, and held your arm all the way down." },
+        { label: "Promise her a door, and the only key", tone: "right", r: 2, qi: 26, affection: 4, trust: 3, msg: "She looked at you a long while, then laughed from the belly to cover how pleased she was." },
+        { label: "Say you'll find that door, and never knock", tone: "demon", d: 2, qi: 24, affection: 6, msg: "She grinned that a war-queen expected nothing less from a besieger, and held your arm all the way down." },
         { label: "Ask what her mother would have planted by it", tone: "neutral", qi: 30, trust: 4, skillXp: { skill: "farming", amount: 25 }, msg: "“Chillies, she burned everything,” Feng Ling said, and spent the walk home arguing about garden beds." },
       ],
     },
@@ -264,7 +264,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       title: "The Washerwoman's Face",
       text: "Mist lies thick on the stream, where flat stones are worn smooth by mortal washing. Mei Ying perches on one and laughs. “My first human face was a washerwoman's, at a stream like this. I was a very young fox, eighty or so. I wore her to steal a steamed bun.” She sighs happily. “Her husband kissed my cheek and asked why I was home early. I bit him.” A flourish of her sleeve. “Nine hundred years, darling, and I still feel that was fair.”",
       choices: [
-        { label: "Ask what became of the washerwoman", tone: "right", r: 1, qi: 18, trust: 4, msg: "Mei Ying admitted she left a stolen silver hairpin on that stone every spring until the woman died." },
+        { label: "Ask what became of the washerwoman", tone: "right", r: 1, qi: 18, trust: 4, msg: "Mei Ying admitted she had left a stolen silver hairpin on that stone every spring until the woman died." },
         { label: "Say you'd have known it was her at once", tone: "demon", d: 2, qi: 22, affection: 5, msg: "She pouted that you always did, and pressed close in the mist as though daring you to prove it." },
         { label: "Skip a stone across the stream", tone: "neutral", qi: 20, affection: 2, trust: 2, msg: "Your stone skipped seven times; hers skipped nine, and you were fairly sure four of them were illusions." },
       ],
@@ -303,7 +303,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       text: "Rain comes in over the ridge, soft and steady, and Shu Yao lifts her soul-lantern so it patters on the paper. She closes her eyes. “Mulberry,” she murmurs. “Father's game. On wet evenings he hung a dozen lanterns at the workshop door, and this one had to name each paper by the rain on it.” Her mouth moves, very slightly. “Mulberry sounds like sparrows. Bamboo sounds like someone too polite to knock.” She opens her eyes. “She is still never wrong.”",
       choices: [
         { label: "Close your eyes and try to name the paper", tone: "right", r: 1, qi: 18, trust: 4, msg: "You guessed bamboo, wrongly, and she told you so with the gravest, gentlest courtesy." },
-        { label: "Say this one sounds like a ghost who likes you", tone: "demon", d: 2, qi: 20, affection: 5, msg: "The lantern flared silver, she said nothing at all, and walked a little closer under the rain." },
+        { label: "Say it sounds like a ghost who likes you", tone: "demon", d: 2, qi: 20, affection: 5, msg: "The lantern flared silver, she said nothing at all, and walked a little closer under the rain." },
         { label: "Hold your sleeve over the lantern", tone: "neutral", qi: 22, affection: 2, trust: 2, msg: "She thanked you in the old courtly way, and noted that a ghost's lantern does not mind rain." },
       ],
     },
@@ -338,7 +338,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       text: "Snow on the ridge, and a wild plum blooms against it, every branch heavy. In the dusk Shu Yao drifts close to it, almost touching. “In moonlight they are grey,” she says. “Four hundred winters, this one has only seen them grey.” She turns to you, very formal, very quiet. “If it please you, tell her what colour they are at noon. Slowly. She would like to keep it.” Her cool fingers find your wrist. “She will not ask anyone else.”",
       choices: [
         { label: "Describe the colour slowly, petal by petal", tone: "right", r: 2, qi: 26, affection: 2, trust: 4, msg: "She listened with her eyes closed, and afterwards said the colour back to you, word for word." },
-        { label: "Promise to show her them at noon yourself", tone: "demon", d: 2, qi: 24, affection: 6, msg: "Her soul-lantern flared silver in the dusk, and she whispered that she would hold you to it." },
+        { label: "Promise to show her the blossom at noon", tone: "demon", d: 2, qi: 24, affection: 6, msg: "Her soul-lantern flared silver in the dusk, and she whispered that she would hold you to it." },
         { label: "Break off a flowering branch for her to keep", tone: "neutral", qi: 30, affection: 3, trust: 2, skillXp: { skill: "foraging", amount: 25 }, msg: "She carried the branch home in both hands, and it stood on her lantern shelf until spring." },
       ],
     },

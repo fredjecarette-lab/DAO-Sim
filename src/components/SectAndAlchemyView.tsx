@@ -946,9 +946,6 @@ const BuildingScreen: React.FC<
             <ScrollHeader title="Gate visitors" meta={visitors.length || undefined} />
             {visitors.length > 0 ? (
               <>
-                <p className="-mt-1 mb-3 text-[12.5px] leading-snug text-ink-2">
-                  Open their story to welcome them
-                </p>
                 <Stagger className="grid grid-cols-1 gap-3 md:grid-cols-2">
                   {visitors.map((c) => (
                     <CompanionCard

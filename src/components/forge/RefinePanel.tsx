@@ -346,7 +346,7 @@ export const RefinePanel: React.FC<{ game: GameState; care: GearCareActions }> =
             <div className="grid min-h-[210px] place-items-center text-center">
               <div>
                 <ArtSeal category="refine" id="anvil" glyph="砧" size={56} tone="muted" />
-                <p className="mt-2 text-[13px] font-semibold text-[#f3dcae]">Choose a piece from the racks</p>
+                <p className="mt-2 text-[13px] font-semibold text-[#f3dcae]">Choose a piece</p>
               </div>
             </div>
           )}
@@ -464,7 +464,7 @@ export const RefinePanel: React.FC<{ game: GameState; care: GearCareActions }> =
           options={SMELT_GRADES.map((r) => ({ id: r, label: `Up to ${r}`, count: spares[r]?.length ?? 0 }))}
         />
         {spareList.length === 0 ? (
-          <p className="text-[12.5px] text-ink-3">No spares at this grade · the best of each slot stays</p>
+          <p className="text-[12.5px] text-ink-3">No spares · your best of each slot stays</p>
         ) : (
           <>
             <ul className="mb-3 flex flex-wrap gap-1.5" aria-label="Spares">
@@ -560,7 +560,7 @@ export const RefinePanel: React.FC<{ game: GameState; care: GearCareActions }> =
         );
       }
       case "reforge": {
-        if (!canReroll(g)) return <p className="text-[12.5px] text-ink-3">A Common piece has no bonus stats · raise or fuse it first</p>;
+        if (!canReroll(g)) return <p className="text-[12.5px] text-ink-3">Common · no bonus stats</p>;
         const canHold = forgeLv >= REFINE_TUNING.holdAt;
         const cost = hold ? holdCost(g) : reforgeCost(g, "reroll");
         return (
@@ -590,7 +590,7 @@ export const RefinePanel: React.FC<{ game: GameState; care: GearCareActions }> =
                 strikeWith("New stats");
               }}
             >
-              {hold ? `Re-forge · hold ${AFFIX_NAME[hold]}` : "Re-forge bonus stats"}
+              {hold ? `Re-forge · hold ${AFFIX_NAME[hold]}` : "Re-forge"}
             </Button>
           </div>
         );
@@ -602,7 +602,7 @@ export const RefinePanel: React.FC<{ game: GameState; care: GearCareActions }> =
         return (
           <div className="space-y-2">
             {line("Grade", <><span style={{ color: RARITY_STYLE[g.rarity]?.text }}>{g.rarity}</span> → <span style={{ color: RARITY_STYLE[to]?.text }}>{to}</span></>)}
-            {to === "Immortal" && <p className="text-[11.5px] text-ink-3">Immortal: a masterwork with a name of its own</p>}
+            {to === "Immortal" && <p className="text-[11.5px] text-ink-3">Immortal · a named masterwork</p>}
             {costChips(game, cost)}
             <Button
               variant="gold"
@@ -623,14 +623,14 @@ export const RefinePanel: React.FC<{ game: GameState; care: GearCareActions }> =
         const to = nextRarity(g);
         const matches = fuseMatches(game, g.uid).filter((u) => u !== g.uid);
         if (!to || fuseMatches(game, g.uid).length === 0)
-          return <p className="text-[12.5px] text-ink-3">{g.locked ? "Kept pieces don't fuse" : worn.has(g.uid) ? "Take it off to fuse it" : "This piece can't fuse"}</p>;
+          return <p className="text-[12.5px] text-ink-3">{g.locked ? "Kept pieces don't fuse" : worn.has(g.uid) ? "Worn · take it off first" : "This piece can't fuse"}</p>;
         const pieces = matches.map((u) => game.inventoryGear.find((x) => x.uid === u)!).filter(Boolean);
         const pick = [g.uid, ...partners].slice(0, 3);
         const made = pick.length === 3 ? fuseOutcome(game, pick) : null;
         return (
           <div className="space-y-2">
             <p className="text-[12.5px] text-ink-2">
-              Three alike → one <span className="font-semibold" style={{ color: RARITY_STYLE[to]?.text }}>{to}</span> · the best is kept, highest temper carries
+              Three alike → one <span className="font-semibold" style={{ color: RARITY_STYLE[to]?.text }}>{to}</span> · highest temper carries
             </p>
             {pieces.length === 0 ? (
               <p className="text-[12.5px] text-ink-3">No other {g.baseName ?? g.name} of {g.rarity} grade yet</p>
@@ -669,15 +669,15 @@ export const RefinePanel: React.FC<{ game: GameState; care: GearCareActions }> =
       }
       case "pass": {
         if (forgeLv < REFINE_TUNING.passAt)
-          return <p className="text-[12.5px] text-ink-3">Fold a tempered piece into this one, keeping most of its temper · Forge Lv.{REFINE_TUNING.passAt}</p>;
+          return <p className="text-[12.5px] text-ink-3">Needs Forge Lv.{REFINE_TUNING.passAt}</p>;
         const sources = passSources(game, g);
         const from = sources.find((x) => x.uid === passFrom) ?? null;
         const block = passBlocker(game, from ?? undefined, g);
         return (
           <div className="space-y-2">
-            <p className="text-[12.5px] text-ink-2">Fold an old piece into this one · it keeps {Math.round(REFINE_TUNING.passKeep * 100)}% of the temper, the old piece is gone</p>
+            <p className="text-[12.5px] text-ink-2">Keeps {Math.round(REFINE_TUNING.passKeep * 100)}% of its temper · the old piece is used up</p>
             {sources.length === 0 ? (
-              <p className="text-[12.5px] text-ink-3">No spare piece tempered higher than +{Math.ceil((g.temperLevel + 1) / REFINE_TUNING.passKeep)}</p>
+              <p className="text-[12.5px] text-ink-3">None tempered above +{Math.ceil((g.temperLevel + 1) / REFINE_TUNING.passKeep)}</p>
             ) : (
               <ul className="grid grid-cols-5 gap-2" aria-label="Piece to fold in">
                 {sources.map((x) => (

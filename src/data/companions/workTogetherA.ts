@@ -123,7 +123,7 @@ export const WORK_TOGETHER_A: Record<string, WorkTogetherDef> = {
     scenes: [
       {
         title: "Gossip in the Steam",
-        text: "Su Tang commands the sect kitchen like a general with a ladle, chattering the whole time. They say the east cook waters the wine. Between you and me, both gate guards are courting the same laundress. You didn’t hear it from me. Meanwhile her hands never stop: rice rinsed until the water runs clear, spirit minnows split and boned in three flicks each, scallions sliced so thin you could read through them. “Not like that, you’ll bruise it! That minnow’s worth four cups of tea, at least.” She slaps your hand away from the pot, then guides it back with hers on top, showing you how to stir without breaking the grain. The porridge comes out silky. She tastes it off your spoon and beams. “Ten cups. Maybe twelve. Don’t tell anyone you’re good at this.”",
+        text: "Su Tang commands the sect kitchen like a general with a ladle, chattering the whole time. “They say the east cook waters the wine. Between you and me, both gate guards are courting the same laundress. You didn’t hear it from me.” Meanwhile her hands never stop: rice rinsed until the water runs clear, spirit minnows split and boned in three flicks each, scallions sliced so thin you could read through them. “Not like that, you’ll bruise it! That minnow’s worth four cups of tea, at least.” She slaps your hand away from the pot, then guides it back with hers on top, showing you how to stir without breaking the grain. The porridge comes out silky. She tastes it off your spoon and beams. “Ten cups. Maybe twelve. Don’t tell anyone you’re good at this.”",
       },
       {
         title: "Flour on Her Nose",

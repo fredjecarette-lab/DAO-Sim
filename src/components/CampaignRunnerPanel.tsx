@@ -46,14 +46,14 @@ export const CampaignPrepCard: React.FC<CampaignPrepCardProps> = ({
       label: "Combat Level",
       value: `Lv.${playerPower} / Lv.${t.recommendedPower}`,
       ok: report.powerOk,
-      tip: "Hunt to raise your fighting style and Iron Body, and wear better fighting gear.",
+      tip: "Raise your style and Iron Body · better gear",
       fix: onHunt ? [{ label: "Hunt", go: onHunt }] : [],
     },
     {
       label: `Gear · T${report.gearTier}+`,
       value: `${report.gearPieces}/${report.needPieces} pieces`,
       ok: report.gearOk,
-      tip: `Wear ${report.needPieces} pieces of tier ${report.gearTier} or better (the boss's tier is one higher), ones your level lets you wear. Missing: −10% HP, foe +10%.`,
+      tip: `${report.needPieces} pieces of tier ${report.gearTier}+ you can wear · missing: −10% HP, foe +10%`,
       fix: [
         ...(onOpenSkill ? [{ label: `Forge T${report.gearTier}`, go: () => onOpenSkill("forging") }] : []),
         ...(onHunt ? [{ label: "Hunt its line", go: onHunt }] : []),
@@ -63,7 +63,7 @@ export const CampaignPrepCard: React.FC<CampaignPrepCardProps> = ({
       label: "Provisions",
       value: report.dishTooWeak ? "Your dish: too weak" : `${report.dishCount}/${report.spec.minDishes} ${report.dishName ?? "dishes"}`,
       ok: report.provisionsOk,
-      tip: `Dishes of Cooking Lv.${Math.max(1, t.recommendedPower - PROVISION_LEVEL_SPAN)}+, eaten when hurt in the duel (your chosen food first). Missing: foe +5%.`,
+      tip: `Cooking Lv.${Math.max(1, t.recommendedPower - PROVISION_LEVEL_SPAN)}+ dishes · missing: foe +5%`,
       fix: onOpenSkill ? [{ label: "Cook", go: () => onOpenSkill("cooking") }] : [],
       foods: true,
     },
@@ -76,7 +76,7 @@ export const CampaignPrepCard: React.FC<CampaignPrepCardProps> = ({
         .filter(Boolean)
         .join(" · "),
       ok: report.suppliesOk,
-      tip: `${[!report.waived.pills && "Qi Pills or war pills", !report.waived.scrolls && "ward, strike or war talismans"].filter(Boolean).join("; ")}. Used in the duel. Missing: −15% HP on the march.`,
+      tip: `${[!report.waived.pills && "Qi Pills or war pills", !report.waived.scrolls && "ward, strike or war talismans"].filter(Boolean).join(" · ")} · missing: −15% HP on the march`,
       fix: onOpenSkill
         ? [
             ...(report.waived.pills ? [] : [{ label: "Brew", go: () => onOpenSkill("alchemy") }]),

@@ -637,6 +637,8 @@ export interface WalkJourney {
   fit?: boolean;
   /** Waypoints passed (0-2). */
   stage: number;
+  /** An old day has come up on this road already (one memory a journey). */
+  remembered?: boolean;
 }
 
 /** The Road journal: what the Walk has found. */

@@ -514,7 +514,7 @@ function momentArt(m: Moment, c: Companion): SpiritWalkEncounter["art"] {
 // ---------------------------------------------------------------------------------------------------------------
 // Memories: something you lived together, remembered on the road, with its painting.
 // ---------------------------------------------------------------------------------------------------------------
-interface Memory {
+export interface Memory {
   category: "talks" | "tale" | "milestones";
   id: string;
   /** Its title (a talk, a tale chapter, a bond scene), when known. */
@@ -544,7 +544,11 @@ type Words = { she: string; She: string; her: string; hers: string; him: string 
 const words = (c: Companion): Words =>
   c.gender === "female" ? { she: "she", She: "She", her: "her", hers: "her", him: "her" } : { she: "he", She: "He", her: "his", hers: "his", him: "him" };
 
-/** How a memory is brought up on the road; `ref` is its title in quotes, or a plain phrase when it has none. */
+/**
+ * How a memory is brought up on the road, always in their own voice; `ref` is a spoken phrase ("the first time you took
+ * my side"), never a chapter's title: the painting shows which day it was (playtest, Dec 2026: “I remember ‘I. …’” read
+ * like a menu).
+ */
 const MEMORY_FRAMES: { title: string; text: (c: Companion, w: Words, ref: string) => string }[] = [
   {
     title: "Remembered on the Road",
@@ -552,7 +556,7 @@ const MEMORY_FRAMES: { title: string; text: (c: Companion, w: Words, ref: string
   },
   {
     title: "An Old Day Returns",
-    text: (c, w, ref) => `Mist fills the valley below until only the peaks show, like islands. ${c.name} watches it a long while. “It felt like this, back at ${ref},” ${w.she} says. “Not the weather. The feeling.” The memory rises between you, clear as a painting.`,
+    text: (c, w, ref) => `Mist fills the valley below until only the peaks show, like islands. ${c.name} watches it a long while. “It feels like ${ref},” ${w.she} says. “Not the weather. The feeling.” The memory rises between you, clear as a painting.`,
   },
   {
     title: "Word for Word",
@@ -560,7 +564,7 @@ const MEMORY_FRAMES: { title: string; text: (c: Companion, w: Words, ref: string
   },
   {
     title: "Told Better Than It Happened",
-    text: (c, w, ref) => `A shepherd boy on the trail asks where you two are going. ${c.name} tells him instead about ${ref}, and tells it better than it happened. The boy listens open-mouthed. When he has gone, ${c.name} glances at you. “What? It's mine to embellish.”`,
+    text: (c, w, ref) => `A shepherd boy on the trail asks where you two are going. ${c.name} answers with a story instead, and tells it better than it happened. The boy listens open-mouthed. When he has gone, ${c.name} glances at you. “You know which one. ${cap(ref)}. It's mine to embellish.”`,
   },
   {
     title: "A Keepsake",
@@ -574,6 +578,30 @@ const MEMORY_FRAMES: { title: string; text: (c: Companion, w: Words, ref: string
     text: (c, w, ref) => `An old pine leans over the trail, half its roots in the air. ${c.name} pats its bark as you pass. “I sat under a tree like this after ${ref},” ${w.she} says, “and decided you were worth the trouble.” ${w.She} walks on before you can answer.`,
   },
 ];
+
+const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+
+/** Spoken phrases for a memory, by kind; a tale's by its chapter (they run in order: the start, the turn, the worst, the end). */
+const TALE_REFS = ["the night all my trouble began", "the first time you took my side", "the hour it nearly all went wrong", "the day it was finally over"];
+const MILESTONE_REFS = ["the day everything changed between us", "the day I stopped pretending", "that day, just the two of us"];
+const TALK_REFS = ["the night we talked till the lamp went out", "what you told me that evening", "the first time you really listened", "that long talk of ours"];
+const LIFE_REFS = ["one of our ordinary days", "that lazy morning at the Abode", "a quiet afternoon, nothing special about it"];
+
+const hashOf = (t: string) => [...t].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
+
+/** The phrase they use for it: the same memory is always called the same thing. */
+export function memoryRef(m: Memory): string {
+  if (m.category === "tale") {
+    const n = Number(m.id.split("_").pop());
+    return TALE_REFS[Math.min(TALE_REFS.length, Math.max(1, Number.isFinite(n) ? n : 1)) - 1];
+  }
+  const pool = m.category === "milestones" ? MILESTONE_REFS : m.id.includes("_life") ? LIFE_REFS : TALK_REFS;
+  return pool[hashOf(m.id) % pool.length];
+}
+
+/** A memory came up a moment ago (one per stretch of road; a walk is not a slideshow of old days). */
+const MEMORY_GAP = 8;
+export const memoryLately = (recent: string[] | undefined) => (recent ?? []).slice(-MEMORY_GAP).some((k) => k.startsWith("walkart:"));
 
 const MEMORY_CHOICES = (c: Companion, w: Words): SpiritWalkChoice[][] => [
   [
@@ -596,15 +624,7 @@ function memoryMoment(state: GameState, c: Companion, list: Memory[]): Built | n
   const m = fresh.length ? fresh[Math.floor(Math.random() * fresh.length)] : pickFresh(list, key, state.recentEventIds, Math.min(8, list.length - 1));
   if (!m) return null;
   const w = words(c);
-  const ref = m.label
-    ? `‘${m.label}’`
-    : m.category === "tale"
-      ? `that part of ${w.her} tale`
-      : m.category === "milestones"
-        ? "that day between you"
-        : m.id.includes("_life")
-          ? "one of your ordinary days together"
-          : "that talk of yours";
+  const ref = memoryRef(m);
   const frame = MEMORY_FRAMES[Math.floor(Math.random() * MEMORY_FRAMES.length)];
   const sets = MEMORY_CHOICES(c, w);
   return {
@@ -664,7 +684,7 @@ function intimateTurn(state: GameState, c: Companion): Moment | undefined {
  * A moment with the companion beside you, by how far you have come; null if they have none to give.
  * `roll` picks the tier (intimate, romance, everyday); `kindRoll` whether it is a story of theirs or a memory instead.
  */
-export function generateWalkMoment(state: GameState, c: Companion, roll = Math.random(), kindRoll = Math.random()): Built | null {
+export function generateWalkMoment(state: GameState, c: Companion, roll = Math.random(), kindRoll = Math.random(), opts: { noMemory?: boolean } = {}): Built | null {
   const female = c.gender === "female";
   const T = WALK_MOMENT_TUNING;
   const seen = new Set(state.walkSeen ?? []);
@@ -678,7 +698,7 @@ export function generateWalkMoment(state: GameState, c: Companion, roll = Math.r
       const t = pickFresh(tidbits, (x) => `walktid:${x.id}`, state.recentEventIds, Math.min(4, tidbits.length - 1));
       if (t) return tidbitMoment(c, t);
     }
-    if (kindRoll >= 1 - T.memory) {
+    if (kindRoll >= 1 - T.memory && !opts.noMemory && !memoryLately(state.recentEventIds)) {
       const memories = walkMemories(state, c);
       const m = memories.length ? memoryMoment(state, c, memories) : null;
       if (m) return m;

@@ -18,6 +18,7 @@ import { personalize } from "../../game/playerName";
 import { DaoImg } from "../DaoImg";
 import { Button, ItemIcon, Seal } from "../ui";
 import { WORK_TUNING, workDef } from "../../game/workTogether";
+import { mateWorkPoses } from "../../data/workPoses";
 import { TRAIL_TIER, TRAIL_TUNING, getTrails, trailLines } from "../../game/trails";
 import { TRAIL_TREASURES } from "../../data/trails/riddles";
 import { formatNum } from "../../utils/formatNum";
@@ -155,7 +156,8 @@ export const MomentDialog: React.FC<{ game: GameState; open: boolean; onClose: (
   const reward = [key ? `+5 ${RESOURCES[key]?.name ?? key}` : "", `+${Math.round(MOMENT_BLESSING.skillXp * 100)}% skill XP for ${MOMENT_BLESSING.minutes} min`, comp ? `+3 ${comp.gender === "male" ? "Brotherhood" : "Affection"} with ${comp.name}` : ""]
     .filter(Boolean)
     .join(" · ");
-  const figure = comp ? artFor("figures/companions", comp.id) : undefined;
+  // At their own craft they stand in their work pose; elsewhere, their figure.
+  const figure = comp ? (mateWorkPoses(comp.id, node?.skill)?.[0] ?? artFor("figures/companions", comp.id)) : undefined;
   // The scene: the moment's own painting when Gemini has made one (art/gemini/moments/<zone id>), otherwise the
   // region's painting with her cut-out standing in it.
   const zoneId = ZONES[p.region]?.id ?? "";
@@ -314,7 +316,8 @@ const WorkScene: React.FC<{ game: GameState; open: boolean; onClose: () => void;
   const node = GATHERING_NODES.find((n) => n.id === gatherNodeId(game.activeTask));
   const zone = node && node.skill === def.craft ? ZONES[regionIndexOf(node)] : undefined;
   const backdrop = hall ? getBuildingStageArt(hall, Math.max(1, game.buildings?.[hall] ?? 1)).imageUrl : artFor("zones", zone?.id ?? ZONES[0].id);
-  const figure = artFor("figures/companions", comp.id);
+  // They stand at their own craft (figures/work), the first pose for the first scene; only without one, their fighting figure.
+  const figure = mateWorkPoses(comp.id, def.craft)?.[index % 2] ?? artFor("figures/companions", comp.id);
   const keepsake = index >= 1;
   const hero = backdrop ? (
     <div className="relative h-[42dvh] overflow-hidden">

@@ -39,6 +39,13 @@ function updateCompanion(list: Companion[], id: string, fn: (c: Companion) => Co
 }
 
 
+/** Your ruling as your own beat at the head of its scene (sceneText draws `*You …*` as the Sovereign's line), not
+ * the option's label standing alone as the scene's first paragraph. */
+const rulingBeat = (label: string) => {
+  const said = label.trim().replace(/^["“]|["”]$/g, "");
+  return `*You rule: “${/[.!?…]$/.test(said) ? said : `${said}.`}”*`;
+};
+
 /** A spoken line in curly quotes, unless it already opens with a quote or an *action*. */
 export const quoteLine = (line: string) => (/^[“*]/.test(line.trim()) ? line : `“${line.replace(/^"|"$/g, "")}”`);
 
@@ -97,7 +104,7 @@ export function useDomainActions(game: GameState, setGame: Dispatch<SetStateActi
           favourEarned: (p.favourEarned ?? 0) + HALL_TUNING.petition,
           openPetition: null,
           resolvedPetitions: [...p.resolvedPetitions, pet.id],
-          lastScene: { title: pet.title, text: `${opt.label}\n\n${laterText(opt.outcome, opt.outcomeAfter, prev.storyFlags)}` },
+          lastScene: { title: pet.title, text: `${rulingBeat(opt.label)}\n\n${laterText(opt.outcome, opt.outcomeAfter, prev.storyFlags)}` },
         }),
         log: appendLog(prev.log, prev.day, `Judged “${pet.title}” at ${court.courtName}: ${opt.label}.`),
       }, realmId);

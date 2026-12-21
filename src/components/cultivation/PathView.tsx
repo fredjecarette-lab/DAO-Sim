@@ -134,7 +134,6 @@ export const PathView: React.FC<PathViewProps> = ({
           <StatTile className="!px-1" label="Comprehension" value={Math.round(cb.comprehension)} />
           <StatTile className="!px-1" label="Toxicity" value={Math.round(tox)} tone={tox >= 40 ? "vermilion" : "ink"} />
         </div>
-        <PathGlossary />
         <div className="mt-2.5 divide-y divide-[color:var(--hairline)] text-[13px]">
           <Row label="Idle Qi" value={`+${formatRate(rates.qiPerSec)}/s`} tone="text-jade" />
           <Row label="Method" value={`${tech.name} · ${tier.name}`} onClick={onOpenArts} />
@@ -363,38 +362,6 @@ const StageTrack: React.FC<{ realmIndex: number; sleek?: boolean; onOpen: () => 
     </button>
   );
 };
-
-/** What each number on Your Path actually does, in plain words. */
-const PATH_GLOSSARY: [string, string][] = [
-  ["Foundation", "How solid your cultivation is. A better grade raises every breakthrough chance and the Golden Core you'll form. Grows with acupoints, perfect meditations and clean tribulations."],
-  ["Golden Core", "Graded 1–9, set once when you form it. Each grade: +3% Qi, +3% Power and +1 breakthrough chance for this life."],
-  ["Acupoints", "Each one opened: +4% Qi and +15 Power. Open them in Meridians."],
-  ["Dao Heart", "Your steadiness. Raises breakthrough chance and makes seclusion safer."],
-  ["Comprehension", "Each point makes technique mastery 1% faster. Raise it by pondering the Dao."],
-  ["Toxicity", "Builds up from pills and fades by itself (8 per hour). While high, pills work less and breakthroughs get harder."],
-  ["Idle Qi", "Qi you gain every second, even while away."],
-  ["Method", "Your cultivation technique: sets your base speed and element bonus."],
-  ["Spot", "Where you meditate. The ×number is its Qi density."],
-  ["Seclusion", "Seal yourself away for hours for ×2–×3 Qi, with a small risk."],
-  ["Meridians", "Acupoints and channels: permanent Qi, Power and breakthrough bonuses."],
-];
-
-const PathGlossary: React.FC = () => (
-  <details className="group mt-2">
-    <summary className="pressable inline-flex min-h-[36px] cursor-pointer list-none items-center gap-1 text-[12px] font-semibold text-ink-3 [&::-webkit-details-marker]:hidden">
-      What do these mean?
-      <span aria-hidden="true" className="transition-transform group-open:rotate-90">›</span>
-    </summary>
-    <dl className="mt-1 space-y-1.5 rounded-md bg-paper-4 px-3 py-2.5 text-[12px] leading-snug">
-      {PATH_GLOSSARY.map(([term, meaning]) => (
-        <div key={term}>
-          <dt className="inline font-bold text-ink">{term}: </dt>
-          <dd className="inline text-ink-2">{meaning}</dd>
-        </div>
-      ))}
-    </dl>
-  </details>
-);
 
 const Row: React.FC<{ label: string; value: string; tone?: string; onClick?: () => void }> = ({ label, value, tone, onClick }) => {
   const inner = (

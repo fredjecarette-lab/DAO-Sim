@@ -22,7 +22,7 @@ import type {
   TechniqueDef,
 } from "../types/game";
 import { CITIES } from "../data/worldData";
-import { About, Tag } from "./world/parts";
+import { Tag } from "./world/parts";
 import { useSleek } from "../utils/uiStyle";
 import { DaoTreeView } from "./character/DaoTreeView";
 import { Button, FadeSwitch, FilterChips, FoldToggle, Panel, ProgressBar, RibbonTabs, ribbonTapJustHappened, ScrollHeader, ArtSeal, Seal, SmoothCollapse, StatTile, Stagger, cx } from "./ui";
@@ -34,7 +34,7 @@ import { BagTab } from "./character/BagTab";
 import { PetsTab } from "./character/PetsTab";
 import { ACUPOINT_COUNT } from "../data/cultivation/meridians";
 import { CULTIVATION_TUNING } from "../data/cultivation/tuning";
-import { MASTERY_TIERS, masteryTier, pathResonance } from "../data/cultivation/techniques";
+import { masteryTier, pathResonance } from "../data/cultivation/techniques";
 import { elementOf, rootPower } from "../data/cultivation/roots";
 import { formatQi, formatRate } from "./cultivation/format";
 
@@ -297,12 +297,6 @@ const ArtsTab: React.FC<CharacterViewProps> = ({ game, onSelectTechnique, onJump
 
       <Panel>
         <ScrollHeader title="Cultivation Arts" meta={`Archive Lv.${towerLevel}`} />
-        <About label="How it works" className="-mt-2 mb-1">
-          <p>
-            Sets idle Qi, meditation and element · mastery grows as you cultivate:{" "}
-            {MASTERY_TIERS.slice(1).map((t) => `Lv.${t.level} ${t.name} (${t.text})`).join(" · ")}.
-          </p>
-        </About>
         {active && (
           <ActiveArtCard
             game={game}

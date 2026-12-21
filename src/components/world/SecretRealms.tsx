@@ -23,7 +23,7 @@ import { formatDuration } from "../../data/timedActions";
 import { REALMS } from "../../data/gameData";
 import { Button, FoldToggle, InkIcon, ItemIcon, Panel, ScrollHeader, SmoothCollapse, TimedBar, Seal, Sheet, cx } from "../ui";
 import { DaoImg } from "../DaoImg";
-import { About, ArtThumb, PlaceBanner, Tag } from "./parts";
+import { ArtThumb, PlaceBanner, Tag } from "./parts";
 import { useSleek } from "../../utils/uiStyle";
 import { Lock } from "lucide-react";
 import { artFor } from "../../data/artRegistry";
@@ -150,11 +150,6 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
 
       <Panel>
         <ScrollHeader title="Secret realms" meta={`${open.length}/${EXPEDITIONS.length}`} />
-        {!sleek && (
-          <About label="How it works" className="-mt-2">
-            <p>One at a time · paid in Spirit Stones · a fitting squad brings more and better odds at blueprint, legendary and pet · each goer +1 level, +2 bond</p>
-          </About>
-        )}
         <ul className="divide-y divide-[color:var(--hairline)]">
           {list.map((e) => {
             const cost = expeditionCost(e);

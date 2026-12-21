@@ -1,7 +1,6 @@
 import { formatQi } from "../cultivation/format";
 import { Sheet } from "../ui/Sheet";
 import { Segmented } from "../ui/Segmented";
-import { About } from "../world/parts";
 import { fameStanding } from "../../data/fameRanks";
 import { WordOfYouLink } from "../rumours/WordOfYou";
 import React, { useMemo, useState } from "react";
@@ -384,12 +383,6 @@ export const HeroTab: React.FC<HeroTabProps> = ({
             </>
           );
         })()}
-        <About label="How it works" className="-mb-1">
-          <p>
-            Renown: heroic deeds · Dread: ruthless raids · Influence: sect diplomacy. Standings at 200, 500 and 1,000 Renown or
-            Dread bring lasting bonuses; Influence buys court favours on campaign.
-          </p>
-        </About>
       </Panel>
 
       {/* A slot's picker: a pull-down sheet like the companion gear and gift pickers. */}

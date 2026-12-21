@@ -366,7 +366,7 @@ export const HANDBOOK: HandbookChapter[] = [
       {
         heading: "Power",
         paras: [
-          "**Renown and Dread standings** (Character › Hero): at 200, 500 and 1,000, a title and a lasting bonus. Renown brings Spirit Stones and Qi (up to +15% and +6%), Dread brings Power and Spirit Stones (up to +15% and +8%).",
+          "**Renown** comes from heroic deeds, **Dread** from ruthless raids and rulings, **Influence** from sect diplomacy (it buys court favours on campaign). **Standings** (Character › Hero): at 200, 500 and 1,000 Renown or Dread, a title and a lasting bonus. Renown brings Spirit Stones and Qi (up to +15% and +6%), Dread brings Power and Spirit Stones (up to +15% and +8%).",
           "Power is your overall strength, your party included: it gates quick patrols and missions and shows how far your sect has come. **Fighting runs on your Combat Level and gear** instead (see the Martial Path): the hunt, duels and campaigns. Cultivation helps fighting only through the Dao skill tree's combat arts.",
           "It comes from your realm and layer, acupoints (+15 each), technique, the Training Grounds (+45 per level), equipped gear, your party companions, formal ranks, won domains (+55 each) and many smaller bonuses.",
         ],
@@ -506,10 +506,10 @@ export const HANDBOOK: HandbookChapter[] = [
           "Only you and the companion **beside you** work in a scene; a craft’s **overseer** shows by their portrait on the craft’s page, with the material they gather.",
           "The extra spots' materials are wanted at home: a region's gems go into its jewellery, its extra woods into wards, greaves and boots, its beast parts into crowns, mantles and bracers, and its herbs and fish into dishes and pills of that level. All of them go into the region's specialty talisman.",
           "Every region has a **specialty**: a talisman written at the Talisman Desk from what all five crafts gather there (every spot) and the region's hunting trophy. Using one gives a strong buff for an hour; the first one you write of each kind adds a small bonus for good (14 to collect).",
-          "Working one location builds its **mastery** (faster, more double drops).",
-          "**Tools** from the Forge add up to +80% speed. A tool you forge yourself works **+5% faster** than the same one bought in a city (and merchants charge well over the forge's cost); a bought tool can still be forged anew. Win the gathering minigame for an instant bundle of actions.",
+          "Working one location builds its **mastery** (1–20): each level gives +1.5% speed and +1% double finds there; Mastery 10 adds one to every main drop and Mastery 20 doubles rare finds.",
+          "**Tools** from the Forge add up to +80% speed. A tool you forge yourself works **+5% faster** than the same one bought in a city (and merchants charge well over the forge's cost); a bought tool can still be forged anew. Work by hand (the gathering minigame): a round done well brings 1–3 actions at once.",
           "Each gathering page lists its materials **by region** or as **all materials** (one list, in the order they open, with the level each needs), and shows the tool **in your hand**, your total speed and double-find chance; open **Where your speed comes from** to see every source (tool, spot mastery, the skill’s building, pet and root, meals and blessings, companions, cultivation, and the bonuses shared by all gathering crafts).",
-          "Assign a companion as **overseer** of a skill: they gather at 25–50% of your speed alongside you (materials only, no XP).",
+          "Assign a companion as **overseer** of a skill: they gather at 25–50% of your speed alongside you (materials only, no XP). The **work-crew steward** (chosen at the Spirit Vein) adds +20% gathering speed and better odds of rare forged gear.",
         ],
       },
       {
@@ -550,13 +550,13 @@ export const HANDBOOK: HandbookChapter[] = [
       {
         heading: "The halls",
         items: [
-          "**Spirit Vein**: stones/s and +15% Qi per level; unlocks the Sect Spirit Vein spot and Qi arrays.",
+          "**Spirit Vein**: stones/s and +15% Qi per level, faster Mining and Woodcutting; unlocks the Sect Spirit Vein spot and Qi arrays.",
           "**Herb Terrace**: faster crops, more double harvests, better soil.",
           "**Alchemy Hall**, **Forge**, **Talisman Workshop**, **Spirit Kitchen**: faster jobs, more queue slots, bigger Forge batches, rarer gear (Forge), material refunds (Workshop).",
-          "**Archive Pavilion**: stronger meditation, studies, new techniques, and the sect’s records in its **Codex** tab: the Archive (lore), the Bestiary, your Collection of found items and the Gallery (every painting you have seen: bond scenes, talks, tales, shared nights, weddings, dreams, portraits, the Spirit Walk’s, and the paintings found only in the books). A book’s or the Walk’s own painting waits to be tapped: one not yet kept wears a faint gold edge and a small 新 seal; tap it to see it whole and it goes into the Gallery. The Gallery opens on your **Collection**: every painting is a card, counted by kind (tap one to see only those), with a collector’s rank that rises as you find more; and every companion you have met has an **album**, a card (gold-edged for a realm maiden, foiled once complete) that opens on all their paintings, the ones still to find shown face down). Its **Books** tab shelves every book you have: the Chronicle of the main story and each companion’s story, each bound in their own ink and seal (the realm maidens’ over a painting of their realm).",
+          "**Archive Pavilion**: stronger meditation, studies (ink, herbs and pills turned into Insight, mastery or craft XP, offline too), new techniques, and the sect’s records in its **Codex** tab: the Archive (lore), the Bestiary, your Collection of found items and the Gallery (every painting you have seen: bond scenes, talks, tales, shared nights, weddings, dreams, portraits, the Spirit Walk’s, and the paintings found only in the books). A book’s or the Walk’s own painting waits to be tapped: one not yet kept wears a faint gold edge and a small 新 seal; tap it to see it whole and it goes into the Gallery. The Gallery opens on your **Collection**: every painting is a card, counted by kind (tap one to see only those), with a collector’s rank that rises as you find more; and every companion you have met has an **album**, a card (gold-edged for a realm maiden, foiled once complete) that opens on all their paintings, the ones still to find shown face down). Its **Books** tab shelves every book you have: the Chronicle of the main story and each companion’s story, each bound in their own ink and seal (the realm maidens’ over a painting of their realm).",
           "**Training Grounds**: +45 Power per level. Pills raise a companion’s level here (stronger beside you on hunts, faster as overseer and Hall Master), and Body Tempering trains your own body. Its focus game is a spar: tap **Parry** as the ring closes on the gold mark.",
           "**Inner Pavilion**: the companion Qi aura (it adds to the Taiyi method), +1 Affection per gift every three levels, and Pavilion Gatherings (two guests): +4% to every bond a gathering builds per level.",
-          "**Shadow Hall**: bigger raid spoils and rumours.",
+          "**Shadow Hall**: each level +15% realm raid spoils and +2 court Influence per raid; **Seek a rumour** there.",
           "**Mountain Gate**: opens campaigns, cities, groves and new visitors from distant realms.",
         ],
       },

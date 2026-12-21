@@ -52,7 +52,7 @@ import {
   cx,
 } from "./ui";
 import { Portrait } from "./companions/shared";
-import { AboutNote, ClampText, CommissionsPanel, CommissionsTile, HallTiles, LaterFold, LockNote, NeedChip, SkillLink, SleekCraftRow, recipeNeeds, splitSoon } from "./sect/SectParts";
+import { ClampText, CommissionsPanel, CommissionsTile, HallTiles, LaterFold, LockNote, NeedChip, SkillLink, SleekCraftRow, recipeNeeds, splitSoon } from "./sect/SectParts";
 import { Tag } from "./world/parts";
 import { useSleek } from "../utils/uiStyle";
 
@@ -167,10 +167,6 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
             );
           })}
         </Stagger>
-        <AboutNote label="How it works">
-          Lv.1–99 · one gathering action at a time, offline too · by hand for bonus hauls · this hall speeds Mining and Woodcutting ·
-          each skill’s overseer (on its page) works a spot for the sect · records in Character › Life
-        </AboutNote>
       </Panel>
 
       {/* The work-crew steward: one sect-wide post (the Garden Keeper lives at the Herb Terrace). */}

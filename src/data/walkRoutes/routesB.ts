@@ -22,14 +22,14 @@ export const ROUTES: RouteLore[] = [
     },
     steles: [
       {
-        title: "The Smith's Last Quench",
+        title: "The Smith’s Last Quench",
         inscription: "“I fed the fire forty years / It gave me back one blade / The blade is lost, the fire remains / So learn which was the Dao”",
         note: "Cut with a chisel of wyrm-fang by a legion swordsmith who broke through to Golden Core at the trench lip at ninety, after a lifetime of failing to. Legend says he shattered his finest sword on this stone the same evening and never forged again, and that he died the happiest man in the Wastes.",
       },
       {
-        title: "The Ledge-Cutters' Warning",
+        title: "The Ledge-Cutters’ Warning",
         inscription: "“Cut from the top / Climb by daylight / What breathes below / Is not asleep”",
-        note: "Scratched in plain mortal characters by the scale-cutters' guild after a summer when nineteen of its members went down for a wyrm-heart and came back as ash. The guild re-cuts the words every spring, because the heat softens the stone and the warning keeps running.",
+        note: "Scratched in plain mortal characters by the scale-cutters’ guild after a summer when nineteen of its members went down for a wyrm-heart and came back as ash. The guild re-cuts the words every spring, because the heat softens the stone and the warning keeps running.",
       },
     ],
     fitLine:
@@ -52,18 +52,18 @@ export const ROUTES: RouteLore[] = [
     ],
     arrival: {
       name: "The Hanging City",
-      text: "Then the river opens, and above you hangs a second city upside down: galleries and balconies strung from the underside of the Abyss on ropes of night-black silk, lit by fox-fire burning where no fox walks. Ghost lanterns drift down from the Dark Market overhead like slow snow. Webs span whole halls, beaded with dew that trembles at every word spoken above, and somewhere a broken altar drips, patient as a water clock. Shadow panthers cross the silk bridges without a sound. Threads brush your sleeves and the back of your neck, light as a tailor's measuring cord. Somewhere in the dark, something is taking your size.",
+      text: "Then the river opens, and above you hangs a second city upside down: galleries and balconies strung from the underside of the Abyss on ropes of night-black silk, lit by fox-fire burning where no fox walks. Ghost lanterns drift down from the Dark Market overhead like slow snow. Webs span whole halls, beaded with dew that trembles at every word spoken above, and somewhere a broken altar drips, patient as a water clock. Shadow panthers cross the silk bridges without a sound. Threads brush your sleeves and the back of your neck, light as a tailor’s measuring cord. Somewhere in the dark, something is taking your size.",
     },
     steles: [
       {
-        title: "The Lamplighter's Niche",
+        title: "The Lamplighter’s Niche",
         inscription: "“Lit for a name / Out when it is forgotten / I keep them burning / Remember me back”",
-        note: "Found beside a niche where one paper lantern has burned for centuries without oil. The lantern-makers of the Dark Market say a widow of their guild carved it, who lit a lamp for every soul lost in the Cardinal's purges and swore to keep each one burning. The ghost-lantern moths never touch this one.",
+        note: "Found beside a niche where one paper lantern has burned for centuries without oil. The lantern-makers of the Dark Market say a widow of their guild carved it, who lit a lamp for every soul lost in the Cardinal’s purges and swore to keep each one burning. The ghost-lantern moths never touch this one.",
       },
       {
-        title: "The Debtor's Pillar",
+        title: "The Debtor’s Pillar",
         inscription: "“What is owed goes down / What goes down is found / Pay in the light / Or pay in the dark”",
-        note: "A black pillar at the head of the lower galleries, raised by the Abyss court's first headsman as a notice to debtors fleeing downward. The nether hounds still sniff it as they pass, and anyone who touches it with an oath unpaid hears baying in the tunnels before nightfall.",
+        note: "A black pillar at the head of the lower galleries, raised by the Abyss court’s first headsman as a notice to debtors fleeing downward. The nether hounds still sniff it as they pass, and anyone who touches it with an oath unpaid hears baying in the tunnels before nightfall.",
       },
     ],
     fitLine:
@@ -86,16 +86,16 @@ export const ROUTES: RouteLore[] = [
     ],
     arrival: {
       name: "The Roc-Crown Saddle",
-      text: "The stair tops out on a high saddle between two peaks, and the whole range opens before you: black summits shouldering into a sky the colour of a bruise, each crowned with a nest the size of a temple roof. Thunder rocs wheel overhead, their feathers crackling blue. Ibex stand on ledges no boot could hold, all facing the highest peak, where the Tribunal's sky-riders patrol the last climb toward the floating Citadel. Every ash tree on the saddle bears a lightning scar, like tally marks on a gaol wall. The air tastes of copper and your hair begins to lift. Somewhere below, a pilgrim laughs as the storm finds him. The weather here, the drivers say, has opinions, and it has just noticed you.",
+      text: "The stair tops out on a high saddle between two peaks, and the whole range opens before you: black summits shouldering into a sky the colour of a bruise, each crowned with a nest the size of a temple roof. Thunder rocs wheel overhead, their feathers crackling blue. Ibex stand on ledges no boot could hold, all facing the highest peak, where the Tribunal’s sky-riders patrol the last climb toward the floating Citadel. Every ash tree on the saddle bears a lightning scar, like tally marks on a gaol wall. The air tastes of copper and your hair begins to lift. Somewhere below, a pilgrim laughs as the storm finds him. The weather here, the drivers say, has opinions, and it has just noticed you.",
     },
     steles: [
       {
         title: "The Hundredth-Bolt Stone",
         inscription: "“Ninety-nine times I was struck / Ninety-nine times I stood / The hundredth found me kneeling / And passed me by”",
-        note: "Traced with a fingertip into the granite by a storm-pilgrim who climbed for sixty years toward the hundredth bolt. When it finally came he had knelt to tie a sandal, and the lightning split the rock beside him instead. He took it as Heaven's answer, walked down the mountain and opened a noodle shop.",
+        note: "Traced with a fingertip into the granite by a storm-pilgrim who climbed for sixty years toward the hundredth bolt. When it finally came he had knelt to tie a sandal, and the lightning split the rock beside him instead. He took it as Heaven’s answer, walked down the mountain and opened a noodle shop.",
       },
       {
-        title: "The Fledgling's Ledge",
+        title: "The Fledgling’s Ledge",
         inscription: "“Cast from the nest / Climb back alone / The sky keeps / Only what returns”",
         note: "Carved by the roc-herders of the lower valleys beside the ledge where abandoned fledglings fall. Roc parents push one chick from every clutch to see whether it can climb home. The herders, who have lost sons of their own to these cliffs, cut the verse for both kinds of child.",
       },
@@ -107,7 +107,7 @@ export const ROUTES: RouteLore[] = [
     zoneId: "cloud_sea",
     road: "The Drifting-Isle Road",
     departure:
-      "Beyond the roc country the mountains give out and the road keeps going, a stair of white stone stepping off the last summit onto cloud. Far above, the floating Citadel hangs in the noon glare, its shadow swimming below you like a fish. “Don't look down,” the stair-porters say, “and don't look up. Look at your feet. Your feet are the only honest thing here.”",
+      "Beyond the roc country the mountains give out and the road keeps going, a stair of white stone stepping off the last summit onto cloud. Far above, the floating Citadel hangs in the noon glare, its shadow swimming below you like a fish. “Don’t look down,” the stair-porters say, “and don’t look up. Look at your feet. Your feet are the only honest thing here.”",
     waypoints: [
       {
         name: "The Mulberry Isle Ferry",
@@ -119,17 +119,17 @@ export const ROUTES: RouteLore[] = [
       },
     ],
     arrival: {
-      name: "The Citadel's Shadow",
-      text: "The cloud opens into a sea, rolling white from horizon to horizon, deep enough to drown a mountain. Isles of white jade float on it, each with a sentinel on its shore, and cranes rise from the smaller ones in drifts of shed down. Far off a cloud whale surfaces, its back a range of pearl hills, and sounds a note you feel in your teeth. Look down through a tear in the billows and the Nine Provinces lie below like a painted map. Look up and the Citadel's foundations fill the sky, and from them hang chains of white jade, vast and taut, sunk into something moving beneath the cloud. Then, from the Stair, comes the baying of hounds.",
+      name: "The Citadel’s Shadow",
+      text: "The cloud opens into a sea, rolling white from horizon to horizon, deep enough to drown a mountain. Isles of white jade float on it, each with a sentinel on its shore, and cranes rise from the smaller ones in drifts of shed down. Far off a cloud whale surfaces, its back a range of pearl hills, and sounds a note you feel in your teeth. Look down through a tear in the billows and the Nine Provinces lie below like a painted map. Look up and the Citadel’s foundations fill the sky, and from them hang chains of white jade, vast and taut, sunk into something moving beneath the cloud. Then, from the Stair, comes the baying of hounds.",
     },
     steles: [
       {
-        title: "The Petitioner's Stone",
-        inscription: "“I climbed with my village's grief / Nine thousand steps / The door stayed closed / I leave the grief here”",
+        title: "The Petitioner’s Stone",
+        inscription: "“I climbed with my village’s grief / Nine thousand steps / The door stayed closed / I leave the grief here”",
         note: "A plain mortal headstone on an islet near the Stair, carved by the daughter of a village elder who climbed to beg the Tribunal to lift a drought and was never answered. She carried the stone up on her back. On misty nights the drowned petitioners drift around it and seem, for once, to rest.",
       },
       {
-        title: "The Whale-Singer's Reef",
+        title: "The Whale-Singer’s Reef",
         inscription: "“The sea is not cloud / The cloud is a song / Something under the city / Is singing it”",
         note: "Cut into a floating reef by a cloud-sea fisherman who swore he heard a whale singing beneath the Citadel every night of his life. The Tribunal had him flogged for slandering its foundations. He carved the verse the morning after, and his grandchildren still re-ink it every spring.",
       },
@@ -141,11 +141,11 @@ export const ROUTES: RouteLore[] = [
     zoneId: "starfall_ruins",
     road: "The Broken-Ring Causeway",
     departure:
-      "The road to the Starfall Court begins where roads ought to end, on a causeway of pale crystal that climbs from the Citadel's outer terraces into the dark. Even at noon the stars are out above it. Astrologers' porters pass you coming down with empty chart-cases, their eyes red from watching nothing. “The sky stopped talking,” one says. “Now it only listens.”",
+      "The road to the Starfall Court begins where roads ought to end, on a causeway of pale crystal that climbs from the Citadel’s outer terraces into the dark. Even at noon the stars are out above it. Astrologers’ porters pass you coming down with empty chart-cases, their eyes red from watching nothing. “The sky stopped talking,” one says. “Now it only listens.”",
     waypoints: [
       {
         name: "The Moon-Osmanthus Terrace",
-        text: "A terrace of old osmanthus trees the Court planted to scent the moon, and they still do: at dusk the moon passing overhead turns faintly gold and smells of honey. Novice astrologers once came here to memorise the charts, and their slates lie half buried in fallen blossom, still marked with constellations no one will read again. The gardeners' saying is carved on the gate: plant for the moon, and the moon will remember you. The gardeners left. The trees did not.",
+        text: "A terrace of old osmanthus trees the Court planted to scent the moon, and they still do: at dusk the moon passing overhead turns faintly gold and smells of honey. Novice astrologers once came here to memorise the charts, and their slates lie half buried in fallen blossom, still marked with constellations no one will read again. The gardeners’ saying is carved on the gate: plant for the moon, and the moon will remember you. The gardeners left. The trees did not.",
       },
       {
         name: "The Stopped Astrolabes",
@@ -163,9 +163,9 @@ export const ROUTES: RouteLore[] = [
         note: "Carved on the rim of a dry fountain by an astrologer of the seventh rank on the night the charts failed. He sat beside it reading the blank chart until he died, and was found with the stylus still in his hand. Grand Astrologer Heng ordered that the stone be left where it stands.",
       },
       {
-        title: "The Star-Wader's Stone",
+        title: "The Star-Wader’s Stone",
         inscription: "“The river of stars runs shallow / Wade it barefoot / Every carp a constellation / Every cast a fate”",
-        note: "Set at the Heavenly River Ford by a fisherman of the Court's southern shore, who waded out each night for forty years to catch star carp and let them go again. A fate caught and released, he said, was the only kind worth having. The carp still gather by the stone at dusk.",
+        note: "Set at the Heavenly River Ford by a fisherman of the Court’s southern shore, who waded out each night for forty years to catch star carp and let them go again. A fate caught and released, he said, was the only kind worth having. The carp still gather by the stone at dusk.",
       },
     ],
     fitLine:
@@ -175,15 +175,15 @@ export const ROUTES: RouteLore[] = [
     zoneId: "relic_ruins",
     road: "The Bell-Toll Approach",
     departure:
-      "Toward the Crimson Eclipse the sky thins and reddens, and the road becomes a chain of floating rubble, each island older than the last. From far off you hear bells; they have not stopped since Heaven raised the Echo Legion. Matriarch Chi Yue's exiles, coming the other way with scavenged bronze, call the place the attic of history. “Mind the stairs,” they add. “Some of them are dragons.”",
+      "Toward the Crimson Eclipse the sky thins and reddens, and the road becomes a chain of floating rubble, each island older than the last. From far off you hear bells; they have not stopped since Heaven raised the Echo Legion. Matriarch Chi Yue’s exiles, coming the other way with scavenged bronze, call the place the attic of history. “Mind the stairs,” they add. “Some of them are dragons.”",
     waypoints: [
       {
         name: "The Fallen Bell Field",
-        text: "A field of great bronze bells lies half sunk in the earth where they fell from the pagoda's upper floors, each as large as a farmhouse. Their inscriptions are prayers in a script so old the characters still have pictures in them. Scavengers dig the bronze out a spadeful at a time and swear the bells hum under their hands on nights when another Echo rises. Lean against one at dusk, they say, and you will hear a monk on the other side, still counting.",
+        text: "A field of great bronze bells lies half sunk in the earth where they fell from the pagoda’s upper floors, each as large as a farmhouse. Their inscriptions are prayers in a script so old the characters still have pictures in them. Scavengers dig the bronze out a spadeful at a time and swear the bells hum under their hands on nights when another Echo rises. Lean against one at dusk, they say, and you will hear a monk on the other side, still counting.",
       },
       {
         name: "The Sandalwood Grove",
-        text: "Behind a temple with no roof grows a grove of sandalwood so fragrant that the air feels thick. The temple's founder is said to have planted one tree for every disciple he lost, and to have stopped only when the grove grew larger than his sect. Each trunk is carved with a name, and every name has been scratched out by the same careful hand. Woodcutters take fallen branches only. The scent clings to the skin for days and makes old wounds ache.",
+        text: "Behind a temple with no roof grows a grove of sandalwood so fragrant that the air feels thick. The temple’s founder is said to have planted one tree for every disciple he lost, and to have stopped only when the grove grew larger than his sect. Each trunk is carved with a name, and every name has been scratched out by the same careful hand. Woodcutters take fallen branches only. The scent clings to the skin for days and makes old wounds ache.",
       },
     ],
     arrival: {
@@ -192,14 +192,14 @@ export const ROUTES: RouteLore[] = [
     },
     steles: [
       {
-        title: "The Ringer's Vow",
+        title: "The Ringer’s Vow",
         inscription: "“One toll for each chosen / I rang and rang / Now let one bell / Ring for the unchosen”",
-        note: "Carved into the base of a cracked bell tower by the pagoda's last living ringer, who served three hundred years and tolled for every Son of Destiny Heaven named. On the morning he laid down the rope he rang a single toll for no one in particular. The Script, it is said, did not know what to do with it.",
+        note: "Carved into the base of a cracked bell tower by the pagoda’s last living ringer, who served three hundred years and tolled for every Son of Destiny Heaven named. On the morning he laid down the rope he rang a single toll for no one in particular. The Script, it is said, did not know what to do with it.",
       },
       {
-        title: "The Tomb-Guard's Lintel",
+        title: "The Tomb-Guard’s Lintel",
         inscription: "“I swore to wait / Until my lord came home / Something came home / It was not my lord”",
-        note: "Scratched with a spear point into the lintel of a drifting tomb by one of the Immortal Monarchs' guards, after the Echo Legion rose and a figure of ink wearing his master's face demanded the door be opened. He refused, and refuses still. The scratches are fresh. The guard has been dead for tens of thousands of years.",
+        note: "Scratched with a spear point into the lintel of a drifting tomb by one of the Immortal Monarchs’ guards, after the Echo Legion rose and a figure of ink wearing his master’s face demanded the door be opened. He refused, and refuses still. The scratches are fresh. The guard has been dead for tens of thousands of years.",
       },
     ],
     fitLine:
@@ -213,7 +213,7 @@ export const ROUTES: RouteLore[] = [
     waypoints: [
       {
         name: "The Margin Inn",
-        text: "A wayhouse stands where the road runs along a half-finished cliff, built by Matriarch Chi Yue's exiles from scavenged timber and stubbornness. Its walls are papered with scraps the innkeeper peels from the shells of margin crawlers, notes in a cramped hand: more rain here; a treasure in this cave; kill the uncle. Guests read them over their wine and laugh too loudly. The house rule is painted above the door: “Sign the register in your own hand. Here, it matters.”",
+        text: "A wayhouse stands where the road runs along a half-finished cliff, built by Matriarch Chi Yue’s exiles from scavenged timber and stubbornness. Its walls are papered with scraps the innkeeper peels from the shells of margin crawlers, notes in a cramped hand: more rain here; a treasure in this cave; kill the uncle. Guests read them over their wine and laugh too loudly. The house rule is painted above the door: “Sign the register in your own hand. Here, it matters.”",
       },
       {
         name: "The Spilled-Ink Lake",
@@ -226,14 +226,14 @@ export const ROUTES: RouteLore[] = [
     },
     steles: [
       {
-        title: "The Unfinished Man's Stone",
+        title: "The Unfinished Man’s Stone",
         inscription: "“Here I was begun / Here I was left / If you are finished / Finish me”",
         note: "No one knows who carved it. The exiles found it at the foot of a half-written cliff beside a figure with a face and no back, which crumbled to ash the moment they read the words aloud. They left the stone where it stood, and every new moon someone sets a cup of wine beside it.",
       },
       {
-        title: "The Exiles' Tally",
+        title: "The Exiles’ Tally",
         inscription: "“The Script has no word for us / So we wrote our own / Stroke by stroke / At the edge of everything”",
-        note: "Cut by one of Matriarch Chi Yue's first followers, who came to the edge after the sky was torn and stayed to see what lay beyond it. Every exile who has reached the edge since has added one stroke beneath the verse, a name in their own hand. The strokes now cover the stone, and not one has faded.",
+        note: "Cut by one of Matriarch Chi Yue’s first followers, who came to the edge after the sky was torn and stayed to see what lay beyond it. Every exile who has reached the edge since has added one stroke beneath the verse, a name in their own hand. The strokes now cover the stone, and not one has faded.",
       },
     ],
     fitLine:

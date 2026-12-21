@@ -1,4 +1,5 @@
 import React from "react";
+import { haptic } from "../../utils/haptics";
 import { InkIcon, InkIconName, Sheet } from "../ui";
 import { setPref, usePref } from "../../game/prefs";
 
@@ -76,7 +77,11 @@ export const MenuSheet: React.FC<MenuSheetProps> = ({
     <Row
       icon="vibrate"
       label={noVibration ? "Vibration off" : "Vibration on"}
-      onClick={() => setPref("noVibration", !noVibration)}
+      onClick={() => {
+        setPref("noVibration", !noVibration);
+        // Turned on: a taste of it.
+        if (noVibration) window.setTimeout(() => haptic.rumble(), 60);
+      }}
       trailing={<Toggle on={!noVibration} />}
     />
     <Row icon="settings" label="Settings" sub="Theme · text size · backup · reset" onClick={onOpenSettings} />

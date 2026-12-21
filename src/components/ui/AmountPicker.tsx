@@ -13,7 +13,7 @@ import { Button } from "./Button";
 import { Chip } from "./Chip";
 import { cx } from "./cx";
 import { formatNum } from "../../utils/formatNum";
-import { vibrate } from "../minigames/haptics";
+import { haptic } from "../../utils/haptics";
 import "./amountPicker.css";
 
 /** Pixels between two ticks. */
@@ -121,6 +121,7 @@ export const AmountPicker: React.FC<AmountPickerProps> = ({
         <button
           type="button"
           aria-label="One less"
+          data-haptic="detent"
           disabled={value <= min}
           onClick={() => set(value - 1)}
           className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-full border border-ink-2/20 bg-paper-4 text-ink-2 disabled:opacity-40"
@@ -148,6 +149,7 @@ export const AmountPicker: React.FC<AmountPickerProps> = ({
         <button
           type="button"
           aria-label="One more"
+          data-haptic="detent"
           disabled={value >= top}
           onClick={() => set(value + 1)}
           className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-full border border-ink-2/20 bg-paper-4 text-ink-2 disabled:opacity-40"
@@ -210,16 +212,19 @@ const AmountWheel: React.FC<{ min: number; max: number; value: number; onChange:
     setLive(null);
     onChange(valueAt(i));
   };
-  // A soft click as each tick passes the needle (at most every 40 ms).
+  // Each step felt as it passes the needle: a tick, firmer on a round number, a stop at either end (a plain tick at
+  // most every 28 ms while flung; round numbers and the ends always).
   const tickFeel = (p: number) => {
     const i = Math.round(p);
     if (i === lastTick.current || i < 0 || i > last) return;
     lastTick.current = i;
+    const v = vals[i];
+    const st = stepAt(v === 0 ? 0 : v - 1);
+    const kind = i === 0 || i === last ? "end" : v % (st * 10) === 0 ? "label" : v % (st * 5) === 0 ? "major" : "minor";
     const now = performance.now();
-    if (now - feltAt.current > 40) {
-      feltAt.current = now;
-      vibrate(4);
-    }
+    if (kind === "minor" && now - feltAt.current < 28) return;
+    feltAt.current = now;
+    haptic.detent(kind);
   };
   const rubber = (p: number) => (p < 0 ? p * 0.3 : p > last ? last + (p - last) * 0.3 : p);
 

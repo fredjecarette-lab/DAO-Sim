@@ -216,7 +216,8 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
 - The player's guide: `src/data/handbook.ts` and `src/components/GameplayGuideModal.tsx`; update them when
   a system changes.
 - Vibration (`utils/haptics.ts`, native `DaoHapticsPlugin.java`, Android 12+ composed primitives): a vocabulary, not one
-  buzz. Taps get the keyboard click, tabs/toggles/folds a faint tick, closing is silent (`data-haptic="none"` on a button
+  buzz. Taps get the keyboard click, buttons by colour (gold a textured brrr, `purr` in the plugin; vermilion a firm press;
+  jade a two-step confirm; set in `Button`), the amount wheel a detent per step, tabs/folds a faint tick, closing is silent (`data-haptic="none"` on a button
   that plays its own feeling); gains, levels, rare finds, threats (heartbeat), callings (knock), strikes and breakthroughs
   each have a pattern. Pick an existing `haptic.*` for a new moment; idle and background ticks stay silent.
 - Ideas for later: `docs/BACKLOG.md`.

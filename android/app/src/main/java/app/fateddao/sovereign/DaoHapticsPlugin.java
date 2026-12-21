@@ -20,7 +20,7 @@ import java.util.List;
  * buzzes of a fixed strength, so every kind felt the same (owner, Dec 2026: “a flat vibration on everything”). This
  * one plays the phone's own tuned effects:
  * - play("click:0.6:0,thud:1:120"): steps of name:strength(0..1):pause-before(ms)[:length(ms), buzz only]. Names:
- *   click, tick, lowtick, thud, spin, rise, slowrise, fall, buzz. On Android 11+ phones whose motor has them, the
+ *   click, tick, lowtick, thud, spin, rise, slowrise, fall, buzz, purr (a textured brrr; length in ms). On Android 11+ phones whose motor has them, the
  *   system's primitives (crisp, short); otherwise an amplitude waveform shaped like them; on motors without
  *   amplitude control, short pulses whose length follows the strength.
  * - key("keyboard"|"tick"|"confirm"|"reject"): the system's touch feedback, the same click as the keyboard. Resolves
@@ -161,6 +161,7 @@ public class DaoHapticsPlugin extends Plugin {
                 case "slowrise": for (int i = 1; i <= 8; i++) seg(t, a, 45, scale(full, i / 8f)); break;
                 case "fall": for (int i = 4; i >= 1; i--) seg(t, a, 18, scale(full, i / 4f)); break;
                 case "buzz": seg(t, a, s.length > 0 ? s.length : 40, full); break;
+                case "purr": purr(t, a, full, s.length > 0 ? s.length : 190); break;
                 default: seg(t, a, 12, full); // click
             }
         }
@@ -207,6 +208,25 @@ public class DaoHapticsPlugin extends Plugin {
     @SuppressWarnings("deprecation")
     private static void legacyVibrate(Vibrator v, long[] timings) {
         v.vibrate(timings, -1);
+    }
+
+    /**
+     * A textured brrr (a gold button): short bursts with gaps, felt as a rattle rather than a smooth hum, coming in a
+     * touch softer, holding, then trailing away.
+     */
+    private static void purr(List<Long> t, List<Integer> a, int full, int length) {
+        final int on = 12;
+        final int off = 10;
+        int n = Math.max(2, Math.round(length / (float) (on + off)));
+        for (int i = 0; i < n; i++) {
+            float x = n == 1 ? 1f : i / (float) (n - 1);
+            float env = x < 0.2f ? 0.6f + 2f * x : x > 0.6f ? 1f - (x - 0.6f) * 1.6f : 1f;
+            seg(t, a, on, scale(full, Math.max(0.25f, env)));
+            if (i < n - 1) {
+                t.add((long) off);
+                a.add(0);
+            }
+        }
     }
 
     private static void seg(List<Long> t, List<Integer> a, int ms, int amp) {

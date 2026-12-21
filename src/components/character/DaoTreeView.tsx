@@ -11,7 +11,6 @@ import {
   daoTreeTotalCost,
   getInsightRefineCost,
 } from "../../data/skillsAndQuests";
-import { CULTIVATION_TUNING } from "../../data/cultivation/tuning";
 import { ArtSeal, Button, FilterChips, Panel, ProgressBar, ScrollHeader, Stagger, StatTile, cx } from "../ui";
 import { BRANCHES } from "../../data/daoBranches";
 import type { SealTone } from "../ui";
@@ -145,20 +144,7 @@ export const DaoTreeView: React.FC<DaoTreeViewProps> = ({ game, onUpgradeSkill, 
       <Panel>
         {/* The count is in the tile above (audit: shown twice). */}
         <ScrollHeader title="Dao Insight" />
-        <details className="group rounded-lg bg-paper-4 px-3 py-1.5">
-          <summary className="flex min-h-[40px] cursor-pointer list-none items-center justify-between text-[12.5px] font-semibold text-ink">
-            Earning Insight
-            <span aria-hidden="true" className="text-vermilion transition-transform group-open:rotate-90">›</span>
-          </summary>
-          <ul className="space-y-0.5 pb-1.5 text-[12px] leading-snug text-ink-2">
-            <li>· Reach layers {CULTIVATION_TUNING.layerInsightLayers.join(", ")} of every realm: +1 each</li>
-            <li>· Every major breakthrough: +2</li>
-            <li>· Ponder the Dao (Cultivate › Path): a chance each time</li>
-            <li>· Starlit Void Terrace and Starfall Observatory spots, over time</li>
-            <li>· Story chapters, side quests, maiden quests and life-skill milestones</li>
-          </ul>
-        </details>
-        <Button variant="gold" size="sm" block className="mt-2" disabled={game.stones < refineCost} onClick={onRefineInsight}>
+        <Button variant="gold" size="sm" block disabled={game.stones < refineCost} onClick={onRefineInsight}>
           Refine +1 Insight · {formatNum(refineCost)} stones
         </Button>
       </Panel>

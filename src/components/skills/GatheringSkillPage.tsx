@@ -39,7 +39,6 @@ import { personalize } from "../../game/playerName";
 import { Button, ChoicePicker, FilterChips, FoldToggle, EmptyState, InkIcon, ItemIcon, Panel, ProgressBar, CycleBar, ScrollHeader, ArtSeal, Seal, Stagger, cx } from "../ui";
 import { MetaLine, fmtSec } from "./skillUi";
 import { Lock } from "lucide-react";
-import { AboutNote } from "../sect/SectParts";
 import { openItemInfo } from "../../utils/itemInfo";
 import type { ItemKind } from "../ui";
 import { GatherStage } from "./GatherStage";
@@ -462,10 +461,6 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
               Stop
             </Button>
           </div>
-          <AboutNote className="mt-1" label="How it works">
-            Runs in the background, offline too (up to {SKILL_TUNING.offlineCapHours}h). By hand, done well:{" "}
-            {SKILL_TUNING.liveBaseActions}–{SKILL_TUNING.liveBaseActions + SKILL_TUNING.liveQualityActions} rounds at once.
-          </AboutNote>
         </Panel>
       ) : overseer && overseerNode && overseerSlot ? (
         // The overseer at work while you are not: their portrait, not a scene (the scene is yours and your companion's).
@@ -631,10 +626,6 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
           </Panel>
         );
       })}
-      <AboutNote className="px-1" label="How mastery works">
-        Each level: +{pct(SKILL_TUNING.masterySpeedPerLevel)} speed · +{pct(SKILL_TUNING.masteryDoublePerLevel)} double drops at that spot.
-        Mastery {SKILL_TUNING.masteryBonusMinLevel}: +1 main drop · Mastery {SKILL_TUNING.masteryRareLevel}: rare finds ×2.
-      </AboutNote>
     </div>
   );
 };

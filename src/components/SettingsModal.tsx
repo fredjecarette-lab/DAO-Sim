@@ -5,7 +5,6 @@ import React, { useState } from "react";
 import { Copy, Check, Upload, RotateCcw, Download } from "lucide-react";
 import { Button, InkIcon, ScrollHeader, Seal, cx } from "./ui";
 import { ParchmentDialog } from "./cultivate/ParchmentDialog";
-import { HowItWorks } from "./ui/HowItWorks";
 import { lastSaveExport, markSaveExported } from "../data/gameData";
 import { setPref, usePref } from "../game/prefs";
 import { FreeTalkError, requestFreeTalk } from "../ai/freeTalk";
@@ -290,10 +289,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
       <section className="mt-4">
         <ScrollHeader title="Free talk & Gemini" level={4} />
-        <HowItWorks className="mb-1">
-          Free key: aistudio.google.com/apikey. Opens Free talk, “Varied wording” in chats and gatherings, and the woven
-          “Encounter” beside Seek Fate. Kept on this device, never in your save. Free talk never changes the story or bonds.
-        </HowItWorks>
+        <p className="mb-2 text-[11.5px] leading-snug text-ink-3">Free key · aistudio.google.com/apikey · kept on this device, never in your save</p>
         <div className="flex items-center gap-2">
           <input
             type={showKey ? "text" : "password"}

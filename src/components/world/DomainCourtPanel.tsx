@@ -105,15 +105,20 @@ export const TributeExtras: React.FC<{ t: PendingCourt }> = ({ t }) => (
 );
 
 /** Renders *actions* in italics. */
-const Prose: React.FC<{ text: string }> = ({ text }) => (
-  <div className="space-y-2">
-    {text.split(/\n\n+/).map((para, i) => (
-      <p key={i} className={cx("text-[13px] leading-relaxed text-ink-2", i === 0 && "story-prose")}>
-        {sceneText(para, "text-ink-3")}
-      </p>
-    ))}
-  </div>
-);
+const Prose: React.FC<{ text: string }> = ({ text }) => {
+  const paras = text.split(/\n\n+/);
+  // The drop cap opens the story, not your own beat above it (a ruling's `*You rule: …*`).
+  const cap = Math.max(0, paras.findIndex((p) => !/^\*\s*You\b/.test(p.trim())));
+  return (
+    <div className="space-y-2">
+      {paras.map((para, i) => (
+        <p key={i} className={cx("text-[13px] leading-relaxed text-ink-2", i === cap && "story-prose")}>
+          {sceneText(para, "text-ink-3")}
+        </p>
+      ))}
+    </div>
+  );
+};
 
 export const DomainCourtPanel: React.FC<{
   game: GameState;

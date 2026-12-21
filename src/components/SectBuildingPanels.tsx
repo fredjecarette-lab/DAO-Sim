@@ -35,7 +35,7 @@ import { DaoImg } from "./DaoImg";
 import { getAllBuildingStages, getBuildingStageIndex } from "../data/buildingIllustrations";
 import { HALL_STAGE_GIFT, HALL_STAGE_LEVELS } from "../game/hallStages";
 import { BackLink, Button, InkIcon, Panel, ScrollHeader, Seal, Sheet, SmoothCollapse, StatTile, Stagger, cx } from "./ui";
-import { AboutNote, BuildFirstNotice, CostChipRow, LaterFold, LockNote, SleekNeeds, SubHeading, costLineItem, splitSoon, type NeedSpec } from "./sect/SectParts";
+import { BuildFirstNotice, CostChipRow, LaterFold, LockNote, SleekNeeds, SubHeading, costLineItem, splitSoon, type NeedSpec } from "./sect/SectParts";
 import { useSleek } from "../utils/uiStyle";
 import { smallArt } from "../utils/smallArt";
 import { Lock } from "lucide-react";
@@ -389,10 +389,6 @@ export const HallMasterPicker: React.FC<{
           })}
         </ul>
       )}
-      <AboutNote className="mt-2" label="How Hall Masters work">
-        Ask kindly: +affection, trust, harmonious Qi · by decree: +awe, +20% hall output · better aptitude (S › A › B):
-        bigger bonus, faster restoration.
-      </AboutNote>
     </Sheet>
   );
 };
@@ -572,9 +568,6 @@ export const LibraryPanel: React.FC<{
           title="Studies"
           meta={<span className={job ? "font-semibold text-jade" : undefined}>{job ? "Desk · 1/1" : level > 0 ? "Desk · idle · 0/1" : `${LIBRARY_STUDIES.length}`}</span>}
         />
-        <AboutNote label="How it works">
-          Ink, herbs, pills → Insight, mastery, craft XP · offline too
-        </AboutNote>
         <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
           {studies.now.map(studyRow)}
         </Stagger>
@@ -726,9 +719,6 @@ export const InnerPavilionPanel: React.FC<{
             {level === 0 ? "Needs the Pavilion" : residents.length === 0 ? "No companions yet" : "Host a gathering"}
           </Button>
         )}
-        <AboutNote className="mt-1.5">
-          Quiet lantern chambers that amplify companion aura cultivation and intimacy during Pavilion Gatherings.
-        </AboutNote>
       </Panel>
     </div>
   );
@@ -773,9 +763,6 @@ export const ShadowHallPanel: React.FC<{
             </Button>
           </div>
         )}
-        <AboutNote className="mt-1.5">
-          Spies and mist-couriers track rival sect treasuries, boosting realm raid plunder and court influence.
-        </AboutNote>
       </Panel>
     </div>
   );

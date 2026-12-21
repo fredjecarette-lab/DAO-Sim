@@ -87,8 +87,14 @@ function smallArtCopies() {
       let source: Buffer;
       try {
         const sharp = (await import('sharp')).default;
+        // A copy that would shrink the picture by less than a fifth (a 1024 px square's mid, a 1080×1350 painting's
+        // mid) is the original again at nearly its size: use the original. The APK must stay under GitHub's 2 GiB
+        // limit for a release file (app-1.0.523 failed at 2061 MiB, Dec 2026).
+        const meta = await sharp(file).metadata();
+        const side = m[1] === 'thumb' ? Math.min(meta.width ?? 0, meta.height ?? 0) : Math.max(meta.width ?? 0, meta.height ?? 0);
+        if (side > 0 && edge / side >= 0.8) return `export { default } from ${JSON.stringify(file)};`;
         // small and mid cap the long side; thumb sets the short side (a tile is cropped to its own shape).
-        source = await sharp(file).resize({width: edge, height: edge, fit: m[1] === 'thumb' ? 'outside' : 'inside', withoutEnlargement: true}).webp({quality: m[1] === 'small' ? 86 : m[1] === 'mid' ? 88 : 82, alphaQuality: 100}).toBuffer();
+        source = await sharp(file).resize({width: edge, height: edge, fit: m[1] === 'thumb' ? 'outside' : 'inside', withoutEnlargement: true}).webp({quality: m[1] === 'small' ? 86 : m[1] === 'mid' ? 82 : 76, alphaQuality: 100}).toBuffer();
       } catch {
         source = fs.readFileSync(file);
       }
@@ -144,6 +150,15 @@ export default defineConfig(({ command }) => {
       tailwindcss(),
       gameGlyphs(),
       smallArtCopies(),
+      // The @fontsource sheets list each font piece as .woff2 and then .woff; the app's WebView always takes the
+      // .woff2, so the ~250 .woff files (9 MiB) are dropped from the build to keep the APK under 2 GiB.
+      {
+        name: 'drop-woff-fallbacks',
+        apply: 'build',
+        generateBundle(_opts: unknown, bundle: Record<string, unknown>) {
+          for (const name of Object.keys(bundle)) if (name.endsWith('.woff')) delete bundle[name];
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.

@@ -6,7 +6,9 @@
 // In a browser it falls back to short vibrations. Off in Menu › Vibration; nothing plays while the app is hidden.
 //
 // The vocabulary, from faintest to strongest:
-//   touch      notch (a wheel's detent) · tick (tabs, folds, toggles) · tap (a button: the keyboard's click)
+//   touch      detent (the amount wheel: a tick per step, firmer on round numbers, a stop at the ends) · tick (tabs,
+//              folds) · switchOn / switchOff · tap (a plain button: the keyboard's click) · press (a vermilion button)
+//              · confirm (a jade one) · rumble (a gold one: a short textured brrr) · surge (a gold button with sparks)
 //              · select (choosing a reply or an option) · silence on closing, backdrops and disabled things
 //   gains      stamp (an item lands) · gain (a new art, piece or upgrade) · level (plain: two soft ticks;
 //              news: a rise and a click; mastery: a short fanfare) · rare (a find for the log)
@@ -62,6 +64,9 @@ function allowed(weight: Weight, ambient = false): boolean {
 }
 
 const LENGTH: Record<string, number> = { click: 12, tick: 7, lowtick: 12, thud: 30, spin: 66, rise: 72, slowrise: 360, fall: 72 };
+/** A purr's grain: on, then off (a rattle, felt as a brrr). */
+const PURR_ON = 12;
+const PURR_OFF = 10;
 
 /** Browser stand-in: each step as a short buzz (no strength control there). */
 function webPlay(pattern: string): void {
@@ -69,6 +74,14 @@ function webPlay(pattern: string): void {
   const seq: number[] = []; // on, off, on…
   for (const part of pattern.split(",")) {
     const [name, s = "0.6", pause = "0", len] = part.split(":");
+    if (name === "purr") {
+      if (seq.length) seq.push(Number(pause));
+      else if (Number(pause) > 0) seq.push(0, Number(pause));
+      const n = Math.max(2, Math.round((Number(len) || 190) / (PURR_ON + PURR_OFF)));
+      for (let i = 0; i < n; i++) seq.push(PURR_ON, PURR_OFF);
+      seq.pop();
+      continue;
+    }
     const ms = Math.max(4, Math.round((name === "buzz" ? Number(len) || 40 : LENGTH[name] ?? 12) * Math.min(1, Number(s) + 0.2)));
     if (seq.length) seq.push(Number(pause));
     else if (Number(pause) > 0) seq.push(0, Number(pause));
@@ -81,15 +94,28 @@ function webPlay(pattern: string): void {
   }
 }
 
-function play(pattern: string, weight: Weight, ambient = false): void {
+/** While a rumble plays, a lighter feeling waits for it (the item that lands after a gold button's brrr) and a tap is
+ *  dropped; a strong one (3+) cuts in. */
+let holdUntil = 0;
+let queued = 0;
+
+function play(pattern: string, weight: Weight, ambient = false, holdMs = 0): void {
+  const now = Date.now();
+  if (holdUntil > now && weight < 3) {
+    if (weight < 2 || off) return;
+    window.clearTimeout(queued);
+    queued = window.setTimeout(() => play(pattern, weight, ambient), holdUntil - now + 10);
+    return;
+  }
   if (!allowed(weight, ambient)) return;
+  if (holdMs) holdUntil = now + holdMs;
   if (native) void Native.play({ p: pattern }).catch(() => undefined);
   else webPlay(pattern);
 }
 
 /** The keyboard's own click (system touch feedback); a soft click when the phone has touch feedback off. */
 function keyClick(): void {
-  if (!allowed(1)) return;
+  if (holdUntil > Date.now() || !allowed(1)) return;
   if (!native) return webPlay("click:0.4:0");
   void Native.key({ k: "keyboard" })
     .then((r) => {
@@ -101,6 +127,16 @@ function keyClick(): void {
 /** The feelings, by meaning. */
 export const P = {
   notch: "tick:0.22:0",
+  detent: "tick:0.5:0",
+  detentMajor: "tick:0.85:0",
+  detentLabel: "click:0.6:0",
+  detentEnd: "thud:0.6:0",
+  press: "click:0.85:0",
+  confirm: "tick:0.55:0,click:0.8:55",
+  rumble: "click:0.5:0,purr:0.8:0:190",
+  surge: "rise:0.55:0,purr:1:0:330,tick:0.5:40",
+  switchOn: "tick:0.35:0,click:0.75:45",
+  switchOff: "lowtick:0.7:0",
   tick: "tick:0.42:0",
   select: "click:0.55:0",
   stamp: "thud:0.5:0",
@@ -127,6 +163,20 @@ export const haptic = {
   tick: () => play(P.tick, 0),
   /** A wheel's detent. */
   notch: () => play(P.notch, 0),
+  /** The amount wheel passing a step: a tick, firmer on a round number, a stop at either end. */
+  detent: (kind: "minor" | "major" | "label" | "end" = "minor") =>
+    play(kind === "end" ? P.detentEnd : kind === "label" ? P.detentLabel : kind === "major" ? P.detentMajor : P.detent, 0),
+  /** A vermilion button (the main action on a screen): firmer than a plain tap. */
+  press: () => play(P.press, 1),
+  /** A jade button (claim, equip, confirm): a two-step click. */
+  confirm: () => play(P.confirm, 1),
+  /** A gold button (rewards, upgrades): a short textured brrr. */
+  rumble: () => play(P.rumble, 2, false, 220),
+  /** A gold button with sparks (breakthroughs, weddings, rebirth): a swell into a longer brrr. */
+  surge: () => play(P.surge, 2, false, 460),
+  /** A switch turning on (up and bright) or off (one low tick). */
+  switchOn: () => play(P.switchOn, 0),
+  switchOff: () => play(P.switchOff, 0),
   /** Choosing a reply or an option. */
   select: () => play(P.select, 1),
   /** An item lands. */
@@ -192,6 +242,8 @@ function feelFor(el: Element): keyof typeof haptic | "none" {
   // Closing, going back and dismissing are silent: only acts that do something are felt.
   if (/\b(close|dismiss|back)\b/.test(label) || text === "✕" || text === "×" || text === "✖") return "none";
   const role = el.getAttribute("role");
+  // A switch is felt by where it goes (the tap is heard before it flips).
+  if (role === "switch") return el.getAttribute("aria-checked") === "true" ? "switchOff" : "switchOn";
   if (role === "tab" || role === "switch" || el.tagName === "SUMMARY" || el.tagName === "LABEL" || el.closest("nav")) return "tick";
   if (el.closest("[aria-pressed]") || el.getAttribute("aria-expanded") != null) return "tick";
   return "tap";

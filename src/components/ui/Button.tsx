@@ -88,6 +88,9 @@ export const Button: React.FC<ButtonProps> = ({
         className
       )}
       onPointerDown={handlePointerDown}
+      // How it feels (utils/haptics.ts): gold a brrr (a longer swell with sparks), vermilion a firm press, jade a
+      // two-step confirm; a caller's own data-haptic wins.
+      data-haptic={variant === "gold" ? (fx === "ascend" ? "surge" : "rumble") : variant === "primary" ? "press" : variant === "jade" ? "confirm" : undefined}
       {...rest}
     >
       {/* Effects layer: clipped to the button so sheens and ripples stay inside it. */}

@@ -323,7 +323,7 @@ export function journeyEncounter(state: GameState, j: WalkJourney, rng: () => nu
   const route = routeFor(j.zoneId);
   const mate = mateOf(state);
   if (mate && rng() < T.mateMoment) {
-    const m = generateWalkMoment(state, mate);
+    const m = generateWalkMoment(state, mate, undefined, undefined, { noMemory: j.remembered });
     if (m) return { ...m, id: `walk_with_${mate.id}_${tag(rng)}` };
   }
   if (!route || zi < 0) return generateSpiritWalkEncounter(state);
@@ -467,6 +467,7 @@ export function walkStride(
   if (roomy && walkEncounterDue(prev, steps, rng())) {
     const enc = state.walkJourney ? journeyEncounter(state, state.walkJourney, rng) : generateSpiritWalkEncounter(state);
     evs.push(enc);
+    if (enc.moment === "memory" && state.walkJourney) state = { ...state, walkJourney: { ...state.walkJourney, remembered: true } };
     state = {
       ...state,
       walkLastEncounterAt: steps,

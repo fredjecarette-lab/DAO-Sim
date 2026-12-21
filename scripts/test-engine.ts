@@ -4582,7 +4582,7 @@ test("story: closing a chapter leaves its named heirloom once, worth wearing", (
 });
 
 // The Walk (Dec 2026): rarer encounters, rewards grown to your realm, moments with the one beside you.
-import { WALK_MEMORY_FRAMES, WALK_MOMENTS, generateWalkMoment, isWalkSeenKey, walkIntimate, walkMemories, walkTidbitsFor } from "../src/data/walkMoments";
+import { WALK_MEMORY_FRAMES, WALK_MOMENTS, generateWalkMoment, isWalkSeenKey, memoryLately, memoryRef, walkIntimate, walkMemories, walkTidbitsFor } from "../src/data/walkMoments";
 import { WALK_TIDBITS } from "../src/data/walkTidbits";
 import { WALK_REWARD_TUNING, scaleWalkChoice, walkEncounterDue, walkMessage } from "../src/game/walkRewards";
 import { generateSpiritWalkEncounter } from "../src/data/spiritWalkData";
@@ -4707,8 +4707,14 @@ test("walk: untold stories come first, then now and then again", () => {
   assert.deepEqual(walkMemories(s, c), [], "nothing lived yet, nothing to remember");
   for (const f of WALK_MEMORY_FRAMES) for (const who of [c, { ...c, gender: "female" as const }]) {
     const w = who.gender === "female" ? { she: "she", She: "She", her: "her", hers: "her", him: "her" } : { she: "he", She: "He", her: "his", hers: "his", him: "him" };
-    assert.ok(f.text(who, w, "‘The Broken Sword’").includes("The Broken Sword"));
+    assert.ok(f.text(who, w, "the first time you took my side").toLowerCase().includes("the first time you took my side"));
   }
+  // A memory is spoken of in their own words, never by a chapter's title (“Do you remember ‘I. …’” read like a menu).
+  for (const m of [{ category: "tale" as const, id: "x_1", label: "I. Whetstone and Wine" }, { category: "talks" as const, id: "x_t03", label: "Old Scars" }]) {
+    const ref = memoryRef(m);
+    assert.ok(!ref.includes(m.label) && !/[‘’]|\b[IVX]+\./.test(ref), `no title in the memory: ${ref}`);
+  }
+  assert.ok(memoryLately(["walkart:tale/x_1", "walk:a"]) && !memoryLately(["walk:a"]), "one memory per stretch of road");
 });
 
 test("walk: a moment on the ridge is written into their book", async () => {

@@ -24,9 +24,13 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   Check for branches with unmerged commits (`git branch -r --no-merged origin/main`) and merge the ones the
   owner wants, by pull request.
 - After a merge, confirm the release: its `target_commitish` must be the merge commit, and its APK size
-  should be in line with the last one (about 1.6 GB in December 2026, app-1.0.464; a much smaller APK
+  should be in line with the last one (about 1.9 GiB in December 2026, app-1.0.523; a much smaller APK
   means the art is missing). The build fills most of the runner's disk: if it fails with "No space left on device",
   free more in the workflow's "Make room" step (android.yml).
+- **The APK must stay under 2 GiB** (GitHub's limit for a release file): over it, "Publish as a release" fails with
+  HTTP 422 (app-1.0.523 at 2061 MiB). `du -sb dist` after `npx vite build` is about the APK's size; check it after
+  an art batch (1902 MiB in Dec 2026). The build already skips copies that barely shrink a picture and drops the
+  `.woff` fonts (vite.config.ts); originals are already phone-sized and near WebP q90, so more room means a real choice.
 - Saves must keep loading: `normalizeState` spreads old saves, so new fields stay optional.
 
 ## Art

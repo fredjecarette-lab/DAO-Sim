@@ -4634,6 +4634,7 @@ export default function App() {
         {currentTab === "character" && (
           <CharacterView
             subView={openSub(game, "character", characterSubView, CHARACTER_ORDER)}
+            onOpenWord={() => setWordSheetOpen(true)}
             onChangeSubView={setCharacterSubView}
             game={game}
             stats={{

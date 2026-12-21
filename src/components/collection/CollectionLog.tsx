@@ -2,6 +2,7 @@
 // spirit pets, the skilling garb) with every slot drawn, found or still greyed; your collector's rank on top; the slim
 // row that opens it (Character › Life, World › Hunt); and the small centred card when a creature yields a keepsake,
 // with what the companion beside you says about it.
+import { haptic } from "../../utils/haptics";
 import React, { useEffect, useMemo, useState } from "react";
 import { LogMomentCard } from "./LogMomentCard";
 import type { GameState } from "../../types/game";
@@ -338,6 +339,7 @@ const RareFindCard: React.FC<{ game: GameState; setGame: React.Dispatch<React.Se
       return () => window.clearTimeout(t);
     }
     setShown(top);
+    haptic.rare();
     setMore(pending.length - 1);
     setGame((g) => markFindsShown(g));
     // eslint-disable-next-line react-hooks/exhaustive-deps

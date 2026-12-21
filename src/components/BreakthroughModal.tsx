@@ -196,10 +196,10 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
 
   useEffect(() => {
     if (stage !== "buildup") return;
-    haptic.pulse(0.3);
+    haptic.build(0.35);
     const timers = [
-      window.setTimeout(() => { setBuildLine(1); haptic.pulse(0.6); }, 900),
-      window.setTimeout(() => { setBuildLine(2); haptic.pulse(0.9); }, 1800),
+      window.setTimeout(() => { setBuildLine(1); haptic.build(0.65); }, 900),
+      window.setTimeout(() => { setBuildLine(2); haptic.build(0.95); }, 1800),
       window.setTimeout(() => setStage("challenge"), 2800),
     ];
     return () => timers.forEach((t) => window.clearTimeout(t));
@@ -213,8 +213,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
       onClose();
       return;
     }
-    if (res.success) haptic.success();
-    else haptic.fail();
+    haptic.breakthrough(res.success);
     setOutcome(res);
     setStage("result");
   };

@@ -1,6 +1,7 @@
 // A Collection Log milestone as a moment: a page complete (its hunting ground's painting, or the Archive Pavilion
 // for the crafts' pages) or a new collector's rank, under a slow sunburst with gold motes, and a word from someone
 // close (game/callings.ts › nextLogMoment). Waits its turn behind any other card or window.
+import { haptic } from "../../utils/haptics";
 import React, { useEffect, useState } from "react";
 import type { GameState } from "../../types/game";
 import { ParchmentDialog } from "../cultivate/ParchmentDialog";
@@ -28,6 +29,7 @@ export const LogMomentCard: React.FC<{ game: GameState; setGame: React.Dispatch<
       return () => window.clearTimeout(t);
     }
     setShown(next);
+    haptic.fanfare();
     setGame((g) => markLogMoment(g, next));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, hold, tick]);

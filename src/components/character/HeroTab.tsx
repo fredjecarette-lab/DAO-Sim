@@ -3,6 +3,7 @@ import { Sheet } from "../ui/Sheet";
 import { Segmented } from "../ui/Segmented";
 import { About } from "../world/parts";
 import { fameStanding } from "../../data/fameRanks";
+import { WordOfYouLink } from "../rumours/WordOfYou";
 import React, { useMemo, useState } from "react";
 import type { AlignmentInfo, EquipPos, EquipSlot, GameState } from "../../types/game";
 import type { CombatStyle } from "../../types/martial";
@@ -49,6 +50,8 @@ interface HeroTabProps {
   onWearSet?: (key: string) => void;
   /** The hunting grounds, where the lines drop. */
   onGoHunt?: () => void;
+  /** Opens Word of you (the world's two tellings of your deeds). */
+  onOpenWord?: () => void;
   /** Open a skill's page (was the Tools row; tools now live in each skill's record). */
   onOpenSkill?: (skill: string) => void;
 }
@@ -91,6 +94,7 @@ export const HeroTab: React.FC<HeroTabProps> = ({
   onAutoEquip,
   onWearSet,
   onGoHunt,
+  onOpenWord,
 }) => {
   // The slot whose pull-down picker is open; `sheetSlot` keeps its contents while the sheet slides shut.
   const [openSlot, setOpenSlot] = useState<EquipPos | null>(null);
@@ -370,11 +374,14 @@ export const HeroTab: React.FC<HeroTabProps> = ({
             </>
           );
           return (
+            <>
             <div className="mt-3 grid grid-cols-3 gap-2">
               <StatTile label="Renown" value={val(game.fame.renown, st.nextRenown)} sub={st.renown?.title ?? (st.nextRenown ? undefined : "highest")} tone="jade" />
               <StatTile label="Dread" value={val(game.fame.dread, st.nextDread)} sub={st.dread?.title ?? (st.nextDread ? undefined : "highest")} tone="vermilion" />
               <StatTile label="Influence" value={game.fame.influence} tone="gold" />
             </div>
+            {onOpenWord && <WordOfYouLink game={game} onOpen={onOpenWord} />}
+            </>
           );
         })()}
         <About label="How it works" className="-mb-1">

@@ -1,6 +1,7 @@
 // The small centred card when your total level reaches a milestone (data/skills/totalLevel.ts): the new title and how
 // the court takes it. Waits its turn behind any other card or window.
 import React, { useEffect, useState } from "react";
+import { haptic } from "../../utils/haptics";
 import type { GameState } from "../../types/game";
 import { TOTAL_LEVEL_MILESTONES, totalLevelMilestonesReached, type TotalLevelMilestone } from "../../data/skills/totalLevel";
 import { totalSkillLevel } from "../../game/skillsEngine";
@@ -30,6 +31,7 @@ export const TotalLevelCard: React.FC<{ game: GameState; setGame: React.Dispatch
       return () => window.clearTimeout(t);
     }
     setShown(top);
+    haptic.fanfare();
     setVoice(milestoneVoice(game, "total", { n: String(top.at) }, top.at));
     setGame((g) => ({ ...g, lifeSkills: { ...g.lifeSkills, totalMilestone: Math.max(g.lifeSkills.totalMilestone ?? 0, top.at) } }));
     // eslint-disable-next-line react-hooks/exhaustive-deps

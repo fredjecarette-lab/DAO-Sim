@@ -1,7 +1,8 @@
 // Someone comes to you (game/callings.ts): to take you to a craft you have let lie, to walk the Spirit Walk with you,
 // with the court's notes you left unread, or with a word on your record. A small centred card with a painted header
 // (MomentHero): the place it is about, their cut-out stepping in, motes in the colour of the moment.
-import React from "react";
+import React, { useEffect } from "react";
+import { haptic } from "../../utils/haptics";
 import type { GameState } from "../../types/game";
 import { ParchmentDialog } from "../cultivate/ParchmentDialog";
 import { Button, Seal } from "../ui";
@@ -112,6 +113,11 @@ export const CallingCard: React.FC<{
       : call?.kind === "notes"
       ? "Read them"
       : him ? "Thank him" : "Thank her";
+  // A knock at the door when someone comes (once per calling).
+  const knockKey = call && c ? `${call.companionId}:${call.kind}` : "";
+  useEffect(() => {
+    if (knockKey) haptic.knock();
+  }, [knockKey]);
   const boost = Math.round(CALLING_TUNING.workBoost * 100);
   const hours = Math.round(CALLING_TUNING.workBoostMs / 3_600_000);
   return (

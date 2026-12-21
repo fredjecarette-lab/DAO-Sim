@@ -44,7 +44,9 @@ export function showAcquisitions(list: Acquisition[]): void {
     const src = l.recipeId && l.slot ? resolveItemArt("gear", l.slot, l.recipeId).src ?? undefined : undefined;
     window.setTimeout(() => window.dispatchEvent(new CustomEvent<Omit<Learned, "id">>(LEARN_EVENT, { detail: { ...l, src } })), i * (LEARN_MS - 300));
   });
-  if (learned.length) haptic.success();
+  // A new art or piece is a gain; items alone land with a soft stamp (utils/haptics.ts).
+  if (learned.length || stamps.length) haptic.gain();
+  else if (items.length) haptic.stamp();
   if (items.length) {
     emitItemBurst(
       items.map((i) => ({ src: resolveItemArt(i.kind, i.key).src ?? undefined, name: i.name, qty: i.qty })),
@@ -55,8 +57,6 @@ export function showAcquisitions(list: Acquisition[]): void {
   stamps.slice(0, 3).forEach((s, i) => {
     window.setTimeout(() => window.dispatchEvent(new CustomEvent<Omit<Stamp, "id">>(EVENT, { detail: { ...s, x: o.x, y: o.y - i * 64 } })), i * 260);
   });
-  if (stamps.length && !learned.length) haptic.success();
-  else if (!learned.length) haptic.tap();
 }
 
 export const AcquiredStamp: React.FC = () => {

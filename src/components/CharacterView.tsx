@@ -96,6 +96,8 @@ interface CharacterViewProps {
   onConsumePill: (key: PillKey) => void;
   onUseScroll: (key: ScrollKey, companionId?: string) => void;
   onJump: (tab: JumpTarget, sub?: string) => void;
+  /** Opens Word of you from Hero, beside Renown and Dread. */
+  onOpenWord?: () => void;
   onSelectTechnique: (techId: string) => void;
   onTemperMeridian: () => void;
   onUpgradeSkill: (skillId: string) => void;
@@ -148,6 +150,7 @@ export const CharacterView: React.FC<CharacterViewProps> = (props) => {
           onAutoEquip={props.onAutoEquip}
           onWearSet={props.onWearSet}
           onGoHunt={() => props.onJump("expeditions", "groves")}
+          onOpenWord={props.onOpenWord}
           onOpenSkill={(sk) => props.onJump("character", `life:${sk}`)}
           onOpenWardrobe={props.onOpenWardrobe}
           wardrobeClaimable={props.wardrobeClaimable}

@@ -10,6 +10,7 @@ import { getShadow, oddsWord, shadowKind, shadowOdds, shadowText, SHADOW_TUNING,
 import { ZONES } from "../../data/martial/zones";
 import { artFor } from "../../data/artRegistry";
 import { MomentHero } from "../companions/MomentHero";
+import { haptic } from "../../utils/haptics";
 
 const OUTCOME_TITLE: Record<ShadowRecord["outcome"], string> = {
   won: "Under your shadow",
@@ -40,6 +41,18 @@ export const ShadowCard: React.FC<{
   useEffect(() => {
     if (!t) setStriking(false);
   }, [t]);
+  // Felt once each: a heartbeat when word of the threat comes, and the outcome when it is read.
+  const felt = useRef("");
+  const threatUp = Boolean(t && open && !shown);
+  useEffect(() => {
+    const key = shown ? `o${shown.at}` : threatUp && t ? `t${t.at}` : "";
+    if (!key || felt.current === key) return;
+    felt.current = key;
+    if (!shown) haptic.heartbeat();
+    else if (shown.outcome === "won") haptic.success();
+    else if (shown.outcome === "fled") haptic.strike();
+    else if (shown.outcome === "lost") haptic.fail();
+  }, [shown, threatUp, t]);
 
   const subject = shown ?? t;
   const kind = subject ? shadowKind(subject.kind) : undefined;
@@ -113,6 +126,7 @@ export const ShadowCard: React.FC<{
   const go = () => {
     if (striking) return;
     setStriking(true);
+    haptic.slash();
     timer.current = window.setTimeout(onGo, 620);
   };
   return (

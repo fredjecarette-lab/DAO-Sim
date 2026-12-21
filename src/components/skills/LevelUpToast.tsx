@@ -64,7 +64,9 @@ export function useLevelUpAnnouncement(game: GameState): LevelUpAnnouncement | n
       lastQuietAt = now;
     }
     setNews(item);
-    if (!item.quiet) (item.mastery ? haptic.success : haptic.medium)();
+    // Felt by what it means: two soft ticks for a plain level, a rise and a click when it opens something, a short
+    // fanfare for a mastery perk or Lv.99 (utils/haptics.ts).
+    haptic.level(item.mastery || item.level >= 99 ? "mastery" : item.quiet ? "plain" : "news");
     const t = window.setTimeout(() => setNews(null), announceMs(item));
     return () => window.clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps

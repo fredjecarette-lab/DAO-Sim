@@ -873,7 +873,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
               onClick={() => onOpenProfile(companion.id)}
               icon={<User className="h-4 w-4" />}
             >
-              Profile, gear &amp; quests
+              Profile
             </Button>
           </div>
         ) : (
@@ -1269,7 +1269,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                             onClick={() => onOpenProfile(companion.id)}
                             icon={<User className="h-4 w-4" />}
                           >
-                            Profile &amp; quests
+                            Profile
                           </Button>
                         </div>
                       </div>

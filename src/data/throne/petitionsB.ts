@@ -36,7 +36,7 @@ export const PETITIONS_B: AudiencePetition[] = [
     },
     rulings: [
       {
-        label: "Bless the lamps, forbid the ash, and send a physician to the causeway",
+        label: "Bless the lamps, forbid the ash",
         path: "right",
         outcome: "The Congregation keeps its lamps and loses its ash-water, and the causeway’s children stop clutching their bellies. Brother Dengxin now preaches that the Sovereign forbade the ash in person, which is true, and that you wept for the drowned, which you let stand.",
         renown: 4,
@@ -44,7 +44,7 @@ export const PETITIONS_B: AudiencePetition[] = [
         trust: { physician: 2 },
       },
       {
-        label: "Bless the ash. Let the Congregation grow, and keep its ledger",
+        label: "Bless the ash; let the Congregation grow",
         path: "villain",
         outcome: "By midsummer the Congregation floats six hundred lamps and keeps a tithe box and a shrine with your face on it, slightly too handsome. Its ledger reaches Cloudpeak every new moon. So do the fevers, which you pay for quietly.",
         influence: 6,
@@ -52,7 +52,7 @@ export const PETITIONS_B: AudiencePetition[] = [
         trust: { physician: -2 },
       },
       {
-        label: "Tip the lamps into the marsh and tie the monk to the lantern post",
+        label: "Sink the lamps; tie the monk to the post",
         path: "demon",
         outcome: "Your wardens sink two hundred lamps at dusk and leave Brother Dengxin tied to the lantern post until dawn. The causeway learns that the Sovereign’s name has an owner; the drowned, with no lamps to keep them down, are restless for a week.",
         dread: 6,
@@ -108,7 +108,7 @@ export const PETITIONS_B: AudiencePetition[] = [
     },
     rulings: [
       {
-        label: "Refuse the Charter; sell at cost from Cloudpeak’s own stalls, a physician at each",
+        label: "Refuse; sell at cost from our own stalls",
         path: "right",
         outcome: "The marsh folk buy Cloudpeak pills at cost, and the Charter’s stalls sell mostly shade. Envoy Lan writes a very polite letter home, which you hear the Alliance read twice.",
         renown: 5,
@@ -116,7 +116,7 @@ export const PETITIONS_B: AudiencePetition[] = [
         order: 4,
       },
       {
-        label: "Join the Charter on Cloudpeak’s terms: our price, their stalls, a tenth for the courtesy",
+        label: "Join the Charter on Cloudpeak’s terms",
         outcome: "The Charter’s stalls carry Cloudpeak pills at Cloudpeak’s price and keep a tenth for their trouble. Envoy Lan calls it a fine compromise, then asks, very quietly, whether Azure Peak might buy a few for itself.",
         stones: 1500,
         influence: 3,
@@ -178,7 +178,7 @@ export const PETITIONS_B: AudiencePetition[] = [
     },
     rulings: [
       {
-        label: "The gallery to the gangs who dug it, as a free company under Cloudpeak’s seal",
+        label: "Give the gallery to the gangs who dug it",
         path: "right",
         outcome: "The quarry gangs register as the Ninth Gallery Company and carve your seal over the entrance, slightly crooked. Master Qian sends a letter of protest so long it needs its own porter.",
         renown: 5,
@@ -186,13 +186,13 @@ export const PETITIONS_B: AudiencePetition[] = [
         order: 5,
       },
       {
-        label: "Split the seam: Qian digs, the gangs take a third, Cloudpeak weighs every cart",
+        label: "Split the seam between Qian and the gangs",
         outcome: "Nobody likes the split, which is how you know it is fair. The carts come up heavy, Cloudpeak’s assayer comes up grumbling, and the tribute comes up the mountain on the first of every month.",
         stones: 1000,
         order: 4,
       },
       {
-        label: "Let Qian have it, then buy a third through his son",
+        label: "Let Qian have it; buy in through his son",
         path: "villain",
         outcome: "Master Qian keeps his charter and his pride. Third Young Master Qian, short of an allowance his father will not give, quietly sells you a third of the ninth gallery, and the gangs learn whose name to curse, which is not yours.",
         influence: 6,
@@ -200,7 +200,7 @@ export const PETITIONS_B: AudiencePetition[] = [
         order: -3,
       },
       {
-        label: "Claim the gallery for Cloudpeak: no map, no owner, no argument",
+        label: "Claim the gallery for Cloudpeak",
         path: "demon",
         outcome: "Cloudpeak’s banner goes up at the ninth gallery by nightfall. Qian’s men coil their ropes and leave; Pan’s gangs dig for Cloudpeak at Cloudpeak’s wage, and sing nothing while they do it.",
         stones: 2500,
@@ -223,7 +223,7 @@ export const PETITIONS_B: AudiencePetition[] = [
     minChapter: 6,
     needs: { recruited: ["yanfeiyan"] },
     petitioner: { name: "Sergeant Bao Shi of the Frostveil wedding guard", figure: "soldier" },
-    text: "Sergeant Bao Shi has frost-black fingertips and a wedding-guard sash he has turned inside out. Forty of the guard walked off the southern pass after a winter unpaid, every coin in Frostveil spent on silk and sentries for a wedding, and they now shelter in Grandmother Ulan’s yak camp, eating her herd. “Marshal Yan says you feed soldiers before you speak to them,” he says. “Frostveil hangs deserters. We came to see which of you was right about us.”",
+    text: "Sergeant Bao Shi has frost-black fingertips and a wedding-guard sash he has turned inside out. Forty of the guard walked off the southern pass after a winter without pay, every coin in Frostveil having gone on silk and sentries for a wedding. Now they shelter in Grandmother Ulan’s yak camp, eating her herd. “Marshal Yan says you feed soldiers before you speak to them,” he says. “Frostveil hangs deserters. We came to see which of you was right about us.”",
     offices: ["justice", "envoy", "physician"],
     voices: {
       justice: { line: "“Desertion is desertion, whoever forgot to pay. Shelter forty this winter and we shelter four hundred the next. Send them back as they came.”", leans: 3 },
@@ -250,7 +250,7 @@ export const PETITIONS_B: AudiencePetition[] = [
     },
     rulings: [
       {
-        label: "Take them in; pay Grandmother Ulan for every yak, and set them to guard the steppe roads",
+        label: "Take them in to guard the steppe roads",
         path: "right",
         outcome: "Forty former guardsmen patrol the steppe roads in Cloudpeak grey, keep all their fingers, and pay Grandmother Ulan back one yak at a time. Frostveil’s court calls it poaching; the herders call it the first quiet winter in years.",
         renown: 5,
@@ -258,13 +258,13 @@ export const PETITIONS_B: AudiencePetition[] = [
         trust: { envoy: -1 },
       },
       {
-        label: "Send them home under Cloudpeak’s word that no rope waits for them",
+        label: "Send them home under Cloudpeak’s word",
         outcome: "Frostveil’s court takes the forty back with Cloudpeak’s word around their necks, and finds it can pay their wages after all, now that someone is watching. Grandmother Ulan sends you the bill for the yaks anyway.",
         influence: 3,
         order: 3,
       },
       {
-        label: "Pay their arrears from Cloudpeak’s purse and send them back to the pass, as yours",
+        label: "Pay their arrears; send them back as yours",
         path: "villain",
         outcome: "Forty guardsmen return to their posts with a winter’s pay in their purses and your name on their tongues. Frostveil is grateful for the sudden loyalty of its southern pass, and does not ask whose it is.",
         influence: 7,
@@ -272,7 +272,7 @@ export const PETITIONS_B: AudiencePetition[] = [
         setFlag: "aud_b_deserters_bought",
       },
       {
-        label: "Hold them in a Cloudpeak stockade until Frostveil pays their wages, the yaks and a fee",
+        label: "Hold them until Frostveil pays, with a fee",
         path: "demon",
         outcome: "The forty sit in a Cloudpeak stockade, fed and very bored, while Frostveil’s court is sent a bill: their arrears, every yak, and a handsome sum for Cloudpeak’s trouble. It pays, late and furious. Grandmother Ulan counts her silver in silence, and the steppe camps stop leaving their doors unbarred for strangers in sashes.",
         dread: 5,
@@ -298,7 +298,7 @@ export const PETITIONS_B: AudiencePetition[] = [
     offices: ["envoy", "justice", "chancellor"],
     voices: {
       envoy: { line: "“Frostveil’s lords will remember who shamed them longer than who beat them. Return the stakes, and they owe us their pride.”", leans: 0 },
-      justice: { line: "“A wager is a contract. Cracked ice does not void it. If they wanted a cleaner duel, they should have bet on the ice.”", leans: 1 },
+      justice: { line: "“A wager is a contract, and cracked ice does not void it. They bet on a duel, and a duel is what they got.”", leans: 1 },
       chancellor: { line: "“Nine estates, all written in one frightened bookmaker’s ledger. I do not see a dispute. I see a sale.”", leans: 3 },
     },
     overrides: {
@@ -319,21 +319,21 @@ export const PETITIONS_B: AudiencePetition[] = [
     },
     rulings: [
       {
-        label: "Rule it no contest: every stake returned, every estate kept",
+        label: "Rule it no contest; return every stake",
         path: "right",
         outcome: "You rule that a duel Heaven staged on rotten ice was no duel at all. Every stake goes home, Lord Tuoba keeps his estate and his sword sheathed, and Wei Jinbao loses a fortune he never quite had, which he takes better than expected.",
         renown: 5,
         order: 4,
       },
       {
-        label: "Rule it finished; the debts stand, payable over ten years",
+        label: "Rule it finished; the debts stand",
         outcome: "The book stands, the lords pay in instalments, and Wei Jinbao sends Cloudpeak a tithe of every one, each with a thank-you note in a very shaky hand.",
         stones: 1200,
         influence: 2,
         order: -3,
       },
       {
-        label: "Stand for him: Cloudpeak’s blade meets Lord Tuoba on the ice",
+        label: "Stand for him against Lord Tuoba",
         path: "demon",
         outcome: "Lord Tuoba Heng walks onto the frozen lake in his grandfather’s armour and walks off it without his sword, which is now at the bottom. Every outstanding debt in Frostveil is settled within the week, several of them early.",
         dread: 6,
@@ -342,7 +342,7 @@ export const PETITIONS_B: AudiencePetition[] = [
         setFlag: "aud_b_wager_duel",
       },
       {
-        label: "Buy the whole book from Wei, and hold the lords’ debts yourself",
+        label: "Buy Wei’s book, and the lords’ debts",
         path: "villain",
         outcome: "Wei Jinbao sells you the book for a tenth of its worth and the right to sleep at night. Nine Frostveil lords now owe Cloudpeak their estates, and none of them can quite remember agreeing to it.",
         influence: 8,
@@ -389,20 +389,20 @@ export const PETITIONS_B: AudiencePetition[] = [
     },
     rulings: [
       {
-        label: "Send Cloudpeak’s disciples to bring in the harvest, and ask nothing for it",
+        label: "Send our disciples to reap it, for nothing",
         path: "right",
         outcome: "Three hundred Cloudpeak disciples spend ten days learning that a sickle is harder than a sword. The millet comes in a day before the frost, and the villages scratch a crude Sovereign into the threshing floor, holding a very large sickle.",
         renown: 6,
         order: 5,
       },
       {
-        label: "Buy the legions’ spare grain for the winter, and let the millet go",
+        label: "Buy the legions’ grain; let the millet go",
         outcome: "Quartermaster Su sells you the legions’ spare grain at a price he calls charitable and you call creative. The villages eat through the winter; the millet feeds the crows.",
         influence: 2,
         order: 4,
       },
       {
-        label: "Bring it in with hired hands, and keep a third in a Cloudpeak granary",
+        label: "Hire hands; keep a third in our granary",
         path: "villain",
         outcome: "Hired gangs bring in the millet, and a third of it goes into a new granary with Cloudpeak’s seal on the door. The villages are grateful, mostly, and the granary keeper is soon very well informed about everyone’s debts.",
         influence: 5,
@@ -411,7 +411,7 @@ export const PETITIONS_B: AudiencePetition[] = [
         setFlag: "aud_b_millet_granary",
       },
       {
-        label: "Round up the recruiters and make them reap it, under guard",
+        label: "Make the recruiters reap it, under guard",
         path: "demon",
         outcome: "The war-god’s recruiters, collected from three taverns, bring in every stalk under the eyes of Cloudpeak’s guards. They are poor reapers and worse company, and the villages enjoy watching them enormously.",
         dread: 6,
@@ -458,7 +458,7 @@ export const PETITIONS_B: AudiencePetition[] = [
     },
     rulings: [
       {
-        label: "Send the boy home to his father, and ask the War-Queen to end the custom",
+        label: "Send him home; ask her to end the custom",
         path: "right",
         outcome: "Gongsun Yao goes home to the Ninth Banner under a Cloudpeak escort, carrying your letter asking the War-Queen to end an old custom. She does not answer the letter, but the next surety to run is not chased.",
         renown: 5,
@@ -466,7 +466,7 @@ export const PETITIONS_B: AudiencePetition[] = [
         order: -4,
       },
       {
-        label: "Return him under guard, with the Cardinal’s go-between in irons, and bill the Ninth Banner",
+        label: "Return him, his buyer in irons, with a bill",
         path: "demon",
         outcome: "Gongsun Yao goes back to the War-Queen’s camp under Cloudpeak guard, and the Cardinal’s go-between who carried him across the Wastes walks beside him in irons, as a gift. The Ninth Banner pays Cloudpeak fifteen hundred stones for the boy’s board on the way. No banner-lord’s son is bought again, and nobody in the Wastes takes Upper Realm silver for a child.",
         dread: 6,
@@ -483,7 +483,7 @@ export const PETITIONS_B: AudiencePetition[] = [
         setFlag: "aud_b_surety_twelve",
       },
       {
-        label: "Send the War-Queen proof of who paid to carry the boy off",
+        label: "Show the War-Queen who paid to take him",
         outcome: "The boy never ran: his father’s men carried him off, paid in Tribunal silver to pry the Ninth Banner away from the War-Queen. You send her the coins. Feng Ling settles the Ninth Banner herself, and writes to thank you in a hand that cuts the paper.",
         influence: 5,
         order: 8,

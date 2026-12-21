@@ -35,6 +35,7 @@ import { PILLS } from "../data/gameData";
 import { SCROLL_RECIPES } from "../data/craftingData";
 import { LIFE_SCROLL_RECIPES } from "../data/skills/gear";
 import { formatQi, formatRate } from "./cultivation/format";
+import { sceneText } from "./ui/SceneText";
 
 export interface BreakthroughPerformance {
   blocked: number;
@@ -448,7 +449,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
               <h2 className="mt-0.5 font-heading text-[22px] font-bold leading-tight text-gold-2">{heartScene.scene.title}</h2>
             </div>
             <DarkPanel>
-              <p className="font-heading text-[14.5px] leading-relaxed text-[#e3dfd4]">{heartScene.text}</p>
+              <p className="font-heading text-[14.5px] leading-relaxed text-[#e3dfd4]">{sceneText(heartScene.text, "text-[#bfb8a8]")}</p>
             </DarkPanel>
             {!heart ? (
               <ul className="space-y-2">
@@ -480,7 +481,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
                     meta={`${heartOutcomeChance(heart.outcome) > 0 ? "+" : ""}${heartOutcomeChance(heart.outcome)}% chance`}
                   />
                   <p className="text-[13px] leading-relaxed text-[#e3dfd4]">
-                    {heart.outcome === "win" ? heartScene.scene.win : heart.outcome === "shaken" ? heartScene.scene.shaken : heartScene.scene.fall}
+                    {sceneText(heart.outcome === "win" ? heartScene.scene.win : heart.outcome === "shaken" ? heartScene.scene.shaken : heartScene.scene.fall, "text-[#bfb8a8]")}
                   </p>
                 </DarkPanel>
                 <Button variant="primary" size="lg" block className="mt-auto" onClick={() => setStage("buildup")}>
@@ -658,10 +659,10 @@ const STAGE_SUB: Record<Stage, string> = {
 };
 
 const WHERE: Record<BreakthroughSource, string> = {
-  alchemy: "Brew it in the Alchemy Hall",
-  farm: "Grow it in the Garden",
-  scrolls: "Scribe it in the Talisman Workshop",
-  forge: "Forge and equip gear at the Forge",
+  alchemy: "Brew · Alchemy Hall",
+  farm: "Grow · Garden",
+  scrolls: "Scribe · Talisman Workshop",
+  forge: "Forge · Artifact Forge",
 };
 
 /** Lacquer card with a gold inner thread: the dark twin of the paper Panel. */

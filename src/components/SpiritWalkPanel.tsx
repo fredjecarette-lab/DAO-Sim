@@ -18,6 +18,7 @@ import { ChoicePicker } from "./ui/ChoicePicker";
 import { Portrait } from "./companions/shared";
 import { artFor } from "../data/artRegistry";
 import { personalize } from "../game/playerName";
+import { sceneText } from "./ui/SceneText";
 import { smallArt } from "../utils/smallArt";
 import { GLIDE_MS, InkLandscape, SCENE_H, pathY } from "./walk/InkLandscape";
 
@@ -333,15 +334,6 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
           </Button>
         </div>
         <RoadJournal game={game} allCompanions={allCompanions} />
-        <details className="group border-t border-[color:var(--hairline)] px-3.5 text-[12.5px] text-ink-2">
-          <summary className="pressable flex min-h-[44px] cursor-pointer list-none items-center justify-between font-semibold text-ink-2 [&::-webkit-details-marker]:hidden">
-            About
-            <InkIcon name="chevronRight" size={14} className="text-ink-3 transition-transform group-open:rotate-90" />
-          </summary>
-          <p className="pb-3 leading-relaxed text-ink-3">
-            Qi each stride · an encounter every nine or so · rewards grow with your realm · take a companion: half the encounters are with them, closer as you grow closer · Auto strides every couple of seconds · a road leads to each region you can hunt: steles, creatures and finds on the way, a chest at its end · {TOGETHER_MILESTONES.join(", ")} li together with someone: a scene of your own · Walk while away: a li every ten seconds, as your main activity
-          </p>
-        </details>
       </Panel>
 
       {/* Active ridge encounter */}
@@ -443,7 +435,7 @@ const EncounterText: React.FC<{ text: string; className?: string }> = ({ text, c
     {personalize(text)
       .split(/\n\s*\n/)
       .map((para, i) => (
-        <p key={i}>{para}</p>
+        <p key={i}>{sceneText(para)}</p>
       ))}
   </div>
 );

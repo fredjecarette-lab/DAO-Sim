@@ -38,7 +38,7 @@ export const REALM_HALL_CRIMSON_ECLIPSE_ABYSS: RealmHallDef = {
       notes: [
         "Three Immortal Monarchs swore to end the Matriarch of the Eclipse, and these are their tombs; she keeps them as ornaments, and on each death-day she climbs onto the roof with a cup of wine and tells the occupant what he has missed. The first Monarch built his own tomb before he marched, certain of a hero’s burial, and she let him have it. The third tomb is the plainest, and the only one with a door.",
         "The exiles will tell a friend that the tombs drift toward whatever has displeased the Matriarch, and that a righteous envoy once woke to find all three moored round his guest-house. The second Monarch’s tomb is missing a corner of its roof. Ask about it and the exiles mime a bite.",
-        "The second tomb is empty. The Monarch who served her a banquet of nothing but pears never died in battle: he fled, and lived out four thousand years as a farmer in an orchard below the sky, and she built him a magnificent tomb so that he could never come home without admitting it. ‘I outlived him,’ she tells her lord. ‘I never said I killed him. His pears were terrible to the very end; I had a basket sent up every year to make sure.’",
+        "The second tomb is empty. The Monarch who served her a banquet of nothing but pears never died in battle: he fled, and lived out four thousand years as a farmer in an orchard below the sky, and she built him a magnificent tomb so that he could never come home without admitting it. “I outlived him,” she tells her lord. “I never said I killed him. His pears were terrible to the very end; I had a basket sent up every year to make sure.”",
       ],
       art: "The Three Tombs of the Crimson Eclipse Abyss, 16:9: three colossal floating tombs of carved jade and black stone drifting among scarlet rubble-islands over the void, one grand and gilded, one missing a bitten corner of its roof, one plain with a single door, small wine cups on their roofs, a blood-red eclipse sky. Crimson, rose and deep black, solemn and wryly grand; no people.",
     },
@@ -127,7 +127,7 @@ export const REALM_HALL_CRIMSON_ECLIPSE_ABYSS: RealmHallDef = {
       id: "chiyue_t_vineyard",
       title: "A vineyard on the rubble",
       stage: "wed",
-      text: "*There is a clay pot on the arm of the scarlet throne, and in it a single vine cutting with three leaves, looking frightened.* “Don’t laugh.” *You don’t. She narrows her eyes anyway.* “My exiles have drunk my wine for thirty thousand years. Stolen wine, dynasty wine, wine I won off dead Monarchs.” *She touches a leaf with one crimson nail, very gently.* “I should like them to drink something they grew, on land of their own, here at the edge of the sky.” *She leans back against you, unhurried and warm.* “The Steward says nothing grows on void rubble. The Steward has been wrong before.” *She turns her face up to yours.* “Stay and see the first harvest with me, husband. It will take a century. I have nothing but time, and I’ve finally found someone to spend it on.”",
+      text: "*There is a clay pot on the arm of the scarlet throne, and in it a single vine cutting with three leaves, looking frightened.* “Don’t laugh.” *You don’t.* *She narrows her eyes anyway.* “My exiles have drunk my wine for thirty thousand years. Stolen wine, dynasty wine, wine I won off dead Monarchs.” *She touches a leaf with one crimson nail, very gently.* “I should like them to drink something they grew, on land of their own, here at the edge of the sky.” *She leans back against you, unhurried and warm.* “The Steward says nothing grows on void rubble. The Steward has been wrong before.” *She turns her face up to yours.* “Stay and see the first harvest with me, husband. It will take a century. I have nothing but time, and I’ve finally found someone to spend it on.”",
     },
   ],
 
@@ -150,7 +150,7 @@ export const REALM_HALL_CRIMSON_ECLIPSE_ABYSS: RealmHallDef = {
     {
       id: "chiyue_s_donot",
       placeId: "vault",
-      text: "*The Scarlet Vault Steward leads you down the cellars with a lamp, tapping jars as he passes; each answers with a different low note.* *Chi Yue stops at a jar labelled, in very old characters, ‘Do not’.* “Mine,” *she says fondly.* “From before the Righteous Alliance. A demon god drank one cup of it and became a pacifist.” *She taps it. It hums.* *The Steward goes rigid.* “Matriarch, please.” “I’m only saying hello, Steward.” *She leans close to you, wicked.* “Saved for the day you truly bore me, boy. You’ll know it’s coming when I fetch two cups.”",
+      text: "*The Scarlet Vault Steward leads you down the cellars with a lamp, tapping jars as he passes; each answers with a different low note.* *Chi Yue stops at a jar labelled, in very old characters, ‘Do not’.* “Mine,” *she says fondly.* “From before the Righteous Alliance. A demon god drank one cup of it and became a pacifist.” *She taps it. It hums.* *The Steward goes rigid.* “Matriarch, please.” *She pats the jar.* “I’m only saying hello, Steward.” *She leans close to you, wicked.* “Saved for the day you truly bore me, boy. You’ll know it’s coming when I fetch two cups.”",
     },
     {
       id: "chiyue_s_lilies",

@@ -448,7 +448,7 @@ export const DomainCourtPanel: React.FC<{
                 .map((n) => (
                   <li key={n.id}>
                     <div className="text-[12.5px] font-bold text-ink">{n.title}</div>
-                    <p className="text-[12px] leading-relaxed text-ink-2">{n.text}</p>
+                    <p className="text-[12px] leading-relaxed text-ink-2">{sceneText(personalize(n.text))}</p>
                   </li>
                 ))}
             </ul>

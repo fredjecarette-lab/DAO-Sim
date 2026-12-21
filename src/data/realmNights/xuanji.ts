@@ -82,7 +82,7 @@ export const REALM_NIGHTS_XUANJI: RealmNightDef[] = [
       {
         label: "“Plant it. Tomorrow. I’ll dig.”",
         reply:
-          "“Tomorrow.” *She says it as if testing whether the word will bear her weight.* “You’ll dig. In your good boots, in front of the whole Sanctuary.” *Mm.* “The aunties will know by noon what it means. Widow Fu will start knitting.” *She is laughing, and her eyes are wet, and she does not wipe them.* “Sixty-one. Song Heng would have dug the hole crooked, and I’d have redone it while he slept.” *She reaches back and pulls you down beside her by the wrist.* “Dig it straight, young man. I’ll be watching.” *Then, softer:* “And if nothing comes, we’ll have a peach tree. I’ve never once minded a peach tree.”",
+          "“Tomorrow.” *She says it as if testing whether the word will bear her weight.* “You’ll dig. In your good boots, in front of the whole Sanctuary. Mm. The aunties will know by noon what it means. Widow Fu will start knitting.” *She is laughing, and her eyes are wet, and she does not wipe them.* “Sixty-one. Song Heng would have dug the hole crooked, and I’d have redone it while he slept.” *She reaches back and pulls you down beside her by the wrist.* “Dig it straight, young man. I’ll be watching.” *Then, softer:* “And if nothing comes, we’ll have a peach tree. I’ve never once minded a peach tree.”",
       },
       {
         label: "“Plant one for every child you raised.”",
@@ -92,7 +92,7 @@ export const REALM_NIGHTS_XUANJI: RealmNightDef[] = [
       {
         label: "“Then we had better keep trying.”",
         reply:
-          "*Her eyebrows rise, very slowly.* “Keep trying.” *Mm.* “Is that wisdom, young man, or simply what you’d like to be doing anyway?” *You admit it is both.* *She laughs, the low warm laugh that has scandalised the Inner Pavilion more than once, and rolls onto her back among the cushions, stockinged legs crossed at the ankle.* “I ask you a sorrowful question and you answer it with an invitation.” *She reaches up and hooks one finger in your collar.* “That is the most sensible thing anyone has said to me in a hundred years. Come here. I’ll decide about the stone in the morning.” *She has already decided.*",
+          "*Her eyebrows rise, very slowly.* “Keep trying.” *She hums, considering.* “Mm. Is that wisdom, young man, or simply what you’d like to be doing anyway?” *You admit it is both.* *She laughs, the low warm laugh that has scandalised the Inner Pavilion more than once, and rolls onto her back among the cushions, stockinged legs crossed at the ankle.* “I ask you a sorrowful question and you answer it with an invitation.” *She reaches up and hooks one finger in your collar.* “That is the most sensible thing anyone has said to me in a hundred years. Come here. I’ll decide about the stone in the morning.” *She has already decided.*",
       },
     ],
     close:

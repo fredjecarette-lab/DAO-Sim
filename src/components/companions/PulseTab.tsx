@@ -134,7 +134,7 @@ export const PulseTab: React.FC<PulseTabProps> = ({ gameState, events, pairs, co
         <ScrollHeader title="Court bonds" meta={pairs.length || undefined} />
         {pairs.length === 0 ? (
           <p className="text-[12.5px] text-ink-3">
-            None yet. They form as more ladies join.
+            None yet
           </p>
         ) : (
           // Grouped by kind of bond, its note said once when every pair shares it (owner, Dec 2026: the same

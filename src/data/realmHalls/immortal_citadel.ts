@@ -136,7 +136,7 @@ export const REALM_HALL_IMMORTAL_CITADEL: RealmHallDef = {
     {
       id: "huaqing_s_flower",
       placeId: "verdict_stair",
-      text: "*Halfway down the Verdict Stair an old woman in the faded robes of some small southern sect is laying a white chrysanthemum on her own step, the one that disbanded her sect four hundred years ago.* *She sees who is coming and prostrates herself on the jade.* *The Empress stops one step above her.* “Rise. You were here first.” *She reads the verdict, every character, in silence.* “Willow Bank,” *she says at last.* “Eleven disciples.” “Ten, Majesty. One died on the road home.” *Hua Qing turns to you.* “Make a note.” *Lower, as you walk on:* “I remember the weather that day. I did not remember the sect. I shall now.”",
+      text: "*Halfway down the Verdict Stair an old woman in the faded robes of some small southern sect is laying a white chrysanthemum on her own step, the one that disbanded her sect four hundred years ago.* *She sees who is coming and prostrates herself on the jade.* *The Empress stops one step above her.* “Rise. You were here first.” *She reads the verdict, every character, in silence.* “Willow Bank,” *she says at last.* “Eleven disciples.” *The old woman does not lift her head.* “Ten, Majesty. One died on the road home.” *Hua Qing turns to you.* “Make a note.” *Lower, as you walk on:* “I remember the weather that day. I did not remember the sect. I shall now.”",
     },
     {
       id: "huaqing_s_emperors",

@@ -179,7 +179,7 @@ export const UNWRITTEN_D: UnwrittenArc[] = [
             label: "Tell him men are the only cargo worth guarding",
             prompt: "“Crates can be bought again. You can’t. That line stays on every manifest I write.”",
             reply: "“Hm.” He nods, slow. “Then I’ll see every one of them comes back to hear it read.”",
-            thought: "Twelve names above the salt. I’ll guard them like they were his own.",
+            thought: "Twelve names above the salt. I’ll bring every one of them home.",
           },
           {
             tone: "charm",
@@ -242,7 +242,7 @@ export const UNWRITTEN_D: UnwrittenArc[] = [
           "*Bai Zhan’s arm is still bandaged. He hands you his bowl, walks through the crowd, and steps up onto the fish-crate stage beside the storyteller, who shrinks.*\n\n" +
           "*He has never made a speech in his life. You watch him decide to.*\n\n" +
           "“I was there.” *The market goes quiet.* “Rocks came for me. Knew my name. He rode in under them.” *He raises the bandaged arm.* “This is the only blood that pass got. Mine. He’s the reason it wasn’t the rest.”\n\n" +
-          "*A fishwife calls out, “Then why do they call him a villain?”*\n\n" +
+          "*A fishwife calls out.* “Then why do they call him a villain?”\n\n" +
           "*Bai Zhan considers it the way he considers weather.* “Don’t know. Same people said I’d die up there. They were wrong once.” *He steps down, takes his bowl back from you, and adds, to no one in particular:* “I ride under his banner. Anyone wants my spear, ask him first.”\n\n" +
           "*Half the market is staring at you. You raise the bowl to them.*",
         options: [
@@ -276,7 +276,7 @@ export const UNWRITTEN_D: UnwrittenArc[] = [
           "*Bai Zhan finds you on the gate wall at dusk with a sheet of cheap paper held flat between two fingers, the way he holds a map in wind.*\n\n" +
           "“Wrote something.” *He does not hand it over yet.* “First thing. Not practice words. A whole thing.”\n\n" +
           "*He gives it to you at last. The characters are large and careful, each one carved more than written, the brush pressed so hard it tore the paper twice.*\n\n" +
-          "Ke. The food comes on time now. I was meant to die on a road and I did not. A man bought iron instead. I ride for him. I have a brother again. Not instead of you. As well. Road is long. Your brother, Bai Zhan.\n\n" +
+          "‘Ke. The food comes on time now. I was meant to die on a road and I did not. A man bought iron instead. I ride for him. I have a brother again. Not instead of you. As well. Road is long. Your brother, Bai Zhan.’\n\n" +
           "*You read it aloud, once, slowly. He nods at every line, as if checking wagons off a list.*\n\n" +
           "*When you look up, your Fate Sight looks with you. The black thread that wound his spear-haft, cut short a chapter on, is gone. In its place runs a thread of violet, plain and strong as a lead rope, and you cannot find its end.*\n\n" +
           "“Is it right?” *he asks.* “The words.”\n\n" +
@@ -361,7 +361,7 @@ export const UNWRITTEN_D: UnwrittenArc[] = [
           "“A smith’s sword in a Harbour well: one windfall. The Lower Ward: kindling, for a rescue. The Princess: one city, given freely, on the fifteenth night of the first month.” *Her voice does not change.* “Stewardess Ling: one cup of blood on the spire stair, so that the rescue weighs something.”\n\n" +
           "*She closes the book.* “Ling followed me into exile when my own maids would not. She has served me eight years.” *Her knuckles are white on the green cloth.* “His eye did not invent this. It read a price that was already written.”\n\n" +
           "“It did,” *you say.* “On the fifteenth I’ll be on your stair. Ling pours the tea. Nobody bleeds for that boy’s entrance.”\n\n" +
-          "*She opens the book again, to the last page.* “Your entry is blank. ‘Unappraisable.’” *A breath.* “I am beginning to see why Heaven dislikes you.”",
+          "*She opens the book again, to the last page.* “Your entry has one word. ‘Unappraisable.’” *A breath.* “I am beginning to see why Heaven dislikes you.”",
         options: [
           {
             tone: "noble",
@@ -479,7 +479,7 @@ export const UNWRITTEN_D: UnwrittenArc[] = [
         options: [
           {
             tone: "noble",
-            label: "Say it was true before she came, and always will be",
+            label: "Say it was true before you met her",
             prompt: "“Because it was true before I met you. Meeting you only made me underline it.”",
             reply: "“Twice,” she says. “You underlined it twice. Mm-hm. I counted.”",
             thought: "He wrote me down as a person before he ever saw my face. I want to plant that sentence.",
@@ -514,7 +514,7 @@ export const UNWRITTEN_D: UnwrittenArc[] = [
         options: [
           {
             tone: "noble",
-            label: "Promise her name will only ever be on a garden gate",
+            label: "Promise her a garden gate, not a plaque",
             prompt: "“The only thing anyone carves about you will be on a garden gate, and it’ll say ‘Keep off the sprouts’.”",
             reply: "“Mm-hm! And ‘Shoes optional’.” She sniffles, then grins. “Gu Wen will hate it.”",
             thought: "A gate instead of a plaque. Alive instead of beautiful. Yes, please.",
@@ -697,7 +697,7 @@ export const UNWRITTEN_D: UnwrittenArc[] = [
           "*Xiu Yin raises her flute and plays one note.*\n\n" +
           "*Across the whole vast array a single line lights silver, plain as a crack in ice, and every envoy sees it: the one line that isn’t there. Then she lowers the flute, the light fades, and the wall stands exactly as strong as before.*\n\n" +
           "“It will hold against anything,” *she says, clearly, to all of them,* “except me. I’m leaving it standing. It’s a gift.” *She walks to the dedication stone and, with a chisel she brought for the purpose, scores one stroke through her own name.* “The bride doesn’t come with it.”\n\n" +
-          "*Then she comes back to your side and goes completely, scarlet-eared silent.*\n\n" +
+          "*Then she comes back to your side and falls silent, scarlet to the ears.*\n\n" +
           "*Mu Qingyang looks at the stone, then at you. You incline your head politely, as one does to a host.*",
         options: [
           {
@@ -709,7 +709,7 @@ export const UNWRITTEN_D: UnwrittenArc[] = [
           },
           {
             tone: "charm",
-            label: "Say that was the most you’ve heard her say in public",
+            label: "Tease her about speaking in public",
             prompt: "“Four sentences in front of forty strangers. I’m almost jealous of them.”",
             reply: "“Five,” she whispers. “I counted. Please don’t make me say a sixth until tomorrow.”",
             thought: "I spoke in public. He listened as if it were music. I may never recover.",

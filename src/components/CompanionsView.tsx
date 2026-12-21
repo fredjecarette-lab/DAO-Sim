@@ -490,8 +490,8 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
               title="No companions yet"
               body={
                 arrivedCompanions.length > 0
-                  ? `${arrivedCompanions.length === 1 ? "A traveller waits" : `${arrivedCompanions.length} travellers wait`} at the Grand Gate on the Sect map. Greet them there.`
-                  : "Build halls on the Sect Map or ascend realms to draw travellers to your gate."
+                  ? `${arrivedCompanions.length === 1 ? "A traveller waits" : `${arrivedCompanions.length} travellers wait`} at the Grand Gate`
+                  : "Build halls or ascend to draw travellers"
               }
               action={
                 <div className="flex flex-wrap justify-center gap-2">
@@ -505,7 +505,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
             <EmptyState
               glyph="空"
               title="No one matches"
-              body="No companions match this filter right now."
+              body="None here"
               action={
                 <div className="flex flex-wrap justify-center gap-2">
                   <Button

@@ -224,7 +224,7 @@ export const HeroTab: React.FC<HeroTabProps> = ({
               {swaps.best === g.uid && <Tag tone="jade">Best</Tag>}
               {sw.set && <Tag tone="violet">{sw.set}</Tag>}
               {sw.atk === 0 && sw.def === 0 && sw.hp === 0 ? (
-                <span className="text-ink-3">No change in a fight</span>
+                <span className="text-ink-3">No change</span>
               ) : (
                 <>
                   <Delta label="Atk" v={sw.atk} />
@@ -414,7 +414,7 @@ export const HeroTab: React.FC<HeroTabProps> = ({
                     onGoForge();
                   }}
                 >
-                  Go to the Forge ›
+                  Forge ›
                 </Button>
               }
             />

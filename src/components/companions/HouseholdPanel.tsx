@@ -181,7 +181,7 @@ export const HouseholdPanel: React.FC<{
             {principal ? "Take as concubine" : "Ask to wed"}
           </div>
           {askable && (
-            <p className="-mt-1 mb-1.5 text-[11.5px] leading-snug text-ink-3">Principal Consort: first wife, head of the household · all 5 bond scenes</p>
+            <p className="-mt-1 mb-1.5 text-[11.5px] leading-snug text-ink-3">Principal Consort · all 5 bond scenes</p>
           )}
           <div className="flex flex-wrap gap-1.5">
             {eligible.map((c) => (
@@ -209,7 +209,7 @@ export const HouseholdPanel: React.FC<{
               </Button>
             )}
           </div>
-          {momentSeenToday(game) && <p className="mt-1 text-[12.5px] italic leading-relaxed text-ink-2">{moment.text}</p>}
+          {momentSeenToday(game) && <p className="mt-1 text-[12.5px] italic leading-relaxed text-ink-2">{sceneText(personalize(moment.text))}</p>}
         </div>
       )}
 
@@ -331,7 +331,7 @@ const HouseholdScene: React.FC<{
     );
   } else if (scene.kind === "moment") {
     title = "Today in the household";
-    body = <Prose text={scene.text} />;
+    body = <Prose text={personalize(scene.text)} />;
     footer = <Button variant="primary" block onClick={onClose}>Go on</Button>;
   }
 

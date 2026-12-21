@@ -1263,7 +1263,7 @@ export const REALM_TARGETS: RealmTarget[] = [
     linkedCompanionId: "xuanji",
     minChapter: 5,
     miniStory:
-      "A falling star gave quiet alchemist Mu Qingyang a cauldron that refines pills by itself, and the Righteous Alliance has hailed him as the Sanctuary's savior. But the springs of Emerald Bamboo Sanctuary are turning bitter wherever his cauldron drinks, and Matron Xuan Ji's old pill gardens are dying. Break the cauldron's hold on the Sanctuary.",
+      "A falling star gave quiet alchemist Mu Qingyang a cauldron that refines pills by itself, and the Righteous Alliance has hailed him as the Sanctuary's saviour. But the springs of Emerald Bamboo Sanctuary are turning bitter wherever his cauldron drinks, and Matron Xuan Ji's old pill gardens are dying. Break the cauldron's hold on the Sanctuary.",
     recommendedPower: 620,
     enemyMaxHp: 920,
     enemyAtk: 84,

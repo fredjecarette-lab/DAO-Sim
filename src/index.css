@@ -2782,6 +2782,11 @@ html[data-idle] .arms-rung-yours > button::after { animation-play-state: paused;
 }
 
 /* A name you can tap for its lore (ui/LoreText.tsx, game/glossary.ts): a quiet dotted underline in the page's ink. */
+/* Story prose (ui/SceneText.tsx): what is said reads first, the narration around it a shade softer. */
+.scene-speech { color: currentColor; font-weight: 500; }
+.scene-narr { color: color-mix(in srgb, currentColor 80%, transparent); }
+em .scene-narr, em .scene-speech { color: inherit; }
+
 .lore-link {
   cursor: pointer;
   /* The accent alone, a touch toward the text colour so it reads easily (no underline: owner, Dec 2026). */

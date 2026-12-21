@@ -85,7 +85,7 @@ export const SEASONS_YUNXI: SeasonWriting = {
       ask: "“So I will ask you, since I asked Qiao nothing and wish I had. What should I do with my brother’s jacket, now that my feet have somewhere warmer to go?”",
       answers: [
         {
-          label: "Keep it, and let him share her winters",
+          label: "Keep it, and let me share your winters",
           reply: `“Share.” *She looks at the jacket, then at you, as if the two of you had just been introduced at court and she were waiting to see whether you would get on.* “He would have insisted on inspecting you first. Then he would have taught you the proper swearing.” *She unfolds it and lays it across both your knees, and puts her bare feet into your hands beneath it.* “There. The jacket and the hands. He keeps the patches, you keep the warmth.” *Her eyes close.* “I am not crying. The brazier smokes. Tell no one, my lord, that the guardian of Azure Mist is perfectly happy.”`,
         },
         {

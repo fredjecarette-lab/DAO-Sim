@@ -57,7 +57,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       minAffection: 0,
       look: "summer",
       title: "The Plum Tree's Shade",
-      text: "The trail passes a cottage whose single plum tree shades half the road, and Feng Zhi pauses beneath it, tapping her jade seal against her lips. “As third daughter We were given the smallest courtyard in the palace. One plum tree, nothing else.” A faint smile. “We rented its shade to the eunuchs at a copper an hour. Our first revenue. We were eight, and the Chamberlain called it treason.” She glances up at the branches. “It was merely good accounting.”",
+      text: "The trail passes a cottage whose single plum tree shades half the road, and Feng Zhi pauses beneath it, tapping her jade seal against her lips. “As third daughter, We were given the smallest courtyard in the palace. One plum tree, nothing else.” A faint smile. “We rented its shade to the eunuchs at a copper an hour. Our first revenue. We were eight, and the Chamberlain called it treason.” She glances up at the branches. “It was merely good accounting.”",
       choices: [
         { label: "Pay the cottager a copper for the shade", tone: "right", r: 2, qi: 16, trust: 4, msg: "The old woman stared at the coin, and Feng Zhi decreed you an honest tenant for life." },
         { label: "Ask what she charged the Chamberlain", tone: "demon", d: 2, qi: 20, affection: 5, msg: "“Double,” she said, “and he paid it,” and her laugh was the first unguarded one of the day." },
@@ -142,7 +142,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       text: "Autumn has turned the ridge maples red, and Yao Ling keeps reaching up to touch the leaves in her own hair. “Every autumn I drop a few. It's nothing. Herb spirits shed.” She goes quiet, which she almost never does. “Since I met you I've kept every one, pressed in a book under my pillow. Thirty-one. I count in leaves, you know.” She holds your hand against her hair. “This year I don't want to drop any, Sunlight. I want to keep every bit of this.”",
       choices: [
         { label: "Promise to help her keep every one", tone: "right", r: 3, qi: 24, trust: 5, msg: "She pressed a red maple leaf into your palm for you to keep as well, and you did." },
-        { label: "Catch the next leaf that falls and keep it yourself", tone: "demon", d: 2, qi: 22, affection: 6, msg: "She watched you tuck her leaf inside your robe, over your heart, and forgot what she had been saying." },
+        { label: "Catch the next falling leaf and keep it", tone: "demon", d: 2, qi: 22, affection: 6, msg: "She watched you tuck her leaf inside your robe, over your heart, and forgot what she had been saying." },
         { label: "Tell her a few falling leaves make room to grow", tone: "neutral", qi: 20, affection: 3, trust: 3, skillXp: { skill: "farming", amount: 25 }, msg: "“Spoken like a gardener,” she said, laughing through wet eyes, and let one leaf go to the wind." },
       ],
     },
@@ -190,7 +190,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       title: "Four Notes",
       text: "Snow muffles the whole ridge, and in the hush Xiu Yin raises her flute and plays a phrase you have never heard: slow, exact, a little sad. “Teacher made it from the rhythm of the oldest array on Grandmother's springs. It was my lullaby.” She lowers the flute. “I've added a bar. Four notes. It never resolved before; it does now.” She doesn't look at you. “It resolves on you. That's… technical. It's purely technical.”",
       choices: [
-        { label: "Ask her to play it again, all the way through", tone: "right", r: 3, qi: 26, trust: 5, msg: "She played it three times, and on the third her four new notes were the steadiest of all." },
+        { label: "Ask her to play it through again", tone: "right", r: 3, qi: 26, trust: 5, msg: "She played it three times, and on the third her four new notes were the steadiest of all." },
         { label: "Tell her you'll want a whole movement next", tone: "demon", d: 2, qi: 22, affection: 6, msg: "“Greedy,” she whispered, scarlet, and it turned out she had already begun writing one." },
         { label: "Hum the four notes back to her, nearly right", tone: "neutral", qi: 20, affection: 3, trust: 3, msg: "You were a quarter-tone flat, she said, and kept humming it with you all the way down." },
       ],
@@ -229,7 +229,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       text: "A narrow goat track forks off the ridge toward the distant lowlands, and Xuan Ji looks down it for a long moment. “When I was thirty I ran away from the springs to become a wandering cultivator. Sword, hat, the whole costume.” She pours from her flask before going on. “Four months. I won one duel and lost two hats. Then the springs silted up without me, and I went home.” A dry, fond smile. “Song Heng never believed it. He met me after. I was very sensible by then.”",
       choices: [
         { label: "Tell her the springs were lucky to have her back", tone: "right", r: 2, qi: 18, trust: 5, msg: "“Mm. The springs were,” she agreed, and took your arm for the steep part without being asked." },
-        { label: "Dare her to walk a li down the track with you", tone: "demon", d: 2, qi: 22, affection: 5, msg: "She walked two, laughing, and came back with mud on her hem and colour in her face." },
+        { label: "Dare her down the track for a li", tone: "demon", d: 2, qi: 22, affection: 5, msg: "She walked two, laughing, and came back with mud on her hem and colour in her face." },
         { label: "Ask about the one duel she won", tone: "neutral", qi: 18, affection: 3, trust: 2, skillXp: { skill: "might", amount: 25 }, msg: "A bandit with a cleaver, she said; she had beaten him with a teapot, and kept the dent to prove it." },
       ],
     },
@@ -240,7 +240,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       title: "Snow-Water Tea",
       text: "Snow drifts onto the lid of her travelling kettle, and Xuan Ji brushes it in rather than away. “Song Heng proposed with snow tea. He melted it over a candle for an hour and steeped the leaves far too long.” She pours. “It was dreadful. I married him for it.” She hands you the cup and keeps her fingers on it a moment. “I'm telling you because I want you to know what I keep, young man. And that I find there's room beside it.”",
       choices: [
-        { label: "Drink slowly and ask her to tell you more of him", tone: "right", r: 3, qi: 24, trust: 5, msg: "She talked of him until the kettle went cold, and laughed far more than she cried." },
+        { label: "Drink slowly and ask about him", tone: "right", r: 3, qi: 24, trust: 5, msg: "She talked of him until the kettle went cold, and laughed far more than she cried." },
         { label: "Brew the next pot yourself, badly, on purpose", tone: "demon", d: 2, qi: 22, affection: 6, msg: "She drank your dreadful tea to the last drop, eyes bright, and called you an impossible young man." },
         { label: "Ask how long he steeped it, exactly", tone: "neutral", qi: 20, affection: 3, trust: 3, skillXp: { skill: "cooking", amount: 25 }, msg: "“Eleven breaths too long,” she said at once, and you understood she had counted them for a century and more." },
       ],

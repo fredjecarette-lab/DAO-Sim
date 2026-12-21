@@ -146,12 +146,12 @@ export const REALM_HALL_ASHEN_BLADE_WASTES: RealmHallDef = {
     {
       id: "fengling_s_rags",
       placeId: "empty_banners",
-      text: "*Dusk on the plain, and the faded banners breathe in the wind. Between the poles a grey-haired man is tying a strip of blue cloth round one of them with shaking fingers.* *Feng Ling stops you with a hand on your chest and waits, silent, until he has finished.* *When he turns and sees her he goes white and begins to kneel.* “Don’t.” *She tosses him her wineskin.* “Which legion?” “Fourth, Majesty,” *he says.* “Eleven years in the pits before that.” “Then you’ve knelt enough.” *She jerks her chin at the fortress.* “Long Kitchens. Tell Auntie Rong I sent you.” *She watches him go a long time.*",
+      text: "*Dusk on the plain, and the faded banners breathe in the wind. Between the poles a grey-haired man is tying a strip of blue cloth round one of them with shaking fingers.* *Feng Ling stops you with a hand on your chest and waits, silent, until he has finished.* *When he turns and sees her he goes white and begins to kneel.* “Don’t.” *She tosses him her wineskin.* “Which legion?” “Fourth, Majesty,” *he says.* “Eleven years in the pits before that.” *She shakes her head.* “Then you’ve knelt enough.” *She jerks her chin at the fortress.* “Long Kitchens. Tell Auntie Rong I sent you.” *She watches him go a long time.*",
     },
     {
       id: "fengling_s_brat",
       placeId: "long_kitchens",
-      text: "*Auntie Rong sees the War-Queen coming the length of the Long Kitchens and bangs her ladle on the cauldron.* “Brat! You’ve brought a man.” *Every cook turns to look.* *Feng Ling goes red to the ears, which you have never once seen happen on a battlefield.* “He’s my guest, Auntie.” “He’s thin.” *The old woman fills a bowl to the brim one-handed and pushes it at you.* “Eat. All of it. She never could keep anything fed, this one. Couldn’t keep a goat fed.” *Behind her, Feng Ling mouths something murderous, and then eats out of your bowl.*",
+      text: "*Auntie Rong sees the War-Queen coming the length of the Long Kitchens and bangs her ladle on the cauldron.* “Brat! You’ve brought a man.” *Every cook turns to look.* *Feng Ling goes red to the ears, which you have never once seen happen on a battlefield.* “He’s my guest, Auntie.” *Auntie Rong looks you up and down.* “He’s thin.” *The old woman fills a bowl to the brim one-handed and pushes it at you.* “Eat. All of it. She never could keep anything fed, this one. Couldn’t keep a goat fed.” *Behind her, Feng Ling mouths something murderous, and then eats out of your bowl.*",
     },
     {
       id: "fengling_s_queue",

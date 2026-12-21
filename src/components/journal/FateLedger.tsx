@@ -70,7 +70,6 @@ export const FateLedgerPanel: React.FC<{ game: GameState }> = ({ game }) => {
   return (
     <Panel>
       <ScrollHeader title="Fate Ledger" meta={`${rows.length} choices`} />
-      <p className="mb-2 text-[11.5px] leading-snug text-ink-3">Lasting effects, for the rest of this life</p>
       <ul className="space-y-2.5">
         {rows.map((c) => (
           <li key={c.flag} className="border-l-2 border-gold/60 pl-2.5">

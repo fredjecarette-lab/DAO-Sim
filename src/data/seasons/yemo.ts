@@ -51,7 +51,7 @@ export const SEASONS_YEMO: SeasonWriting = {
     close: `*She lets go.* *The black lantern rises straight up the middle of the shaft, past every swaying chain, and the court below falls silent, then roars as it slips out through the coin of sky.* *Ye Mo does not cheer. She presses a second lantern into your hand, folded flat, its peony unpainted.* “For next year,” *she says.* “Keep it, villain, and bring it back.”`,
     keepsake: {
       name: "Ye Mo’s Folded Lantern",
-      desc: "A lantern of black paper folded flat, its peony left unpainted: the twin of the one the Empress of the Velvet Abyss sent up the Rain Shaft. She expects it back next year, and climbed for.",
+      desc: "A lantern of black paper folded flat, its peony left unpainted: the twin of the one the Empress of the Velvet Abyss sent up the Rain Shaft. She expects it back next year, carried up the chain with her.",
       icon: "A small black paper lantern folded flat, the faint outline of an unpainted peony, a plum silk cord, gold edging.",
     },
   },
@@ -85,15 +85,15 @@ export const SEASONS_YEMO: SeasonWriting = {
       ask: `“So: if I stand here until I am properly cold, villain, will you come and warm me, or will you leave me be, and let me find out that I can bear it on my own?”`,
       answers: [
         {
-          label: "I’ll warm you. You’ve been cold long enough.",
+          label: "I’ll warm you. You’ve been cold long enough",
           reply: `*She laughs, short and shaky, and the shiver gets out of her at last.* “Spoken like a man who has never been sold.” *Then you cross the room and put your arms round her, sable and lace and snow and all, and her whole body goes stiff, and then does not.* “Oh,” *she says against your shoulder, very quietly.* “Oh, that is different.” *Her cold fingers find the back of your neck and stay there, stealing heat without apology.* “Twelve girls in the snow, and not one pair of arms between us.” *She tilts her face up, lashes wet with melted snow.* “Leave the lattice open. I want to be cold and held at the same time. I had no idea one could have both.”`,
         },
         {
-          label: "Bear it. I’ll stand in it with you.",
+          label: "Bear it. I’ll stand in it with you",
           reply: `*Her brows rise.* “With me.” *You shrug off your outer robe and step into the open lattice beside her, into the falling snow, and she stares at you as if you had walked into a poisoner’s kitchen to keep her company.* “You are mad.” *Her teeth have begun to chatter; so, a little, have yours.* “The Sovereign of Cloudpeak, freezing in an empress’s window for no reason at all.” *She starts to laugh and cannot stop, the real laugh, head back, snow in her mouth.* “This is a contest now. Whoever goes in first is the one who was sold.” *She lasts eleven breaths longer than you, and gloats about it beautifully under every fur in the room.*`,
         },
         {
-          label: "You can bear it. You don’t have to.",
+          label: "You can bear it. You don’t have to",
           reply: `*She goes very still in the doorway of the cold, and the snow keeps coming.* “Both,” *she says slowly.* “You are telling me both.” *You tell her the girl on the cart bore it, and that is why there is an empress; and that the empress may close a window whenever she likes, because now it is hers.* *She looks at the shaft a long while.* “A window I can close,” *she murmurs.* “That is the whole difference between a cage and a room.” *She lets the snow fall on her for one breath more, deliberately, then shuts the lattice with her own hand and turns to you with frost in her hair.* “There. I bore it. Now come and be warm with me. That part I chose.”`,
         },
       ],
@@ -110,15 +110,15 @@ export const SEASONS_YEMO: SeasonWriting = {
       ask: `“Tell me honestly, since I am standing in it: what does that make me?”`,
       answers: [
         {
-          label: "A woman in the rain. Nothing more needed.",
+          label: "A woman in the rain. Nothing more needed",
           reply: `*She stands very still while the rain runs off her chin.* “Nothing more.” *She says it as though trying on a crown that weighs nothing.* “No title, no throne, no reason.” *You cross the courtyard and stand in it with her, and the rain does not care which of you rules what.* “A woman in the rain,” *she says again, softer, and leans her wet forehead against your shoulder.* “Do you know, I think that is the first thing in twelve centuries anyone has called me that I did not have to earn or steal.” *Her hand slips into yours, cold and certain.* “Stay out here a little. I want to be nothing more for as long as it lasts.”`,
         },
         {
-          label: "The first empress ever conquered by weather.",
+          label: "The first empress ever conquered by weather",
           reply: `*Her eyes narrow, delighted, rain dripping from her lashes.* “Conquered.” *She walks toward you through the puddles with the slow sway she uses to cross her throne hall, and it is somewhat spoiled by the squelch.* “By a cloud. In a dudou. On a mountain full of sleeping disciples.” *She reaches the doorway and drips on you, comprehensively, on purpose.* “If one word of this reaches the Abyss, villain, I shall poison your weather.” *Then she takes your collar in one wet hand and pulls you out into it with her.* “There. Now we are both conquered. I refuse to surrender alone.” *She kisses you with rain on both your mouths, and laughs into it.*`,
         },
         {
-          label: "Ready for the Rain Feast. Stand under it with me.",
+          label: "Ready for the Rain Feast. Stand under it with me",
           reply: `*She goes still in the downpour, and the rain runs on round her.* “The Rain Feast.” *Her voice is careful.* “Nine years, villain. The whole Abyss beneath the shaft, and the Empress among them for the first time, bareheaded, in front of every courtier who ever knelt to her.” *She looks up into the rain as if it were the shaft already.* “They would see me want something from the sky.” *A long breath.* “Then let them.” *She holds out her wet hand, and you take it.* “Practise with me, then. Every spring, up here, where only you are watching. By the time the Abyss sees it, I shall be very good at being rained on.”`,
         },
       ],
@@ -135,15 +135,15 @@ export const SEASONS_YEMO: SeasonWriting = {
       ask: `“Every musician in the Abyss has tried for twelve hundred years. If you ever found the fourth note, villain, would you play it to me, or keep it, so that the song is never over?”`,
       answers: [
         {
-          label: "I’d play it. You deserve the end of it.",
+          label: "I’d play it. You deserve the end of it",
           reply: `*She turns in the water to face you, the braid swinging, orchids drifting against her ribs.* “The end of it.” *She says it as if no one had ever offered her an ending that was not a coup.* “Yes. I think I would like that. To hear it go where it was going.” *Her wet hand finds your wrist on the edge of the bath.* “And if it is a sad note, I shall bear it. And if it is a silly one, I shall have the musician flogged, and then forgive him.” *A slow smile.* “But it should be you who finds it. I would not like to hear it first from a stranger in my own hall.”`,
         },
         {
-          label: "I’d keep it, and hum it at your deathbed.",
+          label: "I’d keep it, and hum it at your deathbed",
           reply: `*She stares at you, then laughs so hard she slides off the bath step and comes up spluttering, orchids in her braid.* “My deathbed!” *She wipes her eyes with a wet hand.* “You would hold a lullaby hostage for a thousand years, just to be at my bedside when I die.” *She swims the two strokes to you and hangs on the edge, chin on her crossed arms, eyes glittering.* “That is the most romantic threat I have ever heard, and I have been threatened by dukes.” *Softer:* “Very well. Keep it. Then I shall have to keep you, all the way to the end, or never hear it.” *She tugs your hand.* “That was the point, wasn’t it, villain? You schemer.”`,
         },
         {
-          label: "Then we write a fourth note of our own.",
+          label: "Then we write a fourth note of our own",
           reply: `*She considers it the way she considers a treaty in poison ink, turning it over to see what is underneath.* “Our own.” *She hums the three notes again, softly, and stops in the empty place.* “Forgery,” *she murmurs, delighted.* “You are proposing forgery, on a song older than my reign.” *You hum a note into the silence, any note, and she flinches as though struck, and then laughs, and hums it back to you, wrong, and then right.* “Four,” *she says, wondering.* “It is not hers. It never will be.” *She pulls you down to the water by your collar.* “Good. I find I would rather have a song that is ours than one that is finished.”`,
         },
       ],
@@ -160,19 +160,19 @@ export const SEASONS_YEMO: SeasonWriting = {
       ask: `“So tell me now, on his night, while there is a witness: if you ever look at me and see him, what will you do?”`,
       answers: [
         {
-          label: "Tell you, plainly, the first day I see it.",
+          label: "Tell you, plainly, the first day I see it",
           reply: `*She meets your eyes in the mirror a long time.* “The first day.” *A slow nod.* “Not with a cup. Not by letting it grow. Plainly, in words, to my face.” *Her fingers tighten over yours at her waist.* “No one has ever told me anything plainly in this palace. They tell me I am magnificent and then try to stab me.” *A breath of a laugh.* “Very well. Promise me you will be rude to me, villain, on the right day, and I shall promise to listen, which is far harder.” *She turns in your arms, russet silk sliding, and looks at you directly at last.* “And on every other day you may tell me I am magnificent. I am.”`,
         },
         {
-          label: "Surprise you until he gives up and leaves.",
+          label: "Surprise you until he gives up and leaves",
           reply: `*She laughs aloud, the real one, and it rings off the black glass.* “Until he gives up!” *She turns in your arms, delighted.* “You intend to bore a dead emperor out of my face by being too interesting for him.” *You assure her you have a great deal of material.* “Oh, I know. I have the tablet.” *She hooks one finger in your collar.* “That is not a plan, villain. That is a campaign. It will take centuries.” *Her eyes go heavy and wicked.* “Begin now. Surprise me. If you are dull for one moment I shall check the mirror.” *She draws you away from it, backwards, toward the cushions, without once looking at her reflection again.*`,
         },
         {
-          label: "Nothing. You’ve looked for him for centuries. He never came.",
+          label: "Nothing. You’ve looked for him for centuries. He never came",
           reply: `*She goes still under your hand.* “Twelve hundred years,” *she says.* *You tell her a man who was born bored would never have lasted one night in front of a mirror, looking for himself.* *She looks at the glass, at the two of you in it, for a long moment.* “He never looked,” *she says slowly.* “Not once. He did not care what he was.” *Something in her shoulders comes down, a whole millennium’s worth.* “And I have looked every year. Every single year.” *She turns the mirror to the wall with one gilded hand, carefully, as one closes the eyes of the dead.* “Then I shall stop sitting up on his night. I shall spend it doing something that was never once his idea.”`,
         },
       ],
-      close: `*The mirror stays turned to the wall until morning.* *The russet silk slides from her shoulders to the leaves, and the violet ribbon gives, crossing by crossing, under your fingers, and she laughs when a maple leaf turns up in her hair and leaves it there.* *For the first time in twelve centuries she sleeps through the night of the cup.* *At dawn the coin of moon has gone, the leaves in the silver bowl are curling, and she does not get up to look at herself at all.*`,
+      close: `*The mirror stays turned to the wall until morning.* *The russet silk slides from her shoulders to the leaves, and the plum lace comes away, knot by knot, under your fingers, and she laughs when a maple leaf turns up in her hair and leaves it there.* *For the first time in twelve centuries she sleeps through the night of the cup.* *At dawn the coin of moon has gone, the leaves in the silver bowl are curling, and she does not get up to look at herself at all.*`,
     },
   },
 };

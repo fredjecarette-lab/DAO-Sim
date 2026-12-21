@@ -113,7 +113,7 @@ export const PlaceSheet: React.FC<PlaceSheetProps> = ({
 
           {viaRealms ? (
             <Button variant="primary" size="lg" block onClick={onOpenRealm}>
-              {node.status ? "Journey to her hall ›" : "Her campaign · Realms ›"}
+              {node.status ? "Her hall ›" : "Campaign ›"}
             </Button>
           ) : isHere ? (
             <div className="flex items-center gap-2.5 rounded-lg bg-paper-4 px-3 py-2">

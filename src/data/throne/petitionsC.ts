@@ -36,7 +36,7 @@ export const PETITIONS_C: AudiencePetition[] = [
     },
     rulings: [
       {
-        label: "Let both hosts walk together, each carrying the other side’s names",
+        label: "Let both hosts walk together",
         path: "right",
         outcome: "Cloudpeak paves the old road, and the two hosts walk it shoulder to shoulder, each reading out the other’s dead. There is one fistfight at the halfway well, which both sides agree afterwards was a misunderstanding, and at dawn their lanterns float out on the grey water together.",
         renown: 6,
@@ -45,13 +45,13 @@ export const PETITIONS_C: AudiencePetition[] = [
         pressure: -2,
       },
       {
-        label: "One night for each host, with Cloudpeak’s guard on the road between",
+        label: "One night for each host, under guard",
         outcome: "The War-Queen’s banners walk on the first night and the old legions on the second, with Cloudpeak grey posted at every crossroads. Nobody is hurt, and nobody is reconciled either.",
         order: 6,
         stones: -600,
       },
       {
-        label: "March them together behind Cloudpeak’s banner, and copy the gravediggers’ rolls",
+        label: "March them behind our banner; copy the rolls",
         path: "villain",
         outcome: "Cloudpeak’s banner leads the march, and both hosts follow it to the sea without a word out of place. By the next moon the gravediggers’ name rolls sit in the Shadow Hall, and every family of both legions is in your ledger.",
         influence: 6,
@@ -59,7 +59,7 @@ export const PETITIONS_C: AudiencePetition[] = [
         setFlag: "aud_c_banners_rolls",
       },
       {
-        label: "Forbid the feast, and seal the restless dead in their mounds",
+        label: "Forbid the feast; seal the dead in their mounds",
         path: "demon",
         outcome: "Seals go over every mound on the Wastes, and on the first night of the ninth moon nothing marches at all. The ghost-general’s army watches the sealed road in silence, and Old Shen goes back to sleeping badly.",
         dread: 6,
@@ -70,7 +70,7 @@ export const PETITIONS_C: AudiencePetition[] = [
     reactions: {
       marshal: ["“Two hosts, one peace, nobody stabbed. Well ruled.”", "“As you rule. I will put our steadiest people at the halfway well.”"],
       justice: ["“Order on a holy night, and the Wastes saw whose it was. Good.”", "“As you rule. I will write down who threw the first punch.”"],
-      works: ["“A road worth paving. I will start at the sea end.”", "“As you rule. The ditch will do, for now.”"],
+      works: ["“A road worth paving. I will start at the sea end.”", "“The ditch will do, for now.”"],
     },
   },
 
@@ -113,13 +113,13 @@ export const PETITIONS_C: AudiencePetition[] = [
         order: 6,
       },
       {
-        label: "Move the town up the ledge, and let the lake have the lower terraces",
+        label: "Move the town up the ledge",
         outcome: "Ember Town climbs the ledge with its anvils on its back and leaves forty forges behind. In spring the wall breaks and fills the old terraces with slow fire; nobody dies, and nobody forgives the quartermasters.",
         order: 3,
         influence: -3,
       },
       {
-        label: "Rebuild it hollow, run forges off the lake’s heat, and charge for it",
+        label: "Rebuild it hollow, and sell the heat",
         path: "villain",
         outcome: "The new wall is hollow, and fifty forges in its belly run on the lake’s heat at a price Cloudpeak sets. Ember Town is safe and in your debt, and the War-Queen’s quartermasters, to their great annoyance, pay too.",
         influence: 5,
@@ -128,7 +128,7 @@ export const PETITIONS_C: AudiencePetition[] = [
         setFlag: "aud_c_slagdam_heat",
       },
       {
-        label: "Break the wall downward, and pour the lake into the wyrm nests",
+        label: "Pour the lake into the wyrm nests",
         path: "demon",
         outcome: "The lake goes down into the Trench instead of onto the town, and cooks the lower nests to the last egg. You take wyrm hearts by the cartload; the thing at the bottom wakes for an hour and roars, and the monks of Furnace Ledge ring every bell they own.",
         dread: 6,
@@ -139,7 +139,7 @@ export const PETITIONS_C: AudiencePetition[] = [
     reactions: {
       works: ["“A good wall, rightly built. It will outlast all of us.”", "“As you rule. I will draw the plans anyway; someone will want them.”"],
       chancellor: ["“A danger turned into a ledger line. Elegant.”", "“As you rule. Safety given away is still a debt; only nobody writes it down.”"],
-      marshal: ["“The forges keep working. The host keeps its blades. Good.”", "“As you rule. I will count the blades we lose in the meantime.”"],
+      marshal: ["“The forges keep working. The host keeps its blades. Good.”", "“Then I will count the blades we lose in the meantime.”"],
     },
   },
 
@@ -150,7 +150,7 @@ export const PETITIONS_C: AudiencePetition[] = [
     region: 8,
     minChapter: 9,
     petitioner: { name: "Lieutenant Wu Ji of the Cardinal’s broken legions", figure: "soldier" },
-    text: "Cardinal Yin fled upward through the crack in the sky and left his legions behind in the dark. Three hundred of them have hidden in the silk galleries of the Underways ever since: foundlings, every one, raised in the Cardinal’s barracks as he raised Ye Xuan and taught that they were meant for something. Lieutenant Wu Ji, twenty and already grey at the temples, kneels in a coat with the Cardinal’s sigil cut off. “The Velvet court wants our heads for the coup. We were told what to be from the cradle, Sovereign. We would like someone to tell us we can stop.”",
+    text: "Cardinal Yin fled upward through the crack in the sky and left his legions behind in the dark. Three hundred of them have hidden in the silk galleries of the Underways ever since: foundlings, every one, raised in the Cardinal’s barracks as Ye Xuan was, and taught that they were meant for something. Lieutenant Wu Ji, twenty and already grey at the temples, kneels in a coat with the Cardinal’s sigil cut off. “The Velvet court wants our heads for the coup. We were told what to be from the cradle, Sovereign. We would like someone to tell us we can stop.”",
     offices: ["justice", "marshal", "spymaster"],
     voices: {
       justice: { line: "“They stormed a throne. Being raised to it explains the crime; it does not undo it. Give the officers to the Velvet court and pardon the rank and file.”", leans: 1 },
@@ -175,7 +175,7 @@ export const PETITIONS_C: AudiencePetition[] = [
     },
     rulings: [
       {
-        label: "Pardon all three hundred, and settle them as free men in the Underways",
+        label: "Pardon all three hundred as free men",
         path: "right",
         outcome: "The foundlings take the empty halls around the Cardinal’s broken altars and turn them, slowly and badly, into homes. The Velvet court sulks for a season; the Underways learn that Cloudpeak forgives even the Cardinal’s children.",
         renown: 5,
@@ -183,13 +183,13 @@ export const PETITIONS_C: AudiencePetition[] = [
         pressure: -2,
       },
       {
-        label: "Give the eleven who held knives to the Velvet court; pardon the rest",
+        label: "Give the Velvet court the eleven; pardon the rest",
         outcome: "Eleven officers go up to the Velvet court in chains, and two hundred and eighty-nine soldiers go free. The Abyss calls it fair, which in the Abyss is the highest praise there is.",
         order: 5,
         influence: 2,
       },
       {
-        label: "Swear them into Cloudpeak’s host, with the Cardinal’s ciphers as their dowry",
+        label: "Swear them into the host, ciphers and all",
         path: "villain",
         outcome: "Three hundred foundlings take a new oath under Cloudpeak’s banner and hand over every cipher the Cardinal taught them. They drill harder than anyone in the host, and when they are asked whom they serve, they answer before the question ends.",
         influence: 6,
@@ -199,7 +199,7 @@ export const PETITIONS_C: AudiencePetition[] = [
         setFlag: "aud_c_foundlings_host",
       },
       {
-        label: "Give the eleven to the headsmen, and put the rest on the rim, unpaid",
+        label: "Behead the eleven; the rest guard the rim unpaid",
         path: "demon",
         outcome: "Eleven officers go up the silk stair in chains, and the Velvet court makes a long afternoon of it. The other two hundred and eighty-nine are marched to the Abyss rim to stand the Echo watch, unpaid and unthanked, until each has earned a name. Nobody in the Underways speaks the Cardinal’s name again, or Cloudpeak’s above a whisper.",
         dread: 7,
@@ -209,7 +209,7 @@ export const PETITIONS_C: AudiencePetition[] = [
     ],
     reactions: {
       justice: ["“The guilty answered and the rest went free. That is the whole of the law.”", "“As you rule. I have written all three hundred names down regardless.”"],
-      marshal: ["“Three hundred more who know how to stand in a line. They will not regret it.”", "“As you rule. I would have liked to drill them.”"],
+      marshal: ["“Three hundred more who know how to stand in a line. They will not regret it.”", "“A pity. I would have liked to drill them.”"],
       spymaster: ["“Their ciphers, our hands. Lovely.”", "“As you rule. The Cardinal’s secrets go wherever they go now.”"],
     },
   },
@@ -255,13 +255,13 @@ export const PETITIONS_C: AudiencePetition[] = [
         influence: -2,
       },
       {
-        label: "Keep those who wish to stay, pay them as soldiers, and send the rest home",
+        label: "Keep the willing, as paid soldiers",
         outcome: "A hundred and forty stay, on a soldier’s pay sent home to the galleries every month. The rest go back to their wheels, and Mother Zhu’s elder girl stays, against her mother’s wishes and very much on purpose.",
         stones: -1500,
         order: 5,
       },
       {
-        label: "Let the levy stand, and keep the recruiter’s guilt for later",
+        label: "Let the levy stand; save the recruiter for later",
         path: "villain",
         outcome: "Six hundred spears climb the stair behind Cloudpeak’s banner, on a soldier’s pay, drilled and dosed for the lightning before they go. The recruiter keeps his post and his nerves, and the day the galleries begin to murmur, his name is ready to be hung on their wall.",
         influence: 6,
@@ -269,7 +269,7 @@ export const PETITIONS_C: AudiencePetition[] = [
         setFlag: "aud_c_levy_kept",
       },
       {
-        label: "Hang the recruiter for forging your will, and the hand that lent him your seal",
+        label: "Hang the recruiter, and whoever lent him your seal",
         path: "demon",
         outcome: "The recruiter and the quartermaster who lent him your seal hang at the gallery mouth with the forged scroll pinned between them, and the six hundred walk home past them. The Underways learn in one morning that no one speaks in your name, and that no one who tries lives to boast of it.",
         dread: 6,
@@ -277,7 +277,7 @@ export const PETITIONS_C: AudiencePetition[] = [
       },
     ],
     reactions: {
-      marshal: ["“Spears that chose to come. They will hold.”", "“As you rule. I will make soldiers of whoever I am given.”"],
+      marshal: ["“Spears that chose to come. They will hold.”", "“I will make soldiers of whoever I am given.”"],
       chancellor: ["“A blunder banked, and a culprit kept in reserve. Neatly done.”", "“As you rule. The seal will need a better keeper.”"],
       physician: ["“They will see their mother again. That is the treatment.”", "“As you rule. I will go up the stair with them, then, and carry the cough syrup.”"],
     },
@@ -315,21 +315,21 @@ export const PETITIONS_C: AudiencePetition[] = [
     },
     rulings: [
       {
-        label: "Pay the drake-masters, and break a hundred hatchlings for the climb",
+        label: "Pay the drake-masters for a hundred hatchlings",
         outcome: "A hundred young drakes learn the saddle on the upper ledges, biting everyone at least once. Twice that winter the bottom of the Trench glows brighter than it should, and the scale-cutters climb a little faster.",
         influence: 4,
         stones: -2500,
         order: -3,
       },
       {
-        label: "Leave the nests alone; Cloudpeak climbs on its own feet",
+        label: "Leave the nests; Cloudpeak climbs on foot",
         path: "right",
         outcome: "Lieutenant Gao goes home without his drakes and with a letter for Abbot Huo, who reads it aloud to the monks twice. The Trench sleeps; the Citadel will have to be climbed the slow way, as it always was.",
         renown: 4,
         order: 4,
       },
       {
-        label: "Take only the eggs, at the hour the stars name, and hatch them at Cloudpeak",
+        label: "Take only the eggs, at the stars’ hour",
         path: "villain",
         outcome: "A hundred eggs come up out of the nests on a moonless night, and the mother does not stir. They hatch in Cloudpeak’s forge-beds, and the first thing every drake sees is a Cloudpeak hammer.",
         influence: 6,
@@ -339,16 +339,16 @@ export const PETITIONS_C: AudiencePetition[] = [
         req: { office: "astrologer" },
       },
       {
-        label: "Take the hatchlings by force, and let the mother come and ask",
+        label: "Take the hatchlings by force",
         path: "demon",
-        outcome: "Your people go down with chains and come up with a hundred screaming drakes. The mother rises halfway up the Trench, meets your eyes across the dark, and goes back down; the whole Wastes felt the look, and every legion on the ledge has spoken softly since.",
+        outcome: "Your people go down with chains and come up with a hundred screaming drakes. The mother rises halfway up the Trench, meets your eyes across the dark, and goes back down; the whole Wastes feels that look, and every legion on the ledge has spoken softly since.",
         dread: 6,
         influence: 3,
         order: -5,
       },
     ],
     reactions: {
-      marshal: ["“Wings for the host. The sky above the Citadel will be ours.”", "“As you rule. We climb on foot, then. I will see to the boots.”"],
+      marshal: ["“Wings for the host. The sky above the Citadel will be ours.”", "“We climb on foot, then. I will see to the boots.”"],
       works: ["“Good. I would rather build a stair than a cage.”", "“As you rule. I will build the roosts, and a wall behind them.”"],
       astrologer: ["“The right night, well chosen. The stars approve, and so do I.”", "“As you rule. I will keep watching her stars, all the same.”"],
     },
@@ -385,7 +385,7 @@ export const PETITIONS_C: AudiencePetition[] = [
     },
     rulings: [
       {
-        label: "Shelter her at Cloudpeak, and let her read the sky aloud",
+        label: "Shelter her, and let her read aloud",
         path: "right",
         outcome: "Astrologer Xu takes the cushion on Cloudpeak’s star-platform and reads the sky aloud every clear night to anyone who climbs up. Heng sends a letter of protest written in such small characters that it takes the whole Scripture Tower a week to read.",
         renown: 5,
@@ -393,13 +393,13 @@ export const PETITIONS_C: AudiencePetition[] = [
         influence: -2,
       },
       {
-        label: "Send her home with Cloudpeak’s guarantee that she will not be unread",
+        label: "Send her home under Cloudpeak’s guarantee",
         outcome: "She goes home with the star-wardens and a letter under your seal, and Heng, to everyone’s surprise, honours it. Her next charts are very careful, and very accurate, and copied to Cloudpeak by a junior clerk who admires her.",
         influence: 3,
         order: 3,
       },
       {
-        label: "Give her an observatory on the ridge, and send Heng her charts a day late",
+        label: "Keep her; send Heng her charts a day late",
         path: "villain",
         outcome: "Astrologer Xu reads the sky for Cloudpeak, and every morning Heng receives a fair copy of what she saw the night before, a day after it would have been useful. The Grand Astrologer begins, slowly, to look over his shoulder.",
         influence: 6,
@@ -407,7 +407,7 @@ export const PETITIONS_C: AudiencePetition[] = [
         setFlag: "aud_c_heretic_xu",
       },
       {
-        label: "Send the four star-wardens home unread, and let Heng see what that looks like",
+        label: "Unread the four star-wardens, and send them home",
         path: "demon",
         outcome: "The four star-wardens walk back up the storm-road knowing their names and very little else. Heng studies them for a day, then declares Astrologer Xu’s heresy a clerical error.",
         dread: 6,
@@ -418,7 +418,7 @@ export const PETITIONS_C: AudiencePetition[] = [
     reactions: {
       astrologer: ["“The sky is read aloud again. Good.”", "“As you rule. I will keep her charts, in case anyone asks for them.”"],
       justice: ["“Trespass answered. The peaks are ours.”", "“As you rule. Next time the wardens will come with more of themselves.”"],
-      envoy: ["“A guarantee given and kept. Starfall will remember it.”", "“As you rule. I will explain it to Heng, gently.”"],
+      envoy: ["“A guarantee given and kept. Starfall will remember it.”", "“I will explain it to Heng. Gently.”"],
     },
   },
 
@@ -455,7 +455,7 @@ export const PETITIONS_C: AudiencePetition[] = [
     },
     rulings: [
       {
-        label: "Grant them safe conduct home, and open the passes to the pilgrims",
+        label: "Send them home; open the passes to pilgrims",
         path: "right",
         outcome: "The sky-riders fly home to their houses in the Citadel under Cloudpeak’s safe conduct, and the storm pilgrims climb the passes freely for the first time in three thousand years. Captain Ruo leaves last, and does not quite salute.",
         renown: 5,
@@ -463,14 +463,14 @@ export const PETITIONS_C: AudiencePetition[] = [
         pressure: -3,
       },
       {
-        label: "Pay their back wages, and take them into Cloudpeak’s service",
+        label: "Pay their back wages; take them into service",
         outcome: "Cloudpeak pays a year of wages in one afternoon, and four hundred riders and their rocs change the colour of their sashes. The two robber wings return what they took, mostly, and patrol the pilgrim road with the zeal of the recently forgiven.",
         stones: -2500,
         order: 6,
         trust: { marshal: 2 },
       },
       {
-        label: "Let them keep the ascent, and collect the pilgrims’ toll in your name",
+        label: "Let them toll the pilgrims in your name",
         path: "villain",
         outcome: "The sky-riders keep their perches, their Tribunal colours and a new seal on their toll-books. Every pilgrim who climbs the last ascent now pays Cloudpeak for the privilege, and the riders have never been so well fed.",
         influence: 6,
@@ -479,7 +479,7 @@ export const PETITIONS_C: AudiencePetition[] = [
         setFlag: "aud_c_skyriders_toll",
       },
       {
-        label: "Hang the two robber wings from the roc perches, and pay the rest",
+        label: "Hang the two robber wings; pay the rest",
         path: "demon",
         outcome: "The robber wings hang from their own perches for a week, in their Tribunal colours. The rest take Cloudpeak’s pay without a word, and no pilgrim on the Roc Peaks has been robbed since.",
         dread: 6,
@@ -489,7 +489,7 @@ export const PETITIONS_C: AudiencePetition[] = [
       },
     ],
     reactions: {
-      marshal: ["“A wing for the host, and the best of the Citadel’s. Well ruled.”", "“As you rule. Somebody else will hire them, then.”"],
+      marshal: ["“A wing for the host, and the best of the Citadel’s. Well ruled.”", "“Then somebody else will hire them.”"],
       envoy: ["“They go home with honour. The Citadel will hear of it.”", "“As you rule. I will write to their families, at least.”"],
       chancellor: ["“A toll-road with riders already on it. Very tidy.”", "“As you rule. Generosity is a fine thing to put in a ledger, once.”"],
     },
@@ -525,7 +525,7 @@ export const PETITIONS_C: AudiencePetition[] = [
     },
     rulings: [
       {
-        label: "Void the edict, and return the sounding grounds to the islands",
+        label: "Void the edict; give the islands their grounds",
         path: "right",
         outcome: "House Shangguan’s piers come down, plank by plank, under the eyes of every fisherman on the islands. The cloud whales sound over their old grounds that night, and Elder Yun swears they sang the edict’s voiding in four parts.",
         renown: 5,
@@ -533,7 +533,7 @@ export const PETITIONS_C: AudiencePetition[] = [
         influence: -2,
       },
       {
-        label: "Let the edict stand, and charge House Shangguan for Cloudpeak’s confirmation",
+        label: "Confirm the edict, for House Shangguan’s silver",
         path: "villain",
         outcome: "House Shangguan pays handsomely for a second seal beside the Patriarch’s, yours, and keeps its piers. The fisherfolk move to the far islands and fish the thinner grounds, and they do not wave at Cloudpeak’s ships any more.",
         influence: 5,
@@ -542,7 +542,7 @@ export const PETITIONS_C: AudiencePetition[] = [
         setFlag: "aud_c_edict_confirmed",
       },
       {
-        label: "Have the ink read, and name the forger before the whole Citadel",
+        label: "Read the ink; name the forger publicly",
         outcome: "The ink names a clerk of the Annals and the third assistant seal-keeper of the Jade Hall, and both are judged in public on the Verdict Stair. Every great house in the Citadel quietly burns a drawer of edicts that night, and the cloud whales keep their grounds.",
         influence: 4,
         order: 6,
@@ -550,7 +550,7 @@ export const PETITIONS_C: AudiencePetition[] = [
         req: { office: "astrologer" },
       },
       {
-        label: "Throw House Shangguan’s piers, and its head, into the cloud sea",
+        label: "Throw the piers, and their master, into the sea",
         path: "demon",
         outcome: "The piers go over the edge of the island, and the head of House Shangguan, who came to watch, goes with them; the cloud sea does not give either back. The builders are paid off and sent home. No great house of the Citadel has produced an old edict since, and the fisherfolk bow very low when Cloudpeak’s ships pass.",
         dread: 6,
@@ -559,7 +559,7 @@ export const PETITIONS_C: AudiencePetition[] = [
       },
     ],
     reactions: {
-      justice: ["“False paper, voided. The law of the clouds holds.”", "“As you rule. I will keep the edict, as evidence of something.”"],
+      justice: ["“False paper, voided. The law of the clouds holds.”", "“I will keep the edict, as evidence of something.”"],
       astrologer: ["“The ink has spoken, and it spoke true. Satisfying.”", "“As you rule. The ink still knows the hand, should you ever ask.”"],
       spymaster: ["“The seller named, the buyer shamed. Lovely.”", "“As you rule. The seal-keeper will go on selling, then. I will go on counting.”"],
     },
@@ -608,7 +608,7 @@ export const PETITIONS_C: AudiencePetition[] = [
         setFlag: "aud_c_citadel_banner",
       },
       {
-        label: "Defend the city at Cloudpeak’s cost, and give back the keys",
+        label: "Defend the city, and give back the keys",
         path: "right",
         outcome: "Cloudpeak’s people hold Starfall Citadel’s walls through the Echo war, and Magistrate Lou takes the keys home on the same cushion. The city keeps its name and its magistrates, and renames one small street after you, without asking.",
         renown: 7,
@@ -618,7 +618,7 @@ export const PETITIONS_C: AudiencePetition[] = [
         setFlag: "aud_c_citadel_ward",
       },
       {
-        label: "Take the keys, and empty the observatories into Cloudpeak’s vaults",
+        label: "Take the keys; empty the observatories",
         path: "demon",
         outcome: "The Citadel’s observatories are stripped to their foundations, and every lens, chart and star-compass in the city goes down to Cloudpeak in sealed carts. The city survives the war under your banner, staring up at an empty sky through empty frames.",
         dread: 7,
@@ -627,7 +627,7 @@ export const PETITIONS_C: AudiencePetition[] = [
         pressure: 6,
       },
       {
-        label: "Garrison the walls for the war, and settle the banner afterwards",
+        label: "Garrison now; settle the banner after the war",
         outcome: "Cloudpeak’s soldiers man the Citadel’s walls under no banner at all, and the magistrates keep the keys and the question. When the war is over the city will have to decide what it owes, and both sides already know it.",
         influence: 3,
         stones: -1500,
@@ -637,7 +637,7 @@ export const PETITIONS_C: AudiencePetition[] = [
     reactions: {
       chancellor: ["“A city in the ledger, and a willing one. Well ruled.”", "“As you rule. Keys handed back are rarely offered twice.”"],
       envoy: ["“The city keeps its name. That will be remembered in every hall of the heavens.”", "“As you rule. I will explain it to the magistrates as gently as I can.”"],
-      marshal: ["“Walls manned before the new moon. Good.”", "“As you rule. I will put soldiers on the walls whatever flag flies over them.”"],
+      marshal: ["“Walls manned before the new moon. Good.”", "“I will put soldiers on those walls whatever flag flies over them.”"],
     },
   },
 
@@ -676,7 +676,7 @@ export const PETITIONS_C: AudiencePetition[] = [
     },
     rulings: [
       {
-        label: "Open the gate: shelter them at Cloudpeak, and help them finish",
+        label: "Open the gate, and help them finish",
         path: "right",
         outcome: "Two hundred drafts come in out of the rain and are given beds, peach pills and paper. Some fade anyway; most do not. By spring they have written themselves small, odd, finished lives as gardeners and clerks and very bad poets, and none of them has betrayed anyone.",
         renown: 7,
@@ -685,14 +685,14 @@ export const PETITIONS_C: AudiencePetition[] = [
         setFlag: "aud_c_drafts_sheltered",
       },
       {
-        label: "Shelter them outside the wall, under the Justice’s lanterns, until the war ends",
+        label: "Shelter them outside the wall, under watch",
         outcome: "A camp of tents goes up below the Mountain Gate, a lantern burning at every flap. Two drafts fade in the cold; one turns out to be carrying a line of the Script meant to open the gate, and is stopped at the wall by the light.",
         influence: 2,
         stones: -600,
         order: 4,
       },
       {
-        label: "Give them new names and stars, and send them back among the Echo hosts as yours",
+        label: "Give them new stars; send them back as yours",
         path: "villain",
         outcome: "Each draft is given a star of its own and a name that Heaven never wrote, and two hundred unseen Sons of Destiny walk back into the Echo hosts. From then on, every Echo camp has someone in it who answers to Cloudpeak.",
         influence: 7,
@@ -701,7 +701,7 @@ export const PETITIONS_C: AudiencePetition[] = [
         req: { office: "astrologer" },
       },
       {
-        label: "Finish them as they ask: take what destiny is left before the Echoes burn it",
+        label: "Finish them as they ask, before the Echoes do",
         path: "demon",
         outcome: "You walk the line of drafts at the gate and ask each one; most nod. You take what gold is left in them, gently, the way one closes a book, and they fade into the rain finished, not burned; the few who shook their heads are sent on to the far ruins. Your fortune is a little heavier for every story Heaven never bothered to finish.",
         dread: 7,
@@ -710,7 +710,7 @@ export const PETITIONS_C: AudiencePetition[] = [
     ],
     reactions: {
       justice: ["“Sheltered and watched. The gate stays ours.”", "“As you rule. I will light a lantern for each of them anyway.”"],
-      physician: ["“Warm beds, and medicine that works on rumours. I will write it up.”", "“As you rule. Then I am done here.”"],
+      physician: ["“Warm beds, and medicine that works on rumours. I will write it up.”", "“Then I am done here.”"],
       astrologer: ["“Two hundred new stars, and Heaven blind to every one. Beautiful.”", "“As you rule. They were never going to have stars of their own, I suppose.”"],
     },
   },
@@ -746,7 +746,7 @@ export const PETITIONS_C: AudiencePetition[] = [
     },
     rulings: [
       {
-        label: "Return each book to the person whose life it is",
+        label: "Return each book to its owner",
         path: "right",
         outcome: "Cloudpeak’s couriers walk the Nine Provinces for a year, handing farmers and empresses their own lives, still warm from the writing. Most never open them. The few who do read their last page, and then, quietly, change it.",
         renown: 6,
@@ -755,14 +755,14 @@ export const PETITIONS_C: AudiencePetition[] = [
         setFlag: "aud_c_keepers_returned",
       },
       {
-        label: "Build a sealed library under the Scripture Tower, and let no one read them",
+        label: "Seal them in a library no one may open",
         outcome: "The books go down beneath the Scripture Tower behind seals that open for no hand at all, and the grey keepers go down with them, relieved to have shelves again. Nobody reads a page; everybody in the court knows exactly where the door is.",
         stones: -2000,
         order: 5,
         influence: 2,
       },
       {
-        label: "Shelve them at Cloudpeak, and read the ones that matter",
+        label: "Shelve them here; read the ones that matter",
         path: "villain",
         outcome: "The books are catalogued by the Shadow Hall, and a small number are read very carefully indeed. That winter several great houses find that Cloudpeak already knows how their stories end, and become remarkably agreeable.",
         influence: 8,
@@ -770,7 +770,7 @@ export const PETITIONS_C: AudiencePetition[] = [
         setFlag: "aud_c_keepers_read",
       },
       {
-        label: "Burn them on the pagoda stair, and see what their owners do with blank pages",
+        label: "Burn them on the pagoda stair",
         path: "demon",
         outcome: "The books burn on the broken stair of the Nine-Heavens Pagoda, and Brother Ming rings a bell for every one. Across the Provinces, thousands of people wake one morning with no idea what happens next, and many of them panic.",
         dread: 6,
@@ -779,7 +779,7 @@ export const PETITIONS_C: AudiencePetition[] = [
     ],
     reactions: {
       astrologer: ["“Every life back in its owner’s hands. The sky feels lighter.”", "“As you rule. I will not read them. I want that written down.”"],
-      spymaster: ["“A catalogue of the world. I will start with the interesting ones.”", "“As you rule. Such a waste of good secrets.”"],
+      spymaster: ["“A catalogue of the world. I will start with the interesting ones.”", "“Such a waste of good secrets.”"],
       works: ["“A library worth building. I will start on the vault tomorrow.”", "“As you rule. The plans will keep, if anyone wants them.”"],
     },
   },
@@ -817,7 +817,7 @@ export const PETITIONS_C: AudiencePetition[] = [
     },
     rulings: [
       {
-        label: "Strike their names from the warden rolls, and let them become whoever they choose",
+        label: "Strike their names; let them choose new ones",
         path: "right",
         outcome: "Forty names vanish from the warden rolls, and forty strangers walk out of the last inn into the ash with nothing on their backs. One becomes a cook, two become wanderers, and one, after long thought, becomes a gardener of unwritten blossoms.",
         renown: 6,
@@ -825,14 +825,14 @@ export const PETITIONS_C: AudiencePetition[] = [
         pressure: -3,
       },
       {
-        label: "Read the warden rolls, and judge each by what they erased",
+        label: "Judge each by what they erased",
         outcome: "The rolls are read aloud in the inn’s common room for nine days, every erased name in turn. Thirty-one wardens are pardoned, nine are set to restoring what they took, and the innkeeper charges everyone for the soup.",
         order: 6,
         influence: 2,
         renown: 2,
       },
       {
-        label: "Put them to finishing the unwritten mountains, in Cloudpeak’s colours instead of Heaven’s red",
+        label: "Set them to finish the mountains, in our colours",
         path: "villain",
         outcome: "Forty former wardens finish the half-written mountains of the Edge, ridge by ridge, in Cloudpeak grey. The mountains come out very orderly, with excellent margins, and every pass bears your seal.",
         influence: 6,
@@ -842,7 +842,7 @@ export const PETITIONS_C: AudiencePetition[] = [
         setFlag: "aud_c_wardens_works",
       },
       {
-        label: "Give them back their lacquer, and send them into the margins to erase for you",
+        label: "Give back their lacquer; let them erase for you",
         path: "demon",
         outcome: "The wardens put their red lacquer back on and walk out into the margins with new orders under your seal. The Edge grows very quiet, and the things that used to be written there stop being written at all.",
         dread: 7,
@@ -853,7 +853,7 @@ export const PETITIONS_C: AudiencePetition[] = [
     ],
     reactions: {
       justice: ["“Each answered for their own page. That is justice, even here.”", "“As you rule. I will keep the rolls, in case anyone ever asks.”"],
-      works: ["“Forty pairs of hands and a range of mountains to finish. Good.”", "“As you rule. The mountains will stay half done, then.”"],
+      works: ["“Forty pairs of hands and a range of mountains to finish. Good.”", "“The mountains will stay half done, then.”"],
       envoy: ["“Every hall below the sky will hear what Cloudpeak did with Heaven’s erasers.”", "“As you rule. I will find a way to tell it kindly.”"],
     },
   },

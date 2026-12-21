@@ -77,6 +77,8 @@ export function setHuntCompanion(state: GameState, companionId: string | null): 
 }
 
 const logLine = (state: GameState, msg: string) => [`Day ${state.day}: ${msg}`, ...state.log].slice(0, 30);
+/** A name inside a sentence: its leading “The” lowered (“in the Bamboo Hollows”). */
+const mid = (name: string) => name.replace(/^The /, "the ");
 
 // ----------------------------------------------------------------------------- creatures
 
@@ -297,7 +299,7 @@ export function buyGroundWrit(state: GameState, zi: number): GameState | null {
     ...state,
     stones: state.stones - cost,
     martial: { ...m, groundWrits: [...(m.groundWrits ?? []), zone.id] },
-    log: logLine(state, `Bought a hunting writ for ${zone.name}.`),
+    log: logLine(state, `Bought a hunting writ for ${mid(zone.name)}.`),
   };
 }
 
@@ -322,7 +324,7 @@ export function zoneLockReason(state: GameState, zi: number): string | null {
   const zone = ZONES[zi];
   if (!zone) return "Unknown";
   if (zi > 0 && !getMartial(state).bossesDefeated.includes(ZONES[zi - 1].id))
-    return `Defeat the guardian of ${ZONES[zi - 1].name}`;
+    return `Defeat the guardian of ${mid(ZONES[zi - 1].name)}`;
   if (state.realmIndex < zone.realmIndex) return `Reach ${REALMS[zone.realmIndex]?.name ?? "the realm needed here"}`;
   return null;
 }
@@ -770,7 +772,7 @@ export function startHunt(state: GameState, zoneId: string, monsterId: string, n
     ...state,
     activeTask: { kind: "hunt", zoneId, monsterId, progressMs: 0 },
     martial: { ...m, hp: fresh ? restedHp(m, prof.maxHp, now) : m.hp <= 0 ? prof.maxHp : Math.min(m.hp, prof.maxHp), hpAt: now },
-    log: logLine(state, `Began hunting ${found.monster.name} in ${zone.name}.`),
+    log: logLine(state, `Began hunting ${mid(found.monster.name)} in ${mid(zone.name)}.`),
   };
 }
 
@@ -807,7 +809,7 @@ export function climbAfterMastery(state: GameState, now = Date.now()): GameState
       return {
         ...next,
         martial: { ...nm, recent: [{ at: now, monsterId: mon.id, text: line }, ...nm.recent].slice(0, T.recentKept) },
-        log: logLine(state, `${found.monster.name} mastered: the hunt moved on to ${mon.name} in ${zone.name}.`),
+        log: logLine(state, `${found.monster.name} mastered: the hunt moved on to ${mid(mon.name)} in ${mid(zone.name)}.`),
       };
     }
   }
@@ -832,7 +834,7 @@ export function startGroveHunt(state: GameState, groveId: string, now = Date.now
     ...state,
     activeTask: { kind: "hunt", zoneId: found.zone.id, monsterId: groveId, progressMs: 0 },
     martial: { ...m, hp: fresh ? restedHp(m, prof.maxHp, now) : m.hp <= 0 ? prof.maxHp : Math.min(m.hp, prof.maxHp), hpAt: now },
-    log: logLine(state, `Began hunting ${found.monster.name} in ${found.grove.name}.`),
+    log: logLine(state, `Began hunting ${mid(found.monster.name)} in ${mid(found.grove.name)}.`),
   };
 }
 
@@ -1082,7 +1084,7 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
     },
   };
   if (retreated)
-    state = { ...state, log: logLine(state, `Fell back from ${monster.name} in ${grove ? grove.name : zone.name}: out of food. Cook more, or hunt something easier.`) };
+    state = { ...state, log: logLine(state, `Fell back from ${mid(monster.name)} in ${mid(grove ? grove.name : zone.name)}: out of food. Cook more, or hunt something easier.`) };
   if (newGear.length > 0) state = { ...state, log: logLine(state, `Hunting spoils: ${report.gear.join(", ")}.`) };
   if (trophies > 0) {
     const name = TROPHIES[monster.id]?.name ?? `${monster.name}’s keepsake`;
@@ -1202,7 +1204,7 @@ export function recordBossVictory(state: GameState, duelId: string): GameState {
       totals: { ...m.totals, kills: m.totals.kills + 1 },
     },
     log: first
-      ? logLine(state, zoneIndexOf(zoneId) >= ZONES.length - 1 ? `${zone.boss.name} has fallen. There is no land beyond ${zone.name}: only what you write next.` : `${zone.boss.name} has fallen. The way beyond ${zone.name} lies open.`)
+      ? logLine(state, zoneIndexOf(zoneId) >= ZONES.length - 1 ? `${zone.boss.name} has fallen. There is no land beyond ${mid(zone.name)}: only what you write next.` : `${zone.boss.name} has fallen. The way beyond ${mid(zone.name)} lies open.`)
       : state.log,
   };
 }
@@ -1219,7 +1221,7 @@ function guardianFalls(state: GameState, zi: number, before: number, kills: numb
     next = {
       ...next,
       martial: { ...m, bossesDefeated: [...m.bossesDefeated, zone.id] },
-      log: logLine(next, zi >= ZONES.length - 1 ? `${zone.boss.name} has fallen. There is no land beyond ${zone.name}: only what you write next.` : `${zone.boss.name} has fallen. The way beyond ${zone.name} lies open.`),
+      log: logLine(next, zi >= ZONES.length - 1 ? `${zone.boss.name} has fallen. There is no land beyond ${mid(zone.name)}: only what you write next.` : `${zone.boss.name} has fallen. The way beyond ${mid(zone.name)} lies open.`),
     };
   }
   // Each mark crossed in this stretch of the hunt (the count already includes these kills).
@@ -1230,7 +1232,7 @@ function guardianFalls(state: GameState, zi: number, before: number, kills: numb
     next = {
       ...next,
       companions: companionId ? next.companions.map((c) => (c.id === companionId ? { ...c, affection: Math.min(100, c.affection + mark.bond) } : c)) : next.companions,
-      log: logLine(next, `${zone.boss.name} has fallen ${mark.at} times: Guardian’s Mark ${mark.roman} on ${zone.name}.${raw ? ` “${placeName(placeName(raw, "guardian", zone.boss.name), "region", zone.name)}”` : ""}`),
+      log: logLine(next, `${zone.boss.name} has fallen ${mark.at} times: Guardian’s Mark ${mark.roman} on ${mid(zone.name)}.${raw ? ` “${placeName(placeName(raw, "guardian", zone.boss.name), "region", zone.name)}”` : ""}`),
     };
   });
   if (cubs > 0) {

@@ -62,7 +62,7 @@ export const TOGETHER: Record<string, RoadMilestone[]> = {
     {
       li: 1000,
       title: "A Thousand Bars",
-      text: "The walking song has a thousand bars now, and Ming Yue says it is finished. Not because the road is, darling, but because a song should end while you still want more of it. She plays it to the last bar at the head of the ridge, the wind carrying it down both slopes, and then she does something you have never seen her do. She unscrews a worn rosewood tuning peg from her pipa and fits a new one in its place. “It's held my lowest string since the boat. That string has been tuned to you since our first week.” She presses the peg into your hand, warm from hers. “Every other peg on this pipa was paid for, darling. This one never was. Keep it, and whenever you want the song, come and find me.”",
+      text: "The walking song has a thousand bars now, and Ming Yue says it is finished. Not because the road is, she says, but because a song should end while you still want more of it. She plays it to the last bar at the head of the ridge, the wind carrying it down both slopes, and then she does something you have never seen her do. She unscrews a worn rosewood tuning peg from her pipa and fits a new one in its place. “It's held my lowest string since the boat. That string has been tuned to you since our first week.” She presses the peg into your hand, warm from hers. “Every other peg on this pipa was paid for, darling. This one never was. Keep it, and whenever you want the song, come and find me.”",
       keepsake: {
         name: "The Low String's Peg",
         desc: "A worn rosewood tuning peg that held her pipa's lowest string from her days on the pleasure boat. She tuned that string to the note she hears in you, and gave you the peg so the song has a home.",
@@ -105,7 +105,7 @@ export const TOGETHER: Record<string, RoadMilestone[]> = {
         desc: "The throat-petal blade you caught between two fingers on the night she came for you. She never used it again or sold it, and carried it a thousand li in blade-cloth to give back, hilt first.",
       },
       choices: [
-        { label: "Take it hilt first, and bow to her as to a friend", tone: "right", r: 3, qi: 44, affection: 4, trust: 7, msg: "She returned the bow, stiff and exact, and her eyes creased above the mask in an unmistakable smile." },
+        { label: "Take it hilt first, and bow as to a friend", tone: "right", r: 3, qi: 44, affection: 4, trust: 7, msg: "She returned the bow, stiff and exact, and her eyes creased above the mask in an unmistakable smile." },
         { label: "Tell her the next attempt is welcome any night", tone: "demon", d: 3, qi: 42, affection: 8, msg: "“Counting on it,” she said, very dry, and her hip brushed yours as she passed, which you suspected was an attempt." },
         { label: "Oil the blade and wrap it as she would", tone: "neutral", qi: 50, trust: 6, skillXp: { skill: "forging", amount: 45 }, msg: "She watched you oil it, corrected your grip on the cloth once, and nodded as if you had passed a guild test." },
       ],
@@ -126,7 +126,7 @@ export const TOGETHER: Record<string, RoadMilestone[]> = {
     {
       li: 300,
       title: "The Lesser Spring",
-      text: "High on the ridge lay a frozen tarn the size of a banquet table. On some walk long ago Chi Lian sat on its rim out of boredom and rested one bare foot on the ice, and it has never quite frozen since. Now it steams faintly all winter; she has named it the Lesser Spring and claims it as a province of the Gorge. Today she sits on the rim, foot in the warm water, and does not look at you when she speaks. “Every woman in my line leaves, boy. My grandmother. My mother. I swore at fifteen I'd chase nothing.” She stirs the water with her toe. “And then I chased this road. Up here, and back, and up again.” A long pause. “I'll always come back to this pool. Remember I said so.”",
+      text: "High on the ridge there used to be a frozen tarn the size of a banquet table. On some walk long ago Chi Lian sat on its rim out of boredom and rested one bare foot on the ice, and it has never quite frozen since. Now it steams faintly all winter; she has named it the Lesser Spring and claims it as a province of the Gorge. Today she sits on the rim, foot in the warm water, and does not look at you when she speaks. “Every woman in my line leaves, boy. My grandmother. My mother. I swore at fifteen I'd chase nothing.” She stirs the water with her toe. “And then I chased this road. Up here, and back, and up again.” A long pause. “I'll always come back to this pool. Remember I said so.”",
       choices: [
         { label: "Promise the pool will be here when she comes back", tone: "right", r: 2, qi: 34, trust: 6, msg: "She snorted at the promise, then flicked warm water at you, which in the Gorge counts as gratitude." },
         { label: "Tell her she'll come back because you'll be waiting", tone: "demon", d: 2, qi: 36, affection: 7, msg: "She finally looked at you, slow and appraising, and said that was the first leash she might enjoy." },
@@ -190,7 +190,7 @@ export const TOGETHER: Record<string, RoadMilestone[]> = {
     {
       li: 100,
       title: "Nothing Charged at the Cairn",
-      text: "Halfway up the ridge stands a shepherd's cairn, and halfway up the ridge you and Liu Qing stop and trade. It began as a game she proposed with a hum, patron, a secret for a secret, and turned, somewhere along the road, into something she had not priced: one true thing each, told sober, given away. Nothing charged. Nothing sold on. Today she sets a pebble on the cairn for the hundredth li and studies it. “Do you know what this is, my dear? A ledger I can't sell from. A habit I can't profit by. A place I tell the truth for nothing.” She hums. “Shall we say I've grown fond of being robbed?” Then she waits, chin on her hand, for your turn.",
+      text: "Halfway up the ridge stands a shepherd's cairn, and halfway up the ridge you and Liu Qing stop and trade. It began as a game she proposed with a hum (“A secret for a secret, patron?”) and turned, somewhere along the road, into something she had not priced: one true thing each, told sober, given away. Nothing charged. Nothing sold on. Today she sets a pebble on the cairn for the hundredth li and studies it. “Do you know what this is, my dear? A ledger I can't sell from. A habit I can't profit by. A place I tell the truth for nothing.” She hums. “Shall we say I've grown fond of being robbed?” Then she waits, chin on her hand, for your turn.",
       choices: [
         { label: "Tell her a true thing you have told no one", tone: "right", r: 2, qi: 30, trust: 6, msg: "She heard it in silence, said nothing clever at all, and set a pebble on the cairn for it." },
         { label: "Tell her the truth is you like robbing her", tone: "demon", d: 2, qi: 32, affection: 6, msg: "“Thief,” she murmured, delighted, and paid you a truth of her own that made your ears burn." },
@@ -202,7 +202,7 @@ export const TOGETHER: Record<string, RoadMilestone[]> = {
       title: "The Hour After",
       text: "An empty herdsman's hut stands near the top of the ridge, its door off and its roof half sky. Your walks end there at dusk more often than not, and Liu Qing has named it the Hour After, for her favourite hour of the night, the one after the last guest leaves. Today she sits on its sill and tells you a thing she would never sell. Since the day she bought her freedom she has kept a purse packed: a change of clothes, a forged pass and ten silver taels, sewn into the lining of a cloak, in case she had to run. “Every house I've lived in, patron.” She hums, very softly. “I unpicked the lining last month. It's all in a drawer now, like a sensible woman's.” She looks at you. “Ask me why.”",
       choices: [
-        { label: "Don't ask; tell her a drawer is a fine place for it", tone: "right", r: 2, qi: 34, trust: 6, msg: "She smiled as if you had answered the question better than she could, and let the dusk come in." },
+        { label: "Don't ask; say a drawer suits it", tone: "right", r: 2, qi: 34, trust: 6, msg: "She smiled as if you had answered the question better than she could, and let the dusk come in." },
         { label: "Ask why, and make her say it", tone: "demon", d: 2, qi: 36, affection: 7, msg: "She made you wait, hummed, and finally said it against your shoulder, so quietly that only you could hear." },
         { label: "Help her set the hut's door back on its hinges", tone: "neutral", qi: 40, affection: 3, trust: 3, skillXp: { skill: "logging", amount: 45 }, msg: "The door hung crooked, but it hung, and she declared the Hour After open for business, admission free." },
       ],

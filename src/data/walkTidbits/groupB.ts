@@ -32,7 +32,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       title: "Fast Hands at Willow Ford",
       text: "Rain drives you both under the eaves of a ruined roadside shrine, where someone has left two dry buns on the offering stone. Lu Chen looks at them a long moment. “I've never told the juniors this. I was a pickpocket at Willow Ford market, Big Brother. Seven years old. I stole Master's purse the day we met.” He rubs his neck. “He caught my wrist, bought me a bun with his own money, and said fast hands should hold something worth keeping. Then he gave me a stick and called it a sword.”",
       choices: [
-        { label: "Leave an offering of your own for the next traveller", tone: "right", r: 3, qi: 20, trust: 5, msg: "Lu Chen set his last copper beside yours, and saluted the shrine on the way out." },
+        { label: "Leave a copper for the next traveller", tone: "right", r: 3, qi: 20, trust: 5, msg: "Lu Chen set his last copper beside yours, and saluted the shrine on the way out." },
         { label: "Bet him he can't lift your purse now", tone: "demon", d: 2, qi: 24, affection: 5, msg: "He failed three times and managed it on the fourth, then returned it with a bow so formal it was an apology." },
         { label: "Tell him the juniors would like him more for it", tone: "neutral", qi: 18, affection: 3, trust: 3, msg: "He chewed on that all the way down the ridge, and seemed lighter for it by the bottom." },
       ],
@@ -44,7 +44,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       text: "On a ledge above the sunset clouds, Lu Chen sits with his master's sword across his knees and, for once, no exclamation marks. “The morning of the duel, I was fourteen. I told Master I wanted a real sect, a real teacher. I said he was only an old man who fed dogs.” His thumb moves along the scabbard. “He laughed and sent me to buy rice. When I came back, the square was full of people cheering.” He looks at you. “I never took it back, Big Brother.”",
       choices: [
         { label: "Tell him a master hears what his disciple became", tone: "right", r: 3, qi: 24, affection: 6, msg: "He cried a little, then laughed, then said Master would have called that a very good speech." },
-        { label: "Promise him the man who cheered will remember it", tone: "demon", d: 2, qi: 26, trust: 5, msg: "Lu Chen did not argue, which surprised him far more than it surprised you." },
+        { label: "Promise the man they cheered will answer for it", tone: "demon", d: 2, qi: 26, trust: 5, msg: "Lu Chen did not argue, which surprised him far more than it surprised you." },
         { label: "Sit with him until the light goes", tone: "neutral", qi: 30, affection: 4, trust: 2, msg: "The sun went down without a word between you, and he stood up straighter than he sat." },
       ],
     },
@@ -80,7 +80,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       title: "The Grain Cart",
       text: "At a rope bridge over a roaring gorge, Han Feng waits for you to cross first, then follows slowly. On the far side he taps his gourd twice. “Don't tell the pups. First fight I ever saw, I was sixteen, and I hid in a grain cart till it was over.” He snorts. “Old Ma found me. Didn't say a word, just handed me his canteen and stood in front of the cart till my legs worked. That's why I never shout at a scared boy, kid. Somebody stood in front of me once.”",
       choices: [
-        { label: "Tell him the pups have someone in front of them now", tone: "right", r: 3, qi: 22, affection: 5, msg: "He looked away at the gorge for a long while, then said thank you, roughly, as if it cost him." },
+        { label: "Say the pups have someone in front of them", tone: "right", r: 3, qi: 22, affection: 5, msg: "He looked away at the gorge for a long while, then said thank you, roughly, as if it cost him." },
         { label: "Tell him fear is only strength without a target", tone: "demon", d: 2, qi: 26, trust: 4, msg: "He grunted that it sounded like a fan man's line, then repeated it to the pups the next morning." },
         { label: "Ask what was in Old Ma's canteen", tone: "neutral", qi: 20, affection: 3, trust: 3, msg: "Vinegar, he said, laughing; Old Ma swore it cured cowardice, and for one boy it had." },
       ],
@@ -91,8 +91,8 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       title: "Letters to Red Millet",
       text: "Lanterns come on in a village far below as you sit on a ledge with the gourd between you. Han Feng taps it twice and doesn't drink. “Never told my mother I was exiled, Commander. Paid a scribe every New Year to write that Captain Han was well and busy at court.” His big hands turn the gourd slowly. “She died nine years in, still boasting to the neighbours. Couldn't go home a disgrace, so I didn't go home at all.” He drinks at last. “Coward's choice. Kindest lie I ever told.”",
       choices: [
-        { label: "Offer to ride to Red Millet with him to visit her grave", tone: "right", r: 3, qi: 24, affection: 6, msg: "He said nothing for a long while, then said he would need a clean coat for it." },
-        { label: "Say the court owes her for that lie, and you'll collect", tone: "demon", d: 2, qi: 26, trust: 5, msg: "He laughed once, hard, and poured a cup on the ground for her and another for the debt." },
+        { label: "Offer to ride with him to her grave", tone: "right", r: 3, qi: 24, affection: 6, msg: "He said nothing for a long while, then said he would need a clean coat for it." },
+        { label: "Say the court owes her, and you'll collect", tone: "demon", d: 2, qi: 26, trust: 5, msg: "He laughed once, hard, and poured a cup on the ground for her and another for the debt." },
         { label: "Drink with him and let the lanterns burn", tone: "neutral", qi: 32, affection: 3, trust: 3, msg: "The village lights went out one by one, and the gourd went round until it was empty." },
       ],
     },
@@ -106,7 +106,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       text: "By a summer stream Xie Wuyou finds a flat stone, scratches a grid on it with his fan and lays out pebbles against pine cones. “My first teacher was a blind monk at the Jinshui ferry, my lord. He played for noodles and never once paid.” He places a cone. “I was eight. I lost forty bowls before I learned he was listening for where my hand hesitated.” The fan opens. “The Annals of Ash say: the board is quiet, the player is loud. I have hesitated nowhere since.”",
       choices: [
         { label: "Play him fairly, and owe him noodles if you lose", tone: "right", r: 2, qi: 20, trust: 4, msg: "You won by two stones and bought him noodles in the village anyway, which he called a cruel kindness." },
-        { label: "Close your eyes and play him blind, as the monk did", tone: "demon", d: 2, qi: 24, affection: 5, msg: "He lost by a single pine cone and spent the rest of the walk quietly, luminously delighted." },
+        { label: "Play him blind, as the monk did", tone: "demon", d: 2, qi: 24, affection: 5, msg: "He lost by a single pine cone and spent the rest of the walk quietly, luminously delighted." },
         { label: "Ask where his hand hesitates now", tone: "neutral", qi: 18, affection: 3, trust: 2, skillXp: { skill: "meditation", amount: 30 }, msg: "He smiled and said “Only over you, my lord,” and it was not entirely a joke." },
       ],
     },
@@ -116,7 +116,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       title: "Tea-Room Sweepings",
       text: "Mist fills the valleys, and Xie Wuyou pours bitter oolong from a flask, offering you the first cup. “As a clerk, my lord, I could afford only the sweepings from the Grand Secretary's tea room. Stems, dust, broken leaves.” He sips, content. “When I became Grand Secretary I kept drinking them. The clerks decided it was a test of humility and began fighting over the dust.” The fan taps his chin. “I let them. The cleverest one stopped. I promoted him.”",
       choices: [
-        { label: "Drink it and call it the best cup on the mountain", tone: "right", r: 1, qi: 18, affection: 5, msg: "He knew it was a lie and treasured it anyway, and refilled your cup twice." },
+        { label: "Call it the best cup on the mountain", tone: "right", r: 1, qi: 18, affection: 5, msg: "He knew it was a lie and treasured it anyway, and refilled your cup twice." },
         { label: "Ask what became of the clerks who kept fighting", tone: "demon", d: 2, qi: 22, trust: 4, msg: "“They are still clerks,” he said pleasantly, “and very humble ones.”" },
         { label: "Ask what the clever one did with his promotion", tone: "neutral", qi: 20, affection: 2, trust: 3, stones: 20, msg: "He became a magistrate in the south, Xie Wuyou said, and still sends a jar of sweepings every spring." },
       ],
@@ -127,7 +127,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       title: "Facing the Door",
       text: "Hail drives you into a ruined shrine with one doorway, and Xie Wuyou sits against the far wall, facing it, as he always does. “You have noticed, my lord. Of course you have.” He folds the fan. “When I was twenty-one, Minister Pan fell down the archive stair. I was behind the shelves. I heard two pairs of feet go up and one come down.” He smiles at the doorway. “He became the third entry in my Ledger. I have not sat with my back to a door since.”",
       choices: [
-        { label: "Sit with your back to the door, so he needn't watch it", tone: "right", r: 2, qi: 22, trust: 5, msg: "He watched you instead of the doorway for the rest of the storm, and it looked like rest." },
+        { label: "Sit between him and the door", tone: "right", r: 2, qi: 22, trust: 5, msg: "He watched you instead of the doorway for the rest of the storm, and it looked like rest." },
         { label: "Ask whether the second pair of feet still walks", tone: "demon", d: 3, qi: 26, affection: 3, trust: 2, msg: "“Until I find him a stair he deserves,” he said softly, and seemed glad you had asked." },
         { label: "Point out the hole in the shrine's back wall", tone: "neutral", qi: 20, affection: 4, msg: "He turned, saw the gap, and laughed until he had to move to a better corner." },
       ],
@@ -153,7 +153,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       title: "Nick Nine",
       text: "Dawn on the ridge road, and Bai Zhan stops to run a thumb down his gilded spearhead. “Nick nine.” A long pause. “Not a bandit. A mule. Old Zhao's best, Iron Belly. Kicked the spear out of my hands at Goose-Neck Pass and saved my life, 'cause the arrow went where my chest had been.” He almost smiles. “Bought him apples every market day after. Mule never forgave me for the spear.” He shoulders it again. “Road's long, Captain. Remember your mules.”",
       choices: [
-        { label: "Buy apples for the sect's packhorses on the way back", tone: "right", r: 2, qi: 18, affection: 5, msg: "He nodded first and spoke second, and the horses have liked you better ever since." },
+        { label: "Buy apples for the sect's packhorses", tone: "right", r: 2, qi: 18, affection: 5, msg: "He nodded first and spoke second, and the horses have liked you better ever since." },
         { label: "Tell him a mule that kicks your spear is stew", tone: "demon", d: 2, qi: 22, affection: 3, trust: 2, msg: "He gave you a long flat look, then barked one short laugh that startled a hawk off the ridge." },
         { label: "Ask for tomorrow night's nick in advance", tone: "neutral", qi: 20, trust: 4, skillXp: { skill: "might", amount: 25 }, msg: "One a night, he said, but he showed you how that arrow should have been parried." },
       ],
@@ -178,7 +178,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       text: "First snow on the ridge, and Bai Zhan's limp is worse than usual. He sees you notice. “Winter campaign. My horse, Ash, took a lance meant for me and came down on my leg.” A long pause. “Lay under him all night in the snow. He kept me warm after he was gone.” He looks out at the white slope. “Never rode again, Captain. Told the army it was the leg. It wasn't the leg.” He nods once, at nothing. “Road's long. I walk it.”",
       choices: [
         { label: "Walk at his pace without remarking on it", tone: "right", r: 2, qi: 20, affection: 4, trust: 2, msg: "Halfway down he slowed the pace himself, and you both pretended it was for the view." },
-        { label: "Tell him Cloudpeak will breed a horse that won't fall", tone: "demon", d: 2, qi: 24, trust: 4, msg: "He snorted, then asked, very quietly, what colour it would be." },
+        { label: "Promise him a Cloudpeak horse that won't fall", tone: "demon", d: 2, qi: 24, trust: 4, msg: "He snorted, then asked, very quietly, what colour it would be." },
         { label: "Offer a tempering drill for the old leg", tone: "neutral", qi: 22, affection: 2, trust: 3, skillXp: { skill: "ironbody", amount: 30 }, msg: "He grumbled through three drills and walked the last li with barely a hitch." },
       ],
     },
@@ -225,7 +225,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       text: "By a campfire on a windy ledge, Gu Wen turns his folio over and opens it from the back. The writing there is smaller. “Hm. Nobody reads these. These are the ones I lost, Patient. Every one, and what I would do differently.” He turns a page. “The first was a ferryman's boy with a fever I called nothing. I was twenty-three and certain.” He closes it gently. “A doctor who stops writing here has started lying to himself. I add one a year, if I'm lucky.”",
       choices: [
         { label: "Ask him to read you the first page aloud", tone: "right", r: 3, qi: 20, trust: 6, msg: "He read it through, steady to the last line, and slept better that night than he had in weeks." },
-        { label: "Tell him to burn the back pages; regret slows hands", tone: "demon", d: 2, qi: 26, affection: 4, msg: "“Hm. No,” he said, and then, after a while, “But thank you for not pitying me.”" },
+        { label: "Tell him to burn them; regret slows hands", tone: "demon", d: 2, qi: 26, affection: 4, msg: "“Hm. No,” he said, and then, after a while, “But thank you for not pitying me.”" },
         { label: "Ask how many pages are left at the back", tone: "neutral", qi: 22, affection: 3, trust: 3, skillXp: { skill: "alchemy", amount: 25 }, msg: "Plenty, he said, and spent the rest of the night teaching you which fever draughts to brew." },
       ],
     },
@@ -238,7 +238,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       choices: [
         { label: "Tell him that boy is still in there somewhere", tone: "right", r: 3, qi: 24, affection: 6, msg: "He nodded slowly and let go of his own wrist, which was answer enough." },
         { label: "Tell him the cauldron can be broken, if he asks", tone: "demon", d: 2, qi: 26, trust: 5, msg: "“Hm. Not yet,” he said, and you could hear how long he had considered it." },
-        { label: "Buy a kite in the village and fly it with him", tone: "neutral", qi: 22, affection: 3, trust: 3, msg: "It snagged in a pine on the first try, and he laughed harder than you had ever heard him." },
+        { label: "Buy a kite and fly it with him", tone: "neutral", qi: 22, affection: 3, trust: 3, msg: "It snagged in a pine on the first try, and he laughed harder than you had ever heard him." },
       ],
     },
   ],

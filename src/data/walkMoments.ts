@@ -81,7 +81,7 @@ const HER_EVERYDAY: Moment[] = [
       text: `A mountain shrine leans against the cliff, its god's face worn smooth by rain. ${c.name} sweeps the step with her sleeve, sets out two cups and brews tea over a fire no bigger than her palm. “Every traveller who passes leaves something,” she says. “What will you leave?”`,
       choices: [
         { label: "Leave a pinch of Qi in the offering bowl", tone: "right", r: 4, qi: 24, companionId: c.id, trust: 4, msg: `The bowl rang faintly, and ${c.name} looked at you as if you had answered a harder question.` },
-        { label: "Leave her hairpin, and keep her", tone: "demon", d: 3, qi: 18, companionId: c.id, affection: 5, msg: `She snatched the pin back, scolding, and kept hold of your sleeve all the way down.` },
+        { label: "Offer up her hairpin instead", tone: "demon", d: 3, qi: 18, companionId: c.id, affection: 5, msg: `She snatched the pin back, scolding, and kept hold of your sleeve all the way down.` },
         { label: "Drink, rest and listen to the wind", tone: "neutral", qi: 30, companionId: c.id, affection: 2, trust: 2, msg: `An hour went by in the shrine's shade and neither of you counted it.` },
       ],
     }),
@@ -264,7 +264,7 @@ const ROMANCE: Moment[] = [
       text: `Far below, a village is keeping a festival: the whole valley floor glows. ${c.name} has brought a paper lantern up the mountain in secret, and a brush. “Write a wish,” she says. “Don't let me see it.”`,
       choices: [
         { label: "Write her name, and let her see it", tone: "demon", d: 2, qi: 24, companionId: c.id, affection: 7, msg: `She read it, said nothing, and kissed you while the lantern rose.` },
-        { label: "Write a wish for the village below", tone: "right", r: 5, qi: 20, companionId: c.id, trust: 5, msg: `“That is why,” she said quietly, watching it climb. She did not say why what.` },
+        { label: "Write a wish for the village below", tone: "right", r: 5, qi: 20, companionId: c.id, trust: 5, msg: `“That is why,” she said quietly, watching it climb, and would not tell you what she meant.` },
         { label: "Write nothing and send it up blank", tone: "neutral", qi: 22, companionId: c.id, affection: 3, trust: 3, msg: `“You already have everything you want?” she asked. You looked at her. She understood.` },
       ],
     }),
@@ -274,7 +274,7 @@ const ROMANCE: Moment[] = [
     look: "travel",
     build: (c) => ({
       title: "Rain on the Old Road",
-      text: `The rain comes all at once. ${c.name} pulls you under her wide bamboo hat, which fits two people only if they stand very close, and you run together for an abandoned road pavilion, her laughing the whole way.`,
+      text: `A cloudburst catches you on the old road. ${c.name} pulls you under her wide bamboo hat, which fits two people only if they stand very close, and you run together for an abandoned road pavilion while she laughs the whole way.`,
       choices: [
         { label: "Stay pressed close long after you reach shelter", tone: "demon", d: 2, qi: 24, companionId: c.id, affection: 6, msg: `The rain stopped at some point. Neither of you mentioned it.` },
         { label: "Light a fire and dry her hair by it", tone: "right", r: 3, qi: 20, companionId: c.id, affection: 3, trust: 5, msg: `She fell asleep against your shoulder before her hair was dry.` },
@@ -440,7 +440,7 @@ const INTIMATE: Moment[] = [
       text: `You sleep in the open, wrapped in one cloak, because there was only one and neither of you argued. You wake before the sun. ${c.name} is already awake, chin on your chest, watching the light climb the peaks. “Don't move,” she whispers. “If you move it's morning, and I want it to be last night a little longer.”`,
       choices: [
         { label: "Hold her closer and keep the night", tone: "demon", d: 2, qi: 52, companionId: c.id, affection: 6, trust: 2, msg: `Morning waited. On the ridge, for once, it had no choice.` },
-        { label: "Lie still and watch the sun with her", tone: "neutral", qi: 48, companionId: c.id, affection: 5, trust: 4, msg: `The sun came up gold over Cloudpeak. She said it was the best one yet.` },
+        { label: "Lie still and watch the sun with her", tone: "neutral", qi: 48, companionId: c.id, affection: 5, trust: 4, msg: `Morning came up gold over Cloudpeak, and she watched it as if it belonged to her.` },
         { label: "Tell her there will be many more nights", tone: "right", r: 2, qi: 46, companionId: c.id, affection: 4, trust: 6, msg: `She made you promise. You did, and she held you to it with a kiss.` },
       ],
     }),
@@ -584,8 +584,8 @@ const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 /** Spoken phrases for a memory, by kind; a tale's by its chapter (they run in order: the start, the turn, the worst, the end). */
 const TALE_REFS = ["the night all my trouble began", "the first time you took my side", "the hour it nearly all went wrong", "the day it was finally over"];
 const MILESTONE_REFS = ["the day everything changed between us", "the day I stopped pretending", "that day, just the two of us"];
-const TALK_REFS = ["the night we talked till the lamp went out", "what you told me that evening", "the first time you really listened", "that long talk of ours"];
-const LIFE_REFS = ["one of our ordinary days", "that lazy morning at the Abode", "a quiet afternoon, nothing special about it"];
+const TALK_REFS = ["the night we talked till the lamp went out", "that evening we sat up talking", "the first time you really listened", "that long talk of ours"];
+const LIFE_REFS = ["that plain, ordinary day of ours", "that lazy morning at the Abode", "that quiet afternoon with nothing in it"];
 
 const hashOf = (t: string) => [...t].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
 

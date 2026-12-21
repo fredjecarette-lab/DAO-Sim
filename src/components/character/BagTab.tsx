@@ -315,7 +315,7 @@ export const BagTab: React.FC<BagTabProps> = ({
             </div>
             <Button variant="gold" size="sm" block fx={fuseReady ? "shimmer" : undefined} className="mt-2" onClick={() => toRefinery(g.uid)}>
               <span className="flex w-full flex-col items-center leading-tight">
-                <span>Refine at the Forge ›</span>
+                <span>Refine ›</span>
                 <span className="text-[11px] font-normal opacity-80">{refineHint}</span>
               </span>
             </Button>
@@ -358,7 +358,7 @@ export const BagTab: React.FC<BagTabProps> = ({
                 </Button>
               ) : (
                 <Button variant="quiet" size="sm" onClick={() => go("companions", "active")}>
-                  Offer to a companion ›
+                  Gift ›
                 </Button>
               )}
               <Button variant="quiet" size="sm" onClick={() => go("sect", "alchemy")}>
@@ -373,7 +373,7 @@ export const BagTab: React.FC<BagTabProps> = ({
           <>
             <p className="text-[13px] leading-relaxed text-ink-2">{it.desc}</p>
             <Button variant="quiet" size="sm" className="-ml-3 mt-2" onClick={() => go("sect", "alchemy")}>
-              Brew pills with it ›
+              Brew ›
             </Button>
             <p className="mt-2 text-[11.5px] text-ink-3">From the Spirit Garden</p>
           </>
@@ -383,7 +383,7 @@ export const BagTab: React.FC<BagTabProps> = ({
           <>
             <p className="text-[13px] leading-relaxed text-ink-2">{it.desc}</p>
             <Button variant="quiet" size="sm" className="-ml-3 mt-2" onClick={() => go("sect", "farm")}>
-              Plant in the Spirit Garden ›
+              Plant ›
             </Button>
             <p className="mt-2 text-[11.5px] text-ink-3">From the seed shop · story rewards</p>
           </>
@@ -484,7 +484,7 @@ export const BagTab: React.FC<BagTabProps> = ({
           <>
             <p className="text-[13px] leading-relaxed text-ink-2">{it.def.desc}</p>
             {it.def.kind === "combat" ? (
-              <p className="mt-2 text-[12px] text-ink-3">Used in battle, by itself or by you</p>
+              <p className="mt-2 text-[12px] text-ink-3">Used in battle · by itself or by hand</p>
             ) : k === "companionManual" ? (
               <div className="mt-3 flex items-start gap-2">
                 <ChoicePicker

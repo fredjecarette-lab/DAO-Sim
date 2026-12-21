@@ -709,7 +709,7 @@ const OverseerTab: React.FC<{ game: GameState; skill: GatheringSkillId; actions:
       <Panel animate>
         <ScrollHeader title="Overseer" meta={comp ? `${Math.round(overseerSpeed(comp.level) * 100)}% of your speed` : undefined} />
         <p className="mb-2 text-[12px] leading-snug text-ink-3">
-          Works one spot for you, offline too · materials, no XP · higher level works faster
+          One spot · offline too · materials, no XP
         </p>
         {comp && slot ? (
           <div className="space-y-2">

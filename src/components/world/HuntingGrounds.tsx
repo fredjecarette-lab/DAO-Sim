@@ -524,7 +524,7 @@ const GroundMastered: React.FC<{ game: GameState; zi: number; companionName?: st
       <div className="min-w-0 flex-1">
         <div className="text-[12.5px] font-bold text-ink">{zone.name} mastered</div>
         <p className="mt-0.5 text-[12px] italic leading-snug text-ink-2">
-          {companionName ? `${companionName}: ${line}` : `The creatures of ${zone.name} scatter at your step. Nothing here can teach you more.`}
+          {companionName ? `${companionName}: ${line}` : `The creatures of ${zone.name.replace(/^The /, "the ")} scatter at your step. Nothing here can teach you more.`}
         </p>
         {nextZone && !next?.open && <p className="mt-1 text-[11.5px] text-ink-3">Next · {nextZone.name} · {zoneLockReason(game, next!.zi)}</p>}
         {next && nextZone && next.open && (

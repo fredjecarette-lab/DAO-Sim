@@ -51,7 +51,7 @@ export const UNWRITTEN_E: UnwrittenArc[] = [
           "*The forger, when your Shadow Intelligence Hall finally names him, is a Sanctuary archive clerk called Pei: sixty, short-sighted, a man who has never stolen so much as a brush. Gu Wen insists on examining him himself.*\n\n" +
           "*In the clinic the old man sits trembling while Gu Wen turns his right hand over under the lamp. Ink is ground deep into the creases, though Pei swears he hasn’t copied a page in a month. The pulse at his wrist stutters like a man walking in his sleep.*\n\n" +
           "“He wrote it in a trance.” *Gu Wen’s voice is very level.* “I’ve seen this once, in a man ridden by a fever-spirit. His hand was borrowed.”\n\n" +
-          "*You tell him the rest. Once the forgery had served, Pei’s thread runs black too: the jealous master’s ‘accomplice’, hanged beside him, so the lesson would be tidy.*\n\n" +
+          "*You tell him the rest. Once the forgery has served, Pei’s thread runs black too: the jealous master’s ‘accomplice’, hanged beside him, so the lesson would be tidy.*\n\n" +
           "*Gu Wen sets the clerk’s hand down very gently.*\n\n" +
           "“Two men,” *he says.* “To teach a boy one lesson about betrayal.” *He looks at Pei, then at you.* “You could have burned that ledger and let this poor fool take the blame. Quicker. Cleaner. Instead you brought him here to be a copyist.”\n\n" +
           "“Hm.” *It comes out cracked.* “I’d like to wash my hands.”",
@@ -199,8 +199,8 @@ export const UNWRITTEN_E: UnwrittenArc[] = [
         scene:
           "*Elder Herbalist Lu brings it up from the Pill Conference archive in both hands, as if it might bite: the Alliance’s sealed record of Song Heng’s trial, left behind when its envoys stopped climbing the Sanctuary’s steps.*\n\n" +
           "*Xuan Ji reads it at the low table in her pavilion, you beside her, the tea untouched. You watch her finger stop on the date.*\n\n" +
-          "“The verdict,” *she says quietly,* “is signed a month before anyone accused him. Before the first report of ‘demonic arrays’. Before he’d planted half those groves.” “They wrote his death first. Then they went looking for a crime to fit it.”\n\n" +
-          "*You tell her what Fate Sight has shown you in her groves. The Script does not forgive its readers: Song Heng read one line of it, and it wrote him out. And the page it wrote for you here was the demon of Cloudpeak, who drains the springs and leaves three villages dry. You left that page blank, and paid diggers to sweeten her channels instead.*\n\n" +
+          "“The verdict,” *she says quietly,* “is signed a month before anyone accused him. Before the first report of ‘demonic arrays’. Before he’d planted half those groves.” *Her finger does not move.* “They wrote his death first. Then they went looking for a crime to fit it.”\n\n" +
+          "*You tell her what your Fate Sight has shown you in her groves. The Script does not forgive its readers: Song Heng read one line of it, and it wrote him out. And the page it wrote for you here was the demon of Cloudpeak, who drains the springs and leaves three villages dry. You left that page blank, and paid diggers to sweeten her channels instead.*\n\n" +
           "*She sets the record down and, for the first time since you have known her, does not reach for the pot.*\n\n" +
           "“One line,” *she says, and her voice is not steady.* “He read one line, and they killed him for it.” *She looks at you slowly.* “And you’ve read all of it. And you sit at my table drinking my tea, as if that were safe.”",
         options: [
@@ -428,7 +428,7 @@ export const UNWRITTEN_E: UnwrittenArc[] = [
           "“Forty-two,” *she says.* “I’ve written it on everything. The quartermaster’s complained.” *She turns the pages: forty-one tallies, each with its ‘accident’ beside it in her furious hand; then the forty-second, underlined so hard the brush tore the paper.*\n\n" +
           "*After that, the pages are blank.*\n\n" +
           "“You told me once my thread was red. Tied to him.” *She doesn’t look at you.* “What is it now? Don’t make it sound nice.”\n\n" +
-          "*You look. The red is gone: not cut, not snapped, but changed, the way iron changes in a forge. What runs from her heart now is violet, the colour of your own thread, the one colour no Script has ever held. It is tied to nothing but her own sword hand.*\n\n" +
+          "*You look. The red is gone: not cut, not snapped, but changed, the way iron changes in a forge. Her thread burns violet now, the same as yours, and it is tied to nothing but her own sword hand.*\n\n" +
           "*You tell her plainly. She listens with her jaw set.*\n\n" +
           "*Then she holds the brush out to you, and as you reach for it, snatches it back.*\n\n" +
           "“No. Mine.” *Across the first blank page, in big uneven characters, she writes: ‘Qin Shuang. Unwritten.’ Beneath it, much smaller: ‘Rival: {name}.’*\n\n" +
@@ -584,7 +584,7 @@ export const UNWRITTEN_E: UnwrittenArc[] = [
           "“Rule three,” *she says at last.* “Nobody talks about the dead.” *A sniff.* “Broke it for him. Twice now. Feels all right.”\n\n" +
           "*The coals tick. Outside, snow is falling, soft and straight.*\n\n" +
           "“Big Cat.” *She doesn’t look up.* “You read threads like I read spoor. Read mine. What’s it say now? No lying. I’ll know.”\n\n" +
-          "*You look. The grey wire that ended in a black knot at a tomb door is gone. What runs from her heart now is violet, the colour of your own thread, a thread no Script holds. No knot. No door. Only a trail going on into fresh snow, with no prints in it but hers and yours.*\n\n" +
+          "*You look. The grey wire that ended in a black knot at a tomb door is gone. In its place runs a thread of violet, your own colour, and nothing holds the far end of it. No knot. No door. Only a trail going on into fresh snow, with no prints in it but hers and yours.*\n\n" +
           "*You tell her.*\n\n" +
           "*She is quiet. Then she huffs a laugh into your shoulder.*\n\n" +
           "“Violet. Sky goes that colour right before it snows.” *She burrows closer.* “Means good tracking tomorrow.”\n\n" +
@@ -739,8 +739,8 @@ export const UNWRITTEN_E: UnwrittenArc[] = [
         scene:
           "*The rewoven banner flies over the Grand Mountain Gate, two thousand two hundred names in crimson thread snapping in the night wind. Yan Feiyan stands beneath it on the wall long after the legion has gone to its bunks, and you stand with him.*\n\n" +
           "*He takes a dried bun from his pocket, looks at it, and laughs under his breath.*\n\n" +
-          "“Still do it. There’s no line.” *He turns it over.* “My Lord. You told me once the Script had my thread black. Tied to my men. Rope and a pike.” *Hoarse.* “Look again. Tell me straight. I can take a field report.”\n\n" +
-          "*You look. The black is gone. What runs from his heart now is violet, the colour of your own thread, the colour no Script holds. And the eight hundred grey threads that hung from his like men from a rope have let go of it, and fallen in behind it instead, the way soldiers fall in behind a banner. Each of them their own. Each of them following.*\n\n" +
+          "“Still carry one. There’s no ration line here.” *He turns it over.* “My Lord. You told me once the Script had my thread black. Tied to my men. Rope and a pike.” *Hoarse.* “Look again. Tell me straight. I can take a field report.”\n\n" +
+          "*You look. The black is gone. His own thread runs violet now, the same as yours, and no page holds it. And the eight hundred grey threads that hung from his like men from a rope have let go of it, and fallen in behind it instead, the way soldiers fall in behind a banner. Each of them their own. Each of them following.*\n\n" +
           "*You tell him so, plainly, like a report.*\n\n" +
           "*He looks up at the names for a long moment.*\n\n" +
           "“Noted,” *he says, and his voice breaks on it.*\n\n" +

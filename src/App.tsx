@@ -2715,7 +2715,7 @@ export default function App() {
           prev.day,
           isFinalStep
             ? `${comp.name} (${comp.title}) swore an oath at the Mountain Gate and joined Cloudpeak Sect!`
-            : `Advanced gate audience with ${comp.name}: ${step.title}.`
+            : `At the Mountain Gate with ${comp.name}: ${step.title}.`
         ),
       };
 
@@ -3887,7 +3887,7 @@ export default function App() {
         log: appendLog(
           prev.log,
           prev.day,
-          `${comp.name} Bond Quest (${nextStage}/${totalStages}) "${step.title}" completed (+${step.rewardInsight} Dao Insight, +${stonesReward} Stones)!`
+          `${comp.name}’s tale (${nextStage}/${totalStages}): “${step.title.replace(/^[IVXL]+\.\s*/, "")}” · +${step.rewardInsight} Dao Insight, +${stonesReward} Stones`
         ),
       };
       return keepsake ? grantKeepsake(after, companionId, "tale", keepsake) : after;
@@ -3945,7 +3945,7 @@ export default function App() {
           }
           return c;
         }),
-        log: appendLog(prev.log, prev.day, `[${dispatch.title}] ${laterText(ch.msg, ch.msgAfter, prev.storyFlags)}`),
+        log: appendLog(prev.log, prev.day, `${dispatch.title}: ${laterText(ch.msg, ch.msgAfter, prev.storyFlags)}`),
       };
     });
   };

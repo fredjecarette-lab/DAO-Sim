@@ -108,7 +108,7 @@ export const RootChoiceSheet: React.FC<RootChoiceSheetProps> = ({ open, onClose,
             </ul>
           </div>
           <p className="text-[12px] leading-snug text-ink-3">
-            <b>Roll fate:</b> 1–3 random roots, maybe purer, maybe a rare Thunder or Ice · purify later with rare finds
+            <b>Roll fate:</b> 1–3 random roots · maybe a rare Thunder or Ice
           </p>
         </div>
       )}

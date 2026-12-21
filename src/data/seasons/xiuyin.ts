@@ -134,11 +134,11 @@ export const SEASONS_XIUYIN: SeasonWriting = {
       ask: "“Should I keep it only for the stream, and for you? Or should I let it be heard?”",
       answers: [
         {
-          label: "Keep it for him a little longer",
+          label: "Keep it for me a little longer",
           reply: `“A little longer.” *Her shoulders ease, as if you had set down something heavy for her.* “Not forever. Only until it stops feeling like evidence.” *She rolls onto her side on the jade to face you, the silk wrap shifting.* “Then it shall be yours for now. Every summer night, in the stream. You must stand very still and not applaud. Applause frightens it.” *She sings the next line of the child’s tune, right there, very low, close enough that you feel it more than hear it.* “There. That one was for you. Mm. They are all for you, this summer.”`,
         },
         {
-          label: "Sing at a feast; he will glare down whispers",
+          label: "Sing at a feast; I’ll glare down whispers",
           reply: `*She laughs, a startled, genuine sound.* “You would, wouldn’t you. Glare. At an entire banquet hall.” *She pictures it, and laughs again into the fan.* “Every elder looking into their soup. The villain of Cloudpeak, defending a flautist who has decided to sing.” *She sobers by degrees, but the light stays in her eyes.* “I don’t think I am ready for the hall. But I think I might be ready for the roof, at the dawn song, where everyone is half asleep. One line. If it goes wrong, you will glare at the sunrise for me.”`,
         },
         {
@@ -151,7 +151,7 @@ export const SEASONS_XIUYIN: SeasonWriting = {
     autumn: {
       title: "Two Lines in Ink",
       pages: [
-        `*Autumn is the season for redrawing wards, and Xiu Yin has been redrawing them for three days.* *Her study floor has vanished under unrolled scrolls. Red maple leaves have blown in through the open window and lie across the diagrams like seals, and she has not moved them, because she says they are in the right places.* *She kneels in the middle of it all in a deep pine-green velvet robe that has slipped off one shoulder and keeps slipping, an ivory lace balconette, a garter belt and sheer stockings beneath it, a brush in her hand and a smudge of ink on her collarbone she doesn’t know about.* “Don’t step on Tuesday’s ward. Or the eastern gate. Mm.” *She points with the brush.* “You may step on that one. It was a bad idea.”`,
+        `*Autumn is the season for redrawing wards, and Xiu Yin has been redrawing them for three days.* *Her study floor has vanished under unrolled scrolls. Red maple leaves have blown in through the open window and lie across the diagrams like seals, and she has not moved them, because she says they are in the right places.* *She kneels in the middle of it all in a deep pine-green velvet robe that has slipped off one shoulder and keeps slipping, an ivory lace balconette, a garter belt and sheer stockings beneath it, a brush in her hand and a smudge of ink on her collarbone she doesn’t know about.* “Don’t step on yesterday’s ward. Or the eastern gate. Mm.” *She points with the brush.* “You may step on that one. It was a bad idea.”`,
         `*She clears a space beside her and lays out nine sheets in a square.* “Every autumn I draw your thread. Nine formations, the same nine as the first time.” *She taps each one with the end of the brush.* “Blank. Blank. Blank. All of them, still.” *Her breath goes out of her, and you realise she has been holding it.* “Every autumn I’m afraid one will have ink in it. That Heaven will have found the place where you are, and written you something.” *Then she lays a tenth sheet over the square, face down, and turns it.* *It is her own thread, in Heaven’s dense black hand: a strategist bride, a besieged wall, an array held to the last breath.* *She has struck it through, nine times, in green.*`,
         `“I want to show you something else. Not here.” *She stands, and the velvet slides off altogether, and she lets it.* *She takes up a sheer grey silk shawl from the chair and lets it hang loose from her elbows over a bodice of jade-black lace and high-cut lace briefs, and she climbs the ladder to the roof without once looking back to see if you are following.* *The harvest moon is enormous over the ridges. She sits on the tiles with a single clean sheet of array paper and her brush, the shawl lifting in the wind.* “Autumn moonlight is the truest light for ink,” *she says.* “Teacher said so. Nothing written under it can lie.”`,
         `*She dips the brush in the little ink-stone she has carried up in her sleeve, and draws one line on the sheet: your thread, blank, marked only by two small points where it begins and where it ends.* “There. You.” *The brush hovers.* “I want to draw my own line beside it. In my ink. Not Heaven’s.” *Her hand trembles very slightly.* “But your line is the only blank one in the world. Anything I draw next to it will be the only ink near you. It will shape you. A line beside a line becomes a formation, whether you mean it to or not.” *She looks at you in the moonlight, unguarded.* “I don’t want to write you either. I only want to be there. I don’t know how to draw that.”`,
@@ -159,11 +159,11 @@ export const SEASONS_XIUYIN: SeasonWriting = {
       ask: "“I want to draw my line beside yours, in my own ink. Tell me where it should go.”",
       answers: [
         {
-          label: "Touching his, all the way along",
+          label: "Touching mine, all the way along",
           reply: `“Touching.” *She breathes it.* “Not crossing. Not running ahead. Touching, the whole length.” *She draws it slowly: a fine green line that lies against the blank one like a shoulder against a shoulder, never once over it.* *When she reaches the end she lifts the brush and studies it, and you see her eyes fill.* “It doesn’t change yours at all. It only… keeps it company.” *She sets the paper down on the tiles, weighted with the ink-stone.* “Mm. I was wrong. That isn’t a formation. That’s a duet.”`,
         },
         {
-          label: "Crossing his: tangle them on purpose",
+          label: "Crossing mine: tangle them on purpose",
           reply: `“Tangle them.” *She stares at you, scandalised, and then her mouth twitches.* “That is the worst possible array. Every line would interfere with every other. Nothing would hold.” *She draws it anyway, a green line that crosses the blank one, loops back, crosses it again, a knot no scholar would ever forgive.* *She looks at it and begins to laugh, silently, folding over her knees.* “It’s hideous. It’s completely illegible.” *She wipes her eyes.* “Heaven could never read that. Mm. No one could. Only us.” *She does not let go of the brush, or your sleeve.*`,
         },
         {

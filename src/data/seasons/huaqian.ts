@@ -89,7 +89,7 @@ export const SEASONS_HUAQIAN: SeasonWriting = {
         },
         {
           label: "Offer to wear her out first",
-          reply: `*One eyebrow lifts, the one with the scar through it.* “Wear me out.” *She considers this with professional seriousness.* “Tactical.” *She rolls over onto you, furs and all, the crimson ribbon already coming loose under your hand.* “Exhaustion. Good plan. Works on guards.” *Her mouth is at your ear.* “Warning. Long night. Very long.” *A pause.* “Stamina’s good. Trained.” *She sounds almost smug.* “Might be you sleeps first.” *She finds out, much later, that she is wrong, and is asleep before she can be annoyed about it.*`,
+          reply: `*One eyebrow lifts, the one with the scar through it.* “Wear me out.” *She considers this with professional seriousness.* “Tactical.” *She rolls over onto you, furs and all, the crimson ribbon already coming loose under your hand.* “Exhaustion. Good plan. Works on guards.” *Her mouth is at your ear.* “Warning. Long night. Very long.” *A pause.* “Stamina’s good. Trained.” *She sounds almost smug.* “Might be you sleep first.” *She finds out, much later, that she is wrong, and is asleep before she can be annoyed about it.*`,
         },
         {
           label: "Tell her to count your heartbeats instead",
@@ -109,7 +109,7 @@ export const SEASONS_HUAQIAN: SeasonWriting = {
       ask: "“Could find who sold me. Maybe her. Should I look?”",
       answers: [
         {
-          label: "Look, and he’ll stand beside her",
+          label: "Look, and you’ll stand beside her",
           reply: `*She watches your face the way she reads a target for the lie.* *There isn’t one.* “Whatever I find.” *She repeats it.* “Even if.” *You nod. Even if.* *She lets out a long breath and sinks until the water touches her chin.* “Then I look.” *A pause.* “Not this spring. Next.” *She reaches out of the tub, wet, and catches your sleeve.* “You come. Stand there. Don’t talk.” *Her grip tightens.* “If it was her, I’ll want to hear the voice. If it wasn’t...” *Her eyes go cold, briefly, beautifully.* “I’ll want the broker.”`,
         },
         {
@@ -134,7 +134,7 @@ export const SEASONS_HUAQIAN: SeasonWriting = {
       ask: "“Whole summer. Nobody to kill. What do people do?”",
       answers: [
         {
-          label: "Nothing, slowly, with him",
+          label: "Nothing, slowly, together",
           reply: `“Nothing.” *She looks deeply suspicious.* “Nothing’s not a thing.” *You show her. You lie back on the jetty boards, still warm from the day, and do nothing at all, and after a while, grudgingly, she lies back beside you.* *She lasts eleven breaths before her foot starts moving. You put your hand on her ankle. It stops.* “...Hard.” *A long time later:* “Water’s loud. Nice loud.” *Later still, her head on your shoulder:* “Stars move. Didn’t know. Never watched long enough.” *She doesn’t speak again, and when you look, she is watching them, perfectly still.*`,
         },
         {
@@ -167,7 +167,7 @@ export const SEASONS_HUAQIAN: SeasonWriting = {
           reply: `“Tried.” *Her head comes up.* “Heaven.” *You remind her: Cardinal Yin paid her to kill you before you were anyone, and it failed. Everything Heaven has sent since has failed. It will have to try much harder.* *Something hot and pleased moves under the ice in her eyes.* “Then I guard the sky.” *She says it like an oath.* “Anything comes down. Goes through me.” *She picks up a leaf and slices it in half with one fingernail, cleanly.* “Practised.” *She tucks herself against your side.* “Long autumn. Long watch. Good.”`,
         },
         {
-          label: "Tell her honestly: he always comes back",
+          label: "Tell her honestly: you always come back",
           reply: `*You don’t promise. You tell her the truth: no one can promise that, and you won’t lie to her. But you have died before, long ago, and you came back. If it happens again, you will come back again.* *She stares at you.* “Before.” *She waits for more. You don’t give it.* *She doesn’t ask; she never asks for what she can wait for.* “Came back.” *She considers it, then nods once, a contract accepted.* “Then I wait.” *Her fingers close on yours.* “Good at waiting. Rooftops. Years.” *A pause.* “Come back faster.”`,
         },
       ],

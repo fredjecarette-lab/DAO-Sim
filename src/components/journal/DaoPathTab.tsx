@@ -159,7 +159,7 @@ export const DaoPathTab: React.FC<DaoPathTabProps> = ({
         <ScrollHeader title="Companions' tales" meta={bonds.length > 0 ? `${bonds.filter((b) => b.step).length} under way` : undefined} />
         {bonds.length === 0 ? (
           <p className="text-[12.5px] leading-relaxed text-ink-3">
-            Recruit companions at the Mountain Gate to open their tales
+            No companions yet
           </p>
         ) : (
           (() => {

@@ -23,7 +23,7 @@ export const SEASONS_YAOLING: SeasonWriting = {
     pages: [
       `*On lantern night the whole Emerald Bamboo Sanctuary floats its lights down the river between the bamboo, a thousand of them from the alchemists’ halls alone.* *Yao Ling does not take you to the river. She takes you up.* *She climbs the cliff above the valley barefoot, a basket on her back, finding toeholds you cannot see, chattering the whole way.* “Keep up, Sunlight! Mind that root, he’s grumpy. Mm-hm, good, nearly there.” *The ledge at the top is barely three paces wide, and from it the lantern river looks like a string of beads.* *She pats the rock with real affection.* “This is me. Well. This is where I was. I grew right here.”`,
       `*She sits with her feet dangling over three hundred paces of nothing and unpacks the basket.* “For two hundred years I watched the lantern night from this ledge. Every year. I couldn’t go down. Mushrooms don’t have legs.” *She hums, quite cheerful about it.* “The first year I had legs I ran down to the river, and a man tried to buy me for a pill.” *Out of the basket come little lanterns of bamboo paper, each with a pinch of seed stuck in its base with sap.* “So I made my own festival. When the candle burns down, the bottom burns through, and the seeds fall wherever the lantern’s drifted. Cliffs. Ledges. Places nobody can reach.” *She beams.* “So something grows where nobody picks.”`,
-      `*She holds each lantern up to her face before she lights it and whispers to the seeds inside, a different thing to every one.* “You’re going east. Be brave, it’s windy. You’re going to the waterfall, lucky thing.” *From far below, faint, a bamboo flute is playing somewhere along the river, and the leaves in her hair rustle though there is no wind.* *She sets the first lantern loose. It wobbles off the ledge, catches the warm air rising from the valley and climbs.* “Mm-hm! There it goes.” *She lights a second and puts it into your hands, her fingers sticky with sap.* “Your turn, Sunlight. Whisper first. They grow better if they know what they’re for.”`,
+      `*She holds each lantern up to her face before she lights it and whispers to the seeds inside, a different thing to every one.* “You’re going east. Be brave, it’s windy. You’re going to the waterfall, lucky thing.” *From far below, faint, a bamboo flute is playing somewhere along the river, and the leaves in her hair rustle though there is no wind.* *She sets the first lantern loose. It wobbles off the ledge, catches the warm air rising from the valley and climbs.* “Mm-hm! There it goes.” *She lights a second and puts it into your hands, her fingers sticky with sap.* “Now you, Sunlight. Whisper first. They grow better if they know what they’re for.”`,
     ],
     ask: `“Mm-hm! Now tell the seeds what you wish, Sunlight, so they know what to grow into. What are you wishing for?”`,
     wishes: [
@@ -85,7 +85,7 @@ export const SEASONS_YAOLING: SeasonWriting = {
           reply: `*She blinks at you over her knees.* “The interesting way?” *You lean over the rim and show her: a kiss to the eyelid, a kiss below the ear, a kiss at the corner of a sleepy mouth.* *Her eyes are very open now.* “Oh. Mm-hm. That would work.” *She thinks about it with great scientific seriousness.* “Shen Lian’s notes say repeated stimulus is the most reliable method.” *She tips her face up, and her lashes flutter closed on purpose.* “I think I’m dozing off again, Sunlight. Terribly. You’d better test it. For science.”`,
         },
         {
-          label: "He’s patient. He has slept long himself, once",
+          label: "I’m patient. I slept a long time once, too",
           reply: `*She opens her eyes properly.* “You have?” *You tell her a little: a long dark, and waking to a world that had forgotten your name, and finding it had kept going without you.* *She is quiet for a long time, which for her is a great deal of quiet.* “So you know.” *She reaches out and lays a damp hand flat on your chest, over the old roots she can always smell on you.* “Then I won’t be frightened. If I sleep a hundred years, you’ll be cross, and you’ll wait, and you won’t let them dig me up.” *She yawns.* “And I’ll wake you too, Sunlight. We’ll take turns.”`,
         },
       ],
@@ -102,7 +102,7 @@ export const SEASONS_YAOLING: SeasonWriting = {
       ask: `“Tell me your first spring, Sunlight. The very first one you remember. I showed you mine.”`,
       answers: [
         {
-          label: "This one. The first that counts is with her",
+          label: "This one. The first that counts is with you",
           reply: `*She opens her mouth to protest that it isn’t fair, that it’s cheating, that you must remember further back than that.* *Then she sees your face and shuts it again.* “This one,” *she repeats.* *The rain patters on the bamboo above you.* “You mean it. You actually mean it.” *Her leaves rustle all at once, loudly, and she goes pink to the tips of her ears.* “Mm-hm. Well. That’s very good soil, Sunlight. That’s the best soil anyone’s ever planted me in.” *She hides her face in your wet robe.* “Don’t look. I’m blooming. It’s embarrassing.”`,
         },
         {
@@ -127,11 +127,11 @@ export const SEASONS_YAOLING: SeasonWriting = {
       ask: `“I’m a person now. You said so. So why do I still hide when I hear baskets? Tell me what to do with an old fear that won’t wither.”`,
       answers: [
         {
-          label: "Hide here with him, as long as she likes",
+          label: "Hide here with me, as long as you like",
           reply: `*She blinks water out of her eyes.* “You’re not going to tell me to be brave?” *You tell her no. She has been brave for three hundred years. If she wants to hide behind a waterfall every summer for the next three hundred, you will bring the snacks.* *She stares at you, then bursts into wet, helpless laughter.* “The Sovereign of Cloudpeak. Hiding behind a fern curtain. From foragers.” *She wipes her eyes.* “Mm-hm. That’s it, then. It isn’t hiding any more if you’re here. It’s a picnic.” *She leans into you under the falls.* “I’ll bring the good snacks.”`,
         },
         {
-          label: "Walk out among them with him, tomorrow",
+          label: "Walk out among them with me, tomorrow",
           reply: `*She goes very still.* “Out. Among the baskets.” *You tell her: tomorrow, at noon, with you beside her, she will walk down the terrace path barefoot and greet every forager by name, and you will see which of them dares to look at her like an ingredient.* *She swallows.* “None of them would. Not with you there.” *A slow breath.* “That’s the point, isn’t it? To see none of them would.” *She looks at her scar, then at you, and her chin lifts.* “All right. Noon. But I’m bringing the grumpy root. He bites.”`,
         },
         {

@@ -86,15 +86,15 @@ export const SEASONS_CHIYUE: SeasonWriting = {
       ask: `“So tell me, boy, since I’ve told you mine: what was the coldest night of your whole long life, and who held on?”`,
       answers: [
         {
-          label: "The night Cloudpeak burned. No one held on.",
+          label: "The night Cloudpeak burned. No one held on",
           reply: `*She does not move.* *The cold comes in at the window round her, and she does not move.* “No one.” *She says it as she says the law: flatly, to keep anything soft out of it.* “Your own disciples. The ones you raised.” *You do not need to answer.* *She closes the window with one hand, very gently, as if it were a sleeping child’s door.* *Then she crosses the room and sits down beside you on the bearskin, close, and takes your hand in her ringed one, and holds on to it, hard, the way a girl once held a goat who bit.* “Late,” *she says roughly.* “Ten thousand years late. I know. Don’t you dare pity me for it.” *She doesn’t let go.*`,
         },
         {
-          label: "This one. Hold on to me.",
+          label: "This one. Hold on to me",
           reply: `*Her brows rise.* “This one? Boy, there’s a fire.” *You tell her there is a fire, and an open window, and a woman thirty thousand years old standing in the cold in black lace, and you would like to be held on to.* *She stares at you, and then the laugh comes up out of her, low and delighted.* “That’s not an answer. That’s a request.” *She leaves the window open, crosses the room, and pulls you up off the fur and into the fox stole with her, all at once, arms tight.* “There,” *she says into your hair.* “Holding on. If you bite, I won’t let go. I have form.” *She doesn’t, for a long time.*`,
         },
         {
-          label: "My first night reborn. I held on to myself.",
+          label: "My first night reborn. I held on to myself",
           reply: `*She turns from the window and looks at you properly, the way she looks at a jar in the Vault she has not yet tasted.* “Yourself.” *You tell her: a weak body in the ashes of your own mountain, rain, a name nobody remembered, and nothing to hold but the decision to get up.* *She is quiet a long moment.* “Then you and I are the same kind of stubborn,” *she says.* “Made, not born. On a ledge, in the cold, with nothing.” *A slow, fierce smile.* “Good. I was afraid you’d been brave by temperament. That’s so dull.” *She holds out a ringed hand.* “Come here. You held on to yourself long enough. Let someone else take a turn.”`,
         },
       ],
@@ -111,16 +111,16 @@ export const SEASONS_CHIYUE: SeasonWriting = {
       ask: `“What else could an old woman grow, boy, at my age? Name me something. I’ll plant it tomorrow.”`,
       answers: [
         {
-          label: "Old, beside me.",
+          label: "Old, beside me",
           reply: `*She looks at you for a long moment through the steam.* “Old.” *She tastes it.* “I’ve been old for twenty-nine thousand years, boy. I’m good at it.” *You tell her: not old alone. Old beside someone, the way a vine grows up a wall.* *Her eyes go very still.* *Then she pushes off from the rim and comes through the water to you, the wet gauze trailing, and settles against your chest as if she had always meant to.* “A vine on a wall,” *she murmurs.* “I’ll want a strong wall.” *She lays her head on your shoulder.* “Very well. Plant it. I’ll water it nightly and swear at it daily. That’s how I grow things.”`,
         },
         {
-          label: "A vineyard, out of spite. The Steward says you can’t.",
+          label: "A vineyard, to spite the Steward",
           reply: `*She laughs so loud the lily trembles in its pot.* “Spite!” *She splashes you, deliberately.* “You know me far too well.” *She leans back against the rim, delighted, weighing it like a war.* “A vineyard on the rubble. My exiles drinking something they grew instead of something I stole.” *Her eyes go bright.* “It would take a century. The Steward would resign; he’s never once sat down, he might fall over.” *She flicks water at you again.* “Fine. One cutting. In a pot. If it lives, a terrace. If the terrace lives, a hillside.” *A slow, wicked smile.* “You’ll carry the soil. I’ll supervise. That’s the order of things.”`,
         },
         {
-          label: "Something you could carry to someone below.",
-          reply: `*She goes very quiet in the water.* *The steam goes on curling; the lily goes on burning orange-gold on the rim.* “Below,” *she says, and the word has a great deal under it.* *You do not say a name. You do not need to.* *She looks at the lily a long time.* “A flower,” *she says at last.* “You could carry a flower down to a gorge without anyone having to say anything. It doesn’t talk. It doesn’t count days.” *Her voice is rough at the edges.* “That isn’t pity, boy. I’d have known. That’s gardening.” *She reaches over the rim and touches one petal with a crimson nail, very gently.* “Next spring, then. When there are two.”`,
+          label: "Something you could carry to someone below",
+          reply: `*She goes very quiet in the water.* *The steam goes on curling; the lily goes on burning orange-gold on the rim.* “Below,” *she says, and the word has a great deal under it.* *You do not say a name. You do not need to.* *She looks at the lily a long time.* “A flower,” *she says at last.* “You could carry a flower down to a gorge without anyone having to say anything. It doesn’t talk. It doesn’t count days.” *Her voice is rough at the edges.* “Don’t call it pity, boy. It’s gardening.” *She reaches over the rim and touches one petal with a crimson nail, very gently.* “Next spring, then. When there are two.”`,
         },
       ],
       close: `*The bath goes cool before either of you notices, and the rose gauze ends up draped over the lily’s pot like a veil, which she says it will resent.* *She takes you back to the crimson silk and the scattered petals and does not hurry anything at all.* *In the morning the lily has dropped one more petal onto her pillow, and she keeps it, and pretends she has not.*`,
@@ -136,15 +136,15 @@ export const SEASONS_CHIYUE: SeasonWriting = {
       ask: `“Go on, boy. What does the sea sound like? Not like a poet. Like someone who was there.”`,
       answers: [
         {
-          label: "Like breathing. Slow, and never stopping.",
+          label: "Like breathing. Slow, and never stopping",
           reply: `*She is quiet for so long that the ripples die away round her.* “Breathing,” *she says.* *You come down into the water behind her, put your arms round her waist, and breathe, slowly, against her back, the way the sea does on a calm night: in, and the long pull out.* *She goes very still.* “Again,” *she says roughly.* *You do it again.* “Oh,” *she says, and leans back against you, the rubies cold between you.* “Oh, yes. That’s it. That’s exactly it.” *Her hand finds yours on her stomach and holds it there.* “Don’t stop, boy. Thirty thousand years. Don’t you dare stop.”`,
         },
         {
-          label: "I won’t tell you. I’ll take you to hear it.",
+          label: "I won’t tell you. I’ll take you to hear it",
           reply: `*She turns round in the water, gold sliding, and stares at you.* “Take me.” *You tell her: down through the sky, to a beach, any beach, tonight if she likes, and she can stand in it to her waist and hear it for herself, and complain about the cold.* *Her crimson eyes are very bright.* “Do you know how long it is since I went below the sky for something I wanted, and not to break it?” *She does not wait for an answer.* *She wades to you, takes your face in her wet hands, and kisses you hard.* “Tomorrow. At dawn. I want to hear it wake up.” *A wicked smile.* “If there are pears on that beach, boy, you’ll deal with them.”`,
         },
         {
-          label: "Like a crowd that never finishes arguing.",
+          label: "Like a crowd that never finishes arguing",
           reply: `*She laughs, startled, and the dark water ripples out from her in rings.* “Arguing!” *You tell her: rushing in, certain of itself, falling over its own feet on the stones, dragging back out muttering, and coming in again louder, never once admitting it lost.* *She has turned round to listen, chin up, eyes half closed.* “Yes,” *she says slowly.* “Yes. It never shut up. My mother used to say it was the drowned arguing over who drowned first.” *She stops, and her eyes open wide.* “My mother used to say that.” *She puts a wet hand over her mouth.* “I had that, and I didn’t know I had it. Say it again, boy. The whole thing.”`,
         },
       ],
@@ -161,15 +161,15 @@ export const SEASONS_CHIYUE: SeasonWriting = {
       ask: `“If that’s what I climbed to say, boy: can you still want a rebel who was only ever a frightened girl asking why?”`,
       answers: [
         {
-          label: "Frightened, and climbing anyway. That’s the rebel.",
+          label: "Frightened, and climbing anyway. That’s the rebel",
           reply: `*She stares at you, and the lightning flickers between you.* “Anyway.” *You tell her a fearless girl would have stayed with her goats; it takes fear to climb for eleven days.* *She is silent a long time.* “Anyway,” *she says again, slowly, as if she had found the missing word on her palm.* “Not magnificent. Anyway.” *She takes your hand and lays it on her scarred palm, flat, palm to palm.* “That’s better than anything I ever wrote, boy. I’d have been ashamed of something grand.” *Her fingers close round yours.* “It aches less. Don’t you dare say anything kind about it. Just hold it.”`,
         },
         {
-          label: "Ask it again, at the desk. I’ll hold your coat.",
+          label: "Ask it again, at the desk. I’ll hold your coat",
           reply: `*Her eyes go wide and crimson and delighted.* “Again.” *You tell her: at the desk, when you get there. She’ll stand at your shoulder, and when you are done she can ask her question, aloud, to his face, and you will hold her coat for once.* *She laughs, low and fierce.* “‘Why me?’ To his face. After thirty thousand years.” *She considers it like a vintage.* “And if he hasn’t an answer, boy, I’ll have one out of him in a dialect he’s forgotten.” *She comes away from the window and pulls you up by your collar.* “Yes. I’ll ask. And then I’ll ask him why you, while I’m at it. I suspect it’s the same answer.”`,
         },
         {
-          label: "Heaven never answered. Let me.",
+          label: "Heaven never answered. Let me",
           reply: `*She goes very still, the robe slipping from one shoulder.* “You.” *You tell her: because she was the one who looked up from the page. Because on all those mountains she was the one who read it and said no.* *The storm flickers below; she does not move.* “That isn’t an answer to why it wrote me,” *she says at last, very low.* *You agree. It is an answer to why you would have.* *Her breath goes out of her in something that is almost a laugh and almost not.* “Thirty thousand years,” *she says,* “and the only one who ever answered was the boy who refused me.” *She takes your face in her scarred hand.* “It’s a good answer. I’ll keep it. Come here.”`,
         },
       ],

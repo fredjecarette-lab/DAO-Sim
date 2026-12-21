@@ -1,4 +1,4 @@
-// A piece to open the Forge's Refinery on (the Bag's “Refine at the Forge ›”): set before the jump, taken once.
+// A piece to open the Forge's Refinery on (the Bag's “Refine ›”): set before the jump, taken once.
 let pending: string | null = null;
 
 export const focusRefine = (uid: string) => {

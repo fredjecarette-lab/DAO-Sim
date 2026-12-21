@@ -49,7 +49,7 @@ export const UNWRITTEN_F: UnwrittenArc[] = [
         options: [
           {
             tone: "noble",
-            label: "Because the page was wrong to price them",
+            label: "Say they were never a cost",
             prompt: "“Because three thousand men are not a cost, Majesty. Neither are you.”",
             reply: "*She is silent for a long time.* “No one has ever told Us what We are not.” *Her gauntlet tightens on the armrest.* “Say it less often. We may come to rely on it.”",
             thought: "Not a cost. Not a footnote. I will need to hear it twice more before I believe it.",
@@ -74,7 +74,7 @@ export const UNWRITTEN_F: UnwrittenArc[] = [
         title: "The Queen Says I",
         sight: "The red twists loose from Qin Haoran’s and bends, glinting, toward yours",
         scene:
-          "*The star-readers return to court the week after the second duel, bringing a fresh proclamation and Qin Haoran. Whatever the lake left him, freedom, an ordinary life or a debt to you, the Script has borrowed his mouth for one more afternoon. His eyes shine a gilt not his own.*\n\n*He kneels below the ice throne before the whole court: ministers, the Snow Guard, Ying Xue at the door with her hand on her bow.*\n\n“Majesty. Twice the ice refused me. The stars say the third time is destiny’s.” *He holds out his hand.* “You are my fated consort. Come down.”\n\n*The court waits for the frost. It does not come.*\n\n*Queen Leng Shuang rises. She does not descend. The back of the hall leans in to hear her.*\n\n“I have been told my fate four times. By three uncles, and by the stars.” *The ministers stiffen: the Queen has said I, before them, for the first time in ten years.* “No one asked me. So hear it once. I do not choose you, Qin Haoran. I choose him.”\n\n*Her gauntleted hand points at you.*\n\n*The gilt goes out of the swordsman’s eyes like a lamp in wind. He looks to the high windows for his stars. It is noon. There are none.*\n\n*You rise, bow to him courteously, and tell him his cousin is waiting at the gate with a warm cloak and a very sharp sabre.*",
+          "*The star-readers return to court the week after the second duel, bringing a fresh proclamation and Qin Haoran. Whatever the lake left him, whether freedom, an ordinary life or a debt to you, the Script has borrowed his mouth for one more afternoon. His eyes shine a gilt not his own.*\n\n*He kneels below the ice throne before the whole court: ministers, the Snow Guard, Ying Xue at the door with her hand on her bow.*\n\n“Majesty. Twice the ice refused me. The stars say the third time is destiny’s.” *He holds out his hand.* “You are my fated consort. Come down.”\n\n*The court waits for the frost. It does not come.*\n\n*Queen Leng Shuang rises. She does not descend. The back of the hall leans in to hear her.*\n\n“I have been told my fate four times. By three uncles, and by the stars.” *The ministers stiffen: the Queen has said I, before them, for the first time in ten years.* “No one asked me. So hear it once. I do not choose you, Qin Haoran. I choose him.”\n\n*Her gauntleted hand points at you.*\n\n*The gilt goes out of the swordsman’s eyes like a lamp in wind. He looks to the high windows for his stars. It is noon. There are none.*\n\n*You rise, bow to him courteously, and tell him his cousin is waiting at the gate with a warm cloak and a very sharp sabre.*",
         options: [
           {
             tone: "noble",
@@ -270,7 +270,7 @@ export const UNWRITTEN_F: UnwrittenArc[] = [
         title: "Hinges Before Swords",
         sight: "Black still, but warm at the edges, like an ingot left too near the fire",
         scene:
-          "*A week into the new forge, the commissions board is full: every elder on the mountain wants a sword, a spear, a glaive with a very particular curve. You walk in, read the board, and pin a scrap of paper at the very top.*\n\n*Yan Ming squints at it.* “Twelve hoes for the lower terraces. One cracked wok, Spirit Kitchen. A hinge for the outer disciples’ schoolroom door.” *She turns.* “You’ve got the woman who forged Feng Ling’s war-crown, and you want hinges.”\n\n*You say the schoolroom door has banged all week and the students can’t hear their lessons. The swords can wait. Nobody is fighting this week.*\n\n*She stares at you, then at the board, then at you again, as if you were a blade that came out of the quench a colour she didn’t expect.*\n\n“The Wastes say you buy smiths and work them till they crack.” *She weighs the hinge stock in her palm.* “Every warlord who ever paid me wanted something that kills. Every one. Even the nice ones.”\n\n*She hammers the hinge in twenty minutes and fits it herself. You hear her laugh all the way up at the forge when the door closes without a sound.*\n\n*When she comes back she sits on the anvil, arms folded.* “All right, Sovereign. What are you? Because a monster doesn’t care about doors.”",
+          "*A week into the new forge, the commissions board is full: every elder on the mountain wants a sword, a spear, a glaive with a very particular curve. You walk in, read the board, and pin a scrap of paper at the very top.*\n\n*Yan Ming squints at it.* “Twelve hoes for the lower terraces. One cracked wok, Spirit Kitchen. A hinge for the outer disciples’ schoolroom door.” *She turns.* “You’ve got the woman who forged Feng Ling’s war-crown, and you want hinges.”\n\n*You say the schoolroom door has banged all week and the students can’t hear their lessons. The swords can wait. Nobody is fighting this week.*\n\n*She stares at you, then at the board, then at you again, as if you were a blade that came out of the quench a colour she didn’t expect.*\n\n“The Wastes say you buy smiths and work them till they crack.” *She weighs the hinge stock in her palm.* “Every warlord who ever paid me wanted something that kills. Every one. Even the nice ones.”\n\n*She hammers out the hinge before her tea goes cold and fits it herself. You hear her laugh all the way up at the forge when the door closes without a sound.*\n\n*When she comes back she sits on the anvil, arms folded.* “All right, Sovereign. What are you? Because a monster doesn’t care about doors.”",
         options: [
           {
             tone: "noble",
@@ -317,7 +317,7 @@ export const UNWRITTEN_F: UnwrittenArc[] = [
           },
           {
             tone: "villain",
-            label: "Admit you’d like Heaven to want and never get",
+            label: "Say Heaven can go on wanting it",
             prompt: "“Heaven wants that halberd badly. I’d like it to go on wanting, and never get.”",
             reply: "*Her eyes narrow, and the smith’s grin comes back slowly.* “Spite.” *She nods.* “Good. Spite’s a fine fuel. Burns hot and long.”",
             thought: "Not just mercy, then. Spite too. I can work with spite.",

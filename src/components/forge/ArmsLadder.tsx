@@ -273,7 +273,7 @@ const TierDetail: React.FC<{ l: Ladder; t: LadderTier }> = ({ l, t }) => {
           <StatTile label="Defence" value={`${formatNum(t.set.defense)}${mine ? gain(t.set.defense, mine.set.defense) : ""}`} tone="jade" />
           <StatTile label="Health" value={`${formatNum(t.set.hp)}${mine ? gain(t.set.hp, mine.set.hp) : ""}`} />
         </div>
-        <p className="mt-1 text-[11px] text-ink-3">Plain pieces · before rarity and tempering · {SKILL_DEFS[l.style].name} weapon</p>
+        <p className="mt-1 text-[11px] text-ink-3">Plain, untempered · {SKILL_DEFS[l.style].name} weapon</p>
       </section>
 
       <section>
@@ -308,8 +308,8 @@ const TierDetail: React.FC<{ l: Ladder; t: LadderTier }> = ({ l, t }) => {
 
       <p className="rounded-lg border border-ink-2/15 px-2.5 py-2 text-[12px] leading-snug text-ink-2">
         {t.regionOpen
-          ? `Drops in ${t.region} · Artifact Forge makes it from the region’s spoils`
-          : `Opens with ${t.region} · its realm and the guardian before it, or a hunting writ`}
+          ? `Drops in ${t.region} · forged from its spoils`
+          : `Opens with ${t.region} · or a hunting writ`}
       </p>
     </div>
   );

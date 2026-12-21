@@ -1240,7 +1240,7 @@ export const ENCOUNTER_DECK: Encounter[] = [
         qi: 50,
         stones: 55,
         infamy: 10,
-        msg: "The hero arrived for his tragedy and found you already playing his part. The province now tells the story with you as its savior.",
+        msg: "The hero arrived for his tragedy and found you already playing his part. The province now tells the story with you as its saviour.",
       },
       {
         tag: "[Neutral] Buy a bowl of noodles and watch",
@@ -2747,11 +2747,13 @@ export function bondGate(companion: Companion, state?: GameState): BondGate {
   if (!pending.length) return { title: male ? "Sworn brothers for life" : "Her heart is wholly yours", needs: [] };
   const titleOf = (m: MilestoneSceneDef) => {
     const i = ms.indexOf(m);
-    if (male) return m.kind === "elevation" ? "Sworn brother" : i === 0 ? "Deeper brotherhood" : i === 1 ? "Moonlit blade spar" : m.title;
+    // A scene's own title, without its "Milestone III:" heading (read as a name in “Ready: …”).
+    const own = m.title.replace(/^Milestone [IVXL]+:\s*/, "");
+    if (male) return m.kind === "elevation" ? "Sworn brother" : i === 0 ? "Deeper brotherhood" : i === 1 ? "Moonlit blade spar" : own;
     if (m.kind === "kiss") return "First kiss";
     if (m.kind === "elevation") return "Concubine or Dao Partner";
     if (m.isFadeToBlack) return "A night together";
-    return i === 0 ? "Flirting" : m.title;
+    return i === 0 ? "Flirting" : own;
   };
   const needsOf = (m: MilestoneSceneDef): BondGateNeed[] => [
     need(male ? "Brotherhood" : "Affection", companion.affection, m.reqAffection),
@@ -2768,7 +2770,7 @@ export function bondGate(companion: Companion, state?: GameState): BondGate {
   if (ready) {
     const t = titleOf(ready);
     const note =
-      t === "First kiss" ? "Ready: share your first kiss" : t === "A night together" ? "Ready: a night together awaits" : `Ready: ${t.toLowerCase()} awaits`;
+      t === "First kiss" ? "Ready: share your first kiss" : t === "A night together" ? "Ready: a night together awaits" : `Ready: ${t}`;
     return { title: t, needs: [], note };
   }
   const next = pending[0];

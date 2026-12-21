@@ -380,7 +380,7 @@ export function claimRegalia(state: GameState, realmId: string, slot: RegaliaSlo
       log: appendLog(
         state.log,
         state.day,
-        held ? `${her?.name ?? "She"} ascended your ${held.baseName ?? held.name}: ${gear.name}.` : `${her?.name ?? "She"} granted you ${gear.name} from ${court?.courtName ?? "her treasury"}.`
+        held ? `${her?.name ?? "She"} raised your ${held.baseName ?? held.name} to ${gear.name}.` : `${her?.name ?? "She"} granted you ${gear.name} from ${court?.courtName ?? "her treasury"}.`
       ),
     },
   };

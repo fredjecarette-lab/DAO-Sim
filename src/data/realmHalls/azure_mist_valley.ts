@@ -132,7 +132,7 @@ export const REALM_HALL_AZURE_MIST_VALLEY: RealmHallDef = {
     {
       id: "yunxi_s_tea",
       placeId: "terraces",
-      text: "*Halfway down the terraces a family waves you onto their wall for tea, and the grandmother fills the guardian’s cup first, as custom demands.* *Yun Xi slides it across to you without a word.* *The grandmother looks at the cup, then at the Fairy, then at you, and fills the second cup very slowly.* “Fairy,” *she says,* “you have never once given away your cup.” “I have never once had anyone to give it to.” *Yun Xi sips the second cup, perfectly composed.* *By the time you reach the next wall, the family behind you is already shouting the news down the hill.*",
+      text: "*Halfway down the terraces a family waves you onto their wall for tea, and the grandmother fills the guardian’s cup first, as custom demands.* *Yun Xi slides it across to you without a word.* *The grandmother looks at the cup, then at the Fairy, then at you, and fills the second cup very slowly.* “Fairy,” *she says,* “you have never once given away your cup.” *Yun Xi does not look up.* “I have never once had anyone to give it to.” *Yun Xi sips the second cup, perfectly composed.* *By the time you reach the next wall, the family behind you is already shouting the news down the hill.*",
     },
     {
       id: "yunxi_s_cloudpeak",
@@ -147,7 +147,7 @@ export const REALM_HALL_AZURE_MIST_VALLEY: RealmHallDef = {
     {
       id: "yunxi_s_stele",
       placeId: "stele",
-      text: "*A terrace girl is tracing the stele with a wet finger, sounding out the old story, and stops at the gap where the saint’s name should be.* “What does it say there, Fairy?” *Yun Xi kneels beside her.* “No one knows. Someone cut it out.” “Why?” “Because they were jealous.” *The girl considers this, then turns to you with great seriousness.* “Can you read it, Sect Master?” *Yun Xi does not look at you. She is very carefully not looking at you.* *You tell the girl it says: someone who was thirsty once.* *The girl nods, satisfied, and runs off. Yun Xi stays kneeling a long while.*",
+      text: "*A terrace girl is tracing the stele with a wet finger, sounding out the old story, and stops at the gap where the saint’s name should be.* “What does it say there, Fairy?” *Yun Xi kneels beside her.* “No one knows. Someone cut it out.” *The girl frowns.* “Why?” *Yun Xi hesitates.* “Because they were jealous.” *The girl considers this, then turns to you with great seriousness.* “Can you read it, Sect Master?” *Yun Xi does not look at you. She is very carefully not looking at you.* *You tell the girl it says: someone who was thirsty once.* *The girl nods, satisfied, and runs off. Yun Xi stays kneeling a long while.*",
     },
     {
       id: "yunxi_s_game",

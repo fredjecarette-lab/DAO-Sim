@@ -10,7 +10,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       text: "Snow begins to fall on the ridge, slow and fat as moths. Ye Mo stops and holds out her palm, watching the flakes melt on her gilded nails with the look she usually saves for poisoners. She has seen snow twice, she tells you: once through the bars of a tribute cage on the road south, and once when a rival duke had a cartload of it dragged down into the Abyss to mock her. “I had him buried in it. It seemed the polite reply.”",
       choices: [
         { label: "Put your outer robe around her shoulders", tone: "right", r: 2, qi: 18, trust: 4, msg: "She wore it all the way down and somehow made it look like a coronation mantle." },
-        { label: "Catch a flake on her lashes and tell her to keep still", tone: "demon", d: 2, qi: 20, affection: 5, msg: "She kept still, which no one has ordered her to do in twelve centuries, and smiled the whole time." },
+        { label: "Tell her to hold still: snow on her lashes", tone: "demon", d: 2, qi: 20, affection: 5, msg: "She kept still, which no one had dared order her to do in twelve centuries, and smiled the whole time." },
         { label: "Show her how to pack a snowball", tone: "neutral", qi: 22, affection: 3, trust: 2, msg: "Her first snowball hit you squarely in the ear, and she called it a diplomatic incident." },
       ],
     },
@@ -44,7 +44,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       text: "At sunset you sit on a ledge above a mortal village while its lamps come on, one window at a time. Ye Mo watches them with her chin on her knees, the way no court has ever seen her sit. “Before the cage, someone braided my hair and hummed. I don't remember her face. I remember three notes.” She hums them, low, and stops. “I have listened to every musician in the Abyss for twelve centuries. None of them has played the fourth.”",
       choices: [
         { label: "Hum the three notes back to her, softly", tone: "right", r: 2, qi: 20, trust: 5, affection: 3, msg: "She closed her eyes while you hummed, and did not tell you to stop until the stars were out." },
-        { label: "Promise to find the fourth if you rob every court", tone: "demon", d: 2, qi: 18, affection: 6, msg: "She said that was the most romantic threat she had heard in a millennium, and leaned against your shoulder." },
+        { label: "Vow to rob every court for the fourth note", tone: "demon", d: 2, qi: 18, affection: 6, msg: "She said that was the most romantic threat she had heard in a millennium, and leaned against your shoulder." },
         { label: "Sit with her until the last lamp goes out", tone: "neutral", qi: 30, affection: 2, trust: 3, skillXp: { skill: "meditation", amount: 30 }, msg: "Neither of you spoke again, and the village went dark one window at a time below you." },
       ],
     },
@@ -57,7 +57,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       title: "A Crane Named Patience",
       text: "A skein of cranes passes low over the misty ridge, calling. Shen Yi stops dead and counts them under her breath, as the Sword Pavilion's foundlings were taught. Each child there was given a crane to tend, she explains; hers was lame in one leg and bit every elder but her. “Her name was Patience. At this one's sword-oath she bit the Grand Elder on the ear.” A pause. “This one was punished for laughing. It was worth the punishment.”",
       choices: [
-        { label: "Ask what became of Patience", tone: "right", r: 1, qi: 18, trust: 4, msg: "Patience lived to a great age, she said, and still has grain sent to her nest every spring." },
+        { label: "Ask what became of Patience", tone: "right", r: 1, qi: 18, trust: 4, msg: "Patience lived to a great age, she said, and her old nest is still sent grain every spring." },
         { label: "Tell her you would have bitten the Elder too", tone: "demon", d: 1, qi: 20, affection: 4, msg: "She tried very hard to look disapproving and failed for most of a li." },
         { label: "Scatter rice to call the cranes down", tone: "neutral", qi: 22, affection: 2, trust: 2, msg: "Two cranes landed on the trail and Shen Yi bowed to them with full Pavilion form." },
       ],
@@ -79,10 +79,10 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       minAffection: 35,
       look: "winter",
       title: "The Plum-Blossom Quilt",
-      text: "A wild plum blooms against the late snow on the ridge. Shen Yi touches the hilt of her sword, where a scrap of faded cloth is wound beneath the binding. “This one was found on the Pavilion steps in a quilt with plum blossoms on it.” Her voice stays level. “As a child, every woman in a plum-blossom robe might have been her. At nine, this one followed one for half a day. She was a fishmonger. She gave me a fish.”",
+      text: "A wild plum blooms against the late snow on the ridge. Shen Yi touches the hilt of her sword, where a scrap of faded cloth is wound beneath the binding. “This one was found on the Pavilion steps in a quilt with plum blossoms on it.” Her voice stays level. “To a foundling, every woman in a plum-blossom robe might have been the one. At nine, this one followed one for half a day. She was a fishmonger. She gave this one a fish.”",
       choices: [
         { label: "Say whoever left her chose those steps with care", tone: "right", r: 2, qi: 20, trust: 5, msg: "She looked at the plum tree a long time, and bowed to it before you walked on." },
-        { label: "Tell her she belongs to Cloudpeak now, quilt and all", tone: "demon", d: 2, qi: 18, affection: 5, msg: "She went scarlet to the ears and said that was a very forward claim, without disputing it." },
+        { label: "Say she's Cloudpeak's now, quilt and all", tone: "demon", d: 2, qi: 18, affection: 5, msg: "She went scarlet to the ears and said that was a very forward claim, without disputing it." },
         { label: "Ask what she did with the fish", tone: "neutral", qi: 22, affection: 3, trust: 2, msg: "She admitted, very gravely, that she had tried to raise it, and that it had not been a success." },
       ],
     },
@@ -93,7 +93,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       text: "Autumn leaves turn in an eddy of a mountain stream. Shen Yi kneels, folds a page from her rite-book into a little boat and sets it on the water. “There was a girl at the Pavilion, Xiao Ru. We sailed these in the cistern at night.” She watches it go. “She failed the trials at ten and was sent below. We were ordered not to say goodbye.” Her hands are very still. “This one obeyed. It is the rule I regret most.”",
       choices: [
         { label: "Offer to have the Shadow Hall look for her", tone: "right", r: 2, qi: 18, trust: 6, msg: "She said yes, then no, then yes, and held your sleeve the whole time she was deciding." },
-        { label: "Say you would have broken that rule, and still would", tone: "demon", d: 2, qi: 20, affection: 6, msg: "She looked at you with wet, furious eyes and leaned her head on your shoulder anyway." },
+        { label: "Say you'd have broken that rule, and still would", tone: "demon", d: 2, qi: 20, affection: 6, msg: "She looked at you with wet, furious eyes and leaned her head on your shoulder anyway." },
         { label: "Fold a second boat and set it beside hers", tone: "neutral", qi: 24, affection: 3, trust: 3, msg: "The two boats rode the current together round the bend, and she did not look away until they were gone." },
       ],
     },
@@ -143,7 +143,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       text: "Below the autumn ridge a mortal village is lighting lanterns for its harvest feast, and singing drifts up the slope. Qing Mo stops. “That song. The Tribunal had me write their lantern festival out of the Annals when I was nineteen. My first correction.” She listens, very still. “They forgot it, and I remembered it for them, alone, for six hundred years.” Her voice catches on the next line. “They have written it back themselves. Without any ink at all.”",
       choices: [
         { label: "Take her down to hear it close", tone: "right", r: 2, qi: 18, trust: 5, affection: 3, msg: "She stood at the edge of the lantern light and mouthed every word with them." },
-        { label: "Tell her the past is yours to rewrite now, together", tone: "demon", d: 2, qi: 20, affection: 6, msg: "She took your hand and held it like a brush she meant to use." },
+        { label: "Say you'll rewrite the past together", tone: "demon", d: 2, qi: 20, affection: 6, msg: "She took your hand and held it like a brush she meant to use." },
         { label: "Write the song down so it cannot be lost again", tone: "neutral", qi: 20, affection: 2, trust: 3, skillXp: { skill: "scribing", amount: 35 }, msg: "She refused her star-dust ink and used plain soot, so the song would belong to them." },
       ],
     },
@@ -158,7 +158,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       text: "A wild mulberry overhangs the summer trail, heavy with dark fruit. Empress Hua Qing plucks a leaf, crushes it and breathes in. “Before I was crowned, I fed silkworms. My house was minor and the worms were most of its fortune.” She lets the leaf fall. “They were the last subjects I ever had who did not flatter me. They simply ate, and judged the leaves. I have been trying to run a court like that ever since.”",
       choices: [
         { label: "Ask her to show you how she fed them", tone: "right", r: 1, qi: 18, trust: 4, msg: "She sorted a handful of leaves by age with brisk, practised fingers, and looked young doing it." },
-        { label: "Tell her you would make a poor silkworm and worse subject", tone: "demon", d: 2, qi: 20, affection: 5, msg: "She agreed, at length and in detail, and seemed to enjoy every word of it." },
+        { label: "Say you'd make a poor silkworm, and worse subject", tone: "demon", d: 2, qi: 20, affection: 5, msg: "She agreed, at length and in detail, and seemed to enjoy every word of it." },
         { label: "Pick mulberries for the road", tone: "neutral", qi: 16, affection: 2, trust: 2, skillXp: { skill: "foraging", amount: 25 }, msg: "Her fingertips were purple by the summit, and she forbade you to mention it at court." },
       ],
     },
@@ -228,7 +228,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       title: "Reading the Drop",
       text: "The trail narrows to a ledge above a gorge, and Xing Lan presses her back to the rock. Her voice stays crisp. Her knuckles do not. “Five hundred years on the highest spires in the world, and I have never once looked down. One reads the sky. One does not read the drop.” She edges forward. “Mo Qing thinks I prefer the dome for the acoustics. If you tell him otherwise, I will know before you do it.”",
       choices: [
-        { label: "Walk on the outside and let her keep the wall", tone: "right", r: 2, qi: 18, trust: 5, msg: "She said she disliked being protected, and kept the wall the whole way across." },
+        { label: "Walk on the outside and let her keep the wall", tone: "right", r: 2, qi: 18, trust: 5, msg: "She informed you she needed no shield, and kept the wall the whole way across." },
         { label: "Take her hand and have her look down once", tone: "demon", d: 2, qi: 20, affection: 5, msg: "She looked, swore in an archaic Starfall dialect, and did not let go until the trail widened." },
         { label: "Describe the view below in dull detail", tone: "neutral", qi: 22, affection: 2, trust: 3, msg: "By your fourth tedious shrub the ledge was behind you, and she was laughing despite herself." },
       ],
@@ -240,7 +240,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       text: "On a clear night a meteor shower crosses the sky above the ridge, and Xing Lan lies on the cold grass to watch it, uncatalogued. “I was born the night one of those fell. The next spring an orchid grew in the crater, and my mother named me for it.” A streak of light crosses her face. “The Court renamed me Heaven's Daughter. I liked the orchid better.” She keeps her eyes on the sky. “I should like to be called something small. By someone.”",
       choices: [
         { label: "Call her Lan, quietly, and nothing grander", tone: "right", r: 2, qi: 20, trust: 4, affection: 4, msg: "She went very still, then said it again under her breath, as if checking the spelling." },
-        { label: "Tell her she will be called yours, small enough", tone: "demon", d: 2, qi: 18, affection: 6, msg: "She said that was presumptuous, and moved her head onto your shoulder to argue the point." },
+        { label: "Say you'll call her yours; that's small enough", tone: "demon", d: 2, qi: 18, affection: 6, msg: "She said that was presumptuous, and moved her head onto your shoulder to argue the point." },
         { label: "Watch for the next star and name it first", tone: "neutral", qi: 28, affection: 2, trust: 3, skillXp: { skill: "meditation", amount: 30 }, msg: "You called three before she did, and she accused you of reading a draft she had not seen." },
       ],
     },

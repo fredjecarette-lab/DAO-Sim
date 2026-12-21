@@ -81,7 +81,7 @@ export const SEASONS_LIUQING: SeasonWriting = {
           reply: `*She turns on the cushions to look at you properly.* “Sleep.” *She says it as though it were a foreign word.* “On the longest night of the year. With me in this.” *A hum, uncertain.* “Men paid a fortune for this night and never once slept through it.” *You tell her that is precisely why.* *She is quiet a while, the ice shining beyond her.* “I’ve never slept beside anyone who wasn’t paying for the privilege, or a frightened girl in a hold.” *She pulls a fur over you both and fits herself against your side, warm hands tucked under your arm.* “Very well. But you’ll wake me for the dawn.”`,
         },
         {
-          label: "Everything, slowly. And he’ll claim the morning too",
+          label: "Everything, slowly, and the morning too",
           reply: `*Her eyes darken with pleasure.* “Everything.” *A slow hum.* “And the morning. Greedy man.” *She rises up onto her knees among the cushions, the gauze skirt sliding.* “No one ever booked the morning, my dear. It was the one hour that was always mine: when the last guest had gone and I could take off my face.” *She reaches back and loosens the dudou’s single knot.* “I’ll give it to you. Three conditions: you don’t hurry, you don’t leave before it’s light, and you look at me when the paint’s off.” *She smiles.* “I only mean the third.”`,
         },
         {
@@ -106,7 +106,7 @@ export const SEASONS_LIUQING: SeasonWriting = {
           reply: `*She turns to you so quickly the lark startles, and resettles.* “And the window.” *You tell her: the cage, the window, the gate, the road down the mountain, every one of them open, every morning, for as long as she lives. Not because you want her gone. Because you want to know, every day, that she chose to be here.* *Her eyes fill and she laughs at herself for it.* “Every morning. That’s a great many open windows, patron. I’ll catch a chill.” *She leans into you, gauze and all.* “Leave them open. I’ll close them myself, from the inside.”`,
         },
         {
-          label: "No cage. But he would follow wherever she flew",
+          label: "No cage. But you’d follow wherever she flew",
           reply: `*Her brows lift.* “Follow me.” *A low, delighted hum.* “The Sovereign of Cloudpeak, trailing a courtesan across the provinces like a besotted poet.” *You tell her a poet would lose her by the second province. You would not.* *She considers this with real professional interest.* “That isn’t an open cage, my dear. That’s a very long leash.” *Then, softer, her fingers tangling in yours on the rail:* “I find I don’t mind it. I’ve worn leashes. This feels more like being missed.” *She tugs you back in from the balcony.* “Come and miss me closer.”`,
         },
         {
@@ -127,12 +127,12 @@ export const SEASONS_LIUQING: SeasonWriting = {
       ask: `“Tell me something about you I can’t use, my dear. Not sell, not trade, not keep in my sleeve. Something perfectly useless.”`,
       answers: [
         {
-          label: "That he watches her laugh before she does",
+          label: "You always see her laugh coming",
           reply: `*She stands up in the river, water streaming from her shoulders.* “Before I do?” *You tell her: there is a moment before she laughs, when her mouth goes still and her eyes give her away, and you have watched for it at every banquet since the first. You know it is coming a breath before the room does.* *She stares at you.* “That’s useless,” *she says, unsteadily.* “That’s entirely useless. No one would pay a copper for that.” *She is smiling, the still-mouthed moment arriving as you watch.* “Oh, you wretch. You’re doing it now.” *And she laughs, helplessly, into the dark river.*`,
         },
         {
-          label: "What he means to do when she leaves the river",
-          reply: `*A slow, wicked hum.* “Is that useless, my dear?” *You lean close and tell her, quietly and in some detail, beginning at the wet gauze and continuing at leisure.* *She listens with her head tilted, the way she listens to a drunken elder confess his sins, and her colour rises with every item.* “Three things,” *she murmurs when you finish.* “I counted seven.” *She wades past you to the skiff and hooks her elbows over the side, looking back over her wet shoulder.* “You’re right. That’s of no use to anyone at all. Except me.”`,
+          label: "What you’ll do when she leaves the river",
+          reply: `*A slow, wicked hum.* “Is that useless, my dear?” *You lean close and tell her, quietly and in some detail, beginning at the wet gauze and continuing at leisure.* *She listens with her head tilted, the way she listens to a drunken elder confess his sins, and her colour rises with every item.* “Three things, you said,” *she murmurs when you finish.* “I counted seven.” *She wades past you to the skiff and hooks her elbows over the side, looking back over her wet shoulder.* “You’re right. That’s of no use to anyone at all. Except me.”`,
         },
         {
           label: "An old song no one living remembers",
@@ -152,11 +152,11 @@ export const SEASONS_LIUQING: SeasonWriting = {
       ask: `“When I’m grey, my dear, and my hands shake pouring, and nobody tells me anything any more, shall we say you’ll still come up these stairs? And not out of kindness?”`,
       answers: [
         {
-          label: "He will pour, when her hands shake",
+          label: "You’ll pour when her hands shake",
           reply: `*She looks at you a long moment.* *You take the jug from the floor where she set it and pour for her, as you did once at a banquet, when you made her spill for the first time in her life.* “When your hands shake, I’ll pour. When mine do, you will.” *She takes the cup, and her fingers are not quite steady now.* “You remember that.” *Her voice is thin.* “The elder’s lap. I made him pay for the robe.” *She drinks, and sets the cup aside, and draws you down onto the daybed beside her.* “Very well. That isn’t kindness. That’s a bargain. I can live with a bargain.”`,
         },
         {
-          label: "He’ll want her more, grey and wicked",
+          label: "You’ll want her more, grey and wicked",
           reply: `*Her mouth curves despite herself.* “More.” *You tell her a girl of twenty knows ten secrets and blushes at three. A woman of sixty will know everyone’s, and will be unbearable about it, and you intend to be in the front row.* *She laughs, low.* “Grey and wicked.” *She draws one stockinged foot slowly up your leg.* “I’ll be dreadful, my dear. I’ll terrorise your grandchildren’s suitors. I’ll know the price of every elder in the provinces and charge you double.” *She pulls you down by your collar.* “Start practising for it now. I insist.”`,
         },
         {

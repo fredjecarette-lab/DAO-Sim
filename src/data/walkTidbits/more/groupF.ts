@@ -9,7 +9,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       title: "Resin and Lies",
       text: "Late summer, and the pines along the trail weep amber. Ying Xue pries a bead of resin loose with her knife and pops it in her mouth. “Ranger gum. Chewed it since I was four.” She works her jaw. “Lu said it glues your teeth shut if you lie. Ate the band's honey once. Said a bear did it.” Sniff. “Chewed a week, waiting to stick. Owned up on the eighth day.” Deadpan: “Bear never confessed.”",
       choices: [
-        { label: "Chew a bead yourself and tell her one true thing", tone: "right", r: 2, qi: 18, trust: 4, msg: "She listened, chewing, and pronounced your teeth still free, which by ranger law made you honest." },
+        { label: "Chew a bead and tell her one true thing", tone: "right", r: 2, qi: 18, trust: 4, msg: "She listened, chewing, and pronounced your teeth still free, which by ranger law made you honest." },
         { label: "Lie outrageously and see if your jaw sticks", tone: "demon", d: 2, qi: 20, affection: 5, msg: "Your jaw stayed loose, and she sniffed that Lu's rule only ever worked on rangers under ten." },
         { label: "Gather clean resin for her knife grips", tone: "neutral", qi: 22, affection: 2, trust: 2, skillXp: { skill: "foraging", amount: 25 }, msg: "You filled a pouch with clean amber, and she used it to reseat the grips of both her knives." },
       ],
@@ -22,8 +22,8 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       text: "The first snow of the year comes down on the ridge, slow and fat, and Ying Xue stops dead in it. “Rangers don't count birthdays. Mine got lost.” She sniffs the flakes. “Lu picked one. First snow. Every year he found me something. Owl feather. Good flint. Once a whole hare, cooked.” She brushes snow off her sleeve. “Nobody's known the day since the tomb.” A beat. “Queen doesn't. Don't make it a feast.”",
       choices: [
         { label: "Give her the best thing you carry, unwrapped", tone: "right", r: 2, qi: 20, trust: 5, msg: "She turned your gift over twice, sniffed it, and tucked it inside her collar without a word." },
-        { label: "Swear she gets a gift every first snow, from you", tone: "demon", d: 2, qi: 22, affection: 5, msg: "She called it a dangerous promise in snow country, and looked at the sky as if counting winters." },
-        { label: "Snare her a hare before the snow fills the runs", tone: "neutral", qi: 24, affection: 2, trust: 2, skillXp: { skill: "hunting", amount: 30 }, msg: "Your snare took a fat hare at dusk, and she cooked it exactly the way Lu used to, badly." },
+        { label: "Swear her a gift every first snow", tone: "demon", d: 2, qi: 22, affection: 5, msg: "She called it a dangerous promise in snow country, and looked at the sky as if counting winters." },
+        { label: "Snare her a hare for her birthday", tone: "neutral", qi: 24, affection: 2, trust: 2, skillXp: { skill: "hunting", amount: 30 }, msg: "Your snare took a fat hare at dusk, and she cooked it exactly the way Lu used to, badly." },
       ],
     },
     {
@@ -32,8 +32,8 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       title: "When the Nose Goes",
       text: "Spring rain on the lower trail, and Ying Xue has a head cold. She sniffs the air for the twentieth time and gets nothing, and her face, which never moves, moves. “Old Tuo was the band's best nose. Forty years. Then it went.” She wipes her nose on her sleeve. “Ranger who can't smell can't hunt. He walked out on the ice one night. Nobody stopped him.” Quiet: “Three days mine's been gone. Feels like the tomb.”",
       choices: [
-        { label: "Tell her you keep her for herself, not her nose", tone: "right", r: 3, qi: 22, trust: 5, msg: "She stared at the rain a long while, then said “Stupid cat,” and leaned her shoulder on yours." },
-        { label: "Promise to drag her back off any ice she walks on", tone: "demon", d: 2, qi: 24, affection: 5, msg: "“You would,” she said, almost pleased, and kept hold of your sleeve until the rain stopped." },
+        { label: "Say you keep her for herself, not her nose", tone: "right", r: 3, qi: 22, trust: 5, msg: "She stared at the rain a long while, then said “Stupid cat,” and leaned her shoulder on yours." },
+        { label: "Promise to drag her back off the ice", tone: "demon", d: 2, qi: 24, affection: 5, msg: "“You would,” she said, almost pleased, and kept hold of your sleeve until the rain stopped." },
         { label: "Brew her pine-needle tea for the cold", tone: "neutral", qi: 26, affection: 3, trust: 2, skillXp: { skill: "alchemy", amount: 25 }, msg: "By the second cup she sneezed, caught woodsmoke from a village a li off, and very nearly smiled." },
       ],
     },
@@ -43,7 +43,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       title: "Thirty-Three Nights",
       text: "Night on the high ledge, the stars hard and close, and Ying Xue lies with her head on your knee, not asleep. “Tomb taught me to wake every hour. Check the door. Check the dark.” Sniff. “Did it four years after. In the lodge. At the Citadel. Every hour.” She is quiet a long time. “Thirty-three nights now, I sleep straight through. Counted.” Her hand finds your wrist and stays. “Only when you're in the room, Big Cat. Thought you should know.”",
       choices: [
-        { label: "Stay still and keep watch so she can sleep now", tone: "right", r: 2, qi: 28, affection: 3, trust: 3, msg: "She slept on the ledge until the stars turned, and did not once wake to check the dark." },
+        { label: "Keep watch so she can sleep", tone: "right", r: 2, qi: 28, affection: 3, trust: 3, msg: "She slept on the ledge until the stars turned, and did not once wake to check the dark." },
         { label: "Tell her every night from now on, then", tone: "demon", d: 2, qi: 26, affection: 6, msg: "She sniffed, said that was the greediest thing a cat ever said, and did not argue." },
         { label: "Ask what she dreams, now she sleeps through", tone: "neutral", qi: 30, affection: 2, trust: 3, msg: "“Snow, and tracks, and you at the end of them,” she said, already half asleep." },
       ],
@@ -58,7 +58,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       title: "Minister of the Archives",
       text: "A white stoat darts across the snowy trail, stops, and stands up to stare at you both. Leng Shuang stares back. “In Our tenth winter a stoat lived in the Citadel archives. We named him Minister Fang.” She watches it go. “We fed him from Our own plate. He sat beside Us while the uncles held council.” A pause long enough to freeze. “He bit the chancellor once. He was the only minister We ever had who did not lie. That is all.”",
       choices: [
-        { label: "Leave a strip of dried meat on a rock for it", tone: "right", r: 1, qi: 18, trust: 4, msg: "The stoat crept back for it, and the Queen watched until it was gone, as if granting an audience." },
+        { label: "Leave a strip of dried meat for it", tone: "right", r: 1, qi: 18, trust: 4, msg: "The stoat crept back for it, and the Queen watched until it was gone, as if granting an audience." },
         { label: "Ask whether you may apply for Minister Fang's post", tone: "demon", d: 2, qi: 20, affection: 5, msg: "“You bite more often,” she said, and walked on with the corner of her mouth not quite under command." },
         { label: "Follow its tracks to see where it dens", tone: "neutral", qi: 22, affection: 2, trust: 2, skillXp: { skill: "hunting", amount: 25 }, msg: "The tracks led to a hollow under a pine, and she declared the den properly appointed for a minister." },
       ],
@@ -70,7 +70,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       title: "A Copper Short",
       text: "Market day in the village below, and the noise of it climbs the ridge. Leng Shuang stops to listen. “At nineteen We left the Citadel in a maid's cloak. One night only. The uncles never learned of it.” Her gaze stays on the stalls. “We wished to buy a sugar crane. We had never paid for anything. We were one copper short.” A long silence. “The old man gave it to Us for nothing. He said I frowned too prettily to be poor.”",
       choices: [
-        { label: "Go down and buy her a sugar crane, paid in full", tone: "right", r: 2, qi: 20, affection: 3, trust: 3, msg: "She carried the sugar crane all the way back up the ridge and could not bring herself to bite it." },
+        { label: "Buy her a sugar crane, paid in full", tone: "right", r: 2, qi: 20, affection: 3, trust: 3, msg: "She carried the sugar crane all the way back up the ridge and could not bring herself to bite it." },
         { label: "Say she owes that old man a copper, with interest", tone: "demon", d: 2, qi: 22, affection: 5, msg: "She considered it gravely, then announced that the debt was now yours, since you had heard of it." },
         { label: "Ask what she did with the crane", tone: "neutral", qi: 24, affection: 2, trust: 3, msg: "“Ate it on the Citadel wall at dawn,” she said, “and was sick, and did not regret it.”" },
       ],
@@ -81,7 +81,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       title: "The Steady Hand",
       text: "Rain turns to sleet on the ruined shrine's roof, and Leng Shuang sits beneath it with her bare right hand open on her knee. “The night of the uncles, We signed three warrants. At the first, Our hand shook so the ink spattered. We wrote it again. And again.” She closes the hand. “By the third uncle it was steady.” A silence long enough to freeze. “I am afraid of that. Not that I did it. That by the third it was easy.”",
       choices: [
-        { label: "Tell her a hand that remembers shaking is not cold", tone: "right", r: 3, qi: 24, trust: 5, msg: "She looked at her hand a long while, then laid it in yours, and it was trembling, just slightly." },
+        { label: "Say a hand that remembers shaking isn't cold", tone: "right", r: 3, qi: 24, trust: 5, msg: "She looked at her hand a long while, then laid it in yours, and it was trembling, just slightly." },
         { label: "Say you would have signed a fourth for her", tone: "demon", d: 2, qi: 22, affection: 5, msg: "“There was no fourth,” she said, very coldly, and then, very quietly, “Thank you.”" },
         { label: "Sit with her in silence until the sleet stops", tone: "neutral", qi: 28, affection: 2, trust: 3, skillXp: { skill: "meditation", amount: 25 }, msg: "The sleet stopped after an hour, and so, you noticed, had the small tremor in her hand." },
       ],
@@ -121,7 +121,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       text: "A mule train plods along the valley road below, bells clanking. Dugu Xue watches it with a scowl. “You've noticed. I walk. Everywhere.” She kicks a stone off the ledge. “Clan put me on a horse at twelve, after the Tomb. It bolted. I hit it. It threw me in a ditch.” A bark of laughter. “Never got back on. Told everyone horses are slow.” She points her sword at you. “They are slow. Say otherwise and we fight.”",
       choices: [
         { label: "Say you'll walk beside her, wherever it is", tone: "right", r: 2, qi: 20, trust: 5, msg: "She grunted that you'd regret it in the Wastes, and shortened her stride to match yours anyway." },
-        { label: "Bet her a jar she can't sit a mule for ten paces", tone: "demon", d: 2, qi: 22, affection: 5, msg: "She took the bet, sat the mule for nine paces, and declared the jar won on a technicality." },
+        { label: "Bet a jar she can't sit a mule ten paces", tone: "demon", d: 2, qi: 22, affection: 5, msg: "She took the bet, sat the mule for nine paces, and declared the jar won on a technicality." },
         { label: "Agree, very gravely, that horses are slow", tone: "neutral", qi: 24, affection: 3, trust: 2, skillXp: { skill: "vitality", amount: 25 }, msg: "She raced you down to the valley road on foot to prove it, won, and was insufferable." },
       ],
     },
@@ -169,7 +169,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       text: "Snow on the village road below, and a boy sits crying over a cracked iron spinning top. Yan Ming is down the slope before you can speak, and mends it on a flat stone with her little hammer in twenty strokes. Walking back she's quiet, then laughs. “Every winter I make toys. Tops, little horses, a bird that whistles. Leave them on doorsteps in Furnace Town. Nobody knows.” She grins. “Soft work's bad for a smith's name. Keep it shut, Sovereign.”",
       choices: [
         { label: "Offer to help her make this winter's toys", tone: "right", r: 2, qi: 20, trust: 4, skillXp: { skill: "forging", amount: 25 }, msg: "She set you to filing whistles, and you made the worst iron bird in the Wastes, which she kept." },
-        { label: "Threaten to tell Furnace Town who leaves them", tone: "demon", d: 2, qi: 22, affection: 5, msg: "She threatened to temper you, laughed, and bought your silence with a mug of spiced ale." },
+        { label: "Threaten to tell Furnace Town who leaves them", tone: "demon", d: 2, qi: 22, affection: 5, msg: "She swore to quench you in the slake tub, laughed, and bought your silence with a mug of spiced ale." },
         { label: "Ask what the boy's top was made of", tone: "neutral", qi: 22, affection: 3, trust: 2, msg: "“Cart nail, badly forged,” she said, and lectured on cheap iron until the village was out of sight." },
       ],
     },
@@ -182,7 +182,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       choices: [
         { label: "Walk on her left side from now on", tone: "right", r: 3, qi: 24, trust: 5, msg: "You moved to her left without a word, and she noticed, and bumped your shoulder hard enough to bruise." },
         { label: "Tell her she'll hear you if you have to roar", tone: "demon", d: 2, qi: 22, affection: 5, msg: "She laughed loud enough to drown the falls and dared you to try roaring at her across a forge." },
-        { label: "Ask her to teach you to hear a fold ring true", tone: "neutral", qi: 26, affection: 2, trust: 3, skillXp: { skill: "tempering", amount: 25 }, msg: "She rang her hammer on a stone a dozen ways until you could tell the clean note from the false." },
+        { label: "Ask her to teach you the true ring", tone: "neutral", qi: 26, affection: 2, trust: 3, skillXp: { skill: "tempering", amount: 25 }, msg: "She rang her hammer on a stone a dozen ways until you could tell the clean note from the false." },
       ],
     },
     {
@@ -242,7 +242,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       text: "A warm summer night on the high ledge, crickets loud, and Feng Ling unbuckles her sabre and lays it on a rock three paces away. She looks at it a long time. “Since seventeen I've slept with a hand on a hilt. Every night. Tent, ditch, throne.” She lies back on her cloak, arms behind her head, hands empty. “Tonight I'm not reaching for it.” She turns her head. “You're between me and the sabre, pretty one. That's the point. Don't move.”",
       choices: [
         { label: "Keep watch between her and the sabre till dawn", tone: "right", r: 2, qi: 28, affection: 3, trust: 3, msg: "She slept with both hands open on her chest, and woke at dawn looking astonished to be rested." },
-        { label: "Move the sabre further off and lie down beside her", tone: "demon", d: 2, qi: 26, affection: 6, msg: "She called it a siege tactic, laughed from the belly, and pulled you down by the collar." },
+        { label: "Move the sabre further and lie beside her", tone: "demon", d: 2, qi: 26, affection: 6, msg: "She called it a siege tactic, laughed from the belly, and pulled you down by the collar." },
         { label: "Point out that the crickets will warn you both", tone: "neutral", qi: 30, trust: 4, skillXp: { skill: "meditation", amount: 25 }, msg: "She listened to the crickets a long while, said they were better sentries than hers, and slept." },
       ],
     },
@@ -278,7 +278,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       title: "When the Tails Slip",
       text: "Fireworks bloom over a village festival far below, and Mei Ying laughs at a clumsy rocket, delighted, and two of her eight false tails go out like blown candles. She turns white and has them back in a breath. “That is the danger, little villain.” Her voice is plain. “Fear, grief, rage: I can hold an illusion through anything. Happiness unpicks them. So I am never happy where anyone can see.” She looks at you. “Lately they slip all the time.”",
       choices: [
-        { label: "Tell her she can be happy here; you'll keep watch", tone: "right", r: 2, qi: 24, trust: 5, msg: "She let the false tails go entirely for the rest of the fireworks, and laughed at every one." },
+        { label: "Tell her to be happy here; you'll keep watch", tone: "right", r: 2, qi: 24, trust: 5, msg: "She let the false tails go entirely for the rest of the fireworks, and laughed at every one." },
         { label: "Swear you'll make them slip every single day", tone: "demon", d: 2, qi: 22, affection: 6, msg: "She called it a declaration of war on a fox's dignity, and leaned against you to watch it begin." },
         { label: "Ask which rocket was so funny", tone: "neutral", qi: 28, affection: 2, trust: 3, msg: "She pointed out a lopsided one and listed its failings in such detail that you both laughed." },
       ],
@@ -316,8 +316,8 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       text: "In the ruined shrine on the ridge an old memorial board has nearly lost its name. Shu Yao takes out a brush to repaint it, and you notice she holds it in her left hand. She notices you noticing. “Mother bound this one's left hand behind her back for a year. A girl must write with the right.” She paints a careful stroke. “In death no one binds it.” Very quietly: “Every name in the lantern hall is left-handed. No one has ever asked.”",
       choices: [
         { label: "Hold the board steady while she paints", tone: "right", r: 2, qi: 20, trust: 5, skillXp: { skill: "rites", amount: 25 }, msg: "She painted the whole name without a tremor, and said the dead would not mind which hand." },
-        { label: "Say you'll only read names in her left hand now", tone: "demon", d: 2, qi: 22, affection: 5, msg: "Her lantern flared silver, and she wrote your name in the dust, left-handed, before she could stop herself." },
-        { label: "Try the stroke yourself, with your own left hand", tone: "neutral", qi: 22, affection: 2, trust: 3, msg: "Your stroke wobbled like a drunk heron, and she corrected your grip with cool, patient fingers." },
+        { label: "Say her left hand is the one you'll read", tone: "demon", d: 2, qi: 22, affection: 5, msg: "Her lantern flared silver, and she wrote your name in the dust, left-handed, before she could stop herself." },
+        { label: "Try the stroke with your own left hand", tone: "neutral", qi: 22, affection: 2, trust: 3, msg: "Your stroke wobbled like a drunk heron, and she corrected your grip with cool, patient fingers." },
       ],
     },
     {

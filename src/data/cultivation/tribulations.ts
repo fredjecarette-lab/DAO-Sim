@@ -59,7 +59,7 @@ export interface HeartDemonScene {
   id: string;
   alignment: AlignmentType;
   title: string;
-  /** Tokens: {name} {deaths} {crushed} {companion}. */
+  /** Tokens: {name}, {deaths} (“One life”, “Three lives”), {crushed} (“rivals”, “three realms”), {companion}. */
   text: string;
   choices: HeartDemonChoice[];
   win: string;
@@ -82,7 +82,7 @@ const SCENES: HeartDemonScene[] = [
   },
   {
     id: "right_teacher", alignment: "right", title: "The Teacher's Ghost",
-    text: "Your first master stands before you, grey and disappointed. “{deaths} lives, {name}, and still you chase heaven. Did you ever ask whether heaven wants you?”",
+    text: "Your first master stands before you, grey and disappointed. “{deaths}, {name}, and still you chase heaven. Did you ever ask whether heaven wants you?”",
     choices: [
       { kind: "embrace", label: "Bow, and thank him for every lesson", hint: "Gratitude", edge: 0.2 },
       { kind: "deny", label: "Tell him heaven owes you", hint: "Arrogance", edge: -0.15 },
@@ -312,6 +312,11 @@ export interface PreparedHeartScene {
 
 const rotate = <T,>(xs: T[], n: number): T[] => xs.map((_, i) => xs[(i + n) % xs.length]);
 
+/** Small counts read as words inside a vision (“three realms”, not “3 realms”). */
+const COUNT_WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+const countWord = (n: number) => COUNT_WORDS[n] ?? String(n);
+const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
 export function prepareHeartDemon(ctx: HeartDemonContext): PreparedHeartScene {
   const pool = SCENES.filter((s) => s.alignment === ctx.alignment);
   const v = REALM_VISIONS[ctx.targetRealm];
@@ -337,14 +342,14 @@ export function prepareHeartDemon(ctx: HeartDemonContext): PreparedHeartScene {
     : pool[ctx.targetRealm % pool.length] ?? SCENES[SCENES.length - 1];
   let text = scene.text
     .replace(/\{name\}/g, ctx.name || "Sovereign")
-    .replace(/\{deaths\}/g, ctx.samsaraCount > 0 ? `${ctx.samsaraCount + 1}` : "One")
-    .replace(/\{crushed\}/g, ctx.crushedCount > 0 ? `${ctx.crushedCount} realm${ctx.crushedCount === 1 ? "" : "s"}` : "rivals");
+    .replace(/\{deaths\}/g, ctx.samsaraCount > 0 ? `${capital(countWord(ctx.samsaraCount + 1))} lives` : "One life")
+    .replace(/\{crushed\}/g, ctx.crushedCount > 0 ? `${countWord(ctx.crushedCount)} realm${ctx.crushedCount === 1 ? "" : "s"}` : "rivals");
   const choices: HeartDemonChoice[] = [...scene.choices];
   if (ctx.companion) {
     text += ` Then ${ctx.companion.name} is there too, holding out a hand through the mist.`;
     choices.push({
       kind: "companion",
-      label: `Take ${ctx.companion.name}'s hand`,
+      label: `Take ${ctx.companion.name}’s hand`,
       hint: "Your bond guides you",
       edge: 0.12 + ctx.companion.affection / 600,
     });

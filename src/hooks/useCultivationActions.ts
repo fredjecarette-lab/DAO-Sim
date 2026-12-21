@@ -552,7 +552,7 @@ export function useCultivationActions(
         log: appendLog(
           prev.log,
           prev.day,
-          `Completed side quest [${q.title}] for ${q.npcName}!`
+          `Settled ${q.npcName}’s request: ${q.title}.`
         ),
       };
     });
@@ -685,8 +685,8 @@ export function useCultivationActions(
           prev.log,
           prev.day,
           completed
-            ? `Maiden questline complete! ${comp.name} has sworn herself to you. Travel to her court to hold court, swear a pact and, one day, wed her (+${step.insightGain} Dao Insight).`
-            : `Completed "${step.title}" for ${comp.name} (+${step.insightGain} Dao Insight).`
+            ? `${comp.name} has sworn herself to you. Her court waits for you: a pact, and one day a wedding (+${step.insightGain} Dao Insight).`
+            : `${comp.name}’s tale: “${step.title.replace(/^[IVXL]+\.\s*/, "")}” (+${step.insightGain} Dao Insight).`
         ),
       };
       return keepsake ? grantKeepsake(after, companionId, "court", keepsake) : after;

@@ -24,7 +24,7 @@ export const REALM_NIGHTS_LENGSHUANG: RealmNightDef[] = [
         reply: `*She goes still the way a lake freezes: all at once, all the way down.* “No one says it bare.” *Her voice is very quiet.* “Ministers say Majesty. Ying Xue says Majesty and makes it an insult. My uncles said ‘girl’, and their letters said it for them.” *She turns on the fur to face you, the lace sliding on her skin.* “Say it again.” *You do.* *She closes her eyes for exactly one breath, as she did the first time you held her hand.* “It sounds like a woman,” *she says.* “Not a queen. Not a girl. I did not know there was a third thing to be.” *She holds out her bare hand.* “Come and meet her. That is all.”`,
       },
       {
-        label: "Neither. I see the woman who wrote thirty-one drafts",
+        label: "“Neither. I see the woman who wrote thirty-one drafts.”",
         reply: `*Colour climbs from the lace at her throat to the groove the crown left.* “You were not meant to count them.” *But she does not look away.* “The girl in those letters would have knelt at the first draft. The queen would never have written one.” *She weighs it with the gravity of treaty terms.* “Thirty drafts of orders and one of asking. That is the proportion, then. Thirty parts crown, one part…” *She stops.* “I have no word for the one part.” *She reaches back, finds your hand and draws it to the clasp at her shoulder.* “You find one. You are better with words than I am. I shall be here. Unpinned.”`,
       },
       {
@@ -47,15 +47,15 @@ export const REALM_NIGHTS_LENGSHUANG: RealmNightDef[] = [
     ask: `“If you had been here that night, on the floor of this room, would you have stopped me?”`,
     answers: [
       {
-        label: "Yes. I’d have taken your hands first",
+        label: "“Yes. I’d have taken your hands first.”",
         reply: `*She is quiet a long time.* “You would have had to fight me for them.” *A breath.* “And I would have lost, and hated you, and lived.” *She kneels up and takes both your hands and presses them where her own shook that night, flat against her stomach, over the lace.* “No one in this citadel would have dared. That was the whole of it. Not one soul in Frostveil would touch a queen’s hands without leave.” *Her eyes close.* “You would have. Without asking. And I would have let you, because I was twenty-two and drowning.” *Low:* “Do it now, then. Ten years late. I am still letting you.”`,
       },
       {
-        label: "No. I’d have sat on the floor with you",
+        label: "“No. I’d have sat on the floor with you.”",
         reply: `*Her shoulders ease, the way they do when Captain Ruan reports the pass clear.* “Not stopped.” *She turns the word over.* “Stayed.” *She lowers herself back onto the furs beside you, lace and pearls cool against your arm.* “You would have let me do it. You would have been here at dawn when I could not feel my hands, and you would have known what it cost when no one else in the world did.” *A long silence.* “That is worse. It is also better.” *She lays your palm back over the cold place on her breastbone.* “That is what you are doing now, I think. Sitting on the floor with me. Ten years after.”`,
       },
       {
-        label: "You froze to survive. Now thaw to live",
+        label: "“You froze to survive. Now thaw to live.”",
         reply: `*A short, astonished breath.* “Thaw to live.” *She says it the way she says the law.* “That is no highland saying.” *You admit you have just made it up.* “Then We shall decree it, and it will be one by spring.” *Her voice breaks a little on the ‘We’, and she lets it.* “The thaw is not gentle, Sovereign. In the highlands it brings the avalanches. Everything the winter held comes down at once.” *She sets her chin.* “If I weep over goatherds, you will say nothing. If I weep over my uncles, you will say nothing. If I laugh, you may remark on it. Briefly. That is all.”`,
       },
     ],
@@ -74,15 +74,15 @@ export const REALM_NIGHTS_LENGSHUANG: RealmNightDef[] = [
     ask: `“Tell me what you would teach her first, Sovereign. I need to hear that someone knows.”`,
     answers: [
       {
-        label: "To skate. Weight forward, bend the knee",
+        label: "“To skate. Weight forward, bend the knee.”",
         reply: `*Her hand slides from the glass.* *For a moment she cannot speak, and the Queen of Frostveil does not trouble to hide it.* “On the oldest ring,” *she says at last.* “My mother’s words. You heard me give them to that child on the lake.” *She comes back across the room and sinks onto the furs beside you.* “Yes. That. Not a decree, not a sword form. How not to fall on the ice, from someone standing beside her.” *She takes your hand in both of hers.* “I can teach that. I know it by heart. I had forgotten that I knew anything I could give a child that did not cut.”`,
       },
       {
-        label: "To say “I” from her very first word",
+        label: "“To say ‘I’ from her very first word.”",
         reply: `*She turns from the window very slowly.* “Not ‘We’.” *She tastes it.* “Not the crown’s word. Her own.” *She is quiet for a long time.* “I said ‘We’ from the morning I was crowned, so that no one could find the woman behind it and sell her. It worked. It also meant there was no one there to hold.” *She comes to you, stockinged feet silent on the fur, and kneels astride your lap with her brow against yours.* “Then no ‘We’ in this house. Not to her. Not to you.” *A breath.* “I want her. I want you, {name}. I want to be forty. That is three. I shall need practice.”`,
       },
       {
-        label: "Nothing. She will learn by watching you",
+        label: "“Nothing. She will learn by watching you.”",
         reply: `*She laughs, short and shaken.* “Watching me. She would learn to keep a court silent for an hour and frighten ministers.” *But you go on: she would watch a queen read every name in Han’s ledger of the crews who never came down, feed a starving legion and never say why, and stand before three stones once a year to be sure she was right.* *She stands very still at the glass while you speak.* *When you stop, her eyes are wet and she has not wiped them.* “You keep a better ledger of me than I do,” *she says.* “Very well. I shall be careful what she sees.” *She holds out her bare hand.* “Starting tonight. Come and be something worth watching.”`,
       },
     ],

@@ -56,7 +56,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
             companionId: "linyue",
             affection: 4,
             awe: 3,
-            msg: "Lin Yue flushed and pressed a pouch of Spirit Stones into your hand 'for your silence' (+4 Affection, +20 Stones).",
+            msg: "Lin Yue flushed and pressed a pouch of Spirit Stones into your hand “for your silence” (+4 Affection, +20 Stones).",
           },
           {
             label: "Look over the herbs she found and move on",
@@ -86,7 +86,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
           : "A woman in crimson gauze watches Cloudpeak from a ruined ridge pavilion, humming. She looks at you once, and her smile sharpens. “Ah. Everyone down there thinks you're a kind young master. I can see your teeth from here.”",
         choices: [
           {
-            label: "Sit close and tell her the view is better from here",
+            label: "Sit close: the view is better from here",
             tone: "demon",
             d: 5,
             qi: 20,
@@ -96,7 +96,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
             msg: "Ye Wan'er laughed softly against your shoulder (+6 Affection, +20 Qi).",
           },
           {
-            label: "Trade gossip about the Crimson Moon sect over plum wine",
+            label: "Trade Crimson Moon gossip over plum wine",
             tone: "neutral",
             r: 2,
             d: 2,
@@ -107,7 +107,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
             msg: "She tossed you a silver seal and three secrets worth more than the seal (+28 Stones, +4 Trust).",
           },
           {
-            label: "Keep a courteous distance and warn her off the sect's traps",
+            label: "Keep your distance and warn her of the traps",
             tone: "right",
             r: 4,
             qi: 16,
@@ -131,7 +131,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
       text: "Silver sword-light parts the fog ahead. Su Qingxue, Saintess of Azure Peak, finishes a silent form on a granite slab and lowers her blade. “Everyone says my sword was made for one man's story,” she says. “I would like to know what it does in mine.”",
       choices: [
         {
-          label: "Cross training blades and refine your sword intent together",
+          label: "Cross training blades with her",
           tone: "right",
           r: 5,
           qi: 28,
@@ -172,7 +172,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
       text: "Lu Chen sits astride a pine root with his greatsword beside him and tosses you a wine jug. “Big Brother! Han Feng says I swing like a farmer. Tell me he's wrong. Or tell me how to make him wrong.”",
       choices: [
         {
-          label: "Drink and compare heavy-blade stances until the mist clears",
+          label: "Drink and compare heavy-blade stances",
           tone: "right",
           r: 3,
           qi: 24,
@@ -223,7 +223,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
             msg: "She took the orchid from your hand slowly, watching your face (+6 Affection, +2 Blood Orchid).",
           },
           {
-            label: "Feed steady Wood Qi into the roots to keep their essence",
+            label: "Feed steady Wood Qi into the roots",
             tone: "right",
             r: 5,
             qi: 30,
@@ -253,7 +253,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
       title: "Cleaving the Cataract",
       subtitle: "Ridge Waterfall · Bai Ruoxi",
       speakerId: "ruoxi",
-      text: "Beneath a roaring waterfall, Bai Ruoxi swings her heavy Frostveil glaive into the falling torrent, over and over, soaked to the skin. “My elders trained me here in my head every night after they sold me,” she shouts over the water. “Now I train for real. Join me or get out of the spray.”",
+      text: "Beneath a roaring waterfall, Bai Ruoxi swings her heavy Frostveil glaive into the falling torrent, over and over, soaked to the skin. “After my elders sold me, I trained under a fall like this every night, in my head,” she shouts over the roar. “Now I train for real. Join me or get out of the spray.”",
       choices: [
         {
           label: "Leap into the spray and match her strike for strike",
@@ -298,7 +298,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
       text: "Gu Qingcheng has claimed a cliffside gazebo, surrounded by falling maple leaves and ledgers written in an Upper Court cipher she was never supposed to take with her. She sips osmanthus wine. “Sit, Sovereign. I've found three people who think they are secretly very important. Let's decide which of them is right.”",
       choices: [
         {
-          label: "Take the cup from her hand and call it the mountain tax",
+          label: "Take her cup and call it the mountain tax",
           tone: "demon",
           d: 5,
           stones: 48,
@@ -343,7 +343,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
         text: `Beneath a blossoming peach tree on the cloud-ridge, ${fav.name} waves you over to a silk mat set with warm wine and pastries. The Golden Lotus Hairpin glints in her hair. “No disciples, no petitions, no heavens,” she says. “Just this, for an hour.”`,
         choices: [
           {
-            label: "Rest your head in her lap and let the hour run long",
+            label: "Rest your head in her lap a while",
             tone: "demon",
             d: 4,
             r: 2,
@@ -377,7 +377,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
       title: "Gossip on the Tea Terrace",
       subtitle: "Ridge Tea Terrace · Su Tang",
       speakerId: "sutang",
-      text: "Su Tang is picking tea on the high terrace, though mostly she is watching the road. “Two Alliance disciples came through Qingyun yesterday asking about 'the demon of Cloudpeak,'” she says brightly. “I told them he was very handsome and very polite. They looked so confused.”",
+      text: "Su Tang is picking tea on the high terrace, though mostly she is watching the road. “Two Alliance disciples came through Qingyun yesterday asking about ‘the demon of Cloudpeak’,” she says brightly. “I told them he was very handsome and very polite. They looked so confused.”",
       choices: [
         {
           label: "Help her pick and ask what else she heard",
@@ -465,7 +465,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
           msg: "She showed you. Then a fourth she had been saving (+7 Trust, +26 Qi).",
         },
         {
-          label: "Tell her you left them open so she would come and say so",
+          label: "Say you left them open to bring her",
           tone: "demon",
           d: 4,
           stones: 30,
@@ -494,7 +494,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
         text: "Half buried in wild orchids stands a weathered stele from the first Cloudpeak, ten thousand years old. Most of it is a breathing method. The line at the top, where the sect founder signed it, has been scraped away so smoothly the stone shines. You remember writing it.",
         choices: [
           {
-            label: "Trace the strokes with your breath, as you once taught them",
+            label: "Trace the strokes with your breath",
             tone: "right",
             r: 5,
             qi: qiBonus,
@@ -529,10 +529,10 @@ const WALK_TEMPLATES: WalkTemplate[] = [
         kind: "stele",
         title: "Cairn of the Seven Elders",
         subtitle: "Sword Monument · Windswept Pass",
-        text: "Seven greatswords stand in a ring of white river stones, humming a chord whenever the wind passes through their hilts. They belonged to your first seven elders. Four of them led the disciples up the mountain with torches, the night Cloudpeak burned. Three died at your side. You cannot remember which swords are which.",
+        text: "Seven greatswords stand in a ring of white river stones, humming a chord whenever the wind passes through their hilts. They belonged to your first seven elders. Four of them led the torches up the mountain the night Cloudpeak burned. Three died at your side. You cannot remember which swords are which.",
         choices: [
           {
-            label: "Sit in the centre and temper your sword-heart among them",
+            label: "Temper your sword-heart among them",
             tone: "right",
             r: 6,
             qi: qiBonus,
@@ -561,7 +561,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
         kind: "stele",
         title: "The Courtyard You Remember",
         subtitle: "Past Life · Fragment of Memory",
-        text: "Below the ridge, under a thousand years of moss, lie the foundations of a small courtyard: a well, a stone table, a pine split by old fire. A memory surfaces whole. A disciple once sat at this table and swore she would follow you past the end of the sky. Three months later, the Correction came.",
+        text: "Below the ridge, under ten thousand years of moss, lie the foundations of a small courtyard: a well, a stone table, a pine split by old fire. A memory surfaces whole. A disciple once sat at this table and swore she would follow you past the end of the sky. Three months later, the Correction came.",
         choices: [
           {
             label: "Sweep the stone table clean and sit with the memory",
@@ -600,7 +600,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
         kind: "stele",
         title: "Graves with No Names",
         subtitle: "Past Life · Cloudpeak's Dead",
-        text: "On a terrace no path leads to, a hundred grave markers stand in rows. Every name has been erased, not chipped, but simply gone, as though the stone had never been carved. Only one marker is untouched, and it is blank by design. You had it made for yourself, before the end, as a joke.",
+        text: "On a terrace no path leads to, a hundred grave markers stand in rows. Every name has been erased: not chipped away, simply gone, as though the stone had never been carved. Only one marker is untouched, and it is blank by design. You had it made for yourself, before the end, as a joke.",
         choices: [
           {
             label: "Name each grave aloud, as many as you can remember",
@@ -710,7 +710,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
       kind: "omen",
       title: "A Lucky Traveller",
       subtitle: "Fate Sight · Minor Son of Fortune",
-      text: "A young porter climbing toward Qingyun trips on a root, falls, and lands with his hand on a buried pouch of Spirit Stones. He is the third such accident you have watched him have today. To Fate Sight his thread is a thin, bright gold: not a Son of Destiny, but a minor favourite, something Heaven is practicing on.",
+      text: "A young porter climbing toward Qingyun trips on a root, falls, and lands with his hand on a buried pouch of Spirit Stones. He is the third such accident you have watched him have today. To Fate Sight his thread is a thin, bright gold: not a Son of Destiny, but a minor favourite, something Heaven is practising on.",
       choices: [
         {
           label: "Tell him where the next one is, and wish him well",
@@ -721,7 +721,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
           msg: "He bowed six times. Some luck is harmless, and deserves a kind word (+24 Qi, +20 Stones).",
         },
         {
-          label: "Walk beside him for a while and let his luck rub off",
+          label: "Walk beside him and let his luck rub off",
           tone: "demon",
           d: 5,
           stones: 55,
@@ -751,14 +751,14 @@ const WALK_TEMPLATES: WalkTemplate[] = [
         text: "Behind a curtain of wisteria lies a mineral pool fed by Cloudpeak's deep dragon vein. You built a bathhouse here once. The roof is gone, but the steps you cut into the rock are still worn smooth by feet that have been dust for ten thousand years.",
         choices: [
           {
-            label: "Soak and circulate your scripture until fatigue washes out",
+            label: "Soak and circulate until the fatigue lifts",
             tone: "right",
             r: 5,
             qi: qiBonus,
             msg: `Warm mineral Qi washed through all twelve meridians (+${qiBonus} Qi, +5 Immortal).`,
           },
           {
-            label: "Ward the wisteria curtain for your household's private use",
+            label: "Ward the grotto for your household alone",
             tone: "demon",
             d: 5,
             qi: Math.round(qiBonus * 0.9),
@@ -849,7 +849,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
       kind: "forage",
       title: "The Pine that Took Your Lightning",
       subtitle: "Rare Timber · Storm Crag",
-      text: "A thousand-year cliff pine, split by violet tribulation lightning, still smolders with golden sap. The strike came the night of your last breakthrough, and missed you by a hundred paces. The pine was not so lucky.",
+      text: "A thousand-year cliff pine, split by violet tribulation lightning, still smoulders with golden sap. The strike came the night of your last breakthrough, and missed you by a hundred paces. The pine was not so lucky.",
       choices: [
         {
           label: "Harvest the lightning-charred heartwood and golden sap",
@@ -905,12 +905,12 @@ const WALK_TEMPLATES: WalkTemplate[] = [
     kind: "forage",
     build: () => ({
       kind: "forage",
-      title: "The Peddler with the Gourd",
+      title: "The Pedlar with the Gourd",
       subtitle: "Mountain Trader · Cloud Bridge",
-      text: "A white-browed peddler with rattling bamboo baskets stops you on the cloud bridge. “They say a gentle young master lives up here now,” he says, squinting at you. “Kind to old men. Pays fair prices.” He waits hopefully.",
+      text: "A white-browed pedlar with rattling bamboo baskets stops you on the cloud bridge. “They say a gentle young master lives up here now,” he says, squinting at you. “Kind to old men. Pays fair prices.” He waits hopefully.",
       choices: [
         {
-          label: "Pay fair, and spot the centennial roots at the bottom of his basket",
+          label: "Pay fair, and spot the roots he hid",
           tone: "right",
           r: 4,
           herbs: { lotus: 2, orchid: 1, grass: 2 },
@@ -947,7 +947,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
             msg: "He yielded the ledge with a grunt of respect. The troop will remember you (+5 Immortal).",
           },
           {
-            label: "Drive the troop off the ledge and take their fruit hoard",
+            label: "Drive the troop off and take their fruit",
             tone: "demon",
             d: 5,
             stones: 40,
@@ -979,7 +979,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
         kind: "skirmish",
         title: "Toll-Bandits at the Stone Arch",
         subtitle: "Ridge Ambush · Rogue Cultivators",
-        text: "Three ragged rogue cultivators step out from behind a stone arch, waving stolen sect talismans. “Toll for the path, pretty young master,” their leader sneers. You have read this scene too. In it, the bandits are usually there to make a hero look good.",
+        text: "Three ragged rogue cultivators step out from behind a stone arch, waving stolen sect talismans. “Toll for the path, pretty young master,” their leader sneers. You have read this scene before. In it, the bandits are usually there to make a hero look good.",
         choices: [
           {
             label: "Snap the leader's blade and lecture them off the ridge",
@@ -998,7 +998,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
             msg: "Everything they had, now yours (+58 Stones, +3 Hide, +2 Ink).",
           },
           {
-            label: "Slip past through the cliff pines, picking herbs as you go",
+            label: "Slip round through the pines, picking herbs",
             tone: "neutral",
             herbs: { orchid: 1, grass: 2 },
             skillXp: { skill: "hunting", amount: 25 },
@@ -1020,7 +1020,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
         text: "High in a watch-pine, a scout with a Righteous Alliance token is sketching the layout of your Spirit Vein onto silk. His notes, in the margin, describe the sect master as “soft, bookish, harmless.” He is going to be so disappointed.",
         choices: [
           {
-            label: "Bring him down with a flicked pebble and hand him to the Law Hall",
+            label: "Bring him down for the Law Hall",
             tone: "right",
             r: 6,
             stones: 42,
@@ -1028,7 +1028,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
             msg: "A clean capture. His notes made the Law Hall laugh (+42 Stones, +6 Immortal).",
           },
           {
-            label: "Swap his map for a false one and let him go home",
+            label: "Swap his map for a false one",
             tone: "demon",
             d: 7,
             stones: 66,

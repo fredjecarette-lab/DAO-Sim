@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useOpenFeel } from "../../utils/haptics";
 import { createPortal } from "react-dom";
 import { AnimatePresence, EASE_INK, InkIcon, cx, motion } from "../ui";
 import { useWindowReady } from "../ui/useWindowReady";
@@ -44,6 +45,7 @@ export interface ParchmentDialogProps {
  */
 export const ParchmentDialog: React.FC<ParchmentDialogProps> = (props) => {
   const { open, onClose } = props;
+  useOpenFeel(open);
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
   useEffect(() => {

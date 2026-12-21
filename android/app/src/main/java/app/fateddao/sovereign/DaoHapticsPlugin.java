@@ -144,6 +144,7 @@ public class DaoHapticsPlugin extends Plugin {
 
     /** The same pattern as a waveform: each step a short shaped pulse (ramps for rises and falls). */
     private void playWaveform(Vibrator v, List<Step> steps) {
+        boolean amp = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && v.hasAmplitudeControl();
         List<Long> t = new ArrayList<>();
         List<Integer> a = new ArrayList<>();
         for (Step s : steps) {
@@ -161,7 +162,7 @@ public class DaoHapticsPlugin extends Plugin {
                 case "slowrise": for (int i = 1; i <= 8; i++) seg(t, a, 45, scale(full, i / 8f)); break;
                 case "fall": for (int i = 4; i >= 1; i--) seg(t, a, 18, scale(full, i / 4f)); break;
                 case "buzz": seg(t, a, s.length > 0 ? s.length : 40, full); break;
-                case "purr": purr(t, a, full, s.length > 0 ? s.length : 190); break;
+                case "purr": purr(t, a, full, s.length > 0 ? s.length : 125, amp); break;
                 default: seg(t, a, 12, full); // click
             }
         }
@@ -172,7 +173,7 @@ public class DaoHapticsPlugin extends Plugin {
             amps[i] = a.get(i);
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            if (v.hasAmplitudeControl()) {
+            if (amp) {
                 v.vibrate(VibrationEffect.createWaveform(timings, amps, -1));
             } else {
                 // No strength control: a weaker step is a shorter pulse.
@@ -211,20 +212,25 @@ public class DaoHapticsPlugin extends Plugin {
     }
 
     /**
-     * A textured brrr (a gold button): short bursts with gaps, felt as a rattle rather than a smooth hum, coming in a
-     * touch softer, holding, then trailing away.
+     * A textured brrr (a gold button): a dense grain of strong and softer beats with no gaps, so it reads as one tight
+     * brrr rather than separate pulses; a motor without strength control gets short on/off beats instead.
      */
-    private static void purr(List<Long> t, List<Integer> a, int full, int length) {
-        final int on = 12;
-        final int off = 10;
-        int n = Math.max(2, Math.round(length / (float) (on + off)));
+    private static void purr(List<Long> t, List<Integer> a, int full, int length, boolean amp) {
+        final int hi = 7;
+        final int lo = 5;
+        int n = Math.max(2, Math.round(length / (float) (hi + lo)));
         for (int i = 0; i < n; i++) {
-            float x = n == 1 ? 1f : i / (float) (n - 1);
-            float env = x < 0.2f ? 0.6f + 2f * x : x > 0.6f ? 1f - (x - 0.6f) * 1.6f : 1f;
-            seg(t, a, on, scale(full, Math.max(0.25f, env)));
+            float x = i / (float) (n - 1);
+            float env = x < 0.15f ? 0.75f + x * 1.67f : x > 0.7f ? 1f - (x - 0.7f) * 1.5f : 1f;
+            env = Math.max(0.55f, Math.min(1f, env));
+            seg(t, a, hi, scale(full, env));
             if (i < n - 1) {
-                t.add((long) off);
-                a.add(0);
+                if (amp) {
+                    seg(t, a, lo, scale(full, env * 0.35f));
+                } else {
+                    t.add((long) lo);
+                    a.add(0);
+                }
             }
         }
     }

@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useOpenFeel } from "../../utils/haptics";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { cx } from "./cx";
@@ -53,6 +54,7 @@ export const Sheet: React.FC<SheetProps> = ({
   overScene,
 }) => {
   useEscape(open, onClose);
+  useOpenFeel(open);
   const titleId = useRef(`sheet-${Math.random().toString(36).slice(2, 8)}`).current;
   // Portalled to <body> so it always sits above the shell (main is its own stacking context).
   return createPortal(
@@ -287,6 +289,7 @@ export const FullScreenPage: React.FC<FullScreenPageProps> = ({
   frame,
 }) => {
   useEscape(open, onClose);
+  useOpenFeel(open);
   return createPortal(
     <AnimatePresence>
       {open && (

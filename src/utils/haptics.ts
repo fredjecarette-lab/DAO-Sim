@@ -5,16 +5,20 @@
 // effects: a crisp click, a faint tick, a low thud, a rising swell. A step is name:strength(0..1):pause-before(ms).
 // In a browser it falls back to short vibrations. Off in Menu › Vibration; nothing plays while the app is hidden.
 //
-// The vocabulary, from faintest to strongest:
-//   touch      detent (the amount wheel: a tick per step, firmer on round numbers, a stop at the ends) · tick (tabs,
-//              folds) · switchOn / switchOff · tap (a plain button: the keyboard's click) · press (a vermilion button)
-//              · confirm (a jade one) · rumble (a gold one: a short textured brrr) · surge (a gold button with sparks)
-//              · select (choosing a reply or an option) · silence on closing, backdrops and disabled things
+// The vocabulary, from faintest to strongest (owner, Dec 2026: “like the PS5 does with DualSense”):
+//   windows    lift (a sheet or card rises, just after the tap that opened it) · settle (it goes away, however it
+//              was closed: the ✕ itself makes no tap)
+//   touch      notch · detent (the amount wheel: a tick per step, firmer on round numbers, a stop at the ends)
+//              · tick (ribbon tabs) · unfold / fold · switchOn / switchOff · select (an option, a reply)
+//              · tap (a plain button: a firm click) · nav (a bottom tab: a click with weight behind it)
+//              · coin (buy, sell, offer: clink-clink) · press (a vermilion button) · confirm (a jade one)
+//              · rumble (a gold one: a tight brrr) · surge (a gold button with sparks: a swell into the brrr)
 //   gains      stamp (an item lands) · gain (a new art, piece or upgrade) · level (plain: two soft ticks;
 //              news: a rise and a click; mastery: a short fanfare) · rare (a find for the log)
 //   the story  knock (a companion calls on you) · heartbeat (someone you protect is threatened) · slash (you strike)
 //              · turn (a card turns over) · success / fail · build + breakthrough (a long swell, then the crash)
 //   minigames  tap (a hit in time) · strike (a heavy blow) · pulse(i) (a meter's pressure) · success / fail
+import { useEffect, useRef } from "react";
 import { Capacitor, registerPlugin } from "@capacitor/core";
 import { getPref } from "../game/prefs";
 
@@ -65,8 +69,8 @@ function allowed(weight: Weight, ambient = false): boolean {
 
 const LENGTH: Record<string, number> = { click: 12, tick: 7, lowtick: 12, thud: 30, spin: 66, rise: 72, slowrise: 360, fall: 72 };
 /** A purr's grain: on, then off (a rattle, felt as a brrr). */
-const PURR_ON = 12;
-const PURR_OFF = 10;
+const PURR_ON = 7;
+const PURR_OFF = 5;
 
 /** Browser stand-in: each step as a short buzz (no strength control there). */
 function webPlay(pattern: string): void {
@@ -113,32 +117,28 @@ function play(pattern: string, weight: Weight, ambient = false, holdMs = 0): voi
   else webPlay(pattern);
 }
 
-/** The keyboard's own click (system touch feedback); a soft click when the phone has touch feedback off. */
-function keyClick(): void {
-  if (holdUntil > Date.now() || !allowed(1)) return;
-  if (!native) return webPlay("click:0.4:0");
-  void Native.key({ k: "keyboard" })
-    .then((r) => {
-      if (!r?.done) void Native.play({ p: "click:0.4:0" }).catch(() => undefined);
-    })
-    .catch(() => undefined);
-}
-
 /** The feelings, by meaning. */
 export const P = {
-  notch: "tick:0.22:0",
-  detent: "tick:0.5:0",
+  notch: "tick:0.3:0",
+  tap: "click:0.72:0",
+  nav: "click:0.8:0,lowtick:0.45:28",
+  unfold: "click:0.5:0",
+  fold: "lowtick:0.65:0",
+  coin: "tick:0.85:0,tick:0.55:45",
+  lift: "rise:0.32:0",
+  settle: "fall:0.3:0",
+  detent: "tick:0.55:0",
   detentMajor: "tick:0.85:0",
   detentLabel: "click:0.6:0",
   detentEnd: "thud:0.6:0",
-  press: "click:0.85:0",
+  press: "click:0.95:0",
   confirm: "tick:0.55:0,click:0.8:55",
-  rumble: "click:0.5:0,purr:0.8:0:190",
-  surge: "rise:0.55:0,purr:1:0:330,tick:0.5:40",
+  rumble: "click:0.7:0,purr:0.9:0:125",
+  surge: "rise:0.6:0,purr:1:0:230,tick:0.5:30",
   switchOn: "tick:0.35:0,click:0.75:45",
   switchOff: "lowtick:0.7:0",
-  tick: "tick:0.42:0",
-  select: "click:0.55:0",
+  tick: "tick:0.65:0",
+  select: "click:0.62:0",
   stamp: "thud:0.5:0",
   gain: "click:0.55:0,rise:0.45:30,click:0.85:0",
   levelPlain: "tick:0.4:0,tick:0.6:90",
@@ -157,8 +157,18 @@ export const P = {
 } as const;
 
 export const haptic = {
-  /** A button: the keyboard's click. */
-  tap: () => keyClick(),
+  /** A plain button: a firm click (the phone's own keyboard click was too faint). */
+  tap: () => play(P.tap, 1),
+  /** A bottom tab: a click with a little weight behind it. */
+  nav: () => play(P.nav, 1),
+  /** A fold opening, and shutting. */
+  unfold: () => play(P.unfold, 0),
+  fold: () => play(P.fold, 0),
+  /** Buying, selling, offering: two coins. */
+  coin: () => play(P.coin, 1),
+  /** A sheet or card rising, and going away. */
+  lift: () => play(P.lift, 0),
+  settle: () => play(P.settle, 0),
   /** Tabs, folds, toggles: fainter than a button. */
   tick: () => play(P.tick, 0),
   /** A wheel's detent. */
@@ -171,9 +181,9 @@ export const haptic = {
   /** A jade button (claim, equip, confirm): a two-step click. */
   confirm: () => play(P.confirm, 1),
   /** A gold button (rewards, upgrades): a short textured brrr. */
-  rumble: () => play(P.rumble, 2, false, 220),
+  rumble: () => play(P.rumble, 2, false, 160),
   /** A gold button with sparks (breakthroughs, weddings, rebirth): a swell into a longer brrr. */
-  surge: () => play(P.surge, 2, false, 460),
+  surge: () => play(P.surge, 2, false, 360),
   /** A switch turning on (up and bright) or off (one low tick). */
   switchOn: () => play(P.switchOn, 0),
   switchOff: () => play(P.switchOff, 0),
@@ -236,17 +246,34 @@ export function stopVibration(): void {
 /** What a tap on this element feels like: its own data-haptic, else by kind (tabs tick, closing is silent). */
 function feelFor(el: Element): keyof typeof haptic | "none" {
   const own = el.closest("[data-haptic]")?.getAttribute("data-haptic");
+  const text = (el.textContent ?? "").trim();
+  // Money changing hands clinks, whatever colour the button is.
+  if (/^(buy|sell|offer|purchase|trade)\b/i.test(text) && (!own || own === "rumble" || own === "press" || own === "confirm")) return "coin";
   if (own) return own in haptic ? (own as keyof typeof haptic) : "none";
   const label = (el.getAttribute("aria-label") ?? "").toLowerCase();
-  const text = (el.textContent ?? "").trim();
-  // Closing, going back and dismissing are silent: only acts that do something are felt.
+  // Closing, going back and dismissing make no tap of their own: the window settling is felt instead.
   if (/\b(close|dismiss|back)\b/.test(label) || text === "✕" || text === "×" || text === "✖") return "none";
   const role = el.getAttribute("role");
-  // A switch is felt by where it goes (the tap is heard before it flips).
+  // A switch or a fold is felt by where it goes (the tap is heard before it flips).
   if (role === "switch") return el.getAttribute("aria-checked") === "true" ? "switchOff" : "switchOn";
-  if (role === "tab" || role === "switch" || el.tagName === "SUMMARY" || el.tagName === "LABEL" || el.closest("nav")) return "tick";
-  if (el.closest("[aria-pressed]") || el.getAttribute("aria-expanded") != null) return "tick";
+  if (el.tagName === "SUMMARY") return (el.parentElement as HTMLDetailsElement | null)?.open ? "fold" : "unfold";
+  const expanded = el.getAttribute("aria-expanded");
+  if (expanded != null) return expanded === "true" ? "fold" : "unfold";
+  if (el.closest("nav[data-app-bottomnav]")) return "nav";
+  if (role === "tab" || el.tagName === "LABEL" || el.closest("nav")) return "tick";
+  if (el.closest("[aria-pressed]")) return "select";
   return "tap";
+}
+
+/** A sheet, page or card: a soft lift as it opens (after the tap that opened it), a settle as it goes. */
+export function useOpenFeel(open: boolean): void {
+  const was = useRef(false);
+  useEffect(() => {
+    if (was.current === open) return;
+    was.current = open;
+    const t = window.setTimeout(() => (open ? haptic.lift() : haptic.settle()), open ? 70 : 0);
+    return () => window.clearTimeout(t);
+  }, [open]);
 }
 
 /** Each tap of a button, tab or link is felt by its kind (taps only: a scroll that starts on a button stays still). */

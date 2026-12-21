@@ -220,7 +220,7 @@ const ParcelCard: React.FC<{ game: GameState; open: boolean; onClose: () => void
   const comp = m?.companionId ? game.companions.find((c) => c.id === m.companionId) : undefined;
   const v = comp ? ventureFor(comp.id) : undefined;
   if (!m || !comp || !v || m.claimed) return null;
-  const art = artFor("ventures", comp.id, true);
+  const art = artFor("ventures", comp.id, "mid");
   const gear = m.gear ?? [];
   const collect = () => {
     // The best piece gets its grade's moment as it goes into the bag.

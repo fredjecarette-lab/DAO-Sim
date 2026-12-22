@@ -1,4 +1,5 @@
 import { formatQi } from "../cultivation/format";
+import { gearArtKey } from "../../game/gearArt";
 import { Sheet } from "../ui/Sheet";
 import { Segmented } from "../ui/Segmented";
 import { fameStanding } from "../../data/fameRanks";
@@ -142,7 +143,7 @@ export const HeroTab: React.FC<HeroTabProps> = ({
         {item ? (
           <>
             {/* The piece speaks for itself: no slot name under it (the empty slots keep theirs). */}
-            <ItemIcon kind="gear" itemKey={slot} artKey={item.recipeId} glyph={SLOT_GLYPH[slot]} size={offStyle ? 36 : 48} bare />
+            <ItemIcon kind="gear" itemKey={slot} artKey={gearArtKey(item)} glyph={SLOT_GLYPH[slot]} size={offStyle ? 36 : 48} bare />
             {item.temperLevel > 0 && (
               <span className="absolute right-0.5 top-0.5 rounded bg-ink/75 px-1 text-[10px] font-bold tabular-nums text-paper-2">
                 +{item.temperLevel}
@@ -205,7 +206,7 @@ export const HeroTab: React.FC<HeroTabProps> = ({
     const sw = mine ? undefined : swaps.out.get(g.uid);
     return (
       <li key={g.uid} className="flex items-center gap-2.5 py-2">
-        <ItemIcon kind="gear" itemKey={g.slot} artKey={g.recipeId} glyph={SLOT_GLYPH[g.slot]} size={44} rarity={g.rarity} />
+        <ItemIcon kind="gear" itemKey={g.slot} artKey={gearArtKey(g)} glyph={SLOT_GLYPH[g.slot]} size={44} rarity={g.rarity} />
         <div className="min-w-0 flex-1">
           <div className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">
             {g.name}
@@ -416,7 +417,7 @@ export const HeroTab: React.FC<HeroTabProps> = ({
               {sheetWorn && (
                 <div>
                   {/* The piece you wear, in full: its picture, its lore (no trip to the Bag for it). */}
-                  <ItemHero key={sheetWorn.uid} kind="gear" itemKey={sheetWorn.slot} artKey={sheetWorn.recipeId} rarity={sheetWorn.rarity} alt={sheetWorn.name} />
+                  <ItemHero key={sheetWorn.uid} kind="gear" itemKey={sheetWorn.slot} artKey={gearArtKey(sheetWorn)} rarity={sheetWorn.rarity} alt={sheetWorn.name} />
                   {gearLore(sheetWorn.recipeId) && (
                     <p className="mb-2 text-[13px] italic leading-relaxed text-ink-2">{gearLore(sheetWorn.recipeId)}</p>
                   )}

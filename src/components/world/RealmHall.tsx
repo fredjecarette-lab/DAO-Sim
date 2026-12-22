@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { gearArtKey } from "../../game/gearArt";
 import { showWhereToFind } from "../../data/itemSources";
 import { createPortal } from "react-dom";
 import "./campaign.css";
@@ -508,7 +509,7 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
             >
               <div className="flex flex-col items-center">
                 <span className="cq-seal">
-                  <ItemIcon kind="gear" itemKey={g.slot} artKey={g.recipeId} rarity={g.rarity} size={96} />
+                  <ItemIcon kind="gear" itemKey={g.slot} artKey={gearArtKey(g)} rarity={g.rarity} size={96} />
                 </span>
                 <p className="mt-2 text-[12px] font-semibold tabular-nums text-jade">
                   {g.rarity} · Power {formatNum(g.stats.power)}

@@ -1,4 +1,5 @@
 import { ChatMessage, Companion, DialogueTone, EquipSlot, GearInstance, GearRarity } from "../types/game";
+import { gearArtKey } from "../game/gearArt";
 import { artFor } from "./artRegistry";
 import { BOUDOIR_THEMES, LOOK_OUTFITS, LOOK_WORN, NIGHT_THEMES, SEASON_BOUDOIR, SEASON_LOOKS, WALK_INTIMATE_THEMES } from "./companionWardrobe";
 import { seasonNow } from "../game/seasons";
@@ -78,7 +79,8 @@ export function keepsakeOf(g: GearInstance): SceneKeepsake {
   return {
     name: g.name,
     slot: g.slot,
-    recipeId: g.recipeId,
+    // The picture it shows (its own, or a stand-in of its kind: game/gearArt.ts), not the line piece it is made on.
+    recipeId: gearArtKey(g) ?? g.recipeId,
     rarity: g.rarity,
     note: `${g.rarity} · ${SLOT_WORD[g.slot] ?? g.slot} · Lv ${levelForTier(g.tier)} · +${g.stats.power} Power`,
   };

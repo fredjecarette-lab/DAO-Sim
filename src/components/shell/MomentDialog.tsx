@@ -1,5 +1,6 @@
 // A story moment that happens on its own: a region's gathering moment (data/gatheringLore.ts) or a masterwork
 // just forged (data/masterworks.ts). Shown once; closing it pays any reward (game/gatheringLore.ts).
+import { gearArtKey } from "../../game/gearArt";
 import React from "react";
 import { SpoilChips } from "../world/SpoilsCard";
 import type { GameState } from "../../types/game";
@@ -53,7 +54,7 @@ export const MomentDialog: React.FC<{ game: GameState; open: boolean; onClose: (
         closeLabel="Take it"
         title={g.name}
         subtitle={`A masterwork · ${g.baseName ?? ""}`}
-        leading={<ItemIcon kind="gear" itemKey={g.slot} artKey={g.recipeId} rarity={g.rarity} size={52} />}
+        leading={<ItemIcon kind="gear" itemKey={g.slot} artKey={gearArtKey(g)} rarity={g.rarity} size={52} />}
         footer={
           <Button variant="gold" block fx="shimmer" onClick={onClose}>
             Take it
@@ -261,7 +262,7 @@ const ParcelCard: React.FC<{ game: GameState; open: boolean; onClose: () => void
           <ul className="space-y-2">
             {gear.map((g) => (
               <li key={g.uid} className="flex items-center gap-2.5">
-                <ItemIcon kind="gear" itemKey={g.slot} artKey={g.recipeId} rarity={g.rarity} size={44} />
+                <ItemIcon kind="gear" itemKey={g.slot} artKey={gearArtKey(g)} rarity={g.rarity} size={44} />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[13.5px] font-semibold" style={{ color: RARITY_STYLE[g.rarity]?.text }}>
                     {g.name}

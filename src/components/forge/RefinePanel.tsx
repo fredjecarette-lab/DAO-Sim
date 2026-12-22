@@ -4,6 +4,7 @@
 // the racks cleared at once. Rules: game/refinery.ts, reforge.ts, gearSmelt.ts. Art: `refinery/bench` (the anvil's
 // painting, 16:9) and `refine/<art>` icons (REFINE_BRIEF.md); until painted, a drawn forge glow and seals.
 
+import { gearArtKey } from "../../game/gearArt";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import "./refine.css";
 import type { EquipSlot, GameState, GearAffixStat, GearInstance, GearRarity, ResourceKey } from "../../types/game";
@@ -148,7 +149,7 @@ const Tile: React.FC<{ g: GearInstance; on?: boolean; worn?: boolean; fuse?: boo
     <ItemIcon
       kind="gear"
       itemKey={g.slot}
-      artKey={g.recipeId}
+      artKey={gearArtKey(g)}
       rarity={g.rarity}
       size={size}
       marker={
@@ -312,7 +313,7 @@ export const RefinePanel: React.FC<{ game: GameState; care: GearCareActions }> =
                   alt={g.name}
                   glow={rarityGlow(g.rarity)}
                   className="!mb-1 !mt-1 h-40"
-                  fallback={<ItemIcon kind="gear" itemKey={g.slot} artKey={g.recipeId} rarity={g.rarity} size={104} />}
+                  fallback={<ItemIcon kind="gear" itemKey={g.slot} artKey={gearArtKey(g)} rarity={g.rarity} size={104} />}
                 />
               </div>
               <div className="text-center">
@@ -470,7 +471,7 @@ export const RefinePanel: React.FC<{ game: GameState; care: GearCareActions }> =
             <ul className="mb-3 flex flex-wrap gap-1.5" aria-label="Spares">
               {spareList.slice(0, 30).map((x) => (
                 <li key={x.uid} title={x.name}>
-                  <ItemIcon kind="gear" itemKey={x.slot} artKey={x.recipeId} rarity={x.rarity} size={34} />
+                  <ItemIcon kind="gear" itemKey={x.slot} artKey={gearArtKey(x)} rarity={x.rarity} size={34} />
                 </li>
               ))}
               {spareList.length > 30 && <li className="flex h-[34px] items-center px-1 text-[12px] font-semibold text-ink-3">+{spareList.length - 30}</li>}

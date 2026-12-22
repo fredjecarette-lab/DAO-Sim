@@ -5,6 +5,8 @@
 //   npx tsx scripts/art-catalogue.ts            prints coverage per category
 //   npx tsx scripts/art-catalogue.ts --missing  also lists the missing ids
 
+import { KEEPSAKE_OBJECTS } from "../src/game/taleKeepsake";
+import { STORY_HEIRLOOMS } from "../src/data/storyHeirlooms";
 import { TRAIL_TREASURES } from "../src/data/trails/riddles";
 import { CONCORD_SCENES } from "../src/data/concord";
 import { playKeys } from "../src/game/realmHall";
@@ -227,7 +229,12 @@ export function buildCatalogue(): Record<string, string[]> {
     treasures: TRAIL_TREASURES.map((t) => t.id),
     "gear/slot": uniq(FORGE_RECIPES.map((r) => r.slot)),
     "gear/type": WEAPON_TYPES,
-    "gear/recipe": uniq(FORGE_RECIPES.map((r) => (r.regaliaOf ? regaliaArtId(r.id) : r.id))),
+    "gear/recipe": uniq([
+      ...FORGE_RECIPES.map((r) => (r.regaliaOf ? regaliaArtId(r.id) : r.id)),
+      // Named pieces with a picture of their own (game/gearArt.ts): tale and court keepsakes, chapter heirlooms.
+      ...(["tale", "court"] as const).flatMap((src) => Object.keys(KEEPSAKE_OBJECTS[src]).map((id) => `keepsake_${src}_${id}`)),
+      ...Object.keys(STORY_HEIRLOOMS).map((id) => `heirloom_${id}`),
+    ]),
     "items/resource": Object.keys(RESOURCES),
     "items/crop": Object.keys(CROP_DEFS),
     "items/seed": Object.keys(CROP_DEFS),

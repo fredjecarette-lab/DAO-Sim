@@ -2,7 +2,7 @@ import React from "react";
 import type { GameState } from "../../types/game";
 import { smallArt } from "../../utils/smallArt";
 import { cx } from "../ui";
-import { BOOK_THEMES, blendThemes, themeStyle, ThemeFrame } from "../companions/bookThemes";
+import { BOOK_THEMES, blendThemes, themeStyle, ThemeDivider, ThemeFrame } from "../companions/bookThemes";
 import { maidenGlyph, maidenInk, maidenInkDay } from "./concordView";
 
 const portraitOf = (game: GameState, id: string) => game.companions.find((c) => c.id === id)?.portraitUrl;
@@ -106,6 +106,13 @@ export const MarriedFrame: React.FC<{ members: string[] }> = ({ members }) => {
   const own = members.slice(0, 3).map((id) => BOOK_THEMES[id]).filter(Boolean);
   if (own.length !== members.length || !own.length) return <ThemeFrame theme={BOOK_THEMES.chronicle} small />;
   return <ThemeFrame theme={blendThemes(own)} small />;
+};
+
+/** Their emblems meeting at the seam (the divider cut in equal parts, each her own), by night. */
+export const MarriedDivider: React.FC<{ members: string[]; className?: string }> = ({ members, className }) => {
+  const own = members.slice(0, 3).map((id) => BOOK_THEMES[id]).filter(Boolean);
+  if (own.length !== members.length || !own.length) return null;
+  return <ThemeDivider theme={blendThemes(own)} small className={cx("cc-tile-divider", className)} />;
 };
 
 /**

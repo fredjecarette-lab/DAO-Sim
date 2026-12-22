@@ -476,3 +476,130 @@
   }
   .cc-run, .cc-run-once, .cc-flare, .cc-meet-spark { display: none; }
 }
+
+/* ---- Tiles: their flourishes, clearly theirs (each corner in her ink, catching the lamplight) ---- */
+.cc-tile .bk-corner,
+.cc-couple .bk-corner {
+  width: 2.6rem;
+  height: 2.6rem;
+  opacity: 1;
+  filter: drop-shadow(0 0 3px rgb(0 0 0 / 0.6)) drop-shadow(0 0 5px color-mix(in srgb, var(--cc-ink-0) 50%, transparent));
+}
+.cc-tile .book-frame,
+.cc-couple .book-frame {
+  opacity: 1;
+}
+.cc-tile-divider .bk-divider {
+  width: 7.5rem;
+  height: 1rem;
+  opacity: 1;
+}
+.cc-tile-locked .bk-corner,
+.cc-tile-locked .cc-tile-divider {
+  opacity: 0.45;
+}
+/* A summit ready: a slow sheen crosses the tile now and then. */
+.cc-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 240 200 / 0.16) 48%, rgb(255 240 200 / 0.05) 55%, transparent 65%);
+  transform: translateX(-110%);
+  animation: ccSheen 7s ease-in-out infinite;
+}
+@keyframes ccSheen {
+  0%, 55% { transform: translateX(-110%); }
+  85%, 100% { transform: translateX(110%); }
+}
+
+/* ---- Ties on the ring: silk once a scene is shared, a bound rope once sealed ---- */
+.cc-silk,
+.cc-rope {
+  display: block;
+  overflow: hidden;
+  border-radius: 999px;
+}
+.cc-silk {
+  height: 2px;
+  background: linear-gradient(90deg, var(--fa), var(--fb));
+  box-shadow: 0 0 4px color-mix(in srgb, var(--fa) 50%, transparent);
+  opacity: 0.85;
+}
+/* Two inks and a gold strand twisted into one cord. */
+.cc-rope {
+  height: 5px;
+  background:
+    linear-gradient(rgb(255 255 255 / 0.28), transparent 45%, rgb(0 0 0 / 0.35)),
+    repeating-linear-gradient(-58deg, var(--fa) 0 3px, #e8c069 3px 4.2px, var(--fb) 4.2px 7.2px, #e8c069 7.2px 8.4px);
+  box-shadow: 0 0 8px rgb(232 192 105 / 0.55), 0 0 0 0.5px rgb(0 0 0 / 0.5);
+}
+/* Light running along the thread or rope (transform only). */
+.cc-shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgb(255 248 225 / 0.95) 50%, transparent);
+  width: 30%;
+  transform: translateX(-120%);
+  animation: ccShine 4.5s ease-in-out infinite;
+}
+.cc-silk .cc-shine {
+  animation-duration: 9s;
+}
+@keyframes ccShine {
+  0%, 40% { transform: translateX(-120%); }
+  80%, 100% { transform: translateX(360%); }
+}
+/* Rays from the heart of the ring, slowly turning; brighter as the Concord grows. */
+.cc-rays {
+  background: repeating-conic-gradient(from 0deg, rgb(232 192 105 / 0.34) 0 4deg, transparent 4deg 15deg);
+  -webkit-mask: radial-gradient(circle, transparent 14%, #000 22%, transparent 70%);
+  mask: radial-gradient(circle, transparent 14%, #000 22%, transparent 70%);
+  animation: ccTurn 70s linear infinite, ccRayPulse 6s ease-in-out infinite;
+}
+.cc-rays-b {
+  background: repeating-conic-gradient(from 7deg, rgb(255 236 190 / 0.26) 0 2deg, transparent 2deg 24deg);
+  animation: ccTurnBack 50s linear infinite, ccRayPulse 6s ease-in-out -3s infinite;
+}
+@keyframes ccTurnBack {
+  to { transform: rotate(-360deg); }
+}
+@keyframes ccRayPulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+/* A throne with a summit waiting: a light circling her ring. */
+.cc-orbit {
+  background: conic-gradient(from 0deg, transparent 0 70%, rgb(255 240 200 / 0.95) 88%, transparent 92%);
+  -webkit-mask: radial-gradient(circle, transparent 62%, #000 64%);
+  mask: radial-gradient(circle, transparent 62%, #000 64%);
+  animation: ccTurn 3.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-sheen, .cc-shine, .cc-orbit { display: none; }
+  .cc-rays, .cc-rays-b { animation: none; }
+}
+
+/* The hall is always night: tiles take her night ink, a touch lit, and the flourishes a firmer line to be seen at tile size. */
+.cc-tile.cc-blend.cc-blend-night,
+.cc-couple.cc-blend.cc-blend-night {
+  --cc-ink-0: color-mix(in srgb, var(--cc-ink-0-d) 78%, #fff3d6);
+  --cc-ink-1: color-mix(in srgb, var(--cc-ink-1-d) 78%, #fff3d6);
+  --cc-ink-2: color-mix(in srgb, var(--cc-ink-2-d, var(--cc-ink-0-d)) 78%, #fff3d6);
+}
+.cc-tile .bk-corner path,
+.cc-tile .bk-corner circle,
+.cc-couple .bk-corner path,
+.cc-couple .bk-corner circle {
+  stroke-width: 1.9;
+}
+.cc-couple .bk-divider path,
+.cc-couple .bk-divider circle,
+.cc-tile .bk-divider path,
+.cc-tile .bk-divider circle {
+  stroke-width: 2.2;
+}
+.cc-tile .book-frame,
+.cc-couple .book-frame {
+  filter: drop-shadow(0 0 2px color-mix(in srgb, var(--cc-ink-0) 60%, transparent));
+}

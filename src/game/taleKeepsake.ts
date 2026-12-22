@@ -90,6 +90,9 @@ const FALLBACK: Record<KeepsakeSource, KeepsakeObject> = {
   court: { object: "Court Seal", slot: "treasure" },
 };
 
+/** Every keepsake there is, for the art catalogue and the brief (gear/recipe/keepsake_<source>_<companion id>). */
+export const KEEPSAKE_OBJECTS: Record<KeepsakeSource, Record<string, KeepsakeObject>> = { tale: TALE_OBJECTS, court: COURT_OBJECTS };
+
 export const keepsakeKey = (source: KeepsakeSource, id: string) => `${source}:${id}`;
 
 export function hasKeepsake(state: Pick<GameState, "taleKeepsakes">, source: KeepsakeSource, id: string): boolean {

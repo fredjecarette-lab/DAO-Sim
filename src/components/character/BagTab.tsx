@@ -1,4 +1,5 @@
 import { SKILL_PLACE } from "../skills/skillPlaces";
+import { gearArtKey } from "../../game/gearArt";
 import { gearLore } from "../../data/martial/gearLore";
 import { hasNewLore, type LoreKind } from "../../game/itemTally";
 import { ItemLoreNotes } from "./ItemLoreNotes";
@@ -581,7 +582,7 @@ export const BagTab: React.FC<BagTabProps> = ({
                   <ItemIcon
                     kind={iconKind(it)}
                     itemKey={iconKey(it)}
-                    artKey={it.kind === "gear" ? it.gear.recipeId : undefined}
+                    artKey={it.kind === "gear" ? gearArtKey(it.gear) : undefined}
                     rarity={it.kind === "gear" ? it.gear.rarity : undefined}
                     count={it.count}
                     marker={
@@ -624,7 +625,7 @@ export const BagTab: React.FC<BagTabProps> = ({
             key={`${sheetItem.kind}:${sheetItem.key}`}
             kind={iconKind(sheetItem)}
             itemKey={iconKey(sheetItem)}
-            artKey={sheetItem.kind === "gear" ? sheetItem.gear.recipeId : undefined}
+            artKey={sheetItem.kind === "gear" ? gearArtKey(sheetItem.gear) : undefined}
             rarity={sheetItem.kind === "gear" ? sheetItem.gear.rarity : undefined}
             alt={sheetItem.name}
           />

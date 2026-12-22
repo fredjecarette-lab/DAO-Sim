@@ -81,7 +81,9 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   missing: `INVADERS_BRIEF.md`, from `npx tsx scripts/invaders-brief.ts --zip <out>`. The guardian cubs (`cubs/<zone id>`, cut-out squares, Character › Pets and the Collection Log): `CUBS_BRIEF.md`,
   from `npx tsx scripts/cubs-brief.ts --zip <out>`. Icons that stood as seals, drawn with `ArtSeal` (picture if any, else the seal):
   the Dao Tree (`dao/branch_<key>`, `dao/<node or keystone id>`), `pastimes/<id>`, `tribulations/<type>`, `trails/<tier>`,
-  `encounters/<kind>`: `ICONS_BRIEF.md`, from `npx tsx scripts/icons-brief.ts --zip <out>`. The Fated Relics (`gear/recipe/relic_<realm id>`, the
+  `encounters/<kind>`: `ICONS_BRIEF.md`, from `npx tsx scripts/icons-brief.ts --zip <out>`. The keepsakes and heirlooms (`gear/recipe/keepsake_<tale|court>_<companion id>`, `gear/recipe/heirloom_<chapter id>`;
+  `game/gearArt.ts` picks the picture, a stand-in of the same kind until painted; draw gear with `gearArtKey(g)`, not `g.recipeId`):
+  `KEEPSAKE_GEAR_BRIEF.md`, from `npx tsx scripts/keepsakes-gear-brief.ts --zip <out>`. The Fated Relics (`gear/recipe/relic_<realm id>`, the
   Son of Destiny's legendary from a realm's first conquest): `RELICS_BRIEF.md`, from `npx tsx scripts/relics-brief.ts --zip <out>`.
   The Sworn paintings (`sworn/<companion id>`, 9:16 full screen, the Sworn ceremony after a realm sovereign's third
   court stage; until painted it shows `tale/<id>_court3`): `SWORN_BRIEF.md`, from `npx tsx scripts/sworn-brief.ts --zip <out>`.

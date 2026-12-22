@@ -1,6 +1,7 @@
 // A won campaign's spoils of war (game/campaignSpoils.ts), after the verdict scene: the Son of Destiny's Fated Relic,
 // the Stones, the war chest and its piece of gear, and the next hunting ground with a way there. A patrol's card
 // shows only when it found an echo of the relic.
+import { gearArtKey } from "../../game/gearArt";
 import React, { useRef } from "react";
 import type { WarSpoils, RelicKind } from "../../game/campaignSpoils";
 import { REALM_TARGETS } from "../../data/gameData";
@@ -53,7 +54,7 @@ export const WarSpoilsCard: React.FC<{
         <>
           {relic && (
             <div className="flex items-center gap-3 rounded-lg border px-2.5 py-2 text-left" style={{ borderColor: RARITY_STYLE[relic.gear.rarity].border }}>
-              <ItemIcon kind="gear" itemKey={relic.gear.slot} artKey={relic.gear.recipeId} size={56} rarity={relic.gear.rarity} />
+              <ItemIcon kind="gear" itemKey={relic.gear.slot} artKey={gearArtKey(relic.gear)} size={56} rarity={relic.gear.rarity} />
               <span className="min-w-0 flex-1">
                 <span className="block text-[11px] font-bold uppercase tracking-[0.08em] text-ink-3">
                   {target?.enemyName ?? "Fated"}’s relic · {RELIC_LABEL[relic.kind]}

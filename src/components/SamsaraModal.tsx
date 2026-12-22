@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import { gearArtKey } from "../game/gearArt";
 import { SLOT_NAMES } from "../data/martial/slots";
 import { Check, CheckCircle2, Lock, RefreshCw, RotateCcw, X } from "lucide-react";
 import { Button, InkIcon, ItemIcon, ScrollHeader, Seal, cx } from "./ui";
@@ -228,7 +229,7 @@ export const SamsaraModal: React.FC<SamsaraModalProps> = ({
                       <ItemIcon
                         kind="gear"
                         itemKey={item.slot}
-                        artKey={item.recipeId}
+                        artKey={gearArtKey(item)}
                         size={40}
                         rarity={item.rarity}
                       />

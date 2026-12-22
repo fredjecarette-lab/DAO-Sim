@@ -1,4 +1,5 @@
 import { shareUnwritten } from "./game/unwritten";
+import { gearArtKey } from "./game/gearArt";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { markLoreSeen, tallyGains } from "./game/itemTally";
 import { ItemInfoSheet } from "./components/character/ItemInfoSheet";
@@ -1279,6 +1280,10 @@ export default function App() {
       const [view, inner] = sub.split(":");
       setSectSubView(view as SectSubView);
       setSectInnerReq(inner ?? null);
+    } else if (tab === "sovereigns" && sub?.startsWith("page:")) {
+      // A sovereign's own page (her story, her Concord), e.g. from a Gallery album.
+      setRealmHallOpen(null);
+      setRealmPageId(sub.slice(5));
     } else if (tab === "sovereigns") {
       setRealmPageId(null);
       const realmId = sub?.startsWith("court:") ? sub.slice(6) : null;
@@ -1287,7 +1292,11 @@ export default function App() {
     } else if (tab === "expeditions" && sub) {
       setExpSubView(sub as ExpSubView);
     } else if (tab === "companions") {
-      if (sub?.startsWith("quest:")) {
+      if (sub?.startsWith("page:")) {
+        // Her page, on its first tab (her story), e.g. from a Gallery album.
+        setCompSubTab("roster");
+        setCompanionPageId(sub.slice(5));
+      } else if (sub?.startsWith("quest:")) {
         // A companion's request: open her page on the Quests tab.
         setCompSubTab("roster");
         setCompanionPageTabReq("quests");
@@ -3616,7 +3625,7 @@ export default function App() {
 
     if (heirloom) {
       // The heirloom's grade moment, over the chapter's closing scene.
-      window.setTimeout(() => emitFuseCelebration([{ name: heirloom.name, rarity: heirloom.rarity, recipeId: heirloom.recipeId, slot: heirloom.slot }]), 900);
+      window.setTimeout(() => emitFuseCelebration([{ name: heirloom.name, rarity: heirloom.rarity, recipeId: gearArtKey(heirloom), slot: heirloom.slot }]), 900);
     }
     if (chosen) {
       const isEnding = Boolean(chosen.setFlag && (ENDING_FLAGS as string[]).includes(chosen.setFlag));

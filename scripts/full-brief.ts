@@ -175,6 +175,13 @@ const parts: Part[] = [];
   unzipTo(zip, path.join(stage, "18_unwritten"));
   parts.push({ dir: "18_unwritten", title: "The Unwritten", brief: "UNWRITTEN_BRIEF.md", n: count(log), note: "each companion breaking with the Script's part in the open, and their thread turning violet" });
 }
+// 19. Keepsakes and heirlooms: each its own gear icon (references: their owners).
+{
+  const zip = path.join(stage, "keepsakes.zip");
+  const log = tsx("keepsakes-gear-brief.ts", "--zip", zip);
+  unzipTo(zip, path.join(stage, "19_keepsakes"));
+  parts.push({ dir: "19_keepsakes", title: "Keepsakes", brief: "KEEPSAKE_GEAR_BRIEF.md", n: count(log), note: "each companion's tale and court keepsake and each chapter heirloom, its own icon" });
+}
 
 const total = parts.reduce((s, p) => s + p.n, 0);
 const readme = [

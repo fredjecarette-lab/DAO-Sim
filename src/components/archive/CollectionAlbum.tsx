@@ -7,6 +7,8 @@ import { DaoImg } from "../DaoImg";
 import { Panel, ProgressBar, ScrollHeader, Seal, Sheet, cx } from "../ui";
 import { smallArt } from "../../utils/smallArt";
 import type { LightboxPlate } from "../world/Lightbox";
+import { requestJump } from "../../utils/windowNav";
+import type { AlbumSet } from "../../data/galleryCollection";
 
 /**
  * The Gallery as a collection: how much you hold in all and of each kind, your collector's rank, and every companion's
@@ -89,10 +91,30 @@ const AlbumCard: React.FC<{ c: Companion; album: Album; onOpen: () => void }> = 
 };
 
 /** A card still to find: its back. */
-const CardBack: React.FC = () => (
-  <span className="album-back grid aspect-[3/4] place-items-center rounded-[5px]">
-    <span aria-hidden className="font-heading text-[18px] opacity-70">畫</span>
-  </span>
+const CardBack: React.FC<{ onTap?: () => void; label?: string }> = ({ onTap, label }) =>
+  onTap ? (
+    <button type="button" onClick={onTap} aria-label={label} className="album-back pressable grid aspect-[3/4] place-items-center rounded-[5px]">
+      <span aria-hidden className="font-heading text-[18px] opacity-70">畫</span>
+    </button>
+  ) : (
+    <span className="album-back grid aspect-[3/4] place-items-center rounded-[5px]">
+      <span aria-hidden className="font-heading text-[18px] opacity-70">畫</span>
+    </span>
+  );
+
+/** Where more of a set is found: its line, and a way there. */
+const FindLine: React.FC<{ set: AlbumSet; onGo: () => void; next?: boolean }> = ({ set, onGo, next }) => (
+  <div className="flex items-center gap-2">
+    <p className="min-w-0 flex-1 text-[12px] leading-snug text-ink-2">
+      {next && <span className="mr-1.5 font-bold text-ink">Next · {set.label} ·</span>}
+      {set.find}
+    </p>
+    {set.go && (
+      <button type="button" onClick={onGo} className="pressable shrink-0 rounded-full border border-ink-2/25 px-2.5 py-1 text-[11.5px] font-bold text-ink">
+        Go ›
+      </button>
+    )}
+  </div>
 );
 
 export const AlbumShelf: React.FC<{
@@ -109,6 +131,11 @@ export const AlbumShelf: React.FC<{
   if (!shown.length) return null;
   const done = shown.filter((x) => x.album!.seen >= x.album!.total).length;
   const sheet = shown.find((x) => x.c.id === (openId ?? lastId));
+  const go = (set: AlbumSet) => {
+    if (!set.go) return;
+    setOpenId(null);
+    requestJump(set.go.tab, set.go.sub);
+  };
   return (
     <Panel>
       <ScrollHeader title="Albums" meta={`${done}/${shown.length} complete`} />
@@ -135,6 +162,13 @@ export const AlbumShelf: React.FC<{
       >
         {sheet && (
           <div className="space-y-4">
+            {(() => {
+              // The set closest to done (then the fewest still to find).
+              const next = sheet.album!.sets
+                .filter((x) => x.cards.length < x.total)
+                .sort((x, y) => y.cards.length / y.total - x.cards.length / x.total || x.total - x.cards.length - (y.total - y.cards.length))[0];
+              return next ? <FindLine set={next} next onGo={() => go(next)} /> : null;
+            })()}
             {sheet.album!.sets.map((set) => {
               const plates: LightboxPlate[] = set.cards.map((card) => ({ title: `${sheet.c.name} · ${card.label}`, subtitle: set.label, imageUrl: card.url }));
               return (
@@ -143,6 +177,7 @@ export const AlbumShelf: React.FC<{
                     <h4 className="font-heading text-[14px] font-extrabold text-ink">{set.label}</h4>
                     <span className="text-[11.5px] tabular-nums text-ink-3">{set.cards.length}/{set.total}{set.cards.length >= set.total ? " · 全" : ""}</span>
                   </div>
+                  {set.cards.length < set.total && <div className="-mt-1 mb-2"><FindLine set={set} onGo={() => go(set)} /></div>}
                   <div className="grid grid-cols-4 gap-2">
                     {set.cards.map((card, i) => (
                       <button key={card.url + i} type="button" onClick={() => onOpenPlates(plates, i)} className="album-card pressable block" aria-label={card.label}>
@@ -152,7 +187,7 @@ export const AlbumShelf: React.FC<{
                       </button>
                     ))}
                     {Array.from({ length: Math.max(0, set.total - set.cards.length) }, (_, i) => (
-                      <CardBack key={`b${i}`} />
+                      <CardBack key={`b${i}`} label={set.find} onTap={set.go ? () => go(set) : undefined} />
                     ))}
                   </div>
                 </section>

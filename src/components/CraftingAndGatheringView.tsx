@@ -1,4 +1,5 @@
 import { tierRarity } from "../data/itemRarity";
+import { gearArtKey } from "../game/gearArt";
 import { formatNum } from "../utils/formatNum";
 import { ZONES } from "../data/martial/zones";
 import { FAIL_RULES, failChance, sureLevel } from "../data/skills/failure";
@@ -283,7 +284,7 @@ const FreshGearRow: React.FC<{
   const diff = fresh.stats.power - (current?.stats.power ?? 0);
   return (
     <div className="ui-panel anim-unroll flex items-center gap-3 px-3 py-2">
-      <ItemIcon kind="gear" itemKey={fresh.slot} artKey={fresh.recipeId} size={40} rarity={fresh.rarity} info />
+      <ItemIcon kind="gear" itemKey={fresh.slot} artKey={gearArtKey(fresh)} size={40} rarity={fresh.rarity} info />
       <div className="min-w-0 flex-1">
         <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-gold">Just forged</div>
         <div className="truncate text-[13.5px] font-bold leading-tight text-ink">{fresh.name}</div>

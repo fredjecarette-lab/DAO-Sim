@@ -1,4 +1,5 @@
 import { gearFightStats } from "../../game/martialEngine";
+import { gearArtKey } from "../../game/gearArt";
 import { formatDuration } from "../../data/timedActions";
 import { levelForTier } from "../../game/combatMath";
 import { RARITY_STYLE } from "../../data/craftingData";
@@ -963,7 +964,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
                 <ItemIcon
                   kind="gear"
                   itemKey={slot}
-                  artKey={item.recipeId}
+                  artKey={gearArtKey(item)}
                   bare
                   className="aspect-square w-full"
                   marker={fav ? <Seal glyph="愛" tone="vermilion" size={18} label="Favoured" /> : undefined}
@@ -1374,7 +1375,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
                     <ItemIcon
                       kind="gear"
                       itemKey={g.slot}
-                      artKey={g.recipeId}
+                      artKey={gearArtKey(g)}
                       size={44}
                       rarity={g.rarity}
                       marker={fav ? <Seal glyph="愛" tone="vermilion" size={16} label="Favoured" /> : undefined}

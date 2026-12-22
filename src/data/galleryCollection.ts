@@ -2,6 +2,9 @@
 // album, and the share you have seen gives you a collector's rank. Counts only pictures that exist (a painting not yet
 // made is not a card yet), so the totals grow as new art arrives.
 import type { LoreArchiveEntry } from "./loreArchive";
+import { realmHallOf } from "./realmHalls";
+
+const realmOf = (id: string) => realmHallOf(id)?.realmId;
 
 /** The kinds of card, in the order the Collection lists them: the Gallery's sections, by their entries' subCategory. */
 export const CARD_KINDS: { sub: string; label: string; glyph: string }[] = [
@@ -65,6 +68,9 @@ export interface AlbumSet {
   label: string;
   cards: { url: string; label: string }[];
   total: number;
+  /** How more of it is found: a compact line (never what the painting shows), and where to go. */
+  find: string;
+  go?: { tab: string; sub?: string };
 }
 export interface Album {
   id: string;
@@ -82,6 +88,46 @@ const SET_LABEL: Record<string, string> = {
   "The Spirit Walk": "Walk",
 };
 
+/**
+ * How each kind of set is filled, by the entry's key (`art_<key>_<companion id>`; `art_comp_` is her portraits):
+ * where it happens, told by stage and place, never by what the painting shows.
+ */
+function findOf(key: string, c: { id: string; gender?: string; staysInDomain?: boolean }): { find: string; go?: AlbumSet["go"] } {
+  const her = c.gender === "male" ? "his" : "her";
+  const bond = c.gender === "male" ? "Brotherhood" : "Affection";
+  const page = c.staysInDomain ? { tab: "sovereigns", sub: `page:${c.id}` } : { tab: "companions", sub: `page:${c.id}` };
+  const realmId = realmOf(c.id);
+  const hall = c.staysInDomain && realmId ? { tab: "sovereigns", sub: `court:${realmId}` } : page;
+  switch (key) {
+    case "comp":
+      return { find: `${bond}, Trust, the seasons, ${her} wardrobe`, go: page };
+    case "bond":
+      return { find: `As Trust and ${bond} rise`, go: page };
+    case "talk":
+      return { find: `Each new talk with ${c.gender === "male" ? "him" : "her"}`, go: page };
+    case "tale":
+      return { find: `Each chapter of ${her} tale`, go: page };
+    case "book":
+      return { find: `Reading ${her} book; tap each new plate`, go: page };
+    case "walk":
+      return { find: "Walking the Spirit Walk together", go: { tab: "cultivate", sub: "walk" } };
+    case "realm":
+      return { find: "Strolls, notes and regalia in her realm", go: hall };
+    case "realmnight":
+      return { find: "Her Chambers, after your first night", go: hall };
+    case "unwritten":
+      return { find: `${c.gender === "male" ? "His" : "Her"} thread turning, the Unwritten`, go: page };
+    case "lantern":
+      return { find: "The Lantern Festival, the week it is hers" };
+    case "wed":
+      return { find: "Once you wed her", go: page };
+    case "dream":
+      return { find: "Each step of her dream", go: page };
+    default:
+      return { find: "Found as your story unfolds", go: page };
+  }
+}
+
 /** Each companion's album: every set of theirs in the Gallery (portraits, bond scenes, talks, tale, book, walk, wedding, dream). */
 export function companionAlbums(entries: LoreArchiveEntry[]): Map<string, Album> {
   const out = new Map<string, Album>();
@@ -93,7 +139,8 @@ export function companionAlbums(entries: LoreArchiveEntry[]): Map<string, Album>
     const a = out.get(id) ?? { id, sets: [], seen: 0, total: 0 };
     const label = e.id.startsWith("art_talk_") ? "Talks" : e.id.startsWith("art_tale_") ? "Tale" : SET_LABEL[e.subCategory] ?? e.subCategory;
     const cards = e.unlocked ? (e.galleryImages ?? []).map((g) => ({ url: g.imageUrl, label: g.label })) : [];
-    a.sets.push({ key: e.id, label, cards, total });
+    const kind = e.id.startsWith("art_comp_") ? "comp" : e.id.slice(4, e.id.length - id.length - 1);
+    a.sets.push({ key: e.id, label, cards, total, ...findOf(kind, e.companionRef) });
     a.seen += cards.length;
     a.total += total;
     out.set(id, a);

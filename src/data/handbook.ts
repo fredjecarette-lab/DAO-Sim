@@ -761,6 +761,50 @@ export const HANDBOOK: HandbookChapter[] = [
     ],
   },
   {
+    id: "paintings",
+    glyph: "畫",
+    title: "Finding every painting",
+    summary: "Where each kind of painting comes from",
+    sections: [
+      {
+        paras: [
+          "Every painting you see is kept in Archive Pavilion › Codex › Gallery. Each companion's **album** there shows the ones still to find face down, a line saying how the next ones are found, and **Go ›** to take you there.",
+        ],
+      },
+      {
+        heading: "Each companion's",
+        items: [
+          "**Portraits and looks**: as Affection (Brotherhood for a man) and Trust grow, with the seasons' outfits, and her lingerie and boudoir portraits after your first night.",
+          "**Bond scenes**: each step of your bond, on her page.",
+          "**Talks**: each new talk with her has its own painting.",
+          "**Her tale**: each chapter of her tale (Tale I, II…) on her page.",
+          "**Her book**: full-page paintings found only in her book, after the moment they show or closing a part; tap one to keep it.",
+          "**The Spirit Walk**: walking together (Cultivate › Walk): her stories on the road, li together, the moments of your bond.",
+          "**The Unwritten**: her thread, the turn from the Script's part to your side.",
+          "**The Lantern Festival**: the week the festival is hers.",
+          "**Wedding** and **her dream**: once you wed her, and each step of her dream.",
+        ],
+      },
+      {
+        heading: "A realm maiden's",
+        items: [
+          "**Her realm**: her portraits in Her Chambers, one for each of her five places (walk it with her or read its three notes), one for her full regalia, one for reading and asking everything.",
+          "**Her nights**: in Her Chambers after your first night: sworn, pact, wedding, and a fourth before her mirror once she is wed and Unwritten.",
+          "**The Concord**: each scene the ten thrones share (Realms tab, once two are sworn).",
+        ],
+      },
+      {
+        heading: "The world's",
+        items: [
+          "**The Chronicle**: chapter paintings and its own plates, as the main story goes on.",
+          "**Gathering moments**: a rare moment in each region while gathering there.",
+          "**The seasons**: the Abode in each season.",
+          "**Vistas, halls and items**: places visited, halls raised and restored, treasures found.",
+        ],
+      },
+    ],
+  },
+  {
     id: "time",
     glyph: "時",
     title: "Time, rest and rebirth",

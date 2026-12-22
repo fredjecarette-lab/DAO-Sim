@@ -1,5 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { formatNum } from "../utils/formatNum";
+import { keepInView } from "../utils/pageScroll";
+import { revealSpan } from "../utils/reveal";
 import { Footprints, Pause, Play } from "lucide-react";
 import { getProtagonistPortraitUrl } from "../data/gameData";
 import { Companion, CostumeDef, GameState, ProtagonistPoseId, SpiritWalkEncounter } from "../types/game";
@@ -121,6 +123,21 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
   // The original, kept in the Gallery once tapped and seen whole (ArtReveal).
   const momentFull = activeEncounter?.art ? artFor(activeEncounter.art.category, activeEncounter.art.id) : undefined;
   const [momentOpen, setMomentOpen] = useState(false);
+  // A moment that stops the walk comes into view as it arrives (it used to wait below the road's records).
+  const encounterRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!activeEncounter) return;
+    const id = window.setTimeout(() => {
+      const el = encounterRef.current;
+      if (!el) return;
+      keepInView(el, 12);
+      // Below the screen: scroll just enough to show it, never past its own top.
+      const r = el.getBoundingClientRect();
+      revealSpan(el, r.top, r.bottom);
+    }, 60);
+    return () => window.clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeEncounter?.id]);
   useEffect(() => {
     setMomentOpen(Boolean(momentArt));
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -233,8 +250,10 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
               <span className="font-bold normal-case tracking-normal tabular-nums text-[#15151a]">
                 {journey ? `${formatNum(journey.li)} / ${formatNum(journey.length)} li` : `${formatNum(walkSteps)} li`}
               </span>
-              {autoStroll && !activeEncounter && (
-                <span className="ml-1.5 font-semibold normal-case tracking-normal text-jade">· strolling</span>
+              {activeEncounter ? (
+                <span className="ml-1.5 font-semibold normal-case tracking-normal text-vermilion">· a moment</span>
+              ) : (
+                autoStroll && <span className="ml-1.5 font-semibold normal-case tracking-normal text-jade">· strolling</span>
               )}
             </p>
           </div>
@@ -254,13 +273,60 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
           </p>
         </div>
 
-        {/* Trail controls: one main action (Stride), auto-stroll toggle beside it */}
+        {/* A moment on the road: it stops the walk, so it takes the controls' place, right under the scene. */}
+        {activeEncounter ? (
+          <section ref={encounterRef} aria-label="Ridge encounter" className="anim-fade border-t border-ink-2/15 p-4">
+
+          <div className="flex items-start gap-3">
+            {encounterSpeaker ? (
+              <DaoImg
+                src={encounterSpeaker.portraitUrl}
+                alt={encounterSpeaker.name}
+                className="h-14 w-14 shrink-0 rounded-md object-cover object-top shadow-[0_0_0_1px_var(--thread)]"
+              />
+            ) : (
+              <ArtSeal category="encounters" id={activeEncounter.kind} glyph={KIND_GLYPH[activeEncounter.kind] ?? "遇"} tone="ink" size={40} stamp="moment" />
+            )}
+            <div className="min-w-0 flex-1">
+              <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-vermilion">{activeEncounter.subtitle}</p>
+              <h3 className="font-heading text-[16px] font-bold leading-snug text-ink">{activeEncounter.title}</h3>
+            </div>
+          </div>
+          {momentArt && (
+            <button
+              type="button"
+              onClick={() => setMomentOpen(true)}
+              aria-label="Look again"
+              className="pressable relative mt-3 block w-full overflow-hidden rounded-md shadow-[0_0_0_1px_var(--thread)]"
+            >
+              <img
+                src={momentArt}
+                alt=""
+                decoding="async"
+                className={`${momentWide ? "aspect-video" : "aspect-[4/3]"} w-full ${momentCutout ? "bg-paper-3 object-contain p-2" : "object-cover object-top"}`}
+              />
+              {isNewArt(momentFull) && <NewArtMark />}
+            </button>
+          )}
+          {activeEncounter.inscription && <Inscription text={activeEncounter.inscription} />}
+          <EncounterText text={activeEncounter.text} className="mt-2 text-[13px] leading-relaxed text-ink-2" />
+          {activeEncounter.spoils && <RoadSpoils spoils={activeEncounter.spoils} />}
+          {activeEncounter.keepsake && activeEncounter.withId && <RoadGift id={activeEncounter.withId} gift={activeEncounter.keepsake} />}
+          <ChoiceList
+            className="mt-3"
+            rowAttr="data-walk-choice"
+            choices={activeEncounter.choices.map((c) => ({ label: personalize(c.label), tone: c.tone }))}
+            onChoose={onResolveEncounter}
+          />
+          {waiting > 0 && <p className="mt-2 text-[11.5px] text-ink-3">{waiting} more waiting on the road</p>}
+          </section>
+        ) : (
+        /* Trail controls: one main action (Stride), auto-stroll toggle beside it */
         <div className="flex items-center gap-2.5 p-3.5">
           <Button
             variant="primary"
             size="lg"
             className="flex-1"
-            disabled={Boolean(activeEncounter)}
             onClick={onStride}
             icon={<Footprints className="h-[18px] w-[18px]" />}
           >
@@ -272,7 +338,7 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
             aria-pressed={autoStroll}
             onClick={() => {
               // The first stride at once, so the tap is answered; then one every couple of seconds.
-              if (!autoStroll && !activeEncounter) onStride();
+              if (!autoStroll) onStride();
               setAutoStroll(!autoStroll);
             }}
             icon={autoStroll ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
@@ -280,6 +346,7 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
             {autoStroll ? "Pause" : "Auto"}
           </Button>
         </div>
+        )}
         {journey && route && journeyZone && (
           <div className="px-3.5 pb-3.5">
             <JourneyBanner zoneId={journey.zoneId} road={route.road} place={journeyZone.name} li={journey.li} length={journey.length} fit={Boolean(journey.fit)} mateName={journey.mate ? allCompanions.find((c) => c.id === journey.mate)?.name : undefined} onTurnBack={() => onStartJourney(null)} />
@@ -335,53 +402,6 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
         <RoadJournal game={game} allCompanions={allCompanions} />
       </Panel>
 
-      {/* Active ridge encounter */}
-      {activeEncounter && (
-        <Panel animate aria-label="Ridge encounter">
-          <div className="flex items-start gap-3">
-            {encounterSpeaker ? (
-              <DaoImg
-                src={encounterSpeaker.portraitUrl}
-                alt={encounterSpeaker.name}
-                className="h-14 w-14 shrink-0 rounded-md object-cover object-top shadow-[0_0_0_1px_var(--thread)]"
-              />
-            ) : (
-              <ArtSeal category="encounters" id={activeEncounter.kind} glyph={KIND_GLYPH[activeEncounter.kind] ?? "遇"} tone="ink" size={40} stamp="moment" />
-            )}
-            <div className="min-w-0 flex-1">
-              <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-vermilion">{activeEncounter.subtitle}</p>
-              <h3 className="font-heading text-[16px] font-bold leading-snug text-ink">{activeEncounter.title}</h3>
-            </div>
-          </div>
-          {momentArt && (
-            <button
-              type="button"
-              onClick={() => setMomentOpen(true)}
-              aria-label="Look again"
-              className="pressable relative mt-3 block w-full overflow-hidden rounded-md shadow-[0_0_0_1px_var(--thread)]"
-            >
-              <img
-                src={momentArt}
-                alt=""
-                decoding="async"
-                className={`${momentWide ? "aspect-video" : "aspect-[4/3]"} w-full ${momentCutout ? "bg-paper-3 object-contain p-2" : "object-cover object-top"}`}
-              />
-              {isNewArt(momentFull) && <NewArtMark />}
-            </button>
-          )}
-          {activeEncounter.inscription && <Inscription text={activeEncounter.inscription} />}
-          <EncounterText text={activeEncounter.text} className="mt-2 text-[13px] leading-relaxed text-ink-2" />
-          {activeEncounter.spoils && <RoadSpoils spoils={activeEncounter.spoils} />}
-          {activeEncounter.keepsake && activeEncounter.withId && <RoadGift id={activeEncounter.withId} gift={activeEncounter.keepsake} />}
-          <ChoiceList
-            className="mt-3"
-            rowAttr="data-walk-choice"
-            choices={activeEncounter.choices.map((c) => ({ label: personalize(c.label), tone: c.tone }))}
-            onChoose={onResolveEncounter}
-          />
-          {waiting > 0 && <p className="mt-2 text-[11.5px] text-ink-3">{waiting} more waiting on the road</p>}
-        </Panel>
-      )}
 
       {/* A painted moment with her: full screen, like every story moment that shows a painting. */}
       {activeEncounter && momentArt && (

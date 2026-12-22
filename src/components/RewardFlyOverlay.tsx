@@ -420,6 +420,10 @@ const RewardFlyOverlayInner: React.FC = () => {
   const [celebration, setCelebration] = useState<GradeCelebration | null>(null);
   const [ripples, setRipples] = useState<TapRipple[]>([]);
   const nextIdRef = useRef(1);
+  /** When each kind last poured, and how many motes are in the air: a run of quick rewards (striding the walk, tapping)
+   *  thins to a trickle instead of stacking hundreds of glowing layers (the walk dropped frames when strided fast). */
+  const lastPourRef = useRef<Partial<Record<RewardBurstKind, number>>>({});
+  const airborneRef = useRef(0);
   const timersRef = useRef<number[]>([]);
 
   // Rows slip away once their time is up (one timer for the soonest).
@@ -495,8 +499,16 @@ const RewardFlyOverlayInner: React.FC = () => {
     const pour = (kind: RewardBurstKind, amount: number, startX: number, startY: number, endX: number, endY: number, alongBar: boolean, dust = 0) => {
       const stream = kind === "qi";
       const scaleCount = Math.log10(amount + 10);
-      const iconCount = stream ? 0 : Math.min(3, Math.max(2, Math.ceil(scaleCount)));
-      const dustCount = dust || Math.min(60, Math.max(40, Math.ceil(scaleCount * 14)));
+      const now = performance.now();
+      const quick = now - (lastPourRef.current[kind] ?? -1e9) < ICON_FLIGHT_MS + 200;
+      lastPourRef.current[kind] = now;
+      const full = dust || Math.min(60, Math.max(40, Math.ceil(scaleCount * 14)));
+      // The same kind again while the last is still flying: a short trickle (the counter still pops); and never more
+      // than about a hundred motes in the air at once.
+      const room = Math.max(0, 110 - airborneRef.current);
+      const iconCount = stream || quick ? 0 : Math.min(3, Math.max(2, Math.ceil(scaleCount)));
+      const dustCount = Math.min(room, quick ? Math.min(full, 10) : full);
+      if (iconCount + dustCount === 0) return;
       const created: FlyingParticle[] = [];
       // One shared arc (bowing out to the side, then into the target), so the grains flow as a ribbon of
       // light with the swirl around it, not a scattered cloud.
@@ -528,9 +540,13 @@ const RewardFlyOverlayInner: React.FC = () => {
         });
       }
       setParticles((prev) => [...prev.slice(-140), ...created]);
+      airborneRef.current += created.length;
       const lastLand = created.reduce((m, c) => Math.max(m, c.delayMs + c.durationMs), 0);
       const ids = new Set(created.map((c) => c.id));
-      later(() => setParticles((prev) => prev.filter((p) => !ids.has(p.id))), lastLand + 60);
+      later(() => {
+        airborneRef.current = Math.max(0, airborneRef.current - created.length);
+        setParticles((prev) => prev.filter((p) => !ids.has(p.id)));
+      }, lastLand + 60);
     };
 
     const handleBurst = (e: Event) => {

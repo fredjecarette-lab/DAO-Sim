@@ -12,6 +12,8 @@ import { CONCORD_ORDER, CONCORD_TUNING, concordBlock, concordScene, type Concord
 
 /** Her ink by night (the Concord is held after dark), and her seal. */
 export const maidenInk = (id: string) => COMPANION_BOOK_EXTRAS[id]?.design?.accentDark ?? "#e8c069";
+/** Her ink by day (on the paper of a page in light mode). */
+export const maidenInkDay = (id: string) => COMPANION_BOOK_EXTRAS[id]?.design?.accent ?? "#8a5a12";
 export const maidenGlyph = (id: string) => COMPANION_BOOK_EXTRAS[id]?.design?.glyph ?? "宮";
 
 /** A scene's painting (`concord/<id>`): the original full screen, a smaller copy on a tile. */

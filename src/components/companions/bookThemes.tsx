@@ -31,6 +31,9 @@ export interface PageTheme {
   corner: string;
   divider: string;
   cap: Cap;
+  /** Four corners of their own (top left, top right, bottom left, bottom right), for a page married from several
+   *  (blendThemes); else `corner` in each. */
+  corners?: [string, string, string, string];
 }
 
 const g = (x: number, y: number, inner: string, s = 1, r = 0) => `<g transform='translate(${x} ${y}) rotate(${r}) scale(${s})'>${inner}</g>`;
@@ -345,8 +348,8 @@ const SVG_INK = "fill='none' stroke='currentColor' stroke-width='0.9' stroke-lin
 export const ThemeFrame: React.FC<{ theme: PageTheme; small?: boolean }> = ({ theme, small }) => (
   <div aria-hidden className={`pointer-events-none absolute text-[color:var(--book-ink)] ${small ? "inset-1" : "inset-1.5"}`}>
     <div className="book-frame absolute inset-0" />
-    {["left-0 top-0", "right-0 top-0 -scale-x-100", "bottom-0 left-0 -scale-y-100", "bottom-0 right-0 -scale-100"].map((pos) => (
-      <svg key={pos} viewBox="0 0 80 80" className={`bk-corner absolute opacity-75 ${small ? "h-7 w-7" : "h-11 w-11"} ${pos}`} dangerouslySetInnerHTML={{ __html: `<g ${SVG_INK}>${theme.corner}</g>` }} />
+    {["left-0 top-0", "right-0 top-0 -scale-x-100", "bottom-0 left-0 -scale-y-100", "bottom-0 right-0 -scale-100"].map((pos, i) => (
+      <svg key={pos} viewBox="0 0 80 80" className={`bk-corner absolute opacity-75 ${small ? "h-7 w-7" : "h-11 w-11"} ${pos}`} dangerouslySetInnerHTML={{ __html: `<g ${SVG_INK}>${theme.corners?.[i] ?? theme.corner}</g>` }} />
     ))}
   </div>
 );
@@ -373,3 +376,48 @@ export const BookPainting: React.FC<{ url: string; title: string; caption: strin
     <figcaption className="mx-auto mt-2.5 max-w-xs text-center text-[13.5px] italic leading-relaxed text-ink-2">{caption}</figcaption>
   </figure>
 );
+
+/**
+ * Several pages married into one (the Concord's couples, baths and trios, components/concord): the paper runs from
+ * the first's colour at the head to the last's at the foot under both their glows; the pattern is woven, each one's
+ * tile in its own ink set in a chequer; the corners go round the members (a pair crosswise: hers top left and bottom
+ * right, hers the other two); the divider is cut in equal parts, each her own, so the emblems meet at the seam.
+ * Corner and divider inks come from `--cc-ink-<i>` (each member's ink, day or night: concord.css .cc-blend).
+ */
+const blendCache = new Map<string, PageTheme>();
+export function blendThemes(themes: PageTheme[]): PageTheme {
+  const key = themes.map((t) => Object.keys(BOOK_THEMES).find((k) => BOOK_THEMES[k] === t) ?? "?").join("+");
+  const cached = blendCache.get(key);
+  if (cached) return cached;
+  const n = themes.length;
+  const inked = (i: number, inner: string) => `<g style='color:var(--cc-ink-${i});stroke:var(--cc-ink-${i})'>${inner}</g>`;
+  const T = Math.max(...themes.map((t) => t.tile));
+  // A chequer of n x n cells (a Latin square), each cell one member's tile scaled to the cell.
+  const weave = (night: boolean) =>
+    Array.from({ length: n * n }, (_, c) => {
+      const row = Math.floor(c / n);
+      const col = c % n;
+      const t = themes[(row + col) % n];
+      return `<svg x='${col * T}' y='${row * T}' width='${T}' height='${T}' viewBox='0 0 ${t.tile} ${t.tile}'>${t.pattern(night ? t.patternInkDark : t.patternInk, night)}</svg>`;
+    }).join("");
+  const seg = 240 / n;
+  const blended: PageTheme = {
+    paper: [themes[0].paper[0], themes[n - 1].paper[1]],
+    paperDark: [themes[0].paperDark[0], themes[n - 1].paperDark[1]],
+    glow: themes.map((t) => t.glow).join(", "),
+    glowDark: themes.map((t) => t.glowDark).join(", "),
+    tile: T * n,
+    pattern: (_ink, night) => weave(night),
+    patternInk: themes[0].patternInk,
+    patternInkDark: themes[0].patternInkDark,
+    corner: inked(0, themes[0].corner),
+    corners: (n === 2 ? [0, 1, 1, 0] : [0, 1, 2, 0]).map((i) => inked(i % n, themes[i % n].corner)) as [string, string, string, string],
+    divider: themes
+      .map((t, i) => inked(i, `<svg x='${i * seg}' y='0' width='${seg}' height='28' viewBox='${i * seg} 0 ${seg} 28'>${t.divider}</svg>`))
+      .join(""),
+    cap: themes[0].cap,
+  };
+  blendCache.set(key, blended);
+  return blended;
+}
+

@@ -32,18 +32,29 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 60,
-      text: "“I know my thread is black. I know which night it was written for. You made that night pass and I'm still here... Will you let me count your heartbeat tonight? Only to be sure it's steady.”",
+      notFlag: "linyue_anchor_broken",
+      text: "“I know there's a black knot in my thread. I know which night it was tied for. Until then... will you let me count your heartbeat tonight? Only to be sure it's steady.”",
+      arrive: "*She is sitting on the edge of her bed with two fingers already on her own wrist, as if to compare.* “Sit. Give me your hand.” *She counts under her breath, loses count, starts again, and gives up laughing with her cheek against your palm.* “It’s steady. Mine isn’t. That’s the whole diagnosis.”",
       thought: "It never is steady when I'm the one counting. Neither is mine.",
       minChapter: 3,
     },
     {
+      minAffection: 60,
+      flag: "linyue_anchor_broken",
+      text: "“The knot's gone. I keep touching my wrist where it was, the way you touch a tooth that's stopped aching. There's still a night on the Script's calendar with my name on it. I'd like to spend it somewhere it can't find me. Your room has a very good lock.”",
+      arrive: "*She is already in your room when you come in, sitting very straight on the edge of your bed with her medicine satchel on her knees, as if she were here on a house call.* “I checked the lock. Twice.” *She sets the satchel on the floor and does not pick it up again.*",
+      thought: "Diagnosis: alive. Prognosis: very much so. Treatment: him.",
+    },
+    {
       minAffection: 75,
       text: "“{name}.” *The name is underlined twice, crossed out, and written again, firmer.* “I've warmed the healing oils. Your shoulders are a terrible knot of meridians and I refuse to let anyone else untie them.”",
+      arrive: "*Her room smells of warm sesame and camphor, and she has a towel folded on the mat and both sleeves tied back.* “Lie down, {name}. Face down. No arguing with your healer.” *Her thumbs find the worst knot on the first try, and she laughs softly when you groan.* “There it is. A whole sect’s worth of other people’s battles, in one shoulder.”",
       thought: "Yun Xi would faint. Su Tang would cheer. I'm not asking either of them.",
     },
     {
       minAffection: 90,
       text: "“I'm wearing the thin lotus robe Su Tang dared me to buy, and nothing under it. My pulse is very fast. Come and diagnose it... I'm not going to apologise this time.”",
+      arrive: "*The lotus robe is exactly as thin as Su Tang promised, and she is standing in the lamplight refusing to cover herself with her hands.* “I said I wouldn’t apologise.” *Her voice shakes anyway; her hands, when they find your collar, do not.* “Diagnose me, Senior Brother. Slowly. I want to remember every symptom.”",
       thought: "The girl who was written to die wants, very much, to be alive tonight.",
     },
   ],
@@ -80,11 +91,13 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 75,
       text: "“The kettle's on in my room, not the terrace. Nobody's getting poured for tonight except you. Bring your cup. Or don't; I've a better idea of what to do with my hands, and it isn't pouring.”",
+      arrive: "*Her room smells of jasmine and the kettle is, in fact, cold.* “I lied about the tea.” *She takes your cup out of your hand, sets it down without looking, and pulls you in by the sash.* “Between you and me, Sect Master, I’ve been planning this conversation for weeks. It hasn’t got many words in it.”",
       thought: "The Script didn't even give me a name. Tonight I'm writing my own scene.",
     },
     {
       minAffection: 90,
       text: "“No gossip tonight.” *The next lines are short, flat, and underlined.* “None. I want you. Door's open. Come.”",
+      arrive: "*The door is open, as promised. She is not gossiping, as promised.* *She is standing in the middle of the room in nothing but her apron, which she unties the moment you step in, and for once Su Tang has nothing at all to say.*",
       thought: "When I stop talking, it's because it matters. He knows that. He's the only one who does.",
     },
   ],
@@ -108,23 +121,27 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 45,
       needs: ["linyue"], text: "“Xie Wuyou insists act three needs a fire. I say it needs a confession. We're both waiting on our director~ And bring the little healer some red silk from me. Don't tell her who sent it.”",
+      arrive: "*You find her on the stage of her little theatre with Xie Wuyou’s script in one hand and a candle in the other, threatening both.* “My director! Settle it. Fire, or confession?” *She drops the script and leans on your shoulder.* “You’re right. Both. Act three it is~”",
       thought: "Lin Yue's goodness is genuinely baffling. I keep wanting to see what it does next.",
       minChapter: 3,
     },
     {
       minAffection: 60,
       needs: ["qingcheng"], text: "“Qingcheng and I drank to every man who ever underestimated us. It took all night. Your name came up exactly once, my saint, and we both went quiet. Dreadful. Come and fix it~”",
+      arrive: "*She is still at the table with two empty jars and Qingcheng’s cup turned upside down beside her.* “You were the only name that made us go quiet, my saint. Dreadful for my reputation.” *She pats the seat beside her.* “Sit. Make some noise for me~”",
       thought: "My elder sister in villainy looked at me like she knew. She does know. Everyone knows but him.",
       minChapter: 4,
     },
     {
       minAffection: 75,
       minTale: 2, text: "“I'm on your desk. I've moved your ledgers. I'm wearing your outer robe and very little else, and I've written you a scene. Come and learn your lines, my saint~”",
+      arrive: "*She is, in fact, on your desk, in your outer robe and very little else, with a page of terrible poetry in her hand.* “Line one.” *She hooks a finger in your collar.* “You come closer. Line two is you not stopping. I wrote the rest in the margins, my saint. Read them with your hands~”",
       thought: "Nobody has ever found me dull. He found my page dull. I am going to make him eat those words, slowly.",
     },
     {
       minAffection: 90,
       text: "“{name}.” *No tilde. That's how you know.* “Every other man I've played was an audience. Come be my co-author. All night. And don't you dare be gentle with the script.”",
+      arrive: "*No tilde, no theatre. She is sitting on the edge of the bed with her hair down and her stage paint washed off.* “Here I am. No mask.” *She draws you down by both hands.* “Co-author me, {name}. And don’t you dare be gentle with the script.”",
       thought: "I climbed his wall the first night. I'd climb every wall in the Nine Provinces to stay.",
     },
   ],
@@ -155,16 +172,19 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 60,
       minChapter: 4, minTale: 3, text: "“The elders knew. They arrange the Sons of Destiny's glory on purpose. Do not come to comfort me. ...Come anyway. I will be on the east wall.”",
+      arrive: "*She is on the east wall, as promised, sword across her knees, watching the Azure Peak road she will never walk again.* “I said do not come.” *She moves over to make room on the stone.* “One: thank you. Two: sit. Three: do not let go of my hand until the wind changes.”",
       thought: "If my faith was in the Alliance, it is gone. If it was in what is right, it has only moved.",
     },
     {
       minAffection: 75,
       text: "“You corrected my stance by touch today. I require you to do it again tonight, in private, so that I may memorise the angle. This is purely a matter of technique.”",
+      arrive: "*Her room is cleared like a practice floor, mats rolled back, a single lamp lit.* “The stance.” *She sets her feet and waits for your hands on her waist.* “Correct it.” *You do. She does not move away. Neither, after a while, do you.* “The angle is memorised. Do it again anyway.”",
       thought: "My ears are burning just writing it. He will notice. He always notices.",
     },
     {
       minAffection: 90,
       minTale: 3, text: "“{name}. My sword is on the rack. My hair is down. One: I am not cold. Two: I do not wish to be alone. Three: come and hear the third point in person.”",
+      arrive: "*Her sword is on the rack and her hair is down, as written.* “The third point.” *She steps into your arms and says it against your mouth, and you are fairly sure it is not a point about swordsmanship at all.*",
       thought: "I cut my red thread myself. I am choosing where to tie the next one.",
     },
   ],
@@ -234,6 +254,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 60,
       text: "“Shen Lian says my liver's a war crime. I say it's a veteran. We're settling it on the terrace tonight. Come be the judge, Sect Master. Bring cups.”",
+      arrive: "*On the terrace Shen Lian has a cup in one hand and Han Feng’s liver diagram in the other, and he is losing the argument loudly.* “Judge!” *They both turn to you.* “Tell her a veteran liver deserves a pension, not a funeral.” *You rule for the liver. Shen Lian pours you the deciding cup and calls you a coward.*",
       thought: "First time in twenty years I've had friends instead of drinking partners.",
       minChapter: 3,
     },
@@ -245,6 +266,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 90,
       text: "*The gourd sloshes outside your door.* “Commander. Thirty-one cups at Black Reed Pass. Tonight I'm pouring a thirty-second, for the man who gave this old dog something worth guarding again. Drink it with me.”",
+      arrive: "*He is sitting on your step with the gourd and thirty-two cups lined up on the stone, thirty-one of them upside down.* “For the lads at Black Reed.” *He fills the last one and hands it to you.* “And this one’s for you, Commander. Drink it slow. I waited twenty years to pour it.”",
       thought: "A full belly holds the line. A full heart holds it longer.",
     },
   ],
@@ -279,11 +301,13 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 75,
       text: "“You speak to me like someone older than I am. Tonight I would rather you did not speak at all. My spring is warm, Sect Master, and I have sent the attendants home.”",
+      arrive: "*The Azure Mist spring is warm and silent; even the attendants’ lanterns are gone.* *Yun Xi sits on the far rock with the mist curled around her shoulders like a shawl she is thinking of taking off.* “I asked you not to speak.” *She holds out her hand.* “So come here, and don’t.”",
       thought: "My anger is a drop in temperature. I did not know my desire would be the opposite.",
     },
     {
       minAffection: 90,
       text: "“A hundred years I kept the mist and kept myself. I have decided to stop. Come to the spring; I am wearing nothing but the mist, and the mist has been told it may leave when you arrive.”",
+      arrive: "*The mist has been told it may leave when you arrive, and it does, slowly, curl by curl, like a curtain being drawn the wrong way.* *Yun Xi waits in the water and does not look away.* “A hundred years, Sect Master. I am done keeping myself.”",
       thought: "Slow, and certain. I have never been anything else. He will learn what that means.",
     },
   ],
@@ -294,7 +318,8 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
   shenlian: [
     {
       minAffection: 0,
-      text: "“Child, your meridians run like a man ten thousand years old wearing a body ten days new. Medically fascinating. Come to the Alchemy Hall and let me be appalled properly.”",
+      text: "“Child, your meridians run like an ancient's wearing a body ten days new. Medically fascinating. Come to the Alchemy Hall and let me be appalled properly.”",
+      arrive: "*She has you on the examination couch before you are through the door, one cold hand on your sternum, one on your wrist.* “A grandfather’s meridians in a boy’s body.” *She frowns, then laughs.* “I said I’d be appalled properly, child. I am. I’ll need to see you again. Often.”",
       thought: "Either he's a prodigy or a corpse that forgot to lie down. I want to find out which, personally.",
     },
     {
@@ -305,6 +330,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 30,
       text: "“Han Feng's liver and I are no longer on speaking terms. I am, however, still on drinking terms with Han Feng. Medicine is complicated. Come help me treat him tonight.”",
+      arrive: "*Han Feng is propped against the furnace with a cup in his hand and a look of betrayal on his face.* “He hid the gourd under my mortar,” *Shen Lian says*. “Hold him down, little Sovereign. I’m pouring my tonic in his wine, and then I’m drinking the rest of the wine with you.”",
       thought: "Old soldiers and exiled alchemists. We collect at his mountain like flotsam on a good shore.",
     },
     {
@@ -316,6 +342,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 60,
       text: "“Gu Wen writes that a boy named Mu Qingyang is boasting of a cauldron that fell from heaven, and that it hums like an old friend. Come and sit with me tonight, child. I'd rather not think about which friend. Clinically.”",
+      arrive: "*She has two cups poured and her notes on Mu Qingyang’s cauldron weighted down with a pestle, face down.* “Sit, child. Don’t ask.” *She leans her shoulder against yours and leaves it there.* “Tell me something boring. Clinically boring. I want to hear your voice, not think.”",
       thought: "Ling Su's cauldron was lost in a landslide. Lost. Cauldrons don't fall from heaven. I keep telling myself so.",
       minChapter: 5,
       maxChapter: 5,
@@ -323,11 +350,13 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 75,
       text: "“I have a dual-qi elixir that needs two cultivators and one very warm furnace. The furnace is lit. My door is unlocked. Bring your meridians, little Sovereign. All of them.”",
+      arrive: "*The furnace is lit and the door is, as promised, unlocked.* *The elixir steams in a cup between two cushions, and Shen Lian is lying on one of them with her collar already loose.* “Two cultivators, child, one furnace. Sit down. I’ll guide your meridians.” *Her hand slides inside your robe.* “All of them.”",
       thought: "The elders called it indecent. They never tried it with the right partner.",
     },
     {
       minAffection: 90,
       text: "“My fingers at your collar, yours at mine. No lesson, no ledger, no excuse about research. Come to bed, {name}. I'll call it medicine in the morning.”",
+      arrive: "*No lesson on the table, no ledger, no excuse. Only Shen Lian, her fingers already at your collar.* “Come to bed, {name}.” *She draws the curtain herself.* “I’ll call it medicine in the morning.”",
       thought: "Twenty years of being called shameful. One night with him and I've never felt less ashamed in my life.",
     },
   ],
@@ -336,11 +365,13 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 0,
       text: "“Arena. Dawn. Bring a sword.”",
+      arrive: "*Dawn on the arena. She is already there, sword drawn, breath smoking.* “You came.” *She salutes.* “Good. Now I find out what you are.” *Afterwards, flat on her back on the cold stone, she finds out, and laughs for the first time you have heard.*",
       thought: "He did not lose. I did not lose. I have not decided what happened.",
     },
     {
       minAffection: 15,
       text: "“Three exchanges yesterday. I lost two. Again tonight. Do not hold back. If you hold back, I will know.”",
+      arrive: "*She is waiting at the arena edge with her sleeves tied back.* “Three exchanges. Do not hold back.” *You don’t. She loses two and wins one, and the one she wins she stands too close for afterwards, breathing hard.* “Again tomorrow.”",
       thought: "He holds back anyway. I can feel the edge he isn't using. Infuriating.",
     },
     {
@@ -361,11 +392,13 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 75,
       text: "“You wiped the sweat from my throat yesterday. I allowed it. Do not mention it. Spar tonight. No armour. If I win, you stay. If you win, you stay. Those are the terms.”",
+      arrive: "*No armour, as written. A thin practice shirt and a scowl.* “Terms stand.” *She attacks like a winter storm and ends the bout in your arms, sweat-dark hair against your throat.* “I lost.” *She does not let go.* “So. You stay.”",
       thought: "Martial principle: when you cannot win the exchange, change the exchange.",
     },
     {
       minAffection: 90,
       text: "“One compliment. Only one. You are the strongest thing I have ever wanted. Now come here before I take it back.”",
+      arrive: "*She is at the window when you come in, and she does not turn round.* “I said one compliment. I meant it.” *Then she turns and crosses the room in three strides and takes your face in both hands.* “That’s all the talking. Done.”",
       thought: "There. It hit like a blow. Good.",
     },
   ],
@@ -374,6 +407,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 0,
       text: "“You're a low C, darling. Deep, steady... and something underneath I can't find the bottom of. Come to the pavilion and let me tune you.”",
+      arrive: "*The pavilion is lit and her pipa is already in her lap.* “Sit there. No, there, where I can hear you breathe.” *She plays a scale, watching your face, and stops on one note with a slow smile.* “Found it. Low C. I knew it.”",
       thought: "Every man I've met sounds like a string. He sounds like the whole instrument.",
     },
     {
@@ -384,6 +418,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 30,
       text: "“Bai Ruoxi's sabre clanged through my entire afternoon practice. I played a dirge at her. She didn't notice. Tragic, really. Come console me with your ears.”",
+      arrive: "*She is draped across the pavilion bench with the back of her wrist on her brow.* “Darling. Finally. I have suffered a whole afternoon of sabre practice.” *She puts her head in your lap.* “Console me. Ears first, then the rest of you, at your leisure.”",
       thought: "She counts her strikes in perfect rhythm. I'll never tell her it's almost a song.",
     },
     {
@@ -399,11 +434,13 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 75,
       text: "“I'll sit across your lap between verses tonight and tell you which note your heart skips to. I already know the answer, darling. I just like hearing it played.”",
+      arrive: "*She has kept her promise: between the third verse and the fourth she is in your lap, the pipa set aside, her ear against your chest.* “There. That skip.” *She smiles without lifting her head.* “That’s the one I wanted to hear, darling.”",
       thought: "Chi Lian calls me her nightingale. Tonight I'd like to be somebody's something else.",
     },
     {
       minAffection: 90,
       text: "“No pipa tonight. Just a silk robe slipping off one shoulder and the only song I know by heart. Come and hear it played on you, {name}.”",
+      arrive: "*No pipa. Silk sliding from one shoulder, and her voice, low, singing the only song she knows by heart.* *She sings the last line against your mouth and doesn’t finish it.*",
       thought: "Perfectly in tune. Bottomless. I've stopped trying to find the floor.",
     },
   ],
@@ -421,7 +458,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 30,
-      minTale: 2, text: "“Shen Lian slowed the poison. Brought her ghost-orchid. Said nothing. ...Thank you.”",
+      minTale: 2, maxTale: 3, text: "“Shen Lian slowed the poison. Brought her ghost-orchid. Said nothing. ...Thank you.”",
       thought: "Three moons. Then the poison finishes the contract. Or someone finishes the poison.",
     },
     {
@@ -495,6 +532,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 15,
       text: "“Chu Tianming sent me a poem. Peach blossoms, destiny, my 'untamed heart'. I fed it to the spring. Come and watch it boil, boy.”",
+      arrive: "*The poem is already in the spring, bubbling, the ink rising off it in red ribbons.* “Look at it, boy. ‘Untamed heart.’” *She cackles and pulls you down to sit on the warm rocks beside her.* “Stay and watch it dissolve. Then stay a while longer.”",
       thought: "The Script thinks I need a leash. It has clearly never met me.",
     },
     {
@@ -510,6 +548,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 60,
       notFlag: "chilian_answered_chiyue", needs: ["chiyue"], text: "“I heard her voice in the steam again. The old woman's. I didn't answer. Don't make me talk about it, boy. Come and make me forget it.”",
+      arrive: "*She is in the spring up to her chin, eyes closed, jaw tight.* “Don’t ask.” *You don’t. You sit on the edge with your feet in the water, and after a long breath her hand comes up out of the steam and closes on your ankle and holds on.*",
       thought: "She tore the sky. She couldn't spare a word for my mother. I won't spare one for her.",
     },
     {
@@ -520,6 +559,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 90,
       text: "“Fine. You win. I asked first. Get in the water before I change my mind and make you kneel for it instead. ...Or kneel. I'm generous tonight.”",
+      arrive: "*She is standing in the spring with her arms folded and the water steaming round her waist.* “I asked first. Remember that, boy.” *Then, impatient, she grabs your sash and pulls you in, clothes and all.*",
       thought: "I picked my own opponent. The Script can watch from the rim.",
     },
   ],
@@ -535,6 +575,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 15,
       text: "“The Upper Tribunal has opened a file on Cloudpeak. I know because I taught their clerk to write. The interest on this information is one dinner, Sect Master. Payable tonight.”",
+      arrive: "*Dinner is set in her private room: three dishes, one candle, and a thin file tied in black ribbon beside your plate.* “The interest, my lord.” *She pours your wine.* “And the principal is that I wanted an evening with you. That part isn’t for sale.”",
       thought: "Patriarch Cang's ink, Patriarch Cang's clerks. I can still read his handwriting in my sleep.",
     },
     {
@@ -561,6 +602,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 90,
       text: "“I've drafted terms for tonight. Clause one: you are mine. Clause two: you may rewrite clause one, with your mouth, at length. I am waiting in the Phoenix Room to countersign.”",
+      arrive: "*The Phoenix Room is lamplit and the terms are laid out on the table in her best hand.* “Clause one.” *She is wearing nothing but her seal ring.* “Rewrite it, my lord. At length. I’ll countersign wherever you like.”",
       thought: "I have never let anyone own me. I never said anything about the other way round.",
     },
   ],
@@ -585,6 +627,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 45,
       text: "“Princess Feng Zhi raised the harbour tax again. Let's call it a declaration of war. I'll be in a mood tonight, Sect Master. Bring something worth the price of my patience.”",
+      arrive: "*She is pacing her counting room, abacus clacking under her fingers like hail.* “Feng Zhi. Again. The harbour tax.” *You set a jar of plum wine on her ledger.* *She stops, looks at it, looks at you.* “Let’s call it worth the price. Sit. Let me be angry at you instead. It’s nicer.”",
       thought: "She owns the city; I own its gold. If he chooses her, I'll raise the price of everything she eats.",
     },
     {
@@ -595,11 +638,13 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 75,
       text: "“Interest on my affection is now due. Payment in kisses, itemised aloud. I'll be in the Vault after closing, abacus in hand and very little else. Come settle your balance.”",
+      arrive: "*The Vault after closing: rows of locked drawers, one lamp, and Zhao Linyu in a silk shift with the abacus in her lap.* “Itemised, Sect Master. Aloud.” *She slides one bead across.* “One. Go on. I’ll count every one you owe.”",
       thought: "Liu Qing says I'm finally pricing myself. She's wrong. I'm finally spending.",
     },
     {
       minAffection: 90,
       text: "“No abacus tonight. No terms. I want you. That's all. ...Short sentence. You know what that means.”",
+      arrive: "*No abacus. No ledger. She is waiting at her door and pulls you through it before you can speak.* “Short sentences.” *She kisses you.* “That one too.”",
       thought: "I stopped counting. Let him count instead. Every one.",
     },
   ],
@@ -636,11 +681,13 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 75,
       text: "“A note in your sleeve tonight, my dear. Half intelligence, half... well. Read it aloud at the banquet if you dare. Shall we say the Inner Pavilion, after? Bring your appetite, your discretion and your hands.”",
+      arrive: "*The Inner Pavilion, after the banquet: one lantern and Liu Qing on the cushions with your note open in her hand.* “You didn’t read it aloud, patron.” *She folds it and tucks it in her collar.* “Mm. Then you’ll have to come and get it.”",
       thought: "He always reads the wrong half aloud. I've stopped believing that's an accident.",
     },
     {
       minAffection: 90,
       text: "“Three things undone tonight: my door, my sash, my promises. Shall we say now, my dear? Mm. Now.”",
+      arrive: "*Her door, undone. Her sash, undoing.* “Shall we say now?” *She does not wait for terms.*",
       thought: "The most expensive conversation in the Metropolis, and I'm giving it away. To him. Only him.",
     },
   ],
@@ -670,6 +717,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 60,
       text: "“My brother's letter. Bai Ke's. Ten years and I can't read past the first line. ...Would you sit with me while I try?”",
+      arrive: "*He has the letter open on his knee and his thumb over the first line.* “Captain.” *He hands it to you.* “Read it to me. I can’t.” *You read it. He listens with his eyes shut, and at the end he folds it carefully and puts it back over his heart.*",
       thought: "Hands that hold a spear through seven passes, shaking at a scrap of paper.",
     },
     {
@@ -709,17 +757,20 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 60,
       needs: ["huaqing"], text: "“The Empress of the Upper Heavens. I mean to study her, then surpass her. Come to the observatory and help me read the stars above her throne.”",
+      arrive: "*The observatory dome is open and the star maps are pinned flat with jade weights.* “There. The Cloud Throne’s stars.” *She stands very close to point.* “We mean to surpass her, Sect Master. Tonight We only mean to stand here, with you, and look.”",
       thought: "Exiled for being cleverer than two princes. He is cleverer than me. I have never enjoyed anything more.",
       minChapter: 9,
     },
     {
       minAffection: 75,
       text: "“My golden hairpin has come loose, and every attendant is dismissed. I will not decree what happens next. I would rather you decided.”",
+      arrive: "*The golden hairpin lies on the table. Her hair is down. The attendants are gone.* “I said I would not decree.” *She takes your hand and puts it at her waist and leaves it there.* “I am waiting for your decision.”",
       thought: "'I'. Not 'We'. He will notice. He always notices.",
     },
     {
       minAffection: 90,
       text: "“It is decreed… no. I. I want you here tonight. Not as a subject, not as an ally. Come up the spire, {name}. The star maps can wait until dawn.”",
+      arrive: "*The spire is cold and starlit and the maps are rolled away.* “No decree.” *She takes off her crown herself and sets it on the star table.* “Only me, {name}. Stay until dawn.”",
       thought: "A predator with excellent manners, just like me. Tonight neither of us needs the manners.",
     },
   ],
@@ -761,6 +812,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 90,
       text: "“Sunlight, I've grown toward the light for three hundred years. Tonight I want to bloom. Come to the terrace. I'm not wearing any leaves.”",
+      arrive: "*The terrace is in moonlight and every bud on it has opened at once.* *Yao Ling stands among them wearing no leaves at all, laughing, a little frightened.* “I bloomed, Sunlight.” *She holds her arms out.* “Come closer. Mm-hm. Closer.”",
       thought: "When I was a mushroom nobody picked me for myself. He did. All of me.",
     },
   ],
@@ -774,6 +826,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 15,
       needs: ["xuanji"], text: "“Grandmother sends soup to my tower every evening. Tonight she sent two bowls, and a note that said 'for the anomaly'. I believe that is an instruction.”",
+      arrive: "*Two bowls of soup steam on the low table in her tower; the second has a slip of paper tucked under it.* “For the anomaly.” *Xiu Yin turns red to the ears.* “Mm. Grandmother… is a strategist. Please sit. The soup is… good. I am not… good at this.”",
       thought: "She hasn't meddled since Grandfather died. She is meddling. It's… mm. Nice.",
     },
     {
@@ -801,6 +854,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 90,
       text: "“I have drawn you into every array tonight. In the margins. In the… mm. Come to the tower. I have stopped pretending it is about formations.”",
+      arrive: "*The tower floor is covered in arrays, and every array has you in its margins.* “I stopped pretending.” *She steps out of the centre circle and into your arms.* “Mm. This formation has two nodes. That is all it needs.”",
       thought: "The one blank line. I want to be the ink.",
     },
   ],
@@ -834,6 +888,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 75,
       text: "“I told the truth at Shen Lian's trial, and they expelled her for it. I've never decided if honesty was the right medicine. Sit with me, Brother. Bring the bad wine.”",
+      arrive: "*He has two cups and the bad wine, and he’s sitting on the hospice steps looking at nothing.* “Hm. Sit, Brother.” *He pours.* “I don’t need an answer. I just didn’t want to drink to it alone.”",
       thought: "He doesn't tell me I was right. He doesn't tell me I was wrong. He pours. Good doctor.",
     },
     {
@@ -878,6 +933,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 90,
       text: "“I've buried enough. I'd like to want something again, and I do. Come to my springs tonight, {name}. Don't make me pour the tea first.”",
+      arrive: "*The springs are steaming and the tea service sits untouched on the rock.* “I said don’t make me pour.” *Xuan Ji lets her outer robe fall onto the tea tray and steps down into the water.* “Mm. Come in, {name}. I’ve waited long enough to want something.”",
       thought: "Mm. We'll see. No, I've seen. That's the point.",
     },
   ],
@@ -915,11 +971,13 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 75,
       text: "“Spar tonight. Then don't leave. Don't ask why. My face is red from the cold. SHUT UP.”",
+      arrive: "*The bout is short and loud and she loses on purpose, which she will deny until death.* *Then she sits on the arena floor, red to the ears, and grabs your sleeve when you move.* “Don’t leave. Don’t ASK. Shut up.”",
       thought: "It's the only way I know how to stand that close to him. Fine. I'll learn another.",
     },
     {
       minAffection: 90,
       text: "“{name}.” *His name, quietly, for once.* “No sabre tonight. I'm scared. I want to anyway. Come here.”",
+      arrive: "*No sabre. She stands in the middle of her room in her sleeping robe, fists clenched.* “I’m scared.” *She takes one step, then all the rest at once, and buries her face in your chest.* “Do it anyway. With me.”",
       thought: "Forty-two losses. This one I'm counting as a win.",
     },
   ],
@@ -956,11 +1014,13 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 75,
       text: "“Cold tonight. Fur's off. You're the warmest thing on the mountain. Practical.”",
+      arrive: "*Her fur cloak is on the peg and she is sitting by a dead fire.* “Cold. Practical.” *She lifts the blanket.* “Get in, Big Cat. Warmest thing on the mountain.”",
       thought: "If anyone stares, I'll tell them. Practical woman. Warm man. Simple.",
     },
     {
       minAffection: 90,
       text: "“I sealed a door on my brother once. I don't care what's right. I care who keeps faith. You do. Come keep me warm till dawn, Big Cat. Bring nothing.”",
+      arrive: "*She has let the fire burn low on purpose.* “Brought nothing?” *She checks your hands.* “Good.” *She pulls you down into the furs.* “Keep faith till dawn.”",
       thought: "Brought him something I killed every week. Tonight I'm bringing myself.",
     },
   ],
@@ -979,6 +1039,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 30,
       text: "“Han Feng and I drank to the old court's collapse. It hasn't collapsed yet. We'll keep drinking until it does. Might be a while. Bring cups.”",
+      arrive: "*Han Feng and Yan Feiyan are on the barracks roof with a jar between them and the old court’s map spread out, every province crossed through in wine.* “Brother!” *Yan Feiyan shifts over.* “Bring cups? Noted. Carry on. Next toast is the Ministry of Rites.”",
       thought: "Same rotten court burned us both. At least the wine here is honest.",
     },
     {
@@ -1034,6 +1095,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 75,
       minTale: 1, text: "“The Frost Heart is cold tonight. I have removed a gauntlet. I am... waiting. Kneel… no. Come.”",
+      arrive: "*The Frost Heart chamber is blue and still, and one gauntlet lies on the ice beside her throne.* “We…” *She stops.* “I am waiting.” *Her bare hand rests on the arm of the throne, an inch from where yours will be when you sit.* “Not yet. Sit there. Close enough that it could.”",
       thought: "Kneel. I always begin it. With him the word dies in my mouth and something warmer replaces it.",
     },
     {
@@ -1075,11 +1137,13 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 75,
       text: "“Sloppy guard last night. Your kiss. Again. Arena wall. Tonight. Don't be late; I'm already warm.”",
+      arrive: "*The arena wall, as written. She is leaning against it in a sweat-damp shirt.* “Guard up.” *You don’t raise it. She grabs your collar and kisses you hard enough to bruise.* “Sloppy. Again.”",
       thought: "Graded it a six. It was a nine. Never tell him.",
     },
     {
       minAffection: 90,
       text: "“My brother's sword. Carried it out of the Tomb. Never let anyone touch it. Come hold it while I sleep. Then wake me. Not gently.”",
+      arrive: "*Her brother’s sword lies across her pillow.* “Hold it.” *You do, and she lies down beside it with her eyes on you until she sleeps. Toward dawn she wakes, and keeps her word about how.*",
       thought: "Asked for company. Didn't flinch. By the Tomb, that's a first.",
     },
   ],
@@ -1088,6 +1152,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 0,
       text: "“Sovereign! Your hands are a disgrace. Calluses in all the wrong places. Come to the forge and I'll show you where they ought to be. Ha!”",
+      arrive: "*The forge roars and she has your hand turned over under the lamp before you can say good evening.* “Look at this. A disgrace.” *She presses her thumb into your palm where the callus should be.* “Ha! Hammer. Now. I’ll stand behind you and show you. Closely.”",
       thought: "Good bones. Good temper under the polish. I'd forge something for those hands.",
     },
     {
@@ -1108,11 +1173,13 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 60,
       text: "“The bell came out cracked again. Father's last commission. ...Sit with me while it cools? Don't say anything. Just sit, Sovereign.”",
+      arrive: "*The cracked bell sits on the anvil, ticking as it cools.* *She doesn’t speak; neither do you. You sit together on the forge step until the ticking stops, and then her hand finds yours on the stone and stays.*",
       thought: "Every flaw in it is mine. He sits like it doesn't matter. It matters. He knows that too.",
     },
     {
       minAffection: 75,
       minChapter: 7, minTale: 3, text: "“The halberd dream again. Every fold perfect, every fold my death, even now it's out of the fire. {name}... I'm scared.” *She has never used your name before.* “Come quench it out of me.”",
+      arrive: "*She is sitting by the quench tank with her knees drawn up, still in her apron.* “Every fold perfect.” *She doesn’t look up.* “Sit by me. Talk about anything but halberds.” *You do. After a while her head comes to rest on your shoulder and her breathing slows.*",
       thought: "'Then let's give it a flaw.' Nobody else ever said that. I'd give him anything for that sentence.",
     },
     {
@@ -1172,6 +1239,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 15,
       needs: ["lengshuang"], text: "“The Ice Queen of Frostveil wrote back. Eleven years and her insults still sting. Ha! Come read it to me in her voice.”",
+      arrive: "*The letter is spread on the war table under her gauntlet.* “Read it.” *You do, in your best impression of the Ice Queen.* *Feng Ling laughs until she has to hold the table, and then she reads it again over your shoulder, her chin on it.* “Again. Slower.”",
       thought: "Leng Shuang's letters are the only ones I keep in my war chest. Don't tell the captains.",
     },
     {
@@ -1188,11 +1256,13 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 60,
       text: "“Copied three more names into my ledger of the dead tonight. Letter by letter. My hand's slow. Sit with me while I finish? Then we'll drink to them.”",
+      arrive: "*She is at her ledger of the dead, brush in her fist, copying a name one stroke at a time.* “Sit.” *You do. She writes three more names. Then she hands you the jar.* “To them. And to you, pretty one, for sitting.”",
       thought: "Can't write well. Write them anyway. Every widow gets silver. Every name gets ink.",
     },
     {
       minAffection: 75,
       text: "“Arm-wrestle for the wine tonight. I'll cheat. You'll let me. Then I collect my war tribute. Some of it. The rest when the siege is over.”",
+      arrive: "*The arm-wrestling table is set, the wine between you, and she cheats immediately.* *You let her.* “War tribute,” *she says, dragging you over the table by the collar.* “The first instalment.”",
       thought: "Patience is just a siege with better manners. I've been besieging him for weeks.",
     },
     {
@@ -1234,11 +1304,13 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 75,
       text: "“Twelve of me are waiting in your room, each a little less dressed than the last. Pick the real one, darling. You always do. I hate it. Come do it again.”",
+      arrive: "*Twelve foxes on the bed, twelve smiles, twelve robes at twelve stages of slipping.* *You walk past eleven of them and put your hand on the twelfth’s cheek.* “Damn you,” *says Mei Ying, and the other eleven go out like candles.*",
       thought: "The real one is wearing the least. He'll know. He always knows. That's the point.",
     },
     {
       minAffection: 90,
       minTale: 4, text: "“No illusions tonight. No tails I didn't grow. Just one old fox who's never once been seen, asking you to look. Slowly, little villain.”",
+      arrive: "*No illusions. No borrowed tails. One woman in the lamplight with her robe at her feet, very still, looking at you.* “Look, little villain.” *Her voice cracks.* “Slowly.”",
       thought: "I went quiet and plain. It's terrifying. I'd do it every night for him.",
     },
     {
@@ -1279,6 +1351,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 75,
       text: "“This one finished your sentence through the wall again. Forgive this one. This one wishes to finish... other things, if it please you. Tonight. Leave the lamp low.”",
+      arrive: "*The lamp is low, as asked. She is sitting on the edge of your bed, translucent at the edges, solid where it matters.* “If it please you.” *Her cold hand finds your chest and grows warm there.* “This one would like to finish what she started saying.”",
       thought: "Cool fingers on his wrist, as evidence. He is so warm. This one would like more evidence.",
     },
     {
@@ -1335,6 +1408,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 0,
       text: "“We are bored. You bowed beautifully. Come and be interesting before We change Our mind.”",
+      arrive: "*The Empress receives you in a hall with a hundred empty seats and one occupied throne.* “You came. How obedient.” *She looks you over and sounds faintly disappointed.* “Now be interesting. Sit at Our feet and tell Us something We don’t already know.”",
       thought: "The courtesy is perfect. The predator wearing it is better. At last.",
     },
     {
@@ -1363,11 +1437,13 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 75,
       text: "“I've scored another mark on the ivory tablet. It is nearly full. I shall not tell you what happens then. Come and find out.”",
+      arrive: "*The ivory tablet lies on her bed, every mark but one filled.* “Find out,” *she said.* *She hands you the stylus.* “Make the last one yourself, villain.”",
       thought: "Every surprise, a notch. I have never needed a second tablet. I have ordered one.",
     },
     {
       minAffection: 90,
       text: "“Even an empress enjoys kneeling in private. I have dismissed the court and taken off the crown. Come here, {name}. I am being interesting.”",
+      arrive: "*No court. No crown. The Empress kneels on her own bed in her own silk with her hands folded in her lap.* “We are being interesting,” *she says*, and then, much more softly, “I am.”",
       thought: "I. Not We. He has made me singular.",
     },
     {
@@ -1412,6 +1488,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
       minAffection: 75,
       maxTale: 2,
       text: "“Jiang Wuya's coronation trial is in three days. This one is written to fall into his arms before the whole Citadel. This one would rather fall elsewhere. Earlier. Tonight.”",
+      arrive: "*She meets you on the training ground, sword drawn, and does not raise it.* “This one wishes to fall elsewhere.” *She steps forward, deliberately, and falls into your arms instead.* “There. Earlier. By the rites, that is the end of the matter.”",
       thought: "Blunt. Mortifying. True. By the Pavilion's rites, I have no rite for this.",
       minChapter: 9,
       maxChapter: 9,
@@ -1419,6 +1496,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 90,
       text: "“This one formally apologises in advance for what this one is about to…” *The ink trails off into a blot.* “Come. This one will not finish the apology this time either.”",
+      arrive: "*She begins the apology again, formally, kneeling.* *She gets as far as ‘this one formally’ before you lift her chin, and the rest of the apology is lost somewhere in your collar.*",
       thought: "A duel salute before every kiss. I have never once finished it. I do not intend to start.",
     },
   ],
@@ -1458,6 +1536,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 90,
       text: "“The lotuses on your wrist have reached your collarbone. I intend to continue the annotation tonight. Kindly remove anything that obstructs the text.”",
+      arrive: "*Her brush is wet and her eyes are on your collarbone.* “Remove anything that obstructs the text.” *You do.* “Strictly speaking, this annotation will run to several volumes.” *The first stroke is cold and the second is her mouth.*",
       thought: "The record suggests I lost my composure. The record is correct. I have ink on my mouth.",
     },
   ],
@@ -1520,6 +1599,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 45,
       text: "“Qing Mo records what happened. I record what was meant to. Tonight our two records disagreed about you again. I celebrated with plum wine. Join me.”",
+      arrive: "*He has two cups and the plum wine and the night sky turned over his blindfold like a page.* “Young master. Our records disagreed again.” *He pours by sound, perfectly.* “I celebrate every disagreement. Drink with an old fool who is happy to be wrong.”",
       thought: "Every disagreement is a crack in the Script. I have begun collecting them.",
     },
     {
@@ -1571,11 +1651,13 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 75,
       minChapter: 9, minTale: 2, text: "“Gu Qingcheng sent me a bottle of wine this morning. One, she writes, for each year I called her a traitor, with eight to follow. I have never been forgiven in instalments. Come and explain it to me. Privately. Tonight.”",
+      arrive: "*The bottle stands on her private table with one cup missing from the set.* “Eight to follow, she writes.” *Hua Qing pours your cup with her own hand.* “Explain it to me, villain. I have been forgiven by a woman I wronged, and I do not know what to do with my face.”",
       thought: "I gave her away at sixteen like a jade ornament. I called it statecraft. It was cowardice with a seal on it.",
     },
     {
       minAffection: 90,
       text: "“Three thousand years on the Cloud Throne and I have never said what I want. I'd rather do something about it. The guards are dismissed and the crown is off. Come and do something about it with me.”",
+      arrive: "*The guards are dismissed. The crown sits on the floor where she dropped it.* “Three thousand years.” *She takes your hands and places them at her waist, and her voice is a widow’s, a queen’s, a woman’s.* “Do something about it.”",
       thought: "Slow to warm. Devastating when I do. He was warned.",
     },
   ],
@@ -1612,12 +1694,14 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 75,
       text: "“Chi Yue sent me a mountain once. Not a kind one. Now she sends you wine and calls you 'boy'. Come and make me forget the old witch exists. I've left you an opening.”",
+      arrive: "*She is lying on the observatory floor in a nest of star charts, one of them conspicuously unrolled across her lap.* “I left you an opening.” *She lifts the chart.* “Make me forget the old witch. Take your time. I’m not reading ahead.”",
       thought: "He kissed me before I could recite his line. The one move I never see. I keep leaving gaps for it.",
       minChapter: 11,
     },
     {
       minAffection: 90,
       text: "“Five hundred years frozen at twenty-two for some hero's wedding night. Tonight I choose my own page. Come and write on it. I won't read ahead.”",
+      arrive: "*The page is blank, as she promised, and so is her expression.* “Write on it.” *She takes your hand and puts the brush in it, then puts the brush aside and your hand on her instead.* “I won’t read ahead. Surprise me.”",
       thought: "Blank page. No draft. Terrifying. I've never wanted anything more.",
     },
   ],
@@ -1626,6 +1710,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 0,
       text: "“Boy. Ten thousand years and you still bow like a righteous fool. Lovely. Come and let me ruin it.”",
+      arrive: "*The Matriarch looks down from the scarlet throne and makes you bow three times before she is satisfied it is ruined.* “Better. Worse. Better.” *She laughs like a landslide.* “Sit, boy. You’re the first thing in a thousand years that’s amused me twice.”",
       thought: "He refused my alliance once, very politely. I've thought about that refusal for ten thousand years.",
     },
     {
@@ -1651,11 +1736,13 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 75,
       text: "“You refused my alliance ten thousand years ago. Very politely. I've waited a long time for a man worth refusing me twice. Come to the throne and refuse me again. I dare you.”",
+      arrive: "*She is on the throne with one leg over the arm.* “Refuse me.” *You do, politely, as before.* *Chi Yue grins like the sky tearing open.* “There it is. Thirty thousand years and you’re the only one who does it properly. Come up here and do it closer.”",
       thought: "He won't refuse this time. That's what makes the dare delicious.",
     },
     {
       minAffection: 90,
       text: "“The scarlet throne is wide enough for two, boy, and I'm wearing nothing but the crown. Thirty thousand years of patience ends tonight.”",
+      arrive: "*Nothing but the crown, as promised, and thirty thousand years of patience on the scarlet throne.* “It ends tonight, boy.” *She crooks one finger.* “Come and end it.”",
       thought: "The only one who remembers his name, and the only one he'll let say it like that.",
     },
   ],

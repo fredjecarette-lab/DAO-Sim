@@ -55,7 +55,7 @@ export const OATH_4: Record<string, MaidenOathWriting> = {
     verdict: {
       help: "*She tosses you a wineskin across the wreck of the war-god’s siege lines.* “Allies, then. Good. I’d hate to owe you anything bigger.” *A grin.* “Drink first, villain. We argue terms later, and I win them.”",
       takeover: "*She reads the tribute terms once, slowly, lips moving, then plants her sabre in the black glass beside your banner.* “The Wastes pay their debts. Tribute it is.” *Her eyes narrow.* “But I count it myself, and you’re my creditor, villain, not my master.”",
-      destroy: "*She watches the forge-vein go dark under your crimson flame, every furnace in the Wastes dying one by one, and does not move.* “That was my widows’ silver.” *The imperial cold settles over her.* “We will remember the cost, villain. Every name of it.”",
+      destroy: "*She watches the war-god’s forges go dark under your crimson flame, every furnace Heaven lit to arm his legion dying one by one, and does not move.* “Not a smith hurt. I counted.” *The imperial cold settles over her.* “You broke his war in a night, villain, and you did it without me. I’d have marched beside you. You never asked.” *She turns her back.* “The Wastes stand. I stand. Not with you.”",
     },
     swornTitle: "War-Queen of the Thirteenth Banner",
     swornLine: "“Heaven wrote me kneeling. I’d rather march. Your war is my war now, banner beside banner, and the Wastes stay mine.”",
@@ -114,7 +114,7 @@ export const OATH_4: Record<string, MaidenOathWriting> = {
     verdict: {
       help: "*She descends one step from the Cloud Throne, an honour no envoy has had in a thousand years.* “An ally who does not want my chair. How refreshing.” *A single seat appears below her.* “Sit. We have three thousand years of the Tribunal’s verdicts to read.”",
       takeover: "“Tribute.” *She tastes the word as if checking it for poison.* “The Cloud Throne has received it for three thousand years. It has never once sent it.” *She seals the first ledger anyway, her hand perfectly even.* “Count it carefully, Sovereign. I shall be counting you.”",
-      destroy: "*The Citadel’s lamps dim one by one as the vein drains, and the Empress watches each go out without a word.* “Cang took a thousand years from me. You have taken a season.” *Very quietly:* “I had thought you different. Do not make me learn that twice.”",
+      destroy: "*The Tribunal’s vein-ledgers burn in violet fire, and the Citadel’s lamps dim one by one as the treasury that paid for three thousand years of verdicts drains away. The Empress watches each go out without a word.* “The verdicts are ash. Good. My ministers live. Good.” *Very quietly:* “And you did it over my head, in my own hall, without a word to the throne. Cang took a thousand years from me that way. I had thought you different. I shall not make myself learn it twice.”",
     },
     swornTitle: "Cloud Throne Empress, your sworn equal",
     swornLine: "“Over clay, not jade, I swear myself to you as an equal, and the Cloud Throne keeps its Empress.”",

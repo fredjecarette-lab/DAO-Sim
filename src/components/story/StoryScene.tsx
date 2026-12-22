@@ -3,7 +3,7 @@ import { LoreLinked, LoreScope } from "../ui/LoreText";
 import type { GameState, JumpTarget } from "../../types/game";
 import { FEATURE_INFO, featuresOpenedBy } from "../../game/storyUnlocks";
 import { storyRoute } from "../shell/nextStep";
-import { CHAPTER_ECHOES } from "../../data/companions";
+import { CHAPTER_ECHOES, CHAPTER_ECHO_CYCLES } from "../../data/companions";
 import { chapterRecall } from "../../data/mainStory";
 import { personalize } from "../../game/playerName";
 import { sceneText } from "../ui/SceneText";
@@ -33,12 +33,18 @@ export const StoryScene: React.FC<{
   const conds = sceneConditions(beat, game, playerPower);
   const extras = conds.length > 1 ? conds : [];
   const wait = progress.met ? null : recruitHint(beat, game, playerPower);
+  // The chapter's echo of a past life: the first rebirth's, then a second and a third telling (echoes.ts).
+  const lives = game.pastLives?.length ?? 0;
+  const echoText =
+    lives <= 1
+      ? CHAPTER_ECHOES[chapter.chapterNum]
+      : CHAPTER_ECHO_CYCLES[chapter.chapterNum]?.[lives === 2 ? 0 : 1] ?? CHAPTER_ECHOES[chapter.chapterNum];
   const echo =
     (game.samsaraCount ?? 0) > 0 &&
     game.storyBeatIndex === 0 &&
-    CHAPTER_ECHOES[chapter.chapterNum] &&
+    echoText &&
     (game.pastLives?.[game.pastLives.length - 1]?.chapter ?? 0) >= chapter.chapterNum
-      ? CHAPTER_ECHOES[chapter.chapterNum]
+      ? echoText
       : null;
   const recall = game.storyBeatIndex === 0 ? chapterRecall(chapter.chapterNum, game.storyFlags) : null;
   // A story-led game: what this scene opens, and where its task is done.
@@ -83,7 +89,7 @@ export const StoryScene: React.FC<{
         </p>
       )}
 
-      <p className="story-prose mt-3 text-[15px] leading-[1.7] text-ink">{sceneText(personalize(beatNarration(beat, game.storyFlags)))}</p>
+      <p className="story-prose mt-3 text-[15px] leading-[1.7] text-ink">{sceneText(personalize(beatNarration(beat, game.storyFlags, game)))}</p>
 
       {opened.length > 0 && (
         <div className="mt-3 flex flex-wrap items-center gap-1.5">

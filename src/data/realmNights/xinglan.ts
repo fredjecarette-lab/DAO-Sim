@@ -23,7 +23,7 @@ export const REALM_NIGHTS_XINGLAN: RealmNightDef[] = [
       },
       {
         label: "“Your mother lit the lamp anyway.”",
-        reply: `*She goes very still, the loosened ribbon sliding off her shoulder.* “She did.” *She turns her head, just enough for the lamplight to find her cheek.* “Every New Year, for the rest of her life. A clay toad, so I’d know it was hers.” *Her voice thins.* “A lamp is for someone you expect home. Not someone you blame.” *She is quiet a long while.* “I watched that light for five centuries and thought it meant she was waiting to forgive me. It meant she never once thought there was anything to forgive.” *She presses the back of her wrist to her eyes, briefly, crisply, like blotting ink.* “I hate it when you’re right in a way I didn’t draft.”`,
+        reply: `*She stops with the loosened ribbon sliding off her shoulder, and does not catch it.* “She did.” *She turns her head, just enough for the lamplight to find her cheek.* “Every New Year, for the rest of her life. A clay toad, so I’d know it was hers.” *Her voice thins.* “A lamp is for someone you expect home. Not someone you blame.” *She is quiet a long while.* “I watched that light for five centuries and thought it meant she was waiting to forgive me. It meant she never once thought there was anything to forgive.” *She presses the back of her wrist to her eyes, briefly, crisply, like blotting ink.* “I hate it when you’re right in a way I didn’t draft.”`,
       },
       {
         label: "“Brave. You’ve been climbing out ever since.”",
@@ -54,7 +54,7 @@ export const REALM_NIGHTS_XINGLAN: RealmNightDef[] = [
       },
       {
         label: "“You hum off-key when you’re happy.”",
-        reply: `*She stares at you.* “I do not.” *Then, after a scrupulous pause:* “When?” *You tell her: in the bath, over tea, this morning while she pinned her crescents. The same village lullaby, flat on the third note.* *Colour climbs from her throat to her ears.* “Nobody has ever heard me hum. Heaven wouldn’t have bothered; it wasn’t pretty enough to write.” *She presses her hands to her cheeks, appalled and delighted.* “My mother sang it to me. Flat on the third note. I must have learned it wrong from her.” *She drops her hands and looks at you, unguarded.* “Then that’s hers, and mine, and now yours. Not one note of it is Heaven’s.”`,
+        reply: `*She stares at you.* “I do not.” *Then, after a scrupulous pause:* “When?” *You tell her: in the bath, over tea, this morning while she pinned her crescents. The same village lullaby, flat on the third note.* *Colour climbs from her throat to her ears.* “I’ve never let anyone hear me hum. Heaven wouldn’t have bothered; it wasn’t pretty enough to write.” *She presses her hands to her cheeks, appalled and delighted.* “My mother sang it to me. Flat on the third note. I must have learned it wrong from her.” *She drops her hands and looks at you, unguarded.* “Then that’s hers, and mine, and now yours. Not one note of it is Heaven’s.”`,
       },
     ],
     close: `*She blows out none of the candles. She lies back among the violet cushions and lets you untie the ribbon at her hip yourself, and when she sighs it comes late, in no place any draft would have put it, and she laughs at that, breathless, against your mouth. The mist rolls in over the stone. The scrying sphere burns bright all night. At dawn she is asleep with her cheek on your chest, and in her sleep she hums the village lullaby, slightly off-key.*`,
@@ -69,7 +69,7 @@ export const REALM_NIGHTS_XINGLAN: RealmNightDef[] = [
       `*She rolls onto her front among the violet cushions and props herself on her elbows, looking back at you over her shoulder with a smile you have never seen at court. The stockings are gone, kicked somewhere into the candlelight; her bare feet are crossed in the air, a fine silver chain at one ankle, and there is nothing over the long curve of her back but the crossed straps and the lace at her hips, pale and sheer and tied at each side with a small bow.* “Here’s the part I didn’t foresee.” *She swings her feet idly.* “A woman who will grow old can have a child who grows up. For five centuries I couldn’t have carried one; prizes aren’t meant to ripen. Now I can. I worked that out in the bath this morning and had to sit very still for some time.”`,
       `*She rests her chin on her folded arms.* “And then, being me, I read ahead.” *The smile thins, though it doesn’t go.* “Heaven’s Daughter and the villain who refused. Whatever is left of the Script would sell its own ink for a child like that. She’d be the most written girl since the first page.” *The crystal sphere on its stand catches a star and holds it.* “And if she has my eyes, one night when she’s nine the sky will start talking to her. And she’ll come and ask me what it says.” *She looks at you with all the coolness set aside, and you see what she is really asking.* “I’ve rehearsed every answer I can think of. They all sound like Mo Qing.”`,
     ],
-    ask: `“If we have a daughter, and one night the stars start talking to her, what do we tell her?”`,
+    ask: `“Some night when she’s nine, the sky will start talking to a girl of ours. You’ll be the one she runs to first; I know that much without reading it. What do you tell her?”`,
     answers: [
       {
         label: "“All of it, the first night she asks.”",

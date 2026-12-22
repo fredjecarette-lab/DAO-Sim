@@ -55,6 +55,19 @@ export interface RealmTopicDef {
   stage: DomainStage;
   /** Her answer: 90–170 words, her voice, “dialogue” in curly quotes with *actions* in asterisks. */
   text: string;
+  /** Asked only while this holds (game/realmHall.ts topicShown); once heard, a topic stays to be heard again. */
+  req?: RealmTopicReq;
+}
+
+export interface RealmTopicReq {
+  /** true: once the court knows who he was (game/reveal.ts pastRevealed); false: only before that. */
+  revealed?: boolean;
+  /** Any of these story flags (e.g. how her realm's Son of Destiny ended). */
+  anyFlag?: string[];
+  /** Her couple in the Concord of Thrones is sealed with this maiden (game/concord.ts partnerOf). */
+  partner?: string;
+  /** From this chapter of the main story (1-based). */
+  minChapter?: number;
 }
 
 export interface RealmStrollDef {

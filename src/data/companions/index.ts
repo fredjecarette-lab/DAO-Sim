@@ -17,7 +17,12 @@ export const COMPANION_PACKS: Record<string, CompanionStoryPack> = Object.fromEn
  * her own chapter and whose narration names no one who might not have joined (so it never
  * waits on a co-star): the ceremony is delayed by a day at most (see scripts/narrative/eves.ts).
  */
-const EVE_OF_THE_CEREMONY = ["qingcheng", "zhaolinyu", "xuanji", "qinshuang", "yingxue", "lengshuang", "huaqing", "chiyue"];
+// Also the ceremony-eve t10s of the sect: the wait is at most until her chapter's reaction talks (strict order), and
+// their narration names no co-star by full name, so a companion never recruited can't hold the ceremony back.
+const EVE_OF_THE_CEREMONY = [
+  "qingcheng", "zhaolinyu", "xuanji", "qinshuang", "yingxue", "lengshuang", "huaqing", "chiyue",
+  "liuqing", "baizhan", "yaoling", "xiuyin", "guwen", "yanfeiyan", "mingyue", "meiying", "shenyi", "qingmo",
+];
 for (const id of EVE_OF_THE_CEREMONY) {
   const m5 = COMPANION_PACKS[id]?.milestones.find((m) => m.stageNum === 5);
   if (m5) m5.reqTalk = `${id}_t10`;
@@ -47,6 +52,8 @@ export const REACTION_NOTES: Record<string, import("./reactionNotes").ReactionNo
 /** Samsara echoes (filled by loadCompanionTalks). */
 export const ECHO_ARRIVALS: Record<string, string> = {};
 export const CHAPTER_ECHOES: Record<number, string> = {};
+/** Later lives' openings of a chapter (second and third time round), merged from echoes.ts. */
+export const CHAPTER_ECHO_CYCLES: Record<number, [string, string]> = {};
 
 let talksLoading: Promise<void> | null = null;
 export function loadCompanionTalks(): Promise<void> {
@@ -75,6 +82,7 @@ export function loadCompanionTalks(): Promise<void> {
       const ECHO_TALKS = e.ECHO_TALKS;
       Object.assign(ECHO_ARRIVALS, e.ECHO_ARRIVALS);
       Object.assign(CHAPTER_ECHOES, e.CHAPTER_ECHOES);
+      Object.assign(CHAPTER_ECHO_CYCLES, e.CHAPTER_ECHO_CYCLES);
       const main: Record<string, CompanionTalk[]> = { ...a.TALKS, ...b.TALKS, ...c.TALKS };
       const life: Record<string, CompanionTalk[]> = Object.assign(
         {},
@@ -86,7 +94,7 @@ export function loadCompanionTalks(): Promise<void> {
       const ids = new Set([...Object.keys(main), ...Object.keys(life), ...Object.keys(ECHO_TALKS)]);
       for (const id of ids) COMPANION_TALKS[id] = [...(ECHO_TALKS[id] ?? []), ...(main[id] ?? []), ...(life[id] ?? [])];
       // The Sovereign's name in these texts is a variable (see game/playerName.ts).
-      for (const root of [COMPANION_TALKS, COMPANION_MOMENTS, COMPANION_LIVING, ECHO_ARRIVALS, CHAPTER_ECHOES]) installNameVariables(root);
+      for (const root of [COMPANION_TALKS, COMPANION_MOMENTS, COMPANION_LIVING, ECHO_ARRIVALS, CHAPTER_ECHOES, CHAPTER_ECHO_CYCLES]) installNameVariables(root);
     });
   }
   return talksLoading;

@@ -85,7 +85,7 @@ export const REALM_HALL_VELVET_ABYSS_CITADEL: RealmHallDef = {
       id: "yemo_t_tablet",
       title: "What the ivory tablet counts",
       stage: "aligned",
-      text: "*She lifts the little ivory tablet from the armrest and turns it so the lamplight runs along its scratches.* “Surprises, villain. Each time someone does a thing we did not see coming, we mark it.” *A gilded nail taps the first groove.* “For twelve hundred years it stayed blank. We were beginning to think we would be buried with a clean tablet, which is the saddest epitaph we can imagine.” *She counts the marks without looking.* “You have made more of these than the whole Righteous Alliance has in a millennium. It is very irritating.” *You ask what happens when it is full.* *She smiles slowly, and does not answer for a long time.* “Something,” *she says at last.* “We don’t know what yet. That is rather the point. Do try to fill it slowly; we should hate to be surprised before we are ready.”",
+      text: "*She lifts the little ivory tablet from the armrest and turns it so the lamplight runs along its scratches.* “Surprises, villain. Each time someone does a thing we did not see coming, we mark it.” *A gilded nail taps the first groove.* “For twelve hundred years it stayed blank. We were beginning to think we would be buried with a clean tablet, which is the saddest epitaph we can imagine.” *She counts the marks without looking.* “You have made more of these than the whole Righteous Alliance has in a millennium. It is very irritating.” *You ask what happens when it is full.* *She smiles slowly, and lets the question hang until the lantern above you gutters and steadies.* “Something,” *she says at last.* “We don’t know what yet. That is rather the point. Do try to fill it slowly; we should hate to be surprised before we are ready.”",
     },
     {
       id: "yemo_t_rules",
@@ -128,6 +128,35 @@ export const REALM_HALL_VELVET_ABYSS_CITADEL: RealmHallDef = {
       title: "The ribbon at your waist",
       stage: "wed",
       text: "*She hooks one gilded nail through the black silk ribbon at your waist and draws you closer by it.* “In the Abyss, husband, a ribbon tied by a bride means: this one is spoken for, and I will poison anyone who disputes it.” *She smiles against your jaw.* “The custom is old. The emperor’s girls were given ribbons too, of course: red ones, tied by his steward, with the price written on the end.” *Her fingers smooth the knot, very gently.* “I tied this one myself. Black Abyss silk, from a bolt I had woven the year I took the throne and never found a use for.” *She tugs once, and the knot holds.* “Twelve centuries in a chest, waiting to be worth tying. Wear it to court. Wear it to bed. Wear it up your mountain, so they all know whose you are.” *A wicked look.* “And whose I am. Mostly that.”",
+    },
+    // Asked only when they hold (game/realmHall.ts topicShown): how Ye Xuan ended (ch8), her couple in the Concord.
+    {
+      id: "yemo_t_two_crowns",
+      title: "Two crowns in one hall",
+      stage: "sworn",
+      req: { anyFlag: ["ye_xuan_exploited"] },
+      text: "*The white bone throne beside hers is empty this evening; the prince has gone to inspect the Rain Shaft, which means he has gone to be seen inspecting it.* “He signs everything I put in front of him,” *she says,* “and reads nothing, and the ministers adore him for it.” *She taps the bone arm with one gilded nail.* “The Script wrote a tyrant’s fall and an heir’s rise. You brokered a peace instead, over the Cardinal’s abandoned banners, and now the Abyss has two rulers and both of them answer your letters first.” *Her mouth curves.* “I sat in that throne room meaning to kill him, villain. Now I have to remember his birthday.” *A pause, quieter.* “He asked me last month whether he would ever be a real emperor. I told him no. I told him he would be something better: a man who knows exactly who holds the knife, and is grateful it isn’t aimed at him.” *Dry:* “He wept. I gave him my handkerchief. The bazaar has a wager on what I am becoming.”",
+    },
+    {
+      id: "yemo_t_his_seat",
+      title: "The seat at the foot of her table",
+      stage: "sworn",
+      req: { anyFlag: ["ye_xuan_released"] },
+      text: "*There is a lacquered stool at the foot of her table that was not there before, worn already where someone sits on it every evening.* “His.” *She does not need to say whose.* “He has his mother’s eyes. I knew her. She sang in the old emperor’s palace, and the Script wrote her out of the world the night he was born. I remembered her laugh only when I saw his face.” *She turns her cup.* “I walked into that throne room to kill her son, villain, because the Script wrote him to kill me. You burned his fortune away like paper and left a boy with nobody’s orders in his head, and I looked at him, and there it was.” *A pause.* “So I offered him the stool. He takes it every night, and checks with you before he eats, even when you are three realms away.” *Very dry:* “I have started saving him the dumplings with the most pork. If you tell Mei Ying, I shall have you poisoned mildly.”",
+    },
+    {
+      id: "yemo_t_noodles",
+      title: "The noodle stall at the Lantern Gate",
+      stage: "sworn",
+      req: { anyFlag: ["ye_xuan_harvested"] },
+      text: "“I ate at his stall yesterday, in a veil.” *She says it as she would confess to a murder.* “The broth was burnt. He did not recognise me. He gave me an extra egg because I looked tired.” *She sets down her fan.* “Nineteen years the Cardinal farmed a bloodline in him like a crop, and you took it back in one breath and left a foundling standing in my hall with nothing in his hands.” *Her eyes narrow.* “The bazaar wanted to wait for his luck to grow back, and cut it again. They have a word for that. I struck it from the tablet.” *A beat.* “In the Abyss a thing that is harvested twice is a slave, villain. Nobody in my realm is harvested twice. I wrote it on the tablet myself, under the odds.” *Softer:* “I left him a silver for the egg. He chased me down the street to give it back.”",
+    },
+    {
+      id: "yemo_t_yunxi",
+      title: "The stone beneath the Rain Shaft",
+      stage: "pact",
+      req: { partner: "yunxi" },
+      text: "*The flat black stone at the foot of the Rain Shaft has been railed off with silk rope, and a guard stands beside it day and night with orders to let no one sweep it.* “It rained,” *she says, before you can ask.* “For exactly as long as a cup of tea, the night the Fairy came down her violet road and sat on that stone with me.” *She runs a gilded nail along the rope.* “Twelve hundred years I have ruled a city that never sees weather. Then a girl from a valley with a mist that misbehaves sits beside me, and the sky remembers how.” *She does not quite look at you.* “I came down a shaft in a cage, villain. She climbed a hundred and eight terraces to reach you, and then fifty-four more to reach me, and measured the halfway with her own feet.” *Very dry:* “I have never been met halfway in my life. I find I cannot stop thinking about the arithmetic.”",
     },
   ],
 

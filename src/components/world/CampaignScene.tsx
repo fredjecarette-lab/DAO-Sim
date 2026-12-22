@@ -247,6 +247,7 @@ export const CampaignScene: React.FC<Props> = ({ game, campaign, target, playerP
                 <p className="text-center text-[11px] font-bold uppercase tracking-[0.26em] text-[color:var(--book-ink)]">Throne Duel</p>
                 <h2 className="mt-1 text-center font-heading text-[22px] leading-tight text-ink">{finale.place}</h2>
                 {theme && <ThemeDivider theme={theme} small className="mt-2" />}
+                {finale.line && <p className="story-prose mt-3 text-[14.5px] italic leading-[1.7] text-ink">{finale.line}</p>}
                 <p className="story-prose mt-3 text-[14.5px] leading-[1.7] text-ink">
                   {target.enemyName} makes {finale.them === "them" ? "their" : finale.them === "her" ? "her" : "his"} last stand while {target.rulerName} watches.
                   Defeat {finale.them} to deliver your verdict.

@@ -220,7 +220,7 @@ const HUAQIAN: LivingTogetherPack = {
       "*The terrace, late afternoon. Hua Qian sits across from you with her mask pulled down to her chin, and before you can lift your cup she takes it, sniffs it, touches the rim to her tongue, and hands it back.* “Clean.” *She does the same to the pot, the honey and the plate of sesame cakes.* “Habit.” *A pause.* “You poured. First night. Remember.”",
       [
         o("noble", "Pour her cup and taste it first yourself", "*You pour her cup and sip from it before you pass it over.* Clean.",
-          "*She stares at the cup.* *Then at you.* “...Nobody's done that.” *She drinks slowly, both hands around it.* “Good tea.” *A long pause.* “Better tasted second.”",
+          "*She stares at the cup.* *Then at you.* “...Nobody's done that.” *She drinks slowly, both hands around it.* “Good tea.” *A beat.* “Better tasted second.”",
           "He tested mine. Target guarding the assassin. Backwards. Good.", 2, 2),
         o("charm", "Ask whether she'd notice if the cakes were poisoned", "And if I'd poisoned the cakes?",
           "*She takes a cake and eats it whole, watching you.* “Would know.” *She takes another.* “Would eat them anyway.” *Dry.* “Good cakes.”",
@@ -254,7 +254,7 @@ const HUAQIAN: LivingTogetherPack = {
       "*The ridge in late morning. Hua Qian moves through the long grass without bending it, naming plants under her breath as she passes.* “Wolfsbane. Kills.” *A purple spray of nightshade.* “Kills.” *She stops at a clump of small white flowers and frowns down at them.* “...Don't know this one.”",
       [
         o("noble", "Tell her it's moon-thistle, and it heals burns", "Moon-thistle. Crushed, it heals burns. Herbalists call it the kind one.",
-          "*She crouches and looks at it for a long time.* “Kind one.” *She picks a single sprig, carefully, and tucks it into her sleeve beside a knife.* “Learned forty poisons by twelve. No cures.” *A pause.* “Teach me more.”",
+          "*She crouches and studies it.* “Kind one.” *She picks a single sprig, carefully, and tucks it into her sleeve beside a knife.* “Learned forty poisons by twelve. No cures.” *A pause.* “Teach me more.”",
           "One flower that doesn't kill. Kept it. Odd thing to keep.", 2, 2),
         o("charm", "Say it's the only thing up here less dangerous than her", "Then it's the only thing on this ridge less dangerous than you.",
           "*She looks at the flower. Looks at you.* “Wrong.” *She points two fingers at your chest.* “You.” *She walks on, slightly faster, and for once the grass rustles behind her.*",
@@ -288,7 +288,7 @@ const HUAQIAN: LivingTogetherPack = {
       "*A moonless night on the roof, black as ink. Hua Qian lies flat on the tiles, invisible except for the pale strip of face above her mask.* “No moon. Working nights, these.” *She points at a bright star low over the ridge.* “That one sets at fourth watch. Guards change.” *Her finger moves.* “That one. Time to leave.”",
       [
         o("noble", "Ask which star she'd follow home", "And which one shows you home?",
-          "*Her hand stops in the air.* *For a long time she says nothing.* “...Never had one.” *Slowly she moves her finger across the sky until it points straight down, at the roof beneath you both.* “This. Maybe.”",
+          "*Her hand stops in the air.* *Silence, the kind she keeps on rooftops.* “...Never had one.” *Slowly she moves her finger across the sky until it points straight down, at the roof beneath you both.* “This. Maybe.”",
           "Asked about home. Pointed at his roof. Too honest. Blame the dark.", 2, 2),
         o("charm", "Name a faint star Attempt One", "That faint one there. I'm naming it Attempt One.",
           "*She follows your finger.* “Small.” *She considers.* “Dim. Nearly missed it.” *A pause.* “Accurate.” *Then she picks a much brighter one beside it.* “That's ninety. Got better.”",
@@ -733,7 +733,7 @@ const ZHAOLINYU: LivingTogetherPack = {
       "*The terrace, an afternoon she has blocked out in her ledger with a gold line. Zhao Linyu has set out five tiny cups, each holding a different tea, with a slip of paper face-down under each.* “Blind tasting, Sovereign. Five lots. Name the region and the price per catty.” *Click.* “My appraisers manage three. My father managed four.” *She settles back with the air of a woman who has been looking forward to this all week.*",
       [
         o("noble", "Name four with confidence, and admit the fifth is a guess", "Mountain spring, harbour green, red cliff, smoked pine. The fifth, honestly, is a guess.",
-          "*She turns the slips one by one: four correct, prices to the copper.* *Then the fifth, and her face does something complicated.* “It's from Father's old stall. Cheap leaves. Nobody has ever guessed it.” *She doesn't touch the abacus.* “...You guessed it was worth keeping. That's the right answer.”",
+          "*She turns the slips one by one: four correct, prices to the copper.* *Then the fifth, and her face does something complicated.* “It's from Father's old stall. Cheap leaves. You’re the first to guess it.” *She doesn't touch the abacus.* “...You guessed it was worth keeping. That's the right answer.”",
           "Four of five, and an honest guess on the last. Better than perfect. Noted. Treasured.", 3, 2),
         o("charm", "Price the porcelain instead of the tea", "The tea I'll leave to you. The cups are old court porcelain, about forty silver the set.",
           "*She stares at you, then at the cups, then laughs, bright and surprised.* “Forty-two, Sovereign. Forty-two.” *Click.* “You priced the wrong lot and nearly got it right. That's either genius or showing off.” *She pours you a proper cup.* “Let's call it both. I approve of both.”",

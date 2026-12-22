@@ -10,13 +10,13 @@ export interface InvaderLines {
 
 export const INVADER_LINES: Record<string, InvaderLines> = {
   azure_mist_valley: {
-    taunt: "Another young master who thinks he can step on me? Grandfather, watch this.",
-    surge: "Grandfather? Yes… yes, I feel it. Heaven has not finished with me!",
-    fall: "The ring’s gone quiet. Grandfather… why won’t you answer?",
+    taunt: "Another young master who thinks he can step on me? Elder Mo, watch this.",
+    surge: "Elder Mo? Yes… yes, I feel it. Heaven has not finished with me!",
+    fall: "The ring’s gone quiet. Elder Mo… why won’t you answer?",
   },
   crimson_lotus_gorge: {
     taunt: "You are blocking my view of the demoness, friend. Step aside before I ruin that face.",
-    surge: "Peach blossoms never fall for me. Did no one tell you how this story goes?",
+    surge: "Peach blossoms never fail me. Did no one tell you how this story goes?",
     fall: "She was meant to be tamed… so why is she laughing?",
   },
   jade_merchant_city: {
@@ -35,9 +35,9 @@ export const INVADER_LINES: Record<string, InvaderLines> = {
     fall: "The stars said… they promised… she never once looked at me.",
   },
   ashen_blade_wastes: {
-    taunt: "I was a god of war before your sect had a name. Kneel, and I may remember yours.",
+    taunt: "I was a god of war ten thousand battles ago. Kneel, and I may remember your name.",
     surge: "I remember now. I remember every war I ever won!",
-    fall: "In my past life… I never lost. Was that life even mine?",
+    fall: "In that life I held a gate… whose gate? Was that life even mine?",
   },
   velvet_abyss_citadel: {
     taunt: "Another demon who sits on a throne he never earned. I will tear both of you down.",
@@ -52,7 +52,7 @@ export const INVADER_LINES: Record<string, InvaderLines> = {
   starfall_celestial_court: {
     taunt: "I have charted every star of your fate, villain. Tonight they all set.",
     surge: "The charts turn in my favour! The mandate is written, and it is mine to read!",
-    fall: "The sky is… empty. I cannot read a sky that will not speak.",
+    fall: "My oldest chart has a hole in it, where a star went out… Why is it burning again?",
   },
   crimson_eclipse_abyss: {
     taunt: "Villain. Villain. Villain. The Script returns, and we return with it.",

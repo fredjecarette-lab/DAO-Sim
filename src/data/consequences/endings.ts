@@ -37,7 +37,7 @@ export const COMPANION_ENDINGS: CompanionEnding[] = [
   ),
   e(
     "waner",
-    "Ye Wan'er, your Corrupted Devotee, still kneels to peel your lychees before the whole court and still steals your cushions in private. She has staged the ruin of a dozen would-be heroes, three corrupt elders and one very bad poet, and calls you ‘Playwright’ in front of envoys who never understand why it makes her smile. She chose the floor at your feet, she says, because it is the best seat in the house. She still leaves a Jade Snow Lotus on a certain sword rack every winter, and still denies it.",
+    "Ye Wan'er, your Crimson Devotee, still kneels to peel your lychees before the whole court and still steals your cushions in private. She has staged the ruin of a dozen would-be heroes, three corrupt elders and one very bad poet, and calls you ‘Playwright’ in front of envoys who never understand why it makes her smile. She chose the floor at your feet, she says, because it is the best seat in the house. She still leaves a Jade Snow Lotus on a certain sword rack every winter, and still denies it.",
     "Ye Wan'er never knelt to anyone, but she never left either. She runs the Shadow Hall's theatre of lies with Xie Wuyou and spends her evenings provoking Su Qingxue into duels she loses on purpose. Whenever the court gathers she takes the front row of whatever you are doing, fan open, delighted. ‘The play's not over, my saint. I've no intention of missing the last act~’",
     "Ye Wan'er drifted from your court to a pleasure-house of her own in the capital, where every secret in the Nine Provinces is performed sooner or later. She still sends you reviews of your conduct in the margins of her letters, mostly scathing, occasionally ‘adequate’. Once a month she and Gu Qingcheng drink a toast to the only man who ever saw through them both.",
     "Ye Wan'er walked out in the middle of an act, which she has never done in her life. She performs now in the courts of minor sects, wicked, brilliant and bored. But every season a ticket arrives at Cloudpeak in her hand: front row, for a play that hasn't been written yet. The seat beside it is always empty, and always reserved.",
@@ -90,7 +90,7 @@ export const COMPANION_ENDINGS: CompanionEnding[] = [
     "Bai Ruoxi, your Dao Partner, still counts things: duels won, losses learned from, mornings beside you. Unbowed Frost is taught across the north now, and page nine is still the page she will not let anyone read in front of her. She still does not give compliments. Once a year she gives you one, and it lands like a blow, and you keep it until the next.",
     "Bai Ruoxi returned to Frostveil, reclaimed her clan's hall and rebuilt it around her own art rather than her grandmother's. She never married. A single standing invitation hangs on her wall for you: ‘Rematch. Any day. Any year.’ She keeps a tally of your duels and will not say who leads.",
     "Bai Ruoxi became the most feared duellist of the north, and the fairest. Qin Shuang still sends her challenge letters, and she still answers every one. When anyone mentions Cloudpeak she says, ‘Strong,’ which from her is an entire speech.",
-    "Bai Ruoxi left without a duel, which you know is worse than leaving with one. Years later you met her by chance on a northern pass, in snow to the knee. She looked at you a long time, then drew a line in the snow between you with her glaive. ‘Not today,’ she said, and walked on. She did not rub the line out.",
+    "Bai Ruoxi left without a duel, which you know is worse than leaving with one. Years later you met her by chance on a northern pass, in snow to the knee. She looked at you until the snow had settled on both your shoulders, then drew a line in the snow between you with her glaive. ‘Not today,’ she said, and walked on. She did not rub the line out.",
     "Bai Ruoxi spent years chasing the art her clan gave away, and the swordsman who carried it. Luck always turned his way at the last moment, so she stopped fighting the luck and fought the moment: she struck a breath early, and beat him with what came after, then turned her back on the clan that sold her out. She teaches now in a cold northern hall, and lesson one is the same: lose to someone stronger, learn, do not stop."
   ),
   e(
@@ -103,7 +103,7 @@ export const COMPANION_ENDINGS: CompanionEnding[] = [
   ),
   e(
     "huaqian",
-    "Hua Qian, your Corrupted Devotee, is still trying to kill you; somewhere past attempt nine thousand she stopped counting aloud. The guild that owned her is ash, and Cloudpeak's shadows are hers to keep. She sleeps at the foot of your bed with a knife under the pillow, and nobody who means you harm has ever reached the door. ‘Nobody owns me,’ she still says. ‘Chose you anyway.’",
+    "Hua Qian, your Sworn Blade, is still trying to kill you; somewhere past attempt nine thousand she stopped counting aloud. The guild that owned her is ash, and Cloudpeak's shadows are hers to keep. She sleeps at the foot of your bed with a knife under the pillow, and nobody who means you harm has ever reached the door. ‘Nobody owns me,’ she still says. ‘Chose you anyway.’",
     "Hua Qian went off the books and stayed off them, a ghost on Cloudpeak's rooftops. Every few nights she climbs through your window, and every few nights she is gone before dawn. She never says where she goes. She always comes back.",
     "Hua Qian burned her contract and her guild and vanished south. Some say she takes contracts only on the guilty; some say she keeps a herb shop. Xie Wuyou still receives coded letters from her that he will decode for no one, and each one ends in the same cipher: your name.",
     "Hua Qian left the way she came, through the window, without a word. Months later you woke to a knife in your bedpost with a plum blossom tied to the hilt. Not an attempt. Not a warning. An invitation, in the only language she trusts.",
@@ -161,7 +161,7 @@ export const COMPANION_ENDINGS: CompanionEnding[] = [
   ),
   e(
     "fengzhi",
-    "Princess Feng Zhi, your Corrupted Devotee and Shadow Empress of the Jade Metropolis, rules the city's gold and sets your seal beside hers on every decree. She has outlived three conspiracies and arranged a fourth for her own entertainment. She uses the royal ‘We’ in public and, with you, only ever ‘I’. ‘It is decreed,’ she tells the court, smiling, ‘that the Sovereign is right,’ and no one is ever quite sure she is joking.",
+    "Princess Feng Zhi, your Sworn Blade and Shadow Empress of the Jade Metropolis, rules the city's gold and sets your seal beside hers on every decree. She has outlived three conspiracies and arranged a fourth for her own entertainment. She uses the royal ‘We’ in public and, with you, only ever ‘I’. ‘It is decreed,’ she tells the court, smiling, ‘that the Sovereign is right,’ and no one is ever quite sure she is joking.",
     "Feng Zhi rules the Jade Metropolis, and her decrees now bear two seals: hers, and a small mark only you would recognise. She plays weiqi with you by letter, one move a day, and is winning. She claims she has always been winning.",
     "Princess Feng Zhi made the Jade Metropolis the richest fortress in the Nine Provinces and kept the one boast no other princess in the histories can make: nobody ever rescued her. Envoys from Cloudpeak are received at once and in person, an honour she grants no other court.",
     "Feng Zhi struck your name from her court in public, with great ceremony. Then, in private and with no ceremony at all, she sent you her jade seal with a note: ‘We did not decree this. I did. Return it in person.’ You still have it.",
@@ -213,7 +213,7 @@ export const COMPANION_ENDINGS: CompanionEnding[] = [
   ),
   e(
     "yingxue",
-    "Ying Xue, your Corrupted Devotee and the Hound of Cloudpeak, still sniffs the air before she answers and still never says thank you. Half her oath is the Snow Queen's and half is yours, and she has brought you the heart of everything you ever pointed at. She sleeps by your brazier in her furs. ‘Wind's good, Big Cat,’ she says. It always is now.",
+    "Ying Xue, the Hound of Cloudpeak, still sniffs the air before she answers and still never says thank you. Half her oath is the Snow Queen's and half is yours, and she has brought you the heart of everything you ever pointed at. She sleeps by your brazier in her furs. ‘Wind's good, Big Cat,’ she says. It always is now.",
     "Ying Xue still tracks for the Snow Queen, but every season she walks the long way round through Cloudpeak, with something she killed and a skin of mulled wine. She never says why she came. She always stays the night.",
     "Ying Xue walked out of a fourth star-tomb that killed everyone else, then a fifth, and became a legend of the tundra. Whenever her path crosses Hua Qian's, the two of them share a brazier without a word. If anyone mentions Cloudpeak she sniffs the wind in that direction. ‘Big Cat,’ she says. ‘Only predator I ever liked.’",
     "Ying Xue went back to the snow. But every winter there are fresh tracks circling Cloudpeak's gate, the same set each year, never quite coming in. Hounds come back. They wait to be called.",
@@ -239,7 +239,7 @@ export const COMPANION_ENDINGS: CompanionEnding[] = [
   // ---------------------------------------------------------------- Ashen Wastes
   e(
     "duguxue",
-    "Dugu Xue, your Corrupted Devotee, carries a plain steel blade with no inscription and has never let anyone call her your blade. She is the woman who decided to fight beside you, and she has fought beside you in every battle since. The hundredth stone in the Dugu Tomb is still blank. ‘Much later,’ she says, and laughs instead of flinching.",
+    "Dugu Xue, Heaven's Enemy, carries a plain steel blade with no inscription and has never let anyone call her your blade. She is the woman who decided to fight beside you, and she has fought beside you in every battle since. The hundredth stone in the Dugu Tomb is still blank. ‘Much later,’ she says, and laughs instead of flinching.",
     "Dugu Xue roams the Ashen Wastes in search of a duel worth having, and comes home to Cloudpeak whenever she can't find one. You always give her one. Yan Ming always scolds her for the broken blade afterwards.",
     "Dugu Xue cut the page Heaven wrote for her in half and went back to the Wastes. ‘He never held back,’ she says of you, as if it were a love poem. Tie Shan still cooks her stew after every failed attempt on his shield.",
     "Dugu Xue left without a duel. Months later a plain steel blade arrived at Cloudpeak, no inscription, edge perfect; Yan Ming said it had been forged to your hand. It was Dugu Xue's way of saying: draw it, and come and find me.",
@@ -263,7 +263,7 @@ export const COMPANION_ENDINGS: CompanionEnding[] = [
   ),
   e(
     "fengling",
-    "War-Queen Feng Ling, your Corrupted Devotee, swore thirteen banners to your war, and the thirteenth is still crooked. She marches beside you as an equal, by treaty, and has used her one allowed beheading exactly once, on a man who called her your vassal. She still laughs from the belly. Every year on your treaty's anniversary she courts you all over again like a siege: openly, with drums.",
+    "War-Queen Feng Ling, your Sworn Blade, swore thirteen banners to your war, and the thirteenth is still crooked. She marches beside you as an equal, by treaty, and has used her one allowed beheading exactly once, on a man who called her your vassal. She still laughs from the belly. Every year on your treaty's anniversary she courts you all over again like a siege: openly, with drums.",
     "Feng Ling rules the Ashen Wastes under twelve banners, and her thirteenth flies over Cloudpeak beside yours. She arrives with drums and leaves with your wine. Leng Shuang still receives her insults, and still keeps every letter.",
     "Feng Ling never surrendered to the war-god, nor to anyone else. She remembers you as the only man who could out-cheat her, and every few years she sends you a captured banner, just to remind you.",
     "Feng Ling broke the treaty with you, loudly, with drums. But she never lowered the thirteenth banner. It still flies over her tent, crooked, your sigil beside hers. ‘Treaties can be renegotiated,’ she tells her generals. ‘In person.’",

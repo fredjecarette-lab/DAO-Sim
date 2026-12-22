@@ -5,6 +5,7 @@
 // Chi Lian & Ye Mo: two who never stand, and the grandmother who said thrones are only chairs.
 // Feng Zhi & Xing Lan: a princess who plays the player and a saintess who read the ending.
 // Xuan Ji & Feng Ling: one who gives everything, one who only takes. Hua Qing & Chi Yue: the Dark Noon, retold.
+// Leng Shuang & Feng Ling: eleven years of letters, and the two lanterns at the Wandering Stone.
 
 import type { ConcordSceneDef } from "./types";
 
@@ -97,7 +98,7 @@ export const DUOS_B: ConcordSceneDef[] = [
         label: "“Burn it. Your pages are yours.”",
         tone: "righteous",
         warms: "xinglan",
-        reply: `*Xing Lan lets out a breath she seems to have held since she was nineteen.* “Thank you.” *She says it to you crisply, and then to the Princess, less so.* “I’ve read a thousand women their pages. Nobody ever told me not to.” *Feng Zhi taps her seal against her lips for a long time.* “We have never once in Our life refused information.” *Then she takes a taper from the lantern and holds it out across the board.* “Burn it in your head, Saintess, however that is done. We shall find out what We do on Our birthday the way everyone else does.” *A small, wicked smile.* “By hiring someone to try Us.”`,
+        reply: `*Xing Lan lets out a breath she seems to have held since she was nineteen.* “Thank you.” *She says it to you crisply, and then to the Princess, less so.* “I’ve read a thousand women their pages. Nobody ever told me not to.” *Feng Zhi taps her seal against her lips, considering, well past the point of manners.* “We have never once in Our life refused information.” *Then she takes a taper from the lantern and holds it out across the board.* “Burn it in your head, Saintess, however that is done. We shall find out what We do on Our birthday the way everyone else does.” *A small, wicked smile.* “By hiring someone to try Us.”`,
       },
       {
         label: "“Read it. Then rig every line.”",
@@ -123,7 +124,7 @@ export const DUOS_B: ConcordSceneDef[] = [
     place: "The Pill Conference Hall",
     pages: [
       `*The War-Queen of the Ashen Wastes comes to the Emerald Bamboo Sanctuary with twelve wagons, a chest of silver and a list: burn salve, blood-staunch and bone-knit plaster for twelve banners and the Long Kitchens besides.* *She does not wait at the Spring Gate. She does not trade her boots for the straw sandals on the step. She strides into the Pill Conference Hall in red lacquer with ash on her hem, past furnace pits banked low and bowls of drying herbs, and stops at the low table where Matron Xuan Ji is pouring tea.* “Matron.” *The list hits the table.* “Name your price.” *Xuan Ji finishes pouring, unhurried, and slides a cup across.* “Mm. Drink first, child.” *Feng Ling looks at the cup the way she would look at a drawn knife.* *You, who have drunk at both their tables, take the end of the bench and wait for the war.*`,
-      `“I don’t drink what I didn’t pay for,” *says Feng Ling.* “And the Sanctuary has never once charged.” *Xuan Ji sips.* “Nobody speaks here before tea, child. You’ve been speaking.” *Feng Ling grins with all her teeth.* “Then I’ll win it. Arm-wrestle. Loser hands it over, no bill.” *The apprentices stop pretending to work. Elder Lu covers his eyes.* *Xuan Ji sets down her cup, rolls one green sleeve to the elbow and plants her arm among the herb bowls.* *Feng Ling slams hers down to meet it. She has never lost this game to a captain in her life, and she pushes like it: hard, fast, all at once.* *The Matron’s arm does not move.* *It does not move for a long time, while the War-Queen sweats and swears. Then, very gently, it goes down, and takes Feng Ling’s with it.* “Young women push,” *says Xuan Ji.* “Old women wait.”`,
+      `“I don’t drink what I didn’t pay for,” *says Feng Ling.* “And the Sanctuary has never once charged.” *Xuan Ji sips.* “Nobody speaks here before tea, child. You’ve been speaking.” *Feng Ling grins with all her teeth.* “Then I’ll win it. Arm-wrestle. Loser hands it over, no bill.” *The apprentices stop pretending to work. Elder Lu covers his eyes.* *Xuan Ji sets down her cup, rolls one green sleeve to the elbow and plants her arm among the herb bowls.* *Feng Ling slams hers down to meet it. She has never lost this game to a captain in her life, and she pushes like it: hard, fast, all at once.* *The Matron’s arm does not move.* *It does not move at all, while the War-Queen sweats and swears. Then, very gently, it goes down, and takes Feng Ling’s with it.* “Young women push,” *says Xuan Ji.* “Old women wait.”`,
       `*Feng Ling stares at her own knuckles on the table. Then she laughs from the belly until the herb bowls rattle.* “Beaten fair. Gods.” *She drinks the cold tea in one swallow.* “There. Paid. Now I can talk.” *She looks at the Matron properly for the first time.* “You give everything away so there’s nothing left anyone can take off you. Same trick as mine, back to front.” “Mm,” *says Xuan Ji.* “And you take everything, so no one can ever hand you something you’d have to owe.” “Ma cooked for a banner eleven years,” *says Feng Ling.* “Nobody ever poured for her.” “I came over the southern hills with a tin of mint seed,” *says the Matron.* “Nobody poured for me for thirty years.” *Feng Ling hooks an arm round the Matron’s shoulders, soldier-fashion, and hauls her in until their foreheads nearly touch.* “Two kitchen brats,” *she says.* *Xuan Ji does not pull away.*`,
     ],
     ask: "“Now you, young man. You’ve let your tea go cold watching us; tell us which of us has it the wrong way round.”",
@@ -181,6 +182,43 @@ export const DUOS_B: ConcordSceneDef[] = [
         reply: `*Hua Qing lifts one finger, and a cloud stops between the mulberries, as clouds do for her.* “A footnote,” *she agrees.* “Beneath the whole lesson, in small characters. ‘Only a hat.’” *She lifts the thin gold crown from her head and turns it over in her hands.* “I shall have it cut inside the band as well, where I will feel it.” *Chi Yue watches her, and for once has nothing to add.* “Three thousand years,” *the Matriarch says at last,* “and you kept my sentence.” “I keep everything,” *says Hua Qing.* “I am an administrator.” *She sets the crown back on, perfectly straight, and lets her hand rest a moment on Chi Yue’s arm.*`,
       },
     ],
-    close: `*The sun comes back an hour before dusk, sheepishly, like a servant who has been sent out of the room.* *Lü files an objection to the whole afternoon, in triplicate.* *At the head of the Verdict Stair, leaving, Chi Yue stops and looks down through the clouds for a long while: not at the Citadel, but south and very far below, towards the red smudge of the Gorge.* *She says nothing. Hua Qing, beside you, makes a note in her ledger, and says nothing either.*`,
+    close: `*The sun comes back an hour before dusk, sheepishly, like a servant who has been sent out of the room.* *Lü files an objection to the whole afternoon, in triplicate.* *At the head of the Verdict Stair, leaving, Chi Yue stops and looks down through the clouds: not at the Citadel, but south and very far below, towards the red smudge of the Gorge.* *She says nothing. Hua Qing, beside you, makes a note in her ledger, and says nothing either.*`,
+  },
+  /* ---------------------------------------------------------------- Leng Shuang & Feng Ling */
+  // Eleven years of letters (realmHalls/frostveil_domain.ts: the letters and the box beneath her bed; ashen_blade_wastes.ts:
+  // the Wandering Stone and the two lanterns). Not a couple: the thing between them neither realm has a word for.
+  {
+    id: "duo_lengshuang_fengling",
+    kind: "duo",
+    members: ["lengshuang", "fengling"],
+    title: "No Word for It",
+    place: "The Wandering Stone",
+    pages: [
+      `*The Wandering Stone stands on the high ridge where the ash ends and the snow begins, and tonight, for the first time in eleven years, nobody has moved it.* *Two lanterns climb towards it: one up the black south slope under a red cloak, one up the white north slope in royal blue, each alone, as agreed by ice-hawk after nine letters of argument about the hour.* *You wait at the stone between them, because both letters asked you to, in almost the same words.* *A hundred paces short, both lanterns stop.* *You know the story. Plainly, so do they.* *The wind drags snow across the ridge, and neither lantern moves.* *Then Feng Ling bellows across the dark,* “Well? Are you coming, fish, or do I stand here till dawn again?” *and the blue lantern comes on first.*`,
+      `*They meet at the stone with the border under their boots.* *Leng Shuang wears both gauntlets. Feng Ling wears her war-crown, freshly polished, which she will deny.* *For a moment they only look: the Queen at the scorched armour and the grin, the War-Queen at the white face and the frost in its lashes.* “You’re short,” *says Feng Ling.* “You are loud,” *says Leng Shuang.* “We heard you from the glacier.” *Feng Ling digs in her coat and produces a jar, empty, washed, the snowflake still pressed in its wax.* “Brought it back. Seemed rude to keep the jar.” *The Queen receives it in her gauntlet like a treaty, and from her own sleeve draws a flask of molten spirit wine, also empty.* “Likewise.” *Neither of them laughs. It is a near thing.*`,
+      `*You build a fire in the lee of the stone; Feng Ling builds it again properly, and Leng Shuang sits as far from it as she can without leaving the conversation.* *The insults begin by habit and run dry by the third.* “I read them all,” *Feng Ling says abruptly, to the flames.* “Some twice. The one about my spelling I read out to my whole banner.” *She jabs the fire.* “You sign them ‘your rival’. Always. Nobody else calls me that. Everybody else is scared of me, or wants something.” *The Queen turns the empty jar in her steel fingers.* “You called me a snow-pale girl hiding behind her uncles, the month before my crown.” *Quietly:* “I was twenty-one. No one else in the Nine Provinces had noticed I was there.” *The royal ‘We’ has gone somewhere. Neither of them remarks on it.*`,
+      `“So.” *Feng Ling rubs the back of her neck.* “Eleven years. What is it, then? Not friends. Friends don’t try to steal each other’s mountains.” “Nor enmity,” *says Leng Shuang.* “If anyone else crossed my border, you would come north and kill them yourself, out of pique.” “Too right I would.” *The fire cracks.* “We have no word for it,” *the Queen says at last, precisely.* “I asked the archive. Quartermaster Han searched for a week. There is a word for a sworn sister, and one for a blood-foe, and one for the woman who holds your spear at your wedding. None of them is this.” *Feng Ling looks at you, and a breath later so does the Queen: two queens at one stone, for once asking the same man the same thing.*`,
+    ],
+    ask: `“You’ve read every word Heaven ever wrote, villain. Is there one for us two, or do we have to make it up ourselves?”`,
+    answers: [
+      {
+        label: "“Make one. I’ll witness it.”",
+        tone: "righteous",
+        warms: "lengshuang",
+        reply: `*Leng Shuang considers it with the gravity of a border treaty.* “A word must be exact.” “A word must be short,” *says Feng Ling.* *It takes them an hour, two archives and nearly a duel.* *In the end it is a highland word and a camp word nailed together, ugly as a field repair: the one who moves the stone back.* “Stone-mover,” *says the Queen, testing it like a blade.* “Stone-mover,” *says the War-Queen, and grins.* *They both look at you.* *You say it too, and that, apparently, makes it law in two realms.* *The Queen writes it in frost on the empty jar, with one steel fingertip.* “Witnessed,” *she says.* “Han will be insufferable.”`,
+      },
+      {
+        label: "“Rivals. You’re both too good at it.”",
+        tone: "demon",
+        warms: "fengling",
+        reply: `*Feng Ling whoops and is on her feet with her sabre out before the word has finished leaving you.* “Hear that, fish? Rivals. By order.” *Leng Shuang rises without hurry and draws the long spear from her back.* “We were waiting for someone to say it aloud.” *They fight in the snow on the border itself, sabre against spear, ash against frost, and the fire throws their shadows huge across the ridge.* *Neither gives a pace.* *It ends with the sabre at the Queen’s throat and the spear at the War-Queen’s heart, and both of them laughing, breathless, which is not how duels end.* “Draw,” *says Feng Ling.* “Draw,” *says Leng Shuang.* “Same stone,” *says Feng Ling,* “next winter.”`,
+      },
+      {
+        label: "“Don’t name it. Keep writing.”",
+        tone: "neutral",
+        reply: `*They stare at you, and then at each other, and something in both faces eases.* “Keep writing,” *the Queen repeats slowly.* “That is not an answer.” “It’s a good one, though,” *says Feng Ling.* “Names are for things that are finished.” *She pulls a stub of charcoal from her coat and a scrap of paper, and begins, in the firelight, with her tongue between her teeth: To the frozen fish.* *Leng Shuang watches her write four words in the time it takes the fire to settle, and then, very carefully, takes the charcoal in her gauntlet and adds a line below: ‘Your spelling is worse in person.’* *Feng Ling reads it, and folds it, and keeps it.*`,
+      },
+    ],
+    close: `*At dawn the two lanterns go home, each down her own slope, and neither looks back more than twice.* *Before they part, the Queen holds out one gauntleted hand, and the War-Queen grips it soldier-fashion, hard.* “Warm,” *says Leng Shuang, through the steel, surprised.* “Course it is,” *says Feng Ling.* “I’m a bonfire.” *In the hollow at the foot of the stone they leave a jar and a flask, both full.* *That winter, for the first time in eleven years, neither patrol moves the Wandering Stone at all.*`,
   },
 ];

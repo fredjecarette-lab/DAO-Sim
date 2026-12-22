@@ -3,8 +3,12 @@ import type { CallingLines } from "./types";
 export const CALLINGS_A: Record<string, CallingLines> = {
   linyue: {
     invite: "Senior Brother… the dew grass on the Spirit Vein slopes is up, and I saved you the best patch. Will you come? I’ll carry the basket, I promise.",
-    walk: "Could we walk the Spirit Walk today, Senior Brother? Only a few li. I’ve packed bandages and ginger candy, and… I just wanted to be beside you.",
-    notes: "Senior Brother, the court left you notes after your breakthrough and you haven’t opened one. I tied them with a ribbon so none would get lost. Please read them?",
+    walk: "Senior Brother, would you walk with me today? Only a few li, as far as the cedar bend. I’ve packed bandages and ginger candy, and… I just wanted to be beside you.",
+    notes: [
+      "Senior Brother, the court left you notes after your breakthrough and you haven’t opened one. I tied them with a ribbon so none would get lost. Please read them?",
+      "{realm}, Senior Brother. Everyone wrote to you. Su Tang wrote three pages; mine is only one line, because every time I tried for more my hand shook. Will you read it first?",
+      "I sat up with your notes last night so the candle wouldn’t gutter on them. They all say the same thing in different hands: we’re glad you came back. Read them? Mine’s the crooked one.",
+    ],
     notice: {
       kills: "{n} beasts have fallen to you on the hunting grounds, and I counted the bandages I packed for you. Not one used. Thank you for coming home whole.",
       gathered: "{n} things gathered, Senior Brother! That’s more than I’ve picked in my whole life. Teacher Shen Lian says I ought to be jealous. I’m only proud.",
@@ -18,8 +22,12 @@ export const CALLINGS_A: Record<string, CallingLines> = {
   },
   waner: {
     invite: "My saint~ the Alchemy Hall is empty and the furnace is warm. Come brew with me. I’ll mix the poisons, you pretend to disapprove. Such a lovely scene.",
-    walk: "Take me down the Spirit Walk, my saint. A thousand li of scenery and you in the leading role. I’ll narrate every villain we pass~",
-    notes: "Your court wrote you love letters after that breakthrough, my saint, and you left them sealed. Cruel. I adore it. But do read them before I start editing~",
+    walk: "Take me down the long road, my saint. A thousand li of scenery and you in the leading role. I’ll narrate every villain we pass~",
+    notes: [
+      "Your court wrote you love letters after that breakthrough, my saint, and you left them sealed. Cruel. I adore it. But do read them before I start editing~",
+      "{realm}, my saint, and your whole cast wrote you fan letters. Unread. I’ve started reading them aloud in the corridors, with voices. Stop me. Please don’t stop me~",
+      "A stack of devotion on your desk, darling, sealed like a script nobody’s rehearsed. I slipped a page of my own in the middle. You’ll know it. It’s the one that bites~",
+    ],
     notice: {
       kills: "{n} beasts felled, and the righteous sects call it slaughter. Darling, they call me a poisoner too. We do get the best reviews, don’t we~",
       gathered: "{n} things gathered with your own pretty hands. A villain stooping to honest labour~ The rumour mills won’t know what to print, my saint.",
@@ -33,8 +41,12 @@ export const CALLINGS_A: Record<string, CallingLines> = {
   },
   qingxue: {
     invite: "Sect Master {surname}. One: the Artifact Forge is lit. Two: I require someone to hold the tongs. Three: it should be you. That is all.",
-    walk: "One: the Spirit Walk is long. Two: you should not walk it alone. Three: I have already packed. I am not asking, Sect Master {surname}.",
-    notes: "Your court left notes after your breakthrough. You have not read them. One: that is discourteous. Two: they worried. Three: so did I. Read them.",
+    walk: "One: the road west is long. Two: you should not walk it alone. Three: I have already packed. I am not asking, Sect Master {surname}.",
+    notes: [
+      "Your court left notes after your breakthrough. You have not read them. One: that is discourteous. Two: they worried. Three: so did I. Read them.",
+      "{realm}. The court wrote. You have not read. One: I find this intolerable. Two: I wrote mine standing up. Three: I rewrote it four times. Read it once.",
+      "Sect Master {surname}. Your notes. I have stacked them by rank, then by date, then by sincerity. Mine is at the bottom. That is not a statement. Read them.",
+    ],
     notice: {
       kills: "{n} creatures fallen on the hunting grounds. The Alliance would call it a massacre. I have seen your blade. It is clean, and it stops when it should.",
       gathered: "{n} things gathered. I counted the ore separately. You strike a vein better than you once struck my anvil. That is a compliment. Note it.",
@@ -48,8 +60,12 @@ export const CALLINGS_A: Record<string, CallingLines> = {
   },
   shenlian: {
     invite: "Little Sovereign, my Alchemy Hall misses your hands. So do I, purely for teaching. Come and scorch something; I’ll hold your wrist and correct you.",
-    walk: "Walk the Spirit Walk with me, child? A hundred and forty years, and I still like a long road with a pulse beside me. Yours, ideally.",
-    notes: "Your court wrote you notes after that breakthrough, child, and they sit unread. Ignoring good wishes raises the blood pressure. Mine, specifically. Read them.",
+    walk: "Walk the long road with me, child? A hundred and forty years, and I still like a road with a pulse beside me. Yours, ideally.",
+    notes: [
+      "Your court wrote you notes after that breakthrough, child, and they sit unread. Ignoring good wishes raises the blood pressure. Mine, specifically. Read them.",
+      "{realm}, child, and the whole sect wrote you love notes like a ward of fevered girls. Sealed, still. I diagnose neglect. The cure is reading. Mine first; it has a prescription.",
+      "Your notes are on my workbench, little Sovereign; I rescued them from your desk before the cat did. Come and read them while I take your pulse. Two treatments, one visit.",
+    ],
     notice: {
       kills: "{n} beasts down on the hunting grounds. Bring me their cores, little Sovereign, and your scrapes. I patch both, and I only charge for one.",
       gathered: "{n} gathered, little Sovereign? Half the herbs in my hall passed through your hands. My disciples are jealous. I find it rather delicious.",
@@ -63,8 +79,12 @@ export const CALLINGS_A: Record<string, CallingLines> = {
   },
   ruoxi: {
     invite: "The Spirit Kitchen’s pond. The jade carp are rising. Bring a rod. Sit beside me. Don’t talk. That is the whole invitation. Come.",
-    walk: "The Spirit Walk. A thousand li is a long duel with the road. I want to see who tires first. Not me. Walk with me.",
-    notes: "Your court wrote after your breakthrough. You haven’t read a word. I read every letter my grandmother ever sent me. Read them. Then spar with me.",
+    walk: "The road past the gate. A thousand li is a long duel with the dust. I want to see who tires first. Not me. Walk with me.",
+    notes: [
+      "Your court wrote after your breakthrough. You haven’t read a word. I read every letter my grandmother ever sent me. Read them. Then spar with me.",
+      "{realm}. Everyone wrote. You read nothing. Mine is four words. You will read all four. Then we spar.",
+      "Your notes. On your desk. Still sealed. I counted twelve. I wrote one. It was hard. Harder than a duel. Read it.",
+    ],
     notice: {
       kills: "{n} beasts fallen to you. I watched your guard on the last one. Your left side is better now. Good. Fewer bandages.",
       gathered: "{n} things gathered. That is patience. Patience is a duel too, and you win it more often than I expected.",
@@ -78,8 +98,12 @@ export const CALLINGS_A: Record<string, CallingLines> = {
   },
   qingcheng: {
     invite: "My lord, the Talisman Workshop is quiet and my ink is ground. Come and brush a sigil beside me. I’ll keep score; you’ll be in my debt by dusk.",
-    walk: "A long road, my lord, li after li, and no clerk listening. Walk the Spirit Walk with me. Some secrets only travel well on foot.",
-    notes: "Your court’s notes from the breakthrough sit sealed on your desk, my lord. I haven’t read them. I could tell you what they say. Read them yourself.",
+    walk: "A long road, my lord, li after li, and no clerk listening. Walk with me. Some secrets only travel well on foot.",
+    notes: [
+      "Your court’s notes from the breakthrough sit sealed on your desk, my lord. I haven’t read them. I could tell you what they say. Read them yourself.",
+      "{realm}, my lord. The court wrote to you in nineteen hands, and I can tell you who is lying about how calm they were. Read them yourself first. Then come and ask me.",
+      "Your correspondence, my lord, untouched. In my old trade, unread letters were the most valuable kind. Yours are worth more read. Mine is sealed in plum wax. Burn after.",
+    ],
     notice: {
       kills: "{n} beasts fallen to you. The Tribunal enters each one under ‘atrocities’. I keep a second ledger, my lord. Yours reads ‘protection’.",
       gathered: "{n} things gathered, my lord. I’ve entered every one. The figures are indecent, and I have handled imperial treasuries.",
@@ -93,8 +117,12 @@ export const CALLINGS_A: Record<string, CallingLines> = {
   },
   sutang: {
     invite: "Sect Master! The Spirit Kitchen has fresh minnows and nobody to gossip with. Come cook with me? Between you and me, the stove likes you better.",
-    walk: "Can I come on the Spirit Walk? A thousand li of new gossip! I’ll bring osmanthus cakes, you bring the long silences. Deal?",
-    notes: "Your court left notes after your breakthrough and they’re still sealed! Half the kitchen is dying to know what they say. Read them, please, before I peek.",
+    walk: "Can I come when you walk the roads? A thousand li of new gossip! I’ll bring osmanthus cakes, you bring the long silences. Deal?",
+    notes: [
+      "Your court left notes after your breakthrough and they’re still sealed! Half the kitchen is dying to know what they say. Read them, please, before I peek.",
+      "{realm}! And everybody wrote you a note and you’ve read none of them! Between you and me, the kitchen’s laying odds on when you’ll open them. I bet tonight. Don’t make me lose.",
+      "Sect Master, your notes are still sealed and the cook’s girl wrote hers with her tongue out the whole time. Read hers first. Then mine. Then everyone else’s. Please?",
+    ],
     notice: {
       kills: "{n} beasts down! The kitchen says you’re a terror. A terror doesn’t carry the scullery boy home when he twists his ankle. You didn’t hear it from me.",
       gathered: "{n} things gathered! That’s worth, oh, four hundred cups of tea at least. Maybe more. Don’t tell the steward.",
@@ -108,8 +136,12 @@ export const CALLINGS_A: Record<string, CallingLines> = {
   },
   luchen: {
     invite: "Big Brother! The ironwood in the Spirit Vein woods is ready to fell! Come swing with me? I’ll bow to the trees for both of us!",
-    walk: "Big Brother {surname}, let’s walk the Spirit Walk! Master always said a road teaches what a sect can’t. I want to learn it beside you!",
-    notes: "Big Brother, the court left notes after your breakthrough and you haven’t read them! I guarded them all night. Nobody touched them. Please read them!",
+    walk: "Big Brother {surname}, let’s take the road down the mountain! Master always said a road teaches what a sect can’t. I want to learn it beside you!",
+    notes: [
+      "Big Brother, the court left notes after your breakthrough and you haven’t read them! I guarded them all night. Nobody touched them. Please read them!",
+      "{realm}, Big Brother! The whole sect wrote you notes! I wrote two because the first had a blot! They’re all still sealed! Please read them before I burst!",
+      "Big Brother, I stood guard over your notes again. Senior Han Feng says that’s not a real post. It is to me! Read them, please. Mine’s got a drawing.",
+    ],
     notice: {
       kills: "{n} beasts fallen! Big Brother, the sects call you a monster. Monsters don’t teach their little brothers how to hold a blade. I know the truth!",
       gathered: "{n} things gathered! I swung my axe all morning and barely made a dent in a number like that. I’ll catch up! Probably!",
@@ -123,8 +155,12 @@ export const CALLINGS_A: Record<string, CallingLines> = {
   },
   hanfeng: {
     invite: "Kid. There’s a fresh seam down in the Spirit Vein. Grab a pick and a lamp. I’ll bring the gourd. Heh. Don’t keep an old man waiting.",
-    walk: "Spirit Walk, kid? Long road. Good for the legs, better for the head. I’ve marched worse with thirty men. Come on. I’ll set the pace.",
-    notes: "Your court left you notes after that breakthrough. Still sealed. Read the letters from people who worry, kid. Not everyone has anybody left to write. Heh.",
+    walk: "Long road out of the gate, kid. Good for the legs, better for the head. I’ve marched worse with thirty men. Come on. I’ll set the pace.",
+    notes: [
+      "Your court left you notes after that breakthrough. Still sealed. Read the letters from people who worry, kid. Not everyone has anybody left to write. Heh.",
+      "{realm}, kid. Whole mountain wrote you. Sealed, every one. I’ve been the man who never read his letters. Don’t be him. Heh. Read them.",
+      "Your notes are still sitting there, kid. I put my gourd on the stack to keep the wind off. Sorry about the ring. Read them before I need the gourd back.",
+    ],
     notice: {
       kills: "{n} beasts. Heard the teahouses call you a butcher. Butchers don’t come back carrying the wounded. I’ve served beside both. Heh.",
       gathered: "{n} hauled out of the ground and the woods, kid. Back and legs, like I taught you. Arms are still for drinking.",
@@ -137,7 +173,11 @@ export const CALLINGS_A: Record<string, CallingLines> = {
     total: "{n} across every craft, all told. Heh. Ten years back I’d have bet my gourd nobody could. Glad I didn’t. I like this gourd.",
   },
   yunxi: {
-    notes: "Young Master {surname}, my mist tells me your court’s notes have lain unopened since your breakthrough. They were written with care. Read them, please; I know what waiting is.",
+    notes: [
+      "Young Master {surname}, my mist tells me your court’s notes have lain unopened since your breakthrough. They were written with care. Read them, please; I know what waiting is.",
+      "The mist carried word of {realm} to Azure Mist before your court’s notes reached your desk, Young Master {surname}. Theirs still lie unread. Do not keep them waiting. Waiting is a long road.",
+      "Little Yue writes that your notes lie sealed and that she has tied them with a ribbon twice now. Read them, Sect Master. You know she will tie a third.",
+    ],
     notice: {
       kills: "{n} beasts, Sect Master. The valleys call you cruel for it. I raised children in this mist; I know a guardian when I see one.",
       gathered: "{n} things gathered, Young Master {surname}. The soil remembers hands that take gently. Yours, it seems, it has learnt to trust.",

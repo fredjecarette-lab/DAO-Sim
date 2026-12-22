@@ -77,12 +77,12 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       id: "lengshuang_old_qiu",
       minAffection: 35,
       look: "travel",
-      title: "Old Qiu's Chestnuts",
-      text: "Dusk, and the smell of roasting chestnuts drifts up from a village below the ridge. Leng Shuang stops, and something in her face thaws a hair. “There is a kitchen beneath Our throne room. Old Qiu has cooked there for fifty winters.” Her voice lowers. “She does not kneel. She hands me chestnuts too hot to hold and tells me I am too thin.” She hears the I, and lets it stand. “We go down there at night. No one knows. Now you do.”",
+      title: "Old Dou’s Chestnuts",
+      text: "Dusk, and the smell of roasting chestnuts drifts up from a village below the ridge. Leng Shuang stops, and something in her face thaws a hair. “There is a kitchen beneath Our throne room. Old Dou has cooked there for fifty winters.” Her voice lowers. “She does not kneel. She hands me chestnuts too hot to hold and tells me I am too thin.” She hears the I, and lets it stand. “We go down there at night. No one knows. Now you do.”",
       choices: [
         { label: "Fetch her hot chestnuts", tone: "right", r: 2, qi: 18, affection: 4, trust: 2, msg: "She held the paper cone in her gauntlets all the way back, and ate one only when she thought you were not looking." },
-        { label: "Scold her in Qiu’s voice", tone: "demon", d: 2, qi: 20, affection: 5, msg: "She stopped dead, stared, and said “That is all” in a voice that did not quite hold." },
-        { label: "Ask what else Qiu says", tone: "neutral", qi: 24, trust: 4, msg: "“That I will marry late and badly.” For once, she did not sound as though she minded." },
+        { label: "Scold her in Dou’s voice", tone: "demon", d: 2, qi: 20, affection: 5, msg: "She stopped dead, stared, and said “That is all” in a voice that did not quite hold." },
+        { label: "Ask what else Dou says", tone: "neutral", qi: 24, trust: 4, msg: "“That I will marry late and badly.” For once, she did not sound as though she minded." },
       ],
     },
     {

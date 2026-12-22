@@ -1481,7 +1481,7 @@ export const LIVING: LivingTogetherPack[] = [
           "noble",
           "Carry the flowers for her, so she can look.",
           `Then I'll carry them. Tell me which ones you'd like to look at.`,
-          `*She stares at you a moment, then points, imperiously, at a red one.* *You pick it and hold it where she can see it but not touch it, and she looks at it for a long time.* “Fine,” she says. “It's a pretty weed, boy. Don't make me say it twice.”`,
+          `*She stares at you a moment, then points, imperiously, at a red one.* *You pick it and hold it where she can see it but not touch it, and she studies it.* “Fine,” she says. “It's a pretty weed, boy. Don't make me say it twice.”`,
           `He carried a flower so I could look at it without killing it. No one in thirty thousand years thought of that.`,
           { affection: 1, trust: 2 },
         ),

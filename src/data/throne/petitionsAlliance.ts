@@ -354,6 +354,10 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
       brides: {
         qingxue: "*She looks only at the envoy.* “Instructor Lan. You put my first sword in my hands and told me righteousness was a lid that keeps the cold out.” *Very quietly.* “I know what lids are for now. Tell the Grand Elder the girl from Ash Creek is coming down, and not to kneel.”",
         yemo: "*Chin on her hand.* “We have been besieged by better, and by more, and in finer weather.” *A slow smile.* “Do let them climb a little. We so rarely have visitors.”",
+        fengling: "“Thirty banners.” *She grins.* “I’ve had more at my border on a quiet Tuesday. Send me down with ours, villain, and let them count.”",
+        huaqing: "“The Righteous Alliance once petitioned my Tribunal for permission to exist.” *Dry:* “Do let them climb, Sovereign. I should like to see what they think a throne looks like from below.”",
+        xinglan: "“I read this Conclave in a hundred drafts.” *A small, wicked smile.* “In every one, you knelt. Go down, {name}, and ruin all of them.”",
+        chiyue: "“The Righteous Alliance, boy.” *She laughs.* “I remember when it was three old men and a banner. Go down and show them what they’re afraid of. Then show them it isn’t.”",
       },
     },
     rulings: [
@@ -437,6 +441,11 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
       brides: {
         qingxue: "*She leaves the Empress’s seat and goes down the steps to him, which no Empress does.* “Instructor. You put a sword in my hands the week after the well-lid and never once asked me about the knife.” *She takes his hands.* “Ask me now. I have an answer.”",
         waner: "*She claps softly, delighted.* “The last act, my saint, and the hero’s own chorus hands the villain the crown.” *A purr.* “Whatever you do with it, do it beautifully~”",
+        fengling: "“A seal for the man who beat them.” *She snorts.* “That’s camp law too. But give it to someone who’ll fight you honestly, villain. Somebody has to.”",
+        yemo: "*Her fan opens slowly.* “They have brought you their crown on a cushion.” *A long, considering look.* “We once took a throne that way. Think very carefully, darling, before you sit.”",
+        huaqing: "“A chair with no one in it.” *She regards the seal as she would a forged verdict.* “I founded a court to check a throne, once. Give it to someone who will check you, Sovereign. I mean that kindly.”",
+        xinglan: "“The Script wrote this moment as your coronation.” *Primly:* “So don’t have one. Give them back their seal and watch Heaven’s ink run.”",
+        chiyue: "“Thrones are only chairs, boy.” *She smiles.* “I told a pup that once and she never forgave me. Give them the seal back, and let them learn to sit by themselves.”",
       },
     },
     rulings: [
@@ -511,6 +520,16 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
       wicked: "“Bandits who forget whose mountain they live under need reminding. Loudly, and where the road can see.”",
       brides: {
         sutang: "“Between you and me, Sect Master, the tea carts have stopped coming up from {region} altogether. Three weeks without the good leaf.” *Gravely.* “This is a crisis.”",
+        yunxi: "“A road is a promise between two villages.” *The mist at her sleeves goes cold.* “Send our disciples to walk it with them, {name}. People should see whose promise it is.”",
+        chilian: "*She stretches, unimpressed.* “Bandits without masks are bandits who think nobody’s coming, boy.” *A wicked smile.* “Let me send three of my girls with the next caravan. Nobody will rob it twice.”",
+        lengshuang: "“In Frostveil a road that is not kept is a road that kills.” *Flatly:* “Escort the caravans. Then find out who told the bandits Our writ stops anywhere. That is all.”",
+        fengzhi: "*Her fan taps the ledger.* “Three caravans, darling, and the price of silk in {region} has doubled. We are not paying that. Toll the road, fund the wardens, and send Us the accounts.”",
+        xuanji: "“Mm. The caravan master is bleeding on our floor, young man.” *She is already unwinding his bandage.* “Rule after. And escort them; a road nobody dares walk starves a valley in a season.”",
+        fengling: "“Bandits without masks are deserters, villain. I know the type; I’ve hanged a few.” *She cracks her knuckles.* “Escort the caravans. Give me a month and I’ll recruit half of them.”",
+        yemo: "*Chin on her hand.* “Our writ stops at the treeline, they say.” *A slow smile.* “How charming. Let Us send them an invitation to discuss it.”",
+        huaqing: "“A road the throne cannot keep is a throne the provinces stop believing in.” *One finger lifts.* “Wardens, Sovereign, paid for by the road. Order is cheaper than outrage.”",
+        xinglan: "“I read this coming,” *she admits,* “in a chart I stopped trusting.” *Primly:* “Escort them. A road that’s walked safely three times stops being a story bandits tell.”",
+        chiyue: "“Bandits, boy?” *She swirls her wine.* “I used to eat armies. Send disciples, and tell them to be polite to the bandits who surrender. The rest can learn.”",
       },
     },
     rulings: [
@@ -582,6 +601,16 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
       wicked: "“They burned something with your name on it. Whatever the reason, they must learn that it costs more than tallies.”",
       brides: {
         linyue: "*She is looking at his knee.* “Senior Brother, may I see to that before anything is decided? He walked all the way up on it.” *Quietly.* “Nobody should be sentenced in pain.”",
+        yunxi: "“He climbed the whole stair on that knee to be hanged in their place.” *Quietly:* “That is a headman, {name}. Find the second notch before anyone is sentenced.”",
+        chilian: "“Truth Spring rules, boy: someone lied with your name on a stick.” *She turns the tally over.* “Find out who, and let the old man watch you do it.”",
+        lengshuang: "“A levy doubled in Our name is a theft from Us twice over.” *Her gauntlet closes.* “Find the second notch. Then the riot. That is the order.”",
+        fengzhi: "*She studies the tally like a forged bill.* “Someone has been skimming in Our house, darling, and We find that very personal. Find him, and let Us price him.”",
+        xuanji: "“Mm. Nobody is judged before tea.” *She sends for a cup for the old man and a stool for his knee.* “Then find who notched it twice, young man. Hunger made the riot. Greed made the hunger.”",
+        fengling: "“Camp law: you don’t hang the men who mutinied over short rations. You hang the quartermaster.” *She points at the second notch.* “Find him.”",
+        yemo: "“In the Abyss We would have the assessor’s tongue on the tablet by noon.” *Sweetly:* “Here, I suppose, you will want to find him first. Do hurry.”",
+        huaqing: "“A tally notched twice is a forged verdict in wood.” *Perfectly level:* “Find the hand that notched it. I have buried a husband under one forgery. I will not sentence a farmer under another.”",
+        xinglan: "“The second notch isn’t in any chart.” *Dry:* “Somebody wrote it in by hand. Find the hand, {name}. It always turns out to be someone very ordinary.”",
+        chiyue: "*She laughs, low.* “An old man who climbs a stair to take the blame.” *A sip.* “That’s worth more than any tally house, boy. Find the second notch, and give him back his knee.”",
       },
     },
     rulings: [
@@ -658,6 +687,16 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
       wicked: "“Someone has been selling Heaven’s wrath in our provinces without asking us. That is the part I find unforgivable.”",
       brides: {
         linyue: "*She kneels beside the girl and takes her hand.* “I was nearly a bride for the sky once. Not in name.” *She looks up at you.* “Bring them home, {name}. Please.”",
+        yunxi: "*The mist round her goes cold, and the child shivers; she draws it back at once.* “A guardian who lets a village pay for Heaven’s mood is no guardian.” *Quietly:* “Bring the girls back today, {name}.”",
+        chilian: "*She is off her seat and crouched by the child before anyone moves.* “Paper. Clever girl.” *Then, to you, flat and hot:* “Bring the sister home, boy. Then let me talk to the preachers.”",
+        lengshuang: "“A daughter for the sky.” *Her voice drops a degree.* “Bring them home. Then try the sellers in the open, where the provinces can watch. That is all.”",
+        fengzhi: "“Fear is a market, darling, and someone has been selling it without a licence.” *Her fan snaps shut.* “Bring the girls home first. Then let Us ruin them.”",
+        xuanji: "*She kneels and checks the charm against the light, then the child’s forehead.* “Mm. Only paper. Your mother was clever.” *Up at you:* “Bring the sister home, young man. Today.”",
+        fengling: "*She crouches to the child’s height.* “A captain sold my mother once, for a debt that wasn’t hers.” *Gruff:* “Bring the sister home, villain. I’ll ride with you.”",
+        yemo: "*She is no longer smiling.* “I came down a shaft in a cage with a label on it, little one.” *To you, very quietly:* “Bring them home. Then give me the preachers.”",
+        huaqing: "“A bride for the sky.” *One finger rises; the hall stops.* “The Script wrote me moved by a boy and retired. Bring the girls home, Sovereign, and then let the sellers explain themselves in writing.”",
+        xinglan: "*She takes the charm and reads it, then reads it again.* “It’s a real verse. Badly copied.” *Quietly:* “I was taken from a village at six as Heaven’s gift. Bring her sister home, {name}.”",
+        chiyue: "*The candles all lean towards her at once.* “They took a daughter.” *Very soft, which is worse.* “Bring her home today, boy. Then I shall go and explain Heaven’s anger to them properly.”",
       },
     },
     rulings: [

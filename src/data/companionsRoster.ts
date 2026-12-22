@@ -7,6 +7,24 @@ import {
   GatheringTurn,
   SectPulseEvent,
 } from "../types/game";
+
+/**
+ * What the court calls a companion sworn at the "Corrupted Devotee" rank (the saved key stays; the
+ * story never calls anyone corrupted to her face). Each has her own; anyone else is a Sworn Blade.
+ */
+export const SWORN_TITLES: Record<string, string> = {
+  waner: "Crimson Devotee",
+  huaqian: "Sworn Blade",
+  duguxue: "Heaven's Enemy",
+  yingxue: "Hound of Cloudpeak",
+  fengling: "Thirteenth Banner",
+};
+
+/** A companion's formal rank as shown to the player. */
+export function formalRankTitle(c: Pick<Companion, "id" | "formalRank">): string | undefined {
+  if (c.formalRank === "Corrupted Devotee") return SWORN_TITLES[c.id] ?? "Sworn Blade";
+  return c.formalRank;
+}
 import { COURT_SCENES, JOINT_SCENES, getCompanionPack } from "./companions";
 import { missingCostars } from "./companions/costars";
 import type { JointScene } from "../types/companionStory";

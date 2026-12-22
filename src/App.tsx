@@ -89,7 +89,7 @@ import { CharacterView, CharacterSubView, normalizeCharacterSubView } from "./co
 import { TopBar, type ActiveGatherInfo } from "./components/shell/TopBar";
 import type { LifeSkillsViewProps } from "./components/skills/LifeSkillsView";
 import { BottomNav } from "./components/shell/BottomNav";
-import { PROLOGUE_BODY, PROLOGUE_HOOKS, PROLOGUE_THOUGHT, PROLOGUE_TITLE } from "./data/story/prologue";
+import { PROLOGUE_BODY, PROLOGUE_HOOKS, PROLOGUE_THOUGHT, PROLOGUE_TITLE, rebornPrologue } from "./data/story/prologue";
 import { beatNarration } from "./components/story/storyShared";
 import { featureOpen, freshTabs, openSub, placeOpen, placeOpensWith, sectScreenOpen, tabOpen } from "./game/storyUnlocks";
 import { MenuSheet } from "./components/shell/MenuSheet";
@@ -1162,7 +1162,7 @@ export default function App() {
     setStoryFlash({
       title: bt.title,
       chapterTitle: ch.title,
-      text: beatNarration(bt, game.storyFlags),
+      text: beatNarration(bt, game.storyFlags, game),
       rewardLine: "",
     });
   }, [
@@ -2768,7 +2768,7 @@ export default function App() {
     if (!domainStage(game, realmId)) return;
     setGame((prev) => journeyToRealm(prev, realmId) ?? prev);
     setRealmPageId(null);
-    setRealmHallOpen({ realmId, journey: arrival === "journey" ? journeyLine(realmId) : undefined, quiet: arrival === "quiet" });
+    setRealmHallOpen({ realmId, journey: arrival === "journey" ? journeyLine(realmId, domainStage(game, realmId) ?? undefined) : undefined, quiet: arrival === "quiet" });
     setCurrentTab("sovereigns");
   }
   /** Talk with a sovereign: in her hall (the talk opens over it); her chat alone if her realm isn't yours. */
@@ -3643,7 +3643,7 @@ export default function App() {
         protagonistPortrait: protagonistPortraitUrl,
         protagonistFilter: economy.costume.portraitFilter,
         protagonistName: game.protagonist.name,
-        narrative: `${beatNarration(beat, game.storyFlags)}\n\n${chosen.outcomeText}`,
+        narrative: `${beatNarration(beat, game.storyFlags, game)}\n\n${chosen.outcomeText}`,
         statLine: `+${beat.rewardInsight} Dao Insight · +${storyStoneReward(beat, economy.stonesPerSec, game.realmIndex).toLocaleString()} Spirit Stones${
           storyExtras(beat) ? ` · ${storyExtras(beat)}` : ""
         }${heirloom ? ` · Heirloom: ${heirloom.name}` : ""}${chosen.setFlag ? ` · Remembered: ${getFlagDisplayName(chosen.setFlag)}` : ""}`,
@@ -4150,20 +4150,21 @@ export default function App() {
   };
 
   /** Answer a "seeks you out" card: file the visit into her history, then (optionally) go to her. */
-  const answerVisit = (go: boolean | "story") => {
+  const answerVisit = (go: boolean | "story", arrived?: string) => {
     const v = game.pendingVisit;
     if (!v) return;
     setGame((prev) => {
       if (!prev.pendingVisit) return prev;
       const pv = prev.pendingVisit;
       // Filed under her visits (Companion page › History), not into her conversation, so a talk left
-      // half-way reads on cleanly (playtest).
+      // half-way reads on cleanly (playtest). Going to her when she asked you somewhere files her arrival after it.
+      const filed = [{ text: pv.text, thought: pv.thought, at: pv.at }, ...(arrived ? [{ text: arrived, thought: "", at: Date.now() }] : [])];
       return {
         ...prev,
         pendingVisit: null,
         visitLog: {
           ...(prev.visitLog ?? {}),
-          [pv.companionId]: [...(prev.visitLog?.[pv.companionId] ?? []), { text: pv.text, thought: pv.thought, at: pv.at }].slice(-30),
+          [pv.companionId]: [...(prev.visitLog?.[pv.companionId] ?? []), ...filed].slice(-30),
         },
       };
     });
@@ -5328,10 +5329,25 @@ export default function App() {
         <SamsaraModal
           game={game}
           onConfirmRebirth={(heirloomUid) => {
+            // The Wheel turns back: the opening scene again, told as the last life ended (data/story/prologue.ts).
+            const reborn = rebornPrologue(game.storyFlags, game.storyChapterIndex + 1);
             handleTriggerSamsara(heirloomUid);
             setSamsaraOpen(false);
             setCurrentTab("cultivate");
             setCultivateSubView("abode");
+            setPivotalScene({
+              id: `prologue_reborn_${Date.now()}`,
+              kind: "breakthrough",
+              title: reborn.title,
+              subtitle: `Samsara · Cycle ${game.samsaraCount + 2}`,
+              backdropUrl: SCENE_BACKDROPS.abode,
+              protagonistPortrait: protagonistPortraitUrl,
+              protagonistFilter: economy.costume.portraitFilter,
+              protagonistName: game.protagonist.name,
+              narrative: personalize(`${PROLOGUE_HOOKS[game.protagonist.originId] ?? PROLOGUE_HOOKS.fallen_noble}\n\n${reborn.body}`),
+              innerThought: personalize(reborn.thought),
+              sealText: "The Wheel Turns",
+            });
           }}
           onClose={() => setSamsaraOpen(false)}
         />
@@ -5411,9 +5427,9 @@ export default function App() {
         companion={visitComp}
         talkReady={visitTalkReady}
         storyReady={visitStoryReady}
-        onLater={() => answerVisit(false)}
+        onLater={(arrived) => answerVisit(false, arrived)}
         onGo={() => answerVisit(true)}
-        onStory={() => answerVisit("story")}
+        onStory={(arrived) => answerVisit("story", arrived)}
       />
       <FreeTalkScreen
         companion={freeTalkId ? game.companions.find((c) => c.id === freeTalkId) ?? null : null}

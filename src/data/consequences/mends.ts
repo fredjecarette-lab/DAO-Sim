@@ -204,7 +204,7 @@ export const MEND_SCENES: MendScene[] = [
     ),
     o(
       "Bring sweet pear wine and ask for a song for Liu Qing",
-      "*She goes very still, then laughs, wet-eyed.* “You cheat. You found the one tune I can't stay cross through.” *She pours the wine and starts to play, and somewhere in the second verse she forgets to be angry with you.*",
+      "*She stops with one hand on the door, then laughs, wet-eyed.* “You cheat. You found the one tune I can't stay cross through.” *She pours the wine and starts to play, and somewhere in the second verse she forgets to be angry with you.*",
       3
     )
   ),
@@ -213,7 +213,7 @@ export const MEND_SCENES: MendScene[] = [
     "*A knife thunks into the bedpost beside your ear. Hua Qian sits on the windowsill with the moon behind her.* “Not an attempt.” *Pause.* “A warning.” *She does not come down from the sill.*",
     o(
       "Leave the knife. Open the window wider",
-      "*She watches the open window for a long time.* “...Reckless.” *She climbs down, pulls the knife from the post and sits on the edge of your bed.* “Fine. Attempts resume.”",
+      "*She watches the open window until the candle needs trimming.* “...Reckless.” *She climbs down, pulls the knife from the post and sits on the edge of your bed.* “Fine. Attempts resume.”",
       4
     ),
     o(
@@ -641,7 +641,7 @@ export const MEND_SCENES: MendScene[] = [
     "*Yan Luo has his ledger open on the block. There is a new line in it, and the ink is still wet.* “Sect Master. I've entered a charge.” *He turns the ledger toward you.* “I have not yet written the sentence. Procedure says the accused may speak first.”",
     o(
       "Plead guilty, without mitigation",
-      "*He regards you for a long time.* “No mitigation.” *He writes: ‘Sentence commuted. The accused did the rare thing.’ He closes the ledger.* “Sit, Brother. One cup only.”",
+      "*He regards you as he would a ledger that has, against all precedent, balanced.* “No mitigation.” *He writes: ‘Sentence commuted. The accused did the rare thing.’ He closes the ledger.* “Sit, Brother. One cup only.”",
       4
     ),
     o(
@@ -691,7 +691,7 @@ export const MEND_SCENES: MendScene[] = [
     ),
     o(
       "Watch the cloud-sea at dawn with her, and wait",
-      "*The cranes rise from the Sword Pavilion as the sun breaks the clouds. She says nothing for a long time.* “You waited without asking.” *She lets her shoulder touch yours.* “This one has decided. You may stay beside her.”",
+      "*The cranes rise from the Sword Pavilion as the sun breaks the clouds. She says nothing until the last crane is out of sight.* “You waited without asking.” *She lets her shoulder touch yours.* “This one has decided. You may stay beside her.”",
       3
     )
   ),
@@ -735,7 +735,7 @@ export const MEND_SCENES: MendScene[] = [
   ),
   mend(
     "moqing",
-    "*Mo Qing sits on the observatory steps with his blindfold on, the way he wore it in the bad years.* “I saw this coming, young master. Forty nights ago, in the third house of the Ox.” *A small, tired smile.* “I had hoped I was misreading. It has been a long time since I misread anything.”",
+    "*Mo Qing sits on the observatory steps with his blindfold on, the way he wore it in the bad years.* “I saw this coming, young master. Forty nights ago, in the third house of the Ox.” *A small, tired smile.* “I had hoped I was misreading. I have not misread anything in years.”",
     o(
       "Ask him to take off the blindfold and look at you",
       "*He hesitates, then unties it.* *His eyes find yours, not the stars.* “Ah.” *He laughs softly.* “The sky said one thing. Your face says another. I trust the face, Brother. I always did, once I learned how.”",
@@ -754,7 +754,7 @@ export const MEND_SCENES: MendScene[] = [
   ),
   mend(
     "huaqing",
-    "*Empress Hua Qing receives you on the Cloud Throne with her crown on, which she has not worn in your presence for a long time.* “I've drafted three edicts this morning, Sovereign. One exiles you. One imprisons you. One does nothing at all.” *She lays them side by side.* “I'm undecided. Persuade me.”",
+    "*Empress Hua Qing receives you on the Cloud Throne with her crown on, which she has not worn in your presence since the rift.* “I've drafted three edicts this morning, Sovereign. One exiles you. One imprisons you. One does nothing at all.” *She lays them side by side.* “I'm undecided. Persuade me.”",
     o(
       "Don't flatter her. Tell her she's right",
       "*She studies you for a long while.* “Three thousand years of courtiers, and not one has ever said that without wanting something.” *She burns the first two edicts.* “I'll keep the third. It does nothing at all. I find that's what I wanted.”",
@@ -767,7 +767,7 @@ export const MEND_SCENES: MendScene[] = [
     ),
     o(
       "Bring celestial nectar in plain clay cups",
-      "*She looks at the clay cup a long time.* “Plain cups.” *She drinks.* “You remembered.” *She does not say she forgives you; she says she'll have the Pavilion keep a cup like that by her throne. It's the same thing.*",
+      "*She turns the clay cup in her hands twice.* “Plain cups.” *She drinks.* “You remembered.” *She does not say she forgives you; she says she'll have the Pavilion keep a cup like that by her throne. It's the same thing.*",
       3
     )
   ),

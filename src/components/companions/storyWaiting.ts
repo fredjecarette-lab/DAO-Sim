@@ -1,12 +1,24 @@
 // What waits with a companion on her Story page right now: a bond scene she is ready for, a chapter of her
 // tale whose needs are all met, or a step of her Unwritten. The “seeks you out” card offers to go there only
-// when one does (owner, Dec 2026: “Visit her” led to a page with nothing to continue).
+// when one does (owner, Dec 2026: “Visit her” led to a page with nothing to continue); a note that asks you
+// somewhere offers to go to her instead, and her arrival plays on the card (visitArrival).
 import type { AlignmentInfo, Companion, GameState } from "../../types/game";
 import { getCompanionMilestones } from "../../data/guidedDialogue";
 import { getCompanionBondQuest } from "../../data/storyQuests";
 import { taleRestLeft } from "../../game/taleRest";
 import { unwrittenReady } from "../../game/unwritten";
 import { isMilestoneMet } from "./shared";
+import { REACH_OUTS } from "../../data/companions";
+
+/**
+ * The note asks you somewhere (“Come to the spring”): what plays when you go to her, from the note's `arrive`
+ * (data/companions/reachOuts.ts). The “seeks you out” card offers “Go to her” then, even with nothing else waiting.
+ */
+export function visitArrival(visit: { companionId: string; text: string } | null | undefined): string | undefined {
+  if (!visit) return undefined;
+  const t = visit.text.trim();
+  return (REACH_OUTS[visit.companionId] ?? []).find((n) => n.arrive && n.text.trim() === t)?.arrive;
+}
 
 /** The next chapter of her tale can be completed now (the same needs her page checks). */
 export function taleChapterReady(state: GameState, c: Companion, playerPower: number, now = Date.now()): boolean {

@@ -20,8 +20,6 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     effectText: "+5% Heart Demon ward, −1% breakthrough chance",
     reactions: [
       { companionId: "sutang", affection: 3, line: "*She stops mid-pour.* “Between you and me, nobody up here has said anything that kind out loud in years. ...I'm going to pretend I didn't hear it, so it stays mine.”" },
-      { companionId: "linyue", affection: 4, line: "“No one... at all? Not even the people the story says should?” *She says it softly, like a pulse she is afraid to lose count of.*" },
-      { companionId: "waner", affection: -2, line: "“A vow in the first act? How very earnest of you, my saint~ I'll hold you to it, purely for the entertainment.”" },
     ],
   },
   {
@@ -32,9 +30,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     effects: { powerMult: 0.03, heartWard: -0.02 },
     effectText: "+3% combat power, −2% Heart Demon ward",
     reactions: [
-      { companionId: "waner", affection: 5, line: "*She laughs low, delighted.* “There you are. I knew the saint was only a costume~”" },
       { companionId: "sutang", affection: -2, line: "“They say wolves are polite right up until dinner. ...You didn't hear that from me, Sect Master.”" },
-      { companionId: "linyue", affection: -3, line: "“You looked at that gold thread like... like a fever you wanted to catch. I'm sorry. I'm probably wrong.”" },
     ],
   },
   {
@@ -45,9 +41,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     effects: { skillXp: 0.03, gatherSpeed: 0.02 },
     effectText: "+3% skill XP, +2% gathering speed",
     reactions: [
-      { companionId: "waner", affection: 4, line: "“A villain who has read the script and means to steal the play? Oh, I'm buying a seat for every act~”" },
       { companionId: "sutang", affection: 3, line: "“Smile while they underestimate you? Between you and me, that's the oldest trick on the tea terraces. It's worth a thousand cups.”" },
-      { companionId: "linyue", affection: 1, line: "“You smile very gently, Senior Brother... I think I'll keep watching to see if it reaches your eyes.”" },
     ],
   },
 
@@ -56,13 +50,12 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     flag: "lin_yue_sheltered",
     title: "Lin Yue, Sheltered",
     ledger:
-      "You stood between the Script's swords and Lin Feng's sister in plain sight. The black ebbed from her thread, and the evening written for her death never came.",
+      "You stood between the Script's swords and Lin Feng's sister in plain sight. The black knot in her thread loosened, and the evening written for her death never came.",
     effects: { heartWard: 0.03, injuryReduce: 0.05 },
     effectText: "+3% Heart Demon ward, +5% shorter injuries",
     reactions: [
       { companionId: "linyue", affection: 7, line: "*She still has your sleeve in her fist.* “I'm sorry, I'll let go in a moment... Senior Brother, nobody has ever stood in front of me before.”" },
       { companionId: "sutang", affection: 5, line: "*The chatter stops.* “You saved her. Little Mushroom. You saved her.” *Then, brighter:* “I owe you a lifetime of tea. Free. Don't tell anyone.”" },
-      { companionId: "waner", affection: -1, line: "“Rescuing the little songbird in broad daylight? Bold casting, my saint~ Now the audience will expect you to keep it up.”" },
     ],
   },
   {
@@ -75,7 +68,6 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     reactions: [
       { companionId: "linyue", affection: 3, line: "“I slept through it? All of it?” *She looks at the broken swords on the stair, then at you.* “Next time... wake me. I'd like to have been frightened properly, with you there.”" },
       { companionId: "sutang", affection: -5, strain: true, line: "*The chatter stops dead.* “You reached into her thread while she slept and never asked her. She's not a knot for anyone's fist, not even a kind one. Ask her next time, or don't let me hear of it.”" },
-      { companionId: "waner", affection: 5, line: "“Three swords in pieces, and Heaven's own string in your fist~ My saint, the quietest girl on the mountain is now the most interesting piece on the board.”" },
     ],
   },
   {
@@ -88,7 +80,6 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     reactions: [
       { companionId: "linyue", affection: 6, line: "“Everyone says you're a demon... They're wrong, aren't they, Senior Brother?” *She says it like a diagnosis she is sure of.*" },
       { companionId: "sutang", affection: 2, line: "“I've told that story at every tea table since dawn; you owe me forty cups. ...It was kind, though. Even if you meant it to be heard.”" },
-      { companionId: "waner", affection: 4, line: "“Saving the girl so the hero hears of it? Oh, that's a curtain line. I applauded alone in my room, my saint~”" },
     ],
   },
 
@@ -260,7 +251,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     reactions: [
       { companionId: "huaqian", affection: 7, line: "“Never sold again.” *She lays the Blood-Lotus ledger on your desk, her cuffs still red.* “...There are other girls' names in it. Help me find them.”" },
       { companionId: "luchen", affection: -4, line: "“You read her a name and she went out with her knife! Master always said a blade needs a hand to stay it, Sect Master, not a name to point it at!”" },
-      { companionId: "xiewuyou", affection: 5, line: "“A blade that cannot be bought is worth more than a treasury, my lord. The Annals of Ash would call it a sound investment.”" },
+      { companionId: "shenlian", affection: 4, line: "“She went out with a name and came back with a ledger. Child, I was expelled from a sect for far less, and I approve enormously.”" },
       { companionId: "linyue", affection: -3, line: "“She'll come home with blood on her sleeves... I'll keep bandages by the door. That's all I can do, isn't it?”" },
       { companionId: "waner", affection: 3, line: "“Our own little knife in the dark~ My saint, you do know how to furnish a household.”" },
     ],
@@ -274,7 +265,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     effectText: "+2% breakthrough chance, +2% gathering speed",
     reactions: [
       { companionId: "huaqian", affection: 5, line: "“Double pay. Dead man.” *The corner of her mouth moves.* “Funny.”" },
-      { companionId: "xiewuyou", affection: 6, line: "“Feeding the enemy a false endgame; the Annals of Ash would weep with envy, my lord. I certainly am.”" },
+      { companionId: "waner", affection: 6, line: "“You wrote your own death scene and had the assassin deliver it~ My saint, I have never been so jealous of a corpse.”" },
       { companionId: "sutang", affection: 3, line: "“They say you died horribly, by the way. Very sad. I cried into three pots of tea for the customers.”" },
       { companionId: "luchen", affection: 1, line: "“Lying to Heaven... is it really lying if Heaven started it? I'll ask Master's tablet tonight.”" },
     ],
@@ -320,7 +311,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     reactions: [
       { companionId: "mingyue", affection: -4, strain: true, line: "*The pipa goes silent mid-phrase.* “You let him keep the charm. Somewhere a girl will hear that sour note and think it's music. I can't play for you tonight, darling.”" },
       { companionId: "chilian", affection: 3, line: "“Using a hero as a truffle-hound. Boy, my grandmother would have liked you.”" },
-      { companionId: "xiewuyou", affection: 6, line: "“Let the enemy carry the treasure to your gate: the oldest move on the board, my lord, played beautifully.”" },
+      { companionId: "hanfeng", affection: 4, line: "“A destined hero, working as your pack mule. Heh. In the guard we called that supply lines, kid, and we never got the enemy to pay for it.”" },
       { companionId: "sutang", affection: 2, line: "“They say he found a spirit-iron vein in Azure Peak's backyard last week. Between you and me, half of it is in our storehouse.”" },
     ],
   },
@@ -341,7 +332,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
       { companionId: "baizhan", affection: 5, line: "*A nod first.* “Clean work, Captain. Road's long. I'll remember who walked it straight.”" },
       { companionId: "liuqing", affection: 2, line: "“You gave away the best secret in the room for nothing? Shall we say... I'm intrigued, patron?” *A soft hum.*" },
       { companionId: "qingcheng", affection: -1, line: "“A treasure returned at full value, no interest charged. Sect Master, you are a terrible banker.”" },
-      { companionId: "fengzhi", affection: -2, line: "“We note that the heiress's house grows richer on your honesty. We are not delighted.”" },
+      { companionId: "waner", affection: -2, line: "“You handed the heiress her treasure and the hero an ordinary afternoon? My saint, the audience came for blood and you served tea~”" },
     ],
   },
   {
@@ -354,7 +345,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     reactions: [
       { companionId: "zhaolinyu", affection: -5, strain: true, line: "*She does not touch the abacus.* “You robbed my father's house in front of the whole city for four coppers. We're done talking today.”" },
       { companionId: "baizhan", affection: -4, line: "“That was her house's lot, Captain. Road's long. I'll be walking it a step behind you for a while.”" },
-      { companionId: "fengzhi", affection: 4, line: "*Her seal taps her lips.* “It is decreed: the heiress's face this evening was the finest thing sold today.”" },
+      { companionId: "huaqian", affection: 3, line: "“Four coppers.” *A glance at the hero.* “Cheaper than me.”" },
       { companionId: "liuqing", affection: 3, line: "“Four coppers! Shall we say I'll be selling that story for four hundred? Mm.”" },
       { companionId: "waner", affection: 4, line: "“The rust fell off in your hands and the hero turned grey~ My saint, I nearly swooned into the soup.”" },
     ],
@@ -530,7 +521,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     effectText: "+3% Heart Demon ward, +3% hunting defence",
     reactions: [
       { companionId: "yingxue", affection: 5, line: "*She sniffs the air.* “Wind's turned. Most men I lead down there come back with their hands full. You came back with them cold. ...Big Cat.”" },
-      { companionId: "lengshuang", affection: 4, line: "“We note that you left asleep a weapon that could have frozen Our throne.” *A pause.* “I note it.”" },
+      { companionId: "yanfeiyan", affection: 3, line: "“A sword that could freeze a province, and you left it asleep. Good. My men have been cold enough this year, Sect Master.”" },
       { companionId: "qinshuang", affection: 2, line: "“You left a sword in a tomb?! ...Fine. It doesn't count as a win for HIM either.”" },
       { companionId: "ruoxi", affection: 3, line: "“Restraint. Rare. I counted it.”" },
     ],
@@ -545,7 +536,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     reactions: [
       { companionId: "yingxue", affection: 4, line: "“A courteous note. Ha. I'd have left a dead fox.”" },
       { companionId: "qinshuang", affection: 4, line: "“HA! He'll find a NOTE! That's forty-one losses avenged in one afternoon!”" },
-      { companionId: "lengshuang", affection: -3, line: "“A blade that freezes provinces now hangs in a stranger's hall. We are... not reassured, Sect Master.”" },
+      { companionId: "yanfeiyan", affection: -2, line: "“A blade that freezes provinces, on one man's hip. I have served men who carried less and did worse with it. You'll forgive an old soldier for watching, Sect Master.”" },
       { companionId: "ruoxi", affection: 2, line: "“Good steel. Bad omen. Still good steel.”" },
     ],
   },
@@ -560,7 +551,6 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
       { companionId: "yingxue", affection: 3, line: "“Left the bait in the trap. Patient. I like patient, Big Cat.”" },
       { companionId: "qinshuang", affection: -2, line: "“That's not a fair duel. Is it? It doesn't count if it's not fair! ...Does it?”" },
       { companionId: "xiewuyou", affection: 4, line: "“A flaw placed in the opponent's strongest stone. The Annals of Ash call that 'the courteous ending', my lord.”" },
-      { companionId: "lengshuang", affection: 2, line: "“A cracked sword meant for Our 'destined' consort. We cannot decide whether to thank you. We are leaning toward it.”" },
     ],
   },
   {
@@ -572,7 +562,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     effectText: "+3% hunting attack, +3% hunting defence, −1% combat power",
     reactions: [
       { companionId: "yingxue", affection: 7, line: "*She holds the hilt like it might bolt.* “Three winters on that door. Nobody ever asked who was cold.” *A sniff.* “...Wind's saying my name, Big Cat. Weird.”" },
-      { companionId: "lengshuang", affection: 4, line: "“Our ranger now carries a blade that could freeze Our throne. We find We trust her with it more than any man the prophecy sent.” *A pause.* “I find it.”" },
+      { companionId: "yanfeiyan", affection: 4, line: "“You gave the sword to the one who stood the cold for it. That is how a marshal should hand out medals, Sect Master, and how almost none of them do.”" },
       { companionId: "qinshuang", affection: 3, line: "“You gave it to HER?! Ha! My idiot cousin gets an empty block of ice and a ranger who can actually use the thing!”" },
       { companionId: "xiewuyou", affection: -2, line: "“A province-freezing blade, my lord, placed in a hand that is not yours to move. Generous. Unwise. ...Very generous.”" },
     ],
@@ -638,7 +628,6 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
       { companionId: "duguxue", affection: 6, line: "“Never struck to kill. Insulting.” *She wipes her blade.* “...Again tomorrow.”" },
       { companionId: "yanming", affection: 4, line: "*Big laugh.* “A whole night of sword-work and not one of her blades broken? Sovereign, I could kiss you for the repair bill alone!”" },
       { companionId: "tieshan", affection: 4, line: "“Good fight. I'll make stew.”" },
-      { companionId: "fengling", affection: 2, line: "“She cut my banner pole in half and still you couldn't make her bleed? Ha! Show me that guard sometime.”" },
     ],
   },
   {
@@ -652,7 +641,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
       { companionId: "duguxue", affection: 8, line: "*Laughing, bleeding.* “By the Tomb. You speak it. You actually speak it.”" },
       { companionId: "yanming", affection: -3, line: "“You two nearly hammered each other into scrap! Some of us have to *mend* that, Sovereign!”" },
       { companionId: "tieshan", affection: -2, line: "“Two fools. ...I'll make extra stew.”" },
-      { companionId: "fengling", affection: 4, line: "“Ha! That's the kind of courtship a war camp understands! Next time, sell tickets!”" },
+      { companionId: "qinshuang", affection: 4, line: "“You both BLED and you both STOOD?! I want to fight her. I want to fight you. I want to fight you both at once!”" },
       { companionId: "linyue", affection: -2, line: "*She sets your ribs without a word, which is worse than any word.*" },
     ],
   },
@@ -666,7 +655,6 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     reactions: [
       { companionId: "duguxue", affection: 5, line: "“You lost on purpose. Nobody does that to me.” *Her eyes narrow.* “...Show me the rest.”" },
       { companionId: "yanming", affection: 3, line: "“Losing a duel on purpose to win a woman? That's a fold I've never seen in steel, Sovereign. I like it.”" },
-      { companionId: "fengling", affection: 2, line: "“A man who loses on purpose is the most dangerous kind in a war camp. Ha! Keep him away from my banners.”" },
       { companionId: "xiewuyou", affection: 3, line: "“Sacrifice the first stone, take the whole corner. Elegant, my lord.”" },
       { companionId: "ruoxi", affection: -2, line: "“You threw a fight. I cannot respect that. ...I am trying.”" },
     ],
@@ -681,7 +669,6 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     reactions: [
       { companionId: "duguxue", affection: 7, line: "“A hundred cousins. Kindling.” *She does not look away from the sky.* “...Not you. That one.”" },
       { companionId: "tieshan", affection: 4, line: "“Showed her the page. Didn't make her choose. Good.” *He stirs the pot.* “Stew's on.”" },
-      { companionId: "fengling", affection: 3, line: "“She's pointing her sword at the SKY? Ha! Now that's a war I'd raise banners for!”" },
       { companionId: "xiewuyou", affection: 4, line: "“You did not take the stone, my lord. You showed it the board, and it chose its own side.”" },
       { companionId: "linyue", affection: -2, line: "“You showed her a hundred cousins dying on paper, and she didn't cry... Someone should be with her when she does, Senior Brother.”" },
     ],
@@ -712,7 +699,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     effectText: "+4% combat power, +4% hunting attack, −3% Heart Demon ward",
     reactions: [
       { companionId: "fengling", affection: 7, line: "*She watches you with open hunger.* “We… I have taken twelve banners and never once wanted to kneel. Do that again where I can see.”" },
-      { companionId: "tieshan", affection: -5, strain: true, line: "*He looks at the kneeling boy a long time.* “Heaven wrote me dying to shield him. Didn't want that. Didn't want this either. ...No stew tonight, Sect Master.”" },
+      { companionId: "tieshan", affection: -5, strain: true, line: "*He looks at the kneeling boy the way he looks at a crack in a wall.* “Heaven wrote me dying to shield him. Didn't want that. Didn't want this either. ...No stew tonight, Sect Master.”" },
       { companionId: "duguxue", affection: 3, line: "“Strong ate strong. Fair.”" },
       { companionId: "yanfeiyan", affection: -2, line: "“He's kneeling in an empty field with nobody to feed. I know that look, my lord. Noted.”" },
       { companionId: "yanming", affection: -2, line: "“You quenched him in one breath, Sovereign. Steel quenched that fast cracks. Be careful what cracks in you.”" },
@@ -750,7 +737,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
       { companionId: "luchen", affection: 6, line: "“He didn't raise his sword against you, and now he's free. Big Brother {surname}, I'm not crying, it's the smoke!”" },
       { companionId: "linyue", affection: 5, line: "“Girls who died so a hero could grieve... I was meant to be one of them. Thank you for letting them go.”" },
       { companionId: "meiying", affection: 3, line: "*Plain, quiet.* “She wept. Four hundred years, and I never once made her weep the good way. ...Thank you, little villain.”" },
-      { companionId: "yemo", affection: -1, line: "“We had grown used to the light in that hall. How sentimental of you.”" },
+      { companionId: "xiewuyou", affection: -1, line: "“A thousand witnesses against Heaven, sent home before the trial. Sentimental, my lord. I shall record it as strategy, so that no one finds out.”" },
     ],
   },
   {
@@ -762,9 +749,9 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     effectText: "+4% combat power, +2% idle Qi, −4% Heart Demon ward",
     reactions: [
       { companionId: "shuyao", affection: 5, line: "“Dangerous. Hungry. This one has always liked that in a man.” *Softer:* “If it please you, do not tell the fox.”" },
-      { companionId: "luchen", affection: -6, strain: true, line: "*Formal and stiff.* “He waited ten thousand years to say sorry to you, Sect Master, and you asked him to wait longer. I know why. I need to train alone for a while.”" },
+      { companionId: "luchen", affection: -6, strain: true, line: "*Formal and stiff.* “He waited longer than anyone should have to, to say sorry to you, Sect Master, and you asked him to wait longer. I know why. I need to train alone for a while.”" },
       { companionId: "linyue", affection: -4, line: "“Those girls only wanted to rest, and you asked them to stay and bear witness... I know it's just. I'm sorry. I can't look at you right now, Senior Brother.”" },
-      { companionId: "yanluo", affection: 4, line: "“A just sentence, carried out. They hated the court that condemned them; you gave their hatred a ledger. My compliments.”" },
+      { companionId: "huaqian", affection: 4, line: "“Nobody paid them out.” *She nods once.* “Now someone's collecting. Good.”" },
       { companionId: "meiying", affection: -2, line: "“Darling liar, she likes you *more* for it. I am trying very hard to forgive that.”" },
     ],
   },
@@ -779,8 +766,8 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
       { companionId: "shuyao", affection: 6, line: "“A ledger of the dead, and this one keeps it. It is the first gift she has been given that she can use.”" },
       { companionId: "qingcheng", affection: 5, line: "“Informants who need no pay, no sleep and no cover story. My lord, I'm in love with the margins.”" },
       { companionId: "sutang", affection: 3, line: "“Gossip from GRAVEYARDS?! Between you and me, I'm a little jealous.”" },
-      { companionId: "luchen", affection: -2, line: "“They waited ten thousand years, and you gave them... a job? I suppose that's not nothing, Big Brother {surname}.”" },
-      { companionId: "yanluo", affection: 2, line: "“Witnesses who cannot be bribed. Every court should be so fortunate.”" },
+      { companionId: "luchen", affection: -2, line: "“They waited all those centuries, and you gave them... a job? I suppose that's not nothing, Big Brother {surname}.”" },
+      { companionId: "xiewuyou", affection: 3, line: "“Witnesses who cannot be bribed. I served three courts and never met one, my lord. Now you have a thousand.”" },
     ],
   },
   {
@@ -794,8 +781,8 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
       { companionId: "shuyao", affection: 8, line: "“This one carried them for four hundred years and never knew half their names.” *The lantern trembles in her hands.* “You knew every one. If it please you, let her hold the ink.”" },
       { companionId: "luchen", affection: 6, line: "“His name went in first, in your hand. Big Brother {surname}, I copied it out too. I wanted mine to sit beside yours.”" },
       { companionId: "sutang", affection: 4, line: "“A thousand names by dawn! Between you and me, I read every one over your scribes' shoulders. Somebody ought to say them more than once.”" },
-      { companionId: "yanluo", affection: 3, line: "“A wrongful erasure, struck from the record and the names restored. The proper remedy. My compliments to the clerk.”" },
-      { companionId: "yemo", affection: -2, line: "“A thousand names in the annals that Our court found it convenient to forget. We will be answering their grandchildren's petitions for a century.”" },
+      { companionId: "qingcheng", affection: 3, line: "“A thousand erasures reversed in one night. I copied the Tribunal's books for nine years, my lord, and never found an entry I would sign. This one I would.”" },
+      { companionId: "meiying", affection: -2, line: "“Darling, a thousand names the Empress found it convenient to forget are back in the annals. She will be answering their grandchildren's petitions for a century, and so, I suspect, will I.”" },
     ],
   },
 
@@ -861,7 +848,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
       { companionId: "shenyi", affection: 7, line: "“This one requests permission to sit down.” *She does, abruptly.* “He let it go himself. You let him. That is the most honourable thing this Hall has ever seen.”" },
       { companionId: "qingcheng", affection: 5, line: "“My ledger, read at last by the one man who most needed it. My lord, I'm going to weep, and I'm charging you for the silk.”" },
       { companionId: "lingxiao", affection: 4, line: "“Report: enemy disarmed, honour intact, truth delivered. Well fought, Sovereign.”" },
-      { companionId: "huaqing", affection: 3, line: "“I would have had him executed for less. I'm told that is why no one brings me ledgers.”" },
+      { companionId: "qingmo", affection: 3, line: "“The Saint-Son's page, rewritten in his own hand. Strictly speaking, I have never had to change inks in the middle of a line. I find I do not mind.”" },
       { companionId: "moqing", affection: 3, line: "“The brightest star in the Tribunal's sky, young master, and you let it choose its own fall. That is rare weather.”" },
     ],
   },
@@ -875,7 +862,6 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     reactions: [
       { companionId: "shenyi", affection: -6, strain: true, line: "*Her composure cracks.* “He believed every word he said about justice. He was wrong about everything, and he still deserved to keep himself. This one asks to be excused.”" },
       { companionId: "lingxiao", affection: -3, line: "“Report: one Saint-Son, emptied. I drilled beside that boy. Permission not to discuss it.”" },
-      { companionId: "huaqing", affection: 2, line: "“Three generations of the Patriarch's investment, gone in one breath. I confess I enjoyed his face.”" },
       { companionId: "qingcheng", affection: 3, line: "“The Patriarch's heir, written off in full. My lord, I've been waiting since I was sixteen to see that line closed.”" },
       { companionId: "xiewuyou", affection: 5, line: "“Heaven's final hero, and you took him like a stone off the board. The pen is angry, my lord. Good.”" },
     ],
@@ -891,7 +877,6 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
       { companionId: "shenyi", affection: -3, line: "“You lost on purpose before the whole Hall so he would trust you. This one does not know how to feel about a lie that ends in the truth.”" },
       { companionId: "xiewuyou", affection: 6, line: "“Lose the duel, win the war, and let the hero carry your banner thinking it is his. My lord, I am writing this one down.”" },
       { companionId: "qingcheng", affection: 4, line: "“The Saint-Son, aimed at his own grandfather. My lord, that is the best use anyone has ever made of my ledgers.”" },
-      { companionId: "huaqing", affection: 3, line: "“You let the boy win and the grandfather lose. Efficient. I would have done the same, slower.”" },
       { companionId: "lingxiao", affection: 1, line: "“Unorthodox tactics. Effective. I will not include them in the manual.”" },
     ],
   },
@@ -905,7 +890,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     reactions: [
       { companionId: "shenyi", affection: 8, line: "“This one was written to adore him. She answered him instead, in eleven strokes.” *She sheathes her sword with great care.* “No one has ever stepped aside for her before.”" },
       { companionId: "lingxiao", affection: 4, line: "“Report: Saint-Son defeated by his own intended, eleven strokes, no wasted motion. That goes in the manual.”" },
-      { companionId: "huaqing", affection: 4, line: "“The bride declined the Patriarch's heir with a sword. I have waited three thousand years to see a woman refuse that family properly.”" },
+      { companionId: "qingmo", affection: 4, line: "“Strictly speaking, the annals had her down as his bride. I have written ‘declined, in eleven strokes’ in the margin, and I am rather proud of the ink.”" },
       { companionId: "moqing", affection: 3, line: "“His star guttered the moment she drew, young master. No destiny survives the woman written to love it saying no.”" },
       { companionId: "xiewuyou", affection: -2, line: "“The decisive stone, my lord, and you handed it to another player. It won. I still dislike not seeing your hand on it.”" },
     ],

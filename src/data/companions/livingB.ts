@@ -1210,7 +1210,7 @@ const YUNXI: LivingTogetherPack = {
           "intimate",
           "Drink from her cup instead of the three",
           "*You reach past the three cups, take hers, and drink from where her lips touched.* This one. It tastes of the highest terrace.",
-          "*For a moment the air around the pavilion goes very still, and then very warm.* “...That was not one of the three.” *She takes the cup back and turns it in her fingers, looking at the rim.* “But I find I cannot fault your answer.”",
+          "*For a moment the air around the pavilion goes quiet, and then very warm.* “...That was not one of the three.” *She takes the cup back and turns it in her fingers, looking at the rim.* “But I find I cannot fault your answer.”",
           "A hundred and twenty years of flawless tea. He has spoiled me for every one of them.",
           { affection: 2 }
         ),

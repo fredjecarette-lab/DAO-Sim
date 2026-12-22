@@ -240,7 +240,7 @@ export const CH02: MainStoryChapterDef = {
       id: "ch2_b5",
       title: "Elder Mo Wakes",
       narrator:
-        "That night the ring speaks without its host. Elder Mo rises out of it, an old cultivator made of smoke, and stares at you for a long time. “{fullName},” he whispers. “I watched them burn your mountain. You were erased.” Then the Script turns a page: the old soul seizes Lin Feng's body, and Lin Yue's thread goes black from end to end. The Correction has decided she dies tonight, by her own brother's hand, so that his grief will make him a hero. Stand beside her.",
+        "That night the ring speaks without its host. Elder Mo rises out of it, an old cultivator made of smoke, and stares at you until the smoke of him begins to shake, like a man finding a face he once watched burn. “You,” he whispers. “They erased you. It cannot be.” He will not say whom he means; he does not get the chance. The Script turns a page: the old soul seizes Lin Feng's body, and the black knot in Lin Yue's thread pulls tight and runs, until her red thread is black from end to end. The Correction has decided she dies tonight, by her own brother's hand, so that his grief will make him a hero. Stand beside her.",
       objectiveLabel: "Reach 30 affection with Lin Yue and open 8 acupoints",
       objectiveType: "bond",
       targetId: "linyue",
@@ -253,17 +253,17 @@ export const CH02: MainStoryChapterDef = {
         {
           flag: "lin_yue_sheltered",
           narrator:
-            "That night the ring speaks without its host. Elder Mo rises out of it, an old cultivator made of smoke, and stares at you for a long time. “{fullName},” he whispers. “I watched them burn your mountain. You were erased.” Then the Script turns a page. Lin Yue's thread, cleared once on your stair, goes black again from end to end: Heaven does not accept a cancelled appointment twice. The old soul seizes Lin Feng's body, and the Correction has decided she dies tonight by her own brother's hand, so that his grief will make him a hero. Stand beside her.",
+            "That night the ring speaks without its host. Elder Mo rises out of it, an old cultivator made of smoke, and stares at you until the smoke of him begins to shake, like a man finding a face he once watched burn. “You,” he whispers. “They erased you. It cannot be.” Then the Script turns a page. The knot you loosened on your stair pulls tight again, and the black runs out of it along Lin Yue's whole thread: Heaven does not accept a cancelled appointment twice. The old soul seizes Lin Feng's body, and the Correction has decided she dies tonight by her own brother's hand, so that his grief will make him a hero. Stand beside her.",
         },
         {
           flag: "lin_yue_anchor_held",
           narrator:
-            "That night the ring speaks without its host. Elder Mo rises out of it, an old cultivator made of smoke, and stares at you for a long time. “{fullName},” he whispers. “I watched them burn your mountain. You were erased.” Then the Script turns a page, and you feel it pull at the tether in your fist. The old soul seizes Lin Feng's body and turns him toward Cloudpeak. The Correction needs Lin Yue dead by her brother's hand, so that his grief will make him a hero, and to reach her it must first take her thread out of your grip. Let it try. Stand beside her.",
+            "That night the ring speaks without its host. Elder Mo rises out of it, an old cultivator made of smoke, and stares at you until the smoke of him begins to shake, like a man finding a face he once watched burn. “You,” he whispers. “They erased you. It cannot be.” Then the Script turns a page, and you feel it pull at the tether in your fist. The old soul seizes Lin Feng's body and turns him toward Cloudpeak. The Correction needs Lin Yue dead by her brother's hand, so that his grief will make him a hero, and to reach her it must first take her thread out of your grip. Let it try. Stand beside her.",
         },
         {
           flag: "lin_yue_rescued_by_villain",
           narrator:
-            "That night the ring speaks without its host. Elder Mo rises out of it, an old cultivator made of smoke, and stares at you for a long time. “{fullName},” he whispers. “I watched them burn your mountain. You were erased.” Then the Script turns a page. It has spent weeks listening to the valley praise the demon who saved Lin Feng's sister, and it wants its tragedy back, in public. The old soul seizes Lin Feng's body, and Lin Yue's thread goes black from end to end: she dies tonight by her own brother's hand, so that his grief will make him a hero. Stand beside her.",
+            "That night the ring speaks without its host. Elder Mo rises out of it, an old cultivator made of smoke, and stares at you until the smoke of him begins to shake, like a man finding a face he once watched burn. “You,” he whispers. “They erased you. It cannot be.” Then the Script turns a page. It has spent weeks listening to the valley praise the demon who saved Lin Feng's sister, and it wants its tragedy back, in public. The old soul seizes Lin Feng's body, and the black knot in Lin Yue's thread runs until there is no red left: she dies tonight by her own brother's hand, so that his grief will make him a hero. Stand beside her.",
         },
       ],
     },

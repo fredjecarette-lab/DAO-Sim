@@ -9,7 +9,8 @@ import { sceneText } from "../ui/SceneText";
 import { chapterArt, chronicleScenes, roman, sceneCompanions } from "./storyShared";
 import { SceneCast } from "./SceneCast";
 import { BOOK_THEMES, BookPainting, pageArt, themeStyle, ThemeDivider, ThemeFrame } from "../companions/bookThemes";
-import { CHRONICLE_BOOK } from "../../data/chronicleBook";
+import { CHRONICLE_BOOK, chronicleBeatText } from "../../data/chronicleBook";
+import { withChronicleCoda } from "../../data/chronicleBook/codas";
 import { endingFlag } from "../../game/consequences";
 import { annalEntries, type AnnalEntry } from "../../game/reign";
 import { CHRONICLE_PLATES, chroniclePlateId } from "../../data/bookArt";
@@ -18,7 +19,7 @@ import { artFor } from "../../data/artRegistry";
 /**
  * The Chronicle: every scene of the main story you've lived, chapter by chapter, with the choices
  * you made and what came of them, to read like a novella. Opens at the chapter you're in. The scenes are told in the
- * book's own words (data/chronicleBook) where written, else in the story's narration; its pages are its own
+ * book's own words (data/chronicleBook: past tense, as your choices left each scene, never the scroll's instructions); its pages are its own
  * (bookThemes.tsx: parchment and a wave hem by day, black lacquer and gold at night).
  */
 const THEME = BOOK_THEMES.chronicle;
@@ -169,8 +170,8 @@ export const Chronicle: React.FC<{
                       <SceneCast cast={sceneCompanions(s.beat, game.companions)} size="mini" />
                     </div>
                     <p className="story-prose chronicle-prose mt-1.5 text-[15px] leading-[1.8] text-ink">{told(
-                      // A scene your choices changed reads as it happened to you; else the Chronicle's book prose.
-                      s.beat.variants?.find((v) => game.storyFlags.includes(v.flag))?.narrator ?? CHRONICLE_BOOK.beats[s.beat.id] ?? s.beat.narrator
+                      // The book's retelling, as your earlier choices (and, at the end, your reign) left the scene.
+                      withChronicleCoda(s.beat.id, chronicleBeatText(s.beat, game.storyFlags), game)
                     )}</p>
                     {s.choice && CHRONICLE_BOOK.choices[`${s.beat.id}:${s.choice.index}`] ? (
                       <div className="chronicle-decree mt-4 px-4 py-3">

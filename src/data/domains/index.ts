@@ -58,7 +58,8 @@ export function nextGrowthGreeting(state: GameState, court: DomainCourtDef, seen
       stageAtLeast(stage, g.minStage) &&
       (g.realmIndex === undefined || state.realmIndex >= g.realmIndex) &&
       (g.minRenown === undefined || (state.fame?.renown ?? 0) >= g.minRenown) &&
-      (g.minDread === undefined || (state.fame?.dread ?? 0) >= g.minDread)
+      (g.minDread === undefined || (state.fame?.dread ?? 0) >= g.minDread) &&
+      (!g.anyFlag || g.anyFlag.some((f) => state.storyFlags.includes(f)))
   );
 }
 
@@ -123,7 +124,9 @@ export function nextDomainNews(state: GameState, court: DomainCourtDef) {
     (n) =>
       !p.newsRead.includes(n.id) &&
       stageAtLeast(stage, n.minStage) &&
-      (n.minChapter ?? 0) <= state.storyChapterIndex + 1
+      (!n.maxStage || !stage || DOMAIN_STAGE_ORDER.indexOf(stage) <= DOMAIN_STAGE_ORDER.indexOf(n.maxStage)) &&
+      (n.minChapter ?? 0) <= state.storyChapterIndex + 1 &&
+      (!n.anyFlag || n.anyFlag.some((f) => state.storyFlags.includes(f)))
   );
 }
 

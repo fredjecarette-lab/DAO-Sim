@@ -106,13 +106,13 @@ export const REALM_HALL_AZURE_MIST_VALLEY: RealmHallDef = {
       id: "yunxi_t_blue",
       title: "The blue lotuses",
       stage: "pact",
-      text: "*The lotuses below the pavilion have bloomed that deep, impossible blue again, and she has been watching them instead of the petitions.* “The stele says they last bloomed this colour in the years the Mountain Lord of Cloudpeak walked the valley. I read it the morning after our pact.” *She sets her cup down with great care.* “Then I read you, for a long time, and I did not ask.” *Her mist drifts close and settles against your shoulder, as if it, at least, has made up its mind.* “I am not afraid of the answer, my lord. I am afraid it will be very large, and I have only just learned to want small things: a cup poured for me, a hand on the stair.” *She takes yours.* “Let it stay unasked a little longer. When I am ready to be small beside you, I will tell you.”",
+      text: "*The lotuses below the pavilion have bloomed that deep, impossible blue again, and she has been watching them instead of the petitions.* “The stele says they last bloomed this colour in the years the Mountain Lord of Cloudpeak walked the valley. I read it the morning after our pact.” *She sets her cup down with great care.* “Then I read you, over a great many cups of tea, and I did not ask.” *Her mist drifts close and settles against your shoulder, as if it, at least, has made up its mind.* “I am not afraid of the answer, my lord. I am afraid it will be very large, and I have only just learned to want small things: a cup poured for me, a hand on the stair.” *She takes yours.* “Let it stay unasked a little longer. When I am ready to be small beside you, I will tell you.”",
     },
     {
       id: "yunxi_t_friends",
       title: "The friends she outlived",
       stage: "pact",
-      text: "*She is quiet a while when you ask, and then she counts on her fingers, without hurry.* “Forty-one. That is how many friends I have buried since I swore to the valley. Terrace girls I raced along the walls. A swordsman who courted me for eleven years and never once said so. Granny Wen’s mother, who taught me to roast lotus seeds in the shell.” *She smiles faintly.* “After the twentieth I stopped making new ones. It seemed kinder to the valley to keep a guardian who did not grieve in public.” *Her thumb finds the lotus mark on her wrist.* “Then you came, and I found I had made one without meaning to, and then you were more than a friend, and I could not stop.” *She looks at you a long moment.* “You have outlived far more than forty, I think. Do not stop making new ones on my account.”",
+      text: "*She is quiet a while when you ask, and then she counts on her fingers, without hurry.* “Forty-one. That is how many friends I have buried since I swore to the valley. Terrace girls I raced along the walls. A swordsman who courted me for eleven years and never once said so. Granny Wen’s mother, who taught me to roast lotus seeds in the shell.” *She smiles faintly.* “After the twentieth I stopped making new ones. It seemed kinder to the valley to keep a guardian who did not grieve in public.” *Her thumb finds the lotus mark on her wrist.* “Then you came, and I found I had made one without meaning to, and then you were more than a friend, and I could not stop.” *She turns her cup a full circle before she speaks.* “You have outlived far more than forty, I think. Do not stop making new ones on my account.”",
     },
     {
       id: "yunxi_t_mornings",
@@ -125,6 +125,14 @@ export const REALM_HALL_AZURE_MIST_VALLEY: RealmHallDef = {
       title: "The mist that will not behave",
       stage: "wed",
       text: "*Her mist has been curling round your wrists all evening, and she has stopped pretending to call it back.* “It used to obey me, you know. A century of perfect manners. Then you climbed my terraces, and it has been a scandal ever since.” *She sets aside her tea and turns to you, unhurried, while the mist drifts up your sleeves, cool and clinging, and draws the pavilion’s curtains shut behind her.* “I used to think it learned this from you. I know better now.” *She leans in until her breath is warm at your ear.* “It learned it from me, husband. It only does what I am too dignified to do in front of the petitioners.” *Her fingers slip your sash loose, one slow turn at a time.* “There are no petitioners now.”",
+    },
+    // Asked only when it holds (game/realmHall.ts topicShown): her couple in the Concord.
+    {
+      id: "yunxi_t_yemo",
+      title: "The violet cap",
+      stage: "pact",
+      req: { partner: "yemo" },
+      text: "*At the First Spring she kneels and moves the moss aside with one finger, and there it is beside the white stone eye: a small violet cap that does nothing at all.* “It has grown a second one. I have told no one. I wished you to see it before the valley does, because the valley will make soup about it.” *She lets the moss fall back.* “A hundred years I stood at the top of this stair and made everyone climb. She came up a shaft in a cage, and then she climbed to me on foot, past every family on every wall, and thanked Granny Wen for a cup of water.” *Her voice cools by exactly one degree, which is how you know it has warmed by ten.* “I have written her eleven letters this month. Each one says only what the weather was. She answers every one with an orchid.” *She rises and dusts her knees.* “Tell her it rained here on Tuesday. She will understand. You will not, and that is quite all right.”",
     },
   ],
 

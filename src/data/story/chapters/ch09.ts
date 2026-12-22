@@ -62,7 +62,7 @@ export const CH09: MainStoryChapterDef = {
       id: "ch9_b3",
       title: "The Chronicler and the Blind Oracle",
       narrator:
-        "In the Tribunal's archive, the chronicler Qing Mo keeps history in an ink that binds whatever it records. She shows you a shelf where one volume has been scraped so thoroughly the paper is thin as breath: the founding of Cloudpeak. You take it from her and open it to the right page without looking, and she watches your hands the way a scholar watches someone handle a book they wrote themselves. Beside her sits Mo Qing, a blindfolded star-oracle who has not spoken in a century, and who speaks now. “The Starfall Saintess read this page before it was scraped,” he says. “She has waited five hundred years for the man who was on it.” Then he turns his blindfold toward you, and bows, lower than he has ever bowed to the Patriarch.",
+        "In the Tribunal's archive, the chronicler Qing Mo keeps history in an ink that binds whatever it records. She shows you a shelf where one volume has been scraped so thoroughly the paper is thin as breath: the founding of Cloudpeak. You take it from her and open it to the right page without looking, and she watches your hands the way a scholar watches someone handle a book they wrote themselves. Beside her sits Mo Qing, a blindfolded star-oracle who has not spoken in a century, and who speaks now. “The Starfall Saintess read this page before it was scraped,” he says. “She has waited five hundred years for someone to come and ask what was on it.” Then he turns his blindfold toward you, and bows, lower than he has ever bowed to the Patriarch.",
       objectiveLabel: "Open 48 acupoints",
       objectiveType: "acupoints",
       target: 48,

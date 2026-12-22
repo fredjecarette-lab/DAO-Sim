@@ -1,4 +1,5 @@
 import { promptPreview } from "../utils/promptPreview";
+import { formalRankTitle } from "../data/companionsRoster";
 import { LoreScope, companionLoreId } from "./ui/LoreText";
 import { bondScenePace } from "../game/bondPacing";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -760,7 +761,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                     {companion.title} · {companion.sectRole}
                   </p>
                   {companion.formalRank && (
-                    <p className="text-[11.5px] font-semibold text-jade">{companion.formalRank}</p>
+                    <p className="text-[11.5px] font-semibold text-jade">{formalRankTitle(companion)}</p>
                   )}
                   <div className="mt-1.5 text-[11.5px] font-bold text-ink-2">
                     Affinity Rank {courtingProfile.confidantRoman} · {courtingProfile.arcanaTitle}

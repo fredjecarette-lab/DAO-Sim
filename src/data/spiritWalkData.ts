@@ -3,6 +3,9 @@ import { pickFresh } from "../game/freshPick";
 import { GameState, SpiritWalkEncounter } from "../types/game";
 import { REALMS } from "./gameData";
 import { WALK_MOMENT_TUNING, generateWalkMoment } from "./walkMoments";
+import { pastRevealed } from "../game/reveal";
+import { rumoursOf } from "../game/rumours";
+import { currentSeason } from "../game/seasons";
 
 interface WalkTemplate {
   id: string;
@@ -15,6 +18,57 @@ const isRecruited = (s: GameState, id: string) => s.companions.some((c) => c.id 
 /** Met on the ridge: already in your sect, or the story has reached the chapter they arrive in. */
 const canMeet = (s: GameState, id: string) =>
   isRecruited(s, id) || s.storyChapterIndex + 1 >= (getCompanionPack(id)?.chapter ?? 1);
+
+/** How far your name has gone (strangers on the road meet a different man as it grows): 0 unknown, 1 feared and
+ *  talked of, 2 a power the provinces bow to. Realm, realms taken, renown and dread together. */
+export function walkStanding(s: GameState): 0 | 1 | 2 {
+  const fame = (s.fame?.renown ?? 0) + (s.fame?.dread ?? 0);
+  const taken = s.conqueredRealms?.length ?? 0;
+  if (s.realmIndex >= 9 || taken >= 3 || fame >= 300) return 2;
+  if (s.realmIndex >= 5 || taken >= 1 || fame >= 100) return 1;
+  return 0;
+}
+
+/** Encounters that read true anywhere, not only on the ridge above Cloudpeak (they can meet you on a journey). */
+const ROAD_SAFE = new Set([
+  "walk_golden_thread_traveler",
+  "walk_injured_spirit_stag",
+  "walk_rogue_cultivators",
+  "walk_alliance_demon_hunter",
+  "walk_overheard",
+  "walk_weather",
+]);
+
+/** The newest deed of yours the common people are telling, under three days old and not yet overheard. */
+const OVERHEARD_DAYS = 3;
+function freshRumour(s: GameState) {
+  const r = rumoursOf(s, 1)[0];
+  if (!r || Date.now() - r.at > OVERHEARD_DAYS * 86_400_000) return undefined;
+  return (s.walkSeen ?? []).includes(`walkhook:rumour:${r.key}`) ? undefined : r;
+}
+
+const WEATHER: Record<"winter" | "spring" | "summer" | "autumn", { title: string; text: string; msg: string }> = {
+  winter: {
+    title: "Hoarfrost on the Road",
+    text: "Every needle on every pine has grown a white beard overnight, and the road crunches underfoot like sugar. Your breath hangs in front of you and does not want to leave. Somewhere below, a village is burning pine for warmth, and the smoke stands straight up in the still cold like a column holding up the sky.",
+    msg: "The cold sharpened your breathing until every breath was a small cultivation of its own.",
+  },
+  spring: {
+    title: "Rain Mist and New Leaves",
+    text: "A fine rain hangs in the air without falling, and the whole slope has gone the green of new tea. Water runs everywhere: in the ruts, down the rocks, out of the moss in threads. The cuckoos are calling across the valley, and the road smells of wet earth and something sweet that might be plum.",
+    msg: "The spring Qi in the air was young and quick, and filled you like the streams filled the ruts.",
+  },
+  summer: {
+    title: "The Cicadas’ Noon",
+    text: "Noon, and the cicadas are so loud the air itself seems to buzz. Heat shimmers off the stones. Every shadow on the road is full: a carter asleep under his cart, a dog under the carter, a lizard under the dog. A cloud the size of a province builds over the far range, white as a sail, thinking about thunder.",
+    msg: "You walked in the heat until the Qi of the high summer sun ran through you like warm wine.",
+  },
+  autumn: {
+    title: "Maple Fire",
+    text: "The maples have caught all at once, and the slope is red and gold from the road to the ridge, so bright it seems to give off heat. Leaves come down in slow spirals and pile against the waystones. A farmer is threshing on a flat roof below, and the sound of the flail comes up the valley, steady as a heartbeat.",
+    msg: "The autumn Qi was ripe and settling, and you gathered it like a harvest.",
+  },
+};
 
 const WALK_TEMPLATES: WalkTemplate[] = [
   // ---------------------------------------------------------------------------
@@ -33,7 +87,9 @@ const WALK_TEMPLATES: WalkTemplate[] = [
         subtitle: recruited ? "Sect Companion · Ridge Walk" : "Chance Meeting · Lin Yue",
         speakerId: "linyue",
         text: recruited
-          ? "Lin Yue kneels beside a dew-heavy fern on the cliff trail, a basket on her arm. When she sees you come through the mist her shoulders loosen. “I keep thinking someone is following me,” she admits. “Then you appear, and I stop thinking it.”"
+          ? s.storyFlags.includes("bond_linyue_complete") || s.storyFlags.includes("linyue_anchor_broken")
+            ? "Lin Yue kneels beside a dew-heavy fern on the cliff trail, a basket on her arm, humming. She does not look round when you come through the mist; she knew your step before you reached the bend. “I used to think someone was following me,” she says, holding up a sprig of dew-grass to the light. “For years. Every road.” She smiles at the fern. “Now nobody is, and you’re only walking beside me. It’s very different. I like it much better.”"
+            : "Lin Yue kneels beside a dew-heavy fern on the cliff trail, a basket on her arm. When she sees you come through the mist her shoulders loosen. “I keep thinking someone is following me,” she admits. “Then you appear, and I stop thinking it.”"
           : "A slender girl in pale green linen shelters beneath an old pine, clutching a healer's satchel and glancing back down the mountain road as if something might be coming up it. Fate Sight shows her thread: a soft red, tied to someone far away, with a small black knot near the end.",
         choices: [
           {
@@ -561,7 +617,11 @@ const WALK_TEMPLATES: WalkTemplate[] = [
         kind: "stele",
         title: "The Courtyard You Remember",
         subtitle: "Past Life · Fragment of Memory",
-        text: "Below the ridge, under ten thousand years of moss, lie the foundations of a small courtyard: a well, a stone table, a pine split by old fire. A memory surfaces whole. A disciple once sat at this table and swore she would follow you past the end of the sky. Three months later, the Correction came.",
+        text:
+          "Below the ridge, under ten thousand years of moss, lie the foundations of a small courtyard: a well, a stone table, a pine split by old fire. A memory surfaces whole. A disciple once sat at this table and swore she would follow you past the end of the sky. Three months later, the Correction came." +
+          (pastRevealed(s)
+            ? "\n\nSince the Tribunal, you are not the only one who comes here. Someone has swept the table and left a cup of tea on it, still faintly warm, and a slip of paper weighted with a pebble, in a junior’s careful hand: For the Founder. We know now."
+            : ""),
         choices: [
           {
             label: "Sweep the table and sit awhile",
@@ -600,7 +660,9 @@ const WALK_TEMPLATES: WalkTemplate[] = [
         kind: "stele",
         title: "Graves with No Names",
         subtitle: "Past Life · Cloudpeak's Dead",
-        text: "On a terrace no path leads to, a hundred grave markers stand in rows. Every name has been erased: not chipped away, simply gone, as though the stone had never been carved. Only one marker is untouched, and it is blank by design. You had it made for yourself, before the end, as a joke.",
+        text: pastRevealed(s)
+          ? "On a terrace that has a path to it now, a hundred grave markers stand in rows. Every name was erased by the Correction: not chipped away, simply gone. But since the Tribunal the sect has come here, and the markers are scrubbed, and incense burns at the head of each row, and on the first stone someone has chalked, in large uneven characters, Cloudpeak’s First Generation. They do not know the names. They are waiting, very politely, for you to tell them."
+          : "On a terrace no path leads to, a hundred grave markers stand in rows. Every name has been erased: not chipped away, simply gone, as though the stone had never been carved. Only one marker is untouched, and it is blank by design. You had it made for yourself, before the end, as a joke.",
         choices: [
           {
             label: "Name every grave you remember",
@@ -903,11 +965,15 @@ const WALK_TEMPLATES: WalkTemplate[] = [
   {
     id: "walk_wandering_peddler",
     kind: "forage",
-    build: () => ({
+    build: (s) => ({
       kind: "forage",
       title: "The Pedlar with the Gourd",
       subtitle: "Mountain Trader · Cloud Bridge",
-      text: "A white-browed pedlar with rattling bamboo baskets stops you on the cloud bridge. “They say a gentle young master lives up here now,” he says, squinting at you. “Kind to old men. Pays fair prices.” He waits hopefully.",
+      text: [
+        "A white-browed pedlar with rattling bamboo baskets stops you on the cloud bridge. “They say a gentle young master lives up here now,” he says, squinting at you. “Kind to old men. Pays fair prices.” He waits hopefully.",
+        "A white-browed pedlar with rattling bamboo baskets is crossing the cloud bridge toward you, and stops dead halfway. “They say the master up here is a demon,” he blurts, before he can stop himself. Then he sees your face properly, and goes grey to the lips. “Not that I believe it, Sovereign. Not a word. A fine, fair demon.” He waits, shaking slightly, and hopeful in spite of it.",
+        "A white-browed pedlar with rattling bamboo baskets sees you on the cloud bridge and goes down on both knees among his wares. “Sovereign,” he says to the planks. “Every pedlar in the Nine Provinces knows that face now. My son made me swear that if I ever met you, I’d sell you my best and say thank you.” He looks up, terrified and proud. “He says the roads are safe since you. I’d like to sell you something.”",
+      ][walkStanding(s)],
       choices: [
         {
           label: "Pay fair, find the hidden roots",
@@ -922,7 +988,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
           d: 5,
           stones: 52,
           resources: { beast_core: 2, spirit_ink: 3, refining_essence: 2 },
-          msg: "He decided the rumours were wrong and handed over his best wares without haggling once.",
+          msg: walkStanding(s) ? "He decided the rumours had undersold you, and handed over his best wares without haggling once." : "He decided the rumours were wrong and handed over his best wares without haggling once.",
         },
       ],
     }),
@@ -979,7 +1045,11 @@ const WALK_TEMPLATES: WalkTemplate[] = [
         kind: "skirmish",
         title: "Toll-Bandits at the Stone Arch",
         subtitle: "Ridge Ambush · Rogue Cultivators",
-        text: "Three ragged rogue cultivators step out from behind a stone arch, waving stolen sect talismans. “Toll for the path, pretty young master,” their leader sneers. You have read this scene before. In it, the bandits are usually there to make a hero look good.",
+        text: [
+          "Three ragged rogue cultivators step out from behind a stone arch, waving stolen sect talismans. “Toll for the path, pretty young master,” their leader sneers. You have read this scene before. In it, the bandits are usually there to make a hero look good.",
+          "Three ragged rogue cultivators step out from behind a stone arch, waving stolen sect talismans. “Toll for the path, pretty young ma…” Their leader sees your face and the word dies in his mouth. The talisman in his hand begins, very slightly, to shake. You have read this scene before. In it, the bandits never recognise the villain in time.",
+          "Three ragged rogue cultivators step out from behind a stone arch, see who is on the path, and drop their stolen talismans in the dust as one man. Their leader throws himself flat. “Sovereign! We were waiting for a merchant! Any merchant! Not you, never you, we would never!” Behind him the other two are trying to kneel and flee at the same time. The Script wrote these men to make a hero look good. It did not write you.",
+        ][walkStanding(s)],
         choices: [
           {
             label: "Snap his blade and lecture them",
@@ -1017,7 +1087,11 @@ const WALK_TEMPLATES: WalkTemplate[] = [
         kind: "skirmish",
         title: "A Scout Sketching Your Wards",
         subtitle: "Counter-Espionage · Western Cliff",
-        text: "High in a watch-pine, a scout with a Righteous Alliance token is sketching the layout of your Spirit Vein onto silk. His notes, in the margin, describe the sect master as “soft, bookish, harmless.” He is going to be so disappointed.",
+        text: [
+          "High in a watch-pine, a scout with a Righteous Alliance token is sketching the layout of your Spirit Vein onto silk. His notes, in the margin, describe the sect master as “soft, bookish, harmless.” He is going to be so disappointed.",
+          "High in a watch-pine, a scout with a Righteous Alliance token is sketching the layout of your Spirit Vein onto silk. His margin notes on the sect master run to half a page and are underlined twice: “Unreadable. Do not approach alone. Do not meet his eyes.” He has not yet noticed that you are reading them over his shoulder.",
+          "High in a watch-pine, a scout with a Righteous Alliance token is sketching the layout of your Spirit Vein onto silk with a trembling brush. His orders, pinned to the branch, say that eleven scouts before him did not come back, and that the Alliance would be grateful for any detail at all about the Sovereign’s defences. In the margin, in his own hand, he has written a farewell to his mother.",
+        ][walkStanding(s)],
         choices: [
           {
             label: "Bring him down for the Law Hall",
@@ -1049,7 +1123,11 @@ const WALK_TEMPLATES: WalkTemplate[] = [
         kind: "skirmish",
         title: "A Demon Hunter Asks for Directions",
         subtitle: "Wandering Cultivator · Ridge Road",
-        text: "A young swordsman in Righteous Alliance white stops you on the road. “Brother, I'm hunting the demon who rules this mountain. They say he's a monster who eats disciples' hearts.” He looks you over: plain robes, gentle face. “You should get home. It's not safe here.”",
+        text: [
+          "A young swordsman in Righteous Alliance white stops you on the road. “Brother, I'm hunting the demon of Cloudpeak. They say he's a monster who eats disciples' hearts.” He looks you over: plain robes, gentle face. “You should get home. It's not safe here.”",
+          "A young swordsman in Righteous Alliance white stops you on the road. “Brother, I'm hunting the demon of Cloudpeak. They say he’s taken a realm already, and eats…” He looks at you properly, and stops: at the robes, the eyes, the face from the notices pasted on every crossroads shrine. His hand goes to his sword and stays there, white at the knuckles. “You’re…” He swallows. “You’re taller than the portrait.”",
+          "A young swordsman in Righteous Alliance white is waiting on the road, alone, and when he sees you he goes down on one knee and lays his sword across his palms. “They sent me to hunt you,” he says, very fast, “because nobody senior would come. Half the Alliance halls pray to be overlooked by you now.” He looks up. “I don’t want to die for men who sent me in their place. I came to ask if Cloudpeak takes swordsmen.”",
+        ][walkStanding(s)],
         choices: [
           {
             label: "Tell him the truth about Cloudpeak",
@@ -1078,24 +1156,79 @@ const WALK_TEMPLATES: WalkTemplate[] = [
       };
     },
   },
+
+  // ---------------------------------------------------------------------------
+  // The world around the road: what the people say of you, and the season
+  // ---------------------------------------------------------------------------
+  {
+    id: "walk_overheard",
+    kind: "omen",
+    condition: (s) => Boolean(freshRumour(s)),
+    build: (s) => {
+      const r = freshRumour(s)!;
+      const mate = s.walkWith ? s.companions.find((c) => c.id === s.walkWith && c.recruited) : undefined;
+      const aside = mate
+        ? mate.gender === "female"
+          ? `\n\n${mate.name} has heard it too. She says nothing, but she takes your arm on the way out, in full view of the whole room, and lifts her chin as if daring them to guess.`
+          : `\n\n${mate.name} has heard it too. He says nothing, but on the way out he claps a hand on your shoulder in full view of the room, and grins when every head turns.`
+        : "";
+      return {
+        kind: "omen",
+        title: "Overheard at the Waystation",
+        subtitle: "Word of You · The Road",
+        text: `The waystation’s common room is full of porters and carters waiting out the weather, and none of them know your face. They are talking about you anyway.\n\n${r.road}${aside}`,
+        seenKey: `walkhook:rumour:${r.key}`,
+        choices: [
+          { label: "Buy the room a round, unnamed", tone: "right", r: 3, qi: 20, stones: 10, msg: "The carters drank to the Sovereign of Cloudpeak, not knowing he paid. It was the best toast you have ever had." },
+          { label: "Let them see who you are", tone: "demon", d: 3, qi: 22, msg: "The room went silent, then rose to its feet as one. You left them talking about it, and by nightfall the tale had grown in the telling." },
+          { label: "Listen, and keep walking", tone: "neutral", qi: 26, msg: "You drank your tea and heard yourself become a story. The road felt lighter after." },
+        ],
+      };
+    },
+  },
+  {
+    id: "walk_weather",
+    kind: "omen",
+    build: () => {
+      const w = WEATHER[currentSeason()];
+      return {
+        kind: "omen",
+        title: w.title,
+        subtitle: "The Season · Ridge Walk",
+        text: w.text,
+        choices: [
+          { label: "Walk on and breathe it in", tone: "neutral", qi: 30, msg: w.msg },
+          { label: "Sit at the roadside and cultivate", tone: "right", r: 1, qi: 24, skillXp: { skill: "meditation", amount: 24 }, msg: "The season moved through you while you sat, and you let it." },
+        ],
+      };
+    },
+  },
 ];
 
-export function generateSpiritWalkEncounter(state: GameState): SpiritWalkEncounter {
+export function generateSpiritWalkEncounter(state: GameState, opts: { road?: string; zoneId?: string } = {}): SpiritWalkEncounter {
   const tag = () => `${Date.now()}_${Math.random().toString(36).slice(2, 5)}`;
   // Half the encounters are moments with the one walking beside you (data/walkMoments.ts).
   const mate = state.walkWith ? state.companions.find((c) => c.id === state.walkWith && c.recruited) : undefined;
   if (mate && Math.random() < WALK_MOMENT_TUNING.withShare) {
-    const moment = generateWalkMoment(state, mate);
+    const moment = generateWalkMoment(state, mate, undefined, undefined, { road: opts.road });
     if (moment) return { ...moment, id: `walk_with_${mate.id}_${tag()}` };
   }
-  const eligible = WALK_TEMPLATES.filter((t) => !t.condition || t.condition(state));
+  // On a journey's road, only what reads true away from the ridge, told on that road.
+  const onRoad = (b: Omit<SpiritWalkEncounter, "id">) =>
+    opts.road ? { ...b, subtitle: `${(b.subtitle ?? "").split(" · ")[0]} · ${opts.road}`, ...(opts.zoneId ? { zoneId: opts.zoneId } : {}) } : b;
+  // Word of a deed of yours, fresh on the people's lips, is overheard before anything else.
+  const heard = WALK_TEMPLATES.find((t) => t.id === "walk_overheard");
+  if (heard && heard.condition?.(state) && Math.random() < 0.6) {
+    return { ...onRoad(heard.build(state)), id: `walk_${heard.id}_${tag()}`, templateKey: `walk:${heard.id}` };
+  }
+  const eligible = WALK_TEMPLATES.filter((t) => (!t.condition || t.condition(state)) && (!opts.road || ROAD_SAFE.has(t.id)));
   // Not a chance meeting with the one already at your side.
   for (let tries = 0; tries < 4; tries += 1) {
     const picked =
       pickFresh(eligible, (t) => `walk:${t.id}`, state.recentEventIds, 10) ??
       WALK_TEMPLATES.find((t) => t.id === "walk_dao_stele") ??
       WALK_TEMPLATES[0];
-    const built = picked.build(state);
+    const built = onRoad(picked.build(state));
     if (mate && built.speakerId === mate.id && tries < 3) continue;
     return { ...built, id: `walk_${picked.id}_${tag()}`, templateKey: `walk:${picked.id}` };
   }

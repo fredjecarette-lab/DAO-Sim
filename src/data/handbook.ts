@@ -236,7 +236,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "**Roads**: once a region’s hunting ground is open, a road leads there (The road). It is told as you set out, at two waypoints and on arrival, over the region’s painting; along the way the land around you turns into the region’s own, and its end opens a chest: stones, the region’s materials and a piece of its gear. The first arrival on a road also gives Dao Insight and a sealed trail slip.",
           "On a road you meet what only walking finds: **steles** with words cut into them (Dao Insight the first time you read one), the region’s **creatures** in the wild (their painting and lore, a little Hunting practice or what they shed) and **finds** by the roadside, now and then a sealed slip.",
           "A companion whose craft is the region’s own (a miner to the caverns, an angler to the marshes) **knows the country**: a richer chest and a better piece of gear.",
-          "**Li together**: at 100, 300 and 1,000 li walked with the same companion, a scene of the road you have shared, written into their book. At 1,000 li they give you something to keep.",
+          "**Li together**: at 100, 300, 1,000, 3,000 and 10,000 li walked with the same companion, a scene of the road you have shared, written into their book. At 1,000 li they give you something to keep.",
           "**Walk while away**: the Walk becomes your one main activity, like gathering or hunting (a li every ten seconds, half a stride’s Qi). Roads, scenes and finds wait for you on the road.",
           "The **Road journal** keeps the steles you have read, the creatures you have seen, the roads walked and what your companions gave you. Mandates and Sect Bounties ask for walking too.",
         ],
@@ -698,7 +698,8 @@ export const HANDBOOK: HandbookChapter[] = [
         heading: "Your Inner Circle, visits and notes",
         items: [
           "**Pin** up to five companions to your **Inner Circle** (the heart button on her page). They come first: most spontaneous visits and notes come from them, and only they raise a badge. Everyone else stays content and still writes now and then, into their history.",
-          "When a companion **seeks you out**, her visit arrives as its own card. When a talk with her is ready you can go straight to it (“Talk with her”); otherwise “Visit her” takes you to her, for a gift, a bond scene or Free talk. Either way the visit is kept in her history. What she writes follows where you stand: notes near her present closeness, never back to an earlier stage, and nothing intimate before the kiss or the first night it assumes. Everyone you have recruited takes a turn; whoever you have heard from least lately is likeliest to come by.",
+          "When a companion **seeks you out**, her visit arrives as its own card. When a talk with her is ready you can go straight to it (“Talk with her”); when she asks you somewhere, “Go to her” plays the meeting; “Her story” shows when a bond scene, tale chapter or her Unwritten step waits. Either way the visit is kept in her history. What she writes follows where you stand: notes near her present closeness, never back to an earlier stage, and nothing intimate before the kiss or the first night it assumes. Everyone you have recruited takes a turn; whoever you have heard from least lately is likeliest to come by.",
+          "Companions notice each other: when someone close to her has a tale told, a first night, a wedding or a romance ended, she may come to you about it (a friend's word, once each).",
           "After big moments (a breakthrough, a failed one, coming home after days away, a guardian beaten) one to three companions write to you, each at most once a day. These notes arrive as their own pop-up with her portrait, then wait on the Cultivate dashboard until you put them away; the chat is kept for talks you answer.",
         ],
       },
@@ -718,7 +719,7 @@ export const HANDBOOK: HandbookChapter[] = [
         heading: "What companions give",
         items: [
           "**Party Power** (your party has 2 places, 3 and 4 with Dao Tree keystones); pairs who get along add synergy.",
-          "**Formal ranks**: Dao Partner (+6% Qi, +60 Power), Imperial Concubine (+5% Qi, +35 Power, +0.6 stones/s), Corrupted Devotee (+4% Qi, +85 Power); sworn brothers +110 Power.",
+          "**Formal ranks**: Dao Partner (+6% Qi, +60 Power), Imperial Concubine (+5% Qi, +35 Power, +0.6 stones/s), Sworn Blade (+4% Qi, +85 Power; some carry their own title); sworn brothers +110 Power.",
           "**Crowned Favourite**: +16% Qi, +85 Power, +0.8 stones/s (others may grow jealous).",
           "**Dual cultivation** (close bonds): an hour and a half of idle Qi at once, +1 Dao Heart, then +25% Qi for 45 minutes, every 8 hours per companion.",
           "Work: Hall Masters, gathering overseers, the Garden Keeper and work-crew steward, seclusion guard, quick patrols and Secret-Realm Expeditions.",

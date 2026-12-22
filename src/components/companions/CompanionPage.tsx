@@ -1,4 +1,5 @@
 import { gearFightStats } from "../../game/martialEngine";
+import { formalRankTitle } from "../../data/companionsRoster";
 import { gearArtKey } from "../../game/gearArt";
 import { formatDuration } from "../../data/timedActions";
 import { levelForTier } from "../../game/combatMath";
@@ -1240,7 +1241,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
             <p className="mt-0.5 text-[11.5px] leading-snug text-ink-3">
               Lv.{c.level} · {c.combatRole}
               {bestHall ? <span className="font-semibold text-[#8a6418]"> · {bestHall}</span> : null}
-              {c.formalRank ? <span className="font-semibold text-jade"> · {c.formalRank}</span> : null}
+              {c.formalRank ? <span className="font-semibold text-jade"> · {formalRankTitle(c)}</span> : null}
             </p>
             {!sleek && (
             <div className="mt-2 flex items-center gap-1.5">

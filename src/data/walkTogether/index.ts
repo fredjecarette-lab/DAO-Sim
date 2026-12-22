@@ -9,3 +9,6 @@ import type { RoadMilestone } from "./types";
 export type { RoadMilestone } from "./types";
 
 export const WALK_TOGETHER: Record<string, RoadMilestone[]> = { ...A, ...B, ...C, ...D, ...E };
+
+/** The far marks (3,000 and 10,000 li), kept apart so each companion's first three stay the set the tests count. */
+export { TOGETHER_FAR as WALK_TOGETHER_FAR } from "./far";

@@ -19,6 +19,7 @@ import { talkRestMs } from "../game/socialClock";
 import { dreamBeatById, dreamProgress, dreamReady, getDream, nextDreamBeat } from "../game/dreams";
 import { passesGate } from "../game/storyGate";
 import { COMPANION_MOMENTS, COMPANION_TALKS, ECHO_ARRIVALS, JOINT_SCENES, PAIR_ARCS, REACH_OUTS, getCompanionPack } from "./companions";
+import { friendBeatNotes, isFriendBeat } from "./companions/friendBeats";
 import { absentCostars, missingCostars } from "./companions/costars";
 import { introOf } from "./storyIntro";
 import { nextTalkIn, talkedRecently } from "../game/socialClock";
@@ -2647,6 +2648,8 @@ export function evaluateTailoredGift(
         giftName: item.name,
         short: item.shortName,
         fav: favs.length ? favs[seed % favs.length] : undefined,
+        id: companion.id,
+        milestones: companion.completedMilestones?.length ?? 0,
       },
       seed
     );
@@ -2864,11 +2867,7 @@ export function getDynamicConversationBeat(
         options: [],
       };
     }
-    return restBeat(
-      companion,
-      `*You've already spent time with ${companion.name} today.* Your next conversation is ready ${nextTalkIn(state, companion.id)}.`,
-      nextGoalHint
-    );
+    return restBeat(companion, restVignette(companion, state.day + 1), nextGoalHint, `Next talk ${nextTalkIn(state, companion.id)}`);
   }
 
   // What to talk about, in order: a strained bond, a new authored talk, then an everyday moment.
@@ -2887,10 +2886,13 @@ export function getDynamicConversationBeat(
     const next = nextTalkToShow(COMPANION_TALKS[companion.id] ?? [], companion, state, completedSet);
     const when = next ? talkLockHint(next, companion, state, completedSet) : null;
     if (dreamReady(state, companion) && !dreamProgress(state, companion.id).told) {
+      const her = companion.gender === "male" ? "his" : "her";
+      const she = companion.gender === "male" ? "he" : "she";
       return restBeat(
         companion,
-        `*${companion.name} keeps almost saying something, then laughing it off.* There is something she wants to tell you, about what comes next for her. (Her page: her dream.)`,
-        nextGoalHint
+        `*${companion.name} keeps almost saying something, then laughing it off. There is something ${she} wants to tell you, about what comes next for ${her}.*`,
+        nextGoalHint,
+        `${her[0].toUpperCase()}${her.slice(1)} dream · on ${her} page`
       );
     }
     const dreamStep = dreamProgress(state, companion.id);
@@ -2901,11 +2903,7 @@ export function getDynamicConversationBeat(
         return restBeat(companion, `*Her mind is on ${d.title.replace(/^The /, "the ")}.* ${step.ask}`, nextGoalHint);
       }
     }
-    return restBeat(
-      companion,
-      `*You've caught up with ${companion.name} for now.*${when ? ` Your next real conversation opens ${when}.` : ""} Gifts, gatherings and time together still bring you closer.`,
-      nextGoalHint
-    );
+    return restBeat(companion, restVignette(companion, state.day), nextGoalHint, when ? `Next talk ${when}` : "Gifts, gatherings, time together");
   }
 
   const total = activeEpisode.stages.length;
@@ -3024,7 +3022,8 @@ export function openOptions<T extends { req?: DialogueRequirement }>(options: T[
   return open.length ? open : options;
 }
 
-function restBeat(companion: Companion, text: string, nextGoalHint: string): DynamicConversationBeat {
+/** A beat with nothing to choose: a small scene of the day, and a compact note (when the next talk opens) under it. */
+function restBeat(companion: Companion, text: string, nextGoalHint: string, note?: string): DynamicConversationBeat {
   return {
     episodeId: `rest_${companion.id}`,
     sceneTitle: companion.name,
@@ -3033,9 +3032,28 @@ function restBeat(companion: Companion, text: string, nextGoalHint: string): Dyn
     beatNumber: 1,
     totalBeats: 1,
     episodeConcluded: true,
-    conclusionSummary: text,
+    conclusionSummary: note ?? text,
     options: [],
   };
+}
+
+/** Between talks: a glimpse of their day instead of a notice (one a day, the same all day). */
+function restVignette(c: Companion, day: number): string {
+  const m = c.gender === "male";
+  const [they, them, their] = m ? ["he", "him", "his"] : ["she", "her", "her"];
+  const They = m ? "He" : "She";
+  const n = c.name;
+  const scenes = [
+    `*${n} is deep in ${their} own day. ${They} catches your eye across the courtyard and lifts a hand: later.*`,
+    `*You find ${n} in the middle of something that won't wait. ${They} doesn't stop, but ${they} makes room for you to stand beside ${them} while ${they} works.*`,
+    `*${n} has nothing new to tell you yet, and says so with a look. The quiet between you is an easy one.*`,
+    `*${n} walks with you as far as the next gate, talking of small things, and leaves the large ones for another day.*`,
+    `*${n} is dozing in the sun, or pretending to. One eye opens when your shadow falls across ${them}, and closes again, content.*`,
+    `*${n} is somewhere on the mountain with ${their} thoughts. Word comes back by a passing disciple: ${they} knows you looked.*`,
+  ];
+  let h = day;
+  for (const ch of c.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return scenes[h % scenes.length];
 }
 
 /** The next everyday moment they haven't shared with you yet (each plays once). */
@@ -3548,7 +3566,7 @@ function genericMilestones(c: Companion): MilestoneSceneDef[] {
     {
       id: "m4_devotee",
       stageNum: 4,
-      title: "Seal as Corrupted Devotee",
+      title: "Swear as Sworn Blade",
       subtitle: "8♥ · Affection 78 · Awe 50 · Tale IV",
       kind: "elevation",
       reqAffection: 78,
@@ -3556,8 +3574,8 @@ function genericMilestones(c: Companion): MilestoneSceneDef[] {
       reqAwe: 50,
       reqQuestStage: 4,
       elevationRank: "Corrupted Devotee",
-      sceneText: `*Black-gold lotus runes bloom across ${c.name}'s collar as she bows her forehead to your palm, surrendering pride, sect, and soul to your Fated Villain Dao.* “Orthodoxy means nothing beside your whisper, Master. Command me to ruin a kingdom or warm your bed; I am yours entirely.”`,
-      innerThought: "Complete surrender to him is the sharpest pleasure I have ever known.",
+      sceneText: `*Black-gold lotus runes bloom across ${c.name}'s collar. She lays her weapon at your feet before the whole court, then takes it up again and turns to stand at your shoulder, facing outward.* “The orthodox will call this a fall. Let them. Nobody wrote me here; I walked.” *Her hand finds yours.* “Point me at whatever Heaven sends next. I'll choose to go, every time.”`,
+      innerThought: "Nobody ordered me to his side. That's what makes it hold.",
       deltas: { affection: 3, awe: 4, corruption: 14, demon: 8 },
     },
     {
@@ -3744,12 +3762,14 @@ export function reachOutNotes(c: Companion, state: GameState): ReachOutNote[] {
     !sent.has(n.text.trim()) &&
     !missingCostars(`note:${n.text.slice(0, 60)}`, `${n.text}\n${n.thought}`, state.companions, [c.id], state.chatHistory);
   const dream = open.filter((n) => n.priority && fresh(n));
+  // Word about someone close to her (a friend's tale, a rival's night, a sister's wedding) comes first, once.
+  const friends = friendBeatNotes(c, state).filter(fresh);
   // Bands: her top two that fit now, and never below the highest band she has already written from.
   const bandsOpen = [...new Set(open.filter((n) => !n.priority).map((n) => n.minAffection))].sort((a, b) => b - a);
   const lastSent = Math.max(-1, ...all.filter((n) => !n.priority && sent.has(n.text.trim())).map((n) => n.minAffection));
   const floor = Math.max(lastSent, bandsOpen[1] ?? bandsOpen[0] ?? 0);
   const bands = open.filter((n) => !n.priority && n.minAffection >= floor && fresh(n));
-  return [...dream, ...bands];
+  return [...friends, ...dream, ...bands];
 }
 
 /**
@@ -3805,9 +3825,10 @@ export function generateProactiveReachOut(state: GameState): {
   const notes = options.get(chosen.id) ?? [];
   if (notes.length > 0) {
     // Her dream's messages (data/dreams) come first while they are open; otherwise her closest bands.
-    const dream = notes.filter((n) => n.priority);
-    const bands = notes.filter((n) => !n.priority);
-    const top = dream.length && (!bands.length || Math.random() < 0.7) ? dream : bands;
+    const friends = notes.filter(isFriendBeat);
+    const dream = notes.filter((n) => n.priority && !isFriendBeat(n));
+    const bands = notes.filter((n) => !n.priority && !isFriendBeat(n));
+    const top = friends.length ? friends : dream.length && (!bands.length || Math.random() < 0.7) ? dream : bands;
     const note = top[Math.floor(Math.random() * top.length)];
     return {
       companionId: chosen.id,

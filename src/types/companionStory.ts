@@ -266,6 +266,9 @@ export interface ReachOutNote {
   /** A realm sovereign's: only while she rules in her realm ("domain", letters from her court) or lives at
    *  Cloudpeak with you ("sect"). */
   residence?: "domain" | "sect";
+  /** Optional: the note asks you somewhere (“Come to the spring”). Going to her plays this, 2–3 sentences in her
+   *  voice: you arrive (the “seeks you out” card, components/companions/VisitCard.tsx). */
+  arrive?: string;
 }
 
 /**
@@ -326,7 +329,11 @@ export interface DomainNews {
   /** 2–4 sentences: what changed in the realm, a rumour, a piece of history, her people's customs. */
   text: string;
   minStage?: DomainStage;
+  /** Told only until her bond passes this stage (news that a later stage makes stale, e.g. a wedding the stars scheduled). */
+  maxStage?: DomainStage;
   minChapter?: number;
+  /** Told only once one of these story flags is set (e.g. how her realm's Son of Destiny ended: `qin_haoran_exploited`). */
+  anyFlag?: string[];
 }
 
 export interface DomainPetitionOption {
@@ -367,6 +374,8 @@ export interface DomainGrowthGreeting {
   minRenown?: number;
   minDread?: number;
   minStage?: DomainStage;
+  /** Plays only once one of these story flags is set (her realm's Son of Destiny's fate, a wedding). */
+  anyFlag?: string[];
   text: string;
 }
 

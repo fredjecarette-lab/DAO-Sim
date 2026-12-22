@@ -1012,19 +1012,24 @@ export function evaluateCampaignPrep(
 /** Per-domain campaign narration: each domain's Son of Destiny (or Heaven's agent) and ruler, per the story bible. */
 /** Where each campaign's last duel is fought, and how to speak of the foe (review: every realm had one stock
  *  "Throne Hall", and called the Echo Legion "him"). */
-const CAMPAIGN_FINALE: Record<string, { place: string; them: "him" | "her" | "them" }> = {
+const CAMPAIGN_FINALE: Record<string, { place: string; them: "him" | "her" | "them"; line?: string }> = {
   azure_mist_valley: { place: "The Tournament Ring", them: "him" },
   crimson_lotus_gorge: { place: "The Peach-Blossom Pavilion", them: "him" },
   jade_merchant_city: { place: "The Grand Auction Floor", them: "him" },
   emerald_bamboo_sanctuary: { place: "Beneath Heaven's Cauldron", them: "him" },
-  frostveil_domain: { place: "The Frozen Star Altar", them: "him" },
+  // Qin Haoran is beaten once, on the lake (Chapter 6): the campaign ends on the eve of that duel, against the men behind him.
+  frostveil_domain: {
+    place: "The Lake of the Ninth Snowfall: the Eve",
+    them: "him",
+    line: "On the eve of the destined duel Qin Haoran walks the lake with his nobles’ champions to bless the ice. The Script will not let him fall a night early; it never promised the men behind him the same luck. Break them before the Queen, and leave him alone on the ice for tomorrow.",
+  },
   ashen_blade_wastes: { place: "The Promised Battlefield", them: "him" },
   velvet_abyss_citadel: { place: "The Coronation Dais", them: "him" },
   immortal_citadel: { place: "The Head of the Verdict Stair", them: "him" },
   starfall_celestial_court: { place: "The Astrolabe Gallery", them: "him" },
   crimson_eclipse_abyss: { place: "The Heart of the Eclipse", them: "them" },
 };
-export function campaignFinale(realmId: string): { place: string; them: "him" | "her" | "them" } {
+export function campaignFinale(realmId: string): { place: string; them: "him" | "her" | "them"; line?: string } {
   return CAMPAIGN_FINALE[realmId] ?? { place: "The Last Stand", them: "him" };
 }
 
@@ -1056,8 +1061,8 @@ const CAMPAIGN_STAGE_FLAVOR: Record<string, { s1Sub: string; s1: string; s2Sub: 
   frostveil_domain: {
     s1Sub: "The Star-Readers' Pylons",
     s1: "Blue relay pylons hum across the glacier, carrying the star-readers' proclamation to every hall in Frostveil: Qin Haoran is the Snow Queen's destined consort. The nobles who backed him guard the passes.",
-    s2Sub: "The Ice Citadel's Duelling Floor",
-    s2: "Qin Haoran waits on the frozen duelling floor in a wedding robe, as the prophecy instructed. Queen Leng Shuang watches from her throne with the face of a woman who killed three uncles for less. The stars have scheduled a duel. They did not schedule you.",
+    s2Sub: "The Road of Torches",
+    s2: "The eleven noble houses who backed Qin Haoran have lit a road of torches from the lower city down to the lake, so that all Frostveil can walk it tomorrow to watch the destined duel. Their house guards line it in the swordsman’s colours. Queen Leng Shuang watches from the citadel wall with the face of a woman who killed three uncles for less. The stars have scheduled a duel. They did not schedule you.",
   },
   ashen_blade_wastes: {
     s1Sub: "The Black-Sand Front",
@@ -1447,7 +1452,7 @@ export const REALM_OUTPOSTS: Record<string, RealmOutpostDef> = {
         id: "npc_ebs_elder",
         name: "Elder Herbalist Lu",
         title: "Purified Spring Caretaker",
-        greeting: "The springs taste sweet again. The heaven-sent cauldron sits cold in the Matron's storehouse, and nobody misses it.",
+        greeting: "The springs taste sweet again, and nobody here calls anyone the Sanctuary's saviour any more. The Matron pours for whoever climbs the path, same as ever.",
         lore: "Matron Xuan Ji has kept these springs since she was widowed. She grows orchids and lotuses found nowhere else in the Nine Provinces, and young Xiu Yin plays her formations among them.",
         rumor: "Refugees from the Ashen Blade Wastes speak of Duan Lie, a slave-pit fighter who woke up remembering he was a god of war.",
       },
@@ -1486,7 +1491,7 @@ export const REALM_OUTPOSTS: Record<string, RealmOutpostDef> = {
         id: "npc_fv_knight",
         name: "Snow Guard Captain Ruan",
         title: "Queen's Snow Guard",
-        greeting: "You won the duel the stars wrote for someone else. Frostveil's spears honour strength above all prophecy.",
+        greeting: "You broke the houses that wrote a wedding for our Queen without asking her. Frostveil’s spears honour strength above all prophecy.",
         lore: "Fallen meteorites embed themselves in the glacier spires every winter, birthing Astral Starsteel.",
         rumor: "Whispers drift from the Velvet Abyss: a demon-blooded young hero means to overthrow Empress Ye Mo, and an Upper Realm cardinal is paying for his swords.",
       },

@@ -23,9 +23,10 @@ import { stageAtLeast } from "../../data/domains";
 import { formatDuration } from "../../data/timedActions";
 import { smallArt } from "../../utils/smallArt";
 import { haptic } from "../../utils/haptics";
+import { BOOK_THEMES, ThemeFrame } from "../companions/bookThemes";
 import { InkIcon, Stagger, cx } from "../ui";
 import { ConcordScene, CONCORD_STYLE } from "./ConcordScene";
-import { MemberSeals, PairPortraits } from "./ConcordParts";
+import { inkVars, MarriedFrame, MarriedGround, MemberFaces } from "./ConcordParts";
 import { blockWords, costWords, KIND_GLYPH, KIND_ORDER, KIND_TITLE, maidenGlyph, maidenInk, nameOf, namesOf, pairKey, sceneArt, sceneState, type SceneState } from "./concordView";
 
 /**
@@ -56,6 +57,13 @@ export const ConcordHall: React.FC<{
 }> = ({ game, now, onHold, onClose }) => {
   const [filter, setFilter] = useState<Filter>(null);
   const [playing, setPlaying] = useState<{ id: string; first: boolean } | null>(null);
+  /** A first summit just held: shown on the ring when its scene closes (the tie drawn, a rank reached). */
+  const fresh = useRef<{ id: string; rank: string | undefined } | null>(null);
+  const [flash, setFlash] = useState<{ id: string; rank?: string; key: number } | null>(null);
+  const ringRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    haptic.court();
+  }, []);
   const rootRef = useRef<HTMLDivElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
@@ -82,7 +90,6 @@ export const ConcordHall: React.FC<{
   const rest = concordRestLeft(game, now);
   const ready = concordReady(game, now);
   const courtSeen = CONCORD_SCENES.some((s) => s.kind === "court" && concordSeen(game, s.id));
-  const hero = courtSeen ? sceneArt("throne", true) ?? sceneArt("banquet", true) : sceneArt("banquet", true);
   const bonus = Math.round(weight * CONCORD_TUNING.perWeight * 1000) / 10;
 
   const shown = CONCORD_SCENES.filter((s) =>
@@ -115,6 +122,24 @@ export const ConcordHall: React.FC<{
     } else pick({ k: "pair", key });
   };
   const playingScene = playing ? CONCORD_SCENES.find((s) => s.id === playing.id) : undefined;
+  // After a first summit: the ring comes into view, the tie is drawn (the whole court rings out for a court scene),
+  // and a new rank is proclaimed.
+  const flashTimer = useRef(0);
+  useEffect(() => () => window.clearTimeout(flashTimer.current), []);
+  const celebrate = (f: { id: string; rank: string | undefined }) => {
+    const box = scroller.current;
+    const ring = ringRef.current;
+    if (box && ring) box.scrollTo({ top: Math.max(0, ring.offsetTop - 24) });
+    const after = concordRank(game)?.title;
+    const risen = after && after !== f.rank ? after : undefined;
+    const sc = CONCORD_SCENES.find((x) => x.id === f.id);
+    setFlash({ id: f.id, rank: risen, key: Date.now() });
+    window.setTimeout(() => (sc && sc.members.length > 3 ? haptic.cascade(10) : haptic.tie()), 350);
+    if (risen) window.setTimeout(() => haptic.fanfare(), 1500);
+    window.clearTimeout(flashTimer.current);
+    flashTimer.current = window.setTimeout(() => setFlash(null), risen ? 5600 : 2800);
+  };
+  const flashScene = flash ? CONCORD_SCENES.find((x) => x.id === flash.id) : undefined;
   const filterLabel = !filter
     ? null
     : filter.k === "maiden"
@@ -140,16 +165,11 @@ export const ConcordHall: React.FC<{
       <div ref={scroller} className="cs-window cs-fade-top smooth-scroll absolute inset-x-0 bottom-0 overflow-y-auto overscroll-contain" style={{ top: `calc(env(safe-area-inset-top) + ${HEAD_PX}px)`, paddingBottom: "calc(var(--safe-bottom) + 24px)" }}>
         {/* The court's painting, its weight and rank beneath. */}
         <section className="relative">
-          <div className="relative aspect-video w-full overflow-hidden">
-            {hero && <img src={hero} alt="" decoding="async" className={cx("absolute inset-0 h-full w-full object-cover", !courtSeen && "cc-hero-locked")} />}
-            <span aria-hidden className="cc-hero-fade absolute inset-0" />
-            {!courtSeen && (
-              <span className="cs-dark absolute inset-0 grid place-items-center">
-                <span className="cc-heart-seal-dim grid h-12 w-12 place-items-center rounded-[6px] font-heading text-[22px]">朝</span>
-              </span>
-            )}
+          <div aria-hidden className="relative grid h-20 place-items-center">
+            <span className="cc-heart absolute h-24 w-24 rounded-full" />
+            <span className={cx("relative grid h-12 w-12 place-items-center rounded-[6px] font-heading text-[22px]", courtSeen ? "cc-heart-seal" : "cc-heart-seal-dim")}>合</span>
           </div>
-          <div className="cs-dark relative -mt-10 px-4 text-center">
+          <div className="cs-dark relative px-4 text-center">
             <p className="font-heading text-[22px] leading-tight text-white">{rank?.title ?? "The Thrones Await"}</p>
             <div className="mx-auto mt-2 flex max-w-[300px] items-center gap-2">
               <span className="cc-bar relative h-1.5 flex-1 overflow-hidden rounded-full" aria-label={`Concord ${weight} of ${CONCORD_MAX_WEIGHT}`}>
@@ -175,7 +195,7 @@ export const ConcordHall: React.FC<{
         </section>
 
         {/* The ten thrones. */}
-        <section className="relative mx-auto mt-4 aspect-square w-full max-w-[360px] px-4">
+        <section ref={ringRef} className="cc-ring-in relative mx-auto mt-4 aspect-square w-full max-w-[360px] px-4">
           <div className="relative h-full w-full">
             {/* The turning rings, clipped to their circle (turned, their boxes would widen the page). */}
             <span aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-full">
@@ -186,6 +206,8 @@ export const ConcordHall: React.FC<{
               <span key={i} aria-hidden className="cc-mote pointer-events-none absolute rounded-full" style={{ left: `${m.x}%`, top: `${m.y}%`, width: m.size, height: m.size, animationDelay: `${m.delay}s` }} />
             ))}
             <Ties game={game} reach={reach} states={states} onTie={openPair} />
+            {flash && flashScene && <RingFlash key={flash.key} scene={flashScene} />}
+            {flash?.rank && <RankBanner key={`r${flash.key}`} title={flash.rank} />}
             <span aria-hidden className="cc-heart pointer-events-none absolute left-[36%] top-[36%] h-[28%] w-[28%] rounded-full" />
             <button
               type="button"
@@ -198,6 +220,7 @@ export const ConcordHall: React.FC<{
             {CONCORD_ORDER.map((id, i) => (
               <Throne
                 key={id}
+                index={i}
                 game={game}
                 id={id}
                 at={SPOT[i]}
@@ -232,8 +255,16 @@ export const ConcordHall: React.FC<{
           game={game}
           scene={playingScene}
           first={playing.first}
-          onAnswer={(i) => onHold(playingScene.id, i)}
-          onClose={() => setPlaying(null)}
+          onAnswer={(i) => {
+            if (playing.first) fresh.current = { id: playingScene.id, rank: concordRank(game)?.title };
+            onHold(playingScene.id, i);
+          }}
+          onClose={() => {
+            setPlaying(null);
+            const f = fresh.current;
+            fresh.current = null;
+            if (f) celebrate(f);
+          }}
         />
       )}
     </div>,
@@ -242,7 +273,7 @@ export const ConcordHall: React.FC<{
 };
 
 /** A throne on the ring: her portrait in her ink once she is sworn to you; before that, a dim seal. */
-const Throne: React.FC<{ game: GameState; id: string; at: { x: number; y: number }; on: boolean; ready: boolean; onTap: () => void }> = ({ game, id, at, on, ready, onTap }) => {
+const Throne: React.FC<{ game: GameState; id: string; index: number; at: { x: number; y: number }; on: boolean; ready: boolean; onTap: () => void }> = ({ game, id, index, at, on, ready, onTap }) => {
   const her = game.companions.find((c) => c.id === id);
   const sworn = stageAtLeast(maidenStage(game, id), "sworn");
   const ink = { "--cc-ink": maidenInk(id) } as React.CSSProperties;
@@ -252,7 +283,7 @@ const Throne: React.FC<{ game: GameState; id: string; at: { x: number; y: number
       onClick={onTap}
       aria-label={her?.name ?? id}
       className={cx("cc-throne absolute z-[1] h-[15%] w-[15%] min-h-[44px] min-w-[44px]", on && "cc-throne-on", !sworn && "cc-throne-off")}
-      style={{ left: `${at.x}%`, top: `${at.y}%`, ...ink }}
+      style={{ left: `${at.x}%`, top: `${at.y}%`, ...ink, "--d": `${0.1 + index * 0.07}s` } as React.CSSProperties}
     >
       {sworn && her?.portraitUrl ? (
         <span className="cc-throne-face block h-full w-full overflow-hidden rounded-full bg-[#15110d]">
@@ -289,7 +320,7 @@ const Ties: React.FC<{ game: GameState; reach: Set<string>; states: Map<string, 
   const drawn = [...pairs.entries()].filter(([, p]) => p.seen || p.reach);
   return (
     <>
-      <svg aria-hidden viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible">
+      <svg aria-hidden viewBox="0 0 100 100" className="cc-ties-in pointer-events-none absolute inset-0 h-full w-full overflow-visible">
         <defs>
           {drawn.map(([key, p]) => {
             const A = spotOf(p.a);
@@ -329,6 +360,30 @@ const Ties: React.FC<{ game: GameState; reach: Set<string>; states: Map<string, 
           );
         })}
       </svg>
+      {/* A couple sealed: a gold knot breathing at the middle of their line. */}
+      {drawn
+        .filter(([key]) => sealed.has(key))
+        .map(([key, p]) => {
+          const A = spotOf(p.a);
+          const B = spotOf(p.b);
+          return (
+            <span key={`k${key}`} aria-hidden className="cc-knot cc-knot-ring pointer-events-none absolute grid h-5 w-5 place-items-center rounded-[3px] font-heading text-[10px]" style={{ left: `${(A.x + B.x) / 2}%`, top: `${(A.y + B.y) / 2}%` }}>
+              緣
+            </span>
+          );
+        })}
+      {/* A tie ready to be made: a spark running from one throne to the other. */}
+      {drawn
+        .filter(([key, p]) => p.ready && !sealed.has(key))
+        .map(([key, p]) => {
+          const A = spotOf(p.a);
+          const B = spotOf(p.b);
+          return (
+            <span key={`r${key}`} aria-hidden className="cc-run pointer-events-none absolute inset-0" style={{ "--dx": `${B.x - A.x}%`, "--dy": `${B.y - A.y}%` } as React.CSSProperties}>
+              <span className="cc-spark absolute h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ left: `${A.x}%`, top: `${A.y}%` }} />
+            </span>
+          );
+        })}
       {/* A tie ready to be made: a gold bead at its middle. */}
       {drawn
         .filter(([key, p]) => p.ready && !sealed.has(key))
@@ -359,52 +414,55 @@ const Group: React.FC<{ game: GameState; kind: ConcordKind; list: ConcordSceneDe
           {seen}/{list.length}
         </span>
       </div>
-      <Stagger className="grid grid-cols-2 gap-2">
-        {list.map((s) => (
-          <Tile key={s.id} game={game} s={s} st={states.get(s.id) ?? { k: "seen" }} onPlay={() => onPlay(s)} />
-        ))}
-      </Stagger>
+      {kind === "couple" ? (
+        <Stagger className="space-y-2">
+          {couplesIn(list).map((steps) => (
+            <CoupleCard key={steps[0].members.join("_")} game={game} steps={steps} states={states} onPlay={onPlay} />
+          ))}
+        </Stagger>
+      ) : (
+        <Stagger className="grid grid-cols-2 gap-2">
+          {list.map((s) => (
+            <Tile key={s.id} game={game} s={s} st={states.get(s.id) ?? { k: "seen" }} onPlay={() => onPlay(s)} />
+          ))}
+        </Stagger>
+      )}
     </section>
   );
 };
 
 /** A scene's tile: its painting (or the two of them side by side), its name, who, and what it waits for. */
 const Tile: React.FC<{ game: GameState; s: ConcordSceneDef; st: SceneState; onPlay: () => void }> = ({ game, s, st, onPlay }) => {
-  const art = st.k !== "locked" ? sceneArt(s.id, true) : undefined;
   const open = st.k === "seen" || st.k === "ready";
   const chip = st.k === "seen" ? "Read again" : st.k === "ready" ? `Ready · ${costWords(s)}` : blockWords(game, s, st.block);
-  const tall = s.kind === "court";
+  const court = s.kind === "court";
   return (
     <button
       type="button"
       disabled={!open}
       onClick={onPlay}
       className={cx(
-        "cc-tile pressable relative block overflow-hidden rounded-lg text-left disabled:cursor-not-allowed",
-        tall ? "col-span-2 aspect-[16/9]" : "aspect-[4/3]",
+        "cc-tile cc-blend cc-blend-night pressable relative block overflow-hidden rounded-lg text-left disabled:cursor-not-allowed",
+        court ? "col-span-2 aspect-[16/7]" : "aspect-square",
         st.k === "ready" && "cc-tile-ready",
-        st.k === "locked" && "cc-tile-locked",
-        s.members.length <= 3 && st.k !== "locked" && "cc-tile-pair"
+        st.k === "seen" && "cc-tile-seen",
+        st.k === "locked" && "cc-tile-locked"
       )}
-      style={s.members.length <= 3 ? ({ "--ta": maidenInk(s.members[0]), "--tb": maidenInk(s.members[1]), "--tc": maidenInk(s.members[2] ?? s.members[0]) } as React.CSSProperties) : undefined}
+      style={inkVars(s.members)}
     >
-      {art ? (
-        <img src={art} alt="" decoding="async" loading="lazy" className={cx("absolute inset-0 h-full w-full object-cover", s.id.startsWith("huddle") ? "object-top" : "object-center", st.k === "near" && "brightness-[0.6]")} />
-      ) : st.k !== "locked" ? (
-        <PairPortraits game={game} members={s.members} small className={cx("absolute inset-0", st.k === "near" && "brightness-[0.6]")} />
-      ) : (
-        <span className="absolute inset-x-0 top-0 grid h-[42%] place-items-center">
-          <MemberSeals members={s.members} size={s.members.length > 3 ? 18 : 28} />
-        </span>
-      )}
-      <span aria-hidden className="cc-tile-shade absolute inset-0" />
-      {st.k === "ready" && <span aria-hidden className="cc-dot absolute right-2 top-2 h-2.5 w-2.5 rounded-full" />}
+      {/* No painting here: it waits inside the scene. Their pages married behind them, their flourishes, their faces. */}
+      <MarriedGround members={s.members} className={cx(st.k === "near" && "opacity-70", st.k === "locked" && "opacity-45")} />
+      <MarriedFrame members={s.members} />
+      <span className="absolute inset-x-0 top-0 flex justify-center pt-4">
+        <MemberFaces game={game} members={s.members} size={court ? 28 : s.members.length === 3 ? 36 : 42} overlap={court ? 0.16 : 0.14} dim={st.k === "locked" ? () => true : undefined} />
+      </span>
+      {st.k === "ready" && <span aria-hidden className="cc-dot absolute right-2.5 top-2.5 h-2.5 w-2.5 rounded-full" />}
       {st.k === "seen" && s.id.startsWith("kiss_") && (
-        <span aria-hidden className="cc-heart-seal absolute right-1.5 top-1.5 grid h-6 w-6 place-items-center rounded-[4px] font-heading text-[12px]">緣</span>
+        <span aria-hidden className="cc-heart-seal absolute right-2 top-2 grid h-6 w-6 place-items-center rounded-[4px] font-heading text-[12px]">緣</span>
       )}
-      <span className="absolute inset-x-0 bottom-0 p-2">
+      <span className="absolute inset-x-0 bottom-0 px-3 pb-2.5">
         <span className="line-clamp-2 block font-heading text-[14px] leading-tight text-white">{s.title}</span>
-        <span className="mt-0.5 block truncate text-[10.5px] font-semibold text-white/70">{s.members.length > 3 ? `${s.members.length} thrones` : namesOf(game, s.members)}</span>
+        <span className="mt-0.5 block truncate text-[10.5px] font-semibold text-white/70">{s.members.length > 3 ? "The whole court" : namesOf(game, s.members)}</span>
         <span className={cx("mt-1 inline-block max-w-full truncate rounded-full px-2 py-0.5 text-[10.5px] font-bold leading-tight", st.k === "ready" ? "cc-chip-ready" : "cc-chip")}>
           {st.k === "locked" && <InkIcon name="lock" size={9} className="-mt-px mr-1 inline" />}
           {chip}
@@ -424,19 +482,21 @@ export const ConcordCard: React.FC<{ game: GameState; now: number; onOpen: () =>
   const ready = concordReady(game, now).length;
   const seen = (game.concord?.seen ?? []).length;
   const courtSeen = CONCORD_SCENES.some((s) => s.kind === "court" && concordSeen(game, s.id));
-  const art = (courtSeen ? sceneArt("throne", true) : undefined) ?? sceneArt("banquet", true);
   return (
     <button type="button" onClick={onOpen} aria-label="The Concord" className="concord sv-card pressable relative block w-full overflow-hidden rounded-xl text-left" style={CONCORD_STYLE}>
       <span className="relative block aspect-[16/7] w-full overflow-hidden">
-        {art && <img src={art} alt="" decoding="async" loading="lazy" className={cx("absolute inset-0 h-full w-full object-cover", !seen && "brightness-[0.7]")} />}
-        <span aria-hidden className="sv-shade absolute inset-0" />
+        {/* No painting: the night court's own ground, its gold frame, a breathing heart behind its seal. */}
+        <span aria-hidden className="cc-card-ground absolute inset-0" />
+        <span aria-hidden className="cc-stars absolute inset-0" />
+        <span className="book-ink absolute inset-0"><ThemeFrame theme={BOOK_THEMES.chronicle} small /></span>
+        <span aria-hidden className="cc-heart absolute right-1 top-1/2 h-28 w-28 -translate-y-1/2 rounded-full" />
         {ready > 0 && (
           <>
             <span className="cc-chip-ready absolute right-2 top-2 rounded-full px-2 py-0.5 text-[10.5px] font-bold leading-tight">{ready === 1 ? "Summit ready" : `${ready} ready`}</span>
             <span aria-hidden className="cc-dot absolute left-3 top-3 h-2.5 w-2.5 rounded-full" />
           </>
         )}
-        <span className="absolute inset-x-0 bottom-0 flex items-end gap-3 p-3">
+        <span className="absolute inset-x-0 bottom-0 flex items-end gap-3 px-4 pb-3.5">
           <span className="min-w-0 flex-1">
             <span className="cc-gold block text-[10.5px] font-bold uppercase tracking-[0.26em]">Ten Thrones</span>
             <span className="block font-heading text-[21px] leading-tight text-white">The Concord</span>
@@ -447,24 +507,131 @@ export const ConcordCard: React.FC<{ game: GameState; now: number; onOpen: () =>
               <span style={{ transform: `scaleX(${CONCORD_MAX_WEIGHT ? weight / CONCORD_MAX_WEIGHT : 0})` }} />
             </span>
           </span>
-          <span className="cc-heart-seal grid h-10 w-10 shrink-0 place-items-center rounded-[5px] font-heading text-[20px]">合</span>
+          <span className={cx("relative grid h-11 w-11 shrink-0 place-items-center rounded-[5px] font-heading text-[21px]", courtSeen || seen ? "cc-heart-seal" : "cc-heart-seal-dim")}>合</span>
         </span>
       </span>
-      <span className="flex items-center justify-between gap-1 bg-[#15110d] px-3 py-2">
-        {CONCORD_ORDER.map((id) => {
-          const sworn = stageAtLeast(maidenStage(game, id), "sworn");
-          return (
-            <span
-              key={id}
-              aria-hidden
-              className={cx("grid h-6 w-6 place-items-center rounded-[4px] font-heading text-[12px]", sworn ? "cc-throne-glyph" : "cc-throne-sealed")}
-              style={{ "--cc-ink": maidenInk(id) } as React.CSSProperties}
-            >
-              {maidenGlyph(id)}
-            </span>
-          );
-        })}
+      <span className="flex items-center justify-center bg-[#15110d] px-3 py-2">
+        <MemberFaces game={game} members={[...CONCORD_ORDER]} size={28} overlap={0} alone className="w-full justify-between" dim={(id) => !stageAtLeast(maidenStage(game, id), "sworn")} />
       </span>
     </button>
   );
 };
+
+/** A group's couple scenes, step by step for each couple (their spark, their courting, their kiss). */
+function couplesIn(list: ConcordSceneDef[]): ConcordSceneDef[][] {
+  const by = new Map<string, ConcordSceneDef[]>();
+  for (const s of list) {
+    const key = s.members.join("_");
+    by.set(key, [...(by.get(key) ?? []), s]);
+  }
+  return [...by.values()];
+}
+
+const STEP_GLYPH = ["一", "二", "緣"];
+
+/**
+ * A couple, one card for their whole road: their two pages married behind them (their kiss's painting once it is
+ * shared), their seals with a thread between them, and the three steps beneath, each to read, to hold, or waiting.
+ */
+const CoupleCard: React.FC<{ game: GameState; steps: ConcordSceneDef[]; states: Map<string, SceneState>; onPlay: (s: ConcordSceneDef) => void }> = ({ game, steps, states, onPlay }) => {
+  const members = steps[0].members;
+  const kiss = steps.find((s) => s.id.startsWith("kiss_"));
+  const sealed = !!kiss && states.get(kiss.id)?.k === "seen";
+  const done = steps.filter((s) => states.get(s.id)?.k === "seen").length;
+  const ink = { "--ta": maidenInk(members[0]), "--tb": maidenInk(members[1]), "--tc": maidenInk(members[1]) } as React.CSSProperties;
+  return (
+    <section className={cx("cc-couple cc-blend cc-blend-night relative overflow-hidden rounded-lg", sealed && "cc-couple-sealed")} style={{ ...ink, ...inkVars(members) }}>
+      <div className="relative aspect-[16/7]">
+        <MarriedGround members={members} />
+        <MarriedFrame members={members} />
+        <span className="absolute inset-x-0 top-0 flex items-center justify-center gap-1.5 pt-4">
+          <MemberFaces game={game} members={[members[0]]} size={46} />
+          <span aria-hidden className={cx("cc-thread relative h-px w-12", done > 0 && "cc-thread-on", sealed && "cc-thread-gold")}>
+            {sealed && <span className="cc-knot absolute left-1/2 top-1/2 grid h-6 w-6 place-items-center rounded-[4px] font-heading text-[12px]">緣</span>}
+          </span>
+          <MemberFaces game={game} members={[members[1]]} size={46} />
+        </span>
+        <span className="absolute inset-x-0 bottom-0 flex items-center gap-2 px-3 pb-2.5">
+          <span className="min-w-0 flex-1 truncate font-heading text-[15px] leading-tight text-white">{namesOf(game, members)}</span>
+          <span className={cx("shrink-0 text-[11px] font-bold tabular-nums", sealed ? "cc-gold" : "text-white/70")}>{sealed ? "Sealed" : `${done}/${steps.length}`}</span>
+        </span>
+      </div>
+      <div className="grid grid-cols-3 gap-px bg-black/40">
+        {steps.map((s, i) => {
+          const st = states.get(s.id) ?? { k: "seen" as const };
+          const open = st.k === "seen" || st.k === "ready";
+          const words = st.k === "seen" ? "Read again" : st.k === "ready" ? costWords(s) : blockWords(game, s, st.block);
+          return (
+            <button
+              key={s.id}
+              type="button"
+              disabled={!open}
+              onClick={() => onPlay(s)}
+              className={cx("cc-step pressable flex min-h-[64px] min-w-0 flex-col items-start gap-0.5 px-2 py-2 text-left disabled:cursor-not-allowed", st.k === "ready" && "cc-step-ready", !open && "opacity-60")}
+            >
+              <span className="flex w-full items-center gap-1.5">
+                <span className={cx("grid h-5 w-5 shrink-0 place-items-center rounded-[3px] font-heading text-[11px]", st.k === "seen" ? "cc-heart-seal" : "cc-heart-seal-dim")}>{STEP_GLYPH[i] ?? i + 1}</span>
+                {st.k === "ready" && <span aria-hidden className="cc-dot h-2 w-2 rounded-full" />}
+                {st.k === "locked" && <InkIcon name="lock" size={10} className="text-white/50" />}
+              </span>
+              <span className="line-clamp-2 text-[12px] font-semibold leading-tight text-white">{s.title}</span>
+              <span className={cx("truncate text-[10.5px] font-semibold leading-tight", st.k === "ready" ? "cc-gold" : "text-white/55")} style={{ maxWidth: "100%" }}>
+                {words}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </section>
+  );
+};
+
+/**
+ * A first summit, seen on the ring as its scene closes: their thrones flare one after another, a spark runs the line
+ * between them (a gold knot blooms at its middle for a kiss); for the court, every throne flares round the ring.
+ */
+const RingFlash: React.FC<{ scene: ConcordSceneDef }> = ({ scene }) => {
+  const ids = scene.members.length > 3 ? [...CONCORD_ORDER] : scene.members;
+  const kiss = scene.id.startsWith("kiss_");
+  const A = spotOf(scene.members[0]);
+  const B = scene.members[1] ? spotOf(scene.members[1]) : A;
+  return (
+    <span aria-hidden className="pointer-events-none absolute inset-0 z-[2]">
+      {ids.map((id, i) => {
+        const at = spotOf(id);
+        return (
+          <span
+            key={id}
+            className={cx("cc-flare absolute h-[18%] w-[18%] rounded-full", kiss && "cc-flare-gold")}
+            style={{ left: `${at.x}%`, top: `${at.y}%`, "--cc-ink": maidenInk(id), animationDelay: `${0.25 + i * (ids.length > 3 ? 0.08 : 0.35)}s` } as React.CSSProperties}
+          />
+        );
+      })}
+      {scene.members.length === 2 && (
+        <span className="cc-run-once absolute inset-0" style={{ "--dx": `${B.x - A.x}%`, "--dy": `${B.y - A.y}%` } as React.CSSProperties}>
+          <span className={cx("cc-spark cc-spark-big absolute -translate-x-1/2 -translate-y-1/2 rounded-full", kiss && "cc-spark-gold")} style={{ left: `${A.x}%`, top: `${A.y}%` }} />
+        </span>
+      )}
+      {kiss && (
+        <span className="cc-knot cc-knot-bloom absolute grid h-9 w-9 place-items-center rounded-[5px] font-heading text-[17px]" style={{ left: `${(A.x + B.x) / 2}%`, top: `${(A.y + B.y) / 2}%` }}>
+          緣
+        </span>
+      )}
+      {scene.members.length > 3 && <span className="cc-court-ring absolute inset-[6%] rounded-full" />}
+    </span>
+  );
+};
+
+/** A new rank of the Concord, proclaimed over the ring: gold rays behind its name. */
+const RankBanner: React.FC<{ title: string }> = ({ title }) => (
+  <span className="cc-rank pointer-events-none absolute inset-0 z-[3] grid place-items-center">
+    <span className="relative grid place-items-center text-center">
+      <span aria-hidden className="cc-rank-rays absolute h-64 w-64 rounded-full" />
+      <span className="cc-rank-plate relative rounded-md px-5 py-3">
+        <span className="cc-gold block text-[10.5px] font-bold uppercase tracking-[0.3em]">The Concord</span>
+        <span className="mt-1 block font-heading text-[22px] leading-tight text-white">{title}</span>
+      </span>
+    </span>
+  </span>
+);
+

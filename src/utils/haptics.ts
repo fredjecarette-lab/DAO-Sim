@@ -154,6 +154,10 @@ export const P = {
   strike: "thud:0.9:0",
   breakthrough: "slowrise:1:0,thud:1:0,fall:0.7:90,tick:0.45:180,tick:0.3:160",
   breakFail: "slowrise:0.7:0,lowtick:1:40,lowtick:1:150,fall:0.5:120",
+  /** The Concord: its hall opening (a swell, a low settle), two faces meeting, a tie made. */
+  court: "slowrise:0.45:0,thud:0.5:0",
+  meet: "tick:0.4:0,click:0.9:70",
+  tie: "rise:0.45:0,click:0.85:0,tick:0.45:110",
 } as const;
 
 export const haptic = {
@@ -206,6 +210,15 @@ export const haptic = {
   heartbeat: () => play(P.heartbeat, 3, true),
   /** You strike (the threat card's blade). */
   slash: () => play(P.slash, 4),
+  /** The Concord's hall opens. */
+  court: () => play(P.court, 2),
+  /** Two (or three) of them meet on a scene's title card. */
+  meet: () => play(P.meet, 2),
+  /** A tie drawn on the ring after a first summit. */
+  tie: () => play(P.tie, 3),
+  /** Many arriving one after another (the ten thrones): ticks that grow. */
+  cascade: (n: number) =>
+    play(Array.from({ length: Math.max(1, Math.min(12, n)) }, (_, i) => `tick:${(0.3 + (0.6 * i) / Math.max(1, n - 1)).toFixed(2)}:${i ? 75 : 0}`).join(","), 2),
   /** A card turns over. */
   turn: () => play(P.turn, 1),
   success: () => play(P.success, 3),

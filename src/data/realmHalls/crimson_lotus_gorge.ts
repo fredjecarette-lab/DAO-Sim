@@ -118,7 +118,7 @@ export const REALM_HALL_CRIMSON_LOTUS_GORGE: RealmHallDef = {
       id: "chilian_t_first",
       title: "Who rules the marriage",
       stage: "wed",
-      text: "*She is lying across your chest in the spring, chin propped on her fists.* “By the custom of the Gorge, whoever wades into the wedding spring first rules the marriage.” *You remind her that you went in together.* “Exactly. So it’s still undecided, husband, and I intend to decide it.” *She walks two fingers up your throat.* “I’ve tried waking first. I’ve tried kneeling first, so you’d feel obliged to kneel after, and you did, and then I lost track of who was winning for most of an hour.” *Her laugh is low and warm against your skin.* “Captain Hong’s guards keep a ledger, you know. The odds are very close and very expensive.” *She leans down until her mouth hovers just over yours.* “I’ve put my whole treasury on myself, darling. Lose gracefully.”",
+      text: "*She is lying across your chest in the spring, chin propped on her fists.* “By the custom of the Gorge, whoever wades into the wedding spring first rules the marriage.” *You remind her that you went in together.* “Exactly. So it’s still undecided, husband, and I intend to decide it.” *She walks two fingers up your throat.* “I’ve tried waking first. I’ve tried kneeling first, so you’d feel obliged to kneel after, and you did, and then I lost track of who was winning for most of an hour.” *Her laugh is low and warm against your skin.* “Captain Hong’s guards keep a ledger on it, you know. They think I haven’t read it. I’ve corrected their arithmetic twice.” *She leans down until her mouth hovers just over yours.* “I’ve put my whole treasury on myself, darling. Lose gracefully.”",
     },
     {
       id: "chilian_t_cold",

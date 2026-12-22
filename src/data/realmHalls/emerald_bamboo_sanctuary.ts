@@ -180,7 +180,7 @@ export const REALM_HALL_EMERALD_BAMBOO_SANCTUARY: RealmHallDef = {
       {
         slot: "weapon",
         name: "First-Grove Heartwood Sword",
-        desc: "A flying sword cut from the heartwood of the first bamboo Song Heng ever planted, still faintly green at the core; it flies the hidden paths of his arrays, so a foe who chases it goes in circles until supper. Xuan Ji kept it wrapped in his formal robe for three years, and gives it to you because, she says, it has sulked in a cupboard long enough.",
+        desc: "A flying sword cut from the heartwood of the first bamboo Song Heng ever planted, still faintly green at the core; it flies the hidden paths of his arrays, so a foe who chases it goes in circles until supper. Xuan Ji kept it wrapped in his formal robe for three years; it is yours now, she says, because it has sulked in a cupboard long enough.",
         art: "A slender straight flying sword whose blade is polished green-gold bamboo heartwood with faint array lines glowing jade mint along it, a bamboo-node guard and a tassel of emerald silk, hovering slightly; cut out on a plain background, square icon.",
       },
       {

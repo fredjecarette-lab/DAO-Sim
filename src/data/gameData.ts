@@ -1117,7 +1117,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       help: {
         title: "Humble Lin Feng & Stand with Yun Xi",
         summary:
-          "You break Lin Feng's blockade without breaking him, and reopen the springs to the valley. Fairy Yun Xi bows, wary and grateful, and keeps Azure Mist open to you as an honoured ally.",
+          "You break Lin Feng's blockade without breaking him, and reopen the springs to the valley. The valley keeps its guardian and its springs, and Azure Mist stays open to you as an honoured ally.",
         stones: 90,
         fame: 26,
         righteous: 14,
@@ -1125,7 +1125,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       takeover: {
         title: "Outplay Lin Feng & Win Yun Xi's Trust",
         summary:
-          "You let Lin Feng's own arrogance expose him before the valley elders, and stand smiling while his followers scatter. Fairy Yun Xi, seeing who truly protected her wards, chooses to pledge Azure Mist's tribute to Cloudpeak.",
+          "You let Lin Feng's own arrogance expose him before the valley elders, and stand smiling while his followers scatter. Fairy Yun Xi, who watched every move from the stands, chooses to pledge Azure Mist's tribute to Cloudpeak.",
         stones: 120,
         influence: 18,
         righteous: 4,
@@ -1171,7 +1171,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       help: {
         title: "Unmask Chu Tianming & Stand with Chi Lian",
         summary:
-          "You break the charm's hold on the Gorge ahead of the man himself: every guard and courtesan his luck has already turned learns to see through it. Chi Lian raises a crimson goblet to you and leaves her palace open whenever twilight falls.",
+          "You break the charm's hold on the Gorge ahead of the man himself: every guard and courtesan his luck has already turned learns to see through it. The Gorge stays Chi Lian’s, as it has been for three hundred years, and her steam has a little less pink in it.",
         stones: 165,
         fame: 32,
         righteous: 14,
@@ -1179,7 +1179,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       takeover: {
         title: "Steal the Wanderer's Scene",
         summary:
-          "You take the seat beside the demoness that the Script reserved for Chu Tianming and drink her wine in it, so that whenever he arrives for his fated meeting, he will find it filled. Amused beyond measure, Chi Lian chooses the more interesting man and rules the Gorge under Cloudpeak's banner.",
+          "You take the seat beside the demoness that the Script reserved for Chu Tianming and drink her wine in it, so that whenever he arrives for his fated meeting, he will find it filled. Chi Lian, amused beyond measure, rules the Gorge under Cloudpeak's banner.",
         stones: 220,
         influence: 26,
         righteous: 4,
@@ -1233,7 +1233,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       takeover: {
         title: "Outbid Heaven & Win the Princess's Favour",
         summary:
-          "You outbid Fang Yi lot after lot until the whole Golden Vault is laughing at him, and he walks out swearing the next auction will be different. Princess Feng Zhi, who appreciates a better player, chooses to share the city's ledgers with you.",
+          "You outbid Fang Yi lot after lot until the whole Golden Vault is laughing at him, and he walks out swearing the next auction will be different. Princess Feng Zhi, who has never been outbid in her own city, watches it happen to someone else with real pleasure, and opens the city's ledgers to you.",
         stones: 340,
         influence: 36,
         righteous: 5,
@@ -1279,7 +1279,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       help: {
         title: "Heal the Springs & Protect the Gardens",
         summary:
-          "You prove the heaven-sent cauldron has been drinking the Sanctuary dry, and purify the springs with your own hands. Matron Xuan Ji presses a jade pass into your palm and welcomes you at any hour.",
+          "You prove the heaven-sent cauldron has been drinking the Sanctuary dry, and purify the springs with your own hands. Matron Xuan Ji's pavilion is open to you at any hour.",
         stones: 380,
         fame: 58,
         righteous: 18,
@@ -1333,7 +1333,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       help: {
         title: "Break the Prophecy & Honour the Snow Queen",
         summary:
-          "You break the nobles who rallied to Qin Haoran and tear down the star-readers' proclamation before the court, so that the destined duel, when it comes, decides nothing the Queen has not already decided. Queen Leng Shuang inclines her silver crown and grants you free entry to her palace.",
+          "You break the nobles who rallied to Qin Haoran and tear down the star-readers' proclamation before the court, so that the destined duel, when it comes, decides nothing the Queen has not already decided. Frostveil's gates stand open to you.",
         stones: 560,
         fame: 82,
         righteous: 20,
@@ -1341,7 +1341,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       takeover: {
         title: "Win the Unwritten Duel & the Queen's Alliance",
         summary:
-          "Qin Haoran is beaten on the lake of the ninth snowfall, before the frozen court, in a bout no star bothered to write; he rises with his destined duel still ahead of him and half his nobles gone. When they turn to you instead, Queen Leng Shuang meets your eyes, decides she prefers an ally she chose to a consort she was assigned, and binds Frostveil to Cloudpeak.",
+          "His champions are beaten on the lake of the ninth snowfall, before the frozen court, in a bout no star bothered to write, and Qin Haoran walks off the ice with his destined duel still ahead of him and half his nobles gone. When they turn to you instead, Queen Leng Shuang meets your eyes, decides she prefers an ally she chose to a consort she was assigned, and binds Frostveil to Cloudpeak.",
         stones: 720,
         influence: 52,
         righteous: 6,
@@ -1371,7 +1371,7 @@ export const REALM_TARGETS: RealmTarget[] = [
     linkedCompanionId: "fengling",
     minChapter: 7,
     miniStory:
-      "Duan Lie broke out of a slave pit remembering a past life as a god of war, and the Ashen Blade Wastes have not stopped burning since. His legions march on War-Queen Feng Ling's volcanic fortress, certain the Script has promised him her surrender. Feng Ling, conqueror of twelve mercenary banners, has never surrendered to anyone.",
+      "Duan Lie broke out of a slave pit remembering a past life as a god of war, and the Ashen Blade Wastes have not stopped burning since. He has camped his legion beneath War-Queen Feng Ling's volcanic fortress, certain the Script has promised him her surrender and her twelve banners. Feng Ling, conqueror of twelve mercenary banners, has never surrendered to anyone.",
     recommendedPower: 1450,
     enemyMaxHp: 2150,
     enemyAtk: 165,
@@ -1387,7 +1387,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       help: {
         title: "Break the Siege & Forge an Iron Pact",
         summary:
-          "Side by side with Feng Ling's war-host you break the war-god's siege of her fortress and send his vanguard reeling back across the black sand. Her fortress feasts in your honour whenever you return.",
+          "Side by side with Feng Ling's war-host you break the camp the war-god pitched beneath her walls, and his freed legion scatters back across the black sand. Her fortress feasts in your honour whenever you return.",
         stones: 840,
         fame: 112,
         righteous: 22,
@@ -1395,7 +1395,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       takeover: {
         title: "Turn the War-God's Charge & Earn the War-Queen",
         summary:
-          "You meet Duan Lie at the head of his army and turn his charge in front of it, which his borrowed memories swear has never happened. Feng Ling, who respects nothing but strength, plants her banner beside yours of her own free will.",
+          "You meet Duan Lie on the plain he was promised and turn his charge in front of his own legion, which his borrowed memories swear has never happened. Feng Ling, who respects nothing but strength, plants her banner beside yours of her own free will.",
         stones: 1100,
         influence: 68,
         righteous: 6,
@@ -1405,7 +1405,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       destroy: {
         title: "Raze the Forges & Melt the Treasury",
         summary:
-          "You sack the forges the Script lit for the war-god’s legion and drain their vein in crimson flame. His army marches to the promised battlefield with blunt blades and empty purses; the Wastes’ widows and smiths, who never wanted his war, keep their homes.",
+          "You sack the forges the Script lit for the war-god’s legion and drain their vein in crimson flame. His legion leaves the promised plain with blunt blades and empty purses; the Wastes’ widows and smiths, who never wanted his war, keep their homes.",
         stones: 1850,
         herbs: 15,
         dread: 135,
@@ -1441,7 +1441,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       help: {
         title: "Break the Coup & Stabilise the Abyss",
         summary:
-          "You trace the hand behind Ye Xuan's rise up to the clouds and lay the proof where Empress Ye Mo can read it. The rebellion will still have its night, but now the throne knows its every move. Empress Ye Mo, lounging on her obsidian seat, declares her palace forever open to you.",
+          "You trace the hand behind Ye Xuan's rise up to the clouds and lay the proof where Empress Ye Mo can read it. The rebellion that was meant to crown him ends at her feet instead, and the throne stays hers, and knows it.",
         stones: 1180,
         fame: 135,
         righteous: 24,
@@ -1549,7 +1549,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       help: {
         title: "Free the Observatory & Shield Xing Lan",
         summary:
-          "You break the Grand Astrologer's charts before the whole Court. Saintess Xing Lan steps out of her observatory for the first time in centuries and leaves its doors open to you.",
+          "You break the Grand Astrologer's charts before the whole Court. The observatory sealed ‘for her protection’ stands open, and so does Starfall to you.",
         stones: 2200,
         fame: 245,
         righteous: 34,
@@ -1557,7 +1557,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       takeover: {
         title: "Rewrite the Charts & Win Xing Lan's Alliance",
         summary:
-          "You take the Astrologer's mandate charts and redraw them in your own hand. Xing Lan reads your version twice, asks very politely whether you would draft the next one too, and places the Court beside Cloudpeak.",
+          "You take the Astrologer's mandate charts and redraw them in your own hand. The Court wakes to find that its Heaven has a new draughtsman, and Saintess Xing Lan places it beside Cloudpeak.",
         stones: 2900,
         influence: 135,
         righteous: 8,
@@ -1603,7 +1603,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       help: {
         title: "Break the Siege & Stand beside Chi Yue",
         summary:
-          "The siege breaks: the Echo Legion's front ranks come apart into ink and ash, and the rest fall back up the wound to wait for the heroes whose faces they wear. Matriarch Chi Yue raises a scarlet chalice from her throne and seals a covenant with your sect.",
+          "The siege breaks: the Echo Legion's front ranks come apart into ink and ash, and the rest fall back up the wound to wait for the heroes whose faces they wear. Matriarch Chi Yue seals a covenant with your sect before her whole court of exiles.",
         stones: 3100,
         fame: 340,
         righteous: 35,
@@ -1611,7 +1611,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       takeover: {
         title: "Scatter the Echoes & Win the Eclipse Crown",
         summary:
-          "You unmake the legion's vanguard before her walls, and the rest withdraw up the scar to wait for their heroes. Chi Yue, who has not been impressed in ten thousand years, laughs softly and chooses to share the Eclipse with the one rebel who might finish what she started.",
+          "You unmake the legion's vanguard before her walls, and the rest withdraw up the scar to wait for their heroes. Chi Yue chooses to share the Eclipse with the one rebel who might finish what she started.",
         stones: 4100,
         influence: 175,
         righteous: 10,
@@ -1621,7 +1621,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       destroy: {
         title: "Swallow the Eclipse Core",
         summary:
-          "You devour the blood-core the Script used to raise the Echo Legion, and its borrowed armies fall silent in their ranks. Terror echoes through every immortal court; the Abyss’s own people stand under their red sky, free of a war that was written for them.",
+          "You devour the blood-core the Script used to raise the Echo Legion, and its borrowed armies fall silent in their ranks. Terror echoes through every immortal court; the Abyss’s own people stand under a sky gone dull, free of a war that was written for them.",
         stones: 6800,
         herbs: 38,
         dread: 380,

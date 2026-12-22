@@ -11,7 +11,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       choices: [
         { label: "Let her bite first", tone: "right", r: 2, qi: 18, trust: 4, msg: "She bit with enormous ceremony, got sugar on her chin, and declared the hawthorn a minor triumph." },
         { label: "Steal the first bite, grinning", tone: "demon", d: 2, qi: 20, affection: 5, msg: "High treason, she called it, then took her next bite from exactly where yours had been." },
-        { label: "Ask after Old Pang", tone: "neutral", qi: 22, affection: 2, trust: 3, msg: "Retired fat and rich to a lantern street, she said, and still sending her pickles every new year." },
+        { label: "Ask after Old Pang", tone: "neutral", qi: 22, affection: 2, trust: 3, msg: "Buried under his old hawthorn stall, she said, and she still buys a stick there every year on the day he died." },
       ],
     },
     {

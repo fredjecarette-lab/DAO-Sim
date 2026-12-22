@@ -28,7 +28,7 @@ export const OATH_3: Record<string, MaidenOathWriting> = {
             "*The water clock empties. A minister sways on his feet. Beyond the wall a star-beast howls at the new light, and gives up.*\n\n" +
             "“Ten years,” the Queen says at last, and the court flinches at her voice. “No one has stood there an hour without begging, threatening or proposing.”\n\n" +
             "“I had nothing to ask that the wall hadn’t asked for me. It buys me the right to stand here again tomorrow.” *You bow, exactly as deep as one sovereign bows to another.* “And to be silent with you, if you’d rather.”\n\n" +
-            "*Something moves behind the ice of her face and is put away.* “Kneel…” *She stops. The court has never once heard her stop.* “…Tomorrow. That is all.” *By the door, Ying Xue forgets to stop grinning.*",
+            "*Something moves behind the ice of her face and is put away.* “Kneel…” *She stops. The court has not heard her stop before.* “…Tomorrow. That is all.” *By the door, Ying Xue forgets to stop grinning.*",
         },
       ],
       // II. The Destined Duel
@@ -46,8 +46,8 @@ export const OATH_3: Record<string, MaidenOathWriting> = {
           text:
             "*At midnight she receives you on the ice terrace, the Snow Guard ringed at the balustrade with starsteel drawn.* “The court says you are a guest with deep pockets. Show Us otherwise.”\n\n" +
             "You let your aura out, a little. The frost curls away from your feet in a perfect circle, every blade on the terrace rings like a struck bell, and Captain Ruan lowers his unbidden. “Adequate,” says the Queen, knuckles white on her sceptre.\n\n" +
-            "So you tell her where the borrowed luck will strike. The seventh exchange. The sun clearing the eastern peak into her eyes. An old seam in the stone under her left heel. A stroke from her left that Wei Gao has never once practised, because Heaven will guide his wrist.\n\n" +
-            "“Why give Us this?” “Because a queen should know where she was written to fall.”",
+            "So you tell her where the borrowed luck will strike. The seventh exchange. The sun clearing the eastern peak into her eyes. An old seam in the stone under her left heel. A stroke from her left that Wei Gao has never practised, because Heaven will guide his wrist.\n\n" +
+            "“Why give Us this?”\n\n“Because a queen should know where she was written to fall.”",
         },
         {
           title: "Dawn on the Ice",
@@ -80,7 +80,7 @@ export const OATH_3: Record<string, MaidenOathWriting> = {
             "You don’t take her hand. You don’t kneel. You stand on the far side of the fire, as you stood on the ice that first hour, and ask.\n\n" +
             "“Leng Shuang. Will you swear yourself to me? Keep your crown, keep your realm, keep your silences when you like them. But stand with me.”\n\n" +
             "The quiet that follows is long enough for the lotuses to blacken in the cauldron. You don’t break it. You never have.\n\n" +
-            "She comes round the table. Her gauntleted hand rises to your face and stops a breath from your cheek, close enough that you feel the cold of the starsteel, and her eyes drop for one moment to your mouth. “Not yet,” she says, very low. “The rite first. We do things in order.” *She does not lower her hand at once.*",
+            "She comes round the table. Her gauntleted hand rises to your face and stops short of your cheek, close enough that you feel the cold of the starsteel, and her eyes drop for one moment to your mouth. “Not yet,” she says, very low. “The rite first. We do things in order.” *She does not lower her hand at once.*",
         },
         {
           title: "Bare-Handed",
@@ -100,8 +100,8 @@ export const OATH_3: Record<string, MaidenOathWriting> = {
       destroy:
         "*The star-readers’ altar dies with a sound like a glacier breaking; every pylon on the ice goes dark at once, and the frost on the throne room floor cracks from wall to wall.* *The Queen does not look at the cracks. She looks at you.* “You have broken the engine that wrote Us,” *she says, very quietly.* “Its altar, its readers, its tower. Good.” *A silence, measured to the heartbeat.* “You did it on Our ice, before Our people, and you did not ask. Frostveil will need a long winter to forgive the noise.” *She turns her back on you. In Frostveil that is not an insult. It is a sentence, and she has not yet said how long.*",
     },
-    swornTitle: "Queen of Frostveil, in your name",
-    swornLine: "“By the hearth no winter reaches, I give my bare hand to you. My crown, my realm: yours. I have chosen.”",
+    swornTitle: "Queen of Frostveil, bare-handed",
+    swornLine: "“By the hearth no winter reaches, I give my bare hand to you. My crown and my realm stay mine, and answer to you. I have chosen.”",
   },
 
   /* ================================================================ Empress Ye Mo · Velvet Abyss */
@@ -114,24 +114,24 @@ export const OATH_3: Record<string, MaidenOathWriting> = {
           text:
             "*Every guest of the Obsidian Throne walks the length of the Hall of Gifts beneath twelve gilded cages, empty on their chains, and every guest is watched.* Ministers look at the floor. Envoys look at the throne. An Alliance elder once looked up and laughed; Yan Luo still keeps his hat.\n\n" +
             "You walk beneath them at an easy pace. Halfway, you look up once, at the oldest cage, and then at her. Empress Ye Mo, chin on her hand, stops smiling for exactly as long as it takes you to reach the steps.\n\n" +
-            "“The Abyss’s tribute,” Yan Luo announces, as your chests of Spirit Stones are opened on the black glass. “Paid in full.” “Everyone pays to stay,” says the Empress. “What are you paying for, villain?”\n\n" +
+            "“The Abyss’s tribute,” Yan Luo announces, as your chests of Spirit Stones are opened on the black glass. “Paid in full.”\n\n“Everyone pays to stay,” says the Empress. “What are you paying for, villain?”\n\n" +
             "“A seat at your board.”",
         },
         {
           title: "Three Games",
           text:
             "*She has the chessboard set beside the throne, under the violet lanterns, and the court arranged to watch.* “Until dawn,” she says. “We get bored at dawn.”\n\n" +
-            "The first game you win, cleanly, in a hundred and twelve moves. The hall goes very still. Ye Mo laughs, delighted, and fills your cup with her own hand.\n\n" +
-            "The second she wins, and not because you let her: she lays a trap thirty moves deep and smiles at you over it like a cat over a fishpond. You concede with a bow. “Beautiful.” “We know.”\n\n" +
+            "The first game you win, cleanly, in a hundred and twelve moves. Yan Luo looks up from his axe. Ye Mo laughs, delighted, and fills your cup with her own hand.\n\n" +
+            "The second she wins, and not because you let her: she lays a trap thirty moves deep and smiles at you over it like a cat over a fishpond. You concede with a bow. “Beautiful.”\n\n“We know.”\n\n" +
             "The third runs past the last bell, past the guttering lanterns, into a position so balanced that one stone will decide it. The move is hers. She looks at the board a long while, and her smile goes somewhere private.",
         },
         {
           title: "The First Mark",
           text:
-            "Then she sweeps it away. One gilded hand across the board, and the stones go clattering over the edge and across the black glass, white and black skittering under the courtiers’ hems. Nobody breathes.\n\n" +
+            "Then she sweeps it away. One gilded hand across the board, and the stones go clattering over the edge and across the black glass, white and black skittering under the courtiers’ hems. Nobody bends to pick one up.\n\n" +
             "“There,” says the Empress. “Now no one lost.”\n\n" +
             "“You would have.”\n\n" +
-            "“Would I?” *Her eyes are bright and wide awake, the eyes of a woman who has not been surprised in a very long time.* “Don’t tell me. We forbid it.” *From her sleeve she takes a small ivory tablet, smooth and blank, and scores one mark across it with her nail. She does not explain.* “Come back, villain. Someone in this palace ought to surprise us, and it plainly isn’t going to be the hero.”",
+            "“Would I?” *Her eyes are bright and wide awake, the eyes of a woman who has just found something new in her own palace.* “Don’t tell me. We forbid it.” *From her sleeve she takes a small ivory tablet, smooth and blank, and scores one mark across it with her nail. She does not explain.* “Come back, villain. Someone in this palace ought to surprise us, and it plainly isn’t going to be the hero.”",
         },
       ],
       // II. The Morning After
@@ -166,7 +166,7 @@ export const OATH_3: Record<string, MaidenOathWriting> = {
             "*Night in the Hall of Gifts. The court has been sent away; the lanterns burn low.* You light the Velvet Lotus Incense beneath the empty cages, and the violet smoke climbs the chains and drifts between the gilded bars as if looking for whoever used to be inside.\n\n" +
             "Ye Mo watches it rise. She has dressed for tonight in violet and black, no gold at all, and she stands with her back to the obsidian throne as if it were only a chair.\n\n" +
             "“That one,” she says, and points with one gilded nail at the oldest cage, the smallest, its door hanging a little crooked. “That one was mine.”\n\n" +
-            "That is all she says. You don’t ask. She notices that you don’t, and something in her face goes very quiet.",
+            "That is all she says. You don’t ask. She notices that you don’t, and lets you see her notice.",
         },
         {
           title: "The Law of Gifts",
@@ -176,10 +176,10 @@ export const OATH_3: Record<string, MaidenOathWriting> = {
             "“So I am inventing a fourth way. Yan Luo. Shu Yao. Fox, stop hiding behind that pillar. Witness.” Yan Luo kneels with the axe across his knees. Blue lanterns drift in. Mei Ying steps out, scowling, in the Empress’s earrings.",
         },
         {
-          title: "A Breath Apart",
+          title: "Not Under the Cages",
           text:
             "She crosses the black glass to you, slowly, the smoke parting round her. One gilded nail finds your chin and tilts it up, the way she has tilted a hundred courtiers’ faces before deciding whether to keep them.\n\n" +
-            "“You could have had my throne,” she murmurs. “And the cages. And me in one of them. Anyone else would have tried.” *Her mouth is a breath from yours; the incense is in her hair.* “Why didn’t you?”\n\n" +
+            "“You could have had my throne,” she murmurs. “And the cages. And me in one of them. Anyone else would have tried.” *She is close enough that the incense in her hair is in yours.* “Why didn’t you?”\n\n" +
             "“Because a gift is worth nothing. A choice is worth an empire.”\n\n" +
             "For a moment she doesn’t move at all. Then she laughs, softly, without closing the distance, and steps back. “Not under the cages,” she says, a little unsteadily. “I won’t have them watching that. Later, villain. Somewhere I choose.”",
         },
@@ -199,7 +199,7 @@ export const OATH_3: Record<string, MaidenOathWriting> = {
       takeover:
         "*She reads the tribute ledger you set before her, signs it with a gilded nail dipped in ink, and slides it back.* “The Abyss has taken tribute for twelve centuries. We suppose we should see how the other side lives.” *A slow smile.* “Cloudpeak gets the vaults. Don’t imagine it gets us.”",
       destroy:
-        "*The Cardinal’s violet spires burn behind her, and every shrine the Script raised in her city with them, and she watches without blinking, one hand white on the arm of the throne.* “The bazaar is untouched. Our people are untouched. You burned only what Heaven built here.” *Her voice is perfectly calm.* “And you never asked Us which of it We wanted burned. Twelve centuries We have let no one decide for the Abyss, villain: not Heaven, and not you.” *She does not rise.* “We remember everything. Go, before We remember you fondly.”",
+        "*The Cardinal’s violet spires burn behind her, and every shrine the Script raised in her city with them, and she watches without blinking, one hand white on the arm of the throne.* “The bazaar is untouched. Our people are untouched. You burned only what Heaven built here.” *Her voice is perfectly calm.* “And you chose which of it burned. In Our city. Twelve centuries We have let no one decide for the Abyss, villain: not Heaven, and not you.” *She does not rise.* “We remember everything. Go, before We remember you fondly.”",
     },
     swornTitle: "Velvet Empress, of her own choosing",
     swornLine: "“I came into this hall carried. I give myself to you walking, because I chose it, and no one else could have made me.”",

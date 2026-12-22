@@ -36,15 +36,15 @@ export const OATH_4: Record<string, MaidenOathWriting> = {
       [
         {
           title: "By Lamplight",
-          text: "*On the third night you find her alone in the war tent, the tiger pelt kicked aside, a bolt of red silk across her knees and her tongue between her teeth. Her phoenix is already stitched on the left. On the right, half done and leaning like a drunk, is your sigil.*\n\n“Don’t.” *She doesn’t look up.* “Touch that needle and I’ll sew your hand to the pole.”\n\n“The seam is crooked.”\n\n“The seam is mine.” *She hauls you down by the collar to hold the half-made sigil against your face, squints from one to the other, nose to nose, and lets you go a breath short of anything else.* “Close enough. Every banner out there I took off a dead man. Nobody had this one before me. So it’s ugly. Sit.”",
+          text: "*On the third night you find her alone in the war tent, the tiger pelt kicked aside, a bolt of red silk across her knees and her tongue between her teeth. Her phoenix is already stitched on the left. On the right, half done and leaning like a drunk, is your sigil.*\n\n“Don’t.” *She doesn’t look up.* “Touch that needle and I’ll sew your hand to the pole.”\n\n“The seam is crooked.”\n\n“The seam is mine.” *She hauls you down by the collar to hold the half-made sigil against your face, squints from one to the other, nose to nose, and lets you go just short of anything else.* “Close enough. Every banner out there I took off a dead man. Nobody had this one before me. So it’s ugly. Sit.”",
         },
         {
-          title: "Red Thread",
+          title: "Sewn in Red",
           text: "*Near midnight she runs out of gold thread and reaches, without a pause, for a skein of red. The other red thread, Heaven’s, still hangs from her wrist. It has grown thin since the campaign. It is still there.*\n\n“I feel it, you know.” *The needle goes in.* “A hook in the gut whenever his name’s said. Like someone’s already decided which way I fall.” “So I sew with red. If Heaven wants to tie me up in it, I’ll use it on my own banner.”\n\n*She bites off a length and looks at you at last.* “Straight answer, no long words. Is this an oath, or a surrender in a better hat?”\n\n“An oath. Kneeling is what Heaven wants from you, and I have never once wanted what Heaven wants.”",
         },
         {
           title: "Before the Legions",
-          text: "*At dusk the legions stand beneath the fortress walls, twelve banners in twelve blocks, torches running along the battlements like a lit fuse. On a stone altar before them the crooked banner lies spread, and beside it a bronze censer waits.*\n\n*You light the Velvet Lotus Incense. Its smoke rolls purple and heavy over the red silk, over the phoenix and your sigil and every bad stitch between them, and the field goes so quiet you can hear the forges breathing underground.*\n\n*Feng Ling stands in full armour, the needle still stuck through her collar where she forgot it. Captain Bao, eighteen years her man, clears his throat to speak for the banners. One look stops him.*\n\n“No. Nobody speaks for me tonight. That’s the whole point.”",
+          text: "*At dusk the legions stand beneath the fortress walls, twelve banners in twelve blocks, torches running along the battlements like a lit fuse. On a stone altar before them the crooked banner lies spread, and beside it a bronze censer waits.*\n\n*The Velvet Lotus Incense you brought goes into the censer, and its smoke rolls purple and heavy over the red silk, over the phoenix and your sigil and every bad stitch between them, and the field goes so quiet you can hear the forges breathing underground.*\n\n*Feng Ling stands in full armour, the needle still stuck through her collar where she forgot it. Captain Bao, eighteen years her man, clears his throat to speak for the banners. One look stops him.*\n\n“No. Nobody speaks for me tonight. That’s the whole point.”",
         },
         {
           title: "Tied Off",
@@ -53,12 +53,12 @@ export const OATH_4: Record<string, MaidenOathWriting> = {
       ],
     ],
     verdict: {
-      help: "*She tosses you a wineskin across the wreck of the war-god’s siege lines.* “Allies, then. Good. I’d hate to owe you anything bigger.” *A grin.* “Drink first, villain. We argue terms later, and I win them.”",
+      help: "*She tosses you a wineskin across the wreck of the war-god’s camp.* “Allies, then. Good. I’d hate to owe you anything bigger.” *A grin.* “Drink first, villain. We argue terms later, and I win them.”",
       takeover: "*She reads the tribute terms once, slowly, lips moving, then plants her sabre in the black glass beside your banner.* “The Wastes pay their debts. Tribute it is.” *Her eyes narrow.* “But I count it myself, and you’re my creditor, villain, not my master.”",
-      destroy: "*She watches the war-god’s forges go dark under your crimson flame, every furnace Heaven lit to arm his legion dying one by one, and does not move.* “Not a smith hurt. I counted.” *The imperial cold settles over her.* “You broke his war in a night, villain, and you did it without me. I’d have marched beside you. You never asked.” *She turns her back.* “The Wastes stand. I stand. Not with you.”",
+      destroy: "*She watches the war-god’s forges go dark under your crimson flame, every furnace Heaven lit to arm his legion dying one by one, and does not move.* “Not a smith hurt. I counted.” *The imperial cold settles over her.* “You broke his war in a night, villain, and you did it without me. I’d have marched beside you. You kept the whole fight for yourself.” *She spits into the ash.* “The Wastes stand. I stand. Not with you.”",
     },
     swornTitle: "War-Queen of the Thirteenth Banner",
-    swornLine: "“Heaven wrote me kneeling. I’d rather march. Your war is my war now, banner beside banner, and the Wastes stay mine.”",
+    swornLine: "“I don’t kneel. I march, and your war is mine now, banner beside banner. The Wastes stay mine.”",
   },
 
   /* ================================================================ Empress Hua Qing · Upper Realm Sovereign Citadel */
@@ -71,11 +71,11 @@ export const OATH_4: Record<string, MaidenOathWriting> = {
         },
         {
           title: "The Question",
-          text: "“I have no petition. I have a question.” *You let the hall wait for it.* “Your Dao partner. What was his name?”\n\n*Nobody breathes. Grand Chancellor Lü drops a scroll and does not dare pick it up. The Empress lifts one finger, and the whole court files out, silk whispering, until only the clouds remain.*\n\n“It was never forbidden,” *she says at last.* “The week of the funeral a minister said it in my hearing, and I flinched. Once.” *Her voice is perfectly level.* “A court learns very quickly what makes an Empress flinch. For a thousand years no one has said it. Myself included.”",
+          text: "“I have no petition. I have a question.” *You let the hall wait for it.* “Your Dao partner. What was his name?”\n\n*The court forgets its protocol all at once. Grand Chancellor Lü drops a scroll and does not dare pick it up. The Empress lifts one finger, and the whole court files out, silk whispering, until only the clouds remain.*\n\n“It was never forbidden,” *she says at last.* “The week of the funeral a minister said it in my hearing, and I flinched. Once.” *Her voice is perfectly level.* “A court learns very quickly what makes an Empress flinch. For a thousand years no one has said it. Myself included.”",
         },
         {
           title: "Written First",
-          text: "*She does not say it now. She dips one fingertip in the cold ash of the incense burner and writes on the jade arm of the Cloud Throne: two characters, not in her own exacting calligraphy but in a clumsy, blotted hand. His, you realise, copied from memory. Wen Jue.*\n\n“In the Upper Heavens nothing that matters is spoken before it is written.” *She looks at the name a long moment, then wipes it away with the edge of her sleeve.* “There. It has been written. The speaking can wait for a day I choose.”\n\n*She settles back, every inch the Empress again.* “I shall not thank you for asking.” *A pause, precise as a brushstroke.* “I shall remember that you did. Come back tomorrow.”",
+          text: "*She does not say it now. She dips one fingertip in the cold ash of the incense burner and writes on the jade arm of the Cloud Throne: two characters, not in her own exacting calligraphy but in a clumsy, blotted hand. His, you realise, copied from memory. Wen Jue.*\n\n“In the Upper Heavens nothing that matters is spoken before it is written.” *She looks at the name while the incense burns down a finger’s width, then wipes it away with the edge of her sleeve.* “There. It has been written. The speaking can wait for a day I choose.”\n\n*She settles back, every inch the Empress again.* “I shall not thank you for asking.” *A pause, precise as a brushstroke.* “I shall remember that you did. Come back tomorrow.”",
         },
       ],
       [
@@ -99,7 +99,7 @@ export const OATH_4: Record<string, MaidenOathWriting> = {
         },
         {
           title: "The Script’s Page",
-          text: "*The ministers are dismissed; the Cloud Hall empties to its farthest pillar. You light the Velvet Lotus Incense, and violet smoke threads between the dragon-carved columns and the phoenix screens.*\n\n*Fate Sight shows you what she has always suspected and never seen: a thread running from her crown, down the length of the hall and the Verdict Stair, towards the Saint-Son Heaven promised it to. On the Script’s page she lifts the crown from her own head, sets it on a boy’s, and retires, moved.*\n\n“Tell me what you see,” *she says.* *You tell her.*\n\n“Moved,” *she repeats.* “By a boy.” *Dry as old paper:* “Heaven has never once met me.”",
+          text: "*The ministers are dismissed; the Cloud Hall empties to its farthest pillar. The Velvet Lotus Incense you carried up the Stair burns in her own small bronze burner, and violet smoke threads between the dragon-carved columns and the phoenix screens.*\n\n*Fate Sight shows you what she has always suspected and never seen: a thread running from her crown, down the length of the hall and the Verdict Stair, towards the Saint-Son Heaven promised it to. On the Script’s page she lifts the crown from her own head, sets it on a boy’s, and retires, moved.*\n\n“Tell me what you see,” *she says.* *You tell her.*\n\n“Moved,” *she repeats.* “By a boy.” *Dry as old paper:* “Heaven has never once met me.”",
         },
         {
           title: "Clay, Not Jade",
@@ -113,8 +113,8 @@ export const OATH_4: Record<string, MaidenOathWriting> = {
     ],
     verdict: {
       help: "*She descends one step from the Cloud Throne, an honour no envoy has had in a thousand years.* “An ally who does not want my chair. How refreshing.” *A single seat appears below her.* “Sit. We have three thousand years of the Tribunal’s verdicts to read.”",
-      takeover: "“Tribute.” *She tastes the word as if checking it for poison.* “The Cloud Throne has received it for three thousand years. It has never once sent it.” *She seals the first ledger anyway, her hand perfectly even.* “Count it carefully, Sovereign. I shall be counting you.”",
-      destroy: "*The Tribunal’s vein-ledgers burn in violet fire, and the Citadel’s lamps dim one by one as the treasury that paid for three thousand years of verdicts drains away. The Empress watches each go out without a word.* “The verdicts are ash. Good. My ministers live. Good.” *Very quietly:* “And you did it over my head, in my own hall, without a word to the throne. Cang took a thousand years from me that way. I had thought you different. I shall not make myself learn it twice.”",
+      takeover: "“Tribute.” *She tastes the word as if checking it for poison.* “The Cloud Throne has received it for three thousand years. It has never sent it.” *She seals the first ledger anyway, her hand perfectly even.* “Count it carefully, Sovereign. I shall be counting you.”",
+      destroy: "*The Citadel’s lamps dim one by one as the treasury that paid for three thousand years of verdicts drains away, and the Empress watches each go out without a word.* “The verdicts are ash. Good. My ministers live. Good.” *Very quietly:* “And you did it over my head, in my own hall, as if the throne were furniture. Cang took a thousand years from me that way. I had thought you different. I shall not make myself learn it twice.”",
     },
     swornTitle: "Cloud Throne Empress, your sworn equal",
     swornLine: "“Over clay, not jade, I swear myself to you as an equal, and the Cloud Throne keeps its Empress.”",

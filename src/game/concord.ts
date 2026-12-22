@@ -71,7 +71,16 @@ export const weightOf = (s: ConcordSceneDef) => (isKiss(s) ? CONCORD_TUNING.weig
 /** The bond every member needs, and the scenes that must come first. */
 export function sceneNeeds(s: ConcordSceneDef): { stage: DomainStage; after: string[] } {
   if (s.kind === "duo") return { stage: "sworn", after: [] };
-  if (s.kind === "bath" || s.kind === "trio") return { stage: "pact", after: [] };
+  // A bath shared by a pair who also have a summit waits for it (Yun Xi and Leng Shuang meet first on her terraces);
+  // a trio holding one of the couples waits for that couple's spark (it shows them already drawn to each other).
+  if (s.kind === "bath") {
+    const duo = `duo_${s.members.join("_")}`;
+    return { stage: "pact", after: concordScene(duo) ? [duo] : [] };
+  }
+  if (s.kind === "trio") {
+    const sparks = CONCORD_COUPLES.filter((c) => c.every((id) => s.members.includes(id))).map((c) => `couple_${c.join("_")}_1`);
+    return { stage: "pact", after: sparks };
+  }
   if (s.kind === "couple") {
     const pair = s.members.join("_");
     if (s.id.endsWith("_1")) return { stage: "sworn", after: [] };

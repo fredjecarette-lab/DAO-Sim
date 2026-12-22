@@ -1012,9 +1012,15 @@ export function evaluateCampaignPrep(
 /** Per-domain campaign narration: each domain's Son of Destiny (or Heaven's agent) and ruler, per the story bible. */
 /** Where each campaign's last duel is fought, and how to speak of the foe (review: every realm had one stock
  *  "Throne Hall", and called the Echo Legion "him"). */
-const CAMPAIGN_FINALE: Record<string, { place: string; them: "him" | "her" | "them"; line?: string }> = {
+type CampaignFinale = { place: string; them: "him" | "her" | "them"; line?: string; /** Replaces “X makes his last stand…” where he does not. */ stand?: string };
+const CAMPAIGN_FINALE: Record<string, CampaignFinale> = {
   azure_mist_valley: { place: "The Tournament Ring", them: "him" },
-  crimson_lotus_gorge: { place: "The Peach-Blossom Pavilion", them: "him" },
+  // ch3_b5 has him arrive at the palace on schedule: the campaign meets him on the road in.
+  crimson_lotus_gorge: {
+    place: "The Peach-Blossom Road",
+    them: "him",
+    line: "Chu Tianming is taking the long road to the spring palace, so that every village can watch him pass, and peach blossoms fall wherever he rides. Meet him on it, and he will come to his fated scene with nothing to show for the journey.",
+  },
   jade_merchant_city: { place: "The Grand Auction Floor", them: "him" },
   emerald_bamboo_sanctuary: { place: "Beneath Heaven's Cauldron", them: "him" },
   // Qin Haoran is beaten once, on the lake (Chapter 6): the campaign ends on the eve of that duel, against the men behind him.
@@ -1022,6 +1028,7 @@ const CAMPAIGN_FINALE: Record<string, { place: string; them: "him" | "her" | "th
     place: "The Lake of the Ninth Snowfall: the Eve",
     them: "him",
     line: "On the eve of the destined duel Qin Haoran walks the lake with his nobles’ champions to bless the ice. The Script will not let him fall a night early; it never promised the men behind him the same luck. Break them before the Queen, and leave him alone on the ice for tomorrow.",
+    stand: "Qin Haoran’s champions close ranks around him on the ice while Queen Leng Shuang watches from the wall. Break them, and leave him standing for tomorrow.",
   },
   ashen_blade_wastes: { place: "The Promised Battlefield", them: "him" },
   velvet_abyss_citadel: { place: "The Coronation Dais", them: "him" },
@@ -1029,7 +1036,7 @@ const CAMPAIGN_FINALE: Record<string, { place: string; them: "him" | "her" | "th
   starfall_celestial_court: { place: "The Astrolabe Gallery", them: "him" },
   crimson_eclipse_abyss: { place: "The Heart of the Eclipse", them: "them" },
 };
-export function campaignFinale(realmId: string): { place: string; them: "him" | "her" | "them"; line?: string } {
+export function campaignFinale(realmId: string): CampaignFinale {
   return CAMPAIGN_FINALE[realmId] ?? { place: "The Last Stand", them: "him" };
 }
 
@@ -1044,11 +1051,11 @@ const CAMPAIGN_STAGE_FLAVOR: Record<string, { s1Sub: string; s1: string; s2Sub: 
     s1Sub: "Peach Blossoms in the Red Mist",
     s1: "Peach blossoms drift through the Gorge's red mist where no peach tree grows. Chu Tianming's admirers guard the cliff paths with hairpin-darts and wounded pride, each convinced she alone has his heart.",
     s2Sub: "The Hot-Spring Palace",
-    s2: "Steam rolls from Demoness Chi Lian's spring palace. Chu Tianming waits in her courtyard for the scene the Script promised him, the one where the demoness is tamed. Chi Lian, lounging on her balcony, looks considerably less tamed than advertised, and watches to see what you will do.",
+    s2: "Steam rolls from Demoness Chi Lian's spring palace, and his luck has ridden in a day ahead of him: her own guards sigh at Chu Tianming's name, and someone has strewn peach petals on the steps where the Script will have him tame the demoness. Chi Lian, lounging on her balcony, looks considerably less tamed than advertised, and watches to see what you will do.",
   },
   jade_merchant_city: {
     s1Sub: "The Auction Quarter",
-    s1: "Lanterns sway over the auction quarter. Heiress Zhao Linyu's caravan spears guard every hall Fang Yi has bid in this month, and appraisers whisper that the trash young master has never once picked the wrong lot.",
+    s1: "Lanterns sway over the auction quarter. Caravan spears hired with Fang Yi's windfalls guard every hall he has bid in this month, and the appraisers whisper that the trash young master has not picked a wrong lot all year.",
     s2Sub: "Below Princess Feng Zhi's Spire",
     s2: "In the Grand Auction Hall, Fang Yi's heavenly eye has found the city's treasury itself, and he means to buy it out from under Princess Feng Zhi with luck alone. The exiled princess watches from her spire, calculating. One move before the final lot changes everything.",
   },
@@ -1056,7 +1063,7 @@ const CAMPAIGN_STAGE_FLAVOR: Record<string, { s1Sub: string; s1: string; s2Sub: 
     s1Sub: "The Bitter Springs",
     s1: "The bamboo groves are yellowing at the roots. Righteous Alliance disciples guard the paths, hailing Mu Qingyang as the Sanctuary's saviour, and refuse to notice that the springs go bitter wherever his cauldron has stood.",
     s2Sub: "Matron Xuan Ji's Pill Gardens",
-    s2: "Deep in the Sanctuary, Mu Qingyang's heaven-sent cauldron squats over the oldest spring, drinking it dry to refine pills that make him famous. Matron Xuan Ji stands among her dying gardens with Xiu Yin's formation flute in her hand, out of patience.",
+    s2: "Deep in the Sanctuary, Mu Qingyang's heaven-sent cauldron squats over the oldest spring, drinking it dry to refine pills that make him famous. Matron Xuan Ji stands among her dying gardens with her dead husband's array-brush in her hand, out of patience.",
   },
   frostveil_domain: {
     s1Sub: "The Star-Readers' Pylons",
@@ -1068,7 +1075,7 @@ const CAMPAIGN_STAGE_FLAVOR: Record<string, { s1Sub: string; s1: string; s2Sub: 
     s1Sub: "The Black-Sand Front",
     s1: "War drums roll across black sand. Duan Lie's freed slave-legions hold the passes, chanting the name of a war-god who has only just remembered he was one.",
     s2Sub: "Before War-Queen Feng Ling's Fortress",
-    s2: "Duan Lie has ringed War-Queen Feng Ling's volcanic fortress with siege fire, sure that the Script has promised him her surrender. Twelve mercenary banners hang from her walls. Feng Ling has never surrendered anything, and she is waiting to see if you are worth standing beside.",
+    s2: "Duan Lie's campfires ring War-Queen Feng Ling's volcanic fortress. The Script has promised him her surrender and her twelve mercenary banners, and he has come early to collect. The banners wait under her walls to march with him on the appointed day. Feng Ling has never surrendered anything, and she has not yet said whose war this is. She is watching to see if you are worth standing beside.",
   },
   velvet_abyss_citadel: {
     s1Sub: "The Violet Mist",
@@ -1080,13 +1087,13 @@ const CAMPAIGN_STAGE_FLAVOR: Record<string, { s1Sub: string; s1: string; s2Sub: 
     s1Sub: "The Cloud Stair",
     s1: "The white-jade stair to the Upper Realm is lined with Tribunal enforcers in silver masks. Every step is inscribed with a verdict passed against some sect of the Nine Provinces. Several mention Cloudpeak.",
     s2Sub: "The Verdict Stair",
-    s2: "At the head of the Verdict Stair, Cardinal Yin has drawn up the Tribunal's guard beneath Patriarch Cang's banners, every blade blessed for a hero who is no longer coming. Empress Hua Qing watches from the gallery. She has waited three thousand years for someone to climb this stair uninvited.",
+    s2: "At the head of the Verdict Stair, Cardinal Yin has drawn up the Tribunal's guard beneath Patriarch Cang's banners, every blade blessed in the Saint-Son's name, whatever has become of him. Empress Hua Qing watches from the gallery. She has waited three thousand years for someone to climb this stair uninvited.",
   },
   starfall_celestial_court: {
     s1Sub: "The Mandate Charts",
     s1: "Silver astrolabes turn in the void. The Grand Astrologer's star-guards patrol the charts that tell the Court what Heaven wants, and none of them has ever read the charts themselves.",
     s2Sub: "Saintess Xing Lan's Observatory",
-    s2: "Grand Astrologer Heng has sealed the observatory, with Saintess Xing Lan inside it, 'for her protection.' Through the glass she watches you approach, and for the first time in five hundred years, she does not know what happens next. She seems to like it.",
+    s2: "Grand Astrologer Heng has sealed the observatory, with Saintess Xing Lan inside it, ‘for her protection’. Through the glass she watches you climb: the one figure on the whole terrace her charts cannot read. She has stopped pretending to look at anything else.",
   },
   crimson_eclipse_abyss: {
     s1Sub: "The Edge of the Scar",
@@ -1108,7 +1115,7 @@ const CAMPAIGN_BESPOKE: Record<string, (t: RealmTarget) => CampaignChoiceOutcome
     reqScroll: "shieldTalisman",
     bossAtkWeakenPct: 15,
     hpDeltaPct: 5,
-    resultText: `${t.enemyName} waits for his ring's perfect moment, and the moment lands on your ward instead. He looks, for the first time, unsure.`,
+    resultText: `${t.enemyName} waits for his ring's perfect moment, and the moment lands on your ward instead. For once the old voice has nothing to suggest.`,
   }),
   crimson_lotus_gorge: () => ({
     label: "Brew antidotes for the poisoned hairpins",
@@ -1120,12 +1127,12 @@ const CAMPAIGN_BESPOKE: Record<string, (t: RealmTarget) => CampaignChoiceOutcome
     resultText: "His admirers' hairpins find skin and do nothing at all. They stare at their own weapons as you walk past.",
   }),
   jade_merchant_city: (t) => ({
-    label: "Break the heiress's caravan formation",
+    label: "Break the caravan spears his windfalls hired",
     hint: `Needs Combat Lv.${powerRatioLevel(t, 0.9)} · foe −15% HP`,
     tone: "martial",
     reqPowerRatio: 0.9,
     bossHpDamagePct: 15,
-    resultText: `The caravan guards scatter like spilled coins, and ${t.enemyName} is left alone with his good eyes and nobody to point them at.`,
+    resultText: `The hired spears scatter like spilled coins, and ${t.enemyName} is left alone with his good eyes and nobody to point them at.`,
   }),
   emerald_bamboo_sanctuary: (t) => ({
     label: "Choke the cauldron with a Breakthrough Elixir",
@@ -1159,7 +1166,7 @@ const CAMPAIGN_BESPOKE: Record<string, (t: RealmTarget) => CampaignChoiceOutcome
     tone: "mystic",
     reqScroll: "breakTalisman",
     bossAtkWeakenPct: 20,
-    resultText: `The altars his patron built crack one by one, and the demon blood in ${t.enemyName}'s veins runs slow and cold.`,
+    resultText: `The altars his patron built crack one by one, and somewhere ahead ${t.enemyName} feels the borrowed fire in his veins go thin.`,
   }),
   immortal_citadel: (t) => ({
     label: "Read the Tribunal's ledgers aloud on the Stair",
@@ -1197,6 +1204,10 @@ export function campaignInfluenceCost(target: RealmTarget): number {
 
 export function getCampaignStages(target: RealmTarget): [CampaignStageDef, CampaignStageDef] {
   const flavor = CAMPAIGN_STAGE_FLAVOR[target.id];
+  // The shared choices read in all ten realms: “the Echo Legion” mid-sentence, and its pronoun.
+  const foe = target.enemyName.replace(/^The /, "the ");
+  const them = campaignFinale(target.id).them;
+  const They = them === "them" ? "They" : them === "her" ? "She" : "He";
   const stage1: CampaignStageDef = {
     stageNum: 1,
     title: `Stage 1 · ${target.name} Perimeter`,
@@ -1206,42 +1217,42 @@ export function getCampaignStages(target: RealmTarget): [CampaignStageDef, Campa
       `Your banner reaches the borders of ${target.name}. ${target.enemyName}'s forward sentries guard the pass while ${target.rulerName}'s scouts signal from the ridge.`,
     choices: [
       {
-        label: `Turn ${target.enemyName}'s backers with court favours`,
+        label: `Turn ${foe}’s backers with court favours`,
         hint: `Spends ${campaignInfluenceCost(target)} Influence · foe −12% ATK, −8% HP`,
         tone: "tactical",
         reqInfluence: campaignInfluenceCost(target),
         bossAtkWeakenPct: 12,
         bossHpDamagePct: 8,
-        resultText: `A few quiet letters, a few old debts called in, and the families who backed ${target.enemyName} discover urgent business elsewhere.`,
+        resultText: `A few quiet letters, a few old debts called in, and those who backed ${foe} discover urgent business elsewhere.`,
       },
       {
-        label: "Deploy Jade Shield & Breach Cleanly",
+        label: "Raise a Jade Bell ward and breach behind it",
         hint: "Uses 1 Jade Bell Shield · +5% HP, foe −10% ATK, +Stones",
         tone: "tactical",
         reqScroll: "shieldTalisman",
         hpDeltaPct: 5,
         bossAtkWeakenPct: 10,
         bonusStones: Math.round(target.rewardStones * 0.12),
-        resultText: `Your Jade Bell ward swallows the sentries' first volley whole, and your vanguard takes the supply caches along the pass.`,
+        resultText: "Your Jade Bell ward swallows the sentries’ first volley whole, and your vanguard walks in through the gap it leaves, helping itself to their stores on the way.",
       },
       {
-        label: "Shadow-Flank with Cultivation Technique",
+        label: "Go round by the way no sentry watches",
         hint: `Needs Combat Lv.${powerRatioLevel(target, 0.95)} · +12% ATK`,
         tone: "martial",
         reqPowerRatio: 0.95,
         heroAtkBuffPct: 12,
         fame: 4,
-        resultText: `Moving like mist along the ridge, you silence the lookouts before an alarm horn sounds. They expected a villain to come at the front gate.`,
+        resultText: "You come by the way nobody thought worth guarding and silence the lookouts before a horn can sound. They had been told the villain always comes to the front gate.",
       },
       {
-        label: "Storm the Frontier Gate Head-On",
+        label: "Take the front gate head-on",
         hint: "Always open · −12% HP, +8% ATK, +Stones",
         tone: "risky",
         hpDeltaPct: -12,
         heroAtkBuffPct: 8,
         dread: 4,
         bonusStones: Math.round(target.rewardStones * 0.15),
-        resultText: `You smash straight through the vanguard barricade amid flying splinters, taking scrapes while scattering their ranks.`,
+        resultText: "You come at the front gate the way the Script always writes its villain, loud and straight, and for once it gets exactly what it wrote. It never wrote the gate losing.",
       },
     ],
   };
@@ -1256,33 +1267,33 @@ export function getCampaignStages(target: RealmTarget): [CampaignStageDef, Campa
     choices: [
       ...(CAMPAIGN_BESPOKE[target.id] ? [CAMPAIGN_BESPOKE[target.id](target)] : []),
       {
-        label: "Unleash Nine-Lightning Scroll on Array Core",
+        label: "Loose a Nine-Lightning Scroll on the array core",
         hint: "Uses 1 Nine-Lightning Scroll · foe −18% HP, −12% ATK",
         tone: "mystic",
         reqScroll: "lightningScroll",
         bossHpDamagePct: 18,
         bossAtkWeakenPct: 12,
-        resultText: `Thunderbolts tear through ${target.enemyName}'s defensive formation before the final duel even begins!`,
+        resultText: `Nine bolts walk the array that guards ${foe}, rune by rune, and leave it smoking. ${They} will meet you with nothing standing between you.`,
       },
       {
-        label: "Share a Spirit Qi Pill with Wounded Scouts",
+        label: "Share a Spirit Qi Pill with the wounded scouts",
         hint: "Uses 1 Spirit Qi Pill · +18% HP, +10% ATK, +Renown",
         tone: "tactical",
         reqPill: "qiPill",
         hpDeltaPct: 18,
         heroAtkBuffPct: 10,
         fame: 8,
-        resultText: `${target.rulerName}'s grateful scouts rally behind your banner and show you a hidden flank into the inner hall.`,
+        resultText: `The scouts ${target.rulerName} could not spare are on their feet by dusk, and they lead you in by a way ${foe} forgot to guard.`,
       },
       {
-        label: "Cut the Enemy Supply Caravan",
+        label: "Burn the stores behind their line",
         hint: "Always open · −10% HP, foe −8% HP, +Stones",
         tone: "risky",
         hpDeltaPct: -10,
         bossHpDamagePct: 8,
         bonusStones: Math.round(target.rewardStones * 0.18),
         dread: 5,
-        resultText: `You torch the enemy supply wagons outside the gate and seize their war chest before the final doors open.`,
+        resultText: `You burn the stores behind ${foe}’s line and carry off the war chest before the last doors open.`,
       },
     ],
   };
@@ -1414,7 +1425,7 @@ export const REALM_OUTPOSTS: Record<string, RealmOutpostDef> = {
         name: "Stewardess Ling",
         title: "Princess Feng Zhi's Chief Accountant",
         greeting: "With Fang Yi's auctions broken, trade on the Grand Canal is honest again, or at least evenly crooked.",
-        lore: "Every manifest in the city now carries Cloudpeak's seal beside Princess Feng Zhi's crest. Heiress Zhao Linyu pretends not to mind.",
+        lore: "The guild clerks have begun leaving a blank beside Princess Feng Zhi's crest on every manifest, in case Cloudpeak's seal should ever want the room. Heiress Zhao Linyu pretends not to have noticed.",
         rumor: "Northern merchants say star-readers in Frostveil have named a wandering swordsman the Snow Queen's destined consort. The Queen has not been asked.",
       },
     ],

@@ -20,7 +20,7 @@ export const OATH_2: Record<string, MaidenOathWriting> = {
           title: "The Losing Side",
           text:
             "*The terrace hangs above a sea of cloud, the sun just clearing the peaks. Feng Zhi sits in teal and gold with a black stone between her fingers, a game three-quarters played before her, and the last of your chests open at her elbow. The courts had their share; this one she had carried up instead, to look at while she waited.*\n\n" +
-            "“You broke a lucky boy in Our throne hall and did not scuff the floor,” *she says, without looking up.* “Whatever terms your banner set on this city afterwards, the city has not missed a single noon. That is the only compliment We give.”\n\n" +
+            "“You broke a lucky boy on Our auction floor and did not scuff it,” *she says, without looking up.* “Whatever terms your banner set on this city afterwards, the city has not missed a single noon. That is the only compliment We give.”\n\n" +
             "“Then I’ll treasure it,” *you say, and take the white.*",
         },
         {
@@ -51,7 +51,7 @@ export const OATH_2: Record<string, MaidenOathWriting> = {
         {
           title: "The Hero, Late",
           text:
-            "*Footsteps hammer up the stair: a young man in green, sword drawn, eyes burning faint gold with Heaven’s appraising light. Fang Yi has run the festival’s length to save a princess, and finds her pouring tea for another man among eight groaning bodies.*\n\n" +
+            "*Footsteps hammer up the stair: a young man in green, sword drawn, running on whatever is left of Heaven’s appraising luck. Fang Yi has run the festival’s length to save a princess, and finds her pouring tea for another man among eight groaning bodies.*\n\n" +
             "“You are late,” *Feng Zhi tells him.* “You are always late. We have decided it is a matter of character.” *She lifts a third cup.* “Tea?”\n\n" +
             "*He looks at you, and whatever luck still carries him here every year looks at you too, and thins. He goes back down without a word. Only then does her hand stray to her wrist.* “Every year I sat here wondering whom Heaven would send,” *she says, and it is ‘I’, very quietly.* “This year I poured for you before the drum.”",
         },
@@ -65,7 +65,7 @@ export const OATH_2: Record<string, MaidenOathWriting> = {
             "“Forty drafts,” *she says.* “Every one begins ‘We’. A princess decrees for the throne behind her, even an exiled princess, even for a throne that threw her out.” *The brush hovers over the paper.* “I find I do not want a throne behind this one.”",
         },
         {
-          title: "The Red Thread",
+          title: "The Keys",
           text:
             "“You watched my wrist on the terrace,” *she says.* “Tell me what you saw.”\n\n" +
             "*So you tell her: a red thread, fine as silk, running from her pulse down the ninety-nine stairs and across the canals to a lucky boy. The Script’s princess, rescued and grateful, handing him the city’s keys, forgotten the moment the next heroine smiles.*\n\n" +
@@ -95,9 +95,9 @@ export const OATH_2: Record<string, MaidenOathWriting> = {
       takeover:
         "*She stamps the tribute ledger without reading it, then slides it across to you.* “Our taxes will climb your mountain, then. We pay Our debts on time, Sovereign. Ask Our brothers.”",
       destroy:
-        "*She stands in the Grand Auction Hall among the smashed lots Heaven salted for Fang Yi, and does not raise her voice.* “You have emptied the vaults he was written to buy. Every rigged lot, every rusted pot that was secretly a cauldron.” *Her jade seal taps her lips, once.* “Some of it was Ours. You did not ask which. We will rebuild what was Ours, Sovereign, and We will remember who did not ask.” *Her eyes are perfectly cold.* “Both are matters of bookkeeping.”",
+        "*She stands in the Grand Auction Hall among the smashed lots Heaven salted for Fang Yi, and does not raise her voice.* “You have emptied the vaults he was written to buy. Every rigged lot, every cracked mirror that was secretly a treasure.” *Her jade seal taps her lips, once.* “Some of it was Ours. You did not trouble to tell Ours from his. We will rebuild what was Ours, Sovereign, and We will remember who did not ask.” *Her eyes are perfectly cold.* “Both are matters of bookkeeping.”",
     },
-    swornTitle: "Princess of Jade, in your name",
+    swornTitle: "Jade Princess, by her own decree",
     swornLine: "“I was never rescued and never ruled. I chose. I, Feng Zhi, keep my city in your name.”",
   },
 
@@ -139,7 +139,7 @@ export const OATH_2: Record<string, MaidenOathWriting> = {
         {
           title: "Three Lotuses",
           text:
-            "*You brought the Jade Lotuses down from Cloudpeak wrapped in wet silk. She kneels at the open earth and sets them along the seam one by one, and each takes root in light, the vein brightening beneath it like a held breath let go.*\n\n" +
+            "*You brought the Jade Lotuses down from Cloudpeak wrapped in wet silk. She kneels at the open earth and sets them along the seam one by one, and each takes root in light, the vein brightening beneath it like a lamp turned up.*\n\n" +
             "*While she works, your Fate Sight finds her thread: old grey silk with one red strand wound through it toward the scorched ring, and a little way on, a neat knot of black.* “You’re looking at something,” *she says, without turning.* “Tell me.”\n\n" +
             "“The Script has you giving the Spring Heart to a boy with a cauldron,” *you say,* “then dying gently, so he can mourn you prettily.”\n\n" +
             "*Her hands pause on the third lotus.* “Mm. That does sound like me. That’s the worst of it.”",
@@ -158,7 +158,7 @@ export const OATH_2: Record<string, MaidenOathWriting> = {
         {
           title: "Dusk by the Springs",
           text:
-            "*Velvet Lotus Incense smokes in two bronze burners at the water’s edge, and the falls have gone violet with dusk. Xuan Ji has had a low table carried out beside the springs and set with candles, a lantern, a golden pot and two green cups. She wears her finest emerald robes and the lotus crown she keeps for festivals, and she has brewed this pot four times since noon.*\n\n" +
+            "*Two bronze burners at the water’s edge smoke with the Velvet Lotus Incense you brought, and the falls have gone violet with dusk. Xuan Ji has had a low table carried out beside the springs and set with candles, a lantern, a golden pot and two green cups. She wears her finest emerald robes and the lotus crown she keeps for festivals, and she has brewed this pot four times since noon.*\n\n" +
             "*At a respectful distance the Sanctuary has gathered to pretend it is not watching: Elder Herbalist Lu with his tally under his arm, the spring orphans, a row of village aunties, and somewhere in the grove, Xiu Yin’s flute keeping the bamboo in tune.*",
         },
         {
@@ -173,8 +173,8 @@ export const OATH_2: Record<string, MaidenOathWriting> = {
           text:
             "“Then let me take one thing off your hands,” *you say.* “With your leave.”\n\n" +
             "*She holds out her wrist without asking what. Your fingers find the red strand wound through her old grey thread, the one that runs toward the scorched ring and a hero’s cauldron, and you cut it the way one snips a wick.*\n\n" +
-            "*She gasps: not pain, only lightness, like a woman setting down a basket she had carried so long she forgot it was there. Then she catches your hand before you can draw it back and holds it to her cheek, a breath from her mouth, for the space of one held breath.*\n\n" +
-            "“Mm,” *she says, very softly.* “Not in front of Lu. He’d faint.” *She lets go, and lifts the pot.*",
+            "*She gasps: not pain, only lightness, like a woman setting down a basket she had carried so long she forgot it was there. Then she catches your hand before you can draw it back and holds it to her cheek while the falls count out a dozen heartbeats.*\n\n" +
+            "“Mm,” *she says, very softly.* “Lu has had enough excitement for one evening.” *She lets go, and lifts the pot.*",
         },
         {
           title: "Two Cups",
@@ -192,9 +192,9 @@ export const OATH_2: Record<string, MaidenOathWriting> = {
       takeover:
         "*She pours, her hand perfectly steady.* “So my springs brew for your mountain now. Better a tribute I send than a cauldron that simply drinks.” *A slow sip.* “Mm. I’ll seal the first jar myself.”",
       destroy:
-        "*For the first time in two hundred years, she does not pour.* “You tore up the terraces Heaven planted for that boy and left his cauldron to ring itself hungry. Mm. Good riddance.” *She sets the empty cup face down between you.* “And you never once asked me. Two centuries everyone has taken from this Sanctuary without asking. I had hoped you would be the one who didn’t.” *Her voice stays perfectly even.* “The hills will need years to grow back. So will I. Leave, young man.”",
+        "*She pours, as she has poured for every guest in two hundred years, and sets your cup on the far side of the table, out of your reach.* “You tore up the terraces Heaven planted for that boy and left his cauldron to ring itself hungry. Mm. Good riddance.” *She does not push the cup back.* “Two centuries everyone has taken from this Sanctuary and called it help. I had hoped you would be the one who didn’t.” *Her voice stays perfectly even.* “The ground you tore will need years to heal. So will I. Leave, young man.”",
     },
-    swornTitle: "Spring Matron, in your name",
+    swornTitle: "Spring Matron, who pours for herself",
     swornLine: "“Mm. Two centuries I gave everything away. This I keep: my springs, in your name, and myself, sworn to you.”",
   },
 };

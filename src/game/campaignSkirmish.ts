@@ -31,7 +31,6 @@ export function fightCampaignStage(
   const raw = (BASE_LOSS - gap * LOSS_PER_LEVEL) * (1 - Math.min(3, party.length) * PARTY_SHARE);
   const loss = Math.round(Math.max(MIN_LOSS, Math.min(MAX_LOSS, raw)));
   const [foes, line] = FOES[Math.min(1, stageIndex)];
-  const hero = state.protagonist.name;
   const first = party[0]?.name;
   const second = party[1]?.name;
   const lines = [
@@ -39,7 +38,7 @@ export function fightCampaignStage(
     choice.resultText,
     first
       ? `${first} breaks ${line}${second ? ` while ${second} holds the flank` : ""}.`
-      : `${hero} cuts through ${line} alone.`,
+      : `You cut through ${line} alone.`,
     gap >= 3 ? "They scatter before your banner." : gap >= 0 ? "They give ground, blow by blow." : "They make you pay for every step.",
   ];
   return { at: now, stageIndex, title: choice.label, loss, lines, rout: gap >= 3 };

@@ -92,7 +92,7 @@ export const FLAVOUR_2: Record<string, CompanionBookFlavour> = {
       council:
         "At council Feng Zhi had read every paper before anyone else arrived, and she laid a weiqi stone on the map wherever she disagreed.",
       tryst:
-        "Feng Zhi dismissed her attendants at the door, then her guards, then the lamps, and came in alone; for one night, she let it be understood, the court would not be taking minutes.",
+        "Feng Zhi sent her attendants away at the foot of the ninety-nine stairs and climbed the last of them alone, carrying her own lamp, which no one in her service had ever seen her do; for one night, she let it be understood, the court would not be taking minutes.",
     },
   },
 

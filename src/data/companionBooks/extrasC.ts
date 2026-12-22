@@ -61,7 +61,7 @@ export const EXTRAS_C: Record<string, CompanionBookExtras> = {
       "When it was over she spoke to you in her own voice again, and did not take it back. From then on she brought a hurt to you before it could harden into a decree, and you understood that she had never trusted you not to fail her, only to come and tell her when you had.",
     ties: {
       qingcheng:
-        "Gu Qingcheng had walked out of the Upper Court with her head high, as Feng Zhi had walked out of her father's, and every New Year since, the two of them had drunk to it from the spire. Qingcheng was the one friend with whom the princess let the royal ‘We’ fall away, and in eight years of toasts neither of them had said aloud what else they might be drinking to.",
+        "Gu Qingcheng had been given away to the Citadel as a girl and walked out of it on her own feet; Feng Zhi had been sent down the river from her father's court on a barge at dusk and come back to rule a harbour. Every New Year since, the two of them had drunk from the spire to the doors they left by. Qingcheng was the one friend with whom the princess let the royal ‘We’ fall away, and in eight years of toasts neither of them had said aloud what else they might be drinking to.",
       zhaolinyu:
         "Zhao Linyu had sat beside her at the governor's lessons when they were girls; now the heiress owned the city's gold and the princess owned the city, and neither would say who was winning. Feng Zhi taxed her with exquisite care, and would have been insulted to hear that she looked forward to it.",
     },

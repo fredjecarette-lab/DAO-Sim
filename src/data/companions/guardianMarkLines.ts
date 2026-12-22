@@ -122,9 +122,9 @@ export const GUARDIAN_MARK_LINES: Record<string, [string, string, string]> = {
     "{guardian} knows my scent and yours now, Big Cat. An old rival. I’d hunt it another lifetime, if you’re the one beside me.",
   ],
   yanfeiyan: [
-    "Noted, carry on. {guardian} is down again, Brother. Your formation discipline is worth writing home about.",
-    "A hundred engagements in {region}, Brother. Buns first, then {guardian}, then buns again. Best campaign routine I’ve ever kept.",
-    "{guardian} is practically an old enemy general now, Brother. I’ve respected few foes so long. And no comrade more than you.",
+    "Noted, carry on. {guardian} is down again, My Lord. Your formation discipline is worth writing home about.",
+    "A hundred engagements in {region}, My Lord. Buns first, then {guardian}, then buns again. Best campaign routine I’ve ever kept.",
+    "{guardian} is practically an old enemy general now, My Lord. I’ve respected few foes so long. And no comrade more than you.",
   ],
   lengshuang: [
     "{guardian} has fallen to you again. We acknowledge your growing mastery. You may consider that high praise.",
@@ -142,9 +142,9 @@ export const GUARDIAN_MARK_LINES: Record<string, [string, string, string]> = {
     "{guardian} has tempered us both, Sovereign. Five hundred heats and not a single flaw. Not in the work, and not in you.",
   ],
   tieshan: [
-    "{guardian} again. Good. You stood firmer today, little brother. I’ll cook something with meat in it.",
+    "{guardian} again. Good. You stood firmer today, Sect Master. I’ll cook something with meat in it.",
     "A hundred times in {region}. I knock on my shield twice before. You knock too now. Good.",
-    "{guardian} is like an old neighbour now. Still, I’ll stand in front of you. Always, little brother. That’s what brothers do.",
+    "{guardian} is like an old neighbour now. Still, I’ll stand in front of you. Always. That’s what a wall’s for.",
   ],
   fengling: [
     "Ha! Drums! {guardian} falls again, and you didn’t even need me to cheat! The banner’s starting to chant your name.",
@@ -182,9 +182,9 @@ export const GUARDIAN_MARK_LINES: Record<string, [string, string, string]> = {
     "The record will call {guardian} a legend of {region}. My own observation: it was merely the excuse to keep walking beside you.",
   ],
   lingxiao: [
-    "Report: {guardian} engaged and defeated again. Your formation is sound, Brother. I would put you on any front line.",
-    "A hundred engagements in {region}, Brother. Same approach, same signal, same result. Soldiers call that trust.",
-    "{guardian} is an old adversary worth remembering, Brother. A hundred and fifty years of campaigns, and this is the one I treasure.",
+    "Report: {guardian} engaged and defeated again. Your formation is sound, Sect Master. I would put you on any front line.",
+    "A hundred engagements in {region}, Sect Master. Same approach, same signal, same result. Soldiers call that trust.",
+    "{guardian} is an old adversary worth remembering, Sect Master. Of every campaign I ever marched, this is the one I'll tell at the Arena fire.",
   ],
   moqing: [
     "The stars hinted {guardian} would fall again, young master. Now I suspect they simply copy your notes.",

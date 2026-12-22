@@ -156,7 +156,7 @@ export const BOOKS_E: Record<string, CompanionBookText> = {
       },
       {
         title: "The Blank Page",
-        text: "Sentence: keep counting. He bowed lower to you than he had ever bowed to his Empress, and in private he stopped calling you Sect Master. The young master was alive on the palace steps with half a sword, merely stupid, which is not a capital offence. But for two hundred years one page of the ledger had stayed blank, kept for the verdict he could never deliver: on whoever writes the framings.",
+        text: "He asked to be judged, and you judged him; afterwards he carried the sentence down the mountain road to a widow's turnip cart, the fourth of his eleven doubtful names, and in private he stopped calling you Sect Master. The young master was alive on the palace steps with half a sword, merely stupid, which is not a capital offence. But for two hundred years one page of the ledger had stayed blank, kept for the verdict he could never deliver: on whoever writes the framings.",
       },
       {
         title: "Charges Drafted",
@@ -164,7 +164,7 @@ export const BOOKS_E: Record<string, CompanionBookText> = {
       },
       {
         title: "The Sworn Years",
-        text: "Overruled, all of it, but beautifully argued: from that night he called you brother, with the full weight of the law behind it. The Blood Marshal held his first muster, three disgraced men drank to the people who had disgraced them, and Dugu Xue kept coming back for one more bout. For eighty years a tea-house owner called Madam Qiu had invited the headsman to dinner, and for the first time his answer changed. He still sharpened the blade every night, and you learned, like the rest of the sect, when to knock.",
+        text: "Overruled, all of it, but beautifully argued: he had called you brother since the oath, and from that night he entered it in the ledger too, with the full weight of the law behind it. The Blood Marshal held his first muster, three disgraced men drank to the people who had disgraced them, and Dugu Xue kept coming back for one more bout. For eighty years a tea-house owner called Madam Qiu had invited the headsman to dinner, and this year his answer changed. He still sharpened the blade every night, and you learned, like the rest of the sect, when to knock.",
       },
     ],
     epilogue:

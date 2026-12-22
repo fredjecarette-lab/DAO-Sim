@@ -90,7 +90,7 @@ export const CH02: MainStoryChapterDef = {
       id: "ch2_hunt",
       title: "The Mount Heaven Ordered",
       narrator:
-        "Fate Sight finds a thread where no thread should be: gold, wound round the neck of a mist fox in the Bamboo Hollows below the ridge, like a leash. The Script has set her aside for Lin Feng. Tomorrow at dusk the goad in her neck will drive her raving into a woodcutters' village; she will maul two families, and then the exiled genius will arrive, tame her before a weeping crowd, and ride her into legend. A hero needs a mount, and a mount needs a tragedy. You have read this page in a hundred eras. Lu Chen insists on coming, wearing his new sword like a medal. The hollows are thick with beasts the goad has stirred. Go down before dusk, cut a path through them, and reach her first.",
+        "Fate Sight finds a thread where no thread should be: gold, wound round the neck of a mist fox in the Bamboo Hollows below the ridge, like a leash. The Script has set her aside for Lin Feng. Tomorrow at dusk the goad in her neck will drive her raving into a woodcutters' village; she will maul two families, and then the exiled genius will arrive, tame her before a weeping crowd, and ride her into legend. A hero needs a mount, and a mount needs a tragedy. The Script was fond of this page before Cloudpeak had a gate. Lu Chen insists on coming, wearing his new sword like a medal. The hollows are thick with beasts the goad has stirred. Go down before dusk, cut a path through them, and reach her first.",
       objectiveLabel: "Fell a creature on the hunting grounds",
       objectiveType: "did",
       targetId: "hunt",

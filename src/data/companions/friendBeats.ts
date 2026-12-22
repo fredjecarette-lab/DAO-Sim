@@ -47,7 +47,7 @@ export const FRIEND_BEATS: FriendBeat[] = [
     speaker: "sutang",
     about: "linyue",
     flags: ["linyue_anchor_broken"],
-    text: "*A page torn from her tea ledger. One line, in her round hand: ‘Owed to the Sect Master: one sister. Price: not for sale.’ Under it, the chatter has stopped.* “I heard about the lotus rites. The bolt. Her brother in the crowd, waiting for his cue. I won’t repeat it. Not even to you.” *Smaller:* “She’s asleep. Her hands stopped shaking. You did that.”",
+    text: "*A page torn from her tea ledger. One line, in her round hand: ‘Owed to the Sect Master: one sister. Price: not for sale.’ Under it, the chatter has stopped.* “I heard about the lotus rites. The bolt. Her brother in the crowd with his arms already open to catch her. I won’t repeat it. Not even to you.” *Smaller:* “She’s asleep. Her hands stopped shaking. You did that.”",
     thought: "I price everything in cups of tea, and I tried to price this one and ran out of cups.",
   },
   {
@@ -338,7 +338,7 @@ export const FRIEND_BEATS: FriendBeat[] = [
     speaker: "tieshan",
     about: "baizhan",
     arc: "pa_bai_ke_letter",
-    text: "*Tie Shan sets down two bowls of stew and sits. That is the greeting.* “Bai Zhan read the rest of his brother’s letter. Yan Feiyan was in the room.” *He eats.* “After, they sat on the wall. Didn’t talk. Ate together.” *A long swallow.* “Rode escort beside Bai Zhan twenty years ago. He talked more then. He’ll talk again.” *He pushes the second bowl at you.* “Eat. Things are mending. Mending takes stew.”",
+    text: "*Tie Shan sets down two bowls of stew and sits. That is the greeting.* “Bai Zhan had his brother’s letter read out. To Yan Feiyan. All of it.” *He eats.* “After, they sat on the wall. Didn’t talk. Ate together.” *A long swallow.* “Rode escort beside Bai Zhan twenty years ago. He talked more then. He’ll talk again.” *He pushes the second bowl at you.* “Eat. Things are mending. Mending takes stew.”",
     thought: "Two men who had every reason to hate each other, sharing a wall and a silence, and that is how the good ones start.",
   },
   {
@@ -432,7 +432,7 @@ export const FRIEND_BEATS: FriendBeat[] = [
     speaker: "yanluo",
     about: "shenyi",
     flags: ["bond_shenyi_complete"],
-    text: "*A page torn from his ledger, entered in a precise hand.* “Entry: Shen Yi, formerly of the Tribunal. Resigned. Laid the Correction Ledger at the Empress’s feet. Asked for nothing but witnesses.” *Below:* “She still carries a warrant for me in her sleeve. She no longer reads it. Verdict: she has become dangerous to the people who wrote it. Approved.” *In the column he keeps for rare things:* “You were her witness. Procedure was observed, Sect Master.”",
+    text: "*A page torn from his ledger, entered in a precise hand.* “Entry: Shen Yi, formerly of the Tribunal. Resigned. Laid the Correction Ledger at the Empress’s feet. Asked for nothing but witnesses.” *Below:* “She carried a warrant for me in her sleeve and never once read it to me. Verdict: she has become dangerous to the people who wrote it. Approved.” *In the column he keeps for rare things:* “You were her witness. Procedure was observed, Sect Master.”",
     thought: "Two hundred years I have watched pure blades rust in the Tribunal’s service, and this one turned in her own hand.",
   },
 
@@ -505,7 +505,7 @@ export const FRIEND_BEATS: FriendBeat[] = [
     about: "yunxi",
     flags: ["wed_yunxi"],
     speakerMilestones: 2,
-    text: "*A sending-talisman opens in a curl of perfumed steam.* “So the mist finally married someone, boy. I sent a gift. A kettle. She’ll understand.” *The voice stretches, lazy, then sharpens.* “A century of her calling steam vulgar, and she marries the one man who sat in my spring and didn’t look away first.” *A low laugh.* “Fine. I’ll attend the next one. Mine. Don’t make me wait as long as she did.”",
+    text: "*A sending-talisman opens in a curl of perfumed steam.* “So the mist finally married someone, boy. I sent a gift. A jar of my steam, in a shape she’ll hate. She’ll understand.” *The voice stretches, lazy, then sharpens.* “A century of her calling steam vulgar, and she marries the one man who sat in my spring and didn’t look away first.” *A low laugh.* “Fine. I’ll attend the next one. Mine. Don’t make me wait as long as she did.”",
     thought: "I am not jealous of the mist; I am jealous of the waiting she got to stop doing.",
   },
 ];

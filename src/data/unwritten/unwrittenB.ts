@@ -474,7 +474,7 @@ export const UNWRITTEN_B: UnwrittenArc[] = [
             tone: "villain",
             label: "Offer to fill the empty line yourself",
             prompt: "“Herald, you have an empty line. Write my name in it. Qin Haoran may try the Bai art on me.”",
-            reply: "*The herald goes white. Ruoxi looks at you sidelong, and for the first time in the north or the south she laughs out loud.* “No. He is mine. You may have whoever is left.”",
+            reply: "*The herald goes white. Ruoxi looks at you sidelong and laughs out loud, in front of the whole square.* “No. He is mine. You may have whoever is left.”",
             thought: "He would take my bout for me, and I would not let him. That is the right answer for both of us.",
           },
         ],
@@ -495,7 +495,7 @@ export const UNWRITTEN_B: UnwrittenArc[] = [
           {
             tone: "intimate",
             label: "Tell her the colour matches yours",
-            prompt: "“Violet. The same colour as mine. You are the first I have ever seen it on.”",
+            prompt: "“Violet. The same colour as mine. Nothing in the Script is that colour.”",
             reply: "*She crosses the arena in three strides and stops so close the frost between you melts.* “The same.” *Her fist closes in your collar, and holds, and does not pull.* “Not yet. When I win. Winner chooses.”",
             thought: "I almost did not wait. I will win soon. I will win very soon.",
           },
@@ -552,7 +552,7 @@ export const UNWRITTEN_B: UnwrittenArc[] = [
         title: "The Hand Meant for Her Wrist",
         sight: "Red, its peach-blossom bow knotted hard and torn on one side",
         scene:
-          "*Two nights after the peach-blossom banquet she still has not touched the pipa. She asks you to tell her the page. All of it. She will listen for sour notes.*\n\n*So you tell her. At the next banquet a hand is written to seize her wrist before the whole hall. Chu Tianming vaults the table, petals fall on cue, and she swoons into his arms while the hall applauds. After that, a pavilion in his peach garden, one of eleven. She sings his songs until he tires of them, and when the twelfth blossom comes her strings go quiet, and the page forgets her.*\n\n*She listens with her eyes shut. Not one sour note.*\n\n“And the hand on my wrist? Whose was it written to be?”\n\n*You tell her that too. The villain of Cloudpeak, drunk at a banquet, grabbing a songstress so the hero could save her from the demon. The part was offered to you the day she climbed your stair. You declined it.*\n\n“Then who plays it now that you’ve refused?”\n\n“Some drunken old elder who doesn’t deserve it either. The Script always finds a hand.”\n\n*She opens her eyes.* “So you didn’t only refuse to hurt me. You knew it would hire someone else, and you mean to make it regret the hire.”",
+          "*Two nights after the peach-blossom banquet she still has not touched the pipa. She asks you to tell her the page. All of it. She will listen for sour notes.*\n\n*So you tell her. At the next banquet a hand is written to seize her wrist before the whole hall. Chu Tianming vaults the table, petals fall on cue, and she swoons into his arms while the hall applauds. After that, a pavilion in his peach garden, one of eleven. She sings his songs until he tires of them, and when the twelfth blossom comes her strings go quiet, and the page forgets her.*\n\n*She listens with her eyes shut, and your voice carries the page from first line to last without a note going flat.*\n\n“And the hand on my wrist? Whose was it written to be?”\n\n*You tell her that too. The villain of Cloudpeak, drunk at a banquet, grabbing a songstress so the hero could save her from the demon. The part was offered to you the day she climbed your stair. You declined it.*\n\n“Then who plays it now that you’ve refused?”\n\n“Some drunken old elder who doesn’t deserve it either. The Script always finds a hand.”\n\n*She opens her eyes.* “So you didn’t only refuse to hurt me. You knew it would hire someone else, and you mean to make it regret the hire.”",
         options: [
           {
             tone: "noble",
@@ -566,7 +566,7 @@ export const UNWRITTEN_B: UnwrittenArc[] = [
             label: "Say you would have been badly miscast",
             prompt: "“Besides, I’ve no talent for drunken grabbing. I’d have been dreadfully miscast.”",
             reply: "*Her laugh shakes, but it is a laugh.* “Dreadfully. You’d have seized my wrist and asked if it was cold.” *She hooks her little finger through yours.* “Stay miscast, darling.”",
-            thought: "The Script wrote him as the villain of my song, and he turned the part down to keep me whole. No one has ever turned down a part for me.",
+            thought: "The Script wrote him as the villain of my song, and he turned the part down to keep me whole. On the boat, men played whatever part paid.",
           },
           {
             tone: "villain",

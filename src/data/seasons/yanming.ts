@@ -168,10 +168,10 @@ export const SEASONS_YANMING: SeasonWriting = {
         },
         {
           label: "Offer to teach her the long breath of cultivation",
-          reply: `*She tilts her head.* “Cultivate with you.” *She says it the way she’d say ‘fold it again’, testing it.* “Proper seclusions. Pills. Breathing at dawn instead of hammering.” *She makes a face.* “You want me to live longer by sitting still.” *You tell her: by working at it, like a pour. Hot, patient, every day.* *She thinks about that a long time.* “A long pour.” *She nods slowly.* “All right. You teach me the breathing. I’ll teach you the tongs. We’ll see who’s slower.” *She leans her head back against the bell.* “Da didn’t have anyone to cultivate with. I do.”`,
+          reply: `*She tilts her head.* “Cultivate with you.” *She says it the way she’d say ‘fold it again’, testing it.* “Proper seclusions. Pills. Breathing at dawn instead of hammering.” *She makes a face.* “You want me to live longer by sitting still.” *You tell her: by working at it, like a pour. Hot, patient, every day.* *She turns it over the way she turns a bad casting, looking for the bubble.* “A long pour.” *She nods slowly.* “All right. You teach me the breathing. I’ll teach you the tongs. We’ll see who’s slower.” *She leans her head back against the bell.* “Da didn’t have anyone to cultivate with. I do.”`,
         },
       ],
-      close: `*The bell hums under her back for a long while after, low and even, the way good bronze does.* *Somewhere in the night the black lace ends up hung on the bell rope like a banner, and the leaves come in through the arches and bury the velvet robe on the floor.* *At dawn she finds a second grey hair, and shows it to you, and laughs.*`,
+      close: `*The bell hums under her back long after, low and even, the way good bronze does.* *Somewhere in the night the black lace ends up hung on the bell rope like a banner, and the leaves come in through the arches and bury the velvet robe on the floor.* *At dawn she finds a second grey hair, and shows it to you, and laughs.*`,
     },
   },
 };

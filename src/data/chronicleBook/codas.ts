@@ -61,7 +61,7 @@ export function chronicleCoda(beatId: string, state: GameState): string {
     if (sworn.length && out.length < 3)
       out.push(`${joinNames(sworn)}, who had sworn to you in ${oneQ ? "her own hall" : "their own halls"}, ${oneQ ? "cut hers" : "cut theirs"} like a ribbon at a festival, without once looking at the pen.`);
   } else if (beatId === "ch12_b6") {
-    if (consort) out.push(`${personal(consort)} had your sleeve, as she had had it since the day you wed, and did not let go.`);
+    if (consort) out.push(`${personal(consort)} stood at your left hand, where she had stood since the day you wed; whatever you wrote, she meant to be in the next line.`);
     if (realms) {
       const one = realms === 1;
       const q = queens.length ? `, and the ${queens.length === 1 ? "queen" : "queens"} who ruled ${one ? "it" : "them"} in your name: ${joinNames(queens)}` : "";

@@ -50,8 +50,8 @@ export const LIVING: LivingTogetherPack[] = [
           "*“Boiling.” She weighs it as if it were a matter of state.* “Our ministers would scald themselves to obey.” *She holds herself straighter.* “So decreed. You will be the first to suffer it.”",
           "He made a decree out of a cup of tea, and I enacted it. I am becoming ridiculous. I find I do not mind.", { affection: 3 }),
         o("intimate", "Warm the cup in your palms, then her fingers", "Take the cup, warm it between your palms, then give it back with your fingers over hers.",
-          "*She does not take her hand away.* “You are warming the wrong thing, Sovereign.” *Under the table her gauntlet slides off, and her bare fingers stay where yours are.* “There. Now it is correct. Pour again.”",
-          "Tea goes cold in my hands. His did not. I left mine there until the pot was empty.", { affection: 3, trust: 1 })
+          "*She does not take her hand away.* “You are warming the wrong thing, Sovereign.” *She sets the cup aside and turns her gauntleted hand over, so that the starsteel lies in your palm where the cup was.* “There. Now it is correct. Pour with the other hand.”",
+          "Tea goes cold in my hands. Steel goes warm in his. I left mine there until the pot was empty and the steel was the warmer of the two.", { affection: 3, trust: 1 })
       ),
       h(
         "spar",
@@ -79,8 +79,8 @@ export const LIVING: LivingTogetherPack[] = [
         o("charm", "Ask whether it reminds her of anyone", "Small, white, out of place, and refusing to leave. Remind you of anyone?",
           "“We are not small.” *A pause.* “Nor do We refuse to leave. We leave on schedule.” *She does not get up for a long while.*",
           "He compared me to a weed. A defiant one. Poets have called me worse, and I liked them less.", { affection: 2 }),
-        o("intimate", "Kneel and cup the flower with your hands around hers", "Kneel beside her, draw off her gauntlet, and cup the flower with your hands around hers.",
-          "*Her bare fingers twitch in yours, as cold as the petals.* “It will wilt from the warmth.” *It does not. Neither does she.* “...Evidently not,” *she murmurs, and stays kneeling.*",
+        o("intimate", "Kneel and cup the flower with your hands around hers", "Kneel beside her and cup the flower in your hands, with her gauntleted hand inside them.",
+          "*Her starsteel fingers twitch in yours, as cold as the petals.* “It will wilt from the warmth.” *It does not. Neither does she.* “...Evidently not,” *she murmurs, and stays kneeling.*",
           "Warmth was meant to kill it. It didn't. I am trying very hard not to think what that means about me.", { affection: 2, trust: 1 })
       ),
       h(
@@ -107,10 +107,10 @@ export const LIVING: LivingTogetherPack[] = [
           "*She names twelve. Then she names the dark spaces between them, which no one has ever named.* *When she stops, she turns her head on the bearskin to look at you.* “You will remember them.” *It is not a question.*",
           "I gave him my sky, star by star. He repeated every name back without a single error.", { affection: 3, trust: 2 }),
         o("charm", "Point at a falling star and claim it", "That one's falling. I claim it. What will you call it?",
-          "*She watches it burn out.* “You cannot claim a star that has already fallen.” *The room cools a degree.* “The Impertinent Guest.” *Frost on the window thickens.* “A very small star. It will do.”",
+          "*She watches it burn out.* “You cannot claim a star that has already fallen.” *Her breath hangs above you both, white, and does not drift.* “The Impertinent Guest.” *A pause, for the naming to be entered somewhere.* “A very small star. It will do.”",
           "I named a star after him. A small one, a falling one. He laughed, and I wanted to name a hundred more.", { affection: 3 }),
         o("intimate", "Lie close beside her on the bearskin", "Lie down beside her on the bearskin, shoulder to shoulder, and let her point.",
-          "*She does not move away.* *After a while her bare hand finds yours on the fur and lifts it, guiding your finger from star to star.* “There. And there.” *Very low:* “You are warm. Stay on that side. That is all.”",
+          "*She does not move away.* *After a while her gauntleted hand finds yours on the fur and lifts it, guiding your finger from star to star.* “There. And there.” *Very low:* “You are warm. Stay on that side. That is all.”",
           "I traced the sky with his hand. Ten years of cold nights on this tower, and this is the first I wished longer.", { affection: 3, trust: 1 })
       ),
       h(
@@ -153,7 +153,7 @@ export const LIVING: LivingTogetherPack[] = [
         "*On the ice terrace she lets you brush the snow from her eyelashes with your thumb, then tilts her face up to be kissed, eyes closed, as if it were something she does every day.* *Afterwards she says only,* “Again. We were not concentrating.”",
         "I was concentrating. I wanted a second one, and I am a queen, so I took it."),
       v("A Knuckle Across the Table",
-        "*Across a crowded council table she cannot kiss you, so she brushes one steel-clad knuckle against the back of your hand, twice, where no minister can see.* *Later, alone, she peels off the gauntlet and presses that same knuckle to your lips.* “That one was owed.”",
+        "*Across a crowded council table she cannot kiss you, so she brushes one steel-clad knuckle against the back of your hand, twice, where no minister can see.* *Later, alone, she presses that same steel knuckle to your lips and holds it there until it fogs.* “That one was owed.”",
         "I accrue debts at council and settle them in private. The best-kept ledger in Frostveil."),
     ],
     firstNight: {
@@ -277,7 +277,7 @@ export const LIVING: LivingTogetherPack[] = [
           "*She points them out one by one, the whole sky, and not one of them by its proper name.* “That's a sabre. That's a long one. That's a broken one, see? That one's mine.” *She falls asleep halfway through, her shoulder against yours.*",
           "Showed him my swords in the sky. Fell asleep on a roof, next to someone. The Tomb would never believe it.", { affection: 3, trust: 2 }),
         o("charm", "Tell her the best one is down here", "Plenty of swords up there. The one I'd pick is lying on this roof.",
-          "*She turns her head and squints at you for a long time.* “That was terrible.” *She's smiling at the sky.* “Say something worse. I want to see how bad it gets.”",
+          "*She turns her head and squints at you down the length of her nose.* “That was terrible.” *She's smiling at the sky.* “Say something worse. I want to see how bad it gets.”",
           "He said the stupidest beautiful thing I've ever heard. I'll be laughing at it for years.", { affection: 3 }),
         o("intimate", "Draw her head onto your shoulder", "Lie close beside her and draw her head onto your shoulder.",
           "*Her whole body goes tight, the way it does before a parry.* *Then, slowly, it doesn't.* “...Fine. One night.” *She stays until the stars fade, and when you wake there's a sword-shaped constellation scratched into the tile beside your head.*",
@@ -555,7 +555,7 @@ export const LIVING: LivingTogetherPack[] = [
         "*Tea on the terrace. Tie Shan holds the porcelain cup in his huge scarred hand like a sparrow's egg, very carefully, and knocks twice on the table beside it, gently, testing.* “Sect Master. Cups this size.” *He considers it.* “At Grey Ford we'd have killed for a cup this size. Now I'm scared to break it.” *He drinks it in one sip and holds it out for more, entirely content.*",
         o("noble", "Refill it, and ask what they drank at Grey Ford", "What did you drink at Grey Ford?",
           "*He thinks.* “Boiled bark. Snow, when it snowed.” *He sips the new cup slowly this time.* “This is better. Tell the cook. He'll cry.”",
-          "Twenty years of bark tea. Now the Sect Master pours me the real thing. Strange life. Good life.", { affection: 2, trust: 1 }),
+          "Ninety days of bark tea, twenty years ago. Now the Sect Master pours me the real thing. Strange life. Good life.", { affection: 2, trust: 1 }),
         o("charm", "Fetch him a soup bowl full of tea instead", "Fetch a soup bowl and fill it with tea for him.",
           "*He looks at the bowl. He looks at you.* *Then he lifts it in both hands and drinks, slow and satisfied, like a man at the end of a long march.* “Now that's a cup.”",
           "Sect Master gave me a bowl. Knows his men.", { affection: 2 }),
@@ -603,7 +603,7 @@ export const LIVING: LivingTogetherPack[] = [
           "Sect Master folds dumplings like a man laying bricks. Careful. Good.", { affection: 3, trust: 1 }),
         o("charm", "Make one dumpling the size of a fist, for him", "Fold one dumpling the size of a fist. For the cook.",
           "*He stares at it.* *Then he laughs, one short bark, and puts it in the steamer himself.* “That one's mine. Nobody touches it.” *He eats it later in four bites and calls it the best of the batch.*",
-          "A dumpling made for me. Nobody cooks for the cook. Sect Master did.", { affection: 3 }),
+          "A dumpling made for me. Cooks don't get cooked for. Sect Master did.", { affection: 3 }),
         o("villain", "Hide a coin in one and mark it for the smallest child", "Hide a silver coin in one, and mark the pleat so the smallest child gets it.",
           "*He watches you tuck an extra fold into one pleat and nods, solemn as a conspirator.* *Next day the littlest Redcinder girl bites the coin and shrieks with joy, and across the hall Tie Shan knocks twice on the table.*",
           "Rigged it for a kid. Sect Master cheats like a good quartermaster.", { affection: 2, awe: 1 })
@@ -620,7 +620,7 @@ export const LIVING: LivingTogetherPack[] = [
           "*He looks at the star. He looks at you.* “...The Stewpot.” *He nods slowly.* “Rises when supper's ready.” *For the rest of the night he calls it by no other name.*",
           "Named a star after stew. Little thing. Feels big.", { affection: 2 }),
         o("villain", "Point out an enemy could read the stars too", "If our sentries tell the time by those, so can anyone planning a night raid.",
-          "*He sits up.* *He thinks about it for a long time, staring at the sky as if it had betrayed him personally.* “...Change the watch at odd hours.” *He knocks twice on the roof tile.* “Tomorrow. Good catch, Sect Master.”",
+          "*He sits up and stares at the sky as if it had betrayed him personally.* “...Change the watch at odd hours.” *He knocks twice on the roof tile.* “Tomorrow. Good catch, Sect Master.”",
           "Stars as a weak spot. Never thought of it. Sect Master thinks of everything. Glad he's ours.", { affection: 1, trust: 1, awe: 2 })
       ),
       h(
@@ -701,14 +701,14 @@ export const LIVING: LivingTogetherPack[] = [
         "Teacups as Army Markers",
         "*Tea on Cloudpeak's terrace, on one of her visits.* *Feng Ling has drunk two cups, declared them too small for a soldier and too good to complain about, and is now using the empty ones as army markers on the tray.* “Here's your gate. Here's me, coming over the ridge.” *She slides a cup forward with one finger, grinning.* “Defend, villain. Loser washes the cups.”",
         o("noble", "Defend the pass with the teapot", "I move the teapot to block the pass. It's heavier than it looks.",
-          "*She studies the tray a long moment, then barks a laugh.* “The pot! Holding the pass!” *She tips her cup over in surrender and pours you another.* “Fine. Your pot beats my cup. We'll wash.”",
+          "*She studies the tray like a field map, then barks a laugh.* “The pot! Holding the pass!” *She tips her cup over in surrender and pours you another.* “Fine. Your pot beats my cup. We'll wash.”",
           "He defended with the teapot. I'll be chewing on that move in my sleep.", { affection: 2, trust: 1 }),
         o("charm", "Surrender instantly and pour for her", "I surrender. Here, the victor's cup.",
           "*Her eyes narrow.* “Too easy. You're plotting.” *She drinks anyway, suspicious and delighted.* “We'll find out what. Pour another.”",
           "He surrendered and I'm still not sure I won. That's the dangerous kind.", { affection: 2 }),
         o("villain", "Sweeten her cup with three lumps while she plans", "Slip three lumps of sugar into her cup while she's busy planning.",
           "*She drinks, chokes, and stares at you with streaming eyes.* “Poison!” *Then she's laughing from the belly, slapping the tray so the cups jump.* “A sweet assassination, on the terrace! We respect it.”",
-          "Sugar in the tea mid-campaign. A properly dirty trick. I'm in love. Don't tell him.", { affection: 1, awe: 1 })
+          "Sugar in the tea mid-campaign. A properly dirty trick. I'm half in love with it. Don't tell him which half.", { affection: 1, awe: 1 })
       ),
       h(
         "spar",
@@ -826,7 +826,7 @@ export const LIVING: LivingTogetherPack[] = [
           "Left every drum I own behind and the villain offered to drum. Couldn't stop laughing. Didn't need to.", { affection: 4, trust: 1 }),
         o("intimate", "Step close and finish her buckles yourself", "Step close and finish her buckles for her, one by one.",
           "*She stops moving and lets you, the only man she has ever let touch her armour without an order.* *Each plate rings softly on your floor; at the last she catches your hands, holds them against her, and whispers,* “Now you're my garrison, villain.” *The lamp goes out, and for one night no sentry stands between the War-Queen and the dark but you.*",
-          "Nobody unarmours me. He did it like it mattered. It did.", { affection: 4, trust: 2 }),
+          "I've unbuckled myself since I was seventeen. He did it like it mattered. It did.", { affection: 4, trust: 2 }),
       ],
     },
     nights: [

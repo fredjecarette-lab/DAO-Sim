@@ -398,12 +398,12 @@ export const DREAMS_H: Record<string, Dream> = {
       },
       {
         stage: 1,
-        text: "*A letter sealed in black wax, with a fleck of iron dust pressed into it:* “The smiths have stopped trembling when I visit the forges. One asked me to pass the tongs. I passed them.”",
+        text: "*Black wax this time, with a fleck of iron dust pressed into it:* “The smiths have stopped trembling when I visit the forges. One asked me to pass the tongs. I passed them.”",
         thought: "An empress passing tongs to a smith. If my old emperor could see me, he'd die again. Good.",
       },
       {
         stage: 1,
-        text: "*A letter sealed in violet wax:* “Shadow Maiden Zi says a gate without watchmen is an invitation to every slaver in the Nine Provinces. She is right, and I hate it when she's right. Lend me your owls.”",
+        text: "*Violet wax, and her hand slanting hard to the right, as it does when she is cross:* “Shadow Maiden Zi says a gate without watchmen is an invitation to every slaver in the Nine Provinces. She is right, and I hate it when she's right. Lend me your owls.”",
         thought: "I've never asked anyone for anything in my own city. I'm asking him for owls. Ridiculous. Necessary.",
       },
       {
@@ -418,7 +418,7 @@ export const DREAMS_H: Record<string, Dream> = {
       },
       {
         stage: 3,
-        text: "*A letter sealed in black wax, smelling faintly of black orchid:* “The Minister of Rites has asked whether the new gate will also have a headsman. I said only for people who ask silly questions. He's stopped asking.”",
+        text: "*The paper smells faintly of black orchid:* “The Minister of Rites has asked whether the new gate will also have a headsman. I said only for people who ask silly questions. He's stopped asking.”",
         thought: "The court is afraid of the gate, and I'm teasing them about it. Twelve centuries and I've only just learned that fear can be funny.",
       },
       {
@@ -428,22 +428,22 @@ export const DREAMS_H: Record<string, Dream> = {
       },
       {
         stage: 4,
-        text: "*A letter sealed in violet wax, the seal pressed slightly crooked:* “The gate is finished except for the words over it. Every line I write comes out as a threat. Come and sit with me.”",
+        text: "*The violet seal pressed slightly crooked:* “The gate is finished except for the words over it. Every line I write comes out as a threat. Come and sit with me.”",
         thought: "I've written ten thousand decrees and I can't write one welcome. I need him beside me, and I'm tired of pretending I don't.",
       },
       {
         stage: 4,
-        text: "*A letter sealed in black wax, with a child's paper lantern folded inside:* “The lantern-makers' daughter made this for me. I'm told it's a lantern. I'm keeping it with the crown jewels.”",
+        text: "*Folded inside the black wax, a child’s paper lantern:* “The lantern-makers' daughter made this for me. I'm told it's a lantern. I'm keeping it with the crown jewels.”",
         thought: "A crushed paper lantern beside my crown. The treasurer wept. I didn't explain.",
       },
       {
         stage: 5,
-        text: "*A letter sealed in violet wax, carried in by the soup man himself, who insisted:* “Forty more came through the gate today. I greeted every one. You may tell me I'm insufferable about it.”",
+        text: "*The soup man carries this one in himself; he insisted:* “Forty more came through the gate today. I greeted every one. You may tell me I'm insufferable about it.”",
         thought: "Forty strangers who chose my city. I've stopped counting the days between his visits and started counting arrivals. Almost.",
       },
       {
         stage: 5,
-        text: "*A letter sealed in violet wax, smelling of black orchid:* “The court has stopped carrying knives in their sleeves. They carry lanterns now. Come home and be appalled with me.”",
+        text: "*The last of her letters this season, the wax still soft:* “The court has stopped carrying knives in their sleeves. They carry lanterns now. Come home and be appalled with me.”",
         thought: "My court of assassins carries lanterns. I built that. With him. I'll never be bored again.",
       },
     ],
@@ -572,7 +572,7 @@ export const DREAMS_H: Record<string, Dream> = {
             label: "Ask how many she signed herself.",
             prompt: "Before I guess: how many of them carry your seal beside his?",
             reply:
-              "*She lets the silence sit like a court that may not rise until she does.* “Three hundred and six,” she says at last, perfectly level. “I counted those first.” *She does not look away from you.* “That is why the stair must be open. So that people can climb it and ask me why.”",
+              "*She reads the step under her feet before she answers, every character, as she would a petition.* “Three hundred and six,” she says at last, perfectly level. “I counted those first.” *She does not look away from you.* “That is why the stair must be open. So that people can climb it and ask me why.”",
             thought: "He asked the cruel question. It was the right one. I'd have despised him for asking anything gentler.",
           },
         ],
@@ -850,7 +850,7 @@ export const DREAMS_H: Record<string, Dream> = {
             label: "Sit, pour two cups, and wait for her question.",
             prompt: "Then ask. I'll answer. I always would have.",
             reply:
-              "*She takes a breath.* “Will you still be here in a thousand years?” *You answer.* *She looks down at her cup for the length of a court audience, then up, and her face, three thousand years old and composed in every weather, is not composed at all.* “Good,” she says, unsteadily. “I'll climb again in a thousand years and check.”",
+              "*She takes a breath.* “Will you still be here in a thousand years?” *You answer.* *She looks down at her cup until the steam has stopped rising from it, then up, and her face, three thousand years old and composed in every weather, is not composed at all.* “Good,” she says, unsteadily. “I'll climb again in a thousand years and check.”",
             thought: "I climbed nine thousand steps to ask him one thing I already knew. I wanted to hear it said in that hall. Now it's on the record.",
           },
           {
@@ -1024,7 +1024,7 @@ export const DREAMS_H: Record<string, Dream> = {
     celebration: {
       title: "The Night Everyone Looked Up",
       scene:
-        "*Page forty of the almanac, under the ninth night of autumn, reads: A great shower of falling stars, beginning after midnight. Go outside. Bring someone.* *That night every terrace of the Starfall Court is full. Star-maidens, printers, couriers home from the roads, the old astrologer whose mother was a farmer, all sitting on blankets under the open sky. Grand Astrologer Heng has been let out of his observatory to watch, and is holding a cup of tea in both hands.* *Xing Lan sits beside you at the edge of the great astrolabe, with the first almanac on her knees, and does not look at the sky at all. She is looking at the terraces.* *At midnight the first star falls. Then a hundred. Then the whole sky comes down in silver, exactly as the page said it would.* *And for the next month the letters come, by crane and cart and once by a very tired goose: from Three Willows, where the whole village climbed onto the granary roof; from Goat's Ford, where a boy proposed to a girl under it and she said yes; from Muddy Bottom, where they lit bonfires and sang.* *The last letter comes from the southern shore, in an old woman's hand.* ‘We went outside. We brought each other. We lit your lamp early this year, so you could see it from up there.’ *Xing Lan reads it twice, then folds it very small and holds it against her chest.* *She doesn't predict what she'll say next, and neither do you. She only leans into your shoulder and cries, quietly and without embarrassment, for the first time in five hundred years in front of her whole Court.* “Ten thousand villages,” she whispers. “All looking up at once. And not one of them waiting to be told who they are.”",
+        "*Page forty of the almanac, under the ninth night of autumn, reads: A great shower of falling stars, beginning after midnight. Go outside. Bring someone.* *That night every terrace of the Starfall Court is full. Star-maidens, printers, couriers home from the roads, the old astrologer whose mother was a farmer, all sitting on blankets under the open sky. Grand Astrologer Heng has been let out of his observatory to watch, and is holding a cup of tea in both hands.* *Xing Lan sits beside you at the edge of the great astrolabe, with the first almanac on her knees, and does not look at the sky at all. She is looking at the terraces.* *At midnight the first star falls. Then a hundred. Then the whole sky comes down in silver, exactly as the page said it would.* *And for the next month the letters come, by crane and cart and once by a very tired goose: from Three Willows, where the whole village climbed onto the granary roof; from Goat's Ford, where a boy proposed to a girl under it and she said yes; from Muddy Bottom, where they lit bonfires and sang.* *The last letter comes from the southern shore, in an old woman's hand.* ‘We went outside. We brought each other. We lit your lamp early this year, so you could see it from up there.’ *Xing Lan reads it twice, then folds it very small and holds it against her chest.* *She doesn't predict what she'll say next, and neither do you. She only leans into your shoulder and cries, quietly and without embarrassment, in front of a whole Court that has never once seen her eyes wet.* “Ten thousand villages,” she whispers. “All looking up at once. And not one of them waiting to be told who they are.”",
       glyph: "曆",
       boon: "gather",
       boonLabel: "The Starfall Almanac",
@@ -1511,7 +1511,7 @@ export const DREAMS_H: Record<string, Dream> = {
     celebration: {
       title: "The First Vintage",
       scene:
-        "*The first casks are opened at the ninety-ninth-day eclipse, when the whole Abyss turns red and the exiles feast until it passes.* *There is not much of it, a few small barrels from a few short rows, and every exile beyond the sky has come to the new ground for a taste: the duellist with three eras of scars, the demons and the cast-off rivals, Marshal Tu with his hair still faintly purple at the ends. The Scarlet Vault Steward has brought the oldest cask in the vault for comparison and is looking at it with sudden pity.* *Chi Yue draws the first cup herself. The wine is dark, young, rough, a little too sweet. It is younger than every person present by several thousand years.* *She does not drink it. She walks to the edge of the vineyard and pours it, very slowly, onto the soil beside the grey cairn, where the first vine has grown thick and tangled over the stones.* *She draws the second cup and pours it into the void, toward the three drifting tombs of the Immortal Monarchs.* “Here's what you missed,” *she tells them.* *The third cup she gives to you.* *Then she fills her own and raises it, and every exile on the new ground raises theirs, and nobody breaks the one law, because nobody pities her. They simply drink, and some of them weep, and pretend it's the wine.* *Late in the night a small jar arrives through the sky from the Gorge, sealed with lotus wax. Inside is hot-spring tea and no note at all. Chi Yue holds it for a very long time.* “In my family,” she says, “that's a speech.” *She leans against you on the warm red ground, purple-lipped and laughing softly, the eclipse burning overhead.* “Thirty thousand years, boy. I finally made something that isn't a scar.”",
+        "*The first casks are opened at the ninety-ninth-day eclipse, when the whole Abyss turns red and the exiles feast until it passes.* *There is not much of it, a few small barrels from a few short rows, and every exile beyond the sky has come to the new ground for a taste: the duellist with three eras of scars, the demons and the cast-off rivals, Marshal Tu with his hair still faintly purple at the ends. The Scarlet Vault Steward has brought the oldest cask in the vault for comparison and is looking at it with sudden pity.* *Chi Yue draws the first cup herself. The wine is dark, young, rough, a little too sweet. It is younger than every person present by several thousand years.* *She does not drink it. She walks to the edge of the vineyard and pours it, very slowly, onto the soil beside the grey cairn, where the first vine has grown thick and tangled over the stones.* *She draws the second cup and pours it into the void, toward the three drifting tombs of the Immortal Monarchs.* “Here's what you missed,” *she tells them.* *The third cup she gives to you.* *Then she fills her own and raises it, and every exile on the new ground raises theirs, and nobody breaks the one law, because nobody pities her. They simply drink, and some of them weep, and pretend it's the wine.* *Late in the night a small jar arrives through the sky from the Gorge, sealed with lotus wax. Inside is hot-spring tea and no note at all. Chi Yue holds it in both hands until the lotus wax goes soft.* “In my family,” she says, “that's a speech.” *She leans against you on the warm red ground, purple-lipped and laughing softly, the eclipse burning overhead.* “Thirty thousand years, boy. I finally made something that isn't a scar.”",
       glyph: "釀",
       boon: "power",
       boonLabel: "The Matriarch's young vintage",

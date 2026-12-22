@@ -9,7 +9,7 @@ export const BOOKS_C: Record<string, CompanionBookText> = {
     parts: [
       {
         title: "The Unpaid Invoice",
-        text: "You paid the invoice, as promised, and she staked a branch house beside the Grand Mountain Gate before the ink was dry: ten percent of everything taken from the Script's darlings, and first refusal on anything priceless. She left a teapot in her rooms as a deposit and began to price the whole of Cloudpeak, you included. Then Fate Sight showed you a cracked inkstone, Lot Thirty-Seven, waiting at the Moon-Pearl Auction for a boy with a heavenly eye, and for the first time in ten years Linyu got to rig a sale against Heaven.",
+        text: "You paid the invoice, as promised, and she staked a branch house beside the Grand Mountain Gate before the ink was dry: ten percent of everything taken from the Script's darlings, and first refusal on anything priceless. She left a teapot in her rooms as a deposit and began to price the whole of Cloudpeak, you included. Then Fate Sight showed you a cracked inkstone, Lot Thirty-Seven, waiting at the Moon-Pearl Auction for a boy with a heavenly eye, and Linyu, who had spent ten years as Heaven's mark, got to rig a sale against it.",
       },
       {
         title: "Sales Are Final",

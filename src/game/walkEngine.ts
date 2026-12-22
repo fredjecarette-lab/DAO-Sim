@@ -131,7 +131,24 @@ function departure(state: GameState, route: RouteLore, j: WalkJourney, rng: () =
   const zi = ZONES.findIndex((z) => z.id === j.zoneId);
   const zone = ZONES[zi];
   const mate = j.mate ? state.companions.find((c) => c.id === j.mate) : undefined;
-  const text = j.fit && mate ? `${route.departure}\n\n${fillMate(route.fitLine, mate)}` : route.departure;
+  // Someone who knows this country speaks of it; anyone else beside you is still there at the gate.
+  const text =
+    j.fit && mate
+      ? `${route.departure}\n\n${fillMate(route.fitLine, mate)}`
+      : mate
+      ? `${route.departure}\n\n${fillMate(SETTING_OUT[Math.floor(rng() * SETTING_OUT.length) % SETTING_OUT.length], mate)}`
+      : route.departure;
+  const place = zone?.name ?? "the road’s end";
+  const easy = [
+    "The road takes you, one li at a time.",
+    `${place} is a long way off. You let the road decide how fast.`,
+    "You walk the way the old roads were cut to be walked: steady, and looking about you.",
+  ];
+  const early = [
+    "You are three li along before the sun finds the road.",
+    "Frost still on the milestones as you pass them; the first village is not yet awake.",
+    "By the time the cocks crow in the valley, you are past the last farm.",
+  ];
   return {
     id: `walk_depart_${j.zoneId}_${tag(rng)}`,
     kind: "road",
@@ -142,11 +159,21 @@ function departure(state: GameState, route: RouteLore, j: WalkJourney, rng: () =
     speakerId: j.fit ? mate?.id : undefined,
     art: { category: "zones", id: j.zoneId, wide: true },
     choices: [
-      { label: "Set out at an easy pace", tone: "neutral", qi: 15, msg: "The road takes you, one li at a time." },
-      { label: "Set out before the light is up", tone: "right", r: 1, qi: 10, msg: "You are three li along before the sun finds the road." },
+      { label: "Set out at an easy pace", tone: "neutral", qi: 15, msg: easy[Math.floor(rng() * easy.length) % easy.length] },
+      { label: "Set out before the light is up", tone: "right", r: 1, qi: 10, msg: early[Math.floor(rng() * early.length) % early.length] },
     ],
   };
 }
+
+/** Setting out with someone beside you who does not know this country: what they do at the gate ({mate}, no pronouns). */
+const SETTING_OUT = [
+  "{mate} falls into step on your left, where the stair is narrowest, and does not ask whether you mind.",
+  "At the first bend {mate} turns to look back at Cloudpeak, as everyone from the ridge does once, and then does not look back again.",
+  "{mate} has packed for three days on a road of two. What the extra day is for, you are not told.",
+  "The gate disciple bows to you, and then, more deeply, to {mate}, who has plainly been slipping him dumplings.",
+  "{mate} ties a strip of red cloth to the last pine before the road, as Qingyun folk do for a safe return, and pretends it was already there.",
+  "{mate} reads the first milestone aloud and every one after it until the gate is out of sight, as if the road ought to be told who is walking it.",
+];
 
 const WAYPOINT_CHOICES: Omit<SpiritWalkChoice, "companionId">[][] = [
   [
@@ -160,6 +187,40 @@ const WAYPOINT_CHOICES: Omit<SpiritWalkChoice, "companionId">[][] = [
     { label: "Take what was left unguarded", tone: "demon", d: 2, stones: 35, msg: "No one saw. The road keeps its counsel." },
   ],
 ];
+
+/** Other ways each waypoint choice can go (the first is the choice's own msg). */
+const WAYPOINT_ALT: Record<string, string[]> = {
+  "You rest, drink, and walk on lighter.": [
+    "You rest, drink, and walk on lighter.",
+    "The water is cold enough to ache in the teeth. You drink twice and walk on lighter.",
+    "A tea-stall keeper fills your gourd and refuses the coin: the road has been kinder since Cloudpeak rose, she says.",
+  ],
+  "A word of advice and a short cut, and coin saved on the way.": [
+    "A word of advice and a short cut, and coin saved on the way.",
+    "A carter tells you which bridge the tollmen have abandoned. It saves you a morning and a purse.",
+    "An old woman draws you the path in the dust with her stick, and charges you a story for it.",
+  ],
+  "You make good ground before dark.": [
+    "You make good ground before dark.",
+    "You are past the next milestone by lamp-lighting, with the evening star over your shoulder.",
+    "The light goes, but not before you have the worst of the climb behind you.",
+  ],
+  "The road waits while you breathe.": [
+    "The road waits while you breathe.",
+    "Wind in the grass, a bird you can’t name, your own heartbeat slowing. Then on.",
+    "You sit until the qi in the place has settled into yours, and rise with the road clearer ahead.",
+  ],
+  "Someone will find it, and wonder who you were.": [
+    "Someone will find it, and wonder who you were.",
+    "You leave a little rice and a stone for luck. The next traveller will know someone thought of them.",
+    "You tie a strip of cloth to the nearest branch, the old sign that the way ahead is safe.",
+  ],
+  "No one saw. The road keeps its counsel.": [
+    "No one saw. The road keeps its counsel.",
+    "It was lying there for anyone. Anyone happened to be you.",
+    "The coins are still warm from whoever left them. You do not wait to find out who.",
+  ],
+};
 
 function waypoint(state: GameState, route: RouteLore, j: WalkJourney, n: 0 | 1, rng: () => number): SpiritWalkEncounter {
   const wp = route.waypoints[n];
@@ -175,7 +236,12 @@ function waypoint(state: GameState, route: RouteLore, j: WalkJourney, n: 0 | 1, 
     text: wp.text,
     zoneId: j.zoneId,
     art: { category: moment, id: own ? `${j.zoneId}_${n + 1}` : j.zoneId, wide: true },
-    choices: WAYPOINT_CHOICES[n].map((c) => (mate && c.tone !== "demon" ? { ...c, companionId: mate.id, affection: 1 } : { ...c })),
+    choices: WAYPOINT_CHOICES[n].map((c0) => {
+      // The same three choices at every waypoint; how each turns out differs from road to road.
+      const alt = WAYPOINT_ALT[c0.msg];
+      const c = alt ? { ...c0, msg: alt[(route.road.length + n) % alt.length] } : c0;
+      return mate && c.tone !== "demon" ? { ...c, companionId: mate.id, affection: 1 } : { ...c };
+    }),
   };
 }
 
@@ -223,10 +289,26 @@ function arrival(state: GameState, route: RouteLore, j: WalkJourney, rng: () => 
         tone: "neutral",
         qi: 30,
         ...(mate ? { companionId: mate.id, affection: 2 } : {}),
-        msg: "You stand at the end of the road a long while before you turn for home.",
+        msg: viewLine(mate?.name, (getWalkFinds(state).journeys?.[j.zoneId] ?? 0) + zi),
       },
     ],
   };
+}
+
+/** Taking in the view at the road's end, varied by how often you have come this way. */
+function viewLine(mate: string | undefined, n: number): string {
+  const lines = mate
+    ? [
+        `${mate} stands beside you at the road’s end, and neither of you is in any hurry to turn for home.`,
+        `${mate} finds a flat stone for the two of you, and you sit until the light changes over the country you walked to.`,
+        `${mate} points out every landmark you passed on the way, in order, as if the road might otherwise forget it was walked.`,
+      ]
+    : [
+        "You stand at the road’s end until the light changes, then turn for home.",
+        "You sit on the last milestone and let the place settle into you before you turn back.",
+        "You take it in slowly, the way the old travellers’ songs say a road should be finished.",
+      ];
+  return lines[Math.abs(n) % lines.length];
 }
 
 /** Arriving in a realm that is yours: how its people meet you, by how you took it, and its sovereign's own word

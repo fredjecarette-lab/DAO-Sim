@@ -74,7 +74,7 @@ const MINGYUE: CompanionMoment[] = [
       "*She nearly falls off the sack.* “You *know* it?” *She picks up the tune at once, harmonising, and by the third chorus the cook is laughing and two kitchen boys are banging ladles in time.* “Darling. You have a passable baritone. I'm furious nobody told me.”",
       "A low C that sings drinking songs. I am in so much trouble.", 3, 0, 1),
     o("villain", "Name the song she'll sing if he refuses", "If he refuses, sing him the one about the cook who watered his soup.",
-      "*Ming Yue's eyes light up; the cook goes pale.* “Oh, that one has *nine* verses.” *The jar appears on the table at once.* *She pours two cups and slides one to you.* “Extortion, darling. You're very good at it. Not one sour note.”",
+      "*Ming Yue's eyes light up; the cook goes pale.* “Oh, that one has *nine* verses.” *The jar appears on the table at once.* *She pours two cups and slides one to you.* “Extortion, darling. You're very good at it. Not a flat note in the whole threat.”",
       "He blackmailed a cook with a song that doesn't exist yet. Now I have to write it.", 2, 0, 1)
   ),
   m(
@@ -143,7 +143,7 @@ const MINGYUE: CompanionMoment[] = [
     "Your Heartbeat in Slow Time",
     "*Late night in your chambers, the candles low. Ming Yue lies with her head on your chest, eyes closed, one finger tapping slowly on your collarbone.* “Hush, darling. I'm counting.” *Tap. Tap.* “Slow time. Very steady.” *She smiles without opening her eyes.* “I'm going to write a piece in it. Nobody will know it's you. Except me.”",
     o("noble", "Keep still and keep time for her", "Then I'll keep still and keep time for you.",
-      "*She sighs, contented, and keeps tapping.* “Good. Don't speed up.” *A long, drowsy pause.* “I've slept beside a great deal of noise in my life. This is the first rhythm that ever put me to sleep instead of keeping me awake.”",
+      "*She sighs, contented, and keeps tapping.* “Good. Don't speed up.” *A long, drowsy pause.* “I've slept beside a great deal of noise in my life. This is the first rhythm since the river under the boat that's put me to sleep instead of keeping me awake.”",
       "Steady. Steady. I could live inside this tempo.", 3, 2),
     o("charm", "Ask what the piece will be called", "And what will you call it? Something grand, I hope.",
       "*She opens one eye.* “Grand.” *She taps twice, considering.* “I'll call it 'Third Watch, Nothing Happened'. Nobody will suspect a thing.” *She laughs softly into your shoulder.* “The most romantic song I'll ever write, and it'll sound like a lullaby for oxen.”",
@@ -164,8 +164,8 @@ const MINGYUE: CompanionMoment[] = [
       "*She laughs, and something in her face loosens.* “Greedy.” *She plays it again, humming under her breath this time.* “You'll get sick of it. Everyone gets sick of a song if you play it enough.” *She keeps playing.* “Don't you dare.”",
       "He asked for it twice. Nobody asks for my new songs twice. They ask for the old ones.", 3, 0, 1),
     o("intimate", "Tell her she's stopped waiting to be elsewhere", "You finished it because you've stopped waiting to be somewhere else.",
-      "*Her fingers go still.* *For a long moment there is only wind across the roof.* “...That's true.” *She sets the pipa aside and leans her forehead against your shoulder.* “That's the truest thing anyone's said to me all year, darling. Don't say anything else for a moment.”",
-      "Not one sour note. Not one. I think I'm home.", 3, 2)
+      "*Her fingers go still.* *Wind crosses the roof and sets one string humming before she answers.* “...That's true.” *She sets the pipa aside and leans her forehead against your shoulder.* “That's the truest thing anyone's said to me all year, darling. Don't say anything else for a moment.”",
+      "True all the way down, and about me. I think I'm home.", 3, 2)
   ),
   m(
     "mingyue_m10",
@@ -304,7 +304,7 @@ const HUAQIAN: CompanionMoment[] = [
       "*She leans her temple against yours.* “Succeeding now.” *A dry breath, almost a laugh.* “Slow method. Very effective.”",
       "Killing him with a chair. Takes years. Fine.", 3, 0, 1),
     o("intimate", "Pull her fully into your lap", "If you're going to sit on my chair, do it properly.",
-      "*She lets herself be pulled. She fits.* *For a moment she is very still, the way she goes before a strike.* *Then she tucks her face into your neck.* “...Properly.” *Muffled:* “Stay. Five minutes.” *It is a great deal longer than five.*",
+      "*She lets herself be pulled. She fits.* *For one breath her whole weight holds, the way it does on a sill before a strike.* *Then she tucks her face into your neck.* “...Properly.” *Muffled:* “Stay. Five minutes.” *It is a great deal longer than five.*",
       "Five minutes. Lied. Don't care.", 3, 2)
   ),
   m(
@@ -313,7 +313,7 @@ const HUAQIAN: CompanionMoment[] = [
     "Lanterns From the Edge",
     "*The sect's lantern festival spills light across the courtyards. You find Hua Qian where you expected: on the edge of everything, in a pillar's shadow, watching the crowd as though counting exits.* “Busy.” *She nods at the lanterns.* “Never been. As a guest.” *A pause.* “Only as work.”",
     o("noble", "Hand her a lantern and walk her in", "Then come as a guest. Here. This lantern's yours.",
-      "*She stares at the paper fish like it might explode.* *Then she takes it and steps out of the shadow beside you.* *Halfway across the courtyard she murmurs:* “Everyone's looking.” *She is very still in the shadow.* “...Let them.”",
+      "*She stares at the paper fish like it might explode.* *Then she takes it and steps out of the shadow beside you.* *Halfway across the courtyard she murmurs:* “Everyone's looking.” *Her fingers tighten on the lantern's string.* “...Let them.”",
       "Walked into the light. Holding a paper fish. Who am I.", 3, 2),
     o("charm", "Stay in the shadows with her instead", "Then I'll watch from here too. It's a better view anyway.",
       "*She glances at you.* “Sect Master. Behind a pillar.” *Something like a smile under the mask.* “Bad for your reputation.” *She shifts to make room.* “...Good for mine.”",
@@ -411,7 +411,7 @@ const XIEWUYOU: CompanionMoment[] = [
       "*He tilts his head, studying the room.* “A screen.” *His fan taps once against his palm.* “...That would serve.” *He looks faintly embarrassed.* “I did not think of it. I have spent twelve years thinking only of walls, my lord. Thank you.”",
       "A screen. So simple. He solves my fears with furniture.", 3, 2),
     o("charm", "Take the one seat with its back to the door", "Leave one chair facing the table. I'll sit there. You'll have my back.",
-      "*The hands folded in his sleeves stop moving.* “My lord would sit with his back to the door, and trust me to watch it.” *He bows, low and slow.* “The Annals of Ash say: a lord who shows his back has already chosen his blade.” *His voice is not quite steady.* “I shall watch it.”",
+      "*The hands folded in his sleeves stop moving.* “My lord would sit with his back to the door, and trust me to watch it.” *He bows, low and slow.* “At court, my lord, a man who turned his back on another was telling him where to put the knife.” *His voice is not quite steady.* “I shall watch it.”",
       "He gave me his back. I will not sleep tonight, but for once from gladness.", 3, 2),
     o("villain", "Note the elders can no longer pass notes", "I notice the elders can no longer pass notes under the table.",
       "*His smile blooms slowly.* “My lord noticed.” *He opens his fan.* “Three of them have passed notes for a month. Nothing treasonous; only gossip, and rather dull.” *He shrugs.* “But it was poor manners. And the new seats are excellent for posture.”",
@@ -426,7 +426,7 @@ const XIEWUYOU: CompanionMoment[] = [
       "*He looks into the coals.* “Every classic I learned as a boy was written by the winners of some old war.” *He sips.* “When I learned how wars are won, I could no longer quote them with a clean mouth. So I write my own. They are at least honest about being made up.”",
       "I have never told anyone that. He did not even need to ask twice.", 2, 2),
     o("charm", "Say his sages are wiser than the real ones", "Your invented sages are wiser than half the real ones.",
-      "*He laughs, warm and surprised.* “Flattery, my lord?” *He considers.* “...No. You don't flatter. You only say true things at convenient moments.” *He raises his cup.* “The Annals of Ash say: a compliment from a clever man is a debt. I shall repay it.”",
+      "*He laughs, warm and surprised.* “Flattery, my lord?” *He considers.* “...No. You don't flatter. You only say true things at convenient moments.” *He raises his cup.* “Lan kept a list of my compliments, my lord, and made me pay each one back with interest. I shall repay this one.”",
       "He likes my false sages. I may compose one in his honour. Several.", 3, 0, 1),
     o("villain", "Have one of his verses carved on the gate", "Have one carved into the Mountain Gate. In a hundred years scholars will fight over its source.",
       "*His eyes widen, then gleam.* “Oh, my lord. A forgery, set in stone, to bewilder posterity.” *He sets down the cup and reaches for a brush.* “I shall need something truly profound. And slightly wrong. Give me until dawn.”",
@@ -459,7 +459,7 @@ const XIEWUYOU: CompanionMoment[] = [
       "*He glances at the board and blinks.* “...So I did.” *He laughs softly, rubbing his face.* “Twelve years I could not sleep on a lost game. Apparently I can sleep on a won one.” *He looks up.* “Or perhaps it is only the company.”",
       "I said that aloud. Well. It is true. Let it stand.", 3, 1),
     o("villain", "Remark you could have moved stones; didn't", "I could have moved three stones while you slept. I didn't.",
-      "*He studies the board, then you, and his smile is soft.* “No. My lord did not.” *He touches one stone lightly.* “The Annals of Ash say: the man who does not cheat a sleeping rival has no need to.” *A pause.* “Thank you for letting me lose properly.”",
+      "*He studies the board, then you, and his smile is soft.* “No. My lord did not.” *He touches one stone lightly.* “Every minister I ever played moved a stone while I slept.” *A pause.* “Thank you for letting me lose properly.”",
       "He could have, and did not, and told me so. That is a whole philosophy.", 2, 2)
   ),
   m(
@@ -891,7 +891,7 @@ const LIUQING: CompanionMoment[] = [
   m(
     "liuqing_m06",
     35,
-    "A Note Read Aloud",
+    "Three Words In",
     "*A crowded reception for a visiting sect's envoys. Halfway through the speeches you feel a warm folded paper slip into your sleeve; Liu Qing, two places down, is serenely studying the ceiling.* *When the envoy asks the Sect Master's opinion of their proposal, you unfold the note to consult it, and realise three words in that it is not intelligence.* *Across the table, her eyes are dancing.*",
     o("noble", "Fold it away without a flicker and reply", "A fine proposal. We'll consider it carefully.",
       "*Afterwards she catches you in the corridor, almost disappointed.* “Not a flicker, patron. Not one.” *She leans on the wall, smiling.* “Do you know how hard I worked on that note? Three drafts.” *Hum.* “I'll have to write more boldly.”",
@@ -1071,7 +1071,7 @@ const BAIZHAN: CompanionMoment[] = [
     "When the Knee Aches",
     "*A grey evening. You find Bai Zhan by the guardhouse fire with his bad leg stretched toward the coals, working the knee with slow, practised hands.* *He nods but doesn't get up.* “Captain.” *He glances at the window.* “Rain coming. Knee knows first.” *A dry breath.* “Best weather-witch in the sect. Can't turn it off.”",
     o("noble", "Bring a hot compress and sit with him", "Here. The healers swear by heat.",
-      "*He blinks at the steaming cloth.* *Then he settles back with a long, slow exhale.* “...Better.” *Nod.* *For a long time you sit together, saying nothing, while rain begins against the shutters exactly as he said.*",
+      "*He blinks at the steaming cloth.* *Then he settles back with a long, slow exhale.* “...Better.” *Nod.* *You sit together, saying nothing, while the coals settle and the rain begins against the shutters exactly when he said.*",
       "Brought heat. Sat down. Didn't ask how it happened. Good man, that.", 2, 2),
     o("charm", "Wager wine that it stays dry an hour", "I'll wager a jar of wine it's dry for another hour.",
       "*His mouth twitches.* “Bad bet.” *Nod.* “Taking it.” *Rain hits the window four minutes later.* *He doesn't gloat; he only holds out his hand for the wine, with the faintest look of enormous satisfaction.*",
@@ -1092,8 +1092,8 @@ const BAIZHAN: CompanionMoment[] = [
       "*He looks at you the way he looks down a road: for what’s coming.* *Then, low and tuneless and entirely sincere, he hums a few bars of an old frontier song.* *He stops, embarrassed.* “...Rest of it's rude.” *Nod.* “Teach you some night.”",
       "Hummed. In front of someone. First time since the regiment.", 3, 1),
     o("villain", "Steal the biggest chestnut off the shovel", "Rank has its privileges.",
-      "*He slaps your hand away with the flat of the shovel, quick as a strike.* “Cook's privilege outranks.” *He eats the big one himself, deliberately, while you watch.* *Then he hands you the second biggest.* “...Brother.” *He says it before he notices he has.*",
-      "Called him brother. Didn't mean to. Did mean it.", 3, 1)
+      "*He slaps your hand away with the flat of the shovel, quick as a strike.* “Cook's privilege outranks.” *He eats the big one himself, deliberately, while you watch.* *Then he hands you the second biggest.* “...Br…” *He stops, and finishes it as* “Captain,” *and does not look at you for the rest of the chestnuts.*",
+      "Nearly called him brother. Over a chestnut. Not till it's sworn. Ke would laugh at me.", 3, 1)
   ),
   m(
     "baizhan_m09",
@@ -1114,10 +1114,10 @@ const BAIZHAN: CompanionMoment[] = [
     "baizhan_m10",
     60,
     "The Ridge at Dusk",
-    "*A walk along the ridge path at sunset, the valleys going blue below. Bai Zhan limps beside you, matching your stride without seeming to try.* *For a long time neither of you speaks.* *Then:* “Road's long.” *Nod, to the far horizon.* “Glad of company on it.” *A pause.* “If you could ride anywhere, Captain. One road. Where?”",
+    "*A walk along the ridge path at sunset, the valleys going blue below. Bai Zhan limps beside you, matching your stride without seeming to try.* *Neither of you speaks until the first lamp is lit in the valley below.* *Then:* “Road's long.” *Nod, to the far horizon.* “Glad of company on it.” *A pause.* “If you could ride anywhere, Captain. One road. Where?”",
     o("noble", "Say: whichever road he's riding", "Wherever you're riding, I'd take that road too.",
-      "*He stops walking.* *He lets the quiet run like a road with no inn on it.* *Then he nods, once, slow and deep, the way men nod when they swear something.* “...Brother.” *He starts walking again.* “Same road, then.”",
-      "Same road. Never had a brother to say that to. Do now.", 3, 2),
+      "*He stops walking.* *He lets the quiet run like a road with no inn on it.* *Then he nods, once, slow and deep, the way men nod when they swear something, and does not say the word the nod was for.* *He starts walking again.* “Same road, then.”",
+      "Same road. Haven't sworn it. Feels sworn already. Salt and blood can catch up.", 3, 2),
     o("charm", "Name the edge of the world", "The edge of the world. To see if the road keeps going.",
       "*He considers this seriously.* “Long ride.” *Nod.* “Need good boots.” *A pause.* “...I'd go.” *He looks at the horizon as if he can see it.* “You'd talk too much. I'd go anyway.”",
       "Edge of the world. He'd do it, too. And I'd ride beside him.", 3, 0, 1),
@@ -1166,7 +1166,7 @@ const FENGZHI: CompanionMoment[] = [
     "fengzhi_m03",
     0,
     "Spilled Ink on the Stars",
-    "*The observatory at the top of the Spire, late afternoon. Feng Zhi stands over a great star chart with a cloth in her hand, watching a black blot of ink spread slowly across three constellations.* *She does not raise her voice. She does not need to; the silence does it for her.* “Sovereign.” *Very calm.* “We have just obliterated the Weaver Girl. With Our own sleeve.”",
+    "*The observatory at the top of the Spire, late afternoon. Feng Zhi stands over a great star chart with a cloth in her hand, watching a black blot of ink spread slowly across three constellations.* *She does not raise her voice. She does not need to; the silence does it for her.* “You are just in time to witness a crime.” *Very calm.* “We have just obliterated the Weaver Girl. With Our own sleeve.”",
     o("noble", "Offer to help her redraw it from memory", "I know that part of the sky. Let me help you redraw it.",
       "*She looks up, surprised.* *You sit beside her and name the stars one by one while she inks them, quick and precise.* *When it's done she studies it.* “...Better than the original.” *She sets down her brush.* “I'm grateful.” *She says 'I', and doesn't seem to notice.*",
       "I said 'I'. Over a star chart. Careless. I'll allow it.", 2, 1),
@@ -1181,12 +1181,12 @@ const FENGZHI: CompanionMoment[] = [
     "fengzhi_m04",
     0,
     "A Princess Inspects Cloudpeak",
-    "*Feng Zhi has come to Cloudpeak on a 'diplomatic visit', which so far has meant walking through your treasury, your granary and your records room with a clerk taking notes.* *She stops before your duty roster and taps it with her jade seal.* “Sovereign. Your night watch changes at the same hour as your kitchen staff.” *She turns, cool and amused.* “For one quarter of an hour every night, your mountain is guarded by people carrying soup.”",
+    "*Feng Zhi has come to Cloudpeak on a 'diplomatic visit', which so far has meant walking through your treasury, your granary and your records room with a clerk taking notes.* *She stops before your duty roster and taps it with her jade seal.* “Your night watch changes at the same hour as your kitchen staff.” *She turns, cool and amused.* “For one quarter of an hour every night, your mountain is guarded by people carrying soup.”",
     o("noble", "Thank her and fix it on the spot", "Thank you. Clerk, move the watch change half an hour earlier.",
       "*She watches you correct it without a trace of offence.* “You did not argue.” *She seems faintly impressed.* “Most rulers would explain to Us at length why the soup is strategic.” *She nods.* “We will continue the inspection. We suspect We will enjoy it.”",
       "He took correction the way a good player gives up a lost stone: quietly, and remembers. Good.", 2, 1),
     o("charm", "Ask for her full report, over tea", "I'd like the whole report. Over tea, in my study.",
-      "*Her fan snaps open, a rare sign of amusement.* “The whole report is eleven pages.” *A pause.* “...We will need a great deal of tea.” *She follows you, clerk trailing.* “It is decreed that you will not interrupt Us before page six.”",
+      "*Her seal taps her lips twice, which in the Spire means the clerks should sharpen their brushes.* “The whole report is eleven pages.” *A pause.* “...We will need a great deal of tea.” *She follows you, clerk trailing.* “It is decreed that you will not interrupt Us before page six.”",
       "He wants my opinions on his sect. All eleven pages. Nobody wants page eleven.", 3),
     o("villain", "Claim the soup-carriers are your best blades", "Oh, the soup-carriers? Two of them are my best blades. Very few people try a door when they think it's only soup.",
       "*Her seal stops halfway to her lips.* *She looks at the roster, then at you, for a long, calculating moment.* “...That is either true or a very good lie.” *A slow smile.* “We find We don't know which. How delightful. We have not been unsure in years.”",
@@ -1196,13 +1196,13 @@ const FENGZHI: CompanionMoment[] = [
     "fengzhi_m05",
     35,
     "A Blindfold Game",
-    "*Dusk in the observatory, the sky going violet beyond the windows. Feng Zhi has set out the weiqi board, but no stones. Instead she holds out a strip of silk.* “Sovereign. You have beaten Our shadow. Let us see if you can beat Us in the dark.” *She ties her own blindfold with neat fingers.* “No board. Call your moves. We will remember them all.”",
+    "*Dusk in the observatory, the sky going violet beyond the windows. Feng Zhi has set out the weiqi board, but no stones. Instead she holds out a strip of silk.* “You have beaten Our shadow. Let us see if you can beat Us in the dark.” *She ties her own blindfold with neat fingers.* “No board. Call your moves. We will remember them all.”",
     o("noble", "Play honestly, calling every move clearly", "Fourth line, third point. Your move.",
       "*The game runs long, moves called softly across the dark.* *Near the end she pauses.* “You could have called a false move. We would not have caught it for twenty turns.” *She pulls the blindfold down, eyes bright.* “You didn't. I lost honestly. It's the most enjoyable defeat I've ever had.”",
       "I said 'I'. Twice. A blindfold makes me careless.", 2, 2),
     o("charm", "Blindfold yourself too, to make it fair", "If you're in the dark, so am I.",
-      "*She hears the silk knot, and the piece in her fingers stops above the board.* “You've blindfolded yourself.” *She sets the piece down, very softly.* “Two rulers, playing in the dark, trusting each other's memory.” *Her voice drops.* “...Sovereign, that is the most romantic thing anyone has done in this tower. Your move.”",
-      "Romantic. I said romantic. Out loud. Blindfolded. Disgraceful.", 3, 1),
+      "*She hears the silk knot, and the piece in her fingers stops above the board.* “You've blindfolded yourself.” *She sets the piece down, very softly.* “Two rulers, playing in the dark, trusting each other's memory.” *Her voice drops.* “...Sovereign, We cannot tell whether that is a gambit or a courtship. We suspect you cannot either. Your move.”",
+      "Gambit or courtship. I said courtship. Out loud. Blindfolded. Disgraceful.", 3, 1),
     o("intimate", "Trace each move on her palm instead", "No calling. I'll draw each move on your palm instead.",
       "*She holds out her hand, palm up, without a word.* *You trace the first stone; her breath catches, very slightly.* *By the twentieth move neither of you is keeping track of the game.* “...We have lost count,” *she murmurs.* “I have lost count. Don't stop.”",
       "I forgot the board. I have never forgotten a board in my life.", 3, 1)
@@ -1211,16 +1211,16 @@ const FENGZHI: CompanionMoment[] = [
     "fengzhi_m06",
     35,
     "Incognito on the Docks",
-    "*A holiday has closed the harbour courts, and Feng Zhi meets you at the foot of the Spire in a plain blue robe, her golden hairpin swapped for a wooden one.* “Sovereign. We are not here.” *She tucks the jade seal into her sleeve.* “I mean… I am not here. I want to walk the docks without anyone bowing.” *She eyes the crowd uncertainly.* “I don't know how to do this. Show me.”",
+    "*A holiday has closed the harbour courts, and Feng Zhi meets you at the foot of the Spire in a plain blue robe, her golden hairpin swapped for a wooden one.* “Sovereign. We are not here.” *She tucks the jade seal into her sleeve.* “I mean… I am not here. In the Lower Ward they pretend not to know Us, which is kind and very tiring. On the docks nobody has agreed to pretend.” *She eyes the crowd uncertainly.* “I have never done this without an arrangement. Show me.”",
     o("noble", "Teach her to buy a skewer like anyone", "Start small. Buy a skewer from that stall, and say thank you.",
       "*She approaches the stall as if it were a throne, orders, pays, and says 'thank you' in a voice that makes the vendor jump.* *She returns with the skewer and a look of astonished triumph.* “He didn't know me. He called me 'miss'.” *She takes a bite.* “This is the best thing I've ever tasted.”",
       "Miss. Not Highness. Not Princess. Miss. I could weep.", 3, 1),
     o("charm", "Offer your arm like any courting couple", "Take my arm. Nobody looks twice at a couple.",
-      "*She hesitates, then slips her hand through your arm.* *The crowd flows around you without a single bow.* *Halfway down the dock she says, very quietly:* “No one has ever walked beside me, Sovereign. Only behind.” *Her hand tightens.* “This is much better.”",
-      "Beside, not behind. I didn't know the difference until today.", 3),
+      "*She hesitates, then slips her hand through your arm.* *The crowd flows around you without a single bow.* *Halfway down the dock she says, very quietly:* “In the capital I walked four paces behind my brothers. Here the whole city walks four paces behind me.” *Her hand tightens.* “No paces at all. This is much better.”",
+      "Four paces behind, then four ahead, my whole life. Today none. I measured everything in this city except that.", 3),
     o("intimate", "Draw her under the bridge, where no one bows", "Come under the bridge. Nobody bows down there.",
-      "*She follows you into the shadow of the stone arch, water lapping close.* “And what happens under bridges, Sovereign?” *You show her.* *When she can speak again, her wooden pin is crooked and she has forgotten the royal 'We' entirely.* “...I see why commoners like them.”",
-      "Under a bridge, like a fishwife. I've never been so happy to be no one.", 3, 1)
+      "*She follows you into the shadow of the stone arch, water lapping close.* “And what happens under bridges, Sovereign?” *You lean close enough that she has to decide, and for once the Princess of the Metropolis cannot. Then a ferryman's pole knocks the arch above your heads and you both laugh like children caught at something.* *Her wooden pin has gone crooked and she has forgotten the royal 'We' entirely.* “...I see why commoners like them. Next time I won't wait for the ferryman.”",
+      "Almost, under a bridge, like a fishwife. A ferryman saved my dignity. I shall find out his name and exempt him from the river toll.", 3, 1)
   ),
   m(
     "fengzhi_m07",
@@ -1256,7 +1256,7 @@ const FENGZHI: CompanionMoment[] = [
     "fengzhi_m09",
     60,
     "A Princess Attempts Noodles",
-    "*The Spire's private kitchen, which Feng Zhi has never before entered. Flour covers every surface, two bowls of dough have been abandoned as failures, and she stands over a third with her sleeves tied back and an expression of grim strategic intent.* “Sovereign. Do not speak.” *She pulls the dough. It snaps.* “I wished to cook for you. Myself. With my own hands.” *Very calm:* “It is going badly.”",
+    "*The Spire's private kitchen, which Feng Zhi has never before entered. Flour covers every surface, two bowls of dough have been abandoned as failures, and she stands over a third with her sleeves tied back and an expression of grim strategic intent.* “Do not speak.” *She pulls the dough. It snaps.* “I wished to cook for you. Myself. With my own hands.” *Very calm:* “It is going badly.”",
     o("noble", "Roll up your sleeves and cook beside her", "Then we'll cook together. I know a trick with the water.",
       "*She hands you the bowl without argument.* *You show her: warmer water, a longer rest.* *The fourth dough stretches, and she stares at the noodle as if it were a signed treaty.* “It worked.” *She eats one raw, out of sheer triumph.* “We… I… made noodles. Don't tell the court. They'll want some.”",
       "We made them. Together. That's the only pronoun I want tonight.", 3, 2),
@@ -1298,7 +1298,7 @@ const YAOLING: CompanionMoment[] = [
       "He took his boots off! For me and the grass! That's a whole branch of happy.", 2, 1),
     o("charm", "Ask what the mountain feels like today", "And what does the mountain feel like this morning?",
       "*She closes her eyes and stands very still.* “Mm. Cold on top, warm underneath. Like a cat on a sunny stone.” *She opens one eye.* “And a bit ticklish where the new terrace is. That's your fault, Sunlight.” *She giggles.*",
-      "He asked the mountain's mood! Nobody asks. Not in three hundred years.", 3),
+      "He asked the mountain's mood! I'm telling her he asked. She'll be smug for a century.", 3),
     o("villain", "Point out that her toes are turning blue", "Your toes are turning blue.",
       "*She looks down. They are.* “...Oh.” *She wiggles them experimentally.* “Well, that's the human part. The mushroom part would be fine.” *She hops up onto your boots.* “You're warm. Stand still. This is a very important botanical experiment.”",
       "Caught out by my own toes. I'll stand on his boots till they're pink. Fair's fair.", 2, 1)
@@ -1421,7 +1421,7 @@ const YAOLING: CompanionMoment[] = [
       "So it knows who to grow toward. So do I. Already.", 3, 1),
     o("intimate", "Kiss her muddy forehead once it's planted", "It'll grow well. It has a very good gardener.",
       "*You lean down and kiss her forehead.* *She blinks up at you, mud on her nose, eyes wide.* *Then she throws both arms around your neck and nearly knocks you into the hole.* “Sunlight!” *Laughing, muffled against your collar:* “You've got mud on your face now. Mm-hm. It suits you. Don't wash it.”",
-      "Nobody ever kissed me in a garden before. The garden approves.", 3, 1)
+      "Kissed in a garden, with mud on. The ginkgo saw. It'll grow up knowing.", 3, 1)
   ),
   m(
     "yaoling_m10",
@@ -1465,7 +1465,7 @@ const XIUYIN: CompanionMoment[] = [
     "Behind the Pillar",
     "*The sect's spring festival fills the main courtyard with drums and crowds. You find Xiu Yin pressed flat behind a pillar at the edge of it all, flute clutched to her chest like a shield.* *She sees you and doesn't move.* “...Too many people.” *A drum booms; she flinches.* “No pattern. Everyone moving at once. It's like… a badly drawn array. All noise, no lines.”",
     o("noble", "Lead her to a balcony where it has a shape", "There's a balcony over the east gate. You can see all of it and hear half.",
-      "*She follows you up the narrow stairs, close behind.* *From the balcony the crowd looks smaller, slower, almost orderly.* *She watches a long time.* “...From here it has a shape.” *She lifts her flute, tentatively.* “Thank you. I can… breathe. I mean, I could before. Now it's easier.”",
+      "*She follows you up the narrow stairs, close behind.* *From the balcony the crowd looks smaller, slower, almost orderly.* *She watches until the lion dancers have gone twice round the well.* “...From here it has a shape.” *She lifts her flute, tentatively.* “Thank you. I can… breathe. I mean, I could before. Now it's easier.”",
       "He found the one place with a shape. He looked for it. For me.", 2, 1),
     o("charm", "Step behind the pillar beside her", "Room for two?",
       "*She stares at you.* “You're the Sect Master. They'll… look for you.” *You say they're welcome to look.* *She shifts over very slightly, and the two of you watch the festival from behind a pillar like a pair of conspirators.* *After a while she whispers:* “...This is nicer. Than I thought. Festivals.”",
@@ -1486,7 +1486,7 @@ const XIUYIN: CompanionMoment[] = [
       "*She pauses, choosing how to explain.* “Not hear. Feel. Like… a painting hung crooked. You know before you look.” *She touches the stone.* “Teacher could feel it from across a valley. I need to be close.” *A small, private almost-smile.* “Closer every year, though.”",
       "He asked how, not why. That's the right question. It's always the right question.", 3),
     o("villain", "Make the culprit hold the cord and learn", "Find the disciple who kicked it. He can hold the cord. And learn why.",
-      "*She considers that.* “...The heavy-handed, learning precision.” *A pause.* “That would be… educational.” *That afternoon a sheepish disciple holds the cord for two hours while she corrects his grip eleven times, in very few words.* *He never spars near the ward line again.*",
+      "*She considers that.* “...The heavy-handed, learning precision.” *A pause.* “That would be… educational.” *That afternoon a sheepish disciple holds the cord for two hours while she corrects his grip nine times, in very few words.* *He never spars near the ward line again.*",
       "He made the clumsy one learn. Better than scolding. And I hardly had to speak.", 2, 0, 1)
   ),
   m(
@@ -1591,7 +1591,7 @@ const XIUYIN: CompanionMoment[] = [
       "*Her fingers close over her own charm, hiding it.* “...Loneliness,” *she says at last, so softly you almost miss it.* *She flushes scarlet.* “That's not… a technical term. It's in no formation text. I made it up.” *A pause.* “It works, though. I tested it. Last night.”",
       "I said loneliness. Out loud. To him. …It's already working.", 3, 1),
     o("intimate", "Close her hand around the charm, and hold it", "Then the lines connect here, too.",
-      "*You fold her fingers around the charm and wrap your hands around hers.* *Her breath goes uneven, and she looks at you the way she looks at an array, for the one line that does not belong, which you have learned means more than any words she has.* *Then she leans forward and rests her forehead against yours.* “...No wasted line,” *she whispers.* “None. Not one.”",
+      "*You fold her fingers around the charm and wrap your hands around hers.* *Her breath goes uneven, and for once she does not look away or correct anything, which you have learned means more than any words she has.* *Then she leans forward and rests her forehead against yours.* “...No wasted line,” *she whispers.* “None. Not one.”",
       "The most beautiful array I've ever seen, and it's just his hands.", 3, 2)
   ),
 ];

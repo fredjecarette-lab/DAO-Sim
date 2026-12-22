@@ -33,7 +33,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       title: "The Spoon in His Boot",
       text: "At a stream crossing Yan Feiyan pulls off a boot to shake out a pebble, and a bent iron spoon falls out with it. He picks it up quickly. “Sergeant Qiao's. Taught me to march, to cook for forty, to ladle the sick their share first.” He turns it over. “Grey Ford took him on the sixtieth day. I've eaten with this every day since.” A pause. “At the Iron Gate I did the opposite of what he taught me. Sick last. Kept the spoon anyway.”",
       choices: [
-        { label: "“You kept eight hundred alive”", tone: "right", r: 2, qi: 22, trust: 5, msg: "He looked at the spoon a long while, then slid it back into his boot more gently." },
+        { label: "“You kept eight hundred alive”", tone: "right", r: 2, qi: 22, trust: 5, msg: "He turned the spoon over twice, then slid it back into his boot more gently." },
         { label: "“Ministers chose who starved. Not you”", tone: "demon", d: 2, qi: 24, affection: 4, trust: 2, msg: "His jaw set like iron. “I’ll remember that,” he said, “the next time I see a minister’s seal.”" },
         { label: "Rinse the spoon in the stream", tone: "neutral", qi: 18, affection: 4, skillXp: { skill: "cooking", amount: 25 }, msg: "He dried it on his sleeve, and that night he stirred the campfire pot with it." },
       ],
@@ -93,7 +93,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       title: "Salt for the Wall",
       text: "Snow lies on a ruined watchtower along the ridge. Tie Shan knocks twice on its one standing wall, then takes a pinch of salt from his pouch and lays it on the top stone. “Grey Ford custom. Salt for the ones who held it.” He is quiet a while. “Boy called Peng lied about his age to join my shield line. Fourteen. I knew. Let him stay, because he could cook.” He brushes the snow off the salt. “Every wall I've held since, I hold for him.”",
       choices: [
-        { label: "Lay your salt beside his", tone: "right", r: 3, qi: 24, trust: 5, msg: "Two pinches of salt on the cold stone. He knocked twice on your shoulder, and left his hand there a long moment." },
+        { label: "Lay your salt beside his", tone: "right", r: 3, qi: 24, trust: 5, msg: "Two pinches of salt on the cold stone. He knocked twice on your shoulder, and left his hand there a breath longer than usual." },
         { label: "“Heaven pays for every starved wall”", tone: "demon", d: 3, qi: 26, affection: 5, msg: "He said nothing. He set his shield higher on his back and walked the rest of the ridge like a man marching to war." },
         { label: "“What did Peng cook?”", tone: "neutral", qi: 22, affection: 4, trust: 2, skillXp: { skill: "cooking", amount: 35 }, msg: "Turnip dumplings with far too much pepper, he said, and that night he cooked you a pot of them." },
       ],
@@ -178,7 +178,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       id: "lingxiao_weather_poems",
       minAffection: 35,
       title: "A Poem About Mist",
-      text: "By a waterfall on the north face you find Ling Xiao writing on a slip of bamboo, and he puts it away with the speed of a man sheathing a blade. A pause. Then, stiffly: “Poetry. One poem a campaign, since my first command. A hundred and fifty years.” He takes it out again. “They are all about weather. Field commanders think about weather.” He holds it out like a report. “This one concerns mist. It is not good. I would value an honest assessment.”",
+      text: "By a waterfall on the north face you find Ling Xiao writing on a slip of bamboo, and he puts it away with the speed of a man sheathing a blade. A pause. Then, stiffly: “Poetry. One poem a campaign, since my first command. Some three hundred of them.” He takes it out again. “They are all about weather. Field commanders think about weather.” He holds it out like a report. “This one concerns mist. It is not good. I would value an honest assessment.”",
       choices: [
         { label: "Praise its one true line", tone: "right", r: 2, qi: 20, trust: 5, skillXp: { skill: "scribing", amount: 30 }, msg: "He received your praise like a citation, at attention, then marched back to the waterfall to write a second verse." },
         { label: "“Read them all at the feast”", tone: "demon", d: 2, qi: 24, affection: 5, msg: "He came to attention without meaning to. “Is that an order, Sect Master, or a threat?”" },
@@ -189,7 +189,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       id: "lingxiao_count_yourself",
       minAffection: 60,
       title: "Count Yourself Last",
-      text: "Rain drums on the ridge, and you shelter under a leaning pine. Ling Xiao unbuckles his vambraces, a rare informality. “The night before I took the Legions, my mother came to the stables. She said: ‘Count your soldiers every night, Xiao. Count yourself last. But count yourself.’” He sets the vambraces down neatly. “For a hundred and fifty years I left myself off the roll.” He squares the vambraces on the stone, edge to edge. “Lately I've begun to count one more than I used to. A strange arithmetic, Sect Master.”",
+      text: "Rain drums on the ridge, and you shelter under a leaning pine. Ling Xiao unbuckles his vambraces, a rare informality. “The night before I took the Legions, my mother came to the stables. She said: ‘Count your soldiers every night, Xiao. Count yourself last. But count yourself.’” He sets the vambraces down neatly. “Every night of every campaign I left myself off the roll.” He squares the vambraces on the stone, edge to edge. “Lately I've begun to count one more than I used to. A strange arithmetic, Sect Master.”",
       choices: [
         { label: "“I count you too. Every night”", tone: "right", r: 3, qi: 24, affection: 3, trust: 4, msg: "He looked at you a long moment. The vambraces stayed off for the rest of the walk, tucked under his arm like a truce." },
         { label: "“Keep counting. That’s an order”", tone: "demon", d: 2, qi: 26, affection: 5, msg: "His salute was perfect, crisp as a parade ground. For once, there was a smile behind it." },

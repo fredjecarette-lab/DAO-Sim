@@ -161,7 +161,7 @@ export const SEASONS_ZHAOLINYU: SeasonWriting = {
         },
         {
           label: "Leave it open. Some books should never close",
-          reply: `*She stares at you as though you had suggested burning the Vault.* “Never close.” *You tell her some things are worth more mended than new, and some ledgers are worth more open than balanced.* *Her hand goes still on the black book.* “An open account.” *She says it slowly.* “No final total. Nothing to read out at the end.” *A long silence, moonlight across the stockings.* “That’s how he should have kept his. Not as a debt. As a running thing.” *She takes the brush and, instead of a total, draws one thin gold line, and leaves the rest of the page blank.*`,
+          reply: `*She stares at you as though you had suggested burning the Vault.* “Never close.” *You tell her some things are worth more mended than new, and some ledgers are worth more open than balanced.* *Her hand goes still on the black book.* “An open account.” *She says it slowly.* “No final total. Nothing to read out at the end.” *The abacus stays where she left it, moonlight across the stockings.* “That’s how he should have kept his. Not as a debt. As a running thing.” *She takes the brush and, instead of a total, draws one thin gold line, and leaves the rest of the page blank.*`,
         },
       ],
       close: `*The moon climbs past the lattice. The black book slides off the chaise and lies open on the floor, and nobody picks it up.* *The year’s last lamp burns down to its dish, and the ginkgo goes on dropping gold into the courtyard all night long.* *At dawn you find her already awake, curled against you with her stockinged feet tucked under your leg, quite happily not counting anything.*`,

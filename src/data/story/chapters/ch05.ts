@@ -19,7 +19,7 @@ export const CH05: MainStoryChapterDef = {
       id: "ch5_b1",
       title: "A Cauldron Fell from the Sky",
       narrator:
-        "In the Emerald Bamboo Sanctuary a bronze cauldron fell out of a clear sky into the courtyard of a young alchemist named Mu Qingyang, and since then every pill he touches comes out perfect. The Sanctuary calls it a blessing. Shen Lian calls it cheating and wants to see it. Through Fate Sight the cauldron is the brightest object you have ever seen, and it is hungry: thin threads run from it into every living herb for a hundred li, and the farmers who grow them have had a poor year without knowing why. Prepare your own furnace. The Script has scheduled a Pill Conference, and your pill is written to explode.",
+        "In the Emerald Bamboo Sanctuary a bronze cauldron fell out of a clear sky into the courtyard of a young alchemist named Mu Qingyang, and since then every pill he touches comes out perfect. The Sanctuary calls it a blessing. Shen Lian calls it cheating and wants to see it. Through Fate Sight the cauldron is the brightest object you have ever seen, and it is hungry: thin threads run from it into every living herb for a hundred li, and the farmers who grow them have had a poor year without knowing why. Mu Qingyang, twenty-one and courteous to his porters, thanks Heaven for the cauldron in every prayer, and this spring sent each of those farmers a pouch of his perfect pills, to make up for their bad luck. Prepare your own furnace. The Script has scheduled a Pill Conference, and your pill is written to explode.",
       objectiveLabel: "Alchemy Hall Lv.3 and brew 10 pills in total",
       objectiveType: "brewed",
       target: 10,
@@ -102,7 +102,7 @@ export const CH05: MainStoryChapterDef = {
       id: "ch5_b3",
       title: "The Flute in the Formation",
       narrator:
-        "The Sanctuary's healing springs lie sealed behind a formation no one can open, and Matron Xuan Ji, who has guarded them for two centuries and buried her husband three years ago, is too proud to ask a stranger for help. Her spirit-granddaughter Xiu Yin asks instead, in a voice so soft you have to lean in. She has mapped the whole formation on a single sheet of paper, flute tunings in the margins, and found its flaw: it was redrawn last year to open only for Mu Qingyang. The sick of the Sanctuary have been waiting at a locked door for a hero's convenience. Raise your Mountain Gate so your banner can stand at the Sanctuary's door.",
+        "The Sanctuary's healing springs lie sealed behind a formation no one can open, and Matron Xuan Ji, who has guarded them for two centuries, is too proud to ask a stranger for help; three years ago the Righteous Alliance executed her husband, the formation patriarch Song Heng, for ‘demonic arrays’, and she has asked nobody for anything since. Her spirit-granddaughter Xiu Yin asks instead, in a voice so soft you have to lean in. She has mapped the whole formation on a single sheet of paper, flute tunings in the margins, and found its flaw: it was redrawn last year to open only for Mu Qingyang. In one corner, very small, she has copied the array's oldest lines, the ones her teacher was studying when they came for him. You know that grammar. It is the Script's own. Song Heng was no demon; he was a reader, and the Alliance killed him for it on Heaven's behalf. You do not tell her yet. The sick of the Sanctuary have been waiting at a locked door for a hero's convenience. Raise your Mountain Gate so your banner can stand at the Sanctuary's door.",
       objectiveLabel: "Mountain Gate Lv.2 and recruit 4 companions",
       objectiveType: "building",
       targetId: "grand_gate",
@@ -152,7 +152,7 @@ export const CH05: MainStoryChapterDef = {
         {
           flag: "lin_feng_exploited",
           narrator:
-            "Lin Feng is at the Sanctuary too, buying pills with the luck you left him, and when the cauldron drags at Yao Ling he is the first to catch her sleeve: a hero, behaving like one, on your side of the room. Mu Qingyang tries to stop his gift and cannot, and for one terrible moment understands what he is. You lay your palm on the bronze and it goes quiet, the way old things go quiet for their elders. Xiu Yin's flute steadies the girl; Gu Wen steadies the boy. The cauldron's stolen fortune hangs in the air between you, a year of other people's harvests, and the young alchemist looks from Lin Feng to you as if he has just learned who the heroes are.",
+            "Lin Feng is at the Sanctuary too, climbing again on his own as you knew he would, buying pills with coin he earned guarding caravans, and when the cauldron drags at Yao Ling he is the first to catch her sleeve: a hero, behaving like one, on your side of the room. Mu Qingyang tries to stop his gift and cannot, and for one terrible moment understands what he is. You lay your palm on the bronze and it goes quiet, the way old things go quiet for their elders. Xiu Yin's flute steadies the girl; Gu Wen steadies the boy. The cauldron's stolen fortune hangs in the air between you, a year of other people's harvests, and the young alchemist looks from Lin Feng to you as if he has just learned who the heroes are.",
         },
       ],
       objectiveLabel: "Share 6 bond scenes in all and open 25 acupoints",

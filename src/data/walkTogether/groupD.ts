@@ -28,7 +28,7 @@ export const TOGETHER: Record<string, RoadMilestone[]> = {
       text: "A thousand li. Xiu Yin has counted every one, of course, and when the last falls behind you at the split cedar she draws a square of pale green silk from her sleeve, folded eight times. “I copied it,” she says. “All of it. Every road, from the notebook.” Unfolded, the silk is a web of fine black lines, bend over bend, a formation no master ever designed. At its heart the lines meet around one small space that holds no ink at all. “That's you,” she says. “In every divination I ever drew, your line was blank. I used to think it meant Heaven couldn't see you.” She smooths the silk against your palm. “Now I think it's only waiting. Mm. For whatever you choose to write there.” She does not let go of the silk at once. “…Or whoever walks with you. Technically.”",
       choices: [
         { label: "“Nothing written there will hurt you”", tone: "right", r: 3, qi: 40, trust: 7, msg: "She folded the silk back into your hand very carefully, like sealing an array that needed no more lines." },
-        { label: "Keep the blank for her name", tone: "demon", d: 2, qi: 38, affection: 8, msg: "Her breath stopped for a moment; then she laughed under it and did not argue at all." },
+        { label: "Keep the blank for her name", tone: "demon", d: 2, qi: 38, affection: 8, msg: "She stopped mid-step, ink-stained fingers pressed to her mouth; then she laughed behind them and did not argue at all." },
         { label: "Have her ink today’s bend", tone: "neutral", qi: 44, affection: 4, trust: 4, skillXp: { skill: "scribing", amount: 50 }, msg: "Three neat strokes put the split cedar in the corner, and she declared the formation finally balanced." },
       ],
       keepsake: {

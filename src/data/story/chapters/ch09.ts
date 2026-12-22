@@ -49,7 +49,7 @@ export const CH09: MainStoryChapterDef = {
       id: "ch9_b2",
       title: "The Purest Blade",
       narrator:
-        "Shen Yi, the Nine-Heavens sword fairy, is sent to arrest you before you reach the Tribunal's hall. She is the purest blade in the Upper Realm, the Script's chosen bride for its final hero, and she has never once disobeyed. She searches the Tribunal's registry for your crimes, back through every volume to the first, and finds your page scraped blank in a book older than the Tribunal itself. “You do not exist,” she says, sword raised. “Then I cannot be arrested,” you answer mildly, and for the first time in her life she hesitates. Hesitation, in a perfect blade, is a crack, and you have always known what cracks are for. They let the light into things that were sealed too long.",
+        "Shen Yi, the Nine-Heavens sword fairy, is sent to arrest you before you reach the Tribunal's hall. She is the purest blade in the Upper Realm, the Script's chosen bride for its final hero, and she has never once disobeyed. She searches the Tribunal's registry for your crimes, back through every volume to the first, and finds your page scraped blank in a book older than the Tribunal itself. “You do not exist,” she says, sword raised. “Then I cannot be arrested,” you answer mildly, and the purest blade in the Upper Realm hesitates. Hesitation, in a perfect blade, is a crack, and you have always known what cracks are for: they are where a sealed thing first breathes.",
       objectiveLabel: "Reach Combat Lv.58",
       objectiveType: "combat_level",
       target: 58,
@@ -115,7 +115,7 @@ export const CH09: MainStoryChapterDef = {
           infamy: 18,
           setFlag: "jiang_wuya_harvested",
           outcomeText:
-            "One stroke, through the gap in the seventh stance, and his sword is on the floor. Then you take back three generations of Heaven's favour, bought with planted villains and burned villages, and keep it. Jiang Wuya is left standing, unhurt, an ordinary young man whose sword suddenly feels heavy. “It was never yours,” you tell him, not unkindly. The judges in white do not breathe. Above them, a pen scratches in anger.",
+            "One stroke, through the gap in the seventh stance, and his sword is on the floor. Then you take back three generations of Heaven's favour, bought with planted villains and burned villages, and keep it. Jiang Wuya is left standing, unhurt, an ordinary young man whose sword suddenly feels heavy. “Other people paid for that,” you tell him, not unkindly. “Now you know what it weighed.” The judges in white do not breathe. Above them, a pen scratches in anger.",
         },
         {
           label: "Lose by a hair before all the heavens, then show the winner his house",
@@ -143,7 +143,7 @@ export const CH09: MainStoryChapterDef = {
       id: "ch9_b6",
       title: "The First Disciple",
       narrator:
-        "The Tribunal convenes in the Verdict Hall to sentence the upstart of Cloudpeak, two hundred judges in white, and Patriarch Cang comes down from his hall of stopped clocks to read the verdict himself. He reaches the foot of the dais, looks at you, and the scroll slips out of his hand. Then the founder of the Upper Tribunal kneels on its floor. “Master.” He was your first disciple, the boy you taught to hold a brush, the boy with the torch. On the night you reached for the page, the Script offered him a bargain: betray the villain, and live for as long as you serve the story. You could have killed them all that night. You did not raise your hand against children you had raised. Two hundred judges understand at once that the upstart is older than their hall, their laws and every name in their histories, and behind you your court sees your face, and finally understands why you do not sleep. “I am sorry,” Cang says, and draws his sword, because the Script has written this scene too.",
+        "The Tribunal convenes in the Verdict Hall to sentence the upstart of Cloudpeak, two hundred judges in white, and Patriarch Cang comes down from his hall of stopped clocks to read the verdict himself. He reaches the foot of the dais, looks at you, and the scroll slips out of his hand. Then the founder of the Upper Tribunal kneels on its floor. “Master.” He was your first disciple: the boy whose hand you held on the brush the summer he was too small to reach the desk, the careful upright hand in the Tribunal's first ledger, the boy with the torch. On the night you reached for the page, the Script answered the question you never had: betray the villain, it offered him, and live for as long as you serve the story. You could have killed them all that night. You did not raise your hand against children you had raised. Two hundred judges understand at once that the upstart is older than their hall, their laws and every name in their histories, and behind you your court sees your face, and finally understands why you do not sleep. “I am sorry,” Cang says, and draws his sword, because the Script has written this scene too.",
       objectiveLabel: "Resolve 8 domains (Upper Realm Sovereign Citadel)",
       objectiveType: "conquered",
       targetId: "immortal_citadel",

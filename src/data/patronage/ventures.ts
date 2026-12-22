@@ -246,7 +246,7 @@ export const VENTURES: PatronageVenture[] = [
       {
         title: "Stands for Three Hundred",
         scene:
-          "Qin Shuang came. Three hundred people watched them fight to a draw for the second time in their lives. “The crowd was loud. I didn't hate it.” *She glances at you.* “You watched every exchange. Count them.” *You tell her: forty-seven.* “...Correct.”",
+          "Qin Shuang came. Three hundred people watched their sixteenth bout end the way the fifteenth on the frozen river had: with neither of them willing to call it. “The crowd was loud. I didn't hate it.” *She glances at you.* “You watched every exchange. Count them.” *You tell her: forty-seven.* “...Correct.”",
         effects: { huntAttack: 0.08 },
         effectText: "+8% hunting attack",
       },
@@ -1658,7 +1658,7 @@ export const VENTURES: PatronageVenture[] = [
       notes: [
         "“Report: harvest in. The girl beat me at Go again.”",
         "“Twelve new families. Twelve new roofs. The soldiers asked to help again.”",
-        "“Rice from Riverbend, brother. Grown where nothing grew.”",
+        "“Rice from Riverbend, Sect Master. Grown where nothing grew.”",
       ],
     },
     special: {
@@ -1679,7 +1679,7 @@ export const VENTURES: PatronageVenture[] = [
       {
         title: "Nine Boards and a Teapot",
         scene:
-          "Nine boards, nine blindfolds, and a teapot that is always full at the hour of the rat. “The students hate it for the first week. Then one of them sees the whole board in her head and cries.” *Tap, tap; slow and pleased.* “That is the week I live for.”",
+          "Nine boards, nine blindfolds, and a teapot that is always full by midnight. “The students hate it for the first week. Then one of them sees the whole board in her head and cries.” *Tap, tap; slow and pleased.* “That is the week I live for.”",
         effects: { breakBonus: 2 },
         effectText: "+2% breakthrough chance",
       },
@@ -1703,7 +1703,7 @@ export const VENTURES: PatronageVenture[] = [
       notes: [
         "*Tap, tap.* “A student saw the whole board today, young master. I heard her cry from three halls away.”",
         "“It is written that you will read this note. A small prophecy. Indulge me.”",
-        "“Tea for the hour of the rat. Drink it blind.”",
+        "“Tea for the small hours. Drink it blind.”",
       ],
     },
     special: {

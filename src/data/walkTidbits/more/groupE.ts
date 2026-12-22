@@ -57,7 +57,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       minAffection: 15,
       look: "festival",
       title: "One Stick of Hawthorn",
-      text: "A peddler has carried his tray of candied hawthorn up to the crest for the pilgrims, and Feng Zhi studies it the way she studies a treaty. “We know the tariff on ten thousand carts of hawthorn. Three coppers a cart in autumn, five in spring.” She taps her jade seal against her lips. “We have never once bought a single stick. A servant always paid.” She holds out a silver tael to the astonished peddler. “Is this too much? Do not tell Us. We would rather not know.”",
+      text: "A peddler has carried his tray of candied hawthorn up to the crest for the pilgrims, and Feng Zhi studies it the way she studies a treaty. “We know the tariff on ten thousand carts of hawthorn. Three coppers a cart in autumn, five in spring.” She turns her jade seal over in her fingers like a coin she has never spent. “We have never once bought a single stick. A servant always paid.” She holds out a silver tael to the astonished peddler. “Is this too much? Do not tell Us. We would rather not know.”",
       choices: [
         { label: "Pay three coppers for her", tone: "right", r: 1, qi: 16, affection: 4, msg: "She ate it with immense dignity and a sticky chin, and decreed the peddler exempt from the hawthorn tariff for life." },
         { label: "Let her overpay, then tease", tone: "demon", d: 2, qi: 18, affection: 3, trust: 2, msg: "She bore the teasing in regal silence, then levied one bite of your hawthorn for every joke, and collected." },

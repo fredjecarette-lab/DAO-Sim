@@ -84,7 +84,7 @@ export const REALM_NIGHTS_CHIYUE: RealmNightDef[] = [
         reply: `*Her eyes go crimson and delighted.* “Didn’t matter.” *She leans on the post, savouring it.* “Not that he never came. That he came all the way up, sword and speech and Heaven’s blessing, and found the old witch drinking with her husband.” *Her laugh is low and wicked.* “And we offered him a glass. And he went home.” *She begins to come down, one step at a time, hips swaying, gold chiming.* “That’s the ending I want, boy. Not victory; victory is for heroes. I want Heaven to send its very best, and for it not to matter in the least.” *She reaches you.* “Write that. Then carry me to bed.”`,
       },
     ],
-    close: `*In the end she does not wait to be carried. She comes down the last step on her own and takes your hand, and you go together to the great carved bed, and for the first night in thirty thousand years the stair stands empty behind you. The eclipse holds a very long time. Toward morning she wakes once, looks toward the round window, laughs softly at nothing, and does not get up.*`,
+    close: `*In the end she does not wait to be carried. She comes down the last step on her own and takes your hand, and you go together to the great carved bed, and for the first night in thirty thousand years the stair stands empty behind you. The eclipse holds past the hour it should have ended, as if the sky has been asked politely. Toward morning she wakes once, looks toward the round window, laughs softly at nothing, and does not get up.*`,
   },
   {
     id: "chiyue_mirror",

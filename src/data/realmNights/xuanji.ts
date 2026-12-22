@@ -30,11 +30,11 @@ export const REALM_NIGHTS_XUANJI: RealmNightDef[] = [
       {
         label: "“I’d have liked her. I like her now.”",
         reply:
-          "*She goes still, the peach halfway to her lips.* “Now.” *You tell her the girl never left: you have seen her in the way the Matron says no to envoys, in how she reads a spring by its colour, in the list she keeps in her sleeve.* “Mm.” *She sets the peach down very carefully.* “Song Heng used to say that. He said I wore my patience like a robe over a fire.” *She takes your hand and lays it flat over her heart, over green silk and gold thread.* “Feel that. That’s her. She’s been very rude about you since the first cup.” *Her smile is slow.* “I’ve kept her quiet for two hundred years. I don’t think I’ll bother tonight.”",
+          "*She goes still, the peach halfway to her lips.* “Now.” *You tell her the girl never left: you have seen her in the way the Matron says no to envoys, in how she reads a spring by its colour, in the list she keeps in her sleeve.* “Mm.” *She sets the peach down very carefully.* “Song Heng used to say that. He said I wore my patience like a robe over a fire.” *She takes your hand and lays it flat over her heart, over green silk and gold thread.* “Feel that. That’s her. She’s been very rude about you since the first cup.” *Her smile is slow.* “I’ve kept her quiet since my wedding. I don’t think I’ll bother tonight.”",
       },
     ],
     close:
-      "*She pinches out the candles herself, one by one, unhurried, and leaves the two floor lanterns to burn low.* *The gauze robe ends on the floor beside the peach stone.* *The jade lotus stays in her hair until very late, when your hand finds it and she lets you draw it out, and her hair comes down over you both like the dark of the grove.* *In the morning, for the first time in two hundred years, the Matron is late to her own kettle.*",
+      "*She pinches out the candles herself, one by one, unhurried, and leaves the two floor lanterns to burn low.* *The gauze robe ends on the floor beside the peach stone.* *The jade lotus stays in her hair until very late, when your hand finds it and she lets you draw it out, and her hair comes down over you both like the dark of the grove.* *In the morning, for the first time since a kettle girl came over the southern hills, the Matron is late to her own kettle.*",
   },
   {
     id: "xuanji_silk",

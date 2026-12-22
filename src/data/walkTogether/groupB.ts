@@ -208,7 +208,7 @@ export const TOGETHER: Record<string, RoadMilestone[]> = {
       text: "A thousand li. Yan Feiyan marks it at the Granary, standing to attention out of habit, then sitting down out of something newer. From inside his armour he draws a small leather pouch, worn shiny, and tips a little into his palm: millet seed, northern, hard as shot. “Father's last harvest. Before the drought.” He looks at it for a while, as he looks at the terraces. “Carried it through Grey Ford. Through the Gate. Never planted it. Never ate it. Hungry men saw it once; I told them it was gravel.” The pouch goes into your hand. “Plant it where we walk, My Lord. Somewhere the tax man can't find. I'd like to see it come up.”",
       choices: [
         { label: "Sow it on the Granary slope", tone: "right", r: 3, qi: 45, affection: 7, skillXp: { skill: "farming", amount: 50 }, msg: "You knelt together in the turned earth, and he patted each row flat like a sergeant settling recruits." },
-        { label: "Swear to win his father’s fields", tone: "demon", d: 2, qi: 50, trust: 6, msg: "He looked at you a long moment and said, hoarsely, that he would hold you to that one." },
+        { label: "Swear to win his father’s fields", tone: "demon", d: 2, qi: 50, trust: 6, msg: "He looked at you as he looks at a line that has held, and said, hoarsely, that he would hold you to that one." },
         { label: "Ask how many rows it makes", tone: "neutral", qi: 45, affection: 4, trust: 4, msg: "One good row, he decided after a frown, which was where every field started." },
       ],
       keepsake: {
@@ -241,10 +241,10 @@ export const TOGETHER: Record<string, RoadMilestone[]> = {
     {
       li: 1000,
       title: "The Smallest Part",
-      text: "A thousand li, and Tie Shan has not mentioned it once, which is how you know he has counted. At the Short Wall, waist-high now and long enough to sit along, he sets the last stone, knocks twice, and opens his big hand over yours. In it lies an iron rivet, black and blunt, its head worn smooth. “From my Grey Ford shield. Worked loose in the Gate years. Kept it.” He looks along the wall. “Rivet's the smallest part of a shield. Decides if it holds.” He knocks twice on your shoulder, slower than usual. “You held, little brother. Every li.” A pause, perfectly deadpan. “Sect Master. Little brother. Whichever.”",
+      text: "A thousand li, and Tie Shan has not mentioned it once, which is how you know he has counted. At the Short Wall, waist-high now and long enough to sit along, he sets the last stone, knocks twice, and opens his big hand over yours. In it lies an iron rivet, black and blunt, its head worn smooth. “From my Grey Ford shield. Worked loose in the Gate years. Kept it.” He looks along the wall. “Rivet's the smallest part of a shield. Decides if it holds.” He knocks twice on your shoulder, slower than usual. “You held, Sect Master. Every li.” A pause, perfectly deadpan. “Only rivet I've got. Don't lose it in a stew.”",
       choices: [
-        { label: "“It held because you built it”", tone: "right", r: 3, qi: 45, affection: 7, msg: "He knocked on the wall, then on your shoulder, and kept a long and very contented silence." },
-        { label: "“Only you call me little brother”", tone: "demon", d: 2, qi: 45, trust: 6, msg: "He nodded as if accepting a posting, and from then on he never once got it wrong." },
+        { label: "“It held because you built it”", tone: "right", r: 3, qi: 45, affection: 7, msg: "He knocked on the wall, then on your shoulder, and kept a contented silence all the way down the ridge." },
+        { label: "“Then I’m your rivet”", tone: "demon", d: 2, qi: 45, trust: 6, msg: "He nodded as if accepting a posting, and knocked the rivet twice on his shield before he let you keep it." },
         { label: "Share the last of the stew", tone: "neutral", qi: 50, affection: 4, trust: 4, msg: "The pot was nearly empty, so he gave you the larger share and claimed he wasn’t hungry." },
       ],
       keepsake: {

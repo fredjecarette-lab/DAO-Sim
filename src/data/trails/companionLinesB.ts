@@ -39,13 +39,13 @@ export const TRAIL_LINES_B: Record<string, TrailCompanionLines> = {
       "The trail ends at a cairn of frost-cracked stones, and Ying Xue circles it twice, nose up, before she lets you touch anything. “No traps. Just old.” You lift the top stones together and find the casket nested in dry moss. The lid sticks; she bumps it with her shoulder and it springs. She does not look in straight away. She settles against your side, out of the wind, and pulls half her fur cloak over you. “Good hunt, Big Cat. Now we look.”",
   },
   yanfeiyan: {
-    open: "Noted. Sealed orders, no signature. I’ve marched on worse. Break it, Brother, and read it aloud.",
+    open: "Noted. Sealed orders, no signature. I’ve marched on worse. Break it, My Lord, and read it aloud.",
     hints: [
-      "The orders point to {place}, Brother. I’d march the men there at dawn.",
+      "The orders point to {place}, My Lord. I’d march the men there at dawn.",
       "Read it like a battle map. High ground, a river, a weak flank: {place}. Noted?",
     ],
     finish:
-      "The casket lies under a fallen standard-pole on an empty ridge, as if some old army left it for whoever held the ground last. Yan Feiyan plants his spear, sets his boot on the lid and nods to you. “Your command, Brother.” You break the clasp; he hauls it open with one heave. He looks inside, grunts, and claps your shoulder hard enough to rattle your teeth. “The men will want to hear this one. Eat first, though. I mean it.”",
+      "The casket lies under a fallen standard-pole on an empty ridge, as if some old army left it for whoever held the ground last. Yan Feiyan plants his spear, sets his boot on the lid and nods to you. “Your command, My Lord.” You break the clasp; he hauls it open with one heave. He looks inside, grunts, and claps your shoulder hard enough to rattle your teeth. “The men will want to hear this one. Eat first, though. I mean it.”",
   },
   lengshuang: {
     open: "We have broken a thousand seals of state. This one We shall break with you. Hold still.",
@@ -75,13 +75,13 @@ export const TRAIL_LINES_B: Record<string, TrailCompanionLines> = {
       "The casket sits on a slab of black basalt still warm from the earth, and Yan Ming whistles before you reach it. “Bronze bands, hand-riveted. Someone loved this box.” She makes you hold the lock while she taps out the hinge pins with the back of a file. The lid lifts. She ignores what lies inside entirely and takes your hands instead, turning them over, thumbing the new calluses from the road. “Mm. Better. Almost a smith’s.”",
   },
   tieshan: {
-    open: "Seal’s old. When we find the box, I knock on it first. Go on, little brother.",
+    open: "Seal’s old. When we find the box, I knock on it first. Go on, Sect Master.",
     hints: [
       "Slow. Read it twice. Means {place}, I think. I’d stake my shield on it.",
-      "Little brother, it’s {place}. Plain as a good wall.",
+      "Sect Master, it’s {place}. Plain as a good wall.",
     ],
     finish:
-      "The casket is buried under a rockfall at the end of the trail. Tie Shan lifts the boulders away one by one, as if they were sacks of rice, then stops you with a hand on your chest. He knocks twice on the lid and listens. “Good box. Won’t bite.” You open it together, his huge hand steadying the lid so it cannot fall back on your fingers. He looks, nods once, and sits down on a rock. “Fine find, little brother. I’ll cook tonight.”",
+      "The casket is buried under a rockfall at the end of the trail. Tie Shan lifts the boulders away one by one, as if they were sacks of rice, then stops you with a hand on your chest. He knocks twice on the lid and listens. “Good box. Won’t bite.” You open it together, his huge hand steadying the lid so it cannot fall back on your fingers. He looks, nods once, and sits down on a rock. “Fine find, Sect Master. I’ll cook tonight.”",
   },
   fengling: {
     open: "Ha! A sealed slip? Spoils with a riddle on top. Crack it, pretty one, I want my share.",
@@ -90,7 +90,7 @@ export const TRAIL_LINES_B: Record<string, TrailCompanionLines> = {
       "It’s {place}, pretty one. I’d wager my best banner on it.",
     ],
     finish:
-      "The casket lies under a scorched war-drum on an old battlefield, and Feng Ling beats the drum once with her fist before she lets you move it. “Every spoil deserves a fanfare.” She makes you kneel with her and break the clasp together, her shoulder pressed to yours, her laugh loud enough to scatter crows. When the lid falls open she turns, not to the treasure, but to you. “That’s war tribute, that is. My share I’ll take later. In my tent.”",
+      "On an old battlefield, under a scorched war-drum, the casket waits, and Feng Ling beats the drum once with her fist before she lets you move it. “Every spoil deserves a fanfare.” She makes you kneel with her and break the clasp together, her shoulder pressed to yours, her laugh loud enough to scatter crows. When the lid falls open she turns, not to the treasure, but to you. “Split two ways. The casket’s yours. My half I’ll collect off you later, with interest.”",
   },
   meiying: {
     open: "A sealed slip, darling liar? How delicious. I promise not to swap it for a fake. Probably.",
@@ -108,7 +108,7 @@ export const TRAIL_LINES_B: Record<string, TrailCompanionLines> = {
       "The dead are seldom wrong about such things, and this one hears them say {place}.",
     ],
     finish:
-      "The casket lies in a ruined shrine at the trail’s end, and Shu Yao lights a soul-lantern before either of you touches it. Its pale glow shows dust undisturbed for a hundred years. “Its keeper is gone,” she murmurs. “This one will tell them it was found.” She rings her silver bell once. The lid opens under your hand, quiet as a held breath. She does not look at the treasure. Her cool fingers find your sleeve, and this time she does not let go.",
+      "A ruined shrine marks the trail’s end, and Shu Yao lights a soul-lantern before either of you touches it. Its pale glow shows dust undisturbed for a hundred years. “Its keeper is gone,” she murmurs. “This one will tell them it was found.” She rings her silver bell once. The lid opens under your hand, quiet as a held breath. She does not look at the treasure. Her cool fingers find your sleeve, and this time she does not let go.",
   },
   yanluo: {
     open: "Evidence, sealed and unsigned. I enjoy a case like this. Break it, Sect Master; I’ll keep the ledger.",
@@ -126,7 +126,7 @@ export const TRAIL_LINES_B: Record<string, TrailCompanionLines> = {
       "We have decided the answer is {place}. Kindly prove us right, villain.",
     ],
     finish:
-      "The casket lies in an overgrown courtyard where the trail ends, its lacquer cracked, its lock a tarnished lion. Ye Mo regards it from a careful distance. “We own a vault of these.” Then she kneels in the dust in her obsidian silk, which no one in the Abyss will believe, and sets her hand beside yours on the lid. It opens. She looks at you as she looks at a courtier who has surprised her: rarely, and with interest. “I followed a scrap of writing across half the world,” she says, “with you. How ridiculous. I enjoyed every step.”",
+      "Weeds have taken the courtyard where the trail ends, and the casket sits among them, its lacquer cracked, its lock a tarnished lion. Ye Mo regards it from a careful distance. “We own a vault of these.” Then she kneels in the dust in her obsidian silk, which no one in the Abyss will believe, and sets her hand beside yours on the lid. It opens. She looks at you as she looks at a courtier who has surprised her: rarely, and with interest. “I followed a scrap of writing across half the world,” she says, “with you. How ridiculous. I enjoyed every step.”",
   },
   shenyi: {
     open: "By the Pavilion’s rites, a sealed message wants two witnesses. This one is honoured to be yours.",
@@ -147,13 +147,13 @@ export const TRAIL_LINES_B: Record<string, TrailCompanionLines> = {
       "The casket sits at the foot of a weathered stele whose inscription has worn away to nothing. Qing Mo traces the ghost of a character with her fingertip before she lets you open anything. “Strictly speaking, no one has recorded this place. Now I shall.” The lid lifts under your hands. She looks once, then takes your wrist and paints a tiny ink lotus inside it with her brush. “An annotation,” she says. “The Annals will want proof you were here. With me.”",
   },
   lingxiao: {
-    open: "Sealed orders. No sender, no crest I know. Ready when you are, Brother. Break it and we march.",
+    open: "Sealed orders. No sender, no crest I know. Ready when you are, Sect Master. Break it and we march.",
     hints: [
       "Assessment: {place}. The terrain fits, the wording fits. I would commit the Legions there.",
-      "Report, Brother. The slip’s meaning is {place}. I am confident of it.",
+      "Report, Sect Master. The slip’s meaning is {place}. I am confident of it.",
     ],
     finish:
-      "The casket lies in the ruin of an old watch-post on the cloud road, under a broken shield bearing a crest neither of you knows. Ling Xiao sets the shield aside with care, as if it belonged to a fallen comrade. “Perimeter clear. The honour is yours, Brother.” You break the clasp; he braces the lid. He looks inside, then grips your forearm, soldier to soldier. “Report: objective taken. No casualties.” A rare smile. “Good march. I would follow you on another.”",
+      "The casket lies in the ruin of an old watch-post on the cloud road, under a broken shield bearing a crest neither of you knows. Ling Xiao sets the shield aside with care, as if it belonged to a fallen comrade. “Perimeter clear. The honour is yours, Sect Master.” You break the clasp; he braces the lid. He looks inside, then grips your forearm, soldier to soldier. “Report: objective taken. No casualties.” A rare smile. “Good march. I would follow you on another.”",
   },
   moqing: {
     open: "Ah, young master. I can feel the seal humming under my fingers. Break it; the stars are curious.",
@@ -162,7 +162,7 @@ export const TRAIL_LINES_B: Record<string, TrailCompanionLines> = {
       "Once I would have said it was written. Now I simply say {place}, and trust you.",
     ],
     finish:
-      "The casket lies under a star-pine on a high, bare hill, and Mo Qing finds it before you do, though his blindfold never slips. “Here. It hums like a small sky.” He kneels and runs his fingers over the lock, then guides your hand to the catch. “Your fate, young master. Your hand.” It opens. He tilts his head, listening to your breathing rather than the treasure, and laughs softly. “I never foresaw this ending. I am glad I came to it anyway.”",
+      "Under a star-pine on a high, bare hill the casket waits, and Mo Qing finds it before you do, though his blindfold never slips. “Here. It hums like a small sky.” He kneels and runs his fingers over the lock, then guides your hand to the catch. “Your fate, young master. Your hand.” It opens. He tilts his head, listening to your breathing rather than the treasure, and laughs softly. “I never foresaw this ending. I am glad I came to it anyway.”",
   },
   huaqing: {
     open: "A thousand sects send me tribute. I have never chased it across the map before. Break the seal, villain.",
@@ -180,7 +180,7 @@ export const TRAIL_LINES_B: Record<string, TrailCompanionLines> = {
       "You’re about to say {place}. Yes. Say it anyway, I like hearing you say it.",
     ],
     finish:
-      "The casket lies in a meadow where a star once fell, the grass still silver around the crater’s lip. Xing Lan stops at the edge, frowning. “I never saw this. Not in any margin.” She sounds delighted. You kneel together and she lets you lift the latch, then catches your sleeve before the lid is fully open. “Wait. Don’t tell me what’s inside. For once I want to be surprised.” She closes her eyes, and you wait for her, smiling.",
+      "A star once fell in this meadow, and the casket lies where it landed, the grass still silver around the crater’s lip. Xing Lan stops at the edge, frowning. “I never saw this. Not in any margin.” She sounds delighted. You kneel together and she lets you lift the latch, then catches your sleeve before the lid is fully open. “Wait. Don’t tell me what’s inside. For once I want to be surprised.” She closes her eyes, and you wait for her, smiling.",
   },
   chiyue: {
     open: "A riddle on a slip, boy? I’ve torn open heavens for less. Break it. I’m in the mood.",

@@ -85,7 +85,7 @@ export const SEASONS_MINGYUE: SeasonWriting = {
       answers: [
         {
           label: "Tell her what note she is",
-          reply: `*You tell her she is a note too. She has spent years naming yours; you have heard hers since the gate.* *She goes very still under the furs.* “Which?” *You tell her: something bright and slightly sharp, that bends down to meet whoever is listening, and never quite resolves.* *She stares at you.* “That’s...” *She laughs, wet-eyed.* “That’s horribly accurate, darling. Who taught you to listen like that?” *Her hands tighten on your chest.* “If you can hear that without a string, I suppose I don’t need fingers to be heard. Say it again. Slower.”`,
+          reply: `*You tell her she is a note too. She has spent years naming yours; you have heard hers since the gate.* *Her hands stop moving on your chest.* “Which?” *You tell her: something bright and slightly sharp, that bends down to meet whoever is listening, and never quite resolves.* *She stares at you.* “That’s...” *She laughs, wet-eyed.* “That’s horribly accurate, darling. Who taught you to listen like that?” *Her hands tighten on your chest.* “If you can hear that without a string, I suppose I don’t need fingers to be heard. Say it again. Slower.”`,
         },
         {
           label: "Say she’d sit across your lap anyway",
@@ -110,7 +110,7 @@ export const SEASONS_MINGYUE: SeasonWriting = {
       answers: [
         {
           label: "Home. End it on your note",
-          reply: `“Home.” *She looks at the last line, then at you.* “On your note.” *She lifts the pipa, plays the song again from the beginning, and this time, at the place where it always stops, she lets it fall all the way down to that deep low note and rest there.* *The rain fills the silence after.* *You don’t move toward the door. You don’t move at all.* *She lets out a long, shaky breath.* “Nobody left.” *She sets the pipa down very gently.* “Darling, I think that’s the first song I’ve ever finished.”`,
+          reply: `“Home.” *She looks at the last line, then at you.* “On your note.” *She lifts the pipa, plays the song again from the beginning, and this time, at the place where it always stops, she lets it fall all the way down to that deep low note and rest there.* *The rain fills the silence after.* *You don’t move toward the door. You don’t move at all.* *She lets out a long, shaky breath.* “Nobody left.” *She sets the pipa down very gently.* “Darling, I think that’s the first song I’ve ever let end with someone still in the room.”`,
         },
         {
           label: "Leave it hanging; she’ll play it every night",
@@ -168,7 +168,7 @@ export const SEASONS_MINGYUE: SeasonWriting = {
         },
         {
           label: "Read her own column aloud instead",
-          reply: `“My column?” *She blinks.* *You start it for her: the lies she has caught in the hall below, the qi backlash she has soothed, the gate she played open, the chord that turned the Script’s banquet into a farce.* *She takes over halfway, slowly at first, then faster.* “The envoy who lied about the grain. The night Bai Ruoxi’s meridians knotted. The...” *She stops, startled.* “It’s long, darling.” *She looks at you.* “It’s quite long. Nobody ever read my side out loud before.” *A slow smile.* “I think I’m owed a cup of wine.”`,
+          reply: `“My column?” *She blinks.* *You start it for her: the lies she has caught in the hall below, the qi backlash she has soothed, the gate she played open, the chord that turned the Script’s banquet into a farce.* *She takes over halfway, slowly at first, then faster.* “The envoy who lied about the grain. The night Bai Ruoxi’s meridians knotted. The...” *She stops, startled.* “It’s long, darling.” *She looks at you.* “It’s quite long. Madam Rong only ever read the one column.” *A slow smile.* “I think I’m owed a cup of wine.”`,
         },
       ],
       close: `*She pours the last of the too-sweet wine and drinks it on the rail, under the moon, with her back to the drop and her hand in yours.* *Somewhere in the night the grey lace slides off the rail and is found next morning in a maple below.* *At dawn she wakes, listens for the abacus out of habit, and hears only geese going south.*`,

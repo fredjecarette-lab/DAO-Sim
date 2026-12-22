@@ -12,6 +12,7 @@ export const IDLE_NEEDS: Record<string, Record<number, string[]>> = {
   waner: {
     0: ["qingxue"], // the frost saintess
     2: ["linyue"], // the little healer
+    6: ["linyue"], // the little healer
   },
   luchen: {
     6: ["huaqian"], // the assassin

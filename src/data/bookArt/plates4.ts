@@ -150,7 +150,7 @@ export const PLATES_4: Record<string, BookPlateSpec[]> = {
       n: 2,
       part: 2,
       title: "A Question for the Legions",
-      caption: "For a hundred and fifty years he had given them orders, and that morning he climbed up to ask them a question instead.",
+      caption: "All his life he had given them orders, and that morning he climbed up to ask them a question instead.",
     },
     {
       n: 3,

@@ -17,7 +17,7 @@ export const EXTRAS_A: Record<string, CompanionBookExtras> = {
       waner:
         "Ye Wan'er watched Lin Yue the way a cat watches a songbird, and Lin Yue, who had grown up among people who smiled before they struck, kept a room's width between them. She could not tell whether the enchantress meant her harm, and to a healer that was worse than knowing.",
       xinglan:
-        "Xing Lan carried the brightest gold thread of the era, and Lin Yue had once carried a black one: Heaven had chosen them both, one to shine and one to die. Most people knelt to the Starfall Saintess. Lin Yue, who knew what being chosen cost, mostly wondered whether anyone ever fed her.",
+        "Xing Lan carried the brightest gold thread of the era, and Lin Yue had once carried a red one with a black knot in it: Heaven had chosen them both, one to shine and one to die. Most people knelt to the Starfall Saintess. Lin Yue, who knew what being chosen cost, mostly wondered whether anyone ever fed her.",
       yaoling:
         "Yao Ling was the other healer on the mountain, a three-hundred-year-old herb spirit who held that wounds ought to sing. Lin Yue thought this was nonsense, and traded remedies with her on the herb terraces anyway, as one keeps a friend who makes one laugh at one's own seriousness.",
       yunxi:
@@ -99,7 +99,7 @@ export const EXTRAS_A: Record<string, CompanionBookExtras> = {
       qingxue:
         "Su Qingxue was the only sword on the mountain that never flattered her. They sparred in silence and called it friendship, and Ruoxi, who could see the saintess holding back, meant one dawn to make her stop.",
       qinshuang:
-        "Qin Shuang had fought her to a draw on a frozen river, and three years of challenge letters had followed, insulting and affectionate in equal measure. Ruoxi kept every one. The tally stood at seven bouts each, and she would not admit, under any pressure, that she looked forward to the next.",
+        "Qin Shuang had fought her fourteen times since they were girls, seven wins each, and a fifteenth on a frozen river that neither would call a draw; three years of challenge letters had followed, insulting and affectionate in equal measure. Ruoxi kept every one. The tally stood at seven bouts each, and she would not admit, under any pressure, that she looked forward to the next.",
     },
     design: { accent: "#3f4880", accentDark: "#a9b2ec", motif: "blade", glyph: "傲" },
   },
@@ -137,7 +137,7 @@ export const EXTRAS_A: Record<string, CompanionBookExtras> = {
       huaqian:
         "Su Tang had poured tea in inns full of hidden knives and could tell at a glance which ones pointed somewhere useful. Hua Qian, sent to kill you and somehow still here, said almost nothing; Su Tang, who said almost everything, took that as a challenge.",
       linyue:
-        "Lin Yue was her best friend since the Azure Mist tea terraces, her Little Mushroom, the one person whose secrets Su Tang had never sold at any price. She would have burned the Nine Provinces for her and poured tea on the ashes, and lately she had begun to wonder whether friendship was the whole of it.",
+        "Lin Yue was her best friend since the Azure Mist tea terraces, her Little Mushroom, the one person whose secrets Su Tang had never sold at any price. She would have burned the Nine Provinces for her and poured tea on the ashes, and lately she had begun to notice, with a pang she did not price, that her Little Mushroom no longer needed anyone to stand in front of her.",
       qingcheng:
         "Gu Qingcheng had looked at the maid once and seen a spymistress in want of training, and Su Tang, who had been looked through all her life, did not know what to do about being looked at. Lady Gu called her ‘little sister’ and was teaching her to price a secret; nobody had ever taught Su Tang anything on purpose before.",
       zhaolinyu:

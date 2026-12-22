@@ -83,7 +83,7 @@ export const CODA_CORRECTION = {
 
 /** Ch.12 · The Pen of Heaven: everything the player built, standing behind him at the end. */
 export const CODA_ENDING = {
-  consort: (c: string) => `${c} has your sleeve, as she has had it since the day you wed, and she does not let go now.`,
+  consort: (c: string) => `${c} stands at your left hand, where she has stood since the day you wed; whatever you write, she means to be in the next line.`,
   realms: (n: string, one: boolean, queens: string | null) =>
     `Behind your court stand the banners of ${one ? "the realm" : `the ${n} realms`} you won${queens ? `, and the ${one ? "queen" : "queens"} who ${one ? "rules it" : "rule them"} in your name: ${queens}` : ""}.`,
   violet: (n: string) => `${n} of the threads in the room already burn violet: people who chose you before you ever held the pen.`,

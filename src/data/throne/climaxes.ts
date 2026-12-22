@@ -208,7 +208,7 @@ export const CLIMAXES: ClimaxScene[] = [
       },
       {
         speaker: "huaqing",
-        text: "*The Empress of the Upper Heavens climbs the nine steps as if they were hers, and for a moment nobody is quite sure they are not.* “Three thousand years on the Cloud Throne, and I never once stood behind anyone.” *She stands behind you.* “The realms you won have sent their crowns up this stair, Sovereign. Not one of us came to advise you.” *Dryly.* “We came to make certain the ending mentions us.”",
+        text: "*The Empress of the Upper Heavens climbs the nine steps as if they were hers, and for the whole length of the climb nobody is quite sure they are not.* “Three thousand years on the Cloud Throne, and I never once stood behind anyone.” *She stands behind you.* “The realms you won have sent their crowns up this stair, Sovereign. Not one of us came to advise you.” *Dryly.* “We came to make certain the ending mentions us.”",
         fallback:
           "Behind your court come the realms: whatever crowns and banners stand with Cloudpeak, climbing the nine steps in their turn and halting a respectful step below the desk. None of them offers advice. They have come to be in the ending.",
       },

@@ -352,7 +352,7 @@ export const BOND_LADDER: BondLadderEntry[] = [
     },
     giftHint: "Quietly favours frost-clean blossoms and pure Qi elixirs.",
     lovedGiftReply: {
-      text: "*Hua Qian pauses, touches the {gift} lightly, and looks straight up at you.* “Good taste. Dangerous.” *A ghost of a smile.* “Stay.”",
+      text: "*Hua Qian pauses, touches the {gift} lightly, and looks straight up at you.* “Good taste. Dangerous.” *The corner of her mouth moves once, before she can stop it.* “Stay.”",
       thought: "He remembers small things. I will keep this one.",
     },
     likedGiftReply: {
@@ -705,7 +705,7 @@ export const BOND_LADDER: BondLadderEntry[] = [
     },
     giftHint: "Respects hearty restorative roots and reliable Qi pills.",
     lovedGiftReply: {
-      text: "*Yan Feiyan blinks down at the {gift}, then snaps a crisp salute.* “Good stock, Brother. Have you eaten yet? Noted, carry on, and thanks.”",
+      text: "*Yan Feiyan blinks down at the {gift}, then snaps a crisp salute.* “Good stock, My Lord. Have you eaten yet? Noted, carry on, and thanks.”",
       thought: "A commander who checks on his marshal's health is rare as spring rain.",
     },
     likedGiftReply: {
@@ -813,7 +813,7 @@ export const BOND_LADDER: BondLadderEntry[] = [
     },
     giftHint: "Values hearty roots and honest Qi pills that keep a watchman standing.",
     lovedGiftReply: {
-      text: "*Tie Shan looks at the {gift}, nods slowly, and pats your shoulder hard enough to rattle bone.* “Good root, little brother. I'll put some in tonight's pot too.”",
+      text: "*Tie Shan looks at the {gift}, nods slowly, and pats your shoulder hard enough to rattle bone.* “Good root, Sect Master. I'll put some in tonight's pot too.”",
       thought: "Good lad. Looks after his elders without making a speech about it.",
     },
     likedGiftReply: {

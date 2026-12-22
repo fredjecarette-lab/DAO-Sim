@@ -19,13 +19,13 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
   linyue: [
     {
       event: "breakthroughFailed",
-      text: "*A folded remedy slip waits under your cup, in Lin Yue’s small careful hand:* “Willow bark, two pinches. Lotus root, one slice, boiled soft... Shen Lian says a recoil bruise sits in the lower channels for three nights, so I wrote three nights. Sorry, it’s a lot of paper.” *At the bottom, smaller:* “Please don’t skip the third night, Senior Brother.”",
+      text: "*A folded remedy slip waits under your cup, in Lin Yue’s small careful hand:* “Willow bark, two pinches. Lotus root, one slice, boiled soft... Fairy Yun Xi’s herbal says a recoil bruise sits in the lower channels for three nights, so I wrote three nights. Sorry, it’s a lot of paper.” *At the bottom, smaller:* “Please don’t skip the third night, Senior Brother.”",
       thought: "Gentle Dew can knit a bone in an hour but it can’t reach a channel slammed shut, so I write remedies instead and hate every one of them.",
     },
     {
       event: "breakthroughFailed",
       text: "“When my brother’s channels kicked back, I used to sit up with him... he was fourteen, and he threw the bowl at the wall.” *Lin Yue sets a fresh bowl down, carefully, just out of throwing range.* “You can throw this one if you like, Senior Brother. I made two.”",
-      thought: "Feng made me pay for every night I nursed him; this one only lets me stay, and says thank you, which is somehow harder.",
+      thought: "Feng-ge made me pay for every night I nursed him; this one only lets me stay, and says thank you, which is somehow harder.",
     },
     {
       event: "welcomeBack",
@@ -34,17 +34,17 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     },
     {
       event: "welcomeBack",
-      text: "“Su Tang says I’ve been a little mushroom in a cellar all week... pale and damp and not talking.” *Lin Yue rubs her cheeks as if she could scrub the colour back into them.* “She’s wrong, Senior Brother. I talked. Mostly to your empty stool at the clinic, but I talked.”",
+      text: "“Su Tang says I’ve been a little mushroom in a cellar all week... pale and damp and not talking.” *Lin Yue rubs her cheeks as if she could scrub the colour back into them.* “She’s wrong, Senior Brother. I talked. Mostly to your empty stool in the sickroom, but I talked.”",
       thought: "She only calls me Little Mushroom when she’s worried, and she said it nine times this week.",
     },
     {
       event: "guardianWon",
-      text: "*Lin Yue ties a white thread around your wrist before she says a word, and knots it twice.* “In Azure Mist the healers do this for anyone who comes back from a beast-hunt... it means counted home. The Fairy tied one on me when I was six.” *Her fingers stay on the knot.* “There. You’re counted.”",
+      text: "*Lin Yue ties a white thread around your wrist before she says a word, and knots it twice.* “In Azure Mist the healers do this for anyone who comes back from a beast-hunt... it means counted home. The Fairy tied one on me the winter I was nine, the day she took us in.” *Her fingers stay on the knot.* “There. You’re counted.”",
       thought: "I tied it loose enough to slip off, so he’d never feel bound by me, and then I watched to see whether he would take it off.",
     },
     {
       event: "guardianWon",
-      text: "“Shen Lian taught me how to tell a man he’s dying without flinching, Senior Brother.” *Lin Yue presses two fingers to your pulse and keeps them there.* “She never taught me what to say when he walks in whole. So... welcome back. That’s all I have. I’m sorry it’s so small.”",
+      text: "“Fairy Yun Xi taught me how to sit with someone who isn’t going to wake, Senior Brother.” *Lin Yue presses two fingers to your pulse and keeps them there.* “She never taught me what to say when he walks in whole. So... welcome back. That’s all I have. I’m sorry it’s so small.”",
       thought: "Today I learned the lesson she skipped: the hands shake afterwards, when the news is good.",
     },
   ],
@@ -86,11 +86,11 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     {
       event: "breakthroughFailed",
       text: "“At Azure Peak every failed crossing is written in the Red Register, where the whole sect may read it.” *Su Qingxue lays her own brush on your desk, uncapped.* “I have four entries. You will have none. I have informed the outer disciples that tonight did not occur, Sect Master {surname}, and they believed me, because I do not lie.”",
-      thought: "It is the first lie I have told in sixteen years, and I told it for him without a moment’s hesitation.",
+      thought: "I have lied over soup and over a junior’s poetry, but never before in the Saintess’s voice, and I did it for him without a moment’s hesitation.",
     },
     {
       event: "breakthroughFailed",
-      text: "*Su Qingxue speaks through your closed door, standing, by the sound of it, at full attention.* “I was six when I hid under the well-lid until the raiders left. I counted to nine thousand before the Azure Peak elders lifted it.” *A breath.* “I am good at waiting in the cold. Sleep. I will count.”",
+      text: "*Su Qingxue speaks through your closed door, standing, by the sound of it, at full attention.* “I was six when I hid under the well-lid. My mother told me to count to a thousand and not come up until I heard her. I counted it nine times before the Azure Peak elders lifted the lid.” *A breath.* “I am good at waiting in the cold. Sleep. I will count.”",
       thought: "Sixteen years I kept that number to myself; it seemed a fair thing to give him on a bad night.",
     },
     {
@@ -119,16 +119,16 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     {
       event: "breakthroughFailed",
       text: "“My master, Ling Su, said a recoil is the furnace telling you the fire was honest and the vessel wasn’t ready.” *Shen Lian works a warm salve into the hollow under your ribs, slower than any salve requires.* “She also said patients who scowl heal crooked, child. So stop it. I can feel it through the skin.”",
-      thought: "I have not quoted Ling Su aloud in twenty years, and the first time I do it is over his ribs.",
+      thought: "Since he came I quote Ling Su the way other women hum, and today it was over his ribs.",
     },
     {
       event: "breakthroughFailed",
-      text: "*A tray arrives with three phials, labelled in Shen Lian’s quick, scandalous hand: ‘Drink.’ ‘Drink after.’ ‘Do NOT drink. Rub in, slowly, and think of me.’* *Under the tray:* “Twenty years of border villages taught me that headmen take their medicine better with instructions they can laugh at, little Sovereign. You’re no headman. Laugh anyway.”",
+      text: "*A tray arrives with three phials, labelled in Shen Lian’s quick, scandalous hand: ‘Drink.’ ‘Drink after.’ ‘Do NOT drink. Rub in, slowly, and think of me.’* *Under the tray:* “Every border village in the south taught me that headmen take their medicine better with instructions they can laugh at, little Sovereign. You’re no headman. Laugh anyway.”",
       thought: "I wrote the third label to make him smile, and then spent an hour wishing I were the one doing the rubbing.",
     },
     {
       event: "welcomeBack",
-      text: "“I sent Gu Wen my best pill and my worst insult while you were gone, child; it’s what I do when I’m bored.” *Shen Lian takes your chin and turns your face to the window light, unhurried.* “He sent the pill back with a note that said ‘Hm.’ Twenty years, and that man still won’t fight properly. You will, won’t you?”",
+      text: "“I sent Gu Wen my best pill and my worst insult while you were gone, child; it’s what I do when I’m bored.” *Shen Lian takes your chin and turns your face to the window light, unhurried.* “He sent the pill back with a note that said ‘Hm.’ All those letters, and that man still won’t fight properly. You will, won’t you?”",
       thought: "Two men on this mountain answer me back, and he’s the one who colours when I take his chin.",
     },
     {
@@ -152,7 +152,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     {
       event: "breakthroughFailed",
       text: "“My grandmother failed her crossing at forty. She went out to the glacier and broke it with her bare palm, one crack a day, for ninety days.” *Bai Ruoxi drops a dry cloth on your knee.* “That is how the Shattered Glacier art began. You get one night. Then you start cracking.”",
-      thought: "I have not spoken of her since they gave her art away, and I nearly said her name to him.",
+      thought: "Grandmother is the one thing I say more about than I mean to, and only ever to him.",
     },
     {
       event: "breakthroughFailed",
@@ -227,7 +227,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     },
     {
       event: "welcomeBack",
-      text: "“I used to sell whispers for a living, you know: three cups of tea a whisper, five for an elder’s.” *Su Tang tucks her arm through yours on the stair, chattering.* “All week people asked me where you’d gone, and I could’ve made a fortune, and I didn’t know. Worst week of business I’ve ever had.”",
+      text: "“Three cups a whisper, five for an elder’s: that was my rate for years, and the rate never once went down.” *Su Tang tucks her arm through yours on the stair, chattering.* “All week people asked me where you’d gone, and I could’ve made a fortune, and I didn’t know. Worst week of business I’ve ever had.”",
       thought: "The one week the truth would have sold, I didn’t have it, and not having it was worse than being poor.",
     },
     {
@@ -250,7 +250,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
   luchen: [
     {
       event: "breakthroughFailed",
-      text: "*Lu Chen stands guard outside your door with a scruffy yellow dog sitting beside him at perfect attention.* “Master always fed a stray on bad nights, Big Brother. He said a dog at the door keeps the worst dreams out.” *The dog sneezes.* “This is Lucky. I named him myself. He’s on watch too!”",
+      text: "*Lu Chen stands guard outside your door with a scruffy yellow dog sitting beside him at perfect attention.* “Master always fed a stray on bad nights, Big Brother. He said a dog at the door keeps the worst dreams out.” *The dog sneezes.* “This is Gate Lion. I named him myself, not Lucky; we don’t say lucky up here. He’s on watch too!”",
       thought: "Master would have liked Big Brother, and Big Brother would have let Master feed every stray on the mountain.",
     },
     {
@@ -288,7 +288,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     },
     {
       event: "breakthroughFailed",
-      text: "*A message in Han Feng’s cramped soldier’s hand, mostly crossed out:* “Kid. Asked Shen Lian what you need. She said rest, no wine. Asked again. Same answer.” *Below:* “So no wine. Drinking your share for you, out of loyalty. Heh.”",
+      text: "*A message in Han Feng’s cramped soldier’s hand, mostly crossed out:* “Kid. Asked the little healer what you need. She said rest, no wine. Asked again. Same answer.” *Below:* “So no wine. Drinking your share for you, out of loyalty. Heh.”",
       thought: "I asked her three times, hoping one answer would give me something to fix, and when none did I sat by his door instead.",
     },
     {
@@ -415,8 +415,8 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
   xiewuyou: [
     {
       event: "breakthroughFailed",
-      text: "“The Annals of Ash say: ‘A general who loses a hill on the first day has learned its slope; the one who takes it has only learned the view.’” *Xie Wuyou pours bitter oolong and sits down, you notice, with his back to the open door.* “I invented that one just now, my lord. It is still true.”",
-      thought: "Twelve years I have not sat with my back to a door, and tonight I did it without thinking, which frightens me more than his pallor.",
+      text: "“The Annals of Ash say: ‘A general who loses a hill on the first day has learned its slope; the one who takes it has only learned the view.’” *Xie Wuyou pours bitter oolong and sits down facing the open door, as he always does.* “I invented that one just now, my lord. It is still true.”",
+      thought: "I sat facing the door, as I have for twelve years, and could not tell you who passed through it. I was watching his pallor.",
     },
     {
       event: "breakthroughFailed",
@@ -554,8 +554,8 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     {
       event: "breakthroughFailed",
       flag: "bond_baizhan_complete",
-      text: "“Bai Ke wrote me one letter from the Iron Gate. First line says, ‘Brother, the road’s long.’” *Bai Zhan sits on your step, the spear laid flat beside him.* “That line was all I could read, ten years. Never needed more.” *A nod.* “Road’s long, Brother. You’re on it. That’s all.”",
-      thought: "Ke began his only letter with the thing I say most, and I never knew where I got it until today.",
+      text: "“Ke’s last letter. You read me the whole of it once. Remember the line before he signed it?” *Bai Zhan sits on your step, the spear laid flat beside him.* “‘Road’s long, big brother. Walk it slow.’ Carried that line against my chest ten years and couldn’t read it.” *A nod.* “Road’s long, Brother. Walk it slow. That’s all.”",
+      thought: "Ke put the thing I say most at the bottom of his last letter. I said it ten years without knowing whose it was.",
     },
     {
       event: "welcomeBack",
@@ -1094,8 +1094,8 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     {
       event: "breakthroughFailed",
       flag: "ms_yanluo_4",
-      text: "“I threw my headsman’s badge into the river at Linzhou, brother, and walked for a hundred years.” *Yan Luo sits in your doorway with his ledger closed on his knee.* “Best decision I ever made, and I made it on my worst day. Bear that in mind tomorrow, and nothing else.”",
-      thought: "Which river, I have kept from everyone for a century, and I gave him its name as if it were nothing.",
+      text: "“I threw my headsman’s badge into the Lanshui at Linzhou, brother, and walked for a hundred years.” *Yan Luo sits in your doorway with his ledger closed on his knee.* “Best decision I ever made, and I made it on my worst day. Bear that in mind tomorrow, and nothing else.”",
+      thought: "I have told him the river before, and the pigsty. Tonight I told him it was my worst day, which I have kept from everyone for a century.",
     },
     {
       event: "welcomeBack",
@@ -1106,18 +1106,18 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
       event: "welcomeBack",
       flag: "ms_yanluo_4",
       text: "“Dugu Xue asked me to spar while you were gone, brother. Twice. She is the only person in three centuries to ask twice.” *Yan Luo turns a cup of blood-wine in his fingers, one cup exactly.* “I said yes twice. You may take that as a measure of how badly the place wanted you back.”",
-      thought: "One cup, poured to the line; I have never once poured a second, and tonight I almost did.",
+      thought: "One cup, poured to the line. Only he has ever had me pour a second, and tonight I almost poured it for his empty chair.",
     },
     {
       event: "guardianWon",
       text: "“Tie Shan calls me the butcher, Sect Master. He means it as a description, not an insult.” *Yan Luo inspects your blade and hands it back hilt-first.* “At supper he called you a butcher, in exactly the same tone. I thought you should hear it from the only man qualified to agree.”",
-      thought: "From an old soldier that word is the kindest he owns, and I have kept it to myself for a century.",
+      thought: "From an old soldier that word is the kindest he owns. It took me a whole season on this mountain to understand that.",
     },
     {
       event: "guardianWon",
       flag: "ms_yanluo_4",
-      text: "*Yan Luo writes a verdict on a strip of black silk and ties it to your sword-hilt.* “Abyss custom, brother: a headsman marks the blade that served a just sentence.” *He pulls the knot tight.* “Mine has four in two hundred years. Yours has one in an afternoon. I have decided not to be jealous. It is going poorly.”",
-      thought: "Four just sentences in two centuries, and I am prouder of his one than of all of mine.",
+      text: "*Yan Luo writes a verdict on a strip of black silk and ties it to your sword-hilt.* “Abyss custom, brother: a duellist marks a blade that served a just sentence of its own choosing. A headsman’s never qualifies; his sentences are handed to him.” *He pulls the knot tight.* “Mine has none in two hundred years. Yours has one in an afternoon. I have decided not to be jealous. It is going poorly.”",
+      thought: "Not one strip of silk on my blade in two centuries, and I am prouder of his one than I could have been of any of mine.",
     },
   ],
 
@@ -1162,7 +1162,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     },
     {
       event: "breakthroughFailed",
-      text: "*A letter in Shen Yi’s precise hand, the brushwork faultless until the last line.* “Since nineteen this one has dreamed every night of a farmer she executed for the Tribunal, who wept that he was innocent.” *The last line, less faultless:* “Tonight she will not sleep, so she will not dream. She will keep watch at your door instead. It is a better use of the night.”",
+      text: "*A letter in Shen Yi’s precise hand, the brushwork faultless until the last line.* “Since nineteen this one has dreamed of a farmer she executed for the Tribunal, who wept that he was innocent. On bad nights he still comes.” *The last line, less faultless:* “Tonight she will not sleep, so she will not dream. She will keep watch at your door instead. It is a better use of the night.”",
       thought: "Keeping watch over the living to keep the dead out of my sleep is cowardly, perhaps, and I will do it gladly.",
     },
     {
@@ -1230,7 +1230,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
       event: "breakthroughFailed",
       flag: "ms_lingxiao_4",
       text: "“At Riverbend I learned the price of an order I never questioned, brother.” *Ling Xiao sets a single white Go stone on your windowsill.* “Here is one I will question: the order that you should push again tomorrow. I countermand it. You may overrule me in a week.”",
-      thought: "The first order I have countermanded in a hundred and fifty years, and it was given by the man I serve, to himself.",
+      thought: "The first order I have ever countermanded, and it was given by the man I serve, to himself.",
     },
     {
       event: "welcomeBack",
@@ -1270,8 +1270,8 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     },
     {
       event: "welcomeBack",
-      text: "“Two hundred years ago I tied on this blindfold, the night I read the end of the sky, young master.” *Mo Qing touches the black silk.* “I have taken it off once since. This evening I was very tempted to take it off again, to watch you on the road. I refrained. I could hear you. You walk like a man who knows where home is.”",
-      thought: "Once for his star rising, and very nearly once more for his boots on the stair; I am growing sentimental in my eighth century.",
+      text: "“Two hundred years ago I tied on this blindfold, the night I read the end of the sky, young master.” *Mo Qing touches the black silk.* “I have taken it off only for your star since. This evening I was very tempted to take it off again, to watch you on the road. I refrained. I could hear you. You walk like a man who knows where home is.”",
+      thought: "For his star, and very nearly for his boots on the stair; I am growing sentimental in my eighth century.",
     },
     {
       event: "welcomeBack",

@@ -47,6 +47,10 @@ const LINES = [
   "{they} is still turning the last chapter over.",
   "Give {them} a night with it.",
   "{they} has gone quiet, thinking it through.",
+  "{they} walked the long stair twice tonight, thinking.",
+  "{they} is writing it down somewhere you won’t find it.",
+  "{they} is not avoiding you. Not exactly.",
+  "Let it settle in {them}, like leaves in a cup.",
 ];
 
 /** One short line of flavour for the wait (the same for a chapter, so it doesn't flicker). */

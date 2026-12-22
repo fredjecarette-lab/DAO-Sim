@@ -97,7 +97,7 @@ export const REALM_HALL_STARFALL_CELESTIAL_COURT: RealmHallDef = {
       id: "xinglan_t_lost",
       title: "The three she lost",
       stage: "sworn",
-      text: "*She lets the silence stand, a margin with nothing written in it yet, turning her cup until the tea goes cold.* “Ah Mei was a kitchen girl. She brought me sweets from the market and told me my mother still asked after me. I was eight. Captain Ran of the star-guard opened my tower door one night when I was eighty, and I got as far as the stair. Pei Shu, the cleverest astrologer of his age, forged a chart to show Heaven a hero who didn’t exist.” *Her voice stays crisp; her hands do not.* “Each time, the Script corrected the page. A fever. A fall. A comet nobody had predicted, landing on one man.” *She sets the cup down.* “After Pei Shu I stopped letting anyone help, Sect Master. I was very good at it, for four hundred years.” *She looks at you at last.* “You’re making it difficult. I find I don’t mind.”",
+      text: "*She lets the silence stand, a margin with nothing written in it yet, turning her cup until the tea goes cold.* “Bao kept the Court’s horses. Three hundred years ago he saddled the grey mare and held her at the foot of the stair for me, and I got as far as the cloud sea. Lu Wen argued with my prophecies for forty years, lost every argument, and forged me a travel pass inside the last one. Mei-mei braided my hair every morning for three years and sang badly, and one night she hid me in a laundry cart. I never learned her real name.” *Her voice stays crisp; her hands do not.* “Each time, the Script corrected the page. A fall from a horse. A fever. A comet nobody had predicted, landing on one girl.” *She sets the cup down.* “After Mei-mei I stopped letting anyone help, Sect Master. I was very good at it, for a hundred years.” *She looks at you at last.* “You’re making it difficult. I find I don’t mind.”",
     },
     {
       id: "xinglan_t_moqing",
@@ -221,7 +221,7 @@ export const REALM_HALL_STARFALL_CELESTIAL_COURT: RealmHallDef = {
       {
         slot: "armor",
         name: "Mail of the Sulking Wolf",
-        desc: "Starsteel rings worked into the stars of the Wolf constellation, worn by Captain Ran of the star-guard the night he opened her tower door; it came back to her without him, and she has kept it polished for four hundred years. She gives it to the one man she trusts to bring it back, and says the Wolf has sulked ever since.",
+        desc: "Starsteel rings worked into the stars of the Wolf constellation: star-guard mail that Bao the stableman took off its peg to wear the night he held her horse at the foot of the stair. It came back to her without him, and she has kept it polished for three hundred years. She gives it to the one man she trusts to bring it back, and says the Wolf has sulked ever since.",
         art: "A fitted coat of fine silver-violet starsteel mail, its rings worked into the stars of a wolf constellation picked out in brighter silver across the chest, frost-pale edges, cut out on a plain background.",
       },
       {

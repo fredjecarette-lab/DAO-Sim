@@ -19,7 +19,7 @@ export const TRAIL_LINES_A: Record<string, TrailCompanionLines> = {
       "Mm, read it again, my saint. {place}, or I’ll eat my fan~",
     ],
     finish:
-      "The trail ends in a ruined opera house on the Crimson river, its stage sagging, its curtains eaten by moths. The casket waits at centre stage, as if it knew its cue. Wan’er makes you kneel beside her before you open it. “Slowly, darling. Let the audience lean in.” The lid lifts with a sigh of old hinges, and she applauds, three soft claps against her fan. Then she rests her chin on your shoulder. “Take a bow, my saint. You earned your curtain call~”",
+      "Moths have eaten the curtains of the ruined opera house on the Crimson river where the riddles stop, and its stage sags. The casket waits at centre stage, as if it knew its cue. Wan’er makes you kneel beside her before you open it. “Slowly, darling. Let the audience lean in.” The lid lifts with a sigh of old hinges, and she applauds, three soft claps against her fan. Then she rests her chin on your shoulder. “Take a bow, my saint. You earned your curtain call~”",
   },
 
   qingxue: {
@@ -39,7 +39,7 @@ export const TRAIL_LINES_A: Record<string, TrailCompanionLines> = {
       "Mm, the ink smells of old cinnabar. It wants {place}, little Sovereign, mark me.",
     ],
     finish:
-      "The trail ends in a collapsed herb cellar beneath an abandoned pill valley, thick with the smell of mould and ancient ginseng. The casket sits on a shelf among cracked jars. Shen Lian sniffs the lock, declares it unpoisoned, and lets you open it. The hinges give with a sour creak. She laughs, low and pleased. “Twenty years in exile, and Heaven still hides its treasures where I’d look for them.” She brushes cellar dust from your collar and lets her fingers linger. “Well hunted, child.”",
+      "Beneath an abandoned pill valley the last riddle opens on a collapsed herb cellar, thick with the smell of mould and ancient ginseng. The casket sits on a shelf among cracked jars. Shen Lian sniffs the lock, declares it unpoisoned, and lets you open it. The hinges give with a sour creak. She laughs, low and pleased. “Twenty years in exile, and Heaven still hides its treasures where I’d look for them.” She brushes cellar dust from your collar and lets her fingers linger. “Well hunted, child.”",
   },
 
   ruoxi: {
@@ -49,7 +49,7 @@ export const TRAIL_LINES_A: Record<string, TrailCompanionLines> = {
       "It points at {place}. I am sure. Don’t argue. Move.",
     ],
     finish:
-      "The trail ends on a wind-scoured ridge, at a ring of old duelling stones half buried in snow. The casket lies beneath the centre stone. Bai Ruoxi bows to the ring first, as she always does, then sets her shoulder against the stone beside yours and heaves. The lid opens with a crack of ice. She looks at the casket, then at you, for a long moment. “Good trail,” she says. “Acceptable partner.” Then, quieter, almost lost to the wind: “Better than acceptable.”",
+      "The trail ends on a wind-scoured ridge, at a ring of old duelling stones half buried in snow. The casket lies beneath the centre stone. Bai Ruoxi bows to the ring first, as she always does, then sets her shoulder against the stone beside yours and heaves. The lid opens with a crack of ice. She looks at the casket, then at you, the way she looks at a stance she means to keep. “Good trail,” she says. “Acceptable partner.” Then, quieter, almost lost to the wind: “Better than acceptable.”",
   },
 
   qingcheng: {
@@ -59,7 +59,7 @@ export const TRAIL_LINES_A: Record<string, TrailCompanionLines> = {
       "{place}, my lord. I have broken codes far subtler than this one.",
     ],
     finish:
-      "The trail ends in a forgotten counting house in the Jade Metropolis, where dust lies thick on the abacus beads and the ledgers have rotted to lace. The casket sits behind a false panel, exactly where Gu Qingcheng said it would be. She lets you turn the key. When the lid lifts, she writes a single line in her little book and shows it to you: ‘Entered jointly.’ “Some assets,” she says, closing the book against your chest, “are only worth having in partnership, my lord.”",
+      "In a forgotten counting house in the Jade Metropolis, dust lies thick on the abacus beads and the ledgers have rotted to lace. The casket sits behind a false panel, exactly where Gu Qingcheng said it would be. She lets you turn the key. When the lid lifts, she writes a single line in her little book and shows it to you: ‘Entered jointly.’ “Some assets,” she says, closing the book against your chest, “are only worth having in partnership, my lord.”",
   },
 
   sutang: {
@@ -69,7 +69,7 @@ export const TRAIL_LINES_A: Record<string, TrailCompanionLines> = {
       "Between you and me? {place}. Don’t tell anyone I guessed first!",
     ],
     finish:
-      "The trail ends behind the old tea terraces, under the roots of a camphor tree the gossip says is haunted. Su Tang digs with a borrowed trowel, chattering the whole time, until the trowel clinks on wood. The casket comes up muddy and heavy, and she makes you open it while she hides behind your arm. When the lid springs, she squeals, then claps both hands over her mouth. “Between you and me,” she whispers, eyes shining, “this is the best day of my whole life. Don’t tell Lin Yue.”",
+      "Behind the old tea terraces, the riddles point under the roots of a camphor tree the gossip says is haunted. Su Tang digs with a borrowed trowel, chattering the whole time, until the trowel clinks on wood. The casket comes up muddy and heavy, and she makes you open it while she hides behind your arm. When the lid springs, she squeals, then claps both hands over her mouth. “Between you and me,” she whispers, eyes shining, “this is the best day of my whole life. Don’t tell Lin Yue.”",
   },
 
   luchen: {
@@ -79,7 +79,7 @@ export const TRAIL_LINES_A: Record<string, TrailCompanionLines> = {
       "It must be {place}! I’m nearly sure. Well, half sure. Let’s try!",
     ],
     finish:
-      "The trail ends at a crumbling sword shrine on a hill above the Azure Mist, where rusted blades lean against the walls like tired old soldiers. The casket lies at the foot of the altar. Lu Chen bows to it, very solemnly, before he lets you touch it. When the lid swings open he whoops, then claps you on the back so hard you stagger. “We did it, Big Brother!” He sits down on the shrine step beside you, grinning. “When I’m old, I’m telling everyone about today.”",
+      "The last slip sends you up to a crumbling sword shrine on a hill above the Azure Mist, where rusted blades lean against the walls like tired old soldiers. The casket lies at the foot of the altar. Lu Chen bows to it, very solemnly, before he lets you touch it. When the lid swings open he whoops, then claps you on the back so hard you stagger. “We did it, Big Brother!” He sits down on the shrine step beside you, grinning. “When I’m old, I’m telling everyone about today.”",
   },
 
   hanfeng: {
@@ -99,7 +99,7 @@ export const TRAIL_LINES_A: Record<string, TrailCompanionLines> = {
       "{place}, I think. In all my years, riddles like this have always meant the plainest thing.",
     ],
     finish:
-      "The trail ends in a hidden glade deep in the Azure Mist Spirit Valley, where the fog lies so thick you can only see each other. The casket rests among the roots of a spirit willow. Fairy Yun Xi kneels beside you, and the mist draws back from the lid as if to watch. When it opens, she smiles, slow and luminous. “A hundred and twenty years in this valley,” she murmurs, “and I never found this place alone.” She does not hurry to stand.",
+      "Deep in the Azure Mist Spirit Valley the riddles lead to a hidden glade, where the fog lies so thick you can only see each other. The casket rests among the roots of a spirit willow. Fairy Yun Xi kneels beside you, and the mist draws back from the lid as if to watch. When it opens, she smiles, slow and luminous. “A hundred and twenty years in this valley,” she murmurs, “and I never found this place alone.” She does not hurry to stand.",
   },
 
   mingyue: {
@@ -109,7 +109,7 @@ export const TRAIL_LINES_A: Record<string, TrailCompanionLines> = {
       "Sing it back to me. {place}. It rhymes in my heart, at least.",
     ],
     finish:
-      "The trail ends in a reed-choked boathouse on the Crimson river, where the water slaps softly against rotten pilings. The casket hangs from a chain beneath the floorboards. Ming Yue plucks a single string while you haul it up, and the note rings over the water like a herald. When the lid opens she laughs, a bright little arpeggio of a laugh. “Darling, that was a whole song,” she says, and leans against you, humming the melody again, softer, as if it were only meant for you.",
+      "Reeds have choked the old boathouse on the Crimson river where the trail runs out, and the water slaps softly against rotten pilings. The casket hangs from a chain beneath the floorboards. Ming Yue plucks a single string while you haul it up, and the note rings over the water like a herald. When the lid opens she laughs, a bright little arpeggio of a laugh. “Darling, that was a whole song,” she says, and leans against you, humming the melody again, softer, as if it were only meant for you.",
   },
 
   huaqian: {
@@ -119,7 +119,7 @@ export const TRAIL_LINES_A: Record<string, TrailCompanionLines> = {
       "Read it twice. {place}. Trust me. I know hiding places.",
     ],
     finish:
-      "The trail ends on a rooftop in the Jade Metropolis at midnight, among cracked tiles and drying laundry. The casket is wedged beneath a stone lion’s chin. Hua Qian finds the trap on the lock before you see it, springs it with a hairpin, and steps back. “Yours.” When you open it, she watches your face, not the casket. “Pretty,” she says. You are not sure which she means. She sits on the ridge tile beside you, close enough to touch. “Attempt thirty. Still haven’t killed you. Good.”",
+      "Midnight, and a rooftop in the Jade Metropolis, among cracked tiles and drying laundry. The casket is wedged beneath a stone lion’s chin. Hua Qian finds the trap on the lock before you see it, springs it with a hairpin, and steps back. “Yours.” When you open it, she watches your face, not the casket. “Pretty,” she says. You are not sure which she means. She sits on the ridge tile beside you, close enough to touch. “Attempt thirty. Still haven’t killed you. Good.”",
   },
 
   xiewuyou: {
@@ -129,7 +129,7 @@ export const TRAIL_LINES_A: Record<string, TrailCompanionLines> = {
       "{place}, my lord. I would stake my fan on it, and I am very fond of my fan.",
     ],
     finish:
-      "The trail ends in the burned ruins of a provincial academy, where scorched shelves still hold the ghosts of books. The casket lies beneath a broken go board in the master’s study. Xie Wuyou studies the lock for a long moment, smiles, and taps it with his fan; it opens at once. “The author placed this stone eighty years ago, my lord, and never lived to see who would answer it.” He bows, then laughs and claps your shoulder. “A fine game, my friend. Let us play another.”",
+      "The burned ruins of a provincial academy are the riddle’s last answer: scorched shelves still hold the ghosts of books. The casket lies beneath a broken go board in the master’s study. Xie Wuyou studies the lock for a long moment, smiles, and taps it with his fan; it opens at once. “The author placed this stone eighty years ago, my lord, and never lived to see who would answer it.” He bows, then laughs and claps your shoulder. “A fine game, my friend. Let us play another.”",
   },
 
   chilian: {
@@ -139,7 +139,7 @@ export const TRAIL_LINES_A: Record<string, TrailCompanionLines> = {
       "{place}, boy. I’ve hidden treasure there myself. Or somewhere much like it.",
     ],
     finish:
-      "The trail ends in a hot-spring cave deep in the Crimson Lotus Gorge, where steam curls off black water and the walls glisten red. The casket sits on a ledge just above the waterline. Chi Lian wades in without a thought for her robes and makes you follow. You open it together, knee-deep and sweating. She watches you rather than the lid. “Hm. Not bad, boy,” she says, flicking warm water at your face. “Three hundred years in this gorge, and you’re the best thing I’ve dug out of it.”",
+      "Deep in the Crimson Lotus Gorge the last riddle opens on a hot-spring cave; steam curls off black water and the walls glisten red. The casket sits on a ledge just above the waterline. Chi Lian wades in without a thought for her robes and makes you follow. You open it together, knee-deep and sweating. She watches you rather than the lid. “Hm. Not bad, boy,” she says, flicking warm water at your face. “Three hundred years in this gorge, and you’re the best thing I’ve dug out of it.”",
   },
 
   zhaolinyu: {
@@ -149,7 +149,7 @@ export const TRAIL_LINES_A: Record<string, TrailCompanionLines> = {
       "I’ve appraised trickier lots than this. {place}, and I never overbid.",
     ],
     finish:
-      "The trail ends in the cellar of a bankrupt auction house in the Jade Metropolis, beneath a dusty rostrum where no gavel has fallen in years. Zhao Linyu holds up her lantern and an imaginary paddle. “Do I hear a bid?” You open the casket, and she brings her palm down on the rostrum. “Sold, to the Sovereign.” She laughs, the quick laugh she never uses at business, and tucks her arm through yours. “Let’s call it the best acquisition of the season.”",
+      "The last riddle takes you down into the cellar of a bankrupt auction house in the Jade Metropolis, beneath a dusty rostrum where no gavel has fallen in years. Zhao Linyu holds up her lantern and an imaginary paddle. “Do I hear a bid?” You open the casket, and she brings her palm down on the rostrum. “Sold, to the Sovereign.” She laughs, the quick laugh she never uses at business, and tucks her arm through yours. “Let’s call it the best acquisition of the season.”",
   },
 
   liuqing: {
@@ -179,7 +179,7 @@ export const TRAIL_LINES_A: Record<string, TrailCompanionLines> = {
       "{place}. An obvious ambush, if one reads it as a game of stones. We approve.",
     ],
     finish:
-      "The trail ends in a sealed pavilion in the old imperial gardens of the Jade Metropolis, where weeds crack the paving and the koi pond has gone to mud. The casket sits under the pavilion floor, stamped with a seal Feng Zhi knows. She traces it with one finger. “My grandfather’s,” she says quietly. You open it together. For a moment she forgets to say ‘We’. “Thank you for walking it with me.” Then she straightens and slips her hand into yours. “We are pleased.”",
+      "The trail ends in a sealed pavilion in the old imperial gardens of the Jade Metropolis, where weeds crack the paving and the koi pond has gone to mud. The casket sits under the pavilion floor, stamped with a seal Feng Zhi knows. She traces it with one finger. “My grandfather’s,” she says quietly. You open it together. Just this once, she forgets to say ‘We’. “Thank you for walking it with me.” Then she straightens and slips her hand into yours. “We are pleased.”",
   },
 
   yaoling: {

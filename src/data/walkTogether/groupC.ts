@@ -99,7 +99,7 @@ export const TOGETHER: Record<string, RoadMilestone[]> = {
     {
       li: 1000,
       title: "Attempt One, Returned",
-      text: "A thousand li. Hua Qian says the number once, at the summit cairn, and then nothing for a long time. When she moves, it is to unwind a strip of blade-cloth from her forearm. Inside lies a throat-petal blade, thin as a leaf, its edge dull with old oil. You know it at once: the blade you caught between two fingers on the night she came to kill you. “Never used it again,” she says. “Never sold it. Couldn't.” She sets it on your palm hilt first, the way a blade is handed to a friend and never to a target. “Attempt one.” A breath. “Returned.” Her eyes, above the mask, are steady and very bright. “Thousand li. Not one of them for a fee.”",
+      text: "A thousand li. Hua Qian says the number once, at the summit cairn, and then nothing until the wind has changed twice. When she moves, it is to unwind a strip of blade-cloth from her forearm. Inside lies a throat-petal blade, thin as a leaf, its edge dull with old oil. You know it at once: the blade you caught between two fingers on the night she came to kill you. “Never used it again,” she says. “Carry its sisters. Not this one. Never sold it. Couldn't.” She sets it on your palm hilt first, the way a blade is handed to a friend and never to a target. “Attempt one.” A breath. “Returned.” Her eyes, above the mask, are steady and very bright. “Thousand li. Not one of them for a fee.”",
       keepsake: {
         name: "The First Petal Blade",
         desc: "The throat-petal blade you caught between two fingers on the night she came for you. She never used it again or sold it, and carried it a thousand li in blade-cloth to give back, hilt first.",

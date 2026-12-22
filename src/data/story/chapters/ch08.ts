@@ -15,7 +15,7 @@ export const CH08: MainStoryChapterDef = {
       id: "ch8_b1",
       title: "The Hidden Bloodline",
       narrator:
-        "The Velvet Abyss is a city of silk, smoke and teeth, ruled for twelve centuries by Empress Ye Mo. Its newest legend is Ye Xuan: a foundling raised by Cardinal Yin, who learned at nineteen that a demon-emperor's blood runs in his veins and that he is destined to overthrow the throne that wronged his ancestors. You know this story too: the hidden bloodline, the wise mentor, the tyrant on the throne. What it never says is who hid the bloodline, who raised the boy, and who profits when he wins. Through Fate Sight, the Cardinal's thread runs straight up into the clouds.",
+        "The Velvet Abyss is a city of silk, smoke and teeth, ruled for twelve centuries by Empress Ye Mo. Its newest legend is Ye Xuan: a foundling raised by Cardinal Yin, who learned at nineteen that a demon-emperor's blood runs in his veins and that he is destined to overthrow the throne that wronged his ancestors. You see him once, across a crowded bridge: a beautiful, furious young man in borrowed black, with the Cardinal's hand resting on his shoulder like a collar he has never noticed. You know this story too: the hidden bloodline, the wise mentor, the tyrant on the throne. What it never says is who hid the bloodline, who raised the boy, and who profits when he wins. Through Fate Sight, the Cardinal's thread runs straight up into the clouds.",
       objectiveLabel: "Mountain Gate Lv.4 and Soul Transformation, Layer 3",
       objectiveType: "layer",
       target: 66,
@@ -29,7 +29,7 @@ export const CH08: MainStoryChapterDef = {
       id: "ch8_b2",
       title: "A Fox in the Velvet Court",
       narrator:
-        "Mei Ying, last scion of the nine-tailed foxes, meets you at the city gate wearing your own face, to see what you will do. You compliment the likeness and suggest the eyes are too young. She drops the illusion, and stops laughing halfway. “Nine hundred years, and you are the first man who did not flinch,” she says slowly. “And the first whose eyes are older than mine.” She is the Empress's courtier and her rival, and the Script has written her as Ye Xuan's first conquest, which she finds deeply insulting. In exchange for your company she offers you the court: every whisper, every knife, every door.",
+        "Mei Ying, last scion of the nine-tailed foxes, meets you at the city gate wearing your own face, to see what you will do. You compliment the likeness and suggest the eyes are too young. She drops the illusion, and stops laughing halfway. “Nine hundred years, and you are the first man who did not flinch,” she says slowly. “And the first whose eyes are older than mine.” She is the Empress's courtier and her rival, and somewhere in the Script she is down as Ye Xuan's first conquest, a line she finds deeply insulting. In exchange for your company she offers you the court: every whisper, every knife, every door.",
       objectiveLabel: "Hold 30 conversations in total and recruit 9 companions",
       objectiveType: "chats",
       target: 30,
@@ -74,7 +74,7 @@ export const CH08: MainStoryChapterDef = {
           fame: 16,
           setFlag: "lantern_souls_freed",
           outcomeText:
-            "The lantern opens, and a thousand forgotten lights rise over the Abyss like a festival. The disciple of Cloudpeak goes last, and bows. Shu Yao watches them go and weeps for the first time in four hundred years. Afterward, she stays, because you are the only one who did not ask her to keep carrying them.",
+            "The lantern opens, and a thousand forgotten lights rise over the Abyss like a festival. The disciple of Cloudpeak goes last, and bows. Shu Yao watches them go, and four hundred years of tears she never shed fall into the empty lantern and make no light at all. Afterward, she stays, because you are the only one who did not ask her to keep carrying them.",
         },
         {
           label: "Promise the dead their debt collected, and take their fury as a weapon",
@@ -112,17 +112,17 @@ export const CH08: MainStoryChapterDef = {
       id: "ch8_b4",
       title: "Dinner with the Empress",
       narrator:
-        "Empress Ye Mo invites you to dinner on the night before the eclipse, with her executioner Yan Luo standing silent behind her chair. She knows about the coup. She knows about the boy. She has known for nineteen years and let it grow, because she wanted to see who held the leash. “You and I,” she says, pouring the wine herself, “are the only two people in this city who have read the ending.” She studies you over the rim, the way a jeweller studies a coin from a dynasty she cannot place. “Though I suspect you read it first.” Yan Luo says nothing at all, but his thread leans toward you like a blade toward a whetstone.",
+        "Empress Ye Mo invites you to dinner on the night before the eclipse, with her executioner Yan Luo standing silent behind her chair. She knows about the coup. She knows about the boy. She has known for nineteen years and let it grow, because she wanted to see who held the leash. “You and I,” she says, pouring the wine herself, “are the only two people in this city who have read the ending.” She studies you over the rim, the way she would study a wine whose vintage she cannot place. “Though I suspect you read it long before I was born.” Yan Luo says nothing at all, but his thread leans toward you like a blade toward a whetstone.",
       variants: [
         {
           flag: "duan_lie_exploited",
           narrator:
-            "Empress Ye Mo invites you to dinner on the night before the eclipse, with her executioner Yan Luo standing silent behind her chair. Outside her walls, Duan Lie's army waits under your banner, and she observes that most guests bring wine. She knows about the coup. She knows about the boy. She has known for nineteen years and let it grow, because she wanted to see who held the leash. “You and I,” she says, pouring the wine herself, “are the only two people in this city who have read the ending.” She studies you over the rim, the way a jeweller studies a coin from a dynasty she cannot place. “Though I suspect you read it first.” Yan Luo says nothing, but his thread leans toward you like a blade toward a whetstone.",
+            "Empress Ye Mo invites you to dinner on the night before the eclipse, with her executioner Yan Luo standing silent behind her chair. Outside her walls, Duan Lie's army waits under your banner, and she observes that most guests bring wine. She knows about the coup. She knows about the boy. She has known for nineteen years and let it grow, because she wanted to see who held the leash. “You and I,” she says, pouring the wine herself, “are the only two people in this city who have read the ending.” She studies you over the rim, the way she would study a wine whose vintage she cannot place. “Though I suspect you read it long before I was born.” Yan Luo says nothing, but his thread leans toward you like a blade toward a whetstone.",
         },
         {
           flag: "duan_lie_harvested",
           narrator:
-            "Empress Ye Mo invites you to dinner on the night before the eclipse, with her executioner Yan Luo standing silent behind her chair. She has heard about the war-god: that you took ten thousand battles out of him and left him alive, which in twelve centuries she has never seen anyone bother to do. She knows about the coup. She knows about the boy. She has let it grow for nineteen years to see who held the leash. “You and I,” she says, pouring the wine herself, “are the only two people in this city who have read the ending.” She studies you over the rim, the way a jeweller studies a coin from a dynasty she cannot place. “Though I suspect you read it first.” Yan Luo's thread leans toward you like a blade toward a whetstone.",
+            "Empress Ye Mo invites you to dinner on the night before the eclipse, with her executioner Yan Luo standing silent behind her chair. She has heard about the war-god: that you took ten thousand battles out of him and left him alive, which in twelve centuries she has never seen anyone bother to do. She knows about the coup. She knows about the boy. She has let it grow for nineteen years to see who held the leash. “You and I,” she says, pouring the wine herself, “are the only two people in this city who have read the ending.” She studies you over the rim, the way she would study a wine whose vintage she cannot place. “Though I suspect you read it long before I was born.” Yan Luo's thread leans toward you like a blade toward a whetstone.",
         },
       ],
       objectiveLabel: "Open 42 acupoints",
@@ -137,22 +137,22 @@ export const CH08: MainStoryChapterDef = {
       id: "ch8_b5",
       title: "The Coup at the Eclipse",
       narrator:
-        "At the eclipse Ye Xuan storms the throne room exactly as written, his demon blood blazing, Cardinal Yin's legions at his back. Then he sees what you made sure he would see: the Cardinal's orders, in Gu Qingcheng's decoded cipher, naming him a disposable heir to be killed by the Tribunal the moment he took the throne. The hero stops in the middle of his own destiny. Cardinal Yin flees upward through a crack in the sky toward the Upper Realm, leaving behind a boy who was raised as a weapon and never told.",
+        "At the eclipse Ye Xuan storms the throne room exactly as written, his demon blood blazing, Cardinal Yin's legions at his back. Then he sees what you made sure he would see: the Cardinal's orders, in Gu Qingcheng's decoded cipher, naming him a disposable heir to be killed by the Tribunal the moment he took the throne. The hero stops in the middle of his own destiny. Cardinal Yin does not argue. He looks at you over the boy's head, says pleasantly, “The Patriarch will be so glad to meet you,” and flees upward through a crack in the sky toward the Upper Realm, leaving behind a boy who was raised as a weapon and never told.",
       variants: [
         {
           flag: "lantern_souls_sworn",
           narrator:
-            "At the eclipse Ye Xuan storms the throne room exactly as written, his demon blood blazing, Cardinal Yin's legions at his back. Then the dead speak. Your sworn witnesses watched the Cardinal write his orders, and Shu Yao reads them out from her ledger while Gu Qingcheng's decoded cipher confirms every word: the boy is a disposable heir, to be killed by the Tribunal the moment he takes the throne. The hero stops in the middle of his own destiny. Cardinal Yin flees upward through a crack in the sky toward the Upper Realm, leaving behind a boy who was raised as a weapon and never told.",
+            "At the eclipse Ye Xuan storms the throne room exactly as written, his demon blood blazing, Cardinal Yin's legions at his back. Then the dead speak. Your sworn witnesses watched the Cardinal write his orders, and Shu Yao reads them out from her ledger while Gu Qingcheng's decoded cipher confirms every word: the boy is a disposable heir, to be killed by the Tribunal the moment he takes the throne. The hero stops in the middle of his own destiny. Cardinal Yin does not argue. He looks at you over the boy's head, says pleasantly, “The Patriarch will be so glad to meet you,” and flees upward through a crack in the sky toward the Upper Realm, leaving behind a boy who was raised as a weapon and never told.",
         },
         {
           flag: "ch8_lantern_names_restored",
           narrator:
-            "At the eclipse Ye Xuan storms the throne room exactly as written, his demon blood blazing, Cardinal Yin's legions at his back. You meet him with a single page from Cloudpeak's new annals: one of the names you read back into the world was his mother's, a palace singer the Script wrote out the night he was born, so that a foundling would need a mentor. Gu Qingcheng's decoded cipher does the rest: the Cardinal's orders name him a disposable heir, to be killed the moment he takes the throne. The hero stops in the middle of his own destiny. Cardinal Yin flees upward through a crack in the sky, leaving behind a boy who was raised as a weapon and never told.",
+            "At the eclipse Ye Xuan storms the throne room exactly as written, his demon blood blazing, Cardinal Yin's legions at his back. You meet him with a single page from Cloudpeak's new annals: one of the names you read back into the world was his mother's, a palace singer the Script wrote out the night he was born, so that a foundling would need a mentor. Gu Qingcheng's decoded cipher does the rest: the Cardinal's orders name him a disposable heir, to be killed the moment he takes the throne. The hero stops in the middle of his own destiny. Cardinal Yin does not argue. He looks at you over the boy's head, says pleasantly, “The Patriarch will be so glad to meet you,” and flees upward through a crack in the sky, leaving behind a boy who was raised as a weapon and never told.",
         },
         {
           flag: "lantern_souls_devoured",
           narrator:
-            "At the eclipse Ye Xuan storms the throne room exactly as written, his demon blood blazing, Cardinal Yin's legions at his back. Half the legion's torches gutter as you walk in: a thousand erased souls ride in your shadow, and several of them remember the Cardinal personally. Then the boy sees what you made sure he would see: the Cardinal's orders, in Gu Qingcheng's decoded cipher, naming him a disposable heir to be killed by the Tribunal the moment he took the throne. The hero stops in the middle of his own destiny. Cardinal Yin flees upward through a crack in the sky toward the Upper Realm, leaving behind a boy who was raised as a weapon and never told.",
+            "At the eclipse Ye Xuan storms the throne room exactly as written, his demon blood blazing, Cardinal Yin's legions at his back. Half the legion's torches gutter as you walk in: a thousand erased souls ride in your shadow, and several of them remember the Cardinal personally. Then the boy sees what you made sure he would see: the Cardinal's orders, in Gu Qingcheng's decoded cipher, naming him a disposable heir to be killed by the Tribunal the moment he took the throne. The hero stops in the middle of his own destiny. Cardinal Yin does not argue. He looks at you over the boy's head, says pleasantly, “The Patriarch will be so glad to meet you,” and flees upward through a crack in the sky toward the Upper Realm, leaving behind a boy who was raised as a weapon and never told.",
         },
       ],
       objectiveLabel: "Resolve 7 domains (Velvet Abyss Citadel)",

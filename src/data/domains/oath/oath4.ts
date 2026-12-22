@@ -22,7 +22,7 @@ export const OATH_4: Record<string, MaidenOathWriting> = {
       [
         {
           title: "On Schedule",
-          text: "*The tremors come at noon on the second day, exactly where the Script wrote them: three long shudders, the forge-fires lying flat, a crack running across the black glass like ink across a page. Forgemaster Gang climbs out of the shafts grey with dust.* “She’s waking, Majesty. The wyrm. Turning over like someone called her.”\n\n“Someone did,” *you say.* “Heaven has a page where the war-god’s coming wakes her, and he pulls you out of her jaws in front of every banner you own.”\n\n*Feng Ling goes very still. Then she starts buckling on her greaves.* “Does he.” *The imperial cold comes into her voice.* “We do not get saved, villain. We do the saving. Fetch a lamp.”",
+          text: "*The tremors come at noon on the second day, exactly where the Script wrote them: three long shudders, the forge-fires lying flat, a crack running across the black glass like ink across a page. Forgemaster Gang climbs out of the shafts grey with dust.* “She’s waking, Majesty. The wyrm. Turning over like someone called her.”\n\n“Someone did,” *you say.* “Heaven has a page where the war-god’s coming wakes her, and he pulls you out of her jaws in front of every banner you own.”\n\n*Feng Ling’s jaw sets like a strap pulled one hole too tight. Then she starts buckling on her greaves.* “Does he.” *The imperial cold comes into her voice.* “We do not get saved, villain. We do the saving. Fetch a lamp.”",
         },
         {
           title: "The Deep Shafts",

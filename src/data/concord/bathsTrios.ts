@@ -71,7 +71,7 @@ export const BATHS: ConcordSceneDef[] = [
       {
         label: `“Ask the water yourselves.”`,
         tone: "neutral",
-        reply: `*They look at each other.* “I’m not a coward,” *says Feng Ling.* *The pool simmers round her knees.* “Nor am I,” *says Chi Lian.* *It simmers round hers.* *For a moment the two of them sit in bubbling water like a pair of puddings, outraged.* *Then Feng Ling tries again, slower.* “I was ten, and I did what she told me.” *Still.* *Chi Lian, very quietly:* “I was fifteen, and I didn’t want to be left twice.” *Still.* *They sit in the flat glowing water, not looking at each other.* “Huh,” *says Feng Ling at last.* “Turns out we were children.” *Chi Lian reaches for her cup.* “Don’t spread it about, darling. I have a reputation.”`,
+        reply: `*They look at each other.* “I’m not a coward,” *says Feng Ling.* *The pool simmers round her knees.* “Nor am I,” *says Chi Lian.* *It simmers round hers.* *The two of them sit side by side in the bubbling water like a pair of outraged puddings.* *Then Feng Ling tries again, slower.* “I was ten, and I did what she told me.” *Still.* *Chi Lian, very quietly:* “I was fifteen, and I didn’t want to be left twice.” *Still.* *They sit in the flat glowing water, not looking at each other.* “Huh,” *says Feng Ling at last.* “Turns out we were children.” *Chi Lian reaches for her cup.* “Don’t spread it about, darling. I have a reputation.”`,
       },
     ],
     close: `*The lava sinks to a sleepy orange under the rock, and the three waterfalls hush.* *Some time before dawn Feng Ling falls asleep sitting up in the warm shallows with her scarred back to the open grotto, for the first time anyone can remember, and Chi Lian’s arm lying across it.* *You keep the watch, because somebody should.* *All night nobody says a word that makes the water so much as ripple.*`,
@@ -314,7 +314,7 @@ export const TRIOS: ConcordSceneDef[] = [
         label: `“A draw. Both slates, tonight.”`,
         tone: "righteous",
         warms: "chilian",
-        reply: `“A draw.” *Chi Lian says it as if the word had been taken out of her own mouth.* *She looks down the couch at her grandmother, over the War-Queen’s knees.* “That’s my word, boy. It’s how I end a staring contest I can’t win.” *Chi Yue’s crimson eyes meet hers.* *For a long moment neither of them blinks.* “Draw,” *says the Matriarch quietly.* *Chi Lian lets out a breath she seems to have held for three hundred years.* “Draw.” *Feng Ling flings both arms up between them.* “Gods be thanked. Somebody carry the old woman’s slate out to the rim in the morning and drop it in the void.” *Chi Yue laughs, short and rough.* “I’ll do it myself. I’ve wanted to for a century.”`,
+        reply: `“A draw.” *Chi Lian says it as if the word had been taken out of her own mouth.* *She looks down the couch at her grandmother, over the War-Queen’s knees.* “That’s my word, boy. It’s how I end a staring contest I can’t win.” *Chi Yue’s crimson eyes meet hers.* *For a long moment neither of them blinks.* “Draw,” *says the Matriarch quietly.* *Chi Lian’s shoulders come down from somewhere near her ears, where they have been for three hundred years.* “Draw.” *Feng Ling flings both arms up between them.* “Gods be thanked. Somebody carry the old woman’s slate out to the rim in the morning and drop it in the void.” *Chi Yue laughs, short and rough.* “I’ll do it myself. I’ve wanted to for a century.”`,
       },
       {
         label: `“Feng Ling wins. She never counted.”`,

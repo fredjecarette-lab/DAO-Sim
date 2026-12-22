@@ -99,7 +99,7 @@ export const OFFICES: OfficeDef[] = [
       chilian:
         "*She lets the seal steam in her palm, as if it had come up out of her springs.* “Every secret in the Gorge is whispered in my steam, boy. Bathhouses are terrible places to keep quiet.” *A slow, amused look.* “On audience days I’ll carry them up your mountain and pour them in your ear. The Gorge will be furious. I can hardly wait.”",
       generic:
-        "*They take the seal, and it seems to sink into the shadow of their sleeve.* “The Spymaster’s seal. Whatever is whispered about Cloudpeak, you will hear it first.”",
+        "*The seal is in their sleeve before you have quite let go of it, and the sleeve looks no heavier.* “The Spymaster’s seal. Whatever is whispered about Cloudpeak, you will hear it first.”",
     },
   },
   {
@@ -124,7 +124,7 @@ export const OFFICES: OfficeDef[] = [
       mingyue:
         "*She plucks the seal from your palm the way she plucks a string.* “An envoy, darling? Every sect hall in the realm, lying to me in a different key.” *A lazy smile.* “I’ll hear every sour note and smile through all of them. You’ll have the true ones by supper.”",
       generic:
-        "*They take the seal and bow to the four directions, as envoys do.* “The Envoy’s seal. Cloudpeak’s word will be heard in every sect hall, and heard with respect.”",
+        "*Seal in both hands, they bow to the four directions, as envoys have bowed since there were borders to cross.* “The Envoy’s seal. Cloudpeak’s word will be heard in every sect hall, and heard with respect.”",
     },
   },
   {
@@ -137,7 +137,7 @@ export const OFFICES: OfficeDef[] = [
     perk: "Campaign power +8%",
     sealLines: {
       fengling:
-        "*She bites the seal like a coin, then laughs from the belly.* “Real! Twelve banners I won, Sovereign, and every one asks whose war it marches in next.” *She slaps it against her breastplate.* “Now I’ll tell them. On audience days the Ashen Wastes come into your hall with me, drums and all. Try and stop us.”",
+        "*She bites the seal like a coin, the way the quartermasters taught her to test pay.* “Real! Twelve banners I won, Sovereign, and every one asks whose war it marches in next.” *She slaps it against her breastplate.* “Now I’ll tell them. On audience days the Ashen Wastes come into your hall with me, drums and all. Try and stop us.”",
       chiyue:
         "*She does not reach for the seal; she waits until you bring it to her, and smiles when you do.* “Boy. The last host I commanded, I marched into the sky, and tore a hole on the way.” *She takes it, unhurried.* “I have had thirty thousand years to consider what I did wrong. On audience days the Eclipse sits at your court, and your hosts may have the benefit of my mistakes.”",
       ruoxi:
@@ -151,7 +151,7 @@ export const OFFICES: OfficeDef[] = [
       qinshuang:
         "“The Marshal’s seal? Mine?” *She snatches it and holds it up like a trophy.* “That’s one! Every host in the realm, and I’m counting.” *Then, red to the ears.* “…Thank you. That doesn’t count as going soft.”",
       generic:
-        "*They take the seal and grip it like a banner pole.* “The Marshal’s seal. When Cloudpeak marches, it will march in step, Sovereign, and come home in step.”",
+        "*Their fist closes round the seal like a hand round a banner pole in a high wind.* “The Marshal’s seal. When Cloudpeak marches, it will march in step, Sovereign, and come home in step.”",
     },
   },
   {
@@ -193,7 +193,7 @@ export const OFFICES: OfficeDef[] = [
       qingmo:
         "*She examines the seal’s base before she accepts it, as one checks a document’s provenance.* “Strictly speaking, astrology is a footnote to the Annals. A long footnote.” *She takes it.* “Accepted, Sect Master. The record will show you chose well.”",
       generic:
-        "*They take the seal and turn its carved star to the window.* “The Astrologer’s seal. When the sky shifts against Cloudpeak, you will hear of it before the sky does.”",
+        "*The first thing they do with the seal is turn its carved star to the window, to see whether the real ones agree.* “The Astrologer’s seal. When the sky shifts against Cloudpeak, you will hear of it before the sky does.”",
     },
   },
 ];

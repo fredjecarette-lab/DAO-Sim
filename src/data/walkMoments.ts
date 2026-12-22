@@ -498,7 +498,7 @@ const ROMANCE: Moment[] = [
       choices: [
         { label: "Take the pin out entirely", tone: "demon", d: 3, qi: 22, companionId: c.id, affection: 6, msg: "Her hair tumbled over her shoulders. She did not ask for the pin back for quite some time." },
         { label: "Fix it and kiss her nape", tone: "right", r: 2, qi: 22, companionId: c.id, affection: 5, trust: 3, msg: "She shivered, laughed under her breath, and walked on with her ears burning red." },
-        { label: "Fix it slowly, saying nothing", tone: "neutral", qi: 18, companionId: c.id, affection: 3, trust: 4, msg: "When you were done she leaned back against your chest, just for a moment, then walked on humming." },
+        { label: "Fix it slowly, saying nothing", tone: "neutral", qi: 18, companionId: c.id, affection: 3, trust: 4, msg: "When you were done she leaned back against your chest for the space of three breaths, then walked on humming." },
       ],
     }),
   },
@@ -867,7 +867,7 @@ const INTIMATE: Moment[] = [
       choices: [
         { label: "“Then you’re claimed”", tone: "demon", d: 2, qi: 56, companionId: c.id, affection: 7, msg: "She did not give the robe back that night, and wore it to breakfast besides, daring the whole camp to say a word." },
         { label: "Retie the sash properly for her", tone: "right", r: 2, qi: 50, companionId: c.id, affection: 4, trust: 6, msg: "You retied it slowly. She watched your hands, and then your face, and stopped pretending to be anyone but herself." },
-        { label: "Kneel, as ordered", tone: "neutral", qi: 52, companionId: c.id, affection: 6, trust: 3, msg: "She had clearly not expected you to. For a moment the Sovereign’s robe had no idea what to do. Then it knew exactly." },
+        { label: "Kneel, as ordered", tone: "neutral", qi: 52, companionId: c.id, affection: 6, trust: 3, msg: "She had clearly not expected you to. The Sovereign’s robe stood over you with no idea what to do, and then, all at once, knew exactly." },
       ],
     }),
   },
@@ -906,7 +906,7 @@ const INTIMATE: Moment[] = [
       title: "The River at Night",
       text: `The river below the camp runs shallow and silver over flat stones, and ${c.name} goes down to it when the fire is low. You follow her because you cannot not. She is standing in the current to her knees, robe left on a rock, the moon laid over her shoulders like a shawl. She hears you on the stones and does not turn round. “I knew you’d come,” she says. “You always come.” She holds one hand out behind her, waiting. “The water’s cold. Come and fix that.”`,
       choices: [
-        { label: "Take her hand and step in", tone: "demon", d: 2, qi: 62, companionId: c.id, affection: 7, msg: "The river was very cold for a moment, and then not at all. The moon went down before you came back up the bank." },
+        { label: "Take her hand and step in", tone: "demon", d: 2, qi: 62, companionId: c.id, affection: 7, msg: "The river was bitterly cold, and then, quite suddenly, not cold at all. The moon went down before you came back up the bank." },
         { label: "Warm the river around her with Qi", tone: "right", r: 3, qi: 60, companionId: c.id, affection: 4, trust: 5, msg: "Steam rose off the current in a ring around you both. She laughed, and leaned back against you, and the river kept the rest." },
         { label: "Watch her from the bank a while", tone: "neutral", qi: 54, companionId: c.id, affection: 5, trust: 4, msg: "She let you look. Then she came up out of the water, slowly, and made very sure you had seen enough." },
       ],

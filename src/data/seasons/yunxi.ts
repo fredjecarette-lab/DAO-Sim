@@ -36,7 +36,7 @@ export const SEASONS_YUNXI: SeasonWriting = {
     wishes: [
       {
         label: "That Cloudpeak never knows thirst or hunger",
-        reply: `*She reads it upside down as you write, and her face goes very still.* “Thirst and hunger.” *She touches the edge of the lamp, lightly.* “Most lords wish for treasure. You wished away the two things that emptied my valley once.” *She sets it on the water herself, with both hands, as if it were a full cup.* “The mist will carry that one carefully.” *A pause.* “Your mountain will never climb a stranger’s stair for grain, Sect Master. Not while I am guardian of anything.”`,
+        reply: `*She reads it upside down as you write, and forgets to breathe for the length of a brushstroke.* “Thirst and hunger.” *She touches the edge of the lamp, lightly.* “Most lords wish for treasure. You wished away the two things that emptied my valley once.” *She sets it on the water herself, with both hands, as if it were a full cup.* “The mist will carry that one carefully.” *A pause.* “Your mountain will never climb a stranger’s stair for grain, Sect Master. Not while I am guardian of anything.”`,
       },
       {
         label: "To see what is written, and past it",
@@ -144,7 +144,7 @@ export const SEASONS_YUNXI: SeasonWriting = {
         },
         {
           label: "Split the hill, and cut her a second spring",
-          reply: `*She goes very still on the jade floor.* “Split the hill.” *The fan lies forgotten on her stomach.* “That is what the stele says the saint did. One stroke, so that a dying village could drink.” *She looks at you for a long, long moment, the way she looked at the blue lotuses the first year they bloomed that colour.* “You say it as if it were a chore. As if you had done it before and found it tiring.” *Then, very deliberately, she turns her face back to the moon.* “I shall not ask. Not tonight. But I think I shall sleep, every summer from now on.”`,
+          reply: `*She stops fanning halfway through a stroke.* “Split the hill.” *The fan lies forgotten on her stomach.* “That is what the stele says the saint did. One stroke, so that a dying village could drink.” *She looks at you for a long, long moment, the way she looked at the blue lotuses the first year they bloomed that colour.* “You say it as if it were a chore. As if you had done it before and found it tiring.” *Then, very deliberately, she turns her face back to the moon.* “I shall not ask. Not tonight. But I think I shall sleep, every summer from now on.”`,
         },
         {
           label: "Teach the valley to keep water without her",

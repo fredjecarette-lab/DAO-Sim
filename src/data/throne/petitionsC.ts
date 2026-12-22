@@ -298,7 +298,7 @@ export const PETITIONS_C: AudiencePetition[] = [
       astrologer: { line: "“The mother sleeps by the stars, like everything old. There is an hour when she would not miss an egg. I can find it.”", leans: 2 },
     },
     overrides: {
-      lingxiao: { line: "“I commanded the sky above the Citadel for a hundred and fifty years, Sect Master. Nothing from below ever flew it.” *A short pause.* “A hundred drakes would change that by spring. If we are going to climb, I would rather we arrived.”", leans: 0 },
+      lingxiao: { line: "“I commanded the sky above the Citadel for most of my life, Sect Master. Nothing from below ever flew it.” *A short pause.* “A hundred drakes would change that by spring. If we are going to climb, I would rather we arrived.”", leans: 0 },
       yanming: { line: "*She whistles.* “Wyrm eggs in my forge-bed? They’d hatch hot, imprint on the first hammer they hear, and think I’m their mother.” *A big laugh.* “Sovereign, I have always wanted a hundred children who like fire.”", leans: 2 },
       moqing: { line: "*Two fingers tap the table, slowly.* “She has slept through four Corrections, young master. She will sleep through a hundred eggs taken on the right night.” *Mildly.* “On the wrong night, she will not. I would advise the right one.”", leans: 2 },
       fengling: { line: "“My drake-masters!” *She beams like a proud mother.* “Best riders in the Wastes, Sovereign, and they’ve begged me for a real sky for years.” *She waves the Abbot away.* “Huo has said the thing at the bottom is waking every spring for forty years. Pay them. A hundred drakes on the stair, and the Citadel will hear us coming.”", leans: 0 },
@@ -438,7 +438,7 @@ export const PETITIONS_C: AudiencePetition[] = [
     },
     overrides: {
       lingxiao: { line: "*He speaks to the captain first.* “Captain. You took your wing at Hollow Pass, under my command.” *She salutes before she can stop herself.* “Sect Master, they are good riders, badly led by me for a long time. Let me lead them better.”", leans: 1 },
-      baizhan: { line: "*He nods first.* “Hungry riders on a pilgrim road.” *Then the words.* “Seen it on every pass, Brother. Doesn’t end in tolls. Ends in graves. Pay them, or send them home. Don’t make them rob for us.”", leans: 0 },
+      baizhan: { line: "*He nods first.* “Hungry riders on a pilgrim road.” *Then the words.* “Seen it on every pass, Sect Master. Doesn’t end in tolls. Ends in graves. Pay them, or send them home. Don’t make them rob for us.”", leans: 0 },
       luchen: { line: "“Big Brother {surname}, they guarded the stair against us, but they never cheated on the climb! Master always said a fair enemy is half a friend.” *Earnestly.* “Pay them. Make them the other half!”", leans: 1 },
       huaqing: { line: "“Those riders guarded my ascent for six centuries before the Tribunal borrowed them and forgot to pay.” *Crisp as frost.* “I should not like to see good riders turn bandit for want of a master, Sect Master. Pay their wages and take them into your service. I shall send you their muster rolls. I kept copies.”", leans: 1 },
       ruoxi: { line: "*She listens to the captain, then nods once, respect for respect.* “Two wings robbed pilgrims. Hang them.” *Flatly.* “The rest held. Pay them. One rule. Everyone sees it.”", leans: 3 },

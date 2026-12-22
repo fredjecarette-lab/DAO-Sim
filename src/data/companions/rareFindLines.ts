@@ -59,7 +59,7 @@ export const RARE_FIND_LINES: Record<string, string[]> = {
   huaqian: [
     "The {creature}. Clean kill. {item}. Yours.",
     "Pretty. Keep it. I’ll steal it later.",
-    "Good hands. I’ll test them. Attempt ten.",
+    "Good hands. I’ll test them. Tonight.",
   ],
   xiewuyou: [
     "The Annals of Ash say, ‘Heaven hoards its treasures for its favourites.’ How delightful to watch it be wrong, my lord.",
@@ -122,9 +122,9 @@ export const RARE_FIND_LINES: Record<string, string[]> = {
     "Keep it close. Things that carry treasure get hunted. You’d enjoy that, Big Cat.",
   ],
   yanfeiyan: [
-    "Noted, carry on. The {creature} is down and {item} is in hand. A good day, Brother.",
+    "Noted, carry on. The {creature} is down and {item} is in hand. A good day, My Lord.",
     "How many hunts did that take? Doesn’t matter. The men will want to hear this one.",
-    "Eat first, celebrate after. I mean it, Brother. {item} will still shine after a bun.",
+    "Eat first, celebrate after. I mean it, My Lord. {item} will still shine after a bun.",
   ],
   lengshuang: [
     "The {creature} yielded {item} to you. We acknowledge it. That is all.",
@@ -143,12 +143,12 @@ export const RARE_FIND_LINES: Record<string, string[]> = {
   ],
   tieshan: [
     "The {creature} gave up {item}. Good. I’ll knock on it twice before you touch it.",
-    "Fine find, little brother. We eat well tonight. I’ll cook.",
+    "Fine find, Sect Master. We eat well tonight. I’ll cook.",
     "Saw a man faint over less once. Don’t faint. I’d have to carry you home.",
   ],
   fengling: [
     "Ha! Drums, somebody! The {creature} surrendered {item} and I didn’t even get to cheat for it!",
-    "That’s war tribute, that is. I’ll take my share later, in my tent, and not in coin.",
+    "That’s war tribute, that is. I’ll collect my share off you later, and you won’t see it coming.",
     "Hold it up! Let the whole banner see what the {creature} paid! Ha!",
   ],
   meiying: [
@@ -184,7 +184,7 @@ export const RARE_FIND_LINES: Record<string, string[]> = {
   lingxiao: [
     "Report: the {creature} is down. {item} recovered intact. No casualties. Well done.",
     "A clean engagement. The {creature} fought with honour. It deserves to be remembered by what it left.",
-    "In a hundred and fifty years of campaigns, I never saw a finer prize. Keep it safe, Brother.",
+    "Twenty generations of my family hung trophies in the Marquisate's hall. None finer than this. Keep it safe, Sect Master.",
   ],
   moqing: [
     "The stars hinted at this, young master. The {creature} was always going to give you {item}. Or so they claim.",

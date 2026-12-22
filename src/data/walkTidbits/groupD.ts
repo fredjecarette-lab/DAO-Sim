@@ -131,7 +131,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       title: "One Wrong Chord",
       text: "Wind keens through the arrow slits of a ruined watchtower, and Ming Yue stops to listen, unsmiling. On the boat, at fourteen, she says, a customer struck the littlest girl for spilling his wine. Ming Yue played him one chord, low and wrong, and felt his heart stumble under it. He lived. He never came aboard again. “Everyone thought the drink had given him a fright, darling.” She looks at her fingers. “I've never told anyone I meant it.”",
       choices: [
-        { label: "“You were protecting a child”", tone: "right", r: 2, qi: 20, trust: 5, msg: "Her shoulders came down as if for the first time in thirteen years, and she played something gentle on the way down." },
+        { label: "“You were protecting a child”", tone: "right", r: 2, qi: 20, trust: 5, msg: "Her shoulders came down as if a boat had finally docked under her, and she played something gentle on the way down." },
         { label: "“I’d have liked to hear it”", tone: "demon", d: 3, qi: 22, affection: 4, trust: 2, msg: "She tapped a rhythm on her knee, considering you. Then she hummed it, barely, and the old watchtower’s stones shivered in their mortar." },
         { label: "Ask for a gentler warning chord", tone: "neutral", qi: 18, affection: 2, trust: 3, skillXp: { skill: "rites", amount: 25 }, msg: "She worked one out on the spot and named it ‘Last Call’, with a wicked little smile." },
       ],

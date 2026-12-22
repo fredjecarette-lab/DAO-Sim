@@ -31,7 +31,7 @@ export const MORE_1: Record<string, BookPlateSpec[]> = {
       kind: "lore",
       title: "The Page Written for Her",
       caption:
-        "Through your Fate Sight the black thread ran from her wrist into the sky, all the way up to a page Heaven had already painted, and she went on brewing your tonic beneath it, humming.",
+        "Through your Fate Sight her red thread, with its black knot, ran from her wrist into the sky, all the way up to a page Heaven had already painted, and she went on brewing your tonic beneath it, humming.",
     },
     {
       n: 6,
@@ -94,7 +94,7 @@ export const MORE_1: Record<string, BookPlateSpec[]> = {
       kind: "intimate",
       title: "The Wrist Where It Was",
       caption:
-        "Where the black thread had been there was only your red cord, and she held her wrist out to you across the bridal bed as if you might want to take its pulse.",
+        "Where the black knot had been there was only your red cord, and she held her wrist out to you across the bridal bed as if you might want to take its pulse.",
     },
   ],
 

@@ -214,7 +214,7 @@ export const EPILOGUE_TEXT: EpilogueText = {
       "Shen Yi never married the hero she was written for, though she offered him her hand off the floor of the Jade Hall and he took it. They spar every morning on the Citadel's terraces, and in forty years he has never won, and never once asked Heaven for help.",
 
     cang_released:
-      "Patriarch Cang was buried beneath Cloudpeak's gate, the first disciple brought home after ten thousand years. His stopped clocks were given to the sect's children, who wound them, and they run still. Cardinal Yin stood trial on the Verdict Stair, the first trial the Tribunal ever lost, and spends his years copying out the ledgers he once falsified.",
+      "Patriarch Cang lay a few years on the Citadel's highest terrace, under his own name; then you carried him down and buried him beneath Cloudpeak's gate, the first disciple brought home after ten thousand years. His stopped clocks were given to the sect's children, who wound them, and they run still. Cardinal Yin stood trial on the Verdict Stair, the first trial the Tribunal ever lost, and spends his years copying out the ledgers he once falsified.",
     cang_devoured:
       "Ten millennia of stolen time settled in your soul like silt. In long seclusions you sometimes catch yourself remembering a life you never lived, and an old man's apology in a hall of stopped clocks. Cardinal Yin, who saw what became of his master, confessed to everything before anyone asked, and was sent to the Abyss to answer to Empress Ye Mo.",
     cang_kept:
@@ -264,7 +264,7 @@ export const EPILOGUE_TEXT: EpilogueText = {
     ruoxi_life_queen_forgiven:
       "Bai Ruoxi forgave her Queen. The Snow Queen and her once-disgraced swordswoman spar every winter in the Frozen Citadel, and the court has stopped trying to guess who will win.",
     linyue_told_thread:
-      "Lin Yue kept the first diagnosis you ever gave her, a black thread said plainly on a cold night, and in all her years of practice she never once hid a hard truth from a patient who asked for it. She learned that from you, she says, and every healer she trains learns it from her.",
+      "Lin Yue kept the first diagnosis you ever gave her, a black knot in a red thread, said plainly on a cold night, and in all her years of practice she never once hid a hard truth from a patient who asked for it. She learned that from you, she says, and every healer she trains learns it from her.",
     linyue_kept_pure:
       "Kind when you can be, honest when you can't. Lin Yue asked it of you with a brush in her hand, and later stitched it into the curtain of her clinic, where it still hangs, faded, over the bench where the poorest patients wait.",
     linyue_letter_warned:

@@ -142,7 +142,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       text: "Twilight on a high rock above the gorge. Yan Luo opens his thin road ledger, then, after a moment, takes out the iron-bound one and turns not to the latest page but to the first. One line, faded brown. “Yan Luo. Count one: the death of Gao Ren, salt-seller, innocent. Sentence: to judge every case myself.” He turns it toward you. “Term: not stated. No court I trusted could set it.” His voice is very even. He holds out his brush. “You are the first court I would let fill it in, Sect Master.”",
       choices: [
         { label: "Write ‘Served’ and sign", tone: "right", r: 3, qi: 32, trust: 6, msg: "He read it three times, blotted it with great care, and closed the ledger like a man setting down a weight." },
-        { label: "Write ‘For life, at my side’", tone: "demon", d: 3, qi: 32, affection: 6, msg: "He studied the verdict a long moment, then said, very dryly, that the court was harsh and he accepted." },
+        { label: "Write ‘For life, at my side’", tone: "demon", d: 3, qi: 32, affection: 6, msg: "He read the verdict twice, then said, very dryly, that the court was harsh and he accepted." },
         { label: "Leave it blank; sign as witness", tone: "neutral", qi: 28, affection: 4, trust: 4, msg: "He nodded slowly, as if that were the only honest ruling, and let your signature dry in the evening wind." },
       ],
     },
@@ -188,7 +188,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       minAffection: 90,
       look: "winter",
       title: "Without the Mirror",
-      text: "A ridge pond has frozen clear, and Ling Xiao stops over his reflection in the ice. “My father said a marshal's face should reveal nothing. At eight I practised in a mirror every morning, until it didn't.” He studies himself. “I was very good. A hundred and fifty years, and no man read me.” A pause. “Last week a junior disciple told me I was smiling at a supply report. I had not noticed.” He looks up. “I have decided not to practise any more, Sect Master. I wanted you to know first.”",
+      text: "A ridge pond has frozen clear, and Ling Xiao stops over his reflection in the ice. “My father said a marshal's face should reveal nothing. At eight I practised in a mirror every morning, until it didn't.” He studies himself. “I was very good. Twenty generations of marshals behind me, and no man ever read me.” A pause. “Last week a junior disciple told me I was smiling at a supply report. I had not noticed.” He looks up. “I have decided not to practise any more, Sect Master. I wanted you to know first.”",
       choices: [
         { label: "“I’d rather read you than reports”", tone: "right", r: 3, qi: 30, affection: 5, trust: 4, msg: "He did not hide the smile that followed, and wore it openly all the way down the ridge." },
         { label: "“Smile. Now. At attention”", tone: "demon", d: 2, qi: 30, affection: 6, msg: "He tried, gravely and at full attention, failed completely, and laughed outright for the first time in your hearing." },

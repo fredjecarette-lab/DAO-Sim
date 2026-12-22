@@ -361,30 +361,37 @@ export const AWAY_FALLBACK: Record<AwayKind, string[]> = {
     "*Your provisions ran out in the hunt and you fell back to the ridge. Someone has left a covered bowl of rice by your door.*",
     "*Driven back from the hunting grounds with an empty pack. The gate disciple pretends not to see the mud, and sends a boy running to the kitchen.*",
     "*The hunt outlasted your rations. You came back up the long stair on borrowed strength; the old steps, cut by the first sect, held you as they held its founder.*",
+    "*Your rations gave out before the beasts did. By the time you reached the gate, the herb terrace had sent up a pot of bone broth and ginger, and nobody would say who ordered it.*",
   ],
   rise: [
     "*{realm}. The mountain felt it before you did: every lantern on the Cloudpeak steps leaned the same way for a breath.*",
     "*{realm}. In the valley below, a farmer looked up from his rice and could not have said why. The Spirit Vein under the sect ran warm for an hour.*",
     "*{realm}. The cracked bell in the ruined tower hummed once, on a note nobody has heard since the sect burned.*",
+    "*{realm}. Down in Lower Qing the well rose a finger’s width overnight, and the village elder has already announced what it means for the harvest.*",
   ],
   level: [
-    "*{skill} at {n}. The work has worn into your hands the way water wears a step.*",
+    "*The work has worn into your hands the way water wears a step: {skill}, {n}.*",
     "*{skill} at {n}. The outer disciples have started copying the way you hold the tools, and getting it slightly wrong.*",
     "*{skill} at {n}. The sect’s old page on this craft burned with everything else. You are writing it again, line by line.*",
+    "*{skill} at {n}. A pedlar at the gate tried to sell you a manual for it, looked at your hands, and quietly put the manual back in his pack.*",
   ],
   hunt: [
     "*{n} creatures fell to you. The hunting grounds are quieter, and the villages below sleep better for it.*",
     "*{n} beasts brought down. The pedlars on the border road say the passes are safe again, and raise their prices to celebrate.*",
     "*{n} creatures fell. The kitchen has opinions about which ones were worth the trouble, and the cook is sharpening her cleaver.*",
+    "*{n} beasts down. In the Bamboo Hollows the woodcutters have begun to cut within sight of the fog again, and leave an extra bowl of rice at the blank shrine for luck.*",
   ],
   walk: [
     "*{n} li of road behind you. The dust of it is still on your hem.*",
     "*{n} li walked. Your boots have learned the ridge roads by heart; your feet will argue about it tomorrow.*",
     "*{n} li. A shrine-keeper on the road bowed as you passed, and could not have told you why.*",
+    "*{n} li. The ferryman at the river crossing has learned your step; he poled across for you before you had raised a hand, and would not take the coin.*",
   ],
   quiet: [
     "*The mountain kept your place while you were gone. The {season} wind came through the halls and found nothing out of order.*",
     "*Nothing happened while you were away, which at Cloudpeak is a kind of luxury. The {season} light lay across the courtyard like a cat.*",
     "*The sect went about its {season} business without you: rice washed, swords oiled, a disciple caught asleep on watch and forgiven.*",
+    "*While you were away the outer disciples held a contest to see who could stand longest on the top step of the long stair without laughing. Nobody won. The {season} kept on regardless.*",
+    "*The {season} went on without you: the kitchen pickled something unwise, the Spirit Vein hummed to itself, and the gate disciple has adopted a three-legged cat.*",
   ],
 };

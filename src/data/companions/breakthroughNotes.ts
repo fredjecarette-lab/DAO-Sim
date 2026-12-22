@@ -52,7 +52,7 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
       band: "late",
       minTale: 4,
       text: "*Lin Yue holds out her bare wrist under the lantern as you come down from seclusion, before you can ask.* “Still nothing. No knot, no red, just me. You always look there first, {name}... even at {realm}. I don’t mind. I’ve started looking at yours.”",
-      thought: "He climbed to the far end of the sky and still came down to check a thread he cut years ago, and I want to keep him for being so foolish.",
+      thought: "He climbed to the far end of the sky and still came down to check a knot he cut years ago, and I want to keep him for being so foolish.",
     },
     {
       band: "late",
@@ -195,8 +195,8 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     {
       band: "late",
       flag: "ms_ruoxi_3",
-      text: "“Forty-seven marks on that wall. All losses to you. Counted them again while you were in there.” *Her grip closes round your forearm, hard.* “Never wanted a smaller number. Still don’t. Right flank’s mine, {name}. Always was.”",
-      thought: "I paid the only compliment I have ever paid anyone and it came out as a threat, and he understood it perfectly.",
+      text: "“Seventy-one marks on that wall. All losses to you. Counted them again while you were in there.” *Her grip closes round your forearm, hard.* “Never wanted a smaller number. Still don’t. Right flank’s mine, {name}. Always was.”",
+      thought: "I paid him a compliment and it came out as a threat, and he understood it perfectly.",
     },
   ],
 
@@ -451,7 +451,7 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     {
       band: "early",
       text: "*A weiqi board waits beside your oolong, a single black stone on the centre point.* “The Annals of Ash: ‘A stone on the centre point is either the strongest move or the most foolish; only the end of the game decides.’ Three elders rewrote their plans tonight, my lord. I invented the quotation. The elders are real.”",
-      thought: "I have been inventing the Annals for twenty years, and he is the first reader who laughs in the right places.",
+      thought: "I have been inventing the Annals since I was nine and losing arguments to my father, and he is the first reader who laughs in the right places.",
     },
     {
       band: "mid",
@@ -465,8 +465,8 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     },
     {
       band: "late",
-      text: "*Xie Wuyou pours the oolong and, for once, sits with his back to your open door.* “{realm}, my lord. The Annals of Ash have no line grand enough, so I shall write a new chapter. Its first sentence is finished: ‘He did not need Heaven’s help, and it made Heaven nervous.’”",
-      thought: "My back is to the door and I have not glanced at it once, which I last managed at eighteen, before I altered an order I should never have touched.",
+      text: "*Xie Wuyou pours the oolong and sits, as always, facing your open door.* “{realm}, my lord. The Annals of Ash have no line grand enough, so I shall write a new chapter. Its first sentence is finished: ‘He did not need Heaven’s help, and it made Heaven nervous.’”",
+      thought: "I faced the door and did not look at it once, which I last managed at eighteen, before I altered an order I should never have touched.",
     },
     {
       band: "late",
@@ -875,7 +875,7 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     {
       band: "mid",
       text: "*He stands at the granary ledger, scarred knuckles on his belt.* “{realm} rolled over the stockade, My Lord. Two hundred veterans stopped sharpening to grin. Nineteen days into the Iron Gate, a grin cost a man a day’s ration. I’d forgotten what they’re worth when they’re free.”",
-      thought: "Eight hundred of my three thousand never walked out of the Iron Gate, and under his banner I mean to bring every grin home.",
+      thought: "Two thousand two hundred of my three thousand never walked out of the Iron Gate, and under his banner I mean to bring every man home.",
     },
     {
       band: "mid",
@@ -1047,7 +1047,7 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     {
       band: "early",
       text: "*A bundle of red-fletched arrows arrives with a note tied round the shafts.* “Camp-follower’s custom! My mother’s wagon gave a red-fletched arrow to any soldier who climbed a realm, so the archers knew to cover him while he was new. Keep them. You’re new. I like covering you.”",
-      thought: "Mother fletched those by firelight for men who never learnt her name, and I just sent hers south with mine.",
+      thought: "Mother fletched those by firelight for men who never learnt her name. Neither did I. Sent her arrows south anyway.",
     },
     {
       band: "mid",
@@ -1161,18 +1161,18 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     {
       band: "mid",
       flag: "ms_yanluo_4",
-      text: "*Yan Luo laughs once, which unsettles the guards outside.* “{realm}, Brother. Three centuries ago I took a head for the Script: a man framed so that a hero could inherit. I have looked ever since for a verdict I could be proud of. Tonight the sky handed one down in your favour. I concur.”",
-      thought: "Gao Ren’s name sits at the top of my ledger, and tonight, for the first time, it did not sit there alone with me.",
+      text: "*Yan Luo laughs once, which unsettles the guards outside.* “{realm}, brother. Three centuries ago I took a head for the Script: a man framed so that a hero could inherit. I have looked ever since for a verdict I could be proud of. Tonight the sky handed one down in your favour. I concur.”",
+      thought: "Gao Ren’s name sits at the top of my ledger, and tonight I read it with someone at my shoulder.",
     },
     {
       band: "late",
       text: "*A black-wax note on your desk, the hand so even it might be printed.* “Sentence on reaching {realm}: to be feared by those who deserve to fear you, and pestered by those who don’t. To be carried out immediately. The Executioner of the Abyss, with his compliments, for once.”",
-      thought: "Two hundred years of sentences, and the first I ever wrote for the pleasure of it.",
+      thought: "Two hundred years of sentences, and this one I signed with a flourish. I do not own a flourish. I found one.",
     },
     {
       band: "late",
       flag: "ms_yanluo_4",
-      text: "*He closes his ledger and lays his pen across it crosswise, a headsman’s sign that a case is finished.* “Counsel for the defence rests, Brother. There is no court in Heaven or beneath it left with the standing to try you.” *Dry:* “I shall need other work. I hear you want a chancellor.”",
+      text: "*He closes his ledger and lays his pen across it crosswise, a headsman’s sign that a case is finished.* “Counsel for the defence rests, brother. There is no court in Heaven or beneath it left with the standing to try you.” *Dry:* “I shall need other work. I hear you want a chancellor.”",
       thought: "I closed the book on the only defendant I ever argued for, and I have never been so glad to lose a client to the sky.",
     },
   ],
@@ -1293,7 +1293,7 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     },
     {
       band: "mid",
-      text: "*Ling Xiao studies the settled sky with his hands clasped behind him.* “For a hundred and fifty years I watched men cross realms under the Tribunal’s banner and die for it within the decade. Its marshals are promoted to be spent. I see no one spending you.” *A rare pause.* “I approve.”",
+      text: "*Ling Xiao studies the settled sky with his hands clasped behind him.* “For as long as I wore its crest I watched men cross realms under the Tribunal’s banner and die for it within the decade. Its marshals are promoted to be spent. I see no one spending you.” *A rare pause.* “I approve.”",
       thought: "I promoted men to their deaths for a century and a half and called it order, and he makes it look like what it was.",
     },
     {
@@ -1305,7 +1305,7 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     {
       band: "late",
       flag: "ms_lingxiao_4",
-      text: "*Ling Xiao presents himself in his old marshal’s armour, the Tribunal crest scraped off the breastplate.* “Report, Brother: {realm}. I have one question I never asked in a hundred and fifty years of service. Where are we marching?” *He waits, as though it were an ordinary question. For him, it is not.*",
+      text: "*Ling Xiao presents himself in his old marshal’s armour, the Tribunal crest scraped off the breastplate.* “Report, Brother: {realm}. I have one question I never asked in all my years of service. Where are we marching?” *He waits, as though it were an ordinary question. For him, it is not.*",
       thought: "I asked where, aloud, to a commander, and the sky did not fall, and he answered.",
     },
     {

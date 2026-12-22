@@ -128,7 +128,7 @@ export const GATHERING_MOMENTS: GatheringMoment[] = [
   {
     title: "The Fog Parts",
     companionId: "yunxi",
-    text: "For a moment the fog thins, and you see the thicket as it must have been: a path, lanterns in the trees, disciples running down it in the dark with fire on the ridge behind them.",
+    text: "The fog thins, just long enough, and you see the thicket as it must have been: a path, lanterns in the trees, disciples running down it in the dark with fire on the ridge behind them.",
     withCompanion: "Fairy Yun Xi stands very still beside you. “Azure Mist keeps a record of a night like that. Disciples who came down from the north with nothing, and a fog that followed them to our gate and then lay down like a dog.” She looks at you sidelong. “The record does not say who sent it.”",
     alone: "Then the fog closes again, warm as breath, and the path is only a path.",
   },
@@ -142,8 +142,8 @@ export const GATHERING_MOMENTS: GatheringMoment[] = [
   {
     title: "An Assassin’s Flower",
     companionId: "huaqian",
-    text: "At the edge of the lotus field you find a blood-lotus pressed flat between two stones, the way the Blood-Lotus assassins mark a contract fulfilled.",
-    withCompanion: "Hua Qian picks it up between two fingers. “Old. Very old.” She tucks it behind her ear, unbothered. “Every one of us leaves one of these the first time. I never left mine.” A smile with teeth in it. “You were supposed to be my first, Sect Master. I suppose you still are, in a way.”",
+    text: "At the edge of the lotus field you find a blood-lotus pressed flat between two stones, the way the Blood-Lotus clerks once pressed one into the ledger when a contract closed.",
+    withCompanion: "Hua Qian picks it up between two fingers. “Old. Very old.” She tucks it behind her ear, unbothered. “Clerks pressed one. Every closed contract. Never us; we weren’t allowed to sign.” She looks at you sidelong. “Yours never got pressed. Only open one in the book.” A pause, and a smile with teeth in it. “Leaving it open.”",
     alone: "You leave the stones as you found them. Whoever it was for has been dead since before the road had a name.",
   },
   {

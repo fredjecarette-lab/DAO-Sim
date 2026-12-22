@@ -902,14 +902,14 @@ export const DREAMS_A: Record<string, Dream> = {
     title: "The Village Above the Well",
     goal: "She dreams of raising her burned border village again, with a wall, a clean well and a sword-yard where no child will ever have to hide.",
     opening:
-      "*Su Qingxue sits down beside you on the Martial Arena steps at dawn, a measured arm's length away, then closer.* “I have made a list. Point one: I have left Azure Peak. Point two: I said I would protect people, and so far I have protected one Sovereign, who does not need it.” *She turns her notebook toward you: a careful map of a border valley, a river, a ring of burned foundations, and a well at the centre, drawn with special care.* “Point three. My village was called Stonewell. It burned when I was six. No one rebuilt it; the Alliance said the border was not worth the timber.” *Her voice does not change. Her ears have gone scarlet.* “I want to raise it again, {name}. Houses, a wall, a clean well. A sword-yard where its children learn three forms before they learn to be afraid.” *A breath.* “Not as my protector. As the other half of the plan.”",
+      "*Su Qingxue sits down beside you on the Martial Arena steps at dawn, a measured arm's length away, then closer.* “I have made a list. Point one: I have left Azure Peak. Point two: I said I would protect people, and so far I have protected one Sovereign, who does not need it.” *She turns her notebook toward you: a careful map of a border valley, a river, a ring of burned foundations, and a well at the centre, drawn with special care.* “Point three. My village was called Stonewell. Azure Peak’s annals call it Ash Creek, after the stream, because that is how they filed the raid. It burned when I was six. No one rebuilt it; the Alliance said the border was not worth the timber.” *Her voice does not change. Her ears have gone scarlet.* “I want to raise it again, {name}. Houses, a wall, a clean well. A sword-yard where its children learn three forms before they learn to be afraid.” *A breath.* “Not as my protector. As the other half of the plan.”",
     steps: [
       {
         title: "The Road Back to Stonewell",
-        ask: "“I have not been back since I was six. Walk the border road with me. I would rather not see it alone.”",
+        ask: "“I have been back once, for an hour, with lotuses for the shrine. I could not stay. Walk the border road with me this time. I would rather not see it alone.”",
         need: { kind: "time" },
         scene:
-          "*The border road takes four days on foot, and she will not let you fly it.* “I want to arrive slowly. I arrived the first time in an elder's arms, asleep.” *Stonewell is grass now: knee-high, silvered with frost, the lines of old walls showing through it like bones under skin.* *She walks the village without speaking. Here, a hearthstone. There, a child's clay whistle, cracked. You follow one step behind, as she asked.* *The well is still at the centre. Its lid is the same lid: oak bound with iron, rotted half through, the iron rusted to lace.* *She stands over it until frost has crept a finger's width across the iron. Then she kneels, takes the iron ring in both hands, and lifts it herself.* *Below, a long way down, water catches the sky.* “Still clean,” *she says, very quietly.* “Sixteen years, and still clean.” *She lowers the bucket, draws it up, and drinks from her cupped hands. Then she offers you the second handful, as if it were a vow.* “Point four,” *she says, not quite steadily.* “Nobody lifted it for me today. I lifted it. Write that down, {name}. I want it on record.”",
+          "*The border road takes four days on foot, and she will not let you fly it.* “I want to arrive slowly. I left the first time in an elder's arms, asleep, and the last time I came at a run and left at one.” *Stonewell is grass now: knee-high, silvered with frost, the lines of old walls showing through it like bones under skin.* *She walks the village without speaking. Here, a hearthstone. There, a child's clay whistle, cracked. You follow one step behind, as she asked.* *The well is still at the centre. Its lid is the same lid: oak bound with iron, rotted half through, the iron rusted to lace.* *She stands over it until frost has crept a finger's width across the iron. Then she kneels, takes the iron ring in both hands, and lifts it, not to look in, but to draw.* *Below, a long way down, water catches the sky.* “Still clean,” *she says, very quietly.* “Sixteen years, and still clean.” *She lowers the bucket, draws it up, and drinks from her cupped hands. Then she offers you the second handful, as if it were a vow.* “Point four,” *she says, not quite steadily.* “Last time I came to see what was down there. This time I came to drink from it. Write that down, {name}. I want it on record.”",
       },
       {
         title: "Beams for Seven Houses",
@@ -1066,7 +1066,7 @@ export const DREAMS_A: Record<string, Dream> = {
             label: "Ask if the Saintess is jealous",
             prompt: "Su Qingxue. Are you jealous?",
             reply:
-              "*She looks at you as if you have proposed a duel with spoons.* “Jealousy is an undisciplined emotion.” *A long silence.* “...Point four: yes. A small amount. It will pass.” *She steps into you and rests her forehead against your shoulder.* “It is passing. Stand still.”",
+              "*She looks at you as if you have proposed a duel with spoons.* “Jealousy is an undisciplined emotion.” *She rubs at a spot on the blade that is already clean.* “...Point four: yes. A small amount. It will pass.” *She steps into you and rests her forehead against your shoulder.* “It is passing. Stand still.”",
             thought: "I admitted it out loud, in points. It is still undisciplined. It is also gone. He is very efficient.",
           },
           {
@@ -1139,7 +1139,7 @@ export const DREAMS_A: Record<string, Dream> = {
             label: "Point out she's informing, not asking, out of fear",
             prompt: "You're informing me because you're afraid of what I'd say if you asked.",
             reply:
-              "*Frost feathers across the tabletop between you.* “That is an unkind thing to say.” *A long silence.* “...It is also correct.” *She sits down opposite you.* “Very well. I am asking. Will you let me go?” *You tell her yes. The frost goes out of her shoulders all at once.* “You could have said that first.”",
+              "*Frost feathers across the tabletop between you.* “That is an unkind thing to say.” *The frost stops a finger short of your hand.* “...It is also correct.” *She sits down opposite you.* “Very well. I am asking. Will you let me go?” *You tell her yes. The frost goes out of her shoulders all at once.* “You could have said that first.”",
             thought: "He made me ask instead of inform. I hated it. It was right. I will never again tell him a thing I am afraid to ask.",
           },
         ],

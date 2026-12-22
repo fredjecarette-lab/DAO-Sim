@@ -34,7 +34,7 @@ export const ITEM_LORE_B2: Record<string, [string, string]> = {
   ],
   "resource:ink_koi": [
     "Its trail of words is never nonsense. Old hands copy down what it leaves in the pond and find the next line of whatever they were last reading.",
-    "Every ink koi swims back, in the end, to the book it came from. One that finishes its page goes still, and the story it was writing is said to come true.",
+    "Every ink koi swims back, in the end, to the book it came from. One that finishes its page stops turning, and the story it was writing is said to come true.",
   ],
   "resource:nether_hide": [
     "Tanners work it by touch in a dark room, because in lamplight the hide hides their tools as well as their hands.",

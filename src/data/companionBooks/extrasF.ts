@@ -29,7 +29,7 @@ export const EXTRAS_F: Record<string, CompanionBookExtras> = {
   },
 
   moqing: {
-    rift: "Mo Qing tied his blindfold back on, the way he had worn it in the bad years, and did not say why. He still called you young master and still poured at the hour of the rat, but afterwards he sat alone on the observatory steps, reading a sky he said he had seen coming forty nights before, and hoping he had misread it.",
+    rift: "Mo Qing tied his blindfold back on, the way he had worn it in the bad years, and did not say why. He still called you young master and still poured your tea at midnight, but afterwards he sat alone on the observatory steps, reading a sky he said he had seen coming forty nights before, and hoping he had misread it.",
     mended:
       "In the end he tucked the blindfold back into his sleeve and spoke of the quarrel only in the past tense, as something that had once been written. When the sky and your face disagreed, he told you, he would take the face from now on; it had taken him seven hundred years to learn to read one.",
     ties: {
@@ -70,7 +70,7 @@ export const EXTRAS_F: Record<string, CompanionBookExtras> = {
       huaqing:
         "Of all the rulers Xing Lan had prophesied for in five hundred years, Empress Hua Qing was the only one who had ever asked her opinion first. She had been drafting her answer for three hundred years, and it was the one page she had never been able to finish.",
       linyue:
-        "When Xing Lan first read Lin Yue's thread it was black, marked for Correction so that her brother could weep his way to greatness, and Xing Lan had long ago stopped trying to save anyone with a black thread; three friends had died of her trying. Then the thread turned grey, and she went down to the herb gardens to read it again.",
+        "When Xing Lan first read Lin Yue's thread there was a black knot in its red, marked for Correction so that her brother could weep his way to greatness, and Xing Lan had long ago stopped trying to save anyone with a black thread; three friends had died of her trying. Then the thread turned grey, and she went down to the herb gardens to read it again.",
       moqing:
         "Mo Qing had been her tutor, the first to teach her to read the sky, and he had known what Heaven meant to make of her and kept silent. She had forgiven him the blindfold long ago. The silence she was still working on.",
       qingmo:

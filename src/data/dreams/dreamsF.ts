@@ -15,7 +15,7 @@ export const DREAMS_F: Record<string, Dream> = {
         ask: "Come to Azure Mist in person. I mean to walk down my own terraces, family by family, and I would rather not walk alone.",
         need: { kind: "court" },
         scene:
-          "*She has never once walked down. The custom runs the other way, and the first family nearly drops their rice basket when the guardian steps off the stair onto their terrace with her lord behind her.* *Yun Xi accepts their tea, admires their lotuses with a century of grave courtesy, and then asks them something no Fairy has ever asked: whether they would be willing to hold a lamp of her mist.* *Some are frightened. Some weep. One old man asks if she is dying, and she laughs aloud, which frightens him more.* *By the fortieth terrace she has drunk forty cups of tea. By the eightieth you are carrying her shoes. At Granny Wen's terrace near the bottom she is handed a boiled egg and told to eat it, and she does, sitting on the wall with her bare feet swinging.* “I knew all their grandmothers' names,” *she says quietly, watching the children stare.* “I did not know a single child's. A hundred years, and I never once sat at their tables.” *She brushes the shell from her lap.* “Twenty-eight more. Then you may carry me back up.”",
+          "*She has never once walked down her stair to ask a family for anything. The custom runs the other way, and the first family nearly drops their rice basket when the guardian steps off the stair onto their terrace with her lord behind her.* *Yun Xi accepts their tea, admires their lotuses with a century of grave courtesy, and then asks them something no Fairy has ever asked: whether they would be willing to hold a lamp of her mist.* *Some are frightened. Some weep. One old man asks if she is dying, and she laughs aloud, which frightens him more.* *By the fortieth terrace she has drunk forty cups of tea. By the eightieth you are carrying her shoes. At Granny Wen's terrace near the bottom she is handed a boiled egg and told to eat it, and she does, sitting on the wall with her bare feet swinging.* “I knew all their grandmothers' names,” *she says quietly, watching the children stare.* “I did not know a single child's. A hundred years, and I never once sat at their tables.” *She brushes the shell from her lap.* “Twenty-eight more. Then you may carry me back up.”",
       },
       {
         title: "Hearts for the Lamps",
@@ -362,7 +362,7 @@ export const DREAMS_F: Record<string, Dream> = {
       },
       {
         stage: 0,
-        text: "*A letter sealed in frost-blue wax:* Elder Sister Qing asked me this morning why I was standing on the stair instead of at the top. I told her I was practising. She asked practising what, and I found I had no answer that would not make her cry.",
+        text: "*A letter from Azure Mist, sealed in mist-white wax with a lotus pressed into it:* Elder Sister Qing asked me this morning why I was standing on the stair instead of at the top. I told her I was practising. She asked practising what, and I found I had no answer that would not make her cry.",
         thought: "Practising leaving. I could not say it to her. I can say it to him, on paper, from far away.",
       },
       {
@@ -372,7 +372,7 @@ export const DREAMS_F: Record<string, Dream> = {
       },
       {
         stage: 1,
-        text: "*A letter sealed in frost-blue wax, a little crooked:* Every lamp I cut leans towards Cloudpeak. I have tried nine hearts, and the ninth leans worst of all. I am no longer certain whether this is a fault in the quartz or a fault in me.",
+        text: "*The lotus seal sits a little crooked on this one:* Every lamp I cut leans towards Cloudpeak. I have tried nine hearts, and the ninth leans worst of all. I am no longer certain whether this is a fault in the quartz or a fault in me.",
         thought: "It is a fault in me. I hope he never has it mended.",
       },
       {
@@ -387,7 +387,7 @@ export const DREAMS_F: Record<string, Dream> = {
       },
       {
         stage: 3,
-        text: "*A letter sealed in frost-blue wax:* Since your breakthrough the lamps no longer pull at me in the night. I keep waking to listen for the weight and finding it gone, as if someone had lifted a stone off my chest while I slept and forgotten to tell me.",
+        text: "*Her next letter, the brushwork looser than the last:* Since your breakthrough the lamps no longer pull at me in the night. I keep waking to listen for the weight and finding it gone, as if someone had lifted a stone off my chest while I slept and forgotten to tell me.",
         thought: "He did not forget. He simply did it so quietly I did not feel it go. That is how he does everything for me.",
       },
       {
@@ -397,7 +397,7 @@ export const DREAMS_F: Record<string, Dream> = {
       },
       {
         stage: 4,
-        text: "*A letter sealed in frost-blue wax, the seal pressed twice:* The new moon is close. I have told the families I will not stand at the top that night, and they nodded as if it were nothing. It is not nothing, Sect Master. Please do not be late.",
+        text: "*The lotus seal pressed twice, as if she nearly did not send it:* The new moon is close. I have told the families I will not stand at the top that night, and they nodded as if it were nothing. It is not nothing, Sect Master. Please do not be late.",
         thought: "Please. I wrote please to him. I have not written please to anyone since I was nineteen.",
       },
       {
@@ -412,7 +412,7 @@ export const DREAMS_F: Record<string, Dream> = {
       },
       {
         stage: 5,
-        text: "*A letter sealed in frost-blue wax, smelling of lotus and rain:* The valley keeps itself, husband. Every evening a hundred and eight lamps, and one more at the top, for old times' sake. Come home when you can, and do not hurry on my account; I have learned to wait without being lonely, which I did not know was possible.",
+        text: "*The paper smells of lotus and rain:* The valley keeps itself, husband. Every evening a hundred and eight lamps, and one more at the top, for old times' sake. Come home when you can, and do not hurry on my account; I have learned to wait without being lonely, which I did not know was possible.",
         thought: "Home. I wrote home and meant the valley and him at once. There is no longer any difference.",
       },
     ],
@@ -822,7 +822,7 @@ export const DREAMS_F: Record<string, Dream> = {
       },
       {
         stage: 1,
-        text: "*A letter sealed in red lotus wax with a thumbprint of cinnabar on the seal:* Three hundred years I've worn their cinnabar and never seen where it comes from. The foremen say I'm the first queen who went down. I haven't washed my face.",
+        text: "*A thumbprint of cinnabar on the red seal:* Three hundred years I've worn their cinnabar and never seen where it comes from. The foremen say I'm the first queen who went down. I haven't washed my face.",
         thought: "The thumbprint is mine. On purpose. He'll know.",
       },
       {
@@ -832,7 +832,7 @@ export const DREAMS_F: Record<string, Dream> = {
       },
       {
         stage: 2,
-        text: "*A letter sealed in red lotus wax, the seal cracked from being opened and resealed:* The Plum Rain wrote first. An old woman wants to come home to die. I told her to come home to live. My brush was not quite steady, and if you mention it I'll boil you.",
+        text: "*This one has been opened and resealed; the red wax is cracked across:* The Plum Rain wrote first. An old woman wants to come home to die. I told her to come home to live. My brush was not quite steady, and if you mention it I'll boil you.",
         thought: "Come home to live. I wrote it to her. I think I wrote it to Mother.",
       },
       {
@@ -842,7 +842,7 @@ export const DREAMS_F: Record<string, Dream> = {
       },
       {
         stage: 3,
-        text: "*A letter sealed in red lotus wax, the paper a little damp with steam:* The new spring is hotter than mine. I'm furious. I've been sitting in it every evening to make sure it's not too hot for the old ones. It's not. I just like it.",
+        text: "*The paper arrives a little damp with steam:* The new spring is hotter than mine. I'm furious. I've been sitting in it every evening to make sure it's not too hot for the old ones. It's not. I just like it.",
         thought: "Hotter than mine. He dug it. Of course it's hotter. Everything he touches in my Gorge runs hotter.",
       },
       {
@@ -852,7 +852,7 @@ export const DREAMS_F: Record<string, Dream> = {
       },
       {
         stage: 4,
-        text: "*A letter sealed in red lotus wax, smelling of dust and soap:* I've cleaned Mother's room with my own hands. The maids are scandalised. I found my name scratched on the bedpost in a four-year-old's hand. I've left it there.",
+        text: "*Her next letter smells of dust and soap:* I've cleaned Mother's room with my own hands. The maids are scandalised. I found my name scratched on the bedpost in a four-year-old's hand. I've left it there.",
         thought: "My name, on her bedpost, where I put it when I thought she'd come back. Now someone else's child will sleep beside it, and someone will come back for them.",
       },
       {
@@ -862,7 +862,7 @@ export const DREAMS_F: Record<string, Dream> = {
       },
       {
         stage: 5,
-        text: "*A letter sealed in red lotus wax, with a child's drawing of a pointing finger folded inside:* Every child in the Gorge points at the sky now. One of the priestesses tried to stop them and I made her point too. Grandmother has said nothing. I choose to believe she's sulking.",
+        text: "*Folded inside the red wax, a child’s drawing of a pointing finger:* Every child in the Gorge points at the sky now. One of the priestesses tried to stop them and I made her point too. Grandmother has said nothing. I choose to believe she's sulking.",
         thought: "Sulking or laughing. With her it's the same sound.",
       },
       {
@@ -1137,7 +1137,7 @@ export const DREAMS_F: Record<string, Dream> = {
             tone: "noble",
             label: "Ask her to read the clause aloud",
             prompt: "Read it to me. I want to hear it in your voice before it's in stone.",
-            reply: "*She reads it softly, the fishmongers' clause, in her driest legal voice, and then the Consort's Clause after it, without being asked, and her voice changes on the second.* *When she finishes she is quiet.* “No one has ever asked to hear my laws read aloud. They only ever wanted to know what they would cost.” *She lies down against your back.* “Thank you for listening to the dull ones.”",
+            reply: "*She reads it softly, the fishmongers' clause, in her driest legal voice, and then the Consort's Clause after it, without being asked, and her voice changes on the second.* *When she finishes she is quiet.* “Eight years of guild-masters asking what my laws will cost them. You are the first to ask how they sound.” *She lies down against your back.* “Thank you for listening to the dull ones.”",
             thought: "He wanted to hear my laws in my voice. Even the fish. Even my mother's. I've never felt so heard in my life.",
           },
         ],

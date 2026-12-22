@@ -116,7 +116,7 @@ export const WALK_ASIDES: Record<string, WalkAsides> = {
   },
   ruoxi: {
     romance: [
-      "“Forty-eight losses to you,” Ruoxi says, not looking at you. “I count every one.” A pause. “This is not a loss. I do not know what to count it as.” Her hand closes on yours like a grip on a haft. “I will learn.”",
+      "“Every loss to you is on a wall,” Ruoxi says, not looking at you. “I counted every one.” A pause. “This is not a loss. I do not know what to count it as.” Her hand closes on yours like a grip on a haft. “I will learn.”",
       "She stops in the road, plants her feet and kisses you as if it were a strike she had drilled for weeks. Then she steps back. “There. Done. Do not look so pleased.” She looks extremely pleased.",
       "“You are the only one who beat me and stayed,” she says flatly. “Everyone else won and left.” Her grip on your sleeve does not loosen. “Do not leave. That is an order. I do not give orders.”",
     ],
@@ -176,14 +176,14 @@ export const WALK_ASIDES: Record<string, WalkAsides> = {
   },
   huaqian: {
     romance: [
-      "Hua Qian falls into step close enough that her shoulder brushes yours. “Attempt twelve,” she murmurs. You wait. She kisses your jaw, once. “Successful.”",
+      "Hua Qian falls into step close enough that her shoulder brushes yours. “Attempt seventy-three,” she murmurs. You wait. She kisses your jaw, once. “Successful.”",
       "“Used to count ways to kill you.” A pause. “Now I count ways to keep you.” Her fingers find your wrist. “More of those.”",
       "She stops, looks at you a while, and says only, “Mine.” Then she walks on, and does not explain, and does not need to.",
     ],
     intimate: [
       "Afterwards she lies with her knife on the floor and her hand on your chest. “Never sleep unarmed,” she whispers. A pause. “Did tonight.”",
       "“Three moons,” Hua Qian murmurs against your throat. “Thought I’d die.” Her teeth graze. “Didn’t. Want this instead.”",
-      "She is shameless, and quiet, and very precise. Much later, a satisfied breath at your ear: “Attempt nineteen. Flawless.”",
+      "She is shameless, and quiet, and very precise. Much later, a satisfied breath at your ear: “Attempt thirty-three. Flawless.”",
     ],
   },
   chilian: {
@@ -309,7 +309,7 @@ export const WALK_ASIDES: Record<string, WalkAsides> = {
   fengling: {
     romance: [
       "“Right,” Feng Ling says, like a general opening a campaign. “I’ve laid siege to you for weeks. Drums, banners, the lot.” She grabs your collar. “This is the assault. Surrender, or I take you by storm.”",
-      "She laughs from the belly at something you said, then stops and looks at you with sudden, terrible tenderness. “Twelve banners I took,” she says. “None of them ever made me feel like that. Don’t tell my captains.”",
+      "She laughs from the belly at something you said, then stops and looks at you with sudden, terrible tenderness. “Eighteen years of war,” she says. “Nothing in any of it ever made me feel like that. Don’t tell my captains.”",
       "“In the baggage train you learn to grab what you want before the army eats it,” Feng Ling says, and hooks her arm through yours, hard. “So. Grabbed. Mine. File any objections with the widows’ ledger.”",
     ],
     intimate: [
@@ -446,6 +446,10 @@ export const SPOUSE_ASIDES: ((name: string, role: "wife" | "consort") => string)
   (n, role) => `A pedlar on the road calls her “young lady”. “${role === "wife" ? "Wife" : "Consort"},” ${n} corrects him, pleasantly, and takes your arm to make the point.`,
   (n) => `${n} turns the ring on her finger as she walks, the way some people touch a talisman: a small, private check that it is still there, and so are you.`,
   (n, role) => `“Do you know,” ${n} says, “I still forget, some mornings, that I’m your ${role}.” She smiles at the road. “And then I remember, and it’s the best part of the day.”`,
+  (n) => `At the inn ${n} signs the ledger with your name written beside hers, in a hand that dares the innkeeper to say anything. He does not.`,
+  (n, role) => `At the ford ${n} lets you carry her across, which she would never have allowed before she was your ${role}, and complains the whole way that you are doing it wrong.`,
+  (n) => `${n} tells a ferryman, unasked, how the two of you met. It is not quite how you remember it. Hers is the better version, and you let it stand.`,
+  (n, role) => `Somewhere on the road ${n} has begun to say “we” about Cloudpeak, the way a ${role} does, without noticing when she started.`,
 ];
 
 /** A shared romance or intimate scene, with a line of her own woven in (and, once wed, one of that). */
@@ -472,7 +476,7 @@ export const MENDING: Record<string, string> = {
   tieshan: "“My father was a mason. Couldn’t sew a button.” He tests the knot. “The army taught me. A wall-man mends everything that holds.”",
   yanluo: "“A headsman keeps his own scabbard,” he says, in that low, measured way. “No one else will touch it. Wise of them.”",
   lingxiao: "“The Legions inspect stitching at dawn,” he says. “A loose strap is a lie about readiness.” The faintest pause. “I told a great many of those, once.”",
-  moqing: "He works by touch, quick and sure, blindfold untroubled. “Seventy years sewing in the dark, young master,” he says mildly. “Hold the lamp for yourself, not for me.”",
+  moqing: "He works by touch, quick and sure, blindfold untroubled. “Two hundred years sewing in the dark, young master,” he says mildly. “Hold the lamp for yourself, not for me.”",
 };
 
 // ---------------------------------------------------------------------------------------------------------------

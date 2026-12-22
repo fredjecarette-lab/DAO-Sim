@@ -2890,9 +2890,16 @@ export function getDynamicConversationBeat(
     if (dreamReady(state, companion) && !dreamProgress(state, companion.id).told) {
       const her = companion.gender === "male" ? "his" : "her";
       const she = companion.gender === "male" ? "he" : "she";
+      const n = companion.name;
+      const almost = [
+        `*${n} keeps almost saying something, then laughing it off. There is something ${she} wants to tell you, about what comes next for ${her}.*`,
+        `*${n} has started a sentence three times today with “When all this is settled…” and stopped each time at the same word.*`,
+        `*You catch ${n} drawing something on the back of a requisition slip: a door, a road, a roof. ${she[0].toUpperCase()}${she.slice(1)} folds it away and says it is nothing. It is very carefully drawn for nothing.*`,
+        `*${n} asks you, out of nowhere, what you would build if the Script let you alone for a hundred years. Before you can answer, ${she} changes the subject, as if ${she} only wanted to know that you would think about it.*`,
+      ];
       return restBeat(
         companion,
-        `*${companion.name} keeps almost saying something, then laughing it off. There is something ${she} wants to tell you, about what comes next for ${her}.*`,
+        almost[state.day % almost.length],
         nextGoalHint,
         `${her[0].toUpperCase()}${her.slice(1)} dream · on ${her} page`
       );
@@ -2902,7 +2909,7 @@ export function getDynamicConversationBeat(
       const d = getDream(companion.id);
       const step = d?.steps[dreamStep.step];
       if (d && step) {
-        return restBeat(companion, `*Her mind is on ${d.title.replace(/^The /, "the ")}.* ${step.ask}`, nextGoalHint);
+        return restBeat(companion, `*${companion.gender === "male" ? "His" : "Her"} mind is on ${d.title.replace(/^The /, "the ")}.* ${step.ask}`, nextGoalHint);
       }
     }
     return restBeat(companion, restVignette(companion, state.day), nextGoalHint, when ? `Next talk ${when}` : "Gifts, gatherings, time together");
@@ -3183,26 +3190,41 @@ function strainedEpisode(companion: Companion, day: number): StoryEpisodeDef {
     localThought: thought,
     deltas: { affection: 1, trust: 1 },
   });
+  // A few days of mending: each day opens, turns and closes a little differently.
+  const pickDay = (xs: string[]) => xs[day % xs.length];
+  const They = they[0].toUpperCase() + they.slice(1);
   return {
     id,
     title: "Still Hurting",
     stages: [
       {
-        narrative: `*${n} answers when you speak, but only just. What you did is still sitting between you, and you both know which moment it was.*\n\n${hurt}`,
+        narrative: `${pickDay([
+          `*${n} answers when you speak, but only just. What you did is still sitting between you, and you both know which moment it was.*`,
+          `*${n} has taken the far end of the bench, the end with the splinter, rather than sit nearer. ${They} has not said a word about why. ${They} does not need to.*`,
+          `*There is a cup of tea poured for you at ${n}’s table, because ${they} would never be so petty as not to pour one. It is the chipped cup. That is the message.*`,
+        ])}\n\n${hurt}`,
         options: [
-          opt("a1", "noble", "Don't explain. Just sit with " + them, `*You sit down beside ${them} and say nothing at all.*`, `*A long while passes before ${they} speaks.* “...You're not going to argue?” *${their[0].toUpperCase() + their.slice(1)} shoulders loosen a little.* “Fine. Stay, then.”`, "I didn't send them away. Why didn't I send them away?"),
+          opt("a1", "noble", "Don't explain. Just sit with " + them, `*You sit down beside ${them} and say nothing at all.*`, `*The incense burns down a full finger before ${they} speaks.* “...You're not going to argue?” *${their[0].toUpperCase() + their.slice(1)} shoulders loosen a little.* “Fine. Stay, then.”`, "I didn't send them away. Why didn't I send them away?"),
           opt("a2", "charm", "Ask how " + they + " is, and mean it", `How are you, really?`, `*${they[0].toUpperCase() + they.slice(1)} looks at you as if checking the question for a trap.* “Tired. Angry. ...Better for being asked, which is annoying.”`, "Don't be kind to me yet. I'm not done being angry."),
         ],
       },
       {
-        narrative: `*The silence changes. Not warm yet, but no longer a wall.*`,
+        narrative: pickDay([
+          `*The silence changes. Not warm yet, but no longer a wall.*`,
+          `*${n} picks up the thing ${they} was mending, puts it down again, and looks at you properly for the first time today.*`,
+          `*Somewhere below, the sect’s evening bell rings for supper. Neither of you moves to go.*`,
+        ]),
         options: [
           opt("b1", "noble", "Own what you did, without excuses", `I made that choice. I'd rather you hear it from me than pretend it was fate.`, `“...That's the first thing you've said that I believe.” *A breath.* “Keep doing that.”`, "Honest. Of course it had to be honest."),
           opt("b2", "intimate", "Tell " + them + " what " + they + " means to you", `Whatever I chose, it wasn't because you didn't matter.`, `*${they[0].toUpperCase() + they.slice(1)} doesn't answer, but ${they} doesn't leave either.*`, "Don't say things like that when I'm trying to stay angry."),
         ],
       },
       {
-        narrative: `*It isn't fixed. But it's one more day of you showing up.*`,
+        narrative: pickDay([
+          `*It isn't fixed. But it's one more day of you showing up.*`,
+          `*Not mended. A crack in a bowl can hold water for years, the potters at Lower Qing say, if no one drops it again.*`,
+          `*When you rise to go, ${n} does not say goodbye. ${They} does watch you all the way to the gate.*`,
+        ]),
         options: [
           opt("c1", "charm", "Promise to come back tomorrow", `Same time tomorrow?`, `“...If you're late, I'll notice.” *That's almost a smile.*`, "I'll be here. I hate that I'll be here."),
         ],
@@ -3548,7 +3570,7 @@ function genericMilestones(c: Companion): MilestoneSceneDef[] {
       reqAffection: 68,
       reqTrust: 52,
       reqQuestStage: 3,
-      sceneText: `*With lotus incense curling lazily through the warm chamber, ${c.name} lets out a breathless laugh as you untie her outer sash and pull her past the crimson silk curtains.* *Lingering kisses melt into soft gasps against your shoulder, and then the heavy silk drapes fall shut, veiling your intertwined silhouettes until golden dawn warms the eaves.*\n\n(Milestone III Concluded · Fade to Black)`,
+      sceneText: `*With lotus incense curling lazily through the warm chamber, ${c.name} laughs, breathless, as you untie her outer sash and pull her past the crimson silk curtains.* *Lingering kisses melt into soft gasps against your shoulder, and then the heavy silk drapes fall shut, veiling your intertwined silhouettes until golden dawn warms the eaves.*\n\n(Milestone III Concluded · Fade to Black)`,
       innerThought: "Not even ten thousand immortal decrees could pull me out of his arms after tonight.",
       deltas: { affection: 3, trust: 3, jealousy: -8 },
     },

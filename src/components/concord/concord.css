@@ -265,23 +265,6 @@
   mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0);
 }
 
-/* A tie's tile framed in its members' own inks, one into the other (a ready one keeps its gold). */
-.cc-tile-pair:not(.cc-tile-ready) {
-  border-color: transparent;
-}
-.cc-tile-pair:not(.cc-tile-ready)::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: linear-gradient(135deg, var(--ta), var(--tb), var(--tc));
-  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  opacity: 0.8;
-  pointer-events: none;
-}
-
 /* A painting not yet seen, on its tile: only its colours (a still filter on a still picture; nothing animates). */
 .cc-veil {
   filter: blur(14px) brightness(0.62) saturate(1.25);
@@ -316,4 +299,180 @@
 }
 .cc-step-ready {
   background: linear-gradient(180deg, rgb(232 192 105 / 0.16), rgb(15 12 10 / 0.92));
+}
+
+/* ---- Faces in their rings (ConcordParts › MemberFaces): her ink into her partner's, turning round her ---- */
+.cc-face {
+  background: conic-gradient(from 210deg, var(--fa), var(--fb), var(--fa));
+  box-shadow: 0 0 14px -3px var(--fa), 0 4px 10px rgb(0 0 0 / 0.55);
+}
+.cc-face-dim {
+  filter: grayscale(1) brightness(0.55);
+  box-shadow: none;
+}
+/* On a title card: two or three fly in from the sides and meet; a spark of gold where they meet. */
+.cc-face-meet {
+  animation: ccMeet 0.75s cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
+}
+@keyframes ccMeet {
+  from { opacity: 0; transform: translate(var(--from), var(--fromY)) scale(0.7); }
+  to { opacity: 1; transform: none; }
+}
+.cc-meet-spark {
+  background: radial-gradient(circle, rgb(255 236 180 / 0.95), rgb(232 192 105 / 0.5) 35%, transparent 70%);
+  opacity: 0;
+  animation: ccSpark 0.9s ease-out 0.8s both;
+}
+@keyframes ccSpark {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(2.4); }
+}
+/* The whole court rising into a row, one after another. */
+.cc-face-rise {
+  animation: ccRise 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+}
+@keyframes ccRise {
+  from { opacity: 0; transform: translateY(22px) scale(0.8); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---- Tiles without paintings ---- */
+.cc-married {
+  background-color: #120e0b;
+}
+.cc-tile-seen {
+  border-color: rgb(232 192 105 / 0.5);
+}
+.cc-blend .cc-tile-seen .book-frame,
+.cc-tile.cc-tile-seen .bk-corner {
+  opacity: 0.95;
+}
+.cc-card-ground {
+  background:
+    radial-gradient(80% 90% at 85% 50%, rgb(232 192 105 / 0.22), transparent 70%),
+    linear-gradient(120deg, #1d150e, #0d0a08 60%, #1a120c);
+}
+/* A sealed couple's knot (緣), on their card and at the middle of their line on the ring. */
+.cc-knot {
+  background: linear-gradient(150deg, #f2d48a, #b98a2e);
+  color: #1b1712;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.4), 0 0 14px rgb(232 192 105 / 0.6);
+}
+.cc-knot-ring {
+  animation: ccKnot 5s ease-in-out infinite;
+}
+@keyframes ccKnot {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.85; }
+  50% { transform: translate(-50%, -50%) scale(1.06); opacity: 1; }
+}
+
+/* ---- The ring: thrones arrive one after another, then their lines ---- */
+.cc-throne > span:first-child {
+  animation: ccThroneIn 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  animation-delay: var(--d, 0s);
+}
+@keyframes ccThroneIn {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: none; }
+}
+.cc-ties-in {
+  animation: ccFadeIn 0.9s ease-out 0.85s both;
+}
+@keyframes ccFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+/* A tie ready to be made: a spark running from one throne to the other. */
+.cc-run {
+  animation: ccRun 2.8s ease-in-out 1.2s infinite both;
+}
+@keyframes ccRun {
+  0% { transform: translate(0, 0); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)); opacity: 0; }
+}
+.cc-spark {
+  background: #fff3cf;
+  box-shadow: 0 0 6px 2px rgb(232 192 105 / 0.85);
+}
+.cc-spark-big {
+  width: 10px;
+  height: 10px;
+  box-shadow: 0 0 12px 4px rgb(255 255 255 / 0.6);
+}
+.cc-spark-gold {
+  box-shadow: 0 0 14px 5px rgb(232 192 105 / 0.9);
+}
+
+/* ---- A first summit, seen on the ring ---- */
+.cc-flare {
+  transform: translate(-50%, -50%) scale(0.6);
+  border: 2px solid var(--cc-ink);
+  box-shadow: 0 0 18px var(--cc-ink);
+  opacity: 0;
+  animation: ccFlare 1.2s ease-out both;
+}
+.cc-flare-gold {
+  border-color: #f2d48a;
+  box-shadow: 0 0 22px rgb(232 192 105 / 0.9);
+}
+@keyframes ccFlare {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.6); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(2.1); }
+}
+.cc-run-once {
+  animation: ccRun 1.1s ease-in-out 0.45s both;
+}
+.cc-knot-bloom {
+  animation: ccKnotBloom 2.4s cubic-bezier(0.2, 0.9, 0.3, 1.3) 1.2s both;
+}
+@keyframes ccKnotBloom {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.2) rotate(-20deg); }
+  35% { opacity: 1; transform: translate(-50%, -50%) scale(1.25) rotate(0deg); }
+  80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+}
+.cc-court-ring {
+  border: 2px solid rgb(232 192 105 / 0.8);
+  box-shadow: 0 0 30px rgb(232 192 105 / 0.5), inset 0 0 30px rgb(232 192 105 / 0.35);
+  opacity: 0;
+  animation: ccCourtRing 2.2s ease-out 1s both;
+}
+@keyframes ccCourtRing {
+  0% { opacity: 0; transform: scale(0.7); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.15); }
+}
+/* A new rank, proclaimed over the ring. */
+.cc-rank {
+  animation: ccRank 4s ease-in-out 1.4s both;
+}
+@keyframes ccRank {
+  0% { opacity: 0; transform: scale(0.85); }
+  12% { opacity: 1; transform: scale(1.04); }
+  18% { transform: scale(1); }
+  85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.cc-rank-rays {
+  background: repeating-conic-gradient(from 0deg, rgb(232 192 105 / 0.32) 0 6deg, transparent 6deg 18deg);
+  -webkit-mask: radial-gradient(circle, #000 20%, transparent 68%);
+  mask: radial-gradient(circle, #000 20%, transparent 68%);
+  animation: ccTurn 18s linear infinite;
+}
+.cc-rank-plate {
+  background: rgb(11 9 8 / 0.82);
+  box-shadow: 0 0 0 1px rgb(232 192 105 / 0.6), 0 0 30px rgb(232 192 105 / 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-face-meet, .cc-face-rise, .cc-meet-spark, .cc-throne > span:first-child, .cc-ties-in, .cc-run, .cc-run-once,
+  .cc-knot-ring, .cc-knot-bloom, .cc-flare, .cc-court-ring, .cc-rank-rays {
+    animation: none;
+  }
+  .cc-run, .cc-run-once, .cc-flare, .cc-meet-spark { display: none; }
 }

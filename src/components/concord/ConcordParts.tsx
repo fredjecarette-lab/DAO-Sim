@@ -2,8 +2,8 @@ import React from "react";
 import type { GameState } from "../../types/game";
 import { smallArt } from "../../utils/smallArt";
 import { cx } from "../ui";
-import { BOOK_THEMES, blendThemes, themeStyle } from "../companions/bookThemes";
-import { maidenGlyph, maidenInk } from "./concordView";
+import { BOOK_THEMES, blendThemes, themeStyle, ThemeFrame } from "../companions/bookThemes";
+import { maidenGlyph, maidenInk, maidenInkDay } from "./concordView";
 
 const portraitOf = (game: GameState, id: string) => game.companions.find((c) => c.id === id)?.portraitUrl;
 const inkStyle = (id: string) => ({ "--cc-ink": maidenInk(id) }) as React.CSSProperties;
@@ -20,11 +20,6 @@ export const PairPortraits: React.FC<{ game: GameState; members: string[]; small
         <span key={id} className="cc-pair-half relative block h-full min-w-0 flex-1 overflow-hidden" style={inkStyle(id)}>
           {url && <img src={small ? smallArt(url) ?? url : url} alt="" decoding="async" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top" />}
           <span aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/60 to-transparent" />
-          {!small && (
-            <span aria-hidden className="cc-throne-glyph absolute bottom-3 left-1/2 grid h-9 w-9 -translate-x-1/2 place-items-center rounded-[5px] font-heading text-[18px]">
-              {maidenGlyph(id)}
-            </span>
-          )}
           {i > 0 && <span aria-hidden className="cc-pair-seam absolute inset-y-0 left-0 w-px" />}
         </span>
       );
@@ -94,3 +89,75 @@ export const MarriedGround: React.FC<{ members: string[]; className?: string }> 
     />
   );
 };
+
+/** Their inks for a married page or tile (`--cc-ink-<i>-l/-d`, read by concord.css .cc-blend), the first's as the ink. */
+export function inkVars(members: string[]): React.CSSProperties {
+  const v: Record<string, string> = {};
+  members.slice(0, 3).forEach((id, i) => {
+    v[`--cc-ink-${i}-l`] = maidenInkDayOf(id);
+    v[`--cc-ink-${i}-d`] = maidenInk(id);
+  });
+  return v as React.CSSProperties;
+}
+const maidenInkDayOf = (id: string) => maidenInkDay(id);
+
+/** Their two (or three) corner flourishes, crosswise, round a tile by night (the hall is always night). */
+export const MarriedFrame: React.FC<{ members: string[] }> = ({ members }) => {
+  const own = members.slice(0, 3).map((id) => BOOK_THEMES[id]).filter(Boolean);
+  if (own.length !== members.length || !own.length) return <ThemeFrame theme={BOOK_THEMES.chronicle} small />;
+  return <ThemeFrame theme={blendThemes(own)} small />;
+};
+
+/**
+ * Their faces, small and round, each in a ring that runs from her ink into her partner's (alone, into a paler
+ * her). `meet`: on a title card two or three fly in from the sides and meet with a spark of gold; `rise`: the whole
+ * court rises into a row, one after another. `dim` greys out the ones not yet sworn (the Realms card's strip).
+ */
+export const MemberFaces: React.FC<{ game: GameState; members: string[]; size?: number; overlap?: number; motion?: "meet" | "rise"; dim?: (id: string) => boolean; alone?: boolean; className?: string }> = ({
+  game,
+  members,
+  size = 30,
+  overlap = 0.2,
+  motion,
+  dim,
+  alone,
+  className,
+}) => (
+  <span className={cx("relative flex items-center justify-center", className)}>
+    {members.map((id, i) => {
+      const url = portraitOf(game, id);
+      const n = members.length;
+      const other = !alone && n > 1 && n <= 3 ? members[(i + 1) % n] : null;
+      const from = motion === "meet" ? (n === 2 ? (i === 0 ? -1 : 1) : i - (n - 1) / 2) : 0;
+      return (
+        <span
+          key={id}
+          className={cx("cc-face relative block shrink-0 rounded-full", motion === "meet" && "cc-face-meet", motion === "rise" && "cc-face-rise", dim?.(id) && "cc-face-dim")}
+          style={{
+            "--fa": maidenInk(id),
+            "--fb": other ? maidenInk(other) : `color-mix(in srgb, ${maidenInk(id)} 45%, #fff6e0)`,
+            width: size,
+            height: size,
+            padding: Math.max(2, Math.round(size * 0.07)),
+            marginLeft: i ? -size * overlap : 0,
+            zIndex: n - i,
+            "--from": `${from * size * 2.2}px`,
+            "--fromY": n === 3 && i === 1 ? `${-size * 1.4}px` : "0px",
+            animationDelay: motion === "rise" ? `${0.25 + i * 0.075}s` : motion === "meet" ? "0.15s" : undefined,
+          } as React.CSSProperties}
+        >
+          <span className="block h-full w-full overflow-hidden rounded-full bg-[#15110d]">
+            {url ? (
+              <img src={smallArt(url) ?? url} alt="" decoding="async" className="h-full w-full object-cover object-top" />
+            ) : (
+              <span className="grid h-full w-full place-items-center font-heading text-white/70" style={{ fontSize: size * 0.45 }}>
+                {maidenGlyph(id)}
+              </span>
+            )}
+          </span>
+        </span>
+      );
+    })}
+    {motion === "meet" && <span aria-hidden className="cc-meet-spark pointer-events-none absolute left-1/2 top-1/2 h-16 w-16 -translate-x-1/2 -translate-y-1/2 rounded-full" />}
+  </span>
+);

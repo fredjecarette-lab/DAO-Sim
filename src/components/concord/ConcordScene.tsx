@@ -14,7 +14,7 @@ import { Button, InkIcon, cx } from "../ui";
 import { ArtView } from "../ArtView";
 import { BOOK_THEMES, blendThemes, capClass, themeStyle, ThemeDivider, ThemeFrame, type PageTheme } from "../companions/bookThemes";
 import { MaidenProse } from "../companions/MaidenScene";
-import { MemberMedallions, MemberSeals, PairPortraits } from "./ConcordParts";
+import { MemberFaces, MemberMedallions, PairPortraits } from "./ConcordParts";
 import { fanfareOf, maidenInk, maidenInkDay, nameOf, sceneArt, tallScene, TONE_SEAL } from "./concordView";
 
 /** The Concord's own page: the Chronicle's imperial paper, in gold. */
@@ -78,7 +78,15 @@ export const ConcordScene: React.FC<{
   useEffect(() => {
     if (phase !== "title") return;
     const t = window.setTimeout(() => setPhase("read"), TITLE_MS);
-    return () => window.clearTimeout(t);
+    // Felt as they arrive: the court one by one; two or three meeting (a kiss's heart after).
+    const feel = window.setTimeout(() => (s.members.length > 3 ? haptic.cascade(s.members.length) : haptic.meet()), s.members.length > 3 ? 250 : 760);
+    const beat = fanfare === "kiss" ? window.setTimeout(() => haptic.heartbeat(), 1350) : 0;
+    return () => {
+      window.clearTimeout(t);
+      window.clearTimeout(feel);
+      window.clearTimeout(beat);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase]);
   useEffect(() => {
     if (phase === "read" && full) markArtSeen(full);
@@ -153,7 +161,7 @@ export const ConcordScene: React.FC<{
             <button type="button" onClick={() => setPhase("read")} aria-label="Go on" className="cs-dark relative flex flex-1 flex-col items-center justify-center px-8 text-center">
               <span className="relative grid place-items-center">
                 <span aria-hidden className="cq-ray cs-ray absolute h-64 w-64 rounded-full" />
-                <MemberSeals members={s.members} size={s.members.length > 5 ? 34 : 52} stamp />
+                <MemberFaces game={game} members={s.members} size={s.members.length > 5 ? 32 : 64} overlap={s.members.length > 5 ? 0.18 : 0.12} motion={s.members.length > 3 ? "rise" : "meet"} />
               </span>
               <p className={cx("cq-rise mt-8 text-[12px] font-bold uppercase tracking-[0.3em]", page.blended ? "cc-blend-night cc-ink-grad" : "text-[color:var(--book-ink)]")} style={{ animationDelay: "0.9s" }}>
                 {s.place}
@@ -243,7 +251,7 @@ export const ConcordScene: React.FC<{
                             <span key={i} className={cx("h-1.5 w-1.5 rounded-full", i <= step ? "bg-[color:var(--book-ink)]" : "bg-ink-3/30")} />
                           ))}
                         </span>
-                        <Button variant="primary" className="flex-1" onClick={() => setStep((x) => x + 1)}>
+                        <Button variant="primary" className="flex-1" data-haptic="turn" onClick={() => setStep((x) => x + 1)}>
                           Go on
                         </Button>
                       </div>

@@ -18,32 +18,32 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
   linyue: [
     {
       event: "breakthroughFailed",
-      text: "*A cool damp cloth settles gently across your brow as Lin Yue kneels beside the low couch, her voice quiet and firm.* “Your meridians recoiled hard, Senior Brother... please do not move until this salve cools the bruising.”",
+      text: "*A cool damp cloth settles gently across your brow as Lin Yue kneels beside the low couch, her voice quiet and firm.* “Your meridians recoiled hard, Senior Brother... sorry, don’t move. Please. Not until this salve cools the bruising.”",
       thought: "My hands used to shake when he bled, yet tonight I just want the fever down.",
     },
     {
       event: "breakthroughFailed",
-      text: "*Lin Yue brings a stoneware pot of mild pear-and-lotus decoction and sits quietly on the wooden stool nearby.* “Even good mountain springs run muddy after a landslide, {name}. Rest tonight; we can mend the channels before sunrise.”",
+      text: "*Lin Yue brings a stoneware pot of mild pear-and-lotus decoction and sits quietly on the wooden stool nearby.* “Even good springs run muddy after a landslide, Senior Brother. Rest tonight... we’ll mend the channels before sunrise. I’ll be right here.”",
       thought: "He hates letting anyone see him hurt, so I will stay quiet until his breathing evens out.",
     },
     {
       event: "welcomeBack",
-      text: "*Freshly pressed lotus blooms line the windowsill beside a neat stack of herb reports.* “You were away long enough for the terrace mint to bolt, Senior Brother... I watered your desk fern anyway, so you would come back to something green.”",
+      text: "*Freshly pressed lotus blooms line the windowsill beside a neat stack of herb reports.* “You were away long enough for the terrace mint to bolt, Senior Brother... I watered your desk fern anyway. So you’d come back to something green.”",
       thought: "The courtyard felt twice as empty while he was gone, though I would never dare say so aloud.",
     },
     {
       event: "welcomeBack",
-      text: "*Lin Yue pauses on the garden bridge with a basket of drying roots, her relieved smile brightening before she can tuck it away.* “Oh, you are home! The whole clinic has been asking when our quietest patient would return for his pulse check.”",
+      text: "*Lin Yue pauses on the garden bridge with a basket of drying roots, her relieved smile brightening before she can tuck it away.* “Oh! You’re home! Sorry, I... the whole clinic’s been asking when our quietest patient would come back for his pulse check.”",
       thought: "Only when he walks through that gate do my shoulders finally drop.",
     },
     {
       event: "guardianWon",
-      text: "*A clean linen roll and two small glass phials sit ready on the veranda table beside her neatly tucked stool.* “The outer disciples say the beast shook half the valley before you brought it down... sit down first, Senior Brother, and let me wash the ash off your knuckles.”",
+      text: "*A clean linen roll and two small glass phials sit ready on the veranda table beside her neatly tucked stool.* “The outer disciples say the beast shook half the valley before you brought it down... sit. Sit first, Senior Brother, and let me wash the ash off your knuckles.”",
       thought: "He wins impossible duels and forgets his own sleeves are torn every single time.",
     },
     {
       event: "guardianWon",
-      text: "*Lin Yue exhales slowly when she spots you stepping unbowed through the archway, pressing both palms to her chest.* “You really stood against a hunting-ground guardian and came back walking straight. I am proud of you, {name}, even if my heart nearly stopped hearing about it.”",
+      text: "*Lin Yue exhales slowly when she spots you stepping unbowed through the archway, pressing both palms to her chest.* “You stood against a guardian and walked back straight.” *A breath.* “I’m proud of you, {name}. My pulse hasn’t settled since they told me, but I’m proud.”",
       thought: "Once I thought great beasts belonged only to dark tales, yet he faces them so Cloudpeak can sleep.",
     },
   ],
@@ -99,7 +99,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     },
     {
       event: "welcomeBack",
-      text: "*Su Qingxue pauses mid-form as your boots touch the paving stones, sheathing her blade with a crisp click.* “Welcome back, {name}. Should your sword-hand have grown rusty on the road, I am free at dawn.”",
+      text: "*Su Qingxue pauses mid-form as your boots touch the paving stones, sheathing her blade with a crisp click.* “Welcome back, Sect Master {surname}. Should your sword-hand have grown rusty on the road, I am free at dawn.”",
       thought: "My stance sharpened the instant I heard his voice at the arch.",
     },
     {
@@ -137,7 +137,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     },
     {
       event: "guardianWon",
-      text: "*Shen Lian whistles softly over a tray of freshly sealed spirit cores from the hunting ground.* “Slaying a domain guardian and bringing back its marrow unspoiled? My cauldron is practically purring, {name}.”",
+      text: "*Shen Lian whistles softly over a tray of freshly sealed spirit cores from the hunting ground.* “Slaying a guardian and bringing back its marrow unspoiled? My cauldron is practically purring, little Sovereign. So is its keeper.”",
       thought: "Half the alchemists in Bamboo Sanctuary would weep over specimens like these, and he won them in one afternoon.",
     },
     {
@@ -170,12 +170,12 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     },
     {
       event: "guardianWon",
-      text: "*A rare, fierce grin breaks across her face as she eyes the claw-score along your bracer.* “Took down a guardian head-on. Good. That means the next time we cross blades, neither of us needs to hold back.”",
+      text: "*A rare, fierce grin breaks across her face as she eyes the claw-score along your bracer.* “Guardian. Head-on. One fight.” *A rare grin.* “Good. Next bout, neither of us holds back.”",
       thought: "One clean duel against a monster, and he still walks back hungry for stronger ground.",
     },
     {
       event: "guardianWon",
-      text: "*Bai Ruoxi slams her fist once against her breastplate in blunt warrior's tribute.* “Heard the roar stop mid-breath from the ridge. Clean kill, {name}. Next hunt, save me the left flank.”",
+      text: "*Bai Ruoxi slams her fist once against her breastplate in blunt warrior's tribute.* “Heard the roar stop from the ridge. One breath, then nothing. Clean kill. Next hunt, I take the left flank.”",
       thought: "That was strength without a shred of theatrics, the only kind worth following.",
     },
   ],
@@ -340,7 +340,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     },
     {
       event: "guardianWon",
-      text: "*An envoy from Azure Mist bows at your gate bearing a porcelain phial of spring-water balm and a flowing missive.* “Victory over a realm guardian is no small feat, {name}. Wash the dust from your wrists and come let me pour your celebratory tea when you have a calm afternoon.”",
+      text: "*An envoy from Azure Mist bows at your gate bearing a porcelain phial of spring-water balm and a flowing missive.* “Victory over a hunting-ground guardian is no small feat, Sect Master. Wash the dust from your wrists and come let me pour your celebratory tea when you have a calm afternoon.”",
       thought: "Even from afar I felt the beast's roar cut short, and my heart swelled with quiet pride.",
     },
   ],
@@ -406,7 +406,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     },
     {
       event: "guardianWon",
-      text: "*A single crimson plum blossom lands upright inside your empty teacup as her voice brushes past your shoulder.* “Watched the finish from the pines. Nobody on this ridge matches your strike. Stay whole.”",
+      text: "*A single crimson plum blossom lands upright inside your empty teacup as her voice brushes past your shoulder.* “Watched from the pines. Clean. Stay whole.”",
       thought: "Seeing him win clean warmed something cold beneath my ribs.",
     },
   ],
@@ -429,6 +429,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     },
     {
       event: "welcomeBack",
+      flag: "ms_xiewuyou_4",
       text: "*A fresh cup of steeped oolong sits ready beside a weiqi layout paused mid-game.* “Gone several days, yet not a single trap tripped inside our walls. Sit down, brother in ink. Tell me what the outer roads whispered.”",
       thought: "Not a single trap tripped. For once the quiet feels like peace, not a held breath.",
     },
@@ -480,13 +481,13 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
   zhaolinyu: [
     {
       event: "breakthroughFailed",
-      text: "*Zhao Linyu sets down a plain tray of honeyed ginger tea without clicking a single abacus bead.* “Even my best ventures take a loss before the windfall hits, Sovereign. Rest tonight; nobody collects debts from a bruised partner.”",
+      text: "*Zhao Linyu sets down a plain tray of honeyed ginger tea without clicking a single abacus bead.* *Click.* “Let’s call it a bad quarter, Sovereign. Even my best ventures take a loss before the windfall. Rest. Nobody collects from a bruised partner.”",
       thought: "I told myself I only cared about our contracts, yet hearing his crossing failed turned my stomach cold.",
     },
     {
       event: "breakthroughFailed",
       text: "*She folds a warm silk shawl neatly over the foot of your couch, her voice brisk yet unmistakably tender.* “Noted: one setback, zero panic. Let your meridians settle cleanly, and we will double the return on the next attempt.”",
-      thought: "He is far stronger than my father ever was, and I will sit right here until he believes it too.",
+      thought: "I told myself I was protecting an investment, and then I stopped counting and simply sat with him.",
     },
     {
       event: "welcomeBack",
@@ -551,11 +552,13 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     },
     {
       event: "breakthroughFailed",
+      flag: "bond_baizhan_complete",
       text: "*He leans his gilded spear against the courtyard wall, quietly trimming a fresh torch for the outer gate.* “Road's long, Brother. One stumble don't change where we're headed. Sleep easy.”",
       thought: "Nothing gets past this gate while he catches his breath.",
     },
     {
       event: "welcomeBack",
+      flag: "bond_baizhan_complete",
       text: "*Bai Zhan nods once as your shadow crosses the gate stones, handing over a clean canteen of well water.* “Good to see your boots back on home gravel, Brother. Caravans ran smooth while you were out.”",
       thought: "Peak always sits steadier when the Captain is back at the reins.",
     },
@@ -566,6 +569,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     },
     {
       event: "guardianWon",
+      flag: "bond_baizhan_complete",
       text: "*Bai Zhan inspects the dried beast-ichor along your scabbard and gives two slow, approving nods.* “Tough brute down. Clean ground kept for the caravans. Proud to ride beside you, Brother.”",
       thought: "That single fight just saved a dozen escort runs from losing good men.",
     },
@@ -655,7 +659,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     },
     {
       event: "welcomeBack",
-      text: "*A single clear flute note greets you from the mist walk as Xiu Yin lowers the bamboo with pink ears.* “The courtyard array stayed balanced during your absence, Sovereign. Though it is... nicer (more efficient, I mean) now that you are home.”",
+      text: "*A single clear flute note greets you from the mist walk as Xiu Yin lowers the bamboo with pink ears.* “The courtyard array stayed balanced while you were away, Sovereign. It is... nicer now. More efficient, I mean. Now that you are home. …mm.”",
       thought: "I practised that greeting phrase twice so I would not stumble, and stumbled anyway.",
     },
     {
@@ -683,11 +687,13 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     },
     {
       event: "breakthroughFailed",
+      flag: "ms_guwen_4",
       text: "*He taps two steady fingers against your wrist, then closes his wooden satchel with dry reassurance.* “Bones intact, spirit steady, pride mildly dented. Sleep through till sunrise, Brother; we will brew a cleaner base before you try again.”",
       thought: "Any physician who survives forty years learns that wise patients rest when their bodies speak.",
     },
     {
       event: "welcomeBack",
+      flag: "ms_guwen_4",
       text: "*Gu Wen intercepts you outside the apothecary arch, squinting over his spectacles with deadpan relief.* “Hm. Back from wandering without catching marsh fever or losing a thumb. Miracles persist. Welcome home, Brother.”",
       thought: "Clinic stayed orderly while he was out, though my tea tasted far duller without our evening talks.",
     },
@@ -703,6 +709,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     },
     {
       event: "guardianWon",
+      flag: "ms_guwen_4",
       text: "*He sets a warm ceramic cup of restorative tonic on your rail and nods with genuine pride.* “The valley healers are thanking you already for clearing that menace off the ridge, Brother. Drink up before the soreness sets in.”",
       thought: "Power used to shield ordinary folk is worth every sleepless night at the mortar.",
     },
@@ -744,7 +751,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
   qinshuang: [
     {
       event: "breakthroughFailed",
-      text: "*Qin Shuang nudges a warm steamed bun across the threshold with her boot, refusing to shout for once.* “Bad crossing happens to anyone who pushes hard. Eat, heal clean, and do not you dare drop out of our rivalry over one bruise!”",
+      text: "*Qin Shuang nudges a warm steamed bun across the threshold with her boot, refusing to shout for once.* “Bad crossing happens to anyone who pushes hard. Eat, heal clean, and don’t you dare drop out of our rivalry over one bruise!”",
       thought: "Seeing him pale makes my chest tighten in a way I have no sabre form for.",
     },
     {
@@ -815,11 +822,13 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     },
     {
       event: "breakthroughFailed",
+      flag: "bond_yanfeiyan_complete",
       text: "*He knocks once against the door-frame and slides a steaming earthen jug of bone-marrow soup inside.* “Eat before it skins over, Brother. Lost harder ground than this at Iron Gate and still stood up swinging.”",
       thought: "He took the recoil without a groan, which tells me all I need to know about his spine.",
     },
     {
       event: "welcomeBack",
+      flag: "bond_yanfeiyan_complete",
       text: "*The marshal snaps a sharp parade-ground salute from the granary porch, his hoarse voice unmistakably relieved.* “Welcome home, Brother. Rations counted, drills finished, zero desertions. Good to have the commander back on deck.”",
       thought: "The legion keeps discipline on its own, sure, yet every soldier walks taller when he is in the hall.",
     },
@@ -830,6 +839,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     },
     {
       event: "guardianWon",
+      flag: "bond_yanfeiyan_complete",
       text: "*A ragged cheer rolls up from the vanguard yard as Yan Feiyan clasps your wrist in iron brotherhood.* “Dropped a territory guardian without losing a single man! Noted: the whole legion's morale just jumped sky-high, Brother.”",
       thought: "That is the sort of leader men follow through fire without blinking.",
     },
@@ -849,7 +859,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     {
       event: "breakthroughFailed",
       text: "*An ice-sealed cylinder cracks open on your table releasing cool northern air and three restrained lines.* “Even Our strongest pillars cracked once under Frostveil storms. Mend cleanly, {name}. I expect you upright when next we meet.”",
-      thought: "Hearing he was injured woke a cold fury I have not felt since my uncles tried to take my crown.",
+      thought: "Hearing he was injured woke a cold in me that had nothing to do with winter.",
     },
     {
       event: "welcomeBack",
@@ -869,7 +879,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     {
       event: "guardianWon",
       text: "*Frost dust shimmers off a royal ivory slip stamped with her private winter-plum mark.* “You slew a realm guardian without begging aid from a single court. I am proud of you, {name}. Come warm your hands beside my hearth once the dust settles.”",
-      thought: "Each triumph he claims makes sharing two thrones across one winter feel less like a dream.",
+      thought: "Each triumph he claims makes the winter between our two thrones feel shorter.",
     },
   ],
 
@@ -930,7 +940,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     {
       event: "guardianWon",
       text: "*Yan Ming inspects the nicked edge of your blade with gleaming admiration and lets out a delighted whistle.* “You brought down a hunting-ground guardian with steel from my anvil?! Drinks are flowing till sunrise, Sovereign. Hand that blade over so I can polish it right!”",
-      thought: "Nothing makes a smith prouder than watching her work carry the man she loves straight through a monster's hide.",
+      thought: "Nothing makes a smith prouder than watching her steel carry him straight through a monster’s hide.",
     },
     {
       event: "guardianWon",
@@ -942,6 +952,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
   tieshan: [
     {
       event: "breakthroughFailed",
+      flag: "ms_tieshan_4",
       text: "*Tie Shan sets a steaming earthenware pot of beef-and-radish stew beside your threshold and gives two quiet knocks on the frame.* “Rough night, little brother. Wall cracks, we patch it at dawn. Eat hot and sleep.”",
       thought: "A man mends faster with warm marrow in his belly and a brother guarding the steps.",
     },
@@ -952,6 +963,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     },
     {
       event: "welcomeBack",
+      flag: "ms_tieshan_4",
       text: "*Two familiar knuckle-knocks rap against your shoulder as Tie Shan nods with deadpan warmth.* “Gone a few days, little brother. East wall stayed dry, stew pot stayed full. Good you're back.”",
       thought: "Mountain sits heavier on its bedrock when he is home.",
     },
@@ -962,6 +974,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     },
     {
       event: "guardianWon",
+      flag: "ms_tieshan_4",
       text: "*Dusting the grit from your cloak, Tie Shan knocks twice on your breastplate and lets out a satisfied grunt.* “Big beast gone. Valley roads safer tonight. Good work, little brother.”",
       thought: "Strong walls are fine, yet a brother who breaks the monster before it reaches the wall is better.",
     },
@@ -1079,6 +1092,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     },
     {
       event: "breakthroughFailed",
+      flag: "ms_yanluo_4",
       text: "*The quiet rasp of his whetstone pauses outside your screen as he speaks in an unhurried baritone.* “Every iron blade takes a flaw on the first strike before it holds true. Sleep, brother; I have the courtyard watch till dawn.”",
       thought: "No hypocrite or assassin sets foot near this door while he recovers.",
     },
@@ -1089,6 +1103,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     },
     {
       event: "welcomeBack",
+      flag: "ms_yanluo_4",
       text: "*Yan Luo pours a single exact measure of dark abyssal wine onto the terrace rail as you approach.* “Welcome home, brother. No hangings, no treason, only dull peace. Do tell me the outer roads offered better entertainment.”",
       thought: "A court without him feels half-asleep, though I would never call it loneliness aloud.",
     },
@@ -1099,6 +1114,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     },
     {
       event: "guardianWon",
+      flag: "ms_yanluo_4",
       text: "*Yan Luo offers a solemn clasp of forearms beside the gate lantern, eyes glinting with grim approval.* “A great beast weighed and found wanting. Well struck, brother. Pour one cup tonight before we balance tomorrow's ledger.”",
       thought: "Standing counsel for a man of this calibre is the finest post I have held in three centuries.",
     },
@@ -1211,18 +1227,20 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     },
     {
       event: "breakthroughFailed",
+      flag: "ms_lingxiao_4",
       text: "*He sets a single white Go stone beside your lamp with understated, loyal warmth.* “Lost positions happen on every board, brother. Rest your ribs tonight; we retake the initiative tomorrow.”",
       thought: "I watched good men break under Tribunal pressure, yet this man only grows steadier.",
     },
     {
       event: "welcomeBack",
+      flag: "ms_lingxiao_4",
       text: "*Ling Xiao breaks parade rest to clap your shoulder firmly as you cross the courtyard arch.* “Welcome back, brother. Outer wards held tight, morning drills stayed sharp, and the Go board has been waiting.”",
       thought: "A fortress runs cleanly under good officers, yet its heart returns only when its lord walks in.",
     },
     {
       event: "welcomeBack",
       text: "*He pours two neat cups of strong mountain tea on the stone bench as dusk settles.* “Gone several days, Sect Master. Good to have steady command back on the ridge. Care for a rematch before supper?”",
-      thought: "Forty losses at Go and I still look forward to every single game.",
+      thought: "However many games I lose to him, I look forward to the next.",
     },
     {
       event: "guardianWon",
@@ -1231,6 +1249,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     },
     {
       event: "guardianWon",
+      flag: "ms_lingxiao_4",
       text: "*Eyeing the clean edge of your blade, Ling Xiao nods with dry, soldierly humour.* “Adequate field work, brother. If you ever tire of leading a sect, half the Upper Legions would march behind that strike.”",
       thought: "Honour without hypocrisy is rare as dragon-jade, and tonight Cloudpeak shone with it.",
     },
@@ -1244,6 +1263,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     },
     {
       event: "breakthroughFailed",
+      flag: "ms_moqing_4",
       text: "*A steaming clay pot of chamomile-and-ginger blend sits waiting beside his crooked, cheerful note.* “It was written that setbacks sour great men; clearly you missed that footnote, brother. Sleep well and wake sharper.”",
       thought: "Seven centuries taught me which flames burn out and which ones merely catch their breath.",
     },
@@ -1254,6 +1274,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     },
     {
       event: "welcomeBack",
+      flag: "ms_moqing_4",
       text: "*Two cheerful finger-taps sound against a freshly warmed tea tray as Mo Qing chuckles softly.* “Slow rhythm tonight, brother: good news on the terrace. Come sit at the hour of the rat and tell an old oracle where you wandered.”",
       thought: "Even blind, I could tell the mountain relaxed the moment his coat brushed the gate.",
     },
@@ -1264,6 +1285,7 @@ export const REACTION_NOTES: Record<string, ReactionNote[]> = {
     },
     {
       event: "guardianWon",
+      flag: "ms_moqing_4",
       text: "*A neat bundle of roasted chestnuts accompanies his crooked, blind-written congratulations.* “Felt the great beast's star blink out cleanly from the observatory, brother. Eleven breaths of thunder, followed by peace. Well fought indeed.”",
       thought: "Standing sworn beneath his banner remains the brightest turn in my seven hundred years.",
     },

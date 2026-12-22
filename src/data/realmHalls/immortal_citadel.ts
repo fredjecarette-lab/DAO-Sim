@@ -14,7 +14,7 @@ export const REALM_HALL_IMMORTAL_CITADEL: RealmHallDef = {
   hallArt:
     "An immense empty throne hall above the clouds: a white jade floor, dragon-carved columns receding into blue distance, low clouds drifting between them, a raised Cloud Throne before tall golden phoenix screens, a hanging charter scroll beside it with a black ribbon across one signature, the glyph 華 carved above the throne. Pale gold (#e0be5c) and antique gold (#6e5200) over white jade and soft sky blue; vast, still, cool morning light.",
   throneArt:
-    "Hua Qing seated very straight on the Cloud Throne in layered court robes of white and antique gold fastened with a hundred small golden clasps, crowned, a jade sceptre across her knees and one finger lifted, as though the clouds drifting about the throne steps were waiting on it. Golden phoenix screens behind her, high cool light, an expression of dry and perfect patience.",
+    "Hua Qing seated very straight on the Cloud Throne in layered court robes of white and antique gold fastened to the throat with small golden clasps, crowned, a jade sceptre across her knees and one finger lifted, as though the clouds drifting about the throne steps were waiting on it. Golden phoenix screens behind her, high cool light, an expression of dry and perfect patience.",
   chamberArt:
     "The Empress’s private chambers off the cloud-garden at evening: Hua Qing with her crown set aside on a lacquer table and her long black hair unbound, sitting beside the Sovereign at a low writing desk, pouring tea from a plain chipped clay pot, a brush and three written lines on the paper between them. Lamplight on pale gold silk and white jade, a window full of sunset cloud; quiet, wry and intimate.",
 
@@ -120,15 +120,87 @@ export const REALM_HALL_IMMORTAL_CITADEL: RealmHallDef = {
     },
     {
       id: "huaqing_t_clasps",
-      title: "The hundred clasps",
+      title: "The two under-robes",
       stage: "wed",
-      text: "*She sits on the edge of the bed in her court robe, every clasp fastened, watching you look at them.* “One hundred golden clasps. Each engraved with an article of the law of the Upper Heavens, in characters smaller than a grain of rice.” *She holds out her wrist. The first clasp reads: The throne shall not be hurried.* “I chose the articles at twenty. The robe-makers wept. A robe that takes an hour to remove, I told them, is a robe no one can take off an empress in anger.” *Her mouth curves.* “It never occurred to me that someone might take it off her slowly, on purpose.” *She leans back on her hands, unhurried.* “Read me the articles as you go, husband. Every one. I wrote them; I shall know if you skip.”",
+      text: "*A cedar chest stands open at the foot of the bed. In it lie two under-robes of mulberry silk, yellowed at the seams, and on top of them, folded with a scholar’s care, the third: the one you undid on your wedding night, not yellowed at all.* “My mother wove three,” *she says.* “She was a practical woman. She said an empress might outlive a husband, and ought not to send to a stranger’s loom for the next.” *She lays a hand on each of the old ones, as if taking two pulses.* “Wen Jue’s. Yuan’s. For a thousand years I kept them in cedar, as one keeps evidence: proof that I had married properly, twice, and done nothing wrong either time.” *She lifts the first over her arm.* “I am taking them down to the hillside. My mother lies under the mulberries, and the neighbours line their silkworm trays with whatever is too good to hang on a grave.” *Very dry:* “It is a family tradition now. I began it by accident.” *She does not look at you for the rest.* “You will come. You will carry nothing, and stand where I can see you, and when I am wrong in public about a woman who wove for my third wedding before I had held my first, you will let me be.”",
     },
     {
       id: "huaqing_t_lines",
       title: "What she writes at dawn",
       stage: "wed",
       text: "“In the Upper Heavens nothing that matters is said before it is written.” *She sits at her writing table in your outer robe, brush in hand, the morning white on the cloud-garden behind her.* “So every morning since the rite I have written one line before you wake.” *She slides a slim book bound in pale gold silk across the table, half full, in her finest hand.* *The first line records the weather. So does the second. By the tenth she has stopped pretending: ‘He sleeps with one hand open, as if he expects to be given something. I find I would like to be the one who gives it.’* “Do not read the rest.” *She does not take the book back.* “Read the rest,” *she amends, very dry,* “and then write tomorrow’s yourself. We shall alternate. It is a treaty, husband. They always are.”",
+    },
+    // Asked only when they hold (game/realmHall.ts topicShown): the reveal, her couple in the Concord, how the Saint-Son
+    // and the Patriarch ended (ch9: jiang_wuya_*, ch9_wuya_bride, cang_*, ch9_cang_confessed).
+    {
+      id: "huaqing_t_boy",
+      title: "The boy he was",
+      stage: "pact",
+      req: { revealed: true },
+      text: "*She has emptied the hall, and untied the black ribbon from Cang’s signature on the charter. It lies across her knees like a verdict no one has read yet.* “You raised the man who murdered my husband.” *Not an accusation: a census.* “Tell me what he was at twelve. I need to know whether I was fooled by a mask or by a boy.” *So you tell her. A foundling from the village below the old mountain, who stole a brush from your desk because he had never held one and wanted to know what it weighed. Who wrote his own name wrong for a whole winter, out of pride, rather than ask how it went. Who kept the lamps lit on the north stair without being told, because the little ones were afraid of the dark, and who cried once, only once, when a swallow he had splinted flew away mended.* *She listens as she listens to verdicts, without moving, all the way to the end.* “He kept clocks,” *she says at last.* “A hall of them. Every one wound by his own hand, so that no one in the Upper Heavens would ever find him late.” *Her fingers find the ribbon.* “Ten thousand years, and he was still keeping your lamps lit. And the stair was gone.” *She breathes out.* “A boy, then. I was fooled by a boy more frightened than I was, and I signed beside him because he wrote so carefully.” *She folds the black ribbon in half, and in half again, and does not tie it back.* “I cannot forgive him. Wen Jue would have; he forgave the servants for hiding his tea.” *She sets the folded ribbon in your palm and closes your fingers on it.* “You keep it. You knew the boy. I only buried what he became.” *Then, very dry, and very nearly not:* “I would rather it was the boy. A mask I could have hated cleanly. This, I shall have to carry properly, like a widow.”",
+    },
+    {
+      id: "huaqing_t_xuanji",
+      title: "The Sanctuary’s cup",
+      stage: "pact",
+      req: { partner: "xuanji" },
+      text: "*A cheap green-glazed cup stands on the arm of the Cloud Throne among the seals of state, where every minister must see it.* “The Sanctuary’s,” *she says, before you can ask.* “I have returned it four times, in person. She keeps giving it back.” *She turns it a quarter-turn, perfectly straight.* “I practise pouring in the evenings. Lü holds the cup. He has been scalded twice and filed no objection to either, which is how I know he approves.” *A pause.* “Wen Jue made tea so badly the servants hid the leaves. Yuan made it perfectly every day for four hundred years, and I never once tasted it.” *She looks at the cup.* “She pours as though it matters who drinks first. It is the first thing in a thousand years that has made me wish to be bad at something in front of someone.” *Dry:* “Tell her I said so, and I shall have your name recarved on the Verdict Stair. On a low step.”",
+    },
+    {
+      id: "huaqing_t_sleeve",
+      title: "The hour on the terrace",
+      stage: "sworn",
+      req: { anyFlag: ["cang_released"] },
+      text: "“I was on the terrace when it happened. I saw his hair go white between one breath and the next.” *She does not look up from her scroll.* “He held your sleeve, and asked whether you remembered his name, and you told him. An hour. Lü timed it; I asked him to.” *She sets the brush down.* “I have hated that man for a thousand years in a very orderly fashion. I had a place for it, like a ledger kept in a locked drawer.” *Her hand lies flat on the scroll.* “And then he was an old man on a step, frightened, holding the sleeve of the only person who had ever taught him anything.” *Very level:* “I did not go down. I could not have borne to be kind, and I would not be cruel to a dying man in front of you.” *A breath.* “Wen Jue would have gone down. He would have brought him tea.”",
+    },
+    {
+      id: "huaqing_t_names",
+      title: "The names read until dawn",
+      stage: "sworn",
+      req: { anyFlag: ["cang_devoured"] },
+      text: "“You read the names.” *She says it as she would read a seal, testing it for forgery and finding none.* “Every life he bought his years with, aloud, on the Verdict Stair, until dawn, and then you took the years back and he was dust among his stopped clocks.” *She turns her ring.* “The court thinks I should be glad. Lü thinks I should be frightened. Both have written to say so.” *A pause, precise as a brushstroke.* “I was listening for one name. It came in the second hour, between a farmer and a girl of nine. Wen Jue, archivist, who asked three questions.” *She looks at you, and her voice does not move at all.* “You did not hurry over it. You did not slow down for it either. You read him as you read the farmer.” *Quietly:* “That was right. That was what he would have wanted. I have never been so grateful for anything in my life.”",
+    },
+    {
+      id: "huaqing_t_mortal",
+      title: "The mortal on the road",
+      stage: "sworn",
+      req: { anyFlag: ["ch9_cang_confessed"] },
+      text: "“A report from the southern provinces.” *She holds it as though it were wet.* “A grey-haired mortal has rebuilt three villages his heroes burned. He carries the beams himself. He cannot cultivate; he hurts his back; he will not let anyone help.” *She sets it down.* “He read his own crimes aloud for three days, to his own Tribunal, and then walked down my stair on his own two feet. I watched from the Cloud Throne. I did not stop him, and I did not wish him well.” *Her fingers rest on the report.* “I have asked Lü to send me word of each village. I tell myself it is to be sure he is suffering.” *A pause.* “It is not. I want to know whether a man can mend what he burned. You did, villain. I should like to know whether he can.”",
+    },
+    {
+      id: "huaqing_t_kept",
+      title: "The Patriarch at his desk",
+      stage: "sworn",
+      req: { anyFlag: ["cang_kept"] },
+      text: "“He keeps office hours.” *She says it with deep distaste.* “Dawn to midnight. He is unwriting his own Tribunal verdict by verdict, at your word, and he sends me a copy of every one, in that careful hand.” *She lifts a stack of them, tied with black ribbon.* “Seven hundred so far. Every one ends, ‘By order of my master.’” *She sets them down, exactly square.* “I read them all. I tell Lü it is to check his work.” *Her mouth thins.* “He has not yet reached the week Wen Jue asked his questions. I am waiting for that verdict. I want to see whether he writes the name, or a number.” *Very level:* “If he writes the name, I shall answer him. Once. If he writes a number, you will keep him away from my stair, because I shall not.”",
+    },
+    {
+      id: "huaqing_t_wuya_guard",
+      title: "The guard at the lowest door",
+      stage: "sworn",
+      req: { anyFlag: ["jiang_wuya_released"] },
+      text: "“He practises the Founding Form at the lowest door of the Cloud Hall every dawn. The seventh stance, over and over, the one you closed for him.” *She does not sound displeased.* “His grandfather wrote that form. You finished it in front of all the heavens and handed the boy his family’s ledger instead of his humiliation.” *She turns a page.* “He read it on his knees, and let his destiny go, and now he asks the guards whether he holds his elbow properly.” *A pause.* “Three generations of that house have stood in my hall expecting a crown. He is the first who has stood there expecting nothing.” *Dry:* “I nodded to him yesterday. He nearly dropped his spear. Do not mention it to him.”",
+    },
+    {
+      id: "huaqing_t_wuya_ordinary",
+      title: "A young man with a heavy sword",
+      stage: "sworn",
+      req: { anyFlag: ["jiang_wuya_harvested"] },
+      text: "“He came to the Cloud Hall last week, without his crown, and asked to be told plainly what he had been.” *She sets down her brush.* “So I told him. Three generations of his house bought Heaven’s favour with planted villains and burned villages, and you took it back in one stroke and left him standing.” *Her voice is a census.* “He asked whether it would come back. I said no.” *A pause.* “He asked whether that meant he was nothing now. I said it meant he was a young man with a sword that feels heavy, which is what every honest swordsman in the Nine Provinces has always been.” *Dry:* “He thanked me. I have been thanked for many verdicts. That one I had not expected.”",
+    },
+    {
+      id: "huaqing_t_wuya_archives",
+      title: "The hero in the archives",
+      stage: "sworn",
+      req: { anyFlag: ["jiang_wuya_exploited"] },
+      text: "“Heaven’s final hero is in the Tribunal archives again.” *She does not trouble to hide her satisfaction.* “He has been there a month. He has found eleven forged verdicts and two of his own uncles, and he reads each one aloud on the Verdict Stair with all the righteous fury Heaven gave him.” *She turns a page.* “You lost to him by a hair, before ten thousand witnesses, and then showed him his house. The whole court believes you were beaten.” *Very dry:* “Lü has asked whether he should correct the record. I told him a man who can lose that gracefully should be allowed to keep the credit for it.” *A beat.* “Not in my hall, mind. In my hall, I know exactly who won.”",
+    },
+    {
+      id: "huaqing_t_wuya_bride",
+      title: "Eleven strokes",
+      stage: "sworn",
+      req: { anyFlag: ["ch9_wuya_bride"] },
+      text: "“Eleven strokes.” *She has had them painted: a scroll of eleven panels, Shen Yi in white, the Saint-Son in gold, his halo guttering a little more in each.* “Heaven wrote her to adore him. She beat him in front of all the heavens instead, and then offered her hand, and he took it.” *She studies the eleventh panel.* “You stepped aside. I watched you do it. Any other man would have taken the duel himself and called it protecting her.” *A pause.* “She came to my chambers that night still holding her sword, and knelt, and asked whether she had done wrong. She was twelve again for a moment.” *Very low:* “I told her she had answered the Script better than any of us. Then I told her about her rooms. I had sworn I never would.”",
     },
   ],
 

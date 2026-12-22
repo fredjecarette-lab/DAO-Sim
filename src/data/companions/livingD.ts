@@ -232,7 +232,7 @@ const BAIZHAN: LivingTogetherPack = {
         "*He stares at the steaming bowl you set before him.* *Then, slowly, almost a smile.* “...Captain.” *He drinks half of it at once.* “Still officers' tea. Better quantity.”",
         "Tea in a bowl. Like a man drinks water. He saw I was sitting on a nail and pulled it out.", 1),
       o("villain", "Make him follow the full ceremony", "Turn the cup three times, sip, then admire the leaves. Properly.",
-        "*He turns it three times, sips, and studies the leaves with the face of a man watching a bad road wash out.* “...Admired.” *Nod.* *A long pause.* “Next time, Captain. Arena.”",
+        "*He turns it three times, sips, and studies the leaves with the face of a man watching a bad road wash out.* “...Admired.” *Nod.* *A beat.* “Next time, Captain. Arena.”",
         "Three turns, one sip. Felt like a parade. He enjoyed watching me suffer. Hard man.", 0, 0, 1)
     ),
     h(
@@ -262,7 +262,7 @@ const BAIZHAN: LivingTogetherPack = {
         "*He's moving before you finish, bad leg and all, up a goat track you never saw.* *He's sitting on the cairn when you arrive, not even breathing hard.* “Road-wise.” *Nod. He hands you the sack.* “Not boasting. Just true.”",
         "Beat a great cultivator up a hill with a bad leg. Won't say it aloud. Will think it all week.", 3),
       o("villain", "Ask which plant would quietly kill a man", "And which of these would kill a man, quietly?",
-        "*He looks at you a long time.* *Then he points at a small white flower by the path, and steps on it.* “That one. Bandits use it on wells.” *Nod.* “Now you know. Now you'll know it in a well.”",
+        "*He looks at you and doesn’t look away.* *Then he points at a small white flower by the path, and steps on it.* “That one. Bandits use it on wells.” *Nod.* “Now you know. Now you'll know it in a well.”",
         "Asked about poison. Not to use it. To spot it. Same question a good scout asks.", 2, 1)
     ),
     h(
@@ -277,7 +277,7 @@ const BAIZHAN: LivingTogetherPack = {
         "*The cook takes a bite, scowls harder, takes another, and leaves with three.* *Bai Zhan watches the kitchen door swing shut.* “...Won.” *Nod.* “Didn't know it was a contest.”",
         "Cook took three. Best review a cavalry cook ever got.", 2),
       o("villain", "Suggest selling it in the valley at triple price", "Sell this in the valley at triple price. Call it war-god bread.",
-        "*He frowns.* “Lie.” *Nod at the bread.* “...True bread, though.” *A long pause.* “Double price. Call it road bread. That's honest.”",
+        "*He frowns.* “Lie.” *Nod at the bread.* “...True bread, though.” *Silence.* “Double price. Call it road bread. That's honest.”",
         "Wanted to sell it as something it isn't. Talked him down to the truth. Still a good price.", 1, 0, 1)
     ),
     h(
@@ -349,7 +349,7 @@ const BAIZHAN: LivingTogetherPack = {
       thought: "Two days. Counted the carts, counted the guards. Kept counting him missing.",
     },
     guardianWon: {
-      text: "*He walks once around the fallen beast, then looks at you and nods slowly.* “Clean.” *A long pause.* “Would've held the flank. Didn't need to.” *Nod.* “Next time, take me anyway.”",
+      text: "*He walks once around the fallen beast, then looks at you and nods slowly.* “Clean.” *The quiet stretches.* “Would've held the flank. Didn't need to.” *Nod.* “Next time, take me anyway.”",
       thought: "Fought it alone and won. Proud of him. Don't like watching from the wall.",
     },
   },
@@ -390,7 +390,7 @@ const FENGZHI: LivingTogetherPack = {
         "*She calls; the captain obeys; you are driven to the wall in eleven moves.* *She closes the fan with a snap of deep satisfaction.* “It is decreed that We have won Our first duel.” *A pause.* “Without perspiring. As is proper.”",
         "He let me win my way. Eleven moves, and not a hair out of place. My kind of duel.", 1, 0, 1),
       o("villain", "Warn that delegated fighting gets princes stabbed", "Delegate your fighting and one day your captain decides who wins.",
-        "*The captain goes very still. The Princess does not.* “Yes,” *she says calmly.* “That is why We pay him more than Our brothers ever could.” *She glances at you over the fan.* “And why We watch everyone who mentions it. You, for instance.”",
+        "*The captain stops moving. The Princess does not.* “Yes,” *she says calmly.* “That is why We pay him more than Our brothers ever could.” *She glances at you over the fan.* “And why We watch everyone who mentions it. You, for instance.”",
         "He said aloud what I think every morning. I'll double the captain's wages, and watch them both.", 0, 0, 2)
     ),
     h(
@@ -728,7 +728,7 @@ const XIUYIN: LivingTogetherPack = {
         "*You fill both your sleeves and sit on a rock counting scales until the light turns gold.* *Forty pinecones, forty perfect spirals.* “...Proven,” *she says, delighted.* “Thank you for not saying it was obvious. It isn't. It's a miracle that happens to be common.”",
         "Forty for forty. He counted every scale with me and never once looked bored.", 2, 1),
       o("charm", "Hand her one that breaks the pattern", "This one's wrong. Seven and twelve.",
-        "*She takes it, alarmed, and counts twice.* *Then she looks at you with narrowed eyes.* “You snapped a scale off.” *A long pause.* “...That's cheating. Mm. Clever cheating.” *She keeps the broken one anyway.*",
+        "*She takes it, alarmed, and counts twice.* *Then she looks at you with narrowed eyes.* “You snapped a scale off.” *A breath.* “...That's cheating. Mm. Clever cheating.” *She keeps the broken one anyway.*",
         "He forged a flaw to tease me. I'll keep it in a box labelled 'evidence'.", 2),
       o("intimate", "Close her fingers around a pinecone and hold on", "For your collection.",
         "*You close her fingers around the pinecone, and don't let go.* *She looks at your hand over hers for a long moment, and doesn't count anything at all.* “...That's… not a pattern I know,” *she says faintly.*",

@@ -28,7 +28,7 @@ export const OATH_2: Record<string, MaidenOathWriting> = {
           text:
             "*She taps one white stone near the corner: alone, hemmed in on three sides, one breath of liberty left.* “Our question. This stone can be saved at the cost of the board, or given up, and the board is won. Answer honestly, Sovereign. We will know.”\n\n" +
             "“I’d give it up,” *you say,* “and make the board pay a price nobody forgets.” *You lean back.* “But it’s the wrong question, Highness. You think you’re that stone. So does Heaven. You were never on the board. You’re the other hand.”\n\n" +
-            "*The princess says nothing for a long moment. Then her jade seal taps against her lips, once, twice.* “We will request a third audience.” *When she takes the stone back, her fingertips rest on yours a breath longer than the rules allow.*",
+            "*The princess lets the silence run the length of the hall. Then her jade seal taps against her lips, once, twice.* “We will request a third audience.” *When she takes the stone back, her fingertips rest on yours a breath longer than the rules allow.*",
         },
       ],
       // II. The Lantern Festival, Rewritten
@@ -76,7 +76,7 @@ export const OATH_2: Record<string, MaidenOathWriting> = {
           title: "A Breath Apart",
           text:
             "*She sets down the brush and rises. Her golden hairpin has slipped loose beside the star maps again; she does not fix it. She crosses the observatory with the same unhurried precision she gives a treaty and stops in front of you, so close that the incense smoke must find its way around you both.*\n\n" +
-            "“Then I will not be rescued,” *she says,* “and I will not be ruled. I will choose.” *Her breath touches your jaw. For a long moment neither of you moves.*\n\n" +
+            "“Then I will not be rescued,” *she says,* “and I will not be ruled. I will choose.” *Her breath touches your jaw. Neither of you moves while the harbour bell counts out the hour.*\n\n" +
             "*A knock.* “Highness, the judges are on the stair,” *says Stewardess Ling, through the door.*\n\n" +
             "*Feng Zhi closes her eyes and steps back.* “Of course they are. We summoned them.”",
         },
@@ -95,7 +95,7 @@ export const OATH_2: Record<string, MaidenOathWriting> = {
       takeover:
         "*She stamps the tribute ledger without reading it, then slides it across to you.* “Our taxes will climb your mountain, then. We pay Our debts on time, Sovereign. Ask Our brothers.”",
       destroy:
-        "*She stands in her emptied vaults and does not raise her voice.* “Centuries of Our treasury, gone in a night. We will rebuild it, and We will remember who emptied it.” *Her eyes are perfectly cold.* “Both are matters of bookkeeping.”",
+        "*She stands in the Grand Auction Hall among the smashed lots Heaven salted for Fang Yi, and does not raise her voice.* “You have emptied the vaults he was written to buy. Every rigged lot, every rusted pot that was secretly a cauldron.” *Her jade seal taps her lips, once.* “Some of it was Ours. You did not ask which. We will rebuild what was Ours, Sovereign, and We will remember who did not ask.” *Her eyes are perfectly cold.* “Both are matters of bookkeeping.”",
     },
     swornTitle: "Princess of Jade, in your name",
     swornLine: "“I was never rescued and never ruled. I chose. I, Feng Zhi, keep my city in your name.”",
@@ -173,7 +173,7 @@ export const OATH_2: Record<string, MaidenOathWriting> = {
           text:
             "“Then let me take one thing off your hands,” *you say.* “With your leave.”\n\n" +
             "*She holds out her wrist without asking what. Your fingers find the red strand wound through her old grey thread, the one that runs toward the scorched ring and a hero’s cauldron, and you cut it the way one snips a wick.*\n\n" +
-            "*She gasps: not pain, only lightness, like a woman setting down a basket she had carried so long she forgot it was there. Then she catches your hand before you can draw it back and holds it to her cheek, a breath from her mouth, for one long moment.*\n\n" +
+            "*She gasps: not pain, only lightness, like a woman setting down a basket she had carried so long she forgot it was there. Then she catches your hand before you can draw it back and holds it to her cheek, a breath from her mouth, for the space of one held breath.*\n\n" +
             "“Mm,” *she says, very softly.* “Not in front of Lu. He’d faint.” *She lets go, and lifts the pot.*",
         },
         {
@@ -192,7 +192,7 @@ export const OATH_2: Record<string, MaidenOathWriting> = {
       takeover:
         "*She pours, her hand perfectly steady.* “So my springs brew for your mountain now. Better a tribute I send than a cauldron that simply drinks.” *A slow sip.* “Mm. I’ll seal the first jar myself.”",
       destroy:
-        "*For the first time in two hundred years, she does not pour.* “The hills will need years to grow back what you took.” *She sets the empty cup face down between you.* “So will I. Leave, young man.”",
+        "*For the first time in two hundred years, she does not pour.* “You tore up the terraces Heaven planted for that boy and left his cauldron to ring itself hungry. Mm. Good riddance.” *She sets the empty cup face down between you.* “And you never once asked me. Two centuries everyone has taken from this Sanctuary without asking. I had hoped you would be the one who didn’t.” *Her voice stays perfectly even.* “The hills will need years to grow back. So will I. Leave, young man.”",
     },
     swornTitle: "Spring Matron, in your name",
     swornLine: "“Mm. Two centuries I gave everything away. This I keep: my springs, in your name, and myself, sworn to you.”",

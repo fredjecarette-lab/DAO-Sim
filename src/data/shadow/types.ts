@@ -1,8 +1,11 @@
 // Under your shadow (game/shadow.ts): someone under your protection is threatened somewhere in the world, and your
 // real strength settles it. One kind per sort of threat; words in shadowA/shadowB.
 //
-// Placeholders: {who} the companion in danger (only for ward "companion"), {region} the region's name, {foe} the
-// foe's name (one of `foes`, picked by the game). The player is “you” (second person); {name} is his name.
+// Placeholders: {who} the companion in danger (only for ward "companion"), {they}/{them}/{their} (and {They},
+// {Their}) for that companion by gender, so the name need not come back every line; {region} the region's name
+// (“the Bamboo Hollows” mid-sentence, “The Bamboo Hollows” at the start); {foe} the foe's name (one of `foes`,
+// picked by the game); {thanks} her or his own word to you after the rescue (data/shadow/thanks.ts), set at the
+// end of a companion kind's `won` and `fled` tellings. The player is “you” (second person); {name} is his name.
 
 export interface ShadowKind {
   id: string;
@@ -10,6 +13,10 @@ export interface ShadowKind {
   title: string;
   /** "companion": one of your companions is in danger ({who}); "people": the common folk, your disciples, a caravan. */
   ward: "companion" | "people";
+  /** Companion kinds: only women can be the one in danger (a Son of Destiny's claim on a bride he was promised). */
+  women?: boolean;
+  /** Companion kinds: who this trouble fits best (their past), drawn more often; anyone fit may still be. */
+  fits?: string[];
   /** Three foes, each a short name with its article if needed, e.g. “a Bloodfang pack”, “Elder Song of the Azure Cloud Sect”. */
   foes: [string, string, string];
   /** The word that reaches you, 35-60 words, present tense: who is threatened, by {foe}, in {region}. */

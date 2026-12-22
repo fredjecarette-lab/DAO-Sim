@@ -1,9 +1,10 @@
 // Li walked together on the Spirit Walk (owner, Dec 2026): at 100, 300 and 1,000 li with the same companion,
-// a scene of the road you have shared, full screen with their painting, written into their book.
+// a scene of the road you have shared, full screen with their painting, written into their book; then at 3,000 and
+// 10,000 li (far.ts), which a daily walker reaches in days and weeks.
 import type { SpiritWalkChoice } from "../../types/game";
 
 export interface RoadMilestone {
-  li: 100 | 300 | 1000;
+  li: 100 | 300 | 1000 | 3000 | 10000;
   title: string;
   /** 110-170 words. */
   text: string;

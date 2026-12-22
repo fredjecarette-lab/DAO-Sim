@@ -610,7 +610,7 @@ export const MOMENTS: Record<string, CompanionMoment[]> = {
         "Slept in a storm. Someone else watched. He was still there when I woke. Nobody's ever still there.", { affection: 2, trust: 2 }],
       ["charm", "Tell her she's the warmest thing in the hollow", "You told the elders I'm the warmest thing in the room. In here, it's you.",
         "*She snorts against your collar.* “Liar.” *She burrows closer.* “...Maybe true. Fur helps.” *A pause.* “Don't tell anyone I'm warm. Ruin my name.”",
-        "He says I'm warm. Nobody's ever called me warm. Cold-blooded, they say. He says warm. Keeping it.", { affection: 3 }],
+        "He says I'm warm. Called me warm. Wind's turned. Cold-blooded, they say. He says warm. Keeping it.", { affection: 3 }],
       ["intimate", "Wrap your arms around her under the fur", "Wrap your arms around her beneath the cloak and hold her close.",
         "*She goes still, then settles, slow, the way an animal settles when it decides it's safe.* *Her nose is cold against your throat.* “Storm can last all night,” she murmurs. “Not complaining.” *She doesn't sniff the wind again until dawn.*",
         "Didn't check the wind once. All night. First time in seven years. That's how I know.", { affection: 3, trust: 1 }]
@@ -658,7 +658,7 @@ export const MOMENTS: Record<string, CompanionMoment[]> = {
       "Third Count of the Day",
       "*The granary stores below the Spirit Kitchen. Yan Feiyan stands among the sacks with a tally board, lips moving, counting for the third time today.* “Two thousand and six sacks, My Lord.” *He makes a mark.* “Counted thrice. Old habit.” *Gruff:* “Don't mention it. Noted. Carry on.”",
       ["noble", "Count the next row with him", "Start on the east wall. I'll take the west, and we'll compare.",
-        "*You count side by side in silence.* “...Six hundred and twelve, west wall,” you say. *He checks his board.* “Six hundred and twelve.” *A long pause.* “Nobody's ever counted with me, My Lord. They wait for me to finish. This is faster.”",
+        "*You count side by side in silence.* “...Six hundred and twelve, west wall,” you say. *He checks his board.* “Six hundred and twelve.” *A long pause.* “You counted with me, My Lord. Every name. I'll remember the number. They wait for me to finish. This is faster.”",
         "My Lord counted sacks. Like a quartermaster. Didn't make it a joke. Didn't make it a sickness. Just counted.", { affection: 2, trust: 2 }],
       ["charm", "Volunteer to be the fourth count", "I'll do the fourth count tonight, Marshal. You sleep.",
         "*He stares.* “...Fourth count.” *His mouth twitches.* “Never had a fourth count. That's a whole new count.” *He hands you the board, then takes it back.* “I'll sleep after the fourth count, My Lord. To check yours.”",
@@ -1056,7 +1056,7 @@ export const MOMENTS: Record<string, CompanionMoment[]> = {
         "Told him he's why I break swords. Out loud. Next time I'm hitting a mountain. Mountains don't ask questions.", { affection: 3 }],
       ["villain", "Hide the evidence in the Tower vault", "Give me the pieces. The Scripture Tower has a vault no smith will ever search.",
         "*She hands them over instantly.* “Co-conspirator.” *Her grin is wicked.* “Tomb, I knew you were bad.” *As you leave she calls after you,* “I'm still going to break the next one! Leave room in the vault!”",
-        "He hid my crime like he'd done it a thousand times. Maybe he has. Ten thousand years of hiding things. Useful man.", { affection: 2, awe: 1 }]
+        "He hid my crime like he'd done it a thousand times. Maybe he has. Looks young. Isn't. Useful man.", { affection: 2, awe: 1 }]
     ),
     m(
       "duguxue_m07",
@@ -1337,7 +1337,7 @@ export const MOMENTS: Record<string, CompanionMoment[]> = {
         "Sat on the stairs with Sect Master. Looked at the view. Didn't say anything. Best rest I've had.", { affection: 2, trust: 2 }],
       ["charm", "Confess you designed them", "I may have designed these stairs. In a previous life. I was young.",
         "*He turns his head and looks at you for a very long time.* “...You.” *Deadpan:* “I've been angry at a dead man for three weeks.” *He stands.* “Now I'm angry at a live one. Better. Can do something about it.” *He knocks twice on your shoulder, hard.*",
-        "Sect Master built the stairs. Ten thousand years ago. Stairs are still too many. I'll tell him every day.", { affection: 3, awe: 1 }],
+        "Founder built the stairs. Ten thousand years ago. Sect Master climbs them like he remembers laying every one. Still too many. I'll tell him every day.", { affection: 3, awe: 1 }],
       ["villain", "Suggest training recruits by making them carry him", "Make the new recruits carry you up. Builds strength. Saves your knees.",
         "*He considers it seriously.* “I'm heavy.” *Pause.* “Shield's heavier.” *Longer pause.* “...Recruits would hate it.” *The faintest twitch at the corner of his mouth.* “Good training. Bad for my dignity. I'll think about it.”",
         "Sect Master wants recruits to carry me up the mountain. Cruel. Funny. Might do it.", { affection: 2, awe: 1 }]

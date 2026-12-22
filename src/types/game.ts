@@ -620,7 +620,7 @@ export interface SpiritWalkEncounter {
   find?: { stele?: string; beast?: string };
   /** A journey's end: its spoils, granted whichever way you choose. */
   spoils?: WalkSpoils;
-  /** Li walked together: the milestone (“cid:li”) and, at 1,000 li, what they give you. */
+  /** Li walked together: the milestone (“cid:li”, 100 to 10,000 li) and, at 1,000 li, what they give you. */
   milestone?: string;
   keepsake?: { name: string; desc: string };
 }

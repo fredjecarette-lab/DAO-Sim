@@ -140,7 +140,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "Turn it back: ‘What did you see, when you let Lin Feng keep that ring?’",
         outcomeText:
-          "The mist around Yun Xi goes very still. She knew there was an old soul in the ring. She never asked what it wanted from the boy. Now she will, and she will remember who made her ask.",
+          "The mist around Yun Xi stops moving. She knew there was an old soul in the ring. She never asked what it wanted from the boy. Now she will, and she will remember who made her ask.",
         actorAwe: 4,
         actorTrust: 1,
         targetAwe: 2,
@@ -1759,7 +1759,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "Take the broken sword: ‘The Forge will make you something worthy, Xue.’",
         outcomeText:
-          "Dugu Xue goes very still at the sound of her name in your mouth. Feng Ling notices, and demands a gift of her own by dinner.",
+          "Dugu Xue holds perfectly still at the sound of her name in your mouth. Feng Ling notices, and demands a gift of her own by dinner.",
         actorJeal: 3,
         targetAff: 5,
       },
@@ -1880,7 +1880,7 @@ export const COURT_SCENES: CourtScene[] = [
       l("shuyao", "And you let her stay.", "Quiet"),
       l("yemo", "I was curious what a ghost would do with eternity. You lit lanterns for the dead no one mourned. For four centuries.", "Distant"),
       l("shuyao", "You never said thank you.", "Plain"),
-      l("yemo", "*She sets the cup down.* Empresses don't. *A long pause.* Thank you.", "Halting"),
+      l("yemo", "*She sets the cup down.* Empresses don't. *A beat.* Thank you.", "Halting"),
       l("shuyao", "...You're getting soft in this sect, Majesty.", "Faint Smile"),
     ],
     choices: [

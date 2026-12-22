@@ -24,17 +24,17 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
   linyue: [
     {
       band: "early",
-      text: "*A small linen pouch of dried chrysanthemum rests on your doorstep, tied with an uneven bow.* “Senior Brother, your spirit must be warm after breaking through... I brewed a cooling draught if your temples ache.”",
+      text: "*A small linen pouch of dried chrysanthemum rests on your doorstep, tied with an uneven bow.* “Senior Brother, your spirit must be running hot after breaking through... I brewed a cooling draught. If your temples ache. Sorry, I’ll go.”",
       thought: "His breath was steadier than last time, though I still hovered outside the door until the light dimmed.",
     },
     {
       band: "early",
-      text: "*Lin Yue peeks around the herb terrace pillar clutching a fresh roll of gauze, cheeks pink.* “Oh, you are already up! The lotus leaves in my basin shivered when you reached {realm}, so I... I brought clean cloth, just in case.”",
+      text: "*Lin Yue peeks around the herb terrace pillar clutching a fresh roll of gauze, cheeks pink.* “Oh, you’re already up! The lotus leaves in my basin shivered when you reached {realm}, so I... I brought clean cloth. Just in case.”",
       thought: "He never actually needs the bandages any more, yet he always lets me check his wrist.",
     },
     {
       band: "mid",
-      text: "*She sets a steaming bowl of lotus-root broth beside your sleeve, her fingers lingering a heartbeat longer than proper.* “The whole clinic felt your {realm} aura settle, Senior Brother. Sit down and drink before you tell me you are fine.”",
+      text: "*She sets a steaming bowl of lotus-root broth beside your sleeve, her fingers lingering a heartbeat longer than proper.* “The whole clinic felt your {realm} aura settle, Senior Brother. Sit. Drink. Then you can tell me you’re fine.”",
       thought: "My voice did not shake once when I ordered him to sit, and he actually smiled.",
     },
     {
@@ -49,7 +49,7 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     },
     {
       band: "late",
-      text: "*She presses two warm fingers straight to your wrist without asking, her gaze steady and clear.* “No fever, no torn channels, no tremor at all. Whatever sky you step onto next, I will keep my lamp lit until you are home.”",
+      text: "*She presses two warm fingers straight to your wrist without asking, her gaze steady and clear.* “No fever, no torn channels, no tremor at all. Whatever sky you step onto next, I’ll keep my lamp lit till you’re home.”",
       thought: "No one can call him mortal now, and still his heart beats faster when I lean close.",
     },
   ],
@@ -166,8 +166,8 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     },
     {
       band: "mid",
-      text: "*She crosses her arms by the arena wall, a fierce grin breaking through her usual scowl.* “The air turned heavy enough to bend my glaive tassel. {realm} suits you. Now let us see if your guard got lazy.”",
-      thought: "Forty-something marks on that stone wall, and somehow I want to carve forty more beside him.",
+      text: "*She crosses her arms by the arena wall, a fierce grin breaking through her usual scowl.* “Air went heavy. Bent my glaive tassel. {realm}.” *A grin.* “Now we see if your guard got lazy.”",
+      thought: "Every mark on that wall is a bout I lost to him, and I want the wall bigger.",
     },
     {
       band: "mid",
@@ -387,7 +387,7 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
   huaqian: [
     {
       band: "early",
-      text: "*A slender dagger holds a folded square of dark paper neatly to your desk: blade clean, angle immaculate.* “{realm}. Still quiet when you breathe. Attempt thirty-four will take more patience.”",
+      text: "*A slender dagger holds a folded square of dark paper neatly to your desk: blade clean, angle immaculate.* “{realm}. Quieter breath. Next attempt: more patience.”",
       thought: "He sensed me on the rafters half a breath sooner than last week.",
     },
     {
@@ -397,7 +397,7 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     },
     {
       band: "mid",
-      text: "*A dark silk ribbon settles lightly over your wrist as Hua Qian materialises beside your chair.* “{realm}. Every guard on the roof flinched. I did not. Come. Show me what changed.”",
+      text: "*A dark silk ribbon settles lightly over your wrist as Hua Qian materialises beside your chair.* “{realm}. Guards flinched. I didn’t. Show me.”",
       thought: "If I keep failing to kill him, I suppose I will have to stay forever.",
     },
     {
@@ -445,6 +445,7 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     },
     {
       band: "late",
+      flag: "ms_xiewuyou_4",
       text: "*He bows deeply from the waist, his obsidian fan resting flat against his palm.* “You have stepped beyond every snare they laid, brother in ink. Name the next province we turn upside down, and I will lay the stones.”",
       thought: "To stand beside a sovereign who breaks the game itself is the finest triumph a schemer can know.",
     },
@@ -567,16 +568,19 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     },
     {
       band: "mid",
+      flag: "bond_baizhan_complete",
       text: "*Bai Zhan grips your shoulder once with calloused certainty, nodding toward the high ridge.* “You took {realm} without a scratch. Good. Whenever the next rough road opens, my spear walks point for you, Brother.”",
       thought: "He taught me to write the word brother, and every step he takes honours it.",
     },
     {
       band: "late",
+      flag: "bond_baizhan_complete",
       minTale: 3, text: "*The frontier captain stands bareheaded in the settling wind, looking up at the cleared heavens before nodding firmly.* “{realm}. Furthest pass I've ever seen a man reach, Brother. Still got rations enough to walk beside you.”",
       thought: "I used to think my road ended on a bandit ridge, yet here I stand watching him redraw the map.",
     },
     {
       band: "late",
+      flag: "bond_baizhan_complete",
       text: "*He pours two plain tin mugs of hot tea beside the gate brazier and hands you the fuller one.* “Storm settled. Whole mountain feels safer tonight. Rest your legs, Brother; I have the watch.”",
       thought: "Few words are needed when a man proves himself at every milestone along the road.",
     },
@@ -694,6 +698,7 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     },
     {
       band: "mid",
+      flag: "ms_guwen_4",
       text: "*He adjusts his spectacles over an annotated ledger, mouth twitching in dry approval.* “{realm}. My folio notes that rapid ascents usually invite qi deviation; your meridians appear to have missed that lecture, Brother.”",
       thought: "Whatever storms await us down the mountain, his constitution is sounder than any medicine I could compound.",
     },
@@ -704,11 +709,13 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     },
     {
       band: "late",
+      flag: "ms_guwen_4",
       text: "*The physician lays down his brush and takes your wrist with quiet, unhurried solemnity.* “{realm}. Your pulse sounds like a deep river beneath winter ice, Brother. My folio has no chapter for this; I am glad I lived to write one.”",
       thought: "To swear brotherhood with a man who carries such power without cruelty is a rare grace.",
     },
     {
       band: "late",
+      flag: "ms_guwen_4",
       text: "*Gu Wen raises his teacup in a rare, unmistakable smile as the sky clears over the clinic roof.* “Even my oldest patients slept easier once your {realm} aura settled over the peak. Keep yourself whole, Brother; I refuse to mend legends at midnight.”",
       thought: "A clear conscience and a steady flame are all a physician needs, and tonight Cloudpeak has both.",
     },
@@ -831,16 +838,19 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     },
     {
       band: "mid",
+      flag: "bond_yanfeiyan_complete",
       text: "*Yan Feiyan hands you a dented tin cup of hot millet broth with a dry grunt of approval.* “Noted: you reached {realm} without breaking formation or losing breath. Drink up, Brother; we drill the vanguard at first light.”",
       thought: "I spent twenty years watching soft nobles spend soldiers like copper, so following a true marshal feels like breathing clean air.",
     },
     {
       band: "late",
+      flag: "bond_yanfeiyan_complete",
       text: "*The veteran stands rigid beneath the blood-red banner in the fading light, his hoarse voice thick with rare emotion.* “{realm}, Brother. Every sentry on the ridge stood taller when the clouds parted. With you at the head, my men are coming home alive.”",
       thought: "Three thousand names I carry in my memory, and tonight I finally believe the living have a wall that will not fall.",
     },
     {
       band: "late",
+      flag: "bond_yanfeiyan_complete",
       text: "*He sets two full bowls of steaming rice and braised ribs onto the camp crate between you.* “Whole province heard you step into {realm}. Eat every grain, Brother; legends still need rations before marching on heaven.”",
       thought: "No courtier's decree could buy the honour of standing on his left when the drums sound.",
     },
@@ -892,7 +902,7 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     },
     {
       band: "mid",
-      text: "*She hops down from the arena wall landing lightly on her heels, eyes bright with battle-lust.* “Entering {realm} made every sword in my rack rattle against its scabbard! Best sound I've heard all month. Come give me forty-three right now!”",
+      text: "*She hops down from the arena wall landing lightly on her heels, eyes bright with battle-lust.* “Entering {realm} made every sword in my rack rattle against its scabbard! Best sound I've heard all month. Ten bouts. Now!”",
       thought: "If he keeps climbing like this, I will have to stay on his heels just to earn the next bout.",
     },
     {
@@ -958,6 +968,7 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     },
     {
       band: "mid",
+      flag: "ms_tieshan_4",
       text: "*The veteran shield-bearer tests a gate beam with his knuckles and lets out a quiet grunt.* “Felt {realm} roll right through the ramparts, little brother. Not a single stone shifted. Means your footing's honest.”",
       thought: "I have stood behind a dozen banners, and none of them felt as solid as standing behind his.",
     },
@@ -968,11 +979,13 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     },
     {
       band: "late",
-      text: "*He plants his great iron shield upright beside the steps and bows his grey head once in solemn brotherhood.* “{realm}, little brother. Held a volcanic pass three days once, and even that felt smaller than the air around you tonight.”",
+      flag: "ms_tieshan_4",
+      text: "*He plants his great iron shield upright beside the steps and bows his grey head once in solemn brotherhood.* “{realm}, little brother. Held the Iron Gate nineteen days once. Felt smaller than the air around you tonight.”",
       thought: "Heaven wanted me dead shielding a boy's glory, yet here I stand watching my brother touch the sky.",
     },
     {
       band: "late",
+      flag: "ms_tieshan_4",
       text: "*Tie Shan ladles two generous bowls from a simmering camp kettle and sets the bigger one before you.* “Sky's quiet now. Sit on the wall with me a spell, little brother; quiet watches are best shared.”",
       thought: "A man does not need speeches when the broth is warm and the brother beside him is unbreakable.",
     },
@@ -1095,6 +1108,7 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     },
     {
       band: "mid",
+      flag: "ms_yanluo_4",
       text: "*Yan Luo steps into the lantern light resting one hand lightly on his hilt, his tone measured and grave.* “{realm} recorded, sworn brother. Should any righteous hypocrite appeal your ascent, I am happy to hear their case personally.”",
       thought: "He never treats me as mere steel, and I would carve through an army to keep his ledger balanced.",
     },
@@ -1105,6 +1119,7 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     },
     {
       band: "late",
+      flag: "ms_yanluo_4",
       text: "*Yan Luo pours two exact measures of abyssal blood-wine and slides one across the stone bench.* “No interruptions tonight; I finished sharpening early when the clouds split for {realm}. Drink, brother; we have a court to judge tomorrow.”",
       thought: "Rarely do I laugh out loud, yet watching fate lose its nerve at his feet almost tempts me.",
     },
@@ -1227,16 +1242,19 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     },
     {
       band: "mid",
+      flag: "ms_lingxiao_4",
       text: "*Ling Xiao pours two clean cups of tea beside the Go board and gives a dry, understated nod.* “{realm}. I noticed the horizon shifted half a hair. Adequate field presence, sworn brother.”",
       thought: "Nobody ever catches my jokes except him, which makes drinking with him restful.",
     },
     {
       band: "late",
+      flag: "ms_lingxiao_4",
       text: "*He stands beneath the scorched banner with both fists clasped in the oldest military salute of the Upper Court.* “{realm}. I watched cloud legions march for two centuries and never saw a single man steady the sky the way you just did, brother.”",
       thought: "I survived their sealed death-order to witness this night, and every scar along the way was worth it.",
     },
     {
       band: "late",
+      flag: "ms_lingxiao_4",
       text: "*Ling Xiao places the first black stone calmly onto the star-point and smiles without restraint.* “Heaven heard your {realm} crossing, and the armies are quiet tonight. Sit, brother. Let us play the next game out to the very last stone.”",
       thought: "To march beside a leader who brings his soldiers home is the truest victory I have ever known.",
     },
@@ -1260,11 +1278,13 @@ export const BREAKTHROUGH_NOTES: Record<string, BreakthroughNote[]> = {
     },
     {
       band: "mid",
+      flag: "ms_moqing_4",
       text: "*Two leisurely finger-taps sound against a folded star-chart tucked beside your tea saucer.* “Slow rhythm tonight, sworn brother: good news across the whole meridian. Your {realm} crossing just gave three smug diviners a dreadful headache.”",
       thought: "I am only human enough to enjoy watching prophecy stub its toe against his stride.",
     },
     {
       band: "late",
+      flag: "ms_moqing_4",
       minTale: 3, text: "*Mo Qing removes his blindfold briefly to gaze up at the parted firmament, his smile quiet and profound.* “{realm}. There is a wide, bright space in the sky tonight where no scripture ever inked a line. Well climbed, brother.”",
       thought: "For seven hundred years I feared the last page, and now I see there is no last page at all.",
     },

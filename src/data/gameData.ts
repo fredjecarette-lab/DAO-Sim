@@ -1135,7 +1135,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       destroy: {
         title: "Drain the Lotus Basin",
         summary:
-          "You drain the lotus basin his followers sealed and swallow the spring-core they hoarded, and the luck pouring off Lin Feng thins to a trickle, for now. The springs will take a season to fill again, and the valley will remember who emptied them.",
+          "You drain the sealed basin where the Script pooled Lin Feng’s luck and swallow the spring-core his followers hoarded, and the fortune pouring off him thins to a trickle. The valley’s own springs run on untouched; what you emptied was the Script’s well, not theirs.",
         stones: 195,
         herbs: 4,
         dread: 28,
@@ -1189,7 +1189,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       destroy: {
         title: "Shatter the Gorge & Plunder Its Veins",
         summary:
-          "You collapse the tunnels Chu Tianming's backers dug and seize every Blood Orchid and Spirit Stone in their stores. His peach blossoms wilt on the branch, and the Gorge's patrons learn what backing him costs.",
+          "You collapse the tunnels Chu Tianming’s backers dug to feed his fortune and seize every Blood Orchid and Spirit Stone in their stores. His peach blossoms wilt on the branch; the Gorge’s people wake to find their springs still warm and his patrons’ purses empty.",
         stones: 350,
         herbs: 6,
         dread: 42,
@@ -1243,7 +1243,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       destroy: {
         title: "Empty the Grand Auction Treasury",
         summary:
-          "Your vanguard storms the vaults and carries off centuries of mercantile wealth in one chaotic night, and Fang Yi's treasures with it.",
+          "Your vanguard storms the Grand Auction’s sealed treasury, where the Script banked Fang Yi’s lucky windfalls, and carries it off in one night. The market stalls open at dawn as they always have; only the hero’s purse is gone.",
         stones: 560,
         herbs: 6,
         dread: 58,
@@ -1297,7 +1297,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       destroy: {
         title: "Uproot the Primordial Herb Vein",
         summary:
-          "You raid the herb terraces Heaven's favourite was given and carry off a mountain of rare herbs. Heaven's cauldron rings like a struck bell and goes hungry; the hills will need years to grow back what you took.",
+          "You uproot the vein Heaven planted to ripen its favourite’s pills and carry off a mountain of rare herbs from his terraces. Heaven’s cauldron rings like a struck bell and goes hungry; the village gardens below were never part of the vein, and you leave them be.",
         stones: 820,
         herbs: 11,
         dread: 76,
@@ -1341,7 +1341,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       takeover: {
         title: "Win the Unwritten Duel & the Queen's Alliance",
         summary:
-          "Qin Haoran falls in three strokes before the frozen court, in a bout no star bothered to write; he rises with his destined duel still ahead of him and half his nobles gone. When they turn to you instead, Queen Leng Shuang meets your eyes, decides she prefers an ally she chose to a consort she was assigned, and binds Frostveil to Cloudpeak.",
+          "Qin Haoran is beaten on the lake of the ninth snowfall, before the frozen court, in a bout no star bothered to write; he rises with his destined duel still ahead of him and half his nobles gone. When they turn to you instead, Queen Leng Shuang meets your eyes, decides she prefers an ally she chose to a consort she was assigned, and binds Frostveil to Cloudpeak.",
         stones: 720,
         influence: 52,
         righteous: 6,
@@ -1351,7 +1351,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       destroy: {
         title: "Shatter the Astral Star-Vein",
         summary:
-          "You break the core altar that fed the frozen palace's chosen son and harvest its radiant stones while the outer glaciers groan. No star chart predicted that, and the court that sheltered him will not soon forget it.",
+          "You break the star-vein altar that fed the frozen palace’s chosen son and harvest its radiant stones while the outer glaciers groan. No star chart predicted that. The steppe’s herders and the Queen’s court keep their hearths; it is the Script that has lost its grip on Frostveil.",
         stones: 1200,
         herbs: 12,
         dread: 98,
@@ -1405,7 +1405,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       destroy: {
         title: "Raze the Forges & Melt the Treasury",
         summary:
-          "You sack the forges that armed the war-god's legion and drain their vein in crimson flame. His army marches to the promised battlefield with blunt blades and empty purses, and the Wastes count the cost for years.",
+          "You sack the forges the Script lit for the war-god’s legion and drain their vein in crimson flame. His army marches to the promised battlefield with blunt blades and empty purses; the Wastes’ widows and smiths, who never wanted his war, keep their homes.",
         stones: 1850,
         herbs: 15,
         dread: 135,
@@ -1459,7 +1459,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       destroy: {
         title: "Consume the Abyssal Core",
         summary:
-          "You ignite the violet spires and devour centuries of condensed nether essence, and the demon-blood in Ye Xuan's veins burns low, for now.",
+          "You ignite the violet spires where the Script stored Ye Xuan’s awakening and scatter the centuries of nether essence it hoarded for him, and the demon-blood in his veins burns low. The Citadel’s streets go on as before; only its chosen son is poorer.",
         stones: 2550,
         herbs: 18,
         dread: 175,
@@ -1513,7 +1513,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       destroy: {
         title: "Devour the Citadel's Immortal Vein",
         summary:
-          "You burn the Tribunal's vein-ledgers in violet fire and seize the treasury that paid for three thousand years of verdicts. The Citadel's lamps dim for a season, and every hero the Tribunal ever planted feels the draught.",
+          "You burn the Tribunal’s vein-ledgers in violet fire and seize the treasury that paid for three thousand years of verdicts. Every hero the Tribunal ever planted feels the draught; the Citadel’s people, who paid for those verdicts, feel lighter.",
         stones: 3600,
         herbs: 24,
         dread: 230,
@@ -1567,7 +1567,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       destroy: {
         title: "Collapse the Astrolabe Pillars",
         summary:
-          "You break the astrolabe pillars Heng used to bind the charts and wrench their stored essence out. Every chart in the Court goes dark at once; it will be a long while before anyone reads a destiny there again.",
+          "You break the astrolabe pillars Heng used to bind the charts and wrench their stored essence out. Every chart in the Court goes dark at once. The stargazers who served it step out into an ordinary night, unharmed and, for the first time, unread.",
         stones: 4800,
         herbs: 30,
         dread: 290,
@@ -1621,7 +1621,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       destroy: {
         title: "Swallow the Eclipse Core",
         summary:
-          "You devour the blood-core the Echo Legion fed on, and the Eclipse's armies starve in their ranks. Terror echoes through every immortal court, and the Abyss stands empty of everything but its own red sky.",
+          "You devour the blood-core the Script used to raise the Echo Legion, and its borrowed armies fall silent in their ranks. Terror echoes through every immortal court; the Abyss’s own people stand under their red sky, free of a war that was written for them.",
         stones: 6800,
         herbs: 38,
         dread: 380,
@@ -3160,6 +3160,50 @@ function computeEconomyRates(state: GameState) {
   };
 }
 
+/** A realm maiden who keeps her own realm, in her own voice: allied to you, or paying you tribute. */
+const MAIDEN_DOMAIN_LINES: Record<string, { allied: string; dominated: string }> = {
+  yunxi: {
+    allied: `“The mist has stopped hiding the terraces from you. I did not tell it to. Climb up when you can; I have saved you the fifty-fourth step.”`,
+    dominated: `“Your seal hangs above mine on the gate, and the valley is fed. I keep telling the mist that is the same thing as being free. It does not believe me either.”`,
+  },
+  chilian: {
+    allied: `“The Gorge drinks to your banner every night now, boy, and the Truth Spring hasn’t caught one of them lying. Come and sit in it. I dare you.”`,
+    dominated: `“Tribute, he says, and then sends the stones back as wages for my girls.” *A grin.* “You’re a terrible conqueror. Come and be terrible at it closer.”`,
+  },
+  lengshuang: {
+    allied: `“Frostveil holds the North Pass in your name and Ours. The hearth in the warm room is lit. That is all.”`,
+    dominated: `“Your seal stands above Ours in the citadel, and no crew has gone hungry this winter. We have decided to permit it. Come north and be thanked properly.”`,
+  },
+  fengzhi: {
+    allied: `“The Metropolis has entered your name in the Golden Ledger under ‘Assets, irreplaceable.’ We wrote it Ourself. Come and audit it.”`,
+    dominated: `“Tribute is only a contract with worse manners, darling. We are renegotiating it every time you visit. Visit more.”`,
+  },
+  xuanji: {
+    allied: `“Mm. The Sanctuary’s gate is open to you, young man, and so is the kettle. Nobody is judged before tea, not even you.”`,
+    dominated: `“Your seal on our gate, and every orphan in the valley fed by it. I’ve stopped minding the seal. Come up; the second cup is yours.”`,
+  },
+  fengling: {
+    allied: `“Banner beside banner, villain, and the Wastes still mine. Best terms I ever signed. Come and drink to them before I start counting what you owe me.”`,
+    dominated: `“Tribute paid, counted twice, by me. You’re my creditor, not my master.” *A grin.* “Come collect in person. I’ll argue every coin.”`,
+  },
+  yemo: {
+    allied: `“The Abyss is open to you, villain, every door and every knife. Do walk in it often; We have had your chair dusted.”`,
+    dominated: `“Cloudpeak gets the vaults. It does not get Us.” *A slow smile.* “Come down and try anyway. We should enjoy watching.”`,
+  },
+  huaqing: {
+    allied: `“The Cloud Throne has an ally who does not want its chair. It is so refreshing that I have had a second one built. Come and sit in it.”`,
+    dominated: `“Tribute.” *Dry.* “I am counting it carefully, Sovereign. I am counting you more carefully still. Come up and be counted.”`,
+  },
+  xinglan: {
+    allied: `“I read four hundred endings for us and none of them was this. I’ve stopped reading. Come up the stair and surprise me.”`,
+    dominated: `“Your seal above mine, very well drafted. I resent that.” *Primly:* “Come and draft the next one in person. I have notes.”`,
+  },
+  chiyue: {
+    allied: `“My exiles drink to you on every island, boy, and I’ve stopped telling them not to. Climb up. The wine is old and so am I.”`,
+    dominated: `“Tribute, from me. Three Monarchs never dared ask.” *She laughs.* “Come and spend it where I can watch what you buy.”`,
+  },
+};
+
 export function getCompanionLine(
   c: Companion,
   alignType: AlignmentInfo["type"],
@@ -3175,10 +3219,13 @@ export function getCompanionLine(
     return `“A man's oath isn't measured by pretty speeches. Call on me whenever the mountain storms gather.”`;
   }
   if (c.staysInDomain && c.domainStatus === "dominated") {
-    return `“You took my realm, then gave it back to its people. I still haven't decided whether to thank you or watch you more closely. Sit; I'll do both.”`;
+    return (
+      MAIDEN_DOMAIN_LINES[c.id]?.dominated ??
+      `“You took my realm, then gave it back to its people. I still haven’t decided whether to thank you or watch you more closely. Sit; I’ll do both.”`
+    );
   }
   if (c.staysInDomain && c.domainStatus === "allied") {
-    return `“My realm owes its peace to your banner. Stay awhile in my pavilion; the tea is warm, and my gratitude runs deeper still.”`;
+    return MAIDEN_DOMAIN_LINES[c.id]?.allied ?? `“My realm owes its peace to your banner. Stay a while; the door is open to you.”`;
   }
   if (c.romanceStage === "Corrupted Thrall") {
     return `“Let the world call you whatever it likes. I chose you with my eyes open, and I would choose you again.”`;

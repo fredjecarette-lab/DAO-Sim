@@ -129,6 +129,42 @@ export const REALM_HALL_STARFALL_CELESTIAL_COURT: RealmHallDef = {
       stage: "wed",
       text: "“A list?” *She lies back on the star-cushions under the open dome, considering.* “Your kisses. Still, after all this time; it’s outrageous. Which side of the bed you’ll take; you change it to spite me. Whether you’ll laugh at my jokes or only look at me in that way that’s worse.” *Her cold, clever fingers find the edge of your sleeve and begin, quite slowly, to undo it.* “What your hands will do next. That one I’ve stopped trying to read altogether.” *She tilts her face up to yours, a pleased flush across her cheeks, the meteors falling silver behind her.* “Five hundred years I knew the end of everything, husband. Tonight I’d like not to know the end of this.” *She pulls you down by the sleeve.* “Begin anywhere. Surprise me.”",
     },
+    // Asked only when they hold (game/realmHall.ts topicShown): how Heaven's Daughter left the Script (ch10), her couple.
+    {
+      id: "xinglan_t_chain",
+      title: "The pale ring on her wrist",
+      stage: "sworn",
+      req: { anyFlag: ["xing_lan_unbound"] },
+      text: "*She turns her wrist up in the starlight. Where the golden chain sat for five hundred years there is a band of paler skin, fading at the edges like a tide line.* “Rou measures it every morning. It’s narrower by a hair each week.” *She sounds like a scholar reporting a comet.* “When it’s gone, there will be nothing on me that Heaven put there. I’ll be a woman who gets older and freckles in summer and has to squint at small print.” *She drops the wrist into her lap.* “I begged that chain off for a century. Every reading I did, I looked for the day it broke. I never once found you in any of them.” *A small, cool smile.* “You weren’t written. So you couldn’t be foreseen. So when you cut it, the sky had nothing to say.” *She tilts her head.* “It was the quietest moment of my life. I’d like another one, please. Sit there and say nothing I can predict.”",
+    },
+    {
+      id: "xinglan_t_market",
+      title: "Two coppers short",
+      stage: "sworn",
+      req: { anyFlag: ["xing_lan_harvested"] },
+      text: "“I asked you to take it.” *She says it firmly, as if someone had argued.* “Heaven’s fortune, five hundred years of it, poured into me like wine into a cup nobody asked. I asked you to take it and keep it where the sky can’t reach, and you did.” *She holds up two copper coins.* “I went to the river market yesterday. Nothing happened. No prince fell off his horse at my feet; no hermit pressed a sword into my hands; no comet. A fishwife shortchanged me by two coppers.” *She sets them on the table between you with great ceremony.* “I’m going to have them set in silver. The first thing that ever happened to me by accident.” *Then, more quietly:* “You’re carrying it, though. All that luck. I read your star last night and it’s heavier.” *She lays her cool hand over yours.* “Tell me when it’s too much. I know exactly what it weighs.”",
+    },
+    {
+      id: "xinglan_t_lies",
+      title: "This week’s omens",
+      stage: "sworn",
+      req: { anyFlag: ["xing_lan_allied"] },
+      text: "*Her desk is buried in star-charts, every one annotated in two inks: hers in silver, and yours, in black, rather worse.* “This one’s your death in battle,” *she says, tapping it.* “Very affecting. Heaven read it twice.” *Another.* “Your repentance, with a comet. And this one is a goat. I drew it to see whether anyone was checking.” *She leans back, enormously pleased.* “Nobody was.” *She folds her hands.* “Two readers, one Script. Five hundred years I told the Court exactly what Heaven wanted, beautifully, in perfect metre. Now I lie to Heaven in the same metre and it never notices the difference.” *A cool, sidelong look.* “I was always very good at my work, {name}. I simply never had a client I liked.” *She slides a blank chart across to you.* “Your turn. Make it something dreadful. Mo Qing has started reading them for fun.”",
+    },
+    {
+      id: "xinglan_t_funeral",
+      title: "Her own funeral",
+      stage: "sworn",
+      req: { anyFlag: ["ch10_xing_lan_ended"] },
+      text: "“I went to my own funeral.” *She says it as one might mention a pleasant dinner.* “Third row, veiled. Mo Qing gave the eulogy; he was very good. He said I had read the end of every story but my own.” *She turns her teacup.* “I cried twice. I’d no idea he thought that about me.” *She sets the cup down.* “You staged it beautifully. The Script closed my book and stopped watching, because nobody writes about a dead woman.” *She looks out at the astrolabes turning in the void.* “For five hundred years every hour of my life was on a page somewhere. Now there are no pages. I sat in the observatory last night for three hours doing nothing, and nothing recorded it.” *A small, astonished laugh.* “I’ve never had so much privacy. I don’t know what to do with it. Stay a while and help me waste some.”",
+    },
+    {
+      id: "xinglan_t_chiyue",
+      title: "Same step, next month",
+      stage: "pact",
+      req: { partner: "chiyue" },
+      text: "*There is a jar of candied hawthorn on the observatory desk, half empty, and a goblet of scarlet glass she plainly did not buy.* “She brings them,” *she says, without looking up.* “Every month. Same step at the top of my stair. We argue about mountains.” *She turns a page.* “Heaven’s favourite daughter and Heaven’s oldest enemy. The Script wrote her death and my wedding three lines apart. I used to read those lines and think they were about different women.” *She finally looks up, cool and slightly flushed.* “She tells me I correct people too much. I tell her she sends mountains as greetings. Then she brings hawthorn, and I correct the way she plants lilies, and she lets me.” *A pause.* “I can’t foresee her any more than I can you. Two unforeseeable people, {name}. I used to think that would be frightening. It’s mostly very loud.”",
+    },
   ],
 
   strolls: [
@@ -155,7 +191,7 @@ export const REALM_HALL_STARFALL_CELESTIAL_COURT: RealmHallDef = {
     {
       id: "xinglan_s_breakage",
       placeId: "terraces",
-      text: "*At dawn Astral Archivist Lian meets you at the head of the terraces with the harvest ledger and an expression of great innocence.* “Nine crates for Cloudpeak, my lord. And three pieces lost to breakage.” *Behind the archivist an extractor flings a bright shard over the edge into the void.* *Xing Lan watches it fall, sparkling, for a long time.* “Breakage,” *she agrees gravely, and signs.* *When the archivist has gone she leans close to you.* “They think I don’t know. It’s the only lie on the Court’s books I’ve ever enjoyed reading. Don’t you dare correct it.”",
+      text: "*At dawn Astral Archivist Lian meets you at the head of the terraces with the harvest ledger and an expression of great innocence.* “Nine crates for Cloudpeak, my lord. And three pieces lost to breakage.” *Behind the archivist an extractor flings a bright shard over the edge into the void.* *Xing Lan watches it fall, sparkling, until it is smaller than any star she has catalogued.* “Breakage,” *she agrees gravely, and signs.* *When the archivist has gone she leans close to you.* “They think I don’t know. It’s the only lie on the Court’s books I’ve ever enjoyed reading. Don’t you dare correct it.”",
     },
     {
       id: "xinglan_s_ricecake",

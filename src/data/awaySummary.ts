@@ -10,6 +10,11 @@ import { SPIRIT_PETS } from "./skills/milestones";
 import { levelForXp } from "./skills/xp";
 import { layerLabel, layerOf } from "./cultivation/layers";
 import { parseAcupoint } from "./cultivation/meridians";
+import { REALM_NAMES_SHORT } from "./cultivation/names";
+import { CULTIVATION_TUNING } from "./cultivation/tuning";
+import { AWAY_FALLBACK, AWAY_VOICES, type AwayKind } from "./awayVoices";
+import { mateMap, getWork } from "../game/workTogether";
+import { currentSeason } from "../game/seasons";
 
 export interface AwaySummary {
   elapsedText: string;
@@ -35,6 +40,37 @@ export interface AwaySummary {
   /** Things waiting for the player. */
   readyHerbs: number;
   readyMissions: number;
+  /** One line from whoever walked or worked beside you (else the one closest to you) about the biggest thing that
+   *  happened; without a companion, the narrator's. Story text: personalize it where it is shown. */
+  voice?: { companionId?: string; name?: string; text: string };
+}
+
+/** The biggest thing that happened while you were away, for the line someone says about it. */
+interface AwayEvent {
+  kind: AwayKind;
+  vars: Record<string, string>;
+}
+
+/**
+ * Who speaks: the one you walked with, if you walked; else the one working beside you at the craft that rose (or at
+ * the hunt, when the hunt is the news); else whoever is closest to you at Cloudpeak. Never a realm sovereign (she is
+ * on her own throne) or anyone estranged.
+ */
+function awayVoice(after: GameState, ev: AwayEvent, skill?: string): AwaySummary["voice"] {
+  const here = (after.companions ?? []).filter((c) => c.recruited && !c.staysInDomain && !c.strained);
+  const mates = mateMap(getWork(after));
+  const byId = (id?: string) => (id ? here.find((c) => c.id === id) : undefined);
+  const closest = [...here].sort((a, b) => b.affection + b.trust - (a.affection + a.trust))[0];
+  const walker = ev.kind === "walk" ? byId(after.walkWith) : undefined;
+  const worker =
+    byId(skill ? (mates as Record<string, string | undefined>)[skill] : undefined) ??
+    (ev.kind === "hunt" || ev.kind === "fell" ? byId(mates.hunting) : undefined);
+  const who = walker ?? worker ?? byId(after.walkWith) ?? closest;
+  const fill = (line: string) => line.replace(/\{(realm|skill|n|season)\}/g, (m, k: string) => (k === "season" ? currentSeason() : ev.vars[k] ?? m));
+  // A walk told by someone who was not on the road with you is the narrator’s.
+  const line = who && !(ev.kind === "walk" && who.id !== after.walkWith) ? AWAY_VOICES[who.id]?.[ev.kind] : undefined;
+  if (who && line) return { companionId: who.id, name: who.name, text: fill(line) };
+  return { text: fill(AWAY_FALLBACK[ev.kind]) };
 }
 
 function diffLines<K extends string>(
@@ -93,7 +129,8 @@ export function buildAwaySummary(
     const eaten = at.foodEaten - bt.foodEaten;
     gains.unshift(`Hunted: ${(at.kills - bt.kills).toLocaleString()} creatures slain${eaten > 0 ? `, ${eaten} dishes eaten` : ""}`);
   }
-  if (bt && at && at.deaths > bt.deaths) gains.unshift("Fell back from the hunt: out of food. Cook more or hunt something easier.");
+  const fell = Boolean(bt && at && at.deaths > bt.deaths);
+  if (fell) gains.unshift("Driven back from the hunt, provisions spent · more dishes, or gentler ground");
   // The Spirit Walk, walked while away (game/walkEngine.ts).
   const walked = (after.spiritWalkSteps ?? 0) - (before.spiritWalkSteps ?? 0);
   if (walked > 0) {
@@ -132,7 +169,29 @@ export function buildAwaySummary(
     if (bc.toxicity >= 1 && ac.toxicity < bc.toxicity - 1) cultivation.push(`Pill toxicity eased ${Math.round(bc.toxicity)} → ${Math.round(ac.toxicity)}`);
     if (ac.reserve > bc.reserve + 1) cultivation.push(`Dantian reserve +${Math.floor(ac.reserve - bc.reserve).toLocaleString()} Qi`);
   }
+  // The biggest news, for the line someone says about it.
+  const layerBefore = layerOf(before.realmIndex, before.qi);
+  const layerAfter = layerOf(after.realmIndex, after.qi);
+  const stage = CULTIVATION_TUNING.stageNames[layerAfter];
+  const realmName = REALM_NAMES_SHORT[after.realmIndex] ?? "";
+  const levelled = SKILL_ORDER.find((sk) => levelForXp(after.skillXp?.[sk] ?? 0) > levelForXp(before.skillXp?.[sk] ?? 0));
+  const kills = bt && at ? at.kills - bt.kills : 0;
+  const ev: AwayEvent | null = fell
+    ? { kind: "fell", vars: {} }
+    : after.realmIndex > before.realmIndex
+      ? { kind: "rise", vars: { realm: realmName } }
+      : after.realmIndex === before.realmIndex && layerAfter > layerBefore
+        ? { kind: "rise", vars: { realm: stage ? `${stage}-stage ${realmName}` : realmName } }
+        : levelled
+          ? { kind: "level", vars: { skill: SKILL_DEFS[levelled].name, n: String(levelForXp(after.skillXp?.[levelled] ?? 0)) } }
+          : kills > 0
+            ? { kind: "hunt", vars: { n: kills.toLocaleString("en-GB") } }
+            : walked > 0
+              ? { kind: "walk", vars: { n: walked.toLocaleString("en-GB") } }
+              : { kind: "quiet", vars: {} };
+  const voice = ev ? awayVoice(after, ev, levelled) : undefined;
   return {
+    voice,
     elapsedText,
     cultivation,
     qiGained: Math.max(0, Math.floor(after.qi - before.qi)),

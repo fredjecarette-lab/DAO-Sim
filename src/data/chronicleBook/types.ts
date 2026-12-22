@@ -12,4 +12,9 @@ export interface ChronicleBookText {
   beats: Record<string, string>;
   /** Per `${beatId}:${choiceIndex}`: the choice you made and what came of it. */
   choices: Record<string, string>;
+  /**
+   * Per `${beatId}@${flag}`: the scene retold as an earlier choice left it (the beat's `variants`, same flag). It
+   * replaces the beat's retelling when the story played that variant, so the book never prints the in-game narration.
+   */
+  variants?: Record<string, string>;
 }

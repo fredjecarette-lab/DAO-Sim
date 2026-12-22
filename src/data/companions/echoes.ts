@@ -2148,7 +2148,7 @@ export const ECHO_ARRIVALS: Record<string, string> = {
   lingxiao:
     "Ling Xiao comes to the Mountain Gate alone, in full marshal's armour, and sets his starsteel halberd point-down on your threshold. He kneels, not to you but to the ground, as he means to. Then he looks up, and his calm cracks for one breath. “I was ordered to die for Jiang Wuya, killed by you,” he reports. “I have read the order. I have also, it seems, already lost ninety-nine games of Go to you. Report: I do not understand that.”",
   moqing:
-    "A blindfolded man in star-embroidered robes arrives at the Mountain Gate at the hour of the rat, carrying an astrolabe and a teapot, and walks straight to you through the dark. “Forgive the hour, young master. Your star only rises at midnight.” He bows, deeper than any oracle bows. “It has risen three times now, by my count. My name is Mo Qing. I have been keeping your surname, and I believe I have kept it for you before.”",
+    "A blindfolded man in star-embroidered robes arrives at the Mountain Gate at the hour of the rat, carrying an astrolabe and a teapot, and walks straight to you through the dark. “Forgive the hour, young master. Your star only rises at midnight, and it has risen more often than any young man's should.” He bows, deeper than any oracle bows. “My name is Mo Qing. I have been keeping a surname for someone. I begin to think it was yours.”",
   huaqing:
     "The Cloud Throne's hall is so vast that clouds drift between its pillars. Empress Hua Qing watches you cross the whole length of it, then holds out her ringed hand before you have reached the throne. “Which is poisoned?” A pause. “None. You were going to say none.” Her perfectly straight face cracks by a hair. “That game only works once, Sovereign. Sit. Do not flatter me. Apparently, I'd know.”",
   xinglan:
@@ -2159,7 +2159,7 @@ export const ECHO_ARRIVALS: Record<string, string> = {
 
 /** "The Script remembers": shown under each main-story chapter (1–12) after a rebirth. */
 export const CHAPTER_ECHOES: Record<number, string> = {
-  1: "The Script remembers this chapter. It has written the ruin, the rain and the girl with the black thread before, and it has seen this soul walk out of the ashes once already. This time it sends the torches up the mountain an hour earlier, and finds you waiting on the steps.",
+  1: "The Script remembers this chapter. It has written the ruin, the rain and the girl with the knot in her thread before, and it has seen this soul walk out of the ashes once already. This time it sends the torches up the mountain an hour earlier, and finds you waiting on the steps.",
   2: "The Script remembers the Azure Mist tournament, and the villain who did not lose it. It has rewritten the scene three times since: a sharper genius, a louder ring, an old soul in it who whispers your name before the first bout. The crowd will cheer for Lin Feng as written. Heaven is no longer sure what they will be cheering at.",
   3: "The Script remembers the hot springs, the peach-blossom wanderer and the assassin who never finished her contract. It has hired a better blade this time, and a prettier heir. In the margin, in ink that keeps smearing, someone has written: the last one fell in love with him too.",
   4: "The Script remembers the auction where the hero's treasure went to the wrong man. Lot Forty-One has been moved, the bidding paddles recounted, and the trash young master's heavenly eye polished until it gleams. Heaven has learned you will be in the room. It has not learned what to do about that.",
@@ -2172,3 +2172,65 @@ export const CHAPTER_ECHOES: Record<number, string> = {
   11: "The Script remembers every Son of Destiny you broke, harvested or set free, and calls them all back as Echoes, as it did before. But this time the Echoes remember too. Some of them salute you before they draw their swords, and Heaven does not know whose correction that is.",
   12: "The Script remembers the Pen of Heaven, and the hand that closed around it. The Scribe has written this ending ten thousand ways since you turned the Wheel, and in every draft the last line is missing. It has begun, very quietly, to leave the final page blank, in case you mean to write it again.",
 };
+
+/**
+ * The same openings for a soul that has turned the Wheel more than once: [second rebirth, third and every one after].
+ * The first rebirth reads CHAPTER_ECHOES. Pick with `chapterEcho(n, pastLives.length)` once this is merged like
+ * CHAPTER_ECHOES (index.ts) and read where the scroll opens a chapter (StoryScene).
+ */
+export const CHAPTER_ECHO_CYCLES: Record<number, [string, string]> = {
+  1: [
+    "The Script remembers this chapter twice over now. The torches come up the mountain before dusk this time, and the Lin clan's swordsmen have been told your face. They find a girl already drinking water on your steps, and a man beside her who looks as if he has been waiting for them since the last life.",
+    "The Script no longer bothers to set the scene. The ruin, the rain, the torches and the girl are laid out like props from a box, a little worn at the corners. Lin Yue looks up at you from the stair as if she half remembers the next line, and the knot in her thread is already loose.",
+  ],
+  2: [
+    "The Script has rewritten the Azure Mist tournament again, and this time Elder Mo wakes in the ring before the first bout and refuses, for one long breath, to speak. Then he whispers the cue he was given. His voice shakes on it, like a man reading a eulogy for someone standing in front of him.",
+    "The tournament is staged once more, the banners hung, the crowd assembled. Some of the valley elders have begun to bet against the hero before the bell, and nobody can say why. In the ring, Elder Mo's smoke flinches toward the wall when you walk in.",
+  ],
+  3: [
+    "The Script remembers the Gorge, the peach blossoms and the assassin, and this time it hires two. They arrive on the same night of the lantern festival, find each other at your window, and fall to arguing over whose contract has precedence. You have already poured three cups.",
+    "The assassin's contract is drafted again, in a weary hand. Hua Qian reads it under the lantern, frowns at a clause she has never seen before, and sets it on your table as if returning something you dropped. The peach blossoms over the Gorge fall a little earlier every life.",
+  ],
+  4: [
+    "The Script remembers Lot Forty-One, and this life it hides the hero's treasure in a lot with no number at all. The auctioneer cannot find it in his own catalogue. Liu Qing can; she sells you its location before dawn, and does not quite know why she is laughing.",
+    "The Metropolis prepares its famous humiliation for the third time, or the fourth. The heiress arrives at the banquet with her answer written out in advance, and the trash young master's heavenly eye opens on schedule, sees you, and blinks.",
+  ],
+  5: [
+    "The Script remembers its first Correction failing twice, and this time the handwriting over your Golden Core starts before your core does. The Scribe's brush is heavier, and slower, and there is a smear in the second line where the hand that holds it has paused.",
+    "The sky over Cloudpeak darkens into characters as it always does. Your people look up at them, then at you, and go back to work. The Correction is written in full, and nobody it was written for is frightened of it any more.",
+  ],
+  6: [
+    "The Script remembers the frozen duel twice now, and writes the lake a hand thicker each life. Under the glacier the Frost Emperor's shade is already kneeling when the tomb doors open, as if he never got up after the last time.",
+    "The prophecy of Frostveil is read out again, by a herald who stumbles over the bride's name. Leng Shuang has stopped listening before the second line. In the tomb, the shade has swept the snow from the stair for you.",
+  ],
+  7: [
+    "The Script gives Duan Lie his war-god's memories again, and this time the dreams come with a face in them that he cannot hate however hard he tries. He wakes shouting a gate's name. Yan Ming hums a song in her sleep about a fold no living smith has seen.",
+    "The war-god marches again with twelve banners in perfect order, toward a battle the Script has fought so many times the plain is worn bare. Feng Ling's mercenaries pack for home before the horns, out of habit.",
+  ],
+  8: [
+    "The Script remembers the eclipse, the coup and the smile, and gives Cardinal Yin a third plan in case the second fails. It does not help. Empress Ye Mo has laid two places for dinner a month before the eclipse, and Shu Yao's lantern burns steady the moment you come through the gate.",
+    "The Velvet Abyss plays its coup through again like a well-worn opera. The ghost lanterns know their cues. Ye Xuan, as he draws his sword, looks for once at the man who raised him instead of the throne.",
+  ],
+  9: [
+    "The Script remembers the Upper Tribunal falling twice, and Patriarch Cang has stopped his clocks before you reach the stair. The Annals' scraped page is thinner than ever, worn through by a hand that keeps touching it. Qing Mo's ink crawls toward your name of its own accord.",
+    "The Verdict Stair is climbed again. At the top, the guard has already stood aside, and in his hall of stopped clocks an old man sits with a torch he has never lit, waiting to see whether this is the life he is forgiven in.",
+  ],
+  10: [
+    "The Script has hidden this chapter's pages from its Daughter of Destiny twice now. She finds them anyway, in a drawer in her own observatory, with your name in the margin in her own hand. Grand Astrologer Heng's oldest chart has the same hole in it, and the star in the hole is burning.",
+    "Xing Lan meets you on the last stair already smiling, with the greeting and the reply both ready. The Starfall Court's guardians bow the old way before you have climbed a single step, and the Scribe, somewhere above, stops writing to listen.",
+  ],
+  11: [
+    "The Script calls its Echoes back once more, and they come more slowly than before. Some carry the swords of heroes you spared, some the fortunes of heroes you took, and one of them, before the first stroke, asks you quietly which life this is.",
+    "The Echoes return as they must. They stand at the edge of the wound in perfect ranks and do not advance, and Chi Yue, on her throne, laughs until the sky shakes, because she has seen Heaven's heroes hesitate exactly once before, and it was you then too.",
+  ],
+  12: [
+    "The Script remembers the Pen, and the hand, and the blank final page. This time the Scribe has left the desk tidy, the ink ground, the brush laid parallel to the edge, as a servant prepares a room for a master who keeps coming home.",
+    "The library beyond the sky has a chair at the desk now that was not there before, and a cup of tea on the corner, still warm. Every draft of the ending lies in a neat stack, each with its last line missing, waiting for the same hand.",
+  ],
+};
+
+/** The chapter's opening echo for a soul that has turned the Wheel `lives` times (1 = the first rebirth). */
+export function chapterEcho(chapterNum: number, lives: number, first: Record<number, string> = CHAPTER_ECHOES): string | undefined {
+  if (lives <= 1) return first[chapterNum];
+  return CHAPTER_ECHO_CYCLES[chapterNum]?.[lives === 2 ? 0 : 1] ?? first[chapterNum];
+}

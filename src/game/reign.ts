@@ -94,7 +94,8 @@ export function annalText(key: string, state: GameState): string | undefined {
   else if (kind === "office") t = ANNALS.office[a]?.replace(/\{who\}/g, nameOf(b));
   else if (kind === "unwritten") {
     const xs = ANNALS.unwritten ?? [];
-    t = xs.length ? xs[seed % xs.length].replace(/\{who\}/g, nameOf(a)) : undefined;
+    const own = ANNALS.unwrittenBy?.[a];
+    t = (own ?? (xs.length ? xs[seed % xs.length] : undefined))?.replace(/\{who\}/g, nameOf(a));
   } else if (kind === "concord") {
     t = ANNALS.concord?.[a];
   } else if (kind === "shadow") {
@@ -102,8 +103,10 @@ export function annalText(key: string, state: GameState): string | undefined {
     const k = r && shadowKind(r.kind);
     t = r && k ? shadowText(state, k.annal, r) : undefined;
   } else if (kind === "wedding") {
-    const xs = a === "principal" ? ANNALS.wedding.principal : ANNALS.wedding.consort;
-    t = xs.length ? xs[seed % xs.length].replace(/\{who\}/g, nameOf(b)) : undefined;
+    const role = a === "principal" ? "principal" : "consort";
+    const xs = ANNALS.wedding[role];
+    const own = ANNALS.wedding.byCompanion?.[b]?.[role];
+    t = (own ?? (xs.length ? xs[seed % xs.length] : undefined))?.replace(/\{who\}/g, nameOf(b));
   }
   return t ? personalize(t) : undefined;
 }

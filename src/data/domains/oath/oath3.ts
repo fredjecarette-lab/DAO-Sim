@@ -36,8 +36,8 @@ export const OATH_3: Record<string, MaidenOathWriting> = {
         {
           title: "Frost on a Window",
           text:
-            "*The star-readers’ pylons are dark, but the news travels anyway: at dawn, on the ice terrace, the swordsman Qin Haoran will duel the Queen for her hand, as the stars have written.* Half the court believes it already. The other half is placing bets.\n\n" +
-            "To your Fate Sight the duel hangs over the citadel in gold letters, finished to the last flourish. You broke the faction around him and tore down the proclamation, and the Script has simply written the scene again, the way frost writes on a window. Wipe it away and it is back by morning.\n\n" +
+            "*The star-readers’ pylons are dark, but the news travels anyway: at dawn, on the ice terrace, the Queen must answer the Destined Second.* It is an old law her uncles dug out of the archive and never repealed: a bride the stars have named crosses blades before the court with her destined lord’s champion, and kneels if she loses, so that all may see the match is just. Lord Wei Gao, the last noble still wearing the swordsman’s colours, has claimed the right. Half the court believes it already. The other half is placing bets.\n\n" +
+            "To your Fate Sight the scene hangs over the citadel in gold letters, finished to the last flourish. A week ago Wei Gao’s thread was grey. Tonight it burns gold at the wrist, on loan: the Script has lent him the stroke it once wrote for its swordsman. It does not need its hero for this page. Any hand will do. You broke the faction and tore down the proclamation, and the Script has simply written the scene again, the way frost writes on a window. Wipe it away and it is back by morning.\n\n" +
             "“Then We shall forbid it,” the Queen says.\n\n" +
             "“You can’t forbid a page,” you tell her. “You can only make it wrong.”",
         },
@@ -46,15 +46,15 @@ export const OATH_3: Record<string, MaidenOathWriting> = {
           text:
             "*At midnight she receives you on the ice terrace, the Snow Guard ringed at the balustrade with starsteel drawn.* “The court says you are a guest with deep pockets. Show Us otherwise.”\n\n" +
             "You let your aura out, a little. The frost curls away from your feet in a perfect circle, every blade on the terrace rings like a struck bell, and Captain Ruan lowers his unbidden. “Adequate,” says the Queen, knuckles white on her sceptre.\n\n" +
-            "So you tell her where his luck will strike. The seventh exchange. The sun clearing the eastern peak into her eyes. An old seam in the stone under her left heel. A stroke from her left he has never practised, because Heaven will guide his wrist.\n\n" +
+            "So you tell her where the borrowed luck will strike. The seventh exchange. The sun clearing the eastern peak into her eyes. An old seam in the stone under her left heel. A stroke from her left that Wei Gao has never once practised, because Heaven will guide his wrist.\n\n" +
             "“Why give Us this?” “Because a queen should know where she was written to fall.”",
         },
         {
           title: "Dawn on the Ice",
           text:
-            "*Dawn comes up pink over the peaks. Qin Haoran walks onto the terrace in white, his sword bright with borrowed luck, and tells the court the stars have spoken.* The Queen has never once answered him.\n\n" +
+            "*Dawn comes up pink over the peaks. Wei Gao walks onto the terrace in white, the swordsman’s colours knotted at his sleeve and a luck that is not his bright along his blade, and tells the court the stars have spoken.* The Queen has never once answered the stars.\n\n" +
             "Six exchanges. On the seventh the sun clears the eastern peak exactly on time, the light flares off the ice, and his blade comes from her left, guided and perfect.\n\n" +
-            "It stops in the air. Frost runs up the steel, over the guard, to his elbow, and the stroke Heaven wrote hangs there, frozen mid-swing, glittering. His knees give before his fate does. The destined consort kneels.\n\n" +
+            "It stops in the air. Frost runs up the steel, over the guard, to his elbow, and the stroke Heaven wrote hangs there, frozen mid-swing, glittering. His knees give before his borrowed fate does. The destined man’s second kneels, and the gold runs out of his thread like water from a cracked cup.\n\n" +
             "The Queen walks past him without a glance. “The stars were punctual,” she tells you. “We were earlier.” *Her gauntlet brushes your hand as she passes, and does not hurry.*",
         },
       ],
@@ -64,14 +64,14 @@ export const OATH_3: Record<string, MaidenOathWriting> = {
           title: "Behind the Throne",
           text:
             "*Behind the ice throne is a door no minister has seen opened.* Beyond it lies a room of dark wood and lantern light, a fire in the hearth and a bronze cauldron smoking on the table: the only warm room in the Frozen Citadel. Through the lattice the peaks stand white and far away.\n\n" +
-            "“Our father’s hold had a hearth like this,” the Queen says. “The highland clans swore by their fires before there were thrones. We built this one the night We crowned Ourselves.” *A pause.* “No one has been in it since. Not Ying Xue. Not anyone.”\n\n" +
+            "“The highland clans swore by their fires before there were thrones,” the Queen says. “A queen three hundred years dead built this one, and sealed it, and the court forgot the door. We found it at twelve, hiding from Our uncles, and lit the hearth Ourselves.” *Her gauntlet rests on the mantel, where the stone is worn smooth by one hand.* “No one has been in it but Us. Not Ying Xue. Not anyone.”\n\n" +
             "You lay the Jade Lotuses and the Blood Orchid on the table. She looks at them a long time. “Ying Xue told you what to bring.” *Not a question.* “Did she tell you the rest?”",
         },
         {
           title: "The Hearth-Rite",
           text:
             "“Two lotuses,” she says, setting them on the wood, “for two winters, one each, that the swearers survived alone. A blood orchid for what they will bleed for each other. The fire takes all three.” *She holds the orchid over the cauldron.* “And the one who wants the oath must ask for it. Not command. Ask. A vow given on an order is worth less than snow.”\n\n" +
-            "Beside her hand, to your Fate Sight, the red thread still runs out through the lattice, down to a swordsman who knelt on her terrace at dawn. Slack now. But tied.\n\n" +
+            "Beside her hand, to your Fate Sight, the red thread still runs out through the lattice, down towards the swordsman the stars picked for her, wherever he sleeps tonight. Slack now. But tied.\n\n" +
             "“Every man who came to this citadel came to tell Us what We are,” she says. “Prophets. Uncles. Him.” *The orchid turns in her fingers.* “You have not. Yet.”",
         },
         {
@@ -98,7 +98,7 @@ export const OATH_3: Record<string, MaidenOathWriting> = {
       takeover:
         "*She hears the terms of tribute without a flicker, then lays her gauntleted hand on the ledger of the astral mines and slides it across the ice to you.* “Our starsteel will feed your sect. We chose this, Sovereign. Remember that We chose it. That is all.”",
       destroy:
-        "*The star-vein dies with a sound like a glacier breaking, and the frost on the throne room floor cracks from wall to wall.* “You came to break a prophecy,” *the Queen says, very quietly,* “and broke Our sky instead.” *She turns her back on you. In Frostveil that is not an insult. It is a sentence.*",
+        "*The star-readers’ altar dies with a sound like a glacier breaking; every pylon on the ice goes dark at once, and the frost on the throne room floor cracks from wall to wall.* *The Queen does not look at the cracks. She looks at you.* “You have broken the engine that wrote Us,” *she says, very quietly.* “Its altar, its readers, its tower. Good.” *A silence, measured to the heartbeat.* “You did it on Our ice, before Our people, and you did not ask. Frostveil will need a long winter to forgive the noise.” *She turns her back on you. In Frostveil that is not an insult. It is a sentence, and she has not yet said how long.*",
     },
     swornTitle: "Queen of Frostveil, in your name",
     swornLine: "“By the hearth no winter reaches, I give my bare hand to you. My crown, my realm: yours. I have chosen.”",
@@ -199,7 +199,7 @@ export const OATH_3: Record<string, MaidenOathWriting> = {
       takeover:
         "*She reads the tribute ledger you set before her, signs it with a gilded nail dipped in ink, and slides it back.* “The Abyss has taken tribute for twelve centuries. We suppose we should see how the other side lives.” *A slow smile.* “Cloudpeak gets the vaults. Don’t imagine it gets us.”",
       destroy:
-        "*The violet spires burn behind her and she watches them without blinking, one hand white on the arm of the throne.* “Twelve centuries of the Abyss, and you drank it like cheap wine.” *Her voice is perfectly calm.* “We will remember the taste, villain. We remember everything.”",
+        "*The Cardinal’s violet spires burn behind her, and every shrine the Script raised in her city with them, and she watches without blinking, one hand white on the arm of the throne.* “The bazaar is untouched. Our people are untouched. You burned only what Heaven built here.” *Her voice is perfectly calm.* “And you never asked Us which of it We wanted burned. Twelve centuries We have let no one decide for the Abyss, villain: not Heaven, and not you.” *She does not rise.* “We remember everything. Go, before We remember you fondly.”",
     },
     swornTitle: "Velvet Empress, of her own choosing",
     swornLine: "“I came into this hall carried. I give myself to you walking, because I chose it, and no one else could have made me.”",

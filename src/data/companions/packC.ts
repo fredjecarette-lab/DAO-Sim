@@ -871,7 +871,7 @@ const fengling: CompanionStoryPack = {
       reqQuestStage: 4,
       elevationRank: "Corrupted Devotee",
       sceneText:
-        "*Before twelve legions she drives the crooked thirteenth banner into the black glass and kneels, not to you, but beside you, both facing the sky.* “Heaven wanted me on my knees before a hero. Here I am on my knees. Before Heaven.” *She lifts her sabre to the clouds.* “Twelve banners, one queen, one war. Against you.” *Then, to you, quieter, grinning:* “Corrupted. Ha. I was always this. You just gave me a better target.”",
+        "*Before twelve legions she drives the crooked thirteenth banner into the black glass and kneels, not to you, but beside you, both facing the sky.* “Heaven wanted me on my knees before a hero. Here I am on my knees. Before Heaven.” *She lifts her sabre to the clouds.* “Twelve banners, one queen, one war. Against you.” *Then, to you, quieter, grinning:* “Ruined, the Alliance will say. Ha. I was always this. You just gave me a better target.”",
       innerThought: "I'd burn Heaven for him. I'd also make him do the paperwork afterwards.",
       deltas: { affection: 4, trust: 3, awe: 4, corruption: 4, demon: 3 },
     },
@@ -2226,7 +2226,7 @@ const qingmo: CompanionStoryPack = {
     "Qing Yan, Qing Yan, Qing Yan. Written badly. Perfectly.",
     "Received another correction order from the Patriarch. The stove draws well.",
     "Xing Lan's letter: ‘Are you happy?’ Mine: ‘The record is ambiguous.’ Hers: ‘Liar.’",
-    "His handwriting is ten thousand years old. He still dots his characters too hard.",
+    "His handwriting is older than my Annals. He still dots his characters too hard.",
     "Strictly speaking, I've lost every argument with him that I wanted to lose.",
     "Ink lotus count: forty-one. Location: classified.",
   ],
@@ -2719,7 +2719,7 @@ const huaqing: CompanionStoryPack = {
         storyPrompt:
           "Hua Qing grants you a second audience on one condition: you will tell her one thing about the Patriarch she does not already know. Bring tribute of Nine-Heavens Jade for her treasury, as protocol demands, and a truth, as she does.",
         completionReply:
-          "*You tell her the date her Dao partner began asking the Tribunal questions, and the date of his 'accident'. One week apart.* *She is silent so long the clouds stop drifting.* “I knew,” she says at last. “I have known for a thousand years. No one has ever said it aloud in this hall.” *She looks at you differently.* “You may come again. Do not mistake that for fondness.”",
+          "*You tell her the date her Dao partner began asking the Tribunal questions, and the date of his 'accident'. One week apart.* *She is silent so long the clouds stop drifting.* “I knew,” she says at last. “I have known for a thousand years. In all that time no one has said it aloud in this hall. I made certain of it.” *She looks at you differently.* “You may come again. Do not mistake that for fondness.”",
         innerThought: "He handed me a dagger and turned it hilt-first. Three thousand years, and I didn't expect that.",
         reqAffection: 30,
         reqTrust: 22,
@@ -2848,7 +2848,7 @@ const huaqing: CompanionStoryPack = {
       reqTrust: 62,
       reqQuestStage: 4,
       sceneText:
-        "*She dismisses the whole palace: not one finger this time; a single word that empties the Cloud Hall to its farthest pillar.* *Then she slowly lifts off the golden crown and sets it on your head instead, and studies the effect, unimpressed.* “It doesn't suit you either.” *She takes it back, sets it aside, and begins, unhurriedly, to unfasten the hundred golden clasps of her robe.* “Three thousand years I've let no one see me without the crown.” *Her voice drops.* “Take your time, villain. I've waited longer than you have.” *The clouds close softly around the hall.*\n\n(Fade to black.)\n\n*In the morning she's already dressed, crowned and reading reports, and she has not let go of your hand under the table.*",
+        "*She dismisses the whole palace: not one finger this time; a single word that empties the Cloud Hall to its farthest pillar.* *Then she slowly lifts off the golden crown and sets it on your head instead, and studies the effect, unimpressed.* “It doesn't suit you either.” *She takes it back, sets it aside, and begins, unhurriedly, to unfasten the golden clasps of her court robe.* “No one has seen me without the crown since Wen Jue. Yuan never asked.” *Her voice drops.* “Take your time, villain. I have chosen this, and I mean to remember every moment of choosing it.” *The clouds close softly around the hall.*\n\n(Fade to black.)\n\n*In the morning she's already dressed, crowned and reading reports, and she has not let go of your hand under the table.*",
       innerThought: "I made him wait. I made myself wait. Both of us were worth it.",
       deltas: { affection: 4, trust: 3, awe: 2, jealousy: -3 },
     },

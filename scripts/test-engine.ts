@@ -4887,12 +4887,14 @@ test("realm halls: every realm maiden has a hall with five places, eight topics,
   for (const h of REALM_HALLS) {
     assert.ok(DOMAIN_COURTS.some((c) => c.realmId === h.realmId && c.companionId === h.companionId), `${h.realmId}: its court`);
     assert.equal(h.places.length, 5, `${h.realmId} places`);
-    assert.equal(h.topics.length, 8, `${h.realmId} topics`);
-    for (const st of ["aligned", "sworn", "pact", "wed"]) assert.equal(h.topics.filter((t) => t.stage === st).length, 2, `${h.realmId}: two topics at ${st}`);
+    // Eight topics for everyone (two at each stage); more may wait on a condition (the reveal, her Son's fate, her partner).
+    const always = h.topics.filter((t) => !t.req);
+    assert.equal(always.length, 8, `${h.realmId} topics`);
+    for (const st of ["aligned", "sworn", "pact", "wed"]) assert.equal(always.filter((t) => t.stage === st).length, 2, `${h.realmId}: two topics at ${st}`);
     assert.equal(h.strolls.length, 6, `${h.realmId} strolls`);
     for (const s of h.strolls) assert.ok(h.places.some((p) => p.id === s.placeId), `${h.realmId}: stroll ${s.id} at a real place`);
     assert.deepEqual(h.regalia.pieces.map((p) => p.slot), ["weapon", "head", "armor", "cape", "hands"]);
-    assert.equal(new Set([...h.places.map((p) => p.id), ...h.topics.map((t) => t.id), ...h.strolls.map((s) => s.id)]).size, 19, `${h.realmId}: ids unique`);
+    assert.equal(new Set([...h.places.map((p) => p.id), ...h.topics.map((t) => t.id), ...h.strolls.map((s) => s.id)]).size, 11 + h.topics.length, `${h.realmId}: ids unique`);
     for (const p of h.places) assert.ok(!["hall", "throne", "chamber", "treasury"].includes(p.id), `${h.realmId}: place id ${p.id} clashes with a room's painting`);
   }
   assert.equal(REGALIA_RECIPES.length, REALM_HALLS.length * 15);
@@ -5239,6 +5241,8 @@ test("callings: someone comes to you, spaced out, never over old records, and th
     const l = CALLINGS[c.id];
     assert.ok(l, `${c.id} has callings`);
     assert.ok(l.notice.kills.includes("{n}") && l.notice.level.includes("{skill}") && l.notice.ground.includes("{place}") && l.page.includes("{page}"), `${c.id} placeholders`);
+    assert.ok(l.notes.length >= 3 && new Set(l.notes).size === l.notes.length, `${c.id}: three notes lines or more`);
+    assert.ok(!/Spirit Walk/.test(l.walk ?? ""), `${c.id}: the walk asked in-world`);
   }
   const t0 = Date.parse("2026-12-20T12:00:00Z");
   let st = { ...base, companions: base.companions.map((c) => (c.id === "linyue" ? { ...c, recruited: true } : c)) } as typeof base;
@@ -5279,7 +5283,12 @@ test("under your shadow: a threat is settled by real strength, won deeds reach t
     assert.equal(k.foes.length, 3, k.id);
     if (k.ward === "people") assert.ok(![k.setup, ...k.won, k.fled, k.lost, k.left, k.hall, k.road].some((x) => x.includes("{who}")), `${k.id}: no {who}`);
   }
-  for (const [kind, ts] of Object.entries(RUMOURS)) assert.equal((ts as unknown[]).length, 3, kind);
+  // Six or more tellings for every kind of deed (each pool dealt in turn), both versions written.
+  const pools = Object.entries(RUMOURS).flatMap(([kind, ts]) => (Array.isArray(ts) ? [[kind, ts]] : Object.entries(ts).map(([p, xs]) => [`${kind}.${p}`, xs]))) as [string, { hall: string; road: string }[]][];
+  for (const [kind, ts] of pools) {
+    assert.ok(ts.length >= (kind.startsWith("arrival.") || kind.startsWith("realm.") ? 4 : 6), kind);
+    for (const t of ts) assert.ok(t.hall.length > 40 && t.road.length > 40, kind);
+  }
   const t0 = Date.parse("2026-12-20T12:00:00Z");
   const base = defaultState();
   assert.equal(nextThreat(base, t0), null, "not before the hunt and a little strength");
@@ -5310,13 +5319,25 @@ test("under your shadow: a threat is settled by real strength, won deeds reach t
   assert.equal(left.shadow!.threat, null);
   assert.equal(leaveThreat(st), st, "nothing to leave");
   assert.ok(SHADOW_TUNING.fleeGap > 0);
+  // The one in danger fits the trouble: never a realm sovereign, a woman for a Son of Destiny's claim; the region reads
+  // inside the sentence (“the Bamboo Hollows”) and the companion's pronouns follow.
+  const { shadowWardWeights, shadowText } = await import("../src/game/shadow");
+  const all: any = { ...base, companions: base.companions.map((c) => ({ ...c, recruited: true })) };
+  const amb = SHADOW_KINDS.find((k) => k.id === "road_ambush")!;
+  assert.ok(!shadowWardWeights(all, amb, 0).some((w) => ["huaqing", "chiyue", "yemo", "yunxi"].includes(w.id)), "no sovereign in danger");
+  const claim = SHADOW_KINDS.find((k) => k.id === "destiny_retainers")!;
+  assert.ok(shadowWardWeights(all, claim, 3).every((w) => all.companions.find((c: any) => c.id === w.id).gender === "female"), "a bride's claim");
+  const line = shadowText(all, amb.setup, { kind: amb.id, zi: 0, ward: "luchen", foe: amb.foes[0], at: t0 });
+  assert.ok(/through the Bamboo Hollows/.test(line) && /\bHe holds\b/.test(line) && !/[{}]/.test(line), line);
 });
 
 test("the Concord of Thrones: every scene written and painted, opened by bonds and earlier scenes, paid in favour", () => {
   // Written: unique ids, the right members, three answers in three tones, short labels; every couple's three steps.
   const ids = CONCORD_SCENES.map((x) => x.id);
   assert.equal(new Set(ids).size, ids.length, "scene ids unique");
-  assert.equal(CONCORD_SCENES.length, 38);
+  assert.equal(CONCORD_SCENES.length, 39);
+  // Written before its painting (it shows the pair's portraits until `concord/<id>` arrives).
+  const UNPAINTED = new Set(["duo_lengshuang_fengling"]);
   for (const x of CONCORD_SCENES) {
     const n = { duo: 2, bath: 2, couple: 2, trio: 3, court: 10 }[x.kind];
     assert.equal(x.members.length, n, `${x.id} members`);
@@ -5330,7 +5351,7 @@ test("the Concord of Thrones: every scene written and painted, opened by bonds a
       assert.ok(a.label.split(/\s+/).length <= 7, `${x.id}: label too long: ${a.label}`);
       if (a.warms) assert.ok(x.members.includes(a.warms), `${x.id}: warms a member`);
     }
-    if (!x.id.startsWith("couple_")) assert.ok(existsSync(`src/art/gemini/concord/${x.id}.webp`), `${x.id} painted`);
+    if (!x.id.startsWith("couple_") && !UNPAINTED.has(x.id)) assert.ok(existsSync(`src/art/gemini/concord/${x.id}.webp`), `${x.id} painted`);
   }
   for (const [a, b] of CONCORD_COUPLES) for (const id of [`couple_${a}_${b}_1`, `couple_${a}_${b}_2`, `kiss_${a}_${b}`]) assert.ok(ids.includes(id), id);
   for (const id of CONCORD_ORDER) {

@@ -32,7 +32,7 @@ export const ANNALS_RULINGS: ReignAnnals["ruling"] = {
   "aud_lantern:2":
     "The boy of the Blood-Lotus Marshes who had rowed a stranger with a heavenly jade seal to your cliff was let go to row for anyone, on condition that he told you whom. Twice that year a jade seal from above the clouds crossed his palm, and twice its owner was met at the top of the cliff.",
   "aud_lantern:3":
-    "You had a fifteen-year-old boatman flogged on the causeway of the Blood-Lotus Marshes, before every lantern-keeper, for rowing a stranger from above the clouds to Cloudpeak’s cliff, though his grandmother had come to beg for him. He lived and limped, and no boatman on that water took a stranger’s jade again.",
+    "When a lantern-keeper of the Blood-Lotus Marshes begged for her grandson, fifteen, who had rowed a stranger with a heavenly jade seal up to Cloudpeak’s cliff, you sent the boy home untouched and followed the seal instead, up past the clouds to the Tribunal clerk who had signed it. By the next moon his seat was empty and the boy’s oar hung over his door, and no boatman on that water took a stranger’s jade again.",
 
   // ── The Six-Fingered Amnesty (Misty Thickets) ──
   "aud_amnesty:0":

@@ -99,7 +99,7 @@ export const OATH_5: Record<string, MaidenOathWriting> = {
       takeover:
         "*She reads your terms twice: tribute to Cloudpeak, your seal above hers, her throne left where it stands.* “It’s very well drafted. I resent that.” *She signs, then asks, quite politely, whether you would draft the next one too.*",
       destroy:
-        "*She watches the last astrolabe pillar go dark and every chart with it, and her face does not move at all.* “Five hundred years I begged that sky to go quiet. Not like this.” *She turns her back on you.* “I foresaw a villain. I didn’t foresee this one.”",
+        "*She watches the last of Heng’s astrolabe pillars go dark, and every chart Heaven bound to them with it, and her face does not move at all.* *Behind her the star-maidens stand unhurt, clutching their catalogues.* “Five hundred years I begged that sky to go quiet. It’s quiet. Nobody died for it.” *She turns her back on you.* “I foresaw a villain who would free me. I didn’t foresee one who would never ask me what I wanted freed.”",
     },
     swornTitle: "Saintess of Starfall, in your name",
     swornLine: "“I had read every word I ever spoke, until these: I am yours, I keep your Court, and nobody wrote it.”",
@@ -198,7 +198,7 @@ export const OATH_5: Record<string, MaidenOathWriting> = {
       takeover:
         "*She hears your terms and laughs, softly at first, then until the rubble-islands shake.* “Tribute. From me. Three Immortal Monarchs never dared ask.” *She tosses you the key to her scarlet vault.* “Spend it well, boy. I’ll be watching what you buy.”",
       destroy:
-        "*She watches the blood-core pour into you and the red sky over her exiles fade to grey.* “Heaven spent thirty thousand years trying to starve my Abyss. You did it in an afternoon.” *She does not offer you wine.* “Go, boy. Before I remember what I did to the Monarchs.”",
+        "*She watches the blood-core the Echo Legion fed on pour into you, and Heaven’s pale army starve in its ranks along the rim.* *Her exiles stand behind her, every one alive, under a red sky gone grey.* “Thirty thousand years I fought those faces, boy. You ended them in an afternoon, and took my sky’s colour with them, and never once asked whether I wanted to keep it.” *She does not offer you wine.* “Go. Before I remember what I did to the Monarchs who decided things for me.”",
     },
     swornTitle: "Eclipse Matriarch, in your name",
     swornLine: "“I kneel to nothing Heaven wrote. Heaven never finished you, boy, so I am yours, and the Eclipse with me.”",

@@ -34,7 +34,7 @@ const BASE_FLAG_META: Record<string, { label: string; desc: string }> = {
   vow_unwritten: { label: "Vow of the Unwritten", desc: "You swore that no one would die to feed Heaven's story." },
   vow_devour: { label: "The Wolf Reads the Herd", desc: "You resolved to feed on the luck of Heaven's chosen." },
   vow_villain: { label: "The Courteous Villain", desc: "You chose to play the villain's role better than its author." },
-  lin_yue_sheltered: { label: "Shelter on the Broken Stair", desc: "You cut the black from Lin Yue's thread and took her in." },
+  lin_yue_sheltered: { label: "Shelter on the Broken Stair", desc: "You loosened the black knot in Lin Yue's thread and took her in." },
   lin_yue_anchor_held: { label: "The Anchor in Your Courtyard", desc: "You took in Lin Feng's luck anchor, and kept the tether." },
   lin_yue_rescued_by_villain: { label: "The Villain's Rescue", desc: "The 'demon' of Cloudpeak saved the hero's sister, and the valley heard of it." },
   lin_feng_broken_in_ring: { label: "The Third Fall", desc: "You let Lin Feng win twice, then broke him in the final." },

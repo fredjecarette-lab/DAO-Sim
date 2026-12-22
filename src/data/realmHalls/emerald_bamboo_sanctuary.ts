@@ -128,6 +128,14 @@ export const REALM_HALL_EMERALD_BAMBOO_SANCTUARY: RealmHallDef = {
       stage: "wed",
       text: "*Late, in the warm water of the private spring, her back against your chest and her head on your shoulder.* “In the villages, a widow who weds again has found her second spring. I poured the tea at those weddings for two hundred years and thought it a sweet saying, for other women.” *She laces her fingers through yours under the water.* “It isn’t sweet. It’s frightening. In the first spring you don’t know anything can end. In the second you know exactly, and you jump in anyway.” *She turns her head and kisses the inside of your wrist, slowly.* “I’ve buried a husband and two generations of friends, my dear. I mean to be very greedy with this.” *A low, warm laugh.* “Two hundred and thirty years, and I’ve finally learned greed. Hold still, husband. I’m practising.”",
     },
+    // Asked only when it holds (game/realmHall.ts topicShown): her couple in the Concord.
+    {
+      id: "xuanji_t_huaqing",
+      title: "Fourth picking",
+      stage: "pact",
+      req: { partner: "huaqing" },
+      text: "*She pours three cups, sets the third at the empty end of the table, and this time it is not for Song Heng.* “Mm. Her Majesty’s. She will be late; the Upper Heavens object to her coming down, in writing, every time.” *She sips.* “Do you know she sent me a letter after the first visit? One line. ‘Fourth picking will be bitter. Do not serve it to me.’” *A slow, delighted hum.* “Two hundred years of guests, young man, and not one of them ever told me what not to give them. They took whatever I poured and said thank you.” *She turns her cup.* “She files Lü’s objections in a lacquer box and waters a mulberry on your mountain with her own hands, and comes back with mud on the hem of a robe that cost a province.” *The lines at her eyes deepen.* “I am two hundred and thirty years old and I have started brewing tea I am not allowed to serve. Live loudly, he said. I had no idea it would be this undignified.”",
+    },
   ],
 
   strolls: [

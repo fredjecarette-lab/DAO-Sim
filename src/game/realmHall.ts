@@ -33,6 +33,7 @@ import { appendLog, clampStat } from "./engine";
 import { journal } from "./bookJournal";
 import { unwrittenProgress, unwrittenReady } from "./unwritten";
 import { concordMet, partnerOf } from "./concord";
+import { pastRevealed } from "./reveal";
 
 export const HALL_TUNING = {
   /** Favour for holding court, × her stage. */
@@ -197,15 +198,29 @@ export function claimCourt(state: GameState, realmId: string): GameState | null 
 
 // ---------- Things to ask her about ----------
 
-export function topicOpen(state: GameState, realmId: string, t: RealmTopicDef): boolean {
-  return stageAtLeast(domainStage(state, realmId), t.stage);
-}
 export const topicHeard = (state: GameState, realmId: string, id: string) => (courtProgress(state, realmId).topicsHeard ?? []).includes(id);
 
+/** Is a topic in her list at all: no condition, its condition holds (the reveal, a flag, her Concord partner, the
+ *  chapter), or it was heard already. A topic whose condition doesn't hold is not shown, not even locked. */
+export function topicShown(state: GameState, realmId: string, t: RealmTopicDef): boolean {
+  const r = t.req;
+  if (!r || topicHeard(state, realmId, t.id)) return true;
+  if (r.revealed !== undefined && pastRevealed(state) !== r.revealed) return false;
+  if (r.anyFlag && !r.anyFlag.some((f) => state.storyFlags.includes(f))) return false;
+  if (r.partner && partnerOf(state, realmHall(realmId)?.companionId ?? "") !== r.partner) return false;
+  if (r.minChapter && state.storyChapterIndex + 1 < r.minChapter) return false;
+  return true;
+}
+
+/** The topics in her list now, in order. */
+export const shownTopics = (state: GameState, realmId: string): RealmTopicDef[] => (realmHall(realmId)?.topics ?? []).filter((t) => topicShown(state, realmId, t));
+
+export function topicOpen(state: GameState, realmId: string, t: RealmTopicDef): boolean {
+  return topicShown(state, realmId, t) && stageAtLeast(domainStage(state, realmId), t.stage);
+}
+
 export function unheardTopics(state: GameState, realmId: string): number {
-  const hall = realmHall(realmId);
-  if (!hall) return 0;
-  return hall.topics.filter((t) => topicOpen(state, realmId, t) && !topicHeard(state, realmId, t.id)).length;
+  return shownTopics(state, realmId).filter((t) => topicOpen(state, realmId, t) && !topicHeard(state, realmId, t.id)).length;
 }
 
 /** Ask her about something: favour, Affection and Trust the first time; heard again for free. */
@@ -411,7 +426,7 @@ export function hallPortraits(state: GameState, realmId: string): HallPortrait[]
   const p = courtProgress(state, realmId);
   const walked = new Set((p.strollsTaken ?? []).map((id) => hall.strolls.find((s) => s.id === id)?.placeId));
   const allNotes = hall.places.every((pl) => notesRead(state, realmId, pl.id) >= 3);
-  const allTopics = hall.topics.every((t) => topicHeard(state, realmId, t.id));
+  const allTopics = shownTopics(state, realmId).every((t) => topicHeard(state, realmId, t.id));
   return [
     ...hall.places.map((pl) => ({
       key: pl.id,

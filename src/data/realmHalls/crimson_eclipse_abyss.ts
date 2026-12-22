@@ -129,6 +129,35 @@ export const REALM_HALL_CRIMSON_ECLIPSE_ABYSS: RealmHallDef = {
       stage: "wed",
       text: "*There is a clay pot on the arm of the scarlet throne, and in it a single vine cutting with three leaves, looking frightened.* “Don’t laugh.” *You don’t.* *She narrows her eyes anyway.* “My exiles have drunk my wine for thirty thousand years. Stolen wine, dynasty wine, wine I won off dead Monarchs.” *She touches a leaf with one crimson nail, very gently.* “I should like them to drink something they grew, on land of their own, here at the edge of the sky.” *She leans back against you, unhurried and warm.* “The Steward says nothing grows on void rubble. The Steward has been wrong before.” *She turns her face up to yours.* “Stay and see the first harvest with me, husband. It will take a century. I have nothing but time, and I’ve finally found someone to spend it on.”",
     },
+    // Asked only when they hold (game/realmHall.ts topicShown): the pact she took from you (ch11), her couple.
+    {
+      id: "chiyue_t_queue",
+      title: "Hers first",
+      stage: "sworn",
+      req: { anyFlag: ["chiyue_pact_free"] },
+      text: "*She is lying along the scarlet throne with her head in your lap, looking up at the tear in the sky.* “Every fate, you said. Hers first.” *She says ‘hers’ as if it belonged to someone else, someone younger.* “I’ve been bargained with by Monarchs and saints and one very handsome liar. They all wanted something. My blood-core, my wound, my exiles for an army.” *Her crimson eyes find yours.* “You put me at the front of the queue and then asked for nothing. Do you know how suspicious that is to a woman of thirty thousand?” *She takes your hand and lays it on her own throat, lightly, where the pulse beats.* “I tore the sky to free a girl who was already dead. I thought it was the last thing I’d ever do for anyone.” *Low:* “You’ve started on mine. I don’t know how to be freed, boy. Go slowly. I’ll pretend I’m not frightened.”",
+    },
+    {
+      id: "chiyue_t_goblet",
+      title: "The second goblet",
+      stage: "sworn",
+      req: { anyFlag: ["chiyue_pact_feast"] },
+      text: "*The second goblet stands at her right hand as it always does now, full, untouched. The wine in it never evaporates; she will not say what she did to it.* “For the hand that wrote her death,” *she says, following your eyes.* “You promised it to me.” *She runs a crimson nail round the rim.* “My exiles think I want to drink from his skull. Let them.” *A pause.* “I don’t want his skull, boy. I want him to sit across from me, at this table, and look at her face in my eyes, and say her name. Once. Correctly.” *She leaves the goblet where it is.* “Then I’ll pour him this, and watch him drink it, and he can find out whether I poisoned it.” *Her smile is slow.* “I haven’t decided. Thirty thousand years and I still haven’t decided. You’ll know when I have. You’ll be standing next to me.”",
+    },
+    {
+      id: "chiyue_t_lie",
+      title: "The finest lie",
+      stage: "sworn",
+      req: { anyFlag: ["chiyue_pact_pen"] },
+      text: "“You promised me Heaven’s pen.” *She is laughing before she reaches the end of the sentence.* “To me. The witch who tore the sky. I’d write ‘and she won’ on every page and set fire to the rest.” *She wipes her eyes with the back of one ringed hand.* “I knew it was a lie when you said it. You knew I knew. You said it anyway, with a perfectly straight face, and bowed.” *She leans close.* “Do you know how long it’s been since anyone lied to me for my own pleasure, boy? Not to save their skin. Just because I’d enjoy it?” *Her voice drops.* “Ten thousand years. You did it then, too. You told me Heaven was scared of me. It wasn’t. I loved you a little for that.” *She sits back, wicked and pleased.* “Keep lying to me like that. When you do find the pen, I want to be told it’s a hairpin.”",
+    },
+    {
+      id: "chiyue_t_xinglan",
+      title: "Mountains as greetings",
+      stage: "pact",
+      req: { partner: "xinglan" },
+      text: "*There are lilies growing on the rubble-island nearest the throne, in a neat row, the right way up.* “Don’t.” *You haven’t said anything.* “She corrected my planting. I let her.” *She swirls her wine, scowling at the lilies.* “Once, when she was a little thing with a chain on her wrist, I sent her a mountain as a greeting. It was not a kind mountain. Heaven’s favourite daughter. I wanted Heaven to see what I thought of its favourites.” *A long swallow.* “Now she walks up my stair with hawthorn in a jar and tells me I hold a trowel like a sword.” *She looks at you sidelong, crimson and almost shy.* “The Script wrote my death and her wedding three lines apart, boy. It never once thought to check whether two lines that close might touch.” *She sets the goblet down.* “It’s the only thing that page ever got right.”",
+    },
   ],
 
   strolls: [

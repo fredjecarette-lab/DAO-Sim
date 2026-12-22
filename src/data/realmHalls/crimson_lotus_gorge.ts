@@ -126,6 +126,14 @@ export const REALM_HALL_CRIMSON_LOTUS_GORGE: RealmHallDef = {
       stage: "wed",
       text: "*She draws your arm round her waist in the warm water and settles back against you with a long, indecent sigh.* “Do you know what I hated most, in three hundred years? Not mutineers. Not heroes. Cold beds.” *Her voice drops.* “I slept in this spring half my nights because the sheets went cold by midnight, however many braziers I had. A queen with every pleasure in the south, boy, and she couldn’t keep her own feet warm.” *She turns in your arms, slow, wet and lamp-gold.* “Now I have a husband who runs hotter than my water.” *Her nails trace your collarbone.* “I’ve had every brazier taken out of my chamber. You’re going to keep me warm, husband, every night, and if my toes are cold even once…” *Her smile is wicked.* “I’ll make you start over.”",
     },
+    // Asked only when it holds (game/realmHall.ts topicShown): her couple in the Concord.
+    {
+      id: "chilian_t_lengshuang",
+      title: "Frost on the Truth Spring",
+      stage: "pact",
+      req: { partner: "lengshuang" },
+      text: "*She drapes herself along the rim of the Truth Spring and trails one finger through the water where, one morning, a thin skin of ice once lay.* “It melted by noon. I sulked until dusk. Captain Hong wrote it down, the traitor.” *She does not sound sorry.* “Do you know what she does when she visits? She takes off one gauntlet, just one, and holds her hand over my water to see whether it is warm. It always is. She does it anyway.” *A slow, lazy smile.* “Three hundred years I made sure I never wanted anything I had to chase, boy. Then a woman made of winter walks into my Gorge and I find myself writing true letters. Naked ones. She wrote forty-four drafts of her answer and posted Ying Xue to the outer passes eleven times for reading them.” *She flicks water at your knee.* “Now she sends one line a month in that terrible straight hand. I won’t tell you what the last one said.” *She tells you anyway, in your ear, and the spring warms a degree.*",
+    },
   ],
 
   strolls: [
@@ -142,7 +150,7 @@ export const REALM_HALL_CRIMSON_LOTUS_GORGE: RealmHallDef = {
     {
       id: "chilian_s_song",
       placeId: "pavilion",
-      text: "*She leads you past the Nightingale’s Pavilion without slowing, the way the Gorge walks under the scar.* *Halfway past, she stops.* *Faintly, from nowhere, the floorboards hum: three notes of a song, the end of something.* *Chi Lian stands very still. Then, under her breath and not quite in tune, she hums the next three.* *She catches you looking.* “I wasn’t singing.” *You did not say she was.* “Good. And if you ever tell Ming Yue I can’t hold a note, I’ll have you boiled.” *A pause.* “Gently. She’d want me to.” *She takes your arm.* “Walk faster.”",
+      text: "*She leads you past the Nightingale’s Pavilion without slowing, the way the Gorge walks under the scar.* *Halfway past, she stops.* *Faintly, from nowhere, the floorboards hum: three notes of a song, the end of something.* *Chi Lian stops with one foot raised. Then, under her breath and not quite in tune, she hums the next three.* *She catches you looking.* “I wasn’t singing.” *You did not say she was.* “Good. And if you ever tell Ming Yue I can’t hold a note, I’ll have you boiled.” *A pause.* “Gently. She’d want me to.” *She takes your arm.* “Walk faster.”",
     },
     {
       id: "chilian_s_cart",

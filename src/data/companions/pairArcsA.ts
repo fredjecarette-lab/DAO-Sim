@@ -611,9 +611,9 @@ export const PAIR_ARCS_A: PairArc[] = [
         req: { resources: { bloodvine: 4, spirit_ginseng: 2 } },
         choices: [
           {
-            label: "“Then she dies. On paper. Ring the bell.”",
+            label: "“Then the target signs her free. Bring talisman paper.”",
             outcome:
-              "A forged corpse, a talisman death-mask, the Cloudpeak bell rung once at midnight. The guild records the contract fulfilled, the poison unknots, and the girl wakes to find Lu Chen asleep in a chair and Hua Qian pretending not to have been there all night.",
+              "The seal waits on its target, so you give it the one answer the guild never wrote for: the target's own hand. You draw a counter-contract on talisman paper, a small fate in a mortal brush: the blade spared its mark, and the debt is paid in tea. Lu Chen signs it in large, earnest characters; Hua Qian presses her scarred thumb beside his, the way the Pavilion once sealed hers, and witnesses. The poison reads it and unknots. The girl wakes to find Lu Chen asleep in a chair and Hua Qian pretending not to have been there all night.",
             aAff: 4,
             bAff: 4,
             righteous: 2,

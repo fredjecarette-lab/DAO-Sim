@@ -2,7 +2,8 @@
 // - work: they ask you to the craft you have let lie, theirs; going sets them beside you there and the work runs
 //   faster for a while (+25% XP for two hours);
 // - walk: someone you have never walked the Spirit Walk with asks to;
-// - notes: the court's notes after your breakthrough lie unread, so one of them brings them;
+// - notes: the court's notes after your breakthrough lie unread, so one of them brings them (your wife, or whoever is
+//   walking with you, first, if they wrote; their lines come in turn);
 // - notice: they remark on your real record (creatures fallen, things gathered and made, a craft at Lv.50/75/99, a
 //   hunting ground mastered).
 // Spaced out (an hour or more apart, a few a day) and one at a time; it waits behind any other card. Words in
@@ -119,7 +120,25 @@ function tallySum(state: GameState, re: RegExp): number {
 }
 
 const fmt = (n: number) => n.toLocaleString("en-GB");
-const fill = (line: string, vars: Record<string, string>) => line.replace(/\{(n|skill|place|page)\}/g, (m, k: string) => vars[k] ?? m);
+/** A place's name inside a sentence (“the Bamboo Hollows”); opening the line or a sentence, it keeps its capital. */
+const placeIn = (name: string, before: string) => (before === "" || /[.!?…]\s+$|[“"]$/.test(before) ? name : name.replace(/^The /, "the "));
+const fill = (line: string, vars: Record<string, string>) =>
+  line.replace(/\{(n|skill|place|page|realm)\}/g, (m, k: string, off: number, all: string) => {
+    const v = vars[k];
+    if (v === undefined) return m;
+    return k === "place" || k === "page" ? placeIn(v, all.slice(0, off)) : v;
+  });
+
+/** Their lines for the court's word in turn: one they have not said lately (their history keeps what they said). */
+function notesLine(state: GameState, c: Companion, realm: string): string {
+  const lines = CALLINGS[c.id].notes;
+  const said = (state.visitLog?.[c.id] ?? []).map((v) => v.text);
+  const filled = lines.map((l) => fill(l, { realm }));
+  const lastSaid = (t: string) => said.lastIndexOf(t);
+  // Never said first (in order); else the one said longest ago.
+  const fresh = filled.find((t) => lastSaid(t) < 0);
+  return fresh ?? [...filled].sort((a, b) => lastSaid(a) - lastSaid(b))[0];
+}
 
 /** People at Cloudpeak who could come to you (with words written). */
 function around(state: GameState): Companion[] {
@@ -222,12 +241,13 @@ export function nextCalling(state: GameState, now = Date.now()): PendingCalling 
   const people = around(state);
   if (!people.length) return null;
 
-  // The court's word, left unread.
+  // The court's word after a breakthrough, left unread: your wife brings it if she wrote, or whoever walks with you.
   const w = state.companionWord;
-  if (w && !w.seen && now - w.at > CALLING_TUNING.notesAfterMs && cs.notesFor !== w.at) {
+  if (w && w.event === "breakthrough" && !w.seen && now - w.at > CALLING_TUNING.notesAfterMs && cs.notesFor !== w.at) {
     const writers = people.filter((c) => w.notes.some((n) => n.companionId === c.id));
-    const c = writers[0] ?? pickOne(people, now);
-    if (c) return { kind: "notes", companionId: c.id, text: CALLINGS[c.id].notes, at: now };
+    const first = [state.household?.principalId, state.walkWith].find((id) => id && writers.some((c) => c.id === id));
+    const c = writers.find((x) => x.id === first) ?? writers[0] ?? pickOne(people, now);
+    if (c) return { kind: "notes", companionId: c.id, text: notesLine(state, c, w.realm), at: now };
   }
 
   // Once a day: come and work with me.

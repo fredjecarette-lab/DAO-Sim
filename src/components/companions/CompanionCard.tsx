@@ -1,4 +1,5 @@
 import { unwrittenReady } from "../../game/unwritten";
+import { formalRankTitle } from "../../data/companionsRoster";
 import React from "react";
 import { REALM_TARGETS } from "../../data/gameData";
 import { talkedRecently } from "../../game/socialClock";
@@ -166,7 +167,7 @@ export const CompanionCard: React.FC<CompanionCardProps> = ({
           </div>
           <p className="mt-1 truncate text-[12px] font-semibold text-gold">
             {c.title}
-            {c.formalRank ? <span className="text-jade"> · {c.formalRank}</span> : null}
+            {c.formalRank ? <span className="text-jade"> · {formalRankTitle(c)}</span> : null}
           </p>
           <div className="mt-1.5 flex min-w-0 items-center gap-1.5 text-[11.5px] text-ink-2">
             <BondIcon c={c} className={cx("h-3.5 w-3.5", c.gender === "male" ? "text-jade" : "text-vermilion")} />

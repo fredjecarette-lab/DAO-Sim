@@ -128,6 +128,14 @@ export const REALM_HALL_JADE_MERCHANT_CITY: RealmHallDef = {
       stage: "wed",
       text: "*The observatory, long past midnight. The same game has lain on the board for a month, and neither of you has finished it.* *She sits across from you with her hair loose and her robe of imperial gold slipping from one shoulder, and she does not fix it.* “You keep asking about the stakes, husband.” *She places a white stone without looking at the board.* “If I win, you stay another night. If you win, you stay another night.” *A slow smile.* “I never said them aloud because a princess who is that sure of a game is either a fool or in love, and I preferred to be seen as neither.” *She leans over the board until her hair spills across the stones and scatters the whole left side.* “Oh dear,” *she murmurs against your mouth.* “We shall have to start again.”",
     },
+    // Asked only when it holds (game/realmHall.ts topicShown): her couple in the Concord.
+    {
+      id: "fengzhi_t_fengling",
+      title: "The feather she never priced",
+      stage: "pact",
+      req: { partner: "fengling" },
+      text: "*There is a phoenix feather in the jade case on her desk, where the auction house’s prize lots usually wait for her seal.* *It has no tag.* “Ling asked Us what it is worth. We said We would appraise it later. That was four months ago.” *She taps her seal against her lips.* “The War-Queen of the Wastes paid my bill at Auntie Rong’s Long Kitchens, Sovereign. I paid hers back. She paid mine again. A ledger kept like that never closes, and I find I do not want it to.” *The royal ‘We’ slips; she lets it.* “Every man who ever wanted me priced me first. My father, Fang Yi’s page, three guilds and a governor. She walked into my Golden Ledger, outbid me for a dais of phoenix feathers, and burned the lot so that no one could ever sell them again.” *She closes the case on the one feather the War-Queen did not burn.* “There is a contract on the quay with three names on it and one of them crooked. If a clerk ever straightens it, I shall have him drowned. Mostly in paperwork.”",
+    },
   ],
 
   strolls: [

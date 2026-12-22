@@ -14,6 +14,7 @@ import { artFor } from "../../data/artRegistry";
 import { gateGapMs } from "../../data/companionsRoster";
 import { domainArt } from "../world/art";
 import { DEED_WORDS, type StoryDeed } from "../../game/storyUnlocks";
+import { withCoda } from "../../game/storyCodas";
 import type { Companion, GameState, MainStoryBeatDef, MainStoryChapterDef, ResourceKey, StoryObjectiveType } from "../../types/game";
 
 export const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
@@ -186,9 +187,11 @@ export function rewardLine(beat: MainStoryBeatDef, game: GameState): string {
   ].join(" · ");
 }
 
-/** The scene's narration as your earlier choices left things (its first `variants` entry whose flag is set). */
-export function beatNarration(beat: MainStoryBeatDef, flags: readonly string[]): string {
-  return beat.variants?.find((v) => flags.includes(v.flag))?.narrator ?? beat.narrator;
+/** The scene's narration as your earlier choices left things (its first `variants` entry whose flag is set), and,
+ *  given the game, the coda your reign adds to it (game/storyCodas.ts: consort, realm queens, violet threads…). */
+export function beatNarration(beat: MainStoryBeatDef, flags: readonly string[], game?: GameState): string {
+  const told = beat.variants?.find((v) => flags.includes(v.flag))?.narrator ?? beat.narrator;
+  return game ? withCoda(beat.id, told, game) : told;
 }
 
 /** A choice's words without an older "[Immortal] " path tag (the seal shows the path). */

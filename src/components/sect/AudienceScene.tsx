@@ -242,7 +242,7 @@ export const AudienceScene: React.FC<{
           <div className="flex items-start gap-2.5">
             <Portrait c={consort} round className="h-11 w-11 ring-2 ring-gold" />
             <p className="min-w-0 flex-1 text-[13.5px] leading-relaxed text-ink">
-              <WeddingInline text={personalize(empressVetoLine(natureOf(consort), p.id))} />
+              <WeddingInline text={personalize(empressVetoLine(natureOf(consort), p.id, consort.id))} />
             </p>
           </div>
           <p className="mt-3 text-[12px] text-ink-3">

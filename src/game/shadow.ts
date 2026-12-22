@@ -5,13 +5,16 @@
 // beaten back (they still saw you come). Or you let it be, and it happens without you.
 // Won and fled threats go into the Chronicle (game/reign.ts, `shadow:<at>`) and the world's two tellings
 // (game/rumours.ts). Words in data/shadow. Shown by components/shadow/ShadowCard.tsx.
-import type { GameState } from "../types/game";
-import { SHADOW_BY_ID, SHADOW_KINDS, type ShadowKind } from "../data/shadow";
+import type { Companion, GameState } from "../types/game";
+import { SHADOW_BY_ID, SHADOW_ECHOES, SHADOW_KINDS, SHADOW_THANKS, type ShadowKind } from "../data/shadow";
+import { REALM_TARGETS } from "../data/gameData";
 import { ZONES } from "../data/martial/zones";
 import { monsterLevel } from "../data/martial/tuning";
 import { combatLevel, zoneUnlocked } from "./martialEngine";
 import { featureOpen } from "./storyUnlocks";
 import { appendLog } from "./engine";
+import { mateMap, getWork } from "./workTogether";
+import { seasonNow } from "./seasons";
 
 export type ShadowOutcome = "won" | "fled" | "lost" | "left";
 
@@ -98,6 +101,39 @@ export function oddsWord(chance: number, flees: boolean): string {
   return "Hopeless";
 }
 
+/** The realm sovereigns: they rule from their own thrones, ancient and mighty, and are never the one in danger. */
+const SOVEREIGNS = new Set(["yunxi", "chilian", "fengzhi", "xuanji", "lengshuang", "fengling", "yemo", "huaqing", "xinglan", "chiyue"]);
+const isSovereign = (c: Pick<Companion, "id" | "staysInDomain">) => Boolean(c.staysInDomain) || SOVEREIGNS.has(c.id);
+
+/**
+ * Who is in danger, for a companion kind: someone the trouble fits. Never a realm sovereign; a woman only where the
+ * kind is a Son of Destiny's claim on a bride; drawn by how well they match the ground's danger (a novice is not
+ * cornered in the Abyss's last valleys, a nine-tailed fox is not run down by wolves in the bamboo); and the one
+ * walking or working beside you first, since it is you they were seen with.
+ */
+export function shadowWardWeights(state: GameState, kind: ShadowKind, zi: number): { id: string; w: number }[] {
+  const beside = new Set<string>([state.walkWith ?? "", ...Object.values(mateMap(getWork(state))).filter(Boolean)] as string[]);
+  // The danger a ground holds, in the same measure as a companion's own strength (58 for Su Tang, 175 for Ling Xiao).
+  const expected = 60 + zi * 9;
+  return state.companions
+    .filter((c) => c.recruited && !c.strained && !isSovereign(c) && (!kind.women || c.gender === "female"))
+    .map((c) => {
+      const over = (c.basePower ?? expected) - expected;
+      let w = over > 45 ? 0.1 : over > 25 ? 0.4 : over < -70 ? 0.5 : 1;
+      if (kind.fits?.includes(c.id)) w *= 2.5;
+      if (beside.has(c.id)) w *= 4;
+      return { id: c.id, w };
+    });
+}
+
+function pickWard(state: GameState, kind: ShadowKind, zi: number, roll: number): string | undefined {
+  const ws = shadowWardWeights(state, kind, zi);
+  const total = ws.reduce((t, x) => t + x.w, 0);
+  if (!total) return undefined;
+  let r = roll * total;
+  return (ws.find((x) => (r -= x.w) <= 0) ?? ws[ws.length - 1]).id;
+}
+
 /** A new threat, if one comes now. */
 export function nextThreat(state: GameState, now = Date.now()): ShadowThreat | null {
   const sh = getShadow(state);
@@ -109,13 +145,17 @@ export function nextThreat(state: GameState, now = Date.now()): ShadowThreat | n
   // Mostly the farthest grounds you reach, sometimes an older one.
   const top = open.slice(-3);
   const zi = rand(seed + "z") < 0.75 ? top[Math.floor(rand(seed + "t") * top.length)] : open[Math.floor(rand(seed + "o") * open.length)];
-  const people = state.companions.filter((c) => c.recruited && !c.strained);
-  const recent = new Set((sh.records ?? []).slice(-4).map((r) => r.kind));
-  const kinds = SHADOW_KINDS.filter((k) => (k.ward === "people" || people.length) && !recent.has(k.id));
-  const pool = kinds.length ? kinds : SHADOW_KINDS.filter((k) => k.ward === "people" || people.length);
+  const canWard = (k: ShadowKind) => k.ward === "people" || shadowWardWeights(state, k, zi).length > 0;
+  const recentRecs = (sh.records ?? []).slice(-4);
+  const recent = new Set(recentRecs.map((r) => r.kind));
+  const kinds = SHADOW_KINDS.filter((k) => canWard(k) && !recent.has(k.id));
+  const pool = kinds.length ? kinds : SHADOW_KINDS.filter(canWard);
   if (!pool.length) return null;
   const kind = pool[Math.floor(rand(seed + "k") * pool.length)];
-  const ward = kind.ward === "companion" ? people[Math.floor(rand(seed + "w") * people.length)]?.id : undefined;
+  // Not the same person twice running, when anyone else fits.
+  let ward = kind.ward === "companion" ? pickWard(state, kind, zi, rand(seed + "w")) : undefined;
+  const lastWard = [...recentRecs].reverse().find((r) => r.ward)?.ward;
+  if (ward && ward === lastWard) ward = pickWard(state, kind, zi, rand(seed + "w2")) ?? ward;
   const foe = kind.foes[Math.floor(rand(seed + "f") * kind.foes.length)];
   const foeLevel = Math.max(1, Math.min(99, monsterLevel(zi, 9) + Math.floor(rand(seed + "l") * 8) - 3));
   return { kind: kind.id, zi, ward, foe, foeLevel, at: now, until: now + SHADOW_TUNING.waitHours * 3_600_000 };
@@ -149,7 +189,7 @@ export function answerThreat(state: GameState): GameState {
   const { level, chance, flees } = shadowOdds(state, t.foeLevel);
   const win = flees || rand(`${t.at}:${t.kind}:roll`) < chance;
   const outcome: ShadowOutcome = flees ? "fled" : win ? "won" : "lost";
-  const place = ZONES[t.zi]?.name ?? "";
+  const place = inSentence(ZONES[t.zi]?.name ?? "");
   const stones = win ? t.foeLevel * SHADOW_TUNING.stonesPerLevel : 0;
   let next = record(state, { kind: t.kind, zi: t.zi, ward: t.ward, foe: t.foe, foeLevel: t.foeLevel, level, outcome, tale: Math.floor(rand(`${t.at}tale`) * 2), at: t.at, stones });
   if (win) {
@@ -187,10 +227,61 @@ export function expireThreat(state: GameState, now = Date.now()): GameState {
 /** The outcome card was closed. */
 export const closeShadowOutcome = (state: GameState): GameState => ({ ...state, shadow: { ...getShadow(state), showing: undefined } });
 
+/** A region's name inside a sentence (“the Bamboo Hollows”); at the start of one it keeps its capital. */
+export const inSentence = (name: string) => name.replace(/^The /, "the ");
+
+const DAY = 86_400_000;
+
+/**
+ * What else the word carries (data/shadow/echoes.ts): the threat set beside your life. Your wife in danger; a wedding
+ * this week; a realm just fallen to you, and the Script answering; a companion just turned from her written part; or
+ * the season's weather on the road. Only on the word of a threat (its setup), one line at most.
+ */
+function shadowEcho(state: GameState, r: { zi: number; ward?: string; at?: number }): string {
+  const at = r.at ?? Date.now();
+  const recent = (prefix: string, days: number) =>
+    [...(state.reign?.events ?? [])].reverse().find((e) => e.key.startsWith(prefix) && at - e.at >= 0 && at - e.at < days * DAY);
+  const flags = state.storyFlags ?? [];
+  const nameOf = (id: string) => state.companions.find((c) => c.id === id)?.name ?? "";
+  const pick = (xs: string[]) => xs[Math.floor(rand(`${at}echo`) * xs.length)] ?? "";
+  if (r.ward && (flags.includes(`wed_${r.ward}`) || flags.includes(`consort_${r.ward}`) || state.household?.principalId === r.ward)) {
+    return pick(SHADOW_ECHOES.wife);
+  }
+  const wed = recent("wedding:", 7);
+  if (wed) return pick(SHADOW_ECHOES.wedding).replace(/\{bride\}/g, nameOf(wed.key.split(":")[2] ?? ""));
+  const won = recent("conquest:", 5);
+  if (won) {
+    const realm = REALM_TARGETS.find((x) => x.id === won.key.split(":")[1])?.name ?? "";
+    return pick(SHADOW_ECHOES.conquest).replace(/\{realm\}/g, (_m, off: number) => (off === 0 ? `The ${realm}` : `the ${realm}`));
+  }
+  const freed = recent("unwritten:", 5);
+  if (freed && freed.key.split(":")[1] !== r.ward) return pick(SHADOW_ECHOES.unwritten).replace(/\{freed\}/g, nameOf(freed.key.split(":")[1] ?? ""));
+  // The weather, now and then.
+  return rand(`${at}sky`) < 0.5 ? pick(SHADOW_ECHOES[seasonNow(at).season]) : "";
+}
+
 /** Fill a line of a threat or its record. */
-export function shadowText(state: GameState, line: string, r: { zi: number; ward?: string; foe: string }): string {
-  const who = r.ward ? state.companions.find((c) => c.id === r.ward)?.name ?? "" : "";
-  return line.replace(/\{region\}/g, ZONES[r.zi]?.name ?? "").replace(/\{foe\}/g, r.foe).replace(/\{who\}/g, who);
+export function shadowText(state: GameState, line: string, r: { zi: number; ward?: string; foe: string; kind?: string; at?: number }): string {
+  const c = r.ward ? state.companions.find((x) => x.id === r.ward) : undefined;
+  const he = c?.gender === "male";
+  const pron: Record<string, string> = he
+    ? { they: "he", them: "him", their: "his", They: "He", Their: "His" }
+    : { they: "she", them: "her", their: "her", They: "She", Their: "Her" };
+  const region = ZONES[r.zi]?.name ?? "";
+  const kind = r.kind ? SHADOW_BY_ID.get(r.kind) : undefined;
+  let text = line;
+  // The word of a threat carries what else is going on in your life.
+  if (kind && line === kind.setup) {
+    const echo = shadowEcho(state, r);
+    if (echo) text = `${text} ${echo}`;
+  }
+  const thanks = c ? SHADOW_THANKS[c.id] ?? "" : "";
+  text = text.replace(/\s*\{thanks\}/g, thanks ? `\n\n${thanks}` : "");
+  return text
+    .replace(/\{region\}/g, (_m, off: number, all: string) => (off === 0 || /[.!?…]\s+$|[“"]$/.test(all.slice(0, off)) ? region : inSentence(region)))
+    .replace(/\{foe\}/g, r.foe)
+    .replace(/\{who\}/g, c?.name ?? "")
+    .replace(/\{(they|them|their|They|Their)\}/g, (_m, k: string) => pron[k]);
 }
 
 /** Threats you went to and won (the Chronicle and the tellings). */

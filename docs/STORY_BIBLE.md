@@ -22,7 +22,8 @@ turned against him, Cloudpeak burned, and his name was erased from history.
 The player is Mo Xuanye **reborn** (the name is fixed: the story addresses him as Mo Xuanye or Xuanye) in a weak
 mortal body among the ruins of Cloudpeak, with fragments of memory and one gift:
 **Fate Sight** — he sees people's **fate threads** (gold = Heaven-favoured, red = bound to
-a Son of Destiny, grey = ordinary, black = marked for Correction). He can see that this
+a Son of Destiny, grey = ordinary, black = marked for Correction, violet = unwritten: a person who has turned from
+the Script's part to his side, `game/unwritten.ts`). He can see that this
 era's Script once again casts **him** as the villain.
 
 The game's question: *what will you do with the Script?*
@@ -115,6 +116,15 @@ Script pushes hardest (this is the in-world reason for Heart Demons and tribulat
   reveal build: ancient beings and the perceptive sense it first (Yao Ling's "old roots, much older than you look",
   tomb spirits, old artefacts that answer him, songs no one else remembers), a partial reveal mid-story (an ancient
   being bows to him), and the full reveal at the Upper Tribunal, where Patriarch Cang, his first disciple, knows him.
+- **Reveal policy (Session 6).** Before ch9_b6 nobody *states* his age or who he was: hints only. Elder Mo in
+  chapter 2 knows the face and says only “You. They erased you. It cannot be.” The Frost Emperor's shade kneeling in
+  chapter 6 is the partial reveal, seen and never explained; Leng Shuang then asks “How old are you?” and he answers
+  “Older than I look.” (She: “That is not an answer.” He agrees.) Before the reveal he deflects (“Older than I look.”,
+  “Long enough.”); companions sense, they do not say. The narration may speak of his past to the player, who knows it
+  from the prologue. In code, systems ask `pastRevealed(state)` (`game/reveal.ts`, from chapter 10). At ch9_b6 a
+  short coda names who had sensed it (`game/storyCodas.ts`): “Not all of them are surprised.”
+- **The night of the betrayal (canon).** He was awake. He lowered his sword and let them come, rather than raise his
+  hand against children he had raised. Never write that he was asleep.
 - **The three paths are three ways of fighting the Script, none of them evil:**
   - *Immortal* (`right`): mercy. Release stolen luck back to the world, spare the hero, heal what the Script broke.
   - *Heavenly Demon* (`demon`): ruthless justice. Take back what the Script stole and wield it, crush the corrupt,
@@ -320,6 +330,20 @@ Allowed and encouraged pairs: Ming Yue ♥ Liu Qing (long-time "sisters" who are
 Shu Yao ♥ Mei Ying (ghost and fox, bickering devotion), Xiu Yin ♥ Yao Ling (shy scholar,
 bright fairy), Ye Wan'er ✕ Su Qingxue (rivalry that may become attraction).
 
+**The realm maidens' Concord couples** (`CONCORD_COUPLES`, `data/concord/`: three scenes each, spark, courting and
+kiss, ending in `kiss_<a>_<b>`; “the couples the Script never wrote”):
+- **Yun Xi ♥ Ye Mo** (the mist and the abyss): Yun Xi's misbehaving mist makes it rain in the Velvet Abyss decades
+  early; the Empress who does not thank (“Rain Out of Season”, “Neither Goes First”, “The Fifty-Fourth Terrace”).
+- **Chi Lian ♥ Leng Shuang** (fire and ice): the Truth Spring game, Chi Lian's one lost staring contest, Leng
+  Shuang's silent court and the lake that keeps vows (“Frost on the Truth Spring”, “Draft Forty-Four”, “Take It First”).
+- **Feng Zhi ♥ Feng Ling** (the merchant princess and the war-queen): Feng Zhi's tests and royal “We”, Feng Ling's
+  gifts always paid for, the phoenix nobody can sell (“Feathers by the Ounce”, “Paid in Full”, “A Contract With No Price”).
+- **Xuan Ji ♥ Hua Qing**: two women the Script widowed a line at a time (Song Heng's verdict dated early, Wen Jue's
+  thread cut a thousand years ahead) (“Third Picking”, “A Memorandum on Tea”, “Moved Three Times”).
+- **Xing Lan ♥ Chi Yue**: Heaven's prize and the witch at the top of the stair, whose death and wedding the Script
+  wrote three lines apart (“The Four Hundred and Twelfth Step”, “Short Light”, “The Daughter Climbs”).
+Like the pairs above, they court each other; the Sovereign is their witness and, when asked, their go-between.
+
 **Ming Yue and Liu Qing, one history.** Both were sold at nine onto Madam Rong's pleasure boat
 on the Crimson river (Rong also ran the Jade Pavilion in the Metropolis). Liu Qing, four years
 older, taught Ming Yue the pipa and hid her from the worst customers. Four years ago Liu Qing
@@ -392,7 +416,23 @@ fifteenth on a frozen river that neither will admit was a draw.
   (how she comes to swear herself to you); the bond quest that follows tells her personal story.
 - **Ming Yue and Liu Qing:** the reunion rule covers dispatches too.
 - **Shen Lian** was expelled from the Bamboo Sanctuary; Cinnabar Pill Valley only kept buying from her.
-- **Lin Yue's thread** is red (bound to Lin Feng) with a black knot, until her bond story cuts it.
+- **Lin Yue's thread** is red (bound to Lin Feng) with a black knot a hand's breadth from her end: marked for
+  Correction. Sheltering her on the stair (`lin_yue_sheltered`) loosens the knot; Elder Mo's Correction in ch2_b5
+  pulls it tight and runs it black along the whole thread; her bond story cuts it; the Unwritten turns it violet.
+
+**Settled in the narrative audit (Session 6).**
+- **Story reactions only from people who are there.** A choice's companion reactions fire only for those recruited
+  when the beat is claimed; a domain sovereign is recruited only after her realm campaign and maiden questline, so
+  she never reacts to her own chapter's climax. Each choice reacts through the companions who stand in that chapter.
+- **The finale reads the reign.** `game/storyCodas.ts` (words in `data/consequences/codas.ts`) weaves one to three
+  sentences into late scenes from what the player built: the Principal Consort, realm queens sworn or wed, threads
+  already violet, realms won and the season at Cloudpeak (ch8_b4, ch9_b1, ch9_b6, ch10_b5, ch11_b4h, ch12_b1,
+  ch12_b4, ch12_b6), always before the scene's own closing line.
+- **Samsara.** A reborn Sovereign plays “The Wheel Turns Back” (`rebornPrologue`, `data/story/prologue.ts`), told as
+  his last life ended: the pen broken (Heaven cuts a new pen from the splinters), the Script devoured (it grows back
+  from a root he missed), the pen kept (someone has picked it up), or a life the Wheel ended early.
+- **Qin Haoran** is beaten once, on the lake of the ninth snowfall. **Hua Qing** was a widow twice over. **Cang** was
+  the Sovereign's first disciple. Destroying a realm breaks the Script's machinery there, never her people.
 
 ## 8. Pacing targets
 

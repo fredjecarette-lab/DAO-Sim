@@ -1,7 +1,8 @@
 // The seasons (owner, Dec 2026): winter, spring, summer and autumn, one real week each, in that order. The week of
 // Monday 14 December 2026 is winter; a season turns at local midnight on a Monday. In each season her two outfits of
 // it join her looks, in-season herbs bear more in the Spirit Garden, and each week has its feasts:
-//   · the season's turning: a card where the companion closest to you greets the new season (once a season);
+//   · the season's turning: a card where one of those closest to you greets the new season (once a season; a
+//     different one each time, seasonGreeter);
 //   · Season's Eve, the season's first three days: a night with a woman who has shared her first night with you;
 //   · the Lantern Festival, the week's last two days: a different companion takes you each week.
 // Words in src/data/seasons/<companion id>.ts; state in GameState.seasons (all optional, so old saves load).
@@ -114,12 +115,46 @@ export type SeasonState = NonNullable<GameState["seasons"]>;
 
 const seasonsOf = (state: Pick<GameState, "seasons">): SeasonState => state.seasons ?? {};
 
-/** The companion who greets a season: your consort first, then whoever is closest to you. */
-export function seasonGreeter(state: Pick<GameState, "companions" | "storyFlags">): Companion | null {
-  const mine = state.companions.filter((c) => c.recruited);
+/** A well-mixed number in [0, 1) for a week (neighbouring weeks land far apart). */
+function weekRoll(week: number): number {
+  let h = (week * 0x9e3779b1) >>> 0;
+  h = Math.imul(h ^ (h >>> 16), 0x85ebca6b) >>> 0;
+  h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35) >>> 0;
+  return ((h ^ (h >>> 16)) >>> 0) / 4_294_967_296;
+}
+
+/**
+ * Who greets a given season's week: turn and turn about among those close to you (your wives and the eight you are
+ * closest to), the closer the likelier, and never the same one two seasons running, so each of them comes to speak
+ * every season in time. Drawn from the week alone, so the card keeps its speaker however often it is opened.
+ */
+function greeterFor(mine: Companion[], wed: (c: Companion) => boolean, week: number): Companion | null {
   if (!mine.length) return null;
-  const wed = (c: Companion) => Number(state.storyFlags.includes(`wed_${c.id}`) || state.storyFlags.includes(`consort_${c.id}`));
-  return [...mine].sort((a, b) => wed(b) - wed(a) || b.affection - a.affection || b.trust - a.trust)[0];
+  const close = (c: Companion) => c.affection + c.trust + (wed(c) ? 80 : 0);
+  const ranked = [...mine].sort((a, b) => close(b) - close(a) || a.id.localeCompare(b.id));
+  const pool = [...new Set([...ranked.filter(wed), ...ranked.slice(0, 8)])];
+  // The closest weigh more (about twice the eighth); a wife twice as much again.
+  const weight = (c: Companion, i: number) => (wed(c) ? 2 : 1) * (4 + pool.length - i);
+  const draw = (w: number, skip?: string): Companion => {
+    const xs = pool.filter((c) => c.id !== skip);
+    const total = xs.reduce((t, c) => t + weight(c, pool.indexOf(c)), 0);
+    let r = weekRoll(w) * total;
+    return xs.find((c) => (r -= weight(c, pool.indexOf(c))) <= 0) ?? xs[xs.length - 1];
+  };
+  if (pool.length === 1) return pool[0];
+  // Each season's speaker skips the one before, counted from the first winter (a few dozen draws a year), so two
+  // seasons running never share one.
+  let g = draw(Math.max(0, week - 520) - 1);
+  for (let w = Math.max(0, week - 520); w <= week; w++) g = draw(w, g.id);
+  return g;
+}
+
+/** The companion who greets this season (seasonNow's week): turn and turn about among those closest to you. */
+export function seasonGreeter(state: Pick<GameState, "companions" | "storyFlags">, now = Date.now()): Companion | null {
+  const mine = state.companions.filter((c) => c.recruited);
+  const flags = state.storyFlags ?? [];
+  const wed = (c: Companion) => flags.includes(`wed_${c.id}`) || flags.includes(`consort_${c.id}`);
+  return greeterFor(mine, wed, seasonNow(now).week);
 }
 
 /** Whether this season's turning card is still to be shown: a season not yet greeted, and someone to greet it. */

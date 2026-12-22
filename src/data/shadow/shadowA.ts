@@ -8,15 +8,15 @@ export const SHADOW_A: ShadowKind[] = [
     ward: "companion",
     foes: ["a Bloodfang wolf pack", "the Grey Kite band", "a troupe of Hollow Mask assassins"],
     setup:
-      "Word comes on a torn talisman: {who} has been ambushed on the old road through {region}. At dusk {foe} struck from the treeline and closed the way ahead and behind. {who} holds a ring of broken stones, outnumbered and still standing. The talisman burns out halfway through the last line.",
+      "Word comes on a torn talisman: {who} has been ambushed on the old road through {region}. At dusk {foe} struck from the treeline and closed the way ahead and behind. {They} holds a ring of broken stones, outnumbered and still standing. The talisman burns out halfway through the last line.",
     won: [
-      "You come down out of the dusk like a falling blade. The first to lunge at {who} never lands; the second is thrown back into the trees by the weight of your presence alone. The ambush breaks the way a wave breaks on a cliff. You step through what is left, offer {who} a hand, and ask, quite calmly, whether anything is broken.",
-      "{who} hears you before seeing you: a single step on the stones, unhurried. Then the road goes very quiet. You walk the circle of the ambush once, and wherever you pass, {foe} gives way, falls, or stops moving. When it is done you brush the dust from your sleeve. “You should have sent word sooner,” you tell {who}.",
+      "You come down out of the dusk like a falling blade. The first to lunge at {who} never lands; the second is thrown back into the trees by the weight of your presence alone. The ambush breaks the way a wave breaks on a cliff. You step through what is left, offer {them} your hand, and ask, quite calmly, whether anything is broken. {thanks}",
+      "{who} hears you before seeing you: a single step on the stones, unhurried. Then the whole road holds its breath. You walk the circle of the ambush once, and wherever you pass, {foe} gives way, falls, or stops moving. When it is done you brush the dust from your sleeve. “Next time,” you tell {them}, “send word sooner.” {thanks}",
     ],
     fled:
-      "You are still a valley away when the pressure of your coming rolls down the road ahead of you, and {foe} does not wait to meet it. You arrive to scattered tracks, all of them running, and {who}, staring at the horizon you came from.",
+      "You are still a valley away when the pressure of your coming rolls down the road ahead of you, and {foe} does not wait to meet it. You arrive to scattered tracks, all of them running, and {who}, staring at the horizon you came from. {thanks}",
     lost:
-      "The ambush was worse than the word: {foe} had numbers and patience. You cut a way to {who} and hold it long enough for {who} to slip clear, then take a blow that throws you down the embankment. You rise bleeding, alone. Somewhere ahead, {who} is free, and knows who came.",
+      "The ambush was worse than the word: {foe} had numbers and patience. You cut a way to {who} and hold it long enough for {them} to slip clear, then take a blow that throws you down the embankment. You rise bleeding, alone. Somewhere ahead {they} is free, and knows who came.",
     left:
       "You stay where you are. Days later {who} comes limping back along the road from {region}, an arm bandaged, few words to spare, and does not ask where you were.",
     annal:
@@ -24,7 +24,7 @@ export const SHADOW_A: ShadowKind[] = [
     hall:
       "In the Alliance tea houses they say {who} was bait, that the villain of Cloudpeak staged the ambush himself so the whole of {region} would watch him play the rescuer.",
     road:
-      "A carter on the {region} road swears to it: one man walked out of the dusk, and the ambush simply stopped. “No shouting, no banners. He just asked if {who} was hurt.”",
+      "A carter on the road through {region} swears to it: one man walked out of the dusk, and the ambush simply stopped. “No shouting, no banners. He just asked if {who} was hurt.”",
   },
   {
     id: "beast_tide",
@@ -84,19 +84,19 @@ export const SHADOW_A: ShadowKind[] = [
     ward: "companion",
     foes: ["the Nine Hooks hunting party", "Old Crow Ruan Qi’s hunting party", "a Black Lantern bounty crew"],
     setup:
-      "A notice is nailed to every crossroads post in {region}: a price on {who}’s head, paid in spirit stones, for standing with the villain of Cloudpeak. Now {foe} has taken the contract and the trail. {who} keeps moving, but the net is closing, and the hunters know these hills better.",
+      "A notice is nailed to every crossroads post in {region}: a price on {who}’s head, paid in spirit stones, for standing with the villain of Cloudpeak. Now {foe} has taken the contract and the trail. {They} keeps moving, but the net is closing, and the hunters know these hills better.",
     won: [
-      "You find the hunters before they find {who}. They have strung their nets across a pass, patient and clever, and you walk into the middle of it on purpose. The nets catch nothing. The hunters catch worse. When it is over you take the notice from the leader’s belt, write your own name beneath {who}’s, and pin it to his chest.",
-      "{who} is cornered at a river ford when the hunters hear a voice behind them. “That price,” you say, “was written in the wrong currency.” The first to turn is the first to fall. The rest learn, briefly and thoroughly, why nobody collects on your people. You let one go, so somebody can carry the news.",
+      "You find the hunters before they find {who}. They have strung their nets across a pass, patient and clever, and you walk into the middle of it on purpose. The nets catch nothing. The hunters catch worse. When it is over you take the notice from the leader’s belt, write your own name beneath the first, and pin it to his chest. {thanks}",
+      "{who} is cornered at a river ford when the hunters hear a voice behind them. “That price,” you say, “was written in the wrong currency.” The first to turn is the first to fall. The rest learn, briefly and thoroughly, why nobody collects on your people. You let one go, so somebody can carry the news. {thanks}",
     ],
     fled:
-      "Good hunters know when a contract is worthless. The moment word spreads that you have left Cloudpeak for {region}, {foe} burns the notice and vanishes. {who} sleeps soundly that night for the first time in a week.",
+      "Good hunters know when a contract is worthless. The moment word spreads that you have left Cloudpeak for {region}, {foe} burns the notice and vanishes. You find {who} by a cold campfire, sleeping sitting up, and {they} wakes to your face. {thanks}",
     lost:
-      "The contract was bigger than it looked: {foe} had help, and a sealing net woven for exactly your kind of strength. You tear a road through it for {who} and stay behind to hold it. You reach Cloudpeak days later, torn and furious. {who} is already there, waiting at the gate.",
+      "The contract was bigger than it looked: {foe} had help, and a sealing net woven for exactly your kind of strength. You tear a road through it for {who} and stay behind to hold it. You reach Cloudpeak days later, torn and furious. {They} is already there, waiting at the gate.",
     left:
-      "You let {who} slip the net alone. It takes a month of hiding in {region} and leaves a scar that never quite fades. {who} comes home quieter, and the notice still hangs at the crossroads.",
+      "You let {who} slip the net alone. It takes a month of hiding in {region} and leaves a scar that never quite fades. {They} comes home quieter, and the notice still hangs at the crossroads.",
     annal:
-      "When {foe} took up the price on {who}’s head in {region}, you answered the contract in person. No one has posted it since.",
+      "When {foe} took up the price on {who}’s head in {region}, you answered the contract in person. It has not been posted since.",
     hall:
       "In the Alliance’s bounty offices they say the price on {who} was just, and that the villain of Cloudpeak murdered honest hunters in {region} to keep his accomplice from the Tribunal’s justice.",
     road:

@@ -89,7 +89,7 @@ export const CH05: MainStoryChapterDef = {
       id: "ch5_b2",
       title: "The Herb Spirit's Question",
       narrator:
-        "A barefoot girl with leaves in her hair is hiding in your herb terrace, chatting with your spirit grass. Yao Ling was a lingzhi for three hundred years before she became a person, and she ran from the Sanctuary because Mu Qingyang's cauldron dreams about her. “It wants me as an ingredient,” she says brightly, as if discussing the weather. Then she sniffs you and frowns. “You smell of old roots. Much older than you look.” Gu Wen, the Sanctuary's master physician, arrives an hour later to fetch her, listens to what she has seen, and quietly asks whether he may stay too.",
+        "A barefoot girl with leaves in her hair is hiding in your herb terrace, chatting with your spirit grass. Yao Ling was a lingzhi for three hundred years before she became a person, and she ran from the Sanctuary because Mu Qingyang's cauldron dreams about her. “It wants me as an ingredient,” she says brightly, as if discussing the weather. Then she sniffs you and frowns. “You smell of old roots. Much older than you look.” Gu Wen, the Sanctuary's master physician, arrives an hour later to fetch her, listens to what she has seen, and quietly asks whether he may stay too. Yao Ling will not tell you what else the cauldron dreams until she has watched you work. “Hands that grow things and make things don't lie,” she says. “Mouths do. Show me your hands.”",
       objectiveLabel: "Raise your life skills to a combined level 160",
       objectiveType: "life_total",
       target: 160,
@@ -234,7 +234,7 @@ export const CH05: MainStoryChapterDef = {
           fame: 18,
           setFlag: "correction_shielded",
           outcomeText:
-            "You stand between the sky and your household and let the sentence strike you instead. It writes itself into your meridians letter by letter, and your Golden Core forms scarred and stubborn around it. Last time you were asleep when the swords came. This time everyone watching sees who stood in front, and no one's thread stays black.",
+            "You stand between the sky and your household and let the sentence strike you instead. It writes itself into your meridians letter by letter, and your Golden Core forms scarred and stubborn around it. Last time you lowered your sword and let them come. This time everyone watching sees who stood in front, and no one's thread stays black.",
         },
         {
           label: "Swallow Heaven's sentence before the pen can finish writing it",

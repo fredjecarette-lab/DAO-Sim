@@ -121,7 +121,7 @@ export const CH01: MainStoryChapterDef = {
       id: "ch1_b4",
       title: "The Thread That Stayed Black",
       narrator:
-        "Your Mountain Gate is two halves of a stone arch and a stair with half its steps missing, but it is still a gate, and people the Script has finished with have a way of finding gates. At dusk a girl in a healer's apron climbs it with a medicine basket hugged to her chest: Lin Yue, Lin Feng's younger sister, run out of the Lin clan's camp with torches behind her. She asks for water, not shelter. You give her both. Later you sit up with your tea and look at her thread. It is black, and very short, knotted to her brother's gold far away. The Script has her down to die tonight, so that he can awaken in grief, and the torches will be back before dawn. You set down your tea.",
+        "Your Mountain Gate is two halves of a stone arch and a stair with half its steps missing, but it is still a gate, and people the Script has finished with have a way of finding gates. At dusk a girl in a healer's apron climbs it with a medicine basket hugged to her chest: Lin Yue, Lin Feng's younger sister, run out of the Lin clan's camp with torches behind her. She asks for water, not shelter. You give her both. Later you sit up with your tea and look at her thread. It is red, running far away to her brother's gold like a kite string, and a hand's breadth from her end it has been pulled into a hard black knot. Marked for Correction. The Script has her down to die tonight, so that he can awaken in grief, and the torches will be back before dawn. You set down your tea.",
       objectiveLabel: "Take in your first companion at the Mountain Gate",
       objectiveType: "recruited",
       target: 1,
@@ -139,7 +139,7 @@ export const CH01: MainStoryChapterDef = {
           fame: 8,
           setFlag: "lin_yue_sheltered",
           outcomeText:
-            "When the torches climb the stair again, you meet them on the steps with empty hands, in front of the whole valley, and ask them politely to go home. Something in your eyes makes them do it. The black ebbs from her thread like ink in rain, and in the morning Lin Yue does not let go of your sleeve for an hour.",
+            "When the torches climb the stair again, you meet them on the steps with empty hands, in front of the whole valley, and ask them politely to go home. Something in your eyes makes them do it. The knot in her thread loosens, the black running out of it like ink in rain, and in the morning Lin Yue does not let go of your sleeve for an hour.",
         },
         {
           label: "Break the men sent to kill her, and seize the Script's tether on her",

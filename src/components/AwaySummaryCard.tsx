@@ -4,6 +4,8 @@ import { formatNum } from "../utils/formatNum";
 import React from "react";
 import { Button, InkIcon, Panel, Seal, SmoothCollapse } from "./ui";
 import { AwaySummary } from "../data/awaySummary";
+import { sceneText } from "./ui/SceneText";
+import { personalize } from "../game/playerName";
 
 interface AwaySummaryCardProps {
   summary: AwaySummary;
@@ -54,6 +56,12 @@ export const AwaySummaryCard: React.FC<AwaySummaryCardProps> = ({ summary, onDis
           <InkIcon name="close" size={15} />
         </button>
       </div>
+      {summary.voice && (
+        <p className="mt-1.5 text-[12.5px] leading-snug text-ink-2">
+          {summary.voice.name && <span className="font-bold text-ink">{summary.voice.name} · </span>}
+          {sceneText(personalize(summary.voice.text))}
+        </p>
+      )}
       {(chips.length > 0 || more.length > 0 || summary.readyMissions > 0) && (
         <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
           {chips.map((c) => (

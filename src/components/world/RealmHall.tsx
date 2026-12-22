@@ -33,6 +33,7 @@ import {
   strollReadyIn,
   topicHeard,
   topicOpen,
+  shownTopics,
   unheardTopics,
   unreadNotes,
   nightBlock,
@@ -292,7 +293,7 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
               <p className="text-center text-[11px] font-bold uppercase tracking-[0.24em] text-[color:var(--book-ink)]">Ask her about</p>
               <ThemeDivider theme={theme} small className="mt-2" />
               <Stagger className="mt-3 space-y-2">
-                {hall.topics.map((t, i) => {
+                {shownTopics(game, realmId).map((t, i) => {
                   const open = topicOpen(game, realmId, t);
                   const heard = topicHeard(game, realmId, t.id);
                   return (
@@ -307,7 +308,7 @@ export const RealmHall: React.FC<RealmHallProps> = ({ game, realmId, now, action
                       className="cs-choice pressable flex min-h-[52px] w-full items-center gap-3 rounded-md px-3 py-2 text-left disabled:cursor-not-allowed disabled:opacity-55"
                     >
                       <span aria-hidden className="cs-choice-mark grid h-7 w-7 shrink-0 place-items-center rounded-[4px] font-heading text-[13px]">
-                        {open ? ["壹", "貳", "參", "肆", "伍", "陸", "柒", "捌"][i] : <InkIcon name="lock" size={13} />}
+                        {open ? (["壹", "貳", "參", "肆", "伍", "陸", "柒", "捌", "玖", "拾", "拾壹", "拾貳", "拾參", "拾肆", "拾伍", "拾陸"][i] ?? "問") : <InkIcon name="lock" size={13} />}
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block text-[13.5px] font-bold leading-snug text-ink">{t.title}</span>
@@ -630,7 +631,7 @@ const HallRoom: React.FC<{
       glyph: "閨",
       art: hallArt(realmId, "chamber", true) ?? herPortrait,
       note: [
-        topics ? `${topics} to ask` : `${(p.topicsHeard ?? []).length}/${hall.topics.length} heard`,
+        topics ? `${topics} to ask` : `${(p.topicsHeard ?? []).length}/${shownTopics(game, realmId).length} heard`,
         nightsWaiting ? `${nightsWaiting === 1 ? "A night" : `${nightsWaiting} nights`} waiting` : "",
         `${hallPortraits(game, realmId).filter((x) => x.open).length}/${hallPortraits(game, realmId).length} portraits`,
       ]

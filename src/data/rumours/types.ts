@@ -2,7 +2,12 @@
 // sects' halls (the Fated Villain, a monster in a noble mask) and on the common people's roads (the one who actually
 // came when no hero did). Each telling is overheard talk, 20-40 words, starting with who says it.
 //
-// Placeholders: {who} a companion's name; {realm} a realm or cultivation realm's name; {name} the player.
+// The hall's telling is propaganda the reader can see through: the speaker gives himself away (what he fears to
+// lose, the fee he no longer collects, the order he was given). The road's is love, plain and specific: a door left
+// unbarred, a child's game, a cake.
+//
+// Placeholders: {who} a companion's name; {realm} a realm or cultivation realm's name; {home} the realm a realm
+// sovereign rules (arrival.sovereign only); {name} the player.
 
 export interface Telling {
   /** The righteous sects' version: slanted, fearful or self-serving; the sects never admit he helped. */
@@ -11,20 +16,28 @@ export interface Telling {
   road: string;
 }
 
-/** Three tellings for each kind of deed. */
+/** Six to eight tellings for each kind of deed (the game deals them in turn, so the same one does not come back soon). */
 export interface RumourBook {
   /** A realm conquered: {realm} the realm's name. */
-  conquest: [Telling, Telling, Telling];
+  conquest: Telling[];
   /** A ruling given at the Throne Audience (no detail: about him judging the people's cases). */
-  ruling: [Telling, Telling, Telling];
-  /** A companion came to his side: {who}. */
-  arrival: [Telling, Telling, Telling];
+  ruling: Telling[];
+  /**
+   * A companion came to his side: {who}. `gate`: anyone who came up the mountain to Cloudpeak; `women`/`men`: the
+   * same, for one or the other; `sovereign`: a realm sovereign who swore herself to him from her own throne ({home}),
+   * and never left it.
+   */
+  arrival: { gate: Telling[]; women: Telling[]; men: Telling[]; sovereign: Telling[] };
   /** He married: {who}. */
-  wedding: [Telling, Telling, Telling];
-  /** A breakthrough to a new cultivation realm: {realm}. */
-  realm: [Telling, Telling, Telling];
+  wedding: Telling[];
+  /**
+   * A breakthrough to a new cultivation realm: {realm}. `low` (Qi Condensation to Foundation Establishment): village
+   * talk, and sects who barely bother to sneer; `mid` (Golden Core to Void Tribulation): the sects afraid, heavy
+   * tribulations; `high` (Dao Sovereign and beyond): the Upper Tribunal and Heaven itself.
+   */
+  realm: { low: Telling[]; mid: Telling[]; high: Telling[] };
   /** He sealed an office on a companion: {who}. */
-  office: [Telling, Telling, Telling];
+  office: Telling[];
   /** A companion turned from the part Heaven's Script wrote for her/him to his side: {who}. */
-  unwritten: [Telling, Telling, Telling];
+  unwritten: Telling[];
 }

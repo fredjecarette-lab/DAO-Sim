@@ -7,8 +7,12 @@ export const CALLINGS_D: Record<string, CallingLines> = {
   // Fox illusionist: “darling”, “darling liar”, “little villain”.
   meiying: {
     invite: "Darling liar, the slopes below the Spirit Vein are thick with moonbells, and I refuse to kneel in the mud alone. Bring a basket. Bring your clever hands.",
-    walk: "The Spirit Walk, every li of it, little villain. I’ll hang fox-fire lanterns all down the road, and you’ll pretend you can’t tell which ones are real.",
-    notes: "Your court left you notes after the breakthrough, darling, and you haven’t opened one. I have. Three are sweet, one is jealous. Guess which one I wrote.",
+    walk: "The long road, every li of it, little villain. I’ll hang fox-fire lanterns all the way down, and you’ll pretend you can’t tell which ones are real.",
+    notes: [
+      "Your court left you notes after the breakthrough, darling, and you haven’t opened one. I have. Three are sweet, one is jealous. Guess which one I wrote.",
+      "{realm}, darling liar, and your court wrote you such earnest little notes. Sealed. I’ve replaced none of them with illusions. Probably. Read them and find out.",
+      "Your notes are still sealed, little villain. One of them is mine in someone else’s handwriting. Read them all to find it. Then come and tell me which.",
+    ],
     notice: {
       kills: "{n} beasts fallen on the hunting grounds, little villain. The hunters who burned my warren never managed half that. I find I like you more for it.",
       gathered: "{n} roots, stones and fish carried home, and not one of them an illusion. Do you know how dull honesty looks on you, darling? Terribly attractive.",
@@ -24,8 +28,12 @@ export const CALLINGS_D: Record<string, CallingLines> = {
   // Ghost bride: “this one”, “Sovereign”, “if it please you”.
   shuyao: {
     invite: "If it please you, Sovereign, the pond by the Spirit Kitchen lies very still tonight. This one has hung a lantern over the water. The fish are waiting, and so is she.",
-    walk: "This one has walked roads alone for four hundred years, Sovereign. If it please you, walk the Spirit Walk with her, li by li. She will carry the lantern.",
-    notes: "Sovereign, the court’s notes from your breakthrough lie unopened. This one kept unread letters for four centuries. Do not let theirs go cold; the living wait badly.",
+    walk: "This one has walked roads alone for four hundred years, Sovereign. If it please you, walk one with her, li by li. She will carry the lantern.",
+    notes: [
+      "Sovereign, the court’s notes from your breakthrough lie unopened. This one kept unread letters for four centuries. Do not let theirs go cold; the living wait badly.",
+      "{realm}, Sovereign. This one lit a lantern by your notes so they would not sit in the dark. They are still sealed. If it please you, read them. The living write so warmly.",
+      "This one has read nothing; she only watched your notes all night. Ghosts are good at waiting. Letters are not. Read them, Sovereign. Hers is the pale one.",
+    ],
     notice: {
       kills: "{n} beasts sent on before their time, Sovereign. This one lit no lanterns for them; they came hunting you first. The dead understand that.",
       gathered: "{n} things gathered by your hand, Sovereign. Ore, roots, fish from cold water. This one counted with you, quietly, from the next room. Forgive her.",
@@ -41,8 +49,12 @@ export const CALLINGS_D: Record<string, CallingLines> = {
   // Abyssal executioner: “Sect Master”, “Brother”; the ledger, verdicts, dry wit.
   yanluo: {
     invite: "Sect Master. The woods past the Spirit Vein are full of fat game and lazy snares. I have a knot to teach you and a verdict pending on supper.",
-    walk: "The Spirit Walk, Sect Master. A long road, a great many li, few witnesses. I would walk it with you. Bring the wine; I’ll bring the ledger and leave it shut.",
-    notes: "Your court wrote you notes after the breakthrough, Brother. Unread, every one. In my old court that was contempt. Read them before I am obliged to enter a judgement.",
+    walk: "The roads beyond the gate, Sect Master. A great many li, few witnesses. I would walk them with you. Bring the wine; I’ll bring the ledger and leave it shut.",
+    notes: [
+      "Your court wrote you notes after the breakthrough, Brother. Unread, every one. In my old court that was contempt. Read them before I am obliged to enter a judgement.",
+      "{realm}, Brother. The court submitted its notes. You have not reviewed them. In my old court, unreviewed petitions rotted on the bench. Read them. I shall defer judgement until dusk.",
+      "Your notes, Sect Master. Sealed. I have entered your silence in the ledger under ‘pending’. Read them, and I shall strike the entry. Mine is short and inadmissible.",
+    ],
     notice: {
       kills: "{n} beasts fallen to your hand. I have entered every one: clean kills, no cruelty, no waste. The ledger finds you innocent, which is unusual.",
       gathered: "{n} things gathered and hauled home. Honest labour, Sect Master. I have recorded it under ‘Kept’. That column grows faster than I expected.",
@@ -57,7 +69,11 @@ export const CALLINGS_D: Record<string, CallingLines> = {
 
   // Velvet Abyss empress (sovereign): the royal “We”, “villain”, “darling”, the ivory tablet.
   yemo: {
-    notes: "Your court wrote to you after the breakthrough, villain, and you have read none of it. We read Our petitions within the hour. Go and be adored properly.",
+    notes: [
+      "Your court wrote to you after the breakthrough, villain, and you have read none of it. We read Our petitions within the hour. Go and be adored properly.",
+      "{realm}. We are told your court wrote you sonnets and that you have read none. We do not write sonnets. We wrote you a sentence. Read it, villain. It is a long sentence.",
+      "Our spies say your notes lie sealed. Our spies are never wrong, which is why We keep them. Read them, villain. Ours is in black ink, as it should be.",
+    ],
     notice: {
       kills: "{n} beasts fallen to you. Cardinal Yin’s little heroes would weep. We are not weeping, villain. We are amused, which is far rarer.",
       gathered: "{n} things gathered with your own hands, like a peasant. We find it absurd. We have also scored a mark on the ivory tablet. Do not ask.",
@@ -73,8 +89,12 @@ export const CALLINGS_D: Record<string, CallingLines> = {
   // Sword fairy: “this one”, “Sect Master”, formal and earnest, apologises.
   shenyi: {
     invite: "Sect Master. This one has practised the easy flick forty times beside the Spirit Kitchen’s pond. By your leave, come and judge it. The carp are rising.",
-    walk: "By the rites, a journey should have a witness. This one requests to walk the Spirit Walk beside you, Sect Master. Every li. She will keep pace.",
-    notes: "Sect Master, the court’s notes from your breakthrough are still sealed. At the Pavilion an unread report was a breach. This one will not report you. Read them. Please.",
+    walk: "By the rites, a journey should have a witness. This one requests to walk the road beside you, Sect Master. Every li. She will keep pace.",
+    notes: [
+      "Sect Master, the court’s notes from your breakthrough are still sealed. At the Pavilion an unread report was a breach. This one will not report you. Read them. Please.",
+      "{realm}, Sect Master. By the rites, this one must report that your court’s notes are still sealed. This one has reported it. Now this one asks. Read them. Please.",
+      "Sect Master, your notes. This one has written hers three times, by the rites, and once not by any rite at all. That one is on top. Read it first.",
+    ],
     notice: {
       kills: "{n} beasts fallen to your blade, and the Tribunal still names you a demon. This one has reviewed the record. Each was a fair duel.",
       gathered: "{n} things gathered, Sect Master. This one tried to keep the tally with you and lost count at three hundred. This one apologises. It was a great many fish.",
@@ -90,8 +110,12 @@ export const CALLINGS_D: Record<string, CallingLines> = {
   // Upper Court chronicler: “Strictly speaking”, footnotes, annotations, “Sect Master”.
   qingmo: {
     invite: "Strictly speaking, the Talisman Workshop is quiet tonight and my brush is idle. Unacceptable, Sect Master. Come and let me correct your stroke order in person.",
-    walk: "The Spirit Walk is uncharted in my Annals, Sect Master. Walk it with me and I shall record every li, with footnotes. Several will be about you.",
-    notes: "Your court’s notes from the breakthrough lie unread, Sect Master. As a chronicler I find that physically painful. Read them, or I shall annotate them aloud.",
+    walk: "The roads below Cloudpeak are uncharted in my Annals, Sect Master. Walk them with me and I shall record every li, with footnotes. Several will be about you.",
+    notes: [
+      "Your court’s notes from the breakthrough lie unread, Sect Master. As a chronicler I find that physically painful. Read them, or I shall annotate them aloud.",
+      "{realm}. Strictly speaking, it is a historic moment, and your court recorded it in forty notes. Unread. I shall annotate them myself if you do not. Footnotes. Many.",
+      "Your notes are still sealed, Sect Master. History will not forgive a man who left his own archive unread. Nor will I. Mine is the one with the margin notes.",
+    ],
     notice: {
       kills: "{n} beasts, Sect Master. The Tribunal’s version says you slaughter them for sport. My Annals say otherwise. Mine are correct.",
       gathered: "{n} things gathered. I entered it in the Annals and the ink did not crawl once. You are becoming legible, Sect Master. Alarming.",
@@ -107,8 +131,12 @@ export const CALLINGS_D: Record<string, CallingLines> = {
   // Defected marshal: reports, “Brother”, “Sect Master”, “Report ends.”
   lingxiao: {
     invite: "Report: the Artifact Forge is hot and the anvil is idle. That is a waste of good coal, Brother. I will take the bellows. You take the hammer.",
-    walk: "Request leave to march the Spirit Walk with you, Brother. Many li, no orders, no Tribunal. I am told men do this for pleasure. I would like to find out.",
-    notes: "Sect Master. Your court filed notes after the breakthrough. All unread. In the Legions, unread dispatches lost battles. Read yours. Report ends.",
+    walk: "Request leave to march the roads with you, Brother. Many li, no orders, no Tribunal. I am told men do this for pleasure. I would like to find out.",
+    notes: [
+      "Sect Master. Your court filed notes after the breakthrough. All unread. In the Legions, unread dispatches lost battles. Read yours. Report ends.",
+      "{realm}. Report: the court has filed notes. Status: unread. Recommendation: read them. Brother, that last part is not a recommendation.",
+      "Report: your desk is under siege by correspondence. Relief has not arrived. You are the relief, Brother. Read them. Mine is in the field format.",
+    ],
     notice: {
       kills: "Report: {n} enemies fallen on the hunting grounds. No losses on our side. The Tribunal’s legions never kept such a record. Well fought, Brother.",
       gathered: "{n} loads of supply brought in, Sect Master. I have seen sieges lost for want of half that. A quartermaster would weep. Well provisioned.",
@@ -124,8 +152,12 @@ export const CALLINGS_D: Record<string, CallingLines> = {
   // Blindfolded star-oracle: “young master”, tea, plum wine, the stars.
   moqing: {
     invite: "Young master, the cauldron in the Alchemy Hall has been humming a little sadly all morning. Come and listen with me. I suspect it only wants your fire.",
-    walk: "Young master, the stars over the Spirit Walk shift with every li. I cannot see them, but I hear them well enough. Walk with me and tell me where they fall.",
-    notes: "Young master, your court wrote notes after the breakthrough and you have not read one. I foresaw that. I also foresee you reading them now. Please prove me right.",
+    walk: "Young master, the stars over the long road shift with every li. I cannot see them, but I hear them well enough. Walk with me and tell me where they fall.",
+    notes: [
+      "Young master, your court wrote notes after the breakthrough and you have not read one. I foresaw that. I also foresee you reading them now. Please prove me right.",
+      "{realm}, young master. I saw it coming, of course. I did not see you leaving your court’s notes sealed for a week. Read them, so I can go back to being right.",
+      "Young master, your notes are still sealed. The stars say you will read them. The stars are patient. I am old. Please.",
+    ],
     notice: {
       kills: "{n} beasts fallen to you, young master. The Script wrote a far bloodier villain than you. You keep failing to be him. I find it delightful.",
       gathered: "{n} things gathered. I hear them every evening, young master: the creak of the basket, the clink of ore. A good sound. An honest sky.",
@@ -140,7 +172,11 @@ export const CALLINGS_D: Record<string, CallingLines> = {
 
   // Empress of the Upper Heavens (sovereign): “villain”, says what she will do, “not a request”.
   huaqing: {
-    notes: "Your court left notes after your breakthrough, villain, and you’ve ignored every one. I read my ministers’ within the hour. Read theirs. That was not a request.",
+    notes: [
+      "Your court left notes after your breakthrough, villain, and you’ve ignored every one. I read my ministers’ within the hour. Read theirs. That was not a request.",
+      "{realm}, villain. The Upper Realm heard of it before you read a word your court wrote. That is backwards. Read them. I wrote to you as well. I do not write often.",
+      "Your notes lie sealed, I am told, while you play at being busy. I governed three thousand years and read every petition. Read yours. Then read mine twice.",
+    ],
     notice: {
       kills: "{n} beasts fallen to you. Patriarch Cang has sent heroes to do half that and lost them. I keep a tally of his embarrassments. You are most of it.",
       gathered: "{n} things gathered. Plants and stones do not flatter, villain, and neither do I. It is a good number. Keep my row weeded.",
@@ -155,7 +191,11 @@ export const CALLINGS_D: Record<string, CallingLines> = {
 
   // Daughter of Destiny who reads the Script (sovereign): reads ahead, likes being wrong.
   xinglan: {
-    notes: "Your court’s notes are still unread. I know what they say; I’ve read ahead. Read them anyway. Some lines are better in your own voice.",
+    notes: [
+      "Your court’s notes are still unread. I know what they say; I’ve read ahead. Read them anyway. Some lines are better in your own voice.",
+      "{realm}. I read ahead: your court’s notes say they love you, in forty different ways, badly spelled. Read them anyway. I want to see your face when you do.",
+      "Your notes are still unread. In every version of tonight I can see, you open them eventually. Make it this version. I’ve grown fond of it.",
+    ],
     notice: {
       kills: "{n} beasts. The Script had you burning villages by now. Instead it’s boars and spirit wolves. I keep reading the page and laughing.",
       gathered: "{n} things gathered, and not one of them on the page. The Script lists a hero’s every herb. Yours it never bothered with. Good. They’re yours.",
@@ -170,7 +210,11 @@ export const CALLINGS_D: Record<string, CallingLines> = {
 
   // The rebel who tore the sky (sovereign): “boy”, red, the kitchen, thirty thousand years.
   chiyue: {
-    notes: "Boy. Your court wrote you sweet little notes after your breakthrough, and you’ve left them in a pile. I read mine for thirty thousand years. Go on.",
+    notes: [
+      "Boy. Your court wrote you sweet little notes after your breakthrough, and you’ve left them in a pile. I read mine for thirty thousand years. Go on.",
+      "{realm}, boy. Your little court wrote. You didn’t read. I watched three empires fall for want of reading their mail. Yours won’t. Read it.",
+      "Thirty thousand years and I still read every letter I’m sent, boy, even the ones begging me to die. Yours only beg you to smile. Read them.",
+    ],
     notice: {
       kills: "{n} beasts, boy. When I tore the sky I left more, but I was angrier. You do it with manners. Monarchs have died for less polish.",
       gathered: "{n} things gathered with your own hands. Ore, herbs, fish. Bring the fish to my kitchen, boy. You’re still too thin for a villain.",

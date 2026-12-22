@@ -19,7 +19,7 @@ export const REALM_NIGHTS_CHIYUE: RealmNightDef[] = [
     answers: [
       {
         label: "“Keep Chi Yue. You chose it yourself.”",
-        reply: `*She looks at you a long time, unreadable.* “That’s a coward’s answer.” *Then, slowly, the corner of her mouth goes.* “No. It isn’t. It’s a refusal.” *She turns the name over the way she turns her rings.* “Every other name anyone ever had was given to them. Mother, clan, Heaven. That one I took off the sky with my own hands, the night I climbed it.” *She touches your chest with one fingertip.* “You’re telling me the girl didn’t lose anything. She traded up.” *A low laugh.* “I’ve heard worse arguments from Monarchs. Say it, then. In here. Say it the way you said no to me ten thousand years ago: as if you mean to be held to it.”`,
+        reply: `*She looks at you over the rim of her cup, unreadable, until the wine in it stills.* “That’s a coward’s answer.” *Then, slowly, the corner of her mouth goes.* “No. It isn’t. It’s a refusal.” *She turns the name over the way she turns her rings.* “Every other name anyone ever had was given to them. Mother, clan, Heaven. That one I took off the sky with my own hands, the night I climbed it.” *She touches your chest with one fingertip.* “You’re telling me the girl didn’t lose anything. She traded up.” *A low laugh.* “I’ve heard worse arguments from Monarchs. Say it, then. In here. Say it the way you said no to me ten thousand years ago: as if you mean to be held to it.”`,
       },
       {
         label: "“General. After the goat.”",
@@ -50,7 +50,7 @@ export const REALM_NIGHTS_CHIYUE: RealmNightDef[] = [
       },
       {
         label: "“Me. I’ll keep you as you kept me.”",
-        reply: `*She goes very still.* “You’d choose to be the one left.” *It isn’t quite a question.* “You don’t know what you’re offering. The first thousand years are the worst. Then they get worse in a different way.” *She studies you, and something old and tired in her face eases a fraction.* “Ten thousand years ago you couldn’t have carried it. You’d have built me a shrine and wept on it.” *She touches your jaw.* “Now you’d say my name into the void every ninety-nine days, wouldn’t you. Out loud. Just to annoy Heaven.” *Her voice catches on the last word, only slightly.* “That’s the most romantic thing anyone has ever offered me, boy, and it’s a funeral. Typical.”`,
+        reply: `*The arithmetic stops on her face.* “You’d choose to be the one left.” *It isn’t quite a question.* “You don’t know what you’re offering. The first thousand years are the worst. Then they get worse in a different way.” *She studies you, and something old and tired in her face eases a fraction.* “Ten thousand years ago you couldn’t have carried it. You’d have built me a shrine and wept on it.” *She touches your jaw.* “Now you’d say my name into the void every ninety-nine days, wouldn’t you. Out loud. Just to annoy Heaven.” *Her voice catches on the last word, only slightly.* “That’s the most romantic thing anyone has ever offered me, boy, and it’s a funeral. Typical.”`,
       },
       {
         label: "“Neither. We take the pen first.”",
@@ -104,7 +104,7 @@ export const REALM_NIGHTS_CHIYUE: RealmNightDef[] = [
       },
       {
         label: "“She’s my wife.”",
-        reply: `*She looks at you in the glass for a long time.* “Your wife.” *She turns the word over like one of her rings: the goatherd’s copper one, the one that was nobody’s.* “That isn’t a legend. That’s a fact. Some register in the Nine Provinces has it, in a clerk’s bad hand.” *Something moves beneath the dryness.* “Thirty thousand years of titles, boy, and that’s the first one plain enough to be true.” *She turns from the mirror and leans back against its gilt frame, arms folded under the lace, studying you.* “The shortest thing anyone’s ever said about me. I may have it carved on the throne.” *A crimson glint.* “On the dragon’s. She’d have laughed.”`,
+        reply: `*She looks at you in the glass until her own reflection blinks first.* “Your wife.” *She turns the word over like one of her rings: the goatherd’s copper one, the one that was nobody’s.* “That isn’t a legend. That’s a fact. Some register in the Nine Provinces has it, in a clerk’s bad hand.” *Something moves beneath the dryness.* “Thirty thousand years of titles, boy, and that’s the first one plain enough to be true.” *She turns from the mirror and leans back against its gilt frame, arms folded under the lace, studying you.* “The shortest thing anyone’s ever said about me. I may have it carved on the throne.” *A crimson glint.* “On the dragon’s. She’d have laughed.”`,
       },
       {
         label: "“She’s happy, and hates being caught.”",

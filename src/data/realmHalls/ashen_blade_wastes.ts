@@ -130,6 +130,35 @@ export const REALM_HALL_ASHEN_BLADE_WASTES: RealmHallDef = {
       stage: "wed",
       text: "*She is lying on the tiger pelt with her head in your lap, flicking grapes at the tent pole.* “Terms of engagement. Where’d I get it?” *She laughs from the belly.* “Parley law. When two banners meet on the glass, the captains walk out alone and state their terms before anyone draws. First one to blink follows.” *She rolls onto her front, chin on your knee, eyes bright as forge-light.* “Said it to forty captains. Never blinked once.” *Her fingers walk up your sash, slow, the way she walks a map.* “Said it to you the first night and blinked like a girl. You saw. Don’t pretend you didn’t.” *She tugs the knot loose.* “So, banner-lord. New terms. You lead, I follow.” *A wicked grin.* “For about a minute. Then we switch.”",
     },
+    // Asked only when they hold (game/realmHall.ts topicShown): how Duan Lie ended (ch7), her couple in the Concord.
+    {
+      id: "fengling_t_lie_farm",
+      title: "The war-god’s turnips",
+      stage: "sworn",
+      req: { anyFlag: ["duan_lie_released"] },
+      text: "“He wrote to me.” *She hands you a letter in a hand like a child’s, full of crossings-out.* “Duan Lie. The war-god of the Wastes. He wants to know whether turnips are meant to be purple on top.” *She is trying very hard not to grin.* “You put two fingers to his brow and let ten thousand borrowed battles rest, and told him to try farming. He did. The idiot took you literally.” *She sobers.* “I knelt by that stone for him, villain, because Heaven wrote it. I spent three winters hating the boy for it.” *She folds the letter carefully, along its old creases.* “Then he came down the pass with a sack of the ugliest turnips in the Nine Provinces and gave them to my kitchens without a word. Auntie Rong made soup. It was terrible. I had two bowls.” *She tucks the letter into her armour.* “Yes, they’re meant to be purple. I’ll write back. Don’t you dare tell him I kept this.”",
+    },
+    {
+      id: "fengling_t_lie_mule",
+      title: "A lad with a limp",
+      stage: "sworn",
+      req: { anyFlag: ["duan_lie_harvested"] },
+      text: "“You took every battle Heaven bought him.” *She is sharpening her sabre, slow strokes.* “Every victory paid for with somebody’s son, and you kept them all, because Cloudpeak has a sky to fight. I watched it pour into you.” *The whetstone stops.* “I wanted it. I won’t lie. I stood there hungry as a wolf.” *She resumes.* “Then I looked at him. Mortal, alive, lighter than he’d been since seventeen, on his knees in the ash, and grinning like a lad let out of school.” *She tests the edge on her thumbnail.* “He came through the pass last month, limping, asking the way to his mother’s village. I gave him a mule and he thanked me like a man who meant it.” *A short laugh.* “That’s the trick, isn’t it? You took the god and left the boy. My mother would’ve called you a fair quartermaster. It’s the highest thing she knew how to say.”",
+    },
+    {
+      id: "fengling_t_lie_drills",
+      title: "The sergeant in your colours",
+      stage: "sworn",
+      req: { anyFlag: ["duan_lie_exploited"] },
+      text: "*From the parapet you can hear him: a bellow like a landslide, three hundred recruits stamping to it, every one on the beat.* “Your war-god,” *she says.* “Drills my banners twice a week, for nothing. Says he owes Cloudpeak a war.” *She leans her elbows on the stone.* “You showed him who wrote his battles and who paid for them, then offered him one worth fighting. Against the hand behind the clouds.” *A sidelong look.* “He swore his spear to Cloudpeak for the second time in ten thousand years and never once noticed you picked his battlefield before he did.” *She grins.* “I noticed. I liked it. Heaven aimed him at me for three winters; you aimed him at Heaven in an afternoon.” *Quieter:* “He asked me last week whether he’d ever been on the right side before. I told him not that I knew of. He went and drilled the lads till dark. Good sergeant. Bad liar. Keep him.”",
+    },
+    {
+      id: "fengling_t_fengzhi",
+      title: "Lot twenty-three",
+      stage: "pact",
+      req: { partner: "fengzhi" },
+      text: "*She is holding a small phoenix feather up to the forge-light, turning it so the flame runs along its edge.* “Found on my seat in the fourth row of the Golden Ledger,” *she says.* “After the Princess withdrew me from sale. Permanently. In her own hand, in the master’s book.” *She does not burn the feather.* “All my life everything I had, I paid for. Every sabre, every banner, every mouthful. Nobody gives a camp brat anything for nothing.” *Her voice is gruff.* “And she bought nothing. She took me off the block and wrote ‘permanently’ and didn’t send me a bill.” *She puts the feather away inside her breastplate, over her heart, quite deliberately.* “Four nights a letter takes, from the Metropolis to the Wastes, villain. I write every night anyway. They arrive in heaps.” *A rough laugh.* “She says she reads them in order, with a ledger. Of course she does.”",
+    },
   ],
 
   strolls: [
@@ -146,7 +175,7 @@ export const REALM_HALL_ASHEN_BLADE_WASTES: RealmHallDef = {
     {
       id: "fengling_s_rags",
       placeId: "empty_banners",
-      text: "*Dusk on the plain, and the faded banners breathe in the wind. Between the poles a grey-haired man is tying a strip of blue cloth round one of them with shaking fingers.* *Feng Ling stops you with a hand on your chest and waits, silent, until he has finished.* *When he turns and sees her he goes white and begins to kneel.* “Don’t.” *She tosses him her wineskin.* “Which legion?” “Fourth, Majesty,” *he says.* “Eleven years in the pits before that.” *She shakes her head.* “Then you’ve knelt enough.” *She jerks her chin at the fortress.* “Long Kitchens. Tell Auntie Rong I sent you.” *She watches him go a long time.*",
+      text: "*Dusk on the plain, and the faded banners breathe in the wind. Between the poles a grey-haired man is tying a strip of blue cloth round one of them with shaking fingers.* *Feng Ling stops you with a hand on your chest and waits, silent, until he has finished.* *When he turns and sees her he goes white and begins to kneel.* “Don’t.” *She tosses him her wineskin.* “Which legion?” “Fourth, Majesty,” *he says.* “Eleven years in the pits before that.” *She shakes her head.* “Then you’ve knelt enough.” *She jerks her chin at the fortress.* “Long Kitchens. Tell Auntie Rong I sent you.” *She watches him all the way down the pass, until his rags are one more speck of grey on the ash.*",
     },
     {
       id: "fengling_s_brat",
@@ -197,8 +226,8 @@ export const REALM_HALL_ASHEN_BLADE_WASTES: RealmHallDef = {
       },
       {
         slot: "hands",
-        name: "Drumhide Gauntlets of Old Pang",
-        desc: "Old Drummer Pang’s war drum split after forty years of marches, and he gave its hide to the War-Queen; the Iron Mothers cut it into gloves and Gang plated the knuckles in wyrm-scale. Pang taught a baggage-train brat her numbers on that drum, and Feng Ling says your hands had better learn the beat.",
+        name: "Drumhide Gauntlets of Old Ou",
+        desc: "Old Drummer Ou’s war drum split after forty years of marches, and he gave its hide to the War-Queen; the Iron Mothers cut it into gloves and Gang plated the knuckles in wyrm-scale. Ou taught a baggage-train brat her numbers on that drum, and Feng Ling says your hands had better learn the beat.",
         art: "A pair of gauntlets of pale drum-hide leather, small dark red wyrm scales plated across the knuckles, faded red drum-paint still visible on the cuffs. Cut out on a plain background.",
       },
     ],

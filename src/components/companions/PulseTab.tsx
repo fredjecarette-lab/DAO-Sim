@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { STORY_FLAG_META, getFlagDisplayName } from "../../data/gameData";
 import type { Companion, GameState, SectPulseChoice, SectPulseEvent } from "../../types/game";
 import { Button, EmptyState, Panel, ScrollHeader } from "../ui";
-import { Collapse, PortraitPair, PulseEventView, TapClamp } from "./shared";
+import { Collapse, PortraitPair, PulseEventView, RomanceLadder, TapClamp } from "./shared";
 import { useSleek } from "../../utils/uiStyle";
 import { PairArcsPanel } from "./PairArcsPanel";
 import { SOCIAL_PACING } from "../../game/socialClock";
@@ -32,6 +32,9 @@ const PAIR_TONE: Record<string, string> = {
   "Harem Rivals": "text-vermilion",
   "Court Sisters": "text-jade",
 };
+
+/** A romance's place on the ladder (Court bonds names it Secret Crush, Courting or Lovers). */
+const LADDER: Record<string, number> = { "Secret Crush": 0, Courting: 1, Lovers: 2 };
 
 /** Court bonds by kind, in first-seen order; `shared` is the note when every pair of that kind has the same one. */
 const groupPairs = (pairs: CourtPair[]) => {
@@ -167,6 +170,7 @@ export const PulseTab: React.FC<PulseTabProps> = ({ gameState, events, pairs, co
                             <p className="text-[12px] leading-relaxed text-ink-3">{pair.note}</p>
                           ))}
                       </div>
+                      {pair.status in LADDER && <RomanceLadder stage={LADDER[pair.status]} />}
                     </li>
                   ))}
                 </ul>

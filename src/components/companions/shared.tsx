@@ -3,7 +3,8 @@ import { flushSync } from "react-dom";
 import { clampGlide } from "../../utils/foldMotion";
 import React from "react";
 import { sceneText } from "../ui/SceneText";
-import { Check, ChevronDown, Heart, Lock, Swords } from "lucide-react";
+import { Check, ChevronDown, Heart, HeartCrack, Lock, Swords } from "lucide-react";
+import { pulseRomanceShift, type RomanceShift } from "../../game/interRomance";
 import { usePref } from "../../game/prefs";
 import { bondScenePace } from "../../game/bondPacing";
 import type {
@@ -263,6 +264,23 @@ const pulseGain = (ch: SectPulseChoice) => {
 };
 
 /** One overheard Inner-Court / courtyard scene with its reply choices. */
+/** A choice that brings two women closer (heart) or parts them (broken heart). */
+export const RomanceMark: React.FC<{ shift: RomanceShift; className?: string }> = ({ shift, className }) =>
+  shift === "closer" ? (
+    <Heart aria-label="Brings them closer" className={cx("inline-block h-3.5 w-3.5 shrink-0 fill-current text-vermilion", className)} />
+  ) : shift === "apart" ? (
+    <HeartCrack aria-label="Parts them" className={cx("inline-block h-3.5 w-3.5 shrink-0 text-ink-3", className)} />
+  ) : null;
+
+/** Where two women stand: three small hearts, filled for a crush, courting, lovers. */
+export const RomanceLadder: React.FC<{ stage: number }> = ({ stage }) => (
+  <span className="flex shrink-0 items-center gap-0.5" aria-label={["Secret crush", "Courting", "Lovers"][stage]}>
+    {[0, 1, 2].map((i) => (
+      <Heart key={i} aria-hidden="true" className={cx("h-3 w-3", i <= stage ? "fill-current text-vermilion" : "text-ink-3/50")} />
+    ))}
+  </span>
+);
+
 export const PulseEventView: React.FC<{
   ev: SectPulseEvent;
   compMap: Map<string, Companion>;
@@ -350,13 +368,21 @@ export const PulseEventView: React.FC<{
             <p className="co-label text-[11px] font-bold uppercase tracking-[0.1em] text-vermilion">Step in</p>
             {ev.choices.map((ch, i) => {
               const gain = showChoiceEffects ? pulseGain(ch) : "";
+              const shift = pulseRomanceShift(actor, target, ch);
               return (
                 <InkChoice
                   key={i}
                   index={i + 1}
                   label={ch.label}
                   onClick={() => onResolve(ev.id, ch)}
-                  aside={gain ? <span className="text-[11px] font-bold tabular-nums text-jade">{gain}</span> : undefined}
+                  aside={
+                    gain || shift ? (
+                      <span className="flex items-center gap-1.5">
+                        <RomanceMark shift={shift} />
+                        {gain && <span className="text-[11px] font-bold tabular-nums text-jade">{gain}</span>}
+                      </span>
+                    ) : undefined
+                  }
                 />
               );
             })}

@@ -26,7 +26,7 @@ import { haptic } from "../../utils/haptics";
 import { BOOK_THEMES, ThemeFrame } from "../companions/bookThemes";
 import { InkIcon, Stagger, cx } from "../ui";
 import { ConcordScene, CONCORD_STYLE } from "./ConcordScene";
-import { inkVars, MarriedFrame, MarriedGround, MemberFaces } from "./ConcordParts";
+import { inkVars, MarriedDivider, MarriedFrame, MarriedGround, MemberFaces } from "./ConcordParts";
 import { blockWords, costWords, KIND_GLYPH, KIND_ORDER, KIND_TITLE, maidenGlyph, maidenInk, nameOf, namesOf, pairKey, sceneArt, sceneState, type SceneState } from "./concordView";
 
 /**
@@ -90,6 +90,7 @@ export const ConcordHall: React.FC<{
   const rest = concordRestLeft(game, now);
   const ready = concordReady(game, now);
   const courtSeen = CONCORD_SCENES.some((s) => s.kind === "court" && concordSeen(game, s.id));
+  const hero = courtSeen ? sceneArt("throne", true) ?? sceneArt("banquet", true) : sceneArt("banquet", true);
   const bonus = Math.round(weight * CONCORD_TUNING.perWeight * 1000) / 10;
 
   const shown = CONCORD_SCENES.filter((s) =>
@@ -165,11 +166,16 @@ export const ConcordHall: React.FC<{
       <div ref={scroller} className="cs-window cs-fade-top smooth-scroll absolute inset-x-0 bottom-0 overflow-y-auto overscroll-contain" style={{ top: `calc(env(safe-area-inset-top) + ${HEAD_PX}px)`, paddingBottom: "calc(var(--safe-bottom) + 24px)" }}>
         {/* The court's painting, its weight and rank beneath. */}
         <section className="relative">
-          <div aria-hidden className="relative grid h-20 place-items-center">
-            <span className="cc-heart absolute h-24 w-24 rounded-full" />
-            <span className={cx("relative grid h-12 w-12 place-items-center rounded-[6px] font-heading text-[22px]", courtSeen ? "cc-heart-seal" : "cc-heart-seal-dim")}>合</span>
+          <div className="relative aspect-video w-full overflow-hidden">
+            {hero && <img src={hero} alt="" decoding="async" className={cx("absolute inset-0 h-full w-full object-cover", !courtSeen && "cc-veil")} />}
+            <span aria-hidden className="cc-hero-fade absolute inset-0" />
+            {!courtSeen && (
+              <span className="cs-dark absolute inset-0 grid place-items-center">
+                <span className="cc-heart-seal-dim grid h-12 w-12 place-items-center rounded-[6px] font-heading text-[22px]">朝</span>
+              </span>
+            )}
           </div>
-          <div className="cs-dark relative px-4 text-center">
+          <div className="cs-dark relative -mt-10 px-4 text-center">
             <p className="font-heading text-[22px] leading-tight text-white">{rank?.title ?? "The Thrones Await"}</p>
             <div className="mx-auto mt-2 flex max-w-[300px] items-center gap-2">
               <span className="cc-bar relative h-1.5 flex-1 overflow-hidden rounded-full" aria-label={`Concord ${weight} of ${CONCORD_MAX_WEIGHT}`}>
@@ -195,8 +201,8 @@ export const ConcordHall: React.FC<{
         </section>
 
         {/* The ten thrones. */}
-        <section ref={ringRef} className="cc-ring-in relative mx-auto mt-4 aspect-square w-full max-w-[360px] px-4">
-          <div className="relative h-full w-full">
+        <section ref={ringRef} className="cc-ring-in relative mx-auto mt-4 w-full max-w-[360px] px-4">
+          <div className="relative aspect-square w-full">
             {/* The turning rings, clipped to their circle (turned, their boxes would widen the page). */}
             <span aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-full">
               <span className="cc-ring absolute inset-[10%] rounded-full" />
@@ -208,6 +214,10 @@ export const ConcordHall: React.FC<{
             <Ties game={game} reach={reach} states={states} onTie={openPair} />
             {flash && flashScene && <RingFlash key={flash.key} scene={flashScene} />}
             {flash?.rank && <RankBanner key={`r${flash.key}`} title={flash.rank} />}
+            <span aria-hidden className="pointer-events-none absolute inset-[14%] rounded-full" style={{ opacity: 0.3 + 0.7 * (CONCORD_MAX_WEIGHT ? weight / CONCORD_MAX_WEIGHT : 0) }}>
+              <span className="cc-rays absolute inset-0 rounded-full" />
+              <span className="cc-rays cc-rays-b absolute inset-[12%] rounded-full" />
+            </span>
             <span aria-hidden className="cc-heart pointer-events-none absolute left-[36%] top-[36%] h-[28%] w-[28%] rounded-full" />
             <button
               type="button"
@@ -297,6 +307,7 @@ const Throne: React.FC<{ game: GameState; id: string; index: number; at: { x: nu
           {maidenGlyph(id)}
         </span>
       )}
+      {ready && sworn && <span aria-hidden className="cc-orbit pointer-events-none absolute -inset-[3px] rounded-full" style={{ animationDelay: `${-index * 0.6}s` }} />}
       {ready && <span aria-hidden className="cc-dot absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full" />}
     </button>
   );
@@ -337,14 +348,7 @@ const Ties: React.FC<{ game: GameState; reach: Set<string>; states: Map<string, 
           const A = spotOf(p.a);
           const B = spotOf(p.b);
           const line = { x1: A.x, y1: A.y, x2: B.x, y2: B.y };
-          if (sealed.has(key))
-            return (
-              <g key={key}>
-                <line {...line} stroke="#e8c069" strokeWidth={1.7} strokeLinecap="round" opacity={0.95} />
-                <line {...line} stroke="#0b0908" strokeWidth={0.6} strokeLinecap="round" />
-              </g>
-            );
-          if (p.seen) return <line key={key} {...line} stroke={`url(#cc-g-${key})`} strokeWidth={0.8} strokeLinecap="round" opacity={0.9} />;
+          if (sealed.has(key) || p.seen) return null;
           return <line key={key} {...line} stroke="#e8c069" strokeWidth={0.55} strokeDasharray="0.1 1.6" strokeLinecap="round" opacity={p.ready ? 0.95 : 0.45} />;
         })}
       </svg>
@@ -360,6 +364,32 @@ const Ties: React.FC<{ game: GameState; reach: Set<string>; states: Map<string, 
           );
         })}
       </svg>
+      {/* A tie made: a silk thread in their two inks (a sheen runs it now and then); a couple sealed: a rope of
+          both inks and gold twisted together, light running along it, a gold knot breathing at its middle. */}
+      {drawn
+        .filter(([key, p]) => p.seen || sealed.has(key))
+        .map(([key, p], i) => {
+          const A = spotOf(p.a);
+          const B = spotOf(p.b);
+          const bound = sealed.has(key);
+          return (
+            <span
+              key={`t${key}`}
+              aria-hidden
+              className={cx("pointer-events-none absolute origin-left", bound ? "cc-rope" : "cc-silk")}
+              style={{
+                left: `${A.x}%`,
+                top: `${A.y}%`,
+                width: `${Math.hypot(B.x - A.x, B.y - A.y)}%`,
+                transform: `translateY(-50%) rotate(${Math.atan2(B.y - A.y, B.x - A.x)}rad)`,
+                "--fa": maidenInk(p.a),
+                "--fb": maidenInk(p.b),
+              } as React.CSSProperties}
+            >
+              <span className="cc-shine" style={{ animationDelay: `${1.6 + i * 0.9}s` }} />
+            </span>
+          );
+        })}
       {/* A couple sealed: a gold knot breathing at the middle of their line. */}
       {drawn
         .filter(([key]) => sealed.has(key))
@@ -434,7 +464,7 @@ const Group: React.FC<{ game: GameState; kind: ConcordKind; list: ConcordSceneDe
 /** A scene's tile: its painting (or the two of them side by side), its name, who, and what it waits for. */
 const Tile: React.FC<{ game: GameState; s: ConcordSceneDef; st: SceneState; onPlay: () => void }> = ({ game, s, st, onPlay }) => {
   const open = st.k === "seen" || st.k === "ready";
-  const chip = st.k === "seen" ? "Read again" : st.k === "ready" ? `Ready · ${costWords(s)}` : blockWords(game, s, st.block);
+  const chip = st.k === "seen" ? "Read again" : st.k === "ready" ? `Ready · ${costWords(s).replace(/ each$/, "")}` : blockWords(game, s, st.block);
   const court = s.kind === "court";
   return (
     <button
@@ -453,14 +483,16 @@ const Tile: React.FC<{ game: GameState; s: ConcordSceneDef; st: SceneState; onPl
       {/* No painting here: it waits inside the scene. Their pages married behind them, their flourishes, their faces. */}
       <MarriedGround members={s.members} className={cx(st.k === "near" && "opacity-70", st.k === "locked" && "opacity-45")} />
       <MarriedFrame members={s.members} />
-      <span className="absolute inset-x-0 top-0 flex justify-center pt-4">
+      <span className="absolute inset-x-0 top-0 flex flex-col items-center pt-4">
         <MemberFaces game={game} members={s.members} size={court ? 28 : s.members.length === 3 ? 36 : 42} overlap={court ? 0.16 : 0.14} dim={st.k === "locked" ? () => true : undefined} />
+        {!court && <MarriedDivider members={s.members} className="mt-1.5" />}
       </span>
+      {st.k === "ready" && <span aria-hidden className="cc-sheen" style={{ animationDelay: `${(s.title.length % 7) * 0.7}s` }} />}
       {st.k === "ready" && <span aria-hidden className="cc-dot absolute right-2.5 top-2.5 h-2.5 w-2.5 rounded-full" />}
       {st.k === "seen" && s.id.startsWith("kiss_") && (
         <span aria-hidden className="cc-heart-seal absolute right-2 top-2 grid h-6 w-6 place-items-center rounded-[4px] font-heading text-[12px]">緣</span>
       )}
-      <span className="absolute inset-x-0 bottom-0 px-3 pb-2.5">
+      <span className="absolute inset-x-0 bottom-0 px-4 pb-3 text-center">
         <span className="line-clamp-2 block font-heading text-[14px] leading-tight text-white">{s.title}</span>
         <span className="mt-0.5 block truncate text-[10.5px] font-semibold text-white/70">{s.members.length > 3 ? "The whole court" : namesOf(game, s.members)}</span>
         <span className={cx("mt-1 inline-block max-w-full truncate rounded-full px-2 py-0.5 text-[10.5px] font-bold leading-tight", st.k === "ready" ? "cc-chip-ready" : "cc-chip")}>
@@ -544,16 +576,18 @@ const CoupleCard: React.FC<{ game: GameState; steps: ConcordSceneDef[]; states: 
       <div className="relative aspect-[16/7]">
         <MarriedGround members={members} />
         <MarriedFrame members={members} />
-        <span className="absolute inset-x-0 top-0 flex items-center justify-center gap-1.5 pt-4">
+        <span className="absolute inset-x-0 top-0 flex items-center justify-center gap-0 pt-4">
           <MemberFaces game={game} members={[members[0]]} size={46} />
-          <span aria-hidden className={cx("cc-thread relative h-px w-12", done > 0 && "cc-thread-on", sealed && "cc-thread-gold")}>
-            {sealed && <span className="cc-knot absolute left-1/2 top-1/2 grid h-6 w-6 place-items-center rounded-[4px] font-heading text-[12px]">緣</span>}
+          <span aria-hidden className="relative flex w-14 items-center" style={{ "--fa": maidenInk(members[0]), "--fb": maidenInk(members[1]) } as React.CSSProperties}>
+            <span className={cx("relative w-full", sealed ? "cc-rope" : done > 0 ? "cc-silk" : "cc-thread h-px")}>{done > 0 && <span className="cc-shine" />}</span>
+            {sealed && <span className="cc-knot cc-knot-ring absolute left-1/2 top-1/2 grid h-6 w-6 place-items-center rounded-[4px] font-heading text-[12px]">緣</span>}
           </span>
           <MemberFaces game={game} members={[members[1]]} size={46} />
         </span>
-        <span className="absolute inset-x-0 bottom-0 flex items-center gap-2 px-3 pb-2.5">
-          <span className="min-w-0 flex-1 truncate font-heading text-[15px] leading-tight text-white">{namesOf(game, members)}</span>
-          <span className={cx("shrink-0 text-[11px] font-bold tabular-nums", sealed ? "cc-gold" : "text-white/70")}>{sealed ? "Sealed" : `${done}/${steps.length}`}</span>
+        <span className="absolute inset-x-0 bottom-0 flex flex-col items-center px-12 pb-3 text-center">
+          <span className="max-w-full truncate font-heading text-[15px] leading-tight text-white">{namesOf(game, members)}</span>
+          <MarriedDivider members={members} className="mt-1" />
+          <span className={cx("mt-0.5 text-[11px] font-bold tabular-nums", sealed ? "cc-gold" : "text-white/70")}>{sealed ? "Sealed" : `${done}/${steps.length}`}</span>
         </span>
       </div>
       <div className="grid grid-cols-3 gap-px bg-black/40">

@@ -178,7 +178,7 @@ export const ConcordScene: React.FC<{
             <div ref={scroller} key={step} className="cs-fade-top min-h-0 flex-1 overflow-y-auto overscroll-contain">
               <div className="flex min-h-full flex-col">
                 {full && !tall ? (
-                  <button type="button" onClick={() => setViewing(true)} aria-label="See the painting whole" data-art-tap className="cc-plate cs-dark mx-3 mt-16 shrink-0 cursor-zoom-in overflow-hidden rounded-md">
+                  <button type="button" onClick={() => setViewing(true)} aria-label="See the painting whole" data-art-tap className="cc-plate cs-dark mt-14 shrink-0 cursor-zoom-in overflow-hidden">
                     <img src={full} alt={s.title} decoding="async" className="block h-auto w-full" />
                   </button>
                 ) : full ? (

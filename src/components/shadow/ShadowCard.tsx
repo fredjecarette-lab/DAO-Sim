@@ -156,7 +156,7 @@ export const ShadowCard: React.FC<{
             Let it be
           </Button>
           <Button variant="gold" fx="shimmer" disabled={striking} onClick={go}>
-            {odds.flees ? "Your name" : "Go yourself"}
+            {odds.flees ? "Send your seal" : "Go yourself"}
           </Button>
         </div>
       }

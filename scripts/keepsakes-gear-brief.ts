@@ -17,6 +17,19 @@ const artFile = (cat: string, id: string) => ["webp", "png", "jpg"].map((e) => p
 const ROSTER = createFullCompanionRoster();
 const nameOf = (id: string) => ROSTER.find((c) => c.id === id)?.name ?? id;
 
+// The two fighting stances (Character › Life) still wear borrowed icons: listed while the file is that copy.
+const STANCES = [
+  { id: "might", name: "Might", borrowed: "techniques/mountain_bulwark", note: "the stance of the heavy blow: a raised fist or a cleaving blade-edge over a cracked stone, power held, not swung" },
+  { id: "vitality", name: "Vitality", borrowed: "items/resource/blood_lotus_heart", note: "the stance of endurance: a beating heart wrapped in jade-green Qi, or a lotus rooted in a body’s meridians" },
+];
+const sameFile = (a?: string, b?: string) => Boolean(a && b && fs.readFileSync(a).equals(fs.readFileSync(b)));
+const stanceRows = () =>
+  STANCES.filter((st) => {
+    const cur = artFile("skills", st.id);
+    const [cat, ...rest] = st.borrowed.split("/");
+    return !cur || sameFile(cur, artFile(cat === "items" ? `items/${rest[0]}` : cat, rest[rest.length - 1]));
+  });
+
 interface Row { file: string; name: string; slot: string; whose: string; note: string; ref?: string }
 
 function build() {
@@ -62,13 +75,30 @@ function build() {
     "A zip with `gear/recipe/<file>.webp` for each row above.",
     ""
   );
-  return { md: lines.join("\n"), rows };
+  const stances = stanceRows();
+  if (stances.length) {
+    lines.splice(lines.lastIndexOf("## What to deliver"), 0,
+      "## Also: the two fighting stances",
+      "",
+      "The skill icons for the two fighting stances still borrow other pictures. Paint them in the same set as the other",
+      "skill icons (`references/skills/`): **square 1024 × 1024, transparent background**, one emblem, no text.",
+      "",
+      "| File | Stance | Notes |",
+      "|---|---|---|",
+      ...stances.map((st) => `| \`skills/${st.id}.webp\` | ${st.name} | ${st.note} |`),
+      "",
+    );
+    const i = lines.indexOf("A zip with `gear/recipe/<file>.webp` for each row above.");
+    if (i >= 0) lines[i] = "A zip with `gear/recipe/<file>.webp` for each keepsake and heirloom row, and `skills/<id>.webp` for each stance.";
+    lines[0] = `# Gemini brief: keepsakes, heirlooms and stances (${rows.length + stances.length} pictures)`;
+  }
+  return { md: lines.join("\n"), rows, stances };
 }
 
-const { md, rows } = build();
+const { md, rows, stances } = build();
 const out = path.join(ROOT, "docs/gemini-content/KEEPSAKE_GEAR_BRIEF.md");
 fs.writeFileSync(out, md);
-console.log(`${rows.length} pictures → ${path.relative(ROOT, out)}`);
+console.log(`${rows.length + stances.length} pictures → ${path.relative(ROOT, out)}`);
 const zi = process.argv.indexOf("--zip");
 if (zi > 0 && process.argv[zi + 1]) {
   const zip = path.resolve(process.argv[zi + 1]);
@@ -78,6 +108,13 @@ if (zi > 0 && process.argv[zi + 1]) {
   for (const id of new Set(rows.map((r) => r.ref).filter(Boolean) as string[])) {
     const f = artFile("figures/companions", id);
     if (f) fs.copyFileSync(f, path.join(tmp, "references/companions", path.basename(f)));
+  }
+  if (stances.length) {
+    fs.mkdirSync(path.join(tmp, "references/skills"), { recursive: true });
+    for (const id of ["blade", "ironbody", "meditation", "hunting", "spellcraft", "tempering"]) {
+      const f = artFile("skills", id);
+      if (f) fs.copyFileSync(f, path.join(tmp, "references/skills", path.basename(f)));
+    }
   }
   fs.rmSync(zip, { force: true });
   execFileSync("zip", ["-qr", zip, "."], { cwd: tmp });

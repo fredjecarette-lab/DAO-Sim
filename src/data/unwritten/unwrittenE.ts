@@ -122,7 +122,7 @@ export const UNWRITTEN_E: UnwrittenArc[] = [
           "“Hm. It looks odd written down.” *He doesn’t look up.* “I’ve kept a chart on everyone I’ve ever met. Never on myself. I suppose I assumed my course was already written.” *He taps the brush on the inkstone.* “It was, wasn’t it? You saw it. The ledger, the hearing, the rope.”\n\n" +
           "*You look, because he is asking you to. The black thread that wrapped him at the gate has been coming loose for months: torn at the ledger, split at the Guild’s hearing. Tonight there is no black left. What runs from his heart is violet, the colour of your own thread, the colour of a thread no pen holds.*\n\n" +
           "*You tell him so.*\n\n" +
-          "*He is quiet for a long while. Then he writes it down: ‘Course: unwritten. Prognosis: his own.’*\n\n" +
+          "*He lets the quiet stand while he chooses the smallest true dose of words. Then he writes it down: ‘Course: unwritten. Prognosis: his own.’*\n\n" +
           "“Not my folio’s finest entry.” *He reaches across, takes your wrist, and this time holds it rather than counts.* “But it’s the first one I’ve written for myself. Thank you, Brother. I mean that clinically.”",
         options: [
           {
@@ -334,7 +334,7 @@ export const UNWRITTEN_E: UnwrittenArc[] = [
             tone: "charm",
             label: "Suggest the clan might be a little stupid",
             prompt: "“Have you considered that the Frostveil clan might simply be stupid?”",
-            reply: "“Don’t insult my clan!” *A beat.* “…My grand-uncle once lost a duel to a goat. That doesn’t count. Shut up.”",
+            reply: "“Don’t insult my clan!” *Thunder mutters in her sabre.* “…My grand-uncle once lost a duel to a goat. That doesn’t count. Shut up.”",
             thought: "He made me laugh at my own clan. That’s worse than a trick. That’s a trick that works.",
           },
           {
@@ -390,7 +390,7 @@ export const UNWRITTEN_E: UnwrittenArc[] = [
           "*Qin Haoran comes to Cloudpeak in white fur and clan silver, two Frostveil elders at his back and a braided cord of storm-silk in his hands: the Qin blade-cord, which ties an heir’s sword-hilt to the sabre of the cousin sworn to guard him for life.*\n\n" +
           "*He finds her in the Celestial Martial Arena, in front of half the sect.*\n\n" +
           "“Cousin.” *His smile is the one the bards love.* “The clan’s star-reader has cast it three times. Heaven wrote you at my side. It always has.” *He holds out the cord.* “Come home. Whatever the villain told you, you’re my blade.”\n\n" +
-          "*Qin Shuang looks at the cord for a long moment. Then at the elders. Then, briefly, at you, leaning on the rail and saying nothing at all.*\n\n" +
+          "*Qin Shuang looks at the cord for forty-one heartbeats. Then at the elders. Then, briefly, at you, leaning on the rail and saying nothing at all.*\n\n" +
           "*Haoran glances at you too, plainly waiting for the villain to forbid it, or to bargain, so that he can be the one who rescues her.*\n\n" +
           "*You don’t.*\n\n" +
           "*Her sabre leaves its sheath with a crack of thunder. The storm-silk parts in the air, and both halves drift to the sand.*\n\n" +
@@ -707,7 +707,7 @@ export const UNWRITTEN_E: UnwrittenArc[] = [
           "“Legion. How many?” *His ruined voice carries to the last rank.* “How many want to go home, paid and pardoned? Step forward. No shame in it. I mean that.”\n\n" +
           "*Nobody moves. Not one boot.*\n\n" +
           "*Yan Feiyan rolls the decree up neatly and hands it back to the envoy.*\n\n" +
-          "“Pay the widows of the two thousand two hundred,” *he says,* “and we’ll talk about your pardon. Till then: noted.” *A beat.* “Carry on.”\n\n" +
+          "“Pay the widows of the two thousand two hundred,” *he says,* “and we’ll talk about your pardon. Till then: noted.” *He stands at ease.* “Carry on.”\n\n" +
           "*He turns his back on the court that named him traitor and salutes you, fist to chest, before the envoy, the escort and every man he ever led.*",
         options: [
           {

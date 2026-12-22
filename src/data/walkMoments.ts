@@ -574,7 +574,7 @@ const ROMANCE: Moment[] = [
       title: "The Teahouse Keeper",
       text: x?.spouse
         ? `The teahouse keeper at the pass seats you in the best corner and asks, beaming, whether the young couple are newly wed. ${c.name} pours your tea before you can reach for it, as a ${x.spouse} does, without asking how you take it. “Not newly,” she tells the woman. “Only still.” The keeper sighs as if she has been given a present. Under the table ${c.name}’s foot finds yours and stays there, and she drinks her tea looking at you over the rim.`
-        : `The teahouse keeper at the pass seats you in the best corner and asks, beaming, what her husband will have. ${c.name} opens her mouth to correct her. Then she closes it again. “He’ll have the spring tea,” she says. “He always has the spring tea.” When the woman has gone she does not look at you. Her ears are pink. “It was quicker than explaining,” she says to the teapot. “Don’t look at me like that. Drink your tea, husband.”`,
+        : `The teahouse keeper at the pass seats you in the best corner and asks, beaming, what her husband will have. ${c.name} opens her mouth to correct her. Then she closes it again. “He’ll have the spring tea,” she says. “He always has the spring tea.” When the woman has gone she does not look at you. Her ears are pink. “It was quicker than explaining,” she says to the teapot. “Drink your tea, husband.”`,
       choices: [
         { label: "“Yes, wife”", tone: "demon", d: 1, qi: 26, companionId: c.id, affection: 7, msg: "She choked on her tea. The keeper brought you sweets on the house. Neither of you corrected anyone all afternoon." },
         { label: "Pour her cup in return", tone: "right", r: 2, qi: 24, companionId: c.id, affection: 4, trust: 5, msg: "She watched you pour as if it were a vow, and paid the keeper twice what the tea was worth." },
@@ -1059,7 +1059,7 @@ const MEMORY_FRAMES: MemoryFrame[] = [
     moods: ["early", "won", "tender"],
     text: (c, w, ref) =>
       c.gender === "female"
-        ? `At a rest stop ${c.name} opens a small book and a pressed flower slips out of it. “From ${ref},” she says, a little embarrassed, tucking it back. “I keep things. Don't look at me like that.”`
+        ? `At a rest stop ${c.name} opens a small book and a pressed flower slips out of it. “From ${ref},” she says, a little embarrassed, tucking it back. “I keep things. My teacher called it a magpie’s habit. Magpies, I told her, are never short of anything.”`
         : `At a rest stop ${c.name} runs a thumb along a small notch cut into his scabbard. “That one's for ${ref},” he says. “I mark the days worth keeping. There aren't many.”`,
   },
   {

@@ -29,7 +29,7 @@ export const SEASONS_LINGXIAO: SeasonWriting = {
     wishes: [
       {
         label: "That every disciple of Cloudpeak comes home",
-        reply: `*He nods once, as at a sound order.* “A commander’s wish. The right one.” *He looks down at the disciples on the sand, still watching the sky with their mouths open.* “Then I’ll drill them for it. Harder.” *A beat.* “Also, the sergeants have reminded me that the Legion’s war chest came down from the clouds with us, and the Tribunal never audited it. It’s yours, Sect Master. I should like it spent on bringing people home.”`,
+        reply: `*He nods once, as at a sound order.* “A commander’s wish. The right one.” *He looks down at the disciples on the sand, still watching the sky with their mouths open.* “Then I’ll drill them for it. Harder.” *He stands at ease.* “Also, the sergeants have reminded me that the Legion’s war chest came down from the clouds with us, and the Tribunal never audited it. It’s yours, Sect Master. I should like it spent on bringing people home.”`,
       },
       {
         label: "To know why, before I strike",
@@ -37,7 +37,7 @@ export const SEASONS_LINGXIAO: SeasonWriting = {
       },
       {
         label: "That Ling Xiao rests, and doesn’t report it",
-        reply: `*He opens his mouth, closes it, and regards you with deep suspicion.* “That isn’t a wish, Sect Master. That’s an order disguised as one.” *You do not deny it.* *He looks up at the lanterns for a long moment.* “I’m not equipped for it.” *Then, quietly:* “I’ll try. One day this winter. I’ll sit somewhere and do nothing, and I won’t write a word of it down.” *A faint, rare smile.* “You’ll have to take my word that I did. That will be new for both of us.”`,
+        reply: `*He opens his mouth, closes it, and regards you with deep suspicion.* “That isn’t a wish, Sect Master. That’s an order disguised as one.” *You do not deny it.* *He looks up at the lanterns for a commander’s pause.* “I’m not equipped for it.” *Then, quietly:* “I’ll try. One day this winter. I’ll sit somewhere and do nothing, and I won’t write a word of it down.” *A faint, rare smile.* “You’ll have to take my word that I did. That will be new for both of us.”`,
       },
     ],
     close: `*When the sky is empty and the disciples have gone to bed, he hands you one lantern that was never lit: plain legion paper on a starsteel frame, a single white Go stone hanging as its weight.* “Regulation,” *he says.* “Every man keeps one unlit, for the day he comes home.” *He presses it into your hands.* “I don’t need mine any more, Sect Master. I’m home.”`,

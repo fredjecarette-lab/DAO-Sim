@@ -95,7 +95,7 @@ export const SEASONS_CHIYUE: SeasonWriting = {
         },
         {
           label: "My first night reborn. I held on to myself",
-          reply: `*She turns from the window and looks at you properly, the way she looks at a jar in the Vault she has not yet tasted.* “Yourself.” *You tell her: a weak body in the ashes of your own mountain, rain, a name nobody remembered, and nothing to hold but the decision to get up.* *She is quiet a long moment.* “Then you and I are the same kind of stubborn,” *she says.* “Made, not born. On a ledge, in the cold, with nothing.” *A slow, fierce smile.* “Good. I was afraid you’d been brave by temperament. That’s so dull.” *She holds out a ringed hand.* “Come here. You held on to yourself long enough. Let someone else take a turn.”`,
+          reply: `*She turns from the window and looks at you properly, the way she looks at a jar in the Vault she has not yet tasted.* “Yourself.” *You tell her: a weak body in the ashes of your own mountain, rain, a name nobody remembered, and nothing to hold but the decision to get up.* *She lets you wait, which she has earned.* “Then you and I are the same kind of stubborn,” *she says.* “Made, not born. On a ledge, in the cold, with nothing.” *A slow, fierce smile.* “Good. I was afraid you’d been brave by temperament. That’s so dull.” *She holds out a ringed hand.* “Come here. You held on to yourself long enough. Let someone else take a turn.”`,
         },
       ],
       close: `*The window stays open and the fire stays lit, and the two do battle all night over the bearskin to see which wins.* *Somewhere past midnight the fox coat is lost and the black lace follows it, and she laughs about the cold against your throat and does nothing at all to keep it out.* *When the eclipse pales toward morning, the snow on the crags far below is pink, and she is asleep, holding on.*`,
@@ -112,7 +112,7 @@ export const SEASONS_CHIYUE: SeasonWriting = {
       answers: [
         {
           label: "Old, beside me",
-          reply: `*She looks at you for a long moment through the steam.* “Old.” *She tastes it.* “I’ve been old for twenty-nine thousand years, boy. I’m good at it.” *You tell her: not old alone. Old beside someone, the way a vine grows up a wall.* *Her eyes go very still.* *Then she pushes off from the rim and comes through the water to you, the wet gauze trailing, and settles against your chest as if she had always meant to.* “A vine on a wall,” *she murmurs.* “I’ll want a strong wall.” *She lays her head on your shoulder.* “Very well. Plant it. I’ll water it nightly and swear at it daily. That’s how I grow things.”`,
+          reply: `*She studies you with an old rebel’s pleasure in a worthy opponent through the steam.* “Old.” *She tastes it.* “I’ve been old for twenty-nine thousand years, boy. I’m good at it.” *You tell her: not old alone. Old beside someone, the way a vine grows up a wall.* *Her eyes go very still.* *Then she pushes off from the rim and comes through the water to you, the wet gauze trailing, and settles against your chest as if she had always meant to.* “A vine on a wall,” *she murmurs.* “I’ll want a strong wall.” *She lays her head on your shoulder.* “Very well. Plant it. I’ll water it nightly and swear at it daily. That’s how I grow things.”`,
         },
         {
           label: "A vineyard, to spite the Steward",
@@ -137,7 +137,7 @@ export const SEASONS_CHIYUE: SeasonWriting = {
       answers: [
         {
           label: "Like breathing. Slow, and never stopping",
-          reply: `*She is quiet for so long that the ripples die away round her.* “Breathing,” *she says.* *You come down into the water behind her, put your arms round her waist, and breathe, slowly, against her back, the way the sea does on a calm night: in, and the long pull out.* *She goes very still.* “Again,” *she says roughly.* *You do it again.* “Oh,” *she says, and leans back against you, the rubies cold between you.* “Oh, yes. That’s it. That’s exactly it.” *Her hand finds yours on her stomach and holds it there.* “Don’t stop, boy. Thirty thousand years. Don’t you dare stop.”`,
+          reply: `*She is quiet for so long that the ripples die away round her.* “Breathing,” *she says.* *You come down into the water behind her, put your arms round her waist, and breathe, slowly, against her back, the way the sea does on a calm night: in, and the long pull out.* *She lets the pause pour out like old wine, slowly.* “Again,” *she says roughly.* *You do it again.* “Oh,” *she says, and leans back against you, the rubies cold between you.* “Oh, yes. That’s it. That’s exactly it.” *Her hand finds yours on her stomach and holds it there.* “Don’t stop, boy. Thirty thousand years. Don’t you dare stop.”`,
         },
         {
           label: "I won’t tell you. I’ll take you to hear it",
@@ -162,7 +162,7 @@ export const SEASONS_CHIYUE: SeasonWriting = {
       answers: [
         {
           label: "Frightened, and climbing anyway. That’s the rebel",
-          reply: `*She stares at you, and the lightning flickers between you.* “Anyway.” *You tell her a fearless girl would have stayed with her goats; it takes fear to climb for eleven days.* *She is silent a long time.* “Anyway,” *she says again, slowly, as if she had found the missing word on her palm.* “Not magnificent. Anyway.” *She takes your hand and lays it on her scarred palm, flat, palm to palm.* “That’s better than anything I ever wrote, boy. I’d have been ashamed of something grand.” *Her fingers close round yours.* “It aches less. Don’t you dare say anything kind about it. Just hold it.”`,
+          reply: `*She stares at you, and the lightning flickers between you.* “Anyway.” *You tell her a fearless girl would have stayed with her goats; it takes fear to climb for eleven days.* *She looks at you the way she looks at a blood-moon: as if it were put there for her.* “Anyway,” *she says again, slowly, as if she had found the missing word on her palm.* “Not magnificent. Anyway.” *She takes your hand and lays it on her scarred palm, flat, palm to palm.* “That’s better than anything I ever wrote, boy. I’d have been ashamed of something grand.” *Her fingers close round yours.* “It aches less. Don’t you dare say anything kind about it. Just hold it.”`,
         },
         {
           label: "Ask it again, at the desk. I’ll hold your coat",

@@ -85,7 +85,7 @@ export const SEASONS_SUTANG: SeasonWriting = {
       answers: [
         {
           label: "Tell her the warm side of the bed is hers",
-          reply: `“The warm side.” *She turns from the window slowly.* “Of your bed.” *You nod. She looks at you as if you had handed her a whole teahouse.* “Nobody’s ever given me the warm side of anything. Not a hearth, not a bench, not a bed. I always got the draughty end, and I always said I liked it.” *She crosses the room in three quick steps and climbs in over you, hot stones and all, and burrows down.* “Mine. I’m writing it in the ledger.” *A beat.* “Also I’m putting my feet on you. That’s the price. They’re freezing.”`,
+          reply: `“The warm side.” *She turns from the window slowly.* “Of your bed.” *You nod. She looks at you as if you had handed her a whole teahouse.* “Nobody’s ever given me the warm side of anything. Not a hearth, not a bench, not a bed. I always got the draughty end, and I always said I liked it.” *She crosses the room in three quick steps and climbs in over you, hot stones and all, and burrows down.* “Mine. I’m writing it in the ledger.” *Her ribbon stops twirling.* “Also I’m putting my feet on you. That’s the price. They’re freezing.”`,
         },
         {
           label: "Say she can have it, for a fair price",
@@ -93,7 +93,7 @@ export const SEASONS_SUTANG: SeasonWriting = {
         },
         {
           label: "Tell her to stop pouring tonight and see",
-          reply: `“Stop.” *She frowns.* “Stop what?” *Everything, you tell her. Pour nothing tonight, fetch nothing, listen for nothing. See whether you leave.* *She tries. It is agony to watch. She sits on the edge of the bed with her hands under her thighs so they can’t reach for the kettle. She hums. She stops humming. The coals tick.* *You stay.* *After a long while she lets out a breath.* “You’re still here.” *Short. Flat. Wondering.* “I didn’t do anything, and you’re still here.” *She lies down very carefully, as if the bed might notice and object.*`,
+          reply: `“Stop.” *She frowns.* “Stop what?” *Everything, you tell her. Pour nothing tonight, fetch nothing, listen for nothing. See whether you leave.* *She tries. It is agony to watch. She sits on the edge of the bed with her hands under her thighs so they can’t reach for the kettle. She hums. She stops humming. The coals tick.* *You stay.* *After the length of a rumour told properly she lets out a breath.* “You’re still here.” *Short. Flat. Wondering.* “I didn’t do anything, and you’re still here.” *She lies down very carefully, as if the bed might notice and object.*`,
         },
       ],
       close: `*Before the lamp goes out she gets up once more, goes to the window and draws the lonely little mark again, right in the middle of the hearth this time.* *Then the lamp hisses out.* *At dawn the snow is deep and the outer court is shouting for its tea. Su Tang lies on the warm side with her cold feet tucked against you, wide awake and listening, and for once she lets the kettle wait.*`,
@@ -110,7 +110,7 @@ export const SEASONS_SUTANG: SeasonWriting = {
       answers: [
         {
           label: "Today, because today she told someone",
-          reply: `“Today.” *She frowns.* “Today’s the found day. That’s the whole problem.” *Not any more, you tell her. Today is the day she said it out loud to someone who will remember it.* *She sits very still in her wet shift.* “The day I told you.” *Slowly, a smile.* “That’s not about her at all. That’s about me.” *She reaches for the pot and pours you the last of the first flush, then stops with the pot in the air.* “You’ll have to remember. Every year. Long noodles and everything.” *A beat.* “I’ll check.”`,
+          reply: `“Today.” *She frowns.* “Today’s the found day. That’s the whole problem.” *Not any more, you tell her. Today is the day she said it out loud to someone who will remember it.* *She sits very still in her wet shift.* “The day I told you.” *Slowly, a smile.* “That’s not about her at all. That’s about me.” *She reaches for the pot and pours you the last of the first flush, then stops with the pot in the air.* “You’ll have to remember. Every year. Long noodles and everything.” *For once, no chatter.* “I’ll check.”`,
         },
         {
           label: "Promise her a ribbon for every birthday missed",
@@ -135,7 +135,7 @@ export const SEASONS_SUTANG: SeasonWriting = {
       answers: [
         {
           label: "Tell her she was never a maid to you",
-          reply: `*She looks at you for a long moment, water to her knees.* “That’s a lovely thing to say and it’s no use at all.” *But she is smiling.* “I can’t go round the lower terrace saying the Sect Master says I was never the maid. They’ll laugh me off the mountain.” *She wades closer.* “I’ll keep it, though. Not to say back. Just to know, when I’m behind the wall and they’re at it again.” *She rests her wet forehead against your chest.* “Knowing’s always been better than saying. I should’ve remembered that.”`,
+          reply: `*She looks at you the way she looks at a secret nobody else knows yet, water to her knees.* “That’s a lovely thing to say and it’s no use at all.” *But she is smiling.* “I can’t go round the lower terrace saying the Sect Master says I was never the maid. They’ll laugh me off the mountain.” *She wades closer.* “I’ll keep it, though. Not to say back. Just to know, when I’m behind the wall and they’re at it again.” *She rests her wet forehead against your chest.* “Knowing’s always been better than saying. I should’ve remembered that.”`,
         },
         {
           label: "Correct them: you did the chasing",
@@ -164,7 +164,7 @@ export const SEASONS_SUTANG: SeasonWriting = {
         },
         {
           label: "Burn it together, and tell her one name",
-          reply: `*She hesitates, then holds the page out over the brazier with you, and you let it go together.* *As it curls, you tell her one of the names: a disciple, long ago, who burned the rice every morning and swore it was the fire’s fault.* *Su Tang says nothing for a long time.* “Long ago.” *Very gently:* “How long?” *You don’t answer. She doesn’t press.* “All right.” *She puts her arms round your waist.* “I’ll remember her for you. The rice girl. I remember everything, so she’s safe with me.”`,
+          reply: `*She hesitates, then holds the page out over the brazier with you, and you let it go together.* *As it curls, you tell her one of the names: a disciple, long ago, who burned the rice every morning and swore it was the fire’s fault.* *Su Tang says nothing for a gossip’s idea of forever.* “Long ago.” *Very gently:* “How long?” *You don’t answer. She doesn’t press.* “All right.” *She puts her arms round your waist.* “I’ll remember her for you. The rice girl. I remember everything, so she’s safe with me.”`,
         },
         {
           label: "Burn it; some things are mine to tell",

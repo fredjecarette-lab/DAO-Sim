@@ -79,7 +79,7 @@ export const SEASONS_WANER: SeasonWriting = {
       answers: [
         {
           label: "A long winter by the fire, and someone who stays",
-          reply: `*She looks at you for a long time, the fur forgotten.* “That isn’t an ending. Nothing happens in it. No one would buy a ticket.” *You tell her that is the point. No ticket, no audience: a fire, and one person who stays until the coals are grey.* *Her mouth works.* “Every year?” *Every year.* *She laughs, and it cracks in the middle.* “She’d have hated it. She’d have said, darling, where’s the drama?” *Wan'er crawls back across the floor in her fur and puts her cold face into your neck.* “I think I’d like it. Teach me how it goes.”`,
+          reply: `*She smiles without the smile reaching anything, and waits, the fur forgotten.* “That isn’t an ending. Nothing happens in it. No one would buy a ticket.” *You tell her that is the point. No ticket, no audience: a fire, and one person who stays until the coals are grey.* *Her mouth works.* “Every year?” *Every year.* *She laughs, and it cracks in the middle.* “She’d have hated it. She’d have said, darling, where’s the drama?” *Wan'er crawls back across the floor in her fur and puts her cold face into your neck.* “I think I’d like it. Teach me how it goes.”`,
         },
         {
           label: "The villain gets the villainess",
@@ -162,7 +162,7 @@ export const SEASONS_WANER: SeasonWriting = {
         },
         {
           label: "Nothing. Do something for the living girls instead",
-          reply: `*She is quiet a long time, a paper fan in her fingers.* “Nothing.” *She turns it over.* “The burning was always for me, wasn’t it. So I could be the daughter who remembered.” *She sets the fan on the brazier’s edge, unburned.* “The ninth girl doesn’t need a paper robe. There are girls on the river boats right now singing in the dark so no one will hear them.” *Her voice hardens, the way it does before she ruins someone.* “I’ll buy their contracts in her name. One for every autumn she’s been dead.” *She looks at you.* “That’s a gift she’d have chosen. I know that much.”`,
+          reply: `*She plays with the tassel of her sleeve while she decides how much to say, a paper fan in her fingers.* “Nothing.” *She turns it over.* “The burning was always for me, wasn’t it. So I could be the daughter who remembered.” *She sets the fan on the brazier’s edge, unburned.* “The ninth girl doesn’t need a paper robe. There are girls on the river boats right now singing in the dark so no one will hear them.” *Her voice hardens, the way it does before she ruins someone.* “I’ll buy their contracts in her name. One for every autumn she’s been dead.” *She looks at you.* “That’s a gift she’d have chosen. I know that much.”`,
         },
       ],
       close: `*The brazier burns down to a red eye in the dark. The paper half-mask is the last thing left on the table; she props it against the mirror where it can watch the room, and then forgets it entirely.* *Outside, the maple drops its leaves all night onto the courtyard stones.* *At dawn Wan'er is asleep with her gold chains warm against your ribs, humming under her breath, quite in tune, a song with no audience.*`,

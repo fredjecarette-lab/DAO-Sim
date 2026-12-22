@@ -32,7 +32,7 @@ export const WORK_TOGETHER_A: Record<string, WorkTogetherDef> = {
       },
       {
         title: "The Antidote Act",
-        text: "Late, the hall empties and the furnace sinks to a red murmur. Wan’er sits on the bench with one sleeve slipped from her shoulder, grinding a pestle slower than the recipe asks. Tonight she isn’t brewing poison. You recognise the formula only halfway through: an antidote, and a fussy one, every measure weighed twice. “Don’t look at me like that,” she says, and for once she doesn’t purr. “I’ve poisoned two suitors. I never once made anyone the cure.” She tips the finished pill into your palm and closes your fingers over it, her hand staying on yours. “If anyone ever writes you a tragic last act, {name}, you swallow this and walk off the stage. Promise me. I refuse to sit through that ending.” Then she leans in, lets her breath brush your jaw, and smiles. “Encore later~”",
+        text: "Late, the hall empties and the furnace sinks to a red murmur. Wan’er sits on the bench with one sleeve slipped from her shoulder, grinding a pestle slower than the recipe asks. Tonight she isn’t brewing poison. You recognise the formula only halfway through: an antidote, and a fussy one, every measure weighed twice. “Stop staring,” she says, and for once she doesn’t purr. “I’ve poisoned two suitors. I never once made anyone the cure.” She tips the finished pill into your palm and closes your fingers over it, her hand staying on yours. “If anyone ever writes you a tragic last act, {name}, you swallow this and walk off the stage. Promise me. I refuse to sit through that ending.” Then she leans in, lets her breath brush your jaw, and smiles. “Encore later~”",
       },
     ],
     keepsake: {
@@ -165,7 +165,7 @@ export const WORK_TOGETHER_A: Record<string, WorkTogetherDef> = {
       },
       {
         title: "Thirty-One Strikes",
-        text: "Deep in the vein the lamp makes a small gold room in the dark. Han Feng is quiet tonight. When he strikes the cold iron he counts under his breath, and after a while you realise he stops each time at thirty-one. “Black Reed Pass,” he says at last, not looking at you. “Thirty-one men held it. I came back. They didn’t.” He swings again. Thirty-one. Then he holds out the pick. “Thirty-two’s yours, Sect Master. Somebody ought to strike one for the living.” You take it and strike, and the rock rings and splits, and a seam of clean grey metal shows in the lamplight. He grunts, taps the gourd twice, pours a splash on the stone for the dead and passes you the rest. “They’d have liked you,” he says roughly. “Heh. Don’t make me say it twice.”",
+        text: "Deep in the vein the lamp makes a small gold room in the dark. Han Feng is quiet tonight. When he strikes the cold iron he counts under his breath, and after a while you realise he stops each time at thirty-one. “Black Reed Pass,” he says at last, not looking at you. “Thirty-one men held it. I came back. They didn’t.” He swings again. Thirty-one. Then he holds out the pick. “Thirty-two’s yours, Sect Master. Somebody ought to strike one for the living.” You take it and strike, and the rock rings and splits, and a seam of clean grey metal shows in the lamplight. He grunts, taps the gourd twice, pours a splash on the stone for the dead and passes you the rest. “They’d have liked you,” he says roughly. “Heh. That’s all you’re getting.”",
       },
     ],
     keepsake: {

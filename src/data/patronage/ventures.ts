@@ -426,7 +426,7 @@ export const VENTURES: PatronageVenture[] = [
       {
         title: "The Lantern Terraces",
         scene:
-          "Lanterns hang over every terrace of the springs, and the Gorge has started holding its festivals here instead of in the sects' cold halls. *She sits beside you on the warm stone, rather closer than any contest requires.* “Three centuries I've been bored, boy. Tonight I'm not. Don't let it go to your head.”",
+          "Lanterns hang over every terrace of the springs, and the Gorge has started holding its festivals here instead of in the sects' cold halls. *She sits beside you on the warm stone, rather closer than any contest requires.* “Three centuries I've been bored, boy. Tonight I'm not. I haven't decided whether to forgive you.”",
         effects: { tapQiMult: 0.06 },
         effectText: "+6% Qi per meditation",
       },

@@ -182,7 +182,7 @@ export const DREAMS_A: Record<string, Dream> = {
             label: "Offer to have the honey jar mysteriously disappear",
             prompt: "Shall I have the honey jar disappear? Wasps can't be too careful.",
             reply:
-              "*She tries very hard to look disapproving.* “That's petty. That's beneath a Sovereign.” *A beat.* “...Leave the honey. Just make sure the next pot of tea comes from my sickroom.” *She finally laughs.* “Mine's bitter. You drink it anyway. That's how I know.”",
+              "*She tries very hard to look disapproving.* “That's petty. That's beneath a Sovereign.” *She smooths her sleeve.* “...Leave the honey. Just make sure the next pot of tea comes from my sickroom.” *She finally laughs.* “Mine's bitter. You drink it anyway. That's how I know.”",
             thought: "He'd have done it, too. I don't want that. I only wanted to know he would.",
           },
         ],
@@ -331,7 +331,7 @@ export const DREAMS_A: Record<string, Dream> = {
             label: "Promise to grow old with her, in every way that counts",
             prompt: "Then I'll grow old the only way I can: by watching you, every day, until the tree fruits.",
             reply:
-              "*She sits back in the dirt and looks at you for a long moment.* “That's a terrible promise. I'm going to make you keep it.” *She pulls you down by your collar and kisses you there in the soil, slow, until her muddy hands have ruined your robe.* “Twenty years, husband. Start now.”",
+              "*She sits back in the dirt and looks at you for as long as it takes to roll a bandage.* “That's a terrible promise. I'm going to make you keep it.” *She pulls you down by your collar and kisses you there in the soil, slow, until her muddy hands have ruined your robe.* “Twenty years, husband. Start now.”",
             thought: "Twenty years of mornings. Then twenty more. I used to count days I had left. Now I count trees.",
           },
           {
@@ -347,7 +347,7 @@ export const DREAMS_A: Record<string, Dream> = {
             label: "Kneel and help her plant the second one",
             prompt: "*You take the second sapling from the basket and kneel beside her.* One tree is lonely. Plant two.",
             reply:
-              "*She watches you dig, very quietly.* “Ginkgo need a pair to fruit. A male and a female.” *She swallows.* “I only brought the second one in case. I didn't dare ask.” *She presses the soil around both, side by side.* “There. Now they'll fruit together.”",
+              "*She watches you dig, very quietly.* “Ginkgo need a pair to fruit. A male and a female.” *Her hands find the hem of her apron.* “I only brought the second one in case. I didn't dare ask.” *She presses the soil around both, side by side.* “There. Now they'll fruit together.”",
             thought: "I didn't tell him about the pair. He just knelt down and planted it. Some things you don't have to explain to your husband.",
           },
         ],
@@ -497,7 +497,7 @@ export const DREAMS_A: Record<string, Dream> = {
     celebration: {
       title: "The Company Takes a Bow",
       scene:
-        "*The courtyard of the Shadow Hall is hung with crimson lanterns, and every elder of Cloudpeak who was invited has come, mostly to make sure nothing catches fire.* *Twelve women in masks stand in a line on the little stage, the river breeze tugging at hems heavy with treasure.* *One by one they step forward, drop their masks, and say the name they have chosen and the part they mean to play.* *The fox courtesan has bought her own boat and calls herself Mistress Lantern, and she will be the one who writes the poems now.* *Miss Qiao keeps her father's ledgers, and three suitors have already learned to fear her abacus.* *Fen, who was written to be expelled in the rain, has chosen the name Rain, and forges seals so well that the sect's archivist has asked to be her student.* *When the last mask falls, the company does not bow to the elders. They turn, all twelve of them, and bow to Wan'er.* *And then they applaud her.* *Wan'er, who has sat in a hundred audiences and judged every one of them, stands frozen at the side of the stage with her fan half open, as if someone has struck her.* *Nobody has ever clapped for her. Not her father. Not his house. Not Heaven, which wrote her one scene and a sword.* *She turns to you, eyes very bright, and says in the quiet, dangerous voice:* “Don't you dare look at me like that.” *Then she seizes your sleeve and drags you up onto the stage beside her.* “The villain takes a bow with his leading lady,” *she announces to the courtyard,* “or nobody goes home.” *You bow together, and the company roars.* *Later, much later, she will tell you it was the best review she has ever received. Right now she only holds your hand very tightly and does not let go.*",
+        "*The courtyard of the Shadow Hall is hung with crimson lanterns, and every elder of Cloudpeak who was invited has come, mostly to make sure nothing catches fire.* *Twelve women in masks stand in a line on the little stage, the river breeze tugging at hems heavy with treasure.* *One by one they step forward, drop their masks, and say the name they have chosen and the part they mean to play.* *The fox courtesan has bought her own boat and calls herself Mistress Lantern, and she will be the one who writes the poems now.* *Miss Qiao keeps her father's ledgers, and three suitors have already learned to fear her abacus.* *Fen, who was written to be expelled in the rain, has chosen the name Rain, and forges seals so well that the sect's archivist has asked to be her student.* *When the last mask falls, the company does not bow to the elders. They turn, all twelve of them, and bow to Wan'er.* *And then they applaud her.* *Wan'er, who has sat in a hundred audiences and judged every one of them, stands frozen at the side of the stage with her fan half open, as if someone has struck her.* *Nobody has ever clapped for her. Not her father. Not his house. Not Heaven, which wrote her one scene and a sword.* *She turns to you, eyes very bright, and says in the quiet, dangerous voice:* “Don't you dare cry before I do.” *Then she seizes your sleeve and drags you up onto the stage beside her.* “The villain takes a bow with his leading lady,” *she announces to the courtyard,* “or nobody goes home.” *You bow together, and the company roars.* *Later, much later, she will tell you it was the best review she has ever received. Right now she only holds your hand very tightly and does not let go.*",
       glyph: "戲",
       boon: "gather",
       boonLabel: "Her company's light fingers",
@@ -628,7 +628,7 @@ export const DREAMS_A: Record<string, Dream> = {
             label: "Tell her she has nothing to fear from anyone",
             prompt: "You saw through me on the first night when no one else did. Nobody gets to take that seat.",
             reply:
-              "*She looks at you for a long moment, very quiet.* “The front row,” *she says.* “Mine.” *She slides off the desk into your lap.* “Good. Then I'll be gracious. I'll even compliment her shoes tomorrow. Watch me be gracious, darling. It'll be terrifying.”",
+              "*She taps one red nail against her cup, keeping time to nothing, very quiet.* “The front row,” *she says.* “Mine.” *She slides off the desk into your lap.* “Good. Then I'll be gracious. I'll even compliment her shoes tomorrow. Watch me be gracious, darling. It'll be terrifying.”",
             thought: "The first night on the wall. He remembers it the way I do. Let her touch his sleeve. She'll never have the wall.",
           },
         ],
@@ -1562,7 +1562,7 @@ export const DREAMS_A: Record<string, Dream> = {
         stage: 4,
         title: "She Made Quail Cry",
         scene:
-          "*Shen Lian is scrubbing a cauldron that is already clean.* “Quail wasted a Jade Lotus. I told her that a woman who can't follow a recipe has no business near a furnace.” *Scrub.* “She cried. Don't look at me like that, child. Ling Su was far harder on me. It's how one learns.”",
+          "*Shen Lian is scrubbing a cauldron that is already clean.* “Quail wasted a Jade Lotus. I told her that a woman who can't follow a recipe has no business near a furnace.” *Scrub.* “She cried. Spare me the face, child. Ling Su was far harder on me. It's how one learns.”",
         options: [
           {
             tone: "noble",

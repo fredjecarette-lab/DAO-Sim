@@ -69,7 +69,7 @@ export const GUARDIAN_MARK_LINES: Record<string, [string, string, string]> = {
   chilian: [
     "Hm. {guardian} again, boy. You’re learning where it bleeds. I’ll admit that much, and nothing more, until tonight.",
     "A hundred times in {region}, boy, and you always come back to my spring smelling of it. I’ve grown used to it. Worse, I like it.",
-    "{guardian} yields to you like an old habit, boy. So do I, these days. Don’t you dare make me say it twice.",
+    "{guardian} yields to you like an old habit, boy. So do I, these days. The Gorge must never hear of it.",
   ],
   zhaolinyu: [
     "Noted: {guardian}, settled again. At this rate I’ll open an account in its name. You’re very good for business.",
@@ -87,7 +87,7 @@ export const GUARDIAN_MARK_LINES: Record<string, [string, string, string]> = {
     "{guardian}’s an old toll-keeper now. Paid it more than any pass on the road. Rather pay it beside you than walk alone, Captain.",
   ],
   fengzhi: [
-    "It is decreed that {guardian} has been bested again. We note your tactics are improving. Do not let it go to your head.",
+    "It is decreed that {guardian} has been bested again. We note your tactics are improving. We shall enter it in the Jade Capital’s war register, beneath Our own victories. Slightly beneath.",
     "A hundred campaigns in {region}. We keep a map of it in Our chambers, every ambush marked. You are on all of them.",
     "We have outlasted courts full of schemers, yet {guardian} remains Our favourite rival. Because you were always the one beside Us.",
   ],

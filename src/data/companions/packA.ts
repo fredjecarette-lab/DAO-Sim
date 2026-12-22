@@ -1817,7 +1817,7 @@ const RUOXI: CompanionStoryPack = {
         storyPrompt:
           "Bai clan envoys arrive: Ruoxi may return as heiress if she marries into the Qin family and binds the Bai to Qin Haoran's rising fortune. She refuses; they draw steel. She orders you not to interfere. Let her win the first wave, then handle the second wave of hidden archers she never saw. Arm the arena with Cold Iron.",
         completionReply:
-          "*She stands over the beaten envoys, then turns and sees the archers you dropped on the ridge behind her.* “You let me fight my battle. Then you fought the one I could not see.” *She is silent a long moment.* “That is how a commander does it. Not a protector. A commander.” *Her fist-salute to you is the first she has given anyone since Frostveil.*",
+          "*She stands over the beaten envoys, then turns and sees the archers you dropped on the ridge behind her.* “You let me fight my battle. Then you fought the one I could not see.” *She stands with her weight on her back foot, the way she waits for an opening.* “That is how a commander does it. Not a protector. A commander.” *Her fist-salute to you is the first she has given anyone since Frostveil.*",
         innerThought: "They wanted me to marry my way back into my own home. I would rather build a new one. With him, perhaps. Perhaps.",
         reqAffection: 60,
         reqTrust: 42,
@@ -2749,7 +2749,7 @@ const CHILIAN: CompanionStoryPack = {
         storyPrompt:
           "Chi Lian offers you the crimson lotus seal of her bloodline: a flame that can never be put out by anyone but her. It needs Blood Orchids, Beast Cores and a great many Stones to ignite. In return she asks for one thing: that when you go to the Eclipse, she walks in beside you and not behind.",
         completionReply:
-          "*The flame blooms in her palm and she presses it, burning but painless, into yours.* “There. Now Heaven can see whose you are.” *A slow, wicked smile.* “And whose I am, I suppose. Don't let it go to your head, boy. I chose this. That makes me the winner.”",
+          "*The flame blooms in her palm and she presses it, burning but painless, into yours.* “There. Now Heaven can see whose you are.” *A slow, wicked smile.* “And whose I am, I suppose. Mark it, boy. I chose this. That makes me the winner.”",
         innerThought: "Every game of my life, and this is the first I'm glad to call a draw.",
         reqAffection: 75,
         reqTrust: 55,

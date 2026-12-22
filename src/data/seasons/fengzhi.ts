@@ -113,7 +113,7 @@ export const SEASONS_FENGZHI: SeasonWriting = {
       answers: [
         {
           label: "Go to her, and tell her you saw it",
-          reply: `“Go to her.” *She looks at you as though you had suggested she swim the canal.* “Cross the brass line in person, and say: I saw your blunder, Linyu, and I know what it means.” *She is silent a long moment, the black stone in her fist.* “She would deny it. She would call me arrogant. We would quarrel for an hour.” *Her mouth twitches.* “And then she would pour the good wine, the one she keeps for her father’s day, and we would sit on the bridge and not speak.” *She sets the stone back in its bowl, unplayed.* “Tomorrow. You will walk me to the line. Not over it.”`,
+          reply: `“Go to her.” *She looks at you as though you had suggested she swim the canal.* “Cross the brass line in person, and say: I saw your blunder, Linyu, and I know what it means.” *She lets the pause sit until it becomes a ruling, the black stone in her fist.* “She would deny it. She would call me arrogant. We would quarrel for an hour.” *Her mouth twitches.* “And then she would pour the good wine, the one she keeps for her father’s day, and we would sit on the bridge and not speak.” *She sets the stone back in its bowl, unplayed.* “Tomorrow. You will walk me to the line. Not over it.”`,
         },
         {
           label: "Take the group; she’d hate pity more",
@@ -121,7 +121,7 @@ export const SEASONS_FENGZHI: SeasonWriting = {
         },
         {
           label: "Play the move that keeps the game alive",
-          reply: `*She stares at the board for a long time, and you watch her see it: a quiet move on the far side, neither a kill nor a refusal.* “Neither,” *she breathes.* “I neither take the gift nor throw it back. I play elsewhere, and leave her group alive, and the choice returns to her next spring.” *She sets the stone down softly.* “She will look at this for a week. She will understand exactly what I said, and exactly what I did not say.” *She lets out a long breath.* “It is the most intimate move I have ever made, Sovereign. And on a board that is not even yours.”`,
+          reply: `*She stares at the board for the length of a weiqi move at dusk, and you watch her see it: a quiet move on the far side, neither a kill nor a refusal.* “Neither,” *she breathes.* “I neither take the gift nor throw it back. I play elsewhere, and leave her group alive, and the choice returns to her next spring.” *She sets the stone down softly.* “She will look at this for a week. She will understand exactly what I said, and exactly what I did not say.” *She lets out a long breath.* “It is the most intimate move I have ever made, Sovereign. And on a board that is not even yours.”`,
         },
       ],
       close: `*She seals the box herself, with her own seal and an old green ribbon, and sets it by the door for the morning.* *Then she comes back to the window seat in your robe and does not give it back, not then and not later.* *The rain softens towards dawn. When Ling comes up with the morning tea she finds the Princess asleep in a man’s black robe beside the forbidden board, a pear petal stuck to her cheek, and withdraws without a sound.*`,

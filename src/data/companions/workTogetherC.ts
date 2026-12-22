@@ -146,7 +146,7 @@ export const WORK_TOGETHER_C: Record<string, WorkTogetherDef> = {
       },
       {
         title: "A Bell Without a Crack",
-        text: "Late at night, with the forge banked low, Yan Ming brings out a mould no bigger than your fist. “A hand-bell,” she says lightly. “Practice. Nothing to do with anything.” You both know it has everything to do with her father’s bell, the one that cracks every time she casts it. You pour the bronze together, her hands over yours on the crucible’s long handles, the metal sliding into the mould like liquid sunlight. Then you wait, side by side on the anvil bench, her head on your shoulder. When the bronze has cooled she breaks the mould, holds the little bell up, and rings it. It sings, clear and whole. She doesn’t speak for a long moment. Then she says your name, just {name}, very softly, and rests her forehead against yours while the note still hangs in the air.",
+        text: "Late at night, with the forge banked low, Yan Ming brings out a mould no bigger than your fist. “A hand-bell,” she says lightly. “Practice. Nothing to do with anything.” You both know it has everything to do with her father’s bell, the one that cracks every time she casts it. You pour the bronze together, her hands over yours on the crucible’s long handles, the metal sliding into the mould like liquid sunlight. Then you wait, side by side on the anvil bench, her head on your shoulder. When the bronze has cooled she breaks the mould, holds the little bell up, and rings it. It sings, clear and whole. She cocks her head like she is waiting for the bell to finish humming. Then she says your name, just {name}, very softly, and rests her forehead against yours while the note still hangs in the air.",
       },
     ],
     keepsake: {

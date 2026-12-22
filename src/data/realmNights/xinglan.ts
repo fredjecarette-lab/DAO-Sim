@@ -23,7 +23,7 @@ export const REALM_NIGHTS_XINGLAN: RealmNightDef[] = [
       },
       {
         label: "“Your mother lit the lamp anyway.”",
-        reply: `*She stops with the loosened ribbon sliding off her shoulder, and does not catch it.* “She did.” *She turns her head, just enough for the lamplight to find her cheek.* “Every New Year, for the rest of her life. A clay toad, so I’d know it was hers.” *Her voice thins.* “A lamp is for someone you expect home. Not someone you blame.” *She is quiet a long while.* “I watched that light for five centuries and thought it meant she was waiting to forgive me. It meant she never once thought there was anything to forgive.” *She presses the back of her wrist to her eyes, briefly, crisply, like blotting ink.* “I hate it when you’re right in a way I didn’t draft.”`,
+        reply: `*She stops with the loosened ribbon sliding off her shoulder, and does not catch it.* “She did.” *She turns her head, just enough for the lamplight to find her cheek.* “Every New Year, for the rest of her life. A clay toad, so I’d know it was hers.” *Her voice thins.* “A lamp is for someone you expect home. Not someone you blame.” *She looks at you as though reading a page she has never been able to predict.* “I watched that light for five centuries and thought it meant she was waiting to forgive me. It meant she never once thought there was anything to forgive.” *She presses the back of her wrist to her eyes, briefly, crisply, like blotting ink.* “I hate it when you’re right in a way I didn’t draft.”`,
       },
       {
         label: "“Brave. You’ve been climbing out ever since.”",

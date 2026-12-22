@@ -2839,7 +2839,7 @@ const huaqing: CompanionStoryPack = {
       reqTrust: 38,
       reqQuestStage: 2,
       sceneText:
-        "*After the ledgers, on the cloud balcony, she says without turning,* “You've earned a reward. Name it.” *You name nothing. She turns, exasperated.* “Three thousand years and every man wanted something.” *She takes your chin in her fingers and kisses you, brief, controlled, devastating, then steps back as if nothing happened.* “There. A test. You passed. Don't let it go to your head.” *She leaves. She forgets her fan. She has never forgotten a fan in her life.*",
+        "*After the ledgers, on the cloud balcony, she says without turning,* “You've earned a reward. Name it.” *You name nothing. She turns, exasperated.* “Three thousand years and every man wanted something.” *She takes your chin in her fingers and kisses you, brief, controlled, devastating, then steps back as if nothing happened.* “There. A test. You passed. The court will not be told.” *She leaves. She forgets her fan. She has never forgotten a fan in her life.*",
       innerThought: "A test. Of course it was a test. I'll keep telling myself so until one of us believes it.",
       deltas: { affection: 3, trust: 2, awe: 1 },
     },

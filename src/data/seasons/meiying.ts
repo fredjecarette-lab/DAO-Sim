@@ -44,7 +44,7 @@ export const SEASONS_MEIYING: SeasonWriting = {
       },
       {
         label: "For her: that her lie comes true",
-        reply: `*She goes still.* *Then she understands, and colour climbs her throat to the scar along her jaw.* “You peeked.” *You didn’t; the fire showed you.* “Same thing.” *She looks at her lantern, far out on the black water now and still burning.* “‘I am never lonely.’ Nine hundred years of saying it with a straight face.” *Her voice goes plain, no purr at all.* “Make it true, then. It’s the only lie I’ve ever wanted to be caught telling.”`,
+        reply: `*She curls the end of her sleeve round her finger, like a tail.* *Then she understands, and colour climbs her throat to the scar along her jaw.* “You peeked.” *You didn’t; the fire showed you.* “Same thing.” *She looks at her lantern, far out on the black water now and still burning.* “‘I am never lonely.’ Nine hundred years of saying it with a straight face.” *Her voice goes plain, no purr at all.* “Make it true, then. It’s the only lie I’ve ever wanted to be caught telling.”`,
       },
     ],
     close: `*On the way back she stops at a lantern stall and buys the smallest: a violet paper fox, no bigger than your palm.* *She breathes on it, and a flame of fox-fire wakes inside.* “It won’t go out. I’ve told it not to.” *She closes your fingers round it.* “If it ever flickers, I’m thinking of you. Which is always. So it won’t.”`,
@@ -118,7 +118,7 @@ export const SEASONS_MEIYING: SeasonWriting = {
         },
         {
           label: "Tell her it’s only winter’s coat letting go",
-          reply: `“Letting go.” *She looks down at the tufts.* “Of course you’d make a lesson of it.” *But she listens while you tell her: the winter coat comes out so the summer one can come in, and if you brush it every night the new fur comes in thicker for it, and by summer it will shine.* *She is quiet a long time.* “My mother said that. In the song. The fox who stole the moon had to give back her winter coat to pay for it.” *She laughs, very softly.* “I’d forgotten that verse.” *She settles back against you.* “Every night, then. You. Until it shines.”`,
+          reply: `“Letting go.” *She looks down at the tufts.* “Of course you’d make a lesson of it.” *But she listens while you tell her: the winter coat comes out so the summer one can come in, and if you brush it every night the new fur comes in thicker for it, and by summer it will shine.* *She lets every mask drop for the space of a breath.* “My mother said that. In the song. The fox who stole the moon had to give back her winter coat to pay for it.” *She laughs, very softly.* “I’d forgotten that verse.” *She settles back against you.* “Every night, then. You. Until it shines.”`,
         },
       ],
       close: `*You brush until the rain stops and the moon comes out wet and silver, and the pavilion floor is drifted with plum petals and silver-violet fur in equal measure.* *She falls asleep before you finish, curled on the cushion with her head in your lap, humming the kit song.* *In the morning every mirror is uncovered. She stands before the tallest, one tail, one scar, and glamours neither.*`,
@@ -135,7 +135,7 @@ export const SEASONS_MEIYING: SeasonWriting = {
       answers: [
         {
           label: "Ask her to stay, and nothing more",
-          reply: `*She waits for the rest. There isn’t any.* “Stay.” *Her eyes go very bright.* “That’s all? Not rain, not wealth, not nine tails’ worth of fortune?” *You tell her it’s the only thing nobody has ever asked her for.* *She is silent a long time, the beads cold on her skin, your hand against her mouth.* “Granted,” *she whispers.* *Then, because she cannot help it:* “It’s the easiest prayer I’ve ever answered, and the only one I wanted.” *Her tail curls round your wrist and stays there.*`,
+          reply: `*She waits for the rest. There isn’t any.* “Stay.” *Her eyes go very bright.* “That’s all? Not rain, not wealth, not nine tails’ worth of fortune?” *You tell her it’s the only thing nobody has ever asked her for.* *She stops smiling; it is like watching a lantern go out, the beads cold on her skin, your hand against her mouth.* “Granted,” *she whispers.* *Then, because she cannot help it:* “It’s the easiest prayer I’ve ever answered, and the only one I wanted.” *Her tail curls round your wrist and stays there.*`,
         },
         {
           label: "Pray, very solemnly, for singing goats",
@@ -168,7 +168,7 @@ export const SEASONS_MEIYING: SeasonWriting = {
         },
         {
           label: "Tell her anything she grows now is hers alone",
-          reply: `“Not given back.” *She frowns.* “Grown.” *You tell her: what the moon gave her before was taken; anything she grows now will grow from this life, on this mountain, and no hunter or elixir will ever have a claim on it.* *She is silent a long time, looking up.* “A new tail. Not the old ones.” *She touches the base of the one she has.* “That could take a hundred years.” *You tell her you have time.* *She laughs, and turns back to the moon, and bows again, quick and small, and this time her lips move.* “There. Asked. For something new.”`,
+          reply: `“Not given back.” *She frowns.* “Grown.” *You tell her: what the moon gave her before was taken; anything she grows now will grow from this life, on this mountain, and no hunter or elixir will ever have a claim on it.* *She looks at you without a single illusion between you, and hates it, and doesn’t look away, looking up.* “A new tail. Not the old ones.” *She touches the base of the one she has.* “That could take a hundred years.” *You tell her you have time.* *She laughs, and turns back to the moon, and bows again, quick and small, and this time her lips move.* “There. Asked. For something new.”`,
         },
       ],
       close: `*The moon goes down behind the peaks and takes the gold with it, and the terrace is all silver and shadow and red leaves.* *She lies in the leaves with her head on your arm, the plum velvet pulled over you both, and tells you the names of all nine tails she used to have, every one.* *At dawn a red maple leaf is caught in the fur of the one she has. She keeps it.*`,

@@ -244,7 +244,7 @@ export const VENTURE_STORIES: Record<string, VentureStory> = {
         {
           kind: "trust",
           label: "“Then be right. Fight it fairly.”",
-          outcome: "*She considers that for a long moment.* She issues an open challenge: any Pure Lineage heir, one bout, under the ring's rules. Six come. Six lose. All six ask for rematches.",
+          outcome: "*She lets the silence stand like a bout neither side will yield.* She issues an open challenge: any Pure Lineage heir, one bout, under the ring's rules. Six come. Six lose. All six ask for rematches.",
           memory: "Ruoxi beat six Pure Lineage heirs",
           echo: "Six clan heirs lost to her under the ring's rules, and four of them now train there.",
         },
@@ -328,7 +328,7 @@ export const VENTURE_STORIES: Record<string, VentureStory> = {
         {
           kind: "trust",
           label: "“Teach them. Then we go together.”",
-          outcome: "*She looks at you for a long time.* The children stand watch on the roof, as she taught them. When the next knives come, the children see them first, and Hua Qian is waiting.",
+          outcome: "*She looks at you from very still shadow.* The children stand watch on the roof, as she taught them. When the next knives come, the children see them first, and Hua Qian is waiting.",
           memory: "Hua Qian's students held the roof",
           echo: "The children held the roof the night the knives came back, and none of them flinched.",
         },
@@ -1084,7 +1084,7 @@ export const VENTURE_STORIES: Record<string, VentureStory> = {
         {
           kind: "trust",
           label: "“Be that queen, then.”",
-          outcome: "*She is silent for a long time.* Then she walks to the coldest hearth in the lower city, unannounced, and sits there all night with her people, uncrowned. By morning every Hoarfrost lord has heard. By evening they have sent coal, and an apology.",
+          outcome: "*She folds her gloved hands and waits.* Then she walks to the coldest hearth in the lower city, unannounced, and sits there all night with her people, uncrowned. By morning every Hoarfrost lord has heard. By evening they have sent coal, and an apology.",
           memory: "Leng Shuang shamed the Hoarfrost Houses",
           echo: "She sat all night at the coldest hearth, uncrowned, and the Hoarfrost Houses sent coal by evening.",
         },

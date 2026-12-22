@@ -74,7 +74,7 @@ export const LIVING: LivingTogetherPack[] = [
           "*He sits back on his heels, relieved and faintly surprised.* “Hm. Most men ask what it sells for.” *He sketches it in his folio, petal by petal, and marks the spot with a cairn of three stones.* “It will seed. In ten years there'll be a slope of them. Medicine takes patience.”",
           "He let it live. A sect master who leaves medicine in the ground for ten years from now. I could work beside that for the rest of my life.", { affection: 3, trust: 2 }),
         o("charm", "Suggest he name the slope after himself", "Somebody should name a slope of these. The Physician's Orchid has a ring to it.",
-          "“Hm. Physicians who name plants after themselves end up as footnotes.” *He studies the orchid for a long time.* “...Though the folio does have a blank line under the heading.” *He writes something small and covers it with his thumb before you can read it.*",
+          "“Hm. Physicians who name plants after themselves end up as footnotes.” *He studies the orchid for the length of a careful diagnosis.* “...Though the folio does have a blank line under the heading.” *He writes something small and covers it with his thumb before you can read it.*",
           "I wrote it down. Not my name; I'm not that vain. The date, and 'found with him'. Close enough.", { affection: 3 }),
         o("villain", "Ask who else knows this ridge", "One in your lifetime, and now it's on my mountain. Who else walks this ridge?",
           "*He follows your thought to its end and doesn't like it, then likes it anyway.* “Hm. Nobody. Keep it that way.” *He brushes the fern back over the bloom.* “A plant this rare brings collectors with shovels. Post a guard, Patient. A quiet one.”",
@@ -464,7 +464,7 @@ export const LIVING: LivingTogetherPack[] = [
     kisses: [
       v(
         "A Mark on the Hidden Page",
-        "*After every kiss now she pulls out her battered notebook and makes a mark on a page she won't let you see.* *Tonight she kisses you hard against the arena wall, then whips the book out.* “Don't look!” *Scribble.* “...You're winning. Don't let it go to your head.”",
+        "*After every kiss now she pulls out her battered notebook and makes a mark on a page she won't let you see.* *Tonight she kisses you hard against the arena wall, then whips the book out.* “Don't look!” *Scribble.* “...You're winning. Barely. Don't read over my shoulder.”",
         "That page is nearly full. I'm going to need a second notebook. Don't tell him."
       ),
       v(
@@ -539,7 +539,7 @@ export const LIVING: LivingTogetherPack[] = [
           "*She swirls the cup, considering.* “Snow owls.” *Sniff.* “Hunt by ear under a foot of snow. Hear a vole's heart.” *A pause.* “My brother said I was born an owl. Bad joke. Told it every winter.”",
           "Told him about owls, and then about my brother. Didn't mean to. Tea's dangerous.", { affection: 2, trust: 2 }),
         o("charm", "Ask her to improve yours as well", "Improve mine too. Same amount.",
-          "*She looks at you a long moment, then pours you twice as much.* “Big Cat drinks like a ranger.” *She knocks her cup against yours and settles against your side on the rail.* “Good. Staying till it's gone.”",
+          "*She tilts her head, a tracker listening to the wind, then pours you twice as much.* “Big Cat drinks like a ranger.” *She knocks her cup against yours and settles against your side on the rail.* “Good. Staying till it's gone.”",
           "Shared the flask. Never share the flask. Shared it twice.", { affection: 2 }),
         o("villain", "Ask whose tracks she followed at dawn", "You came up the north path at dawn. Whose tracks were you on?",
           "*A slow, approving look.* “Noticed.” *Sniff.* “Peddler. Boots too new for a peddler. Went round the Herb Terrace twice, stopped at the treasury wall.” *She sips.* “Not a peddler. I'll have him by tonight. Drink your tea.”",
@@ -682,7 +682,7 @@ export const LIVING: LivingTogetherPack[] = [
         thought: "Every predator on the ridge felt it. Smelled them all go quiet. Proud. Won't say so.",
       },
       breakthroughFailed: {
-        minTale: 3, text: "*Ying Xue slips in through the window, sits down against the wall beside you and says nothing for a long while.* “Lost a trail once,” *she says at last.* “Three years, lost. Found it again.” *She leans her shoulder into yours, warm and steady.* “Stumbling isn't dying, Big Cat. Sleep. I'll watch the door.”",
+        minTale: 3, text: "*Ying Xue slips in through the window, sits down against the wall beside you and says nothing for the time a wolf takes to circle.* “Lost a trail once,” *she says at last.* “Three years, lost. Found it again.” *She leans her shoulder into yours, warm and steady.* “Stumbling isn't dying, Big Cat. Sleep. I'll watch the door.”",
         thought: "Didn't tell him it was all right. It isn't. Told him I'd watch the door. That's what I'm good for.",
       },
       welcomeBack: {
@@ -773,7 +773,7 @@ export const LIVING: LivingTogetherPack[] = [
           "*He names them slowly, in a voice gone soft with use: the Ladle, the Cook's Fire, the Deserter.* “The Deserter blinks out in winter. Men used to bet on it.” *He falls quiet.* “Haven't said those names aloud in years, My Lord. Good to hear them.”",
           "Taught him the soldier's sky. Nobody's asked since the Gate. Felt like setting down a pack.", { affection: 2, trust: 1 }),
         o("charm", "Rename the Iron Nail the Full Pot", "Tonight it's not the Iron Nail. Call it the Full Pot. Everyone on this roof has eaten.",
-          "*He snorts.* “The Full Pot.” *He looks at it for a long while.* “...Suits it, My Lord. Bright. Doesn't move. Always there when you look.” *He doesn't say anything else, but he doesn't stop looking.*",
+          "*He snorts.* “The Full Pot.” *He looks at it for the length of a dispatch.* “...Suits it, My Lord. Bright. Doesn't move. Always there when you look.” *He doesn't say anything else, but he doesn't stop looking.*",
           "Renamed the star I hate. Now I'll see the new name every night. Damn him. Thank him.", { affection: 2 }),
         o("villain", "Note men who read stars can march by night", "Men who read these can march at night. Nobody expects an army at night.",
           "*He sits up.* “Night march. Iron Legion did three. Hardest thing in war.” *He looks at the sky with a commander's eyes now.* “Needs fed men, My Lord. Fed and rested. We've got those now.” *A slow, hungry grin.*",

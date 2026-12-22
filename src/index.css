@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* The books' printed plates and pasted keepsakes (kept apart: the engine tests load the book components). */
+@import "./components/companions/bookPages.css";
 
 /* =========================================================================
  * "Scroll & Ink" design tokens

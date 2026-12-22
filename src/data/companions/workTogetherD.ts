@@ -11,7 +11,7 @@ export const WORK_TOGETHER_D: Record<string, WorkTogetherDef> = {
     scenes: [
       {
         title: "Twelve Patches of Moss",
-        text: "The hillside is still wet with dawn, and every clump of spirit moss you reach for turns to fox-fire under your fingers. Mei Ying lounges on a root with an empty basket, terribly pleased with herself. “Wrong again, darling liar.” It is not wrong again. You part the ferns by the real patch, work the stems loose so the roots come up whole, and lay them in her basket. Your hands smell of crushed green and cold earth. Her smile slips. She kneels beside you, violet sleeves shoved past her elbows, and eases a cloud-mushroom free with two careful fingers, the way a kit is taught. “My mother showed me that,” she says, quite plainly. Then she hears herself. “Before the warren. Don’t look at me like that. Pass the trowel.”",
+        text: "The hillside is still wet with dawn, and every clump of spirit moss you reach for turns to fox-fire under your fingers. Mei Ying lounges on a root with an empty basket, terribly pleased with herself. “Wrong again, darling liar.” It is not wrong again. You part the ferns by the real patch, work the stems loose so the roots come up whole, and lay them in her basket. Your hands smell of crushed green and cold earth. Her smile slips. She kneels beside you, violet sleeves shoved past her elbows, and eases a cloud-mushroom free with two careful fingers, the way a kit is taught. “My mother showed me that,” she says, quite plainly. Then she hears herself. “Before the warren. Pass the trowel, and don’t you dare be kind about it.”",
       },
       {
         title: "By Her Own Fire",

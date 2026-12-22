@@ -32,7 +32,7 @@ export const COUPLES_B: ConcordSceneDef[] = [
       {
         label: "“Chosen. She never pours twice.”",
         tone: "demon",
-        reply: `*Her face does not move. Her hand on the cup does.* “Never.” *You tell her: two hundred years of envoys, ministers and Alliance elders, and not one second cup on a first visit. You had one because you were insolent. She had one because the Matron wanted her to stay.* “Villain.” *Very quietly.* “You should not tell a woman a thing like that at the bottom of a staircase.” *Above you, on the pavilion steps, Xuan Ji stands with a paper packet in her hand, watching the Empress the way she reads a spring by its colour.* *She comes down with it, unhurried.* “Third picking, Majesty. You were right.” *She presses it into the Empress’s hand.* “Mm. Don’t let it go to your head.”`,
+        reply: `*Her face does not move. Her hand on the cup does.* “Never.” *You tell her: two hundred years of envoys, ministers and Alliance elders, and not one second cup on a first visit. You had one because you were insolent. She had one because the Matron wanted her to stay.* “Villain.” *Very quietly.* “You should not tell a woman a thing like that at the bottom of a staircase.” *Above you, on the pavilion steps, Xuan Ji stands with a paper packet in her hand, watching the Empress the way she reads a spring by its colour.* *She comes down with it, unhurried.* “Third picking, Majesty. You were right.” *She presses it into the Empress’s hand.* “Mm. It suits you, being right about small things.”`,
         warms: "xuanji",
       },
       {

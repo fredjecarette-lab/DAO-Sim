@@ -377,7 +377,7 @@ export const DREAMS_E: Record<string, Dream> = {
             label: "Wear it until it wears through.",
             prompt: "I'll wear it until the cord wears through, and then you can make me another.",
             reply:
-              "*She takes your wrist, turns it so the little bell catches the lamplight, and looks at it for a long moment.* “It won't wear through. I made the cord out of the same wire I used for the big one.” *Softly:* “It'll last as long as Furnace Town's does. That's the idea.”",
+              "*She takes your wrist, turns it so the little bell catches the lamplight, and looks at it for the time a forge takes to bank.* “It won't wear through. I made the cord out of the same wire I used for the big one.” *Softly:* “It'll last as long as Furnace Town's does. That's the idea.”",
             thought: "He promised to wear it. I made it so he'd have to keep the promise for a hundred years.",
           },
         ],
@@ -965,7 +965,7 @@ export const DREAMS_E: Record<string, Dream> = {
             label: "Tell her the name alone is enough.",
             prompt: "Leave it as it is. If a letter has my name on it and comes from you, it will always find me.",
             reply:
-              "*She looks at the slip for a long moment, then tucks it into her sleeve rather than the practice pile.* “Then this one will keep it. For emergencies.” *She returns to her addresses, and you notice she is smiling, very slightly, at the next one.*",
+              "*She looks at the slip for a rain-on-paper while, then tucks it into her sleeve rather than the practice pile.* “Then this one will keep it. For emergencies.” *She returns to her addresses, and you notice she is smiling, very slightly, at the next one.*",
             thought: "It will always find me, he says. He has no idea how much this one needed to hear that a letter can arrive.",
           },
           {
@@ -1377,7 +1377,7 @@ export const DREAMS_E: Record<string, Dream> = {
         ask: "By the oldest rites a school needs a patron of high realm. This one could cheat the rite. She would rather you rose.",
         need: { kind: "realm" },
         scene:
-          "*When your realm settles she is waiting on the cloud-terrace with the charter already drafted, in forty-one revisions, the final one tied with a red ribbon.* “By the rites of the Nine Heavens, a school of the sword may be chartered only under the seal of a master of standing.” *She unties the ribbon.* “The rites were written so that no farmer could ever found one. This one considered forging a seal.” *A pause.* “She decided that if the school began with a lie, she would have built a small Tribunal.” *The charter names three: you, as patron. Herself, as master. And Li Dahe's widow, as witness for the village, who has signed with a careful cross.* *There is a fourth line, empty.* “For the first pupil to surpass this one,” *she says.* “It may take some years. It may not.” *She sets her brush beside yours and you sign together, her characters exact, yours too heavy, as always.* *She looks at the two names side by side for a long moment.* “No master's name above mine,” *she says quietly.* “Only a partner's beside it.” *She rolls the charter and holds it to her chest like a sword.* “Now no one can say it was not done properly.”",
+          "*When your realm settles she is waiting on the cloud-terrace with the charter already drafted, in forty-one revisions, the final one tied with a red ribbon.* “By the rites of the Nine Heavens, a school of the sword may be chartered only under the seal of a master of standing.” *She unties the ribbon.* “The rites were written so that no farmer could ever found one. This one considered forging a seal.” *A pause.* “She decided that if the school began with a lie, she would have built a small Tribunal.” *The charter names three: you, as patron. Herself, as master. And Li Dahe's widow, as witness for the village, who has signed with a careful cross.* *There is a fourth line, empty.* “For the first pupil to surpass this one,” *she says.* “It may take some years. It may not.” *She sets her brush beside yours and you sign together, her characters exact, yours too heavy, as always.* *She looks at the two names side by side for the length of a vow recited.* “No master's name above mine,” *she says quietly.* “Only a partner's beside it.” *She rolls the charter and holds it to her chest like a sword.* “Now no one can say it was not done properly.”",
       },
     ],
     celebration: {
@@ -1976,7 +1976,7 @@ export const DREAMS_E: Record<string, Dream> = {
             label: "Concede. It's her book.",
             prompt: "You're right. It's your book and your record. I shouldn't have asked.",
             reply:
-              "*She studies you for a long moment, and then the cool goes out of her.* “Thank you.” *She turns a page of proofs.* “I did soften one adjective. You'll never find it.” *A faint, dry smile.* “That's not a correction. That's editing. Editors are allowed to be kind.”",
+              "*She lets the silence fill the margin, and then the cool goes out of her.* “Thank you.” *She turns a page of proofs.* “I did soften one adjective. You'll never find it.” *A faint, dry smile.* “That's not a correction. That's editing. Editors are allowed to be kind.”",
             thought: "He backed down the instant I named it. No powerful man ever did. That's why I softened the adjective.",
           },
           {

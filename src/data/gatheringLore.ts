@@ -72,7 +72,7 @@ export const GATHERER_NOTES: GathererNote[][] = [
   [
     { title: "Wings and Weather", text: "The rocs do not fly through the storms; they bring them. A roc’s wingbeat over the peaks is a day of rain somewhere below." },
     { title: "Ten Thousand Ridges", text: "An ibex horn has one ridge for each winter its owner survived. The oldest anyone has found had ten thousand." },
-    { title: "The Roc King’s Wait", text: "The roc king carried the Founder of Cloudpeak up to the Upper Realm’s gate once, and carried him back down alone. It sheds a crown plume each season for whoever climbs to its eyrie, and it looks at every climber for a long time, waiting to see if he has come back." },
+    { title: "The Roc King’s Wait", text: "The roc king carried the Founder of Cloudpeak up to the Upper Realm’s gate once, and carried him back down alone. It sheds a crown plume each season for whoever climbs to its eyrie, and it looks each climber over from beak to boots, waiting to see if he has come back." },
   ],
   // 10 · The Sea of Clouds
   [
@@ -144,7 +144,7 @@ export const GATHERING_MOMENTS: GatheringMoment[] = [
     companionId: "huaqian",
     text: "At the edge of the lotus field you find a blood-lotus pressed flat between two stones, the way the Blood-Lotus assassins mark a contract fulfilled.",
     withCompanion: "Hua Qian picks it up between two fingers. “Old. Very old.” She tucks it behind her ear, unbothered. “Every one of us leaves one of these the first time. I never left mine.” A smile with teeth in it. “You were supposed to be my first, Sect Master. I suppose you still are, in a way.”",
-    alone: "You leave the stones as you found them. Whoever it was for has been dead a long time.",
+    alone: "You leave the stones as you found them. Whoever it was for has been dead since before the road had a name.",
   },
   {
     title: "A Mould in the Rock",
@@ -158,7 +158,7 @@ export const GATHERING_MOMENTS: GatheringMoment[] = [
     companionId: "yingxue",
     text: "A herd of wild yaks crossing the steppe stops dead around you and stands there in the wind, steaming, as if waiting for you to choose a direction.",
     withCompanion: "Ying Xue keeps her voice low. “They only do this for the queens, and in the old songs for one man who walked the steppe before there was a vow.” She watches you the way she watches tracks in snow. “Walk, Sect Master. Wherever you walk, they’ll follow, and the steppe will remember the path.”",
-    alone: "You walk on, and after a long moment the herd follows you, as if you had always led it.",
+    alone: "You walk on, and after a dozen paces the herd follows you, as if you had always led it.",
   },
   {
     title: "A Sword That Wants to Be Held",
@@ -184,7 +184,7 @@ export const GATHERING_MOMENTS: GatheringMoment[] = [
   {
     title: "The Roc King Looks Down",
     companionId: "qingmo",
-    text: "A shadow covers the whole peak. The roc king circles once, very low, and its eye, as large as a door, looks straight at you for a long time before it climbs back into the storm.",
+    text: "A shadow covers the whole peak. The roc king circles once, very low, and its eye, as large as a door, looks straight at you, unblinking, through three slow wingbeats before it climbs back into the storm.",
     withCompanion: "Qing Mo’s brush has stopped above her page. “The Upper Court’s oldest chronicle has a line about that bird. It carried a man to the gate and carried him home.” She writes something small, then covers it with her sleeve. “It did not look at me like that.”",
     alone: "A crown plume, storm-blue, drifts down and settles at your feet.",
   },

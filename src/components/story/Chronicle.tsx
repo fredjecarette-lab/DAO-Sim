@@ -15,6 +15,7 @@ import { endingFlag } from "../../game/consequences";
 import { annalEntries, type AnnalEntry } from "../../game/reign";
 import { CHRONICLE_PLATES, chroniclePlateId } from "../../data/bookArt";
 import { artFor } from "../../data/artRegistry";
+import { pictureLook, romanNumeral } from "../../game/bookSpine";
 
 /**
  * The Chronicle: every scene of the main story you've lived, chapter by chapter, with the choices
@@ -64,6 +65,16 @@ export const Chronicle: React.FC<{
   const current = MAIN_STORY_CHAPTERS[game.storyChapterIndex];
   const currentBeat = current?.beats[game.storyBeatIndex];
   const plates = open ? platesByBeat() : new Map<string, { url: string; title: string; caption: string }>();
+  // Plate numbers, in reading order: the prologue's painting, then each chapter's painting and the plates in it.
+  const plateNo = new Map<string, number>();
+  if (open && pictureLook("chronicle") === "printed") {
+    let n = 0;
+    if (scenes.length && plates.get("")) plateNo.set("", ++n);
+    for (const c of chapters) {
+      if (chapterArt(c.id)) plateNo.set(`chapter:${c.id}`, ++n);
+      for (const sc of scenes) if (sc.chapter.id === c.id && plates.get(sc.beat.id)) plateNo.set(sc.beat.id, ++n);
+    }
+  }
   // The annals fall after the last scene lived before them (scenes from before the story kept times follow the one before).
   const annalsAfter = new Map<string, AnnalEntry[]>();
   const annalsFirst: AnnalEntry[] = [];
@@ -134,7 +145,7 @@ export const Chronicle: React.FC<{
         {CHRONICLE_BOOK.prologue && scenes.length > 0 && (
           <p className="mb-10 text-center font-heading text-[15.5px] italic leading-[1.8] text-ink-2">{told(CHRONICLE_BOOK.prologue)}</p>
         )}
-        {scenes.length > 0 && plates.get("") && <BookPainting {...plates.get("")!} />}
+        {scenes.length > 0 && plates.get("") && <BookPainting {...plates.get("")!} plateNo={plateNo.get("")} />}
         {annalsFirst.length > 0 && <Annals entries={annalsFirst} />}
         {scenes.length === 0 && (
           <p className="mt-10 text-center text-[14px] italic leading-relaxed text-ink-3">
@@ -147,12 +158,18 @@ export const Chronicle: React.FC<{
           const finished = MAIN_STORY_CHAPTERS.indexOf(c) < game.storyChapterIndex;
           return (
             <section key={c.id} data-chapter={c.id} className="mb-12">
-              <div className="chronicle-plate relative mb-8">
-                <DaoImg src={painting} alt="" className="h-52 w-full object-cover" />
-                <span aria-hidden className="chronicle-numeral absolute -bottom-6 left-1/2 grid h-12 w-12 -translate-x-1/2 place-items-center font-heading text-[17px]">
-                  {roman(c.chapterNum)}
-                </span>
-              </div>
+              {/* The chapter's painting, printed with the book (bookPages.css), its numeral set on the lower rule. */}
+              <figure className="mb-6">
+                <div className="relative">
+                  <div className="bk-print-frame">
+                    <DaoImg src={painting} alt="" loading="lazy" className="block h-52 w-full object-cover" />
+                  </div>
+                  <span aria-hidden className="chronicle-numeral absolute -bottom-6 left-1/2 grid h-12 w-12 -translate-x-1/2 place-items-center font-heading text-[17px]">
+                    {roman(c.chapterNum)}
+                  </span>
+                </div>
+                {plateNo.get(`chapter:${c.id}`) && <figcaption className="bk-plate-no pr-1 !text-right">Plate {romanNumeral(plateNo.get(`chapter:${c.id}`)!)}</figcaption>}
+              </figure>
               <p className="text-center text-[10.5px] font-bold uppercase tracking-[0.4em] text-[color:var(--gold)]">Chapter {roman(c.chapterNum)}</p>
               <h2 className="mt-1 text-center font-heading text-[27px] leading-tight tracking-[0.04em] text-ink">{c.title.replace(/^Chapter [IVXLC]+ · /, "")}</h2>
               <p className="mt-1 text-center text-[12px] italic text-ink-3">{c.realmTheme}</p>
@@ -189,7 +206,7 @@ export const Chronicle: React.FC<{
                         <p className="mt-1 text-[14.5px] italic leading-[1.7] text-ink-2">{sceneText(personalize(s.choice.outcomeText))}</p>
                       </div>
                     )}
-                    {plates.get(s.beat.id) && <BookPainting {...plates.get(s.beat.id)!} />}
+                    {plates.get(s.beat.id) && <BookPainting {...plates.get(s.beat.id)!} plateNo={plateNo.get(s.beat.id)} />}
                     {annalsAfter.get(s.beat.id) && <Annals entries={annalsAfter.get(s.beat.id)!} />}
                   </article>
                 ))}

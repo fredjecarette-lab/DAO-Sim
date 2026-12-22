@@ -220,7 +220,7 @@ const HUAQIAN: LivingTogetherPack = {
       "*The terrace, late afternoon. Hua Qian sits across from you with her mask pulled down to her chin, and before you can lift your cup she takes it, sniffs it, touches the rim to her tongue, and hands it back.* “Clean.” *She does the same to the pot, the honey and the plate of sesame cakes.* “Habit.” *A pause.* “You poured. First night. Remember.”",
       [
         o("noble", "Pour her cup and taste it first yourself", "*You pour her cup and sip from it before you pass it over.* Clean.",
-          "*She stares at the cup.* *Then at you.* “...Nobody's done that.” *She drinks slowly, both hands around it.* “Good tea.” *A beat.* “Better tasted second.”",
+          "*She stares at the cup.* *Then at you.* “...Nobody's done that.” *She drinks slowly, both hands around it.* “Good tea.” *The blade turns on her fingertip.* “Better tasted second.”",
           "He tested mine. Target guarding the assassin. Backwards. Good.", 2, 2),
         o("charm", "Ask whether she'd notice if the cakes were poisoned", "And if I'd poisoned the cakes?",
           "*She takes a cake and eats it whole, watching you.* “Would know.” *She takes another.* “Would eat them anyway.” *Dry.* “Good cakes.”",
@@ -277,7 +277,7 @@ const HUAQIAN: LivingTogetherPack = {
           "*The fish is in four perfect pieces before you finish the sentence.* “Not love.” *She wipes the cleaver.* “Respect.” *She puts the best piece on a plate and pushes it toward you without comment.* *Then, quietly:* “...Bit of love.”",
           "Gave him the cheek. Best piece. Don't think about why.", 3),
         o("intimate", "Step behind her and ask her to guide your knife", "*You step close behind her.* Show me how you hold it.",
-          "*She goes still.* *Then she covers your hand with hers on the cleaver, her back against your chest, and walks your blade through the fish in one long, clean stroke.* “Wrist loose.” *Her voice has dropped very low.* “Like that.” *Neither of you moves for some time after.*",
+          "*She turns her blade once on her fingertip, then puts it away.* *Then she covers your hand with hers on the cleaver, her back against your chest, and walks your blade through the fish in one long, clean stroke.* “Wrist loose.” *Her voice has dropped very low.* “Like that.” *Neither of you moves for some time after.*",
           "Taught him one cut. Forgot the fish. Forgot the kitchen. Bad lesson. Repeat it.", 3, 1),
       ]
     ),
@@ -349,13 +349,13 @@ const HUAQIAN: LivingTogetherPack = {
       "*She comes in by the door for once, which is somehow more alarming than the window. Hua Qian locks it, tests the bolt twice, and puts the key in your hand.* “Always gone by dawn. Habit.” *A glance at your pillow, where the twenty-third knife still lives.* “Never stayed anywhere. Till morning.” *She looks at the bed as if it were a contract she hasn't read yet.* “Window side. Mine. Want to stay. Tonight.”",
     options: [
       o("noble", "Leave the key on her side of the bed", "*You set the key on the pillow by the window.* Window's yours. So is the key.",
-        "*She looks at the key for a long moment.* *Then she slides it under the pillow, beside the knife, and pulls her mask down.* “Key, knife, you,” *she whispers.* “Only need one.” *The candle goes out. No wind at all.*",
+        "*She looks at the key for the time it takes a candle to gutter.* *Then she slides it under the pillow, beside the knife, and pulls her mask down.* “Key, knife, you,” *she whispers.* “Only need one.” *The candle goes out. No wind at all.*",
         "Gave me the key. Gave me the exit. Didn't use it. Still there at dawn. Strange. Good.", 3, 2),
       o("charm", "Ask what number this attempt is, exactly", "Attempt what number, exactly?",
         "*She steps close enough that the question becomes very small.* “No number.” *She pulls her mask off and lets it drop to the floor.* “Counting hours instead. Till sunrise.” *She pushes you gently back onto the bed and follows, and the candle, obligingly, goes out.*",
         "Counted hours. Then lost count. Woke up counting his breaths. Better number.", 3, 1, 1),
       o("intimate", "Hold out your hand and wait for her to take it", "*You hold out your hand and wait.*",
-        "*She takes it.* *She lets herself be drawn down onto the window side, her heart going hard under your palm, and breathes against your neck for a long moment.* “Wake me.” *A whisper.* “If I try to leave.” *Her hand finds the lamp and snuffs it.*",
+        "*She takes it.* *She lets herself be drawn down onto the window side, her heart going hard under your palm, and breathes against your neck for a watch’s worth of silence.* “Wake me.” *A whisper.* “If I try to leave.” *Her hand finds the lamp and snuffs it.*",
         "Asked him to stop me leaving. Didn't try. Didn't want to. Who am I.", 3, 2),
     ],
   },
@@ -399,7 +399,7 @@ const XIEWUYOU: LivingTogetherPack = {
       "*The terrace in the slow hour after noon. Xie Wuyou has set out not two cups but seven, arranged in a careful pattern on the tray, and pours with great ceremony into only three of them.* “At the old court, my lord, ministers could not speak freely, so we spoke with cups.” *He turns one a quarter-circle with a fingertip.* “That one says 'the Chancellor is listening'. This one says 'I have a knife, but not today'.” *He smiles pleasantly.* “Would you care to reply?”",
       [
         o("noble", "Turn all seven cups upright to face him", "*You set every cup upright and turn all seven toward him.*",
-          "*He looks at the tray for a long moment, and his smile falters into something younger.* “All seven open, all facing the guest.” *He clears his throat.* “It means 'I hide nothing from you', my lord. No minister ever used it. It was considered a purely theoretical position.”",
+          "*He looks at the tray for three moves of a weiqi game, and his smile falters into something younger.* “All seven open, all facing the guest.” *He clears his throat.* “It means 'I hide nothing from you', my lord. No minister ever used it. It was considered a purely theoretical position.”",
           "Seven open cups. Thirty years I waited to see that move played. He played it over afternoon tea.", 3, 2),
         o("charm", "Give one cup a half-turn and refuse to explain", "*You give one cup a sly half-turn and say nothing at all.*",
           "*He leans in, studies it, and begins to laugh, delighted.* “There is no half-turn in the cup language, my lord. You have invented a word.” *He refills the cup with great respect.* “The Annals of Ash would call it a coup. I shall spend all night deciding what it means.”",
@@ -450,7 +450,7 @@ const XIEWUYOU: LivingTogetherPack = {
       "*The Spirit Kitchen on a quiet evening. Xie Wuyou is folding dumplings with alarming precision, each one pleated exactly eighteen times, and has just sealed a copper coin inside one of them.* “An old court custom, my lord. Whoever finds the coin is lucky for a year.” *He sets it among the others with a pleasant smile.* “I have, of course, already arranged which one you will be served.”",
       [
         o("noble", "Swap the plates so the luck goes to the kitchen boy", "*While his back is turned, you swap the plates and send the lucky one out to the kitchen boy.*",
-          "*A yelp from the scullery: the kitchen boy has found the coin and is dancing on the spot.* *Xie Wuyou watches him for a long moment, fan still, smiling in a way that reaches for nothing at all.* “You gave the luck away, my lord.” *Softly.* “That is the only kind I have ever wished to see.”",
+          "*A yelp from the scullery: the kitchen boy has found the coin and is dancing on the spot.* *Xie Wuyou watches him for the time it takes oolong to go bitter, fan still, smiling in a way that reaches for nothing at all.* “You gave the luck away, my lord.” *Softly.* “That is the only kind I have ever wished to see.”",
           "He moved the luck to someone small. The Ledger has no column for that. It should.", 2, 2),
         o("charm", "Fold a lopsided one with your own coin for his plate", "*You fold a lopsided dumpling, slip in a coin of your own, and drop it onto his plate.*",
           "*He bites, finds the coin, and stops chewing.* *He turns it over: an ordinary copper, still warm from your hand.* “My lord.” *He sets it down with great care, as if it were jade.* “In thirty-eight years I have never once been served the lucky dumpling.”",
@@ -467,7 +467,7 @@ const XIEWUYOU: LivingTogetherPack = {
       "*The roof at midnight. Xie Wuyou sits with a star chart unrolled across his knees, weighted at the corners with weiqi stones, and a brush he is not using.* “I once served beside the Imperial Astronomer, my lord. He read the heavens for the throne.” *He smiles at the sky as one smiles at an old colleague.* “He also took bribes to read them favourably. I kept his accounts. The stars never noticed.”",
       [
         o("noble", "Ask what the sky says tonight, read honestly", "And what does it say tonight, read honestly?",
-          "*He looks up for a long time, and the smile goes.* “Honestly, my lord?” *He lays the brush down.* “That it is very large, and does not know my name.” *A pause.* “I find, tonight, that I don't mind.”",
+          "*He looks up for the length of a memorial read aloud, and the smile goes.* “Honestly, my lord?” *He lays the brush down.* “That it is very large, and does not know my name.” *A pause.* “I find, tonight, that I don't mind.”",
           "I sat under the sky without reading anything into it. A small, strange peace. I shall write it down later.", 2, 2),
         o("charm", "Name a dim star the Disgraced Secretary", "That small star by the river. Let's call it the Disgraced Secretary.",
           "*He laughs softly into his sleeve.* “Disgraced, my lord? It has kept the same post for ten thousand years.” *He studies it.* “...Steady, unremarkable, overlooked. Very well. I accept the appointment.”",
@@ -554,7 +554,7 @@ const CHILIAN: LivingTogetherPack = {
       "*Her palace balcony above the Gorge, red steam drifting past the rail. Chi Lian has had tea served because you asked for it, and regards the pale cup in her hand the way she regards a petitioner's sincere poem.* “Tea, boy. Leaves in hot water. My springs have done that for free since before your grandmother was born.” *She sips anyway.* *Then, very casually, she tips a thread of red wine into it from a flask in her sleeve.*",
       [
         o("noble", "Make her drink one cup plain before she drowns it", "One cup the way it's meant to be. Then you can drown the next.",
-          "*She narrows her eyes at you over the rim.* *Then she drinks the plain cup slowly, with the air of a queen tasting for poison, and sets it down.* “...It's quiet. Like you.” *She pours herself a second cup of tea and leaves the flask alone.* “Don't let it go to your head, boy.”",
+          "*She narrows her eyes at you over the rim.* *Then she drinks the plain cup slowly, with the air of a queen tasting for poison, and sets it down.* “...It's quiet. Like you.” *She pours herself a second cup of tea and leaves the flask alone.* “Tell no one in the Gorge I drank water, boy.”",
           "Plain tea. I liked it. If anyone at court finds out, I'll boil them.", 2, 1),
         o("charm", "Hold out your own cup for a splash of her wine", "*You hold your cup out toward the flask.*",
           "*A slow, delighted smile.* “There it is. I knew you weren't a monk.” *She tips wine into your tea and, deliberately, into hers again, and clinks the cups together.* “Tea for the court, boy. Wine for us. Now it's a conspiracy.”",

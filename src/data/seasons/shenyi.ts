@@ -93,7 +93,7 @@ export const SEASONS_SHENYI: SeasonWriting = {
         },
         {
           label: "Suggest she keep the day for both of them",
-          reply: `*She is silent a long time. The snow goes on falling past the round window.* “For both.” *She tests the idea like a new form.* “A birthday for a foundling and a birthday for a farmer. The same snow.” *Her hands loosen on her knees.* “The rites have no form for that either.” *A small, steadying breath.* “Then this one will write one. A bowl of rice on the lowest step, for him. A bowl of noodles here, for me, which the Pavilion forbade as frivolous.” *She glances at you, a little shy.* “You will eat the noodles with me. That part of the rite is not negotiable.”`,
+          reply: `*She folds her hands formally and considers the matter. The snow goes on falling past the round window.* “For both.” *She tests the idea like a new form.* “A birthday for a foundling and a birthday for a farmer. The same snow.” *Her hands loosen on her knees.* “The rites have no form for that either.” *A small, steadying breath.* “Then this one will write one. A bowl of rice on the lowest step, for him. A bowl of noodles here, for me, which the Pavilion forbade as frivolous.” *She glances at you, a little shy.* “You will eat the noodles with me. That part of the rite is not negotiable.”`,
         },
       ],
       close: `*She tells you, gravely, that a birthday gift must be unwrapped by its recipient, and since there is some doubt as to who the recipient is tonight, you had both better proceed with care.* *The brazier burns low. The ribbons are not needed again.* *At dawn she wakes, looks out at the snow, and says to no register at all, “Another winter,” and smiles at the sound of it.*`,
@@ -135,7 +135,7 @@ export const SEASONS_SHENYI: SeasonWriting = {
       answers: [
         {
           label: "Tell her to stay for supper next time",
-          reply: `*She breathes out as if struck.* “Stay.” *She turns the word over.* “And eat at his table. With his widow. Knowing what she does not.” *The firefly lifts from her knee.* “That is either the kindest thing this one could do, or the most cowardly.” *She is quiet a long time.* “She was so proud of the wheat. She wanted someone to eat the bread.” *She leans against you on the warm bamboo, her cheek on your shoulder.* “Next summer, then. You will come. You will sit beside me so that I cannot leave, and you will praise the bread very loudly.”`,
+          reply: `*She breathes out as if struck.* “Stay.” *She turns the word over.* “And eat at his table. With his widow. Knowing what she does not.” *The firefly lifts from her knee.* “That is either the kindest thing this one could do, or the most cowardly.” *She lets the silence run the length of a bow.* “She was so proud of the wheat. She wanted someone to eat the bread.” *She leans against you on the warm bamboo, her cheek on your shoulder.* “Next summer, then. You will come. You will sit beside me so that I cannot leave, and you will praise the bread very loudly.”`,
         },
         {
           label: "Point out she was happy tonight, in the water",

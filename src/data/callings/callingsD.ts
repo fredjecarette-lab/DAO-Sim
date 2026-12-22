@@ -59,7 +59,7 @@ export const CALLINGS_D: Record<string, CallingLines> = {
       kills: "{n} beasts fallen to your hand. I have entered every one: clean kills, no cruelty, no waste. The ledger finds you innocent, which is unusual.",
       gathered: "{n} things gathered and hauled home. Honest labour, Sect Master. I have recorded it under ‘Kept’. That column grows faster than I expected.",
       made: "{n} things forged, brewed and brushed. For a man the world calls a villain, you build a great deal. I have noted the contradiction for the appeal.",
-      level: "{skill}, at {n}. Two hundred years I judged men by their hands. Yours would be acquitted. Do not let it go to your head, Brother.",
+      level: "{skill}, at {n}. Two hundred years I judged men by their hands. Yours would be acquitted without a hearing, Brother.",
       ground: "{place}, every beast mastered. Due process, Sect Master: you tried each one fairly. The grounds are cleared and this session is adjourned.",
     },
     log: "Your collection holds {n} pieces. My ledger holds the names of the condemned. Yours is the better book, Brother. I may borrow the format.",

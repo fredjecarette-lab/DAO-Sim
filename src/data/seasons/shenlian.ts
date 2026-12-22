@@ -86,7 +86,7 @@ export const SEASONS_SHENLIAN: SeasonWriting = {
         },
         {
           label: `Her note said bank the fire, not put it out`,
-          reply: `*She goes very still.* “Bank it low. Not out.” *She says it the way she reads a formula for the second time, slower, finding the step she missed.* “She didn’t send me to bed to be rid of me. She sent me so I’d be rested in the morning. For the work. For whatever came after her.” *She looks at the banked furnace, red under its ash.* “Twenty years I thought she meant: don’t watch. Perhaps she meant: keep it warm.” *A long breath.* “Then I’ll keep it warm. Every first snow. I’ll teach my disciples the banking. And I’ll go to bed, child, because she told me to, and she was always right.”`,
+          reply: `*She lets the quiet bank and smoulder.* “Bank it low. Not out.” *She says it the way she reads a formula for the second time, slower, finding the step she missed.* “She didn’t send me to bed to be rid of me. She sent me so I’d be rested in the morning. For the work. For whatever came after her.” *She looks at the banked furnace, red under its ash.* “Twenty years I thought she meant: don’t watch. Perhaps she meant: keep it warm.” *A long breath.* “Then I’ll keep it warm. Every first snow. I’ll teach my disciples the banking. And I’ll go to bed, child, because she told me to, and she was always right.”`,
         },
       ],
       close: `*Steam rises off the cedar tub until it goes cold, and nobody minds.* *The furnace stays banked low under its ash, red and patient, while the snow goes on falling past the window.* *At dawn she is asleep in your arms with her hair everywhere and the gold chain cold against your hip, and for the first time in twenty years she has slept through the whole of the first snow.*`,
@@ -153,7 +153,7 @@ export const SEASONS_SHENLIAN: SeasonWriting = {
       answers: [
         {
           label: `I remember every one. I’ll keep you longest`,
-          reply: `*She turns from the window at last.* “Every one?” *You tell her: every name, every face, every voice, some of them for a very long time, and that carrying people is no burden; only losing them carelessly is.* *She looks at you a long while, the robe pooled round her knees.* “Then I’ll give you a great deal to remember.” *She takes your hand and puts it to the side of her throat, where her pulse runs fast and alive.* “Count it. Every autumn, count it, and write it down somewhere in that terrible ancient head of yours. I mean to be the best-documented woman in history.”`,
+          reply: `*She turns from the window at last.* “Every one?” *You tell her: every name, every face, every voice, some of them for a very long time, and that carrying people is no burden; only losing them carelessly is.* *She looks you over the way she looks over a pill: for cracks, for heat, for what went in, the robe pooled round her knees.* “Then I’ll give you a great deal to remember.” *She takes your hand and puts it to the side of her throat, where her pulse runs fast and alive.* “Count it. Every autumn, count it, and write it down somewhere in that terrible ancient head of yours. I mean to be the best-documented woman in history.”`,
         },
         {
           label: `Then cultivate. I’ll drag you up the realms myself`,
@@ -161,7 +161,7 @@ export const SEASONS_SHENLIAN: SeasonWriting = {
         },
         {
           label: `Teach them. An alchemist outlives herself in disciples`,
-          reply: `*She is quiet a long while, the maple leaf still in her fingers.* “Ling Su outlived herself in me.” *She says it slowly, like a diagnosis she should have made years ago.* “Every pill I’ve ever made, she’s in it. The breath on the third herb. The way I bank a furnace.” *She sets the leaf on the sill.* “So when I go white and thin and dreadful, there’ll be children at my furnaces breathing on the third herb, and you’ll smell her in the smoke, and me.” *She looks up at you, eyes bright.* “That I can bear. Yes. Watch them for me, after. Make them keep the fire banked low.”`,
+          reply: `*She drums two fingers on her knee, timing a furnace only she can hear, the maple leaf still in her fingers.* “Ling Su outlived herself in me.” *She says it slowly, like a diagnosis she should have made years ago.* “Every pill I’ve ever made, she’s in it. The breath on the third herb. The way I bank a furnace.” *She sets the leaf on the sill.* “So when I go white and thin and dreadful, there’ll be children at my furnaces breathing on the third herb, and you’ll smell her in the smoke, and me.” *She looks up at you, eyes bright.* “That I can bear. Yes. Watch them for me, after. Make them keep the fire banked low.”`,
         },
       ],
       close: `*She wraps the white hair in a twist of red prescription paper and tucks it into her sleeve, and does not say why.* *The moon moves off the maples. The robe stays where it fell, and the roots sway on their beams as the night wind comes in through the leaves.* *At dawn you wake to find her propped on an elbow, two fingers under your collar, counting and frowning, because for once it is she who has lost count.*`,

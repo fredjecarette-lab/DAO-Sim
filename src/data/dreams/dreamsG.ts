@@ -120,7 +120,7 @@ export const DREAMS_G: Record<string, Dream> = {
             label: "Kiss her before she can judge",
             prompt: "Pour the cup, set it down, and kiss her before she can taste it.",
             reply:
-              "*She is quiet for a long moment afterwards, her fingers resting on your collar.* “That,” *she says,* “is cheating.” *She lifts the cup without looking at it.* “The tea's gone cold. Pour another. Do it the same way.”",
+              "*She lets the quiet go on, unhurried as the spirit springs afterwards, her fingers resting on your collar.* “That,” *she says,* “is cheating.” *She lifts the cup without looking at it.* “The tea's gone cold. Pour another. Do it the same way.”",
             thought: "Two hundred and thirty years old and he can still make me forget the tea. Mm. I'll allow it.",
           },
         ],
@@ -577,7 +577,7 @@ export const DREAMS_G: Record<string, Dream> = {
             label: "Point out what warmth will buy her",
             prompt: "Warm holds don't rebel, Shuang. This will bind the highland clans to the crown for a century.",
             reply:
-              "*She looks at you a long moment.* “Yes.” *She dips the brush.* “We had thought of that. It is not why We are doing it.” *Another dot.* “But We are not so warm that We cannot see it. That is all.”",
+              "*She regards you from the height of the Frost Throne.* “Yes.” *She dips the brush.* “We had thought of that. It is not why We are doing it.” *Another dot.* “But We are not so warm that We cannot see it. That is all.”",
             thought: "He sees the policy inside the kindness. So do I. I am glad one of us said it aloud.",
           },
         ],

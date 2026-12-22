@@ -44,7 +44,7 @@ export const SEASONS_YUNXI: SeasonWriting = {
       },
       {
         label: "That one day she follows a lamp to the sea",
-        reply: `*She takes the lamp from you before you can set it down, and reads it twice.* “That was impertinent.” *She holds it in her lap, the small flame steady on her knees, and looks east for a long time.* “I wanted the sea when I was a girl. I have not said so aloud in a hundred years. How did you know?” *At last she sets it on the water and lets it go across the line.* “It may wait for me there,” *she says.* “I have not decided.”`,
+        reply: `*She takes the lamp from you before you can set it down, and reads it twice.* “That was impertinent.” *She holds it in her lap, the small flame steady on her knees, and looks east for a valley morning’s worth.* “I wanted the sea when I was a girl. I have not said so aloud in a hundred years. How did you know?” *At last she sets it on the water and lets it go across the line.* “It may wait for me there,” *she says.* “I have not decided.”`,
       },
     ],
     close: `*When the last lamp has crossed, she unties a small white-reed lamp from her own sleeve, unlit, and lights it from yours.* *A thread of her mist curls inside the paper and settles there, drifting gently to the side nearest you.* “For your mountain,” *she says.* “It will not go out. It is far too stubborn.” *Then she walks you to the line, and no further.*`,
@@ -94,7 +94,7 @@ export const SEASONS_YUNXI: SeasonWriting = {
         },
         {
           label: "Give it to a terrace child with cold feet",
-          reply: `*She is silent a long moment, the jacket in her lap.* “Granny Wen’s great-granddaughter cries in her sleep every winter. Her feet, her mother says. Always her feet.” *She smooths a patch flat.* “Qiao gave it to me because it was the warmest thing he owned. He would think it shameful, a hundred years in a guardian’s cupboard while a child on the terraces froze.” *She folds it once more, neatly, and sets it by the door.* “I shall send it down with the morning mist, and tell her a loud boy wore it first.” *Then she holds out her bare feet to you, imperious.* “Which means tonight, my lord, you are all I have.”`,
+          reply: `*She looks at you as she once watched two orphans sleep: patiently, without hurry, the jacket in her lap.* “Granny Wen’s great-granddaughter cries in her sleep every winter. Her feet, her mother says. Always her feet.” *She smooths a patch flat.* “Qiao gave it to me because it was the warmest thing he owned. He would think it shameful, a hundred years in a guardian’s cupboard while a child on the terraces froze.” *She folds it once more, neatly, and sets it by the door.* “I shall send it down with the morning mist, and tell her a loud boy wore it first.” *Then she holds out her bare feet to you, imperious.* “Which means tonight, my lord, you are all I have.”`,
         },
       ],
       close: `*She draws you down onto the window seat beneath the quilt, and the mist slips in under the door to pull the curtain across the glass, and the hundred and seven lamps go on burning without anyone counting them.* *Somewhere in the night her feet stop being cold.* *At dawn the snow has stopped, and the guardian of Azure Mist is asleep with both of them pressed to your shins, smiling as if she has won something.*`,
@@ -175,7 +175,7 @@ export const SEASONS_YUNXI: SeasonWriting = {
         },
         {
           label: "Roast it for the names nobody remembers",
-          reply: `*She considers that, turning the seed in the coals.* “Not one of yours. All of them.” *Her voice is low.* “The ones no one wrote down. The ones whose names were cut out, like the saint’s on my stele.” *She takes the seed out and splits it, and does not eat it. She sets both halves on the windowsill in the moonlight, where the wind can have them.* “Then every autumn there will be one seed in this valley for whoever Heaven decided should be forgotten.” *She looks at you a long moment.* “You will tell me if any of them were yours. Not tonight. One day.”`,
+          reply: `*She considers that, turning the seed in the coals.* “Not one of yours. All of them.” *Her voice is low.* “The ones no one wrote down. The ones whose names were cut out, like the saint’s on my stele.” *She takes the seed out and splits it, and does not eat it. She sets both halves on the windowsill in the moonlight, where the wind can have them.* “Then every autumn there will be one seed in this valley for whoever Heaven decided should be forgotten.” *She looks at you as though she were listening for something beneath the words.* “You will tell me if any of them were yours. Not tonight. One day.”`,
         },
       ],
       close: `*The brazier sinks to embers, and the maple leaves drift in across the floor, and the moon slides slowly off the valley’s rim.* *She draws the shawl around both of you, which it is far too small for, and then gives up on the shawl entirely.* *At dawn there are forty-two split shells on the tray and frost on the balcony rail, and the guardian of Azure Mist is asleep in your arms with a single red leaf caught in her hair.*`,

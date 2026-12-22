@@ -66,7 +66,7 @@ const QINGCHENG: LivingTogetherPack = {
           "intimate",
           "Cover her hand on the cup and leave it there",
           "*You lay your hand over hers, stopping the cup mid-turn.* And this?",
-          "*She looks at your hand for a long moment and does not move hers.* “There was no turn for that. Nobody in that hall would have dared.” *Her thumb shifts against your palm, very slightly.* “I suppose we'll have to invent one.”",
+          "*She looks at your hand for the length of a hard bargain and does not move hers.* “There was no turn for that. Nobody in that hall would have dared.” *Her thumb shifts against your palm, very slightly.* “I suppose we'll have to invent one.”",
           "A whole silent language, nine years of it, and he found the one sentence it didn't have.",
           { affection: 3, trust: 1 }
         ),
@@ -849,7 +849,7 @@ const LUCHEN: LivingTogetherPack = {
   ],
   firstOath: c(
     "A Jar from His Own Stipend",
-    "*Lu Chen turns up at your door at dusk hugging a small clay jar to his chest, red to the ears.* “Big Brother! I bought it with my own stipend. Cheapest wine in the valley; the seller said so himself.” *He sets it down between you very carefully.* “Master always said you share a jar with a man before you trust him with your back. I already trust you with my back. So I'm doing it backwards.” *He swallows.* “Will you drink with me anyway? Not Sect Master and junior. Just two friends and a jar.”",
+    "*Lu Chen turns up at your door at dusk hugging a small clay jar to his chest, red to the ears.* “Big Brother! I bought it with my own stipend. Cheapest wine in the valley; the seller said so himself.” *He sets it down between you very carefully.* “Master always said you share a jar with a man before you trust him with your back. I already trust you with my back. So I'm doing it backwards.” *He opens his mouth, closes it.* “Will you drink with me anyway? Not Sect Master and junior. Just two friends and a jar.”",
     [
       o(
         "noble",
@@ -1019,7 +1019,7 @@ const HANFENG: LivingTogetherPack = {
       "cooking",
       "loves",
       "Dumplings the Size of Fists",
-      "*In the Spirit Kitchen Han Feng has rolled his sleeves to the shoulder and is folding dumplings the size of a man's fist, each one pinched shut with a thumb like a hammer.* “Legion dumplings, kid. Cook says they're 'unrefined'. Cook's never marched forty li on one.” *He tosses one into the pot with a splash.* “A full belly holds the line. Grab a wrapper. Pleats don't matter. Heart does. Heh.”",
+      "*In the Spirit Kitchen Han Feng has rolled his sleeves to the shoulder and is folding dumplings the size of a man's fist, each one pinched shut with a thumb like a hammer.* “Legion dumplings, kid. Cook says they're 'unrefined'. Cook's never marched forty li on one.” *He tosses one into the pot with a splash.* “Belly first, courage after. Grab a wrapper. Pleats don't matter. Heart does. Heh.”",
       [
         o(
           "noble",
@@ -1057,7 +1057,7 @@ const HANFENG: LivingTogetherPack = {
           "noble",
           "Take the road watch so he can watch the sky",
           "Tonight I'll watch the road. You watch the sky.",
-          "*He looks at you a long moment, then lets his head fall back on the tiles.* “...All right.” *He watches the stars for a long time. Once, you think, he names one under his breath. Then:* “Not bad up here, Commander. Not bad at all.”",
+          "*He lets the quiet sit like a man sitting a long watch, then lets his head fall back on the tiles.* “...All right.” *He watches the stars for the length of a sentry’s turn. Once, you think, he names one under his breath. Then:* “Not bad up here, Commander. Not bad at all.”",
           "First time in twenty years I let somebody else take the watch. Didn't feel like failing.",
           { affection: 2, trust: 2 }
         ),
@@ -1165,7 +1165,7 @@ const HANFENG: LivingTogetherPack = {
       "Seen a lot of men climb. Never seen one make it look like walking up stairs."
     ),
     breakthroughFailed: r(
-      "*Han Feng sits down next to you, sets the gourd between your boots, and says nothing for a long time.* “Lost a pass once. Thirty-one good men. Got up the next morning anyway, 'cause somebody had to.” *He rubs the white scar across his knuckles.* “You lost a step, Commander. That's all it is. Get up tomorrow. I'll be right here when you do.”",
+      "*Han Feng sits down next to you, sets the gourd between your boots, and says nothing for the time it takes ribs to char.* “Lost a pass once. Thirty-one good men. Got up the next morning anyway, 'cause somebody had to.” *He rubs the white scar across his knuckles.* “You lost a step, Commander. That's all it is. Get up tomorrow. I'll be right here when you do.”",
       "Kid hates losing more than he lets on. Good. That's the kind that comes back stronger."
     ),
     welcomeBack: r(

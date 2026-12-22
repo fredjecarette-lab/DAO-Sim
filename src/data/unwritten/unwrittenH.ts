@@ -376,7 +376,7 @@ export const UNWRITTEN_H: UnwrittenArc[] = [
           "“A prophecy is paid for,” *he says.* “I always knew it in theory. Heaven speaks through the oracle, and the Script settles the cost somewhere below, out of sight.” *His hand finds the astrolabe and does not tap.* “When I moved that star, the cost should have fallen on the oracle who moved it. On me. It fell on you.”\n\n" +
           "“I asked for the change,” *you say.* “It was mine to pay.”\n\n" +
           "*He turns his face to the lower provinces, where the small stars are.* “Seven hundred years of prophecies. Do you know, young master, I never once looked to see whose light went out when I spoke? A village here. A ferryman there. I told myself it was written.”\n\n" +
-          "*He is silent a long while.*\n\n" +
+          "*He tilts his head, listening to some sky only he can hear.*\n\n" +
           "“You could have let it fall on me. Or on some poor nameless light below. That is what Heaven does. That is what I did, for seven centuries, without looking.” *His fingers are not quite steady on the rings.* “You sent the bill to yourself.”",
         options: [
           {
@@ -514,7 +514,7 @@ export const UNWRITTEN_H: UnwrittenArc[] = [
             tone: "charm",
             label: "Admit the throne looked uncomfortable",
             prompt: "“The throne looked uncomfortable, Majesty. The step was warmer.”",
-            reply: "“It is uncomfortable. I had it made so, to keep me awake.” *The barest pause.* “You are the first to notice. Do not let it go to your head.”",
+            reply: "“It is uncomfortable. I had it made so, to keep me awake.” *The barest pause.* “You are the first to notice. I find I mind less than I ought.”",
             thought: "He guessed the throne’s one secret in three breaths. I dislike being guessed. I seem to enjoy it.",
           },
           {

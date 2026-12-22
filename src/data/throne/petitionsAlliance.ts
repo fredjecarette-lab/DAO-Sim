@@ -592,7 +592,7 @@ export const PETITIONS_ALLIANCE: AudiencePetition[] = [
       yanluo: { line: "*He does not look up.* “The old man came to be hanged. That is rarer than honesty.” *A page turns.* “Find the other hand, Sect Master. Then we can discuss whose neck.”", leans: 1 },
       hanfeng: { line: "“He climbed the whole stair on that knee, Commander.” *Gruffly.* “A man who does that to confess isn’t a rioter. He’s a sergeant who lost his officers. Give him back his village.”", leans: 0 },
       qingcheng: { line: "*She reads the tally stick like a page.* “Notched with a Jade Metropolis assessor’s knife, Sect Master, not one of ours. Someone has been collecting in your name and banking in theirs.”", leans: 1 },
-      sutang: { line: "“You didn’t hear it from me, but the chief assessor in {region} bought a second house this spring. With a pond.” *Darkly.* “Who needs a pond?”", leans: 1 },
+      sutang: { line: "“Between you and me, the chief assessor in {region} bought a second house this spring. With a pond.” *Darkly.* “Who needs a pond?”", leans: 1 },
       fengzhi: { line: "*She takes the tally stick and taps it against her lips, as she does her seal.* “A Metropolis assessor’s knife. Our assessors answer to Us, Sect Master, and this one has been keeping a second book in your name.” *Coolly.* “Find him, and hang those who notched it in the ashes they made. It is decreed.”", leans: 1 },
     },
     empress: {

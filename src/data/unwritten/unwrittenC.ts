@@ -86,7 +86,7 @@ export const UNWRITTEN_C: UnwrittenArc[] = [
             tone: "charm",
             label: "Praise her brushwork, threat and all",
             prompt: "“Your brushwork is lovely. Even the threat.”",
-            reply: "*The corner of her mouth moves.* “Practised the threat. Twice.” *She steals your cup instead of drinking her own.*",
+            reply: "*A single blink.* “Practised the threat. Twice.” *She steals your cup instead of drinking her own.*",
             thought: "He liked the threat. Of course he did.",
           },
           {
@@ -552,7 +552,7 @@ export const UNWRITTEN_C: UnwrittenArc[] = [
         title: "The First Course",
         sight: "Red, knotted hard, and one old knot that ends at her father’s name",
         scene:
-          "*Fang Yi leaves the Moon-Pearl Auction red to the ears, with a cracked inkstone and a receipt. At the door he turns on the laughing hall, and the Script gives him one last proud line.*\n\n“Laugh. Ten years ago I bought a jade at this house’s clearance sale for three coppers. It made me.” *His eyes find Linyu’s box.* “Heaven doesn’t forget its own.”\n\n*Linyu does not move until the doors close. Then she opens the Ledger of Impossible Luck to her father’s page and runs a finger down the clearance sale, item by item, until it stops.*\n\n*‘One jade pendant, green, flawed. Three coppers. Buyer: a beggar boy.’*\n\n*Her father hanged himself the following spring.*\n\n“He was the first course.” *Her voice is very level.* “Father was the first course, and I’m the second. The Script wrote me pouring the Vault into that boy until I’m as empty as he was.” *She turns to you.* “You read it on the first day. You could have let it run, let him grow fat on my house, and taken the whole harvest at the end. Any clever villain would.”\n\n*You tell her you don’t fatten anyone on a dead man’s daughter.*\n\n*She stops counting. Her sentences get very short.* “...Thank you. I mean it. Don’t make me say it twice.”",
+          "*Fang Yi leaves the Moon-Pearl Auction red to the ears, with a cracked inkstone and a receipt. At the door he turns on the laughing hall, and the Script gives him one last proud line.*\n\n“Laugh. Ten years ago I bought a jade at this house’s clearance sale for three coppers. It made me.” *His eyes find Linyu’s box.* “Heaven doesn’t forget its own.”\n\n*Linyu does not move until the doors close. Then she opens the Ledger of Impossible Luck to her father’s page and runs a finger down the clearance sale, item by item, until it stops.*\n\n*‘One jade pendant, green, flawed. Three coppers. Buyer: a beggar boy.’*\n\n*Her father hanged himself the following spring.*\n\n“He was the first course.” *Her voice is very level.* “Father was the first course, and I’m the second. The Script wrote me pouring the Vault into that boy until I’m as empty as he was.” *She turns to you.* “You read it on the first day. You could have let it run, let him grow fat on my house, and taken the whole harvest at the end. Any clever villain would.”\n\n*You tell her you don’t fatten anyone on a dead man’s daughter.*\n\n*She stops counting. Her sentences get very short.* “...Thank you. I mean it. Put it in no ledger.”",
         options: [
           {
             tone: "noble",

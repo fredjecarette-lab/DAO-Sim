@@ -230,7 +230,7 @@ export const FRIEND_BEATS: FriendBeat[] = [
     speaker: "shenlian",
     about: "yaoling",
     flags: ["bond_yaoling_complete"],
-    text: "*Shen Lian leans in your doorway, a pestle tapping her palm.* “My disciple has planted her own root in your mountain, little Sovereign. Permanently. Without consulting her teacher, who is a hundred and sixty years younger than her and therefore, apparently, not consulted.” *The pestle stops.* “She’ll outlive me by centuries. Now she’ll do it here, humming at the terraces where I can hear.” *A dry, unsteady laugh.* “Don’t look at me like that. It’s the incense.”",
+    text: "*Shen Lian leans in your doorway, a pestle tapping her palm.* “My disciple has planted her own root in your mountain, little Sovereign. Permanently. Without consulting her teacher, who is a hundred and sixty years younger than her and therefore, apparently, not consulted.” *The pestle stops.* “She’ll outlive me by centuries. Now she’ll do it here, humming at the terraces where I can hear.” *A dry, unsteady laugh.* “It’s the incense. Sanctuary incense always did make my eyes run.”",
     thought: "I always thought I would be the one to leave her, and now she will tend my grave, and the grave will be on his mountain.",
   },
   {

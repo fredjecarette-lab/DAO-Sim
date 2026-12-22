@@ -564,7 +564,7 @@ export const DREAMS_H: Record<string, Dream> = {
             label: "Say it doesn't matter. They're all coming off.",
             prompt: "Does it matter? Every one of them is coming off. I'd rather count the steps when they're blank.",
             reply:
-              "*She looks at you for a long moment, then sets the slate down on the top step.* “No. It doesn't.” *She wipes it clean with her sleeve.* “We'll count them blank. Together. On the day it opens.” *She holds you to that, later, step by step.*",
+              "*She regards you with three thousand years of throne behind her eyes, then sets the slate down on the top step.* “No. It doesn't.” *She wipes it clean with her sleeve.* “We'll count them blank. Together. On the day it opens.” *She holds you to that, later, step by step.*",
             thought: "I've been counting crimes for three thousand years. He offered to count something else. I accepted.",
           },
           {
@@ -572,7 +572,7 @@ export const DREAMS_H: Record<string, Dream> = {
             label: "Ask how many she signed herself.",
             prompt: "Before I guess: how many of them carry your seal beside his?",
             reply:
-              "*She is quiet for a very long time.* “Three hundred and six,” she says at last, perfectly level. “I counted those first.” *She does not look away from you.* “That is why the stair must be open. So that people can climb it and ask me why.”",
+              "*She lets the silence sit like a court that may not rise until she does.* “Three hundred and six,” she says at last, perfectly level. “I counted those first.” *She does not look away from you.* “That is why the stair must be open. So that people can climb it and ask me why.”",
             thought: "He asked the cruel question. It was the right one. I'd have despised him for asking anything gentler.",
           },
         ],
@@ -733,7 +733,7 @@ export const DREAMS_H: Record<string, Dream> = {
             label: "Tell her she can ask you anything, too.",
             prompt: "Then it's only fair. You can ask me anything, Hua Qing. Same rules. A true answer.",
             reply:
-              "*She is quiet for a long moment.* “Anything.” *She sets her cup down.* “Then: do you come to the Upper Heavens because of the throne, or because of me?” *You tell her.* *She doesn't speak again for some time, but she moves her chair until her shoulder is against yours.* “Good,” she says. “I suspected. I wanted it on the record.”",
+              "*She lets the pause stretch, imperial and unhurried.* “Anything.” *She sets her cup down.* “Then: do you come to the Upper Heavens because of the throne, or because of me?” *You tell her.* *She doesn't speak again for some time, but she moves her chair until her shoulder is against yours.* “Good,” she says. “I suspected. I wanted it on the record.”",
             thought: "I asked. He answered. I'll be climbing my own stair to ask him things for a thousand years.",
           },
         ],
@@ -833,7 +833,7 @@ export const DREAMS_H: Record<string, Dream> = {
             label: "Ask what she thinks peace is now.",
             prompt: "And now? What do you think peace is, now that it's loud?",
             reply:
-              "*She is quiet a long while.* “Not having to be the only one awake,” she says at last. “Knowing there are ten thousand people below asking questions, and one beside me who'll answer mine.” *She turns her head on the pillow.* “Ask me again in a century. I may have a better answer. I doubt it.”",
+              "*She folds her hands and lets you feel the weight of being looked at by her.* “Not having to be the only one awake,” she says at last. “Knowing there are ten thousand people below asking questions, and one beside me who'll answer mine.” *She turns her head on the pillow.* “Ask me again in a century. I may have a better answer. I doubt it.”",
             thought: "He asked me to define peace before breakfast. I did. The answer was lying next to me.",
           },
         ],
@@ -850,7 +850,7 @@ export const DREAMS_H: Record<string, Dream> = {
             label: "Sit, pour two cups, and wait for her question.",
             prompt: "Then ask. I'll answer. I always would have.",
             reply:
-              "*She takes a breath.* “Will you still be here in a thousand years?” *You answer.* *She looks down at her cup for a long moment, then up, and her face, three thousand years old and composed in every weather, is not composed at all.* “Good,” she says, unsteadily. “I'll climb again in a thousand years and check.”",
+              "*She takes a breath.* “Will you still be here in a thousand years?” *You answer.* *She looks down at her cup for the length of a court audience, then up, and her face, three thousand years old and composed in every weather, is not composed at all.* “Good,” she says, unsteadily. “I'll climb again in a thousand years and check.”",
             thought: "I climbed nine thousand steps to ask him one thing I already knew. I wanted to hear it said in that hall. Now it's on the record.",
           },
           {
@@ -1530,7 +1530,7 @@ export const DREAMS_H: Record<string, Dream> = {
             label: "Say it tastes like a mistake you'd make again.",
             prompt: "Like a mistake you'd happily make twice. Rough, sweet, bad for you, and over far too quickly.",
             reply:
-              "*She regards you over her cup for a long moment.* “That,” she says, “is a description of you at your first visit.” *Her eyes glitter.* “Ten thousand years ago. You were rough, sweet, bad for me and over far too quickly.” *She drinks.* “I've waited a long time for a second taste.”",
+              "*She regards you over her cup for the length of a cup of old wine.* “That,” she says, “is a description of you at your first visit.” *Her eyes glitter.* “Ten thousand years ago. You were rough, sweet, bad for me and over far too quickly.” *She drinks.* “I've waited a long time for a second taste.”",
             thought: "He described young wine and described himself. He's not wrong. I want a cellar full of both.",
           },
           {
@@ -1667,7 +1667,7 @@ export const DREAMS_H: Record<string, Dream> = {
             label: "Suggest she write and thank her.",
             prompt: "It's a kind gift. Write and thank her. Then send her the first bottle of yours, when it's ready.",
             reply:
-              "*She looks at you for a long moment, then at the cask, then sighs.* “That's annoyingly gracious.” *She takes up a brush.* *Her thank-you note is short, dry and surprisingly warm, and ends: ‘You'll have a bottle of mine. You'll find it rough. That's the point.’* “There,” she says. “Now we're civil. Horrible.”",
+              "*She lets the silence drift, decadent and unhurried, then at the cask, then sighs.* “That's annoyingly gracious.” *She takes up a brush.* *Her thank-you note is short, dry and surprisingly warm, and ends: ‘You'll have a bottle of mine. You'll find it rough. That's the point.’* “There,” she says. “Now we're civil. Horrible.”",
             thought: "He made me be gracious to a rival. I was. It was horrible. She'll get a bottle. A small one.",
           },
           {
@@ -1684,7 +1684,7 @@ export const DREAMS_H: Record<string, Dream> = {
         stage: 4,
         title: "Forcing the Vines",
         scene:
-          "*You find her at the edge of the vineyard at midnight with the eclipse gathered crimson in both hands, about to pour it into the soil.* *The vines are flowering, slowly, too slowly.* “I can make them ripen tonight,” she says without turning. “One eclipse, boy. It would take one eclipse. Don't look at me like that.”",
+          "*You find her at the edge of the vineyard at midnight with the eclipse gathered crimson in both hands, about to pour it into the soil.* *The vines are flowering, slowly, too slowly.* “I can make them ripen tonight,” she says without turning. “One eclipse, boy. It would take one eclipse. Tell me not to. Nobody has told me not to in thirty thousand years.”",
         options: [
           {
             tone: "noble",

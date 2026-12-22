@@ -12,6 +12,7 @@ export const CARD_KINDS: { sub: string; label: string; glyph: string }[] = [
   { sub: "The Spirit Walk", label: "The Walk", glyph: "行" },
   { sub: "Weddings", label: "Weddings", glyph: "囍" },
   { sub: "Dreams Come True", label: "Dreams", glyph: "夢" },
+  { sub: "The Concord", label: "The Concord", glyph: "合" },
   { sub: "Story Paintings", label: "Story", glyph: "史" },
   { sub: "Sect & Nine Provinces Vistas", label: "Vistas", glyph: "景" },
   { sub: "Sect Architecture & Restoration", label: "Architecture", glyph: "樓" },

@@ -14,6 +14,7 @@ import type { BuffEffects } from "../../types/skills";
 import { BLESSINGS, getMeditationSpot } from "./inner";
 import { collectionRankEffects, cubEffects } from "../../game/collectionLog";
 import { unwrittenEffects } from "../../game/unwritten";
+import { concordEffects } from "../../game/concord";
 import { totalLevelMilestonesReached } from "./totalLevel";
 import { SKILL_ORDER } from "./skillDefs";
 import { DAO_SEALS, SEAL_SET_REWARDS, SEAL_SKILL_BONUS, SPIRIT_PETS } from "./milestones";
@@ -105,6 +106,8 @@ export function collectLifeBonuses(state: GameState, now = Date.now(), trace?: B
   put("Guardian cubs", cubEffects(state));
   // Unwritten threads (game/unwritten.ts): every companion off the Script for good.
   put("Unwritten threads", unwrittenEffects(state));
+  // The Concord of Thrones (game/concord.ts): the realm maidens’ scenes together.
+  put("The Concord", concordEffects(state));
   let seals = 0;
   (Object.keys(SKILL_DEFS) as IdleSkillId[]).forEach((s) => {
     if (skillLevelOf(state, s) >= T.maxLevel) {

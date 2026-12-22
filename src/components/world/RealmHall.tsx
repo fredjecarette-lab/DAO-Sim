@@ -36,6 +36,7 @@ import {
   unreadNotes,
   nightBlock,
   nightSeen,
+  playKeys,
   NIGHT_STAGE,
   realmNights,
   unspentNights,
@@ -630,7 +631,7 @@ const HallRoom: React.FC<{
       note: [
         topics ? `${topics} to ask` : `${(p.topicsHeard ?? []).length}/${hall.topics.length} heard`,
         nightsWaiting ? `${nightsWaiting === 1 ? "A night" : `${nightsWaiting} nights`} waiting` : "",
-        `${hallPortraits(game, realmId).filter((x) => x.open).length}/7 portraits`,
+        `${hallPortraits(game, realmId).filter((x) => x.open).length}/${hallPortraits(game, realmId).length} portraits`,
       ]
         .filter(Boolean)
         .join(" · "),
@@ -726,10 +727,12 @@ const HallRoom: React.FC<{
   );
 };
 
-const NIGHT_NUM = ["壹", "貳", "參"];
-const NIGHT_NEEDS = (n: RealmNightDef, block: "first" | "stage") => (block === "first" ? "After your first night" : `Needs ${STAGE_SHORT[NIGHT_STAGE[n.set]]}`);
+const NIGHT_NUM = ["壹", "貳", "參", "肆"];
+const NIGHT_NEEDS = (n: RealmNightDef, block: "first" | "stage" | "unwritten") =>
+  block === "first" ? "After your first night" : block === "unwritten" ? "Wed · Unwritten" : `Needs ${STAGE_SHORT[NIGHT_STAGE[n.set]]}`;
 
-/** Her nights in her chambers: three, deeper each time, each over two paintings of her (data/realmNights). */
+/** Her nights in her chambers: three, deeper each time, each over two paintings of her (data/realmNights); a fourth
+ * before her mirror once she is wed and Unwritten (four stand two by two). */
 const Nights: React.FC<{ game: GameState; realmId: string; companionId: string; look: MaidenLook; card: string; onOpen: (id: string) => void }> = ({
   game,
   realmId,
@@ -743,7 +746,7 @@ const Nights: React.FC<{ game: GameState; realmId: string; companionId: string; 
     <div className="relative">
       <p className="text-center text-[11px] font-bold uppercase tracking-[0.24em] text-[color:var(--book-ink)]">Her nights</p>
       <ThemeDivider theme={look.theme} small className="mt-2" />
-      <div className="mt-3 grid grid-cols-3 gap-2">
+      <div className={cx("mt-3 grid gap-2", realmNights(realmId).length === 4 ? "grid-cols-2" : "grid-cols-3")}>
         {realmNights(realmId).map((n, i) => {
           const block = nightBlock(game, realmId, n);
           const seen = nightSeen(game, realmId, n.id);
@@ -754,7 +757,12 @@ const Nights: React.FC<{ game: GameState; realmId: string; companionId: string; 
               type="button"
               disabled={!!block}
               onClick={() => onOpen(n.id)}
-              className={cx("rh-portrait pressable relative grid aspect-[3/4] place-items-center overflow-hidden rounded-md text-center disabled:cursor-not-allowed", block && "rh-portrait-locked")}
+              className={cx(
+                "rh-portrait pressable relative grid place-items-center overflow-hidden rounded-md text-center disabled:cursor-not-allowed",
+                // Four nights stand two by two: one still locked needs no full painting's height.
+                block && realmNights(realmId).length === 4 ? "aspect-[3/2]" : "aspect-[3/4]",
+                block && "rh-portrait-locked"
+              )}
             >
               {art && <img src={art} alt="" decoding="async" className="absolute inset-0 h-full w-full object-cover object-top" />}
               {art ? (
@@ -897,16 +905,18 @@ const Portraits: React.FC<{ game: GameState; realmId: string; companionId: strin
           {list.map((x) => {
             const full = portraitArt(companionId, x.key);
             const tile = portraitArt(companionId, x.key, true) ?? full;
+            // Her portraits at play (the Concord) are painted wide (4:3): the whole width, nothing cropped.
+            const wide = playKeys(companionId).includes(x.key);
             if (x.open && full) {
               return (
-                <ArtReveal key={x.key} full={full} label={x.title} className="rh-portrait aspect-[4/5] rounded-md">
-                  <img src={tile} alt={x.title} decoding="async" className="h-full w-full object-cover object-top" />
-                  <span className="cs-dark absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-1.5 pb-1 pt-4 text-[10.5px] font-semibold leading-tight text-white">{x.title}</span>
+                <ArtReveal key={x.key} full={full} label={x.title} className={cx("rh-portrait rounded-md", wide ? "col-span-3 aspect-[4/3]" : "aspect-[4/5]")}>
+                  <img src={tile} alt={x.title} decoding="async" className={cx("h-full w-full object-cover", wide ? "object-center" : "object-top")} />
+                  <span className={cx("cs-dark absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-1.5 pb-1 pt-4 font-semibold leading-tight text-white", wide ? "px-2.5 pb-2 text-[12px]" : "text-[10.5px]")}>{x.title}</span>
                 </ArtReveal>
               );
             }
             return (
-              <div key={x.key} className={cx("rh-portrait relative grid aspect-[4/5] place-items-center overflow-hidden rounded-md p-1.5 text-center", !x.open && "rh-portrait-locked")}>
+              <div key={x.key} className={cx("rh-portrait relative grid place-items-center overflow-hidden rounded-md p-1.5 text-center", wide ? "col-span-3 min-h-[64px]" : "aspect-[4/5]", !x.open && "rh-portrait-locked")}>
                 {x.open && herPortrait && <img src={herPortrait} alt="" decoding="async" className="absolute inset-0 h-full w-full object-cover object-top opacity-40" />}
                 <span className="relative flex flex-col items-center gap-1">
                   <span className={cx("grid h-7 w-7 place-items-center rounded-[4px] font-heading text-[14px]", x.open ? "book-seal" : "text-ink-3")}>

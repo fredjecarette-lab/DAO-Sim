@@ -22,6 +22,7 @@ import { sound } from "../utils/sound";
 import { withCourtOrder } from "../game/realmCourts";
 import { askTopic, claimCourt, claimRegalia, HALL_TUNING, holdCourt, readPlaceNote, spendNight, takeStroll } from "../game/realmHall";
 import type { RegaliaSlot } from "../data/realmHalls/types";
+import { holdSummit } from "../game/concord";
 
 const addFlag = (flags: string[], f?: string) => (f && !flags.includes(f) ? [...flags, f] : flags);
 
@@ -272,6 +273,10 @@ export function useDomainActions(game: GameState, setGame: Dispatch<SetStateActi
   const handleSpendNight = (realmId: string, nightId: string, answer?: number) => {
     setGame((prev) => spendNight(prev, realmId, nightId, answer) ?? prev);
   };
+  /** A summit of the Concord (game/concord.ts): held at the answer the first time; read again, nothing changes. */
+  const handleHoldSummit = (sceneId: string, answer?: number) => {
+    setGame((prev) => holdSummit(prev, sceneId, answer, Date.now()) ?? prev);
+  };
   const handleClaimRegalia = (realmId: string, slot: RegaliaSlot) => {
     setGame((prev) => {
       const r = claimRegalia(prev, realmId, slot);
@@ -287,6 +292,7 @@ export function useDomainActions(game: GameState, setGame: Dispatch<SetStateActi
     handleTakeStroll,
     handleClaimRegalia,
     handleSpendNight,
+    handleHoldSummit,
     handleTellDream,
     handleAdvanceDream,
     handleShareUnwritten,

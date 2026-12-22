@@ -87,4 +87,32 @@ const couture: RealmNightDef = {
   close: `*The lamp is turned down again at last, and the bright room becomes a dim one, and then a dark one full of moonlight and cloud.* *The ivory lace comes undone more easily than any court robe in the Citadel; the pearls slide cool across warm skin; the phoenix pin rings once on the floor and is left there.* *Towards dawn the sea of clouds turns rose and gold beneath the window, and she sleeps with her face turned to the light.*`,
 };
 
-export const REALM_NIGHTS_HUAQING: RealmNightDef[] = [robe, silk, couture];
+const mirror: RealmNightDef = {
+  id: "huaqing_mirror",
+  set: "mirror",
+  title: "The Twelfth Frame",
+  pages: [
+    `*Her chamber lies open from wall to wall on the hour before sunset: two jade dragon pillars framing the sky, and a stair of cloud running down from the terrace into gold.* *Hua Qing kneels on a golden daybed in the midst of it, very straight, hands folded on her thighs.* *Champagne-gold lace, sheer as the light; cream stockings to the thigh; a robe of jade-green silk falling from her shoulders behind her like a mantle of state.* *And the crown: a light one of gold and jade, which you have never once seen her wear to bed, and at its brow, where the great pearl of the provinces used to sit, a plain cloudy jade pin from a market at the foot of a hill.* “Sit where the painters sit, husband,” *she says.* “I am posing.”`,
+    `*You sit.* *She holds the pose with three thousand years of practice and a mouth that keeps threatening to move.* “The twelfth frame in the Long Gallery has hung empty since our pact. Lü has asked eleven times what I mean to put in it.” *She does not unfold her hands.* “Each of the eleven was painted with my answer on his face. I have never once been painted with my own.” *The clouds below turn from white to gold.* “I had the crown remade last month. Her pin at the front, where everyone must look at it. Lü objected in writing.” *A pause, quite dry.* “And this afternoon I flew a kite from the cloud-garden. A new one; I priced it for a year. It went up as high as the pillar, and I stood on the terrace before an embassy and wept like a girl.”`,
+    `*She rises at last, leaves the green robe on the daybed, and walks to the tall gold mirror between the dragon pillars, a disc of jade set in its crest like a moon.* *She stands before it with her back to you, and the sunset comes through the champagne lace as through a paper screen.* *In the glass the Empress of the Upper Heavens looks back at you over her own shoulder: forty, crowned, the lines at her eyes gilded by the light.* “Every morning for three thousand years I have stood before a mirror,” *she says,* “to make certain that nothing showed. Not grief, not temper, not a sleepless night. A face is a closed treaty, and I was very good at closing it.” *She does not move.* “Tonight I should like to see what shows.”`,
+    `*She looks into the gold a long time.* “You read me the note on the Thunder Terrace. ‘That the Empress stand alone when the Saint-Son comes, and be moved.’” *Her voice is perfectly level, the voice of a census.* “Heaven wrote me moved exactly once, on cue, by the proper boy. So for three thousand years I made certain I was moved by nothing. Not a poem, not a death, not a good harvest. If nothing could move me, Heaven could never collect.” *The light on the clouds deepens to rose.* “That note is gone. Nobody wrote today. And I stood on a terrace and wept at a kite before an embassy, and Lü handed me his own handkerchief without a word.” *She watches the woman in the mirror.* “She looks moved, husband. I am not certain I know how to wear it.”`,
+  ],
+  ask: `“Eleven men were painted in that gallery with my answer on their faces. The twelfth frame is ours. When they hang it, husband, what do you want the painter to have caught on mine?”`,
+  answers: [
+    {
+      label: "“The laugh you hide behind your sleeve.”",
+      reply: `*Her hand goes up at once, from pure habit, and finds no sleeve, because she is wearing nothing with sleeves.* *She looks at her bare wrist, astonished, and the laugh gets out before she can stop it.* *In the gold mirror the Empress of the Upper Heavens is laughing with her head back and her crown askew, and no sleeve anywhere.* “That,” *she says, when she can,* “is a breach of protocol older than the Citadel.” *She does not straighten the crown.* “Very well. The painter shall catch it, and the court shall walk past it every morning for three thousand years and be appalled.” *She comes to you, still laughing.* “Lü will have to be carried out.”`,
+    },
+    {
+      label: "“Leave it empty. We’re not finished.”",
+      reply: `*She turns from the mirror and studies you as if you had proposed a treaty with no final clause.* “Empty.” *The word sits in the sunset between you.* “Every frame in that gallery is a verdict. A man came, he asked, I answered, he was painted, it was done.” *Slowly the corner of her mouth goes up.* “And you would leave ours bare, because the answer is not finished.” *She comes back to the daybed and kneels on it again, facing you, close.* “Lü will ask a twelfth time. I shall tell him it is a constitutional matter.” *Her hands find your face.* “On bad mornings I shall stand before it and know that nothing about us has been decided. It is all I ever wanted from a frame.”`,
+    },
+    {
+      label: "“You, looking at me like this.”",
+      reply: `*She looks at you in the mirror; then, because the mirror is not enough, she turns and looks at you without it.* “Like this.” *Very quietly:* “And how is that?” *You tell her.* *She hears it the way she once heard a verdict read aloud in her own hall, without flinching, all the way to the end.* *Then the Empress of the Upper Heavens, who on principle has been moved by nothing in three thousand years, puts the back of her wrist to her eyes.* “Twice in one day,” *she says, unsteadily.* “It is becoming a habit.” *She crosses the floor to you and takes your face in both hands.* “Then the painter must paint you as well. I refuse to look like this at nobody.”`,
+    },
+  ],
+  close: `*The sun goes down beneath the stair of cloud, and the gold in the mirror turns to rose, and then to the blue of a long evening.* *The crown comes off last of all, set down on the daybed perfectly straight, the market jade facing the ceiling.* *Toward dawn the clouds below the terrace fill with light again, and she sleeps with her cheek on your shoulder, smiling at something, which no law of the Upper Heavens has ever permitted.*`,
+};
+
+export const REALM_NIGHTS_HUAQING: RealmNightDef[] = [robe, silk, couture, mirror];

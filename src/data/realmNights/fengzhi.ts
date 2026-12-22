@@ -98,4 +98,31 @@ export const REALM_NIGHTS_FENGZHI: RealmNightDef[] = [
     close:
       "*The incense burns down to a grey thread, and the gold heels lie where she kicked them, one on the footstool and one beneath the desk.* *The green lace goes the way of the purple, somewhere among the sheets.* *She sleeps through the fourth watch without a word about it, one leg still in its stocking hooked over yours.* *At dawn the old white stone sits on the bedside table where one of you set it down, and neither of you can remember which.*",
   },
+  {
+    id: "fengzhi_mirror",
+    set: "mirror",
+    title: "The Unpriced Lot",
+    pages: [
+      `*The full moon sits in her round window like a coin on a counting board, and below it the pagodas of the Metropolis stand in tiers of lanterns all the way down to the harbour.* *Feng Zhi kneels on the carved rosewood couch beneath it, in emerald silk and gold lace, a robe of green silk fallen to her elbows.* *Her hair is not up in a princess’s knot. It is parted and wound into two buns, one above each ear, pinned with jade and gold, the way a girl of nine would wear it.* *She sees you see it, and lifts her chin.* “Do not laugh. Mother did my hair like this every evening before we played. I did it myself tonight. Three times.” *A pause.* “Ling offered. I said We would manage. We managed.”`,
+      `*She touches one bun, checking it, the way she checks a figure twice.* “Since the red fell from my wrist I have been taking inventory.” *Her voice is cool and practical and entirely unconvincing.* “Every morning I wake and do not know what I am for. A third daughter is for marrying. An exile is for surviving. Fang Yi’s page had me for rescuing.” *Her mouth thins.* “I have been each of those, and priced accordingly. Now nothing is written, and I find a princess with no use is a very strange object. I keep turning her over, looking for the maker’s mark.” *She holds out her hand, palm up, a jade pin lying across it.* “Come down to the treasury with me, husband. There is one lot in this city I have never appraised.”`,
+      `*The treasury lies beneath her study, and she wears its key on her own wrist: shelf upon shelf of the city’s pledges and collateral, bronzes and scrolls and lacquer boxes, every one tagged with a slip in her hand.* *Tall candles burn in iron stands. Behind the appraiser’s desk hangs a mirror framed in green jade.* “An old guild trick,” *she says.* “Hang the mirror behind the desk, so the seller watches his own face while you name the price. One learns more from the face than from the jade.” *She stands before it with her back to you, gold lace low on her hips, the green robe trailing from one arm, the twin buns pinned high, and looks at herself over her shoulder.* “I have sat behind that desk for eight years. I have never once stood in front of it.”`,
+      `*She studies her reflection the way she studies a ship riding low.* “Mother’s chin,” *she says at last.* “The portrait upstairs does not do it justice. Nor did the painter.” *The corner of her mouth moves.* “A woman of no use. Hair like a child’s. Out of the palace’s colour and into the city’s. Married to Heaven’s villain by her own choice, and she does not look sorry about any of it.” *She lays a blank appraisal slip on the jade ledge beneath the mirror and sets a brush beside it.* “Every lot on these shelves has its price. My father priced me at a number. Heaven priced me at whatever it cost to make a hero kind.” *Her eyes find yours in the glass.* “I have never once set my own.”`,
+    ],
+    ask: "“So write it, husband. And do not write ‘priceless’; that is what men say when they cannot do arithmetic.”",
+    answers: [
+      {
+        label: "Write “Not for sale”, and seal it",
+        reply: `*She reads it upside down before you have finished, as she reads every contract.* “Not for sale.” *A small, scornful sound.* “That is not a price. That is a refusal to trade.” *But she lifts the slip to the candle to dry the ink, and her hand is not quite steady.* “Every lot in this city is for sale, husband. That is what a city is. Except, it seems, the one who runs it.” *She ties the slip to the jade frame with a green cord and stamps it with her own seal, hard.* “There. Entered. If the guilds ask, We have been withdrawn from the market. Permanently. They may weep.”`,
+      },
+      {
+        label: "Write one word: Deng’er",
+        reply: `*You write her milk name and nothing else, and lay the brush down.* *She does not pick up the slip. She looks at it on the jade ledge, and then at the woman in the mirror, as if comparing a figure with its receipt.* “That is not a price,” *she says. Her voice has dropped all the way to ‘I’.* “It is a name.” *A long breath.* “The palace records had a number. Heaven had a part for me. You wrote what she called me.” *She turns from the glass and puts her forehead to your chest, so the mirror sees only the two buns and your hands at her back.* “Correct,” *she says into your robe.* “That is the correct appraisal. I shall have it framed.”`,
+      },
+      {
+        label: "Give her the brush instead",
+        reply: `*She takes the brush, weighs it, and narrows her eyes at you in the glass.* “You are making me do my own sums.” *She writes quickly, in a clerk’s hand, and turns the slip so you can read it: One copper, to the first bid.* *For a moment you do not understand. Then she glances up the stair towards her study, where her mother’s portrait hangs with a single copper still tucked behind its frame.* “The price at which Mother’s face came home,” *she says.* “Set by a rival who knew exactly what it was worth.” *She tucks the slip into your collar.* “And you bid first, husband. Long ago. Before I had even put myself on the block.”`,
+      },
+    ],
+    close: `*She pinches out the candles one by one, the way she clears a board, and leaves the moon to do the rest.* *The twin buns do not survive the night.* *At dawn the inventory clerk comes down with his lamp, finds two jade pins under the appraiser’s desk and a green silk robe hung over the mirror like a dust sheet, and goes very quietly back up the stairs to tell Ling that the treasury will not open today.*`,
+  },
 ];

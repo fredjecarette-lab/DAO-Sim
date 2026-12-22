@@ -1,0 +1,468 @@
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import "../world/campaign.css";
+import "./concord.css";
+import type { GameState } from "../../types/game";
+import type { ConcordKind, ConcordSceneDef } from "../../data/concord/types";
+import { CONCORD_SCENES } from "../../data/concord";
+import {
+  CONCORD_MAX_WEIGHT,
+  CONCORD_ORDER,
+  CONCORD_RANKS,
+  CONCORD_TUNING,
+  concordRank,
+  concordReady,
+  concordRestLeft,
+  concordSeen,
+  concordWeight,
+  concordWithinReach,
+  couplesSealed,
+  maidenStage,
+} from "../../game/concord";
+import { stageAtLeast } from "../../data/domains";
+import { formatDuration } from "../../data/timedActions";
+import { smallArt } from "../../utils/smallArt";
+import { haptic } from "../../utils/haptics";
+import { InkIcon, Stagger, cx } from "../ui";
+import { ConcordScene, CONCORD_STYLE } from "./ConcordScene";
+import { MemberSeals, PairPortraits } from "./ConcordParts";
+import { blockWords, costWords, KIND_GLYPH, KIND_ORDER, KIND_TITLE, maidenGlyph, maidenInk, nameOf, namesOf, pairKey, sceneArt, sceneState, type SceneState } from "./concordView";
+
+/**
+ * The Concord of Thrones (owner, Dec 2026: “the best art of the whole game… make something high quality with it like
+ * the ultimate goals”): the ten realm maidens as one night court around you. Its hall plays full screen over a starfield:
+ * the court's painting, the Concord's weight and rank, a constellation of the ten thrones (a line for every tie between
+ * two of them: dotted within reach, drawn once seen, doubled in gold for a couple sealed), then every scene, grouped.
+ * Rules in game/concord.ts; a scene plays in ConcordScene.
+ */
+
+type Filter = { k: "maiden"; id: string } | { k: "pair"; key: string } | { k: "court" } | null;
+const HEAD_PX = 64;
+/** Where each throne stands round the ring (percent of the square), the first at the top. */
+const SPOT = CONCORD_ORDER.map((_, i) => {
+  const a = ((-90 + i * 36) * Math.PI) / 180;
+  return { x: 50 + 40 * Math.cos(a), y: 50 + 40 * Math.sin(a) };
+});
+const spotOf = (id: string) => SPOT[CONCORD_ORDER.indexOf(id as (typeof CONCORD_ORDER)[number])];
+const MOTES = Array.from({ length: 9 }, (_, i) => ({ x: (i * 29 + 7) % 92 + 4, y: (i * 41 + 23) % 70 + 22, delay: (i * 1.1) % 9, size: 3 + (i % 3) }));
+const isTie = (s: ConcordSceneDef) => s.members.length === 2;
+
+export const ConcordHall: React.FC<{
+  game: GameState;
+  now: number;
+  /** Hold a summit (its answer, the first time) or read one again. */
+  onHold: (sceneId: string, answer?: number) => void;
+  onClose: () => void;
+}> = ({ game, now, onHold, onClose }) => {
+  const [filter, setFilter] = useState<Filter>(null);
+  const [playing, setPlaying] = useState<{ id: string; first: boolean } | null>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const scroller = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const playingRef = useRef(playing);
+  playingRef.current = playing;
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || playingRef.current) return;
+      const dialogs = document.querySelectorAll('[role="dialog"]');
+      if (dialogs[dialogs.length - 1] === rootRef.current) closeRef.current();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const seenIds = game.concord?.seen ?? [];
+  const states = useMemo(() => new Map(CONCORD_SCENES.map((s) => [s.id, sceneState(game, s, concordSeen(game, s.id), now)])), [game, now]);
+  const reach = useMemo(() => new Set(concordWithinReach(game).map((s) => s.id)), [game]);
+  const weight = concordWeight(game);
+  const rank = concordRank(game);
+  const nextRank = CONCORD_RANKS.find((r) => r.at > weight);
+  const rest = concordRestLeft(game, now);
+  const ready = concordReady(game, now);
+  const courtSeen = CONCORD_SCENES.some((s) => s.kind === "court" && concordSeen(game, s.id));
+  const hero = courtSeen ? sceneArt("throne", true) ?? sceneArt("banquet", true) : sceneArt("banquet", true);
+  const bonus = Math.round(weight * CONCORD_TUNING.perWeight * 1000) / 10;
+
+  const shown = CONCORD_SCENES.filter((s) =>
+    !filter ? true : filter.k === "maiden" ? s.members.includes(filter.id) : filter.k === "court" ? s.kind === "court" : isTie(s) && pairKey(s.members[0], s.members[1]) === filter.key
+  );
+  const pick = (f: Filter) => {
+    haptic.select();
+    setFilter((cur) => (JSON.stringify(cur) === JSON.stringify(f) ? null : f));
+    // The list comes into view under the ring when it is filtered.
+    window.setTimeout(() => {
+      const box = scroller.current;
+      const list = listRef.current;
+      if (!box || !list || !f) return;
+      const top = list.offsetTop - HEAD_PX;
+      if (top > box.scrollTop + box.clientHeight * 0.6) box.scrollTo({ top: top - box.clientHeight * 0.35 });
+    }, 0);
+  };
+  const play = (s: ConcordSceneDef) => {
+    const st = states.get(s.id);
+    if (!st || (st.k !== "seen" && st.k !== "ready")) return;
+    setPlaying({ id: s.id, first: st.k === "ready" });
+  };
+  // A line tapped: its scene ready (or the last one seen); otherwise the pair's scenes in the list.
+  const openPair = (key: string) => {
+    const pair = CONCORD_SCENES.filter((s) => isTie(s) && pairKey(s.members[0], s.members[1]) === key);
+    const target = pair.find((s) => states.get(s.id)?.k === "ready") ?? [...pair].reverse().find((s) => states.get(s.id)?.k === "seen");
+    if (target) {
+      haptic.select();
+      setPlaying({ id: target.id, first: states.get(target.id)?.k === "ready" });
+    } else pick({ k: "pair", key });
+  };
+  const playingScene = playing ? CONCORD_SCENES.find((s) => s.id === playing.id) : undefined;
+  const filterLabel = !filter
+    ? null
+    : filter.k === "maiden"
+      ? nameOf(game, filter.id)
+      : filter.k === "court"
+        ? "The court"
+        : namesOf(game, filter.key.split("_"));
+
+  return createPortal(
+    <div ref={rootRef} role="dialog" aria-modal="true" aria-label="The Concord" className="concord campaign-scene book-ink fixed inset-0 z-[55] overflow-clip" style={CONCORD_STYLE}>
+      <div aria-hidden className="cc-stars pointer-events-none absolute inset-0" />
+      <header className="cc-head cs-dark absolute inset-x-0 top-0 z-[3] flex items-start gap-2 px-3 pb-5" style={{ paddingTop: "calc(env(safe-area-inset-top) + 10px)" }}>
+        <span className="h-11 w-11 shrink-0" />
+        <div className="min-w-0 flex-1 pt-1 text-center">
+          <p className="cc-gold truncate text-[10.5px] font-bold uppercase tracking-[0.3em]">Ten Thrones</p>
+          <h1 className="truncate font-heading text-[19px] leading-tight text-white">The Concord</h1>
+        </div>
+        <button type="button" onClick={onClose} aria-label="Close" data-haptic="none" className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-full bg-black/45 text-white backdrop-blur-[2px]">
+          <InkIcon name="close" size={18} />
+        </button>
+      </header>
+
+      <div ref={scroller} className="cs-window cs-fade-top smooth-scroll absolute inset-x-0 bottom-0 overflow-y-auto overscroll-contain" style={{ top: `calc(env(safe-area-inset-top) + ${HEAD_PX}px)`, paddingBottom: "calc(var(--safe-bottom) + 24px)" }}>
+        {/* The court's painting, its weight and rank beneath. */}
+        <section className="relative">
+          <div className="relative aspect-video w-full overflow-hidden">
+            {hero && <img src={hero} alt="" decoding="async" className={cx("absolute inset-0 h-full w-full object-cover", !courtSeen && "cc-hero-locked")} />}
+            <span aria-hidden className="cc-hero-fade absolute inset-0" />
+            {!courtSeen && (
+              <span className="cs-dark absolute inset-0 grid place-items-center">
+                <span className="cc-heart-seal-dim grid h-12 w-12 place-items-center rounded-[6px] font-heading text-[22px]">朝</span>
+              </span>
+            )}
+          </div>
+          <div className="cs-dark relative -mt-10 px-4 text-center">
+            <p className="font-heading text-[22px] leading-tight text-white">{rank?.title ?? "The Thrones Await"}</p>
+            <div className="mx-auto mt-2 flex max-w-[300px] items-center gap-2">
+              <span className="cc-bar relative h-1.5 flex-1 overflow-hidden rounded-full" aria-label={`Concord ${weight} of ${CONCORD_MAX_WEIGHT}`}>
+                <span style={{ transform: `scaleX(${CONCORD_MAX_WEIGHT ? weight / CONCORD_MAX_WEIGHT : 0})` }} />
+              </span>
+              <span className="cc-gold shrink-0 text-[11.5px] font-bold tabular-nums">
+                {weight}/{CONCORD_MAX_WEIGHT}
+              </span>
+            </div>
+            <p className="mt-1.5 text-[11.5px] font-semibold tabular-nums text-white/70">
+              {[
+                `${seenIds.length}/${CONCORD_SCENES.length} scenes`,
+                bonus ? `+${bonus}% Qi · XP · power` : "",
+                nextRank ? `${nextRank.title} at ${nextRank.at}` : "",
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </p>
+            <p className={cx("mt-1 text-[12px] font-bold", ready.length ? "cc-gold" : "text-white/60")}>
+              {ready.length ? `${ready.length === 1 ? "A summit" : `${ready.length} summits`} ready` : rest > 0 ? `The court rests · ${formatDuration(rest)}` : reach.size ? "Their favour is wanting" : "The thrones gather"}
+            </p>
+          </div>
+        </section>
+
+        {/* The ten thrones. */}
+        <section className="relative mx-auto mt-4 aspect-square w-full max-w-[360px] px-4">
+          <div className="relative h-full w-full">
+            {/* The turning rings, clipped to their circle (turned, their boxes would widen the page). */}
+            <span aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-full">
+              <span className="cc-ring absolute inset-[10%] rounded-full" />
+              <span className="cc-ring cc-ring-b absolute inset-[4%] rounded-full" />
+            </span>
+            {MOTES.map((m, i) => (
+              <span key={i} aria-hidden className="cc-mote pointer-events-none absolute rounded-full" style={{ left: `${m.x}%`, top: `${m.y}%`, width: m.size, height: m.size, animationDelay: `${m.delay}s` }} />
+            ))}
+            <Ties game={game} reach={reach} states={states} onTie={openPair} />
+            <span aria-hidden className="cc-heart pointer-events-none absolute left-[36%] top-[36%] h-[28%] w-[28%] rounded-full" />
+            <button
+              type="button"
+              onClick={() => pick({ k: "court" })}
+              aria-label="The court"
+              className="absolute left-1/2 top-1/2 z-[1] grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center"
+            >
+              <span className={cx("relative grid h-11 w-11 place-items-center rounded-[6px] font-heading text-[22px]", courtSeen ? "cc-heart-seal" : "cc-heart-seal-dim", filter?.k === "court" && "ring-2 ring-white/70")}>合</span>
+            </button>
+            {CONCORD_ORDER.map((id, i) => (
+              <Throne
+                key={id}
+                game={game}
+                id={id}
+                at={SPOT[i]}
+                on={filter?.k === "maiden" && filter.id === id}
+                ready={ready.some((s) => s.members.includes(id))}
+                onTap={() => pick({ k: "maiden", id })}
+              />
+            ))}
+          </div>
+        </section>
+
+        <div ref={listRef} className="mx-4 mt-2 space-y-4">
+          {filter && (
+            <button type="button" onClick={() => setFilter(null)} className="cc-filter cs-dark pressable flex min-h-[40px] w-full items-center gap-2 rounded-full px-4 text-left">
+              <span className="min-w-0 flex-1 truncate text-[12.5px] font-semibold text-white">
+                {filterLabel} · {shown.filter((s) => concordSeen(game, s.id)).length}/{shown.length}
+              </span>
+              <span className="cc-gold shrink-0 text-[12px] font-bold">All ✕</span>
+            </button>
+          )}
+          {CONCORD_SCENES.length === 0 && <p className="text-center text-[12.5px] italic text-white/60">The thrones are still gathering.</p>}
+          {KIND_ORDER.map((kind) => {
+            const list = shown.filter((s) => s.kind === kind);
+            if (!list.length) return null;
+            return <Group key={kind} game={game} kind={kind} list={list} states={states} onPlay={play} />;
+          })}
+        </div>
+      </div>
+
+      {playingScene && playing && (
+        <ConcordScene
+          game={game}
+          scene={playingScene}
+          first={playing.first}
+          onAnswer={(i) => onHold(playingScene.id, i)}
+          onClose={() => setPlaying(null)}
+        />
+      )}
+    </div>,
+    document.body
+  );
+};
+
+/** A throne on the ring: her portrait in her ink once she is sworn to you; before that, a dim seal. */
+const Throne: React.FC<{ game: GameState; id: string; at: { x: number; y: number }; on: boolean; ready: boolean; onTap: () => void }> = ({ game, id, at, on, ready, onTap }) => {
+  const her = game.companions.find((c) => c.id === id);
+  const sworn = stageAtLeast(maidenStage(game, id), "sworn");
+  const ink = { "--cc-ink": maidenInk(id) } as React.CSSProperties;
+  return (
+    <button
+      type="button"
+      onClick={onTap}
+      aria-label={her?.name ?? id}
+      className={cx("cc-throne absolute z-[1] h-[15%] w-[15%] min-h-[44px] min-w-[44px]", on && "cc-throne-on", !sworn && "cc-throne-off")}
+      style={{ left: `${at.x}%`, top: `${at.y}%`, ...ink }}
+    >
+      {sworn && her?.portraitUrl ? (
+        <span className="cc-throne-face block h-full w-full overflow-hidden rounded-full bg-[#15110d]">
+          <img src={smallArt(her.portraitUrl) ?? her.portraitUrl} alt="" decoding="async" className="h-full w-full object-cover object-top" />
+        </span>
+      ) : (
+        <span className="cc-throne-sealed grid h-full w-full place-items-center rounded-full font-heading text-[18px]">{maidenGlyph(id)}</span>
+      )}
+      {sworn && (
+        <span aria-hidden className="cc-throne-glyph absolute -bottom-1 -right-1 grid h-[38%] w-[38%] place-items-center rounded-[3px] font-heading text-[10px]">
+          {maidenGlyph(id)}
+        </span>
+      )}
+      {ready && <span aria-hidden className="cc-dot absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full" />}
+    </button>
+  );
+};
+
+/** The lines between thrones, one for each pair with a tie: dotted within reach, drawn once seen, doubled in gold once sealed. */
+const Ties: React.FC<{ game: GameState; reach: Set<string>; states: Map<string, SceneState>; onTie: (key: string) => void }> = ({ game, reach, states, onTie }) => {
+  const sealed = new Set(couplesSealed(game).map(([a, b]) => pairKey(a, b)));
+  const pairs = new Map<string, { a: string; b: string; seen: boolean; reach: boolean; ready: boolean }>();
+  for (const s of CONCORD_SCENES) {
+    if (!isTie(s)) continue;
+    const key = pairKey(s.members[0], s.members[1]);
+    const [a, b] = key.split("_");
+    const p = pairs.get(key) ?? { a, b, seen: false, reach: false, ready: false };
+    const st = states.get(s.id);
+    p.seen ||= st?.k === "seen";
+    p.ready ||= st?.k === "ready";
+    p.reach ||= reach.has(s.id);
+    pairs.set(key, p);
+  }
+  const drawn = [...pairs.entries()].filter(([, p]) => p.seen || p.reach);
+  return (
+    <>
+      <svg aria-hidden viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible">
+        <defs>
+          {drawn.map(([key, p]) => {
+            const A = spotOf(p.a);
+            const B = spotOf(p.b);
+            return (
+              <linearGradient key={key} id={`cc-g-${key}`} gradientUnits="userSpaceOnUse" x1={A.x} y1={A.y} x2={B.x} y2={B.y}>
+                <stop offset="0" stopColor={maidenInk(p.a)} />
+                <stop offset="1" stopColor={maidenInk(p.b)} />
+              </linearGradient>
+            );
+          })}
+        </defs>
+        {drawn.map(([key, p]) => {
+          const A = spotOf(p.a);
+          const B = spotOf(p.b);
+          const line = { x1: A.x, y1: A.y, x2: B.x, y2: B.y };
+          if (sealed.has(key))
+            return (
+              <g key={key}>
+                <line {...line} stroke="#e8c069" strokeWidth={1.7} strokeLinecap="round" opacity={0.95} />
+                <line {...line} stroke="#0b0908" strokeWidth={0.6} strokeLinecap="round" />
+              </g>
+            );
+          if (p.seen) return <line key={key} {...line} stroke={`url(#cc-g-${key})`} strokeWidth={0.8} strokeLinecap="round" opacity={0.9} />;
+          return <line key={key} {...line} stroke="#e8c069" strokeWidth={0.55} strokeDasharray="0.1 1.6" strokeLinecap="round" opacity={p.ready ? 0.95 : 0.45} />;
+        })}
+      </svg>
+      {/* Wider, unseen lines to tap. */}
+      <svg viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible">
+        {drawn.map(([key, p]) => {
+          const A = spotOf(p.a);
+          const B = spotOf(p.b);
+          return (
+            <line key={key} x1={A.x} y1={A.y} x2={B.x} y2={B.y} className="cc-tie cc-tie-hit" onClick={() => onTie(key)}>
+              <title>{`${nameOf(game, p.a)} & ${nameOf(game, p.b)}`}</title>
+            </line>
+          );
+        })}
+      </svg>
+      {/* A tie ready to be made: a gold bead at its middle. */}
+      {drawn
+        .filter(([key, p]) => p.ready && !sealed.has(key))
+        .map(([key, p]) => {
+          const A = spotOf(p.a);
+          const B = spotOf(p.b);
+          return <span key={key} aria-hidden className="cc-dot pointer-events-none absolute h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ left: `${(A.x + B.x) / 2}%`, top: `${(A.y + B.y) / 2}%` }} />;
+        })}
+    </>
+  );
+};
+
+/** One kind of scene: its seal, name and count, then its tiles. */
+const Group: React.FC<{ game: GameState; kind: ConcordKind; list: ConcordSceneDef[]; states: Map<string, SceneState>; onPlay: (s: ConcordSceneDef) => void }> = ({
+  game,
+  kind,
+  list,
+  states,
+  onPlay,
+}) => {
+  const seen = list.filter((s) => states.get(s.id)?.k === "seen").length;
+  return (
+    <section className="cs-dark">
+      <div className="mb-3 flex items-center gap-2.5">
+        <span className="cc-heart-seal grid h-7 w-7 shrink-0 place-items-center rounded-[4px] font-heading text-[14px]">{KIND_GLYPH[kind]}</span>
+        <h2 className="min-w-0 flex-1 font-heading text-[17px] leading-tight text-white">{KIND_TITLE[kind]}</h2>
+        <span className="cc-gold shrink-0 text-[12px] font-bold tabular-nums">
+          {seen}/{list.length}
+        </span>
+      </div>
+      <Stagger className="grid grid-cols-2 gap-2">
+        {list.map((s) => (
+          <Tile key={s.id} game={game} s={s} st={states.get(s.id) ?? { k: "seen" }} onPlay={() => onPlay(s)} />
+        ))}
+      </Stagger>
+    </section>
+  );
+};
+
+/** A scene's tile: its painting (or the two of them side by side), its name, who, and what it waits for. */
+const Tile: React.FC<{ game: GameState; s: ConcordSceneDef; st: SceneState; onPlay: () => void }> = ({ game, s, st, onPlay }) => {
+  const art = st.k !== "locked" ? sceneArt(s.id, true) : undefined;
+  const open = st.k === "seen" || st.k === "ready";
+  const chip = st.k === "seen" ? "Read again" : st.k === "ready" ? `Ready · ${costWords(s)}` : blockWords(game, s, st.block);
+  const tall = s.kind === "court";
+  return (
+    <button
+      type="button"
+      disabled={!open}
+      onClick={onPlay}
+      className={cx(
+        "cc-tile pressable relative block overflow-hidden rounded-lg text-left disabled:cursor-not-allowed",
+        tall ? "col-span-2 aspect-[16/9]" : "aspect-[4/3]",
+        st.k === "ready" && "cc-tile-ready",
+        st.k === "locked" && "cc-tile-locked"
+      )}
+    >
+      {art ? (
+        <img src={art} alt="" decoding="async" loading="lazy" className={cx("absolute inset-0 h-full w-full object-cover", s.id.startsWith("huddle") ? "object-top" : "object-center", st.k === "near" && "brightness-[0.6]")} />
+      ) : st.k !== "locked" ? (
+        <PairPortraits game={game} members={s.members} small className={cx("absolute inset-0", st.k === "near" && "brightness-[0.6]")} />
+      ) : (
+        <span className="absolute inset-x-0 top-0 grid h-[42%] place-items-center">
+          <MemberSeals members={s.members} size={s.members.length > 3 ? 18 : 28} />
+        </span>
+      )}
+      <span aria-hidden className="cc-tile-shade absolute inset-0" />
+      {st.k === "ready" && <span aria-hidden className="cc-dot absolute right-2 top-2 h-2.5 w-2.5 rounded-full" />}
+      {st.k === "seen" && s.id.startsWith("kiss_") && (
+        <span aria-hidden className="cc-heart-seal absolute right-1.5 top-1.5 grid h-6 w-6 place-items-center rounded-[4px] font-heading text-[12px]">緣</span>
+      )}
+      <span className="absolute inset-x-0 bottom-0 p-2">
+        <span className="line-clamp-2 block font-heading text-[14px] leading-tight text-white">{s.title}</span>
+        <span className="mt-0.5 block truncate text-[10.5px] font-semibold text-white/70">{s.members.length > 3 ? `${s.members.length} thrones` : namesOf(game, s.members)}</span>
+        <span className={cx("mt-1 inline-block max-w-full truncate rounded-full px-2 py-0.5 text-[10.5px] font-bold leading-tight", st.k === "ready" ? "cc-chip-ready" : "cc-chip")}>
+          {st.k === "locked" && <InkIcon name="lock" size={9} className="-mt-px mr-1 inline" />}
+          {chip}
+        </span>
+      </span>
+    </button>
+  );
+};
+
+/**
+ * The Concord on the Realms tab, above the ten sovereigns: the court's painting, its weight and rank, a strip of the
+ * ten seals (lit once sworn), and a gold dot when a summit is ready.
+ */
+export const ConcordCard: React.FC<{ game: GameState; now: number; onOpen: () => void }> = ({ game, now, onOpen }) => {
+  const weight = concordWeight(game);
+  const rank = concordRank(game);
+  const ready = concordReady(game, now).length;
+  const seen = (game.concord?.seen ?? []).length;
+  const courtSeen = CONCORD_SCENES.some((s) => s.kind === "court" && concordSeen(game, s.id));
+  const art = (courtSeen ? sceneArt("throne", true) : undefined) ?? sceneArt("banquet", true);
+  return (
+    <button type="button" onClick={onOpen} aria-label="The Concord" className="concord sv-card pressable relative block w-full overflow-hidden rounded-xl text-left" style={CONCORD_STYLE}>
+      <span className="relative block aspect-[16/7] w-full overflow-hidden">
+        {art && <img src={art} alt="" decoding="async" loading="lazy" className={cx("absolute inset-0 h-full w-full object-cover", !seen && "brightness-[0.7]")} />}
+        <span aria-hidden className="sv-shade absolute inset-0" />
+        {ready > 0 && (
+          <>
+            <span className="cc-chip-ready absolute right-2 top-2 rounded-full px-2 py-0.5 text-[10.5px] font-bold leading-tight">{ready === 1 ? "Summit ready" : `${ready} ready`}</span>
+            <span aria-hidden className="cc-dot absolute left-3 top-3 h-2.5 w-2.5 rounded-full" />
+          </>
+        )}
+        <span className="absolute inset-x-0 bottom-0 flex items-end gap-3 p-3">
+          <span className="min-w-0 flex-1">
+            <span className="cc-gold block text-[10.5px] font-bold uppercase tracking-[0.26em]">Ten Thrones</span>
+            <span className="block font-heading text-[21px] leading-tight text-white">The Concord</span>
+            <span className="mt-0.5 block truncate text-[11.5px] font-semibold tabular-nums text-white/75">
+              {seen}/{CONCORD_SCENES.length} · {rank?.title ?? "No summit yet"}
+            </span>
+            <span className="cc-bar relative mt-1.5 block h-1 w-full max-w-[200px] overflow-hidden rounded-full">
+              <span style={{ transform: `scaleX(${CONCORD_MAX_WEIGHT ? weight / CONCORD_MAX_WEIGHT : 0})` }} />
+            </span>
+          </span>
+          <span className="cc-heart-seal grid h-10 w-10 shrink-0 place-items-center rounded-[5px] font-heading text-[20px]">合</span>
+        </span>
+      </span>
+      <span className="flex items-center justify-between gap-1 bg-[#15110d] px-3 py-2">
+        {CONCORD_ORDER.map((id) => {
+          const sworn = stageAtLeast(maidenStage(game, id), "sworn");
+          return (
+            <span
+              key={id}
+              aria-hidden
+              className={cx("grid h-6 w-6 place-items-center rounded-[4px] font-heading text-[12px]", sworn ? "cc-throne-glyph" : "cc-throne-sealed")}
+              style={{ "--cc-ink": maidenInk(id) } as React.CSSProperties}
+            >
+              {maidenGlyph(id)}
+            </span>
+          );
+        })}
+      </span>
+    </button>
+  );
+};

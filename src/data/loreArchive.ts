@@ -1,4 +1,6 @@
 import { hasMetCompanion as metById } from "./companions/costars";
+import { playKeys } from "../game/realmHall";
+import { CONCORD_SCENES } from "./concord";
 import { artFor, artUrls } from "./artRegistry";
 import { realmHallOf } from "./realmHalls";
 import { realmNightsOf } from "./realmNights";
@@ -405,7 +407,12 @@ export function walkPlates(comp: GameState["companions"][number]): StoryPlate[] 
 export function realmPortraitPlates(comp: GameState["companions"][number]): StoryPlate[] {
   const hall = realmHallOf(comp.id);
   if (!hall) return [];
-  return [...hall.places.map((pl) => ({ key: pl.id, label: pl.name })), { key: "regalia", label: hall.regalia.setName }, { key: "secret", label: "Unguarded" }]
+  return [
+    ...hall.places.map((pl) => ({ key: pl.id, label: pl.name })),
+    { key: "regalia", label: hall.regalia.setName },
+    { key: "secret", label: "Unguarded" },
+    ...playKeys(comp.id).map((key) => ({ key, label: "At play" })),
+  ]
     .map((x) => ({ url: artFor("realmportraits", `${comp.id}_${x.key}`) ?? "", label: x.label }))
     .filter((p) => p.url);
 }
@@ -459,6 +466,8 @@ export function galleryUniverse(): string[] {
     ...artUrls(["realmportraits", "realmnights"]),
     // The Unwritten: their open break with the Script, and the thread turned violet.
     ...artUrls(["unwritten"]),
+    // The Concord of Thrones: the realm maidens' scenes together.
+    ...artUrls(["concord"]),
     ...MILESTONE_CG_GALLERY.map((p) => p.imageUrl),
     ...SCENE_BACKDROP_GALLERY.map((p) => p.imageUrl),
     ...ITEM_GALLERY_PLATES.map((p) => p.imageUrl),
@@ -1460,6 +1469,37 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
         galleryImages: seen.map((p) => ({ label: p.label, imageUrl: p.url, caption: `The Chronicle · ${p.label}` })),
         accentColor: "amber",
       });
+  }
+
+  // The Concord of Thrones: each painted scene, kept once held (game/concord.ts).
+  {
+    const seenScenes = new Set(state.concord?.seen ?? []);
+    const nameOf = (id: string) => state.companions.find((c) => c.id === id)?.name ?? id;
+    for (const sc of CONCORD_SCENES) {
+      const url = artFor("concord", sc.id);
+      if (!url) continue;
+      const seen = seenScenes.has(sc.id);
+      const who = sc.members.length > 3 ? "The ten thrones" : sc.members.map(nameOf).join(" & ");
+      entries.push({
+        id: `art_concord_${sc.id}`,
+        category: "art_gallery",
+        subCategory: "The Concord",
+        title: sc.title,
+        subtitle: who,
+        regionOrOrigin: sc.place,
+        threatOrTier: "The Concord",
+        unlocked: seen,
+        unlockHint: "Held in the Concord",
+        galleryTotal: 1,
+        summary: sc.place,
+        loreText: sc.place,
+        traitsOrSpecs: [`Plate 1: ${sc.title}`],
+        spoilsOrEffects: "1 painting",
+        imageUrl: seen ? url : undefined,
+        galleryImages: seen ? [{ label: sc.title, imageUrl: url, caption: `${who} · ${sc.title}` }] : [],
+        accentColor: "amber",
+      });
+    }
   }
 
   // The Walk's roads: each road's waypoints and steles, kept as you tap them on the way.

@@ -159,7 +159,11 @@ const Chapter: React.FC<{ ch: BookChapter; people: Map<string, Companion> }> = (
   return (
     <article className={`mt-8 ${ch.variant && VARIANT_FRAME[ch.variant] ? `${VARIANT_FRAME[ch.variant]} rounded-md px-4 py-4` : ""}`}>
       {ch.art && (
-        <div className={`mx-auto mb-4 overflow-hidden rounded-md border border-[color:var(--thread)] ${ch.wide ? "aspect-video w-full" : "aspect-[4/5] w-4/5 max-w-sm"}`}>
+        <div
+          className={`mx-auto mb-4 overflow-hidden rounded-md border border-[color:var(--thread)] ${
+            ch.shape === "4:3" ? "aspect-[4/3] w-full" : ch.shape === "3:4" ? "aspect-[3/4] w-4/5 max-w-sm" : ch.wide ? "aspect-video w-full" : "aspect-[4/5] w-4/5 max-w-sm"
+          }`}
+        >
           <DaoImg src={ch.art} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
         </div>
       )}

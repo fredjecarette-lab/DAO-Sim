@@ -202,6 +202,7 @@ import { personalize } from "./game/playerName";
 import { maidenOath } from "./data/domains/oath";
 import { domainStage, getDomainCourtByCompanion } from "./data/domains";
 import { hallHasNews, hallWaiting, journeyToRealm } from "./game/realmHall";
+import { concordOpen, concordReady } from "./game/concord";
 import { journeyLine } from "./data/realmJourneys";
 import { OathScene, type OathSceneData } from "./components/companions/OathScene";
 
@@ -3972,9 +3973,10 @@ export default function App() {
   const unreadIdsNow = game.unreadCompanionIds ?? [];
   const sovereignIds = new Set(REALM_TARGETS.map((t) => t.linkedCompanionId));
   const unreadCompCount = unreadIdsNow.filter((id) => !sovereignIds.has(id)).length;
-  const realmsBadge = REALM_TARGETS.filter(
-    (t) => unreadIdsNow.includes(t.linkedCompanionId ?? "") || hallHasNews(hallWaiting(game, t.id, Date.now()))
-  ).length;
+  const realmsBadge =
+    REALM_TARGETS.filter((t) => unreadIdsNow.includes(t.linkedCompanionId ?? "") || hallHasNews(hallWaiting(game, t.id, Date.now()))).length +
+    // A summit of the Concord ready to hold.
+    (concordOpen(game) && concordReady(game).length > 0 ? 1 : 0);
   const journalCounts = getJournalCounts(game);
 
 

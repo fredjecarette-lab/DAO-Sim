@@ -21,7 +21,7 @@ export const CAMPAIGN_RELICS: CampaignRelicDef[] = [
     zi: 1,
     slot: "ring",
     name: "Black Ring of the Sleeping Elder",
-    desc: "Lin Feng’s old black ring, where an ancient soul slept and whispered him through every trial. The whisper has gone quiet. The ring still remembers what it taught.",
+    desc: "The second black ring the Script hid for Lin Feng in a cave below the lotus springs, for the night his first one failed him. You found it first. The soul meant to wake in it never did; the ring still remembers everything it would have taught.",
   },
   {
     realmId: "crimson_lotus_gorge",
@@ -36,14 +36,14 @@ export const CAMPAIGN_RELICS: CampaignRelicDef[] = [
     zi: 4,
     slot: "belt",
     name: "Bottomless Purse-Sash",
-    desc: "The brocade sash Fang Yi bought for three coppers and filled with a city’s fortune. Its purse has no bottom, and coins slip into it by themselves.",
+    desc: "The brocade sash Fang Yi’s heavenly eye picked out of a rag-seller’s basket, which the Script then filled with a city’s fortune. Its purse has no bottom, and coins slip into it by themselves.",
   },
   {
     realmId: "emerald_bamboo_sanctuary",
     zi: 4,
     slot: "treasure",
     name: "Heaven-Fallen Cauldron",
-    desc: "The palm-sized bronze cauldron that fell with a star into Mu Qingyang’s hands. It no longer drinks the Sanctuary’s springs; it hums at your hip and refines the Qi around you.",
+    desc: "The palm-sized bronze twin that fell in the same star as Mu Qingyang’s great cauldron, kept in his sleeve for the day the great one failed him. It never drank from the Sanctuary’s springs; it hums at your hip and refines the Qi around you.",
   },
   {
     realmId: "frostveil_domain",
@@ -51,7 +51,7 @@ export const CAMPAIGN_RELICS: CampaignRelicDef[] = [
     slot: "weapon",
     style: "flyingsword",
     name: "Star-Wed Frost Sword",
-    desc: "Qin Haoran’s long sword, its blade engraved with the star-readers’ prophecy of a wedding that never came. Frost gathers on it whenever it is drawn.",
+    desc: "The long sword the eleven noble houses forged for their destined consort, to be laid in his hands on the ice, its blade engraved with the star-readers’ prophecy of a wedding that never came. It never reached him. Frost gathers on it whenever it is drawn.",
   },
   {
     realmId: "ashen_blade_wastes",
@@ -74,7 +74,7 @@ export const CAMPAIGN_RELICS: CampaignRelicDef[] = [
     slot: "weapon",
     style: "spellcraft",
     name: "Jade Tablet of Judgment",
-    desc: "The Upper Tribunal’s tablet that Cardinal Yin carried down the Verdict Stair. Every sentence it passed is still written on it, and a few new ones in your hand.",
+    desc: "The Upper Tribunal’s tablet that Cardinal Yin carried before him on the Verdict Stair. Every sentence it passed is still written on it, and a few new ones in your hand.",
   },
   {
     realmId: "starfall_celestial_court",

@@ -249,8 +249,12 @@ export const CampaignScene: React.FC<Props> = ({ game, campaign, target, playerP
                 {theme && <ThemeDivider theme={theme} small className="mt-2" />}
                 {finale.line && <p className="story-prose mt-3 text-[14.5px] italic leading-[1.7] text-ink">{finale.line}</p>}
                 <p className="story-prose mt-3 text-[14.5px] leading-[1.7] text-ink">
-                  {target.enemyName} makes {finale.them === "them" ? "their" : finale.them === "her" ? "her" : "his"} last stand while {target.rulerName} watches.
-                  Defeat {finale.them} to deliver your verdict.
+                  {finale.stand ?? (
+                    <>
+                      {target.enemyName} makes {finale.them === "them" ? "their" : finale.them === "her" ? "her" : "his"} last stand while {target.rulerName} watches.
+                      Defeat {finale.them} to deliver your verdict.
+                    </>
+                  )}
                 </p>
                 <Button variant="primary" block className="btn-martial-surge mx-auto mt-4 w-[calc(100%-48px)]" onClick={onLaunchBossDuel}>
                   Confront {target.enemyName}
@@ -388,7 +392,7 @@ const Battle: React.FC<{ target: RealmTarget; skirmish: CampaignSkirmish; hpPct:
       </ul>
       <div className="cs-after mt-4" style={{ animationDelay: `${doneAt}s` }}>
         <Button variant="primary" block disabled={!ready} onClick={onMarchOn}>
-          {skirmish.stageIndex >= 1 ? "On to the throne hall" : "March on"}
+          {skirmish.stageIndex >= 1 ? "On to the duel" : "March on"}
         </Button>
       </div>
     </section>

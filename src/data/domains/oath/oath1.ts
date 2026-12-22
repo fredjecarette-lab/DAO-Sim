@@ -53,7 +53,7 @@ export const OATH_1: Record<string, MaidenOathWriting> = {
       ],
     ],
     verdict: {
-      help: "*Yun Xi lets out a breath she seems to have held since the blockade, and bows, wary and grateful.* “The springs open, and the valley still its own. I did not think a man who reads fates so easily would leave mine in my hands.”",
+      help: "*The mist over the springs thins until the lowest terrace shows through it, and Yun Xi gives you the guardian’s full bow, the one the valley keeps for its elders.* “The springs open, and the valley still its own. I did not think a man who reads fates so easily would leave mine in my hands.”",
       takeover:
         "*She looks at the valley elders one by one, then pours one cup of spring-water at your feet.* “Azure Mist will send its tribute up your mountain, Sect Master. Not because you won. Because you were the one who kept my wards safe.”",
       destroy:
@@ -73,7 +73,7 @@ export const OATH_1: Record<string, MaidenOathWriting> = {
         },
         {
           title: "Her Favourite Game",
-          text: "*Her eyes narrow, interested at last. She sets the goblet on the rim beside the wine jug.* “Whoever looks away first pours. No blinking, no excuses, and if you say ‘peach blossom’ again before we’re done, I’ll boil you for spoiling the mood.”\n\n*You sit on the warm stone at the water’s edge and meet her gaze.*\n\n*Her eyes are gold in the lantern light, very old, and she knows exactly what she is doing with them. She sinks a little lower. She tilts her chin. She lets a strap slide from one wet shoulder.*\n\n*You do not look down. You look, if anything, faintly amused, and that is the first thing in a century to make her sit up.*",
+          text: "*Her eyes narrow, interested at last. She sets the goblet on the rim beside the wine jug.* “Whoever looks away first pours. No blinking, no excuses, and if you say ‘peach blossom’ again before we’re done, I’ll boil you for spoiling the mood.”\n\n*You sit on the warm stone at the water’s edge and meet her gaze.*\n\n*Her eyes are gold in the lantern light, very old, and she knows exactly what she is doing with them. She sinks a little lower. She tilts her chin. She lets a strap slide from one wet shoulder.*\n\n*You do not look down. You look, if anything, faintly amused, and that is what makes her sit up.*",
         },
         {
           title: "A Game Unfinished",
@@ -101,15 +101,15 @@ export const OATH_1: Record<string, MaidenOathWriting> = {
         },
         {
           title: "Heaven’s Leash",
-          text: "*No one in the hall breathes. Far above the smoke-holes the red scar of the Eclipse glows, and no one looks at it.*\n\n“They want the Chi blood leashed,” *she says, softer now, only for you.* “Grandmother tore the sky, and Heaven has wanted one of us tame ever since. So I sat on a throne for three hundred years and made it come to me.” *Her mouth curves.* “It sent a boy with peach blossoms. Then it sent you, and I don’t think it meant to.”\n\n“It didn’t,” *you say.* “I came on my own errand.”\n\n“Good.” *She is close enough now that the incense has to choose between you.* “I don’t accept Heaven’s gifts.”",
+          text: "*The rim envoys stop fanning themselves. Far above the smoke-holes the red scar of the Eclipse glows, and no one looks at it.*\n\n“They want the Chi blood leashed,” *she says, softer now, only for you.* “Grandmother tore the sky, and Heaven has wanted one of us tame ever since. So I sat on a throne for three hundred years and made it come to me.” *Her mouth curves.* “It sent a boy with peach blossoms. Then it sent you, and I don’t think it meant to.”\n\n“It didn’t,” *you say.* “I came on my own errand.”\n\n“Good.” *She is close enough now that the incense has to choose between you.* “I don’t accept Heaven’s gifts.”",
         },
         {
           title: "The Ribbon",
-          text: "*She takes your right hand, turns it over, and winds the ribbon round your wrist: once, twice, three times, slowly, her eyes never leaving your face. A murmur runs through the hall. The rim envoys look as if they would rather be anywhere else.*\n\n“There,” *she purrs.* “Heaven’s leash, on the other wrist. Shall I lead you round my court, boy?”\n\n*You do not pull away. You take the loose end in your free hand and, with the same unhurried care, wind it round her wrist, once, twice, three times, until one red ribbon joins them through the smoke.*\n\n“Now neither of us can look away,” *you say.* *For the first time in three centuries, the Demoness of the Crimson Gorge has nothing to say.*",
+          text: "*She takes your right hand, turns it over, and winds the ribbon round your wrist: once, twice, three times, slowly, her eyes never leaving your face. A murmur runs through the hall. The rim envoys look as if they would rather be anywhere else.*\n\n“There,” *she purrs.* “Heaven’s leash, on the other wrist. Shall I lead you round my court, boy?”\n\n*You do not pull away. You take the loose end in your free hand and, with the same unhurried care, wind it round her wrist, once, twice, three times, until one red ribbon joins them through the smoke.*\n\n“Now neither of us can look away,” *you say.* *The Demoness of the Crimson Gorge opens her mouth, finds no retort in it, and closes it again. The envoys will dine on that for a year.*",
         },
         {
           title: "Sworn from the Throne",
-          text: "*She draws you up the steps by the ribbon, or you let her; the Gorge will argue it for years. Captain Hong lays his sword across the lowest step, the Gorge’s old sign that the guard defends what is sworn above it, and the Crimson Guard lay theirs beside it.*\n\n“Hear me, Gorge. I, Chi Lian of the blood of Chi Yue, swear myself to {fullName} from my own throne, by my own choice, with my own ribbon. We rule this Gorge in both our names. Whoever calls it a leash may come and untie it.”\n\n*She leans up, a breath from your mouth, and stops.* “Not before the envoys. They’d faint.” “Heaven wrote me a leash, boy. I made it a ribbon, and I chose the wrist.”",
+          text: "*She draws you up the steps by the ribbon, or you let her; the Gorge will argue it for years. Captain Hong lays his sword across the lowest step, the Gorge’s old sign that the guard defends what is sworn above it, and the Crimson Guard lay theirs beside it.*\n\n“Hear me, Gorge. I, Chi Lian of the blood of Chi Yue, swear myself to {fullName} from my own throne, by my own choice, with my own ribbon. We rule this Gorge in both our names. Whoever calls it a leash may come and untie it.”\n\n*She leans up until the incense has nowhere left to go, and stops there, smiling.* “Not here, boy. I want them wondering.”\n\n*Then, to the hall, the ribbon raised between your two wrists:* “Heaven wrote me a leash. I made it a ribbon, and I chose the wrist.”",
         },
       ],
     ],
@@ -118,9 +118,9 @@ export const OATH_1: Record<string, MaidenOathWriting> = {
       takeover:
         "*She watches you settle into the seat the Script kept warm for Chu Tianming, and laughs, low and delighted.* “Before he even arrived. Oh, that’s wicked.” *She tips her goblet north.* “Fine. The Gorge pays its tribute to Cloudpeak, and I get the more interesting man. I call that a bargain.”",
       destroy:
-        "*The tunnels Chu Tianming’s backers dug fold in on themselves one after another, and the whole Gorge shudders.* *Chi Lian does not rise. Her smile stays exactly where it was; her eyes go flat as cooling iron.* “You’ve buried his patrons and every peach tree they planted. Delicious.” *She sets down her goblet.* “You did it under my throne, boy, without a word to me first. Heaven made my choices for three hundred years. I won’t sit still while a handsome man takes up the habit.”",
+        "*The tunnels Chu Tianming’s backers dug fold in on themselves one after another, and the whole Gorge shudders.* *Chi Lian does not rise. Her smile stays exactly where it was; her eyes go flat as cooling iron.* “You’ve ruined his patrons and every peach tree they planted. Delicious.” *She sets down her goblet.* “You did it under my throne, boy, without a word to me first. Heaven made my choices for three hundred years. I won’t sit still while a handsome man takes up the habit.”",
     },
-    swornTitle: "Crimson Lotus Sovereign, sworn by choice",
+    swornTitle: "Crimson Lotus Sovereign, ribbon-sworn",
     swornLine: "“Heaven wrote a leash for my wrist. I tied a ribbon round yours, and mine, and called it my oath.”",
   },
 };

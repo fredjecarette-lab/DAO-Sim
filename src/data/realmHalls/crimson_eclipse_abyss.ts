@@ -121,7 +121,7 @@ export const REALM_HALL_CRIMSON_ECLIPSE_ABYSS: RealmHallDef = {
       id: "chiyue_t_rings",
       title: "The rings she wears",
       stage: "wed",
-      text: "*She spreads her fingers in the red light, ringed to the knuckle.* “Every one a story, husband. This jade was the first Monarch’s seal; I wear it backwards. This was a dragon’s. She was very ambitious, and very sweet.” *She slides one off, turns it over and slips it, still warm, onto your smallest finger.* “And this was nobody’s. A goatherd’s ring of twisted copper, from before I ever drew in qi. It turned my finger green for a thousand years.” *She looks at it on your hand a long moment.* “Thirty thousand years, and nobody saw me without these.” *Her mouth curves, slow and decadent, and she begins, one by one, to take the rest off.* “You’ve seen me without everything. Count them, husband. Count slowly.”",
+      text: "*She spreads her fingers in the red light, ringed to the knuckle.* “Every one a story, husband. This jade was the first Monarch’s seal; I wear it backwards. This was a dragon’s. She was very ambitious, and very sweet.” *She slides one off, turns it over and slips it, still warm, onto your smallest finger, beside the ugly one she gave you the morning after the wedding.* “And this was nobody’s. A goatherd’s ring of twisted copper, from before I ever drew in qi. It turned my finger green for a thousand years.” *She looks at it on your hand and does not ask for it back.* “Before you, I never took these off for anyone. Not to sleep, not to bathe, not to kill.” *Her mouth curves, slow and decadent, and she begins, one by one, to take the rest off.* “Count them, husband. Count slowly.”",
     },
     {
       id: "chiyue_t_vineyard",

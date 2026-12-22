@@ -1,7 +1,7 @@
 // "While you were away" summary: compares the save before and after offline progress.
 
 import { GameState, CropKey, PillKey, ResourceKey, ScrollKey } from "../types/game";
-import { CROPS, PILLS } from "./gameData";
+import { CROPS, PILLS, milestoneFlag } from "./gameData";
 import { RESOURCES, SCROLL_RECIPES } from "./craftingData";
 import { getLocationDisplayName } from "./worldData";
 import { getDish } from "./skills/recipes";
@@ -12,7 +12,7 @@ import { layerLabel, layerOf } from "./cultivation/layers";
 import { parseAcupoint } from "./cultivation/meridians";
 import { REALM_NAMES_SHORT } from "./cultivation/names";
 import { CULTIVATION_TUNING } from "./cultivation/tuning";
-import { AWAY_FALLBACK, AWAY_VOICES, type AwayKind } from "./awayVoices";
+import { AWAY_ADDRESS, AWAY_FALLBACK, AWAY_VOICES, type AwayKind } from "./awayVoices";
 import { mateMap, getWork } from "../game/workTogether";
 import { currentSeason } from "../game/seasons";
 
@@ -53,23 +53,33 @@ interface AwayEvent {
 
 /**
  * Who speaks: the one you walked with, if you walked; else the one working beside you at the craft that rose (or at
- * the hunt, when the hunt is the news); else whoever is closest to you at Cloudpeak. Never a realm sovereign (she is
- * on her own throne) or anyone estranged.
+ * the hunt, when the hunt is the news); else whoever is closest to you at Cloudpeak. A realm sovereign speaks only
+ * when she walked the road with you (else she is on her own throne); never anyone estranged.
  */
-function awayVoice(after: GameState, ev: AwayEvent, skill?: string): AwaySummary["voice"] {
-  const here = (after.companions ?? []).filter((c) => c.recruited && !c.staysInDomain && !c.strained);
+function awayVoice(after: GameState, ev: AwayEvent, skill?: string, walked = false): AwaySummary["voice"] {
+  const here = (after.companions ?? []).filter(
+    (c) => c.recruited && !c.strained && (!c.staysInDomain || (walked && c.id === after.walkWith))
+  );
   const mates = mateMap(getWork(after));
   const byId = (id?: string) => (id ? here.find((c) => c.id === id) : undefined);
-  const closest = [...here].sort((a, b) => b.affection + b.trust - (a.affection + a.trust))[0];
+  const closest = [...here].filter((c) => !c.staysInDomain).sort((a, b) => b.affection + b.trust - (a.affection + a.trust))[0];
   const walker = ev.kind === "walk" ? byId(after.walkWith) : undefined;
   const worker =
     byId(skill ? (mates as Record<string, string | undefined>)[skill] : undefined) ??
     (ev.kind === "hunt" || ev.kind === "fell" ? byId(mates.hunting) : undefined);
   const who = walker ?? worker ?? byId(after.walkWith) ?? closest;
-  const fill = (line: string) => line.replace(/\{(realm|skill|n|season)\}/g, (m, k: string) => (k === "season" ? currentSeason() : ev.vars[k] ?? m));
+  // {bro}: “Brother” once he has sworn it (his fourth bond scene), else what he called you before.
+  const address = (id: string) => {
+    const a = AWAY_ADDRESS[id];
+    return a ? a[after.storyFlags?.includes(milestoneFlag(id, 4)) ? 1 : 0] : "Sect Master";
+  };
+  const fill = (line: string, id = "") =>
+    line.replace(/\{(realm|skill|n|season|bro)\}/g, (m, k: string) =>
+      k === "season" ? currentSeason() : k === "bro" ? address(id) : ev.vars[k] ?? m
+    );
   // A walk told by someone who was not on the road with you is the narrator’s.
   const line = who && !(ev.kind === "walk" && who.id !== after.walkWith) ? AWAY_VOICES[who.id]?.[ev.kind] : undefined;
-  if (who && line) return { companionId: who.id, name: who.name, text: fill(line) };
+  if (who && line) return { companionId: who.id, name: who.name, text: fill(line, who.id) };
   return { text: fill(AWAY_FALLBACK[ev.kind]) };
 }
 
@@ -189,7 +199,7 @@ export function buildAwaySummary(
             : walked > 0
               ? { kind: "walk", vars: { n: walked.toLocaleString("en-GB") } }
               : { kind: "quiet", vars: {} };
-  const voice = ev ? awayVoice(after, ev, levelled) : undefined;
+  const voice = ev ? awayVoice(after, ev, levelled, walked > 0) : undefined;
   return {
     voice,
     elapsedText,

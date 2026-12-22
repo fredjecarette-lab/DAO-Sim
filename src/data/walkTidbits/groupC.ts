@@ -68,7 +68,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       minAffection: 0,
       look: "summer",
       title: "A Slow Hand",
-      text: "At a cold summer stream Tie Shan rolls up his sleeves and lies flat on a rock, one huge hand in the water. He doesn't move for a long time. “River boys learn this before they learn to swim,” he murmurs. “Slow hand. Tickle the belly. Trout thinks it's weed.” A flick, and a fat trout lands on the bank. He looks deeply satisfied. “Mother fed six of us on what I brought home. Best thing I was ever good at.” He reaches back in. “Two more. You look thin, Sect Master.”",
+      text: "At a cold summer stream Tie Shan rolls up his sleeves and lies flat on a rock, one huge hand in the water. He lies there as still as the rock. “River boys learn this before they learn to swim,” he murmurs. “Slow hand. Tickle the belly. Trout thinks it's weed.” A flick, and a fat trout lands on the bank. He looks deeply satisfied. “Mother fed six of us on what I brought home. Best thing I was ever good at.” He reaches back in. “Two more. You look thin, Sect Master.”",
       choices: [
         { label: "Cook the trout his way", tone: "right", r: 2, qi: 20, trust: 4, skillXp: { skill: "cooking", amount: 30 }, msg: "Ash and wild sage for salt, a flat stone for a pan, and he would not eat until you had finished every bite of the biggest." },
         { label: "Snatch his trout and run", tone: "demon", d: 2, qi: 24, affection: 5, msg: "He came after you like a landslide, two bends downstream, laughing, then ruled the trout a fair spoil of war." },
@@ -181,7 +181,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       text: "By a waterfall on the north face you find Ling Xiao writing on a slip of bamboo, and he puts it away with the speed of a man sheathing a blade. A pause. Then, stiffly: “Poetry. One poem a campaign, since my first command. A hundred and fifty years.” He takes it out again. “They are all about weather. Field commanders think about weather.” He holds it out like a report. “This one concerns mist. It is not good. I would value an honest assessment.”",
       choices: [
         { label: "Praise its one true line", tone: "right", r: 2, qi: 20, trust: 5, skillXp: { skill: "scribing", amount: 30 }, msg: "He received your praise like a citation, at attention, then marched back to the waterfall to write a second verse." },
-        { label: "“Read them all at the feast”", tone: "demon", d: 2, qi: 24, affection: 5, msg: "He went very still. “Is that an order, Sect Master, or a threat?”" },
+        { label: "“Read them all at the feast”", tone: "demon", d: 2, qi: 24, affection: 5, msg: "He came to attention without meaning to. “Is that an order, Sect Master, or a threat?”" },
         { label: "“Honestly? Less mist”", tone: "neutral", qi: 22, affection: 3, trust: 2, msg: "“Understood.” He struck out two lines and looked oddly relieved to have been told straight." },
       ],
     },
@@ -189,7 +189,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       id: "lingxiao_count_yourself",
       minAffection: 60,
       title: "Count Yourself Last",
-      text: "Rain drums on the ridge, and you shelter under a leaning pine. Ling Xiao unbuckles his vambraces, a rare informality. “The night before I took the Legions, my mother came to the stables. She said: ‘Count your soldiers every night, Xiao. Count yourself last. But count yourself.’” He sets the vambraces down neatly. “For a hundred and fifty years I left myself off the roll.” A long pause. “Lately I've begun to count one more than I used to. A strange arithmetic, Sect Master.”",
+      text: "Rain drums on the ridge, and you shelter under a leaning pine. Ling Xiao unbuckles his vambraces, a rare informality. “The night before I took the Legions, my mother came to the stables. She said: ‘Count your soldiers every night, Xiao. Count yourself last. But count yourself.’” He sets the vambraces down neatly. “For a hundred and fifty years I left myself off the roll.” He squares the vambraces on the stone, edge to edge. “Lately I've begun to count one more than I used to. A strange arithmetic, Sect Master.”",
       choices: [
         { label: "“I count you too. Every night”", tone: "right", r: 3, qi: 24, affection: 3, trust: 4, msg: "He looked at you a long moment. The vambraces stayed off for the rest of the walk, tucked under his arm like a truce." },
         { label: "“Keep counting. That’s an order”", tone: "demon", d: 2, qi: 26, affection: 5, msg: "His salute was perfect, crisp as a parade ground. For once, there was a smile behind it." },

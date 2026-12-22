@@ -77,6 +77,11 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
         anyFlag: ["lin_feng_exploited"],
         text: "*Lin Yue sends her love from Cloudpeak, and with it a letter: her brother has begun climbing again, ring and hunger and all, and hearing voices in his sleep.* *Yun Xi reads it twice.* “You poured his luck into her and left him the ring,” *she says.* “She is well. She has never been so well.” *She folds the letter very small.* “I understand the arithmetic, Sect Master. I only ask that when the Script tries to feed him again, you come to me first. He was a child on my stair once. I should like to be there.”",
       },
+      {
+        id: "yunxi_grow_wed_yemo",
+        anyFlag: ["wed_yemo"],
+        text: "*A black lacquer box sits on the tea table, and inside it a single fox-fire lantern burns blue through the white mist.* “From the Velvet Empress,” *Yun Xi says.* “On your marriage to her. The note says: ‘So the Fairy can see in the dark.’” *She turns her cup a full circle.* “I have hung it on the sixty-first terrace. It is very beautiful and entirely impertinent. I have sent her a sprig of mist-lotus in return, so that she knows I said so.”",
+      },
     ],
     farewells: [
       "“Go, then.” *She tucks a roasted lotus seed into your sleeve.* “Come back before it goes stale. I will know if you are late.”",
@@ -416,8 +421,8 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
       sworn: [
         "*She doesn’t rise. She holds out her hand, palm down, and waits to see whether you’ll kiss it.* *You take her wrist, turn it over and kiss the inside instead.* “…Cheat,” *she breathes, delighted.*",
         "“My Crimson Guard tell me you were seen in Azure Mist last week.” *Her smile is very sweet and very hot.* “I do hope the mist was cold, darling. I hope it was freezing.”",
-        "*She pats the warm stone beside her throne, where no one else has ever been invited to sit.* “Sit. Not there. Closer. I’m cold, and you’re the only furnace in the Gorge that talks back.”",
-        "*Ye Wan’er’s voice drifts in from the Nightingale’s Pavilion, practising scales, and Chi Lian hums one bar under her breath before she catches herself.* “Don’t. My nightingale is out of tune this morning and so, apparently, am I.” *She pours you wine.* “Sit. Distract me.”",
+        "*She pats the warm stone beside her throne, where Captain Hong is not permitted so much as to set down a cup.* “Sit. Not there. Closer. I’m cold, and you’re the only furnace in the Gorge that talks back.”",
+        "*Chi Lian is humming one of Ming Yue’s pipa songs under her breath when you wade in, and stops dead on the fourth bar.* “Don’t. It’s been stuck in my head since dawn, and I keep getting that bar wrong, and my nightingale would laugh at me for a week.” *She pours you wine.* “Sit. Distract me.”",
         "*There is a second cup warming on the rim of the spring beside hers.* “It was for a guest,” *she says airily.* “He didn’t come.” *She hands it to you.* “Hm. He’s here now. Lucky cup.”",
         "“The Bronze Bell sent spies to count how often you come.” *She is delighted.* “I had Hong catch them and set them to count properly. Fourteen visits this season. They wrote it in a little book.” *She waves the book.* “I’m keeping it.”",
       ],
@@ -468,7 +473,12 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
       {
         id: "chilian_grow_chu_exploited",
         anyFlag: ["chu_tianming_exploited"],
-        text: "*There is a jade censer on the lotus-stone that you last saw in the hands of the Bronze Bell’s grand elder.* “Chu Tianming found it in a ditch,” *Chi Lian says, deeply amused.* “By accident. A heron dropped it at his feet. He brought it to me because it had your crest on the base, from ten thousand years ago.” *She turns it in her fingers.* “He thinks he’s lucky. He thinks I’m charming. He thinks you’re a saint.” *She sets it down.* “I do so love a man who’s wrong about everything in a useful direction.”",
+        text: "*There is a jade censer on the lotus-stone that you last saw in the hands of the Bronze Bell’s grand elder.* “Chu Tianming found it in a ditch,” *Chi Lian says, deeply amused.* “By accident. A heron dropped it at his feet. He brought it to me because it had Cloudpeak’s crest on the base, an old one, worn nearly smooth.” *She turns it in her fingers.* “He thinks he’s lucky. He thinks I’m charming. He thinks you’re a saint.” *She sets it down.* “I do so love a man who’s wrong about everything in a useful direction.”",
+      },
+      {
+        id: "chilian_grow_wed_lengshuang",
+        anyFlag: ["wed_lengshuang"],
+        text: "“The Snow Queen married you on a lake.” *Chi Lian sinks to her chin in the spring.* “On ice, boy. In white. In front of everybody.” *She blows a slow line of bubbles across the water.* “I sent her a pair of red silk gloves. ‘For the lake,’ the note said. She sent them back with the fingertips cut off.” *A slow, delighted, slightly unsettled smile.* “I’ve been thinking about that for three days. Pour me some wine and help me stop.”",
       },
     ],
     farewells: [
@@ -497,7 +507,7 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
       {
         id: "chilian_n_nightingale",
         title: "The Nightingale’s Empty Stage",
-        text: "The pavilion where Ming Yue sang for six years stands empty now that her nightingale sings at Cloudpeak, and Chi Lian has forbidden anyone else to play there. Every month a string of pearls goes north with no note, and every month Ming Yue sends back a song. The demoness listens to them alone, and comes out of her chamber in a temper the court has learned not to mention.",
+        text: "Ming Yue has sung in the Nightingale’s Pavilion for six years, and Chi Lian has forbidden anyone else to play on its stage. Whenever her nightingale is away the pavilion stands empty and dark; every month she is gone a string of pearls goes after her with no note, and every month a song comes back. The demoness listens to them alone, and comes out of her chamber in a temper the court has learned not to mention.",
         minChapter: 3,
       },
       {
@@ -864,6 +874,11 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
         id: "fengzhi_grow_fang_exploited",
         anyFlag: ["fang_yi_exploited"],
         text: "*Fang Yi bows to you on the ninety-ninth stair with a ledger under each arm and goes down very fast.* “His report on the Tribunal’s accounts,” *Feng Zhi says, tapping the ledger he left.* “Unasked, as ever. He has found three embezzlers and a secret mistress.” *She looks up.* “You kept his promissory note in your sleeve. We keep a copy in Ours. He thinks you saved him, and you did, and between the two of us he will never be poor again or free again.” *A cool smile.* “Mother would have called that a very good marriage.”",
+      },
+      {
+        id: "fengzhi_grow_wed_fengling",
+        anyFlag: ["wed_fengling"],
+        text: "*A war-axe lies across her weiqi board, wrapped in a banner with very crooked stitching.* “The War-Queen’s gift, on your marriage to her,” *Feng Zhi says.* “Unpriced. She would not name a figure.” *She taps her jade seal against her lips.* “We had it appraised. It is worth nothing at market, and it is the most expensive thing in the Spire, because We cannot repay it. We find that intolerable.” *A beat.* “I have hung it in my study.”",
       },
     ],
     farewells: [
@@ -1232,7 +1247,7 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
       {
         id: "xuanji_grow_dread",
         minDread: 80,
-        text: "*Your tea is poured, but the petitioners on the pavilion steps have slipped away without waiting for theirs.* “Mm. They heard who was sitting in judgement today.” *She slides a peach slice towards you.* “No one in the Sanctuary has ever been frightened before tea, young man. Drink, and then go and be kind to someone where they can see you.”",
+        text: "*Your tea is poured, but the petitioners on the pavilion steps have slipped away without waiting for theirs.* “Mm. They heard who was sitting in judgement today.” *She slides a peach slice towards you.* “Two hundred years I have poured for petitioners, young man, and not one ever ran from the pot before. Drink, and then go and be kind to someone where they can see you.”",
       },
       // Mu Qingyang (Chapter 5) after his fall, once, by how you ended his destiny.
       {
@@ -1249,6 +1264,11 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
         id: "xuanji_grow_mu_exploited",
         anyFlag: ["mu_qingyang_exploited"],
         text: "*A pill-box arrives from Cloudpeak with the morning post, sealed with your crest and Mu Qingyang’s tidy hand: ‘For the Matron’s joints, with respect.’* *Xuan Ji opens it, sniffs, and closes it.* “Mm. Good work. He’s learned to brew for people instead of eating them.” *She sets it aside.* “A leash in the bronze and wages in his purse, and he thinks it was his own idea.” *Her eyes glint over her cup.* “I’ve kept a man’s cauldron in a cupboard for two hundred years, young man. I know a well-made cupboard when I see one.”",
+      },
+      {
+        id: "xuanji_grow_wed_huaqing",
+        anyFlag: ["wed_huaqing"],
+        text: "*A single leaf of white mulberry floats in a cup on the pavilion table, going brown at the edge.* “From the Empress,” *Xuan Ji says, pouring.* “She cut a branch for her own wedding, and sent me one leaf of it. ‘To the Matron. You will know what to do with it. I did not, twice.’” *She turns the cup.* “Mm. I do. You let it go brown slowly, and you don’t throw it away.” *She slides your tea across.* “Drink, young man. I’m feeling very fond of you both.”",
       },
     ],
     farewells: [
@@ -1559,7 +1579,7 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
         pills: { ginsengPill: 2 },
       },
       ceremony:
-        "The bamboo groves are hung with ten thousand paper lanterns, and Xiu Yin plays Song Heng’s arrays into their happiest shape, so that every path in the Sanctuary leads to the Sunken Spring. Xuan Ji comes down the grove in red, the first red she has worn in two centuries, with Yao Ling scattering petals far too enthusiastically ahead of her and Shen Lian weeping into a wine jar at the back. By custom the bride pours the groom’s tea, but she presses the pot into your hands instead and lets you pour hers. She drinks, and laughs, and announces to the whole Sanctuary: “Two hundred and thirty years, and I’ve finally married a man older than me. Mm. Took long enough.”",
+        "The bamboo groves are hung with ten thousand paper lanterns, and Xiu Yin plays Song Heng’s arrays into their happiest shape, so that every path in the Sanctuary leads to the Sunken Spring. Xuan Ji comes down the grove in red, the first red she has worn in two centuries, with Yao Ling scattering petals far too enthusiastically ahead of her and Shen Lian weeping into a wine jar at the back. By custom the bride pours the groom’s tea, but she presses the pot into your hands instead and lets you pour hers. She drinks, and laughs, and announces to the whole Sanctuary: “Two hundred and thirty years, and I’ve finally married a man who makes me feel young. Mm. Took long enough.”",
       night:
         "The pavilion’s screens fall shut one by one, and the spring beneath the floor breathes warmth up through the boards. Xuan Ji lets down her hair with a single pin and stands in the lamplight, red robe loosened at the throat, watching you with frank, unhurried appetite. “I’ve been sensible for two hundred and thirty years,” she murmurs, untying your sash with the same patient hands that pour your tea, “and I am done.” She draws you down into the warm water still half-dressed, laughing against your mouth as wet silk turns heavy and clinging, and then she stops laughing, and her fingers tighten in your hair. “Slowly,” she breathes. “I know exactly how long this should steep.”",
       morning:
@@ -1580,7 +1600,7 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
     consortTitle: "Snow Queen of the Sovereign",
     greetings: {
       aligned: [
-        "*The court falls silent as you enter; it was silent already, so it falls quieter. Queen Leng Shuang regards you from her ice throne.* “Sovereign. You may approach.” *A long pause.* “...You were going to approach regardless. We are learning that about you.”",
+        "*The court falls silent as you enter; it was silent already, so it falls quieter. Queen Leng Shuang regards you from her ice throne.* “Sovereign. You may approach.” *The water clock behind the throne drips twice.* “...You were going to approach regardless. We are learning that about you.”",
         "“Kneel…” *She stops herself mid-word, as she always does with you, and the court pretends not to notice.* “...Sit. There is a chair. We had one brought. That is all.”",
         "*She does not look up from the border reports.* “You came through the north pass. In a snowstorm. Without an escort.” *Silence.* “We disapprove. Sit down.”",
         "*Captain Ruan announces you at the hall doors, as protocol demands, and then, which protocol does not, adds the weather on the pass.* *The Queen hears it out without blinking.* “You crossed in that.” *She signs a writ without looking at it.* “The Snow Guard have opened a wager on whether you can be killed by weather. Ruan holds the book. We have not yet placed Our stake. Approach.”",
@@ -1589,7 +1609,7 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
       ],
       sworn: [
         "*The throne room is empty when you arrive; she has dismissed the court. She sits alone with her crown in her lap and says, without looking at you,* “We find the ministers tedious today.” *A pause.* “I wanted the room to myself. With you in it.”",
-        "*She removes one gauntlet, slowly, and holds out her bare hand without a word, staring straight ahead.* *You take it between yours. The Queen of Frostveil closes her eyes for exactly one breath.*",
+        "*She holds out her gauntleted hand without a word, staring straight ahead.* *You take the white starsteel between yours and breathe on it until it fogs, and inside it her fingers curl, once, against the metal. The Queen of Frostveil closes her eyes for exactly one breath.*",
         "“Ying Xue informs Us that We checked the north pass four times today.” *Her jaw is set.* “Ying Xue is to be executed.” *She is not. Ying Xue, by the door, grins.*",
         "*She is at the tall east window when you are shown in, and does not turn.* “A star fell on the far spires an hour ago. Three blasts of the Horn.” *Her breath fogs the glass.* “We wondered whether it was you arriving. It was not. We were…” *She stops, searching for the word as if it might be treason.* “…disappointed. Come and stand here.”",
         "*Ying Xue, posted at the door, announces you as ‘the weather’.* *The Queen does not punish her. She rises, crosses the empty hall and straightens your collar with one gauntleted hand, as if correcting a banner.* “Crooked,” *she says.* “Ying Xue says the same of Our crown. You are both insolent. Sit by Us.”",
@@ -1644,10 +1664,15 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
         anyFlag: ["qin_haoran_harvested"],
         text: "*The Queen is reading a quarry tally when you enter and does not look up.* “A swordsman signed on at the spires this week. Plain, decent, ordinary as bread. Han put him on a rope ladder.” *She turns a page.* “Qin Haoran. He did not know Us when he passed beneath the window. We knew him.” *Now she looks up.* “Whatever Heaven poured into him, you poured out. He digs stars now, like every honest man in Frostveil, and he is rather good at it.” *A breath.* “I laughed on the lake. I have not been sorry for it once.”",
       },
+      {
+        id: "lengshuang_grow_wed_chilian",
+        anyFlag: ["wed_chilian"],
+        text: "*A jar of the Crimson Gorge’s hottest wine stands on the arm of the ice throne, unopened, sweating in the cold.* “The Demoness,” *the Queen says.* “On your marriage to her. Her note instructs Us to drink it at once and think of her.” *She regards the jar.* “We shall drink it when We choose.” *The water clock drips twice.* “...We sent her a block of lake ice with a letter frozen in the middle. She will have to wait for it to melt. That is all.”",
+      },
     ],
     farewells: [
-      "“Go.” *A long silence.* “Return before the next snowfall. That is not a request. It is also not... an order. That is all.”",
-      "*She walks you to the citadel gate and, before the whole Snow Guard, removes her right gauntlet and touches your cheek.* “Remember the temperature,” *she says.* “I will.”",
+      "“Go.” *She looks at the window, where the snow has not started yet, as if she could hold it back by looking.* “Return before the next snowfall. That is not a request. It is also not... an order. That is all.”",
+      "*She walks you to the citadel gate and, before the whole Snow Guard, lays two gauntleted fingers against your cheek, cold as the pass.* “Remember the temperature,” *she says.* “I will.”",
       "“Give Qin Shuang Our orders: she is not to die for anyone. Give Bai Ruoxi...” *A pause.* “Our regards. She will know what We mean.”",
       "*She does not say goodbye. She watches from the highest battlement until you are a speck on the glacier, and the Snow Guard learns to keep its voice down around her for an hour after.*",
     ],
@@ -1701,7 +1726,7 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
       {
         id: "lengshuang_n_hands",
         title: "Bare Hands at Court",
-        text: "Since the pact the Queen holds court with one gauntlet off. The ministers have no idea what it means and none dares ask. Snow Guard Captain Ruan, who comes from the old highland clans, knows exactly what it means, and has been seen smiling at his post for the first time in a decade.",
+        text: "Since the pact the Queen holds court with one gauntlet off. The ministers have no idea what it means and none dares ask. Snow Guard Captain Ruan, who comes from the old highland clans, knows exactly what it means, and has been seen smiling at his post, which the Snow Guard had believed against regulations.",
         minStage: "pact",
       },
       {
@@ -1780,7 +1805,7 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
           },
           {
             label: "Have them proclaim a new prophecy: the Snow Queen’s destined consort was always the Sovereign.",
-            outcome: "The pylons hum once more, carrying a new proclamation across the glacier. “You have made Us a prophecy,” the Queen says, so coldly the windows frost. “We hate prophecies.” A long pause. “...Have it carved over the gate.”",
+            outcome: "The pylons hum once more, carrying a new proclamation across the glacier. “You have made Us a prophecy,” the Queen says, so coldly the windows frost. “We hate prophecies.” She reads it again; frost creeps round the edge of the page and stops. “...Have it carved over the gate.”",
             affection: 4,
             awe: 3,
             corruption: 5,
@@ -1879,7 +1904,7 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
           },
           {
             label: "Answer for her: the Sovereign will meet the War-Queen in her place.",
-            outcome: "Frost spreads from the Queen’s boots across the throne room. “No one answers for Us.” Then she sees your face and understands. “...You meant to make her fight you instead.” A long pause. “That is acceptable. Once.”",
+            outcome: "Frost spreads from the Queen’s boots across the throne room. “No one answers for Us.” Then she sees your face and understands. “...You meant to make her fight you instead.” The frost on the floor stops spreading, and begins, very slowly, to draw back. “That is acceptable. Once.”",
             affection: -2,
             awe: 6,
             demon: 2,
@@ -1935,7 +1960,7 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
       desc: "In Frostveil a vow sworn bare-handed on the lake cannot be broken by any winter. The Queen binds the Frost Crown to Cloudpeak, and the Snow Guard to your banner.",
       req: { affection: 66, trust: 54, stones: 4000, resources: { starsteel: 20, frost_lotus: 15 } },
       scene:
-        "Before the whole court, on the frozen lake where the stars once meant to marry her off, the Queen removes her crown, her silver mantle and both gauntlets, and stands bare-handed before her people for the first time since she took the throne; a hearth had her hand first, and only you saw it. The Snow Guard draw their starsteel blades and lay them in a ring on the ice around you. She holds out her hands; you take them; and before every noble in Frostveil she speaks the old highland words that no monarch of the domain has said aloud in three hundred years. Her fingers are ice when she begins and warm when she finishes. When she sets the crown back on her head, there is no frost on it at all.",
+        "Before the whole court, on the frozen lake where the stars once meant to marry her off, the Queen removes her crown, her silver mantle and both gauntlets, and stands bare-handed before her people for the first time since she took the throne; a hearth had her hand first, with two witnesses at the door and only you holding it. The Snow Guard draw their starsteel blades and lay them in a ring on the ice around you. She holds out her hands; you take them; and before every noble in Frostveil she speaks the old highland words that no monarch of the domain has said aloud in three hundred years. Her fingers are ice when she begins and warm when she finishes. When she sets the crown back on her head, there is no frost on it at all.",
       vowLine: "“We swear with bare hands, which no winter breaks. My crown, my blade, my cold and what warmth I have: yours. That is all.” *Then, too quietly for the court:* “That is everything.”",
     },
     wedding: {

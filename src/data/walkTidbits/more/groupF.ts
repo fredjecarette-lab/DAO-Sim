@@ -41,7 +41,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       id: "yingxue_sleeping_through",
       minAffection: 90,
       title: "Thirty-Three Nights",
-      text: "Night on the high ledge, the stars hard and close, and Ying Xue lies with her head on your knee, not asleep. “Tomb taught me to wake every hour. Check the door. Check the dark.” Sniff. “Did it four years after. In the lodge. At the Citadel. Every hour.” She is quiet a long time. “Thirty-three nights now, I sleep straight through. Counted.” Her hand finds your wrist and stays. “Only when you're in the room, Big Cat. Thought you should know.”",
+      text: "Night on the high ledge, the stars hard and close, and Ying Xue lies with her head on your knee, not asleep. “Tomb taught me to wake every hour. Check the door. Check the dark.” Sniff. “Did it four years after. In the lodge. At the Citadel. Every hour.” Sniff. Sniff. “Thirty-three nights now, I sleep straight through. Counted.” Her hand finds your wrist and stays. “Only when you're in the room, Big Cat. Thought you should know.”",
       choices: [
         { label: "Keep watch while she sleeps", tone: "right", r: 2, qi: 28, affection: 3, trust: 3, msg: "She slept on the ledge until the stars turned, and never once woke to check the dark." },
         { label: "“Every night from now on”", tone: "demon", d: 2, qi: 26, affection: 6, msg: "She sniffed that it was the greediest thing a cat had ever said, and did not argue." },
@@ -239,11 +239,11 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       minAffection: 90,
       look: "summer",
       title: "Sabre Out of Reach",
-      text: "A warm summer night on the high ledge, crickets loud, and Feng Ling unbuckles her sabre and lays it on a rock three paces away. She looks at it a long time. “Since seventeen I've slept with a hand on a hilt. Every night. Tent, ditch, throne.” She lies back on her cloak, arms behind her head, hands empty. “Tonight I'm not reaching for it.” She turns her head. “You're between me and the sabre, pretty one. That's the point. Don't move.”",
+      text: "A warm summer night on the high ledge, crickets loud, and Feng Ling unbuckles her sabre and lays it on a rock three paces away. Her hand twitches toward it once. “Since seventeen I've eaten with my back to a wall and a hilt under my palm. Every meal. Tent, ditch, throne.” She sits down with her back to the open drop and tears a flatbread in two. “Twelve banners, and not one of them has seen me eat with both hands.” She passes you half. “You're between me and the sabre, pretty one. That's the point. Eat.”",
       choices: [
-        { label: "Hold the line till dawn", tone: "right", r: 2, qi: 28, affection: 3, trust: 3, msg: "She slept with both hands open on her chest, and woke at dawn astonished to be rested." },
-        { label: "Move the sabre, lie beside her", tone: "demon", d: 2, qi: 26, affection: 6, msg: "She called it a siege tactic, laughed from the belly, and pulled you down by the collar." },
-        { label: "Trust the crickets as sentries", tone: "neutral", qi: 30, trust: 4, skillXp: { skill: "meditation", amount: 25 }, msg: "She listened to them a long while, said they were better sentries than hers, and slept." },
+        { label: "Keep watch on the drop for her", tone: "right", r: 2, qi: 28, affection: 3, trust: 3, msg: "She ate the whole flatbread with both hands, slowly, and licked her fingers like a girl at a fair." },
+        { label: "Move the sabre further, sit closer", tone: "demon", d: 2, qi: 26, affection: 6, msg: "She called it a siege tactic, laughed from the belly, and fed you the last bite herself." },
+        { label: "Trust the crickets as sentries", tone: "neutral", qi: 30, trust: 4, skillXp: { skill: "meditation", amount: 25 }, msg: "She listened to them a long while, said they were better sentries than hers, and finished her bread." },
       ],
     },
   ],
@@ -313,7 +313,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       id: "shuyao_left_hand",
       minAffection: 45,
       title: "The Left Hand",
-      text: "In the ruined shrine on the ridge an old memorial board has nearly lost its name. Shu Yao takes out a brush to repaint it, and you notice she holds it in her left hand. She notices you noticing. “Mother bound this one's left hand behind her back for a year. A girl must write with the right.” She paints a careful stroke. “In death no one binds it.” Very quietly: “Every name in the lantern hall is left-handed. No one has ever asked.”",
+      text: "In the ruined shrine on the ridge an old memorial board has nearly lost its name. Shu Yao takes out a brush to repaint it, and you notice she holds it in her left hand. She notices you noticing. “Mother bound this one's left hand behind her back for a year. A girl must write with the right.” She paints a careful stroke. “In death no one binds it.” Very quietly: “Every name in the lantern hall is left-handed. Not one ghost has noticed.”",
       choices: [
         { label: "Hold the board steady", tone: "right", r: 2, qi: 20, trust: 5, skillXp: { skill: "rites", amount: 25 }, msg: "She painted the whole name without a tremor, and said the dead would not mind which hand." },
         { label: "“I’ll read your left hand only”", tone: "demon", d: 2, qi: 22, affection: 5, msg: "Her lantern flared silver, and she wrote your name in the dust, left-handed, before she could stop herself." },
@@ -336,7 +336,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       minAffection: 90,
       look: "winter",
       title: "Go Well, A-Yao",
-      text: "Dusk on the high ledge, the last light leaving the snow, and Shu Yao folds her hands very formally. “At the door of the bridal sedan, Father set this one's veil straight and said, ‘Go well, A-Yao.’” A long pause. “No one has said it since. Four hundred years.” Her voice is barely there. “She would like the next to be you. Once. Here, at dusk, where the sun cannot see.” Her cool fingers rest on your sleeve. “If it please you, {name}.”",
+      text: "Dusk on the high ledge, the last light leaving the snow, and Shu Yao folds her hands very formally. “At the door of the bridal sedan, Father set this one's veil straight and said, ‘Go well, A-Yao.’” Her lantern dips. “No one has said it since. Four hundred years.” Her voice is thin as lantern paper. “She would like the next to be you. Once. Here, at dusk, where the sun cannot see.” Her cool fingers rest on your sleeve. “If it please you, {name}.”",
       choices: [
         { label: "“Go well, A-Yao”", tone: "right", r: 2, qi: 28, affection: 3, trust: 3, msg: "She closed her eyes as if to keep the words, and opened them only when the first star came out." },
         { label: "Promise it every dusk", tone: "demon", d: 2, qi: 26, affection: 6, msg: "Her soul-lantern flared bright as noon, and she said, trembling, that she would hold you to every one." },

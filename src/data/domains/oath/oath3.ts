@@ -64,8 +64,8 @@ export const OATH_3: Record<string, MaidenOathWriting> = {
           title: "Behind the Throne",
           text:
             "*Behind the ice throne is a door no minister has seen opened.* Beyond it lies a room of dark wood and lantern light, a fire in the hearth and a bronze cauldron smoking on the table: the only warm room in the Frozen Citadel. Through the lattice the peaks stand white and far away.\n\n" +
-            "“The highland clans swore by their fires before there were thrones,” the Queen says. “A queen three hundred years dead built this one, and sealed it, and the court forgot the door. We found it at twelve, hiding from Our uncles, and lit the hearth Ourselves.” *Her gauntlet rests on the mantel, where the stone is worn smooth by one hand.* “No one has been in it but Us. Not Ying Xue. Not anyone.”\n\n" +
-            "You lay the Jade Lotuses and the Blood Orchid on the table. She looks at them a long time. “Ying Xue told you what to bring.” *Not a question.* “Did she tell you the rest?”",
+            "“The highland clans swore by their fires before there were thrones,” the Queen says. “Queen Leng Yuhan built this one three hundred years ago, and sealed it, and the court forgot the door. We found it at twelve, hiding from Our uncles, and lit the hearth Ourselves.” *Her gauntlet rests on the mantel, where the stone is worn smooth by one hand.* “No one has been in it but Us. Not Ying Xue. Not anyone.”\n\n" +
+            "You lay the Jade Lotuses and the Blood Orchid on the table. She counts them with one gauntleted finger, the way she counts a tally of the dead, and does not touch them. “Ying Xue told you what to bring.” *Not a question.* “Did she tell you the rest?”",
         },
         {
           title: "The Hearth-Rite",

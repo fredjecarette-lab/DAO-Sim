@@ -56,7 +56,7 @@ export const WEDDING_BY: Record<string, { principal: string; consort: string }> 
     principal:
       "Hua Qian of the Blood-Lotus, who had come through your window with a knife, became your Principal Consort and Empress. She poured the wedding cups herself, both of them, and drank first, out of habit; then she laughed at herself, and drank again from yours.",
     consort:
-      "Hua Qian entered your house as a consort at night, by the door for once, under a veil the colour of plum blossom. Her old contract to kill you was burned in the wedding brazier, and she watched it all the way down.",
+      "Hua Qian entered your house as a consort at night, by the door for once, under a veil the colour of plum blossom. She fed the wedding brazier the one thing she had kept from the Blood-Lotus, a broker's jade seal, and watched it crack all the way through.",
   },
   chilian: {
     principal:
@@ -120,7 +120,7 @@ export const WEDDING_BY: Record<string, { principal: string; consort: string }> 
   },
   lengshuang: {
     principal:
-      "Queen Leng Shuang of Frostveil became your Principal Consort and Empress on terms she wrote herself. The prophecy had said she would yield to someone; she took off her gauntlet and gave you her bare hand before the whole court, and Frostveil's glacier was heard to crack a little, as if in relief.",
+      "Queen Leng Shuang of Frostveil became your Principal Consort and Empress on terms she wrote herself. The prophecy had said she would yield to someone; she held out the gauntleted hand she had bared once on the lake of the ninth snowfall, and let you take it before the whole court, and Frostveil's glacier was heard to crack a little, as if in relief.",
     consort:
       "Queen Leng Shuang entered your house as a consort and took you, that night, to the warm room Queen Leng Yuhan had built under the palace three hundred years before, which she had found at twelve and kept as her own. The annals record only that the door was closed.",
   },

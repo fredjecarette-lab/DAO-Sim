@@ -11,6 +11,7 @@ import {
 } from "../types/game";
 import { getIdleSkillLevel } from "./craftingData";
 import { getCompanionPack } from "./companions";
+import { textFlags, withStepVariant } from "../game/stepVariants";
 import { missingCostars } from "./companions/costars";
 import { layerOf } from "./cultivation/layers";
 import { ACUPOINT_ORDER, parseAcupoint } from "./cultivation/meridians";
@@ -2708,7 +2709,12 @@ function writtenBondQuest(
 ): CompanionBondQuestDef {
   // Authored personal quest from the companion's story pack comes first.
   const packQuest = getCompanionPack(companion.id)?.bondQuest;
-  if (packQuest && packQuest.steps.length > 0) return packQuest;
+  if (packQuest && packQuest.steps.length > 0) {
+    // A step may read differently after a main-story choice (step `variants`, game/stepVariants.ts).
+    if (!state || !packQuest.steps.some((st) => st.variants)) return packQuest;
+    const flags = textFlags(state);
+    return { ...packQuest, steps: packQuest.steps.map((st) => withStepVariant(st, flags)) };
+  }
   const isMale = companion.gender === "male";
   const fav = companion.favoriteThings?.[0] ?? "spirit tea";
   const peeve = companion.petPeeves?.[0] ?? "arrogant sect elders";

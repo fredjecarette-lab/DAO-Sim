@@ -239,7 +239,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       title: "The Orchid in the Crater",
       text: "On a clear night a meteor shower crosses the sky above the ridge, and Xing Lan lies on the cold grass to watch it, uncatalogued. “I was born the night one of those fell. The next spring an orchid grew in the crater, and my mother named me for it.” A streak of light crosses her face. “The Court renamed me Heaven's Daughter. I liked the orchid better.” She keeps her eyes on the sky. “I should like to be called something small. By someone.”",
       choices: [
-        { label: "Call her Lan, softly", tone: "right", r: 2, qi: 20, trust: 4, affection: 4, msg: "She went very still. Then she whispered “Lan” back to herself, as if checking the spelling." },
+        { label: "Call her Lan, softly", tone: "right", r: 2, qi: 20, trust: 4, affection: 4, msg: "Her swinging legs stopped. Then she whispered “Lan” back to herself, as if checking the spelling." },
         { label: "“I’ll call you mine”", tone: "demon", d: 2, qi: 18, affection: 6, msg: "She called that presumptuous, and moved her head onto your shoulder to argue the point." },
         { label: "Call the next star first", tone: "neutral", qi: 28, affection: 2, trust: 3, skillXp: { skill: "meditation", amount: 30 }, msg: "You called three before her. She accused you, indignant, of peeking at a draft she had not seen." },
       ],

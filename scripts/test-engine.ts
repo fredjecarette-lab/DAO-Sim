@@ -263,12 +263,16 @@ import { computeRomanceStage } from "../src/data/gameData";
 
 let passed = 0;
 const failures: string[] = [];
-function test(name: string, fn: () => void) {
+/** Async tests are awaited before the report (an unawaited one could fail unseen). */
+const pending: Promise<void>[] = [];
+function test(name: string, fn: () => void | Promise<void>) {
+  const fail = (e: unknown): void => void failures.push(`✗ ${name}\n    ${(e as Error).message.split("\n").join("\n    ")}`);
   try {
-    fn();
-    passed++;
+    const r = fn();
+    if (r && typeof (r as Promise<void>).then === "function") pending.push((r as Promise<void>).then(() => void passed++, fail));
+    else passed++;
   } catch (e) {
-    failures.push(`✗ ${name}\n    ${(e as Error).message.split("\n").join("\n    ")}`);
+    fail(e);
   }
 }
 
@@ -4560,7 +4564,7 @@ test("campaigns: each Son of Destiny's Fated Relic, the war chest, income-scaled
 });
 
 // ----------------------------------------------------------------------------- report
-costarTests().then(aiHandlerTests).then(pacingTests).then(() => {
+costarTests().then(aiHandlerTests).then(pacingTests).then(() => Promise.all(pending)).then(() => {
   for (const f of failures) console.log(f);
   console.log(`\n${passed} passed, ${failures.length} failed`);
   process.exit(failures.length ? 1 : 0);
@@ -4584,7 +4588,7 @@ test("story: closing a chapter leaves its named heirloom once, worth wearing", (
 });
 
 // The Walk (Dec 2026): rarer encounters, rewards grown to your realm, moments with the one beside you.
-import { WALK_MEMORY_FRAMES, WALK_MOMENTS, generateWalkMoment, isWalkSeenKey, memoryLately, memoryRef, walkIntimate, walkMemories, walkTidbitsFor } from "../src/data/walkMoments";
+import { WALK_MEMORY_FRAMES, WALK_MOMENTS, generateWalkMoment, isWalkSeenKey, memoryLately, memoryRef, walkIntimate, walkIntimatePool, walkMemories, walkTidbitsFor } from "../src/data/walkMoments";
 import { WALK_TIDBITS } from "../src/data/walkTidbits";
 import { WALK_REWARD_TUNING, scaleWalkChoice, walkEncounterDue, walkMessage } from "../src/game/walkRewards";
 import { generateSpiritWalkEncounter } from "../src/data/spiritWalkData";
@@ -4737,9 +4741,13 @@ test("walk: her private pictures take turns, none repeats before the rest have s
   const lover = { ...base, recruited: true, kissCount: 3, completedMilestones: Array.from({ length: LINGERIE_MIN_MILESTONES }, (_, i) => `m${i}`) };
   let st = { ...s, walkSeen: [] as string[] };
   const shown: string[] = [];
-  for (let i = 0; i < WALK_MOMENTS.intimate.length; i += 1) {
+  // The scenes that fit her this season (some are left out for a royal, a shy one, a snowbound hut in summer).
+  const eligible = walkIntimatePool(lover);
+  assert.ok(eligible.length >= 8 && eligible.length <= WALK_MOMENTS.intimate.length, `enough scenes take turns: ${eligible.length}`);
+  for (let i = 0; i < eligible.length; i += 1) {
     const m = generateWalkMoment(st, lover, 0.01, 0.5)!;
     assert.ok(m.intimate);
+    assert.ok(eligible.some((x) => `walkwith:${x.id}` === m.templateKey), `only scenes that fit her: ${m.templateKey}`);
     // Without painted art (tests run outside the app) each scene stands for its picture.
     const k = m.seenKey ?? m.templateKey!;
     assert.ok(!shown.includes(k), `no repeat before all have shown: ${k}`);
@@ -4749,6 +4757,72 @@ test("walk: her private pictures take turns, none repeats before the rest have s
   const again = generateWalkMoment(st, lover, 0.01, 0.5)!;
   assert.equal(again.seenKey ?? again.templateKey, shown[0], "then the one shown longest ago");
 });
+
+test("walk: intimate scenes leave out who and when they don't fit", () => {
+  const s = fresh();
+  const her = (id: string) => s.companions.find((c) => c.id === id)!;
+  const ids = (c: Companion, o: { road?: string; season?: "spring" | "summer" | "autumn" | "winter" }) => walkIntimatePool(c, o).map((m) => m.id);
+  assert.ok(!ids(her("huaqing"), { season: "spring" }).includes("her_silk_lamplight"), "no empress mistaken for the lord’s hospitality");
+  assert.ok(ids(her("waner"), { season: "spring" }).includes("her_silk_lamplight"));
+  assert.ok(!ids(her("linyue"), { season: "spring" }).includes("her_red_ribbon"), "no ribbon game for a shy one");
+  assert.ok(!ids(her("waner"), { season: "summer" }).includes("her_mountain_hut"), "no snowbound hut in summer");
+  assert.ok(ids(her("waner"), { season: "winter" }).includes("her_mountain_hut"));
+  assert.ok(!ids(her("waner"), { season: "winter" }).includes("her_river_night"), "no wading in a winter river");
+  const road = ids(her("waner"), { season: "spring", road: "The Salt Road" });
+  assert.ok(road.length >= 8 && !road.includes("her_red_pavilion") && !road.includes("her_ridge_dawn"), "on a journey, no ridge scenes");
+});
+
+test("while you were away: everyone has words of their own; a sovereign speaks after a walk; “Brother” waits for the oath", () => {
+  const s = fresh();
+  for (const c of s.companions) {
+    for (const k of ["fell", "rise", "level", "hunt", "walk", "quiet"] as const) {
+      const line = AWAY_VOICES[c.id]?.[k];
+      assert.ok(line && line.length > 30, `${c.id} ${k}`);
+      assert.ok(!/\{(?!realm\}|skill\}|n\}|season\}|bro\})/.test(line), `${c.id} ${k}: known placeholders only`);
+    }
+  }
+  const sov = s.companions.find((c) => c.staysInDomain)!;
+  const withHer = { ...s, walkWith: sov.id, spiritWalkSteps: 10, companions: s.companions.map((c) => (c.id === sov.id ? { ...c, recruited: true } : c)) };
+  assert.equal(buildAwaySummary(withHer, { ...withHer, spiritWalkSteps: 60 }, "1h", Date.now()).voice?.companionId, sov.id, "she walked the road with you");
+  assert.notEqual(buildAwaySummary(withHer, { ...withHer }, "1h", Date.now()).voice?.companionId, sov.id, "no walk: she is on her own throne");
+  const gw = { ...s, walkWith: "guwen", spiritWalkSteps: 0, companions: s.companions.map((c) => (c.id === "guwen" ? { ...c, recruited: true } : c)) };
+  const before = buildAwaySummary(gw, { ...gw, spiritWalkSteps: 5 }, "1h", Date.now()).voice?.text ?? "";
+  assert.ok(before.includes("Sect Master") && !/Brother|\{bro\}/.test(before), before);
+  const sworn = { ...gw, storyFlags: [...gw.storyFlags, "ms_guwen_4"] };
+  assert.ok((buildAwaySummary(sworn, { ...sworn, spiritWalkSteps: 5 }, "1h", Date.now()).voice?.text ?? "").includes("Brother"));
+});
+
+test("the world's tellings of an office or a turned thread are a woman's or a man's, dealt in turn", () => {
+  const RUMOURS = RUMOUR_BOOK;
+  const rumoursOf = rumoursOfState;
+  const s = fresh();
+  const her = s.companions.find((c) => c.gender === "female")!;
+  const him = s.companions.find((c) => c.gender === "male")!;
+  for (const kind of ["office", "unwritten"] as const) {
+    for (const side of ["women", "men"] as const) {
+      const xs = RUMOURS[kind][side];
+      assert.ok(xs.length >= 6 && xs.length <= 8, `${kind}.${side}: six to eight`);
+    }
+    const all = [...RUMOURS[kind].women, ...RUMOURS[kind].men].map((t) => t.road);
+    assert.equal(new Set(all).size, all.length, `${kind}: no telling in both pools`);
+  }
+  const events = Array.from({ length: 7 }, (_, i) => ({ key: `unwritten:${i % 2 ? him.id : her.id}`, at: 1000 + i }));
+  // Seven turns of one woman's pool: no telling twice.
+  const hers = Array.from({ length: RUMOURS.unwritten.women.length }, (_, i) => ({ key: `office:o${i}:${her.id}`, at: 1000 + i }));
+  const told = rumoursOf({ ...s, reign: { ...(s.reign ?? {}), events: hers } } as GameState).map((r) => r.road);
+  assert.equal(new Set(told).size, told.length, "no repeats within a woman's pool");
+  for (const r of told) assert.ok(RUMOURS.office.women.some((t) => r.includes(t.road.slice(-20))), "from the women's pool");
+  const mixed = rumoursOf({ ...s, reign: { ...(s.reign ?? {}), events } } as GameState);
+  for (const r of mixed) {
+    const pool = r.key.endsWith(him.id) ? RUMOURS.unwritten.men : RUMOURS.unwritten.women;
+    assert.ok(pool.some((t) => r.road.includes(t.road.slice(-20))), `${r.key}: the right pool`);
+  }
+});
+
+import { AWAY_VOICES } from "../src/data/awayVoices";
+import { buildAwaySummary } from "../src/data/awaySummary";
+import { RUMOURS as RUMOUR_BOOK } from "../src/data/rumours";
+import { rumoursOf as rumoursOfState } from "../src/game/rumours";
 
 // Walk III (Dec 2026): roads to the regions, finds on the way, li together, walking while away.
 import { WALK_ROUTES, routeFor } from "../src/data/walkRoutes";
@@ -5302,10 +5376,11 @@ test("under your shadow: a threat is settled by real strength, won deeds reach t
   st = arriveThreat(st, weak);
   assert.equal(nextThreat(st, t0 + 1000), null, "one at a time");
   const stones = st.stones;
+  st = syncReign(st, t0); // the annals already know the reign before the deed
   st = answerThreat(st);
   assert.equal(st.shadow.records.at(-1).outcome, "fled");
   assert.ok(st.stones > stones, "spoils");
-  st = syncReign(syncReign(st, t0), t0 + 1);
+  st = syncReign(st, t0 + 1);
   assert.ok(annalEntries(st).some((e) => e.key === `shadow:${t0}` && e.text.length > 10), "in the Chronicle");
   const word = rumoursOf(st).find((r) => r.key === `shadow:${t0}`);
   assert.ok(word && word.hall && word.road && !/\{(foe|region|who)\}/.test(word.hall + word.road), "told two ways");

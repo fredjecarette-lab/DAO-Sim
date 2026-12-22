@@ -73,7 +73,7 @@ export const PAIR_ARCS_B: PairArc[] = [
           {
             label: "Let them duel for it in the Martial Arena.",
             outcome:
-              "Ice against ash for an hour, until Feng Ling ends up pinned beneath a frozen sabre with the Snow Queen's knee on her chest and both of them breathing very hard. Neither moves for a long moment. “Draw,” says Leng Shuang, rising too quickly. “Draw,” agrees Feng Ling, much too quietly.",
+              "Ice against ash for an hour, until Feng Ling ends up pinned beneath a frozen sabre with the Snow Queen's knee on her chest and both of them breathing very hard. Neither moves while the snow settles on them both. “Draw,” says Leng Shuang, rising too quickly. “Draw,” agrees Feng Ling, much too quietly.",
             aAff: 3,
             bAff: 3,
             romance: "spark",
@@ -264,7 +264,7 @@ export const PAIR_ARCS_B: PairArc[] = [
           {
             label: "“We go to the Tomb. All three of us.”",
             outcome:
-              "Dugu Xue looks at you for a long time. “By the Tomb,” she says at last, which is a vow and a curse at once. Yan Ming starts packing her hammer before anybody can change their mind.",
+              "Dugu Xue looks from the broken blade on her back to you. “By the Tomb,” she says at last, which is a vow and a curse at once. Yan Ming starts packing her hammer before anybody can change their mind.",
             aTrust: 3,
             bTrust: 4,
             righteous: 1,
@@ -289,7 +289,7 @@ export const PAIR_ARCS_B: PairArc[] = [
           {
             label: "[Dread] Ask the war camp to return the Tomb's iron.",
             outcome:
-              "You send one courier to Duan Lie's quartermaster with your compliments, and three days later the Tomb's iron arrives at the Forge in a cart, with a very polite letter and nobody's saddle. Yan Ming's big laugh shakes the bellows. “No saddle? Pity. I'd have made it a hammer grip.” Dugu Xue runs a thumb over the ingots, then looks at you for a long moment. “By the Tomb. They gave it back without a fight. What did you do to them?”",
+              "You send one courier to Duan Lie's quartermaster with your compliments, and three days later the Tomb's iron arrives at the Forge in a cart, with a very polite letter and nobody's saddle. Yan Ming's big laugh shakes the bellows. “No saddle? Pity. I'd have made it a hammer grip.” Dugu Xue runs a thumb over the ingots, then looks up at you, narrow-eyed. “By the Tomb. They gave it back without a fight. What did you do to them?”",
             aAff: 3,
             bAff: 2,
             demon: 1,
@@ -669,7 +669,7 @@ export const PAIR_ARCS_B: PairArc[] = [
           {
             label: "Tear the page out before he sees it. A mercy.",
             outcome:
-              "Your hand is faster than Yan Luo's. The page goes into your sleeve, and Tie Shan, still believing in his brother, glares at the headsman and leaves. Yan Luo looks at the torn stub for a long time. “You have committed a falsification of the record, Sect Master. I have never done that in two hundred years.” He does not ask for the page back.",
+              "Your hand is faster than Yan Luo's. The page goes into your sleeve, and Tie Shan, still believing in his brother, glares at the headsman and leaves. Yan Luo runs his thumb along the torn stub, as if checking an edge. “You have committed a falsification of the record, Sect Master. I have never done that in two hundred years.” He does not ask for the page back.",
             aAff: 2,
             bTrust: -2,
             setFlag: "b_ts_yl_torn",
@@ -740,7 +740,7 @@ export const PAIR_ARCS_B: PairArc[] = [
         title: "Two Bowls",
         hook: "The gate held. Tie Shan has cooked supper for exactly two people and asked you to come and witness something.",
         scene:
-          "*In the Spirit Kitchen, after hours, two bowls of beef stew steam on a scarred table.* *Tie Shan sets one in front of Yan Luo with a thump.* “Eat.” *Yan Luo looks at it as though it were a verdict he had not expected.* “I have not been fed by another man's hand since I was a boy in the Abyss.” “Then you've been badly fed for three hundred years,” says Tie Shan. “Eat, little brother.” *The headsman's ledger is on the table between them, open to a fresh page, and his brush hovers over it for a long time.*",
+          "*In the Spirit Kitchen, after hours, two bowls of beef stew steam on a scarred table.* *Tie Shan sets one in front of Yan Luo with a thump.* “Eat.” *Yan Luo looks at it as though it were a verdict he had not expected.* “I have not been fed by another man's hand since I was a boy in the Abyss.” “Then you've been badly fed for three hundred years,” says Tie Shan. “Eat, little brother.” *The headsman's ledger is on the table between them, open to a fresh page, and his brush hovers over it until the ink dries on the tip.*",
         restHours: 20,
         choices: [
           {
@@ -831,7 +831,7 @@ export const PAIR_ARCS_B: PairArc[] = [
         title: "A Battle Already Read",
         hook: "Ling Xiao's old Cloud Legion is marching on a Cloudpeak outpost under Jiang Wuya's banner. Mo Qing has already seen how the battle ends. Ling Xiao wants to fight it anyway.",
         scene:
-          "*Over a sand-table in the war room, the oracle traces the stars and the marshal traces the ridges.* “The third cohort breaks at the river,” says Mo Qing. “It is written.” *Ling Xiao doesn't look up.* “The third cohort is commanded by Captain Wei. I promoted her. She doesn't break, she retreats in good order, and your stars can't tell the difference.” *Mo Qing goes very still, and then, slowly, smiles.* “...Seven hundred years and no one has argued with the sky on my behalf.” “I'm not arguing on your behalf. I'm arguing with you.”",
+          "*Over a sand-table in the war room, the oracle traces the stars and the marshal traces the ridges.* “The third cohort breaks at the river,” says Mo Qing. “It is written.” *Ling Xiao doesn't look up.* “The third cohort is commanded by Captain Wei. I promoted her. She doesn't break, she retreats in good order, and your stars can't tell the difference.” *Mo Qing's fingers stop tapping, and then, slowly, he smiles.* “...Seven hundred years, and this is the first time anyone has argued with the sky on my behalf.” “I'm not arguing on your behalf. I'm arguing with you.”",
         req: { minAffection: 55 },
         restHours: 28,
         choices: [
@@ -940,7 +940,7 @@ export const PAIR_ARCS_B: PairArc[] = [
           {
             label: "Add a column: what each of you wanted instead.",
             outcome:
-              "The second column takes much longer to fill. Shen Yi writes 'to choose my own sword-name'. Qingxue writes 'to lose a duel to someone who wasn't letting me win'. They look at each other's columns for a long time, and do not need to say anything.",
+              "The second column takes much longer to fill. Shen Yi writes 'to choose my own sword-name'. Qingxue writes 'to lose a duel to someone who wasn't letting me win'. They read each other's columns twice, and do not need to say anything.",
             aTrust: 4,
             bTrust: 4,
             righteous: 1,
@@ -1204,7 +1204,7 @@ export const PAIR_ARCS_B: PairArc[] = [
           {
             label: "[Renown] Offer to proclaim her innocence in your name.",
             outcome:
-              "You offer Cloudpeak's heralds: every province will hear, under your name, that Gu Qingcheng never carried folio thirty-seven, and the provinces believe what your name tells them. Hua Qing turns from the window. “You would make my error a ballad.” Qingcheng's grip on the ledger eases. “My lord, I have been a rumour for nine years. I should like, for once, to be news.” After a long silence the Empress takes out her own seal and sets it beside yours on the herald's scroll.",
+              "You offer Cloudpeak's heralds: every province will hear, under your name, that Gu Qingcheng never carried folio thirty-seven, and the provinces believe what your name tells them. Hua Qing turns from the window. “You would make my error a ballad.” Qingcheng's grip on the ledger eases. “My lord, I have been a rumour for nine years. I should like, for once, to be news.” The Empress turns her teacup a full circle on its saucer, then takes out her own seal and sets it beside yours on the herald's scroll.",
             aAff: 2,
             bAff: 4,
             righteous: 1,
@@ -1560,7 +1560,7 @@ export const PAIR_ARCS_B: PairArc[] = [
           {
             label: "Sit on the floor beside Chi Yue.",
             outcome:
-              "Ye Mo stares down at the two of you from her stolen height for a long moment. Then, with tremendous dignity, she descends, sits on the floor too, and holds out her cup. Chi Yue fills it. The council finally sits down, mostly on the floor, out of sheer bewilderment.",
+              "Ye Mo stares down at the two of you from her stolen height, her hundred clasps catching the lamplight. Then, with tremendous dignity, she descends, sits on the floor too, and holds out her cup. Chi Yue fills it. The council finally sits down, mostly on the floor, out of sheer bewilderment.",
             aAff: 3,
             bAff: 3,
             aTrust: 2,
@@ -1637,7 +1637,7 @@ export const PAIR_ARCS_B: PairArc[] = [
           {
             label: "“Keep the throne. Rule by choice, not by Script.”",
             outcome:
-              "Ye Mo is silent for a long time. Then she nods once, sharply, the way she signs decrees. “Then we will make the Abyss a court worth being bored in.” Chi Yue raises a cup to her. It is, she remarks, the first throne she has ever toasted.",
+              "Ye Mo fastens one of her clasps, then the next. Then she nods once, sharply, the way she signs decrees. “Then we will make the Abyss a court worth being bored in.” Chi Yue raises a cup to her. It is, she remarks, the first throne she has ever toasted.",
             aTrust: 3,
             bTrust: 4,
             righteous: 1,
@@ -1661,7 +1661,7 @@ export const PAIR_ARCS_B: PairArc[] = [
           {
             label: "“She's asking if you're happy, Matriarch. Answer her.”",
             outcome:
-              "The question turned back on her: Chi Yue goes very still. “...Yes,” she says at last, surprised, as though she had only just checked. “For the first time in a long while.” Ye Mo, who has never seen her old teacher surprised, sits down on the rubble beside her without a word.",
+              "The question turned back on her: The red lightning stops crawling along Chi Yue's sleeves. “...Yes,” she says at last, surprised, as though she had only just checked. “For the first time in a long while.” Ye Mo, who has never seen her old teacher surprised, sits down on the rubble beside her without a word.",
             aAff: 4,
             bAff: 3,
             aTrust: 3,
@@ -1775,7 +1775,7 @@ export const PAIR_ARCS_B: PairArc[] = [
           {
             label: "Ask Yan Luo to show her the ledger's first page.",
             outcome:
-              "His first entry, three hundred years old, is a man who stole bread. Beside it, in a younger hand, is written: ‘I did not want to.’ Shen Yi reads it, and then, carefully, writes beneath it in her own perfect hand: ‘Neither do I. That is why we must be careful.’ Yan Luo looks away for a long time.",
+              "His first entry, three hundred years old, is a man who stole bread. Beside it, in a younger hand, is written: ‘I did not want to.’ Shen Yi reads it, and then, carefully, writes beneath it in her own perfect hand: ‘Neither do I. That is why we must be careful.’ Yan Luo looks out of the window until the ink on her line is dry.",
             aTrust: 4,
             bTrust: 4,
             righteous: 2,
@@ -1899,7 +1899,7 @@ export const PAIR_ARCS_B: PairArc[] = [
           {
             label: "“Show her the new page. All of it.”",
             outcome:
-              "He tilts the astrolabe so she can see. Her star sits far from the war-god's now, burning hard and close to a warmer, steadier one, and to another, odder light that has no name at all. Dugu Xue stares for a long time and then, gruffly, says, “Good. That's better.”",
+              "He tilts the astrolabe so she can see. Her star sits far from the war-god's now, burning hard and close to a warmer, steadier one, and to another, odder light that has no name at all. Dugu Xue stares until her eyes water, and then, gruffly, says, “Good. That's better.”",
             aTrust: 4,
             bTrust: 3,
           },
@@ -1914,7 +1914,7 @@ export const PAIR_ARCS_B: PairArc[] = [
           {
             label: "Ask Mo Qing where Duan Lie's star is weakest.",
             outcome:
-              "The oracle tells you, after a long pause. Xue listens with her sword suddenly very still across her knees. “Then that's where I cut,” she says. Mo Qing sighs, the sigh of a man who has just helped write a death, and does not take it back.",
+              "The oracle tells you, after his fingers have tapped out a slow, unhappy rhythm. Xue listens with her sword suddenly very still across her knees. “Then that's where I cut,” she says. Mo Qing sighs, the sigh of a man who has just helped write a death, and does not take it back.",
             aAff: 3,
             bTrust: -1,
             demon: 2,
@@ -1941,7 +1941,7 @@ export const PAIR_ARCS_B: PairArc[] = [
           {
             label: "Pick up the blindfold and offer it back to him.",
             outcome:
-              "Mo Qing considers the cloth in your hand for a long moment, then shakes his head. “No, young master. I'll see what happens next, for once, as it happens.” Xue, unexpectedly, takes the blindfold herself and ties it round her sword hilt as a trophy.",
+              "Mo Qing touches the cloth in your hand with two fingers, then shakes his head. “No, young master. I'll see what happens next, for once, as it happens.” Xue, unexpectedly, takes the blindfold herself and ties it round her sword hilt as a trophy.",
             aTrust: 2,
             bAff: 4,
             bTrust: 3,
@@ -2021,7 +2021,7 @@ export const PAIR_ARCS_B: PairArc[] = [
           {
             label: "“She needs a reason to stay. Not a wait. A want.”",
             outcome:
-              "You carve the ghost willow into a lantern frame, and Shu Yao is asked, for once, not what she is waiting for but what she wants. She thinks for a long time. “Breakfast,” she says at last. “With the fox. Every morning. This one would like to see what she wears.” Her hands stop fading. Mei Ying laughs, cries, and is outraged about both.",
+              "You carve the ghost willow into a lantern frame, and Shu Yao is asked, for once, not what she is waiting for but what she wants. Her lantern dims and brightens while she thinks. “Breakfast,” she says at last. “With the fox. Every morning. This one would like to see what she wears.” Her hands stop fading. Mei Ying laughs, cries, and is outraged about both.",
             aAff: 4,
             bAff: 4,
             bTrust: 3,
@@ -2041,7 +2041,7 @@ export const PAIR_ARCS_B: PairArc[] = [
           {
             label: "Anchor her to yourself instead. Through Fate Sight.",
             outcome:
-              "You take the ghost's fading thread and knot it to your own. It holds instantly: Shu Yao is warm, solid, and now bound to the Sovereign, not to the fox. She is grateful in her formal way. Mei Ying stares at the knot for a long time, then smiles too brightly, and the lantern at the ghost's door is not lit that night. It is lit the next, a little defiantly.",
+              "You take the ghost's fading thread and knot it to your own. It holds instantly: Shu Yao is warm, solid, and now bound to the Sovereign, not to the fox. She is grateful in her formal way. Mei Ying's tails go still behind her as she stares at the knot; then she smiles too brightly, and the lantern at the ghost's door is not lit that night. It is lit the next, a little defiantly.",
             aAff: -3,
             bAff: 4,
             bTrust: 2,
@@ -2126,7 +2126,7 @@ export const PAIR_ARCS_B: PairArc[] = [
           {
             label: "Pull the fox-fire thread: “She already chose.”",
             outcome:
-              "You lift the thread of fox-fire that runs from Mei Ying's tail to the ghost's wrist, and it glows in the dark hall for everyone to see. Ye Mo looks at it for a long moment, then waves a gilded hand. “Keep the earrings, fox. We have been outbid.” Mei Ying does not say a word. She just takes Shu Yao's warm hand and holds on.",
+              "You lift the thread of fox-fire that runs from Mei Ying's tail to the ghost's wrist, and it glows in the dark hall for everyone to see. Ye Mo looks at it over the rim of her cup, then waves a gilded hand. “Keep the earrings, fox. We have been outbid.” Mei Ying does not say a word. She just takes Shu Yao's warm hand and holds on.",
             aAff: 4,
             bAff: 4,
             bTrust: 2,

@@ -7,18 +7,18 @@ import type { UnwrittenArc } from "./types";
 
 export const UNWRITTEN_A: UnwrittenArc[] = [
   // =====================================================================================
-  // LIN YUE: black thread, the Script's grief for Lin Feng
+  // LIN YUE: red thread with a black knot, the Script's grief for Lin Feng
   // =====================================================================================
   {
     companionId: "linyue",
-    start: "black",
+    start: "red",
     role: "the Script’s grief for Lin Feng",
-    sight: "Black and very short, knotted over a red thread that runs to Lin Feng’s gold",
+    sight: "Red, running to Lin Feng’s gold, with a black knot tied hard near her wrist",
     rumour: "“Brother says the ghost of Cloudpeak eats the luck of anyone who climbs his stair.”",
     steps: [
       {
         title: "A Lantern for a Hostage",
-        sight: "Black still, but the knot has slipped a finger’s width",
+        sight: "Red still, but the black knot has slipped a finger’s width",
         scene:
           "*Past the second watch, a small figure creeps down the gate stair with a bundle on her back and a letter crushed in her fist. Lin Yue stops dead when she sees you sitting on the broken stone lion, as if you had been waiting. You had.*\n\n“Brother wrote.” *She holds up the letter. The hand is cramped and old, not his.* “He says you keep me as a hostage against him. That the beam and the well were your doing, so I’d think I needed you. He says hostages are never allowed to leave.”\n\n*You hand her the lantern from beside you, already lit, and an oiled umbrella.*\n\n*You tell her the third step from the bottom is loose; take the left side. If the ford floods, the ferryman owes you a favour. Then you open the gate for her yourself. It is never barred to her. Not tonight, not ever.*\n\n*She stands in the gateway a long while, the lantern trembling.*\n\n“Hostages don’t get lanterns,” *she says at last, very quietly.* “Or umbrellas. Or the name of the ferryman.” *She looks at the letter, then at you.* “Why does my own brother’s letter sound less like him than you do?”\n\n*She does not take the third step. She climbs back up and sits beside you on the cold stone, bundle in her lap, until the lantern burns low.*",
         options: [
@@ -47,7 +47,7 @@ export const UNWRITTEN_A: UnwrittenArc[] = [
       },
       {
         title: "Ashes Under the Floor",
-        sight: "Black, knotted hard where it meets the red; the knot is scorched",
+        sight: "Red to Lin Feng’s gold, the black knot pulled tight again, and scorched",
         scene:
           "*Lin Yue is moving her sickroom bed to make room for forty jars when a floorboard lifts under her heel. Beneath it, laid in a neat row, are talismans: nine of them, every one burnt black from the inside.*\n\n*She brings them to you on a tray, like instruments after surgery.*\n\n“The beam. The well. The fever in my second week. The snake in the lotus bed.” *She sets them down one by one.* “Each of these burned on a night something almost happened to me. And your meridians have been strained for a month. I felt it in your pulse. I thought you were overworking.” *Her voice shakes.* “You were. Weren’t you?”\n\n*You tell her plainly. There is a night written for her. Her brother is meant to hold her while she dies, and the grief is meant to wake his blood. Everything since the gate has been Heaven trying to keep that appointment.*\n\n*She sits down hard on the edge of the bed.*\n\n“So my dying was always for him.” *Her hands curl in her lap.* “You could have sent me home. Let it happen somewhere else. Heaven would have left your mountain alone.” *She looks up.* “Why didn’t you?”\n\n*You take a tenth talisman from your sleeve, still blank, and lay it on the tray beside the others.*",
         options: [
@@ -76,7 +76,7 @@ export const UNWRITTEN_A: UnwrittenArc[] = [
       },
       {
         title: "Not Your Anchor",
-        sight: "Red and black torn loose at the knot; the free end drifts toward yours",
+        sight: "The black knot cut through; the red frays loose of Lin Feng’s gold and drifts toward yours",
         scene:
           "*Three days after the lightning, Lin Feng comes up the mountain. Whatever the wet grass left of him, Heaven has lent him one more morning of a hero’s certainty: two Lin clan elders at his back, half the outer court gathering to stare, his voice pitched to carry.*\n\n“Little Yue. Come home.” *He holds out his hand.* “That bolt was a warning. Your place was always at my side. The elders have seen it. I have seen it.”\n\n*Lin Yue walks down to him with her sleeves still tied back from the sickroom. She takes his outstretched hand, turns it over, and lays two fingers on his wrist.*\n\n“Your pulse is racing, Brother.” *She lets go.* “Senior Brother’s didn’t, when he stood under that bolt for me. I felt it afterwards. Slow as a winter river.” *Her voice never rises.* “I saw you in the crowd at the lotus rites. You weren’t running. You were waiting.”\n\n*The elders look at Lin Feng. Lin Feng looks at you, sitting on the hall steps with a cup of her terrible tonic, and finds nothing there to strike.*\n\n“I’m not your anchor,” *Lin Yue says.* “I’ll come to Azure Mist when I have something to tell you. I won’t be carried there.”\n\n*She climbs back up the steps and sits down beside you, close enough that everyone can see.*",
         options: [
@@ -107,7 +107,7 @@ export const UNWRITTEN_A: UnwrittenArc[] = [
         title: "The Diagnosis Can Wait",
         sight: "Violet, from her wrist to yours, with no knot anywhere",
         scene:
-          "*Lin Yue comes home from Azure Mist in the rain, mud to the knees, and walks straight past the gate kitchen to the herb terrace where you are waiting. She has said what she went to say. It is in her shoulders.*\n\n“He listened,” *she says.* “Mostly. Fairy Yun Xi made him.” *She sits on the terrace wall, shaking water from her sleeves.* “I told him I was Lin Yue of Cloudpeak. He didn’t know what to do with that. Neither did I, until I heard myself say it.”\n\n*Through your Fate Sight, as she speaks, the last of the black slides off her thread like an old bandage. Beneath it runs a colour that was never in any Script, from her wrist to yours, without a knot anywhere.*\n\n*She sees your face change.* “It moved. Didn’t it? Don’t tell me the ending. I asked you that already.”\n\n*You tell her only that it is no longer black. That it has turned a colour the Script has no word for.*\n\n“Then don’t tell me which.” *She takes your hand and holds it to her wet cheek.* “Tell me after the night I was meant to die. I want to have earned the diagnosis.”\n\n*At your door she lingers, her hair ribbon twisting in her fingers, then laughs at herself and steps back.* “Not tonight. That night.”",
+          "*Lin Yue comes home from Azure Mist in the rain, mud to the knees, and walks straight past the gate kitchen to the herb terrace where you are waiting. She has said what she went to say. It is in her shoulders.*\n\n“He listened,” *she says.* “Mostly. Fairy Yun Xi made him.” *She sits on the terrace wall, shaking water from her sleeves.* “I told him I was Lin Yue of Cloudpeak. He didn’t know what to do with that. Neither did I, until I heard myself say it.”\n\n*Through your Fate Sight, as she speaks, the last scrap of the black knot slides off her thread like an old bandage, and the red beneath it deepens into a colour that was never in any Script, from her wrist to yours, without a knot anywhere.*\n\n*She sees your face change.* “It moved. Didn’t it? Don’t tell me the ending. I asked you that already.”\n\n*You tell her only that it is no longer knotted, and no longer red. That it has turned a colour the Script has no word for.*\n\n“Then don’t tell me which.” *She takes your hand and holds it to her wet cheek.* “Tell me after the night I was meant to die. I want to have earned the diagnosis.”\n\n*At your door she lingers, her hair ribbon twisting in her fingers, then laughs at herself and steps back.* “Not tonight. That night.”",
         options: [
           {
             tone: "noble",
@@ -257,7 +257,7 @@ export const UNWRITTEN_A: UnwrittenArc[] = [
             label: "Tell her the door will keep until tomorrow",
             prompt: "“The door will still be there tomorrow, Tang. So will I.”",
             reply: "*She goes scarlet and rings the bell very hard to cover it.* “Tomorrow’s booked. The day after, perhaps. I’ll check the ledger.”",
-            thought: "He called me Tang. Just Tang, like the note in the swaddling. Nobody has ever said it like that.",
+            thought: "He called me Tang. Just Tang, like the note in the swaddling. As if it were a whole name. Maybe it is.",
           },
         ],
       },
@@ -450,7 +450,7 @@ export const UNWRITTEN_A: UnwrittenArc[] = [
             label: "Tell her Heaven chose the wrong puppet",
             prompt: "“Heaven picked the one woman on this mountain who hates being directed. I’d like to watch it regret that.”",
             reply: "*The colour comes back to her face, and the purr with it.* “Oh, it will regret it.” *She plucks half the torn invitation from the desk.* “I’m keeping this. For the revenge.”",
-            thought: "He handed my fear back to me as a weapon. Nobody has ever given me such a thoughtful present.",
+            thought: "Men bring me pearls. He handed my own fear back to me, sharpened. The most thoughtful present I've ever had.",
           },
           {
             tone: "intimate",
@@ -514,7 +514,7 @@ export const UNWRITTEN_A: UnwrittenArc[] = [
             tone: "noble",
             label: "Call the bow the bravest thing you’ve seen",
             prompt: "“That bow was the bravest thing I’ve ever seen anyone do with a free hand.”",
-            reply: "“Brave.” *She looks genuinely startled.* “Clever, wicked, beautiful, yes. Nobody has ever called me brave.” *She hides her face in your shoulder.* “Don’t look at me for a minute.”",
+            reply: "“Brave.” *She looks genuinely startled.* “Clever, wicked, beautiful, yes. Brave is for heroines, darling. I was written as the lesson.” *She hides her face in your shoulder.* “Don’t look at me for a minute.”",
             thought: "He called it brave. Not clever. He’s the only one who knows the difference with me.",
           },
         ],

@@ -48,7 +48,7 @@ export const DREAMS_E: Record<string, Dream> = {
     celebration: {
       title: "The Bell of Furnace Town",
       scene:
-        "*They hang it at noon from a frame of black Wastes oak in the square where her father's forge once stood, and the whole of Furnace Town is there.* *Families who drifted off to the warlords' smithies have walked back in the night with their bundles on their backs; the headman has been carried down in a chair and refuses to stay in it.* *Forty farmers stand at the front with their new ploughshares over their shoulders like a guard of honour, and every one of the crooked stamps is in the headman's field.* *The six apprentices haul the rope, red-faced and sweating and shoving each other for the front, and Yan Ming stands under the bell in a clean apron she has already got soot on.* *She reads the rim aloud first, the outside, where everyone can see: her father's name, and the town's, and the year the mountain did not take her.* *The inside she doesn't read. She glances at you, and that's enough.* “He promised you a bell,” *she tells the square, in a voice big enough for a war.* “He died before he could make it. His daughter's late. Sorry. She was busy not dying.” *The town laughs, and some of them cry, and she puts your hand on the hammer with hers.* *You strike it together.* *The note goes out over the ash fields, over the cold chimneys that are already smoking again, all the way to Emberthroat, which rumbles once, sulkily, and goes back to sleep.* *It rings a long time, and doesn't crack.* *When the hum finally fades Yan Ming throws both arms around your neck in front of everyone and kisses you hard enough to leave soot on your teeth.* “Two bells,” *she says against your mouth.* “One for my home. One for his. I'm the best smith in the world, Sovereign, and I'm never letting you forget it.”",
+        "*They hang it at noon from a frame of black Wastes oak in the square where her father's forge once stood, and the whole of Furnace Town is there.* *Families who drifted off to the warlords' smithies have walked back in the night with their bundles on their backs; the headman has been carried down in a chair and refuses to stay in it.* *Forty farmers stand at the front with their new ploughshares over their shoulders like a guard of honour, and every one of the crooked stamps is in the headman's field.* *The six apprentices haul the rope, red-faced and sweating and shoving each other for the front, and Yan Ming stands under the bell in a clean apron she has already got soot on.* *She reads the rim aloud first, the outside, where everyone can see: her father's name, and the town's, and the year the mountain did not take her.* *The inside she doesn't read. She glances at you, and that's enough.* “He promised you a bell,” *she tells the square, in a voice big enough for a war.* “He died before he could make it. His daughter's late. Sorry. She was busy not dying.” *The town laughs, and some of them cry, and she puts your hand on the hammer with hers.* *You strike it together.* *The note goes out over the ash fields, over the cold chimneys that are already smoking again, all the way to Emberthroat, which rumbles once, sulkily, and goes back to sleep.* *It rings on and on, and doesn't crack.* *When the hum finally fades Yan Ming throws both arms around your neck in front of everyone and kisses you hard enough to leave soot on your teeth.* “Two bells,” *she says against your mouth.* “One for my home. One for his. I'm the best smith in the world, Sovereign, and I'm never letting you forget it.”",
       glyph: "鐘",
       boon: "gather",
       boonLabel: "Furnace Town's honest tools",
@@ -116,7 +116,7 @@ export const DREAMS_E: Record<string, Dream> = {
             prompt: "Rest is for weaklings. I'll bet you a cask of amber ale you can't finish all hundred before dawn.",
             reply:
               "*Her eyes narrow.* “Done.” *Then she looks at the pile, at her hands, at your face.* “...You sneaky bastard. You want me to lose so I'll sleep.” *She shoves the hammer back at you.* “Fine. Winner pours. Loser sleeps first. You're pouring.”",
-            thought: "He out-schemed me with my own stubbornness. Nobody's ever managed that. I'm proud of him, the snake.",
+            thought: "He out-schemed me with my own stubbornness. Half the Ashen Wastes has tried that and broken their teeth. I'm proud of him, the snake.",
           },
         ],
       },
@@ -147,7 +147,7 @@ export const DREAMS_E: Record<string, Dream> = {
             label: "Is this what it would look like? Ours?",
             prompt: "Is this what it would look like, do you think? A little one of ours, following us both about?",
             reply:
-              "*She goes completely still, and then very red under the soot.* “Don't say things like that in the forge doorway, Sovereign.” *A long pause.* *Very quietly:* “...Louder than him. Definitely louder. And a better grip than yours.”",
+              "*Her hammer stops at the top of its swing, and she goes very red under the soot.* “Don't say things like that in the forge doorway, Sovereign.” *She sets the hammer down on the anvil, carefully, as if it might tell.* *Very quietly:* “...Louder than him. Definitely louder. And a better grip than yours.”",
             thought: "He said it so easily. I've been thinking it for a month and couldn't get it past my teeth.",
           },
         ],
@@ -180,7 +180,7 @@ export const DREAMS_E: Record<string, Dream> = {
             label: "Wash her hands first. They've earned it.",
             prompt: "Give me your hands first. They've done enough today for a hundred families.",
             reply:
-              "*She holds them out, wary, as though you might find something wrong with them.* *You wash each finger, each burn, each old callus, and she goes very quiet.* “Nobody does that.” *Her voice is thick.* “Nobody's ever... my hands are just my hands.” *She pulls you into the water by your collar before she can cry about it.*",
+              "*She holds them out, wary, as though you might find something wrong with them.* *You wash each finger, each burn, each old callus, and she goes very quiet.* “Nobody does that.” *Her voice is thick.* “I've been at the bellows since I was a girl... my hands are just my hands.” *She pulls you into the water by your collar before she can cry about it.*",
             thought: "He washed my hands like they were the precious part of me. Maybe to him they are.",
           },
         ],
@@ -261,7 +261,7 @@ export const DREAMS_E: Record<string, Dream> = {
             label: "I hear it too.",
             prompt: "I hear it too. Faint, but it's there. Two bells, both yours.",
             reply:
-              "*She looks at you a long time.* “You can't possibly.” *A pause.* “...You're lying for me.” *She kisses you, hard.* “It's the nicest lie anyone's ever told me. Don't stop.”",
+              "*She wipes her hands on her apron, slowly, looking at you.* “You can't possibly.” *A pause.* “...You're lying for me.” *She kisses you, hard.* “It's the nicest lie anyone's ever told me. Don't stop.”",
             thought: "He'd swear he heard it if I asked. He did, without being asked. That's worse. That's better.",
           },
           {
@@ -294,7 +294,7 @@ export const DREAMS_E: Record<string, Dream> = {
             label: "Put your head in her lap and refuse to move.",
             prompt: "Then I'll lie down with my head in your lap, and you can't get up without disturbing me.",
             reply:
-              "*She looks down at you, outraged.* “That's cheating.” *She doesn't move.* *After a while her fingers find your hair, and her shoulders come down for the first time in a year.* “...This is resting, then,” *she says, surprised.* “Huh. It's not as bad as I thought.”",
+              "*She looks down at you, outraged.* “That's cheating.” *She doesn't move.* *After a while her fingers find your hair, and her shoulders come down at last.* “...This is resting, then,” *she says, surprised.* “Huh. It's not as bad as I thought.”",
             thought: "Being told to rest was always my pet hate. Being trapped by him, I could get used to.",
           },
           {
@@ -310,7 +310,7 @@ export const DREAMS_E: Record<string, Dream> = {
             label: "Tell her what she built, out loud.",
             prompt: "Then rest, and let me tell you what you built this year, because you never stop long enough to hear it.",
             reply:
-              "*You tell her: forty ploughs, six apprentices, a town's forges lit, a bell that didn't crack.* *She listens with her eyes shut, very still.* *When you finish she says nothing for a long time.* “Say it again,” *she says finally.* “Slower. I want to remember it when I'm old and shouting at somebody.”",
+              "*You tell her: forty ploughs, six apprentices, a town's forges lit, a bell that didn't crack.* *She listens with her eyes shut, very still.* *When you finish she lets the forge tick and settle around you both.* “Say it again,” *she says finally.* “Slower. I want to remember it when I'm old and shouting at somebody.”",
             thought: "He listed it like a smith reading inventory. I didn't know I had that much to my name.",
           },
         ],
@@ -513,7 +513,7 @@ export const DREAMS_E: Record<string, Dream> = {
             prompt: "Read the third one aloud, with all the feeling it deserves, and pause for gasps.",
             reply:
               "*You read: ‘A triumph. The enchantress is luminous; this reviewer wept into his hat.’* *She clutches her chest at every line and gasps exactly where you pause.* “Oh, he's very perceptive, that one. I'll invite him to the opening.” *Pause.* “He's me. I'll be there anyway.”",
-            thought: "He read my forgery like a love letter. Nobody's ever played along that well. Not even me.",
+            thought: "He read my forgery like a love letter. Nine hundred years of illusions, and no audience ever played along that well. Not even me.",
           },
           {
             tone: "villain",
@@ -544,7 +544,7 @@ export const DREAMS_E: Record<string, Dream> = {
             label: "Stand by it, and say why it matters.",
             prompt: "It drags because it's the part where you're lonely, and you rush past it. Slow it down and let them feel it. I'm not taking it back.",
             reply:
-              "*The cloud stops raining.* *She turns on the sill, very slowly.* “Slow it down.” *Her voice goes plain.* “...That's the part I don't like being in.” *A long pause.* *The cloud dissolves into a little puff of violet.* “I'll rewrite it. You'll sit through every draft. That's your punishment.”",
+              "*The cloud stops raining.* *She turns on the sill, very slowly.* “Slow it down.” *Her voice goes plain.* “...That's the part I don't like being in.” *Her tail stops sweeping the sill.* *The cloud dissolves into a little puff of violet.* “I'll rewrite it. You'll sit through every draft. That's your punishment.”",
             thought: "He was right, and he said it kindly, and he didn't back down. I hate him. I'm rewriting it tonight.",
           },
           {
@@ -553,7 +553,7 @@ export const DREAMS_E: Record<string, Dream> = {
             prompt: "Open an umbrella over the papers, settle back in your chair, and wait for the weather to change.",
             reply:
               "*She watches you over her shoulder, outraged.* “You're not even sorry.” *You turn a page under the umbrella.* *The cloud, against her will, starts snowing little violet flowers instead.* “...Stop being comfortable in my sulk,” *she says, and comes and sits on the arm of your chair.*",
-            thought: "He made himself at home in my storm. Nobody's ever stayed in one long enough to see it turn.",
+            thought: "Everyone runs from my storms. He sat down in one and watched it turn.",
           },
           {
             tone: "intimate",
@@ -576,7 +576,7 @@ export const DREAMS_E: Record<string, Dream> = {
             label: "Read it, but stop if she flinches.",
             prompt: "I'll read it. If you flinch, I stop, and we try again tomorrow.",
             reply:
-              "*You read. She doesn't flinch until the last line, and then only barely, and you stop.* *She's quiet a long time.* “You stopped.” *She takes the page back.* “...Leave it in. Someone should stop, in the play. Someone should hear it and stop.” *She writes a new line in the margin, in her own hand.*",
+              "*You read. She doesn't flinch until the last line, and then only barely, and you stop.* *Her glamour flickers, just once, at the edges.* “You stopped.” *She takes the page back.* “...Leave it in. Someone should stop, in the play. Someone should hear it and stop.” *She writes a new line in the margin, in her own hand.*",
             thought: "He stopped when I flinched. Nobody stopped then. Someone will, now, every night, on my stage.",
           },
           {
@@ -681,7 +681,7 @@ export const DREAMS_E: Record<string, Dream> = {
             label: "Tell her who will be watching.",
             prompt: "They'll be the valley folk who saw your nine tails in the sky and came out of their houses to cheer. They've already seen you. They came back for more.",
             reply:
-              "*She's quiet a long time.* “They cheered.” *She'd forgotten.* “They came out into the lanes and they cheered.” *She uncurls slowly, and her tail loosens from her ankles.* “I'll remember that when the glamour drops. Not the warren. The lanes.”",
+              "*She curls tighter, chin on her knees.* “They cheered.” *She'd forgotten.* “They came out into the lanes and they cheered.” *She uncurls slowly, and her tail loosens from her ankles.* “I'll remember that when the glamour drops. Not the warren. The lanes.”",
             thought: "He gave me a better memory to hold. I didn't know I had one about strangers.",
           },
           {
@@ -749,7 +749,7 @@ export const DREAMS_E: Record<string, Dream> = {
             prompt: "Start applauding loudly before she's even begun, and call for an encore.",
             reply:
               "*She stops dead in her pool of light.* “I haven't started.” *You keep clapping.* *She bursts out laughing, and the light-robe flickers.* “You ruin everything, you dreadful man.” *She jumps down off the stage, straight into your lap.* “Fine. Skip to the encore. It's my favourite part anyway.”",
-            thought: "He clapped before I'd done a thing. Nobody's ever applauded me for just walking on.",
+            thought: "He clapped before I'd done a thing. Nine hundred years of encores, and he applauded the entrance.",
           },
           {
             tone: "noble",
@@ -911,7 +911,7 @@ export const DREAMS_E: Record<string, Dream> = {
         ask: "The first letter goes to a soldier at a mountain pass, three days' walk. Ghosts drift slowly. Walk it with me.",
         need: { kind: "time" },
         scene:
-          "*It takes three days because she insists on walking, feet on the ground, the whole way.* *She stumbles on the first morning and lets you catch her elbow, and by the third she only reaches for your sleeve on the steep parts.* *At Greywater Pass a soldier in rusted armour stands at attention in the wind, as he has for two hundred years, waiting for a recall that never came.* *The general who should have sent it sleeps in Cloudpeak's lantern hall. Shu Yao asked him, and he dictated the order himself, gruffly, and signed it with a ghost's cold thumb.* *She bows to the soldier with four hundred years of courtesy and holds out the lantern.* “Forgive the delay. Your orders.” *He reads them twice. Then he salutes, and his shoulders come down as if someone had lifted a pack from them, and he is not there any more: only a small light rising, and the wind.* *Shu Yao stands very still for a long time.* “So that is what it looks like,” *she says at last.* “From outside.” *She turns to you, and her cold hand finds yours.* “It is very beautiful. This one did not know.”",
+          "*It takes three days because she insists on walking, feet on the ground, the whole way.* *She stumbles on the first morning and lets you catch her elbow, and by the third she only reaches for your sleeve on the steep parts.* *At Greywater Pass a soldier in rusted armour stands at attention in the wind, as he has for two hundred years, waiting for a recall that never came.* *The general who should have sent it sleeps in Cloudpeak's lantern hall. Shu Yao asked him, and he dictated the order himself, gruffly, and signed it with a ghost's cold thumb.* *She bows to the soldier with four hundred years of courtesy and holds out the lantern.* “Forgive the delay. Your orders.” *He reads them twice. Then he salutes, and his shoulders come down as if someone had lifted a pack from them, and he is not there any more: only a small light rising, and the wind.* *Shu Yao's lantern burns down a finger's width before she speaks.* “So that is what it looks like,” *she says at last.* “From outside.” *She turns to you, and her cold hand finds yours.* “It is very beautiful. This one did not know.”",
       },
       {
         title: "A Sorting Room for the Dead",
@@ -989,7 +989,7 @@ export const DREAMS_E: Record<string, Dream> = {
             label: "It's not listing. It's leaning towards you.",
             prompt: "It's not listing. It's leaning towards you, like everything else in this hall.",
             reply:
-              "*There is a long pause, and then the sound you have learned is a ghost trying not to laugh.* “That was very nearly a joke, Sovereign.” *She sets the lantern down very gently.* “...It may stay in the batch. For its manners.”",
+              "*The lantern flame bends once, sideways, and then comes the sound you have learned is a ghost trying not to laugh.* “That was very nearly a joke, Sovereign.” *She sets the lantern down very gently.* “...It may stay in the batch. For its manners.”",
             thought: "He made a lantern lean towards me with a sentence. My father would have thrown him out of the shop. I let him stay.",
           },
           {
@@ -997,7 +997,7 @@ export const DREAMS_E: Record<string, Dream> = {
             label: "Ask her to show you, from the start.",
             prompt: "Then show me properly, from the first cut, the way your father showed you. I'd like to learn it right.",
             reply:
-              "*She hesitates, then sits beside you and puts her cold hands over yours on the knife.* “Along the grain. Let the wood decide.” *She guides you through a whole lantern, frame to paper, without a word more than she needs.* *It stands perfectly straight.* *She looks at it for a long time.* “He would have said it was adequate,” *she says.* “From him, that was love.”",
+              "*She hesitates, then sits beside you and puts her cold hands over yours on the knife.* “Along the grain. Let the wood decide.” *She guides you through a whole lantern, frame to paper, without a word more than she needs.* *It stands perfectly straight.* *She turns it in her cold hands, testing every joint by touch.* “He would have said it was adequate,” *she says.* “From him, that was love.”",
             thought: "His hands under mine, the way my father's were over mine. The shop is not empty any more.",
           },
           {
@@ -1094,7 +1094,7 @@ export const DREAMS_E: Record<string, Dream> = {
             label: "Argue: the Tribunal never deserved privacy.",
             prompt: "He was a Tribunal enforcer. The Tribunal read everyone's letters. Why should his be sacred?",
             reply:
-              "*She is quiet a long time.* “Because the Tribunal read everyone's letters, Sovereign.” *She takes the letter gently from the table.* “If this one reads his, then the post is the Tribunal with lanterns.” *She softens.* “You are angry for me. I know. Be angry at the Tribunal. Not at a daughter's grief.”",
+              "*Her lantern dims, then steadies.* “Because the Tribunal read everyone's letters, Sovereign.” *She takes the letter gently from the table.* “If this one reads his, then the post is the Tribunal with lanterns.” *She softens.* “You are angry for me. I know. Be angry at the Tribunal. Not at a daughter's grief.”",
             thought: "He wanted to break the rule for me. I love him for wanting to. I love him more for listening when I said no.",
           },
           {
@@ -1118,7 +1118,7 @@ export const DREAMS_E: Record<string, Dream> = {
             label: "Tell her she'd have found her own way.",
             prompt: "You'd have stopped. Perhaps later. But you were the one who sent the letter. I only stood beside you.",
             reply:
-              "*She considers this for a long time, the way she considers lantern paper.* “Perhaps.” *A small, dry pause.* “Later is a very long time, for a ghost.” *She leans her head on your shoulder.* “But thank you. For giving the credit to the bride. That is what this one would like to do for all of them.”",
+              "*She considers this the way she considers lantern paper, holding it up to the light.* “Perhaps.” *A small, dry pause.* “Later is a very long time, for a ghost.” *She leans her head on your shoulder.* “But thank you. For giving the credit to the bride. That is what this one would like to do for all of them.”",
             thought: "He gave the letter back to me. Every lantern I send now, I will try to give back the same way.",
           },
           {
@@ -1267,7 +1267,7 @@ export const DREAMS_E: Record<string, Dream> = {
             label: "Watch her with the child, and say so.",
             prompt: "Stand back and watch the two of them, and tell her afterwards what you saw.",
             reply:
-              "*When the girl has gone you tell her: that she was kind, and patient, and had ink on her thumbs, and looked like a woman with a trade and a life.* *Shu Yao listens without moving.* “...A life,” *she repeats.* *She looks at her inky thumbs a long time.* “Yes. That is what this one has now. Isn't it.”",
+              "*When the girl has gone you tell her: that she was kind, and patient, and had ink on her thumbs, and looked like a woman with a trade and a life.* *Shu Yao listens without moving.* “...A life,” *she repeats.* *She rubs at the ink on her thumbs. It doesn't come off. She stops trying.* “Yes. That is what this one has now. Isn't it.”",
             thought: "A woman with a trade and a life. He said it like a description, not a miracle. Perhaps it is no longer a miracle.",
           },
         ],
@@ -1349,7 +1349,7 @@ export const DREAMS_E: Record<string, Dream> = {
         ask: "The village will sell us its old threshing barn for a hall. This one insists on paying a fair price, and then some.",
         need: { kind: "stones" },
         scene:
-          "*The negotiation in the headman's house is the strangest you have ever witnessed.* *The village elders, mortified to be paid at all by a lady from the clouds, name a low price. Shen Yi, by the rites of fair dealing, names a higher one. They name a lower. She names a higher.* *It goes on for an hour, with great courtesy on all sides, the price climbing and falling like a crane on the wind, until Li Dahe's widow, who has said nothing, sets down her tea.* “Pay what's fair, girl. Then come to dinner.” *Shen Yi goes very still. Then she bows, lower than the rites require, and pays exactly what is fair.* *The barn smells of old rice straw and swallows. She walks it end to end, measuring with her strides, and marks the training floor on the beaten earth with the point of her scabbard.* *You sweep. She lets you, and then corrects your sweeping, and then takes the broom.* *At the widow's table that night she eats very carefully and says almost nothing, and when the widow refills her bowl without asking, Shen Yi has to look at the ceiling for a while.*",
+          "*The negotiation in the headman's house is the strangest you have ever witnessed.* *The village elders, mortified to be paid at all by a lady from the clouds, name a low price. Shen Yi, by the rites of fair dealing, names a higher one. They name a lower. She names a higher.* *It goes on for an hour, with great courtesy on all sides, the price climbing and falling like a crane on the wind, until Li Dahe's widow, who has said nothing, sets down her tea.* “Pay what's fair, girl. Then come to dinner.” *Shen Yi's perfect posture forgets itself for one breath. Then she bows, lower than the rites require, and pays exactly what is fair.* *The barn smells of old rice straw and swallows. She walks it end to end, measuring with her strides, and marks the training floor on the beaten earth with the point of her scabbard.* *You sweep. She lets you, and then corrects your sweeping, and then takes the broom.* *At the widow's table that night she eats very carefully and says almost nothing, and when the widow refills her bowl without asking, Shen Yi has to look at the ceiling for a while.*",
       },
       {
         title: "Forty Wooden Swords",
@@ -1434,7 +1434,7 @@ export const DREAMS_E: Record<string, Dream> = {
             label: "Take her hands and pull the splinters out.",
             prompt: "Give me your hands. Every splinter. You can carve again after.",
             reply:
-              "*She surrenders them with visible reluctance.* *You draw the splinters out one by one, and with each one she says, quite formally,* “Thank you,” *and then, by the twelfth,* “...This one did not realise there were so many.” *When you're done she leaves her hands in yours a long time.* “The Pavilion taught that pain was a lesson,” *she says.* “It was only pain.”",
+              "*She surrenders them with visible reluctance.* *You draw the splinters out one by one, and with each one she says, quite formally,* “Thank you,” *and then, by the twelfth,* “...This one did not realise there were so many.” *When you're done she leaves her hands in yours, palms up, as if awaiting inspection.* “The Pavilion taught that pain was a lesson,” *she says.* “It was only pain.”",
             thought: "Twelve splinters. Twelve thank-yous. I counted. He was very gentle. The Pavilion was not.",
           },
           {
@@ -1474,7 +1474,7 @@ export const DREAMS_E: Record<string, Dream> = {
             label: "Ask her the last question, gently.",
             prompt: "Why don't you smile? I'd like to hear your answer too.",
             reply:
-              "*She is quiet a long time.* “The Pavilion taught that a sword-saint's face should give nothing away. This one practised until it gave nothing.” *She looks at the sheet.* “A child noticed in one morning.” *Very slowly, she tries.* *It comes out crooked and real.* “...Was that correct?” *You tell her it was perfect.* “Then this one will practise the other way.”",
+              "*She folds her hands into her sleeves, the sword-saint's way, and then unfolds them.* “The Pavilion taught that a sword-saint's face should give nothing away. This one practised until it gave nothing.” *She looks at the sheet.* “A child noticed in one morning.” *Very slowly, she tries.* *It comes out crooked and real.* “...Was that correct?” *You tell her it was perfect.* “Then this one will practise the other way.”",
             thought: "He asked the hardest question kindly, and I answered it. Then I smiled. It felt like loosening a ribbon.",
           },
           {
@@ -1539,7 +1539,7 @@ export const DREAMS_E: Record<string, Dream> = {
             label: "Point out she went in too, eventually.",
             prompt: "I'll plead guilty, but the record should show that the master herself was in the river within the hour.",
             reply:
-              "*She goes very still, and then very pink.* “The master went in to supervise.” *You note that the master was supervising from underneath a water fight.* “...The record will reflect that the master was ambushed.” *She tears the grievance neatly in half.* “By forty children. And her husband. Who will be doing extra forms tomorrow.”",
+              "*She sits very straight, as if for an inspection, and goes very pink.* “The master went in to supervise.” *You note that the master was supervising from underneath a water fight.* “...The record will reflect that the master was ambushed.” *She tears the grievance neatly in half.* “By forty children. And her husband. Who will be doing extra forms tomorrow.”",
             thought: "I was in the river. I was laughing. He saw. The grievance is withdrawn. The forms are not.",
           },
           {
@@ -1547,7 +1547,7 @@ export const DREAMS_E: Record<string, Dream> = {
             label: "Defend it: they needed to be children.",
             prompt: "They're children, not Pavilion saints. One afternoon of being children won't hurt the third form.",
             reply:
-              "*Her jaw tightens.* “This one knows they are not saints. She was one.” *A long pause.* “...And no one ever let her go swimming.” *She looks at the grievance differently.* “You may be right. This one dislikes it.” *She refolds it carefully.* “Grievance amended. Swimming on the last day of every month. With the master's permission. Which she grants.”",
+              "*Her jaw tightens.* “This one knows they are not saints. She was one.” *She squares the grievance against the edge of the desk.* “...And no one ever let her go swimming.” *She looks at the grievance differently.* “You may be right. This one dislikes it.” *She refolds it carefully.* “Grievance amended. Swimming on the last day of every month. With the master's permission. Which she grants.”",
             thought: "He argued and he was right. I was angry for the foundling who never swam. Now forty children will, every month.",
           },
         ],
@@ -1563,7 +1563,7 @@ export const DREAMS_E: Record<string, Dream> = {
             label: "Sign yours beside it. Nothing above.",
             prompt: "Then let me sign mine beside it, not above, so it doesn't look alone.",
             reply:
-              "*She slides a fresh sheet across.* *You sign next to her name, too heavy, as always.* *She looks at the two signatures side by side for a long time.* “It does not look missing any more,” *she says quietly.* “It looks accompanied.” *She keeps that sheet, and throws out every perfect one.*",
+              "*She slides a fresh sheet across.* *You sign next to her name, too heavy, as always.* *She looks at the two signatures side by side, measuring the space between them with one fingertip.* “It does not look missing any more,” *she says quietly.* “It looks accompanied.” *She keeps that sheet, and throws out every perfect one.*",
             thought: "Accompanied, not ruled. Two names, one line. It is the shape of the life I chose.",
           },
           {
@@ -1679,7 +1679,7 @@ export const DREAMS_E: Record<string, Dream> = {
             label: "Tell her the boy leading forms is her verdict.",
             prompt: "Li Dahe's son is leading your forms this morning. That's your verdict on everything the Tribunal did, walking around in a white robe.",
             reply:
-              "*She is quiet a long time, listening to the faint calls drifting up from the arena.* “His son,” *she says.* “Leading the third form, at dawn.” *Her hand finds yours on the blanket.* “This one did not think of it that way.” *She closes her eyes.* “She will lie in, then. The verdict does not need her this morning.”",
+              "*She lies listening to the faint calls drifting up from the arena.* “His son,” *she says.* “Leading the third form, at dawn.” *Her hand finds yours on the blanket.* “This one did not think of it that way.” *She closes her eyes.* “She will lie in, then. The verdict does not need her this morning.”",
             thought: "My verdict, walking about in a white robe and calling the forms. Better than any sentence I ever passed.",
           },
         ],
@@ -1787,11 +1787,11 @@ export const DREAMS_E: Record<string, Dream> = {
     title: "A History Anyone May Read",
     goal: "To write the true history of Cloudpeak in plain ink that binds nothing and print it for every village schoolroom, to learn whether her words alone can make anyone believe.",
     opening:
-      "*Some weeks after the blot lifted, Qing Mo sets a single sheet before you, written with the cheap reed pen she has used ever since.* “A confession, Sovereign.” *She folds her hands.* “For six hundred years my ink made the world believe me. I never had to write well. I only had to write.” *She taps the sheet.* “The Annals hold your name now. Perhaps three people alive can read the Annals, and two of them are me.” *A dry pause.* “I should like to write your history. Cloudpeak's, from the first stone to last week, in plain ink, for anyone. Print it. Send it to every village with a schoolroom. And find out whether I can make one farmer believe a single word without star-dust.” *She looks away, faintly pink.* “Strictly speaking, it's vanity. I've never had a reader who wasn't the Tribunal. You'll be my primary source. It will take weeks, and I shall be insufferable.”",
+      "*Some weeks after the blot on the first page gave up what it would, Qing Mo sets a single sheet before you, written with the cheap reed pen she has used ever since.* “A confession, Sovereign.” *She folds her hands.* “For six hundred years my ink made the world believe me. I never had to write well. I only had to write.” *She taps the sheet.* “The Annals hold the truth about Cloudpeak now, or the start of it. Perhaps three people alive can read the Annals, and two of them are me.” *A dry pause.* “I should like to write your history. Cloudpeak's, from the first stone to last week, in plain ink, for anyone. Print it. Send it to every village with a schoolroom. And find out whether I can make one farmer believe a single word without star-dust.” *She looks away, faintly pink.* “Strictly speaking, it's vanity. I've never had a reader who wasn't the Tribunal. You'll be my primary source. It will take weeks, and I shall be insufferable.”",
     steps: [
       {
         title: "Interviewing the Primary Source",
-        ask: "Evenings, Sovereign. I have ten thousand years of primary source to interview, and I mean to footnote all of it.",
+        ask: "Evenings, Sovereign. You know this mountain's history better than any archive I've read, and I mean to footnote all of it.",
         need: { kind: "time" },
         scene:
           "*Every evening for a month you sit in the east wing while the lamps burn down and Qing Mo questions you with the relentless courtesy of a magistrate.* *The founding of Cloudpeak. The first disciples. The night it burned.* *She writes it all with the reed pen, fast and small, and stops you every third sentence for a date, a name, a corroborating source.* “There are no corroborating sources,” *you point out.* “They were all erased.” *She looks up.* “Then I'll footnote that.” *On the twelfth night you mention, in passing, that the founder of Cloudpeak was very bad at tea and drank it anyway.* *She stops writing.* *Then she writes it down, and crosses it out, and sits looking at it.* “That isn't history,” *she says.* “It's only a man who was bad at tea.” *A long silence.* *She writes it back in, very carefully, beside the crossing-out.* “The Tribunal's histories never had a single person in them who was bad at anything,” *she says quietly.* “That's how you could tell they were lies.” *She dips the pen.* “Tell me what else he was bad at. All of it. Slowly.”",
@@ -1815,7 +1815,7 @@ export const DREAMS_E: Record<string, Dream> = {
         ask: "Paper, binders, carts and carvers' wages. Ten thousand copies is a great deal of paper, and a great many stones.",
         need: { kind: "stones" },
         scene:
-          "*She keeps the accounts in a ledger of her own design, every stone recorded to the copper, and argues with the paper merchants in the formal cadences of the Upper Court until they lower their prices out of sheer exhaustion.* *The carvers are paid weekly, in advance, which they find deeply suspicious until the third week.* *The price of the History, she decides, is nothing: free to every schoolroom, every temple and every village headman who asks.* *Then the binding begins.* *Disciples come up to the east wing in the evenings to help, more of them every night, and the whole floor fills with the hush of needles through paper.* *You sit beside her stitching spines until your fingers ache.* *Near midnight she pulls one finished copy from the pile, opens it to the first leaf, and writes something on it with her reed pen, shielding the page with her arm.* “The dedication,” *she says.* “You're not allowed to read it.” *You ask when.* “When it's printed. Strictly speaking, primary sources shouldn't see their own citations in draft.” *She closes the book.* *You notice she has gone pink to the tips of her ears, and that she keeps her hand flat on the cover for a long time.*",
+          "*She keeps the accounts in a ledger of her own design, every stone recorded to the copper, and argues with the paper merchants in the formal cadences of the Upper Court until they lower their prices out of sheer exhaustion.* *The carvers are paid weekly, in advance, which they find deeply suspicious until the third week.* *The price of the History, she decides, is nothing: free to every schoolroom, every temple and every village headman who asks.* *Then the binding begins.* *Disciples come up to the east wing in the evenings to help, more of them every night, and the whole floor fills with the hush of needles through paper.* *You sit beside her stitching spines until your fingers ache.* *Near midnight she pulls one finished copy from the pile, opens it to the first leaf, and writes something on it with her reed pen, shielding the page with her arm.* “The dedication,” *she says.* “You're not allowed to read it.” *You ask when.* “When it's printed. Strictly speaking, primary sources shouldn't see their own citations in draft.” *She closes the book.* *You notice she has gone pink to the tips of her ears, and that she keeps her hand flat on the cover, as if it might otherwise open itself.*",
       },
       {
         title: "The First Reading",
@@ -1895,7 +1895,7 @@ export const DREAMS_E: Record<string, Dream> = {
             label: "Ask her the same question back.",
             prompt: "I'll answer if you do. What did you think, when you saw me at the gate?",
             reply:
-              "*She is silent for a long time.* *Then she turns her own page so you can read it, an old sheet she has evidently kept, dated the day she arrived.* *In her finest hand it says: The Sect Master is impossible. I should like to know him for a very long time.* *She turns it back.* “Primary source,” *she says.* “I've never shown it to anyone.”",
+              "*She caps her ink, which she never does mid-conversation.* *Then she turns her own page so you can read it, an old sheet she has evidently kept, dated the day she arrived.* *In her finest hand it says: The Sect Master is impossible. I should like to know him for a very long time.* *She turns it back.* “Primary source,” *she says.* “I've never shown it to anyone.”",
             thought: "I showed him the page from my first day. My hand, before I knew him. It was right even then.",
           },
         ],
@@ -2024,7 +2024,7 @@ export const DREAMS_E: Record<string, Dream> = {
             label: "Ask how many pages today.",
             prompt: "How many pages today?",
             reply:
-              "*She doesn't need to check.* “Two thousand, one hundred and forty.” *She says it the way she once said eleven thousand, four hundred and six, and then hears herself.* *A long pause.* “I used to keep a count of the things I erased,” *she says quietly.* “Now I'm counting pages people will read.” *She looks at her black hands.* “It's a much better number.”",
+              "*She doesn't need to check.* “Two thousand, one hundred and forty.” *She says it the way she once said eleven thousand, four hundred and six, and then hears herself.* *She lays the reed pen crosswise on the page, her mark for a passage to revisit.* “I used to keep a count of the things I erased,” *she says quietly.* “Now I'm counting pages people will read.” *She looks at her black hands.* “It's a much better number.”",
             thought: "I counted corrections for six hundred years. Now I count pages printed. The same habit, finally put to good use.",
           },
         ],
@@ -2075,7 +2075,7 @@ export const DREAMS_E: Record<string, Dream> = {
             label: "Read it, then put the book down gently.",
             prompt: "Read it in silence. Then close the book, set it aside very gently, and hold out your hand to her.",
             reply:
-              "*The dedication is one line: For the man who was bad at tea ten thousand years ago, and still is, and who taught me that a history is only worth writing if there are people in it.* *When you hold out your hand she takes it without a word, and lets you draw her down.* “I nearly wrote three pages,” *she whispers against your mouth.* “I cut it to one line. It's the best editing I've ever done.”",
+              "*The dedication is one line: For the founder, who was bad at tea, and for the man who still is, and who taught me that a history is only worth writing if there are people in it.* *When you hold out your hand she takes it without a word, and lets you draw her down.* “I nearly wrote three pages,” *she whispers against your mouth.* “I cut it to one line. It's the best editing I've ever done.”",
             thought: "One line, after three pages of drafts. He read it in silence and held out his hand. That was the review I wanted.",
           },
           {
@@ -2116,7 +2116,7 @@ export const DREAMS_E: Record<string, Dream> = {
             label: "Tell her you only hear her voice in it anyway.",
             prompt: "Whoever reads it, I hear your voice. I sat through every one of those sentences being written.",
             reply:
-              "*She goes very still.* “...Every one.” *She looks down at the proof under her arm.* “You did. Every night for a month.” *Her shoulder settles against yours.* “Then it doesn't matter who stresses what.” *A pause.* “It still matters a little. But much less.”",
+              "*Her pen stops on the proof mid-stroke and leaves a small blot she does not correct.* “...Every one.” *She looks down at the proof under her arm.* “You did. Every night for a month.” *Her shoulder settles against yours.* “Then it doesn't matter who stresses what.” *A pause.* “It still matters a little. But much less.”",
             thought: "He hears my voice in my sentences. That's what a book is for. I'd forgotten in my indignation.",
           },
           {
@@ -2176,7 +2176,7 @@ export const DREAMS_E: Record<string, Dream> = {
       },
       {
         stage: 1,
-        text: "Page one hundred and six. You were bad at tea ten thousand years ago. You're bad at it now. I've written both down. The continuity is very moving.",
+        text: "Page one hundred and six. The founder was bad at tea. So are you. I've written both down. The continuity is very moving.",
         thought: "I laughed out loud alone in the east wing. The guards came to check. I've never been checked on for laughing.",
       },
       {

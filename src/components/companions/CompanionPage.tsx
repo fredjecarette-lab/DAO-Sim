@@ -216,7 +216,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
   const affShort = c.gender === "male" ? "Brotherhood" : "Aff";
 
   /* ---------- recruitment (gate visitors) */
-  const recruitSteps = getCompanionRecruitSteps(c, realmStatus);
+  const recruitSteps = getCompanionRecruitSteps(c, realmStatus, gameState.storyFlags);
   const recruitStepIdx = gameState.recruitProgress[c.id] ?? 0;
   const currentRecruitStep = recruitSteps[recruitStepIdx];
   const recruitReqs: { label: string; met: boolean; item?: ReqItem }[] = [];

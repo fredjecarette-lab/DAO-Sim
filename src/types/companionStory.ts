@@ -26,6 +26,35 @@ export interface CompanionRelation {
   note: string;
 }
 
+/**
+ * A recruit step as it reads once a story flag is set (e.g. how a main-story choice ended for her). The first
+ * variant whose flag is set wins; the fields it leaves out keep the step's base text (src/game/stepVariants.ts).
+ */
+export interface RecruitStepVariant {
+  flag: string;
+  desc?: string;
+  dialogueLine?: string;
+  replyLine?: string;
+  innerThought?: string;
+}
+
+/**
+ * A tale step as it reads once a story flag is set (same rule as RecruitStepVariant). The flag `past_revealed`
+ * (PAST_REVEALED) matches once the court knows who he was, for a step written twice: hinting before ch9_b6, open after.
+ */
+export interface BondStepVariant {
+  flag: string;
+  storyPrompt?: string;
+  completionReply?: string;
+  innerThought?: string;
+}
+
+/** The arrival scene as it reads once a story flag is set (first set flag wins). */
+export interface ArrivalVariant {
+  flag: string;
+  text: string;
+}
+
 export interface CompanionStoryPack {
   id: string;
   /** Real age in years (all romanceable companions are adults). */
@@ -57,6 +86,8 @@ export interface CompanionStoryPack {
   // --- Story ---
   /** Scene shown when she arrives at the Mountain Gate (2–4 sentences). */
   arrivalScene: string;
+  /** The arrival scene after a main-story choice that changes how she comes (first set flag wins). */
+  arrivalVariants?: ArrivalVariant[];
   /** Recruitment steps (same requirement fields as the roster). Omit for domain sovereigns. */
   recruitSteps?: RecruitQuestStep[];
   /** Personal story quest, 3–5 steps, unlocked after recruiting (or courting a sovereign). */

@@ -246,7 +246,7 @@ const SOVEREIGN_HOMECOMING: Record<string, string> = {
   lengshuang: "Leng Shuang does not slow as the gate guards kneel; she only lifts two fingers, and they rise. “Frostveil has knelt to many men,” she says, quietly enough that only you hear. “It has stood beside one.” She lays her hand on your sleeve before her court, and leaves it there. “We would have them see that.”",
   fengling: "Feng Ling looks down the long road of grey banners and counts them under her breath, the way she counts everything that was paid for. “The widows hang them now,” she says. “Not for war. For you.” Her jaw tightens. “I told them what you are. They said they knew already. They said it as if it were a good thing.”",
   yemo: "Ye Mo slips her hand into yours at the foot of the lantern stair, where her whole court can see, and smiles the slow smile her ministers fear. “Every cipher in this city was rewritten in a week,” she murmurs. “Do you know what the new one is for ‘safe’? Your name.” She is not joking. She rarely is.",
-  huaqing: "Hua Qing stands at the cloud-shore with the wind in her sleeves and looks at the Citadel as if seeing it for the first time. “Three thousand years of verdicts,” she says. “And the people here are watching you as if you were the first one ever fair.” She glances at you sidelong. “Perhaps you are. A widow learns to tell. I chose again; I chose well.”",
+  huaqing: "Hua Qing stands at the cloud-shore with the wind in her sleeves and looks at the Citadel the way she reads a memorial she means to sign. “Three thousand years of verdicts,” she says. “And the people here watch you as if they had never once been judged fairly.” She glances at you sidelong. “Perhaps you are. A widow learns to tell. I chose again; I chose well.”",
   xinglan: "Xing Lan looks up at the broken ring of the Court and smiles at what is not written there. “The stargazers used to read destinies off that sky,” she says. “Now they read the weather, and argue about it, and are happy.” She draws a line between two stars with her fingertip and ends it on you. “There. A chart no one wrote for us.”",
   chiyue: "Chi Yue stands at the last page of the road, where the sky’s red wound hangs, and does not look at it. She looks at you. “Every soldier the Echo Tide ever raised was written,” she says. “The ones who stayed weren’t. They’re waiting for you at the end of the road.” Her hand closes on yours, hard. “I asked twice. You came both times.”",
 };
@@ -356,7 +356,7 @@ function roadFind(state: GameState, zi: number, route: RouteLore, rng: () => num
       kind: "forage",
       title: "A sealed slip",
       subtitle: `A find · ${route.road}`,
-      text: `Wedged between the stones of a cairn is a slip of lacquered bamboo, sealed with wax the colour of old blood. Someone hid it here meaning to come back. The seal shows a trail: a riddle, and at its end a casket. No one has come back for it in a long time.`,
+      text: `Wedged between the stones of a cairn is a slip of lacquered bamboo, sealed with wax the colour of old blood. Someone hid it here meaning to come back. The seal shows a trail: a riddle, and at its end a casket. Dust has silted into the cracks in the wax.`,
       zoneId: zone.id,
       art,
       choices: [
@@ -427,9 +427,9 @@ function farFallback(c: Companion, li: number): RoadMilestone | null {
     title: "Ten Thousand Li",
     text: `Ten thousand li. You know it because ${c.name} knows it: ${p.they} has been quiet since the gate, which is how you can tell. At the high ledge where the road turns home ${p.they} stops, and for a while only the wind speaks. “Ten thousand,” ${p.they} says at last. “That’s the Nine Provinces end to end, and back, and more. I used to think a road was the thing between two places.” ${she ? "Her" : "His"} hand finds your sleeve and holds it, the plain grip of someone who has stopped pretending not to. “It isn’t. It’s this. It was always this.” A breath. “Whatever the Script wrote for me, it never wrote ten thousand li beside you. I walked those myself.” ${she ? "She" : "He"} looks at you, and does not look away. “I’d walk the next ten thousand without being asked.”`,
     choices: [
-      { label: "“Then we walk them”", tone: "right", r: 2, qi: 80, trust: 8, msg: `${c.name} let out a breath ${p.they} seemed to have held for ten thousand li, and laughed, and took the first step of the next.` },
+      { label: "“Then we walk them”", tone: "right", r: 2, qi: 80, trust: 8, msg: `${c.name} laughed, short and surprised, as if the answer were a toll ${p.they} had braced to pay and found waived, and took the first step of the next.` },
       { label: "“You won’t have to be asked”", tone: "demon", d: 2, qi: 84, ...bond, msg: `${c.name} held your sleeve all the way down the mountain, and would not hear a word about letting go.` },
-      { label: "Sit on the ledge until dark", tone: "neutral", qi: 76, affection: 5, trust: 5, stones: 120, msg: "Neither of you spoke. Neither needed to. The stars came out over ten thousand li of road." },
+      { label: "Sit on the ledge until dark", tone: "neutral", qi: 76, affection: 5, trust: 5, stones: 120, msg: "You sat until the cold came up out of the stone, and the stars came out over ten thousand li of road." },
     ],
   };
 }

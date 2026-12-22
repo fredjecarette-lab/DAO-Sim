@@ -24,7 +24,7 @@ export const DREAMS_A: Record<string, Dream> = {
         ask: "“The terraces need new beds: shade for the mosses, water for the reeds, a slope for the sun. Raise the Herb Terrace for me?”",
         need: { kind: "building", id: "herb_terrace" },
         scene:
-          "*The new terraces go in over a month of mornings: shade beds under oilcloth for the mosses, a stone channel for the water reeds, a south-facing slope for everything that wants to burn.* *Lin Yue lays them out like the chapters of her book, and every bed gets a slate tag in her small, neat hand: fevers, wounds, the lungs, the heart, women's medicine, the dying.* “If a page goes wrong, I can walk out and look again,” *she says, firming the soil around a seedling with both thumbs.* “A book you can walk through. Nobody's ever had one of those.” *At the end of the last row lies one empty bed, raked smooth, with a tag that reads: ‘The one I haven't found yet.’* *You ask her what goes there.* “I don't know. That's why it's empty.” *She sits back on her heels, mud to the elbows, and looks over the whole terrace with the face of someone counting years and liking the number.* “There will always be one I haven't found. So I'll always have a reason to go looking. With you.” *She holds out a muddy hand to be pulled up, and does not let go of yours all the way down the steps.*",
+          "*The new terraces go in over a month of mornings: shade beds under oilcloth for the mosses, a stone channel for the water reeds, a south-facing slope for everything that wants to burn.* *Lin Yue lays them out like the chapters of her book, and every bed gets a slate tag in her small, neat hand: fevers, wounds, the lungs, the heart, women's medicine, the dying.* “If a page goes wrong, I can walk out and look again,” *she says, firming the soil around a seedling with both thumbs.* “A book you can walk through. Show me another herbal that lets you do that.” *At the end of the last row lies one empty bed, raked smooth, with a tag that reads: ‘The one I haven't found yet.’* *You ask her what goes there.* “I don't know. That's why it's empty.” *She sits back on her heels, mud to the elbows, and looks over the whole terrace with the face of someone counting years and liking the number.* “There will always be one I haven't found. So I'll always have a reason to go looking. With you.” *She holds out a muddy hand to be pulled up, and does not let go of yours all the way down the steps.*",
       },
       {
         title: "Nine Days in the River Meadows",
@@ -38,20 +38,20 @@ export const DREAMS_A: Record<string, Dream> = {
         ask: "“A book only I own saves only the patients I see. I need carvers and paper, so every village physician has a copy.”",
         need: { kind: "stones" },
         scene:
-          "*The block-carvers' workshop in Qingyun smells of pear wood and ink, and its master has never in forty years been told by a girl of twenty that his root is too thick.* “A hair too thick,” *Lin Yue says, apologetic and immovable.* “I'm sorry. Truly. But if it's thick, a village doctor will think it's the black kind, and the black kind stops a heart.” *The master looks at you. You look at the ceiling. He recuts it.* *By the end of the month sixty blocks are drying in rows, and the first proof comes off the press with the dew grass on it, every vein true.* *She holds it at arm's length for a long time.* “When I was little, I used to imagine somebody, somewhere, reading something I wrote and getting better.” *Her voice wobbles, then firms.* “Not a hero. Just a porter with a fever, in a village I'll never see.” *She takes your wrist, two fingers on the pulse, the old habit.* “Thank you, {name}. You've just paid for a stranger to live. You do that a lot, you know. You just never let anyone watch.”",
+          "*The block-carvers' workshop in Qingyun smells of pear wood and ink, and its master has never in forty years been told by a girl of twenty that his root is too thick.* “A hair too thick,” *Lin Yue says, apologetic and immovable.* “I'm sorry. Truly. But if it's thick, a village doctor will think it's the black kind, and the black kind stops a heart.” *The master looks at you. You look at the ceiling. He recuts it.* *By the end of the month sixty blocks are drying in rows, and the first proof comes off the press with the dew grass on it, every vein true.* *She holds it at arm's length until the ink is quite dry, and then a while longer.* “When I was little, I used to imagine somebody, somewhere, reading something I wrote and getting better.” *Her voice wobbles, then firms.* “Not a hero. Just a porter with a fever, in a village I'll never see.” *She takes your wrist, two fingers on the pulse, the old habit.* “Thank you, {name}. You've just paid for a stranger to live. You do that a lot, you know. You just never let anyone watch.”",
       },
       {
         title: "The Flower Above the Clouds",
         ask: "“The last plant grows on the highest crag, where the old wind cuts. I need you strong enough to carry me through it.”",
         need: { kind: "realm" },
         scene:
-          "*Above the cloud sea, where Cloudpeak's oldest wind still remembers the man who once sat on this summit, the air cuts like a scalpel. Before your breakthrough it would have flayed her. Now your qi folds around her like a cloak, and inside it she can breathe.* *The cloud-heart orchid grows in a crack no wider than a finger: one white bloom with a pulse of blue at its centre, the colour of a vein under skin.* *She kneels in the shelter of your arms and draws it without a word, a long time, both of you very still.* *Then she closes the ink-stone and does not dig it up.* “Every herbal says it cures heart-sickness. Nobody's ever drawn it, so I don't think anyone has ever seen it. They just wanted it to exist.” *She looks out over the cloud sea, the whole of the Nine Provinces somewhere beneath.* “I'll write that it grows here, and that it should be left alone. Some things are medicine just by being where they are.” *She leans back against your chest.* “You carried me all the way up here so I could leave something alone. That's the most Cloudpeak thing I've ever done.”",
+          "*Above the cloud sea, where Cloudpeak's oldest wind still remembers the man who once sat on this summit, the air cuts like a scalpel. Before your breakthrough it would have flayed her. Now your qi folds around her like a cloak, and inside it she can breathe.* *The cloud-heart orchid grows in a crack no wider than a finger: one white bloom with a pulse of blue at its centre, the colour of a vein under skin.* *She kneels in the shelter of your arms and draws it without a word until the light starts to go, both of you very still.* *Then she closes the ink-stone and does not dig it up.* “Every herbal says it cures heart-sickness. Not one herbal has a drawing of it, so I don't think anyone has ever seen it. They just wanted it to exist.” *She looks out over the cloud sea, the whole of the Nine Provinces somewhere beneath.* “I'll write that it grows here, and that it should be left alone. Some things are medicine just by being where they are.” *She leans back against your chest.* “You carried me all the way up here so I could leave something alone. That's the most Cloudpeak thing I've ever done.”",
       },
     ],
     celebration: {
       title: "The First Volume Goes Down the Mountain",
       scene:
-        "*On the first warm morning of spring, forty bound copies of the first volume wait in a cart at Cloudpeak's gate, wrapped in oilcloth against the weather, each stamped on the spine with a single sprig of dew grass.* *Half the sect has come down to see them off: kitchen boys, gate guards, the sickroom girls Lin Yue has been teaching to fold bandages, and the old gardener who kept the physic terraces through the winter and pretends he did it for the pay.* *A mist-crane from Azure Mist circles once over the gate and drops a lotus sprig into the cart, and Lin Yue laughs out loud.* *The first copy does not go in the cart. She carries it herself to a stooped village doctor who walked two days from the border to be here, puts it in his hands, and bows lower than he does.* “Page forty-one,” *she tells him.* “The black root. Please be careful. The old books draw it wrong.” *The old man finds the page, and his eyes fill.* “My wife,” *he says.* “Thirty years ago. I dug the wrong one.” *Lin Yue does not let go of his hands for a long time.* *When the cart has rolled down the switchbacks and out of sight, she stands on the gate steps with ink on her fingers and dew grass growing at her feet, exactly where it grew the night she climbed them, bruised and black-threaded and sure she would die.* “Volume one,” *she says, and slips her hand into yours.* “There are going to be eleven. Maybe twelve.” *She smiles up at you with the whole of a long life in it.* “I'm going to be so old, {name}. You'll have to be patient with me.” *On the last page of every copy, below the colophon, very small, it says: ‘For the one who held the lantern.’*",
+        "*On the first warm morning of spring, forty bound copies of the first volume wait in a cart at Cloudpeak's gate, wrapped in oilcloth against the weather, each stamped on the spine with a single sprig of dew grass.* *Half the sect has come down to see them off: kitchen boys, gate guards, the sickroom girls Lin Yue has been teaching to fold bandages, and the old gardener who kept the physic terraces through the winter and pretends he did it for the pay.* *A mist-crane from Azure Mist circles once over the gate and drops a lotus sprig into the cart, and Lin Yue laughs out loud.* *The first copy does not go in the cart. She carries it herself to a stooped village doctor who walked two days from the border to be here, puts it in his hands, and bows lower than he does.* “Page forty-one,” *she tells him.* “The black root. Please be careful. The old books draw it wrong.” *The old man finds the page, and his eyes fill.* “My wife,” *he says.* “Thirty years ago. I dug the wrong one.” *Lin Yue keeps his hands in hers, two fingers on his pulse the way she holds a patient's, until his breathing steadies.* *When the cart has rolled down the switchbacks and out of sight, she stands on the gate steps with ink on her fingers and dew grass growing at her feet, exactly where it grew the night she climbed them, bruised, her red thread knotted black, and sure she would die.* “Volume one,” *she says, and slips her hand into yours.* “There are going to be eleven. Maybe twelve.” *She smiles up at you with the whole of a long life in it.* “I'm going to be so old, {name}. You'll have to be patient with me.” *On the last page of every copy, below the colophon, very small, it says: ‘For the one who held the lantern.’*",
       glyph: "壽",
       boon: "gather",
       boonLabel: "Her herbal's field notes",
@@ -68,7 +68,7 @@ export const DREAMS_A: Record<string, Dream> = {
           {
             tone: "noble",
             label: "Tell her to keep that girl's pages",
-            prompt: "That girl wrote with a black thread on her wrist, and she wrote anyway. Keep her pages.",
+            prompt: "That girl wrote with a black knot in her thread, and she wrote anyway. Keep her pages.",
             reply:
               "*She smooths the hurried page flat with her palm.* “I was going to copy it out clean and burn the old one.” *A long look at the crooked characters.* “...No. I'll keep her. She was braver than she sounded.”",
             thought: "I was ashamed of her. He wasn't. I think I'll put her book on the shelf beside the new one, like sisters.",
@@ -118,7 +118,7 @@ export const DREAMS_A: Record<string, Dream> = {
             label: "Find the blue flower pressed in your own book",
             prompt: "*In your book of old verses you find a single blue flower, pressed flat on a page about returning home.* This one isn't a specimen.",
             reply:
-              "*She goes very still, then very red.* “No. That one's... for you. Blue, because it keeps its colour when it dries.” *She doesn't take it back.* “I chose the page on purpose. Don't read it aloud. Please.”",
+              "*Her hands find the brush roll and tie it, untie it, tie it again; then she goes very red.* “No. That one's... for you. Blue, because it keeps its colour when it dries.” *She doesn't take it back.* “I chose the page on purpose. Don't read it aloud. Please.”",
             thought: "He found it before I was ready. I'm never ready. It's all right. He held it like it was alive.",
           },
         ],
@@ -280,7 +280,7 @@ export const DREAMS_A: Record<string, Dream> = {
             label: "Sit with her in silence until the stars come",
             prompt: "*You sit down beside her on the cold stone and put your arm around her, and say nothing at all.*",
             reply:
-              "*The stars come out over the terraces one by one.* *After a long time she says, very quietly:* “Thank you for not saying anything wise.” *She tucks her cold hands inside your robe.* “I just wanted someone to sit in the hollow with me. You did.”",
+              "*The stars come out over the terraces one by one.* *When the last lamp on the terraces is out she says, very quietly:* “Thank you for not saying anything wise.” *She tucks her cold hands inside your robe.* “I just wanted someone to sit in the hollow with me. You did.”",
             thought: "Some patients need medicine. Some need someone to sit by the bed. I didn't know I was the second kind tonight. He did.",
           },
         ],
@@ -463,7 +463,7 @@ export const DREAMS_A: Record<string, Dream> = {
         ask: "“A courtesan's contract costs more than any hero ever pays. Buy hers, darling, and I'll do the rest beautifully~”",
         need: { kind: "stones" },
         scene:
-          "*The madam of the Velvet Lantern boat counts your stones twice, and Wan'er lets her, smiling the smile that makes merchants check their purses.* *The courtesan they call Lantern is nineteen, with painted fox-eyes and a laugh like a dropped cup. Your Fate Sight shows her thread black and very short.* “You've been cast as a fox-demon, sweetling,” *Wan'er tells her, perched on the table.* “Next spring a righteous young Daoist will come aboard, expose you, burn you with a talisman, and write a very bad poem about it.” *Lantern stares at her, then at you.* “...Then I'd like a better poem.” *Wan'er's fan stops.* *She takes the contract from the madam, holds it over the river lamp, and lets Lantern watch it burn.* *Afterwards, on the dark jetty, she is quiet for a long time.* “Did you see her face when it caught? That's the face I made the night you told me about my page.” *She hooks her arm through yours.* “I wanted to see it from the outside. It's even better than I remembered~”",
+          "*The madam of the Velvet Lantern boat counts your stones twice, and Wan'er lets her, smiling the smile that makes merchants check their purses.* *The courtesan they call Lantern is nineteen, with painted fox-eyes and a laugh like a dropped cup. Your Fate Sight shows her thread black and very short.* “You've been cast as a fox-demon, sweetling,” *Wan'er tells her, perched on the table.* “Next spring a righteous young Daoist will come aboard, expose you, burn you with a talisman, and write a very bad poem about it.” *Lantern stares at her, then at you.* “...Then I'd like a better poem.” *Wan'er's fan stops.* *She takes the contract from the madam, holds it over the river lamp, and lets Lantern watch it burn.* *Afterwards, on the dark jetty, her fan stays shut the whole length of the planks.* “Did you see her face when it caught? That's the face I made the night you told me about my page.” *She hooks her arm through yours.* “I wanted to see it from the outside. It's even better than I remembered~”",
       },
       {
         title: "A Purse of Her Own",
@@ -727,7 +727,7 @@ export const DREAMS_A: Record<string, Dream> = {
             prompt: "That wasn't flattery. You gave twelve women a second act. They paid you in the only coin you'd accept.",
             reply:
               "*She turns the mask over again.* “Earned.” *The word sounds strange in her mouth.* “Everything I ever had, I stole or charmed out of someone.” *She sets the mask down, face up.* “This one I earned. I think I'll keep it on the wall.”",
-            thought: "Earned. Nobody's ever used that word about me. I'll have it engraved on something. Something sharp.",
+            thought: "Earned. I've been priced, promised and bought. Never earned. I'll have it engraved on something. Something sharp.",
           },
         ],
       },
@@ -909,7 +909,7 @@ export const DREAMS_A: Record<string, Dream> = {
         ask: "“I have not been back since I was six. Walk the border road with me. I would rather not see it alone.”",
         need: { kind: "time" },
         scene:
-          "*The border road takes four days on foot, and she will not let you fly it.* “I want to arrive slowly. I arrived the first time in an elder's arms, asleep.” *Stonewell is grass now: knee-high, silvered with frost, the lines of old walls showing through it like bones under skin.* *She walks the village without speaking. Here, a hearthstone. There, a child's clay whistle, cracked. You follow one step behind, as she asked.* *The well is still at the centre. Its lid is the same lid: oak bound with iron, rotted half through, the iron rusted to lace.* *She stands over it for a long time. Then she kneels, takes the iron ring in both hands, and lifts it herself.* *Below, a long way down, water catches the sky.* “Still clean,” *she says, very quietly.* “Sixteen years, and still clean.” *She lowers the bucket, draws it up, and drinks from her cupped hands. Then she offers you the second handful, as if it were a vow.* “Point four,” *she says, not quite steadily.* “Nobody lifted it for me today. I lifted it. Write that down, {name}. I want it on record.”",
+          "*The border road takes four days on foot, and she will not let you fly it.* “I want to arrive slowly. I arrived the first time in an elder's arms, asleep.” *Stonewell is grass now: knee-high, silvered with frost, the lines of old walls showing through it like bones under skin.* *She walks the village without speaking. Here, a hearthstone. There, a child's clay whistle, cracked. You follow one step behind, as she asked.* *The well is still at the centre. Its lid is the same lid: oak bound with iron, rotted half through, the iron rusted to lace.* *She stands over it until frost has crept a finger's width across the iron. Then she kneels, takes the iron ring in both hands, and lifts it herself.* *Below, a long way down, water catches the sky.* “Still clean,” *she says, very quietly.* “Sixteen years, and still clean.” *She lowers the bucket, draws it up, and drinks from her cupped hands. Then she offers you the second handful, as if it were a vow.* “Point four,” *she says, not quite steadily.* “Nobody lifted it for me today. I lifted it. Write that down, {name}. I want it on record.”",
       },
       {
         title: "Beams for Seven Houses",
@@ -994,7 +994,7 @@ export const DREAMS_A: Record<string, Dream> = {
             label: "Tell her it deserves its place there",
             prompt: "It held you safe for a whole night. It's earned a place beside your swords.",
             reply:
-              "*She looks at the splinter for a long time.* “It held. It did not open. Both are true.” *She straightens it on the rack by a hair.* “Very well. It is sentimental. I am permitted one sentimental object.” *A glance.* “Two. You count.”",
+              "*She turns the splinter in the light, once each way, the way she inspects an edge.* “It held. It did not open. Both are true.” *She straightens it on the rack by a hair.* “Very well. It is sentimental. I am permitted one sentimental object.” *A glance.* “Two. You count.”",
             thought: "Two sentimental objects. A rotten splinter and a Sovereign. I would not trade either.",
           },
           {
@@ -1002,7 +1002,7 @@ export const DREAMS_A: Record<string, Dream> = {
             label: "Ask how many reference samples she keeps",
             prompt: "And the plum blossom pressed in your third notebook? Also a reference sample?",
             reply:
-              "*She goes very still, then very cold.* “Who told you about the plum blossom.” *You say nothing. Her ears burn.* “...It is a reference sample. For a different project.” *She turns firmly back to her sword.* “That project is also classified.”",
+              "*The whetstone stops mid-stroke. Then she goes very cold.* “Who told you about the plum blossom.” *You say nothing. Her ears burn.* “...It is a reference sample. For a different project.” *She turns firmly back to her sword.* “That project is also classified.”",
             thought: "He knows about the blossom. Of course he knows. He knows everything, and is kind about it, which is worse.",
           },
           {
@@ -1139,7 +1139,7 @@ export const DREAMS_A: Record<string, Dream> = {
             label: "Point out she's informing, not asking, out of fear",
             prompt: "You're informing me because you're afraid of what I'd say if you asked.",
             reply:
-              "*She goes very still, then very cold.* “That is an unkind thing to say.” *A long silence.* “...It is also correct.” *She sits down opposite you.* “Very well. I am asking. Will you let me go?” *You tell her yes. The frost goes out of her shoulders all at once.* “You could have said that first.”",
+              "*Frost feathers across the tabletop between you.* “That is an unkind thing to say.” *A long silence.* “...It is also correct.” *She sits down opposite you.* “Very well. I am asking. Will you let me go?” *You tell her yes. The frost goes out of her shoulders all at once.* “You could have said that first.”",
             thought: "He made me ask instead of inform. I hated it. It was right. I will never again tell him a thing I am afraid to ask.",
           },
         ],
@@ -1317,7 +1317,7 @@ export const DREAMS_A: Record<string, Dream> = {
       {
         stage: 3,
         text: "The new lid opens from the inside. I tested it myself, from inside the well. Do not tell anyone the Sword Prodigy sat in a well.",
-        thought: "It opened. I climbed out by myself. I sat on the rim for a long time after.",
+        thought: "It opened. I climbed out by myself. I sat on the rim after, until my hands stopped shaking.",
       },
       {
         stage: 4,
@@ -1336,7 +1336,7 @@ export const DREAMS_A: Record<string, Dream> = {
       },
       {
         stage: 5,
-        text: "Snow fell on Stonewell this morning. I stood in it for a long time. I did not fall, not even for you. Possibly for you.",
+        text: "Snow fell on Stonewell this morning. I stood in it until it lay on my shoulders. I did not fall, not even for you. Possibly for you.",
         thought: "Point one: standing. Point two: in love. Both at once, it turns out, are permitted.",
       },
     ],
@@ -1509,10 +1509,10 @@ export const DREAMS_A: Record<string, Dream> = {
           },
           {
             tone: "charm",
-            label: "Tell her you're ten thousand years older",
-            prompt: "You're worried about eleven grey hairs. Consider who you're talking to.",
+            label: "Tell her you're older than you look",
+            prompt: "You're worried about eleven grey hairs. Consider who you're talking to. I'm older than I look.",
             reply:
-              "*She turns on her stool, considering you with sudden interest.* “Ten thousand years.” *She looks you up and down.* “You don't have a single one, you smug creature.” *She sets the tweezers down.* “All right. I'm the young one in this house. I'm going to milk that for decades.”",
+              "*She turns on her stool, considering you with sudden interest, and takes your wrist between two fingers like a patient's.* “Older than you look.” *She counts. Your pulse is as slow and patient as a glacier.* “So it says. And you don't have a single grey hair, you smug creature.” *She sets the tweezers down.* “All right. I'm the young one in this house. I'm going to milk that for decades.”",
             thought: "I'm the young one. I've never been the young one in my life. I'm going to call him ‘old man’ at the worst possible moments.",
           },
           {
@@ -1758,7 +1758,7 @@ export const DREAMS_A: Record<string, Dream> = {
       {
         stage: 3,
         text: "Six furnaces in a row, three of them lit. The hall sounds like breathing now.",
-        thought: "I stood in the doorway at midnight and listened for a long time. I've never had a hall that breathed.",
+        thought: "I stood in the doorway at midnight and listened until the lamp guttered. I've never had a hall that breathed.",
       },
       {
         stage: 3,

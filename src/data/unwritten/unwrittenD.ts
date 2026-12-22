@@ -54,7 +54,7 @@ export const UNWRITTEN_D: UnwrittenArc[] = [
           "*Every cord ends at the same name. Fang Yi’s miracle sword: a smith’s apprentice flogged for losing it. His chance ginseng: an old herbwife’s winter, dug up. The jade he appraised in a pawnshop: a carver’s widow who sold it for rice, and was told by the whole street she had been a fool.*\n\n" +
           "“I sold the tips. Heaven did the rest, and it always sent the bill to someone small.” *Her finger stops on the last cord: the night she sold your plans.* “Except here. Your traps cost one person. Him.” *She turns.* “You could have let a village pay for that lesson. It would have been cheaper.”\n\n" +
           "“It would have been his kind of story,” *you say.* “Not mine.”\n\n" +
-          "*She is quiet for a long time, which is not like her.* “Something writes this,” *she says at last.* “I don’t know its name. But I’ve been its pipe since spring, and I would like to know whom I was pouring for.”",
+          "*For once she has nothing ready to say, which is not like her.* “Something writes this,” *she says at last.* “I don’t know its name. But I’ve been its pipe since spring, and I would like to know whom I was pouring for.”",
         options: [
           {
             tone: "noble",
@@ -170,7 +170,7 @@ export const UNWRITTEN_D: UnwrittenArc[] = [
           "*You know what it says; you wrote it. Twelve guards, by name, and their horses, by name. Then the cargo: forty crates of spirit cloth, forty of salt. Then one line in your hand: if it comes to it, leave the crates.*\n\n" +
           "*He nods first. Words come second, as always.* “Old Zhao was a good man. His ledgers put us under ‘expenses’. Between lamp oil and fodder.” *He taps the paper.* “Every house I’ve ridden for does. Men are what you spend to get the salt there.”\n\n" +
           "“Salt’s cheap,” *you say.* “Spearmen who can read a pass in the dark aren’t.”\n\n" +
-          "*He studies the broken gate stones, the way he reads a map.* “Down in the Harbour they say you count wagons, not men. Say your road’s paved with whoever you sent up it.” *A long pause.* “You didn’t count wagons. You counted us.”\n\n" +
+          "*He studies the broken gate stones, the way he reads a map.* “Down in the Harbour they say you count wagons, not men. Say your road’s paved with whoever you sent up it.” *He sets the spear butt down between two stones.* “You didn’t count wagons. You counted us.”\n\n" +
           "*He folds the manifest into his breastplate, beside a creased old letter he never takes out.*\n\n" +
           "“Road’s long,” *he says.* “Getting curious where yours goes.”",
         options: [
@@ -321,7 +321,7 @@ export const UNWRITTEN_D: UnwrittenArc[] = [
         title: "Wet Roofs in the Lower Ward",
         sight: "Red still, but the knot at her wrist has loosened a single turn",
         scene:
-          "*The morning after the Metropolis falls to Cloudpeak’s banner, a woman in a plain grey cloak walks the Lower Ward before the harbour bell. She walks like a princess anyway. No one has ever managed to teach her otherwise.*\n\n" +
+          "*The morning after the Metropolis falls to Cloudpeak’s banner, a woman in a plain grey cloak walks the Lower Ward before the harbour bell. She walks like a princess anyway. Eight years of exile have not taught her otherwise.*\n\n" +
           "*The roofs are wet. Every one: tile, thatch, the lantern-makers’ oiled paper. Buckets stand in rows on the canal steps, and the water-carriers sleep beside them, paid.*\n\n" +
           "*You are on the last roof, looking down at her.* “Princess.”\n\n" +
           "*Feng Zhi does not pretend not to be one.* “Every war for this city has ended in the Lower Ward,” *she says.* “It burns, and someone young and shining carries children out of the smoke, and the city loves him for it. We have read the chronicles. It is always the Lower Ward.” *She looks along the dripping eaves.* “You wet them before you came for the spire.”\n\n" +

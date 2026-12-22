@@ -20,7 +20,7 @@ function joinNames(cs: Companion[]): string {
 
 /** Ch.9 · the Tribunal: those who had sensed it, in the order the scroll names them. */
 const SENSED: Record<string, string> = {
-  yingxue: "Ying Xue, who had watched a dead emperor kneel to you under the glacier, let out a breath she had been holding since Frostveil.",
+  yingxue: "Ying Xue, who had watched a dead emperor kneel to you under the glacier, unstrung her bow for the first night since Frostveil.",
   yaoling: "Yao Ling said “Old roots” to nobody in particular, enormously pleased with herself.",
   waner: "Ye Wan'er laughed once, under her breath: so those had been the great-grandfather's eyes.",
   meiying: "Mei Ying tilted her head at you, nine hundred years old and for once the younger one in the room, and found that she liked it.",

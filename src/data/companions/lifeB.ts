@@ -239,7 +239,7 @@ const zhaolinyu: CompanionTalk[] = [
     S(
       `*After the old woman is shown to a guest room, Linyu turns the deed over and over.* “I've wanted this for a year. Every night I imagined handing her an eviction notice in my best calligraphy.” *Click, finally.* “Tell me what you'd do. Then don't let me hide behind it.”`,
       o("noble", "Let her keep the villa. You keep the deed", "Let her live in the villa. You keep the deed, so she knows who let her.",
-        `*She is quiet a long time. Then she writes on the back of the deed: ‘Lease: one copper a year, payable in person, over dinner.’* “She'll have to come and sit across from me every year until she dies.” *A shaky smile.* “That's either mercy or the cruellest thing I've ever done. I can't tell.”`,
+        `*Her abacus beads stop clicking under her fingers. When they start again, she turns the deed over and writes on the back: ‘Lease: one copper a year, payable in person, over dinner.’* “She'll have to come and sit across from me every year until she dies.” *A shaky smile.* “That's either mercy or the cruellest thing I've ever done. I can't tell.”`,
         "Mercy with a payment schedule. Father would have laughed. Then cried.", { trust: 2, affection: 2, righteous: 2 }, { setFlag: "zhaolinyu_life_aunt_spared" }),
       o("villain", "Foreclose. Let the whole city watch", "Foreclose. Do it on the harbour steps, at noon, where she did it to you.",
         `*Something hard and bright settles in her face.* “At noon.” *She folds the deed with a merchant's precision.* “I'll find her a clean room in a quiet temple. I'm not a monster.” *A pause.* “But the city will watch the villa change hands, and it will remember whose it is now.”`,
@@ -295,7 +295,7 @@ const zhaolinyu: CompanionTalk[] = [
         "I sent Heaven an invoice once as a joke. He's going to make me serve it.", { awe: 2, corruption: 2 }, { setFlag: "zhaolinyu_life_silver_hunted" }),
       o("intimate", "Close it. You've paid enough", "Close the account. You've paid enough for one lifetime.",
         `*She stares at the ledgers for a long time.* *Then she puts them in a chest, locks it, and gives you the key.* “Hold that. If I ask for it back in a temper, say no.” *Her shoulders drop an inch.* “…Oh. That's what light feels like.”`,
-        "He let me stop. Nobody has ever let me stop.", { affection: 3, trust: 1 }, { setFlag: "zhaolinyu_life_silver_closed" })
+        "He let me stop. The beads went quiet and the sky stayed up. All my life I thought it would fall.", { affection: 3, trust: 1 }, { setFlag: "zhaolinyu_life_silver_closed" })
     )
   ),
 
@@ -751,7 +751,7 @@ const liuqing: CompanionTalk[] = [
         `*Her smile is radiant.* “To say no.” *She paces out the classrooms with her feet.* “And to pour wine for herself. And to listen, because listening is power.” *She looks at you.* “I'll teach the listening myself.”`,
         "A school where my Pavilion was. Madam Rong would choke on her tea.", { trust: 2, affection: 2, righteous: 2 }, { setFlag: "liuqing_life_school" }),
       o("villain", "A listening house of our own", "Rebuild it as a listening house, ours. Every secret in the Metropolis passes through here first.",
-        `*She looks around the ashes with a new eye.* “Ours.” *She smiles slowly.* “Everyone talks in a pavilion. Nobody's ever owned one that only listened.” *She hums.* “No contracts. Paid wages. And every word, mine.”`,
+        `*She looks around the ashes with a new eye.* “Ours.” *She smiles slowly.* “Everyone talks in a pavilion, my dear. Shall we own the first one that only listens?” *She hums.* “No contracts. Paid wages. And every word, mine.”`,
         "The same walls, a new master. That's not a loss. That's a takeover.", { awe: 2, corruption: 2 }, { setFlag: "liuqing_life_listening_house" }),
       o("charm", "Let the girls you freed decide", "Ask the girls you bought out what they want built. It's their ashes too.",
         `*She blinks.* “Ask them.” *She laughs, short and astonished.* *She asks. The eight-year-old wants a school with a garden; Lan wants a teahouse; Xiao Mei wants both.* “A school with a garden and a teahouse,” *Liu Qing reports,* “and they want you to visit and be bad at sums.”`,
@@ -765,7 +765,7 @@ const liuqing: CompanionTalk[] = [
     { afterTalk: "liuqing_life05", restHours: 30, minChapter: 9 },
     "After the eclipse coup, Liu Qing went looking for the Cardinal's ears in the Velvet Abyss. She found a fox already listening.",
     S(
-      `*Liu Qing comes back from the Velvet Abyss with smoke in her hair and the look of a woman who has been out-gossiped for the first time in years.* “Cardinal Yin ran upward through a crack in the sky. Every informant he owned is for sale tonight, my dear, at fire-sale prices.” *Hum.* “And every one of them has already been bought. By a fox.”`,
+      `*Liu Qing comes back from the Velvet Abyss with smoke in her hair and the look of a woman who has been out-gossiped and cannot decide whether to be insulted or enchanted.* “Cardinal Yin ran upward through a crack in the sky. Every informant he owned is for sale tonight, my dear, at fire-sale prices.” *Hum.* “And every one of them has already been bought. By a fox.”`,
       o("charm", "Ask if Mei Ying outbid her", "Did Mei Ying outbid you?",
         `“Out-charmed.” *She sounds personally wounded.* “She wore my face to the auction, my dear. My face. Unpainted. She did the hum.” *A reluctant laugh.* “It was a very good hum.”`,
         "Nine hundred years of practice. I'll catch up. I'll need four hundred more years and a tail.", { affection: 2, awe: 1 }),
@@ -788,7 +788,7 @@ const liuqing: CompanionTalk[] = [
         `*A delighted hum.* “A crowned debtor.” *She tilts her head.* “The fox will love that. She loves anything with two masters.” *She looks sidelong.* “So do I, a little.”`,
         "Two rulers and one master. Elegant. I couldn't have arranged it better.", { awe: 2, affection: 1 }, { req: { flag: "ye_xuan_exploited" } }),
       o("intimate", "Ask about the boys she knew in the Pavilion", "Tell me about the boys you knew, the ones who were trained.",
-        `*She's quiet a long while.* “Three. Musicians. Bought younger than me.” *Very softly:* “One of them is a fisherman now. He sends dried fish every winter. He can't write; it's always fish.” *A small laugh.* “I eat every one.”`,
+        `*She hums half a phrase and lets it drop.* “Three. Musicians. Bought younger than me.” *Very softly:* “One of them is a fisherman now. He sends dried fish every winter. He can't write; it's always fish.” *A small laugh.* “I eat every one.”`,
         "He asked about them. Not about the Cardinal. About the boys.", { affection: 3, trust: 1 }),
       o("villain", "Say a tool that knows it's a tool is useful", "A tool who learns he's a tool is either very dangerous or very useful. Which is he?",
         `*She smiles thinly.* “Both, until someone decides.” *She tucks her hands into her sleeves.* “I was both, once. You decided.” *Hum.* “You decided well.”`,
@@ -897,7 +897,7 @@ const liuqing: CompanionTalk[] = [
   life(
     "liuqing_life09",
     "Ciphers Above the Clouds",
-    { afterTalk: "liuqing_life08", restHours: 36, minChapter: 9 },
+    { afterTalk: "liuqing_life08", restHours: 36, minChapter: 10 },
     "In the Upper Realm, Gu Qingcheng's last ledger broke the Tribunal, and half its ciphers came through Liu Qing's lanterns. She asked what her network is for now.",
     S(
       `*The Citadel's guest pavilion in the Upper Realm, white jade and silence. Liu Qing and Gu Qingcheng are sitting on the floor surrounded by cipher sheets like two girls with a puzzle, and Liu Qing looks up as you enter, eyes very bright.* “We did it, my dear. Every bargain Cang struck with the Script. Qingcheng's ledgers, my lanterns. Every line matched.” *Hum.* “Three thousand years of lies, unpicked by a spy and a courtesan.”`,
@@ -1048,7 +1048,7 @@ const baizhan: CompanionTalk[] = [
     S(
       `*The Grand Mountain Gate's wall, past midnight. Han Feng, on the mountain this week, sits with his famous wine gourd; Bai Zhan sits beside him, polishing the spearhead. Han Feng waves you up.* “Sovereign! Sit. We're telling lies about the frontier. He's losing.” *Bai Zhan:* “Don't lie.” *Han Feng:* “Exactly. Losing.”`,
       o("charm", "Sit and claim you'll out-lie them both", "Sit down and announce you'll out-lie both of them before the gourd's empty.",
-        `*Han Feng roars with laughter and passes you the gourd.* “A challenger! Go on, then.” *Bai Zhan, very dry:* “He's ten thousand years old. He'll win.”`,
+        `*Han Feng roars with laughter and passes you the gourd.* “A challenger! Go on, then.” *Bai Zhan, very dry:* “He's older than he looks. He'll win.”`,
         "Brother on the wall with us, drinking from the gourd. Like old campaigns. Better.", { affection: 3 }),
       o("noble", "Ask Bai Zhan for one true story instead", "No lies. Bai Zhan, tell me one true one. The nick for tonight.",
         `*He turns the spearhead.* “Nick twenty-two. Bandit chief at Seven Passes. Threw his axe, missed, cried.” *A pause.* “I bought him dinner. He drives for Linyu now.”`,
@@ -1361,7 +1361,7 @@ const baizhan: CompanionTalk[] = [
         `“Him.” *Flat.* “She hit him with a pot first. I finished it.” *A pause.* “She was fine. Laughed. Loud.” *His mouth twitches.* “Asked why I looked so angry. Said I'd never seen me angry.”`,
         "She laughed with a pot in her hand. Brother asked if she was hurt. Right question.", { trust: 2, affection: 1 }),
       o("charm", "Ask if the pot was involved", "Let me guess. There was a pot.",
-        `*He looks at you sharply.* “Han Feng told you.” *Pause.* “Iron pot. She swings well.” *The ghost of a smile.* “Better than some of my drivers.”`,
+        `*He looks at you sharply.* “Han Feng told you.” *Pause.* “Iron pot. She swings well.” *One corner of his mouth moves, which on Bai Zhan is a parade.* “Better than some of my drivers.”`,
         "Brother guessed the pot. Everybody knows her by now. Good.", { affection: 2 }),
       o("villain", "Ask what happened to the mercenary", "And the mercenary?",
         `“Walking.” *A shrug.* “Slowly. Took his sword. She hung it over the bar.” *He polishes.* “Said it's decoration now.”`,
@@ -2079,7 +2079,7 @@ const yaoling: CompanionTalk[] = [
         `*She stares at you.* *Then at the old lingzhi, whose grey edges flare faintly red.* “Bite,” *she repeats.* “I bit someone once. When the Correction pulled me.” *Something sharp moves in her face.* “It felt… good.”`,
         "Bite. He said bite. Some part of me has been waiting three hundred years to hear that.", { awe: 2, corruption: 2 }),
       o("intimate", "Ask what she wants, not what's safe", "Never mind what's safe. What do you want, Yao Ling?",
-        `*She is quiet a long time, holding her brother's grey leaf.* “I want them to stop.” *Simply.* “Not die. Just stop. Like frost stops.” *A pause.* “And if they won't stop…” *She doesn't finish.*`,
+        `*She turns her brother's grey leaf over and over between two fingers, the way she checks a seedling for blight.* “I want them to stop.” *Simply.* “Not die. Just stop. Like frost stops.” *A pause.* “And if they won't stop…” *She doesn't finish.*`,
         "He asked what I want. I didn't like all of my answer. I said it anyway.", { affection: 3, trust: 1 })
     ),
     S(
@@ -2342,7 +2342,7 @@ const yaoling: CompanionTalk[] = [
       o("charm", "Tell her she'll have to count on my toes too", "More than your fingers. You'll need my toes as well.",
         `*She grabs your foot and starts counting, giggling.* “Ten. Twenty. Thirty…” *She runs out.* “Not enough! I need more people!” *She looks toward the tower.* “Xiu Yin has toes.”`,
         "Not enough toes in the world for our springs. Good. That's the right amount.", { affection: 3 }),
-      o("intimate", "Tell her you've already lived ten thousand", "I've already lived ten thousand years, little lingzhi. I'm not worried about a few more.",
+      o("intimate", "Tell her you're older than you look", "I'm older than I look, little lingzhi. A few more years won't frighten me.",
         `*She sits up so fast her flowers fall out.* “Ten thousand?!” *She stares at you.* “You smell like old roots. I *knew* it.” *She flops back down, delighted.* “Then I'm the young one. I'm *never* the young one!”`,
         "Ten thousand. I'm the baby. For once in my life, I'm the baby.", { affection: 3, trust: 1 })
     ),
@@ -2421,7 +2421,7 @@ const xiuyin: CompanionTalk[] = [
         `*She is quiet for a moment.* “G.” *She plays it.* “He said it was the note of a door opening.” *She lowers the flute.* “I haven't played it since. That's the first time.”`,
         "He asked for Teacher's note. I played it. The door opened.", { trust: 3, affection: 1 }),
       o("charm", "Offer to play the note myself", "I'll play it. Let me start your day.",
-        `*She looks horrified.* “…Please don't.” *Then, after a long pause, she hands you the flute anyway.* *The note you produce is not exact. It is, in fact, a goose.* *She laughs until she has to lie down.*`,
+        `*She looks horrified.* “…Please don't.” *Then, after wiping the mouthpiece twice on her sleeve, she hands you the flute anyway.* *The note you produce is not exact. It is, in fact, a goose.* *She laughs until she has to lie down.*`,
         "The worst note in the world. The best start to a day I've ever had.", { affection: 3 })
     )
   ),

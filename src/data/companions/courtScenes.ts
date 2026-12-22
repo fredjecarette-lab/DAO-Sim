@@ -122,9 +122,9 @@ export const COURT_SCENES: CourtScene[] = [
     ],
     choices: [
       {
-        label: "Tell the truth: 'A black thread. Heaven marked her to die for his awakening. I'm cutting it.'",
+        label: "Tell the truth: 'A black knot in her thread. Heaven marked her to die for his awakening. I'm cutting it.'",
         outcomeText:
-          "Yun Xi is silent a long time. Then she bows: a guardian saintess, bowing to a ruin. Lin Yue doesn't understand why her own eyes are wet.",
+          "Mist gathers about Yun Xi's sleeves and does not lift. Then she bows: a guardian saintess, bowing to a ruin. Lin Yue doesn't understand why her own eyes are wet.",
         actorTrust: 5,
         actorAwe: 3,
         targetTrust: 3,
@@ -944,7 +944,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "‘Both are true. I protect them, and they protect us.’",
         outcomeText:
-          "Lin Yue thinks about it a long time, then nods, and starts teaching the refugees' children to read. Which, Qingcheng notes, makes them even more loyal.",
+          "Lin Yue's hands sort the herb basket while she thinks it over; then she nods, and starts teaching the refugees' children to read. Which, Qingcheng notes, makes them even more loyal.",
         actorTrust: 3,
         targetTrust: 3,
         targetAwe: 3,
@@ -1393,7 +1393,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "Kneel in the snow beside Ying Xue.",
         outcomeText:
-          "The Queen of Frostveil stares at two stubborn figures in the snow and, for the first time in years, laughs aloud.",
+          "The Queen of Frostveil stares at two stubborn figures in the snow and laughs aloud, a sound the Snow Guard will argue about for a month.",
         actorAff: 3,
         targetAff: 5,
         targetAwe: 2,
@@ -1612,7 +1612,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "Referee: ‘First blood, then tea.’",
         outcomeText:
-          "First blood is Qin Shuang's, by a hair, on Dugu Xue's sleeve. Dugu Xue drinks the tea. No one has ever asked her to before.",
+          "First blood is Qin Shuang's, by a hair, on Dugu Xue's sleeve. Dugu Xue drinks the tea, slowly, as if it might be a feint.",
         actorAff: 3,
         actorTrust: 2,
         targetAff: 3,
@@ -2065,7 +2065,7 @@ export const COURT_SCENES: CourtScene[] = [
       l("shuyao", "It isn't for a ghost.", "Calm"),
       l("meiying", "Ghost lanterns are for the dead with no one to mourn them.", "Deflecting"),
       l("shuyao", "And for the living who'll be very hard to mourn. Nine hundred years of tricks. Somebody should keep a light on for you.", "Gentle"),
-      l("meiying", "*Her tails go very still.* ...No one's kept a light for me since the clan burned.", "Unguarded"),
+      l("meiying", "*All nine tails stop at once.* ...No one's kept a light for me since the clan burned.", "Unguarded"),
       l("shuyao", "Then I'm the first. *A small pause.* Don't make me the last.", "Earnest"),
     ],
     choices: [
@@ -2518,7 +2518,7 @@ export const COURT_SCENES: CourtScene[] = [
     summary:
       "Xing Lan has stopped Lin Yue in the herb gardens and is reading her: not her face. Her thread.",
     lines: [
-      l("xinglan", "Your thread used to be black. Marked for Correction. Heaven needed you to die so your brother could weep his way to greatness.", "Clinical"),
+      l("xinglan", "Your thread used to be red, with a black knot in it. Marked for Correction. Heaven needed you to die so your brother could weep his way to greatness.", "Clinical"),
       l("linyue", "*Very still.* I know. The Sect Master told me.", "Calm"),
       l("xinglan", "It's grey now. Ordinary. Do you understand what that costs? How few people in ten thousand years have been made ordinary?", "Intent"),
       l("linyue", "It cost him. He coughed blood for a month.", "Quiet"),

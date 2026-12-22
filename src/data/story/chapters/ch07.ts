@@ -34,7 +34,7 @@ export const CH07: MainStoryChapterDef = {
         {
           flag: "frost_sword_taken",
           narrator:
-            "Yan Ming runs the last free forge in the Wastes, inside a volcano, and refuses to arm either side of a war she calls 'two boys shouting'. She changes her mind when she sees the Frost Emperor's sword at your hip. She asks to hold it, turns it in the furnace light, and stops talking, which for Yan Ming is an event. “This fold,” she says. “My grandmother's grandmother sang about it. The song said the man who invented it died when the old mountain burned, and his student carried it north.” She looks at you for a long moment, then laughs as loud as her bellows. “Finally, a customer with taste.” She moves into your Artifact Forge the same week, bringing her own anvil and a great many opinions about your furnace.",
+            "Yan Ming runs the last free forge in the Wastes, inside a volcano, and refuses to arm either side of a war she calls 'two boys shouting'. She changes her mind when she sees the Frost Emperor's sword at your hip. She asks to hold it, turns it in the furnace light, and stops talking, which for Yan Ming is an event. “This fold,” she says. “My grandmother's grandmother sang about it. The song said the man who invented it died when the old mountain burned, and his student carried it north.” She looks from the fold to your hands and back, twice, then laughs as loud as her bellows. “Finally, a customer with taste.” She moves into your Artifact Forge the same week, bringing her own anvil and a great many opinions about your furnace.",
         },
         {
           flag: "ch6_sword_to_ying_xue",

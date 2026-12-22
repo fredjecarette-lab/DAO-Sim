@@ -17,6 +17,7 @@ import {
   threadSight,
   unwrittenArc,
   unwrittenEarned,
+  unwrittenScenesNeeded,
   unwrittenProgress,
   unwrittenReady,
   unwrittenRestLeft,
@@ -49,7 +50,7 @@ function nextHint(game: GameState, c: Companion, step: number): string {
   }
   if (!c.recruited) return "Once at Cloudpeak";
   const need = [`Tale ${["I", "II", "III", "IV"][step]}`];
-  const scenes = step;
+  const scenes = unwrittenScenesNeeded(c, step);
   if (scenes > 0 && (c.completedMilestones?.length ?? 0) < scenes) need.push(`${scenes} bond scene${scenes > 1 ? "s" : ""}`);
   return need.join(" · ");
 }

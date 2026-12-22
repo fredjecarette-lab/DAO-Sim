@@ -139,7 +139,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       title: "The Wrong Stroke",
       text: "Fresh snow lies smooth on the ridge. Xie Wuyou stops and, with the tip of his closed fan, writes a single character in it: patience. “My wife corrected this one every evening, my lord. She said I ended the last stroke too sharply, like a man who must have the last word.” He studies it. “I could write it properly. I have chosen not to, for twelve years. While it is wrong, there is still something for her to correct.” The fan does not open.",
       choices: [
-        { label: "Write it correctly beside his", tone: "right", r: 3, qi: 24, affection: 6, msg: "He looked at the two characters a long time, then asked you to leave his exactly as it was." },
+        { label: "Write it correctly beside his", tone: "right", r: 3, qi: 24, affection: 6, msg: "His fan stilled over the two characters; then he asked you to leave his exactly as it was." },
         { label: "“Heaven will pay for every stroke”", tone: "demon", d: 2, qi: 28, trust: 5, msg: "He bowed very low in the snow, and the smile he rose with was not a kind one." },
         { label: "Let the snow cover it", tone: "neutral", qi: 30, affection: 3, trust: 3, msg: "By the next bend the character was gone. He did not look back, and walked a little closer at your side." },
       ],
@@ -151,7 +151,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       minAffection: 0,
       look: "travel",
       title: "Nick Nine",
-      text: "Dawn on the ridge road, and Bai Zhan stops to run a thumb down his gilded spearhead. “Nick nine.” A long pause. “Not a bandit. A mule. Old Zhao's best, Iron Belly. Kicked the spear out of my hands at Goose-Neck Pass and saved my life, 'cause the arrow went where my chest had been.” He almost smiles. “Bought him apples every market day after. Mule never forgave me for the spear.” He shoulders it again. “Road's long, Captain. Remember your mules.”",
+      text: "Dawn on the ridge road, and Bai Zhan stops to run a thumb down his gilded spearhead. “Nick nine.” Nod. “Not a bandit. A mule. Old Zhao's best, Iron Belly. Kicked the spear out of my hands at Goose-Neck Pass and saved my life, 'cause the arrow went where my chest had been.” He almost smiles. “Bought him apples every market day after. Mule never forgave me for the spear.” He shoulders it again. “Road's long, Captain. Remember your mules.”",
       choices: [
         { label: "Buy apples for the packhorses", tone: "right", r: 2, qi: 18, affection: 5, msg: "One nod. “Good.” The packhorses have nosed your sleeves for apples ever since." },
         { label: "“That mule should’ve been stew”", tone: "demon", d: 2, qi: 22, affection: 3, trust: 2, msg: "A long flat look, then one short bark of a laugh that startled a hawk off the ridge." },
@@ -175,7 +175,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       minAffection: 35,
       look: "winter",
       title: "A Horse Called Ash",
-      text: "First snow on the ridge, and Bai Zhan's limp is worse than usual. He sees you notice. “Winter campaign. My horse, Ash, took a lance meant for me and came down on my leg.” A long pause. “Lay under him all night in the snow. He kept me warm after he was gone.” He looks out at the white slope. “Never rode again, Captain. Told the army it was the leg. It wasn't the leg.” He nods once, at nothing. “Road's long. I walk it.”",
+      text: "First snow on the ridge, and Bai Zhan's limp is worse than usual. He sees you notice. “Winter campaign. My horse, Ash, took a lance meant for me and came down on my leg.” He shifts his weight off it. “Lay under him all night in the snow. He kept me warm after he was gone.” He looks out at the white slope. “Never rode again, Captain. Told the army it was the leg. It wasn't the leg.” He nods once, at nothing. “Road's long. I walk it.”",
       choices: [
         { label: "Match his pace without a word", tone: "right", r: 2, qi: 20, affection: 4, trust: 2, msg: "Halfway down he slowed of his own accord, and you both admired a view that neither of you looked at." },
         { label: "“I’ll find a horse that holds”", tone: "demon", d: 2, qi: 24, trust: 4, msg: "He snorted. Then, very quietly, he asked what colour it would be." },
@@ -234,7 +234,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       minAffection: 60,
       look: "festival",
       title: "A Kite of Prescriptions",
-      text: "Spring wind on the ridge, and in the village below children are flying paper kites for the festival. Gu Wen watches with his hands behind his back. “Qingyang made one at eight, Brother. Rice paper from my prescriptions, string from my chest. I scolded him for the waste.” His fingers find his own wrist, out of habit. “He flew it anyway, off the highest bamboo terrace. I still have it, folded in the folio.” A long breath. “Hm. I'd like to see him fly something without a cauldron in his hands.”",
+      text: "Spring wind on the ridge, and in the village below children are flying paper kites for the festival. Gu Wen watches with his hands behind his back. “Qingyang made one at eight, Patient. Rice paper from my prescriptions, string from my chest. I scolded him for the waste.” His fingers find his own wrist, out of habit. “He flew it anyway, off the highest bamboo terrace. I still have it, folded in the folio.” A long breath. “Hm. I'd like to see him fly something without a cauldron in his hands.”",
       choices: [
         { label: "“That boy is still in there”", tone: "right", r: 3, qi: 24, affection: 6, msg: "His fingers let go of his own wrist. “Hm,” he said, softly, and watched the kites until the wind dropped." },
         { label: "“Ask, and I’ll break the cauldron”", tone: "demon", d: 2, qi: 26, trust: 5, msg: "“Hm. Not yet,” he said, and you could hear how long he had already weighed it." },

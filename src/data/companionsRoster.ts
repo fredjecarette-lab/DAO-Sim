@@ -18,6 +18,7 @@ export const SWORN_TITLES: Record<string, string> = {
   duguxue: "Heaven's Enemy",
   yingxue: "Hound of Cloudpeak",
   fengling: "Thirteenth Banner",
+  fengzhi: "Shadow Empress",
 };
 
 /** A companion's formal rank as shown to the player. */
@@ -29,6 +30,7 @@ import { COURT_SCENES, JOINT_SCENES, getCompanionPack } from "./companions";
 import { missingCostars } from "./companions/costars";
 import type { JointScene } from "../types/companionStory";
 import { introLabel, introRead, storyBringsIn } from "./storyIntro";
+import { withStepVariant } from "../game/stepVariants";
 import { GATHERING_LINES, GATHERING_NARRATION, GATHERING_REPLIES, GATHERING_THOUGHTS, pickLine, type LineCase } from "./companions/gatheringLines";
 import { INTERPLAY, REPLY_REACTIONS, SOLEMN_INTENTS, intentOfPrompt } from "./companions/gatheringReactions";
 
@@ -3111,10 +3113,12 @@ export function companionGateReady(
 
 export function getCompanionRecruitSteps(
   c: Companion,
-  realmStatus: Record<string, "allied" | "dominated" | "destroyed">
+  realmStatus: Record<string, "allied" | "dominated" | "destroyed">,
+  /** The story's flags: a step may read differently after a main-story choice (step `variants`). */
+  storyFlags?: readonly string[]
 ) {
   if (c.recruitSteps && c.recruitSteps.length > 0) {
-    return c.recruitSteps;
+    return storyFlags ? c.recruitSteps.map((st) => withStepVariant(st, storyFlags)) : c.recruitSteps;
   }
 
   const realmFree =

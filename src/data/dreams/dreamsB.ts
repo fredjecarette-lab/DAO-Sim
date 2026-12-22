@@ -23,7 +23,7 @@ export const DREAMS_B: Record<string, Dream> = {
         ask: "Raise the Martial Arena: its terraces must seat everyone who climbs the road to watch the open ring.",
         need: { kind: "building", id: "martial_arena" },
         scene:
-          "*The new terraces rise in tiers above the iron ring, pale stone still dusty from the masons. Ruoxi does not admire them. She inspects them.* “Sit.” *You sit.* “Can you see the whole ring?” *You can.* “Next seat.” *You move along. She makes you try every bench on the first tier, then the second, frowning at sightlines like an enemy formation, until the sun is low and you have sat in two hundred and eleven seats.* “All good.” *She sits beside you on the top tier at last, glaive across her knees, and is quiet a long time.* “On the road I fought in empty courtyards. Forty masters. Nobody watched. When I won, nobody saw. When I lost, nobody saw either, so it did not count as learning. It counted as nothing.” *She looks down at the ring.* “Here they will watch a clanless girl win. Or lose well. Both are worth watching.” *Her shoulder comes to rest against yours, very slightly.* “Seat forty, second tier. The view is best. That one is yours. Nobody else sits in it.”",
+          "*The new terraces rise in tiers above the iron ring, pale stone still dusty from the masons. Ruoxi does not admire them. She inspects them.* “Sit.” *You sit.* “Can you see the whole ring?” *You can.* “Next seat.” *You move along. She makes you try every bench on the first tier, then the second, frowning at sightlines like an enemy formation, until the sun is low and you have sat in two hundred and eleven seats.* “All good.” *She sits beside you on the top tier at last, glaive across her knees, and runs her thumb down its haft, butt to blade, before she speaks.* “On the road I fought in empty courtyards. Forty masters. Nobody watched. When I won, nobody saw. When I lost, nobody saw either, so it did not count as learning. It counted as nothing.” *She looks down at the ring.* “Here they will watch a clanless girl win. Or lose well. Both are worth watching.” *Her shoulder comes to rest against yours, very slightly.* “Seat forty, second tier. The view is best. That one is yours. Nobody else sits in it.”",
       },
       {
         title: "Notices on Every Road",
@@ -238,7 +238,7 @@ export const DREAMS_B: Record<string, Dream> = {
             label: "Accept it gracefully",
             prompt: "Fair. Frost peaches are a fruit. I'll concede it in writing.",
             reply:
-              "*She looks at you suspiciously, then hands you the chalk.* “Sign it.” *You write a tiny ‘conceded’ beside the mark.* *She studies it a long time.* “You lose well,” *she says at last.* “Most strong people do not know how. I did not, before you.” *She takes the chalk back.* “That is a compliment. I am allowed one a month.”",
+              "*She looks at you suspiciously, then hands you the chalk.* “Sign it.” *You write a tiny ‘conceded’ beside the mark.* *She studies it the way she studies a stance, head tilted, glaive grounded.* “You lose well,” *she says at last.* “Most strong people do not know how. I did not, before you.” *She takes the chalk back.* “That is a compliment. I am allowed one a month.”",
             thought: "He conceded a peach with grace. It is a small thing. It is the whole art, really. I should write that on page eleven.",
           },
           {
@@ -280,7 +280,7 @@ export const DREAMS_B: Record<string, Dream> = {
             label: "Tell her how proud you were of her today",
             prompt: "You opened a ring for every clanless girl in the Nine Provinces today. I've never been prouder of anyone.",
             reply:
-              "*She looks at you a long time, with an expression you cannot read.* “Proud.” *Her voice wavers.* “Grandmother said that once. When I first fell properly.” *She presses her face into your shoulder.* “Say it again. Do not look at me while you say it.”",
+              "*Her glaive tips, forgotten, until its butt rests on the sand.* “Proud.” *Her voice wavers.* “Grandmother said that once. When I first fell properly.” *She presses her face into your shoulder.* “Say it again. Do not look at me while you say it.”",
             thought: "He said proud. I have not heard it since Frostveil. I cried on the bathhouse steps. Nobody will ever know. He will. He is allowed.",
           },
         ],
@@ -363,7 +363,7 @@ export const DREAMS_B: Record<string, Dream> = {
             label: "Climb up and sit beside her, saying nothing",
             prompt: "*You climb up and sit beside her on the wall, shoulder to shoulder, and say nothing at all.*",
             reply:
-              "*After a long time she leans into you, very slightly, the way she did on the arena steps long ago.* “You did not say anything.” *She watches a stranger fall well and get up.* “That was the right thing.” *She takes your hand, which she almost never does in daylight.* “Stay. Just this morning. Then we spar.”",
+              "*Three strangers fall and rise before she leans into you, very slightly, the way she did on the arena steps long ago.* “You did not say anything.” *She watches a stranger fall well and get up.* “That was the right thing.” *She takes your hand, which she almost never does in daylight.* “Stay. Just this morning. Then we spar.”",
             thought: "A morning with no glaive, on my own wall, holding his hand in daylight. Two years ago I would have challenged anyone who suggested it.",
           },
           {
@@ -414,7 +414,7 @@ export const DREAMS_B: Record<string, Dream> = {
         ask: "Spirit Stones for the first buy-back: a marquis wants a fortune for a girl he has never once looked at.",
         need: { kind: "stones" },
         scene:
-          "*The marquis receives you in a Jade Metropolis teahouse and names his price for the girl as though he were selling a horse he had grown tired of feeding.* *Qingcheng does not haggle. She lets him finish, then doubles it.* *He blinks. You set the stones on the table.* “The second half,” *she says pleasantly,* “is so that you remember this afternoon, my lord Marquis, every time you consider giving anyone away again.” *He signs very quickly.* *The girl is called Xiu. She is seventeen, was presented at fifteen, and stands in the doorway with her hands folded, waiting to be told whose she is now.* *Qingcheng hands her the contract and a lit lamp.* “Yours, Miss Xiu. Do whatever you like with it.” *Xiu stares at the paper a long time. Then she holds its corner to the flame and watches it burn down to her fingertips, and does not let go until the last.* *In the sedan chair afterwards Qingcheng sits very upright and says nothing for half the journey.* “I paid double,” *she says at last.* “The best money I have ever overspent.” *Under her sleeve, where no one can see, she takes your hand.* “At seventeen I would have done exactly what she did, my lord, if anyone had handed me the lamp.”",
+          "*The marquis receives you in a Jade Metropolis teahouse and names his price for the girl as though he were selling a horse he had grown tired of feeding.* *Qingcheng does not haggle. She lets him finish, then doubles it.* *He blinks. You set the stones on the table.* “The second half,” *she says pleasantly,* “is so that you remember this afternoon, my lord Marquis, every time you consider giving anyone away again.” *He signs very quickly.* *The girl is called Xiu. She is seventeen, was presented at fifteen, and stands in the doorway with her hands folded, waiting to be told whose she is now.* *Qingcheng hands her the contract and a lit lamp.* “Yours, Miss Xiu. Do whatever you like with it.” *Xiu reads the paper through twice, lips moving on her own name. Then she holds its corner to the flame and watches it burn down to her fingertips, and does not let go until the last.* *In the sedan chair afterwards Qingcheng sits very upright and says nothing for half the journey.* “I paid double,” *she says at last.* “The best money I have ever overspent.” *Under her sleeve, where no one can see, she takes your hand.* “At seventeen I would have done exactly what she did, my lord, if anyone had handed me the lamp.”",
       },
       {
         title: "Ink That Cannot Lie",
@@ -435,7 +435,7 @@ export const DREAMS_B: Record<string, Dream> = {
         ask: "Only patience and your evenings: one gift was given away at six, and does not believe she is free to go.",
         need: { kind: "time" },
         scene:
-          "*Her contract was bought a month ago. Chun has not left the governor's house. She keeps his keys, runs his kitchens, and bows to Qingcheng at the door each evening as though to a visitor she must not offend.* *So you visit. Seven evenings in a row. Qingcheng brings no ledger, only tea. You play weiqi with Chun, badly on purpose the first night, properly after she catches you at it and is offended.* *Qingcheng is more patient than you have ever seen her. She does not argue, offer or negotiate. She simply comes back.* *On the seventh evening Chun sets down a stone and does not take her hand away.* “If I leave,” *she says, very low,* “what am I for?” *Qingcheng is quiet a long time.* “Nobody ever asked me that either,” *she says at last.* “I was given away on my sixteenth birthday. What I wanted, that year, was a day off. One day with nobody's accounts in it.” *She touches the back of Chun's hand.* “Start there. One day. Then we'll find out together what you're for.” *Chun leaves the next morning with one bag and the governor's keys on the table.* *In the sedan chair Qingcheng puts her head on your shoulder and is asleep before the gate.*",
+          "*Her contract was bought a month ago. Chun has not left the governor's house. She keeps his keys, runs his kitchens, and bows to Qingcheng at the door each evening as though to a visitor she must not offend.* *So you visit. Seven evenings in a row. Qingcheng brings no ledger, only tea. You play weiqi with Chun, badly on purpose the first night, properly after she catches you at it and is offended.* *Qingcheng is more patient than you have ever seen her. She does not argue, offer or negotiate. She simply comes back.* *On the seventh evening Chun sets down a stone and does not take her hand away.* “If I leave,” *she says, very low,* “what am I for?” *Qingcheng turns a black stone over in her fingers, the way she turns a cipher she has not broken yet.* “Nobody ever asked me that either,” *she says at last.* “I was given away on my sixteenth birthday. What I wanted, that year, was a day off. One day with nobody's accounts in it.” *She touches the back of Chun's hand.* “Start there. One day. Then we'll find out together what you're for.” *Chun leaves the next morning with one bag and the governor's keys on the table.* *In the sedan chair Qingcheng puts her head on your shoulder and is asleep before the gate.*",
       },
       {
         title: "The Last Name on the List",
@@ -628,7 +628,7 @@ export const DREAMS_B: Record<string, Dream> = {
             label: "Remind her where the idea came from",
             prompt: "You told Chun to start with a day off. They listened to you. That's what a teacher hopes for.",
             reply:
-              "*She opens her mouth to object, then closes it.* “I did say that.” *She looks at the schedule as if it had betrayed her.* “They named it after me.” *Very quietly:* “Nobody has ever named anything after me, my lord. Not even a debt.” *She folds the paper and puts it in her sleeve.* “It stays. Obviously. I'll put it in the charter.”",
+              "*She opens her mouth to object, then closes it.* “I did say that.” *She looks at the schedule as if it had betrayed her.* “They named it after me.” *Very quietly:* “The Citadel named a cell after me, my lord, and a line in a ledger. Never a day off.” *She folds the paper and puts it in her sleeve.* “It stays. Obviously. I'll put it in the charter.”",
             thought: "Lady Gu's Day. A day off, in my name, for thirty women. The girl in the ribbon wanted one day. I gave her three hundred and sixty-five a decade. I'm not crying.",
           },
           {
@@ -678,7 +678,7 @@ export const DREAMS_B: Record<string, Dream> = {
             label: "Tell her the women love her",
             prompt: "Thirty-one women wrote that for you. You know what that means.",
             reply:
-              "*She is quiet a long time.* “It means I'm not a patron to them.” *Her finger traces the signatures.* “The Empress was my patron. I hated her for it.” *She looks up.* “They wrote me a charter instead of a debt. That means they love me.” *She tries out the words like a foreign currency.* “...I don't know what to do with that, my lord.” *You tell her she doesn't have to do anything. She leans against you and doesn't.*",
+              "*She reads the signatures twice, the way she reads a ledger she suspects of being honest.* “It means I'm not a patron to them.” *Her finger traces the signatures.* “The Empress was my patron. I hated her for it.” *She looks up.* “They wrote me a charter instead of a debt. That means they love me.” *She tries out the words like a foreign currency.* “...I don't know what to do with that, my lord.” *You tell her she doesn't have to do anything. She leans against you and doesn't.*",
             thought: "Love without a ledger entry. I didn't know how to hold it. He said hold nothing, so I held him. That was the right instinct.",
           },
         ],
@@ -744,7 +744,7 @@ export const DREAMS_B: Record<string, Dream> = {
             label: "Tell her to send Xiu instead",
             prompt: "Send Xiu. She's ready. If the house only works when you carry it, you haven't finished building it.",
             reply:
-              "*Her jaw tightens.* “Xiu is twenty.” *You wait.* *She looks at the case for a long time.* “...I was twenty-five when I walked out of the Citadel. Nobody sent me. I sent myself.” *She sits down slowly.* “Very well. Xiu goes, with my seal and your guards.” *A pause, very dry.* “You are infuriating when you're right, my lord. Kiss me before I change my mind.”",
+              "*Her jaw tightens.* “Xiu is twenty.” *You wait.* *She squares the case file against the desk's edge, once, twice.* “...I was twenty-five when I walked out of the Citadel. Nobody sent me. I sent myself.” *She sits down slowly.* “Very well. Xiu goes, with my seal and your guards.” *A pause, very dry.* “You are infuriating when you're right, my lord. Kiss me before I change my mind.”",
             thought: "I didn't want to let go of it. He made me. Xiu came back with the girl and a contract torn in four. I'm glad I wasn't there. That's a strange thing to be glad about.",
           },
         ],
@@ -833,7 +833,7 @@ export const DREAMS_B: Record<string, Dream> = {
         ask: "Only your evenings: she is choosing the family name, and needs someone to say each one aloud, slowly.",
         need: { kind: "time" },
         scene:
-          "*Every evening for a week she brings you a tray of upturned teacups, each with a name brushed inside it.* “Say it. Slowly. Like you're calling a child in for supper.” *You say them.* *She rejects every one.* “Too grand. That's a magistrate's name.” “That one sounds like a sneeze.” “That's what Azure Peak calls its pigs, I'm almost sure.” *On the seventh evening the tray holds a single cup, and in it, instead of a name, a scrap of yellowed paper.* *You know it. The note from her swaddling. ‘Tang’, in a nice hand.* *She doesn't say anything for a long time.* “It's the only thing anyone ever gave me for free.” *Her voice is very small.* “I always thought it was nothing. One word. Not even a family name.” *She takes the scrap out of the cup and holds it up to the lamp.* “So I'm giving it away. To all of them. Every child in that house will be a Tang.” *She looks at you, and the chatter comes back all at once.* “That's how you know a thing's worth something, Sect Master, when you can give it away and still have it, and between you and me I've been thinking about this since I was nine.”",
+          "*Every evening for a week she brings you a tray of upturned teacups, each with a name brushed inside it.* “Say it. Slowly. Like you're calling a child in for supper.” *You say them.* *She rejects every one.* “Too grand. That's a magistrate's name.” “That one sounds like a sneeze.” “That's what Azure Peak calls its pigs, I'm almost sure.” *On the seventh evening the tray holds a single cup, and in it, instead of a name, a scrap of yellowed paper.* *You know it. The note from her swaddling. ‘Tang’, in a nice hand.* *She reaches for the pot to pour, finds the cup already full, and puts the pot down.* “It's the only thing anyone ever gave me for free.” *Her voice is very small.* “I always thought it was nothing. One word. Not even a family name.” *She takes the scrap out of the cup and holds it up to the lamp.* “So I'm giving it away. To all of them. Every child in that house will be a Tang.” *She looks at you, and the chatter comes back all at once.* “That's how you know a thing's worth something, Sect Master, when you can give it away and still have it, and between you and me I've been thinking about this since I was nine.”",
       },
       {
         title: "A Name Nobody Can Strike Out",
@@ -913,7 +913,7 @@ export const DREAMS_B: Record<string, Dream> = {
             label: "Pull her back in out of the rain first",
             prompt: "*You catch her wrist and pull her back inside, out of the cold, before she reaches the door.*",
             reply:
-              "*She bumps into your chest, wet hair and lantern and all.* “The roof...” *You tell her you checked it before bed. Twice.* *She goes very still.* “...You checked my roof?” *She sets the lantern down very carefully.* “Without telling me.” *Her arms go round your neck.* “That's the most romantic thing anyone's ever done. Don't tell anyone. Well. Tell everyone.”",
+              "*She bumps into your chest, wet hair and lantern and all.* “The roof...” *You tell her you checked it before bed. Twice.* *The lantern stops swinging.* “...You checked my roof?” *She sets the lantern down very carefully.* “Without telling me.” *Her arms go round your neck.* “That's the most romantic thing anyone's ever done. Don't tell anyone. Well. Tell everyone.”",
             thought: "He checked the roof before I even thought to. Twice. I'm going to brag about this to the whole outer court. Quietly. With details.",
           },
         ],
@@ -978,7 +978,7 @@ export const DREAMS_B: Record<string, Dream> = {
             label: "Tell her she has poured enough for one lifetime",
             prompt: "You've poured for other people since you could walk. In this room, you don't have to.",
             reply:
-              "*She looks at the teapot in your hand for a long time.* “In this room.” *Very quietly.* “I don't know how to be in a room and not pour.” *She leans back into the pillows.* “Teach me, then. Husband. Pour, and I'll practise just sitting.” *She lasts almost a whole cup before her fingers twitch toward the pot. She laughs at herself and doesn't take it.*",
+              "*Her hand comes out for the teapot by itself, and she makes it go back under the quilt.* “In this room.” *Very quietly.* “I don't know how to be in a room and not pour.” *She leans back into the pillows.* “Teach me, then. Husband. Pour, and I'll practise just sitting.” *She lasts almost a whole cup before her fingers twitch toward the pot. She laughs at herself and doesn't take it.*",
             thought: "Just sitting, while someone pours. I nearly couldn't. My hands didn't know what to do. He held one of them. That helped.",
           },
         ],
@@ -1068,7 +1068,7 @@ export const DREAMS_B: Record<string, Dream> = {
             label: "Tell her the name means something now",
             prompt: "Tang. Twenty-three children carry it now. It means something.",
             reply:
-              "*She is quiet for a long time.* “It means something.” *She traces it on your palm once more.* “When I was little I thought it was a mistake. Like someone started writing my name and got called away.” *Her voice wobbles.* “Maybe they just got it right the first time. One word. Enough for everyone.”",
+              "*She takes your hand and turns it palm up, the way she sets out a cup.* “It means something.” *She traces the character on your palm, slowly, as if checking her own spelling.* “When I was little I thought it was a mistake. Like someone started writing my name and got called away.” *Her voice wobbles.* “Maybe they just got it right the first time. One word. Enough for everyone.”",
             thought: "One word, enough for twenty-four. The woman with the nice hand didn't leave me nothing. She left me a family name and the room to grow into it.",
           },
           {
@@ -1152,7 +1152,7 @@ export const DREAMS_B: Record<string, Dream> = {
         daysAfter: 14,
         title: "A Note in a Nice Hand",
         scene:
-          "*A porter brings a new baby up the mountain at dawn, a boy found on a temple step.* *Tucked into his swaddling is a scrap of paper with a single character on it, in a careful, loving hand.* *Su Tang holds the note for a long time.* *Short. Flat.* “Someone wanted him to have something.”",
+          "*A porter brings a new baby up the mountain at dawn, a boy found on a temple step.* *Tucked into his swaddling is a scrap of paper with a single character on it, in a careful, loving hand.* *Su Tang smooths the note flat on the tea tray with both thumbs, the way she smoothed her own for years.* *Short. Flat.* “Someone wanted him to have something.”",
         options: [
           {
             tone: "noble",
@@ -1210,7 +1210,7 @@ export const DREAMS_B: Record<string, Dream> = {
         ask: "Spirit wood, thunder-peach or mulberry: the suite needs a zither, two flutes and a drum that sing true.",
         need: { kind: "materials", category: "Timber" },
         scene:
-          "*The carving shed smells of sap and lacquer, and Ming Yue has been in it since dawn, tapping every plank you brought with one knuckle and listening with her eyes shut.* “Dull.” *Tap.* “Pretty, but shallow, like a tenor at a wedding.” *Tap.* “Sour, darling. This one's been lying to the tree.” *The carver has stopped arguing with her. He simply sets aside whatever she rejects.* *At the bottom of the pile is a heavy length of thunder-peach wood, dark and close-grained. She taps it once, and goes very still.* *She taps it again. Then she looks at you.* “That's you.” *She presses her palm flat to the wood as if feeling for a pulse.* “Low. Steady. Something underneath I can't reach.” *She hands it to the carver.* “The drum. Make the drum from this one.” *That night on the rooftop she writes the first movement in a single sitting, the pipa silent beside her, the brush moving faster than you've ever seen.* *It begins with one deep note, held for a long time.* “It's about a mountain,” *she says, not looking up.* “Any resemblance is entirely deliberate.”",
+          "*The carving shed smells of sap and lacquer, and Ming Yue has been in it since dawn, tapping every plank you brought with one knuckle and listening with her eyes shut.* “Dull.” *Tap.* “Pretty, but shallow, like a tenor at a wedding.” *Tap.* “Sour, darling. This one's been lying to the tree.” *The carver has stopped arguing with her. He simply sets aside whatever she rejects.* *At the bottom of the pile is a heavy length of thunder-peach wood, dark and close-grained. She taps it once, and her head cocks the way it does for a string slipping out of tune.* *She taps it again. Then she looks at you.* “That's you.” *She presses her palm flat to the wood as if feeling for a pulse.* “Low. Steady. Something underneath I can't reach.” *She hands it to the carver.* “The drum. Make the drum from this one.” *That night on the rooftop she writes the first movement in a single sitting, the pipa silent beside her, the brush moving faster than you've ever seen.* *It begins with one deep note, held for a long time.* “It's about a mountain,” *she says, not looking up.* “Any resemblance is entirely deliberate.”",
       },
       {
         title: "Second Movement: The Players",
@@ -1231,7 +1231,7 @@ export const DREAMS_B: Record<string, Dream> = {
         ask: "Rise a great realm. The fourth movement is tuned to your note, and it wants to go lower than your note goes now.",
         need: { kind: "realm" },
         scene:
-          "*She meets you at the foot of the rooftop stair the day you come out of seclusion, which she never does, and doesn't say a word. She just takes your hand, leads you up, sits you down and lays her ear flat against your chest.* *She listens for a long time.* *Then she sits up, and her eyes are enormous.* “Darling. It dropped.” *She plucks the lowest string of the pipa and listens to it against you, shaking her head.* “It's gone lower. Like hearing a well get deeper while you're leaning over it.” *She seizes her brush.* *All night she writes, and the fourth movement goes down and down the page until it reaches a line so low the pipa can't play it at all.* *In the morning the drummer reads it over and says something about her wrists that cannot be repeated in the Inner Court.* *Ming Yue only laughs, lazily delighted, curled against your side.* “That's the line under everything,” *she tells the drummer.* “You'll feel it more than hear it. So will they.” *She tilts her head up at you.* “I've never written anything I couldn't play myself, darling. It's yours. I'm only lending it a melody.”",
+          "*She meets you at the foot of the rooftop stair the day you come out of seclusion, which she never does, and doesn't say a word. She just takes your hand, leads you up, sits you down and lays her ear flat against your chest.* *She listens through a hundred of your heartbeats, lips moving as she counts.* *Then she sits up, and her eyes are enormous.* “Darling. It dropped.” *She plucks the lowest string of the pipa and listens to it against you, shaking her head.* “It's gone lower. Like hearing a well get deeper while you're leaning over it.” *She seizes her brush.* *All night she writes, and the fourth movement goes down and down the page until it reaches a line so low the pipa can't play it at all.* *In the morning the drummer reads it over and says something about her wrists that cannot be repeated in the Inner Court.* *Ming Yue only laughs, lazily delighted, curled against your side.* “That's the line under everything,” *she tells the drummer.* “You'll feel it more than hear it. So will they.” *She tilts her head up at you.* “I've never written anything I couldn't play myself, darling. It's yours. I'm only lending it a melody.”",
       },
       {
         title: "Fifth Movement: The Gate",
@@ -1295,7 +1295,7 @@ export const DREAMS_B: Record<string, Dream> = {
             label: "Pick the shavings out of her hair, one by one",
             prompt: "*You begin picking the shavings out of her hair, one at a time, very slowly.*",
             reply:
-              "*She closes her eyes and hums, low, under her breath.* *It takes a long time. Neither of you hurries.* *When the last curl is gone she doesn't move.* “There are more,” *she murmurs.* *There aren't.* “Look again. Very carefully.” *You look again, very carefully, and she hums the whole while, a phrase that ends up in the first movement.*",
+              "*She closes her eyes and hums, low, under her breath.* *It takes three songs. Neither of you hurries.* *When the last curl is gone she doesn't move.* “There are more,” *she murmurs.* *There aren't.* “Look again. Very carefully.” *You look again, very carefully, and she hums the whole while, a phrase that ends up in the first movement.*",
             thought: "Thirty-one shavings. I counted every one, just to make it last. I pretended there were more. He pretended to find them. I wrote a phrase about it.",
           },
           {
@@ -1408,7 +1408,7 @@ export const DREAMS_B: Record<string, Dream> = {
             label: "Lie still and let her finish",
             prompt: "*You lie perfectly still and let her finish the phrase.*",
             reply:
-              "*She writes for a long time, sometimes stopping to rub a passage out with her palm and start again.* *At last her hand rests flat between your shoulders.* “Done.” *She lays her cheek where her hand was.* “You're the only instrument I've ever had that holds still for me, darling. And keeps the music warm.”",
+              "*She writes until the candle is half gone, sometimes stopping to rub a passage out with her palm and start again.* *At last her hand rests flat between your shoulders.* “Done.” *She lays her cheek where her hand was.* “You're the only instrument I've ever had that holds still for me, darling. And keeps the music warm.”",
             thought: "I wrote a whole phrase on him and he didn't move once. I'll copy it out in the morning from memory. The warmth I can't copy. I'll just keep that.",
           },
         ],
@@ -1540,7 +1540,7 @@ export const DREAMS_B: Record<string, Dream> = {
             label: "Draw her close and let her hear your heartbeat instead",
             prompt: "*You draw her in and lay her ear against your chest.* Listen, then. Tell me what you hear.",
             reply:
-              "*She listens a long time.* “It skipped,” *she says at last, quietly.* “When I said I'd be gone two months.” *She doesn't lift her head.* “You said go, and meant it. And your heart said stay, and meant that too.” *She lets out a long breath against you.* “All right. I'll go. And I'll come back early. Two grace notes early.”",
+              "*She keeps her ear to your chest through a whole verse of breathing.* “It skipped,” *she says at last, quietly.* “When I said I'd be gone two months.” *She doesn't lift her head.* “You said go, and meant it. And your heart said stay, and meant that too.” *She lets out a long breath against you.* “All right. I'll go. And I'll come back early. Two grace notes early.”",
             thought: "His mouth said go and his heart skipped. Both honest. That's the man: he'd never cage me, and he'd miss me terribly. I'll take both. I'll come home early.",
           },
         ],

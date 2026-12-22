@@ -132,7 +132,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       text: "Wind keens through the arrow slits of a ruined watchtower, and Ming Yue stops to listen, unsmiling. On the boat, at fourteen, she says, a customer struck the littlest girl for spilling his wine. Ming Yue played him one chord, low and wrong, and felt his heart stumble under it. He lived. He never came aboard again. “Everyone thought the drink had given him a fright, darling.” She looks at her fingers. “I've never told anyone I meant it.”",
       choices: [
         { label: "“You were protecting a child”", tone: "right", r: 2, qi: 20, trust: 5, msg: "Her shoulders came down as if for the first time in thirteen years, and she played something gentle on the way down." },
-        { label: "“I’d have liked to hear it”", tone: "demon", d: 3, qi: 22, affection: 4, trust: 2, msg: "She studied you a long time. Then she hummed it, barely, and the old watchtower’s stones shivered in their mortar." },
+        { label: "“I’d have liked to hear it”", tone: "demon", d: 3, qi: 22, affection: 4, trust: 2, msg: "She tapped a rhythm on her knee, considering you. Then she hummed it, barely, and the old watchtower’s stones shivered in their mortar." },
         { label: "Ask for a gentler warning chord", tone: "neutral", qi: 18, affection: 2, trust: 3, skillXp: { skill: "rites", amount: 25 }, msg: "She worked one out on the spot and named it ‘Last Call’, with a wicked little smile." },
       ],
     },
@@ -188,7 +188,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       id: "huaqian_face_in_the_pool",
       minAffection: 60,
       title: "The Face Under the Mask",
-      text: "At a still pool on the heights, Hua Qian kneels and pushes her mask up into her hair. She studies her reflection for a long time. “Mask at ten. Mirrors are for targets.” She touches her own cheek, as if checking a wound. “Don't know this face. Not really.” Then she looks at you, not the water. “Tell me what you see. Short. Honest.” It is the longest she has ever held still in daylight.",
+      text: "At a still pool on the heights, Hua Qian kneels and pushes her mask up into her hair. She studies her reflection the way she studies a stranger in a doorway. “Mask at ten. Mirrors are for targets.” She touches her own cheek, as if checking a wound. “Don't know this face. Not really.” Then she looks at you, not the water. “Tell me what you see. Short. Honest.” It is the longest she has ever held still in daylight.",
       choices: [
         { label: "Tell her, short and honest", tone: "right", r: 3, qi: 24, affection: 3, trust: 5, msg: "She mouthed your words back to herself twice, and kept the mask up until the trail turned." },
         { label: "“Yours to keep. Mine to see”", tone: "demon", d: 2, qi: 22, affection: 6, msg: "She leaned into your palm for one breath, then two, counting them under her breath." },
@@ -237,7 +237,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       id: "chilian_clear_sunrise",
       minAffection: 60,
       title: "A Sunrise Without Steam",
-      text: "You climb to the eastern ledge before dawn because she demanded it. The Gorge is always veiled, she says; in three hundred years every sunrise she has seen came through steam, pink and blurred. Then the sun clears the hills, hard and gold, and Chi Lian goes very still. “Oh.” She does not look away from it. “Don't speak, boy. Don't you dare.” Her hand is hot around yours, and tight.",
+      text: "You climb to the eastern ledge before dawn because she demanded it. The Gorge is always veiled, she says; in three hundred years every sunrise she has seen came through steam, pink and blurred. Then the sun clears the hills, hard and gold, and the steam that always rises off Chi Lian stops rising. “Oh.” She does not look away from it. “Don't speak, boy. Don't you dare.” Her hand is hot around yours, and tight.",
       choices: [
         { label: "Stay silent till it’s risen", tone: "right", r: 3, qi: 24, affection: 3, trust: 5, msg: "She watched it all, unblinking. “Adequate,” she pronounced at last, in a voice that shook." },
         { label: "“Every sunrise from now is yours”", tone: "demon", d: 2, qi: 22, affection: 6, msg: "“Presumptuous boy.” She lifted your hand and kissed your knuckles, a queen setting her seal on a treaty." },

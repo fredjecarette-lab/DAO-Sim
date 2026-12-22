@@ -18,6 +18,8 @@ interface GateMeetingModalProps {
   playerName: string;
   stepIndex: number;
   realmStatus: Record<string, "allied" | "dominated" | "destroyed">;
+  /** A step may read differently after a main-story choice. */
+  storyFlags?: readonly string[];
   stones: number;
   herbs: Record<CropKey, number>;
   playerPower: number;
@@ -48,7 +50,7 @@ export const GateMeetingModal: React.FC<GateMeetingModalProps> = (p) => {
   const c = p.companion ?? lastRef.current;
   if (!c) return null;
 
-  const steps = getCompanionRecruitSteps(c, p.realmStatus);
+  const steps = getCompanionRecruitSteps(c, p.realmStatus, p.storyFlags);
   const idx = Math.min(p.stepIndex, Math.max(0, steps.length - 1));
   const step = steps[idx];
   const last = idx + 1 >= steps.length;

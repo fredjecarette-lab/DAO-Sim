@@ -31,7 +31,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       title: "When the Crowd Cheered",
       text: "From a ledge above the valley you watch a village fair, where two young men wrestle in a ring of cheering farmers. For once, Lu Chen does not salute. “Last month I beat an Azure Peak disciple in the open bout at the border market, Big Brother. Three moves. The crowd cheered, and I liked it.” He swallows. “I liked it a lot. The boy who killed Master liked it too. That's what frightens me. What if it's the same thing in me, only smaller, waiting?”",
       choices: [
-        { label: "“The fear is the difference”", tone: "right", r: 3, qi: 28, trust: 5, msg: "He turned it over a long time, then saluted you slowly, the way he salutes his master’s grave." },
+        { label: "“The fear is the difference”", tone: "right", r: 3, qi: 28, trust: 5, msg: "He turned it over and over in his hands, then saluted you slowly, the way he salutes his master’s grave." },
         { label: "“Enjoy it. Choose whom you beat”", tone: "demon", d: 2, qi: 30, affection: 4, msg: "He looked shocked, then thoughtful, and admitted Master had enjoyed beating bandits very much indeed." },
         { label: "Ask how the bout ended", tone: "neutral", qi: 26, affection: 3, trust: 3, skillXp: { skill: "might", amount: 30 }, msg: "He had helped the boy up and bowed, he said, and as he heard himself say it his shoulders came down." },
       ],
@@ -151,7 +151,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       minAffection: 15,
       look: "summer",
       title: "No More Mutton",
-      text: "Shepherds below the ridge are roasting a sheep in the summer dusk, and the smell climbs the slope. Bai Zhan's nose wrinkles. “Mutton.” A long pause. “Ten winters in the cavalry. Mutton soup. Mutton jerky. Mutton for New Year, mutton for funerals.” He walks faster. “Cook called Fat Gao swore he could make it taste like duck. Couldn't.” He almost smiles. “Made him swear on his ladle never to cook it for me again, Captain. He kept it. Only cook's oath I ever saw kept.”",
+      text: "Shepherds below the ridge are roasting a sheep in the summer dusk, and the smell climbs the slope. Bai Zhan's nose wrinkles. “Mutton.” He says it the way other men curse. “Ten winters in the cavalry. Mutton soup. Mutton jerky. Mutton for New Year, mutton for funerals.” He walks faster. “Cook called Fat Gao swore he could make it taste like duck. Couldn't.” He almost smiles. “Made him swear on his ladle never to cook it for me again, Captain. He kept it. Only cook's oath I ever saw kept.”",
       choices: [
         { label: "Buy him millet cakes instead", tone: "right", r: 2, qi: 16, affection: 4, msg: "He ate three without a word, nodded once, and paid for the next round before you could reach your purse." },
         { label: "Eat mutton right in front of him", tone: "demon", d: 2, qi: 20, affection: 3, trust: 2, msg: "He watched every bite with a long flat look, and then, at last, barked his one short laugh." },
@@ -163,7 +163,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       minAffection: 45,
       look: "travel",
       title: "The Jar Under the Elm",
-      text: "An old elm leans over a crossroads at the foot of the ridge, and Bai Zhan stops beneath it and looks at the roots. “Don't tell Linyu.” Nod. “Every wage she's paid me. Ten years. In a jar under an elm like this one. Won't say where.” A long pause. “Never let her pay for a drink. Never told her why.” He shoulders the spear. “Day the house of Zhao has a good name again, Captain, it'll need a roof. Road's long. I'm paying for the roof.”",
+      text: "An old elm leans over a crossroads at the foot of the ridge, and Bai Zhan stops beneath it and looks at the roots. “Don't tell Linyu.” Nod. “Every wage she's paid me. Ten years. In a jar under an elm like this one. Won't say where.” He scuffs a root with his boot, gently. “Never let her pay for a drink. Never told her why.” He shoulders the spear. “Day the house of Zhao has a good name again, Captain, it'll need a roof. Road's long. I'm paying for the roof.”",
       choices: [
         { label: "“She’ll never hear it from me”", tone: "right", r: 2, qi: 22, trust: 5, msg: "He nodded first, then gripped your forearm once, hard, and said nothing at all." },
         { label: "“Cloudpeak will double it. Quietly”", tone: "demon", d: 2, qi: 24, affection: 4, msg: "He gave you his long flat look and said, “Quietly,” and you understood that it meant yes." },
@@ -174,7 +174,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       id: "baizhan_no_guard_needed",
       minAffection: 75,
       title: "When She Needs No Guard",
-      text: "Far below, a caravan winds along the valley road, a young merchant woman at its head giving her guards their orders. Bai Zhan watches a long time. “Linyu does that now. Better than her father did.” Nod. “Good. Swore she'd live. She will.” His thumb works along the spear shaft. “Ten years her guard, Captain. Before that a rider. Before that a brother.” A long pause. “Day she doesn't need a guard, don't know what's left of me. Never said that. Not to her.”",
+      text: "Far below, a caravan winds along the valley road, a young merchant woman at its head giving her guards their orders. Bai Zhan watches until the last wagon rounds the bend. “Linyu does that now. Better than her father did.” Nod. “Good. Swore she'd live. She will.” His thumb works along the spear shaft. “Ten years her guard, Captain. Before that a rider. Before that a brother.” His thumb stops. “Day she doesn't need a guard, don't know what's left of me. Never said that. Not to her.”",
       choices: [
         { label: "“A brother is what’s left. Mine”", tone: "right", r: 3, qi: 28, affection: 5, msg: "He nodded first, and it was a long while before he trusted himself with words." },
         { label: "“Guard me instead. I’m more trouble”", tone: "demon", d: 2, qi: 30, trust: 4, msg: "He barked his one short laugh, said that was true, and that the pay had better be worse." },
@@ -185,9 +185,9 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       id: "baizhan_nick_no_fight",
       minAffection: 90,
       title: "A Nick With No Fight",
-      text: "At dusk, on a flat rock above the pines, Bai Zhan polishes his gilded spearhead and counts the nicks aloud, as he does every evening. Then he stops and holds the spear out to you, butt first. “Every nick's a fight, Captain. Want one that isn't.” Nod at your hand. “Mark it. Anywhere. With your knife.” A long pause. “I'll tell its story last, every night. Not a fight. A brother.” He doesn't look at you. “Road's long. Want one good thing on it I didn't bleed for.”",
+      text: "At dusk, on a flat rock above the pines, Bai Zhan polishes his gilded spearhead and counts the nicks aloud, as he does every evening. Then he stops and holds the spear out to you, butt first. “Every nick's a fight, Captain. Want one that isn't.” Nod at your hand. “Mark it. Anywhere. With your knife.” Nod. “I'll tell its story last, every night. Not a fight. A brother.” He doesn't look at you. “Road's long. Want one good thing on it I didn't bleed for.”",
       choices: [
-        { label: "Cut a small mark by the first", tone: "right", r: 3, qi: 34, affection: 6, msg: "He ran his thumb over it a long time, then told its story that night, before all the others." },
+        { label: "Cut a small mark by the first", tone: "right", r: 3, qi: 34, affection: 6, msg: "He ran his thumb over it until the mark was warm, then told its story that night, before all the others." },
         { label: "Carve your seal deep in the shaft", tone: "demon", d: 2, qi: 36, trust: 5, msg: "He looked at it, nodded slowly, and said now every bandit would know whose spear it was." },
         { label: "Ask what story it will carry", tone: "neutral", qi: 30, affection: 3, trust: 3, msg: "He thought, then said, “This rock. Tonight. You,” and that was the whole of the story." },
       ],
@@ -221,7 +221,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       id: "guwen_breath_of_envy",
       minAffection: 75,
       title: "One Breath of Envy",
-      text: "On a cliff across the gorge a young hawk makes its first long glide, and the old one follows, then falls behind. Gu Wen watches without a word. Then: “Hm. A confession, Brother. Years ago at the Sanctuary, the first time Qingyang's pill came out cleaner than mine, I was proud of him.” His fingers find his own wrist. “And for one breath, before the pride, I was envious.” He lets go. “Only one breath. But I know what jealous old masters become. I'm afraid of that breath.”",
+      text: "On a cliff across the gorge a young hawk makes its first long glide, and the old one follows, then falls behind. Gu Wen watches without a word. Then: “Hm. A confession, Patient. Years ago at the Sanctuary, the first time Qingyang's pill came out cleaner than mine, I was proud of him.” His fingers find his own wrist. “And for one breath, before the pride, I was envious.” He lets go. “Only one breath. But I know what jealous old masters become. I'm afraid of that breath.”",
       choices: [
         { label: "“Fearing it means you won’t”", tone: "right", r: 3, qi: 28, trust: 5, msg: "He took your wrist, counted, and wrote one line in the folio he would not let you read." },
         { label: "“Envy is ambition, unfed”", tone: "demon", d: 2, qi: 30, affection: 4, msg: "“Hm. A dangerous prescription,” he said, and then, quietly, “but not a wrong one.”" },
@@ -233,7 +233,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       minAffection: 90,
       look: "winter",
       title: "A Bench at the Foot",
-      text: "Winter sun lies thin on the ridge, and halfway down Gu Wen stops at a bench someone has built against a pine. He sits and pats the space beside him. “Hm. I've never wanted anything for myself, Brother. My father put a splint in my hand before I could read, and I simply went on.” He looks down at the valley. “Lately I want something. A small clinic at the foot of Cloudpeak. Chilblains, coughs, nothing Heaven writes about. And you on this bench, being scolded.” He frowns. “It feels like a symptom.”",
+      text: "Winter sun lies thin on the ridge, and halfway down Gu Wen stops at a bench someone has built against a pine. He sits and pats the space beside him. “Hm. I've never wanted anything for myself, Patient. My father put a splint in my hand before I could read, and I simply went on.” He looks down at the valley. “Lately I want something. A small clinic at the foot of Cloudpeak. Chilblains, coughs, nothing Heaven writes about. And you on this bench, being scolded.” He frowns. “It feels like a symptom.”",
       choices: [
         { label: "Promise the bench and chilblains", tone: "right", r: 3, qi: 34, affection: 6, msg: "He took your pulse, counted far longer than he needed to, and pronounced the prognosis excellent." },
         { label: "“Heaven won’t write a word of you”", tone: "demon", d: 2, qi: 36, trust: 5, msg: "“Hm. Arrogant,” he said, and then, very quietly, “Thank you,” and he meant the arrogance too." },

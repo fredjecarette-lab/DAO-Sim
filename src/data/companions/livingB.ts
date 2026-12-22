@@ -422,7 +422,7 @@ const SUTANG: LivingTogetherPack = {
           "Help her pick it, and let her keep the profit",
           "Pick it. It's yours, profit included. Just don't call it a hermit's.",
           "*She fills her apron in a flurry.* “Fine. A Sect Master's cave. That's better anyway, people will pay double for that.” *She pauses with a leaf between her fingers.* “You always let me keep it. You know that's strange, right? Nice strange.”",
-          "He gives me things like it's nothing. Nobody's ever given me anything that wasn't an advance on a favour.",
+          "He gives me things like it's nothing. In the teahouse every gift was an advance on a favour. I keep waiting for the bill.",
           { affection: 2, trust: 1 }
         ),
         o(
@@ -438,7 +438,7 @@ const SUTANG: LivingTogetherPack = {
           "Tuck a sprig of wild tea into her hair",
           "*You pick a sprig of the wild tea and tuck it behind her ear, beside the ribbon.*",
           "*Her chatter stops completely.* *She touches the sprig, then your fingers, then drops her hand.* “That's worth about forty cups,” *she says, very small.* “I'm not selling it.” *Then, far too loudly:* “Right! Mushrooms! Onwards!”",
-          "Forty cups. I lied. I don't know what it's worth. Nobody's ever put anything in my hair before.",
+          "Forty cups. I lied. I can't price it. I keep touching my hair to check it's still there.",
           { affection: 2, trust: 1 }
         ),
       ]
@@ -453,7 +453,7 @@ const SUTANG: LivingTogetherPack = {
           "noble",
           "Fold carefully and ask about Granny Wu",
           "*You fold, slowly and badly, while she talks.* Go on. What happened to Granny Wu?",
-          "*She talks for an hour: the teahouse, the drunk disciples, the old woman who left her the fish mould when she died.* *Your fish are lopsided. She keeps every one.* “Nobody's ever asked about Granny Wu. Not once.” *Short, flat:* “She'd have liked you.”",
+          "*She talks for an hour: the teahouse, the drunk disciples, the old woman who left her the fish mould when she died.* *Your fish are lopsided. She keeps every one.* “People ask about the fish. You asked about Granny Wu.” *Short, flat:* “She'd have liked you.”",
           "I told him about the only grown-up who ever fed me for free. He folded fish and listened. That's all I wanted.",
           { affection: 3, trust: 2 }
         ),
@@ -596,7 +596,7 @@ const SUTANG: LivingTogetherPack = {
         "Pour her tea yourself, and ask her to stay",
         "*You pour a cup and set it in her hands.* Then stay. Drink it here. Stay till it's light, and after.",
         "*She holds the cup in both hands and laughs, a little wet.* “Somebody pouring for me. At night. In the Sect Master's own room.” *She drinks it all, sets the cup down very precisely, and pulls the ribbon loose.* “Right. I'm staying.” *She blows out the lamp herself, and for once Su Tang doesn't say another word until long after sunrise.*",
-        "Nobody's ever poured for me after dark. And then the sun came up and I just... stayed. Like a lady.",
+        "I pour for everyone after dark. He poured for me. And then the sun came up and I just... stayed. Like a lady.",
         { affection: 4, trust: 3 }
       ),
       o(

@@ -101,7 +101,7 @@ export const DREAMS_H: Record<string, Dream> = {
             label: "Wipe the soot away with your thumb.",
             prompt: "Hold still. You've brought half the forge back with you.",
             reply:
-              "*She goes very still while your thumb brushes her cheek.* “Soot.” *She looks at the black on your thumb, then at you.* “Nobody has dared touch my face to fix it in twelve centuries.” *She doesn't wipe the sleeve. She keeps that one.*",
+              "*Her wine stops halfway to her mouth while your thumb brushes her cheek.* “Soot.” *She looks at the black on your thumb, then at you.* “Nobody has dared touch my face to fix it in twelve centuries.” *She doesn't wipe the sleeve. She keeps that one.*",
             thought: "He wiped my face like it was ordinary. It isn't. It's becoming ordinary. I can't decide which frightens me more.",
           },
           {
@@ -263,7 +263,7 @@ export const DREAMS_H: Record<string, Dream> = {
             label: "Tell her what you saw on her face today.",
             prompt: "You smiled at every single one of them. Four hundred and twelve times. I counted. I've never seen you smile like that.",
             reply:
-              "*She looks up at you for a long time, then writes slowly.* ‘I didn't know I was doing it.’ *A pause, then more:* ‘Don't tell the court.’ *She wipes the slate clean, thinks, and writes one last word before closing her eyes:* ‘Happy.’",
+              "*She taps the slate pencil against her teeth, watching you, then writes slowly.* ‘I didn't know I was doing it.’ *A pause, then more:* ‘Don't tell the court.’ *She wipes the slate clean, thinks, and writes one last word before closing her eyes:* ‘Happy.’",
             thought: "He counted my smiles. I couldn't say anything back, so I told the slate the truth instead.",
           },
           {
@@ -304,7 +304,7 @@ export const DREAMS_H: Record<string, Dream> = {
             label: "Say they chose her, not the Abyss.",
             prompt: "They didn't choose the Abyss, not really. They chose the woman who stood in the gate for them.",
             reply:
-              "*She lowers the ledger.* “That's not true.” *A pause.* “...Is it?” *She looks at the names for a long time.* “I wanted them to choose a city. If they chose me instead,” *she closes the ledger carefully,* “then I'd better deserve it. That's a much harder gate to keep.”",
+              "*She lowers the ledger.* “That's not true.” *A pause.* “...Is it?” *She runs a lacquered nail down the column of names.* “I wanted them to choose a city. If they chose me instead,” *she closes the ledger carefully,* “then I'd better deserve it. That's a much harder gate to keep.”",
             thought: "He thinks they came for me. I'll spend the next thousand years making sure they find a city as well.",
           },
           {
@@ -524,14 +524,14 @@ export const DREAMS_H: Record<string, Dream> = {
         ask: "A farmer has climbed the stair before it is finished. Come to court: I'll hear her, and she should see a friendly face.",
         need: { kind: "court" },
         scene:
-          "*She is an old woman from a hill province, and she has climbed the unfinished stair on foot in nine days, sleeping on the blank steps. The guards wanted to turn her back. The Empress said no.* *She kneels before the Cloud Throne, too tired to be afraid.* “Forty years ago the masked ones took my son as tribute. I only want to know if he lived.” *The hall is very quiet.* *Hua Qing does not answer at once. She sends for the record, and while they wait she has a chair brought for the old woman, and nectar in a plain cup, and she glances at you once, briefly, as if to steady herself on something.* *The record comes. The Empress reads it, then reads it aloud.* “He lived. He served the Tribunal for thirty years and was unmasked last spring. He has a house in the lower clouds, a wife, and a garden of melons.” *She sets down the scroll.* “I will have him sent for. You may wait in my own rooms.” *The old woman weeps.* *Afterwards Hua Qing stands at the window a long time.* “The answer was in my archive for forty years,” she says. “No one ever climbed to ask.” *Very low:* “I want them all to climb.”",
+          "*She is an old woman from a hill province, and she has climbed the unfinished stair on foot in nine days, sleeping on the blank steps. The guards wanted to turn her back. The Empress said no.* *She kneels before the Cloud Throne, too tired to be afraid.* “Forty years ago the masked ones took my son as tribute. I only want to know if he lived.” *The hall is very quiet.* *Hua Qing does not answer at once. She sends for the record, and while they wait she has a chair brought for the old woman, and nectar in a plain cup, and she glances at you once, briefly, as if to steady herself on something.* *The record comes. The Empress reads it, then reads it aloud.* “He lived. He served the Tribunal for thirty years and was unmasked last spring. He has a house in the lower clouds, a wife, and a garden of melons.” *She sets down the scroll.* “I will have him sent for. You may wait in my own rooms.” *The old woman weeps.* *Afterwards Hua Qing stands at the window until the old woman's sedan chair is a speck on the cloud road.* “The answer was in my archive for forty years,” she says. “No one ever climbed to ask.” *Very low:* “I want them all to climb.”",
       },
       {
         title: "The Name Over the Door",
         ask: "The hall wants its name. Give me an evening and your patience, villain, while I decide whether to carve his.",
         need: { kind: "time" },
         scene:
-          "*The hall at the top of the stair is finished, plain and full of light, with a lintel left bare. She has been circling it for days.* *That evening she sets out paper and ink in her private rooms and writes his name, Wen Jue, over and over, in every hand she knows. Formal script. Running script. The clumsy, blotted way he wrote it himself.* *You sit with her and say nothing. You refill the ink. You let her crumple the sheets.* *Near midnight she stops.* “He would have hated it,” she says. “A hall with his name on it. He'd have stood under it making faces at me for a century.” *A short, astonished laugh.* “He hated monuments. He loved asking awkward questions at dinner.” *She picks up a fresh sheet and writes, fast and sure: The Hall of Awkward Questions.* *Then, smaller, beneath it, a single line for the first step at the top of the stair, where every climber will put their foot before they ask: For W., who asked.* *She looks at it a long time, then at you.* “Thank you for not helping,” she says. “Everyone always wants to help. You only stayed. That was the help.”",
+          "*The hall at the top of the stair is finished, plain and full of light, with a lintel left bare. She has been circling it for days.* *That evening she sets out paper and ink in her private rooms and writes his name, Wen Jue, over and over, in every hand she knows. Formal script. Running script. The clumsy, blotted way he wrote it himself.* *You sit with her and say nothing. You refill the ink. You let her crumple the sheets.* *Near midnight she stops.* “He would have hated it,” she says. “A hall with his name on it. He'd have stood under it making faces at me for a century.” *A short, astonished laugh.* “He hated monuments. He loved asking awkward questions at dinner.” *She picks up a fresh sheet and writes, fast and sure: The Hall of Awkward Questions.* *Then, smaller, beneath it, a single line for the first step at the top of the stair, where every climber will put their foot before they ask: For W., who asked.* *She touches the W once, with two fingers, then looks at you.* “Thank you for not helping,” she says. “Everyone always wants to help. You only stayed. That was the help.”",
       },
     ],
     celebration: {
@@ -628,7 +628,7 @@ export const DREAMS_H: Record<string, Dream> = {
             label: "Tell her she has jade dust on her nose.",
             prompt: "You have jade dust on your nose. I can't take a ruling seriously from an Empress with a dusty nose.",
             reply:
-              "*She goes very still.* *Then she wipes her nose with one imperial sleeve, which is undignified, and looks at you with withering calm.* “The ruling stands.” *A pause.* “Is it gone?” *It isn't. You wipe it away yourself. She lets you, eyes narrowed, faintly pink.*",
+              "*The vermilion brush stops above the ruling.* *Then she wipes her nose with one imperial sleeve, which is undignified, and looks at you with withering calm.* “The ruling stands.” *A pause.* “Is it gone?” *It isn't. You wipe it away yourself. She lets you, eyes narrowed, faintly pink.*",
             thought: "A dusty nose, on the Verdict Stair, in front of a mason. He wiped it off like it was nothing. It was not nothing.",
           },
           {
@@ -701,7 +701,7 @@ export const DREAMS_H: Record<string, Dream> = {
             label: "Steal her brush and hold it hostage.",
             prompt: "I've taken your brush. You can have it back after six hours of sleep. Those are my terms.",
             reply:
-              "*She looks at her empty hand, then at you, with three thousand years of imperial disbelief.* “You have stolen,” she says slowly, “the brush of the Cloud Throne.” *A long pause.* “...Five hours.” *“Six.”* *“Five and a half, and you carry me.”* *She is asleep before you reach the bed.*",
+              "*She looks at her empty hand, then at you, with three thousand years of imperial disbelief.* “You have stolen,” she says slowly, “the brush of the Cloud Throne.” *She flexes her empty fingers, as if it might still be in them.* “...Five hours.” *“Six.”* *“Five and a half, and you carry me.”* *She is asleep before you reach the bed.*",
             thought: "Negotiated down to five and a half by a thief. I'll never tell the Chancellor how cheaply I can be had.",
           },
         ],
@@ -776,7 +776,7 @@ export const DREAMS_H: Record<string, Dream> = {
         daysAfter: 3,
         title: "The Girl Came Back",
         scene:
-          "*The girl of nine has climbed the stair again, and the Hall of Awkward Questions has let her, because rules are rules.* *Her second question has thrown the Empress completely.* *Hua Qing finds you in the corridor and pulls you aside by the sleeve.* “She asked my favourite colour. I don't know. No one has ever asked. What is it?”",
+          "*The girl of nine has climbed the stair again, and the Hall of Awkward Questions has let her, because rules are rules.* *Her second question has thrown the Empress completely.* *Hua Qing finds you in the corridor and pulls you aside by the sleeve.* “She asked my favourite colour. I don't know. Three thousand years and it never came up. What is it?”",
         options: [
           {
             tone: "intimate",
@@ -817,7 +817,7 @@ export const DREAMS_H: Record<string, Dream> = {
             label: "Pull her close and listen with her.",
             prompt: "Then lie here a while and listen to it with me. The court can wait. The goat can't, but the court can.",
             reply:
-              "*She lets you draw her close, her back against your chest, and for a long time you lie listening to the Upper Heavens being loud.* “He'd have loved this,” she says at last. *Then, very softly:* “So do I.” *She turns in your arms, and the court waits a good deal longer.*",
+              "*She lets you draw her close, her back against your chest, and you lie listening to the Upper Heavens being loud beneath the window.* “He'd have loved this,” she says at last. *Then, very softly:* “So do I.” *She turns in your arms, and the court waits a good deal longer.*",
             thought: "Noise outside and my husband's arms. I used to think peace was silence. It's this.",
           },
           {
@@ -866,7 +866,7 @@ export const DREAMS_H: Record<string, Dream> = {
             label: "Answer first, before she asks.",
             prompt: "Before you ask: yes. Whatever it is. Yes.",
             reply:
-              "*She stares at you.* “That is a grievous breach of procedure.” *Her mouth twitches.* “I hadn't asked anything.” *A long pause.* “...It was going to be whether you'd stay for supper.” *She rises, regal, and takes your arm.* “Yes is acceptable. The kitchens are making dumplings.”",
+              "*She stares at you.* “That is a grievous breach of procedure.” *Her mouth twitches.* “I hadn't asked anything.” *She straightens a stack of petitions that is already straight.* “...It was going to be whether you'd stay for supper.” *She rises, regal, and takes your arm.* “Yes is acceptable. The kitchens are making dumplings.”",
             thought: "He said yes before I asked. I'll pretend the question was about supper. It wasn't. He knows.",
           },
         ],
@@ -1004,7 +1004,7 @@ export const DREAMS_H: Record<string, Dream> = {
         ask: "Couriers, carts and paper for every village in the Nine Provinces. The stars are free. The roads are not.",
         need: { kind: "stones" },
         scene:
-          "*Astral Archivist Lian brings out the Court's maps of the Nine Provinces, and Xing Lan unrolls them across the observatory floor, and then goes very still.* *Every map marks only the places where heroes were destined to be born. Whole provinces are blank between them, as if no one lived there at all.* “Ten thousand years,” she says, “and we never drew a village unless Heaven meant to set fire to it.” *So your stones go to roads instead: surveyors, couriers, carts, paper, ink, a hundred riders sent out with orders to write down the name of every village they find, however small.* *The names come back for a season, by crane and by cart, and she reads every one aloud as she inks it onto a new map: Three Willows. Goat's Ford. Little Plenty. Muddy Bottom, which she says twice because she likes it.* *One evening she reaches the southern shore, and inks a village there without reading the name aloud. Her hand pauses over it.* *You don't ask. She leans against you on the floor among the maps.* “It was never on any chart before,” she says quietly. “Only the crater.”",
+          "*Astral Archivist Lian brings out the Court's maps of the Nine Provinces, and Xing Lan unrolls them across the observatory floor, and then stops, one hand still flat on the vellum.* *Every map marks only the places where heroes were destined to be born. Whole provinces are blank between them, as if no one lived there at all.* “Ten thousand years,” she says, “and we never drew a village unless Heaven meant to set fire to it.” *So your stones go to roads instead: surveyors, couriers, carts, paper, ink, a hundred riders sent out with orders to write down the name of every village they find, however small.* *The names come back for a season, by crane and by cart, and she reads every one aloud as she inks it onto a new map: Three Willows. Goat's Ford. Little Plenty. Muddy Bottom, which she says twice because she likes it.* *One evening she reaches the southern shore, and inks a village there without reading the name aloud. Her hand pauses over it.* *You don't ask. She leans against you on the floor among the maps.* “It was never on any chart before,” she says quietly. “Only the crater.”",
       },
       {
         title: "Ink That Survives the Rain",
@@ -1123,7 +1123,7 @@ export const DREAMS_H: Record<string, Dream> = {
             label: "Ask her to name it.",
             prompt: "You name it. Something you'd want to live in, if you were an ordinary girl in the western hills.",
             reply:
-              "*She is quiet a long time, the brush hovering.* *Then she writes, small: Second Chance.* *She doesn't look up.* “Temporary,” she says. “Obviously.” *She leaves her hand on the map beside yours a little longer than inking requires.*",
+              "*The brush hovers until a drop of ink gathers at its tip.* *Then she writes, small: Second Chance.* *She doesn't look up.* “Temporary,” she says. “Obviously.” *She leaves her hand on the map beside yours a little longer than inking requires.*",
             thought: "Second Chance. It isn't the village's name. It's mine. He knew. He didn't say.",
           },
         ],
@@ -1304,7 +1304,7 @@ export const DREAMS_H: Record<string, Dream> = {
             label: "Kiss the line.",
             prompt: "Then it's mine. Hold still.",
             reply:
-              "*You kiss the corner of her eye. She goes very still, then sets the mirror face down on the quilt.* “I'll get more,” she whispers. “Everywhere. I'll get old and lined and grey, husband.” *She pulls you back down into the warm sheets.* “Kiss every one. Start now. We have a lot of years.”",
+              "*You kiss the corner of her eye. Her breath catches, then she sets the mirror face down on the quilt.* “I'll get more,” she whispers. “Everywhere. I'll get old and lined and grey, husband.” *She pulls you back down into the warm sheets.* “Kiss every one. Start now. We have a lot of years.”",
             thought: "My first wrinkle, and he kissed it like it was the best thing about me. Maybe it is. I earned it.",
           },
           {
@@ -1539,7 +1539,7 @@ export const DREAMS_H: Record<string, Dream> = {
             prompt: "I can't describe it properly. You'll have to taste it. We'll make some. Then you'll know.",
             reply:
               "*She looks out over the rubble, the drifting islands, the red void.* “We'll make some.” *She says it as if testing whether the words hold her weight.* “Here.” *A slow nod.* “Yes. All right, boy. I'll hold you to that. I always do.”",
-            thought: "‘We'll make some.’ Nobody has ever said ‘we’ about making anything beyond the sky. I liked the sound.",
+            thought: "‘We'll make some.’ Thirty thousand years beyond the sky, and every ‘we’ I heard was about breaking something. I liked the sound of this one.",
           },
           {
             tone: "villain",
@@ -1578,7 +1578,7 @@ export const DREAMS_H: Record<string, Dream> = {
             label: "Ask about the village she grew up in.",
             prompt: "The village you were born in. Before you read anything. What was it like?",
             reply:
-              "*She is quiet a long time, curling her toes into the dust.* “Mud. Millet. A well with a frog in it that everyone was afraid of.” *A short, astonished laugh.* “I haven't thought of that frog in thirty thousand years.” *She looks at you.* “Ask me more, boy. I seem to remember more when I'm standing on something.”",
+              "*She curls her toes into the dust and swirls her goblet without drinking.* “Mud. Millet. A well with a frog in it that everyone was afraid of.” *A short, astonished laugh.* “I haven't thought of that frog in thirty thousand years.” *She looks at you.* “Ask me more, boy. I seem to remember more when I'm standing on something.”",
             thought: "A frog in a well. Thirty thousand years and it came back to me with dirt between my toes. He asked. Nobody ever asks.",
           },
         ],
@@ -1824,7 +1824,7 @@ export const DREAMS_H: Record<string, Dream> = {
             label: "Name it after her daughter.",
             prompt: "Chi Hua's Field. She liked growing things. You told me.",
             reply:
-              "*She doesn't speak for a long time.* *She looks at the vine on the cairn, at the rows, at the exiles working.* “Chi Hua's Field,” she says at last, very quietly. *She doesn't cry. Thirty thousand years have worn that out of her.* *But she holds your hand so hard it hurts, and doesn't let go until the eclipse comes.*",
+              "*She sets her goblet down on the cairn, which she never does, and leaves it there.* *She looks at the vine on the cairn, at the rows, at the exiles working.* “Chi Hua's Field,” she says at last, very quietly. *She doesn't cry. Thirty thousand years have worn that out of her.* *But she holds your hand so hard it hurts, and doesn't let go until the eclipse comes.*",
             thought: "My daughter's name, on something growing. Not on a grave. He gave me that. I never could have said it myself.",
           },
           {

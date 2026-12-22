@@ -242,64 +242,128 @@ export const RUMOURS: RumourBook = {
       },
     ],
   },
-  office: [
-    {
-      hall: "A clerk of the Righteous Alliance, to his superior: “He has handed {who} a seal of office. No examination, no lineage, no gifts to the proper elders. If talent alone earns seals, Your Eminence, what are we for?”",
-      road: "A merchant on the salt road, to his drover: “Since {who} took the seal, the tolls are posted and the guards can read. Nobody’s asked me for a bribe in three months. I keep checking my purse. It’s all there.”",
-    },
-    {
-      hall: "An elder of the Bamboo Sanctuary, whispering at council: “{who} now holds an office under the villain. It is how he binds them: a seal, a title, a little power. Chains weigh less when they are made of jade.”",
-      road: "A farmer, to his wife over supper: “They say {who} carries his seal now. Good. That one actually answers letters. I wrote about the broken dyke, and they sent men inside a week. A week!”",
-    },
-    {
-      hall: "An inquisitor, crossing out a name: “Strike {who} from the register of the righteous. To accept a seal from Cloudpeak is to accept a brand. We judge the brand, not the deeds done beneath it.”",
-      road: "An old monk, to a pilgrim on the temple stair: “The Sovereign chose well when he gave {who} that seal. Power sits best on those who never reached for it. Heaven forgets that. He does not.”",
-    },
-    {
-      hall: "A former office-holder of the old court, sharpening a grievance: “I paid eleven thousand stones for my post and three more years in gifts. {who} paid nothing. Where is the respect for the system? Where is my refund?”",
-      road: "A scribe’s widow, at the records office: “Took my husband’s pension claim to {who}. Ten years the old clerks lost it. {who} found it in an afternoon and apologised for the others. Apologised! I didn’t know officials could.”",
-    },
-    {
-      hall: "A sect elder, to the Alliance’s envoys: “Note that {who} now speaks with the villain’s voice. Note that the roads are safer and the granaries fuller. Note that this is precisely how a tyranny begins. Do not note anything else.”",
-      road: "A night-soil carrier, to the gate guard: “That {who} came out at dawn to look at the drains themselves. The drains! No lord ever looked at a drain. The gutters on my street run clean now. Laugh all you like.”",
-    },
-    {
-      hall: "A Tribunal assessor, reviewing the records of Cloudpeak: “Under {who}, corruption complaints have fallen to nothing. Impossible. They must be suppressing the complaints. Send an inspector. Send three. One of them will find something.”",
-      road: "The three inspectors, drinking together on the way home: “Found nothing.” “Nothing at all.” “I filed a complaint myself, to test them. {who} answered it by noon and thanked me.” “Shall we tell the Tribunal?” “No.”",
-    },
-    {
-      hall: "A young master who had hoped for the post, to his father: “He gave the seal to {who}. Not to me, though our clan has held that office for nine generations. Nine! Is blood worth nothing to him?”",
-      road: "A water-seller, to her regulars: “Nine generations that clan held the office and nine generations the wells went dry in summer. {who} has held it a season. The wells are full. I don’t know about blood. I know about wells.”",
-    },
-  ],
-  unwritten: [
-    {
-      hall: "A Script-reader, staring at a blank page: “{who} has gone from the Script. Not slain: gone. The lines simply stop. It happened once before, ten thousand years ago, and we were told to forget it.”",
-      road: "A fortune-teller in the market, to an empty stool: “I read {who}’s palm once. Death by a hero’s sword, plain as a road. Read it again last week. The line walks off the hand now. I shut my stall early.”",
-    },
-    {
-      hall: "An elder of the Azure Peak Sect, to the gathered Alliance: “{who} has refused the part Heaven assigned. Do you understand? A role in the Script, refused. If one can refuse, all can. He must be stopped before it spreads.”",
-      road: "A young soldier, to the boy holding his horse: “Everyone knew how the tale of {who} was meant to end: badly, so some hero could look grand. Then the Sovereign said no. Just no. Turns out you can say that.”",
-    },
-    {
-      hall: "An inquisitor, sealing a letter with black wax: “The villain of Cloudpeak has corrupted {who} beyond the reach of Heaven’s mercy. A faithful vessel now chooses for itself. No sin is more dangerous. We shall call it seduction.”",
-      road: "A grandmother, to the children round the hearth: “And {who} looked up at the sky and said, ‘Write me another ending, then.’ And the sky had nothing. And the Sovereign laughed, and they walked home together. Now, bed.”",
-    },
-    {
-      hall: "A Tribunal archivist, to his superior, holding up a scroll: “The entry for {who}. The ink has gone violet, Your Eminence. Every copy, in every archive, overnight.” “Burn them.” “We did. The ash is violet too.”",
-      road: "A dyer at the river, to her daughter, lifting a cloth from the vat: “Violet. Everyone wants violet this month. For {who}, they say, who stepped off Heaven’s page. I can’t keep enough of it. I’ve stopped trying to dye anything else.”",
-    },
-    {
-      hall: "A young master of destiny, raging at a terrified steward: “{who} was mine. Written mine. Chapter and verse. Now the page reads like a stranger’s handwriting, and my luck stumbles on the stairs. Fix it! Find a Script-reader who can fix it!”",
-      road: "A stable boy, to the horses: “That young lord fell down the stairs again this morning. Third time this week. Ever since {who} walked away from his story, his luck’s been running out of him like water. The horses like him better now.”",
-    },
-    {
-      hall: "A sect elder, preaching to a half-empty hall: “Some say that if {who} can refuse Heaven’s part, so can you. That is a lie. You are not special. Your fate is fixed. Remain seated. Remain seated!”",
-      road: "Half the congregation, filing out into the sunlight, to one another: “Fixed, he says.” “Mine was fixed. Married off to settle a debt.” “And now?” “Now I think I’ll go and see the mountain.”",
-    },
-    {
-      hall: "A Script-reader of the Starfall Court, to a colleague, very quietly: “Count them. {who} is the latest. Every one who stands near him slips the page. Ten thousand years ago it took Heaven a single night to stop this.”",
-      road: "A lantern-maker, to a customer: “For {who}? Then the lantern with no words painted on it. People buy them now to say: my story isn’t written yet. Best-selling thing I’ve ever made. Paper’s the cheapest part.”",
-    },
-  ],
+  office: {
+    women: [
+      {
+        hall: "A clerk of the Righteous Alliance, to his superior: “He has handed {who} a seal of office. No examination, no lineage, no gifts to the proper elders. If talent alone earns seals, Your Eminence, what are we for?”",
+        road: "A merchant on the salt road, to his drover: “Since {who} took the seal, the tolls are posted and the guards can read. Nobody’s asked me for a bribe in three months. I keep checking my purse. It’s all there.”",
+      },
+      {
+        hall: "An elder of the Bamboo Sanctuary, whispering at council: “{who} now holds an office under the villain. It is how he binds them: a seal, a title, a little power. Chains weigh less when they are made of jade.”",
+        road: "A farmer, to his wife over supper: “They say {who} carries his seal now. Good. She actually answers letters. I wrote about the broken dyke, and she sent men inside a week. A week!”",
+      },
+      {
+        hall: "A former office-holder of the old court, sharpening a grievance: “I paid eleven thousand stones for my post and three more years in gifts. {who} paid nothing. Where is the respect for the system? Where is my refund?”",
+        road: "A scribe’s widow, at the records office: “Took my husband’s pension claim to {who}. Ten years the old clerks lost it. She found it in an afternoon and apologised for the others. Apologised! I didn’t know officials could.”",
+      },
+      {
+        hall: "A sect elder, to the Alliance’s envoys: “Note that {who} now speaks with the villain’s voice. Note that the roads are safer and the granaries fuller. Note that this is precisely how a tyranny begins. Do not note anything else.”",
+        road: "A night-soil carrier, to the gate guard: “That {who} came out at dawn to look at the drains herself. The drains! No lord ever looked at a drain. The gutters on my street run clean now. Laugh all you like.”",
+      },
+      {
+        hall: "A dowager of the old court, over her embroidery: “{who} holds the Fated Villain’s seal and governs from in front of the screen, not behind it. In my day we had the decency to whisper. It’s vulgar. It works.”",
+        road: "A girl at the village school, to her mother: “{who} visited and asked who was top of the class. Me! She said she was too, once, and look where it got her: a seal of her own. Then she winked.”",
+      },
+      {
+        hall: "A tax-farmer of the old order, feeding his account books to the stove: “{who} has the villain’s seal and my ledgers, and she reads both. Twenty years nobody read my ledgers. I had grown fond of that.”",
+        road: "A rice-seller, to the woman at the next stall: “The weights are honest now. {who} had every scale in the market tested, then bought a sack from Old Pan to show there were no hard feelings. Old Pan cried.”",
+      },
+      {
+        hall: "An Alliance envoy, in his report: “I offered {who} a better post, a stipend and the Alliance’s protection if she would hand back the villain’s seal. She asked me what, exactly, we protect. I am still drafting the answer.”",
+        road: "A ferrywoman, to her passengers: “Flood took the landing last spring. Wrote to the old magistrate: nothing. Wrote to {who}. She came down herself, wet to the knees, and stood there till the posts were in.”",
+      },
+    ],
+    men: [
+      {
+        hall: "An inquisitor, crossing out a name: “Strike {who} from the register of the righteous. To accept a seal from Cloudpeak is to accept a brand. We judge the brand, not the deeds done beneath it.”",
+        road: "An old monk, to a pilgrim on the temple stair: “The Sovereign chose well when he gave {who} that seal. Power sits best on those who never reached for it. Heaven forgets that. He does not.”",
+      },
+      {
+        hall: "A Tribunal assessor, reviewing the records of Cloudpeak: “Under {who}, corruption complaints have fallen to nothing. Impossible. They must be suppressing the complaints. Send an inspector. Send three. One of them will find something.”",
+        road: "The three inspectors, drinking together on the way home: “Found nothing.” “Nothing at all.” “I filed a complaint myself, to test him. {who} answered it by noon and thanked me.” “Shall we tell the Tribunal?” “No.”",
+      },
+      {
+        hall: "A young master who had hoped for the post, to his father: “He gave the seal to {who}. Not to me, though our clan has held that office for nine generations. Nine! Is blood worth nothing to him?”",
+        road: "A water-seller, to her regulars: “Nine generations that clan held the office and nine generations the wells went dry in summer. {who} has held it a season. The wells are full. I don’t know about blood. I know about wells.”",
+      },
+      {
+        hall: "A senior disciple of the Iron Lantern, reading a dispatch: “{who} has taken a seal from Cloudpeak and drills the militia himself, at dawn, in the mud. No righteous officer does that. It is beneath us. That, I suspect, is the trouble.”",
+        road: "A militia recruit, rubbing his shoulders: “{who} had us up before the cocks. Showed every one of us how to hold a spear so nobody could take it off us. Then he ate with us. Same pot.”",
+      },
+      {
+        hall: "A magistrate of the old order, packing his seals into a chest: “{who} will hear the cases now. No degree, no patron. Whom does he owe? I cannot understand a man who owes nothing to anyone.”",
+        road: "A widow who lost her field to a forged deed, to her neighbour: “{who} held the deed up to the lamp and laughed. The ink was this year’s. I have my field back, and the clan has a fine.”",
+      },
+      {
+        hall: "An elder of the Pure Lotus Pavilion, to his council: “{who} wears the Fated Villain’s seal on his belt, openly, like a man proud of it. Shame is the foundation of order, brothers. He has none. Our disciples are noticing.”",
+        road: "A porter on the high road, to his partner: “Asked {who} what the seal on his belt was for. He said, ‘Carrying.’ Then he took one end of my load up the hill. Seal and all.”",
+      },
+      {
+        hall: "A Tribunal scribe, copying an appointment for the archive: “{who}: office under the villain of Cloudpeak. Lineage irregular. Examinations, none. Results… I am instructed not to record results. I record that I was instructed.”",
+        road: "A mother on the north road, to her son: “Bandits worked this road since before your grandfather. Then {who} took the seal and walked it twice, alone. Now you can carry the eggs to market. Go on, then.”",
+      },
+    ],
+  },
+  unwritten: {
+    women: [
+      {
+        hall: "A Script-reader, staring at a blank page: “{who} has gone from the Script. Not slain: gone. The lines simply stop. It has happened once before, in an age the archive no longer names, and we were told to forget it.”",
+        road: "A fortune-teller in the market, to an empty stool: “I read {who}’s palm once. Death by a hero’s sword, plain as a road. Read it again last week. The line walks off the hand now. I shut my stall early.”",
+      },
+      {
+        hall: "An inquisitor, sealing a letter with black wax: “The villain of Cloudpeak has corrupted {who} beyond the reach of Heaven’s mercy. A faithful vessel now chooses for herself. No sin is more dangerous. We shall call it seduction.”",
+        road: "A grandmother, to the children round the hearth: “And {who} looked up at the sky and said, ‘Write me another ending, then.’ And the sky had nothing. And the Sovereign laughed, and they walked home together. Now, bed.”",
+      },
+      {
+        hall: "A young master of destiny, raging at a terrified steward: “{who} was mine. Written mine. Chapter and verse. Now the page reads like a stranger’s handwriting, and my luck stumbles on the stairs. Fix it! Find a Script-reader who can fix it!”",
+        road: "A stable boy, to the horses: “That young lord fell down the stairs again this morning. Third time this week. Ever since {who} walked away from his story, his luck’s been running out of him like water. The horses like him better now.”",
+      },
+      {
+        hall: "A Script-reader of the Starfall Court, to a colleague, very quietly: “Count them. {who} is the latest. Every one who stands near him slips the page. Once before, it took Heaven a single night to stop this. The archive will not say how.”",
+        road: "A lantern-maker, to a customer: “For {who}? Then the lantern with no words painted on it. People buy them now to say: my story isn’t written yet. Best-selling thing I’ve ever made. Paper’s the cheapest part.”",
+      },
+      {
+        hall: "A matchmaker of the Upper Tribunal, unrolling a marriage scroll: “{who} was written as a hero’s reward: a third wife, with a dowry of luck. Now the scroll reads only her own name. A woman cannot simply belong to herself. Can she?”",
+        road: "A bride on her wedding morning, to her sister: “They say {who} tore up the page that married her off to a hero. So I made mine ask me properly. He did. On his knees. Pin it tighter.”",
+      },
+      {
+        hall: "A young hero’s tutor, to the boy’s father: “{who}, written into your son’s story, has walked off his page and onto the Fated Villain’s. The boy weeps. I told him heroes do not weep. I did not tell him she was laughing.”",
+        road: "A girl at the well, to her friends: “Granny says {who} was meant to die so a hero could cry about it, and she said no and walked off the page. I’m practising. No. No. See? It’s easy.”",
+      },
+      {
+        hall: "A Script-reader, turning a page with shaking hands: “{who}’s line ends mid-sentence, and the next page is in a hand we cannot read. Not Heaven’s. Hers. Who taught her to write?” He looks towards Cloudpeak, and does not ask again.",
+        road: "A mother at the temple, to her daughter: “No, we’re not asking the gods for a husband this year. We’re asking for a good harvest. {who} says Heaven writes worse than it thinks. Light the incense.”",
+      },
+    ],
+    men: [
+      {
+        hall: "An elder of the Azure Peak Sect, to the gathered Alliance: “{who} has refused the part Heaven assigned. Do you understand? A role in the Script, refused. If one can refuse, all can. He must be stopped before it spreads.”",
+        road: "A young soldier, to the boy holding his horse: “Everyone knew how the tale of {who} was meant to end: badly, so some hero could look grand. Then the Sovereign said no. Just no. Turns out you can say that.”",
+      },
+      {
+        hall: "A Tribunal archivist, to his superior, holding up a scroll: “The entry for {who}. The ink has gone violet, Your Eminence. Every copy, in every archive, overnight.” “Burn them.” “We did. The ash is violet too.”",
+        road: "A dyer at the river, to her daughter, lifting a cloth from the vat: “Violet. Everyone wants violet this month. For {who}, they say, who stepped off Heaven’s page. I can’t keep enough of it. I’ve stopped trying to dye anything else.”",
+      },
+      {
+        hall: "A sect elder, preaching to a half-empty hall: “Some say that if {who} can refuse Heaven’s part, so can you. That is a lie. You are not special. Your fate is fixed. Remain seated. Remain seated!”",
+        road: "Half the congregation, filing out into the sunlight, to one another: “Fixed, he says.” “Mine was fixed. Married off to settle a debt.” “And now?” “Now I think I’ll go and see the mountain.”",
+      },
+      {
+        hall: "A war-chronicler of the Alliance, to his apprentice: “{who} was written to fall in the third battle, so the hero could swear revenge over his body. He did not fall. Now the hero has nothing to swear about. Revise the campaign.”",
+        road: "A soldier’s wife, unfolding a letter for the fourth time: “He writes that {who} told the sky no, and the sky listened. He writes that if a man like that can live, so can he. He’s coming home at harvest.”",
+      },
+      {
+        hall: "An elder of the Azure Peak, to his disciples at sword drill: “{who} was written as a stepping stone, to die so a hero could grieve and grow. Now he grows old instead, at the villain’s table. Selfish. Utterly selfish.”",
+        road: "An old drover, to the young one: “Stepping stone, they called {who}. Heaven’s stepping stone. Saw him on the mountain road last week, laughing at something the Sovereign said. Didn’t look like any stone to me.”",
+      },
+      {
+        hall: "A fate-weaver of the Tribunal, before an empty loom: “{who}’s thread was black, cut short, tied to a hero’s ankle. This morning it was violet, and long, and tied to nothing at all. Who untied it? Who is permitted to untie it?”",
+        road: "A rope-maker, splicing, to his apprentice: “Hear about {who}? Heaven’s line ran out under him and he kept walking. Spliced it himself, they say, with the Sovereign holding the other end. Tight work. Watch your fingers.”",
+      },
+      {
+        hall: "A sect master of the Righteous Alliance, at a private altar: “Heaven, you wrote that {who} would betray the villain at the last. You wrote it. I paid for that page. Keep your promise, or give me back my offerings.”",
+        road: "A tavern keeper, to his regulars: “Betray him? {who}? Drank here last month with the Sovereign. They argued for an hour over whose round it was. You don’t argue that long with a man you mean to knife.”",
+      },
+    ],
+  },
 };

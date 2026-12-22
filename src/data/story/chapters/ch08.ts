@@ -43,7 +43,7 @@ export const CH08: MainStoryChapterDef = {
       id: "ch8_wheel",
       title: "The Empty Spoke",
       narrator:
-        "Mei Ying's words follow you home from the Abyss: the first whose eyes are older than mine. That night, as your new soul settles, the seal under your seclusion chamber wears through like old paper, and the ring of pale bronze beneath the floor turns up into the lamplight: a window onto the Wheel of Samsara, the door every soul walks through between one life and the next. It takes rank, riches and name, and lets a soul keep only what is worn into it, the Dao Marks of a life truly lived. Only a transformed soul can walk through it awake. Ten thousand years of the dead have polished its spokes bright, all but one. That spoke is grey with dust. It has turned empty since the night Cloudpeak burned, keeping a place for a soul that died and never arrived. When you touch it, the Wheel stops for the first time in ten thousand years, like an old servant who has kept a lamp lit in an empty room and hears the door. You need not turn it yet. Let your soul settle first.",
+        "Mei Ying's words follow you home from the Abyss: the first whose eyes are older than mine. That night, as your new soul settles, the seal under your seclusion chamber wears through like old paper, and the ring of pale bronze beneath the floor turns up into the lamplight: a window onto the Wheel of Samsara, the door every soul walks through between one life and the next. It takes rank, riches and name, and lets a soul keep only what is worn into it, the Dao Marks of a life truly lived. Only a transformed soul can walk through it awake. Ten thousand years of the dead have polished its spokes bright, all but one. That spoke is grey with dust. It has turned empty since the night Cloudpeak burned, keeping a place for a soul that died and never arrived. When you touch it, the Wheel stops turning, like an old servant who has kept a lamp lit in an empty room and hears the door. You need not turn it yet. Let your soul settle first.",
       objectiveLabel: "Reach Soul Transformation, Layer 6",
       objectiveType: "layer",
       target: 69,
@@ -94,7 +94,7 @@ export const CH08: MainStoryChapterDef = {
           influence: 16,
           setFlag: "lantern_souls_sworn",
           outcomeText:
-            "The dead have nothing to do and see everything, and the Script never thought to hide its work from them. By the next moon Cloudpeak has ears in every graveyard of the Nine Provinces, Heaven's every quiet edit is on record, and Shu Yao keeps the ledger, smiling for the first time in centuries.",
+            "The dead have nothing to do and see everything, and the Script never thought to hide its work from them. By the next moon Cloudpeak has ears in every graveyard of the Nine Provinces, Heaven's every quiet edit is on record, and Shu Yao keeps the ledger, and is caught humming a wedding song over it.",
         },
         {
           label: "Read every name aloud, and write it back into the world's annals",

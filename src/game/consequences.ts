@@ -63,7 +63,7 @@ export function mendSceneFor(companion: Companion) {
       companionId: companion.id,
       opening: `*${companion.name} doesn't look up when you come in.* “If you came to explain yourself, then explain. I'm listening, this once.”`,
       options: [
-        { label: `Tell ${companion.gender === "male" ? "him" : "her"} the truth, all of it`, reply: `*A long silence.* “…Thank you for not dressing it up. We're not done talking about it. But we're not done.”`, affection: 4 },
+        { label: `Tell ${companion.gender === "male" ? "him" : "her"} the truth, all of it`, reply: `*${companion.gender === "male" ? "He" : "She"} hears it out without once looking away.* “…Thank you for not dressing it up. We're not done talking about it. But we're not done.”`, affection: 4 },
         { label: "Apologise, and mean it", reply: `*${companion.gender === "male" ? "His" : "Her"} shoulders ease.* “You don't say that often. I'll remember that you said it to me.”`, affection: 3 },
         { label: `Bring ${companion.gender === "male" ? "him" : "her"} something ${companion.gender === "male" ? "he" : "she"} loves`, reply: `*${companion.gender === "male" ? "He" : "She"} turns the gift over in ${companion.gender === "male" ? "his" : "her"} hands.* “This doesn't fix it. But it helps that you knew what to bring.”`, affection: 3 },
       ],

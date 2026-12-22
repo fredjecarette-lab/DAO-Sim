@@ -717,7 +717,7 @@ const RUOXI: LivingTogetherPack = {
       thought: "Two mornings without him. I was faster than the posts and stronger than the posts. I was not happy.",
     },
     guardianWon: {
-      text: "*Bai Ruoxi walks the length of the ground where you fought, reading every scar in the stone like a letter, then comes back and stands in front of you.* “Clean. Fast. No wasted motion.” *A long pause, as if each word costs her.* “...That was a compliment. You may keep it.”",
+      text: "*Bai Ruoxi walks the length of the ground where you fought, reading every scar in the stone like a letter, then comes back and stands in front of you.* “Clean. Fast. No wasted motion.” *She ticks something off on two fingers, as if each word has been priced and paid for.* “...That was a compliment. You may keep it.”",
       thought: "I gave him a compliment outside the yearly allowance. That fight deserved it.",
     },
   },

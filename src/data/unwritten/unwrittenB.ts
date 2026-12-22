@@ -21,7 +21,7 @@ export const UNWRITTEN_B: UnwrittenArc[] = [
             tone: "noble",
             label: "Admit you lost more than he’d believe",
             prompt: "“More than you’d believe, Han Feng. That’s why I count.”",
-            reply: "*He is quiet for a long time.* “Then count out loud next time, kid. Two of us, we’ll get there quicker.”",
+            reply: "*He uncorks his gourd, doesn’t drink, and corks it again.* “Then count out loud next time, kid. Two of us, we’ll get there quicker.”",
             thought: "A demon doesn’t put a bowl under a pup’s leaking roof. Whatever the valley’s selling, I’m not buying.",
           },
           {
@@ -235,7 +235,7 @@ export const UNWRITTEN_B: UnwrittenArc[] = [
             tone: "noble",
             label: "Tell her it is violet: hers, held by no one",
             prompt: "“It’s violet, Yun Xi. The colour of a thread nobody is writing. It belongs to you.”",
-            reply: "*She lifts her hand and looks at it for a long time, as though it were someone else’s.* “To me.” *A small, astonished laugh.* “A hundred and twenty years, and this is the first thing I have ever owned.”",
+            reply: "*She lifts her hand and turns it in the mist-light, as though it were someone else’s.* “To me.” *A small, astonished laugh.* “A hundred and twenty years, and this is the first thing I have ever owned.”",
             thought: "Not a bride’s fate. Not a guardian’s duty. Mine. I do not yet know what to do with it. I will learn slowly, beside him.",
           },
           {
@@ -269,7 +269,7 @@ export const UNWRITTEN_B: UnwrittenArc[] = [
         title: "Ten Thousand Stones, Refused",
         sight: "Grey, the singed end cooling, as if someone had blown on it",
         scene:
-          "*Twelve bound volumes sit on her bench, the ink barely dry. By noon a buyer from Cinnabar Pill Valley is standing in the Alchemy Hall, smiling like a man who has smelt money from three provinces away.*\n\n*Shen Lian has been here before. Twenty years of border villages taught her how it goes: the patron praises your genius, the patron counts your pages, and one morning the pages are gone, and so is the patron’s smile.*\n\n*The buyer names ten thousand spirit stones for the set. The sect could use ten thousand stones. Everyone in the hall knows it.*\n\n*You hand him back his purse unopened, see him politely to the door, and on your way past the bench drop the wing’s only key into her ink-stained palm.*\n\n“They’re hers,” *you tell the buyer.* “Ask her, not me.”\n\n*He does not ask her. He leaves.*\n\n*Shen Lian looks at the key for a long time.* “Child. Every sect master I have ever met would have sold those, or locked them in his own vault and called it protecting me.” *She turns the key over.* “You haven’t even read them. Have you.”",
+          "*Twelve bound volumes sit on her bench, the ink barely dry. By noon a buyer from Cinnabar Pill Valley is standing in the Alchemy Hall, smiling like a man who has smelt money from three provinces away.*\n\n*Shen Lian has been here before. Twenty years of border villages taught her how it goes: the patron praises your genius, the patron counts your pages, and one morning the pages are gone, and so is the patron’s smile.*\n\n*The buyer names ten thousand spirit stones for the set. The sect could use ten thousand stones. Everyone in the hall knows it.*\n\n*You hand him back his purse unopened, see him politely to the door, and on your way past the bench drop the wing’s only key into her ink-stained palm.*\n\n“They’re hers,” *you tell the buyer.* “Ask her, not me.”\n\n*He does not ask her. He leaves.*\n\n*Shen Lian weighs the key on her palm, the way she weighs a pinch of cinnabar.* “Child. Every sect master I have ever met would have sold those, or locked them in his own vault and called it protecting me.” *She turns the key over.* “You haven’t even read them. Have you.”",
         options: [
           {
             tone: "noble",
@@ -623,7 +623,7 @@ export const UNWRITTEN_B: UnwrittenArc[] = [
             tone: "intimate",
             label: "Tell her she plays in your key now",
             prompt: "“It’s the same colour as mine. I’ve never heard anyone else play in my key.”",
-            reply: "*She slides into your lap, pipa and all, and rests her ear on your chest.* “Your key.” *She listens a long time.* “Mm. It skipped. Not tonight, darling. Tonight I want to hear myself. Another night you can make me lose count.”",
+            reply: "*She slides into your lap, pipa and all, and rests her ear on your chest.* “Your key.” *She listens, fingers tapping the beat on your collarbone.* “Mm. It skipped. Not tonight, darling. Tonight I want to hear myself. Another night you can make me lose count.”",
             thought: "One night as a single note before I become a duet. He understood without my explaining. Of course he did.",
           },
           {

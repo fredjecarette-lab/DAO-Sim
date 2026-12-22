@@ -101,6 +101,7 @@ import { MomentDialog } from "./components/shell/MomentDialog";
 import { resolveMoment } from "./game/gatheringLore";
 import { fateCharges, spendFate } from "./game/fateCharges";
 import { VisitCard } from "./components/companions/VisitCard";
+import { storyWaiting } from "./components/companions/storyWaiting";
 import { CallingCard } from "./components/companions/CallingCard";
 import { ShadowCard, ShadowSlip } from "./components/shadow/ShadowCard";
 import { WordOfYouSheet, WordOfYouSlip } from "./components/rumours/WordOfYou";
@@ -4149,7 +4150,7 @@ export default function App() {
   };
 
   /** Answer a "seeks you out" card: file the visit into her history, then (optionally) go to her. */
-  const answerVisit = (go: boolean) => {
+  const answerVisit = (go: boolean | "story") => {
     const v = game.pendingVisit;
     if (!v) return;
     setGame((prev) => {
@@ -4167,7 +4168,8 @@ export default function App() {
       };
     });
     // Goes to her: a ready talk, or her chat when none is ready (VisitCard).
-    if (go) openCompanionChat(v.companionId);
+    if (go === "story") openCompanion(v.companionId);
+    else if (go) openCompanionChat(v.companionId);
   };
   const visitComp = game.pendingVisit ? game.companions.find((c) => c.id === game.pendingVisit!.companionId) ?? null : null;
   // Court patronage: trouble at a venture announces itself once with a small card, taking its turn like the others.
@@ -4227,6 +4229,7 @@ export default function App() {
     window.setTimeout(() => document.getElementById("venture-panel")?.scrollIntoView({ behavior: "smooth", block: "start" }), 450);
   };
   const visitTalkReady = Boolean(visitComp && nextAuthoredTalk(visitComp, game) && !talkedRecently(game, visitComp.id));
+  const visitStoryReady = Boolean(visitComp && !visitTalkReady && storyWaiting(game, visitComp, alignment, economy.playerPower));
 
   const activeDialogueCompanion =
     game.companions.find((c) => c.id === activeChatId) ?? null;
@@ -5407,8 +5410,10 @@ export default function App() {
         visit={!somethingOpen && !discovery && !wordShown ? game.pendingVisit ?? null : null}
         companion={visitComp}
         talkReady={visitTalkReady}
+        storyReady={visitStoryReady}
         onLater={() => answerVisit(false)}
         onGo={() => answerVisit(true)}
+        onStory={() => answerVisit("story")}
       />
       <FreeTalkScreen
         companion={freeTalkId ? game.companions.find((c) => c.id === freeTalkId) ?? null : null}

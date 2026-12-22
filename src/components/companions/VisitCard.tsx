@@ -20,11 +20,14 @@ export interface PendingVisit {
 export const VisitCard: React.FC<{
   visit: PendingVisit | null;
   companion: Companion | null;
-  /** A talk with her is ready: offer to go to it; otherwise offer a visit to her chamber. */
+  /** A talk with her is ready: offer to go to it. */
   talkReady?: boolean;
+  /** Else a bond scene, a tale chapter or an Unwritten step waits: offer her Story page. Else only “Later”. */
+  storyReady?: boolean;
   onLater: () => void;
   onGo: () => void;
-}> = ({ visit, companion, talkReady, onLater, onGo }) => (
+  onStory: () => void;
+}> = ({ visit, companion, talkReady, storyReady, onLater, onGo, onStory }) => (
   <ParchmentDialog
     open={Boolean(visit && companion)}
     onClose={onLater}
@@ -40,22 +43,28 @@ export const VisitCard: React.FC<{
       ) : undefined
     }
     footer={
-      // A talk waiting with her: go to it. Otherwise still somewhere useful to go: her chamber, where gifts,
-      // a ready bond scene and Free talk wait (playtest: the card offered only "Until later").
-      <div className="grid grid-cols-2 gap-2">
-        <Button variant="ghost" onClick={onLater}>
-          Later
+      // A talk waiting with her: go to it; else a story beat: her Story page. With nothing to continue, the
+      // card only closes (owner, Dec 2026: “Visit her” led to a page with nothing waiting).
+      talkReady || storyReady ? (
+        <div className="grid grid-cols-2 gap-2">
+          <Button variant="ghost" onClick={onLater}>
+            Later
+          </Button>
+          {talkReady ? (
+            <Button variant="gold" fx="shimmer" onClick={onGo}>
+              {companion?.gender === "male" ? "Talk with him" : "Talk with her"}
+            </Button>
+          ) : (
+            <Button variant="gold" fx="shimmer" onClick={onStory}>
+              {companion?.gender === "male" ? "His story" : "Her story"}
+            </Button>
+          )}
+        </div>
+      ) : (
+        <Button variant="ghost" className="w-full" onClick={onLater}>
+          Until later
         </Button>
-        {talkReady ? (
-          <Button variant="gold" fx="shimmer" onClick={onGo}>
-            {companion?.gender === "male" ? "Talk with him" : "Talk with her"}
-          </Button>
-        ) : (
-          <Button variant="gold" onClick={onGo}>
-            {companion?.gender === "male" ? "Visit him" : "Visit her"}
-          </Button>
-        )}
-      </div>
+      )
     }
   >
     {visit && (

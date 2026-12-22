@@ -80,7 +80,8 @@ function awayVoice(after: GameState, ev: AwayEvent, skill?: string, walked = fal
   // A walk told by someone who was not on the road with you is the narrator’s.
   const line = who && !(ev.kind === "walk" && who.id !== after.walkWith) ? AWAY_VOICES[who.id]?.[ev.kind] : undefined;
   if (who && line) return { companionId: who.id, name: who.name, text: fill(line, who.id) };
-  return { text: fill(AWAY_FALLBACK[ev.kind]) };
+  const pool = AWAY_FALLBACK[ev.kind];
+  return { text: fill(pool[(after.day ?? 0) % pool.length]) };
 }
 
 function diffLines<K extends string>(

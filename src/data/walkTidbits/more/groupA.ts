@@ -176,7 +176,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       title: "Letter Unopened",
       text: "Far below, a river town has hung its dyed cloth along the bank to dry, long ribbons of indigo moving in the summer wind. Shen Lian watches them a long while. “When they made me senior disciple, I wrote to my father. It came back unopened.” Her fingers find a loose thread on her sleeve. “For a century I was proud he never cared. Then one night it struck me, child: I never once asked if he could read.” She lets the thread go. “Someday I'd like to find his vat.”",
       choices: [
-        { label: "Promise to find the vat together", tone: "right", r: 3, qi: 32, trust: 6, msg: "She was quiet a long while, then told you which river it was, which she had told no one in a century." },
+        { label: "Promise to find the vat together", tone: "right", r: 3, qi: 32, trust: 6, msg: "She tilted her head, a physician deciding whether the patient was lying or merely brave, then told you which river it was, which she had told no one in a century." },
         { label: "“Gone? Then I’ll buy the town”", tone: "demon", d: 2, qi: 34, affection: 6, msg: "She called you a spoilt little Sovereign, laughing, and took your arm all the way down the slope." },
         { label: "Ask what she’d dye first", tone: "neutral", qi: 28, affection: 3, trust: 3, msg: "“Indigo,” at once, and she spent the rest of the walk describing the exact blue, down to the smell of the vat." },
       ],

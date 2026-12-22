@@ -30,6 +30,8 @@ import { artFor } from "../data/artRegistry";
 import { seasonWriting } from "../data/seasons";
 import { SEASON_INFO, seasonWeekTime } from "./seasons";
 import { personalize } from "./playerName";
+import { rumoursOf } from "./rumours";
+import { bookEpoch, pictureLook, spineOf, type PictureSource } from "./bookSpine";
 
 export type BookBlock =
   | { kind: "prose"; text: string }
@@ -54,15 +56,32 @@ export interface BookChapter {
   /** Others in the chapter (their small portraits by the title). */
   with?: string[];
   blocks: BookBlock[];
+  /** Where its painting comes from: whether it is printed with the book or pasted in (bookSpine.ts pictureLook). */
+  artSource?: PictureSource;
+  /** A printed painting's plate number in this book. */
+  plateNo?: number;
+  /** A pasted one's place among the book's pasted things (which way it leans). */
+  paste?: number;
+  /** When it happened, if the book knows. */
+  at?: number;
+  /** The book's spine (bookSpine.ts): its date in the world's calendar, and the line carrying you across from the last. */
+  dateline?: string;
+  bridge?: string;
 }
 
+/** How a small thing between chapters came to you, drawn as a piece pasted into the book (CompanionBook.tsx Scrap). */
+export type ScrapKind = "letter" | "note" | "visit" | "sought" | "word" | "gift" | "said" | "rumour";
+
 /**
- * What happened between two chapters, told as running prose: how she took a story choice, gifts, the notes she left
- * (each led in by a line saying how it came: a letter, a visit, word after your breakthrough).
+ * What happened between two chapters: how she took a story choice (the book's prose), and the small things pasted in
+ * among the pages (her letters, notes, visits, her word after your breakthrough, gifts and her thanks, keepsakes, what
+ * the roads said of her), each led in by a line saying how it came.
  */
 export type InterludePiece =
   | { kind: "prose"; text: string }
-  | { kind: "quote"; lead?: string; text: string; thought?: string };
+  | { kind: "quote"; lead?: string; text: string; thought?: string; src?: ScrapKind; items?: string[]; paste?: number }
+  /** A thing she gave you to keep, as a tag (its picture if painted). */
+  | { kind: "keepsake"; lead?: string; name: string; desc: string; art?: string; paste?: number };
 
 export interface BookInterlude {
   key: string;
@@ -76,6 +95,10 @@ export interface BookPlate {
   caption: string;
   /** A painting made for her book alone (data/bookArt): drawn full height, with its title; it counts in the Gallery. */
   title?: string;
+  /** Where it comes from (printed or pasted: bookSpine.ts pictureLook). */
+  source: PictureSource;
+  plateNo?: number;
+  paste?: number;
 }
 
 export type BookItem = { type: "chapter"; chapter: BookChapter } | { type: "interlude"; interlude: BookInterlude } | { type: "plate"; plate: BookPlate };
@@ -113,7 +136,7 @@ export interface BookNote {
   src?: NoteSource;
 }
 
-export type NoteSource = "visit" | "letter" | "note" | "word" | "sought";
+export type NoteSource = "visit" | "letter" | "note" | "word" | "sought" | "rumour";
 
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
 const roman = (n: number) => ROMAN[n - 1] ?? String(n);
@@ -228,15 +251,16 @@ function episodeChapter(state: GameState, c: Companion, epId: string, chat: Chat
     }
   });
   if (conclusion) blocks.push({ kind: "prose", text: conclusion });
-  return { chapter: { key: `ep:${epId}`, label, title, art: artFor("talks", epId), blocks: personalizeBlocks(blocks) }, gate };
+  const art = artFor("talks", epId);
+  return { chapter: { key: `ep:${epId}`, label, title, art, blocks: personalizeBlocks(blocks), ...(art ? { artSource: "talk" as const } : {}) }, gate };
 }
 
 function personalizeBlocks(blocks: BookBlock[]): BookBlock[] {
   return blocks.filter((b) => b.text?.trim()).map((b) => ({ ...b, text: personalize(b.text) }));
 }
 
-function chapterOf(key: string, label: string, title: string, blocks: BookBlock[], art?: string, wide = true): BookChapter {
-  return { key, label, title, art, wide, blocks: personalizeBlocks(blocks) };
+function chapterOf(key: string, label: string, title: string, blocks: BookBlock[], art?: string, wide = true, source?: PictureSource): BookChapter {
+  return { key, label, title, art, wide, blocks: personalizeBlocks(blocks), ...(art && source ? { artSource: source } : {}) };
 }
 
 // ------------------------------------------------------------------------------------------------ the book
@@ -299,7 +323,7 @@ export function buildCompanionBook(state: GameState, c: Companion): CompanionBoo
           chapterOf(key, `${he ? "Brotherhood" : "Bond"} scene ${roman(m.stageNum)}`, m.title, [
             { kind: "prose", text: m.sceneText },
             { kind: "thought", text: m.innerThought },
-          ], artFor("milestones", m.id)),
+          ], artFor("milestones", m.id), true, "bond"),
       });
     } else if (kind === "tale") {
       const n = Number(ref);
@@ -315,7 +339,7 @@ export function buildCompanionBook(state: GameState, c: Companion): CompanionBoo
             { kind: "prose", text: taleProse(step.storyPrompt) },
             { kind: "her", text: step.completionReply },
             { kind: "thought", text: step.innerThought },
-          ], artFor("tale", `${id}_${n}`) ?? artFor("milestones", `${id}_m${[1, 2, 3, 5][Math.min(3, n - 1)]}`)),
+          ], artFor("tale", `${id}_${n}`) ?? artFor("milestones", `${id}_m${[1, 2, 3, 5][Math.min(3, n - 1)]}`), true, "tale"),
       });
     } else if (kind === "court") {
       const n = Number(ref);
@@ -339,7 +363,9 @@ export function buildCompanionBook(state: GameState, c: Companion): CompanionBoo
                   { kind: "prose", text: step.desc },
                   { kind: "prose", text: step.rewardText },
                 ],
-            artFor("tale", `${id}_court${n}`)
+            artFor("tale", `${id}_court${n}`),
+            true,
+            "court"
           ),
       });
     } else if (kind === "pact") {
@@ -350,7 +376,7 @@ export function buildCompanionBook(state: GameState, c: Companion): CompanionBoo
         gate: court.pact.req.affection,
         rank: 3,
         seq,
-        build: () => chapterOf(key, "The pact", court.pact.name, [{ kind: "prose", text: court.pact.scene }, { kind: "her", text: court.pact.vowLine }], artFor("weddings", `${id}_proposal`), false),
+        build: () => chapterOf(key, "The pact", court.pact.name, [{ kind: "prose", text: court.pact.scene }, { kind: "her", text: court.pact.vowLine }], artFor("weddings", `${id}_proposal`), false, "wedding"),
       });
     } else if (kind === "wed") {
       events.push({ key, gate: (ms[4]?.reqAffection ?? 100) + 1, rank: 3, seq, build: () => weddingChapter(state, c) });
@@ -365,13 +391,13 @@ export function buildCompanionBook(state: GameState, c: Companion): CompanionBoo
         seq,
         build: () =>
           s === 0
-            ? chapterOf(key, "Her dream", d.title, [{ kind: "prose", text: d.opening }], artFor("dreams", `${id}_told`), false)
+            ? chapterOf(key, "Her dream", d.title, [{ kind: "prose", text: d.opening }], artFor("dreams", `${id}_told`), false, "dream")
             : s < 5
-            ? chapterOf(key, `Her dream · ${roman(s)}`, d.steps[s - 1].title, [{ kind: "prose", text: d.steps[s - 1].scene }], artFor("dreams", `${id}_ch${s}`), false)
+            ? chapterOf(key, `Her dream · ${roman(s)}`, d.steps[s - 1].title, [{ kind: "prose", text: d.steps[s - 1].scene }], artFor("dreams", `${id}_ch${s}`), false, "dream")
             : chapterOf(key, "Her dream comes true", d.celebration.title, [
                 { kind: "prose", text: d.steps[4].scene },
                 { kind: "prose", text: d.celebration.scene },
-              ], artFor("dreams", id) ?? artFor("dreams", `${id}_ch5`), false),
+              ], artFor("dreams", id) ?? artFor("dreams", `${id}_ch5`), false, "dream"),
       });
     } else if (kind === "joint") {
       const js = JOINT_SCENES.find((j) => j.id === ref);
@@ -389,7 +415,7 @@ export function buildCompanionBook(state: GameState, c: Companion): CompanionBoo
             { kind: "her", text: js.hostLine },
             { kind: "her", text: js.guestLine },
             { kind: "prose", text: js.scene },
-          ], artFor("joint", js.id)),
+          ], artFor("joint", js.id), true, "night"),
       });
     } else if (kind === "arc") {
       const [arcId, nStr] = ref.split(":");
@@ -411,7 +437,7 @@ export function buildCompanionBook(state: GameState, c: Companion): CompanionBoo
             { kind: "prose", text: step.scene },
             ...(ch ? [{ kind: "you" as const, text: ch.label }, { kind: "prose" as const, text: laterText(ch.outcome, ch.outcomeAfter, state.storyFlags) }] : []),
             ...(last ? [{ kind: "prose" as const, text: arc.epilogue }] : []),
-          ], artFor("arcs", `${arc.id}_${n + 1}`) ?? artFor("arcs", arc.id)),
+          ], artFor("arcs", `${arc.id}_${n + 1}`) ?? artFor("arcs", arc.id), true, "arc"),
           variant: "court",
           with: [other],
         }),
@@ -437,14 +463,24 @@ export function buildCompanionBook(state: GameState, c: Companion): CompanionBoo
         rank: 1,
         seq: ++seq,
         at: rec.at ?? seasonWeekTime(week, 6),
-        build: () =>
-          chapterOf(key, "The Lantern Festival", f.title, [
-            ...f.pages.map((x) => ({ kind: "prose" as const, text: x })),
-            { kind: "prose", text: f.ask },
-            ...(wish ? [{ kind: "you" as const, text: wish.label }, { kind: "prose" as const, text: wish.reply }] : []),
-            { kind: "prose", text: f.close },
-            { kind: "prose", text: `${he ? "He" : "She"} gave you ${f.keepsake.name}. ${f.keepsake.desc}` },
-          ], artFor("lantern", id)),
+        build: () => null,
+        items: () => [
+          {
+            type: "chapter",
+            chapter: chapterOf(key, "The Lantern Festival", f.title, [
+              ...f.pages.map((x) => ({ kind: "prose" as const, text: x })),
+              { kind: "prose", text: f.ask },
+              ...(wish ? [{ kind: "you" as const, text: wish.label }, { kind: "prose" as const, text: wish.reply }] : []),
+              { kind: "prose", text: f.close },
+            ], artFor("lantern", id), true, "season"),
+          },
+          // The keepsake from her lantern night, kept as a tag between the pages.
+          {
+            type: "piece",
+            key: `${key}_keepsake`,
+            piece: { kind: "keepsake", lead: `${he ? "He" : "She"} gave you something to keep.`, name: personalize(f.keepsake.name), desc: personalize(f.keepsake.desc), art: artFor("keepsakes", `lantern_${id}`, true) },
+          },
+        ],
       });
     } else {
       const rec = state.seasons?.nights?.find((n) => n.week === week && n.id === id);
@@ -468,9 +504,9 @@ export function buildCompanionBook(state: GameState, c: Companion): CompanionBoo
               { kind: "prose", text: night.ask },
               ...(answer ? [{ kind: "you" as const, text: answer.label }, { kind: "prose" as const, text: answer.reply }] : []),
               { kind: "prose", text: night.close },
-            ], front, false),
+            ], front, false, "season"),
           },
-          ...(back ? [{ type: "plate" as const, plate: { key: `${key}_plate`, url: back, caption: label } }] : []),
+          ...(back ? [{ type: "plate" as const, plate: { key: `${key}_plate`, url: back, caption: label, source: "season" as const } }] : []),
         ],
       });
     }
@@ -503,6 +539,11 @@ export function buildCompanionBook(state: GameState, c: Companion): CompanionBoo
   // When she sought you out (her words that opened a visit).
   for (const m of chat) if (m.isProactive && m.role === "companion") addNote({ text: m.text, thought: m.innerThought, at: m.timestamp, src: "sought" });
   for (const t of state.saidNotes?.[id] ?? []) addNote({ text: t, src: "word" });
+  // What the roads said of her (game/rumours.ts): the people's telling of her coming, her wedding, her seal, her turn.
+  for (const r of rumoursOf(state, 400)) {
+    const parts = r.key.split(":");
+    if (/^(arrival|wedding|office|unwritten)$/.test(parts[0]) && parts[parts.length - 1] === id && r.road) addNote({ text: r.road, at: r.at, src: "rumour" });
+  }
 
   // Place each note: a timed one after the last chapter that happened before it (a chapter's time is its recorded time,
   // or for older ones the time its words appear in the chat); an untimed one spread through the older chapters.
@@ -525,7 +566,7 @@ export function buildCompanionBook(state: GameState, c: Companion): CompanionBoo
     const item: RawItem = {
       type: "piece",
       key: `note_${ni}`,
-      piece: { kind: "quote", lead: pickLead(leads[n.src ?? "word"], ni), text: personalize(n.text), thought: n.thought ? personalize(n.thought) : undefined },
+      piece: { kind: "quote", lead: pickLead(leads[n.src ?? "word"], ni), text: personalize(n.text), thought: n.thought ? personalize(n.thought) : undefined, src: n.src ?? "word" },
     };
     if (n.timed) {
       let i = -1;
@@ -552,16 +593,17 @@ export function buildCompanionBook(state: GameState, c: Companion): CompanionBoo
   const looks = openLooks(c);
   parts.forEach((p, i) => {
     const look = i > 0 ? looks[(i - 1) % Math.max(1, looks.length)] : undefined;
-    if (look) p.plate = { key: `look_${i}`, url: look.url, caption: look.label };
+    if (look) p.plate = { key: `look_${i}`, url: look.url, caption: look.label, source: "look" };
   });
   let part = 0;
   const raw: RawItem[][] = parts.map(() => []);
   raw[0].push(...(afterIndex.get(-1) ?? []));
   ordered.forEach((ev, i) => {
-    if (ev.items) raw[part].push(...ev.items());
+    const at = timeOf(ev);
+    if (ev.items) raw[part].push(...ev.items().map((it) => (it.type === "chapter" && at ? { ...it, chapter: { ...it.chapter, at } } : it)));
     else {
       const chapter = ev.build();
-      if (chapter) raw[part].push({ type: "chapter", chapter });
+      if (chapter) raw[part].push({ type: "chapter", chapter: at ? { ...chapter, at } : chapter });
     }
     raw[part].push(...(afterIndex.get(i) ?? []));
     if (ev.bond) part = Math.min(5, Math.max(part, ev.bond));
@@ -584,7 +626,7 @@ export function buildCompanionBook(state: GameState, c: Companion): CompanionBoo
   for (const spec of BOOK_PLATES[id] ?? []) {
     const url = artFor("books", bookPlateId(id, spec.n));
     if (!url) continue;
-    const plate: BookItem = { type: "plate", plate: { key: `book_${spec.n}`, url, caption: personalize(spec.caption), title: spec.title } };
+    const plate: BookItem = { type: "plate", plate: { key: `book_${spec.n}`, url, caption: personalize(spec.caption), title: spec.title, source: "book" } };
     if (spec.after) {
       if (spec.after === "open") {
         if (parts[0].items.length) parts[0].items.unshift(plate);
@@ -608,6 +650,7 @@ export function buildCompanionBook(state: GameState, c: Companion): CompanionBoo
   const chapterCount = parts.reduce((s, p) => s + p.items.filter((x) => x.type === "chapter").length, 0);
   // A part with only its frontispiece (no chapter, no quote) stays out.
   for (const p of parts) if (p.items.length === 0) p.plate = undefined;
+  bindBook(parts, { id, he, name: c.name, epoch: bookEpoch(state) });
   return {
     title: text?.title ? personalize(text.title) : `${c.name}`,
     prologue: text?.prologue ? personalize(text.prologue) : undefined,
@@ -617,6 +660,38 @@ export function buildCompanionBook(state: GameState, c: Companion): CompanionBoo
     design: extras?.design,
     cover: extras?.design ? artFor("domains", c.homeRealmId, "mid") : undefined,
   };
+}
+
+/**
+ * Binds the book as a novel (bookSpine.ts): each timed chapter's dateline and the bridge from the chapter before it;
+ * plate numbers for the pictures printed with the book, counted from the first; and, for the things pasted in (photos,
+ * letters, tags), their order, so they lean one way and then the other down the pages.
+ */
+function bindBook(parts: BookPartView[], o: { id: string; he: boolean; name: string; epoch?: number }) {
+  const spine = spineOf(
+    parts.flatMap((p) => p.items.flatMap((x) => (x.type === "chapter" ? [{ key: x.chapter.key, at: x.chapter.at, part: p.index, variant: x.chapter.variant }] : []))),
+    o,
+  );
+  let plate = 0;
+  let paste = 0;
+  const placePlate = (pl: BookPlate) => {
+    if (pictureLook(pl.source) === "printed") pl.plateNo = ++plate;
+    else pl.paste = paste++;
+  };
+  for (const p of parts) {
+    if (p.plate) placePlate(p.plate);
+    for (const it of p.items) {
+      if (it.type === "plate") placePlate(it.plate);
+      else if (it.type === "chapter") {
+        const ch = it.chapter;
+        Object.assign(ch, spine.get(ch.key));
+        if (ch.art && ch.artSource) {
+          if (pictureLook(ch.artSource) === "printed") ch.plateNo = ++plate;
+          else ch.paste = paste++;
+        }
+      } else for (const pc of it.interlude.pieces) if (pc.kind !== "prose") pc.paste = paste++;
+    }
+  }
 }
 
 /** Where each moment a painting can follow sits in her book (bookArt/types.ts `after`): bond scenes, tale chapters, the
@@ -675,9 +750,30 @@ function leadIns(he: boolean): Record<string, string[]> {
     breakthroughFailed: [`When your breakthrough failed, ${she} sent word.`, `The day your breakthrough slipped away, a few lines came from ${him}.`],
     welcomeBack: [`You came home after a long absence, and ${she} wrote.`, `You had been away a long while. ${She} sent word.`],
     guardianWon: [`Word of the guardian you brought down reached ${him}.`, `When you felled the guardian, ${she} sent word.`],
+    rumour: [`Down on the roads, they told it like this.`, `The story went down the mountain ahead of you both, and came back changed.`, `In the teahouses below the gate, people had their own telling.`],
   };
 }
 const pickLead = (xs: string[], n: number) => xs[Math.abs(Math.floor(n)) % xs.length];
+
+/** The book's own ways to say you brought her something, after her own (each told once in a book). */
+function giftLeads(he: boolean, many: boolean): string[] {
+  const [she, her, obj] = he ? ["he", "his", "him"] : ["she", "her", "her"];
+  return many
+    ? [
+        `Over those days you brought ${obj} {items}, one after another, as though you were keeping a ledger of ${her} likes.`,
+        `{items}: you brought them up the stairs on different mornings, and ${she} lined them up on ${her} sill.`,
+        `There were gifts again in the days that followed, {items}, and ${she} pretended not to count them.`,
+        `You sent {items} over those days, and ${she} kept the wrappings folded in a drawer.`,
+      ]
+    : [
+        `You sent {item} up to ${her} rooms, without a note this time.`,
+        `There was {item} on ${her} table the next morning, and ${she} knew whose hand had left it.`,
+        `You brought ${obj} {item}, and stayed to see what ${she} made of it.`,
+        `{item} went to ${obj} by a disciple’s hand, wrapped in plain paper.`,
+        `You remembered what ${she} liked, and brought {item}.`,
+        `Another gift, {item}, carried in your sleeve all through a council of the elders until you could give it to ${obj}.`,
+      ];
+}
 
 /** A Concord scene's small caps in her book. */
 const CONCORD_LABEL: Record<string, string> = {
@@ -713,6 +809,15 @@ function bookFromJournal(state: GameState, c: Companion, entries: JournalEntry[]
   const boudoir = boudoirPortraits(c);
   let nightCount = 0;
 
+  // Gifts told once each way: her own lead-ins first (data/companionBooks/flavour*.ts), then the book's plain ones,
+  // and a reply or a thought of hers already in the book is not told again (the tag alone stands for it).
+  const usedLeads = new Set<string>();
+  const usedWords = new Set<string>();
+  const fresh = (t: string | undefined) => {
+    if (!t || usedWords.has(t)) return undefined;
+    usedWords.add(t);
+    return t;
+  };
   const flushGifts = () => {
     if (gifts.length === 0) return;
     const g = gifts;
@@ -720,16 +825,15 @@ function bookFromJournal(state: GameState, c: Companion, entries: JournalEntry[]
     const best = [...g].sort((a, b) => tasteRank(a.taste) - tasteRank(b.taste))[0];
     const names = [...new Set(g.map((x) => x.item))];
     const key = `j:gift:${g[0].at}`;
-    // Her own lead-in where it was written (data/companionBooks/flavour*.ts), else the plain one.
-    const own = flavour?.gifts[names.length > 1 ? "many" : "one"];
-    const lead = own?.length
-      ? personalize(pickLead(own, g[0].at).replace("{items}", joinAnd(names)).replace("{item}", names[0]))
-      : names.length > 1
-        ? `Over those days you brought ${her} gifts: ${joinAnd(names)}.`
-        : `You brought ${her} a gift: ${names[0]}.`;
-    push(key, g[0].at, () => null, () =>
-      best.text ? [{ type: "piece", key, piece: { kind: "quote", lead, text: personalize(best.text), thought: best.thought ? personalize(best.thought) : undefined } }] : []
-    );
+    const own = flavour?.gifts[names.length > 1 ? "many" : "one"] ?? [];
+    const pool = [...own, ...giftLeads(h.he, names.length > 1)];
+    const free = pool.filter((t) => !usedLeads.has(t));
+    const tpl = free.length ? pickLead(free, g[0].at) : undefined;
+    if (tpl) usedLeads.add(tpl);
+    const lead = tpl ? personalize(tpl.replace("{items}", joinAnd(names)).replace("{item}", names[0])) : undefined;
+    const text = fresh(best.text ? personalize(best.text) : undefined);
+    const thought = fresh(best.thought ? personalize(best.thought) : undefined);
+    push(key, g[0].at, () => null, () => [{ type: "piece", key, piece: { kind: "quote", lead, text: text ?? "", thought, src: "gift", items: names } }]);
   };
 
   for (const e of entries) {
@@ -752,7 +856,7 @@ function bookFromJournal(state: GameState, c: Companion, entries: JournalEntry[]
         }));
       } else {
         push(key, e.at, () => null, () => [
-          { type: "piece", key, piece: passage ? { kind: "prose", text: personalize(passage) } : { kind: "quote", lead: personalize(cons.ledger), text: personalize(r.line) } },
+          { type: "piece", key, piece: passage ? { kind: "prose", text: personalize(passage) } : { kind: "quote", lead: personalize(cons.ledger), text: personalize(r.line), src: "said" } },
         ]);
       }
     } else if (e.k === "amend") {
@@ -796,12 +900,12 @@ function bookFromJournal(state: GameState, c: Companion, entries: JournalEntry[]
           ...(e.you ? [{ kind: "you" as const, text: e.you }] : []),
           ...(e.reply ? [{ kind: "her" as const, text: e.reply }] : []),
           ...(e.thought ? [{ kind: "thought" as const, text: e.thought }] : []),
-        ], art, false),
+        ], art, false, "night"),
         variant: "together",
       });
       push(key, e.at, chapter, () => [
         { type: "chapter", chapter: chapter() },
-        ...(plate ? [{ type: "plate" as const, plate: { key: `${key}_plate`, url: plate.url, caption: plate.label } }] : []),
+        ...(plate ? [{ type: "plate" as const, plate: { key: `${key}_plate`, url: plate.url, caption: plate.label, source: "boudoir" as const } }] : []),
       ]);
     } else if (e.k === "court") {
       push(key, e.at, () => ({
@@ -817,7 +921,7 @@ function bookFromJournal(state: GameState, c: Companion, entries: JournalEntry[]
       }));
     } else if (e.k === "word") {
       push(key, e.at, () => null, () => [
-        { type: "piece", key, piece: { kind: "quote", lead: pickLead(wordLeads[e.event] ?? wordLeads.word, e.at), text: personalize(e.text), thought: e.thought ? personalize(e.thought) : undefined } },
+        { type: "piece", key, piece: { kind: "quote", lead: pickLead(wordLeads[e.event] ?? wordLeads.word, e.at), text: personalize(e.text), thought: e.thought ? personalize(e.thought) : undefined, src: "word" } },
       ]);
     } else if (e.k === "walk") {
       // A moment on the ridge (data/walkMoments.ts), with the painting it showed; a memory's painting is already
@@ -834,11 +938,17 @@ function bookFromJournal(state: GameState, c: Companion, entries: JournalEntry[]
           { kind: "prose", text: e.scene },
           { kind: "you", text: e.you },
           { kind: "prose", text: e.outcome },
-          ...(e.keepsake ? [{ kind: "prose" as const, text: `To mark the road, ${h.he ? "he" : "she"} gave you something: ${e.keepsake.name}. ${e.keepsake.desc}` }] : []),
-        ], url, Boolean(e.art?.wide)),
+        ], url, Boolean(e.art?.wide), "walk"),
         variant: "together",
       });
-      push(key, e.at, chapter);
+      const gift = e.keepsake;
+      // What she gave you to mark the road, kept as a tag between the pages (its picture once painted).
+      push(key, e.at, chapter, () => [
+        { type: "chapter", chapter: chapter() },
+        ...(gift
+          ? [{ type: "piece" as const, key: `${key}_keepsake`, piece: { kind: "keepsake" as const, lead: `To mark the road, ${h.he ? "he" : "she"} gave you something.`, name: personalize(gift.name), desc: personalize(gift.desc), art: e.kind === "together" ? artFor("roadgifts", id, true) : undefined } }]
+          : []),
+      ]);
     } else if (e.k === "realm") {
       // In her realm's hall (game/realmHall.ts): told from the hall's own words, with its paintings.
       const hall = realmHallOf(id);
@@ -859,7 +969,7 @@ function bookFromJournal(state: GameState, c: Companion, entries: JournalEntry[]
           ...chapterOf(rkey, "Her realm · a walk", place.name, [
             { kind: "prose", text: place.desc },
             ...st.text.split(/\n\n+/).map((x) => ({ kind: "prose" as const, text: x })),
-          ], artFor("realmplaces", `${e.realmId}_${place.id}`), true),
+          ], artFor("realmplaces", `${e.realmId}_${place.id}`), true, "walk"),
           variant: "together",
         }));
       } else {
@@ -873,12 +983,12 @@ function bookFromJournal(state: GameState, c: Companion, entries: JournalEntry[]
             ...n.pages.map((x) => ({ kind: "prose" as const, text: x })),
             ...(a ? [{ kind: "prose" as const, text: n.ask }, { kind: "you" as const, text: a.label }, { kind: "prose" as const, text: a.reply }] : []),
             { kind: "prose", text: n.close },
-          ], front ?? back, false),
+          ], front ?? back, false, "night"),
           variant: "together",
         });
         push(rkey, e.at, chapter, () => [
           { type: "chapter", chapter: chapter() },
-          ...(front && back ? [{ type: "plate" as const, plate: { key: `${rkey}_plate`, url: back, caption: n.title } }] : []),
+          ...(front && back ? [{ type: "plate" as const, plate: { key: `${rkey}_plate`, url: back, caption: n.title, source: "night" as const } }] : []),
         ]);
       }
     } else if (e.k === "concord") {
@@ -895,7 +1005,7 @@ function bookFromJournal(state: GameState, c: Companion, entries: JournalEntry[]
           ...s.pages.map((x) => ({ kind: "prose" as const, text: x })),
           ...(a ? [{ kind: "prose" as const, text: s.ask }, { kind: "you" as const, text: a.label }, { kind: "prose" as const, text: a.reply }] : []),
           { kind: "prose", text: s.close },
-        ], art, false),
+        ], art, false, "concord"),
         shape: art ? (e.id.startsWith("huddle") ? "3:4" : "4:3") : undefined,
         variant: "court",
         with: others,
@@ -948,7 +1058,7 @@ function weddingChapter(state: GameState, c: Companion): BookChapter | null {
       { kind: "prose", text: court.wedding.ceremony },
       { kind: "prose", text: court.wedding.night },
       { kind: "prose", text: court.wedding.morning ?? "" },
-    ], artFor("weddings", `${id}_wedding`), false);
+    ], artFor("weddings", `${id}_wedding`), false, "wedding");
   }
   const lines = WEDDING_LINES[id];
   if (!lines) return null;
@@ -961,7 +1071,7 @@ function weddingChapter(state: GameState, c: Companion): BookChapter | null {
     { kind: "her", text: principal ? lines.vow : lines.consortVow ?? lines.vow },
     { kind: "prose", text: lines.night },
     { kind: "prose", text: lines.morning },
-  ], artFor("weddings", `${id}_wedding`), false);
+  ], artFor("weddings", `${id}_wedding`), false, "wedding");
 }
 
 // ------------------------------------------------------------------------------------------------ recording

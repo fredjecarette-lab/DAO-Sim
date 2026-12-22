@@ -38,7 +38,7 @@ export const RUMOURS: RumourBook = {
       road: "A widow in the rice market, to her neighbour: “I took my case to the Sovereign’s audience. The landlord brought six advocates. I brought my late husband’s deed. He read the deed, and the land is mine again.”",
     },
     {
-      hall: "An elder of the Azure Peak Sect, in council: “The demon hears petitions now. Peasants carry their grievances up his mountain instead of to us. Who will remember that justice was ours to sell? To give, I mean.”",
+      hall: "Elder Hou of Azure Peak’s Hall of Discipline, in council: “The demon hears petitions now. Peasants carry their grievances up his mountain instead of to us. Who will remember that justice was ours to sell? To give, I mean.”",
       road: "A cobbler, to his apprentice: “He listened to the whole of it, lad. Not half, the whole. Then he ruled for the weaker man, and the stronger one bowed. When did a sect ever do that for us?”",
     },
     {
@@ -123,11 +123,11 @@ export const RUMOURS: RumourBook = {
         road: "A market woman of {home}, to a traveller: “Bent the knee? Our {who}? She’s never knelt to anyone. She chose him. Stood on her own palace steps and said so. Looked ten years younger saying it.”",
       },
       {
-        hall: "A Script-reader of the Upper Tribunal, before a sealed council: “{who} of {home} has sworn herself to the subject without leaving her throne. Every hero’s page that ran through her realm now runs into his. The Script is losing provinces.”",
+        hall: "The Tribunal’s eldest Script-reader, before a sealed council: “{who} of {home} has sworn herself to the subject without leaving her throne. Every hero’s page that ran through her realm now runs into his. The Script is losing provinces.”",
         road: "A guard on the walls of {home}, to the new recruit: “She still rules here. Still sits the throne, still signs the decrees. But some nights she looks towards Cloudpeak like a lamp’s been lit there. We don’t say anything.”",
       },
       {
-        hall: "An elder of the Azure Peak Sect, to a delegation of patrons: “Never fear. {who} has only allied with Cloudpeak; she has not submitted. A queen does not simply give her heart to a villain. It is politics.” He does not sound sure.",
+        hall: "Azure Peak’s third elder, who keeps the sect’s purse, to a delegation of patrons: “Never fear. {who} has only allied with Cloudpeak; she has not submitted. A queen does not simply give her heart to a villain. It is politics.” He does not sound sure.",
         road: "A cook in the palace kitchens of {home}, rolling dough: “Politics, they say. She sends him letters every week, in her own hand, and sends the kitchen out of the room to write them. Politics doesn’t make a queen hum.”",
       },
       {
@@ -139,7 +139,7 @@ export const RUMOURS: RumourBook = {
         road: "A lady’s maid of {home}, to the other maids: “He sent her nothing? He sent her his whole attention, that’s what. Came to her throne room and listened to her like she was the only voice in the world. No gift beats that.”",
       },
       {
-        hall: "A matron of the Bamboo Sanctuary, writing to her abbess: “{who} of {home} now flies his colours beside her own. A sovereign of her standing, bound to a man the Script calls doomed. Heaven will make an example of her.”",
+        hall: "The Sanctuary’s mistress of novices, writing to her abbess: “{who} of {home} now flies his colours beside her own. A sovereign of her standing, bound to a man the Script calls doomed. Heaven will make an example of her.”",
         road: "A shepherd boy of {home}, to his flock: “The queen flew a new banner beside ours today. Grandpa said it means we have a friend now. A real one, with a sword. The wolves had better watch out. You too, you.”",
       },
     ],
@@ -150,11 +150,11 @@ export const RUMOURS: RumourBook = {
       road: "A baker, to the queue at dawn: “I baked for the feast. He wed {who} and then sent the leftovers down to every village on the slope. My grandson had his first honey cake. He talks of nothing else.”",
     },
     {
-      hall: "An elder of the Azure Peak Sect, at a banquet of his own: “A wedding? Call it an annexation. {who} is a fortress he has taken without a siege. Watch what he takes next, and lock your daughters away.”",
+      hall: "An Azure Peak sword-elder, at a banquet of his own: “A wedding? Call it an annexation. {who} is a fortress he has taken without a siege. Watch what he takes next, and lock your daughters away.”",
       road: "A ferryman, to a couple crossing: “The lanterns from his wedding to {who} floated down the river all night. Hundreds of them. My wife cried. Thirty years married, and she cried like a bride.”",
     },
     {
-      hall: "A matron of the Bamboo Sanctuary, to a weeping novice: “Do not envy {who}. That smile at the altar was a bargain struck with a demon. Such marriages end in a locked tower, or a grave. Mark my words.”",
+      hall: "An old herb-matron of the Bamboo Sanctuary, to a weeping novice: “Do not envy {who}. That smile at the altar was a bargain struck with a demon. Such marriages end in a locked tower, or a grave. Mark my words.”",
       road: "A washerwoman at the stream, to her friend: “Did you see him at the wedding? Looked at {who} like nothing else in the world was worth the trouble. My husband never looked at me like that. Not even at ours.”",
     },
     {
@@ -162,11 +162,11 @@ export const RUMOURS: RumourBook = {
       road: "A young couple, at the wine-shop door: “If the Sovereign can marry for love, why can’t we?” “Your father will say no.” “Then we’ll ask the Sovereign.” The wine-seller laughs, and pours them two cups on the house.",
     },
     {
-      hall: "An inquisitor of the Upper Tribunal, in a report marked urgent: “The subject’s marriage to {who} has produced no Correction. Heaven sent a storm for the wedding night. It rained on the far side of the valley. Recommend investigation of the weather.”",
+      hall: "Cardinal Yin’s second inquisitor, in a report marked urgent: “The subject’s marriage to {who} has produced no Correction. Heaven sent a storm for the wedding night. It rained on the far side of the valley. Recommend investigation of the weather.”",
       road: "A shepherd who watched from the ridge, to his wife: “Storm came up the valley the night of the wedding, black as ink. Then it stopped at the edge of his mountain, like a dog at a gate. Stars all night over Cloudpeak.”",
     },
     {
-      hall: "A young master of the Righteous Alliance, drunk, to his reflection: “{who}. The Script all but promised her to a hero. To someone like me. And she married the villain, in daylight, smiling. Who writes these things?”",
+      hall: "A jilted young master of the Pure Lotus Pavilion, drunk, to his reflection: “{who}. The Script all but promised her to a hero. To someone like me. And she married the villain, in daylight, smiling. Who writes these things?”",
       road: "A girl selling ribbons at the fair, to her mother: “Everyone wants red ribbon this week, for the Sovereign and {who}. One lady bought a whole bolt. Said she was getting married too, and she wasn’t going to wait for a sign.”",
     },
     {
@@ -193,13 +193,13 @@ export const RUMOURS: RumourBook = {
         road: "A village boy, to the same crowd, when the recruiter has gone: “Roof or no roof, the Cloudpeak master carried old Wang’s cart up the hill himself. At {realm}. Our elders wouldn’t carry their own tea.”",
       },
       {
-        hall: "A Script-reader of the Bamboo Sanctuary, frowning at a page: “Odd. The villain of Cloudpeak has reached {realm} three chapters early. A clerical error, surely. The Script does not make mistakes. Someone has copied it wrong.”",
+        hall: "A Sanctuary scribe who reads the Script for the abbess, frowning at a page: “Odd. The villain of Cloudpeak has reached {realm} three chapters early. A clerical error, surely. The Script does not make mistakes. Someone has copied it wrong.”",
         road: "A grandmother, to the children shelling beans: “When the Cloudpeak master broke through to {realm}, every rooster on the slope crowed at midnight. Roosters know. You remember that when the sects call him names.”",
       },
     ],
     mid: [
       {
-        hall: "An elder of the Azure Peak Sect, to his trembling disciples: “{realm}? Impossible at his age. Stolen pills, devoured disciples, blood rites. Write down every method you can imagine, and then believe all of them at once.”",
+        hall: "The keeper of Azure Peak’s frost pagoda, to his trembling disciples: “{realm}? Impossible at his age. Stolen pills, devoured disciples, blood rites. Write down every method you can imagine, and then believe all of them at once.”",
         road: "A tea-house storyteller, slapping the table: “Heaven threw its lightning at him, friends, bolt after bolt! He walked through it to {realm} with his sleeves smoking, and the first thing he asked was whether the village below stayed dry.”",
       },
       {
@@ -221,11 +221,11 @@ export const RUMOURS: RumourBook = {
     ],
     high: [
       {
-        hall: "An inquisitor of the Upper Tribunal, dictating a sealed report: “The subject has reached {realm} far outside the Script’s schedule. Recommend a tribulation of the heaviest grade. Should he survive it, recommend a heavier one.”",
+        hall: "A Tribunal inquisitor of the Ninth Seal, dictating a sealed report: “The subject has reached {realm} far outside the Script’s schedule. Recommend a tribulation of the heaviest grade. Should he survive it, recommend a heavier one.”",
         road: "A ferryman on the Nine Provinces’ widest river, to no one: “Water ran backwards for a breath when he reached {realm}. Fish jumped. My old dad said the river did that once before, long ago, for someone the books forgot.”",
       },
       {
-        hall: "A herald of the Upper Tribunal, before the Citadel’s gates: “Let it be known that the criminal of Cloudpeak has reached {realm}, and that this changes nothing. The Patriarch is not concerned.” The herald’s hands are shaking.",
+        hall: "A Citadel herald in white and gold, before the Citadel’s gates: “Let it be known that the criminal of Cloudpeak has reached {realm}, and that this changes nothing. The Patriarch is not concerned.” The herald’s hands are shaking.",
         road: "A night-watchman in the Upper Citadel’s lower wards, to his wife: “The bells of the Tribunal rang by themselves when he reached {realm}. Not the alarm. The old bell, the one nobody rings. It sounded like a welcome.”",
       },
       {
@@ -249,7 +249,7 @@ export const RUMOURS: RumourBook = {
         road: "A merchant on the salt road, to his drover: “Since {who} took the seal, the tolls are posted and the guards can read. Nobody’s asked me for a bribe in three months. I keep checking my purse. It’s all there.”",
       },
       {
-        hall: "An elder of the Bamboo Sanctuary, whispering at council: “{who} now holds an office under the villain. It is how he binds them: a seal, a title, a little power. Chains weigh less when they are made of jade.”",
+        hall: "A cauldron elder of the Bamboo Sanctuary, whispering at council: “{who} now holds an office under the villain. It is how he binds them: a seal, a title, a little power. Chains weigh less when they are made of jade.”",
         road: "A farmer, to his wife over supper: “They say {who} carries his seal now. Good. She actually answers letters. I wrote about the broken dyke, and she sent men inside a week. A week!”",
       },
       {
@@ -319,7 +319,7 @@ export const RUMOURS: RumourBook = {
         road: "A stable boy, to the horses: “That young lord fell down the stairs again this morning. Third time this week. Ever since {who} walked away from his story, his luck’s been running out of him like water. The horses like him better now.”",
       },
       {
-        hall: "A Script-reader of the Starfall Court, to a colleague, very quietly: “Count them. {who} is the latest. Every one who stands near him slips the page. Once before, it took Heaven a single night to stop this. The archive will not say how.”",
+        hall: "A junior star-clerk of the Starfall Court, to a colleague, very quietly: “Count them. {who} is the latest. Every one who stands near him slips the page. Once before, it took Heaven a single night to stop this. The archive will not say how.”",
         road: "A lantern-maker, to a customer: “For {who}? Then the lantern with no words painted on it. People buy them now to say: my story isn’t written yet. Best-selling thing I’ve ever made. Paper’s the cheapest part.”",
       },
       {
@@ -337,7 +337,7 @@ export const RUMOURS: RumourBook = {
     ],
     men: [
       {
-        hall: "An elder of the Azure Peak Sect, to the gathered Alliance: “{who} has refused the part Heaven assigned. Do you understand? A role in the Script, refused. If one can refuse, all can. He must be stopped before it spreads.”",
+        hall: "Azure Peak’s Grand Elder, to the gathered Alliance: “{who} has refused the part Heaven assigned. Do you understand? A role in the Script, refused. If one can refuse, all can. He must be stopped before it spreads.”",
         road: "A young soldier, to the boy holding his horse: “Everyone knew how the tale of {who} was meant to end: badly, so some hero could look grand. Then the Sovereign said no. Just no. Turns out you can say that.”",
       },
       {

@@ -2,6 +2,7 @@ import React from "react";
 import { DaoImg } from "../DaoImg";
 import { ArtReveal } from "../ArtReveal";
 import { artFor } from "../../data/artRegistry";
+import { romanNumeral } from "../../game/bookSpine";
 
 /**
  * The page designs of the special books: each realm maiden's and the Chronicle's. A theme is her paper (a light and a
@@ -365,10 +366,11 @@ export const ThemeDivider: React.FC<{ theme: PageTheme; className?: string; smal
  * A painting made for a book alone (data/bookArt): its title, the painting as tall as the screen allows (9:16,
  * a phone screen of its own), and a line beneath. It waits to be tapped (ArtReveal): seen whole, it is kept in the Gallery.
  */
-export const BookPainting: React.FC<{ url: string; title: string; caption: string }> = ({ url, title, caption }) => (
+export const BookPainting: React.FC<{ url: string; title: string; caption: string; plateNo?: number }> = ({ url, title, caption, plateNo }) => (
   <figure className="book-painting my-10">
-    <p className="text-center text-[10.5px] font-bold uppercase tracking-[0.32em] text-[color:var(--book-ink)]">{title}</p>
-    <div className="book-painting-frame mx-auto mt-2.5 aspect-[9/16]" style={{ width: "min(100%, calc((100dvh - 160px) * 9 / 16))" }}>
+    <p className="bk-plate-no !mt-0">{plateNo ? `Plate ${romanNumeral(plateNo)} · ${title}` : title}</p>
+    {/* Printed with the book (bookPages.css): square, a double rule in the book's ink on a mat of paper. */}
+    <div className="bk-print-frame mx-auto mt-2.5 aspect-[9/16]" style={{ width: "min(100%, calc((100dvh - 160px) * 9 / 16))" }}>
       <ArtReveal full={url} label={title} className="h-full w-full">
         <DaoImg src={url} alt={title} loading="lazy" className="h-full w-full object-cover" />
       </ArtReveal>

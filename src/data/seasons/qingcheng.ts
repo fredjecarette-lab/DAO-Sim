@@ -78,7 +78,7 @@ export const SEASONS_QINGCHENG: SeasonWriting = {
       answers: [
         {
           label: `Nothing. Close the book`,
-          reply: `“Nothing.” *She says it as if you had offered her counterfeit coin.* “Nothing is not a number, my lord. Nothing is how men begin when they mean to collect later.” *You tell her that you have never once collected from her and never will, and that some things are not loans.* *She is quiet a long time, her hand still in the water.* “Gifts,” *she says at last, carefully, as if the word might cut.* “I was a gift once. I have never known how to receive one.” *She draws her hand from the bath and dries it on the fur stole.* “Then I shall practise. Teach me.”`,
+          reply: `“Nothing.” *She says it as if you had offered her counterfeit coin.* “Nothing is not a number, my lord. Nothing is how men begin when they mean to collect later.” *You tell her that you have never once collected from her and never will, and that some things are not loans.* *She lets the quiet accrue interest, her hand still in the water.* “Gifts,” *she says at last, carefully, as if the word might cut.* “I was a gift once. I have never known how to receive one.” *She draws her hand from the bath and dries it on the fur stole.* “Then I shall practise. Teach me.”`,
         },
         {
           label: `Everything, with interest. I’ll collect tonight`,
@@ -86,7 +86,7 @@ export const SEASONS_QINGCHENG: SeasonWriting = {
         },
         {
           label: `Leave it open. A closed account is a finished one`,
-          reply: `*She looks at you a long moment, as if you had shown her a column she had been adding wrongly for years.* “Leave it open.” *She draws her hand slowly from the water.* “Every account I have closed, I closed to be free of someone. The Empress. The Patriarch. The whole Upper Court.” *She looks at the red ledger on the daybed.* “If I never close yours, it is never finished. I simply go on owing you, and you go on owing me, year after year.” *The faintest colour rises in her face.* “That is the most romantic thing a man has ever said to me, and you said it in accountancy.”`,
+          reply: `*She rests her chin on one knuckle and lets the moment appreciate, as if you had shown her a column she had been adding wrongly for years.* “Leave it open.” *She draws her hand slowly from the water.* “Every account I have closed, I closed to be free of someone. The Empress. The Patriarch. The whole Upper Court.” *She looks at the red ledger on the daybed.* “If I never close yours, it is never finished. I simply go on owing you, and you go on owing me, year after year.” *The faintest colour rises in her face.* “That is the most romantic thing a man has ever said to me, and you said it in accountancy.”`,
         },
       ],
       close: `*The red ledger stays where it lies on the daybed, and nobody reads it again tonight.* *The brazier burns low, and the snow goes on settling against the lattice, and her hair stays down until morning.* *At dawn it is spread across your chest, dark red on white, and her right hand lies open and warm in yours, and she does not flex it once.*`,
@@ -136,7 +136,7 @@ export const SEASONS_QINGCHENG: SeasonWriting = {
         },
         {
           label: `I’d give it back. Keep your own keys`,
-          reply: `*She studies you for a long time, the fan still.* “Back.” *You tell her that the girl in the archive needed someone to unlock the door, but the woman on this roof bought her own lock and her own key, and that is the only kind of key worth having.* *Something moves behind her eyes, quick and bright.* “Most men would take it. Out of curiosity, or greed, or love.” *She hangs the chain back round her own neck.* “You are the first to hand me back what I already own and make it feel like a gift.” *She leans down and kisses you, slowly.* “That was the right answer. Infuriatingly.”`,
+          reply: `*She looks at you as if you were a clause she had not drafted, the fan still.* “Back.” *You tell her that the girl in the archive needed someone to unlock the door, but the woman on this roof bought her own lock and her own key, and that is the only kind of key worth having.* *Something moves behind her eyes, quick and bright.* “Most men would take it. Out of curiosity, or greed, or love.” *She hangs the chain back round her own neck.* “You are the first to hand me back what I already own and make it feel like a gift.” *She leans down and kisses you, slowly.* “That was the right answer. Infuriatingly.”`,
         },
       ],
       close: `*The harbour lights go out one by one below, and the lotus pool goes still under the stars.* *She sleeps on the roof, as she said she would, on a heap of silk cushions with every door below her open, and the little iron key rests where it rests, warm from someone’s skin.* *At dawn the gulls wake her, and she does not reach for the chain once.*`,
@@ -161,7 +161,7 @@ export const SEASONS_QINGCHENG: SeasonWriting = {
         },
         {
           label: `Keep it. But stop waiting for the bill`,
-          reply: `*She is quiet a long while, the leaf turning in her wine.* “Stop waiting.” *You tell her that the Empress gave her away because to the Empress she was a coin, and that a receipt is proof of payment, not a promise of a bill: nothing written in that book was ever owed.* *She looks down at the worn black cover.* “Proof of payment,” *she says slowly.* “Not a debt. A record of what was freely given.” *She lets out a breath she seems to have held for years.* “Then I may read it on a good night, not a bad one. That is a different book entirely.”`,
+          reply: `*She looks at you the way the Upper Court once looked at her ledgers: covetously, and too late, the leaf turning in her wine.* “Stop waiting.” *You tell her that the Empress gave her away because to the Empress she was a coin, and that a receipt is proof of payment, not a promise of a bill: nothing written in that book was ever owed.* *She looks down at the worn black cover.* “Proof of payment,” *she says slowly.* “Not a debt. A record of what was freely given.” *She lets out a breath she seems to have held for years.* “Then I may read it on a good night, not a bad one. That is a different book entirely.”`,
         },
       ],
       close: `*The ginkgo leaves fall until the balcony is gold, and the jade sash comes undone at some point, as sashes do, and she does not trouble to knot it again.* *The black book lies on the rail all night, open to the wind, and for once she does not mind who reads it.* *At dawn she is awake before you, propped on one elbow, writing a new line in it by the grey light, and she will not let you see.*`,

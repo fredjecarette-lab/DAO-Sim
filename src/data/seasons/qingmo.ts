@@ -93,7 +93,7 @@ export const SEASONS_QINGMO: SeasonWriting = {
         },
         {
           label: "Tell her to live in many small records",
-          reply: `*She frowns, considering.* “Other records.” *You remind her of the ink-seller who remembered a debt, of Xing Lan’s three hundred years of letters, of Shu Yao’s lanterns, which carry names the Annals forgot.* *She is silent a long time.* “You mean I should not be the only archive. I should be in many. Small ones.” *A faint, astonished smile.* “Letters. Debts. A footnote in a ghost’s ledger. A recipe in your shield general’s kitchen.” *She makes a note in the margin, very small.* “A scattered archive. It is very bad scholarship. It is impossible to erase.”`,
+          reply: `*She frowns, considering.* “Other records.” *You remind her of the ink-seller who remembered a debt, of Xing Lan’s three hundred years of letters, of Shu Yao’s lanterns, which carry names the Annals forgot.* *She looks at you the way she reads a primary source, for what it does not say.* “You mean I should not be the only archive. I should be in many. Small ones.” *A faint, astonished smile.* “Letters. Debts. A footnote in a ghost’s ledger. A recipe in your shield general’s kitchen.” *She makes a note in the margin, very small.* “A scattered archive. It is very bad scholarship. It is impossible to erase.”`,
         },
       ],
       close: `*She writes her own entry for the year at last, and will not let you read it, and closes the Annals with a sound like a door.* *The brazier burns low. Near dawn the ink on the stone freezes once more, and she does not breathe on it.* *She is asleep against you, one painted arm across your chest, and for once nothing needs keeping.*`,
@@ -118,7 +118,7 @@ export const SEASONS_QINGMO: SeasonWriting = {
         },
         {
           label: "Say the weather report is already a poem",
-          reply: `*She stares at you.* “Eleven days late. Owing to frost.” *She says it again, slowly, and you watch her hear it.* “The plum tree waited. Through frost. And bloomed anyway, late, and someone noticed the exact day.” *She is silent a long while, the rain loud on the lattice.* “That is a poem.” *She sounds almost offended.* “I have been writing poems for six hundred years and filing them as weather.” *She reaches for the inkstone.* “I shall have to go back through the archive. All of it. It will take a century.” *A sidelong look.* “You will have to help.”`,
+          reply: `*She stares at you.* “Eleven days late. Owing to frost.” *She says it again, slowly, and you watch her hear it.* “The plum tree waited. Through frost. And bloomed anyway, late, and someone noticed the exact day.” *She regards you as if deciding which footnote you belong in, the rain loud on the lattice.* “That is a poem.” *She sounds almost offended.* “I have been writing poems for six hundred years and filing them as weather.” *She reaches for the inkstone.* “I shall have to go back through the archive. All of it. It will take a century.” *A sidelong look.* “You will have to help.”`,
         },
       ],
       close: `*She writes until the lamp gutters, in lace and plum petals, and will not let you see a word; but some time past midnight she reads one line aloud, very quietly, to the rain, then puts the brush down and pulls you to her.* *The scrolls hang safe under the eaves.* *At dawn there is a new page on the desk, blotted with great care, and it is not a weather report.*`,

@@ -93,7 +93,7 @@ export const SEASONS_MINGYUE: SeasonWriting = {
         },
         {
           label: "Remind her the music was never in her fingers",
-          reply: `*She frowns.* “Where else would it be?” *In her ears, you tell her: she hears lies as sour notes and truth as tuned strings. And in the voice she had at eight, before anyone bought it.* *She is quiet a long time.* “Auntie Sang had a terrible ear. She only had her hands.” *She turns that over.* “I have an ear Heaven can’t fool. And a voice I haven’t sold.” *She takes a long breath.* “So I’d be your listener, then. The one who tells you who’s lying.” *A crooked smile.* “That’s still music, darling. It’s just quieter.”`,
+          reply: `*She frowns.* “Where else would it be?” *In her ears, you tell her: she hears lies as sour notes and truth as tuned strings. And in the voice she had at eight, before anyone bought it.* *She tilts her head as if listening for a sour note, and hears none.* “Auntie Sang had a terrible ear. She only had her hands.” *She turns that over.* “I have an ear Heaven can’t fool. And a voice I haven’t sold.” *She takes a long breath.* “So I’d be your listener, then. The one who tells you who’s lying.” *A crooked smile.* “That’s still music, darling. It’s just quieter.”`,
         },
       ],
       close: `*Somewhere in the long night her hands stop being cold, and she stops checking.* *The brazier sinks to a red glow, the snow piles up against the lattice, and the fur throws slide to the floor and stay there.* *At dawn she sits up in the grey light, flexes her fingers once, and plays a perfect scale on her pipa without getting out of bed. Then she plays it again, for no reason at all.*`,
@@ -143,7 +143,7 @@ export const SEASONS_MINGYUE: SeasonWriting = {
         },
         {
           label: "You’d let her go; she’d come back",
-          reply: `*She goes still.* “You’d let me go.” *You tell her: a door you can’t walk out of isn’t a door. She once said she chose her own cage and left it open. You mean to keep it that way.* *For a long moment she just looks at you.* “Every door on that boat was locked, darling. Every single one. I used to dream about doors.” *She lets out a breath.* “If you’d let me go, then I’ll never need to.” *She holds out her hand to pull you into the skiff.* “Come on. Teach me the next three breaths.”`,
+          reply: `*She lets the silence run the length of a held note.* “You’d let me go.” *You tell her: a door you can’t walk out of isn’t a door. She once said she chose her own cage and left it open. You mean to keep it that way.* *She hums one bar under her breath, then stops.* “Every door on that boat was locked, darling. Every single one. I used to dream about doors.” *She lets out a breath.* “If you’d let me go, then I’ll never need to.” *She holds out her hand to pull you into the skiff.* “Come on. Teach me the next three breaths.”`,
         },
       ],
       close: `*The skiff drifts slowly round the pool among its lanterns, and she does not take her hand out of the water once.* *Later, the lanterns gutter and the boat bumps gently against the bank and stays there.* *At dawn she is floating on her back in the shallows by herself, perfectly still, counting out loud and grinning at the sky.* “Fifty, darling. Fifty-one.”`,

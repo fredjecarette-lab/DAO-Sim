@@ -86,7 +86,7 @@ export const SEASONS_RUOXI: SeasonWriting = {
         },
         {
           label: `Your grandmother felt it too. She never said`,
-          reply: `*She goes still.* “She did not…” *Then she stops, because she is honest even when she does not want to be.* “Her hands. In the last winters. She wrapped them in wool under her sleeves, and I thought she was hiding a wound.” *She stares at the brazier.* “She was cold. Every morning on that ice, beside me, she was cold, and she never said, so that I would believe it could be done.” *Her voice drops.* “That was not strength. That was love, done badly.” *She looks at you.* “I will not do it badly. When I am cold, I will say so. To you.”`,
+          reply: `*She holds your eyes and does not blink first; she never does.* “She did not…” *Then she stops, because she is honest even when she does not want to be.* “Her hands. In the last winters. She wrapped them in wool under her sleeves, and I thought she was hiding a wound.” *She stares at the brazier.* “She was cold. Every morning on that ice, beside me, she was cold, and she never said, so that I would believe it could be done.” *Her voice drops.* “That was not strength. That was love, done badly.” *She looks at you.* “I will not do it badly. When I am cold, I will say so. To you.”`,
         },
       ],
       close: `*She shuts the door on the snow herself, and drags the wolf pelt over the quilt for good measure.* *The brazier burns down to red. Some time in the night she says one word into your shoulder,* “Warm,” *the way another woman might yield a duel, and then nothing else for a long while.* *At dawn she wins the first spar in the snow, barefoot, and blames you for her cold feet.*`,
@@ -128,7 +128,7 @@ export const SEASONS_RUOXI: SeasonWriting = {
       answers: [
         {
           label: `Not shameful. You let me see it. That matters more`,
-          reply: `*She is silent a long moment, looking at the stars.* “Let you.” *You tell her that she has shown you her losses on a wall for the whole sect to read, but this she showed no one, and that you would rather have the drowning cat than every mark on the wall.* *Her ear goes red where it touches the stone.* “That is a terrible compliment.” *She rolls onto her side to face you, flagstones and all.* “It is the best one I have had. Do not tell anyone you said it.” *A pause.* “Tomorrow you will hold me up in the water. Only you. Only at night.”`,
+          reply: `*She weighs you like steel on a smith’s anvil, looking at the stars.* “Let you.” *You tell her that she has shown you her losses on a wall for the whole sect to read, but this she showed no one, and that you would rather have the drowning cat than every mark on the wall.* *Her ear goes red where it touches the stone.* “That is a terrible compliment.” *She rolls onto her side to face you, flagstones and all.* “It is the best one I have had. Do not tell anyone you said it.” *A pause.* “Tomorrow you will hold me up in the water. Only you. Only at night.”`,
         },
         {
           label: `Then race me across. I’ll give you a head start`,
@@ -153,7 +153,7 @@ export const SEASONS_RUOXI: SeasonWriting = {
       answers: [
         {
           label: `Go. I’ll come at midwinter to spar you`,
-          reply: `*She looks at you a long time, the way she studies a stance for the gap.* “You would come. To Frostveil. In midwinter.” *You tell her you would like to see the yard where she learned to fall, and lose to her on her own ice in front of twenty-three children.* *Her mouth twitches.* “You would not lose. You would let me win, and they would know.” *She lies back on the pillow, quilt and all.* “…Then I would have to beat you properly. In front of them. That is a reason to train all winter.” *Her hand finds yours.* “Midwinter. Do not be late. I will count the days.”`,
+          reply: `*She looks at you the way she looks at a master she has not yet beaten, the way she studies a stance for the gap.* “You would come. To Frostveil. In midwinter.” *You tell her you would like to see the yard where she learned to fall, and lose to her on her own ice in front of twenty-three children.* *Her mouth twitches.* “You would not lose. You would let me win, and they would know.” *She lies back on the pillow, quilt and all.* “…Then I would have to beat you properly. In front of them. That is a reason to train all winter.” *Her hand finds yours.* “Midwinter. Do not be late. I will count the days.”`,
         },
         {
           label: `Take me with you. All the way north`,

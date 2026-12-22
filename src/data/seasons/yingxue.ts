@@ -4,7 +4,7 @@ import type { SeasonWriting } from "./types";
 export const SEASONS_YINGXUE: SeasonWriting = {
   id: "yingxue",
   turn: {
-    winter: `*She sniffs the air at the door of her lodge.* “Snow by dark. Proper snow.” *She looks satisfied, which on her looks like a wolf at a full larder.* “Brazier’s lit. Wine’s on. Rule six still stands: nobody else allowed in.” *An amber glance.* “Except you, Big Cat. Warmest thing on the mountain. Don’t let it go to your head.”`,
+    winter: `*She sniffs the air at the door of her lodge.* “Snow by dark. Proper snow.” *She looks satisfied, which on her looks like a wolf at a full larder.* “Brazier’s lit. Wine’s on. Rule six still stands: nobody else allowed in.” *An amber glance.* “Except you, Big Cat. Second-warmest thing on the mountain. The brazier’s still winning.”`,
     spring: `“Thaw.” *She scowls at the mud on her boots.* “Worst season. Tracks wash out, ice goes rotten, every river lies.” *She sniffs.* “Wind’s turned, though. Smells green. Smells like things being born that I’ll have to leave alone.” *She drops a brace of snow hares at your feet.* “Last good ones of the winter. Eat.”`,
     summer: `*She is lying in the deepest shade on the mountain, which happens to be your shadow.* “Too hot.” *One amber eye opens.* “Up north the sun barely sets this time of year. No stars. Can’t hunt by them.” *She shifts closer.* “Your shadow’s cooler than other people’s. Don’t move. I tracked it all afternoon.”`,
     autumn: `*She comes up the path with frost on her boots and a stag across her shoulders.* “Rut’s on. Stags go stupid. Like people at weddings.” *She drops it by the kitchen door and sniffs the air.* “Cold’s coming early. Good. I’ve been laying in stores.” *A sidelong look.* “Some for you. Don’t ask where I keep them.”`,
@@ -44,7 +44,7 @@ export const SEASONS_YINGXUE: SeasonWriting = {
       },
       {
         label: "That she never walks into the dark alone again",
-        reply: `*She goes very still.* *For a moment you think she hasn’t heard. Then she sniffs the air, once, and doesn’t look at you.* “Wind took that,” *she says, rough.* “Good. Don’t say it twice. Rangers don’t.” *She watches the lantern until it is a spark over the tombs, and then nothing.* *Then, without a word, she leans her whole weight sideways against your shoulder, the way she leans against a tree she trusts, and stays there.*`,
+        reply: `*She huddles deeper in her fur and watches.* *For a moment you think she hasn’t heard. Then she sniffs the air, once, and doesn’t look at you.* “Wind took that,” *she says, rough.* “Good. Don’t say it twice. Rangers don’t.” *She watches the lantern until it is a spark over the tombs, and then nothing.* *Then, without a word, she leans her whole weight sideways against your shoulder, the way she leans against a tree she trusts, and stays there.*`,
       },
     ],
     close: `*The rangers go down the ridge in ones and twos. Mother Gao nods again on the way past.* *At the bottom of the slope Ying Xue unhooks a small horn lantern from her belt and hangs it on yours.* “Rangers carry one so they can be found in a whiteout.” *She doesn’t say thank you. She never does.* “Now you can find me.”`,
@@ -85,7 +85,7 @@ export const SEASONS_YINGXUE: SeasonWriting = {
       answers: [
         {
           label: "Keep it, and tell her to sleep",
-          reply: `*She looks at you a long moment, the assessing look, the one she gives tracks.* *Then she nods, once, as if a deal has been struck at a ranger’s brazier.* “Two hours. Feed it two sticks. Not three.” *She lies down on the bear pelts, turns on her side towards you, and pulls your knee against her back like a windbreak.* “And if it goes out, I’ll know. I’ll know in my sleep.” *She closes her eyes.* *It takes a while. You feel her wake twice, reach for wood that isn’t there, find your hand on the stick instead, and go down again. The third time she doesn’t wake at all.*`,
+          reply: `*She lets the silence stretch, cold and clear, the assessing look, the one she gives tracks.* *Then she nods, once, as if a deal has been struck at a ranger’s brazier.* “Two hours. Feed it two sticks. Not three.” *She lies down on the bear pelts, turns on her side towards you, and pulls your knee against her back like a windbreak.* “And if it goes out, I’ll know. I’ll know in my sleep.” *She closes her eyes.* *It takes a while. You feel her wake twice, reach for wood that isn’t there, find your hand on the stick instead, and go down again. The third time she doesn’t wake at all.*`,
         },
         {
           label: "Keep her too warm to need it",
@@ -110,7 +110,7 @@ export const SEASONS_YINGXUE: SeasonWriting = {
       answers: [
         {
           label: "Yes: a den, and I’ll be there",
-          reply: `*She is quiet a long time, listening to the rain.* *Then she sniffs, once, and nods, the way she nods at a track she has decided to follow all the way.* “Den.” *She tries the word again.* “Den. With a Big Cat in it.” *She rolls onto her side in the hay to face you.* “I’ll still go out. Every night if I want. Hunting.” *You tell her that is what dens are for: somewhere to come back to.* *Her mouth twitches.* “Then I’ll come back with something dead every time. That’s the rule. You stay. I hunt.” *A pause.* “Mostly I hunt. Sometimes I stay too.”`,
+          reply: `*She lets the quiet settle like snow over tracks, listening to the rain.* *Then she sniffs, once, and nods, the way she nods at a track she has decided to follow all the way.* “Den.” *She tries the word again.* “Den. With a Big Cat in it.” *She rolls onto her side in the hay to face you.* “I’ll still go out. Every night if I want. Hunting.” *You tell her that is what dens are for: somewhere to come back to.* *Her mouth twitches.* “Then I’ll come back with something dead every time. That’s the rule. You stay. I hunt.” *A pause.* “Mostly I hunt. Sometimes I stay too.”`,
         },
         {
           label: "No: we’re the pack that hunts the trappers",
@@ -168,7 +168,7 @@ export const SEASONS_YINGXUE: SeasonWriting = {
         },
         {
           label: "Keep it: I’ll never ask you to be unready",
-          reply: `*She goes still.* *You tell her that a ranger who stops being ready is a dead ranger, and that you did not fall for a woman who eats her belt; you fell for one who walked out of a tomb on her own feet. Keep the cache. Fill it every autumn. Show it to no one but you.* *Something in her shoulders drops, a weight set down.* “You’re not going to fix me.” *It is not a complaint.* *She lays the board back, presses it down, and sits on it, as if to keep it company.* “Good. I don’t want fixing. I want… that. What you said.” *A sniff.* “Wind’s turned.”`,
+          reply: `*She watches you with the steady amber stare of something at the edge of the firelight.* *You tell her that a ranger who stops being ready is a dead ranger, and that you did not fall for a woman who eats her belt; you fell for one who walked out of a tomb on her own feet. Keep the cache. Fill it every autumn. Show it to no one but you.* *Something in her shoulders drops, a weight set down.* “You’re not going to fix me.” *It is not a complaint.* *She lays the board back, presses it down, and sits on it, as if to keep it company.* “Good. I don’t want fixing. I want… that. What you said.” *A sniff.* “Wind’s turned.”`,
         },
       ],
       close: `*The moon goes over, and the brazier settles, and she does not put the gauze back on her shoulders and you do not ask her to.* *Before dawn you wake to the soft scrape of the floorboard.* *She is crouched by the cache in the grey light, not packing, only checking it, the way she checks a sleeping packmate.* *Then she comes back to bed and sleeps till the sun is up, which she never does.*`,

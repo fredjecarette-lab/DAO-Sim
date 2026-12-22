@@ -127,7 +127,7 @@ export const UNWRITTEN_G: UnwrittenArc[] = [
           "*You look. The red is gone. Not cut, not torn: simply finished, the way a lie finishes when no one is left to tell it to. What runs from her heart now is violet, a deep fox-fire violet, and it runs nowhere Heaven planned.*\n\n" +
           "“Violet,” *she repeats.* “That’s your colour.”\n\n" +
           "“It belongs to no one. Mine was only the first. No Script holds it.”\n\n" +
-          "*For a long while she says nothing. Then she laughs, small and astonished.* “Nine hundred years. Everything I owned I stole or pretended. This is the first thing that’s simply mine.”\n\n" +
+          "*She looks at you with the one face she does not wear for anyone else. Then she laughs, small and astonished.* “Nine hundred years. Everything I owned I stole or pretended. This is the first thing that’s simply mine.”\n\n" +
           "*She takes your sleeve and draws you toward the pavilion door, and stops on the threshold, one hand flat on your chest.*\n\n" +
           "“Not tonight.” *Her voice is plain and very brave.* “Tonight I want to sit here and own something. Stay. Don’t look at the tail. Look at me.”",
         options: [
@@ -651,7 +651,7 @@ export const UNWRITTEN_G: UnwrittenArc[] = [
             tone: "villain",
             label: "Say a true demon plans for the long term",
             prompt: "“A clever demon feeds the widow first. It makes the judge’s sword so much heavier.”",
-            reply: "“That is precisely what the Tribunal would say.” *She looks at you a long moment.* “It is a strange demon who argues the prosecution’s case for it.”",
+            reply: "“That is precisely what the Tribunal would say.” *She regards you with an iron conscience and soft eyes.* “It is a strange demon who argues the prosecution’s case for it.”",
             thought: "He tried to make me doubt him. It only made me doubt the warrant more.",
           },
         ],
@@ -734,7 +734,7 @@ export const UNWRITTEN_G: UnwrittenArc[] = [
         sight: "Violet, and her sword hand bare of any thread at last",
         scene:
           "*Dawn on the cloud-steps outside the Empress’s hall. She has resigned from the Tribunal and given away the ledger, and the sword at her hip bears no master’s name. The cranes are flying below you, over the cloud-sea.*\n\n" +
-          "*She stops on the step above, so that her eyes are level with yours.* “By the rites, the accused may be asked one question. This one asks it.” *She swallows.* “What colour is she now?”\n\n" +
+          "*She stops on the step above, so that her eyes are level with yours.* “By the rites, the accused may be asked one question. This one asks it.” *She considers the rule.* “What colour is she now?”\n\n" +
           "*You look. For six years a farmer’s black thread has been wound round her sword hand, tight as a binding. This morning it lies loose across her palm, and as you watch it slips away like a ribbon in the wind. And her own thread, red for a Saint-Son who never once looked at the cranes, is violet now: clear and bright as the sky before sunrise. No Script holds it.*\n\n" +
           "“Violet,” *she says.* “Like yours.”\n\n" +
           "“Mine was the first. You wrote yours yourself.”\n\n" +

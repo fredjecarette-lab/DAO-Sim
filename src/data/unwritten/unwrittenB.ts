@@ -529,7 +529,7 @@ export const UNWRITTEN_B: UnwrittenArc[] = [
             tone: "noble",
             label: "Admit you knew the chord and let it play",
             prompt: "“I knew the chord. I let it play. I wanted you to hear the answer yourself, not take my word for it.”",
-            reply: "*She is quiet a long while.* “Not one sour note. Not even a little one, at the bottom.” *She picks up a dumpling and glares at it.* “This is very inconvenient for my opinion of you.”",
+            reply: "*She listens to you the way she listens to a string, for the lie in it.* “Not one sour note. Not even a little one, at the bottom.” *She picks up a dumpling and glares at it.* “This is very inconvenient for my opinion of you.”",
             thought: "The Gorge said collector. The chord said supper. I trust the chord. I always have.",
           },
           {

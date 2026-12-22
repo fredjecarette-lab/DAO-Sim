@@ -1,7 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { LoreScope, companionLoreId } from "../ui/LoreText";
 import type { Companion, GameState } from "../../types/game";
-import { buildCompanionBook, type BookBlock, type BookChapter, type BookInterlude, type BookPlate } from "../../game/companionBook";
+import { buildCompanionBook, type BookBlock, type BookChapter, type BookInterlude, type BookPlate, type InterludePiece, type ScrapKind } from "../../game/companionBook";
+import { pictureLook, romanNumeral } from "../../game/bookSpine";
+import { SEASON_INFO, seasonNow } from "../../game/seasons";
+import { CROPS, PILLS } from "../../data/gameData";
+import { COMPANION_GIFT_CATALOG } from "../../data/guidedDialogue";
+import { ItemIcon } from "../ui/ItemIcon";
 import type { BookDesign } from "../../data/companionBooks";
 import { BookMotif, MotifRule } from "./BookMotif";
 import { BookPainting, bookThemeFor, pageArt, capClass, themeStyle, ThemeDivider, ThemeFrame, type PageTheme } from "./bookThemes";
@@ -126,7 +131,7 @@ export const CompanionBookPage: React.FC<{ open: boolean; onClose: () => void; g
                 ) : it.type === "plate" ? (
                   <Plate key={it.plate.key} plate={it.plate} />
                 ) : (
-                  <Interlude key={it.interlude.key} it={it.interlude} motif={motif} theme={theme} />
+                  <Interlude key={it.interlude.key} it={it.interlude} motif={motif} theme={theme} glyph={book.design?.glyph} he={c.gender === "male"} />
                 )
               )}
             </section>
@@ -154,32 +159,81 @@ const VARIANT_FRAME: Record<string, string> = {
   mend: "book-mend",
 };
 
+/** How a pasted thing leans and shifts, by its place among the book's pasted things (static; at most 1.5°). */
+const TILTS = [-1.2, 0.9, -0.6, 1.4, -1.5, 0.7, -0.9, 1.1];
+const SHIFTS = [-6, 7, -3, 5, -8, 4, -5, 8];
+const lean = (n = 0): React.CSSProperties => ({ "--tilt": `${TILTS[n % TILTS.length]}deg`, "--shift": `${SHIFTS[n % SHIFTS.length]}px` }) as React.CSSProperties;
+
+/** A picture's frame by its shape: 16:9, 4:3, 3:4, else 4:5. */
+const aspectOf = (o: { wide?: boolean; shape?: "4:3" | "3:4" }) => (o.shape === "4:3" ? "aspect-[4/3]" : o.shape === "3:4" ? "aspect-[3/4]" : o.wide ? "aspect-video" : "aspect-[4/5]");
+
+/** Printed with the book: full width, a double rule on a mat of paper, the plate's number. */
+const Printed: React.FC<{ url: string; aspect: string; plateNo?: number; caption?: string; className?: string }> = ({ url, aspect, plateNo, caption, className = "" }) => (
+  <figure className={`bk-print w-full ${className}`}>
+    <div className="bk-print-frame">
+      <div className={`${aspect} w-full overflow-hidden`}>
+        <DaoImg src={url} alt={caption ?? ""} loading="lazy" className="h-full w-full object-cover object-top" />
+      </div>
+    </div>
+    {(plateNo || caption) && <figcaption className="bk-plate-no">{[plateNo ? `Plate ${romanNumeral(plateNo)}` : "", caption ?? ""].filter(Boolean).join(" · ")}</figcaption>}
+  </figure>
+);
+
+/** Pasted in: a photo print, taped or held by corners, leaning a little, captioned in her hand. */
+const Pasted: React.FC<{ url: string; aspect: string; n?: number; wide?: boolean; caption?: string; className?: string }> = ({ url, aspect, n = 0, wide, caption, className = "" }) => (
+  <figure className={`bk-photo bk-lean ${wide ? "bk-wide" : ""} ${className}`} style={lean(n)}>
+    <div className={`${aspect} w-full overflow-hidden`}>
+      <DaoImg src={url} alt={caption ?? ""} loading="lazy" className="h-full w-full object-cover object-top" />
+    </div>
+    {caption && <figcaption className="bk-hand">{caption}</figcaption>}
+    {n % 2 === 0 ? (
+      <span aria-hidden className="bk-tape" />
+    ) : (
+      <>
+        <span aria-hidden className="bk-pc bk-pc-tl" />
+        <span aria-hidden className="bk-pc bk-pc-tr" />
+        <span aria-hidden className="bk-pc bk-pc-bl" />
+        <span aria-hidden className="bk-pc bk-pc-br" />
+      </>
+    )}
+  </figure>
+);
+
+/** A pasted photo's caption in her hand: the day, as she would write it on its back. */
+const handDate = (at?: number) => {
+  if (!at) return undefined;
+  const s = seasonNow(at);
+  return `${SEASON_INFO[s.season].name.toLowerCase()}, the ${["first", "second", "third", "fourth", "fifth", "sixth", "seventh"][s.day - 1]} day`;
+};
+
 const Chapter: React.FC<{ ch: BookChapter; people: Map<string, Companion> }> = ({ ch, people }) => {
   const others = (ch.with ?? []).map((id) => people.get(id)).filter(Boolean) as Companion[];
+  const printed = ch.art && ch.artSource && pictureLook(ch.artSource) === "printed";
   return (
-    <article className={`mt-8 ${ch.variant && VARIANT_FRAME[ch.variant] ? `${VARIANT_FRAME[ch.variant]} rounded-md px-4 py-4` : ""}`}>
-      {ch.art && (
-        <div
-          className={`mx-auto mb-4 overflow-hidden rounded-md border border-[color:var(--thread)] ${
-            ch.shape === "4:3" ? "aspect-[4/3] w-full" : ch.shape === "3:4" ? "aspect-[3/4] w-4/5 max-w-sm" : ch.wide ? "aspect-video w-full" : "aspect-[4/5] w-4/5 max-w-sm"
-          }`}
-        >
-          <DaoImg src={ch.art} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
-        </div>
-      )}
-      {others.length > 0 && (
-        <div className="mb-2 flex justify-center -space-x-2">
-          {others.slice(0, 5).map((o) => (
-            <DaoImg key={o.id} src={smallArt(o.portraitUrl) ?? o.portraitUrl ?? ""} alt={o.name} loading="lazy" className="h-9 w-9 rounded-full border-2 border-paper-4 object-cover object-top" />
+    <article>
+      {ch.bridge && <p className="bk-bridge">{ch.bridge}</p>}
+      <div className={`${ch.bridge ? "mt-6" : "mt-10"} ${ch.variant && VARIANT_FRAME[ch.variant] ? `${VARIANT_FRAME[ch.variant]} rounded-md px-4 py-4` : ""}`}>
+        {ch.dateline && <p className="bk-dateline mb-2">{ch.dateline}</p>}
+        {others.length > 0 && (
+          <div className="mb-2 flex justify-center -space-x-2">
+            {others.slice(0, 5).map((o) => (
+              <DaoImg key={o.id} src={smallArt(o.portraitUrl) ?? o.portraitUrl ?? ""} alt={o.name} loading="lazy" className="h-9 w-9 rounded-full border-2 border-paper-4 object-cover object-top" />
+            ))}
+          </div>
+        )}
+        <p className="text-center text-[10.5px] font-bold uppercase tracking-[0.2em] text-ink-3">{ch.label}</p>
+        <h3 className="mt-0.5 text-center font-heading text-[19px] leading-snug text-[color:var(--book-ink)]">{ch.title}</h3>
+        {ch.art &&
+          (printed ? (
+            <Printed url={ch.art} aspect={aspectOf(ch)} plateNo={ch.plateNo} className="mt-4" />
+          ) : (
+            <Pasted url={ch.art} aspect={aspectOf(ch)} n={ch.paste} wide={ch.wide} caption={handDate(ch.at)} className="mb-2 mt-6" />
+          ))}
+        <div className="mt-4 space-y-3">
+          {ch.blocks.map((b, i) => (
+            <Block key={i} b={b} first={i === 0} />
           ))}
         </div>
-      )}
-      <p className="text-center text-[10.5px] font-bold uppercase tracking-[0.2em] text-ink-3">{ch.label}</p>
-      <h3 className="mt-0.5 text-center font-heading text-[19px] leading-snug text-[color:var(--book-ink)]">{ch.title}</h3>
-      <div className="mt-3 space-y-3">
-        {ch.blocks.map((b, i) => (
-          <Block key={i} b={b} first={i === 0} />
-        ))}
       </div>
     </article>
   );
@@ -205,41 +259,168 @@ const Block: React.FC<{ b: BookBlock; first: boolean }> = ({ b, first }) => {
   return <p className={`${first ? "story-prose " : ""}text-[15px] leading-[1.75] ${b.kind === "her" ? "book-voice" : "text-ink"}`}>{sceneText(b.text)}</p>;
 };
 
-/** What happened between two chapters, as running prose: how she took a choice of yours, gifts, the notes she left. */
-const Interlude: React.FC<{ it: BookInterlude; motif?: BookDesign["motif"]; theme?: PageTheme }> = ({ it, motif, theme }) => (
-  <aside className="mt-8">
+/** A gift's name to its icon (gifts are herbs and pills: the gift catalogue's names, else the herbs' and pills' own). */
+let giftIndex: Map<string, { kind: "crop" | "pill"; key: string }> | null = null;
+const giftIcon = (name: string) => {
+  if (!giftIndex) {
+    giftIndex = new Map();
+    for (const g of COMPANION_GIFT_CATALOG) giftIndex.set(g.name.toLowerCase(), { kind: g.category === "herb" ? "crop" : "pill", key: g.key });
+    for (const [k, c] of Object.entries(CROPS)) if (c?.name && !giftIndex.has(c.name.toLowerCase())) giftIndex.set(c.name.toLowerCase(), { kind: "crop", key: k });
+    for (const p of PILLS) if (!giftIndex.has(p.name.toLowerCase())) giftIndex.set(p.name.toLowerCase(), { kind: "pill", key: p.key });
+  }
+  return giftIndex.get(name.trim().toLowerCase());
+};
+
+/** Her seal, stamped straight on a leaning piece. */
+const Stamp: React.FC<{ glyph?: string; className?: string }> = ({ glyph, className = "" }) =>
+  glyph ? (
+    <span aria-hidden className={`bk-stamp bk-straight ${className}`}>
+      {glyph}
+    </span>
+  ) : null;
+
+/** A tag's string, looping out of its hole past the notched head (drawn outside the clipped card). */
+const TagString: React.FC = () => (
+  <span aria-hidden className="bk-tag-over bk-lean">
+    <svg viewBox="0 0 40 30" className="bk-tag-string">
+      <path d="M36.5 15 C 26 4, 12 26, 1 5" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+    </svg>
+  </span>
+);
+
+const CARD_HEAD: Partial<Record<ScrapKind, string>> = { visit: "A visit", sought: "She came to you" };
+
+/** One small thing pasted in between the chapters, drawn as what it was. */
+const Scrap: React.FC<{ p: Exclude<InterludePiece, { kind: "prose" }>; glyph?: string; he: boolean }> = ({ p, glyph, he }) => {
+  const n = p.paste ?? 0;
+  const style = lean(n);
+  const lead = p.lead ? <p className="mb-4 text-[15px] leading-[1.75] text-ink">{sceneText(p.lead)}</p> : null;
+  if (p.kind === "keepsake")
+    return (
+      <div>
+        {lead}
+        <div className="bk-shade bk-shade-tag" style={{ ...style, width: "86%" }}>
+          <TagString />
+          <div className="bk-scrap bk-tag bk-lean flex items-center gap-3">
+            <span aria-hidden className="bk-tag-hole" />
+            {p.art ? (
+              <DaoImg src={p.art} alt="" loading="lazy" className="bk-straight h-12 w-12 shrink-0 object-contain" />
+            ) : (
+              <Stamp glyph={glyph} className="shrink-0" />
+            )}
+            <span className="min-w-0">
+              <span className="bk-tag-name block">{p.name}</span>
+              <span className="mt-0.5 block text-[13px] italic leading-snug opacity-80">{sceneText(p.desc)}</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    );
+  const words = p.text ? <p className="bk-scrap-words">{sceneText(p.text)}</p> : null;
+  const aside = p.thought ? <p className="bk-aside">{sceneText(p.thought)}</p> : null;
+  const src = p.src ?? "word";
+  let piece: React.ReactNode;
+  if (src === "letter" || src === "note")
+    piece = (
+      <div className="bk-shade" style={{ ...style, width: src === "letter" ? "92%" : "82%" }}>
+        <div className="bk-scrap bk-letter bk-lean">
+          {words}
+          <div className="mt-2 flex justify-end">
+            <Stamp glyph={glyph} />
+          </div>
+        </div>
+      </div>
+    );
+  else if (src === "visit" || src === "sought")
+    piece = (
+      <div className="bk-scrap bk-card bk-lean" style={style}>
+        <div className="mb-1.5 flex items-center justify-between gap-2">
+          <span className="bk-card-head">{src === "sought" ? (he ? "He came to you" : CARD_HEAD.sought) : CARD_HEAD.visit}</span>
+          <Stamp glyph={glyph} className="!h-[22px] !w-[22px] !text-[12px]" />
+        </div>
+        {words}
+      </div>
+    );
+  else if (src === "gift") {
+    const items = (p.items ?? []).slice(0, 4);
+    piece = (
+      <div className="bk-shade bk-shade-tag" style={{ ...style, width: "88%" }}>
+        <TagString />
+        <div className="bk-scrap bk-tag bk-lean">
+          <span aria-hidden className="bk-tag-hole" />
+          <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+            {items.map((name) => {
+              const icon = giftIcon(name);
+              return (
+                <span key={name} className="flex items-center gap-1.5">
+                  {icon && <ItemIcon kind={icon.kind} itemKey={icon.key} size={28} bare className="bk-straight" />}
+                  <span className="bk-tag-name">{name}</span>
+                </span>
+              );
+            })}
+          </div>
+          {words}
+        </div>
+      </div>
+    );
+  } else if (src === "rumour")
+    piece = (
+      <div className="bk-shade bk-shade-clip" style={{ ...style, width: "86%" }}>
+        <div className="bk-scrap bk-clip bk-lean">
+          <p className="bk-clip-head mb-2 flex items-center justify-between gap-2">
+            <span>Heard on the roads</span>
+            <span aria-hidden className="bk-stamp bk-straight !h-5 !w-5 !text-[11px]">民</span>
+          </p>
+          <p className="bk-clip-words">{sceneText(p.text)}</p>
+        </div>
+      </div>
+    );
+  else
+    piece = (
+      <div className="bk-scrap bk-slip bk-lean" style={style}>
+        {words}
+      </div>
+    );
+  return (
+    <div>
+      {lead}
+      {piece}
+      {aside}
+    </div>
+  );
+};
+
+/** What happened between two chapters: how she took a choice of yours in the book's prose, and the small things
+ *  pasted in among the pages. */
+const Interlude: React.FC<{ it: BookInterlude; motif?: BookDesign["motif"]; theme?: PageTheme; glyph?: string; he: boolean }> = ({ it, motif, theme, glyph, he }) => (
+  <aside className="mt-10">
     {theme ? (
-      <ThemeDivider theme={theme} small className="mb-4" />
+      <ThemeDivider theme={theme} small className="mb-5" />
     ) : (
-      <div aria-hidden className="mb-4 flex justify-center text-[color:var(--book-ink)] opacity-50">
+      <div aria-hidden className="mb-5 flex justify-center text-[color:var(--book-ink)] opacity-50">
         {motif ? <BookMotif motif={motif} className="h-4 w-4" /> : <span className="text-[9px] tracking-[0.5em]">◆ ◆ ◆</span>}
       </div>
     )}
-    <div className="space-y-4">
+    <div className="space-y-7">
       {it.pieces.map((p, i) =>
         p.kind === "prose" ? (
           <p key={i} className="text-[15px] leading-[1.75] text-ink">
             {sceneText(p.text)}
           </p>
         ) : (
-          <div key={i}>
-            {p.lead && <p className="text-[15px] leading-[1.75] text-ink">{sceneText(p.lead)}</p>}
-            <blockquote className="mt-1.5 border-l-2 border-[color:var(--book-ink)]/45 pl-3 text-[14.5px] italic leading-[1.7] book-voice">{sceneText(p.text)}</blockquote>
-            {p.thought && <p className="mt-1 pl-3 text-[13px] italic leading-snug text-ink-3">{sceneText(p.thought)}</p>}
-          </div>
+          <Scrap key={i} p={p} glyph={glyph} he={he} />
         )
       )}
     </div>
   </aside>
 );
 
-/** A full-page painting between chapters, with its caption. Her book's own paintings fill the page, as tall as the screen. */
+/** A painting between chapters: her book's own (full height, titled), printed with the book or pasted in. */
 const Plate: React.FC<{ plate: BookPlate }> = ({ plate }) =>
-  plate.title ? <BookPainting url={plate.url} title={plate.title} caption={plate.caption} /> : (
-  <figure className="mx-auto mt-8 w-4/5 max-w-sm">
-    <div className="aspect-[3/4] overflow-hidden rounded-md border border-[color:var(--book-ink)]/40 shadow-sm">
-      <DaoImg src={plate.url} alt={plate.caption} loading="lazy" className="h-full w-full object-cover object-top" />
-    </div>
-    <figcaption className="mt-1.5 text-center text-[11px] italic text-ink-3">{plate.caption}</figcaption>
-  </figure>
-);
+  plate.title ? (
+    <BookPainting url={plate.url} title={plate.title} caption={plate.caption} plateNo={plate.plateNo} />
+  ) : pictureLook(plate.source) === "printed" ? (
+    <Printed url={plate.url} aspect="aspect-[3/4]" plateNo={plate.plateNo} caption={plate.caption} className="mt-10" />
+  ) : (
+    <Pasted url={plate.url} aspect="aspect-[3/4]" n={plate.paste} caption={plate.caption} className="mb-2 mt-10" />
+  );

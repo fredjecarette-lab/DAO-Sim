@@ -153,11 +153,11 @@ export const SEASONS_FENGLING: SeasonWriting = {
       answers: [
         {
           label: "Write ‘Ma’. It’s the name she answered to",
-          reply: `*She goes very still.* “Ma.” *She turns it over.* “It’s not a name. It’s what brats call their mothers.” *You tell her it was the only name her mother ever answered to from her, and the only one that mattered.* *For a long while she looks up at the moon.* “One stroke and a bit. I can write that. I could write that before I could write anything.” *A rough breath.* “First page, then. Before Gou’s camp. Before all of them.” *She picks the brush back up and draws it on your palm, carefully, the way a girl does.* “There. Ma. She’d laugh at the handwriting.”`,
+          reply: `*She is quiet, which for Feng Ling is like a war drum stopping.* “Ma.” *She turns it over.* “It’s not a name. It’s what brats call their mothers.” *You tell her it was the only name her mother ever answered to from her, and the only one that mattered.* *For a long while she looks up at the moon.* “One stroke and a bit. I can write that. I could write that before I could write anything.” *A rough breath.* “First page, then. Before Gou’s camp. Before all of them.” *She picks the brush back up and draws it on your palm, carefully, the way a girl does.* “There. Ma. She’d laugh at the handwriting.”`,
         },
         {
           label: "Give her a name yourself. You’re a queen",
-          reply: `*She sits up so fast the chains jingle.* “Name her? Me?” *She stares at you, outraged, and then not outraged at all.* “Queens name things. Forts. Roads. Banners.” *She looks out over the black glass for a long time, and you watch her try names the way she tries strokes, and discard them.* “Chen,” *she says at last, slowly.* “Morning. She was always first up. Lit the cookfire before the drums.” *She is very quiet.* “Chen. In my hand. First page.” *She looks at you, eyes wet, chin up.* “If anyone says that’s not her name, they can take it up with the War-Queen.”`,
+          reply: `*She sits up so fast the chains jingle.* “Name her? Me?” *She stares at you, outraged, and then not outraged at all.* “Queens name things. Forts. Roads. Banners.” *She looks out over the black glass for the length of a banner drill, and you watch her try names the way she tries strokes, and discard them.* “Chen,” *she says at last, slowly.* “Morning. She was always first up. Lit the cookfire before the drums.” *She is very quiet.* “Chen. In my hand. First page.” *She looks at you, eyes wet, chin up.* “If anyone says that’s not her name, they can take it up with the War-Queen.”`,
         },
         {
           label: "Ask Auntie Rong. She cooked beside her",

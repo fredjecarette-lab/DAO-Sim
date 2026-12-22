@@ -38,7 +38,7 @@ export const SEASONS_LUCHEN: SeasonWriting = {
       },
       {
         label: "That his master can see the man he became",
-        reply: `*His mouth opens, and nothing comes out.* *He looks down at the river round his knees for a long moment, and when he looks up his eyes are wet and his grin is enormous.* “Big Brother, you can’t just say things like that in a river!” *He scrubs his face with his sleeve, which is soaked.* “He’d say I’m still too loud. He’d say my footwork’s a liar.” *A breath.* “And he’d say I picked a good brother. I know he would.”`,
+        reply: `*His mouth opens, and nothing comes out.* *He looks down at the river round his knees for twenty heavy breaths, and when he looks up his eyes are wet and his grin is enormous.* “Big Brother, you can’t just say things like that in a river!” *He scrubs his face with his sleeve, which is soaked.* “He’d say I’m still too loud. He’d say my footwork’s a liar.” *A breath.* “And he’d say I picked a good brother. I know he would.”`,
       },
     ],
     close: `*He wades back with his trousers soaked to the hip, and on the jetty he presses a fourth willow lantern into your hands, a little crooked, unlit.* “I made a spare, Big Brother. Master always made a spare, for whoever turned up late.” *He salutes the river, then you.* “Keep it till next year. Then we’ll float it together, and I’ll go in up to my waist!”`,

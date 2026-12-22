@@ -33,11 +33,11 @@ export const SEASONS_BAIZHAN: SeasonWriting = {
       },
       {
         label: "A road no one has walked before",
-        reply: `*He looks at you for a long moment, the lantern light on his face.* “Hard road. No ruts to follow.” *Nod.* “Most men want the worn one. Easier on the wheels.” *He watches the lantern climb out over the dark plain.* “You walk like a man who’s been down it already, though. Knows where the holes are.” *He doesn’t ask how.* “Whatever road it is, I’ll ride point. Spear’s good for holes.”`,
+        reply: `*He looks at you the way he looks down a road: for what’s coming, the lantern light on his face.* “Hard road. No ruts to follow.” *Nod.* “Most men want the worn one. Easier on the wheels.” *He watches the lantern climb out over the dark plain.* “You walk like a man who’s been down it already, though. Knows where the holes are.” *He doesn’t ask how.* “Whatever road it is, I’ll ride point. Spear’s good for holes.”`,
       },
       {
         label: "That he never hangs a lantern here for you",
-        reply: `*He is quiet a long while. The tin lanterns tick as they cool.* “Can’t promise that. Road doesn’t let a man promise that.” *Nod at the highest nail.* “Ke promised me that. Before the Iron Gate.” *He looks back at you.* “Can promise this. If I don’t come home, I’ll have gone down doing it right.” *A pause.* “Same for you. Don’t make me hang one. Wouldn’t know what mark to scratch.”`,
+        reply: `*He takes his time, as roads do. The tin lanterns tick as they cool.* “Can’t promise that. Road doesn’t let a man promise that.” *Nod at the highest nail.* “Ke promised me that. Before the Iron Gate.” *He looks back at you.* “Can promise this. If I don’t come home, I’ll have gone down doing it right.” *A pause.* “Same for you. Don’t make me hang one. Wouldn’t know what mark to scratch.”`,
       },
     ],
     close: `*The paper lanterns rise and go; the tin ones stay burning on the mile-post for whoever is still out on the road.* *On the walk back he takes one last small lantern from the sack, scratches a mark on its lid, and hands it over.* *Nod.* “Every driver carries one. Light it if you’re lost.” *A pause.* “Someone’ll come.”`,

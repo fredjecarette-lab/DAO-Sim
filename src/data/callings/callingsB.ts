@@ -72,7 +72,7 @@ export const CALLINGS_B: Record<string, CallingLines> = {
       ground: "So {place} kneels to you now, boy. Every last creature. Don’t grin; I’ve tamed whole gorges. Still… not badly done.",
     },
     log: "{n} treasures in that little collection of yours. You collect trophies the way I collect suitors, boy. Faster, I admit.",
-    page: "{page}, filled to the last line. You’re thorough, boy. I like thorough. Don’t let it go to your head.",
+    page: "{page}, filled to the last line. You’re thorough, boy. I like thorough. It’s rarer than talent.",
     total: "Your crafts add up to {n}, boy. Climb much higher and I may have to visit your little sect myself.",
   },
   zhaolinyu: {
@@ -88,7 +88,7 @@ export const CALLINGS_B: Record<string, CallingLines> = {
       gathered: "Noted: {n} gathered. At market rates you’ve out-earned three of my branches, Sect Master, and you didn’t even haggle.",
       made: "{n} things made. I’ve appraised a few. Undervalued, every one. You are terrible at pricing yourself, Sect Master.",
       level: "{skill} at {n}. Noted, and underlined twice. Most men plateau where the money gets hard. You apparently don’t know where that is.",
-      ground: "{place}, fully mastered. I’ve already had the land surveyed. Don’t look at me like that, Sect Master; someone has to think about rent.",
+      ground: "{place}, fully mastered. I’ve already had the land surveyed. Someone has to think about rent, Sect Master.",
     },
     log: "{n} pieces in your collection. I keep a ledger, you keep a cabinet. Yours is starting to look more valuable, which is irritating.",
     page: "{page}, complete. In my trade a full set fetches triple. Lucky for you, Sect Master, I’m not selling.",

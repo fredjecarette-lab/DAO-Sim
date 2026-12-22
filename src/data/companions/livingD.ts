@@ -106,7 +106,7 @@ const LIUQING: LivingTogetherPack = {
       "cooking",
       "likes",
       "Dumplings Folded Like Notes",
-      "*The Spirit Kitchen, flour on every board. Liu Qing has been given dumplings to fold and is folding them exactly the way she folds secret notes: three neat creases and a tuck.* “Patron, don't look at me like that. Fold enough messages and your hands only learn one shape.” *She holds one up; it is immaculate, and entirely the wrong shape for a dumpling.* “Shall we say they're stuffed with intelligence?”",
+      "*The Spirit Kitchen, flour on every board. Liu Qing has been given dumplings to fold and is folding them exactly the way she folds secret notes: three neat creases and a tuck.* “Patron, it's a habit. Fold enough messages and your hands only learn one shape.” *She holds one up; it is immaculate, and entirely the wrong shape for a dumpling.* “Shall we say they're stuffed with intelligence?”",
       o("noble", "Fold one her way, beside her", "Show me. Your way.",
         "*She guides your fingers: crease, crease, crease, tuck.* “There. Now you know how I've been slipping things into your sleeve.” *A hum.* “I've just traded a professional secret for a dumpling, patron. I'm getting cheap in my old age.”",
         "Taught him my fold. Every note I send him now, he'll know whose hands made it. Good.", 2, 1),
@@ -232,7 +232,7 @@ const BAIZHAN: LivingTogetherPack = {
         "*He stares at the steaming bowl you set before him.* *Then, slowly, almost a smile.* “...Captain.” *He drinks half of it at once.* “Still officers' tea. Better quantity.”",
         "Tea in a bowl. Like a man drinks water. He saw I was sitting on a nail and pulled it out.", 1),
       o("villain", "Make him follow the full ceremony", "Turn the cup three times, sip, then admire the leaves. Properly.",
-        "*He turns it three times, sips, and studies the leaves with the face of a man watching a bad road wash out.* “...Admired.” *Nod.* *A beat.* “Next time, Captain. Arena.”",
+        "*He turns it three times, sips, and studies the leaves with the face of a man watching a bad road wash out.* “...Admired.” *Nod.* *He thumbs a notch on the shaft.* “Next time, Captain. Arena.”",
         "Three turns, one sip. Felt like a parade. He enjoyed watching me suffer. Hard man.", 0, 0, 1)
     ),
     h(
@@ -315,7 +315,7 @@ const BAIZHAN: LivingTogetherPack = {
     "Spear Out of Reach",
     "*The guardhouse roof at the end of the second watch. Bai Zhan sets down a squat jar of caravan sorghum and two chipped cups, and then, after a long look at you, lays his spear behind him, out of reach.* *Nod.* “Captain. Cavalry rule. Don't drink with a man unless you'd sleep with your back to him.” *He breaks the seal with his thumb and pours.* “Don't drink with many.”",
     o("noble", "Lay your own sword beside his spear", "*You unbuckle your sword and lay it beside his spear, out of reach too.*",
-      "*He looks at the two weapons lying together for a long moment.* *Nod.* *He drinks, passes you the cup, and when he speaks it's to the dark.* “Last time I drank like this was with the cavalry. Long time.” *He refills both cups without asking.*",
+      "*He looks at the two weapons lying together for the time it takes to oil a spearhead.* *Nod.* *He drinks, passes you the cup, and when he speaks it's to the dark.* “Last time I drank like this was with the cavalry. Long time.” *He refills both cups without asking.*",
       "Put his sword down by my spear. Didn't make a thing of it. Good man. Rare.", 3, 2),
     o("charm", "Ask how many men he's drunk with, then", "How many men have you drunk with, then?",
       "*He counts silently on his fingers and stops at three.* “Old Zhao. A sergeant. My little brother.” *Nod at the cup in your hand.* “Four.” *He doesn't explain further. He doesn't need to.*",
@@ -731,7 +731,7 @@ const XIUYIN: LivingTogetherPack = {
         "*She takes it, alarmed, and counts twice.* *Then she looks at you with narrowed eyes.* “You snapped a scale off.” *A breath.* “...That's cheating. Mm. Clever cheating.” *She keeps the broken one anyway.*",
         "He forged a flaw to tease me. I'll keep it in a box labelled 'evidence'.", 2),
       o("intimate", "Close her fingers around a pinecone and hold on", "For your collection.",
-        "*You close her fingers around the pinecone, and don't let go.* *She looks at your hand over hers for a long moment, and doesn't count anything at all.* “...That's… not a pattern I know,” *she says faintly.*",
+        "*You close her fingers around the pinecone, and don't let go.* *She looks at your hand over hers for the time it takes to erase one line, and doesn't count anything at all.* “...That's… not a pattern I know,” *she says faintly.*",
         "I didn't count. For the first time all walk, I didn't count anything.", 2)
     ),
     h(
@@ -782,7 +782,7 @@ const XIUYIN: LivingTogetherPack = {
   ],
   firstKiss: cs(
     "Corrected in Daylight",
-    "*Noon on the Scripture Tower steps, disciples passing up and down with armfuls of scrolls. Xiu Yin stops on the step above you, so that for once your eyes are level, and holds her flute against her chest like a shield.* “Sovereign. In the rain, after the rest note, I covered my mouth.” *She swallows.* “That was an error in the notation. I've been correcting it in my head ever since.” *Her knuckles are white on the flute.* “...I'd like to play it again. Here, in daylight, where people can see. Mm. If you agree.”",
+    "*Noon on the Scripture Tower steps, disciples passing up and down with armfuls of scrolls. Xiu Yin stops on the step above you, so that for once your eyes are level, and holds her flute against her chest like a shield.* “Sovereign. In the rain, after the rest note, I covered my mouth.” *A line erased in her head.* “That was an error in the notation. I've been correcting it in my head ever since.” *Her knuckles are white on the flute.* “...I'd like to play it again. Here, in daylight, where people can see. Mm. If you agree.”",
     o("noble", "Agree, and stay perfectly still", "I agree.",
       "*She leans across the one step between you, carefully, as if drawing a line she means never to erase, and kisses you while two disciples freeze mid-stair.* *When she draws back her hands stay exactly where they are, nowhere near her mouth.* “...Corrected,” *she whispers, scarlet to the ears.*",
       "In daylight, on the stairs, and I didn't hide. I wanted to, a little. I didn't.", 3, 2),
@@ -790,7 +790,7 @@ const XIUYIN: LivingTogetherPack = {
       "*She glances at them; they flee up the stairs with their scrolls.* *A small, astonished breath that might be a laugh.* “...They'll tell everyone. Mm. Good. Then I won't have to.” *She closes her eyes and leans in, and the line between you is very short indeed.*",
       "I let them see, and let them run off and tell. My calculations didn't include being glad of it.", 3, 1),
     o("intimate", "Take the flute from between you", "Then let's move this out of the way.",
-      "*She lets you take the flute; her hands, without it, don't know where to go, until they find your collar.* *She kisses you as if she has composed it for weeks and only now dares to play it before an audience, and never once reaches to cover her face.* *After a long while:* “...Mm,” *she says, which is apparently all the language she has left.*",
+      "*She lets you take the flute; her hands, without it, don't know where to go, until they find your collar.* *She kisses you as if she has composed it for weeks and only now dares to play it before an audience, and never once reaches to cover her face.* *After a bamboo-rain while:* “...Mm,” *she says, which is apparently all the language she has left.*",
       "No words left, and the whole stairwell watching. Teacher never warned me about that kind of array.", 3, 2)
   ),
   kisses: [

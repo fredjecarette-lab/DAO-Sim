@@ -126,7 +126,7 @@ export const TRAIL_LINES_B: Record<string, TrailCompanionLines> = {
       "We have decided the answer is {place}. Kindly prove us right, villain.",
     ],
     finish:
-      "The casket lies in an overgrown courtyard where the trail ends, its lacquer cracked, its lock a tarnished lion. Ye Mo regards it from a careful distance. “We own a vault of these.” Then she kneels in the dust in her obsidian silk, which no one in the Abyss will believe, and sets her hand beside yours on the lid. It opens. She is quiet a long moment. “I followed a scrap of writing across half the world,” she says, “with you. How ridiculous. I enjoyed every step.”",
+      "The casket lies in an overgrown courtyard where the trail ends, its lacquer cracked, its lock a tarnished lion. Ye Mo regards it from a careful distance. “We own a vault of these.” Then she kneels in the dust in her obsidian silk, which no one in the Abyss will believe, and sets her hand beside yours on the lid. It opens. She looks at you as she looks at a courtier who has surprised her: rarely, and with interest. “I followed a scrap of writing across half the world,” she says, “with you. How ridiculous. I enjoyed every step.”",
   },
   shenyi: {
     open: "By the Pavilion’s rites, a sealed message wants two witnesses. This one is honoured to be yours.",
@@ -189,6 +189,6 @@ export const TRAIL_LINES_B: Record<string, TrailCompanionLines> = {
       "{place}, boy. I’d bet an empire on it. I have before.",
     ],
     finish:
-      "The casket lies at the bottom of a scorched crater, and Chi Yue walks down to it as if descending to her throne. “Last time I opened one of these, an empire fell.” She sets her scarlet nails on the lid and waits for your hand to cover hers. It opens with a sound like a sigh. She barely glances at the treasure. She looks at you, slow and amused. “Thirty thousand years, and you’re still the best find I’ve made, boy. Don’t let it go to your head.”",
+      "The casket lies at the bottom of a scorched crater, and Chi Yue walks down to it as if descending to her throne. “Last time I opened one of these, an empire fell.” She sets her scarlet nails on the lid and waits for your hand to cover hers. It opens with a sound like a sigh. She barely glances at the treasure. She looks at you, slow and amused. “Thirty thousand years, and you’re still the best find I’ve made, boy. I’ve dug up a Monarch’s crown and a dead god’s teeth. You’re still ahead.”",
   },
 };

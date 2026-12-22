@@ -1214,7 +1214,7 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
         "*She pours, then, unusually, speaks before you’ve drunk.* “I missed you. There. I’m too old to wait for the right moment to say things.” *Mm.* “Drink.”",
         "*Xiu Yin is at the pavilion steps when you arrive, and speaks first, which she has never done.* “Grandmother has made the good tea.” *Three words, and she goes back to her tower.* *Xuan Ji is sitting very straight.* “Mm. Did you hear that? Don’t answer. I’ll weep into the pot.”",
         "“Yao Ling put her feet in my spring again.” *She pours.* “I told her it was a sacred spring two hundred years old. She told me so was I and I had my feet in it too.” *A slow, pleased hum.* “The child has no manners. She’s right, which is worse.”",
-        "*She has saved you the first cup from the new tin, and the first peach of the morning on a plate with a cloth over it.* “Don’t look at me like that,” *she says.* “I’ve fed people for two hundred years. I only just learned there’s a difference between feeding someone and keeping them a slice.”",
+        "*She has saved you the first cup from the new tin, and the first peach of the morning on a plate with a cloth over it.* “Eat before you ask,” *she says.* “I’ve fed people for two hundred years. I only just learned there’s a difference between feeding someone and keeping them a slice.”",
       ],
       pact: [
         "*She meets you at the spring gate in the late sun, which she never does, and loops her arm through yours.* “The whole Sanctuary is watching us walk to the pavilion,” *she observes contentedly.* “Let them. I’m living loudly.”",

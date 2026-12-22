@@ -40,7 +40,7 @@ export const SEASONS_GUWEN: SeasonWriting = {
       },
       {
         label: "To know the sickness from the cure",
-        reply: `*He is quiet for a moment, hands behind his back.* “Hm. That’s a physician’s wish, not a sovereign’s.” *He considers you.* “Though perhaps they’re the same. A good doctor knows that sometimes the cure for a fever is to let it run. Sometimes the poison is in the remedy. Sometimes the villain in the ledger is the only honest man in the room.” *The corner of his mouth moves.* “You know most of that already. I’ve watched you. I’ll lend you my folio for the rest.”`,
+        reply: `*He is quiet for a moment, hands behind his back.* “Hm. That’s a physician’s wish, not a sovereign’s.” *He considers you.* “Though perhaps they’re the same. A good doctor knows that sometimes the cure for a fever is to let it run. Sometimes the poison is in the remedy. Sometimes the villain in the ledger is the only honest man in the room.” *He sets the brush down.* “You know most of that already. I’ve watched you. I’ll lend you my folio for the rest.”`,
       },
       {
         label: "That he lets someone else take his pulse",

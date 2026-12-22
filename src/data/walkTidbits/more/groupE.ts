@@ -83,7 +83,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       text: "Autumn wind shakes acorns onto the slate roof of a hillside shrine, each landing with a small hard click, and Feng Zhi flinches at every one. “My father did not look up when the exile was read. He was at his own board.” She speaks very evenly. “I bowed and turned to go, and before I reached the door I heard him place his next stone. Click.” Her seal is still in her fingers. “I have never borne a stone played behind my back since. Walk on the roof side, please.”",
       choices: [
         { label: "Walk on the roof side", tone: "right", r: 2, qi: 22, affection: 4, trust: 3, msg: "You kept yourself between her and the shrine, and she did not flinch again until the clicks fell far behind." },
-        { label: "“One day he’ll hear your stone”", tone: "demon", d: 2, qi: 26, trust: 4, msg: "She was quiet a long while, then said it was not a kind thought, and that she would keep it all the same." },
+        { label: "“One day he’ll hear your stone”", tone: "demon", d: 2, qi: 26, trust: 4, msg: "She let the quiet stand the way the Jade Capital lets a tariff stand, until someone pays; then she said it was not a kind thought, and that she would keep it all the same." },
         { label: "Ask what move he played", tone: "neutral", qi: 20, affection: 2, trust: 4, msg: "“A poor one,” she said. “A wasted stone on the edge.” She had never understood why that hurt worse." },
       ],
     },

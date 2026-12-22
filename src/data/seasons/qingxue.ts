@@ -137,7 +137,7 @@ export const SEASONS_QINGXUE: SeasonWriting = {
         },
         {
           label: "Every colour, one at a time, as she likes",
-          reply: `“Every colour.” *She considers it as if it were a training schedule.* “One at a time. As I like.” *You tell her she is owed twenty-two years of colour. She should try them all, badly and well, keep only what she loves, and wear white again some day if she wants to, because then it will be hers.* *She is silent a long while.* “White, because I choose it.” *She smiles, small and real.* “Point five: I will need a great deal of silk. Point six: you will come to the market with me, and when the merchant asks whether it is for my sister, you will answer him.”`,
+          reply: `“Every colour.” *She considers it as if it were a training schedule.* “One at a time. As I like.” *You tell her she is owed twenty-two years of colour. She should try them all, badly and well, keep only what she loves, and wear white again some day if she wants to, because then it will be hers.* *She holds your gaze the way she holds a guard: level, without blinking.* “White, because I choose it.” *She smiles, small and real.* “Point five: I will need a great deal of silk. Point six: you will come to the market with me, and when the merchant asks whether it is for my sister, you will answer him.”`,
         },
       ],
       close: `*She leaves the sapphire slip folded over the screen where she can see it, and does not let you near the cold bath again without her.* *Near dawn the heat breaks at last in a warm rain. You wake to find her at the window in the sapphire silk and lace, holding her arm up to the grey light and turning it to watch the colour change, frowning like a girl at her first form.*`,

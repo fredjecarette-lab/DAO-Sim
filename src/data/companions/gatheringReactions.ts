@@ -90,7 +90,7 @@ export const REPLY_REACTIONS: Record<ReplyIntent, { lead: string[]; echo: string
     lead: [
       `*She lifts her cup first, before anyone else can.* “Equal seats, then. I'll hold you to that, all evening.”`,
       `*She clinks her cup against yours a little too hard.* “To the host who remembers every one of us. Drink, before he changes his mind.”`,
-      `*Her eyes go soft over the rim of her cup.* “A year ago none of us had a table to sit at. To yours.”`,
+      `*She looks down the table over the rim of her cup: lacquer, lanterns, a cracked Cloudpeak bowl someone dug from the old ruins and filled with peaches.* “A year ago none of us had a table to sit at. To yours.”`,
     ],
     echo: [
       `*She raises her cup toward {other} as well, after only a small hesitation.* “Equal seats. Fine. I'll drink to that.”`,
@@ -113,14 +113,14 @@ export const REPLY_REACTIONS: Record<ReplyIntent, { lead: string[]; echo: string
   kiss: {
     lead: [
       `*She melts into the kiss, then pulls back just far enough to whisper.* “In front of everyone? ...Do it again.”`,
-      `*Her breath catches in the steam; for a moment she forgets anyone else is here.* “You could have warned me.” *She doesn't let go.*`,
+      `*Steam beads on her lashes; she forgets the whole pool is watching, then remembers, and decides she does not care.* “You could have warned me.” *She doesn't let go.*`,
       `*She laughs against your lips, startled and delighted.* “The wine was a terrible excuse. Keep it.”`,
     ],
     echo: [
       `*She clears her throat pointedly.* “Some of us are still waiting for our turn, Sovereign.”`,
       `*She looks away, then back, very obviously not watching.* “Hm. I suppose the lanterns are pretty tonight.”`,
     ],
-    male: [`*He looks pointedly at the ceiling.* “I'll be over here admiring the beams, Brother. Very fine beams.”`],
+    male: [`*He looks pointedly at the ceiling.* “I'll be over here admiring the beams, Sect Master. Very fine beams. Ridge cedar, if I'm not mistaken.”`],
   },
   scheme: {
     lead: [
@@ -138,13 +138,13 @@ export const REPLY_REACTIONS: Record<ReplyIntent, { lead: string[]; echo: string
     lead: [
       `*She puts her cup down and listens without blinking, and when you stop she whispers.* “And they still call you the villain.”`,
       `*She reaches for your hand under the table halfway through and doesn't let go until the end.*`,
-      `*Her voice is very quiet.* “Ten thousand years, and you came back to the same ruins. I'd have run.”`,
+      `*She turns the cracked bowl on the table so its old Cloudpeak seal faces you.* “A sect burned by its own, and you built on the same stones. I'd have run.”`,
     ],
     echo: [
       `*She looks around the lit pavilion, the full table.* “Then this is what they burned. And here it is again.”`,
       `*She refills your cup without a word, which from her is a speech.*`,
     ],
-    male: [`*He sets his cup down hard.* “Disciples. Your own. ...Name the ones still living, Brother. I have a sword that wants to meet them.”`],
+    male: [`*He sets his cup down hard.* “Burned by its own disciples. ...If that breed ever comes up the long stair again, Sect Master, I'll be standing on the first step.”`],
   },
   kindness: {
     lead: [
@@ -161,7 +161,7 @@ export const REPLY_REACTIONS: Record<ReplyIntent, { lead: string[]; echo: string
     lead: [
       `*She falls silent and pours a little of her wine into the empty cup.* “For the ones who didn't reach this table.”`,
       `*Her eyes are bright, but her voice is steady.* “I had someone who'd have sat there. Thank you for setting the cup.”`,
-      `*She lays her palm flat on the table beside the empty cup and says nothing at all for a long moment.*`,
+      `*She lays her palm flat on the table beside the empty cup and keeps it there until the nearest lamp gutters.*`,
     ],
     echo: [
       `*She bows her head toward the empty seat.* “May they find a better story than the one they were given.”`,
@@ -179,11 +179,11 @@ export const REPLY_REACTIONS: Record<ReplyIntent, { lead: string[]; echo: string
       `*She leans toward {other}.* “I'll take her side. Whoever loses pours for the rest of the night.”`,
       `*She is already laughing too hard to compete.* “Stop, stop, I can't hold my chopsticks.”`,
     ],
-    male: [`*He cracks his knuckles.* “Contest? Brother, I've won bets with worse odds and fewer teeth.”`],
+    male: [`*He cracks his knuckles.* “Contest? Sect Master, I've won bets with worse odds and fewer teeth.”`],
   },
   touch: {
     lead: [
-      `*She goes still at your touch, then leans into it with a small, helpless sigh.* “Don't stop on my account.”`,
+      `*Her shoulders lock at your touch, the way a fighter's do, then give all at once with a small, helpless sigh.* “Don't stop on my account.”`,
       `*She takes the honeyed fruit from your fingers with her lips, eyes on yours.* “Sweet. Too sweet. Again.”`,
       `*She trades her cup for yours and drinks from the side you drank from, slowly, smiling.*`,
     ],
@@ -202,7 +202,7 @@ export const REPLY_REACTIONS: Record<ReplyIntent, { lead: string[]; echo: string
       `*She sends a wave straight at the both of you.* “Sect law is suspended, you said. I'm taking that literally.”`,
       `*She floats on her back out of range, smug.* “Wake me when you've finished drowning each other.”`,
     ],
-    male: [`*He cannonballs into the pool from the rock.* “That's not war, Brother. THIS is war!”`],
+    male: [`*He cannonballs into the pool from the rock.* “That's not war, Sect Master. THIS is war!”`],
   },
   reflect: {
     lead: [
@@ -224,7 +224,7 @@ export const REPLY_REACTIONS: Record<ReplyIntent, { lead: string[]; echo: string
     ],
     echo: [
       `*She steers the tray toward {other} with one finger.* “Share, or I'll sink it.”`,
-      `*She raises her cup to you.* “Hot water, cold wine, warm company. Don't let it go to your head.”`,
+      `*She raises her cup to you.* “Hot water, cold wine, warm company. In the Gorge they call that the three mercies. Up here I suppose it's just you.”`,
     ],
   },
   tease: {
@@ -272,7 +272,7 @@ export const REPLY_REACTIONS: Record<ReplyIntent, { lead: string[]; echo: string
       `*She frowns, but doesn't object.* “Ruthless. Clever. Just keep the villagers out of it.”`,
       `*She leans back, satisfied.* “And when the hero realises, I want to be there to see his face.”`,
     ],
-    male: [`*He laughs low.* “Brother, you scare me sometimes. Good. Tell me where to stand.”`],
+    male: [`*He laughs low.* “You scare me sometimes, Sect Master. Good. Tell me where to stand.”`],
   },
   wager: {
     lead: [
@@ -284,12 +284,12 @@ export const REPLY_REACTIONS: Record<ReplyIntent, { lead: string[]; echo: string
       `*She leans toward {other}.* “I'll take the glory. You take the quiet job. We'll split the feast.”`,
       `*She laughs, and the tension in the room breaks like ice in spring.*`,
     ],
-    male: [`*He grins.* “I'll take the glory, Brother. Someone has to stand in front where the arrows are.”`],
+    male: [`*He grins.* “I'll take the glory. Someone has to stand in front where the arrows are.”`],
   },
   mercy: {
     lead: [
-      `*She lets out a breath she seemed to have been holding.* “Thank you. I've seen what happens to the common folk when no one says that.”`,
-      `*She studies you for a long moment.* “An honourable road out. Most rulers forget to leave one. You never do.”`,
+      `*Her knuckles, white round her cup, loosen.* “Thank you. I've seen the villages below a battlefield when no one says that. They plant the dead with the rice.”`,
+      `*She tilts her head as if rereading a page she thought she knew.* “An honourable road out. Most rulers forget to leave one. You never do.”`,
       `*Her voice softens.* “Mercy from the villain of the Script. They won't know what to do with it.”`,
     ],
     echo: [
@@ -388,7 +388,7 @@ export const INTERPLAY: Record<"likes" | "dislikes" | "neutral" | "male" | "sole
   // For quiet moments (a story, the lost, mercy, rest): rivals set their knives down too.
   solemn: [
     `*She reaches across and rests her hand on {other}'s.* “...Yes.”`,
-    `*She says nothing for a moment, then nods to {other}.* “I didn't know. Thank you for saying it.”`,
+    `*She turns her cup a full circle on the table before she nods to {other}.* “I didn't know. Thank you for saying it.”`,
     `*She looks at {other} differently than she did an hour ago.*`,
     `*She refills {other}'s cup without being asked, gently.*`,
     `*Her voice is quieter than usual.* “{other} is right. Some things you only say once.”`,
@@ -396,7 +396,7 @@ export const INTERPLAY: Record<"likes" | "dislikes" | "neutral" | "male" | "sole
   ],
   likes: [
     `*She bumps {other}'s shoulder with hers.* “Listen to her. She's been rehearsing that all week.”`,
-    `*She laughs and leans on {other}.* “That's the nicest thing she's said all year. Don't let it go to your head, Sovereign.”`,
+    `*She laughs and leans on {other}.* “That's the nicest thing she's said all year. Carve it over the gate, Sovereign, before she takes it back.”`,
     `*She steals a sip from {other}'s cup.* “She's right, and she knows it, which is unbearable.”`,
     `*She finishes {other}'s sentence for her, and they both laugh.* “...and then he pretended he'd planned it all along.”`,
     `*She squeezes {other}'s hand under the table.* “Say the rest. He should hear it.”`,
@@ -425,7 +425,7 @@ export const INTERPLAY: Record<"likes" | "dislikes" | "neutral" | "male" | "sole
   ],
   male: [
     `*He raises his cup to {other}.* “Well said! Someone write that down before the wine takes it.”`,
-    `*He laughs, loud enough to rattle the cups.* “{other} has the right of it. Brother, you've been outmanoeuvred.”`,
+    `*He laughs, loud enough to rattle the cups.* “{other} has the right of it. Sect Master, you've been outmanoeuvred.”`,
     `*He nods slowly at {other}.* “I'd follow that plan. Into a fire, even.”`,
     `*He grins at {other}.* “Spoken like someone who's never lost a bet to me. Yet.”`,
   ],

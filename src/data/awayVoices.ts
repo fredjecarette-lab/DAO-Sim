@@ -21,14 +21,14 @@ export const AWAY_VOICES: Record<string, Record<AwayKind, string>> = {
   sutang: {
     fell: "“You came back from the hunt with an empty pack! Between you and me, the cook nearly cried. I’m packing you dumplings next time. Lots.”",
     rise: "“{realm}! The whole tea terrace felt the wind change. I told them it was you. Well, somebody had to, and I’m faster than the steward.”",
-    level: "“{skill} at {n}! The kitchen’s already heard. Don’t look at me like that, Sect Master. News wants to be poured.”",
+    level: "“{skill} at {n}! The kitchen heard before you did; I told them on the long stair. News wants to be poured, Sect Master.”",
     hunt: "“{n} beasts! The hunters are sulking into their soup. I gave them extra. You didn’t hear it from me.”",
     walk: "“{n} li of road and I’ve gossip from every inn on it! Sit down, Sect Master. This’ll take a while.”",
     quiet: "“You’re back! The kettle’s on. Nothing happened while you were gone, which in this sect is practically a scandal.”",
   },
   qingxue: {
     fell: "“One: you ran out of provisions. Two: you kept fighting. Three: that is my habit, not yours. Eat something. Now.”",
-    rise: "“{realm}. I felt your qi turn over like a key in a lock. Acceptable. More than acceptable. Do not make me say it twice.”",
+    rise: "“{realm}. I felt your qi turn over like a key in a lock. Acceptable. More than acceptable. I wrote it in my report to Azure Peak, then crossed it out. It is none of their business.”",
     level: "“{skill} at {n}. I have noted it. I have also noted that you look pleased with yourself. Justifiably, this once.”",
     hunt: "“{n} creatures. Your blade stops when it should. I watched. That is the part I respect.”",
     walk: "“{n} li. You set the pace and did not wait for me. Good. I would not have wanted you to.”",
@@ -36,7 +36,7 @@ export const AWAY_VOICES: Record<string, Record<AwayKind, string>> = {
   },
   waner: {
     fell: "“Our hero, retreating from the hunt with an empty larder! Darling, it’s a wonderful second act. Now eat before the third one kills you~”",
-    rise: "“{realm}, my saint. The whole mountain sighed. I sighed. Don’t let it go to your head; let it go somewhere more interesting~”",
+    rise: "“{realm}, my saint. The whole mountain sighed. I sighed. Somewhere in the Alliance an elder just dropped his tea~”",
     level: "“{skill} at {n}? Such diligence. A villain who practises. The righteous sects are going to faint in rows~”",
     hunt: "“{n} beasts, my saint. The Alliance will call it slaughter and I’ll call it choreography. We both know who’s right~”",
     walk: "“{n} li of scenery, and you were the only view I looked at. Don’t make that face. It’s true, and I hate it~”",
@@ -356,11 +356,35 @@ export const AWAY_ADDRESS: Record<string, [string, string]> = {
 };
 
 /** When no one close has words of their own here: the mountain itself, in the narrator’s voice. */
-export const AWAY_FALLBACK: Record<AwayKind, string> = {
-  fell: "*Your provisions ran out in the hunt and you fell back to the ridge. Someone has left a covered bowl of rice by your door.*",
-  rise: "*{realm}. The mountain felt it before you did: every lantern on the Cloudpeak steps leaned the same way for a breath.*",
-  level: "*{skill} at {n}. The work has worn into your hands the way water wears a step.*",
-  hunt: "*{n} creatures fell to you. The hunting grounds are quieter, and the villages below sleep better for it.*",
-  walk: "*{n} li of road behind you. The dust of it is still on your hem.*",
-  quiet: "*The mountain kept your place while you were gone. The {season} wind came through the halls and found nothing out of order.*",
+export const AWAY_FALLBACK: Record<AwayKind, string[]> = {
+  fell: [
+    "*Your provisions ran out in the hunt and you fell back to the ridge. Someone has left a covered bowl of rice by your door.*",
+    "*Driven back from the hunting grounds with an empty pack. The gate disciple pretends not to see the mud, and sends a boy running to the kitchen.*",
+    "*The hunt outlasted your rations. You came back up the long stair on borrowed strength; the old steps, cut by the first sect, held you as they held its founder.*",
+  ],
+  rise: [
+    "*{realm}. The mountain felt it before you did: every lantern on the Cloudpeak steps leaned the same way for a breath.*",
+    "*{realm}. In the valley below, a farmer looked up from his rice and could not have said why. The Spirit Vein under the sect ran warm for an hour.*",
+    "*{realm}. The cracked bell in the ruined tower hummed once, on a note nobody has heard since the sect burned.*",
+  ],
+  level: [
+    "*{skill} at {n}. The work has worn into your hands the way water wears a step.*",
+    "*{skill} at {n}. The outer disciples have started copying the way you hold the tools, and getting it slightly wrong.*",
+    "*{skill} at {n}. The sect’s old page on this craft burned with everything else. You are writing it again, line by line.*",
+  ],
+  hunt: [
+    "*{n} creatures fell to you. The hunting grounds are quieter, and the villages below sleep better for it.*",
+    "*{n} beasts brought down. The pedlars on the border road say the passes are safe again, and raise their prices to celebrate.*",
+    "*{n} creatures fell. The kitchen has opinions about which ones were worth the trouble, and the cook is sharpening her cleaver.*",
+  ],
+  walk: [
+    "*{n} li of road behind you. The dust of it is still on your hem.*",
+    "*{n} li walked. Your boots have learned the ridge roads by heart; your feet will argue about it tomorrow.*",
+    "*{n} li. A shrine-keeper on the road bowed as you passed, and could not have told you why.*",
+  ],
+  quiet: [
+    "*The mountain kept your place while you were gone. The {season} wind came through the halls and found nothing out of order.*",
+    "*Nothing happened while you were away, which at Cloudpeak is a kind of luxury. The {season} light lay across the courtyard like a cat.*",
+    "*The sect went about its {season} business without you: rice washed, swords oiled, a disciple caught asleep on watch and forgiven.*",
+  ],
 };

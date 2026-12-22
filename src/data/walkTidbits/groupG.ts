@@ -32,7 +32,7 @@ export const TIDBITS: Record<string, WalkTidbit[]> = {
       title: "The First Thing She Stole",
       text: "Rain drives you both into a ruined shrine where the god has lost his head. Ye Mo draws a plain iron pin from beneath her jewelled ones and lays it on the altar, then thinks better of it and takes it back. “The first thing I ever stole. From the eunuch who locked our cage.” She turns it in the grey light. “I sharpened it on the bars and kept it in my hair for nine years. I never used it. Knowing I could kept me civil.”",
       choices: [
-        { label: "“It kept you free, not civil”", tone: "right", r: 2, qi: 20, trust: 5, msg: "She was quiet a long while, then slid the pin back into her hair as if it were a crown." },
+        { label: "“It kept you free, not civil”", tone: "right", r: 2, qi: 20, trust: 5, msg: "She considered you with the leisure of a woman who had outlived every opponent, then slid the pin back into her hair as if it were a crown." },
         { label: "Pin it back in yourself", tone: "demon", d: 2, qi: 18, affection: 5, msg: "She tilted her head for you with unnerving obedience and said, very softly, that no one else had ever touched it." },
         { label: "Ask if the eunuch missed it", tone: "neutral", qi: 24, affection: 2, trust: 3, msg: "He blamed a kitchen girl, she said. She found that girl years later and repaid her in gold." },
       ],

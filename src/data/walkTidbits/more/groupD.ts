@@ -141,7 +141,7 @@ export const TIDBITS_MORE: Record<string, WalkTidbit[]> = {
       title: "The Note Nobody Named",
       text: "Moonlight on a quiet pass, and Ming Yue walks without her pipa for once, her arm through yours. She has named every person she has ever met, she says: a low C, a sour E, a drinking song that falls over. “But nobody ever told me what I sound like, darling. Not once, in twenty-seven years.” She stops and turns your face to hers. “You listen better than anyone I know. Tell me. What note am I?”",
       choices: [
-        { label: "“The note the song resolves to”", tone: "right", r: 3, qi: 24, affection: 4, trust: 4, msg: "She was silent a long moment, then hummed it softly, and it was exactly right." },
+        { label: "“The note the song resolves to”", tone: "right", r: 3, qi: 24, affection: 4, trust: 4, msg: "She looked at you with her eyes half closed, the way she listens to music, then hummed it softly, and it was exactly right." },
         { label: "Hum her note and keep it", tone: "demon", d: 2, qi: 22, affection: 6, msg: "She shivered, called you a thief, and refused to let you give it back." },
         { label: "“I need more years of listening”", tone: "neutral", qi: 26, affection: 3, trust: 3, msg: "“Years,” she repeated, pleased as a cat in the sun, and held you to every one of them." },
       ],

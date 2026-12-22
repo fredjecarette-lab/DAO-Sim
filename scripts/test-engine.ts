@@ -130,6 +130,9 @@ import { BOOK_THEMES } from "../src/components/companions/bookThemes";
 import { journal, journalGathering } from "../src/game/bookJournal";
 import { PAIR_ARCS } from "../src/data/companions";
 import { bookEventsBetween, buildCompanionBook } from "../src/game/companionBook";
+import { pictureLook, spineOf } from "../src/game/bookSpine";
+import { seasonWeekTime } from "../src/game/seasons";
+import { BOOK_BRIDGES } from "../src/data/companionBooks/bridges";
 import { WEDDING_BOND_SCENES } from "../src/data/domains";
 import { REALM_HALLS } from "../src/data/realmHalls";
 import { REGALIA_RECIPES, regaliaId } from "../src/data/martial/regalia";
@@ -3511,6 +3514,55 @@ async function pacingTests() {
     // The journal survives a save and a load.
     const back = normalizeState(JSON.parse(JSON.stringify(s)));
     assert.equal(back.bookJournal?.linyue?.length, s.bookJournal?.linyue?.length, "journal lost on load");
+  });
+
+  test("her book reads as one novel: datelines in the world's seasons, bridges across the days, never twice", () => {
+    const H = 3_600_000;
+    const D = 24 * H;
+    // A long book: a few untimed chapters, then timed ones two days and more apart across many seasons.
+    const chs: { key: string; at?: number; part: number; variant?: string }[] = [{ key: "old1", part: 0 }, { key: "old2", part: 0 }];
+    for (let i = 0; i < 70; i++) chs.push({ key: `c${i}`, at: seasonWeekTime(Math.floor(i / 3), 1 + (i % 3) * 3), part: Math.min(5, Math.floor(i / 12)), variant: i === 30 ? "rift" : i === 33 ? "mend" : undefined });
+    chs.push({ key: "same", at: (chs.at(-1)!.at as number) + H, part: 5 });
+    const both = [false, true].map((he) => spineOf(chs, { id: "linyue", he, name: "Lin Yue", epoch: chs[2].at }));
+    for (const spine of both) {
+      // Untimed chapters get neither a dateline nor a bridge; every timed one has a dateline.
+      assert.ok(!spine.get("old1") && !spine.get("old2"), "an untimed chapter was dated or bridged");
+      assert.ok(chs.filter((c) => c.at).every((c) => spine.get(c.key)?.dateline), "a timed chapter has no dateline");
+      assert.ok(!spine.get("c0")?.bridge, "the first timed chapter after untimed ones should have no bridge");
+      assert.match(spine.get("c0")!.dateline!, /^Winter of the first year · the \w+ day$/, "the first dateline");
+      assert.match(spine.get("same")!.dateline!, /same day|^Later|^That same|^Still|^Before/, "a later chapter of the same day");
+      assert.ok(!spine.get("same")!.bridge, "no bridge within a day");
+      // Bridges come across turned seasons and gaps of days, and never repeat within a book.
+      const bridges = [...spine.values()].map((m) => m.bridge).filter(Boolean) as string[];
+      assert.ok(bridges.length >= 40, `too few bridges: ${bridges.length}`);
+      assert.equal(new Set(bridges).size, bridges.length, "a bridge repeats within one book");
+      for (const b of bridges) assert.ok(!/\{\w+\}/.test(b), `a placeholder left in a bridge: ${b}`);
+      // The same book always reads the same.
+      assert.deepEqual([...spineOf(chs, { id: "linyue", he: spine === both[1], name: "Lin Yue", epoch: chs[2].at })], [...spine], "the spine is not deterministic");
+    }
+    assert.ok([...both[1].values()].every((m) => !/\b(she|her)\b/i.test(m.bridge ?? "")), "a sworn brother's bridge says she");
+    // Every pool has many lines, none twice.
+    const all = [...Object.values(BOOK_BRIDGES.turn).flat(), ...BOOK_BRIDGES.seasons, ...BOOK_BRIDGES.year, ...BOOK_BRIDGES.days, ...BOOK_BRIDGES.longer, ...Object.values(BOOK_BRIDGES.band).flat(), ...BOOK_BRIDGES.rift];
+    assert.equal(new Set(all).size, all.length, "a bridge is written twice");
+    // In a real book: timed walks across the seasons, with their pictures pasted in and the bond scene printed.
+    let s = fresh();
+    s = { ...s, companions: s.companions.map((c) => (c.id === "linyue" ? { ...c, recruited: true, completedMilestones: ["linyue_m1"] } : c)) } as GameState;
+    for (let i = 0; i < 12; i++)
+      s = journal(s, "linyue", { k: "walk", kind: "story", title: `Walk ${i}`, scene: "The trail.", you: "Walk on.", outcome: "She walked on.", art: { category: "walkstories", id: "linyue_moss_bandages", wide: true }, at: seasonWeekTime(i, 2) });
+    const book = buildCompanionBook(s, s.companions.find((c) => c.id === "linyue")!);
+    const chapters = book.parts.flatMap((p) => p.items.flatMap((x) => (x.type === "chapter" ? [x.chapter] : [])));
+    const walks = chapters.filter((c) => c.title.startsWith("Walk "));
+    assert.equal(walks.length, 12, "the walks are missing from her book");
+    assert.ok(walks.every((c) => c.dateline), "a timed walk has no dateline");
+    const told = walks.map((c) => c.bridge).filter(Boolean);
+    assert.equal(told.length, 11, "each walk after the first should be bridged (a season turned)");
+    assert.equal(new Set(told).size, told.length, "a bridge repeats in her book");
+    const bond = chapters.find((c) => c.key === "bond:linyue_m1")!;
+    assert.ok(!bond.at && !bond.dateline && !bond.bridge, "an untimed bond scene was dated");
+    assert.equal(pictureLook("bond"), "printed");
+    assert.equal(pictureLook("talk"), "pasted");
+    if (bond.art) assert.ok(bond.plateNo && bond.paste === undefined, "the bond scene's painting should be a numbered plate");
+    if (walks[0].art) assert.ok(walks[0].paste !== undefined && !walks[0].plateNo, "a walk's picture should be pasted in");
   });
 
   test("Cardinal Yin meets one fate: Hua Qian's cell and Leng Shuang's judgment exclude each other", () => {

@@ -24,7 +24,7 @@ export const RARE_FIND_LINES: Record<string, string[]> = {
   ruoxi: [
     "Nine strikes. One {creature}. One {item}. Acceptable.",
     "The {creature} fought well. It lost well too. Keep that. You earned it.",
-    "Don’t look at me like that. Fine. Good hunt. That is the only time I say it.",
+    "Fine. Good hunt. I will deny it to anyone from Frostveil.",
   ],
   qingcheng: [
     "Entered in the ledger, my lord: one {creature}, settled in full, and {item} as interest.",
@@ -44,7 +44,7 @@ export const RARE_FIND_LINES: Record<string, string[]> = {
   hanfeng: [
     "Well, kid. The {creature} coughed up {item}. Thirty years in the guard and I never saw that. Heh.",
     "Pour one out for the {creature}. Fought hard, paid its toll. That’s all a soldier asks.",
-    "Don’t let it go to your head, kid. A full belly holds the line, not a shiny trophy. Heh.",
+    "Shiny, kid. Can’t eat it, can’t drink it. Hang it where the lads can envy it. Heh.",
   ],
   yunxi: [
     "In all my long years watching hunters pass, I have seen the {creature} yield {item} perhaps twice.",

@@ -431,7 +431,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "fengling_grow_lie_mortal",
         anyFlag: ["duan_lie_harvested"],
-        text: "“Duan Lie came through the pass on foot yesterday. No halberd, no ghosts, no god. Just a lad with a limp, asking the way to his mother’s village.” *She rubs her jaw.* “I gave him a mule. He thanked me like a man who meant it.” *She looks at you sidelong.* “You took every battle Heaven bought him and left the boy. That’s how I’d have done it, if I’d known how. Don’t let it go to your head.”",
+        text: "“Duan Lie came through the pass on foot yesterday. No halberd, no ghosts, no god. Just a lad with a limp, asking the way to his mother’s village.” *She rubs her jaw.* “I gave him a mule. He thanked me like a man who meant it.” *She looks at you sidelong.* “You took every battle Heaven bought him and left the boy. That’s how I’d have done it, if I’d known how. I’m stealing it.”",
       },
       {
         id: "fengling_grow_lie_banner",
@@ -1090,7 +1090,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
           },
           {
             label: "Propose a summit: two empresses and one villain, at a neutral table",
-            outcome: `The summit is held on a cloud above the Abyss, and is the most frightening dinner in recorded history. The two empresses spend four hours insulting each other with exquisite courtesy and leave with a signed treaty and, astonishingly, a second dinner scheduled. “She likes you,” Hua Qing says afterwards, irritated. “So do I. Don’t let it go to your head.”`,
+            outcome: `The summit is held on a cloud above the Abyss, and is the most frightening dinner in recorded history. The two empresses spend four hours insulting each other with exquisite courtesy and leave with a signed treaty and, astonishingly, a second dinner scheduled. “She likes you,” Hua Qing says afterwards, irritated. “So do I. That will not be minuted.”`,
             affection: 5,
             awe: 5,
             righteous: 1,
@@ -1568,7 +1568,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
         `*She greets you with a kiss on the brow, as a grandmother might, then lets her lips drift lower and lingers at the corner of your mouth, as a grandmother very much would not.* “Hm. You taste of Heaven’s road. Wash it off. Stay a while.”`,
         `*She is playing dice with three of her exiles and losing, which she never does.* *She throws the dice into the void when you arrive.* “There. Now nobody wins.” *She pats the stone beside her.* “Sit. Tell me which of my children has been rude to you, and I’ll make it worse for them.”`,
         `*There is a letter in her lap in a small, careful hand she clearly has not answered.* “Chi Lian.” *She folds it.* “Six lines this time. Two of them about you.” *A crimson glance.* “Don’t look so pleased. One of them called you a goat.”`,
-        `*An exile who was once a Saint of the Righteous Alliance is cleaning her rings, and she shows you each one as he finishes it.* “A Monarch’s crown, melted down. A sect leader’s seal. And this,” *a plain band of black iron,* “I hammered myself, the night I tore the sky. I needed something to hold.” *She slides it back on.* “Don’t look at me like that, boy. Pour the wine.”`,
+        `*An exile who was once a Saint of the Righteous Alliance is cleaning her rings, and she shows you each one as he finishes it.* “A Monarch’s crown, melted down. A sect leader’s seal. And this,” *a plain band of black iron,* “I hammered myself, the night I tore the sky. I needed something to hold.” *She slides it back on.* “Pour the wine, boy, and stop looking at my hands.”`,
       ],
       pact: [
         `*She pulls you onto the scarlet throne beside her before you’ve finished your bow.* “No more bowing. Pact-bound men don’t bow to me, they sit on my throne and steal my wine.” *She hands you hers.* “Steal it.”`,

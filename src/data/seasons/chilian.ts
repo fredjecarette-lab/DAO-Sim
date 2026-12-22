@@ -7,7 +7,7 @@ export const SEASONS_CHILIAN: SeasonWriting = {
     winter: `*She has had every brazier in the palace lit at once, and still lounges as close to the throne-spring’s steam as she can get without being in it.* “Winter, boy. The snow comes all the way down the Gorge and melts before it can touch my water. Very wise of it.” *She lifts her cup.* “Come and stand in my steam. You look cold, and I find it personally offensive.”`,
     spring: `“Spring.” *She stretches on her cushions while the warm rain hisses on the springs.* “The rim sects send their spring tribute, the miners send me their new boys, and every lotus in the Gorge decides to be scandalous at once.” *She watches you over the rim of her cup.* “Everything comes to me in spring, darling. You were simply a little early.”`,
     summer: `*She is lying on a wet black rock with her feet in the spring, utterly content, while her guards wilt at their posts.* “Summer. The only honest season. Everyone sweats, boy, even the righteous, and nobody can pretend they came to the Gorge for the scenery.” *She pats the rock beside her.* “Sit. You are the only man in the south who looks better hot.”`,
-    autumn: `“Autumn.” *She watches a red leaf spin down through the steam and land in her wine, and drinks it anyway.* “The tribute carts come down the rim road to the Waiting Stone, and I decide how long each one sits there. My favourite season.” *She smiles at you sidelong.* “You never have to wait, boy. Don’t let it go to your head. I haven’t decided why.”`,
+    autumn: `“Autumn.” *She watches a red leaf spin down through the steam and land in her wine, and drinks it anyway.* “The tribute carts come down the rim road to the Waiting Stone, and I decide how long each one sits there. My favourite season.” *She smiles at you sidelong.* “You never have to wait, boy. I haven’t decided why. When I do, you may start.”`,
   },
   outfits: {
     winter2:
@@ -94,7 +94,7 @@ export const SEASONS_CHILIAN: SeasonWriting = {
         },
         {
           label: "Tell her to walk up; you’ll walk beside her",
-          reply: `“Walk.” *She says it like a word from a language she once spoke.* “Up the stair. On my own feet. After something.” *The water goes very still around her.* “Do you know what you’re asking, boy? I decided at fifteen I would never chase anything again.” *She looks up at the snow dying in the steam for a long moment.* “It isn’t chasing, is it, if it’s an hour away and I’m back by dawn.” *She climbs out, dripping, and stamps her bare feet into her slippers with tremendous dignity.* “Beside me, then. Not behind. And if I howl, you’ll tell everyone it was you.”`,
+          reply: `“Walk.” *She says it like a word from a language she once spoke.* “Up the stair. On my own feet. After something.” *The water goes very still around her.* “Do you know what you’re asking, boy? I decided at fifteen I would never chase anything again.” *She looks up at the snow dying in the steam for a lazy, deliberate while.* “It isn’t chasing, is it, if it’s an hour away and I’m back by dawn.” *She climbs out, dripping, and stamps her bare feet into her slippers with tremendous dignity.* “Beside me, then. Not behind. And if I howl, you’ll tell everyone it was you.”`,
         },
       ],
       close: `*Much later, back under the black fox, she is still warm from laughing, and her hair is still wet with snow gone to water.* *The braziers burn down to a red glow. The wind gives up at the shutters.* *At dawn there is a little heap of melting snow in an empty cup by the bed, where she put it to keep, and the Demoness of the Gorge is asleep with her cold nose in your neck, entirely satisfied.*`,
@@ -167,7 +167,7 @@ export const SEASONS_CHILIAN: SeasonWriting = {
       answers: [
         {
           label: "Tell them at his grave, and honour him",
-          reply: `“At his grave.” *She looks at you as if you had suggested she climb the rim in her slip.* “Stand before the whole Seven Lantern House and say: I made you. He was my man. He did it beautifully.” *She is silent a long time.* “They’d draw their swords. Some of them would weep. One of them would try to kill me, and I’d have to let him, a little, out of respect.” *She smooths the letter flat on her knee.* “He deserves a eulogy from someone who knew the work. Fine. I’ll go up. You’ll stand behind me and look frightening.” *A small smile.* “And they’ll still hate me after. That’s the best part.”`,
+          reply: `“At his grave.” *She looks at you as if you had suggested she climb the rim in her slip.* “Stand before the whole Seven Lantern House and say: I made you. He was my man. He did it beautifully.” *She stretches, slow as steam, and takes her time about answering.* “They’d draw their swords. Some of them would weep. One of them would try to kill me, and I’d have to let him, a little, out of respect.” *She smooths the letter flat on her knee.* “He deserves a eulogy from someone who knew the work. Fine. I’ll go up. You’ll stand behind me and look frightening.” *A small smile.* “And they’ll still hate me after. That’s the best part.”`,
         },
         {
           label: "Never tell; a trusted enemy is priceless",

@@ -1,6 +1,7 @@
 import { bondEntry } from "../game/bondLadder";
 import { heartsFromBond } from "../game/hearts";
 import { IDLE_NEEDS } from "./companions/idleNeeds";
+import { REST_SCENES, REST_SHARED } from "./companions/restScenes";
 import { composeGiftReply } from "./giftReplies";
 import { bondScenePace, installTalkPassedCheck, talkOutgrown, talkWaitsForCostar, type TalkPassed } from "../game/bondPacing";
 import {
@@ -2854,7 +2855,7 @@ export function getDynamicConversationBeat(
     const talk = (COMPANION_TALKS[companion.id] ?? []).find((t) => t.id === lastId);
     const moment = (COMPANION_MOMENTS[companion.id] ?? []).find((m) => m.id === lastId) ?? (lastId ? dreamBeatById(state, companion.id, lastId) ?? undefined : undefined);
     const title = talk?.title ?? moment?.title;
-    const ending = talk?.conclusion ?? (moment ? `A quiet moment with ${companion.name}.` : null);
+    const ending = talk?.conclusion ?? (moment ? momentClosing(companion, moment) : null);
     if (beatStep > 0 && title && ending) {
       return {
         episodeId: lastId!,
@@ -3038,23 +3039,23 @@ function restBeat(companion: Companion, text: string, nextGoalHint: string, note
   };
 }
 
-/** Between talks: a glimpse of their day instead of a notice (one a day, the same all day). */
+/** Between talks: a glimpse of their day instead of a notice (one a day, the same all day). Their own glimpses
+ *  (companions/restScenes.ts) alternate day by day with the sect's, so the same one seldom comes back within a week. */
 function restVignette(c: Companion, day: number): string {
   const m = c.gender === "male";
-  const [they, them, their] = m ? ["he", "him", "his"] : ["she", "her", "her"];
-  const They = m ? "He" : "She";
-  const n = c.name;
-  const scenes = [
-    `*${n} is deep in ${their} own day. ${They} catches your eye across the courtyard and lifts a hand: later.*`,
-    `*You find ${n} in the middle of something that won't wait. ${They} doesn't stop, but ${they} makes room for you to stand beside ${them} while ${they} works.*`,
-    `*${n} has nothing new to tell you yet, and says so with a look. The quiet between you is an easy one.*`,
-    `*${n} walks with you as far as the next gate, talking of small things, and leaves the large ones for another day.*`,
-    `*${n} is dozing in the sun, or pretending to. One eye opens when your shadow falls across ${them}, and closes again, content.*`,
-    `*${n} is somewhere on the mountain with ${their} thoughts. Word comes back by a passing disciple: ${they} knows you looked.*`,
-  ];
-  let h = day;
+  const fill = (s: string) =>
+    s
+      .replace(/\{n\}/g, c.name)
+      .replace(/\{They\}/g, m ? "He" : "She")
+      .replace(/\{they\}/g, m ? "he" : "she")
+      .replace(/\{them\}/g, m ? "him" : "her")
+      .replace(/\{their\}/g, m ? "his" : "her");
+  let h = 0;
   for (const ch of c.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return scenes[h % scenes.length];
+  const own = REST_SCENES[c.id] ?? [];
+  const d = day + h;
+  if (own.length && d % 2 === 0) return own[(d / 2) % own.length];
+  return fill(REST_SHARED[(Math.floor(d / 2) + h) % REST_SHARED.length]);
 }
 
 /** The next everyday moment they haven't shared with you yet (each plays once). */
@@ -3090,8 +3091,22 @@ function momentEpisode(companion: Companion, m: CompanionMoment): StoryEpisodeDe
         })),
       },
     ],
-    conclusionSummary: `A quiet moment with ${companion.name}.`,
+    conclusionSummary: momentClosing(companion, m),
   };
+}
+
+/** How an everyday moment closes: a line that files it in their book (game/companionBook.ts keeps it), varied by moment. */
+function momentClosing(c: Companion, m: CompanionMoment): string {
+  const their = c.gender === "male" ? "his" : "her";
+  let h = 0;
+  for (const ch of m.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const forms = [
+    `A page for ${c.name}’s book: “${m.title}”.`,
+    `Pressed into ${their} book like a leaf between pages: “${m.title}”.`,
+    `${c.name}’s book keeps this one: “${m.title}”.`,
+    `Ink for ${their} book, while it is still wet: “${m.title}”.`,
+  ];
+  return forms[h % forms.length];
 }
 
 /** Talks that only open after a rebirth (echo talks). They are listed first, so "what's next" must skip

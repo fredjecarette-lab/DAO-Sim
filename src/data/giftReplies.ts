@@ -15,34 +15,42 @@ export const GIFT_ACTIONS: Record<TailoredGiftKey, string[]> = {
   qiPill: [
     `*{name} rolls the {short} between two fingers, feeling the Qi hum against {her} skin.*`,
     `*{name} holds the {short} up to the light as if checking it for flaws, and finds none.*`,
+    `*{name} sniffs the {short} the way an alchemist would, and nods at whoever rolled it.*`,
   ],
   lotusIncense: [
     `*{name} lifts the {short} to {her} face and breathes in the lotus smoke before it is even lit.*`,
     `*{name} turns the incense cone in {her} palm, and the room already smells faintly of velvet lotus.*`,
+    `*{name} sets the {short} on the sill, where the ridge wind will carry the smoke down toward the Spirit Vein.*`,
   ],
   lotus: [
     `*{name} cups the {short} carefully; its petals are still cool from the snowline.*`,
     `*{name} brushes a fingertip over the white petals of the {short}, very gently.*`,
+    `*{name} floats the {short} in a cup of water, as the snowline shrines do, so it keeps another week.*`,
   ],
   orchid: [
     `*{name} takes the {short} by its dark stem, and the crimson petals catch the lamplight like blood in water.*`,
     `*{name} tucks the {short} behind {her} ear without asking whether {she} should.*`,
+    `*{name} stands the {short} in an empty ink pot, the only vase in reach, and turns it until it faces {her}.*`,
   ],
   ginseng: [
     `*{name} weighs the {short} in {her} hand, the gnarled root heavy and warm with old Qi.*`,
     `*{name} sniffs the {short} and raises an eyebrow at its age.*`,
+    `*{name} counts the rings on the {short}’s neck with a thumbnail, as herb-sellers do, and whistles softly at the number.*`,
   ],
   dewflower: [
     `*{name} holds the {short} up, and its petals glow faintly, as if they still remembered the moon.*`,
     `*{name} watches a drop of night dew roll from the {short} onto {her} wrist.*`,
+    `*{name} shades the {short} with {her} sleeve; dewflowers close in strong sun, and {she} wants this one open a little longer.*`,
   ],
   flameberry: [
     `*{name} pops one {short} into {her} mouth before you can stop {him}, and {her} eyes water at the heat.*`,
     `*{name} rolls the {short} across {her} palm; it is warm as a coal.*`,
+    `*{name} holds the {short} by its stem at arm’s length like a live coal, and laughs at {her} own caution.*`,
   ],
   grass: [
     `*{name} takes the bundle of {short} and, without thinking, begins braiding two of the blades.*`,
     `*{name} breathes in the green smell of the {short}.*`,
+    `*{name} sets a blade of the {short} between {her} lips and blows, and it shrills like a reed pipe across the courtyard.*`,
   ],
 };
 
@@ -88,7 +96,7 @@ const OWN: Record<string, Record<Taste, OwnLine[]>> = {
     neutral: [
       `“Huh. Three cups, maybe. Four if somebody’s desperate. I’m keeping it anyway, it’s from you.”`,
       `“I don’t know what it’s for. I’ll find out who does. Then I’ll know something they don’t.”`,
-      `“You didn’t hear it from me, but I’d have liked tea more. I’ll keep it. Thank you. Really.”`,
+      `“Between you and me, I’d have liked tea more. Five cups of it. I’ll keep this anyway. Thank you. Really.”`,
     ],
   },
   waner: {
@@ -178,7 +186,7 @@ const OWN: Record<string, Record<Taste, OwnLine[]>> = {
   },
   shenlian: {
     loved: [
-      `“Trying to raise my pulse, little Sovereign? It’s working. Don’t let it go to your head; let it go somewhere more useful.”`,
+      `“Trying to raise my pulse, little Sovereign? It’s working. Clinically speaking, your timing is excellent.”`,
       `“Mm. Exactly the right dose. Did you take my history behind my back, child?”`,
       { t: `“Bring me this again and I’ll have to examine you thoroughly. Teacher’s orders. Tonight.”`, after: 4 },
     ],
@@ -515,33 +523,33 @@ const REGISTER: Record<string, Register> = {
 /** What she says, by register and taste (women). */
 const SPOKEN: Record<Exclude<Register, "hearty">, Record<Taste, string[]>> = {
   terse: {
-    loved: [`“Right one.”`, `“Good. Keeping it.”`, `“You knew.” *A nod.* “Fine.”`],
+    loved: [`“Right one.”`, `“Keeping it. Don’t ask where.”`, `“You looked. Not guessed. Looked.” *A nod.* “Fine.”`],
     liked: [`“Useful.”`, `“Fine. Thank you.”`, `“It’ll do. Better than do.”`],
-    neutral: [`“Odd.”`, `“Not mine. Kept anyway.”`, `“Hm. I’ll find a use.”`],
+    neutral: [`“Odd.”`, `“Not mine. Kept anyway.”`, `“Hm. Something will need it.”`],
   },
   formal: {
-    loved: [`“This is exactly right. I am grateful.”`, `“You chose with uncommon care. I noticed.”`, `“I will keep this close. That is not said lightly.”`],
+    loved: [`“This is exactly right. I am grateful.”`, `“You chose with uncommon care. I noticed.”`, `“I will keep this close. That is not said lightly.”`, `“You could not have known. And yet.”`],
     liked: [`“A considered gift. Thank you.”`, `“Well chosen. I shall use it.”`, `“Acceptable. More than acceptable.”`],
     neutral: [`“An unusual choice. It is accepted.”`, `“I do not know its purpose. I will learn it.”`, `“Thank you. The thought is what I shall keep.”`],
   },
   playful: {
     loved: [`“You remembered. How dangerous of you.”`, `“My favourite. You’re spoiling me, and I refuse to make you stop.”`, `“Careful. Keep this up and I’ll have to thank you properly.”`],
-    liked: [`“Pretty. Almost as pretty as the giver.”`, `“You’re getting good at this. Should I be worried?”`, `“Mm. I’ll find a use for it. And for you.”`],
+    liked: [`“Pretty. Almost as pretty as the giver.”`, `“You’re getting good at this. Should I be worried?”`, `“Mm. A {short}. I can think of three uses already, and only one is proper.”`],
     neutral: [`“How curious. I’ll keep it for the story.”`, `“Not quite my taste. You are, though.”`, `“An odd little thing. I’ll make it interesting.”`],
   },
   warm: {
     loved: [`“You remembered! It’s going where I can see it every day.”`, `“Oh... this is perfect. Thank you. Truly.”`, `“Nearly as good as {fav}. Nearly.”`],
     liked: [`“That’s lovely. I’ll think of you when I use it.”`, `“Thank you! Just what I needed today.”`, `“You’re sweet. Sweeter than this, even.”`],
-    neutral: [`“I’m not sure what it’s for, but I love that you thought of me.”`, `“A gift is a gift. Thank you.”`, `“I’ll find it a good home.”`],
+    neutral: [`“I’m not sure what it’s for, but I love that you thought of me.”`, `“A {short}! I’ll ask the old herb books what it’s good for.”`, `“I’ll find it a good home.”`],
   },
 };
 
 /** His words (sworn brothers), by register and taste. */
 const SPOKEN_MALE: Record<"terse" | "formal" | "hearty", Record<Taste, string[]>> = {
   terse: {
-    loved: [`“Good. Right one.”`, `“Didn’t expect that. Thank you.”`, `“That’s a good one. Noted.”`],
+    loved: [`“Good. Right one.”`, `“Didn’t expect that. Thank you.”`, `“That’s a good one. I’ll carry it.”`],
     liked: [`“Useful. Thanks.”`, `“It’ll serve.”`, `“Good.”`],
-    neutral: [`“Not sure what it’s for. I’ll keep it.”`, `“Thanks.”`, `“Odd. I’ll find a use.”`],
+    neutral: [`“Not sure what it’s for. I’ll keep it.”`, `“Thanks.”`, `“Odd. The road’ll find it a use.”`],
   },
   formal: {
     loved: [`“A gift well chosen. I am in your debt.”`, `“You read my tastes better than I do. I am grateful.”`, `“Exquisite. I shall not forget it.”`],
@@ -549,46 +557,50 @@ const SPOKEN_MALE: Record<"terse" | "formal" | "hearty", Record<Taste, string[]>
     neutral: [`“An unexpected gift. I shall study it.”`, `“Not my usual, but I am grateful for the thought.”`, `“I shall find its place.”`],
   },
   hearty: {
-    loved: [`“Now this is a gift! I owe you a drink. Several.”`, `“Ha! You know me too well.”`, `“Exactly right! Thank you!”`],
+    loved: [`“Now this is a gift! I owe you a drink. Several.”`, `“Ha! You know me too well.”`, `“A {short}! I’ll be insufferable about this all week.”`],
     liked: [`“Good stuff! I’ll put it to work.”`, `“Practical. I like that.”`, `“Thanks! That’ll come in handy.”`],
-    neutral: [`“Not my usual, but I won’t say no.”`, `“Huh! I’ll find a use for it.”`, `“Thanks all the same!”`],
+    neutral: [`“Not my usual, but I won’t say no.”`, `“Huh! I’ll work out what it’s for. Probably.”`, `“Thanks all the same!”`],
   },
 };
 
-/** Her unspoken thought, by register and taste. */
+/** Her unspoken thought, by register and taste (every gift draws one, so each cell holds several). */
 const THOUGHTS: Record<Register, Record<Taste, string[]>> = {
   terse: {
-    loved: [`Right gift. Right man. Dangerous.`, `He got it right. I won’t forget that.`],
-    liked: [`He pays attention. I noticed.`],
-    neutral: [`Wrong gift, right thought. Fine.`],
+    loved: [`Right gift. Right man. Dangerous.`, `He got it right. I won’t forget that.`, `{short}. He didn’t ask. He knew.`],
+    liked: [`He pays attention. I noticed.`, `Small thing. Kept it anyway. Don’t think about why.`],
+    neutral: [`Wrong gift, right thought. Fine.`, `He doesn’t know me yet. He’s learning faster than most.`],
   },
   formal: {
-    loved: [`He knew. I did not tell him, and he knew.`, `Every time he gets it right, it is harder to pretend I am not keeping count.`],
-    liked: [`His care is steady. I am beginning to rely on it.`],
-    neutral: [`An odd choice, but he chose it for me, which is not nothing.`],
+    loved: [`He knew. I did not tell him, and he knew.`, `Every time he gets it right, it is harder to pretend I am not keeping count.`, `I shall put the {short} where I see it at dawn. That is the whole of my ceremony.`],
+    liked: [`His care is steady. I am beginning to rely on it.`, `Where I was raised, gifts were moves in a game. This one is only a gift. I keep checking.`],
+    neutral: [`An odd choice, but he chose it for me, which is not nothing.`, `I do not understand the {short}. I understand the hand that held it out.`],
   },
   playful: {
-    loved: [`He remembers everything I like. I’m going to be impossible about this.`, `I will not smile. I will not smile. ...I smiled.`],
-    liked: [`He’s sweet. Dangerous, but sweet.`],
-    neutral: [`It’s not the gift. It’s that he thought of me at all.`],
+    loved: [`He remembers everything I like. I’m going to be impossible about this.`, `I will not smile. I will not smile. ...I smiled.`, `I’ll pretend to forget who gave me the {short}. For about an hour.`],
+    liked: [`He’s sweet. Dangerous, but sweet.`, `Not my favourite. Close. He’s getting warmer, and he knows it.`],
+    neutral: [`It’s not the gift. It’s that he thought of me at all.`, `A {short}. I’ll turn it into a story he regrets.`],
   },
   warm: {
-    loved: [`I want to tell everyone. I won’t. I’ll just smile until they ask.`, `He listens. Not many people do.`],
-    liked: [`His kindness is so steady I keep forgetting to be surprised by it.`],
-    neutral: [`Even a small thing from him warms the day.`],
+    loved: [`I want to tell everyone. I won’t. I’ll just smile until they ask.`, `He listens. Not many people do.`, `I’ll write today down: the day, the {short}, and his face when he held it out.`],
+    liked: [`His kindness is so steady I keep forgetting to be surprised by it.`, `I’ll use the {short} tomorrow and think of the hand it came from.`],
+    neutral: [`Even a small thing from him warms the day.`, `I don’t know what the {short} is for. I’ll ask the books. Then I’ll ask him.`],
   },
   hearty: {
-    loved: [`Following him makes every fight worth it.`],
-    liked: [`He looks after his people. That’s why we’d follow him anywhere.`],
-    neutral: [`Odd gift. Still, he thought of me. That counts.`],
+    loved: [`Following him makes every fight worth it.`, `A {short}! The training yard will be sick with envy.`],
+    liked: [`He looks after his people. That’s why we’d follow him anywhere.`, `Practical. A man who gives practical gifts means to keep you alive.`],
+    neutral: [`Odd gift. Still, he thought of me. That counts.`, `No idea what a {short} is for. I’ll find out by using it wrong.`],
   },
 };
 const THOUGHTS_MALE: Record<"terse" | "formal" | "hearty", Record<Taste, string[]>> = {
-  terse: { loved: [`He looks after his own. That’s why we follow.`], liked: [`Good man. Good gift.`], neutral: [`Odd gift. Still, he thought of me.`] },
+  terse: {
+    loved: [`He looks after his own. That’s why we follow.`, `Right one. Won’t forget it.`],
+    liked: [`Good man. Good gift.`, `He noticed what I use. Most don’t look.`],
+    neutral: [`Odd gift. Still, he thought of me.`, `Don’t know what it’s for. Know who it’s from. Enough.`],
+  },
   formal: {
-    loved: [`A lord who knows his people’s tastes knows their hearts. I am known.`],
-    liked: [`He looks after his people. That is rarer than power.`],
-    neutral: [`An odd choice. The thought behind it is not.`],
+    loved: [`A lord who knows his people’s tastes knows their hearts. I am known.`, `I have served men who gave gold to be thanked. He gave a {short} and did not wait to be.`],
+    liked: [`He looks after his people. That is rarer than power.`, `Well chosen. I shall note it, as I note everything worth keeping.`],
+    neutral: [`An odd choice. The thought behind it is not.`, `I shall find the {short} a purpose. He found one for me.`],
   },
   hearty: THOUGHTS.hearty,
 };

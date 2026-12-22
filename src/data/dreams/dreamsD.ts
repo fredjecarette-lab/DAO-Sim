@@ -451,7 +451,7 @@ export const DREAMS_D: Record<string, Dream> = {
     title: "The Tower That Catches Thunder",
     goal: "To raise a lightning tower on Cloudpeak's highest crag and catch Heaven's thunder herself, so the storms that marked her temper the sect's blades instead.",
     opening:
-      "*The night after Forty-Two, a storm rolls in from the north-west and Qin Shuang is on the roof of the Martial Arena before the first drop falls. You climb up after her. She doesn't look round.* “I was seven, practising in the yard. It came down out of a clear sky and hit me, and when I woke up I had this.” *She touches the back of her neck, where the scar begins.* “I used to think one day I'd beat it. You can't beat lightning. I checked.” *Thunder rolls. Her grin flashes white.* “But you can catch it. A rod on the high crag. A tower under it. Every bolt Heaven throws, down into the forge, and every blade on this mountain tempered in it.” *She looks at you at last, scarlet.* “Heaven's thrown thunder at me my whole life. I want to keep some. You're helping. That's not a question.” *A beat.* “…It's a little bit a question.”",
+      "*The night after Forty-Two, a storm rolls in from the north-west and Qin Shuang is on the roof of the Martial Arena before the first drop falls. You climb up after her. She doesn't look round.* “I was seven, practising in the yard. It came down out of a clear sky and hit me, and when I woke up I had this.” *She touches the back of her neck, where the scar begins.* “I used to think one day I'd beat it. You can't beat lightning. I checked.” *Thunder rolls. Her grin flashes white.* “But you can catch it. A rod on the high crag. A tower under it. Every bolt Heaven throws, down into the forge, and every blade on this mountain tempered in it.” *She looks at you at last, scarlet.* “Heaven's thrown thunder at me my whole life. I want to keep some. You're helping. That's not a question.” *Her fingers drum on the hilt.* “…It's a little bit a question.”",
     steps: [
       {
         title: "A Rod to Scrape the Clouds",
@@ -551,7 +551,7 @@ export const DREAMS_D: Record<string, Dream> = {
             label: "Admire her fierce new hairstyle",
             prompt: "I like the new style. Very fierce. Very thunder.",
             reply:
-              "*She grabs the end of her braid, sees it, and makes a noise like a kettle.* “My HAIR.” *A beat.* “…It does look fierce.” *She sits down and unbraids it with enormous dignity.* “It was a sacrifice. To the rod. That counts as a battle wound.”",
+              "*She grabs the end of her braid, sees it, and makes a noise like a kettle.* “My HAIR.” *Thunder mutters in her sabre.* “…It does look fierce.” *She sits down and unbraids it with enormous dignity.* “It was a sacrifice. To the rod. That counts as a battle wound.”",
             thought: "A battle wound. I'm keeping it short. It's fierce. He said so.",
           },
           {
@@ -713,7 +713,7 @@ export const DREAMS_D: Record<string, Dream> = {
             label: "Tell her to leave it: she caught lightning",
             prompt: "You look like a woman who caught lightning. Because you did. Leave it.",
             reply:
-              "*She stops fighting it.* *She looks at herself in a polished shield on the wall for a long moment, hair standing out like a crown.* “…I did, didn't I.” *She turns and walks into the dining hall exactly like that, chin up, and nobody laughs.*",
+              "*She stops fighting it.* *She looks at herself in a polished shield on the wall for a whole storm’s worth, hair standing out like a crown.* “…I did, didn't I.” *She turns and walks into the dining hall exactly like that, chin up, and nobody laughs.*",
             thought: "I walked in with my hair standing up and nobody laughed. They looked at me like I was the storm.",
           },
           {
@@ -1083,7 +1083,7 @@ export const DREAMS_D: Record<string, Dream> = {
             label: "Sit beside her and say nothing",
             prompt: "Sit down beside her and hold your hands out to the fire, saying nothing.",
             reply:
-              "*After a long while she speaks, low.* “Six. Same as I was.” *Sniff.* “Lu gave me his, my first winter out. Too big.” *She looks at the sleeping girl.* “Grew into them.”",
+              "*After the length of a tracker’s wait she speaks, low.* “Six. Same as I was.” *Sniff.* “Lu gave me his, my first winter out. Too big.” *She looks at the sleeping girl.* “Grew into them.”",
             thought: "Gave away Lu's mittens. Kid's six. She'll grow into them. Good.",
           },
           {
@@ -1367,7 +1367,7 @@ export const DREAMS_D: Record<string, Dream> = {
         ask: "Stones for ninety-nine plum saplings, carts and good southern soil, hauled all the way into the Wastes.",
         need: { kind: "stones" },
         scene:
-          "*The saplings come up from the south in four ox-carts, roots balled in sacking, with a cart of black soil behind them and a cart of water barrels behind that.* *The carters take one look at the Sword Tomb and refuse to go closer than the ridge, so Dugu Xue carries the first one down herself, in her arms, like a child.* *By noon Wastes villagers from the nearest settlement have drifted over to watch, then to help, because nobody can watch a woman in torn crimson silks dig ninety-nine holes alone without picking up a spade.* *A few of the older ones are Dugu: clan cousins, a widow who lost a son to the trial forty years ago. Nobody speaks of that. They dig.* *You plant the last sapling together at dusk, at the end of the row.* *She tamps the soil round it with her boot, then crouches and very carefully straightens a bent twig.* “There,” *she tells it.* “Now don't die. That's an order.” *She looks down the long row of thin grey sticks among the graves.* “Ninety-nine.” *She swallows.* “Looks like nothing.” *You tell her that is what everything looks like at the start.* *She laughs, leans against you, and for once doesn't argue.*",
+          "*The saplings come up from the south in four ox-carts, roots balled in sacking, with a cart of black soil behind them and a cart of water barrels behind that.* *The carters take one look at the Sword Tomb and refuse to go closer than the ridge, so Dugu Xue carries the first one down herself, in her arms, like a child.* *By noon Wastes villagers from the nearest settlement have drifted over to watch, then to help, because nobody can watch a woman in torn crimson silks dig ninety-nine holes alone without picking up a spade.* *A few of the older ones are Dugu: clan cousins, a widow who lost a son to the trial forty years ago. Nobody speaks of that. They dig.* *You plant the last sapling together at dusk, at the end of the row.* *She tamps the soil round it with her boot, then crouches and very carefully straightens a bent twig.* “There,” *she tells it.* “Now don't die. That's an order.” *She looks down the long row of thin grey sticks among the graves.* “Ninety-nine.” *She shifts her weight to the balls of her feet.* “Looks like nothing.” *You tell her that is what everything looks like at the start.* *She laughs, leans against you, and for once doesn't argue.*",
       },
       {
         title: "Waiting for Spring",
@@ -1661,7 +1661,7 @@ export const DREAMS_D: Record<string, Dream> = {
             label: "Kiss her palms, one and then the other",
             prompt: "Take her hands and kiss each palm.",
             reply:
-              "*She goes still.* *Then she lays her hands on your chest and leaves them there, rough and warm and smelling of soil.* “Sword hands,” *she murmurs.* “Growing hands too, now.” *She lets you pull her close.* “Both. Keep both.” *Her kiss is slow for once, and she doesn't grade it.*",
+              "*She cracks her knuckles one by one.* *Then she lays her hands on your chest and leaves them there, rough and warm and smelling of soil.* “Sword hands,” *she murmurs.* “Growing hands too, now.” *She lets you pull her close.* “Both. Keep both.” *Her kiss is slow for once, and she doesn't grade it.*",
             thought: "He kissed the hands that drove a sword through a two-hundred-year tablet. Like they're precious. They are, now.",
           },
           {

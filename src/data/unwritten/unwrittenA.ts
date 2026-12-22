@@ -320,7 +320,7 @@ export const UNWRITTEN_A: UnwrittenArc[] = [
             tone: "villain",
             label: "Tell her to keep the letter as evidence",
             prompt: "“Keep that letter, Saintess. One day you’ll want to lay it on the Grand Elder’s table.”",
-            reply: "*She studies the seal for a long moment.* “Point one: I will.” *Her voice is ice.* “Point two: he will not enjoy it.”",
+            reply: "*She studies the seal for the time frost takes to cross a cup.* “Point one: I will.” *Her voice is ice.* “Point two: he will not enjoy it.”",
             thought: "Evidence. He thinks like a judge. I am beginning to think like one too.",
           },
           {
@@ -342,7 +342,7 @@ export const UNWRITTEN_A: UnwrittenArc[] = [
             tone: "noble",
             label: "Let Lin Feng leave with his pride",
             prompt: "“The gate opens both ways, Lin Feng. Go home with your pride. That much you may keep.”",
-            reply: "*Qingxue watches him go, back very straight.* “You let him keep his pride.” *A beat.* “That was kinder than I would have been. I am not sure I approve.”",
+            reply: "*Qingxue watches him go, back very straight.* “You let him keep his pride.” *One breath, measured.* “That was kinder than I would have been. I am not sure I approve.”",
             thought: "He spared the boy in front of everyone. It made Lin Feng smaller than any blade could.",
           },
           {
@@ -407,7 +407,7 @@ export const UNWRITTEN_A: UnwrittenArc[] = [
         title: "Where Is the Monster?",
         sight: "Black, but slack, as if the wick has lost the flame’s scent",
         scene:
-          "*Wan'er arrives at your desk with her fan snapping open and shut like a temper.*\n\n“I went to watch.” *She drops into your chair; you take the other.* “Three ruined elders, darling. The aftermath is the best part. Disciples scattered, households sold off, a few dramatic breakdowns if one is lucky.” *The fan snaps shut.* “There was nothing. Their disciples have places in two other sects. Their debts to the rice merchants are paid. The youngest elder’s maids got a season’s wages and a letter of character. All anonymous. All with Cloudpeak’s seal on the money.”\n\n*She leans across the desk.*\n\n“You ruined three men like an artist and then tidied up after them like a housewife. Explain yourself.”\n\n*You tell her the elders were the target. The rest were bystanders.*\n\n“Bystanders.” *She tastes the word like a wine she cannot place.* “In my father’s house, bystanders were what you stood on to see better.” *She studies you for a long moment, and the purr goes out of her voice.* “Everyone else gets the saint. I was promised the monster underneath. I climbed a wall for him.” *She taps your chest with the closed fan.* “So where is he, my saint? Because the man I keep finding is worse. He’s decent, and he’s frighteningly good at it.”",
+          "*Wan'er arrives at your desk with her fan snapping open and shut like a temper.*\n\n“I went to watch.” *She drops into your chair; you take the other.* “Three ruined elders, darling. The aftermath is the best part. Disciples scattered, households sold off, a few dramatic breakdowns if one is lucky.” *The fan snaps shut.* “There was nothing. Their disciples have places in two other sects. Their debts to the rice merchants are paid. The youngest elder’s maids got a season’s wages and a letter of character. All anonymous. All with Cloudpeak’s seal on the money.”\n\n*She leans across the desk.*\n\n“You ruined three men like an artist and then tidied up after them like a housewife. Explain yourself.”\n\n*You tell her the elders were the target. The rest were bystanders.*\n\n“Bystanders.” *She tastes the word like a wine she cannot place.* “In my father’s house, bystanders were what you stood on to see better.” *She lets the pause run like an actress who knows the house is hers, and the purr goes out of her voice.* “Everyone else gets the saint. I was promised the monster underneath. I climbed a wall for him.” *She taps your chest with the closed fan.* “So where is he, my saint? Because the man I keep finding is worse. He’s decent, and he’s frighteningly good at it.”",
         options: [
           {
             tone: "villain",

@@ -85,7 +85,7 @@ export const DREAMS_B: Record<string, Dream> = {
             label: "Tell her the master's stride sets the measure",
             prompt: "It's my mountain. Make it thirty-one. Let everyone who enters measure themselves against me.",
             reply:
-              "*She narrows her eyes, then slowly smiles, sharp as a blade edge.* “Thirty-one. Your stride. So every challenger walks the master's pace before they fight.” *She scratches the new line into the dirt.* “That is arrogant.” *A beat.* “I like it. Do not tell anyone I said that.”",
+              "*She narrows her eyes, then slowly smiles, sharp as a blade edge.* “Thirty-one. Your stride. So every challenger walks the master's pace before they fight.” *She scratches the new line into the dirt.* “That is arrogant.” *She rolls her shoulder.* “I like it. Do not tell anyone I said that.”",
             thought: "Thirty-one paces, his stride. Every stranger who crosses it will be walking in his footsteps. That is terrible. That is exactly right.",
           },
         ],
@@ -330,7 +330,7 @@ export const DREAMS_B: Record<string, Dream> = {
             label: "Remind her the notice said anyone",
             prompt: "Your notice said anyone. No names asked. Not even Bai.",
             reply:
-              "*She is silent a long while.* “Anyone.” *She looks at the iron rim.* “I wrote that. I meant it for farm girls. It means them too.” *She exhales slowly.* “They are children. They did not sell anything.” *She folds the letter.* “They come. They lose like everyone else. And I chalk their losses with honour, even if I grind my teeth.”",
+              "*She plants her feet, and the silence becomes a stance.* “Anyone.” *She looks at the iron rim.* “I wrote that. I meant it for farm girls. It means them too.” *She exhales slowly.* “They are children. They did not sell anything.” *She folds the letter.* “They come. They lose like everyone else. And I chalk their losses with honour, even if I grind my teeth.”",
             thought: "My own rule, again. It binds me hardest. Good. A rule that does not bind its maker is not a rule. Three Bai children. I will be fair. I will be very fair.",
           },
           {
@@ -539,7 +539,7 @@ export const DREAMS_B: Record<string, Dream> = {
             label: "Tell her plainly what happened",
             prompt: "She borrowed a book on river law. Her pin fell out. I'll return it. That's the whole of it.",
             reply:
-              "*She looks at you a long moment, then sets the hairpin down.* “River law.” *A breath.* “I believe you. I always do. That's what irritates me.” *She smooths your sleeve.* “I'll return it myself, with a note recommending a better translation.” *A thin smile.* “And a reminder of clause three. Purely informational.”",
+              "*She weighs you as she weighs a secret: by the ounce, then sets the hairpin down.* “River law.” *A breath.* “I believe you. I always do. That's what irritates me.” *She smooths your sleeve.* “I'll return it myself, with a note recommending a better translation.” *A thin smile.* “And a reminder of clause three. Purely informational.”",
             thought: "Simple truth, plainly told. I could have audited it. I didn't need to. Two years ago I would never have believed a man about a hairpin. Now I believe him about everything.",
           },
           {
@@ -826,7 +826,7 @@ export const DREAMS_B: Record<string, Dream> = {
         ask: "Raise the Spirit Kitchen: twenty small mouths every morning, and nobody in her house is fed lukewarm anything.",
         need: { kind: "building", id: "spirit_kitchen" },
         scene:
-          "*The new kitchen has a low hearth and a row of little stools, and Su Tang is teaching six children to carry trays.* “Elbows in. Eyes on the cups, not on your feet. A good pourer is invisible.” *She hears herself and stops.* “No. Forget that. A good pourer is whatever she likes.” *The girl of six, carrying her first full teapot, trips on a stool, and the pot smashes across the flagstones.* *She freezes. She puts her arms over her head.* *Su Tang is on her knees beside her before you have moved.* “Hey. Hey.” *She takes the girl's hands down gently and turns her own wrists over, so the old burn scars show.* “See these? I dropped a pot when I was your age. The mistress held my hands on the stove so I'd remember. A friend stitched them for me after.” *Short. Very flat.* “In this kitchen, nobody gets hit. Nobody gets burned. We just make more tea.” *She stands and puts the kettle on again, humming, and after a long moment the girl starts picking up the pieces.* *Later Su Tang leans against you in the doorway.* “I didn't cry,” *she says.* “You didn't see me cry. That's the official record.”",
+          "*The new kitchen has a low hearth and a row of little stools, and Su Tang is teaching six children to carry trays.* “Elbows in. Eyes on the cups, not on your feet. A good pourer is invisible.” *She hears herself and stops.* “No. Forget that. A good pourer is whatever she likes.” *The girl of six, carrying her first full teapot, trips on a stool, and the pot smashes across the flagstones.* *She freezes. She puts her arms over her head.* *Su Tang is on her knees beside her before you have moved.* “Hey. Hey.” *She takes the girl's hands down gently and turns her own wrists over, so the old burn scars show.* “See these? I dropped a pot when I was your age. The mistress held my hands on the stove so I'd remember. A friend stitched them for me after.” *Short. Very flat.* “In this kitchen, nobody gets hit. Nobody gets burned. We just make more tea.” *She stands and puts the kettle on again, humming, and after three whole cups of tea the girl starts picking up the pieces.* *Later Su Tang leans against you in the doorway.* “I didn't cry,” *she says.* “You didn't see me cry. That's the official record.”",
       },
       {
         title: "Twenty Names in Teacups",
@@ -1557,7 +1557,7 @@ export const DREAMS_B: Record<string, Dream> = {
             label: "Tell her that's how she knows it's truly hers",
             prompt: "That's how you know it's yours. When someone sings it without knowing whose it is.",
             reply:
-              "*She watches the maid for a long moment.* “When it isn't mine any more.” *She laughs very softly.* “Every song I ever sang belonged to somebody else. Now one of mine belongs to a girl scrubbing pots, and she has no idea.” *She takes your arm and draws you away so as not to interrupt.* “That's the best fee I've ever been paid.”",
+              "*She watches the maid for the length of a slow refrain.* “When it isn't mine any more.” *She laughs very softly.* “Every song I ever sang belonged to somebody else. Now one of mine belongs to a girl scrubbing pots, and she has no idea.” *She takes your arm and draws you away so as not to interrupt.* “That's the best fee I've ever been paid.”",
             thought: "A maid humming my first movement over the pots. Twenty years of songs that were never mine, and now mine's become someone else's. That's the right way round at last.",
           },
           {

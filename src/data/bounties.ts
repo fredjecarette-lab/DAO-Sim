@@ -375,7 +375,7 @@ export const BOUNTY_POOL: BountyDraft[] = [
     minRealm: 0,
     giver: "hanfeng",
     title: "Meat for the Arena Pot",
-    text: "A full belly holds the line, kid. Bring fresh spirit game to the kitchen before the sparring lads chew through the bench.",
+    text: "Belly first, kid; courage comes after dinner. Bring fresh spirit game to the kitchen before the sparring lads chew through the bench.",
   },
   {
     id: "b_gather_cold_iron",

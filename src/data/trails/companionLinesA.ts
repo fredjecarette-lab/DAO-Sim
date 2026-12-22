@@ -26,7 +26,7 @@ export const TRAIL_LINES_A: Record<string, TrailCompanionLines> = {
     open: "One: the seal is genuine. Two: the riddles are crude. Three: I will solve them before you.",
     hints: [
       "One: read the second line. Two: it means {place}. Three: obviously.",
-      "{place}. Do not look at me like that, Sect Master {surname}; I am rarely wrong.",
+      "{place}. One: I checked twice. Two: I am rarely wrong. Three: go.",
     ],
     finish:
       "The last riddle brings you to a frozen waterfall on Azure Peak, where a casket sits sealed in the ice behind the falling curtain. Su Qingxue draws her sword, cuts once, and the ice parts like silk. You lift the lid together. “One: the trail was poorly written,” she says. “Two: you solved the last riddle first. Three…” She pauses, frost gathering on her lashes. “Three: I did not mind.” She lets her shoulder rest against yours, and does not move it away.",
@@ -135,7 +135,7 @@ export const TRAIL_LINES_A: Record<string, TrailCompanionLines> = {
   chilian: {
     open: "A sealed slip, boy? Hm. I buried a few of these myself, centuries ago. Break it. Impress me.",
     hints: [
-      "Hm. Even a boy could see it. {place}. Don’t make me say it twice.",
+      "Hm. Even a boy could see it. {place}. Go before I change my mind and take it myself.",
       "{place}, boy. I’ve hidden treasure there myself. Or somewhere much like it.",
     ],
     finish:

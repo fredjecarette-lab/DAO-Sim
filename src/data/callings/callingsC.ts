@@ -107,7 +107,7 @@ export const CALLINGS_C: Record<string, CallingLines> = {
     ],
     notice: {
       kills: "{n} beasts fallen to you. Frostveil’s hunters would kneel for such a tally. We will not kneel. We will, however, take note. That is all.",
-      gathered: "{n} gathered and brought in. We counted twice, to be certain. Adequate. More than adequate. Do not let it go to your head.",
+      gathered: "{n} gathered and brought in. We counted twice, to be certain. Adequate. More than adequate. The Jade Capital’s granaries never had so diligent a steward.",
       made: "{n} things made by your hand. We keep a craftsman for every need and would trade three of them for you. Do not repeat that.",
       level: "{skill} at {n}. We were informed in council and did not smile. Our ministers believe otherwise. They are mistaken. That is all.",
       ground: "Every creature of {place} yields to you. We have taken provinces with less thoroughness. We find it admirable, and faintly alarming.",
@@ -169,7 +169,7 @@ export const CALLINGS_C: Record<string, CallingLines> = {
       kills: "{n} beasts. Heard the count. Big number. You hold the wall out there. Good. Now come home and eat, little brother.",
       gathered: "{n} hauls. That’s a lot of carrying, little brother. Back sore? Sit. Stew’s ready. It’s always ready.",
       made: "{n} things made. Good hands, little brother. I made a pot once. Still use it. Yours will last like that.",
-      level: "{skill}, {n}. Steady work. No shortcuts. That’s how you build a wall, little brother. I’m proud. Don’t make me say it twice.",
+      level: "{skill}, {n}. Steady work. No shortcuts. That’s how you build a wall, little brother. I’m proud. Said it once. That’ll hold a while.",
       ground: "{place}. Every creature. Done. They’ll call it cruel. Folk there will sleep with the door open now. I know which is true.",
     },
     log: "{n} in your collection. Lot of keepsakes. Need a shelf? I’ll build one. Strong one. Knock twice, it holds.",

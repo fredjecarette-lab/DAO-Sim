@@ -40,7 +40,7 @@ export const SEASONS_MOQING: SeasonWriting = {
       },
       {
         label: "To see further than the stars were drawn",
-        reply: `*He is quiet a long while, his blindfolded face turned upwards.* “Further than they were drawn.” *His voice is very gentle.* “I saw the last page once, young master, long ago, and it frightened me into the dark.” *He finds your shoulder with unerring fingers and rests his hand there.* “You will see further than that page. I have suspected it since the night your star rose over these ruins.” *He lets his hand fall.* “Go on past it. Then come back and tell an old man what was there.”`,
+        reply: `*He tilts his head, listening to some sky only he can hear, his blindfolded face turned upwards.* “Further than they were drawn.” *His voice is very gentle.* “I saw the last page once, young master, long ago, and it frightened me into the dark.” *He finds your shoulder with unerring fingers and rests his hand there.* “You will see further than that page. I have suspected it since the night your star rose over these ruins.” *He lets his hand fall.* “Go on past it. Then come back and tell an old man what was there.”`,
       },
       {
         label: "That he finds a sky worth looking at",

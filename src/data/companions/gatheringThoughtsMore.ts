@@ -69,7 +69,7 @@ export const MORE_THOUGHTS: Record<
     ],
     male: [
       "Nothing irons out a week of sword-drills like boiling mountain water up to the chin.",
-      "Brother finally stopped frowning over the sect ledgers. About time he soaked his bones.",
+      "The Sect Master finally stopped frowning over the sect ledgers. About time he soaked his bones.",
       "Hot stone, cold plum wine and no assassins on the roof; a man could get spoiled.",
       "My old frontier ribs haven't felt this quiet in ten winters.",
       "Good to sit shoulder to shoulder without armour for once.",
@@ -105,7 +105,7 @@ export const MORE_THOUGHTS: Record<
     male: [
       "Give me the vanguard line and a clear target, and I will hold it till dawn.",
       "A clean campaign map and honest officers: this is how you win without bleeding your men dry.",
-      "Brother's instincts haven't missed a beat yet; I'll back this move with my blade.",
+      "The Sect Master's instincts haven't missed a beat yet; I'll back this move with my blade.",
       "Let the rival courts trade flowery edicts while we take the passes under their noses.",
       "Good council tonight; everyone spoke plain and nobody hid behind rank.",
     ],

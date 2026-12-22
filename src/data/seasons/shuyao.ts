@@ -89,7 +89,7 @@ export const SEASONS_SHUYAO: SeasonWriting = {
         },
         {
           label: "Say you’ll simply stop leaving the bed",
-          reply: `*She looks at you with perfect gravity for a long moment.* “The Sovereign proposes to neglect the Spirit Vein, the sect, the court and the realm.” *A pause.* “For a ghost.” *The silver bells on her dudou chime very faintly as she leans in, which you suspect she has arranged.* “This one should refuse. It would be irresponsible. Mei Ying would never let me hear the end of it.” *Her cool lips touch the corner of your mouth.* “This one refuses. Tomorrow. Tonight she is a lantern-maker’s daughter, and her father always said: when a customer offers to stay, you do not argue with him at the door.”`,
+          reply: `*She looks at you with perfect gravity for the length of a veil lifted.* “The Sovereign proposes to neglect the Spirit Vein, the sect, the court and the realm.” *A pause.* “For a ghost.” *The silver bells on her dudou chime very faintly as she leans in, which you suspect she has arranged.* “This one should refuse. It would be irresponsible. Mei Ying would never let me hear the end of it.” *Her cool lips touch the corner of your mouth.* “This one refuses. Tomorrow. Tonight she is a lantern-maker’s daughter, and her father always said: when a customer offers to stay, you do not argue with him at the door.”`,
         },
         {
           label: "Tell her not all quiet is guests leaving",
@@ -143,7 +143,7 @@ export const SEASONS_SHUYAO: SeasonWriting = {
         },
         {
           label: "Tell her the drowned aren’t the only ones lost",
-          reply: `*She looks at you a long while, the fan quite still.* “Lost.” *She weighs the word as she weighs a seam.* “You mean this one was still in the water. Even standing on the bank.” *She does not argue. That is how you know she agrees.* “Perhaps. Four hundred years of waiting is a kind of drowning. One goes on holding one’s breath out of habit.” *She lets out a long, slow breath, and the bells along her skin chime with it.* “…There. This one has let it go. You may fan me now. Ghosts tire, after a breath like that.”`,
+          reply: `*She inclines her head, an old courtesy, and waits, the fan quite still.* “Lost.” *She weighs the word as she weighs a seam.* “You mean this one was still in the water. Even standing on the bank.” *She does not argue. That is how you know she agrees.* “Perhaps. Four hundred years of waiting is a kind of drowning. One goes on holding one’s breath out of habit.” *She lets out a long, slow breath, and the bells along her skin chime with it.* “…There. This one has let it go. You may fan me now. Ghosts tire, after a breath like that.”`,
         },
       ],
       close: `*She falls asleep with the paper fan on your chest, which she has never done; ghosts do not sleep, she has told you many times, with perfect certainty.* *The curtains stay drawn against the summer. The bells go quiet.* *At dusk you wake to find her at the window in lace and cords and bells, holding a new lantern up to the low red light. Its seams are perfectly, deliberately crooked.*`,

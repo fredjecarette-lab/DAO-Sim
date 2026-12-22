@@ -161,7 +161,7 @@ export const DREAMS_F: Record<string, Dream> = {
             tone: "noble",
             label: "Tell her plainly where your heart is",
             prompt: "She writes warmly. I climb your terraces on foot. You know which of those means more.",
-            reply: "*The frost stops spreading.* *She studies you for a long moment over the rim of her own cup.* “I know.” *She sets the cup down.* “I knew before I froze the tea. I froze it anyway, because I wanted to, and I have so rarely let myself want anything that even this feels like a luxury.” *A small, rueful smile.* “Forgive me the cup. I will not apologise for the wanting.”",
+            reply: "*The frost stops spreading.* *She regards you with a century’s patience over the rim of her own cup.* “I know.” *She sets the cup down.* “I knew before I froze the tea. I froze it anyway, because I wanted to, and I have so rarely let myself want anything that even this feels like a luxury.” *A small, rueful smile.* “Forgive me the cup. I will not apologise for the wanting.”",
             thought: "On foot. Every time, on foot, all hundred and eight. Of course I know. I simply wished to hear it said.",
           },
           {
@@ -587,7 +587,7 @@ export const DREAMS_F: Record<string, Dream> = {
             tone: "noble",
             label: "Look away on purpose and answer first",
             prompt: "*You look away first, deliberately, and say:* My question to answer. Ask.",
-            reply: "*She stares at you, bird and all.* “You lost on purpose.” *She thinks about being offended and decides against it.* “Fine. Do you think they'll come?” *When you tell her yes, she studies you a long moment, then nods, and the bird on her head nods with her.* “Good. Then I'll believe it for one more night. On your word.”",
+            reply: "*She stares at you, bird and all.* “You lost on purpose.” *She thinks about being offended and decides against it.* “Fine. Do you think they'll come?” *When you tell her yes, she swirls her wine and watches you instead of the cup, then nods, and the bird on her head nods with her.* “Good. Then I'll believe it for one more night. On your word.”",
             thought: "He gave me the game so I could ask the only question I had. Grandmother never once lost to me. He lost kindly. I didn't know it could be done.",
           },
           {
@@ -1064,7 +1064,7 @@ export const DREAMS_F: Record<string, Dream> = {
             tone: "noble",
             label: "Tell her the charter is hers, and so are you",
             prompt: "It's your charter. Every word of it. And you know I'd rather hear your thoughts than anyone's.",
-            reply: "*She holds your gaze for a long moment, the seal still against her lips.* *Then she lowers it.* “I know.” *The 'I' is soft.* “I am being petty. It was a good point. I hate that it was a good point.” *She pulls the draft between you.* “Show me. I'll put it in. And I will think of you, not her, every time I read it.”",
+            reply: "*She regards you as she regards a weiqi board at dusk, the seal still against her lips.* *Then she lowers it.* “I know.” *The 'I' is soft.* “I am being petty. It was a good point. I hate that it was a good point.” *She pulls the draft between you.* “Show me. I'll put it in. And I will think of you, not her, every time I read it.”",
             thought: "Jealous over a clause. Eight years of statecraft and I sulked over a margin note. He didn't laugh. He reached for my hand instead.",
           },
           {
@@ -1244,7 +1244,7 @@ export const DREAMS_F: Record<string, Dream> = {
             tone: "noble",
             label: "Say the charter is working",
             prompt: "A child in the Lower Ward knows she has a voice. That's the charter working.",
-            reply: "*She sets down her brush.* “A child knows she has a voice.” *She looks at the petition for a long moment.* “When I was nineteen, I had a voice, a seal and a mother, and the court took all three.” *Her fingers rest on the careful characters.* “No one will take hers. I made sure of it. You helped me make sure.” *She picks up the brush again.* “I'm going to support the cats.”",
+            reply: "*She sets down her brush.* “A child knows she has a voice.” *She looks at the petition for a minister’s pause.* “When I was nineteen, I had a voice, a seal and a mother, and the court took all three.” *Her fingers rest on the careful characters.* “No one will take hers. I made sure of it. You helped me make sure.” *She picks up the brush again.* “I'm going to support the cats.”",
             thought: "I gave the city a voice and a child used it for cats. It is the most important petition I have ever received.",
           },
           {
@@ -1327,7 +1327,7 @@ export const DREAMS_F: Record<string, Dream> = {
       },
     ],
     courtGreetings: [
-      "*Feng Zhi does not look up from the weiqi board. She places a black stone and gestures at the seat across from her.* “Husband. We have left you the losing side, out of affection.” *A beat.* “And because I wanted to watch you lose it slowly.”",
+      "*Feng Zhi does not look up from the weiqi board. She places a black stone and gestures at the seat across from her.* “Husband. We have left you the losing side, out of affection.” *A stone, placed.* “And because I wanted to watch you lose it slowly.”",
       "“Stewardess Ling has cleared Our whole afternoon the moment your banner was seen on the canal.” *She taps her seal against your lips instead of hers.* “We did not ask her to. We have also not asked her to stop.”",
       "*She dismisses her attendants with one flick of her fingers the moment you enter, then crosses the observatory and steps into your arms.* “There. Now I can be pleased to see you.” *Her voice drops.* “The city has its guilds and its courts. I have you. I know which I would keep.”",
       "“The guilds have begun asking whether the Lord Protector will attend their meetings.” *She sets down a stone with a click.* “We told them you have more important business.” *A cool glance, warming.* “We meant Us.”",

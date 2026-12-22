@@ -37,7 +37,7 @@ export const SEASONS_HANFENG: SeasonWriting = {
       },
       {
         label: `That he counts the living, not only the dead`,
-        reply: `*He doesn’t say anything for a long time. The gourd stays on his hip, untapped.* *Your lantern goes up past Lu Chen’s and Bai Ruoxi’s and the row of pups, and he watches it all the way into the mist.* “Thirty-one,” *he says at last, rough.* “I’ll always count ’em. Can’t help it.” *He wipes his nose on his sleeve.* “But I reckon there’s room for a longer list on the other side of the ledger. Heh. You’re on it, Commander. Top line.”`,
+        reply: `*He looks at you the way old soldiers look at new recruits, and then at the road. The gourd stays on his hip, untapped.* *Your lantern goes up past Lu Chen’s and Bai Ruoxi’s and the row of pups, and he watches it all the way into the mist.* “Thirty-one,” *he says at last, rough.* “I’ll always count ’em. Can’t help it.” *He wipes his nose on his sleeve.* “But I reckon there’s room for a longer list on the other side of the ledger. Heh. You’re on it, Commander. Top line.”`,
       },
     ],
     close: `*Auntie Pan brings the ribs at last, and you eat them on the terrace wall while the lanterns climb.* *On the road home he presses something into your hands: a battered tin lantern on a spear hook, its glass cracked.* “Carried it twenty years. Legion issue. Never lit it once.” *He taps the gourd twice.* “Hang it at the gate. So I can find my way in.”`,

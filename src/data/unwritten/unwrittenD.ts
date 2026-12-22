@@ -428,7 +428,7 @@ export const UNWRITTEN_D: UnwrittenArc[] = [
           "“It fell,” *she says.* “I felt it go, like a hairpin coming loose.” *She does not look up.* “You told me what was there. Tell me what is there now. We would prefer it in writing, but We will accept it said.”\n\n" +
           "*You look. Where the red silk hung there is a thread still, finer than any Script spins, and it has taken a colour of its own: violet, the shade of the sky over the harbour a breath before the stars come out. The same as yours. It runs down no stair to anyone. It leans toward you, and nothing drew it there.*\n\n" +
           "“Violet,” *you say.* “No one decreed it. No one can revoke it.”\n\n" +
-          "*She is silent a long while. Then she sets her jade seal in the centre of the empty board, neither black nor white.*\n\n" +
+          "*She lets the silence lie like a stone placed on the board. Then she sets her jade seal in the centre of the empty board, neither black nor white.*\n\n" +
           "“My father exiled me. Heaven wrote me a rescue.” *Her voice drops, all the way to ‘I’.* “This is the first thing in my life that nobody else decided.”\n\n" +
           "*She rises and stops a breath from you, and this time no one knocks. Still she does not close the distance.* “Not tonight,” *she murmurs.* “Let me savour owning something no one can take.”",
         options: [

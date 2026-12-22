@@ -36,7 +36,7 @@ export const SEASONS_YANFEIYAN: SeasonWriting = {
     wishes: [
       {
         label: "For Cloudpeak: that every cart arrives on time",
-        reply: `*He barks a laugh into the wind.* “Every cart. On time.” *He shakes his head.* “Most soldierly wish I ever heard from a lord. Ministers wish for glory. You wish for supply lines.” *He looks down the road of lights.* “I’ll hold you to it. Full granaries, roads kept, every quartermaster honest or hanged.” *A beat.* “Joke. Mostly.” *He claps your shoulder.* “It’s a good wish. A sect that eats is a sect that holds.”`,
+        reply: `*He barks a laugh into the wind.* “Every cart. On time.” *He shakes his head.* “Most soldierly wish I ever heard from a lord. Ministers wish for glory. You wish for supply lines.” *He looks down the road of lights.* “I’ll hold you to it. Full granaries, roads kept, every quartermaster honest or hanged.” *His jaw sets.* “Joke. Mostly.” *He claps your shoulder.* “It’s a good wish. A sect that eats is a sect that holds.”`,
       },
       {
         label: "For your Dao: to carry what you sign",
@@ -44,10 +44,10 @@ export const SEASONS_YANFEIYAN: SeasonWriting = {
       },
       {
         label: "For him: a wish of his own, for once",
-        reply: `*He stops dead.* “For me.” *He’s quiet a long time, looking down the road.* “Never had one of those. Somebody wishing for me.” *His ruined voice drops.* “All right. There’s a thing. Someday, when the legion’s grey and fed and doesn’t need me: a field below the Gate. Eight hundred rows. Harvest to whoever’s hungry.” *He clears his throat hard.* “Don’t tell Tie Shan. He’ll want to build a wall round it.”`,
+        reply: `*He stops dead.* “For me.” *He stands at ease and says nothing, a marshal waiting for the last runner, looking down the road.* “Never had one of those. Somebody wishing for me.” *His ruined voice drops.* “All right. There’s a thing. Someday, when the legion’s grey and fed and doesn’t need me: a field below the Gate. Eight hundred rows. Harvest to whoever’s hungry.” *He clears his throat hard.* “Don’t tell Tie Shan. He’ll want to build a wall round it.”`,
       },
     ],
-    close: `*On the way home he’s quiet a long while, and then he unhooks something from his pack and hands it over without looking: a dented tin field lantern, the old legion kind, its cracked glass mended with wire.* “From the Gate. Lit the south road nineteen nights.” *He clears his throat.* “Light it any night you’re waiting on someone. Noted. Carry on.”`,
+    close: `*On the way home he rubs the old rope-burn on his wrist, a habit from the Iron Gate, and then he unhooks something from his pack and hands it over without looking: a dented tin field lantern, the old legion kind, its cracked glass mended with wire.* “From the Gate. Lit the south road nineteen nights.” *He clears his throat.* “Light it any night you’re waiting on someone. Noted. Carry on.”`,
     keepsake: {
       name: "Yan Feiyan’s Road Lantern",
       desc: "A dented tin field lantern of the Northern Iron Legion, its cracked glass mended with wire. It lit the south road at the Iron Gate for nineteen nights, waiting for carts that never came.",

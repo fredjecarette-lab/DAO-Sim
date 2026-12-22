@@ -25,7 +25,7 @@ import { smallArt } from "../../utils/smallArt";
 import { haptic } from "../../utils/haptics";
 import { InkIcon, Stagger, cx } from "../ui";
 import { ConcordScene, CONCORD_STYLE } from "./ConcordScene";
-import { MemberSeals, PairPortraits } from "./ConcordParts";
+import { MarriedGround, MemberSeals } from "./ConcordParts";
 import { blockWords, costWords, KIND_GLYPH, KIND_ORDER, KIND_TITLE, maidenGlyph, maidenInk, nameOf, namesOf, pairKey, sceneArt, sceneState, type SceneState } from "./concordView";
 
 /**
@@ -141,7 +141,7 @@ export const ConcordHall: React.FC<{
         {/* The court's painting, its weight and rank beneath. */}
         <section className="relative">
           <div className="relative aspect-video w-full overflow-hidden">
-            {hero && <img src={hero} alt="" decoding="async" className={cx("absolute inset-0 h-full w-full object-cover", !courtSeen && "cc-hero-locked")} />}
+            {hero && <img src={hero} alt="" decoding="async" className={cx("absolute inset-0 h-full w-full object-cover", !courtSeen && "cc-veil")} />}
             <span aria-hidden className="cc-hero-fade absolute inset-0" />
             {!courtSeen && (
               <span className="cs-dark absolute inset-0 grid place-items-center">
@@ -359,11 +359,19 @@ const Group: React.FC<{ game: GameState; kind: ConcordKind; list: ConcordSceneDe
           {seen}/{list.length}
         </span>
       </div>
-      <Stagger className="grid grid-cols-2 gap-2">
-        {list.map((s) => (
-          <Tile key={s.id} game={game} s={s} st={states.get(s.id) ?? { k: "seen" }} onPlay={() => onPlay(s)} />
-        ))}
-      </Stagger>
+      {kind === "couple" ? (
+        <Stagger className="space-y-2">
+          {couplesIn(list).map((steps) => (
+            <CoupleCard key={steps[0].members.join("_")} game={game} steps={steps} states={states} onPlay={onPlay} />
+          ))}
+        </Stagger>
+      ) : (
+        <Stagger className="grid grid-cols-2 gap-2">
+          {list.map((s) => (
+            <Tile key={s.id} game={game} s={s} st={states.get(s.id) ?? { k: "seen" }} onPlay={() => onPlay(s)} />
+          ))}
+        </Stagger>
+      )}
     </section>
   );
 };
@@ -388,14 +396,20 @@ const Tile: React.FC<{ game: GameState; s: ConcordSceneDef; st: SceneState; onPl
       )}
       style={s.members.length <= 3 ? ({ "--ta": maidenInk(s.members[0]), "--tb": maidenInk(s.members[1]), "--tc": maidenInk(s.members[2] ?? s.members[0]) } as React.CSSProperties) : undefined}
     >
-      {art ? (
-        <img src={art} alt="" decoding="async" loading="lazy" className={cx("absolute inset-0 h-full w-full object-cover", s.id.startsWith("huddle") ? "object-top" : "object-center", st.k === "near" && "brightness-[0.6]")} />
-      ) : st.k !== "locked" ? (
-        <PairPortraits game={game} members={s.members} small className={cx("absolute inset-0", st.k === "near" && "brightness-[0.6]")} />
+      {art && st.k === "seen" ? (
+        <img src={art} alt="" decoding="async" loading="lazy" className={cx("absolute inset-0 h-full w-full object-cover", s.id.startsWith("huddle") ? "object-top" : "object-center")} />
       ) : (
-        <span className="absolute inset-x-0 top-0 grid h-[42%] place-items-center">
-          <MemberSeals members={s.members} size={s.members.length > 3 ? 18 : 28} />
-        </span>
+        <>
+          {/* Not seen yet: the painting stays a promise, a blur of its colours (or their two pages married), and their seals. */}
+          {art ? (
+            <img src={art} alt="" decoding="async" loading="lazy" className={cx("cc-veil absolute inset-0 h-full w-full object-cover", st.k !== "ready" && "cc-veil-deep")} />
+          ) : (
+            <MarriedGround members={s.members} />
+          )}
+          <span className="absolute inset-x-0 top-0 grid h-[46%] place-items-center">
+            <MemberSeals members={s.members} size={s.members.length > 3 ? 18 : 28} />
+          </span>
+        </>
       )}
       <span aria-hidden className="cc-tile-shade absolute inset-0" />
       {st.k === "ready" && <span aria-hidden className="cc-dot absolute right-2 top-2 h-2.5 w-2.5 rounded-full" />}
@@ -428,7 +442,7 @@ export const ConcordCard: React.FC<{ game: GameState; now: number; onOpen: () =>
   return (
     <button type="button" onClick={onOpen} aria-label="The Concord" className="concord sv-card pressable relative block w-full overflow-hidden rounded-xl text-left" style={CONCORD_STYLE}>
       <span className="relative block aspect-[16/7] w-full overflow-hidden">
-        {art && <img src={art} alt="" decoding="async" loading="lazy" className={cx("absolute inset-0 h-full w-full object-cover", !seen && "brightness-[0.7]")} />}
+        {art && <img src={art} alt="" decoding="async" loading="lazy" className={cx("absolute inset-0 h-full w-full object-cover", !courtSeen && "cc-veil")} />}
         <span aria-hidden className="sv-shade absolute inset-0" />
         {ready > 0 && (
           <>
@@ -468,3 +482,81 @@ export const ConcordCard: React.FC<{ game: GameState; now: number; onOpen: () =>
     </button>
   );
 };
+
+/** A group's couple scenes, step by step for each couple (their spark, their courting, their kiss). */
+function couplesIn(list: ConcordSceneDef[]): ConcordSceneDef[][] {
+  const by = new Map<string, ConcordSceneDef[]>();
+  for (const s of list) {
+    const key = s.members.join("_");
+    by.set(key, [...(by.get(key) ?? []), s]);
+  }
+  return [...by.values()];
+}
+
+const STEP_GLYPH = ["一", "二", "緣"];
+
+/**
+ * A couple, one card for their whole road: their two pages married behind them (their kiss's painting once it is
+ * shared), their seals with a thread between them, and the three steps beneath, each to read, to hold, or waiting.
+ */
+const CoupleCard: React.FC<{ game: GameState; steps: ConcordSceneDef[]; states: Map<string, SceneState>; onPlay: (s: ConcordSceneDef) => void }> = ({ game, steps, states, onPlay }) => {
+  const members = steps[0].members;
+  const kiss = steps.find((s) => s.id.startsWith("kiss_"));
+  const sealed = !!kiss && states.get(kiss.id)?.k === "seen";
+  const art = sealed && kiss ? sceneArt(kiss.id, true) : undefined;
+  const done = steps.filter((s) => states.get(s.id)?.k === "seen").length;
+  const ink = { "--ta": maidenInk(members[0]), "--tb": maidenInk(members[1]), "--tc": maidenInk(members[1]) } as React.CSSProperties;
+  return (
+    <section className={cx("cc-couple cc-tile-pair relative overflow-hidden rounded-lg", sealed && "cc-couple-sealed")} style={ink}>
+      <div className="relative aspect-[16/7]">
+        {art ? <img src={art} alt="" decoding="async" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-[50%_18%]" /> : <MarriedGround members={members} />}
+        <span aria-hidden className="cc-tile-shade absolute inset-0" />
+        {!art && (
+          <span className="absolute inset-x-0 top-0 flex items-center justify-center gap-1.5 pt-3">
+            <MemberSeals members={[members[0]]} size={30} />
+            <span aria-hidden className={cx("cc-thread h-px w-10", done > 0 && "cc-thread-on")} />
+            <MemberSeals members={[members[1]]} size={30} />
+          </span>
+        )}
+        <span className="absolute inset-x-0 bottom-0 flex items-center gap-2 p-2.5">
+          {art && (
+            <span className="flex shrink-0 items-center gap-1">
+              <MemberSeals members={[members[0]]} size={20} />
+              <span aria-hidden className="cc-thread cc-thread-gold w-3" />
+              <MemberSeals members={[members[1]]} size={20} />
+            </span>
+          )}
+          <span className="min-w-0 flex-1 truncate font-heading text-[15px] leading-tight text-white">{namesOf(game, members)}</span>
+          <span className={cx("shrink-0 text-[11px] font-bold tabular-nums", sealed ? "cc-gold" : "text-white/70")}>{sealed ? "緣 Sealed" : `${done}/${steps.length}`}</span>
+        </span>
+      </div>
+      <div className="grid grid-cols-3 gap-px bg-black/40">
+        {steps.map((s, i) => {
+          const st = states.get(s.id) ?? { k: "seen" as const };
+          const open = st.k === "seen" || st.k === "ready";
+          const words = st.k === "seen" ? "Read again" : st.k === "ready" ? costWords(s) : blockWords(game, s, st.block);
+          return (
+            <button
+              key={s.id}
+              type="button"
+              disabled={!open}
+              onClick={() => onPlay(s)}
+              className={cx("cc-step pressable flex min-h-[64px] min-w-0 flex-col items-start gap-0.5 px-2 py-2 text-left disabled:cursor-not-allowed", st.k === "ready" && "cc-step-ready", !open && "opacity-60")}
+            >
+              <span className="flex w-full items-center gap-1.5">
+                <span className={cx("grid h-5 w-5 shrink-0 place-items-center rounded-[3px] font-heading text-[11px]", st.k === "seen" ? "cc-heart-seal" : "cc-heart-seal-dim")}>{STEP_GLYPH[i] ?? i + 1}</span>
+                {st.k === "ready" && <span aria-hidden className="cc-dot h-2 w-2 rounded-full" />}
+                {st.k === "locked" && <InkIcon name="lock" size={10} className="text-white/50" />}
+              </span>
+              <span className="line-clamp-2 text-[12px] font-semibold leading-tight text-white">{s.title}</span>
+              <span className={cx("truncate text-[10.5px] font-semibold leading-tight", st.k === "ready" ? "cc-gold" : "text-white/55")} style={{ maxWidth: "100%" }}>
+                {words}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </section>
+  );
+};
+

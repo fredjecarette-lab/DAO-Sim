@@ -281,3 +281,39 @@
   opacity: 0.8;
   pointer-events: none;
 }
+
+/* A painting not yet seen, on its tile: only its colours (a still filter on a still picture; nothing animates). */
+.cc-veil {
+  filter: blur(14px) brightness(0.62) saturate(1.25);
+  transform: scale(1.18);
+}
+.cc-veil-deep {
+  filter: blur(16px) brightness(0.42) saturate(1.1);
+}
+/* A couple's road: their seals, a thread between them (drawn once begun, gold once sealed), three steps below. */
+.cc-couple {
+  background: #15110d;
+  box-shadow: 0 12px 26px -14px rgb(0 0 0 / 0.8);
+}
+.cc-couple-sealed {
+  box-shadow: 0 0 0 1px rgb(232 192 105 / 0.45), 0 0 22px -8px rgb(232 192 105 / 0.5), 0 12px 26px -14px rgb(0 0 0 / 0.8);
+}
+.cc-thread {
+  background: rgb(255 255 255 / 0.25);
+  background-image: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.5) 0 2px, transparent 2px 6px);
+}
+.cc-thread-on {
+  height: 2px;
+  background: linear-gradient(90deg, var(--ta), var(--tb));
+}
+.cc-thread-gold {
+  height: 3px;
+  background: linear-gradient(90deg, #b88a2e, #f3d58a, #b88a2e);
+  box-shadow: 0 0 8px rgb(232 192 105 / 0.6);
+}
+.cc-step {
+  background: rgb(15 12 10 / 0.92);
+}
+.cc-step-ready {
+  background: linear-gradient(180deg, rgb(232 192 105 / 0.16), rgb(15 12 10 / 0.92));
+}

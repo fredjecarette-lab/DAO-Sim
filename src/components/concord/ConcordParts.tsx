@@ -2,6 +2,7 @@ import React from "react";
 import type { GameState } from "../../types/game";
 import { smallArt } from "../../utils/smallArt";
 import { cx } from "../ui";
+import { BOOK_THEMES, blendThemes, themeStyle } from "../companions/bookThemes";
 import { maidenGlyph, maidenInk } from "./concordView";
 
 const portraitOf = (game: GameState, id: string) => game.companions.find((c) => c.id === id)?.portraitUrl;
@@ -71,5 +72,25 @@ export const MemberMedallions: React.FC<{ game: GameState; members: string[]; si
         <span className="cc-heart-seal relative -ml-2 grid h-9 w-9 place-items-center rounded-full text-[12px] font-bold tabular-nums">+{members.length - shown.length}</span>
       )}
     </div>
+  );
+};
+
+/**
+ * Behind a scene not yet seen, or a couple's road before their kiss: their two (or three) pages married
+ * (blendThemes), by night, over a wash from one's ink into the other's.
+ */
+export const MarriedGround: React.FC<{ members: string[]; className?: string }> = ({ members, className }) => {
+  const own = members.slice(0, 3).map((id) => BOOK_THEMES[id]).filter(Boolean);
+  const pattern = own.length === members.length && own.length > 0 ? themeStyle(blendThemes(own)) : undefined;
+  const inks = members.slice(0, 3).map((id) => `color-mix(in srgb, ${maidenInk(id)} 34%, #0b0908)`);
+  return (
+    <span
+      aria-hidden
+      className={cx("cc-married absolute inset-0", className)}
+      style={{
+        backgroundImage: `${pattern ? `${(pattern as Record<string, string>)["--bk-pattern-dark"]}, ` : ""}linear-gradient(120deg, ${inks.length > 1 ? inks.join(", ") : `${inks[0] ?? "#2a2117"}, #0b0908`})`,
+        backgroundSize: pattern ? `${(pattern as Record<string, string>)["--bk-tile"]}, 100% 100%` : undefined,
+      }}
+    />
   );
 };

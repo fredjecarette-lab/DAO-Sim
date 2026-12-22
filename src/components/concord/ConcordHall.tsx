@@ -383,8 +383,10 @@ const Tile: React.FC<{ game: GameState; s: ConcordSceneDef; st: SceneState; onPl
         "cc-tile pressable relative block overflow-hidden rounded-lg text-left disabled:cursor-not-allowed",
         tall ? "col-span-2 aspect-[16/9]" : "aspect-[4/3]",
         st.k === "ready" && "cc-tile-ready",
-        st.k === "locked" && "cc-tile-locked"
+        st.k === "locked" && "cc-tile-locked",
+        s.members.length <= 3 && st.k !== "locked" && "cc-tile-pair"
       )}
+      style={s.members.length <= 3 ? ({ "--ta": maidenInk(s.members[0]), "--tb": maidenInk(s.members[1]), "--tc": maidenInk(s.members[2] ?? s.members[0]) } as React.CSSProperties) : undefined}
     >
       {art ? (
         <img src={art} alt="" decoding="async" loading="lazy" className={cx("absolute inset-0 h-full w-full object-cover", s.id.startsWith("huddle") ? "object-top" : "object-center", st.k === "near" && "brightness-[0.6]")} />

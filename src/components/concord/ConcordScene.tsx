@@ -12,15 +12,36 @@ import { haptic } from "../../utils/haptics";
 import { LoreScope } from "../ui/LoreText";
 import { Button, InkIcon, cx } from "../ui";
 import { ArtView } from "../ArtView";
-import { BOOK_THEMES, capClass, themeStyle, ThemeDivider, ThemeFrame } from "../companions/bookThemes";
+import { BOOK_THEMES, blendThemes, capClass, themeStyle, ThemeDivider, ThemeFrame, type PageTheme } from "../companions/bookThemes";
 import { MaidenProse } from "../companions/MaidenScene";
 import { MemberMedallions, MemberSeals, PairPortraits } from "./ConcordParts";
-import { fanfareOf, maidenInk, nameOf, sceneArt, tallScene, TONE_SEAL } from "./concordView";
+import { fanfareOf, maidenInk, maidenInkDay, nameOf, sceneArt, tallScene, TONE_SEAL } from "./concordView";
 
 /** The Concord's own page: the Chronicle's imperial paper, in gold. */
 const PAPER = BOOK_THEMES.chronicle;
 export const CONCORD_STYLE = { "--book-ink-light": "#8a5a12", "--book-ink-dark": "#e8c069", ...themeStyle(PAPER) } as React.CSSProperties;
 const TITLE_MS = 2800;
+
+/**
+ * A scene's page: the whole court keeps the Concord's imperial gold; two or three of them meet on a page married from
+ * their own (blendThemes: her paper into hers, their patterns woven, their corners crosswise, a divider whose emblems
+ * meet at the seam), in their own inks (`--cc-ink-<i>`, concord.css .cc-blend), the title running from one ink to the other.
+ */
+export function scenePage(members: string[]): { theme: PageTheme; style: React.CSSProperties; blended: boolean } {
+  const own = members.map((id) => BOOK_THEMES[id]).filter(Boolean);
+  if (members.length > 3 || own.length !== members.length) return { theme: PAPER, style: CONCORD_STYLE, blended: false };
+  const theme = blendThemes(own);
+  const inks: Record<string, string> = {};
+  members.forEach((id, i) => {
+    inks[`--cc-ink-${i}-l`] = maidenInkDay(id);
+    inks[`--cc-ink-${i}-d`] = maidenInk(id);
+  });
+  return {
+    theme,
+    blended: true,
+    style: { ...themeStyle(theme), ...inks, "--cc-n": members.length, "--book-ink-light": maidenInkDay(members[0]), "--book-ink-dark": maidenInk(members[0]) } as React.CSSProperties,
+  };
+}
 
 /**
  * A summit of the Concord, read like a night in her chambers (RealmHall › NightScene): a title card with their seals,
@@ -51,6 +72,8 @@ export const ConcordScene: React.FC<{
   const asking = phase === "read" && step === pages;
   const ending = phase === "read" && step > pages;
   const chosen = answer !== null ? s.answers[answer] : null;
+  const page = useMemo(() => scenePage(s.members), [s.members]);
+  const PAPER_ = page.theme;
 
   useEffect(() => {
     if (phase !== "title") return;
@@ -98,7 +121,7 @@ export const ConcordScene: React.FC<{
 
   return createPortal(
     <LoreScope>
-      <div role="dialog" aria-modal="true" aria-label={s.title} className="concord campaign-scene book-ink fixed inset-0 z-[60] overflow-clip" style={CONCORD_STYLE}>
+      <div role="dialog" aria-modal="true" aria-label={s.title} className={cx("concord campaign-scene book-ink fixed inset-0 z-[60] overflow-clip", page.blended && "cc-blend")} style={page.style}>
         {/* The painting behind it all: a tall one as it is, a wide one darkened under its own whole copy. */}
         {full ? (
           <img
@@ -132,13 +155,13 @@ export const ConcordScene: React.FC<{
                 <span aria-hidden className="cq-ray cs-ray absolute h-64 w-64 rounded-full" />
                 <MemberSeals members={s.members} size={s.members.length > 5 ? 34 : 52} stamp />
               </span>
-              <p className="cq-rise mt-8 text-[12px] font-bold uppercase tracking-[0.3em] text-[color:var(--book-ink)]" style={{ animationDelay: "0.9s" }}>
+              <p className={cx("cq-rise mt-8 text-[12px] font-bold uppercase tracking-[0.3em]", page.blended ? "cc-blend-night cc-ink-grad" : "text-[color:var(--book-ink)]")} style={{ animationDelay: "0.9s" }}>
                 {s.place}
               </p>
               <h2 className="cq-rise mt-2 font-heading text-[30px] leading-tight text-white" style={{ animationDelay: "1.1s" }}>
                 {s.title}
               </h2>
-              <ThemeDivider theme={PAPER} className="cq-rise mt-4" />
+              <ThemeDivider theme={PAPER_} className={cx("cq-rise mt-4", page.blended && "cc-blend-night")} />
               <p className="cq-rise mt-3 text-[12.5px] italic text-white/70" style={{ animationDelay: "1.4s" }}>
                 {s.members.length > 3 ? "The Concord of Thrones" : s.members.map((id) => nameOf(game, id)).join(" · ")}
               </p>
@@ -158,13 +181,13 @@ export const ConcordScene: React.FC<{
                   </span>
                 )}
                 <div className="min-h-[52px] flex-1" />
-                <section className={cx("cs-card book-paper book-themed book-ink relative mx-3 mb-3 flex flex-col", capClass(PAPER))}>
-                  <ThemeFrame theme={PAPER} />
+                <section className={cx("cs-card book-paper book-themed book-ink relative mx-3 mb-3 flex flex-col", capClass(PAPER_))}>
+                  <ThemeFrame theme={PAPER_} />
                   <MemberMedallions game={game} members={s.members} size={s.members.length > 3 ? 44 : 54} />
                   <div className="relative px-5 pb-2 pt-10">
                     <p className="text-center text-[11px] font-bold uppercase tracking-[0.24em] text-[color:var(--book-ink)]">{s.place}</p>
-                    <h2 className="mt-1 text-center font-heading text-[22px] leading-tight text-ink">{s.title}</h2>
-                    <ThemeDivider theme={PAPER} small className="mt-2" />
+                    <h2 className={cx("mt-1 text-center font-heading text-[22px] leading-tight text-ink", page.blended && "cc-ink-grad")}>{s.title}</h2>
+                    <ThemeDivider theme={PAPER_} small className="mt-2" />
                     <div className="mt-3">
                       {asking ? (
                         <MaidenProse text={personalize(s.ask)} />
@@ -172,7 +195,7 @@ export const ConcordScene: React.FC<{
                         <div className="space-y-3">
                           <p className="text-[12.5px] font-semibold italic leading-snug text-ink-3">{personalize(chosen.label)}</p>
                           <MaidenProse text={personalize(chosen.reply)} />
-                          <ThemeDivider theme={PAPER} small />
+                          <ThemeDivider theme={PAPER_} small />
                           <MaidenProse text={personalize(s.close)} />
                         </div>
                       ) : (

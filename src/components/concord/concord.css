@@ -236,3 +236,48 @@
     display: none;
   }
 }
+
+/* A page married from two or three maidens' own (ConcordScene › scenePage): each corner and divider part in her ink. */
+.cc-blend {
+  --cc-ink-0: var(--cc-ink-0-l);
+  --cc-ink-1: var(--cc-ink-1-l);
+  --cc-ink-2: var(--cc-ink-2-l, var(--cc-ink-0-l));
+}
+:root[data-theme="dark"] .cc-blend,
+.cc-blend .cc-blend-night {
+  --cc-ink-0: var(--cc-ink-0-d);
+  --cc-ink-1: var(--cc-ink-1-d);
+  --cc-ink-2: var(--cc-ink-2-d, var(--cc-ink-0-d));
+}
+/* Words that run from her ink into hers. */
+.cc-blend .cc-ink-grad {
+  background: linear-gradient(90deg, var(--cc-ink-0), var(--cc-ink-1), var(--cc-ink-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.cc-blend .book-frame {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--bk-frame-fill, transparent), transparent) padding-box,
+    linear-gradient(135deg, color-mix(in srgb, var(--cc-ink-0) 45%, transparent), color-mix(in srgb, var(--cc-ink-1) 45%, transparent), color-mix(in srgb, var(--cc-ink-2) 45%, transparent)) border-box;
+  -webkit-mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0);
+}
+
+/* A tie's tile framed in its members' own inks, one into the other (a ready one keeps its gold). */
+.cc-tile-pair:not(.cc-tile-ready) {
+  border-color: transparent;
+}
+.cc-tile-pair:not(.cc-tile-ready)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(135deg, var(--ta), var(--tb), var(--tc));
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0.8;
+  pointer-events: none;
+}

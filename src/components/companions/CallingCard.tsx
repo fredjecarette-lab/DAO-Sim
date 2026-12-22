@@ -43,6 +43,7 @@ function look(game: GameState, call: PendingCalling) {
   let tone: SealTone = "gold";
   let sub = "";
   let rays = false;
+  let tall = false;
   switch (call.kind) {
     case "work": {
       painting = hallArt(game, call.skill && CRAFT_HALL[call.skill]);
@@ -56,7 +57,10 @@ function look(game: GameState, call: PendingCalling) {
     case "walk": {
       const together = artFor("together", id, "mid");
       painting = together ?? artFor("zones", lastGround.id, "mid") ?? season;
-      if (together) fig = undefined; // the painting already holds you both
+      if (together) {
+        fig = undefined; // the painting already holds you both
+        tall = true; // painted upright (4:5)
+      }
       motes = "petals";
       glyph = "行";
       tone = "jade";
@@ -92,7 +96,7 @@ function look(game: GameState, call: PendingCalling) {
       break;
     }
   }
-  return { painting: painting ?? season, figure: fig, motes, glyph, tone, sub, rays };
+  return { painting: painting ?? season, figure: fig, motes, glyph, tone, sub, rays, tall };
 }
 
 export const CallingCard: React.FC<{
@@ -130,7 +134,7 @@ export const CallingCard: React.FC<{
       title={c?.name ?? ""}
       subtitle={v?.sub}
       leading={v ? <Seal glyph={v.glyph} tone={v.tone} size={36} stamp="moment" /> : undefined}
-      hero={v ? <MomentHero painting={v.painting} figure={v.figure} motes={v.motes} rays={v.rays} /> : undefined}
+      hero={v ? <MomentHero painting={v.painting} figure={v.figure} motes={v.motes} rays={v.rays} tall={v.tall} /> : undefined}
       footer={
         <div className="grid grid-cols-2 gap-2">
           <Button variant="ghost" onClick={onLater}>

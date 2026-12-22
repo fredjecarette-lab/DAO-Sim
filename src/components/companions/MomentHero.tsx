@@ -2,7 +2,7 @@
 // (Collection Log, total level): the painting settles in, the companion's cut-out steps in from the side, a soft
 // glow breathes and a dozen motes drift in the colour of the moment (sparks at the forge, leaves on the slopes,
 // petals on the road, gold for a record). Transform and opacity only; nothing runs once the card is shut.
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import { DaoImg } from "../DaoImg";
 import "./moments.css";
 
@@ -51,7 +51,11 @@ export const MomentHero: React.FC<{
   count?: number;
   /** Laid over the painting (a blow, a flash). */
   children?: React.ReactNode;
-}> = ({ painting, figure, motes = "gold", rays, seal, count = 12, children }) => {
+  /** An upright painting (4:5, 3:4): framed upright so nothing is cut off. Found by itself on load when not said. */
+  tall?: boolean;
+}> = ({ painting, figure, motes = "gold", rays, seal, count = 12, children, tall }) => {
+  const [upright, setUpright] = useState(false);
+  const isTall = tall || upright;
   const fall = FALLING.includes(motes);
   // Spread out evenly (golden ratio), each with its own pace, so they never move in step.
   const dots = useMemo(
@@ -70,8 +74,19 @@ export const MomentHero: React.FC<{
     [count, fall]
   );
   return (
-    <div className="mh" style={{ ["--mh-tint" as string]: TINT[motes] }}>
-      {painting && <DaoImg src={painting} alt="" className="mh-paint" noFade />}
+    <div className={isTall ? "mh mh-tall" : "mh"} style={{ ["--mh-tint" as string]: TINT[motes] }}>
+      {painting && (
+        <DaoImg
+          src={painting}
+          alt=""
+          className="mh-paint"
+          noFade
+          onLoad={(e) => {
+            const im = e.currentTarget;
+            if (im.naturalHeight > im.naturalWidth * 1.05) setUpright(true);
+          }}
+        />
+      )}
       {rays && <div className="mh-rays" aria-hidden="true" />}
       <div className="mh-glow" aria-hidden="true" />
       {figure && <DaoImg src={figure} alt="" className="mh-figure" noFade />}

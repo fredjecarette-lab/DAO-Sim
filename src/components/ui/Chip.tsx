@@ -28,7 +28,7 @@ export const Chip: React.FC<ChipProps> = ({ selected = false, count, fill, class
         selected ? "border-ink bg-ink text-paper-2" : "border-ink/25 bg-paper-4/60 text-ink-2 hover:text-ink"
       )}
     >
-      {children}
+      {fill ? <span className="min-w-0 truncate">{children}</span> : children}
       {count != null && <span className="tabular-nums opacity-70">{count}</span>}
     </span>
   </button>

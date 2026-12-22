@@ -9,6 +9,14 @@
   isolation: isolate;
   background: var(--color-paper-3, #e9e2d2);
 }
+/* An upright painting (two figures on the road, a portrait): an upright frame, capped so the card still fits the
+   screen; what the cap trims comes off the sides and the foot, never the heads. */
+.mh.mh-tall {
+  aspect-ratio: 4 / 5;
+  max-height: min(52vh, 460px);
+  width: 100%;
+}
+.mh.mh-tall .mh-paint { object-position: 50% 18%; transform-origin: 50% 30%; }
 .mh-paint {
   position: absolute;
   inset: 0;

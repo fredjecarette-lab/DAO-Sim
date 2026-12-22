@@ -30,6 +30,39 @@ import { pauseArtSeen } from "../game/artSeen";
 import { thumbFor } from "../data/artRegistry";
 import { smallArt } from "../utils/smallArt";
 
+/** The filter chips' short names (the long ones spilled out of their pills at phone width). */
+const SHORT_SUB: Record<string, string> = {
+  "Companion Portraits & Attire": "Portraits",
+  "Milestone Event Scenes": "Milestones",
+  "Book Illustrations": "Books",
+  "Dreams Come True": "Dreams",
+  "Story Paintings": "Story",
+  "Sect & Nine Provinces Vistas": "Vistas",
+  "Items, Alchemy & Relics": "Items",
+  "Sect Architecture & Restoration": "Halls",
+  "The Unwritten": "Unwritten",
+  "The Seasons": "Seasons",
+  "The Concord": "Concord",
+  "The Spirit Walk": "Spirit Walk",
+  "Factions & Histories": "Factions",
+  "Forged Spirit Artifacts": "Artifacts",
+  "Gatherer's Notes": "Gatherers",
+  "Heavenly Cultivation Ladder": "Cultivation",
+  "Nine-Provinces Raw Materials": "Materials",
+  "Nine-Tripod Elixirs & Incense": "Elixirs",
+  "Recorded World Canon & Decrees": "Canon",
+  "Runic Scrolls & Talismans": "Talismans",
+  "Sacred Cultivation Manuals": "Manuals",
+  "Secret Grove Alpha Beasts": "Grove beasts",
+  "Sovereign Realm Antagonists": "Antagonists",
+  "Sovereign Sanctuary": "Sanctuary",
+  "Spirit Herb Flora": "Herbs",
+  "Ten Sovereign Domains": "Domains",
+  "Trade Cities": "Cities",
+  "Wild Spirit Fauna": "Beasts",
+  "The Heavenly Script": "The Script",
+};
+
 /** A tile shows the painting's tile copy (432 px short side) or the portrait's small copy; the lightbox opens the original. */
 const tileArt = (url: string) => smallArt(thumbFor(url)) ?? url;
 
@@ -369,7 +402,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
             <div className="absolute inset-x-3.5 bottom-3 flex items-end gap-2">
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[11px] text-[#e3dfd4]">{categoryMeta.subtitle}</p>
-                <h3 className="line-clamp-2 font-heading text-[19px] font-extrabold leading-tight text-[#fbfaf6]">{categoryMeta.label}</h3>
+                <h3 className="line-clamp-2 font-heading text-[19px] font-extrabold leading-tight text-[#fbfaf6]">{categoryMeta.shortLabel ?? categoryMeta.label}</h3>
               </div>
               <span className="shrink-0 rounded-full border border-gold-2/50 bg-[#16171c]/60 px-2.5 py-1 text-[11.5px] font-semibold tabular-nums text-gold-2">
                 {activeCategory === "art_gallery"
@@ -406,7 +439,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
                         setSubFilter(v);
                         setSelectedEntryId(null);
                       }}
-                      options={subCategories.map((sub) => ({ id: sub, label: sub === "ALL" ? "All" : sub }))}
+                      options={subCategories.map((sub) => ({ id: sub, label: sub === "ALL" ? "All" : SHORT_SUB[sub] ?? sub }))}
                     />
                   </div>
                 )}

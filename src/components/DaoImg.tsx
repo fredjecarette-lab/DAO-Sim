@@ -1,5 +1,19 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 
+/**
+ * An upright painting (4:5, 3:4) cropped into a wider frame was cut at the heads (the walk-together card, Dec 2026):
+ * held at the top instead of the middle. Only a cropped (cover) picture still centred is moved; one with a position
+ * of its own keeps it. Read once when the picture arrives, never per frame.
+ */
+function keepHeads(el: HTMLImageElement): void {
+  const { naturalWidth: w, naturalHeight: h, clientWidth: bw, clientHeight: bh } = el;
+  if (!w || !bw || !bh || h < w * 1.1) return;
+  if (bh / bw > (h / w) * 0.85) return; // the frame is about as upright as the picture: little is cut
+  const cs = getComputedStyle(el);
+  if (cs.objectFit !== "cover" || cs.objectPosition !== "50% 50%") return;
+  el.style.objectPosition = "50% 12%";
+}
+
 interface DaoImgProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   src: string;
   fallback?: React.ReactNode;
@@ -64,7 +78,10 @@ export const DaoImg: React.FC<DaoImgProps> = ({
   useLayoutEffect(() => {
     const el = imgRef.current;
     if (!el) return;
-    if (el.complete && el.naturalWidth > 0) el.removeAttribute("data-dao-img");
+    if (el.complete && el.naturalWidth > 0) {
+      el.removeAttribute("data-dao-img");
+      keepHeads(el);
+    }
     else el.setAttribute("data-dao-img", "loading");
   }, [effectiveSrc]);
 
@@ -80,6 +97,7 @@ export const DaoImg: React.FC<DaoImgProps> = ({
         // Arrived while its window was still holding back (useWindowReady): the window's entrance is
         // the reveal, so no fade of its own.
         const el = e.currentTarget;
+        keepHeads(el);
         if (el.getAttribute("data-dao-img") === "loading") {
           if (noFade || el.closest("[data-window-wait]")) el.removeAttribute("data-dao-img");
           else el.setAttribute("data-dao-img", "in");

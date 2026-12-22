@@ -252,7 +252,6 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
           >
             雲峰行旅
           </p>
-          <Seal glyph="道" size={26} className="pointer-events-none absolute bottom-3 right-3" />
         </div>
 
         {/* Trail controls: one main action (Stride), auto-stroll toggle beside it */}

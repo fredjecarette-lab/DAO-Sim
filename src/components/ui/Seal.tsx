@@ -72,7 +72,9 @@ export const Seal: React.FC<SealProps> = ({ glyph, tone = "vermilion", size = 28
       role={label ? "img" : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : true}
-      className={cx("relative isolate inline-grid shrink-0", className)}
+      // A seal placed with absolute/fixed keeps that placement: "relative" beside it won the cascade and dropped it
+      // into the flow (the walk scene's 道 sat hidden in the top-left corner, Dec 2026).
+      className={cx(/\b(absolute|fixed)\b/.test(className ?? "") ? "" : "relative", "isolate inline-grid shrink-0", className)}
       style={{ width: size, height: size }}
     >
       <span
